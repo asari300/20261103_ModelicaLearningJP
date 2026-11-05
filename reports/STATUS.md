@@ -2,7 +2,9 @@
 
 更新: 2026-11-05 10:23 UTC以降。新規再作成。過去成果物の実績は継承しない。
 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`、branch `rebuild/terra`。
-初期コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`。成果物の追加コミット・pushは未実施。
+初期コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`。
+チェックポイント `f6e20ac6638003f4167d88f941a9d0be4c7e476f` を `origin/rebuild/terra` へpush済み。remote SHA一致を `git ls-remote` で確認した。
+ユーザー要望により、完成まで待たず区切りごとにチェックポイントをcommit/pushする。未検証・失敗・実装中をこのファイルで明示する。未追跡の教材・コードはまだこのチェックポイントに含まれない。
 
 ## 再開理由と現在の検収
 
@@ -26,7 +28,7 @@ Terra3担当に、(1)Rust FMI/SSP、(2)調査/カタログ/応用本文、(3)共
 |CFD|2集中容量のファイル交換代用例|保存則・刻み依存テスト合格|OpenFOAMケース/adapter未実装。CFD成功ではない|
 |カタログ|9件初版と検索/比較表|拡充分野テスト失敗|分野候補、国内外一次資料、互換性根拠|
 |文書|README/docs目次/Hostinger/貢献/第三者条件あり|ファイル実保存|FILES/validation/manifest/patch|
-|GitHub|remoteとSSH認証確認実績あり|未push|専用ブランチpush後remoteSHA照合|
+|GitHub|remote/SSH再確認済み|初回チェックポイントpush・remoteSHA一致|教材/コードの次の区切りを順次push|
 
 ## 優先順位
 

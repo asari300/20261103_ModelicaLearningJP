@@ -12,9 +12,11 @@ Markdown本文を章ごとに保存し、markdown-it-py3.0.0/mdurl0.1.2と共通
 - 唯一の基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`
 - 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`
 - 実装branch: `rebuild/terra`
-- 初期基準/現在の保存済みコミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
+- 初期基準コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
+- push確認済みチェックポイント: `f6e20ac6638003f4167d88f941a9d0be4c7e476f`（remote SHA照合済み）
 - origin: `git@github.com:asari300/20261103_ModelicaLearningJP.git`
-- remoteは初期確認時に空。SSH認証成功、pushはまだ行っていない。
+- remoteは初期確認時に空。SSH認証を再確認し、`rebuild/terra` をpush済み。
+- ユーザーはGitHubで進捗監視を希望。完成を待たず区切りごとにSTATUSを更新してcommit/pushし、毎回remote SHAを照合する。未検証・実装中は明示する。
 
 親にGit管理がないこととAGENTS.md不在を確認し、新パスで初期保存を行った。旧パスは使用しない。主worktreeのHANDOFF/STATUSには実装worktreeへの案内があり、そこにも未コミット変更があるのでリセットしない。
 
