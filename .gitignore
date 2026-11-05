@@ -1,0 +1,10 @@
+.git-worktree/
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+target/
+dist/
+.env
+.env.*
+*.log
