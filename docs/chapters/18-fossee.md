@@ -45,7 +45,23 @@ flowchart LR
 
 ## 制約と確認日
 
-Textbook Companion と flowsheet 活動の公式ページは取得時タイムアウト。具体的教材の再利用条件と実行は未確認。 情報確認日：2026-11-05 UTC。
+初回取得はタイムアウトしたが、2026-11-05 UTCの再取得でCompleted Books、Textbook Companion Project、Resourcesの公式本文をHTTP 200で確認した。[35][36][37] 個別コードのダウンロード・OpenModelica実行は未実施。
+
+## 公開教材を選ぶ具体例
+
+Textbook Companionは標準教科書の解答例をOpenModelicaコードに移す活動で、書籍本文を配布するものではない。[35][36] Completed Booksで次を確認できる。[35]
+
+|教材名・著者|一覧の完了年|本教材との接続|
+|---|---|---|
+|Heat Transfer 10th Edition — J P Holman|2017|08・10章の熱伝導/熱収支から追試する|
+|Fluid Mechanics — Frank M. White|2019|09章の圧力と流量、仮定した密度を照合する|
+|Fundamentals Of Engineering Thermodynamics — Moranほか|2021|15章のエネルギー収支/冷媒物性へ進む|
+
+一覧の完了年は書籍の出版年やOpenModelica対応版ではない。[35] 各書籍リンクから対象例を選び、元の問題番号・入力・単位・媒体・実行環境を記録する。最初の比較対象には [本教材の熱容量例](../../examples/modelica/ModelicaLearningJP/package.mo) と [Python検算](../../examples/python/basics.py) を使える。定常熱移動の式と過渡熱容量の式を同じ問題と思い込まない。
+
+一覧ページのフッターにはCC BY-SA 4.0表示と、FOSSEEロゴ・関連画像について無許諾利用を禁じる別通知がある。[35] この表示だけからダウンロードコード・書籍本文・ロゴに一律の再利用許可があるとは判断せず、個別配布物のLICENSE/著作権表示も読む。本リポジトリには第三者の問題本文・コードを転載していない。
+
+ResourcesにはSpoken Tutorialへの案内と、化学プロセスシミュレーション・物性計算の論文、教材利用の学習経路がある。[37] まず単位操作一つで入出力の物質/熱収支を確認してからflowsheet全体へ進む。収束失敗時は媒体と相状態、境界の自由度、初期値の順に切り分ける。
 
 ## 再利用の境界：活動とソフトウェア
 
@@ -55,3 +71,9 @@ FOSSEE は IIT Bombay のグループであり、OMChemSim はそのグループ
 
 [7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim
 [21] https://omchemsim.readthedocs.io/en/latest — OMChemSim docs
+
+[35] https://om.fossee.in/textbook-companion/completed-books — FOSSEE Completed Books（本文取得）
+
+[36] https://om.fossee.in/textbook-companion-project — Textbook Companionの目的（本文取得）
+
+[37] https://om.fossee.in/resources — FOSSEE学習資源・論文一覧（本文取得）

@@ -240,6 +240,29 @@
       "title": "Modelon 2020 annual report",
       "url": "https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf",
       "accessed": "2026-11-05"
+    },
+    {
+      "id": 35,
+      "title": "FOSSEE OpenModelica Completed Books",
+      "url": "https://om.fossee.in/textbook-companion/completed-books",
+      "accessed": "2026-11-05",
+      "status": "HTTP 200; primary page body retrieved",
+      "evidence": "No part of any book is reproduced through these links. These links only contain the OpenModelica code for the solved examples of the book."
+    },
+    {
+      "id": 36,
+      "title": "FOSSEE Textbook Companion Project",
+      "url": "https://om.fossee.in/textbook-companion-project",
+      "accessed": "2026-11-05",
+      "status": "HTTP 200; primary page body retrieved",
+      "evidence": "The Textbook Companion Project (TBC) aims to port solved examples from standard textbooks using OpenModelica."
+    },
+    {
+      "id": 37,
+      "title": "FOSSEE OpenModelica Resources",
+      "url": "https://om.fossee.in/resources",
+      "accessed": "2026-11-05",
+      "status": "HTTP 200; primary page body retrieved"
     }
   ]
 }
