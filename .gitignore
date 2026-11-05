@@ -1,5 +1,8 @@
 .git-worktree/
 .venv/
+.venv-*/
+data/cache/
+reports/browser-artifacts/
 __pycache__/
 *.py[cod]
 node_modules/

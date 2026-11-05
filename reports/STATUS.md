@@ -1,17 +1,38 @@
-# STATUS
+# STATUS — 再開・補完中
 
-更新: 2026-11-05 UTC。新規再作成。旧成果物の実績は継承しない。
+更新: 2026-11-05 10:23 UTC以降。新規再作成。過去成果物の実績は継承しない。
+実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`、branch `rebuild/terra`。
+初期コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`。成果物の追加コミット・pushは未実施。
 
-|対象|実装・確認状況|検証|残作業|
+## 再開理由と現在の検収
+
+前回の補完3担当はHTTP 429で中断した。部分ファイルは保持されている。2026-11-05 10:23 UTCに親が再実行したテストは20件中、失敗1・エラー1・skip1。カタログ分野拡充のテストが失敗、SSP builder不存在がエラー、参照FMU環境変数未指定によるskip。成功だけを選んで完成とは扱わない。
+
+Terra3担当に、(1)Rust FMI/SSP、(2)調査/カタログ/応用本文、(3)共通UI/全体検証/移行スクリプトを再委任中。実行モデルgpt-6.1-terra、Effort実値は未確認。
+
+|対象|実装状況|確認済み・未確認|残作業|
 |---|---|---|---|
-|作業先統一|/opt/data/monorepo/Chaos/ModelicaLearningJP|write_file実保存 verified:true|旧パスを使用しない|
-|GitHub|非公開の空リポジトリ、SSH認証成功|API/ls-remote/ssh実行済み|初期コミット、worktree、専用ブランチpush|
-|実装モデル|Terra許可、gpt-6.1-terra確認実績あり|Effort未確認|各委任結果のmetadata確認|
-|36章教材・演習|未実装|未実施|章ごとに本文・例・演習・出典|
-|HTMLスライド|未実装|未実施|共通UI見本、各章8枚以上、ブラウザ検証|
-|ライブラリ調査|未実装|未実施|公式一次情報、カタログと比較表|
-|基礎Modelica/Python/Rust|未実装|Python/Rust利用可能|テスト先行実装、実行記録|
-|FMI/SSP/OpenFOAM/通信|未実装|OpenModelica/OpenFOAM未導入|可能な実装とモックを検証、実通信と区別|
-|移行資料|HANDOFF初版保存|ファイル書込み確認|FILES、manifest、patch、VM手順|
+|作業先|新パス統一・書込み成功|write_file verified:true、祖先AGENTSなし|旧パスを使わない|
+|36章・演習|全章初版あり|一部が薄い定型文で品質未達|具体例と解答の補完・レビュー|
+|HTML|共通UI、生成済36章|初回350枚。再編集後は再生成が必要|全章再生成/確認|
+|UI|Playwright headless起動成功|mobile一覧がbuttonを覆い閉じられない、aria-current欠落を親が再現|回帰テスト付き修正を委任|
+|Mermaid/印刷等|ローカルMermaid10.9.3|単一図描画成功のみ、全章未検収|全図/コピー/keyboard/print/mobile|
+|Modelica|RC/ばね/熱/室温/Fluidの5モデル|静的記述。OM未導入で検査/シミュレーション未実施|MSL4.0.0対応確認|
+|Python基礎|RC/ばね/熱の解析解比較|親のunittest再実行合格|Modelica実行とは区別|
+|FMPy|公式Feedthrough実行例あり|子の実行記録あり。再開時は参照未指定skip|project cacheから親が再実行|
+|Rust|数値例と中断中FFI追加|旧数値2テスト合格、FFI未検収|実FMU lifecycle/解放/失敗確認|
+|SSP|先行テストのみ|builder不存在で失敗|SSD/SSV/SSM/zip/構造検証|
+|制御|PID/1-step MPC/状態機械/安全モック|再開時の5テスト合格|章28〜33補完、統合/FMUs、通信mapping|
+|CFD|2集中容量のファイル交換代用例|保存則・刻み依存テスト合格|OpenFOAMケース/adapter未実装。CFD成功ではない|
+|カタログ|9件初版と検索/比較表|拡充分野テスト失敗|分野候補、国内外一次資料、互換性根拠|
+|文書|README/docs目次/Hostinger/貢献/第三者条件あり|ファイル実保存|FILES/validation/manifest/patch|
+|GitHub|remoteとSSH認証確認実績あり|未push|専用ブランチpush後remoteSHA照合|
 
-詳細な要求は[REQUIREMENTS.md](REQUIREMENTS.md)、再開は[HANDOFF.md](../HANDOFF.md)。
+## 優先順位
+
+1. 失敗テストの原因である未実装を完成させる（テストを消して成功にしない）。
+2. UIと本文の品質を補完、制御/CFD章を仕上げる。
+3. 全体再検証、出典/notice/ファイル索引/引継ぎ整合性を確認。
+4. チェックポイントcommit、manifest/patch、SSH再確認とpush。
+
+[要求](REQUIREMENTS.md) / [再開手順](../HANDOFF.md) / [学習目次](../docs/index.md)

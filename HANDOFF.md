@@ -1,35 +1,59 @@
 # ModelicaLearningJP 引き継ぎ
 
-## 目的と現在地
-日本語でModelicaを基礎から建築設備・熱流体・FMI・実設備制御まで学ぶ36章教材を新規再作成する。過去成果物の復元ではない。現在は初期調査・書込み権限確認済み、実装開始段階。
+## 1. 目的と到達点
+建築設備・熱流体・冷凍空調を主軸にした日本語36章教材の新規再作成。過去コミットの復元ではなく、`6d6492d` は未確認・未使用。36章/演習とHTML初版、Modelica5モデル、Python数値比較、FMPy例、Rust数値例、制御モック、カタログ初版を作成した。**要求全体は未完了**。最新の合否と残作業は [STATUS](reports/STATUS.md)。
 
-## 作業場所と保存
-唯一の作業基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`。
-実装はこの配下 `.git-worktree/rebuild-terra/` を予定。旧パスは使用しない。
-remote予定: `git@github.com:asari300/20261103_ModelicaLearningJP.git`。
-2026-11-05 UTCに GitHub API / git ls-remote / SSH認証を実行。対象は非公開の空リポジトリ。既存コミットはなく、初期コミットはこれから作成する。過去識別子 `6d6492d` は未確認・未使用。
-Git基準IDと最終IDは実装後に記録する。現段階は未コミットの初期記録のみ。
+## 2. 構成・版と理由
+Markdown本文を章ごとに保存し、markdown-it-py3.0.0/mdurl0.1.2と共通CSS/JSでHTML生成。Mermaid10.9.3をローカル同梱しオフライン描画。Python標準ライブラリの基礎例と、任意FMPy0.3.26/Rust実装を分離する。検出環境Linux x86_64、Python3.12.3、Cargo/Rust1.99.1。ブラウザ自動検証はPlaywright1.56.0とChromium141.0.7390.37。大規模Modelica/CFDツールは未導入。
+実装サブエージェントはユーザー許可のgpt-6.1-terra、provider openai-codex。Effort実値は未確認でMedium保証はしていない。
 
-## 構成と実装条件
-ユーザーはTerraサブエージェントを許可。事前確認実績: `gpt-6.1-terra`、provider `openai-codex`。Effortは未確認で、Medium確認済みとは扱わない。
-コア閲覧・生成環境と任意シミュレータを分ける。全章Markdownと共通CSS/JSによるHTML、コード、演習、機械可読カタログ、再現スクリプト、検証報告を作成する。
+## 3. 作業ディレクトリ・Git
 
-## 実行済み
-- 新パスおよび祖先に適用AGENTS.mdなし。親Git管理なし。新パスは未存在から作成。
-- write_file による `reports/write-permission-check.txt` 保存が verified:true。
-- Linux x86_64、Python 3.12.3、Cargo/Rust 1.99.1 を検出。
-- SSHはGitHubアカウント認証成功。pushは未実施。
+- 唯一の基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`
+- 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`
+- 実装branch: `rebuild/terra`
+- 初期基準/現在の保存済みコミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
+- origin: `git@github.com:asari300/20261103_ModelicaLearningJP.git`
+- remoteは初期確認時に空。SSH認証成功、pushはまだ行っていない。
 
-## 未実施・制約
-OpenModelica / OpenFOAM は未導入。全教材、モデル検査、スライド表示、FMI/SSP、プロトコル通信、manifest/patchは未完了。実設備への書込みは禁止。
-共有チャットURLは抽出バックエンド非対応で本文未取得。ブラウザ等で再調査が必要。
-GitHub送信前にremoteとSSHを再確認し、専用ブランチのみpush、remote SHAを照合する。force push、既存削除、公開設定変更は禁止。
+親にGit管理がないこととAGENTS.md不在を確認し、新パスで初期保存を行った。旧パスは使用しない。主worktreeのHANDOFF/STATUSには実装worktreeへの案内があり、そこにも未コミット変更があるのでリセットしない。
 
-## 次の作業
-1. 初期保存コミットとリポジトリ内worktree作成。
-2. 共通UI見本と基礎例をテスト先行で作成。
-3. 36章、8枚以上/章のHTML、演習、公式情報調査とカタログ、応用実装を完成。
-4. 実行済み/失敗/静的のみ/依存不足を区別して検証、manifest/patchとVM移行手順を整える。
+## 4. 未コミット変更・データ
+本文/コード/HTML等の大半は実装worktreeの未追跡ファイル。`.gitignore`、HANDOFF、STATUSにも追跡済み変更がある。`git status --short` と `git diff` を必ず確認し保持する。`.venv-integration/`、`.venv-browser/`、`data/cache/`、Rust targetはGit対象外。FMIとブラウザの取得キャッシュは再取得可能にする。合成入力/結果CSVとSVGは小規模で成果物側に保持。
 
-## 再開プロンプト
-このHANDOFFとreports/STATUS.md、reports/REQUIREMENTS.mdを読み、既存変更を保持して作業を続ける。実装はTerra。唯一の作業基準は `/opt/data/monorepo/Chaos/ModelicaLearningJP`。計画だけで終了しない。実施していない検証を成功と書かない。
+## 5. セットアップ・閲覧・検証
+
+[README](README.md)、[学習目次](docs/index.md)、[Hostinger移行](docs/setup/hostinger.md)。このVMでは実装worktreeをcwdにする。別VMはpush後に専用branchをcloneし、そのclone直下で実行する。
+
+```sh
+python3 examples/python/basics.py
+python3 -m unittest discover -s tests -v
+cargo test --manifest-path examples/rust/Cargo.toml
+python3 scripts/build_slides.py
+python3 scripts/build_catalog.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+スライドURL: `http://127.0.0.1:8000/slides/index.html`。HTMLはGitHubのソース閲覧とブラウザ描画が別。生成にはscripts/requirements-slides.txtを使う。venvのensurepip不足を確認しているので、初期実行時の代替はreports/integration-validation.md参照。システムへの無断pipや商用品導入は禁止。
+
+## 6. 検証と中断
+
+初回成果の後、追加実装3担当がHTTP429で中断。2026-11-05 10:23 UTCの親再検証はPython20件、失敗1（catalog拡充）、エラー1（SSP builder不存在）、skip1（参照FMU未指定）。その他の数値/制御モック/交換保存則のテストは合格。Rust旧数値2件は前回親が合格確認、追加FFIは未検収。
+Playwright headlessの起動、単一Mermaid図は親が確認。mobile一覧が閉じにくい不具合と現在位置表示欠落を再現し、修正委任中。目視と全章図検証は未完。
+OpenModelica、OpenFOAM、Rumocaと外部Modelicaライブラリは実行していない。Pythonモデルやmockを実シミュレータ/設備通信の証拠にしない。
+
+## 7. 次の作業（優先順）
+
+1. 現在のTerra3担当（RustFMI/SSP、研究カタログ、UI/全体検証/引継ぎscript）の結果を受け取り、親が独立再実行する。
+2. 制御28〜33とOpenFOAM26の教材補完。部分code extended.py/coupling.pyは存在するが実CFD adapterや設備FMU統合ではない。
+3. 章の薄い一般文を具体例へ、共通UIの全機能をブラウザで確認。全章HTMLを再生成。
+4. FILES/validation、manifest/patch（自身とcache配布物を除外）を作り復元検証。
+5. チェックポイントcommit、remote/SSH再確認して専用branchへpush、remoteSHAを照合。
+
+## 8. 制約
+
+共有チャット本文は取得不能だった。ネット取得や一次資料が不足する事項は未確認とし、架空のURL/版/採用実績を作らない。OpenModelica/OpenFOAM依存不足は明記する。実設備書込み、秘密情報保存、公開設定変更、force pushは禁止。第三者条件はTHIRD_PARTY_NOTICES、リポジトリ全体のLICENSEは所有者未決定。
+
+## 9. 再開プロンプト
+
+`HANDOFF.md`、`reports/STATUS.md`、`reports/REQUIREMENTS.md`を読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` の変更を保全して続ける。実装はTerra、Effort未確認。中断した実装を調査し、失敗テストを実物で修正して再実行する。全章本文/HTML/例/演習/出典/検証/移行の要件を照合し、未実施を合格と書かない。GitHubは認証とremoteを再確認して専用branchのみpush、SHA照合する。

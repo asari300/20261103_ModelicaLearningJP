@@ -1,0 +1,57 @@
+# 学習目次
+
+建築設備・熱流体を軸に、式を理解する → 部品を選ぶ → 外部と接続する → 検証して運用する順で学ぶ。各章の実行状態は章内と [STATUS](../reports/STATUS.md) を優先し、HTMLが存在することをシミュレーション成功と解釈しない。
+
+- **初級**: 01 → 02 → 03 → 04 → 05 → 07 → 08 → 10。まずPythonによる解析解比較を自分で実行する。
+- **建築設備実務**: 初級 → 06 → 09 → 11〜16 → 20〜22 → 28〜33。外部ライブラリの版と媒体を固定して比較する。
+- **連成・研究**: 実務 → 23〜27 → 34〜36。誤差・同定・不確かさ・配布条件を記録する。
+
+[HTMLスライド入口](../slides/index.html) / [Hostinger移行](setup/hostinger.md) / [用語集](glossary.md) / [参考文献](references.md)
+
+## 基礎とMSL
+
+1. [全体像と学習経路](chapters/01-learning-path.md)
+2. [実行環境](chapters/02-environment.md)
+3. [Modelica文法](chapters/03-language.md)
+4. [非因果モデリング](chapters/04-acausal.md)
+5. [数値計算](chapters/05-numerics.md)
+6. [モデルの設計](chapters/06-design.md)
+7. [MSL概観](chapters/07-msl.md)
+8. [MSL演習と解析解](chapters/08-basic-models.md)
+9. [FluidとMedia](chapters/09-fluid-media.md)
+10. [建物の熱モデル](chapters/10-building-thermal.md)
+
+## ライブラリとツール選定
+
+11. [Buildings](chapters/11-buildings.md)
+12. [IBPSA](chapters/12-ibpsa.md)
+13. [AixLib](chapters/13-aixlib.md)
+14. [ClaRa](chapters/14-clara.md)
+15. [VCLib等の冷凍空調](chapters/15-vclib.md)
+16. [建築設備ライブラリ比較](chapters/16-library-comparison.md)
+17. [他分野ライブラリ地図](chapters/17-other-domains.md)
+18. [FOSSEEと教材資源](chapters/18-fossee.md)
+19. [IDEの変遷と選定](chapters/19-ide-history.md)
+
+## FMI・SSP・連成
+
+20. [FMIとFMU](chapters/20-fmi.md)
+21. [FMUの生成と検証](chapters/21-fmu-export.md)
+22. [Pythonでの利用](chapters/22-python-fmu.md)
+23. [Rustでの利用](chapters/23-rust.md)
+24. [SSPによる構成](chapters/24-ssp.md)
+25. [連成計算の設計](chapters/25-cosimulation.md)
+26. [OpenFOAMとの連成](chapters/26-openfoam.md)
+27. [Rumoca](chapters/27-rumoca.md)
+
+## 制御・検証・運用
+
+28. [制御設計](chapters/28-controls.md)
+29. [Modbus連携](chapters/29-modbus.md)
+30. [BACnet連携](chapters/30-bacnet.md)
+31. [KNX連携](chapters/31-knx.md)
+32. [統合制御演習](chapters/32-integration.md)
+33. [検証とパラメータ推定](chapters/33-validation.md)
+34. [国内外の既存知財・利用例](chapters/34-ip-cases.md)
+35. [FMUの流通と運用](chapters/35-fmu-distribution.md)
+36. [総合演習と発展](chapters/36-integrated-hvac.md)

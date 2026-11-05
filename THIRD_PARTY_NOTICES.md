@@ -1,0 +1,29 @@
+# 第三者資産・出典・配布条件
+
+確認日: 2026-11-05 UTC。本リポジトリ全体の配布条件は所有者未決定。ここで第三者のライセンスを説明しても、教材全体に同じライセンスを設定したことにはならない。
+
+## 同梱資産
+
+|対象|固定版・所在|配布条件・注意|
+|---|---|---|
+|Mermaid|10.9.3、[mermaid.min.js](slides/assets/mermaid.min.js)|MIT。著作権・許諾・免責の全文は [MERMAID-LICENSE.txt](slides/assets/MERMAID-LICENSE.txt)。ローカル描画に使用|
+
+Mermaidは初期実装時に固定版を取得。資産の版と取得について [基礎検証記録](reports/core-validation.md) を参照。ライセンス表示を削除して再配布しない。本文の図は教材用のMermaid定義であり、第三者資料の図をそのまま転載したものではない。
+
+## 開発・実行時依存（環境そのものは同梱しない）
+
+- Markdown生成: `markdown-it-py==3.0.0` と `mdurl==0.1.2`。固定指定は [requirements-slides.txt](scripts/requirements-slides.txt)。仮想環境はGit追跡対象外。
+- FMI実行: `FMPy==0.3.26` と固定依存は [requirements-fmi.txt](requirements-fmi.txt)。FMPy本体はBSD-2-Clauseで、同梱する第三者要素に追加条件がある。配布元のLICENSE全文を確認し、venvを成果物に含めない。[実行記録と条件](reports/integration-validation.md)。
+- ブラウザ検証: Playwright 1.56.0、取得したChromiumは開発キャッシュに限定。ブラウザ・依存ライブラリ・キャッシュを教材と一緒に再配布しない。実際の検証対象と版は検証報告に記録する。
+
+## 参照FMU
+
+Modelica Association Reference-FMUs v0.0.42を動作確認に使用。BSD-2-Clauseの著作権・許諾・免責全文と取得URL/ハッシュを [連成検証記録](reports/integration-validation.md) に保持している。取得FMU、展開バイナリ、SSPに格納したFMUはキャッシュ/補助配布物として扱い、元の条件を確認せず再配布しない。
+
+FMPyで実行したFeedthroughのCSV/SVGは、この教材が与えた合成入力に対する計算結果。建物の実測値やOpenModelicaから生成した設備FMUの結果ではない。
+
+## 調査資料
+
+公式資料は [参考文献](docs/references.md)、[カタログ](catalog/libraries.json)、担当別出典台帳に記録する。リンク・要約・短い根拠の保存は、ライブラリのソース全体の再配布権を意味しない。外部ライブラリのライセンスはカタログで確認済み範囲と未確認を区別する。教材やflowsheet、気象データ、物性ライブラリの転用条件はそれぞれ個別に確認する。
+
+論文の公開、特許公報の閲覧、ソフトウェア利用許諾、標準の公開は別の条件である。法的利用可否をこの教材だけで断定しない。秘密鍵・APIトークン・設備認証情報は保存しない。
