@@ -16,6 +16,10 @@ Mermaidは初期実装時に固定版を取得。資産の版と取得につい�
 - FMI実行: `FMPy==0.3.26` と固定依存は [requirements-fmi.txt](requirements-fmi.txt)。FMPy本体はBSD-2-Clauseで、同梱する第三者要素に追加条件がある。配布元のLICENSE全文を確認し、venvを成果物に含めない。[実行記録と条件](reports/integration-validation.md)。
 - ブラウザ検証: Playwright 1.56.0、取得したChromiumは開発キャッシュに限定。ブラウザ・依存ライブラリ・キャッシュを教材と一緒に再配布しない。実際の検証対象と版は検証報告に記録する。
 
+## OpenFOAM由来のケース設定
+
+`examples/openfoam/solid-slab/constant/physicalProperties` と `system/fvSchemes`、`system/fvSolution` はOpenFOAM Foundation 12の `tutorials/multiRegion/CHT/heatedDuct` 由来で、単一領域用にlocationを変更したもの。元の著作権ヘッダを保持し、GPL-3.0-or-laterの [OPENFOAM-COPYING全文](examples/openfoam/solid-slab/OPENFOAM-COPYING) を同梱する。出所と変更の記録は [制御・CFD検証](reports/controls-cfd-validation.md) にある。これらの対応ソースはリポジトリで直接閲覧できる。再配布時は対象ファイルと組合せに適用される条件を確認する。これをリポジトリ全体のLICENSE選択とは扱わない。
+
 ## 参照FMU
 
 Modelica Association Reference-FMUs v0.0.42を動作確認に使用。BSD-2-Clauseの著作権・許諾・免責全文と取得URL/ハッシュを [連成検証記録](reports/integration-validation.md) に保持している。取得FMU、展開バイナリ、SSPに格納したFMUはキャッシュ/補助配布物として扱い、元の条件を確認せず再配布しない。

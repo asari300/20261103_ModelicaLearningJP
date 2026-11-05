@@ -1,5 +1,12 @@
 # STATUS — 再開・補完中
 
+## 再開時点（2026-11-05 22:53 UTC）
+
+API利用上限HTTP429で中断した部分変更を保全して再開。親が `python3 scripts/validate_all.py` を再実行し **CORE 33合格・1失敗・0skip**（総合演習hvac_capstone.py未実装）を確認。リンク検査8件は実在directoryリンクにindex.htmlを要求する検査器の問題で修正中。
+Terra3担当でUI/検査器、総合演習/新環境再現、受入指摘のRust/SSP/adapterを補完している。独立受入レビューは [acceptance-review.md](acceptance-review.md) に保存済みだが、記載は前回スナップショットであり、FILES作成済み等の後続変更は別途再検証する。
+保存済みGitHub基準は `cf8fb15483c4c516fcb40af90c6142b6fd409aa4`。現在の未コミット状態を完成とは扱わない。
+
+
 ## 最新チェックポイント（2026-11-05 10:34 UTC）
 
 Rustの公式実FMU実行、FMPyの公式実FMU実行、SSP2.0 XSDと参照検査を親が再実行し合格。カタログ15件、全36章364スライドへ再生成し静的検査0 errors。通常Python24件は23合格+1skip（実FMU別途合格）、Rust4合格+1ignored（実FMU別途合格）。

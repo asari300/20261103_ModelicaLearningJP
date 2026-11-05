@@ -1,5 +1,8 @@
 # ModelicaLearningJP 引き継ぎ
 
+> 最新再開: 2026-11-05 22:53 UTC。HTTP429で中断した変更は保持されている。GitHubには `cf8fb15483c4c516fcb40af90c6142b6fd409aa4` で教材/コード初版までpush済み、remote SHA照合済み。現状は `reports/STATUS.md` 最上部と `reports/acceptance-review.md` を読む。FILES.mdは作成済み。未追跡の `--help` はenvironment.pyに--helpを渡してできた環境JSONの副産物で、成果物ではない。manifest/patchは後続編集で古くなっているので最終再生成必須。以下の記録には以前の到達点が含まれる。
+
+
 ## 1. 目的と到達点
 建築設備・熱流体・冷凍空調を主軸にした日本語36章教材の新規再作成。過去コミットの復元ではなく、`6d6492d` は未確認・未使用。36章/演習とHTML初版、Modelica5モデル、Python数値比較、FMPy例、Rust数値例、制御モック、カタログ初版を作成した。**要求全体は未完了**。最新の合否と残作業は [STATUS](reports/STATUS.md)。
 
