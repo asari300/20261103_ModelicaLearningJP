@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Fetch fixed upstream releases, verify SHA-256, then extract only needed files."""
+import hashlib
+import io
+from pathlib import Path
+import urllib.request
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / 'data/cache/fmi-ssp'
+RELEASES = (
+    ('Reference-FMUs-v0.0.42.zip', 'https://github.com/modelica/Reference-FMUs/releases/download/v0.0.42/Reference-FMUs.zip', 'b6b4a195b9c0f6bdd3459cd949cbb35fc21ee2049d6dab4cb7a3ba7da63b1e97'),
+    ('ssp-standard-v2.0.zip', 'https://codeload.github.com/modelica/ssp-standard/zip/refs/tags/v2.0', '18886b84f7e5814c5c8eed718b5527558d1c01d3153b51402029fb048126f133'),
+)
+FMU_HASH = '97efc93d9317a4f313a7075aac199107416015dfe394407ff341030861914f96'
+
+
+def checked(data, expected, name):
+    got = hashlib.sha256(data).hexdigest()
+    if got != expected:
+        raise ValueError(f'{name}: SHA-256 mismatch: {got}')
+    return data
+
+
+def obtain(name, url, digest):
+    path = CACHE / name
+    if path.exists():
+        return checked(path.read_bytes(), digest, name)
+    with urllib.request.urlopen(url, timeout=60) as response:
+        data = checked(response.read(), digest, name)
+    path.write_bytes(data)
+    return data
+
+
+def main():
+    CACHE.mkdir(parents=True, exist_ok=True)
+    release, schema = [obtain(*entry) for entry in RELEASES]
+    with zipfile.ZipFile(io.BytesIO(release)) as z:
+        fmu = checked(z.read('2.0/Feedthrough.fmu'), FMU_HASH, 'Feedthrough.fmu')
+        (CACHE / 'Feedthrough.fmu').write_bytes(fmu)
+        (CACHE / 'reference-fmus-LICENSE.txt').write_bytes(z.read('LICENSE.txt'))
+    with zipfile.ZipFile(io.BytesIO(fmu)) as z:
+        for name in z.namelist():
+            if name.endswith('/'):
+                continue
+            path = Path(name)
+            if path.is_absolute() or '..' in path.parts or '\\' in name:
+                raise ValueError('unsafe FMU entry')
+            target = CACHE / 'feedthrough' / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(z.read(name))
+    with zipfile.ZipFile(io.BytesIO(schema)) as z:
+        prefix = 'ssp-standard-2.0/schema/'
+        for name in z.namelist():
+            if name.startswith(prefix) and name.endswith('.xsd') and '/' not in name[len(prefix):]:
+                target = CACHE / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(z.read(name))
+        (CACHE / 'ssp-schema-LICENSE.txt').write_bytes(z.read('ssp-standard-2.0/LICENSE.txt'))
+    print('verified hashes and extracted Reference FMU and SSP schemas to', CACHE)
+
+
+if __name__ == '__main__':
+    main()

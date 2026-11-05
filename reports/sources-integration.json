@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://fmi-standard.org/docs/3.0.2/",
+    "status": 200,
+    "bytes": 796389,
+    "sha256": "fb8b39b0a74a9aff8d84a4e15ffce3af3571fb474f2b8af120d9b8382cd5c739",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      "Contents 1. Introduction 1.1. What is new in FMI 3.0 1.1.1. Changes in FMI 3.0.x 1.2. Overview 1.2.1. FMI for Model Exchange (ME) 1.2.2. FMI for Co-Simulation (CS) 1.2.3. FMI for Scheduled Execution (SE) 1.2.4. Feature Overview of the Interface Types 1.3. Properties and Guiding Ideas 1.4. How to Read This Doc",
+      "is new in FMI 3.0 1.1.1. Changes in FMI 3.0.x 1.2. Overview 1.2.1. FMI for Model Exchange (ME) 1.2.2. FMI for Co-Simulation (CS) 1.2.3. FMI for Scheduled Execution (SE) 1.2.4. Feature Overview of the Interface Types 1.3. Properties and Guiding Ideas 1.4. How to Read This Document 2. Common Concepts 2.1. Mathe",
+      "n FMI 3.0.x 1.2. Overview 1.2.1. FMI for Model Exchange (ME) 1.2.2. FMI for Co-Simulation (CS) 1.2.3. FMI for Scheduled Execution (SE) 1.2.4. Feature Overview of the Interface Types 1.3. Properties and Guiding Ideas 1.4. How to Read This Document 2. Common Concepts 2.1. Mathematical Notation 2.2. General Mech"
+    ]
+  },
+  {
+    "url": "https://ssp-standard.org/docs/2.0/",
+    "status": 200,
+    "bytes": 291819,
+    "sha256": "fee97c40882e0fbaca5e440728dda5d763176dac6a1464def99386d780a6bd5f",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      " since those issues are not addressed in the ZIP specification. ] The ZIP archive MUST contain an entry named SystemStructure.ssd at root level, containing a valid System Structure Description, as specified in Chapter 5 . Optionally the ZIP archive MAY contain multiple SSD file entries at root level, each wit",
+      " 5.2.1.1. ConnectorGeometry 5.2.2. ElementGeometry 5.2.3. ParameterBindings 5.2.3.1. ParameterValues 5.2.3.2. ParameterMapping 5.3. System 5.3.1. Elements 5.3.2. Connections 5.3.2.1. Allowed Connections 5.3.2.2. ConnectionGeometry 5.3.3. SignalDictionaries 5.3.4. SystemGeometry 5.3.5. GraphicalElements 5.3.5."
+    ]
+  },
+  {
+    "url": "https://fmpy.readthedocs.io/en/latest/",
+    "status": 200,
+    "bytes": 5068,
+    "sha256": "68849104e3e799d79afdb851524764fc2ab66fb7606bf561f4124287ee68bf23",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": "<!DOCTYPE html> <!--[if IE 8]><html class=\"no-js lt-ie9\" lang=\"en\" > <![endif]--> <!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en\" > <!--<![endif]--> <head>   <meta charset=\"ut"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/main/LICENSE.txt",
+    "status": 200,
+    "bytes": 7701,
+    "sha256": "218ffc61af5ce78406a34e87a344878b681b9ec1c1cbe0e5768f05f7f8e3eabb",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      "FMPy ==== FMPy is released under the 2-Clause BSD license: Copyright (c) 2017-2025 Dassault Systemes. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the f"
+    ]
+  },
+  {
+    "url": "https://openfoam.org/release/12/",
+    "status": 200,
+    "bytes": 113282,
+    "sha256": "9c514f6e33d5c1b278f28cc0ef4338c6706296fd54d233db0f7131a5dfb2ea4f",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      "openfoam.org/?p=8513\"],\"name\":\"OpenFOAM 12 Released | OpenFOAM Foundation | OpenFOAM\",\"description\":\"OpenFOAM version 12 brings better multi-region simulation, particle code, parallel decomposition, redistribution, load balancing, new boundary conditions, units, e.g. [bar], and unit conversion and packaging f"
+    ]
+  },
+  {
+    "url": "https://www.modbus.org/introduction-to-modbus",
+    "status": 200,
+    "bytes": 143606,
+    "sha256": "a074bd6af0656a66b21fed9202f8e5937044e5f18ffcaaebb833712414d099f1",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      " each) 02 Read one or more PLC input ``contacts'' (1 bit each) 03 Read one or more PLC ``holding'' registers (16 bits each) 04 Read one or more PLC analog input registers (16 bits each) 05 Write (force) a single PLC output ``coil'' (1 bit) 06 Write (preset) a single PLC ``holding'' register (16 bits) 15 Write"
+    ]
+  },
+  {
+    "url": "https://bacnet.org/",
+    "error": "HTTP Error 403: Forbidden",
+    "checked_at": "2026-11-05 UTC"
+  },
+  {
+    "url": "https://www.knx.org/knx-en/for-professionals/technology/",
+    "status": 200,
+    "bytes": 1211812,
+    "sha256": "d9b796c54c73085e809c9cb6e945db7fd530d8f38e0b5120943105cc571de509",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\">   <head>     <meta charset=\"utf-8\" /> <link rel=\"shortlink\" href=\"http://www.knx.org/\" /> <link rel=\"canonical\" href=\"http://www.knx.org/"
+  },
+  {
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "status": 200,
+    "bytes": 55998,
+    "sha256": "e3fc7f4e1db60f35be5bf71f915af51863b2ad0ccc5dd0e78debf4ce57e966a5",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": "<!DOCTYPE HTML> <html lang=\"en\" class=\"light sidebar-visible\" dir=\"ltr\">     <head>         <!-- Book generated using mdBook -->         <meta charset=\"UTF-8\">         <title>What "
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/main/src/fmpy/simulation.py",
+    "status": 200,
+    "bytes": 51816,
+    "sha256": "b5e090482904e9fc051f0ab583643f085fbcb009e748966a17985c4f8bdaa07a",
+    "checked_at": "2026-11-05 UTC",
+    "evidence_excerpt": [
+      "alues) self._append_reshaped(row, values, shapes) self.rows.append(tuple(row)) def result(self): \"\"\" Return a structured NumPy array with the recorded results \"\"\" arr = np.array(self.rows, dtype=np.dtype(self.cols)) info_arr = arr.view(SimulationResult) info_arr.modelDescription = self.modelDescription return"
+    ]
+  }
+]

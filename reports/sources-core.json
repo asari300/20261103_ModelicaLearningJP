@@ -1,0 +1,11 @@
+{
+  "scope": "chapters 01-10",
+  "checked_at": "2026-11-05T09:15:25Z",
+  "retrieval": "curl -L, HTTP 200, official full HTML downloaded to temporary files; snippets not used",
+  "sources": [
+    {"id": 1, "url": "https://specification.modelica.org/maint/3.6/", "title": "Modelica Language Specification 3.6", "http_status": 200, "bytes": 78477},
+    {"id": 2, "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html", "title": "Modelica Fluid Users Guide, MSL 4.0.0", "http_status": 200, "bytes": 42914},
+    {"id": 3, "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html", "title": "OpenModelica OMEdit User's Guide", "http_status": 200, "bytes": 162527}
+  ],
+  "note": "Citation helper was unavailable in SSH backend; this is a manually scoped ledger, not a helper-produced ledger."
+}

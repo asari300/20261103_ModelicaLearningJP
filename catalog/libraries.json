@@ -1,0 +1,460 @@
+[
+  {
+    "id": "buildings",
+    "name": "Buildings",
+    "category": "建築 HVAC 地域熱",
+    "implementation_language": "Modelica",
+    "purpose": "建物設備と制御",
+    "official_url": "https://github.com/lbl-srg/modelica-buildings",
+    "repository_url": "https://github.com/lbl-srg/modelica-buildings",
+    "documentation_url": null,
+    "license": "BSD-3-Clause（法務ファイル要確認）",
+    "version_checked": "14.0.0（README release）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.1.0（開発版15.0.0宣言）",
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "HVAC・熱・制御"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "ibpsa",
+    "name": "IBPSA",
+    "category": "建築 地域熱",
+    "implementation_language": "Modelica",
+    "purpose": "共通建物エネルギーモデル",
+    "official_url": "https://github.com/ibpsa/modelica-ibpsa",
+    "repository_url": "https://github.com/ibpsa/modelica-ibpsa",
+    "documentation_url": null,
+    "license": "修正BSD（追加条項要確認）",
+    "version_checked": "4.0.0（開発版package）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.1.0（開発版宣言）",
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "複数ライブラリに共有"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "aixlib",
+    "name": "AixLib",
+    "category": "建築 HVAC 地区",
+    "implementation_language": "Modelica",
+    "purpose": "建物と設備の性能評価",
+    "official_url": "https://github.com/RWTH-EBC/AixLib",
+    "repository_url": "https://github.com/RWTH-EBC/AixLib",
+    "documentation_url": null,
+    "license": "BSD-3-Clause（法務ファイル要確認）",
+    "version_checked": "3.0.1（開発版package）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.0.0（開発版宣言）",
+    "supported_tools": null,
+    "dependencies": [
+      "SDF 0.4.4",
+      "Modelica_DeviceDrivers 2.1.1"
+    ],
+    "fmi_support_evidence": null,
+    "strengths": [
+      "建物と地区"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "clara",
+    "name": "ClaRa",
+    "category": "プラント 蒸気",
+    "implementation_language": "Modelica",
+    "purpose": "発電プラントのRankineサイクル",
+    "official_url": "https://github.com/ClaRaLibrary/ClaRa",
+    "repository_url": "https://github.com/ClaRaLibrary/ClaRa",
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "発電プラント"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://api.github.com/repos/ClaRaLibrary/ClaRa"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "vclib",
+    "name": "VCLib（X-HD）",
+    "category": "冷凍 ヒートポンプ",
+    "implementation_language": "Modelica",
+    "purpose": "蒸気圧縮の動的モデル",
+    "official_url": "https://github.com/RWTH-EBC/X-HD",
+    "repository_url": "https://github.com/RWTH-EBC/X-HD",
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": "開発中（README記載）",
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "冷媒からシステムまでの動的モデル"
+    ],
+    "limitations": [
+      "開発中、実行未検証"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md"
+    ],
+    "verification_status": "公式 README を確認、動作未検証"
+  },
+  {
+    "id": "vclibpy",
+    "name": "VCLibPy",
+    "category": "冷凍 ヒートポンプ 物性",
+    "implementation_language": "Python",
+    "purpose": "蒸気圧縮の定常設計",
+    "official_url": "https://github.com/RWTH-EBC/vclibpy",
+    "repository_url": "https://github.com/RWTH-EBC/vclibpy",
+    "documentation_url": null,
+    "license": "BSD-3-Clause（README記載）",
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": [
+      "CoolProp または REFPROP（任意）"
+    ],
+    "fmi_support_evidence": null,
+    "strengths": [
+      "定常サイクル"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "chemical",
+    "name": "Chemical（Mateják）",
+    "category": "化学 物性 蓄電池",
+    "implementation_language": "Modelica",
+    "purpose": "化学反応と熱力学",
+    "official_url": "https://github.com/modelica-3rdparty/Chemical",
+    "repository_url": "https://github.com/modelica-3rdparty/Chemical",
+    "documentation_url": null,
+    "license": "BSD-3-Clause",
+    "version_checked": "2.0（README記載）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.0（README記載）",
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "反応・溶液"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "omchemsim",
+    "name": "OMChemSim",
+    "category": "化学 プロセス",
+    "implementation_language": "Modelica",
+    "purpose": "化学プロセスflowsheet",
+    "official_url": "https://github.com/FOSSEE/OMChemSim",
+    "repository_url": "https://github.com/FOSSEE/OMChemSim",
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "プロセス構成"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "id": "msl",
+    "name": "Modelica Standard Library",
+    "category": "電気 電力 機械 熱 流体 制御",
+    "implementation_language": "Modelica",
+    "purpose": "汎用物理部品",
+    "official_url": "https://github.com/modelica/ModelicaStandardLibrary",
+    "repository_url": "https://github.com/modelica/ModelicaStandardLibrary",
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "strengths": [
+      "多領域の共通基盤"
+    ],
+    "limitations": [
+      "この作業環境での実行未確認"
+    ],
+    "first_example": null,
+    "sources": [
+      "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md"
+    ],
+    "verification_status": "一次資料の本文または提供APIを確認；動作未検証"
+  },
+  {
+    "documentation_url": null,
+    "license": "Modelica License 2",
+    "version_checked": "2.0.0（2024-05-07、README）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.0.0（2.0.0宣言）",
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "powersystems",
+    "name": "PowerSystems",
+    "category": "電力 電気 風力",
+    "implementation_language": "Modelica",
+    "purpose": "AC/DC 電力系統の過渡・定常モデル",
+    "official_url": "https://github.com/modelica-3rdparty/PowerSystems",
+    "strengths": [
+      "AC・DC・可変周波数"
+    ],
+    "limitations": [
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/modelica-3rdparty/PowerSystems",
+    "sources": [
+      "https://raw.githubusercontent.com/modelica-3rdparty/PowerSystems/master/README.md"
+    ]
+  },
+  {
+    "documentation_url": "https://virtual-fcs.github.io/VirtualFCS/",
+    "license": "MIT（README）",
+    "version_checked": "3.0.1（README）",
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": "4.1.0（開発README）",
+    "supported_tools": [
+      "OpenModelica 1.20–1.27（READMEの記載、1.24 win64を常用テスト）"
+    ],
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "virtualfcs",
+    "name": "VirtualFCS",
+    "category": "水素 燃料電池 蓄電池 車両",
+    "implementation_language": "Modelica",
+    "purpose": "水素・ハイブリッドエネルギー系の動的モデル",
+    "official_url": "https://github.com/Virtual-FCS/VirtualFCS",
+    "strengths": [
+      "燃料電池・蓄電池・電解槽"
+    ],
+    "limitations": [
+      "他OSの継続テストは限定的",
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/Virtual-FCS/VirtualFCS",
+    "sources": [
+      "https://raw.githubusercontent.com/Virtual-FCS/VirtualFCS/master/README.md"
+    ]
+  },
+  {
+    "documentation_url": "https://zeta-plusplus.github.io/AircraftDynamics/",
+    "license": "GPL-3.0（README）",
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": [
+      "PropulsionSystem",
+      "FluidSystemComponents"
+    ],
+    "fmi_support_evidence": null,
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "aircraftdynamics",
+    "name": "AircraftDynamics",
+    "category": "航空 機械 飛行力学",
+    "implementation_language": "Modelica",
+    "purpose": "翼・機体の空力と飛行力学",
+    "official_url": "https://github.com/zeta-plusplus/AircraftDynamics",
+    "strengths": [
+      "空力と点質量飛行"
+    ],
+    "limitations": [
+      "READMEは6自由度剛体部品を未完成と記述",
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/zeta-plusplus/AircraftDynamics",
+    "sources": [
+      "https://raw.githubusercontent.com/zeta-plusplus/AircraftDynamics/master/README.md"
+    ]
+  },
+  {
+    "documentation_url": null,
+    "license": "CC BY-NC-ND 4.0（README。非商用・改変物制限）",
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": [
+      "Dymola 2026x Refresh 1",
+      "OpenModelica 1.27.0 64-bit（開発者報告）"
+    ],
+    "dependencies": [
+      "Credibility",
+      "PlanarMechanics",
+      "SMArtInt",
+      "VehicleInterfaces"
+    ],
+    "fmi_support_evidence": null,
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "vdcworkbench",
+    "name": "VDCWorkbench",
+    "category": "車両 蓄電池 機械 電気 制御",
+    "implementation_language": "Modelica",
+    "purpose": "車両ダイナミクスとエネルギー管理の制御研究",
+    "official_url": "https://github.com/DLR-VSDC/VDCWorkbench",
+    "strengths": [
+      "車両運動・電動化・制御"
+    ],
+    "limitations": [
+      "source-availableであり一般的なオープンソース条件ではない",
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/DLR-VSDC/VDCWorkbench",
+    "sources": [
+      "https://raw.githubusercontent.com/DLR-VSDC/VDCWorkbench/main/README.md"
+    ]
+  },
+  {
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": "READMEはCo-Simulation FMUのみと明記、FMI版未確認",
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "modelicagym",
+    "name": "ModelicaGym",
+    "category": "制御 最適化 強化学習 FMI",
+    "implementation_language": "Python",
+    "purpose": "FMUをGymの環境に接続し強化学習する",
+    "official_url": "https://github.com/ucuapps/modelicagym",
+    "strengths": [
+      "CartPoleを用いた強化学習"
+    ],
+    "limitations": [
+      "ModelicaライブラリではなくPythonツール",
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/ucuapps/modelicagym",
+    "sources": [
+      "https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md"
+    ]
+  },
+  {
+    "documentation_url": null,
+    "license": null,
+    "version_checked": null,
+    "checked_at": "2026-11-05",
+    "maintenance_status": null,
+    "msl_version": null,
+    "supported_tools": null,
+    "dependencies": null,
+    "fmi_support_evidence": null,
+    "first_example": null,
+    "verification_status": "公式README本文を確認；ローカル動作未検証",
+    "id": "htse",
+    "name": "CEA HTSE",
+    "category": "水素 電解 熱 電気",
+    "implementation_language": "Modelica",
+    "purpose": "高温水蒸気電解と熱電気流体系のモデル",
+    "official_url": "https://github.com/CEA-Liten/HTSE",
+    "strengths": [
+      "TANDEMの高温電解モデル"
+    ],
+    "limitations": [
+      "仮定・温度範囲・実行環境を要確認",
+      "ローカル実行未検証"
+    ],
+    "repository_url": "https://github.com/CEA-Liten/HTSE",
+    "sources": [
+      "https://github.com/CEA-Liten/HTSE"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+// Run from repository root: omc examples/modelica/ModelicaLearningJP/check.mos
+// Not executed in the authoring environment; inspect each result and diagnostic.
+loadModel(Modelica, {"4.0.0"});
+getErrorString();
+loadFile("examples/modelica/ModelicaLearningJP/package.mo");
+getErrorString();
+checkModel(ModelicaLearningJP.RC);
+getErrorString();
+checkModel(ModelicaLearningJP.SpringMass);
+getErrorString();
+checkModel(ModelicaLearningJP.HeatCapacity);
+getErrorString();
+checkModel(ModelicaLearningJP.RoomControl);
+getErrorString();
+checkModel(ModelicaLearningJP.FluidCircuit);
+getErrorString();
+checkModel(ModelicaLearningJP.RCComponents);
+getErrorString();
+checkModel(ModelicaLearningJP.SpringMassComponents);
+getErrorString();
+checkModel(ModelicaLearningJP.HeatCapacityComponents);
+getErrorString();
+simulate(ModelicaLearningJP.RC, stopTime=5);
+getErrorString();
+simulate(ModelicaLearningJP.SpringMass, stopTime=20);
+getErrorString();
+simulate(ModelicaLearningJP.HeatCapacity, stopTime=600);
+getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400);
+getErrorString();
+simulate(ModelicaLearningJP.FluidCircuit, stopTime=10);
+getErrorString();
+simulate(ModelicaLearningJP.RCComponents, stopTime=5);
+getErrorString();
+simulate(ModelicaLearningJP.SpringMassComponents, stopTime=20);
+getErrorString();
+simulate(ModelicaLearningJP.HeatCapacityComponents, stopTime=600);
+getErrorString();

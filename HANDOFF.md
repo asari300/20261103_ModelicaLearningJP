@@ -32,7 +32,7 @@ python3 examples/python/basics.py
 python3 -m unittest discover -s tests -v
 cargo test --manifest-path examples/rust/Cargo.toml
 python3 scripts/build_slides.py
-python3 scripts/build_catalog.py
+python3 scripts/build_catalog.py build
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 

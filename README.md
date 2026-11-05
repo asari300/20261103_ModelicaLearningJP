@@ -48,7 +48,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r scripts/requirements-slides.txt
 python3 scripts/build_slides.py
-python3 scripts/build_catalog.py
+python3 scripts/build_catalog.py build
 ```
 
 Linuxディストリビューションによってはvenv/ensurepipが別パッケージ。導入権限がない場合は [実行記録](reports/integration-validation.md) の代替手順と、VM管理者が用意するPython環境を検討する。システムPythonへ無条件にpip導入しない。

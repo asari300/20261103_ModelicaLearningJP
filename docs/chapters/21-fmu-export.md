@@ -1,0 +1,43 @@
+# 21 ModelicaからFMUを生成する
+
+## 学習目標・前提・時間
+目的はModelicaからFMUを生成するの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
+
+## 原理と用語
+熱容量モデル C dT/dt = G(Tenv−T)+Q をCSとしてexportする。CはJ/K、GはW/K、TはK、QはWである。初期温度は293.15 Kに固定した。
+
+## 適用時の判断
+定常点は T∞=Tenv+Q/G、時定数は C/G=100 s。一定入力の解析解とFMU結果を比較し、初期値と出力時刻を揃える。現環境にomcはなく生成・比較は未実施。
+
+## データの流れ
+```mermaid
+flowchart LR
+  A[入力と単位の確認] --> B[モデル・変換]
+  B --> C[出力と品質]
+  C --> D[残差・範囲の確認]
+```
+入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
+
+## コードと具体例
+熱モデルの定常温度は `T_ss = Tenv + Q/G`、時定数は `tau=C/G` [s]。定数入力なら `T(t)=T_ss+(T(0)-T_ss) exp(-t/tau)` と比較できる。温度はK、熱入力QはW、GはW/K、CはJ/K。これらを混ぜて摂氏との差分を絶対温度と扱わない。
+
+```sh
+cd examples/fmi
+omc export.mos
+```
+[モデル](../../examples/fmi/ThermalPlant.mo)をFMI 2 CSとして出力する手順。OpenModelicaのインストールと結果の実測は別の検証項目で、出力だけでは解の正しさは証明できない。
+
+## 実行と期待値
+`omc --version` の後、上のexportを実施し、生成FMUのmodelDescriptionと定常解・時定数を照合する。
+
+## エラーと対処
+`omc: command not found`はコンパイラ未導入。失敗をFMU生成成功と記録しない。
+
+## 演習
+Q=100 W、Tenv=293.15 Kの定常温度は？ ヒント: 対象の入力と符号を上の定義に戻す。
+
+## 解答・評価
+303.15 K。 根拠と単位を説明できたかを評価する。
+
+## 制約と一次出典
+確認日2026-11-05 UTC、対象: OpenModelica版未確認。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。

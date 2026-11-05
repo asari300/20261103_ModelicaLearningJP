@@ -1,0 +1,10 @@
+// Run from the directory containing an independently obtained Buildings tree.
+// This example assumes Buildings/Buildings/package.mo exists relative to cwd.
+loadModel(Modelica);
+getErrorString();
+loadFile("Buildings/Buildings/package.mo");
+getErrorString();
+checkModel(Buildings.Examples.SimpleHouse);
+getErrorString();
+simulate(Buildings.Examples.SimpleHouse, stopTime=86400, numberOfIntervals=1440);
+getErrorString();

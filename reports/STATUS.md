@@ -1,5 +1,12 @@
 # STATUS — 再開・補完中
 
+## 最新チェックポイント（2026-11-05 10:34 UTC）
+
+Rustの公式実FMU実行、FMPyの公式実FMU実行、SSP2.0 XSDと参照検査を親が再実行し合格。カタログ15件、全36章364スライドへ再生成し静的検査0 errors。通常Python24件は23合格+1skip（実FMU別途合格）、Rust4合格+1ignored（実FMU別途合格）。
+ただし**ページ移動後のMermaidが16×16に潰れる不具合を親のスクリーンショット確認で発見**。既存ブラウザ4テスト合格だけでは完成ではない。詳細は[統合検証](validation.md)。
+次のTerra3担当は制御/CFD、セットアップ/引継ぎscript、基礎本文補完。UI追加修正は次の優先作業。今回は教材/コード初版もGitHubへチェックポイント保存する。以下の表は前回再開時点の履歴であり、最新の検証はこの節とvalidationを優先。
+
+
 更新: 2026-11-05 10:23 UTC以降。新規再作成。過去成果物の実績は継承しない。
 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`、branch `rebuild/terra`。
 初期コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`。

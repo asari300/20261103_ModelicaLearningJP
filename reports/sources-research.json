@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "title": "Buildings",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "This is the development site for the Modelica _Buildings_ library and its user guide.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "IBPSA",
+      "url": "https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "This library is typically not used directly by end-users.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "AixLib",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "**AixLib** is a Modelica model library for building performance simulations.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "ClaRa",
+      "url": "https://api.github.com/repos/ClaRaLibrary/ClaRa",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 5,
+      "title": "VCLibPy",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "It enables use of RefProp and CoolProp as well as different compressors, heat exchangers and flowsheet configurations for heat pumps and chillers.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Chemical",
+      "url": "https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 7,
+      "title": "OMChemSim",
+      "url": "https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "OMChemSim is currently developed and maintained by Prof. Kannan M Moudgalya's research group FOSSEE at Indian Institute of Technology Bombay.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Rumoca",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md",
+      "accessed": "2026-11-05",
+      "quotes": [
+        {
+          "text": "Rumoca is a modern **Modelica compiler and symbolic interoperability platform** written in Rust.",
+          "added": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "BOPTEST",
+      "url": "https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 10,
+      "title": "MSL",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 11,
+      "title": "FMI",
+      "url": "https://fmi-standard.org",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 12,
+      "title": "Modelica libraries",
+      "url": "https://modelica.org/libraries",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 13,
+      "title": "VCLib author bibliography",
+      "url": "https://www.ltt.rwth-aachen.de/cms/ltt/forschung/publikationen/~ivor/details?file=848010&lidx=1",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 14,
+      "title": "VCLib DOI metadata",
+      "url": "https://api.crossref.org/works/10.1002/cae.22540",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 15,
+      "title": "Spawn DOE",
+      "url": "https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 16,
+      "title": "CN113591280A patent mirror",
+      "url": "https://patents.google.com/patent/CN113591280A/en",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 17,
+      "title": "Japanese Modelica Conference",
+      "url": "https://modelica.org/events/modelica2018japan",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 18,
+      "title": "Buildings package",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 19,
+      "title": "AixLib package",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 20,
+      "title": "IBPSA package",
+      "url": "https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 21,
+      "title": "OMChemSim docs",
+      "url": "https://omchemsim.readthedocs.io/en/latest",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 22,
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md",
+      "title": "RWTH X-HD: VCLib",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 23,
+      "title": "PowerSystems README",
+      "url": "https://raw.githubusercontent.com/modelica-3rdparty/PowerSystems/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 24,
+      "title": "VDCWorkbench README",
+      "url": "https://raw.githubusercontent.com/DLR-VSDC/VDCWorkbench/main/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 25,
+      "title": "AircraftDynamics README",
+      "url": "https://raw.githubusercontent.com/zeta-plusplus/AircraftDynamics/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 26,
+      "title": "VirtualFCS README",
+      "url": "https://raw.githubusercontent.com/Virtual-FCS/VirtualFCS/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 27,
+      "title": "ModelicaGym README",
+      "url": "https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 28,
+      "title": "CEA HTSE",
+      "url": "https://github.com/CEA-Liten/HTSE",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 29,
+      "title": "Reference FMUs README",
+      "url": "https://raw.githubusercontent.com/modelica/Reference-FMUs/main/README.md",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 30,
+      "title": "2016 Japanese Modelica Conference proceedings",
+      "url": "https://ep.liu.se/en/conference-issue.aspx?issue=124&series=ecp",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 31,
+      "title": "DLR VDCWorkbench 2025 paper",
+      "url": "https://elib.dlr.de/222189/",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 32,
+      "title": "Yamakaji 2016 paper",
+      "url": "https://ep.liu.se/en/conference-article.aspx?series=ecp&issue=124&Article_No=1",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 33,
+      "title": "Modelon open source",
+      "url": "https://www.modelon.com/open-source/",
+      "accessed": "2026-11-05"
+    },
+    {
+      "id": 34,
+      "title": "Modelon 2020 annual report",
+      "url": "https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf",
+      "accessed": "2026-11-05"
+    }
+  ]
+}

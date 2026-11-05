@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ssd:SystemStructureDescription xmlns:ssd="http://ssp-standard.org/SSP1/SystemStructureDescription" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" version="2.0" name="TwoFeedthrough">
+  <ssd:System name="root">
+    <ssd:Elements>
+      <ssd:Component name="first" source="resources/Feedthrough.fmu">
+        <ssd:Connectors>
+          <ssd:Connector name="Float64_continuous_output" kind="output"><ssc:Real/></ssd:Connector>
+        </ssd:Connectors>
+        <ssd:ParameterBindings><ssd:ParameterBinding source="resources/parameters.ssv"><ssd:ParameterMapping source="resources/mapping.ssm"/></ssd:ParameterBinding></ssd:ParameterBindings>
+      </ssd:Component>
+      <ssd:Component name="second" source="resources/Feedthrough.fmu">
+        <ssd:Connectors>
+          <ssd:Connector name="Float64_continuous_input" kind="input"><ssc:Real/></ssd:Connector>
+        </ssd:Connectors>
+      </ssd:Component>
+    </ssd:Elements>
+    <ssd:Connections><ssd:Connection startElement="first" startConnector="Float64_continuous_output" endElement="second" endConnector="Float64_continuous_input"/></ssd:Connections>
+  </ssd:System>
+</ssd:SystemStructureDescription>
