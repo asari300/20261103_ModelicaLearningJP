@@ -2,7 +2,7 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-> 作成・検証中。36章の初版とスライドは存在するが、未実装・未検証テーマが残る。合否と残作業は [STATUS](reports/STATUS.md) を参照。Modelica/CFDの実行結果をPythonやモックの成功で代用しない。
+> 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は [STATUS](reports/STATUS.md) / [検証報告](reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
 ## 直接読む
 
@@ -56,11 +56,36 @@ Linuxディストリビューションによってはvenv/ensurepipが別パッ�
 ## 検証の入口
 
 ```sh
-python3 -m unittest discover -s tests -v
-cargo test --manifest-path examples/rust/Cargo.toml
+sh scripts/setup.sh
+PYTHON=.venv/bin/python sh scripts/validate_all.sh
+python3 scripts/validate_repository.py
+cargo test --manifest-path examples/rust/Cargo.toml --locked
 ```
 
-任意FMUがない場合は実FMUテストがskipになる。開発中は未完成テストが失敗する場合もあり、skipや失敗を合格に含めない。FMPy環境は [requirements-fmi.txt](requirements-fmi.txt)、基礎・UI・連成の実行履歴は [基礎記録](reports/core-validation.md) と [連成記録](reports/integration-validation.md) を参照。
+コアと任意FMI/SSP/browserを分離し、要求したテストがskipになった場合は成功と扱わない。素の `unittest discover` は任意テストも列挙するため、依存がないとskipを含む。以下はFMPy固定依存を導入した仮想環境で、信頼済み公式FMUを取得して実行する任意手順。
+
+```sh
+.venv/bin/python -m pip install -r requirements-fmi.txt
+python3 scripts/fetch_reference_fmu.py
+REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python scripts/validate_all.py --fmi --ssp
+.venv/bin/python examples/ssp/build_ssp.py data/cache/fmi-ssp/two-feedthrough.ssp
+.venv/bin/python examples/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two-feedthrough.ssp
+REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path examples/rust/Cargo.toml --locked -- --include-ignored
+```
+
+SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。OpenModelicaでの設備FMU生成は未実行。[検証報告](reports/validation.md)で実行コマンド・日時・版・制約を確認する。
+
+## 総合演習・移行
+
+```sh
+python3 examples/python/hvac_capstone.py data/hvac
+python3 examples/python/parameter_sweep.py data/hvac/sweep.csv
+python3 scripts/handoff.py verify
+```
+
+総合例は合成外気・負荷と1R1C室、固定COPのヒートポンプ近似で制御を比較し、CSV/SVGを出す。[36章](docs/chapters/36-integrated-hvac.md)に変数・単位・評価基準・限界を記載。実機性能マップや冷媒サイクルの計算ではない。
+
+[全ファイル案内](FILES.md)からコード・XML・データ・移行ファイルへ直接たどれる。manifestは編集後に古くなるため、再生成・復元方法は [HANDOFF](HANDOFF.md) に従う。
 
 ## 安全・配布条件
 

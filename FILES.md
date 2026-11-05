@@ -64,6 +64,16 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [handoff/manifest.json](handoff/manifest.json) / [handoff/worktree.patch](handoff/worktree.patch): 移行用の生成物。編集後は必ず再生成する。
 - [CONTRIBUTING.md](CONTRIBUTING.md) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): 共同作業・安全・配布条件。
 
+## 総合例と追加アダプタ
+
+- [hvac_capstone.py](examples/python/hvac_capstone.py): 1R1C室と固定COP、3制御方式を同じ合成入力で比較。
+- [parameter_sweep.py](examples/python/parameter_sweep.py): 成功値と失敗理由をCSVに分離して保存。
+- [ompython_example.py](examples/python/ompython_example.py): OpenModelica API呼出例。omc未導入のため未実行。
+- [data/hvac/](data/hvac/): 総合例の時系列・電力量/快適性・保存残差とSVG。
+- [controls/adapters.py](examples/controls/adapters.py): KNX DPT9 codec、BACnet priority mock、Modbus値からFMU変数への単位写像。
+- [openfoam/file_adapter.py](examples/openfoam/file_adapter.py): 独自JSONの熱流/面積から0D更新と境界温度JSON書出し。OpenFOAM固有fieldとの接続ではない。
+- [受入指摘への対応](reports/acceptance-fixes.md) / [総合演習検証](reports/repro-capstone-validation.md) / [UI再検証](reports/ui-final-validation.md): 検証と残課題。
+
 ## Gitに含めないもの
 
 `.venv*`、`data/cache/`、`target/`、ブラウザ取得物とスクリーンショット、調査用全文取得キャッシュ、使い捨て編集スクリプト、秘密情報。キャッシュの存在を新環境の前提にせず、任意依存の取得コマンドを使う。テスト生成物は検証報告と区別する。

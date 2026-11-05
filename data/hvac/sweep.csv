@@ -1,0 +1,5 @@
+resistance_k_per_kw,status,energy_kwh,error
+1.0,ok,48.0,
+2.0,ok,47.85515137841354,
+3.0,ok,38.21224393023872,
+-1.0,error,,resistance must be finite and positive

@@ -47,7 +47,7 @@ fn run(root:&Path)->Result<(),String> {
         status("set real",set(c,&7,1,&2.0))?;
         status("doStep",step(c,0.0,1.0,1))?;
         let mut value=0.0; status("get real",get(c,&8,1,&mut value))?;
-        if (value-2.0).abs()>1e-12 { return Err(format!("wrong output {value}")); }
+        if !value.is_finite() || (value-2.0).abs()>1e-12 { return Err(format!("wrong output {value}")); }
         println!("t=1 output={value}"); status("terminate",terminate(c))?;
     }
     drop(instance); drop(lib); Ok(())

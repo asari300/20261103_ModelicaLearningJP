@@ -1,5 +1,12 @@
 # STATUS — 再開・補完中
 
+## 検証チェックポイント（2026-11-05 23:00 UTC）
+
+36章379スライド生成、静的リンク/構造検査0 errors。親の実行でPython core44/FMI2/SSP2、Rust実FMU込み6テストが合格し、SSP2.0 XSDも合格。総合演習の288行CSV/SVGとパラメータ掃引を生成した。
+ブラウザは全36章36図の画面/印刷寸法を通過したが、4種図の遷移テストに1回の寸法0競合があり、連続実行を含む修正・再検証中。新しい実FMU結合テストがcoreへ混入する分類も修正中で、新環境core合格はまだ最終確定しない。
+OpenFOAM固有field接続、設備FMU閉ループ、KNX/BACnet通信などは未実装・未検証として残る。新規JSON adapter/codec/mock・公式Feedthrough結合の成功と区別する。詳細は [受入対応](acceptance-fixes.md)。
+
+
 ## 再開時点（2026-11-05 22:53 UTC）
 
 API利用上限HTTP429で中断した部分変更を保全して再開。親が `python3 scripts/validate_all.py` を再実行し **CORE 33合格・1失敗・0skip**（総合演習hvac_capstone.py未実装）を確認。リンク検査8件は実在directoryリンクにindex.htmlを要求する検査器の問題で修正中。

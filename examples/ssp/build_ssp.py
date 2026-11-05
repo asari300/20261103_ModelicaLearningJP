@@ -46,15 +46,23 @@ def validate(archive, xsd=False):
                 if (v is None or v.get('causality') != connector.get('kind') or v.find('Real') is None
                         or connector.find('{http://ssp-standard.org/SSP1/SystemStructureCommon}Real') is None):
                     raise ValueError('connector does not match FMU')
+                fmu_unit = v.find('Real').get('unit')
+                connector_unit = connector.find('{http://ssp-standard.org/SSP1/SystemStructureCommon}Real').get('unit')
+                if fmu_unit != connector_unit:
+                    raise ValueError('connector unit does not match FMU (including unspecified)')
         connections = list(ssd.iter(SSD+'Connection'))
         if not connections:
             raise ValueError('missing connection')
         for con in connections:
+            units = []
             for prefix, kind in [('start', 'output'), ('end', 'input')]:
                 c = components.get(con.get(prefix+'Element'))
                 matches = [] if c is None else [x for x in c.iter(SSD+'Connector') if x.get('name') == con.get(prefix+'Connector') and x.get('kind') == kind]
                 if len(matches) != 1:
                     raise ValueError('invalid connection endpoint')
+                units.append(matches[0].find('{http://ssp-standard.org/SSP1/SystemStructureCommon}Real').get('unit'))
+            if units[0] != units[1]:
+                raise ValueError('connection unit mismatch')
         bindings = list(ssd.iter(SSD+'ParameterBinding'))
         if len(bindings) != 1 or bindings[0].get('source') != FILES[2]:
             raise ValueError('invalid parameter binding')

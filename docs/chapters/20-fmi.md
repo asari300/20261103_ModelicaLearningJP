@@ -27,7 +27,7 @@ with zipfile.ZipFile('data/cache/fmi-ssp/Feedthrough.fmu') as z:
     root = ET.fromstring(z.read('modelDescription.xml'))
     print(root.get('fmiVersion'), root.get('guid'))
 ```
-期待は`2.0`とGUID。`fmi2ValueReference`は変数順序ではなくXML宣言値である。
+期待は`2.0`とGUID。これはFMI 2固有の例で、`fmi2ValueReference`は変数順序ではなくXML宣言値である。FMI 2は`guid`をinstantiateに渡し、例のLinux配置は`binaries/linux64/`、関数は`fmi2*`。FMI 3は`instantiationToken`、platform tupleの`binaries/x86_64-linux/`、`fmi3*` APIを使う。構造体・型・コールバック等のABIも版ごとに異なり、名前やライブラリだけ置き換えて互換にはならない。
 
 ## 実行と期待値
 `python3 scripts/fetch_reference_fmu.py` で固定ハッシュを確認してから上記を実行。

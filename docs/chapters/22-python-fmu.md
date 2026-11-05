@@ -26,6 +26,17 @@ REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv-integration/bin/py
 ```
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
+## OMPython と掃引
+[OMPython最小呼出](../../examples/python/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。`python3 examples/python/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
+
+[掃引](../../examples/python/parameter_sweep.py) は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。
+
+```sh
+python3 examples/python/parameter_sweep.py /tmp/sweep.csv
+```
+
+4行のうち3行は `ok`、負の抵抗は `error` と理由を記録し、エネルギー欄は空。失敗をゼロ値と混同しない。出力先への書込権限がなければ作業可能なパスを選ぶ。
+
 ## 実行と期待値
 上記テストを実行。依存FMPyとreference FMUが必要で、環境変数がない場合はスキップする。
 

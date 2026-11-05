@@ -13,7 +13,7 @@ class LearningTests(unittest.TestCase):
     def test_estimation_and_wallclock(self):
         m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
         self.assertEqual(m.estimate_gain(20,22,2,1),1)
-        sleeps=[];self.assertEqual(m.wait_until(10,12,lambda:11,sleeps.append),0);self.assertEqual(sleeps,[1])
-        self.assertEqual(m.wait_until(10,12,lambda:13,sleeps.append),1)
+        sleeps=[];self.assertEqual(m.wait_until(10,2,lambda:11,sleeps.append),0);self.assertEqual(sleeps,[1])
+        self.assertEqual(m.wait_until(10,2,lambda:13,sleeps.append),1)
 
 if __name__=='__main__':unittest.main()

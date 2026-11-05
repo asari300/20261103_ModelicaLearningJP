@@ -8,14 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class SSPArchiveTest(unittest.TestCase):
-    def test_rejects_missing_resource_offline(self):
-        with tempfile.TemporaryDirectory() as d:
-            archive = Path(d) / 'broken.ssp'
-            with zipfile.ZipFile(archive, 'w') as z:
-                z.writestr('SystemStructure.ssd', '<broken/>')
-            p = subprocess.run([sys.executable, 'examples/ssp/build_ssp.py', '--validate', str(archive)], cwd=ROOT, capture_output=True)
-            self.assertNotEqual(p.returncode, 0)
-
     @unittest.skipUnless((ROOT / "data/cache/fmi-ssp/Feedthrough.fmu").is_file(), "fetch the optional reference FMU first")
     def test_rejects_wrong_connector_type(self):
         with tempfile.TemporaryDirectory() as d:

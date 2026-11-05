@@ -1,37 +1,39 @@
-# 30 BACnetのオブジェクト設計
+# 30 BACnetと優先度
 
 ## 学習目標・前提・時間
-目的はBACnetのオブジェクト設計の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
+オブジェクト、プロパティ、優先順位と所有権を説明する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。
 
-## 原理と用語
-設備の温度は例としてAnalog Input objectのPresent Valueと単位を組にして扱う。書込みには対象object、property、priority、解放時の挙動を仕様確認する。
+## 原理と変数
+例の観測点 analogInput:1 は温度[℃]を表す教室内の名前。BACnetのobject identifierとpresent-value、unitsは別属性であり単に変数名を合わせるだけでは相互運用できない。
 
-## 適用時の判断
-単位・インスタンス番号・優先順位を導入先ごとにマッピングする。安全出力は優先順位配列に依存し得るため競合を想定する。この教材にはBACnet deviceや通信実装はない。
-
-## データの流れ
+## 構成とデータの流れ
 ```mermaid
 flowchart LR
-  A[入力と単位の確認] --> B[モデル・変換]
-  B --> C[出力と品質]
-  C --> D[残差・範囲の確認]
+  Sensor[温度 mock] --> AI[analogInput:1]
+  App[制御意図 0..1] --> PA[模擬優先度配列 1..16] --> Out[模擬出力]
 ```
-入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
+矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
-## コードと具体例
-参照: [examples/controls/local.py](../../examples/controls/local.py)。同じ信号でも名前、型、単位、因果関係、開始値の確認なしに接続しない。
+## 信号と境界条件
+模擬配列は1が最優先、Noneでslotを解放し次の有効値を選び、空なら0。priority、型、有限値、0〜1を検査する。ただしBACnetの完全なpriority semanticsや予約優先度、書込権限の実装ではない。
 
-## 実行と期待値
-リポジトリのルートで `python3 -m unittest discover -s tests -p 'test_integration_local.py' -v`。局所制御と熱収支のテストが通る。このテストは本章の外部製品やプロトコルの動作を証明しない。
+## 実装と読解
+[点mappingと再試行](../../examples/controls/extended.py)、[模擬priority](../../examples/controls/learning.py)、[単位1の有限なRealとpriorityを検査するmock](../../examples/controls/adapters.py)。全てメモリ内でBACnet packetを送らない。
 
-## エラーと対処
-依存・ツール不足やABIの相違は成功に読み替えない。実行時のエラー全文と版を記録し、名称・パス・単位と対象の対応を点検する。
+## 実行と期待結果
+`python3 -m unittest tests.test_adapter_acceptance -v`。優先度4の0.8が8の0.4を上書きし、4解放後0.4へ戻り、単位不一致を拒否する。通信試験ではない。
 
-## 演習
-通信停止後に最後の値を使い続けてよいか？ ヒント: 対象の入力と符号を上の定義に戻す。
+## 比較・検証方法
+サービス発見、device instance競合、COV、有効期限、priority-arrayとrelinquish-defaultの実装差を実機前に仕様照合。writeは対象allowlist、単位・範囲・mode・監査を揃える必要がある。
 
-## 解答・評価
-期限切れとして安全側に移行する設計が必要。 根拠と単位を説明できたかを評価する。
+## よくあるエラーと対処
+範囲外・NaN・未知priorityはValueError。これはmock内部の拒否で実BACnetの例外応答ではない。リンク切れは `RetryLink` のイベント模擬のみ。
+
+## 演習・ヒント
+優先度8に0.4、4に0.8を書き、4を解放した有効値は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../../exercises/30-bacnet.md)。
+
+## 解答・評価基準
+書込み中は0.8、解放後は0.4。値0を書くことと優先度slotを解放することは異なる。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC、対象: 版未確認。一次情報: https://bacnet.org/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+確認日2026-11-05 UTC。一次資料: https://bacnet.org/。実行範囲と制約は[検証記録](../../reports/controls-cfd-validation.md)。

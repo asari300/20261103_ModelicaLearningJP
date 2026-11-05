@@ -1,37 +1,40 @@
-# 31 KNXのグループ通信
+# 31 KNX group addressとDPT
 
 ## 学習目標・前提・時間
-目的はKNXのグループ通信の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
+group addressとデータ型、gateway越しの限界を区別する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。
 
-## 原理と用語
-グループアドレスは情報の宛先、DPTは値の型と符号化方法を表す。アドレスだけから物理単位を推測せず、DPTとETS設定、ゲートウェイ設定を併せて確認する。
+## 原理と変数
+group address 1/2/3 は教室内の識別子で温度[℃]を格納するmock。KNXのDPT 9.001は温度の2-octet floating-point形式で、単にPython floatを送ればKNX telegramになるわけではない。
 
-## 適用時の判断
-KNXnet/IP経由でも実ネットワークの設定、write権限と安全対策が必要。ここにはKNX telegram、gatewayまたは実通信の実装はなく、一般的な制御mockだけを使う。
-
-## データの流れ
+## 構成とデータの流れ
 ```mermaid
 flowchart LR
-  A[入力と単位の確認] --> B[モデル・変換]
-  B --> C[出力と品質]
-  C --> D[残差・範囲の確認]
+  Value[Python float °C] --> Mapping[1/2/3 + DPT 9.001 契約]
+  Mapping -.未実装.-> Gateway[KNXnet/IP gateway]
+  Gateway -.未接続.-> Bus[KNX bus]
 ```
-入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
+矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
-## コードと具体例
-参照: [examples/controls/local.py](../../examples/controls/local.py)。同じ信号でも名前、型、単位、因果関係、開始値の確認なしに接続しない。
+## 信号と境界条件
+点表にはgroup address、読取/書込、DPT、単位、許容範囲、更新周期、所有者を明記。DPT 1はboolean、DPT 9.001は温度といった型が一致しないと変換できない。
 
-## 実行と期待値
-リポジトリのルートで `python3 -m unittest discover -s tests -p 'test_integration_local.py' -v`。局所制御と熱収支のテストが通る。このテストは本章の外部製品やプロトコルの動作を証明しない。
+## 実装と読解
+[mock_point](../../examples/controls/extended.py)は1/2/3の有限な温度のみ受け取る。[DPT 9温度codec](../../examples/controls/adapters.py)は2 octetの符号化・復号を行う。telegram、KNXnet/IP、gatewayは未実装で、通信成功を意味しない。
 
-## エラーと対処
-依存・ツール不足やABIの相違は成功に読み替えない。実行時のエラー全文と版を記録し、名称・パス・単位と対象の対応を点検する。
+## 実行と期待結果
+`python3 -m unittest tests.test_adapter_acceptance -v`。20 ℃のDPT 9コードは`07d0`、負値の復号・往復も検査する。protocol通信試験ではない。
 
-## 演習
-DPT不明の温度らしい2バイトをどう扱う？ ヒント: 対象の入力と符号を上の定義に戻す。
+## 比較・検証方法
+再接続前に値の鮮度を無効化し、再読込と許可状態の確認後に出力を許す。実gateway、バス回線、ネットワーク遅延はこのmockでは評価不能。
 
-## 解答・評価
-型とスケーリングが確定するまで拒否する。 根拠と単位を説明できたかを評価する。
+## よくあるエラーと対処
+未知のgroupや範囲外はValueError。アドレス文字列が正しくてもDPTと単位の合致は自動保証されない。
+
+## 演習・ヒント
+1/2/3に温度21 ℃を関連付ける場合、最低限記録する型・単位は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../../exercises/31-knx.md)。
+
+## 解答・評価基準
+DPT 9.001、℃、read/write権限と範囲。codecは実装済みだがtelegramや通信は未実装である。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC、対象: KNX版未確認。一次情報: https://www.knx.org/knx-en/for-professionals/technology/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+確認日2026-11-05 UTC。一次資料: https://www.knx.org/。実行範囲と制約は[検証記録](../../reports/controls-cfd-validation.md)。

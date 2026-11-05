@@ -7,7 +7,7 @@
 RustではFMUインスタンスの所有者を一つに保ち、instantiate、初期化、step、terminate、freeの順序と失敗時の片付けを型またはRAIIで表す。
 
 ## 適用時の判断
-本リポジトリのRust例は熱流保存則だけであり、FMUをロードしない。実際のFFI・crate、対応FMI版、license、ABIと破棄順序は未検証。架空の連成成功と呼ばない。
+熱流保存則の例に加え、Rust FFIで公式FMI 2 CS Feedthroughをロードする例がある。Linux x86_64の限定実行記録は[Rust README](../../examples/rust/README.md)と[検証記録](../../reports/validation.md)を参照。正常系とsetup失敗時のfreeおよびNaN拒否を試験したが、任意FMU・全異常経路・他ABIの検証ではない。信頼できないFMUはネイティブコードであり隔離が必要。
 
 ## データの流れ
 ```mermaid
