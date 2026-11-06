@@ -1,4 +1,5 @@
 """Real Chromium UI regression tests; run with .venv-browser/bin/python."""
+import html
 import unittest
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -30,19 +31,115 @@ class BrowserUI(unittest.TestCase):
         self.assertIn('コピー不可', page.locator('#notice').inner_text())
         self.assertEqual(page.evaluate('getSelection().toString()'), 'print(42)')
 
+    def test_next_diagram_has_real_dimensions(self):
+        page = self.browser.new_page(viewport={'width': 1280, 'height': 800})
+        self.addCleanup(page.close)
+        page.goto((ROOT / 'slides/chapters/01-learning-path.html').as_uri())
+        page.wait_for_timeout(1000)
+        page.locator('#next').click()
+        svg = page.locator('.slide:visible .mermaid svg').first
+        svg.wait_for()
+        size = svg.evaluate("el => ({view: el.viewBox.baseVal.width, width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, labels: [...el.querySelectorAll('.nodeLabel, text')].map(n => n.getBoundingClientRect()).filter(r => r.width > 5 && r.height > 5).length})")
+        self.assertGreater(size['view'], 100, size)
+        self.assertGreater(size['width'], 100, size)
+        self.assertGreater(size['height'], 30, size)
+        self.assertGreater(size['labels'], 0, size)
+        artifacts = ROOT / 'reports/browser-artifacts'
+        artifacts.mkdir(parents=True, exist_ok=True)
+        svg.scroll_into_view_if_needed()
+        page.screenshot(path=str(artifacts / 'diagram-desktop.png'))
+        page.set_viewport_size({'width': 390, 'height': 844})
+        self.assert_diagram_dimensions(page.locator('.slide:visible .mermaid'))
+        label_height = svg.evaluate("el => Math.min(...[...el.querySelectorAll('.nodeLabel')].map(n => n.getBoundingClientRect().height))")
+        self.assertGreaterEqual(label_height, 14, f'mobile label height: {label_height}px')
+        diagram = page.locator('.slide:visible .mermaid')
+        self.assertEqual(diagram.get_attribute('tabindex'), '0')
+        self.assertIn('スクロール', diagram.evaluate("el => getComputedStyle(el, '::before').content"))
+        self.assertTrue(diagram.evaluate('el => { el.scrollLeft = el.scrollWidth; return el.scrollLeft > 0; }'))
+        diagram.evaluate('el => el.scrollLeft = 0')
+        diagram.focus()
+        page.keyboard.press('ArrowRight')
+        page.wait_for_function("document.querySelector('.slide:not([hidden]) .mermaid').scrollLeft > 0")
+        self.assertEqual(page.evaluate('location.hash'), '#slide-2')
+        page.wait_for_timeout(400)
+        diagram.evaluate('el => el.scrollLeft = 0')
+        page.locator('#position').click()
+        page.screenshot(path=str(artifacts / 'diagram-mobile.png'))
+        diagram.evaluate('el => el.scrollLeft = el.scrollWidth')
+        page.screenshot(path=str(artifacts / 'diagram-mobile-right.png'))
+
+    def assert_diagram_dimensions(self, diagram):
+        metrics = diagram.evaluate('''el => {
+          const svg = el.querySelector('svg');
+          if (!svg) return null;
+          const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal;
+          const labels = [...svg.querySelectorAll('.nodeLabel, .label, text, foreignObject')]
+            .filter(e => e.textContent.trim()).map(e => e.getBoundingClientRect())
+            .filter(r => r.width > 5 && r.height > 5);
+          return {width:r.width,height:r.height,viewWidth:v.width,viewHeight:v.height,labels:labels.length};
+        }''')
+        self.assertIsNotNone(metrics)
+        self.assertGreater(metrics['width'], 30, metrics)
+        self.assertGreater(metrics['height'], 20, metrics)
+        self.assertGreater(metrics['viewWidth'], 30, metrics)
+        self.assertGreater(metrics['viewHeight'], 20, metrics)
+        self.assertGreater(metrics['labels'], 0, metrics)
+
     def test_all_chapter_mermaid_syntax(self):
-        page = self.browser.new_page()
+        page = self.browser.new_page(viewport={'width':1280, 'height':800})
         self.addCleanup(page.close)
         files = sorted((ROOT / 'slides/chapters').glob('*.html'))
         self.assertGreaterEqual(len(files), 36)
+        total = 0
         for path in files:
             with self.subTest(chapter=path.name):
                 page.goto(path.as_uri())
-                page.wait_for_function('window.mermaid !== undefined')
+                page.wait_for_function("window.mermaid && !document.querySelector('.mermaid-rendering')", timeout=30000)
                 diagrams = page.locator('.mermaid')
                 self.assertGreater(diagrams.count(), 0)
-                page.wait_for_function("[...document.querySelectorAll('.mermaid')].every(e => e.querySelector('svg'))", timeout=15000)
+                for index in range(diagrams.count()):
+                    slide_id = diagrams.nth(index).evaluate("el => el.closest('.slide').id")
+                    page.evaluate("id => location.hash = id", slide_id)
+                    page.wait_for_function("id => !document.getElementById(id).hidden", arg=slide_id)
+                    self.assert_diagram_dimensions(diagrams.nth(index))
+                    total += 1
+                page.emulate_media(media='print')
+                for index in range(diagrams.count()):
+                    self.assert_diagram_dimensions(diagrams.nth(index))
+                page.emulate_media(media='screen')
                 self.assertNotIn('図の描画に失敗', page.locator('#notice').inner_text())
+        print(f'\nMeasured {total} diagrams in {len(files)} chapters on screen and print', flush=True)
+
+    def test_four_mermaid_types_navigate_and_print(self):
+        page = self.browser.new_page(viewport={'width':1280, 'height':800})
+        self.addCleanup(page.close)
+        page.goto((ROOT / 'slides/chapters/01-learning-path.html').as_uri())
+        definitions = ['flowchart LR\n A[Start]-->B[Finish]', 'sequenceDiagram\n Alice->>Bob: Hello', 'stateDiagram-v2\n [*] --> Active', 'classDiagram\n class Vehicle']
+        page.set_content('<span id="position"></span><div id="notice"></div><aside id="toc" hidden></aside><button id="toc-button"></button><button id="previous"></button><button id="next"></button>' + ''.join(f'<section class="slide" id="slide-{i}"><pre><code class="language-mermaid">{html.escape(d)}</code></pre></section>' for i,d in enumerate(definitions,1)))
+        page.add_style_tag(path=str(ROOT / 'slides/assets/slides.css'))
+        page.add_script_tag(path=str(ROOT / 'slides/assets/mermaid.min.js'))
+        page.add_script_tag(path=str(ROOT / 'slides/assets/slides.js'))
+        page.wait_for_function("!document.querySelector('.mermaid-rendering')", timeout=30000)
+        for i in range(4):
+            if i: page.locator('#next').click()
+            slide = page.locator(f'#slide-{i + 1}')
+            slide.wait_for(state='visible')
+            self.assert_diagram_dimensions(slide.locator('.mermaid'))
+        page.locator('#previous').click()
+        slide = page.locator('#slide-3')
+        slide.wait_for(state='visible')
+        self.assert_diagram_dimensions(slide.locator('.mermaid'))
+        page.evaluate("location.hash = 'slide-1'")
+        slide = page.locator('#slide-1')
+        slide.wait_for(state='visible')
+        self.assert_diagram_dimensions(slide.locator('.mermaid'))
+        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        page.emulate_media(media='print')
+        for diagram in page.locator('.mermaid').all(): self.assert_diagram_dimensions(diagram)
+        artifacts = ROOT / 'reports/browser-artifacts'
+        artifacts.mkdir(parents=True, exist_ok=True)
+        page.pdf(path=str(artifacts / 'four-diagrams-print.pdf'), print_background=True)
+        page.screenshot(path=str(artifacts / 'four-diagrams-print.png'), full_page=True)
 
     def test_navigation_copy_print_and_diagrams(self):
         page = self.browser.new_page(viewport={'width': 1280, 'height': 800})

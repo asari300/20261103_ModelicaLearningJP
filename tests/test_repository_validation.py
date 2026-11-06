@@ -8,6 +8,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class RepositoryValidationTest(unittest.TestCase):
+    def test_existing_directory_links_do_not_require_index_html(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs/chapters').mkdir(parents=True)
+            (root / 'slides/chapters').mkdir(parents=True)
+            (root / 'catalog').mkdir()
+            (root / 'catalog/libraries.json').write_text('[]')
+            (root / 'directory').mkdir()
+            (root / 'indexed').mkdir()
+            (root / 'indexed/index.html').write_text('<h1 id="present">Title</h1>')
+            (root / 'links.md').write_text('[dir](directory/) [no slash](directory) [missing](absent/) [ok](indexed/#present) [bad](indexed/#absent)')
+            proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
+            self.assertNotIn('missing directory', proc.stdout)
+            self.assertIn('missing absent/', proc.stdout)
+            self.assertNotIn('missing fragment indexed/#present', proc.stdout)
+            self.assertIn('missing fragment indexed/#absent', proc.stdout)
+
     def test_broken_local_links_and_catalog_are_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -74,7 +74,7 @@ def validate(root):
             if url.scheme or url.netloc or ref.startswith('//'):
                 continue
             target = (root / unquote(url.path).lstrip('/') if url.path.startswith('/') else path.parent / unquote(url.path)).resolve() if url.path else path
-            if target.is_dir():
+            if target.is_dir() and (target / 'index.html').is_file():
                 target = target / 'index.html'
             if not target.exists():
                 errors.append(f'{path.relative_to(root)}: missing {ref}')

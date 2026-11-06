@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run core tests and optionally requested FMI and browser integrations."""
 import argparse
+import json
 import os
 import sys
 import unittest
@@ -21,20 +22,36 @@ def run_suite(name, suite):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fmi', action='store_true', help='require REFERENCE_FMU and FMPy')
+    parser.add_argument('--fmi', action='store_true', help='require FMPy, REFERENCE_FMU and cached Feedthrough FMU')
+    parser.add_argument('--ssp', action='store_true', help='require cached SSP reference FMU (XSD checked separately)')
     parser.add_argument('--browser', action='store_true', help='require Playwright and Chromium')
     args = parser.parse_args()
     directory = Path(os.environ.get('TESTS_DIR', ROOT / 'tests')).resolve()
+    try:
+        groups = json.loads((directory / 'validation_groups.json').read_text())
+        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
+            raise ValueError('expected core, fmi and ssp lists')
+        names = [name for group in groups.values() for name in group]
+        actual = {p.name for p in directory.glob('test_*.py')}
+        if len(names) != len(set(names)):
+            raise ValueError('duplicate test classification')
+        if set(names) != actual:
+            raise ValueError(f'unclassified: {sorted(actual - set(names))}; missing: {sorted(set(names) - actual)}')
+    except (OSError, ValueError) as exc:
+        print(f'Invalid test classification: {exc}', file=sys.stderr)
+        return 1
     loader = unittest.TestLoader()
-    suite = unittest.TestSuite()
-    for path in sorted(directory.glob('test_*.py')):
-        if path.name != 'test_integration_fmu_runner.py':
-            suite.addTests(loader.discover(str(directory), pattern=path.name))
-    ok = run_suite('CORE', suite)
+    def suite(group):
+        return unittest.TestSuite(loader.discover(str(directory), pattern=name) for name in groups[group])
+    ok = run_suite('CORE', suite('core'))
     if args.fmi:
-        ok = run_suite('FMI', loader.discover(str(directory), pattern='test_integration_fmu_runner.py')) and ok
+        ok = run_suite('FMI', suite('fmi')) and ok
     else:
         print('FMI: NOT RUN (optional; use --fmi)')
+    if args.ssp:
+        ok = run_suite('SSP', suite('ssp')) and ok
+    else:
+        print('SSP: NOT RUN (optional; use --ssp)')
     if args.browser:
         ok = run_suite('BROWSER', loader.discover(str(directory), pattern='browser_ui.py')) and ok
     else:

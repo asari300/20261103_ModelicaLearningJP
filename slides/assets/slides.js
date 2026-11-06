@@ -28,7 +28,7 @@
   document.querySelector('#next').onclick = () => move(1);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !toc.hidden) { toc.hidden = true; tocButton.setAttribute('aria-expanded', 'false'); tocButton.focus(); return; }
-    if (e.target.matches('input,textarea,button,a') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.matches('input,textarea,button,a,.mermaid') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') move(1);
     if (e.key === 'ArrowLeft') move(-1);
   });
@@ -45,7 +45,7 @@
   });
   document.querySelectorAll('pre > code').forEach(code => {
     if (code.classList.contains('language-mermaid')) {
-      const div = document.createElement('div'); div.className = 'mermaid'; div.textContent = code.textContent;
+      const div = document.createElement('div'); div.className = 'mermaid'; div.tabIndex = 0; div.textContent = code.textContent;
       code.parentElement.replaceWith(div); return;
     }
     const button = document.createElement('button'); button.className = 'copy-code'; button.textContent = 'コードをコピー';
@@ -55,6 +55,11 @@
     };
     code.parentElement.before(button);
   });
-  if (window.mermaid) { mermaid.initialize({startOnLoad:false, securityLevel:'strict'}); mermaid.run().catch(() => { notice.textContent = '図の描画に失敗しました。図の定義を確認してください。'; }); }
   show();
+  if (window.mermaid) {
+    mermaid.initialize({startOnLoad:false, securityLevel:'strict'});
+    slides.forEach(slide => slide.classList.add('mermaid-rendering'));
+    mermaid.run().catch(() => { notice.textContent = '図の描画に失敗しました。図の定義を確認してください。'; })
+      .finally(() => slides.forEach(slide => slide.classList.remove('mermaid-rendering')));
+  }
 })();

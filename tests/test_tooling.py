@@ -23,6 +23,7 @@ class ToolingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             tests = Path(temp)
             (tests / 'test_example.py').write_text('import unittest\nclass Sample(unittest.TestCase):\n @unittest.skip("not installed")\n def test_one(self): pass\n')
+            (tests / 'validation_groups.json').write_text('{"core": ["test_example.py"], "fmi": [], "ssp": []}')
             import os
             result = subprocess.run(['sh', str(ROOT / 'scripts/validate_all.sh')], cwd=ROOT, env={**os.environ, 'TESTS_DIR': str(tests), 'PYTHON': sys.executable}, text=True, capture_output=True)
             self.assertNotEqual(result.returncode, 0)

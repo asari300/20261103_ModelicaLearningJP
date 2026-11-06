@@ -1,64 +1,73 @@
 # ModelicaLearningJP 引き継ぎ
 
-> 最新再開: 2026-11-05 22:53 UTC。HTTP429で中断した変更は保持されている。GitHubには `cf8fb15483c4c516fcb40af90c6142b6fd409aa4` で教材/コード初版までpush済み、remote SHA照合済み。現状は `reports/STATUS.md` 最上部と `reports/acceptance-review.md` を読む。FILES.mdは作成済み。未追跡の `--help` はenvironment.pyに--helpを渡してできた環境JSONの副産物で、成果物ではない。manifest/patchは後続編集で古くなっているので最終再生成必須。以下の記録には以前の到達点が含まれる。
+## 1. 目的と現在地
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、379枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](reports/STATUS.md)、実行結果は [validation](reports/validation.md)。
 
+## 2. 採用構成・版
+章別Markdown→markdown-it-py3.0.0/mdurl0.1.2→共通CSS/JSのHTML。Mermaid10.9.3をローカル同梱しオフライン閲覧可能。コアはPython標準ライブラリ＋固定生成依存、任意FMIはFMPy0.3.26、Rust1.99.1/Cargo1.99.1。Python3.12.3/Linux x86_64。Playwright1.56.0/Chromium141.0.7390.37で自動検証。
+実装担当はユーザー許可のgpt-6.1-terra/openai-codex。Effort実値は未確認。OpenModelica/OpenFOAM/Rumocaは未導入。
 
-## 1. 目的と到達点
-建築設備・熱流体・冷凍空調を主軸にした日本語36章教材の新規再作成。過去コミットの復元ではなく、`6d6492d` は未確認・未使用。36章/演習とHTML初版、Modelica5モデル、Python数値比較、FMPy例、Rust数値例、制御モック、カタログ初版を作成した。**要求全体は未完了**。最新の合否と残作業は [STATUS](reports/STATUS.md)。
+## 3. ディレクトリ・ブランチ・コミット
 
-## 2. 構成・版と理由
-Markdown本文を章ごとに保存し、markdown-it-py3.0.0/mdurl0.1.2と共通CSS/JSでHTML生成。Mermaid10.9.3をローカル同梱しオフライン描画。Python標準ライブラリの基礎例と、任意FMPy0.3.26/Rust実装を分離する。検出環境Linux x86_64、Python3.12.3、Cargo/Rust1.99.1。ブラウザ自動検証はPlaywright1.56.0とChromium141.0.7390.37。大規模Modelica/CFDツールは未導入。
-実装サブエージェントはユーザー許可のgpt-6.1-terra、provider openai-codex。Effort実値は未確認でMedium保証はしていない。
-
-## 3. 作業ディレクトリ・Git
-
-- 唯一の基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`
+- 基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`
 - 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`
-- 実装branch: `rebuild/terra`
-- 初期基準コミット: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
-- push確認済みチェックポイント: `f6e20ac6638003f4167d88f941a9d0be4c7e476f`（remote SHA照合済み）
+- branch: `rebuild/terra`
 - origin: `git@github.com:asari300/20261103_ModelicaLearningJP.git`
-- remoteは初期確認時に空。SSH認証を再確認し、`rebuild/terra` をpush済み。
-- ユーザーはGitHubで進捗監視を希望。完成を待たず区切りごとにSTATUSを更新してcommit/pushし、毎回remote SHAを照合する。未検証・実装中は明示する。
+- 初期保存: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
+- この文書更新前にpush・remote SHAを照合した実在checkpoint: `ab3564927f4ba63d4552d24037725692d137ce7d`
+- 最新保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 
-親にGit管理がないこととAGENTS.md不在を確認し、新パスで初期保存を行った。旧パスは使用しない。主worktreeのHANDOFF/STATUSには実装worktreeへの案内があり、そこにも未コミット変更があるのでリセットしない。
+親のmonorepoはGit管理外、新パスに既存成果物なし、AGENTS.mdなしを確認して作成した。旧パスは使わない。主worktreeには実装worktreeへの案内文書があり、未コミットの案内変更が残る場合は保全する。実装branchをmainへ強制統合しない。ユーザーはGitHubでの進捗監視を希望し、段階commit/pushとremote SHA照合を行っている。
 
-## 4. 未コミット変更・データ
-本文/コード/HTML等の大半は実装worktreeの未追跡ファイル。`.gitignore`、HANDOFF、STATUSにも追跡済み変更がある。`git status --short` と `git diff` を必ず確認し保持する。`.venv-integration/`、`.venv-browser/`、`data/cache/`、Rust targetはGit対象外。FMIとブラウザの取得キャッシュは再取得可能にする。合成入力/結果CSVとSVGは小規模で成果物側に保持。
+## 4. コード・dirty・データ
+コード/本文/HTML/小さな合成CSV/SVGはこのworktreeのGit対象。最終保存後は `git status --short` で新たな変更の有無を確認する。manifest/patch以外の未追跡成果物を残さず保存する方針。`data/cache`、`.venv*`、Rust target、調査取得キャッシュ、使い捨て編集scriptは追跡しない。公式FMU/SSP schemaは `scripts/fetch_reference_fmu.py` で固定hash再取得可能。秘密情報や実測個人データなし。ZIPは不要。
 
-## 5. セットアップ・閲覧・検証
+## 5. Hostinger VMでの再開
 
-[README](README.md)、[学習目次](docs/index.md)、[Hostinger移行](docs/setup/hostinger.md)。このVMでは実装worktreeをcwdにする。別VMはpush後に専用branchをcloneし、そのclone直下で実行する。
+[README](README.md) / [FILES](FILES.md) / [VM移行詳細](docs/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
 
 ```sh
-python3 examples/python/basics.py
-python3 -m unittest discover -s tests -v
-cargo test --manifest-path examples/rust/Cargo.toml
-python3 scripts/build_slides.py
-python3 scripts/build_catalog.py build
+ssh -T git@github.com
+git clone --branch rebuild/terra git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
+cd /opt/data/monorepo/Chaos/ModelicaLearningJP
+sh scripts/setup.sh
+PYTHON=.venv/bin/python sh scripts/validate_all.sh
+.venv/bin/python scripts/build_slides.py
+.venv/bin/python scripts/build_catalog.py build
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-スライドURL: `http://127.0.0.1:8000/slides/index.html`。HTMLはGitHubのソース閲覧とブラウザ描画が別。生成にはscripts/requirements-slides.txtを使う。venvのensurepip不足を確認しているので、初期実行時の代替はreports/integration-validation.md参照。システムへの無断pipや商用品導入は禁止。
+通常cloneは直下が教材ルート。開発元だけ `.git-worktree/rebuild-terra` をcwdにする。閲覧は `http://127.0.0.1:8000/slides/index.html`、遠隔VMはSSH tunnel。`file://`で表示可能だがclipboard許可はブラウザ依存。
+OSのensurepip不足ではsetupは明示的に失敗する。管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する。uvの新環境導入検証はreports/repro-capstone-validation.md。無断のsystem package導入はしていない。
+FMI/SSP任意コマンドはREADME、Rustはexamples/rust/README.md、Modelicaはcheck.mosを参照。
 
-## 6. 検証と中断
+## 6. 検証済みと失敗履歴
+親がコア42、FMI3、SSP5、Rust実FMU込み6、ブラウザ6テストの成功を確認。コアskip0、静的参照0errors。ブラウザは36図の画面/印刷寸法、4種図、移動/copy代替等。desktop/mobile画像の目視も実施。実プリンタ/OS clipboard/実モバイルは未確認。
+以前の429中断、hidden Mermaid16×16、hashchange測定競合、directory誤検出、optional試験混入は保存・修正・再検証。各時点の履歴はreports配下、最新合否はvalidationを優先。
 
-初回成果の後、追加実装3担当がHTTP429で中断。2026-11-05 10:23 UTCの親再検証はPython20件、失敗1（catalog拡充）、エラー1（SSP builder不存在）、skip1（参照FMU未指定）。その他の数値/制御モック/交換保存則のテストは合格。Rust旧数値2件は前回親が合格確認、追加FFIは未検収。
-Playwright headlessの起動、単一Mermaid図は親が確認。mobile一覧が閉じにくい不具合と現在位置表示欠落を再現し、修正委任中。目視と全章図検証は未完。
-OpenModelica、OpenFOAM、Rumocaと外部Modelicaライブラリは実行していない。Pythonモデルやmockを実シミュレータ/設備通信の証拠にしない。
+## 7. manifest・patchの作り方と復元
 
-## 7. 次の作業（優先順）
+編集停止後、成果物をGitへ保存し、そのコミットを基準に実行する。
 
-1. 現在のTerra3担当（RustFMI/SSP、研究カタログ、UI/全体検証/引継ぎscript）の結果を受け取り、親が独立再実行する。
-2. 制御28〜33とOpenFOAM26の教材補完。部分code extended.py/coupling.pyは存在するが実CFD adapterや設備FMU統合ではない。
-3. 章の薄い一般文を具体例へ、共通UIの全機能をブラウザで確認。全章HTMLを再生成。
-4. FILES/validation、manifest/patch（自身とcache配布物を除外）を作り復元検証。
-5. チェックポイントcommit、remote/SSH再確認して専用branchへpush、remoteSHAを照合。
+```sh
+python3 scripts/handoff.py build --base "$(git rev-parse HEAD)"
+python3 scripts/handoff.py verify
+```
 
-## 8. 制約
+manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（self・patch）、配布archive、cache/venv/秘密名を除外し循環を避ける。patchは `git diff --binary <base> -- <対象tracked paths>` に相当するstaged+unstaged合成。基準をすべての成果物保存後に選ぶため、今回の最終patchは空にできる。手元で編集した場合は同じscriptで再生成し、空でないpatchを保全する。
 
-共有チャット本文は取得不能だった。ネット取得や一次資料が不足する事項は未確認とし、架空のURL/版/採用実績を作らない。OpenModelica/OpenFOAM依存不足は明記する。実設備書込み、秘密情報保存、公開設定変更、force pushは禁止。第三者条件はTHIRD_PARTY_NOTICES、リポジトリ全体のLICENSEは所有者未決定。
+復元先では基準コミットをcheckoutし、空でなければ `git apply --check handoff/worktree.patch` → `git apply handoff/worktree.patch`。untrackedはdiffに入らないので元の相対パスで実ファイルを別移送し、manifestで照合する。manifest署名はしておらず、hashは転送整合性であって発行者証明ではない。変更やファイル追加後はverifyが失敗するのが正常。
 
-## 9. 再開プロンプト
+## 8. 優先残作業と制約
 
-`HANDOFF.md`、`reports/STATUS.md`、`reports/REQUIREMENTS.md`を読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` の変更を保全して続ける。実装はTerra、Effort未確認。中断した実装を調査し、失敗テストを実物で修正して再実行する。全章本文/HTML/例/演習/出典/検証/移行の要件を照合し、未実施を合格と書かない。GitHubは認証とremoteを再確認して専用branchのみpush、SHA照合する。
+1. OpenModelica/MSLで8モデルの検査・解析解比較・熱設備FMU生成。設備FMU閉ループは未実装。
+2. OpenFOAM固有fieldとJSON adapterの橋渡し、実CFD単独/連成/刻み依存。現在は人工JSONと代用モデルのみ。
+3. 必要ならBACnet/KNXネットワーク模擬device。現在はpriority mock/DPT codec、実通信未実装。実設備書込みは明示許可まで禁止。
+4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
+5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
+
+配布ライセンスは所有者未決定。OpenFOAM由来GPLとMermaid MIT等はTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
+
+## 9. 次のエージェントへの再開プロンプト
+
+HANDOFF、reports/STATUS、reports/validation、reports/REQUIREMENTSを読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` を基準に既存変更を保全する。実装はTerra、Effort未確認。manifest verifyとcoreから開始し、優先残作業を未実装/依存不足に分けて進める。実FMU/CFD/通信をmock成功と混同しない。区切りごとにSTATUS更新・commit/pushしてremote SHAを照合。更新後はHTMLとmanifest/patchを再生成する。
