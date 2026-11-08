@@ -65,6 +65,8 @@ functions
         (dest/'system/controlDict').write_text(control, encoding='ascii')
         with (dest/'log.foamRun').open('ab') as log:  # 区間ごとの出力は 1 つのファイルに追記する
             subprocess.run(['foamRun', '-case', str(dest)], check=True, stdout=log, stderr=subprocess.STDOUT)
+        # 次の区間の foamRun は開始時刻の wallHeatFlux を（更新した 0D の温度で）書き直すので、交換に使った値を残しておく（S015）
+        shutil.copy2(dest/time_name/'wallHeatFlux', dest/time_name/'wallHeatFlux.at_exchange')
         result = exchange(dest, time_name+'/wallHeatFlux', time_name+'/T', patch='cold', areas=[1.0], area_unit='m2', step=step, time_s=end, dt_s=a.dt, temperature_k=temp, capacity_j_k=a.capacity)
         temp = result['temperature_k']
         print(result, flush=True)

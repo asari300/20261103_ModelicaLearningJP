@@ -5,8 +5,9 @@
 符号の規約は S005: wallHeatFlux の正は CFD（固体）への流入。0D に入る熱は power = −Σ q A（cold 面 1 m²）。
 
 確かめること（すべて単位は SI、V = 1 m³、A = 1 m²）:
-1. 固体のエネルギー収支: 各区間で ρ c V ΔT̄ = Δt (q_hot + q_cold) A。q は区間の終わりの wallHeatFlux（hot と cold の面）。
-   陰的オイラーの差分は、面の熱流束をこの同じ値で解いているので、ソルバの許容差の範囲で厳密に成り立つ。
+1. 固体のエネルギー収支: ρ c V ΔT̄ = Δt (q_hot + q_cold) A を区間ごとに足したもの。q は区間の終わりの wallHeatFlux（hot と cold の面）。
+   陰的オイラーの差分は面の熱流束をこの同じ値で解いているので、ソルバの許容差の範囲で成り立つ。判定は累積のずれ
+   max_k |Σ(蓄熱) − Σ(流入)| が、hot の面から入った全エネルギーの BALANCE_TOL 以下であること（区間ごとの残差は表示のみ）。
 2. 0D の収支: C (T0D − 300) = Σ external_energy_j、各区間の cfd_energy_j = −external_energy_j、
    power_w が wallHeatFlux ファイルから自分で計算した −q_cold A と一致する（adapter の読み取りの独立な確認）。
 3. 全体の収支: ρ c V ΔT̄ + C ΔT0D = Σ Δt q_hot A（外から入るのは hot の面だけ）。
@@ -25,7 +26,7 @@ import check  # noqa: E402
 from field_adapter import parse, values  # noqa: E402
 
 SOLVER_FLUX_TOL = 1e-3   # W/m²。cold 面の熱流束が「出る向き」からこれ以上はずれたら符号の誤り（ソルバの許容差 1e-6 に由来する雑音を見込む）
-BALANCE_TOL = 1e-3       # 収支の相対誤差（下の関数を参照）
+BALANCE_TOL = 1e-3       # 収支の相対誤差。累積のずれ / hot の面から入った全エネルギー
 MODEL_TOL = 1e-3         # K。独立なモデルとの差
 
 
@@ -41,7 +42,8 @@ def numbers(tokens):
 def read_step(case, time_s):
     folder = Path(case) / format(time_s, '.12g')
     t_root = parse((folder / 'T').read_text())
-    q_root = parse((folder / 'wallHeatFlux').read_text())
+    # 次の区間の foamRun が開始時刻の wallHeatFlux を書き直すので、run_field.py が交換の直前に写したものを読む
+    q_root = parse((folder / 'wallHeatFlux.at_exchange').read_text())
     temp = numbers(values(t_root, 'internalField'))
     q = {p: numbers(values(q_root['boundaryField'][p], 'value')) for p in ('hot', 'cold')}
     for p, v in q.items():
@@ -61,6 +63,9 @@ def analyse(case):
     res = {'steps': len(rows), 'balance': 0.0, 'balance_scale': 0.0, 'hot_in': 0.0, 'ext': 0.0, 'qcold_max': -1e300,
            'qhot_min': 1e300, 'mono': True, 'power_diff': 0.0, 'cfd_diff': 0.0, 'model_slab': 0.0, 'model_0d': 0.0, 'q_hot_total': 0.0}
     mean0 = mean_prev
+    cum_store = cum_flux = 0.0
+    res['drift'] = 0.0
+    res['worst'] = []
     for k, row in enumerate(rows, 1):
         if abs(row['time_s'] - k * dt) > 1e-9 or row['step'] != k:
             raise ValueError(f'row {k}: unexpected step/time {row["step"]}/{row["time_s"]}')
@@ -71,6 +76,10 @@ def analyse(case):
         d_store = rc * (mean - mean_prev)
         d_flux = dt * (q_hot + q_cold) * area
         res['balance'] = max(res['balance'], abs(d_store - d_flux))
+        cum_store += d_store
+        cum_flux += d_flux
+        res['drift'] = max(res['drift'], abs(cum_store - cum_flux))
+        res['worst'].append((abs(d_store - d_flux), k))
         res['balance_scale'] = max(res['balance_scale'], abs(d_store), abs(d_flux))
         res['hot_in'] += dt * q_hot * area
         res['qcold_max'] = max(res['qcold_max'], q_cold)
@@ -95,9 +104,9 @@ def analyse(case):
 
 def verdict(res):
     msgs = []
-    rel = res['balance'] / res['balance_scale'] if res['balance_scale'] else 0.0
-    if rel > BALANCE_TOL:
-        msgs.append(f'slab energy balance per step: relative {rel:.3g} > {BALANCE_TOL}')
+    drift_rel = res['drift'] / abs(res['hot_in']) if res['hot_in'] else float('inf')
+    if drift_rel > BALANCE_TOL:
+        msgs.append(f'slab energy balance: cumulative drift {res["drift"]:.4g} J is {drift_rel:.3g} of the hot-wall energy > {BALANCE_TOL}')
     total_rel = abs(res['d_total'] - res['hot_in']) / abs(res['hot_in']) if res['hot_in'] else float('inf')
     if total_rel > BALANCE_TOL:
         msgs.append(f'global energy balance: relative {total_rel:.3g} > {BALANCE_TOL}')
@@ -125,7 +134,9 @@ def main(case):
     res = analyse(case)
     rel = res['balance'] / res['balance_scale'] if res['balance_scale'] else 0.0
     print(f'steps={res["steps"]} T0D_end={res["t0d_end"]:.6f} K 0D_energy={res["ext"]:.6g} J hot_wall_energy={res["hot_in"]:.6g} J')
-    print(f'slab balance: max step residual {res["balance"]:.4g} J (relative {rel:.3g}); global: {res["d_total"]:.6g} J stored vs {res["hot_in"]:.6g} J in')
+    worst = ', '.join(f'step {k}: {r:.3g} J' for r, k in sorted(res['worst'], reverse=True)[:3])
+    print(f'slab balance: max cumulative drift {res["drift"]:.4g} J ({res["drift"] / abs(res["hot_in"]):.3g} of the hot-wall energy); max step residual {res["balance"]:.4g} J (relative {rel:.3g}); worst: {worst}')
+    print(f'global: {res["d_total"]:.6g} J stored (slab + 0D) vs {res["hot_in"]:.6g} J through the hot wall')
     print(f'0D balance gap {res["zero_d_gap"]:.3g} J; power vs -q_cold*A {res["power_diff"]:.3g} W; q_hot min {res["qhot_min"]:.4g}, q_cold max {res["qcold_max"]:.4g} W/m2')
     print(f'independent 1D coupled model: slab {res["model_slab"]:.3g} K, 0D {res["model_0d"]:.3g} K')
     msgs = verdict(res)

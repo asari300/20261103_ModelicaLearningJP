@@ -167,9 +167,10 @@ jobs:
           python3 src/Python/openfoam/run_field.py "$RUNNER_TEMP/coupled" --dt 10 --steps 300 --capacity 100000 > "$RUNNER_TEMP/coupled.out" || { tail -n 40 "$RUNNER_TEMP/coupled.out" "$RUNNER_TEMP/coupled/log.foamRun"; exit 1; }
           tail -n 2 "$RUNNER_TEMP/coupled.out"
           # 区間の最初と途中の場のファイルを残して読めるようにする（実ツールの書式の確認）
-          cat "$RUNNER_TEMP/coupled/10/wallHeatFlux" | sed -n '1,200p' | grep -v '^$' | tail -n 30
+          cat "$RUNNER_TEMP/coupled/10/wallHeatFlux.at_exchange" | grep -v '^$' | tail -n 24
           python3 src/OpenFOAM/solid-slab/check_coupling.py "$RUNNER_TEMP/coupled"
       - name: "連成（教材のコマンドのまま --dt 1 --steps 10、既定の 1e4 J/K）"
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           source /opt/openfoam12/etc/bashrc || true
@@ -177,6 +178,7 @@ jobs:
           tail -n 1 "$RUNNER_TEMP/coupled-default.out"
           python3 src/OpenFOAM/solid-slab/check_coupling.py "$RUNNER_TEMP/coupled-default"
       - name: 収束（100 s。空間は 20→40→80 セルで刻み 0.0125 s、時間はセル 40 で刻み 1→0.5→0.25→0.125 s）
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           source /opt/openfoam12/etc/bashrc || true
