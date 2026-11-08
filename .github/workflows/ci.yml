@@ -43,8 +43,8 @@ jobs:
           otp-version: "27"
           elixir-version: "1.18.3"
           gleam-version: "1.19.2"
-      - name: 5 言語の例を basics.csv と照合
-        run: python3 -m unittest -v tests/test_lang_examples.py
+      - name: 5 言語の例を basics.csv と、Julia・Go・Zig から呼ぶ C 製の熱 FMU を解析解と照合（S023）
+        run: python3 -m unittest -v tests/test_lang_examples.py tests/test_lang_fmu.py
 
   rust:
     # S008: src/Rust/esp32-modbus（no_std の Modbus RTU 読み取り専用スレーブ）。ホストで試験し、ESP32-C3 の target で no_std のままビルドできるかを見る。

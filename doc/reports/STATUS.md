@@ -15,7 +15,7 @@
 |実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|—|
 |実行した（CI）|`solid-slab` の格子と刻みの収束|run 42460522590（S015、feature ブランチ）: 刻み 0.0125 s で 20/40/80 セルの解析解との差 0.098342/0.024771/0.0063351 K、比 3.970・3.910。40セルで刻み 1→0.125 s、解の差の比 2.002・2.001|メッシュのより細かい収束|
 |実行した（CI）|CFD（OpenFOAM 12）と0Dの連成（`run_field.py` + `field_adapter.py`）|run 42460522590: 10 s ごと300区間、hot 壁からの 1.35799e7 J に対し蓄熱の合計 1.35798e7 J（累積のずれ 9.7e-6）、0D 302.793333 K まで単調上昇、独立モデルとの差は固体 7.5e-5 K・0D 1.9e-5 K|複数面の並び順は未確認|
-|実行した|5言語（Julia・Zig・Go・Elixir・Gleam）|各251行、`basics.csv` との最大差 0.0（S007。CI の `lang`）|—|
+|実行した|5言語（Julia・Zig・Go・Elixir・Gleam）|各251行、`basics.csv` との最大差 0.0（S007。CI の `lang`）。Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼び（Julia は `ccall`、Go は cgo の `dlopen`、Zig は直接リンク）、60 刻みとも解析解と 1e-9 K 以内（S023、run 42463518569）|—|
 |実行した|ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std）|ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）|**実機（基板・RS-485）は未実行**|
 |loopback|Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0）|127.0.0.1限定。protocols 8件合格。BACnet のポートはOSが選ぶ（S005）|BACnet WriteProperty のwire検証、完全XKNX client、実機|
 |合成fixture|OpenFOAM の ASCII field adapter の単体試験（規約は S005 で1つに統一）|合成fieldで符号・保存則・不正入力を検査|実CFDの出力での連成は上の行|
