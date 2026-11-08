@@ -90,6 +90,7 @@ log/work/ log/sessions/ log/review/
 | S012 | OpenModelica: 8 モデルの検査・実行と Modelica 由来の FMU を CI（OpenModelica 1.27.2、apt）で回し、解析解・方程式版と比べる | 親 | CI で 8 件の検査と照合、FMU の照合が通る |
 | S013 | 入口の文書の現状合わせ: README・HANDOFF・FILES・STATUS を main の現状（構成、mise、CI の 7 ジョブ、検証済みの範囲）に合わせる | Sonnet/high 1 本 | 数字がすべて出典つき、`mise run check`、リンク切れ 0 |
 | S014 | OpenModelica の FMU の積分法: `--fmiFlags=s:cvode` で作った FMU と既定（陽的オイラー）を CI で比べる | 親 | CVODE 版が刻み 10 s で解析解と 1e-3 K 以内 |
+| S015 | OpenFOAM の連成と収束: `run_field.py` + `field_adapter.py` を CI の OpenFOAM 12 で回し（収支・向き・独立モデル）、`solid-slab` の格子（20→40→80）と刻みの収束を見る | Sonnet/high 1 本 | CI で連成が通り、収支のずれ 1e-3 以下、空間の比 3.7〜4.3、時間の比 1.9〜2.1 |
 | S016 | 監査 13: 熱 FMU の変数番号を名前で引き、Modelica 由来の FMU（既定・CVODE）でも PID 閉ループを回して C 製と比べる | 親 | 失敗する CI で再現してから直し、CI で通る |
 | S017〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
@@ -112,8 +113,9 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S010 | 完了（main にマージ・push） | `src/Python/precice/`（設定 XML、室の設定、ヒーター、`run.py`）、CI の `precice` ジョブ。run 42457940336 で 362 行、T_end 297.316666667 K、解析値との差 5.68e-14 K | 手元での実行（preCICE 本体の導入はユーザーの判断）、OpenFOAM の adapter との連成 |
 | 2026-11-08 | S011 | 完了（main にマージ・push） | CI の `openfoam` ジョブ、`src/OpenFOAM/solid-slab/check.py` と core 試験 3 件。run 42458286935: 100 s で解析解との差 0.1124 K・1 次元モデルとの差 4.9e-4 K、定常で 0.001 K | 格子と刻みの収束、adapter との連成 |
 | 2026-11-08 | S012 | 完了（main にマージ・push） | CI の `openmodelica` ジョブ、`src/Modelica/verify.mos`・`verify_results.py`、core 試験 2 件。run 42459071712: checkModel 8 件、解析解との差 RC 2.7e-6・ばね 1.2e-5・熱 3.6e-4 K、部品版と方程式版 0〜4e-4、FMU は陽的オイラーと 5.68e-14 K で一致（刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K） | FMU の積分法の比較、Modelica 由来 FMU での閉ループ |
-| 2026-11-08 | S013 | コミット済み（main 未マージ） | README（構成・mise・CI の 7 ジョブ・検証済みの範囲を実行した/合成 fixture/loopback/未実行に分け、英語の要約とバッジ）、HANDOFF（worktree + mise + CI）、FILES（リンク先はすべて追跡ファイル）、STATUS（先頭に再構築後の表）。core 48 件、リンク切れ 0。数字の出典は CI run 42458773915・42457940336・42458286935 と作業記録。[セッション文書](../sessions/S013-readme-refresh/解説書.md) | S012（OpenModelica）の結果の反映 |
+| 2026-11-08 | S013 | 完了（main にマージ・push、236b72e） | README（構成・mise・CI の 7 ジョブ・検証済みの範囲を実行した/合成 fixture/loopback/未実行に分け、英語の要約とバッジ）、HANDOFF（worktree + mise + CI）、FILES（リンク先はすべて追跡ファイル）、STATUS（先頭に再構築後の表）。core 48 件、リンク切れ 0。数字の出典は CI run 42458773915・42457940336・42458286935 と作業記録。[セッション文書](../sessions/S013-readme-refresh/解説書.md) | S012（OpenModelica）の結果の反映 |
 | 2026-11-08 | S014 | 完了（main にマージ・push） | `verify.mos` に CVODE 版の FMU、`verify_results.py` に照合。run 42459651986: CVODE 版は刻み 10 s で解析解と 5.79e-4 K（既定のオイラー版は 0.96 K） | Modelica 由来 FMU での閉ループ・preCICE 連成 |
+| 2026-11-08 | S015 | 完了（main にマージ・push） | CI run 42460522590（feature ブランチ、8 ジョブ成功）: 連成 3000 s で収支のずれ 9.7e-6、0D は 302.793333 K まで単調上昇、独立モデルとの差 7.5e-5 K。収束は空間の比 3.970・3.910、時間の比 2.002・2.001。実ツールで分かったこと: 再開した foamRun は開始時刻の wallHeatFlux を書き直す。[セッション文書](../sessions/S015-openfoam-coupling/解説書.md) | 複数面のパッチでの面の並び順、preCICE の OpenFOAM adapter |
 | 2026-11-08 | S016 | 完了（main にマージ・push） | `ThermalFMU` が変数番号を名前で引き、Modelica 由来の FMU を受け付ける。`ThermalPlant.mo` に初期温度 `T0`。run 42460560782: 閉ループの C 製との差はオイラー版 0.0239 K（オイラー法の閉ループと差 0）、CVODE 版 0.0127 K | CVODE 版の 0.0127 K の原因、Modelica 由来 FMU での preCICE |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
