@@ -80,7 +80,7 @@ git fetch -q origin && test "$(git rev-parse main)" = "$(git rev-parse origin/ma
 ```
 
 - 既定の credential helper は WSL で Username を読めず失敗する。gh の認証を使う。
-- push すると GitHub Actions（`.github/workflows/ci.yml`、core・lang・rust・fmi・protocols・precice）が回る。結果を確かめ、run の ID を作業記録と報告に書く。落ちたら新しいセッション（worktree）で直す。
+- push すると GitHub Actions（`.github/workflows/ci.yml`、core・lang・rust・fmi・protocols・precice・openfoam）が回る。結果を確かめ、run の ID を作業記録と報告に書く。落ちたら新しいセッション（worktree）で直す。
 
   ```bash
   gh run list --branch main --limit 3
