@@ -1,6 +1,6 @@
 {
-  "git_base": "a550c321cca29b68727df939f4df98b46cc43d12",
-  "created_utc": "2026-11-08T07:16:37.278676+00:00",
+  "git_base": "ad48daa6502d09701862c17be8ad09bc78ffcc76",
+  "created_utc": "2026-11-08T07:23:58.405009+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6630,
-      "sha256": "7bd298a3104cebfdd2e685a20ab53e49ebe1b994210601aa9eeab9e667f6728c"
+      "size": 6641,
+      "sha256": "aaa1e2759bd6cf4f1acd555f06e97015d479e694017640e0011ba25deba873fe"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 5747,
-      "sha256": "6d6a1eb7ee1f2cfd9be79b35a1ec8897cca33fcd440c29d6996eebbf955066a7"
+      "size": 7538,
+      "sha256": "ccd0c2c1e0e379a044b2488c39663523c8008cfe4fc8ec68b5177a88bf21078f"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8031,
-      "sha256": "733b729343f480cebcfc5f0e79add9ff8fccf989515308123ef82a5d48ca1f5a"
+      "size": 8042,
+      "sha256": "0457af17106b34fb844d99addadf6497037e106bcc3cea4cd550eae1217f5ee2"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -534,8 +534,8 @@
     },
     {
       "path": "doc/adr/0002-external-integrations.md",
-      "size": 3214,
-      "sha256": "f3351c2570016819ec1e01dd265156f4b07358c0d34df12c2fa746c3090c7e91"
+      "size": 3499,
+      "sha256": "94045a64c05525205750099fae2ad565d5becb7578806da386f0e98eb52384d5"
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 13654,
-      "sha256": "b9a713ced539ca6e08fe2ccc8244c1deba1073721be518083f4801f1481efffb"
+      "size": 14203,
+      "sha256": "6c984a78d2f57e3b7c96b693e16ec43411cabb1f826e242fb6ba7db60ff6be38"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 3777,
-      "sha256": "04f46e8fab2af315e4969c06364a76b63e779052c3dfe3b7736f2f1e76d89c81"
+      "size": 4246,
+      "sha256": "042cc0cbc90e22a5413dd916794650ead042db5c5262d39be8faa27c2bc8f7df"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -803,6 +803,16 @@
       "sha256": "4c5cb59891a9d170a89f6b72af4a64df08a7fbdeb97fe65e87d867280a491fd8"
     },
     {
+      "path": "doc/sessions/S011-openfoam-ci/slides.html",
+      "size": 3569,
+      "sha256": "c8664945b5de7fbc0216c5ffc10b143e7c5c928139f0457c6bcf81cdf1560c1d"
+    },
+    {
+      "path": "doc/sessions/S011-openfoam-ci/\u89e3\u8aac\u66f8.md",
+      "size": 2702,
+      "sha256": "53b1d95e9a182119f4ae8fa66c80086e6574d21991ba9bbaa14a0278fe05b462"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -866,6 +876,11 @@
       "path": "log/work/2026-11-08-s010-precice.md",
       "size": 2284,
       "sha256": "9c76723a7bd5cb559b641825aa03ad3da66394c7e3f7a4edbb68b0dcb2f7bd06"
+    },
+    {
+      "path": "log/work/2026-11-08-s011-openfoam-ci.md",
+      "size": 2278,
+      "sha256": "cc9e5278403773f93a786916fd0a940be60d1ef8557b82fcaac532bd1f97cb9a"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1294,8 +1309,13 @@
     },
     {
       "path": "src/OpenFOAM/solid-slab/README.md",
-      "size": 1519,
-      "sha256": "d5af96dde4224c946f6cf91783862549496b3a226133661ef25b436123f16ded"
+      "size": 2144,
+      "sha256": "d4d6dac66ddb8cbe8a2532f457b3ca1fcb8ecc1ea576642cf52997e91275853d"
+    },
+    {
+      "path": "src/OpenFOAM/solid-slab/check.py",
+      "size": 2956,
+      "sha256": "fb71ba2264c7e1650d82d59dd98e0bd7b7c01c0b5ad7eaf3fe3b12861eb6c030"
     },
     {
       "path": "src/OpenFOAM/solid-slab/constant/physicalProperties",
@@ -1613,6 +1633,11 @@
       "sha256": "ad86717793d2fe41306c70853ceca8b3d1968a7b5564ec3449042f7429324d7d"
     },
     {
+      "path": "tests/test_openfoam_slab_check.py",
+      "size": 1612,
+      "sha256": "dad89074a44973087d3e9474a1780a85a55abba7f0f4efac144b9a09f442021d"
+    },
+    {
       "path": "tests/test_parameter_sweep.py",
       "size": 788,
       "sha256": "26bf5e4bd43bfcef5e50e90e130ee108498963fc2b41a813bd2d92deef2e80c4"
@@ -1664,8 +1689,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 815,
-      "sha256": "1180375de7bcf355a32623d9d8119e4de55cc848acbae93be9e3889d7e222d15"
+      "size": 850,
+      "sha256": "b84cf3845ee0a3eaea5472c977618d07a503c4d9958c3a94db48036993efd808"
     }
   ]
 }
