@@ -1,6 +1,6 @@
 {
-  "git_base": "fc5f28665684389a548cff9f9dbfbbba1ee5b753",
-  "created_utc": "2026-11-08T08:02:51.042381+00:00",
+  "git_base": "5354b784d7f075f004e9c0cbe178852f5e16b19f",
+  "created_utc": "2026-11-08T08:04:31.882551+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -69,13 +69,13 @@
     },
     {
       "path": "HANDOFF.md",
-      "size": 8793,
-      "sha256": "348afad54121614279e696be2c2939c58b197911adcc36bfd049a3fac8ba3e0c"
+      "size": 9072,
+      "sha256": "a32a0efb6dff9e09054d4d0079a9f43a809ea1a51021de707ceab2facea5760e"
     },
     {
       "path": "README.md",
-      "size": 18485,
-      "sha256": "e7a3515bf365a89dd648d4802cce98aafd33c45958ea98ced2413b767574217a"
+      "size": 18989,
+      "sha256": "951911b586d0e78a5e90d2cb19ab55cba6764250e5b5eb64119f7e899b7a34b8"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -239,8 +239,8 @@
     },
     {
       "path": "book/chapters/32-integration.md",
-      "size": 4112,
-      "sha256": "3ffd4a5976f137b2a1daad071b1715f35b301bf68d653a498a600558ce680879"
+      "size": 4318,
+      "sha256": "0437d90ba0adf18c380a5004af948c39bdef872f3b7b465f7805df1bfded24d1"
     },
     {
       "path": "book/chapters/33-validation.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 18550,
-      "sha256": "79d08c3321a88a522ba982432f243f40313220a5f53644efcd426c4bfbfe7dcc"
+      "size": 19146,
+      "sha256": "6d92b7ae499445c593d44b44f008c5621a4e765b6b9df35735d02a1e30fc2b0e"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 10317,
-      "sha256": "c35d1079918adb582ed3cd555b6f57bf091322a1f82dd184da1d07c8fae84328"
+      "size": 10590,
+      "sha256": "9149fd92f4baef03cd469f77dc3e8b88c21552c8e58e2b6065307793dd962c23"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 6786,
-      "sha256": "aa40ce7565614271b65c58867f89e0bc59f730e26b2eb879826928ceefa5be6c"
+      "size": 7284,
+      "sha256": "6bbce693ce5d403a5793588475f9acb4ae549833ddc2687091a68d7437f6cc2b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -873,6 +873,16 @@
       "sha256": "0b5df4abc92591b42a30592e58e7d50856580f5ca5454794b19216f172a648d1"
     },
     {
+      "path": "doc/sessions/S017-cvode-diagnosis/slides.html",
+      "size": 3655,
+      "sha256": "933dc530d48f854c784ee4619e2d748274f7595b3f17a15a4d3a071a1dad1cb5"
+    },
+    {
+      "path": "doc/sessions/S017-cvode-diagnosis/\u89e3\u8aac\u66f8.md",
+      "size": 2989,
+      "sha256": "08e2d2dedfa8143c080c042fd1f4033b46f7dd5cb46fdb4ca1f47535e772e3b8"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -971,6 +981,11 @@
       "path": "log/work/2026-11-08-s016-loop-by-name.md",
       "size": 3283,
       "sha256": "31aa1dd037a288fbd81cc1e1d48843362a054f88863838b47039f911136cdb31"
+    },
+    {
+      "path": "log/work/2026-11-08-s017-cvode-diagnosis.md",
+      "size": 1745,
+      "sha256": "bc41a3874abdc5bd817d791f3fce32d5c1c72bc6dc1ae9a0162f76f82e192c37"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1219,8 +1234,8 @@
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 9688,
-      "sha256": "2dece84ba3fb9c9c98711d4fef0b4874e67cccfa0134ce96e73b0a7dbe5eaa33"
+      "size": 9894,
+      "sha256": "02755c29dbb45cfb85d3e34eb93c5b03aef184ca79fbb82a7c56b2d2caf7ea24"
     },
     {
       "path": "slides/chapters/33-validation.html",
@@ -1374,8 +1389,8 @@
     },
     {
       "path": "src/Modelica/verify_results.py",
-      "size": 9747,
-      "sha256": "c4d3d2c4170595e3e725967eede883b4496df0b2215f900b9eb859612d8d8332"
+      "size": 11096,
+      "sha256": "6c066b0c9ffdba5a40af6918aae2d2161c84f6b8459cb2e1a1e41661779b5c13"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",

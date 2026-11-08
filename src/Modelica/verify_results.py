@@ -117,7 +117,8 @@ def check_closed_loop(folder):
     """S016: 同じ PID の閉ループ（src/Python/controls/thermal_closed_loop.py）を、C 製の熱 FMU と Modelica 由来の 2 つの FMU で回す。
 
     - 既定（陽的オイラー）版は、手元で計算した陽的オイラー法の閉ループと 1e-9 K 以内（CI で 0.0239 K の差と最終値が一致した）
-    - CVODE 版は、保持入力に対して厳密な C 製との差が既定版より小さいこと。残る差（CI で 0.0127 K）の原因は【未確認】
+    - CVODE 版は、保持入力に対して厳密な C 製との差が既定版より小さいこと。残る差（CI で 0.0127 K）は、入力を切り替えた刻みで一度だけ入る誤差（S017 の診断で −0.042 K、その後は植物の応答で減衰）。
+      入力の変化で積分器を初期化し直していないためと推定【未確認】
     """
     import subprocess
     import tempfile
@@ -154,6 +155,24 @@ def check_closed_loop(folder):
     return problems
 
 
+def diagnose_input_step(folder):
+    """S017（診断だけ、合否に使わない）: 入力 Q を 0 → 500 W に切り替える開ループを、保持入力の厳密な更新と刻みごとに比べる。"""
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / 'src/Python/controls'))
+    from thermal_closed_loop import ThermalFMU
+    c, g, t_env, dt = 1000.0, 10.0, 283.15, 10.0
+    a = -math.expm1(-dt * g / c)
+    for name in ('ThermalPlant.fmu', 'ThermalPlantCVODE.fmu'):
+        with ThermalFMU(Path(folder) / name, initial=291.15, stop=200) as plant:
+            exact, diffs = 291.15, []
+            for k in range(20):
+                q = 0.0 if k < 5 else 500.0
+                plant.step(k * dt, dt, t_env, q)
+                exact += (t_env + q / g - exact) * a
+                diffs.append(plant.temperature() - exact)
+        print(f'diagnose {name}: diff per step [K] ' + ' '.join(f'{d:+.2e}' for d in diffs))
+
+
 def main(log_path, folder):
     problems = check(Path(log_path).read_text(), folder)
     fmu = Path(folder) / 'ThermalPlant.fmu'
@@ -161,6 +180,10 @@ def main(log_path, folder):
     cvode = Path(folder) / 'ThermalPlantCVODE.fmu'
     problems += check_fmu_cvode(cvode) if cvode.is_file() else ['ThermalPlantCVODE.fmu was not generated']
     problems += check_closed_loop(folder)
+    try:
+        diagnose_input_step(folder)
+    except Exception as exc:  # 診断の失敗は合否に入れない
+        print(f'diagnose failed: {type(exc).__name__}: {exc}')
     for p in problems:
         print('FAIL:', p)
     return 1 if problems else 0

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S017 CVODE 版の差の診断 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S017 CVODE 版の差の診断">
+
+<section class="slide" id="S01">
+  <span class="tag">S017 · 2026-11-08 · 再構築 4</span>
+  <h1>誤差は入力の切り替えで入る</h1>
+  <p class="lead">CVODE 版の FMU に残る 0.0127 K の入り方を、刻みごとに調べた</p>
+  <div class="big">切り替えの刻みで <b>−0.042 K</b>、あとは減衰</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>一定入力では 5.79e-4 K なのに、閉ループで 0.0127 K になる理由を探す</li>
+    <li>入力を 1 回だけ切り替える開ループで、刻みごとの差を見る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>診断</td><td>0 → 500 W の切り替え</td><td>前後を分けて見られる</td></tr>
+    <tr><td>置き場</td><td>出力だけ、合否に入れない</td><td>基準は S016 のまま</td></tr>
+    <tr><td>結論</td><td>入り方は事実、原因は推定</td><td class="warn">実装は読んでいない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>差の入り方（CVODE 版）</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="切り替え前はほぼ 0、切り替えで負に跳び、その後減衰する">
+    <line class="svg-line" x1="60" y1="60" x2="760" y2="60"/>
+    <text class="svg-text-m" x="40" y="64" text-anchor="end">0</text>
+    <line class="svg-line-accent" x1="60" y1="60" x2="260" y2="60"/>
+    <line class="svg-line-accent" x1="260" y1="60" x2="260" y2="220"/>
+    <line class="svg-line-accent" x1="260" y1="220" x2="300" y2="204"/>
+    <line class="svg-line-accent" x1="300" y1="204" x2="340" y2="190"/>
+    <line class="svg-line-accent" x1="340" y1="190" x2="420" y2="166"/>
+    <line class="svg-line-accent" x1="420" y1="166" x2="540" y2="136"/>
+    <line class="svg-line-accent" x1="540" y1="136" x2="760" y2="102"/>
+    <text class="svg-text" x="160" y="44" text-anchor="middle">Q = 0 W</text>
+    <text class="svg-text" x="520" y="44" text-anchor="middle">Q = 500 W</text>
+    <text class="svg-text-a" x="270" y="244">−0.042 K</text>
+    <text class="svg-text-m" x="600" y="160">1 刻みで 0.903 倍</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python src/Modelica/verify_results.py omc.log data/cache/openmodelica</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3e-4</span><span class="l">切り替え前 [K]</span></div>
+    <div class="kpi"><span class="n">−0.042</span><span class="l">切り替えの刻み [K]</span></div>
+    <div class="kpi"><span class="n">0.903</span><span class="l">減衰の比</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>OpenModelica の FMU の実装で、入力の変化での初期化を確かめる</li>
+    <li>確かめられたら上流の問題として記録する</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
