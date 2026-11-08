@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S010 preCICE の連成 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S010 preCICE の連成">
+
+<section class="slide" id="S01">
+  <span class="tag">S010 · 2026-11-08 · 再構築 3</span>
+  <h1>熱 FMU とヒーターを preCICE で</h1>
+  <p class="lead">CI のランナーで実際に連成し、解析的な定常値と比べた</p>
+  <div class="big">最終の室温の差 <b>5.68e-14 K</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ADR-0002 の preCICE の最初の例を作る</li>
+    <li>手元に preCICE が無いので、CI に公式の deb を入れて回す</li>
+    <li>合否を解析的な定常値で決める</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>参加者</td><td>熱 FMU とヒーター</td><td>既存の FMU をそのまま使える</td></tr>
+    <tr><td>方式</td><td>serial-explicit</td><td>FMU が状態を戻せない</td></tr>
+    <tr><td>合否</td><td>定常値との差 &lt; 1e-6 K</td><td>離散でも同じ定常値</td></tr>
+    <tr><td>本体</td><td>CI に deb</td><td>手元の機械に入れない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>1 窓のやりとり</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Room と Heater が preCICE を介して T と Q を交換する">
+    <rect class="svg-box-accent" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="126" text-anchor="middle">Room</text>
+    <text class="svg-text-m" x="120" y="150" text-anchor="middle">熱 FMU・fmiprecice</text>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">preCICE</text>
+    <rect class="svg-box-accent2" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="126" text-anchor="middle">Heater</text>
+    <text class="svg-text-m" x="680" y="150" text-anchor="middle">pyprecice</text>
+    <line class="svg-line" x1="220" y1="110" x2="300" y2="110"/>
+    <line class="svg-line" x1="500" y1="110" x2="580" y2="110"/>
+    <text class="svg-text" x="400" y="70" text-anchor="middle">室温 T →</text>
+    <line class="svg-line" x1="580" y1="150" x2="500" y2="150"/>
+    <line class="svg-line" x1="300" y1="150" x2="220" y2="150"/>
+    <text class="svg-text" x="400" y="205" text-anchor="middle">← 加熱量 Q = max(0, 50 (298.15 − T))</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>pip install -r src/Python/precice/requirements.txt
+python src/Python/precice/run.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">362</span><span class="l">記録の行</span></div>
+    <div class="kpi"><span class="n">297.3167</span><span class="l">T_end [K]</span></div>
+    <div class="kpi"><span class="n">62 s</span><span class="l">CI のジョブ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>OpenFOAM の preCICE adapter との連成（OpenFOAM の入った環境）</li>
+    <li>手元の preCICE の導入はユーザーの判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
