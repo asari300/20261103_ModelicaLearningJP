@@ -4,12 +4,12 @@
 
 ## 2026-11-08 再構築後の現状（S001〜S011、main a7f5f05）
 
-構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の8ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は、実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
+構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の9ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は、実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
 
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
 |実行した|core の試験|48件合格・FAIL 0・SKIP 0（S013 で `mise run check`）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
-|実行した（CI）|8ジョブ|run 42459071712（feature/s012）ですべて成功。core・lang・rust・fmi・protocols・precice・openfoam・openmodelica。7ジョブの時点の run 42458773915（main a7f5f05）も全成功|—|
+|実行した（CI）|9ジョブ|run 42462334376（feature/s021）ですべて成功。core・lang・rust・fmi・protocols・precice・openfoam・openmodelica・browser。8ジョブの時点の run 42459071712 も全成功。7ジョブの時点の run 42458773915（main a7f5f05）も全成功|—|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
 |実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）|手元には preCICE 未導入。preCICE と OpenFOAM の結合は未実行|
 |実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|—|
