@@ -309,6 +309,32 @@ jobs:
       - name: 物理として言えることを確かめる
         run: python3 src/Modelica/external/verify_buildings.py "$RUNNER_TEMP/buildings.log" "$RUNNER_TEMP/buildings-out"
 
+  rumoca:
+    # S025: Rumoca（Rust 製の Modelica コンパイラ）v0.10.4 の CLI（Linux x86_64、SHA-256 固定。GlobeMode の fetch-rumoca と同じ考え方）で
+    # src/Modelica/rumoca/Decay.mo を solve IR にし、シミュレーションして解析解 x = exp(-0.1 t) と比べる。Rumoca は Apache-2.0
+    runs-on: ubuntu-24.04
+    env:
+      RUMOCA_VERSION: v0.10.4
+      RUMOCA_SHA256: 1b99d867b62240955feb980af1ef0aa5cf35f8b0901e248b533f57f4879b216b
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rumoca の CLI を取得して SHA-256 を確かめる
+        run: |
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o rumoca "https://github.com/CogniPilot/rumoca/releases/download/$RUMOCA_VERSION/rumoca-linux-x86_64"
+          echo "$RUMOCA_SHA256  rumoca" | sha256sum -c -
+          chmod +x rumoca
+          ./rumoca --version
+      - name: 使い方と Decay.mo（調べる）
+        run: |
+          ./rumoca --help | head -40
+          ./rumoca sim --help | head -60
+          ./rumoca compile src/Modelica/rumoca/Decay.mo --model Decay --emit solve-json | head -c 1500
+      - name: シミュレーション（t_end 10 s）
+        run: |
+          mkdir -p "$RUNNER_TEMP/rumoca-out" && cd "$RUNNER_TEMP/rumoca-out"
+          "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --t-end 10 2>&1 | tail -30
+          ls -la
+
   openmodelica:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
     # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
