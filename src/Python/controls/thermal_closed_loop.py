@@ -9,6 +9,10 @@ from fmpy import read_model_description
 from fmpy.fmi2 import FMU2Slave
 from extended import PID
 
+# 自前で作る 3 種だけを受け付ける: C 製（src/C/thermal-fmu）と Modelica 由来（src/Modelica/verify.mos の既定版・CVODE 版）
+ACCEPTED = ('ThermalNative', 'ThermalPlant', 'ThermalPlantCVODE')
+NAMES = ('TEnv', 'Q', 'T', 'C', 'G')
+
 class ThermalFMU:
     def __init__(self, path, capacity=1000, conductance=10, initial=293.15, stop=3600):
         self.path = Path(path)
@@ -24,7 +28,8 @@ class ThermalFMU:
             # Only this locally built archive is expected; reject traversal and links.
             with ZipFile(self.path) as archive:
                 entries = archive.infolist()
-                if len(entries) > 32 or sum(i.file_size for i in entries) > 10 * 1024 * 1024 or len({i.filename for i in entries}) != len(entries):
+                # Modelica 由来の FMU は sources/ を含むので項目数は多い。大きさの上限と重複・パスの検査は変えない
+                if len(entries) > 2048 or sum(i.file_size for i in entries) > 10 * 1024 * 1024 or len({i.filename for i in entries}) != len(entries):
                     raise ValueError('unsafe FMU archive size or duplicate')
                 for info in entries:
                     p = Path(info.filename)
@@ -32,13 +37,18 @@ class ThermalFMU:
                         raise ValueError('unsafe FMU archive')
                 archive.extractall(self.tmp)
             md = read_model_description(self.path, validate=True)
-            if md.fmiVersion != '2.0' or not md.coSimulation or md.coSimulation.modelIdentifier != 'ThermalNative':
-                raise ValueError('expected ThermalNative FMI2 CS')
+            if md.fmiVersion != '2.0' or not md.coSimulation or md.coSimulation.modelIdentifier not in ACCEPTED:
+                raise ValueError(f'expected one of {ACCEPTED} as FMI2 CS')
+            # 変数番号は FMU ごとに違う（S016、監査 13）。名前で引く
+            refs = {v.name: v.valueReference for v in md.modelVariables}
+            if not set(NAMES) <= set(refs):
+                raise ValueError(f'FMU lacks variables {sorted(set(NAMES) - set(refs))}')
+            self.vr = {name: refs[name] for name in NAMES}
             self.fmu = FMU2Slave(guid=md.guid, unzipDirectory=self.tmp, modelIdentifier=md.coSimulation.modelIdentifier, instanceName='plant', requireFunctions=False)
             self.fmu.instantiate()
             self.fmu.setupExperiment(startTime=0, stopTime=self.stop)
             self.fmu.enterInitializationMode()
-            self.fmu.setReal([2, 3, 4], [self.initial, self.capacity, self.conductance])
+            self.fmu.setReal([self.vr['T'], self.vr['C'], self.vr['G']], [self.initial, self.capacity, self.conductance])
             self.fmu.exitInitializationMode()
             self.initialized = True
             return self
@@ -46,11 +56,11 @@ class ThermalFMU:
             self.__exit__(None, None, None)
             raise
 
-    def temperature(self): return self.fmu.getReal([2])[0]
+    def temperature(self): return self.fmu.getReal([self.vr['T']])[0]
     def step(self, time, dt, ambient, power):
         if not all(math.isfinite(v) for v in (time, dt, ambient, power)) or time != self.time or dt <= 0 or time + dt > self.stop:
             raise ValueError('invalid or stale simulation time')
-        self.fmu.setReal([0, 1], [ambient, power])
+        self.fmu.setReal([self.vr['TEnv'], self.vr['Q']], [ambient, power])
         self.fmu.doStep(currentCommunicationPoint=time, communicationStepSize=dt)
         self.time += dt
     def __exit__(self, *args):
