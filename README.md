@@ -91,7 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 実行した（CI） | 8ジョブ | run 42459071712（feature/s012）ですべて成功。7ジョブの時点では run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
 | 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
-| 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。手元には preCICE を入れていない |
+| 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）。手元には preCICE を入れていない |
 | 実行した（CI） | OpenFOAM Foundation 12 の `solid-slab`（実CFD） | run 42458286935: 100 s で解析解（級数）との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K |
 | 実行した（CI） | `solid-slab` の格子と刻みの収束（S015） | run 42460522590（feature ブランチ）: 刻み 0.0125 s で 20/40/80 セルの解析解との差 0.098342/0.024771/0.0063351 K、比 3.970・3.910（2次の4）。40セルで刻み 1→0.125 s、解の差の比 2.002・2.001（陰的オイラーの1次） |
 | 実行した（CI） | CFD（OpenFOAM 12）と0Dの連成: `run_field.py` + `field_adapter.py`（S015） | run 42460522590: 10 s ごと300区間で hot 壁からの 1.35799e7 J に対し蓄熱の合計 1.35798e7 J（累積のずれ 9.7e-6）、0D は 302.793333 K まで単調に上昇、独立した1次元モデルとの差は固体 7.5e-5 K・0D 1.9e-5 K。複数面の並び順は未確認 |
@@ -115,7 +115,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 2. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
 3. 章・演習の推敲（yomiyasu、1件ずつ）。特許原公報・IDE年表・個別互換性の調査。
 4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。
-5. Modelica 由来 FMU での preCICE 連成。CVODE 版の閉ループの 0.0127 K は、入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】。
+5. CVODE 版の閉ループの 0.0127 K の原因の確定。差は、入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】。
 
 ## ここまでの作業
 

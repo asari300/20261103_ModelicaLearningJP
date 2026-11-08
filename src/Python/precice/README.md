@@ -10,6 +10,12 @@
 - 方式は serial-explicit、窓の幅 10 s、3600 s まで。熱 FMU は状態の保存と復元を持たないので、implicit にはできません。
 - 合否は、最終の室温と解析的な定常値 `T = (G·TEnv + K·Tset) / (G + K)` の差が 1e-6 K 未満かどうかです。`G = 10 W/K`、`TEnv = 293.15 K`、`K = 50 W/K`、`Tset = 298.15 K` で 297.316667 K になります。
 
+## Modelica 由来の FMU で（S018）
+
+`run.py` に FMU のパスを渡すと、Room をその FMU にします（変数名 `T`・`Q` は同じ）。CI の `precice` ジョブは、`openmodelica` ジョブが作った `ThermalPlant.fmu`（既定の陽的オイラー）と `ThermalPlantCVODE.fmu` でも回し、3 つとも解析的な定常値との差は 5.68e-14 K でした（run 42461793763）。serial-explicit の固定点は積分法によらず同じ定常値になるので、途中の過渡の差はここでは見えません（閉ループの過渡の差は S016・S017）。
+
+Modelica 由来の FMU は、入力 `TEnv` を設定しないと 0 K のままでした（最初の run で T_end 248.458 K。外気 0 K の定常値と一致）。fmiprecice は交換する入力 `Q` しか設定しないので、`room-fmi-settings.json` の `model_params` で `TEnv = 293.15` を明示しています。
+
 ## 実行
 
 preCICE 本体（libprecice 3）が要ります。この教材の手元の機械には入れておらず、**GitHub Actions の `precice` ジョブで実行しています**（公式の deb、版と SHA-256 を固定）。
