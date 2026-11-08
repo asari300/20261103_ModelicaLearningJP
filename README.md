@@ -46,7 +46,7 @@ mise run check                        # core の試験・リポジトリの静�
 | タスク | 内容 |
 | --- | --- |
 | `mise run check` | core 48件、`validate_repository.py`、伏せ字の規則 |
-| `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、Julia・Go・Zig から呼ぶ熱FMUを解析解と照合 |
+| `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
 | `mise run docs:check` | セッションのスライドとリンクの検査、Playwrightでの表示 |
@@ -71,7 +71,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | ジョブ | 内容 |
 | --- | --- |
 | `core` | `scripts/setup.sh`、伏せ字の規則、core の試験、`validate_repository.py`、セッションのスライドとリンク |
-| `lang` | Julia・Zig・Go・Elixir・Gleam の例を `basics.csv` と照合し、Julia・Go・Zig から C 製の熱FMUを呼ぶ（BEAM は `erlef/setup-beam`） |
+| `lang` | Julia・Zig・Go・Elixir・Gleam の例を `basics.csv` と照合し、5言語から C 製の熱FMUを呼ぶ（Elixir・Gleam は C の NIF、BEAM は `erlef/setup-beam`） |
 | `rust` | `esp32-modbus` の試験と no_std ビルド、`fmi-feedthrough` のモック試験と実FMUの試験（参照FMUは版とSHA-256を固定して取得） |
 | `fmi` | FMI群（公式Feedthrough FMU、`cc` で作る熱FMU、PID閉ループ）とSSP群（参照FMU、公式XSD） |
 | `protocols` | BACnet（BACpypes3）とKNX（XKNX）の127.0.0.1限定UDP loopback。Python 3.12 |
@@ -102,7 +102,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 実行した（CI） | OpenFOAM Foundation 12 の `solid-slab`（実CFD） | run 42458286935: 100 s で解析解（級数）との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K |
 | 実行した（CI） | `solid-slab` の格子と刻みの収束（S015） | run 42460522590（feature ブランチ）: 刻み 0.0125 s で 20/40/80 セルの解析解との差 0.098342/0.024771/0.0063351 K、比 3.970・3.910（2次の4）。40セルで刻み 1→0.125 s、解の差の比 2.002・2.001（陰的オイラーの1次） |
 | 実行した（CI） | CFD（OpenFOAM 12）と0Dの連成: `run_field.py` + `field_adapter.py`（S015） | run 42460522590: 10 s ごと300区間で hot 壁からの 1.35799e7 J に対し蓄熱の合計 1.35798e7 J（累積のずれ 9.7e-6）、0D は 302.793333 K まで単調に上昇、独立した1次元モデルとの差は固体 7.5e-5 K・0D 1.9e-5 K。複数面の並び順は未確認 |
-| 実行した | 5言語（Julia・Zig・Go・Elixir・Gleam）のRCオイラー | 各251行、`basics.csv` の `rc_numeric` との最大差 0.0（S007。CI の `lang`）。Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼び（Julia は `ccall`、Go は cgo の `dlopen`、Zig は直接リンク）、60 刻みとも解析解と 1e-9 K 以内（S023、run 42463518569） |
+| 実行した | 5言語（Julia・Zig・Go・Elixir・Gleam）のRCオイラー | 各251行、`basics.csv` の `rc_numeric` との最大差 0.0（S007。CI の `lang`）。Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼び（Julia は `ccall`、Go は cgo の `dlopen`、Zig は直接リンク）、60 刻みとも解析解と 1e-9 K 以内（S023、run 42463518569）。Elixir・Gleam からも C の NIF 経由で同じ（S024） |
 | 実行した | ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std） | ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）。**実機（基板・RS-485）では未実行** |
 | 実行した（CI） | ブラウザ表示（Playwright 1.64.1 / Chromium） | 7件合格（S005 は手元、S021 から CI の `browser` ジョブ、run 42462334376）。36図の寸法・印刷・移動。実プリンタ・実モバイル・OS clipboard は未確認 |
 | loopback | Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0） | 127.0.0.1 限定。BACnet は空きポートをOSに選ばせる（S005）。WriteProperty のwire検証・完全なXKNX clientは未検証 |

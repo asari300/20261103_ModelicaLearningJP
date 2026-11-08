@@ -18,7 +18,7 @@
 
 - 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote には `main` のほかに `origin/main`、`asari300/sailfish` という名前のブランチがあるが、正本ではなく、このリポジトリの作業では触らない（2026-11-08 時点の `git ls-remote --heads origin`）。
 - 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
-- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、9ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
+- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、12ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
 - 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
 - 最新の保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 

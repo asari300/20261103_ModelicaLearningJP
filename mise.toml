@@ -26,7 +26,7 @@ run = [
 ]
 
 [tasks."lang:test"]
-description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と、Julia・Go・Zig から呼ぶ C 製の熱 FMU を解析解と照合する（CI の lang ジョブと同じ）"
+description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と、5 言語から呼ぶ C 製の熱 FMU（Elixir・Gleam は NIF）を解析解と照合する（CI の lang ジョブと同じ。cc が要る）"
 run = "python3 -m unittest -v tests/test_lang_examples.py tests/test_lang_fmu.py"
 
 [tasks."rust:test"]

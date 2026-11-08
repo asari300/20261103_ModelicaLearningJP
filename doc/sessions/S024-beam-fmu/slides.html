@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S024 Elixir・Gleam から熱 FMU — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S024 Elixir・Gleam から熱 FMU">
+
+<section class="slide" id="S01">
+  <span class="tag">S024 · 2026-11-08 · 再構築 2</span>
+  <h1>BEAM から NIF で熱 FMU を呼ぶ</h1>
+  <p class="lead">小さな C の NIF を 1 つ作り、Elixir と Gleam から使った</p>
+  <div class="big">5 言語すべてで <b>教材の FMU を動かせる</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S023 の Julia・Go・Zig に続き、Elixir・Gleam から呼ぶ</li>
+    <li>NIF とそれを読む Erlang のモジュールを 1 つずつにする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>呼び方</td><td>C の NIF が dlopen</td><td>BEAM の標準の仕組み</td></tr>
+    <tr><td>共有</td><td>Erlang のモジュール 1 つ</td><td>NIF のモジュール名は 1 つ</td></tr>
+    <tr><td>パス</td><td>環境変数</td><td>Gleam の引数は扱いにくい</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>つながり</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Elixir と Gleam から NIF を経て FMU へ">
+    <rect class="svg-box" x="20" y="40" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="100" y="76" text-anchor="middle">Elixir</text>
+    <rect class="svg-box" x="20" y="160" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="100" y="196" text-anchor="middle">Gleam</text>
+    <line class="svg-line" x1="180" y1="70" x2="240" y2="130"/>
+    <line class="svg-line" x1="180" y1="190" x2="240" y2="130"/>
+    <rect class="svg-box" x="240" y="100" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="325" y="136" text-anchor="middle">.erl</text>
+    <line class="svg-line" x1="410" y1="130" x2="460" y2="130"/>
+    <rect class="svg-box-accent" x="460" y="100" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="530" y="136" text-anchor="middle">NIF</text>
+    <line class="svg-line" x1="600" y1="130" x2="640" y2="130"/>
+    <rect class="svg-box" x="640" y="100" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="136" text-anchor="middle">FMU</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run lang:test</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5</span><span class="l">言語</span></div>
+    <div class="kpi"><span class="n">343.026</span><span class="l">最終の室温 [K]</span></div>
+    <div class="kpi"><span class="n">1e-9</span><span class="l">許容差 [K]</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>Modelica 由来の FMU にも同じ呼び方を広げるか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
