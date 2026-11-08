@@ -127,7 +127,7 @@ def check_closed_loop(folder):
         native = Path(tmp) / 'ThermalNative.fmu'
         subprocess.run([sys.executable, str(root / 'src/C/thermal-fmu/build.py'), str(native)], check=True)
         reference = simulate_loop(native)
-    print(f'closed loop C FMU: final {reference[-1][3]:.6f} K, energy {sum(r[2] * 10 for r in reference):.6f} J')
+    print(f'closed loop C FMU: first {reference[0][1]:.6f} K, final {reference[-1][3]:.6f} K, energy {sum(r[2] * 10 for r in reference):.6f} J')
     problems = []
     for name, limit in (('ThermalPlantCVODE.fmu', 1e-3), ('ThermalPlant.fmu', None)):
         try:
@@ -136,7 +136,7 @@ def check_closed_loop(folder):
             problems.append(f'closed loop with {name} failed: {type(exc).__name__}: {exc}')
             continue
         diff = max(abs(a[3] - b[3]) for a, b in zip(rows, reference))
-        print(f'closed loop {name}: final {rows[-1][3]:.6f} K, max|diff vs C FMU| = {diff:.3g} K')
+        print(f'closed loop {name}: first {rows[0][1]:.6f} K, final {rows[-1][3]:.6f} K, max|diff vs C FMU| = {diff:.3g} K')
         if limit is not None and diff > limit:
             problems.append(f'closed loop {name} differs from the C FMU by {diff:.3g} K')
     return problems

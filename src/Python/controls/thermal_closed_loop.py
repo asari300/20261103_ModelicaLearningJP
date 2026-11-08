@@ -46,9 +46,11 @@ class ThermalFMU:
             self.vr = {name: refs[name] for name in NAMES}
             self.fmu = FMU2Slave(guid=md.guid, unzipDirectory=self.tmp, modelIdentifier=md.coSimulation.modelIdentifier, instanceName='plant', requireFunctions=False)
             self.fmu.instantiate()
+            # 初期温度と C・G は initial="exact"。FMI 2 では初期化モードの前に設定する（Modelica 由来の FMU は、初期化モードで設定した
+            # 状態の start を使わなかった。S016 の CI run 42460129162 で初期の 2 K の差として見えた）
+            self.fmu.setReal([self.vr['T'], self.vr['C'], self.vr['G']], [self.initial, self.capacity, self.conductance])
             self.fmu.setupExperiment(startTime=0, stopTime=self.stop)
             self.fmu.enterInitializationMode()
-            self.fmu.setReal([self.vr['T'], self.vr['C'], self.vr['G']], [self.initial, self.capacity, self.conductance])
             self.fmu.exitInitializationMode()
             self.initialized = True
             return self
