@@ -132,7 +132,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S021 | 完了（main にマージ・push） | CI の `browser` ジョブ（Playwright 1.64.1、Chromium、Noto CJK）、`requirements-browser.txt`、`mise run browser:test`。run 42462334376: 9 ジョブ成功、ブラウザ 7/7 | 実プリンタ・実モバイル・OS clipboard |
 | 2026-11-08 | S022 | 完了（main にマージ・push） | 指摘 3 件（採用 2・保留 1）。`run.py` の `wait_both`（core 3 件）、`verify_results.py` の定数を 1 か所に。run 42463028651: 9 ジョブ成功、数値は不変 | 独立のレビュアーでの見直し |
 | 2026-11-08 | S023 | 完了（main にマージ・push） | `src/Julia/thermal_fmu.jl`（ccall）、`src/Go/thermal_fmu/`（cgo の dlopen）、`src/Zig/thermal_fmu.zig`（直接リンク）、`tests/test_lang_fmu.py`（lang）。run 42463518569: 3 言語とも 60 刻みで解析解と 1e-9 K 以内、最終 343.02606239116665 K | Elixir・Gleam からの呼び出し（NIF が要る） |
-| 2026-11-08 | S024 | 完了（main にマージ・push） | `src/C/thermal-fmu-nif`（NIF）、`thermal_fmu_nif.erl`、`src/Elixir/thermal_fmu.exs`、`src/Gleam/thermal_fmu/`、`tests/test_lang_fmu.py` に 2 言語。手元で 5 言語とも最終 343.02606239116665 K。CI は RUNID24 | Modelica 由来の FMU への同じ呼び方 |
+| 2026-11-08 | S024 | 完了（main にマージ・push） | `src/C/thermal-fmu-nif`（NIF）、`thermal_fmu_nif.erl`、`src/Elixir/thermal_fmu.exs`、`src/Gleam/thermal_fmu/`、`tests/test_lang_fmu.py` に 2 言語。手元で 5 言語とも最終 343.02606239116665 K。CI run 42465532762 の lang で 5 言語とも合格（同じ run の precice は github.com の 504） | Modelica 由来の FMU への同じ呼び方 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
