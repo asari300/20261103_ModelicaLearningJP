@@ -1,6 +1,6 @@
 {
-  "git_base": "9b4b343a866395d3e890ab70dab53cd6c7950298",
-  "created_utc": "2026-11-08T09:02:32.317294+00:00",
+  "git_base": "7b16feb1e817744cc226ae0a7f7353ca68bb84f0",
+  "created_utc": "2026-11-08T09:17:07.181574+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 17130,
-      "sha256": "03fa37f64388b678ffdd0452144db103164ba59d1354fdf8f4049334e903bbba"
+      "size": 17143,
+      "sha256": "f95578dc32ea8da8b86bcd4bd1c1bedd07e8e5e48409da678e2bd8a57e042890"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8215,
-      "sha256": "1e1d734370b51267350c4e86af206d88a6d563a02f2915733b98076d2fb37829"
+      "size": 8266,
+      "sha256": "7dd2a87ab8bb09161df68181ba2119146f0df16972932aadf8d8fb97b8d37d5c"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -74,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "size": 21156,
-      "sha256": "83ac57b359665d4cb87947f2568b8f9aea6f592e40b681c5691433901ffdb6d6"
+      "size": 21258,
+      "sha256": "c38fdbc90504f883897327bf37d409a39566ff13ca84b9711d301ca846120736"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -564,8 +564,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 23211,
-      "sha256": "92939c9de6cf90250fbb46f0c432abbe9d216badd24b2709c55c85a350814d92"
+      "size": 23808,
+      "sha256": "051c367a58dea599e42975052b2dffcc2b9cd97f74379f42465e57568cbe0c3c"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -574,8 +574,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 11682,
-      "sha256": "528ce137b94305b366c9dfa693730dcad488c0ad9fd7cf3d30f14ea701cd4ef7"
+      "size": 11745,
+      "sha256": "1ba6ac73a45a9a591003de8a79f3e3d4b120ef76c47ca8ea932fbdfc6d99bac8"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -714,8 +714,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 9847,
-      "sha256": "1ac17f05a79a30cead0067b3a7b93728c212379b3369bf9ff26003bfc2e13ebf"
+      "size": 10204,
+      "sha256": "9789094b0c4469426c2277d3e71b62dc55f36a5158218a1e746c0b045db11e9b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -948,6 +948,16 @@
       "sha256": "3f852a2dc955999da1af90f94a1d87c48fd8c15089115a5c2b8527a07d8a9479"
     },
     {
+      "path": "doc/sessions/S024-beam-fmu/slides.html",
+      "size": 3464,
+      "sha256": "bff230561464f1642700e4e4e39d90aebdd6edf77c624fe1def925e81b12d7d1"
+    },
+    {
+      "path": "doc/sessions/S024-beam-fmu/\u89e3\u8aac\u66f8.md",
+      "size": 2372,
+      "sha256": "47b73ee4485203196ca4f9b90da0c35907603ef1cbd2988bc3a008966ae0ca3e"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1088,6 +1098,11 @@
       "sha256": "e827cfde959c70f1c5d629b1b2c3b005476715bd3449cbe2ee66444d268360fa"
     },
     {
+      "path": "log/work/2026-11-08-s024-beam-fmu.md",
+      "size": 2269,
+      "sha256": "54a749b33f4e7ee8279002c7619f6b233760c704269bedb58a81b12ed34ae3a8"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1099,8 +1114,8 @@
     },
     {
       "path": "mise.toml",
-      "size": 3181,
-      "sha256": "ec446b36de2c86d749e42e4d9a84cba9d31f5a3ced60c649eeaac8a1b4633820"
+      "size": 3214,
+      "sha256": "23f3a3df270b13914268a832b248639d4f386e7939bfc98114e7ec3ea7729c22"
     },
     {
       "path": "requirements-browser.txt",
@@ -1368,6 +1383,11 @@
       "sha256": "273b62a16673e405e8242f7e6ec8e49bff39e6c5f05b4ede6e5a05873c1beee2"
     },
     {
+      "path": "src/C/thermal-fmu-nif/thermal_fmu_nif.c",
+      "size": 3555,
+      "sha256": "f84462ba3fe47bc309d2415181e3ad85057f6e1a5c89b8f5f4b137a8c731788a"
+    },
+    {
       "path": "src/C/thermal-fmu/README.md",
       "size": 3012,
       "sha256": "145d64720d39f8937d954628e628c5e4786dddf3e3177b2e7286a1216cd2356c"
@@ -1408,6 +1428,11 @@
       "sha256": "38e21ad63cfa13e813e0b70515ea6168e09a35a54ea4ee441198099c31d16737"
     },
     {
+      "path": "src/Elixir/thermal_fmu.exs",
+      "size": 749,
+      "sha256": "8a008f777d560dda3adb895c186c505c004fa5ab26d73ee7444ff745385bf503"
+    },
+    {
       "path": "src/Gleam/rc_euler/.gitignore",
       "size": 7,
       "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
@@ -1426,6 +1451,31 @@
       "path": "src/Gleam/rc_euler/src/rc_euler.gleam",
       "size": 528,
       "sha256": "51f537fb08fd492812de73427dc4f80759f3628c7378a50195defea0dd30e6ab"
+    },
+    {
+      "path": "src/Gleam/thermal_fmu/.gitignore",
+      "size": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    {
+      "path": "src/Gleam/thermal_fmu/gleam.toml",
+      "size": 112,
+      "sha256": "a703e63e0ce33210c11d0bca9f07f7c5932be07b3a8d4685f6df1b86ada9040d"
+    },
+    {
+      "path": "src/Gleam/thermal_fmu/manifest.toml",
+      "size": 593,
+      "sha256": "fab03f86d9edb723ede5569543faf5e72f28e6407b769301efdb315aca36a22b"
+    },
+    {
+      "path": "src/Gleam/thermal_fmu/src/thermal_fmu.gleam",
+      "size": 616,
+      "sha256": "da518a85f2d80fc456ca354552932de2b38cd2fc1ca26f918a1bbb2169afafa1"
+    },
+    {
+      "path": "src/Gleam/thermal_fmu/src/thermal_fmu_nif.erl",
+      "size": 738,
+      "sha256": "a65f15dec6dbdb4d6e1287b1354d620beba5173e43486ed73d06180c67b7277b"
     },
     {
       "path": "src/Go/rc_euler/go.mod",
@@ -1909,8 +1959,8 @@
     },
     {
       "path": "tests/test_lang_fmu.py",
-      "size": 2386,
-      "sha256": "57d2e670b2051537de3f2d41fd2c0cb4b25c1ed919dc98d03e1731b527d581f4"
+      "size": 3390,
+      "sha256": "cb648d290238baae08fa71cca140609892f260b08a0d5546dc43b8f9179d28d7"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",

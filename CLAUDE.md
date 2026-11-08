@@ -29,7 +29,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py`）と、Julia・Go・Zig から C 製の熱 FMU を呼ぶ例（S023、`tests/test_lang_fmu.py`）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py`）と、5 言語から C 製の熱 FMU を呼ぶ例（S023・S024、Elixir・Gleam は `src/C/thermal-fmu-nif` の NIF、`tests/test_lang_fmu.py`）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
 | `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
