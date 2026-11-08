@@ -19,7 +19,7 @@ FMU温度293.15 KをPIDの℃入力に変換すると？
 期待出力だけでなく、依存不足の表示や実通信・模擬の境界を確認する。
 
 ## 解答2・評価
-OpenModelica環境で `cd src/Modelica/ThermalPlant && omc export.mos` でFMI 2 CS生成を試す。omc不在によりOpenModelica生成FMUでの制御ループは未検証。独立C実装の熱FMU閉ループは実行済み。代わりに `.venv-integration/bin/python src/Python/controls/fmu_bridge.py data/cache/fmi-ssp/Feedthrough.fmu` は実FMU信号とMockPlantを接続し `FMU=18.0 C output=1.0 mock_plant=19.0 C` と表示した。`.venv-integration/bin/python -m unittest tests.test_modbus_fmu_integration -v`はFC03 loopback→Feedthroughの試験であり、単位未指定の同FMUに℃を仮定している。 結果と異なるときはエラー全文を記録する。
+OpenModelica環境で `cd src/Modelica/ThermalPlant && omc export.mos` でFMI 2 CS生成を試す。OpenModelica生成FMUでの制御ループは、CI（OpenModelica 1.27.2、S016、run 42460560782）でC製熱FMUとの最大差が陽的オイラー版0.0239 K、CVODE版0.0127 Kだった。独立C実装の熱FMU閉ループも実行済み。また `.venv/bin/python src/Python/controls/fmu_bridge.py data/cache/fmi-ssp/Feedthrough.fmu` は実FMU信号とMockPlantを接続し `FMU=18.0 C output=1.0 mock_plant=19.0 C` と表示した。`.venv/bin/python -m unittest tests.test_modbus_fmu_integration -v`はFC03 loopback→Feedthroughの試験であり、単位未指定の同FMUに℃を仮定している。 結果と異なるときはエラー全文を記録する。
 
 ## 問題3: 安全・検証
 境界の不一致または測定誤差を一つ挙げ、どの検証で検出できるか説明する。

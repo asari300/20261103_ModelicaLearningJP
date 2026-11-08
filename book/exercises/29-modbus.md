@@ -19,7 +19,7 @@
 期待出力だけでなく、依存不足の表示や実通信・模擬の境界を確認する。
 
 ## 解答2・評価
-`python3 src/Python/controls/modbus_loopback.py` → `loopback FC03 register 0: 21.5 °C`。実socketだが両端自作であり、他社機器との相互運用試験ではない。`.venv-integration/bin/python -m unittest tests.test_modbus_fmu_integration -v`はloopback読値を公式Feedthrough FMUに渡す。FMUの単位未指定のため℃は試験上の仮定。 結果と異なるときはエラー全文を記録する。
+`python3 src/Python/controls/modbus_loopback.py` → `loopback FC03 register 0: 21.5 °C`。実socketだが両端自作であり、他社機器との相互運用試験ではない。`.venv/bin/python -m unittest tests.test_modbus_fmu_integration -v`はloopback読値を公式Feedthrough FMUに渡す。FMUの単位未指定のため℃は試験上の仮定。 結果と異なるときはエラー全文を記録する。
 
 ## 問題3: 安全・検証
 境界の不一致または測定誤差を一つ挙げ、どの検証で検出できるか説明する。

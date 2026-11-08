@@ -93,7 +93,8 @@ log/work/ log/sessions/ log/review/
 | S015 | OpenFOAM の連成と収束: `run_field.py` + `field_adapter.py` を CI の OpenFOAM 12 で回し（収支・向き・独立モデル）、`solid-slab` の格子（20→40→80）と刻みの収束を見る | Sonnet/high 1 本 | CI で連成が通り、収支のずれ 1e-3 以下、空間の比 3.7〜4.3、時間の比 1.9〜2.1 |
 | S016 | 監査 13: 熱 FMU の変数番号を名前で引き、Modelica 由来の FMU（既定・CVODE）でも PID 閉ループを回して C 製と比べる | 親 | 失敗する CI で再現してから直し、CI で通る |
 | S017 | CVODE 版の FMU の閉ループに残る差の診断: 入力を切り替える開ループで刻みごとの誤差を見る | 親 | 誤差の入り方を数字で示し、原因の推定を記録 |
-| S018〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S019 | 教材本文の事実の更新: `book/` と CONTRIBUTING.md・hostinger.md の古いコマンド・パス（`.venv-integration` など）を今の手順に、CI で実行済みになった「未実行」を結果に（推敲はしない）。今も未実行のものは残す | Sonnet/high 1 本 | 本文と演習の数字が出典（run の ID、作業記録）と一致、`build_slides.py` 384 枚、リンク切れ 0 |
+| S020〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
@@ -119,6 +120,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S015 | 完了（main にマージ・push） | CI run 42460522590（feature ブランチ、8 ジョブ成功）: 連成 3000 s で収支のずれ 9.7e-6、0D は 302.793333 K まで単調上昇、独立モデルとの差 7.5e-5 K。収束は空間の比 3.970・3.910、時間の比 2.002・2.001。実ツールで分かったこと: 再開した foamRun は開始時刻の wallHeatFlux を書き直す。[セッション文書](../sessions/S015-openfoam-coupling/解説書.md) | 複数面のパッチでの面の並び順、preCICE の OpenFOAM adapter |
 | 2026-11-08 | S016 | 完了（main にマージ・push） | `ThermalFMU` が変数番号を名前で引き、Modelica 由来の FMU を受け付ける。`ThermalPlant.mo` に初期温度 `T0`。run 42460560782: 閉ループの C 製との差はオイラー版 0.0239 K（オイラー法の閉ループと差 0）、CVODE 版 0.0127 K | CVODE 版の 0.0127 K の原因、Modelica 由来 FMU での preCICE |
 | 2026-11-08 | S017 | 完了（main にマージ・push） | `verify_results.py` に診断（合否に入れない）。run 42460846215: CVODE 版は切り替え前 3e-4 K 以下、切り替えの刻みで −0.042 K、以後 0.903 倍ずつ減衰（植物の係数 0.905）。既定版は陽的オイラーの誤差の形 | 原因の確定（OpenModelica の FMU の実装を読む） |
+| 2026-11-08 | S019 | コミット済み（main 未マージ） | 本文・演習 34 か所（古いパス・コマンド 10、OpenModelica 17、OpenFOAM・preCICE 7）、CONTRIBUTING.md 4 か所、hostinger.md を過去の記録に。`.venv-integration` の残り 0、36 章 384 枚を再生成、リンク切れ 0。数字は S010〜S016 の run ID と作業記録から。[セッション文書](../sessions/S019-book-facts/解説書.md) | 外部ライブラリ（Buildings）・OMPython・Rumoca・BOPTEST・実機は未実行のまま |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

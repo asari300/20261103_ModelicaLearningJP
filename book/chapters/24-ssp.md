@@ -24,7 +24,7 @@ flowchart LR
 ```sh
 python3 scripts/fetch_reference_fmu.py
 python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
-.venv-integration/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
+.venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 ```
 独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。
 

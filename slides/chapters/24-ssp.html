@@ -10,7 +10,7 @@
 </section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../src/Python/ssp/SystemStructure.ssd">SSD</a>でfirst出力をsecond入力へ接続し、<a href="../../src/Python/ssp/resources/parameters.ssv">SSV</a>の<code>gainSetting</code>を<a href="../../src/Python/ssp/resources/mapping.ssm">SSM</a>でfirstの<code>Float64_fixed_parameter</code>に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。</p>
 <pre><code class="language-sh">python3 scripts/fetch_reference_fmu.py
 python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
-.venv-integration/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
+.venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 </code></pre>
 <p>独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。</p>
 </section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上記コマンドで構築とXSD確認。lxmlが必要。</p>

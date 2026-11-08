@@ -22,12 +22,12 @@ flowchart LR
 [入力CSV](../../data/fmi/feedthrough_input.csv)はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して`doStep`、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する[テスト](../../tests/test_integration_fmu_runner.py)。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。
 
 ```sh
-REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv-integration/bin/python -m unittest tests.test_integration_fmu_runner -v
+REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python -m unittest tests.test_integration_fmu_runner -v
 ```
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
 ## OMPython と掃引
-[OMPython最小呼出](../../src/Python/examples/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。`python3 src/Python/examples/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
+[OMPython最小呼出](../../src/Python/examples/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要。CIにはOpenModelica本体はあるがOMPythonは入っておらず、この例は未実行。`python3 src/Python/examples/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
 
 [掃引](../../src/Python/examples/parameter_sweep.py) は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。
 

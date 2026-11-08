@@ -12,7 +12,7 @@
     set_inputs(t[n]); do_step(t[n], h); record_outputs(t[n]+h)
 </code></pre>
 <p>hとh/2で比較し、熱モデルなら入力熱量と蓄熱量の差も確認する。小さいhでも、入力の不連続・不安定な結合・相互作用によって期待する精度を保証しない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>第22章の実FMUテストで一方向信号の時間整合性を確認。双方向master自体は未実装。</p>
+</section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>第22章の実FMUテストで一方向信号の時間整合性を確認。双方向の連成は、preCICEの例（<code>src/Python/precice/</code>）で熱FMUとヒーターをserial-explicitで連成した（CI、run 42457940336、S010）。この教材に自作の双方向masterは無い。</p>
 </section><section class="slide" id="slide-7" aria-label="エラーと対処"><h2>エラーと対処</h2><p>発散時は単位・符号・刻み・直接通過・FMUの状態復元能力を順に確認する。</p>
 </section><section class="slide" id="slide-8" aria-label="演習"><h2>演習</h2><p>rollback非対応なら反復で何に注意？ ヒント: 対象の入力と符号を上の定義に戻す。</p>
 </section><section class="slide" id="slide-9" aria-label="解答・評価"><h2>解答・評価</h2><p>同じ開始状態に安全に戻せないため反復法を勝手に適用しない。 根拠と単位を説明できたかを評価する。</p>
