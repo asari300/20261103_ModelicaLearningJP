@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S005 監査の修正 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S005 監査の修正">
+
+<section class="slide" id="S01">
+  <span class="tag">S005 · 2026-11-08 · 再構築 4</span>
+  <h1>監査の指摘を 1 件ずつ直した</h1>
+  <p class="lead">Must 2 件と Should の大半を、失敗する試験で再現してから直した</p>
+  <div class="big">14 件のうち <b>12 件を直し</b>、9 は一部、13 は<b>理由つきで残した</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>doc/audit/2026-11-08-ponytail-audit.md の残りを重要な順に直す（4 と 10 は S004 で済み）</li>
+    <li>読んで論証しただけの指摘は、先に失敗する試験で再現する</li>
+    <li>1 件 1 コミット。再現しない指摘は直さず理由を書く</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な判断</h1>
+  <table class="compact">
+    <tr><th>指摘</th><th>判断</th><th>理由</th></tr>
+    <tr><td>Must 1 BACnet</td><td>ポート 0 を使い、実ポートは transport から読む</td><td>BACpypes3 は port 0 で bind できた</td></tr>
+    <tr><td>7 矢印キー</td><td>button と a を無視対象から外す</td><td>目次の後でキーが効かないのを再現</td></tr>
+    <tr><td>8 OpenFOAM</td><td>field_adapter 1 本。CFD 内向き正、時刻は終了時刻</td><td>実形式を読む唯一の実装</td></tr>
+    <tr><td>9 PID</td><td>統合しない</td><td>初回の微分項が違い、教材の数値が変わる</td></tr>
+    <tr><td>13 valueReference</td><td>直さない</td><td>C 側も番号を持ち、再現できない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>1 件の進め方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="失敗する試験、修正、全群の確認、コミットの流れ">
+    <rect class="svg-box-accent" x="20" y="100" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="190" y1="130" x2="250" y2="130"/>
+    <rect class="svg-box" x="250" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="315" y="136" text-anchor="middle">修正</text>
+    <line class="svg-line" x1="380" y1="130" x2="440" y2="130"/>
+    <rect class="svg-box" x="440" y="100" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="525" y="136" text-anchor="middle">関係する群</text>
+    <line class="svg-line" x1="610" y1="130" x2="670" y2="130"/>
+    <rect class="svg-box" x="670" y="100" width="110" height="60" rx="10"/>
+    <text class="svg-text-b" x="725" y="136" text-anchor="middle">1 コミット</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>前後の試験件数</h1>
+  <table class="compact">
+    <tr><th>群</th><th>前</th><th>後</th></tr>
+    <tr><td>core</td><td>42</td><td>45</td></tr>
+    <tr><td>fmi / ssp</td><td>9 / 5</td><td>9 / 5</td></tr>
+    <tr><td>protocols</td><td>7</td><td>8</td></tr>
+    <tr><td>Rust（cargo test）</td><td>5</td><td>3</td></tr>
+    <tr><td>browser</td><td>6</td><td>7</td></tr>
+  </table>
+  <div class="kpis">
+    <div class="kpi"><span class="n">0</span><span class="l">validate_repository の error</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>9: PID の統合は数値の変更を伴う。判断してから</li>
+    <li>13: 熱 FMU の変数番号。C 側と一緒に直すとき</li>
+    <li>CI に fmi・protocols・browser の job を足す（親の仕事）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
