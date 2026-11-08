@@ -46,9 +46,9 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[controls/modbus_loopback.py](src/Python/controls/modbus_loopback.py)|loopback限定Modbus TCP FC03読取。実設備不可|
 |[controls/learning.py](src/Python/controls/learning.py)|時刻同期・利得推定。模擬優先度は adapters.py に一本化|
 |[controls/fmu_bridge.py](src/Python/controls/fmu_bridge.py)|実Feedthrough FMUをPIDとMockPlantへ接続。設備FMUではない|
-|[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md) / [check.py](src/OpenFOAM/solid-slab/check.py)|Foundation12のsolid slab。CIの `openfoam` ジョブで実行し、解析解と1次元モデルと比べる（S011）|
+|[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md) / [check.py](src/OpenFOAM/solid-slab/check.py) / [convergence.py](src/OpenFOAM/solid-slab/convergence.py) / [check_coupling.py](src/OpenFOAM/solid-slab/check_coupling.py)|Foundation12のsolid slab。CIの `openfoam` ジョブで実行し、解析解と1次元モデルと比べ（S011）、格子・刻みの収束とCFD-0D連成の収支を確かめる（S015）|
 |[openfoam/coupling.py](src/Python/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|
-|[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。規約はCFD内向き正・時刻は終了時刻。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。実CFDの出力との連成は未実行|
+|[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。規約はCFD内向き正・時刻は終了時刻。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。CIの `openfoam` ジョブで実CFDと連成して確認（S015）。複数面の並び順は未確認|
 |[独立C製熱FMU](src/C/thermal-fmu/README.md)|1R1C室のFMI2 CS検証用FMU（OpenModelica生成ではない）。build.pyで`data/cache`へ生成|
 |[preCICE連成](src/Python/precice/README.md) / [run.py](src/Python/precice/run.py)|熱FMU（fmiprecice）とヒーター（pyprecice）の連成。CIの `precice` ジョブで実行（S010）。手元には未導入|
 |[ESP32 Modbus](src/Rust/esp32-modbus/README.md)|Modbus RTU読み取り専用スレーブの中核（no_std）。ホスト試験とESP32-C3のビルド。実機は未実行（S008）|

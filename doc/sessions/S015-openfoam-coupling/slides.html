@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S015 OpenFOAM の連成と収束 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S015 OpenFOAM の連成と収束">
+
+<section class="slide" id="S01">
+  <span class="tag">S015 · 2026-11-08 · OpenFOAM</span>
+  <h1>実 CFD と adapter の連成を CI で回した</h1>
+  <p class="lead">solid-slab の CFD と 0D の熱容量が、熱を失わずに交換できた。格子と刻みの次数も理論どおり</p>
+  <div class="big">収支のずれ <b>9.7e-6</b>、空間の比 <b>3.97</b>、時間の比 <b>2.00</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>run_field.py（foamRun を区切って回し、cold 壁の wallHeatFlux を 0D と交換）を実 OpenFOAM で動かす</li>
+    <li>合否は物理として言えるものだけ: 収支、向き、独立な 1 次元モデルとの一致</li>
+    <li>格子 20→40→80 と刻みを変え、100 s の誤差が理論どおり減るかを見る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>連成の条件</td><td>10 s ごと 300 区間、0D は 1e5 J/K</td><td>100 s では cold 壁に熱が届かない</td></tr>
+    <tr><td>収支の判定</td><td>累積のずれ ≤ hot 壁エネルギーの 1e-3</td><td>ソルバの打ち切り誤差は区間ごとに残る</td></tr>
+    <tr><td>時間の次数</td><td>解どうしの差の比（自己収束）</td><td>解析解との誤差は空間の誤差を含む</td></tr>
+    <tr><td>閾値</td><td>空間 3.7〜4.3、時間 1.9〜2.1</td><td>独立モデルの予測 3.97 と 2.00 のまわり</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>連成の 1 区間</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="foamRun、wallHeatFlux の写し、adapter、次の区間の流れ">
+    <rect class="svg-box-accent" x="20" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="136" text-anchor="middle">foamRun</text>
+    <line class="svg-line" x1="170" y1="130" x2="230" y2="130"/>
+    <rect class="svg-box" x="230" y="100" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="315" y="136" text-anchor="middle">flux を写す</text>
+    <line class="svg-line" x1="400" y1="130" x2="460" y2="130"/>
+    <rect class="svg-box" x="460" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="535" y="136" text-anchor="middle">adapter</text>
+    <line class="svg-line" x1="610" y1="130" x2="670" y2="130"/>
+    <rect class="svg-box" x="670" y="100" width="110" height="60" rx="10"/>
+    <text class="svg-text-b" x="725" y="136" text-anchor="middle">次の区間</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実ツールで分かったこと</span>
+  <h1>再開した foamRun は flux を書き直す</h1>
+  <ul>
+    <li>次の区間の foamRun は、開始時刻の wallHeatFlux を更新後の 0D の温度で書き直す</li>
+    <li>そのため adapter が読んだ値を wallHeatFlux.at_exchange に写してから検査する</li>
+    <li>書式は adapter が変更なしで読めた。複数面の並び順は未確認（パッチは 1 面）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>CI の数字（run 42460522590）</h1>
+  <table class="compact">
+    <tr><th>確かめたこと</th><th>結果</th></tr>
+    <tr><td>固体と 0D の収支（3000 s）</td><td>累積のずれ 132 J、hot 壁 1.36e7 J の 9.7e-6</td></tr>
+    <tr><td>独立な 1 次元の連成モデルとの差</td><td>固体 7.5e-5 K、0D 1.9e-5 K</td></tr>
+    <tr><td>空間（20→40→80）</td><td>0.098342 / 0.024771 / 0.0063351 K、比 3.970・3.910</td></tr>
+    <tr><td>時間（1→0.125 s）</td><td>解の差の比 2.002・2.001</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>複数面のパッチでの面の並び順</li>
+    <li>preCICE の OpenFOAM adapter（ESI 系との差の判断が先）</li>
+    <li>main へのマージと push は親が行う</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -125,7 +125,8 @@ jobs:
 
   openfoam:
     # S011: src/OpenFOAM/solid-slab を OpenFOAM Foundation 12 で実際に解く。教材のケースのまま 100 s（過渡）と、
-    # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる
+    # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる。
+    # S015: run_field.py で CFD と 0D の連成を回し（check_coupling.py が収支・向き・独立モデルで確かめる）、格子と刻みの収束を見る（convergence.py）
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -158,6 +159,48 @@ jobs:
           foamRun > log.foamRun
           tail -n 3 log.foamRun
           python3 "$GITHUB_WORKSPACE/src/OpenFOAM/solid-slab/check.py" .
+
+      - name: "連成（run_field.py で foamRun を 10 s ごとに区切り、cold 面の熱流束を 0D の熱容量 1e5 J/K と交換、3000 s）"
+        shell: bash
+        run: |
+          source /opt/openfoam12/etc/bashrc || true
+          python3 src/Python/openfoam/run_field.py "$RUNNER_TEMP/coupled" --dt 10 --steps 300 --capacity 100000 > "$RUNNER_TEMP/coupled.out" || { tail -n 40 "$RUNNER_TEMP/coupled.out" "$RUNNER_TEMP/coupled/log.foamRun"; exit 1; }
+          tail -n 2 "$RUNNER_TEMP/coupled.out"
+          # 区間の最初と途中の場のファイルを残して読めるようにする（実ツールの書式の確認）
+          cat "$RUNNER_TEMP/coupled/10/wallHeatFlux.at_exchange" | grep -v '^$' | tail -n 24
+          python3 src/OpenFOAM/solid-slab/check_coupling.py "$RUNNER_TEMP/coupled"
+      - name: "連成（教材のコマンドのまま --dt 1 --steps 10、既定の 1e4 J/K）"
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          source /opt/openfoam12/etc/bashrc || true
+          python3 src/Python/openfoam/run_field.py "$RUNNER_TEMP/coupled-default" --dt 1 --steps 10 > "$RUNNER_TEMP/coupled-default.out" || { tail -n 40 "$RUNNER_TEMP/coupled-default.out" "$RUNNER_TEMP/coupled-default/log.foamRun"; exit 1; }
+          tail -n 1 "$RUNNER_TEMP/coupled-default.out"
+          python3 src/OpenFOAM/solid-slab/check_coupling.py "$RUNNER_TEMP/coupled-default"
+      - name: 収束（100 s。空間は 20→40→80 セルで刻み 0.0125 s、時間はセル 40 で刻み 1→0.5→0.25→0.125 s）
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          source /opt/openfoam12/etc/bashrc || true
+          run_case() {  # 名前 セル数 刻み。教材のケースの複製だけを変える（foamDictionary の相対パスはケースの中から）
+            local d="$RUNNER_TEMP/conv-$1"
+            cp -r src/OpenFOAM/solid-slab "$d"
+            sed -i "s/(20 1 1)/($2 1 1)/" "$d/system/blockMeshDict"
+            (
+              cd "$d"
+              foamDictionary -entry deltaT -set "$3" system/controlDict > /dev/null
+              foamDictionary -entry writeInterval -set "$(python3 -c "print(round(100/$3))")" system/controlDict > /dev/null
+              foamDictionary -entry writePrecision -set 10 system/controlDict > /dev/null
+              blockMesh > log.blockMesh
+              foamRun > log.foamRun
+              tail -n 1 log.foamRun
+            )
+          }
+          for n in 20 40 80; do run_case "n$n" "$n" 0.0125; done
+          for dt in 1 0.5 0.25 0.125; do run_case "dt$dt" 40 "$dt"; done
+          python3 src/OpenFOAM/solid-slab/convergence.py \
+            --spatial "$RUNNER_TEMP/conv-n20" "$RUNNER_TEMP/conv-n40" "$RUNNER_TEMP/conv-n80" \
+            --temporal "$RUNNER_TEMP/conv-dt1" "$RUNNER_TEMP/conv-dt0.5" "$RUNNER_TEMP/conv-dt0.25" "$RUNNER_TEMP/conv-dt0.125"
 
   openmodelica:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
