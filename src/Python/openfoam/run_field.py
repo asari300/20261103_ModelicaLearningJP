@@ -33,6 +33,7 @@ def main():
         if not math.isfinite(end): raise ValueError('nonfinite time')
         time_name = format(end, '.12g')
         if (dest/time_name).exists(): raise ValueError('output time already exists')
+        # controlDict は ASCII で書く。patches の hot は熱収支の確認用（check_coupling.py）で、交換するのは cold だけ
         control = '''FoamFile { format ascii; class dictionary; object controlDict; }
 application foamRun;
 solver solid;
@@ -53,7 +54,7 @@ functions
     {
         type wallHeatFlux;
         libs ("libfieldFunctionObjects.so");
-        patches (hot cold);   // hot は熱収支の確認用（check_coupling.py）。交換するのは cold だけ
+        patches (hot cold);
         executeControl timeStep;
         executeInterval 1;
         writeControl timeStep;
