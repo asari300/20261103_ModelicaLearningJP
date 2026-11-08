@@ -34,3 +34,5 @@
 - ESI の `laplacianFoam` と Foundation 12 の `foamRun`（solid module）の差（ソルバ、`DT` と熱物性の与え方）があるので、2 つのケースの結果は直接は比べない。
 - 熱流束の向きは、adapter の CHT module の規約（`Heat-Flux` は固体から出る向きが正）と、S005 の `wallHeatFlux`（CFD 内向きが正）で別。README に書いて混ぜない。
 - 残り: 複数面のパッチでの面の並び順、`conservative` な写像、Foundation 12 をソースから入れてのビルド、固体を `chtMultiRegionFoam` の領域にすること。
+
+- 親の判断（S020 のマージ時、2026-11-08）: 参考ジョブ `precice-openfoam-foundation12` は ci.yml から消した。`continue-on-error` でも毎回赤く見え、雑音になるため。止まる所の事実は上の run 42463390822 の記録として残す。Foundation 系で試し直すときは、ソースから入れた Foundation 12 か fork の状況を確かめてから、別の ADR で。

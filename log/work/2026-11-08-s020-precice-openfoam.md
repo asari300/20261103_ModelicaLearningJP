@@ -46,3 +46,8 @@ preCICE の OpenFOAM adapter で、実 CFD（固体の熱伝導）と熱 FMU（f
 - Foundation 12 をソースから入れての adapter のビルド。fork `precice/openfoam-org-adapter` の状況は【未確認】。
 - 参考ジョブを残すか消すか（親が決める）。
 - main へのマージと push は親が行う。ci.yml が `precice-openfoam`・`precice-openfoam-foundation12` の 2 ジョブ増えるので、マージ後の main の run を確かめる。remote の feature ブランチは消していない。
+
+## main の取り込み（親、2026-11-08 17:5x）
+
+- 参考ジョブ `precice-openfoam-foundation12` は消した（ADR-0004 の付記）。CI は 10 ジョブ（S021 の browser を含む）。
+- S021・S022・S023 を含む main をマージ。衝突は README・STATUS・計画・索引・manifest。README と STATUS の CI の行は 10 ジョブで書き直し、adapter の行はこちらを残した。計画と索引は行を S 番号の順に並べ、重複した S019 の進捗行を 1 つにし、yomiyasu の行は `S025〜`（親が S024 を進めているため）。

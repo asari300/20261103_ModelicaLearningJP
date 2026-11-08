@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S021 スライドの UI を CI で — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S021 スライドの UI を CI で">
+
+<section class="slide" id="S01">
+  <span class="tag">S021 · 2026-11-08 · 再構築 2</span>
+  <h1>スライドの UI を CI で確かめる</h1>
+  <p class="lead">手元だけだったブラウザ試験 7 件を、GitHub Actions の browser ジョブに入れた</p>
+  <div class="big">CI は <b>9 ジョブ</b>に</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>Playwright の版を固定する</li>
+    <li>Chromium と日本語フォントを CI に入れる</li>
+    <li>手元と CI を同じ手順にする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>版</td><td>Playwright 1.64.1</td><td>指定が無かった</td></tr>
+    <tr><td>フォント</td><td>Noto CJK</td><td>図の寸法が字形で変わる</td></tr>
+    <tr><td>手元</td><td>mise run browser:test</td><td>CI と同じ手順</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>試験の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="版の固定から試験まで">
+    <rect class="svg-box" x="20" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="110" y="136" text-anchor="middle">版の固定</text>
+    <line class="svg-line" x1="200" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">Chromium と字形</text>
+    <line class="svg-line" x1="500" y1="130" x2="600" y2="130"/>
+    <rect class="svg-box-accent" x="600" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="690" y="136" text-anchor="middle">7 件</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run browser:test</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">7/7</span><span class="l">ブラウザ試験</span></div>
+    <div class="kpi"><span class="n">60</span><span class="l">core 合格</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">CI ジョブ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>実プリンタ・実モバイル・OS のクリップボードは範囲外のまま</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

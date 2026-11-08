@@ -66,6 +66,16 @@ def check(log_text, folder):
     return problems
 
 
+# FMU の照合の条件: C [J/K]、G [W/K]、TEnv [K]、Q [W]、初期 T [K]、平衡 T [K]（ThermalPlant.mo の既定値と同じ C・G）
+FMU_CASE = (1000.0, 10.0, 293.15, 500.0, 293.15, 293.15 + 500.0 / 10.0)
+
+
+def fmu_inputs():
+    import numpy as np
+    _, _, t_env, q, _, _ = FMU_CASE
+    return np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
+
+
 def check_fmu(path):
     """Modelica から生成した CS の FMU を FMPy で動かす。
 
@@ -74,10 +84,8 @@ def check_fmu(path):
     刻み 1 s では解析解に近づくこと（理論上の最大差は約 0.093 K）を確かめる。
     """
     from fmpy import simulate_fmu  # FMI の任意群の依存（requirements-fmi.txt）
-    import numpy as np
-    c, g, t_env, q, t0 = 1000.0, 10.0, 293.15, 500.0, 293.15
-    t_eq = t_env + q / g
-    inputs = np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
+    c, g, t_env, q, t0, t_eq = FMU_CASE
+    inputs = fmu_inputs()
     problems = []
     for step, limit_euler, limit_exact in ((10.0, 1e-6, None), (1.0, None, 0.1)):
         result = simulate_fmu(str(path), stop_time=600, output_interval=step, input=inputs, output=['T'])
@@ -99,14 +107,11 @@ def check_fmu_cvode(path):
     """`--fmiFlags=s:cvode` で作った FMU（S014）。刻み 10 s でも解析解に近いこと、積分法の設定が FMU に入っていること。"""
     import zipfile
     from fmpy import simulate_fmu
-    import numpy as np
     with zipfile.ZipFile(path) as z:
         flags = [n for n in z.namelist() if n.startswith('resources/') and n.endswith('_flags.json')]
         text = z.read(flags[0]).decode() if flags else ''
-    c, g, t_env, q, t0 = 1000.0, 10.0, 293.15, 500.0, 293.15
-    t_eq = t_env + q / g
-    inputs = np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
-    result = simulate_fmu(str(path), stop_time=600, output_interval=10.0, input=inputs, output=['T'])
+    c, g, t_env, q, t0, t_eq = FMU_CASE
+    result = simulate_fmu(str(path), stop_time=600, output_interval=10.0, input=fmu_inputs(), output=['T'])
     err = max(abs(temp - (t_eq + (t0 - t_eq) * math.exp(-t * g / c))) for t, temp in zip(result['time'], result['T']))
     print(f'ThermalPlantCVODE.fmu step 10 s: flags {' '.join(text.split()) or '(none)'}, max|analytic diff| = {err:.3g} K')
     problems = [] if 'cvode' in text.lower() else ['ThermalPlantCVODE.fmu has no cvode flag in resources/*_flags.json']

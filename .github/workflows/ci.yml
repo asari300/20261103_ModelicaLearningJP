@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）、browser はスライドの UI（S021）。
 name: ci
 on:
   push:
@@ -43,8 +43,8 @@ jobs:
           otp-version: "27"
           elixir-version: "1.18.3"
           gleam-version: "1.19.2"
-      - name: 5 言語の例を basics.csv と照合
-        run: python3 -m unittest -v tests/test_lang_examples.py
+      - name: 5 言語の例を basics.csv と、Julia・Go・Zig から呼ぶ C 製の熱 FMU を解析解と照合（S023）
+        run: python3 -m unittest -v tests/test_lang_examples.py tests/test_lang_fmu.py
 
   rust:
     # S008: src/Rust/esp32-modbus（no_std の Modbus RTU 読み取り専用スレーブ）。ホストで試験し、ESP32-C3 の target で no_std のままビルドできるかを見る。
@@ -188,44 +188,6 @@ jobs:
         shell: bash
         run: python3 src/OpenFOAM/precice-slab/check.py "$RUNNER_TEMP/pslab"
 
-  precice-openfoam-foundation12:
-    # S020（参考）: adapter v1.4.0 を OpenFOAM Foundation 12 でビルドしてみる。公式は Foundation の最近の版に対応していない（ADR-0004）ので、
-    # 失敗が想定どおり。失敗してもワークフローは落とさず、ログで原因（どのヘッダや関数が合わないか）を確かめる。上流が対応したらこのジョブが通るようになる
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    env:
-      PRECICE_DEB: libprecice3_3.4.1_noble.deb
-      PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
-      ADAPTER_TAG: v1.4.0
-    steps:
-      - uses: actions/checkout@v7
-      - name: libprecice 3.4.1 を入れる
-        run: |
-          curl -fsSLO "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
-          echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
-          sudo apt-get update -q
-          sudo apt-get install -y -q "./$PRECICE_DEB"
-      - name: OpenFOAM 12 を入れる（openfoam ジョブと同じ）
-        run: |
-          sudo sh -c "wget -qO - https://dl.openfoam.org/gpg.key > /etc/apt/trusted.gpg.d/openfoam.asc"
-          sudo add-apt-repository -y http://dl.openfoam.org/ubuntu
-          sudo apt-get update -q
-          sudo apt-get install -y -q openfoam12=20250206
-      - name: adapter v1.4.0 をビルドしてみる
-        shell: bash
-        run: |
-          set +e
-          source /opt/openfoam12/etc/bashrc
-          echo "WM_PROJECT=$WM_PROJECT WM_PROJECT_VERSION=$WM_PROJECT_VERSION"
-          git clone --depth 1 --branch "$ADAPTER_TAG" https://github.com/precice/openfoam-adapter.git "$RUNNER_TEMP/openfoam-adapter"
-          cd "$RUNNER_TEMP/openfoam-adapter"
-          ./Allwmake -j2
-          code=$?
-          echo "Allwmake exit code: $code"
-          grep -m 12 -E 'error|Error' wmake.log Allwmake.log 2>/dev/null | cut -c1-300
-          ls -la "$FOAM_USER_LIBBIN/libpreciceAdapterFunctionObject.so" 2>&1
-          exit $code
-
   openfoam:
     # S011: src/OpenFOAM/solid-slab を OpenFOAM Foundation 12 で実際に解く。教材のケースのまま 100 s（過渡）と、
     # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる。
@@ -333,3 +295,20 @@ jobs:
             data/cache/openmodelica/ThermalPlant.fmu
             data/cache/openmodelica/ThermalPlantCVODE.fmu
           retention-days: 1
+
+  browser:
+    # S021: スライドの UI（tests/browser_ui.py、Chromium）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文。
+    # 図の寸法が文字の幅で変わるので日本語フォント（Noto CJK）を入れる
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-browser && .venv-browser/bin/pip install -r requirements-browser.txt
+      - name: Chromium と日本語フォント
+        run: |
+          .venv-browser/bin/python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk
+      - name: core とブラウザの試験
+        run: .venv-browser/bin/python scripts/validate_all.py --browser

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S023 他の言語から熱 FMU — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S023 他の言語から熱 FMU">
+
+<section class="slide" id="S01">
+  <span class="tag">S023 · 2026-11-08 · 再構築 2</span>
+  <h1>Julia・Go・Zig から熱 FMU を呼ぶ</h1>
+  <p class="lead">教材の C 製 FMU を、他の言語から FMI の C の関数で直接動かした</p>
+  <div class="big">3 言語とも <b>解析解と 1e-9 K 以内</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S007 の「再現」から一歩進めて、教材の資産を他の言語から使う</li>
+    <li>各言語の C との境目だけを見せる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>言語</th><th>呼び方</th><th>理由</th></tr>
+    <tr><td>Julia</td><td>Libdl と ccall</td><td>標準だけで済む</td></tr>
+    <tr><td>Go</td><td>cgo で dlopen</td><td>関数ポインタを直接呼べない</td></tr>
+    <tr><td>Zig</td><td>直接リンク</td><td>動的読み込みの API が変わる</td></tr>
+    <tr><td>Elixir・Gleam</td><td class="warn">今回はしない</td><td>NIF が要る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>共有ライブラリを 3 言語から</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="共有ライブラリを 3 言語から呼ぶ">
+    <rect class="svg-box-accent" x="20" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">ThermalNative.so</text>
+    <line class="svg-line" x1="240" y1="130" x2="340" y2="40"/>
+    <line class="svg-line" x1="240" y1="130" x2="340" y2="130"/>
+    <line class="svg-line" x1="240" y1="130" x2="340" y2="220"/>
+    <rect class="svg-box" x="340" y="10" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="440" y="46" text-anchor="middle">Julia ccall</text>
+    <rect class="svg-box" x="340" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="440" y="136" text-anchor="middle">Go cgo</text>
+    <rect class="svg-box" x="340" y="190" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="440" y="226" text-anchor="middle">Zig リンク</text>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">343.026 K</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run lang:test</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">言語</span></div>
+    <div class="kpi"><span class="n">60</span><span class="l">刻み</span></div>
+    <div class="kpi"><span class="n">1e-9</span><span class="l">許容差 [K]</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>Elixir・Gleam からは NIF で（GlobeMode の形）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

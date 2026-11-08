@@ -26,8 +26,8 @@ run = [
 ]
 
 [tasks."lang:test"]
-description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と照合する（CI の lang ジョブと同じ）"
-run = "python3 -m unittest -v tests/test_lang_examples.py"
+description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と、Julia・Go・Zig から呼ぶ C 製の熱 FMU を解析解と照合する（CI の lang ジョブと同じ）"
+run = "python3 -m unittest -v tests/test_lang_examples.py tests/test_lang_fmu.py"
 
 [tasks."rust:test"]
 description = "src/Rust/esp32-modbus をホストで試験し、ESP32-C3 の target で no_std ビルドする（CI の rust ジョブと同じ）"
@@ -44,6 +44,15 @@ run = [
   ".venv/bin/python scripts/fetch_reference_fmu.py",
   "REFERENCE_FMU=$PWD/data/cache/fmi-ssp/Feedthrough.fmu .venv/bin/python scripts/validate_all.py --fmi --ssp",
   "REFERENCE_FMU_DIR=$PWD/data/cache/fmi-ssp/feedthrough cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored",
+]
+
+[tasks."browser:test"]
+description = "スライドの UI の試験（Chromium、Python 3.12 の .venv-browser。CI の browser ジョブと同じ）"
+run = [
+  "test -x .venv-browser/bin/python || uv venv -p 3.12 .venv-browser",
+  "uv pip install -q -p .venv-browser/bin/python -r requirements-browser.txt",
+  ".venv-browser/bin/python -m playwright install chromium",
+  ".venv-browser/bin/python scripts/validate_all.py --browser",
 ]
 
 [tasks."docs:check"]

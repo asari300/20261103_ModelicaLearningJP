@@ -4,19 +4,19 @@
 
 ## 2026-11-08 再構築後の現状（S001〜S011、main a7f5f05）
 
-構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の8ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は、実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
+構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の9ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は、実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
 
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
 |実行した|core の試験|48件合格・FAIL 0・SKIP 0（S013 で `mise run check`）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
-|実行した（CI）|10ジョブ|run 42463390822（feature/s020）で、参考のジョブ `precice-openfoam-foundation12` を除く9ジョブが成功（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica）。8ジョブの時点の run 42459071712（feature/s012）も全成功。7ジョブの時点の run 42458773915（main a7f5f05）も全成功|—|
+|実行した（CI）|10ジョブ|run RUNID（feature/s020）ですべて成功。core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica・browser。9ジョブの時点の run 42462334376、8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功|—|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
 |実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）|手元には preCICE 未導入。preCICE と OpenFOAM の結合は下の S020 の行
 |実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|—|
 |実行した（CI）|preCICE の OpenFOAM adapter（v1.4.0、ESI の OpenFOAM v2606）で固体スラブと熱FMUを連成（S020）|run 42463173336: 2000窓を完走、室温 308.944657 K（定常値 309.197619 K の 0.25 K 手前）、独立モデルとの差は室温 9.9e-12 K・固体 5.1e-10 K、固体の収支のずれ 4.8e-11（相対）。Foundation 12 の apt には adapter のビルドに要るヘッダが無く止まる（run 42463390822、ADR-0004）|複数面のパッチでの面の並び順、Foundation 12 をソースから入れてのビルド|
 |実行した（CI）|`solid-slab` の格子と刻みの収束|run 42460522590（S015、feature ブランチ）: 刻み 0.0125 s で 20/40/80 セルの解析解との差 0.098342/0.024771/0.0063351 K、比 3.970・3.910。40セルで刻み 1→0.125 s、解の差の比 2.002・2.001|メッシュのより細かい収束|
 |実行した（CI）|CFD（OpenFOAM 12）と0Dの連成（`run_field.py` + `field_adapter.py`）|run 42460522590: 10 s ごと300区間、hot 壁からの 1.35799e7 J に対し蓄熱の合計 1.35798e7 J（累積のずれ 9.7e-6）、0D 302.793333 K まで単調上昇、独立モデルとの差は固体 7.5e-5 K・0D 1.9e-5 K|複数面の並び順は未確認|
-|実行した|5言語（Julia・Zig・Go・Elixir・Gleam）|各251行、`basics.csv` との最大差 0.0（S007。CI の `lang`）|—|
+|実行した|5言語（Julia・Zig・Go・Elixir・Gleam）|各251行、`basics.csv` との最大差 0.0（S007。CI の `lang`）。Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼び（Julia は `ccall`、Go は cgo の `dlopen`、Zig は直接リンク）、60 刻みとも解析解と 1e-9 K 以内（S023、run 42463518569）|—|
 |実行した|ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std）|ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）|**実機（基板・RS-485）は未実行**|
 |loopback|Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0）|127.0.0.1限定。protocols 8件合格。BACnet のポートはOSが選ぶ（S005）|BACnet WriteProperty のwire検証、完全XKNX client、実機|
 |合成fixture|OpenFOAM の ASCII field adapter の単体試験（規約は S005 で1つに統一）|合成fieldで符号・保存則・不正入力を検査|実CFDの出力での連成は上の行|

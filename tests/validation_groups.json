@@ -15,6 +15,7 @@
     "test_openfoam_precice_check.py",
     "test_openfoam_slab_check.py",
     "test_parameter_sweep.py",
+    "test_precice_wait_both.py",
     "test_repository_validation.py",
     "test_repro_capstone.py",
     "test_slides.py",
@@ -35,6 +36,7 @@
     "test_protocol_loopback.py"
   ],
   "lang": [
-    "test_lang_examples.py"
+    "test_lang_examples.py",
+    "test_lang_fmu.py"
   ]
 }

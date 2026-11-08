@@ -60,7 +60,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 ## 再現・検証・引き継ぎ
 
 - [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
-- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の10ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・precice-openfoam-foundation12（参考、失敗しても落とさない）・openfoam・openmodelica）。
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の10ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica・browser）。
 
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
 - [scripts/build_slides.py](scripts/build_slides.py): 本文から章別HTMLを生成。
