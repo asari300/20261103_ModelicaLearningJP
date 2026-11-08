@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S027 ユーザーの判断の反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S027 ユーザーの判断の反映">
+
+<section class="slide" id="S01">
+  <span class="tag">S027 · 2026-11-08 · 判断</span>
+  <h1>ユーザーの判断をリポジトリに反映した</h1>
+  <p class="lead">ライセンスは Apache-2.0、推敲はしない、作業は 1 件ずつ</p>
+  <div class="big">LICENSE と ADR-0005、そして<b>【未確認】は残した</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">判断</span>
+  <h1>2026-11-08 夜の 5 点</h1>
+  <table class="compact">
+    <tr><th>判断</th><th>反映</th></tr>
+    <tr><td>1 推敲はしない</td><td>S027（CLAUDE.md と計画から外した）</td></tr>
+    <tr><td>2 セッション記録をコミット</td><td>親が行う</td></tr>
+    <tr><td>3 不要な remote のブランチを消す</td><td>親が済ませた。HANDOFF は S027</td></tr>
+    <tr><td>4 PID の統合を進める</td><td>S028 に渡す</td></tr>
+    <tr><td>5 ライセンスは Apache-2.0</td><td>S027</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">ライセンス</span>
+  <h1>何をしたか</h1>
+  <ul>
+    <li>LICENSE に apache.org の全文を改変せずに置いた（確認 2026-11-08）</li>
+    <li>README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES の「未決定」を直した</li>
+    <li>Cargo.toml の license と gleam.toml の licences を Apache-2.0 に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>Apache-2.0 の範囲</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="所有者が書いたものは Apache-2.0、第三者のものは元のライセンス">
+    <rect class="svg-box-accent" x="40" y="60" width="330" height="140" rx="10"/>
+    <text class="svg-text-b" x="205" y="112" text-anchor="middle">所有者が書いたもの</text>
+    <text class="svg-text" x="205" y="148" text-anchor="middle">本文・コード・文書・設定</text>
+    <text class="svg-text-b" x="205" y="182" text-anchor="middle">Apache-2.0</text>
+    <rect class="svg-box" x="430" y="60" width="330" height="140" rx="10"/>
+    <text class="svg-text-b" x="595" y="112" text-anchor="middle">第三者のもの</text>
+    <text class="svg-text" x="595" y="148" text-anchor="middle">Mermaid・OpenFOAM 由来・FMI ヘッダ</text>
+    <text class="svg-text-b" x="595" y="182" text-anchor="middle">元のライセンスのまま</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">【未確認】</span>
+  <h1>判断していないこと</h1>
+  <ul>
+    <li>GPL-3.0-or-later 由来の 3 ファイルを含むリポジトリを Apache-2.0 として配布するときの扱い</li>
+    <li>本文（散文）にソフトウェア用のライセンスを当てること</li>
+    <li>著作権者の名前と年（LICENSE は全文のまま）</li>
+    <li>法的な判断はどこにも書いていない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">運用</span>
+  <h1>親は管理役、作業は 1 件ずつ</h1>
+  <ul>
+    <li>確認・マージ・push・報告は親、作業はサブエージェント</li>
+    <li>並行はしない。並行の本数の記述は外した</li>
+    <li>監査・レビューは Opus / medium、実装は Sonnet / high のまま</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S028: 監査 9 の PID の統合（教材の数値が変わってよい）</li>
+    <li>log/sessions/ のコミットは親が行う</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

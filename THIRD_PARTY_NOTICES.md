@@ -1,6 +1,6 @@
 # 第三者資産・出典・配布条件
 
-確認日: 2026-11-05 UTC。本リポジトリ全体の配布条件は所有者未決定。ここで第三者のライセンスを説明しても、教材全体に同じライセンスを設定したことにはならない。
+確認日: 2026-11-05 UTC（preCICE・Buildings・Rumoca などは 2026-11-08）。本リポジトリの所有者が書いたものは Apache-2.0（[LICENSE](LICENSE)、2026-11-08 に所有者が決定、[ADR-0005](doc/adr/0005-license-apache-2.md)）。ここに書く第三者のものは元のライセンスのままで、Apache-2.0 には含まれない。ここで第三者のライセンスを説明しても、それらに Apache-2.0 を設定したことにはならない。
 
 ## 同梱資産
 
@@ -18,7 +18,7 @@ Mermaidは初期実装時に固定版を取得。資産の版と取得につい�
 
 ## OpenFOAM由来のケース設定
 
-`src/OpenFOAM/solid-slab/constant/physicalProperties` と `system/fvSchemes`、`system/fvSolution` はOpenFOAM Foundation 12の `tutorials/multiRegion/CHT/heatedDuct` 由来で、単一領域用にlocationを変更したもの。元の著作権ヘッダを保持し、GPL-3.0-or-laterの [OPENFOAM-COPYING全文](src/OpenFOAM/solid-slab/OPENFOAM-COPYING) を同梱する。出所と変更の記録は [制御・CFD検証](doc/reports/controls-cfd-validation.md) にある。これらの対応ソースはリポジトリで直接閲覧できる。再配布時は対象ファイルと組合せに適用される条件を確認する。これをリポジトリ全体のLICENSE選択とは扱わない。
+`src/OpenFOAM/solid-slab/constant/physicalProperties` と `system/fvSchemes`、`system/fvSolution` はOpenFOAM Foundation 12の `tutorials/multiRegion/CHT/heatedDuct` 由来で、単一領域用にlocationを変更したもの。元の著作権ヘッダを保持し、GPL-3.0-or-laterの [OPENFOAM-COPYING全文](src/OpenFOAM/solid-slab/OPENFOAM-COPYING) を同梱する。出所と変更の記録は [制御・CFD検証](doc/reports/controls-cfd-validation.md) にある。これらの対応ソースはリポジトリで直接閲覧できる。再配布時は対象ファイルと組合せに適用される条件を確認する。これらは Apache-2.0（リポジトリのLICENSE）の対象外で、元のGPL-3.0-or-laterのまま。GPLのファイルを含むリポジトリをApache-2.0として配布することの扱いは判断しておらず、ADR-0005に【未確認】として残した。
 
 ## preCICE の OpenFOAM adapter とチュートリアル由来のケース設定
 

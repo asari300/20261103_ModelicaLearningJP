@@ -35,7 +35,6 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
 | `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |
-| `doc/yomiyasu/` | yomiyasu の推敲のビフォー/アフター。冒頭に yomiyasu の版・モデル名・effort | ○ |
 | `doc/audit/` `doc/research/` `doc/reports/` `doc/setup/` | 監査報告、調査（出典台帳 `sources-*.json` と調査報告。事実ごとに URL と確認日）、検証報告（日付つきは当時の記録）、VM 移行手順 | ○ |
 | `log/work/` | 作業記録（手動、1 セッション 1 枚、`_TEMPLATE.md` から） | ○ |
 | `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S003 のフックが書く）、レビュー履歴 | ○ |
@@ -62,9 +61,10 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 - 締めは `/finish-session`: 検査 → 文書 → セッション記録 → 漏洩検査（ログイン名・メール・トークン）→ feature にコミット → main に `--no-ff` マージ → push → 2 つ以上前の worktree の片付け。どれかが落ちたら止めて報告する。
 - セッション記録: `.claude/settings.json` の Stop / SessionEnd フックが `.claude/hooks/save_session_log.py` で main の `log/local/`（コミットしない）に伏せ字の整形版と生ログを書く。`/finish-session` が整形版を `log/sessions/` にコピーし、`--check` の取りこぼし 0 件を確かめてからコミットする。
 
-## 6. サブエージェント
+## 6. 管理役とサブエージェント
 
+- 親（メインのセッション）は**管理役**で、確認・マージ・push・報告だけを行う。作業はサブエージェントに **1 件ずつ順に**渡し、並行はしない（worktree も 1 つずつ。`mise run check` 級の検査は他の作業と並べない）。
 - 全体監査・レビューは **Opus / effort medium**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
-- 実装の一般ワーカーは **Sonnet / effort high**。所有ファイルを分け、共有の骨格を先に固める。並行は最大 2〜4 本、`mise run check` 級の重い検査は 1 本ずつ。
-- 章・演習・解説の推敲は **Sonnet / effort medium** で Skill `yomiyasu`（`~/.agents/skills/yomiyasu`）を使い、1 件ずつ、必要最小限。ビフォー/アフターを `doc/yomiyasu/<日付>-SNNN.md` に残す。
+- 実装の一般ワーカーは **Sonnet / effort high**。共有の骨格を先に固める。
 - ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。
+- `log/sessions/` へのセッション記録のコミットは親が行う（自動モードの許可の都合）。サブエージェントは触らない。
