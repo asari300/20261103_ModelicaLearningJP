@@ -1,6 +1,6 @@
 {
-  "git_base": "159e49bd78bb4f45b4ddb168298d4e9d27433c2d",
-  "created_utc": "2026-11-08T07:05:59.288517+00:00",
+  "git_base": "66f7fbe149978723f91c467405199572865f6537",
+  "created_utc": "2026-11-08T07:10:33.268457+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6597,
-      "sha256": "ba703ff22b89bd491331249a4b430a174db53a0f7a742ef1a21a288bf87dd417"
+      "size": 6620,
+      "sha256": "ecd8a7d84332beb9f694c0852fdae958ae69a4fe4ec937c8f5e5fdb29ba078b0"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 2716,
-      "sha256": "e69151b2e619bb54b15d875d97cc0048724b59ead2f260d48368021f1a3fc18f"
+      "size": 4570,
+      "sha256": "688ad80018a3e5e20840a9fb42aebb97fde2e81419fb35474cc25d5d4a611f2e"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 7903,
-      "sha256": "3993690062553eb93f4866e72bbc02845359251ce266781d9ce69f1d5c886aa5"
+      "size": 8021,
+      "sha256": "dc134471723e8afba91907e893a906b4702e7008e7f330241797b989c0da42fc"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
-      "size": 1917,
-      "sha256": "c1e199a08fb0c4473218dd63d17f1dea67a6156edcec6b09afad6e98703438da"
+      "size": 2153,
+      "sha256": "9b8efffcbbe99b604fd8bc5b4d5b7605adba6bc2207389bf7d9fadadb596416b"
     },
     {
       "path": "doc/assets/slides.css",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 12687,
-      "sha256": "1330874b57523f4035a230f6e2edb01a7bf50f8311b98c82ce8a2f713f3d584d"
+      "size": 13174,
+      "sha256": "eccd708870efad614d601620eaf7abf0972f2bbb3496b0b9baa4a3ea29c07b73"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 2930,
-      "sha256": "e019c741c4cca1018a133df04016e0bdc2a68cf2f4157603438ca1f64db4e883"
+      "size": 3357,
+      "sha256": "421e523e4bbbfc39a25a269fbd0d2620a10d50c7412701f616ae1921b3ac5e4d"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -783,6 +783,16 @@
       "sha256": "95bee6544b72ddfac9ab83f11942f8f9c220eb1296631c62baa39f22420512df"
     },
     {
+      "path": "doc/sessions/S009-ci-integrations/slides.html",
+      "size": 4026,
+      "sha256": "3bb014b0f9a54f82bff4d53df513ddc3641ec1e2ac3c0f7fe14b614d2202392c"
+    },
+    {
+      "path": "doc/sessions/S009-ci-integrations/\u89e3\u8aac\u66f8.md",
+      "size": 2405,
+      "sha256": "0047c39145f4a8814d62e85064d69988d9dc75c9115a5cade1b2ccb721873f82"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -838,6 +848,11 @@
       "sha256": "4fb1226e2d28681dd0943bfe73516a4dfad24c7a966666c95b30320587e243be"
     },
     {
+      "path": "log/work/2026-11-08-s009-ci-integrations.md",
+      "size": 1947,
+      "sha256": "cf7dcbc79f467e69b1c0a79290766093d190d2e66ded7a7630f38a5a87c93a92"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -849,8 +864,8 @@
     },
     {
       "path": "mise.toml",
-      "size": 1991,
-      "sha256": "b5b4bf763c3ca8b030df1ed5c8c44711211223f663726b2ee7db8ab085848cfe"
+      "size": 2658,
+      "sha256": "6139704038ad8a899b3787b97f6d0ec84129aaf8e748c40bdc71ed6e35d9f6cf"
     },
     {
       "path": "requirements-fmi.txt",
