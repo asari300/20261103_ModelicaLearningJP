@@ -78,7 +78,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 
 ## 総合例と追加アダプタ
 
-- [hvac_capstone.py](src/Python/examples/hvac_capstone.py): 1R1C室と固定COP、3制御方式を同じ合成入力で比較。
+- [hvac_capstone.py](src/Python/examples/hvac_capstone.py): 1R1C室と固定COP、3制御方式を同じ合成入力で比較。PIDは `controls/extended.py` の `PID`（出力上限 `out_max` を kW で渡す。S028で内蔵の写しを統合）。
 - [parameter_sweep.py](src/Python/examples/parameter_sweep.py): 成功値と失敗理由をCSVに分離して保存。
 - [ompython_example.py](src/Python/examples/ompython_example.py): OpenModelica API呼出例。omc未導入のため未実行。
 - [data/hvac/](data/hvac/): 総合例の時系列・電力量/快適性・保存残差とSVG。

@@ -5,6 +5,9 @@ import math
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'controls'))
+from extended import PID  # noqa: E402  調節器は 1 つ（監査 9、S028）。出力上限を kW で渡す
+
 DT = 0.25  # h
 CAPACITY = 3.0  # kWh/K
 R = 2.0  # K/kW
@@ -16,7 +19,8 @@ SETPOINT = 21.0  # degC
 def simulate(controller, resistance=R):
     if not math.isfinite(resistance) or resistance <= 0:
         raise ValueError('resistance must be finite and positive')
-    temperature, integral, previous_error, on = 19.0, 0.0, 0.0, False
+    temperature, on = 19.0, False
+    pid = PID(2.0, 0.4, 0.1, out_max=MAX_HEAT)
     rows = []
     for n in range(96):
         time = n * DT
@@ -25,12 +29,7 @@ def simulate(controller, resistance=R):
         loss = (outdoor - temperature) / resistance
         error = SETPOINT - temperature
         if controller == 'pid':
-            candidate = integral + error * DT
-            raw = 2.0 * error + 0.4 * candidate + 0.1 * (error - previous_error) / DT
-            heat = max(0.0, min(MAX_HEAT, raw))
-            if 0 < raw < MAX_HEAT or (raw >= MAX_HEAT and error < 0) or (raw <= 0 and error > 0):
-                integral = candidate
-            previous_error = error
+            heat = pid.step(SETPOINT, temperature, DT)
         elif controller == 'hysteresis':
             if temperature < 20.5:
                 on = True

@@ -58,7 +58,7 @@ flowchart LR
 python3 src/Python/examples/hvac_capstone.py /tmp/hvac-capstone
 ```
 
-`hvac_timeseries.csv` は3方式×96行、時刻 h、外気/室温 °C、内部負荷/暖房 kW、電力量 kWh、絶対温度逸脱 K h、保存残差 kWh。`hvac_summary.csv` は方式別合計と最大絶対残差、`hvac_temperature.svg` は室温の可視化。代表実行では PID 46.63、ヒステリシス 48.00、MPC 47.86 kWh、最大残差約 5.4e-15 kWh。温度逸脱の積分はそれぞれ 67.98、61.56、62.14 K h。容量不足のため設定温度を常時達成できず、この条件での結果を一般的な優劣としない。ファイルは同一入力で再生成できる。
+`hvac_timeseries.csv` は3方式×96行、時刻 h、外気/室温 °C、内部負荷/暖房 kW、電力量 kWh、絶対温度逸脱 K h、保存残差 kWh。`hvac_summary.csv` は方式別合計と最大絶対残差、`hvac_temperature.svg` は室温の可視化。代表実行では PID 46.57、ヒステリシス 48.00、MPC 47.86 kWh、最大残差約 5.3e-15 kWh。温度逸脱の積分はそれぞれ 68.30、61.56、62.14 K h。PID は第28章などと同じ `extended.PID`（出力は 0〜6 kW、初回は微分項なし、飽和したら積分を止める）で、S028 で内蔵の PID から統合した（統合前の PID は 46.63 kWh、67.98 K h だった）。容量不足のため設定温度を常時達成できず、この条件での結果を一般的な優劣としない。ファイルは同一入力で再生成できる。
 
 ## Digital twin の更新設計
 

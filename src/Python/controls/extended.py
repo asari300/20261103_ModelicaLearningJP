@@ -3,8 +3,11 @@ import math
 import struct
 
 class PID:
-    def __init__(self, kp, ki, kd=0):
-        self.kp, self.ki, self.kd = kp, ki, kd
+    """出力は 0〜out_max に収める（既定 1。hvac_capstone は kW のまま out_max=6 で使う）。"""
+    def __init__(self, kp, ki, kd=0, out_max=1):
+        if not (math.isfinite(out_max) and out_max > 0):
+            raise ValueError('out_max must be finite and positive')
+        self.kp, self.ki, self.kd, self.out_max = kp, ki, kd, out_max
         self.integral, self.previous = 0.0, None
 
     def step(self, setpoint, measured, dt, *, age=0, mode='auto', manual=0):
@@ -16,14 +19,14 @@ class PID:
         error = setpoint - measured
         if mode == 'manual':
             self.previous = None
-            return max(0, min(1, manual))
+            return max(0, min(self.out_max, manual))
         derivative = 0 if self.previous is None else (error - self.previous) / dt
         candidate = self.integral + error * dt
         raw = self.kp * error + self.ki * candidate + self.kd * derivative
-        if 0 <= raw <= 1 or (raw > 1 and error < 0) or (raw < 0 and error > 0):
+        if 0 <= raw <= self.out_max or (raw > self.out_max and error < 0) or (raw < 0 and error > 0):
             self.integral = candidate
         self.previous = error
-        return max(0, min(1, self.kp * error + self.ki * self.integral + self.kd * derivative))
+        return max(0, min(self.out_max, self.kp * error + self.ki * self.integral + self.kd * derivative))
 
 class Thermostat:
     def __init__(self, low, high):

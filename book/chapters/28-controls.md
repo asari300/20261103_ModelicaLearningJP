@@ -19,7 +19,7 @@ flowchart LR
 PIDは飽和を悪化させる積分更新を停止。Thermostatは下限以下でON、上限以上でOFF、中間は前状態維持。MPCは0/1候補から1刻み先偏差二乗が小さい方を選ぶ限定例。
 
 ## 実装と読解
-[PID等](../../src/Python/controls/extended.py) の `PID`, `Thermostat`, `mpc`、`control_step` を読む。これは設備制御ではない。
+[PID等](../../src/Python/controls/extended.py) の `PID`, `Thermostat`, `mpc`、`control_step` を読む。出力の上限は `PID(kp, ki, kd, out_max=1)` の `out_max` で渡せる（既定は 1。第36章の総合例は 6 kW で同じ `PID` を使う）。これは設備制御ではない。
 
 ## 実行と期待結果
 `python3 -m unittest discover -s tests -p test_controls_extended.py -v`。飽和・手動・stale・状態とMPCを含む5件成功。
