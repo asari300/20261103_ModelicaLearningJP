@@ -330,16 +330,14 @@ jobs:
           echo "$RUMOCA_SHA256  rumoca" | sha256sum -c -
           chmod +x rumoca
           ./rumoca --version
-      - name: 使い方と Decay.mo（調べる）
+      - name: 使い方と出力の形式（調べる）
         run: |
-          ./rumoca --help | head -40
-          ./rumoca sim --help | head -60
-          ./rumoca compile src/Modelica/rumoca/Decay.mo --model Decay --emit solve-json | head -c 1500
-      - name: シミュレーション（t_end 10 s）
-        run: |
+          ./rumoca sim --help | fold -w 200 | sed -n '/--serve-stdio/,$p' | head -60
           mkdir -p "$RUNNER_TEMP/rumoca-out" && cd "$RUNNER_TEMP/rumoca-out"
-          "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --t-end 10 2>&1 | tail -30
-          ls -la
+          "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --t-end 10 --dt 1
+          wc -c Decay_results.html
+          head -c 1500 Decay_results.html; echo; echo ...; grep -o '"[A-Za-z_]*":\[[-0-9.e, ]\{0,200\}' Decay_results.html | head -8
+          printf '%s\n' '{"cmd":"help"}' | "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --serve-stdio 2>&1 | head -c 1500
 
   openmodelica:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
