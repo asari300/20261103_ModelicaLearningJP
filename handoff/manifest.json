@@ -1,6 +1,6 @@
 {
-  "git_base": "daa86f52cf0fca19daf94550f8d83de745811a45",
-  "created_utc": "2026-11-08T08:23:11.065130+00:00",
+  "git_base": "bac8cf281c371ba00fab87cc8eb799e2161a741c",
+  "created_utc": "2026-11-08T08:31:42.028285+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 21100,
-      "sha256": "6ce9a2938dbaec6b965cd5f40e02279075418465fbfa35d0fa6fb501ff92dc21"
+      "size": 21617,
+      "sha256": "3fb007dc48c41a44cfb1e3ee14d1dc85c9b08e81827822fbb96899b53e156dca"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 8551,
-      "sha256": "b04d87392d7105726f92d65ea6a2092c04197c9216930f5cb33e04f6e6daa634"
+      "size": 9029,
+      "sha256": "fdd428d00232db58bf0082eea2ccc075d04c557a5025b0b5367a029adc5b196e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -913,6 +913,16 @@
       "sha256": "7fc210f25540dcc40060bc43619e0effa6ceeda0b77801d88823ae22f2d28c34"
     },
     {
+      "path": "doc/sessions/S022-precice-runner-cleanup/slides.html",
+      "size": 3018,
+      "sha256": "9f67954e418959ac72b7b772302f9c55ff75aae413b9d3f3f0cb5bf570c3dcb7"
+    },
+    {
+      "path": "doc/sessions/S022-precice-runner-cleanup/\u89e3\u8aac\u66f8.md",
+      "size": 1871,
+      "sha256": "582d5ad4ad4d05983300c7d5bc7223d11f918466fea00aad0e9016ee4b2a6126"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -926,6 +936,11 @@
       "path": "doc/setup/hostinger.md",
       "size": 4603,
       "sha256": "bd0dd4c01a5979c80dc8bfe1dbb99aeee2bda8cf7564e58cd6421637b6212af5"
+    },
+    {
+      "path": "log/review/2026-11-08-s022-self-review.md",
+      "size": 2183,
+      "sha256": "a26c2bf5607a142161849d2511d2cfdc16880f18b1548f929825c64413ae1dcb"
     },
     {
       "path": "log/review/_TEMPLATE.md",
@@ -1031,6 +1046,11 @@
       "path": "log/work/2026-11-08-s021-browser-ci.md",
       "size": 2088,
       "sha256": "ffc41953c768320eec8d50ea7c28187b324356eea6ecf83fa67c4cadf73e3cca"
+    },
+    {
+      "path": "log/work/2026-11-08-s022-precice-runner-cleanup.md",
+      "size": 2009,
+      "sha256": "a18ce091a92508c478985e1c355624af21c41375685b03cfca147952eaac97bc"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1439,8 +1459,8 @@
     },
     {
       "path": "src/Modelica/verify_results.py",
-      "size": 11096,
-      "sha256": "6c066b0c9ffdba5a40af6918aae2d2161c84f6b8459cb2e1a1e41661779b5c13"
+      "size": 11167,
+      "sha256": "26cb81620052631a5bf6fe3466e715c7be0f589cfd314e5f7319dbc62e3815f9"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
@@ -1619,8 +1639,8 @@
     },
     {
       "path": "src/Python/precice/run.py",
-      "size": 2781,
-      "sha256": "4bcdea732534a2dd6afc67839ad68e42cc4ee7a808dfe75244abda66f5381f1c"
+      "size": 3447,
+      "sha256": "6c5cb5ac40dc3acbe1d0804324c6794b0a5e80f49705e38eb577cb90bc5284f6"
     },
     {
       "path": "src/Python/ssp/SystemStructure.ssd",
@@ -1803,6 +1823,11 @@
       "sha256": "26bf5e4bd43bfcef5e50e90e130ee108498963fc2b41a813bd2d92deef2e80c4"
     },
     {
+      "path": "tests/test_precice_wait_both.py",
+      "size": 1268,
+      "sha256": "7cbf8ad8a7bd835775a6623ad72b9f5c9d7ad8c46bc3d8192272e9cc94206eea"
+    },
+    {
       "path": "tests/test_protocol_loopback.py",
       "size": 5145,
       "sha256": "8103b010779a28e46089da1abdfdffd659978f31e9ffe604f900dbad63f06917"
@@ -1849,8 +1874,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 931,
-      "sha256": "c8765dbc208e49f368fe8e9db8b783458d700afc3ed2838114c5f17d4c528317"
+      "size": 964,
+      "sha256": "803af7e7f1baf4f6b43f86f4182a7b0b6cf922d059ebebc8edf9be2351c75d19"
     }
   ]
 }
