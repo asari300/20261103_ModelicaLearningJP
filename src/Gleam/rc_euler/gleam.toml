@@ -1,5 +1,6 @@
 name = "rc_euler"
 version = "0.1.0"
+licences = ["Apache-2.0"]
 target = "erlang"
 
 [dependencies]

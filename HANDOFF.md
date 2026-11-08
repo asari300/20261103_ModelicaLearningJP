@@ -16,7 +16,7 @@
 
 ## 3. ブランチ・worktree・CI
 
-- 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote には `main` のほかに `origin/main`、`asari300/sailfish` という名前のブランチがあるが、正本ではなく、このリポジトリの作業では触らない（2026-11-08 時点の `git ls-remote --heads origin`）。
+- 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote は `main` だけ（2026-11-08 の夜に、不要だった `origin/main` と `asari300/sailfish` のブランチをユーザーの判断で消した。`git ls-remote --heads origin` で確かめる）。
 - 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
 - `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、12ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
 - 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
@@ -65,7 +65,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
 6. 監査の保留: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で解決。
 
-配布ライセンスは所有者未決定。OpenFOAM由来GPLとMermaid MIT等はTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
+配布ライセンスは Apache-2.0（所有者の決定、2026-11-08、[LICENSE](LICENSE)・[ADR-0005](doc/adr/0005-license-apache-2.md)）。OpenFOAM由来GPLとMermaid MIT等の第三者のものは元のライセンスのままTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
 
 ## 9. 次のエージェントへの再開プロンプト
 

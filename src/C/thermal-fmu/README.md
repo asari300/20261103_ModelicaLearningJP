@@ -25,6 +25,6 @@
 仮想環境の用意はルートREADME、固定版は `requirements-fmi.txt`。生成バイナリはGit除外のdata/cacheのみ、CSV/SVGはdata/thermal-native。FMUにresources依存なし。`binaries/linux64/ThermalNative.so` はLinux x86_64向け、他OS/ABIではbuildを拒否。ZIPは固定の相対名から生成。アダプタはサイズ・重複・絶対パス・`..`・symlinkを検査するが **FMUはネイティブコードを実行するため、信頼できないFMUを読み込んではならない**。この検査はサンドボックスではない。実設備には絶対接続しない。
 
 ## ヘッダとライセンス
-`include/fmi2*.h` は [modelica/fmi-standard v2.0.1 headers](https://github.com/modelica/fmi-standard/tree/v2.0.1/headers) に由来する、インストール済FMPy 0.3.26同梱のFMI 2.0.1ヘッダ（FMPy側のエクスポートマクロ変更あり）。各ファイルのMODELISAR/Modelica Association Project著作権・2-Clause BSD本文を保持。バイナリZIPにも同じライセンス本文を含む `documentation/fmi2Functions.h` を収録。プロジェクト独自コードの配布条件は所有者未決定。
+`include/fmi2*.h` は [modelica/fmi-standard v2.0.1 headers](https://github.com/modelica/fmi-standard/tree/v2.0.1/headers) に由来する、インストール済FMPy 0.3.26同梱のFMI 2.0.1ヘッダ（FMPy側のエクスポートマクロ変更あり）。各ファイルのMODELISAR/Modelica Association Project著作権・2-Clause BSD本文を保持。バイナリZIPにも同じライセンス本文を含む `documentation/fmi2Functions.h` を収録。プロジェクト独自コードは Apache-2.0（リポジトリの [LICENSE](../../../LICENSE)）。ヘッダは上のとおり元のBSD-2-Clause。
 
 [実行・数値結果](../../../doc/reports/thermal-closed-loop-validation.md) / [PID adapter](../../Python/controls/thermal_closed_loop.py)。

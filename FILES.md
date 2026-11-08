@@ -74,6 +74,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [HANDOFF.md](HANDOFF.md): ブランチ・worktree・CI・再開手順・manifestの作り方・残作業。
 - [handoff/manifest.json](handoff/manifest.json) / [handoff/worktree.patch](handoff/worktree.patch): 移行用の生成物。編集後は必ず再生成する。
 - [CONTRIBUTING.md](CONTRIBUTING.md) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): 共同作業・安全・配布条件。
+- [LICENSE](LICENSE): Apache License 2.0 の全文（リポジトリの所有者が書いたもの。第三者のものは元のライセンス）。[ADR-0005](doc/adr/0005-license-apache-2.md)。
 
 ## 総合例と追加アダプタ
 

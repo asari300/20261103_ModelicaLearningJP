@@ -12,7 +12,13 @@
 - **CI で実際に動かしているもの**: OpenModelica 1.27.2（8 モデル・Modelica 由来の FMU・Buildings の SimpleHouse）、OpenFOAM Foundation 12（solid-slab・0D との連成・収束）、ESI v2606 と preCICE の OpenFOAM adapter、preCICE と fmiprecice（C 製・Modelica 由来の FMU）、Rumoca、Rust（ESP32 の no_std・FMI）、5 言語（Julia・Zig・Go・Elixir・Gleam）から熱 FMU の呼び出し、スライドの UI。
 - **手元の機械**: 外部ツールは入れていない（ADR-0002・0003・0004）。
 - **まだ実行していないもの**: 実機・実設備（ESP32、BACnet・KNX の実機）、BOPTEST・Spawn・HIL、OMPython の例、Buildings の年間や他のクラス、preCICE の OpenFOAM adapter の Foundation 系。
-- **ユーザーの判断待ち**: yomiyasu による章の推敲の進め方（「Sonnet / medium で 1 件ずつ」と「サブエージェント 1 体」が両立しない）、セッション記録を `log/sessions/` にコミットするか（自動モードが写しを止めた）、remote の `origin/main`・`asari300/sailfish` ブランチの扱い、監査 9 の PID の統合（教材の数値が変わる）、リポジトリのライセンス。
+- **2026-11-08 夜のユーザーの判断**（5 点。どこで反映したか）:
+  1. yomiyasu による章・演習の推敲は**しない** → S027（CLAUDE.md の `doc/yomiyasu/` と推敲の項、この計画の行を外した）。
+  2. セッション記録は `log/sessions/` に**コミットする** → 親が行う（自動モードの許可の都合。サブエージェントは触らない）。
+  3. remote の不要なブランチは**消す** → 親が済ませた（remote は `main` だけ）。HANDOFF の記述は S027 で直した。
+  4. 監査 9 の PID の統合は**進める**（教材の数値が変わってよい） → S028。
+  5. リポジトリのライセンスは **Apache-2.0** → S027（`LICENSE`、[ADR-0005](../adr/0005-license-apache-2.md)、README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES、マニフェスト）。
+- **運用の変更**（ユーザーの指示）: 親は管理役（確認・マージ・push・報告）で、作業はサブエージェントに 1 件ずつ順に渡す。並行はしない（[CLAUDE.md](../../CLAUDE.md) の 6 節）。
 
 ## 1. 現状（S001 で確認）
 
@@ -54,7 +60,6 @@ doc/                         開発文書（GlobeMode 流）
   plan/rebuild.md            この文書
   adr/                       設計判断
   sessions/SNNN-<topic>/     セッションのスライドと解説書
-  yomiyasu/                  推敲のビフォー/アフター（冒頭に版・モデル・effort）
   audit/                     監査報告
   research/                  調査（旧 reports/sources-*.json, research-*.md）
   reports/                   検証報告（旧 reports/ の残り。STATUS・validation・REQUIREMENTS、ui-evidence/）
@@ -112,10 +117,11 @@ log/work/ log/sessions/ log/review/
 | S024 | Elixir・Gleam から C の NIF 経由で熱 FMU を呼ぶ（5 言語すべてで教材の FMU を使える） | 親 | CI の lang で解析解と 1e-9 K 以内 |
 | S025 | 外部ライブラリ Buildings（`Buildings.Examples.SimpleHouse`）を CI の OpenModelica で実行、時間が残れば Rumoca（`Decay.mo`）も CI で実行（版を固定、基準は結果を見る前に決める） | Sonnet/high 1 本 | CI で SimpleHouse が 1 日実行でき物理の基準を満たす。Rumoca が解析解と一致 |
 | S026 | 締め: 計画の冒頭に到達点と判断待ちをまとめ、README の `precice` の行を S018 に合わせる。取りやめた試み（mise の `fetch_from_github: false`）を記録 | 親 | 文書の検査が通る |
-| S027〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S027 | ユーザーの判断の反映: ライセンスを Apache-2.0（`LICENSE`、ADR-0005、各文書とマニフェスト）、yomiyasu を外す、運用（管理役・1 件ずつ・並行なし）を CLAUDE.md に、HANDOFF の remote の記述 | Sonnet/high 1 本 | `LICENSE` と ADR、「未決定」の記述が無い、`mise run check` と `rust:test` が通る |
+| S028 | 監査 9 の PID の統合: `hvac_capstone` の内蔵 PID を `extended.PID` に寄せる（教材の数値が変わってよい。ユーザーの判断） | Sonnet/high 1 本（次に渡す） | 本文・演習・`data/hvac/` の数値が新しい結果と一致、試験が通る |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
-サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
+サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
 
 ## 5. 進捗
 
@@ -147,6 +153,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S024 | 完了（main にマージ・push） | `src/C/thermal-fmu-nif`（NIF）、`thermal_fmu_nif.erl`、`src/Elixir/thermal_fmu.exs`、`src/Gleam/thermal_fmu/`、`tests/test_lang_fmu.py` に 2 言語。手元で 5 言語とも最終 343.02606239116665 K。CI run 42465532762 の lang で 5 言語とも合格（同じ run の precice は github.com の 504） | Modelica 由来の FMU への同じ呼び方 |
 | 2026-11-08 | S025 | 完了（main にマージ・push） | CI の `buildings`・`rumoca` ジョブ（12 ジョブ、run 42466555449 の 2 回目の試行で全成功。1 回目は github.com の 504）。Buildings v12.1.0（commit 固定、MSL 4.0.0）の SimpleHouse: checkModel 成功、1 日を 12 秒、室温 19.84〜22.00 ℃、暖房はヒステリシスどおり、壁の収支 C ΔT 1.403e7 J と積分 1.405e7 J。Rumoca v0.10.4（SHA-256 固定）: Decay.mo の解析解との差 1.9e-7。最初の run で放熱器の Q_flow の符号の想定が逆だったと分かり直した（閾値は不変）。[セッション文書](../sessions/S025-buildings-rumoca/解説書.md) | 年間・他の Buildings のクラス・参照結果との比較、Rumoca の大きなモデル |
 | 2026-11-08 | S026 | 完了（main にマージ・push） | 計画の 0 節（到達点と判断待ち）、README の `precice` の行、ADR-0003 の付記（mise-action の `fetch_from_github: false` は github.com の 504 を避けられなかった、run 42467004656） | なし |
+| 2026-11-08 | S027 | コミット済み（main 未マージ） | ライセンスを Apache-2.0 に（`LICENSE` は apache.org の全文、SHA-256 `cfc7749b…`。[ADR-0005](../adr/0005-license-apache-2.md)。GPL・LGPL・BSD・MIT の第三者のものは元のまま。GPL 由来のファイルを含むことの扱いなどは【未確認】）。README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES・Cargo.toml・gleam.toml を直した。yomiyasu を外し、CLAUDE.md の 6 節を管理役と 1 件ずつに。[セッション文書](../sessions/S027-decisions/解説書.md) | S028（PID の統合） |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
