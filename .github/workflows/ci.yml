@@ -1,0 +1,47 @@
+# S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
+# core = mise run check と同じ。lang = mise run lang:test と同じ。Rust・FMI のジョブは src/ への移動（S004）の後に足す。
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sh scripts/setup.sh
+      - name: 伏せ字の規則
+        run: python3 .claude/hooks/test_save_session_log.py
+      - name: core の試験
+        run: PYTHON=.venv/bin/python sh scripts/validate_all.sh
+      - name: リポジトリの静的検査
+        run: .venv/bin/python scripts/validate_repository.py
+      - name: セッションのスライドとリンク
+        run: python3 -I .claude/skills/session-docs/check_docs.py
+
+  lang:
+    runs-on: ubuntu-24.04
+    env:
+      # BEAM は setup-beam で入れる（mise の erlang 27 は ubuntu-24.04 の glibc で動かない。GlobeMode の run 41393072576）。
+      # rust・uv はこのジョブで使わない。mise exec が入っていない道具を取りに行かないよう外す
+      MISE_DISABLE_TOOLS: erlang,elixir,gleam,rust,uv
+      # zig は ziglang.org から直接取る（GlobeMode でコミュニティのミラーが 502 で落ちた: run 41702810070）
+      MISE_ZIG_USE_COMMUNITY_MIRRORS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: julia zig go
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "27"
+          elixir-version: "1.18.3"
+          gleam-version: "1.19.2"
+      - name: 5 言語の例を basics.csv と照合
+        run: python3 -m unittest -v tests/test_lang_examples.py

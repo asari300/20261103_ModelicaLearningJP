@@ -15,7 +15,8 @@ MAIN=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
 
 ```bash
 uptime                                                   # load average が 10 を超えていたら重い群を並べない
-PYTHON=.venv/bin/python sh scripts/validate_all.sh       # core。件数（PASS/FAIL/SKIP）を作業記録へ
+mise run check                                           # core・静的検査・伏せ字の規則。件数（PASS/FAIL/SKIP）を作業記録へ
+mise run lang:test                                       # src/{Julia,Zig,Go,Elixir,Gleam} を触ったら
 .venv/bin/python scripts/validate_all.py --group fmi     # FMI / C の FMU を触ったら
 .venv/bin/python scripts/build_slides.py                 # book/ を触ったら（36 章 384 枚）
 .venv/bin/python scripts/build_catalog.py build          # catalog/ を触ったら
@@ -79,12 +80,20 @@ git fetch -q origin && test "$(git rev-parse main)" = "$(git rev-parse origin/ma
 ```
 
 - 既定の credential helper は WSL で Username を読めず失敗する。gh の認証を使う。
-- GitHub Actions は無い（2026-11-08 時点）。CI の確認は不要だが、手元の 1 の結果を報告に書く。
+- push すると GitHub Actions（`.github/workflows/ci.yml`、core と lang）が回る。結果を確かめ、run の ID を作業記録と報告に書く。落ちたら新しいセッション（worktree）で直す。
+
+  ```bash
+  gh run list --branch main --limit 3
+  gh run watch <run-id> --exit-status     # 長いので背景で
+  gh run view <run-id> --log-failed
+  ```
+
+- リポジトリは public（2026-11-08 から）。push する差分の漏洩検査を省かない。
 - force push・`--no-verify`・`rebuild/terra` の書き換えをしない。
 
 ## 7. 古い worktree を片付ける
 
-最新から数えて **2 つ以上前** の worktree のうち、未コミットの変更が無く main に取り込み済みのものだけを消す（GlobeMode の決まり）。
+**CI が成功したときだけ**、最新から数えて **2 つ以上前** の worktree のうち、未コミットの変更が無く main に取り込み済みのものだけを消す（GlobeMode の決まり）。
 
 ```bash
 cd "$MAIN"

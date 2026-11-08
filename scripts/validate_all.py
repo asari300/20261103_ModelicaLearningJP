@@ -26,12 +26,15 @@ def main():
     parser.add_argument('--ssp', action='store_true', help='require cached SSP reference FMU (XSD checked separately)')
     parser.add_argument('--protocols', action='store_true', help='require .venv-protocols (BACpypes3, XKNX) for UDP loopback')
     parser.add_argument('--browser', action='store_true', help='require Playwright and Chromium')
+    parser.add_argument('--lang', action='store_true', help='require the mise tools for src/{Julia,Zig,Go,Elixir,Gleam}')
     args = parser.parse_args()
     directory = Path(os.environ.get('TESTS_DIR', ROOT / 'tests')).resolve()
     try:
         groups = json.loads((directory / 'validation_groups.json').read_text())
-        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp', 'protocols'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
-            raise ValueError('expected core, fmi, ssp and protocols lists')
+        if isinstance(groups, dict):
+            groups.setdefault('lang', [])  # optional group (S007)
+        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp', 'protocols', 'lang'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
+            raise ValueError('expected core, fmi, ssp, protocols and optional lang lists')
         names = [name for group in groups.values() for name in group]
         actual = {p.name for p in directory.glob('test_*.py')}
         if len(names) != len(set(names)):
@@ -57,6 +60,10 @@ def main():
         ok = run_suite('PROTOCOLS', suite('protocols')) and ok
     else:
         print('PROTOCOLS: NOT RUN (optional; use --protocols)')
+    if args.lang:
+        ok = run_suite('LANG', suite('lang')) and ok
+    else:
+        print('LANG: NOT RUN (optional; use --lang)')
     if args.browser:
         ok = run_suite('BROWSER', loader.discover(str(directory), pattern='browser_ui.py')) and ok
     else:
