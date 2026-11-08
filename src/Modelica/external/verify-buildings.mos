@@ -1,0 +1,8 @@
+// S025: CI の buildings ジョブが回す。BUILDINGS_ROOT（Buildings v12.1.0 の clone）と OUTDIR（結果の置き場）は環境変数で渡す。
+// Buildings 12.1.0 は Modelica Standard Library 4.0.0 を使う（`uses`）ので、教材の他のモデルと同じ MSL。
+// 照合は src/Modelica/external/verify_buildings.py。
+loadModel(Modelica, {"4.0.0"}); getErrorString();
+loadFile(getEnvironmentVar("BUILDINGS_ROOT") + "/Buildings/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(Buildings.Examples.SimpleHouse); getErrorString();
+simulate(Buildings.Examples.SimpleHouse, stopTime=86400, numberOfIntervals=1440, tolerance=1e-6, outputFormat="csv", fileNamePrefix="SimpleHouse", variableFilter="time|senTemZonAir\\.T|zon\\.T|walCap\\.T|walCap\\.port\\.Q_flow|weaBus\\.TDryBul|heaWat\\.u|heaWat\\.Q_flow|rad\\.Q_flow|rad\\.QCon_flow|rad\\.QRad_flow|vavDam\\.y|fan\\.m_flow|win\\.Q_flow|walRes\\.Q_flow|conRes\\.Q_flow"); getErrorString();

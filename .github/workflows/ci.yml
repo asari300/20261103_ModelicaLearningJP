@@ -267,6 +267,48 @@ jobs:
             --spatial "$RUNNER_TEMP/conv-n20" "$RUNNER_TEMP/conv-n40" "$RUNNER_TEMP/conv-n80" \
             --temporal "$RUNNER_TEMP/conv-dt1" "$RUNNER_TEMP/conv-dt0.5" "$RUNNER_TEMP/conv-dt0.25" "$RUNNER_TEMP/conv-dt0.125"
 
+  buildings:
+    # S025: 外部ライブラリ Buildings v12.1.0（commit を固定、MSL 4.0.0 を使う）の Buildings.Examples.SimpleHouse を OpenModelica 1.27.2 で
+    # checkModel・simulate（1 日）し、verify_buildings.py が物理として言えること（室温の範囲、暖房のヒステリシス、壁のエネルギー収支など）を確かめる。
+    # 取得は git clone --depth 1 --branch v12.1.0 を commit の確認つきで行い、actions/cache に置く（ADR なし。理由は src/Modelica/external/README.md）
+    runs-on: ubuntu-24.04
+    env:
+      BUILDINGS_TAG: v12.1.0
+      BUILDINGS_COMMIT: 560c8e4337169b95d6570716784ff0bff5d7ad4e
+    steps:
+      - uses: actions/checkout@v7
+      - name: OpenModelica 1.27.2 を入れる
+        run: |
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc | sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
+      - uses: actions/cache@v6
+        id: cache
+        with:
+          path: ${{ runner.temp }}/modelica-buildings
+          key: buildings-${{ env.BUILDINGS_COMMIT }}
+      - name: Buildings を取得して commit を確かめる
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-buildings"
+            git clone --depth 1 --branch "$BUILDINGS_TAG" https://github.com/lbl-srg/modelica-buildings.git "$RUNNER_TEMP/modelica-buildings" && break
+            sleep 20
+          done
+      - name: commit を確かめる
+        run: |
+          test "$(git -C "$RUNNER_TEMP/modelica-buildings" rev-parse HEAD)" = "$BUILDINGS_COMMIT"
+          grep -n 'uses(Modelica' "$RUNNER_TEMP/modelica-buildings/Buildings/package.mo"
+          du -sh "$RUNNER_TEMP/modelica-buildings"
+      - name: SimpleHouse を検査・1 日実行
+        run: |
+          export BUILDINGS_ROOT="$RUNNER_TEMP/modelica-buildings" OUTDIR="$RUNNER_TEMP/buildings-out"
+          time omc src/Modelica/external/verify-buildings.mos | tee "$RUNNER_TEMP/buildings.log"
+          ls -la "$OUTDIR"
+      - name: 物理として言えることを確かめる
+        run: python3 src/Modelica/external/verify_buildings.py "$RUNNER_TEMP/buildings.log" "$RUNNER_TEMP/buildings-out"
+
   openmodelica:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
     # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
