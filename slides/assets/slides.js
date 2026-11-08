@@ -28,7 +28,7 @@
   document.querySelector('#next').onclick = () => move(1);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !toc.hidden) { toc.hidden = true; tocButton.setAttribute('aria-expanded', 'false'); tocButton.focus(); return; }
-    if (e.target.matches('input,textarea,button,a,.mermaid') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.matches('input,textarea,select,.mermaid') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') move(1);
     if (e.key === 'ArrowLeft') move(-1);
   });
