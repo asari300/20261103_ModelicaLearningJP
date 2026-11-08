@@ -29,7 +29,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py` で照合）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py`）と、Julia・Go・Zig から C 製の熱 FMU を呼ぶ例（S023、`tests/test_lang_fmu.py`）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
 | `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
@@ -43,7 +43,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 ## 3. 検証の約束
 
 - 実 FMU・実 CFD・実機通信の成功を、Python やモックの成功で代用しない。報告では「実行した」「合成 fixture」「loopback」「未実行」を分けて書く。
-- 試験は `mise run check`（core・静的検査・伏せ字の規則）と `mise run lang:test`（Julia / Zig / Go / Elixir / Gleam の例）。任意群は `.venv/bin/python scripts/validate_all.py --fmi|--ssp|--protocols|--lang`。件数を作業記録に数字で書く。
+- 試験は `mise run check`（core・静的検査・伏せ字の規則）と `mise run lang:test`（Julia / Zig / Go / Elixir / Gleam の例と、熱 FMU を呼ぶ例）。任意群は `.venv/bin/python scripts/validate_all.py --fmi|--ssp|--protocols|--lang`。件数を作業記録に数字で書く。
 - CI は GitHub Actions（`.github/workflows/ci.yml`。core・lang・rust・fmi・protocols・precice・openfoam・openmodelica・browser の 9 ジョブ。手元の対応は `mise run check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`）。`main` への push で回る。push の後に `gh run list --branch main --limit 3` と `gh run watch <id> --exit-status` で結果を確かめ、作業記録に run の ID を書く。リポジトリは public（2026-11-08 から）なので、push する差分の漏洩検査を省かない。
 - 教材・カタログを変えたら `python3 scripts/build_slides.py`、`python3 scripts/build_catalog.py build`、`python3 scripts/validate_repository.py` を通す。
 - 追跡ファイルを変えたら `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` で manifest を作り直す。
