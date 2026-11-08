@@ -17,6 +17,7 @@
     "test_openfoam_field.py",
     "test_openfoam_precice_check.py",
     "test_openfoam_slab_check.py",
+    "test_pid_unify.py",
     "test_parameter_sweep.py",
     "test_precice_wait_both.py",
     "test_repository_validation.py",

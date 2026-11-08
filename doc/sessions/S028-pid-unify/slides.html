@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S028 PID を 1 つに — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S028 PID を 1 つに">
+
+<section class="slide" id="S01">
+  <span class="tag">S028 · 2026-11-08 · 監査 9</span>
+  <h1>PID の写しを 1 つにまとめた</h1>
+  <p class="lead">hvac_capstone の内蔵 PID をやめ、extended.PID を使う。教材の数値は変わってよい（ユーザーの判断）</p>
+  <div class="big">PID の電力量は <b>46.63 → 46.57 kWh</b>、他の 2 方式は<b>変わらない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">違い</span>
+  <h1>2 つの PID の違い</h1>
+  <table class="compact">
+    <tr><th>点</th><th>内蔵の PID</th><th>extended.PID</th></tr>
+    <tr><td>初回の微分項</td><td>0.8 kW のキックがある</td><td>初回は 0</td></tr>
+    <tr><td>飽和したときの出力</td><td>積分を足した仮の値で切る</td><td>残すと決めた積分で計算する</td></tr>
+    <tr><td>同じ入力での差</td><td colspan="2">初回と、飽和する 2 点（ステップ 47・74）だけ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">統合の形</span>
+  <h1>決めたこと</h1>
+  <ul>
+    <li>extended.PID に出力の上限 out_max を足した。既定は 1 で、挙動は変えない</li>
+    <li>hvac_capstone は out_max = 6 kW で同じ PID を使い、内蔵の PID を消した</li>
+    <li>差を示す試験を先に書き、失敗（5.0 ≠ 4.2）を確かめてから直した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>PID は 1 か所</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="extended.PID を hvac_capstone、thermal_closed_loop、fmu_bridge が使う">
+    <rect class="svg-box-accent" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">extended.PID</text>
+    <rect class="svg-box" x="20" y="20" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="56" text-anchor="middle">hvac_capstone</text>
+    <rect class="svg-box" x="20" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">thermal_closed_loop</text>
+    <rect class="svg-box" x="20" y="180" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="216" text-anchor="middle">fmu_bridge</text>
+    <line class="svg-line" x1="240" y1="50" x2="300" y2="120"/>
+    <line class="svg-line" x1="240" y1="130" x2="300" y2="130"/>
+    <line class="svg-line" x1="240" y1="210" x2="300" y2="140"/>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">数字</span>
+  <h1>変わった数値</h1>
+  <table class="compact">
+    <tr><th>PID</th><th>前</th><th>後</th></tr>
+    <tr><td>電力量 [kWh]</td><td>46.6288</td><td>46.5742</td></tr>
+    <tr><td>温度逸脱の積分 [K h]</td><td>67.9816</td><td>68.3044</td></tr>
+    <tr><td>暖房が違う窓</td><td colspan="2">31 / 96（最大 0.80 kW、初回）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>監査 9 の PID は済み。他の写し（slug、priority）は S005 で済み</li>
+    <li>日付つきの報告は当時の値のまま。注記だけ足した</li>
+    <li>CI の run は作業記録に書く</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

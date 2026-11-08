@@ -22,12 +22,12 @@
 |実行した|ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std）|ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）|**実機（基板・RS-485）は未実行**|
 |loopback|Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0）|127.0.0.1限定。protocols 8件合格。BACnet のポートはOSが選ぶ（S005）|BACnet WriteProperty のwire検証、完全XKNX client、実機|
 |合成fixture|OpenFOAM の ASCII field adapter の単体試験（規約は S005 で1つに統一）|合成fieldで符号・保存則・不正入力を検査|実CFDの出力での連成は上の行|
-|合成fixture|総合例（1R1C＋固定COP、3制御方式）、掃引、SSPの構造|合成入力。SSP実行器は未実行|実冷媒サイクル・実測建物の検証ではない|
+|合成fixture|総合例（1R1C＋固定COP、3制御方式。PIDは `extended.PID` に統合、S028）、掃引、SSPの構造|合成入力。SSP実行器は未実行|実冷媒サイクル・実測建物の検証ではない|
 |実行した（CI）|OpenModelica / MSL 4.0.0（8モデル、設備FMU生成）|OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）|CS FMU の積分法は既定が陽的オイラー。`--fmiFlags=s:cvode` で CVODE にすると刻み 10 s で解析解と 5.79e-4 K（S014、run 42459651986）。Modelica 由来の FMU でも同じ PID 閉ループを CI で回した（S016、run 42460560782）。既定（陽的オイラー）版は手元のオイラー法の閉ループと一致（差 0 K、C 製との差 0.0239 K）、CVODE 版は C 製と 0.0127 K（入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】）|
 |未実行|FlowDesigner・MuJoCo・Isaac Sim/Lab|保留または今は採らない（[ADR-0002](../adr/0002-external-integrations.md)）|使い道か資料が示されたら見直す|
 |未実行|実設備・実機通信、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
 
-監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。残りは PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
+監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。PID の統合（教材の数値が変わる）は S028 で済んだ（PID の電力量 46.63 → 46.57 kWh）。熱FMUの変数番号は S016 で名前で引く形にした。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
 
 以下の節は当時の記録で、「Git・再開」の `rebuild-terra` の記述や試験の件数は古い（置き換え済みの数字は上表を優先する）。
 

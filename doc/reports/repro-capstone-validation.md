@@ -6,7 +6,7 @@
 
 - **RED** `python3 -m unittest tests.test_repro_capstone -v`：capstone不存在で1 error、core選択試験は成功。
 - **GREEN** 同テスト2件成功。`python3 examples/python/hvac_capstone.py .scratch-terra/capstone` は時系列288行とsummary CSV/SVGを生成。再実行でCSVバイト一致（テスト）。合成入力・モデル式・パラメータ・単位は[36章](../../book/chapters/36-integrated-hvac.md)に記載。
-- PID / hysteresis / 1-step MPC：電力量 46.6288 / 48.0000 / 47.8552 kWh、絶対温度逸脱積分 67.9816 / 61.5573 / 62.1417 K h、最大残差 5.33e-15 kWh以下。比較は当該合成ケースのみ。
+- PID / hysteresis / 1-step MPC：電力量 46.6288 / 48.0000 / 47.8552 kWh、絶対温度逸脱積分 67.9816 / 61.5573 / 62.1417 K h、最大残差 5.33e-15 kWh以下。比較は当該合成ケースのみ（当時の値。S028 でPIDを `extended.PID` に統合し、PIDは46.5742 kWh、68.3044 K hに変わった）。
 - 掃引テストはスクリプト不存在でRED、実装後GREEN。`python3 examples/python/parameter_sweep.py .scratch-terra/sweep.csv` はR=1/2/3 K/kWで3成功、R=-1でエラー理由を記録。失敗値を成功として扱わない。
 
 ## セットアップと core
