@@ -34,6 +34,16 @@ description = "src/Rust/esp32-modbus をホストで試験し、ESP32-C3 の tar
 run = [
   "cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml",
   "cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf",
+  "cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked",
+]
+
+[tasks."fmi:test"]
+description = "参照 FMU を取得し、FMI・SSP の群と Rust の実 FMU の試験を回す（CI の fmi ジョブと rust ジョブの後半と同じ。初回は FMI の依存を入れる）"
+run = [
+  ".venv/bin/pip install -q -r requirements-fmi.txt",
+  ".venv/bin/python scripts/fetch_reference_fmu.py",
+  "REFERENCE_FMU=$PWD/data/cache/fmi-ssp/Feedthrough.fmu .venv/bin/python scripts/validate_all.py --fmi --ssp",
+  "REFERENCE_FMU_DIR=$PWD/data/cache/fmi-ssp/feedthrough cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored",
 ]
 
 [tasks."docs:check"]

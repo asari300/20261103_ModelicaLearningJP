@@ -16,5 +16,5 @@
 ## 結果
 
 - 手元は `mise install` の後に `mise run check`・`mise run lang:test` で CI と同じ検査を回せる。
-- Rust（`src/Rust`）と FMI・SSP・通信の群は、`src/` への移動（S004）の後に CI のジョブを足す。
+- Rust（`src/Rust`）と FMI・SSP・通信の群は、`src/` への移動（S004）の後に CI のジョブを足す。→ S009 で rust（esp32-modbus と fmi-feedthrough、実 FMU の試験を含む）・fmi（FMI と SSP の群）・protocols（Python 3.12 の別環境）を足した。参照 FMU は版と SHA-256 を固定して毎回取得する。
 - 5 言語の出力は Python の CSV とビット単位で一致した（2026-11-08）。演算の順序を変えると一致しなくなるので、例を直すときは順序を保つ。

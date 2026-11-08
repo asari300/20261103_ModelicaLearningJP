@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check と同じ。lang = mise run lang:test と同じ。Rust・FMI のジョブは src/ への移動（S004）の後に足す。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。
 name: ci
 on:
   push:
@@ -61,3 +61,41 @@ jobs:
         run: cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
       - name: no_std ビルド（ESP32-C3、riscv32imc）
         run: cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf
+      - name: fmi-feedthrough の試験（モック）
+        run: cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
+      - name: 参照 FMU の取得（版と SHA-256 を固定）
+        run: python3 scripts/fetch_reference_fmu.py
+      - name: fmi-feedthrough の実 FMU の試験（t=1 output=2）
+        env:
+          REFERENCE_FMU_DIR: ${{ github.workspace }}/data/cache/fmi-ssp/feedthrough
+        run: cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
+
+  fmi:
+    # S009: FMI 群（公式 Feedthrough FMU、C 製の熱 FMU を cc でビルド、PID 閉ループ）と SSP 群（参照 FMU、公式 XSD）
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sh scripts/setup.sh
+      - run: .venv/bin/pip install -r requirements-fmi.txt
+      - name: 参照 FMU と SSP の XSD の取得（版と SHA-256 を固定）
+        run: .venv/bin/python scripts/fetch_reference_fmu.py
+      - name: core・FMI・SSP の群
+        env:
+          REFERENCE_FMU: ${{ github.workspace }}/data/cache/fmi-ssp/Feedthrough.fmu
+        run: .venv/bin/python scripts/validate_all.py --fmi --ssp
+
+  protocols:
+    # S009: BACnet（BACpypes3）と KNX（XKNX）の UDP loopback。Python 3.12 の別環境（依存は 3.12 で解決してある）
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-protocols
+      - run: .venv-protocols/bin/pip install -r src/Python/controls/requirements-protocols.txt -r scripts/requirements-slides.txt
+      - name: core・通信の群
+        run: .venv-protocols/bin/python scripts/validate_all.py --protocols

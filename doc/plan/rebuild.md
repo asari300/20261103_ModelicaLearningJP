@@ -84,8 +84,9 @@ log/work/ log/sessions/ log/review/
 | S006 | 連携の調査と [ADR-0002](../adr/0002-external-integrations.md)（preCICE / MuJoCo / FlowDesigner / Isaac / ESP32） | 親（サブエージェント 1 体の制約のため） | `doc/research/` に URL と確認日、ADR |
 | S007 | `src/{Julia,Gleam,Elixir,Zig,Go}/` の最小例（`data/basics` の陽的オイラー法を再現）、`mise.toml`・`mise.lock`、GitHub Actions の `ci.yml`（core・lang）。[ADR-0003](../adr/0003-toolchain-and-ci.md) | 親（サブエージェント 1 体の制約のため） | 5 言語が CSV とビット単位で一致、CI が緑 |
 | S008 | ESP32 の Modbus RTU 読み取り専用スレーブ（`src/Rust/esp32-modbus`、no_std、ホストで試験、ESP32-C3 の target でビルド）、CI の rust ジョブ | 親（サブエージェント 1 体の制約のため） | 単体試験と no_std ビルドが CI で緑 |
-| S009 | preCICE の設定 XML と模擬ソルバ（本体が無いので未実行と明記）、熱 FMU を `fmiprecice` で動かす手順 | 未定 | 手順と設定が揃い、未実行の範囲を明記 |
-| S010〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S009 | CI の拡張: rust ジョブに fmi-feedthrough（実 FMU の試験を含む）、fmi ジョブ（FMI・SSP の群）、protocols ジョブ（Python 3.12）。`mise run fmi:test` | 親 | 5 ジョブが CI で緑 |
+| S010 | preCICE の設定 XML と模擬ソルバ（本体が無いので未実行と明記）、熱 FMU を `fmiprecice` で動かす手順 | 未定 | 手順と設定が揃い、未実行の範囲を明記 |
+| S011〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
@@ -101,6 +102,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S006 | 完了（main にマージ・push） | 調査記録 `doc/research/integrations-2026-11-08.md`、ADR-0002。preCICE を連成の標準に、ESP32 は Modbus RTU 読み取り専用、FlowDesigner 保留、MuJoCo・Isaac は今は採らない | 最小例は S008。この機械に OpenFOAM・preCICE・GPU・シリアル無し |
 | 2026-11-08 | S007 | 完了（main にマージ・push） | 5 言語の例、`mise.toml`・`mise.lock`（49 件）、`ci.yml`（core・lang）、`validate_all.py --lang`、ADR-0003。手元で core 46/0/0、lang 1/0/0、5 言語の最大差 0.0 | CI run 42456943240 は core・lang とも成功。Rust・FMI ジョブは S004 の後 |
 | 2026-11-08 | S008 | 完了（main にマージ・push） | `src/Rust/esp32-modbus`（単体試験 7 件、riscv32imc の no_std ビルド）、CI の rust ジョブ、`mise run rust:test` | 実機（基板・RS-485）での確認、esp-hal の `main` |
+| 2026-11-08 | S009 | 完了（main にマージ・push） | CI に rust（fmi-feedthrough と実 FMU）・fmi（FMI 9・SSP 5）・protocols（7）の各ジョブ、`mise run fmi:test`。手元で core 42、FMI 9、SSP 5、protocols 7、Rust 実 FMU 1 | なし |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
