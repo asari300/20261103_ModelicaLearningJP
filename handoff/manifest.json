@@ -1,6 +1,6 @@
 {
-  "git_base": "5b63feff64fe94dd0476bb0c6acf87a08c1aa515",
-  "created_utc": "2026-11-08T07:31:52.013380+00:00",
+  "git_base": "cf51bbe84f3f4ad3dc213d6c659d32f4760cf6d2",
+  "created_utc": "2026-11-08T07:37:35.555077+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6641,
-      "sha256": "aaa1e2759bd6cf4f1acd555f06e97015d479e694017640e0011ba25deba873fe"
+      "size": 6656,
+      "sha256": "3a292cfad647b56d5a9ba7e1ed6a470d22f9f079d61a6c40e93c006ae86b46d7"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 7538,
-      "sha256": "ccd0c2c1e0e379a044b2488c39663523c8008cfe4fc8ec68b5177a88bf21078f"
+      "size": 8928,
+      "sha256": "1043429a70223bd030e1e5f2c3cae4fec91917c3937537dbeb927412b1114a76"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8042,
-      "sha256": "0457af17106b34fb844d99addadf6497037e106bcc3cea4cd550eae1217f5ee2"
+      "size": 8057,
+      "sha256": "a36a882e7cdf8b9be0ff756586b28f1ba9ca94c2c437aeac53e397537d100349"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 9978,
-      "sha256": "378e83daf949d2decf69417e60ae5c44e900dbc5d2aff84720af2e74df22607a"
+      "size": 10118,
+      "sha256": "7cd6a6503019762dc2142738b382e5140dceeb43904db7b6fc82a7223176174f"
     },
     {
       "path": "HANDOFF.md",
-      "size": 8642,
-      "sha256": "4f1b76989bb34a3a428dd675f758505a394c087aa3de1bfbf1cee01aab2118a3"
+      "size": 8676,
+      "sha256": "c6b4b1a52f1ed2aab7ff6732078c1e01e5a7df1bea9006bfe692f445c0b00351"
     },
     {
       "path": "README.md",
-      "size": 16446,
-      "sha256": "6a2a0ffd32f47d434df73f785e2a3996fa82875d33f60238541ac53d7989fba4"
+      "size": 17146,
+      "sha256": "3f6c34a9d861647a33dc1ea10f7a8f8c97b48e4f6c72eab2ec752958ded55d2e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -124,13 +124,13 @@
     },
     {
       "path": "book/chapters/09-fluid-media.md",
-      "size": 3306,
-      "sha256": "d2849e1380f27fc7bc8c3641914c789894e205fb41f4e1537af1d70848f5fa88"
+      "size": 3367,
+      "sha256": "66fac869973742c944427325c2fe8e97d36a63cce5f82421cd206621f815a380"
     },
     {
       "path": "book/chapters/10-building-thermal.md",
-      "size": 3298,
-      "sha256": "5cee1fc9b2ceddd35f560461616cc0dddfe81e127d312ee075b1b9b51525bf8f"
+      "size": 3408,
+      "sha256": "a58b04d6368045711de9a0d96b466b52a72535866988826e540518a67cb7567a"
     },
     {
       "path": "book/chapters/11-buildings.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
-      "size": 2153,
-      "sha256": "9b8efffcbbe99b604fd8bc5b4d5b7605adba6bc2207389bf7d9fadadb596416b"
+      "size": 2506,
+      "sha256": "2af216283c7a12ebe4e5b2890a89f1fce23e73340875e57da889c6a1e901af56"
     },
     {
       "path": "doc/assets/slides.css",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 15791,
-      "sha256": "b3cc2b2701858d4825fb27f0560b2294ec7bbdef8dfb63335c6e398748dc852e"
+      "size": 16501,
+      "sha256": "f8673389f9e5662bb20e27d712b814f66a35e39781af24c4557008a726c8937c"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 8688,
-      "sha256": "198d558d6c9b4890c93c2aeedf85c7ece9dbe5f5def89ae950cc0ad954423516"
+      "size": 9266,
+      "sha256": "54870d2823b38dae91cdb930e261aa89e51775d19b36537541335446df40bb29"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 5031,
-      "sha256": "e93550fe2be95f9ed1aa34814da8a7bcfc2df2f67a98799f2ded6e58eb2dafaa"
+      "size": 5529,
+      "sha256": "41292e2408a5fdb18d4c253b0e2de6031f528bf5bdcc1c0deb32bff2152ed2bf"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -823,6 +823,16 @@
       "sha256": "53b1d95e9a182119f4ae8fa66c80086e6574d21991ba9bbaa14a0278fe05b462"
     },
     {
+      "path": "doc/sessions/S012-openmodelica-ci/slides.html",
+      "size": 3861,
+      "sha256": "9642d9f75fb62490c810c0488d0169335a3f3441eb2ad38c90f702638002e523"
+    },
+    {
+      "path": "doc/sessions/S012-openmodelica-ci/\u89e3\u8aac\u66f8.md",
+      "size": 3122,
+      "sha256": "3b8f78549d23c19458b6e7390d28b4f25c4add7a7216fe530c810ed7de318bfd"
+    },
+    {
       "path": "doc/sessions/S013-readme-refresh/slides.html",
       "size": 3764,
       "sha256": "be1c03c68d65d033d974022294b3dfcaf6ff1073290aa95b002c153293273690"
@@ -906,6 +916,11 @@
       "path": "log/work/2026-11-08-s011-openfoam-ci.md",
       "size": 2278,
       "sha256": "cc9e5278403773f93a786916fd0a940be60d1ef8557b82fcaac532bd1f97cb9a"
+    },
+    {
+      "path": "log/work/2026-11-08-s012-openmodelica-ci.md",
+      "size": 3360,
+      "sha256": "a88fbe7f35a0b9bfe26af28d4d9f24353cfaee4d614d1c205986f964ea8dd9c5"
     },
     {
       "path": "log/work/2026-11-08-s013-readme-refresh.md",
@@ -1044,13 +1059,13 @@
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
-      "size": 8206,
-      "sha256": "eff99e90d36804964850e8d1de23e09d9d8a60299f3947371fac4ee5ffb8a45c"
+      "size": 8267,
+      "sha256": "2d87d069b4129ee8d80909b0e2015bf46a0c666fe99f4e2c703f08823091668b"
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
-      "size": 8212,
-      "sha256": "bc1f4f076a4fc12ef3a6e2082bb349d2189163779253bd86f8bfe3b90758ee46"
+      "size": 8322,
+      "sha256": "34178b34f85cb00c6ddcb4e77564c06dd45dec638421aa229baf03e027924937"
     },
     {
       "path": "slides/chapters/11-buildings.html",
@@ -1264,8 +1279,8 @@
     },
     {
       "path": "src/Modelica/ModelicaLearningJP/check.mos",
-      "size": 1390,
-      "sha256": "44cf9555fd10988a1b76fad18e4c590bc8dfbd760a9fdece2f3cfcfaf80a7056"
+      "size": 1428,
+      "sha256": "e867229f5b86c426929941ca6bbcc3cb02d321147a29f4ebe5957ee4060530cc"
     },
     {
       "path": "src/Modelica/ModelicaLearningJP/package.mo",
@@ -1306,6 +1321,16 @@
       "path": "src/Modelica/rumoca/README.md",
       "size": 419,
       "sha256": "690183a06dc30d3953c422d539c4be9e447521c35724fb94ffbb026bbb17d9da"
+    },
+    {
+      "path": "src/Modelica/verify.mos",
+      "size": 2182,
+      "sha256": "a42d8d012a1871d4f0555f296fc32ecffc7ca92dc5b655d4663f4b3914ada490"
+    },
+    {
+      "path": "src/Modelica/verify_results.py",
+      "size": 5649,
+      "sha256": "02507208525dd3ccfc554a35548b61734816305d3a4cddadce080b6053ee9025"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
@@ -1628,6 +1653,11 @@
       "sha256": "f893ce7b737d069f2941bdeb19e1100c7465844eb6eb5e0b077626a8961d1518"
     },
     {
+      "path": "tests/test_modelica_verify_results.py",
+      "size": 2333,
+      "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
+    },
+    {
       "path": "tests/test_openfoam_field.py",
       "size": 5504,
       "sha256": "edd184fe8bb0da1b5e8009694e05ad69fecff6489cdbb5961f2bd4a67d5f2148"
@@ -1689,8 +1719,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 817,
-      "sha256": "a2bbe7bf6922eb7143511025a5d3f98653efbdc09d29e3daf05556939ce953eb"
+      "size": 856,
+      "sha256": "93780f37851d7ddfdbf9f405cdb39dff38dcff03ecea07dfeeddd08330080abf"
     }
   ]
 }

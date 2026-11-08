@@ -10,7 +10,7 @@
 </code></pre>
 <p>状態図は制御の概念を示します。初期温度が低ければモデルは初期時に暖房を有効にします。</p>
 </section><section class="slide" id="slide-6" aria-label="パラメータと予測"><h2>パラメータと予測</h2><p>C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測しますが、この環境では未実行でありグラフは未確認です。Pythonの<a href="../../src/Python/examples/basics.py">RC比較</a>は一次遅れの別例です。</p>
+</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測します。CI（OpenModelica 1.27.2、S012）で実行し、10000秒以降は292.65〜293.65 Kの帯で加熱と停止を繰り返すことを確かめました（グラフは未掲載）。Pythonの<a href="../../src/Python/examples/basics.py">RC比較</a>は一次遅れの別例です。</p>
 </section><section class="slide" id="slide-8" aria-label="限界と演習"><h2>限界と演習</h2><p>室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。<a href="../../book/exercises/10.md">演習10</a>で時定数を求めます。</p>
 </section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照しますが、例は未実行です。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
 <h3>気象と負荷を加えたときの収支例</h3>

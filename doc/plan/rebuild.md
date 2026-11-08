@@ -87,6 +87,7 @@ log/work/ log/sessions/ log/review/
 | S009 | CI の拡張: rust ジョブに fmi-feedthrough（実 FMU の試験を含む）、fmi ジョブ（FMI・SSP の群）、protocols ジョブ（Python 3.12）。`mise run fmi:test` | 親 | 5 ジョブが CI で緑 |
 | S010 | preCICE の連成例: 熱 FMU を `fmiprecice`、比例制御のヒーターを `pyprecice` で serial-explicit。CI の `precice` ジョブで実行し、解析的な定常値と比べる | 親 | CI で連成が通り、定常値と一致 |
 | S011 | OpenFOAM の実 CFD: `solid-slab` を CI（Foundation 12、apt）で解き、解析解と独立の 1 次元モデルと比べる | 親 | CI で完走し、定常で 0.01 K 以内 |
+| S012 | OpenModelica: 8 モデルの検査・実行と Modelica 由来の FMU を CI（OpenModelica 1.27.2、apt）で回し、解析解・方程式版と比べる | 親 | CI で 8 件の検査と照合、FMU の照合が通る |
 | S013 | 入口の文書の現状合わせ: README・HANDOFF・FILES・STATUS を main の現状（構成、mise、CI の 7 ジョブ、検証済みの範囲）に合わせる | Sonnet/high 1 本 | 数字がすべて出典つき、`mise run check`、リンク切れ 0 |
 | S014〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
@@ -108,6 +109,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S009 | 完了（main にマージ・push） | CI に rust（fmi-feedthrough と実 FMU）・fmi（FMI 9・SSP 5）・protocols（7）の各ジョブ、`mise run fmi:test`。手元で core 42、FMI 9、SSP 5、protocols 7、Rust 実 FMU 1 | CI run 42457703276 で 5 ジョブ成功 |
 | 2026-11-08 | S010 | 完了（main にマージ・push） | `src/Python/precice/`（設定 XML、室の設定、ヒーター、`run.py`）、CI の `precice` ジョブ。run 42457940336 で 362 行、T_end 297.316666667 K、解析値との差 5.68e-14 K | 手元での実行（preCICE 本体の導入はユーザーの判断）、OpenFOAM の adapter との連成 |
 | 2026-11-08 | S011 | 完了（main にマージ・push） | CI の `openfoam` ジョブ、`src/OpenFOAM/solid-slab/check.py` と core 試験 3 件。run 42458286935: 100 s で解析解との差 0.1124 K・1 次元モデルとの差 4.9e-4 K、定常で 0.001 K | 格子と刻みの収束、adapter との連成 |
+| 2026-11-08 | S012 | 完了（main にマージ・push） | CI の `openmodelica` ジョブ、`src/Modelica/verify.mos`・`verify_results.py`、core 試験 2 件。run 42459071712: checkModel 8 件、解析解との差 RC 2.7e-6・ばね 1.2e-5・熱 3.6e-4 K、部品版と方程式版 0〜4e-4、FMU は陽的オイラーと 5.68e-14 K で一致（刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K） | FMU の積分法の比較、Modelica 由来 FMU での閉ループ |
 | 2026-11-08 | S013 | コミット済み（main 未マージ） | README（構成・mise・CI の 7 ジョブ・検証済みの範囲を実行した/合成 fixture/loopback/未実行に分け、英語の要約とバッジ）、HANDOFF（worktree + mise + CI）、FILES（リンク先はすべて追跡ファイル）、STATUS（先頭に再構築後の表）。core 48 件、リンク切れ 0。数字の出典は CI run 42458773915・42457940336・42458286935 と作業記録。[セッション文書](../sessions/S013-readme-refresh/解説書.md) | S012（OpenModelica）の結果の反映 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）

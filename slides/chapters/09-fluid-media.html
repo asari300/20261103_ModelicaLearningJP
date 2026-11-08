@@ -9,7 +9,7 @@
 <p>矢印はこの設定で予想する流向です。境界を反転すれば流れの向きも変わり得ます。</p>
 </section><section class="slide" id="slide-5" aria-label="流向反転とstream"><h2>流向反転とstream</h2><p>流体が反転すると上流側の熱状態も変わります。portの符号とstream量を合わせて読み、固定された入力側という思い込みを避けます。[2]</p>
 </section><section class="slide" id="slide-6" aria-label="エネルギーと物性"><h2>エネルギーと物性</h2><p>質量流量 [kg/s] と比エンタルピー [J/kg] の積はエネルギー流量 [W] に対応します。媒体の状態範囲外での値をそのまま使わず、適用範囲を確認します。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待"><h2>実行と期待</h2><p>OpenModelicaとMSL 4.0.0がある環境でパッケージを開き、FluidCircuitを選択し10秒で実行します。圧力差の向きに流れると予測しますが、この環境では未実行のため流量は未確認です。</p>
+</section><section class="slide" id="slide-7" aria-label="実行と期待"><h2>実行と期待</h2><p>OpenModelicaとMSL 4.0.0がある環境でパッケージを開き、FluidCircuitを選択し10秒で実行します。圧力差の向きに流れると予測します。CI（OpenModelica 1.27.2、S012）で実行し、source から sink へ約 14.6 kg/s が流れることを確かめました。</p>
 </section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>媒体不一致や <code>inner system</code> 欠落の診断では部品の媒体指定とSystemを点検します。<a href="../../book/exercises/09.md">演習09</a>で圧力差と流向を考えます。</p>
 </section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。MSL 4.0.0の文書を参照、実行互換性は未確認。[2] <a href="https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html">MSL 4.0.0 Fluid User's Guide</a>。</p>
 <h3>流向反転と媒体選択を具体的に検討する</h3>

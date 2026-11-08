@@ -1,0 +1,24 @@
+// S012: CI の openmodelica ジョブが回す（リポジトリの根を cwd に `omc src/Modelica/verify.mos`）。
+// 教材の check.mos・export.mos は変えずに、同じモデルを検査・実行し、結果を CSV と FMU で data/cache/openmodelica に出す。
+// 照合は src/Modelica/verify_results.py。
+loadModel(Modelica, {"4.0.0"}); getErrorString();
+loadFile("src/Modelica/ModelicaLearningJP/package.mo"); getErrorString();
+loadFile("src/Modelica/ThermalPlant/ThermalPlant.mo"); getErrorString();
+mkdir("data/cache/openmodelica"); cd("data/cache/openmodelica");
+checkModel(ModelicaLearningJP.RC); getErrorString();
+checkModel(ModelicaLearningJP.SpringMass); getErrorString();
+checkModel(ModelicaLearningJP.HeatCapacity); getErrorString();
+checkModel(ModelicaLearningJP.RoomControl); getErrorString();
+checkModel(ModelicaLearningJP.FluidCircuit); getErrorString();
+checkModel(ModelicaLearningJP.RCComponents); getErrorString();
+checkModel(ModelicaLearningJP.SpringMassComponents); getErrorString();
+checkModel(ModelicaLearningJP.HeatCapacityComponents); getErrorString();
+simulate(ModelicaLearningJP.RC, stopTime=5, outputFormat="csv", fileNamePrefix="RC"); getErrorString();
+simulate(ModelicaLearningJP.SpringMass, stopTime=20, outputFormat="csv", fileNamePrefix="SpringMass"); getErrorString();
+simulate(ModelicaLearningJP.HeatCapacity, stopTime=600, outputFormat="csv", fileNamePrefix="HeatCapacity"); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="RoomControl"); getErrorString();
+simulate(ModelicaLearningJP.FluidCircuit, stopTime=10, outputFormat="csv", fileNamePrefix="FluidCircuit"); getErrorString();
+simulate(ModelicaLearningJP.RCComponents, stopTime=5, outputFormat="csv", fileNamePrefix="RCComponents"); getErrorString();
+simulate(ModelicaLearningJP.SpringMassComponents, stopTime=20, outputFormat="csv", fileNamePrefix="SpringMassComponents"); getErrorString();
+simulate(ModelicaLearningJP.HeatCapacityComponents, stopTime=600, outputFormat="csv", fileNamePrefix="HeatCapacityComponents"); getErrorString();
+buildModelFMU(ThermalPlant, version="2.0", fmuType="cs"); getErrorString();
