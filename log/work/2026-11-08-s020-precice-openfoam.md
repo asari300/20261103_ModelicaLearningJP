@@ -51,3 +51,5 @@ preCICE の OpenFOAM adapter で、実 CFD（固体の熱伝導）と熱 FMU（f
 
 - 参考ジョブ `precice-openfoam-foundation12` は消した（ADR-0004 の付記）。CI は 10 ジョブ（S021 の browser を含む）。
 - S021・S022・S023 を含む main をマージ。衝突は README・STATUS・計画・索引・manifest。README と STATUS の CI の行は 10 ジョブで書き直し、adapter の行はこちらを残した。計画と索引は行を S 番号の順に並べ、重複した S019 の進捗行を 1 つにし、yomiyasu の行は `S025〜`（親が S024 を進めているため）。
+- github.com のリリースの取得が HTTP 504 を返し続け（run 42464165546・42464224691 で 2 回ずつ。githubstatus は「正常」）、preCICE の deb・参照 FMU・mise・setup-beam の取得で落ちた。`ci.yml` の `curl` 4 か所に `--retry 5 --retry-delay 15 --retry-all-errors`、`scripts/fetch_reference_fmu.py` に 5xx と接続の失敗だけを取り直す `download`（core の試験 3 件、通信なし）を足した。SHA-256 の照合はそのまま。
+- CI run 42465100400: 1 回目は lang だけが setup-beam の 504 で落ち、失敗したジョブを回し直した 2 回目で 10 ジョブすべて成功。`precice-openfoam` の数値は上と同じ。

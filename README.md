@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。10ジョブ。直近の確認は run RUNID（feature/s020、10ジョブすべて成功、2026-11-08）。それまでの9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。10ジョブ。直近の確認は run 42465100400（feature/s020、10ジョブすべて成功、2026-11-08）。それまでの9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -90,7 +90,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
 | 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
-| 実行した（CI） | 10ジョブ | run RUNID（feature/s020）ですべて成功。9ジョブの時点の run 42462334376、8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功 |
+| 実行した（CI） | 10ジョブ | run 42465100400（feature/s020）ですべて成功。9ジョブの時点の run 42462334376、8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | preCICE の OpenFOAM adapter（v1.4.0、ESI の OpenFOAM v2606）で、固体スラブと熱FMUを連成（S020） | run 42463173336: 2000窓を完走、室温 308.944657 K（定常値 309.197619 K の 0.25 K 手前）。独立した1次元の連成モデルとの差は室温 9.9e-12 K・固体 5.1e-10 K、固体のエネルギー収支のずれは 4.8e-11（相対）。adapter は Foundation 12 の apt では、ビルドに要るヘッダが無くて止まる（run 42463390822、ADR-0004）。複数面の並び順は未確認 |
 | 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
 | 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
