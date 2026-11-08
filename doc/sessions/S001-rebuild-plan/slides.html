@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S001 再構築の計画 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S001 再構築の計画">
+
+<section class="slide" id="S01">
+  <span class="tag">S001 · 2026-11-08 · 計画</span>
+  <h1>GlobeMode 流への再構築</h1>
+  <p class="lead">現状を確かめ、構造と手順を決め、監査を回した</p>
+  <div class="big"><b>src/言語</b> と <b>doc/</b>・<b>log/</b>・<b>.git-worktree/</b> に揃える</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>265 ファイル・36 章・384 枚・試験 46 件の現状を確認する</li>
+    <li>ディレクトリの目標と、セッション単位の手順を決める</li>
+    <li>Opus / medium の ponytail-audit で全体を監査する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>教材本文</td><td>docs/ → book/</td><td>doc と docs の並立を避ける</td></tr>
+    <tr><td>コード</td><td>src/Python, Rust, C, Modelica, OpenFOAM + 新 5 言語</td><td>GlobeMode の薄いラッパ方針</td></tr>
+    <tr><td>tests/</td><td>ルートに残す</td><td>pytest の慣例、変更が最小</td></tr>
+    <tr><td>main</td><td>fea2a99 に作成</td><td>ローカルに無かった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>セッションの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="S001 から S007 までの流れ">
+    <rect class="svg-box-accent" x="20" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="85" y="136" text-anchor="middle">S001 計画</text>
+    <line class="svg-line" x1="150" y1="130" x2="200" y2="130"/>
+    <rect class="svg-box" x="200" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="265" y="136" text-anchor="middle">S002 スキル</text>
+    <line class="svg-line" x1="330" y1="130" x2="380" y2="130"/>
+    <rect class="svg-box" x="380" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="445" y="136" text-anchor="middle">S003 移動</text>
+    <line class="svg-line" x1="510" y1="130" x2="560" y2="40"/>
+    <line class="svg-line" x1="510" y1="130" x2="560" y2="130"/>
+    <line class="svg-line" x1="510" y1="130" x2="560" y2="220"/>
+    <rect class="svg-box" x="560" y="10" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="46" text-anchor="middle">S004 監査の修正</text>
+    <rect class="svg-box" x="560" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">S005/S006 連携・新言語</text>
+    <rect class="svg-box" x="560" y="190" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="226" text-anchor="middle">S007〜 yomiyasu</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>git branch main fea2a99
+git worktree add -b feature/s001-rebuild-plan .git-worktree/s001-rebuild-plan main</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">265</span><span class="l">追跡ファイル</span></div>
+    <div class="kpi"><span class="n">46</span><span class="l">core 試験（記録値）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">コードの変更</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S002: start-session / finish-session / session-docs とフックの移植</li>
+    <li>S003: 監査の「移動で壊れる依存」を入力に src/ book/ doc/ へ移動</li>
+    <li>主 checkout の README 差分と origin/main ブランチの片付けはユーザーの判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

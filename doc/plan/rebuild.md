@@ -1,0 +1,97 @@
+# リビルド計画と進捗（GlobeMode 流への再構築）
+
+- 起点: 2026-11-08、S001、基準コミット `fea2a99`（`main` = `origin/main` = `rebuild/terra`）
+- 参照する手本: `/home/mermaidscandalous/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
+- この文書は**計画と進捗の正本**。セッションごとに「進捗」の表を更新する。計画を変えたら同じコミットで ADR を足す。
+
+## 1. 現状（S001 で確認）
+
+| 項目 | 状態 |
+| --- | --- |
+| 追跡ファイル | 265 件。`docs/` 40、`examples/` 62、`slides/` 41、`exercises/` 36、`reports/` 28、`tests/` 26、`scripts/` 11 |
+| 教材 | 日本語 36 章（`docs/chapters/`）、384 枚の HTML（`slides/chapters/`、`scripts/build_slides.py` が生成）、演習 36 |
+| コード | Python（`examples/{python,controls,openfoam,ssp}`、`scripts/`）、Rust 1 crate（`examples/rust`、FMI2 raw FFI）、C の FMU（`examples/fmi/thermal-native`）、Modelica（`examples/modelica`、`fmi/ThermalPlant.mo`、`rumoca/Decay.mo`） |
+| 試験 | `tests/validation_groups.json` で core 17 ファイル（46 件）/ fmi 4 / ssp 2 / protocols 1 に分類。ブラウザ試験は Playwright |
+| 外部ツール | OpenFOAM は ASCII field adapter と合成 fixture のみ（実 CFD 未実行）。MuJoCo / preCICE / FlowDesigner / Isaac Sim&Lab / ESP32 は**無し**（監査で再確認） |
+| Git | ローカルに `main` が無く、チェックアウト中のブランチ名が `origin/main`（S001 で `main` を同じコミットに作成）。main 側の checkout に未コミットの `README.md` 差分あり（触っていない）。`asari300/flatworm` の worktree は prunable（ディレクトリ消失）。`rebuild/terra` は作業履歴 |
+| 運用 | CLAUDE.md・ADR・セッション文書・作業記録・worktree 規約が無い。`.git-worktree/` は `.gitignore` 済みで空 |
+| 機械 | WSL、16 コア、RAM 7.9 GB、swap 16 GB。S001 開始時 load average 27 |
+
+## 2. 目標の構造
+
+GlobeMode の `src/<言語>/`・`doc/`・`log/` を採り、教材は `book/` に分ける（`doc` と `docs` の混在を避ける。[ADR-0001](../adr/0001-directory-layout.md)）。
+
+```text
+CLAUDE.md                    作業ルール（GlobeMode 準拠）
+README.md HANDOFF.md FILES.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md
+book/                        教材の本文（旧 docs/ と exercises/）
+  chapters/ exercises/ glossary.md index.md references.md
+slides/                      生成済み HTML・共通 CSS/JS・Mermaid（変更なし）
+catalog/                     ライブラリカタログ（変更なし）
+src/
+  Python/mlj/                旧 examples/{python,controls,openfoam/*.py,ssp/build_ssp.py}。import 可能な 1 パッケージ
+  Rust/fmi-feedthrough/      旧 examples/rust
+  C/thermal-fmu/             旧 examples/fmi/thermal-native（C 製 1R1C FMU）
+  Modelica/                  旧 examples/modelica, modelica-external, fmi/ThermalPlant.mo, export.mos, rumoca/Decay.mo
+  OpenFOAM/                  旧 examples/openfoam/{solid-slab,fixtures}（ケースと fixture。コードは Python 側）
+  Julia/ Gleam/ Elixir/ Zig/ Go/   新規。各 1 例と README。ロジックは Python/Rust/C に置き、薄く呼ぶ
+scripts/                     生成・検証・引き継ぎ（パスを更新）
+tests/                       そのまま。import 先だけ更新
+data/                        そのまま（合成 CSV/SVG）
+handoff/                     manifest / patch（そのまま）
+doc/                         開発文書（GlobeMode 流）
+  plan/rebuild.md            この文書
+  adr/                       設計判断
+  sessions/SNNN-<topic>/     セッションのスライドと解説書
+  yomiyasu/                  推敲のビフォー/アフター（冒頭に版・モデル・effort）
+  audit/                     監査報告
+  research/                  調査（旧 reports/sources-*.json, research-*.md）
+  reports/                   検証報告（旧 reports/ の残り。STATUS・validation・REQUIREMENTS）
+  setup/                     旧 docs/setup/hostinger.md
+log/work/ log/sessions/ log/review/
+```
+
+迷った点と決め方:
+
+- `docs/` を `book/` に改名する。`doc/`（開発）と `docs/`（教材）の並立は読む人が迷う。
+- `tests/` はルートに残す。pytest の慣例で、`validation_groups.json` と `validate_all.py` の変更を最小にできる。
+- `reports/` は `doc/reports/` と `doc/research/` に分ける。時点別の報告（`core-followup.md` など）は監査の整理案を見て統合する。
+- 新言語は「動く 1 例」まで。GlobeMode と同じく、業務ロジックは置かない。
+
+## 3. 外部ツール連携の再考
+
+| ツール | 現状 | 方針（S005 の調査で確定。出典 URL と確認日を付ける） |
+| --- | --- | --- |
+| OpenFOAM | ASCII field adapter + driver。合成 fixture のみ | `src/OpenFOAM/` にケース、`src/Python/mlj/openfoam/` に adapter。実 CFD は OpenFOAM が入った環境で別セッション |
+| preCICE | 無し | Python bindings で 1R1C 室 FMU と dummy solver の連成を 1 例。OpenFOAM adapter との結線は実 CFD の後 |
+| MuJoCo | 無し | 建築設備との接点が薄い。ダンパ・弁の駒動の例に限るか、採らないかを S005 で判断 |
+| FlowDesigner | 無し | 製品の特定が【未確認】（建築風環境 CFD の国産ツールか）。入出力形式を調べてから adapter の要否を決める |
+| Isaac Sim / Lab | 無し | GPU と NVIDIA のライセンスが要る。手順書と USD の最小例に留める |
+| ESP32 | 無し | 既存の Modbus / KNX / BACnet loopback を実機側に伸ばす。`src/Rust/esp32/`（embedded Rust）か `src/C/esp32/`（ESP-IDF）。実設備への書込みは禁止のまま |
+
+## 4. セッションの計画
+
+| S | 内容 | 担当 | 完了条件 |
+| --- | --- | --- | --- |
+| S001 | 現状確認、計画、CLAUDE.md、ADR-0001、`main` 作成、worktree、全体監査 | 親 + 監査（Opus/medium, `ponytail-audit`） | この文書と `doc/audit/` の報告がコミットされる |
+| S002 | エージェント基盤の移植: `start-session` / `finish-session` / `session-docs` スキル、`check_docs.py`、セッション記録フック、`.claude/settings.json` | Sonnet/high 1 本 | `python3 -I .claude/skills/session-docs/check_docs.py` が通る |
+| S003 | 移動前の片付け（監査 4・10・8: 実行場所に依存する FMI 試験 2 本、古い写し `controls/local.py` の削除、OpenFOAM adapter 4 本を `field_adapter.py` に統合）→ 構造の移動: `git mv` で `src/`・`book/`・`doc/` へ。`scripts/`・`tests/`・`slides/` のパス更新。`validate_all.py` core 46 件、`build_slides.py`、`validate_repository.py` 0 errors | Sonnet/high 1 本（直列。load を見て） | 試験の件数が移動前と同じ |
+| S004 | [監査](../audit/2026-11-08-ponytail-audit.md)の指摘の修正（Must 2 件: BACnet loopback の固定ポート、`handoff.py` の root 外実行。Should 10 件）。必ず失敗する試験で再現してから | Sonnet/high、範囲を分けて最大 2 本 | 指摘ごとに試験 1 件 |
+| S005 | 連携の調査と ADR-0002（preCICE / MuJoCo / FlowDesigner / Isaac / ESP32）。手元で動く最小例を 1 つ以上 | Sonnet/high 1 本 + 調査 1 本 | `doc/research/` に URL と確認日、ADR |
+| S006 | `src/{Julia,Gleam,Elixir,Zig,Go}/` の最小例（`data/basics` の CSV を読んで解析解と比べる、または C の FMU を呼ぶ） | Sonnet/high、最大 2 本並行 | 各言語 1 例が実行できる（道具が無ければ手順と【未確認】） |
+| S007〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
+
+サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
+
+## 5. 進捗
+
+| 日付 | S | 状態 | 成果 | 残り |
+| --- | --- | --- | --- | --- |
+| 2026-11-08 | S001 | コミット済み | `main` ブランチ作成、worktree `.git-worktree/s001-rebuild-plan`、この計画、CLAUDE.md、ADR-0001、[監査報告](../audit/2026-11-08-ponytail-audit.md)（Must 2 / Should 10 / Nice 2、約 180 行削減可） | main への `--no-ff` マージと push（主 checkout の README 差分の扱いをユーザーが決めてから） |
+
+## 6. 主worktree 側で見つけた片付け候補（ユーザーの判断待ち）
+
+- ローカルブランチ `origin/main`（リモート追跡参照と同名で `git` が ambiguous と警告する）。main の checkout を `main` に切り替えてから `git branch -D origin/main` で消せる。
+- 主 checkout の未コミット `README.md` 差分（「ここまでの作業」節の追加）。コミットするか捨てるかはユーザー。
+- prunable な worktree `~/orca/workspaces/20261103_ModelicaLearningJP/flatworm`（`asari300/flatworm`）。`git worktree prune` で参照だけ消える。

@@ -1,0 +1,67 @@
+# このリポジトリでの作業ルール
+
+ModelicaLearningJP は建築設備・熱流体・冷凍空調を軸に Modelica / FMI / 制御を学ぶ日本語教材。全体像は [README.md](README.md)、再構築の計画と進捗は [doc/plan/rebuild.md](doc/plan/rebuild.md)、構成の判断は [doc/adr/](doc/adr/)。
+
+運用は同じ所有者の **GlobeMode**（`/home/mermaidscandalous/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S002 でこのリポジトリに移植する）。
+
+## 1. 作業は git worktree の feature ブランチで行う
+
+`main` の作業ツリーを直接編集しない。作業（＝1 セッション）ごとに worktree を切る。
+
+```bash
+MAIN=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+TOPIC=sNNN-<topic>              # S 番号は doc/sessions/README.md の最後 + 1
+cd "$MAIN"
+git status --porcelain          # main 側に未コミットの変更があれば止めてユーザーに伝える
+git worktree add -b "feature/$TOPIC" ".git-worktree/$TOPIC" main
+cd ".git-worktree/$TOPIC"
+python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共有・symlink しない
+```
+
+- ブランチは `feature/sNNN-<topic>`、worktree は `.git-worktree/sNNN-<topic>`（`.gitignore` 済み）。
+- コミットは feature ブランチに行う。`main` には `--no-ff` でマージし、`git push origin main`（正本は `main`。`rebuild/terra` は作業履歴）。
+- push は main の checkout を cwd にして行う（worktree から `git -C` で push すると credential manager が使えない）。
+- `git stash`・`pkill`・force push・履歴の書き換え・公開設定の変更をしない。
+- main に未コミットの変更があったら止めて伝える。勝手にコミットも stash もしない。
+
+## 2. ディレクトリ構造の意味
+
+| 場所 | 意味 | 編集 |
+| --- | --- | --- |
+| `src/<言語>/` | コード。Python / Rust / C / Modelica / OpenFOAM、新規に Julia / Gleam / Elixir / Zig / Go。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
+| `book/` | 教材の本文（36 章・演習・用語集・一次情報）。S003 までは `docs/`・`exercises/` | ○ |
+| `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
+| `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
+| `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
+| `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |
+| `doc/yomiyasu/` | yomiyasu の推敲のビフォー/アフター。冒頭に yomiyasu の版・モデル名・effort | ○ |
+| `doc/audit/` `doc/research/` `doc/reports/` | 監査報告、調査（事実ごとに URL と確認日）、検証報告 | ○ |
+| `log/work/` | 作業記録（手動、1 セッション 1 枚、`_TEMPLATE.md` から） | ○ |
+| `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S002 のフックが書く）、レビュー履歴 | ○ |
+
+## 3. 検証の約束
+
+- 実 FMU・実 CFD・実機通信の成功を、Python やモックの成功で代用しない。報告では「実行した」「合成 fixture」「loopback」「未実行」を分けて書く。
+- 試験は `PYTHON=.venv/bin/python sh scripts/validate_all.sh`（core）、任意群は `--group fmi|ssp|protocols`。件数を作業記録に数字で書く。
+- 教材・カタログを変えたら `python3 scripts/build_slides.py`、`python3 scripts/build_catalog.py build`、`python3 scripts/validate_repository.py` を通す。
+- 追跡ファイルを変えたら `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` で manifest を作り直す。
+- 機械は WSL（RAM 8 GB）。`uptime` の load average が 10 を超えているときは重い検査を並べない。
+
+## 4. 文書の書き方
+
+- 日本語で書く。調査した事実には出典 URL と確認日を付け、確認できなかったものは【未確認】。推測を事実のように書かない。
+- 設計の判断は `doc/adr/NNNN-*.md`（状態 / 背景 / 決定 / 結果）。計画を変えたら `doc/plan/rebuild.md` を同じコミットで直す。
+- Markdown は見出し・リスト・表・コードブロックの前後を空行にする。
+
+## 5. セッションごとにスライドと解説書と作業記録を残す
+
+- `doc/sessions/SNNN-<topic>/slides.html`（`../../assets/slides.css` と `slides.js` だけを読む。外部 CDN・`<style>`・`style=` を使わない）と `解説書.md`（目的 / 決定と理由 / 図 / 再現手順 / 次回）。雛形は `doc/sessions/_template/`。
+- `log/work/<日付>-sNNN-<topic>.md` を `log/work/_TEMPLATE.md` から作り、検証は数字で書く。
+- 締めは GlobeMode の `finish-session` に従う: 検査 → 文書 → 記録 → 漏洩検査（ログイン名・メール・トークン）→ feature にコミット → main に `--no-ff` マージ → push。どれかが落ちたら止めて報告する。
+
+## 6. サブエージェント
+
+- 全体監査・レビューは **Opus / effort medium**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
+- 実装の一般ワーカーは **Sonnet / effort high**。所有ファイルを分け、共有の骨格を先に固める。並行は最大 2〜4 本、`mise run check` 級の重い検査は 1 本ずつ。
+- 章・演習・解説の推敲は **Sonnet / effort medium** で Skill `yomiyasu`（`~/.agents/skills/yomiyasu`）を使い、1 件ずつ、必要最小限。ビフォー/アフターを `doc/yomiyasu/<日付>-SNNN.md` に残す。
+- ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの署名は `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`、報告は 1 回、`path:line` は書く前に確かめる。
