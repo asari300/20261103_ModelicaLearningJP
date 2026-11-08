@@ -113,12 +113,54 @@ def check_fmu_cvode(path):
     return problems + ([] if err < 1e-3 else [f'ThermalPlantCVODE.fmu off the analytic solution by {err:.3g} K'])
 
 
+def check_closed_loop(folder):
+    """S016: 同じ PID の閉ループ（src/Python/controls/thermal_closed_loop.py）を、C 製の熱 FMU と Modelica 由来の 2 つの FMU で回す。
+
+    - 既定（陽的オイラー）版は、手元で計算した陽的オイラー法の閉ループと 1e-9 K 以内（CI で 0.0239 K の差と最終値が一致した）
+    - CVODE 版は、保持入力に対して厳密な C 製との差が既定版より小さいこと。残る差（CI で 0.0127 K）の原因は【未確認】
+    """
+    import subprocess
+    import tempfile
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / 'src/Python/controls'))
+    from thermal_closed_loop import simulate_loop, control_power
+    from extended import PID
+    with tempfile.TemporaryDirectory() as tmp:
+        native = Path(tmp) / 'ThermalNative.fmu'
+        subprocess.run([sys.executable, str(root / 'src/C/thermal-fmu/build.py'), str(native)], check=True)
+        reference = simulate_loop(native)
+    print(f'closed loop C FMU: first {reference[0][1]:.6f} K, final {reference[-1][3]:.6f} K, energy {sum(r[2] * 10 for r in reference):.6f} J')
+    # simulate_loop と同じ PID・刻み・外気で、植物だけを陽的オイラー法にした閉ループ
+    pid, temp, euler = PID(0.2, 0.0005), 291.15, []
+    for _ in range(0, 3600, 10):
+        power = control_power(pid, 295.15, temp, 10, age=0)
+        temp += 10 * (10 * (283.15 - temp) + power) / 1000
+        euler.append(temp)
+    problems, diffs = [], {}
+    for name in ('ThermalPlant.fmu', 'ThermalPlantCVODE.fmu'):
+        try:
+            rows = simulate_loop(Path(folder) / name)
+        except Exception as exc:
+            problems.append(f'closed loop with {name} failed: {type(exc).__name__}: {exc}')
+            continue
+        diffs[name] = max(abs(a[3] - b[3]) for a, b in zip(rows, reference))
+        to_euler = max(abs(a[3] - e) for a, e in zip(rows, euler))
+        print(f'closed loop {name}: first {rows[0][1]:.6f} K, final {rows[-1][3]:.6f} K, '
+              f'max|diff vs C FMU| = {diffs[name]:.3g} K, max|diff vs explicit Euler loop| = {to_euler:.3g} K')
+        if name == 'ThermalPlant.fmu' and to_euler > 1e-9:
+            problems.append(f'closed loop {name} does not follow the explicit Euler loop ({to_euler:.3g} K)')
+    if len(diffs) == 2 and not diffs['ThermalPlantCVODE.fmu'] < diffs['ThermalPlant.fmu']:
+        problems.append('closed loop with the CVODE FMU is not closer to the C FMU than the Euler FMU')
+    return problems
+
+
 def main(log_path, folder):
     problems = check(Path(log_path).read_text(), folder)
     fmu = Path(folder) / 'ThermalPlant.fmu'
     problems += check_fmu(fmu) if fmu.is_file() else ['ThermalPlant.fmu was not generated']
     cvode = Path(folder) / 'ThermalPlantCVODE.fmu'
     problems += check_fmu_cvode(cvode) if cvode.is_file() else ['ThermalPlantCVODE.fmu was not generated']
+    problems += check_closed_loop(folder)
     for p in problems:
         print('FAIL:', p)
     return 1 if problems else 0
