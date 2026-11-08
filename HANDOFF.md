@@ -61,8 +61,8 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 
 ## 8. 優先残作業と制約
 
-1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成。C製熱FMU＋PID閉ループは実装済み。
 0. 429で未実施だった独立レビュー（C製FMU、field adapter、protocol guard）を最初に行う。
+1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成。C製熱FMU＋PID閉ループは実装済み。
 2. OpenFOAM実CFD単独/連成/刻み依存。ASCII field adapterとdriverは合成fixtureで検証済み。
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
