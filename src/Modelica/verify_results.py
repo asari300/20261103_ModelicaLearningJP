@@ -6,6 +6,7 @@
 - RC・SpringMass・HeatCapacity は解析解、部品版（MSL）は方程式版と比べる
 - RoomControl はヒステリシスの帯、FluidCircuit は source から sink への正の流量
 - ThermalPlant.fmu（Modelica から生成）を FMPy で動かし、陽的オイラー法の漸化式と 1 次遅れの解析解と比べる
+- ThermalPlantCVODE.fmu（`--fmiFlags=s:cvode`、S014）は刻み 10 s でも解析解と 1e-3 K 以内
 """
 import csv
 import math
@@ -94,10 +95,30 @@ def check_fmu(path):
     return problems
 
 
+def check_fmu_cvode(path):
+    """`--fmiFlags=s:cvode` で作った FMU（S014）。刻み 10 s でも解析解に近いこと、積分法の設定が FMU に入っていること。"""
+    import zipfile
+    from fmpy import simulate_fmu
+    import numpy as np
+    with zipfile.ZipFile(path) as z:
+        flags = [n for n in z.namelist() if n.startswith('resources/') and n.endswith('_flags.json')]
+        text = z.read(flags[0]).decode() if flags else ''
+    c, g, t_env, q, t0 = 1000.0, 10.0, 293.15, 500.0, 293.15
+    t_eq = t_env + q / g
+    inputs = np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
+    result = simulate_fmu(str(path), stop_time=600, output_interval=10.0, input=inputs, output=['T'])
+    err = max(abs(temp - (t_eq + (t0 - t_eq) * math.exp(-t * g / c))) for t, temp in zip(result['time'], result['T']))
+    print(f'ThermalPlantCVODE.fmu step 10 s: flags {text.strip() or "(none)"}, max|analytic diff| = {err:.3g} K')
+    problems = [] if 'cvode' in text.lower() else ['ThermalPlantCVODE.fmu has no cvode flag in resources/*_flags.json']
+    return problems + ([] if err < 1e-3 else [f'ThermalPlantCVODE.fmu off the analytic solution by {err:.3g} K'])
+
+
 def main(log_path, folder):
     problems = check(Path(log_path).read_text(), folder)
     fmu = Path(folder) / 'ThermalPlant.fmu'
     problems += check_fmu(fmu) if fmu.is_file() else ['ThermalPlant.fmu was not generated']
+    cvode = Path(folder) / 'ThermalPlantCVODE.fmu'
+    problems += check_fmu_cvode(cvode) if cvode.is_file() else ['ThermalPlantCVODE.fmu was not generated']
     for p in problems:
         print('FAIL:', p)
     return 1 if problems else 0

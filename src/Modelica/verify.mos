@@ -22,3 +22,6 @@ simulate(ModelicaLearningJP.RCComponents, stopTime=5, outputFormat="csv", fileNa
 simulate(ModelicaLearningJP.SpringMassComponents, stopTime=20, outputFormat="csv", fileNamePrefix="SpringMassComponents"); getErrorString();
 simulate(ModelicaLearningJP.HeatCapacityComponents, stopTime=600, outputFormat="csv", fileNamePrefix="HeatCapacityComponents"); getErrorString();
 buildModelFMU(ThermalPlant, version="2.0", fmuType="cs"); getErrorString();
+// S014: 同じモデルを FMU の中の積分法を CVODE にして作る（既定は通信刻みの陽的オイラー法。S012）。
+setCommandLineOptions("--fmiFlags=s:cvode"); getErrorString();
+buildModelFMU(ThermalPlant, version="2.0", fmuType="cs", fileNamePrefix="ThermalPlantCVODE"); getErrorString();
