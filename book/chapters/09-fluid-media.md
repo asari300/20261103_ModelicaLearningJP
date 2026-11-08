@@ -32,7 +32,7 @@ OpenModelicaとMSL 4.0.0がある環境でパッケージを開き、FluidCircui
 媒体不一致や `inner system` 欠落の診断では部品の媒体指定とSystemを点検します。[演習09](../exercises/09.md)で圧力差と流向を考えます。
 
 ## 版と出典
-確認日 2026-11-05 UTC。MSL 4.0.0の文書を参照、実行互換性は未確認。[2] [MSL 4.0.0 Fluid User's Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)。
+確認日 2026-11-05 UTC。MSL 4.0.0の文書を参照。FluidCircuitの実行はCI（OpenModelica 1.27.2、2026-11-08、S012）で確認（本文参照）。[2] [MSL 4.0.0 Fluid User's Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)。
 
 ### 流向反転と媒体選択を具体的に検討する
 静的な設定を変える別実験として、[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo) の `source(p=100000)`、`sink(p=200000)` として再翻訳します。既存モデルの設定を書き換える場合は元の値を控え、管の `m_flow` 符号とエンタルピーの上流側が反転するか確認します。これは時系列中の連続的反転の実証ではありません。動的な反転検証には時間変動する圧力境界と両方向の条件が別途必要です。

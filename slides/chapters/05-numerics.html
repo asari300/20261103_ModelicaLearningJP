@@ -13,7 +13,7 @@
 </section><section class="slide" id="slide-6" aria-label="DAEのインデックスと剛性"><h2>DAEのインデックスと剛性</h2><p>インデックスは拘束を解くための微分に関連する概念です。剛性は異なる時間尺度が共存し、単純な陽解法の刻みが安定性で厳しく制限される状況です。ソルバや許容誤差を変えた収束比較が有効です。</p>
 </section><section class="slide" id="slide-7" aria-label="実行と期待値"><h2>実行と期待値</h2><p><code>python3 src/Python/examples/basics.py</code> は251行と最大誤差約0.00371 Vを表示します。図の青はEuler、赤は解析解です。これらはこの設定の値で、他のモデルへの精度保証ではありません。</p>
 </section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>刻みを大きくして不自然に振動する場合、時間刻みや安定性を調べます。<a href="../../book/exercises/05.md">演習05</a>で誤差と刻みを比較し、解答を確認してください。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Python 3.12.3で実行済み。Modelicaの数値解は未実行。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
+</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Python 3.12.3で実行済み。Modelicaの数値解はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行し、RCは解析解との最大差2.72e-6 V。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
 <h3>初期条件・index・許容誤差を分けて診断する</h3>
 <p>例 <code>der(x)=-x+z; 0=x+z-1;</code> はxが状態、zが代数未知数のDAEで、拘束からzを解ける単純なindex 1の例です。開始時に <code>x=0</code> と置くと <code>z=1</code> が必要で、同時にzを0に固定すると矛盾します。より高いindexの拘束では追加の微分や状態選択が必要な場合があります。ツールの構造解析後のindexと元の式の見かけを混同しないでください。</p>
 <p><code>der(x)=-1000*x</code> の時間尺度は0.001 s。陽Eulerは <code>x_next=(1-1000*dt)*x</code> なので安定には0 &lt; dt &lt; 0.002 sが必要です。遅い状態と同居すると剛性が問題になります。相対許容誤差と絶対許容誤差はソルバの局所誤差制御の尺度で、結果の全体誤差の保証値ではありません。Modelica実行時はソルバ名、許容誤差、出力間隔を別々に記録し、許容誤差を厳しくして同一時刻の差が十分小さくなるか確認します。Pythonの固定刻みEulerはこの可変刻みの許容誤差実験ではありません。</p>

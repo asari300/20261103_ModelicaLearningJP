@@ -27,7 +27,7 @@ REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python -m unit
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
 ## OMPython と掃引
-[OMPython最小呼出](../../src/Python/examples/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。`python3 src/Python/examples/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
+[OMPython最小呼出](../../src/Python/examples/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要。CIにはOpenModelica本体はあるがOMPythonは入っておらず、この例は未実行。`python3 src/Python/examples/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
 
 [掃引](../../src/Python/examples/parameter_sweep.py) は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。
 

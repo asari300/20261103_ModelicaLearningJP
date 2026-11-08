@@ -34,7 +34,7 @@ flowchart LR
 刻みを大きくして不自然に振動する場合、時間刻みや安定性を調べます。[演習05](../exercises/05.md)で誤差と刻みを比較し、解答を確認してください。
 
 ## 版と出典
-確認日 2026-11-05 UTC。Python 3.12.3で実行済み。Modelicaの数値解は未実行。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
+確認日 2026-11-05 UTC。Python 3.12.3で実行済み。Modelicaの数値解はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行し、RCは解析解との最大差2.72e-6 V。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
 
 ### 初期条件・index・許容誤差を分けて診断する
 例 `der(x)=-x+z; 0=x+z-1;` はxが状態、zが代数未知数のDAEで、拘束からzを解ける単純なindex 1の例です。開始時に `x=0` と置くと `z=1` が必要で、同時にzを0に固定すると矛盾します。より高いindexの拘束では追加の微分や状態選択が必要な場合があります。ツールの構造解析後のindexと元の式の見かけを混同しないでください。
