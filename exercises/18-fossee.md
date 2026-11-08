@@ -6,7 +6,7 @@
 
 解答・評価基準：4 kg/s。密度や体積流量は別途物性を必要とする。
 
-[本文に戻る](../docs/chapters/18-fossee.md)
+[本文に戻る](../book/chapters/18-fossee.md)
 
 ## 追加課題：具体条件で判断
 

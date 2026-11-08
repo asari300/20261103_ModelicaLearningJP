@@ -1,7 +1,8 @@
 # セッションの索引
 
-各セッションのスライドと解説書。書き方は GlobeMode の `session-docs` スキル（S002 で移植予定）、雛形は [_template/](_template/)。
+各セッションのスライドと解説書。書き方は GlobeMode の `session-docs` スキル（S003 で移植予定）、雛形は [_template/](_template/)。
 
 | S | 日付 | 題名 | ブランチ | 状態 | スライド | 解説書 | 作業記録 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S001 | 2026-11-08 | `rebuild-plan`: 現状確認、GlobeMode 流の再構築計画、CLAUDE.md、ADR-0001、`main` 作成、全体監査 | `feature/s001-rebuild-plan` | 完了（main 未マージ） | [slides](S001-rebuild-plan/slides.html) | [解説書](S001-rebuild-plan/解説書.md) | [記録](../../log/work/2026-11-08-s001-rebuild-plan.md) |
+| S001 | 2026-11-08 | `rebuild-plan`: 現状確認、GlobeMode 流の再構築計画、CLAUDE.md、ADR-0001、`main` 作成、全体監査 | `feature/s001-rebuild-plan` | 完了 | [slides](S001-rebuild-plan/slides.html) | [解説書](S001-rebuild-plan/解説書.md) | [記録](../../log/work/2026-11-08-s001-rebuild-plan.md) |
+| S002 | 2026-11-08 | `docs-to-book`: 教材本文 `docs/` を `book/` に改名、参照の更新と検証 | `feature/s002-docs-to-book` | 完了 | [slides](S002-docs-to-book/slides.html) | [解説書](S002-docs-to-book/解説書.md) | [記録](../../log/work/2026-11-08-s002-docs-to-book.md) |

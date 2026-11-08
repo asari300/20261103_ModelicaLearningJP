@@ -2,7 +2,7 @@
 
 入力時刻が逆順なら？
 
-ヒント: [章の原理](../docs/chapters/22-python-fmu.md)に戻って、型・単位・符号を確認。
+ヒント: [章の原理](../book/chapters/22-python-fmu.md)に戻って、型・単位・符号を確認。
 
 解答: 呼出前の検証でValueErrorとし、結果を作らない。
 

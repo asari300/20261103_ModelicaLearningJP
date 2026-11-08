@@ -6,7 +6,7 @@
 
 解答・評価基準：できない。信頼した署名鍵または別経路で認証した digest が必要。
 
-[本文に戻る](../docs/chapters/35-fmu-distribution.md)
+[本文に戻る](../book/chapters/35-fmu-distribution.md)
 
 ## 追加課題：具体条件で判断
 

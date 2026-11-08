@@ -3,7 +3,7 @@
 唯一の作業先 `/opt/data/monorepo/Chaos/ModelicaLearningJP`。その `.git-worktree/rebuild-terra/` で実装する。旧 /root パスと /opt/data/ModelicaLearningJP は使わない。実装モデルTerra、Effort Medium希望（実値未確認なら未確認と記載）。実物を作り実行し、計画だけで終了しない。
 
 ## 成果物
-README.md、HANDOFF.md、FILES.md、CONTRIBUTING.md、THIRD_PARTY_NOTICES.md、.gitignore、docs/index.md、docs/chapters/01〜36、docs/setup/、docs/references.md、docs/glossary.md、slides/index.html、slides/chapters/、共通slides/assets/、catalog/libraries.jsonと生成libraries.mdとcompatibility.md、examples/modelica/ModelicaLearningJP、examples/python,rust,fmi,ssp,openfoam,rumoca,controls、exercises/、data/、scripts/、tests/、reports/STATUS.mdとvalidation.md、handoff/manifest.jsonとworktree.patch。LICENSEは所有者が配布条件を決めていないので勝手に選ばない。
+README.md、HANDOFF.md、FILES.md、CONTRIBUTING.md、THIRD_PARTY_NOTICES.md、.gitignore、book/index.md、book/chapters/01〜36、book/setup/、book/references.md、book/glossary.md、slides/index.html、slides/chapters/、共通slides/assets/、catalog/libraries.jsonと生成libraries.mdとcompatibility.md、examples/modelica/ModelicaLearningJP、examples/python,rust,fmi,ssp,openfoam,rumoca,controls、exercises/、data/、scripts/、tests/、reports/STATUS.mdとvalidation.md、handoff/manifest.jsonとworktree.patch。LICENSEは所有者が配布条件を決めていないので勝手に選ばない。
 
 ## 36章（最低36章、HTML最低8枚/章、内容優先・増加可）
 01 全体像と学習経路: 初級・実務・研究

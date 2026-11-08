@@ -16,6 +16,7 @@
 
 ## 結果
 
-- `scripts/` と `tests/` の `docs/chapters`・`slides/chapters`・`examples/...` 参照を S003 で更新する。試験の件数（core 46）が変わらないことを移動の完了条件にする。
+- `scripts/` と `tests/` の `slides/chapters`・`examples/...` 参照を S004 で更新する。試験の件数（core 46）が変わらないことを移動の完了条件にする。
 - `doc` と `docs` の混在を避けるため `docs/` は残さない。README・FILES・HANDOFF のリンクを同じコミットで直す。
+- `docs/` → `book/` は S002 で実施した（core 46 件は改名の前後で同数）。`exercises/` と `setup/` の移動は後のセッション（S004）。
 - 他の言語を足すときは GlobeMode の `src/{Elixir,Gleam,Julia,Zig}/` の作りに合わせる。

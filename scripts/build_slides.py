@@ -75,7 +75,7 @@ def build(source, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, default=ROOT / 'docs/chapters')
+    parser.add_argument('--source', type=Path, default=ROOT / 'book/chapters')
     parser.add_argument('--output', type=Path, default=ROOT / 'slides')
     args = parser.parse_args()
     build(args.source, args.output)

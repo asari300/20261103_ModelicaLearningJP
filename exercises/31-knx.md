@@ -7,7 +7,7 @@ group addressとデータ型、gateway越しの限界を区別する。
 1/2/3に温度21 ℃を関連付ける場合、最低限記録する型・単位は？
 
 ## ヒント1
-単位を揃えてから [章の原理](../docs/chapters/31-knx.md) の式を用いる。
+単位を揃えてから [章の原理](../book/chapters/31-knx.md) の式を用いる。
 
 ## 解答1
 DPT 9.001、℃、read/write権限と範囲。UDP loopbackの限定telegramはあるが実gatewayやbusは未接続。

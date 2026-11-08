@@ -6,7 +6,7 @@
 
 解答・評価基準：C>0、UA>0 なら右辺は負で室温は低下する。時定数は C/UA [s]。
 
-[本文に戻る](../docs/chapters/11-buildings.md)
+[本文に戻る](../book/chapters/11-buildings.md)
 
 ## 追加課題：具体条件で判断
 

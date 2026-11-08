@@ -6,7 +6,7 @@
 
 解答・評価基準：必要な粒度・時間スケール・外気境界・物性精度が違う。基準モデルとの誤差と計算時間を比較する。
 
-[本文に戻る](../docs/chapters/16-library-comparison.md)
+[本文に戻る](../book/chapters/16-library-comparison.md)
 
 ## 追加課題：具体条件で判断
 
