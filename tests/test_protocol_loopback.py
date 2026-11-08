@@ -22,6 +22,24 @@ class LoopbackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 asyncio.run(p._guarded_indication(None, PDU(destination=destination)))
 
+    def test_bacnet_loopback_does_not_need_fixed_ports(self):
+        # A parallel run (another worktree) may hold the old fixed ports 47821/47822.
+        self.assertIsNotNone(p, 'protocol loopback module missing')
+        import socket
+        held = []
+        try:
+            for port in (47821, 47822):
+                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                try:
+                    s.bind(('127.0.0.1', port))
+                    held.append(s)
+                except OSError:
+                    s.close()  # someone else already holds it: exactly the situation under test
+            self.assertAlmostEqual(asyncio.run(p.bacnet_demo()), 21.5)
+        finally:
+            for s in held:
+                s.close()
+
     def test_bacnet_read_property_loopback(self):
         self.assertIsNotNone(p, 'protocol loopback module missing')
         self.assertAlmostEqual(asyncio.run(p.bacnet_demo()), 21.5)

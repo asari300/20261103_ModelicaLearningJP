@@ -37,14 +37,21 @@ def _app(port, instance, sensor=False):
     return Application.from_object_list(objects)
 
 
+def _bound_port(app):
+    """Port the OS gave an application created with port 0 (bacpypes3 0.0.110 internals)."""
+    link = next(iter(app.link_layers.values()))
+    return link.server.local_transport.get_extra_info('sockname')[1]
+
+
 async def bacnet_demo():
     server = client = None
     IPv4DatagramServer.indication = _guarded_indication
     try:
-        server = _app(47821, 1001, True)
-        client = _app(47822, 1002)
+        # Port 0: the OS picks free ports, so parallel runs cannot collide.
+        server = _app(0, 1001, True)
+        client = _app(0, 1002)
         await asyncio.sleep(0.2)
-        return float(await asyncio.wait_for(client.read_property('127.0.0.1:47821', 'analog-input,1', 'present-value'), 2))
+        return float(await asyncio.wait_for(client.read_property(f'127.0.0.1:{_bound_port(server)}', 'analog-input,1', 'present-value'), 2))
     finally:
         if client is not None:
             client.close()
