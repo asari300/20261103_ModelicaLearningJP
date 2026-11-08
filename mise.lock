@@ -207,6 +207,7 @@ specifiers = ["stable"]
 
 [tools.rust.options]
 profile = "default"
+targets = "riscv32imc-unknown-none-elf"
 
 [[tools.uv]]
 version = "0.13.6"

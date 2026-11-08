@@ -45,3 +45,19 @@ jobs:
           gleam-version: "1.19.2"
       - name: 5 言語の例を basics.csv と照合
         run: python3 -m unittest -v tests/test_lang_examples.py
+
+  rust:
+    # S008: src/Rust/esp32-modbus（no_std の Modbus RTU 読み取り専用スレーブ）。ホストで試験し、ESP32-C3 の target で no_std のままビルドできるかを見る。
+    # src/Rust/fmi-feedthrough（参照 FMU が要る）は S004 の移動の後に足す
+    runs-on: ubuntu-24.04
+    env:
+      MISE_DISABLE_TOOLS: julia,zig,go,erlang,elixir,gleam,uv
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: rust
+      - name: 単体試験（ホスト）
+        run: cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
+      - name: no_std ビルド（ESP32-C3、riscv32imc）
+        run: cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf

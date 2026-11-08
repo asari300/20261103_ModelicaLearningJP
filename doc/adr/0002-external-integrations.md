@@ -21,3 +21,4 @@
 - `src/` に足すのは preCICE の設定と模擬ソルバ（Python）、ESP32 の Rust の crate（`src/Rust/esp32-modbus`、ホストでの単体試験つき）の 2 つ。どちらも「未実行」と「実行した」を分けて報告する。
 - `fmiprecice` は LGPL-3.0。pip で入れて別プロセスで使い、リポジトリには取り込まない。
 - MuJoCo・Isaac・FlowDesigner は、ユーザーが使い道か資料を示したら ADR を Superseded にして見直す。
+- ESP32 は S008 で `src/Rust/esp32-modbus` に中核だけを置いた（no_std、ホストの試験と riscv32imc のビルドを CI で回す）。esp-hal の `main` と実機は未実行。

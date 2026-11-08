@@ -5,7 +5,7 @@ lockfile = true                    # 解決した正確な版を mise.lock に�
 
 [tools]
 uv     = "0.13.6"
-rust   = { version = "stable", profile = "default" }   # src/Rust。rust-toolchain.toml は置かない
+rust   = { version = "stable", profile = "default", targets = "riscv32imc-unknown-none-elf" }   # src/Rust。target は ESP32-C3 の no_std ビルド（S008）。rust-toolchain.toml は置かない
 julia  = "1.13.2"
 zig    = "0.17.0"
 go     = "1.27.2"
@@ -28,6 +28,13 @@ run = [
 [tasks."lang:test"]
 description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と照合する（CI の lang ジョブと同じ）"
 run = "python3 -m unittest -v tests/test_lang_examples.py"
+
+[tasks."rust:test"]
+description = "src/Rust/esp32-modbus をホストで試験し、ESP32-C3 の target で no_std ビルドする（CI の rust ジョブと同じ）"
+run = [
+  "cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml",
+  "cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf",
+]
 
 [tasks."docs:check"]
 description = "セッションのスライドとリンクの検査、Playwright でのブラウザ表示"
