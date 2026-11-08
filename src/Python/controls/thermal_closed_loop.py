@@ -44,11 +44,13 @@ class ThermalFMU:
             if not set(NAMES) <= set(refs):
                 raise ValueError(f'FMU lacks variables {sorted(set(NAMES) - set(refs))}')
             self.vr = {name: refs[name] for name in NAMES}
+            # Modelica 由来の FMU は初期温度をパラメータ T0 で受ける（状態 T の start は設定できない。S016）
+            self.vr_initial = refs.get('T0', self.vr['T'])
             self.fmu = FMU2Slave(guid=md.guid, unzipDirectory=self.tmp, modelIdentifier=md.coSimulation.modelIdentifier, instanceName='plant', requireFunctions=False)
             self.fmu.instantiate()
-            # 初期温度と C・G は initial="exact"。FMI 2 では初期化モードの前に設定する（Modelica 由来の FMU は、初期化モードで設定した
-            # 状態の start を使わなかった。S016 の CI run 42460129162 で初期の 2 K の差として見えた）
-            self.fmu.setReal([self.vr['T'], self.vr['C'], self.vr['G']], [self.initial, self.capacity, self.conductance])
+            # 初期温度と C・G は FMI 2 の決まりどおり初期化モードの前に設定する。Modelica 由来の FMU は状態 T の start を
+            # どちらの時点で設定しても使わなかった（S016 の CI run 42460129162 と 42460275835 で初期の 2 K の差）ので T0 を使う
+            self.fmu.setReal([self.vr_initial, self.vr['C'], self.vr['G']], [self.initial, self.capacity, self.conductance])
             self.fmu.setupExperiment(startTime=0, stopTime=self.stop)
             self.fmu.enterInitializationMode()
             self.fmu.exitInitializationMode()
