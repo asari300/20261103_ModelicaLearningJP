@@ -1,6 +1,6 @@
 {
-  "git_base": "cf51bbe84f3f4ad3dc213d6c659d32f4760cf6d2",
-  "created_utc": "2026-11-08T07:37:35.555077+00:00",
+  "git_base": "811dbf9f9c8fbbc4258d966b4a6cdd588a9984df",
+  "created_utc": "2026-11-08T07:42:11.126116+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -69,13 +69,13 @@
     },
     {
       "path": "HANDOFF.md",
-      "size": 8676,
-      "sha256": "c6b4b1a52f1ed2aab7ff6732078c1e01e5a7df1bea9006bfe692f445c0b00351"
+      "size": 8683,
+      "sha256": "61434949c91da8f2518b10bee920db93841a73bc8f7807b0c41577b7fac16fd5"
     },
     {
       "path": "README.md",
-      "size": 17146,
-      "sha256": "3f6c34a9d861647a33dc1ea10f7a8f8c97b48e4f6c72eab2ec752958ded55d2e"
+      "size": 17224,
+      "sha256": "e6c28bedca627eb0d898721edd9394155bc0c57b2a3607874a7b7803252c7d03"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 16501,
-      "sha256": "f8673389f9e5662bb20e27d712b814f66a35e39781af24c4557008a726c8937c"
+      "size": 16996,
+      "sha256": "ec7cc9305f57ddda82926cca1c4e7c689447cb94ce0a76fea494a21e97e05740"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 9266,
-      "sha256": "54870d2823b38dae91cdb930e261aa89e51775d19b36537541335446df40bb29"
+      "size": 9341,
+      "sha256": "d8cd1103fdf66ec418ec91dbd86922f7374909bbf44cbaa8fae31e3191cdd272"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 5529,
-      "sha256": "41292e2408a5fdb18d4c253b0e2de6031f528bf5bdcc1c0deb32bff2152ed2bf"
+      "size": 5965,
+      "sha256": "8ce6986d7203595134d4ca6a0e5c893074f8bdfb969cbc166ca787e53137414d"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -843,6 +843,16 @@
       "sha256": "a95db1835d9393adde1db90346f1e6316e867f31882727bc5a49a223b3be6a98"
     },
     {
+      "path": "doc/sessions/S014-om-fmu-solver/slides.html",
+      "size": 3519,
+      "sha256": "fc998665565e04983810fd97865a8c696200cbd24505ff5d8ee725b3ad918eee"
+    },
+    {
+      "path": "doc/sessions/S014-om-fmu-solver/\u89e3\u8aac\u66f8.md",
+      "size": 2286,
+      "sha256": "12efa64d1a75466c2b351bfa893437c6f4c256dd97d88dce0a2561426242c81f"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -926,6 +936,11 @@
       "path": "log/work/2026-11-08-s013-readme-refresh.md",
       "size": 4368,
       "sha256": "fb06f1e3337ec542623fe61dc6ac55ff0e43be21be45100df68ce262b785ed20"
+    },
+    {
+      "path": "log/work/2026-11-08-s014-om-fmu-solver.md",
+      "size": 2014,
+      "sha256": "0014124b969482e80fcded50bb535b2ff05ec9ba296a7556219e5a187022f793"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1324,13 +1339,13 @@
     },
     {
       "path": "src/Modelica/verify.mos",
-      "size": 2182,
-      "sha256": "a42d8d012a1871d4f0555f296fc32ecffc7ca92dc5b655d4663f4b3914ada490"
+      "size": 2494,
+      "sha256": "219e29b55a5905ef50d573b9eab5fe0360ff2e39d535d70b32f5c5606a93f83d"
     },
     {
       "path": "src/Modelica/verify_results.py",
-      "size": 5649,
-      "sha256": "02507208525dd3ccfc554a35548b61734816305d3a4cddadce080b6053ee9025"
+      "size": 7153,
+      "sha256": "cbbfc97e7806b3fa2705b796f68a6943cbf11fb3535dd6ed2d0310b2df615835"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
