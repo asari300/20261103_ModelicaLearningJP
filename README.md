@@ -75,7 +75,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `rust` | `esp32-modbus` の試験と no_std ビルド、`fmi-feedthrough` のモック試験と実FMUの試験（参照FMUは版とSHA-256を固定して取得） |
 | `fmi` | FMI群（公式Feedthrough FMU、`cc` で作る熱FMU、PID閉ループ）とSSP群（参照FMU、公式XSD） |
 | `protocols` | BACnet（BACpypes3）とKNX（XKNX）の127.0.0.1限定UDP loopback。Python 3.12 |
-| `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる |
+| `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる。Room を C 製と、`openmodelica` ジョブが作る Modelica 由来の FMU（既定・CVODE）の 3 通りで回す（S018） |
 | `precice-openfoam` | OpenFOAM v2606（ESI、openfoam.com の apt）に preCICE の OpenFOAM adapter v1.4.0 をソースからビルドし、固体スラブ（`laplacianFoam`）と熱FMUを連成して、収支・独立モデルと比べる（S020、`src/OpenFOAM/precice-slab/`） |
 | `openfoam` | OpenFOAM Foundation 12（`openfoam12=20250206`）で `solid-slab` を解き、解析解と独立の1次元モデルと比べる。`run_field.py` でCFDと0Dの連成を回し、格子と刻みの収束を見る（S015） |
 | `openmodelica` | OpenModelica 1.27.2（公式apt）で8モデルを `checkModel`・`simulate` し、解析解・方程式版と比べる。`ThermalPlant` から CS FMU を作り FMPy で動かす（`src/Modelica/verify.mos`） |

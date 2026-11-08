@@ -19,3 +19,4 @@
 - Rust（`src/Rust`）と FMI・SSP・通信の群は、`src/` への移動（S004）の後に CI のジョブを足す。→ S009 で rust（esp32-modbus と fmi-feedthrough、実 FMU の試験を含む）・fmi（FMI と SSP の群）・protocols（Python 3.12 の別環境）を足した。参照 FMU は版と SHA-256 を固定して毎回取得する。
 - 5 言語の出力は Python の CSV とビット単位で一致した（2026-11-08）。演算の順序を変えると一致しなくなるので、例を直すときは順序を保つ。
 - S010・S011・S012 で、手元に入れない外部ツール（preCICE 3.4.1、OpenFOAM 12、OpenModelica 1.27.2）を CI のランナーに公式の配布物（版を固定）から入れて実行するジョブを足した。手元の機械を変えずに「未実行」を減らせる。重いジョブも 1〜2 分で終わる（2026-11-08）。
+- 2026-11-08 の夕方、github.com のリリースの取得が HTTP 504 を返し続けた（preCICE の deb、Reference-FMUs、mise 本体、setup-beam）。`curl --retry` と `fetch_reference_fmu.py` の再試行（S020）を足し、落ちたら `gh run rerun --failed` で失敗したジョブだけ回し直す。mise-action の `fetch_from_github: false` も試したが、チェックサムのファイルを github.com から取るので効かなかった（S026、run 42467004656）。続くようなら取得物を `actions/cache` に載せる。
