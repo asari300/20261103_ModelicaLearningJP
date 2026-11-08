@@ -316,11 +316,17 @@ jobs:
     env:
       RUMOCA_VERSION: v0.10.4
       RUMOCA_SHA256: 1b99d867b62240955feb980af1ef0aa5cf35f8b0901e248b533f57f4879b216b
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - name: Rumoca の CLI を取得して SHA-256 を確かめる
         run: |
-          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o rumoca "https://github.com/CogniPilot/rumoca/releases/download/$RUMOCA_VERSION/rumoca-linux-x86_64"
+          # github.com のリリース資産の直リンクが 504 を返し続けることがあるので、gh（API 経由）で取る。失敗したら少し待って回し直す
+          for i in 1 2 3 4 5; do
+            rm -f rumoca
+            gh release download "$RUMOCA_VERSION" -R CogniPilot/rumoca -p rumoca-linux-x86_64 -O rumoca && break
+            sleep 20
+          done
           echo "$RUMOCA_SHA256  rumoca" | sha256sum -c -
           chmod +x rumoca
           ./rumoca --version
