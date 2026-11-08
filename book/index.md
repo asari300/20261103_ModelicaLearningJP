@@ -6,7 +6,7 @@
 - **建築設備実務**: 初級 → 06 → 09 → 11〜16 → 20〜22 → 28〜33。外部ライブラリの版と媒体を固定して比較する。
 - **連成・研究**: 実務 → 23〜27 → 34〜36。誤差・同定・不確かさ・配布条件を記録する。
 
-[HTMLスライド入口](../slides/index.html) / [Hostinger移行](../doc/setup/hostinger.md) / [用語集](glossary.md) / [参考文献](references.md)
+[HTMLスライド入口](../slides/index.html) / [過去のHostinger移行手順](../doc/setup/hostinger.md) / [用語集](glossary.md) / [参考文献](references.md)
 
 ## 基礎とMSL
 

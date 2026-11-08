@@ -22,7 +22,7 @@ flowchart LR
 [入力CSV](../../data/fmi/feedthrough_input.csv)はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して`doStep`、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する[テスト](../../tests/test_integration_fmu_runner.py)。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。
 
 ```sh
-REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv-integration/bin/python -m unittest tests.test_integration_fmu_runner -v
+REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python -m unittest tests.test_integration_fmu_runner -v
 ```
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
