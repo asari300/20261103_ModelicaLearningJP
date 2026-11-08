@@ -9,7 +9,7 @@
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
 |実行した|core の試験|48件合格・FAIL 0・SKIP 0（S013 で `mise run check`）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
-|実行した（CI）|7ジョブ|run 42458641647（S011のマージ）ですべて成功。core・lang・rust・fmi・protocols・precice・openfoam|—|
+|実行した（CI）|7ジョブ|run 42458773915（main a7f5f05）ですべて成功。core・lang・rust・fmi・protocols・precice・openfoam。1つ前の run 42458641647 も全成功|—|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
 |実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）|手元には preCICE 未導入。OpenFOAM との結合は未実行|
 |実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|格子・刻みの収束、`field_adapter.py` との連成|

@@ -1,6 +1,6 @@
 # セッションの索引
 
-各セッションのスライドと解説書。書き方は GlobeMode の `session-docs` スキル（S003 で移植予定）、雛形は [_template/](_template/)。
+各セッションのスライドと解説書。書き方は GlobeMode の `session-docs` スキル（S003 で移植）、雛形は [_template/](_template/)。
 
 | S | 日付 | 題名 | ブランチ | 状態 | スライド | 解説書 | 作業記録 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,3 +15,4 @@
 | S009 | 2026-11-08 | `ci-integrations`: GitHub Actions に rust（esp32-modbus・fmi-feedthrough と実 FMU）、fmi（FMI・SSP の群）、protocols（BACnet・KNX の loopback）のジョブを足し、5 ジョブにした | `feature/s009-ci-integrations` | 完了 | [slides](S009-ci-integrations/slides.html) | [解説書](S009-ci-integrations/解説書.md) | [記録](../../log/work/2026-11-08-s009-ci-integrations.md) |
 | S010 | 2026-11-08 | `precice`: 熱 FMU（fmiprecice）と比例制御のヒーター（pyprecice）を preCICE で連成し、CI の `precice` ジョブ（libprecice 3.4.1）で実行。最終の室温が解析的な定常値と 5.68e-14 K で一致 | `feature/s010-precice` | 完了 | [slides](S010-precice/slides.html) | [解説書](S010-precice/解説書.md) | [記録](../../log/work/2026-11-08-s010-precice.md) |
 | S011 | 2026-11-08 | `openfoam-ci`: `solid-slab` を GitHub Actions で OpenFOAM Foundation 12 を入れて実際に解き、解析解（100 s で差 0.1124 K、定常で 0.001 K）と独立の 1 次元モデル（差 4.9e-4 K）と比べた。手元の機械には入れていない | `feature/s011-openfoam-ci` | 完了 | [slides](S011-openfoam-ci/slides.html) | [解説書](S011-openfoam-ci/解説書.md) | [記録](../../log/work/2026-11-08-s011-openfoam-ci.md) |
+| S013 | 2026-11-08 | `readme-refresh`: README・HANDOFF・FILES・STATUS を main の現状（構成、mise、CI の 7 ジョブ、検証済みの範囲）に合わせる | `feature/s013-readme-refresh` | 完了（main 未マージ） | [slides](S013-readme-refresh/slides.html) | [解説書](S013-readme-refresh/解説書.md) | [記録](../../log/work/2026-11-08-s013-readme-refresh.md) |

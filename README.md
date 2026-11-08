@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。7ジョブ。直近の確認は run 42458641647（S011のマージ、7ジョブすべて成功、2026-11-08）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。7ジョブ。直近の確認は run 42458773915（main a7f5f05、S005のマージ、7ジョブすべて成功、2026-11-08）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -87,7 +87,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
 | 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
-| 実行した（CI） | 7ジョブ | run 42458641647 ですべて成功 |
+| 実行した（CI） | 7ジョブ | run 42458773915（main a7f5f05）ですべて成功。1つ前の run 42458641647 も全成功 |
 | 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
 | 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
 | 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。手元には preCICE を入れていない |
