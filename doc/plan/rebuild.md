@@ -119,6 +119,7 @@ log/work/ log/sessions/ log/review/
 | S026 | 締め: 計画の冒頭に到達点と判断待ちをまとめ、README の `precice` の行を S018 に合わせる。取りやめた試み（mise の `fetch_from_github: false`）を記録 | 親 | 文書の検査が通る |
 | S027 | ユーザーの判断の反映: ライセンスを Apache-2.0（`LICENSE`、ADR-0005、各文書とマニフェスト）、yomiyasu を外す、運用（管理役・1 件ずつ・並行なし）を CLAUDE.md に、HANDOFF の remote の記述 | Sonnet/high 1 本 | `LICENSE` と ADR、「未決定」の記述が無い、`mise run check` と `rust:test` が通る |
 | S028 | 監査 9 の PID の統合: `hvac_capstone` の内蔵 PID を `extended.PID` に寄せる（教材の数値が変わってよい。ユーザーの判断） | Sonnet/high 1 本（次に渡す） | 本文・演習・`data/hvac/` の数値が新しい結果と一致、試験が通る |
+| S029 | 小さな修正: `fetch_reference_fmu.py` の `download()` が、読み取りの途中の `TimeoutError` と `ConnectionError` も取り直す（CI の `fmi` が落ちた事実から） | Sonnet/high 1 本 | 失敗する試験が通り、CI が通る |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -154,7 +155,8 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S025 | 完了（main にマージ・push） | CI の `buildings`・`rumoca` ジョブ（12 ジョブ、run 42466555449 の 2 回目の試行で全成功。1 回目は github.com の 504）。Buildings v12.1.0（commit 固定、MSL 4.0.0）の SimpleHouse: checkModel 成功、1 日を 12 秒、室温 19.84〜22.00 ℃、暖房はヒステリシスどおり、壁の収支 C ΔT 1.403e7 J と積分 1.405e7 J。Rumoca v0.10.4（SHA-256 固定）: Decay.mo の解析解との差 1.9e-7。最初の run で放熱器の Q_flow の符号の想定が逆だったと分かり直した（閾値は不変）。[セッション文書](../sessions/S025-buildings-rumoca/解説書.md) | 年間・他の Buildings のクラス・参照結果との比較、Rumoca の大きなモデル |
 | 2026-11-08 | S026 | 完了（main にマージ・push） | 計画の 0 節（到達点と判断待ち）、README の `precice` の行、ADR-0003 の付記（mise-action の `fetch_from_github: false` は github.com の 504 を避けられなかった、run 42467004656） | なし |
 | 2026-11-08 | S027 | 完了（main にマージ・push） | ライセンスを Apache-2.0 に（`LICENSE` は apache.org の全文、SHA-256 `cfc7749b…`。[ADR-0005](../adr/0005-license-apache-2.md)。GPL・LGPL・BSD・MIT の第三者のものは元のまま。GPL 由来のファイルを含むことの扱いなどは【未確認】）。README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES・Cargo.toml・gleam.toml を直した。yomiyasu を外し、CLAUDE.md の 6 節を管理役と 1 件ずつに。[セッション文書](../sessions/S027-decisions/解説書.md) | S028（PID の統合） |
-| 2026-11-08 | S028 | コミット済み（main 未マージ） | 監査 9 の PID: `extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。違いは `tests/test_pid_unify.py`（直す前に失敗）で示した（初回の微分のキック 0.8 kW、飽和の出力）。PID の電力量 46.6288 → 46.5742 kWh、逸脱 67.9816 → 68.3044 K h（他の 2 方式は同じ）。CI run 42473292270 で 12 ジョブ成功。[セッション文書](../sessions/S028-pid-unify/解説書.md) | — |
+| 2026-11-08 | S028 | 完了（main にマージ・push） | 監査 9 の PID: `extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。違いは `tests/test_pid_unify.py`（直す前に失敗）で示した（初回の微分のキック 0.8 kW、飽和の出力）。PID の電力量 46.6288 → 46.5742 kWh、逸脱 67.9816 → 68.3044 K h（他の 2 方式は同じ）。CI run 42473292270 で 12 ジョブ成功。[セッション文書](../sessions/S028-pid-unify/解説書.md) | — |
+| 2026-11-08 | S029 | コミット済み（main 未マージ） | `download()` が読み取りの途中の `TimeoutError`・`ConnectionError` も取り直す（main の run 42472901473 の `fmi` が `response.read()` のタイムアウトで落ちた）。試験 3 件を足し、直す前に 2 件が落ちることを確認。ADR-0003 に 1 行。[セッション文書](../sessions/S029-fetch-timeout/解説書.md) | — |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

@@ -37,7 +37,8 @@ def obtain(name, url, digest):
 
 
 def download(url, attempts=5, wait=15):
-    """github.com が一時的に 5xx を返すことがある（2026-11-08 の CI で 504 が続いた）。5xx と接続の失敗だけ待って取り直す。"""
+    """github.com が一時的に 5xx を返したり、読み取りの途中で切れたりする（2026-11-08 の CI で 504 が続き、別の run では
+    response.read() が TimeoutError になった）。5xx、接続の失敗、読み取りの途中のタイムアウトと切断だけ、待って取り直す。4xx は取り直さない。"""
     for attempt in range(1, attempts + 1):
         try:
             with urllib.request.urlopen(url, timeout=60) as response:
@@ -45,7 +46,7 @@ def download(url, attempts=5, wait=15):
         except urllib.error.HTTPError as exc:
             if exc.code < 500 or attempt == attempts:
                 raise
-        except urllib.error.URLError:
+        except OSError:  # URLError、読み取りの途中の TimeoutError、ConnectionError（HTTPError は上で先に扱う）
             if attempt == attempts:
                 raise
         time.sleep(wait * attempt)
