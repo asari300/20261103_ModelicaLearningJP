@@ -65,6 +65,8 @@ def validate(root):
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
     if len(chapters) < 36 or len(decks) < 36:
         errors.append(f'36 chapters required: markdown={len(chapters)}, html={len(decks)}')
+    for stem in sorted({p.stem for p in chapters} ^ {p.stem for p in decks}):
+        errors.append(f'chapter and deck do not match: {stem} exists only as ' + ('markdown' if stem in {p.stem for p in chapters} else 'html'))
     for path in decks:
         if parsed[path].slides < 8:
             errors.append(f'{path.relative_to(root)}: fewer than 8 slides ({parsed[path].slides})')

@@ -20,6 +20,21 @@ class SlidesTest(unittest.TestCase):
             self.assertIn('href="02-other.html#slide-1"', result)
             self.assertIn('src="../../book/pic.png"', result)
 
+    def test_rebuild_removes_decks_of_deleted_chapters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source = base / 'chapters'; source.mkdir()
+            (source / '01-keep.md').write_text('# Keep\n\n## A\n\nx\n', encoding='utf-8')
+            (source / '02-gone.md').write_text('# Gone\n\n## B\n\ny\n', encoding='utf-8')
+            out = base / 'out'
+            cmd = [sys.executable, str(ROOT / 'scripts/build_slides.py'), '--source', str(source), '--output', str(out)]
+            self.assertEqual(subprocess.run(cmd, capture_output=True, text=True).returncode, 0)
+            self.assertTrue((out / 'chapters/02-gone.html').exists())
+            (source / '02-gone.md').unlink()
+            self.assertEqual(subprocess.run(cmd, capture_output=True, text=True).returncode, 0)
+            self.assertFalse((out / 'chapters/02-gone.html').exists(), 'stale deck of a deleted chapter was kept')
+            self.assertTrue((out / 'chapters/01-keep.html').exists())
+
     def test_build_discovers_chapters_and_preserves_code(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

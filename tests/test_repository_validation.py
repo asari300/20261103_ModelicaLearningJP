@@ -45,5 +45,21 @@ class RepositoryValidationTest(unittest.TestCase):
             self.assertIn('category', proc.stdout)
             self.assertIn('36', proc.stdout)
 
+    def test_deck_without_chapter_and_chapter_without_deck_are_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'book/chapters').mkdir(parents=True)
+            (root / 'slides/chapters').mkdir(parents=True)
+            (root / 'catalog').mkdir()
+            (root / 'catalog/libraries.json').write_text('[]')
+            (root / 'book/chapters/01-a.md').write_text('# A\n', encoding='utf-8')
+            (root / 'book/chapters/03-new.md').write_text('# New\n', encoding='utf-8')
+            (root / 'slides/chapters/01-a.html').write_text('<section class="slide"></section>', encoding='utf-8')
+            (root / 'slides/chapters/02-old.html').write_text('<section class="slide"></section>', encoding='utf-8')
+            proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn('02-old', proc.stdout)
+            self.assertIn('03-new', proc.stdout)
+
 if __name__ == '__main__':
     unittest.main()
