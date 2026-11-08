@@ -2,7 +2,7 @@
 
 監査: ponytail-audit / モデル Claude Opus 5.5 / effort medium / 日付 2026-11-08 / 対象コミット fea2a99
 
-対象: `/home/mermaidscandalous/monorepo/Chaos/20261103_ModelicaLearningJP/.git-worktree/s001-rebuild-plan`（branch `feature/s001-rebuild-plan`、HEAD = fea2a99）。コードは変えていない。試験は回していない（load average 27 のため。すべて読んで判断した）。
+対象: `~/monorepo/Chaos/20261103_ModelicaLearningJP/.git-worktree/s001-rebuild-plan`（branch `feature/s001-rebuild-plan`、HEAD = fea2a99）。コードは変えていない。試験は回していない（load average 27 のため。すべて読んで判断した）。
 
 ## このリポジトリは何か
 
@@ -104,7 +104,7 @@ What this repo does: 建築設備・熱流体を題材に、Modelica・FMI・SSP
 
 14. **文書が実際のパスと合っていない** (`README.md:21`, `README.md:29`, `HANDOFF.md:64-65`)
     - **What this is:** 作業場所と残作業の説明。
-    - **Problem:** README は `/opt/data/.../.git-worktree/rebuild-terra` を作業場所としているが、実体は `/home/mermaidscandalous/monorepo/Chaos/20261103_ModelicaLearningJP` で、正本は main。HANDOFF の残作業は「1.」の次が「0.」になっている。
+    - **Problem:** README は `/opt/data/.../.git-worktree/rebuild-terra` を作業場所としているが、実体は `~/monorepo/Chaos/20261103_ModelicaLearningJP` で、正本は main。HANDOFF の残作業は「1.」の次が「0.」になっている。
     - **Fix:** README の「現在の作業場所」節を、「clone 先の直下で実行する」の 1 文に置き換える。HANDOFF は 0 を先頭へ移す。
     - **If we skip it:** 次の担当者が存在しないパスへ `cd` する。
 

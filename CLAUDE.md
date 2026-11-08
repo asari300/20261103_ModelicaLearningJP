@@ -2,7 +2,7 @@
 
 ModelicaLearningJP は建築設備・熱流体・冷凍空調を軸に Modelica / FMI / 制御を学ぶ日本語教材。全体像は [README.md](README.md)、再構築の計画と進捗は [doc/plan/rebuild.md](doc/plan/rebuild.md)、構成の判断は [doc/adr/](doc/adr/)。
 
-運用は同じ所有者の **GlobeMode**（`/home/mermaidscandalous/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S002 でこのリポジトリに移植する）。
+運用は同じ所有者の **GlobeMode**（`~/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S002 でこのリポジトリに移植する）。
 
 ## 1. 作業は git worktree の feature ブランチで行う
 
@@ -64,4 +64,4 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 - 全体監査・レビューは **Opus / effort medium**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
 - 実装の一般ワーカーは **Sonnet / effort high**。所有ファイルを分け、共有の骨格を先に固める。並行は最大 2〜4 本、`mise run check` 級の重い検査は 1 本ずつ。
 - 章・演習・解説の推敲は **Sonnet / effort medium** で Skill `yomiyasu`（`~/.agents/skills/yomiyasu`）を使い、1 件ずつ、必要最小限。ビフォー/アフターを `doc/yomiyasu/<日付>-SNNN.md` に残す。
-- ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの署名は `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`、報告は 1 回、`path:line` は書く前に確かめる。
+- ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。

@@ -1,7 +1,7 @@
 # リビルド計画と進捗（GlobeMode 流への再構築）
 
 - 起点: 2026-11-08、S001、基準コミット `fea2a99`（`main` = `origin/main` = `rebuild/terra`）
-- 参照する手本: `/home/mermaidscandalous/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
+- 参照する手本: `~/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
 - この文書は**計画と進捗の正本**。セッションごとに「進捗」の表を更新する。計画を変えたら同じコミットで ADR を足す。
 
 ## 1. 現状（S001 で確認）
