@@ -1,6 +1,6 @@
 {
-  "git_base": "9b4b343a866395d3e890ab70dab53cd6c7950298",
-  "created_utc": "2026-11-08T09:02:32.317294+00:00",
+  "git_base": "6b579661789b243cd9d0191ed14e9cf223ce5292",
+  "created_utc": "2026-11-08T09:25:42.367345+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6685,
-      "sha256": "aace583e67d2104b6065f570059978d9f363e85c304d21fb8e6980bf7a52d8b0"
+      "size": 6706,
+      "sha256": "1da41716f706a61ee3d2ad33f246d3bb8943f6c8b8c3214f1af0d9b5aadb9f37"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 17130,
-      "sha256": "03fa37f64388b678ffdd0452144db103164ba59d1354fdf8f4049334e903bbba"
+      "size": 21600,
+      "sha256": "a795bb6c48a0f4d7fd71d3ca06accd6b6b48655ac527775fdd0d9a99f4ce8f46"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8215,
-      "sha256": "1e1d734370b51267350c4e86af206d88a6d563a02f2915733b98076d2fb37829"
+      "size": 8236,
+      "sha256": "423327b0656d8e6c51f5e93c71e0e536c892602df49aaa76403f5b5e0c815925"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 10846,
-      "sha256": "13ea1e09718f06889af30f1abc77634391bf5bbeabe58f9da3e2a401978f2d05"
+      "size": 11295,
+      "sha256": "c517d11101f5cc57e38a599fa11500b7bcdb3d3d0b2e90350eb764bbebee5089"
     },
     {
       "path": "HANDOFF.md",
-      "size": 9296,
-      "sha256": "d428b91a197a9e4bbc9824010b7754d0266af1806c79db0ffeff07c29643bf3d"
+      "size": 9405,
+      "sha256": "74822f5ba17b40bfd8c8a44fd5b1a94739d4da1334d671ec40f8888d8396b426"
     },
     {
       "path": "README.md",
-      "size": 21156,
-      "sha256": "83ac57b359665d4cb87947f2568b8f9aea6f592e40b681c5691433901ffdb6d6"
+      "size": 22970,
+      "sha256": "23d1e6e06bc51f1548a206086cec32774e75380a672aa8ffc9b688f8b7194c71"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -134,8 +134,8 @@
     },
     {
       "path": "book/chapters/11-buildings.md",
-      "size": 3101,
-      "sha256": "66cb18ca5ff910df2e35d9f171766111710ae95fff5fc989a1acf9feb5d8d2db"
+      "size": 3783,
+      "sha256": "667eef142e887800a656b0e79c6f368da18c41e28cf1782155eef20ea6237cf9"
     },
     {
       "path": "book/chapters/12-ibpsa.md",
@@ -214,8 +214,8 @@
     },
     {
       "path": "book/chapters/27-rumoca.md",
-      "size": 2944,
-      "sha256": "3160a82eb5d3dff483f7b61e6a1b6bc06b41213a22430655fc8bf99277cb8153"
+      "size": 3516,
+      "sha256": "d6c36688a4a034aabcf0d4043edf56a01f00c77b85377224fc5da5b27617aeef"
     },
     {
       "path": "book/chapters/28-controls.md",
@@ -564,8 +564,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 23211,
-      "sha256": "92939c9de6cf90250fbb46f0c432abbe9d216badd24b2709c55c85a350814d92"
+      "size": 24356,
+      "sha256": "c18608be66e4e452dadf158ad501ba655939f6e2629195c9a75727b98f7e68c8"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -574,8 +574,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 11682,
-      "sha256": "528ce137b94305b366c9dfa693730dcad488c0ad9fd7cf3d30f14ea701cd4ef7"
+      "size": 12609,
+      "sha256": "646bdd6bd7c24631201fe39f29b08922922a4afa4b4ec01cfc1bc0eca7563743"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -714,8 +714,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 9847,
-      "sha256": "1ac17f05a79a30cead0067b3a7b93728c212379b3369bf9ff26003bfc2e13ebf"
+      "size": 10254,
+      "sha256": "835b6a2646171a5fbfba2920bcd593d7f14decb657df56d845c180e4658a86c7"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -948,6 +948,16 @@
       "sha256": "3f852a2dc955999da1af90f94a1d87c48fd8c15089115a5c2b8527a07d8a9479"
     },
     {
+      "path": "doc/sessions/S025-buildings-rumoca/slides.html",
+      "size": 4405,
+      "sha256": "1f6f1f103d0e909dcb3aeede2c1c7820874ff738d92baf9bbb8fa444dd1f8a31"
+    },
+    {
+      "path": "doc/sessions/S025-buildings-rumoca/\u89e3\u8aac\u66f8.md",
+      "size": 5126,
+      "sha256": "a7cef4b1cbbf25708addec87e34d604ce20af1bb63aace33364cbffd684843a5"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1086,6 +1096,11 @@
       "path": "log/work/2026-11-08-s023-lang-fmu.md",
       "size": 1905,
       "sha256": "e827cfde959c70f1c5d629b1b2c3b005476715bd3449cbe2ee66444d268360fa"
+    },
+    {
+      "path": "log/work/2026-11-08-s025-buildings-rumoca.md",
+      "size": 6810,
+      "sha256": "e5d3b9f04161189bb326b9cc181355144795ad7d6f8030e78fa31656272a0d97"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1234,8 +1249,8 @@
     },
     {
       "path": "slides/chapters/11-buildings.html",
-      "size": 8275,
-      "sha256": "138694808a4862e72fc6e714c5a25ceadf6e756c11ab258d772a44a63c400738"
+      "size": 8957,
+      "sha256": "8dc07b977d4cf123bf670fbb2971c37a02fee2e6af7ad7908c618c7dede5cf75"
     },
     {
       "path": "slides/chapters/12-ibpsa.html",
@@ -1314,8 +1329,8 @@
     },
     {
       "path": "slides/chapters/27-rumoca.html",
-      "size": 8190,
-      "sha256": "006eb60242abf5316b16293d5f3a2750c530e68f71a7c401b40b8f68ae2a795e"
+      "size": 8795,
+      "sha256": "706c1cb3e92ccbd7453726293f7604889a0989da19740a69dfcb4fd954c21723"
     },
     {
       "path": "slides/chapters/28-controls.html",
@@ -1484,13 +1499,23 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 1907,
-      "sha256": "8c13b49d69f1e4fab481bfbe1f759df82b6e0c0986c0c23841ef55b46a8b2100"
+      "size": 4702,
+      "sha256": "c01ca4d1e71b1f9aab0560daa1266097403186b9df1b348e017140eb5670a8bb"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
       "size": 421,
       "sha256": "ceb00c617f1b49ad9ed0b7791484c8aa58209a398b10d81b9490fc603886addd"
+    },
+    {
+      "path": "src/Modelica/external/verify-buildings.mos",
+      "size": 1019,
+      "sha256": "661e2d4ebc2743bad12fed845a56f64710cb601ba017305bfe15a54f4c840d96"
+    },
+    {
+      "path": "src/Modelica/external/verify_buildings.py",
+      "size": 6433,
+      "sha256": "2f44a2d8fe224adc32111e2fee370db8a9fdaa68ddc28e0df3a2db6e2080b5a9"
     },
     {
       "path": "src/Modelica/rumoca/Decay.mo",
@@ -1499,8 +1524,13 @@
     },
     {
       "path": "src/Modelica/rumoca/README.md",
-      "size": 419,
-      "sha256": "690183a06dc30d3953c422d539c4be9e447521c35724fb94ffbb026bbb17d9da"
+      "size": 2822,
+      "sha256": "26089f753c1c4d8b4ee20e9544028278b8bbfaaa108bd60f214d9fdb267b9b0b"
+    },
+    {
+      "path": "src/Modelica/rumoca/verify_decay.py",
+      "size": 2619,
+      "sha256": "c988e7f589587d6f45a8f119d86bae963b6dc82829d8cfd4687ab30587b0e0be"
     },
     {
       "path": "src/Modelica/verify.mos",
@@ -1923,6 +1953,16 @@
       "sha256": "f893ce7b737d069f2941bdeb19e1100c7465844eb6eb5e0b077626a8961d1518"
     },
     {
+      "path": "tests/test_modelica_buildings_check.py",
+      "size": 2946,
+      "sha256": "8ed6ce348b54b033f733b9941b29dafe4928b3daed8e4f26c8ef76eb3c4f90fb"
+    },
+    {
+      "path": "tests/test_modelica_rumoca_check.py",
+      "size": 1819,
+      "sha256": "7bf118b474ac3e36facd1e74a2c6078f71c059ba4ec31fd19b81b757174b7b6c"
+    },
+    {
       "path": "tests/test_modelica_verify_results.py",
       "size": 2333,
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
@@ -2009,8 +2049,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1053,
-      "sha256": "5d966955084b7c59be5bd05cb07d05d35231aadf6107d0e74a7adfbf6b0e45e7"
+      "size": 1130,
+      "sha256": "a9849784f1c23127d6e09ee8a2677ad57f1e8dc05ee50cd515d889561ec4cb70"
     }
   ]
 }
