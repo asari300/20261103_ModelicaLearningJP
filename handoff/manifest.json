@@ -1,6 +1,6 @@
 {
-  "git_base": "86333c39bbc0393189766a1efa1e5b1cc6e3da40",
-  "created_utc": "2026-11-08T09:29:33.220954+00:00",
+  "git_base": "8f60b2c0f557fe2189d0d1c8f3a156c3a2f659bc",
+  "created_utc": "2026-11-08T09:31:29.701874+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -74,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "size": 23072,
-      "sha256": "cb4e66f77fd39d7d585596e3f2925889414e434512f71fb8a0d075602b2f4233"
+      "size": 23202,
+      "sha256": "69eae53d0d7e0f183e9b3b1941960f679d028f932cfc85055b8b326d7c12be3d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
-      "size": 2506,
-      "sha256": "2af216283c7a12ebe4e5b2890a89f1fce23e73340875e57da889c6a1e901af56"
+      "size": 3064,
+      "sha256": "e9cb08aeeb65ccced7dd15ac329385070d4f95f5ceb11c96564feea3d64cabeb"
     },
     {
       "path": "doc/adr/0004-precice-openfoam-esi.md",
@@ -564,8 +564,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 24948,
-      "sha256": "c799294f8df5397536f0ce1467df9d98b50a5edc6d94d9573518ec859bf9e1a2"
+      "size": 27190,
+      "sha256": "449af1f51e089f48faec5f98da7ddbd21c2137c2af60d41ac69227e97a4809b0"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -714,8 +714,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 10542,
-      "sha256": "0719dc128e48d94c37c82e263d3d751a93606abf3e7597eb30db95894c72addd"
+      "size": 10941,
+      "sha256": "a7c51023af6ecf540cd024b1fb883d268cff1cafd03d6fff7b67be028cfe2012"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -968,6 +968,16 @@
       "sha256": "a7cef4b1cbbf25708addec87e34d604ce20af1bb63aace33364cbffd684843a5"
     },
     {
+      "path": "doc/sessions/S026-wrap-up/slides.html",
+      "size": 3509,
+      "sha256": "b2bf80238695e5ec5aaf8ebba296572b0f758153b7b34d28e672da38c4dd1952"
+    },
+    {
+      "path": "doc/sessions/S026-wrap-up/\u89e3\u8aac\u66f8.md",
+      "size": 1692,
+      "sha256": "e2548cdd49896be26035e12875d96c70ce075712c2a8bf4bac76f99d9711422b"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1116,6 +1126,11 @@
       "path": "log/work/2026-11-08-s025-buildings-rumoca.md",
       "size": 6810,
       "sha256": "e5d3b9f04161189bb326b9cc181355144795ad7d6f8030e78fa31656272a0d97"
+    },
+    {
+      "path": "log/work/2026-11-08-s026-wrap-up.md",
+      "size": 1282,
+      "sha256": "6b603de5d0cbd28f0f2f9d12084db963d1d97e4557fabc715606faf65b21deb4"
     },
     {
       "path": "log/work/_TEMPLATE.md",
