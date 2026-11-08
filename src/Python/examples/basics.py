@@ -52,9 +52,12 @@ def energy_balance_errors(dt=0.01):
     return {'spring': spring_error, 'heat': heat_error}
 
 
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[3] / 'data/basics'
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', type=Path, default=Path('data/basics'))
+    parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = simulate()

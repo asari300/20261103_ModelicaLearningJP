@@ -13,6 +13,7 @@ except ModuleNotFoundError:
 
 class LoopbackTests(unittest.TestCase):
     def test_bacnet_rejects_non_loopback_destinations(self):
+        self.assertIsNotNone(p, 'protocol loopback module missing')
         self.assertEqual(p._loopback_destination('127.0.0.1:47821'), '127.0.0.1:47821')
         for address in ('127.0.0.2:47821', '192.0.2.1:47821', '255.255.255.255:47821'):
             with self.assertRaises(ValueError):

@@ -19,6 +19,32 @@ class ToolingTest(unittest.TestCase):
                 self.assertIn(key, data)
             self.assertTrue(data['python'])
 
+    def test_default_outputs_do_not_depend_on_the_current_folder(self):
+        sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'src/Python/examples'))
+        try:
+            import environment, basics
+        finally:
+            del sys.path[:2]
+        self.assertEqual(environment.DEFAULT_OUTPUT, ROOT / 'doc/reports/environment.json')
+        self.assertEqual(basics.DEFAULT_OUTPUT, ROOT / 'data/basics')
+
+    def test_fetch_replaces_a_corrupt_cached_download(self):
+        import hashlib, importlib.util, io
+        spec = importlib.util.spec_from_file_location('fetch_reference_fmu', ROOT / 'scripts/fetch_reference_fmu.py')
+        fetch = importlib.util.module_from_spec(spec); spec.loader.exec_module(fetch)
+        good = b'good archive'
+        with tempfile.TemporaryDirectory() as temp:
+            fetch.CACHE = Path(temp)
+            (Path(temp) / 'a.zip').write_bytes(b'truncated')
+            original = fetch.urllib.request.urlopen
+            fetch.urllib.request.urlopen = lambda url, timeout: io.BytesIO(good)
+            try:
+                data = fetch.obtain('a.zip', 'https://example.invalid/a.zip', hashlib.sha256(good).hexdigest())
+            finally:
+                fetch.urllib.request.urlopen = original
+            self.assertEqual(data, good)
+            self.assertEqual((Path(temp) / 'a.zip').read_bytes(), good)
+
     def test_core_skip_is_not_reported_as_pass(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             tests = Path(temp)
