@@ -89,8 +89,8 @@ log/work/ log/sessions/ log/review/
 
 | 日付 | S | 状態 | 成果 | 残り |
 | --- | --- | --- | --- | --- |
-| 2026-11-08 | S001 | コミット済み | `main` ブランチ作成、worktree `.git-worktree/s001-rebuild-plan`、この計画、CLAUDE.md、ADR-0001、[監査報告](../audit/2026-11-08-ponytail-audit.md)（Must 2 / Should 10 / Nice 2、約 180 行削減可） | main への `--no-ff` マージと push（主 checkout の README 差分の扱いをユーザーが決めてから） |
-| 2026-11-08 | S002 | コミット済み（main 未マージ） | `docs/` → `book/`（`git mv`、40 ファイル）。参照 55 箇所（37 ファイル）を更新。`build_slides.py` と `build_catalog.py` の再生成は差分なし。core 46 件（前後同数）、`validate_repository.py` 0 errors、相対リンク切れ 0 件。[セッション文書](../sessions/S002-docs-to-book/解説書.md) | main への `--no-ff` マージと push |
+| 2026-11-08 | S001 | 完了（main にマージ・push） | `main` ブランチ作成、worktree `.git-worktree/s001-rebuild-plan`、この計画、CLAUDE.md、ADR-0001、[監査報告](../audit/2026-11-08-ponytail-audit.md)（Must 2 / Should 10 / Nice 2、約 180 行削減可） | main への `--no-ff` マージと push（主 checkout の README 差分の扱いをユーザーが決めてから） |
+| 2026-11-08 | S002 | 完了（main にマージ・push） | `docs/` → `book/`（`git mv`、40 ファイル）。参照 55 箇所（37 ファイル）を更新。`build_slides.py` と `build_catalog.py` の再生成は差分なし。core 46 件（前後同数）、`validate_repository.py` 0 errors、相対リンク切れ 0 件。[セッション文書](../sessions/S002-docs-to-book/解説書.md) | main への `--no-ff` マージと push |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
