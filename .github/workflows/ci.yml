@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check と同じ。lang = mise run lang:test と同じ。Rust・FMI のジョブは src/ への移動（S004）の後に足す。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）。
 name: ci
 on:
   push:
@@ -61,3 +61,100 @@ jobs:
         run: cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
       - name: no_std ビルド（ESP32-C3、riscv32imc）
         run: cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf
+      - name: fmi-feedthrough の試験（モック）
+        run: cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
+      - name: 参照 FMU の取得（版と SHA-256 を固定）
+        run: python3 scripts/fetch_reference_fmu.py
+      - name: fmi-feedthrough の実 FMU の試験（t=1 output=2）
+        env:
+          REFERENCE_FMU_DIR: ${{ github.workspace }}/data/cache/fmi-ssp/feedthrough
+        run: cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
+
+  fmi:
+    # S009: FMI 群（公式 Feedthrough FMU、C 製の熱 FMU を cc でビルド、PID 閉ループ）と SSP 群（参照 FMU、公式 XSD）
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sh scripts/setup.sh
+      - run: .venv/bin/pip install -r requirements-fmi.txt
+      - name: 参照 FMU と SSP の XSD の取得（版と SHA-256 を固定）
+        run: .venv/bin/python scripts/fetch_reference_fmu.py
+      - name: core・FMI・SSP の群
+        env:
+          REFERENCE_FMU: ${{ github.workspace }}/data/cache/fmi-ssp/Feedthrough.fmu
+        run: .venv/bin/python scripts/validate_all.py --fmi --ssp
+
+  protocols:
+    # S009: BACnet（BACpypes3）と KNX（XKNX）の UDP loopback。Python 3.12 の別環境（依存は 3.12 で解決してある）
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-protocols
+      - run: .venv-protocols/bin/pip install -r src/Python/controls/requirements-protocols.txt -r scripts/requirements-slides.txt
+      - name: core・通信の群
+        run: .venv-protocols/bin/python scripts/validate_all.py --protocols
+
+  precice:
+    # S010: preCICE の連成例（熱 FMU を fmiprecice、ヒーターを pyprecice）を回し、最終の室温を解析的な定常値と比べる。
+    # libprecice は公式の deb（版と SHA-256 を固定）。手元の機械には preCICE を入れていない（ADR-0002）
+    runs-on: ubuntu-24.04
+    env:
+      PRECICE_DEB: libprecice3_3.4.1_noble.deb
+      PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
+    steps:
+      - uses: actions/checkout@v7
+      - name: libprecice 3.4.1 を入れる
+        run: |
+          curl -fsSLO "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
+          echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
+          sudo apt-get update -q
+          sudo apt-get install -y -q "./$PRECICE_DEB"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-precice
+      - run: .venv-precice/bin/pip install -r src/Python/precice/requirements.txt
+      - name: 連成して定常値と比べる
+        run: .venv-precice/bin/python src/Python/precice/run.py
+
+  openfoam:
+    # S011: src/OpenFOAM/solid-slab を OpenFOAM Foundation 12 で実際に解く。教材のケースのまま 100 s（過渡）と、
+    # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: OpenFOAM 12 を入れる（Foundation の apt、版を固定）
+        run: |
+          sudo sh -c "wget -qO - https://dl.openfoam.org/gpg.key > /etc/apt/trusted.gpg.d/openfoam.asc"
+          sudo add-apt-repository -y http://dl.openfoam.org/ubuntu
+          sudo apt-get update -q
+          sudo apt-get install -y -q openfoam12=20250206
+      - name: 教材のケースのまま 100 s
+        shell: bash
+        run: |
+          source /opt/openfoam12/etc/bashrc || true
+          cp -r src/OpenFOAM/solid-slab "$RUNNER_TEMP/slab-100"
+          cd "$RUNNER_TEMP/slab-100"
+          blockMesh > log.blockMesh
+          foamRun > log.foamRun
+          tail -n 3 log.foamRun
+          python3 "$GITHUB_WORKSPACE/src/OpenFOAM/solid-slab/check.py" .
+      - name: 定常まで（endTime 20000 s、deltaT 10 s）
+        shell: bash
+        run: |
+          source /opt/openfoam12/etc/bashrc || true
+          cp -r src/OpenFOAM/solid-slab "$RUNNER_TEMP/slab-steady"
+          cd "$RUNNER_TEMP/slab-steady"
+          foamDictionary -entry endTime -set 20000 system/controlDict
+          foamDictionary -entry deltaT -set 10 system/controlDict
+          foamDictionary -entry writeInterval -set 2000 system/controlDict
+          blockMesh > log.blockMesh
+          foamRun > log.foamRun
+          tail -n 3 log.foamRun
+          python3 "$GITHUB_WORKSPACE/src/OpenFOAM/solid-slab/check.py" .

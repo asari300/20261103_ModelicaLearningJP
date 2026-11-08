@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S009 CI に任意群を足す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S009 CI に任意群を足す">
+
+<section class="slide" id="S01">
+  <span class="tag">S009 · 2026-11-08 · 再構築 2</span>
+  <h1>CI を 5 ジョブに</h1>
+  <p class="lead">移動の済んだ Rust・FMI・SSP・通信の試験を GitHub Actions で回す</p>
+  <div class="big">実 FMU の試験まで <b>push のたびに</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>rust ジョブに fmi-feedthrough と実 FMU の試験を足す</li>
+    <li>fmi ジョブ（FMI・SSP の群）と protocols ジョブを作る</li>
+    <li>手元の mise のタスクと CI をそろえる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>ジョブ</th><th>中身</th><th>理由</th></tr>
+    <tr><td>rust</td><td>モックと実 FMU</td><td>モックの成功で代用しない</td></tr>
+    <tr><td>fmi</td><td>FMI 9・SSP 5</td><td>熱 FMU を cc でビルド</td></tr>
+    <tr><td>protocols</td><td>Python 3.12 の別環境</td><td>依存は 3.12 で解決済み</td></tr>
+    <tr><td>browser</td><td class="warn">足さない</td><td>CI の描画は手元とずれる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>ジョブの構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="push から 5 つのジョブへ">
+    <rect class="svg-box-accent" x="20" y="100" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="100" y="136" text-anchor="middle">main に push</text>
+    <line class="svg-line" x1="180" y1="130" x2="300" y2="30"/>
+    <line class="svg-line" x1="180" y1="130" x2="300" y2="80"/>
+    <line class="svg-line" x1="180" y1="130" x2="300" y2="130"/>
+    <line class="svg-line" x1="180" y1="130" x2="300" y2="180"/>
+    <line class="svg-line" x1="180" y1="130" x2="300" y2="230"/>
+    <rect class="svg-box" x="300" y="10" width="460" height="40" rx="8"/>
+    <text class="svg-text-b" x="530" y="36" text-anchor="middle">core（試験 42・静的検査・文書）</text>
+    <rect class="svg-box" x="300" y="60" width="460" height="40" rx="8"/>
+    <text class="svg-text-b" x="530" y="86" text-anchor="middle">lang（5 言語）</text>
+    <rect class="svg-box" x="300" y="110" width="460" height="40" rx="8"/>
+    <text class="svg-text-b" x="530" y="136" text-anchor="middle">rust（ESP32・FMI と実 FMU）</text>
+    <rect class="svg-box" x="300" y="160" width="460" height="40" rx="8"/>
+    <text class="svg-text-b" x="530" y="186" text-anchor="middle">fmi（FMI 9・SSP 5）</text>
+    <rect class="svg-box" x="300" y="210" width="460" height="40" rx="8"/>
+    <text class="svg-text-b" x="530" y="236" text-anchor="middle">protocols（BACnet・KNX 7）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run check && mise run rust:test && mise run fmi:test</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5</span><span class="l">CI ジョブ</span></div>
+    <div class="kpi"><span class="n">63</span><span class="l">Python の試験（手元）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">失敗・skip</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S005 の新しい試験を群と CI に合わせる</li>
+    <li>S010: preCICE の設定と模擬ソルバ</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

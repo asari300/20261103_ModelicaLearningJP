@@ -1,0 +1,10 @@
+{
+    "simulation_params": {
+        "fmu_file_name": "data/cache/thermal-native/ThermalNative.fmu",
+        "output_file_name": "data/cache/precice/room.csv",
+        "output": ["T", "Q"],
+        "fmu_read_data_names": ["Q"],
+        "fmu_write_data_names": ["T"],
+        "fmu_instance_name": "room"
+    }
+}
