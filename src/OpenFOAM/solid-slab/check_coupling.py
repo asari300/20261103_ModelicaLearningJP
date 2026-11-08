@@ -110,9 +110,9 @@ def verdict(res):
     total_rel = abs(res['d_total'] - res['hot_in']) / abs(res['hot_in']) if res['hot_in'] else float('inf')
     if total_rel > BALANCE_TOL:
         msgs.append(f'global energy balance: relative {total_rel:.3g} > {BALANCE_TOL}')
-    zero_rel = res['zero_d_gap'] / abs(res['ext']) if res['ext'] else float('inf')
-    if zero_rel > 1e-9:
-        msgs.append(f'0D energy balance: relative {zero_rel:.3g} > 1e-9')
+    # 0D の収支は桁落ちの床（300 K 付近の倍精度 5.7e-14 K × C ≒ 6e-9 J）を見込んで、相対 1e-9 + 絶対 1e-6 J
+    if res['zero_d_gap'] > 1e-9 * abs(res['ext']) + 1e-6:
+        msgs.append(f'0D energy balance: gap {res["zero_d_gap"]:.3g} J for {res["ext"]:.3g} J exchanged')
     if res['power_diff'] > 1e-9:
         msgs.append(f'adapter power differs from -q_cold*A by {res["power_diff"]:.3g} W')
     if res['cfd_diff'] > 1e-9 * max(1.0, abs(res['ext'])):

@@ -60,6 +60,15 @@ class CouplingCheck(unittest.TestCase):
         messages = ' '.join(self.verdict(bump_slab=0.5))
         self.assertIn('slab energy balance', messages)
 
+    def test_a_run_where_nothing_reaches_the_zero_d_passes(self):
+        # 教材のコマンド（--dt 1 --steps 10）では 10 s で cold 面に熱が届かない。ext = 0 でも割り算で落ちない
+        global STEPS
+        old, STEPS = STEPS, 3
+        try:
+            self.assertEqual(self.verdict(), [])
+        finally:
+            STEPS = old
+
     def test_zero_d_temperature_that_disagrees_with_the_energy_is_reported(self):
         messages = ' '.join(self.verdict(shift_0d=0.01))
         self.assertIn('0D energy balance', messages)

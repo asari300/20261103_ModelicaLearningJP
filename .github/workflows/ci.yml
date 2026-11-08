@@ -182,14 +182,19 @@ jobs:
         shell: bash
         run: |
           source /opt/openfoam12/etc/bashrc || true
-          run_case() {  # 名前 セル数 刻み。教材のケースの複製だけを変える
+          run_case() {  # 名前 セル数 刻み。教材のケースの複製だけを変える（foamDictionary の相対パスはケースの中から）
             local d="$RUNNER_TEMP/conv-$1"
             cp -r src/OpenFOAM/solid-slab "$d"
             sed -i "s/(20 1 1)/($2 1 1)/" "$d/system/blockMeshDict"
-            foamDictionary -entry deltaT -set "$3" "$d/system/controlDict" > /dev/null
-            foamDictionary -entry writeInterval -set "$(python3 -c "print(round(100/$3))")" "$d/system/controlDict" > /dev/null
-            foamDictionary -entry writePrecision -set 10 "$d/system/controlDict" > /dev/null
-            (cd "$d" && blockMesh > log.blockMesh && foamRun > log.foamRun && tail -n 1 log.foamRun)
+            (
+              cd "$d"
+              foamDictionary -entry deltaT -set "$3" system/controlDict > /dev/null
+              foamDictionary -entry writeInterval -set "$(python3 -c "print(round(100/$3))")" system/controlDict > /dev/null
+              foamDictionary -entry writePrecision -set 10 system/controlDict > /dev/null
+              blockMesh > log.blockMesh
+              foamRun > log.foamRun
+              tail -n 1 log.foamRun
+            )
           }
           for n in 20 40 80; do run_case "n$n" "$n" 0.0125; done
           for dt in 1 0.5 0.25 0.125; do run_case "dt$dt" 40 "$dt"; done
