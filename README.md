@@ -2,7 +2,7 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-> 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は [STATUS](reports/STATUS.md) / [検証報告](reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
+> 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
 ## 直接読む
 
@@ -10,7 +10,7 @@
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
 - [用語集](book/glossary.md) / [一次情報](book/references.md)
-- [引き継ぎ](HANDOFF.md) / [Hostinger VM移行](book/setup/hostinger.md) / [貢献方法](CONTRIBUTING.md)
+- [引き継ぎ](HANDOFF.md) / [Hostinger VM移行](doc/setup/hostinger.md) / [貢献方法](CONTRIBUTING.md)
 
 GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTMLはダウンロードしたファイルをブラウザで開くか、下記のローカルサーバで表示する。GitHubの通常のHTMLファイル画面はスライド実行環境ではない。ZIPは必須ではない。
 
@@ -27,11 +27,11 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 ```sh
 cd /opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra
-python3 examples/python/basics.py
+python3 src/Python/examples/basics.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-`http://127.0.0.1:8000/slides/index.html` を開く。遠隔VMにはSSHトンネルで接続する。[移行手順](book/setup/hostinger.md)を参照。
+`http://127.0.0.1:8000/slides/index.html` を開く。遠隔VMにはSSHトンネルで接続する。[移行手順](doc/setup/hostinger.md)を参照。
 
 `basics.py` はPython標準ライブラリだけでRC回路のEuler解と解析解を比較し、`data/basics/basics.csv` と `basics.svg` を生成する。これはModelicaシミュレータの実行ではない。初期設定では最大電圧誤差約0.00371 Vとなる。
 
@@ -51,7 +51,7 @@ python3 scripts/build_slides.py
 python3 scripts/build_catalog.py build
 ```
 
-Linuxディストリビューションによってはvenv/ensurepipが別パッケージ。導入権限がない場合は [実行記録](reports/integration-validation.md) の代替手順と、VM管理者が用意するPython環境を検討する。システムPythonへ無条件にpip導入しない。
+Linuxディストリビューションによってはvenv/ensurepipが別パッケージ。導入権限がない場合は [実行記録](doc/reports/integration-validation.md) の代替手順と、VM管理者が用意するPython環境を検討する。システムPythonへ無条件にpip導入しない。
 
 ## 検証の入口
 
@@ -59,7 +59,7 @@ Linuxディストリビューションによってはvenv/ensurepipが別パッ�
 sh scripts/setup.sh
 PYTHON=.venv/bin/python sh scripts/validate_all.sh
 python3 scripts/validate_repository.py
-cargo test --manifest-path examples/rust/Cargo.toml --locked
+cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 ```
 
 コアと任意FMI/SSP/browserを分離し、要求したテストがskipになった場合は成功と扱わない。素の `unittest discover` は任意テストも列挙するため、依存がないとskipを含む。以下はFMPy固定依存を導入した仮想環境で、信頼済み公式FMUを取得して実行する任意手順。
@@ -68,27 +68,27 @@ cargo test --manifest-path examples/rust/Cargo.toml --locked
 .venv/bin/python -m pip install -r requirements-fmi.txt
 python3 scripts/fetch_reference_fmu.py
 REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python scripts/validate_all.py --fmi --ssp
-.venv/bin/python examples/ssp/build_ssp.py data/cache/fmi-ssp/two-feedthrough.ssp
-.venv/bin/python examples/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two-feedthrough.ssp
-REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path examples/rust/Cargo.toml --locked -- --include-ignored
+.venv/bin/python src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two-feedthrough.ssp
+.venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two-feedthrough.ssp
+REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --include-ignored
 ```
 
 C製熱FMU（FMI group）は `cc` で生成し、BACnet/KNX loopbackは別venvで実行する。
 
 ```sh
-.venv/bin/python examples/fmi/thermal-native/build.py
-.venv/bin/python examples/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu data/thermal-native
-uv venv .venv-protocols && uv pip install --python .venv-protocols/bin/python -r scripts/requirements-slides.txt -r examples/controls/requirements-protocols.txt
+.venv/bin/python src/C/thermal-fmu/build.py
+.venv/bin/python src/Python/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu data/thermal-native
+uv venv .venv-protocols && uv pip install --python .venv-protocols/bin/python -r scripts/requirements-slides.txt -r src/Python/controls/requirements-protocols.txt
 .venv-protocols/bin/python scripts/validate_all.py --protocols
 ```
 
-SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。OpenModelicaでの設備FMU生成は未実行。[検証報告](reports/validation.md)で実行コマンド・日時・版・制約を確認する。
+SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。OpenModelicaでの設備FMU生成は未実行。[検証報告](doc/reports/validation.md)で実行コマンド・日時・版・制約を確認する。
 
 ## 総合演習・移行
 
 ```sh
-python3 examples/python/hvac_capstone.py data/hvac
-python3 examples/python/parameter_sweep.py data/hvac/sweep.csv
+python3 src/Python/examples/hvac_capstone.py data/hvac
+python3 src/Python/examples/parameter_sweep.py data/hvac/sweep.csv
 python3 scripts/handoff.py verify
 ```
 

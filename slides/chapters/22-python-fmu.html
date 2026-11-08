@@ -7,18 +7,18 @@
   C --&gt; D[残差・範囲の確認]
 </code></pre>
 <p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
-</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../examples/fmi/feedthrough_input.csv">入力CSV</a>はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して<code>doStep</code>、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する<a href="../../tests/test_integration_fmu_runner.py">テスト</a>。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。</p>
+</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../data/fmi/feedthrough_input.csv">入力CSV</a>はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して<code>doStep</code>、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する<a href="../../tests/test_integration_fmu_runner.py">テスト</a>。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。</p>
 <pre><code class="language-sh">REFERENCE_FMU=&quot;$PWD/data/cache/fmi-ssp/Feedthrough.fmu&quot; .venv-integration/bin/python -m unittest tests.test_integration_fmu_runner -v
 </code></pre>
 <p>501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。</p>
-</section><section class="slide" id="slide-6" aria-label="OMPython と掃引"><h2>OMPython と掃引</h2><p><a href="../../examples/python/ompython_example.py">OMPython最小呼出</a> は <code>OMCSessionZMQ</code> を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。<code>python3 examples/python/ompython_example.py</code> で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。</p>
-<p><a href="../../examples/python/parameter_sweep.py">掃引</a> は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。</p>
-<pre><code class="language-sh">python3 examples/python/parameter_sweep.py /tmp/sweep.csv
+</section><section class="slide" id="slide-6" aria-label="OMPython と掃引"><h2>OMPython と掃引</h2><p><a href="../../src/Python/examples/ompython_example.py">OMPython最小呼出</a> は <code>OMCSessionZMQ</code> を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。<code>python3 src/Python/examples/ompython_example.py</code> で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。</p>
+<p><a href="../../src/Python/examples/parameter_sweep.py">掃引</a> は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。</p>
+<pre><code class="language-sh">python3 src/Python/examples/parameter_sweep.py /tmp/sweep.csv
 </code></pre>
 <p>4行のうち3行は <code>ok</code>、負の抵抗は <code>error</code> と理由を記録し、エネルギー欄は空。失敗をゼロ値と混同しない。出力先への書込権限がなければ作業可能なパスを選ぶ。</p>
 </section><section class="slide" id="slide-7" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上記テストを実行。依存FMPyとreference FMUが必要で、環境変数がない場合はスキップする。</p>
 </section><section class="slide" id="slide-8" aria-label="エラーと対処"><h2>エラーと対処</h2><p>入力名がFMU定義と異なると入力されない。時刻の重複・逆順・非有限値はrunnerが拒否する。</p>
 </section><section class="slide" id="slide-9" aria-label="演習"><h2>演習</h2><p>入力時刻が逆順なら？ ヒント: 対象の入力と符号を上の定義に戻す。</p>
 </section><section class="slide" id="slide-10" aria-label="解答・評価"><h2>解答・評価</h2><p>呼出前の検証でValueErrorとし、結果を作らない。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: FMPy 0.3.26。一次情報: https://fmpy.readthedocs.io/en/latest/ 。取得状態は<a href="../../reports/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../reports/integration-validation.md">検証記録</a>。</p>
+</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: FMPy 0.3.26。一次情報: https://fmpy.readthedocs.io/en/latest/ 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="21-fmu-export.html">前の章</a> <a href="23-rust.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -10,10 +10,10 @@
 </section><section class="slide" id="slide-3" aria-label="初級コース"><h2>初級コース</h2><p>03〜08章で変数と接続を学び、RC回路の電圧を解析解と比較します。コンデンサは電荷を蓄え、変化の遅さを生みます。</p>
 </section><section class="slide" id="slide-4" aria-label="実務コース"><h2>実務コース</h2><p>09〜16章で媒体や境界条件を選び、モデルの目的と粒度を決めます。仕様値・入力の単位・妥当範囲を必ず記録します。</p>
 </section><section class="slide" id="slide-5" aria-label="研究コース"><h2>研究コース</h2><p>数値誤差、感度、不確かさを分け、基準モデルと比較してください。複雑な連成の前に単独系の保存則を検証します。</p>
-</section><section class="slide" id="slide-6" aria-label="具体例と実行"><h2>具体例と実行</h2><p><a href="../../examples/python/basics.py">解析解比較のPython</a>を <code>python3 examples/python/basics.py</code> で実行します。<code>data/basics/basics.csv</code> とSVGが生成され、最大誤差が表示されます。Modelica側は<a href="../../examples/modelica/ModelicaLearningJP/package.mo">パッケージ</a>です。</p>
+</section><section class="slide" id="slide-6" aria-label="具体例と実行"><h2>具体例と実行</h2><p><a href="../../src/Python/examples/basics.py">解析解比較のPython</a>を <code>python3 src/Python/examples/basics.py</code> で実行します。<code>data/basics/basics.csv</code> とSVGが生成され、最大誤差が表示されます。Modelica側は<a href="../../src/Modelica/ModelicaLearningJP/package.mo">パッケージ</a>です。</p>
 </section><section class="slide" id="slide-7" aria-label="つまずきと対処"><h2>つまずきと対処</h2><p><code>python3: can't open file</code> はリポジトリ直下以外からの実行が原因になり得ます。作業ディレクトリを確認してください。Modelicaの実行には別途ツールと対応するライブラリが必要です。</p>
-</section><section class="slide" id="slide-8" aria-label="演習と解答"><h2>演習と解答</h2><p><a href="../../exercises/01.md">演習01</a>。なぜ複雑なモデルから始めないのか、予測と観測の観点で答えてください。解答例は演習ファイルにあります。</p>
+</section><section class="slide" id="slide-8" aria-label="演習と解答"><h2>演習と解答</h2><p><a href="../../book/exercises/01.md">演習01</a>。なぜ複雑なモデルから始めないのか、予測と観測の観点で答えてください。解答例は演習ファイルにあります。</p>
 </section><section class="slide" id="slide-9" aria-label="制約と出典"><h2>制約と出典</h2><p>確認日 2026-11-05 UTC。言語は仕様3.6の説明を参照します。シミュレータ固有の対応は別に確認してください。一次資料: [1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
 <h3>手を動かす読み方：予測→計算→比較</h3>
-<p>RCの入力を1 Vとすると、時定数1 s、1秒後の予測は約0.632 Vです。リポジトリ直下で <code>python3 examples/python/basics.py --output /tmp/modelica-basics</code> とし、<code>/tmp/modelica-basics/basics.csv</code> の1秒の行を比較します。数値解が解析解に近いことを確認し、差を誤差として記録します。曲線だけではモデルの妥当性や実機の正しさは証明できません。出力先は既存の同名CSV/SVGを上書きします。</p>
+<p>RCの入力を1 Vとすると、時定数1 s、1秒後の予測は約0.632 Vです。リポジトリ直下で <code>python3 src/Python/examples/basics.py --output /tmp/modelica-basics</code> とし、<code>/tmp/modelica-basics/basics.csv</code> の1秒の行を比較します。数値解が解析解に近いことを確認し、差を誤差として記録します。曲線だけではモデルの妥当性や実機の正しさは証明できません。出力先は既存の同名CSV/SVGを上書きします。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button> <a href="02-environment.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

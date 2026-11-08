@@ -14,5 +14,5 @@ class SSPOfflineTest(unittest.TestCase):
             archive = Path(d) / 'broken.ssp'
             with zipfile.ZipFile(archive, 'w') as z:
                 z.writestr('SystemStructure.ssd', '<broken/>')
-            p = subprocess.run([sys.executable, 'examples/ssp/build_ssp.py', '--validate', str(archive)], cwd=ROOT, capture_output=True)
+            p = subprocess.run([sys.executable, 'src/Python/ssp/build_ssp.py', '--validate', str(archive)], cwd=ROOT, capture_output=True)
             self.assertNotEqual(p.returncode, 0)

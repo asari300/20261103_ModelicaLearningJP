@@ -19,7 +19,7 @@ flowchart LR
 PIDは飽和を悪化させる積分更新を停止。Thermostatは下限以下でON、上限以上でOFF、中間は前状態維持。MPCは0/1候補から1刻み先偏差二乗が小さい方を選ぶ限定例。
 
 ## 実装と読解
-[PID等](../../examples/controls/extended.py) の `PID`, `Thermostat`, `mpc`、`control_step` を読む。これは設備制御ではない。
+[PID等](../../src/Python/controls/extended.py) の `PID`, `Thermostat`, `mpc`、`control_step` を読む。これは設備制御ではない。
 
 ## 実行と期待結果
 `python3 -m unittest discover -s tests -p test_controls_extended.py -v`。飽和・手動・stale・状態とMPCを含む5件成功。
@@ -31,10 +31,10 @@ PIDはゲインや積分飽和、状態機械は切替頻度、MPCは予測モ�
 測定値NaN、age>10 s、未知modeはPID出力0。安全出力の0が実設備で安全とは限らないため、このコードを流用しない。
 
 ## 演習・ヒント
-下限19、上限21 ℃で18→20→22→20 ℃と変化。初期OFF時の状態は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../../exercises/28-controls.md)。
+下限19、上限21 ℃で18→20→22→20 ℃と変化。初期OFF時の状態は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../exercises/28-controls.md)。
 
 ## 解答・評価基準
 1→1→0→0。境界内では前状態を保持し、チャタリングを抑える。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC。一次資料: https://specification.modelica.org/。実行範囲と制約は[検証記録](../../reports/controls-cfd-validation.md)。
+確認日2026-11-05 UTC。一次資料: https://specification.modelica.org/。実行範囲と制約は[検証記録](../../doc/reports/controls-cfd-validation.md)。

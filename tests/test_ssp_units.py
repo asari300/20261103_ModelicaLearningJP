@@ -14,7 +14,7 @@ class SSPUnitsTest(unittest.TestCase):
     def test_explicit_dimensionless_unit_is_accepted_when_matching(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'dimensionless.ssp'
-            cmd = [sys.executable, 'examples/ssp/build_ssp.py']
+            cmd = [sys.executable, 'src/Python/ssp/build_ssp.py']
             subprocess.run(cmd + [str(path)], cwd=ROOT, check=True, capture_output=True)
             with zipfile.ZipFile(path) as z:
                 contents = {n: z.read(n) for n in z.namelist()}
@@ -39,7 +39,7 @@ class SSPUnitsTest(unittest.TestCase):
     def test_rejects_connection_between_different_units(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'test.ssp'
-            cmd = [sys.executable, 'examples/ssp/build_ssp.py']
+            cmd = [sys.executable, 'src/Python/ssp/build_ssp.py']
             subprocess.run(cmd + [str(path)], cwd=ROOT, check=True, capture_output=True)
             with zipfile.ZipFile(path) as z:
                 contents = {n: z.read(n) for n in z.namelist()}
@@ -65,7 +65,7 @@ class SSPUnitsTest(unittest.TestCase):
     def test_rejects_unit_claim_on_unit_unspecified_fmu_connector(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'test.ssp'
-            cmd = [sys.executable, 'examples/ssp/build_ssp.py']
+            cmd = [sys.executable, 'src/Python/ssp/build_ssp.py']
             subprocess.run(cmd + [str(path)], cwd=ROOT, check=True, capture_output=True)
             with zipfile.ZipFile(path) as z:
                 contents = {n: z.read(n) for n in z.namelist()}

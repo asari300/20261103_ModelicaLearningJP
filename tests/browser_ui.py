@@ -44,7 +44,7 @@ class BrowserUI(unittest.TestCase):
         self.assertGreater(size['width'], 100, size)
         self.assertGreater(size['height'], 30, size)
         self.assertGreater(size['labels'], 0, size)
-        artifacts = ROOT / 'reports/browser-artifacts'
+        artifacts = ROOT / 'doc/reports/browser-artifacts'
         artifacts.mkdir(parents=True, exist_ok=True)
         svg.scroll_into_view_if_needed()
         page.screenshot(path=str(artifacts / 'diagram-desktop.png'))
@@ -136,7 +136,7 @@ class BrowserUI(unittest.TestCase):
         page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
         page.emulate_media(media='print')
         for diagram in page.locator('.mermaid').all(): self.assert_diagram_dimensions(diagram)
-        artifacts = ROOT / 'reports/browser-artifacts'
+        artifacts = ROOT / 'doc/reports/browser-artifacts'
         artifacts.mkdir(parents=True, exist_ok=True)
         page.pdf(path=str(artifacts / 'four-diagrams-print.pdf'), print_background=True)
         page.screenshot(path=str(artifacts / 'four-diagrams-print.png'), full_page=True)
@@ -174,7 +174,7 @@ class BrowserUI(unittest.TestCase):
         for definition in ['flowchart LR\n A-->B', 'sequenceDiagram\n A->>B: Hi', 'stateDiagram-v2\n [*] --> A', 'classDiagram\n class A']:
             self.assertTrue(page.evaluate('(s) => mermaid.parse(s).then(() => true)', definition))
         self.assertEqual(errors, [])
-        artifacts = ROOT / 'reports/browser-artifacts'
+        artifacts = ROOT / 'doc/reports/browser-artifacts'
         artifacts.mkdir(parents=True, exist_ok=True)
         page.emulate_media(media='screen')
         page.screenshot(path=str(artifacts / 'desktop.png'), full_page=True)

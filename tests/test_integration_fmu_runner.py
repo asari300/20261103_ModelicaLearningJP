@@ -6,7 +6,7 @@ class FMUTest(unittest.TestCase):
     def test_reference_feedthrough(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"result.csv"
-            subprocess.run([sys.executable,str(ROOT/"examples/python/fmu_run.py"),os.environ["REFERENCE_FMU"],str(ROOT/"examples/fmi/feedthrough_input.csv"),str(out),"Float64_continuous_output"],check=True)
+            subprocess.run([sys.executable,str(ROOT/"src/Python/examples/fmu_run.py"),os.environ["REFERENCE_FMU"],str(ROOT/"data/fmi/feedthrough_input.csv"),str(out),"Float64_continuous_output"],check=True)
             self.assertTrue(out.exists())
             self.assertTrue(out.with_suffix(".svg").exists())
             import csv

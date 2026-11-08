@@ -5,14 +5,14 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('foam_field', ROOT / 'examples/openfoam/field_adapter.py')
+spec = importlib.util.spec_from_file_location('foam_field', ROOT / 'src/Python/openfoam/field_adapter.py')
 m = importlib.util.module_from_spec(spec)
 
 class FieldTests(unittest.TestCase):
     def test_exchange_conserves_and_preserves_other_patch(self):
         spec.loader.exec_module(m)
         with tempfile.TemporaryDirectory() as d:
-            shutil.copytree(ROOT / 'examples/openfoam/fixtures/synthetic-field', Path(d) / 'case')
+            shutil.copytree(ROOT / 'src/OpenFOAM/fixtures/synthetic-field', Path(d) / 'case')
             case = Path(d) / 'case'
             before = (case / '5/T').read_text()
             result = m.exchange(case, '5/wallHeatFlux', '5/T', patch='cold', areas=[2, 3], area_unit='m2', step=0, time_s=5, dt_s=5, temperature_k=300, capacity_j_k=100)
@@ -23,7 +23,7 @@ class FieldTests(unittest.TestCase):
     def test_uniform_flux_and_rejections(self):
         spec.loader.exec_module(m)
         with tempfile.TemporaryDirectory() as d:
-            shutil.copytree(ROOT / 'examples/openfoam/fixtures/synthetic-field', Path(d) / 'case')
+            shutil.copytree(ROOT / 'src/OpenFOAM/fixtures/synthetic-field', Path(d) / 'case')
             case = Path(d) / 'case'; flux = case / '5/wallHeatFlux'; target = case / '5/T'
             original = flux.read_text(); before = target.read_text()
             kwargs = dict(patch='cold', areas=[2, 3], area_unit='m2', step=0, time_s=5, dt_s=5, temperature_k=300, capacity_j_k=100)
@@ -51,8 +51,8 @@ class FieldTests(unittest.TestCase):
         for dt in (1, .5, .25):
             with tempfile.TemporaryDirectory() as d:
                 case = Path(d); temperature = 300
-                base = (ROOT / 'examples/openfoam/fixtures/synthetic-field/5/T').read_text()
-                flux = (ROOT / 'examples/openfoam/fixtures/synthetic-field/5/wallHeatFlux').read_text()
+                base = (ROOT / 'src/OpenFOAM/fixtures/synthetic-field/5/T').read_text()
+                flux = (ROOT / 'src/OpenFOAM/fixtures/synthetic-field/5/wallHeatFlux').read_text()
                 for step in range(int(5/dt)):
                     name = format((step+1)*dt, 'g'); folder = case/name; folder.mkdir()
                     (folder/'T').write_text(base.replace('location "5"', 'location "%s"' % name).replace('value uniform 300;', 'value uniform %s;' % temperature))
@@ -67,7 +67,7 @@ class FieldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / 'copy'
             env = dict(os.environ, PATH='')
-            result = subprocess.run([sys.executable, str(ROOT / 'examples/openfoam/run_field.py'), str(target)], capture_output=True, text=True, env=env)
+            result = subprocess.run([sys.executable, str(ROOT / 'src/Python/openfoam/run_field.py'), str(target)], capture_output=True, text=True, env=env)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('foamRun', result.stderr)
             self.assertFalse(target.exists())

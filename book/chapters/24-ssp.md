@@ -19,12 +19,12 @@ flowchart LR
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
-[SSD](../../examples/ssp/SystemStructure.ssd)でfirst出力をsecond入力へ接続し、[SSV](../../examples/ssp/resources/parameters.ssv)の`gainSetting`を[SSM](../../examples/ssp/resources/mapping.ssm)でfirstの`Float64_fixed_parameter`に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。
+[SSD](../../src/Python/ssp/SystemStructure.ssd)でfirst出力をsecond入力へ接続し、[SSV](../../src/Python/ssp/resources/parameters.ssv)の`gainSetting`を[SSM](../../src/Python/ssp/resources/mapping.ssm)でfirstの`Float64_fixed_parameter`に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。
 
 ```sh
 python3 scripts/fetch_reference_fmu.py
-python3 examples/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
-.venv-integration/bin/python examples/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
+python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
+.venv-integration/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 ```
 独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。
 
@@ -41,4 +41,4 @@ python3 examples/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
 SystemStructure.ssd。 根拠と単位を説明できたかを評価する。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC、対象: SSP 2.0。一次情報: https://ssp-standard.org/docs/2.0/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+確認日2026-11-05 UTC、対象: SSP 2.0。一次情報: https://ssp-standard.org/docs/2.0/ 。取得状態は[出典台帳](../../doc/research/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../doc/reports/integration-validation.md)。

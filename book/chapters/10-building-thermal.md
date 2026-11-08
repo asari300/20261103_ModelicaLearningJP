@@ -1,7 +1,7 @@
 # 建物の熱と室温制御
 
 ## 目標と前提
-45分。08章の熱容量を室内に見立て、外皮・内部負荷・気象を加えるときの仮定を説明します。例は[RoomControl](../../examples/modelica/ModelicaLearningJP/package.mo)です。
+45分。08章の熱容量を室内に見立て、外皮・内部負荷・気象を加えるときの仮定を説明します。例は[RoomControl](../../src/Modelica/ModelicaLearningJP/package.mo)です。
 
 ## 一室モデル
 室温T [K]、外気温Tout [K]、熱容量C [J/K]、熱貫流G [W/K]とすると `C*der(T)=G*(Tout-T)+Q` です。Q [W]は暖房など室内に加わる熱です。
@@ -27,10 +27,10 @@ stateDiagram-v2
 C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。
 
 ## 実行と期待結果
-OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測しますが、この環境では未実行でありグラフは未確認です。Pythonの[RC比較](../../examples/python/basics.py)は一次遅れの別例です。
+OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測しますが、この環境では未実行でありグラフは未確認です。Pythonの[RC比較](../../src/Python/examples/basics.py)は一次遅れの別例です。
 
 ## 限界と演習
-室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。[演習10](../../exercises/10.md)で時定数を求めます。
+室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。[演習10](../exercises/10.md)で時定数を求めます。
 
 ## 版と出典
 確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照しますが、例は未実行です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。

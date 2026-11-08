@@ -37,7 +37,7 @@ flowchart LR
 
 2つの流入が 1 kg/s と 3 kg/s の非反応混合器の流出量は？
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../../exercises/18-fossee.md)。
+ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/18-fossee.md)。
 
 ## 解答・評価基準
 
@@ -57,7 +57,7 @@ Textbook Companionは標準教科書の解答例をOpenModelicaコードに移�
 |Fluid Mechanics — Frank M. White|2019|09章の圧力と流量、仮定した密度を照合する|
 |Fundamentals Of Engineering Thermodynamics — Moranほか|2021|15章のエネルギー収支/冷媒物性へ進む|
 
-一覧の完了年は書籍の出版年やOpenModelica対応版ではない。[35] 各書籍リンクから対象例を選び、元の問題番号・入力・単位・媒体・実行環境を記録する。最初の比較対象には [本教材の熱容量例](../../examples/modelica/ModelicaLearningJP/package.mo) と [Python検算](../../examples/python/basics.py) を使える。定常熱移動の式と過渡熱容量の式を同じ問題と思い込まない。
+一覧の完了年は書籍の出版年やOpenModelica対応版ではない。[35] 各書籍リンクから対象例を選び、元の問題番号・入力・単位・媒体・実行環境を記録する。最初の比較対象には [本教材の熱容量例](../../src/Modelica/ModelicaLearningJP/package.mo) と [Python検算](../../src/Python/examples/basics.py) を使える。定常熱移動の式と過渡熱容量の式を同じ問題と思い込まない。
 
 一覧ページのフッターにはCC BY-SA 4.0表示と、FOSSEEロゴ・関連画像について無許諾利用を禁じる別通知がある。[35] この表示だけからダウンロードコード・書籍本文・ロゴに一律の再利用許可があるとは判断せず、個別配布物のLICENSE/著作権表示も読む。本リポジトリには第三者の問題本文・コードを転載していない。
 

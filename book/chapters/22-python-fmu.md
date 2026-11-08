@@ -19,7 +19,7 @@ flowchart LR
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
-[入力CSV](../../examples/fmi/feedthrough_input.csv)はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して`doStep`、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する[テスト](../../tests/test_integration_fmu_runner.py)。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。
+[入力CSV](../../data/fmi/feedthrough_input.csv)はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して`doStep`、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する[テスト](../../tests/test_integration_fmu_runner.py)。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。
 
 ```sh
 REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv-integration/bin/python -m unittest tests.test_integration_fmu_runner -v
@@ -27,12 +27,12 @@ REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv-integration/bin/py
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
 ## OMPython と掃引
-[OMPython最小呼出](../../examples/python/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。`python3 examples/python/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
+[OMPython最小呼出](../../src/Python/examples/ompython_example.py) は `OMCSessionZMQ` を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要で、本環境では omc 不在のため実行未検証。`python3 src/Python/examples/ompython_example.py` で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。
 
-[掃引](../../examples/python/parameter_sweep.py) は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。
+[掃引](../../src/Python/examples/parameter_sweep.py) は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。
 
 ```sh
-python3 examples/python/parameter_sweep.py /tmp/sweep.csv
+python3 src/Python/examples/parameter_sweep.py /tmp/sweep.csv
 ```
 
 4行のうち3行は `ok`、負の抵抗は `error` と理由を記録し、エネルギー欄は空。失敗をゼロ値と混同しない。出力先への書込権限がなければ作業可能なパスを選ぶ。
@@ -50,4 +50,4 @@ python3 examples/python/parameter_sweep.py /tmp/sweep.csv
 呼出前の検証でValueErrorとし、結果を作らない。 根拠と単位を説明できたかを評価する。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC、対象: FMPy 0.3.26。一次情報: https://fmpy.readthedocs.io/en/latest/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+確認日2026-11-05 UTC、対象: FMPy 0.3.26。一次情報: https://fmpy.readthedocs.io/en/latest/ 。取得状態は[出典台帳](../../doc/research/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../doc/reports/integration-validation.md)。

@@ -49,7 +49,7 @@ class ReproducibilityTest(unittest.TestCase):
     def test_capstone_cli_writes_deterministic_physical_results(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
-            cmd = [sys.executable, str(ROOT / 'examples/python/hvac_capstone.py'), str(out)]
+            cmd = [sys.executable, str(ROOT / 'src/Python/examples/hvac_capstone.py'), str(out)]
             subprocess.run(cmd, check=True, capture_output=True, text=True)
             with (out / 'hvac_timeseries.csv').open() as f:
                 rows = list(csv.DictReader(f))

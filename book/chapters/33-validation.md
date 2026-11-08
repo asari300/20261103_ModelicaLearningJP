@@ -20,7 +20,7 @@ flowchart LR
 有限差分感度はS≈(y(p+δ)−y(p−δ))/(2δ)、単位は出力単位/パラメータ単位。センサ校正誤差、時刻ずれとモデル誤差を分け、入力分布を仮定して複数回評価する。乱数ならseedも保存。
 
 ## 実装と読解
-[estimate_gain](../../examples/controls/learning.py)、[2lump解析解との収束](../../tests/test_cfd_coupling.py)。後者はCFDの検証ではない。
+[estimate_gain](../../src/Python/controls/learning.py)、[2lump解析解との収束](../../tests/test_cfd_coupling.py)。後者はCFDの検証ではない。
 
 ## 実行と期待結果
 `python3 -m unittest discover -s tests -p test_cfd_coupling.py -v` と `python3 -m unittest discover -s tests -p test_controls_learning.py -v`。熱保存とstep細分での誤差減少、利得計算の各試験が通る。
@@ -32,10 +32,10 @@ flowchart LR
 dt≤0、電力≤0や非有限入力はValueError。無励振データは利得を同定できず、熱損失を無視した推定も一般には偏る。
 
 ## 演習・ヒント
-20→22 ℃、2 s、1 Wでの利得と、測定温度差±0.2 Kに基づく範囲は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../../exercises/33-validation.md)。
+20→22 ℃、2 s、1 Wでの利得と、測定温度差±0.2 Kに基づく範囲は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../exercises/33-validation.md)。
 
 ## 解答・評価基準
 g=1 K/(W s)。温度差を1.8〜2.2 Kと置けば0.9〜1.1 K/(W s)。これは指定した誤差幅のみで、損失・電力誤差は含まない。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC。一次資料: https://www.bipm.org/en/committees/jc/jcgm/publications。実行範囲と制約は[検証記録](../../reports/controls-cfd-validation.md)。
+確認日2026-11-05 UTC。一次資料: https://www.bipm.org/en/committees/jc/jcgm/publications。実行範囲と制約は[検証記録](../../doc/reports/controls-cfd-validation.md)。

@@ -25,10 +25,10 @@ flowchart LR
 未知数が式より多ければ自由度が残り、少なければ矛盾の可能性があります。ただし数が同じでも式が独立とは限りません。まず境界条件と基準電位を点検します。
 
 ## 実行と予測
-[FluidCircuit](../../examples/modelica/ModelicaLearningJP/package.mo)は二つの圧力境界を管につなぎます。MSLとOpenModelicaがある環境で実行した場合、高圧側から低圧側への流れを予想します。ここではModelica実行未検証です。
+[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo)は二つの圧力境界を管につなぎます。MSLとOpenModelicaがある環境で実行した場合、高圧側から低圧側への流れを予想します。ここではModelica実行未検証です。
 
 ## エラーと演習
-構造特異の診断では、未接続端子や基準値の欠落を調べます。[演習04](../../exercises/04.md)で独立式を数え、解答を確認します。
+構造特異の診断では、未接続端子や基準値の欠落を調べます。[演習04](../exercises/04.md)で独立式を数え、解答を確認します。
 
 ## 版と出典
 確認日 2026-11-05 UTC。説明は言語仕様3.6、例はMSL 4.0.0を想定し、ツール互換性は未実行です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。

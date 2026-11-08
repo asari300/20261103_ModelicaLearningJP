@@ -24,20 +24,21 @@ GlobeMode の `src/<言語>/`・`doc/`・`log/` を採り、教材は `book/` �
 ```text
 CLAUDE.md                    作業ルール（GlobeMode 準拠）
 README.md HANDOFF.md FILES.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md
-book/                        教材の本文（旧 docs/ と exercises/）
+book/                        教材の本文（旧 docs/ と exercises/。S002・S004 で実施済み）
   chapters/ exercises/ glossary.md index.md references.md
 slides/                      生成済み HTML・共通 CSS/JS・Mermaid（変更なし）
 catalog/                     ライブラリカタログ（変更なし）
 src/
-  Python/mlj/                旧 examples/{python,controls,openfoam/*.py,ssp/build_ssp.py}。import 可能な 1 パッケージ
+  Python/                    旧 examples/{python,controls,openfoam/*.py,ssp}（S004 で実施済み。パッケージ化はしていない）
+    examples/ controls/ openfoam/ ssp/    ssp/ は build_ssp.py が自分のフォルダの SystemStructure.ssd と resources/ を読むので一緒に置いた（src/SSP/ は作らない）
   Rust/fmi-feedthrough/      旧 examples/rust
   C/thermal-fmu/             旧 examples/fmi/thermal-native（C 製 1R1C FMU）
-  Modelica/                  旧 examples/modelica, modelica-external, fmi/ThermalPlant.mo, export.mos, rumoca/Decay.mo
-  OpenFOAM/                  旧 examples/openfoam/{solid-slab,fixtures}（ケースと fixture。コードは Python 側）
+  Modelica/                  ModelicaLearningJP/ ThermalPlant/（旧 fmi/ThermalPlant.mo, export.mos）external/（旧 modelica-external）rumoca/
+  OpenFOAM/                  solid-slab/ fixtures/（ケースと fixture。コードは Python/openfoam）
   Julia/ Gleam/ Elixir/ Zig/ Go/   新規。各 1 例と README。ロジックは Python/Rust/C に置き、薄く呼ぶ
 scripts/                     生成・検証・引き継ぎ（パスを更新）
 tests/                       そのまま。import 先だけ更新
-data/                        そのまま（合成 CSV/SVG）
+data/                        合成 CSV/SVG。data/fmi/ に旧 examples/fmi/feedthrough_* を移した
 handoff/                     manifest / patch（そのまま）
 doc/                         開発文書（GlobeMode 流）
   plan/rebuild.md            この文書
@@ -46,8 +47,8 @@ doc/                         開発文書（GlobeMode 流）
   yomiyasu/                  推敲のビフォー/アフター（冒頭に版・モデル・effort）
   audit/                     監査報告
   research/                  調査（旧 reports/sources-*.json, research-*.md）
-  reports/                   検証報告（旧 reports/ の残り。STATUS・validation・REQUIREMENTS）
-  setup/                     旧 docs/setup/hostinger.md
+  reports/                   検証報告（旧 reports/ の残り。STATUS・validation・REQUIREMENTS、ui-evidence/）
+  setup/                     旧 docs/setup/hostinger.md（S004 で book/setup/ から移動）
 log/work/ log/sessions/ log/review/
 ```
 
@@ -76,8 +77,8 @@ log/work/ log/sessions/ log/review/
 | S001 | 現状確認、計画、CLAUDE.md、ADR-0001、`main` 作成、worktree、全体監査 | 親 + 監査（Opus/medium, `ponytail-audit`） | この文書と `doc/audit/` の報告がコミットされる |
 | S002 | `docs/` → `book/` の改名（ユーザー指示 2026-11-08）。参照の更新、`build_slides.py` の再生成、manifest の再生成 | Sonnet/high 1 本 | core 46 件が改名の前後で同数、`validate_repository.py` 0 errors、相対リンク切れ 0 |
 | S003 | エージェント基盤の移植: `start-session` / `finish-session` / `session-docs` スキル、`check_docs.py`、セッション記録フック、`.claude/settings.json` | Sonnet/high 1 本 | `python3 -I .claude/skills/session-docs/check_docs.py` が通る |
-| S004 | 移動前の片付け（監査 4・10・8: 実行場所に依存する FMI 試験 2 本、古い写し `controls/local.py` の削除、OpenFOAM adapter 4 本を `field_adapter.py` に統合）→ 構造の移動: `git mv` で `src/`・`book/exercises/`・`doc/` へ（`docs/` → `book/` は S002 で済み）。`scripts/`・`tests/`・`slides/` のパス更新。`validate_all.py` core 46 件、`build_slides.py`、`validate_repository.py` 0 errors | Sonnet/high 1 本（直列。load を見て） | 試験の件数が移動前と同じ |
-| S005 | [監査](../audit/2026-11-08-ponytail-audit.md)の指摘の修正（Must 2 件: BACnet loopback の固定ポート、`handoff.py` の root 外実行。Should 10 件）。必ず失敗する試験で再現してから | Sonnet/high、範囲を分けて最大 2 本 | 指摘ごとに試験 1 件 |
+| S004 | 移動前の片付け（監査 4・10: 実行場所に依存する FMI 試験 2 本、古い写し `controls/local.py` の削除。監査 8 の OpenFOAM adapter 統合は S005）→ 構造の移動: `git mv` で `src/`・`book/exercises/`・`doc/` へ（`docs/` → `book/` は S002 で済み）。`scripts/`・`tests/`・`slides/` のパス更新。`validate_all.py` core 42 件（local.py の試験 4 件を除く）、`build_slides.py`、`validate_repository.py` 0 errors | Sonnet/high 1 本（直列。load を見て） | 試験の件数が移動前と同じ |
+| S005 | [監査](../audit/2026-11-08-ponytail-audit.md)の指摘の修正（監査 8: OpenFOAM adapter 4 本を `field_adapter.py` に統合。Must 2 件: BACnet loopback の固定ポート、`handoff.py` の root 外実行。Should 10 件）。必ず失敗する試験で再現してから | Sonnet/high、範囲を分けて最大 2 本 | 指摘ごとに試験 1 件 |
 | S006 | 連携の調査と ADR-0002（preCICE / MuJoCo / FlowDesigner / Isaac / ESP32）。手元で動く最小例を 1 つ以上 | Sonnet/high 1 本 + 調査 1 本 | `doc/research/` に URL と確認日、ADR |
 | S007 | `src/{Julia,Gleam,Elixir,Zig,Go}/` の最小例（`data/basics` の CSV を読んで解析解と比べる、または C の FMU を呼ぶ） | Sonnet/high、最大 2 本並行 | 各言語 1 例が実行できる（道具が無ければ手順と【未確認】） |
 | S008〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
@@ -91,6 +92,7 @@ log/work/ log/sessions/ log/review/
 | --- | --- | --- | --- | --- |
 | 2026-11-08 | S001 | 完了（main にマージ・push） | `main` ブランチ作成、worktree `.git-worktree/s001-rebuild-plan`、この計画、CLAUDE.md、ADR-0001、[監査報告](../audit/2026-11-08-ponytail-audit.md)（Must 2 / Should 10 / Nice 2、約 180 行削減可） | main への `--no-ff` マージと push（主 checkout の README 差分の扱いをユーザーが決めてから） |
 | 2026-11-08 | S002 | 完了（main にマージ・push） | `docs/` → `book/`（`git mv`、40 ファイル）。参照 55 箇所（37 ファイル）を更新。`build_slides.py` と `build_catalog.py` の再生成は差分なし。core 46 件（前後同数）、`validate_repository.py` 0 errors、相対リンク切れ 0 件。[セッション文書](../sessions/S002-docs-to-book/解説書.md) | main への `--no-ff` マージと push |
+| 2026-11-08 | S004 | コミット済み（main 未マージ） | 片付け: FMI 試験 2 本を ROOT 基準にし、`controls/local.py` と試験 4 件を削除（core 46 → 42）。移動: `examples/` `exercises/` `reports/` を 126 ファイル `git mv`（`src/{Python,Rust,C,Modelica,OpenFOAM}`、`book/exercises/`、`doc/{reports,research,setup}/`、`data/fmi/`）。core 42・fmi 9・ssp 5・protocols 7・Rust は移動の前後で同じ、`validate_repository.py` 0 errors、相対リンク切れ 0。[セッション文書](../sessions/S004-src-layout/解説書.md) | main への `--no-ff` マージと push |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

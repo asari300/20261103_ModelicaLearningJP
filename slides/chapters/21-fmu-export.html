@@ -8,14 +8,14 @@
 </code></pre>
 <p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
 </section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p>熱モデルの定常温度は <code>T_ss = Tenv + Q/G</code>、時定数は <code>tau=C/G</code> [s]。定数入力なら <code>T(t)=T_ss+(T(0)-T_ss) exp(-t/tau)</code> と比較できる。温度はK、熱入力QはW、GはW/K、CはJ/K。これらを混ぜて摂氏との差分を絶対温度と扱わない。</p>
-<pre><code class="language-sh">cd examples/fmi
+<pre><code class="language-sh">cd src/Modelica/ThermalPlant
 omc export.mos
 </code></pre>
-<p><a href="../../examples/fmi/ThermalPlant.mo">モデル</a>をFMI 2 CSとして出力する手順。OpenModelicaのインストールと結果の実測は別の検証項目で、出力だけでは解の正しさは証明できない。</p>
+<p><a href="../../src/Modelica/ThermalPlant/ThermalPlant.mo">モデル</a>をFMI 2 CSとして出力する手順。OpenModelicaのインストールと結果の実測は別の検証項目で、出力だけでは解の正しさは証明できない。</p>
 </section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p><code>omc --version</code> の後、上のexportを実施し、生成FMUのmodelDescriptionと定常解・時定数を照合する。</p>
 </section><section class="slide" id="slide-7" aria-label="エラーと対処"><h2>エラーと対処</h2><p><code>omc: command not found</code>はコンパイラ未導入。失敗をFMU生成成功と記録しない。</p>
 </section><section class="slide" id="slide-8" aria-label="演習"><h2>演習</h2><p>Q=100 W、Tenv=293.15 Kの定常温度は？ ヒント: 対象の入力と符号を上の定義に戻す。</p>
 </section><section class="slide" id="slide-9" aria-label="解答・評価"><h2>解答・評価</h2><p>303.15 K。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: OpenModelica版未確認。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は<a href="../../reports/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../reports/integration-validation.md">検証記録</a>。</p>
-</section><section class="slide" id="slide-11" aria-label="C製熱FMUによる再現可能な閉ループ"><h2>C製熱FMUによる再現可能な閉ループ</h2><p>一定入力TEnv=300 K、Q=50 W、C=1000 J/K、G=10 W/K、初期293.15 Kを100秒保持すると、解析解とFMPyの出力が一致する（テストは温度10桁まで）。これは独立C製FMUでありOpenModelica生成物ではない。 <a href="../../examples/fmi/thermal-native/README.md">手順・式と制約</a>、<a href="../../reports/thermal-closed-loop-validation.md">検証記録</a>、<a href="../../data/thermal-native/thermal_closed_loop.csv">CSV</a>、<a href="../../data/thermal-native/thermal_closed_loop.svg">SVG</a>。</p>
+</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: OpenModelica版未確認。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
+</section><section class="slide" id="slide-11" aria-label="C製熱FMUによる再現可能な閉ループ"><h2>C製熱FMUによる再現可能な閉ループ</h2><p>一定入力TEnv=300 K、Q=50 W、C=1000 J/K、G=10 W/K、初期293.15 Kを100秒保持すると、解析解とFMPyの出力が一致する（テストは温度10桁まで）。これは独立C製FMUでありOpenModelica生成物ではない。 <a href="../../src/C/thermal-fmu/README.md">手順・式と制約</a>、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>、<a href="../../data/thermal-native/thermal_closed_loop.csv">CSV</a>、<a href="../../data/thermal-native/thermal_closed_loop.svg">SVG</a>。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="20-fmi.html">前の章</a> <a href="22-python-fmu.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -2,9 +2,9 @@
 .venv/
 .venv-*/
 data/cache/
-reports/browser-artifacts/
-reports/research-evidence/
-reports/apply-*.py
+doc/reports/browser-artifacts/
+doc/research/research-evidence/
+doc/reports/apply-*.py
 __pycache__/
 *.py[cod]
 node_modules/

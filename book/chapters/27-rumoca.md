@@ -21,11 +21,11 @@ flowchart LR
 
 ## 原理と単位
 
-同梱 [Decay.mo](../../examples/rumoca/Decay.mo) は dx/dt=−kx、k=0.1 [1/s]、x(0)=1 のため解析解 x=exp(−0.1t)。
+同梱 [Decay.mo](../../src/Modelica/rumoca/Decay.mo) は dx/dt=−kx、k=0.1 [1/s]、x(0)=1 のため解析解 x=exp(−0.1t)。
 
 ## 手順と期待結果
 
-公式READMEのソースビルド手順を確認し、固定コミットを取得したツリー内から `cargo run -p rumoca -- compile /絶対パス/Decay.mo --model Decay --emit solve-json` を試す。[8] 入力と実行環境は [例](../../examples/rumoca/README.md) にある。
+公式READMEのソースビルド手順を確認し、固定コミットを取得したツリー内から `cargo run -p rumoca -- compile /絶対パス/Decay.mo --model Decay --emit solve-json` を試す。[8] 入力と実行環境は [例](../../src/Modelica/rumoca/README.md) にある。
 
 期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。
 
@@ -37,7 +37,7 @@ flowchart LR
 
 t=10 s の解析値は？ IR成功だけで検証十分か。
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../../exercises/27-rumoca.md)。
+ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/27-rumoca.md)。
 
 ## 解答・評価基準
 

@@ -6,3 +6,4 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S001 | 2026-11-08 | `rebuild-plan`: 現状確認、GlobeMode 流の再構築計画、CLAUDE.md、ADR-0001、`main` 作成、全体監査 | `feature/s001-rebuild-plan` | 完了 | [slides](S001-rebuild-plan/slides.html) | [解説書](S001-rebuild-plan/解説書.md) | [記録](../../log/work/2026-11-08-s001-rebuild-plan.md) |
 | S002 | 2026-11-08 | `docs-to-book`: 教材本文 `docs/` を `book/` に改名、参照の更新と検証 | `feature/s002-docs-to-book` | 完了 | [slides](S002-docs-to-book/slides.html) | [解説書](S002-docs-to-book/解説書.md) | [記録](../../log/work/2026-11-08-s002-docs-to-book.md) |
+| S004 | 2026-11-08 | `src-layout`: `examples/` を `src/<言語>/` へ、`exercises/` を `book/exercises/` へ、`reports/` を `doc/` へ移動 | `feature/s004-src-layout` | 完了（main 未マージ） | [slides](S004-src-layout/slides.html) | [解説書](S004-src-layout/解説書.md) | [記録](../../log/work/2026-11-08-s004-src-layout.md) |

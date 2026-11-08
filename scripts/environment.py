@@ -21,7 +21,7 @@ def version(command):
 
 
 def main():
-    output = Path(sys.argv[1] if len(sys.argv) > 1 else 'reports/environment.json')
+    output = Path(sys.argv[1] if len(sys.argv) > 1 else 'doc/reports/environment.json')
     data = {'time_utc': datetime.now(timezone.utc).isoformat(), 'os': platform.platform(),
             'cpu': platform.processor() or platform.machine(), 'python': sys.version,
             'rustc': version(['rustc', '--version']), 'cargo': version(['cargo', '--version']),

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-spec = importlib.util.spec_from_file_location('coupling', Path(__file__).resolve().parents[1] / 'examples/openfoam/coupling.py')
+spec = importlib.util.spec_from_file_location('coupling', Path(__file__).resolve().parents[1] / 'src/Python/openfoam/coupling.py')
 class CouplingTests(unittest.TestCase):
     def test_file_exchange_conservation_and_dt_sweep(self):
         coupling = importlib.util.module_from_spec(spec); spec.loader.exec_module(coupling)
