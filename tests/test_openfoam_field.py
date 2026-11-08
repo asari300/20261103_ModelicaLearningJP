@@ -42,6 +42,13 @@ class FieldTests(unittest.TestCase):
                 with self.assertRaises(ValueError): call()
                 kwargs[key] = old
             with self.assertRaises(ValueError): m.exchange(case, '../outside', '5/T', **kwargs)
+            with tempfile.TemporaryDirectory() as outside:
+                (case / 'escape').symlink_to(outside, target_is_directory=True)
+                (Path(outside) / 'wallHeatFlux').write_text(flux.read_text())  # exists, so only the escape is rejected
+                with self.assertRaises(ValueError): m.exchange(case, 'escape/wallHeatFlux', '5/T', **kwargs)
+            kwargs['areas'] = [2, -3]
+            with self.assertRaises(ValueError): call()
+            kwargs['areas'] = [2, 3]
             result = call()
             self.assertEqual(result['power_w'], 50)
             self.assertEqual(result['temperature_k'], 302.5)

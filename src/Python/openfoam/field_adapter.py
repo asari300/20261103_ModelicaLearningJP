@@ -1,4 +1,12 @@
-"""Restricted Foundation ASCII scalar-field exchange; trusted, quiescent case only."""
+"""Restricted Foundation ASCII scalar-field exchange; trusted, quiescent case only.
+
+The only CFD <-> 0D exchange in this repository, with one convention:
+- wallHeatFlux is read as Foundation 12 writes it: positive = heat INTO the CFD solid.
+- power_w is the heat flowing into the 0D (external) lump: -sum(q_f * A_f).
+  external_energy_j = power_w * dt_s and cfd_energy_j = -external_energy_j.
+- time_s is the END time of the step: the field files live in the directory named
+  time_s and time_s == (step + 1) * dt_s. The result carries step + 1.
+"""
 import math
 import os
 from pathlib import Path
