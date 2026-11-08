@@ -12,6 +12,7 @@
     "test_openfoam_convergence.py",
     "test_openfoam_coupling_check.py",
     "test_openfoam_field.py",
+    "test_openfoam_precice_check.py",
     "test_openfoam_slab_check.py",
     "test_parameter_sweep.py",
     "test_repository_validation.py",
