@@ -34,14 +34,14 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[package.order](src/Modelica/ModelicaLearningJP/package.order) / [check.mos](src/Modelica/ModelicaLearningJP/check.mos)|パッケージ順序とOpenModelica検査・実行手順|
 |[basics.py](src/Python/examples/basics.py)|Python数値解・解析解・保存則比較|
 |[data/basics/](data/basics/)|基礎例のCSVとSVG。合成計算結果|
-|[外部ライブラリ例](src/Modelica/external/README.md)|Buildings最小ロード例。MSL基礎と分離|
+|[外部ライブラリ例](src/Modelica/external/README.md) / [verify-buildings.mos](src/Modelica/external/verify-buildings.mos) / [verify_buildings.py](src/Modelica/external/verify_buildings.py)|Buildings v12.1.0 の SimpleHouse を CI の OpenModelica で検査・1 日実行し、室温・暖房・エネルギー収支を確かめる（S025）。MSL基礎と分離|
 |[ThermalPlant.mo](src/Modelica/ThermalPlant/ThermalPlant.mo) / [export.mos](src/Modelica/ThermalPlant/export.mos)|設備FMUの生成元とコマンド。CI の `openmodelica` ジョブで FMU を生成・照合（S012、[verify.mos](src/Modelica/verify.mos) / [verify_results.py](src/Modelica/verify_results.py)）|
 |[fmu_run.py](src/Python/examples/fmu_run.py)|FMPyで入力CSVから出力CSV/SVGを得る|
 |[Rust README](src/Rust/fmi-feedthrough/README.md)|Linux x86_64のFMI2 CS raw FFI例、数値例、build/test|
 |[SystemStructure.ssd](src/Python/ssp/SystemStructure.ssd)|2つのFMUの接続構成|
 |[parameters.ssv](src/Python/ssp/resources/parameters.ssv) / [mapping.ssm](src/Python/ssp/resources/mapping.ssm)|SSPパラメータ値と名前割当|
 |[SSP builder](src/Python/ssp/build_ssp.py)|アーカイブ構築/参照検査、任意XSD検証。SSP実行器ではない|
-|[Rumoca例](src/Modelica/rumoca/README.md)|最小Modelica入力。対応と実行は未検証|
+|[Rumoca例](src/Modelica/rumoca/README.md) / [verify_decay.py](src/Modelica/rumoca/verify_decay.py)|最小Modelica入力 Decay.mo を Rumoca v0.10.4 の CLI で解き、解析解と比べる（CI の `rumoca` ジョブ、S025）。大きなモデルは未検証|
 |[controls/extended.py](src/Python/controls/extended.py)|PID・状態機械・1step MPC・安全モック|
 |[controls/modbus_loopback.py](src/Python/controls/modbus_loopback.py)|loopback限定Modbus TCP FC03読取。実設備不可|
 |[controls/learning.py](src/Python/controls/learning.py)|時刻同期・利得推定。模擬優先度は adapters.py に一本化|
@@ -60,7 +60,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 ## 再現・検証・引き継ぎ
 
 - [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
-- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の10ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica・browser）。
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の12ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。
 
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
 - [scripts/build_slides.py](scripts/build_slides.py): 本文から章別HTMLを生成。

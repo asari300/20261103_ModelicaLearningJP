@@ -100,7 +100,8 @@ log/work/ log/sessions/ log/review/
 | S022 | 今日のコードの自己レビュー（`ponytail-review`）と指摘の修正（連成の駆動部が片方の失敗で 10 分待つ、照合の定数の重複） | 親 | 指摘ごとに試験か CI で確かめる |
 | S023 | Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼ぶ例（教材の資産を他の言語から使う） | 親 | CI の lang で解析解と 1e-9 K 以内 |
 | S024 | Elixir・Gleam から C の NIF 経由で熱 FMU を呼ぶ（5 言語すべてで教材の FMU を使える） | 親 | CI の lang で解析解と 1e-9 K 以内 |
-| S025〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S025 | 外部ライブラリ Buildings（`Buildings.Examples.SimpleHouse`）を CI の OpenModelica で実行、時間が残れば Rumoca（`Decay.mo`）も CI で実行（版を固定、基準は結果を見る前に決める） | Sonnet/high 1 本 | CI で SimpleHouse が 1 日実行でき物理の基準を満たす。Rumoca が解析解と一致 |
+| S026〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
@@ -128,11 +129,12 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S017 | 完了（main にマージ・push） | `verify_results.py` に診断（合否に入れない）。run 42460846215: CVODE 版は切り替え前 3e-4 K 以下、切り替えの刻みで −0.042 K、以後 0.903 倍ずつ減衰（植物の係数 0.905）。既定版は陽的オイラーの誤差の形 | 原因の確定（OpenModelica の FMU の実装を読む） |
 | 2026-11-08 | S018 | 完了（main にマージ・push） | `openmodelica` から `precice` へ FMU を artifact で渡し、`run.py` が FMU のパスを受ける。run 42461793763: C 製・Modelica 既定・CVODE とも定常値との差 5.68e-14 K。Modelica の FMU は入力 TEnv が既定 0 K だったので設定で明示 | なし |
 | 2026-11-08 | S019 | 完了（main にマージ・push） | 本文・演習 34 か所（古いパス・コマンド 10、OpenModelica 17、OpenFOAM・preCICE 7）、CONTRIBUTING.md 4 か所、hostinger.md を過去の記録に。`.venv-integration` の残り 0、36 章 384 枚を再生成、リンク切れ 0。数字は S010〜S016 の run ID と作業記録から。[セッション文書](../sessions/S019-book-facts/解説書.md) | 外部ライブラリ（Buildings）・OMPython・Rumoca・BOPTEST・実機は未実行のまま |
-| 2026-11-08 | S020 | コミット済み（main 未マージ） | [ADR-0004](../adr/0004-precice-openfoam-esi.md)。`src/OpenFOAM/precice-slab/`、CI の `precice-openfoam` ジョブ。run 42463173336: adapter v1.4.0 が ESI の OpenFOAM v2606 でビルドでき、2000 窓を完走、室温 308.944657 K、独立モデルとの差 9.9e-12 K（室）・5.1e-10 K（固体）、固体の収支 4.8e-11。参考ジョブ（run 42463390822）で Foundation 12 の apt ではビルドのヘッダが無く止まることを確認。[セッション文書](../sessions/S020-precice-openfoam/解説書.md) | 複数面のパッチでの面の並び順、Foundation 12 をソースから入れてのビルド |
+| 2026-11-08 | S020 | 完了（main にマージ・push） | [ADR-0004](../adr/0004-precice-openfoam-esi.md)。`src/OpenFOAM/precice-slab/`、CI の `precice-openfoam` ジョブ。run 42463173336: adapter v1.4.0 が ESI の OpenFOAM v2606 でビルドでき、2000 窓を完走、室温 308.944657 K、独立モデルとの差 9.9e-12 K（室）・5.1e-10 K（固体）、固体の収支 4.8e-11。参考ジョブ（run 42463390822）で Foundation 12 の apt ではビルドのヘッダが無く止まることを確認。[セッション文書](../sessions/S020-precice-openfoam/解説書.md) | 複数面のパッチでの面の並び順、Foundation 12 をソースから入れてのビルド |
 | 2026-11-08 | S021 | 完了（main にマージ・push） | CI の `browser` ジョブ（Playwright 1.64.1、Chromium、Noto CJK）、`requirements-browser.txt`、`mise run browser:test`。run 42462334376: 9 ジョブ成功、ブラウザ 7/7 | 実プリンタ・実モバイル・OS clipboard |
 | 2026-11-08 | S022 | 完了（main にマージ・push） | 指摘 3 件（採用 2・保留 1）。`run.py` の `wait_both`（core 3 件）、`verify_results.py` の定数を 1 か所に。run 42463028651: 9 ジョブ成功、数値は不変 | 独立のレビュアーでの見直し |
 | 2026-11-08 | S023 | 完了（main にマージ・push） | `src/Julia/thermal_fmu.jl`（ccall）、`src/Go/thermal_fmu/`（cgo の dlopen）、`src/Zig/thermal_fmu.zig`（直接リンク）、`tests/test_lang_fmu.py`（lang）。run 42463518569: 3 言語とも 60 刻みで解析解と 1e-9 K 以内、最終 343.02606239116665 K | Elixir・Gleam からの呼び出し（NIF が要る） |
 | 2026-11-08 | S024 | 完了（main にマージ・push） | `src/C/thermal-fmu-nif`（NIF）、`thermal_fmu_nif.erl`、`src/Elixir/thermal_fmu.exs`、`src/Gleam/thermal_fmu/`、`tests/test_lang_fmu.py` に 2 言語。手元で 5 言語とも最終 343.02606239116665 K。CI run 42465532762 の lang で 5 言語とも合格（同じ run の precice は github.com の 504） | Modelica 由来の FMU への同じ呼び方 |
+| 2026-11-08 | S025 | 完了（main にマージ・push） | CI の `buildings`・`rumoca` ジョブ（12 ジョブ、run 42466555449 の 2 回目の試行で全成功。1 回目は github.com の 504）。Buildings v12.1.0（commit 固定、MSL 4.0.0）の SimpleHouse: checkModel 成功、1 日を 12 秒、室温 19.84〜22.00 ℃、暖房はヒステリシスどおり、壁の収支 C ΔT 1.403e7 J と積分 1.405e7 J。Rumoca v0.10.4（SHA-256 固定）: Decay.mo の解析解との差 1.9e-7。最初の run で放熱器の Q_flow の符号の想定が逆だったと分かり直した（閾値は不変）。[セッション文書](../sessions/S025-buildings-rumoca/解説書.md) | 年間・他の Buildings のクラス・参照結果との比較、Rumoca の大きなモデル |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

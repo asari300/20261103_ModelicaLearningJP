@@ -9,7 +9,9 @@
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
 |実行した|core の試験|48件合格・FAIL 0・SKIP 0（S013 で `mise run check`）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
-|実行した（CI）|10ジョブ|run 42465100400（feature/s020）ですべて成功。core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica・browser。9ジョブの時点の run 42462334376、8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功|—|
+|実行した（CI）|12ジョブ|run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。それまでの10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712|—|
+|実行した（CI）|外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025）|run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃、暖房は 20〜22 ℃のヒステリシスどおり、壁のエネルギー収支は C ΔT 1.403e7 J とポートの積分 1.405e7 J で一致、放熱器 5.10e7 J と加熱器 5.17e7 J|1 日だけ。年間、他のクラス、付属の参照結果との比較は未実行|
+|実行した（CI）|Rumoca v0.10.4 の CLI で `Decay.mo`（S025）|run 42466555449: solve IR は状態 1・パラメータ 1、解析解との最大差 1.9e-7|ソースからのビルド、MSL などの大きなモデルは未実行|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
 |実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）|手元には preCICE 未導入。preCICE と OpenFOAM の結合は下の S020 の行
 |実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|—|
@@ -23,7 +25,7 @@
 |合成fixture|総合例（1R1C＋固定COP、3制御方式）、掃引、SSPの構造|合成入力。SSP実行器は未実行|実冷媒サイクル・実測建物の検証ではない|
 |実行した（CI）|OpenModelica / MSL 4.0.0（8モデル、設備FMU生成）|OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）|CS FMU の積分法は既定が陽的オイラー。`--fmiFlags=s:cvode` で CVODE にすると刻み 10 s で解析解と 5.79e-4 K（S014、run 42459651986）。Modelica 由来の FMU でも同じ PID 閉ループを CI で回した（S016、run 42460560782）。既定（陽的オイラー）版は手元のオイラー法の閉ループと一致（差 0 K、C 製との差 0.0239 K）、CVODE 版は C 製と 0.0127 K（入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】）|
 |未実行|FlowDesigner・MuJoCo・Isaac Sim/Lab|保留または今は採らない（[ADR-0002](../adr/0002-external-integrations.md)）|使い道か資料が示されたら見直す|
-|未実行|実設備・実機通信、Rumoca、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
+|未実行|実設備・実機通信、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
 
 監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。残りは PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
 
@@ -73,7 +75,7 @@
 1. 隔離したOpenModelica/MSL環境で8モデルと設備FMUを実行し、解析解と照合する。
 2. 熱設備FMU＋制御器の閉ループ、OpenFOAM固有field adapterを実装し実ツール連成を検証する。
 3. 必要な場合にBACnet/KNX loopback模擬device通信を追加する。実設備は別途明示許可が必要。
-4. SSP実行器、外部ライブラリ/Rumoca/Spawn/BOPTESTを版固定して追試する。
+4. SSP実行器、Buildings以外の外部ライブラリ/Spawn/BOPTESTを版固定して追試する（Buildings の SimpleHouse と Rumoca の Decay は S025 で CI 実行済み）。
 5. 特許原公報・IDE年表・個別ライブラリ版/配布条件を追加調査する。
 
 [検証結果](validation.md) / [引き継ぎ](../../HANDOFF.md) / [学習目次](../../book/index.md) / [元要件](REQUIREMENTS.md)
