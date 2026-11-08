@@ -2,6 +2,7 @@
 from pathlib import Path
 import platform
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -11,7 +12,8 @@ ROOT = HERE.parents[2]
 def main():
     if (platform.system(), platform.machine()) != ('Linux', 'x86_64'):
         raise SystemExit('Only Linux x86_64 ABI is supported')
-    dest = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
+    # Optional argument: output path (tests build into a temp dir).
+    dest = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         binary = Path(tmp) / 'ThermalNative.so'

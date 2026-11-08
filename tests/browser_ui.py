@@ -31,6 +31,24 @@ class BrowserUI(unittest.TestCase):
         self.assertIn('コピー不可', page.locator('#notice').inner_text())
         self.assertEqual(page.evaluate('getSelection().toString()'), 'print(42)')
 
+    def test_arrow_keys_work_after_clicking_next_or_using_the_toc(self):
+        page = self.browser.new_page(viewport={'width': 1280, 'height': 800})
+        self.addCleanup(page.close)
+        page.goto((ROOT / 'slides/chapters/01-learning-path.html').as_uri())
+        page.wait_for_function('window.mermaid !== undefined')
+        at = lambda n: page.wait_for_function(f"location.hash === '#slide-{n}' && document.querySelector('#position').textContent.startsWith('{n} /')")
+        page.locator('#next').click()
+        at(2)
+        page.keyboard.press('ArrowRight')
+        at(3)
+        # Choosing a TOC entry returns focus to the TOC button; arrows must still work there.
+        page.locator('#toc-button').click()
+        page.locator('#toc a[href="#slide-5"]').click()
+        at(5)
+        self.assertEqual(page.evaluate('document.activeElement.id'), 'toc-button')
+        page.keyboard.press('ArrowLeft')
+        at(4)
+
     def test_next_diagram_has_real_dimensions(self):
         page = self.browser.new_page(viewport={'width': 1280, 'height': 800})
         self.addCleanup(page.close)

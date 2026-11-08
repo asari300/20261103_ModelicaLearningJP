@@ -11,6 +11,11 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def slug(text):
+    """Heading -> URL fragment; scripts/validate_repository.py imports this so the two cannot drift."""
+    return re.sub(r'[^\w\- ]', '', text.strip().lower()).replace(' ', '-')
+
+
 def build(source, output):
     source, output = source.resolve(), output.resolve()
     files = sorted(source.glob('*.md'))
@@ -33,10 +38,10 @@ def build(source, output):
         counts = {}
         mapping = {}
         for number, (name, _) in enumerate(sections, 1):
-            slug = re.sub(r'[^\w\- ]', '', name.strip().lower()).replace(' ', '-')
-            count = counts.get(slug, 0)
-            counts[slug] = count + 1
-            mapping[slug + (f'-{count}' if count else '')] = f'slide-{number}'
+            key = slug(name)
+            count = counts.get(key, 0)
+            counts[key] = count + 1
+            mapping[key + (f'-{count}' if count else '')] = f'slide-{number}'
         section_hashes[chapter_path.resolve()] = mapping
     all_links = ''.join(f'<li><a href="{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
     index_links = ''.join(f'<li><a href="chapters/{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
@@ -70,6 +75,11 @@ def build(source, output):
         nxt = f'<a href="{chapters[index+1][0].stem}.html">次の章</a>' if index+1 < len(chapters) else ''
         doc = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>{html.escape(title)}</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol>{links}</ol><h2>全章</h2><ol>{all_links}</ol></aside><main>{''.join(rendered)}</main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button>{prev} {nxt}</nav><div id="notice" role="status" aria-live="polite"></div></body></html>'''
         (output / 'chapters' / (path.stem + '.html')).write_text(doc, encoding='utf-8')
+    # Drop decks whose chapter was deleted or renamed (the generator owns slides/chapters).
+    keep = {path.stem + '.html' for path, _, _ in chapters}
+    for stale in (output / 'chapters').glob('*.html'):
+        if stale.name not in keep:
+            stale.unlink()
     print(f'built {len(chapters)} chapters / {sum(len(c[2]) for c in chapters)} slides')
 
 

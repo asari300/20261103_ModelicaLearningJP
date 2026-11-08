@@ -53,6 +53,24 @@ class HandoffTest(unittest.TestCase):
             (clone / 'handoff/manifest.json').write_text(json.dumps(manifest))
             self.assertNotEqual(run(sys.executable, str(SCRIPT), 'verify', cwd=clone, check=False).returncode, 0)
 
+    def test_build_and_verify_from_subdirectory_cover_whole_repo(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            repo = Path(tmp) / 'source'; (repo / 'sub').mkdir(parents=True)
+            run('git', 'init', '-q', cwd=repo)
+            run('git', 'config', 'user.email', 'test@example.invalid', cwd=repo)
+            run('git', 'config', 'user.name', 'Test', cwd=repo)
+            (repo / 'top.txt').write_text('top\n'); (repo / 'sub/inner.txt').write_text('inner\n')
+            run('git', 'add', '.', cwd=repo)
+            run('git', 'commit', '-qm', 'base', cwd=repo)
+            base = run('git', 'rev-parse', 'HEAD', cwd=repo).stdout.strip()
+            build = run(sys.executable, str(SCRIPT), 'build', '--base', base, cwd=repo / 'sub', check=False)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            self.assertFalse((repo / 'sub/handoff').exists(), 'manifest must not be written under the current folder')
+            manifest = json.loads((repo / 'handoff/manifest.json').read_text())
+            self.assertEqual({x['path'] for x in manifest['files']}, {'top.txt', 'sub/inner.txt'})
+            verified = run(sys.executable, str(SCRIPT), 'verify', cwd=repo / 'sub', check=False)
+            self.assertEqual(verified.returncode, 0, verified.stdout + verified.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

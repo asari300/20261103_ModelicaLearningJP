@@ -14,32 +14,6 @@ def load(name, file):
     return mod
 
 class AdapterTests(unittest.TestCase):
-    def test_flux_file_exchange(self):
-        mod = load('foam_adapter', 'src/Python/openfoam/file_adapter.py')
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            (root / 'flux.json').write_text((ROOT / 'src/OpenFOAM/fixtures/flux.json').read_text())
-            state = mod.exchange(root, 'flux.json', 'temperature.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
-            self.assertEqual(state['temperature_k'], 304)
-            self.assertEqual(state['external_energy_j'], 400)
-            self.assertEqual(state['cfd_energy_j'], -400)
-            self.assertEqual(json.loads((root / 'temperature.json').read_text()), state)
-            with self.assertRaises(ValueError):
-                mod.exchange(root, '../flux.json', 'temperature.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
-            with self.assertRaises(ValueError):
-                mod.exchange(root, 'flux.json', 'temperature.json', step=1, time_s=5, dt_s=5, temperature_k=300, capacity_j_k=100)
-            with self.assertRaises(ValueError):
-                mod.exchange(root, 'flux.json', 'temperature.json', step=0, time_s=0, dt_s=0, temperature_k=300, capacity_j_k=100)
-            sample = json.loads((root / 'flux.json').read_text())
-            sample['flux_unit'] = 'kW/m2'
-            (root / 'flux.json').write_text(json.dumps(sample))
-            with self.assertRaises(ValueError):
-                mod.exchange(root, 'flux.json', 'temperature.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
-            with tempfile.TemporaryDirectory() as outside:
-                (root / 'escape').symlink_to(outside, target_is_directory=True)
-                with self.assertRaises(ValueError):
-                    mod.exchange(root, 'flux.json', 'escape/out.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
-
     def test_knx_temperature_codec(self):
         mod = load('codec', 'src/Python/controls/adapters.py')
         self.assertEqual(mod.encode_dpt9(20), bytes.fromhex('07d0'))

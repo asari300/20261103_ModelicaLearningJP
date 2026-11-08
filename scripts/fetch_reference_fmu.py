@@ -25,7 +25,10 @@ def checked(data, expected, name):
 def obtain(name, url, digest):
     path = CACHE / name
     if path.exists():
-        return checked(path.read_bytes(), digest, name)
+        try:
+            return checked(path.read_bytes(), digest, name)
+        except ValueError:
+            pass  # corrupt or truncated cache: download again (the new bytes are checked too)
     with urllib.request.urlopen(url, timeout=60) as response:
         data = checked(response.read(), digest, name)
     path.write_bytes(data)

@@ -16,17 +16,11 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 ## 現在の作業場所
 
-```text
-/opt/data/monorepo/Chaos/ModelicaLearningJP
-└── .git-worktree/rebuild-terra/  # 開発ブランチ rebuild/terra の作業内容
-```
-
-この環境では以下のコマンドを実装worktreeで実行する。別VMに `rebuild/terra` を通常cloneした場合はclone先の直下を使う。特定のVMユーザー名や旧パスは仮定しない。
+コマンドはすべて、clone した作業ツリーの直下（`README.md` があるフォルダ）で実行する。作業の進め方は [CLAUDE.md](CLAUDE.md)。
 
 ## 最小の実行と閲覧
 
 ```sh
-cd /opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra
 python3 src/Python/examples/basics.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```

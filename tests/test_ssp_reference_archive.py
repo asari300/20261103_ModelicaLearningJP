@@ -24,11 +24,12 @@ class SSPArchiveTest(unittest.TestCase):
 
     @unittest.skipUnless((ROOT / "data/cache/fmi-ssp/Feedthrough.fmu").is_file(), "fetch the optional reference FMU first")
     def test_build_and_validate_reference_archive(self):
-        archive = ROOT / 'data/cache/fmi-ssp/test-two-feedthrough.ssp'
-        subprocess.run([sys.executable, 'src/Python/ssp/build_ssp.py', str(archive)], cwd=ROOT, check=True)
-        with zipfile.ZipFile(archive) as z:
-            self.assertEqual(set(z.namelist()), {'SystemStructure.ssd', 'resources/Feedthrough.fmu', 'resources/parameters.ssv', 'resources/mapping.ssm'})
-        subprocess.run([sys.executable, 'src/Python/ssp/build_ssp.py', '--validate', str(archive)], cwd=ROOT, check=True)
+        with tempfile.TemporaryDirectory() as d:
+            archive = Path(d) / 'test-two-feedthrough.ssp'
+            subprocess.run([sys.executable, 'src/Python/ssp/build_ssp.py', str(archive)], cwd=ROOT, check=True)
+            with zipfile.ZipFile(archive) as z:
+                self.assertEqual(set(z.namelist()), {'SystemStructure.ssd', 'resources/Feedthrough.fmu', 'resources/parameters.ssv', 'resources/mapping.ssm'})
+            subprocess.run([sys.executable, 'src/Python/ssp/build_ssp.py', '--validate', str(archive)], cwd=ROOT, check=True)
 
 if __name__ == '__main__':
     unittest.main()

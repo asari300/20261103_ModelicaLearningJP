@@ -2,11 +2,12 @@
 """Report structural and local-reference errors without changing the repository."""
 import argparse
 import json
-import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from markdown_it import MarkdownIt
+
+from build_slides import slug  # one heading-to-fragment rule for generator and checker
 
 KEYS = set('id name category implementation_language purpose official_url repository_url documentation_url license version_checked checked_at maintenance_status msl_version supported_tools dependencies fmi_support_evidence strengths limitations first_example sources verification_status'.split())
 SKIP = {'.git', '.git-worktree', '.venv', '.venv-browser', '__pycache__', 'cache', 'node_modules', 'target', 'handoff', 'research-evidence'}
@@ -40,11 +41,10 @@ def parse_file(path):
     counts = {}
     for i, token in enumerate(tokens):
         if token.type == 'heading_open':
-            title = tokens[i + 1].content.strip().lower()
-            slug = re.sub(r'[^\w\- ]', '', title).replace(' ', '-')
-            count = counts.get(slug, 0)
-            counts[slug] = count + 1
-            parser.ids.add(slug + (f'-{count}' if count else ''))
+            key = slug(tokens[i + 1].content)
+            count = counts.get(key, 0)
+            counts[key] = count + 1
+            parser.ids.add(key + (f'-{count}' if count else ''))
         if token.type in ('html_block', 'html_inline'):
             parser.feed(token.content)
         for child in token.children or []:
@@ -65,6 +65,8 @@ def validate(root):
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
     if len(chapters) < 36 or len(decks) < 36:
         errors.append(f'36 chapters required: markdown={len(chapters)}, html={len(decks)}')
+    for stem in sorted({p.stem for p in chapters} ^ {p.stem for p in decks}):
+        errors.append(f'chapter and deck do not match: {stem} exists only as ' + ('markdown' if stem in {p.stem for p in chapters} else 'html'))
     for path in decks:
         if parsed[path].slides < 8:
             errors.append(f'{path.relative_to(root)}: fewer than 8 slides ({parsed[path].slides})')

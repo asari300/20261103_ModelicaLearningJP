@@ -43,11 +43,10 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[Rumoca例](src/Modelica/rumoca/README.md)|最小Modelica入力。対応と実行は未検証|
 |[controls/extended.py](src/Python/controls/extended.py)|PID・状態機械・1step MPC・安全モック|
 |[controls/modbus_loopback.py](src/Python/controls/modbus_loopback.py)|loopback限定Modbus TCP FC03読取。実設備不可|
-|[controls/learning.py](src/Python/controls/learning.py)|模擬優先度・時刻同期・推定等|
+|[controls/learning.py](src/Python/controls/learning.py)|時刻同期・利得推定。模擬優先度は adapters.py に一本化|
 |[controls/fmu_bridge.py](src/Python/controls/fmu_bridge.py)|実Feedthrough FMUをPIDとMockPlantへ接続。設備FMUではない|
 |[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md)|Foundation12向け実行候補と出所。実CFD未実行|
 |[openfoam/coupling.py](src/Python/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|
-|[openfoam/boundary.py](src/Python/openfoam/boundary.py)|面流束積分と符号。CFD出力抽出・双方向連成ではない|
 |[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。実CFD未実行|
 |[独立C製熱FMU](src/C/thermal-fmu/README.md)|1R1C室のFMI2 CS検証用FMU（OpenModelica生成ではない）。build.pyで`data/cache`へ生成|
 |[controls/thermal_closed_loop.py](src/Python/controls/thermal_closed_loop.py)|C製熱FMU＋PIDの閉ループ。結果は[data/thermal-native/](data/thermal-native/)|
@@ -75,7 +74,6 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [ompython_example.py](src/Python/examples/ompython_example.py): OpenModelica API呼出例。omc未導入のため未実行。
 - [data/hvac/](data/hvac/): 総合例の時系列・電力量/快適性・保存残差とSVG。
 - [controls/adapters.py](src/Python/controls/adapters.py): KNX DPT9 codec、BACnet priority mock、Modbus値からFMU変数への単位写像。
-- [openfoam/file_adapter.py](src/Python/openfoam/file_adapter.py): 独自JSONの熱流/面積から0D更新と境界温度JSON書出し。OpenFOAM固有fieldとの接続ではない。
 - [受入指摘への対応](doc/reports/acceptance-fixes.md) / [総合演習検証](doc/reports/repro-capstone-validation.md) / [UI再検証](doc/reports/ui-final-validation.md): 検証と残課題。
 
 ## Gitに含めないもの

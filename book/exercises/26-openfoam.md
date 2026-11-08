@@ -4,13 +4,13 @@
 0Dと3Dの熱授受を定義し、保存則と数値誤差を分けて評価する。
 
 ## 問題1: 計算
-q=[10,20] W/m²、A=[2,3] m²の界面積分は？
+wallHeatFlux q=[10,20] W/m²（CFD内向きが正）、A=[2,3] m²の界面積分は？
 
 ## ヒント1
 単位を揃えてから [章の原理](../chapters/26-openfoam.md) の式を用いる。
 
 ## 解答1
-Q=10×2+20×3=80 W。CFD側の流入は−80 W、相手側は+80 W。step不一致なら古い値として拒否する。
+Q=10×2+20×3=80 W（wallHeatFlux正はCFD内向き）。CFD側の流入は+80 W、0D側は−80 W。step・時刻の不一致なら古い値として拒否する。
 
 ## 問題2: 実行
 章の実行手順を実施し、実装された対象と実行していない外部対象を区別する。
@@ -19,7 +19,7 @@ Q=10×2+20×3=80 W。CFD側の流入は−80 W、相手側は+80 W。step不一�
 期待出力だけでなく、依存不足の表示や実通信・模擬の境界を確認する。
 
 ## 解答2・評価
-Foundation 12環境で `blockMesh && foamRun` は未検証。`python3 -m unittest tests.test_adapter_acceptance -v` は人工fixtureの80 W、5 sで±400 J、300→304 Kを検査する。独自JSONであり実CFDではない。 結果と異なるときはエラー全文を記録する。
+Foundation 12環境で `blockMesh && foamRun` は未検証。`python3 -m unittest tests.test_openfoam_field -v` は人工fieldの80 W、5 sで0D側−400 J、300→296 Kを検査する。合成fixtureであり実CFDではない。 結果と異なるときはエラー全文を記録する。
 
 ## 問題4: field符号と刻み
 人工fieldの`wallHeatFlux=[10,20]` W/m²、面積`[2,3]` m²、熱容量100 J/K、初期300 K、5秒で0D温度は？ `python3 -m unittest tests.test_openfoam_field -v` で合成fixtureと刻み掃引を実行し、独立した固定温度との差も確認する。
