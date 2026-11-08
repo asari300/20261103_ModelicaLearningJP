@@ -61,7 +61,7 @@ def validate(root):
     errors = []
     files = [p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.md', '.html', '.htm') and not SKIP.intersection(p.relative_to(root).parts) and not any(x.startswith('.venv') for x in p.relative_to(root).parts)]
     parsed = {p: parse_file(p) for p in files}
-    chapters = list((root / 'docs/chapters').glob('[0-9][0-9]-*.md'))
+    chapters = list((root / 'book/chapters').glob('[0-9][0-9]-*.md'))
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
     if len(chapters) < 36 or len(decks) < 36:
         errors.append(f'36 chapters required: markdown={len(chapters)}, html={len(decks)}')

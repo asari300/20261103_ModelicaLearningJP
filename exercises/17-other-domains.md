@@ -6,7 +6,7 @@
 
 解答・評価基準：cA(t)=c0 exp(−kt)。副反応と流入出がなければ A と B の合計モル濃度は一定。
 
-[本文に戻る](../docs/chapters/17-other-domains.md)
+[本文に戻る](../book/chapters/17-other-domains.md)
 
 ## 追加課題：具体条件で判断
 

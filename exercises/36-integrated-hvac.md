@@ -1,6 +1,6 @@
 # 総合演習：室・ヒートポンプ・制御
 
-[本文](../docs/chapters/36-integrated-hvac.md)と[実コード](../examples/python/hvac_capstone.py)。目安90分。実設備への接続はしない。
+[本文](../book/chapters/36-integrated-hvac.md)と[実コード](../examples/python/hvac_capstone.py)。目安90分。実設備への接続はしない。
 
 ## 1. 境界
 室、外気、内部負荷、ヒートポンプと制御器を図示し、入力・出力と単位を記せ。**評価**：熱流 kW、温度 °C、時刻 h、電力量 kWh を区別できる。
@@ -27,7 +27,7 @@ R=2 K/kW、C=3 kWh/K の室の離散熱収支を書け。**ヒント**：`C*(T_n
 SILとHILの違いを述べ、建築・設備・制御・データ・QAの役割と承認条件を割り当てる。**評価**：SIL成功は実時間・設備安全を保証しないと明記。
 
 ## 9. 外部試験への拡張
-BOPTEST のケースとKPI、EnergyPlus/Spawn の役割を区別し、同一天候、同初期状態、同評価期間を設計する。**評価**：合成結果を外部試験の成功と呼ばない。参照先は[本文出典](../docs/chapters/36-integrated-hvac.md)。
+BOPTEST のケースとKPI、EnergyPlus/Spawn の役割を区別し、同一天候、同初期状態、同評価期間を設計する。**評価**：合成結果を外部試験の成功と呼ばない。参照先は[本文出典](../book/chapters/36-integrated-hvac.md)。
 
 ## 熱FMU追試
 

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S002 docs を book に改名 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S002 docs を book に改名">
+
+<section class="slide" id="S01">
+  <span class="tag">S002 · 2026-11-08 · 再構築 1</span>
+  <h1>docs/ を book/ に改名</h1>
+  <p class="lead">教材本文のディレクトリを <b>book/</b> にし、参照を直した</p>
+  <div class="big">改名の前後で core 試験は <b>46 件のまま</b>、リンク切れは <b>0 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ユーザー指示「docs-&gt;book 改名する」を実行する（ADR-0001 の決定）</li>
+    <li>中の構成は変えない。exercises/ と setup/ の移動はしない</li>
+    <li>docs/ を指す参照を直し、検証してから feature ブランチに 1 コミット</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>改名</td><td>git mv docs book</td><td>履歴を追える</td></tr>
+    <tr><td>外部 URL</td><td>fmi-standard.org/docs/ など 10 行は直さない</td><td>他サイトのパス</td></tr>
+    <tr><td>当時の記録</td><td>audit と acceptance-review の本文は直さない</td><td>書いた時点の記録</td></tr>
+    <tr><td>スライド・manifest</td><td>手で直さず再生成</td><td>生成物</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>作業の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="改名から検証までの流れ">
+    <rect class="svg-box-accent" x="20" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="136" text-anchor="middle">git mv</text>
+    <line class="svg-line" x1="170" y1="130" x2="230" y2="130"/>
+    <rect class="svg-box" x="230" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="305" y="136" text-anchor="middle">参照を修正</text>
+    <line class="svg-line" x1="380" y1="130" x2="440" y2="130"/>
+    <rect class="svg-box" x="440" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="515" y="136" text-anchor="middle">再生成と検証</text>
+    <line class="svg-line" x1="590" y1="130" x2="650" y2="130"/>
+    <rect class="svg-box" x="650" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="715" y="136" text-anchor="middle">コミット</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>git mv docs book
+PYTHON=.venv/bin/python sh scripts/validate_all.sh
+.venv/bin/python scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">46 → 46</span><span class="l">core 試験（前 → 後）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">validate_repository の error</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ（365 本）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>main への --no-ff マージと push（親が行う）</li>
+    <li>S003: start-session / finish-session / session-docs とフックの移植</li>
+    <li>S004: exercises/・examples/・reports/ の移動</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

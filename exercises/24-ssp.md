@@ -2,7 +2,7 @@
 
 パッケージの必須ルート項目は？
 
-ヒント: [章の原理](../docs/chapters/24-ssp.md)に戻って、型・単位・符号を確認。
+ヒント: [章の原理](../book/chapters/24-ssp.md)に戻って、型・単位・符号を確認。
 
 解答: SystemStructure.ssd。
 

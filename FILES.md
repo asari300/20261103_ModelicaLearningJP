@@ -7,15 +7,15 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |ファイル/ディレクトリ|内容|
 |---|---|
 |[README.md](README.md)|最小の実行、閲覧、生成、依存と安全条件|
-|[docs/index.md](docs/index.md)|36章の本文への全リンクと学習経路|
-|[docs/chapters/](docs/chapters/)|日本語Markdownの章別本文|
+|[book/index.md](book/index.md)|36章の本文への全リンクと学習経路|
+|[book/chapters/](book/chapters/)|日本語Markdownの章別本文|
 |[slides/index.html](slides/index.html)|生成済みスライドの入口|
 |[slides/chapters/](slides/chapters/)|章ごとのHTML、ページURL直リンク|
 |[slides/assets/](slides/assets/)|共通CSS/JS、固定版Mermaidとライセンス|
 |[exercises/](exercises/)|章ごとの問題・ヒント・解答・評価基準|
-|[docs/glossary.md](docs/glossary.md)|用語|
-|[docs/references.md](docs/references.md)|一次情報の参照先|
-|[docs/setup/hostinger.md](docs/setup/hostinger.md)|Hostinger VMへclone・環境確認・ローカル配信|
+|[book/glossary.md](book/glossary.md)|用語|
+|[book/references.md](book/references.md)|一次情報の参照先|
+|[book/setup/hostinger.md](book/setup/hostinger.md)|Hostinger VMへclone・環境確認・ローカル配信|
 
 ## 調査と選定
 

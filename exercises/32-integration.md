@@ -7,7 +7,7 @@ simulation timeとwallclock、信号の鮮度、安全境界を区別する。
 FMU温度293.15 KをPIDの℃入力に変換すると？
 
 ## ヒント1
-単位を揃えてから [章の原理](../docs/chapters/32-integration.md) の式を用いる。
+単位を揃えてから [章の原理](../book/chapters/32-integration.md) の式を用いる。
 
 ## 解答1
 20 ℃。絶対値は273.15を引く。温度差はKと℃で同じ数値。

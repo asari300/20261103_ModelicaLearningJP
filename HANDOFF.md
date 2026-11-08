@@ -25,7 +25,7 @@
 
 ## 5. Hostinger VMでの再開
 
-[README](README.md) / [FILES](FILES.md) / [VM移行詳細](docs/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
+[README](README.md) / [FILES](FILES.md) / [VM移行詳細](book/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
 
 ```sh
 ssh -T git@github.com

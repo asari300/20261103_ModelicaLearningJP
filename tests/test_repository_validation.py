@@ -11,7 +11,7 @@ class RepositoryValidationTest(unittest.TestCase):
     def test_existing_directory_links_do_not_require_index_html(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'docs/chapters').mkdir(parents=True)
+            (root / 'book/chapters').mkdir(parents=True)
             (root / 'slides/chapters').mkdir(parents=True)
             (root / 'catalog').mkdir()
             (root / 'catalog/libraries.json').write_text('[]')
@@ -28,12 +28,12 @@ class RepositoryValidationTest(unittest.TestCase):
     def test_broken_local_links_and_catalog_are_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'docs/chapters').mkdir(parents=True)
+            (root / 'book/chapters').mkdir(parents=True)
             (root / 'slides/chapters').mkdir(parents=True)
             (root / 'catalog').mkdir()
             evidence = root / 'reports/research-evidence'; evidence.mkdir(parents=True)
             (evidence / 'external.html').write_text('<a href="/original-site">source</a>')
-            (root / 'docs/chapters/01-test.md').write_text('# Example\n\n[bad](missing.md#x)\n[fragment](#missing-anchor)\n', encoding='utf-8')
+            (root / 'book/chapters/01-test.md').write_text('# Example\n\n[bad](missing.md#x)\n[fragment](#missing-anchor)\n', encoding='utf-8')
             (root / 'slides/chapters/01-test.html').write_text('<section class="slide"><a href="missing.html">bad</a></section>', encoding='utf-8')
             (root / 'catalog/libraries.json').write_text(json.dumps([{'id':'x'}]))
             proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)

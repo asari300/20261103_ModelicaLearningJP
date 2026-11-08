@@ -6,7 +6,7 @@
 
 解答・評価基準：前者は公式README、後者は対象版の package.mo とその例の import を調べる。共有だけで別途ロードを結論しない。
 
-[本文に戻る](../docs/chapters/12-ibpsa.md)
+[本文に戻る](../book/chapters/12-ibpsa.md)
 
 ## 追加課題：具体条件で判断
 

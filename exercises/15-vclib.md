@@ -6,7 +6,7 @@ Q_hot=6 kW、圧縮機=2 kW の COP は？
 
 解答・評価基準：3。ポンプなどの補機を入れたシステム COP はこれより異なり得る。
 
-[本文に戻る](../docs/chapters/15-vclib.md)
+[本文に戻る](../book/chapters/15-vclib.md)
 
 ## 追加課題：具体条件で判断
 

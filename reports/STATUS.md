@@ -49,4 +49,4 @@
 4. SSP実行器、外部ライブラリ/Rumoca/Spawn/BOPTESTを版固定して追試する。
 5. 特許原公報・IDE年表・個別ライブラリ版/配布条件を追加調査する。
 
-[検証結果](validation.md) / [引き継ぎ](../HANDOFF.md) / [学習目次](../docs/index.md) / [元要件](REQUIREMENTS.md)
+[検証結果](validation.md) / [引き継ぎ](../HANDOFF.md) / [学習目次](../book/index.md) / [元要件](REQUIREMENTS.md)

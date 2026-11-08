@@ -2,7 +2,7 @@
 
 ModelicaLearningJP は建築設備・熱流体・冷凍空調を軸に Modelica / FMI / 制御を学ぶ日本語教材。全体像は [README.md](README.md)、再構築の計画と進捗は [doc/plan/rebuild.md](doc/plan/rebuild.md)、構成の判断は [doc/adr/](doc/adr/)。
 
-運用は同じ所有者の **GlobeMode**（`~/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S002 でこのリポジトリに移植する）。
+運用は同じ所有者の **GlobeMode**（`~/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S003 でこのリポジトリに移植する）。
 
 ## 1. 作業は git worktree の feature ブランチで行う
 
@@ -29,7 +29,7 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
 | `src/<言語>/` | コード。Python / Rust / C / Modelica / OpenFOAM、新規に Julia / Gleam / Elixir / Zig / Go。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
-| `book/` | 教材の本文（36 章・演習・用語集・一次情報）。S003 までは `docs/`・`exercises/` | ○ |
+| `book/` | 教材の本文（36 章・演習・用語集・一次情報）。`docs/` は S002 で改名済み。`exercises/` は S004 まで旧位置 | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
@@ -37,7 +37,7 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 | `doc/yomiyasu/` | yomiyasu の推敲のビフォー/アフター。冒頭に yomiyasu の版・モデル名・effort | ○ |
 | `doc/audit/` `doc/research/` `doc/reports/` | 監査報告、調査（事実ごとに URL と確認日）、検証報告 | ○ |
 | `log/work/` | 作業記録（手動、1 セッション 1 枚、`_TEMPLATE.md` から） | ○ |
-| `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S002 のフックが書く）、レビュー履歴 | ○ |
+| `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S003 のフックが書く）、レビュー履歴 | ○ |
 
 ## 3. 検証の約束
 

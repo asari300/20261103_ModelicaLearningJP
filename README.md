@@ -6,11 +6,11 @@
 
 ## 直接読む
 
-- [日本語36章の目次](docs/index.md)
+- [日本語36章の目次](book/index.md)
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
-- [用語集](docs/glossary.md) / [一次情報](docs/references.md)
-- [引き継ぎ](HANDOFF.md) / [Hostinger VM移行](docs/setup/hostinger.md) / [貢献方法](CONTRIBUTING.md)
+- [用語集](book/glossary.md) / [一次情報](book/references.md)
+- [引き継ぎ](HANDOFF.md) / [Hostinger VM移行](book/setup/hostinger.md) / [貢献方法](CONTRIBUTING.md)
 
 GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTMLはダウンロードしたファイルをブラウザで開くか、下記のローカルサーバで表示する。GitHubの通常のHTMLファイル画面はスライド実行環境ではない。ZIPは必須ではない。
 
@@ -31,7 +31,7 @@ python3 examples/python/basics.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-`http://127.0.0.1:8000/slides/index.html` を開く。遠隔VMにはSSHトンネルで接続する。[移行手順](docs/setup/hostinger.md)を参照。
+`http://127.0.0.1:8000/slides/index.html` を開く。遠隔VMにはSSHトンネルで接続する。[移行手順](book/setup/hostinger.md)を参照。
 
 `basics.py` はPython標準ライブラリだけでRC回路のEuler解と解析解を比較し、`data/basics/basics.csv` と `basics.svg` を生成する。これはModelicaシミュレータの実行ではない。初期設定では最大電圧誤差約0.00371 Vとなる。
 
@@ -92,7 +92,7 @@ python3 examples/python/parameter_sweep.py data/hvac/sweep.csv
 python3 scripts/handoff.py verify
 ```
 
-総合例は合成外気・負荷と1R1C室、固定COPのヒートポンプ近似で制御を比較し、CSV/SVGを出す。[36章](docs/chapters/36-integrated-hvac.md)に変数・単位・評価基準・限界を記載。実機性能マップや冷媒サイクルの計算ではない。
+総合例は合成外気・負荷と1R1C室、固定COPのヒートポンプ近似で制御を比較し、CSV/SVGを出す。[36章](book/chapters/36-integrated-hvac.md)に変数・単位・評価基準・限界を記載。実機性能マップや冷媒サイクルの計算ではない。
 
 [全ファイル案内](FILES.md)からコード・XML・データ・移行ファイルへ直接たどれる。manifestは編集後に古くなるため、再生成・復元方法は [HANDOFF](HANDOFF.md) に従う。
 
