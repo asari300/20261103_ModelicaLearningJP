@@ -19,13 +19,13 @@ Q=10×2+20×3=80 W（wallHeatFlux正はCFD内向き）。CFD側の流入は+80 W
 期待出力だけでなく、依存不足の表示や実通信・模擬の境界を確認する。
 
 ## 解答2・評価
-Foundation 12環境で `blockMesh && foamRun` は未検証。`python3 -m unittest tests.test_openfoam_field -v` は人工fieldの80 W、5 sで0D側−400 J、300→296 Kを検査する。合成fixtureであり実CFDではない。 結果と異なるときはエラー全文を記録する。
+Foundation 12環境の `blockMesh && foamRun` はCIで実行済み（100 sで解析解との差0.1124 K、S011）。`python3 -m unittest tests.test_openfoam_field -v` は人工fieldの80 W、5 sで0D側−400 J、300→296 Kを検査する。合成fixtureであり実CFDではない。 結果と異なるときはエラー全文を記録する。
 
 ## 問題4: field符号と刻み
 人工fieldの`wallHeatFlux=[10,20]` W/m²、面積`[2,3]` m²、熱容量100 J/K、初期300 K、5秒で0D温度は？ `python3 -m unittest tests.test_openfoam_field -v` で合成fixtureと刻み掃引を実行し、独立した固定温度との差も確認する。
 
 ## ヒント・解答4
-Foundation 12 solidの`wallHeatFlux`正はCFD内向き。0Dへは−80 W、−400 J、296 K。独立した固定温度300 Kとの差は−4 K。一定人工流束の刻み1、0.5、0.25 sはこの積分では同じ結果だが、これは実CFDの刻み収束を証明しない。再現手順・限定・未検証は[記録](../../doc/reports/openfoam-field-validation.md)。
+Foundation 12 solidの`wallHeatFlux`正はCFD内向き。0Dへは−80 W、−400 J、296 K。独立した固定温度300 Kとの差は−4 K。一定人工流束の刻み1、0.5、0.25 sはこの積分では同じ結果だが、これは実CFDの刻み収束を証明しない。実CFDの格子・刻みの収束はCIで確認した（空間の比3.970・3.910、時間の比2.002・2.001、S015）。再現手順・限定・未検証は[記録](../../doc/reports/openfoam-field-validation.md)。
 
 ## 問題3: 安全・検証
 境界の不一致または測定誤差を一つ挙げ、どの検証で検出できるか説明する。
