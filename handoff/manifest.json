@@ -1,6 +1,6 @@
 {
-  "git_base": "d75e75d12fed3d242e5ef169919e98477079b63e",
-  "created_utc": "2026-11-08T06:59:37.319824+00:00",
+  "git_base": "fb59d0b5fda9182fcb383e4689ac57e1cf09eec0",
+  "created_utc": "2026-11-08T07:03:03.360463+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 1913,
-      "sha256": "09841dca2dd7fdcc7c508d56c6026c7c6aaf4743492ee7f55eb1b9d4ab669025"
+      "size": 2716,
+      "sha256": "e69151b2e619bb54b15d875d97cc0048724b59ead2f260d48368021f1a3fc18f"
     },
     {
       "path": ".gitignore",
@@ -344,8 +344,8 @@
     },
     {
       "path": "doc/adr/0002-external-integrations.md",
-      "size": 2643,
-      "sha256": "887dc2be139e346fbd69563e2f25ad2e06bee0a59deccf308887fcacad15c561"
+      "size": 2838,
+      "sha256": "0fb3b809f4eb910c42e971a1c93f048c841fc49222a44a19752ea45891c3c7a6"
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
@@ -369,8 +369,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 11182,
-      "sha256": "feda6df94c3164645aa63ab5d4be462a6bbe63cf9d7138a025718c00bf36f448"
+      "size": 11639,
+      "sha256": "e6c1dff09c04beac6162589a6474480842d2f4acff1dae3f9428e19a29e21163"
     },
     {
       "path": "doc/research/integrations-2026-11-08.md",
@@ -379,8 +379,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 2167,
-      "sha256": "3f93285e5868b2183e600c142709ead049d9400d8beeb70325a92869457511eb"
+      "size": 2580,
+      "sha256": "2c58ff9a651c72bf91af2b0a15390bb6b4cf9277c18122577362f6e01d1f9562"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -431,6 +431,16 @@
       "path": "doc/sessions/S007-languages/\u89e3\u8aac\u66f8.md",
       "size": 2546,
       "sha256": "e3321d76afd4d55920ca962d82fa799735f17afd9d298dc4e6cdda01fb2d8478"
+    },
+    {
+      "path": "doc/sessions/S008-esp32-modbus/slides.html",
+      "size": 3377,
+      "sha256": "e8a5aa665aa5ef0953e0ebd0bb03c873b0944ff8764b578c4a307c5755285c08"
+    },
+    {
+      "path": "doc/sessions/S008-esp32-modbus/\u89e3\u8aac\u66f8.md",
+      "size": 2484,
+      "sha256": "95bee6544b72ddfac9ab83f11942f8f9c220eb1296631c62baa39f22420512df"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -959,8 +969,13 @@
     },
     {
       "path": "log/work/2026-11-08-s007-languages.md",
-      "size": 2367,
-      "sha256": "363764cea2fbd60f070b39e49c637e89aaf0981e2fea838e803707a3cd3196c2"
+      "size": 2412,
+      "sha256": "48702ab44ead168bd5452dfb962e28b37fd4b9ad728089a2d2fbc16103b2a45b"
+    },
+    {
+      "path": "log/work/2026-11-08-s008-esp32-modbus.md",
+      "size": 1935,
+      "sha256": "4fb1226e2d28681dd0943bfe73516a4dfad24c7a966666c95b30320587e243be"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -969,13 +984,13 @@
     },
     {
       "path": "mise.lock",
-      "size": 13549,
-      "sha256": "f16c28cb2b1f15db4107cd23636356c3c065611d53991f71bb9be035ca8618e3"
+      "size": 13589,
+      "sha256": "0c8dd3ed75dde653e762765caa8e61b3a3e9832ed5f42ce006f3a6b27f3c1bd7"
     },
     {
       "path": "mise.toml",
-      "size": 1540,
-      "sha256": "a0482eff8c8163147b90e273be42f7cfba23870735c9663076fab78fd771799e"
+      "size": 1991,
+      "sha256": "b5b4bf763c3ca8b030df1ed5c8c44711211223f663726b2ee7db8ab085848cfe"
     },
     {
       "path": "reports/REQUIREMENTS.md",
@@ -1421,6 +1436,26 @@
       "path": "src/Julia/rc_euler.jl",
       "size": 409,
       "sha256": "bd928fef44babcadf721873f488b43dd5eb1d490df674994bea354c2586869cf"
+    },
+    {
+      "path": "src/Rust/esp32-modbus/Cargo.lock",
+      "size": 156,
+      "sha256": "61f72762940858f310b626715477697529906d81803dbd39671d007e2ba6bdd3"
+    },
+    {
+      "path": "src/Rust/esp32-modbus/Cargo.toml",
+      "size": 233,
+      "sha256": "842a62762146a3cacce3f2eeec9eac92c89fafeb395eb66228a18b6376a2c3e3"
+    },
+    {
+      "path": "src/Rust/esp32-modbus/README.md",
+      "size": 1468,
+      "sha256": "7dc61be843f8b8c2c2f62b83571e858c9d5dcb86b005d7e03d16dbeace48c788"
+    },
+    {
+      "path": "src/Rust/esp32-modbus/src/lib.rs",
+      "size": 5132,
+      "sha256": "4e42b628f65cdb5672d084486c19c24f0946e4e0b39fe6a3da4ab7d1f48c50bc"
     },
     {
       "path": "src/Zig/rc_euler.zig",
