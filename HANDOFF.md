@@ -1,50 +1,46 @@
 # ModelicaLearningJP 引き継ぎ
 
 ## 1. 目的と現在地
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、384枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](doc/reports/STATUS.md)、実行結果は [validation](doc/reports/validation.md)。
+
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、384枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
+
+- 現状: [README](README.md)（構成、始め方、CI、検証済みの範囲）、[STATUS](doc/reports/STATUS.md)（2026-11-08 再構築後の節が先頭）、[ファイル案内](FILES.md)。
+- 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字）、設計判断は [ADR-0001 構成](doc/adr/0001-directory-layout.md)・[ADR-0002 外部ツール](doc/adr/0002-external-integrations.md)・[ADR-0003 道具とCI](doc/adr/0003-toolchain-and-ci.md)。
+- 実行結果: [validation](doc/reports/validation.md)（日付つきの報告は当時の記録）。作業ごとの記録は `log/work/`、セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。
 
 ## 2. 採用構成・版
-章別Markdown→markdown-it-py3.0.0/mdurl0.1.2→共通CSS/JSのHTML。Mermaid10.9.3をローカル同梱しオフライン閲覧可能。コアはPython標準ライブラリ＋固定生成依存、任意FMIはFMPy0.3.26、Rust1.99.1/Cargo1.99.1。Python3.12.3/Linux x86_64。Playwright1.56.0/Chromium141.0.7390.37で自動検証。
-実装担当はユーザー許可のgpt-6.1-terra/openai-codex。Effort実値は未確認。OpenModelica/OpenFOAM/Rumocaは未導入。
 
-## 3. ディレクトリ・ブランチ・コミット
+道具の版は `mise.toml` と `mise.lock`（uv・Rust・Julia・Zig・Go・Erlang・Elixir・Gleam）。コアのPythonは `scripts/setup.sh` が作る `.venv`（`scripts/requirements-slides.txt` の固定依存）、任意のFMIは `requirements-fmi.txt`（FMPy 0.3.26 など）、通信の例は Python 3.12 の `.venv-protocols`。章別Markdown→markdown-it-py 3.0.0→共通CSS/JSのHTML。Mermaid 10.9.3 をローカル同梱しオフライン閲覧可能。
 
-- 基準: `/opt/data/monorepo/Chaos/ModelicaLearningJP`
-- 実装worktree: `/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra`
-- branch: `rebuild/terra`
-- origin: `git@github.com:asari300/20261103_ModelicaLearningJP.git`
-- 初期保存: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
-- この文書更新前にpush・remote SHAを照合した実在checkpoint: `ab3564927f4ba63d4552d24037725692d137ce7d`
-- 2026-11-08: ユーザー指示で同じ成果を `origin/main` へも送信（既存remote mainなし、force不使用）。以後の正本は `main`、`rebuild/terra` は作業履歴。
-- 最新保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
+過去（2026-11-08 以前）の実装はユーザー許可の別モデル（gpt-6.1-terra）で、Effort実値は未確認。2026-11-08 の再構築（S001〜S011）は Claude Code のセッションで行った（各セッションの記録は `log/work/`）。
 
-親のmonorepoはGit管理外、新パスに既存成果物なし、AGENTS.mdなしを確認して作成した。旧パスは使わない。主worktreeには実装worktreeへの案内文書があり、未コミットの案内変更が残る場合は保全する。実装branchをmainへ強制統合しない。ユーザーはGitHubでの進捗監視を希望し、段階commit/pushとremote SHA照合を行っている。
+## 3. ブランチ・worktree・CI
+
+- 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote には `main` のほかに `origin/main`、`asari300/sailfish` という名前のブランチがあるが、正本ではなく、このリポジトリの作業では触らない（2026-11-08 時点の `git ls-remote --heads origin`）。
+- 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
+- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、7ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
+- 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
+- 最新の保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 
 ## 4. コード・dirty・データ
-コード/本文/HTML/小さな合成CSV/SVGはこのworktreeのGit対象。最終保存後は `git status --short` で新たな変更の有無を確認する。manifest/patch以外の未追跡成果物を残さず保存する方針。`data/cache`、`.venv*`、Rust target、調査取得キャッシュ、使い捨て編集scriptは追跡しない。公式FMU/SSP schemaは `scripts/fetch_reference_fmu.py` で固定hash再取得可能。秘密情報や実測個人データなし。ZIPは不要。
 
-## 5. Hostinger VMでの再開
+コード/本文/HTML/小さな合成CSV/SVGはGit対象。`data/cache`、`.venv*`、Rust `target`、調査取得キャッシュ、使い捨て編集scriptは追跡しない。公式FMU/SSP schemaは `scripts/fetch_reference_fmu.py` で版とSHA-256を固定して再取得できる。秘密情報や実測個人データなし。ZIPは不要。リポジトリは public なので、push する差分の漏洩検査を省かない（`/finish-session` の 5）。
 
-[README](README.md) / [FILES](FILES.md) / [VM移行詳細](doc/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
+## 5. 再開の手順
 
 ```sh
-ssh -T git@github.com
-git clone --branch main git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
-cd /opt/data/monorepo/Chaos/ModelicaLearningJP
-sh scripts/setup.sh
-PYTHON=.venv/bin/python sh scripts/validate_all.sh
-.venv/bin/python scripts/build_slides.py
-.venv/bin/python scripts/build_catalog.py build
-python3 -m http.server 8000 --bind 127.0.0.1
+git clone --branch main https://github.com/asari300/20261103_ModelicaLearningJP.git   # 既存のディレクトリがあれば重ねず状態確認する
+cd 20261103_ModelicaLearningJP
+mise trust && mise install --locked
+mise run setup
+mise run check
 ```
 
-通常cloneは直下が教材ルート。開発元だけ `.git-worktree/rebuild-terra` をcwdにする。閲覧は `http://127.0.0.1:8000/slides/index.html`、遠隔VMはSSH tunnel。`file://`で表示可能だがclipboard許可はブラウザ依存。
-OSのensurepip不足ではsetupは明示的に失敗する。管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する。uvの新環境導入検証はdoc/reports/repro-capstone-validation.md。無断のsystem package導入はしていない。
-FMI/SSP任意コマンドはREADME、Rustはsrc/Rust/fmi-feedthrough/README.md、Modelicaはcheck.mosを参照。
+通常の作業は clone の `main` を直接編集せず、worktree を切る（`/start-session`）。道具・タスクの一覧は [README](README.md) の「始め方」と `mise.toml`。OSのensurepip不足では `scripts/setup.sh` は明示的に失敗する（管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する）。無断のsystem package導入はしていない。FMI/SSP・Rust・protocols の任意群は README の「再生成と任意の検証」。過去のVM移行（Hostinger）の手順は [doc/setup/hostinger.md](doc/setup/hostinger.md)（当時の記録）。
 
 ## 6. 検証済みと失敗履歴
-親がコア42、FMI3、SSP5、Rust実FMU込み6、ブラウザ6テストの成功を確認。コアskip0、静的参照0errors。ブラウザは36図の画面/印刷寸法、4種図、移動/copy代替等。desktop/mobile画像の目視も実施。実プリンタ/OS clipboard/実モバイルは未確認。
-以前の429中断、hidden Mermaid16×16、hashchange測定競合、directory誤検出、optional試験混入は保存・修正・再検証。各時点の履歴はdoc/reports配下、最新合否はvalidationを優先。
+
+最新の検証済み範囲は [README](README.md) の「検証済みの範囲」（実行した / 合成fixture / loopback / 未実行、run ID つき）。2026-11-08 の main（a7f5f05）のマージ後に、親が core 48・FMI 9・SSP 5・protocols 8・Rust・lang を手元で確認した。以前の失敗（429で中断した独立レビュー、hidden Mermaid、hashchange測定競合、directory誤検出、optional試験混入）は保存・修正・再検証済みで、各時点の履歴は `doc/reports/` 配下。最新合否は validation と README を優先。
 
 ## 7. manifest・patchの作り方と復元
 
@@ -61,15 +57,16 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 
 ## 8. 優先残作業と制約
 
-0. 429で未実施だった独立レビュー（C製FMU、field adapter、protocol guard）を最初に行う。
-1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成。C製熱FMU＋PID閉ループは実装済み。
-2. OpenFOAM実CFD単独/連成/刻み依存。ASCII field adapterとdriverは合成fixtureで検証済み。
-3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。実設備書込みは明示許可まで禁止。
+0. 独立レビュー（C製FMU、field adapter、protocol guard）は 429 で未実施のまま。監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）は S005 までに主な指摘を直したが、第三者レビューではない。
+1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成（S012 で作業中）。C製熱FMU＋PID閉ループは実装済み。
+2. OpenFOAM: `solid-slab` の実CFDはCIで実行済み（S011）。残りは `field_adapter.py` と実CFDの連成、格子・刻みの収束、preCICE の OpenFOAM adapter。
+3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
+6. 監査の保留: PID の統合（教材の数値が変わる）、熱FMUの変数番号（C 側と一緒に）。
 
 配布ライセンスは所有者未決定。OpenFOAM由来GPLとMermaid MIT等はTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
 
 ## 9. 次のエージェントへの再開プロンプト
 
-HANDOFF、doc/reports/STATUS、doc/reports/validation、doc/reports/REQUIREMENTSを読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` を基準に既存変更を保全する。実装はTerra、Effort未確認。manifest verifyとcoreから開始し、優先残作業を未実装/依存不足に分けて進める。実FMU/CFD/通信をmock成功と混同しない。区切りごとにSTATUS更新・commit/pushしてremote SHAを照合。更新後はHTMLとmanifest/patchを再生成する。
+CLAUDE.md、HANDOFF、README の「検証済みの範囲」、doc/plan/rebuild.md の進捗表を読み、`/start-session` で worktree を切る。`mise run check` から始め、優先残作業を未実行/依存不足に分けて進める。実FMU/CFD/通信をmock成功と混同しない。区切りごとに `/finish-session`（検査、文書、漏洩検査、コミット、main へ `--no-ff`、push、CI の確認）。更新後はHTMLとmanifest/patchを再生成する。
