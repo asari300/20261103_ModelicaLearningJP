@@ -103,6 +103,8 @@ jobs:
   precice:
     # S010: preCICE の連成例（熱 FMU を fmiprecice、ヒーターを pyprecice）を回し、最終の室温を解析的な定常値と比べる。
     # libprecice は公式の deb（版と SHA-256 を固定）。手元の機械には preCICE を入れていない（ADR-0002）
+    # S018: Room を C 製の熱 FMU と、openmodelica ジョブが作った Modelica 由来の 2 つの FMU で回す
+    needs: openmodelica
     runs-on: ubuntu-24.04
     env:
       PRECICE_DEB: libprecice3_3.4.1_noble.deb
@@ -120,8 +122,15 @@ jobs:
           python-version: "3.12"
       - run: python -m venv .venv-precice
       - run: .venv-precice/bin/pip install -r src/Python/precice/requirements.txt
-      - name: 連成して定常値と比べる
-        run: .venv-precice/bin/python src/Python/precice/run.py
+      - uses: actions/download-artifact@v8
+        with:
+          name: modelica-fmus
+          path: data/cache/modelica-fmus
+      - name: 連成して定常値と比べる（C 製・Modelica 既定・Modelica CVODE）
+        run: |
+          .venv-precice/bin/python src/Python/precice/run.py
+          .venv-precice/bin/python src/Python/precice/run.py data/cache/modelica-fmus/ThermalPlant.fmu
+          .venv-precice/bin/python src/Python/precice/run.py data/cache/modelica-fmus/ThermalPlantCVODE.fmu
 
   openfoam:
     # S011: src/OpenFOAM/solid-slab を OpenFOAM Foundation 12 で実際に解く。教材のケースのまま 100 s（過渡）と、
@@ -222,3 +231,11 @@ jobs:
         run: omc src/Modelica/verify.mos | tee "$RUNNER_TEMP/omc.log"
       - name: 解析解・方程式版・FMU と比べる
         run: .venv/bin/python src/Modelica/verify_results.py "$RUNNER_TEMP/omc.log" data/cache/openmodelica
+      - name: Modelica 由来の FMU を precice ジョブに渡す（S018）
+        uses: actions/upload-artifact@v7
+        with:
+          name: modelica-fmus
+          path: |
+            data/cache/openmodelica/ThermalPlant.fmu
+            data/cache/openmodelica/ThermalPlantCVODE.fmu
+          retention-days: 1

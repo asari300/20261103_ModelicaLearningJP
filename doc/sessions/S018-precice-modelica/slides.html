@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S018 Modelica FMU を preCICE で — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S018 Modelica FMU を preCICE で">
+
+<section class="slide" id="S01">
+  <span class="tag">S018 · 2026-11-08 · 再構築 3</span>
+  <h1>Modelica 由来の FMU を連成に</h1>
+  <p class="lead">preCICE の Room を、OpenModelica が作った FMU に替えた</p>
+  <div class="big">3 つの FMU とも <b>定常値と 5.68e-14 K</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>openmodelica ジョブの FMU を precice ジョブに渡す</li>
+    <li>C 製・オイラー版・CVODE 版の 3 つで同じ連成を回す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>受け渡し</td><td>artifact と needs</td><td>ジョブを分けたまま</td></tr>
+    <tr><td>run.py</td><td>FMU のパスを引数に</td><td>教材の設定を変えない</td></tr>
+    <tr><td>TEnv</td><td class="warn">設定で明示</td><td>Modelica の FMU は既定 0 K</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>ジョブのつながり</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="openmodelica から precice へ FMU を渡し 3 回連成する">
+    <rect class="svg-box" x="20" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">openmodelica</text>
+    <line class="svg-line" x1="220" y1="130" x2="320" y2="130"/>
+    <text class="svg-text-m" x="270" y="118" text-anchor="middle">FMU 2 つ</text>
+    <rect class="svg-box-accent" x="320" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="410" y="136" text-anchor="middle">precice</text>
+    <line class="svg-line" x1="500" y1="130" x2="560" y2="40"/>
+    <line class="svg-line" x1="500" y1="130" x2="560" y2="130"/>
+    <line class="svg-line" x1="500" y1="130" x2="560" y2="220"/>
+    <text class="svg-text-b" x="680" y="46" text-anchor="middle">C 製 5.68e-14 K</text>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">オイラー 5.68e-14 K</text>
+    <text class="svg-text-b" x="680" y="226" text-anchor="middle">CVODE 5.68e-14 K</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python src/Python/precice/run.py [FMU のパス]</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">FMU</span></div>
+    <div class="kpi"><span class="n">248.46</span><span class="l">TEnv 未設定の T_end [K]</span></div>
+    <div class="kpi"><span class="n">5.68e-14</span><span class="l">直した後の差 [K]</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>Room の FMU ごとの過渡の比較</li>
+    <li>preCICE の OpenFOAM adapter</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

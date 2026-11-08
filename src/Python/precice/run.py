@@ -2,9 +2,11 @@
 """熱 FMU（fmiprecice）とヒーター（pyprecice）を preCICE で連成し、最終の室温を解析的な定常値と比べる（S010）。
 
 前提: libprecice 3、`pip install -r src/Python/precice/requirements.txt`、熱 FMU（`src/C/thermal-fmu/build.py`）。
-リポジトリの根で `python src/Python/precice/run.py` と実行する。合えば 0、外れれば 1 で終わる。
+リポジトリの根で `python src/Python/precice/run.py [FMU のパス]` と実行する。合えば 0、外れれば 1 で終わる。
+FMU を渡すと Room をその FMU にする（S018: Modelica 由来の ThermalPlant / ThermalPlantCVODE。変数名 T・Q は同じ）。
 """
 import csv
+import json
 import shutil
 import subprocess
 import sys
@@ -18,14 +20,22 @@ G, T_ENV = 10.0, 293.15
 K, T_SET = 50.0, 298.15
 
 
-def main():
-    fmu = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
-    if not fmu.is_file():
+def main(argv):
+    fmu = Path(argv[0]).resolve() if argv else ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
+    if not argv and not fmu.is_file():
         subprocess.run([sys.executable, str(ROOT / 'src/C/thermal-fmu/build.py')], cwd=ROOT, check=True)
+    if not fmu.is_file():
+        print(f'FMU not found: {fmu}', file=sys.stderr)
+        return 1
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
+    # 設定の FMU のパスだけを差し替えた写しを使う（教材の room-fmi-settings.json は変えない）
+    settings = json.loads((HERE / 'room-fmi-settings.json').read_text())
+    settings['simulation_params']['fmu_file_name'] = str(fmu)
+    room_settings = OUT / 'room-fmi-settings.json'
+    room_settings.write_text(json.dumps(settings, indent=2))
     fmiprecice = shutil.which('fmiprecice', path=str(Path(sys.executable).parent)) or 'fmiprecice'
-    room = subprocess.Popen([fmiprecice, str(HERE / 'room-fmi-settings.json'), str(HERE / 'room-precice-settings.json')], cwd=ROOT)
+    room = subprocess.Popen([fmiprecice, str(room_settings), str(HERE / 'room-precice-settings.json')], cwd=ROOT)
     heater = subprocess.Popen([sys.executable, str(HERE / 'heater.py')], cwd=ROOT)
     codes = [p.wait(timeout=600) for p in (room, heater)]
     if any(codes):
@@ -37,9 +47,9 @@ def main():
     time, temperature = float(rows[-1]['time']), float(rows[-1]['T'])
     expected = (G * T_ENV + K * T_SET) / (G + K)
     error = abs(temperature - expected)
-    print(f'rows={len(rows)} t_end={time:g} s T_end={temperature:.9f} K expected={expected:.9f} K error={error:.3g} K')
+    print(f'{fmu.name}: rows={len(rows)} t_end={time:g} s T_end={temperature:.9f} K expected={expected:.9f} K error={error:.3g} K')
     return 0 if time == 3600 and error < 1e-6 else 1
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

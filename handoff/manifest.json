@@ -1,6 +1,6 @@
 {
-  "git_base": "6b126e0b32a9617d889309787226fe4771feb70f",
-  "created_utc": "2026-11-08T08:11:33.011747+00:00",
+  "git_base": "43df00a13b939e40b414c61cf7f1aeb6ddf35c47",
+  "created_utc": "2026-11-08T08:14:55.110659+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 12013,
-      "sha256": "fd4b569d8e22ca029693ab4f51977ebcfb59cf28fb4273fb68e13b5ffe687adb"
+      "size": 12874,
+      "sha256": "c404e879be72f683eefcba2657997fe14234c55c9d3739264bdd8e9b1227bd13"
     },
     {
       "path": ".gitignore",
@@ -69,13 +69,13 @@
     },
     {
       "path": "HANDOFF.md",
-      "size": 9072,
-      "sha256": "a32a0efb6dff9e09054d4d0079a9f43a809ea1a51021de707ceab2facea5760e"
+      "size": 9113,
+      "sha256": "0a7570bebb73e452eb5ff549cbc2c166d00da990b8522321b5ddc5456ae7d185"
     },
     {
       "path": "README.md",
-      "size": 18989,
-      "sha256": "951911b586d0e78a5e90d2cb19ab55cba6764250e5b5eb64119f7e899b7a34b8"
+      "size": 19145,
+      "sha256": "db716a51868dca9b7a645706118a290bc7f32e3d764c617515f95650db458e40"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -204,8 +204,8 @@
     },
     {
       "path": "book/chapters/25-cosimulation.md",
-      "size": 2850,
-      "sha256": "f7c9c2126528731a522c6336cfa0038852c7a409914114a2f940cbfff6cad6fd"
+      "size": 3154,
+      "sha256": "52a57b5ac090310db9929a27ed1c22b5f07845e3315b0d7c5839a9fbab51dab6"
     },
     {
       "path": "book/chapters/26-openfoam.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 20119,
-      "sha256": "057af747b6e9ef12421dcde90b489f7e0dbd921a73003774c6f96804c5813ac3"
+      "size": 20619,
+      "sha256": "3c9484df18f608b6882b5c102b36ad0f1456bd2ed05d2714ee0eb693c4dfe3f8"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 10590,
-      "sha256": "9149fd92f4baef03cd469f77dc3e8b88c21552c8e58e2b6065307793dd962c23"
+      "size": 10766,
+      "sha256": "d0d0d9f93c6418cf0b7c8bdcfc8e0fdeccc0ae82688f494eb8b1e03e92ccb09e"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 7660,
-      "sha256": "e459385f9edf8a10c49cd0a0d31011d186c758c8868fe972988c67ff352f8f1e"
+      "size": 8181,
+      "sha256": "197aba2e472f4e24a3821478341c9991f352135d9e9332489c277c15cfa8a5c8"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -883,6 +883,16 @@
       "sha256": "08e2d2dedfa8143c080c042fd1f4033b46f7dd5cb46fdb4ca1f47535e772e3b8"
     },
     {
+      "path": "doc/sessions/S018-precice-modelica/slides.html",
+      "size": 3452,
+      "sha256": "0e7ecd9a584e96a1c0d8921dbcbd8f8835a9eb4b971f9664c889be69c6a8e9cb"
+    },
+    {
+      "path": "doc/sessions/S018-precice-modelica/\u89e3\u8aac\u66f8.md",
+      "size": 2765,
+      "sha256": "e62d26938a672731a4eb2b26db36a74588e476defe27118877af0740d71e8c16"
+    },
+    {
       "path": "doc/sessions/S019-book-facts/slides.html",
       "size": 3611,
       "sha256": "483403f743bba3fcbf63d0426f79f779f76f28f1b26f4dbd177d27f6ae3712ae"
@@ -996,6 +1006,11 @@
       "path": "log/work/2026-11-08-s017-cvode-diagnosis.md",
       "size": 1745,
       "sha256": "bc41a3874abdc5bd817d791f3fce32d5c1c72bc6dc1ae9a0162f76f82e192c37"
+    },
+    {
+      "path": "log/work/2026-11-08-s018-precice-modelica.md",
+      "size": 2520,
+      "sha256": "e3586f7e4a2b32f5b4118a8b0e7ff158c825502d5d0b44e9ae4166a6b03cce18"
     },
     {
       "path": "log/work/2026-11-08-s019-book-facts.md",
@@ -1214,8 +1229,8 @@
     },
     {
       "path": "slides/chapters/25-cosimulation.html",
-      "size": 7863,
-      "sha256": "234b13ad1e7417d48fbe5ca0d273a2324bd16f04543e563392d1a8141ef02bbc"
+      "size": 8178,
+      "sha256": "8247ac97a52db13cd065f52f6e7f7e95eaa46adeaa700a646030fc40c8fe65ff"
     },
     {
       "path": "slides/chapters/26-openfoam.html",
@@ -1554,8 +1569,8 @@
     },
     {
       "path": "src/Python/precice/README.md",
-      "size": 1630,
-      "sha256": "c472c2265ee0cd716052ec7805618f73c78cc7ee9dbe601a144232a249d2e2ef"
+      "size": 2546,
+      "sha256": "53eff3f349488b7c0c3988f8cdc2720a9b94cc4d165d05699777668095435f13"
     },
     {
       "path": "src/Python/precice/heater.py",
@@ -1574,8 +1589,8 @@
     },
     {
       "path": "src/Python/precice/room-fmi-settings.json",
-      "size": 311,
-      "sha256": "b1fbe3f82788a341aaa68a21645232b6b36271a80a4f1c67bae2a0765907862b"
+      "size": 441,
+      "sha256": "4657e2f5b158249fb7a1ccb563123ab3c51d4cf89b444212074f0db3cb02284c"
     },
     {
       "path": "src/Python/precice/room-precice-settings.json",
@@ -1584,8 +1599,8 @@
     },
     {
       "path": "src/Python/precice/run.py",
-      "size": 2084,
-      "sha256": "8c557b3f40f8896c6d02ac7ab413d31e2676cd73e596b9c2c2c3b6f75254e25c"
+      "size": 2781,
+      "sha256": "4bcdea732534a2dd6afc67839ad68e42cc4ee7a808dfe75244abda66f5381f1c"
     },
     {
       "path": "src/Python/ssp/SystemStructure.ssd",
