@@ -5,7 +5,7 @@
 - ログに checkModel の成功が 8 件あること
 - RC・SpringMass・HeatCapacity は解析解、部品版（MSL）は方程式版と比べる
 - RoomControl はヒステリシスの帯、FluidCircuit は source から sink への正の流量
-- ThermalPlant.fmu（Modelica から生成）があれば FMPy で動かし、1 次遅れの解析解と比べる
+- ThermalPlant.fmu（Modelica から生成）を FMPy で動かし、陽的オイラー法の漸化式と 1 次遅れの解析解と比べる
 """
 import csv
 import math
@@ -66,14 +66,32 @@ def check(log_text, folder):
 
 
 def check_fmu(path):
+    """Modelica から生成した CS の FMU を FMPy で動かす。
+
+    OpenModelica 1.27 の CS の FMU は、既定で通信刻みの陽的オイラー法で進む（S012 の CI で、刻み 10 s の
+    解析解との差 0.96 K がオイラー法の誤差と一致した）。そこで刻み 10 s ではオイラー法の漸化式と一致すること、
+    刻み 1 s では解析解に近づくこと（理論上の最大差は約 0.093 K）を確かめる。
+    """
     from fmpy import simulate_fmu  # FMI の任意群の依存（requirements-fmi.txt）
-    inputs = __import__('numpy').array([(0.0, 293.15, 500.0), (600.0, 293.15, 500.0)],
-                                       dtype=[('time', float), ('TEnv', float), ('Q', float)])
-    result = simulate_fmu(str(path), stop_time=600, output_interval=10, input=inputs, output=['T'])
-    t_eq = 293.15 + 500 / 10
-    err = max(abs(T - (t_eq + (293.15 - t_eq) * math.exp(-t * 10 / 1000))) for t, T in zip(result['time'], result['T']))
-    print(f'ThermalPlant.fmu (OpenModelica): max|analytic diff| = {err:.3g} K over {len(result)} points')
-    return [] if err < 1e-2 else [f'ThermalPlant.fmu off by {err:.3g} K']
+    import numpy as np
+    c, g, t_env, q, t0 = 1000.0, 10.0, 293.15, 500.0, 293.15
+    t_eq = t_env + q / g
+    inputs = np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
+    problems = []
+    for step, limit_euler, limit_exact in ((10.0, 1e-6, None), (1.0, None, 0.1)):
+        result = simulate_fmu(str(path), stop_time=600, output_interval=step, input=inputs, output=['T'])
+        euler, exact_err, euler_err = t0, 0.0, 0.0
+        for i, (t, temp) in enumerate(zip(result['time'], result['T'])):
+            if i:
+                euler += step * (g * (t_env - euler) + q) / c
+            euler_err = max(euler_err, abs(temp - euler))
+            exact_err = max(exact_err, abs(temp - (t_eq + (t0 - t_eq) * math.exp(-t * g / c))))
+        print(f'ThermalPlant.fmu step {step:g} s: max|explicit Euler diff| = {euler_err:.3g} K, max|analytic diff| = {exact_err:.3g} K')
+        if limit_euler is not None and euler_err > limit_euler:
+            problems.append(f'ThermalPlant.fmu step {step:g} s does not follow explicit Euler ({euler_err:.3g} K)')
+        if limit_exact is not None and exact_err > limit_exact:
+            problems.append(f'ThermalPlant.fmu step {step:g} s off the analytic solution by {exact_err:.3g} K')
+    return problems
 
 
 def main(log_path, folder):
