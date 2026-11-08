@@ -63,7 +63,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、Buildings 以外の外部ライブラリ、BOPTEST/Spawn/HILを版固定で追試（Buildings v12.1.0 の SimpleHouse と Rumoca v0.10.4 の Decay は S025 で CI 実行済み）。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
-6. 監査の保留: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で解決。
+6. 監査 9 の PID の統合は S028 で済み（`extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。PID の電力量 46.63 → 46.57 kWh）。熱FMUの変数番号は S016 で解決。監査の残りは SVG 凡例の固定座標（小さな指摘）。
 
 配布ライセンスは Apache-2.0（所有者の決定、2026-11-08、[LICENSE](LICENSE)・[ADR-0005](doc/adr/0005-license-apache-2.md)）。OpenFOAM由来GPLとMermaid MIT等の第三者のものは元のライセンスのままTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
 

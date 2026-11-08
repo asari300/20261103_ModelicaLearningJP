@@ -121,7 +121,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 1. OpenFOAM: 複数面のパッチでの面の並び順、Foundation 12 をソースから入れての adapter のビルド、制御との結合（自前の adapter と実CFDの連成と格子・刻みの収束は S015、preCICE の OpenFOAM adapter（ESI v2606）の連成は S020 で済み）。
 2. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
 3. 特許原公報・IDE年表・個別互換性の調査。（章・演習の推敲は、ユーザーの判断で行わない。）
-4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。
+4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残りは小さな指摘（SVG 凡例の固定座標）だけ。PID の統合は S028、熱FMUの変数番号は S016 で済んだ。
 5. CVODE 版の閉ループの 0.0127 K の原因の確定。差は、入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】。
 
 ## ここまでの作業

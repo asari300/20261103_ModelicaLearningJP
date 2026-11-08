@@ -27,7 +27,7 @@
 |未実行|FlowDesigner・MuJoCo・Isaac Sim/Lab|保留または今は採らない（[ADR-0002](../adr/0002-external-integrations.md)）|使い道か資料が示されたら見直す|
 |未実行|実設備・実機通信、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
 
-監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。残りは PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
+監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。PID の統合（教材の数値が変わる）は S028 で済んだ（PID の電力量 46.63 → 46.57 kWh）。熱FMUの変数番号は S016 で名前で引く形にした。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
 
 以下の節は当時の記録で、「Git・再開」の `rebuild-terra` の記述や試験の件数は古い（置き換え済みの数字は上表を優先する）。
 
