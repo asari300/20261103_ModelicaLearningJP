@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S029 取得の読み取りタイムアウト — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S029 取得の読み取りタイムアウト">
+
+<section class="slide" id="S01">
+  <span class="tag">S029 · 2026-11-08 · 小さな修正</span>
+  <h1>読み取りの途中のタイムアウトも取り直す</h1>
+  <p class="lead">CI の fmi ジョブが、取得中の response.read() の TimeoutError で落ちた</p>
+  <div class="big">再試行は <b>5xx と接続の失敗だけ</b>だった。切れ方の種類を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>何が起きたか</h1>
+  <ul>
+    <li>main の run 42472901473 の fmi ジョブ。fetch_reference_fmu.py の取得中に TimeoutError: The read operation timed out</li>
+    <li>S020 の download() は HTTPError（5xx）と URLError だけ取り直す</li>
+    <li>つながった後の読み取りの途中の切れ方（TimeoutError、ConnectionError）は取り直さなかった</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>直し方</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>取り直す</td><td>5xx、OSError（URLError・TimeoutError・ConnectionError）</td><td>一時的な通信の失敗</td></tr>
+    <tr><td>取り直さない</td><td>4xx</td><td>URL や権限の誤りは待っても直らない</td></tr>
+    <tr><td>SHA-256</td><td>そのまま</td><td>途中で切れたデータを受け入れない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験</span>
+  <h1>先に落とした</h1>
+  <ul>
+    <li>read() が TimeoutError・ConnectionResetError を出す応答の試験を先に書き、2 件が落ちることを確認した</li>
+    <li>直した後は通る。5 回で諦めること、4xx はすぐ出すことも試験にある</li>
+    <li>core は 87 → 90 件</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>同じ形の取得は fetch_reference_fmu.py だけ（urlopen は他に無い）</li>
+    <li>CI の curl は --retry-all-errors で読み取りの失敗も取り直す。git clone と gh release download は繰り返しの組み込みがある</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
