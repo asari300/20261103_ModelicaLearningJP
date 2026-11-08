@@ -43,7 +43,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[Rumoca例](src/Modelica/rumoca/README.md)|最小Modelica入力。対応と実行は未検証|
 |[controls/extended.py](src/Python/controls/extended.py)|PID・状態機械・1step MPC・安全モック|
 |[controls/modbus_loopback.py](src/Python/controls/modbus_loopback.py)|loopback限定Modbus TCP FC03読取。実設備不可|
-|[controls/learning.py](src/Python/controls/learning.py)|模擬優先度・時刻同期・推定等|
+|[controls/learning.py](src/Python/controls/learning.py)|時刻同期・利得推定。模擬優先度は adapters.py に一本化|
 |[controls/fmu_bridge.py](src/Python/controls/fmu_bridge.py)|実Feedthrough FMUをPIDとMockPlantへ接続。設備FMUではない|
 |[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md)|Foundation12向け実行候補と出所。実CFD未実行|
 |[openfoam/coupling.py](src/Python/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|

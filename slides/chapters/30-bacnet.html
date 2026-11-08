@@ -6,7 +6,7 @@
 </code></pre>
 <p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
 </section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>模擬配列は1が最優先、Noneでslotを解放し次の有効値を選び、空なら0。priority、型、有限値、0〜1を検査する。ただしBACnetの完全なpriority semanticsや予約優先度、書込権限の実装ではない。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/extended.py">点mappingと再試行</a>、<a href="../../src/Python/controls/learning.py">模擬priority</a>、<a href="../../src/Python/controls/adapters.py">単位1の有限なRealとpriorityを検査するmock</a>はメモリ内。一方 <a href="../../src/Python/controls/protocol_loopback.py">protocol_loopback.py</a> はBACpypes3の2 application間で実UDP ReadPropertyを行う。読取限定の例であり、priority mockの操作は通信していない。</p>
+</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/extended.py">点mappingと再試行</a>、<a href="../../src/Python/controls/adapters.py">単位1の有限なRealとpriorityを検査する模擬priority mock</a>はメモリ内。一方 <a href="../../src/Python/controls/protocol_loopback.py">protocol_loopback.py</a> はBACpypes3の2 application間で実UDP ReadPropertyを行う。読取限定の例であり、priority mockの操作は通信していない。</p>
 </section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 -m unittest tests.test_adapter_acceptance -v</code>。優先度4の0.8が8の0.4を上書きし、4解放後0.4へ戻り、単位不一致を拒否する。通信試験ではない。</p>
 </section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>サービス発見、device instance競合、COV、有効期限、priority-arrayとrelinquish-defaultの実装差を実機前に仕様照合。writeは対象allowlist、単位・範囲・mode・監査を揃える必要がある。</p>
 </section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>範囲外・NaN・未知priorityはValueError。これはmock内部の拒否で実BACnetの例外応答ではない。リンク切れは <code>RetryLink</code> のイベント模擬のみ。</p>

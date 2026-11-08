@@ -2,7 +2,6 @@
 """Report structural and local-reference errors without changing the repository."""
 import argparse
 import json
-import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
