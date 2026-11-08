@@ -1,11 +1,12 @@
 import os, subprocess, sys, tempfile, unittest
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
 class FMUTest(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("REFERENCE_FMU"), "set REFERENCE_FMU to official FMI 2 Feedthrough")
     def test_reference_feedthrough(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"result.csv"
-            subprocess.run([sys.executable,"examples/python/fmu_run.py",os.environ["REFERENCE_FMU"],"examples/fmi/feedthrough_input.csv",str(out),"Float64_continuous_output"],check=True)
+            subprocess.run([sys.executable,str(ROOT/"examples/python/fmu_run.py"),os.environ["REFERENCE_FMU"],str(ROOT/"examples/fmi/feedthrough_input.csv"),str(out),"Float64_continuous_output"],check=True)
             self.assertTrue(out.exists())
             self.assertTrue(out.with_suffix(".svg").exists())
             import csv

@@ -36,12 +36,12 @@ class LoopbackTests(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 await p.knx_timeout_demo()
         asyncio.run(run())
-        from local import Controller
-        control = Controller()
-        self.assertEqual(control.output(21.5, 24, age=11, mode='auto'), 0)
-        self.assertEqual(control.output(21.5, 24, age=0, mode='manual', manual=.4), .4)
-        self.assertEqual(control.output(21.5, 24, age=0, mode='auto'), 1)
-        self.assertEqual(control.output(float('nan'), 24, age=0, mode='manual'), 0)
+        from extended import PID
+        control = PID(kp=1, ki=0)
+        self.assertEqual(control.step(24, 21.5, 1, age=11, mode='auto'), 0)
+        self.assertEqual(control.step(24, 21.5, 1, age=0, mode='manual', manual=.4), .4)
+        self.assertEqual(control.step(24, 21.5, 1, age=0, mode='auto'), 1)
+        self.assertEqual(control.step(24, float('nan'), 1, age=0, mode='manual'), 0)
 
     def test_reconnect_and_fmu_mapping(self):
         self.assertIsNotNone(p, 'protocol loopback module missing')
