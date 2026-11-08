@@ -43,7 +43,7 @@ jobs:
           otp-version: "27"
           elixir-version: "1.18.3"
           gleam-version: "1.19.2"
-      - name: 5 言語の例を basics.csv と、Julia・Go・Zig から呼ぶ C 製の熱 FMU を解析解と照合（S023）
+      - name: 5 言語の例を basics.csv と、5 言語から呼ぶ C 製の熱 FMU を解析解と照合（S023・S024、BEAM は NIF）
         run: python3 -m unittest -v tests/test_lang_examples.py tests/test_lang_fmu.py
 
   rust:
