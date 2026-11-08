@@ -18,7 +18,7 @@ flowchart LR
 模擬配列は1が最優先、Noneでslotを解放し次の有効値を選び、空なら0。priority、型、有限値、0〜1を検査する。ただしBACnetの完全なpriority semanticsや予約優先度、書込権限の実装ではない。
 
 ## 実装と読解
-[点mappingと再試行](../../examples/controls/extended.py)、[模擬priority](../../examples/controls/learning.py)、[単位1の有限なRealとpriorityを検査するmock](../../examples/controls/adapters.py)。全てメモリ内でBACnet packetを送らない。
+[点mappingと再試行](../../examples/controls/extended.py)、[模擬priority](../../examples/controls/learning.py)、[単位1の有限なRealとpriorityを検査するmock](../../examples/controls/adapters.py)はメモリ内。一方 [protocol_loopback.py](../../examples/controls/protocol_loopback.py) はBACpypes3の2 application間で実UDP ReadPropertyを行う。読取限定の例であり、priority mockの操作は通信していない。
 
 ## 実行と期待結果
 `python3 -m unittest tests.test_adapter_acceptance -v`。優先度4の0.8が8の0.4を上書きし、4解放後0.4へ戻り、単位不一致を拒否する。通信試験ではない。
@@ -37,3 +37,6 @@ flowchart LR
 
 ## 制約と一次出典
 確認日2026-11-05 UTC。一次資料: https://bacnet.org/。実行範囲と制約は[検証記録](../../reports/controls-cfd-validation.md)。
+
+## UDP読取演習（追加）
+[固定依存と検証記録](../../reports/protocol-loopback-validation.md)を用意し、`.venv-protocols/bin/python examples/controls/protocol_loopback.py` を実行する。BACnetの`analog-input,1` / `present-value` が21.5 ℃。送信先は固定の127.0.0.1、実設備設定の読込みはない。単位は別propertyであり値から推定してはいけない。この例はunitsをdeviceに固定するがclientによるunits読取・照合は未実装。FMU setterへの変換例と鮮度/priorityの境界は検証記録を参照。

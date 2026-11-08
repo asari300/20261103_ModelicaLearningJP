@@ -48,6 +48,10 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[OpenFOAMケース説明](examples/openfoam/solid-slab/README.md)|Foundation12向け実行候補と出所。実CFD未実行|
 |[openfoam/coupling.py](examples/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|
 |[openfoam/boundary.py](examples/openfoam/boundary.py)|面流束積分と符号。CFD出力抽出・双方向連成ではない|
+|[openfoam/field_adapter.py](examples/openfoam/field_adapter.py) / [run_field.py](examples/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。fixtureは[合成値](examples/openfoam/fixtures/synthetic-field/)。実CFD未実行|
+|[独立C製熱FMU](examples/fmi/thermal-native/README.md)|1R1C室のFMI2 CS検証用FMU（OpenModelica生成ではない）。build.pyで`data/cache`へ生成|
+|[controls/thermal_closed_loop.py](examples/controls/thermal_closed_loop.py)|C製熱FMU＋PIDの閉ループ。結果は[data/thermal-native/](data/thermal-native/)|
+|[controls/protocol_loopback.py](examples/controls/protocol_loopback.py)|BACpypes3 ReadPropertyとXKNX tunnelling frameの127.0.0.1限定UDP例。依存は[requirements-protocols.txt](examples/controls/requirements-protocols.txt)|
 
 ## 再現・検証・引き継ぎ
 

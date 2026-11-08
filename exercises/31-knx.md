@@ -10,7 +10,7 @@ group addressとデータ型、gateway越しの限界を区別する。
 単位を揃えてから [章の原理](../docs/chapters/31-knx.md) の式を用いる。
 
 ## 解答1
-DPT 9.001、℃、read/write権限と範囲。codecは実装済みだがtelegramや通信は未実装。
+DPT 9.001、℃、read/write権限と範囲。UDP loopbackの限定telegramはあるが実gatewayやbusは未接続。
 
 ## 問題2: 実行
 章の実行手順を実施し、実装された対象と実行していない外部対象を区別する。
@@ -26,3 +26,6 @@ DPT 9.001、℃、read/write権限と範囲。codecは実装済みだがtelegram
 
 ## 解答3・評価
 未知のgroupや範囲外はValueError。アドレス文字列が正しくてもDPTと単位の合致は自動保証されない。 再接続前に値の鮮度を無効化し、再読込と許可状態の確認後に出力を許す。実gateway、バス回線、ネットワーク遅延はこのmockでは評価不能。 失敗を成功に数えないこと。
+
+## 問題4: tunnelの通信順序
+[loopback検証](../reports/protocol-loopback-validation.md)を実行し、接続、read、ack、応答telegramを区別する。解答: 接続応答の後にread requestとack、続いてDPT 9.001応答requestとack。timeout時は古い値を自動利用しない設計が必要だが本例に自動再接続処理はない。

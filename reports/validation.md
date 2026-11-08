@@ -19,6 +19,22 @@
 |`python3 examples/controls/modbus_loopback.py`|実行して合格|loopback FC03 read: 21.5℃。他社機器や書込みは対象外|
 |`python3 -m unittest tests.test_handoff -v`|実行して合格|小規模Git sandboxでstaged/unstaged/削除/untracked別移送・改変検出|
 
+## 2026-11-08 統合再実行
+
+親が全担当停止後に実行。ログは `data/cache/final-run/`（Git対象外）。
+
+|コマンド|状態|結果|
+|---|---|---|
+|build_slides / build_catalog build / validate_repository|実行して合格|36章・0 errors|
+|`python3 scripts/validate_all.py`|実行して合格|CORE 46/46、skip0|
+|`... .venv-integration/bin/python scripts/validate_all.py --fmi --ssp`|実行して合格|FMI 9、SSP 5（C製熱FMU 6件含む）|
+|`.venv-protocols/bin/python scripts/validate_all.py --protocols`|実行して合格|PROTOCOLS 7。初回はvenvにmarkdown-it不足でcore4件失敗→slides依存を追加し再実行で合格|
+|Rust `cargo test --locked -- --include-ignored`|実行して合格|6件|
+|`tests/browser_ui.py`|実行して合格|6件|
+|`examples/controls/protocol_loopback.py`|実行して合格|BACnet/KNXとも21.5 ℃|
+
+OpenFOAM実CFD、OpenModelica、実設備通信はこの再実行でも未実施（依存不足/対象外）。
+
 ## ブラウザの目視と自動を区別
 
 親が保存画像を目視し、desktopの5ノード図が読め、mobileは横スクロール案内付きで文字が読めることを確認。画像は `reports/ui-evidence/`。全ページの人間による目視ではない。

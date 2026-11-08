@@ -18,7 +18,7 @@ class ReproducibilityTest(unittest.TestCase):
             (tests / 'test_ssp_offline.py').write_text('import unittest\nclass SSPArchiveTest(unittest.TestCase):\n def test_rejects_missing_resource_offline(self): pass\n')
             (tests / 'test_ssp_reference_archive.py').write_text('raise RuntimeError("optional SSP imported")\n')
             (tests / 'test_new_optional.py').write_text('raise RuntimeError("new optional imported")\n')
-            (tests / 'validation_groups.json').write_text('{"core": ["test_ssp_offline.py"], "fmi": ["test_integration_fmu_runner.py", "test_controls_fmu_bridge.py", "test_new_optional.py"], "ssp": ["test_ssp_reference_archive.py"]}')
+            (tests / 'validation_groups.json').write_text('{"core": ["test_ssp_offline.py"], "fmi": ["test_integration_fmu_runner.py", "test_controls_fmu_bridge.py", "test_new_optional.py"], "ssp": ["test_ssp_reference_archive.py"], "protocols": []}')
             env = {**os.environ, 'TESTS_DIR': str(tests)}
             env.pop('REFERENCE_FMU', None)
             p = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_all.py')], env=env, capture_output=True, text=True)
@@ -29,7 +29,7 @@ class ReproducibilityTest(unittest.TestCase):
     def test_unclassified_new_test_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             tests = Path(tmp)
-            (tests / 'validation_groups.json').write_text('{"core": [], "fmi": [], "ssp": []}')
+            (tests / 'validation_groups.json').write_text('{"core": [], "fmi": [], "ssp": [], "protocols": []}')
             (tests / 'test_surprise.py').write_text('raise RuntimeError("must not import")\n')
             p = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_all.py')], env={**os.environ, 'TESTS_DIR': str(tests)}, capture_output=True, text=True)
             self.assertNotEqual(p.returncode, 0)
@@ -39,7 +39,7 @@ class ReproducibilityTest(unittest.TestCase):
     def test_optional_group_runs_when_requested(self):
         with tempfile.TemporaryDirectory() as tmp:
             tests = Path(tmp)
-            (tests / 'validation_groups.json').write_text('{"core": ["test_core.py"], "fmi": ["test_extra.py"], "ssp": []}')
+            (tests / 'validation_groups.json').write_text('{"core": ["test_core.py"], "fmi": ["test_extra.py"], "ssp": [], "protocols": []}')
             (tests / 'test_core.py').write_text('import unittest\nclass Core(unittest.TestCase):\n def test_core(self): pass\n')
             (tests / 'test_extra.py').write_text('import unittest\nclass Optional(unittest.TestCase):\n def test_optional(self): pass\n')
             p = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_all.py'), '--fmi'], env={**os.environ, 'TESTS_DIR': str(tests)}, capture_output=True, text=True)

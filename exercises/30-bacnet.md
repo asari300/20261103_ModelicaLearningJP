@@ -26,3 +26,6 @@
 
 ## 解答3・評価
 範囲外・NaN・未知priorityはValueError。これはmock内部の拒否で実BACnetの例外応答ではない。リンク切れは `RetryLink` のイベント模擬のみ。 サービス発見、device instance競合、COV、有効期限、priority-arrayとrelinquish-defaultの実装差を実機前に仕様照合。writeは対象allowlist、単位・範囲・mode・監査を揃える必要がある。 失敗を成功に数えないこと。
+
+## 問題4: 実UDPと模擬priorityの切り分け
+[loopback検証](../reports/protocol-loopback-validation.md)を実行し、UDP上のReadPropertyとメモリ内priority操作を区別する。解答: 実UDP読取は21.5 ℃、priority書込みはUDP通信していない。

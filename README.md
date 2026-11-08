@@ -73,6 +73,15 @@ REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python scripts
 REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path examples/rust/Cargo.toml --locked -- --include-ignored
 ```
 
+C製熱FMU（FMI group）は `cc` で生成し、BACnet/KNX loopbackは別venvで実行する。
+
+```sh
+.venv/bin/python examples/fmi/thermal-native/build.py
+.venv/bin/python examples/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu data/thermal-native
+uv venv .venv-protocols && uv pip install --python .venv-protocols/bin/python -r scripts/requirements-slides.txt -r examples/controls/requirements-protocols.txt
+.venv-protocols/bin/python scripts/validate_all.py --protocols
+```
+
 SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。OpenModelicaでの設備FMU生成は未実行。[検証報告](reports/validation.md)で実行コマンド・日時・版・制約を確認する。
 
 ## 総合演習・移行

@@ -17,7 +17,7 @@ git ls-remote git@github.com:asari300/20261103_ModelicaLearningJP.git
 
 ```sh
 mkdir -p /opt/data/monorepo/Chaos
-git clone --branch rebuild/terra git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
+git clone --branch main git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
 cd /opt/data/monorepo/Chaos/ModelicaLearningJP
 git status --short
 git rev-parse HEAD

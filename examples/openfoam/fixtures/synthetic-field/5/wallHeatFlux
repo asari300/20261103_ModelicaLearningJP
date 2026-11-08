@@ -1,0 +1,10 @@
+/* SYNTHETIC fixture; not solver output. */
+FoamFile { format ascii; class volScalarField; location "5"; object wallHeatFlux; }
+dimensions [1 0 -3 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    hot { type calculated; value uniform 0; }
+    cold { type calculated; value nonuniform List<scalar> 2 (10 20); }
+    insulated { type calculated; value uniform 0; }
+}

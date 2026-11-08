@@ -28,3 +28,7 @@ SILとHILの違いを述べ、建築・設備・制御・データ・QAの役割
 
 ## 9. 外部試験への拡張
 BOPTEST のケースとKPI、EnergyPlus/Spawn の役割を区別し、同一天候、同初期状態、同評価期間を設計する。**評価**：合成結果を外部試験の成功と呼ばない。参照先は[本文出典](../docs/chapters/36-integrated-hvac.md)。
+
+## 熱FMU追試
+
+外気283.15 K、G=10 W/K、加熱上限100 Wでの定常上限を求める。解答: 293.15 K。目標295.15 Kに届かない。 [再現手順](../examples/fmi/thermal-native/README.md)。

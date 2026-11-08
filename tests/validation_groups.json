@@ -10,6 +10,7 @@
     "test_integration_local.py",
     "test_modbus_loopback.py",
     "test_openfoam_boundary.py",
+    "test_openfoam_field.py",
     "test_parameter_sweep.py",
     "test_repository_validation.py",
     "test_repro_capstone.py",
@@ -20,10 +21,14 @@
   "fmi": [
     "test_controls_fmu_bridge.py",
     "test_integration_fmu_runner.py",
-    "test_modbus_fmu_integration.py"
+    "test_modbus_fmu_integration.py",
+    "test_thermal_native_fmi.py"
   ],
   "ssp": [
     "test_ssp_reference_archive.py",
     "test_ssp_units.py"
+  ],
+  "protocols": [
+    "test_protocol_loopback.py"
   ]
 }

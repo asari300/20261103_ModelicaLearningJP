@@ -1,8 +1,20 @@
 # STATUS — 教材版保存・残課題あり
 
-更新: 2026-11-06 04:23 UTC。過去成果物の復元ではなく新規再作成。実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
+更新: 2026-11-08 UTC（下表は2026-11-06時点＋本節の追加）。過去成果物の復元ではなく新規再作成。実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
 
-## 現在の到達点
+## 2026-11-08 整理時点
+
+2026-11-06の追加3担当（Terra）が完了し、親が統合・全体再検証した（2026-11-08 04:3x UTC）。独立レビュー担当2件はHTTP 429で実行されず、**第三者レビューは未実施**。
+
+|追加|実装・検証|残り|
+|---|---|---|
+|C製1R1C熱FMU（FMI2 CS）＋PID閉ループ|FMPy validate問題なし、FMI group 9件合格（新6件含む）。開ループ解析解一致、閉ループ3600 s: 293.051902 K / 354647.194924 J|OpenModelica生成FMUではない。Linux x86_64のみ|
+|OpenFOAM ASCII field adapter / run driver|合成fixtureで符号・保存則・他patch保全・不正入力・刻み掃引をcore試験|foamRun/blockMesh不在で実CFD未実行|
+|BACnet/KNX UDP loopback|BACpypes3 0.0.110 ReadProperty、XKNX 3.15.0 tunnelling frameで21.5 ℃読取、PROTOCOLS 7件合格|BACnet WriteProperty wire、完全XKNX client、実機は未検証|
+
+以下の表は2026-11-06保存時点。上記3項目の「未実装」表記は本節で置き換える。
+
+## 前回保存時点の到達点
 
 日本語36章、379枚の生成済HTML、章別演習、15件のライブラリカタログ、基礎/総合Python例、Modelicaソース、Rust FMI2例、SSP XML、制御/通信モックとloopback、移行スクリプトを保存。ZIPなしで直接閲覧できる。**要求全体の完全達成とは扱わない**。以下の未実装と依存未検証が残る。
 

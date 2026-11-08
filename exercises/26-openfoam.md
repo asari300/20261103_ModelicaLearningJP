@@ -21,6 +21,12 @@ Q=10×2+20×3=80 W。CFD側の流入は−80 W、相手側は+80 W。step不一�
 ## 解答2・評価
 Foundation 12環境で `blockMesh && foamRun` は未検証。`python3 -m unittest tests.test_adapter_acceptance -v` は人工fixtureの80 W、5 sで±400 J、300→304 Kを検査する。独自JSONであり実CFDではない。 結果と異なるときはエラー全文を記録する。
 
+## 問題4: field符号と刻み
+人工fieldの`wallHeatFlux=[10,20]` W/m²、面積`[2,3]` m²、熱容量100 J/K、初期300 K、5秒で0D温度は？ `python3 -m unittest tests.test_openfoam_field -v` で合成fixtureと刻み掃引を実行し、独立した固定温度との差も確認する。
+
+## ヒント・解答4
+Foundation 12 solidの`wallHeatFlux`正はCFD内向き。0Dへは−80 W、−400 J、296 K。独立した固定温度300 Kとの差は−4 K。一定人工流束の刻み1、0.5、0.25 sはこの積分では同じ結果だが、これは実CFDの刻み収束を証明しない。再現手順・限定・未検証は[記録](../reports/openfoam-field-validation.md)。
+
 ## 問題3: 安全・検証
 境界の不一致または測定誤差を一つ挙げ、どの検証で検出できるか説明する。
 

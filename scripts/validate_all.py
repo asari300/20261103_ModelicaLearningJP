@@ -24,13 +24,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fmi', action='store_true', help='require FMPy, REFERENCE_FMU and cached Feedthrough FMU')
     parser.add_argument('--ssp', action='store_true', help='require cached SSP reference FMU (XSD checked separately)')
+    parser.add_argument('--protocols', action='store_true', help='require .venv-protocols (BACpypes3, XKNX) for UDP loopback')
     parser.add_argument('--browser', action='store_true', help='require Playwright and Chromium')
     args = parser.parse_args()
     directory = Path(os.environ.get('TESTS_DIR', ROOT / 'tests')).resolve()
     try:
         groups = json.loads((directory / 'validation_groups.json').read_text())
-        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
-            raise ValueError('expected core, fmi and ssp lists')
+        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp', 'protocols'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
+            raise ValueError('expected core, fmi, ssp and protocols lists')
         names = [name for group in groups.values() for name in group]
         actual = {p.name for p in directory.glob('test_*.py')}
         if len(names) != len(set(names)):
@@ -52,6 +53,10 @@ def main():
         ok = run_suite('SSP', suite('ssp')) and ok
     else:
         print('SSP: NOT RUN (optional; use --ssp)')
+    if args.protocols:
+        ok = run_suite('PROTOCOLS', suite('protocols')) and ok
+    else:
+        print('PROTOCOLS: NOT RUN (optional; use --protocols)')
     if args.browser:
         ok = run_suite('BROWSER', loader.discover(str(directory), pattern='browser_ui.py')) and ok
     else:

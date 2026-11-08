@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="2.0" modelName="ThermalNative" guid="{7adf0b9c-812e-48df-86d2-29eea222d070}" generationTool="independent C educational implementation" variableNamingConvention="flat" numberOfEventIndicators="0">
+  <CoSimulation modelIdentifier="ThermalNative" canHandleVariableCommunicationStepSize="true"/>
+  <UnitDefinitions>
+    <Unit name="K"><BaseUnit K="1"/></Unit>
+    <Unit name="W"><BaseUnit kg="1" m="2" s="-3"/></Unit>
+    <Unit name="J/K"><BaseUnit kg="1" m="2" s="-2" K="-1"/></Unit>
+    <Unit name="W/K"><BaseUnit kg="1" m="2" s="-3" K="-1"/></Unit>
+  </UnitDefinitions>
+  <ModelVariables>
+    <ScalarVariable name="TEnv" valueReference="0" causality="input" variability="continuous"><Real unit="K" start="293.15" min="1" max="1000"/></ScalarVariable>
+    <ScalarVariable name="Q" valueReference="1" causality="input" variability="continuous"><Real unit="W" start="0" min="0" max="1000000"/></ScalarVariable>
+    <ScalarVariable name="T" valueReference="2" causality="output" variability="continuous" initial="exact"><Real unit="K" start="293.15" min="1" max="1000"/></ScalarVariable>
+    <ScalarVariable name="C" valueReference="3" causality="parameter" variability="fixed" initial="exact"><Real unit="J/K" start="1000" min="1e-12" max="1e12"/></ScalarVariable>
+    <ScalarVariable name="G" valueReference="4" causality="parameter" variability="fixed" initial="exact"><Real unit="W/K" start="10" min="1e-12" max="1e12"/></ScalarVariable>
+  </ModelVariables>
+  <ModelStructure><Outputs><Unknown index="3" dependencies=""/></Outputs></ModelStructure>
+</fmiModelDescription>

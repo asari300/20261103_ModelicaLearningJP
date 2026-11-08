@@ -15,13 +15,15 @@ flowchart LR
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件
-面fの外向きq_f[W/m²]と面積A_f[m²]からQ=Σq_f A_f[W]。CFDに入る熱は−Q、相手への流入は+Q。`boundary.exchange_flux`は面リストの積分のみ。[file_adapter.py](../../examples/openfoam/file_adapter.py)は独自JSONの人工面データを読み、陽Euler法で0D温度を更新して次の境界JSONを原子的に書く。OpenFOAM固有のfield形式やソルバ実行との接続は未実装であり、実CFD連成ではない。
+面fの**外向き**q_f[W/m²]と面積A_f[m²]からQ=Σq_f A_f[W]。CFDに入る熱は−Q、相手への流入は+Q。`boundary.exchange_flux`と[file_adapter.py](../../examples/openfoam/file_adapter.py)の独自JSONはこの外向き符号を使う。一方Foundation 12 solidの`wallHeatFlux`は実装上、輸送モデルの外向きqの負であり、**CFD内向きを正**とする。新しい[field_adapter.py](../../examples/openfoam/field_adapter.py)はこれを反転し、0DへのQ=−ΣwallHeatFlux_f A_fを用いて陽Euler更新する。ASCII field合成fixtureで検証済み、実CFDとは未接続・未検証。
 
 ## 実装と読解
 [境界積分](../../examples/openfoam/boundary.py)、[2lump surrogate](../../examples/openfoam/coupling.py)、[solid slabケース](../../examples/openfoam/solid-slab/README.md)。物性・数値設定は公式例由来、[ライセンス](../../examples/openfoam/solid-slab/OPENFOAM-COPYING)。
 
 ## 実行と期待結果
 Foundation 12環境でケースへ移動して `blockMesh && foamRun`。未導入のため実行未検証。`python3 -m unittest tests.test_adapter_acceptance -v`は[人工fixture](../../examples/openfoam/fixtures/flux.json)から80 W、5 sで外部+400 J、CFD側−400 J、C=100 J/Kの温度300→304 Kを検査する。入力JSONはstep、time_s、flux_unit=`W/m2`、area_unit=`m2`、faces=`[[flux,area],...]`。出力は次step/time、temperature_kと単位、双方のエネルギーを含む。安全な相対パスと実在する信頼済みディレクトリが必要。呼出側がstep/timeの単調性・再生防止と並行変更防止を担う。
+
+field版は `python3 -m unittest tests.test_openfoam_field -v`。人工値wallHeatFlux=[10,20] W/m²、面積=[2,3] m²ならCFD内向き80 W、0Dは−80 W、5秒・100 J/Kで300→296 K。`python3 examples/openfoam/run_field.py /tmp/foam-slab-new --dt 1 --steps 10` はFoundation 12を事前設定した環境でのみ実行する。既存パスを上書きせず、ケースをコピーしてblockMeshと時間区間ごとのfoamRunを起動、cold面積1 m²・0D熱容量10000 J/Kで交換する。未導入なら明示エラー。実行契約と制限、一次資料は[専用記録](../../reports/openfoam-field-validation.md)。
 
 ## 比較・検証方法
 単独CFDは他モデルと連成せず固定温度で解き、定常線形温度分布とkAΔT/Lを照合。連成後は両側の界面積分の和と各領域の蓄熱変化・外部熱源の時間積分を比較。通信刻みΔt、Δt/2、Δt/4を同じ終時刻で比較し、さらにメッシュも細分する。

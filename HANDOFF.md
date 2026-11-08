@@ -15,6 +15,7 @@
 - origin: `git@github.com:asari300/20261103_ModelicaLearningJP.git`
 - 初期保存: `20e46c5efc009afc73c170e91b1f4cbc459ef5ff`
 - この文書更新前にpush・remote SHAを照合した実在checkpoint: `ab3564927f4ba63d4552d24037725692d137ce7d`
+- 2026-11-08: ユーザー指示で同じ成果を `origin/main` へも送信（既存remote mainなし、force不使用）。以後の正本は `main`、`rebuild/terra` は作業履歴。
 - 最新保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 
 親のmonorepoはGit管理外、新パスに既存成果物なし、AGENTS.mdなしを確認して作成した。旧パスは使わない。主worktreeには実装worktreeへの案内文書があり、未コミットの案内変更が残る場合は保全する。実装branchをmainへ強制統合しない。ユーザーはGitHubでの進捗監視を希望し、段階commit/pushとremote SHA照合を行っている。
@@ -28,7 +29,7 @@
 
 ```sh
 ssh -T git@github.com
-git clone --branch rebuild/terra git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
+git clone --branch main git@github.com:asari300/20261103_ModelicaLearningJP.git /opt/data/monorepo/Chaos/ModelicaLearningJP
 cd /opt/data/monorepo/Chaos/ModelicaLearningJP
 sh scripts/setup.sh
 PYTHON=.venv/bin/python sh scripts/validate_all.sh
@@ -60,9 +61,10 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 
 ## 8. 優先残作業と制約
 
-1. OpenModelica/MSLで8モデルの検査・解析解比較・熱設備FMU生成。設備FMU閉ループは未実装。
-2. OpenFOAM固有fieldとJSON adapterの橋渡し、実CFD単独/連成/刻み依存。現在は人工JSONと代用モデルのみ。
-3. 必要ならBACnet/KNXネットワーク模擬device。現在はpriority mock/DPT codec、実通信未実装。実設備書込みは明示許可まで禁止。
+1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成。C製熱FMU＋PID閉ループは実装済み。
+0. 429で未実施だった独立レビュー（C製FMU、field adapter、protocol guard）を最初に行う。
+2. OpenFOAM実CFD単独/連成/刻み依存。ASCII field adapterとdriverは合成fixtureで検証済み。
+3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
 

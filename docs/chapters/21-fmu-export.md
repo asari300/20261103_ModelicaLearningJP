@@ -41,3 +41,7 @@ Q=100 W、Tenv=293.15 Kの定常温度は？ ヒント: 対象の入力と符号
 
 ## 制約と一次出典
 確認日2026-11-05 UTC、対象: OpenModelica版未確認。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+
+## C製熱FMUによる再現可能な閉ループ
+
+一定入力TEnv=300 K、Q=50 W、C=1000 J/K、G=10 W/K、初期293.15 Kを100秒保持すると、解析解とFMPyの出力が一致する（テストは温度10桁まで）。これは独立C製FMUでありOpenModelica生成物ではない。 [手順・式と制約](../../examples/fmi/thermal-native/README.md)、[検証記録](../../reports/thermal-closed-loop-validation.md)、[CSV](../../data/thermal-native/thermal_closed_loop.csv)、[SVG](../../data/thermal-native/thermal_closed_loop.svg)。

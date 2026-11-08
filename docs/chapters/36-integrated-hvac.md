@@ -86,3 +86,7 @@ BOPTEST はテストケース、気象・価格などの境界条件、KPI と�
 [9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST
 
 [15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE
+
+## C製熱FMUによる再現可能な閉ループ
+
+SILの小さな足場として独立C製1R1C熱FMUとPIDを3600秒連成した。終点293.051902 K、加熱電力量354647.194924 J。外気283.15 K、目標295.15 Kであり、100 W上限では定常到達できない。これは冷凍サイクル、実建物、HIL、BOPTESTの検証ではない。 [手順・式と制約](../../examples/fmi/thermal-native/README.md)、[検証記録](../../reports/thermal-closed-loop-validation.md)、[CSV](../../data/thermal-native/thermal_closed_loop.csv)、[SVG](../../data/thermal-native/thermal_closed_loop.svg)。
