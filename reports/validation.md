@@ -25,7 +25,7 @@
 
 |コマンド|状態|結果|
 |---|---|---|
-|build_slides / build_catalog build / validate_repository|実行して合格|36章・0 errors|
+|build_slides / build_catalog build / validate_repository|実行して合格|36章384枚・0 errors|
 |`python3 scripts/validate_all.py`|実行して合格|CORE 46/46、skip0|
 |`... .venv-integration/bin/python scripts/validate_all.py --fmi --ssp`|実行して合格|FMI 9、SSP 5（C製熱FMU 6件含む）|
 |`.venv-protocols/bin/python scripts/validate_all.py --protocols`|実行して合格|PROTOCOLS 7。初回はvenvにmarkdown-it不足でcore4件失敗→slides依存を追加し再実行で合格|

@@ -1,7 +1,7 @@
 # ModelicaLearningJP 引き継ぎ
 
 ## 1. 目的と現在地
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、379枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](reports/STATUS.md)、実行結果は [validation](reports/validation.md)。
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、384枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](reports/STATUS.md)、実行結果は [validation](reports/validation.md)。
 
 ## 2. 採用構成・版
 章別Markdown→markdown-it-py3.0.0/mdurl0.1.2→共通CSS/JSのHTML。Mermaid10.9.3をローカル同梱しオフライン閲覧可能。コアはPython標準ライブラリ＋固定生成依存、任意FMIはFMPy0.3.26、Rust1.99.1/Cargo1.99.1。Python3.12.3/Linux x86_64。Playwright1.56.0/Chromium141.0.7390.37で自動検証。
