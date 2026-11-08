@@ -9,6 +9,7 @@ import argparse
 import fnmatch
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -87,6 +88,7 @@ def main():
     sub.add_parser('verify')
     args = parser.parse_args()
     try:
+        os.chdir(git('rev-parse', '--show-toplevel').decode().strip())  # git ls-files and handoff/ are relative to the repo root
         if args.command == 'build':
             build(args.base)
             return 0
