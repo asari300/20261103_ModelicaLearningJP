@@ -33,7 +33,7 @@ OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します�
 室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。[演習10](../exercises/10.md)で時定数を求めます。
 
 ## 版と出典
-確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照しますが、例は未実行です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
+確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照します。例はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行しました（本文参照）。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
 
 ### 気象と負荷を加えたときの収支例
 一般化した一室式は `C*der(T)=G*(Tout-T)+Qheat+Qinternal+Qsolar`。Gは外皮全体の有効熱コンダクタンス[W/K]、Qは各熱流[W]です。仮に室温293.15 K、外気283.15 K、G=100 W/K、内部発熱500 W、日射200 W、暖房なしなら熱損失-1000 W、正味-300 Wです。C=1e6 J/Kならその瞬間の温度変化率は-0.0003 K/sです。瞬間値であり、外気や温度が変化しても一定の速度で冷えると予測してはいけません。

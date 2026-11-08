@@ -12,7 +12,7 @@
 </section><section class="slide" id="slide-6" aria-label="パラメータと予測"><h2>パラメータと予測</h2><p>C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。</p>
 </section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測します。CI（OpenModelica 1.27.2、S012）で実行し、10000秒以降は292.65〜293.65 Kの帯で加熱と停止を繰り返すことを確かめました（グラフは未掲載）。Pythonの<a href="../../src/Python/examples/basics.py">RC比較</a>は一次遅れの別例です。</p>
 </section><section class="slide" id="slide-8" aria-label="限界と演習"><h2>限界と演習</h2><p>室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。<a href="../../book/exercises/10.md">演習10</a>で時定数を求めます。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照しますが、例は未実行です。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
+</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照します。例はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行しました（本文参照）。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
 <h3>気象と負荷を加えたときの収支例</h3>
 <p>一般化した一室式は <code>C*der(T)=G*(Tout-T)+Qheat+Qinternal+Qsolar</code>。Gは外皮全体の有効熱コンダクタンス[W/K]、Qは各熱流[W]です。仮に室温293.15 K、外気283.15 K、G=100 W/K、内部発熱500 W、日射200 W、暖房なしなら熱損失-1000 W、正味-300 Wです。C=1e6 J/Kならその瞬間の温度変化率は-0.0003 K/sです。瞬間値であり、外気や温度が変化しても一定の速度で冷えると予測してはいけません。</p>
 <p>これは手計算の拡張例で、収録 <code>RoomControl</code> の <code>Qinternal</code> と <code>Qsolar</code> はゼロ固定です。気象ファイル導入時は時刻・タイムゾーン・単位・日射の面方位、欠測の扱いを記録します。外皮の熱容量や換気、潜熱、日射の透過・遮蔽、空間温度差は現モデルに含まれず、実建物の設計値や省エネ効果の保証には使えません。</p>

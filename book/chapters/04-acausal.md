@@ -25,13 +25,13 @@ flowchart LR
 未知数が式より多ければ自由度が残り、少なければ矛盾の可能性があります。ただし数が同じでも式が独立とは限りません。まず境界条件と基準電位を点検します。
 
 ## 実行と予測
-[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo)は二つの圧力境界を管につなぎます。MSLとOpenModelicaがある環境で実行した場合、高圧側から低圧側への流れを予想します。ここではModelica実行未検証です。
+[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo)は二つの圧力境界を管につなぎます。MSLとOpenModelicaがある環境で実行した場合、高圧側から低圧側への流れを予想します。CI（OpenModelica 1.27.2、S012）で実行済みで、結果は第9章に書きました。
 
 ## エラーと演習
 構造特異の診断では、未接続端子や基準値の欠落を調べます。[演習04](../exercises/04.md)で独立式を数え、解答を確認します。
 
 ## 版と出典
-確認日 2026-11-05 UTC。説明は言語仕様3.6、例はMSL 4.0.0を想定し、ツール互換性は未実行です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
+確認日 2026-11-05 UTC。説明は言語仕様3.6、例はMSL 4.0.0を想定し、ツール互換性はOpenModelica 1.27.2のCI（2026-11-08、S012）で8モデルの検査と実行を確かめました（他のツールは未実行です）。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
 
 ### 流体の二端子で符号を追う
 各部品**への流入を正**とする同一階層の2端子a,bなら、`a.p=b.p` [Pa]、`a.m_flow+b.m_flow=0` [kg/s]。例えばaが -0.2、bが +0.2 kg/sなら、aから接続点へ出た流体がbに入ります。`a.h_outflow=100000`、`b.h_outflow=300000` [J/kg] なら、bへの流入エンタルピー `inStream(b.h_outflow)` は100000 J/kgで、bに入るエネルギーは `b.m_flow*actualStream(b.h_outflow)=20000 W`。反転時は上流が入れ替わります。`h_outflow` は実際の流向にかかわらず「その部品から出ると仮定した値」、単なる流量保存和ではありません。多端子では混合、ゼロ流量近傍では特別な扱いが必要です。階層を跨ぐoutside connectorのflow符号は上記の単純な式と異なるため仕様を参照します。[一次資料 Stream Connectors §15](https://specification.modelica.org/maint/3.6/stream-connectors.html)（2026-11-05 UTC取得）。

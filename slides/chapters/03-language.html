@@ -10,7 +10,7 @@
 <p>電流を通じて電圧が変化する関係を概念的に表します。</p>
 </section><section class="slide" id="slide-5" aria-label="equationとalgorithm"><h2>equationとalgorithm</h2><p><code>equation</code> 節は関係式を表します。<code>algorithm</code> 節は代入を順番に並べる手続きです。[1] 同じ数学的意味にできても、記述方法を混ぜて因果方向を勝手に決めないことが大切です。</p>
 </section><section class="slide" id="slide-6" aria-label="初期値"><h2>初期値</h2><p><code>start=0, fixed=true</code> は初期化時にvを0 Vに固定する指定です。初期条件が過不足だと初期化に失敗したり意図しない結果になるため、未知数と条件を確認します。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 src/Python/examples/basics.py</code> は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。<a href="../../src/Python/examples/basics.py">コード</a>。Modelica版の実行は別途OpenModelicaが必要です。</p>
+</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 src/Python/examples/basics.py</code> は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。<a href="../../src/Python/examples/basics.py">コード</a>。Modelica版の実行は別途OpenModelicaが必要です。収録packageの8モデルはCI（OpenModelica 1.27.2、S012）で実行しています。</p>
 </section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>型名やセミコロンを間違えたときは最初の構文エラー行から直します。<a href="../../book/exercises/03.md">演習03</a>で単位を確かめましょう。解答例は演習にあります。</p>
 </section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。説明はModelica 3.6仕様に基づきますが、ツール別の対応範囲は別確認です。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
 <h3>class・model・packageとalgorithmの具体例</h3>

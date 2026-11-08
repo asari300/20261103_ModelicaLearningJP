@@ -27,7 +27,7 @@ flowchart LR
 `start=0, fixed=true` は初期化時にvを0 Vに固定する指定です。初期条件が過不足だと初期化に失敗したり意図しない結果になるため、未知数と条件を確認します。
 
 ## 実行と期待結果
-`python3 src/Python/examples/basics.py` は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。[コード](../../src/Python/examples/basics.py)。Modelica版の実行は別途OpenModelicaが必要です。
+`python3 src/Python/examples/basics.py` は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。[コード](../../src/Python/examples/basics.py)。Modelica版の実行は別途OpenModelicaが必要です。収録packageの8モデルはCI（OpenModelica 1.27.2、S012）で実行しています。
 
 ## エラーと演習
 型名やセミコロンを間違えたときは最初の構文エラー行から直します。[演習03](../exercises/03.md)で単位を確かめましょう。解答例は演習にあります。
