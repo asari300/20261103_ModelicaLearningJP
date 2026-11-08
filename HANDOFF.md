@@ -18,7 +18,7 @@
 
 - 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote には `main` のほかに `origin/main`、`asari300/sailfish` という名前のブランチがあるが、正本ではなく、このリポジトリの作業では触らない（2026-11-08 時点の `git ls-remote --heads origin`）。
 - 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
-- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、7ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
+- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、8ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
 - 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
 - 最新の保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 
@@ -58,7 +58,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 ## 8. 優先残作業と制約
 
 0. 独立レビュー（C製FMU、field adapter、protocol guard）は 429 で未実施のまま。監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）は S005 までに主な指摘を直したが、第三者レビューではない。
-1. OpenModelica/MSLで8モデルの検査・解析解比較・Modelica由来の熱設備FMU生成（S012 で作業中）。C製熱FMU＋PID閉ループは実装済み。
+1. OpenModelica 生成 FMU（S012 で CI 実行、既定は陽的オイラー）の積分法の比較と、それを使った閉ループ・preCICE 連成。C製熱FMU＋PID閉ループは実装済み。
 2. OpenFOAM: `solid-slab` の実CFDはCIで実行済み（S011）。残りは `field_adapter.py` と実CFDの連成、格子・刻みの収束、preCICE の OpenFOAM adapter。
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。

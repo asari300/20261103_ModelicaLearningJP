@@ -35,7 +35,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[basics.py](src/Python/examples/basics.py)|Python数値解・解析解・保存則比較|
 |[data/basics/](data/basics/)|基礎例のCSVとSVG。合成計算結果|
 |[外部ライブラリ例](src/Modelica/external/README.md)|Buildings最小ロード例。MSL基礎と分離|
-|[ThermalPlant.mo](src/Modelica/ThermalPlant/ThermalPlant.mo) / [export.mos](src/Modelica/ThermalPlant/export.mos)|設備FMUの生成元とコマンド。OpenModelica未実行|
+|[ThermalPlant.mo](src/Modelica/ThermalPlant/ThermalPlant.mo) / [export.mos](src/Modelica/ThermalPlant/export.mos)|設備FMUの生成元とコマンド。CI の `openmodelica` ジョブで FMU を生成・照合（S012、[verify.mos](src/Modelica/verify.mos) / [verify_results.py](src/Modelica/verify_results.py)）|
 |[fmu_run.py](src/Python/examples/fmu_run.py)|FMPyで入力CSVから出力CSV/SVGを得る|
 |[Rust README](src/Rust/fmi-feedthrough/README.md)|Linux x86_64のFMI2 CS raw FFI例、数値例、build/test|
 |[SystemStructure.ssd](src/Python/ssp/SystemStructure.ssd)|2つのFMUの接続構成|

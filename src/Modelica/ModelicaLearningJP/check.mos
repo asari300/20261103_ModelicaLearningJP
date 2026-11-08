@@ -1,5 +1,5 @@
 // Run from repository root: omc src/Modelica/ModelicaLearningJP/check.mos
-// Not executed in the authoring environment; inspect each result and diagnostic.
+// Inspect each result and diagnostic. CI runs the same models via src/Modelica/verify.mos (S012, OpenModelica 1.27.2).
 loadModel(Modelica, {"4.0.0"});
 getErrorString();
 loadFile("src/Modelica/ModelicaLearningJP/package.mo");
