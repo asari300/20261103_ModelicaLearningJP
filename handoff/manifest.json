@@ -1,6 +1,6 @@
 {
-  "git_base": "8f60b2c0f557fe2189d0d1c8f3a156c3a2f659bc",
-  "created_utc": "2026-11-08T09:31:29.701874+00:00",
+  "git_base": "79933ee3b442149c549c2ab584dea7934b290915",
+  "created_utc": "2026-11-08T10:46:21.721406+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -54,33 +54,38 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8287,
-      "sha256": "4c13649f5a282a60eb498ba6c174394158284f7d9c8fe92c5a409de355f86900"
+      "size": 8280,
+      "sha256": "13d9c6c9071c9437afe04295beb80ae83d8ca90de79da56f9e4372e19c241a01"
     },
     {
       "path": "CONTRIBUTING.md",
-      "size": 2938,
-      "sha256": "43169ddb8e548b1f913611f22541a2c96258ca1d72a10ec8ccfa14b63f8a764a"
+      "size": 3117,
+      "sha256": "96f9d7666e0a8a3524dafaff8a7373698c33b3bff66f2361085eeec7549a3878"
     },
     {
       "path": "FILES.md",
-      "size": 11295,
-      "sha256": "c517d11101f5cc57e38a599fa11500b7bcdb3d3d0b2e90350eb764bbebee5089"
+      "size": 11492,
+      "sha256": "28670c9c5f6cc68bd7a2b3687cbb56041ad1fe32bee08a30c489cfb3600df028"
     },
     {
       "path": "HANDOFF.md",
-      "size": 9406,
-      "sha256": "fa8f4d0f7e0de2365493e890d71dc1bc8e9742d4b235c0e7f596b7a5984b87e4"
+      "size": 9521,
+      "sha256": "e1c100571cb0e9fdd5fe86dc513e9b28d6d9ee2975c954fb715a7c2e54c470f6"
+    },
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
       "path": "README.md",
-      "size": 23202,
-      "sha256": "69eae53d0d7e0f183e9b3b1941960f679d028f932cfc85055b8b326d7c12be3d"
+      "size": 23998,
+      "sha256": "27b472fbe7b0f10fa8d19cdd7d3b1be553d3abc6cb8360a4b59bbae65d29fe5d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 4341,
-      "sha256": "b40eee20e8c60165e912fdc1259dddebc98b4fbf1efba40e281ff0197da3e0ce"
+      "size": 4803,
+      "sha256": "fcfd98aad10162da7ddf86784e65d75776f467a3d9f91163aff758818441dece"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -548,6 +553,11 @@
       "sha256": "9c79422323ef5ace2e4e34ae319e8bb38868f020d4137c50614c53812a17dfac"
     },
     {
+      "path": "doc/adr/0005-license-apache-2.md",
+      "size": 5776,
+      "sha256": "bac8851ab496ac79cb03689e135cc41eff5a88ad565120689ae4f83fe9ce53ee"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -564,8 +574,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 27190,
-      "sha256": "449af1f51e089f48faec5f98da7ddbd21c2137c2af60d41ac69227e97a4809b0"
+      "size": 28757,
+      "sha256": "b4157d7ba7074c2ba7545676200420ebff01c2602ffa0160719d5d84ace02535"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -714,8 +724,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 10941,
-      "sha256": "a7c51023af6ecf540cd024b1fb883d268cff1cafd03d6fff7b67be028cfe2012"
+      "size": 11329,
+      "sha256": "cfefe93596fcf707089657ae9ffa087e82b88ff5f45b16543b1515403bc9d85a"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -978,6 +988,16 @@
       "sha256": "e2548cdd49896be26035e12875d96c70ce075712c2a8bf4bac76f99d9711422b"
     },
     {
+      "path": "doc/sessions/S027-decisions/slides.html",
+      "size": 3991,
+      "sha256": "9ce2661b6caa1ebf5aec1492036ef31f5e40b3ce6e905ff09a16baf5d35a2f21"
+    },
+    {
+      "path": "doc/sessions/S027-decisions/\u89e3\u8aac\u66f8.md",
+      "size": 4937,
+      "sha256": "a1e7fdcab4220c93e9ab345aeafb0d45060bed549700cdc6d8b204cc1f30ce1f"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1131,6 +1151,11 @@
       "path": "log/work/2026-11-08-s026-wrap-up.md",
       "size": 1282,
       "sha256": "6b603de5d0cbd28f0f2f9d12084db963d1d97e4557fabc715606faf65b21deb4"
+    },
+    {
+      "path": "log/work/2026-11-08-s027-decisions.md",
+      "size": 5990,
+      "sha256": "5cb671296af4c7c366a7a1dda3a5c6cdb6230babfd18abc212d03f581815f086"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1419,8 +1444,8 @@
     },
     {
       "path": "src/C/thermal-fmu/README.md",
-      "size": 3012,
-      "sha256": "145d64720d39f8937d954628e628c5e4786dddf3e3177b2e7286a1216cd2356c"
+      "size": 3090,
+      "sha256": "a0f728bf8b6fe9d72f9b8e2d5778f5a66837c3d9160c62eef48a95ff5851f969"
     },
     {
       "path": "src/C/thermal-fmu/build.py",
@@ -1469,8 +1494,8 @@
     },
     {
       "path": "src/Gleam/rc_euler/gleam.toml",
-      "size": 109,
-      "sha256": "ef86f633d1ff5d8f04baf6ce1627ff20754327143e5d7e5f1f7250c177a138cc"
+      "size": 135,
+      "sha256": "85890d6f3c83387d212d8c12b34dda75d679c6b14cab26e9aae703e49672c154"
     },
     {
       "path": "src/Gleam/rc_euler/manifest.toml",
@@ -1489,8 +1514,8 @@
     },
     {
       "path": "src/Gleam/thermal_fmu/gleam.toml",
-      "size": 112,
-      "sha256": "a703e63e0ce33210c11d0bca9f07f7c5932be07b3a8d4685f6df1b86ada9040d"
+      "size": 138,
+      "sha256": "f37db615018bb692a3181b48a308eae8b8e06f28a3dc43df1a70ba3cafaf28c0"
     },
     {
       "path": "src/Gleam/thermal_fmu/manifest.toml",
@@ -1879,8 +1904,8 @@
     },
     {
       "path": "src/Rust/esp32-modbus/Cargo.toml",
-      "size": 233,
-      "sha256": "842a62762146a3cacce3f2eeec9eac92c89fafeb395eb66228a18b6376a2c3e3"
+      "size": 226,
+      "sha256": "d2e5091128d31aa1fa8dcf140d46150a135ac941f86ba28ee0aa7593c1563d6e"
     },
     {
       "path": "src/Rust/esp32-modbus/README.md",
@@ -1899,8 +1924,8 @@
     },
     {
       "path": "src/Rust/fmi-feedthrough/Cargo.toml",
-      "size": 70,
-      "sha256": "ae5f8567920b03d304da7d94623ac7ef3acbf70724036d7fad7972a19fa93b81"
+      "size": 93,
+      "sha256": "c1a018b241e50f49e7fe772e37e20c1f106f080df93c9e27e972414af739e466"
     },
     {
       "path": "src/Rust/fmi-feedthrough/README.md",
