@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S022 自己レビューと修正 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S022 自己レビューと修正">
+
+<section class="slide" id="S01">
+  <span class="tag">S022 · 2026-11-08 · 再構築 4</span>
+  <h1>今日のコードを見直す</h1>
+  <p class="lead">ponytail-review で 3 件の指摘、2 件を直した</p>
+  <div class="big">片方が落ちたら <b>相手もすぐ止める</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S001〜S021 で足したコードを見直す</li>
+    <li>指摘を直し、試験と CI で確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>指摘と採否</h1>
+  <table class="compact">
+    <tr><th>#</th><th>指摘</th><th>採否</th></tr>
+    <tr><td>1</td><td>連成の片方が落ちると 10 分待つ</td><td class="ok">直した</td></tr>
+    <tr><td>2</td><td>OpenModelica が落ちると連成も skip</td><td class="warn">保留</td></tr>
+    <tr><td>3</td><td>FMU の照合の定数が 2 か所</td><td class="ok">直した</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>wait_both</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="片方の失敗で相手を止める">
+    <rect class="svg-box-warn" x="20" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="110" y="136" text-anchor="middle">Room 失敗</text>
+    <line class="svg-line" x1="200" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box-accent" x="300" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">wait_both</text>
+    <line class="svg-line" x1="500" y1="130" x2="600" y2="130"/>
+    <rect class="svg-box" x="600" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="690" y="136" text-anchor="middle">Heater を止める</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests/test_precice_wait_both.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">CI ジョブ成功</span></div>
+    <div class="kpi"><span class="n">2/3</span><span class="l">採用した指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>独立のレビュアー（Opus / medium）でもう一度見る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -96,7 +96,8 @@ log/work/ log/sessions/ log/review/
 | S018 | preCICE の連成の Room を Modelica 由来の FMU（既定・CVODE）にも替えて CI で回す | 親 | 3 つの FMU とも定常値と一致 |
 | S019 | 教材本文の事実の更新: `book/` と CONTRIBUTING.md・hostinger.md の古いコマンド・パス（`.venv-integration` など）を今の手順に、CI で実行済みになった「未実行」を結果に（推敲はしない）。今も未実行のものは残す | Sonnet/high 1 本 | 本文と演習の数字が出典（run の ID、作業記録）と一致、`build_slides.py` 384 枚、リンク切れ 0 |
 | S021 | スライドの UI の試験（Playwright、7 件）を CI の `browser` ジョブに。Playwright の版を `requirements-browser.txt` で固定 | 親 | CI で 7 件合格 |
-| S022〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S022 | 今日のコードの自己レビュー（`ponytail-review`）と指摘の修正（連成の駆動部が片方の失敗で 10 分待つ、照合の定数の重複） | 親 | 指摘ごとに試験か CI で確かめる |
+| S023〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
@@ -125,6 +126,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S018 | 完了（main にマージ・push） | `openmodelica` から `precice` へ FMU を artifact で渡し、`run.py` が FMU のパスを受ける。run 42461793763: C 製・Modelica 既定・CVODE とも定常値との差 5.68e-14 K。Modelica の FMU は入力 TEnv が既定 0 K だったので設定で明示 | なし |
 | 2026-11-08 | S019 | コミット済み（main 未マージ） | 本文・演習 34 か所（古いパス・コマンド 10、OpenModelica 17、OpenFOAM・preCICE 7）、CONTRIBUTING.md 4 か所、hostinger.md を過去の記録に。`.venv-integration` の残り 0、36 章 384 枚を再生成、リンク切れ 0。数字は S010〜S016 の run ID と作業記録から。[セッション文書](../sessions/S019-book-facts/解説書.md) | 外部ライブラリ（Buildings）・OMPython・Rumoca・BOPTEST・実機は未実行のまま |
 | 2026-11-08 | S021 | 完了（main にマージ・push） | CI の `browser` ジョブ（Playwright 1.64.1、Chromium、Noto CJK）、`requirements-browser.txt`、`mise run browser:test`。run 42462334376: 9 ジョブ成功、ブラウザ 7/7 | 実プリンタ・実モバイル・OS clipboard |
+| 2026-11-08 | S022 | 完了（main にマージ・push） | 指摘 3 件（採用 2・保留 1）。`run.py` の `wait_both`（core 3 件）、`verify_results.py` の定数を 1 か所に。run 42463028651: 9 ジョブ成功、数値は不変 | 独立のレビュアーでの見直し |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
