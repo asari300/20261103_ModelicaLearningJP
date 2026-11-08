@@ -1,6 +1,6 @@
 {
-  "git_base": "f9de16b2055f3c1f74c0b9f148d7c6064631360f",
-  "created_utc": "2026-11-06T04:25:41.665355+00:00",
+  "git_base": "3bbab8a1056f73f5f9d1b26ca1124caf51a2ec35",
+  "created_utc": "2026-11-08T04:31:21.224210+00:00",
   "files": [
     {
       "path": ".gitignore",
@@ -14,18 +14,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 6932,
-      "sha256": "3907ba81764a8a301318007082751c7d1e1e0b59a03ab90d3a8e3f4bd7a6c4f8"
+      "size": 7790,
+      "sha256": "b51323dcd39280cc89dcaa7b2d0de4e0e1164ab7605e2e599c3cf4e121116025"
     },
     {
       "path": "HANDOFF.md",
-      "size": 7289,
-      "sha256": "6d0b757b456a0d879f37ef2c91ab50fe5dd17d1eeea4619ab0d2c835d131f424"
+      "size": 7589,
+      "sha256": "049ef18022ca7ff0c20a0aba4ea074ecc71f507b36a482b584b6224489c20c9a"
     },
     {
       "path": "README.md",
-      "size": 6170,
-      "sha256": "b41731a51d584c103b6674e639dff78623fce58f1df94c24d0b532b91780a572"
+      "size": 6679,
+      "sha256": "e2e526e63ae52c00843e72fb49a1d06794239deb94fc576cf45a4f89c3d2562b"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -76,6 +76,16 @@
       "path": "data/hvac/sweep.csv",
       "size": 165,
       "sha256": "ae042da2056ae87d9688f05f4e0a0a8a92595e302b4017eb24190600fdd8d2fd"
+    },
+    {
+      "path": "data/thermal-native/thermal_closed_loop.csv",
+      "size": 21816,
+      "sha256": "81078ef4c32ad11d76f832aae24ae241d761694b47122d9121195b72052364aa"
+    },
+    {
+      "path": "data/thermal-native/thermal_closed_loop.svg",
+      "size": 5302,
+      "sha256": "edd1e5425f8f7e82c154b96564ee004cee52110431795993918059d4115214e8"
     },
     {
       "path": "docs/chapters/01-learning-path.md",
@@ -179,8 +189,8 @@
     },
     {
       "path": "docs/chapters/21-fmu-export.md",
-      "size": 2372,
-      "sha256": "20a0deab511dd8f1968c00b79ae90aa8305d090dfa99a14e2e2b3e7f15b409c6"
+      "size": 2925,
+      "sha256": "398495c693272803b546a64f44a709ee74c8aa9880ba350e2c73a389dd06cf2d"
     },
     {
       "path": "docs/chapters/22-python-fmu.md",
@@ -204,8 +214,8 @@
     },
     {
       "path": "docs/chapters/26-openfoam.md",
-      "size": 3344,
-      "sha256": "6430a8d22a7b9dfbce482d40c6767acf724c028873019160635696cdf04c091e"
+      "size": 4149,
+      "sha256": "3f2a1e1cc5d94d4e0c342de40dfcd824a41cfd0b9acd0176a7bfb30610040d24"
     },
     {
       "path": "docs/chapters/27-rumoca.md",
@@ -224,18 +234,18 @@
     },
     {
       "path": "docs/chapters/30-bacnet.md",
-      "size": 2502,
-      "sha256": "93d979c7fe746c34de73a54ff93ae473e9f3138e038f54a5b7040c92220d3f2c"
+      "size": 3266,
+      "sha256": "26bba31e5f22f01554161ed5b10a0b1adbbb620bc7d41a5027a572623040c19e"
     },
     {
       "path": "docs/chapters/31-knx.md",
-      "size": 2398,
-      "sha256": "86257e6a24849254c49e872e70ec25553d3dcbd0d57536ba6c0acc7b78b87540"
+      "size": 2983,
+      "sha256": "69b0d79111189c03c89e0015584732affa2aeea609b1957279ab279ab5aa4b7e"
     },
     {
       "path": "docs/chapters/32-integration.md",
-      "size": 3175,
-      "sha256": "93c50195dffa33e0e745432a2c30967cc91c5dd7c81315fbc7ba533a32b3b62a"
+      "size": 3822,
+      "sha256": "8db029206afc625faed2e198b0951651147969ddadbd7d78a77d58ae6a332de9"
     },
     {
       "path": "docs/chapters/33-validation.md",
@@ -254,8 +264,8 @@
     },
     {
       "path": "docs/chapters/36-integrated-hvac.md",
-      "size": 6598,
-      "sha256": "044ef08f1f8a9da531e82c962f2b5e19df093638da943cc06202d679458c1310"
+      "size": 7208,
+      "sha256": "dcba33b34f9725c0d6d46e26f9472af827c3843ac640810641aff9ed9d6b100a"
     },
     {
       "path": "docs/glossary.md",
@@ -274,8 +284,8 @@
     },
     {
       "path": "docs/setup/hostinger.md",
-      "size": 3937,
-      "sha256": "693c4d18024ac24457601c62157b4917e82edab44a9a829796bb7dfb41e641dd"
+      "size": 3928,
+      "sha256": "03f5f8777848852ccb65aa0287d4c3f5665a43d76f9a9f0e1b4ac99c1f2abcca"
     },
     {
       "path": "examples/controls/adapters.py",
@@ -308,6 +318,21 @@
       "sha256": "fb01046e09e5dfa3c2db56b71e9f6052d47cd6ca77a9b916193f0f67c00abfab"
     },
     {
+      "path": "examples/controls/protocol_loopback.py",
+      "size": 7899,
+      "sha256": "f61b2dea24a929899bdea5b01959078776dce1d39fdd80fd61f9d40a6889a153"
+    },
+    {
+      "path": "examples/controls/requirements-protocols.txt",
+      "size": 158,
+      "sha256": "6038c9ea269d189bc4744f9f94c1d8005186349df1af1fe7ddb524eaaed8dada"
+    },
+    {
+      "path": "examples/controls/thermal_closed_loop.py",
+      "size": 4591,
+      "sha256": "817516778e6427cdc6e86c7df6b33d12f976ef3528aa88e2cb2701a4761c8ddd"
+    },
+    {
       "path": "examples/fmi/ThermalPlant.mo",
       "size": 274,
       "sha256": "b69a69d3ba4aac8116aa07b18ae3b8e4bd24f2203ad93bad79fc947afe34218d"
@@ -331,6 +356,41 @@
       "path": "examples/fmi/feedthrough_result.svg",
       "size": 7098,
       "sha256": "677e7a49c319e99b4d743338c9db9a000a212db7405bf89f01d0306609454aa6"
+    },
+    {
+      "path": "examples/fmi/thermal-native/README.md",
+      "size": 2959,
+      "sha256": "77d1c42538540936febef5cffc2dacca7bd848e47a6228614106e887624c62ad"
+    },
+    {
+      "path": "examples/fmi/thermal-native/build.py",
+      "size": 1179,
+      "sha256": "b35fccd4281d515d9f586cabc25b4dac592833dffc19e09a15092eef9e2d7e84"
+    },
+    {
+      "path": "examples/fmi/thermal-native/include/fmi2FunctionTypes.h",
+      "size": 14632,
+      "sha256": "756da446057a5a6dec47a5938e099ba3a9b1882326672b393c6f7dd8571e3456"
+    },
+    {
+      "path": "examples/fmi/thermal-native/include/fmi2Functions.h",
+      "size": 16171,
+      "sha256": "9df3cb9d50d810ef993e1fc2925d19b5886e08809b31ac10de361ceeba62ad1a"
+    },
+    {
+      "path": "examples/fmi/thermal-native/include/fmi2TypesPlatform.h",
+      "size": 5718,
+      "sha256": "50a180641623f47f2e48fc445707549ce4ec2e27358e2451a2dad5b6dfc55287"
+    },
+    {
+      "path": "examples/fmi/thermal-native/modelDescription.xml",
+      "size": 1643,
+      "sha256": "1a71c6aaaefb6c9f361c509b05ed7e36f7bc131f81ff20de994dfe6a90e4c3db"
+    },
+    {
+      "path": "examples/fmi/thermal-native/thermal.c",
+      "size": 5830,
+      "sha256": "cc69c57e7fdd01f21f843de12cf398161488f53df31352182e520cb8e174e8ba"
     },
     {
       "path": "examples/modelica-external/README.md",
@@ -368,6 +428,11 @@
       "sha256": "8c85de95148c2b36928c1537c2e98dec9af1c2d9f0ae9a17de4ab25e866af745"
     },
     {
+      "path": "examples/openfoam/field_adapter.py",
+      "size": 6893,
+      "sha256": "98763a19566520061c056de74cafa7b4036646506a02750c9cd38db3ebb37c6b"
+    },
+    {
       "path": "examples/openfoam/file_adapter.py",
       "size": 2945,
       "sha256": "49da433f4e6350f60f0095c9989dff0275d362ae4b292a03b288add5ef5f1bd7"
@@ -376,6 +441,21 @@
       "path": "examples/openfoam/fixtures/flux.json",
       "size": 106,
       "sha256": "6a5a1a9eefb3267d60d84e3649cbf0f5c093563e979918662b38a994904a43f1"
+    },
+    {
+      "path": "examples/openfoam/fixtures/synthetic-field/5/T",
+      "size": 324,
+      "sha256": "cee5b8b3126485dc641944abf205adb8e4ca3393959c4d494a90ba4c14124145"
+    },
+    {
+      "path": "examples/openfoam/fixtures/synthetic-field/5/wallHeatFlux",
+      "size": 369,
+      "sha256": "e7130823f5e369b0e5d697e5fd8e24705857004caa9854887a5cd67c39cc3eec"
+    },
+    {
+      "path": "examples/openfoam/run_field.py",
+      "size": 2730,
+      "sha256": "393d8812d6ccdbee77f548d2bba76ca284f62e7379fadf2e37305ac207bda8c1"
     },
     {
       "path": "examples/openfoam/solid-slab/0/T",
@@ -389,8 +469,8 @@
     },
     {
       "path": "examples/openfoam/solid-slab/README.md",
-      "size": 1419,
-      "sha256": "18cba178c0bea0324f104438deb5e24f74f5886dd848fb4b7891eb010eee64be"
+      "size": 1491,
+      "sha256": "d63a414ad44ac2de62e4a9bc34438a23cb71e684f9f1e5e0c537f29ff2a0bcfc"
     },
     {
       "path": "examples/openfoam/solid-slab/constant/physicalProperties",
@@ -619,8 +699,8 @@
     },
     {
       "path": "exercises/21-fmu-export.md",
-      "size": 358,
-      "sha256": "ba4584eeb10a959453173ec6b96c66f9f2a113273f36428ead80cbe5e09a4c98"
+      "size": 614,
+      "sha256": "cd08d22be54fe875e94f3e41571fe057b9076a299b16a2f4ed104e623006d50d"
     },
     {
       "path": "exercises/22-python-fmu.md",
@@ -644,8 +724,8 @@
     },
     {
       "path": "exercises/26-openfoam.md",
-      "size": 1714,
-      "sha256": "cb8218a71989db8b45e8845e8ed0d3d94cda75989a16193017f0162ac4c95168"
+      "size": 2410,
+      "sha256": "61705a999bcddfa39d343f7c540fdf1f6995c404ec4f2f6842b751c0833f73f1"
     },
     {
       "path": "exercises/27-rumoca.md",
@@ -664,18 +744,18 @@
     },
     {
       "path": "exercises/30-bacnet.md",
-      "size": 1566,
-      "sha256": "a14927cbaff54bad542671e90c7d16af99739496f817a6744c87cda695aaaaf0"
+      "size": 1843,
+      "sha256": "dbca3abbc1095df99f5e494519555b453a1efdee3b95ee5a2f2c1ac8411ee57e"
     },
     {
       "path": "exercises/31-knx.md",
-      "size": 1463,
-      "sha256": "a9232130fb46f1c6629041d3b14e59bead72e57901f668494a4d3609e6f2ea6a"
+      "size": 1841,
+      "sha256": "8b25709d2f3e5e67917dfea417d91c32deb268cf5d0c88b662c49f16916569df"
     },
     {
       "path": "exercises/32-integration.md",
-      "size": 1896,
-      "sha256": "366c52a56ddab65ea92c454f533aab9b7f85b75c38011d6e9bed7fe61162db48"
+      "size": 2146,
+      "sha256": "6b5ad8946a938010cfc9d77ddd09f4928f3d88a061e0ec5f0d9a1242f879e694"
     },
     {
       "path": "exercises/33-validation.md",
@@ -694,8 +774,8 @@
     },
     {
       "path": "exercises/36-integrated-hvac.md",
-      "size": 2233,
-      "sha256": "ce134523d9e20e3381a2c95e44123424c7408fdbdc3e4b27d785e90063b81454"
+      "size": 2441,
+      "sha256": "712526c2cd87f900ecdc3badb8ae45f94ef93e8bdae69dcc4cd4759fc42a9a38"
     },
     {
       "path": "reports/REQUIREMENTS.md",
@@ -704,8 +784,8 @@
     },
     {
       "path": "reports/STATUS.md",
-      "size": 3897,
-      "sha256": "4a23b71f9d7b9d5198aab6260e349fb46c537177bd57dd6dd72bb621d3c1952b"
+      "size": 4985,
+      "sha256": "9850a14f53ac299a535235d4e408e72ea8042fb0637cfc4b4b52f958a7aec897"
     },
     {
       "path": "reports/acceptance-fixes.md",
@@ -753,6 +833,16 @@
       "sha256": "a3fbb88346d51a2b136265d972124ae4be29d044a7823e6d5b544b5294575578"
     },
     {
+      "path": "reports/openfoam-field-validation.md",
+      "size": 5815,
+      "sha256": "ab2ed8929f4a9a252f1918faf02e8afc3cc19be30737b8185864c2320d70d9d9"
+    },
+    {
+      "path": "reports/protocol-loopback-validation.md",
+      "size": 5668,
+      "sha256": "946a0c212e005712da7630027a34ee5793e91cb5a1ea55e2676b608f41a08558"
+    },
+    {
       "path": "reports/repro-capstone-validation.md",
       "size": 5846,
       "sha256": "597ee5f2040152943f7e7697dad4e4086c15d664a5845b524662f1097f52f129"
@@ -781,6 +871,11 @@
       "path": "reports/sources-research.json",
       "size": 8167,
       "sha256": "10bc6909e4b6722043b42d12eea95cfedb44414d756dd4e5f58db21dde5b4236"
+    },
+    {
+      "path": "reports/thermal-closed-loop-validation.md",
+      "size": 2545,
+      "sha256": "211171aa8c252e7fbbb56fd559014bc40ba26b3e14e1ab07933136c850142824"
     },
     {
       "path": "reports/ui-evidence/diagram-desktop.png",
@@ -814,8 +909,8 @@
     },
     {
       "path": "reports/validation.md",
-      "size": 5858,
-      "sha256": "a75cdd728e23fd54c9ec9e5ce8a972ce36d1520a25e95dc2bc4bb458044e05fc"
+      "size": 6851,
+      "sha256": "1aed2daebaa6d398939281ac103c4d221be3126eaeead87ead3ae75020d29cb1"
     },
     {
       "path": "reports/write-permission-check.txt",
@@ -864,8 +959,8 @@
     },
     {
       "path": "scripts/validate_all.py",
-      "size": 3010,
-      "sha256": "56cf09f74622c7e6d556128d2593e7aca98c0c73b80e8e69391ff9b149183cfc"
+      "size": 3321,
+      "sha256": "08f0b1a9640a98b989e07cbc5a2f0c7960eca6ee3d21fb7e28c6e049d5156b19"
     },
     {
       "path": "scripts/validate_all.sh",
@@ -1004,8 +1099,8 @@
     },
     {
       "path": "slides/chapters/21-fmu-export.html",
-      "size": 7427,
-      "sha256": "92a5add30d3c3c5534464a6f61c86c31a992f9a3360d716bc3c86a95368fe57c"
+      "size": 8220,
+      "sha256": "f5c72d559006b85ae7f262daa5ec87957c9ed467bd36870a41104dde0e8870ea"
     },
     {
       "path": "slides/chapters/22-python-fmu.html",
@@ -1029,8 +1124,8 @@
     },
     {
       "path": "slides/chapters/26-openfoam.html",
-      "size": 8664,
-      "sha256": "f17a890f8e3487259124f4b1a75e8d990e5e1d14c527d50280282c86bf71e75a"
+      "size": 9556,
+      "sha256": "f0de963fefe5b5616ddcd65b84cb06a956d473a8ec52fa705c40bd96f49877c1"
     },
     {
       "path": "slides/chapters/27-rumoca.html",
@@ -1049,18 +1144,18 @@
     },
     {
       "path": "slides/chapters/30-bacnet.html",
-      "size": 7712,
-      "sha256": "de40e35b2c91fc2220469a8ba0a5c2ccf626c6344d60a5c5a1b7b8a03cbb5cb7"
+      "size": 8690,
+      "sha256": "adcd6ae1840fc041a5682612f1fe9052333dd434e9aa9d3ff6c74773d7993f11"
     },
     {
       "path": "slides/chapters/31-knx.html",
-      "size": 7610,
-      "sha256": "97eb782b26c0f91e949092c141c5e8cfbeb14698a9d7457c150b3b52f945c3ba"
+      "size": 8389,
+      "sha256": "6b97805b769cbe3283c804e37716425b5f25fe44244d1e9d685bcb69cb39936e"
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 8481,
-      "sha256": "314e59cf18442cf509093ad1ee87febf831baccf74aecb24e32f543ba1eafde9"
+      "size": 9368,
+      "sha256": "5ff690087a2050a298eb0f9015ff7c2926e29a8200dd59ce271beca032750522"
     },
     {
       "path": "slides/chapters/33-validation.html",
@@ -1079,8 +1174,8 @@
     },
     {
       "path": "slides/chapters/36-integrated-hvac.html",
-      "size": 12847,
-      "sha256": "ca409eeddb4575dd062d4a9cc05abace844344af086d3c9d0b0bda8b0163b97a"
+      "size": 13697,
+      "sha256": "ff2919a157c049ae915b05385aeae216fde6ece0bb2d3a249304043171758552"
     },
     {
       "path": "slides/index.html",
@@ -1158,9 +1253,19 @@
       "sha256": "872f972b9cb4d200211e765164a0f9f83012506f7e874a2f37277b72f61f14dd"
     },
     {
+      "path": "tests/test_openfoam_field.py",
+      "size": 5022,
+      "sha256": "6efec5979cc80f14b1594623436b3f84f6274bbfb0eaf8ef7817349ec11fc700"
+    },
+    {
       "path": "tests/test_parameter_sweep.py",
       "size": 784,
       "sha256": "39647b6aad12ceb22367865d3859556c034784eb613f069bf70ea56ba643abcb"
+    },
+    {
+      "path": "tests/test_protocol_loopback.py",
+      "size": 4315,
+      "sha256": "17cdfb91c9ffe4f2c0840d78c903b61c85ece867cc6b2417c70a3a76420a1f79"
     },
     {
       "path": "tests/test_repository_validation.py",
@@ -1169,8 +1274,8 @@
     },
     {
       "path": "tests/test_repro_capstone.py",
-      "size": 4141,
-      "sha256": "c4510780481b3236e647844ef1879102a2fd88cac4432b94eef4e3a9d177e9d0"
+      "size": 4192,
+      "sha256": "b896744d87da03c8a9fd848989a5ad687f2ad79063bbc772a5a83680dfd688ee"
     },
     {
       "path": "tests/test_slides.py",
@@ -1193,14 +1298,19 @@
       "sha256": "f37cddc0f3aff9b3039bb994a5b98cdc67cefe67a2d8d96926c7ebaa8046d239"
     },
     {
+      "path": "tests/test_thermal_native_fmi.py",
+      "size": 5019,
+      "sha256": "85158b31816776d5e89dda5044800cc5aba002e451f87143b65bd9133877d085"
+    },
+    {
       "path": "tests/test_tooling.py",
-      "size": 2238,
-      "sha256": "c16cf5f7e1d839c40c796a521536a3d81b193b40a68b779bd8085bca04f9a31b"
+      "size": 2255,
+      "sha256": "3378a003b76015cabaa42453daa98ffc6618c52cdd3b51e443db95f78dc06b20"
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 685,
-      "sha256": "9829ce6f5cd96c810e9df24cc6b82b6672c93a83c5aacb29cd2b6ac2fd44e47a"
+      "size": 803,
+      "sha256": "0b220e65eb08c8193fb51bbb81fbae26f0ec670de688d2c524d9c134e9262075"
     }
   ]
 }
