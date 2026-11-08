@@ -44,3 +44,8 @@ OpenFOAM の実 CFD と adapter の連成（`run_field.py` + `field_adapter.py`�
 - 面の並び順: セル数を y・z 方向にも増やして 1 面でないパッチを作り、wallHeatFlux の値の並びと `areas` の対応を確かめる。
 - preCICE の OpenFOAM adapter（ESI 系 v2606 以前との差の判断が先）、制御との結合。
 - main へのマージと push は親が行う。ci.yml を変えたので、マージ後の main の run（`openfoam` ジョブに 3 段増える）を確かめる。remote の feature ブランチは消していない（親が消す）。
+
+## main の取り込み（親、2026-11-08 17:0x）
+
+- S014・S016 を含む main をマージ。衝突は README・HANDOFF・計画・索引・manifest。README と HANDOFF は OpenModelica の行を main 側（S014・S016 の結果）、OpenFOAM の行をこちら側に。計画と索引は行を S 番号の順に並べ、yomiyasu の行は `S017〜`。計画の S013 の行の状態も「完了」に直した。
+- マージ後の検証（手元）: core PASS 60 / FAIL 0 / SKIP 0、`validate_repository.py` 0 errors、FMI 9/0/0、SSP 5/0/0、`check_docs.py` リンク 212 件中の切れ 0。

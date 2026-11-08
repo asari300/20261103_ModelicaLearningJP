@@ -58,12 +58,12 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 ## 8. 優先残作業と制約
 
 0. 独立レビュー（C製FMU、field adapter、protocol guard）は 429 で未実施のまま。監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）は S005 までに主な指摘を直したが、第三者レビューではない。
-1. OpenModelica 生成 FMU（S012 で CI 実行、既定は陽的オイラー）の積分法の比較と、それを使った閉ループ・preCICE 連成。C製熱FMU＋PID閉ループは実装済み。
+1. OpenModelica 生成 FMU（S012・S014・S016 で CI 実行。既定は陽的オイラー、`--fmiFlags=s:cvode` で CVODE。PID 閉ループは実行済み）での preCICE 連成と、CVODE 版の閉ループに残る 0.0127 K の差の原因。
 2. OpenFOAM: `solid-slab` の実CFD（S011）、`field_adapter.py` と実CFDの連成、格子・刻みの収束（S015）はCIで実行済み。残りは preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、制御との結合。
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
-6. 監査の保留: PID の統合（教材の数値が変わる）、熱FMUの変数番号（C 側と一緒に）。
+6. 監査の保留: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で解決。
 
 配布ライセンスは所有者未決定。OpenFOAM由来GPLとMermaid MIT等はTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
 

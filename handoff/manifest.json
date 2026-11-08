@@ -1,6 +1,6 @@
 {
-  "git_base": "13392be0edaeb6f5ea1eb116ddebef7c69ed2882",
-  "created_utc": "2026-11-08T07:57:26.289246+00:00",
+  "git_base": "b0842fb69dd51ff0d37ed001ae5036afa0571699",
+  "created_utc": "2026-11-08T07:55:55.818016+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 12013,
-      "sha256": "fd4b569d8e22ca029693ab4f51977ebcfb59cf28fb4273fb68e13b5ffe687adb"
+      "size": 8928,
+      "sha256": "1043429a70223bd030e1e5f2c3cae4fec91917c3937537dbeb927412b1114a76"
     },
     {
       "path": ".gitignore",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 10378,
-      "sha256": "b398fd285652bb871ab1cb6dec6a22c1c0238573d4163c16af735361cd45aa42"
+      "size": 10118,
+      "sha256": "7cd6a6503019762dc2142738b382e5140dceeb43904db7b6fc82a7223176174f"
     },
     {
       "path": "HANDOFF.md",
-      "size": 8752,
-      "sha256": "9a5584a7749e947b14efc966892a983eb6dea69145a30e05b57ac910d6b20314"
+      "size": 8717,
+      "sha256": "1501c943cae0c8f5f250fd91f93138daf6c0e2196b14993982b2cc2894cb8c1b"
     },
     {
       "path": "README.md",
-      "size": 18050,
-      "sha256": "e8cba179af5abc8ee48a65aaac7ebd693adec9261fee72adf837757df88f1214"
+      "size": 17581,
+      "sha256": "14db445d706034aff429d444e4f7ef4ad666cd3966fe55d1764dbdf4455238ad"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -239,8 +239,8 @@
     },
     {
       "path": "book/chapters/32-integration.md",
-      "size": 3866,
-      "sha256": "a4be85be101c53fc998d63cbbd72dc64dfa5cee15c37a68a196475388307f951"
+      "size": 4112,
+      "sha256": "3ffd4a5976f137b2a1daad071b1715f35b301bf68d653a498a600558ce680879"
     },
     {
       "path": "book/chapters/33-validation.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 17418,
-      "sha256": "0c42886201e03afd85cf3ad0d2e6e2af241af89941a3cdab6b4a78c2b33bb54b"
+      "size": 17633,
+      "sha256": "657689a7e2207fce88d9be26ceed0a0c3aa068ee1d441b4843a4b896ed26e253"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 9912,
-      "sha256": "b285449b8911743af4cc4b4ed86457f771213a9456c7d0397a2893cde8f1e156"
+      "size": 9671,
+      "sha256": "7c0933899c3949d2bbf42e4e854b3b33e0b73faa388a40b9e2983057c37940ef"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 5951,
-      "sha256": "42c5d5e1b119bb87c1acbcc64369b47000b9c3a1cad0fd2730107c6a1793d70f"
+      "size": 6456,
+      "sha256": "6f50004a40821b7d0fbc678990bd15221893bb66ac9aa843f4cb850df82ea1c5"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -843,14 +843,24 @@
       "sha256": "a95db1835d9393adde1db90346f1e6316e867f31882727bc5a49a223b3be6a98"
     },
     {
-      "path": "doc/sessions/S015-openfoam-coupling/slides.html",
-      "size": 4667,
-      "sha256": "92dc8923bd89b13b69fa1c199ac9ecd32f1d93663b4f6d184831ea691fe0df01"
+      "path": "doc/sessions/S014-om-fmu-solver/slides.html",
+      "size": 3519,
+      "sha256": "fc998665565e04983810fd97865a8c696200cbd24505ff5d8ee725b3ad918eee"
     },
     {
-      "path": "doc/sessions/S015-openfoam-coupling/\u89e3\u8aac\u66f8.md",
-      "size": 6524,
-      "sha256": "3d7dc9a1804f7b5b5da2c45348aefa4368883934c080c92223cf589390154781"
+      "path": "doc/sessions/S014-om-fmu-solver/\u89e3\u8aac\u66f8.md",
+      "size": 2286,
+      "sha256": "12efa64d1a75466c2b351bfa893437c6f4c256dd97d88dce0a2561426242c81f"
+    },
+    {
+      "path": "doc/sessions/S016-loop-by-name/slides.html",
+      "size": 3873,
+      "sha256": "5b403a2a7a48072f8a90cf540fcf4bf380553bba739ef2493363dfade79d1b92"
+    },
+    {
+      "path": "doc/sessions/S016-loop-by-name/\u89e3\u8aac\u66f8.md",
+      "size": 3345,
+      "sha256": "0b5df4abc92591b42a30592e58e7d50856580f5ca5454794b19216f172a648d1"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -938,9 +948,14 @@
       "sha256": "fb06f1e3337ec542623fe61dc6ac55ff0e43be21be45100df68ce262b785ed20"
     },
     {
-      "path": "log/work/2026-11-08-s015-openfoam-coupling.md",
-      "size": 6344,
-      "sha256": "7023c50c9fa9f4fec66c74ec6e23f918c80857bdbd70acf6d0a58ed4c5c4a07f"
+      "path": "log/work/2026-11-08-s014-om-fmu-solver.md",
+      "size": 2014,
+      "sha256": "0014124b969482e80fcded50bb535b2ff05ec9ba296a7556219e5a187022f793"
+    },
+    {
+      "path": "log/work/2026-11-08-s016-loop-by-name.md",
+      "size": 3283,
+      "sha256": "31aa1dd037a288fbd81cc1e1d48843362a054f88863838b47039f911136cdb31"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1189,8 +1204,8 @@
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 9420,
-      "sha256": "e9dfb80740a852982a2e6147cedc22e00508fffac1c36892d69fcec07fb27486"
+      "size": 9688,
+      "sha256": "2dece84ba3fb9c9c98711d4fef0b4874e67cccfa0134ce96e73b0a7dbe5eaa33"
     },
     {
       "path": "slides/chapters/33-validation.html",
@@ -1309,8 +1324,8 @@
     },
     {
       "path": "src/Modelica/ThermalPlant/ThermalPlant.mo",
-      "size": 274,
-      "sha256": "b69a69d3ba4aac8116aa07b18ae3b8e4bd24f2203ad93bad79fc947afe34218d"
+      "size": 415,
+      "sha256": "43eb30fccd967fcf3dd674c78e46eb4c6ee518987b2d2615e2ad172be3b5b60e"
     },
     {
       "path": "src/Modelica/ThermalPlant/export.mos",
@@ -1339,13 +1354,13 @@
     },
     {
       "path": "src/Modelica/verify.mos",
-      "size": 2182,
-      "sha256": "a42d8d012a1871d4f0555f296fc32ecffc7ca92dc5b655d4663f4b3914ada490"
+      "size": 2494,
+      "sha256": "219e29b55a5905ef50d573b9eab5fe0360ff2e39d535d70b32f5c5606a93f83d"
     },
     {
       "path": "src/Modelica/verify_results.py",
-      "size": 5649,
-      "sha256": "02507208525dd3ccfc554a35548b61734816305d3a4cddadce080b6053ee9025"
+      "size": 9747,
+      "sha256": "c4d3d2c4170595e3e725967eede883b4496df0b2215f900b9eb859612d8d8332"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
@@ -1369,28 +1384,18 @@
     },
     {
       "path": "src/OpenFOAM/solid-slab/README.md",
-      "size": 5207,
-      "sha256": "541b5368242ad3148641879edf3453ff7656f75e2005936a58ddc49251db2aab"
+      "size": 2144,
+      "sha256": "d4d6dac66ddb8cbe8a2532f457b3ca1fcb8ecc1ea576642cf52997e91275853d"
     },
     {
       "path": "src/OpenFOAM/solid-slab/check.py",
-      "size": 3684,
-      "sha256": "4317cc8424b0e78c7a6ac5bc75ea72ee3082d0fa9b127edbae65959f7af03f9e"
-    },
-    {
-      "path": "src/OpenFOAM/solid-slab/check_coupling.py",
-      "size": 9201,
-      "sha256": "c133f4c43a14816b4bc91c9bc5790c6aa63a939695f4599051577dc00c0146f7"
+      "size": 2956,
+      "sha256": "fb71ba2264c7e1650d82d59dd98e0bd7b7c01c0b5ad7eaf3fe3b12861eb6c030"
     },
     {
       "path": "src/OpenFOAM/solid-slab/constant/physicalProperties",
       "size": 1216,
       "sha256": "b17d23f986c429327dc40e3c975c0f1f24e665d2f66d906fc55735224dd357bd"
-    },
-    {
-      "path": "src/OpenFOAM/solid-slab/convergence.py",
-      "size": 3940,
-      "sha256": "ef4a5b3346065cf07e38bbdf143ce08ad011f815bea2dd423b6b6d4edb283166"
     },
     {
       "path": "src/OpenFOAM/solid-slab/system/blockMeshDict",
@@ -1449,8 +1454,8 @@
     },
     {
       "path": "src/Python/controls/thermal_closed_loop.py",
-      "size": 4591,
-      "sha256": "817516778e6427cdc6e86c7df6b33d12f976ef3528aa88e2cb2701a4761c8ddd"
+      "size": 6134,
+      "sha256": "74d1faf83de1fb661561ed669e215833dfc07d7da50de9dd357e1313a7addf95"
     },
     {
       "path": "src/Python/examples/basics.py",
@@ -1489,8 +1494,8 @@
     },
     {
       "path": "src/Python/openfoam/run_field.py",
-      "size": 3724,
-      "sha256": "1382624f7ac936549b55de720c49fe7ed58ea07b0528ab061ddc72bb23888999"
+      "size": 2747,
+      "sha256": "3c02a92f4f98d0d1642fe0b2e84bfb941e760bb39fe1a2dc870770e5f1d21bfd"
     },
     {
       "path": "src/Python/precice/README.md",
@@ -1683,16 +1688,6 @@
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
     },
     {
-      "path": "tests/test_openfoam_convergence.py",
-      "size": 2884,
-      "sha256": "d657515ad96cb45f93a76e57c6ea53ec56b6dfd434ceff0845318ffd6c3f6a0a"
-    },
-    {
-      "path": "tests/test_openfoam_coupling_check.py",
-      "size": 3743,
-      "sha256": "54d51b9e1edf689e6b1079954d492071b4aea1aee287cd32f6b062c97963ad3b"
-    },
-    {
       "path": "tests/test_openfoam_field.py",
       "size": 5504,
       "sha256": "edd184fe8bb0da1b5e8009694e05ad69fecff6489cdbb5961f2bd4a67d5f2148"
@@ -1754,8 +1749,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 931,
-      "sha256": "c8765dbc208e49f368fe8e9db8b783458d700afc3ed2838114c5f17d4c528317"
+      "size": 856,
+      "sha256": "93780f37851d7ddfdbf9f405cdb39dff38dcff03ecea07dfeeddd08330080abf"
     }
   ]
 }

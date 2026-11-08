@@ -101,7 +101,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | loopback | Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0） | 127.0.0.1 限定。BACnet は空きポートをOSに選ばせる（S005）。WriteProperty のwire検証・完全なXKNX clientは未検証 |
 | 合成fixture | OpenFOAM の ASCII field adapter の単体試験 | CFD内向き正・時刻は終了時刻の規約（S005）。合成fieldで符号・保存則・不正入力を検査（実CFDの出力での連成は上の行） |
 | 合成fixture | 総合例（1R1C室＋固定COP、3制御方式）、パラメータ掃引、SSPの構造 | 合成入力。実機の性能や冷媒サイクルの計算ではない。SSPは構造/XSD検証で、SSP実行器は未実行 |
-| 実行した（CI） | OpenModelica / MSL 4.0.0 | OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712） |
+| 実行した（CI） | OpenModelica / MSL 4.0.0 | OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）。`--fmiFlags=s:cvode` で作ると刻み 10 s でも 5.79e-4 K（S014、run 42459651986）。Modelica 由来の FMU でも同じ PID 閉ループを CI で回した（S016、run 42460560782）。既定（陽的オイラー）版は手元のオイラー法の閉ループと一致（差 0 K、C 製との差 0.0239 K）、CVODE 版は C 製と 0.0127 K（原因は【未確認】） |
 | 未実行 | OpenFOAM と制御・preCICE の結合 | preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、メッシュのより細かい収束 |
 | 未実行 | FlowDesigner・MuJoCo・Isaac Sim/Lab | 保留または今は採らない（[ADR-0002](doc/adr/0002-external-integrations.md)） |
 | 未実行 | 実設備・実機通信 | 実設備への書込みは禁止。ESP32の実機、BACnet/KNXの実機は未実行 |
@@ -114,8 +114,8 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 1. OpenFOAM: preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、制御との結合（adapter と実CFDの連成と格子・刻みの収束は S015 で済み）。
 2. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
 3. 章・演習の推敲（yomiyasu、1件ずつ）。特許原公報・IDE年表・個別互換性の調査。
-4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）、熱FMUの変数番号。
-5. OpenModelica 生成 FMU の積分法（CVODE などの `--fmiFlags`）の比較と、Modelica 由来 FMU での閉ループ・preCICE 連成。
+4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。
+5. Modelica 由来 FMU での preCICE 連成と、CVODE 版の閉ループに残る 0.0127 K の差の原因（閉ループ自体は S016 で実行済み）。
 
 ## ここまでの作業
 
