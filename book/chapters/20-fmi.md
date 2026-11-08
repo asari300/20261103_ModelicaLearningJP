@@ -42,4 +42,4 @@ MEとCSの積分器の所在は？ ヒント: 対象の入力と符号を上の�
 MEはホスト、CSはFMU内部。 根拠と単位を説明できたかを評価する。
 
 ## 制約と一次出典
-確認日2026-11-05 UTC、対象: FMI 3.0.2。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は[出典台帳](../../reports/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../reports/integration-validation.md)。
+確認日2026-11-05 UTC、対象: FMI 3.0.2。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は[出典台帳](../../doc/research/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../doc/reports/integration-validation.md)。

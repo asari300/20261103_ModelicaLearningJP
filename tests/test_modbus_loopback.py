@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location('modbus_loopback', Path(__file__).resolve().parents[1] / 'examples/controls/modbus_loopback.py')
+spec = importlib.util.spec_from_file_location('modbus_loopback', Path(__file__).resolve().parents[1] / 'src/Python/controls/modbus_loopback.py')
 
 class ModbusLoopbackTests(unittest.TestCase):
     def test_real_tcp_read_and_reconnect(self):

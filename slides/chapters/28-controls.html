@@ -7,11 +7,11 @@
 </code></pre>
 <p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
 </section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>PIDは飽和を悪化させる積分更新を停止。Thermostatは下限以下でON、上限以上でOFF、中間は前状態維持。MPCは0/1候補から1刻み先偏差二乗が小さい方を選ぶ限定例。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../examples/controls/extended.py">PID等</a> の <code>PID</code>, <code>Thermostat</code>, <code>mpc</code>、<code>control_step</code> を読む。これは設備制御ではない。</p>
+</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/extended.py">PID等</a> の <code>PID</code>, <code>Thermostat</code>, <code>mpc</code>、<code>control_step</code> を読む。これは設備制御ではない。</p>
 </section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 -m unittest discover -s tests -p test_controls_extended.py -v</code>。飽和・手動・stale・状態とMPCを含む5件成功。</p>
 </section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>PIDはゲインや積分飽和、状態機械は切替頻度、MPCは予測モデル誤差に注意。各法を同一plant・初期条件・目標・刻みで比較し、追従誤差とON回数を別々に記録する。</p>
 </section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>測定値NaN、age&gt;10 s、未知modeはPID出力0。安全出力の0が実設備で安全とは限らないため、このコードを流用しない。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>下限19、上限21 ℃で18→20→22→20 ℃と変化。初期OFF時の状態は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../exercises/28-controls.md">追加演習</a>。</p>
+</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>下限19、上限21 ℃で18→20→22→20 ℃と変化。初期OFF時の状態は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/28-controls.md">追加演習</a>。</p>
 </section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>1→1→0→0。境界内では前状態を保持し、チャタリングを抑える。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://specification.modelica.org/。実行範囲と制約は<a href="../../reports/controls-cfd-validation.md">検証記録</a>。</p>
+</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://specification.modelica.org/。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="27-rumoca.html">前の章</a> <a href="29-modbus.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

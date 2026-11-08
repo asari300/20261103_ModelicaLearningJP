@@ -11,7 +11,7 @@ class SweepTest(unittest.TestCase):
     def test_records_success_and_invalid_parameter(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'sweep.csv'
-            subprocess.run([sys.executable, str(ROOT / 'examples/python/parameter_sweep.py'), str(output)], check=True)
+            subprocess.run([sys.executable, str(ROOT / 'src/Python/examples/parameter_sweep.py'), str(output)], check=True)
             with output.open() as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual(len(rows), 4)

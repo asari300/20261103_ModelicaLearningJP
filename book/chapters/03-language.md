@@ -4,7 +4,7 @@
 40分。01〜02章を終え、宣言と方程式を読み分けます。型、定数、単位の役割を説明できることが目標です。
 
 ## modelとpackage
-`model` は物理モデルをまとめ、`package` は関連する定義をまとめます。[1] [package.mo](../../examples/modelica/ModelicaLearningJP/package.mo)にはRCなど複数のmodelがあります。
+`model` は物理モデルをまとめ、`package` は関連する定義をまとめます。[1] [package.mo](../../src/Modelica/ModelicaLearningJP/package.mo)にはRCなど複数のmodelがあります。
 
 ## 変数とparameter
 `parameter Real R(unit="Ohm")=1;` は抵抗Rの設定値です。`Real v(unit="V")` は電圧で、時間と共に変わります。単位属性は読み違いの防止に役立ちますが、実行前に数値と単位を確認します。
@@ -27,10 +27,10 @@ flowchart LR
 `start=0, fixed=true` は初期化時にvを0 Vに固定する指定です。初期条件が過不足だと初期化に失敗したり意図しない結果になるため、未知数と条件を確認します。
 
 ## 実行と期待結果
-`python3 examples/python/basics.py` は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。[コード](../../examples/python/basics.py)。Modelica版の実行は別途OpenModelicaが必要です。
+`python3 src/Python/examples/basics.py` は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。[コード](../../src/Python/examples/basics.py)。Modelica版の実行は別途OpenModelicaが必要です。
 
 ## エラーと演習
-型名やセミコロンを間違えたときは最初の構文エラー行から直します。[演習03](../../exercises/03.md)で単位を確かめましょう。解答例は演習にあります。
+型名やセミコロンを間違えたときは最初の構文エラー行から直します。[演習03](../exercises/03.md)で単位を確かめましょう。解答例は演習にあります。
 
 ## 版と出典
 確認日 2026-11-05 UTC。説明はModelica 3.6仕様に基づきますが、ツール別の対応範囲は別確認です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。

@@ -31,7 +31,7 @@ class RepositoryValidationTest(unittest.TestCase):
             (root / 'book/chapters').mkdir(parents=True)
             (root / 'slides/chapters').mkdir(parents=True)
             (root / 'catalog').mkdir()
-            evidence = root / 'reports/research-evidence'; evidence.mkdir(parents=True)
+            evidence = root / 'doc/research/research-evidence'; evidence.mkdir(parents=True)
             (evidence / 'external.html').write_text('<a href="/original-site">source</a>')
             (root / 'book/chapters/01-test.md').write_text('# Example\n\n[bad](missing.md#x)\n[fragment](#missing-anchor)\n', encoding='utf-8')
             (root / 'slides/chapters/01-test.html').write_text('<section class="slide"><a href="missing.html">bad</a></section>', encoding='utf-8')

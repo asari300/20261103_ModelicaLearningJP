@@ -7,15 +7,15 @@
   C --&gt; D[残差・範囲の確認]
 </code></pre>
 <p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
-</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../examples/ssp/SystemStructure.ssd">SSD</a>でfirst出力をsecond入力へ接続し、<a href="../../examples/ssp/resources/parameters.ssv">SSV</a>の<code>gainSetting</code>を<a href="../../examples/ssp/resources/mapping.ssm">SSM</a>でfirstの<code>Float64_fixed_parameter</code>に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。</p>
+</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../src/Python/ssp/SystemStructure.ssd">SSD</a>でfirst出力をsecond入力へ接続し、<a href="../../src/Python/ssp/resources/parameters.ssv">SSV</a>の<code>gainSetting</code>を<a href="../../src/Python/ssp/resources/mapping.ssm">SSM</a>でfirstの<code>Float64_fixed_parameter</code>に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。</p>
 <pre><code class="language-sh">python3 scripts/fetch_reference_fmu.py
-python3 examples/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
-.venv-integration/bin/python examples/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
+python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
+.venv-integration/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 </code></pre>
 <p>独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。</p>
 </section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上記コマンドで構築とXSD確認。lxmlが必要。</p>
 </section><section class="slide" id="slide-7" aria-label="エラーと対処"><h2>エラーと対処</h2><p><code>missing resource</code>ならSSDの相対パス、XML namespace、ZIPのルートを確認。schema不足は取得scriptで補う。</p>
 </section><section class="slide" id="slide-8" aria-label="演習"><h2>演習</h2><p>パッケージの必須ルート項目は？ ヒント: 対象の入力と符号を上の定義に戻す。</p>
 </section><section class="slide" id="slide-9" aria-label="解答・評価"><h2>解答・評価</h2><p>SystemStructure.ssd。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: SSP 2.0。一次情報: https://ssp-standard.org/docs/2.0/ 。取得状態は<a href="../../reports/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../reports/integration-validation.md">検証記録</a>。</p>
+</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: SSP 2.0。一次情報: https://ssp-standard.org/docs/2.0/ 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="23-rust.html">前の章</a> <a href="25-cosimulation.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

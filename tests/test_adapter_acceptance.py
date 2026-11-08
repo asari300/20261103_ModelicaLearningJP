@@ -15,10 +15,10 @@ def load(name, file):
 
 class AdapterTests(unittest.TestCase):
     def test_flux_file_exchange(self):
-        mod = load('foam_adapter', 'examples/openfoam/file_adapter.py')
+        mod = load('foam_adapter', 'src/Python/openfoam/file_adapter.py')
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / 'flux.json').write_text((ROOT / 'examples/openfoam/fixtures/flux.json').read_text())
+            (root / 'flux.json').write_text((ROOT / 'src/OpenFOAM/fixtures/flux.json').read_text())
             state = mod.exchange(root, 'flux.json', 'temperature.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
             self.assertEqual(state['temperature_k'], 304)
             self.assertEqual(state['external_energy_j'], 400)
@@ -41,7 +41,7 @@ class AdapterTests(unittest.TestCase):
                     mod.exchange(root, 'flux.json', 'escape/out.json', step=0, time_s=0, dt_s=5, temperature_k=300, capacity_j_k=100)
 
     def test_knx_temperature_codec(self):
-        mod = load('codec', 'examples/controls/adapters.py')
+        mod = load('codec', 'src/Python/controls/adapters.py')
         self.assertEqual(mod.encode_dpt9(20), bytes.fromhex('07d0'))
         self.assertEqual(mod.decode_dpt9(bytes.fromhex('87d0')), -0.48)
         self.assertAlmostEqual(mod.decode_dpt9(mod.encode_dpt9(-20)), -20)
@@ -49,8 +49,8 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError): mod.decode_dpt9(b'\x00')
 
     def test_modbus_to_fmu_map(self):
-        mod = load('codec', 'examples/controls/adapters.py')
-        loop = load('loop', 'examples/controls/modbus_loopback.py')
+        mod = load('codec', 'src/Python/controls/adapters.py')
+        loop = load('loop', 'src/Python/controls/modbus_loopback.py')
         values = {}
         with loop.Server(65526) as server:
             mod.map_fc03_temperature(lambda: loop.read_temperature(server.address), lambda name, value: values.update({name: value}), 'T', 'K')
@@ -59,7 +59,7 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError): mod.map_fc03_temperature(lambda: 1, lambda *_: None, 'T', 'watts')
 
     def test_bacnet_mock_unit_and_priority(self):
-        mod = load('codec', 'examples/controls/adapters.py')
+        mod = load('codec', 'src/Python/controls/adapters.py')
         point = mod.MockAnalogOutput('1')
         point.write(8, 0.4, '1')
         point.write(4, 0.8, '1')

@@ -1,7 +1,7 @@
 # FluidとMediaの基礎
 
 ## 目標と前提
-45分。04章のflow/streamを復習し、境界圧力と媒体、圧損、流向を説明します。流体例は[FluidCircuit](../../examples/modelica/ModelicaLearningJP/package.mo)です。
+45分。04章のflow/streamを復習し、境界圧力と媒体、圧損、流向を説明します。流体例は[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo)です。
 
 ## 境界条件
 例では両端をそれぞれ200000 Pa、100000 Paの圧力境界につなぎます。圧力差は100000 Paです。絶対圧とゲージ圧を混同しないよう入力仕様を確認します。
@@ -29,12 +29,12 @@ flowchart LR
 OpenModelicaとMSL 4.0.0がある環境でパッケージを開き、FluidCircuitを選択し10秒で実行します。圧力差の向きに流れると予測しますが、この環境では未実行のため流量は未確認です。
 
 ## エラーと演習
-媒体不一致や `inner system` 欠落の診断では部品の媒体指定とSystemを点検します。[演習09](../../exercises/09.md)で圧力差と流向を考えます。
+媒体不一致や `inner system` 欠落の診断では部品の媒体指定とSystemを点検します。[演習09](../exercises/09.md)で圧力差と流向を考えます。
 
 ## 版と出典
 確認日 2026-11-05 UTC。MSL 4.0.0の文書を参照、実行互換性は未確認。[2] [MSL 4.0.0 Fluid User's Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)。
 
 ### 流向反転と媒体選択を具体的に検討する
-静的な設定を変える別実験として、[FluidCircuit](../../examples/modelica/ModelicaLearningJP/package.mo) の `source(p=100000)`、`sink(p=200000)` として再翻訳します。既存モデルの設定を書き換える場合は元の値を控え、管の `m_flow` 符号とエンタルピーの上流側が反転するか確認します。これは時系列中の連続的反転の実証ではありません。動的な反転検証には時間変動する圧力境界と両方向の条件が別途必要です。
+静的な設定を変える別実験として、[FluidCircuit](../../src/Modelica/ModelicaLearningJP/package.mo) の `source(p=100000)`、`sink(p=200000)` として再翻訳します。既存モデルの設定を書き換える場合は元の値を控え、管の `m_flow` 符号とエンタルピーの上流側が反転するか確認します。これは時系列中の連続的反転の実証ではありません。動的な反転検証には時間変動する圧力境界と両方向の条件が別途必要です。
 
 媒体は対象物質、温度・圧力範囲、圧縮性、相変化、組成変化、物性の出典と計算負荷で選びます。定物性水は概念検証用で沸騰・蒸気や温度依存物性を表す根拠にはなりません。部品の `redeclare package Medium=Medium` を揃え、Systemや初期条件、流向反転許容設定を確認してください。質量収支は同一接続点への流入正で `sum(m_flow)=0` [kg/s]、輸送熱は `m_flow*actualStream(h_outflow)` [W] です。

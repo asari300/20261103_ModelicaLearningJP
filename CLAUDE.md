@@ -29,14 +29,14 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
-| `src/<言語>/` | コード。Python / Rust / C / Modelica / OpenFOAM、新規に Julia / Gleam / Elixir / Zig / Go。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
-| `book/` | 教材の本文（36 章・演習・用語集・一次情報）。`docs/` は S002 で改名済み。`exercises/` は S004 まで旧位置 | ○ |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py` で照合）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
+| `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
-| `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
+| `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
 | `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |
 | `doc/yomiyasu/` | yomiyasu の推敲のビフォー/アフター。冒頭に yomiyasu の版・モデル名・effort | ○ |
-| `doc/audit/` `doc/research/` `doc/reports/` | 監査報告、調査（事実ごとに URL と確認日）、検証報告 | ○ |
+| `doc/audit/` `doc/research/` `doc/reports/` `doc/setup/` | 監査報告、調査（出典台帳 `sources-*.json` と調査報告。事実ごとに URL と確認日）、検証報告（日付つきは当時の記録）、VM 移行手順 | ○ |
 | `log/work/` | 作業記録（手動、1 セッション 1 枚、`_TEMPLATE.md` から） | ○ |
 | `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S003 のフックが書く）、レビュー履歴 | ○ |
 

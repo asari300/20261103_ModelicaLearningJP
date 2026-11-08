@@ -25,16 +25,16 @@ flowchart LR
 数値誤差、感度、不確かさを分け、基準モデルと比較してください。複雑な連成の前に単独系の保存則を検証します。
 
 ## 具体例と実行
-[解析解比較のPython](../../examples/python/basics.py)を `python3 examples/python/basics.py` で実行します。`data/basics/basics.csv` とSVGが生成され、最大誤差が表示されます。Modelica側は[パッケージ](../../examples/modelica/ModelicaLearningJP/package.mo)です。
+[解析解比較のPython](../../src/Python/examples/basics.py)を `python3 src/Python/examples/basics.py` で実行します。`data/basics/basics.csv` とSVGが生成され、最大誤差が表示されます。Modelica側は[パッケージ](../../src/Modelica/ModelicaLearningJP/package.mo)です。
 
 ## つまずきと対処
 `python3: can't open file` はリポジトリ直下以外からの実行が原因になり得ます。作業ディレクトリを確認してください。Modelicaの実行には別途ツールと対応するライブラリが必要です。
 
 ## 演習と解答
-[演習01](../../exercises/01.md)。なぜ複雑なモデルから始めないのか、予測と観測の観点で答えてください。解答例は演習ファイルにあります。
+[演習01](../exercises/01.md)。なぜ複雑なモデルから始めないのか、予測と観測の観点で答えてください。解答例は演習ファイルにあります。
 
 ## 制約と出典
 確認日 2026-11-05 UTC。言語は仕様3.6の説明を参照します。シミュレータ固有の対応は別に確認してください。一次資料: [1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
 
 ### 手を動かす読み方：予測→計算→比較
-RCの入力を1 Vとすると、時定数1 s、1秒後の予測は約0.632 Vです。リポジトリ直下で `python3 examples/python/basics.py --output /tmp/modelica-basics` とし、`/tmp/modelica-basics/basics.csv` の1秒の行を比較します。数値解が解析解に近いことを確認し、差を誤差として記録します。曲線だけではモデルの妥当性や実機の正しさは証明できません。出力先は既存の同名CSV/SVGを上書きします。
+RCの入力を1 Vとすると、時定数1 s、1秒後の予測は約0.632 Vです。リポジトリ直下で `python3 src/Python/examples/basics.py --output /tmp/modelica-basics` とし、`/tmp/modelica-basics/basics.csv` の1秒の行を比較します。数値解が解析解に近いことを確認し、差を誤差として記録します。曲線だけではモデルの妥当性や実機の正しさは証明できません。出力先は既存の同名CSV/SVGを上書きします。

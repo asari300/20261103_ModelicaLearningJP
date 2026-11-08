@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location('boundary', Path(__file__).resolve().parents[1] / 'examples/openfoam/boundary.py')
+spec = importlib.util.spec_from_file_location('boundary', Path(__file__).resolve().parents[1] / 'src/Python/openfoam/boundary.py')
 
 class BoundaryTests(unittest.TestCase):
     def test_integral_and_opposite_side(self):

@@ -1,7 +1,7 @@
 # ModelicaLearningJP 引き継ぎ
 
 ## 1. 目的と現在地
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、384枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](reports/STATUS.md)、実行結果は [validation](reports/validation.md)。
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、384枚HTML、演習、実装例、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。最新状態は [STATUS](doc/reports/STATUS.md)、実行結果は [validation](doc/reports/validation.md)。
 
 ## 2. 採用構成・版
 章別Markdown→markdown-it-py3.0.0/mdurl0.1.2→共通CSS/JSのHTML。Mermaid10.9.3をローカル同梱しオフライン閲覧可能。コアはPython標準ライブラリ＋固定生成依存、任意FMIはFMPy0.3.26、Rust1.99.1/Cargo1.99.1。Python3.12.3/Linux x86_64。Playwright1.56.0/Chromium141.0.7390.37で自動検証。
@@ -25,7 +25,7 @@
 
 ## 5. Hostinger VMでの再開
 
-[README](README.md) / [FILES](FILES.md) / [VM移行詳細](book/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
+[README](README.md) / [FILES](FILES.md) / [VM移行詳細](doc/setup/hostinger.md)。非公開repoの読取権限が必要。VMユーザー名は仮定しない。既存ディレクトリがあればcloneを重ねず状態確認する。
 
 ```sh
 ssh -T git@github.com
@@ -39,12 +39,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 通常cloneは直下が教材ルート。開発元だけ `.git-worktree/rebuild-terra` をcwdにする。閲覧は `http://127.0.0.1:8000/slides/index.html`、遠隔VMはSSH tunnel。`file://`で表示可能だがclipboard許可はブラウザ依存。
-OSのensurepip不足ではsetupは明示的に失敗する。管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する。uvの新環境導入検証はreports/repro-capstone-validation.md。無断のsystem package導入はしていない。
-FMI/SSP任意コマンドはREADME、Rustはexamples/rust/README.md、Modelicaはcheck.mosを参照。
+OSのensurepip不足ではsetupは明示的に失敗する。管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する。uvの新環境導入検証はdoc/reports/repro-capstone-validation.md。無断のsystem package導入はしていない。
+FMI/SSP任意コマンドはREADME、Rustはsrc/Rust/fmi-feedthrough/README.md、Modelicaはcheck.mosを参照。
 
 ## 6. 検証済みと失敗履歴
 親がコア42、FMI3、SSP5、Rust実FMU込み6、ブラウザ6テストの成功を確認。コアskip0、静的参照0errors。ブラウザは36図の画面/印刷寸法、4種図、移動/copy代替等。desktop/mobile画像の目視も実施。実プリンタ/OS clipboard/実モバイルは未確認。
-以前の429中断、hidden Mermaid16×16、hashchange測定競合、directory誤検出、optional試験混入は保存・修正・再検証。各時点の履歴はreports配下、最新合否はvalidationを優先。
+以前の429中断、hidden Mermaid16×16、hashchange測定競合、directory誤検出、optional試験混入は保存・修正・再検証。各時点の履歴はdoc/reports配下、最新合否はvalidationを優先。
 
 ## 7. manifest・patchの作り方と復元
 
@@ -72,4 +72,4 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 
 ## 9. 次のエージェントへの再開プロンプト
 
-HANDOFF、reports/STATUS、reports/validation、reports/REQUIREMENTSを読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` を基準に既存変更を保全する。実装はTerra、Effort未確認。manifest verifyとcoreから開始し、優先残作業を未実装/依存不足に分けて進める。実FMU/CFD/通信をmock成功と混同しない。区切りごとにSTATUS更新・commit/pushしてremote SHAを照合。更新後はHTMLとmanifest/patchを再生成する。
+HANDOFF、doc/reports/STATUS、doc/reports/validation、doc/reports/REQUIREMENTSを読み、`/opt/data/monorepo/Chaos/ModelicaLearningJP/.git-worktree/rebuild-terra` を基準に既存変更を保全する。実装はTerra、Effort未確認。manifest verifyとcoreから開始し、優先残作業を未実装/依存不足に分けて進める。実FMU/CFD/通信をmock成功と混同しない。区切りごとにSTATUS更新・commit/pushしてremote SHAを照合。更新後はHTMLとmanifest/patchを再生成する。

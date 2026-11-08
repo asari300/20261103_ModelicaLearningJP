@@ -22,8 +22,8 @@ def load(name, path):
 @unittest.skipUnless(extract and FMU.is_file(), 'requires FMPy and reference Feedthrough FMU')
 class ModbusFMUTest(unittest.TestCase):
     def test_loopback_temperature_to_reference_fmu(self):
-        adapter = load('adapters', 'examples/controls/adapters.py')
-        loop = load('modbus', 'examples/controls/modbus_loopback.py')
+        adapter = load('adapters', 'src/Python/controls/adapters.py')
+        loop = load('modbus', 'src/Python/controls/modbus_loopback.py')
         md = read_model_description(str(FMU))
         variables = {v.name: v for v in md.modelVariables}
         name = 'Float64_continuous_input'

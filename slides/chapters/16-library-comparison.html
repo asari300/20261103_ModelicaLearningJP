@@ -11,7 +11,7 @@
 <p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
 </section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>検索は全 JSON フィールドの部分一致であり、無結果は該当技術が存在しない証拠ではない。null は不支持でなく未確認。</p>
 </section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>冷媒の定常設計と建物年間負荷に同一モデルを使う問題点は？</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../exercises/16-library-comparison.md">こちら</a>。</p>
+<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/16-library-comparison.md">こちら</a>。</p>
 </section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>必要な粒度・時間スケール・外気境界・物性精度が違う。基準モデルとの誤差と計算時間を比較する。</p>
 </section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>一覧は調査地図で完全網羅ではない。商用ツール動作、FMI書出しは個別未検証。 情報確認日：2026-11-05 UTC。</p>
 </section><section class="slide" id="slide-10" aria-label="選定例：冷凍機と地区の二段階"><h2>選定例：冷凍機と地区の二段階</h2><p>ヒートポンプ単体の冷媒選定では VCLibPy の定常計算から候補を絞り、切替時の追従には VCLib の動的モデルを検討する。[5][22] 複数建物に供給する配管・室温が目的なら AixLib / Buildings も比較する。[1][3] ただし Python と Modelica の結合可否は別途検証する。各候補で媒体、公開版、ツール、依存、権利、基準結果、実行時間を記録し、空欄を不支持と解釈しない。</p>

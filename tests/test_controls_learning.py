@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-spec=importlib.util.spec_from_file_location('learning', Path(__file__).resolve().parents[1]/'examples/controls/learning.py')
+spec=importlib.util.spec_from_file_location('learning', Path(__file__).resolve().parents[1]/'src/Python/controls/learning.py')
 
 class LearningTests(unittest.TestCase):
     def test_priority_and_write_safety(self):

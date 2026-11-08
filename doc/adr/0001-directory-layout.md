@@ -20,3 +20,4 @@
 - `doc` と `docs` の混在を避けるため `docs/` は残さない。README・FILES・HANDOFF のリンクを同じコミットで直す。
 - `docs/` → `book/` は S002 で実施した（core 46 件は改名の前後で同数）。`exercises/` と `setup/` の移動は後のセッション（S004）。
 - 他の言語を足すときは GlobeMode の `src/{Elixir,Gleam,Julia,Zig}/` の作りに合わせる。
+- 構造の移動（`examples/` → `src/<言語>/`、`exercises/` → `book/exercises/`、`reports/` → `doc/reports/`・`doc/research/`、`book/setup/` → `doc/setup/`）は S004 で実施した。`local.py` の試験 4 件を削除したため core は 46 → 42 件で、移動の前後では 42 件のまま変わらない。

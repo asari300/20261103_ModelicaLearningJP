@@ -6,12 +6,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'examples/controls'))
+sys.path.insert(0, str(ROOT / 'src/Python/controls'))
 
 class ThermalNativeTest(unittest.TestCase):
     def test_open_loop_and_energy(self):
         from thermal_closed_loop import ThermalFMU
-        subprocess.run([sys.executable, 'examples/fmi/thermal-native/build.py'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'src/C/thermal-fmu/build.py'], cwd=ROOT, check=True)
         path = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
         with ThermalFMU(path, capacity=1000, conductance=10, initial=293.15, stop=100) as plant:
             plant.step(0, 100, 300, 50)
@@ -27,7 +27,7 @@ class ThermalNativeTest(unittest.TestCase):
     def test_safety_rejects_stale_clock_before_changing_inputs(self):
         from thermal_closed_loop import ThermalFMU
         path = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
-        subprocess.run([sys.executable, 'examples/fmi/thermal-native/build.py'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'src/C/thermal-fmu/build.py'], cwd=ROOT, check=True)
         with ThermalFMU(path, stop=20) as plant:
             plant.step(0, 10, 300, 50)
             with self.assertRaises(ValueError):
@@ -41,7 +41,7 @@ class ThermalNativeTest(unittest.TestCase):
         from thermal_closed_loop import ThermalFMU
         from fmpy.fmi1 import FMICallException
         path = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
-        subprocess.run([sys.executable, 'examples/fmi/thermal-native/build.py'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'src/C/thermal-fmu/build.py'], cwd=ROOT, check=True)
         with self.assertRaises(FMICallException):
             with ThermalFMU(path, capacity=1e-15): pass
 
@@ -60,7 +60,7 @@ class ThermalNativeTest(unittest.TestCase):
         from thermal_closed_loop import ThermalFMU
         from fmpy.fmi1 import FMICallException
         path = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
-        subprocess.run([sys.executable, 'examples/fmi/thermal-native/build.py'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'src/C/thermal-fmu/build.py'], cwd=ROOT, check=True)
         with ThermalFMU(path, stop=10) as plant:
             f = plant.fmu
             for vr, value in [(0, float('nan')), (0, 0), (1, -1), (3, 0), (4, 10)]:
@@ -74,7 +74,7 @@ class ThermalNativeTest(unittest.TestCase):
         from thermal_closed_loop import ThermalFMU, control_power
         from extended import PID
         path = ROOT / 'data/cache/thermal-native/ThermalNative.fmu'
-        subprocess.run([sys.executable, 'examples/fmi/thermal-native/build.py'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'src/C/thermal-fmu/build.py'], cwd=ROOT, check=True)
         pid = PID(1, 0)
         self.assertEqual(control_power(pid, 295.15, 290.15, 10, age=11), 0)
         self.assertEqual(control_power(pid, 295.15, 290.15, 10, age=0), 100)

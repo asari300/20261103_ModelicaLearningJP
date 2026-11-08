@@ -1,6 +1,6 @@
 # 出典と調査地図
 
-2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号は担当固有の [sources-research.json](../reports/sources-research.json) に対応し、他担当の番号とは独立。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -13,7 +13,7 @@
 | 電気、機械、制御、熱 | Modelica Standard Library [10] |
 | 電力、水素、車両、航空、最適化 | 個別候補・適合版未確認。公式一覧を入口とする [12] |
 
-選定時は [構造化カタログ](../catalog/libraries.json)、[比較表](../catalog/libraries.md)、[互換性表](../catalog/compatibility.md) を使う。未確認を不対応と解釈しない。実行試験の状況は [調査検証報告](../reports/research-validation.md)。
+選定時は [構造化カタログ](../catalog/libraries.json)、[比較表](../catalog/libraries.md)、[互換性表](../catalog/compatibility.md) を使う。未確認を不対応と解釈しない。実行試験の状況は [調査検証報告](../doc/research/research-validation.md)。
 
 ## Sources
 

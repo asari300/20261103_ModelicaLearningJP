@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S004 src 配置への移動 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S004 src 配置への移動">
+
+<section class="slide" id="S01">
+  <span class="tag">S004 · 2026-11-08 · 再構築 3</span>
+  <h1>examples/ を src/&lt;言語&gt;/ へ</h1>
+  <p class="lead">コードは <b>src/</b>、報告と調査は <b>doc/</b>、演習は <b>book/exercises/</b> に移した</p>
+  <div class="big">移動の前後で core 42・fmi 9・ssp 5・protocols 7・Rust が<b>同じ結果</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>移動の前に、監査 4（cwd 依存の FMI 試験）と 10（古い local.py）を片付ける</li>
+    <li>126 ファイルを git mv で移し、参照を更新する</li>
+    <li>前後で同じ試験群を回して件数を比べる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>ssp</td><td>src/Python/ssp/ に ssd と resources も置く</td><td>build_ssp.py が自分のフォルダを読む</td></tr>
+    <tr><td>OpenFOAM</td><td>コードは Python/openfoam、ケースは OpenFOAM/</td><td>ロジックは Python に置く方針</td></tr>
+    <tr><td>報告</td><td>日付つきは本文を直さない</td><td>当時の記録。切れるリンクだけ直す</td></tr>
+    <tr><td>local.py</td><td>試験 4 件ごと削除</td><td>extended.py の古い写し。core 46 → 42</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>作業の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="片付け、移動、再生成、検証の流れ">
+    <rect class="svg-box-accent" x="20" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="136" text-anchor="middle">片付け</text>
+    <line class="svg-line" x1="170" y1="130" x2="230" y2="130"/>
+    <rect class="svg-box" x="230" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="305" y="136" text-anchor="middle">git mv 126</text>
+    <line class="svg-line" x1="380" y1="130" x2="440" y2="130"/>
+    <rect class="svg-box" x="440" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="515" y="136" text-anchor="middle">参照を更新</text>
+    <line class="svg-line" x1="590" y1="130" x2="650" y2="130"/>
+    <rect class="svg-box" x="650" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="715" y="136" text-anchor="middle">前後を比較</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>PYTHON=.venv/bin/python sh scripts/validate_all.sh --fmi --ssp
+cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
+.venv/bin/python scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">42 → 42</span><span class="l">core（移動の前 → 後）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">validate_repository の error</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ（384 本）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>main への --no-ff マージと push（親が行う）</li>
+    <li>S005: 監査の修正（OpenFOAM adapter の統合を含む）</li>
+    <li>S006: 外部ツール連携の調査</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

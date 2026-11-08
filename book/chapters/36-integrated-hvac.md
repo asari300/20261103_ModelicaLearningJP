@@ -38,7 +38,7 @@ flowchart LR
 
 価格だけを最小化すると何が欠けるか。
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../../exercises/36-integrated-hvac.md)。
+ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/36-integrated-hvac.md)。
 
 ## 解答・評価基準
 
@@ -46,7 +46,7 @@ flowchart LR
 
 ## 再現実習：室とヒートポンプ
 
-[標準ライブラリ実装](../../examples/python/hvac_capstone.py) は外気と室間の熱抵抗 R=2 K/kW、熱容量 C=3 kWh/K、固定 COP=3、最大暖房 6 kW の単一室を扱う。1時間当たりの収支は `C dT/dt = (Tout-T)/R + Qinternal + Qheat`。T と Tout は °C、熱流 Q は kW、時間は h。電力は Qheat/COP。室の蓄熱量 CΔT と各熱流×Δt の差を残差 kWh とする。モデルは顕熱のみで冷房、湿度、除霜、実機 COP 変化を含まない。
+[標準ライブラリ実装](../../src/Python/examples/hvac_capstone.py) は外気と室間の熱抵抗 R=2 K/kW、熱容量 C=3 kWh/K、固定 COP=3、最大暖房 6 kW の単一室を扱う。1時間当たりの収支は `C dT/dt = (Tout-T)/R + Qinternal + Qheat`。T と Tout は °C、熱流 Q は kW、時間は h。電力は Qheat/COP。室の蓄熱量 CΔT と各熱流×Δt の差を残差 kWh とする。モデルは顕熱のみで冷房、湿度、除霜、実機 COP 変化を含まない。
 
 ## 合成入力と比較条件
 
@@ -55,7 +55,7 @@ flowchart LR
 ## 実行と成果の読み方
 
 ```sh
-python3 examples/python/hvac_capstone.py /tmp/hvac-capstone
+python3 src/Python/examples/hvac_capstone.py /tmp/hvac-capstone
 ```
 
 `hvac_timeseries.csv` は3方式×96行、時刻 h、外気/室温 °C、内部負荷/暖房 kW、電力量 kWh、絶対温度逸脱 K h、保存残差 kWh。`hvac_summary.csv` は方式別合計と最大絶対残差、`hvac_temperature.svg` は室温の可視化。代表実行では PID 46.63、ヒステリシス 48.00、MPC 47.86 kWh、最大残差約 5.4e-15 kWh。温度逸脱の積分はそれぞれ 67.98、61.56、62.14 K h。容量不足のため設定温度を常時達成できず、この条件での結果を一般的な優劣としない。ファイルは同一入力で再生成できる。
@@ -70,7 +70,7 @@ python3 examples/python/hvac_capstone.py /tmp/hvac-capstone
 
 ## 学習順と次の実験
 
-[建物熱](10-building-thermal.md) → [制御](28-controls.md) → [検証](33-validation.md) → この例 → [演習](../../exercises/36-integrated-hvac.md) の順。Rや最大出力を変え収支と快適性を再計算し、[パラメータ掃引](../../examples/python/parameter_sweep.py)の失敗行を確認する。外部のBOPTESTまたはEnergyPlusによる比較は別途セットアップと検証が必要。
+[建物熱](10-building-thermal.md) → [制御](28-controls.md) → [検証](33-validation.md) → この例 → [演習](../exercises/36-integrated-hvac.md) の順。Rや最大出力を変え収支と快適性を再計算し、[パラメータ掃引](../../src/Python/examples/parameter_sweep.py)の失敗行を確認する。外部のBOPTESTまたはEnergyPlusによる比較は別途セットアップと検証が必要。
 
 ## 制約と確認日
 
@@ -89,4 +89,4 @@ BOPTEST はテストケース、気象・価格などの境界条件、KPI と�
 
 ## C製熱FMUによる再現可能な閉ループ
 
-SILの小さな足場として独立C製1R1C熱FMUとPIDを3600秒連成した。終点293.051902 K、加熱電力量354647.194924 J。外気283.15 K、目標295.15 Kであり、100 W上限では定常到達できない。これは冷凍サイクル、実建物、HIL、BOPTESTの検証ではない。 [手順・式と制約](../../examples/fmi/thermal-native/README.md)、[検証記録](../../reports/thermal-closed-loop-validation.md)、[CSV](../../data/thermal-native/thermal_closed_loop.csv)、[SVG](../../data/thermal-native/thermal_closed_loop.svg)。
+SILの小さな足場として独立C製1R1C熱FMUとPIDを3600秒連成した。終点293.051902 K、加熱電力量354647.194924 J。外気283.15 K、目標295.15 Kであり、100 W上限では定常到達できない。これは冷凍サイクル、実建物、HIL、BOPTESTの検証ではない。 [手順・式と制約](../../src/C/thermal-fmu/README.md)、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)、[CSV](../../data/thermal-native/thermal_closed_loop.csv)、[SVG](../../data/thermal-native/thermal_closed_loop.svg)。
