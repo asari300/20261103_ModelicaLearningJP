@@ -46,6 +46,15 @@ run = [
   "REFERENCE_FMU_DIR=$PWD/data/cache/fmi-ssp/feedthrough cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored",
 ]
 
+[tasks."browser:test"]
+description = "スライドの UI の試験（Chromium、Python 3.12 の .venv-browser。CI の browser ジョブと同じ）"
+run = [
+  "test -x .venv-browser/bin/python || uv venv -p 3.12 .venv-browser",
+  "uv pip install -q -p .venv-browser/bin/python -r requirements-browser.txt",
+  ".venv-browser/bin/python -m playwright install chromium",
+  ".venv-browser/bin/python scripts/validate_all.py --browser",
+]
+
 [tasks."docs:check"]
 description = "セッションのスライドとリンクの検査、Playwright でのブラウザ表示"
 run = [

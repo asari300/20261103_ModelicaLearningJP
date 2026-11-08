@@ -78,8 +78,9 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる |
 | `openfoam` | OpenFOAM Foundation 12（`openfoam12=20250206`）で `solid-slab` を解き、解析解と独立の1次元モデルと比べる。`run_field.py` でCFDと0Dの連成を回し、格子と刻みの収束を見る（S015） |
 | `openmodelica` | OpenModelica 1.27.2（公式apt）で8モデルを `checkModel`・`simulate` し、解析解・方程式版と比べる。`ThermalPlant` から CS FMU を作り FMPy で動かす（`src/Modelica/verify.mos`） |
+| `browser` | スライドの UI（`tests/browser_ui.py`、Playwright 1.64.1 の Chromium、Noto CJK）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文 |
 
-ブラウザの試験（Playwright、7件）はCIに入っていない。
+ブラウザの試験（Playwright、7件）は `browser` ジョブ（S021）。
 
 ## 検証済みの範囲
 
