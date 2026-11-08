@@ -1,6 +1,6 @@
 {
-  "git_base": "9c67d2796a175871f4c12e373c7ebcd70fc51d10",
-  "created_utc": "2026-11-08T10:58:46.000397+00:00",
+  "git_base": "b0a5ddc137035775d9c0e451224a24047b4670a7",
+  "created_utc": "2026-11-08T11:14:54.636153+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -544,8 +544,8 @@
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
-      "size": 3064,
-      "sha256": "e9cb08aeeb65ccced7dd15ac329385070d4f95f5ceb11c96564feea3d64cabeb"
+      "size": 3355,
+      "sha256": "63c750515a2433678b6bb7e8bf3e14f406bd88a9d5dbb8da4d2d0b9845d05766"
     },
     {
       "path": "doc/adr/0004-precice-openfoam-esi.md",
@@ -574,8 +574,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 29280,
-      "sha256": "8b4a462f70f6bd92bb937420875a7aaa54be1412691c2f0e8d803b3a4095abd9"
+      "size": 29963,
+      "sha256": "3612ac7537e8e3b2f07b394d10f1633be227373a92b0950e0801c3088d3304e1"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -724,8 +724,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 11715,
-      "sha256": "8d6f3ae2f569683ba0c904fe87fc0b037e314b7f236d1da788f729ca18b5cfd3"
+      "size": 12064,
+      "sha256": "d9e198520c3a4ddb047d87e22a396c02866151d88ca2134cf95eab870b73ba62"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1008,6 +1008,16 @@
       "sha256": "1d1b96ebe9fc777ea043e6d44cafef3f801e5796cde1ce731dbfd8b997e50352"
     },
     {
+      "path": "doc/sessions/S029-fetch-timeout/slides.html",
+      "size": 2660,
+      "sha256": "11a9fa6a83b5507fa5939121d1d9cb0b2a3288ebe0080be976c3741e1634b8fe"
+    },
+    {
+      "path": "doc/sessions/S029-fetch-timeout/\u89e3\u8aac\u66f8.md",
+      "size": 2772,
+      "sha256": "bdcac454375d45dc3f3aca639b44a0a7c47a4e4c5f08b77694230f0227673f8e"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1173,6 +1183,11 @@
       "sha256": "9f14032cd28fd834d3bb567e7fc1eca5824f29fc9bf0d6a72371940a7b6b9990"
     },
     {
+      "path": "log/work/2026-11-08-s029-fetch-timeout.md",
+      "size": 3652,
+      "sha256": "88c4ee3980d9fd42f312a857155e9d0fdc98cc4d12b14b7cc0c056255da689b3"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1214,8 +1229,8 @@
     },
     {
       "path": "scripts/fetch_reference_fmu.py",
-      "size": 3379,
-      "sha256": "b43d25df30ddba4a8941033b20fdd962cb0b561bb9c0af9d5964d2f70f76e971"
+      "size": 3659,
+      "sha256": "2f11e76f251274d3170ee3da62b75f593b5e1b85202f782a23306f6470aed8e3"
     },
     {
       "path": "scripts/handoff.py",
@@ -2024,8 +2039,8 @@
     },
     {
       "path": "tests/test_fetch_retry.py",
-      "size": 1872,
-      "sha256": "0a89fd3a1625bd38f6cd09a0289c8b43c1921ecda340e330327fbcb98956f402"
+      "size": 3000,
+      "sha256": "fd191a2fcd52c39a30998342f90c873a08a1555f9708dc8e97eb610a72560453"
     },
     {
       "path": "tests/test_handoff.py",
