@@ -1,6 +1,6 @@
 {
-  "git_base": "cf51bbe84f3f4ad3dc213d6c659d32f4760cf6d2",
-  "created_utc": "2026-11-08T07:37:35.555077+00:00",
+  "git_base": "13392be0edaeb6f5ea1eb116ddebef7c69ed2882",
+  "created_utc": "2026-11-08T07:57:26.289246+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 8928,
-      "sha256": "1043429a70223bd030e1e5f2c3cae4fec91917c3937537dbeb927412b1114a76"
+      "size": 12013,
+      "sha256": "fd4b569d8e22ca029693ab4f51977ebcfb59cf28fb4273fb68e13b5ffe687adb"
     },
     {
       "path": ".gitignore",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 10118,
-      "sha256": "7cd6a6503019762dc2142738b382e5140dceeb43904db7b6fc82a7223176174f"
+      "size": 10378,
+      "sha256": "b398fd285652bb871ab1cb6dec6a22c1c0238573d4163c16af735361cd45aa42"
     },
     {
       "path": "HANDOFF.md",
-      "size": 8676,
-      "sha256": "c6b4b1a52f1ed2aab7ff6732078c1e01e5a7df1bea9006bfe692f445c0b00351"
+      "size": 8752,
+      "sha256": "9a5584a7749e947b14efc966892a983eb6dea69145a30e05b57ac910d6b20314"
     },
     {
       "path": "README.md",
-      "size": 17146,
-      "sha256": "3f6c34a9d861647a33dc1ea10f7a8f8c97b48e4f6c72eab2ec752958ded55d2e"
+      "size": 18050,
+      "sha256": "e8cba179af5abc8ee48a65aaac7ebd693adec9261fee72adf837757df88f1214"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 16501,
-      "sha256": "f8673389f9e5662bb20e27d712b814f66a35e39781af24c4557008a726c8937c"
+      "size": 17418,
+      "sha256": "0c42886201e03afd85cf3ad0d2e6e2af241af89941a3cdab6b4a78c2b33bb54b"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 9266,
-      "sha256": "54870d2823b38dae91cdb930e261aa89e51775d19b36537541335446df40bb29"
+      "size": 9912,
+      "sha256": "b285449b8911743af4cc4b4ed86457f771213a9456c7d0397a2893cde8f1e156"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 5529,
-      "sha256": "41292e2408a5fdb18d4c253b0e2de6031f528bf5bdcc1c0deb32bff2152ed2bf"
+      "size": 5951,
+      "sha256": "42c5d5e1b119bb87c1acbcc64369b47000b9c3a1cad0fd2730107c6a1793d70f"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -843,6 +843,16 @@
       "sha256": "a95db1835d9393adde1db90346f1e6316e867f31882727bc5a49a223b3be6a98"
     },
     {
+      "path": "doc/sessions/S015-openfoam-coupling/slides.html",
+      "size": 4667,
+      "sha256": "92dc8923bd89b13b69fa1c199ac9ecd32f1d93663b4f6d184831ea691fe0df01"
+    },
+    {
+      "path": "doc/sessions/S015-openfoam-coupling/\u89e3\u8aac\u66f8.md",
+      "size": 6524,
+      "sha256": "3d7dc9a1804f7b5b5da2c45348aefa4368883934c080c92223cf589390154781"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -926,6 +936,11 @@
       "path": "log/work/2026-11-08-s013-readme-refresh.md",
       "size": 4368,
       "sha256": "fb06f1e3337ec542623fe61dc6ac55ff0e43be21be45100df68ce262b785ed20"
+    },
+    {
+      "path": "log/work/2026-11-08-s015-openfoam-coupling.md",
+      "size": 6344,
+      "sha256": "7023c50c9fa9f4fec66c74ec6e23f918c80857bdbd70acf6d0a58ed4c5c4a07f"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1354,18 +1369,28 @@
     },
     {
       "path": "src/OpenFOAM/solid-slab/README.md",
-      "size": 2144,
-      "sha256": "d4d6dac66ddb8cbe8a2532f457b3ca1fcb8ecc1ea576642cf52997e91275853d"
+      "size": 5207,
+      "sha256": "541b5368242ad3148641879edf3453ff7656f75e2005936a58ddc49251db2aab"
     },
     {
       "path": "src/OpenFOAM/solid-slab/check.py",
-      "size": 2956,
-      "sha256": "fb71ba2264c7e1650d82d59dd98e0bd7b7c01c0b5ad7eaf3fe3b12861eb6c030"
+      "size": 3684,
+      "sha256": "4317cc8424b0e78c7a6ac5bc75ea72ee3082d0fa9b127edbae65959f7af03f9e"
+    },
+    {
+      "path": "src/OpenFOAM/solid-slab/check_coupling.py",
+      "size": 9201,
+      "sha256": "c133f4c43a14816b4bc91c9bc5790c6aa63a939695f4599051577dc00c0146f7"
     },
     {
       "path": "src/OpenFOAM/solid-slab/constant/physicalProperties",
       "size": 1216,
       "sha256": "b17d23f986c429327dc40e3c975c0f1f24e665d2f66d906fc55735224dd357bd"
+    },
+    {
+      "path": "src/OpenFOAM/solid-slab/convergence.py",
+      "size": 3940,
+      "sha256": "ef4a5b3346065cf07e38bbdf143ce08ad011f815bea2dd423b6b6d4edb283166"
     },
     {
       "path": "src/OpenFOAM/solid-slab/system/blockMeshDict",
@@ -1464,8 +1489,8 @@
     },
     {
       "path": "src/Python/openfoam/run_field.py",
-      "size": 2747,
-      "sha256": "3c02a92f4f98d0d1642fe0b2e84bfb941e760bb39fe1a2dc870770e5f1d21bfd"
+      "size": 3724,
+      "sha256": "1382624f7ac936549b55de720c49fe7ed58ea07b0528ab061ddc72bb23888999"
     },
     {
       "path": "src/Python/precice/README.md",
@@ -1658,6 +1683,16 @@
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
     },
     {
+      "path": "tests/test_openfoam_convergence.py",
+      "size": 2884,
+      "sha256": "d657515ad96cb45f93a76e57c6ea53ec56b6dfd434ceff0845318ffd6c3f6a0a"
+    },
+    {
+      "path": "tests/test_openfoam_coupling_check.py",
+      "size": 3743,
+      "sha256": "54d51b9e1edf689e6b1079954d492071b4aea1aee287cd32f6b062c97963ad3b"
+    },
+    {
       "path": "tests/test_openfoam_field.py",
       "size": 5504,
       "sha256": "edd184fe8bb0da1b5e8009694e05ad69fecff6489cdbb5961f2bd4a67d5f2148"
@@ -1719,8 +1754,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 856,
-      "sha256": "93780f37851d7ddfdbf9f405cdb39dff38dcff03ecea07dfeeddd08330080abf"
+      "size": 931,
+      "sha256": "c8765dbc208e49f368fe8e9db8b783458d700afc3ed2838114c5f17d4c528317"
     }
   ]
 }
