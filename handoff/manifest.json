@@ -1,16 +1,56 @@
 {
-  "git_base": "be0c6218cfc5d6f8ad603b60e8826425c9934800",
-  "created_utc": "2026-11-08T06:36:10.311127+00:00",
+  "git_base": "bfb3cedf1ae77909a18de99d397e654431c4aef7",
+  "created_utc": "2026-11-08T06:47:59.555205+00:00",
   "files": [
     {
+      "path": ".claude/hooks/save_session_log.py",
+      "size": 14764,
+      "sha256": "ff5500f133fb2583da367b96e004c8339e346c35f92f5e997d1385fdd8bcbafe"
+    },
+    {
+      "path": ".claude/hooks/test_save_session_log.py",
+      "size": 900,
+      "sha256": "a29f02847bbbff85df204bc574a5556c50626a94f27970dd136e95c0c2b21649"
+    },
+    {
+      "path": ".claude/settings.json",
+      "size": 967,
+      "sha256": "7bb3002a28bcca9346054d8f3422030f2e6f718cc38f8a2ce22d26d0d48a9f00"
+    },
+    {
+      "path": ".claude/skills/finish-session/SKILL.md",
+      "size": 6058,
+      "sha256": "c512f1b42540d16565ab1dce93da33bd44119dccb9e88167925333c55d97253b"
+    },
+    {
+      "path": ".claude/skills/session-docs/SKILL.md",
+      "size": 5869,
+      "sha256": "147e7d08e50e871c789704c5074675a1c30069199ad24a9ea552db7f5ed53d87"
+    },
+    {
+      "path": ".claude/skills/session-docs/check_docs.py",
+      "size": 7786,
+      "sha256": "4202602ae5271706bcf5f5807719aa42febcdf056134eb2f66e66daefd1bb5b2"
+    },
+    {
+      "path": ".claude/skills/session-docs/render_slides.py",
+      "size": 6413,
+      "sha256": "468b25d1ae0fdd88f2138981a99a7547a845c4344b2c75eff5d7d13791b3589f"
+    },
+    {
+      "path": ".claude/skills/start-session/SKILL.md",
+      "size": 2730,
+      "sha256": "e3b7c028213c22dc7ded812086efd67d91a0f8eeb72950e8ab2ebaa5b357fb5f"
+    },
+    {
       "path": ".gitignore",
-      "size": 185,
-      "sha256": "b80bc6d70766445aff811560c6dacdd39baa59d700a9761d47a25057d1f50d84"
+      "size": 503,
+      "sha256": "019d5d4ebe3946ad24a0c0f3e01447504b5c2abfb519cf39be0ce4bb7559362f"
     },
     {
       "path": "CLAUDE.md",
-      "size": 6371,
-      "sha256": "e9367858cc9ed6942472b12e432fe9b83b89a5b7a3aaff1daecf64d7e41954d3"
+      "size": 6935,
+      "sha256": "6a9f9c03940095b81e4045a8e2ca51ac7e034cb89ec36c98b74bc3655a568eff"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -314,13 +354,13 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 9861,
-      "sha256": "36239fcced396472d9d7591de0bf20ea97156aba00af1fdd8a4ff963382b03a8"
+      "size": 10212,
+      "sha256": "aaf300b39af405d5c45ce7501de9aa1442cc481086dc3cfff7f88ad6a2206f72"
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 958,
-      "sha256": "ad630a2062fbba119bae902cf7a2041159bf0324e623b5815287c551df170596"
+      "size": 1413,
+      "sha256": "fb6866a7fbe915de7e63e426021067e3b317604faec4a1fb8ca3f3107ab051b8"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -341,6 +381,16 @@
       "path": "doc/sessions/S002-docs-to-book/\u89e3\u8aac\u66f8.md",
       "size": 3656,
       "sha256": "f81254574ac69a4ac63877587a3600f570d56a7fea9b29fea0fd9707112f1ace"
+    },
+    {
+      "path": "doc/sessions/S003-agent-skills/slides.html",
+      "size": 4141,
+      "sha256": "b3be42ac3c259877e1bc8261a42e1df1a3c029552b80b6463b488d9810483cdb"
+    },
+    {
+      "path": "doc/sessions/S003-agent-skills/\u89e3\u8aac\u66f8.md",
+      "size": 2418,
+      "sha256": "6c9d84e502305c6448ae5adf6f56926ec485197b9669ada1ec6d798a39aeab10"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -856,6 +906,11 @@
       "path": "log/work/2026-11-08-s002-docs-to-book.md",
       "size": 3091,
       "sha256": "5744e1de77a552f1a6d0d0f4a73ff255fc2cb4b1c0c2b300de28b72df595d9cd"
+    },
+    {
+      "path": "log/work/2026-11-08-s003-agent-skills.md",
+      "size": 2750,
+      "sha256": "7fe4dee2d89d997323504a26736ed4eb848d291c921939430bd9a223a9502d01"
     },
     {
       "path": "log/work/_TEMPLATE.md",
