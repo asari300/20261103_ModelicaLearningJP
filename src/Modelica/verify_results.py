@@ -113,12 +113,42 @@ def check_fmu_cvode(path):
     return problems + ([] if err < 1e-3 else [f'ThermalPlantCVODE.fmu off the analytic solution by {err:.3g} K'])
 
 
+def check_closed_loop(folder):
+    """S016: 同じ PID の閉ループ（src/Python/controls/thermal_closed_loop.py）を、C 製の熱 FMU と Modelica 由来の 2 つの FMU で回す。
+
+    C 製は保持入力に対して厳密な指数の更新をするので基準にする。CVODE 版は C 製と 1e-3 K 以内、既定（陽的オイラー）版は差を表示する。
+    """
+    import subprocess
+    import tempfile
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / 'src/Python/controls'))
+    from thermal_closed_loop import simulate_loop
+    with tempfile.TemporaryDirectory() as tmp:
+        native = Path(tmp) / 'ThermalNative.fmu'
+        subprocess.run([sys.executable, str(root / 'src/C/thermal-fmu/build.py'), str(native)], check=True)
+        reference = simulate_loop(native)
+    print(f'closed loop C FMU: final {reference[-1][3]:.6f} K, energy {sum(r[2] * 10 for r in reference):.6f} J')
+    problems = []
+    for name, limit in (('ThermalPlantCVODE.fmu', 1e-3), ('ThermalPlant.fmu', None)):
+        try:
+            rows = simulate_loop(Path(folder) / name)
+        except Exception as exc:  # 再現の記録に残す（S016 の最初の run）
+            problems.append(f'closed loop with {name} failed: {type(exc).__name__}: {exc}')
+            continue
+        diff = max(abs(a[3] - b[3]) for a, b in zip(rows, reference))
+        print(f'closed loop {name}: final {rows[-1][3]:.6f} K, max|diff vs C FMU| = {diff:.3g} K')
+        if limit is not None and diff > limit:
+            problems.append(f'closed loop {name} differs from the C FMU by {diff:.3g} K')
+    return problems
+
+
 def main(log_path, folder):
     problems = check(Path(log_path).read_text(), folder)
     fmu = Path(folder) / 'ThermalPlant.fmu'
     problems += check_fmu(fmu) if fmu.is_file() else ['ThermalPlant.fmu was not generated']
     cvode = Path(folder) / 'ThermalPlantCVODE.fmu'
     problems += check_fmu_cvode(cvode) if cvode.is_file() else ['ThermalPlantCVODE.fmu was not generated']
+    problems += check_closed_loop(folder)
     for p in problems:
         print('FAIL:', p)
     return 1 if problems else 0

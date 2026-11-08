@@ -68,8 +68,8 @@ def control_power(pid, target_k, measured_k, dt, *, age):
     return 100 * pid.step(target_k - 273.15, measured_k - 273.15, dt, age=age)
 
 
-def run(path, output):
-    output = Path(output); output.mkdir(parents=True, exist_ok=True)
+def simulate_loop(path):
+    """10 s ごとの PID で 3600 s 回し、(時刻, 温度, 加熱量, 次の温度) の行を返す。"""
     controller = PID(0.2, 0.0005)
     rows = []
     with ThermalFMU(path, initial=291.15, stop=3600) as plant:
@@ -78,6 +78,12 @@ def run(path, output):
             power = control_power(controller, 295.15, temp, 10, age=0)
             plant.step(t, 10, 283.15, power)
             rows.append((t, temp, power, plant.temperature()))
+    return rows
+
+
+def run(path, output):
+    output = Path(output); output.mkdir(parents=True, exist_ok=True)
+    rows = simulate_loop(path)
     with (output / 'thermal_closed_loop.csv').open('w', newline='') as f:
         w = csv.writer(f); w.writerow(('time_s','temperature_K','power_W','next_temperature_K')); w.writerows(rows)
     pts = ' '.join(f'{40+t/3600*520:.2f},{250-(temp-280)*5:.2f}' for t,temp,_,_ in rows)
