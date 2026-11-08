@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）。
 name: ci
 on:
   push:
@@ -158,3 +158,24 @@ jobs:
           foamRun > log.foamRun
           tail -n 3 log.foamRun
           python3 "$GITHUB_WORKSPACE/src/OpenFOAM/solid-slab/check.py" .
+
+  openmodelica:
+    # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
+    # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: OpenModelica 1.27.2 を入れる
+        run: |
+          curl -fsSL https://build.openmodelica.org/apt/openmodelica.asc | sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv && .venv/bin/pip install -r requirements-fmi.txt
+      - name: 検査・実行・FMU の生成
+        run: omc src/Modelica/verify.mos | tee "$RUNNER_TEMP/omc.log"
+      - name: 解析解・方程式版・FMU と比べる
+        run: .venv/bin/python src/Modelica/verify_results.py "$RUNNER_TEMP/omc.log" data/cache/openmodelica
