@@ -1,6 +1,6 @@
 {
-  "git_base": "b0842fb69dd51ff0d37ed001ae5036afa0571699",
-  "created_utc": "2026-11-08T07:55:55.818016+00:00",
+  "git_base": "fc5f28665684389a548cff9f9dbfbbba1ee5b753",
+  "created_utc": "2026-11-08T08:02:51.042381+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 8928,
-      "sha256": "1043429a70223bd030e1e5f2c3cae4fec91917c3937537dbeb927412b1114a76"
+      "size": 12013,
+      "sha256": "fd4b569d8e22ca029693ab4f51977ebcfb59cf28fb4273fb68e13b5ffe687adb"
     },
     {
       "path": ".gitignore",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 10118,
-      "sha256": "7cd6a6503019762dc2142738b382e5140dceeb43904db7b6fc82a7223176174f"
+      "size": 10378,
+      "sha256": "b398fd285652bb871ab1cb6dec6a22c1c0238573d4163c16af735361cd45aa42"
     },
     {
       "path": "HANDOFF.md",
-      "size": 8717,
-      "sha256": "1501c943cae0c8f5f250fd91f93138daf6c0e2196b14993982b2cc2894cb8c1b"
+      "size": 8793,
+      "sha256": "348afad54121614279e696be2c2939c58b197911adcc36bfd049a3fac8ba3e0c"
     },
     {
       "path": "README.md",
-      "size": 17581,
-      "sha256": "14db445d706034aff429d444e4f7ef4ad666cd3966fe55d1764dbdf4455238ad"
+      "size": 18485,
+      "sha256": "e7a3515bf365a89dd648d4802cce98aafd33c45958ea98ced2413b767574217a"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 17633,
-      "sha256": "657689a7e2207fce88d9be26ceed0a0c3aa068ee1d441b4843a4b896ed26e253"
+      "size": 18550,
+      "sha256": "79d08c3321a88a522ba982432f243f40313220a5f53644efcd426c4bfbfe7dcc"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 9671,
-      "sha256": "7c0933899c3949d2bbf42e4e854b3b33e0b73faa388a40b9e2983057c37940ef"
+      "size": 10317,
+      "sha256": "c35d1079918adb582ed3cd555b6f57bf091322a1f82dd184da1d07c8fae84328"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 6456,
-      "sha256": "6f50004a40821b7d0fbc678990bd15221893bb66ac9aa843f4cb850df82ea1c5"
+      "size": 6786,
+      "sha256": "aa40ce7565614271b65c58867f89e0bc59f730e26b2eb879826928ceefa5be6c"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -853,6 +853,16 @@
       "sha256": "12efa64d1a75466c2b351bfa893437c6f4c256dd97d88dce0a2561426242c81f"
     },
     {
+      "path": "doc/sessions/S015-openfoam-coupling/slides.html",
+      "size": 4667,
+      "sha256": "92dc8923bd89b13b69fa1c199ac9ecd32f1d93663b4f6d184831ea691fe0df01"
+    },
+    {
+      "path": "doc/sessions/S015-openfoam-coupling/\u89e3\u8aac\u66f8.md",
+      "size": 6524,
+      "sha256": "3d7dc9a1804f7b5b5da2c45348aefa4368883934c080c92223cf589390154781"
+    },
+    {
       "path": "doc/sessions/S016-loop-by-name/slides.html",
       "size": 3873,
       "sha256": "5b403a2a7a48072f8a90cf540fcf4bf380553bba739ef2493363dfade79d1b92"
@@ -951,6 +961,11 @@
       "path": "log/work/2026-11-08-s014-om-fmu-solver.md",
       "size": 2014,
       "sha256": "0014124b969482e80fcded50bb535b2ff05ec9ba296a7556219e5a187022f793"
+    },
+    {
+      "path": "log/work/2026-11-08-s015-openfoam-coupling.md",
+      "size": 6944,
+      "sha256": "624318e494c2143036f3aeda0edbb746ddcc706c629de629f84e45124c2da83f"
     },
     {
       "path": "log/work/2026-11-08-s016-loop-by-name.md",
@@ -1384,18 +1399,28 @@
     },
     {
       "path": "src/OpenFOAM/solid-slab/README.md",
-      "size": 2144,
-      "sha256": "d4d6dac66ddb8cbe8a2532f457b3ca1fcb8ecc1ea576642cf52997e91275853d"
+      "size": 5207,
+      "sha256": "541b5368242ad3148641879edf3453ff7656f75e2005936a58ddc49251db2aab"
     },
     {
       "path": "src/OpenFOAM/solid-slab/check.py",
-      "size": 2956,
-      "sha256": "fb71ba2264c7e1650d82d59dd98e0bd7b7c01c0b5ad7eaf3fe3b12861eb6c030"
+      "size": 3684,
+      "sha256": "4317cc8424b0e78c7a6ac5bc75ea72ee3082d0fa9b127edbae65959f7af03f9e"
+    },
+    {
+      "path": "src/OpenFOAM/solid-slab/check_coupling.py",
+      "size": 9201,
+      "sha256": "c133f4c43a14816b4bc91c9bc5790c6aa63a939695f4599051577dc00c0146f7"
     },
     {
       "path": "src/OpenFOAM/solid-slab/constant/physicalProperties",
       "size": 1216,
       "sha256": "b17d23f986c429327dc40e3c975c0f1f24e665d2f66d906fc55735224dd357bd"
+    },
+    {
+      "path": "src/OpenFOAM/solid-slab/convergence.py",
+      "size": 3940,
+      "sha256": "ef4a5b3346065cf07e38bbdf143ce08ad011f815bea2dd423b6b6d4edb283166"
     },
     {
       "path": "src/OpenFOAM/solid-slab/system/blockMeshDict",
@@ -1494,8 +1519,8 @@
     },
     {
       "path": "src/Python/openfoam/run_field.py",
-      "size": 2747,
-      "sha256": "3c02a92f4f98d0d1642fe0b2e84bfb941e760bb39fe1a2dc870770e5f1d21bfd"
+      "size": 3724,
+      "sha256": "1382624f7ac936549b55de720c49fe7ed58ea07b0528ab061ddc72bb23888999"
     },
     {
       "path": "src/Python/precice/README.md",
@@ -1688,6 +1713,16 @@
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
     },
     {
+      "path": "tests/test_openfoam_convergence.py",
+      "size": 2884,
+      "sha256": "d657515ad96cb45f93a76e57c6ea53ec56b6dfd434ceff0845318ffd6c3f6a0a"
+    },
+    {
+      "path": "tests/test_openfoam_coupling_check.py",
+      "size": 3743,
+      "sha256": "54d51b9e1edf689e6b1079954d492071b4aea1aee287cd32f6b062c97963ad3b"
+    },
+    {
       "path": "tests/test_openfoam_field.py",
       "size": 5504,
       "sha256": "edd184fe8bb0da1b5e8009694e05ad69fecff6489cdbb5961f2bd4a67d5f2148"
@@ -1749,8 +1784,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 856,
-      "sha256": "93780f37851d7ddfdbf9f405cdb39dff38dcff03ecea07dfeeddd08330080abf"
+      "size": 931,
+      "sha256": "c8765dbc208e49f368fe8e9db8b783458d700afc3ed2838114c5f17d4c528317"
     }
   ]
 }
