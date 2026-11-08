@@ -1,6 +1,6 @@
 {
-  "git_base": "66f7fbe149978723f91c467405199572865f6537",
-  "created_utc": "2026-11-08T07:10:33.268457+00:00",
+  "git_base": "a550c321cca29b68727df939f4df98b46cc43d12",
+  "created_utc": "2026-11-08T07:16:37.278676+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6620,
-      "sha256": "ecd8a7d84332beb9f694c0852fdae958ae69a4fe4ec937c8f5e5fdb29ba078b0"
+      "size": 6630,
+      "sha256": "7bd298a3104cebfdd2e685a20ab53e49ebe1b994210601aa9eeab9e667f6728c"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 4570,
-      "sha256": "688ad80018a3e5e20840a9fb42aebb97fde2e81419fb35474cc25d5d4a611f2e"
+      "size": 5747,
+      "sha256": "6d6a1eb7ee1f2cfd9be79b35a1ec8897cca33fcd440c29d6996eebbf955066a7"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8021,
-      "sha256": "dc134471723e8afba91907e893a906b4702e7008e7f330241797b989c0da42fc"
+      "size": 8031,
+      "sha256": "733b729343f480cebcfc5f0e79add9ff8fccf989515308123ef82a5d48ca1f5a"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -534,8 +534,8 @@
     },
     {
       "path": "doc/adr/0002-external-integrations.md",
-      "size": 2838,
-      "sha256": "0fb3b809f4eb910c42e971a1c93f048c841fc49222a44a19752ea45891c3c7a6"
+      "size": 3214,
+      "sha256": "f3351c2570016819ec1e01dd265156f4b07358c0d34df12c2fa746c3090c7e91"
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 13174,
-      "sha256": "eccd708870efad614d601620eaf7abf0972f2bbb3496b0b9baa4a3ea29c07b73"
+      "size": 13654,
+      "sha256": "b9a713ced539ca6e08fe2ccc8244c1deba1073721be518083f4801f1481efffb"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 3357,
-      "sha256": "421e523e4bbbfc39a25a269fbd0d2620a10d50c7412701f616ae1921b3ac5e4d"
+      "size": 3777,
+      "sha256": "04f46e8fab2af315e4969c06364a76b63e779052c3dfe3b7736f2f1e76d89c81"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -793,6 +793,16 @@
       "sha256": "0047c39145f4a8814d62e85064d69988d9dc75c9115a5cade1b2ccb721873f82"
     },
     {
+      "path": "doc/sessions/S010-precice/slides.html",
+      "size": 3814,
+      "sha256": "96fa0536c02c4af5fa7fe1185f811f6dc7a8cd8aba61b8283b289b3ab5f7b81d"
+    },
+    {
+      "path": "doc/sessions/S010-precice/\u89e3\u8aac\u66f8.md",
+      "size": 2902,
+      "sha256": "4c5cb59891a9d170a89f6b72af4a64df08a7fbdeb97fe65e87d867280a491fd8"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -851,6 +861,11 @@
       "path": "log/work/2026-11-08-s009-ci-integrations.md",
       "size": 1947,
       "sha256": "cf7dcbc79f467e69b1c0a79290766093d190d2e66ded7a7630f38a5a87c93a92"
+    },
+    {
+      "path": "log/work/2026-11-08-s010-precice.md",
+      "size": 2284,
+      "sha256": "9c76723a7bd5cb559b641825aa03ad3da66394c7e3f7a4edbb68b0dcb2f7bd06"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1396,6 +1411,41 @@
       "path": "src/Python/openfoam/run_field.py",
       "size": 2747,
       "sha256": "3c02a92f4f98d0d1642fe0b2e84bfb941e760bb39fe1a2dc870770e5f1d21bfd"
+    },
+    {
+      "path": "src/Python/precice/README.md",
+      "size": 1630,
+      "sha256": "c472c2265ee0cd716052ec7805618f73c78cc7ee9dbe601a144232a249d2e2ef"
+    },
+    {
+      "path": "src/Python/precice/heater.py",
+      "size": 881,
+      "sha256": "963b763332f6618f6ab7c3522d0778cc4c8ead41d302ea5292ff47340a181827"
+    },
+    {
+      "path": "src/Python/precice/precice-config.xml",
+      "size": 1988,
+      "sha256": "4dfbddaedf66ad54832ac3767a6d196717405134db0be67a35c0f509be745395"
+    },
+    {
+      "path": "src/Python/precice/requirements.txt",
+      "size": 178,
+      "sha256": "140071d80778113aa34f107cb2faa52095911b2f18b8e800f3954cb2de03cc12"
+    },
+    {
+      "path": "src/Python/precice/room-fmi-settings.json",
+      "size": 311,
+      "sha256": "b1fbe3f82788a341aaa68a21645232b6b36271a80a4f1c67bae2a0765907862b"
+    },
+    {
+      "path": "src/Python/precice/room-precice-settings.json",
+      "size": 253,
+      "sha256": "89a1fb86b237f5806bc22e2f1a75d6016bd74a34dcd9e490888d7902089e8908"
+    },
+    {
+      "path": "src/Python/precice/run.py",
+      "size": 2084,
+      "sha256": "8c557b3f40f8896c6d02ac7ab413d31e2676cd73e596b9c2c2c3b6f75254e25c"
     },
     {
       "path": "src/Python/ssp/SystemStructure.ssd",

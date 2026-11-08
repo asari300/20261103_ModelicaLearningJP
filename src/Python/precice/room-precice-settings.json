@@ -1,0 +1,9 @@
+{
+    "coupling_params": {
+        "participant_name": "Room",
+        "config_file_name": "src/Python/precice/precice-config.xml",
+        "mesh_name": "Room-Mesh",
+        "write_data_name": "Temperature",
+        "read_data_name": "HeatFlow"
+    }
+}

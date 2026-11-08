@@ -1,0 +1,5 @@
+# S010: preCICE の連成例。libprecice 3（deb）が先に要る。pyprecice はソースからビルドされる
+pyprecice==3.4.0
+fmiprecice==0.2.1
+FMPy==0.3.26
+numpy==2.5.4

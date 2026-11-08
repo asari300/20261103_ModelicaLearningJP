@@ -22,3 +22,4 @@
 - `fmiprecice` は LGPL-3.0。pip で入れて別プロセスで使い、リポジトリには取り込まない。
 - MuJoCo・Isaac・FlowDesigner は、ユーザーが使い道か資料を示したら ADR を Superseded にして見直す。
 - ESP32 は S008 で `src/Rust/esp32-modbus` に中核だけを置いた（no_std、ホストの試験と riscv32imc のビルドを CI で回す）。esp-hal の `main` と実機は未実行。
+- preCICE は S010 で `src/Python/precice/` に例を置いた。熱 FMU（fmiprecice）とヒーター（pyprecice）を serial-explicit でつなぎ、CI の `precice` ジョブ（libprecice 3.4.1 の deb）で実行して、最終の室温が解析的な定常値と 5.68e-14 K で一致した（run 42457940336）。手元の機械には preCICE を入れていない。
