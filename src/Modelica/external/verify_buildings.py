@@ -8,11 +8,13 @@
    1 日では大きくは動かない。zon.T と同じ値。
 3. 外気温（weaBus.TDryBul）が Chicago の 1 月 1 日として妥当（−35〜+10 ℃）で、1 日の間に 1 K 以上動く（気象ファイルが読めている）。
 4. 暖房（heaWat.u は 0 か 1）: 室温が上の閾値（22 ℃）を MARGIN 以上超えているときは止まり、下の閾値（20 ℃）を MARGIN 以上下回っているときは動く。
-   放熱器の熱 rad.Q_flow は負にならない。
+   放熱器が部屋に出した熱は負にならない。**符号の約束**: Buildings の放熱器の Q_flow は「出した熱の符号を反転」したもの
+   （暖房中は rad.Q_flow = −700 W = −Q_flow_nominal）。最初の CI の run（42465933711）で、基準を決めたときの私の想定（Q_flow が正）が
+   逆だと分かり、出した熱 = −rad.Q_flow に直した。直したのは符号の解釈だけで、閾値は変えていない。
 5. ダンパ vavDam.y は 0.25（yMin）〜 1。
-6. 壁の熱容量のエネルギー収支: C ΔT_wall = ∫ walCap.port.Q_flow dt と、各部品の熱流（conRes・walRes・win・rad の放射分）の和 ∫ が、
+6. 壁の熱容量のエネルギー収支: C ΔT_wall = ∫ walCap.port.Q_flow dt と、各部品の熱流（conRes・walRes・win と、放射分 −rad.QRad_flow）の和 ∫ が、
    出力の間隔（60 s）の台形則の誤差の範囲（流れた量の 2 %）で一致する。
-7. 放熱器が出した熱 ∫ rad.Q_flow dt と、水の加熱器が入れた熱 ∫ heaWat.Q_flow dt が 10 % 以内で一致する（水の回路の蓄熱は小さい）。
+7. 放熱器が出した熱 −∫ rad.Q_flow dt と、水の加熱器が入れた熱 ∫ heaWat.Q_flow dt が 10 % 以内で一致する（水の回路の蓄熱は小さい）。
 """
 import csv
 import sys
@@ -63,23 +65,23 @@ def check(log_text, data):
     info['heater_switches'] = sum(1 for a, b in zip(hu, hu[1:]) if (a > 0.5) != (b > 0.5))
     if any(u not in (0.0, 1.0) for u in hu) or on_hot or off_cold:
         problems.append(f'heater state inconsistent with the hysteresis: on above 22 C at {len(on_hot)} samples, off below 20 C at {len(off_cold)} samples')
-    if min(data['rad.Q_flow']) < -1.0:
-        problems.append(f'radiator heat flow negative ({min(data["rad.Q_flow"]):.3g} W)')
+    delivered = [-q for q in data['rad.Q_flow']]   # 部屋へ出した熱（W）。Q_flow は符号が反対
+    if min(delivered) < -1.0:
+        problems.append(f'radiator delivers negative heat ({min(delivered):.3g} W)')
     if not (0.25 - 1e-9 <= min(data['vavDam.y']) and max(data['vavDam.y']) <= 1 + 1e-9):
         problems.append('damper position outside 0.25-1')
     port = data['walCap.port.Q_flow']
     stored = C_WALL * (data['walCap.T'][-1] - data['walCap.T'][0])
     via_port = integral(t, port)
-    parts = [a + b + c + d for a, b, c, d in zip(data['conRes.Q_flow'], data['walRes.Q_flow'], data['win.Q_flow'], data['rad.QRad_flow'])]
-    # 符号は部品の向きで決まる。ポートの総和と部品の和が一致するか、符号反転で一致するかを見る
+    parts = [a + b + c + d for a, b, c, d in zip(data['conRes.Q_flow'], data['walRes.Q_flow'], data['win.Q_flow'], [-q for q in data['rad.QRad_flow']])]
     via_parts = integral(t, parts)
     scale = integral(t, [abs(x) for x in port]) or 1.0
     info['wall_stored_J'], info['wall_via_port_J'], info['wall_via_parts_J'] = stored, via_port, via_parts
     if abs(stored - via_port) > BALANCE_TOL * scale:
         problems.append(f'wall energy: C dT = {stored:.4g} J but integral of walCap.port.Q_flow = {via_port:.4g} J (scale {scale:.3g})')
-    if min(abs(via_parts - via_port), abs(via_parts + via_port)) > BALANCE_TOL * scale:
+    if abs(via_parts - via_port) > BALANCE_TOL * scale:
         problems.append(f'wall energy: sum of component flows {via_parts:.4g} J vs port {via_port:.4g} J (scale {scale:.3g})')
-    e_rad, e_heater = integral(t, data['rad.Q_flow']), integral(t, data['heaWat.Q_flow'])
+    e_rad, e_heater = integral(t, delivered), integral(t, data['heaWat.Q_flow'])
     info['radiator_J'], info['heater_J'] = e_rad, e_heater
     if e_heater and abs(e_rad - e_heater) > HEATER_TOL * abs(e_heater):
         problems.append(f'radiator heat {e_rad:.4g} J vs heater input {e_heater:.4g} J differ by more than {HEATER_TOL:.0%}')
