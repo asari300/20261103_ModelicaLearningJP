@@ -4,7 +4,7 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 384 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (8 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling and OpenModelica 1.27.2 (the 8 Modelica models and a Modelica-generated FMU) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. No distribution license has been chosen by the owner.
+**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 384 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (10 jobs, one of them a non-blocking reference job). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) and OpenModelica 1.27.2 (the 8 Modelica models and a Modelica-generated FMU) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. No distribution license has been chosen by the owner.
 
 > 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は下の「検証済みの範囲」と [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。9ジョブ。直近の確認は run 42462334376（feature/s021、9ジョブすべて成功、2026-11-08）。それまでの8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05、7ジョブ）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。10ジョブ。直近の確認は run 42465100400（feature/s020、10ジョブすべて成功、2026-11-08）。それまでの9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -76,6 +76,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `fmi` | FMI群（公式Feedthrough FMU、`cc` で作る熱FMU、PID閉ループ）とSSP群（参照FMU、公式XSD） |
 | `protocols` | BACnet（BACpypes3）とKNX（XKNX）の127.0.0.1限定UDP loopback。Python 3.12 |
 | `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる |
+| `precice-openfoam` | OpenFOAM v2606（ESI、openfoam.com の apt）に preCICE の OpenFOAM adapter v1.4.0 をソースからビルドし、固体スラブ（`laplacianFoam`）と熱FMUを連成して、収支・独立モデルと比べる（S020、`src/OpenFOAM/precice-slab/`） |
 | `openfoam` | OpenFOAM Foundation 12（`openfoam12=20250206`）で `solid-slab` を解き、解析解と独立の1次元モデルと比べる。`run_field.py` でCFDと0Dの連成を回し、格子と刻みの収束を見る（S015） |
 | `openmodelica` | OpenModelica 1.27.2（公式apt）で8モデルを `checkModel`・`simulate` し、解析解・方程式版と比べる。`ThermalPlant` から CS FMU を作り FMPy で動かす（`src/Modelica/verify.mos`） |
 | `browser` | スライドの UI（`tests/browser_ui.py`、Playwright 1.64.1 の Chromium、Noto CJK）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文 |
@@ -89,7 +90,8 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
 | 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
-| 実行した（CI） | 9ジョブ | run 42462334376（feature/s021）ですべて成功。8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功 |
+| 実行した（CI） | 10ジョブ | run 42465100400（feature/s020）ですべて成功。9ジョブの時点の run 42462334376、8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功 |
+| 実行した（CI） | preCICE の OpenFOAM adapter（v1.4.0、ESI の OpenFOAM v2606）で、固体スラブと熱FMUを連成（S020） | run 42463173336: 2000窓を完走、室温 308.944657 K（定常値 309.197619 K の 0.25 K 手前）。独立した1次元の連成モデルとの差は室温 9.9e-12 K・固体 5.1e-10 K、固体のエネルギー収支のずれは 4.8e-11（相対）。adapter は Foundation 12 の apt では、ビルドに要るヘッダが無くて止まる（run 42463390822、ADR-0004）。複数面の並び順は未確認 |
 | 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
 | 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
 | 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）。手元には preCICE を入れていない |
@@ -103,7 +105,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 合成fixture | OpenFOAM の ASCII field adapter の単体試験 | CFD内向き正・時刻は終了時刻の規約（S005）。合成fieldで符号・保存則・不正入力を検査（実CFDの出力での連成は上の行） |
 | 合成fixture | 総合例（1R1C室＋固定COP、3制御方式）、パラメータ掃引、SSPの構造 | 合成入力。実機の性能や冷媒サイクルの計算ではない。SSPは構造/XSD検証で、SSP実行器は未実行 |
 | 実行した（CI） | OpenModelica / MSL 4.0.0 | OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）。`--fmiFlags=s:cvode` で作ると刻み 10 s でも 5.79e-4 K（S014、run 42459651986）。Modelica 由来の FMU でも同じ PID 閉ループを CI で回した（S016、run 42460560782）。既定（陽的オイラー）版は手元のオイラー法の閉ループと一致（差 0 K、C 製との差 0.0239 K）、CVODE 版は C 製と 0.0127 K（入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】） |
-| 未実行 | OpenFOAM と制御・preCICE の結合 | preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、メッシュのより細かい収束 |
+| 未実行 | OpenFOAM の連成の残り | 複数面のパッチでの面の並び順、Foundation 12 をソースから入れての adapter のビルド、制御との結合、メッシュのより細かい収束 |
 | 未実行 | FlowDesigner・MuJoCo・Isaac Sim/Lab | 保留または今は採らない（[ADR-0002](doc/adr/0002-external-integrations.md)） |
 | 未実行 | 実設備・実機通信 | 実設備への書込みは禁止。ESP32の実機、BACnet/KNXの実機は未実行 |
 | 未実行 | Rumoca、BOPTEST、Spawn、HIL、外部Modelicaライブラリ（Buildings） | 版を固定した追試が残る |
@@ -112,7 +114,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 要求全体は未完了。優先する順に、[HANDOFF](HANDOFF.md) の「残作業」と計画の表を参照する。
 
-1. OpenFOAM: preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、制御との結合（adapter と実CFDの連成と格子・刻みの収束は S015 で済み）。
+1. OpenFOAM: 複数面のパッチでの面の並び順、Foundation 12 をソースから入れての adapter のビルド、制御との結合（自前の adapter と実CFDの連成と格子・刻みの収束は S015、preCICE の OpenFOAM adapter（ESI v2606）の連成は S020 で済み）。
 2. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
 3. 章・演習の推敲（yomiyasu、1件ずつ）。特許原公報・IDE年表・個別互換性の調査。
 4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）。熱FMUの変数番号は S016 で名前で引く形にした。

@@ -95,6 +95,7 @@ log/work/ log/sessions/ log/review/
 | S017 | CVODE 版の FMU の閉ループに残る差の診断: 入力を切り替える開ループで刻みごとの誤差を見る | 親 | 誤差の入り方を数字で示し、原因の推定を記録 |
 | S018 | preCICE の連成の Room を Modelica 由来の FMU（既定・CVODE）にも替えて CI で回す | 親 | 3 つの FMU とも定常値と一致 |
 | S019 | 教材本文の事実の更新: `book/` と CONTRIBUTING.md・hostinger.md の古いコマンド・パス（`.venv-integration` など）を今の手順に、CI で実行済みになった「未実行」を結果に（推敲はしない）。今も未実行のものは残す | Sonnet/high 1 本 | 本文と演習の数字が出典（run の ID、作業記録）と一致、`build_slides.py` 384 枚、リンク切れ 0 |
+| S020 | preCICE の OpenFOAM adapter: 実 CFD（固体の熱伝導）と熱 FMU を adapter で連成し CI で実行（系統と版の選択は [ADR-0004](../adr/0004-precice-openfoam-esi.md)） | Sonnet/high 1 本 | CI で adapter がビルドでき、連成が完走し、収支・独立モデルと一致 |
 | S021 | スライドの UI の試験（Playwright、7 件）を CI の `browser` ジョブに。Playwright の版を `requirements-browser.txt` で固定 | 親 | CI で 7 件合格 |
 | S022 | 今日のコードの自己レビュー（`ponytail-review`）と指摘の修正（連成の駆動部が片方の失敗で 10 分待つ、照合の定数の重複） | 親 | 指摘ごとに試験か CI で確かめる |
 | S023 | Julia・Go・Zig から C 製の熱 FMU の共有ライブラリを直接呼ぶ例（教材の資産を他の言語から使う） | 親 | CI の lang で解析解と 1e-9 K 以内 |
@@ -126,7 +127,8 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S016 | 完了（main にマージ・push） | `ThermalFMU` が変数番号を名前で引き、Modelica 由来の FMU を受け付ける。`ThermalPlant.mo` に初期温度 `T0`。run 42460560782: 閉ループの C 製との差はオイラー版 0.0239 K（オイラー法の閉ループと差 0）、CVODE 版 0.0127 K | CVODE 版の 0.0127 K の原因、Modelica 由来 FMU での preCICE |
 | 2026-11-08 | S017 | 完了（main にマージ・push） | `verify_results.py` に診断（合否に入れない）。run 42460846215: CVODE 版は切り替え前 3e-4 K 以下、切り替えの刻みで −0.042 K、以後 0.903 倍ずつ減衰（植物の係数 0.905）。既定版は陽的オイラーの誤差の形 | 原因の確定（OpenModelica の FMU の実装を読む） |
 | 2026-11-08 | S018 | 完了（main にマージ・push） | `openmodelica` から `precice` へ FMU を artifact で渡し、`run.py` が FMU のパスを受ける。run 42461793763: C 製・Modelica 既定・CVODE とも定常値との差 5.68e-14 K。Modelica の FMU は入力 TEnv が既定 0 K だったので設定で明示 | なし |
-| 2026-11-08 | S019 | コミット済み（main 未マージ） | 本文・演習 34 か所（古いパス・コマンド 10、OpenModelica 17、OpenFOAM・preCICE 7）、CONTRIBUTING.md 4 か所、hostinger.md を過去の記録に。`.venv-integration` の残り 0、36 章 384 枚を再生成、リンク切れ 0。数字は S010〜S016 の run ID と作業記録から。[セッション文書](../sessions/S019-book-facts/解説書.md) | 外部ライブラリ（Buildings）・OMPython・Rumoca・BOPTEST・実機は未実行のまま |
+| 2026-11-08 | S019 | 完了（main にマージ・push） | 本文・演習 34 か所（古いパス・コマンド 10、OpenModelica 17、OpenFOAM・preCICE 7）、CONTRIBUTING.md 4 か所、hostinger.md を過去の記録に。`.venv-integration` の残り 0、36 章 384 枚を再生成、リンク切れ 0。数字は S010〜S016 の run ID と作業記録から。[セッション文書](../sessions/S019-book-facts/解説書.md) | 外部ライブラリ（Buildings）・OMPython・Rumoca・BOPTEST・実機は未実行のまま |
+| 2026-11-08 | S020 | コミット済み（main 未マージ） | [ADR-0004](../adr/0004-precice-openfoam-esi.md)。`src/OpenFOAM/precice-slab/`、CI の `precice-openfoam` ジョブ。run 42463173336: adapter v1.4.0 が ESI の OpenFOAM v2606 でビルドでき、2000 窓を完走、室温 308.944657 K、独立モデルとの差 9.9e-12 K（室）・5.1e-10 K（固体）、固体の収支 4.8e-11。参考ジョブ（run 42463390822）で Foundation 12 の apt ではビルドのヘッダが無く止まることを確認。[セッション文書](../sessions/S020-precice-openfoam/解説書.md) | 複数面のパッチでの面の並び順、Foundation 12 をソースから入れてのビルド |
 | 2026-11-08 | S021 | 完了（main にマージ・push） | CI の `browser` ジョブ（Playwright 1.64.1、Chromium、Noto CJK）、`requirements-browser.txt`、`mise run browser:test`。run 42462334376: 9 ジョブ成功、ブラウザ 7/7 | 実プリンタ・実モバイル・OS clipboard |
 | 2026-11-08 | S022 | 完了（main にマージ・push） | 指摘 3 件（採用 2・保留 1）。`run.py` の `wait_both`（core 3 件）、`verify_results.py` の定数を 1 か所に。run 42463028651: 9 ジョブ成功、数値は不変 | 独立のレビュアーでの見直し |
 | 2026-11-08 | S023 | 完了（main にマージ・push） | `src/Julia/thermal_fmu.jl`（ccall）、`src/Go/thermal_fmu/`（cgo の dlopen）、`src/Zig/thermal_fmu.zig`（直接リンク）、`tests/test_lang_fmu.py`（lang）。run 42463518569: 3 言語とも 60 刻みで解析解と 1e-9 K 以内、最終 343.02606239116665 K | Elixir・Gleam からの呼び出し（NIF が要る） |
