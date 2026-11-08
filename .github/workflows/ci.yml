@@ -330,14 +330,15 @@ jobs:
           echo "$RUMOCA_SHA256  rumoca" | sha256sum -c -
           chmod +x rumoca
           ./rumoca --version
-      - name: 使い方と出力の形式（調べる）
+      - name: solve IR にする
+        run: ./rumoca compile src/Modelica/rumoca/Decay.mo --model Decay --emit solve-json > "$RUNNER_TEMP/decay-solve.json"
+      - name: シミュレーション（t_end 10 s、出力間隔 0.1 s、許容差は既定）
         run: |
-          ./rumoca sim --help | fold -w 200 | sed -n '/--serve-stdio/,$p' | head -60
           mkdir -p "$RUNNER_TEMP/rumoca-out" && cd "$RUNNER_TEMP/rumoca-out"
-          "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --t-end 10 --dt 1
-          wc -c Decay_results.html
-          head -c 1500 Decay_results.html; echo; echo ...; grep -o '"[A-Za-z_]*":\[[-0-9.e, ]\{0,200\}' Decay_results.html | head -8
-          printf '%s\n' '{"cmd":"help"}' | "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --serve-stdio 2>&1 | head -c 1500
+          "$GITHUB_WORKSPACE/rumoca" sim "$GITHUB_WORKSPACE/src/Modelica/rumoca/Decay.mo" --model Decay --t-end 10 --dt 0.1 -o Decay.csv
+          ls -la; head -n 4 Decay.csv; tail -n 2 Decay.csv
+      - name: 解析解と比べる
+        run: python3 src/Modelica/rumoca/verify_decay.py "$RUNNER_TEMP/rumoca-out/Decay.csv" "$RUNNER_TEMP/decay-solve.json"
 
   openmodelica:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
