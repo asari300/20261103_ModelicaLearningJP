@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）、browser はスライドの UI（S021）。
 name: ci
 on:
   push:
@@ -239,3 +239,20 @@ jobs:
             data/cache/openmodelica/ThermalPlant.fmu
             data/cache/openmodelica/ThermalPlantCVODE.fmu
           retention-days: 1
+
+  browser:
+    # S021: スライドの UI（tests/browser_ui.py、Chromium）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文。
+    # 図の寸法が文字の幅で変わるので日本語フォント（Noto CJK）を入れる
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-browser && .venv-browser/bin/pip install -r requirements-browser.txt
+      - name: Chromium と日本語フォント
+        run: |
+          .venv-browser/bin/python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk
+      - name: core とブラウザの試験
+        run: .venv-browser/bin/python scripts/validate_all.py --browser

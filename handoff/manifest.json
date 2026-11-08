@@ -1,6 +1,6 @@
 {
-  "git_base": "43df00a13b939e40b414c61cf7f1aeb6ddf35c47",
-  "created_utc": "2026-11-08T08:14:55.110659+00:00",
+  "git_base": "daa86f52cf0fca19daf94550f8d83de745811a45",
+  "created_utc": "2026-11-08T08:23:11.065130+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6656,
-      "sha256": "3a292cfad647b56d5a9ba7e1ed6a470d22f9f079d61a6c40e93c006ae86b46d7"
+      "size": 6666,
+      "sha256": "70526d2b0af5ab229c53cd7e089d26c6a9f1182de8983af6d0e8c9015811636c"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 12874,
-      "sha256": "c404e879be72f683eefcba2657997fe14234c55c9d3739264bdd8e9b1227bd13"
+      "size": 13745,
+      "sha256": "b075113e330d262b422ff87c7901ce2733ed609379087372068392f9535ed153"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8057,
-      "sha256": "a36a882e7cdf8b9be0ff756586b28f1ba9ca94c2c437aeac53e397537d100349"
+      "size": 8084,
+      "sha256": "0530009e23975f4c3fecabc7d7761666a46f42d6cab620b71e83de99f69634c6"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -70,12 +70,12 @@
     {
       "path": "HANDOFF.md",
       "size": 9113,
-      "sha256": "0a7570bebb73e452eb5ff549cbc2c166d00da990b8522321b5ddc5456ae7d185"
+      "sha256": "a75807528298dad8cfcc9e86072e8d390242ead45f49e4aeb4469677b76505d0"
     },
     {
       "path": "README.md",
-      "size": 19145,
-      "sha256": "db716a51868dca9b7a645706118a290bc7f32e3d764c617515f95650db458e40"
+      "size": 19538,
+      "sha256": "92ec4b34d3a8f973628057e3454a3eed8e015eb7dd55f67a4ccf5110959f62ec"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 20619,
-      "sha256": "3c9484df18f608b6882b5c102b36ad0f1456bd2ed05d2714ee0eb693c4dfe3f8"
+      "size": 21100,
+      "sha256": "6ce9a2938dbaec6b965cd5f40e02279075418465fbfa35d0fa6fb501ff92dc21"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 10766,
-      "sha256": "d0d0d9f93c6418cf0b7c8bdcfc8e0fdeccc0ae82688f494eb8b1e03e92ccb09e"
+      "size": 10830,
+      "sha256": "2144cd5b3b99474255b30aa1f6151d75a941ed3c960d034cce5c5e02c2d84620"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 8181,
-      "sha256": "197aba2e472f4e24a3821478341c9991f352135d9e9332489c277c15cfa8a5c8"
+      "size": 8551,
+      "sha256": "b04d87392d7105726f92d65ea6a2092c04197c9216930f5cb33e04f6e6daa634"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -903,6 +903,16 @@
       "sha256": "6bfa911bb52b5f31c1ef78ab59620030ff4eb0cf91dfa15e278622e6a1334707"
     },
     {
+      "path": "doc/sessions/S021-browser-ci/slides.html",
+      "size": 3032,
+      "sha256": "f6d7e1ee587009ec5c5d1bad918183b269dc6f84505a0f9fdc8d6819b6b1e65a"
+    },
+    {
+      "path": "doc/sessions/S021-browser-ci/\u89e3\u8aac\u66f8.md",
+      "size": 1850,
+      "sha256": "7fc210f25540dcc40060bc43619e0effa6ceeda0b77801d88823ae22f2d28c34"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1018,6 +1028,11 @@
       "sha256": "af996db37f51e95563acf82ec30691c4384813307cd8209aa3bd6848faca623b"
     },
     {
+      "path": "log/work/2026-11-08-s021-browser-ci.md",
+      "size": 2088,
+      "sha256": "ffc41953c768320eec8d50ea7c28187b324356eea6ecf83fa67c4cadf73e3cca"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1029,8 +1044,13 @@
     },
     {
       "path": "mise.toml",
-      "size": 2658,
-      "sha256": "6139704038ad8a899b3787b97f6d0ec84129aaf8e748c40bdc71ed6e35d9f6cf"
+      "size": 3094,
+      "sha256": "5f5efff994cceaf9db2d8cf5007bf7524b7e5d49342672cc61db9aba6b06bab0"
+    },
+    {
+      "path": "requirements-browser.txt",
+      "size": 143,
+      "sha256": "b7ea93e93e89a699e74164fde918e06d6f6b3e92ea44d6d32650ad0421189c27"
     },
     {
       "path": "requirements-fmi.txt",

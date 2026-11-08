@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。8ジョブ。直近の確認は run 42459071712（feature/s012、8ジョブすべて成功、2026-11-08）と run 42458773915（main a7f5f05、7ジョブ）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。9ジョブ。直近の確認は run 42462334376（feature/s021、9ジョブすべて成功、2026-11-08）。それまでの8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05、7ジョブ）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -78,8 +78,9 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる |
 | `openfoam` | OpenFOAM Foundation 12（`openfoam12=20250206`）で `solid-slab` を解き、解析解と独立の1次元モデルと比べる。`run_field.py` でCFDと0Dの連成を回し、格子と刻みの収束を見る（S015） |
 | `openmodelica` | OpenModelica 1.27.2（公式apt）で8モデルを `checkModel`・`simulate` し、解析解・方程式版と比べる。`ThermalPlant` から CS FMU を作り FMPy で動かす（`src/Modelica/verify.mos`） |
+| `browser` | スライドの UI（`tests/browser_ui.py`、Playwright 1.64.1 の Chromium、Noto CJK）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文 |
 
-ブラウザの試験（Playwright、7件）はCIに入っていない。
+ブラウザの試験（Playwright、7件）は `browser` ジョブ（S021）。
 
 ## 検証済みの範囲
 
@@ -88,7 +89,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
 | 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
-| 実行した（CI） | 8ジョブ | run 42459071712（feature/s012）ですべて成功。7ジョブの時点では run 42458773915（main a7f5f05）も全成功 |
+| 実行した（CI） | 9ジョブ | run 42462334376（feature/s021）ですべて成功。8ジョブの時点の run 42459071712、7ジョブの時点の run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
 | 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
 | 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）。手元には preCICE を入れていない |
@@ -97,7 +98,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 実行した（CI） | CFD（OpenFOAM 12）と0Dの連成: `run_field.py` + `field_adapter.py`（S015） | run 42460522590: 10 s ごと300区間で hot 壁からの 1.35799e7 J に対し蓄熱の合計 1.35798e7 J（累積のずれ 9.7e-6）、0D は 302.793333 K まで単調に上昇、独立した1次元モデルとの差は固体 7.5e-5 K・0D 1.9e-5 K。複数面の並び順は未確認 |
 | 実行した | 5言語（Julia・Zig・Go・Elixir・Gleam）のRCオイラー | 各251行、`basics.csv` の `rc_numeric` との最大差 0.0（S007。CI の `lang`） |
 | 実行した | ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std） | ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）。**実機（基板・RS-485）では未実行** |
-| 実行した | ブラウザ表示（Playwright / Chromium） | 7件合格（S005）。36図の寸法・印刷・移動。実プリンタ・実モバイル・OS clipboard は未確認 |
+| 実行した（CI） | ブラウザ表示（Playwright 1.64.1 / Chromium） | 7件合格（S005 は手元、S021 から CI の `browser` ジョブ、run 42462334376）。36図の寸法・印刷・移動。実プリンタ・実モバイル・OS clipboard は未確認 |
 | loopback | Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0） | 127.0.0.1 限定。BACnet は空きポートをOSに選ばせる（S005）。WriteProperty のwire検証・完全なXKNX clientは未検証 |
 | 合成fixture | OpenFOAM の ASCII field adapter の単体試験 | CFD内向き正・時刻は終了時刻の規約（S005）。合成fieldで符号・保存則・不正入力を検査（実CFDの出力での連成は上の行） |
 | 合成fixture | 総合例（1R1C室＋固定COP、3制御方式）、パラメータ掃引、SSPの構造 | 合成入力。実機の性能や冷媒サイクルの計算ではない。SSPは構造/XSD検証で、SSP実行器は未実行 |
