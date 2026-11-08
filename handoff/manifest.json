@@ -1,6 +1,6 @@
 {
-  "git_base": "bfb3cedf1ae77909a18de99d397e654431c4aef7",
-  "created_utc": "2026-11-08T06:47:59.555205+00:00",
+  "git_base": "594c8283ea163a2bd10143747ae5596b8895637b",
+  "created_utc": "2026-11-08T06:51:48.582089+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -338,6 +338,11 @@
       "sha256": "84d653666d61ee345a4f3b1dc63142d76a4bf5af86cf9ec3c68d8207cbd6bfdc"
     },
     {
+      "path": "doc/adr/0002-external-integrations.md",
+      "size": 2643,
+      "sha256": "887dc2be139e346fbd69563e2f25ad2e06bee0a59deccf308887fcacad15c561"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -354,13 +359,18 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 10212,
-      "sha256": "aaf300b39af405d5c45ce7501de9aa1442cc481086dc3cfff7f88ad6a2206f72"
+      "size": 10812,
+      "sha256": "50c31b422cbd6962a24f78ab154d9a172af8c94b9fd3924b653ce7c4b8e395af"
+    },
+    {
+      "path": "doc/research/integrations-2026-11-08.md",
+      "size": 5267,
+      "sha256": "2b6dc0e2c83d6d9f0e9ee5e8be39b95babac813c15a94a7100d1ae8a4f3c8e5b"
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 1413,
-      "sha256": "fb6866a7fbe915de7e63e426021067e3b317604faec4a1fb8ca3f3107ab051b8"
+      "size": 1768,
+      "sha256": "8f4bab8fca3c399f69b9efeef719f793cb97cd0412f7bcbaa86d840e8e486d4a"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -391,6 +401,16 @@
       "path": "doc/sessions/S003-agent-skills/\u89e3\u8aac\u66f8.md",
       "size": 2418,
       "sha256": "6c9d84e502305c6448ae5adf6f56926ec485197b9669ada1ec6d798a39aeab10"
+    },
+    {
+      "path": "doc/sessions/S006-integrations/slides.html",
+      "size": 4080,
+      "sha256": "25bc78d6382d45959e9ba1701c7c3740682d39a1cc7ad5881962dc25dbc5a29a"
+    },
+    {
+      "path": "doc/sessions/S006-integrations/\u89e3\u8aac\u66f8.md",
+      "size": 2227,
+      "sha256": "bddc0bab4d63b021e93749335ee804c104a1f7737ffc749071d1260fa0e10262"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -911,6 +931,11 @@
       "path": "log/work/2026-11-08-s003-agent-skills.md",
       "size": 2750,
       "sha256": "7fe4dee2d89d997323504a26736ed4eb848d291c921939430bd9a223a9502d01"
+    },
+    {
+      "path": "log/work/2026-11-08-s006-integrations.md",
+      "size": 2171,
+      "sha256": "ef55306edb4d87f63e89e8f6f0dd4a8d2e73c36bbf644f43f79de81d65575f5a"
     },
     {
       "path": "log/work/_TEMPLATE.md",
