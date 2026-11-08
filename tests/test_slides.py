@@ -35,6 +35,15 @@ class SlidesTest(unittest.TestCase):
             self.assertFalse((out / 'chapters/02-gone.html').exists(), 'stale deck of a deleted chapter was kept')
             self.assertTrue((out / 'chapters/01-keep.html').exists())
 
+    def test_validator_uses_the_generators_slug_rule(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        try:
+            import build_slides, validate_repository
+        finally:
+            sys.path.remove(str(ROOT / 'scripts'))
+        self.assertIs(validate_repository.slug, build_slides.slug)
+        self.assertEqual(build_slides.slug('  OpenFOAM と 熱境界 (1) '), 'openfoam-と-熱境界-1')
+
     def test_build_discovers_chapters_and_preserves_code(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

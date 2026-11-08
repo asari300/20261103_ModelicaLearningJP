@@ -11,6 +11,11 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def slug(text):
+    """Heading -> URL fragment; scripts/validate_repository.py imports this so the two cannot drift."""
+    return re.sub(r'[^\w\- ]', '', text.strip().lower()).replace(' ', '-')
+
+
 def build(source, output):
     source, output = source.resolve(), output.resolve()
     files = sorted(source.glob('*.md'))
@@ -33,10 +38,10 @@ def build(source, output):
         counts = {}
         mapping = {}
         for number, (name, _) in enumerate(sections, 1):
-            slug = re.sub(r'[^\w\- ]', '', name.strip().lower()).replace(' ', '-')
-            count = counts.get(slug, 0)
-            counts[slug] = count + 1
-            mapping[slug + (f'-{count}' if count else '')] = f'slide-{number}'
+            key = slug(name)
+            count = counts.get(key, 0)
+            counts[key] = count + 1
+            mapping[key + (f'-{count}' if count else '')] = f'slide-{number}'
         section_hashes[chapter_path.resolve()] = mapping
     all_links = ''.join(f'<li><a href="{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
     index_links = ''.join(f'<li><a href="chapters/{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
