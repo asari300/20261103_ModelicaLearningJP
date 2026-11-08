@@ -15,7 +15,8 @@ cd "$MAIN"
 git status --porcelain          # main 側に未コミットの変更があれば止めてユーザーに伝える
 git worktree add -b "feature/$TOPIC" ".git-worktree/$TOPIC" main
 cd ".git-worktree/$TOPIC"
-python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共有・symlink しない
+mise trust && mise install --locked    # worktree のパスごとに信頼が要る。版は mise.toml / mise.lock（ADR-0003）
+mise run setup                      # .venv は worktree ごとに作る。共有・symlink しない
 ```
 
 - ブランチは `feature/sNNN-<topic>`、worktree は `.git-worktree/sNNN-<topic>`（`.gitignore` 済み）。
@@ -42,7 +43,8 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 ## 3. 検証の約束
 
 - 実 FMU・実 CFD・実機通信の成功を、Python やモックの成功で代用しない。報告では「実行した」「合成 fixture」「loopback」「未実行」を分けて書く。
-- 試験は `PYTHON=.venv/bin/python sh scripts/validate_all.sh`（core）、任意群は `--group fmi|ssp|protocols`。件数を作業記録に数字で書く。
+- 試験は `mise run check`（core・静的検査・伏せ字の規則）と `mise run lang:test`（Julia / Zig / Go / Elixir / Gleam の例）。任意群は `.venv/bin/python scripts/validate_all.py --fmi|--ssp|--protocols|--lang`。件数を作業記録に数字で書く。
+- CI は GitHub Actions（`.github/workflows/ci.yml`、core と lang）。`main` への push で回る。push の後に `gh run list --branch main --limit 3` と `gh run watch <id> --exit-status` で結果を確かめ、作業記録に run の ID を書く。リポジトリは public（2026-11-08 から）なので、push する差分の漏洩検査を省かない。
 - 教材・カタログを変えたら `python3 scripts/build_slides.py`、`python3 scripts/build_catalog.py build`、`python3 scripts/validate_repository.py` を通す。
 - 追跡ファイルを変えたら `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` で manifest を作り直す。
 - 機械は WSL（RAM 8 GB）。`uptime` の load average が 10 を超えているときは重い検査を並べない。

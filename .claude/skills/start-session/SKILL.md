@@ -22,7 +22,7 @@ WT="$MAIN/.git-worktree/$TOPIC"
 git -C "$MAIN" worktree list                 # 同名が無いか
 git -C "$MAIN" status --porcelain            # main に未コミットの変更があれば止めてユーザーに伝える
 git -C "$MAIN" worktree add -b "feature/$TOPIC" "$WT" main
-cd "$WT" && sh scripts/setup.sh              # .venv は worktree ごと。共有・symlink しない
+cd "$WT" && mise trust && mise install --locked && mise run setup   # .venv は worktree ごと。共有・symlink しない
 ```
 
 - FMI 群を回すなら `.venv/bin/pip install -r requirements-fmi.txt`。

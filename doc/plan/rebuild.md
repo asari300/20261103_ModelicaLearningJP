@@ -81,7 +81,7 @@ log/work/ log/sessions/ log/review/
 | S004 | 移動前の片付け（監査 4・10・8: 実行場所に依存する FMI 試験 2 本、古い写し `controls/local.py` の削除、OpenFOAM adapter 4 本を `field_adapter.py` に統合）→ 構造の移動: `git mv` で `src/`・`book/exercises/`・`doc/` へ（`docs/` → `book/` は S002 で済み）。`scripts/`・`tests/`・`slides/` のパス更新。`validate_all.py` core 46 件、`build_slides.py`、`validate_repository.py` 0 errors | Sonnet/high 1 本（直列。load を見て） | 試験の件数が移動前と同じ |
 | S005 | [監査](../audit/2026-11-08-ponytail-audit.md)の指摘の修正（Must 2 件: BACnet loopback の固定ポート、`handoff.py` の root 外実行。Should 10 件）。必ず失敗する試験で再現してから | Sonnet/high、範囲を分けて最大 2 本 | 指摘ごとに試験 1 件 |
 | S006 | 連携の調査と [ADR-0002](../adr/0002-external-integrations.md)（preCICE / MuJoCo / FlowDesigner / Isaac / ESP32） | 親（サブエージェント 1 体の制約のため） | `doc/research/` に URL と確認日、ADR |
-| S007 | `src/{Julia,Gleam,Elixir,Zig,Go}/` の最小例（`data/basics` の CSV を読んで解析解と比べる、または C の FMU を呼ぶ） | Sonnet/high、最大 2 本並行 | 各言語 1 例が実行できる（道具が無ければ手順と【未確認】） |
+| S007 | `src/{Julia,Gleam,Elixir,Zig,Go}/` の最小例（`data/basics` の陽的オイラー法を再現）、`mise.toml`・`mise.lock`、GitHub Actions の `ci.yml`（core・lang）。[ADR-0003](../adr/0003-toolchain-and-ci.md) | 親（サブエージェント 1 体の制約のため） | 5 言語が CSV とビット単位で一致、CI が緑 |
 | S008 | ADR-0002 の最小例: ESP32 の Modbus RTU 読み取り専用スレーブ（`src/Rust/esp32-modbus`、no_std のフレーム処理をホストで試験）と preCICE の設定 XML・模擬ソルバ（本体が無いので未実行と明記） | Sonnet/high 1 本 | ホストの `cargo test` が通る。preCICE は手順のみ |
 | S008〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
@@ -96,6 +96,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S002 | 完了（main にマージ・push） | `docs/` → `book/`（`git mv`、40 ファイル）。参照 55 箇所（37 ファイル）を更新。`build_slides.py` と `build_catalog.py` の再生成は差分なし。core 46 件（前後同数）、`validate_repository.py` 0 errors、相対リンク切れ 0 件。[セッション文書](../sessions/S002-docs-to-book/解説書.md) | main への `--no-ff` マージと push |
 | 2026-11-08 | S003 | 完了（main にマージ・push） | 3 スキル（start / finish / session-docs）、セッション記録のフック、`.claude/settings.json`、CLAUDE.md の 1・5 節。core 46/0/0、リンク切れ 0、render の問題 0 | セッション記録を `log/sessions/` にコミットするかはユーザーの判断待ち |
 | 2026-11-08 | S006 | 完了（main にマージ・push） | 調査記録 `doc/research/integrations-2026-11-08.md`、ADR-0002。preCICE を連成の標準に、ESP32 は Modbus RTU 読み取り専用、FlowDesigner 保留、MuJoCo・Isaac は今は採らない | 最小例は S008。この機械に OpenFOAM・preCICE・GPU・シリアル無し |
+| 2026-11-08 | S007 | 完了（main にマージ・push） | 5 言語の例、`mise.toml`・`mise.lock`（49 件）、`ci.yml`（core・lang）、`validate_all.py --lang`、ADR-0003。手元で core 46/0/0、lang 1/0/0、5 言語の最大差 0.0 | CI の Rust・FMI ジョブは S004 の後 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
