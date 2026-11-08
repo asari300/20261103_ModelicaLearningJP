@@ -18,7 +18,7 @@
 |loopback|Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0）|127.0.0.1限定。protocols 8件合格。BACnet のポートはOSが選ぶ（S005）|BACnet WriteProperty のwire検証、完全XKNX client、実機|
 |合成fixture|OpenFOAM の ASCII field adapter（`field_adapter.py`、規約は S005 で1つに統一）|合成fieldで符号・保存則・不正入力を検査|実CFDの出力との連成|
 |合成fixture|総合例（1R1C＋固定COP、3制御方式）、掃引、SSPの構造|合成入力。SSP実行器は未実行|実冷媒サイクル・実測建物の検証ではない|
-|実行した（CI）|OpenModelica / MSL 4.0.0（8モデル、設備FMU生成）|OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）|CS FMU の積分法は既定の陽的オイラー。他の積分法の比較はまだ|
+|実行した（CI）|OpenModelica / MSL 4.0.0（8モデル、設備FMU生成）|OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）|CS FMU の積分法は既定が陽的オイラー。`--fmiFlags=s:cvode` で CVODE にすると刻み 10 s で解析解と 5.79e-4 K（S014、run 42459651986）|
 |未実行|FlowDesigner・MuJoCo・Isaac Sim/Lab|保留または今は採らない（[ADR-0002](../adr/0002-external-integrations.md)）|使い道か資料が示されたら見直す|
 |未実行|実設備・実機通信、Rumoca、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
 

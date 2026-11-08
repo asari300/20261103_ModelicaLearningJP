@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S014 FMU の積分法 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S014 FMU の積分法">
+
+<section class="slide" id="S01">
+  <span class="tag">S014 · 2026-11-08 · 再構築 3</span>
+  <h1>FMU の中の積分法を替える</h1>
+  <p class="lead">OpenModelica の CS FMU を CVODE で作り、既定のオイラー版と比べた</p>
+  <div class="big">刻み 10 s の誤差 <b>0.96 K → 5.79e-4 K</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S012 で分かった「既定は陽的オイラー」を受けて、CVODE 版を作る</li>
+    <li>設定が FMU に入ったことと、精度を CI で確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>作り方</td><td>--fmiFlags=s:cvode</td><td>既定版と並べて作れる</td></tr>
+    <tr><td>確かめ</td><td>flags の JSON と精度</td><td>設定と結果の両方</td></tr>
+    <tr><td>CI</td><td>ci.yml は変えない</td><td>S015 が持っている</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 つの FMU</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="同じモデルから 2 つの FMU を作り誤差を比べる">
+    <rect class="svg-box-accent" x="20" y="100" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="110" y="136" text-anchor="middle">ThermalPlant.mo</text>
+    <line class="svg-line" x1="200" y1="130" x2="280" y2="60"/>
+    <line class="svg-line" x1="200" y1="130" x2="280" y2="200"/>
+    <rect class="svg-box" x="280" y="30" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="66" text-anchor="middle">既定（陽的オイラー）</text>
+    <rect class="svg-box-accent2" x="280" y="170" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="206" text-anchor="middle">CVODE</text>
+    <line class="svg-line" x1="520" y1="60" x2="580" y2="60"/>
+    <line class="svg-line" x1="520" y1="200" x2="580" y2="200"/>
+    <text class="svg-text-b" x="680" y="66" text-anchor="middle">0.96 K</text>
+    <text class="svg-text-b" x="680" y="206" text-anchor="middle">5.79e-4 K</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>omc src/Modelica/verify.mos | tee omc.log
+python src/Modelica/verify_results.py omc.log data/cache/openmodelica</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">0.96</span><span class="l">オイラー版 [K]</span></div>
+    <div class="kpi"><span class="n">5.79e-4</span><span class="l">CVODE 版 [K]</span></div>
+    <div class="kpi"><span class="n">8</span><span class="l">CI ジョブ成功</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>Modelica 由来 FMU で閉ループ・preCICE 連成</li>
+    <li>変数番号を名前で引く形に（監査 13）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

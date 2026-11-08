@@ -108,7 +108,7 @@ def check_fmu_cvode(path):
     inputs = np.array([(0.0, t_env, q), (600.0, t_env, q)], dtype=[('time', float), ('TEnv', float), ('Q', float)])
     result = simulate_fmu(str(path), stop_time=600, output_interval=10.0, input=inputs, output=['T'])
     err = max(abs(temp - (t_eq + (t0 - t_eq) * math.exp(-t * g / c))) for t, temp in zip(result['time'], result['T']))
-    print(f'ThermalPlantCVODE.fmu step 10 s: flags {text.strip() or "(none)"}, max|analytic diff| = {err:.3g} K')
+    print(f'ThermalPlantCVODE.fmu step 10 s: flags {' '.join(text.split()) or '(none)'}, max|analytic diff| = {err:.3g} K')
     problems = [] if 'cvode' in text.lower() else ['ThermalPlantCVODE.fmu has no cvode flag in resources/*_flags.json']
     return problems + ([] if err < 1e-3 else [f'ThermalPlantCVODE.fmu off the analytic solution by {err:.3g} K'])
 

@@ -58,7 +58,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 ## 8. 優先残作業と制約
 
 0. 独立レビュー（C製FMU、field adapter、protocol guard）は 429 で未実施のまま。監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）は S005 までに主な指摘を直したが、第三者レビューではない。
-1. OpenModelica 生成 FMU（S012 で CI 実行、既定は陽的オイラー）の積分法の比較と、それを使った閉ループ・preCICE 連成。C製熱FMU＋PID閉ループは実装済み。
+1. OpenModelica 生成 FMU（S012・S014 で CI 実行。既定は陽的オイラー、`--fmiFlags=s:cvode` で CVODE）を使った閉ループ・preCICE 連成。C製熱FMU＋PID閉ループは実装済み。
 2. OpenFOAM: `solid-slab` の実CFDはCIで実行済み（S011）。残りは `field_adapter.py` と実CFDの連成、格子・刻みの収束、preCICE の OpenFOAM adapter。
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
