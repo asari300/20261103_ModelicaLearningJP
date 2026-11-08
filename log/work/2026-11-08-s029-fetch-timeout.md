@@ -28,7 +28,7 @@ main の run 42472901473 の `fmi` ジョブが、`scripts/fetch_reference_fmu.p
 ## 検証
 
 - 手元: `mise run check` で core 90 件合格・FAIL 0・SKIP 0（87 + 新しい 3 件）、`validate_repository.py` 0 errors。`check_docs.py` リンク切れ 0、render の問題 0。
-- CI: run 42473904733（`workflow_dispatch`、feature ブランチ、コード・試験のコミット `57cfb52`）。`fmi` と他の 10 ジョブは成功。`core` の静的検査だけが失敗した。原因はこの時点で索引・計画が参照するセッション文書と作業記録をまだコミットしていなかったこと（`missing S029-fetch-timeout/…` の 4 件）で、文書をコミットして回し直した run は下に書く。
+- CI: run 42473904733（`workflow_dispatch`、feature ブランチ、コード・試験のコミット `57cfb52`）。`fmi` と他の 10 ジョブは成功。`core` の静的検査だけが失敗した。原因はこの時点で索引・計画が参照するセッション文書と作業記録をまだコミットしていなかったこと（`missing S029-fetch-timeout/…` の 4 件）で、文書をコミットして回し直した run 42474257593（`5ede325`）は、12 ジョブすべて成功。`lang` だけ 1 回目の試行で `erlef/setup-beam` が hex.pm のビルドの取得で HTTP 504（`Unexpected HTTP response: 504`。この修正の対象外の取得）になり、`gh run rerun --failed` の 2 回目で成功した。`fmi` は 1 回目から成功。
 - 通っていない・未実行: 実際に読み取りが切れる状況は CI では再現できないので、試験はモックだけ。
 
 ## 残したこと
