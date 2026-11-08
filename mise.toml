@@ -1,0 +1,44 @@
+# 道具の版とタスク（S007。GlobeMode・Colorful_DL4US と同じ形）。
+# Python は書かない（core は scripts/setup.sh の .venv、Playwright は uv の一時環境）。
+[settings]
+lockfile = true                    # 解決した正確な版を mise.lock に記録する
+
+[tools]
+uv     = "0.13.6"
+rust   = { version = "stable", profile = "default", targets = "riscv32imc-unknown-none-elf" }   # src/Rust。target は ESP32-C3 の no_std ビルド（S008）。rust-toolchain.toml は置かない
+julia  = "1.13.2"
+zig    = "0.17.0"
+go     = "1.27.2"
+erlang = "27.3.4.19"
+elixir = "1.18.3-otp-27"           # erlang のメジャー番号と -otp-NN を必ず揃える
+gleam  = "1.19.2"
+
+[tasks.setup]
+description = "core の .venv を作る（markdown-it ほか固定の依存）"
+run = "sh scripts/setup.sh"
+
+[tasks.check]
+description = "core の試験、リポジトリの静的検査、伏せ字の規則の試験（CI の core ジョブと同じ）"
+run = [
+  "python3 .claude/hooks/test_save_session_log.py",
+  "PYTHON=.venv/bin/python sh scripts/validate_all.sh",
+  ".venv/bin/python scripts/validate_repository.py",
+]
+
+[tasks."lang:test"]
+description = "src/{Julia,Zig,Go,Elixir,Gleam} の例を basics.csv と照合する（CI の lang ジョブと同じ）"
+run = "python3 -m unittest -v tests/test_lang_examples.py"
+
+[tasks."rust:test"]
+description = "src/Rust/esp32-modbus をホストで試験し、ESP32-C3 の target で no_std ビルドする（CI の rust ジョブと同じ）"
+run = [
+  "cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml",
+  "cargo build --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf",
+]
+
+[tasks."docs:check"]
+description = "セッションのスライドとリンクの検査、Playwright でのブラウザ表示"
+run = [
+  "python3 -I .claude/skills/session-docs/check_docs.py",
+  "uv run --no-project --with playwright python .claude/skills/session-docs/render_slides.py",
+]

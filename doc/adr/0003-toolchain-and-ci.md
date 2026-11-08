@@ -1,0 +1,20 @@
+# ADR-0003 道具の版は mise、試験は GitHub Actions
+
+- 状態: Accepted（2026-11-08、S007）
+
+## 背景
+
+ユーザーは Python・Rust・Julia・Gleam・Elixir・Zig・Go からの利用を求め、2026-11-08 に「他の言語の取り扱いも GlobeMode や DL4mine（Colorful_DL4US）を参考に mise で構成、テストは GitHub Actions（public にした）」と指示した。それまで言語の版の指定は無く、Go と Gleam は mise に入っていても版が解決できなかった。CI も無かった。
+
+## 決定
+
+- 道具の版は `mise.toml` で固定し、`mise.lock`（`lockfile = true`）をコミットする。Python は mise に書かず、core は `scripts/setup.sh` の `.venv`、Playwright は uv の一時環境のまま。
+- 各言語の例は「ロジックを持たない薄い例」とし、最初の 1 本は `data/basics/basics.csv` の陽的オイラー法の再現。照合は Python の試験 1 本（`tests/test_lang_examples.py`、群 `lang`）にまとめる。
+- CI は `.github/workflows/ci.yml`。`main` への push と手動実行で回す（PR は使わない。GlobeMode と同じ）。ジョブは core（`mise run check` 相当）と lang（`mise run lang:test` 相当）。
+- lang ジョブの BEAM（Erlang・Elixir・Gleam）は `erlef/setup-beam` で入れ、mise には `MISE_DISABLE_TOOLS` で使わせない。GlobeMode で mise の Erlang 27 が ubuntu-24.04 の glibc で動かなかったため。
+
+## 結果
+
+- 手元は `mise install` の後に `mise run check`・`mise run lang:test` で CI と同じ検査を回せる。
+- Rust（`src/Rust`）と FMI・SSP・通信の群は、`src/` への移動（S004）の後に CI のジョブを足す。
+- 5 言語の出力は Python の CSV とビット単位で一致した（2026-11-08）。演算の順序を変えると一致しなくなるので、例を直すときは順序を保つ。

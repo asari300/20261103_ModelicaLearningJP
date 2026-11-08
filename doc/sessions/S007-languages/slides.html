@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S007 他の言語と mise と CI — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S007 他の言語と mise と CI">
+
+<section class="slide" id="S01">
+  <span class="tag">S007 · 2026-11-08 · 再構築 2</span>
+  <h1>5 言語・mise・GitHub Actions</h1>
+  <p class="lead">同じ陽的オイラー法を Julia・Zig・Go・Elixir・Gleam で再現した</p>
+  <div class="big">5 言語とも Python の CSV と<b>ビット単位で一致</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>Julia・Gleam・Elixir・Zig・Go から教材を使う最小例</li>
+    <li>道具の版を GlobeMode・DL4US と同じく mise で固定</li>
+    <li>試験を GitHub Actions で回す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>題材</td><td>basics.csv のオイラー法</td><td>既存の結果と照合できる</td></tr>
+    <tr><td>照合</td><td>Python の試験 1 本</td><td>言語ごとの枠組みが要らない</td></tr>
+    <tr><td>版</td><td>mise.toml と mise.lock</td><td>Go・Gleam が解決できなかった</td></tr>
+    <tr><td>CI</td><td>core と lang の 2 ジョブ</td><td>Rust・FMI は移動の後</td></tr>
+    <tr><td>BEAM</td><td>CI は setup-beam</td><td>mise の Erlang は 24.04 で動かない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>照合の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="5 言語の出力を CSV と照合する流れ">
+    <rect class="svg-box" x="20" y="10" width="140" height="40" rx="8"/>
+    <text class="svg-text-b" x="90" y="36" text-anchor="middle">Julia</text>
+    <rect class="svg-box" x="20" y="60" width="140" height="40" rx="8"/>
+    <text class="svg-text-b" x="90" y="86" text-anchor="middle">Zig</text>
+    <rect class="svg-box" x="20" y="110" width="140" height="40" rx="8"/>
+    <text class="svg-text-b" x="90" y="136" text-anchor="middle">Go</text>
+    <rect class="svg-box" x="20" y="160" width="140" height="40" rx="8"/>
+    <text class="svg-text-b" x="90" y="186" text-anchor="middle">Elixir</text>
+    <rect class="svg-box" x="20" y="210" width="140" height="40" rx="8"/>
+    <text class="svg-text-b" x="90" y="236" text-anchor="middle">Gleam</text>
+    <line class="svg-line" x1="160" y1="30" x2="330" y2="130"/>
+    <line class="svg-line" x1="160" y1="80" x2="330" y2="130"/>
+    <line class="svg-line" x1="160" y1="130" x2="330" y2="130"/>
+    <line class="svg-line" x1="160" y1="180" x2="330" y2="130"/>
+    <line class="svg-line" x1="160" y1="230" x2="330" y2="130"/>
+    <rect class="svg-box-accent" x="330" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="430" y="136" text-anchor="middle">照合の試験</text>
+    <rect class="svg-box" x="330" y="10" width="200" height="50" rx="10"/>
+    <text class="svg-text-b" x="430" y="41" text-anchor="middle">basics.csv</text>
+    <line class="svg-line" x1="430" y1="60" x2="430" y2="100"/>
+    <line class="svg-line" x1="530" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box-accent" x="590" y="100" width="190" height="60" rx="10"/>
+    <text class="svg-text-b" x="685" y="136" text-anchor="middle">Actions lang</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise install --locked && mise run setup
+mise run check && mise run lang:test</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">46</span><span class="l">core 合格</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">言語が一致</span></div>
+    <div class="kpi"><span class="n">0.0</span><span class="l">CSV との最大差</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S004 の後に CI へ Rust と FMI のジョブ</li>
+    <li>S008: ESP32 の crate と preCICE の設定</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

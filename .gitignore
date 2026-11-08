@@ -13,3 +13,11 @@ dist/
 .env
 .env.*
 *.log
+
+# セッション記録の生ログとローカル整形版、render のスクリーンショット（フックと render_slides の出力先）
+log/local/
+
+# Claude Code（settings.json・hooks・skills は共有する。以下はローカル状態）
+.claude/settings.local.json
+.claude/projects/
+.claude/sessions/

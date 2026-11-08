@@ -2,11 +2,11 @@
 
 ModelicaLearningJP は建築設備・熱流体・冷凍空調を軸に Modelica / FMI / 制御を学ぶ日本語教材。全体像は [README.md](README.md)、再構築の計画と進捗は [doc/plan/rebuild.md](doc/plan/rebuild.md)、構成の判断は [doc/adr/](doc/adr/)。
 
-運用は同じ所有者の **GlobeMode**（`~/monorepo/Chaos/20261018_GlobeMode`）に合わせる。迷ったら GlobeMode の `CLAUDE.md` と `.claude/skills/{start-session,finish-session,session-docs}/SKILL.md` を読む（S003 でこのリポジトリに移植する）。
+運用は同じ所有者の **GlobeMode**（`~/monorepo/Chaos/20261018_GlobeMode`）に合わせる。手順は GlobeMode から移植したスキル `/start-session`・`/finish-session`・`/session-docs`（`.claude/skills/`、S003）にある。迷ったら GlobeMode の `CLAUDE.md` も読む。
 
 ## 1. 作業は git worktree の feature ブランチで行う
 
-`main` の作業ツリーを直接編集しない。作業（＝1 セッション）ごとに worktree を切る。
+`main` の作業ツリーを直接編集しない。タスク（＝1 セッション）ごとに worktree を切る。手順は `/start-session`。
 
 ```bash
 MAIN=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
@@ -15,12 +15,13 @@ cd "$MAIN"
 git status --porcelain          # main 側に未コミットの変更があれば止めてユーザーに伝える
 git worktree add -b "feature/$TOPIC" ".git-worktree/$TOPIC" main
 cd ".git-worktree/$TOPIC"
-python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共有・symlink しない
+mise trust && mise install --locked    # worktree のパスごとに信頼が要る。版は mise.toml / mise.lock（ADR-0003）
+mise run setup                      # .venv は worktree ごとに作る。共有・symlink しない
 ```
 
 - ブランチは `feature/sNNN-<topic>`、worktree は `.git-worktree/sNNN-<topic>`（`.gitignore` 済み）。
 - コミットは feature ブランチに行う。`main` には `--no-ff` でマージし、`git push origin main`（正本は `main`。`rebuild/terra` は作業履歴）。
-- push は main の checkout を cwd にして行う（worktree から `git -C` で push すると credential manager が使えない）。
+- push は main の checkout で `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main`（既定の helper は WSL で Username を読めず失敗する）。push 後に local と remote の SHA を照合する。
 - `git stash`・`pkill`・force push・履歴の書き換え・公開設定の変更をしない。
 - main に未コミットの変更があったら止めて伝える。勝手にコミットも stash もしない。
 
@@ -28,7 +29,7 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/fmi-feedthrough`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。新規に Julia / Gleam / Elixir / Zig / Go。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py` で照合）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
 | `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
@@ -42,7 +43,8 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 ## 3. 検証の約束
 
 - 実 FMU・実 CFD・実機通信の成功を、Python やモックの成功で代用しない。報告では「実行した」「合成 fixture」「loopback」「未実行」を分けて書く。
-- 試験は `PYTHON=.venv/bin/python sh scripts/validate_all.sh`（core）、任意群は `--group fmi|ssp|protocols`。件数を作業記録に数字で書く。
+- 試験は `mise run check`（core・静的検査・伏せ字の規則）と `mise run lang:test`（Julia / Zig / Go / Elixir / Gleam の例）。任意群は `.venv/bin/python scripts/validate_all.py --fmi|--ssp|--protocols|--lang`。件数を作業記録に数字で書く。
+- CI は GitHub Actions（`.github/workflows/ci.yml`、core と lang）。`main` への push で回る。push の後に `gh run list --branch main --limit 3` と `gh run watch <id> --exit-status` で結果を確かめ、作業記録に run の ID を書く。リポジトリは public（2026-11-08 から）なので、push する差分の漏洩検査を省かない。
 - 教材・カタログを変えたら `python3 scripts/build_slides.py`、`python3 scripts/build_catalog.py build`、`python3 scripts/validate_repository.py` を通す。
 - 追跡ファイルを変えたら `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` で manifest を作り直す。
 - 機械は WSL（RAM 8 GB）。`uptime` の load average が 10 を超えているときは重い検査を並べない。
@@ -57,7 +59,8 @@ python3 -m venv .venv && sh scripts/setup.sh    # worktree ごとに作る。共
 
 - `doc/sessions/SNNN-<topic>/slides.html`（`../../assets/slides.css` と `slides.js` だけを読む。外部 CDN・`<style>`・`style=` を使わない）と `解説書.md`（目的 / 決定と理由 / 図 / 再現手順 / 次回）。雛形は `doc/sessions/_template/`。
 - `log/work/<日付>-sNNN-<topic>.md` を `log/work/_TEMPLATE.md` から作り、検証は数字で書く。
-- 締めは GlobeMode の `finish-session` に従う: 検査 → 文書 → 記録 → 漏洩検査（ログイン名・メール・トークン）→ feature にコミット → main に `--no-ff` マージ → push。どれかが落ちたら止めて報告する。
+- 締めは `/finish-session`: 検査 → 文書 → セッション記録 → 漏洩検査（ログイン名・メール・トークン）→ feature にコミット → main に `--no-ff` マージ → push → 2 つ以上前の worktree の片付け。どれかが落ちたら止めて報告する。
+- セッション記録: `.claude/settings.json` の Stop / SessionEnd フックが `.claude/hooks/save_session_log.py` で main の `log/local/`（コミットしない）に伏せ字の整形版と生ログを書く。`/finish-session` が整形版を `log/sessions/` にコピーし、`--check` の取りこぼし 0 件を確かめてからコミットする。
 
 ## 6. サブエージェント
 
