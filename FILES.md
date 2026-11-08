@@ -6,7 +6,8 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 
 |ファイル/ディレクトリ|内容|
 |---|---|
-|[README.md](README.md)|最小の実行、閲覧、生成、依存と安全条件|
+|[README.md](README.md)|構成、始め方（mise）、CI、検証済みの範囲、未完了の作業、安全条件|
+|[CLAUDE.md](CLAUDE.md)|作業ルール（worktree、検証の約束、文書の書き方）。手順は `.claude/skills/` の3スキル|
 |[book/index.md](book/index.md)|36章の本文への全リンクと学習経路|
 |[book/chapters/](book/chapters/)|日本語Markdownの章別本文|
 |[slides/index.html](slides/index.html)|生成済みスライドの入口|
@@ -15,7 +16,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[book/exercises/](book/exercises/)|章ごとの問題・ヒント・解答・評価基準|
 |[book/glossary.md](book/glossary.md)|用語|
 |[book/references.md](book/references.md)|一次情報の参照先|
-|[doc/setup/hostinger.md](doc/setup/hostinger.md)|Hostinger VMへclone・環境確認・ローカル配信|
+|[doc/setup/hostinger.md](doc/setup/hostinger.md)|過去のHostinger VM移行手順（当時の記録）|
 
 ## 調査と選定
 
@@ -45,14 +46,20 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[controls/modbus_loopback.py](src/Python/controls/modbus_loopback.py)|loopback限定Modbus TCP FC03読取。実設備不可|
 |[controls/learning.py](src/Python/controls/learning.py)|時刻同期・利得推定。模擬優先度は adapters.py に一本化|
 |[controls/fmu_bridge.py](src/Python/controls/fmu_bridge.py)|実Feedthrough FMUをPIDとMockPlantへ接続。設備FMUではない|
-|[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md)|Foundation12向け実行候補と出所。実CFD未実行|
+|[OpenFOAMケース説明](src/OpenFOAM/solid-slab/README.md) / [check.py](src/OpenFOAM/solid-slab/check.py)|Foundation12のsolid slab。CIの `openfoam` ジョブで実行し、解析解と1次元モデルと比べる（S011）|
 |[openfoam/coupling.py](src/Python/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|
-|[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。実CFD未実行|
+|[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。規約はCFD内向き正・時刻は終了時刻。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。実CFDの出力との連成は未実行|
 |[独立C製熱FMU](src/C/thermal-fmu/README.md)|1R1C室のFMI2 CS検証用FMU（OpenModelica生成ではない）。build.pyで`data/cache`へ生成|
+|[preCICE連成](src/Python/precice/README.md) / [run.py](src/Python/precice/run.py)|熱FMU（fmiprecice）とヒーター（pyprecice）の連成。CIの `precice` ジョブで実行（S010）。手元には未導入|
+|[ESP32 Modbus](src/Rust/esp32-modbus/README.md)|Modbus RTU読み取り専用スレーブの中核（no_std）。ホスト試験とESP32-C3のビルド。実機は未実行（S008）|
+|[Julia](src/Julia/rc_euler.jl) / [Zig](src/Zig/rc_euler.zig) / [Go](src/Go/rc_euler/main.go) / [Elixir](src/Elixir/rc_euler.exs) / [Gleam](src/Gleam/rc_euler/gleam.toml)|`data/basics/basics.csv` のRCオイラーを再現する薄い例（S007）。照合は [tests/test_lang_examples.py](tests/test_lang_examples.py)|
 |[controls/thermal_closed_loop.py](src/Python/controls/thermal_closed_loop.py)|C製熱FMU＋PIDの閉ループ。結果は[data/thermal-native/](data/thermal-native/)|
 |[controls/protocol_loopback.py](src/Python/controls/protocol_loopback.py)|BACpypes3 ReadPropertyとXKNX tunnelling frameの127.0.0.1限定UDP例。依存は[requirements-protocols.txt](src/Python/controls/requirements-protocols.txt)|
 
 ## 再現・検証・引き継ぎ
+
+- [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の7ジョブ（core・lang・rust・fmi・protocols・precice・openfoam）。
 
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
 - [scripts/build_slides.py](scripts/build_slides.py): 本文から章別HTMLを生成。
@@ -61,9 +68,9 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [scripts/fetch_reference_fmu.py](scripts/fetch_reference_fmu.py): 公式FMUとSSPスキーマを固定ハッシュで取得。
 - [scripts/environment.py](scripts/environment.py) / [doc/reports/environment.json](doc/reports/environment.json): 実行環境検出。
 - [scripts/handoff.py](scripts/handoff.py): manifest・patchの生成と整合性検証。
-- [tests/](tests/): 単体・回帰・ブラウザ検証。任意依存テストのskipは成功に含めない。
+- [tests/](tests/): 単体・回帰・ブラウザ検証。群は [validation_groups.json](tests/validation_groups.json)。任意依存テストのskipは成功に含めない。
 - [doc/reports/validation.md](doc/reports/validation.md): 親の統合検証。担当別報告へのリンクを含む。
-- [HANDOFF.md](HANDOFF.md): 保存先・ブランチ・基準ID・再開手順。
+- [HANDOFF.md](HANDOFF.md): ブランチ・worktree・CI・再開手順・manifestの作り方・残作業。
 - [handoff/manifest.json](handoff/manifest.json) / [handoff/worktree.patch](handoff/worktree.patch): 移行用の生成物。編集後は必ず再生成する。
 - [CONTRIBUTING.md](CONTRIBUTING.md) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): 共同作業・安全・配布条件。
 
@@ -75,6 +82,13 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [data/hvac/](data/hvac/): 総合例の時系列・電力量/快適性・保存残差とSVG。
 - [controls/adapters.py](src/Python/controls/adapters.py): KNX DPT9 codec、BACnet priority mock、Modbus値からFMU変数への単位写像。
 - [受入指摘への対応](doc/reports/acceptance-fixes.md) / [総合演習検証](doc/reports/repro-capstone-validation.md) / [UI再検証](doc/reports/ui-final-validation.md): 検証と残課題。
+
+## 開発文書と記録
+
+- [doc/plan/rebuild.md](doc/plan/rebuild.md): 再構築の計画と進捗（正本）。[doc/adr/](doc/adr/): 設計判断（0001構成、0002外部ツール、0003道具とCI）。
+- [doc/sessions/](doc/sessions/README.md): セッションごとのスライド（`slides.html`）と解説書。[doc/assets/](doc/assets/): そのスライドの共通CSS/JS。
+- [doc/audit/](doc/audit/2026-11-08-ponytail-audit.md): 全体監査。[doc/research/](doc/research/integrations-2026-11-08.md): 調査と出典台帳。[doc/reports/](doc/reports/STATUS.md): 検証報告（日付つきは当時の記録）。
+- [log/work/](log/work/_TEMPLATE.md): 作業記録（1セッション1枚）。[.claude/skills/](.claude/skills/start-session/SKILL.md): `/start-session`・`/finish-session`・`/session-docs`。
 
 ## Gitに含めないもの
 
