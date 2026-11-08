@@ -117,7 +117,8 @@ def check_closed_loop(folder):
     """S016: 同じ PID の閉ループ（src/Python/controls/thermal_closed_loop.py）を、C 製の熱 FMU と Modelica 由来の 2 つの FMU で回す。
 
     - 既定（陽的オイラー）版は、手元で計算した陽的オイラー法の閉ループと 1e-9 K 以内（CI で 0.0239 K の差と最終値が一致した）
-    - CVODE 版は、保持入力に対して厳密な C 製との差が既定版より小さいこと。残る差（CI で 0.0127 K）の原因は【未確認】
+    - CVODE 版は、保持入力に対して厳密な C 製との差が既定版より小さいこと。残る差（CI で 0.0127 K）は、入力を切り替えた刻みで一度だけ入る誤差（S017 の診断で −0.042 K、その後は植物の応答で減衰）。
+      入力の変化で積分器を初期化し直していないためと推定【未確認】
     """
     import subprocess
     import tempfile
