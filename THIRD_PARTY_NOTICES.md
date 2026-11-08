@@ -20,6 +20,10 @@ Mermaidは初期実装時に固定版を取得。資産の版と取得につい�
 
 `src/OpenFOAM/solid-slab/constant/physicalProperties` と `system/fvSchemes`、`system/fvSolution` はOpenFOAM Foundation 12の `tutorials/multiRegion/CHT/heatedDuct` 由来で、単一領域用にlocationを変更したもの。元の著作権ヘッダを保持し、GPL-3.0-or-laterの [OPENFOAM-COPYING全文](src/OpenFOAM/solid-slab/OPENFOAM-COPYING) を同梱する。出所と変更の記録は [制御・CFD検証](doc/reports/controls-cfd-validation.md) にある。これらの対応ソースはリポジトリで直接閲覧できる。再配布時は対象ファイルと組合せに適用される条件を確認する。これをリポジトリ全体のLICENSE選択とは扱わない。
 
+## preCICE の OpenFOAM adapter とチュートリアル由来のケース設定
+
+`src/OpenFOAM/precice-slab/` のケースの構成は、preCICE の `tutorials/flow-over-heated-plate`（`solid-openfoam`、LGPL-3.0、確認 2026-11-08）に倣った。adapter（`precice/openfoam-adapter`、GPL-3.0）はCIでソースからビルドして使い、リポジトリには取り込まない。OpenFOAM（ESI 版、GPL-3.0）はaptで入れる。このリポジトリはOpenCFDの承認や推奨を受けていない。[ADR-0004](doc/adr/0004-precice-openfoam-esi.md)。
+
 ## 参照FMU
 
 Modelica Association Reference-FMUs v0.0.42を動作確認に使用。BSD-2-Clauseの著作権・許諾・免責全文と取得URL/ハッシュを [連成検証記録](doc/reports/integration-validation.md) に保持している。取得FMU、展開バイナリ、SSPに格納したFMUはキャッシュ/補助配布物として扱い、元の条件を確認せず再配布しない。

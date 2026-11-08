@@ -50,6 +50,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[openfoam/coupling.py](src/Python/openfoam/coupling.py)|2集中容量の代用交換。OpenFOAM solverではない|
 |[openfoam/field_adapter.py](src/Python/openfoam/field_adapter.py) / [run_field.py](src/Python/openfoam/run_field.py)|Foundation12形式ASCII fieldの指定patch熱流束読取・0D更新・T書戻しと交換driver。規約はCFD内向き正・時刻は終了時刻。fixtureは[合成値](src/OpenFOAM/fixtures/synthetic-field/)。CIの `openfoam` ジョブで実CFDと連成して確認（S015）。複数面の並び順は未確認|
 |[独立C製熱FMU](src/C/thermal-fmu/README.md)|1R1C室のFMI2 CS検証用FMU（OpenModelica生成ではない）。build.pyで`data/cache`へ生成|
+|[preCICE と OpenFOAM adapter](src/OpenFOAM/precice-slab/README.md) / [run.py](src/OpenFOAM/precice-slab/run.py) / [check.py](src/OpenFOAM/precice-slab/check.py)|ESI の OpenFOAM v2606 の固体スラブ（`laplacianFoam`）と熱FMUを、preCICE の OpenFOAM adapter v1.4.0（ソースからビルド）で連成。CIの `precice-openfoam` ジョブで実行（S020、[ADR-0004](doc/adr/0004-precice-openfoam-esi.md)）|
 |[preCICE連成](src/Python/precice/README.md) / [run.py](src/Python/precice/run.py)|熱FMU（fmiprecice）とヒーター（pyprecice）の連成。CIの `precice` ジョブで実行（S010）。手元には未導入|
 |[ESP32 Modbus](src/Rust/esp32-modbus/README.md)|Modbus RTU読み取り専用スレーブの中核（no_std）。ホスト試験とESP32-C3のビルド。実機は未実行（S008）|
 |[Julia](src/Julia/rc_euler.jl) / [Zig](src/Zig/rc_euler.zig) / [Go](src/Go/rc_euler/main.go) / [Elixir](src/Elixir/rc_euler.exs) / [Gleam](src/Gleam/rc_euler/gleam.toml)|`data/basics/basics.csv` のRCオイラーを再現する薄い例（S007）。照合は [tests/test_lang_examples.py](tests/test_lang_examples.py)|
@@ -59,7 +60,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 ## 再現・検証・引き継ぎ
 
 - [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
-- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の7ジョブ（core・lang・rust・fmi・protocols・precice・openfoam）。
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の10ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・openmodelica・browser）。
 
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
 - [scripts/build_slides.py](scripts/build_slides.py): 本文から章別HTMLを生成。

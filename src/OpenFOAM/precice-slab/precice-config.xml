@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- S020: 1R1C の室（熱 FMU、fmiprecice）と、1 次元の固体スラブ（OpenFOAM の laplacianFoam + preCICE OpenFOAM adapter の CHT module）を、
+     スラブの 1 面（interface、1 m2）で連成する。形は preCICE の tutorials/flow-over-heated-plate（LGPL-3.0）に倣った。
+     Room が Temperature [K] を書き、Solid が Heat-Flux [W/m2]（固体から出る向きが正）を書く。室は 1 m2 を通る熱として W で読む。
+     熱 FMU は状態の保存と復元を持たないので serial-explicit。パスは run.py が作る作業フォルダ（Room と Solid の cwd の 1 つ上）が基準。 -->
+<precice-configuration>
+  <log>
+    <sink filter="%Severity% > info" format="---[precice] %ColorizedSeverity% %Message%" enabled="true" />
+  </log>
+
+  <data:scalar name="Temperature" />
+  <data:scalar name="Heat-Flux" />
+
+  <mesh name="Room-Mesh" dimensions="3">
+    <use-data name="Temperature" />
+    <use-data name="Heat-Flux" />
+  </mesh>
+
+  <mesh name="Solid-Mesh" dimensions="3">
+    <use-data name="Temperature" />
+    <use-data name="Heat-Flux" />
+  </mesh>
+
+  <participant name="Room">
+    <provide-mesh name="Room-Mesh" />
+    <write-data name="Temperature" mesh="Room-Mesh" />
+    <read-data name="Heat-Flux" mesh="Room-Mesh" />
+  </participant>
+
+  <participant name="Solid">
+    <receive-mesh name="Room-Mesh" from="Room" />
+    <provide-mesh name="Solid-Mesh" />
+    <write-data name="Heat-Flux" mesh="Solid-Mesh" />
+    <read-data name="Temperature" mesh="Solid-Mesh" />
+    <mapping:nearest-neighbor direction="write" from="Solid-Mesh" to="Room-Mesh" constraint="consistent" />
+    <mapping:nearest-neighbor direction="read" from="Room-Mesh" to="Solid-Mesh" constraint="consistent" />
+  </participant>
+
+  <m2n:sockets acceptor="Room" connector="Solid" exchange-directory=".." />
+
+  <coupling-scheme:serial-explicit>
+    <participants first="Room" second="Solid" />
+    <max-time value="20000" />
+    <time-window-size value="10" />
+    <exchange data="Temperature" mesh="Room-Mesh" from="Room" to="Solid" />
+    <exchange data="Heat-Flux" mesh="Room-Mesh" from="Solid" to="Room" />
+  </coupling-scheme:serial-explicit>
+</precice-configuration>

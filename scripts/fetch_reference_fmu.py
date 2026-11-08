@@ -3,6 +3,8 @@
 import hashlib
 import io
 from pathlib import Path
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -29,10 +31,24 @@ def obtain(name, url, digest):
             return checked(path.read_bytes(), digest, name)
         except ValueError:
             pass  # corrupt or truncated cache: download again (the new bytes are checked too)
-    with urllib.request.urlopen(url, timeout=60) as response:
-        data = checked(response.read(), digest, name)
+    data = checked(download(url), digest, name)
     path.write_bytes(data)
     return data
+
+
+def download(url, attempts=5, wait=15):
+    """github.com が一時的に 5xx を返すことがある（2026-11-08 の CI で 504 が続いた）。5xx と接続の失敗だけ待って取り直す。"""
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 or attempt == attempts:
+                raise
+        except urllib.error.URLError:
+            if attempt == attempts:
+                raise
+        time.sleep(wait * attempt)
 
 
 def main():

@@ -1,6 +1,6 @@
 {
-  "git_base": "f6c4e5e9b06057290de65b319fa3c38f2cd948fb",
-  "created_utc": "2026-11-08T08:41:03.043488+00:00",
+  "git_base": "9b4b343a866395d3e890ab70dab53cd6c7950298",
+  "created_utc": "2026-11-08T09:02:32.317294+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6666,
-      "sha256": "70526d2b0af5ab229c53cd7e089d26c6a9f1182de8983af6d0e8c9015811636c"
+      "size": 6685,
+      "sha256": "aace583e67d2104b6065f570059978d9f363e85c304d21fb8e6980bf7a52d8b0"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 13842,
-      "sha256": "7b5ad754a7306aee88d08fe0be18c6f1fa00a316b5095040648cd87da4d69556"
+      "size": 17130,
+      "sha256": "03fa37f64388b678ffdd0452144db103164ba59d1354fdf8f4049334e903bbba"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 8195,
-      "sha256": "119eefe07fe594c5f69472c36d68febb108c0517ae4aafaae9d831e68bb9c312"
+      "size": 8215,
+      "sha256": "1e1d734370b51267350c4e86af206d88a6d563a02f2915733b98076d2fb37829"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -64,23 +64,23 @@
     },
     {
       "path": "FILES.md",
-      "size": 10378,
-      "sha256": "b398fd285652bb871ab1cb6dec6a22c1c0238573d4163c16af735361cd45aa42"
+      "size": 10846,
+      "sha256": "13ea1e09718f06889af30f1abc77634391bf5bbeabe58f9da3e2a401978f2d05"
     },
     {
       "path": "HANDOFF.md",
-      "size": 9113,
-      "sha256": "a75807528298dad8cfcc9e86072e8d390242ead45f49e4aeb4469677b76505d0"
+      "size": 9296,
+      "sha256": "d428b91a197a9e4bbc9824010b7754d0266af1806c79db0ffeff07c29643bf3d"
     },
     {
       "path": "README.md",
-      "size": 19919,
-      "sha256": "2a09d85d79fc889193ad80ec0a77e22ed89b3f2c3c78f7b7a0ca02f20fda59ea"
+      "size": 21156,
+      "sha256": "83ac57b359665d4cb87947f2568b8f9aea6f592e40b681c5691433901ffdb6d6"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 3773,
-      "sha256": "9a78c7fc865261bb38098f85a010b08d3d3ad8133a10bbcc93ac9d5be92aed00"
+      "size": 4341,
+      "sha256": "b40eee20e8c60165e912fdc1259dddebc98b4fbf1efba40e281ff0197da3e0ce"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -543,6 +543,11 @@
       "sha256": "2af216283c7a12ebe4e5b2890a89f1fce23e73340875e57da889c6a1e901af56"
     },
     {
+      "path": "doc/adr/0004-precice-openfoam-esi.md",
+      "size": 7675,
+      "sha256": "9c79422323ef5ace2e4e34ae319e8bb38868f020d4137c50614c53812a17dfac"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -559,8 +564,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 22201,
-      "sha256": "31f2734ba80ca710c40d8225381b2dbf8fe2aa752a46a9318628a19f4566e360"
+      "size": 23211,
+      "sha256": "92939c9de6cf90250fbb46f0c432abbe9d216badd24b2709c55c85a350814d92"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +574,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 11058,
-      "sha256": "4a116bd7a45c47f36c5bda7f116171aa8016f37dfc6bdce808669209f3295ea2"
+      "size": 11682,
+      "sha256": "528ce137b94305b366c9dfa693730dcad488c0ad9fd7cf3d30f14ea701cd4ef7"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +714,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 9426,
-      "sha256": "23343b3867469506c7a30e230df746f3528884b8949cbdfc16db66ddab4773a9"
+      "size": 9847,
+      "sha256": "1ac17f05a79a30cead0067b3a7b93728c212379b3369bf9ff26003bfc2e13ebf"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -903,6 +908,16 @@
       "sha256": "6bfa911bb52b5f31c1ef78ab59620030ff4eb0cf91dfa15e278622e6a1334707"
     },
     {
+      "path": "doc/sessions/S020-precice-openfoam/slides.html",
+      "size": 4258,
+      "sha256": "f1cfae81f87d9ab33c296494c801c67c1a6ee345f9f208ee7ab27c794b168b08"
+    },
+    {
+      "path": "doc/sessions/S020-precice-openfoam/\u89e3\u8aac\u66f8.md",
+      "size": 5628,
+      "sha256": "3f2b5875d9b03633c8f999d5acf6bb531f8f4865b6fbfee01a4608d1315be6a1"
+    },
+    {
       "path": "doc/sessions/S021-browser-ci/slides.html",
       "size": 3032,
       "sha256": "f6d7e1ee587009ec5c5d1bad918183b269dc6f84505a0f9fdc8d6819b6b1e65a"
@@ -1053,6 +1068,11 @@
       "sha256": "af996db37f51e95563acf82ec30691c4384813307cd8209aa3bd6848faca623b"
     },
     {
+      "path": "log/work/2026-11-08-s020-precice-openfoam.md",
+      "size": 7731,
+      "sha256": "6f7cacf309cc4e27e1f559bd7cb4768986ce9c00760e70835a1703185eb444ec"
+    },
+    {
       "path": "log/work/2026-11-08-s021-browser-ci.md",
       "size": 2088,
       "sha256": "ffc41953c768320eec8d50ea7c28187b324356eea6ecf83fa67c4cadf73e3cca"
@@ -1109,8 +1129,8 @@
     },
     {
       "path": "scripts/fetch_reference_fmu.py",
-      "size": 2790,
-      "sha256": "e7835b48a60747c70674f0932bb2e8b40efdbf91bd2e758da1ca7bd0a81bf1b2"
+      "size": 3379,
+      "sha256": "b43d25df30ddba4a8941033b20fdd962cb0b561bb9c0af9d5964d2f70f76e971"
     },
     {
       "path": "scripts/handoff.py",
@@ -1503,6 +1523,71 @@
       "sha256": "e7130823f5e369b0e5d697e5fd8e24705857004caa9854887a5cd67c39cc3eec"
     },
     {
+      "path": "src/OpenFOAM/precice-slab/README.md",
+      "size": 5551,
+      "sha256": "82e12908d41f98d5fcbbd3785cb920d0a8650f8dc7c885c144eb258fbcfaddeb"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/0/T",
+      "size": 450,
+      "sha256": "f16823db6721afba34d8e1eed2cf1ac8d50dc88bd3e189b083d04941b958cbc7"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/constant/transportProperties",
+      "size": 316,
+      "sha256": "34ab20ac939d0602a4ed216f10b129b167f765382ef08fb476bbd59b1e3b4089"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/system/blockMeshDict",
+      "size": 679,
+      "sha256": "782411210d691374510782f937f7dbd695859b7c743a7686cf6f5c1fa09d1b44"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/system/controlDict",
+      "size": 653,
+      "sha256": "02e9ae8c024edf81b57efaecc77814a58b4c03cded58c628376eeacc351531c4"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/system/fvSchemes",
+      "size": 504,
+      "sha256": "0e5ffa817594c83b9052c496896d1796a15fde9b85afc89f5e740fe476ce192f"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/system/fvSolution",
+      "size": 330,
+      "sha256": "940ba7df4437614626ca29e7be1da3af64ab54c00ebea3a97816e9b5c2708b04"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/case/system/preciceDict",
+      "size": 466,
+      "sha256": "6309477d6f6329b6fe45fdde3733b345c83432b536d0dec2164081e9529ebc64"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/check.py",
+      "size": 8078,
+      "sha256": "d225ba3bfc37549f5a8d4c99b3a8de1a60f4653faecbf3cddbd14e79eae51515"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/precice-config.xml",
+      "size": 2251,
+      "sha256": "4de4e468e74e202c2e5817a990141479d5a0066689cf19f14af8824895b4c824"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/room-fmi-settings.json",
+      "size": 427,
+      "sha256": "10994278fbb9eb7ba840c5e0e8c7a4afc79afd22bb542aca94858797a0de22ca"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/room-precice-settings.json",
+      "size": 238,
+      "sha256": "628487fdbf0d46e5679979cc8ddf6fea40c74211d5604fc7deb2d971a7c24633"
+    },
+    {
+      "path": "src/OpenFOAM/precice-slab/run.py",
+      "size": 2944,
+      "sha256": "213a4af5f63c62c4a860c9ebf16f2ad1802f2213e1d5a01844d0c28842b6fa7a"
+    },
+    {
       "path": "src/OpenFOAM/solid-slab/0/T",
       "size": 257,
       "sha256": "8a5bb53f767f28bfd893597dfa126037847b4b4ee7a5c795fda30d79ca34a37a"
@@ -1803,6 +1888,11 @@
       "sha256": "9c87b3a12c0be0e07dba0a5cc5ea774cfe7a725e9d5226039c12ab66967c206a"
     },
     {
+      "path": "tests/test_fetch_retry.py",
+      "size": 1872,
+      "sha256": "0a89fd3a1625bd38f6cd09a0289c8b43c1921ecda340e330327fbcb98956f402"
+    },
+    {
       "path": "tests/test_handoff.py",
       "size": 4211,
       "sha256": "2b450f47a44e227f37317f2d5fd4b569eb0a475cac4b56f05c032ee24f4ea0ce"
@@ -1851,6 +1941,11 @@
       "path": "tests/test_openfoam_field.py",
       "size": 5504,
       "sha256": "edd184fe8bb0da1b5e8009694e05ad69fecff6489cdbb5961f2bd4a67d5f2148"
+    },
+    {
+      "path": "tests/test_openfoam_precice_check.py",
+      "size": 2993,
+      "sha256": "ac5fbc1e148f914504108bcfb567240638f469dcede674357ecff69733d0d281"
     },
     {
       "path": "tests/test_openfoam_slab_check.py",
@@ -1914,8 +2009,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 988,
-      "sha256": "a71d45a4466c3e4f60fa5c553c94e926b9b2e9fbd843b9c9a002c2b8956cd971"
+      "size": 1053,
+      "sha256": "5d966955084b7c59be5bd05cb07d05d35231aadf6107d0e74a7adfbf6b0e45e7"
     }
   ]
 }

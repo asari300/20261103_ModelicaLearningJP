@@ -59,7 +59,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 
 0. 独立レビュー（C製FMU、field adapter、protocol guard）は 429 で未実施のまま。監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）は S005 までに主な指摘を直したが、第三者レビューではない。
 1. OpenModelica 生成 FMU（S012・S014・S016 で CI 実行。既定は陽的オイラー、`--fmiFlags=s:cvode` で CVODE。PID 閉ループと preCICE 連成（S018）は実行済み）。残りは CVODE 版の閉ループの 0.0127 K の原因の確定。差は、入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】。
-2. OpenFOAM: `solid-slab` の実CFD（S011）、`field_adapter.py` と実CFDの連成、格子・刻みの収束（S015）はCIで実行済み。残りは preCICE の OpenFOAM adapter、複数面のパッチでの面の並び順、制御との結合。
+2. OpenFOAM: `solid-slab` の実CFD（S011）、`field_adapter.py` と実CFDの連成、格子・刻みの収束（S015）はCIで実行済み。preCICE の OpenFOAM adapter（v1.4.0、ESI の OpenFOAM v2606）での連成は S020 で CI 実行済み（ADR-0004）。残りは複数面のパッチでの面の並び順、Foundation 12 をソースから入れての adapter のビルド（apt では止まる）、制御との結合。
 3. BACnet WriteProperty wire検証・完全XKNX client相互運用。ReadProperty/tunnelling loopbackは実装済み。ESP32の実機確認はユーザーが基板を用意してから。実設備書込みは明示許可まで禁止。
 4. SSP実行器と次元換算/SSV単位、外部ライブラリ、Rumoca/BOPTEST/Spawn/HILを版固定で追試。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
