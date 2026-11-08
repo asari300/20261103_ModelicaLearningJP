@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S006 外部ツール連携の再考 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S006 外部ツール連携の再考">
+
+<section class="slide" id="S01">
+  <span class="tag">S006 · 2026-11-08 · 再構築 3</span>
+  <h1>外部ツール連携の再考</h1>
+  <p class="lead">6 つのツールを、教材の軸と手元で検証できるかで並べた</p>
+  <div class="big"><b>preCICE</b> を連成の標準に、<b>ESP32</b> は読み取り専用から</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>MuJoCo・OpenFOAM・preCICE・FlowDesigner・Isaac・ESP32 の事実を出典つきで集める</li>
+    <li>この機械で使えるものを確かめる</li>
+    <li>優先順位を ADR-0002 に残す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>ツール</th><th>決定</th><th>理由</th></tr>
+    <tr><td>preCICE</td><td class="ok">採る</td><td>熱 FMU を fmiprecice で動かせる</td></tr>
+    <tr><td>OpenFOAM</td><td class="ok">統合して残す</td><td>実 CFD は別環境</td></tr>
+    <tr><td>ESP32</td><td class="ok">読み取り専用 1 例</td><td>Modbus loopback と同じ配置</td></tr>
+    <tr><td>FlowDesigner</td><td class="warn">保留</td><td>出力形式が非公開</td></tr>
+    <tr><td>MuJoCo・Isaac</td><td class="ng">今は採らない</td><td>使い道が未定、GPU 無し</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>つなぎ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="preCICE と ESP32 のつなぎ方">
+    <rect class="svg-box-accent" x="20" y="20" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="120" y="56" text-anchor="middle">熱 FMU（C）</text>
+    <rect class="svg-box" x="20" y="110" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="120" y="146" text-anchor="middle">模擬ソルバ</text>
+    <line class="svg-line" x1="220" y1="50" x2="330" y2="95"/>
+    <line class="svg-line" x1="220" y1="140" x2="330" y2="105"/>
+    <rect class="svg-box-accent" x="330" y="70" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="410" y="106" text-anchor="middle">preCICE</text>
+    <rect class="svg-box" x="560" y="20" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="56" text-anchor="middle">OpenFOAM（別環境）</text>
+    <line class="svg-line" x1="490" y1="95" x2="560" y2="55"/>
+    <rect class="svg-box" x="330" y="190" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="410" y="226" text-anchor="middle">ESP32</text>
+    <line class="svg-line" x1="490" y1="220" x2="560" y2="220"/>
+    <rect class="svg-box" x="560" y="190" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="226" text-anchor="middle">Python で読む</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>command -v foamRun blockMesh precice-cli nvidia-smi   # すべて無し</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">14</span><span class="l">出典</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">未確認</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">コードの変更</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S008: ESP32 の crate（ホストで試験）と preCICE の設定</li>
+    <li>preCICE・OpenFOAM の導入はユーザーの判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
