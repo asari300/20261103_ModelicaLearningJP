@@ -1,0 +1,21 @@
+{
+    "model_params": {
+        "TEnv": 293.15,
+        "C": 100000.0
+    },
+    "simulation_params": {
+        "fmu_file_name": "FMU_PLACEHOLDER",
+        "output_file_name": "OUTPUT_PLACEHOLDER",
+        "output": [
+            "T",
+            "Q"
+        ],
+        "fmu_read_data_names": [
+            "Q"
+        ],
+        "fmu_write_data_names": [
+            "T"
+        ],
+        "fmu_instance_name": "room"
+    }
+}

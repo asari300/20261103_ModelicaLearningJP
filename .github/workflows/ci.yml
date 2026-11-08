@@ -132,6 +132,60 @@ jobs:
           .venv-precice/bin/python src/Python/precice/run.py data/cache/modelica-fmus/ThermalPlant.fmu
           .venv-precice/bin/python src/Python/precice/run.py data/cache/modelica-fmus/ThermalPlantCVODE.fmu
 
+  precice-openfoam:
+    # S020: preCICE の OpenFOAM adapter（v1.4.0、ESI 系の OpenFOAM v2606 向け。Foundation 12 には対応しない: ADR-0004）で、
+    # 1 次元の固体スラブ（laplacianFoam）と C 製の熱 FMU（fmiprecice）を連成する。adapter はソースからビルドする。
+    # libprecice は precice ジョブと同じ公式の deb（開発用のヘッダと pkg-config を含む）
+    runs-on: ubuntu-24.04
+    env:
+      PRECICE_DEB: libprecice3_3.4.1_noble.deb
+      PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
+      OPENFOAM_VERSION: "2606"
+      ADAPTER_TAG: v1.4.0
+    steps:
+      - uses: actions/checkout@v7
+      - name: libprecice 3.4.1 を入れる
+        run: |
+          curl -fsSLO "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
+          echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
+          sudo apt-get update -q
+          sudo apt-get install -y -q "./$PRECICE_DEB"
+          pkg-config --modversion libprecice
+      - name: OpenFOAM v2606（ESI、openfoam.com の apt、noble）を入れる
+        run: |
+          curl -fsSL https://dl.openfoam.com/add-debian-repo.sh | sudo bash
+          sudo apt-get install -y -q openfoam${OPENFOAM_VERSION}-dev
+          apt-cache policy openfoam${OPENFOAM_VERSION}-dev | head -3
+          ls /usr/lib/openfoam/
+      - name: adapter をソースからビルドする
+        shell: bash
+        run: |
+          set +e
+          source /usr/lib/openfoam/openfoam${OPENFOAM_VERSION}/etc/bashrc
+          set -e
+          echo "WM_PROJECT_VERSION=$WM_PROJECT_VERSION FOAM_USER_LIBBIN=$FOAM_USER_LIBBIN"
+          git clone --depth 1 --branch "$ADAPTER_TAG" https://github.com/precice/openfoam-adapter.git "$RUNNER_TEMP/openfoam-adapter"
+          git -C "$RUNNER_TEMP/openfoam-adapter" rev-parse HEAD
+          cd "$RUNNER_TEMP/openfoam-adapter"
+          ./Allwmake -j2 || { tail -n 60 wmake.log Allwmake.log 2>/dev/null; exit 1; }
+          ls -la "$FOAM_USER_LIBBIN/libpreciceAdapterFunctionObject.so"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-precice
+      - run: .venv-precice/bin/pip install -r src/Python/precice/requirements.txt
+      - name: 連成する（熱 FMU と固体スラブ）
+        shell: bash
+        run: |
+          set +e
+          source /usr/lib/openfoam/openfoam${OPENFOAM_VERSION}/etc/bashrc
+          set -e
+          .venv-precice/bin/python src/OpenFOAM/precice-slab/run.py "$RUNNER_TEMP/pslab" || { for f in log.blockMesh log.room log.solid; do echo "=== $f"; tail -n 40 "$RUNNER_TEMP/pslab/$f"; done; exit 1; }
+          tail -n 5 "$RUNNER_TEMP/pslab/log.solid"
+          head -n 4 "$RUNNER_TEMP/pslab/room.csv"; tail -n 3 "$RUNNER_TEMP/pslab/room.csv"; wc -l "$RUNNER_TEMP/pslab/room.csv"
+          ls "$RUNNER_TEMP/pslab/solid" | head -8
+          cat "$RUNNER_TEMP/pslab/solid/10/T" | grep -v '^$' | tail -n 28
+
   openfoam:
     # S011: src/OpenFOAM/solid-slab を OpenFOAM Foundation 12 で実際に解く。教材のケースのまま 100 s（過渡）と、
     # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる。
