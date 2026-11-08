@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S013 入口の文書の現状合わせ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S013 入口の文書の現状合わせ">
+
+<section class="slide" id="S01">
+  <span class="tag">S013 · 2026-11-08 · 文書</span>
+  <h1>入口の文書を main の現状に合わせた</h1>
+  <p class="lead">README・HANDOFF・FILES・STATUS を、public になったリポジトリの入口として書き直した</p>
+  <div class="big">数字は<b>すべて出典つき</b>（run の ID、作業記録、計画の行）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>古い VM 固有のパスと rebuild-terra の記述を「過去」にする</li>
+    <li>構成・mise・CI の 7 ジョブ・検証済みの範囲を 1 か所にまとめる</li>
+    <li>実行した / 合成 fixture / loopback / 未実行 を分けて書く</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>HANDOFF の手順</td><td>CLAUDE.md とスキルへのリンクだけ</td><td>重ねて書くと古くなる</td></tr>
+    <tr><td>数字</td><td>run の ID か作業記録のあるものだけ</td><td>推測を事実にしない</td></tr>
+    <tr><td>OpenModelica</td><td>「S012 で作業中」</td><td>親が後で直す</td></tr>
+    <tr><td>remote のブランチ</td><td>main だけが正本。他の名前は事実として書く</td><td>他は触らない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>入口の文書の関係</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="README から他の文書への案内">
+    <rect class="svg-box-accent" x="20" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="136" text-anchor="middle">README</text>
+    <line class="svg-line" x1="170" y1="130" x2="230" y2="130"/>
+    <rect class="svg-box" x="230" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="305" y="136" text-anchor="middle">HANDOFF</text>
+    <line class="svg-line" x1="380" y1="130" x2="440" y2="130"/>
+    <rect class="svg-box" x="440" y="100" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="515" y="136" text-anchor="middle">FILES</text>
+    <line class="svg-line" x1="590" y1="130" x2="650" y2="130"/>
+    <rect class="svg-box" x="650" y="100" width="130" height="60" rx="10"/>
+    <text class="svg-text-b" x="715" y="136" text-anchor="middle">STATUS</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>検証</h1>
+  <pre><code>mise run check
+python3 -I .claude/skills/session-docs/check_docs.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">48</span><span class="l">core の試験（FAIL 0）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">validate_repository の error</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S012 の結果（OpenModelica）を README・STATUS に反映する</li>
+    <li>main へのマージと push は親が行う</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

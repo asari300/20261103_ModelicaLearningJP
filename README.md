@@ -1,8 +1,12 @@
 # ModelicaLearningJP
 
+[![ci](https://github.com/asari300/20261103_ModelicaLearningJP/actions/workflows/ci.yml/badge.svg)](https://github.com/asari300/20261103_ModelicaLearningJP/actions/workflows/ci.yml)
+
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-> 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
+**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 384 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (7 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab and a preCICE coupling run in CI; OpenModelica is work in progress (S012); no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. No distribution license has been chosen by the owner.
+
+> 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は下の「検証済みの範囲」と [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
 ## 直接読む
 
@@ -10,73 +14,134 @@
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
 - [用語集](book/glossary.md) / [一次情報](book/references.md)
-- [引き継ぎ](HANDOFF.md) / [Hostinger VM移行](doc/setup/hostinger.md) / [貢献方法](CONTRIBUTING.md)
+- [引き継ぎ](HANDOFF.md) / [全ファイル案内](FILES.md) / [計画と進捗](doc/plan/rebuild.md) / [設計判断（ADR）](doc/adr/) / [貢献方法](CONTRIBUTING.md) / [過去のVM移行手順](doc/setup/hostinger.md)
 
 GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTMLはダウンロードしたファイルをブラウザで開くか、下記のローカルサーバで表示する。GitHubの通常のHTMLファイル画面はスライド実行環境ではない。ZIPは必須ではない。
 
-## 現在の作業場所
+## リポジトリの構成
 
-コマンドはすべて、clone した作業ツリーの直下（`README.md` があるフォルダ）で実行する。作業の進め方は [CLAUDE.md](CLAUDE.md)。
+[ADR-0001](doc/adr/0001-directory-layout.md) の構成（同じ所有者の GlobeMode に合わせた）。実際の中身は [FILES.md](FILES.md)。
 
-## 最小の実行と閲覧
+| 場所 | 中身 |
+| --- | --- |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
+| `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（384枚）と共通CSS/JS/Mermaid。手で直さない |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例） |
+| `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
+| `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
+| `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`、`research/`、`reports/`（検証報告。日付つきは当時の記録）、`setup/` |
+| `log/` | `work/`（作業記録、1セッション1枚）、`sessions/`、`review/` |
+| `.claude/` `.github/` `mise.toml` | エージェント用のスキルとフック、CI、道具の版（`mise.lock`） |
+
+## 始め方
+
+道具の版は `mise.toml`（`mise.lock` で固定、[ADR-0003](doc/adr/0003-toolchain-and-ci.md)）。リポジトリの根で実行する。
+
+```sh
+mise trust && mise install --locked   # Julia・Zig・Go・Rust・uv・BEAM。要るものだけ入れてもよい
+mise run setup                        # core の .venv（markdown-it-py など固定の依存）
+mise run check                        # core の試験・リポジトリの静的検査・伏せ字の規則（CIの core と同じ）
+```
+
+| タスク | 内容 |
+| --- | --- |
+| `mise run check` | core 48件、`validate_repository.py`、伏せ字の規則 |
+| `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と照合 |
+| `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
+| `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
+| `mise run docs:check` | セッションのスライドとリンクの検査、Playwrightでの表示 |
+
+mise を使わないときは `sh scripts/setup.sh` の後に `PYTHON=.venv/bin/python sh scripts/validate_all.sh`。Python例だけ試すなら標準ライブラリで足りる。
 
 ```sh
 python3 src/Python/examples/basics.py
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/index.html
 ```
 
-`http://127.0.0.1:8000/slides/index.html` を開く。遠隔VMにはSSHトンネルで接続する。[移行手順](doc/setup/hostinger.md)を参照。
-
-`basics.py` はPython標準ライブラリだけでRC回路のEuler解と解析解を比較し、`data/basics/basics.csv` と `basics.svg` を生成する。これはModelicaシミュレータの実行ではない。初期設定では最大電圧誤差約0.00371 Vとなる。
+`basics.py` はPython標準ライブラリだけでRC回路のEuler解と解析解を比較し、`data/basics/basics.csv` と `basics.svg` を生成する。これはModelicaシミュレータの実行ではない。初期設定では最大電圧誤差約0.00371 Vとなる。作業の進め方（worktree、`/start-session`、`/finish-session`）は [CLAUDE.md](CLAUDE.md) と [HANDOFF.md](HANDOFF.md)。
 
 ### HTMLの利用範囲
 
 生成済みHTML、CSS、JS、Mermaidはローカルファイルを使用する。本文・ページ移動・図はネット接続を必要としない。`file://` のクリップボードAPIはブラウザの許可に依存するため、コピー不可時は表示される選択範囲をCtrl+C/⌘Cでコピーする。HTTP配信ではlocalhostなどのセキュアコンテキストを推奨する。印刷はブラウザの印刷機能で全ページを対象にする。
 
-## 再生成
+## CI（GitHub Actions）
 
-Pythonの仮想環境を使い、スライド依存は固定ファイルから導入する。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。7ジョブ。直近の確認は run 42458773915（main a7f5f05、S005のマージ、7ジョブすべて成功、2026-11-08）。
+
+| ジョブ | 内容 |
+| --- | --- |
+| `core` | `scripts/setup.sh`、伏せ字の規則、core の試験、`validate_repository.py`、セッションのスライドとリンク |
+| `lang` | Julia・Zig・Go・Elixir・Gleam の例を `basics.csv` と照合（BEAM は `erlef/setup-beam`） |
+| `rust` | `esp32-modbus` の試験と no_std ビルド、`fmi-feedthrough` のモック試験と実FMUの試験（参照FMUは版とSHA-256を固定して取得） |
+| `fmi` | FMI群（公式Feedthrough FMU、`cc` で作る熱FMU、PID閉ループ）とSSP群（参照FMU、公式XSD） |
+| `protocols` | BACnet（BACpypes3）とKNX（XKNX）の127.0.0.1限定UDP loopback。Python 3.12 |
+| `precice` | libprecice 3.4.1（公式deb、SHA-256固定）で、熱FMUとヒーターを連成して解析値と比べる |
+| `openfoam` | OpenFOAM Foundation 12（`openfoam12=20250206`）で `solid-slab` を解き、解析解と独立の1次元モデルと比べる |
+
+ブラウザの試験（Playwright、7件）とOpenModelicaはCIに入っていない（OpenModelicaは S012 で作業中）。
+
+## 検証済みの範囲
+
+区分は、**実行した**（手元またはCIで実際に動かした。実FMU・実CFD・実連成ライブラリを含む）、**合成fixture**（人工データで検査）、**loopback**（自分の機械の中だけの通信）、**未実行**。出典は作業記録 `log/work/`、計画 [doc/plan/rebuild.md](doc/plan/rebuild.md)、CIのrun ID。数字は2026-11-08のもの。
+
+| 区分 | 対象 | 結果と出典 |
+| --- | --- | --- |
+| 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
+| 実行した（CI） | 7ジョブ | run 42458773915（main a7f5f05）ですべて成功。1つ前の run 42458641647 も全成功 |
+| 実行した（CI） | 公式 Feedthrough FMU（FMI 2 CS）を Python（FMPy）と Rust（FFI）で | Rust の実FMU試験が `t=1 output=2`（S009、`rust` ジョブ）。FMI 9・SSP 5（参照FMUと構造の検査。公式XSDの検証は別コマンド `build_ssp.py --validate --xsd`） |
+| 実行した | `cc` で作るC製1R1C熱FMU＋PID閉ループ | FMPyのvalidateで問題なし、開ループは解析解と一致、閉ループ3600 sで 293.051902 K / 354647.194924 J（[STATUS](doc/reports/STATUS.md)）。OpenModelica生成FMUではない |
+| 実行した（CI） | preCICE の連成（熱FMUを `fmiprecice`、比例ヒーターを `pyprecice`、serial-explicit） | run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K。手元には preCICE を入れていない |
+| 実行した（CI） | OpenFOAM Foundation 12 の `solid-slab`（実CFD） | run 42458286935: 100 s で解析解（級数）との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K。格子・刻みの収束は未確認 |
+| 実行した | 5言語（Julia・Zig・Go・Elixir・Gleam）のRCオイラー | 各251行、`basics.csv` の `rc_numeric` との最大差 0.0（S007。CI の `lang`） |
+| 実行した | ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std） | ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）。**実機（基板・RS-485）では未実行** |
+| 実行した | ブラウザ表示（Playwright / Chromium） | 7件合格（S005）。36図の寸法・印刷・移動。実プリンタ・実モバイル・OS clipboard は未確認 |
+| loopback | Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0） | 127.0.0.1 限定。BACnet は空きポートをOSに選ばせる（S005）。WriteProperty のwire検証・完全なXKNX clientは未検証 |
+| 合成fixture | OpenFOAM の ASCII field adapter（`field_adapter.py`） | CFD内向き正・時刻は終了時刻の規約（S005）。合成fieldで符号・保存則・不正入力を検査。**実CFDの出力との連成は未実行** |
+| 合成fixture | 総合例（1R1C室＋固定COP、3制御方式）、パラメータ掃引、SSPの構造 | 合成入力。実機の性能や冷媒サイクルの計算ではない。SSPは構造/XSD検証で、SSP実行器は未実行 |
+| 未実行 | OpenModelica / MSL | 8モデルの検査・解析解比較・Modelica由来の設備FMU生成。**S012 で作業中** |
+| 未実行 | OpenFOAM と制御・preCICE の結合 | adapter と実CFDの連成、preCICE の OpenFOAM adapter、格子・刻みの収束 |
+| 未実行 | FlowDesigner・MuJoCo・Isaac Sim/Lab | 保留または今は採らない（[ADR-0002](doc/adr/0002-external-integrations.md)） |
+| 未実行 | 実設備・実機通信 | 実設備への書込みは禁止。ESP32の実機、BACnet/KNXの実機は未実行 |
+| 未実行 | Rumoca、BOPTEST、Spawn、HIL、外部Modelicaライブラリ（Buildings） | 版を固定した追試が残る |
+
+## 未完了・次に進める作業
+
+要求全体は未完了。優先する順に、[HANDOFF](HANDOFF.md) の「残作業」と計画の表を参照する。
+
+1. OpenModelica/MSLで8モデルと設備FMUを実行し、解析解と照合する（S012）。
+2. OpenFOAM の adapter と実CFDの連成、格子・刻みの収束、制御との結合。
+3. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
+4. 章・演習の推敲（yomiyasu、1件ずつ）。特許原公報・IDE年表・個別互換性の調査。
+5. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残り: PID の統合（教材の数値が変わる）、熱FMUの変数番号。
+
+## ここまでの作業
+
+- 2026-11-06〜08: 教材の保存（36章、384枚、演習、カタログ、Python/Rust/C/Modelica/SSP/制御/通信の例）。履歴は [STATUS](doc/reports/STATUS.md) と日付つきの検証報告。
+- 2026-11-08: GlobeMode流の再構築（S001〜S011）。詳細は [計画と進捗](doc/plan/rebuild.md)、1セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。S001 計画と全体監査 → S002 `docs/` を `book/` に改名 → S003 エージェント用のスキルとフック → S004 `src/<言語>/` へ移動 → S005 監査の修正 → S006 外部ツール連携の調査（ADR-0002） → S007 5言語・mise・CI（ADR-0003） → S008 ESP32 → S009 CIの拡張 → S010 preCICE → S011 OpenFOAMの実CFD。S012（OpenModelica）は作業中。
+- リポジトリは 2026-11-08 から public。正本のブランチは `main`。
+
+## 再生成と任意の検証
+
+スライドとカタログは `book/` と `catalog/` から生成する（`mise run setup` の後）。
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r scripts/requirements-slides.txt
-python3 scripts/build_slides.py
-python3 scripts/build_catalog.py build
+.venv/bin/python scripts/build_slides.py      # 36章384枚。slides/chapters/ は手で直さない
+.venv/bin/python scripts/build_catalog.py build
+.venv/bin/python scripts/validate_repository.py
 ```
 
-Linuxディストリビューションによってはvenv/ensurepipが別パッケージ。導入権限がない場合は [実行記録](doc/reports/integration-validation.md) の代替手順と、VM管理者が用意するPython環境を検討する。システムPythonへ無条件にpip導入しない。
-
-## 検証の入口
-
-```sh
-sh scripts/setup.sh
-PYTHON=.venv/bin/python sh scripts/validate_all.sh
-python3 scripts/validate_repository.py
-cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
-```
-
-コアと任意FMI/SSP/browserを分離し、要求したテストがskipになった場合は成功と扱わない。素の `unittest discover` は任意テストも列挙するため、依存がないとskipを含む。以下はFMPy固定依存を導入した仮想環境で、信頼済み公式FMUを取得して実行する任意手順。
+要求した試験がskipになったときは成功と扱わない。素の `unittest discover` は任意の試験も列挙するため、依存がないとskipを含む。FMI/SSP、protocols、Rustの実FMUは次のとおり（`mise run fmi:test` が最初の3行をまとめる）。
 
 ```sh
 .venv/bin/python -m pip install -r requirements-fmi.txt
-python3 scripts/fetch_reference_fmu.py
+.venv/bin/python scripts/fetch_reference_fmu.py
 REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python scripts/validate_all.py --fmi --ssp
-.venv/bin/python src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two-feedthrough.ssp
-.venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two-feedthrough.ssp
-REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --include-ignored
-```
-
-C製熱FMU（FMI group）は `cc` で生成し、BACnet/KNX loopbackは別venvで実行する。
-
-```sh
-.venv/bin/python src/C/thermal-fmu/build.py
-.venv/bin/python src/Python/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu data/thermal-native
-uv venv .venv-protocols && uv pip install --python .venv-protocols/bin/python -r scripts/requirements-slides.txt -r src/Python/controls/requirements-protocols.txt
+REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored
+python3.12 -m venv .venv-protocols && .venv-protocols/bin/pip install -r scripts/requirements-slides.txt -r src/Python/controls/requirements-protocols.txt
 .venv-protocols/bin/python scripts/validate_all.py --protocols
 ```
 
-SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。OpenModelicaでの設備FMU生成は未実行。[検証報告](doc/reports/validation.md)で実行コマンド・日時・版・制約を確認する。
+C製熱FMUは `.venv/bin/python src/C/thermal-fmu/build.py`、閉ループは `src/Python/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu data/thermal-native`。SSPの成功は構造/XSD検証であり、対応実行器によるシステムシミュレーションではない。preCICE と OpenFOAM は手元に入れておらず、CIの `precice`・`openfoam` ジョブで実行する（手順は [src/Python/precice/README.md](src/Python/precice/README.md)、[src/OpenFOAM/solid-slab/README.md](src/OpenFOAM/solid-slab/README.md)）。
 
 ## 総合演習・移行
 

@@ -87,7 +87,8 @@ log/work/ log/sessions/ log/review/
 | S009 | CI の拡張: rust ジョブに fmi-feedthrough（実 FMU の試験を含む）、fmi ジョブ（FMI・SSP の群）、protocols ジョブ（Python 3.12）。`mise run fmi:test` | 親 | 5 ジョブが CI で緑 |
 | S010 | preCICE の連成例: 熱 FMU を `fmiprecice`、比例制御のヒーターを `pyprecice` で serial-explicit。CI の `precice` ジョブで実行し、解析的な定常値と比べる | 親 | CI で連成が通り、定常値と一致 |
 | S011 | OpenFOAM の実 CFD: `solid-slab` を CI（Foundation 12、apt）で解き、解析解と独立の 1 次元モデルと比べる | 親 | CI で完走し、定常で 0.01 K 以内 |
-| S012〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
+| S013 | 入口の文書の現状合わせ: README・HANDOFF・FILES・STATUS を main の現状（構成、mise、CI の 7 ジョブ、検証済みの範囲）に合わせる | Sonnet/high 1 本 | 数字がすべて出典つき、`mise run check`、リンク切れ 0 |
+| S014〜 | yomiyasu による章・演習の推敲（1 件 1 エージェント、必要最小限）。終わったら `build_slides.py` で再生成 | Sonnet/medium、Skill `yomiyasu` | `doc/yomiyasu/<日付>-SNNN.md` にビフォー/アフター、意味の変更 0 |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. サブエージェント」。
@@ -100,13 +101,14 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S002 | 完了（main にマージ・push） | `docs/` → `book/`（`git mv`、40 ファイル）。参照 55 箇所（37 ファイル）を更新。`build_slides.py` と `build_catalog.py` の再生成は差分なし。core 46 件（前後同数）、`validate_repository.py` 0 errors、相対リンク切れ 0 件。[セッション文書](../sessions/S002-docs-to-book/解説書.md) | main への `--no-ff` マージと push |
 | 2026-11-08 | S003 | 完了（main にマージ・push） | 3 スキル（start / finish / session-docs）、セッション記録のフック、`.claude/settings.json`、CLAUDE.md の 1・5 節。core 46/0/0、リンク切れ 0、render の問題 0 | セッション記録を `log/sessions/` にコミットするかはユーザーの判断待ち |
 | 2026-11-08 | S004 | 完了（main にマージ・push） | 片付け: FMI 試験 2 本を ROOT 基準にし、`controls/local.py` と試験 4 件を削除（core 46 → 42）。移動: `examples/` `exercises/` `reports/` を 126 ファイル `git mv`（`src/{Python,Rust,C,Modelica,OpenFOAM}`、`book/exercises/`、`doc/{reports,research,setup}/`、`data/fmi/`）。core 42・fmi 9・ssp 5・protocols 7・Rust は移動の前後で同じ、`validate_repository.py` 0 errors、相対リンク切れ 0。[セッション文書](../sessions/S004-src-layout/解説書.md) | main への `--no-ff` マージと push |
-| 2026-11-08 | S005 | コミット済み（main 未マージ） | 監査 Must 2 件（BACnet のポート 0、`handoff.py` の root 固定）と 3・5・6・7・8・11・12・14、9 の一部、小さな指摘 3 件を直した（失敗する試験で再現してから、1 件 1 コミット）。OpenFOAM の交換は `field_adapter.py` 1 本（CFD 内向き正、時刻は終了時刻）。core 42 → 45、protocols 7 → 8、fmi 9・ssp 5 は同じ、Rust 5 → 3（玩具 main.rs の 2 件を削除）。[セッション文書](../sessions/S005-audit-fixes/解説書.md) | 9 の PID 統合（数値が変わる）、13 の変数番号。CI に fmi・protocols・browser の job |
+| 2026-11-08 | S005 | 完了（main にマージ・push、CI run 42458773915 で 7 ジョブ成功） | 監査 Must 2 件（BACnet のポート 0、`handoff.py` の root 固定）と 3・5・6・7・8・11・12・14、9 の一部、小さな指摘 3 件を直した（失敗する試験で再現してから、1 件 1 コミット）。OpenFOAM の交換は `field_adapter.py` 1 本（CFD 内向き正、時刻は終了時刻）。core 42 → 45、protocols 7 → 8、fmi 9・ssp 5 は同じ、Rust 5 → 3（玩具 main.rs の 2 件を削除）。[セッション文書](../sessions/S005-audit-fixes/解説書.md) | 9 の PID 統合（数値が変わる）、13 の変数番号。CI に fmi・protocols・browser の job |
 | 2026-11-08 | S006 | 完了（main にマージ・push） | 調査記録 `doc/research/integrations-2026-11-08.md`、ADR-0002。preCICE を連成の標準に、ESP32 は Modbus RTU 読み取り専用、FlowDesigner 保留、MuJoCo・Isaac は今は採らない | 最小例は S008。この機械に OpenFOAM・preCICE・GPU・シリアル無し |
 | 2026-11-08 | S007 | 完了（main にマージ・push） | 5 言語の例、`mise.toml`・`mise.lock`（49 件）、`ci.yml`（core・lang）、`validate_all.py --lang`、ADR-0003。手元で core 46/0/0、lang 1/0/0、5 言語の最大差 0.0 | CI run 42456943240 は core・lang とも成功。Rust・FMI ジョブは S004 の後 |
 | 2026-11-08 | S008 | 完了（main にマージ・push） | `src/Rust/esp32-modbus`（単体試験 7 件、riscv32imc の no_std ビルド）、CI の rust ジョブ、`mise run rust:test` | 実機（基板・RS-485）での確認、esp-hal の `main` |
 | 2026-11-08 | S009 | 完了（main にマージ・push） | CI に rust（fmi-feedthrough と実 FMU）・fmi（FMI 9・SSP 5）・protocols（7）の各ジョブ、`mise run fmi:test`。手元で core 42、FMI 9、SSP 5、protocols 7、Rust 実 FMU 1 | CI run 42457703276 で 5 ジョブ成功 |
 | 2026-11-08 | S010 | 完了（main にマージ・push） | `src/Python/precice/`（設定 XML、室の設定、ヒーター、`run.py`）、CI の `precice` ジョブ。run 42457940336 で 362 行、T_end 297.316666667 K、解析値との差 5.68e-14 K | 手元での実行（preCICE 本体の導入はユーザーの判断）、OpenFOAM の adapter との連成 |
 | 2026-11-08 | S011 | 完了（main にマージ・push） | CI の `openfoam` ジョブ、`src/OpenFOAM/solid-slab/check.py` と core 試験 3 件。run 42458286935: 100 s で解析解との差 0.1124 K・1 次元モデルとの差 4.9e-4 K、定常で 0.001 K | 格子と刻みの収束、adapter との連成 |
+| 2026-11-08 | S013 | コミット済み（main 未マージ） | README（構成・mise・CI の 7 ジョブ・検証済みの範囲を実行した/合成 fixture/loopback/未実行に分け、英語の要約とバッジ）、HANDOFF（worktree + mise + CI）、FILES（リンク先はすべて追跡ファイル）、STATUS（先頭に再構築後の表）。core 48 件、リンク切れ 0。数字の出典は CI run 42458773915・42457940336・42458286935 と作業記録。[セッション文書](../sessions/S013-readme-refresh/解説書.md) | S012（OpenModelica）の結果の反映 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

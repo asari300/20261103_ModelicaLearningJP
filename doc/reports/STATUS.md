@@ -1,6 +1,30 @@
 # STATUS — 教材版保存・残課題あり
 
-更新: 2026-11-08 UTC（下表は2026-11-06時点＋本節の追加）。過去成果物の復元ではなく新規再作成。実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
+更新: 2026-11-08（再構築 S001〜S011 の後を先頭の節に追加。それ以降の節は当時の記録）。過去成果物の復元ではなく新規再作成。2026-11-08 以前の実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
+
+## 2026-11-08 再構築後の現状（S001〜S011、main a7f5f05）
+
+構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の7ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は、実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
+
+|区分|対象|結果（出典）|残り|
+|---|---|---|---|
+|実行した|core の試験|48件合格・FAIL 0・SKIP 0（S013 で `mise run check`）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
+|実行した（CI）|7ジョブ|run 42458773915（main a7f5f05）ですべて成功。core・lang・rust・fmi・protocols・precice・openfoam。1つ前の run 42458641647 も全成功|—|
+|実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
+|実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）|手元には preCICE 未導入。OpenFOAM との結合は未実行|
+|実行した（CI）|OpenFOAM Foundation 12 の `solid-slab`（実CFD）|run 42458286935: 100 s で解析解との差 0.1124 K、1次元モデルとの差 4.9e-4 K、定常で 0.001 K（S011）|格子・刻みの収束、`field_adapter.py` との連成|
+|実行した|5言語（Julia・Zig・Go・Elixir・Gleam）|各251行、`basics.csv` との最大差 0.0（S007。CI の `lang`）|—|
+|実行した|ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std）|ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）|**実機（基板・RS-485）は未実行**|
+|loopback|Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0）|127.0.0.1限定。protocols 8件合格。BACnet のポートはOSが選ぶ（S005）|BACnet WriteProperty のwire検証、完全XKNX client、実機|
+|合成fixture|OpenFOAM の ASCII field adapter（`field_adapter.py`、規約は S005 で1つに統一）|合成fieldで符号・保存則・不正入力を検査|実CFDの出力との連成|
+|合成fixture|総合例（1R1C＋固定COP、3制御方式）、掃引、SSPの構造|合成入力。SSP実行器は未実行|実冷媒サイクル・実測建物の検証ではない|
+|未実行|OpenModelica / MSL（8モデル、設備FMU生成）|**S012 で作業中**|—|
+|未実行|FlowDesigner・MuJoCo・Isaac Sim/Lab|保留または今は採らない（[ADR-0002](../adr/0002-external-integrations.md)）|使い道か資料が示されたら見直す|
+|未実行|実設備・実機通信、Rumoca、BOPTEST、Spawn、HIL|実設備への書込みは禁止|版を固定した追試|
+
+監査（[doc/audit/2026-11-08-ponytail-audit.md](../audit/2026-11-08-ponytail-audit.md)）は S004・S005 で主な指摘を直した。残りは PID の統合（教材の数値が変わる）と熱FMUの変数番号。Git の状況は [HANDOFF](../../HANDOFF.md)（正本は `main`）。
+
+以下の節は当時の記録で、「Git・再開」の `rebuild-terra` の記述や試験の件数は古い（置き換え済みの数字は上表を優先する）。
 
 ## 2026-11-08 整理時点
 

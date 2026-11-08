@@ -1,6 +1,6 @@
 {
-  "git_base": "e432df5cafc2659d758e306711d71c53f7fd8593",
-  "created_utc": "2026-11-08T07:25:53.642048+00:00",
+  "git_base": "5b63feff64fe94dd0476bb0c6acf87a08c1aa515",
+  "created_utc": "2026-11-08T07:31:52.013380+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -64,18 +64,18 @@
     },
     {
       "path": "FILES.md",
-      "size": 7624,
-      "sha256": "9a186ec870680b9cf57bcdfe9c9ea5734e632a9400008f194f40bd63f2493167"
+      "size": 9978,
+      "sha256": "378e83daf949d2decf69417e60ae5c44e900dbc5d2aff84720af2e74df22607a"
     },
     {
       "path": "HANDOFF.md",
-      "size": 7627,
-      "sha256": "14981e3f744423fd9da421c5edb31a006266dbcf34720346dc509d287ca06046"
+      "size": 8642,
+      "sha256": "4f1b76989bb34a3a428dd675f758505a394c087aa3de1bfbf1cee01aab2118a3"
     },
     {
       "path": "README.md",
-      "size": 6453,
-      "sha256": "663d87dd4e51f7e85a8ee22b6fdfee0f6293ef22a13c90600c1a189a840ac0eb"
+      "size": 16446,
+      "sha256": "6a2a0ffd32f47d434df73f785e2a3996fa82875d33f60238541ac53d7989fba4"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -559,8 +559,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 14889,
-      "sha256": "7b349a4b1c77e433392727bd8a70867aa3a31d213e524284f04b1c2cc3a19177"
+      "size": 15791,
+      "sha256": "b3cc2b2701858d4825fb27f0560b2294ec7bbdef8dfb63335c6e398748dc852e"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 4991,
-      "sha256": "dcb99cced048804cf59c5c3a22fee8ec36a9a4881ce102d743b425ed4eced4e8"
+      "size": 8688,
+      "sha256": "198d558d6c9b4890c93c2aeedf85c7ece9dbe5f5def89ae950cc0ad954423516"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -709,8 +709,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 4646,
-      "sha256": "b112c035bd50fd41cc510bb34bc50412df52e558b20b4579940c5ac68437694e"
+      "size": 5031,
+      "sha256": "e93550fe2be95f9ed1aa34814da8a7bcfc2df2f67a98799f2ded6e58eb2dafaa"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -823,6 +823,16 @@
       "sha256": "53b1d95e9a182119f4ae8fa66c80086e6574d21991ba9bbaa14a0278fe05b462"
     },
     {
+      "path": "doc/sessions/S013-readme-refresh/slides.html",
+      "size": 3764,
+      "sha256": "be1c03c68d65d033d974022294b3dfcaf6ff1073290aa95b002c153293273690"
+    },
+    {
+      "path": "doc/sessions/S013-readme-refresh/\u89e3\u8aac\u66f8.md",
+      "size": 3740,
+      "sha256": "a95db1835d9393adde1db90346f1e6316e867f31882727bc5a49a223b3be6a98"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -896,6 +906,11 @@
       "path": "log/work/2026-11-08-s011-openfoam-ci.md",
       "size": 2278,
       "sha256": "cc9e5278403773f93a786916fd0a940be60d1ef8557b82fcaac532bd1f97cb9a"
+    },
+    {
+      "path": "log/work/2026-11-08-s013-readme-refresh.md",
+      "size": 4368,
+      "sha256": "fb06f1e3337ec542623fe61dc6ac55ff0e43be21be45100df68ce262b785ed20"
     },
     {
       "path": "log/work/_TEMPLATE.md",
