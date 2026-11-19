@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S047 本編の作業計画 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S047 本編の作業計画">
+
+<section class="slide" id="S01">
+  <span class="tag">S047 · 2026-11-19 · 計画</span>
+  <h1>本編（book/）を厚くする計画</h1>
+  <p class="lead">36 章は合計 48,662 字。画像の埋め込みは 0。数値と本文を結ぶ試験も無い</p>
+  <div class="big">先に<b>図と数値の骨格</b>を 1 人が作り、その上で 15 パッケージを 3 つの波で進める</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">棚卸し</span>
+  <h1>実物を数えた結果</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">1,352</span><span class="l">1 章の平均字数（最短 811、最長 2,784）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">埋め込まれた画像（mermaid は 36）</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">数値行が 1 以下の章</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">用語集の語数</span></div>
+  </div>
+  <ul>
+    <li>演習は 92 問（2.6 問/章）。12 本が同じヒント</li>
+    <li>他の章へのリンクは 1 行。章の型は 4 つに割れ、定型文が 26 章に残る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">親の見立て</span>
+  <h1>当たった点と違った点</h1>
+  <table class="compact">
+    <tr><th>見立て</th><th>結果</th></tr>
+    <tr><td>章が短い</td><td class="ok">そのとおり。薄いのは 11〜19・28・33〜35 章</td></tr>
+    <tr><td>結果の図が無い章がある</td><td class="warn">「ある」ではなくほぼ全部。data/ の SVG 4 本のうち本文が使うのは 1 本のリンクだけ</td></tr>
+    <tr><td>CI は結果を出している</td><td class="warn">文章にしか残らない。成果物は FMU 2 つ・保持 1 日（ci.yml:414-420）</td></tr>
+    <tr><td>外部ツールは入れていない</td><td class="warn">手元に omc 1.27.2 がある（rebuild.md:13 は古い）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数値の守り方</td><td>図のモジュールに CLAIMS / RECORDED を持たせ、本文に出る文字列を試験で見る</td><td>本文の数値とコードを結ぶ試験が無かった</td></tr>
+    <tr><td>型の検査</td><td>章末のマーカーがある章だけ検査</td><td>未移行の章を落とさない</td></tr>
+    <tr><td>スライド</td><td>追加は ### ではなく ## で、1 章 11〜14 枚</td><td>### は直前の枚に入って長くなる</td></tr>
+    <tr><td>手元の omc</td><td>所有者の判断が出るまで使わない</td><td>MSL と Buildings の版が CI と違う</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>波の構成</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="波の構成: 1a 骨格、1b 7 体、2 5 体、3 2〜3 体、4 全体の読み直し">
+    <rect class="svg-box-accent" x="10" y="70" width="120" height="70" rx="8"/>
+    <text class="svg-text-b" x="70" y="110" text-anchor="middle">1a 骨格</text>
+    <rect class="svg-box" x="160" y="70" width="130" height="70" rx="8"/>
+    <text class="svg-text-b" x="225" y="100" text-anchor="middle">1b P1〜P7</text>
+    <text class="svg-text" x="225" y="122" text-anchor="middle">7 体</text>
+    <rect class="svg-box" x="320" y="70" width="130" height="70" rx="8"/>
+    <text class="svg-text-b" x="385" y="100" text-anchor="middle">2 P8〜P12</text>
+    <text class="svg-text" x="385" y="122" text-anchor="middle">5 体</text>
+    <rect class="svg-box" x="480" y="70" width="130" height="70" rx="8"/>
+    <text class="svg-text-b" x="545" y="100" text-anchor="middle">3 P13〜P15</text>
+    <text class="svg-text" x="545" y="122" text-anchor="middle">2〜3 体</text>
+    <rect class="svg-box" x="640" y="70" width="140" height="70" rx="8"/>
+    <text class="svg-text-b" x="710" y="100" text-anchor="middle">4 読み直し</text>
+    <text class="svg-text" x="710" y="122" text-anchor="middle">全章</text>
+    <line class="svg-line" x1="130" y1="105" x2="160" y2="105"/>
+    <line class="svg-line" x1="290" y1="105" x2="320" y2="105"/>
+    <line class="svg-line" x1="450" y1="105" x2="480" y2="105"/>
+    <line class="svg-line" x1="610" y1="105" x2="640" y2="105"/>
+  </svg>
+  <p>各波の終わりに統合役が用語・出典・枚数を集めて検査する。章は 11 → 17 → 8 の順</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">第 1 波</span>
+  <h1>第 1b 波の 7 パッケージ</h1>
+  <table class="compact">
+    <tr><th>P</th><th>章</th><th>図（data/ の下）</th></tr>
+    <tr><td>P1 建物熱</td><td>10</td><td>room-control</td></tr>
+    <tr><td>P2 流体</td><td>09</td><td>pipe-flow</td></tr>
+    <tr><td>P3 冷凍空調・蒸気</td><td>14・15</td><td>heat-pump-cop、rankine-balance</td></tr>
+    <tr><td>P4 制御</td><td>28</td><td>controls-step</td></tr>
+    <tr><td>P5 検証・推定</td><td>33</td><td>identification</td></tr>
+    <tr><td>P6 基礎の数値</td><td>01・05・08</td><td>numerics</td></tr>
+    <tr><td>P7 総合</td><td>32・36</td><td>capstone-sweep</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>所有者の判断 7 件（特に手元の omc を根拠にしてよいか）</li>
+    <li>P0 を worktree で実行し、マージしてから P1〜P7 を渡す</li>
+    <li>索引（doc/sessions/README.md）と rebuild.md の S047 の行は親が足す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
