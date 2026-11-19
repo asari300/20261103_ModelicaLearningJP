@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S032 伏せ字の穴 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S032 伏せ字の穴">
+
+<section class="slide" id="S01">
+  <span class="tag">S032 · 2026-11-19 · 監査の指摘 1</span>
+  <h1>セッション記録の伏せ字の穴をふさぐ</h1>
+  <p class="lead">環境変数の代入、JSON の password、Bearer、秘密鍵のブロックが、伏せ字にも --check にも漏れていた</p>
+  <div class="big">先に<b>失敗する試験</b>で 11 形のうち 10 形の漏れを再現し、規則を 3 つ足して 0 にした</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>何が問題だったか</h1>
+  <ul>
+    <li>記録は伏せ字にして log/sessions/ にコミットする。public の履歴に入ると取り消せない</li>
+    <li>汎用の規則は単語の境界で始まるので、GH_TOKEN や OPENAI_API_KEY の代入を消さなかった</li>
+    <li>--check（leftovers）は同じ規則を使うので、漏れても取りこぼし 0 件と出た</li>
+    <li>finish-session の LEAK も接頭辞つきのトークンしか見ていなかった</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>足した規則</h1>
+  <table class="compact">
+    <tr><th>規則</th><th>拾うもの</th><th>理由</th></tr>
+    <tr><td>汎用の名前つき代入</td><td>名前の後ろに英数字と _ が続く形、引用符つきの名前（JSON）</td><td>先頭の \b を外し、名前の後ろに \w* を許す。前の英数字は一致に含めないので長い文字列でも線形</td></tr>
+    <tr><td>Bearer</td><td>Bearer の後ろの 16 文字以上</td><td>Authorization ヘッダの形</td></tr>
+    <tr><td>秘密鍵のブロック</td><td>BEGIN から END まで（END が無ければ文末まで）</td><td>記録は長さで切れるので END が無いことがある。本文ごと消す</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>順番は具体的なものから</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="規則の順番">
+    <rect class="svg-box" x="20" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="106" text-anchor="middle">接頭辞つき</text>
+    <rect class="svg-box-accent" x="215" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="300" y="106" text-anchor="middle">名前つき代入</text>
+    <rect class="svg-box-accent" x="410" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="495" y="106" text-anchor="middle">Bearer・鍵</text>
+    <rect class="svg-box" x="605" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="690" y="106" text-anchor="middle">メール・パス</text>
+    <line class="svg-line" x1="190" y1="100" x2="215" y2="100"/>
+    <line class="svg-line" x1="385" y1="100" x2="410" y2="100"/>
+    <line class="svg-line" x1="580" y1="100" x2="605" y2="100"/>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 .claude/hooks/test_save_session_log.py
+python3 .claude/hooks/save_session_log.py --check log/sessions/2026-11-08-*.md</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">10/11</span><span class="l">直す前に漏れた形</span></div>
+    <div class="kpi"><span class="n">0/11</span><span class="l">直した後</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">公開済みの記録の取りこぼし</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>token = tokens[0] のように 8 文字以上のコードの値は消える（害は無いので許容）</li>
+    <li>値が 8 文字未満の秘密、空白を含む値は対象外</li>
+    <li>LEAK は差分に自分の試験の作り物の値も拾う。止まったら中身を見て判断する</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

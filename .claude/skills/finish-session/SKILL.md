@@ -60,8 +60,8 @@ python3 .claude/hooks/save_session_log.py --check log/sessions/*.md
 
 ```bash
 git add -A && git status --porcelain                      # .venv・__pycache__・data/cache が無いこと
-LEAK="$(whoami)|$(git config user.email)|gh[opusr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}"
-git diff --cached -U0 | grep '^+' | grep -nE "$LEAK" && echo "漏洩の疑いあり。止める" || echo "漏洩の疑い 0 件"
+LEAK="$(whoami)|$(git config user.email)|gh[opusr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|(token|secret|api[_-]?key|passw(or)?d)[A-Za-z0-9_]*[\"']?[ ]*[:=][ ]*[\"']?[^ \"'<]{8,}|[Bb]earer[ ]+[A-Za-z0-9._~+/=-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+git diff --cached -U0 | grep '^+' | grep -niE "$LEAK" && echo "漏洩の疑いあり。止める" || echo "漏洩の疑い 0 件"
 git commit
 ```
 
@@ -74,7 +74,7 @@ BRANCH=$(git branch --show-current)
 git -C "$MAIN" status --porcelain                         # main に未コミットの変更があれば止める
 git merge main                                            # 並行セッションの変更を先に取り込み、1 の試験を回し直す
 git -C "$MAIN" merge --no-ff -m "Merge $BRANCH: <要約>" "$BRANCH"
-git -C "$MAIN" diff origin/main..main -U0 | grep '^+' | grep -nE "$LEAK" || echo "push 差分の漏洩 0 件"
+git -C "$MAIN" diff origin/main..main -U0 | grep '^+' | grep -niE "$LEAK" || echo "push 差分の漏洩 0 件"
 cd "$MAIN" && git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main
 git fetch -q origin && test "$(git rev-parse main)" = "$(git rev-parse origin/main)" && echo "remote 一致"
 ```

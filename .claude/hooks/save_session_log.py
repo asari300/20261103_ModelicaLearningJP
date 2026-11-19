@@ -79,8 +79,12 @@ REDACTIONS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}"), "<redacted>"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "<redacted>"),
     (re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}"), "<redacted>"),
-    (re.compile(r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b(\s*[:=]\s*['\"]?)([^\s'\"]{8,})"),
-     r"\1\2<redacted>"),
+    # 名前の前後に英数字と _ が付く形（GH_TOKEN・OPENAI_API_KEY・DB_PASSWORD）と、JSON の "password": "…" も拾う（S032）
+    (re.compile(r"(?i)((?:api[_-]?key|secret|token|password|passwd)\w*['\"]?\s*[:=]\s*['\"]?)([^\s'\"]{8,})"),
+     r"\1<redacted>"),
+    (re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9._~+/=\-]{16,}"), r"\1<redacted>"),
+    # 本文ごと消す。記録は長さで切れていて END が無いことがあるので、無ければ文の終わりまで消す。
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"), "<redacted>"),
     (re.compile(r"[A-Za-z0-9._%+\-*]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"), "<email>"),
     (re.compile(r"/mnt/[a-z]/Users/[^/\s\"'`]+", re.I), "~"),
     (re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s\"'`]+", re.I), "~"),
