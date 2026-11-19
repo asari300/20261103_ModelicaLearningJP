@@ -4,15 +4,20 @@
 - パイプ（a | b）のある run は、shell: bash（-eo pipefail）か set -o pipefail で動く（既定の shell は bash -e で、a の失敗が隠れる）。
 - OpenModelica の apt 鍵を keyring にする step は、公式の指紋（OPENMODELICA_KEY_FPRS）を照合する。
 - `apt-get install` は scripts/apt-install.sh を通す（取得に時間の上限を付けてやり直す。S041）。やり直しの合計時間はジョブの timeout-minutes に収まる。
+- scripts/apt-install.sh の動き（S043）は、偽の sudo・timeout・apt-get を PATH に置いて確かめる（実際の apt とミラーでは回していない）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
 """
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 CI = Path(__file__).resolve().parents[1] / '.github/workflows/ci.yml'
 APT_SH = CI.parents[2] / 'scripts/apt-install.sh'
-APT_TRIES = 3                         # scripts/apt-install.sh の試行回数
+APT_TRIES = 3                         # scripts/apt-install.sh の既定の試行回数（`APT_TRIES=N sh ...` で替える。S043）
 PIPE = re.compile(r'(?<!\|)\|(?!\|)')
 
 
@@ -33,7 +38,8 @@ def problems(text):
                 out.append(f'{name}: {label}: パイプがあるのに pipefail が無い')
             if 'apt-get install' in run:
                 out.append(f'{name}: {label}: apt-get install を直接呼んでいる（scripts/apt-install.sh を通す）')
-            apt_seconds += APT_TRIES * sum(int(x) for x in re.findall(r'apt-install\.sh (\d+) ', run))
+            for tries, limit in re.findall(r'(?:APT_TRIES=(\d+) )?sh scripts/apt-install\.sh (\d+) ', run):
+                apt_seconds += int(tries or APT_TRIES) * int(limit)
             if 'openmodelica-keyring' in run and 'OPENMODELICA_KEY_FPRS' not in run:
                 out.append(f'{name}: {label}: OpenModelica の鍵の指紋を照合していない')
         m = re.search(r'^    timeout-minutes: (\d+)$', body, re.M)
@@ -61,12 +67,100 @@ class CiWorkflow(unittest.TestCase):
         self.assertEqual(problems(job % (30, 'sh scripts/apt-install.sh 300 x')), [])
         self.assertEqual(len(problems(job % (10, 'sh scripts/apt-install.sh 300 x'))), 1)       # 900 秒 > 10 分 - 5 分
 
+    def test_per_job_apt_tries_count_in_the_timeout_sum(self):
+        job = 'x\njobs:\n  a:\n    runs-on: x\n    timeout-minutes: %d\n    steps:\n      - run: APT_TRIES=5 sh scripts/apt-install.sh 300 x\n'
+        self.assertEqual(problems(job % 30), [])                                  # 1500 秒 = 30 分 - 5 分
+        self.assertEqual(len(problems(job % 29)), 1)
+
     def test_apt_install_script_cuts_a_stalled_download_and_retries(self):
         sh = APT_SH.read_text(encoding='utf-8')
         self.assertIn('sudo timeout -k', sh)                  # root の timeout なので、apt の子（取得の helper）まで確実に止まる
         self.assertIn('--download-only', sh)                  # dpkg の途中で切らない。切るのは取得だけ
-        self.assertEqual(len(re.findall(r'for i in (?:\S+ ){%d}\S+; do' % (APT_TRIES - 1), sh)), 1)
+        self.assertEqual(subprocess.run(['sh', '-n', str(APT_SH)]).returncode, 0)
 
+
+FAKE_SUDO = '#!/bin/sh\nexec "$@"\n'
+FAKE_TIMEOUT = '#!/bin/sh\nshift 3\nexec "$@"\n'            # `timeout -k 10 <上限>` の 3 語を捨てて実行する
+# 取得（--download-only）は DL_OK 回目の呼び出しで成功し、それまでは 124（timeout の時間切れ）で終わる。呼び出しのたびに先頭のミラーを記録する
+FAKE_APT = """#!/bin/sh
+echo "$*" >> "$FAKE_LOG"
+case "$*" in
+  *--download-only*)
+    n=$(( $(cat "$FAKE_COUNT" 2>/dev/null || echo 0) + 1 )); echo $n > "$FAKE_COUNT"
+    echo "first=$(head -n 1 "$APT_MIRRORS_FILE" 2>/dev/null | cut -f1)" >> "$FAKE_LOG"
+    [ "$n" -ge "$DL_OK" ] || exit 124 ;;
+esac
+"""
+MIRRORS = ('http://us-east-2.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\n'
+           'https://archive.ubuntu.com/ubuntu/\tpriority:2\n'
+           'https://security.ubuntu.com/ubuntu/\tpriority:3\n')
+
+
+class AptInstallScript(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        bin_dir = self.tmp / 'bin'
+        bin_dir.mkdir()
+        for name, body in (('sudo', FAKE_SUDO), ('timeout', FAKE_TIMEOUT), ('apt-get', FAKE_APT)):
+            (bin_dir / name).write_text(body)
+            (bin_dir / name).chmod(0o755)
+        self.mirrors = self.tmp / 'apt-mirrors.txt'
+        self.log = self.tmp / 'log'
+        self.env = {**os.environ, 'PATH': f'{bin_dir}:{os.environ["PATH"]}', 'FAKE_LOG': str(self.log),
+                    'FAKE_COUNT': str(self.tmp / 'count'), 'APT_MIRRORS_FILE': str(self.mirrors)}
+        self.env.pop('APT_TRIES', None)
+
+    def run_script(self, dl_ok, tries=None, mirrors=MIRRORS):
+        if mirrors is not None:
+            self.mirrors.write_text(mirrors)
+        env = {**self.env, 'DL_OK': str(dl_ok), **({'APT_TRIES': str(tries)} if tries else {})}
+        r = subprocess.run(['sh', str(APT_SH), '300', 'pkg=1'], env=env, capture_output=True, text=True)
+        log = self.log.read_text().splitlines() if self.log.exists() else []
+        return r, log
+
+    def test_success_on_the_first_try_leaves_the_mirrors_alone(self):
+        r, log = self.run_script(dl_ok=1)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.mirrors.read_text(), MIRRORS)
+        self.assertEqual([x for x in log if x.startswith('install')], ['install -y -q --download-only pkg=1', 'install -y -q pkg=1'])
+        self.assertFalse([x for x in log if x.startswith('update')])
+
+    def test_the_mirror_is_switched_before_each_retry(self):
+        r, log = self.run_script(dl_ok=3)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([x for x in log if x.startswith('first=')],
+                         ['first=http://us-east-2.ec2.archive.ubuntu.com/ubuntu/',       # 1 回目: 元のまま
+                          'first=https://archive.ubuntu.com/ubuntu/',                    # 2 回目の前に替わる
+                          'first=http://azure.archive.ubuntu.com/ubuntu/'])              # 3 回目の前にさらに替わる
+        self.assertEqual(len([x for x in log if x.startswith('update')]), 2)              # 替えるたびに索引を更新する
+        text = self.mirrors.read_text()
+        self.assertIn('http://us-east-2.ec2.archive.ubuntu.com/ubuntu/\tpriority:9\n', text)   # 元の先頭は後ろへ回る（失敗のときの予備）
+        self.assertEqual(text.count('priority:1\n'), 1)                                       # 先頭は 1 本だけ
+        self.assertEqual(log[-1], 'install -y -q pkg=1')
+
+    def test_number_of_tries_follows_apt_tries(self):
+        for tries, expected in ((None, 3), (5, 5)):
+            self.log.unlink(missing_ok=True)
+            (self.tmp / 'count').unlink(missing_ok=True)
+            r, log = self.run_script(dl_ok=99, tries=tries)
+            self.assertEqual(r.returncode, 1)
+            self.assertEqual(len([x for x in log if '--download-only' in x]), expected)
+            self.assertEqual(len([x for x in log if x.startswith('update')]), expected - 1)    # 最後の失敗の後は替えない
+
+    def test_without_a_usable_mirror_list_it_only_retries(self):
+        for mirrors in (None, 'not a mirror list\n'):
+            self.log.unlink(missing_ok=True)
+            (self.tmp / 'count').unlink(missing_ok=True)
+            self.mirrors.unlink(missing_ok=True)
+            r, log = self.run_script(dl_ok=2, mirrors=mirrors)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(len([x for x in log if '--download-only' in x]), 2)
+            self.assertFalse([x for x in log if x.startswith('update')])
+            self.assertEqual(self.mirrors.read_text() if mirrors else self.mirrors.exists(), mirrors or False)
+
+
+class CiWorkflowFingerprints(unittest.TestCase):
     def test_fingerprints_are_pinned(self):
         text = CI.read_text(encoding='utf-8')
         m = re.search(r'^  OPENMODELICA_KEY_FPRS: "([0-9A-F ]+)"$', text, re.M)
