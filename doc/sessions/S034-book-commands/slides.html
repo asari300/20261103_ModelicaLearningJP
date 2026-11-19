@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S034 book-commands — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S034 book-commands">
+
+<section class="slide" id="S01">
+  <span class="tag">S034 · 2026-11-19 · 運用</span>
+  <h1>本文のコマンドを動くものに直す</h1>
+  <p class="lead">監査 2026-11-19 の指摘 5（import の道筋が古い）と指摘 8（試験件数が古い）</p>
+  <div class="big">学習者が最初に打つ <b>4 つのコマンド</b>が <b>ModuleNotFoundError</b> だった</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>第 8 章と演習 05 の <code>from examples.python.basics import ...</code> を、今の配置で動く形にする（S004 で <code>src/Python/examples/</code> に移ったため）</li>
+    <li>book/ の他にも古いパスが無いか調べ、再発を防ぐ試験を 1 本足す</li>
+    <li>README・STATUS の「core 48件」を、収集で確かめた数に直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>直し方</td><td><code>cd src/Python/examples &amp;&amp; python3 -c 'import basics; ...'</code></td><td>パッケージ化も PYTHONPATH の設定も増やさず、試験（<code>tests/test_basics.py</code>）と同じ import にそろう</td></tr>
+    <tr><td>試験</td><td>book/ のコードから import と .py / unittest のパスを拾い、実在を確かめる</td><td>validate_repository.py はリンクしか見ず、コード中のパスは見ない</td></tr>
+    <tr><td>件数</td><td>日付つきの収集値 90 件を書き、現在値は <code>mise run check</code> の出力を見るとする</td><td>数字だけを書くと次の追加で古くなる</td></tr>
+    <tr><td>直さない所</td><td>日付つきの doc/reports と監査・作業記録</td><td>当時の記録で、当時は正しかった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>どこを直したか</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="古い import が正しい import になる">
+    <rect class="svg-box" x="40" y="90" width="300" height="80" rx="10"/>
+    <text class="svg-text-b" x="190" y="125" text-anchor="middle">from examples.python.basics</text>
+    <text class="svg-text" x="190" y="150" text-anchor="middle">ModuleNotFoundError</text>
+    <line class="svg-line" x1="340" y1="130" x2="460" y2="130"/>
+    <rect class="svg-box-accent" x="460" y="90" width="300" height="80" rx="10"/>
+    <text class="svg-text-b" x="610" y="125" text-anchor="middle">cd src/Python/examples</text>
+    <text class="svg-text" x="610" y="150" text-anchor="middle">import basics</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -c 'from examples.python.basics import compare_spring_and_heat'   # ModuleNotFoundError
+cd src/Python/examples &amp;&amp; python3 -c 'import basics; print(basics.compare_spring_and_heat())'
+python3 -m unittest tests.test_book_commands -v</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">4</span><span class="l">直したコマンド</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">足した試験</span></div>
+    <div class="kpi"><span class="n">90</span><span class="l">core の収集数（S034 開始時）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>試験は import と .py のパスだけを見る。<code>omc X.mos</code> や <code>mise run</code> のタスク名は見ていない（手で確かめた）</li>
+    <li>core の件数は、並行の作業が試験を足すたびに変わる。統合役が最後に数え直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

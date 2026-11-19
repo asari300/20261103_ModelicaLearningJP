@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静�
 
 | タスク | 内容 |
 | --- | --- |
-| `mise run check` | core 48件、`validate_repository.py`、伏せ字の規則 |
+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S034 開始時は収集で90件）、`validate_repository.py`、伏せ字の規則 |
 | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
@@ -91,7 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
-| 実行した | core の試験 | 48件合格・FAIL 0・SKIP 0（この文書の作成時に `mise run check`）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
+| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S034 開始時）に `tests/validation_groups.json` の core を unittest の loader で収集すると90件（収集のみ。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
 | 実行した（CI） | 12ジョブ | run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功。それまでの 10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712、7ジョブは run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025） | run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃（外気 −12.3〜−1.1 ℃）、暖房は 20〜22 ℃のヒステリシスどおり、壁の C ΔT 1.403e7 J とポートの熱流の積分 1.405e7 J が一致、放熱器 5.10e7 J と加熱器 5.17e7 J。1 日だけで、実建物の性能や付属の参照結果との比較ではない |
 | 実行した（CI） | Rumoca v0.10.4 の CLI で `Decay.mo`（S025） | run 42466555449: solve IR は状態 1・パラメータ 1、解析解 exp(−0.1 t) との最大差 1.9e-7（既定の許容差）。ソースからのビルド、大きなライブラリ（MSL）は未実行 |
