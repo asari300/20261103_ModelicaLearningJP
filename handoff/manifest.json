@@ -1,6 +1,6 @@
 {
-  "git_base": "422f0b99eb0d666fe933771b1c397f67e910c53e",
-  "created_utc": "2026-11-19T03:58:11.691148+00:00",
+  "git_base": "66f1f5b78f670b5694d8bb599296873dc83fc52f",
+  "created_utc": "2026-11-19T04:15:18.539578+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 24504,
-      "sha256": "928111d6955ae95dbb1197cf592aea4e526af8e6d0f33b0ffadcfd3b3caed947"
+      "size": 24962,
+      "sha256": "49b090df83b3b1de305087315a17012db13790f1344bb15036037e4afbed746b"
     },
     {
       "path": ".gitignore",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 26244,
-      "sha256": "073ef6d674114b9a79f2e3c30a285e4e2680eef337b7ffffdeb6221b29809063"
+      "size": 26894,
+      "sha256": "483094a752077c512b505291db643cbd90396a04d899f91a001c856779e59608"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -579,8 +579,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 45686,
-      "sha256": "a3159e30622029c5605b68dd40749b8fd1a98ca15455d6285402240c447a1bb6"
+      "size": 48265,
+      "sha256": "d140110a909f66cca64f29576b8d33f31662745221360cb358bb523cc9896c26"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -589,8 +589,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 13933,
-      "sha256": "8fa940d285ad09b83f49ca02960f7cc7d96a748b9d7f287b2508f67d1efea369"
+      "size": 14325,
+      "sha256": "91fdde73267c7f0d3dab6e8e425ed483ab33b1c31ab3d27542181b9d9507292c"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -729,8 +729,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 17573,
-      "sha256": "d9100cbc0853ee6f39a911d712c29df7f4b44caf074c87772c3fc5620814a853"
+      "size": 18091,
+      "sha256": "a8c7a71092bff64b2fc2477c8d9d52b2cf057bcf6bf4fbc6507a39804ec1a0de"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1153,6 +1153,16 @@
       "sha256": "b7ec6b436a9e00a9a209de56292e6f38a5a406bd612c45b30c29495c1e7b4090"
     },
     {
+      "path": "doc/sessions/S043-apt-mirror-fallback/slides.html",
+      "size": 5796,
+      "sha256": "86d131b0d2c65ed4d7957dccda5d9c09dd3587b46243671c295f1b95f273b20e"
+    },
+    {
+      "path": "doc/sessions/S043-apt-mirror-fallback/\u89e3\u8aac\u66f8.md",
+      "size": 11329,
+      "sha256": "88923605384b779a8ace88ea5e87ab7969da746be710ae8d56562b2cfff404da"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1439,13 +1449,18 @@
     },
     {
       "path": "log/work/2026-11-19-s041-review-wrap.md",
-      "size": 7116,
-      "sha256": "5591f2441e8d69032021a8ccd95272cc3fff9240b9ae9f0e5aed1c0b8556809c"
+      "size": 7643,
+      "sha256": "a32a08ee310333fd27b922c68ec2973fee0afc0a80d4ecb160350fa45dbb5e1c"
     },
     {
       "path": "log/work/2026-11-19-s042-book-open-points.md",
       "size": 4061,
       "sha256": "29db677e0549022f4e0f62221a4b214ef0c29442d2a5f87536a81f58bcd89da7"
+    },
+    {
+      "path": "log/work/2026-11-19-s043-apt-mirror-fallback.md",
+      "size": 5208,
+      "sha256": "dcd5dff8ad426370e7c9d32b827f77a6a10d3e9a5a8405cc0935a7eee291271f"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -1474,8 +1489,8 @@
     },
     {
       "path": "scripts/apt-install.sh",
-      "size": 1201,
-      "sha256": "1fef7f97be755b68fd3d358106da741b55ba050f1b98c40684b538ee73b8eb95"
+      "size": 3063,
+      "sha256": "9a312b81e6a7af45d1e94a4e483ee3ae986ce12c47262540f7c9b0f32dd7ef3a"
     },
     {
       "path": "scripts/build_catalog.py",
@@ -2299,8 +2314,8 @@
     },
     {
       "path": "tests/test_ci_workflow.py",
-      "size": 4690,
-      "sha256": "d868abd366fdebd0b12eb413b1cce22a9ab1350f00662a5cf982cfb240c77a5e"
+      "size": 10206,
+      "sha256": "b4f0479ed3d76ad1cdd32f6f14c78f98550a8af21de67e517618f514e1b1964e"
     },
     {
       "path": "tests/test_controls_extended.py",
