@@ -34,11 +34,12 @@
 - `tests.test_ci_workflow`: 15 件合格（直す前は 11 件）。**直す前の ci.yml（HEAD の版）では 4 件が落ちた**（`test_hardening`、`OpenFoamScriptFetch` の 3 件）。
 - 偽の curl での断片の確認（合成）: HTML 0 回 → curl 1 回で実行、HTML 2 回 → 3 回で実行、HTML 続く → 3 回で非 0・実行されず・`<!DOCTYPE html>`・状態の行・先頭 20 行（21 行目は無い）を出力。
 - `validate_repository.py`: 0 errors。`mise run check`: CORE PASS=122・FAIL 0・SKIP 0（S043 の統合時は 118 件、増えた 4 件は今回の試験）。`check_docs.py`: 全デッキ OK、文書 182 件 / 相対リンク 491 件 / 切れ 0 件。`build_slides.py`: book/ を触らないので走らせていない。
-- 実際の `dl.openfoam.com`・runner では**未実行**。
+- 実際の `dl.openfoam.com`・runner では、この時点では**未実行**。
+- CI（S045 で追記。親が gh で確認）: run 44458511976（main 222c1d4、S044 のマージ。S042・S043・S044 の変更をすべて含む）は 1 回目の試行で 12 ジョブすべて成功（`openfoam` 176 秒、`precice-openfoam` 184 秒、`openmodelica` 98 秒、`precice` 96 秒、`browser` 94 秒、`lang` 62 秒、`buildings` 58 秒、`fmi` 41 秒、`rust` 36 秒、`protocols` 31 秒、`core` 13 秒、`rumoca` 6 秒）。新しい step は 1 回目の取得で `HTTP 200 type=application/x-sh` を受け取り、スクリプトを実行できた（HTML は返らなかった）。`scripts/apt-install.sh` は 7 つの step すべてで通った。**確かめられていない**: 取り直しと HTML の診断の出力（HTML が返らず走っていない）。run 44457222808 で runner に HTML が返った原因は【未確認】のまま。
 
 ## 残したこと
 
-- push 後の run で `precice-openfoam` が通るか。「`#!` で始まらない」の警告が出たか。
-- S043 のミラーの切り替えは、実際の CI で未確認のまま。
+- push 後の run で `precice-openfoam` が通るか（run 44458511976 で通った）。HTML が返ったとき（「`#!` で始まらない」）の出力は未確認。
+- S043 のミラーの切り替えは、実際の CI で未確認のまま（run 44458511976 でも「取得元を」が 0 件）。
 - スクリプトの SHA-256 の固定は、公式が指紋を公開してから（【未確認】）。
 - 判断待ち（指摘 2・5・6、REQUIREMENTS.md:6）は変わらない。

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S045 今日の締め — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S045 今日の締め">
+
+<section class="slide" id="S01">
+  <span class="tag">S045 · 2026-11-19 · 保守（締め）</span>
+  <h1>今日（S030〜S044）の締め</h1>
+  <p class="lead">S044 を含む run 44458511976 で、12 ジョブすべてが 1 回目の試行で成功した</p>
+  <div class="big">確かめたことと<b>確かめられていないこと</b>を分けて書く。コードは変えない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">今日の流れ</span>
+  <h1>15 セッション</h1>
+  <ul>
+    <li>S030 推敲 → S031 全体監査（指摘 13 件）→ S032〜S036 修正 → S037 統合</li>
+    <li>S038〜S041 第 2 ラウンド（伏せ字の機械名、ADR の推敲、レビュー、レビューの残りと CI の apt 取得）</li>
+    <li>S042 本文の確かめられる点 9 件、S043 apt のミラーの切り替え、S044 スクリプトの確認</li>
+    <li>core の試験は 109 件（S037）から 122 件（S044）へ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">CI</span>
+  <h1>今日の 5 回の run</h1>
+  <table class="compact">
+    <tr><th>run</th><th>含む S</th><th>結果</th></tr>
+    <tr><td>44449999172</td><td>S030</td><td>10 成功。openfoam と precice が止まり取り消し</td></tr>
+    <tr><td>44451724135</td><td>S031〜S037</td><td>11 成功。precice が 10 分で打ち切り</td></tr>
+    <tr><td>44454478529</td><td>S038〜S041</td><td>11 成功。openfoam が遅いミラーで時間切れ</td></tr>
+    <tr><td>44457222808</td><td>S042・S043</td><td>2 回とも 11 成功。precice-openfoam が HTML を受け取り failure</td></tr>
+    <tr><td>44458511976</td><td>S042〜S044</td><td class="ok">12 成功（1 回目の試行）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">CI の事実</span>
+  <h1>最後の run で確かめたこと・確かめていないこと</h1>
+  <div class="cols-2">
+    <div class="card hl">
+      <h3>確かめた</h3>
+      <ul>
+        <li>S044 の新しい step が HTTP 200 の application/x-sh を受け取り、実行できた</li>
+        <li>apt-install.sh が 7 つの step で通った</li>
+        <li>12 ジョブが 13〜184 秒で成功</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="warn">確かめていない</h3>
+      <ul>
+        <li>S043 のミラーの切り替え（「取得元を」が 0 件）</li>
+        <li>S044 の取り直しと HTML の診断（HTML が返らなかった）</li>
+        <li>HTML が返った原因は【未確認】</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">判断待ち</span>
+  <h1>所有者の判断待ち 6 件</h1>
+  <table class="compact">
+    <tr><th>#</th><th>内容</th></tr>
+    <tr><td>1</td><td>指摘 2: 履歴の作者メールとログイン名入りパス。今後のコミットを noreply にするか</td></tr>
+    <tr><td>2</td><td>指摘 6: settings.json の python3 -I - の許可を消すか</td></tr>
+    <tr><td>3</td><td>REQUIREMENTS.md:6 の LICENSE の記述を残すか</td></tr>
+    <tr><td>4</td><td>ADR-0005 の【未確認】（GPL のファイルを含んだ配布、著作権者名）</td></tr>
+    <tr><td>5</td><td>本文で書き手の意図が要るもの（演習 13、「契約」の語ほか）</td></tr>
+    <tr><td>6</td><td>監査とレビューを Sonnet / high で回す運用を既定にするか</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次の作業の候補</h1>
+  <ul>
+    <li>親: 今日のセッション記録のコミット、マージ・push、CI の確認、古い worktree の片付け</li>
+    <li>次の CI の run で、遅いミラーの日の切り替えと、HTML が返る日の診断を確かめる</li>
+    <li>鍵・スクリプトの指紋の照合（公式が公開したら）、openfoam12 の no-install-recommends</li>
+    <li>ESI のスクリプトの SHA-256 の固定は、公式の更新で落ちるので今は入れない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

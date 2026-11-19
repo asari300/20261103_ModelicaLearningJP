@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静�
 
 | タスク | 内容 |
 | --- | --- |
-| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S043 の統合時は118件）、`validate_repository.py`、伏せ字の規則 |
+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S044・S045 の統合時は122件）、`validate_repository.py`、伏せ字の規則 |
 | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 42474954787（main、S029、2026-11-08）。2026-11-19 の run 44451724135（main ca46385、S031〜S037）は 11ジョブ成功、`precice` が apt の取得の停止で cancelled。続く run 44454478529（main 1e4561d、S041）は 11ジョブ成功（`precice` を含む）、`openfoam` が遅い Ubuntu のミラーで取得が3回とも時間切れになり failure（S043 が取得元を替える形に直した。CI では未実行）。続く run 44457222808（main e89f091、S042・S043）は 2 回の試行とも 11ジョブ成功、`precice-openfoam` だけ failure（`dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り、root の bash に流した。再実行でも同じ。原因【未確認】。S044 が、先頭が `#!` と確かめてから動かし、違えば状態と先頭 20 行をログに出す形に直した。取り直しで直るとは限らない。CI では未実行）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 44458511976（main 222c1d4、S044 のマージ、2026-11-19。1 回目の試行で 12ジョブすべて成功。S042〜S044 の変更を含む）。同じ日の先の 4 回の run は、取得に関わる止まりで全ジョブ成功にならなかった: 44449999172（S030、10ジョブ成功、`openfoam` と `precice` がインストールで止まり取り消し）、44451724135（S031〜S037、11ジョブ成功、`precice` が apt の取得の停止で cancelled）、44454478529（S041、11ジョブ成功、`openfoam` が遅い Ubuntu のミラーで時間切れ）、44457222808（S042・S043、2 回の試行とも 11ジョブ成功、`precice-openfoam` が `dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り failure。原因【未確認】）。最後の run で確かめられていないこと: S043 のミラーの切り替え（ログに「取得元を」が 0 件。速いミラーでやり直しが起きなかった）と、S044 の取り直し・HTML の診断の出力（HTML が返らなかった）。その前の全ジョブ成功は run 42474954787（main、S029、2026-11-08）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -91,7 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
-| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S043 の統合時）の `mise run check` は core 118件合格・FAIL 0・SKIP 0（S041 の統合時は113件、S034 開始時は収集で90件。S032〜S043 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
+| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S044・S045 の統合時）の `mise run check` は core 122件合格・FAIL 0・SKIP 0（S043 の統合時は118件、S041 の統合時は113件、S034 開始時は収集で90件。S032〜S043 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
 | 実行した（CI） | 12ジョブ | run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功。それまでの 10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712、7ジョブは run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025） | run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃（外気 −12.3〜−1.1 ℃）、暖房は 20〜22 ℃のヒステリシスどおり、壁の C ΔT 1.403e7 J とポートの熱流の積分 1.405e7 J が一致、放熱器 5.10e7 J と加熱器 5.17e7 J。1 日だけで、実建物の性能や付属の参照結果との比較ではない |
 | 実行した（CI） | Rumoca v0.10.4 の CLI で `Decay.mo`（S025） | run 42466555449: solve IR は状態 1・パラメータ 1、解析解 exp(−0.1 t) との最大差 1.9e-7（既定の許容差）。ソースからのビルド、大きなライブラリ（MSL）は未実行 |
@@ -134,6 +134,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S042。S030・S039 で残した「書き手に確かめたい点」のうち、事実で確かめられた 9 件を直した（演習 13 など書き手の判断は残した）。[解説書](doc/sessions/S042-book-open-points/解説書.md)。
 - 2026-11-19: S043。S041 の push 後の run 44454478529 で `openfoam` だけ failure（遅い Ubuntu のミラーで取得が3回とも時間切れ）。やり直しの前に取得元のミラーを替える形にした（`openfoam` は5回、`timeout-minutes` 40）。CI では未実行。[解説書](doc/sessions/S043-apt-mirror-fallback/解説書.md)。
 - 2026-11-19: S044。S042・S043 の push 後の run 44457222808 で `precice-openfoam` だけ failure（`dl.openfoam.com` のスクリプトの取得で HTML を受け取り、root の bash に流した）。取得したファイルの先頭が `#!` と確かめてから実行し、違えば 3 回まで取り直し、それでも違えば HTTP の状態と先頭 20 行をログに出して落とす形にした（再実行でも同じ失敗で、原因【未確認】。取り直しで直るとは限らず、次の run のログで中身を見て判断する）。CI では未実行。[解説書](doc/sessions/S044-esi-script-check/解説書.md)。
+- 2026-11-19: S045。今日の締め。S044 を含む run 44458511976 で 12 ジョブすべて成功したことを、計画・README・STATUS・作業記録に書いた。S030〜S045 の表、CI の 5 回の run、所有者の判断待ち 6 件、次回の候補を [解説書](doc/sessions/S045-day-wrap/解説書.md) に 1 枚にまとめた。コードは変えていない。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証
