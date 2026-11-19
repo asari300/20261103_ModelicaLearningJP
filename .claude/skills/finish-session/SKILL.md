@@ -66,6 +66,7 @@ git diff --cached -U0 | grep '^+' | grep -niE "$LEAK" && echo "漏洩の疑い�
 git commit
 ```
 
+- コミットの作者メールが GitHub の noreply アドレスだけであること（S046、ADR-0006）: `git log main..HEAD --format=%ae | sort -u` の出力が `users.noreply.github.com` で終わる行だけ。個人のメールが出たら止める（`git config user.email` を直して作り直す。公開済みの履歴は書き換えない）。
 - ホームの絶対パスは `~` に置き換える。末尾にシステムが指示する Co-Authored-By の行を付ける。
 
 ## 6. main にマージして push する

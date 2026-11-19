@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Read(//tmp/**)",
-      "Bash(/usr/bin/python3 -I -)",
       "Bash(git status:*)",
       "Bash(git log:*)",
       "Bash(git diff:*)",
@@ -10,6 +9,9 @@
       "Bash(git worktree list:*)",
       "Bash(git branch --list:*)",
       "Bash(python3 .claude/hooks/save_session_log.py --check:*)"
+    ],
+    "deny": [
+      "Bash(/usr/bin/python3 -I -)"
     ]
   },
   "hooks": {
