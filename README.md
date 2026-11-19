@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静�
 
 | タスク | 内容 |
 | --- | --- |
-| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S041 の統合時は113件）、`validate_repository.py`、伏せ字の規則 |
+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S043 の統合時は118件）、`validate_repository.py`、伏せ字の規則 |
 | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 42474954787（main、S029、2026-11-08）。2026-11-19 の run 44451724135（main ca46385、S031〜S037）は 11ジョブ成功、`precice` が apt の取得の停止で cancelled。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 42474954787（main、S029、2026-11-08）。2026-11-19 の run 44451724135（main ca46385、S031〜S037）は 11ジョブ成功、`precice` が apt の取得の停止で cancelled。続く run 44454478529（main 1e4561d、S041）は 11ジョブ成功（`precice` を含む）、`openfoam` が遅い Ubuntu のミラーで取得が3回とも時間切れになり failure（S043 が取得元を替える形に直した。CI では未実行）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -91,7 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
-| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S041 の統合時）の `mise run check` は core 113件合格・FAIL 0・SKIP 0（S034 開始時は収集で90件。S032〜S041 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
+| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S043 の統合時）の `mise run check` は core 118件合格・FAIL 0・SKIP 0（S041 の統合時は113件、S034 開始時は収集で90件。S032〜S043 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
 | 実行した（CI） | 12ジョブ | run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功。それまでの 10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712、7ジョブは run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025） | run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃（外気 −12.3〜−1.1 ℃）、暖房は 20〜22 ℃のヒステリシスどおり、壁の C ΔT 1.403e7 J とポートの熱流の積分 1.405e7 J が一致、放熱器 5.10e7 J と加熱器 5.17e7 J。1 日だけで、実建物の性能や付属の参照結果との比較ではない |
 | 実行した（CI） | Rumoca v0.10.4 の CLI で `Decay.mo`（S025） | run 42466555449: solve IR は状態 1・パラメータ 1、解析解 exp(−0.1 t) との最大差 1.9e-7（既定の許容差）。ソースからのビルド、大きなライブラリ（MSL）は未実行 |
@@ -132,6 +132,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S031〜S037。全体監査（S031、[報告](doc/audit/2026-11-19-ponytail-audit.md)、13件）と、その指摘の修正（S032 伏せ字の穴、S033 OpenFOAM の検査の NaN・待ち、S034 本文のコマンドと件数、S035 CI の timeout・pipefail・鍵の指紋、S036 試験の後始末と check_docs）、統合（S037）。直していないのは、履歴の作者メールとログイン名（指摘 2）と `.claude/settings.json` の許可（指摘 6）で、所有者の判断待ち（[計画](doc/plan/rebuild.md) の 0 節）。
 - 2026-11-19: S038〜S041。S038 セッション記録の伏せ字に機械の名前と利用者の追加語、S039 設計判断と現状報告の推敲、S040 今日のコードのレビュー、S041 レビューの残りの修正（伏せ字の遅さ・引用符内の空白、`check_docs.py` の href、CI の apt 取得を切ってやり直す）と統合。CI の結果は [計画](doc/plan/rebuild.md) の進捗表（`precice` が apt 取得の停止で cancelled、その手当ては CI で未確認）。
 - 2026-11-19: S042。S030・S039 で残した「書き手に確かめたい点」のうち、事実で確かめられた 9 件を直した（演習 13 など書き手の判断は残した）。[解説書](doc/sessions/S042-book-open-points/解説書.md)。
+- 2026-11-19: S043。S041 の push 後の run 44454478529 で `openfoam` だけ failure（遅い Ubuntu のミラーで取得が3回とも時間切れ）。やり直しの前に取得元のミラーを替える形にした（`openfoam` は5回、`timeout-minutes` 40）。CI では未実行。[解説書](doc/sessions/S043-apt-mirror-fallback/解説書.md)。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

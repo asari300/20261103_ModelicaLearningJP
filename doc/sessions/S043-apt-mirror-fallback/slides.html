@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S043 apt の取得元ミラーを替えてやり直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S043 apt の取得元ミラーを替えてやり直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S043 · 2026-11-19 · 保守（CI）</span>
+  <h1>apt の取得元ミラーを替えてやり直す</h1>
+  <p class="lead">S041 の「切ってやり直す」は、同じ遅いミラーを 3 回叩いて openfoam が failure になった</p>
+  <div class="big">やり直しの前に取得元を<b>替える</b>。CI では<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">3 回の run</span>
+  <h1>今日の run で起きたこと</h1>
+  <table class="compact">
+    <tr><th>run</th><th>止まったジョブ</th><th>確かめたこと</th></tr>
+    <tr><td>44449999172（S030）</td><td>openfoam・precice が 17〜18 分止まり、取り消し</td><td>当時は timeout も apt-install.sh も無かった</td></tr>
+    <tr><td>44451724135（S031〜S037）</td><td>precice が timeout-minutes 10 で cancelled</td><td>ミラーからの取得が途中で止まった</td></tr>
+    <tr><td>44454478529（S041）</td><td>openfoam が failure（precice は成功）</td><td>300 秒 × 3 回とも打ち切り。取得元は毎回同じ AWS のミラー</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">原因</span>
+  <h1>やり直しが同じミラーに戻っていた</h1>
+  <div class="cols-3">
+    <div class="card"><div class="kpi"><span class="n">450 MB</span><span class="l">取得の合計</span></div></div>
+    <div class="card"><div class="kpi"><span class="n">302 → 278 MB</span><span class="l">2 回目に進んだのは 24 MB</span></div></div>
+    <div class="card"><div class="kpi"><span class="n">約 160 秒</span><span class="l">13 MB の deb の次の Get まで</span></div></div>
+  </div>
+  <p class="warn">apt の mirror 方式は、失敗したときだけ次のミラーへ移る。遅いだけでは移らない</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">一次情報</span>
+  <h1>runner の apt-mirrors.txt</h1>
+  <ul>
+    <li>actions/runner-images の configure-apt-sources.sh: 1 行 1 URL、タブのあとに priority:N。1 が AWS か Azure のミラー、2 が archive、3 が security</li>
+    <li>ubuntu.sources は mirror+file:/etc/apt/apt-mirrors.txt を読む</li>
+    <li>ログの Mirrorlist 152 B は、AWS 版の 3 行のバイト数と一致（Azure 版は 144 B）</li>
+    <li>【未確認】runner の実機の cat の結果。形に依存しない書き方にした</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">手当て</span>
+  <h1>失敗のたびに先頭のミラーを替える</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th></tr>
+    <tr><td>取得元</td><td>apt-mirrors.txt の先頭に別のミラーを priority:1 で足す（archive、Azure の順）。元は priority:9 で予備に残す</td></tr>
+    <tr><td>形が違うとき</td><td>書き換えず、やり直しだけ続ける</td></tr>
+    <tr><td>更新</td><td>替えるたびに apt-get update（60 秒まで、失敗しても続ける）</td></tr>
+    <tr><td>回数</td><td>既定 3 回。openfoam だけ APT_TRIES=5、timeout-minutes 30 → 40</td></tr>
+    <tr><td>入れない</td><td>--no-install-recommends（教材のケースが要るものを落とす恐れ）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">図</span>
+  <h1>やり直しの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="取得、失敗、ミラーを替える、再取得の流れ">
+    <rect class="svg-box-accent" x="20" y="70" width="180" height="70" rx="10"/>
+    <text class="svg-text-b" x="110" y="110" text-anchor="middle">取得（上限付き）</text>
+    <line class="svg-line" x1="200" y1="105" x2="300" y2="105"/>
+    <rect class="svg-box" x="300" y="70" width="200" height="70" rx="10"/>
+    <text class="svg-text" x="400" y="102" text-anchor="middle">止まる・失敗</text>
+    <text class="svg-text" x="400" y="124" text-anchor="middle">先頭のミラーを替える</text>
+    <line class="svg-line" x1="500" y1="105" x2="600" y2="105"/>
+    <rect class="svg-box" x="600" y="70" width="180" height="70" rx="10"/>
+    <text class="svg-text" x="690" y="110" text-anchor="middle">もう一度取得</text>
+    <line class="svg-line" x1="110" y1="70" x2="110" y2="30"/>
+    <text class="svg-text" x="125" y="40">成功すれば入れる段へ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>試験と検証</h1>
+  <pre><code>sh -n scripts/apt-install.sh
+.venv/bin/python -m unittest tests.test_ci_workflow</code></pre>
+  <ul>
+    <li>偽の sudo・timeout・apt-get の合成の試験。直す前の版で 2 件が落ち、直した後は全部通る</li>
+    <li>実際の runner・apt・ミラーでは未実行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>push 後の CI で見る点</h1>
+  <ul>
+    <li>openfoam のログに、切り替え前の apt-mirrors.txt の中身と「取得元を替えた」が出るか</li>
+    <li>替えた後の Get の取得元と、1 回あたりの MB が増えるか</li>
+    <li>apt-get update が 60 秒以内に通るか</li>
+    <li>候補: openfoam12 の --no-install-recommends</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
