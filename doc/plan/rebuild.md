@@ -160,7 +160,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S027 | 完了（main にマージ・push） | ライセンスを Apache-2.0 に（`LICENSE` は apache.org の全文、SHA-256 `cfc7749b…`。[ADR-0005](../adr/0005-license-apache-2.md)。GPL・LGPL・BSD・MIT の第三者のものは元のまま。GPL 由来のファイルを含むことの扱いなどは【未確認】）。README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES・Cargo.toml・gleam.toml を直した。yomiyasu を外し、CLAUDE.md の 6 節を管理役と 1 件ずつに。[セッション文書](../sessions/S027-decisions/解説書.md) | S028（PID の統合） |
 | 2026-11-08 | S028 | 完了（main にマージ・push） | 監査 9 の PID: `extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。違いは `tests/test_pid_unify.py`（直す前に失敗）で示した（初回の微分のキック 0.8 kW、飽和の出力）。PID の電力量 46.6288 → 46.5742 kWh、逸脱 67.9816 → 68.3044 K h（他の 2 方式は同じ）。CI run 42473292270 で 12 ジョブ成功。[セッション文書](../sessions/S028-pid-unify/解説書.md) | — |
 | 2026-11-08 | S029 | 完了（main にマージ・push） | `download()` が読み取りの途中の `TimeoutError`・`ConnectionError` も取り直す（main の run 42472901473 の `fmi` が `response.read()` のタイムアウトで落ちた）。試験 3 件を足し、直す前に 2 件が落ちることを確認。ADR-0003 に 1 行。main の run 42474954787 で 12 ジョブ成功。[セッション文書](../sessions/S029-fetch-timeout/解説書.md) | — |
-| 2026-11-19 | S030 | コミット済み（main 未マージ） | 章 14・演習 9・README・HANDOFF・book/index.md の 1〜数行ずつを推敲（記録は `doc/yomiyasu/`）。事実の直し: README の古い記述 2、08 章の「静的確認のみ」と CI 実行済みの食い違い、34 章の演習の文。コードブロックの前後の空行を足し、スライドは 384 枚のまま不変。CLAUDE.md の 6 節を並列可に。書き手に確かめたい点は解説書の「次回」。[セッション文書](../sessions/S030-yomiyasu-book/解説書.md) | 書き手の確認、S031（監査） |
+| 2026-11-19 | S030 | 完了（main にマージ・push） | 章 14・演習 9・README・HANDOFF・book/index.md の 1〜数行ずつを推敲（記録は `doc/yomiyasu/`）。事実の直し: README の古い記述 2、08 章の「静的確認のみ」と CI 実行済みの食い違い、34 章の演習の文。コードブロックの前後の空行を足し、スライドは 384 枚のまま不変。CLAUDE.md の 6 節を並列可に。書き手に確かめたい点は解説書の「次回」。[セッション文書](../sessions/S030-yomiyasu-book/解説書.md) | 書き手の確認、S031（監査） |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
