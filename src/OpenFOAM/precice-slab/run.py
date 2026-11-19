@@ -7,6 +7,7 @@ libpreciceAdapterFunctionObject.so が使える、libprecice 3 と `pip install 
 作業フォルダ/solid（ケースの複製、OpenFOAM の cwd）と作業フォルダ/room（fmiprecice の cwd）は、どちらも 1 つ上が作業フォルダで、
 precice-config.xml の `exchange-directory=".."` がそこを指す。合否は check.py（別の呼び出し）。
 """
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -15,6 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
+
+# src/Python/precice/run.py の wait_both（片方が失敗したら相手を止める）。同じ名前の run.py なので、パスを指定して読む
+_spec = importlib.util.spec_from_file_location('precice_run', ROOT / 'src/Python/precice/run.py')
+wait_both = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(wait_both)
 
 
 def main(argv):
@@ -41,7 +47,7 @@ def main(argv):
         room = subprocess.Popen([fmiprecice, str(work / 'room-fmi-settings.json'), str(work / 'room-precice-settings.json')],
                                 cwd=work / 'room', stdout=room_log, stderr=subprocess.STDOUT)
         foam = subprocess.Popen(['laplacianFoam'], cwd=solid, stdout=solid_log, stderr=subprocess.STDOUT)
-        codes = [p.wait(timeout=1800) for p in (room, foam)]
+        codes = wait_both.wait_both(room, foam, timeout=1800)
     print(f'participants exited with Room={codes[0]} Solid={codes[1]}; work folder {work}')
     return 1 if any(codes) else 0
 

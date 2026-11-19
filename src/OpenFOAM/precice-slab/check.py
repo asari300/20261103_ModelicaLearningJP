@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'src/Python/openfoam'))
-from field_adapter import parse, values  # noqa: E402
+from field_adapter import number, numbers, parse, values  # noqa: E402
 
 # solid-slab/check.py（fv_step と物性）。同じ名前の check.py なので、パスを指定して読む
 _spec = importlib.util.spec_from_file_location('solid_slab_check', ROOT / 'src/OpenFOAM/solid-slab/check.py')
@@ -42,14 +42,6 @@ FMU_TOL = 1e-8     # K
 STEADY = (K * T_HOT + G * T_ENV) / (K + G)
 
 
-def numbers(tokens):
-    if tokens[0] == 'uniform':
-        return [float(tokens[1])]
-    if tokens[0] == 'nonuniform':
-        return [float(v) for v in tokens[4:-1]]
-    raise ValueError(f'unsupported field value: {tokens[:3]}')
-
-
 def read_t(case, time_s):
     root = parse((Path(case) / 'solid' / format(time_s, '.12g') / 'T').read_text())
     cells = numbers(values(root, 'internalField'))
@@ -61,7 +53,7 @@ def read_t(case, time_s):
 
 def read_room(case):
     with (Path(case) / 'room.csv').open(newline='') as f:
-        rows = [(float(r['time']), float(r['Q']), float(r['T'])) for r in csv.DictReader(f)]
+        rows = [(number(r['time']), number(r['Q']), number(r['T'])) for r in csv.DictReader(f)]
     seen, out = set(), []
     for t, q, temp in rows:  # 最後の行は重複して書かれる（実測）。時刻で 1 本にする
         if t not in seen:
@@ -115,9 +107,13 @@ def analyse(case, windows=None):
     return res
 
 
+def drift_ratio(res):
+    return res['drift'] / abs(res['hot_in']) if res['hot_in'] else float('inf')
+
+
 def verdict(res):
     msgs = []
-    drift_rel = res['drift'] / abs(res['hot_in']) if res['hot_in'] else float('inf')
+    drift_rel = drift_ratio(res)
     if drift_rel > BALANCE_TOL:
         msgs.append(f'slab energy balance: cumulative drift {res["drift"]:.4g} J is {drift_rel:.3g} of the hot-wall energy > {BALANCE_TOL}')
     if res['data'] > DATA_TOL:
@@ -137,7 +133,7 @@ def main(case):
     res = analyse(case)
     worst = ', '.join(f'window {n}: {r:.3g} J' for r, n in sorted(res['worst'], reverse=True)[:3])
     print(f'windows={res["windows"]} T_room_end={res["t_end"]:.6f} K (steady {STEADY:.6f} K) Heat-Flux_end={res["q_end"]:.4f} W/m2')
-    print(f'slab balance: cumulative drift {res["drift"]:.4g} J ({res["drift"] / abs(res["hot_in"]):.3g} of the hot-wall energy {res["hot_in"]:.6g} J); worst: {worst}')
+    print(f'slab balance: cumulative drift {res["drift"]:.4g} J ({drift_ratio(res):.3g} of the hot-wall energy {res["hot_in"]:.6g} J); worst: {worst}')
     print(f'data transfer (Heat-Flux, relative): {res["data"]:.3g}; room vs analytic FMU update: {res["fmu"]:.3g} K')
     print(f'independent 1D coupled model: room {res["model_room"]:.3g} K, slab {res["model_slab"]:.3g} K')
     msgs = verdict(res)

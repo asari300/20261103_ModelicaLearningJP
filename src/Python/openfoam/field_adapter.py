@@ -77,6 +77,15 @@ def number(s):
     return v
 
 
+def numbers(tokens):
+    """['uniform', '5'] や ['nonuniform', 'List<scalar>', '3', '(', 'a', 'b', 'c', ')'] から数を取り出す。nan・inf は ValueError。"""
+    if tokens[0] == 'uniform':
+        return [number(tokens[1])]
+    if tokens[0] == 'nonuniform':
+        return [number(v) for v in tokens[4:-1]]
+    raise ValueError(f'unsupported field value: {tokens[:3]}')
+
+
 def checked_field(text, name, dimension, patch, time_s):
     root = parse(text)
     header = root.get('FoamFile')

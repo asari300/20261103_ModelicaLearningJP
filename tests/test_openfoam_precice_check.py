@@ -1,5 +1,7 @@
 """src/OpenFOAM/precice-slab/check.py の判定（S020）。OpenFOAM も preCICE も使わず、同じ順序の連成を 1 次元モデルで計算して作った合成のケースで確かめる。"""
+import contextlib
 import importlib.util
+import io
 import math
 import tempfile
 import unittest
@@ -13,7 +15,7 @@ slab = pc.slab
 WINDOWS = 40
 
 
-def synthetic_case(root, bump_slab=0.0, scale_q=1.0, room_offset=0.0):
+def synthetic_case(root, bump_slab=0.0, scale_q=1.0, room_offset=0.0, nan_cell=False):
     root = Path(root)
     cells, room, q = [pc.T_SLAB0] * pc.N, pc.T_ROOM0, 0.0
     rows = [(0.0, 0.0, room)]
@@ -23,6 +25,8 @@ def synthetic_case(root, bump_slab=0.0, scale_q=1.0, room_offset=0.0):
         cells = slab.fv_step(cells, pc.DT, pc.T_HOT, room)
         q = pc.K * (cells[-1] - room) / pc.HALF
         shown = [v + bump_slab for v in cells] if n == WINDOWS else cells
+        if nan_cell and n == WINDOWS:
+            shown = shown[:7] + [float('nan')] + shown[8:]
         folder = root / 'solid' / format(n * pc.DT, '.12g')
         folder.mkdir(parents=True)
         body = '\n'.join(repr(v) for v in shown)
@@ -57,6 +61,29 @@ class PreciceSlabCheck(unittest.TestCase):
     def test_the_steady_state_is_a_hot_slab_between_the_two_temperatures(self):
         self.assertTrue(pc.T_ENV < pc.STEADY < pc.T_HOT)
         self.assertAlmostEqual(pc.STEADY, 309.1976190476, places=8)
+
+    def test_a_nonfinite_cell_or_room_value_is_rejected_not_passed(self):
+        with tempfile.TemporaryDirectory() as d:
+            synthetic_case(d, nan_cell=True)
+            with self.assertRaises(ValueError):
+                pc.analyse(d)
+        with tempfile.TemporaryDirectory() as d:
+            synthetic_case(d)
+            path = Path(d) / 'room.csv'
+            lines = path.read_text().split('\n')
+            lines[5] = lines[5].rsplit(',', 1)[0] + ',nan'
+            path.write_text('\n'.join(lines))
+            with self.assertRaises(ValueError):
+                pc.analyse(d)
+
+    def test_a_one_row_room_csv_fails_with_a_reason_instead_of_dividing_by_zero(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'room.csv').write_text('time,Q,T\n0,0,293.15\n')
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = pc.main(d)
+        self.assertEqual(code, 1)
+        self.assertIn('FAIL:', out.getvalue())
 
 
 if __name__ == '__main__':

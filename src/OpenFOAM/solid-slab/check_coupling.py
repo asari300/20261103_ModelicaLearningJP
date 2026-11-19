@@ -23,20 +23,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / 'Python' / 'openfoam'))
 import check  # noqa: E402
-from field_adapter import parse, values  # noqa: E402
+from field_adapter import numbers, parse, values  # noqa: E402
 
 SOLVER_FLUX_TOL = 1e-3   # W/m²。cold 面の熱流束が「出る向き」からこれ以上はずれたら符号の誤り（ソルバの許容差 1e-6 に由来する雑音を見込む）
 BALANCE_TOL = 1e-3       # 収支の相対誤差。累積のずれ / hot の面から入った全エネルギー
 MODEL_TOL = 1e-3         # K。独立なモデルとの差
 
 
-def numbers(tokens):
-    """['uniform', '5'] や ['nonuniform', 'List<scalar>', '3', '(', 'a', 'b', 'c', ')'] から数を取り出す。"""
-    if tokens[0] == 'uniform':
-        return [float(tokens[1])]
-    if tokens[0] == 'nonuniform':
-        return [float(v) for v in tokens[4:-1]]
-    raise ValueError(f'unsupported field value: {tokens[:3]}')
+def reject_constant(name):
+    raise ValueError(f'nonfinite value in coupling.jsonl: {name}')
 
 
 def read_step(case, time_s):
@@ -53,7 +48,7 @@ def read_step(case, time_s):
 
 
 def analyse(case):
-    rows = [json.loads(line) for line in (Path(case) / 'coupling.jsonl').read_text().splitlines() if line.strip()]
+    rows = [json.loads(line, parse_constant=reject_constant) for line in (Path(case) / 'coupling.jsonl').read_text().splitlines() if line.strip()]
     if not rows:
         raise ValueError('coupling.jsonl is empty')
     dt, cap, area = rows[0]['dt_s'], rows[0]['capacity_j_k'], rows[0]['area_m2']
@@ -102,9 +97,13 @@ def analyse(case):
     return res
 
 
+def drift_ratio(res):
+    return res['drift'] / abs(res['hot_in']) if res['hot_in'] else float('inf')
+
+
 def verdict(res):
     msgs = []
-    drift_rel = res['drift'] / abs(res['hot_in']) if res['hot_in'] else float('inf')
+    drift_rel = drift_ratio(res)
     if drift_rel > BALANCE_TOL:
         msgs.append(f'slab energy balance: cumulative drift {res["drift"]:.4g} J is {drift_rel:.3g} of the hot-wall energy > {BALANCE_TOL}')
     total_rel = abs(res['d_total'] - res['hot_in']) / abs(res['hot_in']) if res['hot_in'] else float('inf')
@@ -135,7 +134,7 @@ def main(case):
     rel = res['balance'] / res['balance_scale'] if res['balance_scale'] else 0.0
     print(f'steps={res["steps"]} T0D_end={res["t0d_end"]:.6f} K 0D_energy={res["ext"]:.6g} J hot_wall_energy={res["hot_in"]:.6g} J')
     worst = ', '.join(f'step {k}: {r:.3g} J' for r, k in sorted(res['worst'], reverse=True)[:3])
-    print(f'slab balance: max cumulative drift {res["drift"]:.4g} J ({res["drift"] / abs(res["hot_in"]):.3g} of the hot-wall energy); max step residual {res["balance"]:.4g} J (relative {rel:.3g}); worst: {worst}')
+    print(f'slab balance: max cumulative drift {res["drift"]:.4g} J ({drift_ratio(res):.3g} of the hot-wall energy); max step residual {res["balance"]:.4g} J (relative {rel:.3g}); worst: {worst}')
     print(f'global: {res["d_total"]:.6g} J stored (slab + 0D) vs {res["hot_in"]:.6g} J through the hot wall')
     print(f'0D balance gap {res["zero_d_gap"]:.3g} J; power vs -q_cold*A {res["power_diff"]:.3g} W; q_hot min {res["qhot_min"]:.4g}, q_cold max {res["qcold_max"]:.4g} W/m2')
     print(f'independent 1D coupled model: slab {res["model_slab"]:.3g} K, 0D {res["model_0d"]:.3g} K')

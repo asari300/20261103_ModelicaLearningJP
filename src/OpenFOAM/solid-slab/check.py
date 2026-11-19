@@ -12,6 +12,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'Python' / 'openfoam'))
+from field_adapter import number  # noqa: E402  nan・inf を読む所で止める（S033）
+
 K, RHO, CP, N = 200.0, 2700.0, 900.0, 20
 ALPHA = K / (RHO * CP)
 T_HOT, T_COLD = 310.0, 300.0
@@ -34,7 +37,7 @@ def read_t(case, n=N):
     m = re.search(r'internalField\s+nonuniform\s+List<scalar>\s+(\d+)\s*\((.*?)\)', text, re.S)
     if not m or int(m.group(1)) != n:
         raise ValueError(f'{last}/T: expected nonuniform List<scalar> of {n}')
-    return float(last.name), [float(v) for v in m.group(2).split()]
+    return float(last.name), [number(v) for v in m.group(2).split()]
 
 
 def exact(x, t):
