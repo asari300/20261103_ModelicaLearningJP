@@ -36,7 +36,7 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 `missing symbol`はFMI版またはモデルの不一致。`dlopen`失敗はLinux版バイナリや依存ライブラリを確認する。
 
 ## 演習
-初期化に失敗したインスタンスのfreeは？ ヒント: 対象の入力と符号を上の定義に戻す。
+初期化に失敗したインスタンスのfreeは？ ヒント: 「原理と用語」の節に戻る。
 
 ## 解答・評価
 取得できた資源の所有権に応じ必ずfreeする。terminateが可能かは状態に依存する。 根拠と単位を説明できたかを評価する。

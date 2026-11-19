@@ -4,7 +4,7 @@
   圧縮機 --&gt; 凝縮器 --&gt; 膨張弁 --&gt; 蒸発器 --&gt; 圧縮機
 </code></pre>
 <p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>COP_heating = Q_hot / W_comp。両者とも [W]、COP は無次元。補機を含む場合は分母に加えて定義を明記する。</p>
+</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>COP_heating = Q_hot / W_comp。両者とも [W]、COP は無次元。補機を含む場合は、補機の電力を分母に加え、その定義を明記する。</p>
 </section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>まず系統図と物性範囲を定め、VCLibPy の公式 notebooks または examples を版固定して追試する。REFPROP を使う場合は別途ライセンスと実行バイナリが必要。[5]</p>
 <p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
 </section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>物性呼出エラーは冷媒名・適用範囲・物性バックエンドとライセンスを確認。VCLibPy を Modelica の package.mo として開いても動かない。</p>

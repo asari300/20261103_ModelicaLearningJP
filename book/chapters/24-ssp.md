@@ -38,7 +38,7 @@ python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
 `missing resource`ならSSDの相対パス、XML namespace、ZIPのルートを確認。schema不足は取得scriptで補う。
 
 ## 演習
-パッケージの必須ルート項目は？ ヒント: 対象の入力と符号を上の定義に戻す。
+パッケージの必須ルート項目は？ ヒント: 「原理と用語」の節に戻る。
 
 ## 解答・評価
 SystemStructure.ssd。 根拠と単位を説明できたかを評価する。

@@ -4,7 +4,7 @@
 - 参照する手本: `~/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
 - この文書は**計画と進捗の正本**。セッションごとに「進捗」の表を更新する。計画を変えたら同じコミットで ADR を足す。
 
-## 0. 到達点（2026-11-08 の S001〜S026、2026-11-19 の S027〜S041）
+## 0. 到達点（2026-11-08 の S001〜S026、2026-11-19 の S027〜S042）
 
 1 日で、構成の作り直しと、それまで「未実行」だった外部ツールの実行を CI に載せるところまで進んだ。数字と run の ID は「5. 進捗」の表。
 
@@ -143,6 +143,7 @@ log/work/ log/sessions/ log/review/
 | S039 | 設計判断（ADR）・手順・現状報告に yomiyasu を必要最小限で当てる。STATUS の事実の食い違いを直す | Sonnet/high 1 本 | 意味が変わらず、`check_docs.py`・`validate_repository.py` が通る |
 | S040 | 今日の S032〜S037 の差分の `ponytail-review`。再現できた指摘だけ直す | Sonnet/high 1 本 | 報告が `log/review/` にコミットされる |
 | S041 | レビューの残りの修正（伏せ字の遅さ・引用符内の空白、`check_docs.py` の href、CI の apt 取得の止まり）、事実の食い違い、共有ファイルと全体の検査 | Sonnet/high（統合役） | `mise run check`・`lang:test`・`check_docs.py` が通る。CI は push 後 |
+| S042 | S030・S039 の「書き手に確かめたい点」のうち、事実で確かめられるものだけを直す。本文のコマンドを実行して数値を照合 | Sonnet/high 1 本 | 直した文ごとに根拠、`build_slides.py` が 384 枚のまま、`mise run check` が通る |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -192,6 +193,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-19 | S039 | 完了（main にマージ） | ADR・STATUS の読点 4 件（残りの lint 候補は意味を担う語として残した）、STATUS の事実 2 件（ブラウザ試験は CI に入った、12 ジョブ）。[セッション文書](../sessions/S039-yomiyasu-docs/解説書.md) | 書き手に確かめたい点（S041 で FILES・STATUS の 2 点は直した。REQUIREMENTS は判断待ち） |
 | 2026-11-19 | S040 | 完了（main にマージ） | S032〜S037 の差分をレビュー。指摘 6 件（採用 1: `test_ci_workflow.py` の `- run:` で始まる step を読み飛ばす穴、保留 5）。変異 8 通りで新しい試験が落ちることを確認。run 44451724135 の `precice` の停止を調べた。[報告](../../log/review/2026-11-19-s040-review.md)、[セッション文書](../sessions/S040-review/解説書.md) | 指摘 3・4・6 と `precice` の手当ては S041 |
 | 2026-11-19 | S041 | 完了（main にマージ） | 指摘 3（メールの規則: 20,000 字で 0.49 秒 → 0.02 秒）と 4（引用符内の空白）を失敗する試験で再現して直した。指摘 6（HTML の href の空白）も直した。CI の `apt-get install` は `scripts/apt-install.sh`（取得だけ `sudo timeout -k` で切って 3 回までやり直す）を通す形にし、5 ジョブの `timeout-minutes` を延ばした（静的な試験 2 件）。FILES の ADR の一覧、STATUS の見出しを直した。`mise run check` は core 113 件合格・FAIL 0・SKIP 0。[セッション文書](../sessions/S041-review-wrap/解説書.md) | **apt の手当ては CI で未実行**（ミラーが遅いときに早く切ってやり直すだけで、原因を確かめた直しではない）。指摘 5（Foundation の鍵の `signed-by`）。判断待ち（指摘 2・6、REQUIREMENTS） |
+| 2026-11-19 | S042 | 完了（main にマージ） | S030・S039 の確かめたい点のうち 9 件を直した（21 章の述語、12 章の主語、15 章の COP の分母、32 章の「代わりに」、演習 24・33、20・23・24・25 章のヒント、README 29 行、ADR-0004 18 行）。本文のコマンド 5 本を実行して数値と一致（食い違い 0）。`mise run check` は core 113 件合格・FAIL 0・SKIP 0。[セッション文書](../sessions/S042-book-open-points/解説書.md) | 演習 13 の問いと解答のずれ、「契約」の語など書き手の判断は残した。判断待ち（指摘 2・6、REQUIREMENTS） |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

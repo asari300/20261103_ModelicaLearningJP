@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S042 本文の確かめたい点を事実で直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S042 本文の確かめたい点を事実で直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S042 · 2026-11-19 · 保守</span>
+  <h1>本文の確かめたい点を事実で直す</h1>
+  <p class="lead">S030・S039 で残した「書き手に確かめたい点」のうち、コード・データ・過去の文書で確かめられたものだけを最小で直した</p>
+  <div class="big">直した <b>9 件</b>（本文 9 章・演習 2・README・ADR）。書き手の判断は <b>残した</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">方針</span>
+  <h1>直す条件と残す条件</h1>
+  <ul>
+    <li>直す: 根拠が path:line か実行結果で示せる。足すのは欠けた述語・主語の最小限</li>
+    <li>残す: 書き手の意図や好みで決まる、本文に答えの根拠が無い</li>
+    <li>見出しの文言は変えない（スライドの生成と試験が見ている）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">直した</span>
+  <h1>述語・主語を補った</h1>
+  <table class="compact">
+    <tr><th>場所</th><th>直し</th><th>根拠</th></tr>
+    <tr><td>21 章</td><td>5.79e-4 K は「解析解との最大差」</td><td>S014 の表、verify_results.py</td></tr>
+    <tr><td>12 章</td><td>主語「この矢印は」</td><td>前の文と図</td></tr>
+    <tr><td>15 章</td><td>補機の電力を分母に加え、定義を明記</td><td>演習のヒント、COP の式</td></tr>
+    <tr><td>33 章・演習 33</td><td>この範囲は測定温度差の誤差幅（±0.2 K）だけによる</td><td>estimate_gain は損失を無視</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">直した</span>
+  <h1>事実と食い違っていた文</h1>
+  <table class="compact">
+    <tr><th>場所</th><th>直し</th><th>根拠</th></tr>
+    <tr><td>32 章 27 行</td><td>「代わりに」→「なお」</td><td>もとは未検証だった OpenModelica 版の代わり。S016 で実行済み</td></tr>
+    <tr><td>演習 24</td><td>SSM が SSV の値を first の Float64_fixed_parameter に適用</td><td>ssd・ssv・ssm の XML</td></tr>
+    <tr><td>README 29 行</td><td>5 言語から熱 FMU。Elixir・Gleam は NIF 経由</td><td>README 49・74・105 行、tests/test_lang_fmu.py</td></tr>
+    <tr><td>ADR-0004 18 行</td><td>余分な空白</td><td>誤記</td></tr>
+    <tr><td>20・23・24・25 章</td><td>ヒントを答えの節への指示に</td><td>各章の本文</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">確認</span>
+  <h1>本文のコマンドを実行して数値を照合</h1>
+  <p>Python だけで動く 5 本。FMPy・OpenFOAM・omc は対象外。</p>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5</span><span class="l">実行したコマンド</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">食い違い</span></div>
+  </div>
+  <p>05 章 251 行・0.00371 V、28 章 5 件、29 章 21.5 °C と 272.15 K、22 章の掃引 4 行がすべて本文どおり</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>演習 13: 問い「二つ」と解答 3 項目のどちらに合わせるか</li>
+    <li>「契約」の語、演習 36 の体言止め、用語集の太字、README 9 行の敬体、07 章 4 行</li>
+    <li>REQUIREMENTS.md の LICENSE の注、STATUS の「優先する残作業」</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

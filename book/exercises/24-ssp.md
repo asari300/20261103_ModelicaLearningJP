@@ -8,4 +8,4 @@
 
 
 ## 追加課題と解答例
-SSVの値の適用先はどこか。解答: SSMによりfirstの`Float64_fixed_parameter`。
+SSVの値の適用先はどこか。解答: SSMにより、コンポーネントfirstの`Float64_fixed_parameter`に適用される（`gainSetting`の値）。
