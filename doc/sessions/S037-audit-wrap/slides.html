@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S037 監査と修正の統合 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S037 監査と修正の統合">
+
+<section class="slide" id="S01">
+  <span class="tag">S037 · 2026-11-19 · 運用</span>
+  <h1>監査と修正の統合</h1>
+  <p class="lead">S031 の監査と S032〜S036 の修正を、索引・計画・README にまとめて検査し直した</p>
+  <div class="big">core <b>109 件</b>合格、組み合わせで落ちたものは<b>無し</b>。判断待ちは <b>2 点</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的と決定</span>
+  <h1>統合役がやったこと</h1>
+  <ul>
+    <li>S031 のセッション文書と作業記録（担当が残さなかったので、報告から書いた）</li>
+    <li>索引・計画・README・STATUS・CLAUDE.md の更新。試験件数は 90 から 109 に</li>
+    <li>親が入れた validate_repository.py の log/sessions/ 除外に、試験を 1 件足した</li>
+    <li>S033〜S035 の解説書の監査報告を、パスの文字から相対リンクに</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">検証</span>
+  <h1>全体の検査</h1>
+  <table class="compact">
+    <tr><th>検査</th><th>結果</th></tr>
+    <tr><td>mise run check</td><td>core PASS=109 FAIL=0 SKIP=0、hook の試験 3 件、validate_repository 0 件</td></tr>
+    <tr><td>mise run lang:test</td><td>2 件 OK</td></tr>
+    <tr><td>check_docs.py</td><td>作業記録に数字を記録</td></tr>
+    <tr><td>FMI・SSP・protocols・Rust・OpenFOAM・preCICE・OpenModelica・browser</td><td>未実行（CI で確かめる）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>指摘 2（履歴の作者メールとログイン名）と 6（python3 -I - の許可）は所有者の判断待ち</li>
+    <li>push 後の CI。S035 の timeout・pipefail・指紋と、S033 の実 CFD の検査は CI でしか確かめられない</li>
+    <li>指摘 9 の残り（OpenFOAM の鍵の指紋、signed-by、動く tag の固定）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
-|実行した|core の試験|S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S034 開始時）に `tests/validation_groups.json` の core を unittest の loader で収集すると90件（収集のみ。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
+|実行した|core の試験|S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S037 の統合時）の `mise run check` は core 109件合格・FAIL 0・SKIP 0（S034 開始時は収集で90件。S032〜S037 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）はCIに入っていない|
 |実行した（CI）|12ジョブ|run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。それまでの10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712|—|
 |実行した（CI）|外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025）|run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃、暖房は 20〜22 ℃のヒステリシスどおり、壁のエネルギー収支は C ΔT 1.403e7 J とポートの積分 1.405e7 J で一致、放熱器 5.10e7 J と加熱器 5.17e7 J|1 日だけ。年間、他のクラス、付属の参照結果との比較は未実行|
 |実行した（CI）|Rumoca v0.10.4 の CLI で `Decay.mo`（S025）|run 42466555449: solve IR は状態 1・パラメータ 1、解析解との最大差 1.9e-7|ソースからのビルド、MSL などの大きなモデルは未実行|

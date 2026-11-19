@@ -61,5 +61,19 @@ class RepositoryValidationTest(unittest.TestCase):
             self.assertIn('02-old', proc.stdout)
             self.assertIn('03-new', proc.stdout)
 
+    def test_links_inside_log_sessions_are_not_checked_but_other_places_are(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'book/chapters').mkdir(parents=True)
+            (root / 'slides/chapters').mkdir(parents=True)
+            (root / 'catalog').mkdir()
+            (root / 'catalog/libraries.json').write_text('[]')
+            (root / 'log/sessions').mkdir(parents=True)
+            (root / 'log/sessions/rec.md').write_text('[gone](in-transcript-only.md)\n', encoding='utf-8')
+            (root / 'log/other.md').write_text('[gone](elsewhere-only.md)\n', encoding='utf-8')
+            proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
+            self.assertNotIn('in-transcript-only.md', proc.stdout)
+            self.assertIn('elsewhere-only.md', proc.stdout)
+
 if __name__ == '__main__':
     unittest.main()

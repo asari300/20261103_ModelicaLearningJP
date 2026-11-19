@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S031 リポジトリ品質監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S031 リポジトリ品質監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S031 · 2026-11-19 · 運用</span>
+  <h1>リポジトリ品質監査</h1>
+  <p class="lead">public になった後の初めての全体監査。コードは変えず、指摘だけを出した</p>
+  <div class="big">指摘 <b>13 件</b>（高 1・中 5・低 7）。うち 11 件を S032〜S036 で直し、<b>2 件が判断待ち</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的と方法</span>
+  <h1>何をどう監査したか</h1>
+  <ul>
+    <li>対象は main の 7bcadf5（S029 の直後）。最も重く見たのは「公開してはいけないものが入らないか」</li>
+    <li>モデルは <b>Sonnet / high</b>（ユーザーの指示。CLAUDE.md の既定の Opus / medium とは違う）</li>
+    <li>重い検査は回さず、13 ファイル 48 件の unittest と hook の 1 件、validate_repository（0 件）、handoff の照合（435 件）を実行</li>
+    <li>前回（2026-11-08）の指摘 14 件と小さな 4 件は、すべて直っていた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘</span>
+  <h1>13 件の行き先（1〜7）</h1>
+  <table class="compact">
+    <tr><th>#</th><th>重さ</th><th>内容</th><th>状態</th></tr>
+    <tr><td>1</td><td>高</td><td>伏せ字が環境変数・JSON・Bearer・秘密鍵を消さない</td><td class="ok">S032</td></tr>
+    <tr><td>2</td><td>中</td><td>履歴の作者メールとログイン名入りパス</td><td class="warn">判断待ち</td></tr>
+    <tr><td>3</td><td>中</td><td>OpenFOAM の検査が NaN を見逃す</td><td class="ok">S033</td></tr>
+    <tr><td>4</td><td>中</td><td>precice-slab/run.py が片方の失敗で 30 分待つ</td><td class="ok">S033</td></tr>
+    <tr><td>5</td><td>中</td><td>本文の import が古く動かない</td><td class="ok">S034</td></tr>
+    <tr><td>6</td><td>中</td><td>python3 -I - の許可が任意実行になる</td><td class="warn">判断待ち</td></tr>
+    <tr><td>7</td><td>低</td><td>データ空で ZeroDivisionError</td><td class="ok">S033</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">指摘</span>
+  <h1>13 件の行き先（8〜13）</h1>
+  <table class="compact">
+    <tr><th>#</th><th>重さ</th><th>内容</th><th>状態</th></tr>
+    <tr><td>8</td><td>低</td><td>README・STATUS の試験件数が古い</td><td class="ok">S034（S037 で数え直し）</td></tr>
+    <tr><td>9</td><td>低</td><td>CI が apt の鍵の指紋を確かめない</td><td class="warn">S035 で一部</td></tr>
+    <tr><td>10</td><td>低</td><td>omc | tee が終了コードを隠す。timeout 無し</td><td class="ok">S035</td></tr>
+    <tr><td>11</td><td>低</td><td>試験が作業ツリーに一時フォルダを作る</td><td class="ok">S036</td></tr>
+    <tr><td>12</td><td>低</td><td>check_docs.py に試験が無く空白入りリンクを見ない</td><td class="ok">S036</td></tr>
+    <tr><td>13</td><td>低</td><td>heater.py の設定パスが cwd 基準</td><td class="ok">S033</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">判断待ち</span>
+  <h1>所有者の判断が要る 2 点</h1>
+  <div class="cols-2">
+    <div class="card">
+      <h2>指摘 2: 履歴</h2>
+      <p>177 コミットの作者メールが個人のもの。S001 の 1 コミットにログイン名入りのパス。書き換えは force push が要り、禁止の運用なので直していない</p>
+    </div>
+    <div class="card">
+      <h2>指摘 6: 許可の設定</h2>
+      <p>.claude/settings.json の python3 -I - の許可を外すか。設定は所有者のものなので触っていない</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>指摘 2・6 の判断を受けて直す</li>
+    <li>指摘 9 の残り: OpenFOAM の鍵の指紋、Foundation の鍵を signed-by に絞る、動く tag の固定</li>
+    <li>Opus / medium の監査と今回の結果を比べるか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

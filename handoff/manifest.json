@@ -1,16 +1,16 @@
 {
-  "git_base": "aaee76ee10de30c3b817ca1eeef7a3c25f1d8fde",
-  "created_utc": "2026-11-19T03:13:11.181923+00:00",
+  "git_base": "bdb3ea3c8a61bfc6e9363a04e44a1213652a9220",
+  "created_utc": "2026-11-19T03:27:01.570091+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
-      "size": 14764,
-      "sha256": "ff5500f133fb2583da367b96e004c8339e346c35f92f5e997d1385fdd8bcbafe"
+      "size": 15258,
+      "sha256": "abafce65df49b98ddb81d3e47b217bb920b1865d169cc6384ef9f26f47938352"
     },
     {
       "path": ".claude/hooks/test_save_session_log.py",
-      "size": 900,
-      "sha256": "a29f02847bbbff85df204bc574a5556c50626a94f27970dd136e95c0c2b21649"
+      "size": 2549,
+      "sha256": "7ba7abb79cad4edfd7b913a11b9cc89f9b17fb36df336915719b01f7c1269504"
     },
     {
       "path": ".claude/settings.json",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 6706,
-      "sha256": "1da41716f706a61ee3d2ad33f246d3bb8943f6c8b8c3214f1af0d9b5aadb9f37"
+      "size": 6863,
+      "sha256": "2652ede4149ecb5724b2fe4820ded7a71cb30bec6328484ca08dc6c0f590fec0"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -29,8 +29,8 @@
     },
     {
       "path": ".claude/skills/session-docs/check_docs.py",
-      "size": 7786,
-      "sha256": "4202602ae5271706bcf5f5807719aa42febcdf056134eb2f66e66daefd1bb5b2"
+      "size": 8267,
+      "sha256": "582cf58c9f6832b990353ef8e0748dfe5be06b836e3328744725bcdda443a185"
     },
     {
       "path": ".claude/skills/session-docs/render_slides.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 21613,
-      "sha256": "90a19321822fe8245eec1c7b14cae7b4125947e7a8c39a908000ab991e476cc3"
+      "size": 24147,
+      "sha256": "fccd0ec2f8dd624e28d9f2cb7d1e8d2bcf6211aab1dd88b133f38d6c0d53fc7d"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 9343,
-      "sha256": "f401fd4d1dd551ee8d78a08cd0eeff8d1ab661de21308385e1494259704bb88a"
+      "size": 9511,
+      "sha256": "78d7877a63b060ef700ebe3cf6605eca6f0d79b6ace9e1a34b14306343e64b6f"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 24276,
-      "sha256": "0ee63a97cbf6efbb8515c574ba6adac2dab9a11c169c3882c87e72f2f8e18685"
+      "size": 25192,
+      "sha256": "580108aa43054d9953b9f2cc826404d411175804769768b878b2a9d5a58fbe76"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "book/chapters/08-basic-models.md",
-      "size": 3941,
-      "sha256": "fffdcdb165ac0c3fc0d0ed4594c28d5a9dd69d93a9319235d219f592945a8927"
+      "size": 3907,
+      "sha256": "36d3eef861e427e82da2f2fb6e93f38cb4475f2a90e3d69a2de750e0a98ad9d0"
     },
     {
       "path": "book/chapters/09-fluid-media.md",
@@ -289,8 +289,8 @@
     },
     {
       "path": "book/exercises/05.md",
-      "size": 808,
-      "sha256": "d3df073495cbd2eee8aee6c4926cc6a3571a7f5b348473c949cfcc6cd2e21c80"
+      "size": 894,
+      "sha256": "4338471a48e448d4960807c40e1a545a40d988eda696b525a1cd3ecf23a682a5"
     },
     {
       "path": "book/exercises/06.md",
@@ -544,8 +544,8 @@
     },
     {
       "path": "doc/adr/0003-toolchain-and-ci.md",
-      "size": 3355,
-      "sha256": "63c750515a2433678b6bb7e8bf3e14f406bd88a9d5dbb8da4d2d0b9845d05766"
+      "size": 3864,
+      "sha256": "fe1a1fd6823c7839d6ca11b8c653599a1c664fd3243151b05c5b164c8ab8f2f6"
     },
     {
       "path": "doc/adr/0004-precice-openfoam-esi.md",
@@ -573,9 +573,14 @@
       "sha256": "9957f75ed82538bbb3009bc3c40cecda9132064bea7008d487fc10327a87ed0e"
     },
     {
+      "path": "doc/audit/2026-11-19-ponytail-audit.md",
+      "size": 32111,
+      "sha256": "fadb4d7e8981e2415efedb844b37a661794923e943068e5c08df58125bbf264a"
+    },
+    {
       "path": "doc/plan/rebuild.md",
-      "size": 31574,
-      "sha256": "8624b8289202118c418eae5f185c80ce5fc3826f26a83a6705ba9181cbc291f7"
+      "size": 38338,
+      "sha256": "be59bd1f260edac7b852727767af2c9be2de25f82676303e9bfa6845675eb770"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -584,8 +589,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 12766,
-      "sha256": "21040f31b5669728f16b589801c180ac8401af49a9b155601a194e067b2f343e"
+      "size": 13037,
+      "sha256": "5ef549b737b5445ebbef2bdfbda23bab1972a3694c742c07dfceaaf0f1bb15bd"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -724,8 +729,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 12464,
-      "sha256": "760f51403114504f069e9a7b6d4e1815fa300c2fe79f448c9412d7281c7e6857"
+      "size": 15243,
+      "sha256": "de7f30bffd36fc88abd8fce4b76d2abe4a90dae5ed4ee60827c97b18f039783c"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1028,6 +1033,76 @@
       "sha256": "f285b42e26850d7e21400373d0362dbb774c059e83c991203df656fc9ec334ef"
     },
     {
+      "path": "doc/sessions/S031-audit/slides.html",
+      "size": 4545,
+      "sha256": "922d9a9a255ed2bab981d6ce3822851576c149da7bccb5463613ba63852da962"
+    },
+    {
+      "path": "doc/sessions/S031-audit/\u89e3\u8aac\u66f8.md",
+      "size": 5585,
+      "sha256": "0dfda4478ea38fafcc20ff8fa35b6ed74b864b2769fde1807c3fc029cca8f6d0"
+    },
+    {
+      "path": "doc/sessions/S032-redaction-holes/slides.html",
+      "size": 4370,
+      "sha256": "954567ab6686b3e4492716367690e24926d5470680b1579cd07fd7335af550e8"
+    },
+    {
+      "path": "doc/sessions/S032-redaction-holes/\u89e3\u8aac\u66f8.md",
+      "size": 3745,
+      "sha256": "a83bd499f2400915e37c70223465905b76c29213491bbbc1876791ba12113349"
+    },
+    {
+      "path": "doc/sessions/S033-openfoam-checks/slides.html",
+      "size": 3711,
+      "sha256": "1100d7ac21cfe54182b94def224e3f6ecda300168fcffaf6a8cf1d2b3fce90a5"
+    },
+    {
+      "path": "doc/sessions/S033-openfoam-checks/\u89e3\u8aac\u66f8.md",
+      "size": 4144,
+      "sha256": "d6522049bbfda00437dcf684b4eeacf0b779da2669612469de4effe953aeee16"
+    },
+    {
+      "path": "doc/sessions/S034-book-commands/slides.html",
+      "size": 4315,
+      "sha256": "296f2d5fdf31cd7f2e5d06d984aa39969d1a7356833bd9ba649a0ef8ae3c79c4"
+    },
+    {
+      "path": "doc/sessions/S034-book-commands/\u89e3\u8aac\u66f8.md",
+      "size": 3478,
+      "sha256": "98876318bbc6653771187d06f7490c46d001188d7b184c757e1acd39539a44de"
+    },
+    {
+      "path": "doc/sessions/S035-ci-hardening/slides.html",
+      "size": 4632,
+      "sha256": "ef00002fd69768e0b9b1f18db40d33b0d5232c5a788ebfda8657a51e8a1f0ba8"
+    },
+    {
+      "path": "doc/sessions/S035-ci-hardening/\u89e3\u8aac\u66f8.md",
+      "size": 10928,
+      "sha256": "46f2222f9748846150e1ae5bec081704e2e3ae2aea324a5b7e7fd131a02f4ccc"
+    },
+    {
+      "path": "doc/sessions/S036-test-hygiene/slides.html",
+      "size": 2757,
+      "sha256": "2ac682b094476c9ca12c1293819b054fee0372e71246db85dc6dd9859b75f7ae"
+    },
+    {
+      "path": "doc/sessions/S036-test-hygiene/\u89e3\u8aac\u66f8.md",
+      "size": 2408,
+      "sha256": "ed509d6703aa7c6270f0e15e85010933d9f32654ae926e2e9efce5bef071f13b"
+    },
+    {
+      "path": "doc/sessions/S037-audit-wrap/slides.html",
+      "size": 2431,
+      "sha256": "1f4544f716bbe5a926576d988e56cf44acac50df92bf033e8899815b4c18063f"
+    },
+    {
+      "path": "doc/sessions/S037-audit-wrap/\u89e3\u8aac\u66f8.md",
+      "size": 3130,
+      "sha256": "56dec17eb672f5381b1c2d687ed05a0ccf75f649949c2b76cb83903857bd39a9"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1248,6 +1323,41 @@
       "sha256": "11f6aeb8fa64f78f4aa3c5b1cdad2476dece24fd5b9fb9e573567cb1fa9ef87e"
     },
     {
+      "path": "log/work/2026-11-19-s031-audit.md",
+      "size": 3542,
+      "sha256": "80b7fae9f7d075b24646feab3fc5a389f9456bb3b09cf980bb0223a83486c775"
+    },
+    {
+      "path": "log/work/2026-11-19-s032-redaction-holes.md",
+      "size": 2956,
+      "sha256": "4e31eec47fef5eb8df85bcdbf5b591a14a0581c1d238c514fb335d3e06c6d968"
+    },
+    {
+      "path": "log/work/2026-11-19-s033-openfoam-checks.md",
+      "size": 2840,
+      "sha256": "293297de38d3791dc6c2123ae508804ac8698dabdaa9504eba04fede499ecdfd"
+    },
+    {
+      "path": "log/work/2026-11-19-s034-book-commands.md",
+      "size": 4091,
+      "sha256": "63beee9998bedf85bf60d6c58127fd7148533c1fb9cd8b344743c95f92de61f3"
+    },
+    {
+      "path": "log/work/2026-11-19-s035-ci-hardening.md",
+      "size": 3236,
+      "sha256": "34dc038fa2ed19a383a55daabbf3d8d783bae7173296a37b7a3b42ba5f24a7c4"
+    },
+    {
+      "path": "log/work/2026-11-19-s036-test-hygiene.md",
+      "size": 1924,
+      "sha256": "7526e2044700d2a004568a1d7de01408e9f788639b842e7040d58b4896a554a8"
+    },
+    {
+      "path": "log/work/2026-11-19-s037-audit-wrap.md",
+      "size": 4514,
+      "sha256": "590dc0686c716e29361162c3e092d6439655d8645b8971e399e08cd77a6d7b64"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1379,8 +1489,8 @@
     },
     {
       "path": "slides/chapters/08-basic-models.html",
-      "size": 9009,
-      "sha256": "6e2874ba3fd67b22b4217340723e5a863967ffd5052f0a4713da8039fef9c9ee"
+      "size": 8999,
+      "sha256": "9fe9d8350d604a71cefe3eb40bb37e66b2e5f77c766de428237111dabb9ed807"
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
@@ -1774,8 +1884,8 @@
     },
     {
       "path": "src/OpenFOAM/precice-slab/check.py",
-      "size": 8078,
-      "sha256": "d225ba3bfc37549f5a8d4c99b3a8de1a60f4653faecbf3cddbd14e79eae51515"
+      "size": 7900,
+      "sha256": "99b1de967bd7df8572e25d01a013ab70b1b5ecd4daee5d30ad313b2362ebd816"
     },
     {
       "path": "src/OpenFOAM/precice-slab/precice-config.xml",
@@ -1794,8 +1904,8 @@
     },
     {
       "path": "src/OpenFOAM/precice-slab/run.py",
-      "size": 2944,
-      "sha256": "213a4af5f63c62c4a860c9ebf16f2ad1802f2213e1d5a01844d0c28842b6fa7a"
+      "size": 3308,
+      "sha256": "43f054027279a77da5dcd19037a3dda8ea5af4ebb91678e6c49607a2e0c6734e"
     },
     {
       "path": "src/OpenFOAM/solid-slab/0/T",
@@ -1814,13 +1924,13 @@
     },
     {
       "path": "src/OpenFOAM/solid-slab/check.py",
-      "size": 3684,
-      "sha256": "4317cc8424b0e78c7a6ac5bc75ea72ee3082d0fa9b127edbae65959f7af03f9e"
+      "size": 3864,
+      "sha256": "cb70928d4f92b3f515fa18d9d70c0cc61d50972fa5121edd0c0a170326351e22"
     },
     {
       "path": "src/OpenFOAM/solid-slab/check_coupling.py",
-      "size": 9201,
-      "sha256": "c133f4c43a14816b4bc91c9bc5790c6aa63a939695f4599051577dc00c0146f7"
+      "size": 9020,
+      "sha256": "57a8b7c01304caff286bac6de3dd6f86a2ed3315fbd51f0b6c662aad24c9df48"
     },
     {
       "path": "src/OpenFOAM/solid-slab/constant/physicalProperties",
@@ -1924,8 +2034,8 @@
     },
     {
       "path": "src/Python/openfoam/field_adapter.py",
-      "size": 7357,
-      "sha256": "3f933324167c48ac9d99fa40f84754e096d09be18838857bbc521ca12372299d"
+      "size": 7739,
+      "sha256": "61394e79ace30fc27affc4d91a0861bb5b11781c2c46aefff576b086c85bd91f"
     },
     {
       "path": "src/Python/openfoam/run_field.py",
@@ -1939,8 +2049,8 @@
     },
     {
       "path": "src/Python/precice/heater.py",
-      "size": 881,
-      "sha256": "963b763332f6618f6ab7c3522d0778cc4c8ead41d302ea5292ff47340a181827"
+      "size": 919,
+      "sha256": "c5166519de7565e5fd58ae2d5d2fc0a176d6732e6b703f86b7e551e96eb61507"
     },
     {
       "path": "src/Python/precice/precice-config.xml",
@@ -2073,6 +2183,11 @@
       "sha256": "35c7983ffc8bb72d1d79a612de9914c046b36c463bc810488a4ac3ebd09ffa3f"
     },
     {
+      "path": "tests/test_book_commands.py",
+      "size": 1766,
+      "sha256": "ded9d940dfeea6277871ba38f703216faaac4ada330eeaa8a8b9b715815ba2e1"
+    },
+    {
       "path": "tests/test_catalog.py",
       "size": 1955,
       "sha256": "f047be1209a6b76520a510a5418a09cbe3212355fac6d05fbb899d36002c0c2b"
@@ -2081,6 +2196,16 @@
       "path": "tests/test_cfd_coupling.py",
       "size": 1431,
       "sha256": "371ecb1cd411595b220e2c61048e3598a46338569b45ea866d83ebd0485e2f65"
+    },
+    {
+      "path": "tests/test_check_docs.py",
+      "size": 2253,
+      "sha256": "c218bbf9c2ce29285540460cb600055a03843cbfffee6e632f0f9c52a5732f7a"
+    },
+    {
+      "path": "tests/test_ci_workflow.py",
+      "size": 2495,
+      "sha256": "45b955b62486bc5912ac5e5f0f40ac380ce2953c885f1d52547fc6813d56a9f0"
     },
     {
       "path": "tests/test_controls_extended.py",
@@ -2104,8 +2229,8 @@
     },
     {
       "path": "tests/test_handoff.py",
-      "size": 4211,
-      "sha256": "2b450f47a44e227f37317f2d5fd4b569eb0a475cac4b56f05c032ee24f4ea0ce"
+      "size": 4195,
+      "sha256": "57c6da29eb20ba46b4db8b42a4cc2ec1ef20c9ac077a1813a017c054a03828a5"
     },
     {
       "path": "tests/test_integration_fmu_runner.py",
@@ -2154,8 +2279,8 @@
     },
     {
       "path": "tests/test_openfoam_coupling_check.py",
-      "size": 3743,
-      "sha256": "54d51b9e1edf689e6b1079954d492071b4aea1aee287cd32f6b062c97963ad3b"
+      "size": 4927,
+      "sha256": "e3b533e7d4b8a9c56888858b3b70da5ab30708f593eccffc7bee91af9df068ba"
     },
     {
       "path": "tests/test_openfoam_field.py",
@@ -2164,13 +2289,13 @@
     },
     {
       "path": "tests/test_openfoam_precice_check.py",
-      "size": 2993,
-      "sha256": "ac5fbc1e148f914504108bcfb567240638f469dcede674357ecff69733d0d281"
+      "size": 4135,
+      "sha256": "db3fc164eca8a836ba26d32e320180a9f9a39884532ba0f233dad0268ac5a09d"
     },
     {
       "path": "tests/test_openfoam_slab_check.py",
-      "size": 1612,
-      "sha256": "dad89074a44973087d3e9474a1780a85a55abba7f0f4efac144b9a09f442021d"
+      "size": 2138,
+      "sha256": "06f8c52af949c6a9e97e4a62d6a6aebcee832da92db3a404440a66dac68fe812"
     },
     {
       "path": "tests/test_parameter_sweep.py",
@@ -2181,6 +2306,11 @@
       "path": "tests/test_pid_unify.py",
       "size": 2735,
       "sha256": "76b990ba59594780e7e912a6e2e40f5f6aa4b59ef1796d45fff894a06a36a04b"
+    },
+    {
+      "path": "tests/test_precice_launchers.py",
+      "size": 3175,
+      "sha256": "977c8040de519c422752b035fefffd6be95f8917b3e8b024ea830d8ed8acca79"
     },
     {
       "path": "tests/test_precice_wait_both.py",
@@ -2194,8 +2324,8 @@
     },
     {
       "path": "tests/test_repository_validation.py",
-      "size": 3816,
-      "sha256": "6bba822a2d7e7744cf3e4b6365d0d0aa00c5838280bc48397d59445d7f176044"
+      "size": 4735,
+      "sha256": "467f5151256b1c9a2f1d7ec64c1691619063d3ecd3801f67f551353a2d041664"
     },
     {
       "path": "tests/test_repro_capstone.py",
@@ -2229,13 +2359,13 @@
     },
     {
       "path": "tests/test_tooling.py",
-      "size": 3635,
-      "sha256": "206ea67dc3d6f46dcadaa2a43cd4143042b955ffb25a1244bc767951e949d603"
+      "size": 3974,
+      "sha256": "b9150066ed282ae55fd86d66f08c5f12b88ba0c0e190624355ac1368dc30ee5b"
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1155,
-      "sha256": "8e5449728c066cb46ed9ae80dbaa239d989506cc67bbc92b0471f34d96f49d47"
+      "size": 1270,
+      "sha256": "9946118d1ff98259667ed0faa742661004ecdcfec068ddabc91d59d8dc5bc5ab"
     }
   ]
 }
