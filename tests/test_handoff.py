@@ -16,7 +16,7 @@ def run(*args, cwd, check=True):
 
 class HandoffTest(unittest.TestCase):
     def test_dirty_tree_reconstructed_and_mutation_detected(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'source'; repo.mkdir()
             run('git', 'init', '-q', cwd=repo)
             run('git', 'config', 'user.email', 'test@example.invalid', cwd=repo)
@@ -54,7 +54,7 @@ class HandoffTest(unittest.TestCase):
             self.assertNotEqual(run(sys.executable, str(SCRIPT), 'verify', cwd=clone, check=False).returncode, 0)
 
     def test_build_and_verify_from_subdirectory_cover_whole_repo(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'source'; (repo / 'sub').mkdir(parents=True)
             run('git', 'init', '-q', cwd=repo)
             run('git', 'config', 'user.email', 'test@example.invalid', cwd=repo)

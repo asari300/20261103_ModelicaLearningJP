@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S036 試験の後始末と check_docs の試験 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S036 試験の後始末と check_docs の試験">
+
+<section class="slide" id="S01">
+  <span class="tag">S036 · 2026-11-19 · 監査の指摘 11・12</span>
+  <h1>試験の後始末と check_docs の試験</h1>
+  <p class="lead">試験が作業ツリーにごみを残さないようにし、守る試験の無かった check_docs.py に試験を足した</p>
+  <div class="big">5 か所の <b>dir=ROOT</b> を外し、空白入りリンクの<b>見逃し</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">指摘 11</span>
+  <h1>なぜ ROOT の中に作っていたか</h1>
+  <ul>
+    <li>test_handoff.py の 2 か所は git init するだけで、場所は関係ない</li>
+    <li>test_tooling.py の 3 か所も、出力先・TESTS_DIR・VENV_DIR を絶対パスで渡しており、ROOT の中である理由は無かった</li>
+    <li>中断すると tmpXXXX/ が残り、git add -A でコミットされ得る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘 12</span>
+  <h1>check_docs.py の見逃し</h1>
+  <ul>
+    <li>リンクの正規表現は空白を含まない行き先だけ拾う。[x](a (1).md) は数にも入らず通っていた</li>
+    <li>空白入りは Markdown がリンクとして扱わないので、切れとして報告する</li>
+    <li>実物のリポジトリでは、直した後も切れ 0 件（誤検出なし）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験</span>
+  <h1>先に落とした</h1>
+  <table class="compact">
+    <tr><th>試験</th><th>直す前</th><th>直した後</th></tr>
+    <tr><td>tests/test_tooling.py の scratch 検査</td><td>test_handoff.py と test_tooling.py を挙げて落ちた</td><td>通る</td></tr>
+    <tr><td>tests/test_check_docs.py の空白入りリンク</td><td>終了コード 0 で落ちた</td><td>通る</td></tr>
+    <tr><td>同じ試験の残り 3 件</td><td>通る（現状の固定）</td><td>通る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>他の持ち分に dir=ROOT は無かった</li>
+    <li>check_docs.py は book/ のリンクを見ない（対象は README・CLAUDE・doc・log・src の README・skills）。広げるかは別の判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
