@@ -32,7 +32,7 @@
 - CI の `precice-openfoam` ジョブ（run 42463173336、2026-11-08）: libprecice 3.4.1 と OpenFOAM v2606（`2606.0~rc2-1`）の上で adapter v1.4.0（commit `0801887b958f3101389cb719838dc8fc864d5369`）がビルドでき、固体スラブと熱 FMU の連成が 2000 窓を完走した。室温は独立した 1 次元の連成モデルと 9.9e-12 K、固体の温度は 5.1e-10 K の差で一致、固体のエネルギー収支のずれは hot 壁から入った全エネルギーの 4.8e-11（詳細は [src/OpenFOAM/precice-slab/README.md](../../src/OpenFOAM/precice-slab/README.md)）。
 - 参考ジョブ `precice-openfoam-foundation12`（run 42463390822）: Foundation の apt の `openfoam12=20250206` に adapter v1.4.0 を `Allwmake` すると、`wmakeLnInclude` が `/opt/openfoam12/src/transportModels/incompressible/` などの欠落を報告し、`fvCFD.H`・`primitivePatchInterpolation.H` などのヘッダが見つからずに止まる（`Allwmake exit code: 1`、ライブラリはできない）。forum の報告と同じ症状。Foundation の apt パッケージにはビルドに要るソースのディレクトリが無いため、**adapter のコードが Foundation 12 の API と合うかどうかには、そこまで進めず答えが出ていない**【未確認】。ソースから入れた Foundation 12 で試すのは次の課題。
 - ESI の `laplacianFoam` と Foundation 12 の `foamRun`（solid module）の差（ソルバ、`DT` と熱物性の与え方）があるので、2 つのケースの結果は直接は比べない。
-- 熱流束の向きは、adapter の CHT module の規約（`Heat-Flux` は固体から出る向きが正）と、S005 の `wallHeatFlux`（CFD 内向きが正）で別。README に書いて混ぜない。
+- 熱流束の向きは adapter の CHT module の規約（`Heat-Flux` は固体から出る向きが正）と、S005 の `wallHeatFlux`（CFD 内向きが正）で別。README に書いて混ぜない。
 - 残り: 複数面のパッチでの面の並び順、`conservative` な写像、Foundation 12 をソースから入れてのビルド、固体を `chtMultiRegionFoam` の領域にすること。
 
 - 親の判断（S020 のマージ時、2026-11-08）: 参考ジョブ `precice-openfoam-foundation12` は ci.yml から消した。`continue-on-error` でも毎回赤く見え、雑音になるため。止まる所の事実は上の run 42463390822 の記録として残す。Foundation 系で試し直すときは、ソースから入れた Foundation 12 か fork の状況を確かめてから、別の ADR で。

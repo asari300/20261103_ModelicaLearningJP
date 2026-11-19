@@ -10,7 +10,7 @@
 
 教材の軸（建築設備・熱流体・冷凍空調）に近く、手元で検証できる順に進める。
 
-1. **preCICE を連成の標準の道にする。** 最初の例は、C 製の熱 FMU を `fmiprecice` で動かし、`pyprecice` の模擬ソルバ（壁の熱流束を返す）とつなぐ。preCICE 本体の導入はユーザーの判断（apt / deb）。入るまでは手順と設定 XML だけを置き、実行したとは書かない。
+1. **preCICE を連成の標準の道にする。** 最初の例は C 製の熱 FMU を `fmiprecice` で動かし、`pyprecice` の模擬ソルバ（壁の熱流束を返す）とつなぐ。preCICE 本体の導入はユーザーの判断（apt / deb）。入るまでは手順と設定 XML だけを置き、実行したとは書かない。
 2. **OpenFOAM は既存の adapter を 1 本に統合して残す**（監査 8、S005）。実 CFD と preCICE の OpenFOAM adapter は、OpenFOAM の入った環境で別セッション。preCICE adapter は ESI 系 v2606 以前に対応なので、ケースの系統（Foundation 12）との差を先に決める。
 3. **ESP32 は Modbus RTU の読み取り専用のスレーブ 1 例**（Rust、esp-hal）。既存の Modbus FC03 loopback と同じレジスタの配置にし、Python 側から読む。書き込みの機能は作らない。実機での確認はユーザーが基板を用意してから。
 4. **FlowDesigner は保留。** 結果の出力ファイルの実物（またはその仕様）をユーザーからもらうまで adapter を書かない。
