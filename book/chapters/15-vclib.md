@@ -19,7 +19,7 @@ flowchart LR
 
 ## 原理と単位
 
-COP_heating = Q_hot / W_comp。両者とも [W]、COP は無次元。補機を含む場合は分母に加えて定義を明記する。
+COP_heating = Q_hot / W_comp。両者とも [W]、COP は無次元。補機を含む場合は、補機の電力を分母に加え、その定義を明記する。
 
 ## 手順と期待結果
 

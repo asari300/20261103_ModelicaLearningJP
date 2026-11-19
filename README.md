@@ -26,7 +26,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（384枚）と共通CSS/JS/Mermaid。手で直さない |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、Julia・Go・Zig から熱FMUを呼ぶ例） |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
 | `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
 | `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`、`research/`、`reports/`（検証報告。日付つきは当時の記録）、`setup/` |
@@ -131,6 +131,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S030。yomiyasu による章・演習・入口の文書の推敲（記録は [doc/yomiyasu/](doc/yomiyasu/README.md)）。
 - 2026-11-19: S031〜S037。全体監査（S031、[報告](doc/audit/2026-11-19-ponytail-audit.md)、13件）と、その指摘の修正（S032 伏せ字の穴、S033 OpenFOAM の検査の NaN・待ち、S034 本文のコマンドと件数、S035 CI の timeout・pipefail・鍵の指紋、S036 試験の後始末と check_docs）、統合（S037）。直していないのは、履歴の作者メールとログイン名（指摘 2）と `.claude/settings.json` の許可（指摘 6）で、所有者の判断待ち（[計画](doc/plan/rebuild.md) の 0 節）。
 - 2026-11-19: S038〜S041。S038 セッション記録の伏せ字に機械の名前と利用者の追加語、S039 設計判断と現状報告の推敲、S040 今日のコードのレビュー、S041 レビューの残りの修正（伏せ字の遅さ・引用符内の空白、`check_docs.py` の href、CI の apt 取得を切ってやり直す）と統合。CI の結果は [計画](doc/plan/rebuild.md) の進捗表（`precice` が apt 取得の停止で cancelled、その手当ては CI で未確認）。
+- 2026-11-19: S042。S030・S039 で残した「書き手に確かめたい点」のうち、事実で確かめられた 9 件を直した（演習 13 など書き手の判断は残した）。[解説書](doc/sessions/S042-book-open-points/解説書.md)。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

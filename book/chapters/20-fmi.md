@@ -39,7 +39,7 @@ with zipfile.ZipFile('data/cache/fmi-ssp/Feedthrough.fmu') as z:
 `wrong ELF class`はOS/CPUのABI不一致。XMLの版と`binaries`を確認する。
 
 ## 演習
-MEとCSの積分器の所在は？ ヒント: 対象の入力と符号を上の定義に戻す。
+MEとCSの積分器の所在は？ ヒント: 「原理と用語」の節に戻る。
 
 ## 解答・評価
 MEはホスト、CSはFMU内部。 根拠と単位を説明できたかを評価する。
