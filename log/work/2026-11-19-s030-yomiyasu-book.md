@@ -44,10 +44,10 @@
 - 通っていない・未確認: `render_slides.py`（Playwright）は走らせていない（`doc/sessions/S030-yomiyasu-book/slides.html` は S029 までと同じ部品だけを使う）。書き手に確かめたい点 12 件は未解決のまま解説書に残した。
 - セッション記録の `--check`: 親が `log/sessions/` にコピーするときに行う。
 - ステージした差分の漏洩検査（ログイン名・メール・トークン・`/home/`）: 推敲のコミットも含めて 0 件。
-- CI: 親が push 後に追記。
+- CI（親、2026-11-19）: run 44449999172（main 2826227、S030）は 10 ジョブ成功、`openfoam` と `precice` がインストールの step で 17〜18 分止まり、親が取り消した（結論 cancelled。この版の ci.yml には timeout が無かった）。run 44451724135（main ca46385、S031〜S037）は 11 ジョブ成功（`openfoam`・`precice-openfoam`・`openmodelica`・`buildings` を含む）、`precice` だけが「libprecice 3.4.1 を入れる」の `apt-get install`（依存約 120 個の取得。Ubuntu のミラーからの取得が途中で止まった）で `timeout-minutes: 10` に達して cancelled、全体の結論は cancelled。同じ deb を入れる `precice-openfoam` は 77 秒で通った（詳しくは `log/review/2026-11-19-s040-review.md`）。
 
 ## 残したこと
 
 - 書き手に確かめたい点 12 件（解説書の「次回」の表）。
-- マージ後の CI の run ID を親が書く。
+- マージ後の CI の run ID は上に書いた（S030 は 44449999172、S031〜S037 は 44451724135。全ジョブ成功の run はまだ無い）。
 - S031（監査）は別ブランチ。
