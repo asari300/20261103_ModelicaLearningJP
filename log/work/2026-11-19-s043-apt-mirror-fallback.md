@@ -33,6 +33,7 @@
 
 - CI の事実（`gh run view 44454478529 --log` を自分でも確認）: `openfoam` 931 秒 failure、取得 450 MB、1 回目の後 302 MB、2 回目の後 278 MB、3 回目の後は【未確認】（ログに出ない）、3 回とも `us-east-2.ec2.archive.ubuntu.com`。`precice` 98 秒・`precice-openfoam` 214 秒など 11 ジョブ成功。11-08 の run 42474954787 の `openfoam`: 「OpenFOAM 12 を入れる」486 秒、その後の step の合計 約 28 秒。
 - CI（親が確認）: run 44457222808（main e89f091、S042・S043）は 2 回の試行とも 11 ジョブ成功、`precice-openfoam` が ESI のスクリプトの取得で HTML を受け取り failure（S044）。S043 のミラーの切り替えはこの run では走らなかった（効果は未確認）。
+- CI（S045 で追記。親が確認）: S043 を含む run 44458511976（main 222c1d4、S044 のマージ）は 1 回目の試行で 12 ジョブすべて成功（`openfoam` 176 秒、`precice` 96 秒ほか）。ただしログに「取得元を」が 0 件で、ミラーの切り替えは走っていない（Ubuntu のミラーが速く、やり直しが起きなかった）。**S043 の効果は実 CI で未確認のまま**。
 - `sh -n scripts/apt-install.sh`: 通った。
 - `tests.test_ci_workflow`: 11 件合格。**直す前の `apt-install.sh`（HEAD の版）では 2 件が落ちた**（`test_the_mirror_is_switched_before_each_retry`、`test_number_of_tries_follows_apt_tries`）。
 - `build_slides.py`: 36 章 384 枚。
@@ -43,7 +44,7 @@
 
 ## 残したこと
 
-- push 後の run で、`openfoam` のログに切り替え前の `apt-mirrors.txt` の中身と「取得元を ... に替えた」が出るか、替えた後の `Get:` の取得元と 1 回あたりの MB、`apt-get update` が 60 秒以内に通るかを見る。
+- push 後の run で（run 44458511976 では走らなかった。遅いミラーの日に見る）、`openfoam` のログに切り替え前の `apt-mirrors.txt` の中身と「取得元を ... に替えた」が出るか、替えた後の `Get:` の取得元と 1 回あたりの MB、`apt-get update` が 60 秒以内に通るかを見る。
 - `openfoam12` の `--no-install-recommends` は候補。
 - S042 の CI は S043 の push と同じ run で確かめる。
 - 判断待ち（指摘 2・6、REQUIREMENTS.md:6）は変わらない。
