@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """save_session_log.py の伏せ字の規則の試験（S218）。トークンの種類ごとに redact と leftovers を確かめる。"""
 
+import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import save_session_log  # noqa: E402
 from save_session_log import leftovers, redact  # noqa: E402
 
 # 本物ではない並び（種類ごとの接頭辞と長さだけ合わせる）
@@ -52,6 +57,82 @@ class Redact(unittest.TestCase):
         ):
             self.assertEqual(redact(text), text)
             self.assertFalse(leftovers(text), text)
+
+
+# 機械の名前と利用者固有の語（S038）。値はすべて作り物。実際の名前は試験に書かない。
+def host_env(hostname="fakebox-01.example.lan", distro="FakeDistro-22", pc="FAKEPC"):
+    env = {k: v for k, v in (("WSL_DISTRO_NAME", distro), ("COMPUTERNAME", pc)) if v}
+    return (mock.patch("socket.gethostname", return_value=hostname),
+            mock.patch.dict(os.environ, env, clear=False))
+
+
+class HostNames(unittest.TestCase):
+    def run_with(self, fn, **kw):
+        a, b = host_env(**kw)
+        with a, b:
+            fn()
+
+    def test_machine_names_become_host(self):
+        def body():
+            for name in ("fakebox-01.example.lan", "fakebox-01", "FakeDistro-22", "FAKEPC"):
+                text = f"ssh {name} and grep -r {name} /tmp"
+                self.assertNotIn(name, redact(text), name)
+                self.assertIn("<host>", redact(text), name)
+                self.assertTrue(leftovers(text), name)
+                self.assertFalse(leftovers(redact(text)), name)
+        self.run_with(body)
+
+    def test_generic_names_are_kept(self):
+        text = "github.com localhost ubuntu Ubuntu debian host"
+        def body():
+            self.assertEqual(redact(text), text)
+            self.assertFalse(leftovers(text))
+        self.run_with(body, hostname="localhost.localdomain", distro="Ubuntu", pc="")
+        self.run_with(body, hostname="ubuntu", distro="Debian", pc="")
+
+    def test_wsl_unc_path_with_unknown_name(self):
+        real = r"\\wsl.localhost\Mystery-9\home\x"            # 実際のパス（先頭は 2 つのバックスラッシュ）
+        dollar = r"\\wsl$\Mystery-9\home\x"
+        shapes = [real, dollar, "//wsl.localhost/Mystery-9/home/x",
+                  json.dumps(real)[1:-1], json.dumps(json.dumps(real))[1:-1],     # JSON の中は 4 つ、2 重に入れ子で 8 つ
+                  json.dumps(dollar)[1:-1], f"ls {real}\\tmp && grep -r {real}"]
+        for text in shapes:
+            self.assertNotIn("Mystery-9", redact(text), text)
+            self.assertTrue(leftovers(text), text)
+            self.assertFalse(leftovers(redact(text)), text)
+        self.assertIn("wsl.localhost", redact(shapes[0]))        # 名前だけを消す
+
+
+class ExtraWords(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(__import__("shutil").rmtree, self.tmp, True)
+
+    def write(self, base, body):
+        f = base / "log" / "local" / "redact-extra.txt"
+        f.parent.mkdir(parents=True)
+        f.write_text(body, encoding="utf-8")
+
+    def test_words_are_literal_and_comments_are_ignored(self):
+        self.write(self.tmp, "# memo\n\nzq9x-frag\na.b+c\nab\n")
+        with mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": str(self.tmp)}):
+            text = "grep -E 'zq9x-frag|a.b+c' aXb+c ab"
+            self.assertEqual(redact(text), "grep -E '<redacted>|<redacted>' aXb+c ab")
+            self.assertEqual(sorted(leftovers(text)), ["a.b+c", "zq9x-frag"])
+            self.assertFalse(leftovers(redact(text)))
+
+    def test_worktree_reads_main_file(self):
+        self.write(self.tmp, "zq9x-frag\n")
+        wt = self.tmp / ".git-worktree" / "s999-x"
+        wt.mkdir(parents=True)
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
+        with mock.patch.object(save_session_log, "ROOT", wt), mock.patch.dict(os.environ, env, clear=True):
+            self.assertEqual(redact("a zq9x-frag b"), "a <redacted> b")
+            self.assertEqual(leftovers("a zq9x-frag b"), ["zq9x-frag"])
+
+    def test_no_file_changes_nothing(self):
+        with mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": str(self.tmp)}):
+            self.assertEqual(redact("zq9x-frag"), "zq9x-frag")
 
 
 if __name__ == "__main__":

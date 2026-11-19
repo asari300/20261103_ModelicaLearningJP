@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S038 機械の名前の伏せ字 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S038 機械の名前の伏せ字">
+
+<section class="slide" id="S01">
+  <span class="tag">S038 · 2026-11-19 · 運用</span>
+  <h1>機械の名前と利用者固有の語を伏せ字にする</h1>
+  <p class="lead">--check が 0 件でも、ホスト名とメールの断片が記録に残っていた</p>
+  <div class="big">失敗する試験で再現し、<b>ホスト名・UNC パス・追加の語</b>の 3 つを足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>何が残っていたか</h1>
+  <ul>
+    <li>WSL のディストリビューション名（＝ホスト名）が、UNC パスや grep のコマンドに出た</li>
+    <li>漏洩検査の grep の正規表現に、メールのローカル部の断片が入っていた（@ が無いので規則に当たらない）</li>
+    <li>公開してからでは取り消せないので、コミットの前に塞ぐ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>足したもの</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>機械の名前</td><td>gethostname・WSL_DISTRO_NAME・COMPUTERNAME を &lt;host&gt; に。一般的な名前は残す</td><td>ログイン名と同じ考え方。Ubuntu を消すと文が壊れる</td></tr>
+    <tr><td>UNC パス</td><td>wsl.localhost と wsl$ の名前を、知らなくても消す</td><td>JSON の中でバックスラッシュが増えた形も</td></tr>
+    <tr><td>追加の語</td><td>main の log/local/redact-extra.txt を文字列のまま &lt;redacted&gt; に</td><td>規則で導けない語は利用者が書く。worktree の --check も main の分を読む</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>伏せ字の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="伏せ字の流れ">
+    <rect class="svg-box" x="20" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="106" text-anchor="middle">REDACTIONS</text>
+    <rect class="svg-box-accent" x="215" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="300" y="106" text-anchor="middle">user / host</text>
+    <rect class="svg-box-accent" x="410" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="495" y="106" text-anchor="middle">redact-extra</text>
+    <rect class="svg-box" x="605" y="60" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="690" y="106" text-anchor="middle">--check</text>
+    <line class="svg-line" x1="190" y1="100" x2="215" y2="100"/>
+    <line class="svg-line" x1="385" y1="100" x2="410" y2="100"/>
+    <line class="svg-line" x1="580" y1="100" x2="605" y2="100"/>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 .claude/hooks/test_save_session_log.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">4/6</span><span class="l">直す前に落ちた追加の試験</span></div>
+    <div class="kpi"><span class="n">9/9</span><span class="l">直した後に通った試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>3 文字のホスト名は他の単語の一部も &lt;host&gt; にする</li>
+    <li>redact-extra.txt は書かれていない語を検出できない</li>
+    <li>WSL 以外の UNC（server share）は対象外</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
