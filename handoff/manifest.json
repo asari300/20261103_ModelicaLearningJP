@@ -1,6 +1,6 @@
 {
-  "git_base": "a191413eacc9d2dbf2f6063c5b8ce5f5575393bf",
-  "created_utc": "2026-11-19T04:36:21.743485+00:00",
+  "git_base": "3f98e1eb13a68b2245b26bfb01e455dfc3f0e3a0",
+  "created_utc": "2026-11-19T04:57:02.780732+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -14,13 +14,13 @@
     },
     {
       "path": ".claude/settings.json",
-      "size": 967,
-      "sha256": "7bb3002a28bcca9346054d8f3422030f2e6f718cc38f8a2ce22d26d0d48a9f00"
+      "size": 987,
+      "sha256": "9e807eacf421fd5d1ed80d0bc7f5aff6ca6f79ad8bf909e377e83273189d1ae7"
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
-      "size": 7373,
-      "sha256": "d640995a9681ac61de44ed40f473fd3ee4d8e5996605b56d35879f8b52495888"
+      "size": 7734,
+      "sha256": "dddc5a6e1acbfd4d18e92e4e5b2e72fd4ecd1f09afc7993c8023bb1c201aa641"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 9511,
-      "sha256": "78d7877a63b060ef700ebe3cf6605eca6f0d79b6ace9e1a34b14306343e64b6f"
+      "size": 10032,
+      "sha256": "2b36d1622f8bc4f7b9010e33fc8780f09639afd53e71950c814ee1e996a68cc9"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "FILES.md",
-      "size": 11672,
-      "sha256": "5656b8c60190bc5f5896a59e32fec6dc3bba728b00fe9a93fa63f2f6f919858a"
+      "size": 11749,
+      "sha256": "0b42f6108acf4854d58e52ba13813cfda08e9ef9d036ef19adf89b06362dd6ea"
     },
     {
       "path": "HANDOFF.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 28670,
-      "sha256": "1585d2440c8c5239be71c3f810841a75906396f98baee862fdec159f587d2b45"
+      "size": 29473,
+      "sha256": "dc4241c9968e84f501ae3081e0f401c33f123835c0ce71ee8cfb5bba454fd005"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -558,6 +558,11 @@
       "sha256": "16a10713f906d5022b0f14be71e4dfc242a6d2de89940eabfb56f422112e437e"
     },
     {
+      "path": "doc/adr/0006-subagent-defaults-author-email-python-allow.md",
+      "size": 4745,
+      "sha256": "33154f1122bd1662dc46b1e4405badaed28f5d63f452e02bf58b4f34d5a00a69"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -579,8 +584,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 57820,
-      "sha256": "c8e9130ad1c7fed544a10a70629a140bc989c83756fa43c0a60bdcbef7bc5ca0"
+      "size": 60650,
+      "sha256": "2d18265c78a58327437ee7ea7ac4e9119a6fb381b070e63e7e67cf8e986e62ee"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -589,8 +594,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 15476,
-      "sha256": "63e5fd75f8100d0aa7a0856152b5b83f86f5b09a0231928bba754c8ecd209b89"
+      "size": 15758,
+      "sha256": "dc7618bb3440c68d94f8af8052a04bec5b0d1b4e27f76477de104714763eba1f"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -729,8 +734,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 19196,
-      "sha256": "ea4f53eecc524184330d4d30535c669ba1c560b970c4aed40f0b9281f2d83de0"
+      "size": 19808,
+      "sha256": "f86850b40d6b671a9a8a6024fd860d9629658c4a287a2a248d5f51cf670b26dc"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1183,6 +1188,16 @@
       "sha256": "bc131148a04820a66f0597666b01e2180a63d159e3a91219091aea643c7aab9b"
     },
     {
+      "path": "doc/sessions/S046-decisions-1119/slides.html",
+      "size": 2745,
+      "sha256": "ad58935384d64611deaf153711d20e026475ae719bdb213b7ec26d8c6088b669"
+    },
+    {
+      "path": "doc/sessions/S046-decisions-1119/\u89e3\u8aac\u66f8.md",
+      "size": 3307,
+      "sha256": "f0892f80eb15690cf9955db2daf05c2bc3d9e247a0a7fa4b6150debbadf4bcc7"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1489,8 +1504,13 @@
     },
     {
       "path": "log/work/2026-11-19-s045-day-wrap.md",
-      "size": 3754,
-      "sha256": "7828366c7e47e5686fb42add8b66ee1284aa08d41b8116deac4cbb6c2ecde0be"
+      "size": 4076,
+      "sha256": "fb254ce7c1fec52ae1165116516ea0757f1c0fa13dfddb90d4fae43cf42e4d70"
+    },
+    {
+      "path": "log/work/2026-11-19-s046-decisions-1119.md",
+      "size": 3487,
+      "sha256": "573f2a2cdd9eeb93d0cbb816a4050abd6068d2de7b88c433e396e2ded1c58064"
     },
     {
       "path": "log/work/_TEMPLATE.md",
