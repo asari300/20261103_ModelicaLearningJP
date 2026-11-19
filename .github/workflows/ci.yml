@@ -173,8 +173,20 @@ jobs:
       - name: OpenFOAM v2606（ESI、openfoam.com の apt、noble）を入れる
         shell: bash
         run: |
-          # 鍵・スクリプトの指紋は公式が公開していない【未確認】ので照合しない（解説書）。pipefail で curl の失敗は隠さない
-          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://dl.openfoam.com/add-debian-repo.sh | sudo bash
+          # 鍵・スクリプトの指紋は公式が公開していない【未確認】ので照合しない（解説書）。
+          # S044: HTTP 200 で HTML が返ることがある（run 44457222808。再実行でも同じ。原因は【未確認】）ので、ファイルに取り、先頭が #! のシェルスクリプトであることを確かめてから root で動かす。
+          # 3 回まで取り直し、毎回 HTTP の状態・content-type・最終 URL を出す。それでも違えば、受け取った先頭 20 行を出して落とす（何のページが返っているかをログで見る）
+          f="$RUNNER_TEMP/add-debian-repo.sh"
+          for i in 1 2 3; do
+            rm -f "$f"
+            info=$(curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -w 'HTTP %{http_code} type=%{content_type} url=%{url_effective}' https://dl.openfoam.com/add-debian-repo.sh -o "$f" || true)
+            echo "取得 $i 回目: $info"
+            head -n 1 "$f" 2>/dev/null | grep -q '^#!.*sh' && break
+            echo "::warning::add-debian-repo.sh が #! で始まらない（$i 回目: $info）"
+            [ "$i" -lt 3 ] || { head -n 20 "$f" || true; exit 1; }
+            sleep 15
+          done
+          sudo bash "$f"
           sh scripts/apt-install.sh 300 openfoam${OPENFOAM_VERSION}-dev
           apt-cache policy openfoam${OPENFOAM_VERSION}-dev | sed -n 1,3p
           ls /usr/lib/openfoam/
