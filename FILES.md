@@ -87,7 +87,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 
 ## 開発文書と記録
 
-- [doc/plan/rebuild.md](doc/plan/rebuild.md): 再構築の計画と進捗（正本）。[doc/adr/](doc/adr/): 設計判断（0001構成、0002外部ツール、0003道具とCI）。
+- [doc/plan/rebuild.md](doc/plan/rebuild.md): 再構築の計画と進捗（正本）。[doc/adr/](doc/adr/): 設計判断（0001構成、0002外部ツール、0003道具とCI、0004preCICEとOpenFOAM（ESI系）、0005ライセンス）。
 - [doc/sessions/](doc/sessions/README.md): セッションごとのスライド（`slides.html`）と解説書。[doc/assets/](doc/assets/): そのスライドの共通CSS/JS。
 - [doc/audit/](doc/audit/2026-11-08-ponytail-audit.md): 全体監査。[doc/research/](doc/research/integrations-2026-11-08.md): 調査と出典台帳。[doc/reports/](doc/reports/STATUS.md): 検証報告（日付つきは当時の記録）。
 - [log/work/](log/work/_TEMPLATE.md): 作業記録（1セッション1枚）。[.claude/skills/](.claude/skills/start-session/SKILL.md): `/start-session`・`/finish-session`・`/session-docs`。

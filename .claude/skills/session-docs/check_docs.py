@@ -14,7 +14,7 @@
        各デッキが slides.html へリンクしている（全体へ戻れるように）
   2. 相対リンク（Markdown と HTML）
      - 対象: README.md, CLAUDE.md, doc/**, log/**（log/local/ は除く）, src/*/README.md, .claude/skills/**
-     - リンク先に空白が無い（空白入りは Markdown がリンクとして扱わないので、切れとして報告する）
+     - Markdown のリンク先に空白が無い（HTML の href は空白入りでも開けるので対象外。空白入りは Markdown がリンクとして扱わないので、切れとして報告する）
      - リンク先のファイルがある
      - `file.md#anchor` の anchor が、GitHub と同じ規則で作った見出しの anchor にある
 
@@ -148,7 +148,7 @@ def check_links(root: Path, files: list[Path]) -> tuple[int, list[str]]:
             dest = (f.parent / target).resolve() if target else f.resolve()
             n += 1
             rel = f.relative_to(root).as_posix()
-            if re.search(r"\s", raw):
+            if f.suffix == ".md" and re.search(r"\s", raw):     # HTML の href は空白入りでも開ける（S041）
                 errs.append(f"{rel} -> {raw}（リンク先に空白がある。Markdown ではリンクにならない）")
                 continue
             if not dest.exists():

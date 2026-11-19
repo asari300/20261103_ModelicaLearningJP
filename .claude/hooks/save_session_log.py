@@ -119,10 +119,13 @@ REDACTIONS: list[tuple[re.Pattern[str], str]] = [
     # 名前の前後に英数字と _ が付く形（GH_TOKEN・OPENAI_API_KEY・DB_PASSWORD）と、JSON の "password": "…" も拾う（S032）
     (re.compile(r"(?i)((?:api[_-]?key|secret|token|password|passwd)\w*['\"]?\s*[:=]\s*['\"]?)([^\s'\"]{8,})"),
      r"\1<redacted>"),
+    # 引用符で囲んだ値は、空白を含んでいても閉じる引用符の手前まで伏せる（S040 の指摘 4）。閉じる引用符が無ければ上の規則が拾う
+    (re.compile(r"(?i)((?:api[_-]?key|secret|token|password|passwd)\w*['\"]?\s*[:=]\s*(['\"]))((?:(?!\2)[^\n]){8,})(?=\2)"),
+     r"\1<redacted>"),
     (re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9._~+/=\-]{16,}"), r"\1<redacted>"),
     # 本文ごと消す。記録は長さで切れていて END が無いことがあるので、無ければ文の終わりまで消す。
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"), "<redacted>"),
-    (re.compile(r"[A-Za-z0-9._%+\-*]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"), "<email>"),
+    (re.compile(r"(?<![A-Za-z0-9._%+\-*])[A-Za-z0-9._%+\-*]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"), "<email>"),
     (re.compile(r"/mnt/[a-z]/Users/[^/\s\"'`]+", re.I), "~"),
     (re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s\"'`]+", re.I), "~"),
     (re.compile(r"/home/[^/\s\"'`]+"), "~"),

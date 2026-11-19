@@ -14,6 +14,7 @@ env:
   OPENMODELICA_KEY_FPRS: "5DE86CC050F6623BBA7995B864CE41328E03B30A D229AF1CE5AED74E5F59DF303A59B53664970947"
 # S035: timeout-minutes は全ジョブに付ける（既定は 360 分）。値は過去の実行時間（run 42474954787 など）の約 3 倍を目安に、再試行（curl・clone の最大 5 回）の余裕を見て
 # 10 分を下限にした。理由は doc/sessions/S035-ci-hardening/解説書.md。
+# S041: apt-get install は scripts/apt-install.sh を通す（取得に上限を付けて 3 回までやり直す）。そのやり直しの合計（3 回 × 上限）が収まるよう、precice・precice-openfoam・buildings・openmodelica・browser の timeout-minutes を延ばした（tests/test_ci_workflow.py が確かめる）
 # パイプ（`a | b`）で a の失敗を隠さないよう、パイプのある run は shell: bash（-eo pipefail）で動かす。既定の shell は bash -e で pipefail が無い
 jobs:
   core:
@@ -119,7 +120,7 @@ jobs:
     # S018: Room を C 製の熱 FMU と、openmodelica ジョブが作った Modelica 由来の 2 つの FMU で回す
     needs: openmodelica
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       PRECICE_DEB: libprecice3_3.4.1_noble.deb
       PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
@@ -131,7 +132,7 @@ jobs:
           curl -fsSLO --retry 5 --retry-delay 15 --retry-all-errors "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
           echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
           sudo apt-get update -q
-          sudo apt-get install -y -q "./$PRECICE_DEB"
+          sh scripts/apt-install.sh 120 "./$PRECICE_DEB"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -152,7 +153,7 @@ jobs:
     # 1 次元の固体スラブ（laplacianFoam）と C 製の熱 FMU（fmiprecice）を連成する。adapter はソースからビルドする。
     # libprecice は precice ジョブと同じ公式の deb（開発用のヘッダと pkg-config を含む）
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       PRECICE_DEB: libprecice3_3.4.1_noble.deb
       PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
@@ -166,14 +167,14 @@ jobs:
           curl -fsSLO --retry 5 --retry-delay 15 --retry-all-errors "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
           echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
           sudo apt-get update -q
-          sudo apt-get install -y -q "./$PRECICE_DEB"
+          sh scripts/apt-install.sh 120 "./$PRECICE_DEB"
           pkg-config --modversion libprecice
       - name: OpenFOAM v2606（ESI、openfoam.com の apt、noble）を入れる
         shell: bash
         run: |
           # 鍵・スクリプトの指紋は公式が公開していない【未確認】ので照合しない（解説書）。pipefail で curl の失敗は隠さない
           curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://dl.openfoam.com/add-debian-repo.sh | sudo bash
-          sudo apt-get install -y -q openfoam${OPENFOAM_VERSION}-dev
+          sh scripts/apt-install.sh 300 openfoam${OPENFOAM_VERSION}-dev
           apt-cache policy openfoam${OPENFOAM_VERSION}-dev | sed -n 1,3p
           ls /usr/lib/openfoam/
       - name: adapter をソースからビルドする
@@ -221,7 +222,7 @@ jobs:
           sudo sh -c "wget -qO - https://dl.openfoam.org/gpg.key > /etc/apt/trusted.gpg.d/openfoam.asc"
           sudo add-apt-repository -y http://dl.openfoam.org/ubuntu
           sudo apt-get update -q
-          sudo apt-get install -y -q openfoam12=20250206
+          sh scripts/apt-install.sh 300 openfoam12=20250206
       - name: 教材のケースのまま 100 s
         shell: bash
         run: |
@@ -293,7 +294,7 @@ jobs:
     # checkModel・simulate（1 日）し、verify_buildings.py が物理として言えること（室温の範囲、暖房のヒステリシス、壁のエネルギー収支など）を確かめる。
     # 取得は git clone --depth 1 --branch v12.1.0 を commit の確認つきで行い、actions/cache に置く（ADR なし。理由は src/Modelica/external/README.md）
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       BUILDINGS_TAG: v12.1.0
       BUILDINGS_COMMIT: 560c8e4337169b95d6570716784ff0bff5d7ad4e
@@ -308,7 +309,7 @@ jobs:
           sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
+          sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
       - uses: actions/cache@v6
         id: cache
         with:
@@ -373,7 +374,7 @@ jobs:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
     # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: OpenModelica 1.27.2 を入れる
@@ -385,7 +386,7 @@ jobs:
           sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
+          sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -408,7 +409,7 @@ jobs:
     # S021: スライドの UI（tests/browser_ui.py、Chromium）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文。
     # 図の寸法が文字の幅で変わるので日本語フォント（Noto CJK）を入れる
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -418,6 +419,6 @@ jobs:
       - name: Chromium と日本語フォント
         run: |
           .venv-browser/bin/python -m playwright install --with-deps chromium
-          sudo apt-get install -y -q fonts-noto-cjk
+          sh scripts/apt-install.sh 180 fonts-noto-cjk
       - name: core とブラウザの試験
         run: .venv-browser/bin/python scripts/validate_all.py --browser

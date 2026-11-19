@@ -53,6 +53,14 @@ class CheckDocsTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn('空白', out)
 
+    def test_html_href_with_space_is_a_link_when_the_file_exists(self):
+        # HTML の href は空白入りでもブラウザで開ける（Markdown だけがリンクにならない）。S040 の指摘 6
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(Path(tmp), slides='<section class="slide" id="S01"><a href="../a b.md">x</a></section>')
+            (Path(tmp) / 'doc/sessions/a b.md').write_text('')
+            code, out = run(Path(tmp))
+        self.assertEqual(code, 0, out)
+
     def test_deck_rules_fail(self):
         code, out = self.check(slides='<style></style><section class="slide" id="S02"></section>')
         self.assertEqual(code, 1)

@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -45,6 +46,35 @@ class Redact(unittest.TestCase):
             self.assertNotIn(secret, redact(text), text)
             self.assertTrue(leftovers(text), text)
             self.assertFalse(leftovers(redact(text)), text)
+
+    # 引用符の中に空白がある値は、閉じる引用符まで伏せる（S040 の指摘 4）
+    QUOTED = [
+        ('password = "p@ss w0rd long"', "w0rd"),
+        ('TOKEN="abc def ghijklmnop"', "ghijklmnop"),
+        ("api_key: 'abcdefgh ijklmnop'", "ijklmnop"),
+        ("password = \"it's a secret!\"", "secret"),
+        ('{"token": "abcdefgh ijklmnop", "x": 1}', "ijklmnop"),
+    ]
+
+    def test_quoted_values_with_spaces(self):
+        for text, secret in self.QUOTED:
+            self.assertNotIn(secret, redact(text), text)
+            self.assertTrue(leftovers(text), text)
+            self.assertFalse(leftovers(redact(text)), text)
+        self.assertEqual(redact('{"token": "abc", "other": "xxxxxxxxxxxx"}'), '{"token": "abc", "other": "xxxxxxxxxxxx"}')
+
+    # 長い英数字の連なりで、メールの規則が 2 乗の時間にならない（S040 の指摘 3。20,000 字で 0.49 秒だった）
+    def test_long_run_without_at_sign_is_fast(self):
+        for text in ("a" * 20000, "a.b-" * 5000):
+            t = time.perf_counter()
+            redact(text)
+            self.assertLess(time.perf_counter() - t, 0.1, text[:4])
+
+    def test_emails_are_still_redacted(self):
+        for text in ("x foo.bar+tag@example.co.jp y", "*a%b@sub.example.com", "a@b.cc"):
+            self.assertIn("<email>", redact(text), text)
+            self.assertNotIn("@", redact(text), text)
+        self.assertEqual(redact("a" * 30 + "@example.com"), "<email>")
 
     def test_ordinary_text_is_kept(self):
         for text in (
