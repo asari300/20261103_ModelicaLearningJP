@@ -40,5 +40,5 @@ model Variant
   Consumer c(redeclare model Heat = LargeSource);
 end Variant;
 </code></pre>
-<p><code>Consumer</code> の既定は100 W、<code>Variant</code> は200 Wの型に置き換える意図です。<code>power</code> の値だけの変更は、例えば <code>SmallSource h(power=150)</code> のような部品修飾です。クラス置換と値変更は別です。制約に合わないredeclareは拒否されるので、まず基底型と名前を確認します。ソースの物理的振る舞いまで型制約が保証するわけではありません。</p>
+<p><code>Consumer</code> の既定は100 W、<code>Variant</code> は200 Wの型に置き換える意図です。<code>power</code> の値だけの変更は例えば <code>SmallSource h(power=150)</code> のような部品修飾です。クラス置換と値変更は別です。制約に合わないredeclareは拒否されるので、まず基底型と名前を確認します。ソースの物理的振る舞いまで型制約が保証するわけではありません。</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="05-numerics.html">前の章</a> <a href="07-msl.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

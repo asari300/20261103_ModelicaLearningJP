@@ -21,6 +21,7 @@ stateDiagram-v2
   Off --> On: T below setpoint - 0.5 K
   On --> Off: T above setpoint + 0.5 K
 ```
+
 状態図は制御の概念を示します。初期温度が低ければモデルは初期時に暖房を有効にします。
 
 ## パラメータと予測

@@ -7,12 +7,14 @@ simulation timeとwallclock、信号の鮮度、安全境界を区別する。�
 設備 C dT/dt=G(TEnv−T)+Q。T,TEnv[K]、C[J/K]、G[W/K]、Q[W]。controllerの温度[℃]とは絶対温度差273.15を変換し、入力Qは0〜1の出力に最大加熱電力[W]を掛ける。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   FMU[熱plant FMU 候補] -->|T K| Convert[K to C] --> Controller[PID]
   Controller -->|0..1| Scale[加熱 W] --> FMU
   Clock[monotonic pacing] --> Controller
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件
@@ -22,7 +24,7 @@ flowchart LR
 [ThermalPlant](../../src/Modelica/ThermalPlant/ThermalPlant.mo)、[export.mos](../../src/Modelica/ThermalPlant/export.mos)、[PID](../../src/Python/controls/extended.py)、[wallclock関数](../../src/Python/controls/learning.py)。[FMU信号経由のPIDとMockPlant](../../src/Python/controls/fmu_bridge.py) は公式Feedthroughを使うが、Feedthrough自体は設備FMUではない。独立C実装の熱FMUを使ったPID閉ループは実行済み。[FC03→変数写像](../../src/Python/controls/adapters.py)はsetter注入方式で、loopbackとmock setter、および公式Feedthrough FMUとの結合を検証した（`.venv/bin/python -m unittest tests.test_modbus_fmu_integration -v`）。Feedthroughの単位属性は未指定のため℃は試験上の仮定であり、設備FMUではない。
 
 ## 実行と期待結果
-OpenModelica環境で `cd src/Modelica/ThermalPlant && omc export.mos` でFMI 2 CS生成を試す。OpenModelica生成FMUでの閉ループは、CI（OpenModelica 1.27.2、S016）で同じPIDを使い、C製熱FMUとの最大差が陽的オイラー版で0.0239 K、CVODE版で0.0127 Kでした。CVODE版の差は、入力を切り替えた刻みで一度だけ入り、その後は室の応答で減っていきます（入力の変化で積分器を初期化し直していないためと推定）。初期温度はパラメータ `T0` で与えます（状態 `T` のstartはFMUから設定できませんでした）。代わりに `.venv/bin/python src/Python/controls/fmu_bridge.py data/cache/fmi-ssp/Feedthrough.fmu` は実FMU信号とMockPlantを接続し `FMU=18.0 C output=1.0 mock_plant=19.0 C` と表示した。
+OpenModelica環境で `cd src/Modelica/ThermalPlant && omc export.mos` でFMI 2 CS生成を試す。OpenModelica生成FMUでの閉ループは、CI（OpenModelica 1.27.2、S016）で同じPIDを使い、C製熱FMUとの最大差が陽的オイラー版で0.0239 K、CVODE版で0.0127 Kだった。CVODE版の差は入力を切り替えた刻みで一度だけ入り、その後は室の応答で減っていく（入力の変化で積分器を初期化し直していないためと推定）。初期温度はパラメータ `T0` で与える（状態 `T` のstartはFMUから設定できなかった）。代わりに `.venv/bin/python src/Python/controls/fmu_bridge.py data/cache/fmi-ssp/Feedthrough.fmu` は実FMU信号とMockPlantを接続し `FMU=18.0 C output=1.0 mock_plant=19.0 C` と表示した。
 
 ## 比較・検証方法
 公式Feedthrough FMUの別テスト成功は設備FMUの成功ではない。FMU初期化、setReal、doStep、getReal、終了を明示し、独立した解析解および遅延・再接続負例と比較する必要がある。

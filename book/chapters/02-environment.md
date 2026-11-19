@@ -15,6 +15,7 @@ sequenceDiagram
   U->>O: モデルを翻訳・実行
   O-->>U: 結果または診断
 ```
+
 Pythonの成功はModelicaコンパイルの成功を意味しません。
 
 ## 実行前の確認
@@ -27,7 +28,7 @@ Pythonの成功はModelicaコンパイルの成功を意味しません。
 OpenModelicaがある環境ではOMEditで[package.mo](../../src/Modelica/ModelicaLearningJP/package.mo)を開き、目的のモデルを選びます。OMEditの操作は公式ガイド[3]を参照してください。
 
 ## スライドの再生成
-`mise run setup`（または `sh scripts/setup.sh`。`.venv` に固定依存を入れる）の後 `.venv/bin/python scripts/build_slides.py`。`python3 -m http.server 8000` で `http://localhost:8000/slides/` を開きます。file://ではブラウザのClipboard制約が異なるため、失敗時は選択してコピーします。
+`mise run setup`（または `sh scripts/setup.sh`。`.venv` に固定依存を入れる）を実行したあと、`.venv/bin/python scripts/build_slides.py` を実行します。`python3 -m http.server 8000` で `http://localhost:8000/slides/` を開きます。file://ではブラウザのClipboard制約が異なるため、失敗時は選択してコピーします。
 
 ## よくあるエラー
 `No module named markdown_it` はHTML生成依存の不足です。`mise run setup` で `.venv` に固定依存を導入します。`omc: command not found` の場合、Modelicaは未実行として扱います。

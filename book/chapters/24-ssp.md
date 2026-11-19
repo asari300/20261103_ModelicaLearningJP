@@ -10,12 +10,14 @@ SSP 2.0ではZIPルートにSystemStructure.ssdを置き、SSDがシステム、
 SSDのParameterBindingがSSVと必要なSSMを参照する。例専用検査はコネクタとFMUおよび接続両端の単位属性の文字列一致を確認する。両方未指定なら通すが、無次元と断定せず単位不明として扱う。片側だけ未指定や異なる単位は拒否する。単位定義の次元等価性・変換、SSVパラメータの単位整合、一般SSP全体の検証は行わない。XSD検証は構文の検査であり、SSP実行器による動作は未検証。
 
 ## データの流れ
+
 ```mermaid
 flowchart LR
   A[入力と単位の確認] --> B[モデル・変換]
   B --> C[出力と品質]
   C --> D[残差・範囲の確認]
 ```
+
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
@@ -26,6 +28,7 @@ python3 scripts/fetch_reference_fmu.py
 python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
 .venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 ```
+
 独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。
 
 ## 実行と期待値

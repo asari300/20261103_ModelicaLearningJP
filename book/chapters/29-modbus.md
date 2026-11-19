@@ -7,11 +7,13 @@
 本例はholding register 0に符号付き16 bit整数の0.1 ℃単位を格納。値v[℃]はrawの2の補数を符号拡張して10で割る。FC03が読取、register番号0は通信上の0-based addressである。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   Client[loopback client] -->|MBAP + FC03| Server[127.0.0.1 server]
   Server -->|uint16 0.1 C| Client --> Decode[符号拡張]
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件

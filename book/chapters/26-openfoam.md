@@ -7,11 +7,13 @@
 Foundation 12のsolid moduleは固体の非定常熱伝導を扱う。ρc ∂T/∂t=∇·(k∇T)。T[K]、t[s]、ρ[kg/m³]、c[J/(kg K)]、k[W/(m K)]。1D定常の熱流はkA(T_hot−T_cold)/L [W]。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   A[温度境界 K] --> B[solid slab: CFD候補] --> C[面ごとの wallHeatFlux W/m²<br>CFD内向きが正]
   C --> D[面積積分 W] --> E[0D モデルへ −Q]
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件

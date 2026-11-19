@@ -1,7 +1,7 @@
 # 20 FMIとFMUの境界
 
 ## 学習目標・前提・時間
-目的はFMIとFMUの境界の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
+目的はFMIとFMUの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
 
 ## 原理と用語
 MEは積分器を呼出側が持ち、CSは各FMU内部の時間発展を通信点で進める。FMI 3のSEは外部スケジューラがクロックによりmodel partitionを起動する。FMI 2にはSEはない。
@@ -10,12 +10,14 @@ MEは積分器を呼出側が持ち、CSは各FMU内部の時間発展を通信�
 ZIP内のmodelDescription.xmlで版、因果性、単位、変数参照を読み、binariesのプラットフォームとOS・CPU・ABIを照合する。DLLがあっても外部共有ライブラリ不足ならロードは失敗する。
 
 ## データの流れ
+
 ```mermaid
 flowchart LR
   A[入力と単位の確認] --> B[モデル・変換]
   B --> C[出力と品質]
   C --> D[残差・範囲の確認]
 ```
+
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
@@ -27,6 +29,7 @@ with zipfile.ZipFile('data/cache/fmi-ssp/Feedthrough.fmu') as z:
     root = ET.fromstring(z.read('modelDescription.xml'))
     print(root.get('fmiVersion'), root.get('guid'))
 ```
+
 期待は`2.0`とGUID。これはFMI 2固有の例で、`fmi2ValueReference`は変数順序ではなくXML宣言値である。FMI 2は`guid`をinstantiateに渡し、例のLinux配置は`binaries/linux64/`、関数は`fmi2*`。FMI 3は`instantiationToken`、platform tupleの`binaries/x86_64-linux/`、`fmi3*` APIを使う。構造体・型・コールバック等のABIも版ごとに異なり、名前やライブラリだけ置き換えて互換にはならない。
 
 ## 実行と期待値

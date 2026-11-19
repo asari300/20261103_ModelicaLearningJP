@@ -18,6 +18,7 @@ flowchart LR
   M[機械: 位置と速度] --> D
   H[熱: 温度] --> D
 ```
+
 蓄積と散逸という共通の観点を示しますが、各物理量の単位や状態の数は同じではありません。
 
 ## 初期条件と比較
@@ -27,7 +28,7 @@ RCの電圧0 V、ばね変位1 mと速度0 m/s、熱容量の温度283.15 Kが�
 `python3 src/Python/examples/basics.py` でRC数値解と解析解を比較します。[Python実装](../../src/Python/examples/basics.py)は標準ライブラリのみです。CSV列は時刻、数値解、解析解です。
 
 ## 期待結果と限界
-t=0で0 V、5秒で約0.993 V、RC最大誤差約0.00371 Vです。ばねと熱も `python3 -c 'from examples.python.basics import compare_spring_and_heat; print(compare_spring_and_heat())'` で独立したEuler法と解析解を比較できます。ただしModelica例は静的確認のみで、Modelicaの数値出力を得たと主張しません。
+t=0で0 V、5秒で約0.993 V、RC最大誤差約0.00371 Vです。ばねと熱も `python3 -c 'from examples.python.basics import compare_spring_and_heat; print(compare_spring_and_heat())'` で独立したEuler法と解析解を比較できます。ただしこのPythonは独立のEuler法で、Modelicaの数値出力は得られません。Modelica例の実行はCIの `openmodelica` ジョブ（S012）で確かめ、部品版と式版の最大差などの結果は下の「三系の解析解・エネルギー収支」に書いています。
 
 ## エラーと演習
 単位が合わない場合は各項をSI単位で書き直します。[演習08](../exercises/08.md)で熱の時定数を求めます。

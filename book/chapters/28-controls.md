@@ -7,12 +7,14 @@
 偏差e=r−y [K]、u=Kp e+Ki∫e dt+Kd de/dt、uは0〜1。Kp[1/K]、Ki[1/(K s)]、Kd[s/K]。温度差は℃でもKでも同じだが絶対値の変換には273.15が要る。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   R[目標 r] --> E[偏差] --> C[PID / MPC / thermostat]
   Y[測定 y] --> E
   C --> S[範囲・鮮度] --> P[模擬plant] --> Y
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件

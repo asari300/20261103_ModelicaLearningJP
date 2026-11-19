@@ -18,6 +18,7 @@ flowchart LR
   R --> C[容量 C]
   C --> v[電圧 v]
 ```
+
 電流を通じて電圧が変化する関係を概念的に表します。
 
 ## equationとalgorithm
@@ -37,6 +38,7 @@ flowchart LR
 
 ### class・model・packageとalgorithmの具体例
 `class` は一般のクラス、`model` は物理モデル向けの制約付きクラス、`package` は型やモデルの名前空間です。以下は文法を読むための独立例で、収録packageのクラスではなく実行未確認です。
+
 ```modelica
 package LanguageExample
   function twice
@@ -55,4 +57,5 @@ package LanguageExample
   end Example;
 end LanguageExample;
 ```
+
 `:=` はalgorithm内の順序付き代入、`=` はequationの等式です。xを無次元、時間を秒とするとgainは1/s、yも無次元です。`parameter Real gain(unit="1/s")=2;` と単位を明示できます。`class` を使っても `model` の代わりに何でも書けるという意味ではなく、制約と用途を仕様で確認します。[言語仕様: クラス](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（2026-11-05 UTC参照）。

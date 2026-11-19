@@ -49,7 +49,7 @@ Reference FMUs 以外の配布物の条件や各例のFMU書出しは未確認�
 
 ## 実物を入手できる経路
 
-Modelica Association の Reference FMUs は試験・デバッグ用の手書き FMU 群で、公式 README の latest release から ZIP を入手できる。[29] これは Modelica から生成した HVAC モデルとは限らない。まず配布ページで固定リリース、ライセンス、FMI 版、ME/CS、対応アーキテクチャを確認する。ZIP を検査し、信頼した別経路の digest または署名と照合してから、OS/ABI の合う実行器で lifecycle と基準出力を試す。動作環境・外部資源・派生 FMU の再配布条件は個別に確認する。ソース非同梱のバイナリにも解析・推定可能性があり完全な IP 保護ではない。
+Modelica Association の Reference FMUs は試験・デバッグ用の手書き FMU 群で、公式 README の latest release から ZIP を入手できる。[29] これは Modelica から生成した HVAC モデルとは限らない。まず配布ページで固定リリース、ライセンス、FMI 版、ME/CS、対応アーキテクチャを確認する。ZIP を検査し、信頼した別経路の digest または署名と照合してから、OS/ABI の合う実行器で lifecycle と基準出力を試す。動作環境・外部資源・派生 FMU の再配布条件は個別に確認する。ソース非同梱のバイナリにも解析・推定される可能性があり完全な IP 保護ではない。
 
 ## Sources
 

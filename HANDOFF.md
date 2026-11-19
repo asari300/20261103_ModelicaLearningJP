@@ -16,7 +16,7 @@
 
 ## 3. ブランチ・worktree・CI
 
-- 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチは `main` だけを正本とする。remote は `main` だけ（2026-11-08 の夜に、不要だった `origin/main` と `asari300/sailfish` のブランチをユーザーの判断で消した。`git ls-remote --heads origin` で確かめる）。
+- 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチも `main` だけ（2026-11-08 の夜に、不要だった `origin/main` と `asari300/sailfish` のブランチをユーザーの判断で消した。`git ls-remote --heads origin` で確かめる）。
 - 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
 - `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、12ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
 - 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
@@ -36,7 +36,7 @@ mise run setup
 mise run check
 ```
 
-通常の作業は clone の `main` を直接編集せず、worktree を切る（`/start-session`）。道具・タスクの一覧は [README](README.md) の「始め方」と `mise.toml`。OSのensurepip不足では `scripts/setup.sh` は明示的に失敗する（管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する）。無断のsystem package導入はしていない。FMI/SSP・Rust・protocols の任意群は README の「再生成と任意の検証」。過去のVM移行（Hostinger）の手順は [doc/setup/hostinger.md](doc/setup/hostinger.md)（当時の記録）。
+通常の作業は clone の `main` を直接編集せず、worktree を切る（`/start-session`）。道具・タスクの一覧は [README](README.md) の「始め方」と `mise.toml`。OSのensurepip不足では `scripts/setup.sh` は明示的に失敗する。その場合は、管理者にvenv導入を依頼するか、既存のuvがあるなら `uv venv --seed --python python3 .venv` の後にsetupを実行する。無断のsystem package導入はしていない。FMI/SSP・Rust・protocols の任意群は README の「再生成と任意の検証」。過去のVM移行（Hostinger）の手順は [doc/setup/hostinger.md](doc/setup/hostinger.md)（当時の記録）。
 
 ## 6. 検証済みと失敗履歴
 

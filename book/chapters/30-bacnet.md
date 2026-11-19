@@ -7,11 +7,13 @@
 例の観測点 analogInput:1 は温度[℃]を表す教室内の名前。BACnetのobject identifierとpresent-value、unitsは別属性であり単に変数名を合わせるだけでは相互運用できない。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   Sensor[温度 mock] --> AI[analogInput:1]
   App[制御意図 0..1] --> PA[模擬優先度配列 1..16] --> Out[模擬出力]
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件
