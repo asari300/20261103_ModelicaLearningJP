@@ -32,6 +32,7 @@
 ## 検証
 
 - CI の事実（`gh run view 44454478529 --log` を自分でも確認）: `openfoam` 931 秒 failure、取得 450 MB、1 回目の後 302 MB、2 回目の後 278 MB、3 回目の後は【未確認】（ログに出ない）、3 回とも `us-east-2.ec2.archive.ubuntu.com`。`precice` 98 秒・`precice-openfoam` 214 秒など 11 ジョブ成功。11-08 の run 42474954787 の `openfoam`: 「OpenFOAM 12 を入れる」486 秒、その後の step の合計 約 28 秒。
+- CI（親が確認）: run 44457222808（main e89f091、S042・S043）は 2 回の試行とも 11 ジョブ成功、`precice-openfoam` が ESI のスクリプトの取得で HTML を受け取り failure（S044）。S043 のミラーの切り替えはこの run では走らなかった（効果は未確認）。
 - `sh -n scripts/apt-install.sh`: 通った。
 - `tests.test_ci_workflow`: 11 件合格。**直す前の `apt-install.sh`（HEAD の版）では 2 件が落ちた**（`test_the_mirror_is_switched_before_each_retry`、`test_number_of_tries_follows_apt_tries`）。
 - `build_slides.py`: 36 章 384 枚。
