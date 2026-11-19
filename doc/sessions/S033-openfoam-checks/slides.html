@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S033 OpenFOAM の検査の穴 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S033 OpenFOAM の検査の穴">
+
+<section class="slide" id="S01">
+  <span class="tag">S033 · 2026-11-19 · 運用（監査の指摘 3・4・7・13）</span>
+  <h1>OpenFOAM の検査の 4 つの穴を、失敗する試験で再現してから直した</h1>
+  <p class="lead">NaN の見逃し、30 分待ち、0 での割り算、cwd 依存のパス</p>
+  <div class="big">試験は <b>8 件</b> 足した。直す前に全部落ちることを確かめた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>S031 の監査の指摘のうち、OpenFOAM まわりの 4 件</h1>
+  <table class="compact">
+    <tr><th>指摘</th><th>症状</th></tr>
+    <tr><td>3</td><td>場の 1 セルが NaN でも検査が合格（exit 0）</td></tr>
+    <tr><td>4</td><td>片方の参加者が失敗しても 30 分待ち、残りを止めない</td></tr>
+    <tr><td>7</td><td>データが空だと FAIL の説明でなく ZeroDivisionError</td></tr>
+    <tr><td>13</td><td>heater.py の設定のパスが cwd 基準</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>指摘 3: 数の読み取りを 1 か所にして、読む所で止める</h1>
+  <ul>
+    <li>max(abs(a - b)) は途中の NaN を無視する。比べる前に、読む所で弾く</li>
+    <li>numbers() の 2 つの写しを field_adapter.py の 1 つにし、number() 経由で nan・inf を ValueError にする</li>
+    <li>solid-slab/check.py の T の読み取り、room.csv、coupling.jsonl の NaN も同じ扱い</li>
+    <li>CI が呼ぶコマンドと出力の形は変えない。不合格は例外で非 0 になる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>指摘 4・7・13</h1>
+  <table class="compact">
+    <tr><th>指摘</th><th>直し</th></tr>
+    <tr><td>4</td><td>precice-slab/run.py が src/Python/precice/run.py の wait_both を使う。片方が失敗したら相手を止めて 1 を返す</td></tr>
+    <tr><td>7</td><td>drift の比を drift_ratio() にし、hot_in が 0 なら inf。verdict と print で同じ式を使い、理由つきで 1 を返す</td></tr>
+    <tr><td>13</td><td>Path(__file__).with_name('precice-config.xml')</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">検証</span>
+  <h1>実行したものと、CI でしか確かめられないもの</h1>
+  <div class="cols-2">
+    <div class="card">
+      <h3>実行した（手元）</h3>
+      <ul>
+        <li>OpenFOAM 関連と preCICE 起動の 7 ファイル 34 件 OK</li>
+        <li>合成の T・room.csv、偽の実行ファイル、偽の precice モジュール</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>未実行（CI で確かめる）</h3>
+      <ul>
+        <li>実 OpenFOAM の openfoam ジョブ</li>
+        <li>実 preCICE の precice-openfoam ジョブ（実 room.csv が number() を通ること）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>積み残し</h1>
+  <ul>
+    <li>run.py の Popen が途中で失敗したときの孤児は未対応（Popen の失敗は起きにくい）</li>
+    <li>実 CFD の成功は CI の結果で確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
