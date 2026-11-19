@@ -1,0 +1,64 @@
+import importlib.util
+import io
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('check_docs', ROOT / '.claude/skills/session-docs/check_docs.py')
+check_docs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check_docs)
+
+DECK = '''<!doctype html><html><head>
+<link rel="stylesheet" href="../../assets/slides.css"><script src="../../assets/slides.js"></script>
+</head><body>%s</body></html>'''
+
+
+def tree(root, slides='<section class="slide" id="S01"></section>', md=''):
+    session = root / 'doc/sessions/S001-x'
+    session.mkdir(parents=True)
+    (session / 'slides.html').write_text(DECK % slides)
+    (root / 'doc/assets').mkdir()
+    for name in ('slides.css', 'slides.js'):
+        (root / 'doc/assets' / name).write_text('')
+    (root / 'README.md').write_text('# 見出し\n' + md)
+
+
+def run(root):
+    out = io.StringIO()
+    with redirect_stdout(out):
+        code = check_docs.main([str(root)])
+    return code, out.getvalue()
+
+
+class CheckDocsTest(unittest.TestCase):
+    def check(self, **kw):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(Path(tmp), **kw)
+            return run(Path(tmp))
+
+    def test_clean_tree_passes(self):
+        code, out = self.check(md='[ok](#見出し) [rel](doc/sessions/S001-x/slides.html)\n')
+        self.assertEqual(code, 0, out)
+
+    def test_broken_link_and_missing_heading_fail(self):
+        code, out = self.check(md='[a](nope.md) [b](README.md#ない)\n')
+        self.assertEqual(code, 1)
+        self.assertIn('nope.md（ファイルが無い）', out)
+        self.assertIn('README.md#ない（見出しが無い）', out)
+
+    def test_link_target_with_space_is_reported_not_skipped(self):
+        code, out = self.check(md='[x](a (1).md)\n')
+        self.assertEqual(code, 1, out)
+        self.assertIn('空白', out)
+
+    def test_deck_rules_fail(self):
+        code, out = self.check(slides='<style></style><section class="slide" id="S02"></section>')
+        self.assertEqual(code, 1)
+        self.assertIn('<style>', out)
+        self.assertIn('連番でない', out)
+
+
+if __name__ == '__main__':
+    unittest.main()

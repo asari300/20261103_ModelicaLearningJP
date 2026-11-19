@@ -14,6 +14,7 @@
        各デッキが slides.html へリンクしている（全体へ戻れるように）
   2. 相対リンク（Markdown と HTML）
      - 対象: README.md, CLAUDE.md, doc/**, log/**（log/local/ は除く）, src/*/README.md, .claude/skills/**
+     - リンク先に空白が無い（空白入りは Markdown がリンクとして扱わないので、切れとして報告する）
      - リンク先のファイルがある
      - `file.md#anchor` の anchor が、GitHub と同じ規則で作った見出しの anchor にある
 
@@ -30,6 +31,7 @@ from urllib.parse import unquote
 
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.\-]*:|//)", re.I)       # http:, https:, mailto:, data:, //
 MD_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+MD_SPACED = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\n<\"]*\s[^)\n\"]*)\)")  # [x](a (1).md): 空白入りは切れとして数える
 MD_IMG = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
@@ -130,7 +132,7 @@ def links_in(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".md":
         text = INLINE_CODE.sub("", FENCE.sub("", text))
-        return MD_LINK.findall(text) + MD_IMG.findall(text)
+        return MD_LINK.findall(text) + MD_IMG.findall(text) + MD_SPACED.findall(text)
     p = SlideParser()
     p.feed(text)
     return p.refs
@@ -146,6 +148,9 @@ def check_links(root: Path, files: list[Path]) -> tuple[int, list[str]]:
             dest = (f.parent / target).resolve() if target else f.resolve()
             n += 1
             rel = f.relative_to(root).as_posix()
+            if re.search(r"\s", raw):
+                errs.append(f"{rel} -> {raw}（リンク先に空白がある。Markdown ではリンクにならない）")
+                continue
             if not dest.exists():
                 errs.append(f"{rel} -> {raw}（ファイルが無い）")
                 continue

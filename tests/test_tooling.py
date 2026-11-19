@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -9,8 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ToolingTest(unittest.TestCase):
+    def test_no_test_makes_scratch_folders_inside_the_work_tree(self):
+        # An interrupted run would leave tmpXXXX/ in the tree and finish-session's `git add -A` would commit it (S036).
+        bad = [p.name for p in sorted((ROOT / 'tests').glob('*.py')) if re.search(r'dir\s*=\s*(str\()?ROOT\b', p.read_text())]
+        self.assertEqual(bad, [])
+
     def test_environment_output_contains_detected_versions(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / 'environment.json'
             result = subprocess.run([sys.executable, str(ROOT / 'scripts/environment.py'), str(output)], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -46,7 +52,7 @@ class ToolingTest(unittest.TestCase):
             self.assertEqual((Path(temp) / 'a.zip').read_bytes(), good)
 
     def test_core_skip_is_not_reported_as_pass(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        with tempfile.TemporaryDirectory() as temp:
             tests = Path(temp)
             (tests / 'test_example.py').write_text('import unittest\nclass Sample(unittest.TestCase):\n @unittest.skip("not installed")\n def test_one(self): pass\n')
             (tests / 'validation_groups.json').write_text('{"core": ["test_example.py"], "fmi": [], "ssp": [], "protocols": []}')
@@ -56,7 +62,7 @@ class ToolingTest(unittest.TestCase):
             self.assertIn('SKIP', result.stdout + result.stderr)
 
     def test_setup_reports_missing_ensurepip(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        with tempfile.TemporaryDirectory() as temp:
             fake = Path(temp) / 'python'
             fake.write_text('#!/bin/sh\nexit 1\n')
             fake.chmod(0o755)
