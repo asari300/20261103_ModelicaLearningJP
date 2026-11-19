@@ -61,7 +61,7 @@ python3 .claude/hooks/save_session_log.py --check log/sessions/*.md
 
 ```bash
 git add -A && git status --porcelain                      # .venv・__pycache__・data/cache が無いこと
-LEAK="$(whoami)|$(git config user.email)|gh[opusr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|(token|secret|api[_-]?key|passw(or)?d)[A-Za-z0-9_]*[\"']?[ ]*[:=][ ]*[\"']?[^ \"'<]{8,}|[Bb]earer[ ]+[A-Za-z0-9._~+/=-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+LEAK="$(whoami)|$(git config user.email)|gh[opusr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|(token|secret|api[_-]?key|passw(or)?d)[A-Za-z0-9_]*[\"']?[ ]*[:=][ ]*[\"']?[^ \"'<]{8,}|(token|secret|api[_-]?key|passw(or)?d)[A-Za-z0-9_]*[\"']?[ ]*[:=][ ]*[\"'][^\"'<]{8,}[\"']|[Bb]earer[ ]+[A-Za-z0-9._~+/=-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY"
 git diff --cached -U0 | grep '^+' | grep -niE "$LEAK" && echo "漏洩の疑いあり。止める" || echo "漏洩の疑い 0 件"
 git commit
 ```
