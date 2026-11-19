@@ -7,9 +7,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  # S035: OpenModelica の apt 鍵の主鍵の指紋（昇順、空白区切り）。出典: OpenModelica の公式告知
+  # https://openmodelica.org/news/january-27-2026-new-gpg-key/ （2026-11-19 確認）。新: 5DE8…（rsa4096、2026-01-27）、旧: D229…（rsa2048、2010-06-22）。
+  # 取得した openmodelica.asc の主鍵がこの 2 本と一致しなければ落とす。公式が鍵を替えたら、告知を読んで更新する
+  OPENMODELICA_KEY_FPRS: "5DE86CC050F6623BBA7995B864CE41328E03B30A D229AF1CE5AED74E5F59DF303A59B53664970947"
+# S035: timeout-minutes は全ジョブに付ける（既定は 360 分）。値は過去の実行時間（run 42474954787 など）の約 3 倍を目安に、再試行（curl・clone の最大 5 回）の余裕を見て
+# 10 分を下限にした。理由は doc/sessions/S035-ci-hardening/解説書.md。
+# パイプ（`a | b`）で a の失敗を隠さないよう、パイプのある run は shell: bash（-eo pipefail）で動かす。既定の shell は bash -e で pipefail が無い
 jobs:
   core:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -27,6 +36,7 @@ jobs:
 
   lang:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     env:
       # BEAM は setup-beam で入れる（mise の erlang 27 は ubuntu-24.04 の glibc で動かない。GlobeMode の run 41393072576）。
       # rust・uv はこのジョブで使わない。mise exec が入っていない道具を取りに行かないよう外す
@@ -50,6 +60,7 @@ jobs:
     # S008: src/Rust/esp32-modbus（no_std の Modbus RTU 読み取り専用スレーブ）。ホストで試験し、ESP32-C3 の target で no_std のままビルドできるかを見る。
     # src/Rust/fmi-feedthrough（参照 FMU が要る）は S004 の移動の後に足す
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     env:
       MISE_DISABLE_TOOLS: julia,zig,go,erlang,elixir,gleam,uv
     steps:
@@ -73,6 +84,7 @@ jobs:
   fmi:
     # S009: FMI 群（公式 Feedthrough FMU、C 製の熱 FMU を cc でビルド、PID 閉ループ）と SSP 群（参照 FMU、公式 XSD）
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -90,6 +102,7 @@ jobs:
   protocols:
     # S009: BACnet（BACpypes3）と KNX（XKNX）の UDP loopback。Python 3.12 の別環境（依存は 3.12 で解決してある）
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -106,12 +119,14 @@ jobs:
     # S018: Room を C 製の熱 FMU と、openmodelica ジョブが作った Modelica 由来の 2 つの FMU で回す
     needs: openmodelica
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     env:
       PRECICE_DEB: libprecice3_3.4.1_noble.deb
       PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
     steps:
       - uses: actions/checkout@v7
       - name: libprecice 3.4.1 を入れる
+        shell: bash
         run: |
           curl -fsSLO --retry 5 --retry-delay 15 --retry-all-errors "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
           echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
@@ -137,6 +152,7 @@ jobs:
     # 1 次元の固体スラブ（laplacianFoam）と C 製の熱 FMU（fmiprecice）を連成する。adapter はソースからビルドする。
     # libprecice は precice ジョブと同じ公式の deb（開発用のヘッダと pkg-config を含む）
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       PRECICE_DEB: libprecice3_3.4.1_noble.deb
       PRECICE_SHA256: 3a36a40254acae06409d067381df1b68c309cc4ffb1b1d15590e1fa5359be888
@@ -145,6 +161,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: libprecice 3.4.1 を入れる
+        shell: bash
         run: |
           curl -fsSLO --retry 5 --retry-delay 15 --retry-all-errors "https://github.com/precice/precice/releases/download/v3.4.1/$PRECICE_DEB"
           echo "$PRECICE_SHA256  $PRECICE_DEB" | sha256sum -c -
@@ -152,10 +169,12 @@ jobs:
           sudo apt-get install -y -q "./$PRECICE_DEB"
           pkg-config --modversion libprecice
       - name: OpenFOAM v2606（ESI、openfoam.com の apt、noble）を入れる
+        shell: bash
         run: |
+          # 鍵・スクリプトの指紋は公式が公開していない【未確認】ので照合しない（解説書）。pipefail で curl の失敗は隠さない
           curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://dl.openfoam.com/add-debian-repo.sh | sudo bash
           sudo apt-get install -y -q openfoam${OPENFOAM_VERSION}-dev
-          apt-cache policy openfoam${OPENFOAM_VERSION}-dev | head -3
+          apt-cache policy openfoam${OPENFOAM_VERSION}-dev | sed -n 1,3p
           ls /usr/lib/openfoam/
       - name: adapter をソースからビルドする
         shell: bash
@@ -193,10 +212,12 @@ jobs:
     # 複製の終了時刻を 20000 s に延ばした定常の 2 本。check.py が解析解と独立の 1 次元モデルと比べる。
     # S015: run_field.py で CFD と 0D の連成を回し（check_coupling.py が収支・向き・独立モデルで確かめる）、格子と刻みの収束を見る（convergence.py）
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: OpenFOAM 12 を入れる（Foundation の apt、版を固定）
         run: |
+          # 鍵の指紋は公式が公開していない【未確認】ので照合しない（解説書）
           sudo sh -c "wget -qO - https://dl.openfoam.org/gpg.key > /etc/apt/trusted.gpg.d/openfoam.asc"
           sudo add-apt-repository -y http://dl.openfoam.org/ubuntu
           sudo apt-get update -q
@@ -272,14 +293,19 @@ jobs:
     # checkModel・simulate（1 日）し、verify_buildings.py が物理として言えること（室温の範囲、暖房のヒステリシス、壁のエネルギー収支など）を確かめる。
     # 取得は git clone --depth 1 --branch v12.1.0 を commit の確認つきで行い、actions/cache に置く（ADR なし。理由は src/Modelica/external/README.md）
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       BUILDINGS_TAG: v12.1.0
       BUILDINGS_COMMIT: 560c8e4337169b95d6570716784ff0bff5d7ad4e
     steps:
       - uses: actions/checkout@v7
       - name: OpenModelica 1.27.2 を入れる
+        shell: bash
         run: |
-          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc | sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc -o "$RUNNER_TEMP/openmodelica.asc"
+          got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
+          test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
+          sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
@@ -302,6 +328,7 @@ jobs:
           grep -n 'uses(Modelica' "$RUNNER_TEMP/modelica-buildings/Buildings/package.mo"
           du -sh "$RUNNER_TEMP/modelica-buildings"
       - name: SimpleHouse を検査・1 日実行
+        shell: bash
         run: |
           export BUILDINGS_ROOT="$RUNNER_TEMP/modelica-buildings" OUTDIR="$RUNNER_TEMP/buildings-out"
           time omc src/Modelica/external/verify-buildings.mos | tee "$RUNNER_TEMP/buildings.log"
@@ -313,6 +340,7 @@ jobs:
     # S025: Rumoca（Rust 製の Modelica コンパイラ）v0.10.4 の CLI（Linux x86_64、SHA-256 固定。GlobeMode の fetch-rumoca と同じ考え方）で
     # src/Modelica/rumoca/Decay.mo を solve IR にし、シミュレーションして解析解 x = exp(-0.1 t) と比べる。Rumoca は Apache-2.0
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     env:
       RUMOCA_VERSION: v0.10.4
       RUMOCA_SHA256: 1b99d867b62240955feb980af1ef0aa5cf35f8b0901e248b533f57f4879b216b
@@ -320,6 +348,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Rumoca の CLI を取得して SHA-256 を確かめる
+        shell: bash
         run: |
           # github.com のリリース資産の直リンクが 504 を返し続けることがあるので、gh（API 経由）で取る。失敗したら少し待って回し直す
           for i in 1 2 3 4 5; do
@@ -344,11 +373,16 @@ jobs:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
     # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - name: OpenModelica 1.27.2 を入れる
+        shell: bash
         run: |
-          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc | sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc -o "$RUNNER_TEMP/openmodelica.asc"
+          got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
+          test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
+          sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
@@ -357,6 +391,7 @@ jobs:
           python-version: "3.12"
       - run: python -m venv .venv && .venv/bin/pip install -r requirements-fmi.txt
       - name: 検査・実行・FMU の生成
+        shell: bash
         run: omc src/Modelica/verify.mos | tee "$RUNNER_TEMP/omc.log"
       - name: 解析解・方程式版・FMU と比べる
         run: .venv/bin/python src/Modelica/verify_results.py "$RUNNER_TEMP/omc.log" data/cache/openmodelica
@@ -373,6 +408,7 @@ jobs:
     # S021: スライドの UI（tests/browser_ui.py、Chromium）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文。
     # 図の寸法が文字の幅で変わるので日本語フォント（Noto CJK）を入れる
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6

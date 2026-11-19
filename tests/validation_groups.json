@@ -6,6 +6,7 @@
     "test_catalog.py",
     "test_cfd_coupling.py",
     "test_check_docs.py",
+    "test_ci_workflow.py",
     "test_controls_extended.py",
     "test_controls_learning.py",
     "test_fetch_retry.py",
