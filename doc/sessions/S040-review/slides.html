@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S040 今日のコードのレビュー — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S040 今日のコードのレビュー">
+
+<section class="slide" id="S01">
+  <span class="tag">S040 · 2026-11-19 · 保守</span>
+  <h1>今日のコードのレビュー</h1>
+  <p class="lead">S032〜S037 の差分（23 ファイル）を ponytail-review で読み、変異で試験を確かめた</p>
+  <div class="big">必ず直す誤りは<b>無し</b>。直したのは CI 検査の<b>穴 1 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">結果</span>
+  <h1>指摘 6 件</h1>
+  <table class="compact">
+    <tr><th>#</th><th>重さ</th><th>内容</th><th>扱い</th></tr>
+    <tr><td>1</td><td>中</td><td>precice ジョブの apt 取得が 10 分止まった</td><td>保留（ミラーの遅さ）</td></tr>
+    <tr><td>2</td><td>中</td><td>test_ci_workflow が <code>- run: a | b</code> を見ない</td><td>直した</td></tr>
+    <tr><td>3</td><td>中</td><td>メールの規則が 2 乗の時間</td><td>S038 の持ち分</td></tr>
+    <tr><td>4</td><td>低</td><td>引用符内に空白のある値が伏せ字にならない</td><td>S038 の持ち分</td></tr>
+    <tr><td>5・6</td><td>低</td><td>apt 鍵の置き場所、HTML href の空白の文言</td><td>論証のみ、保留</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘 2</span>
+  <h1>pipefail の検査に穴</h1>
+  <ul>
+    <li>step を <code>- </code> で切ると、<code>- run:</code> で始まる step の先頭行は字下げが無い</li>
+    <li>正規表現は 8 字下げの <code>run:</code> だけを見ていたので、その形のパイプは検査をすり抜けた</li>
+    <li>先に落とす試験を書き、正規表現を <code>^(?: {8})?run: </code> にした</li>
+    <li>実物の ci.yml は直した後も 0 件</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">CI</span>
+  <h1>run 44451724135 の precice</h1>
+  <ul>
+    <li>他の 11 ジョブは成功。precice だけ <code>apt-get install</code> の取得で 10 分止まり、<code>timeout-minutes: 10</code> で切れた</li>
+    <li>curl と sha256 は 0.6 秒、apt update は 4 秒。止まったのは依存パッケージの取得（Ubuntu のミラー）</li>
+    <li>同じ deb を入れた precice-openfoam は 77 秒で通った。コードの変更が原因とは言えない</li>
+    <li>効くか確かめられない手当ては入れず、再実行は親に任せた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">確かめたこと</span>
+  <h1>試験は本当に落ちるか</h1>
+  <table class="compact">
+    <tr><th>変異</th><th>結果</th></tr>
+    <tr><td>number を float に戻す（3 か所）</td><td>試験が落ちた</td></tr>
+    <tr><td>wait_both を p.wait に戻す</td><td>落ちた</td></tr>
+    <tr><td>heater の絶対パスを相対に戻す</td><td>落ちた</td></tr>
+    <tr><td>log/sessions の除外、MD_SPACED を外す</td><td>落ちた</td></tr>
+    <tr><td>book に存在しないスクリプトを足す</td><td>落ちた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>S038: メールの規則（<code>save_session_log.py:88</code>）の 2 乗の時間、引用符内の空白</li>
+    <li>precice ジョブの再実行（<code>gh run rerun --failed</code>）は親が判断</li>
+    <li>apt の取得が続けて止まるなら、<code>--download-only</code> を timeout 付きで回す形を試す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

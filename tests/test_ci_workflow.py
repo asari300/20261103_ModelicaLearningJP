@@ -20,7 +20,7 @@ def problems(text):
         if not re.search(r'^    timeout-minutes: \d+$', body, re.M):
             out.append(f'{name}: timeout-minutes が無い')
         for step in re.split(r'^      - ', body, flags=re.M)[1:]:
-            m = re.search(r'^        run: (.*(?:\n(?:          .*|\s*))*)', step, re.M)
+            m = re.search(r'^(?: {8})?run: (.*(?:\n(?:          .*|\s*))*)', step, re.M)
             if not m:
                 continue
             run = m.group(1)
@@ -39,6 +39,11 @@ class CiWorkflow(unittest.TestCase):
     def test_detects_problems(self):
         bad = 'x\njobs:\n  a:\n    runs-on: x\n    steps:\n      - name: t\n        run: omc a.mos | tee b.log\n'
         self.assertEqual(len(problems(bad)), 2)
+
+    def test_detects_a_pipe_in_a_step_that_starts_with_run(self):
+        # `- run: a | b` has no indent on its first line after the split
+        bad = 'x\njobs:\n  a:\n    runs-on: x\n    timeout-minutes: 5\n    steps:\n      - run: omc a.mos | tee b.log\n'
+        self.assertEqual(len(problems(bad)), 1)
 
     def test_fingerprints_are_pinned(self):
         text = CI.read_text(encoding='utf-8')
