@@ -33,6 +33,15 @@ class SlabCheck(unittest.TestCase):
         self.assertEqual(self.run_case('20000', linear), 0)
         self.assertEqual(self.run_case('20000', [v + 0.02 for v in linear]), 1)
 
+    def test_a_nonfinite_cell_is_rejected_not_passed(self):
+        # max(abs(..)) は途中の NaN を無視するので、読む所で止める（S033）。過渡・定常とも
+        model = check.fv_1d(100, 1.0)
+        linear = [310 - 10 * (i + 0.5) / 20 for i in range(20)]
+        for time, values in (('100', model), ('20000', linear)):
+            for bad in (float('nan'), float('inf')):
+                with self.assertRaises(ValueError):
+                    self.run_case(time, values[:7] + [bad] + values[8:])
+
     def test_wrong_cell_count_is_rejected(self):
         with self.assertRaises(ValueError):
             self.run_case('100', [300.0] * 19)
