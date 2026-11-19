@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S035 CI の堅牢化 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S035 CI の堅牢化">
+
+<section class="slide" id="S01">
+  <span class="tag">S035 · 2026-11-19 · 監査の指摘 9・10</span>
+  <h1>CI の堅牢化</h1>
+  <p class="lead">12 ジョブに時間制限、パイプの失敗を隠さない、OpenModelica の鍵は公式の指紋と照合</p>
+  <div class="big">照合したのは<b>公式が指紋を公開しているもの</b>だけ。OpenFOAM の 2 つは<b>【未確認】</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>監査の指摘 2 件を直す</h1>
+  <ul>
+    <li>指摘 10: `omc … | tee` が終了コードを隠す。ジョブに `timeout-minutes` が無い（既定 360 分）</li>
+    <li>指摘 9: apt の鍵を指紋の確認なしで信頼している</li>
+    <li>いま通っている 12 ジョブの挙動は変えない。実行は親が main に入れた後の run で確かめる（このセッションでは未実行）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>pipefail は shell: bash で</h1>
+  <table class="compact">
+    <tr><th>書き方</th><th>実際に動くコマンド</th></tr>
+    <tr><td>shell の指定なし</td><td><code>bash -e {0}</code>（pipefail なし）</td></tr>
+    <tr><td><code>shell: bash</code></td><td><code>bash --noprofile --norc -eo pipefail {0}</code></td></tr>
+  </table>
+  <p>出典: GitHub Docs のワークフロー構文（2026-11-19 確認）。パイプのある 8 step に `shell: bash` を足した。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>omc は終了コード 0 で失敗する</h1>
+  <ul>
+    <li>手元の OpenModelica 1.27.2（CI と同じ版）で確かめた</li>
+    <li>存在しないクラスの checkModel、読めないファイルの loadFile: 終了コード <b>0</b>（失敗はログに出て、verify_*.py が判定する）</li>
+    <li>存在しない .mos を渡す: 終了コード <b>1</b></li>
+    <li>だから pipefail を足しても、いま緑の run は緑のまま。omc の異常終了だけが表に出る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">決定と理由</span>
+  <h1>timeout-minutes の値</h1>
+  <table class="compact">
+    <tr><th>ジョブ</th><th>実測の最大</th><th>設定</th></tr>
+    <tr><td>openfoam</td><td>519 s</td><td>30 分</td></tr>
+    <tr><td>precice-openfoam</td><td>240 s</td><td>15 分</td></tr>
+    <tr><td>buildings</td><td>40 s（キャッシュあり）</td><td>15 分</td></tr>
+    <tr><td>その他 9 ジョブ</td><td>7〜97 s</td><td>10 分</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">決定と理由</span>
+  <h1>鍵の指紋</h1>
+  <table class="compact">
+    <tr><th>対象</th><th>公式の指紋</th><th>扱い</th></tr>
+    <tr><td>OpenModelica</td><td>公式の告知にある（新旧 2 本）</td><td class="ok">照合を足した（2 ジョブ）</td></tr>
+    <tr><td>OpenFOAM Foundation</td><td>公式のページに無い</td><td class="warn">【未確認】照合しない</td></tr>
+    <tr><td>OpenFOAM ESI</td><td>公式のページに無い</td><td class="warn">【未確認】照合しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests/test_ci_workflow.py
+actionlint .github/workflows/ci.yml</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">22</span><span class="l">直す前の指摘</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">直した後の指摘</span></div>
+    <div class="kpi"><span class="n">未実行</span><span class="l">CI での確認</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>main に入れた後の run で 12 ジョブの結果と、指紋の step を確かめる</li>
+    <li>OpenFOAM の鍵: 公式に指紋を問い合わせるか、指紋の公開を待つ</li>
+    <li>OpenFOAM Foundation の鍵は apt 全体の信頼領域のまま（`signed-by` に絞るのは別の作業）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
