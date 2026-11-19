@@ -136,6 +136,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S044。S042・S043 の push 後の run 44457222808 で `precice-openfoam` だけ failure（`dl.openfoam.com` のスクリプトの取得で HTML を受け取り、root の bash に流した）。取得したファイルの先頭が `#!` と確かめてから実行し、違えば 3 回まで取り直し、それでも違えば HTTP の状態と先頭 20 行をログに出して落とす形にした（再実行でも同じ失敗で、原因【未確認】。取り直しで直るとは限らず、次の run のログで中身を見て判断する）。CI では未実行。[解説書](doc/sessions/S044-esi-script-check/解説書.md)。
 - 2026-11-19: S045。今日の締め。S044 を含む run 44458511976 で 12 ジョブすべて成功したことを、計画・README・STATUS・作業記録に書いた。S030〜S045 の表、CI の 5 回の run、所有者の判断待ち 6 件、次回の候補を [解説書](doc/sessions/S045-day-wrap/解説書.md) に 1 枚にまとめた。コードは変えていない。
 - 2026-11-19: S046。午後のユーザーの判断（コミットの作者メールを noreply に、`Bash(/usr/bin/python3 -I -)` を不許可に、監査・レビューの既定を Sonnet / high に）を CLAUDE.md・`/finish-session`・計画・[ADR-0006](doc/adr/0006-subagent-defaults-author-email-python-allow.md) に反映した。run 44459563568 は 12 ジョブすべて成功し、S043 のミラーの切り替えが実際に動いた。履歴の個人のメールは書き換えていない。コードは変えていない。
+- 2026-11-19: S047。本編（`book/`）の作業計画を [doc/plan/book.md](doc/plan/book.md) に書いた（36 章の棚卸し、章の型、作業パッケージと波）。本文は変えていない。第 1 波は未着手
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証
