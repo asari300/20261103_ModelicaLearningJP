@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S044 取得したスクリプトを確かめてから動かす — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S044 取得したスクリプトを確かめてから動かす">
+
+<section class="slide" id="S01">
+  <span class="tag">S044 · 2026-11-19 · 保守（CI）</span>
+  <h1>取得したスクリプトを確かめてから動かす</h1>
+  <p class="lead">precice-openfoam が、HTTP 200 で返った HTML を root の bash に流して failure になった</p>
+  <div class="big">ファイルに取り、先頭が <b>#!</b> と確かめてから実行する。CI では<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">起きたこと</span>
+  <h1>run 44457222808（main e89f091、S042・S043）</h1>
+  <ul>
+    <li>1 回目の試行: 11 ジョブ成功、precice-openfoam だけ failure（57 秒）</li>
+    <li>curl -fsSL ... add-debian-repo.sh | sudo bash が、HTML（DOCTYPE）を受け取り exit 2</li>
+    <li>curl -f は 200 なら失敗にしない。HTML がそのまま root の bash に渡った</li>
+    <li>約 6 分後に手元から取ると、#!/bin/bash の正しいスクリプトだった</li>
+    <li>再実行（attempt 2）でも同じ step で同じエラー。同じ時刻に手元から 3 回取ると 3 回とも正しいスクリプト</li>
+    <li>一時的とは言い切れず、runner からの取得にだけ HTML が返っている可能性。原因は【未確認】</li>
+    <li>S043 のミラーの切り替えは、この run では走らなかった（効果は未確認のまま）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">手当て</span>
+  <h1>取得 → 確認 → 実行</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>決定</th></tr>
+    <tr><td>取得</td><td>-o でファイルに取る（curl の再試行は従来どおり）</td></tr>
+    <tr><td>確認</td><td>1 行目が #! で始まるシェルスクリプトか</td></tr>
+    <tr><td>記録</td><td>毎回 HTTP の状態・content-type・最終 URL を出す</td></tr>
+    <tr><td>違うとき</td><td>15 秒あけて 3 回まで取り直し、なお違えば先頭 20 行を出して失敗。取り直しで直るとは限らない</td></tr>
+    <tr><td>実行</td><td>sudo bash ファイル</td></tr>
+    <tr><td>入れない</td><td>内容の SHA-256 固定（公式の更新で落ちる）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験</span>
+  <h1>静的な検査と偽の curl</h1>
+  <ul>
+    <li>ci.yml の run に curl の出力を shell へ流す形（| sudo bash、| sh）が無いこと。直す前の ci.yml で落ちる</li>
+    <li>step の断片を、偽の curl（HTML / スクリプト）と偽の sudo で動かす 3 件: 1 回目で通る、HTML 2 回の後に通る、HTML が続くと 3 回で失敗し、HTML は実行されず、状態と先頭 20 行が出る</li>
+    <li>実際の dl.openfoam.com・runner では未実行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>CI で見る点と候補</h1>
+  <ul>
+    <li>push 後の run で precice-openfoam が通るか。また落ちたら、ログの状態の行と先頭 20 行から、何のページが返っているかを読んで判断する</li>
+    <li>S043 のミラーの切り替えのログ（取得元を替えた）が出る日に確かめる</li>
+    <li>候補: 公式がスクリプトの指紋を公開したら照合する</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

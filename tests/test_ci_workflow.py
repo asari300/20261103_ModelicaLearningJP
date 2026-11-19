@@ -3,6 +3,7 @@
 - 全ジョブに timeout-minutes がある（無いと既定の 360 分待つ）。
 - パイプ（a | b）のある run は、shell: bash（-eo pipefail）か set -o pipefail で動く（既定の shell は bash -e で、a の失敗が隠れる）。
 - OpenModelica の apt 鍵を keyring にする step は、公式の指紋（OPENMODELICA_KEY_FPRS）を照合する。
+- 外部から取った内容を確かめずに shell へ流す形（`curl ... | sudo bash`、`| sh`）が無い。OpenFOAM の追加スクリプトは先頭が `#!` かを確かめてから実行する（S044、断片は偽の curl で動かす）。
 - `apt-get install` は scripts/apt-install.sh を通す（取得に時間の上限を付けてやり直す。S041）。やり直しの合計時間はジョブの timeout-minutes に収まる。
 - scripts/apt-install.sh の動き（S043）は、偽の sudo・timeout・apt-get を PATH に置いて確かめる（実際の apt とミラーでは回していない）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
@@ -36,6 +37,8 @@ def problems(text):
             label = step.splitlines()[0]
             if PIPE.search(run.lstrip('|')) and not (re.search(r'^        shell: bash$', step, re.M) or 'set -o pipefail' in run):
                 out.append(f'{name}: {label}: パイプがあるのに pipefail が無い')
+            if re.search(r'\|\s*(?:sudo(?:\s+-\S+)*\s+)?(?:ba|da)?sh\b', run):
+                out.append(f'{name}: {label}: 取得した内容を確かめずに shell へ流している（ファイルに取って確かめてから動かす）')
             if 'apt-get install' in run:
                 out.append(f'{name}: {label}: apt-get install を直接呼んでいる（scripts/apt-install.sh を通す）')
             for tries, limit in re.findall(r'(?:APT_TRIES=(\d+) )?sh scripts/apt-install\.sh (\d+) ', run):
@@ -77,6 +80,12 @@ class CiWorkflow(unittest.TestCase):
         self.assertIn('sudo timeout -k', sh)                  # root の timeout なので、apt の子（取得の helper）まで確実に止まる
         self.assertIn('--download-only', sh)                  # dpkg の途中で切らない。切るのは取得だけ
         self.assertEqual(subprocess.run(['sh', '-n', str(APT_SH)]).returncode, 0)
+
+    def test_detects_a_download_piped_into_a_shell(self):
+        job = 'x\njobs:\n  a:\n    runs-on: x\n    timeout-minutes: 5\n    steps:\n      - run: %s\n'
+        for cmd in ('curl -fsSL https://e/x.sh | sudo bash', 'curl -fsSL https://e/x.sh | sh', 'curl -s https://e/x.sh | sudo -E bash -s'):
+            self.assertEqual(len([p for p in problems(job % cmd) if 'shell へ流している' in p]), 1, cmd)
+        self.assertEqual(problems(job % 'sudo bash "$f"'), [])
 
 
 FAKE_SUDO = '#!/bin/sh\nexec "$@"\n'
@@ -158,6 +167,53 @@ class AptInstallScript(unittest.TestCase):
             self.assertEqual(len([x for x in log if '--download-only' in x]), 2)
             self.assertFalse([x for x in log if x.startswith('update')])
             self.assertEqual(self.mirrors.read_text() if mirrors else self.mirrors.exists(), mirrors or False)
+
+
+# OpenFOAM の追加スクリプトを取る step の断片（`sh scripts/apt-install.sh` の手前まで）を、偽の curl・sudo・sleep で動かす（S044）。実際の dl.openfoam.com では回していない
+FAKE_CURL = """#!/bin/sh
+while [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; [ "$1" = -w ] && printf 'HTTP 200 type=text/html url=https://dl.openfoam.com/x'; shift; done
+n=$(( $(cat "$FAKE_COUNT" 2>/dev/null || echo 0) + 1 )); echo $n > "$FAKE_COUNT"
+if [ "$n" -gt "$HTML_FIRST" ]; then printf '#!/bin/bash\\necho ran >> "$FAKE_LOG"\\n' > "$out"; else { echo '<!DOCTYPE html>'; seq 1 25 | sed 's/^/line/'; } > "$out"; fi
+"""
+
+
+class OpenFoamScriptFetch(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        bin_dir = self.tmp / 'bin'
+        bin_dir.mkdir()
+        for name, body in (('sudo', FAKE_SUDO), ('curl', FAKE_CURL), ('sleep', '#!/bin/sh\n')):
+            (bin_dir / name).write_text(body)
+            (bin_dir / name).chmod(0o755)
+        text = CI.read_text(encoding='utf-8')
+        m = re.search(r'- name: OpenFOAM v2606[^\n]*\n        shell: bash\n        run: \|\n((?:          .*\n)+?)          sh scripts/apt-install', text)
+        self.assertIsNotNone(m)
+        self.fragment = '\n'.join(line[10:] for line in m.group(1).splitlines())
+        self.env = {**os.environ, 'PATH': f'{bin_dir}:{os.environ["PATH"]}', 'RUNNER_TEMP': str(self.tmp),
+                    'FAKE_LOG': str(self.tmp / 'log'), 'FAKE_COUNT': str(self.tmp / 'count')}
+
+    def run_fragment(self, html_first):
+        r = subprocess.run(['bash', '-eo', 'pipefail', '-c', self.fragment], env={**self.env, 'HTML_FIRST': str(html_first)}, capture_output=True, text=True)
+        return r, int((self.tmp / 'count').read_text()), (self.tmp / 'log').exists()
+
+    def test_runs_the_script_when_it_starts_with_a_shebang(self):
+        r, curls, ran = self.run_fragment(0)
+        self.assertEqual((r.returncode, curls, ran), (0, 1, True), r.stderr)
+
+    def test_fetches_again_after_html_and_then_runs(self):
+        r, curls, ran = self.run_fragment(2)
+        self.assertEqual((r.returncode, curls, ran), (0, 3, True), r.stderr)
+
+    def test_fails_with_the_first_lines_and_never_runs_html(self):
+        r, curls, ran = self.run_fragment(99)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual((curls, ran), (3, False))
+        out = r.stdout + r.stderr
+        self.assertIn('<!DOCTYPE html>', out)
+        self.assertIn('HTTP 200 type=text/html url=https://dl.openfoam.com/x', out)       # 状態・content-type・最終 URL
+        self.assertIn('line19', out)                                                       # 先頭 20 行（DOCTYPE + line1〜19）
+        self.assertNotIn('line20', out)
 
 
 class CiWorkflowFingerprints(unittest.TestCase):

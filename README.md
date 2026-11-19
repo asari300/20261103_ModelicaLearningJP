@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 42474954787（main、S029、2026-11-08）。2026-11-19 の run 44451724135（main ca46385、S031〜S037）は 11ジョブ成功、`precice` が apt の取得の停止で cancelled。続く run 44454478529（main 1e4561d、S041）は 11ジョブ成功（`precice` を含む）、`openfoam` が遅い Ubuntu のミラーで取得が3回とも時間切れになり failure（S043 が取得元を替える形に直した。CI では未実行）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。12ジョブ。全ジョブ成功を確かめた最後の run は 42474954787（main、S029、2026-11-08）。2026-11-19 の run 44451724135（main ca46385、S031〜S037）は 11ジョブ成功、`precice` が apt の取得の停止で cancelled。続く run 44454478529（main 1e4561d、S041）は 11ジョブ成功（`precice` を含む）、`openfoam` が遅い Ubuntu のミラーで取得が3回とも時間切れになり failure（S043 が取得元を替える形に直した。CI では未実行）。続く run 44457222808（main e89f091、S042・S043）は 2 回の試行とも 11ジョブ成功、`precice-openfoam` だけ failure（`dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り、root の bash に流した。再実行でも同じ。原因【未確認】。S044 が、先頭が `#!` と確かめてから動かし、違えば状態と先頭 20 行をログに出す形に直した。取り直しで直るとは限らない。CI では未実行）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -133,6 +133,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S038〜S041。S038 セッション記録の伏せ字に機械の名前と利用者の追加語、S039 設計判断と現状報告の推敲、S040 今日のコードのレビュー、S041 レビューの残りの修正（伏せ字の遅さ・引用符内の空白、`check_docs.py` の href、CI の apt 取得を切ってやり直す）と統合。CI の結果は [計画](doc/plan/rebuild.md) の進捗表（`precice` が apt 取得の停止で cancelled、その手当ては CI で未確認）。
 - 2026-11-19: S042。S030・S039 で残した「書き手に確かめたい点」のうち、事実で確かめられた 9 件を直した（演習 13 など書き手の判断は残した）。[解説書](doc/sessions/S042-book-open-points/解説書.md)。
 - 2026-11-19: S043。S041 の push 後の run 44454478529 で `openfoam` だけ failure（遅い Ubuntu のミラーで取得が3回とも時間切れ）。やり直しの前に取得元のミラーを替える形にした（`openfoam` は5回、`timeout-minutes` 40）。CI では未実行。[解説書](doc/sessions/S043-apt-mirror-fallback/解説書.md)。
+- 2026-11-19: S044。S042・S043 の push 後の run 44457222808 で `precice-openfoam` だけ failure（`dl.openfoam.com` のスクリプトの取得で HTML を受け取り、root の bash に流した）。取得したファイルの先頭が `#!` と確かめてから実行し、違えば 3 回まで取り直し、それでも違えば HTTP の状態と先頭 20 行をログに出して落とす形にした（再実行でも同じ失敗で、原因【未確認】。取り直しで直るとは限らず、次の run のログで中身を見て判断する）。CI では未実行。[解説書](doc/sessions/S044-esi-script-check/解説書.md)。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

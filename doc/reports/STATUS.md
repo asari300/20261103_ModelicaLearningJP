@@ -1,8 +1,8 @@
 # STATUS — 教材版保存・残課題あり
 
-更新: 2026-11-19（再構築 S001〜S043 の後の現状を先頭の節にまとめた。それ以降の節は当時の記録）。過去成果物の復元ではなく新規再作成。2026-11-08 以前の実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
+更新: 2026-11-19（再構築 S001〜S044 の後の現状を先頭の節にまとめた。それ以降の節は当時の記録）。過去成果物の復元ではなく新規再作成。2026-11-08 以前の実装モデルはユーザー許可のgpt-6.1-terra、Effort実値は未確認。
 
-## 再構築後の現状（S001〜S043、2026-11-19）
+## 再構築後の現状（S001〜S044、2026-11-19）
 
 構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の12ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 |実行した|core の試験|S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S043 の統合時）の `mise run check` は core 118件合格・FAIL 0・SKIP 0（S041 の統合時は113件、S034 開始時は収集で90件。S032〜S043 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8・Rust・lang は main a7f5f05 のマージ後に親が手元で確認|ブラウザ試験（7件、S005）は S021 から CI の `browser` ジョブで回る（run 42462334376 で7/7）。実プリンタ・実モバイル・OS clipboard は未実行|
 |実行した（CI）|12ジョブ|run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。それまでの10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712|—|
-|実行した（CI）|2026-11-19 の S030〜S037 の push 後の run|S030（main 2826227）の run 44449999172: 10ジョブ成功、`openfoam` と `precice` がインストールの step で17〜18分止まり、親が取り消した（cancelled。当時の ci.yml に timeout は無かった）。S031〜S037（main ca46385）の run 44451724135: 11ジョブ成功（`openfoam`・`precice-openfoam`・`openmodelica`・`buildings` を含む）、`precice` だけが「libprecice 3.4.1 を入れる」の `apt-get install`（Ubuntu のミラーからの依存の取得）で `timeout-minutes: 10` に達して cancelled、全体の結論は cancelled。S041 までを取り込んだ main 1e4561d の run 44454478529: 11ジョブ成功（`precice` を含む）、`openfoam` だけ failure（「OpenFOAM 12 を入れる」の取得が遅い Ubuntu のミラーで300秒の上限を3回とも超えた）。全体の結論は failure|止まりの手当て（取得を切ってやり直す S041、やり直しの前に取得元のミラーを替える S043）は CI で未確認（S043 は未実行）。全ジョブ成功の run はまだ無い|
+|実行した（CI）|2026-11-19 の S030〜S037 の push 後の run|S030（main 2826227）の run 44449999172: 10ジョブ成功、`openfoam` と `precice` がインストールの step で17〜18分止まり、親が取り消した（cancelled。当時の ci.yml に timeout は無かった）。S031〜S037（main ca46385）の run 44451724135: 11ジョブ成功（`openfoam`・`precice-openfoam`・`openmodelica`・`buildings` を含む）、`precice` だけが「libprecice 3.4.1 を入れる」の `apt-get install`（Ubuntu のミラーからの依存の取得）で `timeout-minutes: 10` に達して cancelled、全体の結論は cancelled。S041 までを取り込んだ main 1e4561d の run 44454478529: 11ジョブ成功（`precice` を含む）、`openfoam` だけ failure（「OpenFOAM 12 を入れる」の取得が遅い Ubuntu のミラーで300秒の上限を3回とも超えた）。全体の結論は failure。S042・S043 を取り込んだ main e89f091 の run 44457222808 は 2 回の試行とも 11ジョブ成功（`openfoam` を含む）、`precice-openfoam` だけ failure（「OpenFOAM v2606 を入れる」で `dl.openfoam.com` のスクリプトが HTTP 200 の HTML で返り、root の bash に流して exit 2。親が手元から取ると正しいスクリプトが返るので、runner からの取得にだけ HTML が返っている可能性がある。原因【未確認】。S044 が先頭 `#!` の確認と、違うときの状態・先頭 20 行のログ出力を足した。取り直しで直るとは限らない。CI では未実行）|止まりの手当て（取得を切ってやり直す S041、やり直しの前に取得元のミラーを替える S043）は CI で未確認（S043 は未実行。run 44457222808 では S043 のミラーの切り替えは走らず、効果は未確認。スクリプトの取得の確認 S044 も未実行）。全ジョブ成功の run はまだ無い|
 |実行した（CI）|外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025）|run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃、暖房は 20〜22 ℃のヒステリシスどおり、壁のエネルギー収支は C ΔT 1.403e7 J とポートの積分 1.405e7 J で一致、放熱器 5.10e7 J と加熱器 5.17e7 J|1 日だけ。年間、他のクラス、付属の参照結果との比較は未実行|
 |実行した（CI）|Rumoca v0.10.4 の CLI で `Decay.mo`（S025）|run 42466555449: solve IR は状態 1・パラメータ 1、解析解との最大差 1.9e-7|ソースからのビルド、MSL などの大きなモデルは未実行|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
