@@ -59,7 +59,8 @@ def parse_file(path):
 
 def validate(root):
     errors = []
-    files = [p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.md', '.html', '.htm') and not SKIP.intersection(p.relative_to(root).parts) and not any(x.startswith('.venv') for x in p.relative_to(root).parts)]
+    files = [p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.md', '.html', '.htm') and not SKIP.intersection(p.relative_to(root).parts) and not any(x.startswith('.venv') for x in p.relative_to(root).parts)
+             and p.relative_to(root).parts[:2] != ('log', 'sessions')]  # 会話の写し。中のパスは当時の文脈のもので、リンクとして検査しない
     parsed = {p: parse_file(p) for p in files}
     chapters = list((root / 'book/chapters').glob('[0-9][0-9]-*.md'))
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
