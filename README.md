@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静�
 
 | タスク | 内容 |
 | --- | --- |
-| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S034 開始時は収集で90件）、`validate_repository.py`、伏せ字の規則 |
+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S037 の統合時は109件）、`validate_repository.py`、伏せ字の規則 |
 | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
@@ -91,7 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
-| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S034 開始時）に `tests/validation_groups.json` の core を unittest の loader で収集すると90件（収集のみ。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
+| 実行した | core の試験 | S013 の時点で48件合格・FAIL 0・SKIP 0（`mise run check`）。その後の S014〜S029 で増え、2026-11-19（S037 の統合時）の `mise run check` は core 109件合格・FAIL 0・SKIP 0（S034 開始時は収集で90件。S032〜S037 が試験を足した。現在の件数は `mise run check` の出力を見る）。FMI 9・SSP 5・protocols 8 と Rust・lang は main a7f5f05 のマージ後に親が手元で確認（S005 作業記録の前後表も参照） |
 | 実行した（CI） | 12ジョブ | run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功。それまでの 10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712、7ジョブは run 42458773915（main a7f5f05）も全成功 |
 | 実行した（CI） | 外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025） | run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃（外気 −12.3〜−1.1 ℃）、暖房は 20〜22 ℃のヒステリシスどおり、壁の C ΔT 1.403e7 J とポートの熱流の積分 1.405e7 J が一致、放熱器 5.10e7 J と加熱器 5.17e7 J。1 日だけで、実建物の性能や付属の参照結果との比較ではない |
 | 実行した（CI） | Rumoca v0.10.4 の CLI で `Decay.mo`（S025） | run 42466555449: solve IR は状態 1・パラメータ 1、解析解 exp(−0.1 t) との最大差 1.9e-7（既定の許容差）。ソースからのビルド、大きなライブラリ（MSL）は未実行 |
@@ -129,6 +129,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-06〜08: 教材の保存（36章、384枚、演習、カタログ、Python/Rust/C/Modelica/SSP/制御/通信の例）。履歴は [STATUS](doc/reports/STATUS.md) と日付つきの検証報告。
 - 2026-11-08: GlobeMode流の再構築（S001〜S029）。詳細は [計画と進捗](doc/plan/rebuild.md)、1セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。S001 計画と全体監査 → S002 `docs/` を `book/` に改名 → S003 エージェント用のスキルとフック → S004 `src/<言語>/` へ移動 → S005 監査の修正 → S006 外部ツール連携の調査（ADR-0002） → S007 5言語・mise・CI（ADR-0003） → S008 ESP32 → S009 CIの拡張 → S010 preCICE → S011 OpenFOAMの実CFD → S012 OpenModelica。S013〜S029 は計画の表を参照。
 - 2026-11-19: S030。yomiyasu による章・演習・入口の文書の推敲（記録は [doc/yomiyasu/](doc/yomiyasu/README.md)）。
+- 2026-11-19: S031〜S037。全体監査（S031、[報告](doc/audit/2026-11-19-ponytail-audit.md)、13件）と、その指摘の修正（S032 伏せ字の穴、S033 OpenFOAM の検査の NaN・待ち、S034 本文のコマンドと件数、S035 CI の timeout・pipefail・鍵の指紋、S036 試験の後始末と check_docs）、統合（S037）。直していないのは、履歴の作者メールとログイン名（指摘 2）と `.claude/settings.json` の許可（指摘 6）で、所有者の判断待ち（[計画](doc/plan/rebuild.md) の 0 節）。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

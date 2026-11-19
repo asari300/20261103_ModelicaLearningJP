@@ -4,7 +4,7 @@
 - 参照する手本: `~/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
 - この文書は**計画と進捗の正本**。セッションごとに「進捗」の表を更新する。計画を変えたら同じコミットで ADR を足す。
 
-## 0. 2026-11-08 の到達点（S001〜S026）
+## 0. 到達点（2026-11-08 の S001〜S026、2026-11-19 の S027〜S037）
 
 1 日で、構成の作り直しと、それまで「未実行」だった外部ツールの実行を CI に載せるところまで進んだ。数字と run の ID は「5. 進捗」の表。
 
@@ -21,6 +21,12 @@
   5. リポジトリのライセンスは **Apache-2.0** → S027（`LICENSE`、[ADR-0005](../adr/0005-license-apache-2.md)、README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES、マニフェスト）。
 - **運用の変更**（ユーザーの指示）: 親は管理役（確認・マージ・push・報告）で、作業はサブエージェントに 1 件ずつ順に渡す。並行はしない（[CLAUDE.md](../../CLAUDE.md) の 6 節）。
   - 2026-11-19 の指示で、ワーカーは Sonnet / high で並列にしてよい（同時に 8 体まで）。共有ファイルは統合役か親が最後に触る。重い検査は同時に 1 つ。
+
+- **2026-11-19 の監査と修正（S031〜S037）**: 全体監査（S031、Sonnet / high の `ponytail-audit`。ユーザーの指示で、CLAUDE.md の既定の Opus / medium とは違う）が 13 件（高 1・中 5・低 7、再現済み 8）を出し、報告は [doc/audit/2026-11-19-ponytail-audit.md](../audit/2026-11-19-ponytail-audit.md)。5 人のワーカーが並列に 11 件を直した（S032 伏せ字の穴、S033 OpenFOAM の検査の NaN と待ち・ZeroDivisionError・設定のパス、S034 本文のコマンドと試験件数、S035 CI の `timeout-minutes`・pipefail・OpenModelica の鍵の指紋、S036 試験の一時フォルダと `check_docs.py`）。S037 が索引・計画・README・件数をまとめ、`validate_repository.py` が `log/sessions/` を検査から外す試験を足した。core は 109 件合格（S034 開始時は 90 件）。S035 の CI の効果と S033 の実 CFD への影響は **CI で未確認**（push 後の run で確かめる）。
+- **判断待ち（2026-11-19、所有者へ）**:
+  1. 指摘 2: 公開済みの履歴の作者メール（個人のもの。177 コミット）と、S001 の 1 コミットのログイン名入りパス。履歴の書き換えと force push は禁止の運用なので直していない。`git config user.email` を noreply にするか、GitHub の設定（メールを非公開、露出する push のブロック）を変えるかも含めて決める。
+  2. 指摘 6: `.claude/settings.json` の `Bash(/usr/bin/python3 -I -)` の許可（任意のコードを確認なしで実行できる）。外すか、`settings.local.json` に移すか。設定は所有者のものなので触っていない。
+  - 指摘 9 の残り（OpenFOAM の鍵の指紋の照合は公式が指紋を公開しておらず【未確認】、Foundation の鍵の `signed-by`、動く tag の固定）は、判断ではなく次の作業。
 
 ## 1. 現状（S001 で確認）
 
@@ -123,6 +129,13 @@ log/work/ log/sessions/ log/review/
 | S028 | 監査 9 の PID の統合: `hvac_capstone` の内蔵 PID を `extended.PID` に寄せる（教材の数値が変わってよい。ユーザーの判断） | Sonnet/high 1 本（次に渡す） | 本文・演習・`data/hvac/` の数値が新しい結果と一致、試験が通る |
 | S029 | 小さな修正: `fetch_reference_fmu.py` の `download()` が、読み取りの途中の `TimeoutError` と `ConnectionError` も取り直す（CI の `fmi` が落ちた事実から） | Sonnet/high 1 本 | 失敗する試験が通り、CI が通る |
 | S030 | yomiyasu（日本語の推敲）を章・演習・入口の文書に必要最小限で当てる（ユーザーの 2026-11-19 の指示）。7 人のワーカーを持ち分で分けて並列に走らせ、統合役が検査・事実の直し・文書を行う | Sonnet/high 7 本（並列）+ 統合役 | 意味・数値・見出し・コード・リンクが変わらない、`build_slides.py` が 36 章 384 枚のまま、`mise run check` が通る |
+| S031 | 全体監査（`ponytail-audit`。ユーザーの指示で Sonnet / high）。コードは変えない | Sonnet/high 1 本 | 報告が `doc/audit/` にコミットされる |
+| S032 | 監査 1: セッション記録の伏せ字の穴（環境変数・JSON・Bearer・秘密鍵）と `finish-session` の `LEAK` | Sonnet/high（並列） | 作り物の値 11 形が消える試験が通る |
+| S033 | 監査 3・4・7・13: OpenFOAM の検査の NaN、`precice-slab/run.py` の待ち、ZeroDivisionError、`heater.py` のパス | Sonnet/high（並列） | 失敗する試験 8 件が通る |
+| S034 | 監査 5・8: 本文のコマンドの import と試験件数 | Sonnet/high（並列） | `tests/test_book_commands.py` が通る |
+| S035 | 監査 9・10: CI の `timeout-minutes`・pipefail・OpenModelica の鍵の指紋 | Sonnet/high（並列） | `tests/test_ci_workflow.py` が通り、CI の 12 ジョブが緑のまま（CI 未確認） |
+| S036 | 監査 11・12: 試験の一時フォルダ、`check_docs.py` の試験と空白入りリンク | Sonnet/high（並列） | `tests/test_check_docs.py` が通る |
+| S037 | 統合: S031 の文書、索引・計画・README の更新、`validate_repository.py` の除外の試験、全体の検査と manifest | Sonnet/high（統合役） | `mise run check`・`lang:test`・`check_docs.py` が通る |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -160,7 +173,14 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S027 | 完了（main にマージ・push） | ライセンスを Apache-2.0 に（`LICENSE` は apache.org の全文、SHA-256 `cfc7749b…`。[ADR-0005](../adr/0005-license-apache-2.md)。GPL・LGPL・BSD・MIT の第三者のものは元のまま。GPL 由来のファイルを含むことの扱いなどは【未確認】）。README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES・Cargo.toml・gleam.toml を直した。yomiyasu を外し、CLAUDE.md の 6 節を管理役と 1 件ずつに。[セッション文書](../sessions/S027-decisions/解説書.md) | S028（PID の統合） |
 | 2026-11-08 | S028 | 完了（main にマージ・push） | 監査 9 の PID: `extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。違いは `tests/test_pid_unify.py`（直す前に失敗）で示した（初回の微分のキック 0.8 kW、飽和の出力）。PID の電力量 46.6288 → 46.5742 kWh、逸脱 67.9816 → 68.3044 K h（他の 2 方式は同じ）。CI run 42473292270 で 12 ジョブ成功。[セッション文書](../sessions/S028-pid-unify/解説書.md) | — |
 | 2026-11-08 | S029 | 完了（main にマージ・push） | `download()` が読み取りの途中の `TimeoutError`・`ConnectionError` も取り直す（main の run 42472901473 の `fmi` が `response.read()` のタイムアウトで落ちた）。試験 3 件を足し、直す前に 2 件が落ちることを確認。ADR-0003 に 1 行。main の run 42474954787 で 12 ジョブ成功。[セッション文書](../sessions/S029-fetch-timeout/解説書.md) | — |
-| 2026-11-19 | S030 | 完了（main にマージ・push） | 章 14・演習 9・README・HANDOFF・book/index.md の 1〜数行ずつを推敲（記録は `doc/yomiyasu/`）。事実の直し: README の古い記述 2、08 章の「静的確認のみ」と CI 実行済みの食い違い、34 章の演習の文。コードブロックの前後の空行を足し、スライドは 384 枚のまま不変。CLAUDE.md の 6 節を並列可に。書き手に確かめたい点は解説書の「次回」。[セッション文書](../sessions/S030-yomiyasu-book/解説書.md) | 書き手の確認、S031（監査） |
+| 2026-11-19 | S030 | 完了（main の 2826227 にマージ・push。CI run 44449999172、結果は親が追記） | 章 14・演習 9・README・HANDOFF・book/index.md の 1〜数行ずつを推敲（記録は `doc/yomiyasu/`）。事実の直し: README の古い記述 2、08 章の「静的確認のみ」と CI 実行済みの食い違い、34 章の演習の文。コードブロックの前後の空行を足し、スライドは 384 枚のまま不変。CLAUDE.md の 6 節を並列可に。書き手に確かめたい点は解説書の「次回」。[セッション文書](../sessions/S030-yomiyasu-book/解説書.md) | 書き手の確認 |
+| 2026-11-19 | S031 | 完了（main にマージ） | 監査 13 件（高 1・中 5・低 7、再現済み 8）。前回の指摘 14 件と小さな 4 件はすべて直っていた。[監査報告](../audit/2026-11-19-ponytail-audit.md)、[セッション文書](../sessions/S031-audit/解説書.md) | 指摘 2・6 の判断 |
+| 2026-11-19 | S032 | 完了（main にマージ） | 監査 1。`REDACTIONS` の汎用の規則を直し（先頭の `\b` を外す）、Bearer と秘密鍵の規則を足した。作り物の値 11 形のうち、直す前は 10 形が残り `leftovers` も空だった。直した後は漏れ 0、hook の試験 3 件。`finish-session` の `LEAK` に同じ 3 形（`grep -niE`）。公開済みの 2026-11-08 の記録に新しい検査をかけて 0 件。[セッション文書](../sessions/S032-redaction-holes/解説書.md) | 8 文字未満・空白入りの値は対象外 |
+| 2026-11-19 | S033 | 完了（main にマージ。CI の `openfoam`・`precice-openfoam` で未確認） | 監査 3・4・7・13。`field_adapter.numbers()` で NaN・inf を `ValueError` にし（3 つの検査と `coupling.jsonl` も）、`precice-slab/run.py` が `wait_both` を使い、`drift_ratio()` で ZeroDivisionError を避け、`heater.py` の設定パスをファイル基準に。失敗する試験 8 件（直す前に全部落ちた）。[セッション文書](../sessions/S033-openfoam-checks/解説書.md) | 実 OpenFOAM・実 preCICE の run で、実 `room.csv` が `number()` を通ること |
+| 2026-11-19 | S034 | 完了（main にマージ） | 監査 5・8。第 8 章と演習 5 の import を `cd src/Python/examples && python3 -c 'import basics; …'` に（本文の数値と一致）、`tests/test_book_commands.py`（2 件）を足した。README・STATUS の試験件数に日付を付けた。[セッション文書](../sessions/S034-book-commands/解説書.md) | 件数は S037 で 109 に更新 |
+| 2026-11-19 | S035 | 完了（main にマージ。CI で未確認） | 監査 9（一部）・10。全 12 ジョブに `timeout-minutes`（10〜30 分）、パイプのある 8 step に `shell: bash`（pipefail）、OpenModelica の apt 鍵の指紋の照合（2 ジョブ）。`tests/test_ci_workflow.py` 3 件。直す前の ci.yml には 22 件の指摘。actionlint 警告 0。[セッション文書](../sessions/S035-ci-hardening/解説書.md) | main の run で 12 ジョブが緑のままか。OpenFOAM の鍵の指紋【未確認】、Foundation の `signed-by`、動く tag の固定 |
+| 2026-11-19 | S036 | 完了（main にマージ） | 監査 11・12。`dir=ROOT` の 5 か所を外し（再発を数える試験）、`check_docs.py` が空白入りのリンクを切れとして報告する。`tests/test_check_docs.py` 4 件。[セッション文書](../sessions/S036-test-hygiene/解説書.md) | `check_docs.py` は `book/` を見ない |
+| 2026-11-19 | S037 | 完了（main にマージ） | 統合。S031 のセッション文書、索引・計画・README・STATUS の更新、解説書の監査報告をリンクに、`validate_repository.py` の `log/sessions/` 除外の試験 1 件。`mise run check` は core 109 件合格・FAIL 0・SKIP 0、`lang:test` 2 件 OK。組み合わせで落ちたものは無し。[セッション文書](../sessions/S037-audit-wrap/解説書.md) | 判断待ち 2 点（指摘 2・6）、push 後の CI |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
