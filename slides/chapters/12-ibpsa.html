@@ -14,7 +14,7 @@
 <p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/12-ibpsa.md">こちら</a>。</p>
 </section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>前者は公式README、後者は対象版の package.mo とその例の import を調べる。共有だけで別途ロードを結論しない。</p>
 </section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>各リリースの全クラスへの推移的依存は未検証。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-10" aria-label="依存を証拠で切り分ける"><h2>依存を証拠で切り分ける</h2><p>IBPSA のコードが別プロジェクトへ取り込まれる開発上の経路と、特定モデルの実行時にロードするパッケージの一覧は異なる。[2] 開発者なら同期元と同期先を比較し、利用者なら対象版の <code>uses</code> とクラス内参照を調べる。図の IBPSA→Buildings は前者を表す。下流のコピーを修改しても上流に自動反映されることは意味しない。</p>
+</section><section class="slide" id="slide-10" aria-label="依存を証拠で切り分ける"><h2>依存を証拠で切り分ける</h2><p>IBPSA のコードが別プロジェクトへ取り込まれる開発上の経路と、特定モデルの実行時にロードするパッケージの一覧は異なる。[2] 開発者なら同期元と同期先を比較し、利用者なら対象版の <code>uses</code> とクラス内参照を調べる。図の IBPSA→Buildings は前者を表す。下流のコピーを変更しても上流に自動反映されることは意味しない。</p>
 </section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md — IBPSA
 [20] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo — IBPSA package</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="11-buildings.html">前の章</a> <a href="13-aixlib.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

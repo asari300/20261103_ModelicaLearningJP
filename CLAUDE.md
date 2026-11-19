@@ -35,6 +35,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
 | `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |
+| `doc/yomiyasu/` | yomiyasu（日本語の推敲）のビフォー/アフターの記録。`<日付>-SNNN-*.md`、索引は `doc/yomiyasu/README.md`。検査の作業ディレクトリ `.yomiyasu/` はコミットしない | ○ |
 | `doc/audit/` `doc/research/` `doc/reports/` `doc/setup/` | 監査報告、調査（出典台帳 `sources-*.json` と調査報告。事実ごとに URL と確認日）、検証報告（日付つきは当時の記録）、VM 移行手順 | ○ |
 | `log/work/` | 作業記録（手動、1 セッション 1 枚、`_TEMPLATE.md` から） | ○ |
 | `log/sessions/` `log/review/` | 伏せ字にしたセッション記録（S003 のフックが書く）、レビュー履歴 | ○ |
@@ -63,7 +64,9 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 ## 6. 管理役とサブエージェント
 
-- 親（メインのセッション）は**管理役**で、確認・マージ・push・報告だけを行う。作業はサブエージェントに **1 件ずつ順に**渡し、並行はしない（worktree も 1 つずつ。`mise run check` 級の検査は他の作業と並べない）。
+- 親（メインのセッション）は**管理役**で、確認・マージ・push・報告だけを行う。作業はサブエージェントに渡す。ワーカー（Sonnet / effort high）は**並列にしてよい**（同時に 8 体まで。2026-11-19 のユーザーの指示、S030。2026-11-08 夜の「並行はしない」を覆した）。
+- 並列にするときは、持ち分のファイルを重ならないように分ける。索引（`doc/sessions/README.md`）・計画（`doc/plan/rebuild.md`）・manifest・`slides/` などの生成物のような共有ファイルは、統合役か親が最後にまとめて触る。worktree は持ち分が重なるなら分ける。`mise run check` 級の重い検査は同時に 1 つだけ回す。
+- 推敲は yomiyasu（`~/.agents/skills/yomiyasu`、2.5.0）で必要最小限にとどめ、直した箇所のビフォー/アフターを `doc/yomiyasu/<日付>-SNNN-*.md` に残す。意味・数値・見出し・コード・リンクを変えない。判断に迷う箇所は直さず、書き手への確認として解説書の「次回」に残す。
 - 全体監査・レビューは **Opus / effort medium**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
 - 実装の一般ワーカーは **Sonnet / effort high**。共有の骨格を先に固める。
 - ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。

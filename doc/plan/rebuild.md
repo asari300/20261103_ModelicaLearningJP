@@ -14,11 +14,13 @@
 - **まだ実行していないもの**: 実機・実設備（ESP32、BACnet・KNX の実機）、BOPTEST・Spawn・HIL、OMPython の例、Buildings の年間や他のクラス、preCICE の OpenFOAM adapter の Foundation 系。
 - **2026-11-08 夜のユーザーの判断**（5 点。どこで反映したか）:
   1. yomiyasu による章・演習の推敲は**しない** → S027（CLAUDE.md の `doc/yomiyasu/` と推敲の項、この計画の行を外した）。
+     **2026-11-19 に覆った**（ユーザーの指示: yomiyasu で日本語を推敲、サブエージェントは Sonnet / high で並列、8 体まで） → S030（章・演習・入口の文書の推敲、記録は `doc/yomiyasu/`、CLAUDE.md の 2・6 節を戻した）。
   2. セッション記録は `log/sessions/` に**コミットする** → 親が行う（自動モードの許可の都合。サブエージェントは触らない）。
   3. remote の不要なブランチは**消す** → 親が済ませた（remote は `main` だけ）。HANDOFF の記述は S027 で直した。
   4. 監査 9 の PID の統合は**進める**（教材の数値が変わってよい） → S028。
   5. リポジトリのライセンスは **Apache-2.0** → S027（`LICENSE`、[ADR-0005](../adr/0005-license-apache-2.md)、README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES、マニフェスト）。
 - **運用の変更**（ユーザーの指示）: 親は管理役（確認・マージ・push・報告）で、作業はサブエージェントに 1 件ずつ順に渡す。並行はしない（[CLAUDE.md](../../CLAUDE.md) の 6 節）。
+  - 2026-11-19 の指示で、ワーカーは Sonnet / high で並列にしてよい（同時に 8 体まで）。共有ファイルは統合役か親が最後に触る。重い検査は同時に 1 つ。
 
 ## 1. 現状（S001 で確認）
 
@@ -120,6 +122,7 @@ log/work/ log/sessions/ log/review/
 | S027 | ユーザーの判断の反映: ライセンスを Apache-2.0（`LICENSE`、ADR-0005、各文書とマニフェスト）、yomiyasu を外す、運用（管理役・1 件ずつ・並行なし）を CLAUDE.md に、HANDOFF の remote の記述 | Sonnet/high 1 本 | `LICENSE` と ADR、「未決定」の記述が無い、`mise run check` と `rust:test` が通る |
 | S028 | 監査 9 の PID の統合: `hvac_capstone` の内蔵 PID を `extended.PID` に寄せる（教材の数値が変わってよい。ユーザーの判断） | Sonnet/high 1 本（次に渡す） | 本文・演習・`data/hvac/` の数値が新しい結果と一致、試験が通る |
 | S029 | 小さな修正: `fetch_reference_fmu.py` の `download()` が、読み取りの途中の `TimeoutError` と `ConnectionError` も取り直す（CI の `fmi` が落ちた事実から） | Sonnet/high 1 本 | 失敗する試験が通り、CI が通る |
+| S030 | yomiyasu（日本語の推敲）を章・演習・入口の文書に必要最小限で当てる（ユーザーの 2026-11-19 の指示）。7 人のワーカーを持ち分で分けて並列に走らせ、統合役が検査・事実の直し・文書を行う | Sonnet/high 7 本（並列）+ 統合役 | 意味・数値・見出し・コード・リンクが変わらない、`build_slides.py` が 36 章 384 枚のまま、`mise run check` が通る |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -156,7 +159,8 @@ log/work/ log/sessions/ log/review/
 | 2026-11-08 | S026 | 完了（main にマージ・push） | 計画の 0 節（到達点と判断待ち）、README の `precice` の行、ADR-0003 の付記（mise-action の `fetch_from_github: false` は github.com の 504 を避けられなかった、run 42467004656） | なし |
 | 2026-11-08 | S027 | 完了（main にマージ・push） | ライセンスを Apache-2.0 に（`LICENSE` は apache.org の全文、SHA-256 `cfc7749b…`。[ADR-0005](../adr/0005-license-apache-2.md)。GPL・LGPL・BSD・MIT の第三者のものは元のまま。GPL 由来のファイルを含むことの扱いなどは【未確認】）。README・HANDOFF・CONTRIBUTING・THIRD_PARTY_NOTICES・Cargo.toml・gleam.toml を直した。yomiyasu を外し、CLAUDE.md の 6 節を管理役と 1 件ずつに。[セッション文書](../sessions/S027-decisions/解説書.md) | S028（PID の統合） |
 | 2026-11-08 | S028 | 完了（main にマージ・push） | 監査 9 の PID: `extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。違いは `tests/test_pid_unify.py`（直す前に失敗）で示した（初回の微分のキック 0.8 kW、飽和の出力）。PID の電力量 46.6288 → 46.5742 kWh、逸脱 67.9816 → 68.3044 K h（他の 2 方式は同じ）。CI run 42473292270 で 12 ジョブ成功。[セッション文書](../sessions/S028-pid-unify/解説書.md) | — |
-| 2026-11-08 | S029 | コミット済み（main 未マージ） | `download()` が読み取りの途中の `TimeoutError`・`ConnectionError` も取り直す（main の run 42472901473 の `fmi` が `response.read()` のタイムアウトで落ちた）。試験 3 件を足し、直す前に 2 件が落ちることを確認。ADR-0003 に 1 行。[セッション文書](../sessions/S029-fetch-timeout/解説書.md) | — |
+| 2026-11-08 | S029 | 完了（main にマージ・push） | `download()` が読み取りの途中の `TimeoutError`・`ConnectionError` も取り直す（main の run 42472901473 の `fmi` が `response.read()` のタイムアウトで落ちた）。試験 3 件を足し、直す前に 2 件が落ちることを確認。ADR-0003 に 1 行。main の run 42474954787 で 12 ジョブ成功。[セッション文書](../sessions/S029-fetch-timeout/解説書.md) | — |
+| 2026-11-19 | S030 | 完了（main にマージ・push） | 章 14・演習 9・README・HANDOFF・book/index.md の 1〜数行ずつを推敲（記録は `doc/yomiyasu/`）。事実の直し: README の古い記述 2、08 章の「静的確認のみ」と CI 実行済みの食い違い、34 章の演習の文。コードブロックの前後の空行を足し、スライドは 384 枚のまま不変。CLAUDE.md の 6 節を並列可に。書き手に確かめたい点は解説書の「次回」。[セッション文書](../sessions/S030-yomiyasu-book/解説書.md) | 書き手の確認、S031（監査） |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

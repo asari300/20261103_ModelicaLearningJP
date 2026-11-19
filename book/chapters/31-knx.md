@@ -7,12 +7,14 @@ group addressとデータ型、gateway越しの限界を区別する。前提: P
 group address 1/2/3 は教室内の識別子で温度[℃]を格納するmock。KNXのDPT 9.001は温度の2-octet floating-point形式で、単にPython floatを送ればKNX telegramになるわけではない。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   Value[Python float °C] --> Mapping[1/2/3 + DPT 9.001 契約]
   Mapping --> Gateway[loopback tunnel emulator]
   Gateway -.未接続.-> Bus[実KNX bus]
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件

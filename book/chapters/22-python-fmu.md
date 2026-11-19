@@ -10,12 +10,14 @@ FMPyのsimulate_fmuに時刻付き構造化配列を与え、通信点出力をC
 公式Reference FMUsのFMI 2 Feedthroughを実行済み。missing input警告の他変数は未指定であり、明示入力した連続入力のみを比較する。OMPythonではなくFMPyの例である。
 
 ## データの流れ
+
 ```mermaid
 flowchart LR
   A[入力と単位の確認] --> B[モデル・変換]
   B --> C[出力と品質]
   C --> D[残差・範囲の確認]
 ```
+
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
@@ -24,6 +26,7 @@ flowchart LR
 ```sh
 REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python -m unittest tests.test_integration_fmu_runner -v
 ```
+
 501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。
 
 ## OMPython と掃引

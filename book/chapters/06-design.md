@@ -20,6 +20,7 @@ classDiagram
   HeatSource <|-- ElectricHeater
   HeatSource <|-- HeatPump
 ```
+
 概念図は共通契約と二つの実装を区別します。例のpackageにはこのクラス自体は含まれません。
 
 ## replaceableとredeclare
@@ -39,6 +40,7 @@ redeclare先が要求インターフェースを満たさない場合は型や�
 
 ### 制約付きの置換と修飾の読み方
 以下は構文の説明用で未実行です。`partial` の共通変数と、置換先が守るべき型を区別します。
+
 ```modelica
 partial model Source
   Real q(unit="W");
@@ -63,4 +65,5 @@ model Variant
   Consumer c(redeclare model Heat = LargeSource);
 end Variant;
 ```
-`Consumer` の既定は100 W、`Variant` は200 Wの型に置き換える意図です。`power` の値だけの変更は、例えば `SmallSource h(power=150)` のような部品修飾です。クラス置換と値変更は別です。制約に合わないredeclareは拒否されるので、まず基底型と名前を確認します。ソースの物理的振る舞いまで型制約が保証するわけではありません。
+
+`Consumer` の既定は100 W、`Variant` は200 Wの型に置き換える意図です。`power` の値だけの変更は例えば `SmallSource h(power=150)` のような部品修飾です。クラス置換と値変更は別です。制約に合わないredeclareは拒否されるので、まず基底型と名前を確認します。ソースの物理的振る舞いまで型制約が保証するわけではありません。

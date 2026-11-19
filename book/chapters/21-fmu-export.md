@@ -1,7 +1,7 @@
 # 21 ModelicaからFMUを生成する
 
 ## 学習目標・前提・時間
-目的はModelicaからFMUを生成するの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
+目的はModelicaからのFMU生成の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
 
 ## 原理と用語
 熱容量モデル C dT/dt = G(Tenv−T)+Q をCSとしてexportする。CはJ/K、GはW/K、TはK、QはWである。初期温度はパラメータ T0（既定 293.15 K）で与える（S016）。
@@ -10,12 +10,14 @@
 定常点は T∞=Tenv+Q/G、時定数は C/G=100 s。一定入力の解析解とFMU結果を比較し、初期値と出力時刻を揃える。CI（OpenModelica 1.27.2）で生成・比較した。刻み10 sではFMUは陽的オイラー法の漸化式と5.68e-14 Kで一致し、解析解とは0.96 K（刻み1 sでは0.0924 K）離れる（S012、run 42459071712）。FMU内の積分法をCVODEにすると刻み10 sで解析解と5.79e-4 K（S014、run 42459651986）。
 
 ## データの流れ
+
 ```mermaid
 flowchart LR
   A[入力と単位の確認] --> B[モデル・変換]
   B --> C[出力と品質]
   C --> D[残差・範囲の確認]
 ```
+
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
@@ -25,6 +27,7 @@ flowchart LR
 cd src/Modelica/ThermalPlant
 omc export.mos
 ```
+
 [モデル](../../src/Modelica/ThermalPlant/ThermalPlant.mo)をFMI 2 CSとして出力する手順。結果の実測はCIの `openmodelica` ジョブ（`src/Modelica/verify.mos` と `verify_results.py`）が行い、出力だけでは解の正しさは証明できない。
 
 ## 実行と期待値

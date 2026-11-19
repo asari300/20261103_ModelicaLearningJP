@@ -10,12 +10,14 @@ RustではFMUインスタンスの所有者を一つに保ち、instantiate、�
 熱流保存則の例に加え、Rust FFIで公式FMI 2 CS Feedthroughをロードする例がある。Linux x86_64の限定実行記録は[Rust README](../../src/Rust/fmi-feedthrough/README.md)と[検証記録](../../doc/reports/validation.md)を参照。正常系とsetup失敗時のfreeおよびNaN拒否を試験したが、任意FMU・全異常経路・他ABIの検証ではない。信頼できないFMUはネイティブコードであり隔離が必要。
 
 ## データの流れ
+
 ```mermaid
 flowchart LR
   A[入力と単位の確認] --> B[モデル・変換]
   B --> C[出力と品質]
   C --> D[残差・範囲の確認]
 ```
+
 入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
 
 ## コードと具体例
@@ -24,6 +26,7 @@ flowchart LR
 ```sh
 REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 ```
+
 実FMUの値2とsetup失敗時freeを検証する。詳細とライセンスは[Rust README](../../src/Rust/fmi-feedthrough/README.md)。
 
 ## 実行と期待値

@@ -7,6 +7,7 @@
 損失無視の単純モデルΔT=g P Δt。g[K/(W s)]、P[W]、Δt[s]。観測からg=(T1−T0)/(PΔt)と推定するが、未計測の熱損失があるとgは偏る。
 
 ## 構成とデータの流れ
+
 ```mermaid
 flowchart LR
   Measurements[温度・電力・時刻] --> Estimate[利得推定]
@@ -14,6 +15,7 @@ flowchart LR
   Predict --> Residual[残差・保存則]
   Estimate --> Sweep[感度・不確かさ]
 ```
+
 矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
 
 ## 信号と境界条件
