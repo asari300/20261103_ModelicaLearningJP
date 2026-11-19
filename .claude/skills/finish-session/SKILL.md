@@ -48,6 +48,7 @@ python3 .claude/hooks/save_session_log.py --check log/sessions/*.md
 ```
 
 - `--check` の取りこぼしが 0 件。あればフックの `REDACTIONS` に規則を足して作り直す。手で直さない。
+- 規則で消せない利用者固有の語（ログイン名・メールの断片など）は、main の `log/local/redact-extra.txt`（コミットしない。1 行 1 語、`#` 行と 3 文字未満は無視、正規表現でなく文字列そのまま）に書く。`redact` と `--check` が読む。機械の名前（ホスト名・WSL のディストリビューション名）は自動で `<host>` になる。
 - `log/local/raw/` の生ログは絶対にコミットしない（`.gitignore` 済み）。
 
 ## 4. 作業記録・索引・計画

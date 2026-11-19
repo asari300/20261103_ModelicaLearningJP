@@ -31,6 +31,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -72,6 +73,42 @@ def _windows_profiles() -> set[str]:
     return profiles | parts
 
 
+# 機械の名前として伏せない一般的な名前（WSL の既定のディストリビューション名など。消すと文が壊れる）
+GENERIC_HOSTS = {"localhost", "localdomain", "ubuntu", "debian", "kali", "alpine", "fedora", "archlinux",
+                 "opensuse", "windows", "linux", "host", "wsl", "docker", "github", "runner"}
+
+
+def _host_names() -> set[str]:
+    """伏せ字にする機械の名前。ホスト名（短い名前とドットより前）、WSL のディストリビューション名、Windows の機械名。"""
+    names: set[str] = set()
+    try:
+        names.add(socket.gethostname())
+    except Exception:                            # noqa: BLE001
+        pass
+    names |= {os.environ.get("WSL_DISTRO_NAME", ""), os.environ.get("COMPUTERNAME", "")}
+    names |= {n.split(".")[0] for n in names}
+    return {n for n in names if len(n) >= 3 and n.lower() not in GENERIC_HOSTS}
+
+
+def _extra_words() -> set[str]:
+    """利用者固有の語。コミットしない `log/local/redact-extra.txt`（1 行 1 語、# 行と空行と 3 文字未満は無視）。
+
+    finish-session は worktree で --check を回すので、メインのチェックアウトの分も読む。
+    """
+    bases = [Path(os.environ["CLAUDE_PROJECT_DIR"])] if os.environ.get("CLAUDE_PROJECT_DIR") else []
+    bases.append(ROOT)
+    if ROOT.parent.name == ".git-worktree":
+        bases.append(ROOT.parent.parent)
+    words: set[str] = set()
+    for base in bases:
+        try:
+            lines = (base / "log" / "local" / "redact-extra.txt").read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        words |= {w for w in (x.strip() for x in lines) if len(w) >= 3 and not w.startswith("#")}
+    return words
+
+
 # 順番に意味がある。具体的なもの（トークン・パス）から先に潰す。
 REDACTIONS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}"), "<redacted>"),   # ghp_ gho_ ghu_ ghs_ ghr_
@@ -89,6 +126,8 @@ REDACTIONS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"/mnt/[a-z]/Users/[^/\s\"'`]+", re.I), "~"),
     (re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s\"'`]+", re.I), "~"),
     (re.compile(r"/home/[^/\s\"'`]+"), "~"),
+    # \\wsl.localhost\<名前>\ と \\wsl$\<名前>\（JSON 内の \\ が増えた形も）。名前は機械の名前なので分からなくても消す（S038）
+    (re.compile(r"(?i)([\\/]{2,}wsl(?:\.localhost|\\*\$)[\\/]+)(?!<host>)[^\\/\s\"'`]+"), r"\1<host>"),
     # LAN と Tailscale（100.64.0.0/10）のアドレス。10.x は WSL の DNS（10.255.255.254）など説明に使うので残す。
     (re.compile(r"\b(?:192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"), "<private-ip>"),
     (re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b"), "<private-ip>"),
@@ -101,6 +140,10 @@ def redact(text: str) -> str:
         text = pat.sub(rep, text)
     for name in _local_names():                  # slug（-home-<user>-...）や tmp パスに残る分
         text = re.sub(re.escape(name), "<user>", text)
+    for name in _host_names():
+        text = re.sub(re.escape(name), "<host>", text, flags=re.I)
+    for word in sorted(_extra_words(), key=len, reverse=True):
+        text = text.replace(word, "<redacted>")
     return text
 
 
@@ -112,6 +155,8 @@ def leftovers(text: str) -> list[str]:
     for name in _local_names():
         if name in text:
             found.append(name)
+    found += [n for n in _host_names() if n.lower() in text.lower()]
+    found += [w for w in _extra_words() if w in text]
     return found
 
 
