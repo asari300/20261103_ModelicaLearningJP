@@ -2,6 +2,7 @@
   "core": [
     "test_adapter_acceptance.py",
     "test_basics.py",
+    "test_book_commands.py",
     "test_catalog.py",
     "test_cfd_coupling.py",
     "test_controls_extended.py",
