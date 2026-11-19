@@ -24,6 +24,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 - push は main の checkout で `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main`（既定の helper は WSL で Username を読めず失敗する）。push 後に local と remote の SHA を照合する。
 - `git stash`・`pkill`・force push・履歴の書き換え・公開設定の変更をしない。
 - main に未コミットの変更があったら止めて伝える。勝手にコミットも stash もしない。
+- コミットの作者メールは GitHub の noreply アドレス（`git config user.email`）。個人のメールでコミットしない（S046、[ADR-0006](doc/adr/0006-subagent-defaults-author-email-python-allow.md)）。
 
 ## 2. ディレクトリ構造の意味
 
@@ -33,7 +34,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
-| `doc/plan/` `doc/adr/` | 計画と進捗、設計判断。覆すときは消さず Superseded にする | ○ |
+| `doc/plan/` `doc/adr/` | 計画と進捗（`rebuild.md`。本編の計画は `book.md`、S047）、設計判断。覆すときは消さず Superseded にする | ○ |
 | `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |
 | `doc/yomiyasu/` | yomiyasu（日本語の推敲）のビフォー/アフターの記録。`<日付>-SNNN-*.md`、索引は `doc/yomiyasu/README.md`。検査の作業ディレクトリ `.yomiyasu/` はコミットしない | ○ |
 | `doc/audit/` `doc/research/` `doc/reports/` `doc/setup/` | 監査報告、調査（出典台帳 `sources-*.json` と調査報告。事実ごとに URL と確認日）、検証報告（日付つきは当時の記録）、VM 移行手順 | ○ |
@@ -59,7 +60,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 - `doc/sessions/SNNN-<topic>/slides.html`（`../../assets/slides.css` と `slides.js` だけを読む。外部 CDN・`<style>`・`style=` を使わない）と `解説書.md`（目的 / 決定と理由 / 図 / 再現手順 / 次回）。雛形は `doc/sessions/_template/`。
 - `log/work/<日付>-sNNN-<topic>.md` を `log/work/_TEMPLATE.md` から作り、検証は数字で書く。
-- 締めは `/finish-session`: 検査 → 文書 → セッション記録 → 漏洩検査（ログイン名・メール・トークン）→ feature にコミット → main に `--no-ff` マージ → push → 2 つ以上前の worktree の片付け。どれかが落ちたら止めて報告する。
+- 締めは `/finish-session`: 検査 → 文書 → セッション記録 → 漏洩検査（ログイン名・メール・トークン。`git log main..HEAD --format=%ae` が noreply だけであることも確かめる）→ feature にコミット → main に `--no-ff` マージ → push → 2 つ以上前の worktree の片付け。どれかが落ちたら止めて報告する。
 - セッション記録: `.claude/settings.json` の Stop / SessionEnd フックが `.claude/hooks/save_session_log.py` で main の `log/local/`（コミットしない）に伏せ字の整形版と生ログを書く。`/finish-session` が整形版を `log/sessions/` にコピーし、`--check` の取りこぼし 0 件を確かめてからコミットする。
 
 ## 6. 管理役とサブエージェント
@@ -67,7 +68,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 - 親（メインのセッション）は**管理役**で、確認・マージ・push・報告だけを行う。作業はサブエージェントに渡す。ワーカー（Sonnet / effort high）は**並列にしてよい**（同時に 8 体まで。2026-11-19 のユーザーの指示、S030。2026-11-08 夜の「並行はしない」を覆した）。
 - 並列にするときは、持ち分のファイルを重ならないように分ける。索引（`doc/sessions/README.md`）・計画（`doc/plan/rebuild.md`）・manifest・`slides/` などの生成物のような共有ファイルは、統合役か親が最後にまとめて触る。worktree は持ち分が重なるなら分ける。`mise run check` 級の重い検査は同時に 1 つだけ回す。
 - 推敲は yomiyasu（`~/.agents/skills/yomiyasu`、2.5.0）で必要最小限にとどめ、直した箇所のビフォー/アフターを `doc/yomiyasu/<日付>-SNNN-*.md` に残す。意味・数値・見出し・コード・リンクを変えない。判断に迷う箇所は直さず、書き手への確認として解説書の「次回」に残す。
-- 全体監査・レビューは **Opus / effort medium**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
+- 全体監査・レビューは **Sonnet / effort high**（`ponytail:ponytail-audit`、`ponytail:ponytail-review`。2026-11-19 のユーザーの判断、S046。それまでは Opus / medium。[ADR-0006](doc/adr/0006-subagent-defaults-author-email-python-allow.md)）。読んで論証しただけの指摘は、失敗する試験で再現してから直す。
 - 実装の一般ワーカーは **Sonnet / effort high**。共有の骨格を先に固める。
 - ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。
 - `log/sessions/` へのセッション記録のコミットは親が行う（自動モードの許可の都合）。サブエージェントは触らない。
