@@ -26,7 +26,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（384枚）と共通CSS/JS/Mermaid。手で直さない |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーと、Julia・Go・Zig から熱FMUを呼ぶ例の例） |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、Julia・Go・Zig から熱FMUを呼ぶ例） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
 | `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
 | `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`、`research/`、`reports/`（検証報告。日付つきは当時の記録）、`setup/` |
@@ -87,7 +87,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## 検証済みの範囲
 
-区分は、**実行した**（手元またはCIで実際に動かした。実FMU・実CFD・実連成ライブラリを含む）、**合成fixture**（人工データで検査）、**loopback**（自分の機械の中だけの通信）、**未実行**。出典は作業記録 `log/work/`、計画 [doc/plan/rebuild.md](doc/plan/rebuild.md)、CIのrun ID。数字は2026-11-08のもの。
+区分は**実行した**（手元またはCIで実際に動かした。実FMU・実CFD・実連成ライブラリを含む）、**合成fixture**（人工データで検査）、**loopback**（自分の機械の中だけの通信）、**未実行**。出典は作業記録 `log/work/`、計画 [doc/plan/rebuild.md](doc/plan/rebuild.md)、CIのrun ID。数字は2026-11-08のもの。
 
 | 区分 | 対象 | 結果と出典 |
 | --- | --- | --- |
@@ -120,14 +120,15 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 1. OpenFOAM: 複数面のパッチでの面の並び順、Foundation 12 をソースから入れての adapter のビルド、制御との結合（自前の adapter と実CFDの連成と格子・刻みの収束は S015、preCICE の OpenFOAM adapter（ESI v2606）の連成は S020 で済み）。
 2. ESP32 の実機確認（ユーザーが基板を用意してから）。BACnet WriteProperty・完全なXKNX clientの検証。
-3. 特許原公報・IDE年表・個別互換性の調査。（章・演習の推敲は、ユーザーの判断で行わない。）
+3. 特許原公報・IDE年表・個別互換性の調査。章・演習の推敲は2026-11-19の S030 で行った。書き手に確かめたい点が残る（[解説書](doc/sessions/S030-yomiyasu-book/解説書.md) の「次回」）。
 4. 監査（[doc/audit/2026-11-08-ponytail-audit.md](doc/audit/2026-11-08-ponytail-audit.md)）の残りは小さな指摘（SVG 凡例の固定座標）だけ。PID の統合は S028、熱FMUの変数番号は S016 で済んだ。
 5. CVODE 版の閉ループの 0.0127 K の原因の確定。差は、入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】。
 
 ## ここまでの作業
 
 - 2026-11-06〜08: 教材の保存（36章、384枚、演習、カタログ、Python/Rust/C/Modelica/SSP/制御/通信の例）。履歴は [STATUS](doc/reports/STATUS.md) と日付つきの検証報告。
-- 2026-11-08: GlobeMode流の再構築（S001〜S011）。詳細は [計画と進捗](doc/plan/rebuild.md)、1セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。S001 計画と全体監査 → S002 `docs/` を `book/` に改名 → S003 エージェント用のスキルとフック → S004 `src/<言語>/` へ移動 → S005 監査の修正 → S006 外部ツール連携の調査（ADR-0002） → S007 5言語・mise・CI（ADR-0003） → S008 ESP32 → S009 CIの拡張 → S010 preCICE → S011 OpenFOAMの実CFD。S012（OpenModelica）は作業中。
+- 2026-11-08: GlobeMode流の再構築（S001〜S029）。詳細は [計画と進捗](doc/plan/rebuild.md)、1セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。S001 計画と全体監査 → S002 `docs/` を `book/` に改名 → S003 エージェント用のスキルとフック → S004 `src/<言語>/` へ移動 → S005 監査の修正 → S006 外部ツール連携の調査（ADR-0002） → S007 5言語・mise・CI（ADR-0003） → S008 ESP32 → S009 CIの拡張 → S010 preCICE → S011 OpenFOAMの実CFD → S012 OpenModelica。S013〜S029 は計画の表を参照。
+- 2026-11-19: S030。yomiyasu による章・演習・入口の文書の推敲（記録は [doc/yomiyasu/](doc/yomiyasu/README.md)）。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証
