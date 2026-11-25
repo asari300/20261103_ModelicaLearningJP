@@ -75,5 +75,37 @@ class RepositoryValidationTest(unittest.TestCase):
             self.assertNotIn('in-transcript-only.md', proc.stdout)
             self.assertIn('elsewhere-only.md', proc.stdout)
 
+    def test_log_local_links_are_not_checked_but_other_places_are(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'book/chapters').mkdir(parents=True)
+            (root / 'slides/chapters').mkdir(parents=True)
+            (root / 'catalog').mkdir()
+            (root / 'catalog/libraries.json').write_text('[]')
+            (root / 'log/local').mkdir(parents=True)
+            (root / 'log/local/rec.md').write_text('[gone](local-only.md)\n', encoding='utf-8')
+            (root / 'log/other.md').write_text('[gone](elsewhere-only.md)\n', encoding='utf-8')
+            proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
+            self.assertNotIn('local-only.md', proc.stdout)
+            self.assertIn('elsewhere-only.md', proc.stdout)
+
+    def test_session_directories_need_slides_explanation_and_index_row(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'book/chapters').mkdir(parents=True)
+            (root / 'slides/chapters').mkdir(parents=True)
+            (root / 'catalog').mkdir()
+            (root / 'catalog/libraries.json').write_text('[]')
+            (root / 'doc/sessions/S001-good').mkdir(parents=True)
+            (root / 'doc/sessions/S001-good/slides.html').write_text('<section class="slide"></section>', encoding='utf-8')
+            (root / 'doc/sessions/S001-good/解説書.md').write_text('# S001\n', encoding='utf-8')
+            (root / 'doc/sessions/S002-gap').mkdir(parents=True)
+            (root / 'doc/sessions/README.md').write_text('| S001 | x |\n\nS002 は次回\n', encoding='utf-8')
+            proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
+            self.assertNotIn('S001-good', proc.stdout)
+            self.assertIn('S002-gap: missing slides.html', proc.stdout)
+            self.assertIn('S002-gap: missing 解説書.md', proc.stdout)
+            self.assertIn('S002-gap: no row in doc/sessions/README.md', proc.stdout)
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S048 全体監査と保存の確認 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S048 全体監査と保存の確認">
+
+<section class="slide" id="S01">
+  <span class="tag">S048 · 2026-11-26 · 監査</span>
+  <h1>全体を監査し、47 セッションの保存を確かめる</h1>
+  <p class="lead">手元の <code>mise run check</code> が 13 件の誤りを出した。原因は、コミットしない <code>log/local/</code> を静的検査が読んでいたこと</p>
+  <div class="big">直して試験を足し、<b>セッションの保存</b>を機械で確かめられるようにした</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">数えた結果</span>
+  <h1>いまのリポジトリ</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">47</span><span class="l">セッション（S001〜S047）</span></div>
+    <div class="kpi"><span class="n">47</span><span class="l">スライド・解説書・作業記録の組</span></div>
+    <div class="kpi"><span class="n">36</span><span class="l">章と 384 枚のスライド</span></div>
+    <div class="kpi"><span class="n">124</span><span class="l">core の試験（S048 で 2 件足した）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">見つけたこと</span>
+  <h1>検査が、コミットしない記録を読んでいた</h1>
+  <table class="compact">
+    <tr><th>見つけたこと</th><th>影響</th></tr>
+    <tr><td><code>validate_repository.py</code> が <code>log/local/</code> の会話ログまで走査</td><td class="warn">手元では必ず 13 件の誤り。CI では <code>log/local/</code> が無いので通る。手元と CI で結果が違う</td></tr>
+    <tr><td>セッションの 3 点セットを機械で見る規則が無い</td><td class="warn">索引に載っていないセッションや、解説書の欠けを人が見るしかない</td></tr>
+    <tr><td><code>log/sessions/</code> は S037 で除外済み</td><td class="ok">同じ理由の除外が片方だけだった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">直し方</span>
+  <h1>除外と、保存の規則</h1>
+  <table class="compact">
+    <tr><th>変更</th><th>内容</th></tr>
+    <tr><td><code>scripts/validate_repository.py</code></td><td><code>log/local/</code> を <code>log/sessions/</code> と同じく検査から外す（1 行）</td></tr>
+    <tr><td>同ファイル</td><td>各 <code>doc/sessions/S*/</code> に <code>slides.html</code> と <code>解説書.md</code> があり、索引に S 番号の行があることを見る</td></tr>
+    <tr><td><code>tests/test_repository_validation.py</code></td><td>上の 2 つを再現する試験を足す（124 件に）</td></tr>
+  </table>
+  <p>規則は「人が気をつける」ではなく、失敗する試験で残した</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>静的検査の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="静的検査: ファイルを集める、会話の写しを外す、リンクを見る、セッションの3点セットを見る、カタログを見る">
+    <rect class="svg-box-accent" x="10" y="60" width="130" height="70" rx="8"/>
+    <text class="svg-text-b" x="75" y="90" text-anchor="middle">ファイルを集める</text>
+    <text class="svg-text" x="75" y="112" text-anchor="middle">md / html</text>
+    <rect class="svg-box" x="170" y="60" width="140" height="70" rx="8"/>
+    <text class="svg-text-b" x="240" y="90" text-anchor="middle">会話の写しを外す</text>
+    <text class="svg-text" x="240" y="112" text-anchor="middle">log/sessions・log/local</text>
+    <rect class="svg-box" x="340" y="60" width="130" height="70" rx="8"/>
+    <text class="svg-text-b" x="405" y="90" text-anchor="middle">リンクを見る</text>
+    <text class="svg-text" x="405" y="112" text-anchor="middle">存在・見出し</text>
+    <rect class="svg-box" x="500" y="60" width="140" height="70" rx="8"/>
+    <text class="svg-text-b" x="570" y="90" text-anchor="middle">3 点セット</text>
+    <text class="svg-text" x="570" y="112" text-anchor="middle">スライド・解説書・索引</text>
+    <rect class="svg-box" x="670" y="60" width="120" height="70" rx="8"/>
+    <text class="svg-text-b" x="730" y="90" text-anchor="middle">カタログ</text>
+    <text class="svg-text" x="730" y="112" text-anchor="middle">必須キー</text>
+    <line class="svg-line" x1="140" y1="95" x2="170" y2="95"/>
+    <line class="svg-line" x1="310" y1="95" x2="340" y2="95"/>
+    <line class="svg-line" x1="470" y1="95" x2="500" y2="95"/>
+    <line class="svg-line" x1="640" y1="95" x2="670" y2="95"/>
+  </svg>
+  <p>会話の写しの中のパスは当時の文脈のもの。リンクとして検査しない</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">保存の確認</span>
+  <h1>47 セッションは揃っている</h1>
+  <ul>
+    <li><code>doc/sessions/S001〜S047</code>: <code>slides.html</code> と <code>解説書.md</code> が全 47 組にあり、索引にも 47 行</li>
+    <li><code>log/work/</code>: 47 枚。<code>_TEMPLATE.md</code> を除いて 1 セッション 1 枚</li>
+    <li><code>log/sessions/</code>: 2 ファイル（2026-11-08 と 2026-11-09 開始）。47 の S 番号がすべて出てくる</li>
+  </ul>
+  <div class="big">会話の写しは 2 ファイルにまとまっているが、<b>47 のセッションを覆っている</b></div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">検査の結果</span>
+  <h1>数字で見る</h1>
+  <table class="compact">
+    <tr><th>検査</th><th>結果</th></tr>
+    <tr><td><code>scripts/validate_repository.py</code></td><td class="ok">0 件（直す前は 13 件）</td></tr>
+    <tr><td>core の試験</td><td class="ok">124 件 合格・FAIL 0・SKIP 0</td></tr>
+    <tr><td><code>check_docs.py</code></td><td class="ok">196 文書・553 相対リンク・切れ 0</td></tr>
+    <tr><td>shell・JSON・Python の構文</td><td class="ok">すべて通る</td></tr>
+    <tr><td><code>handoff.py verify</code></td><td class="ok">510 ファイル（manifest は最後に作り直す）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">レビュー</span>
+  <h1>他のモデルに見てもらう</h1>
+  <p>差分を Mimo・Qwen・GLM に 1 つずつ渡し、指摘を直してから次へ進む</p>
+  <ul>
+    <li>見るのは、直した 2 ファイルと、その試験</li>
+    <li>指摘は「再現する入力」があるものだけ採用する</li>
+    <li>最後に ponytail-review で、このセッション全体を読み直す</li>
+  </ul>
+  <p class="warn">結果はこのスライドに追記する</p>
+</section>
+
+<section class="slide" id="S09">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>本編の計画（S047）の P0 を渡す。図の共通部品と、本文の数値を結ぶ試験</li>
+    <li>セッション記録は、このリポジトリのフックが動く環境で作る</li>
+    <li>CI はネットワークが無いため未確認。push の後に run を見る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
