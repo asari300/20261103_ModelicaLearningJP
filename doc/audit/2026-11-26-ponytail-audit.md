@@ -14,9 +14,9 @@
 
 - `python3 scripts/validate_repository.py`: 直す前 **13 件** → 直した後 **0 件**（実リポジトリのルート）。
 - `PYTHON=/usr/bin/python3 sh scripts/validate_all.sh`: **core 124 件 合格・FAIL 0・SKIP 0**。
-- `python3 -I .claude/skills/session-docs/check_docs.py`: 文書 196・相対リンク 553・切れ **0**。
+- `python3 -I .claude/skills/session-docs/check_docs.py`: 文書 197・相対リンク 554・切れ **0**。
 - `sh -n scripts/*.sh`、JSON の parse、`compileall`（scripts・src/Python・tests・.claude/hooks）: すべて通る。
-- `python3 scripts/handoff.py verify`: 510 ファイル一致（S048 の最後に作り直す）。
+- `python3 scripts/handoff.py verify`: 514 ファイル一致（S048 の最後に作り直した）。
 - 追跡ファイルの秘密の形（`ghp_`・`github_pat_`・`AKIA`・`sk-`・秘密鍵）と、私的 IP・`/home/<名前>` の `git grep`: 現在の追跡ファイルに 0 件（監査報告の中の説明用の文字列を除く）。
 - セッション: `doc/sessions/S001〜S047` の 47 組に `slides.html` と `解説書.md`、`log/work/` に 47 枚、索引に 47 行。`log/sessions/` の 2 ファイルに 47 の S 番号がすべて出てくる。`save_session_log.py --check` は 2 件・取りこぼし 0 件。
 - 前回の監査（[2026-11-19](2026-11-19-ponytail-audit.md)）の 13 件は、S032〜S047 の記録と現在のコードで、直っていることを確認した（伏せ字、handoff、FMI の cwd、Rust の NaN、スライドのキー、OpenFOAM の交換、`timeout-minutes` と鍵の指紋など）。個別の再現試験は前回の報告と各セッションの記録にある。
@@ -45,4 +45,4 @@
 - `mise run check` の `mise` 経由の実行（`.venv` が無いため、同じスクリプトを `PYTHON=/usr/bin/python3` で回した）。
 - FMI・SSP・protocols・lang・Rust・OpenFOAM・preCICE の任意群（依存と実ツールが無い）。前回の CI の結果（run 44459563568、12 ジョブ成功）を事実として参照しただけで、今回は再実行していない。
 - 実機（ESP32、BACnet、KNX）と実設備。
-- 他モデル（Mimo・Qwen・GLM）による差分のレビュー: DeepAI Code の同時実行の上限（2 件）を別の作業のサブエージェントが使っていたため、開始できなかった。この報告は親の実行と静的検査にもとづく。
+- 他モデル（Mimo・Qwen・GLM）による差分のレビュー: DeepAI Code の同時実行の上限（2 件）を別の作業（`20261120_conclave`）のサブエージェントが使っていたため、6 回試して開始できなかった。この報告は親の実行と静的検査にもとづく。

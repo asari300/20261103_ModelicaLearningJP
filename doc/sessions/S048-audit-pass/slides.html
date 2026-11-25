@@ -94,22 +94,22 @@
     <tr><th>検査</th><th>結果</th></tr>
     <tr><td><code>scripts/validate_repository.py</code></td><td class="ok">0 件（直す前は 13 件）</td></tr>
     <tr><td>core の試験</td><td class="ok">124 件 合格・FAIL 0・SKIP 0</td></tr>
-    <tr><td><code>check_docs.py</code></td><td class="ok">196 文書・553 相対リンク・切れ 0</td></tr>
+    <tr><td><code>check_docs.py</code></td><td class="ok">197 文書・554 相対リンク・切れ 0</td></tr>
     <tr><td>shell・JSON・Python の構文</td><td class="ok">すべて通る</td></tr>
-    <tr><td><code>handoff.py verify</code></td><td class="ok">510 ファイル（manifest は最後に作り直す）</td></tr>
+    <tr><td><code>handoff.py verify</code></td><td class="ok">514 ファイル（manifest を作り直した）</td></tr>
   </table>
 </section>
 
 <section class="slide" id="S08">
   <span class="tag">レビュー</span>
-  <h1>他のモデルに見てもらう</h1>
-  <p>差分を Mimo・Qwen・GLM に 1 つずつ渡し、指摘を直してから次へ進む</p>
+  <h1>他のモデルに見てもらう（未実施）</h1>
+  <p>差分を Mimo・Qwen・GLM に 1 つずつ渡す計画だったが、同時実行の上限（2 件）を別の作業が使っていて開始できなかった</p>
   <ul>
-    <li>見るのは、直した 2 ファイルと、その試験</li>
+    <li>代わりに親が差分を読み直し、索引の検査の穴（文中の S 番号で通る）を直した</li>
     <li>指摘は「再現する入力」があるものだけ採用する</li>
-    <li>最後に ponytail-review で、このセッション全体を読み直す</li>
+    <li>残り: Mimo → Qwen → GLM → ponytail-review。上限が空いたら渡す</li>
   </ul>
-  <p class="warn">結果はこのスライドに追記する</p>
+  <p class="warn">他のモデルのレビューは未実施</p>
 </section>
 
 <section class="slide" id="S09">

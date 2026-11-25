@@ -1,0 +1,100 @@
+diff --git a/doc/audit/2026-11-26-ponytail-audit.md b/doc/audit/2026-11-26-ponytail-audit.md
+index f658862..5e7e983 100644
+--- a/doc/audit/2026-11-26-ponytail-audit.md
++++ b/doc/audit/2026-11-26-ponytail-audit.md
+@@ -14,9 +14,9 @@
+ 
+ - `python3 scripts/validate_repository.py`: 直す前 **13 件** → 直した後 **0 件**（実リポジトリのルート）。
+ - `PYTHON=/usr/bin/python3 sh scripts/validate_all.sh`: **core 124 件 合格・FAIL 0・SKIP 0**。
+-- `python3 -I .claude/skills/session-docs/check_docs.py`: 文書 196・相対リンク 553・切れ **0**。
++- `python3 -I .claude/skills/session-docs/check_docs.py`: 文書 197・相対リンク 554・切れ **0**。
+ - `sh -n scripts/*.sh`、JSON の parse、`compileall`（scripts・src/Python・tests・.claude/hooks）: すべて通る。
+-- `python3 scripts/handoff.py verify`: 510 ファイル一致（S048 の最後に作り直す）。
++- `python3 scripts/handoff.py verify`: 514 ファイル一致（S048 の最後に作り直した）。
+ - 追跡ファイルの秘密の形（`ghp_`・`github_pat_`・`AKIA`・`sk-`・秘密鍵）と、私的 IP・`/home/<名前>` の `git grep`: 現在の追跡ファイルに 0 件（監査報告の中の説明用の文字列を除く）。
+ - セッション: `doc/sessions/S001〜S047` の 47 組に `slides.html` と `解説書.md`、`log/work/` に 47 枚、索引に 47 行。`log/sessions/` の 2 ファイルに 47 の S 番号がすべて出てくる。`save_session_log.py --check` は 2 件・取りこぼし 0 件。
+ - 前回の監査（[2026-11-19](2026-11-19-ponytail-audit.md)）の 13 件は、S032〜S047 の記録と現在のコードで、直っていることを確認した（伏せ字、handoff、FMI の cwd、Rust の NaN、スライドのキー、OpenFOAM の交換、`timeout-minutes` と鍵の指紋など）。個別の再現試験は前回の報告と各セッションの記録にある。
+@@ -45,4 +45,4 @@
+ - `mise run check` の `mise` 経由の実行（`.venv` が無いため、同じスクリプトを `PYTHON=/usr/bin/python3` で回した）。
+ - FMI・SSP・protocols・lang・Rust・OpenFOAM・preCICE の任意群（依存と実ツールが無い）。前回の CI の結果（run 44459563568、12 ジョブ成功）を事実として参照しただけで、今回は再実行していない。
+ - 実機（ESP32、BACnet、KNX）と実設備。
+-- 他モデル（Mimo・Qwen・GLM）による差分のレビュー: DeepAI Code の同時実行の上限（2 件）を別の作業のサブエージェントが使っていたため、開始できなかった。この報告は親の実行と静的検査にもとづく。
++- 他モデル（Mimo・Qwen・GLM）による差分のレビュー: DeepAI Code の同時実行の上限（2 件）を別の作業（`20261120_conclave`）のサブエージェントが使っていたため、6 回試して開始できなかった。この報告は親の実行と静的検査にもとづく。
+diff --git a/doc/sessions/S048-audit-pass/slides.html b/doc/sessions/S048-audit-pass/slides.html
+index c65e2be..1e986cd 100644
+--- a/doc/sessions/S048-audit-pass/slides.html
++++ b/doc/sessions/S048-audit-pass/slides.html
+@@ -94,22 +94,22 @@
+     <tr><th>検査</th><th>結果</th></tr>
+     <tr><td><code>scripts/validate_repository.py</code></td><td class="ok">0 件（直す前は 13 件）</td></tr>
+     <tr><td>core の試験</td><td class="ok">124 件 合格・FAIL 0・SKIP 0</td></tr>
+-    <tr><td><code>check_docs.py</code></td><td class="ok">196 文書・553 相対リンク・切れ 0</td></tr>
++    <tr><td><code>check_docs.py</code></td><td class="ok">197 文書・554 相対リンク・切れ 0</td></tr>
+     <tr><td>shell・JSON・Python の構文</td><td class="ok">すべて通る</td></tr>
+-    <tr><td><code>handoff.py verify</code></td><td class="ok">510 ファイル（manifest は最後に作り直す）</td></tr>
++    <tr><td><code>handoff.py verify</code></td><td class="ok">514 ファイル（manifest を作り直した）</td></tr>
+   </table>
+ </section>
+ 
+ <section class="slide" id="S08">
+   <span class="tag">レビュー</span>
+-  <h1>他のモデルに見てもらう</h1>
+-  <p>差分を Mimo・Qwen・GLM に 1 つずつ渡し、指摘を直してから次へ進む</p>
++  <h1>他のモデルに見てもらう（未実施）</h1>
++  <p>差分を Mimo・Qwen・GLM に 1 つずつ渡す計画だったが、同時実行の上限（2 件）を別の作業が使っていて開始できなかった</p>
+   <ul>
+-    <li>見るのは、直した 2 ファイルと、その試験</li>
++    <li>代わりに親が差分を読み直し、索引の検査の穴（文中の S 番号で通る）を直した</li>
+     <li>指摘は「再現する入力」があるものだけ採用する</li>
+-    <li>最後に ponytail-review で、このセッション全体を読み直す</li>
++    <li>残り: Mimo → Qwen → GLM → ponytail-review。上限が空いたら渡す</li>
+   </ul>
+-  <p class="warn">結果はこのスライドに追記する</p>
++  <p class="warn">他のモデルのレビューは未実施</p>
+ </section>
+ 
+ <section class="slide" id="S09">
+diff --git a/doc/sessions/S048-audit-pass/解説書.md b/doc/sessions/S048-audit-pass/解説書.md
+index 7bc810e..ecc5587 100644
+--- a/doc/sessions/S048-audit-pass/解説書.md
++++ b/doc/sessions/S048-audit-pass/解説書.md
+@@ -74,6 +74,8 @@ python3 -I .claude/skills/session-docs/check_docs.py
+ 
+ ## 5. 次回
+ 
++- 他のモデルのレビュー（Mimo・Qwen・GLM）と ponytail-review は、同時実行の上限のため未実施。空いたら `c58bf23..840d3e3` の差分を渡す。
++
+ - 本編の計画（[book.md](../../plan/book.md)）の P0 を渡す。図の共通部品、本文の数値とコードを結ぶ試験、章の型の検査。
+ - CI はこの環境にネットワークが無いため未確認。push の後に run を見る。
+ - このセッションの会話記録は、DeepSeek の環境に `save_session_log.py` のフックが無いため `log/sessions/` に自動では残らない。成果はこの解説書と作業記録に残す。
+diff --git a/log/work/2026-11-26-s048-audit-pass.md b/log/work/2026-11-26-s048-audit-pass.md
+index 2d17ec5..fae3d56 100644
+--- a/log/work/2026-11-26-s048-audit-pass.md
++++ b/log/work/2026-11-26-s048-audit-pass.md
+@@ -33,12 +33,12 @@
+ | `python3 scripts/validate_repository.py --root <main>` | 直す前 13 件 → 直した後 **0 件** |
+ | `python3 tests/test_repository_validation.py -v` | 6 件 OK（足した 2 件を含む） |
+ | `PYTHON=/usr/bin/python3 sh scripts/validate_all.sh` | **CORE: PASS=124 FAIL=0 SKIP=0** |
+-| `python3 -I .claude/skills/session-docs/check_docs.py` | 文書 196・相対リンク 553・切れ **0** |
++| `python3 -I .claude/skills/session-docs/check_docs.py` | 文書 197・相対リンク 554・切れ **0** |
+ | `sh -n scripts/*.sh` / JSON / `compileall` | すべて通る |
+-| `python3 scripts/handoff.py verify` | 510 ファイル一致（最後に作り直す） |
++| `python3 scripts/handoff.py verify` | 514 ファイル一致（最後に作り直した） |
+ | セッションの数 | 47 ディレクトリ（S001〜S047）・47 解説書・47 作業記録・それぞれ索引に行 |
+ | `log/sessions/` の S 番号 | 2 ファイルに 47 種すべて（欠け 0） |
+-| 追跡ファイル | 516 件 |
++| 追跡ファイル | 517 件 |
+ 
+ - 実リポジトリのルートで `validate_repository.py` を回し、`log/local/` の 13 件が消えることを確かめた。
+ - 足した試験は、除外を外す／索引の行を消すと落ちる（失敗する試験であることを確認）。
+@@ -47,7 +47,9 @@
+ 
+ ## レビュー
+ 
+-（他モデルのレビュー結果をここに追記する）
++- **他のモデルのレビューは未実施**。Mimo・Qwen・GLM のレビューは、DeepAI Code の同時実行の上限（2 件）を別の作業（`20261120_conclave`）のサブエージェントが使っていたため、2026-11-26 07:35 まで繰り返し試したが開始できなかった。
++- 代わりに親が差分を読み直し、索引の検査が文中の S 番号でも通ってしまう点を見つけて直した（`840d3e3`）。索引に S002 を文中で書いても、表の行が無ければ落ちることを試験で確かめた。
++- 上限が空いたら、`c58bf23..840d3e3` の差分を Mimo → Qwen → GLM の順に渡し、最後に ponytail-review を回す。
+ 
+ ## 残したこと
+ 
