@@ -1,6 +1,6 @@
 {
-  "git_base": "1cea248e4e1f82c1c9e77022429ff859316bec80",
-  "created_utc": "2026-11-19T05:09:21.417501+00:00",
+  "git_base": "16b23de5a625747c11d751f2141feaf5b3ac62fc",
+  "created_utc": "2026-11-25T22:35:10.191592+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 29702,
-      "sha256": "a7327c2f757e4e0e5fc17bf8667ed667923a6661f6147930ef0bce2104831122"
+      "size": 30135,
+      "sha256": "2e271fbbf8be5b3584c8d04e4e87c7555ad1940b054d7ab03a2d00be0b4ef4a3"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -583,14 +583,19 @@
       "sha256": "fadb4d7e8981e2415efedb844b37a661794923e943068e5c08df58125bbf264a"
     },
     {
+      "path": "doc/audit/2026-11-26-ponytail-audit.md",
+      "size": 5877,
+      "sha256": "89154e239a915796ef5c8593f1ceb31d967687806f39caf0e3ea49ff826df727"
+    },
+    {
       "path": "doc/plan/book.md",
       "size": 65340,
       "sha256": "6cd8d82c8fcf0ff047bffaab5acdba2a032ce3aa833336440ff76d723e0e61c6"
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 61758,
-      "sha256": "8fb6d3a0a4d137e1f6e91e8dc251431f18344f3686809b318bc7a9d652d053d3"
+      "size": 62318,
+      "sha256": "8a50034ee7dab4e3eec612b3edc9b0bd971805cd97ca3788d4cd36e83624b6e1"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -739,8 +744,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 20262,
-      "sha256": "9fe9209c1e82bb9c973c1203af1eac7c8689fe204d5424943a86837c79ddcae8"
+      "size": 20689,
+      "sha256": "2bc1c3f51752ad170e57c09d7938be2690f4af55f14de7589ae875b384c29488"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1218,6 +1223,16 @@
       "sha256": "ad624d65a57c0e1f71375f427d544cfbc4957219aa2002308a88c400ff18e248"
     },
     {
+      "path": "doc/sessions/S048-audit-pass/slides.html",
+      "size": 7542,
+      "sha256": "ff2aab569b0aa006a0d267e403293bd792086046dc385db25f2b2d3e5cd76ca4"
+    },
+    {
+      "path": "doc/sessions/S048-audit-pass/\u89e3\u8aac\u66f8.md",
+      "size": 5791,
+      "sha256": "352ac441dc914bec5d8a38686b7c2564e2b524103be50ce2ebe1ea47b2a2c399"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1538,6 +1553,11 @@
       "sha256": "aadcd374b296e96e7277e70f5dc4e3e7bf8c43db7de99b2a58ea7c422430f073"
     },
     {
+      "path": "log/work/2026-11-26-s048-audit-pass.md",
+      "size": 4067,
+      "sha256": "0d242942989639e60eb2b19ef40b05ae66a1dc069e2fe7c02072b29614f7729b"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1614,8 +1634,8 @@
     },
     {
       "path": "scripts/validate_repository.py",
-      "size": 5312,
-      "sha256": "cbd3d427b8f005adcf73efb90263684c4623ee31e43e76662f7e4f4a611abdc7"
+      "size": 6080,
+      "sha256": "70b581d8473dbff3af0a28ec42cdcd7bc942ea61b799c6bc8a5afdf1d2a637c8"
     },
     {
       "path": "slides/assets/MERMAID-LICENSE.txt",
@@ -2509,8 +2529,8 @@
     },
     {
       "path": "tests/test_repository_validation.py",
-      "size": 4735,
-      "sha256": "467f5151256b1c9a2f1d7ec64c1691619063d3ecd3801f67f551353a2d041664"
+      "size": 6901,
+      "sha256": "ca38456185fb43b20728aa055833c20cafe600dbddd7be7985ce388831af7aff"
     },
     {
       "path": "tests/test_repro_capstone.py",
