@@ -100,7 +100,7 @@ class RepositoryValidationTest(unittest.TestCase):
             (root / 'doc/sessions/S001-good/slides.html').write_text('<section class="slide"></section>', encoding='utf-8')
             (root / 'doc/sessions/S001-good/解説書.md').write_text('# S001\n', encoding='utf-8')
             (root / 'doc/sessions/S002-gap').mkdir(parents=True)
-            (root / 'doc/sessions/README.md').write_text('| S001 | x |\n', encoding='utf-8')
+            (root / 'doc/sessions/README.md').write_text('| S001 | x |\n\nS002 は次回\n', encoding='utf-8')
             proc = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_repository.py'), '--root', str(root)], capture_output=True, text=True)
             self.assertNotIn('S001-good', proc.stdout)
             self.assertIn('S002-gap: missing slides.html', proc.stdout)

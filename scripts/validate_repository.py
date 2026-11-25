@@ -2,6 +2,7 @@
 """Report structural and local-reference errors without changing the repository."""
 import argparse
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -87,11 +88,12 @@ def validate(root):
     if sessions.is_dir():
         index_path = sessions / 'README.md'
         index_text = index_path.read_text(encoding='utf-8') if index_path.is_file() else ''
+        listed = set(re.findall(r'^\|\s*(S[0-9]{3})\s*\|', index_text, re.M))
         for directory in sorted(p for p in sessions.glob('S[0-9][0-9][0-9]-*') if p.is_dir()):
             for name in ('slides.html', '解説書.md'):
                 if not (directory / name).is_file():
                     errors.append(f'{directory.relative_to(root)}: missing {name}')
-            if directory.name[:4] not in index_text:
+            if directory.name[:4] not in listed:
                 errors.append(f'{directory.relative_to(root)}: no row in doc/sessions/README.md')
     catalog = root / 'catalog/libraries.json'
     try:
