@@ -60,7 +60,7 @@ def parse_file(path):
 def validate(root):
     errors = []
     files = [p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.md', '.html', '.htm') and not SKIP.intersection(p.relative_to(root).parts) and not any(x.startswith('.venv') for x in p.relative_to(root).parts)
-             and p.relative_to(root).parts[:2] != ('log', 'sessions')]  # 会話の写し。中のパスは当時の文脈のもので、リンクとして検査しない
+             and p.relative_to(root).parts[:2] not in (('log', 'sessions'), ('log', 'local'))]  # 会話の写しとローカル記録。中のパスは当時の文脈のもので、リンクとして検査しない
     parsed = {p: parse_file(p) for p in files}
     chapters = list((root / 'book/chapters').glob('[0-9][0-9]-*.md'))
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
@@ -83,6 +83,16 @@ def validate(root):
                 errors.append(f'{path.relative_to(root)}: missing {ref}')
             elif url.fragment and target in parsed and unquote(url.fragment) not in parsed[target].ids:
                 errors.append(f'{path.relative_to(root)}: missing fragment {ref}')
+    sessions = root / 'doc/sessions'
+    if sessions.is_dir():
+        index_path = sessions / 'README.md'
+        index_text = index_path.read_text(encoding='utf-8') if index_path.is_file() else ''
+        for directory in sorted(p for p in sessions.glob('S[0-9][0-9][0-9]-*') if p.is_dir()):
+            for name in ('slides.html', '解説書.md'):
+                if not (directory / name).is_file():
+                    errors.append(f'{directory.relative_to(root)}: missing {name}')
+            if directory.name[:4] not in index_text:
+                errors.append(f'{directory.relative_to(root)}: no row in doc/sessions/README.md')
     catalog = root / 'catalog/libraries.json'
     try:
         entries = json.loads(catalog.read_text(encoding='utf-8'))
