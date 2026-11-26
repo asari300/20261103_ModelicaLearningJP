@@ -120,9 +120,20 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     xs = [v for s in prepared for v in s['x']]
     lo = min(values) if y_min is None else float(y_min)
     hi = max(values) if y_max is None else float(y_max)
+    explicit_y = y_min is not None and y_max is not None
+    if explicit_y and lo >= hi:
+        raise ValueError('y_min must be less than y_max')
     if hlines:
-        lo = min([lo] + [float(v) for v, _, _ in hlines])
-        hi = max([hi] + [float(v) for v, _, _ in hlines])
+        hline_values = [float(item[0]) for item in hlines]
+        if any(not math.isfinite(v) for v in hline_values):
+            raise ValueError('hlines values must be finite')
+        if explicit_y:
+            for value in hline_values:
+                if value < lo - 1e-9 or value > hi + 1e-9:
+                    raise ValueError('hlines value outside explicit y range')
+        else:
+            lo = min([lo] + hline_values)
+            hi = max([hi] + hline_values)
     if lo == hi:
         lo -= 1.0
         hi += 1.0
@@ -138,6 +149,8 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     y0, y1 = lo, hi
     x0 = min(xs) if x_min is None else float(x_min)
     x1 = max(xs) if x_max is None else float(x_max)
+    if x_min is not None and x_max is not None and x0 >= x1:
+        raise ValueError('x_min must be less than x_max')
     if x0 == x1:
         x0 -= 1.0
         x1 += 1.0
@@ -193,14 +206,30 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
             coords = ' '.join(f'{sx(x):.2f},{sy(y):.2f}' for x, y in pts)
             parts.append(f'<polyline points="{coords}" fill="none" stroke="{s["color"]}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="{s["dash"]}"/>')
     if hlines:
-        for value, label, dash in hlines:
+        labels = []
+        for item in hlines:
+            value, label, dash = item[:3]
+            label_dy = float(item[3]) if len(item) > 3 else -4.0
             value = float(value)
-            if not math.isfinite(value):
-                raise ValueError('hlines values must be finite')
             y = sy(value)
             parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{left + pw}" y2="{y:.2f}" stroke="#6b7785" stroke-width="1" stroke-dasharray="{dash}"/>')
             if label:
-                parts.append(f'<text x="{left + pw - 4}" y="{y - 4:.2f}" font-size="11" fill="#4a5563" text-anchor="end" {FONT}>{escape(_check_text(label, "hlines label"))}</text>')
+                labels.append((y + label_dy, _check_text(label, 'hlines label')))
+        used = []
+        for y, label in sorted(labels):
+            ly = y
+            for _ in range(20):
+                if all(abs(ly - other) >= 13 for other in used) and ly >= top + 10:
+                    break
+                ly -= 13
+            if ly < top + 10:
+                ly = top + 10
+                while any(abs(ly - other) < 13 for other in used):
+                    ly += 13
+            if ly > top + ph - 4:
+                raise ValueError('hlines labels do not fit')
+            used.append(ly)
+            parts.append(f'<text x="{left + pw - 4}" y="{ly:.2f}" font-size="11" fill="#4a5563" text-anchor="end" {FONT}>{escape(label)}</text>')
     for s in prepared:
         if s['kind'] != 'scatter':
             continue
@@ -210,6 +239,8 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     row = 0
     for s in prepared:
         item_width = 34 + 7 * len(s['name'])
+        if item_width > width - 22 - left:
+            raise ValueError('legend item does not fit above the plot')
         if cursor > left and cursor + item_width > width - 22:
             row += 1
             cursor = left

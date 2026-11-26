@@ -84,8 +84,50 @@ class SvgPlotTest(unittest.TestCase):
                 title='Auto', desc='Automatic range', x_label='x (-)', y_label='y (-)')
             points = root_of(path).find(SVG + 'polyline').get('points')
             ys = [float(pair.split(',')[1]) for pair in points.split()]
-            self.assertGreaterEqual(min(ys), 58)
-            self.assertLessEqual(max(ys), 354)
+            self.assertGreater(min(ys), 58)
+            self.assertLess(max(ys), 354)
+
+    def test_explicit_axis_ranges_reject_outside_reference_lines_and_reversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = dict(title='Bounds', desc='Explicit bounds', x_label='x (-)', y_label='y (-)')
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'outside.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    y_min=1, y_max=2, hlines=((3, 'outside', ''),), **base)
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'reversed_y.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    y_min=2, y_max=1, **base)
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'reversed_x.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    x_min=1, x_max=0, **base)
+
+    def test_first_legend_item_must_fit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'long_legend.svg',
+                    [{'name': 'x' * 80, 'x': [0, 1], 'y': [0, 1]}],
+                    title='Long', desc='One long legend item', x_label='x (-)', y_label='y (-)',
+                    width=320)
+
+    def test_reference_line_labels_are_stacked_without_overlap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'labels.svg'
+            svgplot.line_chart(
+                path, [{'name': 'y', 'x': [0, 1], 'y': [0, 1]}],
+                title='Labels', desc='Three close reference labels',
+                x_label='x (-)', y_label='y (-)',
+                hlines=((0.5, 'a', ''), (0.501, 'b', ''), (0.502, 'c', '')))
+            ys = sorted(float(node.get('y')) for node in root_of(path).iter(SVG + 'text')
+                        if node.get('fill') == '#4a5563')
+            self.assertEqual(len(ys), 3)
+            for lower, upper in zip(ys, ys[1:]):
+                self.assertGreaterEqual(upper - lower, 12.9)
 
     def test_legend_wraps_without_overlapping_and_reports_overflow(self):
         with tempfile.TemporaryDirectory() as tmp:

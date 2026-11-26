@@ -84,7 +84,7 @@ def build(out):
 
     low = SETPOINT - BAND
     high = SETPOINT + BAND
-    hlines = ((low, 'band low', ''), (SETPOINT, 'setpoint', '4 3'), (high, 'band high', ''))
+    hlines = ((low, 'band low', '', 12), (SETPOINT, '', '4 3', 0), (high, 'band high', '', -14))
     window = [t for t in times if t <= 14400]
     temp4 = [at(segs, t)[0] for t in window]
     svgplot.line_chart(

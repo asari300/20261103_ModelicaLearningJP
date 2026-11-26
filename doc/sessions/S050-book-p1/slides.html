@@ -57,7 +57,7 @@
     <tr><td>時定数</td><td>10000 s</td><td>定義どおり</td></tr>
     <tr><td>最初に切れるまで</td><td>2162.23 s</td><td>初期 290.15 K から</td></tr>
     <tr><td>片道の時間</td><td>666.91 s</td><td>上下の定常点が帯から等距離</td></tr>
-    <tr><td>1 日の切替</td><td>127 回</td><td class="ok">STATUS の 127 回と一致（S012 は ci.yml のラベル、時間窓は【未確認】）</td></tr>
+    <tr><td>1 日の切替</td><td>127 回</td><td class="ok">STATUS と手元の OMC で 127 回。10000 秒以降は 115 回（S012 の時間窓は【未確認】）</td></tr>
     <tr><td>電力量</td><td>36.8 kWh</td><td>3000 W × オン時間</td></tr>
   </table>
 </section>
@@ -81,21 +81,23 @@
     <tr><th>検査</th><th>結果</th></tr>
     <tr><td><code>build_figures.py --check</code></td><td class="ok">1 モジュール・4 ファイル・差分 0</td></tr>
     <tr><td>章の型（<code>test_book_shape</code>）</td><td class="ok">マーカーのある 1 章が合格</td></tr>
-    <tr><td>core</td><td class="ok">137 件（件数は変えず）</td></tr>
+    <tr><td>図の試験</td><td class="ok">18 件</td></tr>
+    <tr><td>core</td><td class="ok">147 件</td></tr>
     <tr><td><code>validate_repository.py</code></td><td class="ok">0 件</td></tr>
   </table>
 </section>
 
 <section class="slide" id="S08">
   <span class="tag">レビュー</span>
-  <h1>他のモデルのレビューは、まだ上限待ち</h1>
-  <p>Mimo → Qwen → GLM の 3 段と <code>ponytail-review</code> は、同時実行の上限（2 件）が別プロジェクトの作業で埋まっていて開始できなかった</p>
+  <h1>3 段のレビューと、手元の OpenModelica</h1>
   <ul>
-    <li>S048・S049 の差分は、上限が空いたら渡す</li>
-    <li>このセッションの差分も同じ 3 段に渡す</li>
-    <li>自分では <code>--check</code>・章の型・リンク・図の目視まで済ませた</li>
+    <li>Mimo: 8 件（時間窓、トークン境界、空の検査、古いデータなど）を修正</li>
+    <li>GLM: 8 件（明示軸の拡張、逆転軸、凡例幅、基準線ラベルの重なりなど）を修正</li>
+    <li>自己レビュー: 符号・指数の誤一致と散布点の重なりを修正</li>
+    <li>Qwen: 2 回とも 18 分で応答が返らず中断。結果は無い</li>
   </ul>
-  <p class="warn">他モデルのレビューは未実施</p>
+  <p>OpenModelica 1.27.2 + MSL 4.1.0 で RoomControl は 127 回、10000 秒以降 115 回</p>
+  <p class="warn">Qwen の結果は無い。GLM と自己レビューで差分全体を覆った</p>
 </section>
 
 <section class="slide" id="S09">

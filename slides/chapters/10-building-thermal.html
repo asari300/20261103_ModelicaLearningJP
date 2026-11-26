@@ -66,7 +66,7 @@
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>Modelica の <code>RoomControl</code> は OpenModelica 1.27.2 で CI の S012（<code>ci.yml</code> のコメントのラベル）が実行し、STATUS には 292.650〜293.650 K の帯で切替 127 回とだけ記録されています。時間窓は書かれていないため、86400 秒の 127 回と同じ窓かは【未確認】です。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。</p>
+<p>Modelica の <code>RoomControl</code> は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも実行でき、86400 秒で切替 127 回、10000 秒以降で 115 回、帯 292.650〜293.650 K を再現しました。CI の S012（<code>ci.yml</code> のコメントのラベル）は STATUS に帯と切替 127 回だけを記録し、run ID と時間窓は書いていません。手元の 86400 秒と同じ窓かは【未確認】です。</p>
 </section><section class="slide" id="slide-7" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/room-control/room_control.svg" alt="最初の4時間の室温と設定帯" /></p>
 <p>横軸は時間 s、縦軸は室温 K です。破線が設定値 293.15 K と帯の上下端、実線が室温です。最初の加熱は 290.15 K から 293.650 K まで約 2162 秒かかり、その後は約 667 秒ごとに上下します。</p>
 <p><img src="../../data/room-control/room_control_day.svg" alt="24時間の室温" /></p>
@@ -90,7 +90,7 @@ python3 -m unittest tests.test_book_figures -v
 </section><section class="slide" id="slide-11" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-11-26。</li>
 <li>室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。</li>
-<li>Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012 は <code>ci.yml</code> のコメントのラベル）の記録で、手元の再実行ではない。STATUS に S012 の表記と時間窓は無い【未確認】。</li>
+<li>Python の図はイベント間を解析解で進める。Modelica の <code>RoomControl</code> は手元の OpenModelica 1.27.2 と MSL 4.1.0 でも実行し、127 回と帯を再現した。CI の記録との時間窓の一致は【未確認】。STATUS に S012 の表記と時間窓は無い。</li>
 <li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（確認日 2026-11-26 UTC）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="09-fluid-media.html">前の章</a> <a href="11-buildings.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
