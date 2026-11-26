@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静�
 
 | タスク | 内容 |
 | --- | --- |
-| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S044・S045 の統合時は122件、2026-11-26 の S048 は124件）、`validate_repository.py`、伏せ字の規則 |
+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S044・S045 の統合時は122件、2026-11-26 の S048 は124件・S049 は137件）、`validate_repository.py`、伏せ字の規則 |
 | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
@@ -138,6 +138,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S046。午後のユーザーの判断（コミットの作者メールを noreply に、`Bash(/usr/bin/python3 -I -)` を不許可に、監査・レビューの既定を Sonnet / high に）を CLAUDE.md・`/finish-session`・計画・[ADR-0006](doc/adr/0006-subagent-defaults-author-email-python-allow.md) に反映した。run 44459563568 は 12 ジョブすべて成功し、S043 のミラーの切り替えが実際に動いた。履歴の個人のメールは書き換えていない。コードは変えていない。
 - 2026-11-19: S047。本編（`book/`）の作業計画を [doc/plan/book.md](doc/plan/book.md) に書いた（36 章の棚卸し、章の型、作業パッケージと波）。本文は変えていない。第 1 波は未着手。
 - 2026-11-26: S048。全体監査。`validate_repository.py` がコミットしない `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セット（スライド・解説書・索引）を検査に足した（core 122→124 件）。47 セッションの保存を確認。[解説書](doc/sessions/S048-audit-pass/解説書.md)。
+- 2026-11-26: S049。本編の骨格（P0）。SVG を標準ライブラリで作る `svgplot.py`、図を生成して `data/` とバイト比較する `build_figures.py`、本文の数値とコードを結ぶ `CLAIMS`・`RECORDED` の試験、章の型をマーカー式で見る試験を足した（core 124→137 件）。[解説書](doc/sessions/S049-book-p0/解説書.md)。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

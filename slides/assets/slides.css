@@ -5,3 +5,4 @@ header{position:relative;z-index:6}#toc a[aria-current]{font-weight:700;text-dec
 @media screen{.slide[hidden].mermaid-rendering{display:block;position:absolute;visibility:hidden;width:min(66rem,calc(100% - 2rem));top:0;left:-10000px}}
 @media screen and (max-width:600px){.mermaid svg{min-width:40rem}.mermaid::before{content:'図は横にスクロールできます →';display:block;font-size:.85rem}}
 @media print{body{font-size:12pt}code{font-size:1em}}
+.slide img{max-width:100%;height:auto;background:#fff}
