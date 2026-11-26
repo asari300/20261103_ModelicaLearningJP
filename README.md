@@ -139,6 +139,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-19: S047。本編（`book/`）の作業計画を [doc/plan/book.md](doc/plan/book.md) に書いた（36 章の棚卸し、章の型、作業パッケージと波）。本文は変えていない。第 1 波は未着手。
 - 2026-11-26: S048。全体監査。`validate_repository.py` がコミットしない `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セット（スライド・解説書・索引）を検査に足した（core 122→124 件）。47 セッションの保存を確認。[解説書](doc/sessions/S048-audit-pass/解説書.md)。
 - 2026-11-26: S049。本編の骨格（P0）。SVG を標準ライブラリで作る `svgplot.py`、図を生成して `data/` とバイト比較する `build_figures.py`、本文の数値とコードを結ぶ `CLAIMS`・`RECORDED` の試験、章の型をマーカー式で見る試験を足した（core 124→137 件）。[解説書](doc/sessions/S049-book-p0/解説書.md)。
+- 2026-11-26: S050。本編 P1。10 章を章の型（11 の H2）に組み直し、イベント間を解析解で解く `fig_room_control.py` と図 3 枚・CSV を足した。CI の 127 回・292.650〜293.650 K と一致し、演習 10 を 5 問にした（core は 137 件のまま）。[解説書](doc/sessions/S050-book-p1/解説書.md)。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

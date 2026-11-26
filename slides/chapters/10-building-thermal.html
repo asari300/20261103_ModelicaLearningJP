@@ -1,19 +1,96 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建物の熱と室温制御</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>建物の熱と室温制御</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">一室モデル</a></li><li><a href="#slide-3">外皮と時間尺度</a></li><li><a href="#slide-4">気象と内部負荷</a></li><li><a href="#slide-5">オンオフ制御</a></li><li><a href="#slide-6">パラメータと予測</a></li><li><a href="#slide-7">実行と期待結果</a></li><li><a href="#slide-8">限界と演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">FluidとMediaの基礎</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">ClaRa：蒸気とプラント</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>45分。08章の熱容量を室内に見立て、外皮・内部負荷・気象を加えるときの仮定を説明します。例は<a href="../../src/Modelica/ModelicaLearningJP/package.mo">RoomControl</a>です。</p>
-</section><section class="slide" id="slide-2" aria-label="一室モデル"><h2>一室モデル</h2><p>室温T [K]、外気温Tout [K]、熱容量C [J/K]、熱貫流G [W/K]とすると <code>C*der(T)=G*(Tout-T)+Q</code> です。Q [W]は暖房など室内に加わる熱です。</p>
-</section><section class="slide" id="slide-3" aria-label="外皮と時間尺度"><h2>外皮と時間尺度</h2><p>外皮の断熱性能をまとめたGが大きいほど、同じ温度差で外への損失は大きくなります。無暖房時の時定数C/G [s]は温度変化の速さの目安です。</p>
-</section><section class="slide" id="slide-4" aria-label="気象と内部負荷"><h2>気象と内部負荷</h2><p>外気温、日射、人や機器の発熱は時刻で変化します。提供例は外気一定、日射と内部負荷ゼロの簡略化です。実建物の予測に使う前に入力データと境界を拡張します。</p>
-</section><section class="slide" id="slide-5" aria-label="オンオフ制御"><h2>オンオフ制御</h2><p>設定値の上下0.5 Kに幅を持たせ、低温で加熱し高温で停止します。ヒステリシスは境界付近での頻繁な切替を抑えるためです。</p>
-<pre><code class="language-mermaid">stateDiagram-v2
-  [*] --&gt; Off
-  Off --&gt; On: T below setpoint - 0.5 K
-  On --&gt; Off: T above setpoint + 0.5 K
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建物の熱と室温制御</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>建物の熱と室温制御</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">一室モデルの原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例: 時定数と定常点</a></li><li><a href="#slide-5">構成図: サーモスタット</a></li><li><a href="#slide-6">実行</a></li><li><a href="#slide-7">期待結果と図の読み方</a></li><li><a href="#slide-8">よくある誤りと切り分け</a></li><li><a href="#slide-9">演習</a></li><li><a href="#slide-10">まとめと次の章</a></li><li><a href="#slide-11">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">FluidとMediaの基礎</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">ClaRa：蒸気とプラント</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>一室の熱収支から <code>C*der(T)=G*(Tout-T)+Q</code> を立て、各項が W になることを確かめられる。</li>
+<li>時定数 <code>C/G</code> と定常点 <code>Tout+Q/G</code> を手計算し、オンオフ制御の周期を説明できる。</li>
+<li>図の温度・設定帯・加熱の状態を読み、モデルの仮定と限界を述べられる。</li>
+</ul>
+<p>前提は <a href="08-basic-models.html">08 基礎モデル</a> の熱容量と <a href="05-numerics.html">05 数値解法</a> の一次遅れ。時間は 90 分。次は <a href="11-buildings.html">11 建物のモデル</a>。</p>
+</section><section class="slide" id="slide-2" aria-label="一室モデルの原理"><h2>一室モデルの原理</h2><p>建物の一室を、温度が一様な熱容量 C と、外気との熱のやり取りをまとめた熱コンダクタンス G で表します。室内に暖房などの熱 Q が加わるとき、室内の熱収支は「蓄熱の変化＝流入する熱−流出する熱」になります。外気温 Tout が室内より低ければ G*(Tout−T) は負になり、損失を表します。</p>
+<p>このモデルは、壁の層構造、窓、換気、湿度、日射、内部発熱を 1 つの C と G にまとめた簡略化です。室温を 1 点で代表させるので、上下温度差や部屋ごとの差は表せません。それでも、断熱性能と熱容量が室温の応答を決める様子を、手計算と図で確かめられます。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>室温</td>
+<td>K</td>
+</tr>
+<tr>
+<td>Tout</td>
+<td>外気温</td>
+<td>K</td>
+</tr>
+<tr>
+<td>C</td>
+<td>室の熱容量</td>
+<td>J/K</td>
+</tr>
+<tr>
+<td>G</td>
+<td>外皮の熱コンダクタンス</td>
+<td>W/K</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>室内に加わる熱（暖房）</td>
+<td>W</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>室内の熱収支を書きます。</p>
+<ol>
+<li>蓄熱の変化は <code>C*dT/dt</code>。単位は (J/K)*(K/s)=W。</li>
+<li>外気との熱流は <code>G*(Tout-T)</code>。単位は (W/K)*K=W。</li>
+<li>暖房の熱は Q。単位は W。</li>
+</ol>
+<p>両辺が W なので、次式が成り立ちます。</p>
+<pre><code class="language-text">C*dT/dt = G*(Tout - T) + Q
 </code></pre>
-<p>状態図は制御の概念を示します。初期温度が低ければモデルは初期時に暖房を有効にします。</p>
-</section><section class="slide" id="slide-6" aria-label="パラメータと予測"><h2>パラメータと予測</h2><p>C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測します。CI（OpenModelica 1.27.2、S012）で実行し、10000秒以降は292.65〜293.65 Kの帯で加熱と停止を繰り返すことを確かめました（グラフは未掲載）。Pythonの<a href="../../src/Python/examples/basics.py">RC比較</a>は一次遅れの別例です。</p>
-</section><section class="slide" id="slide-8" aria-label="限界と演習"><h2>限界と演習</h2><p>室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。<a href="../../book/exercises/10.md">演習10</a>で時定数を求めます。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照します。例はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行しました（本文参照）。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>気象と負荷を加えたときの収支例</h3>
-<p>一般化した一室式は <code>C*der(T)=G*(Tout-T)+Qheat+Qinternal+Qsolar</code>。Gは外皮全体の有効熱コンダクタンス[W/K]、Qは各熱流[W]です。仮に室温293.15 K、外気283.15 K、G=100 W/K、内部発熱500 W、日射200 W、暖房なしなら熱損失-1000 W、正味-300 Wです。C=1e6 J/Kならその瞬間の温度変化率は-0.0003 K/sです。瞬間値であり、外気や温度が変化しても一定の速度で冷えると予測してはいけません。</p>
-<p>これは手計算の拡張例で、収録 <code>RoomControl</code> の <code>Qinternal</code> と <code>Qsolar</code> はゼロ固定です。気象ファイル導入時は時刻・タイムゾーン・単位・日射の面方位、欠測の扱いを記録します。外皮の熱容量や換気、潜熱、日射の透過・遮蔽、空間温度差は現モデルに含まれず、実建物の設計値や省エネ効果の保証には使えません。</p>
+<p>Q が一定のとき、定常点は <code>Tss = Tout + Q/G</code>、時定数は <code>tau = C/G</code> です。初期温度 T0 から出発する解は <code>T(t) = Tss + (T0 - Tss)*exp(-t/tau)</code> で、時間とともに Tss に近づきます。ここで tau は温度差が 1/e になる時間で、応答の速さの目安です。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例: 時定数と定常点"><h2>数値例: 時定数と定常点</h2><p>C=1e6 J/K、G=100 W/K とします。時定数は <code>tau=1e6/100=10000</code> 秒です。外気 278.15 K、暖房 3000 W のとき、暖房を入れ続けた定常点は <code>278.15+3000/100=308.15</code> K、暖房を切った定常点は 278.15 K です。</p>
+<p>初期温度を 290.15 K とし、設定値 293.15 K、上下 0.5 K の帯（292.650〜293.650 K）でオンオフします。初期は設定値より低いので暖房はオンです。293.650 K に達するまでの時間は、上の解から <code>10000*ln((308.15-290.15)/(308.15-293.65))=2162.23</code> 秒です。</p>
+<p>その後は、暖房を切って 292.650 K まで冷える時間と、暖房を入れて 293.650 K まで温まる時間が、どちらも <code>10000*ln(15.5/14.5)=666.91</code> 秒になります。暖房時の定常点 308.15 K も、停止時の 278.15 K も、帯の中心 293.15 K から 15 K 離れているためです。1 日 86400 秒では、切替は 127 回、暖房の電力量は 36.8 kWh になります。</p>
+</section><section class="slide" id="slide-5" aria-label="構成図: サーモスタット"><h2>構成図: サーモスタット</h2><pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; On: T &lt; setpoint
+  On --&gt; Off: T &gt; 293.650 K
+  Off --&gt; On: T &lt; 292.650 K
+</code></pre>
+<p>初期温度 290.15 K では、初期化の式 <code>if initial() then T &lt; setpoint</code> により On から始まります。状態が変わるのは、室温が帯の外に出た瞬間だけです。境界の上で細かく切り替わらないよう、上下に 0.5 K の幅（ヒステリシス）を置いています。</p>
+</section><section class="slide" id="slide-6" aria-label="実行"><h2>実行</h2><p>図と CSV は、モデルと同じ式をイベント間で厳密に解く Python のモジュールから作ります。</p>
+<pre><code class="language-bash">python3 src/Python/figures/fig_room_control.py
+python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_book_figures -v
+</code></pre>
+<p>Modelica の <code>RoomControl</code> は OpenModelica 1.27.2 で CI の S012 が実行し、10000 秒以降は 292.650〜293.650 K の帯で切替 127 回と記録しました（<a href="../../doc/reports/STATUS.md">STATUS</a> の表）。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。</p>
+</section><section class="slide" id="slide-7" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/room-control/room_control.svg" alt="最初の4時間の室温と設定帯" /></p>
+<p>横軸は時間 s、縦軸は室温 K です。破線が設定値 293.15 K と帯の上下端、実線が室温です。最初の加熱は 290.15 K から 293.650 K まで約 2162 秒かかり、その後は約 667 秒ごとに上下します。</p>
+<p><img src="../../data/room-control/room_control_day.svg" alt="24時間の室温" /></p>
+<p>24 時間の図では、室温が帯の中を繰り返し、10000 秒以降の最小 292.650 K・最大 293.650 K に収まることを読みます。室温が帯を大きく外れる、片側に張り付く、周期が極端に短い場合は、符号・設定値・G の単位を疑います。</p>
+<p><img src="../../data/room-control/heater_state.svg" alt="加熱の状態" /></p>
+<p>加熱の状態は 1 がオン、0 がオフです。オンとオフの長さがほぼ同じなので、1 日の半分ほど暖房が入り、3000 W で 36.8 kWh になります。これは一定の外気温と一定の設定値での結果で、実際の気象や内部負荷を入れた値ではありません。</p>
+</section><section class="slide" id="slide-8" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>室温が上がり続ける: <code>G*(Tout-T)</code> の符号を逆にしている。外気が低いとき右辺が負になることを確かめる。</li>
+<li>境界でスイッチが暴れる: ヒステリシスを外している。<code>T &lt; setpoint</code> と <code>T &gt; setpoint</code> だけで切り替えると、離散イベントが連続する。</li>
+<li>時定数が 10 倍ずれる: C を kJ/K、Q を kW で混ぜている。C は J/K、G は W/K、Q は W にそろえる。</li>
+<li>初期温度が違う: <code>fixed=true</code> と <code>start</code> を確認する。初期化で暖房の初期状態が変わる。</li>
+<li>24 時間で帯を外れる: 途中の温度だけを見ている。10000 秒以降の最小・最大で確かめる。</li>
+</ul>
+</section><section class="slide" id="slide-9" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/10.md">演習 10</a> の「時定数」「定常点」「最初の停止」「周期と電力量」「単位の誤り」の 5 問。</p>
+</section><section class="slide" id="slide-10" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>一室モデルは <code>C*dT/dt=G*(Tout-T)+Q</code>。時定数は C/G、定常点は Tout+Q/G。</li>
+<li>オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯から等距離なら周期は対称になる。</li>
+<li>数値は図のモジュールと CI の記録に結び、仮定の外側（気象・換気・日射）は別に扱う。</li>
+</ul>
+<p>次は <a href="11-buildings.html">11 建物のモデル</a> で、壁の層や複数室への拡張を扱います。</p>
+</section><section class="slide" id="slide-11" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-11-26。</li>
+<li>室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。</li>
+<li>Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012）の記録で、手元の再実行ではない。</li>
+<li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（確認日 2026-11-26 UTC）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="09-fluid-media.html">前の章</a> <a href="11-buildings.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
