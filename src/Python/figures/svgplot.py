@@ -183,8 +183,7 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     for s in prepared:
         pts = list(zip(s['x'], s['y']))
         if s['kind'] == 'scatter':
-            for x, y in pts:
-                parts.append(f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="2.5" fill="{s["color"]}"/>')
+            continue
         elif s['kind'] == 'step':
             d = [f'M {sx(pts[0][0]):.2f} {sy(pts[0][1]):.2f}']
             for (px, py), (nx, ny) in zip(pts, pts[1:]):
@@ -202,6 +201,11 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
             parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{left + pw}" y2="{y:.2f}" stroke="#6b7785" stroke-width="1" stroke-dasharray="{dash}"/>')
             if label:
                 parts.append(f'<text x="{left + pw - 4}" y="{y - 4:.2f}" font-size="11" fill="#4a5563" text-anchor="end" {FONT}>{escape(_check_text(label, "hlines label"))}</text>')
+    for s in prepared:
+        if s['kind'] != 'scatter':
+            continue
+        for x, y in zip(s['x'], s['y']):
+            parts.append(f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="4" fill="{s["color"]}"/>')
     cursor = left
     row = 0
     for s in prepared:

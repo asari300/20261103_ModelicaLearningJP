@@ -103,6 +103,18 @@ class SvgPlotTest(unittest.TestCase):
                     title='Overflow', desc='Too many legend rows', x_label='x (-)', y_label='y (-)',
                     width=320)
 
+    def test_scatter_markers_are_drawn_above_reference_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'scatter.svg'
+            svgplot.line_chart(
+                path,
+                [{'name': 'line', 'x': [0, 1], 'y': [0, 1]},
+                 {'name': 'point', 'x': [0.5], 'y': [0.5], 'kind': 'scatter'}],
+                title='Scatter', desc='Marker above a reference line',
+                x_label='x (-)', y_label='y (-)', hlines=((0.5, 'limit', '7 4'),))
+            svg = path.read_text(encoding='utf-8')
+            self.assertGreater(svg.index('<circle'), svg.index('stroke="#6b7785"'))
+
     def test_non_ascii_svg_text_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
@@ -119,6 +131,8 @@ class HelperTest(unittest.TestCase):
     def test_claims_and_records_do_not_match_longer_numbers(self):
         self.assertEqual(bf.missing_claims(['127'], '1.27.2 and 127.0.0.1'), ['127'])
         self.assertEqual(bf.missing_claims(['14.6'], '14.64'), ['14.6'])
+        self.assertEqual(bf.missing_claims(['14.6'], '-14.6'), ['14.6'])
+        self.assertEqual(bf.missing_claims(['10'], '1e-10'), ['10'])
         self.assertEqual(bf.missing_claims(['127'], '切替127回'), [])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

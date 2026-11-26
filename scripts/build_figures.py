@@ -75,7 +75,7 @@ def build_module(module, out_dir):
 
 def contains_token(text, token):
     """True when token appears as a whole word, not inside 127.0.0.1 or 14.64."""
-    pattern = r'(?<![0-9A-Za-z.])' + re.escape(token) + r'(?![0-9A-Za-z.])'
+    pattern = r'(?<![0-9A-Za-z.+\-])' + re.escape(token) + r'(?![0-9A-Za-z.])'
     return re.search(pattern, text) is not None
 
 
