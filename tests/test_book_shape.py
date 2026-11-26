@@ -171,7 +171,7 @@ class ShapeTest(unittest.TestCase):
             if MARKER in path.read_text(encoding='utf-8'):
                 checked += 1
                 self.assertEqual(check_chapter(path), [], path.name)
-        self.assertGreaterEqual(checked, 0)
+        self.assertGreaterEqual(checked, 1)
 
 
 class MarkerCompatibilityTest(unittest.TestCase):

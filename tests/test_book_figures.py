@@ -6,6 +6,7 @@ import types
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -64,6 +65,98 @@ class SvgPlotTest(unittest.TestCase):
             points = root_of(path).find(SVG + 'polyline').get('points')
             self.assertLessEqual(len(points.split()), svgplot.MAX_POINTS + 2)
 
+    def test_axis_ticks_stay_inside_the_data_range(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'ticks.svg'
+            svgplot.line_chart(
+                path, [{'name': 'T', 'x': [0, 14400], 'y': [288, 295]}],
+                title='Ticks', desc='Ticks stay inside', x_label='time (s)', y_label='T (K)',
+                y_min=288, y_max=295)
+            texts = [(node.text or '') for node in root_of(path).iter(SVG + 'text')]
+            self.assertIn('14000', texts)
+            self.assertNotIn('16000', texts)
+
+    def test_automatic_y_range_keeps_points_inside_the_plot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'auto.svg'
+            svgplot.line_chart(
+                path, [{'name': 'y', 'x': [0, 1, 2], 'y': [1, 2, 3]}],
+                title='Auto', desc='Automatic range', x_label='x (-)', y_label='y (-)')
+            points = root_of(path).find(SVG + 'polyline').get('points')
+            ys = [float(pair.split(',')[1]) for pair in points.split()]
+            self.assertGreater(min(ys), 58)
+            self.assertLess(max(ys), 354)
+
+    def test_explicit_axis_ranges_reject_outside_reference_lines_and_reversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = dict(title='Bounds', desc='Explicit bounds', x_label='x (-)', y_label='y (-)')
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'outside.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    y_min=1, y_max=2, hlines=((3, 'outside', ''),), **base)
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'reversed_y.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    y_min=2, y_max=1, **base)
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'reversed_x.svg',
+                    [{'name': 'y', 'x': [0, 1], 'y': [1, 2]}],
+                    x_min=1, x_max=0, **base)
+
+    def test_first_legend_item_must_fit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'long_legend.svg',
+                    [{'name': 'x' * 80, 'x': [0, 1], 'y': [0, 1]}],
+                    title='Long', desc='One long legend item', x_label='x (-)', y_label='y (-)',
+                    width=320)
+
+    def test_reference_line_labels_are_stacked_without_overlap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'labels.svg'
+            svgplot.line_chart(
+                path, [{'name': 'y', 'x': [0, 1], 'y': [0, 1]}],
+                title='Labels', desc='Three close reference labels',
+                x_label='x (-)', y_label='y (-)',
+                hlines=((0.5, 'a', ''), (0.501, 'b', ''), (0.502, 'c', '')))
+            ys = sorted(float(node.get('y')) for node in root_of(path).iter(SVG + 'text')
+                        if node.get('fill') == '#4a5563')
+            self.assertEqual(len(ys), 3)
+            for lower, upper in zip(ys, ys[1:]):
+                self.assertGreaterEqual(upper - lower, 12.9)
+
+    def test_legend_wraps_without_overlapping_and_reports_overflow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'legend.svg'
+            series = [{'name': f'series_{i}', 'x': [0, 1], 'y': [i, i]} for i in range(6)]
+            svgplot.line_chart(path, series, title='Legend', desc='Six series',
+                               x_label='x (-)', y_label='y (-)', width=420)
+            rows = [float(node.get('y1')) for node in root_of(path).iter(SVG + 'line')
+                    if node.get('stroke-width') == '3']
+            self.assertGreaterEqual(len(set(rows)), 2)
+            with self.assertRaises(ValueError):
+                svgplot.line_chart(
+                    Path(tmp) / 'overflow.svg',
+                    [{'name': 'long_name_' + str(i) * 8, 'x': [0, 1], 'y': [0, 1]} for i in range(12)],
+                    title='Overflow', desc='Too many legend rows', x_label='x (-)', y_label='y (-)',
+                    width=320)
+
+    def test_scatter_markers_are_drawn_above_reference_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'scatter.svg'
+            svgplot.line_chart(
+                path,
+                [{'name': 'line', 'x': [0, 1], 'y': [0, 1]},
+                 {'name': 'point', 'x': [0.5], 'y': [0.5], 'kind': 'scatter'}],
+                title='Scatter', desc='Marker above a reference line',
+                x_label='x (-)', y_label='y (-)', hlines=((0.5, 'limit', '7 4'),))
+            svg = path.read_text(encoding='utf-8')
+            self.assertGreater(svg.index('<circle'), svg.index('stroke="#6b7785"'))
+
     def test_non_ascii_svg_text_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
@@ -76,6 +169,36 @@ class HelperTest(unittest.TestCase):
     def test_missing_claims_are_reported(self):
         self.assertEqual(bf.missing_claims(['a', 'b'], 'a and c'), ['b'])
         self.assertEqual(bf.missing_claims(['a'], 'a'), [])
+
+    def test_claims_and_records_do_not_match_longer_numbers(self):
+        self.assertEqual(bf.missing_claims(['127'], '1.27.2 and 127.0.0.1'), ['127'])
+        self.assertEqual(bf.missing_claims(['14.6'], '14.64'), ['14.6'])
+        self.assertEqual(bf.missing_claims(['14.6'], '-14.6'), ['14.6'])
+        self.assertEqual(bf.missing_claims(['10'], '1e-10'), ['10'])
+        self.assertEqual(bf.missing_claims(['127'], '切替127回'), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'doc').mkdir()
+            (root / 'doc/STATUS.md').write_text('OpenModelica 1.27.2 on 127.0.0.1\n', encoding='utf-8')
+            module = types.SimpleNamespace(RECORDED=[('127', 'doc/STATUS.md', 'S012')])
+            with mock.patch.object(bf, 'ROOT', root):
+                self.assertTrue(bf.recorded_errors(module))
+
+    def test_stale_data_files_are_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            produced = base / 'fresh'
+            target = base / 'data'
+            produced.mkdir()
+            target.mkdir()
+            (produced / 'a.svg').write_text('<svg/>', encoding='utf-8')
+            (target / 'a.svg').write_text('<svg/>', encoding='utf-8')
+            (target / 'old.csv').write_text('x\n', encoding='utf-8')
+            self.assertEqual(bf.stale_files(produced, target), ['old.csv'])
+
+    def test_check_fails_without_figure_modules(self):
+        with mock.patch.object(bf, 'discover', lambda: []), mock.patch('builtins.print'):
+            self.assertEqual(bf.check(), 1)
 
     def test_svg_with_script_or_missing_elements_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -101,6 +224,7 @@ class HelperTest(unittest.TestCase):
 class FigureRepositoryTest(unittest.TestCase):
     def test_every_figure_module_follows_the_contract(self):
         modules = bf.discover()
+        self.assertGreaterEqual(len(modules), 1)
         for path in modules:
             module = bf.load_module(path)
             self.assertEqual(bf.contract_errors(module), [], path.name)

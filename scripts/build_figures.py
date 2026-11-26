@@ -7,7 +7,7 @@ A figure module lives at src/Python/figures/fig_<topic>.py and defines:
     CHAPTERS  chapter and exercise files whose text must contain CLAIMS
     build(out_dir) -> dict of values used by CLAIMS
     CLAIMS(values) -> list of strings that must appear in CHAPTERS
-    RECORDED  optional [(string, path, run id)] copied from a CI record
+    RECORDED  optional [(string, path, run ID or session number)] copied from a CI record
 
     python3 scripts/build_figures.py          # write data/<topic>/
     python3 scripts/build_figures.py --check  # build in a temporary folder and compare bytes
@@ -73,8 +73,14 @@ def build_module(module, out_dir):
     return values
 
 
+def contains_token(text, token):
+    """True when token appears as a whole word, not inside 127.0.0.1 or 14.64."""
+    pattern = r'(?<![0-9A-Za-z.+\-])' + re.escape(token) + r'(?![0-9A-Za-z.])'
+    return re.search(pattern, text) is not None
+
+
 def missing_claims(claims, texts):
-    return [claim for claim in claims if claim not in texts]
+    return [claim for claim in claims if not contains_token(texts, claim)]
 
 
 def claim_errors(module, values):
@@ -97,7 +103,7 @@ def recorded_errors(module):
         path = ROOT / rel
         if not path.is_file():
             errors.append(f'RECORDED {rel}: file is missing')
-        elif string not in path.read_text(encoding='utf-8'):
+        elif not contains_token(path.read_text(encoding='utf-8'), string):
             errors.append(f'RECORDED {rel}: {string!r} (run {run}) is not in the record')
         elif not run.strip():
             errors.append(f'RECORDED {rel}: run id is empty')
@@ -128,9 +134,20 @@ def svg_errors(path):
     return errors
 
 
+def stale_files(produced_root, target):
+    """Files under target that the fresh build did not produce, as relative names."""
+    produced_root = Path(produced_root)
+    target = Path(target)
+    made = {p.relative_to(produced_root).as_posix() for p in produced_root.rglob('*') if p.is_file()}
+    have = {p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()} if target.is_dir() else set()
+    return sorted(have - made)
+
+
 def check():
     modules = discover()
     errors = []
+    if not modules:
+        errors.append('no figure modules found')
     files = 0
     differences = 0
     for path in modules:
@@ -157,6 +174,9 @@ def check():
                 elif source.read_bytes() != target.read_bytes():
                     differences += 1
                     errors.append(f'{path.name}: data/{module.TOPIC}/{rel} differs from a fresh build')
+            for rel in stale_files(out, ROOT / 'data' / module.TOPIC):
+                differences += 1
+                errors.append(f'{path.name}: data/{module.TOPIC}/{rel} is stale (not produced by build)')
             errors.extend(f'{path.name}: {error}' for error in claim_errors(module, values))
             errors.extend(f'{path.name}: {error}' for error in recorded_errors(module))
     for error in errors:

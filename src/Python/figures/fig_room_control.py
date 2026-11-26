@@ -84,7 +84,7 @@ def build(out):
 
     low = SETPOINT - BAND
     high = SETPOINT + BAND
-    hlines = ((low, 'band low', ''), (SETPOINT, 'setpoint', '4 3'), (high, 'band high', ''))
+    hlines = ((low, 'band low', '', 12), (SETPOINT, '', '4 3', 0), (high, 'band high', '', -14))
     window = [t for t in times if t <= 14400]
     temp4 = [at(segs, t)[0] for t in window]
     svgplot.line_chart(
@@ -130,7 +130,8 @@ def build(out):
 def CLAIMS(values):
     return [values['time_constant_s'], values['steady_on_k'], values['steady_off_k'],
             values['first_off_s'], values['half_period_s'], values['switches'],
-            values['band_low'], values['band_high']]
+            values['band_low'], values['band_high'], values['min_after_10000'],
+            values['max_after_10000'], values['energy_kwh']]
 
 
 if __name__ == '__main__':
