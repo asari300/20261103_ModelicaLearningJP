@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S050 建物熱の章（P1） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S050 建物熱の章（P1）">
+
+<section class="slide" id="S01">
+  <span class="tag">S050 · 2026-11-26 · 本編 P1</span>
+  <h1>一室モデルを、手計算と図で確かめる</h1>
+  <p class="lead">10 章を章の型に組み直し、イベント間を解析解で解く Python のモジュールを足した</p>
+  <div class="big">CI の <b>127 回</b>と帯 <b>292.650〜293.650 K</b> を、独立な計算で再現</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">数えた結果</span>
+  <h1>このセッションで変えたもの</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">11</span><span class="l">章の H2（旧 9 ＋ `###` 1）</span></div>
+    <div class="kpi"><span class="n">386</span><span class="l">スライド（+2 枚）</span></div>
+    <div class="kpi"><span class="n">4</span><span class="l">図と CSV（1 モジュール）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分・validation の誤り</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">課題</span>
+  <h1>章が薄く、数値の出どころが見えない</h1>
+  <table class="compact">
+    <tr><th>旧 10 章</th><th>影響</th></tr>
+    <tr><td>9 つの H2 と `###` 1 つ。1,399 字</td><td class="warn">スライドが長く、演習との対応が弱い</td></tr>
+    <tr><td>図が無く、「グラフは未掲載」</td><td class="warn">帯と周期を目で確かめられない</td></tr>
+    <tr><td>数値は CI の記録だけ</td><td class="warn">読者が同じ値を再計算できない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">方法</span>
+  <h1>イベント間だけを解析解で進める</h1>
+  <p>暖房のオン・オフが一定の区間では、式は一次遅れになる。区間の終わりを「帯の端に達する時刻」として解き、遷移のたびに状態を反転する</p>
+  <table class="compact">
+    <tr><th>量</th><th>式</th></tr>
+    <tr><td>時定数</td><td><code>C/G = 1e6/100 = 10000 s</code></td></tr>
+    <tr><td>定常点</td><td><code>Tout+Q/G</code>（暖房 308.15 K、停止 278.15 K）</td></tr>
+    <tr><td>遷移まで</td><td><code>tau*ln((Tss-T0)/(Tss-Tend))</code></td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">数値</span>
+  <h1>手計算と CI が一致した</h1>
+  <table class="compact">
+    <tr><th>量</th><th>値</th><th>照合</th></tr>
+    <tr><td>時定数</td><td>10000 s</td><td>定義どおり</td></tr>
+    <tr><td>最初に切れるまで</td><td>2162.23 s</td><td>初期 290.15 K から</td></tr>
+    <tr><td>片道の時間</td><td>666.91 s</td><td>上下の定常点が帯から等距離</td></tr>
+    <tr><td>1 日の切替</td><td>127 回</td><td class="ok">STATUS の CI（S012）と一致</td></tr>
+    <tr><td>電力量</td><td>36.8 kWh</td><td>3000 W × オン時間</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">図</span>
+  <h1>4 時間と 24 時間の室温、加熱の状態</h1>
+  <ul>
+    <li><code>room_control.svg</code>: 最初の 4 時間。設定値と帯の破線、室温の実線</li>
+    <li><code>room_control_day.svg</code>: 24 時間。帯の中を繰り返す</li>
+    <li><code>heater_state.svg</code>: 加熱の 0/1。オンとオフがほぼ同じ長さ</li>
+    <li><code>room_control.csv</code>: 10 秒刻み 8641 行</li>
+  </ul>
+  <p>図は <code>fig_room_control.py</code> から作り、<code>--check</code> が <code>data/</code> とバイト比較する</p>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">検査の結果</span>
+  <h1>数字で見る</h1>
+  <table class="compact">
+    <tr><th>検査</th><th>結果</th></tr>
+    <tr><td><code>build_figures.py --check</code></td><td class="ok">1 モジュール・4 ファイル・差分 0</td></tr>
+    <tr><td>章の型（<code>test_book_shape</code>）</td><td class="ok">マーカーのある 1 章が合格</td></tr>
+    <tr><td>core</td><td class="ok">137 件（件数は変えず）</td></tr>
+    <tr><td><code>validate_repository.py</code></td><td class="ok">0 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">レビュー</span>
+  <h1>他のモデルのレビューは、まだ上限待ち</h1>
+  <p>Mimo → Qwen → GLM の 3 段と <code>ponytail-review</code> は、同時実行の上限（2 件）が別プロジェクトの作業で埋まっていて開始できなかった</p>
+  <ul>
+    <li>S048・S049 の差分は、上限が空いたら渡す</li>
+    <li>このセッションの差分も同じ 3 段に渡す</li>
+    <li>自分では <code>--check</code>・章の型・リンク・図の目視まで済ませた</li>
+  </ul>
+  <p class="warn">他モデルのレビューは未実施</p>
+</section>
+
+<section class="slide" id="S09">
+  <span class="tag">次回</span>
+  <h1>残りの第 1b 波</h1>
+  <ul>
+    <li>P2 流体・P3 冷凍空調・P4 制御・P5 推定・P6 基礎の数値・P7 総合</li>
+    <li>各パッケージは <code>fig_&lt;topic&gt;.py</code> と <code>CLAIMS</code> を作り、本文を型に組み直す</li>
+    <li>レビューの上限が空いたら、先に S048〜S050 の 3 段を回す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

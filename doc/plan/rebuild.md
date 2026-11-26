@@ -213,6 +213,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-19 | S047 | 完了（main にマージ・push） | 本編の計画 [book.md](book.md)。棚卸し: 36 章 48,662 字（平均 1,352 字）、画像の埋め込み 0、mermaid 36、演習 92 問、他章へのリンク 1 行。パッケージ 16 個、波 1a・1b・2・3・4。`validate_repository.py` 0 errors、リンク切れ 0。`mise run check` は S047 では未実行（load average 24。別のリポジトリの作業による）。[セッション文書](../sessions/S047-book-plan/解説書.md) | 第 1 波（P0 骨格から）は未着手。所有者の判断 7 点は book.md の 8 節 |
 | 2026-11-26 | S048 | 完了（main にマージ） | 全体監査。`validate_repository.py` が `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セットと索引の検査を足した（core 122→124 件）。47 セッションの保存（スライド・解説書・作業記録・索引・`log/sessions/` の S 番号）を確認。[セッション文書](../sessions/S048-audit-pass/解説書.md) | 本編の P0 は次。CI と push はネットワークのある環境で未確認 |
 | 2026-11-26 | S049 | 完了（main にマージ） | 本編の骨格 P0。`svgplot.py`（4 種類の図、40 KB 上限、400 点への間引き）、`build_figures.py`（`--check` のバイト比較）、`test_book_figures.py`（8 件）、`test_book_shape.py`（5 件、章末マーカー式）、章の型の雛形と引き継ぎの雛形、`slides.css` の `img`、core に 2 本を登録（124→137）。[セッション文書](../sessions/S049-book-p0/解説書.md) | 第 1b 波（P1〜P7）は未着手。他のモデルのレビューは同時実行の上限で未実施 |
+| 2026-11-26 | S050 | 完了（main にマージ） | 本編 P1。10 章を 11 の H2 に組み直し、`fig_room_control.py`（イベント間の解析解）、図 3 枚と CSV、演習 10 の 5 問、`P1.md`。`svgplot` の空の `stroke-dasharray` を修正。[セッション文書](../sessions/S050-book-p1/解説書.md) | CI の 127 回・帯と一致。S012 の run ID と切替回数の数え方は【未確認】。第 1b 波の残りは未着手 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

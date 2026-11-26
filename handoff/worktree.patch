@@ -1,1468 +1,370 @@
 diff --git a/README.md b/README.md
-index f26a471..f65e1ba 100644
+index f65e1ba..18d21ee 100644
 --- a/README.md
 +++ b/README.md
-@@ -45,7 +45,7 @@ mise run check                        # core の試験・リポジトリの静
- 
- | タスク | 内容 |
- | --- | --- |
--| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S044・S045 の統合時は122件、2026-11-26 の S048 は124件）、`validate_repository.py`、伏せ字の規則 |
-+| `mise run check` | core の全試験（件数は出力の `CORE: PASS=` を見る。2026-11-19 の S044・S045 の統合時は122件、2026-11-26 の S048 は124件・S049 は137件）、`validate_repository.py`、伏せ字の規則 |
- | `mise run lang:test` | 5言語の例を `data/basics/basics.csv` と、5言語から呼ぶ熱FMU（Elixir・Gleam は NIF）を解析解と照合 |
- | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
- | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
-@@ -138,6 +138,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
- - 2026-11-19: S046。午後のユーザーの判断（コミットの作者メールを noreply に、`Bash(/usr/bin/python3 -I -)` を不許可に、監査・レビューの既定を Sonnet / high に）を CLAUDE.md・`/finish-session`・計画・[ADR-0006](doc/adr/0006-subagent-defaults-author-email-python-allow.md) に反映した。run 44459563568 は 12 ジョブすべて成功し、S043 のミラーの切り替えが実際に動いた。履歴の個人のメールは書き換えていない。コードは変えていない。
+@@ -139,6 +139,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
  - 2026-11-19: S047。本編（`book/`）の作業計画を [doc/plan/book.md](doc/plan/book.md) に書いた（36 章の棚卸し、章の型、作業パッケージと波）。本文は変えていない。第 1 波は未着手。
  - 2026-11-26: S048。全体監査。`validate_repository.py` がコミットしない `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セット（スライド・解説書・索引）を検査に足した（core 122→124 件）。47 セッションの保存を確認。[解説書](doc/sessions/S048-audit-pass/解説書.md)。
-+- 2026-11-26: S049。本編の骨格（P0）。SVG を標準ライブラリで作る `svgplot.py`、図を生成して `data/` とバイト比較する `build_figures.py`、本文の数値とコードを結ぶ `CLAIMS`・`RECORDED` の試験、章の型をマーカー式で見る試験を足した（core 124→137 件）。[解説書](doc/sessions/S049-book-p0/解説書.md)。
+ - 2026-11-26: S049。本編の骨格（P0）。SVG を標準ライブラリで作る `svgplot.py`、図を生成して `data/` とバイト比較する `build_figures.py`、本文の数値とコードを結ぶ `CLAIMS`・`RECORDED` の試験、章の型をマーカー式で見る試験を足した（core 124→137 件）。[解説書](doc/sessions/S049-book-p0/解説書.md)。
++- 2026-11-26: S050。本編 P1。10 章を章の型（11 の H2）に組み直し、イベント間を解析解で解く `fig_room_control.py` と図 3 枚・CSV を足した。CI の 127 回・292.650〜293.650 K と一致し、演習 10 を 5 問にした（core は 137 件のまま）。[解説書](doc/sessions/S050-book-p1/解説書.md)。
  - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
  
  ## 再生成と任意の検証
-diff --git a/doc/plan/book-chapter-template.md b/doc/plan/book-chapter-template.md
-new file mode 100644
-index 0000000..5a58232
---- /dev/null
-+++ b/doc/plan/book-chapter-template.md
-@@ -0,0 +1,146 @@
-+# 章の型（v2）と書き方
-+
-+- 正本: [book.md](book.md) の 4 節・5 節。この文書は、章を書き直すときの作業用の写し
-+- 対象: 第 1〜3 波で厚くする章。**マーカーを置いた章だけ**が `tests/test_book_shape.py` の検査を受ける
-+- 数字は [book.md](book.md) の 2 節と同じ数え方。推測は【推測】と書く
-+
-+## 1. 章の骨格
-+
-+見出しは `##` だけを使う（`###` はスライドにならず、直前の枚が長くなる）。目安は 11〜14 枚、1 枚 100〜900 字。
-+
-+| # | H2（先頭の語） | 分量 | 書くこと |
-+| --- | --- | --- | --- |
-+| 1 | 学習目標・前提・時間 | 150〜250 字 | 測れる動詞の目標 2〜3 個、前提の章へのリンク、時間（分）、次の章へのリンク |
-+| 2 | 原理 | 400〜700 字 | 概念を 4〜6 文。変数表（記号・意味・単位）。式はコード書式か平文 |
-+| 3 | 式の導出と単位の確認 | 300〜600 字 | 保存則から式まで番号つき。各項が同じ次元（例 W）になる確認 |
-+| 4 | 数値例 | 300〜600 字 | 与える値 → 手計算 → 結果 → 妥当性。**同じ値を図のモジュールが出す** |
-+| 5 | 構成図 | mermaid 1 つ以上＋説明 100〜200 字 | 章固有の図。汎用の定型図にしない |
-+| 6 | 実行 | コマンド 1〜3 本 | リポジトリ直下から動く。`tests/test_book_commands.py` が実在を見る |
-+| 7 | 期待結果と図の読み方 | 図 1〜2＋200〜400 字 | `![説明](../../data/<topic>/<name>.svg)`、軸・単位・合格の目安、結果の区分 |
-+| 8 | よくある誤りと切り分け | 200〜400 字 | 症状 → 原因 → 確かめるコマンドを 3 件前後 |
-+| 9 | 演習 | 100〜200 字 | 演習ファイルへのリンクと問の題名の一覧 |
-+| 10 | まとめと次の章 | 100〜200 字 | 3 点のまとめ、前後の章へのリンク |
-+| 11 | 制約と出典 | 可変 | 確認日、版、【未確認】の一覧、`[n] URL（確認日）` |
-+
-+章の最後は Sources ではなく「制約と出典」。`book/chapters/` には章だけを置き、ファイル名は `NN-<slug>.md` のまま変えない。
-+
-+## 2. 雛形
-+
-+``````markdown
-+# 10 建物の熱
-+
+diff --git a/book/chapters/10-building-thermal.md b/book/chapters/10-building-thermal.md
+index 615cce0..81da1d8 100644
+--- a/book/chapters/10-building-thermal.md
++++ b/book/chapters/10-building-thermal.md
+@@ -1,42 +1,113 @@
+ # 建物の熱と室温制御
+ 
+-## 目標と前提
+-45分。08章の熱容量を室内に見立て、外皮・内部負荷・気象を加えるときの仮定を説明します。例は[RoomControl](../../src/Modelica/ModelicaLearningJP/package.mo)です。
 +## 学習目標・前提・時間
+ 
+-## 一室モデル
+-室温T [K]、外気温Tout [K]、熱容量C [J/K]、熱貫流G [W/K]とすると `C*der(T)=G*(Tout-T)+Q` です。Q [W]は暖房など室内に加わる熱です。
++- 一室の熱収支から `C*der(T)=G*(Tout-T)+Q` を立て、各項が W になることを確かめられる。
++- 時定数 `C/G` と定常点 `Tout+Q/G` を手計算し、オンオフ制御の周期を説明できる。
++- 図の温度・設定帯・加熱の状態を読み、モデルの仮定と限界を述べられる。
+ 
+-## 外皮と時間尺度
+-外皮の断熱性能をまとめたGが大きいほど、同じ温度差で外への損失は大きくなります。無暖房時の時定数C/G [s]は温度変化の速さの目安です。
++前提は [08 基礎モデル](08-basic-models.md) の熱容量と [05 数値解法](05-numerics.md) の一次遅れ。時間は 90 分。次は [11 建物のモデル](11-buildings.md)。
+ 
+-## 気象と内部負荷
+-外気温、日射、人や機器の発熱は時刻で変化します。提供例は外気一定、日射と内部負荷ゼロの簡略化です。実建物の予測に使う前に入力データと境界を拡張します。
++## 一室モデルの原理
+ 
+-## オンオフ制御
+-設定値の上下0.5 Kに幅を持たせ、低温で加熱し高温で停止します。ヒステリシスは境界付近での頻繁な切替を抑えるためです。
++建物の一室を、温度が一様な熱容量 C と、外気との熱のやり取りをまとめた熱コンダクタンス G で表します。室内に暖房などの熱 Q が加わるとき、室内の熱収支は「蓄熱の変化＝流入する熱−流出する熱」になります。外気温 Tout が室内より低ければ G*(Tout−T) は負になり、損失を表します。
 +
-+- 目標: 1R1C の式を立て、時定数と定常点を計算できる。
-+- 前提: [05](05-numerics.md) の常微分方程式、[08](08-basic-models.md) の熱容量。
-+- 時間: 90 分。次は [11](11-buildings.md)。
-+
-+## 原理
-+
-+（4〜6 文）
++このモデルは、壁の層構造、窓、換気、湿度、日射、内部発熱を 1 つの C と G にまとめた簡略化です。室温を 1 点で代表させるので、上下温度差や部屋ごとの差は表せません。それでも、断熱性能と熱容量が室温の応答を決める様子を、手計算と図で確かめられます。
 +
 +| 記号 | 意味 | 単位 |
 +| --- | --- | --- |
-+| C | 熱容量 | J/K |
++| T | 室温 | K |
++| Tout | 外気温 | K |
++| C | 室の熱容量 | J/K |
++| G | 外皮の熱コンダクタンス | W/K |
++| Q | 室内に加わる熱（暖房） | W |
 +
 +## 式の導出と単位の確認
 +
-+1. 室内の熱収支を書く。
-+2. 各項が W であることを確かめる。
++室内の熱収支を書きます。
 +
-+## 数値例
++1. 蓄熱の変化は `C*dT/dt`。単位は (J/K)*(K/s)=W。
++2. 外気との熱流は `G*(Tout-T)`。単位は (W/K)*K=W。
++3. 暖房の熱は Q。単位は W。
 +
-+（与える値 → 手計算 → 結果 → 妥当性）
++両辺が W なので、次式が成り立ちます。
 +
-+## 構成図
-+
-+```mermaid
-+flowchart LR
-+  Out[外気] -->|G| Room[室内]
-+  Heat[加熱] --> Room
++```text
++C*dT/dt = G*(Tout - T) + Q
 +```
++
++Q が一定のとき、定常点は `Tss = Tout + Q/G`、時定数は `tau = C/G` です。初期温度 T0 から出発する解は `T(t) = Tss + (T0 - Tss)*exp(-t/tau)` で、時間とともに Tss に近づきます。ここで tau は温度差が 1/e になる時間で、応答の速さの目安です。
++
++## 数値例: 時定数と定常点
++
++C=1e6 J/K、G=100 W/K とします。時定数は `tau=1e6/100=10000` 秒です。外気 278.15 K、暖房 3000 W のとき、暖房を入れ続けた定常点は `278.15+3000/100=308.15` K、暖房を切った定常点は 278.15 K です。
++
++初期温度を 290.15 K とし、設定値 293.15 K、上下 0.5 K の帯（292.650〜293.650 K）でオンオフします。初期は設定値より低いので暖房はオンです。293.650 K に達するまでの時間は、上の解から `10000*ln((308.15-290.15)/(308.15-293.65))=2162.23` 秒です。
++
++その後は、暖房を切って 292.650 K まで冷える時間と、暖房を入れて 293.650 K まで温まる時間が、どちらも `10000*ln(15.5/14.5)=666.91` 秒になります。暖房時の定常点 308.15 K も、停止時の 278.15 K も、帯の中心 293.15 K から 15 K 離れているためです。1 日 86400 秒では、切替は 127 回、暖房の電力量は 36.8 kWh になります。
++
++## 構成図: サーモスタット
+ 
+ ```mermaid
+ stateDiagram-v2
+-  [*] --> Off
+-  Off --> On: T below setpoint - 0.5 K
+-  On --> Off: T above setpoint + 0.5 K
++  [*] --> On: T < setpoint
++  On --> Off: T > 293.650 K
++  Off --> On: T < 292.650 K
++```
++
++初期温度 290.15 K では、初期化の式 `if initial() then T < setpoint` により On から始まります。状態が変わるのは、室温が帯の外に出た瞬間だけです。境界の上で細かく切り替わらないよう、上下に 0.5 K の幅（ヒステリシス）を置いています。
 +
 +## 実行
 +
++図と CSV は、モデルと同じ式をイベント間で厳密に解く Python のモジュールから作ります。
++
 +```bash
 +python3 src/Python/figures/fig_room_control.py
-+```
++python3 scripts/build_figures.py --check
++python3 -m unittest tests.test_book_figures -v
+ ```
+ 
+-状態図は制御の概念を示します。初期温度が低ければモデルは初期時に暖房を有効にします。
++Modelica の `RoomControl` は OpenModelica 1.27.2 で CI の S012 が実行し、10000 秒以降は 292.650〜293.650 K の帯で切替 127 回と記録しました（[STATUS](../../doc/reports/STATUS.md) の表）。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。
 +
 +## 期待結果と図の読み方
 +
-+![室内温度と加熱の状態](../../data/room-control/room_control.svg)
++![最初の4時間の室温と設定帯](../../data/room-control/room_control.svg)
 +
-+（何を見る図か、軸と単位、合格の目安。結果の区分も書く）
++横軸は時間 s、縦軸は室温 K です。破線が設定値 293.15 K と帯の上下端、実線が室温です。最初の加熱は 290.15 K から 293.650 K まで約 2162 秒かかり、その後は約 667 秒ごとに上下します。
++
++![24時間の室温](../../data/room-control/room_control_day.svg)
++
++24 時間の図では、室温が帯の中を繰り返し、10000 秒以降の最小 292.650 K・最大 293.650 K に収まることを読みます。室温が帯を大きく外れる、片側に張り付く、周期が極端に短い場合は、符号・設定値・G の単位を疑います。
++
++![加熱の状態](../../data/room-control/heater_state.svg)
++
++加熱の状態は 1 がオン、0 がオフです。オンとオフの長さがほぼ同じなので、1 日の半分ほど暖房が入り、3000 W で 36.8 kWh になります。これは一定の外気温と一定の設定値での結果で、実際の気象や内部負荷を入れた値ではありません。
 +
 +## よくある誤りと切り分け
 +
-+- 症状: 温度が下がり続ける。原因: 流入の符号。確認: `...`。
++- 室温が上がり続ける: `G*(Tout-T)` の符号を逆にしている。外気が低いとき右辺が負になることを確かめる。
++- 境界でスイッチが暴れる: ヒステリシスを外している。`T < setpoint` と `T > setpoint` だけで切り替えると、離散イベントが連続する。
++- 時定数が 10 倍ずれる: C を kJ/K、Q を kW で混ぜている。C は J/K、G は W/K、Q は W にそろえる。
++- 初期温度が違う: `fixed=true` と `start` を確認する。初期化で暖房の初期状態が変わる。
++- 24 時間で帯を外れる: 途中の温度だけを見ている。10000 秒以降の最小・最大で確かめる。
 +
 +## 演習
 +
-+[演習 10](../exercises/10.md) の「時定数」「定常点」「周期」「QMax」「単位の誤り」。
-+
++[演習 10](../exercises/10.md) の「時定数」「定常点」「最初の停止」「周期と電力量」「単位の誤り」の 5 問。
+ 
+-## パラメータと予測
+-C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。
 +## まとめと次の章
-+
-+（3 点）
-+
+ 
+-## 実行と期待結果
+-OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測します。CI（OpenModelica 1.27.2、S012）で実行し、10000秒以降は292.65〜293.65 Kの帯で加熱と停止を繰り返すことを確かめました（グラフは未掲載）。Pythonの[RC比較](../../src/Python/examples/basics.py)は一次遅れの別例です。
++- 一室モデルは `C*dT/dt=G*(Tout-T)+Q`。時定数は C/G、定常点は Tout+Q/G。
++- オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯から等距離なら周期は対称になる。
++- 数値は図のモジュールと CI の記録に結び、仮定の外側（気象・換気・日射）は別に扱う。
+ 
+-## 限界と演習
+-室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。[演習10](../exercises/10.md)で時定数を求めます。
++次は [11 建物のモデル](11-buildings.md) で、壁の層や複数室への拡張を扱います。
+ 
+-## 版と出典
+-確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照します。例はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行しました（本文参照）。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
 +## 制約と出典
-+
-+- 確認日: 2026-11-26
-+- 版: Modelica 4.0.0、MSL 4.0.0
-+- [1] https://example.org/ （確認日 2026-11-26 UTC）
-+``````
-+
-+## 3. 数値と図の約束
-+
-+本文の数値は、`src/Python/figures/fig_<topic>.py` の出力か CI の記録だけから書く。
-+
-+- モジュールは `TOPIC`、`CHAPTERS`、`build(out_dir) -> dict`、`CLAIMS(values) -> list[str]` を持つ。
-+- CI から転記した値は `RECORDED = [(文字列, 記録の path, run ID)]` に置く。本文には run ID か S 番号を添える。
-+- `python3 scripts/build_figures.py` で `data/<topic>/` を作り、`--check` でバイト一致を確かめる。
-+- SVG は `svgplot.py` の `line_chart`・`step_chart`・`bar_chart`・`scatter_chart` で作る。文字は ASCII、色と線種を併用する。
-+- 図の説明は本文に書き、`![説明](...)` の alt にも何の図かを書く。
-+- Python の別実装を OpenModelica・FMU・CFD の成功と書かない。「実行した」「合成 fixture」「loopback」「未実行」を分ける。
-+
-+## 4. 置いてはいけないもの
-+
-+- 生の HTML、`<br/>`（26 章の既存使用を除く）、`style=`、外部 CDN
-+- LaTeX（スライドに数式の描画が無い）。式は `C*der(T)=...` のようなコード書式か平文
-+- 定型文: 「矢印は情報・エネルギーまたは作業の関係を示す」「期待結果は境界条件と版を記した」「入力と出力の対応を保つため」「根拠と単位を説明できたかを評価する」「ヒント：上の境界と式に戻り」
-+- 手で書いた SVG の座標・数値。図は必ずコードから作る
-+- 他の章の見出しへの `#` リンク。他の章へはファイル名だけで張る
-+
-+## 5. マーカーと検査
-+
-+書き直した章の末尾（最後の空行の前）に、次の 1 行を置く。Markdown のリンク参照定義なので画面には出ない。
-+
-+```text
+ 
+-### 気象と負荷を加えたときの収支例
+-一般化した一室式は `C*der(T)=G*(Tout-T)+Qheat+Qinternal+Qsolar`。Gは外皮全体の有効熱コンダクタンス[W/K]、Qは各熱流[W]です。仮に室温293.15 K、外気283.15 K、G=100 W/K、内部発熱500 W、日射200 W、暖房なしなら熱損失-1000 W、正味-300 Wです。C=1e6 J/Kならその瞬間の温度変化率は-0.0003 K/sです。瞬間値であり、外気や温度が変化しても一定の速度で冷えると予測してはいけません。
++- 確認日: 2026-11-26。
++- 室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。
++- Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012）の記録で、手元の再実行ではない。
++- [1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（確認日 2026-11-26 UTC）。
+ 
+-これは手計算の拡張例で、収録 `RoomControl` の `Qinternal` と `Qsolar` はゼロ固定です。気象ファイル導入時は時刻・タイムゾーン・単位・日射の面方位、欠測の扱いを記録します。外皮の熱容量や換気、潜熱、日射の透過・遮蔽、空間温度差は現モデルに含まれず、実建物の設計値や省エネ効果の保証には使えません。
 +[//]: # (chapter-type: v2)
-+```
+diff --git a/book/exercises/10.md b/book/exercises/10.md
+index 3c13738..9f5d225 100644
+--- a/book/exercises/10.md
++++ b/book/exercises/10.md
+@@ -1,19 +1,50 @@
+ # 演習10 建物熱
+ 
+-## 問題
+-C=1e6 J/K、G=100 W/Kの無暖房時の時定数と、一定外気という仮定の限界を答えます。
++C=1e6 J/K、G=100 W/K、外気 278.15 K、暖房 3000 W、設定値 293.15 K、帯 ±0.5 K、初期室温 290.15 K とする。
 +
-+`tests/test_book_shape.py` は、この行がある章だけを次で検査する。
++## 問題1 時定数と暖房時の定常点
 +
-+- H2 が 11 以上、mermaid が 1 以上
-+- 「学習目標」「数値例」「実行」「期待結果」「演習」「制約と出典」で始まる H2 がある
-+- 最後の H2 が「制約と出典」
-+- `![` の参照先が実在する
-+- 定型文が無い
-+- 対応する演習ファイルの問が 4 以上
++時定数 C/G と、暖房を入れ続けたときの定常室温を求めよ。
 +
-+マーカーは `build_slides.py` と `validate_repository.py` の出力を変えない（試験が実際に比べている）。
++## 問題2 停止時の定常点と初期状態
 +
-+## 6. 書き終えたときの検査
++暖房を切ったときの定常室温と、初期状態で暖房がオンかオフかを答えよ。
 +
-+リポジトリ直下で実行する。件数は出力から読み、作業記録に書く。
++## 問題3 最初に暖房が切れるまで
 +
-+```bash
-+python3 -m unittest tests.test_book_figures tests.test_book_shape tests.test_book_commands -v
-+python3 scripts/build_figures.py --check
-+python3 scripts/validate_repository.py
-+python3 scripts/build_slides.py --source book/chapters --output /var/tmp/slides-check
-+python3 ~/.agents/skills/yomiyasu/scripts/yomiyasu_lint.py book/chapters/<file>.md
-+```
++初期から最初に暖房が切れるまでの時間を求めよ。
 +
-+- H2 が 11〜14 か、1 枚が 900 字を超えていないか
-+- 演習の問が 4 以上（重み A は 5 以上）
-+- 用語・出典・【未確認】を `doc/plan/book-handoff/P<N>.md` に残したか
-diff --git a/doc/plan/book-handoff/_TEMPLATE.md b/doc/plan/book-handoff/_TEMPLATE.md
-new file mode 100644
-index 0000000..46083fe
---- /dev/null
-+++ b/doc/plan/book-handoff/_TEMPLATE.md
-@@ -0,0 +1,47 @@
-+# P<N> 引き継ぎ（章名）
++## 問題4 周期と電力量
 +
-+- パッケージ: P<N>
-+- 作業日: YYYY-MM-DD
-+- 対象: `book/chapters/...`、`book/exercises/...`、`src/Python/figures/...`、`data/...`
++帯の下端から上端まで温まる時間と、上端から下端まで冷える時間を比べ、1 日の切替回数と暖房の電力量の概算を求めよ。
 +
-+## 1. 用語の追加
++## 問題5 単位の誤り
 +
-+| 用語 | 定義（1〜2 文） | 初出の章 |
-+| --- | --- | --- |
-+|  |  |  |
++C を kJ/K、Q を kW で与えると、時定数と定常室温がどうなるか。単位のそろえ方を説明せよ。
+ 
+ ## ヒント
+-時定数はC/Gです。実際の外気は一日を通じ一定でしょうか。
 +
-+## 2. 出典の追加
++- 時定数は C/G、定常点は Tout+Q/G。
++- 一次遅れの解は `T(t)=Tss+(T0-Tss)*exp(-t/tau)`。
++- 帯の上下端と、暖房オン・オフそれぞれの定常点との距離を比べる。
++- 1 kJ/K = 1000 J/K、1 kW = 1000 W。
+ 
+ ## 解答例
+-10000秒です。現実には外気温、日射、内部発熱などが変わり、一室一温度の仮定も空間差を表せません。
 +
-+| 番号案 | URL | 確認日 | 取得状態 | 裏づける事実 | 本文の位置 |
-+| --- | --- | --- | --- | --- | --- |
-+|  |  |  | 本文を取得 / 【未確認】 |  | `path:line` |
++1. 時定数は 10000 秒、暖房を入れ続けた定常室温は 308.15 K。
++2. 暖房を切った定常室温は 278.15 K。初期 290.15 K は設定値より低いのでオン。
++3. `10000*ln((308.15-290.15)/(308.15-293.65))=2162.23` 秒。
++4. どちらも `10000*ln(15.5/14.5)=666.91` 秒。1 日 86400 秒では切替は 127 回。暖房の電力量は 3000 W で約 36.8 kWh。
++5. C=1000 J/K、Q=3000 W に直せば同じ結果。直さないと時定数が 1000 分の 1、定常室温の上昇が 1000 分の 1 になり、単位の混在に気づける。
+ 
+ ## 発展問題
+-室内293.15 K、外気283.15 K、G=100 W/K、内部500 W、日射200 W、暖房0 W、C=1e6 J/K。瞬間の温度変化率を求める。
 +
-+取得状態は「本文を取得」「要旨のみ」「【未確認】」のどれか。検索の抜粋だけで事実を書かない。
++外気温が 278.15 K から 268.15 K に下がったとき、暖房を入れ続けた定常室温と、帯を保つのに必要な最小の暖房能力を求めよ。
+ 
+ ### ヒント
+-熱流は流入を正として合計する。
 +
-+## 3. スライド
++定常点が帯の上端 293.650 K を下回ると、暖房を入れ続けても帯を保てない。
+ 
+ ### 解答と評価基準
+--1000+500+200=-300 W、-0.0003 K/s。瞬間値であり一定速度の長期予測ではないと述べれば合格。
 +
-+| 章 | H2（前 → 後） | 備考 |
-+| --- | --- | --- |
-+|  |  |  |
-+
-+## 4. 追加・変更したコマンド、`data/` のファイル、モジュール
-+
-+| 種類 | 場所 | 内容 |
-+| --- | --- | --- |
-+| コマンド |  |  |
-+| データ |  |  |
-+| モジュール |  |  |
-+
-+## 5. 【未確認】の一覧と、書き手に確かめたい点
-+
-+- 
-+
-+## 6. 他の章・他のパッケージへの依頼
-+
-+- 
-+
-+## 7. 見つけた食い違い
-+
-+| 種類 | 場所 | 内容 | 扱い |
-+| --- | --- | --- | --- |
-+| 本文と本文 / 本文とコード / 本文と CI |  |  | 直した / 統合役へ |
++定常室温は `268.15+Q/100`。293.650 K 以上にするには `Q >= (293.650-268.15)*100 = 2550` W。3000 W なら 298.15 K で余裕がある。式と単位を示し、帯の上端と比べていれば合格。
 diff --git a/doc/plan/rebuild.md b/doc/plan/rebuild.md
-index 221559b..2f755c1 100644
+index 2f755c1..8589c3e 100644
 --- a/doc/plan/rebuild.md
 +++ b/doc/plan/rebuild.md
-@@ -212,6 +212,7 @@ log/work/ log/sessions/ log/review/
- | 2026-11-19 | S046 | 完了（main にマージ・push） | ユーザーの判断 6 件への回答を反映。CLAUDE.md の 1 節（作者メール）・5 節（漏洩検査）・6 節（監査・レビューを Sonnet / high）、`.claude/skills/finish-session`、`.claude/settings.json`（親が編集）、[ADR-0006](../adr/0006-subagent-defaults-author-email-python-allow.md)、計画の 0 節（run 44459563568 の結果、判断待ちの書き直し）、README・STATUS の CI の行。コードは変えていない。本編の計画は `doc/plan/book.md`（S047）。[セッション文書](../sessions/S046-decisions-1119/解説書.md) | CI: 親が追記。履歴の個人のメールと GitHub 側のメールの設定は残る |
+@@ -213,6 +213,7 @@ log/work/ log/sessions/ log/review/
  | 2026-11-19 | S047 | 完了（main にマージ・push） | 本編の計画 [book.md](book.md)。棚卸し: 36 章 48,662 字（平均 1,352 字）、画像の埋め込み 0、mermaid 36、演習 92 問、他章へのリンク 1 行。パッケージ 16 個、波 1a・1b・2・3・4。`validate_repository.py` 0 errors、リンク切れ 0。`mise run check` は S047 では未実行（load average 24。別のリポジトリの作業による）。[セッション文書](../sessions/S047-book-plan/解説書.md) | 第 1 波（P0 骨格から）は未着手。所有者の判断 7 点は book.md の 8 節 |
  | 2026-11-26 | S048 | 完了（main にマージ） | 全体監査。`validate_repository.py` が `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セットと索引の検査を足した（core 122→124 件）。47 セッションの保存（スライド・解説書・作業記録・索引・`log/sessions/` の S 番号）を確認。[セッション文書](../sessions/S048-audit-pass/解説書.md) | 本編の P0 は次。CI と push はネットワークのある環境で未確認 |
-+| 2026-11-26 | S049 | 完了（main にマージ） | 本編の骨格 P0。`svgplot.py`（4 種類の図、40 KB 上限、400 点への間引き）、`build_figures.py`（`--check` のバイト比較）、`test_book_figures.py`（8 件）、`test_book_shape.py`（5 件、章末マーカー式）、章の型の雛形と引き継ぎの雛形、`slides.css` の `img`、core に 2 本を登録（124→137）。[セッション文書](../sessions/S049-book-p0/解説書.md) | 第 1b 波（P1〜P7）は未着手。他のモデルのレビューは同時実行の上限で未実施 |
+ | 2026-11-26 | S049 | 完了（main にマージ） | 本編の骨格 P0。`svgplot.py`（4 種類の図、40 KB 上限、400 点への間引き）、`build_figures.py`（`--check` のバイト比較）、`test_book_figures.py`（8 件）、`test_book_shape.py`（5 件、章末マーカー式）、章の型の雛形と引き継ぎの雛形、`slides.css` の `img`、core に 2 本を登録（124→137）。[セッション文書](../sessions/S049-book-p0/解説書.md) | 第 1b 波（P1〜P7）は未着手。他のモデルのレビューは同時実行の上限で未実施 |
++| 2026-11-26 | S050 | 完了（main にマージ） | 本編 P1。10 章を 11 の H2 に組み直し、`fig_room_control.py`（イベント間の解析解）、図 3 枚と CSV、演習 10 の 5 問、`P1.md`。`svgplot` の空の `stroke-dasharray` を修正。[セッション文書](../sessions/S050-book-p1/解説書.md) | CI の 127 回・帯と一致。S012 の run ID と切替回数の数え方は【未確認】。第 1b 波の残りは未着手 |
  
  ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
  
 diff --git a/doc/sessions/README.md b/doc/sessions/README.md
-index fad5299..1e9e0d3 100644
+index 1e9e0d3..f1f0dc3 100644
 --- a/doc/sessions/README.md
 +++ b/doc/sessions/README.md
-@@ -52,3 +52,4 @@
- | S046 | 2026-11-19 | `decisions-1119`: 午後のユーザーの判断を運用に反映。コミットの作者メールを noreply に、`Bash(/usr/bin/python3 -I -)` を不許可に、監査・レビューの既定を Sonnet / high に（ADR-0006）。run 44459563568 は 12 ジョブ成功でミラーの切り替えが動いた。履歴の個人のメールは書き換えていない。コードは変えない | `feature/s046-decisions-1119` | 完了 | [slides](S046-decisions-1119/slides.html) | [解説書](S046-decisions-1119/解説書.md) | [記録](../../log/work/2026-11-19-s046-decisions-1119.md) |
+@@ -53,3 +53,4 @@
  | S047 | 2026-11-19 | `book-plan`: 本編（`book/` の 36 章と演習）の作業計画。36 章の棚卸し（48,662 字、画像の埋め込み 0、演習 92 問）、章の型、作業パッケージ P0〜P15 と波の順序、品質の約束。本文は変えていない | `feature/s047-book-plan` | 完了 | [slides](S047-book-plan/slides.html) | [解説書](S047-book-plan/解説書.md) | [記録](../../log/work/2026-11-19-s047-book-plan.md) |
  | S048 | 2026-11-26 | `audit-pass`: 全体監査。`validate_repository.py` が `log/local/` を読んでいたのを直し、セッションの 3 点セットと索引の検査を足す（core 122→124）。47 セッションの保存を確認 | `feature/s048-audit-pass` | 完了 | [slides](S048-audit-pass/slides.html) | [解説書](S048-audit-pass/解説書.md) | [記録](../../log/work/2026-11-26-s048-audit-pass.md) |
-+| S049 | 2026-11-26 | `book-p0`: 本編の骨格。SVG の共通部品、図の生成とバイト照合、CLAIMS/RECORDED、章の型の検査（マーカー式）。core 124→137 | `feature/s049-book-p0` | 完了 | [slides](S049-book-p0/slides.html) | [解説書](S049-book-p0/解説書.md) | [記録](../../log/work/2026-11-26-s049-book-p0.md) |
-diff --git a/doc/sessions/S049-book-p0/slides.html b/doc/sessions/S049-book-p0/slides.html
-new file mode 100644
-index 0000000..50fcbdd
---- /dev/null
-+++ b/doc/sessions/S049-book-p0/slides.html
-@@ -0,0 +1,126 @@
-+<!doctype html>
-+<html lang="ja">
-+<head>
-+<meta charset="utf-8">
-+<meta name="viewport" content="width=device-width, initial-scale=1">
-+<title>S049 本編の骨格（P0） — ModelicaLearningJP</title>
-+<link rel="stylesheet" href="../../assets/slides.css">
-+</head>
-+<body data-deck="ModelicaLearningJP S049 本編の骨格（P0）">
-+
-+<section class="slide" id="S01">
-+  <span class="tag">S049 · 2026-11-26 · 本編 P0</span>
-+  <h1>図と数値を、コードと試験でつなぐ</h1>
-+  <p class="lead">本編を厚くする第 1a 波。共通の図の部品、図の生成と照合、章の型の検査を作る</p>
-+  <div class="big">本文の数値と図を、<b>同じスクリプトの出力</b>に結びつけた</div>
-+</section>
-+
-+<section class="slide" id="S02">
-+  <span class="tag">数えた結果</span>
-+  <h1>このセッションで増えたもの</h1>
-+  <div class="kpis">
-+    <div class="kpi"><span class="n">137</span><span class="l">core の試験（S048 の 124 から +13）</span></div>
-+    <div class="kpi"><span class="n">13</span><span class="l">足した試験（図 8・型 5）</span></div>
-+    <div class="kpi"><span class="n">0</span><span class="l">図のモジュール（P1 以降で追加）</span></div>
-+    <div class="kpi"><span class="n">0</span><span class="l">validation の誤り</span></div>
-+  </div>
-+</section>
-+
-+<section class="slide" id="S03">
-+  <span class="tag">課題</span>
-+  <h1>図と章の型が、人の注意に頼っていた</h1>
-+  <table class="compact">
-+    <tr><th>課題</th><th>そのままにすると</th></tr>
-+    <tr><td>SVG を手で書ける。軸・凡例・色の決まりが無い</td><td class="warn">章ごとに図の見た目と数値の出どころがばらつく</td></tr>
-+    <tr><td>本文の数値とコードの出力を結ぶ試験が無い</td><td class="warn">コードを直すと本文が古くなる</td></tr>
-+    <tr><td>「章の型」を機械で見る試験が無い</td><td class="warn">H2 の数・必須の節・定型文が章ごとに崩れる</td></tr>
-+  </table>
-+</section>
-+
-+<section class="slide" id="S04">
-+  <span class="tag">作ったもの</span>
-+  <h1>4 つの部品と 2 つの試験</h1>
-+  <table class="compact">
-+    <tr><th>ファイル</th><th>役割</th></tr>
-+    <tr><td><code>src/Python/figures/svgplot.py</code></td><td>折れ線・階段・棒・散布。目盛・凡例・<code>title</code>・<code>desc</code>・40 KB 上限</td></tr>
-+    <tr><td><code>scripts/build_figures.py</code></td><td><code>fig_*.py</code> を全部実行。<code>--check</code> はバイト比較</td></tr>
-+    <tr><td><code>tests/test_book_figures.py</code></td><td>SVG の妥当性・決定性・<code>CLAIMS</code>・<code>RECORDED</code></td></tr>
-+    <tr><td><code>tests/test_book_shape.py</code></td><td>マーカーのある章だけ、H2・mermaid・画像・演習を見る</td></tr>
-+  </table>
-+</section>
-+
-+<section class="slide" id="S05">
-+  <span class="tag">図</span>
-+  <h1>数値が本文に届くまで</h1>
-+  <svg class="fig" viewBox="0 0 820 200" role="img" aria-label="図のモジュールがデータを作り、本文の主張を試験が照合する流れ">
-+    <rect class="svg-box-accent" x="8" y="60" width="150" height="70" rx="8"/>
-+    <text class="svg-text-b" x="83" y="90" text-anchor="middle">fig_&lt;topic&gt;.py</text>
-+    <text class="svg-text" x="83" y="112" text-anchor="middle">build(out)</text>
-+    <rect class="svg-box" x="188" y="60" width="150" height="70" rx="8"/>
-+    <text class="svg-text-b" x="263" y="90" text-anchor="middle">data/&lt;topic&gt;/</text>
-+    <text class="svg-text" x="263" y="112" text-anchor="middle">CSV と SVG</text>
-+    <rect class="svg-box" x="368" y="60" width="160" height="70" rx="8"/>
-+    <text class="svg-text-b" x="448" y="90" text-anchor="middle">本文の数値</text>
-+    <text class="svg-text" x="448" y="112" text-anchor="middle">CLAIMS(values)</text>
-+    <rect class="svg-box" x="558" y="60" width="120" height="70" rx="8"/>
-+    <text class="svg-text-b" x="618" y="90" text-anchor="middle">試験</text>
-+    <text class="svg-text" x="618" y="112" text-anchor="middle">文字列の照合</text>
-+    <rect class="svg-box" x="708" y="60" width="104" height="70" rx="8"/>
-+    <text class="svg-text-b" x="760" y="90" text-anchor="middle">CI の記録</text>
-+    <text class="svg-text" x="760" y="112" text-anchor="middle">RECORDED</text>
-+    <line class="svg-line" x1="158" y1="95" x2="188" y2="95"/>
-+    <line class="svg-line" x1="338" y1="95" x2="368" y2="95"/>
-+    <line class="svg-line" x1="528" y1="95" x2="558" y2="95"/>
-+    <line class="svg-line" x1="678" y1="95" x2="708" y2="95"/>
-+  </svg>
-+  <p>図の生成結果が本文の文字列と一致しなければ、<code>tests/test_book_figures.py</code> が落ちる</p>
-+</section>
-+
-+<section class="slide" id="S06">
-+  <span class="tag">章の型</span>
-+  <h1>マーカーは、出力を変えない</h1>
-+  <p>書き直した章の末尾に <code>[//]: # (chapter-type: v2)</code> を置く。Markdown のリンク参照定義なので画面には出ない</p>
-+  <ul>
-+    <li><code>build_slides.py</code> の HTML が、マーカーの有無でバイト一致することを試験で確認</li>
-+    <li><code>validate_repository.py</code> のリンク・見出しにも現れないことを確認</li>
-+    <li>既存 36 章にはマーカーが無いので、いまの検査は 0 章を対象に通る</li>
-+  </ul>
-+</section>
-+
-+<section class="slide" id="S07">
-+  <span class="tag">検査の結果</span>
-+  <h1>数字で見る</h1>
-+  <table class="compact">
-+    <tr><th>検査</th><th>結果</th></tr>
-+    <tr><td>core の試験</td><td class="ok">137 件 合格・FAIL 0・SKIP 0</td></tr>
-+    <tr><td><code>scripts/build_figures.py --check</code></td><td class="ok">0 モジュール・差分 0</td></tr>
-+    <tr><td><code>scripts/validate_repository.py</code></td><td class="ok">0 件</td></tr>
-+    <tr><td><code>check_docs.py</code></td><td class="ok">新しい 2 文書を含めて切れ 0</td></tr>
-+  </table>
-+</section>
-+
-+<section class="slide" id="S08">
-+  <span class="tag">レビュー</span>
-+  <h1>他のモデルのレビューは、まだ上限待ち</h1>
-+  <p>Mimo → Qwen → GLM の 3 段と、最後の <code>ponytail-review</code> は、同時実行の上限（2 件）を別のプロジェクトの作業が使っていて開始できなかった</p>
-+  <ul>
-+    <li>S048 の指摘は、親が読み直して直した分だけ反映済み</li>
-+    <li>上限が空いたら、S048 の差分 <code>c58bf23..270beab</code> から渡す</li>
-+    <li>このセッションの差分も、同じ 3 段に渡す</li>
-+  </ul>
-+  <p class="warn">他モデルのレビューは未実施</p>
-+</section>
-+
-+<section class="slide" id="S09">
-+  <span class="tag">次回</span>
-+  <h1>第 1b 波（P1〜P7）</h1>
-+  <ul>
-+    <li>建物熱・流体・冷凍空調・制御・推定・基礎の数値・総合の 7 パッケージ</li>
-+    <li>各パッケージは <code>fig_&lt;topic&gt;.py</code> と <code>CLAIMS</code> を作り、本文を型に組み直す</li>
-+    <li>レビューの上限が空いたら、先に S048 の 3 段を回す</li>
-+  </ul>
-+</section>
-+
-+<script src="../../assets/slides.js"></script>
-+</body>
-+</html>
-diff --git a/doc/sessions/S049-book-p0/解説書.md b/doc/sessions/S049-book-p0/解説書.md
-new file mode 100644
-index 0000000..adf6fc3
---- /dev/null
-+++ b/doc/sessions/S049-book-p0/解説書.md
-@@ -0,0 +1,103 @@
-+# S049 本編の骨格（P0）
-+
-+| | |
-+| --- | --- |
-+| セッション | S049 |
-+| 日付 | 2026-11-26 |
-+| ブランチ | `feature/s049-book-p0` |
-+| Phase | 本編 P0（図と章の型の共通部品） |
-+| スライド | [slides.html](slides.html) |
-+| 作業記録 | `log/work/2026-11-26-s049-book-p0.md` |
-+| 計画 | [doc/plan/book.md](../../plan/book.md) の 7 節 P0 |
-+
-+## 1. 目的
-+
-+本編を厚くする第 1a 波として、P0 の骨格を作る。狙いは 3 つ。
-+
-+1. 図をコードから作り、軸・凡例・色・線種・大きさの決まりを 1 か所に置く。
-+2. 本文に書いた数値が、図のモジュールの出力や CI の記録と一致することを試験で見る。
-+3. 書き直した章だけに「章の型」を適用し、H2 の数・必須の節・画像・演習の問を機械で見る。
-+
-+このセッションでは章の本文は変えない。P1〜P7 のワーカーが使う土台だけを作る。
-+
-+## 2. 決定と理由
-+
-+| 項目 | 決定 | 理由 |
-+| --- | --- | --- |
-+| SVG の文字 | ASCII だけを許し、日本語は本文に書く | 日本語フォントの無い環境で崩れない（`book/basics.svg` と同じ方針）。`svgplot` が非 ASCII を `ValueError` にする |
-+| 図の関数 | `line_chart`・`step_chart`・`bar_chart`・`scatter_chart` の 4 つ | 36 章の図は折れ線・階段・棒・散布で足りる。色は 4 色、線種も 4 種で、色だけに頼らない |
-+| 間引き | 1 系列 400 点まで。超えたら等間隔に間引く | 40 KB 以下と決定性を守りながら、長い 86400 s の時系列も 1 枚に収める |
-+| 図の検証 | `scripts/build_figures.py --check` が一時フォルダに作り、`data/` とバイト比較 | 「図を直したのに data を更新し忘れた」を試験で落とす。生成の再現性も同時に見る |
-+| 数値の照合 | `CLAIMS(values)` の文字列が章・演習に含まれることを見る。CI の転記は `RECORDED` | 本文とコードの対応を、コメントではなく失敗する試験で残す（book.md 5 節の 1・2） |
-+| 章の型 | 章末の `[//]: # (chapter-type: v2)` がある章だけ検査 | 既存 36 章を一度に落とさない。マーカーはリンク参照定義で、表示もリンク検査も変えない |
-+| マーカーの安全性 | `build_slides.py` の出力が有無でバイト一致することを試験 | マーカー方式が生成物を変えるなら、章の外の一覧に変える必要がある（book.md 7 節 P0 の 5） |
-+| 試験の登録 | `tests/validation_groups.json` の core に 2 本を足す | 新しい試験を CI の core で必ず走らせる（未分類は `validate_all.py` が拒む） |
-+
-+## 3. 作ったもの
-+
-+### `src/Python/figures/svgplot.py`
-+
-+標準ライブラリだけで SVG を書く。`viewBox`・`role="img"`・`<title>`・`<desc>` を持ち、目盛は 1・2・5×10^n の切りよい値、小数桁は刻みから決める。凡例は色と線種の見本を並べる。`hlines` で帯やしきい値を描ける。40 KB を超えたら `ValueError`。`main(build, topic)` が `--output` を取り、単独実行できる。
-+
-+### `scripts/build_figures.py`
-+
-+`fig_*.py` を見つけ、`TOPIC`・`CHAPTERS`・`build`・`CLAIMS`・`RECORDED` の形を確かめて実行する。`--check` は一時フォルダに作り、`data/<topic>/` の同名ファイルとバイト比較する。SVG の `<script>`・`viewBox`・`title`・`desc`・40 KB も見る。モジュールが 0 本でも通る。
-+
-+### `tests/test_book_figures.py`（8 件）
-+
-+- 4 種類の図が XML として読め、`viewBox`・`title`・`desc`・`role` があり、`<script>` が無く、2 回で同じバイト列になる。
-+- 5000 点の系列が 400 点程度に間引かれ、40 KB 以下になる。
-+- 非 ASCII のタイトルを拒む。
-+- ヘルパーが `CLAIMS` の欠けと `<script>` 入り SVG を落とす。
-+- 実リポジトリの `fig_*.py` を全部見つけ、`data/` と一致し、章に `CLAIMS` があることを見る（いまは 0 本）。
-+- 図のモジュールが `--output` で単独実行できる。
-+
-+### `tests/test_book_shape.py`（5 件）
-+
-+- マーカーのある章だけ、H2 が 11 以上、mermaid が 1 以上、「学習目標」「数値例」「実行」「期待結果」「演習」「制約と出典」の H2、最後が「制約と出典」、画像の実在、定型文の不在、演習の問が 4 以上を見る。
-+- 各規則の違反を、一時フォルダの章で実際に落とす。
-+- マーカーが `build_slides.py` の HTML を変えないこと、`validate_repository.py` のリンク・見出しに現れないことを確かめる。
-+
-+### 文書と共有ファイル
-+
-+- `doc/plan/book-chapter-template.md`: 章の型の写し、雛形、図と数値の約束、マーカー、完了時の検査。
-+- `doc/plan/book-handoff/_TEMPLATE.md`: 統合役への 7 見出し。
-+- `slides/assets/slides.css`: `.slide img{max-width:100%;height:auto;background:#fff}`。
-+- `tests/validation_groups.json`: core に 2 本を追加。
-+
-+## 4. 図
-+
-+```mermaid
-+flowchart LR
-+  A[fig_topic.py<br/>build] --> B[data/topic<br/>CSV と SVG]
-+  B --> C[本文<br/>CLAIMS の文字列]
-+  C --> D[test_book_figures<br/>照合]
-+  E[CI の記録] --> F[RECORDED]
-+  F --> D
-+  G[章の末尾のマーカー] --> H[test_book_shape]
-+```
-+
-+## 5. 再現手順
-+
-+```bash
-+cd .git-worktree/s049-book-p0
-+
-+python3 -m unittest tests.test_book_figures tests.test_book_shape -v
-+python3 scripts/build_figures.py
+ | S049 | 2026-11-26 | `book-p0`: 本編の骨格。SVG の共通部品、図の生成とバイト照合、CLAIMS/RECORDED、章の型の検査（マーカー式）。core 124→137 | `feature/s049-book-p0` | 完了 | [slides](S049-book-p0/slides.html) | [解説書](S049-book-p0/解説書.md) | [記録](../../log/work/2026-11-26-s049-book-p0.md) |
++| S050 | 2026-11-26 | `book-p1`: 10 章と演習 10 を章の型に組み直し、イベント間の解析解で CI の 127 回・292.650〜293.650 K を再現。図 3 枚と CSV、P1 引き継ぎ | `feature/s050-book-p1` | 完了 | [slides](S050-book-p1/slides.html) | [解説書](S050-book-p1/解説書.md) | [記録](../../log/work/2026-11-26-s050-book-p1.md) |
+diff --git a/slides/chapters/10-building-thermal.html b/slides/chapters/10-building-thermal.html
+index 8e477cd..9129b06 100644
+--- a/slides/chapters/10-building-thermal.html
++++ b/slides/chapters/10-building-thermal.html
+@@ -1,19 +1,96 @@
+-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建物の熱と室温制御</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>建物の熱と室温制御</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">一室モデル</a></li><li><a href="#slide-3">外皮と時間尺度</a></li><li><a href="#slide-4">気象と内部負荷</a></li><li><a href="#slide-5">オンオフ制御</a></li><li><a href="#slide-6">パラメータと予測</a></li><li><a href="#slide-7">実行と期待結果</a></li><li><a href="#slide-8">限界と演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">FluidとMediaの基礎</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">ClaRa：蒸気とプラント</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>45分。08章の熱容量を室内に見立て、外皮・内部負荷・気象を加えるときの仮定を説明します。例は<a href="../../src/Modelica/ModelicaLearningJP/package.mo">RoomControl</a>です。</p>
+-</section><section class="slide" id="slide-2" aria-label="一室モデル"><h2>一室モデル</h2><p>室温T [K]、外気温Tout [K]、熱容量C [J/K]、熱貫流G [W/K]とすると <code>C*der(T)=G*(Tout-T)+Q</code> です。Q [W]は暖房など室内に加わる熱です。</p>
+-</section><section class="slide" id="slide-3" aria-label="外皮と時間尺度"><h2>外皮と時間尺度</h2><p>外皮の断熱性能をまとめたGが大きいほど、同じ温度差で外への損失は大きくなります。無暖房時の時定数C/G [s]は温度変化の速さの目安です。</p>
+-</section><section class="slide" id="slide-4" aria-label="気象と内部負荷"><h2>気象と内部負荷</h2><p>外気温、日射、人や機器の発熱は時刻で変化します。提供例は外気一定、日射と内部負荷ゼロの簡略化です。実建物の予測に使う前に入力データと境界を拡張します。</p>
+-</section><section class="slide" id="slide-5" aria-label="オンオフ制御"><h2>オンオフ制御</h2><p>設定値の上下0.5 Kに幅を持たせ、低温で加熱し高温で停止します。ヒステリシスは境界付近での頻繁な切替を抑えるためです。</p>
+-<pre><code class="language-mermaid">stateDiagram-v2
+-  [*] --&gt; Off
+-  Off --&gt; On: T below setpoint - 0.5 K
+-  On --&gt; Off: T above setpoint + 0.5 K
++<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建物の熱と室温制御</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>建物の熱と室温制御</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">一室モデルの原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例: 時定数と定常点</a></li><li><a href="#slide-5">構成図: サーモスタット</a></li><li><a href="#slide-6">実行</a></li><li><a href="#slide-7">期待結果と図の読み方</a></li><li><a href="#slide-8">よくある誤りと切り分け</a></li><li><a href="#slide-9">演習</a></li><li><a href="#slide-10">まとめと次の章</a></li><li><a href="#slide-11">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">FluidとMediaの基礎</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">ClaRa：蒸気とプラント</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
++<li>一室の熱収支から <code>C*der(T)=G*(Tout-T)+Q</code> を立て、各項が W になることを確かめられる。</li>
++<li>時定数 <code>C/G</code> と定常点 <code>Tout+Q/G</code> を手計算し、オンオフ制御の周期を説明できる。</li>
++<li>図の温度・設定帯・加熱の状態を読み、モデルの仮定と限界を述べられる。</li>
++</ul>
++<p>前提は <a href="08-basic-models.html">08 基礎モデル</a> の熱容量と <a href="05-numerics.html">05 数値解法</a> の一次遅れ。時間は 90 分。次は <a href="11-buildings.html">11 建物のモデル</a>。</p>
++</section><section class="slide" id="slide-2" aria-label="一室モデルの原理"><h2>一室モデルの原理</h2><p>建物の一室を、温度が一様な熱容量 C と、外気との熱のやり取りをまとめた熱コンダクタンス G で表します。室内に暖房などの熱 Q が加わるとき、室内の熱収支は「蓄熱の変化＝流入する熱−流出する熱」になります。外気温 Tout が室内より低ければ G*(Tout−T) は負になり、損失を表します。</p>
++<p>このモデルは、壁の層構造、窓、換気、湿度、日射、内部発熱を 1 つの C と G にまとめた簡略化です。室温を 1 点で代表させるので、上下温度差や部屋ごとの差は表せません。それでも、断熱性能と熱容量が室温の応答を決める様子を、手計算と図で確かめられます。</p>
++<table>
++<thead>
++<tr>
++<th>記号</th>
++<th>意味</th>
++<th>単位</th>
++</tr>
++</thead>
++<tbody>
++<tr>
++<td>T</td>
++<td>室温</td>
++<td>K</td>
++</tr>
++<tr>
++<td>Tout</td>
++<td>外気温</td>
++<td>K</td>
++</tr>
++<tr>
++<td>C</td>
++<td>室の熱容量</td>
++<td>J/K</td>
++</tr>
++<tr>
++<td>G</td>
++<td>外皮の熱コンダクタンス</td>
++<td>W/K</td>
++</tr>
++<tr>
++<td>Q</td>
++<td>室内に加わる熱（暖房）</td>
++<td>W</td>
++</tr>
++</tbody>
++</table>
++</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>室内の熱収支を書きます。</p>
++<ol>
++<li>蓄熱の変化は <code>C*dT/dt</code>。単位は (J/K)*(K/s)=W。</li>
++<li>外気との熱流は <code>G*(Tout-T)</code>。単位は (W/K)*K=W。</li>
++<li>暖房の熱は Q。単位は W。</li>
++</ol>
++<p>両辺が W なので、次式が成り立ちます。</p>
++<pre><code class="language-text">C*dT/dt = G*(Tout - T) + Q
+ </code></pre>
+-<p>状態図は制御の概念を示します。初期温度が低ければモデルは初期時に暖房を有効にします。</p>
+-</section><section class="slide" id="slide-6" aria-label="パラメータと予測"><h2>パラメータと予測</h2><p>C=1e6 J/K、G=100 W/Kなら無暖房時の時定数は10000秒です。外気278.15 K、暖房3000 Wの例では定常点が設定帯より高く、切替を予想できます。</p>
+-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>OpenModelicaでRoomControlを選び86400秒の温度・heaterを表示します。加熱と停止の繰返しを予測します。CI（OpenModelica 1.27.2、S012）で実行し、10000秒以降は292.65〜293.65 Kの帯で加熱と停止を繰り返すことを確かめました（グラフは未掲載）。Pythonの<a href="../../src/Python/examples/basics.py">RC比較</a>は一次遅れの別例です。</p>
+-</section><section class="slide" id="slide-8" aria-label="限界と演習"><h2>限界と演習</h2><p>室内温度一様、換気・湿度・壁の層構造を無視します。イベントや初期化エラーは条件と初期値を調べます。<a href="../../book/exercises/10.md">演習10</a>で時定数を求めます。</p>
+-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Modelicaの離散イベントは言語仕様を参照します。例はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行しました（本文参照）。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
+-<h3>気象と負荷を加えたときの収支例</h3>
+-<p>一般化した一室式は <code>C*der(T)=G*(Tout-T)+Qheat+Qinternal+Qsolar</code>。Gは外皮全体の有効熱コンダクタンス[W/K]、Qは各熱流[W]です。仮に室温293.15 K、外気283.15 K、G=100 W/K、内部発熱500 W、日射200 W、暖房なしなら熱損失-1000 W、正味-300 Wです。C=1e6 J/Kならその瞬間の温度変化率は-0.0003 K/sです。瞬間値であり、外気や温度が変化しても一定の速度で冷えると予測してはいけません。</p>
+-<p>これは手計算の拡張例で、収録 <code>RoomControl</code> の <code>Qinternal</code> と <code>Qsolar</code> はゼロ固定です。気象ファイル導入時は時刻・タイムゾーン・単位・日射の面方位、欠測の扱いを記録します。外皮の熱容量や換気、潜熱、日射の透過・遮蔽、空間温度差は現モデルに含まれず、実建物の設計値や省エネ効果の保証には使えません。</p>
++<p>Q が一定のとき、定常点は <code>Tss = Tout + Q/G</code>、時定数は <code>tau = C/G</code> です。初期温度 T0 から出発する解は <code>T(t) = Tss + (T0 - Tss)*exp(-t/tau)</code> で、時間とともに Tss に近づきます。ここで tau は温度差が 1/e になる時間で、応答の速さの目安です。</p>
++</section><section class="slide" id="slide-4" aria-label="数値例: 時定数と定常点"><h2>数値例: 時定数と定常点</h2><p>C=1e6 J/K、G=100 W/K とします。時定数は <code>tau=1e6/100=10000</code> 秒です。外気 278.15 K、暖房 3000 W のとき、暖房を入れ続けた定常点は <code>278.15+3000/100=308.15</code> K、暖房を切った定常点は 278.15 K です。</p>
++<p>初期温度を 290.15 K とし、設定値 293.15 K、上下 0.5 K の帯（292.650〜293.650 K）でオンオフします。初期は設定値より低いので暖房はオンです。293.650 K に達するまでの時間は、上の解から <code>10000*ln((308.15-290.15)/(308.15-293.65))=2162.23</code> 秒です。</p>
++<p>その後は、暖房を切って 292.650 K まで冷える時間と、暖房を入れて 293.650 K まで温まる時間が、どちらも <code>10000*ln(15.5/14.5)=666.91</code> 秒になります。暖房時の定常点 308.15 K も、停止時の 278.15 K も、帯の中心 293.15 K から 15 K 離れているためです。1 日 86400 秒では、切替は 127 回、暖房の電力量は 36.8 kWh になります。</p>
++</section><section class="slide" id="slide-5" aria-label="構成図: サーモスタット"><h2>構成図: サーモスタット</h2><pre><code class="language-mermaid">stateDiagram-v2
++  [*] --&gt; On: T &lt; setpoint
++  On --&gt; Off: T &gt; 293.650 K
++  Off --&gt; On: T &lt; 292.650 K
++</code></pre>
++<p>初期温度 290.15 K では、初期化の式 <code>if initial() then T &lt; setpoint</code> により On から始まります。状態が変わるのは、室温が帯の外に出た瞬間だけです。境界の上で細かく切り替わらないよう、上下に 0.5 K の幅（ヒステリシス）を置いています。</p>
++</section><section class="slide" id="slide-6" aria-label="実行"><h2>実行</h2><p>図と CSV は、モデルと同じ式をイベント間で厳密に解く Python のモジュールから作ります。</p>
++<pre><code class="language-bash">python3 src/Python/figures/fig_room_control.py
 +python3 scripts/build_figures.py --check
-+python3 scripts/validate_repository.py
-+
-+# core 全体（.venv が無い環境では PYTHON を明示する）
-+TMPDIR=/var/tmp PYTHON=/usr/bin/python3 sh scripts/validate_all.sh
-+
-+python3 -I .claude/skills/session-docs/check_docs.py
-+```
-+
-+結果（数字）は [log/work/2026-11-26-s049-book-p0.md](../../../log/work/2026-11-26-s049-book-p0.md) にある。
-+
-+## 6. 次回
-+
-+- 第 1b 波の P1〜P7（7 パッケージ）。各ワーカーは `doc/plan/book-chapter-template.md` と book.md の 4・5 節に従う。
-+- 他のモデルのレビュー（Mimo → Qwen → GLM）と `ponytail-review` は、同時実行の上限のため未実施。S048 の差分 `c58bf23..270beab` と S049 の差分を、上限が空いたら渡す。
-+- push と CI はこの環境にネットワークが無いため未確認。
-+- このセッションの会話記録は、DeepSeek の環境に `save_session_log.py` のフックが無いため `log/sessions/` に自動では残らない。成果はこの解説書と作業記録に残す。
-diff --git a/log/work/2026-11-26-s049-book-p0.md b/log/work/2026-11-26-s049-book-p0.md
-new file mode 100644
-index 0000000..de8ad74
---- /dev/null
-+++ b/log/work/2026-11-26-s049-book-p0.md
-@@ -0,0 +1,52 @@
-+# S049 `book-p0`
-+
-+| | |
-+| --- | --- |
-+| 日付 | 2026-11-26 |
-+| ブランチ | `feature/s049-book-p0` |
-+| worktree | `.git-worktree/s049-book-p0` |
-+| Phase | P0（本編の骨格） |
-+| セッション文書 | `doc/sessions/S049-book-p0/` |
-+| セッション記録 | この環境のフックでは自動保存されない（解説書 6 節） |
-+
-+## 依頼
-+
-+「1400まで進めて」。S048 の続きとして、本編の計画（`doc/plan/book.md`）の P0 を進める。サブエージェントは GLM・Mimo・Qwen などを使い、区切りごとに別モデルでレビューする指示だが、この時間帯は同時実行の上限（2 件）が別プロジェクトの作業で埋まっていた。
-+
-+## 決めたこと
-+
-+- サブエージェントが使えない間は、親（このセッション）が P0 を実装する。ユーザーの「メインも作業」に沿う。
-+- P0 は本文を変えない。図の共通部品・生成と照合・章の型の検査・文書の雛形だけを作る。
-+- SVG の文字は ASCII に限る。`svgplot` が非 ASCII を拒み、日本語は本文に置く。
-+- 章の型は、章末の `[//]: # (chapter-type: v2)` がある章だけに適用する。既存 36 章を一度に落とさない。
-+- マーカーが `build_slides.py` と `validate_repository.py` の出力を変えないことを、実際に比べる試験で確かめる。
-+- 図の生成結果と本文の数値は `CLAIMS`、CI の転記は `RECORDED` で結ぶ。図のモジュールが 0 本でも試験は通る。
-+
-+## やったこと
-+
-+- `src/Python/figures/svgplot.py`（新規）: 折れ線・階段・棒・散布。目盛、凡例、`viewBox`・`title`・`desc`・`role="img"`、40 KB 上限、400 点への間引き、`hlines`、`main()`。
-+- `scripts/build_figures.py`（新規）: `fig_*.py` の規約検査と実行、`--check` のバイト比較、SVG と `CLAIMS`・`RECORDED` の検査。
-+- `tests/test_book_figures.py`（新規、8 件）: SVG の妥当性・決定性・間引き・非 ASCII の拒否・ヘルパーの失敗・実モジュールの照合・単独実行。
-+- `tests/test_book_shape.py`（新規、5 件）: マーカーのある章の型、違反の再現、マーカーが生成物とリンク検査を変えないこと。
-+- `doc/plan/book-chapter-template.md`（新規）: 章の型の写し、雛形、数値と図の約束、マーカー、完了時の検査。
-+- `doc/plan/book-handoff/_TEMPLATE.md`（新規）: 統合役への 7 見出し。
-+- `slides/assets/slides.css`: `.slide img` の規則を追加。
-+- `tests/validation_groups.json`: core に `test_book_figures.py` と `test_book_shape.py` を追加。
-+- `doc/sessions/S049-book-p0/`、`log/work/`、索引、計画、README を更新。
-+
-+## 検証
-+
-+- `python3 -m unittest tests.test_book_figures tests.test_book_shape -v`: 13 件 合格。
-+- `TMPDIR=/var/tmp PYTHON=/usr/bin/python3 sh scripts/validate_all.sh`: `CORE: PASS=137 FAIL=0 SKIP=0`（S048 の 124 から +13）。
-+- `python3 scripts/build_figures.py --check`: `figures: 0 modules, 0 files, 0 differences, 0 errors`。
-+- `python3 scripts/validate_repository.py`: 0 件。
-+- `python3 -I .claude/skills/session-docs/check_docs.py`: 202 文書・566 相対リンク・切れ 0。
-+- `scripts/handoff.py build` / `verify`: 523 ファイル（base `2cebc2c`）。
-+- ステージした差分の漏洩検査: 0 件（`ghp_` などの語を説明する既存の文 1 行を除く）。
-+
-+## 残したこと
-+
-+- 他のモデルのレビュー（Mimo → Qwen → GLM）と `ponytail-review` は未実施。同時実行の上限が空いたら、S048 の `c58bf23..270beab` と S049 の差分を渡す。
-+- P1〜P7（第 1b 波）は未着手。
-+- push と CI はネットワークが無いため未確認。
-+- このセッションの会話記録は `log/sessions/` に自動では残らない。成果は解説書とこの記録に残す。
-diff --git a/scripts/build_figures.py b/scripts/build_figures.py
-new file mode 100644
-index 0000000..4f25d56
---- /dev/null
-+++ b/scripts/build_figures.py
-@@ -0,0 +1,197 @@
-+#!/usr/bin/env python3
-+"""Build every figure module, or check that data/ matches a fresh build.
-+
-+A figure module lives at src/Python/figures/fig_<topic>.py and defines:
-+
-+    TOPIC     folder name under data/
-+    CHAPTERS  chapter and exercise files whose text must contain CLAIMS
-+    build(out_dir) -> dict of values used by CLAIMS
-+    CLAIMS(values) -> list of strings that must appear in CHAPTERS
-+    RECORDED  optional [(string, path, run id)] copied from a CI record
-+
-+    python3 scripts/build_figures.py          # write data/<topic>/
-+    python3 scripts/build_figures.py --check  # build in a temporary folder and compare bytes
-+"""
-+import argparse
-+import importlib.util
-+import re
-+import sys
-+import tempfile
-+import xml.etree.ElementTree as ET
-+from pathlib import Path
-+
-+ROOT = Path(__file__).resolve().parents[1]
-+FIGURES = ROOT / 'src/Python/figures'
-+MAX_BYTES = 40000
-+SVG = '{http://www.w3.org/2000/svg}'
-+
-+
-+def discover():
-+    return sorted(FIGURES.glob('fig_*.py'))
-+
-+
-+def load_module(path):
-+    if str(FIGURES) not in sys.path:
-+        sys.path.insert(0, str(FIGURES))
-+    spec = importlib.util.spec_from_file_location(path.stem.replace('-', '_'), path)
-+    module = importlib.util.module_from_spec(spec)
-+    spec.loader.exec_module(module)
-+    return module
-+
-+
-+def contract_errors(module):
-+    errors = []
-+    topic = getattr(module, 'TOPIC', None)
-+    if not isinstance(topic, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', topic):
-+        errors.append('TOPIC must be a lower-case folder name')
-+    chapters = getattr(module, 'CHAPTERS', None)
-+    if not isinstance(chapters, (list, tuple)) or not chapters:
-+        errors.append('CHAPTERS must be a non-empty list')
-+    elif not all(isinstance(c, str) and c for c in chapters):
-+        errors.append('CHAPTERS entries must be non-empty strings')
-+    if not callable(getattr(module, 'build', None)):
-+        errors.append('build(out_dir) is missing')
-+    if not callable(getattr(module, 'CLAIMS', None)):
-+        errors.append('CLAIMS(values) is missing')
-+    recorded = getattr(module, 'RECORDED', [])
-+    if not isinstance(recorded, (list, tuple)):
-+        errors.append('RECORDED must be a list')
-+    else:
-+        for i, item in enumerate(recorded):
-+            if not (isinstance(item, (list, tuple)) and len(item) == 3 and all(isinstance(v, str) and v for v in item)):
-+                errors.append(f'RECORDED[{i}] must be (string, path, run id)')
-+    return errors
-+
-+
-+def build_module(module, out_dir):
-+    out_dir.mkdir(parents=True, exist_ok=True)
-+    values = module.build(out_dir)
-+    if values is None:
-+        values = {}
-+    if not isinstance(values, dict):
-+        raise TypeError('build(out_dir) must return a dict')
-+    return values
-+
-+
-+def missing_claims(claims, texts):
-+    return [claim for claim in claims if claim not in texts]
-+
-+
-+def claim_errors(module, values):
-+    texts = ''
-+    errors = []
-+    for rel in module.CHAPTERS:
-+        path = ROOT / rel
-+        if not path.is_file():
-+            errors.append(f'{rel}: missing chapter or exercise file')
-+        else:
-+            texts += path.read_text(encoding='utf-8')
-+    for claim in missing_claims(module.CLAIMS(values), texts):
-+        errors.append(f'CLAIMS not found in CHAPTERS: {claim!r}')
-+    return errors
-+
-+
-+def recorded_errors(module):
-+    errors = []
-+    for string, rel, run in getattr(module, 'RECORDED', []):
-+        path = ROOT / rel
-+        if not path.is_file():
-+            errors.append(f'RECORDED {rel}: file is missing')
-+        elif string not in path.read_text(encoding='utf-8'):
-+            errors.append(f'RECORDED {rel}: {string!r} (run {run}) is not in the record')
-+        elif not run.strip():
-+            errors.append(f'RECORDED {rel}: run id is empty')
-+    return errors
-+
-+
-+def svg_errors(path):
-+    errors = []
-+    data = path.read_bytes()
-+    if b'<script' in data.lower():
-+        errors.append(f'{path.name}: contains <script>')
-+    if len(data) > MAX_BYTES:
-+        errors.append(f'{path.name}: {len(data)} bytes exceeds {MAX_BYTES}')
-+    try:
-+        root = ET.parse(path).getroot()
-+    except (ET.ParseError, OSError) as exc:
-+        return errors + [f'{path.name}: not valid XML ({exc})']
-+    if root.tag != SVG + 'svg':
-+        errors.append(f'{path.name}: root element is not svg')
-+    if not root.get('viewBox'):
-+        errors.append(f'{path.name}: missing viewBox')
-+    if root.get('role') != 'img':
-+        errors.append(f'{path.name}: missing role="img"')
-+    for tag in ('title', 'desc'):
-+        node = root.find(SVG + tag)
-+        if node is None or not (node.text or '').strip():
-+            errors.append(f'{path.name}: missing <{tag}>')
-+    return errors
-+
-+
-+def check():
-+    modules = discover()
-+    errors = []
-+    files = 0
-+    differences = 0
-+    for path in modules:
-+        module = load_module(path)
-+        module_errors = contract_errors(module)
-+        errors.extend(f'{path.name}: {error}' for error in module_errors)
-+        if module_errors:
-+            continue
-+        with tempfile.TemporaryDirectory() as tmp:
-+            out = Path(tmp) / 'out'
-+            values = build_module(module, out)
-+            produced = sorted(p for p in out.rglob('*') if p.is_file())
-+            if not produced:
-+                errors.append(f'{path.name}: build() wrote no files')
-+            for source in produced:
-+                rel = source.relative_to(out)
-+                files += 1
-+                if source.suffix.lower() == '.svg':
-+                    errors.extend(f'{path.name}: {error}' for error in svg_errors(source))
-+                target = ROOT / 'data' / module.TOPIC / rel
-+                if not target.is_file():
-+                    differences += 1
-+                    errors.append(f'{path.name}: data/{module.TOPIC}/{rel} is missing')
-+                elif source.read_bytes() != target.read_bytes():
-+                    differences += 1
-+                    errors.append(f'{path.name}: data/{module.TOPIC}/{rel} differs from a fresh build')
-+            errors.extend(f'{path.name}: {error}' for error in claim_errors(module, values))
-+            errors.extend(f'{path.name}: {error}' for error in recorded_errors(module))
-+    for error in errors:
-+        print(f'ERROR: {error}')
-+    print(f'figures: {len(modules)} modules, {files} files, {differences} differences, {len(errors)} errors')
-+    return 0 if not errors else 1
-+
-+
-+def build_all():
-+    modules = discover()
-+    files = 0
-+    for path in modules:
-+        module = load_module(path)
-+        errors = contract_errors(module)
-+        if errors:
-+            for error in errors:
-+                print(f'ERROR: {path.name}: {error}', file=sys.stderr)
-+            return 1
-+        values = build_module(module, ROOT / 'data' / module.TOPIC)
-+        produced = sorted(p for p in (ROOT / 'data' / module.TOPIC).rglob('*') if p.is_file())
-+        for source in produced:
-+            if source.suffix.lower() == '.svg':
-+                for error in svg_errors(source):
-+                    print(f'ERROR: {path.name}: {error}', file=sys.stderr)
-+                    return 1
-+        files += len(produced)
-+        for error in claim_errors(module, values) + recorded_errors(module):
-+            print(f'ERROR: {path.name}: {error}', file=sys.stderr)
-+            return 1
-+    print(f'figures: {len(modules)} modules, {files} files')
-+    return 0
-+
-+
-+if __name__ == '__main__':
-+    parser = argparse.ArgumentParser()
-+    parser.add_argument('--check', action='store_true')
-+    args = parser.parse_args()
-+    sys.exit(check() if args.check else build_all())
-diff --git a/slides/assets/slides.css b/slides/assets/slides.css
-index 7021fb9..49369d7 100644
---- a/slides/assets/slides.css
-+++ b/slides/assets/slides.css
-@@ -5,3 +5,4 @@ header{position:relative;z-index:6}#toc a[aria-current]{font-weight:700;text-dec
- @media screen{.slide[hidden].mermaid-rendering{display:block;position:absolute;visibility:hidden;width:min(66rem,calc(100% - 2rem));top:0;left:-10000px}}
- @media screen and (max-width:600px){.mermaid svg{min-width:40rem}.mermaid::before{content:'図は横にスクロールできます →';display:block;font-size:.85rem}}
- @media print{body{font-size:12pt}code{font-size:1em}}
-+.slide img{max-width:100%;height:auto;background:#fff}
++python3 -m unittest tests.test_book_figures -v
++</code></pre>
++<p>Modelica の <code>RoomControl</code> は OpenModelica 1.27.2 で CI の S012 が実行し、10000 秒以降は 292.650〜293.650 K の帯で切替 127 回と記録しました（<a href="../../doc/reports/STATUS.md">STATUS</a> の表）。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。</p>
++</section><section class="slide" id="slide-7" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/room-control/room_control.svg" alt="最初の4時間の室温と設定帯" /></p>
++<p>横軸は時間 s、縦軸は室温 K です。破線が設定値 293.15 K と帯の上下端、実線が室温です。最初の加熱は 290.15 K から 293.650 K まで約 2162 秒かかり、その後は約 667 秒ごとに上下します。</p>
++<p><img src="../../data/room-control/room_control_day.svg" alt="24時間の室温" /></p>
++<p>24 時間の図では、室温が帯の中を繰り返し、10000 秒以降の最小 292.650 K・最大 293.650 K に収まることを読みます。室温が帯を大きく外れる、片側に張り付く、周期が極端に短い場合は、符号・設定値・G の単位を疑います。</p>
++<p><img src="../../data/room-control/heater_state.svg" alt="加熱の状態" /></p>
++<p>加熱の状態は 1 がオン、0 がオフです。オンとオフの長さがほぼ同じなので、1 日の半分ほど暖房が入り、3000 W で 36.8 kWh になります。これは一定の外気温と一定の設定値での結果で、実際の気象や内部負荷を入れた値ではありません。</p>
++</section><section class="slide" id="slide-8" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
++<li>室温が上がり続ける: <code>G*(Tout-T)</code> の符号を逆にしている。外気が低いとき右辺が負になることを確かめる。</li>
++<li>境界でスイッチが暴れる: ヒステリシスを外している。<code>T &lt; setpoint</code> と <code>T &gt; setpoint</code> だけで切り替えると、離散イベントが連続する。</li>
++<li>時定数が 10 倍ずれる: C を kJ/K、Q を kW で混ぜている。C は J/K、G は W/K、Q は W にそろえる。</li>
++<li>初期温度が違う: <code>fixed=true</code> と <code>start</code> を確認する。初期化で暖房の初期状態が変わる。</li>
++<li>24 時間で帯を外れる: 途中の温度だけを見ている。10000 秒以降の最小・最大で確かめる。</li>
++</ul>
++</section><section class="slide" id="slide-9" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/10.md">演習 10</a> の「時定数」「定常点」「最初の停止」「周期と電力量」「単位の誤り」の 5 問。</p>
++</section><section class="slide" id="slide-10" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
++<li>一室モデルは <code>C*dT/dt=G*(Tout-T)+Q</code>。時定数は C/G、定常点は Tout+Q/G。</li>
++<li>オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯から等距離なら周期は対称になる。</li>
++<li>数値は図のモジュールと CI の記録に結び、仮定の外側（気象・換気・日射）は別に扱う。</li>
++</ul>
++<p>次は <a href="11-buildings.html">11 建物のモデル</a> で、壁の層や複数室への拡張を扱います。</p>
++</section><section class="slide" id="slide-11" aria-label="制約と出典"><h2>制約と出典</h2><ul>
++<li>確認日: 2026-11-26。</li>
++<li>室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。</li>
++<li>Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012）の記録で、手元の再実行ではない。</li>
++<li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（確認日 2026-11-26 UTC）。</li>
++</ul>
+ </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="09-fluid-media.html">前の章</a> <a href="11-buildings.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
+\ No newline at end of file
 diff --git a/src/Python/figures/svgplot.py b/src/Python/figures/svgplot.py
-new file mode 100644
-index 0000000..85b94ce
---- /dev/null
+index 85b94ce..ed8c920 100644
+--- a/src/Python/figures/svgplot.py
 +++ b/src/Python/figures/svgplot.py
-@@ -0,0 +1,310 @@
-+#!/usr/bin/env python3
-+"""Deterministic SVG charts with the standard library only.
-+
-+A figure module (src/Python/figures/fig_<topic>.py) imports this file, calls one
-+of line_chart / step_chart / bar_chart / scatter_chart, and returns the values
-+that the chapter must contain.  Text in the SVG is ASCII; Japanese belongs in
-+the chapter around the figure.
-+
-+    from svgplot import line_chart, main
-+    TOPIC = 'room-control'
-+    def build(out_dir):
-+        line_chart(out_dir / 'room_control.svg', [{'name': 'T', 'x': ts, 'y': temps}],
-+                   title='Room temperature', desc='...', x_label='time (s)',
-+                   y_label='temperature (K)')
-+        return {'max_temperature': f'{max(temps):.2f}'}
-+    if __name__ == '__main__':
-+        main(build, TOPIC)
-+"""
-+import argparse
-+import json
-+import math
-+from pathlib import Path
-+from xml.sax.saxutils import escape
-+
-+ROOT = Path(__file__).resolve().parents[3]
-+COLORS = ('#1f6fb2', '#c1121f', '#2a9d8f', '#8a5a44')
-+DASHES = ('', '7 4', '2 3', '9 3 2 3')
-+MAX_BYTES = 40000
-+MAX_POINTS = 400
-+FONT = 'font-family="system-ui,sans-serif"'
-+
-+
-+def _check_text(value, what):
-+    if not isinstance(value, str) or not value:
-+        raise ValueError(f'{what} must be a non-empty string')
-+    if any(ord(c) < 32 or ord(c) > 126 for c in value):
-+        raise ValueError(f'{what} must be printable ASCII: {value!r}')
-+    return value
-+
-+
-+def _ticks(lo, hi, target=5):
-+    """Return (ticks, step) with steps of 1, 2 or 5 times a power of ten."""
-+    if not math.isfinite(lo) or not math.isfinite(hi):
-+        raise ValueError('axis limits must be finite')
-+    if hi <= lo:
-+        hi = lo + 1.0
-+    raw = (hi - lo) / target
-+    mag = 10.0 ** math.floor(math.log10(raw))
-+    norm = raw / mag
-+    mult = 1 if norm <= 1.5 else 2 if norm <= 3 else 5 if norm <= 7 else 10
-+    step = mult * mag
-+    start = math.floor(lo / step) * step
-+    end = math.ceil(hi / step) * step
-+    while (end - start) / step > 10:
-+        step *= 2
-+        start = math.floor(lo / step) * step
-+        end = math.ceil(hi / step) * step
-+    count = int(round((end - start) / step)) + 1
-+    return [start + i * step for i in range(count)], step
-+
-+
-+def _decimals(step):
-+    for d in range(7):
-+        if abs(step * 10 ** d - round(step * 10 ** d)) < 1e-9:
-+            return d
-+    return 6
-+
-+
-+def _label(value, decimals):
-+    text = f'{value:.{decimals}f}'
-+    if text.startswith('-0') and float(text) == 0:
-+        text = text[1:]
-+    return text
-+
-+
-+def _downsample(xs, ys, limit):
-+    n = len(xs)
-+    if n <= limit:
-+        return xs, ys
-+    idx = sorted({int(round(i * (n - 1) / (limit - 1))) for i in range(limit)})
-+    return [xs[i] for i in idx], [ys[i] for i in idx]
-+
-+
-+def _series(series, default_kind):
-+    if not isinstance(series, (list, tuple)) or not series:
-+        raise ValueError('series must be a non-empty list')
-+    prepared = []
-+    for i, item in enumerate(series):
-+        try:
-+            xs = [float(v) for v in item['x']]
-+            ys = [float(v) for v in item['y']]
-+            name = _check_text(item['name'], 'series name')
-+        except KeyError as exc:
-+            raise ValueError(f'series {i}: missing {exc.args[0]}') from exc
-+        if len(xs) != len(ys) or not xs:
-+            raise ValueError(f'series {i}: x and y must have the same non-zero length')
-+        kind = item.get('kind', default_kind)
-+        if kind not in ('line', 'step', 'scatter'):
-+            raise ValueError(f'series {i}: unknown kind {kind!r}')
-+        prepared.append({
-+            'name': name, 'x': xs, 'y': ys, 'kind': kind,
-+            'color': item.get('color', COLORS[i % len(COLORS)]),
-+            'dash': item.get('dash', DASHES[i % len(DASHES)]),
-+        })
-+    return prepared
-+
-+
-+def _render(series, *, title, desc, x_label, y_label, width, height,
-+            x_min, x_max, y_min, y_max, hlines, limit):
-+    title = _check_text(title, 'title')
-+    desc = _check_text(desc, 'desc')
-+    x_label = _check_text(x_label, 'x_label')
-+    y_label = _check_text(y_label, 'y_label')
-+    if width < 320 or height < 240:
-+        raise ValueError('width >= 320 and height >= 240')
-+    prepared = _series(series, 'line')
-+    for s in prepared:
-+        s['x'], s['y'] = _downsample(s['x'], s['y'], limit)
-+    values = [v for s in prepared for v in s['y']]
-+    xs = [v for s in prepared for v in s['x']]
-+    lo = min(values) if y_min is None else float(y_min)
-+    hi = max(values) if y_max is None else float(y_max)
-+    if hlines:
-+        lo = min([lo] + [float(v) for v, _, _ in hlines])
-+        hi = max([hi] + [float(v) for v, _, _ in hlines])
-+    if lo == hi:
-+        lo -= 1.0
-+        hi += 1.0
-+    yticks, ystep = _ticks(lo, hi)
-+    yd = _decimals(ystep)
-+    y0, y1 = yticks[0], yticks[-1]
-+    x0 = min(xs) if x_min is None else float(x_min)
-+    x1 = max(xs) if x_max is None else float(x_max)
-+    if x0 == x1:
-+        x0 -= 1.0
-+        x1 += 1.0
-+    xticks, xstep = _ticks(x0, x1)
-+    xd = _decimals(xstep)
-+
-+    left, right, top, bottom = 78, 22, 58, 66
-+    pw, ph = width - left - right, height - top - bottom
-+    if pw <= 0 or ph <= 0:
-+        raise ValueError('margins leave no plotting area')
-+
-+    def sx(v):
-+        return left + (v - xticks[0]) / (xticks[-1] - xticks[0]) * pw
-+
-+    def sy(v):
-+        return top + (yticks[-1] - v) / (yticks[-1] - yticks[0]) * ph
-+
-+    parts = [
-+        '<?xml version="1.0" encoding="UTF-8"?>',
-+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-+        f'width="{width}" height="{height}" role="img">',
-+        f'<title>{escape(title)}</title>',
-+        f'<desc>{escape(desc)}</desc>',
-+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
-+    ]
-+    for tick in yticks:
-+        y = sy(tick)
-+        parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{left + pw}" y2="{y:.2f}" stroke="#e3e9f0" stroke-width="1"/>')
-+        parts.append(f'<text x="{left - 8}" y="{y + 4:.2f}" font-size="12" fill="#33475b" text-anchor="end" {FONT}>{_label(tick, yd)}</text>')
-+    for tick in xticks:
-+        x = sx(tick)
-+        parts.append(f'<line x1="{x:.2f}" y1="{top + ph}" x2="{x:.2f}" y2="{top + ph + 5}" stroke="#33475b" stroke-width="1"/>')
-+        parts.append(f'<text x="{x:.2f}" y="{top + ph + 20}" font-size="12" fill="#33475b" text-anchor="middle" {FONT}>{_label(tick, xd)}</text>')
-+    parts.append(f'<line x1="{left}" y1="{top + ph}" x2="{left + pw}" y2="{top + ph}" stroke="#33475b" stroke-width="1.5"/>')
-+    parts.append(f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + ph}" stroke="#33475b" stroke-width="1.5"/>')
-+    for s in prepared:
-+        pts = list(zip(s['x'], s['y']))
-+        if s['kind'] == 'scatter':
-+            for x, y in pts:
-+                parts.append(f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="2.5" fill="{s["color"]}"/>')
-+        elif s['kind'] == 'step':
-+            d = [f'M {sx(pts[0][0]):.2f} {sy(pts[0][1]):.2f}']
-+            for (px, py), (nx, ny) in zip(pts, pts[1:]):
-+                d.append(f'H {sx(nx):.2f} V {sy(ny):.2f}')
-+            parts.append(f'<path d="{" ".join(d)}" fill="none" stroke="{s["color"]}" stroke-width="2" stroke-dasharray="{s["dash"]}"/>')
-+        else:
-+            coords = ' '.join(f'{sx(x):.2f},{sy(y):.2f}' for x, y in pts)
-+            parts.append(f'<polyline points="{coords}" fill="none" stroke="{s["color"]}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="{s["dash"]}"/>')
-+    if hlines:
-+        for value, label, dash in hlines:
-+            value = float(value)
-+            if not math.isfinite(value):
-+                raise ValueError('hlines values must be finite')
-+            y = sy(value)
-+            parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{left + pw}" y2="{y:.2f}" stroke="#6b7785" stroke-width="1" stroke-dasharray="{dash}"/>')
-+            if label:
-+                parts.append(f'<text x="{left + pw - 4}" y="{y - 4:.2f}" font-size="11" fill="#4a5563" text-anchor="end" {FONT}>{escape(_check_text(label, "hlines label"))}</text>')
-+    cursor = left
-+    for s in prepared:
-+        if cursor > width - 120:
-+            cursor = left
-+        sample = f'<line x1="{cursor}" y1="24" x2="{cursor + 18}" y2="24" stroke="{s["color"]}" stroke-width="3" stroke-dasharray="{s["dash"]}"/>'
-+        text = f'<text x="{cursor + 24}" y="28" font-size="12" fill="#33475b" {FONT}>{escape(s["name"])}</text>'
-+        parts.extend([sample, text])
-+        cursor += 34 + 7 * len(s['name'])
-+    parts.append(f'<text x="{left + pw / 2:.2f}" y="{height - 16}" font-size="13" fill="#162236" text-anchor="middle" {FONT}>{escape(x_label)}</text>')
-+    parts.append(f'<text x="18" y="{top + ph / 2:.2f}" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 {top + ph / 2:.2f})" {FONT}>{escape(y_label)}</text>')
-+    parts.append('</svg>')
-+    return '\n'.join(parts) + '\n'
-+
-+
-+def _chart(path, series, *, title, desc, x_label, y_label, width, height,
-+           x_min, x_max, y_min, y_max, hlines, limit):
-+    svg = _render(series, title=title, desc=desc, x_label=x_label, y_label=y_label,
-+                  width=width, height=height, x_min=x_min, x_max=x_max,
-+                  y_min=y_min, y_max=y_max, hlines=hlines, limit=limit)
-+    data = svg.encode('utf-8')
-+    if len(data) > MAX_BYTES:
-+        raise ValueError(f'{path.name}: SVG is {len(data)} bytes (limit {MAX_BYTES})')
-+    Path(path).write_bytes(data)
-+
-+
-+def line_chart(path, series, *, title, desc, x_label, y_label, width=720, height=420,
-+               x_min=None, x_max=None, y_min=None, y_max=None, hlines=None):
-+    """Draw one or more lines.  series: [{'name','x','y'[, 'color','dash']}]."""
-+    _chart(path, series, title=title, desc=desc, x_label=x_label, y_label=y_label,
-+           width=width, height=height, x_min=x_min, x_max=x_max, y_min=y_min,
-+           y_max=y_max, hlines=hlines, limit=MAX_POINTS)
-+
-+
-+def step_chart(path, series, *, title, desc, x_label, y_label, width=720, height=420,
-+               x_min=None, x_max=None, y_min=None, y_max=None, hlines=None):
-+    """Draw step (post) curves, e.g. a thermostat's heating flag."""
-+    prepared = [dict(s, kind='step') for s in series]
-+    _chart(path, prepared, title=title, desc=desc, x_label=x_label, y_label=y_label,
-+           width=width, height=height, x_min=x_min, x_max=x_max, y_min=y_min,
-+           y_max=y_max, hlines=hlines, limit=MAX_POINTS)
-+
-+
-+def scatter_chart(path, series, *, title, desc, x_label, y_label, width=720, height=420,
-+                  x_min=None, x_max=None, y_min=None, y_max=None, hlines=None):
-+    """Draw points; series entries get kind='scatter'."""
-+    prepared = [dict(s, kind='scatter') for s in series]
-+    _chart(path, prepared, title=title, desc=desc, x_label=x_label, y_label=y_label,
-+           width=width, height=height, x_min=x_min, x_max=x_max, y_min=y_min,
-+           y_max=y_max, hlines=hlines, limit=MAX_POINTS)
-+
-+
-+def bar_chart(path, labels, values, *, title, desc, y_label, width=720, height=420,
-+              y_min=None, y_max=None):
-+    """Draw one bar per label.  labels and values must have the same length."""
-+    if width < 320 or height < 240:
-+        raise ValueError('width >= 320 and height >= 240')
-+    labels = [_check_text(str(v), 'bar label') for v in labels]
-+    values = [float(v) for v in values]
-+    if len(labels) != len(values) or not values:
-+        raise ValueError('labels and values must have the same non-zero length')
-+    if y_min is None:
-+        y_min = min(0.0, min(values))
-+    if y_max is None:
-+        y_max = max(0.0, max(values))
-+    if y_min == y_max:
-+        y_max = y_min + 1.0
-+    # Draw bars directly; there is one series and no legend.
-+    title = _check_text(title, 'title')
-+    desc = _check_text(desc, 'desc')
-+    y_label = _check_text(y_label, 'y_label')
-+    left, right, top, bottom = 78, 22, 58, 66
-+    pw, ph = width - left - right, height - top - bottom
-+    yticks, ystep = _ticks(min(y_min, 0.0), max(y_max, 0.0))
-+    yd = _decimals(ystep)
-+    ylo, yhi = yticks[0], yticks[-1]
-+
-+    def sx(i):
-+        return left + (i + 0.5) * pw / len(values)
-+
-+    def sy(v):
-+        return top + (yhi - v) / (yhi - ylo) * ph
-+
-+    parts = [
-+        '<?xml version="1.0" encoding="UTF-8"?>',
-+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-+        f'width="{width}" height="{height}" role="img">',
-+        f'<title>{escape(title)}</title>',
-+        f'<desc>{escape(desc)}</desc>',
-+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
-+    ]
-+    for tick in yticks:
-+        y = sy(tick)
-+        parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{left + pw}" y2="{y:.2f}" stroke="#e3e9f0" stroke-width="1"/>')
-+        parts.append(f'<text x="{left - 8}" y="{y + 4:.2f}" font-size="12" fill="#33475b" text-anchor="end" {FONT}>{_label(tick, yd)}</text>')
-+    bar_w = min(48.0, 0.7 * pw / len(values))
-+    for i, value in enumerate(values):
-+        x = sx(i) - bar_w / 2
-+        y = sy(max(value, 0.0))
-+        h = abs(sy(value) - sy(0.0))
-+        parts.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{bar_w:.2f}" height="{h:.2f}" fill="{COLORS[0]}" opacity="0.85"/>')
-+        parts.append(f'<text x="{sx(i):.2f}" y="{top + ph + 20}" font-size="11" fill="#33475b" text-anchor="middle" {FONT}>{escape(labels[i])}</text>')
-+    parts.append(f'<line x1="{left}" y1="{sy(0.0):.2f}" x2="{left + pw}" y2="{sy(0.0):.2f}" stroke="#33475b" stroke-width="1.5"/>')
-+    parts.append(f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + ph}" stroke="#33475b" stroke-width="1.5"/>')
-+    parts.append(f'<text x="18" y="{top + ph / 2:.2f}" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 {top + ph / 2:.2f})" {FONT}>{escape(y_label)}</text>')
-+    parts.append('</svg>')
-+    data = ('\n'.join(parts) + '\n').encode('utf-8')
-+    if len(data) > MAX_BYTES:
-+        raise ValueError(f'{Path(path).name}: SVG is {len(data)} bytes (limit {MAX_BYTES})')
-+    Path(path).write_bytes(data)
-+
-+
-+def main(build, topic):
-+    """Standalone entry point for fig_<topic>.py: --output DIR (default data/<topic>)."""
-+    parser = argparse.ArgumentParser()
-+    parser.add_argument('--output', type=Path, default=None)
-+    args = parser.parse_args()
-+    out = args.output or (ROOT / 'data' / topic)
-+    out.mkdir(parents=True, exist_ok=True)
-+    values = build(out)
-+    print(json.dumps(values, ensure_ascii=False, sort_keys=True))
-diff --git a/tests/test_book_figures.py b/tests/test_book_figures.py
-new file mode 100644
-index 0000000..624a34a
---- /dev/null
-+++ b/tests/test_book_figures.py
-@@ -0,0 +1,152 @@
-+import os
-+import subprocess
-+import sys
-+import tempfile
-+import types
-+import unittest
-+import xml.etree.ElementTree as ET
-+from pathlib import Path
-+
-+ROOT = Path(__file__).resolve().parents[1]
-+sys.path.insert(0, str(ROOT / 'scripts'))
-+sys.path.insert(0, str(ROOT / 'src/Python/figures'))
-+
-+import build_figures as bf
-+import svgplot
-+
-+SVG = '{http://www.w3.org/2000/svg}'
-+
-+
-+def root_of(path):
-+    return ET.parse(path).getroot()
-+
-+
-+class SvgPlotTest(unittest.TestCase):
-+    def test_line_step_bar_and_scatter_are_valid_and_deterministic(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            out = Path(tmp)
-+            calls = {
-+                'line': lambda p: svgplot.line_chart(
-+                    p, [{'name': 'T', 'x': [0, 1, 2], 'y': [1, 2, 3]},
-+                        {'name': 'set', 'x': [0, 2], 'y': [3, 3]}],
-+                    title='Line', desc='Two series', x_label='time (s)', y_label='temperature (K)'),
-+                'step': lambda p: svgplot.step_chart(
-+                    p, [{'name': 'on', 'x': [0, 1, 2, 3], 'y': [0, 1, 0, 1]}],
-+                    title='Step', desc='Heater state', x_label='time (s)', y_label='state (-)'),
-+                'bar': lambda p: svgplot.bar_chart(
-+                    p, ['a', 'b', 'c'], [3, 5, 2], title='Bar', desc='Three bars', y_label='power (W)'),
-+                'scatter': lambda p: svgplot.scatter_chart(
-+                    p, [{'name': 'p', 'x': [1, 2, 3], 'y': [2, 4, 3]}],
-+                    title='Scatter', desc='Three points', x_label='x (m)', y_label='y (m)'),
-+            }
-+            for kind, draw in calls.items():
-+                first, second = out / f'{kind}-a.svg', out / f'{kind}-b.svg'
-+                draw(first)
-+                draw(second)
-+                self.assertEqual(first.read_bytes(), second.read_bytes(), kind)
-+                data = first.read_bytes()
-+                self.assertLessEqual(len(data), bf.MAX_BYTES, kind)
-+                self.assertNotIn(b'<script', data.lower(), kind)
-+                root = root_of(first)
-+                self.assertEqual(root.tag, SVG + 'svg', kind)
-+                self.assertTrue(root.get('viewBox'), kind)
-+                self.assertEqual(root.get('role'), 'img', kind)
-+                self.assertTrue((root.find(SVG + 'title').text or '').strip(), kind)
-+                self.assertTrue((root.find(SVG + 'desc').text or '').strip(), kind)
-+
-+    def test_long_series_are_downsampled(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            path = Path(tmp) / 'long.svg'
-+            svgplot.line_chart(
-+                path, [{'name': 'y', 'x': list(range(5000)), 'y': [i * 0.001 for i in range(5000)]}],
-+                title='Long', desc='Five thousand points', x_label='index (-)', y_label='value (-)')
-+            self.assertLessEqual(path.stat().st_size, bf.MAX_BYTES)
-+            points = root_of(path).find(SVG + 'polyline').get('points')
-+            self.assertLessEqual(len(points.split()), svgplot.MAX_POINTS + 2)
-+
-+    def test_non_ascii_svg_text_is_rejected(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            with self.assertRaises(ValueError):
-+                svgplot.line_chart(
-+                    Path(tmp) / 'jp.svg', [{'name': 'T', 'x': [0, 1], 'y': [0, 1]}],
-+                    title='温度', desc='Japanese title is not allowed', x_label='time (s)', y_label='T (K)')
-+
-+
-+class HelperTest(unittest.TestCase):
-+    def test_missing_claims_are_reported(self):
-+        self.assertEqual(bf.missing_claims(['a', 'b'], 'a and c'), ['b'])
-+        self.assertEqual(bf.missing_claims(['a'], 'a'), [])
-+
-+    def test_svg_with_script_or_missing_elements_is_rejected(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            good = Path(tmp) / 'good.svg'
-+            good.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" role="img"><title>x</title><desc>y</desc></svg>', encoding='utf-8')
-+            self.assertEqual(bf.svg_errors(good), [])
-+            bad = Path(tmp) / 'bad.svg'
-+            bad.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script>alert(1)</script></svg>', encoding='utf-8')
-+            errors = bf.svg_errors(bad)
-+            self.assertTrue(any('script' in e for e in errors), errors)
-+            self.assertTrue(any('role' in e for e in errors), errors)
-+
-+    def test_contract_errors_reject_incomplete_modules(self):
-+        module = types.SimpleNamespace(TOPIC='Demo', CHAPTERS=[], build=None, CLAIMS=None, RECORDED=[('x',)])
-+        errors = bf.contract_errors(module)
-+        self.assertTrue(any('TOPIC' in e for e in errors), errors)
-+        self.assertTrue(any('CHAPTERS' in e for e in errors), errors)
-+        self.assertTrue(any('build' in e for e in errors), errors)
-+        self.assertTrue(any('CLAIMS' in e for e in errors), errors)
-+        self.assertTrue(any('RECORDED' in e for e in errors), errors)
-+
-+
-+class FigureRepositoryTest(unittest.TestCase):
-+    def test_every_figure_module_follows_the_contract(self):
-+        modules = bf.discover()
-+        for path in modules:
-+            module = bf.load_module(path)
-+            self.assertEqual(bf.contract_errors(module), [], path.name)
-+            for rel in module.CHAPTERS:
-+                self.assertTrue((ROOT / rel).is_file(), f'{path.name}: {rel}')
-+            with tempfile.TemporaryDirectory() as tmp:
-+                first = Path(tmp) / 'first'
-+                second = Path(tmp) / 'second'
-+                values = bf.build_module(module, first)
-+                bf.build_module(module, second)
-+                produced = sorted(p for p in first.rglob('*') if p.is_file())
-+                self.assertTrue(produced, path.name)
-+                for source in produced:
-+                    rel = source.relative_to(first)
-+                    target = ROOT / 'data' / module.TOPIC / rel
-+                    self.assertTrue(target.is_file(), f'{path.name}: missing {target}')
-+                    self.assertEqual(source.read_bytes(), target.read_bytes(), f'{path.name}: {rel}')
-+                    self.assertEqual(source.read_bytes(), (second / rel).read_bytes(), f'{path.name}: {rel} is not deterministic')
-+                    if source.suffix.lower() == '.svg':
-+                        self.assertEqual(bf.svg_errors(source), [], f'{path.name}: {rel}')
-+                self.assertEqual(bf.claim_errors(module, values), [], path.name)
-+                self.assertEqual(bf.recorded_errors(module), [], path.name)
-+
-+    def test_a_figure_module_runs_standalone(self):
-+        module = (
-+            'from pathlib import Path\n'
-+            'from svgplot import line_chart, main\n'
-+            'TOPIC = "demo"\n'
-+            'def build(out):\n'
-+            '    line_chart(Path(out) / "demo.svg", [{"name": "y", "x": [0, 1], "y": [0, 1]}],\n'
-+            '               title="Demo", desc="Demo line", x_label="x (-)", y_label="y (-)")\n'
-+            '    return {"points": 2}\n'
-+            'if __name__ == "__main__":\n'
-+            '    main(build, TOPIC)\n'
-+        )
-+        with tempfile.TemporaryDirectory() as tmp:
-+            base = Path(tmp)
-+            script = base / 'fig_demo.py'
-+            script.write_text(module, encoding='utf-8')
-+            env = {**os.environ, 'PYTHONPATH': str(ROOT / 'src/Python/figures')}
-+            run = subprocess.run([sys.executable, str(script), '--output', str(base / 'out')],
-+                                 capture_output=True, text=True, env=env)
-+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-+            self.assertIn('"points": 2', run.stdout)
-+            self.assertTrue((base / 'out/demo.svg').is_file())
-+
-+
-+if __name__ == '__main__':
-+    unittest.main()
-diff --git a/tests/test_book_shape.py b/tests/test_book_shape.py
-new file mode 100644
-index 0000000..48d9437
---- /dev/null
-+++ b/tests/test_book_shape.py
-@@ -0,0 +1,207 @@
-+import re
-+import subprocess
-+import sys
-+import tempfile
-+import unittest
-+from pathlib import Path
-+
-+ROOT = Path(__file__).resolve().parents[1]
-+sys.path.insert(0, str(ROOT / 'scripts'))
-+
-+MARKER = '[//]: # (chapter-type: v2)'
-+REQUIRED = ('学習目標', '数値例', '実行', '期待結果', '演習', '制約と出典')
-+BOILERPLATE = (
-+    '矢印は情報・エネルギーまたは作業の関係を示す',
-+    '期待結果は境界条件と版を記した',
-+    '入力と出力の対応を保つため',
-+    '根拠と単位を説明できたかを評価する',
-+    'ヒント：上の境界と式に戻り',
-+)
-+
-+
-+def headings(text):
-+    return re.findall(r'^## (.+)$', text, re.M)
-+
-+
-+def exercise_count(path):
-+    text = path.read_text(encoding='utf-8')
-+    heads = re.findall(r'^## (問題|発展問題|追加課題|追加演習|\d+\.|熱FMU追試)', text, re.M)
-+    body = 0 if re.search(r'^## (問題|\d+\.)', text, re.M) else 1
-+    return len(heads) + body
-+
-+
-+def check_chapter(path, root=ROOT):
-+    path = Path(path)
-+    text = path.read_text(encoding='utf-8')
-+    errors = []
-+    lines = [line.rstrip() for line in text.rstrip().splitlines() if line.strip()]
-+    if not lines or lines[-1] != MARKER:
-+        errors.append('last non-empty line must be the chapter-type marker')
-+    hs = headings(text)
-+    if len(hs) < 11:
-+        errors.append(f'H2 count is {len(hs)}, need >= 11')
-+    for prefix in REQUIRED:
-+        if not any(h.startswith(prefix) for h in hs):
-+            errors.append(f'missing H2 starting with {prefix}')
-+    if hs and not hs[-1].startswith('制約と出典'):
-+        errors.append('last H2 must be 制約と出典')
-+    if text.count('```mermaid') < 1:
-+        errors.append('missing mermaid diagram')
-+    for target in re.findall(r'!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)', text):
-+        if target.startswith(('http://', 'https://')):
-+            continue
-+        if not (path.parent / target).resolve().is_file():
-+            errors.append(f'image target is missing: {target}')
-+    for phrase in BOILERPLATE:
-+        if phrase in text:
-+            errors.append(f'boilerplate sentence: {phrase}')
-+    match = re.match(r'(\d{2})-', path.name)
-+    if not match:
-+        errors.append('chapter file name must start with NN-')
-+    else:
-+        exercises = sorted((root / 'book/exercises').glob(f'{match.group(1)}*.md'))
-+        if len(exercises) != 1:
-+            errors.append(f'expected one exercise file for chapter {match.group(1)}, found {len(exercises)}')
-+        elif exercise_count(exercises[0]) < 4:
-+            errors.append(f'exercise {exercises[0].name} has fewer than 4 questions')
-+    return errors
-+
-+
-+GOOD = '''# 10 デモ
-+
-+## 学習目標・前提・時間
-+
-+目標。
-+
-+## 原理
-+
-+原理。
-+
-+## 式の導出と単位の確認
-+
-+式。
-+
-+## 数値例
-+
-+数値。
-+
-+## 構成図
-+
-+```mermaid
-+flowchart LR
-+  A --> B
-+```
-+
-+## 実行
-+
-+```bash
-+python3 demo.py
-+```
-+
-+## 期待結果と図の読み方
-+
-+![温度の例](../../data/demo/example.svg)
-+
-+## よくある誤りと切り分け
-+
-+症状。
-+
-+## 演習
-+
-+[演習](10-demo.md)
-+
-+## まとめと次の章
-+
-+まとめ。
-+
-+## 制約と出典
-+
-+確認日。
-+'''
-+
-+
-+def write_repo(base, text=GOOD, questions=4, marker=True):
-+    (base / 'book/chapters').mkdir(parents=True, exist_ok=True)
-+    (base / 'book/exercises').mkdir(parents=True, exist_ok=True)
-+    (base / 'data/demo').mkdir(parents=True, exist_ok=True)
-+    (base / 'data/demo/example.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
-+    chapter = base / 'book/chapters/10-demo.md'
-+    chapter.write_text(text.rstrip() + '\n' + (MARKER + '\n' if marker else ''), encoding='utf-8')
-+    exercise = '# 演習\n\n' + ''.join(f'## 問題{i}\n\n問い。\n\n' for i in range(1, questions + 1))
-+    (base / 'book/exercises/10.md').write_text(exercise, encoding='utf-8')
-+    return chapter
-+
-+
-+class ShapeTest(unittest.TestCase):
-+    def test_a_marked_chapter_that_follows_the_template_passes(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            base = Path(tmp)
-+            self.assertEqual(check_chapter(write_repo(base), base), [])
-+
-+    def test_errors_are_reported_for_each_rule(self):
-+        cases = {
-+            'marker': GOOD.rstrip() + '\n',
-+            'H2 count': GOOD.replace('## まとめと次の章\n\nまとめ。\n\n', ''),
-+            '数値例': GOOD.replace('## 数値例', '## 例'),
-+            'last': GOOD.replace('## 制約と出典', '## 出典'),
-+            'mermaid': GOOD.replace('```mermaid\nflowchart LR\n  A --> B\n```', '図'),
-+            'image': GOOD.replace('../../data/demo/example.svg', '../../data/demo/missing.svg'),
-+            'boilerplate': GOOD.replace('症状。', '矢印は情報・エネルギーまたは作業の関係を示す。'),
-+            'exercise': GOOD,
-+        }
-+        for name, text in cases.items():
-+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
-+                base = Path(tmp)
-+                questions = 3 if name == 'exercise' else 4
-+                chapter = write_repo(base, text, questions, marker=(name != 'marker'))
-+                errors = check_chapter(chapter, base)
-+                self.assertTrue(errors, name)
-+                if name == 'marker':
-+                    self.assertTrue(any('marker' in e for e in errors))
-+                elif name == 'H2 count':
-+                    self.assertTrue(any('H2 count' in e for e in errors))
-+                elif name == 'boilerplate':
-+                    self.assertTrue(any('boilerplate' in e for e in errors))
-+                elif name == 'exercise':
-+                    self.assertTrue(any('fewer than 4' in e for e in errors))
-+
-+    def test_repository_chapters_with_the_marker_pass(self):
-+        checked = 0
-+        for path in sorted((ROOT / 'book/chapters').glob('*.md')):
-+            if MARKER in path.read_text(encoding='utf-8'):
-+                checked += 1
-+                self.assertEqual(check_chapter(path), [], path.name)
-+        self.assertGreaterEqual(checked, 0)
-+
-+
-+class MarkerCompatibilityTest(unittest.TestCase):
-+    def test_marker_changes_neither_slides_nor_repository_links(self):
-+        with tempfile.TemporaryDirectory() as tmp:
-+            base = Path(tmp)
-+            content = ''.join(f'## 見出し{i}\n\n本文。\n\n' for i in range(1, 12))
-+            outputs = []
-+            for name, text in (('with', content + MARKER + '\n'), ('without', content)):
-+                source = base / name / 'chapters'
-+                source.mkdir(parents=True)
-+                (source / '01-demo.md').write_text('# デモ\n\n' + text, encoding='utf-8')
-+                out = base / name / 'slides'
-+                run = subprocess.run(
-+                    [sys.executable, str(ROOT / 'scripts/build_slides.py'), '--source', str(source), '--output', str(out)],
-+                    capture_output=True, text=True)
-+                self.assertEqual(run.returncode, 0, run.stderr)
-+                outputs.append((out / 'chapters/01-demo.html').read_bytes())
-+            self.assertEqual(outputs[0], outputs[1])
-+            self.assertNotIn(b'chapter-type', outputs[0])
-+
-+    def test_marker_is_not_a_link_or_heading_for_the_validator(self):
-+        from validate_repository import parse_file
-+        with tempfile.TemporaryDirectory() as tmp:
-+            path = Path(tmp) / '01-demo.md'
-+            path.write_text('## A\n\n[//]: # (chapter-type: v2)\n', encoding='utf-8')
-+            parsed = parse_file(path)
-+            self.assertEqual(parsed.links, [])
-+            self.assertEqual(parsed.ids, {'a'})
-+
-+
-+if __name__ == '__main__':
-+    unittest.main()
-diff --git a/tests/validation_groups.json b/tests/validation_groups.json
-index 1727e4a..51c8e74 100644
---- a/tests/validation_groups.json
-+++ b/tests/validation_groups.json
-@@ -3,6 +3,8 @@
-     "test_adapter_acceptance.py",
-     "test_basics.py",
-     "test_book_commands.py",
-+    "test_book_figures.py",
-+    "test_book_shape.py",
-     "test_catalog.py",
-     "test_cfd_coupling.py",
-     "test_check_docs.py",
-@@ -20,8 +22,8 @@
-     "test_openfoam_field.py",
-     "test_openfoam_precice_check.py",
-     "test_openfoam_slab_check.py",
--    "test_pid_unify.py",
-     "test_parameter_sweep.py",
-+    "test_pid_unify.py",
-     "test_precice_launchers.py",
-     "test_precice_wait_both.py",
-     "test_repository_validation.py",
+@@ -199,7 +199,7 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
+     parts.append(f'<text x="{left + pw / 2:.2f}" y="{height - 16}" font-size="13" fill="#162236" text-anchor="middle" {FONT}>{escape(x_label)}</text>')
+     parts.append(f'<text x="18" y="{top + ph / 2:.2f}" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 {top + ph / 2:.2f})" {FONT}>{escape(y_label)}</text>')
+     parts.append('</svg>')
+-    return '\n'.join(parts) + '\n'
++    return '\n'.join(parts).replace(' stroke-dasharray=""', '') + '\n'
+ 
+ 
+ def _chart(path, series, *, title, desc, x_label, y_label, width, height,

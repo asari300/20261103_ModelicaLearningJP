@@ -1,6 +1,6 @@
 {
-  "git_base": "2cebc2cd8992ebbee338c17b71d32d722e2a517c",
-  "created_utc": "2026-11-26T00:17:18.153615+00:00",
+  "git_base": "dc96c6e73aea9bc8a07272130c3fbcdfd9a2ee2c",
+  "created_utc": "2026-11-26T00:28:25.491548+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 30532,
-      "sha256": "551e06449b8a95b9e7f04a58590943d30ac3956ec4b6109ed545662609cde919"
+      "size": 30878,
+      "sha256": "dd396f1a57c88956faf362e5aac70f9473c2008a646e4af67d3ceafd28f94633"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -134,8 +134,8 @@
     },
     {
       "path": "book/chapters/10-building-thermal.md",
-      "size": 3477,
-      "sha256": "2d45b26e6150dbc8b504d7d95749ce1ecea85c5f8c3b01de4cd909483fa82ff8"
+      "size": 7322,
+      "sha256": "aa6c7999493c98261e8ca4b1b9023e040d510144234204709f34065361098e0e"
     },
     {
       "path": "book/chapters/11-buildings.md",
@@ -314,8 +314,8 @@
     },
     {
       "path": "book/exercises/10.md",
-      "size": 754,
-      "sha256": "aee107721ba8a4c49ebfbbd68db4e4f53f2b39603119b2c4fc24dcf213d9ec16"
+      "size": 2286,
+      "sha256": "caccd09f6e6a46b6967a9895a1fbd5930f14323b89c4b2a1c2a3bc66f42ebd6d"
     },
     {
       "path": "book/exercises/11-buildings.md",
@@ -523,6 +523,26 @@
       "sha256": "ae042da2056ae87d9688f05f4e0a0a8a92595e302b4017eb24190600fdd8d2fd"
     },
     {
+      "path": "data/room-control/heater_state.svg",
+      "size": 11663,
+      "sha256": "5d6931e07d1ec397845bf1fa0ed095ed189b0f4eba3cc84704be3550435b8f60"
+    },
+    {
+      "path": "data/room-control/room_control.csv",
+      "size": 145815,
+      "sha256": "7a7eea79b7f050055889bc0c0af85c405bb7aecabbe071ed7b2d0b2b07e556dc"
+    },
+    {
+      "path": "data/room-control/room_control.svg",
+      "size": 10766,
+      "sha256": "1ca4f397f206b21578c0255b4256e6acb8ac38eb9ac379ea5e4bb5b21e724101"
+    },
+    {
+      "path": "data/room-control/room_control_day.svg",
+      "size": 10151,
+      "sha256": "3415fcc19a7a4b29af39e6a6f3f6f7948a88bc2065d45d71fd1b4e848ddb8e43"
+    },
+    {
       "path": "data/thermal-native/thermal_closed_loop.csv",
       "size": 21816,
       "sha256": "81078ef4c32ad11d76f832aae24ae241d761694b47122d9121195b72052364aa"
@@ -593,6 +613,11 @@
       "sha256": "bced97e1e5cca1748142f2c1d11c02681477b2217e08b4c6f7b211e49651a257"
     },
     {
+      "path": "doc/plan/book-handoff/P1.md",
+      "size": 4784,
+      "sha256": "d1ed787fba4b70f89f68fe2540bedffa8fd2272de88dd2c3c8792b7d7bdffa35"
+    },
+    {
       "path": "doc/plan/book-handoff/_TEMPLATE.md",
       "size": 1241,
       "sha256": "f7d0aa6096171c818b0777f7b8a3070c8b2e0ca37e744c8209c17658609096cf"
@@ -604,8 +629,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 62900,
-      "sha256": "d7cea9e2a98a1ebad4b9a1f9d54726000f13af9886f4ce167d1e283064385181"
+      "size": 63358,
+      "sha256": "9788301d6a6087fd2e98bbc10dc53ab3b6ea0b6702c5722a562caba5ea3fa2d5"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -754,8 +779,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 21038,
-      "sha256": "8001e97956862e3e837a2241ba32a545f849424aeee0d5a821cb6e4edb090755"
+      "size": 21403,
+      "sha256": "11f29c29f122eaa9f5dd65fbe373802ea5c61f0f98f479efe3229c5381fda378"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1253,6 +1278,16 @@
       "sha256": "360440200bc818f53bdba06eed0dc064d756d31ab7d345c562bc1638002f295e"
     },
     {
+      "path": "doc/sessions/S050-book-p1/slides.html",
+      "size": 5697,
+      "sha256": "c28344101fefc49f4211140798a95ee22496b4110952bf954797ce013dc6eb9c"
+    },
+    {
+      "path": "doc/sessions/S050-book-p1/\u89e3\u8aac\u66f8.md",
+      "size": 4196,
+      "sha256": "c89d0441311f5e06ab13dc93de4b8afff2edd7eeffaf8d540e97041cd0699500"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1583,6 +1618,11 @@
       "sha256": "a1ef4e4b2fa4b84a0ed1046137cb4443b8a1e17bf01320e984609acd2b9d72ed"
     },
     {
+      "path": "log/work/2026-11-26-s050-book-p1.md",
+      "size": 3790,
+      "sha256": "2522563a4d532211cb0535f336ff519ac02ac2fb3dab5c54fa08047f36a03e57"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1734,8 +1774,8 @@
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
-      "size": 8390,
-      "sha256": "316d78b24ee46d8499125270ff5965705dd2380f2933df61b00812e708979add"
+      "size": 13354,
+      "sha256": "f1f8ae3007ebe736c14407647809bfe2b6573abdfc2ff08189090231abaa23ec"
     },
     {
       "path": "slides/chapters/11-buildings.html",
@@ -2263,9 +2303,14 @@
       "sha256": "0e4d0cd56064ed8b7e1846aafe42dd387645ce90e3623cc7d12f8ec66d2eb7c9"
     },
     {
+      "path": "src/Python/figures/fig_room_control.py",
+      "size": 4788,
+      "sha256": "7f4ed9bf5d7f923609f4ce41a7a9fee864912962b7970088f3f15d27cb57da4d"
+    },
+    {
       "path": "src/Python/figures/svgplot.py",
-      "size": 14308,
-      "sha256": "b3efffa07e3b31c722d5e7aaf8dede96de3da51cb81fba8e344253c833092324"
+      "size": 14344,
+      "sha256": "3856d730c24b0b7e189035cf74d7a148445f736ec65dbf267a972a148abdc936"
     },
     {
       "path": "src/Python/openfoam/coupling.py",

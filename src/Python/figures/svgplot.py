@@ -199,7 +199,7 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     parts.append(f'<text x="{left + pw / 2:.2f}" y="{height - 16}" font-size="13" fill="#162236" text-anchor="middle" {FONT}>{escape(x_label)}</text>')
     parts.append(f'<text x="18" y="{top + ph / 2:.2f}" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 {top + ph / 2:.2f})" {FONT}>{escape(y_label)}</text>')
     parts.append('</svg>')
-    return '\n'.join(parts) + '\n'
+    return '\n'.join(parts).replace(' stroke-dasharray=""', '') + '\n'
 
 
 def _chart(path, series, *, title, desc, x_label, y_label, width, height,
