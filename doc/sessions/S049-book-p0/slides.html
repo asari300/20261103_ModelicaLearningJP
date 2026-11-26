@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S049 本編の骨格（P0） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S049 本編の骨格（P0）">
+
+<section class="slide" id="S01">
+  <span class="tag">S049 · 2026-11-26 · 本編 P0</span>
+  <h1>図と数値を、コードと試験でつなぐ</h1>
+  <p class="lead">本編を厚くする第 1a 波。共通の図の部品、図の生成と照合、章の型の検査を作る</p>
+  <div class="big">本文の数値と図を、<b>同じスクリプトの出力</b>に結びつけた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">数えた結果</span>
+  <h1>このセッションで増えたもの</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">137</span><span class="l">core の試験（S048 の 124 から +13）</span></div>
+    <div class="kpi"><span class="n">13</span><span class="l">足した試験（図 8・型 5）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図のモジュール（P1 以降で追加）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">validation の誤り</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">課題</span>
+  <h1>図と章の型が、人の注意に頼っていた</h1>
+  <table class="compact">
+    <tr><th>課題</th><th>そのままにすると</th></tr>
+    <tr><td>SVG を手で書ける。軸・凡例・色の決まりが無い</td><td class="warn">章ごとに図の見た目と数値の出どころがばらつく</td></tr>
+    <tr><td>本文の数値とコードの出力を結ぶ試験が無い</td><td class="warn">コードを直すと本文が古くなる</td></tr>
+    <tr><td>「章の型」を機械で見る試験が無い</td><td class="warn">H2 の数・必須の節・定型文が章ごとに崩れる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">作ったもの</span>
+  <h1>4 つの部品と 2 つの試験</h1>
+  <table class="compact">
+    <tr><th>ファイル</th><th>役割</th></tr>
+    <tr><td><code>src/Python/figures/svgplot.py</code></td><td>折れ線・階段・棒・散布。目盛・凡例・<code>title</code>・<code>desc</code>・40 KB 上限</td></tr>
+    <tr><td><code>scripts/build_figures.py</code></td><td><code>fig_*.py</code> を全部実行。<code>--check</code> はバイト比較</td></tr>
+    <tr><td><code>tests/test_book_figures.py</code></td><td>SVG の妥当性・決定性・<code>CLAIMS</code>・<code>RECORDED</code></td></tr>
+    <tr><td><code>tests/test_book_shape.py</code></td><td>マーカーのある章だけ、H2・mermaid・画像・演習を見る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>数値が本文に届くまで</h1>
+  <svg class="fig" viewBox="0 0 820 200" role="img" aria-label="図のモジュールがデータを作り、本文の主張を試験が照合する流れ">
+    <rect class="svg-box-accent" x="8" y="60" width="150" height="70" rx="8"/>
+    <text class="svg-text-b" x="83" y="90" text-anchor="middle">fig_&lt;topic&gt;.py</text>
+    <text class="svg-text" x="83" y="112" text-anchor="middle">build(out)</text>
+    <rect class="svg-box" x="188" y="60" width="150" height="70" rx="8"/>
+    <text class="svg-text-b" x="263" y="90" text-anchor="middle">data/&lt;topic&gt;/</text>
+    <text class="svg-text" x="263" y="112" text-anchor="middle">CSV と SVG</text>
+    <rect class="svg-box" x="368" y="60" width="160" height="70" rx="8"/>
+    <text class="svg-text-b" x="448" y="90" text-anchor="middle">本文の数値</text>
+    <text class="svg-text" x="448" y="112" text-anchor="middle">CLAIMS(values)</text>
+    <rect class="svg-box" x="558" y="60" width="120" height="70" rx="8"/>
+    <text class="svg-text-b" x="618" y="90" text-anchor="middle">試験</text>
+    <text class="svg-text" x="618" y="112" text-anchor="middle">文字列の照合</text>
+    <rect class="svg-box" x="708" y="60" width="104" height="70" rx="8"/>
+    <text class="svg-text-b" x="760" y="90" text-anchor="middle">CI の記録</text>
+    <text class="svg-text" x="760" y="112" text-anchor="middle">RECORDED</text>
+    <line class="svg-line" x1="158" y1="95" x2="188" y2="95"/>
+    <line class="svg-line" x1="338" y1="95" x2="368" y2="95"/>
+    <line class="svg-line" x1="528" y1="95" x2="558" y2="95"/>
+    <line class="svg-line" x1="678" y1="95" x2="708" y2="95"/>
+  </svg>
+  <p>図の生成結果が本文の文字列と一致しなければ、<code>tests/test_book_figures.py</code> が落ちる</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">章の型</span>
+  <h1>マーカーは、出力を変えない</h1>
+  <p>書き直した章の末尾に <code>[//]: # (chapter-type: v2)</code> を置く。Markdown のリンク参照定義なので画面には出ない</p>
+  <ul>
+    <li><code>build_slides.py</code> の HTML が、マーカーの有無でバイト一致することを試験で確認</li>
+    <li><code>validate_repository.py</code> のリンク・見出しにも現れないことを確認</li>
+    <li>既存 36 章にはマーカーが無いので、いまの検査は 0 章を対象に通る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">検査の結果</span>
+  <h1>数字で見る</h1>
+  <table class="compact">
+    <tr><th>検査</th><th>結果</th></tr>
+    <tr><td>core の試験</td><td class="ok">137 件 合格・FAIL 0・SKIP 0</td></tr>
+    <tr><td><code>scripts/build_figures.py --check</code></td><td class="ok">0 モジュール・差分 0</td></tr>
+    <tr><td><code>scripts/validate_repository.py</code></td><td class="ok">0 件</td></tr>
+    <tr><td><code>check_docs.py</code></td><td class="ok">新しい 2 文書を含めて切れ 0</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">レビュー</span>
+  <h1>他のモデルのレビューは、まだ上限待ち</h1>
+  <p>Mimo → Qwen → GLM の 3 段と、最後の <code>ponytail-review</code> は、同時実行の上限（2 件）を別のプロジェクトの作業が使っていて開始できなかった</p>
+  <ul>
+    <li>S048 の指摘は、親が読み直して直した分だけ反映済み</li>
+    <li>上限が空いたら、S048 の差分 <code>c58bf23..270beab</code> から渡す</li>
+    <li>このセッションの差分も、同じ 3 段に渡す</li>
+  </ul>
+  <p class="warn">他モデルのレビューは未実施</p>
+</section>
+
+<section class="slide" id="S09">
+  <span class="tag">次回</span>
+  <h1>第 1b 波（P1〜P7）</h1>
+  <ul>
+    <li>建物熱・流体・冷凍空調・制御・推定・基礎の数値・総合の 7 パッケージ</li>
+    <li>各パッケージは <code>fig_&lt;topic&gt;.py</code> と <code>CLAIMS</code> を作り、本文を型に組み直す</li>
+    <li>レビューの上限が空いたら、先に S048 の 3 段を回す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
