@@ -130,7 +130,8 @@ def build(out):
 def CLAIMS(values):
     return [values['time_constant_s'], values['steady_on_k'], values['steady_off_k'],
             values['first_off_s'], values['half_period_s'], values['switches'],
-            values['band_low'], values['band_high']]
+            values['band_low'], values['band_high'], values['min_after_10000'],
+            values['max_after_10000'], values['energy_kwh']]
 
 
 if __name__ == '__main__':

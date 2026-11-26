@@ -126,15 +126,29 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
     if lo == hi:
         lo -= 1.0
         hi += 1.0
-    yticks, ystep = _ticks(lo, hi)
+    if y_min is None and y_max is None:
+        pad = (hi - lo) * 0.04
+        lo -= pad
+        hi += pad
+    all_yticks, ystep = _ticks(lo, hi)
+    yticks = [v for v in all_yticks if lo - 1e-9 <= v <= hi + 1e-9]
+    if len(yticks) < 2:
+        yticks = [lo, hi]
     yd = _decimals(ystep)
-    y0, y1 = yticks[0], yticks[-1]
+    y0, y1 = lo, hi
     x0 = min(xs) if x_min is None else float(x_min)
     x1 = max(xs) if x_max is None else float(x_max)
     if x0 == x1:
         x0 -= 1.0
         x1 += 1.0
-    xticks, xstep = _ticks(x0, x1)
+    if x_min is None and x_max is None:
+        pad = (x1 - x0) * 0.02
+        x0 -= pad
+        x1 += pad
+    all_ticks, xstep = _ticks(x0, x1)
+    xticks = [v for v in all_ticks if x0 - 1e-9 <= v <= x1 + 1e-9]
+    if len(xticks) < 2:
+        xticks = [x0, x1]
     xd = _decimals(xstep)
 
     left, right, top, bottom = 78, 22, 58, 66
@@ -143,10 +157,10 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
         raise ValueError('margins leave no plotting area')
 
     def sx(v):
-        return left + (v - xticks[0]) / (xticks[-1] - xticks[0]) * pw
+        return left + (v - x0) / (x1 - x0) * pw
 
     def sy(v):
-        return top + (yticks[-1] - v) / (yticks[-1] - yticks[0]) * ph
+        return top + (y1 - v) / (y1 - y0) * ph
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -189,13 +203,19 @@ def _render(series, *, title, desc, x_label, y_label, width, height,
             if label:
                 parts.append(f'<text x="{left + pw - 4}" y="{y - 4:.2f}" font-size="11" fill="#4a5563" text-anchor="end" {FONT}>{escape(_check_text(label, "hlines label"))}</text>')
     cursor = left
+    row = 0
     for s in prepared:
-        if cursor > width - 120:
+        item_width = 34 + 7 * len(s['name'])
+        if cursor > left and cursor + item_width > width - 22:
+            row += 1
             cursor = left
-        sample = f'<line x1="{cursor}" y1="24" x2="{cursor + 18}" y2="24" stroke="{s["color"]}" stroke-width="3" stroke-dasharray="{s["dash"]}"/>'
-        text = f'<text x="{cursor + 24}" y="28" font-size="12" fill="#33475b" {FONT}>{escape(s["name"])}</text>'
+        y = 24 + row * 20
+        if y + 4 > top:
+            raise ValueError('legend does not fit above the plot')
+        sample = f'<line x1="{cursor}" y1="{y}" x2="{cursor + 18}" y2="{y}" stroke="{s["color"]}" stroke-width="3" stroke-dasharray="{s["dash"]}"/>'
+        text = f'<text x="{cursor + 24}" y="{y + 4}" font-size="12" fill="#33475b" {FONT}>{escape(s["name"])}</text>'
         parts.extend([sample, text])
-        cursor += 34 + 7 * len(s['name'])
+        cursor += item_width
     parts.append(f'<text x="{left + pw / 2:.2f}" y="{height - 16}" font-size="13" fill="#162236" text-anchor="middle" {FONT}>{escape(x_label)}</text>')
     parts.append(f'<text x="18" y="{top + ph / 2:.2f}" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 {top + ph / 2:.2f})" {FONT}>{escape(y_label)}</text>')
     parts.append('</svg>')

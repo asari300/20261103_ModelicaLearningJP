@@ -67,7 +67,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 ```
 
-Modelica の `RoomControl` は OpenModelica 1.27.2 で CI の S012 が実行し、10000 秒以降は 292.650〜293.650 K の帯で切替 127 回と記録しました（[STATUS](../../doc/reports/STATUS.md) の表）。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。
+Modelica の `RoomControl` は OpenModelica 1.27.2 で CI の S012（`ci.yml` のコメントのラベル）が実行し、STATUS には 292.650〜293.650 K の帯で切替 127 回とだけ記録されています。時間窓は書かれていないため、86400 秒の 127 回と同じ窓かは【未確認】です。手元で OpenModelica を実行していない場合は、CI の記録と図を分けて扱います。
 
 ## 期待結果と図の読み方
 
@@ -107,7 +107,7 @@ Modelica の `RoomControl` は OpenModelica 1.27.2 で CI の S012 が実行し�
 
 - 確認日: 2026-11-26。
 - 室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。
-- Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012）の記録で、手元の再実行ではない。
+- Python の図はイベント間を解析解で進める。Modelica の結果は CI（OpenModelica 1.27.2、S012 は `ci.yml` のコメントのラベル）の記録で、手元の再実行ではない。STATUS に S012 の表記と時間窓は無い【未確認】。
 - [1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（確認日 2026-11-26 UTC）。
 
 [//]: # (chapter-type: v2)
