@@ -123,7 +123,7 @@ python3 -m unittest tests.test_adapter_acceptance -v
 | 内容 | 区分 | 根拠 |
 | --- | --- | --- |
 | 優先度配列の表、PID の例、拒否される書込み | 実行した（手元、Python。メモリ上のモック） | 図のモジュール（2026-12-02、S068） |
-| `analog-input,1` の `present-value` の ReadProperty（21.5 ℃） | loopback（127.0.0.1 の UDP、BACpypes3 0.0.110、両端とも自作）。手元では未実行 | `tests/test_protocol_loopback.py`、CI の `protocols` ジョブ（全ジョブ成功の最後の記録は run 44459563568、S045）。[検証記録](../../doc/reports/protocol-loopback-validation.md) |
+| `analog-input,1` の `present-value` の ReadProperty（21.5 ℃） | loopback（127.0.0.1 の UDP、BACpypes3 0.0.110、両端とも自作）。手元では未実行 | `tests/test_protocol_loopback.py`、CI の `protocols` ジョブ（この章が根拠にする記録は run 44459563568、2026-11-19 の全ジョブ成功、S045）。[検証記録](../../doc/reports/protocol-loopback-validation.md) |
 | WriteProperty の優先度、Relinquish_Default の読取り | 未実行 | モックはメモリ内で、UDP に何も送らない |
 | 実機・他社の BACnet 機器 | 未実行 | 機器が無い |
 

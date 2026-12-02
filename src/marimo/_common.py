@@ -52,7 +52,8 @@ def omc_path():
 def run_modelica(model, stop_time):
     """ModelicaLearningJP.<model> を omc で stop_time 秒実行し、結果の列を {名前: [値]} で返す。
 
-    一時フォルダで動かし、終わったら消す。omc が無ければ FileNotFoundError。
+    一時フォルダで動かし、終わったら消す。omc が無ければ FileNotFoundError（未実行）。
+    omc が失敗した（終了コードが 0 でない、`resultFile = ""`、結果が stop_time に届かない）ときは RuntimeError（失敗）。
     """
     omc = omc_path()
     if omc is None:
@@ -67,9 +68,16 @@ def run_modelica(model, stop_time):
             f'simulate(ModelicaLearningJP.{model}, stopTime={stop_time}, outputFormat="csv", '
             f'fileNamePrefix="{model}"); getErrorString();\n', encoding='utf-8')
         done = subprocess.run([omc, str(mos)], cwd=tmp, capture_output=True, text=True, timeout=600)
+        log = (done.stdout + done.stderr)[-1500:]
+        # omc は assert で途中停止しても終了コード 0 を返し、結果 CSV を途中まで残す（resultFile = "" になる）。S095
         if not (Path(tmp) / f'{model}_res.csv').is_file():
-            raise RuntimeError(f'omc は {model} の結果を出さなかった:\n' + (done.stdout + done.stderr)[-1500:])
-        return load_csv(tmp, model)
+            raise RuntimeError(f'omc は {model} の結果を出さなかった:\n' + log)
+        if done.returncode != 0 or 'resultFile = ""' in done.stdout:
+            raise RuntimeError(f'omc の {model} は失敗した（終了コード {done.returncode}）:\n' + log)
+        res = load_csv(tmp, model)
+        if res['time'][-1] < stop_time * (1 - 1e-6):
+            raise RuntimeError(f'omc の {model} は t = {res["time"][-1]} で止まった（要求は {stop_time}）:\n' + log)
+        return res
 
 
 def explainer_html(name):

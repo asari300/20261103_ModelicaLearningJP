@@ -207,6 +207,8 @@ jobs:
       - name: ESI の deb を集める（キャッシュが外れたとき）
         id: esi-stage
         if: steps.esi-cache.outputs.cache-hit != 'true'
+        env:
+          ESI_DEB_MIN: 6   # 名前が openfoam で始まる deb の期待の個数。足りなければ保存しない（S095）
         run: sh scripts/esi-deb-cache.sh stage "$RUNNER_TEMP/esi-debs"
       - name: ESI の deb を保存する（入れ終わった後だけ）
         if: steps.esi-cache.outputs.cache-hit != 'true' && steps.esi-stage.outputs.count != '0'

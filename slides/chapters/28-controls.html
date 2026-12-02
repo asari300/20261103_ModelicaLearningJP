@@ -239,7 +239,7 @@ python3 -m unittest discover -s tests -p test_controls_extended.py -v
 </code></pre>
 <p>1 本目が <code>data/controls-step/</code> に CSV 8 本と SVG 2 本を作る。2 本目は作り直した結果を <code>data/</code> とバイト比較する。3 本目は PID・サーモスタット・MPC の既存の試験で、飽和・手動・古い測定・状態と MPC を含む 5 件が通る（手元で実行）。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見る。</p>
 </section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/controls-step/step_response.svg" alt="4 方式のステップ応答。17 °C から 20 °C への室温。P は 17.86 °C で止まり、PI は 20.63 °C まで行き過ぎ、サーモスタットは帯の中で往復し、MPC は 20 °C を保つ" /></p>
-<p>横軸は時間（s）、縦軸は室温（°C）。破線の水平線が目標 20 °C。P は 17.86 °C で水平になり、PI は 20.63 °C で山をつくって 20 °C へ戻る。サーモスタットは 19.5〜20.5 °C を往復し、MPC は 1830 s で 20 °C に着いて動かない。</p>
+<p>横軸は時間（s）、縦軸は室温（°C）。破線の水平線が目標 20 °C。P は 17.86 °C で水平になり、PI は 20.63 °C で山をつくって 20 °C へ戻る。サーモスタットは 19.5〜20.5 °C を往復し、MPC は 1830 s で 20 °C に着き、細かく切り替えて保つ。</p>
 <p><img src="../../data/controls-step/windup.svg" alt="冷えた部屋からの立ち上がり。積分を止める PID は 20.77 °C まで、止めない PID は 27.95 °C まで行き過ぎる" /></p>
 <p>横軸は時間（s）、縦軸は室温（°C）。実線が積分を止める <code>extended.PID</code>、破線が止めない <code>PlainPID</code>。同じゲインで、積分が溜まったかどうかだけが違う。</p>
 <p>どちらも与えたプラントの模擬で、実機の測定ではない。結果の区分は「Python の計算（手元で実行）」。切替 127 回は 10 章の記録の転記（STATUS.md、S012）で、この章の実行ではない。</p>

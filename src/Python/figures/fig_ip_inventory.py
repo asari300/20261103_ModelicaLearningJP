@@ -167,7 +167,11 @@ def figure(path, n, c):
 def CLAIMS(values):
     v = values
     return [v['n_bundled'], v['n_fetched'], v['n_not_bundled'], v['n_assets'],
-            v['cat_total'], v['cat_filled'], v['cat_null'], v['cat_noted'], v['cat_plain']]
+            v['cat_total'], v['cat_filled'], v['cat_null'], v['cat_noted'], v['cat_plain'],
+            # S095: 1 桁の数字は別の場所の数字で隠れるので、章の文の形のまま 1 つの文字列で守る
+            f"{v['n_assets']} 件を分けると、同梱 {v['n_bundled']}、取得だけ {v['n_fetched']}、同梱しない {v['n_not_bundled']}",
+            f"{v['cat_total']} 件のうち、ライセンスの欄が埋まっているのは {v['cat_filled']}、空は {v['cat_null']}",
+            f"注記（「README 記載」「要確認」など）が無いのは {v['cat_plain']}、ある {v['cat_noted']}"]
 
 
 if __name__ == '__main__':

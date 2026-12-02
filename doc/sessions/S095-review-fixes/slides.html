@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S095 review-fixes — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S095 review-fixes">
+
+<section class="slide" id="S01">
+  <span class="tag">S095 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>S094 のレビューの「事実の誤り」と「失敗を成功に見せる経路」を直す</h1>
+  <p class="lead">先に失敗する試験で再現し、それから直した</p>
+  <div class="big">M1 · M3 · L1 · L2 · L6 · L7 · L8 · L9 と、<code>CLAIMS</code> の行ごとの照合 3 章</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">M1</span>
+  <h1><code>run_modelica</code> は途中で止まった実行を成功にしなくなった</h1>
+  <ul>
+    <li>実 omc は <code>assert</code> で止まっても終了コード 0、CSV は途中まで、返り値は <code>resultFile = ""</code></li>
+    <li>代役の <code>omc</code> 3 通り（途中・終了 0、途中・終了 1、最後まで・終了 0）で、直す前は 4 件が落ちた</li>
+    <li>検査: 終了コード 0、<code>resultFile = ""</code> が無い、最後の時刻が <code>stop_time</code> に届く。満たさなければ <code>RuntimeError</code></li>
+    <li>omc が無いときは今までどおり <code>FileNotFoundError</code>（未実行）。失敗と区別できる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">M3 · L1</span>
+  <h1>10 章の単位の誤り: 10 倍ではなく 1000 分の 1</h1>
+  <table>
+    <tr><th>入れた値</th><th>時定数 C/G</th><th>定常点の上昇 Q/G</th></tr>
+    <tr><td>C = 1e6 J/K、Q = 3000 W</td><td>10000 s</td><td>30 K</td></tr>
+    <tr><td>数字 1000 を J/K、3 を W に</td><td>10 s（1000 分の 1）</td><td>0.03 K（1000 分の 1）</td></tr>
+  </table>
+  <p>演習 10 の解答 5 の「C=1000 J/K に直せば同じ」は 1e6 J/K の誤り。直した。再発は試験が見る</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">L2 · L6 · L7</span>
+  <h1>本文の言い回し 3 か所</h1>
+  <ul>
+    <li>30・31 章: 「全ジョブ成功の最後の記録は run …」を「この章が根拠にする記録は run …、2026-11-19 の全ジョブ成功」に。run の ID は変えない</li>
+    <li>36 章: 99.02 W で止まる理由を 1 文（条件つき積分）。字数は 10841 のまま</li>
+    <li>28 章: 「MPC は着いて動かない」を「着き、細かく切り替えて保つ」に（8457 回の切替と合う）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">L9 · L8 · M2 の一部</span>
+  <h1>CI の保存・ノートの約束・行ごとの照合</h1>
+  <ul>
+    <li><code>stage</code> は環境変数 <code>ESI_DEB_MIN</code> に満たなければ <code>count=0</code>（5 個は保存しない、6 個は保存する）。CI は 6 を渡す</li>
+    <li>02・19 章の <code>omc --version</code> は版の表示だけ。<code># no-mo:</code> の章はボタンを置かない約束なので、コードは直さず README に例外を書いた</li>
+    <li>05・34・36 章の表と文を、行ごと・文ごとの 1 つの文字列で <code>CLAIMS</code> に。値を変えて落ちることを確かめた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>M2 の全体（<code>CLAIMS</code> を章の表の書き方に合わせて作り替える）と L3・L5</li>
+    <li>L4（<code>.mo</code> と Python の定数の突き合わせ）</li>
+    <li>Q1〜Q3（要確認）</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
