@@ -6,7 +6,8 @@
 | --- | --- |
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
 | [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
-| [_common.py](_common.py) | 2 本が共有する部品（図のモジュールの定数の差し替え、omc の実行） |
+| [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
+| [_common.py](_common.py) | 3 本が共有する部品（図のモジュールの定数の差し替え、omc の実行） |
 
 ## 開き方
 
@@ -32,6 +33,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 7. 演習へのリンク
 
 ## `.mo` の実行の約束
+
+- 実行できるモデルが無い章（14 章の ClaRa は CI に入っていない）は、ファイルの先頭近くに `# no-mo: 理由` の行を置き、ボタンも omc も置かずに「この章に実行できるモデルは無い」と理由を書く。試験がこの形を見る（S055）。
 
 - `mo.ui.run_button` を押したときだけ `omc` を動かす。開いただけ・スクリプト実行・CI の `marimo` ジョブでは動かさない。
 - `omc` が PATH に無いときは「未実行」と表示し、記録済みの値（出どころつき）だけを見せる。成功を装わない。

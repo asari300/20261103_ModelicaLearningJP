@@ -3,7 +3,7 @@
 - 各ノートブックが Python として構文解析できる、`marimo.App(` と `app.run()` を持つ
 - 参照する本文・図・.mo・図のモジュールのパスが実在する
 - 外部 URL を読み込まない（<script>・<link>・src=・@import）、/home/ を含まない
-- omc のセルは run_button で囲まれ、omc が無いときの「未実行」の分岐がある
+- omc のセルは run_button で囲まれ、omc が無いときの「未実行」の分岐がある（`# no-mo: 理由` の行がある章は、ボタンも omc も置かず「実行できるモデルは無い」と書く。S055）
 - 組み直した章（chapter-type: v2）ごとに、章の番号で始まるノートブックと図解 HTML がある
 - 図解の .html（レンダラ生成）にはソース .src.html が、.excalidraw には JSON として読める元と、外部を読まない SVG があり、図解とノートブックがその SVG を参照する（S054）
 - _common.patched / rebuild は、図のモジュールを元に戻し、リポジトリに何も書かない
@@ -69,6 +69,12 @@ class NotebookFiles(unittest.TestCase):
         for path in NOTEBOOKS:
             text = read(path)
             with self.subTest(path.name):
+                if re.search(r'(?m)^# no-mo: ', text):
+                    # 実行できるモデルが無い章（S055、14 章の ClaRa）。ボタンも omc も置かず、その理由を書く
+                    self.assertNotIn('run_modelica(', text)
+                    self.assertNotIn('run_button(', text)
+                    self.assertIn('実行できるモデルは無い', text)
+                    continue
                 self.assertIn('mo.ui.run_button(', text)
                 self.assertIn('mo.stop(not (run_omc.value or common.STRICT))', text)
                 self.assertIn('common.omc_path() is None', text)

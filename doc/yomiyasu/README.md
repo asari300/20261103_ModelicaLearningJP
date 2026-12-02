@@ -30,3 +30,9 @@
 | 記録 | 持ち分 | 直した数 |
 | --- | --- | --- |
 | [S039](2026-11-19-S039.md) | ADR 5 本、`doc/setup/`、STATUS・REQUIREMENTS、FILES.md | 4 件（4 ファイル、各 1 行） |
+
+### 2026-12-02 S055（[セッション文書](../sessions/S055-book-p3-ch14/解説書.md)）
+
+| 記録 | 持ち分 | 直した数 |
+| --- | --- | --- |
+| [S055-ch14](2026-12-02-S055-ch14.md) | `book/chapters/14-clara.md`、`book/exercises/14-clara.md` | 9 件（2 ファイル。読点を外した） |
