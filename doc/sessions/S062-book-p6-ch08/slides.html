@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S062 book-p6-ch08 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S062 book-p6-ch08">
+
+<section class="slide" id="S01">
+  <span class="tag">S062 · 2026-12-02 · 本編 P6</span>
+  <h1>08 章を、電気・熱・機械の対応とエネルギー収支の章に組み直した</h1>
+  <p class="lead">解析解の式を並べるだけだった章を、導出・表・図・演習・ノート・図解のそろった型にした</p>
+  <div class="big">収支の残差は dt = 0.01 s で <b>0.0464 J</b>、0.002 s で <b>0.00876 J</b>（5.29 倍小さい）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P6 の 08 章の分</h1>
+  <ul>
+    <li>本文を 9 から 14 の H2 に。3 つの系の対応、<code>dE/dt=-d*v^2</code> の導出、Euler の残差が dt^2 の増分の積み上げであること、Modelica との比較</li>
+    <li>演習 08 を 6 問と発展 1 問に。<code>fig_numerics.py</code> に <code>spring_heat_figure</code> を足し、図 3 枚と CSV 2 本</li>
+    <li>marimo ノート（<code>SpringMass</code> と <code>HeatCapacity</code> の <code>.mo</code> を実行）、図解 HTML、Excalidraw を 1 組</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1><code>basics.py</code> の関数を使い、残差を式で説明する</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>旧本文の数値</td><td>0.0464 J・0.00876 J・0.00742 m・3.68e-5 K は出力と一致。変更なし</td><td>計画の「一致するか確かめ、違えば直す」</td></tr>
+    <tr><td>残差の導出</td><td>増分は <code>(dt^2/2)*(v^2+(x+d*v)^2)</code>。総和が <code>energy_balance_errors</code> と一致</td><td>05 章の局所と大域の関係で 1 次を説明できる</td></tr>
+    <tr><td>熱の収支</td><td>更新式そのものなので残差は丸め誤差（2.56e-9 J）</td><td>独立な検証にならない理由を式で言える</td></tr>
+    <tr><td><code>.mo</code></td><td>置いた（<code>SpringMass</code>・<code>HeatCapacity</code>、STRICT で 1e-3）</td><td>CI が実行して解析解と照合している</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>残差、エネルギー、Modelica の記録</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th></tr>
+    <tr><td>Euler の最大誤差（dt を 5 分の 1）</td><td>ばね 5.19 倍、熱 5.00 倍小さい。05 章の 1 次と同じ</td></tr>
+    <tr><td>20 s のエネルギー（初期 0.5 J）</td><td>dt = 0.05 s で 0.191 J、0.1 s で 0.52 J、0.2 s で 3.79 J</td></tr>
+    <tr><td>OpenModelica（CI の記録）</td><td>ばね 1.19e-5 m、熱 3.58e-4 K。熱は Euler（3.68e-5 K）より大きい</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="保存則から 3 つの式が立ち、ばねのエネルギー収支の残差が Euler の刻みに比例する流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">保存則と 3 つの式</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">dE/dt = -d*v^2</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">Euler の残差は dt に比例</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>01 章を後続のセッションで。05・08 章の「次の章」と整合を取る</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+    <li>CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
