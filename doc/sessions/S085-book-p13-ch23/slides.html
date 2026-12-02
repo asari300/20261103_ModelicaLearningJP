@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S085 book-p13-ch23 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S085 book-p13-ch23">
+
+<section class="slide" id="S01">
+  <span class="tag">S085 · 2026-12-02 · 本編 P13</span>
+  <h1>23 章を、Rust の作る順と壊す順の章に組み直した</h1>
+  <p class="lead">実物の <code>fmi2-feedthrough.rs</code>（55 行）を読み、FMU の後始末が作った順の逆になる理由を行番号で示す</p>
+  <div class="big">FMI の関数 <b>9</b> 個、<code>unsafe</code> <b>8</b> か所、戻る場所 <b>8</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P13 のうち 23 章だけ</h1>
+  <ul>
+    <li>旧 23 章は定型の見出しと汎用の図で、数値例が無かった</li>
+    <li>共有ライブラリを開き、インスタンスを作り、逆の順に壊す流れを、ソースの行で示した</li>
+    <li>24・26・27 章は触らない。組込みの no_std は 29 章への 1 文のリンク</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>図はモジュールで作り、cargo は動かさない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_rust_fmi_order.py</code>がソースを正規表現で読む</td><td>行と数が変わったら、本文が古いと試験が知らせる</td></tr>
+    <tr><td>順序</td><td><code>lib</code> を先に宣言し、<code>Drop</code> が逆順に呼ぶ</td><td>言語の規則。型（借用）は縛らず、順序そのものの試験も無い</td></tr>
+    <tr><td>Rust の実行</td><td>CI の <code>rust</code> ジョブの記録だけ</td><td>手元の cargo は動かさない（CPU と約束）</td></tr>
+    <tr><td>字数</td><td>3499 字（上限 3500）</td><td>最初の版は 4832 字で、削った。出典は箇条書きのまま</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>呼び出しの順</td><td><code>dlopen</code> 24、<code>Library</code> 26、<code>fmi2Instantiate</code> 41、<code>Instance</code> 43、<code>terminate</code> 51、<code>drop</code> 53</td></tr>
+    <tr><td>数</td><td>FMI の関数 9 個、<code>extern</code> 7 個、<code>unsafe</code> ブロック 8、<code>Instance</code> の後に戻る場所 8（<code>?</code> 7、<code>return Err</code> 1）</td></tr>
+    <tr><td>CI の記録</td><td>実 FMU の試験が <code>t=1 output=2</code>（run 42457703276）。<code>rust</code> ジョブはモック 3 件と実 FMU 1 件が合格（run 46887221268）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>外の Library の中に Instance、先に壊すのは内側</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Library の中に Instance があり、Instance の fmi2FreeInstance が先、Library の dlclose が後に呼ばれる流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="135" y="132" text-anchor="middle">dlopen: Library</text>
+    <line class="svg-line" x1="250" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="425" y="132" text-anchor="middle">Instance を作る</text>
+    <line class="svg-line" x1="540" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="210" height="70" rx="10"/>
+    <text class="svg-text-b" x="675" y="132" text-anchor="middle">free、次に dlclose</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 23 章の行、用語 5 語、出典 [230]〜[235] を足す（<code>P13-ch23.md</code>）</li>
+    <li><code>Instance</code> に <code>Library</code> を借用させるか、<code>fmi2Fatal</code> の後の解放、失敗後の <code>terminate</code> は判断待ち（既定は直さない）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

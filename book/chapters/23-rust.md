@@ -1,45 +1,123 @@
-# 23 RustとFMUライフサイクル
+# 23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける
 
 ## 学習目標・前提・時間
-目的はRustとFMUライフサイクルの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
 
-## 原理と用語
-RustではFMUインスタンスの所有者を一つに保ち、instantiate、初期化、step、terminate、freeの順序と失敗時の片付けを型またはRAIIで表す。
+- Rust の FMI 呼び出しで、作る順と壊す順を、ソースの行つきで説明できる。
+- FFI で呼ぶ FMI の関数と `unsafe` の数を、ソースから数えられる。
+- 失敗して戻っても `fmi2FreeInstance`、`dlclose` の順で片付く理由を、`Drop` で説明できる。
 
-## 適用時の判断
-熱流保存則の例に加え、Rust FFIで公式FMI 2 CS Feedthroughをロードする例がある。Linux x86_64の限定実行記録は[Rust README](../../src/Rust/fmi-feedthrough/README.md)と[検証記録](../../doc/reports/validation.md)を参照。正常系とsetup失敗時のfreeおよびNaN拒否を試験したが、任意FMU・全異常経路・他ABIの検証ではない。信頼できないFMUはネイティブコードであり隔離が必要。
+前提は [22 PythonによるFMU実行](22-python-fmu.md) の 5 段と [20 FMIとFMUの境界](20-fmi.md)。時間は 60 分。次は [24 SSPによる構成](24-ssp.md)。信頼できない FMU は読み込まず、実設備には接続しない。
 
-## データの流れ
+## 原理
+
+FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は呼び出し側が守る。Rust なら片付けを `Drop` に任せられる [231]。C を呼ぶには `extern "C"` で関数を宣言し、呼び出しを `unsafe` に入れる [232]。`unsafe` は、コンパイラが確かめない約束を人が守る印である。
+
+この例の C との境界は 3 つ。共有ライブラリの `dlopen`・`dlsym`・`dlclose`、メモリの `calloc`・`free`、可変引数のロガー `fmi_logger`（C の 7 行）。FMU の 9 個の関数は `dlsym` で探し、`transmute` で関数ポインタにする。型が C の署名と違っても通るので、一致は人が守る。
+
+## 作る順と壊す順
+
+1. 作る: `dlopen` で開き（`fmi2-feedthrough.rs:24`）、すぐ `Library` に包む（`fmi2-feedthrough.rs:26`）。`fmi2Instantiate` の結果を `Instance` に包む（`fmi2-feedthrough.rs:43`）。包む前の失敗には、閉じる物が無い。
+2. 使う: 初期化、`fmi2SetReal`、`fmi2DoStep`[62]、`fmi2GetReal`、`fmi2Terminate`。
+3. 壊す: `Library` と `Instance` に `Drop` がある（`fmi2-feedthrough.rs:10`、`fmi2-feedthrough.rs:19`）。所有者がスコープを出ると値は破棄され [230]、ローカル変数は宣言の逆順に破棄される [231][233]。`lib` を先に宣言したので、`fmi2FreeInstance`、次に `dlclose` の順になる。FMU の関数は共有ライブラリの中にあるので、先に `dlclose` すると free を呼べない [235]。成功の経路は `drop(instance); drop(lib);` と明示し（`fmi2-feedthrough.rs:53`）、戻る経路も同じ規則で同じ順になる。
+4. 型が守らないこと: `Instance` は `Library` を借用しない。順序は宣言の並びと明示の `drop` が守り、入れ替えてもコンパイラは止めない。順序そのものを見る試験も無い。
+5. `terminate` は成功の経路だけ（`fmi2-feedthrough.rs:51`）。FMI は `fmi2Error`・`fmi2Fatal` の後の `fmi2Terminate` を認めない [234]。`status()` は 0・1 以外を `Err` にして `?` で戻す。
+
+## 数値例 1: 実 FMU の記録 t=1 output=2
+
+公式 Feedthrough FMU に入力 2.0 を設定し、`doStep(0.0, 1.0)` で t = 1 に進めて読むと出力は 2.0 になる。許容は 1e-12（`fmi2-feedthrough.rs:50`）。
+
+22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。区分は CI で実行。`rust` ジョブは run 46887221268 で合格し、`t=1 output=2` は run 42457703276 の記録。
+
+## 数値例 2: ソースから数える
+
+`fmi2-feedthrough.rs` は 55 行で、図のモジュールが正規表現で数えた（ソースを読んだだけ）。
+
+- `dlsym` で探す FMI の関数は 9 個で、試験のモック FMU の 9 個と同じ。
+- `extern` の関数は 7 個。`unsafe` ブロックは 8（`Drop` の中 2、`dlopen` と `dlerror` 2、記号の探索 2、`fmi2Instantiate` 1、実験 1）。
+- `Instance` を作った後に戻る場所は 8 か所（`?` が 7、`return Err` が 1）。
+
+## 22 章との対応
+
+| 段 | Python（`fmu_bridge.py`） | Rust（`fmi2-feedthrough.rs`） |
+| --- | --- | --- |
+| 読む | `read_model_description`（10） | 読まず、GUID（41）と値の参照（47・49）は直書き |
+| 作る | `instantiate`（20〜23） | `dlopen`（24）、`dlsym`（34〜36）、`fmi2Instantiate`（41） |
+| 初期化 | 24〜26 | 45 |
+| 刻み | 29〜31 | 47〜49 |
+| 終了 | `finally` の `terminate`、`freeInstance`（35〜39） | `terminate`（51）、`Drop`（53） |
+
+Python は `finally`、Rust は `Drop` で片付ける。
+
+## 構成図
 
 ```mermaid
-flowchart LR
-  A[入力と単位の確認] --> B[モデル・変換]
-  B --> C[出力と品質]
-  C --> D[残差・範囲の確認]
+flowchart TB
+  A["dlopen: Library"] --> B["dlsym 9 個"]
+  B --> C["fmi2Instantiate: Instance"]
+  C --> D["初期化 3 つ"]
+  D --> E["SetReal, DoStep, GetReal"]
+  E --> F["fmi2Terminate"]
+  F --> G["drop Instance: fmi2FreeInstance"]
+  G --> H["drop Library: dlclose"]
+  D -.->|"失敗して戻る"| G
+  E -.->|"失敗して戻る"| G
 ```
 
-入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
+破線は失敗して戻る経路で、`terminate` を通らず、`Instance`、`Library` の順に破棄される。
 
-## コードと具体例
-[実装](../../src/Rust/fmi-feedthrough/src/bin/fmi2-feedthrough.rs)ではインスタンスを所有する`Instance`の`Drop`でfreeし、共有ライブラリより先に解放する。FMI 2のloggerは可変引数なので[C側の実装](../../src/Rust/fmi-feedthrough/src/fmi_callbacks.c)で`va_list`を扱う。構造体は`repr(C)`、VRはu32、配列長はusize、ステータスとBooleanはC intである。ターゲットのABIと一致することが前提で、任意FMU対応ではない。
+## 実行
 
-```sh
+```bash
+python3 src/Python/figures/fig_rust_fmi_order.py
+cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 ```
 
-実FMUの値2とsetup失敗時freeを検証する。詳細とライセンスは[Rust README](../../src/Rust/fmi-feedthrough/README.md)。
+1 本目は `data/rust-fmi-order/` に CSV と図を作り、cargo は呼ばない。2 本目はモック試験 3 件、3 本目は `python3 scripts/fetch_reference_fmu.py` で参照 FMU を取得してから動かす実 FMU の試験。2・3 本目は未実行。
 
-## 実行と期待値
-上のコマンドの前に取得scriptを実行。環境変数なしでは実FMU試験は実行されない。
+## 期待結果と図の読み方
 
-## エラーと対処
-`missing symbol`はFMI版またはモデルの不一致。`dlopen`失敗はLinux版バイナリや依存ライブラリを確認する。
+![fmi2-feedthrough.rs の 14 の出来事と、Library と Instance の寿命の棒](../../data/rust-fmi-order/ownership_order.svg)
+
+縦はソースの順、右の 2 本の棒が `Library` と `Instance` の寿命である。内側の `Instance` が先（1）、`Library` が後（2）に閉じる。
+
+| 内容 | 区分 | 根拠 |
+| --- | --- | --- |
+| 図と、行・数の読み取り | 実行した（手元、Python の標準ライブラリ） | 図のモジュール（S085） |
+| モック FMU の試験 3 件 | CI で実行 | run 46887221268 の `rust` ジョブ |
+| 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は run 42457703276 |
+| 手元の `cargo`、順序そのものの試験、他 ABI、実機 | 未実行 | 動かしていない |
+
+## よくある誤りと切り分け
+
+- `missing symbol fmi2…`: FMU の版か名前が違う。確認: `dlsym` の 9 個の名前と `fmiVersion`。
+- `dlopen` の失敗: `Feedthrough.so` が無い。確認: エラー文（`fmi2-feedthrough.rs:25`）。
+- `fmi2Instantiate failed`: GUID（`fmi2-feedthrough.rs:41`）が別の FMU のもの。この例は公式 Feedthrough 専用である。
 
 ## 演習
-初期化に失敗したインスタンスのfreeは？ ヒント: 「原理と用語」の節に戻る。
 
-## 解答・評価
-取得できた資源の所有権に応じ必ずfreeする。terminateが可能かは状態に依存する。 根拠と単位を説明できたかを評価する。
+[演習 23](../exercises/23-rust.md) の 5 問と発展 1 問（順序、読み替え、戻る経路、数える、区分、型）。
 
-## 制約と一次出典
-確認日2026-11-05 UTC、対象: rustc 1.99.1。一次情報: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html 。取得状態は[出典台帳](../../doc/research/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../doc/reports/integration-validation.md)。
+図解は [ch23-rust-ownership-order.html](../figures/explainers/ch23-rust-ownership-order.html)。ノートは `src/marimo/ch23_rust_fmi_order.py`（[開き方](../../src/marimo/README.md)）。
+
+## まとめと次の章
+
+- 壊す順は作る順の逆で、Rust は宣言の逆順に `Drop` を呼ぶ。
+- FMI の関数 9 個と `unsafe` ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。
+- Rust の実行は CI の記録（手元は未実行）。
+
+次は [24 SSPによる構成](24-ssp.md)。組込みは [29 Modbus のレジスタ](29-modbus.md)。
+
+## 制約と出典
+
+- 確認日: 2026-12-02。Linux x86_64 だけ、公式 Feedthrough 専用（GUID と値の参照は直書き）、CS のみ。
+- 【未確認】: `fmi2Fatal` の後は他の関数を呼べない [234] が、この例は free を呼ぶ。
+- [62] <https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc>（22 章で取得）。
+- [230] <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>（確認日 2026-12-02 UTC）。
+- [231] <https://doc.rust-lang.org/book/ch15-03-drop.html>（同上）。
+- [232] <https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html>（同上）。
+- [233] <https://doc.rust-lang.org/reference/destructors.html>（同上）。
+- [234] <https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc>（同上）。
+- [235] <https://man7.org/linux/man-pages/man3/dlclose.3.html>（同上、要旨のみ）。
+
+[//]: # (chapter-type: v2)

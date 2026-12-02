@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>Rustで FMU を作る順と壊す順</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.tight th, .tight td { padding-inline: .5rem; }
+.tight td:first-child, .tight th:first-child { white-space: nowrap; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</p>
+    <h1>先に作った物ほど後に壊す。Rust は宣言の逆順に Drop を呼ぶ</h1>
+    <p class="lead">FMU を Rust から動かす例（<code>fmi2-feedthrough.rs</code>、55 行）は、共有ライブラリ、インスタンスの順に作り、逆の順に壊す。順序を守るのは型ではなく、宣言の並びである。行番号と数はソースを読んだ値で、Rust は手元で動かしていない。実行の根拠は CI の記録。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">作る順</p>
+    <h2>開く、探す、作る、使う、終える</h2>
+    <figure id="fig-acquire">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 400" aria-label="作る順の 5 段。1 dlopen で共有ライブラリを開き Library に包む（24・26 行）。2 dlsym で FMI の関数 9 個を探す（34 から 36 行）。3 fmi2Instantiate の結果を Instance に包む（41・43 行）。4 初期化と SetReal、DoStep、GetReal で使う（45 から 49 行）。5 fmi2Terminate は成功のときだけ（51 行）。">
+      <rect class="ve-slot" x="20" y="12" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="34" text-anchor="middle">① 開く</text>
+      <text class="ve-axis-t" x="160" y="56">dlopen、Library に包む（24・26）</text>
+      <rect class="ve-slot" x="20" y="88" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="110" text-anchor="middle">② 探す</text>
+      <text class="ve-axis-t" x="160" y="132">dlsym で FMI の関数 9 個（34〜36）</text>
+      <rect class="ve-slot" x="20" y="164" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="186" text-anchor="middle">③ 作る</text>
+      <text class="ve-axis-t" x="160" y="208">Instance を作って包む（41・43）</text>
+      <rect class="ve-slot is-on" x="20" y="240" width="280" height="76" rx="6"/>
+      <text class="ve-tag key" x="160" y="262" text-anchor="middle">④ 使う</text>
+      <text class="ve-axis-t" x="160" y="284">初期化 → SetReal → DoStep</text>
+      <text class="ve-axis-t" x="160" y="304">→ GetReal（45〜49）</text>
+      <rect class="ve-slot" x="20" y="336" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="358" text-anchor="middle">⑤ 終える</text>
+      <text class="ve-axis-t" x="160" y="380">fmi2Terminate、成功のときだけ（51）</text>
+      <g class="ve-dim"><path class="ln" d="M160 68V88M156 82l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 144V164M156 158l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 220V240M156 234l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 316V336M156 330l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>呼び出しの順は 22 章の 5 段と同じ。Rust は読む段が無く、GUID と値の参照を直書きしている。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">壊す順</p>
+    <h2>Instance が先、Library が後</h2>
+    <figure id="fig-release">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 168" aria-label="壊す順の 2 段。1 Instance の Drop が fmi2FreeInstance を呼ぶ（19 行）。2 Library の Drop が dlclose を呼ぶ（10 行）。成功の経路は 53 行の drop で、失敗して戻る 8 か所でも同じ順。">
+      <rect class="ve-slot is-on" x="20" y="12" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="34" text-anchor="middle">① Instance を壊す</text>
+      <text class="ve-axis-t" x="160" y="56">fmi2FreeInstance（Drop、19）</text>
+      <rect class="ve-slot" x="20" y="88" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="110" text-anchor="middle">② Library を壊す</text>
+      <text class="ve-axis-t" x="160" y="132">dlclose（Drop、10）</text>
+      <g class="ve-dim"><path class="ln" d="M160 68V88M156 82l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>成功の経路は <code>drop(instance); drop(lib);</code>（53 行）。<code>Instance</code> を作った後に戻る 8 か所（<code>?</code> が 7、<code>return Err</code> が 1）でも、宣言の逆順で同じになる。</figcaption>
+    </figure>
+    <p>FMU の関数は共有ライブラリの中にあるので、先に <code>dlclose</code> すると <code>fmi2FreeInstance</code> を呼べない。<code>terminate</code> は成功の経路だけで、FMI は <code>fmi2Error</code>・<code>fmi2Fatal</code> の後の呼び出しを認めない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">unsafe の境界</p>
+    <h2>unsafe は 8 か所で、FMI の関数 9 個はここを通る</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>場所（行）</th><th>何を囲むか</th></tr></thead>
+      <tbody>
+        <tr><td>Drop（10・19）</td><td>dlclose と fmi2FreeInstance</td></tr>
+        <tr><td>dlopen（24・25）</td><td>開く、失敗の dlerror</td></tr>
+        <tr><td>dlsym（27、2 か所）</td><td>探す、transmute</td></tr>
+        <tr><td>instantiate（41）</td><td>fmi2Instantiate</td></tr>
+        <tr><td>実験（44〜52）</td><td>初期化 3、set、doStep、get、terminate</td></tr>
+      </tbody>
+    </table></div>
+    <p>呼び出しの 9 個は、実験に 7、<code>fmi2Instantiate</code> に 1、<code>fmi2FreeInstance</code>（<code>Drop</code> の中）に 1。<code>transmute</code> は C の署名との一致を確かめないので、型の宣言は人が守る。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">型が守る範囲</p>
+    <h2>Drop は呼ばれるが、順序は宣言の並びが守る</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>守られる</th><th>守られない</th></tr></thead>
+      <tbody>
+        <tr><td>戻る場所を問わず、<code>Drop</code> が呼ばれる</td><td><code>Instance</code> が <code>Library</code> より先に破棄されること（借用が無い）</td></tr>
+        <tr><td><code>unsafe</code> の外の検査と <code>Result</code></td><td>C の署名との一致、<code>fmi2Fatal</code> の後の呼び出し</td></tr>
+      </tbody>
+    </table></div>
+    <p>順序そのものを見る試験は無い。<code>Instance</code> に <code>Library</code> への参照を持たせる変更は、演習 23 の発展問題で考える。コードには入れていない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>Rust の実行は CI の記録、手元では動かしていない</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>行と数の読み取り、図</td><td>実行した（手元、Python の標準ライブラリ）</td></tr>
+        <tr><td>モック FMU の試験 3 件、実 FMU の試験 1 件（<code>t=1 output=2</code>）</td><td>CI で実行（<code>rust</code> ジョブ、run 46887221268。記録は run 42457703276）</td></tr>
+        <tr><td>手元の <code>cargo</code>、順序そのものの試験、他 ABI、実機</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>外の Library の中に Instance、その中で使う</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch23-rust-ownership-order-diagram.svg" width="1008" height="608" alt="外側の箱が Library、その中の箱が Instance、いちばん内側が初期化から terminate までの利用。壊す順は内側から、Instance の fmi2FreeInstance が先、Library の dlclose が後。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch23-rust-ownership-order.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/23-rust.md">RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a>。演習: <a href="../../exercises/23-rust.md">演習 23</a>。ノート: <code>src/marimo/ch23_rust_fmi_order.py</code>。数値と行は本文と <code>src/Python/figures/fig_rust_fmi_order.py</code> の出力、CI の記録に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

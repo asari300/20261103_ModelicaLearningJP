@@ -40,7 +40,7 @@
 20. [FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い](chapters/20-fmi.md)
 21. [FMUの生成と検証](chapters/21-fmu-export.md)
 22. [PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ](chapters/22-python-fmu.md)
-23. [Rustでの利用](chapters/23-rust.md)
+23. [RustとFMUライフサイクル：所有権で、作った順の逆に片付ける](chapters/23-rust.md)
 24. [SSPによる構成](chapters/24-ssp.md)
 25. [協調シミュレーションの master：通信刻みと誤差、代数ループ](chapters/25-cosimulation.md)
 26. [OpenFOAMとの連成](chapters/26-openfoam.md)

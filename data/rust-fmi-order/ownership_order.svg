@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" role="img">
+<title>Order of acquire and release in the Rust FMI 2 caller</title>
+<desc>The 14 events of fmi2-feedthrough.rs in source order, from dlopen to dlclose. The Library bar starts when the handle is wrapped and ends at its release; the Instance bar starts when the instance is wrapped and ends first, so the release order is the reverse of the acquire order: fmi2FreeInstance before dlclose.</desc>
+<rect x="0" y="0" width="640" height="580" fill="#ffffff"/>
+<text x="24" y="28" font-size="15" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">fmi2-feedthrough.rs: acquire in order, release in reverse</text>
+<text x="24" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">14 events in source order; line numbers are read from the file; U = inside an unsafe block</text>
+<text x="318" y="68" font-size="12" font-weight="700" fill="#33475b" font-family="system-ui,sans-serif">kind</text>
+<text x="408" y="68" font-size="12" font-weight="700" fill="#33475b" font-family="system-ui,sans-serif">line</text>
+<text x="472" y="68" font-size="12" font-weight="700" fill="#33475b" font-family="system-ui,sans-serif">U</text>
+<text x="522" y="68" font-size="12" font-weight="700" fill="#1f6fb2" font-family="system-ui,sans-serif">Library</text>
+<text x="576" y="68" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">Instance</text>
+<line x1="552" y1="124" x2="552" y2="484" stroke="#1f6fb2" stroke-width="5"/>
+<circle cx="552" cy="124" r="6" fill="#1f6fb2"/>
+<rect x="546" y="478" width="12" height="12" fill="#ffffff" stroke="#1f6fb2" stroke-width="2.5"/>
+<line x1="602" y1="214" x2="602" y2="454" stroke="#c1121f" stroke-width="5" stroke-dasharray="7 4"/>
+<circle cx="602" cy="214" r="6" fill="#c1121f"/>
+<rect x="596" y="448" width="12" height="12" fill="#ffffff" stroke="#c1121f" stroke-width="2.5"/>
+<text x="616" y="458" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">1</text>
+<text x="566" y="488" font-size="12" font-weight="700" fill="#1f6fb2" font-family="system-ui,sans-serif">2</text>
+<rect x="16" y="79" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="98" font-size="13" fill="#162236" font-family="system-ui,sans-serif">1. dlopen</text>
+<text x="318" y="98" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="98" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">24</text>
+<text x="472" y="98" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="109" width="510" height="28" fill="#f1f5f9" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="128" font-size="13" fill="#162236" font-family="system-ui,sans-serif">2. Library(raw)</text>
+<text x="318" y="128" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">owner made</text>
+<text x="408" y="128" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">26</text>
+<rect x="16" y="139" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="158" font-size="13" fill="#162236" font-family="system-ui,sans-serif">3. dlsym x9 (sym!)</text>
+<text x="318" y="158" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="158" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">34-36</text>
+<text x="472" y="158" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="169" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="188" font-size="13" fill="#162236" font-family="system-ui,sans-serif">4. fmi2Instantiate</text>
+<text x="318" y="188" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="188" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">41</text>
+<text x="472" y="188" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="199" width="510" height="28" fill="#f1f5f9" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="218" font-size="13" fill="#162236" font-family="system-ui,sans-serif">5. Instance { c, free }</text>
+<text x="318" y="218" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">owner made</text>
+<text x="408" y="218" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">43</text>
+<rect x="16" y="229" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="248" font-size="13" fill="#162236" font-family="system-ui,sans-serif">6. fmi2SetupExperiment</text>
+<text x="318" y="248" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="248" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">45</text>
+<text x="472" y="248" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="259" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="278" font-size="13" fill="#162236" font-family="system-ui,sans-serif">7. fmi2EnterInitializationMode</text>
+<text x="318" y="278" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="278" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">45</text>
+<text x="472" y="278" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="289" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="308" font-size="13" fill="#162236" font-family="system-ui,sans-serif">8. fmi2ExitInitializationMode</text>
+<text x="318" y="308" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="308" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">45</text>
+<text x="472" y="308" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="319" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="338" font-size="13" fill="#162236" font-family="system-ui,sans-serif">9. fmi2SetReal</text>
+<text x="318" y="338" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="338" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">47</text>
+<text x="472" y="338" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="349" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="368" font-size="13" fill="#162236" font-family="system-ui,sans-serif">10. fmi2DoStep</text>
+<text x="318" y="368" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="368" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">48</text>
+<text x="472" y="368" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="379" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="398" font-size="13" fill="#162236" font-family="system-ui,sans-serif">11. fmi2GetReal</text>
+<text x="318" y="398" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="398" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">49</text>
+<text x="472" y="398" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="409" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="428" font-size="13" fill="#162236" font-family="system-ui,sans-serif">12. fmi2Terminate</text>
+<text x="318" y="428" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="428" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">51</text>
+<text x="472" y="428" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="439" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="458" font-size="13" fill="#162236" font-family="system-ui,sans-serif">13. drop(instance) = fmi2FreeInstance</text>
+<text x="318" y="458" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="458" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">53</text>
+<text x="472" y="458" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<rect x="16" y="469" width="510" height="28" fill="#ffffff" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="488" font-size="13" fill="#162236" font-family="system-ui,sans-serif">14. drop(lib) = dlclose</text>
+<text x="318" y="488" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">FFI call</text>
+<text x="408" y="488" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">53</text>
+<text x="472" y="488" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
+<text x="24" y="522" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">filled dot = owner made, hollow square = Drop runs; solid blue = Library, dashed red = Instance</text>
+<text x="24" y="540" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">an early return (? or return Err) after row 5 drops Instance (1), then Library (2); terminate is skipped</text>
+</svg>
