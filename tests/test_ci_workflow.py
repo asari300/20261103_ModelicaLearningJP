@@ -316,6 +316,29 @@ class EsiDebCacheScript(unittest.TestCase):
         self.assertEqual(self.out.read_text(), 'count=0\n')
         self.assertIn('::warning::', r.stdout)
 
+    def stage_with_min(self, n, minimum):
+        names = [f'openfoam{i}_1.0_amd64.deb' for i in range(n)]
+        make_debs(self.arch, names)
+        env = {**os.environ, 'GITHUB_OUTPUT': str(self.out), 'ESI_DEB_MIN': str(minimum)}
+        return subprocess.run(['sh', str(ESI_SH), 'stage', str(self.arch), str(self.cache)], env=env, capture_output=True, text=True)
+
+    def test_stage_does_not_save_a_partial_set_when_a_minimum_is_given(self):
+        # S095（S094 の L9）: 5 個しか無いのに保存すると、以後は cache-hit で欠けたまま残る
+        r = self.stage_with_min(5, 6)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.out.read_text(), 'count=0\n')
+        self.assertIn('::warning::', r.stdout)
+
+    def test_stage_saves_when_the_minimum_is_met(self):
+        r = self.stage_with_min(6, 6)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.out.read_text(), 'count=6\n')
+
+    def test_the_workflow_passes_the_expected_count_to_stage(self):
+        body, steps = job_steps('precice-openfoam')
+        step = next(s for s in steps if 'esi-deb-cache.sh stage' in s)
+        self.assertRegex(step, r'(?m)^        env:\n          ESI_DEB_MIN: \d+')
+
     def test_restore_copies_the_debs_into_archives(self):
         make_debs(self.cache, ['openfoam2606_2606.0~rc2-1_amd64.deb'])
         self.arch.mkdir()

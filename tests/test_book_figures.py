@@ -248,6 +248,17 @@ class FigureRepositoryTest(unittest.TestCase):
                 self.assertEqual(bf.claim_errors(module, values), [], path.name)
                 self.assertEqual(bf.recorded_errors(module), [], path.name)
 
+    def test_ch10_unit_mix_error_is_the_computed_ratio(self):
+        # S095: C=1e6 J/K を kJ/K の数字 1000 のまま J/K に使うと tau=C/G は 1000 分の 1（10000 s -> 10 s）。「10 倍」は誤り
+        import fig_room_control as room
+        ratio = round(room.TAU / ((room.C / 1000) / room.G))
+        self.assertEqual(ratio, 1000)
+        text = (ROOT / 'book/chapters/10-building-thermal.md').read_text(encoding='utf-8')
+        text += (ROOT / 'book/exercises/10.md').read_text(encoding='utf-8')
+        self.assertIn(f'{ratio} 分の 1', text)
+        self.assertNotIn('10 倍ずれる', text)
+        self.assertNotIn('C=1000 J/K', text)
+
     def test_a_figure_module_runs_standalone(self):
         module = (
             'from pathlib import Path\n'

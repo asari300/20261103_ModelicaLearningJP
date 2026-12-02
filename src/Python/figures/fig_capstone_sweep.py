@@ -260,6 +260,8 @@ def CLAIMS(values):
     for rv in ('1.0', '2.0', '3.0', '4.0', '6.0'):
         for m in METHODS:
             claims += list(v['sweep'][rv][m])
+        # S095: 36 章の R の表を 1 行ずつ（37.32 のように別の場所にもある数字で、表の取り違えを隠さない）
+        claims.append(f'| {rv} | ' + ' | '.join(' | '.join(v['sweep'][rv][m]) for m in METHODS) + ' |')
     claims += list(v['mpc_sweep'].values())
     for lam in v['j']:
         claims += list(v['j'][lam].values())

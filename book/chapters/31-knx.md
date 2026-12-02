@@ -110,7 +110,7 @@ python3 -m unittest tests.test_adapter_acceptance -v
 | 内容 | 区分 | 根拠 |
 | --- | --- | --- |
 | 符号の表、誤差の表と図 | 実行した（手元、Python。既存の `encode_dpt9`・`decode_dpt9`） | 図のモジュール（2026-12-02、S071） |
-| `1/2/3` への GroupValueRead と、DPT 9.001 の応答（21.5 ℃） | loopback（127.0.0.1 の UDP、XKNX 3.15.0 の codec、両端とも自作）。手元では未実行 | `tests/test_protocol_loopback.py`、CI の `protocols` ジョブ（全ジョブ成功の最後の記録は run 44459563568、S045）。[検証記録](../../doc/reports/protocol-loopback-validation.md) |
+| `1/2/3` への GroupValueRead と、DPT 9.001 の応答（21.5 ℃） | loopback（127.0.0.1 の UDP、XKNX 3.15.0 の codec、両端とも自作）。手元では未実行 | `tests/test_protocol_loopback.py`、CI の `protocols` ジョブ（この章が根拠にする記録は run 44459563568、2026-11-19 の全ジョブ成功、S045）。[検証記録](../../doc/reports/protocol-loopback-validation.md) |
 | 実バス・実 gateway・他社機器、KNX Secure、他の DPT | 未実行 | 機器が無い |
 | KNX の仕様書（03.07.02）の本文との照合 | 未実行 | 仕様書を取得できていない |
 

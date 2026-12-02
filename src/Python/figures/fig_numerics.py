@@ -332,6 +332,10 @@ def CLAIMS(values):
         claims += [row['err'], row['peak'], row['local']] + ([row['order']] if row['order'] else [])
     for row in v['stiff'].values():
         claims += [row['g'], row['steps'], row['mag']]
+    # S095: 05 章の 2 つの表を 1 行ずつ（行の見出しと数字を 1 つの文字列にする）。1 か所の取り違えを、別の場所の同じ数字で隠さない
+    claims += [f"| {dt} | {r['rows']} | {r['err']} | {r['peak']} | {r['local']} |" + (f" {r['order']} |" if r['order'] else '')
+               for dt, r in v['euler'].items()]
+    claims += [f"| {dt} | {r['g']} | {r['steps']} | {r['mag']} |" for dt, r in v['stiff'].items()]
     claims += [v['sh_heat_min'], v['sh_heat_max'], v['sh_heat_002'], v['sh_envelope'], v['sh_ratio_residual'],
                v['sh_ratio_spring'], v['sh_ratio_heat'], v['sh_omega'], v['sh_period'], v['sh_omc_spring_ratio'],
                v['sh_omc_heat_ratio'], v['sh_heat_600'], v['sh_amp_coarse'], v['sh_amp_exact']]
