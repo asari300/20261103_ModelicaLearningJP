@@ -1,6 +1,6 @@
 {
-  "git_base": "df5f842dff1ab36893bbe4aa71934126684ba65a",
-  "created_utc": "2026-12-02T11:28:23.242563+00:00",
+  "git_base": "62dbfb6d8e8b9012d78cdf98d201129b63c7eac0",
+  "created_utc": "2026-12-02T11:28:42.919072+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -25,7 +25,7 @@
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "09d8e54ac904b50621c35e02057d3bb4abac4e259e8da0ca068a626a85db1db0"
+      "sha256": "3c6fd26c89b0d3976b150cbc51826f9b61720b200a6a0f08eecec8a3ea1a1dc3"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -275,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "92d44fa2435aeba37bed0a1ccf0e319000a02c24c87893ebfd33072515d248ef"
+      "sha256": "6263aac29dd437b1e3213b8d7955dd552ed9a16c9f3bde16f35ce0ab06e67b29"
     },
     {
       "path": "LICENSE",
@@ -285,7 +285,7 @@
     {
       "path": "README.md",
       "size": 31276,
-      "sha256": "c2ba9c3e4f3de9a2966ce56734c46f0e1fda207c378780197f1c9572f7920bc6"
+      "sha256": "6483270851cf93daa9d8d3b25f7e74094a6bb117b01978035678f6b16787c6e2"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -2054,8 +2054,8 @@
     },
     {
       "path": "doc/sessions/S060-ci-openfoam-cache/\u89e3\u8aac\u66f8.md",
-      "size": 11864,
-      "sha256": "eef4cbbcfffea5a7d28aaec48c59095da2f0ad54f0364f2367adaf21566a517b"
+      "size": 11998,
+      "sha256": "6d5bc6571480dc340b1d33522121f4fc70f9ff500b8c0ab6efbf6863e7934649"
     },
     {
       "path": "doc/sessions/S061-book-p7-ch36/slides.html",
@@ -2529,8 +2529,8 @@
     },
     {
       "path": "log/work/2026-12-02-s060-ci-openfoam-cache.md",
-      "size": 2733,
-      "sha256": "3230c01c3d903fd2562e5655a8b2f82882f52dd4c66666e66f5a081131871fcb"
+      "size": 2961,
+      "sha256": "7d15e8b7306037e91ee890c85605131db54cfe3437703c548f54990f7e06dde2"
     },
     {
       "path": "log/work/2026-12-02-s061-book-p7-ch36.md",
