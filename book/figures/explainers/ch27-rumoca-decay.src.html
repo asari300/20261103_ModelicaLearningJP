@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>Rumoca が Decay を解いた記録</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.ve-table td:first-child { white-space: nowrap; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">27 Rumoca：Rust 製のコンパイラで Decay を解く</p>
+    <h1>IR が出ることと、数値が合うことは別の確認</h1>
+    <p class="lead">Decay.mo は <code>der(x) = -k*x</code>、k = 0.1 1/s、x(0) = 1 の 1 状態のモデル。Rumoca v0.10.4 は CI の <code>rumoca</code> ジョブだけで動いた（run 42466555449）。手元に Rumoca は無く、ここでは新しい Rumoca の数値を作っていない。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">コマンドと確認</p>
+    <h2>compile は構造を、sim は数値を出し、verify_decay.py が確かめる</h2>
+    <figure id="fig-stages">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 392" aria-label="Rumoca の処理の 5 段。1 Decay.mo、der(x) = -k*x、k = 0.1 1/s。2 parse から flatten を経て DAE にする。3 compile --emit solve-json は solve IR を出し、状態 1・パラメータ 1。4 sim --t-end 10 --dt 0.1 は Decay.csv を出し、101 点。5 verify_decay.py が解析解 exp(-k t) との最大差 1.94e-7 を基準 1e-4 と比べる。">
+      <rect class="ve-slot" x="20" y="12" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="34" text-anchor="middle">① Decay.mo</text>
+      <text class="ve-axis-t" x="160" y="56">der(x) = -k*x、k = 0.1 1/s</text>
+      <rect class="ve-slot" x="20" y="88" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="110" text-anchor="middle">② parse から DAE</text>
+      <text class="ve-axis-t" x="160" y="132">flatten して方程式 1 本</text>
+      <rect class="ve-slot" x="12" y="164" width="140" height="116" rx="6"/>
+      <text class="ve-tag key" x="82" y="186" text-anchor="middle">③ compile</text>
+      <text class="ve-axis-t" x="82" y="208">--emit</text>
+      <text class="ve-axis-t" x="82" y="226">solve-json</text>
+      <text class="ve-axis-t" x="82" y="250">状態 1</text>
+      <text class="ve-axis-t" x="82" y="268">パラメータ 1</text>
+      <rect class="ve-slot is-on" x="168" y="164" width="140" height="116" rx="6"/>
+      <text class="ve-tag key" x="238" y="186" text-anchor="middle">④ sim</text>
+      <text class="ve-axis-t" x="238" y="208">--t-end 10</text>
+      <text class="ve-axis-t" x="238" y="226">--dt 0.1</text>
+      <text class="ve-axis-t" x="238" y="250">Decay.csv</text>
+      <text class="ve-axis-t" x="238" y="268">101 点</text>
+      <rect class="ve-slot is-on" x="20" y="300" width="280" height="76" rx="6"/>
+      <text class="ve-tag key" x="160" y="322" text-anchor="middle">⑤ verify_decay.py</text>
+      <text class="ve-axis-t" x="160" y="344">解析解との最大差 1.94e-7</text>
+      <text class="ve-axis-t" x="160" y="364">基準は 1e-4 未満</text>
+      <g class="ve-dim"><path class="ln" d="M160 68V88M156 82l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M82 144V164M78 158l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M238 144V164M234 158l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M82 280V300M78 294l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M238 280V300M234 294l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>③ と ④ は別のコマンドで、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。<code>--dt 0.1</code> は出力の間隔で、積分の刻みとは限らない。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">何と比べたか</p>
+    <h2>t = 10 s で 1.86e-7、陽 Euler の約 9500 分の 1</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>項目</th><th>値</th></tr></thead>
+      <tbody>
+        <tr><td>Rumoca の x(10)</td><td>0.36787963</td></tr>
+        <tr><td>解析解 exp(-1)</td><td>0.36787944</td></tr>
+        <tr><td>差（10 s）</td><td>1.86e-7</td></tr>
+        <tr><td>最大差（101 点）</td><td>1.94e-7</td></tr>
+        <tr><td>陽 Euler の x(10)</td><td>0.36603</td></tr>
+        <tr><td>差（0.1 s 刻み）</td><td>1.85e-3</td></tr>
+      </tbody>
+    </table></div>
+    <p>上の 4 行は CI の記録（run 42466555449）。陽 Euler は Python の計算で、刻み 0.1 s の増幅率 g = 0.99 から 0.99^100。ログに残った 4 行の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と時間とともに大きい。最大の時刻、積分法、許容差は記録に無い【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">OpenModelica との違い</p>
+    <h2>この教材でやったことの範囲</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th></th><th>OpenModelica</th><th>Rumoca</th></tr></thead>
+      <tbody>
+        <tr><td>版</td><td>1.27.2</td><td>v0.10.4</td></tr>
+        <tr><td>入力</td><td>8 モデル</td><td>Decay の 1 つ</td></tr>
+        <tr><td>出力</td><td>FMU まで</td><td>IR と CSV</td></tr>
+        <tr><td>比べた</td><td>3 種</td><td>解析解</td></tr>
+      </tbody>
+    </table></div>
+    <p>同じ Decay を OpenModelica では動かしていない。MSL などの大きなライブラリ、構文の範囲、FMU の書き出しは試していない【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>Rumoca の実行は CI だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>区分</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>CI で実行</td><td>x(10)、最大差 1.94e-7、状態 1・パラメータ 1。run 42466555449（S025）</td></tr>
+        <tr><td>手元の Python</td><td>図と陽 Euler の線。Rumoca は動かさない</td></tr>
+        <tr><td>読んだだけ</td><td>README の開発状態とライセンス（Apache-2.0）</td></tr>
+        <tr><td>未実行</td><td>MSL、FMU の書き出し、v0.11.0、OpenModelica との比較</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>Decay.mo から最大差 1.94e-7 まで</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch27-rumoca-decay-diagram.svg" width="1008" height="528" alt="Decay.mo の der(x) = -k*x、k = 0.1 から、Rumoca v0.10.4 が compile で solve IR を、sim で CSV を作り、解析解 exp(-k t) と比べて最大差 1.94e-7 になる。CI で実行したのは x(10) と最大差、手元の Python は陽 Euler の線と図、未実行は MSL・FMU の書き出し・v0.11.0。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch27-rumoca-decay.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/27-rumoca.md">Rumoca：Rust 製のコンパイラで Decay を解く</a>。演習: <a href="../../exercises/27-rumoca.md">演習 27</a>。ノート: <code>src/marimo/ch27_rumoca_decay.py</code>。数値は本文と <code>src/Python/figures/fig_recorded_convergence.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

@@ -63,3 +63,4 @@
 | [S083-ch02](2026-12-02-S083-ch02.md) | `book/chapters/02-environment.md`、`book/exercises/02.md` | 5 件（章 3、演習 2。文末の繰り返し 2 と読点 3） |
 | [S085-ch23](2026-12-02-S085-ch23.md) | `book/chapters/23-rust.md`、`book/exercises/23-rust.md` | 6 件（演習 2、章 2、ノート 1、図解 1。読点を外した 1 件と、drop の訳語をそろえた 5 件） |
 | [S084-ch26](2026-12-02-S084-ch26.md) | `book/chapters/26-openfoam.md`、`book/exercises/26-openfoam.md` | 6 件（章 2、演習 4。読点を外した 6 件） |
+| [S088-ch27](2026-12-03-S088-ch27.md) | `book/chapters/27-rumoca.md`、`book/exercises/27-rumoca.md` | 3 件（章 2、演習 1。読点を外した 2 件と、数え方の表記をそろえた 1 件） |
