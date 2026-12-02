@@ -35,7 +35,7 @@
 
 ## FMI・SSP・連成
 
-20. [FMIとFMU](chapters/20-fmi.md)
+20. [FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い](chapters/20-fmi.md)
 21. [FMUの生成と検証](chapters/21-fmu-export.md)
 22. [Pythonでの利用](chapters/22-python-fmu.md)
 23. [Rustでの利用](chapters/23-rust.md)

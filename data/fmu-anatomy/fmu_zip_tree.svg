@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" role="img">
+<title>ZIP entries of the C thermal FMU against the FMI 2.0.5 layout</title>
+<desc>Eight top-level entries of the FMI 2.0.5 ZIP layout. A filled square marks an entry the C thermal FMU stores (modelDescription.xml, binaries, documentation); a hollow square marks an entry it does not store.</desc>
+<rect x="0" y="0" width="720" height="454" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">ThermalNative.fmu: 3 files, 3 of 8 top-level entries</text>
+<text x="24" y="50" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">filled = stored by build.py, hollow = not stored; R = required, O = optional</text>
+<rect x="28" y="78" width="14" height="14" fill="#1f6fb2" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="90" font-size="14" fill="#162236" font-family="system-ui,sans-serif">modelDescription.xml</text>
+<text x="330" y="90" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">R  stored</text>
+<rect x="28" y="112" width="14" height="14" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="124" font-size="14" fill="#162236" font-family="system-ui,sans-serif">model.png</text>
+<text x="330" y="124" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  not stored</text>
+<rect x="28" y="146" width="14" height="14" fill="#1f6fb2" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="158" font-size="14" fill="#162236" font-family="system-ui,sans-serif">documentation/</text>
+<text x="330" y="158" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  stored</text>
+<line x1="35" y1="162" x2="35" y2="182" stroke="#33475b" stroke-width="1.5"/>
+<line x1="35" y1="182" x2="62" y2="182" stroke="#33475b" stroke-width="1.5"/>
+<text x="70" y="186" font-size="13" fill="#33475b" font-family="system-ui,sans-serif">fmi2Functions.h</text>
+<rect x="28" y="214" width="14" height="14" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="226" font-size="14" fill="#162236" font-family="system-ui,sans-serif">sources/</text>
+<text x="330" y="226" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  not stored</text>
+<rect x="28" y="248" width="14" height="14" fill="#1f6fb2" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="260" font-size="14" fill="#162236" font-family="system-ui,sans-serif">binaries/</text>
+<text x="330" y="260" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  stored</text>
+<line x1="35" y1="264" x2="35" y2="284" stroke="#33475b" stroke-width="1.5"/>
+<line x1="35" y1="284" x2="62" y2="284" stroke="#33475b" stroke-width="1.5"/>
+<text x="70" y="288" font-size="13" fill="#33475b" font-family="system-ui,sans-serif">linux64/ThermalNative.so</text>
+<rect x="28" y="316" width="14" height="14" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="328" font-size="14" fill="#162236" font-family="system-ui,sans-serif">resources/</text>
+<text x="330" y="328" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  not stored</text>
+<rect x="28" y="350" width="14" height="14" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="362" font-size="14" fill="#162236" font-family="system-ui,sans-serif">extra/</text>
+<text x="330" y="362" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  not stored</text>
+<rect x="28" y="384" width="14" height="14" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="54" y="396" font-size="14" fill="#162236" font-family="system-ui,sans-serif">terminalsAndIcons/</text>
+<text x="330" y="396" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">O  not stored</text>
+<text x="24" y="438" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">linux64 is the FMI 2.0 name; FMI 3.0 calls it x86_64-linux</text>
+</svg>
