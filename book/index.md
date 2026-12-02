@@ -31,7 +31,7 @@
 16. [ライブラリ比較：カタログの表を読み、計算の手間を見積もる](chapters/16-library-comparison.md)
 17. [他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](chapters/17-other-domains.md)
 18. [FOSSEEと教材資源](chapters/18-fossee.md)
-19. [IDEの変遷と選定](chapters/19-ide-history.md)
+19. [Modelica とその周りの版の年表：自分の版はどこにあるか](chapters/19-ide-history.md)
 
 ## FMI・SSP・連成
 

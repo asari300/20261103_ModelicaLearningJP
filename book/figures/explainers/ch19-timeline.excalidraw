@@ -1,0 +1,305 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 20,
+   "width": 960,
+   "height": 40,
+   "text": "年表の 1 行は、一次情報で確かめた年月だけ",
+   "originalText": "年表の 1 行は、一次情報で確かめた年月だけ",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 66,
+   "width": 960,
+   "height": 30,
+   "text": "確認日 2026-12-03。動かした印は CI の記録がある 5 行だけ",
+   "originalText": "確認日 2026-12-03。動かした印は CI の記録がある 5 行だけ",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A",
+   "type": "rectangle",
+   "x": 40,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "A_t",
+   "type": "text",
+   "x": 40,
+   "y": 169,
+   "width": 260,
+   "height": 72,
+   "text": "配布元の一覧\nリリースの一覧\n年月と URL を写す",
+   "originalText": "配布元の一覧\nリリースの一覧\n年月と URL を写す",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B",
+   "type": "rectangle",
+   "x": 390,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "B_t",
+   "type": "text",
+   "x": 390,
+   "y": 169,
+   "width": 260,
+   "height": 72,
+   "text": "年表 37 行\n版・年月\n出典・区分",
+   "originalText": "年表 37 行\n版・年月\n出典・区分",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C",
+   "type": "rectangle",
+   "x": 740,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C_t",
+   "type": "text",
+   "x": 740,
+   "y": 169,
+   "width": 260,
+   "height": 72,
+   "text": "omc --version\nの版を、表の\n行と照らす",
+   "originalText": "omc --version\nの版を、表の\n行と照らす",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 300,
+   "y": 205,
+   "width": 90,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 650,
+   "y": 205,
+   "width": 90,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "cap1",
+   "type": "text",
+   "x": 40,
+   "y": 296,
+   "width": 960,
+   "height": 26,
+   "text": "年月が確かめられなかった行は、表に入れず【未確認】の一覧に回す",
+   "originalText": "年月が確かめられなかった行は、表に入れず【未確認】の一覧に回す",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "S1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "S1_t",
+   "type": "text",
+   "x": 40,
+   "y": 377,
+   "width": 300,
+   "height": 96,
+   "text": "CI で実行 5 行\nOpenModelica 1.27.2\nMSL 4.1.0、FMI 2.0\nSSP 2.0、Rumoca v0.10.4",
+   "originalText": "CI で実行 5 行\nOpenModelica 1.27.2\nMSL 4.1.0、FMI 2.0\nSSP 2.0、Rumoca v0.10.4",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "D1",
+   "type": "rectangle",
+   "x": 370,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "D1_t",
+   "type": "text",
+   "x": 370,
+   "y": 389,
+   "width": 300,
+   "height": 72,
+   "text": "読んだだけ 32 行\n一覧に載った事実で\n動かした印ではない",
+   "originalText": "読んだだけ 32 行\n一覧に載った事実で\n動かした印ではない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U",
+   "type": "rectangle",
+   "x": 700,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "U_t",
+   "type": "text",
+   "x": 700,
+   "y": 377,
+   "width": 300,
+   "height": 96,
+   "text": "表に載せない\nFMI 1.0 の日付\n初出年、系譜\n【未確認】",
+   "originalText": "表に載せない\nFMI 1.0 の日付\n初出年、系譜\n【未確認】",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ }
+}
