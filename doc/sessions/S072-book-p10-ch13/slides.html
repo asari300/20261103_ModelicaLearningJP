@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S072 book-p10-ch13 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S072 book-p10-ch13">
+
+<section class="slide" id="S01">
+  <span class="tag">S072 · 2026-12-02 · 本編 P10</span>
+  <h1>13 章を、AixLib の次数と追加の依存の読み方の章に組み直した</h1>
+  <p class="lead">定型文だった章を、中身・低次と高次の選び方・<code>uses</code>・「OpenModelica で使えるか」の三つの区分のそろった型にした</p>
+  <div class="big">配布元は <b>Dymola でしか試験していない</b>と書く。この教材は<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P10 の 13 章の分（P10 の最後）</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。AixLib は RWTH Aachen の E.ON ERC が開発する IBPSA の派生の 1 つ（配布元の記述）</li>
+    <li><code>ThermalZones</code>・<code>Fluid</code>・<code>Systems</code> の中身、低次と高次を選ぶ三つの基準、<code>uses</code> の追加の依存、OpenModelica で使えるかの読み方</li>
+    <li>演習 13 の「二つ」と解答の 3 項目の食い違い（S042）を「三つ」に直した。演習を 6 問と発展 1 問に。ノート・図解・Excalidraw</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>配布元・第三者・自分の実行を分けて書く</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>演習 13 の食い違い</td><td>問いを「三つ」にし、解答の 3 項目を番号つきにした</td><td>計画 8 節の既定。本文に三つの基準を足した</td></tr>
+    <tr><td>OpenModelica で使えるか</td><td>配布元の記述・試験ページ・この教材の実行の三つに分ける</td><td>配布元は Dymola のみ。試験ページは検証 0</td></tr>
+    <tr><td>数値</td><td>11 章と 10 章の値だけ。図のモジュールは足さない</td><td>新しい計算が無い</td></tr>
+    <tr><td>実行</td><td>AixLib は未実行。「動く」と書かない</td><td>手元と CI のどちらにも無い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>流量が 1/10 で、熱は 1/10、遅れは 10 倍</h1>
+  <table>
+    <tr><th>項目</th><th>値</th><th>由来</th></tr>
+    <tr><td>1 kg/s、dT = 10 K</td><td>41.84 kW、遅れ 19.55 s</td><td>11 章の表</td></tr>
+    <tr><td>0.1 kg/s</td><td>4.184 kW、遅れ 195.5 s</td><td>11 章の表</td></tr>
+    <tr><td>10 章の 1R1C</td><td>R = 0.01 K/W、tau = 10000 s</td><td>10 章の C と G から</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>三つの区分</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="配布元の記述、第三者の試験ページ、この教材の実行の三つを分けて、動くとは書かない結論に進む流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">配布元の記述</text>
+    <rect class="svg-box" x="300" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="132" text-anchor="middle">試験ページ</text>
+    <rect class="svg-box" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">自分の実行: 未</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>P10（11・12・13 章）がそろった。次は統合役の用語・出典・01 章の地図（<code>P10.md</code> に書いた）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

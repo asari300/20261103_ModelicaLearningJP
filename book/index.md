@@ -25,11 +25,11 @@
 
 11. [Buildings：熱輸送と依存の読み方](chapters/11-buildings.md)
 12. [IBPSA：共通の核と派生ライブラリでの読み方](chapters/12-ibpsa.md)
-13. [AixLib](chapters/13-aixlib.md)
+13. [AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方](chapters/13-aixlib.md)
 14. [蒸気サイクルの収支と ClaRa](chapters/14-clara.md)
 15. [VCLib と VCLibPy：ヒートポンプの COP](chapters/15-vclib.md)
-16. [建築設備ライブラリ比較](chapters/16-library-comparison.md)
-17. [他分野ライブラリ地図](chapters/17-other-domains.md)
+16. [ライブラリ比較：カタログの表を読み、計算の手間を見積もる](chapters/16-library-comparison.md)
+17. [他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](chapters/17-other-domains.md)
 18. [FOSSEEと教材資源](chapters/18-fossee.md)
 19. [IDEの変遷と選定](chapters/19-ide-history.md)
 
@@ -40,7 +40,7 @@
 22. [Pythonでの利用](chapters/22-python-fmu.md)
 23. [Rustでの利用](chapters/23-rust.md)
 24. [SSPによる構成](chapters/24-ssp.md)
-25. [連成計算の設計](chapters/25-cosimulation.md)
+25. [協調シミュレーションの master：通信刻みと誤差、代数ループ](chapters/25-cosimulation.md)
 26. [OpenFOAMとの連成](chapters/26-openfoam.md)
 27. [Rumoca](chapters/27-rumoca.md)
 

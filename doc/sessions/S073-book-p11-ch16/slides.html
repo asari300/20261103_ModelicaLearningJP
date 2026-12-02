@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S073 book-p11-ch16 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S073 book-p11-ch16">
+
+<section class="slide" id="S01">
+  <span class="tag">S073 · 2026-12-02 · 本編 P11</span>
+  <h1>16 章を、カタログの表を読み、計算の手間を見積もる章に組み直した</h1>
+  <p class="lead">旧 16 章の定型文を、比較の軸・空欄の読み方・<code>N_runs × t_run</code> の見積もりのそろった型にした</p>
+  <div class="big">CI で動かしたのは 15 件中 <b>2 件</b>。空欄は不支持ではない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P11 の 16 章の分（17 章は後続）</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。比較表は <code>catalog/libraries.json</code> から <code>fig_catalog_matrix.py</code> が作り、<code>build_catalog.py</code> の出力との一致を実行時に確かめる</li>
+    <li>表の「CI での実行」列はカタログに無く、本リポジトリの CI の記録から足した（Buildings と MSL だけ）</li>
+    <li>演習 16 を 6 問と発展 1 問に。ノート・図解・Excalidraw。カタログは変えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>空欄は空欄のまま見せ、理由を配布元で確かめる</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>表の列</td><td>名前・分野・ライセンス・MSL・ツール・CI</td><td>390 幅の図解でも切れない。依存は CSV</td></tr>
+    <tr><td>空欄</td><td>「未確認」のまま。理由は 4 件を取り直して分けた</td><td>JSON は「記述が無い」と「未確認」を区別しない</td></tr>
+    <tr><td>見積もり</td><td>記録のある t_run（SimpleHouse の 12 s）だけ</td><td>記録に無い時間は使わない</td></tr>
+    <tr><td>図のモジュール</td><td>図ごとの関数。17 章が足せる</td><td><code>CLAIMS</code> に表そのものを入れた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>12 s から回数と時間を換算する</h1>
+  <table>
+    <tr><th>問い</th><th>式</th><th>結果</th></tr>
+    <tr><td>50 通りの掃引</td><td>50 × 12 s</td><td>600 s（10 分）</td></tr>
+    <tr><td>予算 1 時間</td><td>floor(3600 / 12)</td><td>300 回</td></tr>
+    <tr><td>12 s の内訳</td><td>3.4 + 0.12</td><td>3.52 s。残り 8.48 s は【未確認】</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="軸で絞り、空欄を配布元で確かめ、1 回測り、N_runs × t_run を予算と比べる流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">軸で絞る</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">空欄を確かめる</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">N_runs × t_run</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>17 章（周辺分野）は後続のセッション。<code>fig_catalog_matrix.py</code> に関数を足す</li>
+    <li>01 章の地図に 16 章の行を足す（親の統合）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

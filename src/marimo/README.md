@@ -11,8 +11,12 @@
 | [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
 | [ch11_pipe_heat_transport.py](ch11_pipe_heat_transport.py) | [11 Buildings：熱輸送・配管の遅れ・依存の読み方](../../book/chapters/11-buildings.md)（実行できる `.mo` が無い章。Buildings は CI の `buildings` ジョブだけが取得するので、SimpleHouse の CI の記録を出どころつきで読む） |
 | [ch12_ibpsa_core_and_derivatives.py](ch12_ibpsa_core_and_derivatives.py) | [12 IBPSA：共通の核と、派生ライブラリでの読み方](../../book/chapters/12-ibpsa.md)（実行できる `.mo` が無い章。5 つのライブラリの `within`・`uses` の読み取り結果（要旨のみ）の表と、許容差のスライダー。11 章の図のモジュールの関数で計算） |
+| [ch13_aixlib_order_and_uses.py](ch13_aixlib_order_and_uses.py) | [13 AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方](../../book/chapters/13-aixlib.md)（実行できる `.mo` が無い章。AixLib の宣言の読み取り結果（要旨のみ）と OpenModelica の試験ページの数、流量と nExt のスライダー。11 章・10 章の図のモジュールの関数で計算） |
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
 | [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
+| [ch16_library_selection_matrix.py](ch16_library_selection_matrix.py) | [16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる](../../book/chapters/16-library-comparison.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで軸ごとに絞る表と、`N_runs × t_run` のスライダー） |
+| [ch25_cosim_step.py](ch25_cosim_step.py) | [25 協調シミュレーションの master：通信刻みと誤差、代数ループ](../../book/chapters/25-cosimulation.md)（実行できる `.mo` が無い章。玩具の 2 部分系の master と代数ループの反復の Python の計算。preCICE・OpenFOAM は動かさない） |
+| [ch17_domain_map.py](ch17_domain_map.py) | [17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](../../book/chapters/17-other-domains.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで、分野の語を選ぶとその語の件と空欄が見える表。16 章の図のモジュールの関数で計算） |
 | [ch21_fmu_export_solver.py](ch21_fmu_export_solver.py) | [21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差](../../book/chapters/21-fmu-export.md)（ThermalPlant は FMU として CI が動かすので、ノートに `.mo` のセルは置かない（`# no-mo:`）。刻みのスライダーで陽的 Euler の最大差を再計算） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [ch32_integration_clock.py](ch32_integration_clock.py) | [32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](../../book/chapters/32-integration.md)（実行できる `.mo` が無い章。記録した C 製熱 FMU の閉ループの再読みと PID・待ち関数の計算） |
