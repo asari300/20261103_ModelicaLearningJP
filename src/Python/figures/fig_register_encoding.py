@@ -17,7 +17,10 @@ Nothing here talks to a network.  What the chapter shows comes from code that al
 * src/Python/controls/adapters.py (read only): MockAnalogOutput, the in-memory 16-slot priority mock of chapter 30.
   It is not BACnet on the wire: the repository never writes with a priority over UDP.
 
-Each figure has its own function (int16_figure, float32_figure, priority_figure), so that another chapter can add one.
+* src/Python/controls/adapters.py (read only): encode_dpt9 and decode_dpt9, the KNX DPT 9.001 two-byte float of chapter 31.
+  The KNX tunnel loopback (protocol_loopback.py, needs XKNX) is not imported here.
+
+Each figure has its own function (int16_figure, float32_figure, priority_figure, dpt9_figure), so that another chapter can add one.
 """
 import csv
 import math
@@ -31,11 +34,12 @@ import svgplot
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'controls'))
 import modbus_loopback as mb  # noqa: E402
 from extended import float_registers, registers_float  # noqa: E402
-from adapters import MockAnalogOutput  # noqa: E402
+from adapters import MockAnalogOutput, decode_dpt9, encode_dpt9  # noqa: E402
 
 TOPIC = 'register-encoding'
 CHAPTERS = ('book/chapters/29-modbus.md', 'book/exercises/29-modbus.md',
-            'book/chapters/30-bacnet.md', 'book/exercises/30-bacnet.md')
+            'book/chapters/30-bacnet.md', 'book/exercises/30-bacnet.md',
+            'book/chapters/31-knx.md', 'book/exercises/31-knx.md')
 RUST_LIB = Path(__file__).resolve().parents[2] / 'Rust/esp32-modbus/src/lib.rs'
 
 TEMPS = (-40.0, -10.0, -1.0, -0.25, 0.0, 0.04, 21.5, 25.0, 100.0)   # degC, rows of the int16 table
@@ -247,6 +251,54 @@ def priority_figure(out, rows):
         x_label='write step (-)', y_label='value (dimensionless)', y_min=-0.1, y_max=1.0)
 
 
+# ---- KNX DPT 9.001 (chapter 31): the existing codec of adapters.py, nothing on the wire ------------------------
+
+DPT9_TEMPS = (-5.0, -1.0, 20.0, 20.47, 20.474, 20.48, 20.49, 21.0, 21.5, 40.94, 40.95, 60.0)   # degC
+DPT9_WINDOW = tuple(k / 1000 for k in range(20300, 20700))   # 20.300 .. 20.699 degC in 0.001 steps (400 points)
+
+
+def dpt9_fields(word):
+    """(exponent, signed mantissa) of a DPT 9 word: value = 0.01 * mantissa * 2**exponent."""
+    return (word >> 11) & 15, (word & 0x7ff) - (2048 if word & 0x8000 else 0)
+
+
+def dpt9_row(celsius):
+    """(input, word text, wire bytes, exponent, mantissa, decoded, error) of encode_dpt9 followed by decode_dpt9."""
+    data = encode_dpt9(celsius)
+    exponent, mantissa = dpt9_fields(int.from_bytes(data, 'big'))
+    decoded = decode_dpt9(data)
+    return celsius, f'0x{data.hex().upper()}', hexs(data), exponent, mantissa, decoded, round(decoded - celsius, 6)
+
+
+def dpt9_equal_codes(data):
+    """Every (exponent, mantissa, word) that decodes to exactly the same value as `data` (0.01 steps)."""
+    exponent, mantissa = dpt9_fields(int.from_bytes(data, 'big'))
+    hundredths = mantissa << exponent
+    codes = []
+    for e in range(16):
+        if hundredths % (1 << e) == 0 and -2048 <= hundredths >> e <= 2047:
+            m = hundredths >> e
+            codes.append((e, m, (0x8000 if m < 0 else 0) | (e << 11) | (m & 0x7ff)))
+    return codes
+
+
+def dpt9_exponents():
+    """Per exponent: step (K), lowest and highest value (degC), largest rounding error (K), as text."""
+    return [(e, f'{0.01 * 2 ** e:.2f}', f'{-2048 * 2 ** e / 100:.2f}', f'{2047 * 2 ** e / 100:.2f}', f'{0.005 * 2 ** e:.3f}')
+            for e in range(16)]
+
+
+def dpt9_figure(out, errors):
+    """Rounding error (decoded - input) against temperature across the 20.48 degC change of exponent."""
+    svgplot.line_chart(
+        Path(out) / 'dpt9_error.svg',
+        [{'name': 'decoded - input', 'x': [t for t, _ in errors], 'y': [e for _, e in errors]}],
+        title='DPT 9.001 rounding error against temperature (20.3 to 20.7 degC)',
+        desc='Error of decode_dpt9(encode_dpt9(T)) minus T for T from 20.300 to 20.699 degC in 0.001 steps. Up to 20.47 degC the exponent is 0 and the error stays within 0.005 K; from 20.48 degC the exponent is 1, the step doubles to 0.02 K and the error reaches 0.01 K. Dashed lines mark 0.005 K and 0.01 K.',
+        x_label='temperature (degC)', y_label='error (K)', y_min=-0.012, y_max=0.012,
+        hlines=((0.005, '+0.005 K', '2 3'), (-0.005, '-0.005 K', '2 3'), (0.01, '+0.01 K', '7 4'), (-0.01, '-0.01 K', '7 4')))
+
+
 # ---- build -----------------------------------------------------------------------------------------------
 
 def write_csv(path, header, rows):
@@ -427,8 +479,44 @@ def build(out):
     ex30['q4_u'] = f'{PLANT["g"] * (17.0 - PLANT["tout"]) / PLANT["qmax"]:.1f}'
     ex30['pid_gap'] = f'{PLANT["target"] - steady_temperature(0.2):.1f}'      # deviation PID sees in case B
 
+    # --- chapter 31: DPT 9.001 through the existing encode_dpt9 / decode_dpt9 (in memory)
+    assert encode_dpt9(20) == bytes.fromhex('07d0') and encode_dpt9(21) == bytes.fromhex('0c1a')
+    assert encode_dpt9(21.5) == bytes.fromhex('0c33') and decode_dpt9(bytes.fromhex('0c33')) == 21.5
+    assert encode_dpt9(20.47) == bytes.fromhex('07ff') and encode_dpt9(20.48) == bytes.fromhex('0c00')
+    dpt9 = [dpt9_row(t) for t in DPT9_TEMPS]
+    write_csv(out / 'dpt9_codes.csv', ('input_celsius', 'word_hex', 'wire_bytes', 'exponent', 'mantissa', 'decoded_celsius', 'error_K'),
+              [(t, w, b, e, m, f'{d:.2f}', f'{err:+.3f}') for t, w, b, e, m, d, err in dpt9])
+    exponents = dpt9_exponents()
+    assert exponents[0][1:] == ('0.01', '-20.48', '20.47', '0.005') and exponents[15][3] == '670760.96'
+    write_csv(out / 'dpt9_exponents.csv', ('exponent', 'step_K', 'lowest_celsius', 'highest_celsius', 'max_error_K'), exponents)
+    equal = dpt9_equal_codes(encode_dpt9(20.0))
+    assert equal[:3] == [(0, 2000, 0x07D0), (1, 1000, 0x0BE8), (2, 500, 0x11F4)] and len(equal) == 5, equal
+    errors = [(t, round(decode_dpt9(encode_dpt9(t)) - t, 6)) for t in DPT9_WINDOW]
+    assert max(abs(e) for t, e in errors if t < 20.475) <= 0.005 + 1e-9
+    assert max(abs(e) for t, e in errors if t >= 20.48) <= 0.01 + 1e-9 and abs(errors[-1][1]) <= 0.01
+    dpt9_figure(out, errors)
+    for bad in (float('nan'), True, 670761.0, -671089.0):
+        try:
+            encode_dpt9(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f'encode_dpt9 accepted {bad!r}')
+    top = encode_dpt9(670760.96)
+    assert top == bytes.fromhex('7fff') and decode_dpt9(top) == 670760.96   # 7FFF is "invalid" in the KNX rule; the codec has no such case
+    by_t = {r[0]: r for r in dpt9}
+    bits = struct.unpack('>I', struct.pack('>f', 21.5))[0]
+    f32_step = struct.unpack('>f', struct.pack('>I', bits + 1))[0] - 21.5      # float32 spacing at 21.5 degC (2**-19)
+    assert f32_step == 2 ** -19
+    ex31 = {
+        'q1_word': by_t[21.5][1], 'q1_hex': by_t[21.5][2], 'q3_word': dpt9_row(22.5)[1], 'q3_m': str(dpt9_row(22.5)[4]),
+        'q4_word': by_t[-5.0][1], 'q5_word': by_t[60.0][1], 'q5_m': str(by_t[60.0][4]), 'q5_e': str(by_t[60.0][3]),
+        'q5_step': f'{0.01 * 2 ** by_t[60.0][3]:.2f}', 'q5_err': f'{0.005 * 2 ** by_t[60.0][3]:.2f}',
+        'f32_step': f'{f32_step:.1e}'.replace('e-0', 'e-'), 'neg_unsigned': f'{0.01 * (int(by_t[-5.0][1], 16) & 0x7ff):.2f}',
+    }
+
     return {
         'ex': ex, 'rows': rows, 'matrix': matrix, 'misreads': misreads,
+        'dpt9': dpt9, 'dpt9_exponents': exponents, 'dpt9_equal': equal, 'ex31': ex31, 'dpt9_top': top.hex().upper(),
         'tcp_req': hexs(request), 'tcp_rsp': hexs(tcp_rsp), 'tcp_rsp_neg': hexs(tcp_rsp_neg),
         'tcp_ex02': hexs(tcp_ex02), 'tcp_ex01': hexs(tcp_ex01),
         'rtu_req': hexs(rtu_req), 'rtu_rsp': hexs(rtu_rsp), 'rtu_rsp_neg': hexs(rtu_rsp_neg),
@@ -471,6 +559,13 @@ def CLAIMS(values):
     for name, action, slots, active, present, temp in v['pid']:
         claims += [f'`{action}`', present, temp]
     claims += [label for label, _ in v['rejected']] + ['invalid priority or unit', 'invalid analog value']
+    for t, word, wire, e, m, decoded, err in v['dpt9']:
+        claims += [word, f'{decoded:.2f}']
+    claims += [f'{err:+.3f}' for *_, err in v['dpt9'] if err]
+    claims += [f'0x{w:04X}' for _, _, w in v['dpt9_equal'][:3]]
+    claims += [r[1] for r in v['dpt9_exponents'][:5]] + [v['dpt9_exponents'][3][3], '670760.96', '0x' + v['dpt9_top']]
+    e31 = v['ex31']
+    claims += [e31[k] for k in ('q1_word', 'q3_word', 'q3_m', 'q4_word', 'q5_word', 'q5_m', 'q5_step', 'q5_err', 'f32_step', 'neg_unsigned')]
     e30 = v['ex30']
     claims += e30['q1'] + [e30['q3_temp'], e30['q3_gap'], e30['q4_temp'], e30['q4_u'], f"{e30['pid_gap']} K"]
     return claims

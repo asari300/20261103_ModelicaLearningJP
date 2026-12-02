@@ -1,18 +1,283 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>31 KNX group addressとDPT</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>31 KNX group addressとDPT</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と変数</a></li><li><a href="#slide-3">構成とデータの流れ</a></li><li><a href="#slide-4">信号と境界条件</a></li><li><a href="#slide-5">実装と読解</a></li><li><a href="#slide-6">実行と期待結果</a></li><li><a href="#slide-7">比較・検証方法</a></li><li><a href="#slide-8">よくあるエラーと対処</a></li><li><a href="#slide-9">演習・ヒント</a></li><li><a href="#slide-10">解答・評価基準</a></li><li><a href="#slide-11">制約と一次出典</a></li><li><a href="#slide-12">UDP tunnel演習（追加）</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>group addressとデータ型、gateway越しの限界を区別する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と変数"><h2>原理と変数</h2><p>group address 1/2/3 は教室内の識別子で温度[℃]を格納するmock。KNXのDPT 9.001は温度の2-octet floating-point形式で、単にPython floatを送ればKNX telegramになるわけではない。</p>
-</section><section class="slide" id="slide-3" aria-label="構成とデータの流れ"><h2>構成とデータの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  Value[Python float °C] --&gt; Mapping[1/2/3 + DPT 9.001 契約]
-  Mapping --&gt; Gateway[loopback tunnel emulator]
-  Gateway -.未接続.-&gt; Bus[実KNX bus]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 20・21・21.5 ℃ の符号</a></li><li><a href="#slide-5">数値例 2: 量子化誤差と、20.48 ℃ で変わる刻み</a></li><li><a href="#slide-6">構成図</a></li><li><a href="#slide-7">実行</a></li><li><a href="#slide-8">期待結果と図の読み方</a></li><li><a href="#slide-9">通信が途絶えたとき</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>グループアドレスとデータポイント型（DPT）の役割を説明できる。</li>
+<li>DPT 9.001 の 2 バイトを手で組み立て、温度と符号を行き来できる。</li>
+<li>室温の範囲で刻みと量子化誤差が何 K か、刻みが変わる温度はどこかを、数値で答えられる。</li>
+</ul>
+<p>前提は <a href="29-modbus.html">29 Modbus のレジスタ</a> の int16 と <a href="30-bacnet.html">30 BACnet の優先度配列</a>。時間は 50 分。次は <a href="32-integration.html">32 FMU・制御・通信の分離</a>。実設備・実バスには接続せず、符号化は Python のメモリ上の計算である。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>KNX の点はグループアドレスで指す。三レベルの表記 <code>1/2/3</code> は主グループ 0〜31、中間グループ 0〜7、サブグループ 0〜255 の組で、全体は 2 バイトである [100]。アドレスは点の名前で、値の型は含まない。型は<strong>データポイント型（DPT）</strong> が決める。9.001 は主型 9（2 バイト浮動小数）の副型 001 で、温度 ℃ を表す [101][103]。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>符号ビット（1 で負）</td>
+<td>-</td>
+</tr>
+<tr>
+<td>E</td>
+<td>指数（4 ビット、0〜15）</td>
+<td>-</td>
+</tr>
+<tr>
+<td>M</td>
+<td>仮数（11 ビットの 2 の補数、-2048〜2047）</td>
+<td>-</td>
+</tr>
+<tr>
+<td>v</td>
+<td>温度</td>
+<td>℃</td>
+</tr>
+<tr>
+<td>q</td>
+<td>刻み（隣り合う符号の値の差）</td>
+<td>K</td>
+</tr>
+</tbody>
+</table>
+<p>29 章の int16 は刻みがどの温度でも 0.1 K で一定だった。DPT 9 は指数 E が増えるたびに刻みが 2 倍になる。float32 は 21.5 ℃ のそばの刻みが約 1.9e-6 K で、誤差は無視できる。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>2 バイトを上位から S（1 ビット）、E（4 ビット）、M の下位（11 ビット）に分ける。並びは <code>SEEEEMMM MMMMMMMM</code> である [101]。</p>
+<ol>
+<li>仮数は下位 11 ビットを整数 m とし、S = 1 なら m - 2048 を M とする（2 の補数） [103]。</li>
+<li>値は <code>v = 0.01 × M × 2^E</code> ℃ である [101]。0.01 が ℃ で、M と 2^E は無次元。</li>
+<li>刻みは <code>q = 0.01 × 2^E</code> K。範囲は -20.48 × 2^E 〜 20.47 × 2^E ℃ で、E = 15 では -671088.64〜670760.96 ℃ になる [101]。</li>
+<li>温度から符号を作るには、E = 0 から順に <code>M = round(100 × v / 2^E)</code> を作り、-2048〜2047 に収まる最初の E を採る。符号は <code>S × 0x8000 + E × 0x0800 + (M &amp; 0x7FF)</code>。</li>
+</ol>
+<p>収まる最小の E が最も細かい刻みで、XKNX [103] と C++ の knx [104] も同じである。</p>
+<p>同じ値を表す符号は複数ある。20.0 ℃ は E = 0 の M = 2000（<code>0x07D0</code>）、E = 1 の M = 1000（<code>0x0BE8</code>）、E = 2 の M = 500（<code>0x11F4</code>）など 5 通りで、どれも 20.00 ℃ に戻る。<code>encode_dpt9</code> は最小の E を採るので <code>0x07D0</code> になる。</p>
+<p>範囲の端に無効値がある。型 9.xxx の <code>0x7FFF</code> は無効データに予約され、有効な最大は 670433.28 ℃（<code>0x7FFE</code>）になる [102]。<code>0x7FFF</code> は 670760.96 ℃（E = 15、M = 2047）に当たる。<code>encode_dpt9</code> はこれを受け入れて <code>0x7FFF</code> を返し、<code>decode_dpt9</code> も 670760.96 に戻す。室温には現れない範囲で、既存のコードは変えていない。9.001 の下限 -273 ℃ [103] も <code>encode_dpt9</code> は持たない。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 20・21・21.5 ℃ の符号"><h2>数値例 1: 20・21・21.5 ℃ の符号</h2><p>20.0 ℃ は <code>100 × 20 = 2000</code> で E = 0 に収まり、符号は <code>0x07D0</code>。21.0 ℃ は 2100 で E = 0 に収まらず、E = 1 で <code>2100 / 2 = 1050</code>。符号は <code>0x0800 + 0x041A = 0x0C1A</code>。-5.0 ℃ は M = -500 で、11 ビットでは <code>2048 - 500 = 1548 = 0x60C</code>、符号ビットを足して <code>0x860C</code>。</p>
+<table>
+<thead>
+<tr>
+<th>入力 ℃</th>
+<th>符号</th>
+<th>E</th>
+<th>M</th>
+<th>戻した値 ℃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-5.0</td>
+<td><code>0x860C</code></td>
+<td>0</td>
+<td>-500</td>
+<td>-5.00</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td><code>0x879C</code></td>
+<td>0</td>
+<td>-100</td>
+<td>-1.00</td>
+</tr>
+<tr>
+<td>20.0</td>
+<td><code>0x07D0</code></td>
+<td>0</td>
+<td>2000</td>
+<td>20.00</td>
+</tr>
+<tr>
+<td>21.0</td>
+<td><code>0x0C1A</code></td>
+<td>1</td>
+<td>1050</td>
+<td>21.00</td>
+</tr>
+<tr>
+<td>21.5</td>
+<td><code>0x0C33</code></td>
+<td>1</td>
+<td>1075</td>
+<td>21.50</td>
+</tr>
+<tr>
+<td>60.0</td>
+<td><code>0x15DC</code></td>
+<td>2</td>
+<td>1500</td>
+<td>60.00</td>
+</tr>
+</tbody>
+</table>
+<p>戻すと <code>0.01 × 1050 × 2 = 21.00</code>（<code>0x0C1A</code>）で手計算と一致する。値は図のモジュールの出力（<code>dpt9_codes.csv</code>）で、通信はしていない。21.5 ℃ のバイト列 <code>0C 33</code> は UDP loopback の応答が使う <code>encode_dpt9(21.5)</code> である。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 量子化誤差と、20.48 ℃ で変わる刻み"><h2>数値例 2: 量子化誤差と、20.48 ℃ で変わる刻み</h2><p>E ごとの刻みと最大誤差（刻みの半分）、範囲は次のとおり（<code>dpt9_exponents.csv</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>E</th>
+<th>刻み K</th>
+<th>範囲 ℃</th>
+<th>最大誤差 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.01</td>
+<td>-20.48〜20.47</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.02</td>
+<td>-40.96〜40.94</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.04</td>
+<td>-81.92〜81.88</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.08</td>
+<td>-163.84〜163.76</td>
+<td>0.040</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.16</td>
+<td>-327.68〜327.52</td>
+<td>0.080</td>
+</tr>
+</tbody>
+</table>
+<p>室温は 20.47 ℃ までが E = 0 で刻み 0.01 K。<strong>20.48 ℃ から E = 1 になり、刻みは 0.02 K に倍になる</strong>。21 ℃ の室温はすでに 0.02 K の側にある。</p>
+<table>
+<thead>
+<tr>
+<th>入力 ℃</th>
+<th>符号</th>
+<th>E</th>
+<th>戻した値 ℃</th>
+<th>誤差 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20.47</td>
+<td><code>0x07FF</code></td>
+<td>0</td>
+<td>20.47</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20.474</td>
+<td><code>0x07FF</code></td>
+<td>0</td>
+<td>20.47</td>
+<td><code>-0.004</code></td>
+</tr>
+<tr>
+<td>20.48</td>
+<td><code>0x0C00</code></td>
+<td>1</td>
+<td>20.48</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20.49</td>
+<td><code>0x0C00</code></td>
+<td>1</td>
+<td>20.48</td>
+<td><code>-0.010</code></td>
+</tr>
+<tr>
+<td>40.94</td>
+<td><code>0x0FFF</code></td>
+<td>1</td>
+<td>40.94</td>
+<td>0</td>
+</tr>
+<tr>
+<td>40.95</td>
+<td><code>0x1400</code></td>
+<td>2</td>
+<td>40.96</td>
+<td><code>+0.010</code></td>
+</tr>
+</tbody>
+</table>
+<p>20.49 ℃ は <code>2049 / 2 = 1024.5</code> となり、Python の <code>round</code> が偶数の 1024 に丸めるので 20.48 ℃ になり、誤差は -0.010 K である。E = 1 では 0.01 K の奇数の位がすべて中間に当たり、0.01 K 刻みのセンサ値の半分は 0.01 K ずれて届く。</p>
+</section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  T[&quot;温度 21.5 ℃&quot;] --&gt;|&quot;100×T/2^E を丸める&quot;| W[&quot;符号 0x0C33 (E=1, M=1075)&quot;]
+  W --&gt;|&quot;2 バイト&quot;| G[&quot;グループアドレス 1/2/3 のテレグラム&quot;]
+  G -.-&gt;|&quot;loopback のみ&quot;| R[&quot;受信側の decode_dpt9&quot;]
+  R --&gt; V[&quot;21.5 ℃&quot;]
 </code></pre>
-<p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
-</section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>点表にはgroup address、読取/書込、DPT、単位、許容範囲、更新周期、所有者を明記。DPT 1はboolean、DPT 9.001は温度といった型が一致しないと変換できない。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/extended.py">mock_point</a>と<a href="../../src/Python/controls/adapters.py">DPT 9温度codec</a>に加え、<a href="../../src/Python/controls/protocol_loopback.py">loopback例</a>はXKNXのframe/cEMI APIでUDP接続、トンネルrequest/ackとgroup read/responseを送る。完全なgatewayや実busではなく、KNX Secureもない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 -m unittest tests.test_adapter_acceptance -v</code>。20 ℃のDPT 9コードは<code>07d0</code>、負値の復号・往復も検査する。protocol通信試験ではない。</p>
-</section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>再接続前に値の鮮度を無効化し、再読込と許可状態の確認後に出力を許す。実gateway、バス回線、ネットワーク遅延はこのmockでは評価不能。</p>
-</section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>未知のgroupや範囲外はValueError。アドレス文字列が正しくてもDPTと単位の合致は自動保証されない。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>1/2/3に温度21 ℃を関連付ける場合、最低限記録する型・単位は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/31-knx.md">追加演習</a>。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>DPT 9.001、℃、read/write権限と範囲。loopback通信は限定実装だが実gatewayやbusは未接続である。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://www.knx.org/。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
-</section><section class="slide" id="slide-12" aria-label="UDP tunnel演習（追加）"><h2>UDP tunnel演習（追加）</h2><p><a href="../../doc/reports/protocol-loopback-validation.md">固定依存と検証記録</a>を用意して <code>.venv-protocols/bin/python src/Python/controls/protocol_loopback.py</code> を実行。接続要求→応答、group readを含むtunnel request→ack、DPT 9.001応答を含む逆方向request→ackが127.0.0.1上で流れ、21.5 ℃になる。XKNXはframeとcEMIのcodecとして使い、完全なXKNX clientとの相互運用ではない。実機探索、heartbeat、secure、再送はない。</p>
+<p>両端が同じ DPT を前提にしないと、2 バイトを温度として読めない。実バスは点線の先で、未接続である。</p>
+</section><section class="slide" id="slide-7" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_register_encoding.py
+python3 -m unittest tests.test_adapter_acceptance -v
+.venv-protocols/bin/python src/Python/controls/protocol_loopback.py
+</code></pre>
+<p>1 本目は CSV 2 本と図 1 枚を作る。2 本目は <code>encode_dpt9(20)</code> が <code>07d0</code> になること、往復、範囲外の拒否を確かめる。3 本目は XKNX の codec で 127.0.0.1 の UDP に GroupValueRead と応答を流す（<code>.venv-protocols</code> が要る）。</p>
+</section><section class="slide" id="slide-8" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/register-encoding/dpt9_error.svg" alt="入力の温度 20.300〜20.699 ℃ に対する DPT 9.001 の量子化誤差。20.47 ℃ までは振幅 0.005 K、20.48 ℃ から振幅 0.01 K の鋸歯になる" /></p>
+<p>横軸は入力の温度（0.001 ℃ 刻みの 400 点）、縦軸は戻した値 - 入力（K）。20.47 ℃ までは誤差が ±0.005 K の鋸歯で、20.48 ℃ から周期と振幅が倍（±0.01 K）になる。破線は ±0.005 K と ±0.01 K。合格の目安は 20.475 ℃ 未満で 0.005 K 以内、20.48 ℃ 以上で 0.01 K 以内（assert で確かめる）。</p>
+<p>結果の区分を分ける。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>符号の表、誤差の表と図</td>
+<td>実行した（手元、Python。既存の <code>encode_dpt9</code>・<code>decode_dpt9</code>）</td>
+<td>図のモジュール（2026-12-02、S071）</td>
+</tr>
+<tr>
+<td><code>1/2/3</code> への GroupValueRead と、DPT 9.001 の応答（21.5 ℃）</td>
+<td>loopback（127.0.0.1 の UDP、XKNX 3.15.0 の codec、両端とも自作）。手元では未実行</td>
+<td><code>tests/test_protocol_loopback.py</code>、CI の <code>protocols</code> ジョブ（全ジョブ成功の最後の記録は run 44459563568、S045）。<a href="../../doc/reports/protocol-loopback-validation.md">検証記録</a></td>
+</tr>
+<tr>
+<td>実バス・実 gateway・他社機器、KNX Secure、他の DPT</td>
+<td>未実行</td>
+<td>機器が無い</td>
+</tr>
+<tr>
+<td>KNX の仕様書（03.07.02）の本文との照合</td>
+<td>未実行</td>
+<td>仕様書を取得できていない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-9" aria-label="通信が途絶えたとき"><h2>通信が途絶えたとき</h2><p><code>knx_timeout_demo</code> は、答えない UDP の宛先へ接続要求を送り、0.05 s 待って <code>TimeoutError</code> になる（loopback、CI の記録）。値は古くなるので、最後の値を使い続けず年齢を持つ。32 章の <code>PID.step</code> は年齢が 0〜10 s の外なら 0 を返す。</p>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>21 ℃ 台で 0.01 K ずれる: 20.48 ℃ 以上は刻みが 0.02 K。確認: <code>dpt9_codes.csv</code> の E と誤差。</li>
+<li>同じ温度で 2 バイトが違う（<code>0x07D0</code> と <code>0x0BE8</code>）: 指数が違う。確認: E と M から v を計算して比べる。</li>
+<li>負の温度が大きな正の値になる: 仮数を符号なしで読んだ。-5 ℃ の <code>0x860C</code> は 15.48 ℃ になる。確認: 符号ビットが立つとき 2048 を引く。</li>
+<li><code>7F FF</code> を温度にする: 無効データ。確認: 受信側で先に弾く（<code>decode_dpt9</code> は弾かない）。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/31-knx.md">演習 31</a> の 7 問と発展問題。</p>
+<p>図解は <a href="../../book/figures/explainers/ch31-dpt9-quantization.html">ch31-dpt9-quantization.html</a>。スライド・対話（温度を動かして符号と誤差を見る）のノートは <code>src/marimo/ch31_dpt9_quantization.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>グループアドレスは点の名前で、値の型は DPT が決める。9.001 は <code>v = 0.01 × M × 2^E</code> で、指数が増えると刻みが 2 倍になる。</li>
+<li>室温は 20.47 ℃ までが刻み 0.01 K、20.48 ℃ から 0.02 K。最大誤差は刻みの半分。同じ値に複数の符号があり、<code>0x7FFF</code> は無効値。数値はメモリ上の計算である。</li>
+</ul>
+<p>次は <a href="32-integration.html">32 FMU・制御・通信の分離</a>。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python は手元で実行（図のモジュール）。KNX の loopback は CI の記録による。</li>
+<li>範囲: <code>adapters.encode_dpt9</code>・<code>decode_dpt9</code> のみ。テレグラム、Secure、他の DPT は扱わない。実バス・実機は未実行。</li>
+<li>【未確認】: 仕様書 03.07.02 の本文（PDF は取得できず、<code>0x7FFF</code> の規則は [102] 経由）。符号を選ぶ規則が仕様にあるか。</li>
+<li>[100] Qt QKnxAddress。<a href="https://doc-snapshots.qt.io/qt5-5.15/qknxaddress.html">https://doc-snapshots.qt.io/qt5-5.15/qknxaddress.html</a>（確認日 2026-12-02 UTC、要約モデル経由）。</li>
+<li>[101] Qt QKnx2ByteFloat。<a href="https://doc.qt.io/qt-5/qknx2bytefloat.html">https://doc.qt.io/qt-5/qknx2bytefloat.html</a>（同上）。</li>
+<li>[102] XKNX PR #1930。<a href="https://github.com/XKNX/xknx/pull/1930">https://github.com/XKNX/xknx/pull/1930</a>（同上）。</li>
+<li>[103] XKNX <code>xknx/dpt/dpt_9.py</code>。<a href="https://raw.githubusercontent.com/XKNX/xknx/main/xknx/dpt/dpt_9.py">https://raw.githubusercontent.com/XKNX/xknx/main/xknx/dpt/dpt_9.py</a>（同上）。</li>
+<li>[104] knx（C++）<code>datapoint_types.cpp</code>。<a href="https://knx.readthedocs.io/en/latest/datapoint__types_8cpp_source.html">https://knx.readthedocs.io/en/latest/datapoint__types_8cpp_source.html</a>（同上）。</li>
+<li>検証記録: <a href="../../doc/reports/protocol-loopback-validation.md">protocol-loopback-validation.md</a>、<a href="../../doc/reports/controls-cfd-validation.md">controls-cfd-validation.md</a>。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="30-bacnet.html">前の章</a> <a href="32-integration.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

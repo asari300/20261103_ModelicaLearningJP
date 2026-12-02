@@ -1,45 +1,153 @@
-# 31 KNX group addressとDPT
+# 31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差
 
 ## 学習目標・前提・時間
-group addressとデータ型、gateway越しの限界を区別する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。
 
-## 原理と変数
-group address 1/2/3 は教室内の識別子で温度[℃]を格納するmock。KNXのDPT 9.001は温度の2-octet floating-point形式で、単にPython floatを送ればKNX telegramになるわけではない。
+- グループアドレスとデータポイント型（DPT）の役割を説明できる。
+- DPT 9.001 の 2 バイトを手で組み立て、温度と符号を行き来できる。
+- 室温の範囲で刻みと量子化誤差が何 K か、刻みが変わる温度はどこかを、数値で答えられる。
 
-## 構成とデータの流れ
+前提は [29 Modbus のレジスタ](29-modbus.md) の int16 と [30 BACnet の優先度配列](30-bacnet.md)。時間は 50 分。次は [32 FMU・制御・通信の分離](32-integration.md)。実設備・実バスには接続せず、符号化は Python のメモリ上の計算である。
+
+## 原理
+
+KNX の点はグループアドレスで指す。三レベルの表記 `1/2/3` は主グループ 0〜31、中間グループ 0〜7、サブグループ 0〜255 の組で、全体は 2 バイトである [100]。アドレスは点の名前で、値の型は含まない。型は**データポイント型（DPT）** が決める。9.001 は主型 9（2 バイト浮動小数）の副型 001 で、温度 ℃ を表す [101][103]。
+
+| 記号 | 意味 | 単位 |
+| --- | --- | --- |
+| S | 符号ビット（1 で負） | - |
+| E | 指数（4 ビット、0〜15） | - |
+| M | 仮数（11 ビットの 2 の補数、-2048〜2047） | - |
+| v | 温度 | ℃ |
+| q | 刻み（隣り合う符号の値の差） | K |
+
+29 章の int16 は刻みがどの温度でも 0.1 K で一定だった。DPT 9 は指数 E が増えるたびに刻みが 2 倍になる。float32 は 21.5 ℃ のそばの刻みが約 1.9e-6 K で、誤差は無視できる。
+
+## 式の導出と単位の確認
+
+2 バイトを上位から S（1 ビット）、E（4 ビット）、M の下位（11 ビット）に分ける。並びは `SEEEEMMM MMMMMMMM` である [101]。
+
+1. 仮数は下位 11 ビットを整数 m とし、S = 1 なら m - 2048 を M とする（2 の補数） [103]。
+2. 値は `v = 0.01 × M × 2^E` ℃ である [101]。0.01 が ℃ で、M と 2^E は無次元。
+3. 刻みは `q = 0.01 × 2^E` K。範囲は -20.48 × 2^E 〜 20.47 × 2^E ℃ で、E = 15 では -671088.64〜670760.96 ℃ になる [101]。
+4. 温度から符号を作るには、E = 0 から順に `M = round(100 × v / 2^E)` を作り、-2048〜2047 に収まる最初の E を採る。符号は `S × 0x8000 + E × 0x0800 + (M & 0x7FF)`。
+
+収まる最小の E が最も細かい刻みで、XKNX [103] と C++ の knx [104] も同じである。
+
+同じ値を表す符号は複数ある。20.0 ℃ は E = 0 の M = 2000（`0x07D0`）、E = 1 の M = 1000（`0x0BE8`）、E = 2 の M = 500（`0x11F4`）など 5 通りで、どれも 20.00 ℃ に戻る。`encode_dpt9` は最小の E を採るので `0x07D0` になる。
+
+範囲の端に無効値がある。型 9.xxx の `0x7FFF` は無効データに予約され、有効な最大は 670433.28 ℃（`0x7FFE`）になる [102]。`0x7FFF` は 670760.96 ℃（E = 15、M = 2047）に当たる。`encode_dpt9` はこれを受け入れて `0x7FFF` を返し、`decode_dpt9` も 670760.96 に戻す。室温には現れない範囲で、既存のコードは変えていない。9.001 の下限 -273 ℃ [103] も `encode_dpt9` は持たない。
+
+## 数値例 1: 20・21・21.5 ℃ の符号
+
+20.0 ℃ は `100 × 20 = 2000` で E = 0 に収まり、符号は `0x07D0`。21.0 ℃ は 2100 で E = 0 に収まらず、E = 1 で `2100 / 2 = 1050`。符号は `0x0800 + 0x041A = 0x0C1A`。-5.0 ℃ は M = -500 で、11 ビットでは `2048 - 500 = 1548 = 0x60C`、符号ビットを足して `0x860C`。
+
+| 入力 ℃ | 符号 | E | M | 戻した値 ℃ |
+| --- | --- | --- | --- | --- |
+| -5.0 | `0x860C` | 0 | -500 | -5.00 |
+| -1.0 | `0x879C` | 0 | -100 | -1.00 |
+| 20.0 | `0x07D0` | 0 | 2000 | 20.00 |
+| 21.0 | `0x0C1A` | 1 | 1050 | 21.00 |
+| 21.5 | `0x0C33` | 1 | 1075 | 21.50 |
+| 60.0 | `0x15DC` | 2 | 1500 | 60.00 |
+
+戻すと `0.01 × 1050 × 2 = 21.00`（`0x0C1A`）で手計算と一致する。値は図のモジュールの出力（`dpt9_codes.csv`）で、通信はしていない。21.5 ℃ のバイト列 `0C 33` は UDP loopback の応答が使う `encode_dpt9(21.5)` である。
+
+## 数値例 2: 量子化誤差と、20.48 ℃ で変わる刻み
+
+E ごとの刻みと最大誤差（刻みの半分）、範囲は次のとおり（`dpt9_exponents.csv`）。
+
+| E | 刻み K | 範囲 ℃ | 最大誤差 K |
+| --- | --- | --- | --- |
+| 0 | 0.01 | -20.48〜20.47 | 0.005 |
+| 1 | 0.02 | -40.96〜40.94 | 0.010 |
+| 2 | 0.04 | -81.92〜81.88 | 0.020 |
+| 3 | 0.08 | -163.84〜163.76 | 0.040 |
+| 4 | 0.16 | -327.68〜327.52 | 0.080 |
+
+室温は 20.47 ℃ までが E = 0 で刻み 0.01 K。**20.48 ℃ から E = 1 になり、刻みは 0.02 K に倍になる**。21 ℃ の室温はすでに 0.02 K の側にある。
+
+| 入力 ℃ | 符号 | E | 戻した値 ℃ | 誤差 K |
+| --- | --- | --- | --- | --- |
+| 20.47 | `0x07FF` | 0 | 20.47 | 0 |
+| 20.474 | `0x07FF` | 0 | 20.47 | `-0.004` |
+| 20.48 | `0x0C00` | 1 | 20.48 | 0 |
+| 20.49 | `0x0C00` | 1 | 20.48 | `-0.010` |
+| 40.94 | `0x0FFF` | 1 | 40.94 | 0 |
+| 40.95 | `0x1400` | 2 | 40.96 | `+0.010` |
+
+20.49 ℃ は `2049 / 2 = 1024.5` となり、Python の `round` が偶数の 1024 に丸めるので 20.48 ℃ になり、誤差は -0.010 K である。E = 1 では 0.01 K の奇数の位がすべて中間に当たり、0.01 K 刻みのセンサ値の半分は 0.01 K ずれて届く。
+
+## 構成図
 
 ```mermaid
 flowchart LR
-  Value[Python float °C] --> Mapping[1/2/3 + DPT 9.001 契約]
-  Mapping --> Gateway[loopback tunnel emulator]
-  Gateway -.未接続.-> Bus[実KNX bus]
+  T["温度 21.5 ℃"] -->|"100×T/2^E を丸める"| W["符号 0x0C33 (E=1, M=1075)"]
+  W -->|"2 バイト"| G["グループアドレス 1/2/3 のテレグラム"]
+  G -.->|"loopback のみ"| R["受信側の decode_dpt9"]
+  R --> V["21.5 ℃"]
 ```
 
-矢印は契約上の情報の流れを表し、実接続の存在を保証しない。
+両端が同じ DPT を前提にしないと、2 バイトを温度として読めない。実バスは点線の先で、未接続である。
 
-## 信号と境界条件
-点表にはgroup address、読取/書込、DPT、単位、許容範囲、更新周期、所有者を明記。DPT 1はboolean、DPT 9.001は温度といった型が一致しないと変換できない。
+## 実行
 
-## 実装と読解
-[mock_point](../../src/Python/controls/extended.py)と[DPT 9温度codec](../../src/Python/controls/adapters.py)に加え、[loopback例](../../src/Python/controls/protocol_loopback.py)はXKNXのframe/cEMI APIでUDP接続、トンネルrequest/ackとgroup read/responseを送る。完全なgatewayや実busではなく、KNX Secureもない。
+```bash
+python3 src/Python/figures/fig_register_encoding.py
+python3 -m unittest tests.test_adapter_acceptance -v
+.venv-protocols/bin/python src/Python/controls/protocol_loopback.py
+```
 
-## 実行と期待結果
-`python3 -m unittest tests.test_adapter_acceptance -v`。20 ℃のDPT 9コードは`07d0`、負値の復号・往復も検査する。protocol通信試験ではない。
+1 本目は CSV 2 本と図 1 枚を作る。2 本目は `encode_dpt9(20)` が `07d0` になること、往復、範囲外の拒否を確かめる。3 本目は XKNX の codec で 127.0.0.1 の UDP に GroupValueRead と応答を流す（`.venv-protocols` が要る）。
 
-## 比較・検証方法
-再接続前に値の鮮度を無効化し、再読込と許可状態の確認後に出力を許す。実gateway、バス回線、ネットワーク遅延はこのmockでは評価不能。
+## 期待結果と図の読み方
 
-## よくあるエラーと対処
-未知のgroupや範囲外はValueError。アドレス文字列が正しくてもDPTと単位の合致は自動保証されない。
+![入力の温度 20.300〜20.699 ℃ に対する DPT 9.001 の量子化誤差。20.47 ℃ までは振幅 0.005 K、20.48 ℃ から振幅 0.01 K の鋸歯になる](../../data/register-encoding/dpt9_error.svg)
 
-## 演習・ヒント
-1/2/3に温度21 ℃を関連付ける場合、最低限記録する型・単位は？ ヒント: 式の変数・単位・符号を先に揃える。[追加演習](../exercises/31-knx.md)。
+横軸は入力の温度（0.001 ℃ 刻みの 400 点）、縦軸は戻した値 - 入力（K）。20.47 ℃ までは誤差が ±0.005 K の鋸歯で、20.48 ℃ から周期と振幅が倍（±0.01 K）になる。破線は ±0.005 K と ±0.01 K。合格の目安は 20.475 ℃ 未満で 0.005 K 以内、20.48 ℃ 以上で 0.01 K 以内（assert で確かめる）。
 
-## 解答・評価基準
-DPT 9.001、℃、read/write権限と範囲。loopback通信は限定実装だが実gatewayやbusは未接続である。
+結果の区分を分ける。
 
-## 制約と一次出典
-確認日2026-11-05 UTC。一次資料: https://www.knx.org/。実行範囲と制約は[検証記録](../../doc/reports/controls-cfd-validation.md)。
+| 内容 | 区分 | 根拠 |
+| --- | --- | --- |
+| 符号の表、誤差の表と図 | 実行した（手元、Python。既存の `encode_dpt9`・`decode_dpt9`） | 図のモジュール（2026-12-02、S071） |
+| `1/2/3` への GroupValueRead と、DPT 9.001 の応答（21.5 ℃） | loopback（127.0.0.1 の UDP、XKNX 3.15.0 の codec、両端とも自作）。手元では未実行 | `tests/test_protocol_loopback.py`、CI の `protocols` ジョブ（全ジョブ成功の最後の記録は run 44459563568、S045）。[検証記録](../../doc/reports/protocol-loopback-validation.md) |
+| 実バス・実 gateway・他社機器、KNX Secure、他の DPT | 未実行 | 機器が無い |
+| KNX の仕様書（03.07.02）の本文との照合 | 未実行 | 仕様書を取得できていない |
 
-## UDP tunnel演習（追加）
-[固定依存と検証記録](../../doc/reports/protocol-loopback-validation.md)を用意して `.venv-protocols/bin/python src/Python/controls/protocol_loopback.py` を実行。接続要求→応答、group readを含むtunnel request→ack、DPT 9.001応答を含む逆方向request→ackが127.0.0.1上で流れ、21.5 ℃になる。XKNXはframeとcEMIのcodecとして使い、完全なXKNX clientとの相互運用ではない。実機探索、heartbeat、secure、再送はない。
+## 通信が途絶えたとき
+
+`knx_timeout_demo` は、答えない UDP の宛先へ接続要求を送り、0.05 s 待って `TimeoutError` になる（loopback、CI の記録）。値は古くなるので、最後の値を使い続けず年齢を持つ。32 章の `PID.step` は年齢が 0〜10 s の外なら 0 を返す。
+
+## よくある誤りと切り分け
+
+- 21 ℃ 台で 0.01 K ずれる: 20.48 ℃ 以上は刻みが 0.02 K。確認: `dpt9_codes.csv` の E と誤差。
+- 同じ温度で 2 バイトが違う（`0x07D0` と `0x0BE8`）: 指数が違う。確認: E と M から v を計算して比べる。
+- 負の温度が大きな正の値になる: 仮数を符号なしで読んだ。-5 ℃ の `0x860C` は 15.48 ℃ になる。確認: 符号ビットが立つとき 2048 を引く。
+- `7F FF` を温度にする: 無効データ。確認: 受信側で先に弾く（`decode_dpt9` は弾かない）。
+
+## 演習
+
+[演習 31](../exercises/31-knx.md) の 7 問と発展問題。
+
+図解は [ch31-dpt9-quantization.html](../figures/explainers/ch31-dpt9-quantization.html)。スライド・対話（温度を動かして符号と誤差を見る）のノートは `src/marimo/ch31_dpt9_quantization.py`（[開き方](../../src/marimo/README.md)）。
+
+## まとめと次の章
+
+- グループアドレスは点の名前で、値の型は DPT が決める。9.001 は `v = 0.01 × M × 2^E` で、指数が増えると刻みが 2 倍になる。
+- 室温は 20.47 ℃ までが刻み 0.01 K、20.48 ℃ から 0.02 K。最大誤差は刻みの半分。同じ値に複数の符号があり、`0x7FFF` は無効値。数値はメモリ上の計算である。
+
+次は [32 FMU・制御・通信の分離](32-integration.md)。
+
+## 制約と出典
+
+- 確認日: 2026-12-02。Python は手元で実行（図のモジュール）。KNX の loopback は CI の記録による。
+- 範囲: `adapters.encode_dpt9`・`decode_dpt9` のみ。テレグラム、Secure、他の DPT は扱わない。実バス・実機は未実行。
+- 【未確認】: 仕様書 03.07.02 の本文（PDF は取得できず、`0x7FFF` の規則は [102] 経由）。符号を選ぶ規則が仕様にあるか。
+- [100] Qt QKnxAddress。<https://doc-snapshots.qt.io/qt5-5.15/qknxaddress.html>（確認日 2026-12-02 UTC、要約モデル経由）。
+- [101] Qt QKnx2ByteFloat。<https://doc.qt.io/qt-5/qknx2bytefloat.html>（同上）。
+- [102] XKNX PR #1930。<https://github.com/XKNX/xknx/pull/1930>（同上）。
+- [103] XKNX `xknx/dpt/dpt_9.py`。<https://raw.githubusercontent.com/XKNX/xknx/main/xknx/dpt/dpt_9.py>（同上）。
+- [104] knx（C++）`datapoint_types.cpp`。<https://knx.readthedocs.io/en/latest/datapoint__types_8cpp_source.html>（同上）。
+- 検証記録: [protocol-loopback-validation.md](../../doc/reports/protocol-loopback-validation.md)、[controls-cfd-validation.md](../../doc/reports/controls-cfd-validation.md)。
+
+[//]: # (chapter-type: v2)

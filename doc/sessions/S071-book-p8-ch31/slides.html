@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S071 book-p8-ch31 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S071 book-p8-ch31">
+
+<section class="slide" id="S01">
+  <span class="tag">S071 · 2026-12-02 · 本編 P8</span>
+  <h1>31 章を、KNX の DPT 9.001 の符号化と量子化誤差の章に組み直した</h1>
+  <p class="lead">2 バイトの割り当てを手で組み立て、室温の刻みが 20.48 ℃ で変わることを、既存の <code>encode_dpt9</code>・<code>decode_dpt9</code> の出力で書いた</p>
+  <div class="big">20.47 ℃ までは刻み <b>0.01 K</b>、20.48 ℃ から <b>0.02 K</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P8 の 31 章の分（P8 の最後）</h1>
+  <ul>
+    <li>本文を 12 から 13 の H2 に。グループアドレスと DPT、2 バイト浮動小数の導出、同じ値の複数の符号、無効値、量子化誤差、通信が途絶えたとき</li>
+    <li>出典を「knx.org のトップ 1 つ」から、取得できた 5 つ（Qt の文書 2、XKNX 2、C++ の knx）に差し替え。KNX の仕様書の本文は取得できず【未確認】</li>
+    <li>演習 31 を 7 問と発展 1 問に。marimo ノートと図解 HTML・Excalidraw を 1 組。30 章は題の 2 か所だけ変えた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>既存の codec を import して使う</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>符号化</td><td><code>adapters.encode_dpt9</code>・<code>decode_dpt9</code> を import する</td><td>図のモジュールに書き直さない。既存のコードは変えない</td></tr>
+    <tr><td>同じ値の符号</td><td>20.0 ℃ の 5 通りを示し、最小の指数を採ると書く</td><td>既存のコードと、XKNX・C++ の knx の実装が同じ向き</td></tr>
+    <tr><td><code>0x7FFF</code></td><td>無効データと書き、既存のコードが弾かない点を食い違いとして記録</td><td>室温では起きない。コードを変えると既存の試験に影響する【未確認】</td></tr>
+    <tr><td>区分</td><td>符号化は手元の Python、UDP loopback は CI の記録、実バスは未実行</td><td>CLAUDE.md の 3 節</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>符号</td><td>20.0 ℃ は <code>0x07D0</code>、21.0 ℃ は <code>0x0C1A</code>（E = 1、M = 1050）、-5.0 ℃ は <code>0x860C</code></td></tr>
+    <tr><td>刻みと最大誤差</td><td>E = 0 は 0.01 K と 0.005 K、E = 1 は 0.02 K と 0.010 K、E = 2 は 0.04 K と 0.020 K</td></tr>
+    <tr><td>境の誤差</td><td>20.474 ℃ は -0.004 K、20.49 ℃ は -0.010 K、40.95 ℃ は +0.010 K</td></tr>
+    <tr><td>区分</td><td>Python のメモリ上の計算（手元で実行）。実バスは未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="温度を 2 バイトに符号化し、グループアドレスで送り、受信側で戻す流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">温度 21.5 ℃</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">符号 0x0C33</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">戻した 21.5 ℃</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の章の地図に 29〜31 章の行を足し、用語 5 語と出典 [100]〜[104] を足す（<code>P8.md</code> の 31-1・31-2・31-6）</li>
+    <li><code>decode_dpt9</code> が <code>0x7FFF</code> を弾くかは判断待ち（既定は変えない）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
