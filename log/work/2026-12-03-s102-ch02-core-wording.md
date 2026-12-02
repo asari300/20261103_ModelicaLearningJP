@@ -40,7 +40,7 @@ S097 の L1（02 章の「`mise run check` は CI の `core` と同じ」は誤�
 - `sh scripts/explainers.sh build`: 変わった HTML は ch02 の 1 本。Chromium（`--disable-gpu`）でライト 390 とダーク 1280 の全体を目で見た。
 - `mise run check` の全体、FMI・SSP・protocols・lang・browser の任意群は回していない（未実行）。
 - セッション記録の `--check`・漏洩検査: 親が行う。
-- CI の結果: 【親が記入】
+- CI の結果: run 46964056635（main e9b2722、S099 まで）は 13 ジョブすべて成功、core は PASS=252 FAIL=0 SKIP=0（2026-12-03、親が `gh run view` とログで確認）
 
 ## 残したこと
 
