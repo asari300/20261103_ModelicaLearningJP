@@ -1,6 +1,6 @@
 # 出典と調査地図
 
-2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[63] で、下の「本編の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -39,3 +39,39 @@
 [20] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo — IBPSA package
 [21] https://omchemsim.readthedocs.io/en/latest — OMChemSim docs
 [22] https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md — RWTH X-HD: VCLib
+
+## 本編の章で足した出典
+
+第 1b 波（01・05・08・09・10・14・15・28・32・33・36 章）の「制約と出典」が引く番号。章の本文の [n] はこの番号に合わせてある。[1]〜[22] のうち章が引くもの（[1] [4] [5] [9] [14] [15] [22]）は上の表のまま。取得の方法は、本文を取得したもの、要約モデル経由の要旨だけのもの、ローカルのファイルで確かめたもの、取得できず【未確認】のものに分かれる。Wikipedia は一般的な定義の確認で、一次の教科書ではない。
+
+[38] https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller — PID controller（Wikipedia）（28 章）
+[39] https://en.wikipedia.org/wiki/Integral_windup — Integral windup（Wikipedia）（28 章）
+[40] https://en.wikipedia.org/wiki/Model_predictive_control — Model predictive control（Wikipedia）（28 章）
+[41] https://physics.nist.gov/cuu/Uncertainty/combination.html — Combining uncertainty components（NIST）（33 章）
+[42] https://physics.nist.gov/cuu/Uncertainty/typeb.html — Type B evaluation（NIST）（33 章）
+[43] https://docs.python.org/3/library/random.html — random — Notes on Reproducibility（Python 3 文書）（33 章）
+[44] https://en.wikipedia.org/wiki/Euler_method — Euler method（Wikipedia）（05・08 章）
+[45] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia）（05 章）
+[46] https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations — Differential-algebraic system of equations（Wikipedia）（05 章）
+[47] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — Simulation（OpenModelica 利用者の手引き）（05 章）
+[48] https://en.wikipedia.org/wiki/Harmonic_oscillator — Harmonic oscillator（Wikipedia）（08 章）
+[49] https://en.wikipedia.org/wiki/Lumped-element_model — Lumped-element model（Wikipedia）（08 章）
+[50] https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies — Mechanical–electrical analogies（Wikipedia）（08 章）
+[51] https://specification.modelica.org/maint/3.6/ — Modelica Language Specification 3.6（01・05・08・10 章）
+[52] https://docs.marimo.io/guides/apps/ — Apps（marimo 文書）（01 章）
+[53] https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html — Modelica.Fluid Users Guide（09 章）
+[54] https://doi.org/10.1680/ijoti.1939.13150 — Colebrook 1939（乱流の摩擦係数）（09 章）
+[55] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（09 章）
+[56] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（09 章）
+[57] https://github.com/ClaRaLibrary/ClaRa — ClaRaLibrary/ClaRa（GitHub）（14 章）
+[58] https://www.claralib.com — ClaRa の配布元（14 章）
+[59] https://en.wikipedia.org/wiki/Rankine_cycle — Rankine cycle（Wikipedia）（14 章）
+[60] https://en.wikipedia.org/wiki/Coefficient_of_performance — Coefficient of performance（Wikipedia）（15 章）
+[61] https://github.com/RWTH-EBC/X-HD — RWTH-EBC/X-HD（GitHub）（15 章）
+[62] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc — FMI 2.0.5 Co-Simulation API（fmi2DoStep）（32 章）
+[63] https://docs.python.org/3/library/time.html — time — Time access and conversions（Python 3 文書）（32 章）
+
+取得したが本文を読めなかったもの（番号なし。本文の根拠にしていない）:
+
+- https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf — Åström・Murray, Feedback Systems（PID の章の PDF）（28 章）
+- https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf — JCGM 100:2008（GUM）（33 章）

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>BACnet の優先度配列と Present_Value</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">30 BACnet の優先度配列：書込み・解除の順と Present_Value</p>
+    <h1>番号が小さい段が効く。0 を書くのは指令で、解除は NULL</h1>
+    <p class="lead">出力の点には 16 段の優先度配列があり、値を持つ段のうち番号が最も小さい段が Present_Value になる。NULL を書くと、その段が空になる。全部空のときは Relinquish_Default。数値は、この教材のメモリ上のモックの出力で、WriteProperty の優先度は通信していない。実機とも通信していない。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">優先度配列</p>
+    <h2>4 に 0.8、8 に 0.4、12 に 0.6 を書いた状態は 0.8</h2>
+    <figure id="fig-array">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 450" aria-label="16 段の優先度配列。段 4 が 0.8、段 8 が 0.4、段 12 が 0.6 で、ほかは空。番号が最も小さい段 4 の 0.8 が Present_Value になる。">
+      <rect class="ve-slot" x="20" y="30" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="46" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="46">1 Manual-Life Safety</text>
+      <rect class="ve-slot" x="20" y="56" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="72" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="72">2 Automatic-Life Safety</text>
+      <rect class="ve-slot" x="20" y="82" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="98" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="98">3 Available</text>
+      <rect class="ve-slot is-on" x="20" y="108" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="124" text-anchor="middle">0.8</text>
+      <text class="ve-tag key" x="88" y="124">4 Available ← 効く</text>
+      <rect class="ve-slot" x="20" y="134" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="150" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="150">5 Critical Equip. Control</text>
+      <rect class="ve-slot" x="20" y="160" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="176" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="176">6 Minimum On/Off</text>
+      <rect class="ve-slot" x="20" y="186" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="202" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="202">7 Available</text>
+      <rect class="ve-slot is-on" x="20" y="212" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="228" text-anchor="middle">0.4</text>
+      <text class="ve-tag" x="88" y="228">8 Manual Operator</text>
+      <rect class="ve-slot" x="20" y="238" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="254" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="254">9 Available</text>
+      <rect class="ve-slot" x="20" y="264" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="280" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="280">10 Available</text>
+      <rect class="ve-slot" x="20" y="290" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="306" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="306">11 Available</text>
+      <rect class="ve-slot is-on" x="20" y="316" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="332" text-anchor="middle">0.6</text>
+      <text class="ve-tag" x="88" y="332">12 Available</text>
+      <rect class="ve-slot" x="20" y="342" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="358" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="358">13 Available</text>
+      <rect class="ve-slot" x="20" y="368" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="384" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="384">14 Available</text>
+      <rect class="ve-slot" x="20" y="394" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="410" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="410">15 Available</text>
+      <rect class="ve-slot" x="20" y="420" width="56" height="22" rx="4"/>
+      <text class="ve-tag" x="48" y="436" text-anchor="middle">-</text>
+      <text class="ve-tag" x="88" y="436">16 Available</text>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>1 が最優先、16 が最も低い。名前があるのは 1・2・5・6・8 で、ほかは Available（決まった用途が無い）。手順 3 の状態で、4 の 0.8 が効き、8 の 0.4 と 12 の 0.6 は隠れる。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">書込みと解除の順</p>
+    <h2>0.0 を書いても段は埋まる。0.4 に戻るのは、4 を解除したとき</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>手順</th><th>操作</th><th>効く段</th><th>PV</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>write 8 = 0.4</code></td><td>8</td><td>0.4</td></tr>
+        <tr><td>2</td><td><code>write 4 = 0.8</code></td><td>4</td><td>0.8</td></tr>
+        <tr><td>3</td><td><code>write 12 = 0.6</code></td><td>4</td><td>0.8</td></tr>
+        <tr><td>4</td><td><code>write 4 = 0.0</code></td><td>4</td><td>0.0</td></tr>
+        <tr><td>5</td><td><code>release 4</code></td><td>8</td><td>0.4</td></tr>
+        <tr><td>6</td><td><code>release 8</code></td><td>12</td><td>0.6</td></tr>
+        <tr><td>7</td><td><code>release 12</code></td><td>なし</td><td>0.0</td></tr>
+      </tbody>
+    </table></div>
+    <p>PV は Present_Value。手順 7 で全部空になる。モックは 0.0 を返す。実機の Relinquish_Default の値は機器の設定による【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">28 章の PID の出力を書く</p>
+    <h2>運転員の 8 が PID の 12 に勝つと、室温は 11.0 ℃ に向かう</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>場合</th><th>埋まっている段</th><th>PV</th><th>室温 ℃</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td><code>12=0.5</code></td><td>0.5</td><td>20.0</td></tr>
+        <tr><td>B</td><td><code>8=0.2, 12=0.5</code></td><td>0.2</td><td>11.0</td></tr>
+        <tr><td>C</td><td><code>12=0.5</code></td><td>0.5</td><td>20.0</td></tr>
+        <tr><td>D</td><td><code>4=0.5, 8=0.2</code></td><td>0.5</td><td>20.0</td></tr>
+      </tbody>
+    </table></div>
+    <p>A は PID だけ。B は運転員が 8 に 0.2 を書いた。C は B から 8 を解除した。D は PID が 4 に書いた場合で、運転員の 8 は効かない。定常の室温は <code>5 + 3000*u/100</code>。PID から見た B の偏差は 9.0 K。PID が使う段は、この教材の仮の選び（12）で、一次情報では確かめていない【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、Python のメモリ上のモックだけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>優先度配列の表、PID の例、拒否される書込み</td><td>実行した（手元、Python。メモリ上のモック）</td></tr>
+        <tr><td><code>analog-input,1</code> の ReadProperty（21.5 ℃）</td><td>loopback（127.0.0.1 の UDP、BACpypes3、両端とも自作）。CI の <code>protocols</code> ジョブ。手元では未実行</td></tr>
+        <tr><td>WriteProperty の優先度、Relinquish_Default の読取り</td><td>未実行</td></tr>
+        <tr><td>実機・他社の BACnet 機器</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>2 人の書き手、優先度配列、Present_Value、室温</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch30-priority-array-diagram.svg" width="1040" height="500" alt="運転員の上書き（優先度 8、0.2）と PID の出力（優先度 12、0.5）が優先度配列に書かれ、番号が小さい 8 の 0.2 が Present_Value になり、定常の室温が 11.0 度になる流れ。全部空のときだけ Relinquish_Default を使う">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch30-priority-array.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/30-bacnet.md">BACnet の優先度配列：書込み・解除の順と Present_Value</a>。演習: <a href="../../exercises/30-bacnet.md">演習 30</a>。ノート: <code>src/marimo/ch30_priority_array.py</code>。数値は本文と <code>src/Python/figures/fig_register_encoding.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

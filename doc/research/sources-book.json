@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じで、本編の章が足したのは 38〜63。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067 は再取得していない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない。",
+  "sources": [
+    {
+      "id": 38,
+      "title": "PID controller（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller",
+      "chapters": [
+        "28"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "evidence": "時間領域の式 u = Kp e + Ki ∫e + Kd de/dt、離散形（積分の累積、微分は差分）、P 制御は定常偏差を残すこと、積分の溜まりの対策。一般的な説明で、一次の教科書ではない。ページが長く、先頭 100000 字までの抽出。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 39,
+      "title": "Integral windup（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Integral_windup",
+      "chapters": [
+        "28"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "evidence": "大きな設定値の変化と出力の飽和で積分が溜まり、行き過ぎを起こすこと。対策に条件つき積分、積分の上限、逆算がある（clamping の名では載っていない）。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 40,
+      "title": "Model predictive control（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Model_predictive_control",
+      "chapters": [
+        "28"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "evidence": "有限の先読み区間を前へずらす後退する区間の制御。有限制御集合の MPC と切替の罰則の記載は無かった。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 41,
+      "title": "Combining uncertainty components（NIST）",
+      "url": "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+      "chapters": [
+        "33"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。式は画像で本文に出ない。要約モデル経由）",
+          "chapters": [
+            "33"
+          ]
+        }
+      ],
+      "evidence": "合成標準不確かさは 1 次のテイラー展開に基づく不確かさの伝播則で、偏導関数が感度係数。相関が無ければ共分散の項が落ちる。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 42,
+      "title": "Type B evaluation（NIST）",
+      "url": "https://physics.nist.gov/cuu/Uncertainty/typeb.html",
+      "chapters": [
+        "33"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "33"
+          ]
+        }
+      ],
+      "evidence": "一様分布で半幅 a のとき標準不確かさは a/sqrt(3)。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 43,
+      "title": "random — Notes on Reproducibility（Python 3 文書）",
+      "url": "https://docs.python.org/3/library/random.html",
+      "chapters": [
+        "33"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（Notes on Reproducibility。要約モデル経由）",
+          "chapters": [
+            "33"
+          ]
+        }
+      ],
+      "evidence": "整数の種に対して random() の系列は版が変わっても同じと保証される。ほかの乱数のアルゴリズムは変わりうる。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 44,
+      "title": "Euler method（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Euler_method",
+      "chapters": [
+        "05",
+        "08"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "05",
+            "08"
+          ]
+        }
+      ],
+      "evidence": "局所誤差が h の 2 乗、大域誤差が h に比例して 1 次の方法。試験方程式の線形安定領域は |z+1| ≤ 1（z = hk、ページは非厳密不等号）。陰 Euler は式の両辺に y_{n+1} を持つ。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 45,
+      "title": "Stiff equation（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Stiff_equation",
+      "chapters": [
+        "05"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "05"
+          ]
+        }
+      ],
+      "evidence": "剛性の方程式は陽解法が効かない問題（Hairer と Wanner の引用）。陰 Euler だけが効率よく扱える。陽 Euler の安定は -2 ≤ hλ ≤ 0。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 46,
+      "title": "Differential-algebraic system of equations（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations",
+      "chapters": [
+        "05"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "05"
+          ]
+        }
+      ],
+      "evidence": "微分 index は ODE にするために DAE を微分する回数。初期条件は方程式の解でなければならない。index 1 は g が y について解けること。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 47,
+      "title": "Simulation（OpenModelica 利用者の手引き）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html",
+      "chapters": [
+        "05"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "05"
+          ]
+        }
+      ],
+      "evidence": "最新版の既定の積分法は auto（DASSL は 1.27 までの既定で非推奨と読める）。許容誤差の既定値は確かめられなかった【未確認】。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 48,
+      "title": "Harmonic oscillator（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Harmonic_oscillator",
+      "chapters": [
+        "08"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "08"
+          ]
+        }
+      ],
+      "evidence": "減衰比 ζ = c/(2√(mk))、ζ < 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰時のエネルギーの変化率の式は載っていない（本文は運動方程式から導出）。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 49,
+      "title": "Lumped-element model（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Lumped-element_model",
+      "chapters": [
+        "08"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "08"
+          ]
+        }
+      ],
+      "evidence": "熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つ。熱と機械の類推は載っていない。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 50,
+      "title": "Mechanical–electrical analogies（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies",
+      "chapters": [
+        "08"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "08"
+          ]
+        }
+      ],
+      "evidence": "力と電圧の類推で、質量がインダクタンス、コンプライアンスが静電容量、ダンパが抵抗に対応する。ばね定数そのものの対応は載っていない。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 51,
+      "title": "Modelica Language Specification 3.6",
+      "url": "https://specification.modelica.org/maint/3.6/",
+      "chapters": [
+        "01",
+        "05",
+        "08",
+        "10"
+      ],
+      "checks": [
+        {
+          "date": "2026-11-26",
+          "how": "本文を取得",
+          "chapters": [
+            "10"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（概要。要約モデル経由）。1 章は目次だけで、非因果・部品と接続の語を本文で確かめていない【未確認】",
+          "chapters": [
+            "01"
+          ]
+        },
+        {
+          "date": null,
+          "how": "旧章の出典を引き継いだ（確認日の記載なし）",
+          "chapters": [
+            "05",
+            "08"
+          ]
+        }
+      ],
+      "evidence": "Version 3.6（2023-03-09）。モデルは微分・代数・離散の方程式で記述され、どの変数を手で解くかを決めなくてよい（01 章）。離散イベントと when の意味（10 章）。式と方程式の定義（05・08 章は旧章から引き継ぎ）。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 52,
+      "title": "Apps（marimo 文書）",
+      "url": "https://docs.marimo.io/guides/apps/",
+      "chapters": [
+        "01"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "01"
+          ]
+        }
+      ],
+      "evidence": "marimo run notebook.py はノートをアプリとして配置してサーバーを起動する。marimo edit の例はこのページに無く、src/marimo/README.md の記録による。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 53,
+      "title": "Modelica.Fluid Users Guide",
+      "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html",
+      "chapters": [
+        "09"
+      ],
+      "checks": [
+        {
+          "date": "2026-11-26",
+          "how": "取得できず【未確認】",
+          "chapters": [
+            "09"
+          ]
+        }
+      ],
+      "evidence": "Modelica.Fluid の境界・配管・Medium の考え方（本文の根拠にした記述の内容そのものは未確認）。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 54,
+      "title": "Colebrook 1939（乱流の摩擦係数）",
+      "url": "https://doi.org/10.1680/ijoti.1939.13150",
+      "chapters": [
+        "09"
+      ],
+      "checks": [
+        {
+          "date": "2026-11-26",
+          "how": "取得できず【未確認】",
+          "chapters": [
+            "09"
+          ]
+        }
+      ],
+      "evidence": "Colebrook の乱流摩擦係数の式（教科書的な定義を使った。URL の内容そのものは未確認）。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 403
+      }
+    },
+    {
+      "id": 55,
+      "title": "MSL 4.0.0 Media/Water",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo",
+      "chapters": [
+        "09"
+      ],
+      "checks": [
+        {
+          "date": "2026-11-26",
+          "how": "ローカルの MSL 4.0.0 のファイルを読んで確認（URL の本文は取得していない）",
+          "chapters": [
+            "09"
+          ]
+        }
+      ],
+      "evidence": "ConstantPropertyLiquidWater の rho=995.586 kg/m3、mu=1.0e-3 Pa s（52〜53 行）。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 56,
+      "title": "MSL 4.0.0 Fluid/Pipes",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo",
+      "chapters": [
+        "09"
+      ],
+      "checks": [
+        {
+          "date": "2026-11-26",
+          "how": "ローカルの MSL 4.0.0 のファイルを読んで確認（URL の本文は取得していない）",
+          "chapters": [
+            "09"
+          ]
+        }
+      ],
+      "evidence": "PartialStraightPipe の粗さの既定値 2.5e-5 m（244 行）、Re_turbulent の既定値 4000（990 行）。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 503
+      }
+    },
+    {
+      "id": 57,
+      "title": "ClaRaLibrary/ClaRa（GitHub）",
+      "url": "https://github.com/ClaRaLibrary/ClaRa",
+      "chapters": [
+        "14"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "14"
+          ]
+        }
+      ],
+      "evidence": "自己説明「Modelica library for simulation of Clausius-Rankine (ClaRa) cycles in power plants」、コミット 19 件。ライセンス・版・対応ツールの記載はページに無し。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 58,
+      "title": "ClaRa の配布元",
+      "url": "https://www.claralib.com",
+      "chapters": [
+        "14"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "14"
+          ]
+        }
+      ],
+      "evidence": "無料の縮小版 ClaRa と商用の ClaRa+、どちらも Modelica License 2.0、主な開発環境は Dymola。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 59,
+      "title": "Rankine cycle（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Rankine_cycle",
+      "chapters": [
+        "14"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "14"
+          ]
+        }
+      ],
+      "evidence": "4 過程、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、熱効率の式、ポンプ仕事が約 1%。一般的な定義の確認で、一次の教科書ではない。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 60,
+      "title": "Coefficient of performance（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Coefficient_of_performance",
+      "chapters": [
+        "15"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "15"
+          ]
+        }
+      ],
+      "evidence": "COP は熱と仕事の比（Q/W）、COP_heating = COP_cooling + 1、カルノー COP の式。基本の COP が補機を含むかどうかの記載は無かった。一般的な定義の確認で、一次の教科書ではない。",
+      "secondary_source": true,
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 61,
+      "title": "RWTH-EBC/X-HD（GitHub）",
+      "url": "https://github.com/RWTH-EBC/X-HD",
+      "chapters": [
+        "15"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。内容の抽出は要約モデル経由）",
+          "chapters": [
+            "15"
+          ]
+        }
+      ],
+      "evidence": "VCLib フォルダがある、BSD-3-Clause license の表示、47 コミット。最終更新日は読み取れなかった。VCLib のディレクトリへの適用範囲は【未確認】。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 62,
+      "title": "FMI 2.0.5 Co-Simulation API（fmi2DoStep）",
+      "url": "https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "32"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（gh api でファイルの中身を読んだ。要約モデル経由ではない）",
+          "chapters": [
+            "32"
+          ]
+        }
+      ],
+      "evidence": "fmi2DoStep: 通信点は呼び出し側が決め、刻みは 0 より大きく、各刻みの終わりまで正確に進める。この節に壁時計・実時間の語は無い。fmi2DoStep の節だけ読んだ【他の節は未確認】。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 63,
+      "title": "time — Time access and conversions（Python 3 文書）",
+      "url": "https://docs.python.org/3/library/time.html",
+      "chapters": [
+        "32"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "32"
+          ]
+        }
+      ],
+      "evidence": "time.monotonic() は戻らない時計で、システム時計の更新に影響されず、基準点は未定義で、2 回の差だけが有効。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    }
+  ],
+  "existing_numbers_rechecked": [
+    {
+      "id": 1,
+      "title": "Buildings",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "36"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。"
+    },
+    {
+      "id": 4,
+      "title": "ClaRa（GitHub API）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "14"
+      ],
+      "checks": [
+        {
+          "date": null,
+          "how": "既存の出典（再確認なし）"
+        }
+      ],
+      "evidence": "ClaRa の概要。catalog/libraries.json の出典。"
+    },
+    {
+      "id": 5,
+      "title": "VCLibPy",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "15"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "定常のプロセス設計の Python ライブラリ、RefProp と CoolProp、BSD 3-Clause のバッジ、pip install vclibpy。COP の定義の記載は無し。"
+    },
+    {
+      "id": 9,
+      "title": "BOPTEST",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "36"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "テストケース、KPI を計算するコード、RESTful HTTP API、wrapper FMU を作るスクリプト。README は「評価」「ベンチマーク」の語を自分の説明に使わない。"
+    },
+    {
+      "id": 14,
+      "title": "VCLib 論文のメタデータ（Crossref）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "15"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "Computer Applications in Engineering Education 30(5)、2022、論文の版は CC BY-NC 4.0、コードは GitHub で公開との記述。"
+    },
+    {
+      "id": 15,
+      "title": "Spawn of EnergyPlus（米国エネルギー省）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "36"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "EnergyPlus の一部を残し、HVAC と制御を Modelica で組み直す次世代のエンジンで、Modelica と FMI を使う。"
+    },
+    {
+      "id": 22,
+      "title": "X-HD の README",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "15"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        }
+      ],
+      "evidence": "冷媒レベルからシステムレベルまでの動的モデル、work in progress、AixLib への統合予定。ライセンス・版・対応ツールの記載は無い。"
+    }
+  ],
+  "unnumbered": [
+    {
+      "title": "Åström・Murray, Feedback Systems（PID の章の PDF）",
+      "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf",
+      "chapters": [
+        "28"
+      ],
+      "checked": "2026-12-02",
+      "status": "取得したが PDF の本文を抽出できなかった【未確認】。本文の根拠にしていない。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    },
+    {
+      "title": "JCGM 100:2008（GUM）",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "chapters": [
+        "33"
+      ],
+      "checked": "2026-12-02",
+      "status": "取得したが PDF の本文を抽出できず、式の番号を確かめていない【未確認】。本文の根拠にしていない。",
+      "reachability_s067": {
+        "date": "2026-12-02",
+        "http_status": 200
+      }
+    }
+  ]
+}

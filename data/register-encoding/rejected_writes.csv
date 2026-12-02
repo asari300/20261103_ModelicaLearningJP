@@ -1,0 +1,9 @@
+input,mock_message
+priority 0,invalid priority or unit
+priority 17,invalid priority or unit
+priority 4.0 (float),invalid priority or unit
+priority True,invalid priority or unit
+value 1.2,invalid analog value
+value -0.1,invalid analog value
+value NaN,invalid analog value
+unit K,invalid priority or unit
