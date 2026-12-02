@@ -31,7 +31,7 @@ S094 のレビューが本文を読めなかった章のうち、前半の 10 �
 - `scripts/build_figures.py --check`: 23 モジュール・120 ファイル・差分 0・誤り 0。
 - `omc` 1.27.2: 9 モデルの `checkModel` が本文と一致（23/23、12/12、72/72 ほか）。
 - `validate_repository.py`・`check_docs.py`・`validate_all.py`・manifest: 下の「締めの検査」に記入。
-- CI: 【親が記入】
+- CI: run 46954001402（main 9bc0eec、S095 の修正とセッションの記録まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で、run とジョブごとの状態の両方を確認）
 
 ## 締めの検査
 
