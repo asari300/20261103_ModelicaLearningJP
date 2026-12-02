@@ -39,7 +39,7 @@
 - `build_figures.py --check`: 23 モジュール、120 ファイル、差 0、エラー 0。
 - `scripts/validate_all.py`: `CORE: PASS=252 FAIL=0 SKIP=0`、終了コード 0（実行した）
 - 未実行: `mise run check` の全体、`lang:test`、`rust:test`、CI の新しい run（親が確認）、図解を実機の読者（スマートフォン）で見ること。
-- CI の結果: 【親が記入】
+- CI の結果: run 46967247750（main bc32f0d、S102 まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で、run とジョブごとの状態の両方を確認）
 
 ## 残したこと
 
