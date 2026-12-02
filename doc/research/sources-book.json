@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じで、本編の章が足したのは 38〜63。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067 は再取得していない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない。",
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じで、本編の章が足したのは 38〜67 と 80〜86（S070 で 29 章と 11 章の番号を振り直した。68〜79 は 12 章、87〜99 は 30 章のために空けてある）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067 は再取得していない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、reachability_s067 は無い。",
   "sources": [
     {
       "id": 38,
@@ -604,6 +604,205 @@
         "date": "2026-12-02",
         "http_status": 200
       }
+    },
+    {
+      "id": 64,
+      "title": "Modbus Application Protocol Specification V1.1b3（2012-04-26）",
+      "url": "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf",
+      "chapters": [
+        "29"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（PDF を取得し、圧縮ストリームから文字を抽出して確認。図表は見ていない）",
+          "chapters": [
+            "29"
+          ]
+        }
+      ],
+      "evidence": "4 つの表（コイル・離散入力・入力レジスタ・保持レジスタ）、上位バイトが先、PDU の番地は 0 から、FC03 の PDU と 1〜125 個、例外は機能コード + 0x80 と例外コード 01・02、float の語が本文に無いこと。"
+    },
+    {
+      "id": 65,
+      "title": "Modbus Messaging on TCP/IP Implementation Guide V1.0b",
+      "url": "https://www.modbus.org/file/secure/messagingimplementationguide.pdf",
+      "chapters": [
+        "29"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（同上）",
+          "chapters": [
+            "29"
+          ]
+        }
+      ],
+      "evidence": "MBAP ヘッダの 4 つの欄と「長さ = 後ろに続くバイト数」、ポート 502、欄は上位が先、TCP の枠に CRC が無いこと（誤り検出はイーサネットの CRC-32）。"
+    },
+    {
+      "id": 66,
+      "title": "Modbus Serial Line Protocol and Implementation Guide V1.02",
+      "url": "https://www.modbus.org/file/secure/modbusoverserial.pdf",
+      "chapters": [
+        "29"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（同上）",
+          "chapters": [
+            "29"
+          ]
+        }
+      ],
+      "evidence": "RTU の枠（宛先・機能コード・データ・CRC 16 ビット）、CRC は 0xFFFF から始め 0xA001 と XOR、下位バイトを先に送る、枠の間に 3.5 文字以上の無音。"
+    },
+    {
+      "id": 67,
+      "title": "Single-precision floating-point format（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Single-precision_floating-point_format",
+      "chapters": [
+        "29"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "29"
+          ]
+        }
+      ],
+      "evidence": "ビットの割り当て（1・8・23）、偏り 127、最小の正規数 2^-126（1.18e-38）。教科書か IEEE 754 の規格への差し替えは未定。",
+      "secondary_source": true
+    },
+    {
+      "id": 80,
+      "title": "Buildings v12.1.0 Buildings/package.mo",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "v12.1.0 は `version=\"12.1.0\"`、`uses(Modelica(version=\"4.0.0\"))`。"
+    },
+    {
+      "id": 81,
+      "title": "Buildings v12.1.0 Examples/SimpleHouse.mo",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Examples/SimpleHouse.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "`QHea_flow_nominal=700`、`mWat_flow_nominal=QHea_flow_nominal/10/4200`、放熱器 `T_a_nominal=273.15+50`・`T_b_nominal=273.15+40`、`walCap` の `C=10*AWall*0.05*1000*1000`、水の回路は加熱器・ポンプ・放熱器・圧力境界で配管なし、媒体は `Buildings.Media.Water`。接続の順と放熱器の熱の式は【未確認】。"
+    },
+    {
+      "id": 82,
+      "title": "Buildings v12.1.0 README",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "3-clause BSD、Buildings Library 12.1.0（2025-05-29）。"
+    },
+    {
+      "id": 83,
+      "title": "Buildings v12.1.0 Fluid/FixedResistances/PlugFlowPipe.mo",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "`spatialDistribution` による温度波の伝播、輸送遅れを plug flow として扱う。軸方向の熱拡散は無視。"
+    },
+    {
+      "id": 84,
+      "title": "Buildings v12.1.0 Media/Water.mo",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Media/Water.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（ページを取得。要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "`Buildings.Media.Water` は `Modelica.Media.Water.ConstantPropertyLiquidWater` を拡張し、`cp_const` を上書きしない。"
+    },
+    {
+      "id": 85,
+      "title": "MSL 4.0.0 Media/Water/package.mo",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "ローカルの MSL 4.0.0 で確認（URL の本文は未取得【未確認】）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "`cp_const=4184`（同ファイルの 50 行目）、`d_const=995.586`、`lambda_const=0.598`。"
+    },
+    {
+      "id": 86,
+      "title": "MSL 4.0.0 Fluid/Pipes.mo",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "ローカルの MSL 4.0.0 で確認（URL の本文は未取得【未確認】）",
+          "chapters": [
+            "11"
+          ]
+        }
+      ],
+      "evidence": "`DynamicPipe` は nNodes 個の体積の有限体積法（既定 nNodes=2）、上流差分。"
     }
   ],
   "existing_numbers_rechecked": [
@@ -612,15 +811,38 @@
       "title": "Buildings",
       "same_as": "doc/research/sources-research.json",
       "chapters": [
-        "36"
+        "36",
+        "11"
       ],
       "checks": [
         {
           "date": "2026-12-02",
           "how": "要旨のみ（要約モデル経由）"
+        },
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
         }
       ],
       "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。"
+    },
+    {
+      "id": 18,
+      "title": "Buildings の package.mo（開発ブランチ）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（同上）"
+        }
+      ],
+      "evidence": "開発ブランチは `version=\"15.0.0\"`、`uses(Modelica(version=\"4.1.0\"))`。"
     },
     {
       "id": 4,

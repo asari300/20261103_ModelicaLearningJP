@@ -1,6 +1,6 @@
 # 出典と調査地図
 
-2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[63] で、下の「本編の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67] と [80]〜[86] で、下の「本編の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -75,3 +75,19 @@
 
 - https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf — Åström・Murray, Feedback Systems（PID の章の PDF）（28 章）
 - https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf — JCGM 100:2008（GUM）（33 章）
+
+## 第 2 波の章で足した出典
+
+S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを振り直した。[68]〜[79] は 12 章（[70]〜[79]）、[87]〜[99] は 30 章（[90]〜[99]）のために空けてある。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。
+
+[64] https://www.modbus.org/file/secure/modbusprotocolspecification.pdf — Modbus Application Protocol Specification V1.1b3（2012-04-26）（29 章）
+[65] https://www.modbus.org/file/secure/messagingimplementationguide.pdf — Modbus Messaging on TCP/IP Implementation Guide V1.0b（29 章）
+[66] https://www.modbus.org/file/secure/modbusoverserial.pdf — Modbus Serial Line Protocol and Implementation Guide V1.02（29 章）
+[67] https://en.wikipedia.org/wiki/Single-precision_floating-point_format — Single-precision floating-point format（Wikipedia）（29 章）
+[80] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo — Buildings v12.1.0 package.mo（11 章）
+[81] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Examples/SimpleHouse.mo — Buildings v12.1.0 SimpleHouse.mo（11 章）
+[82] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md — Buildings v12.1.0 README（11 章）
+[83] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo — Buildings v12.1.0 PlugFlowPipe.mo（11 章）
+[84] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Media/Water.mo — Buildings v12.1.0 Media/Water.mo（11 章）
+[85] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（11 章。ローカルの MSL 4.0.0 で確認、URL の本文は未取得【未確認】）
+[86] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（11 章。同上）

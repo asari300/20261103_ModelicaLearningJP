@@ -3,7 +3,7 @@
 <li>出力に上限があるとき、積分を止める PID と止めない PID の行き過ぎの差を数値で示せる。</li>
 <li>サーモスタットの幅と標本間隔が切替回数に、1 ステップ MPC の刻みが実効の幅に効くことを、同一のプラントで比べて説明できる。</li>
 </ul>
-<p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の一室モデルと、<a href="15-vclib.html">15 VCLib と VCLibPy：ヒートポンプの COP</a> の固定 COP=3。時間は 75 分。次は <a href="29-modbus.html">29 Modbus TCPとレジスタ</a>。実設備には接続しない。</p>
+<p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の一室モデルと、<a href="15-vclib.html">15 VCLib と VCLibPy：ヒートポンプの COP</a> の固定 COP=3。時間は 75 分。次は <a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a>。実設備には接続しない。</p>
 </section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>制御対象は 10 章と同じ一室で、操作量 u（0〜1、暖房の出力比）が最大 3000 W の熱を決める。目標 r との偏差 e = r - T を見て u を決める方式を 3 つ比べる。</p>
 <ul>
 <li>PID: u = Kp<em>e + Ki</em>∫e dt + Kd*de/dt を 0〜1 に収める [38]。</li>
@@ -256,7 +256,7 @@ python3 -m unittest discover -s tests -p test_controls_extended.py -v
 <li>サーモスタットの切替は半幅にほぼ反比例し、標本間隔でも変わる。1 ステップ MPC は切替の罰則が無いと、1 刻みごとに切り替える。</li>
 <li>同一プラントでは熱量の差は小さく、違いは偏差と切替に出る。総合例（<a href="36-integrated-hvac.html">36</a>）の MPC は、電力の罰則を持つ連続値の 1 ステップ二次最小化で、この章の 0/1 の <code>mpc</code> とは別物。</li>
 </ul>
-<p>次は <a href="29-modbus.html">29 Modbus TCPとレジスタ</a> で、レジスタ越しの読み書きを扱う。</p>
+<p>次は <a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a> で、レジスタ越しの読み書きを扱う。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。</li>
 <li>理想化: 一室 1 点、外気温一定、外乱なし、陽 Euler（dt = 10 s）、出力の遅れとセンサ誤差なし。MPC の予測モデルはプラントと同じ式で、モデル誤差を扱っていない。実設備のチューニングには使えない。</li>
