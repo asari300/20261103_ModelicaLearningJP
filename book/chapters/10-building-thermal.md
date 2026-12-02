@@ -95,6 +95,8 @@ Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも
 
 [演習 10](../exercises/10.md) の「時定数」「定常点」「最初の停止」「周期と電力量」「単位の誤り」の 5 問。
 
+仕組みの図解は [ch10-room-control.html](../figures/explainers/ch10-room-control.html)。スライド・スライダー・`omc` の実行をまとめたノートは `src/marimo/ch10_room_control.py`（[開き方](../../src/marimo/README.md)）。
+
 ## まとめと次の章
 
 - 一室モデルは `C*dT/dt=G*(Tout-T)+Q`。時定数は C/G、定常点は Tout+Q/G。

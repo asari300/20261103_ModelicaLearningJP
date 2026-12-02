@@ -81,6 +81,7 @@ python3 -m unittest tests.test_book_figures -v
 <li>24 時間で帯を外れる: 途中の温度だけを見ている。10000 秒以降の最小・最大で確かめる。</li>
 </ul>
 </section><section class="slide" id="slide-9" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/10.md">演習 10</a> の「時定数」「定常点」「最初の停止」「周期と電力量」「単位の誤り」の 5 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch10-room-control.html">ch10-room-control.html</a>。スライド・スライダー・<code>omc</code> の実行をまとめたノートは <code>src/marimo/ch10_room_control.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-10" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>一室モデルは <code>C*dT/dt=G*(Tout-T)+Q</code>。時定数は C/G、定常点は Tout+Q/G。</li>
 <li>オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯から等距離なら周期は対称になる。</li>

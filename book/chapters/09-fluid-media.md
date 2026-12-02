@@ -102,6 +102,8 @@ CSV は層流側の 0.01〜0.09 kg/s を 0.01 刻みで 9 点、Re が 2300 を�
 
 [演習 09](../exercises/09.md) の「圧力差と流向」「レイノルズ数」「運転点」「直径の感度」「単位と基準の誤り」の 5 問。
 
+仕組みの図解は [ch09-pipe-flow.html](../figures/explainers/ch09-pipe-flow.html)。スライド・スライダー・`omc` の実行をまとめたノートは `src/marimo/ch09_pipe_flow.py`（[開き方](../../src/marimo/README.md)）。
+
 ## まとめと次の章
 
 - 圧力差が決まると、摩擦損失との釣り合いから流量が決まる。
