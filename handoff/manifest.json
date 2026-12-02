@@ -1,6 +1,6 @@
 {
-  "git_base": "aa63de7125fecd052687820883c77a8ed615765d",
-  "created_utc": "2026-12-02T11:27:38.419306+00:00",
+  "git_base": "d24c36df31dc5e716bd9cde443b8b4793e280b30",
+  "created_utc": "2026-12-02T11:27:59.896326+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -329,8 +329,8 @@
     },
     {
       "path": "book/chapters/08-basic-models.md",
-      "size": 3907,
-      "sha256": "36d3eef861e427e82da2f2fb6e93f38cb4475f2a90e3d69a2de750e0a98ad9d0"
+      "size": 16462,
+      "sha256": "73aa54e02e860bfcb0be6f57d8d528fabfc8c7899b6f1c351621ef44444eedea"
     },
     {
       "path": "book/chapters/09-fluid-media.md",
@@ -509,8 +509,8 @@
     },
     {
       "path": "book/exercises/08.md",
-      "size": 607,
-      "sha256": "31c5cbda1e248becb1396e708c25a4fc9f318cae65f7cf0726f7e65a0e792b80"
+      "size": 5918,
+      "sha256": "e0381020ff16e27de5d35c67ba59c3dad6d5d633cd355b6a1129c441ab38f73b"
     },
     {
       "path": "book/exercises/09.md",
@@ -671,6 +671,26 @@
       "path": "book/figures/explainers/ch05-euler-stability.src.html",
       "size": 7642,
       "sha256": "fec7dfff07784d68970e72400daa016cc09409a4c3192664482a979c5b86db31"
+    },
+    {
+      "path": "book/figures/explainers/ch08-spring-heat-balance-diagram.svg",
+      "size": 17547,
+      "sha256": "a2de46b7d6629fb27c8ba631f2b6374c6005bfe7ee2488ccc59f380d2006d247"
+    },
+    {
+      "path": "book/figures/explainers/ch08-spring-heat-balance.excalidraw",
+      "size": 10167,
+      "sha256": "a77ac6194fb3142f4637520d75dae37db9bd3763e848ffb254dee9eb750353a6"
+    },
+    {
+      "path": "book/figures/explainers/ch08-spring-heat-balance.html",
+      "size": 61604,
+      "sha256": "027d8b9f4a2213b00f31cd956a58581150db02def1553e583105e8b5591578c6"
+    },
+    {
+      "path": "book/figures/explainers/ch08-spring-heat-balance.src.html",
+      "size": 7672,
+      "sha256": "8d0747ecf8ffe4ca5dfcb1754671d45e4f5e0726896d179de56390645c002684"
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow-diagram.svg",
@@ -1058,6 +1078,31 @@
       "sha256": "1a30dad18f9b5dce3d76dcbe141e3fd975a4387058b1b0a0c1a6c5ab693e39b5"
     },
     {
+      "path": "data/numerics/heat_response.svg",
+      "size": 6959,
+      "sha256": "8a3f9b1144e263825980f825d51b5a2b07b34e497b78b3e7326f04c6c76d32a3"
+    },
+    {
+      "path": "data/numerics/spring_heat.csv",
+      "size": 414,
+      "sha256": "0f1f7f29866c8cc2321e8b88aae3e594c23fe9f224f677495d99a76489953900"
+    },
+    {
+      "path": "data/numerics/spring_heat.svg",
+      "size": 4657,
+      "sha256": "126af7db5153c61c4736ef5eeada1e380f626ec177e1fd53fca27de510430dce"
+    },
+    {
+      "path": "data/numerics/spring_heat_max_error.csv",
+      "size": 100,
+      "sha256": "f9e9a17148d630992f5c5f1e17f69c95ba3deda0f923d7fce22c16f75221308a"
+    },
+    {
+      "path": "data/numerics/spring_response.svg",
+      "size": 15048,
+      "sha256": "d154796b20178e36664ddd6fb9b4a4901f625e2c2ac23e303e4c3a654637f693"
+    },
+    {
       "path": "data/numerics/stiff_stability.csv",
       "size": 269,
       "sha256": "04a796e71f6710dddaf9df326f67d1c8fb49afe796b12928a7d2b01902b32bf9"
@@ -1214,8 +1259,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P6.md",
-      "size": 10465,
-      "sha256": "73d56c9db77f37e789c50ca65ff9032d05fceaf0b257a9cd42146798f51a6520"
+      "size": 20482,
+      "sha256": "1ebd69e4414c44203df0024824a0970add78e606afe39a6be5399a1e4468911b"
     },
     {
       "path": "doc/plan/book-handoff/P7.md",
@@ -1234,8 +1279,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 78714,
-      "sha256": "43e148f64d842ebb4608ba4f0872bf769fad711ccd4b93808c19e9b776a0d669"
+      "size": 79519,
+      "sha256": "5b43693805ccbd21845050364662541ab4f3b966e378136232fd9c9163293af3"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1384,8 +1429,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 28792,
-      "sha256": "442e41d8e7de667abf2cadd6abf89b1ddad876a3678cf51ca2442bcea83b8bed"
+      "size": 29686,
+      "sha256": "46221bb0a4026b4ee1449d78fd830d436278d8d6c00359dba96c1ebb5c136819"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2003,6 +2048,16 @@
       "sha256": "aed815ba43e8cd8962e6b30a2c98da95145221fe4c3dc6d026962cd4e3c85f10"
     },
     {
+      "path": "doc/sessions/S062-book-p6-ch08/slides.html",
+      "size": 4451,
+      "sha256": "5e6a61fb8b54afba3380f18c76556a8478bd093483ee54f75aee1b929638a74c"
+    },
+    {
+      "path": "doc/sessions/S062-book-p6-ch08/\u89e3\u8aac\u66f8.md",
+      "size": 7984,
+      "sha256": "40d060b4b965edb24d6ee44d1d51bd2a2a5d0fd65721bc5c9886a043cbc12d85"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2088,9 +2143,14 @@
       "sha256": "c4068f6b073525c4743685706b90457781645dd031cb46b80609969ab27282f0"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S062-ch08.md",
+      "size": 3111,
+      "sha256": "e75f73d441dab4a06b75dc0aeef5d42a2cda24fc46051fe1910d5cb08315fb92"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 3577,
-      "sha256": "e1f58367cae436fa0cccc1cca3398c9ff1fd1c515ae4b38fd163b4938313623a"
+      "size": 3725,
+      "sha256": "f98168e495c593717f9b27ed417ee1842479c992623dd6884bd95abe85ccd7fb"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -2443,6 +2503,11 @@
       "sha256": "87ac524ca14c9b11f4af74a3fb3ffab72297b9cb6bee599994b399f9ffa6e111"
     },
     {
+      "path": "log/work/2026-12-02-s062-book-p6-ch08.md",
+      "size": 6786,
+      "sha256": "b5d81523d9fa04ac5cd5450b1673419dcbdd2dafe2daca1876f0784f97fc2a7d"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -2609,8 +2674,8 @@
     },
     {
       "path": "slides/chapters/08-basic-models.html",
-      "size": 9163,
-      "sha256": "d48b3628789c11c3b8a2e06b78ccb45931735dee472c2a2659be79a130364dab"
+      "size": 24727,
+      "sha256": "c6eae04440f8741d4912287f4f7eca396ed620936606dc456619c5cf017fbda2"
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
@@ -3169,8 +3234,8 @@
     },
     {
       "path": "src/Python/figures/fig_numerics.py",
-      "size": 8683,
-      "sha256": "49a4e3f4bd26038c608e23cd760cd08c844023f0de8f7e1220e02a76a8708531"
+      "size": 19259,
+      "sha256": "d80628dd2b7cf95488e5f07a46e13c4de01c6abe18f6e4ac8d207ae52bfc5ee5"
     },
     {
       "path": "src/Python/figures/fig_pipe_flow.py",
@@ -3334,8 +3399,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 6942,
-      "sha256": "dbad8f28a31c520b8b7db0064b3598b001180699ddec5d8350dbbe6be95361a8"
+      "size": 7204,
+      "sha256": "d2a7e8e3e4befc25c8d49b01c8d2dfdbb1c76389283d879bc4722369723642d0"
     },
     {
       "path": "src/marimo/_common.py",
@@ -3346,6 +3411,11 @@
       "path": "src/marimo/ch05_euler_stability.py",
       "size": 9586,
       "sha256": "c802518de33a9f0410c700b280a8feb131e1b2e9f0293b29085047d340b39b17"
+    },
+    {
+      "path": "src/marimo/ch08_spring_heat_balance.py",
+      "size": 11067,
+      "sha256": "0fadf915ee8ffd07bdee918f5a044cc49a04a705c743c80d0b66962d3b391b96"
     },
     {
       "path": "src/marimo/ch09_pipe_flow.py",
