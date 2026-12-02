@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S083 book-p12-ch02 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S083 book-p12-ch02">
+
+<section class="slide" id="S01">
+  <span class="tag">S083 · 2026-12-02 · 本編 P12</span>
+  <h1>02 章を、手元で動かすものと CI に任せるものを分ける章に組み直した</h1>
+  <p class="lead">個人の環境の版ではなく、<code>mise.toml</code>・<code>mise.lock</code>・<code>ci.yml</code>・要求ファイルの実物から書いた</p>
+  <div class="big">道具 <b>9</b>、タスク <b>11</b>、CI のジョブ <b>13</b>（手元と同じ検査 <b>6</b>）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P12 のうち 02 章だけ</h1>
+  <ul>
+    <li>旧 02 章は <code>python3 --version</code> と <code>command -v omc</code>、検証環境の版（3.12.3）が中心で、このリポジトリの mise・要求ファイル・CI の線引きが無かった</li>
+    <li>道具と版の表、最初の準備の手順、手元と CI の線引き、検証の約束を、設定ファイルを読んで書いた</li>
+    <li>03・06 章は済み、04・07 章は別のワーカー。触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>数は設定ファイルから読み、試験で守る</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数え上げ</td><td><code>src/Python/examples/env_inventory.py</code>（標準ライブラリだけ）</td><td>本文・ノート・試験が同じ数を使う。図のモジュールは足さない</td></tr>
+    <tr><td>ジョブの分け方</td><td>手元のタスク 6、別の <code>.venv</code> 1、外部の道具 3、手元に入れない 3</td><td>CI のコメントと ADR-0002・0004 を読んで決めた。増えたジョブは試験が知らせる</td></tr>
+    <tr><td>OpenModelica</td><td>公式の手順へのリンクと CI の 1.27.2 だけ。OS ごとの手順は書かない</td><td>配布元のページは 1.27.1 を示し、1.27.2 の入手は【未確認】</td></tr>
+    <tr><td>字数</td><td>3410 字（上限 3500）</td><td>出典は箇条書きのまま数えた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>mise の道具</td><td>9（<code>mise.lock</code> の名前も 9、項は 10）。Rust だけ <code>stable</code></td></tr>
+    <tr><td>固定の依存</td><td>slides 2、browser 1、fmi 19、marimo 24</td></tr>
+    <tr><td>mise のタスク</td><td>11（CI と対応する 6、<code>setup</code>、<code>docs:check</code>、<code>explainers</code> の 3）</td></tr>
+    <tr><td>CI のジョブ</td><td>13 = 6 + 1 + 3 + 3</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>手元と CI の線引き</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="手元の mise のタスク 6 つが CI の 13 ジョブのうち 6 と同じ検査を回し、残りの 7 ジョブは外部の道具が要る">
+    <rect class="svg-box-accent" x="20" y="90" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">mise のタスク 6</text>
+    <line class="svg-line" x1="240" y1="125" x2="320" y2="125"/>
+    <rect class="svg-box" x="320" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="420" y="132" text-anchor="middle">CI の 6 ジョブ</text>
+    <line class="svg-line" x1="520" y1="125" x2="580" y2="125"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="132" text-anchor="middle">残り 7 ジョブ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 02 章の行、用語 4 語、出典 [220]〜[223]、<code>test_book_shape.py</code> の <code>rebuilt</code> に '02' を足す（<code>P12.md</code>）</li>
+    <li>README の道具の列挙とタスクの表、「marimo は CI で未実行」の記述が実物と食い違う。直すかは統合役</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

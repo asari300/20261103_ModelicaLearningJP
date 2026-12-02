@@ -60,3 +60,4 @@
 | [S081-ch06](2026-12-02-S081-ch06.md) | `book/chapters/06-design.md`、`book/exercises/06.md` | 1 件（演習。読点を外した 1 件） |
 | [S080-ch04](2026-12-02-S080-ch04.md) | `book/chapters/04-acausal.md`、`book/exercises/04.md` | 5 件（章。読点を外した 3 件と、文末の繰り返しをほどいた 2 件） |
 | [S082-ch07](2026-12-02-S082-ch07.md) | `book/chapters/07-msl.md`、`book/exercises/07.md` | 7 件（章 5、演習 2。読点を外した 7 件） |
+| [S083-ch02](2026-12-02-S083-ch02.md) | `book/chapters/02-environment.md`、`book/exercises/02.md` | 5 件（章 3、演習 2。文末の繰り返し 2 と読点 3） |
