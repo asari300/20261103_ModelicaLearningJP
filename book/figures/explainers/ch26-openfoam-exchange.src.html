@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>OpenFOAM のケースと 0D との受け渡し</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.ve-table td:first-child { white-space: nowrap; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">26 OpenFOAMと熱境界</p>
+    <h1>0D と 3D の間で渡るのは、壁の温度と熱流束だけ</h1>
+    <p class="lead">solid-slab は長さ 1 m のアルミ相当の板（k = 200、ρ = 2700、c = 900）で、hot 面 310 K、cold 面 300 K に固定する。0D の部屋は cold 面の温度を決め、CFD は cold 面の熱流束を返す。OpenFOAM は手元に入れておらず、実 CFD の数値はすべて CI の記録（Foundation 12、run の ID つき）で、ここでは新しい数値を作っていない。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">ケースの構成</p>
+    <h2>初期値と境界は 0/、物性とメッシュは constant/、手順は system/</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>場所</th><th>solid-slab の中身</th></tr></thead>
+      <tbody>
+        <tr><td><code>0/</code></td><td><code>T</code>: 初期 300 K。hot 面 310 K と cold 面 300 K は <code>fixedValue</code>、他の 4 面は断熱（<code>zeroGradient</code>）</td></tr>
+        <tr><td><code>constant/</code></td><td><code>physicalProperties</code>: kappa 200、rho 2700、Cv 900。<code>blockMesh</code> が作るメッシュもここに置かれる</td></tr>
+        <tr><td><code>system/</code></td><td><code>blockMeshDict</code>（20×1×1）、<code>controlDict</code>（solver <code>solid</code>、deltaT 1 s、endTime 100 s）、<code>fvSchemes</code>（ddt <code>Euler</code>）、<code>fvSolution</code>（<code>GAMG</code>）</td></tr>
+      </tbody>
+    </table></div>
+    <p><code>blockMesh</code> でメッシュを作り、<code>foamRun</code> が <code>0/</code> の初期値から 100 s まで進める。同じ構成のまま <code>blockMeshDict</code> のセル数と <code>controlDict</code> の <code>deltaT</code> だけを変えて、収束を見る。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">1 区間の受け渡し</p>
+    <h2>0D の温度を境界に書き、CFD を進め、熱流束を読む</h2>
+    <figure id="fig-exchange">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 300" aria-label="0D と CFD の 1 区間の受け渡し。時刻 t に、0D の温度 T0D が CFD の cold 面の境界温度として渡される。CFD は foamRun で時刻 t から t+Δt まで進む。時刻 t+Δt に、cold 面の wallHeatFlux が CFD 内向きを正として 0D に渡り、0D は T0D を更新する。">
+      <text class="ve-tag" x="50" y="26" text-anchor="middle">0D 部屋</text>
+      <text class="ve-tag" x="270" y="26" text-anchor="middle">CFD</text>
+      <path class="ve-axis" d="M18 70H302M18 260H302"/>
+      <text class="ve-axis-t" x="160" y="62">時刻 t</text>
+      <rect class="ve-slot is-on" x="18" y="70" width="64" height="190" rx="6"/>
+      <rect class="ve-slot is-on" x="238" y="70" width="64" height="190" rx="6"/>
+      <text class="ve-tag key" x="50" y="160" text-anchor="middle">T0D</text>
+      <text class="ve-tag key" x="50" y="180" text-anchor="middle">を保持</text>
+      <text class="ve-tag key" x="270" y="150" text-anchor="middle">foamRun</text>
+      <text class="ve-tag key" x="270" y="170" text-anchor="middle">Δt 進む</text>
+      <g class="ve-dim is-key"><path class="ln" d="M82 100H238M232 96l6 4-6 4"/><text x="160" y="92">T0D（K）</text></g>
+      <g class="ve-dim is-key"><path class="ln" d="M238 230H82M88 226l-6 4 6 4"/><text x="160" y="222">q_f（W/m²）</text></g>
+      <text class="ve-tag" x="50" y="282" text-anchor="middle">更新 -Q</text>
+      <text class="ve-axis-t" x="160" y="282">時刻 t+Δt</text>
+      </svg></div>
+      <figcaption><span class="fig-n"></span><code>wallHeatFlux</code> は CFD 内向きが正。<code>Q = Σ q_f A_f</code> が CFD に入る熱で、0D へは -Q。<code>T0D ← T0D + (-Q) Δt / C</code>。熱流束を読む時刻は区間の終了時刻 <code>time_s = (step + 1) Δt</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">格子と刻みの収束</p>
+    <h2>幅を半分にすると誤差は約 1/4、刻みを半分にすると解の差は約 1/2</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>格子</th><th>最大誤差</th><th>比</th></tr></thead>
+      <tbody>
+        <tr><td>20 セル</td><td>0.098342 K</td><td>-</td></tr>
+        <tr><td>40 セル</td><td>0.024771 K</td><td>3.970</td></tr>
+        <tr><td>80 セル</td><td>0.0063351 K</td><td>3.910</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>刻み</th><th>解の差</th><th>比</th></tr></thead>
+      <tbody>
+        <tr><td>1 → 0.5 s</td><td>0.0069695 K</td><td>-</td></tr>
+        <tr><td>0.5 → 0.25 s</td><td>0.0034818 K</td><td>2.002</td></tr>
+        <tr><td>0.25 → 0.125 s</td><td>0.0017403 K</td><td>2.001</td></tr>
+      </tbody>
+    </table></div>
+    <p>空間の列は刻み 0.0125 s で、100 s の解析解（級数）との最大差。比 4 が 2 次。時間の列は 40 セルで、隣り合う刻みの解どうしの最大差（解析解との差には空間の誤差が混ざる）。比 2 が 1 次（陰的 Euler）。CI の記録（run 42460522590）の値で、Python の 1 次元モデルは最大 1.0e-6 K で一致した。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>実 CFD は CI の記録、fixture と Python の計算は別</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>区分</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>CI で実行</td><td>格子と刻みの収束、0D との連成（0D は 302.793333 K）。Foundation 12、run 42460522590（S015）</td></tr>
+        <tr><td>CI で実行</td><td>ケースのまま 100 s で解析解との差 0.1124 K。run 42458286935（S011）</td></tr>
+        <tr><td>CI で止まる</td><td>Foundation 12 への preCICE adapter v1.4.0。run 42463390822（ADR-0004）</td></tr>
+        <tr><td>合成 fixture</td><td>80 W の交換の例。実 CFD の出力ではない</td></tr>
+        <tr><td>手元の Python</td><td>図、1 次元モデルとの照合。OpenFOAM は動かさない</td></tr>
+        <tr><td>未実行</td><td>複数面のパッチの面の並び順、実機</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>0D と solid-slab の間の 2 本の矢印</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch26-openfoam-exchange-diagram.svg" width="1008" height="528" alt="0D の部屋（熱容量 C、温度 T0D）から solid-slab の cold 面へ温度 T0D が渡り、solid-slab から 0D へ wallHeatFlux q_f が CFD 内向きを正として戻る。Q は q_f A_f の和で、0D へは -Q。格子を 20、40、80 セルと細かくすると誤差の比は 3.970 と 3.910 で 2 次、刻みを 1、0.5、0.25 s と細かくすると解の差の比は 2.002 と 2.001 で 1 次。実 CFD は CI だけで、手元は未実行。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch26-openfoam-exchange.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/26-openfoam.md">OpenFOAMと熱境界</a>。演習: <a href="../../exercises/26-openfoam.md">演習 26</a>。ノート: <code>src/marimo/ch26_openfoam_convergence.py</code>。数値は本文と <code>src/Python/figures/fig_recorded_convergence.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

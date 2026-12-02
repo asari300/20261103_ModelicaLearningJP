@@ -1,0 +1,323 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 20,
+   "width": 960,
+   "height": 40,
+   "text": "0D と 3D の間で渡るのは、壁の温度と熱流束だけ",
+   "originalText": "0D と 3D の間で渡るのは、壁の温度と熱流束だけ",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 66,
+   "width": 960,
+   "height": 30,
+   "text": "OpenFOAM は手元に無い。実 CFD の数値は CI の記録（run 42460522590）",
+   "originalText": "OpenFOAM は手元に無い。実 CFD の数値は CI の記録（run 42460522590）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "Z",
+   "type": "rectangle",
+   "x": 40,
+   "y": 140,
+   "width": 300,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "Z_t",
+   "type": "text",
+   "x": 40,
+   "y": 169.0,
+   "width": 300,
+   "height": 72,
+   "text": "0D の部屋\n熱容量 C、温度 T0D\nfield_adapter.py",
+   "originalText": "0D の部屋\n熱容量 C、温度 T0D\nfield_adapter.py",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "S",
+   "type": "rectangle",
+   "x": 700,
+   "y": 140,
+   "width": 300,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "S_t",
+   "type": "text",
+   "x": 700,
+   "y": 169.0,
+   "width": 300,
+   "height": 72,
+   "text": "solid-slab\nOpenFOAM 12（CI）\nfoamRun、solver solid",
+   "originalText": "solid-slab\nOpenFOAM 12（CI）\nfoamRun、solver solid",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 340,
+   "y": 175,
+   "width": 360,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     360,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a1_t",
+   "type": "text",
+   "x": 350,
+   "y": 140,
+   "width": 340,
+   "height": 28,
+   "text": "cold 面の T = T0D（K）",
+   "originalText": "cold 面の T = T0D（K）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 700,
+   "y": 215,
+   "width": 360,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -360,
+     0
+    ]
+   ],
+   "strokeColor": "#c2255c",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a2_t",
+   "type": "text",
+   "x": 350,
+   "y": 222,
+   "width": 340,
+   "height": 28,
+   "text": "wallHeatFlux q_f（W/m²）",
+   "originalText": "wallHeatFlux q_f（W/m²）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#c2255c",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a3_t",
+   "type": "text",
+   "x": 350,
+   "y": 252,
+   "width": 340,
+   "height": 26,
+   "text": "CFD 内向きが正、0D へは -Q",
+   "originalText": "CFD 内向きが正、0D へは -Q",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#c2255c",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "cap1",
+   "type": "text",
+   "x": 40,
+   "y": 296,
+   "width": 960,
+   "height": 26,
+   "text": "時刻は区間の終了時刻 (step+1)Δt。T0D ← T0D + (-Q)Δt/C、Q = Σ q_f A_f",
+   "originalText": "時刻は区間の終了時刻 (step+1)Δt。T0D ← T0D + (-Q)Δt/C、Q = Σ q_f A_f",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "S1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "S1_t",
+   "type": "text",
+   "x": 40,
+   "y": 377.0,
+   "width": 300,
+   "height": 96,
+   "text": "格子を細かく\n20→40→80 セル\n誤差の比 3.970・3.910\n2 次",
+   "originalText": "格子を細かく\n20→40→80 セル\n誤差の比 3.970・3.910\n2 次",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "D1",
+   "type": "rectangle",
+   "x": 370,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "D1_t",
+   "type": "text",
+   "x": 370,
+   "y": 377.0,
+   "width": 300,
+   "height": 96,
+   "text": "刻みを細かく\n1→0.5→0.25 s\n解の差の比 2.002・2.001\n1 次",
+   "originalText": "刻みを細かく\n1→0.5→0.25 s\n解の差の比 2.002・2.001\n1 次",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U",
+   "type": "rectangle",
+   "x": 700,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "U_t",
+   "type": "text",
+   "x": 700,
+   "y": 377.0,
+   "width": 300,
+   "height": 96,
+   "text": "実 CFD は CI だけ\n手元は未実行\n（OpenFOAM を\n入れていない）",
+   "originalText": "実 CFD は CI だけ\n手元は未実行\n（OpenFOAM を\n入れていない）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ }
+}
