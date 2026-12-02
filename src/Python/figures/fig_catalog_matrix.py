@@ -6,7 +6,10 @@ names, their order and every compared column equal what build_catalog.py writes 
 catalog/compatibility.md.  null stays empty: it is shown as the catalog shows it ("未確認") and counted, never filled in.
 The only column that is not in the catalog is CI_RUN (was the library executed in this repository's CI?).  It is a fixed
 table below, each entry with the file that proves it, and the proof is in RECORDED.
-Each figure/file has its own function (matrix_figure, table_files) so that chapter 17 can add one in the same way.
+Each figure/file has its own function (matrix_figure, table_files, domain_files) so that chapter 17 added its own in the same way.
+Chapter 17 (S076) reads the nine group-B records by domain word (the space-separated words of `category`): domain_values counts
+how many records carry each word and how many of their five compared fields are filled; domain_files writes domain_map.csv,
+domain_neighbors.csv and domain_map.svg.  The words are the catalog's own labels, not a statement of what a library models.
 This is arithmetic on the catalog and on recorded CI times; no Modelica is run here.
 """
 import csv
@@ -23,7 +26,8 @@ import build_catalog as bc  # noqa: E402
 import svgplot  # noqa: E402
 
 TOPIC = 'catalog-matrix'
-CHAPTERS = ('book/chapters/16-library-comparison.md', 'book/exercises/16-library-comparison.md')
+CHAPTERS = ('book/chapters/16-library-comparison.md', 'book/exercises/16-library-comparison.md',
+            'book/chapters/17-other-domains.md', 'book/exercises/17-other-domains.md')
 
 # CI evidence (the strings must be in the file): the `buildings` job (S025) and the `openmodelica` job's loadModel line.
 RUN = '42466555449'
@@ -176,6 +180,156 @@ def matrix_figure(out, recs):
     (Path(out) / 'matrix.svg').write_bytes(data)
 
 
+# Chapter 17: the domain words of group B.  The three words of this book's main axis come first in the figure.
+AXIS = ('熱', '流体', '制御')
+TAG_EN = {'熱': 'heat', '流体': 'fluid', '制御': 'control', '電気': 'electric', '電力': 'power', '機械': 'mechanics',
+          '化学': 'chemistry', '物性': 'properties', 'プロセス': 'process', '蓄電池': 'battery', '風力': 'wind',
+          '水素': 'hydrogen', '燃料電池': 'fuel_cell', '車両': 'vehicle', '航空': 'aircraft', '飛行力学': 'flight_dyn',
+          '最適化': 'optimization', '強化学習': 'rl', 'FMI': 'fmi', '電解': 'electrolysis'}
+FIELD_COLS = ('license', 'MSL', 'tools', 'deps', 'FMI')
+
+
+def tags_of(rec):
+    return rec['category'].split()
+
+
+def filled_of(rec):
+    """How many of the five compared fields the catalog fills for this record (null is not filled)."""
+    return sum(1 for f in FIELDS if rec[f] is not None)
+
+
+def domain_rows(recs_b):
+    """One row per domain word of group B: word, English id, is-axis, library ids, per-field filled counts.
+    Order: axis words first, then by number of libraries (descending), then by first appearance in libraries.json."""
+    seen = []
+    for r in recs_b:
+        for t in tags_of(r):
+            if t not in seen:
+                seen.append(t)
+    missing = [t for t in seen if t not in TAG_EN]
+    if missing:
+        raise AssertionError(f'TAG_EN has no entry for {missing}')
+    rows = []
+    for t in seen:
+        libs = [r for r in recs_b if t in tags_of(r)]
+        rows.append({'tag': t, 'en': TAG_EN[t], 'axis': t in AXIS, 'ids': [r['id'] for r in libs], 'n': len(libs),
+                     'fields': [sum(1 for r in libs if r[f] is not None) for f in FIELDS]})
+    rank = {t: i for i, t in enumerate(seen)}
+    rows.sort(key=lambda x: (not x['axis'], AXIS.index(x['tag']) if x['axis'] else 0, -x['n'], rank[x['tag']]))
+    return rows
+
+
+def neighbor_rows(recs_b):
+    """(axis word, other word, library ids): words that sit in the same record as an axis word (axis-axis pairs once)."""
+    out = {}
+    for r in recs_b:
+        tags = tags_of(r)
+        for a in AXIS:
+            if a not in tags:
+                continue
+            for o in tags:
+                if o == a or (o in AXIS and AXIS.index(o) < AXIS.index(a)):
+                    continue
+                out.setdefault((a, o), []).append(r['id'])
+    return [(a, o, ids) for (a, o), ids in sorted(out.items(), key=lambda kv: (AXIS.index(kv[0][0]), -len(kv[1]), kv[0][1]))]
+
+
+def domain_values(recs_b, recs_a):
+    """Numbers quoted in chapter 17: the nine group-B records, and group A only for the cross-check against chapter 16."""
+    n = len(recs_b)
+    cells = n * len(FIELDS)
+    filled = sum(filled_of(r) for r in recs_b)
+    axis_recs = [r for r in recs_b if any(t in AXIS for t in tags_of(r))]
+    rest = [r for r in recs_b if r not in axis_recs]
+    af, rf = sum(filled_of(r) for r in axis_recs), sum(filled_of(r) for r in rest)
+    rows = {x['tag']: x for x in domain_rows(recs_b)}
+    v = {'n_words': f'{len(rows)} 語',
+         'b_filled': f'{filled}/{cells}', 'b_blank': f'{cells - filled}',
+         'axis_libs': f'{len(axis_recs)} 件', 'axis_ids': [r['id'] for r in axis_recs],
+         'axis_filled': f'{af}/{len(axis_recs) * len(FIELDS)}', 'rest_libs': f'{len(rest)} 件',
+         'rest_filled': f'{rf}/{len(rest) * len(FIELDS)}',
+         'zero_libs': f'{sum(1 for r in recs_b if filled_of(r) == 0)} 件',
+         'zero_ids': [r['id'] for r in recs_b if filled_of(r) == 0],
+         'word_fill': {t: f'{sum(rows[t]["fields"])}/{rows[t]["n"] * len(FIELDS)}' for t in AXIS},
+         'field_fill': {c: f'{sum(1 for r in recs_b if r[f] is not None)}/{n}' for c, f in zip(FIELD_COLS, FIELDS)}}
+    # t_run is recorded for the libraries in T_RUN only (the CI's SimpleHouse); none of them is in group B.
+    known = sum(1 for r in recs_b if r['id'] in T_RUN)
+    v['t_known_b'] = f'{n} 件中 {known} 件'
+    a_filled = sum(filled_of(r) for r in recs_a)
+    v['a_filled'] = f'{a_filled}/{len(recs_a) * len(FIELDS)}'
+    v['all_filled'] = f'{a_filled + filled}'
+    v['word_sum'] = f'{sum(sum(x["fields"]) for x in rows.values())}'
+    return v
+
+
+def domain_files(out, recs_b):
+    """domain_map.csv (one row per domain word), domain_neighbors.csv (axis word x neighbour word) and domain_map.svg."""
+    out = Path(out)
+    rows = domain_rows(recs_b)
+    with (out / 'domain_map.csv').open('w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh)
+        w.writerow(('word', 'id', 'axis', 'libraries', 'n') + tuple(f'filled_{c}' for c in FIELD_COLS) + ('filled', 'cells'))
+        for x in rows:
+            w.writerow((x['tag'], x['en'], 'yes' if x['axis'] else 'no', ';'.join(x['ids']), x['n'], *x['fields'],
+                        sum(x['fields']), x['n'] * len(FIELDS)))
+    with (out / 'domain_neighbors.csv').open('w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh)
+        w.writerow(('axis_word', 'neighbour_word', 'libraries'))
+        for a, o, ids in neighbor_rows(recs_b):
+            w.writerow((a, o, ';'.join(ids)))
+    domain_figure(out, rows, len(recs_b))
+
+
+def domain_figure(out, rows, n_libs):
+    """Rows: domain words (ASCII ids).  Columns: n = libraries with the word, then five compared fields as 'filled/n'.
+    Solid square: all filled; light square with a solid outline: some; dashed empty square: none.  Last column: circle = axis word."""
+    left, top, nw, cw, rh = 100, 62, 34, 46, 22
+    width = left + nw + cw * len(FIELD_COLS) + 44 + 12
+    height = top + rh * len(rows) + 40
+    blue, grey = '#1f6fb2', '#6b7785'
+    f = svgplot.FONT
+    total = sum(sum(x['fields']) for x in rows)
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">',
+             f'<title>Domain words of the {n_libs} other-field libraries and how many of five catalog fields are filled</title>',
+             f'<desc>Rows are the {len(rows)} domain words of the category column, heat, fluid and control first. Column n is the number of libraries with the word. Each field cell shows filled over n. Solid square: all filled. Light square: some. Dashed empty square: none. Last column: a filled circle marks the three words of this book main axis. The sum of the filled counts over all rows is {total} because a library with several words is counted once per word.</desc>',
+             f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>']
+    heads = ['n'] + list(FIELD_COLS) + ['axis']
+    xs = [left + nw / 2] + [left + nw + cw * j + cw / 2 for j in range(len(FIELD_COLS))] + [left + nw + cw * len(FIELD_COLS) + 22]
+    for h, x in zip(heads, xs):
+        parts.append(f'<text x="{x}" y="{top - 12}" font-size="11" fill="#162236" text-anchor="middle" {f}>{h}</text>')
+    for i, x in enumerate(rows):
+        y = top + rh * i
+        cy = y + rh / 2
+        parts.append(f'<text x="{left - 8}" y="{cy + 4}" font-size="11" fill="#33475b" text-anchor="end" {f}>{escape(x["en"])}</text>')
+        parts.append(f'<text x="{xs[0]}" y="{cy + 4}" font-size="11" fill="#162236" text-anchor="middle" {f}>{x["n"]}</text>')
+        for j, k in enumerate(x['fields']):
+            cx = xs[1 + j]
+            box = f'x="{cx - 19}" y="{cy - 8}" width="38" height="16"'
+            if k == x['n']:
+                parts.append(f'<rect {box} fill="{blue}"/>')
+                color = '#ffffff'
+            elif k > 0:
+                parts.append(f'<rect {box} fill="#cfe3f5" stroke="{blue}" stroke-width="1.5"/>')
+                color = '#162236'
+            else:
+                parts.append(f'<rect {box} fill="#ffffff" stroke="{grey}" stroke-width="1.5" stroke-dasharray="3 2"/>')
+                color = grey
+            parts.append(f'<text x="{cx}" y="{cy + 4}" font-size="10" fill="{color}" text-anchor="middle" {f}>{k}/{x["n"]}</text>')
+        if x['axis']:
+            parts.append(f'<circle cx="{xs[-1]}" cy="{cy}" r="6" fill="{blue}"/>')
+        else:
+            parts.append(f'<circle cx="{xs[-1]}" cy="{cy}" r="6" fill="#ffffff" stroke="{grey}" stroke-width="1.5"/>')
+    base = top + rh * len(rows)
+    parts.append(f'<line x1="{left}" y1="{base + 4}" x2="{xs[-1] + 22}" y2="{base + 4}" stroke="#33475b" stroke-width="1.5"/>')
+    parts.append(f'<text x="8" y="{base + 24}" font-size="11" fill="#33475b" {f}>solid: all filled, light: some, dashed: none</text>')
+    parts.append('</svg>')
+    data = ('\n'.join(parts) + '\n').encode('utf-8')
+    if len(data) > svgplot.MAX_BYTES:
+        raise ValueError(f'domain_map.svg is {len(data)} bytes')
+    (out / 'domain_map.svg').write_bytes(data)
+
+
 def total_s(n_runs, t_run):
     """T = N_runs * t_run in s."""
     return n_runs * t_run
@@ -218,6 +372,8 @@ def build(out):
               'null': {k: f'{c["total"] - c[k]}' for k in FIELDS},
               'not_run': f'{c["total"] - c["ci"]} 件', 'ci_run': f'{c["ci"]} 件'}
     values.update(budget_values())
+    domain_files(out, b)
+    values['domain'] = domain_values(b, a)
     values['coverage'] = f'{c["total"]} 件中 {len(T_RUN)} 件'
     return values
 
@@ -226,7 +382,12 @@ def CLAIMS(values):
     v = values
     return [v['table_a'], v['table_b'], v['n'], v['n_a'], v['n_b'], v['not_run'], v['ci_run'],
             *v['filled'].values(), v['expr_total'], v['total_min'], v['expr_nmax'], v['ex_total'], v['ex_min'], v['ex_nmax'], v['itemized'], v['rest'],
-            v['coverage']]
+            v['coverage'], *domain_claims(v['domain'])]
+
+
+def domain_claims(d):
+    return [d['n_words'], d['b_filled'], d['axis_libs'], d['axis_filled'], d['rest_libs'], d['rest_filled'],
+            d['zero_libs'], d['t_known_b'], d['a_filled'], d['all_filled'], d['word_sum'], *d['word_fill'].values(), *d['field_fill'].values()]
 
 
 if __name__ == '__main__':
