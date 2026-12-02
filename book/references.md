@@ -1,6 +1,6 @@
 # 出典と調査地図
 
-2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67] と [80]〜[86] で、下の「本編の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[194]・[200]〜[203]・[210]〜[219]・[220]〜[223] で、下の「本編の章で足した出典」と「第 2 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -19,14 +19,14 @@
 
 [1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings
 [2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md — IBPSA
-[3] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib
+[3] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib（[110] と同じ文書。[74] にも含まれる）
 [4] https://api.github.com/repos/ClaRaLibrary/ClaRa — ClaRa
 [5] https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md — VCLibPy
 [6] https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md — Chemical
-[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim
+[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim（[121] と同じ文書）
 [8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca
 [9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST
-[10] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md — MSL
+[10] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md — MSL（[120] と同じ文書）
 [11] https://fmi-standard.org — FMI
 [12] https://modelica.org/libraries — Modelica libraries
 [13] https://www.ltt.rwth-aachen.de/cms/ltt/forschung/publikationen/~ivor/details?file=848010&lidx=1 — VCLib author bibliography
@@ -34,8 +34,8 @@
 [15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE
 [16] https://patents.google.com/patent/CN113591280A/en — CN113591280A patent mirror
 [17] https://modelica.org/events/modelica2018japan — Japanese Modelica Conference
-[18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo — Buildings package
-[19] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo — AixLib package
+[18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo — Buildings package（[73] に含まれる）
+[19] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo — AixLib package（[111] と同じ文書。[74] にも含まれる）
 [20] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo — IBPSA package
 [21] https://omchemsim.readthedocs.io/en/latest — OMChemSim docs
 [22] https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md — RWTH X-HD: VCLib
@@ -61,8 +61,8 @@
 [52] https://docs.marimo.io/guides/apps/ — Apps（marimo 文書）（01 章）
 [53] https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html — Modelica.Fluid Users Guide（09 章）
 [54] https://doi.org/10.1680/ijoti.1939.13150 — Colebrook 1939（乱流の摩擦係数）（09 章）
-[55] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（09 章）
-[56] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（09 章）
+[55] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（09 章。[85] と同じ文書）
+[56] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（09 章。[86] と同じ文書）
 [57] https://github.com/ClaRaLibrary/ClaRa — ClaRaLibrary/ClaRa（GitHub）（14 章）
 [58] https://www.claralib.com — ClaRa の配布元（14 章）
 [59] https://en.wikipedia.org/wiki/Rankine_cycle — Rankine cycle（Wikipedia）（14 章）
@@ -78,16 +78,129 @@
 
 ## 第 2 波の章で足した出典
 
-S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを振り直した。[68]〜[79] は 12 章（[70]〜[79]）、[87]〜[99] は 30 章（[90]〜[99]）のために空けてある。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。
+S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを振り直した。S086（第 2 波の統合）で、残りの章（12・30・31・13・16・21・25・17・22・20・03・04・06・07・02 章）が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。
+
+- 空き番号（欠番。本文では使われていない）: [68]〜[69]、[78]〜[79]、[87]〜[89]、[96]〜[99]、[105]〜[109]、[119]、[124]〜[129]、[135]〜[139]、[143]〜[149]、[155]〜[159]、[163]（22 章が FMPy の公式文書の入口のページを取得したが引かなかったので欠番）、[165]〜[169]、[178]〜[179]、[184]〜[189]、[195]〜[199]、[204]〜[209]、[224] 以降。
+- 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [3]＝[110]、[19]＝[111]、[7]＝[121]、[10]＝[120]、[27]＝[122]、[28]＝[123]、[55]＝[85]、[56]＝[86]、[130]＝[170]、[131]＝[171]、[132]＝[173]＝[140]、[160]＝[172]、[164]＝[177]、[180]＝[201]、[182]＝[190]、[153]＝[194]。
+- 1 つの番号に複数の URL を載せたもの: [73]（[80]・[82]・[83]・[18] と重なる）、[74]（[3]・[19] と重なる）、[75]、[76]、[112]、[113]、[114]、[115]、[117]、[118]、[203]。[192]・[193] はディレクトリ単位で、[151]・[150] の 1 ファイルを含む。
+- 同じ [62]（FMI 2.0.5 の Co-Simulation API。`blob` と `raw` の綴りの違い）は 20・21・22・25・32 章が引く。
 
 [64] https://www.modbus.org/file/secure/modbusprotocolspecification.pdf — Modbus Application Protocol Specification V1.1b3（2012-04-26）（29 章）
 [65] https://www.modbus.org/file/secure/messagingimplementationguide.pdf — Modbus Messaging on TCP/IP Implementation Guide V1.0b（29 章）
 [66] https://www.modbus.org/file/secure/modbusoverserial.pdf — Modbus Serial Line Protocol and Implementation Guide V1.02（29 章）
 [67] https://en.wikipedia.org/wiki/Single-precision_floating-point_format — Single-precision floating-point format（Wikipedia）（29 章）
-[80] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo — Buildings v12.1.0 package.mo（11 章）
+[80] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo — Buildings v12.1.0 package.mo（11 章。[73] に含まれる）
 [81] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Examples/SimpleHouse.mo — Buildings v12.1.0 SimpleHouse.mo（11 章）
-[82] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md — Buildings v12.1.0 README（11 章）
-[83] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo — Buildings v12.1.0 PlugFlowPipe.mo（11 章）
+[82] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md — Buildings v12.1.0 README（11 章。[73] に含まれる）
+[83] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo — Buildings v12.1.0 PlugFlowPipe.mo（11 章。[73] に含まれる）
 [84] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Media/Water.mo — Buildings v12.1.0 Media/Water.mo（11 章）
-[85] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（11 章。ローカルの MSL 4.0.0 で確認、URL の本文は未取得【未確認】）
-[86] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（11 章。同上）
+[85] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（11 章。ローカルの MSL 4.0.0 で確認、URL の本文は未取得【未確認】。[55] と同じ文書）
+[86] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（11 章。同上。[56] と同じ文書）
+
+### 17 章が引く旧番号 [23]〜[27]
+
+`sources-research.json` にあり、これまで本ファイルに無かった。同じ番号で載せる（確認日 2026-11-05、要旨のみ）。[28]〜[37] は 16・18・19・34・35 章が引くもので、本ファイルには載せていない（`sources-research.json` を見よ）。
+
+[23] https://raw.githubusercontent.com/modelica-3rdparty/PowerSystems/master/README.md — PowerSystems README（17 章）
+[24] https://raw.githubusercontent.com/DLR-VSDC/VDCWorkbench/main/README.md — VDCWorkbench README（17 章）
+[25] https://raw.githubusercontent.com/zeta-plusplus/AircraftDynamics/master/README.md — AircraftDynamics README（17 章）
+[26] https://raw.githubusercontent.com/Virtual-FCS/VirtualFCS/master/README.md — VirtualFCS README（17 章）
+[27] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md — ModelicaGym README（17 章。[122] と同じ文書）
+
+### 12・13・16 章（建築設備のライブラリ）
+
+[28] は `sources-research.json` の番号で、`references.md` には載せていない（[123] と同じ文書）。
+
+[70] https://ibpsa.github.io/project1 — IBPSA Project 1（12 章）
+[71] https://github.com/ibpsa/modelica-ibpsa/wiki/Workflow-for-code-changes — IBPSA wiki: Workflow for code changes（12 章）
+[72] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/Fluid/FixedResistances/PlugFlowPipe.mo — IBPSA PlugFlowPipe.mo（12 章）
+[73] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo ／ https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo ／ https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo ／ https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md — Buildings（v12.1.0 と master）の PlugFlowPipe.mo・package.mo・README（12 章。[83]・[80]・[18]・[82] と同じ文書）
+[74] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/FixedResistances/PlugFlowPipe.mo ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib（main）の PlugFlowPipe.mo・package.mo・README（12 章。[19]・[111]・[3]・[110] と同じ文書）
+[75] https://raw.githubusercontent.com/open-ideas/IDEAS/master/IDEAS/Fluid/FixedResistances/PlugFlowPipe.mo ／ https://raw.githubusercontent.com/open-ideas/IDEAS/master/IDEAS/package.mo ／ https://raw.githubusercontent.com/open-ideas/IDEAS/master/README.md — IDEAS（master）の PlugFlowPipe.mo・package.mo・README（12 章）
+[76] https://raw.githubusercontent.com/UdK-VPT/BuildingSystems/master/BuildingSystems/Fluid/FixedResistances/PlugFlowPipe.mo ／ https://raw.githubusercontent.com/UdK-VPT/BuildingSystems/master/BuildingSystems/package.mo — BuildingSystems（master）の PlugFlowPipe.mo・package.mo（12 章）
+[77] https://api.github.com/repos/ibpsa/modelica-ibpsa/releases/latest — IBPSA の最新リリース（GitHub API）（12 章）
+[110] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib README（main）（13 章。[3]・[74] と同じ文書）
+[111] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo — AixLib package.mo（main）（13 章。[19]・[74] と同じ文書）
+[112] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/UsersGuide/package.mo ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/UsersGuide/License.mo — AixLib UsersGuide（package.mo・License.mo）（13 章）
+[113] https://api.github.com/repos/RWTH-EBC/AixLib ／ https://api.github.com/repos/RWTH-EBC/AixLib/releases/latest — AixLib のリポジトリとリリース（GitHub API）（13 章）
+[114] https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib ／ https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/Fluid ／ https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/Systems ／ https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/ThermalZones ／ https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/ThermalZones/HighOrder ／ https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/ThermalZones/ReducedOrder/RC — AixLib のディレクトリの一覧（GitHub API）（13 章）
+[115] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/ThermalZones/ReducedOrder/RC/package.mo ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/ThermalZones/ReducedOrder/RC/OneElement.mo ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/ThermalZones/ReducedOrder/RC/TwoElements.mo — AixLib ThermalZones/ReducedOrder/RC（package.mo・OneElement.mo・TwoElements.mo）（13 章）
+[116] https://libraries.openmodelica.org/branches/overview-combined.html — OpenModelica ライブラリ試験の一覧（AixLib の節）（13 章）
+[117] https://api.github.com/repos/RWTH-EBC/AixLib/contents/AixLib/Fluid/DistrictHeatingCooling ／ https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/DistrictHeatingCooling/package.mo — AixLib Fluid/DistrictHeatingCooling（13 章）
+[118] https://api.github.com/repos/ibpsa/modelica-ibpsa/contents/IBPSA ／ https://api.github.com/repos/lbl-srg/modelica-buildings/contents/Buildings/ThermalZones?ref=v12.1.0 — IBPSA・Buildings のディレクトリの一覧（GitHub API）（13 章）
+[120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md — Modelica Standard Library README（master）（16 章。[10] と同じ文書）
+[121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim README（16 章。[7] と同じ文書）
+[122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md — ModelicaGym README（16 章。[27] と同じ文書）
+[123] https://github.com/CEA-Liten/HTSE — CEA-Liten/HTSE（GitHub）（16 章。[28] と同じ文書）
+
+### 30・31 章（通信）
+
+[90] https://bacnet.org/ — BACnet 公式サイト（30 章）
+[91] https://bacpypes3.readthedocs.io/en/latest/gettingstarted/running.html — BACpypes3 Getting Started: Running（30 章）
+[92] https://infosys.beckhoff.com/content/1033/tf8020_bacnetrev14/12319323787.html — Beckhoff TF8020 BACnet、Command prioritization（30 章）
+[93] https://store.chipkin.com/articles/bacnet-what-is-a-bacnet-priority-array — Chipkin、What is a BACnet priority array（30 章）
+[94] https://reference.opcfoundation.org/specs/OPC-30030/3.2.1 — OPC Foundation、OPC 30030（BACnet の統合）3.2.1 Command Prioritization（30 章）
+[95] https://en.wikipedia.org/wiki/BACnet — BACnet（Wikipedia）（30 章）
+[100] https://doc-snapshots.qt.io/qt5-5.15/qknxaddress.html — Qt QKnxAddress（31 章）
+[101] https://doc.qt.io/qt-5/qknx2bytefloat.html — Qt QKnx2ByteFloat（31 章）
+[102] https://github.com/XKNX/xknx/pull/1930 — XKNX PR #1930（31 章）
+[103] https://raw.githubusercontent.com/XKNX/xknx/main/xknx/dpt/dpt_9.py — XKNX xknx/dpt/dpt_9.py（31 章）
+[104] https://knx.readthedocs.io/en/latest/datapoint__types_8cpp_source.html — knx（C++）datapoint_types.cpp（31 章）
+
+### 20・21・22・25 章（FMI と連成）
+
+[130] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc — FMI 2.0.5 概要（21 章。[170] と同じ文書）
+[131] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（21 章。[171] と同じ文書）
+[132] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc — FMI 2.0.5 Co-Simulation のスキーマ（21 章。[173]・[140] と同じ文書）
+[133] https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html — OpenModelica 利用者の手引き v1.26.0（FMI）（21 章）
+[134] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html — OpenModelica 利用者の手引き（開発版、FMI）（21 章）
+[140] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_3_co-simulation_schema.adoc — FMI 2.0.5 Co-Simulation のスキーマ（能力のフラグ）（25 章。[173]・[132] と同じ文書）
+[141] https://precice.org/docs/configuration/basics/coupling/ — preCICE の結合の設定（25 章）
+[142] https://arxiv.org/abs/1702.00686 — Gomes ほか、Co-simulation: State of the Art（arXiv）（25 章）
+[160] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_2_common_schema.adoc — FMI 2.0.5 共通スキーマ（22 章。[172] と同じ文書）
+[161] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc — FMI 2.0.5 共通 API（22 章）
+[162] https://github.com/CATIA-Systems/FMPy/blob/v0.3.26/src/fmpy/simulation.py — FMPy 0.3.26 simulation.py（22 章）
+[164] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（22 章。[177] と同じ文書）
+[170] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc — FMI 2.0.5 概要（20 章。[130] と同じ文書）
+[171] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（20 章。[131] と同じ文書）
+[172] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_2_common_schema.adoc — FMI 2.0.5 共通スキーマ（20 章。[160] と同じ文書）
+[173] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc — FMI 2.0.5 Co-Simulation のスキーマ（20 章。[132]・[140] と同じ文書）
+[174] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/3_2_model_exchange_api.adoc — FMI 2.0.5 Model Exchange API（20 章）
+[175] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_1_co-simulation_math.adoc — FMI 2.0.5 Co-Simulation の数式（20 章）
+[176] https://fmi-standard.org/docs/3.0.2/ — FMI 3.0.2（20 章）
+[177] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（20 章。[164] と同じ文書）
+
+### 03・04・06・07・02 章（言語入門と環境）と 17 章の MSL のファイル
+
+[150] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Thermal/HeatTransfer/Interfaces/HeatPort.mo — MSL v4.0.0 Thermal/HeatTransfer/Interfaces/HeatPort.mo（17 章）
+[151] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Electrical/Analog/Interfaces/Pin.mo — MSL v4.0.0 Electrical/Analog/Interfaces/Pin.mo（17 章）
+[152] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Mechanics/Rotational/Interfaces/Flange_a.mo — MSL v4.0.0 Mechanics/Rotational/Interfaces/Flange_a.mo（17 章）
+[153] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Fluid/Interfaces.mo — MSL v4.0.0 Fluid/Interfaces.mo（17 章。[194] と同じ文書）
+[154] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Blocks/Interfaces.mo — MSL v4.0.0 Blocks/Interfaces.mo（17 章）
+[180] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica 仕様 3.6: Classes, Predefined Types, and Declarations（03 章。[201] と同じ文書）
+[181] https://specification.modelica.org/maint/3.6/equations.html — Modelica 仕様 3.6: Equations（03 章）
+[182] https://specification.modelica.org/maint/3.6/connectors-and-connections.html — Modelica 仕様 3.6: Connectors and Connections（03 章。[190] と同じ文書）
+[183] https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html — Modelica 仕様 3.6: Statements and Algorithm Sections（03 章）
+[190] https://specification.modelica.org/maint/3.6/connectors-and-connections.html — Modelica 仕様 3.6: Connectors and Connections（04 章の読み直し）（04 章。[182] と同じ文書）
+[191] https://specification.modelica.org/maint/3.6/stream-connectors.html — Modelica 仕様 3.6: Stream Connectors（04 章）
+[192] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Electrical/Analog — MSL v4.0.0 Electrical/Analog（8 ファイル）（04 章）
+[193] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Thermal/HeatTransfer — MSL v4.0.0 Thermal/HeatTransfer（5 ファイル）（04 章）
+[194] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Interfaces.mo — MSL v4.0.0 Fluid/Interfaces.mo（04 章。[153] と同じ文書）
+[200] https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html — Modelica 仕様 3.6: Inheritance, Modification, and Redeclaration（06 章）
+[201] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica 仕様 3.6: Classes, Predefined Types, and Declarations（06 章の読み直し）（06 章。[180] と同じ文書）
+[202] https://specification.modelica.org/maint/3.6/packages.html — Modelica 仕様 3.6: Packages（06 章）
+[203] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Fluid/Interfaces.mo ／ https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Fluid/Pipes.mo ／ https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Blocks/Interfaces.mo ／ https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Blocks/Continuous.mo ／ https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Blocks/Icons.mo — MSL v4.0.0 の Fluid・Blocks のファイル（06 章）
+[210] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/package.order — MSL v4.1.0 Modelica/package.order（07 章）
+[211] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Thermal/HeatTransfer/package.order — MSL v4.1.0 Thermal/HeatTransfer/package.order（07 章）
+[212] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Electrical/Analog/package.order — MSL v4.1.0 Electrical/Analog/package.order（07 章）
+[213] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Mechanics/Translational/package.order — MSL v4.1.0 Mechanics/Translational/package.order（07 章）
+[214] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Fluid/package.order — MSL v4.1.0 Fluid/package.order（07 章）
+[215] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Electrical/Analog/Interfaces/TwoPin.mo — MSL v4.1.0 Electrical/Analog/Interfaces/TwoPin.mo（07 章）
+[216] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Mechanics/Translational/Interfaces/PartialTwoFlanges.mo — MSL v4.1.0 Mechanics/Translational/Interfaces/PartialTwoFlanges.mo（07 章）
+[217] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Thermal/HeatTransfer/Interfaces/Element1D.mo — MSL v4.1.0 Thermal/HeatTransfer/Interfaces/Element1D.mo（07 章）
+[218] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Fluid/Sources.mo — MSL v4.1.0 Fluid/Sources.mo（07 章）
+[219] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Blocks/Logical.mo — MSL v4.1.0 Blocks/Logical.mo（07 章）
+[220] https://mise.jdx.dev/dev-tools/mise-lock.html — mise: mise.lock（02 章）
+[221] https://mise.jdx.dev/tasks/ — mise: tasks（02 章）
+[222] https://openmodelica.org/download/download-linux/ — OpenModelica: Linux（02 章）
+[223] https://docs.marimo.io/getting_started/installation/ — marimo: Installation（02 章）

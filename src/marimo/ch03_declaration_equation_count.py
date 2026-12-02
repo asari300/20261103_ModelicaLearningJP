@@ -122,7 +122,7 @@ def _(counts, mo):
 
     `RCComponents` は `connect` だけで、接続集合の大きさは {_c['connection_sets']}。大きさ k の集合は k 本の式を足すので、{' + '.join(str(_k) for _k in _c['connection_sets'])} = **{_c['connection_equations']} 本**（電位の等号と `flow` の和）。
 
-    OpenModelica が全体で数えるのは 23 の式と 23 の変数（CI の印字）。残りは部品の中の式で、04・07 章の範囲。
+    OpenModelica が全体で数えるのは 23 の式と 23 の変数（CI の印字）。残りの内訳（部品 16 本、接続 7 本）は 04 章。
     """)
     return
 

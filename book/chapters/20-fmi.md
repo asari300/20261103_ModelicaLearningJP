@@ -53,9 +53,9 @@ FMI 3.0 は ME・CS に Scheduled Execution（SE、外部のスケジューラ�
 
 ## 数値例 2: 1 刻みの呼び出し数
 
-FMI 2.0.5 の疑似コードの 1 刻みを数える。ME（前進 Euler、イベント無し）は 7 回。`fmi2GetDerivatives`、`fmi2SetTime`、`fmi2SetReal`、`fmi2SetContinuousStates`、`fmi2GetEventIndicators`、`fmi2CompletedIntegratorStep`、`fmi2GetReal` で、`x = x + h*der` は使う側が計算する [174]。CS は 1 つの FMU に 3 回。`fmi2GetReal`、`fmi2SetReal`、`fmi2DoStep` である [62]。
+FMI 2.0.5 の疑似コードの 1 刻みを数える。ME（陽 Euler、イベント無し）は 7 回。`fmi2GetDerivatives`、`fmi2SetTime`、`fmi2SetReal`、`fmi2SetContinuousStates`、`fmi2GetEventIndicators`、`fmi2CompletedIntegratorStep`、`fmi2GetReal` で、`x = x + h*der` は使う側が計算する [174]。CS は 1 つの FMU に 3 回。`fmi2GetReal`、`fmi2SetReal`、`fmi2DoStep` である [62]。
 
-7 は前進 Euler の例の値で、導関数を何度も評価するソルバなら増える【筆者の整理】。CS では通信刻みの間に FMU が何度刻むかは、使う側から見えない。
+7 は陽 Euler の例の値で、導関数を何度も評価するソルバなら増える【筆者の整理】。CS では通信刻みの間に FMU が何度刻むかは、使う側から見えない。
 
 ## 構成図
 

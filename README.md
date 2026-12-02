@@ -4,7 +4,7 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 477 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (13 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
+**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 479 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (13 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
 
 > 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は下の「検証済みの範囲」と [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
@@ -25,7 +25,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | 場所 | 中身 |
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
-| `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（477枚）と共通CSS/JS/Mermaid。手で直さない |
+| `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（479枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
 | `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
@@ -38,7 +38,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 道具の版は `mise.toml`（`mise.lock` で固定、[ADR-0003](doc/adr/0003-toolchain-and-ci.md)）。リポジトリの根で実行する。
 
 ```sh
-mise trust && mise install --locked   # Julia・Zig・Go・Rust・uv・BEAM。要るものだけ入れてもよい
+mise trust && mise install --locked   # uv・Rust・Julia・Zig・Go・BEAM（Erlang・Elixir・Gleam）・Node の 9 つ（mise.toml）。要るものだけ入れてもよい
 mise run setup                        # core の .venv（markdown-it-py など固定の依存）
 mise run check                        # core の試験・リポジトリの静的検査・伏せ字の規則（CIの core と同じ）
 ```
@@ -50,6 +50,11 @@ mise run check                        # core の試験・リポジトリの静�
 | `mise run rust:test` | `esp32-modbus` のホスト試験とESP32-C3(`riscv32imc`)のno_stdビルド、`fmi-feedthrough` のモック試験 |
 | `mise run fmi:test` | 参照FMUの取得、FMI・SSPの群、Rustの実FMU試験（初回はFMPyなどを入れる） |
 | `mise run docs:check` | セッションのスライドとリンクの検査、Playwrightでの表示 |
+| `mise run browser:test` | スライドの UI の試験（Chromium、Python 3.12 の `.venv-browser`。CI の `browser` ジョブと同じ） |
+| `mise run marimo:check` | `src/marimo` のノートブックを `marimo check` にかけ、スクリプトとして実行する（Python 3.12 の `.venv-marimo`。CI の `marimo` ジョブと同じ。omc は動かさない） |
+| `mise run explainers:build` | `book/figures/explainers/*.src.html` を Node のレンダラで `*.html` に作り直す。外部への通信なし |
+| `mise run explainers:check` | 図解を作り直して描画を検査し（Chromium、playwright-core）、コミット済みの HTML とバイト照合する。手元だけで CI には無い |
+| `mise run explainers:excalidraw` | `*.excalidraw` を SVG に書き出す（`.venv-browser` の Playwright。手元の作業時だけ esm.sh へ通信する） |
 
 mise を使わないときは `sh scripts/setup.sh` の後に `PYTHON=.venv/bin/python sh scripts/validate_all.sh`。Python例だけ試すなら標準ライブラリで足りる。
 
@@ -66,7 +71,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。13ジョブ（S053 で `marimo` を足した。このジョブは CI で未実行）。12ジョブのときに全ジョブ成功を確かめた最後の run は 44459563568（main e3d7e9e、S045 のマージ、2026-11-19。1 回目の試行で 12ジョブすべて成功。この run では `openfoam` と `precice` で 1 回目の取得が時間切れになり、S043 の apt のミラーの切り替えが実際に動いて 2 回目で通った）。その前の run 44458511976（main 222c1d4、S044 のマージ）も 1 回目の試行で 12ジョブすべて成功した。同じ日の先の 4 回の run は、取得に関わる止まりで全ジョブ成功にならなかった: 44449999172（S030、10ジョブ成功、`openfoam` と `precice` がインストールで止まり取り消し）、44451724135（S031〜S037、11ジョブ成功、`precice` が apt の取得の停止で cancelled）、44454478529（S041、11ジョブ成功、`openfoam` が遅い Ubuntu のミラーで時間切れ）、44457222808（S042・S043、2 回の試行とも 11ジョブ成功、`precice-openfoam` が `dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り failure。原因【未確認】）。確かめられていないこと: S044 の取り直し・HTML の診断の出力（HTML が返らなかった）。S043 のミラーの切り替えは run 44459563568 で動いた（run 44458511976 では速いミラーでやり直しが起きなかった）。その前の全ジョブ成功は run 42474954787（main、S029、2026-11-08）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。13ジョブ（S053 で `marimo` を足した）。13ジョブすべて成功を確かめた最新の run は 46907461132（main e217ff0、S083 のマージ、2026-12-02。13/13 成功）で、その前は run 46904892717（main 09010c1、S082 のマージ、13/13 成功）。12ジョブのときに全ジョブ成功を確かめた最後の run は 44459563568（main e3d7e9e、S045 のマージ、2026-11-19。1 回目の試行で 12ジョブすべて成功。この run では `openfoam` と `precice` で 1 回目の取得が時間切れになり、S043 の apt のミラーの切り替えが実際に動いて 2 回目で通った）。その前の run 44458511976（main 222c1d4、S044 のマージ）も 1 回目の試行で 12ジョブすべて成功した。同じ日の先の 4 回の run は、取得に関わる止まりで全ジョブ成功にならなかった: 44449999172（S030、10ジョブ成功、`openfoam` と `precice` がインストールで止まり取り消し）、44451724135（S031〜S037、11ジョブ成功、`precice` が apt の取得の停止で cancelled）、44454478529（S041、11ジョブ成功、`openfoam` が遅い Ubuntu のミラーで時間切れ）、44457222808（S042・S043、2 回の試行とも 11ジョブ成功、`precice-openfoam` が `dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り failure。原因【未確認】）。確かめられていないこと: S044 の取り直し・HTML の診断の出力（HTML が返らなかった）。S043 のミラーの切り替えは run 44459563568 で動いた（run 44458511976 では速いミラーでやり直しが起きなかった）。その前の全ジョブ成功は run 42474954787（main、S029、2026-11-08）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -148,7 +153,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 スライドとカタログは `book/` と `catalog/` から生成する（`mise run setup` の後）。
 
 ```sh
-.venv/bin/python scripts/build_slides.py      # 36章477枚。slides/chapters/ は手で直さない
+.venv/bin/python scripts/build_slides.py      # 36章479枚。slides/chapters/ は手で直さない
 .venv/bin/python scripts/build_catalog.py build
 .venv/bin/python scripts/validate_repository.py
 ```

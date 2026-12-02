@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S088 book-p13-ch27 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S088 book-p13-ch27">
+
+<section class="slide" id="S01">
+  <span class="tag">S088 · 2026-12-03 · 本編 P13</span>
+  <h1>27 章を、Rumoca が Decay を解いた CI の記録の章に組み直した</h1>
+  <p class="lead">Rumoca が .mo から何を出すか、CI の記録の x(10) と解析解の差、陽 Euler との比を書いた。Rumoca は手元に無く、動かしていない</p>
+  <div class="big">最大差 <b>1.94e-7</b>、陽 Euler（0.1 s）の約 <b>9500</b> 分の 1</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P13 のうち 27 章だけ</h1>
+  <ul>
+    <li>旧 27 章は 1364 字で、解析解との差は章の最後の 1 つの段落にあった</li>
+    <li>Rumoca とは何か（README の範囲）、compile と sim が別のコマンドであること、OpenModelica とのこの教材での違い、解析解との比較を書いた</li>
+    <li>23 章・26 章は済み、24 章は S087。23 章の FFI の Rust とは別の話と 1 文で書いた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>CI の記録を図にし、Rumoca は動かさない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_recorded_convergence.py</code> に <code>fig_rumoca</code> を足す</td><td>26 章の出力は 1 バイトも変えない。記録は <code>RECORDED</code> に run の ID つき</td></tr>
+    <tr><td>ログの 5 行</td><td>CI のログの CSV の先頭と末尾を定数に</td><td>リポジトリの記録に無い値を図にするには、ログから取るしかない。10 s の行は README と照合して assert</td></tr>
+    <tr><td>物差し</td><td>刻み 0.1 s の陽 Euler（05 章の g = 1 + λ dt）</td><td>Rumoca の積分法は記録に無い【未確認】。Euler ではないことだけを言う</td></tr>
+    <tr><td>字数</td><td>2575 字（C の 2000〜3500）</td><td>出典は箇条書きのまま</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字（run 42466555449）</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>Rumoca の x(10)</td><td>0.36787963（解析解 0.36787944、差 1.86e-7）</td></tr>
+    <tr><td>最大差（101 点）</td><td>1.94e-7（基準 1e-4）</td></tr>
+    <tr><td>ログの 4 行の差</td><td>0.1 s で 1.91e-9、9.9 s で 1.88e-7</td></tr>
+    <tr><td>陽 Euler（0.1 s）</td><td>0.99^100 = 0.36603、差 1.85e-3（Python の計算）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>compile は構造を、sim は数値を確かめる</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="Decay.mo から parse と flatten を経て DAE になり、compile が solve IR（状態 1、パラメータ 1）を、sim が CSV（101 点）を出し、verify_decay.py が解析解との最大差 1.94e-7 を確かめる">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="8"/>
+    <text class="svg-text-b" x="95" y="115" text-anchor="middle">Decay.mo</text>
+    <rect class="svg-box" x="230" y="80" width="150" height="60" rx="8"/>
+    <text class="svg-text-b" x="305" y="115" text-anchor="middle">DAE</text>
+    <rect class="svg-box" x="440" y="20" width="170" height="60" rx="8"/>
+    <text class="svg-text" x="525" y="55" text-anchor="middle">solve IR（状態 1）</text>
+    <rect class="svg-box" x="440" y="140" width="170" height="60" rx="8"/>
+    <text class="svg-text" x="525" y="175" text-anchor="middle">CSV（101 点）</text>
+    <rect class="svg-box-accent" x="660" y="80" width="130" height="60" rx="8"/>
+    <text class="svg-text-b" x="725" y="115" text-anchor="middle">最大差 1.94e-7</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役: 01 章の地図に 27 章の行、用語 3 語、出典 [260]、<code>test_book_shape.py</code> の <code>rebuilt</code> に '27'</li>
+    <li>未確認: 最大差の時刻、積分法と許容差、Modelica の対応範囲、FMU の書き出し、v0.11.0</li>
+    <li>CI の結果は作業記録（親が記入）。判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

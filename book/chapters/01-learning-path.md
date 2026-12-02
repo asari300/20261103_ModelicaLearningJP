@@ -58,24 +58,56 @@ flowchart LR
 
 ## 章の地図
 
-組み直した章には本文のほかに図解 HTML とノート（marimo）があります。図解はブラウザで開く 1 枚のページ、ノートは図とスライダーを動かせる Python のファイルです。
+組み直した章には本文のほかに図解 HTML とノート（marimo）があります。図解はブラウザで開く 1 枚のページ、ノートは図とスライダーを動かせる Python のファイルです。表は [学習目次](../index.md) の節に合わせて 4 つに分けました。
+
+**基礎と MSL（[学習目次](../index.md) の「基礎とMSL」）**
 
 | 章 | 学ぶこと | 図解 | ノート |
 | --- | --- | --- | --- |
+| [02](02-environment.md) | 手元で動かすものと CI に任せるものの分け方（道具 9・タスク 11・CI 13 ジョブ） | [図解](../figures/explainers/ch02-environment-split.html) | `src/marimo/ch02_environment_split.py` |
+| [03](03-language.md) | model・宣言・equation と algorithm、未知数と方程式の数え方 | [図解](../figures/explainers/ch03-declaration-equation-count.html) | `src/marimo/ch03_declaration_equation_count.py` |
+| [04](04-acausal.md) | コネクタの potential と `flow`、`connect` が足す式の数え方 | [図解](../figures/explainers/ch04-connection-equations.html) | `src/marimo/ch04_connection_equations.py` |
 | [05](05-numerics.md) | Euler の誤差と刻み、安定の限界 | [図解](../figures/explainers/ch05-euler-stability.html) | `src/marimo/ch05_euler_stability.py` |
+| [06](06-design.md) | パッケージの構成、`extends`・`partial`、`replaceable`・`redeclare`、`block` | [図解](../figures/explainers/ch06-package-design.html) | `src/marimo/ch06_package_design.py` |
+| [07](07-msl.md) | MSL の最上位 17 パッケージ、教材が引く 15 クラス、端子の型、要求した版と読み込まれた版 | [図解](../figures/explainers/ch07-msl-usage-map.html) | `src/marimo/ch07_msl_usage_map.py` |
 | [08](08-basic-models.md) | RC・ばね質点・熱容量の対応とエネルギー収支 | [図解](../figures/explainers/ch08-spring-heat-balance.html) | `src/marimo/ch08_spring_heat_balance.py` |
 | [09](09-fluid-media.md) | 配管の圧力損失と流量 | [図解](../figures/explainers/ch09-pipe-flow.html) | `src/marimo/ch09_pipe_flow.py` |
 | [10](10-building-thermal.md) | 一室の熱と室温制御 | [図解](../figures/explainers/ch10-room-control.html) | `src/marimo/ch10_room_control.py` |
+
+**ライブラリとツール選定**
+
+| 章 | 学ぶこと | 図解 | ノート |
+| --- | --- | --- | --- |
 | [11](11-buildings.md) | 熱輸送と配管の遅れ、Buildings の依存の読み方 | [図解](../figures/explainers/ch11-pipe-heat-transport.html) | `src/marimo/ch11_pipe_heat_transport.py` |
+| [12](12-ibpsa.md) | IBPSA の核と派生ライブラリの付け替え、`uses` の読み方 | [図解](../figures/explainers/ch12-ibpsa-core-and-derivatives.html) | `src/marimo/ch12_ibpsa_core_and_derivatives.py` |
+| [13](13-aixlib.md) | AixLib の低次・高次、追加の依存、OpenModelica で使えるかの読み方 | [図解](../figures/explainers/ch13-aixlib-order-and-uses.html) | `src/marimo/ch13_aixlib_order_and_uses.py` |
 | [14](14-clara.md) | 蒸気サイクルの収支 | [図解](../figures/explainers/ch14-rankine-balance.html) | `src/marimo/ch14_rankine_balance.py` |
 | [15](15-vclib.md) | ヒートポンプの COP | [図解](../figures/explainers/ch15-heat-pump-cop.html) | `src/marimo/ch15_heat_pump_cop.py` |
+| [16](16-library-comparison.md) | カタログの表の読み方と、実行回数 × 1 回の時間の見積もり | [図解](../figures/explainers/ch16-library-selection-matrix.html) | `src/marimo/ch16_library_selection_matrix.py` |
+| [17](17-other-domains.md) | カタログの分野の語の地図、コネクタでの隣り合い、空白を数える | [図解](../figures/explainers/ch17-domain-map.html) | `src/marimo/ch17_domain_map.py` |
+
+**FMI・連成**
+
+| 章 | 学ぶこと | 図解 | ノート |
+| --- | --- | --- | --- |
+| [20](20-fmi.md) | `modelDescription.xml` の読み方、Model Exchange と Co-Simulation の違い | [図解](../figures/explainers/ch20-fmu-anatomy.html) | `src/marimo/ch20_fmu_anatomy.py` |
+| [21](21-fmu-export.md) | Modelica から FMU を書き出す、ThermalPlant の陽 Euler と刻みの誤差 | [図解](../figures/explainers/ch21-fmu-export-solver.html) | `src/marimo/ch21_fmu_export_solver.py` |
+| [22](22-python-fmu.md) | Python で FMU を動かす手順、入力の書き忘れと出力の 1 刻みの遅れ | [図解](../figures/explainers/ch22-fmu-call-flow.html) | `src/marimo/ch22_fmu_io.py` |
+| [25](25-cosimulation.md) | 協調シミュレーションの master、通信刻みと誤差、代数ループ | [図解](../figures/explainers/ch25-cosim-master.html) | `src/marimo/ch25_cosim_step.py` |
+
+**制御・検証・運用**
+
+| 章 | 学ぶこと | 図解 | ノート |
+| --- | --- | --- | --- |
 | [28](28-controls.md) | PID・オンオフ・MPC の比較 | [図解](../figures/explainers/ch28-controls-step.html) | `src/marimo/ch28_controls_step.py` |
 | [29](29-modbus.md) | Modbus のレジスタの符号化と FC03 のフレーム | [図解](../figures/explainers/ch29-register-encoding.html) | `src/marimo/ch29_register_encoding.py` |
+| [30](30-bacnet.md) | BACnet の優先度配列、書込みと解除の順、Present_Value | [図解](../figures/explainers/ch30-priority-array.html) | `src/marimo/ch30_priority_array.py` |
+| [31](31-knx.md) | KNX の DPT 9.001、2 バイト浮動小数の符号化と量子化誤差 | [図解](../figures/explainers/ch31-dpt9-quantization.html) | `src/marimo/ch31_dpt9_quantization.py` |
 | [32](32-integration.md) | シミュレーション時刻と壁時計、信号の鮮度 | [図解](../figures/explainers/ch32-integration-clock.html) | `src/marimo/ch32_integration_clock.py` |
 | [33](33-validation.md) | 利得の推定と 1R1C の同定 | [図解](../figures/explainers/ch33-identification.html) | `src/marimo/ch33_identification.py` |
 | [36](36-integrated-hvac.md) | 一室の熱収支、熱抵抗の掃引、3 方式の比較 | [図解](../figures/explainers/ch36-capstone-sweep.html) | `src/marimo/ch36_capstone_sweep.py` |
 
-表の 12 章（05・08・09・10・11・14・15・28・29・32・33・36）が組み直し済みです。ほかの章は旧版のままで、順に組み直します。
+表の 27 章（02〜17・20〜22・25・28〜33・36）が組み直し済みで、この 01 章も組み直し済みです。ほかの章は旧版のままで、順に組み直します。
 
 ## 実行
 
