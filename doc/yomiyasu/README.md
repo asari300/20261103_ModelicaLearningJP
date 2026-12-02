@@ -58,3 +58,4 @@
 | [S077-ch22](2026-12-02-S077-ch22.md) | `book/chapters/22-python-fmu.md`、`book/exercises/22-python-fmu.md` | 10 件（章 6、演習 4。読点を外した 10 件） |
 | [S079-ch03](2026-12-02-S079-ch03.md) | `book/chapters/03-language.md`、`book/exercises/03.md` | 3 件（章。読点を外した 3 件） |
 | [S081-ch06](2026-12-02-S081-ch06.md) | `book/chapters/06-design.md`、`book/exercises/06.md` | 1 件（演習。読点を外した 1 件） |
+| [S080-ch04](2026-12-02-S080-ch04.md) | `book/chapters/04-acausal.md`、`book/exercises/04.md` | 5 件（章。読点を外した 3 件と、文末の繰り返しをほどいた 2 件） |
