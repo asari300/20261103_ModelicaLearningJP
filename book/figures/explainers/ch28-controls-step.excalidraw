@@ -1,0 +1,419 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 40,
+   "text": "同じ一室に 4 つの制御則。違いは偏差と切替に出る",
+   "originalText": "同じ一室に 4 つの制御則。違いは偏差と切替に出る",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 30,
+   "text": "初期 17 °C、目標 20 °C、外気 5 °C、刻み 10 s、24 時間",
+   "originalText": "初期 17 °C、目標 20 °C、外気 5 °C、刻み 10 s、24 時間",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "P_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 320,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "P_name",
+   "type": "text",
+   "x": 40,
+   "y": 150,
+   "width": 320,
+   "height": 40,
+   "text": "P  Kp = 0.2",
+   "originalText": "P  Kp = 0.2",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "P_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 170,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "P_res_box",
+   "type": "rectangle",
+   "x": 472,
+   "y": 130,
+   "width": 488,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "P_res",
+   "type": "text",
+   "x": 472,
+   "y": 150,
+   "width": 488,
+   "height": 40,
+   "text": "偏差 2.143 K。17.86 °C で止まる",
+   "originalText": "偏差 2.143 K。17.86 °C で止まる",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "PI_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 240,
+   "width": 320,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "PI_name",
+   "type": "text",
+   "x": 40,
+   "y": 260,
+   "width": 320,
+   "height": 40,
+   "text": "PI  Kp = 0.2, Ki = 2e-4",
+   "originalText": "PI  Kp = 0.2, Ki = 2e-4",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "PI_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 280,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "PI_res_box",
+   "type": "rectangle",
+   "x": 472,
+   "y": 240,
+   "width": 488,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "PI_res",
+   "type": "text",
+   "x": 472,
+   "y": 260,
+   "width": 488,
+   "height": 40,
+   "text": "行き過ぎ 0.63 K。最終 u = 0.50",
+   "originalText": "行き過ぎ 0.63 K。最終 u = 0.50",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#2f9e44",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "TH_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 350,
+   "width": 320,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "TH_name",
+   "type": "text",
+   "x": 40,
+   "y": 370,
+   "width": 320,
+   "height": 40,
+   "text": "サーモスタット ±0.5 K",
+   "originalText": "サーモスタット ±0.5 K",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "TH_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 390,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#e8590c",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "TH_res_box",
+   "type": "rectangle",
+   "x": 472,
+   "y": 350,
+   "width": 488,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "TH_res",
+   "type": "text",
+   "x": 472,
+   "y": 370,
+   "width": 488,
+   "height": 40,
+   "text": "124 回切替。目標を 0.51 K 超える",
+   "originalText": "124 回切替。目標を 0.51 K 超える",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e8590c",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "MPC_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 460,
+   "width": 320,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffe3e3",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "MPC_name",
+   "type": "text",
+   "x": 40,
+   "y": 480,
+   "width": 320,
+   "height": 40,
+   "text": "1 ステップ MPC  dt = 10 s",
+   "originalText": "1 ステップ MPC  dt = 10 s",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "MPC_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 500,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#e03131",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "MPC_res_box",
+   "type": "rectangle",
+   "x": 472,
+   "y": 460,
+   "width": 488,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "MPC_res",
+   "type": "text",
+   "x": 472,
+   "y": 480,
+   "width": 488,
+   "height": 40,
+   "text": "8457 回切替。偏差は 0.008 K",
+   "originalText": "8457 回切替。偏差は 0.008 K",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "foot",
+   "type": "text",
+   "x": 40,
+   "y": 576,
+   "width": 920,
+   "height": 30,
+   "text": "数値は Python の計算（手元で実行）。実機の測定ではない",
+   "originalText": "数値は Python の計算（手元で実行）。実機の測定ではない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

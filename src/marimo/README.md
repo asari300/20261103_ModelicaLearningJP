@@ -7,6 +7,8 @@
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
 | [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
+| [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
+| [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [_common.py](_common.py) | 3 本が共有する部品（図のモジュールの定数の差し替え、omc の実行） |
 
 ## 開き方

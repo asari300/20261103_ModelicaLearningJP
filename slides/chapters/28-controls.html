@@ -1,17 +1,269 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28 PID・状態機械・MPC</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>28 PID・状態機械・MPC</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と変数</a></li><li><a href="#slide-3">構成とデータの流れ</a></li><li><a href="#slide-4">信号と境界条件</a></li><li><a href="#slide-5">実装と読解</a></li><li><a href="#slide-6">実行と期待結果</a></li><li><a href="#slide-7">比較・検証方法</a></li><li><a href="#slide-8">よくあるエラーと対処</a></li><li><a href="#slide-9">演習・ヒント</a></li><li><a href="#slide-10">解答・評価基準</a></li><li><a href="#slide-11">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>三種類の制御則と飽和時の安全な状態遷移を比較する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と変数"><h2>原理と変数</h2><p>偏差e=r−y [K]、u=Kp e+Ki∫e dt+Kd de/dt、uは0〜1。Kp[1/K]、Ki[1/(K s)]、Kd[s/K]。温度差は℃でもKでも同じだが絶対値の変換には273.15が要る。</p>
-</section><section class="slide" id="slide-3" aria-label="構成とデータの流れ"><h2>構成とデータの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  R[目標 r] --&gt; E[偏差] --&gt; C[PID / MPC / thermostat]
-  Y[測定 y] --&gt; E
-  C --&gt; S[範囲・鮮度] --&gt; P[模擬plant] --&gt; Y
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PID・オンオフ・1 ステップ MPC：同一プラントでの比較</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>PID・オンオフ・1 ステップ MPC：同一プラントでの比較</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: P 制御の定常偏差</a></li><li><a href="#slide-5">数値例 2: PI のステップ応答と飽和</a></li><li><a href="#slide-6">数値例 3: オンオフと 1 ステップ MPC の切替回数</a></li><li><a href="#slide-7">数値例 4: 同一プラントでの比較</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>PID の離散形を書き、P 制御の定常偏差を閉形式で求めて、コードの出力と照合できる。</li>
+<li>出力に上限があるとき、積分を止める PID と止めない PID の行き過ぎの差を数値で示せる。</li>
+<li>サーモスタットの幅と標本間隔が切替回数に、1 ステップ MPC の刻みが実効の幅に効くことを、同一のプラントで比べて説明できる。</li>
+</ul>
+<p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の一室モデルと、<a href="15-vclib.html">15 VCLib と VCLibPy：ヒートポンプの COP</a> の固定 COP=3。時間は 75 分。次は <a href="29-modbus.html">29 Modbus TCPとレジスタ</a>。実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>制御対象は 10 章と同じ一室で、操作量 u（0〜1、暖房の出力比）が最大 3000 W の熱を決める。目標 r との偏差 e = r - T を見て u を決める方式を 3 つ比べる。</p>
+<ul>
+<li>PID: u = Kp<em>e + Ki</em>∫e dt + Kd*de/dt を 0〜1 に収める [38]。</li>
+<li>サーモスタット: 下限以下でオン、上限以上でオフ、中間は前の状態を保つ。</li>
+<li>1 ステップ MPC: u = 0 と 1 の 2 候補それぞれで 1 刻み先の室温を予測し、目標に近い方を選ぶ [40]。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T, r, Tout</td>
+<td>室温、目標、外気温（<code>extended.PID</code> は -50〜100 の範囲だけ受けるので °C）</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>e</td>
+<td>偏差 r - T</td>
+<td>K</td>
+</tr>
+<tr>
+<td>u</td>
+<td>操作量</td>
+<td>無次元</td>
+</tr>
+<tr>
+<td>Qmax, C, G</td>
+<td>最大熱、熱容量、熱コンダクタンス</td>
+<td>W、J/K、W/K</td>
+</tr>
+<tr>
+<td>Kp, Ki, Kd</td>
+<td>ゲイン</td>
+<td>1/K、1/(K s)、s/K</td>
+</tr>
+<tr>
+<td>dt</td>
+<td>制御と模擬の刻み</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<p>離散形（<code>extended.PID</code>）は <code>u_k = clip(Kp*e_k + Ki*I_k + Kd*(e_k - e_{k-1})/dt)</code>、<code>I_k = I_{k-1} + e_k*dt</code>。初回の微分は 0。出力が上下の限界を外れているときは、偏差が限界から戻す向きの場合だけ <code>I</code> を更新する（条件つき積分）[38][39]。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>プラントは <code>C*dT/dt = G*(Tout - T) + Qmax*u</code>（各項 W）。</p>
+<ol>
+<li>P 制御（<code>u = Kp*(r - T)</code>、0〜1 の範囲内）を入れる: <code>C*dT/dt = G*(Tout - T) + Qmax*Kp*(r - T)</code>。</li>
+<li>定常は <code>dT/dt = 0</code>。<code>T = (G*Tout + Qmax*Kp*r)/(G + Qmax*Kp)</code>。</li>
+<li>偏差は <code>e = r - T = (r - Tout)/(1 + K_L)</code>、<code>K_L = Kp*Qmax/G</code>。K_L の単位は (1/K)*W/(W/K) = 1 で無次元。</li>
+<li>応答の時定数は <code>tau_cl = C/(G + Qmax*Kp) = tau/(1 + K_L)</code>。<code>tau = C/G</code>。</li>
+<li>PI 制御（Ki あり）は定常で e = 0 になり、必要な出力 <code>u = G*(r - Tout)/Qmax</code> を積分が保つ。偏差を r - T に変えて整理すると <code>tau*s^2 + (1 + a*Kp)*s + a*Ki = 0</code>、<code>a = Qmax/G</code>（K）。固有角周波数は <code>wn = sqrt(a*Ki/tau)</code>、減衰比は <code>zeta = (1 + a*Kp)/(2*tau*wn)</code>。</li>
+</ol>
+<p>5 は線形で出力が飽和しない範囲の近似で、PI の零点が行き過ぎを少し変える。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: P 制御の定常偏差"><h2>数値例 1: P 制御の定常偏差</h2><p><code>r = 20 °C</code>、<code>Tout = 5 °C</code>、<code>C = 1e6 J/K</code>、<code>G = 100 W/K</code>、<code>Qmax = 3000 W</code>、<code>Kp = 0.2 1/K</code>、初期 17 °C。</p>
+<ul>
+<li><code>tau = 1e6/100 = 10000 s</code>、<code>a = 3000/100 = 30 K</code>、<code>K_L = 0.2*3000/100 = 6</code>。</li>
+<li><code>e = (20 - 5)/(1 + 6) = 2.143 K</code>。室温は 17.86 °C で止まり、<code>u = 0.2*2.143 = 0.429</code>。</li>
+<li>20 °C を保つには <code>u = 100*(20 - 5)/3000 = 0.5</code> が要る。P 制御が出せる 0.429 との差が偏差になる。</li>
+<li><code>tau_cl = 10000/7 = 1428.6 s</code>。この時刻の室温は <code>17 + (17.86 - 17)*(1 - e^-1) = 17.54 °C</code>。</li>
+</ul>
+<p>結果の区分は「Python の計算（手元で実行）」。模擬は同じ式の前進オイラー（dt = 10 s）で、4 時間後の偏差は式と同じ 2.143 K、t = 1428.6 s の室温は 17.54 °C だった。下の表の模擬は 24 時間後。</p>
+<table>
+<thead>
+<tr>
+<th>Kp（1/K）</th>
+<th>0.1</th>
+<th>0.2</th>
+<th>0.5</th>
+<th>1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>式の偏差 K</td>
+<td>3.750</td>
+<td>2.143</td>
+<td>0.938</td>
+<td>0.484</td>
+</tr>
+<tr>
+<td>模擬の偏差 K</td>
+<td>3.750</td>
+<td>2.143</td>
+<td>0.938</td>
+<td>0.484</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: PI のステップ応答と飽和"><h2>数値例 2: PI のステップ応答と飽和</h2><p><code>Kp = 0.2</code>、<code>Ki = 2e-4 1/(K s)</code>（積分時間 <code>Kp/Ki = 1000 s</code>）、17 °C から 20 °C へのステップ。<code>wn = sqrt(30*2e-4/10000) = 7.75e-4 rad/s</code>、<code>zeta = 7/(2*10000*7.75e-4) = 0.45</code>。2 次系の近似の行き過ぎは約 20%。</p>
+<p>模擬では、ピークは 20.63 °C（行き過ぎ 0.63 K、ステップ 3 K の 21%）、最終の出力は 0.50、20 °C に初めて着くのが 2580 s、±0.1 K 以内に収まるのが 9690 s。近似と 1 ポイント違うのは零点のため。</p>
+<p>次に 5 °C（外気温）に冷えた部屋を 20 °C にする。偏差が大きく、<code>Kp*e = 3</code> が上限 1 を超えて出力が飽和し、積分が溜まる [39]。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>積分を止める（<code>extended.PID</code>）</th>
+<th>止めない（教材用の <code>PlainPID</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全開だった時間</td>
+<td>4060 s</td>
+<td>14400 s</td>
+</tr>
+<tr>
+<td>ピーク</td>
+<td>20.77 °C（0.77 K 超過）</td>
+<td>27.95 °C（7.95 K 超過）</td>
+</tr>
+<tr>
+<td>±0.1 K に収まる</td>
+<td>14510 s</td>
+<td>31850 s</td>
+</tr>
+</tbody>
+</table>
+<p>止めない方は 20 °C に着いた時点で <code>Ki*I = 9.2</code> で、上限 1 の 9 倍を超える。偏差が負になっても <code>u</code> は 1 のまま張り付き、積分が戻るまで加熱が続く。結果の区分は Python の計算（手元で実行）。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 3: オンオフと 1 ステップ MPC の切替回数"><h2>数値例 3: オンオフと 1 ステップ MPC の切替回数</h2><p>サーモスタット（目標 20 °C、半幅 0.5 K、初期 17 °C）の 24 時間の切替回数を、標本間隔と半幅で比べる。10 章の連続の解は 127 回で、RoomControl の記録もある。</p>
+<table>
+<thead>
+<tr>
+<th>標本間隔 s</th>
+<th>1</th>
+<th>10</th>
+<th>60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切替回数</td>
+<td>127</td>
+<td>124</td>
+<td>117</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>半幅 K</th>
+<th>0.25</th>
+<th>0.5</th>
+<th>1.0</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切替回数（10 s）</td>
+<td>242</td>
+<td>124</td>
+<td>63</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>標本間隔が 1 s なら 10 章の 127 回に一致する。間隔を広げると、帯の外へ出てから判定するまでの超過で周期が延び、回数が減る。半幅を半分にすると、回数はほぼ 2 倍になる。</p>
+<p><code>extended.mpc</code> は、室温 T で <code>T + dt*(gain*u - loss)</code> を u = 0, 1 について出し、目標との 2 乗誤差が小さい方を選ぶ。<code>gain = Qmax/C</code>、<code>loss = G*(T - Tout)/C</code>。T = 19.99 °C は次の温度が 19.975（オフ）と 20.005（オン）でオン、T = 20.00 °C は 19.985 と 20.015 の同点で 0 を選ぶ。切替への罰則が無いので、実効の半幅は <code>dt*Qmax/(2*C) = 0.015 K</code>。24 時間で 8457 回切り替わる。dt を 60 s にすると半幅は 0.090 K、切替は 1409 回。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 4: 同一プラントでの比較"><h2>数値例 4: 同一プラントでの比較</h2><p>同じ一室、同じ初期 17 °C、目標 20 °C、dt = 10 s、24 時間で 4 方式を比べる（P は Kp = 0.2、PI は Kp = 0.2・Ki = 2e-4、オンオフは半幅 0.5 K）。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>偏差の積分 K h</th>
+<th>熱量 kWh</th>
+<th>電力量 kWh</th>
+<th>ON 回数</th>
+<th>切替</th>
+<th>後半 12 h の最大偏差 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>51.77</td>
+<td>31.06</td>
+<td>10.35</td>
+<td>1</td>
+<td>0</td>
+<td>2.143</td>
+</tr>
+<tr>
+<td>PI</td>
+<td>1.69</td>
+<td>36.76</td>
+<td>12.25</td>
+<td>1</td>
+<td>0</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>サーモスタット</td>
+<td>6.73</td>
+<td>36.87</td>
+<td>12.29</td>
+<td>63</td>
+<td>124</td>
+<td>0.510</td>
+</tr>
+<tr>
+<td>1 ステップ MPC</td>
+<td>0.92</td>
+<td>36.76</td>
+<td>12.25</td>
+<td>4229</td>
+<td>8457</td>
+<td>0.008</td>
+</tr>
+</tbody>
+</table>
+<p>電力量は熱量を固定 COP=3 で割った値（<a href="15-vclib.html">15</a> 数値例 3）。定数で割るので方式の大小は変わらない。外気 5 °C で 20 °C を保つ損失 1500 W を 24 時間補う 36.0 kWh が熱量の目安で、PI・サーモスタット・MPC の差は 0.11 kWh しかない。P だけ 5.70 kWh 少ないのは、20 °C に届かないから。ON 回数は出力が 0 から正になった回数で、PID は最初の 1 回。結果の区分は Python の計算（手元で実行）。</p>
+</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  R[目標 r] --&gt; E[偏差 e]
+  T[室温 T] --&gt; E
+  E --&gt; PID[PID 連続 0 から 1]
+  T --&gt; TH[サーモスタット 0 か 1]
+  T --&gt; M[1 ステップ MPC 0 か 1]
+  PID --&gt; U[操作量 u]
+  TH --&gt; U
+  M --&gt; U
+  U --&gt; P[一室 C と G]
+  P --&gt; T
 </code></pre>
-<p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
-</section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>PIDは飽和を悪化させる積分更新を停止。Thermostatは下限以下でON、上限以上でOFF、中間は前状態維持。MPCは0/1候補から1刻み先偏差二乗が小さい方を選ぶ限定例。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/extended.py">PID等</a> の <code>PID</code>, <code>Thermostat</code>, <code>mpc</code>、<code>control_step</code> を読む。出力の上限は <code>PID(kp, ki, kd, out_max=1)</code> の <code>out_max</code> で渡せる（既定は 1。第36章の総合例は 6 kW で同じ <code>PID</code> を使う）。これは設備制御ではない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 -m unittest discover -s tests -p test_controls_extended.py -v</code>。飽和・手動・stale・状態とMPCを含む5件成功。</p>
-</section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>PIDはゲインや積分飽和、状態機械は切替頻度、MPCは予測モデル誤差に注意。各法を同一plant・初期条件・目標・刻みで比較し、追従誤差とON回数を別々に記録する。</p>
-</section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>測定値NaN、age&gt;10 s、未知modeはPID出力0。安全出力の0が実設備で安全とは限らないため、このコードを流用しない。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>下限19、上限21 ℃で18→20→22→20 ℃と変化。初期OFF時の状態は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/28-controls.md">追加演習</a>。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>1→1→0→0。境界内では前状態を保持し、チャタリングを抑える。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://specification.modelica.org/。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
+<p>3 方式は同じ室温を読み、同じ一室へ u を返す。PID は偏差を使い、サーモスタットは室温だけ、MPC は室温と一室の係数（gain と loss）を使う。一室は 10 章の RoomControl と同じ式の Python 版。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_controls_step.py
+python3 scripts/build_figures.py --check
+python3 -m unittest discover -s tests -p test_controls_extended.py -v
+</code></pre>
+<p>1 本目が <code>data/controls-step/</code> に CSV 8 本と SVG 2 本を作る。2 本目は作り直した結果を <code>data/</code> とバイト比較する。3 本目は PID・サーモスタット・MPC の既存の試験で、飽和・手動・古い測定・状態と MPC を含む 5 件が通る（手元で実行）。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見る。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/controls-step/step_response.svg" alt="4 方式のステップ応答。17 °C から 20 °C への室温。P は 17.86 °C で止まり、PI は 20.63 °C まで行き過ぎ、サーモスタットは帯の中で往復し、MPC は 20 °C を保つ" /></p>
+<p>横軸は時間（s）、縦軸は室温（°C）。破線の水平線が目標 20 °C。P は 17.86 °C で水平になり、PI は 20.63 °C で山をつくって 20 °C へ戻る。サーモスタットは 19.5〜20.5 °C を往復し、MPC は 1830 s で 20 °C に着いて動かない。</p>
+<p><img src="../../data/controls-step/windup.svg" alt="冷えた部屋からの立ち上がり。積分を止める PID は 20.77 °C まで、止めない PID は 27.95 °C まで行き過ぎる" /></p>
+<p>横軸は時間（s）、縦軸は室温（°C）。実線が積分を止める <code>extended.PID</code>、破線が止めない <code>PlainPID</code>。同じゲインで、積分が溜まったかどうかだけが違う。</p>
+<p>どちらも与えたプラントの模擬で、実機の測定ではない。結果の区分は「Python の計算（手元で実行）」。切替 127 回は 10 章の記録の転記（STATUS.md、S012）で、この章の実行ではない。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>P 制御だけで目標に届かない: 故障でなく定常偏差。確認: <code>(r - Tout)/(1 + Kp*Qmax/G)</code> と実際の偏差を比べる。Kp を上げると減るが、0 にはならない。</li>
+<li>冷えた状態からの立ち上がりで大きく行き過ぎる: 積分の溜まりすぎ。確認: 出力が上限に張り付いた時間と <code>Ki*I</code> の大きさ。<code>extended.PID</code> の <code>out_max</code> を使う。</li>
+<li>切替が多すぎる: 半幅が狭い、標本間隔が長い、MPC に切替の罰則が無い。確認: <code>thermostat_band.csv</code>、<code>thermostat_dt.csv</code>、<code>mpc_dt.csv</code>。</li>
+<li>PID の出力が 0 になる: 測定値が NaN、age が 10 s 超、未知の mode、温度が -50〜100 の外。0 は実設備で安全とは限らないので、このコードを流用しない。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/28-controls.md">演習 28</a> の「P 制御の偏差」「離散 PID の 1 刻み」「標本間隔と切替」「誤りの指摘」「飽和の読解」と、発展問題「MPC の刻み」の 6 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch28-controls-step.html">ch28-controls-step.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch28_controls_step.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。この章の制御則は Python で、室モデルの Modelica 版（RoomControl）の実行は 10 章のノートにあるので、ここには置かない。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>P 制御の偏差は <code>(r - Tout)/(1 + Kp*Qmax/G)</code>。積分が定常偏差を 0 にし、出力の上限を超える積分は止めないと大きく行き過ぎる。</li>
+<li>サーモスタットの切替は半幅にほぼ反比例し、標本間隔でも変わる。1 ステップ MPC は切替の罰則が無いと、1 刻みごとに切り替える。</li>
+<li>同一プラントでは熱量の差は小さく、違いは偏差と切替に出る。総合例（<a href="36-integrated-hvac.html">36</a>）の MPC は、電力の罰則を持つ連続値の 1 ステップ二次最小化で、この章の 0/1 の <code>mpc</code> とは別物。</li>
+</ul>
+<p>次は <a href="29-modbus.html">29 Modbus TCPとレジスタ</a> で、レジスタ越しの読み書きを扱う。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。</li>
+<li>理想化: 一室 1 点、外気温一定、外乱なし、前進オイラー（dt = 10 s）、出力の遅れとセンサ誤差なし。MPC の予測モデルはプラントと同じ式で、モデル誤差を扱っていない。実設備のチューニングには使えない。</li>
+<li>数値はすべて <code>src/Python/figures/fig_controls_step.py</code> の計算（手元で実行）。<code>PlainPID</code> は積分を止める条件だけを除いた教材用で、安全の検査を持たない。</li>
+<li>【未確認】: Åström・Murray の教科書 PDF（https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf）は取得したが、本文を読み取れなかった。有限制御集合の MPC の一次文献と、MPC に切替の罰則を入れる標準的な形は確かめていない。</li>
+<li>[38] <a href="https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller">PID controller（Wikipedia）</a>（確認日 2026-12-02 UTC。時間領域の式、離散形の積分の累積と微分の差分、P 制御の定常偏差、積分の溜まりの対策を確認。一般的な説明で一次の教科書ではない。要約モデル経由）。</li>
+<li>[39] <a href="https://en.wikipedia.org/wiki/Integral_windup">Integral windup（Wikipedia）</a>（確認日 2026-12-02 UTC。大きな設定値の変化と出力の飽和で積分が溜まり、行き過ぎを起こすこと、対策に積分の条件つき停止・上限・逆算があることを確認。要約モデル経由）。</li>
+<li>[40] <a href="https://en.wikipedia.org/wiki/Model_predictive_control">Model predictive control（Wikipedia）</a>（確認日 2026-12-02 UTC。有限の先読み区間を前へずらす「後退する区間の制御」を確認。有限制御集合と切替の罰則の記載は無かった。要約モデル経由）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="27-rumoca.html">前の章</a> <a href="29-modbus.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

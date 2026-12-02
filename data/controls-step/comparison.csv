@@ -1,0 +1,5 @@
+controller,iae_kh,heat_kwh,electric_kwh_cop3,on_count,switches,max_abs_dev_last12h_k
+P,51.77,31.06,10.35,1,0,2.143
+PI,1.69,36.76,12.25,1,0,0.000
+thermostat,6.73,36.87,12.29,63,124,0.510
+MPC,0.92,36.76,12.25,4229,8457,0.008
