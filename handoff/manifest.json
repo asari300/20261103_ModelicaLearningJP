@@ -1,6 +1,6 @@
 {
-  "git_base": "f4628744b996605bf81d4d8654a6f497ef21e904",
-  "created_utc": "2026-12-02T19:06:48.851229+00:00",
+  "git_base": "364ab5d84e053f8021a2b13cb65cf96ae35e431c",
+  "created_utc": "2026-12-02T19:26:24.893764+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -3364,8 +3364,8 @@
     },
     {
       "path": "doc/sessions/S095-review-fixes/\u89e3\u8aac\u66f8.md",
-      "size": 6479,
-      "sha256": "f995a42a8e8ddcd758cdfcb97253d3ea17fd2cea9e41423e89d7f5e94ff0347b"
+      "size": 7410,
+      "sha256": "7b690aeb06f6b1ff5cb7a47175bbb730392281618c3bbaaa2d545c2b2414bb99"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -4119,8 +4119,8 @@
     },
     {
       "path": "log/work/2026-12-03-s095-review-fixes.md",
-      "size": 5241,
-      "sha256": "62b43b3d5a50739d9005479868a916bf009552ff096353c6075401f749bfcf35"
+      "size": 7129,
+      "sha256": "5435301fd7f45d0a21a8b678c1b0763169a9d59c6a24914ee1f9e69921f286eb"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -4199,8 +4199,8 @@
     },
     {
       "path": "scripts/marimo_check.sh",
-      "size": 562,
-      "sha256": "a262a93cdba91a82508a290dae27cb60de60105a42a10b6e1a132c6241d364b1"
+      "size": 752,
+      "sha256": "8180528c3f2ec03f19eef00f28383c7d4c35d3e3b9dc1fc53b1628f09fdff2f1"
     },
     {
       "path": "scripts/render_excalidraw.py",
@@ -5303,6 +5303,11 @@
       "sha256": "c184904b7bd3a4ac1e1f24f22d4a4a71cea822157a4605cceaff12888bfcae9a"
     },
     {
+      "path": "tests/marimo_strict.py",
+      "size": 1953,
+      "sha256": "e9190ede485dfd24d1047505efc9192bd8798c5a0c6e2c5f9c26b1675f8fd363"
+    },
+    {
       "path": "tests/test_adapter_acceptance.py",
       "size": 1910,
       "sha256": "084eea22db9dabcc083786547f917061b2d21ffdce486eb71c2c74c50eb23b68"
@@ -5414,8 +5419,8 @@
     },
     {
       "path": "tests/test_marimo_common.py",
-      "size": 4427,
-      "sha256": "7c5fe739452938eaf1ff554156d0e6883eaacc2398208ca47067ca364bc25fc2"
+      "size": 3685,
+      "sha256": "16e51784287bee700690657549ad9fa755be2f3df0ad527f3b0728b5d4cacfe9"
     },
     {
       "path": "tests/test_marimo_notebooks.py",
