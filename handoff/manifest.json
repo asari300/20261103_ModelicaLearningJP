@@ -1,6 +1,6 @@
 {
-  "git_base": "a5ab542fb79f8e9f92e3e3427e591369c3379ea4",
-  "created_utc": "2026-12-02T20:30:10.269874+00:00",
+  "git_base": "df8d9ed79ebf205f9fb208b51dcf134af9c97de6",
+  "created_utc": "2026-12-02T20:59:30.060828+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -824,13 +824,13 @@
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.html",
-      "size": 63900,
-      "sha256": "262c258f54acc2d61c3aec786fde45d8e710ecec6806a2794b086ee265c61a95"
+      "size": 64332,
+      "sha256": "b88ca52a9df47f3ac97659863dba49dd4ee2528c72364cac1ce6d71591b2d68d"
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.src.html",
-      "size": 10259,
-      "sha256": "f82da1144319bc761463c317140c214ebd208be336e703829381238bb6416614"
+      "size": 10691,
+      "sha256": "14659d3c3e96f7098513209c845109478e814b8450346d8ab27b001721399398"
     },
     {
       "path": "book/figures/explainers/ch10-room-control-diagram.svg",
@@ -844,13 +844,13 @@
     },
     {
       "path": "book/figures/explainers/ch10-room-control.html",
-      "size": 62467,
-      "sha256": "052cc02025da23db7c927f55f84b6e382e0c7d0d033325fef496d6c15c62b55b"
+      "size": 62834,
+      "sha256": "0c5d05ce2b051ccfbbc68d5cfdc9e2971609adf02f3bed00ae137fc4163370a1"
     },
     {
       "path": "book/figures/explainers/ch10-room-control.src.html",
-      "size": 9024,
-      "sha256": "9aa30487e7629ff44f5354ca6870f3fa6ae8835601d4cb1b8e0a91d8e0c731ca"
+      "size": 9391,
+      "sha256": "1b97e46e0c8bf4d01ea3829a2ef7231bee3ec9e18ffae6a1470c7a05933d43ac"
     },
     {
       "path": "book/figures/explainers/ch11-pipe-heat-transport-diagram.svg",
@@ -1364,13 +1364,13 @@
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.html",
-      "size": 62976,
-      "sha256": "09795651e95555e336de2c3e9c890c21c07328ed1b65d409cb06cf9cbfaf6734"
+      "size": 63142,
+      "sha256": "64fa4fc33a866f03ca19e9c0d81e68ce531ba2ab294c0f04da2d787f522b6a5b"
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.src.html",
-      "size": 8445,
-      "sha256": "61b287b5cae6709b2a262dc2912a82fa13e6711fc1d82d8228f0a0d64598c208"
+      "size": 8611,
+      "sha256": "dd1f5875a0a2b4ce076e6f123e7a569b73c9a6d4985f557b8fb0682e11d5a213"
     },
     {
       "path": "book/glossary.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 111319,
-      "sha256": "b303cda718267192f348561f69945e059e1771d96a556a78d5a87c2f48907461"
+      "size": 111915,
+      "sha256": "5bc72c986f4a746ca2eddc06518c56414e8e1dd9df77a3bc89b81b27f734238c"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 66503,
-      "sha256": "2c8925e9a0526a711f9632214f71e1771cdc240e8d43ecdcfa334a22820e200e"
+      "size": 67503,
+      "sha256": "3c80c60ccf32e067ddd6be7ece65a4bc67c368767008f92cd74aedd2c09aa625"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3398,6 +3398,16 @@
       "sha256": "f183ada33f173935bd49f963f1681a371757f809ba843427f1487f4ec36bd72f"
     },
     {
+      "path": "doc/sessions/S100-explainers-visual-check/slides.html",
+      "size": 5127,
+      "sha256": "61cf778ec3679aadc291654be2b4fd8a269616753e7cb0bd7895657445e27c6a"
+    },
+    {
+      "path": "doc/sessions/S100-explainers-visual-check/\u89e3\u8aac\u66f8.md",
+      "size": 18146,
+      "sha256": "47471f02a80295a5ada4dd7515af81c9fa072a61531872cf8ede8cebf80044c9"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4176,6 +4186,11 @@
       "path": "log/work/2026-12-03-s099-review-fixes-2.md",
       "size": 5136,
       "sha256": "cc409281dec86fbe20ade9c599c6a1f52053ca793c2621f5803e4ddc4692acb6"
+    },
+    {
+      "path": "log/work/2026-12-03-s100-explainers-visual-check.md",
+      "size": 5726,
+      "sha256": "88974a6c549f4d513d36a3e5d85513bef1d252f610f410a8c19f70a06a7883ea"
     },
     {
       "path": "log/work/_TEMPLATE.md",
