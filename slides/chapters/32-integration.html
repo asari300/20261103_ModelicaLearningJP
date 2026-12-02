@@ -3,12 +3,12 @@
 <li>記録した閉ループ（360 行、10 s 刻み）から、シミュレーション時刻が <code>doStep</code> でだけ進むことと、壁時計との違いを数字で示せる。</li>
 <li>測定の年齢が 10 s を超えると PID が 0 W を返す条件を、遅れた刻みの例で説明し、結果の区分（記録の再読み・合成の条件・未実行）を書き分けられる。</li>
 </ul>
-<p>前提は <a href="28-controls.html">28 PID・オンオフ・1 ステップ MPC</a> の PID の <code>age</code> と安全出力、<a href="20-fmi.html">20 FMIとFMUの境界</a>、<a href="22-python-fmu.html">22 PythonによるFMU実行</a>。時間は 45 分。同じ熱 FMU の 1 刻みを前進オイラーと比べる数値は <a href="36-integrated-hvac.html">36 章</a>の数値例 6 にあり、ここでは繰り返さない。この章は 36 章の閉ループを、FMU・制御・通信の側から読み直す。実設備には接続しない。</p>
+<p>前提は <a href="28-controls.html">28 PID・オンオフ・1 ステップ MPC</a> の PID の <code>age</code> と安全出力、<a href="20-fmi.html">20 FMIとFMUの境界</a>、<a href="22-python-fmu.html">22 PythonによるFMU実行</a>。時間は 45 分。同じ熱 FMU の 1 刻みを陽 Euler と比べる数値は <a href="36-integrated-hvac.html">36 章</a>の数値例 6 にあり、ここでは繰り返さない。この章は 36 章の閉ループを、FMU・制御・通信の側から読み直す。実設備には接続しない。</p>
 </section><section class="slide" id="slide-2" aria-label="原理と用語"><h2>原理と用語</h2><p>統合とは、道具をつなぐ前に、何が時間を進め、何が値を運び、何が止めるかを分けること。この章の閉ループは 3 つの部品でできている。</p>
 <ul>
 <li>熱 FMU（プラント）: 外気 TEnv（K）と熱入力 Q（W）を受け、室温 T（K）を返す。時刻は呼び出し側が与える。</li>
 <li>変換と PID: T を ℃ に直して PID に渡し、0〜1 の出力に 100 W を掛ける。測定が古い・範囲外なら 0 を返す。</li>
-<li>通信: 実機の値を運ぶ層（29〜31 章）。この章ではループバックとモックだけで、記録の閉ループには入っていない。</li>
+<li>通信: 実機の値を運ぶ層（29〜31 章）。この章では loopback とモックだけで、記録の閉ループには入っていない。</li>
 </ul>
 <p>部品どうしは単位・範囲・時刻の取り決め（契約）だけでつなぐ。PID は FMU の式を知らず、FMU は PID の中身を知らない。そのため PID は記録した温度だけで再実行でき（数値例 1）、FMU は別の制御器とも組める。</p>
 <p>時計は 3 つある。</p>
@@ -23,12 +23,12 @@
 <tbody>
 <tr>
 <td>シミュレーション時刻</td>
-<td>呼び出し側。FMI 2 の <code>fmi2DoStep</code> は、呼び出し側が通信点を決め、刻みは 0 より大きく、各刻みの終わりまで正確に進める [11]</td>
+<td>呼び出し側。FMI 2 の <code>fmi2DoStep</code> は、呼び出し側が通信点を決め、刻みは 0 より大きく、各刻みの終わりまで正確に進める [62]</td>
 <td>0〜3600 s、10 s 刻み、360 回</td>
 </tr>
 <tr>
 <td>壁時計</td>
-<td>OS。Python の <code>time.monotonic()</code> は戻らず、2 回の差だけが意味を持つ [23]</td>
+<td>OS。Python の <code>time.monotonic()</code> は戻らず、2 回の差だけが意味を持つ [63]</td>
 <td>記録の実行では測っていない</td>
 </tr>
 <tr>
@@ -59,7 +59,7 @@
 </tr>
 <tr>
 <td>C、G</td>
-<td>熱容量 1000、熱貫流 10</td>
+<td>熱容量 1000、熱コンダクタンス 10</td>
 <td>J/K、W/K</td>
 </tr>
 <tr>
@@ -183,7 +183,7 @@ python3 -m unittest tests.test_controls_learning tests.test_controls_extended -v
 <li>数値は <code>data/thermal-native/thermal_closed_loop.csv</code>（2026-11-06 の記録、読むだけ）と <code>src/Python/figures/fig_integration_clock.py</code> の計算（手元で実行）。</li>
 <li>未実行: 今回の FMU のビルドと閉ループ、実際の壁時計での実行、実機、HIL、実時間の期限の保証。</li>
 <li>【未確認】: CVODE 版の 0.0127 K の原因（入力を切り替えても積分器を初期化し直していないためと推定）。FMI 2 の仕様の他の節（<code>fmi2DoStep</code> の返す状態など）は読んでいない。</li>
-<li>[11] <a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc">FMI 2.0.5 の Co-Simulation API（<code>fmi2DoStep</code>）</a>（確認日 2026-12-02 UTC。通信点は呼び出し側が決め、刻みは 0 より大きく、<code>fmi2DoStep</code> は各刻みの終わりまで正確に進める。ファイルの本文を取得して確認。この節に壁時計の語は無い）。</li>
-<li>[23] <a href="https://docs.python.org/3/library/time.html">time — Time access and conversions（Python 3 文書）</a>（確認日 2026-12-02 UTC。<code>time.monotonic()</code> は戻らない時計で、システム時計の更新に影響されず、基準点は未定義で、2 回の差だけが有効。要約モデル経由）。</li>
+<li>[62] <a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc">FMI 2.0.5 の Co-Simulation API（<code>fmi2DoStep</code>）</a>（確認日 2026-12-02 UTC。通信点は呼び出し側が決め、刻みは 0 より大きく、<code>fmi2DoStep</code> は各刻みの終わりまで正確に進める。ファイルの本文を取得して確認。この節に壁時計の語は無い）。</li>
+<li>[63] <a href="https://docs.python.org/3/library/time.html">time — Time access and conversions（Python 3 文書）</a>（確認日 2026-12-02 UTC。<code>time.monotonic()</code> は戻らない時計で、システム時計の更新に影響されず、基準点は未定義で、2 回の差だけが有効。要約モデル経由）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="31-knx.html">前の章</a> <a href="33-validation.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

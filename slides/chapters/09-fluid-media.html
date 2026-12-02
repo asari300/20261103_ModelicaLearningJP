@@ -115,10 +115,10 @@ python3 -m unittest tests.test_book_figures -v
 <li>層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化で、実設計の値ではない。</li>
 <li>手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.0.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。</li>
 <li>MSL 4.0.0 の <code>ConstantPropertyLiquidWater</code> は rho=995.586 kg/m3、mu=1.0e-3 Pa s（<code>Media/Water/package.mo:52-53</code>）、<code>StaticPipe</code> の粗さの既定値は 2.5e-5 m（<code>Fluid/Pipes.mo:244</code>）。</li>
-<li>[1] <a href="https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html">Modelica.Fluid Users Guide</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
-<li>[2] <a href="https://doi.org/10.1680/ijoti.1939.13150">Colebrook 1939</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
-<li>[3] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo">MSL 4.0.0 Media/Water</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
-<li>[4] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo">MSL 4.0.0 Fluid/Pipes</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
-<li>[5] <a href="../../doc/reports/STATUS.md">STATUS.md</a> の FluidCircuit の行（14.6 kg/s）。</li>
+<li>[53] <a href="https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html">Modelica.Fluid Users Guide</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
+<li>[54] <a href="https://doi.org/10.1680/ijoti.1939.13150">Colebrook 1939</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
+<li>[55] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo">MSL 4.0.0 Media/Water</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
+<li>[56] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo">MSL 4.0.0 Fluid/Pipes</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
+<li>記録（番号なし）: <a href="../../doc/reports/STATUS.md">STATUS.md</a> の FluidCircuit の行（14.6 kg/s）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="08-basic-models.html">前の章</a> <a href="10-building-thermal.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

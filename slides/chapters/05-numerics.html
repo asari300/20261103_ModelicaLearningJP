@@ -226,7 +226,7 @@ python3 scripts/build_figures.py --check
 <li>確認日: 2026-12-02。Python 3.12.3 で実行（手元）。</li>
 <li>理想化: R = C = V = 1 の RC と <code>der(x)=-1000*x</code> の 2 つだけ。非線形の方程式、可変刻みのソルバ、イベントを含む系の誤差は扱いません。数値はこの設定の値で、他のモデルへの精度保証ではありません。</li>
 <li>【未確認】: CI の RC の 2.72e-6 V を得た積分法と許容誤差は記録に無い。OpenModelica の既定の積分法の版ごとの違い（利用者の手引きは「既定は auto で、DASSL は 1.27 までの既定」と読める記述があるが、1.27.2 の既定は確かめていない）。</li>
-<li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（旧章から。式と方程式の定義）。</li>
+<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（旧章から。式と方程式の定義）。</li>
 <li>[44] <a href="https://en.wikipedia.org/wiki/Euler_method">Euler method（Wikipedia）</a>（確認日 2026-12-02 UTC。局所誤差が h の 2 乗、大域誤差が h に比例し 1 次の方法であること。試験方程式の安定領域は |z+1| ≤ 1（z = hk）。ページは非厳密不等号で、本文の <code>|g|&lt;1</code> は減衰する側。要約モデル経由）。</li>
 <li>[45] <a href="https://en.wikipedia.org/wiki/Stiff_equation">Stiff equation（Wikipedia）</a>（確認日 2026-12-02 UTC。「剛性の方程式は陽解法が効かない問題」、陰 Euler だけが効率よく扱えること。要約モデル経由）。</li>
 <li>[46] <a href="https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations">Differential-algebraic system of equations（Wikipedia）</a>（確認日 2026-12-02 UTC。微分 index は ODE にするために拘束を微分する回数、初期条件は方程式の解でなければならないこと。要約モデル経由）。</li>
