@@ -51,3 +51,12 @@ S094 のレビュー（`log/review/2026-12-03-s094-book-review.md`）の指摘�
 
 - 判断待ち: M2 の全体、L3・L4・L5、Q1〜Q3。解説書の「次回」に 1 行ずつ。
 - 実 Modelica の成功は CI の `openmodelica` ジョブの最後の step で見る。ESI の deb の保存は CI の `precice-openfoam` ジョブで見る。いずれも手元では代役・偽の archives までで、CI では未実行。
+
+## 追補: main の CI の失敗と直し（run 46948836594）
+
+- 失敗: S095 を main に入れた run 46948836594（main 56bc2c0）で、core・fmi・protocols・browser が落ちた。ログは `CORE: PASS=247 FAIL=0 SKIP=1` のあと exit code 1。
+- 原因: `scripts/validate_all.py` は core の群に skip が 1 件でもあると失敗にする。`tests/test_marimo_common.py` の STRICT のノートの試験が「marimo が無ければ skip」で、core（marimo の無い環境）で skip になった。
+- 気づけなかった理由: 手元で指定の試験モジュールだけを回し（`.venv-marimo` でも別に回した）、core の群の全体（`validate_all.py`）を回さなかったので、skip の扱いを見落とした。今回、手元で `validate_all.py` を回して `SKIP=1`・終了コード 1 を再現した。
+- 直し: STRICT のノートの試験を `tests/marimo_strict.py`（`test_` で始めず、どの群にも入れない。`browser_ui.py` と同じ流儀）に移し、`scripts/marimo_check.sh` が `.venv-marimo` で動かす（CI の `marimo` ジョブと `openmodelica` ジョブの最後の step が通る）。代役の omc が `run_modelica` を失敗させる試験 6 件は core に残した。skip を成功扱いにする変更は入れていない。
+- 移した試験の見直し: 代役の CSV が `v` の列を持たず、旧コードでも別の理由（KeyError）で落ちて試験が空振りしていたので、代役が RC の解析解を書くようにし、「止まった実行で落ちる」「完全な実行では通る」の 2 件にした。旧コード（97d0d1c の `_common.py`）に戻すと前者が落ちることを確認した。
+- 結果: `validate_all.py`（core）は `PASS=247 FAIL=0 SKIP=0`、終了コード 0。`.venv-marimo` で `tests.marimo_strict` 2 件 OK、`marimo_check.sh` 完走。
