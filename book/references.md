@@ -1,6 +1,6 @@
 # 出典と調査地図
 
-2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[194]・[200]〜[203]・[210]〜[219]・[220]〜[223] で、下の「本編の章で足した出典」と「第 2 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+2026-11-05 UTC に各出典本文または提供 API を取得した。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[194]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[306]（旧番号の [30]〜[37] も）で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -23,8 +23,8 @@
 [4] https://api.github.com/repos/ClaRaLibrary/ClaRa — ClaRa
 [5] https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md — VCLibPy
 [6] https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md — Chemical
-[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim（[121] と同じ文書）
-[8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca
+[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim（[121] と同じ文書。16・17・18 章）
+[8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca（27 章）
 [9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST
 [10] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md — MSL（[120] と同じ文書）
 [11] https://fmi-standard.org — FMI
@@ -68,7 +68,7 @@
 [59] https://en.wikipedia.org/wiki/Rankine_cycle — Rankine cycle（Wikipedia）（14 章）
 [60] https://en.wikipedia.org/wiki/Coefficient_of_performance — Coefficient of performance（Wikipedia）（15 章）
 [61] https://github.com/RWTH-EBC/X-HD — RWTH-EBC/X-HD（GitHub）（15 章）
-[62] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc — FMI 2.0.5 Co-Simulation API（fmi2DoStep）（32 章）
+[62] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc — FMI 2.0.5 Co-Simulation API（fmi2DoStep）（20・21・22・25・32 章。23 章は 22 章の取得を引く）
 [63] https://docs.python.org/3/library/time.html — time — Time access and conversions（Python 3 文書）（32 章）
 
 取得したが本文を読めなかったもの（番号なし。本文の根拠にしていない）:
@@ -99,7 +99,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 ### 17 章が引く旧番号 [23]〜[27]
 
-`sources-research.json` にあり、これまで本ファイルに無かった。同じ番号で載せる（確認日 2026-11-05、要旨のみ）。[28]〜[37] は 16・18・19・34・35 章が引くもので、本ファイルには載せていない（`sources-research.json` を見よ）。
+`sources-research.json` にあり、これまで本ファイルに無かった。同じ番号で載せる（確認日 2026-11-05、要旨のみ）。[28]〜[29] は本ファイルに載せていない（[28] は [123] と同じ文書で、[29] はどの章も引かない）。[30]〜[37] は 18・19・34 章が引くので、S093 が「第 3 波の章で足した出典」に同じ番号で載せた。
 
 [23] https://raw.githubusercontent.com/modelica-3rdparty/PowerSystems/master/README.md — PowerSystems README（17 章）
 [24] https://raw.githubusercontent.com/DLR-VSDC/VDCWorkbench/main/README.md — VDCWorkbench README（17 章）
@@ -109,7 +109,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 ### 12・13・16 章（建築設備のライブラリ）
 
-[28] は `sources-research.json` の番号で、`references.md` には載せていない（[123] と同じ文書）。
+[28] は `sources-research.json` の番号で、`references.md` には載せていない（[123] と同じ文書）。[29] はどの章も引かない。
 
 [70] https://ibpsa.github.io/project1 — IBPSA Project 1（12 章）
 [71] https://github.com/ibpsa/modelica-ibpsa/wiki/Workflow-for-code-changes — IBPSA wiki: Workflow for code changes（12 章）
@@ -150,7 +150,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 ### 20・21・22・25 章（FMI と連成）
 
 [130] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc — FMI 2.0.5 概要（21 章。[170] と同じ文書）
-[131] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（21 章。[171] と同じ文書）
+[131] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（21 章。[171]・[271] と同じ文書）
 [132] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc — FMI 2.0.5 Co-Simulation のスキーマ（21 章。[173]・[140] と同じ文書）
 [133] https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html — OpenModelica 利用者の手引き v1.26.0（FMI）（21 章）
 [134] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html — OpenModelica 利用者の手引き（開発版、FMI）（21 章）
@@ -158,17 +158,17 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 [141] https://precice.org/docs/configuration/basics/coupling/ — preCICE の結合の設定（25 章）
 [142] https://arxiv.org/abs/1702.00686 — Gomes ほか、Co-simulation: State of the Art（arXiv）（25 章）
 [160] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_2_common_schema.adoc — FMI 2.0.5 共通スキーマ（22 章。[172] と同じ文書）
-[161] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc — FMI 2.0.5 共通 API（22 章）
+[161] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc — FMI 2.0.5 共通 API（22 章。[234] と同じ文書）
 [162] https://github.com/CATIA-Systems/FMPy/blob/v0.3.26/src/fmpy/simulation.py — FMPy 0.3.26 simulation.py（22 章）
-[164] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（22 章。[177] と同じ文書）
+[164] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（22 章。[177] と同じ文書。[272] は同じリリースの API の JSON）
 [170] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc — FMI 2.0.5 概要（20 章。[130] と同じ文書）
-[171] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（20 章。[131] と同じ文書）
+[171] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（20 章。[131]・[271] と同じ文書）
 [172] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_2_common_schema.adoc — FMI 2.0.5 共通スキーマ（20 章。[160] と同じ文書）
 [173] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc — FMI 2.0.5 Co-Simulation のスキーマ（20 章。[132]・[140] と同じ文書）
 [174] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/3_2_model_exchange_api.adoc — FMI 2.0.5 Model Exchange API（20 章）
 [175] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_1_co-simulation_math.adoc — FMI 2.0.5 Co-Simulation の数式（20 章）
 [176] https://fmi-standard.org/docs/3.0.2/ — FMI 3.0.2（20 章）
-[177] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（20 章。[164] と同じ文書）
+[177] https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42 — Reference FMUs v0.0.42（リリース）（20 章。[164] と同じ文書。[272] は同じリリースの API の JSON）
 
 ### 03・04・06・07・02 章（言語入門と環境）と 17 章の MSL のファイル
 
@@ -202,5 +202,67 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 [219] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Blocks/Logical.mo — MSL v4.1.0 Blocks/Logical.mo（07 章）
 [220] https://mise.jdx.dev/dev-tools/mise-lock.html — mise: mise.lock（02 章）
 [221] https://mise.jdx.dev/tasks/ — mise: tasks（02 章）
-[222] https://openmodelica.org/download/download-linux/ — OpenModelica: Linux（02 章）
+[222] https://openmodelica.org/download/download-linux/ — OpenModelica: Linux（02・19 章）
 [223] https://docs.marimo.io/getting_started/installation/ — marimo: Installation（02 章）
+
+## 第 3 波の章で足した出典
+
+S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
+
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[307] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
+- 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
+
+### 23・24・26・27 章（Rust・SSP・OpenFOAM・Rumoca）
+
+[230] https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html — The Rust Programming Language: What is Ownership?（23 章）
+[231] https://doc.rust-lang.org/book/ch15-03-drop.html — The Rust Programming Language: Drop（23 章）
+[232] https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html — The Rust Programming Language: Unsafe Rust（23 章）
+[233] https://doc.rust-lang.org/reference/destructors.html — The Rust Reference: Destructors（23 章）
+[234] https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc — FMI 2.0.5 共通 API（2_1_common_api.adoc）（23 章。[161] と同じ文書）
+[235] https://man7.org/linux/man-pages/man3/dlclose.3.html — dlclose(3)（Linux man-pages）（23 章。要旨のみ）
+[240] https://openfoam.org/release/12/ — OpenFOAM Foundation: OpenFOAM v12 リリース（26 章。要旨のみ）
+[241] https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure — OpenFOAM v12 User Guide: Case file structure（26 章。要旨のみ）
+[242] https://github.com/precice/openfoam-adapter/releases/tag/v1.4.0 — preCICE openfoam-adapter v1.4.0 リリース（26 章）
+[250] https://github.com/modelica/ssp-standard/blob/v2.0/docs/3___packaging.adoc — SSP 2.0: Packaging（3___packaging.adoc）（24 章）
+[251] https://github.com/modelica/ssp-standard/blob/v2.0/docs/5___ssd.adoc — SSP 2.0: System Structure Description（5___ssd.adoc）（24 章）
+[252] https://github.com/modelica/ssp-standard/blob/v2.0/docs/7___ssm.adoc — SSP 2.0: System Structure Parameter Mapping（7___ssm.adoc）（24 章）
+[253] https://github.com/modelica/ssp-standard/blob/v2.0/docs/1___overview.adoc — SSP 2.0: Overview（1___overview.adoc）（24 章）
+
+### 35・19・18 章（配布・版の年表・FOSSEE）
+
+[260] https://github.com/CogniPilot/rumoca/releases — Rumoca のリリース（CogniPilot/rumoca）（19・27 章）
+[270] https://csrc.nist.gov/pubs/fips/180-4/upd1/final — NIST FIPS 180-4（Secure Hash Standard）（35 章。要旨のみ）
+[271] https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc — FMI 2.0.5 FMU の配布（2_3_fmu_distribution.adoc）（35 章。[131]・[171] と同じ文書）
+[272] https://api.github.com/repos/modelica/Reference-FMUs/releases/tags/v0.0.42 — Reference-FMUs v0.0.42 のリリース（GitHub API）（35 章。[164]・[177] と同じリリース（URL は API の JSON で別））
+[273] https://docs.python.org/3/library/zipfile.html — Python: zipfile（35 章）
+[274] https://docs.github.com/en/actions/reference/security/secure-use — GitHub Docs: Secure use reference（35 章）
+[275] https://openmodelica.org/news/january-27-2026-new-gpg-key/ — OpenModelica: New GPG key（2026-01-27）（35 章）
+[280] https://specification.modelica.org/ — Modelica Specification（版の一覧）（19 章）
+[281] https://github.com/modelica/ModelicaSpecification/releases — ModelicaSpecification のリリース（19 章）
+[282] https://github.com/modelica/ModelicaStandardLibrary/releases — ModelicaStandardLibrary のリリース（19 章）
+[283] https://fmi-standard.org/news/ — FMI standard: News（19 章）
+[284] https://ssp-standard.org/news/ — SSP standard: News（19 章）
+[285] https://github.com/OpenModelica/OpenModelica/releases — OpenModelica のリリース（GitHub）（19 章）
+[286] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html — OpenModelica User’s Guide: OMEdit（19 章）
+[287] https://modelica.org/tools/ — Modelica Association: Tools（19 章）
+[300] https://fossee.in/ — FOSSEE（18 章）
+[301] https://om.fossee.in/ — FOSSEE OpenModelica（18 章）
+[302] https://om.fossee.in/spoken-tutorial — FOSSEE OpenModelica: Spoken Tutorial（18 章）
+[303] https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English — Spoken Tutorial: OpenModelica の検索結果（18 章。要旨のみ（`curl` は 403））
+[304] https://om.fossee.in/chemical/flowsheeting-project — FOSSEE OpenModelica: Flowsheeting Project（18 章）
+[305] https://omchemsim.readthedocs.io/en/latest/license.html — OMChemSim docs: License（18 章）
+[306] https://om.fossee.in/textbook-companion/textbook-run/5 — FOSSEE Textbook Companion: textbook-run 5（18 章）
+
+### 旧番号 [30]〜[37]（18・19・34 章）
+
+`sources-research.json` にあり、これまで本ファイルに無かった。同じ番号で載せる（取得の方法と確認日は 18・19・34 章が 2026-12-03 に取り直した記録で、`sources-book.json` の `existing_numbers_rechecked`）。
+
+[30] https://ep.liu.se/en/conference-issue.aspx?issue=124&series=ecp — 2016 Japanese Modelica Conference の会議録（目次）（34 章）
+[31] https://elib.dlr.de/222189/ — DLR VDCWorkbench 2025 の論文（34 章）
+[32] https://ep.liu.se/en/conference-article.aspx?series=ecp&issue=124&Article_No=1 — EXEDY 2016 の論文（Yamakaji）（34 章）
+[33] https://www.modelon.com/open-source/ — Modelon open source（19 章）
+[34] https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf — Modelon 2020 年の報告（19 章）
+[35] https://om.fossee.in/textbook-companion/completed-books — FOSSEE OpenModelica Completed Books（18 章）
+[36] https://om.fossee.in/textbook-companion-project — FOSSEE Textbook Companion Project（18 章）
+[37] https://om.fossee.in/resources — FOSSEE OpenModelica Resources（18 章）

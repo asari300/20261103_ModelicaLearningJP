@@ -173,7 +173,7 @@ command -v omc
 </tr>
 </tbody>
 </table>
-</section><section class="slide" id="slide-9" aria-label="OpenModelica と notebook の入れ方"><h2>OpenModelica と notebook の入れ方</h2><p>OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は <code>omc=1.27.2-1</code> を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示していて、1.27.2 の入手の状況は【未確認】です。Windows と macOS の手順は書きません。IDE の OMEdit は <a href="19-ide-history.html">19</a> に任せます。</p>
+</section><section class="slide" id="slide-9" aria-label="OpenModelica と notebook の入れ方"><h2>OpenModelica と notebook の入れ方</h2><p>OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は <code>omc=1.27.2-1</code> を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示しますが、GitHub には 1.27.2 の正式リリース（2026-10-30）があります（<a href="19-ide-history.html">19</a> の年表）。Windows と macOS の手順は書きません。IDE の OMEdit は <a href="19-ide-history.html">19</a> に任せます。</p>
 <p>図解とノートの開き方は <a href="01-learning-path.html">01</a> にあります。依存の入れ方だけ書くと、<code>mise run marimo:check</code> が Python 3.12 の <code>.venv-marimo</code> を作り、<code>requirements-marimo.txt</code> の 24 を入れて、ノートを検査して実行します [223]。このタスクは <code>omc</code> を動かしません。</p>
 </section><section class="slide" id="slide-10" aria-label="検証の約束"><h2>検証の約束</h2><p>結果は 4 つに分けて書きます。「実行した」はその場で動かしたもの、「合成 fixture」は作った入力での試験、「loopback」は同じ機械の中の通信、「未実行」は動かしていないものです。Python の成功を、実 FMU・実 CFD・実機の成功の代わりにしません。この教材の通信の例は loopback だけで、実機は接続していません。OpenModelica の実行は CI の記録で、手元の <code>omc</code> の結果と区別して書きます。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
@@ -193,7 +193,7 @@ command -v omc
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。数は <code>mise.toml</code>・<code>mise.lock</code>・<code>ci.yml</code>・要求ファイルを読んだ値です。</li>
 <li>版: CI は Ubuntu 24.04、Python 3.12、OpenModelica 1.27.2。</li>
-<li>【未確認】: Windows・macOS で動くか。<code>mise.lock</code> に両方の取得先が載る道具はあるが、動作は確かめていません。OpenModelica 1.27.2 の配布元での入手の状況。</li>
+<li>【未確認】: Windows・macOS で動くか。<code>mise.lock</code> に両方の取得先が載る道具はあるが、動作は確かめていません。</li>
 <li>[220] <a href="https://mise.jdx.dev/dev-tools/mise-lock.html">mise.lock</a>（2026-12-02 UTC。<code>lockfile = true</code> と <code>install --locked</code>。要約モデル経由）。</li>
 <li>[221] <a href="https://mise.jdx.dev/tasks/">mise tasks</a>（同。<code>[tasks.名前]</code> と <code>mise run</code>。要約モデル経由）。</li>
 <li>[222] <a href="https://openmodelica.org/download/download-linux/">OpenModelica Linux</a>（同。apt の手順と版の表示。要約モデル経由）。</li>

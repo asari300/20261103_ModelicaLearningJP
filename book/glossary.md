@@ -144,3 +144,37 @@
 - **lockfile（`mise.lock`）**：解決した正確な版と取得先・チェックサムの記録。`mise install --locked` はこれに無い版を解決しない（02 章）。
 - **`.venv`**：`python3 -m venv` で作る Python の環境。core は `.venv`、marimo は `.venv-marimo`（Python 3.12）、ブラウザの試験は `.venv-browser`（02 章）。
 - **合成 fixture・loopback**：結果の区分。作った入力で試したものと、同じ機械の中で通信したもの。実機・実 CFD の成功の代わりにしない（02 章）。
+
+## 第 3 波の章で足した用語（S093 で統合）
+
+括弧は初出の章。意味と数値は各章の本文が正で、ここは索引。
+
+- **FFI（foreign function interface）**：ある言語から別の言語（ここでは Rust から C）の関数を呼ぶ仕組み。Rust は `extern "C"` で関数の名前と型を宣言し、呼び出しを `unsafe` に入れる（23 章）。
+- **`unsafe`**：コンパイラが確かめない約束を、書き手が守ると宣言する印。FFI の呼び出しと、関数ポインタへの `transmute` は `unsafe` の中に置く。借用検査などの他の検査は外側で通常どおり働く（23 章）。
+- **`Drop`**：値が破棄されるときに Rust が自動で呼ぶ処理の定義。ローカル変数は宣言の逆順に破棄される。この教材の例では、`Instance` が `fmi2FreeInstance`、`Library` が `dlclose` を呼ぶ（23 章）。
+- **共有ライブラリの読み込み（`dlopen`・`dlsym`・`dlclose`）**：Linux で共有ライブラリを開き、名前から関数を探し、閉じる C の関数。FMU の `binaries/linux64/*.so` を開く。閉じると FMU の関数を呼べなくなるので、インスタンスの解放が先（23 章）。
+- **`fmi2Status`**：FMI 2 の関数が返す結果。0 が OK、1 が警告、2 が discard、3 が error、4 が fatal、5 が pending。この教材の Rust は 0 と 1 だけを成功として扱う（23 章）。
+- **SSP（System Structure and Parameterization）**：複数の部品（主に FMU）のつなぎ方とパラメータを、道具に依らずに運ぶ規格。構造は `.ssd`、パラメータの値は `.ssv`、名前の対応づけは `.ssm` に XML で書き、FMU などと一緒に ZIP（`.ssp`）にする（24 章）。
+- **SSD（System Structure Description）**：SSP の中心の XML。System の中に Component（部品。`source` で FMU を指す）、Connector（FMU の変数に対応する端子）、Connection（2 つのコネクタの接続）、ParameterBinding を持つ。ZIP のルートに `SystemStructure.ssd` を必ず置く（24 章）。
+- **ParameterBinding・SSV・SSM**：ParameterBinding は部品にパラメータの集合（`.ssv`）を当てる。`.ssm` の MappingEntry が `.ssv` の名前を部品の変数の名前に写し、書かない値は適用されない（24 章）。
+- **コネクタの kind と Connection の start・end**：コネクタの kind（input・output など）がデータの向きを決める。Connection の `start`・`end` は向きを表さない（24 章）。
+- **wallHeatFlux**：OpenFOAM Foundation 12 の solid が壁面ごとに書く熱流束（W/m²）。この教材では CFD 内向きを正とし、面積を掛けて足した Q が CFD に入る熱（26 章）。
+- **収束の次数**：格子の幅や刻みを半分にしたときの誤差の比 `r` から `log2(r)` で求める `p`。空間は 2 次、時間（陰 Euler）は 1 次（26 章）。
+- **温度拡散率**：`α = k/(ρ c)`（m²/s）。熱伝導で温度の変化が広がる速さ。solid-slab は 8.23e-5（26 章）。
+- **solid module**：OpenFOAM Foundation 12 で `foamRun` が使う固体の熱伝導の solver module（`solver solid`）（26 章）。
+- **Rumoca**：CogniPilot が Rust で書いている Modelica のコンパイラ。parse から DAE までの段と、solve IR・シミュレーション・コード生成を持つ。README は開発中でバグがあり得ると明記する（27 章）。
+- **solve IR**：Rumoca の `compile --emit solve-json` が出す JSON の中間表現。この教材の検査は状態の数とパラメータの数（Decay は 1 と 1）を見る（27 章）。
+- **出力の間隔**：`rumoca sim --dt` が決める結果の行の間隔。積分の刻みとは限らない（Decay の CI の結果は刻み 0.1 s の陽 Euler の誤差と合わない）（27 章）。
+- **SHA-256**：任意の長さのバイト列から 256 ビット（16 進で 64 文字）のダイジェストを作る関数（FIPS 180-4）。一致して言えるのは同じバイト列であることだけで、作者・安全・期待値の正しさは言えない（35 章）。
+- **ダイジェストの照合**：期待値（別の経路で受け取った SHA-256）と、手元で計算した値を比べること。期待値が ZIP と同じ経路で届くなら、確かめられるのは転送の破損まで（35 章）。
+- **主鍵の指紋**：公開鍵の 40 桁の 16 進の識別子。CI は OpenModelica の apt 鍵の指紋 2 本を、公式の告知の値と比べる（35 章）。
+- **固定（pin）**：版・ハッシュ・指紋で取得物を決めておくこと。このリポジトリでは SHA-256（参照 FMU、mise.lock、CI の deb とバイナリ）、指紋（apt 鍵）、主版のタグ（Actions）で強さが違う（35 章）。
+- **同梱・取得だけ・同梱しない**：このリポジトリが第三者の資産を分ける 3 区分。同梱は許諾の全文か著作権表示を残してコミットする。取得だけは使うがコミットも再配布もしない。同梱しないは許諾の記述が見つからないもの（34 章）。
+- **第三者の資産**：このリポジトリの所有者が書いていないコード・図・データ・道具。元のライセンスのままで、Apache-2.0 には含まれない（`THIRD_PARTY_NOTICES.md`）（34 章）。
+- **注記つきのライセンス欄**：カタログの `license` が値に括弧の注記（「README 記載」「要確認」など）を持つもの。埋まっていても確かめた範囲が注記で違う（34 章）。
+- **FOSSEE（Free/Libre and Open Source Software for Education）**：IIT Bombay の事業で、教育と研究での自由なソフトウェア（FLOSS）の利用を進める。fossee.in はインドの教育省の ICT による教育の国家ミッションの一部と書く。OpenModelica を含む十数のソフトウェアを扱う（18 章）。
+- **Textbook Companion（TBC）**：標準の教科書の解答例を OpenModelica などの自由なソフトウェアに移す FOSSEE の活動。書籍の本文は配布せず、例題のコードだけを載せる（18 章）。
+- **Spoken Tutorial**：約 10 分の画面録画に解説をつけた自習用の動画教材（FOSSEE の OpenModelica の頁の説明）。OpenModelica の検索は 14 本を返した（要旨のみ）（18 章）。
+- **OMEdit**：OpenModelica に含まれる、図でモデルを編集するグラフィカルな環境（OpenModelica Connection Editor）。C++ と Qt で書かれている（19 章）。
+- **MSL の「要求した版」と「読み込まれた版」**：`uses` や `loadModel` が書く版は要求で、処理系が別の互換な版を読み込むことがある（07 章の 4.0.0 → 4.1.0）。年表の「CI で実行」は読み込まれた版の行に付ける（19 章）。
+- **年表の区分（CI で実行・読んだだけ）**：年表の行について、この教材の CI が動かした版か、配布元の一覧から年月を写しただけの版かを分ける印。一覧に載ったことは動いたことを意味しない（19 章）。

@@ -6,7 +6,7 @@
 - FFI で呼ぶ FMI の関数と `unsafe` の数を、ソースから数えられる。
 - 失敗して戻っても `fmi2FreeInstance`、`dlclose` の順で片付く理由を、`Drop` で説明できる。
 
-前提は [22 PythonによるFMU実行](22-python-fmu.md) の 5 段と [20 FMIとFMUの境界](20-fmi.md)。時間は 60 分。次は [24 SSPによる構成](24-ssp.md)。信頼できない FMU は読み込まず、実設備には接続しない。
+前提は [22 PythonによるFMU実行](22-python-fmu.md) の 5 段と [20 FMIとFMUの境界](20-fmi.md)。時間は 60 分。次は [24 SSPの構造](24-ssp.md)。信頼できない FMU は読み込まず、実設備には接続しない。
 
 ## 原理
 
@@ -106,7 +106,7 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 - FMI の関数 9 個と `unsafe` ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。
 - Rust の実行は CI の記録（手元は未実行）。
 
-次は [24 SSPによる構成](24-ssp.md)。組込みは [29 Modbus のレジスタ](29-modbus.md)。
+次は [24 SSPの構造](24-ssp.md)。組込みは [29 Modbus のレジスタ](29-modbus.md)。
 
 ## 制約と出典
 
