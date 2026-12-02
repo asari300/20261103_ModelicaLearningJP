@@ -39,7 +39,7 @@
 - `build_slides.py`: 36 章 / 389 枚（09・10 章の HTML だけが変わる）。`build_catalog.py build`: 変更なし。`validate_repository.py`: 0 errors。`check_docs.py`: 切れ 0（文書 237 件・相対リンク 630 件）。`scripts/marimo_check.sh` も手元で 1 回通した（2 本とも終了コード 0）。
 - 図解 HTML 2 枚: 埋め込み SVG 各 3 枚が XML として整っていること、`check_docs.py` の外部 URL 検査が通ることを確認。ブラウザでの見え方は未確認（手元でブラウザを動かしていない）。
 - 未実行（CPU）: `mise run check` の全体、`browser:test`、`marimo export html`。CI の `marimo` ジョブと `openmodelica` の追加 step は未実行（マージ後に親が確認）。
-- S052 の CI: run 46841525415（main 2bb2f40）、結果は【親が記入】。
+- S052 の CI: run 46841525415（main 2bb2f40）、結果は12 ジョブすべて成功（2026-12-02、親が `gh run view` で確認）。
 
 ## 残したこと
 
