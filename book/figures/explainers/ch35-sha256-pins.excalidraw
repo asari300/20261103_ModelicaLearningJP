@@ -1,0 +1,290 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 20,
+   "width": 960,
+   "height": 40,
+   "text": "同じ中身でも、入れ物のハッシュは別",
+   "originalText": "同じ中身でも、入れ物のハッシュは別",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 66,
+   "width": 960,
+   "height": 30,
+   "text": "一致から言えるのは、同じバイト列であることだけ",
+   "originalText": "一致から言えるのは、同じバイト列であることだけ",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "L",
+   "type": "rectangle",
+   "x": 40,
+   "y": 140,
+   "width": 330,
+   "height": 190,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#e7f5ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "L_t",
+   "type": "text",
+   "x": 60,
+   "y": 155,
+   "width": 290,
+   "height": 150,
+   "text": "中身（1 ファイル）\nmodelDescription.xml\nSHA-256 4aa03ad9…\nA と B で同じ",
+   "originalText": "中身（1 ファイル）\nmodelDescription.xml\nSHA-256 4aa03ad9…\nA と B で同じ",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A",
+   "type": "rectangle",
+   "x": 520,
+   "y": 120,
+   "width": 480,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "A_t",
+   "type": "text",
+   "x": 540,
+   "y": 135,
+   "width": 440,
+   "height": 100,
+   "text": "ZIP A（更新時刻 00:00:00）\nZIP 全体の SHA-256 96d6a784…",
+   "originalText": "ZIP A（更新時刻 00:00:00）\nZIP 全体の SHA-256 96d6a784…",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B",
+   "type": "rectangle",
+   "x": 520,
+   "y": 280,
+   "width": 480,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "B_t",
+   "type": "text",
+   "x": 540,
+   "y": 295,
+   "width": 440,
+   "height": 100,
+   "text": "ZIP B（更新時刻 00:00:02）\nZIP 全体の SHA-256 6be6fe07…",
+   "originalText": "ZIP B（更新時刻 00:00:02）\nZIP 全体の SHA-256 6be6fe07…",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 370,
+   "y": 215,
+   "width": 150,
+   "height": 30,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     150,
+     -30
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 370,
+   "y": 255,
+   "width": 150,
+   "height": 90,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     150,
+     90
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 40,
+   "y": 345,
+   "width": 460,
+   "height": 60,
+   "text": "178 バイトのうち違うのは 2 バイト\n（時刻の欄）",
+   "originalText": "178 バイトのうち違うのは 2 バイト\n（時刻の欄）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "OK",
+   "type": "rectangle",
+   "x": 40,
+   "y": 450,
+   "width": 470,
+   "height": 110,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "OK_t",
+   "type": "text",
+   "x": 60,
+   "y": 465,
+   "width": 430,
+   "height": 80,
+   "text": "一致から言える\n同じバイト列",
+   "originalText": "一致から言える\n同じバイト列",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "NG",
+   "type": "rectangle",
+   "x": 530,
+   "y": 450,
+   "width": 470,
+   "height": 110,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "NG_t",
+   "type": "text",
+   "x": 550,
+   "y": 465,
+   "width": 430,
+   "height": 80,
+   "text": "一致から言えない\n作者・安全・期待値の正しさ",
+   "originalText": "一致から言えない\n作者・安全・期待値の正しさ",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "foot",
+   "type": "text",
+   "x": 40,
+   "y": 580,
+   "width": 960,
+   "height": 30,
+   "text": "照合するのは ZIP 全体か、中の各ファイルかを決める",
+   "originalText": "照合するのは ZIP 全体か、中の各ファイルかを決める",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}
