@@ -1,6 +1,6 @@
 {
-  "git_base": "7b79052c264b916884eb12b486ddf9f3f43d1d79",
-  "created_utc": "2026-12-02T14:34:13.092917+00:00",
+  "git_base": "0de4eaee34abf586637ca680653547bf97087830",
+  "created_utc": "2026-12-02T14:36:57.587194+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -309,8 +309,8 @@
     },
     {
       "path": "book/chapters/04-acausal.md",
-      "size": 3340,
-      "sha256": "65c164b239db5d93bb591ec898f7517b2fb8ef85d4b6b43ec5255ca86b7c30f0"
+      "size": 11186,
+      "sha256": "9d8aa87ff100cd967bfcd59c10b0c0ab5ca6832b476981f519ef36a7544b041f"
     },
     {
       "path": "book/chapters/05-numerics.md",
@@ -489,8 +489,8 @@
     },
     {
       "path": "book/exercises/04.md",
-      "size": 611,
-      "sha256": "aa67a4951e2261c227c5ba129a55153450446bdf62f26cf455e01f9035162308"
+      "size": 4014,
+      "sha256": "33e1dcb39e4f1ff562cf26e5c950e7e725b9b451c6d6a06b20b3fa196392fa96"
     },
     {
       "path": "book/exercises/05.md",
@@ -691,6 +691,26 @@
       "path": "book/figures/explainers/ch03-declaration-equation-count.src.html",
       "size": 7133,
       "sha256": "09d73b2355089556c39c31d179f770bfdc8e2ef8ae481f1c004179d8f28ed20d"
+    },
+    {
+      "path": "book/figures/explainers/ch04-connection-equations-diagram.svg",
+      "size": 12758,
+      "sha256": "9cc4895a9c7da6fe3c6345fa6c360801e0e4436137176cdaa258f649b410c1bb"
+    },
+    {
+      "path": "book/figures/explainers/ch04-connection-equations.excalidraw",
+      "size": 6742,
+      "sha256": "41acf65ea848b33ece43591c769e4869ee2da70712f624762490528c444a1a57"
+    },
+    {
+      "path": "book/figures/explainers/ch04-connection-equations.html",
+      "size": 62449,
+      "sha256": "f913c33e78973152c5086c170bb8cf10aa866347f2a3354945c7e7d46bc6b326"
+    },
+    {
+      "path": "book/figures/explainers/ch04-connection-equations.src.html",
+      "size": 9023,
+      "sha256": "4671ca93f20d94dd10ae3f0756de51763134e89bbb5b80502ce72c754c6f3c53"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability-diagram.svg",
@@ -1774,8 +1794,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P12.md",
-      "size": 20750,
-      "sha256": "48fecb0493a08c195894dd725c6abf5cb4ecbd3c4c048c7de249025fd48c6450"
+      "size": 31225,
+      "sha256": "c8f699c6e93e7dee9fd77ca2c69db546f72cd867a44d3a5229b062b0119a74ac"
     },
     {
       "path": "doc/plan/book-handoff/P2.md",
@@ -1849,8 +1869,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 94517,
-      "sha256": "a96000031249bbd81116172c4ec86778217d3adeb43b320538503a694f292245"
+      "size": 95192,
+      "sha256": "61c229cbf0994ebd05cdb99cd7efdac26fdef6a2957a05fb5eb2ddd7e4452d3b"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2004,8 +2024,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 47830,
-      "sha256": "710d44b2e1fecdb77ec77f6122c3c9a6a10729d61ecb3dc91d9ae01b34af96df"
+      "size": 48862,
+      "sha256": "9a827f415336c6333fb7114bd9f5318a00fe947e092846e9d779f8e3d0d8c5d2"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2803,6 +2823,16 @@
       "sha256": "7846ebe2e13f113665606e66f5822caa72716dc5cd8ecb594885dc8ea28b5650"
     },
     {
+      "path": "doc/sessions/S080-book-p12-ch04/slides.html",
+      "size": 4877,
+      "sha256": "a13c1fddb2c235d8d0964ff391bd23058d9856bb5c446ff63a7cc658fe27fadf"
+    },
+    {
+      "path": "doc/sessions/S080-book-p12-ch04/\u89e3\u8aac\u66f8.md",
+      "size": 6520,
+      "sha256": "c4e172a012ceb42957f52dfe6de2a3ff96f2e045a8b5470a4bf06c969e295af7"
+    },
+    {
       "path": "doc/sessions/S081-book-p12-ch06/slides.html",
       "size": 5235,
       "sha256": "9f80baeead135440c42e3f9dda8e50164bda8e1f646a2a78e0e1da76f2abaa47"
@@ -2978,14 +3008,19 @@
       "sha256": "71c4cbf64e2e3961c5f95af37f20396a6a4db469eacb9fb78d134c6a708d99bb"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S080-ch04.md",
+      "size": 2457,
+      "sha256": "1d031e9bb1ee6e313774c460808746d8a88d5c2fb85a6b6a2d9b1ea584d95f04"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-02-S081-ch06.md",
       "size": 1199,
       "sha256": "86dd867b8c07754ce462e19f72b31d148210ca962a9a5cc0279f39732a5f1a4e"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 6524,
-      "sha256": "58c3d1138249527191c6d5e26f112888631563143dd876c48a7efc931b03521d"
+      "size": 6714,
+      "sha256": "a86b2c92b621697464d24319c459886c0e08c187671c756b5678ba7051bcf5b0"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3428,6 +3463,11 @@
       "sha256": "7e48f2a044d5569896ad54ac949f8960dc8045b97c523817feff39d45628f12c"
     },
     {
+      "path": "log/work/2026-12-02-s080-book-p12-ch04.md",
+      "size": 7635,
+      "sha256": "6720a9fce3953c0d379739ef0311cac7120a1cff8509fed51209d4cb4392094e"
+    },
+    {
       "path": "log/work/2026-12-02-s081-book-p12-ch06.md",
       "size": 7525,
       "sha256": "49c4c0c01443d5b960b7eb6caff318ab202b8007e05c3170ac6bd16a25f59ade"
@@ -3579,8 +3619,8 @@
     },
     {
       "path": "slides/chapters/04-acausal.html",
-      "size": 9131,
-      "sha256": "a9689d0429ba28516273f4b37293a5917392863af2977a3ae827648536a4c118"
+      "size": 20366,
+      "sha256": "ab78f6d2c32b5a6069b86c84a587e888de47ca689096712f02ec48cd001c784b"
     },
     {
       "path": "slides/chapters/05-numerics.html",
@@ -4369,8 +4409,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 12743,
-      "sha256": "ae56aa56570c2fcf4e87b616a5763c0445d2644f7cf56256c10210231d8677fd"
+      "size": 13107,
+      "sha256": "e49e1bc61c19dd653581afe3b88ab4eb12b85fdf97f80cfc961b8f356b4cdb57"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4386,6 +4426,11 @@
       "path": "src/marimo/ch03_declaration_equation_count.py",
       "size": 9539,
       "sha256": "3907481fd1f3ec9483f11dad381cf4fc6e67bfdef3a6ce3c8ae8c1532e756ccc"
+    },
+    {
+      "path": "src/marimo/ch04_connection_equations.py",
+      "size": 10139,
+      "sha256": "8f654e4dafa139af0a961014d8f899b59169c54e8ca7e75a556d028a6345f106"
     },
     {
       "path": "src/marimo/ch05_euler_stability.py",
@@ -4541,6 +4586,11 @@
       "path": "tests/test_cfd_coupling.py",
       "size": 1431,
       "sha256": "371ecb1cd411595b220e2c61048e3598a46338569b45ea866d83ebd0485e2f65"
+    },
+    {
+      "path": "tests/test_ch04_connection_equations.py",
+      "size": 5219,
+      "sha256": "c43e3f85d6d7179b6762076ceb9da2234bef9b02dddef5724e95508d8d751e78"
     },
     {
       "path": "tests/test_ch06_package_structure.py",
@@ -4724,8 +4774,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1431,
-      "sha256": "d88db0b66bda70b86c4508198ba399399d49af6c644d3cae46207708f47b2488"
+      "size": 1472,
+      "sha256": "18866e659e390ae0d5c8fa4f7137ace05e51da13fa33b768e5f4014eb994b3ba"
     }
   ]
 }
