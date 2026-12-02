@@ -1,0 +1,428 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 40,
+   "text": "最初の図から 3 つのコースへ",
+   "originalText": "最初の図から 3 つのコースへ",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 30,
+   "text": "RC 回路（R = C = V = 1）の応答を、青の Euler と赤の解析解で比べる",
+   "originalText": "RC 回路（R = C = V = 1）の応答を、青の Euler と赤の解析解で比べる",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 320,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "A_name",
+   "type": "text",
+   "x": 40,
+   "y": 145,
+   "width": 320,
+   "height": 40,
+   "text": "最初の図 basics.svg",
+   "originalText": "最初の図 basics.svg",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 165,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "A_res",
+   "type": "text",
+   "x": 472,
+   "y": 145,
+   "width": 488,
+   "height": 40,
+   "text": "青が Euler、赤が解析解。差 0.00371 V",
+   "originalText": "青が Euler、赤が解析解。差 0.00371 V",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 220,
+   "width": 320,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "B_name",
+   "type": "text",
+   "x": 40,
+   "y": 235,
+   "width": 320,
+   "height": 40,
+   "text": "初級コース",
+   "originalText": "初級コース",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 255,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "B_res",
+   "type": "text",
+   "x": 472,
+   "y": 235,
+   "width": 488,
+   "height": 40,
+   "text": "01→02→03→04→05→07→08→10",
+   "originalText": "01→02→03→04→05→07→08→10",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#2f9e44",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 310,
+   "width": 320,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffe8cc",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C_name",
+   "type": "text",
+   "x": 40,
+   "y": 325,
+   "width": 320,
+   "height": 40,
+   "text": "実務コース",
+   "originalText": "実務コース",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 345,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#e8590c",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "C_res",
+   "type": "text",
+   "x": 472,
+   "y": 325,
+   "width": 488,
+   "height": 40,
+   "text": "初級→06→09→11〜16→20〜22→28〜33",
+   "originalText": "初級→06→09→11〜16→20〜22→28〜33",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e8590c",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "D_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 400,
+   "width": 320,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "D_name",
+   "type": "text",
+   "x": 40,
+   "y": 415,
+   "width": 320,
+   "height": 40,
+   "text": "研究コース",
+   "originalText": "研究コース",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "D_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 435,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#e03131",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "D_res",
+   "type": "text",
+   "x": 472,
+   "y": 415,
+   "width": 488,
+   "height": 40,
+   "text": "実務→23〜27→34〜36",
+   "originalText": "実務→23〜27→34〜36",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 490,
+   "width": 320,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "E_name",
+   "type": "text",
+   "x": 40,
+   "y": 505,
+   "width": 320,
+   "height": 40,
+   "text": "ノートのボタン",
+   "originalText": "ノートのボタン",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_arrow",
+   "type": "arrow",
+   "x": 372,
+   "y": 525,
+   "width": 88,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     88,
+     0
+    ]
+   ],
+   "strokeColor": "#6741d9",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "E_res",
+   "type": "text",
+   "x": 472,
+   "y": 505,
+   "width": 488,
+   "height": 40,
+   "text": "押したときだけ omc が動く。無ければ未実行",
+   "originalText": "押したときだけ omc が動く。無ければ未実行",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#6741d9",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "foot",
+   "type": "text",
+   "x": 40,
+   "y": 584,
+   "width": 920,
+   "height": 30,
+   "text": "数値は Python の計算（手元で実行）。OpenModelica の結果ではない",
+   "originalText": "数値は Python の計算（手元で実行）。OpenModelica の結果ではない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}
