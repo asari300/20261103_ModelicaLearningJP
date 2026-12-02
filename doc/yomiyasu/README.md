@@ -40,4 +40,6 @@
 | [S057-ch28](2026-12-02-S057-ch28.md) | `book/chapters/28-controls.md`、`book/exercises/28-controls.md` | 5 件（2 ファイル。読点を外した 4 件と、根拠の無い 1 句） |
 | [S058-ch33](2026-12-02-S058-ch33.md) | `book/chapters/33-validation.md`、`book/exercises/33-validation.md` | 6 件（章だけ。読点を外した） |
 | [S059-ch05](2026-12-02-S059-ch05.md) | `book/chapters/05-numerics.md`、`book/exercises/05.md` | 12 件（章だけ。読点を外した 11 件と、太字の記号の外側のスペース 1 件） |
+| [S061-ch36](2026-12-02-S061-ch36.md) | `book/chapters/36-integrated-hvac.md`、`book/exercises/36-integrated-hvac.md` | 5 件（章だけ。読点を外した） |
+| [S062-ch08](2026-12-02-S062-ch08.md) | `book/chapters/08-basic-models.md`、`book/exercises/08.md` | 12 件（章だけ。読点を外した） |
 | [S063-ch01](2026-12-02-S063-ch01.md) | `book/chapters/01-learning-path.md`、`book/exercises/01.md` | 8 件（2 ファイル。読点を外した） |

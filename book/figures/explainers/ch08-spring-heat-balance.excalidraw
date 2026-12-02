@@ -1,0 +1,534 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 35,
+   "text": "同じ保存則から立つ 3 つの式と、エネルギー収支",
+   "originalText": "同じ保存則から立つ 3 つの式と、エネルギー収支",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 25,
+   "text": "ばね m = k = 1、d = 0.1。熱 C = 1000 J/K、G = 10 W/K",
+   "originalText": "ばね m = k = 1、d = 0.1。熱 C = 1000 J/K、G = 10 W/K",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "S_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 124,
+   "width": 920,
+   "height": 66,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "S_name",
+   "type": "text",
+   "x": 40,
+   "y": 138,
+   "width": 920,
+   "height": 30,
+   "text": "保存則: 蓄えの変化率 = 流入 - 流出",
+   "originalText": "保存則: 蓄えの変化率 = 流入 - 流出",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_in",
+   "type": "arrow",
+   "x": 185,
+   "y": 196,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "E_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 246,
+   "width": 290,
+   "height": 170,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "E_name",
+   "type": "text",
+   "x": 40,
+   "y": 262,
+   "width": 290,
+   "height": 28,
+   "text": "電気 RC（1 階）",
+   "originalText": "電気 RC（1 階）",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_eq",
+   "type": "text",
+   "x": 40,
+   "y": 308,
+   "width": 290,
+   "height": 25,
+   "text": "C*der(v)=(V-v)/R",
+   "originalText": "C*der(v)=(V-v)/R",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_tc",
+   "type": "text",
+   "x": 40,
+   "y": 356,
+   "width": 290,
+   "height": 25,
+   "text": "時定数 R*C = 1 s",
+   "originalText": "時定数 R*C = 1 s",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "H_in",
+   "type": "arrow",
+   "x": 500,
+   "y": 196,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "H_box",
+   "type": "rectangle",
+   "x": 355,
+   "y": 246,
+   "width": 290,
+   "height": 170,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "H_name",
+   "type": "text",
+   "x": 355,
+   "y": 262,
+   "width": 290,
+   "height": 28,
+   "text": "熱 集中熱容量（1 階）",
+   "originalText": "熱 集中熱容量（1 階）",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "H_eq",
+   "type": "text",
+   "x": 355,
+   "y": 308,
+   "width": 290,
+   "height": 25,
+   "text": "C*der(T)=G*(TOut-T)",
+   "originalText": "C*der(T)=G*(TOut-T)",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "H_tc",
+   "type": "text",
+   "x": 355,
+   "y": 356,
+   "width": 290,
+   "height": 25,
+   "text": "時定数 C/G = 100 s",
+   "originalText": "時定数 C/G = 100 s",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "M_in",
+   "type": "arrow",
+   "x": 815,
+   "y": 196,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "M_box",
+   "type": "rectangle",
+   "x": 670,
+   "y": 246,
+   "width": 290,
+   "height": 170,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "M_name",
+   "type": "text",
+   "x": 670,
+   "y": 262,
+   "width": 290,
+   "height": 28,
+   "text": "機械 ばね質点（2 階）",
+   "originalText": "機械 ばね質点（2 階）",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "M_eq",
+   "type": "text",
+   "x": 670,
+   "y": 308,
+   "width": 290,
+   "height": 25,
+   "text": "m*der(v)=-k*x-d*v",
+   "originalText": "m*der(v)=-k*x-d*v",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "M_tc",
+   "type": "text",
+   "x": 670,
+   "y": 356,
+   "width": 290,
+   "height": 25,
+   "text": "周期 6.29 s、包絡線 20 s",
+   "originalText": "周期 6.29 s、包絡線 20 s",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E_out",
+   "type": "arrow",
+   "x": 185,
+   "y": 422,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "E_bbox",
+   "type": "rectangle",
+   "x": 40,
+   "y": 472,
+   "width": 290,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "E_bt",
+   "type": "text",
+   "x": 40,
+   "y": 488,
+   "width": 290,
+   "height": 50,
+   "text": "05 章の Euler:\n誤差は dt に比例",
+   "originalText": "05 章の Euler:\n誤差は dt に比例",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "H_out",
+   "type": "arrow",
+   "x": 500,
+   "y": 422,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "H_bbox",
+   "type": "rectangle",
+   "x": 355,
+   "y": 472,
+   "width": 290,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "H_bt",
+   "type": "text",
+   "x": 355,
+   "y": 488,
+   "width": 290,
+   "height": 50,
+   "text": "収支の残差は 0（丸め誤差）\n2.56e-9 J（dt = 0.002 s）",
+   "originalText": "収支の残差は 0（丸め誤差）\n2.56e-9 J（dt = 0.002 s）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "M_out",
+   "type": "arrow",
+   "x": 815,
+   "y": 422,
+   "width": 0,
+   "height": 44,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "M_bbox",
+   "type": "rectangle",
+   "x": 670,
+   "y": 472,
+   "width": 290,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "M_bt",
+   "type": "text",
+   "x": 670,
+   "y": 488,
+   "width": 290,
+   "height": 50,
+   "text": "dE/dt = -d*v^2 [W]\n残差 0.0464 → 0.00876 J",
+   "originalText": "dE/dt = -d*v^2 [W]\n残差 0.0464 → 0.00876 J",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "foot",
+   "type": "text",
+   "x": 40,
+   "y": 590,
+   "width": 920,
+   "height": 22,
+   "text": "熱の収支は更新式と同じ式なので、離散化の誤差を測れない。誤差は解析解との差で見る",
+   "originalText": "熱の収支は更新式と同じ式なので、離散化の誤差を測れない。誤差は解析解との差で見る",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#c92a2a",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

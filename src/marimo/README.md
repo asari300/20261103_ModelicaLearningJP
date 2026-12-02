@@ -6,12 +6,14 @@
 | --- | --- |
 | [ch01_learning_path.py](ch01_learning_path.py) | [01 Modelicaの全体像と学習経路](../../book/chapters/01-learning-path.md)（実行できる `.mo` が無い章。ノートの開き方とボタンの意味を最初の 1 枚で説明。RC の `.mo` は 05 章） |
 | [ch05_euler_stability.py](ch05_euler_stability.py) | [05 ODE・DAEと数値計算](../../book/chapters/05-numerics.md)（`.mo` の `RC` を実行する。CI の記録 2.72e-6 V と照合） |
+| [ch08_spring_heat_balance.py](ch08_spring_heat_balance.py) | [08 RC・ばね質点・熱容量を比べる](../../book/chapters/08-basic-models.md)（`.mo` の `SpringMass` と `HeatCapacity` を実行する。CI の記録 1.19e-5 m・3.58e-4 K と照合） |
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
 | [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
 | [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [ch33_identification.py](ch33_identification.py) | [33 検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](../../book/chapters/33-validation.md)（実行できる `.mo` が無い章。合成データの推定） |
+| [ch36_capstone_sweep.py](ch36_capstone_sweep.py) | [36 総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](../../book/chapters/36-integrated-hvac.md)（実行できる `.mo` が無い章。合成の一室の Python の計算） |
 | [_common.py](_common.py) | 各ノートブックが共有する部品（図のモジュールの定数の差し替え、omc の実行） |
 
 ## 開き方

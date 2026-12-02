@@ -1,20 +1,270 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC・ばね質点・熱容量を比べる</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>RC・ばね質点・熱容量を比べる</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">RC回路</a></li><li><a href="#slide-3">ばね質点</a></li><li><a href="#slide-4">集中熱容量</a></li><li><a href="#slide-5">初期条件と比較</a></li><li><a href="#slide-6">実行</a></li><li><a href="#slide-7">期待結果と限界</a></li><li><a href="#slide-8">エラーと演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>50分。03〜05章を踏まえて三つの物理系の状態、保存則、初期値を読み解きます。モデル例は<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a>です。</p>
-</section><section class="slide" id="slide-2" aria-label="RC回路"><h2>RC回路</h2><p><code>C*der(v)=(V-v)/R</code> でCはF、RはΩ、vとVはVです。初期電圧0 V、R=C=1、V=1 Vなら <code>1-exp(-t)</code> に従います。</p>
-</section><section class="slide" id="slide-3" aria-label="ばね質点"><h2>ばね質点</h2><p><code>der(x)=v</code>、<code>m*der(v)=-k*x-d*v</code>。質量m [kg]、変位x [m]、速度v [m/s]、ばね定数k [N/m]、減衰d [N s/m]です。減衰により機械エネルギーは減ります。</p>
-</section><section class="slide" id="slide-4" aria-label="集中熱容量"><h2>集中熱容量</h2><p><code>C*der(T)=G*(TOut-T)</code>。C [J/K]、G [W/K]、TとTOut [K]です。外気と温度差があれば熱が流れ、一定外気なら温度は外気へ近づきます。</p>
-<pre><code class="language-mermaid">flowchart LR
-  E[電気: 電圧] --&gt; D[蓄積と散逸]
-  M[機械: 位置と速度] --&gt; D
-  H[熱: 温度] --&gt; D
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC・ばね質点・熱容量を比べる</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>RC・ばね質点・熱容量を比べる</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">三つの系の対応</a></li><li><a href="#slide-4">式の導出と単位の確認</a></li><li><a href="#slide-5">Euler の収支の残差</a></li><li><a href="#slide-6">数値例 1: 応答と解析解</a></li><li><a href="#slide-7">数値例 2: 収支の残差と刻み</a></li><li><a href="#slide-8">数値例 3: Modelica の結果との比較</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>電気（RC）・熱（集中熱容量）・機械（ばね質点）の式を、蓄えと流れの保存則から立て、1 階と 2 階の違いを説明できる。</li>
+<li>ばねのエネルギーの式 <code>dE/dt=-d*v^2</code> と熱の収支を導き、各項が W（時間で積分すれば J）になることを確かめられる。</li>
+<li>Euler の収支の残差が刻みにほぼ比例して減ることを表と図で示し、熱の収支が独立な検証にならない理由を言える。</li>
+</ul>
+<p>前提は <a href="03-language.html">03 Modelicaの文法と方程式</a> の式と、<a href="05-numerics.html">05 ODE・DAEと数値計算</a> の「誤差は刻み dt に比例する」。時間は 60 分。初級の経路では 07 の次に読み、次は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> です。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>3 つの系は、物理が違っても「蓄えた量の変化率 = 流入 - 流出」という保存則で式が立ちます。RC 回路は電荷、集中熱容量は熱、ばね質点は運動量とばねの変形を蓄えます。RC と熱は状態が 1 つ（1 階）、ばね質点は変位と速度の 2 つ（2 階）です。1 階の系は指数関数で目標へ近づき、減衰の弱い 2 階の系は振動しながら減衰します。</p>
+<p>初期値を決めると出発点が決まります。RC は電圧 0 V、ばねは変位 1 m と速度 0 m/s、熱容量は温度 283.15 K です。RC の記号は 05 章と同じです。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v（RC）</td>
+<td>コンデンサの電圧（状態）</td>
+<td>V</td>
+</tr>
+<tr>
+<td>R, C（RC）</td>
+<td>抵抗、静電容量</td>
+<td>Ω、F</td>
+</tr>
+<tr>
+<td>m, k, d</td>
+<td>質量、ばね定数、減衰係数</td>
+<td>kg、N/m、N s/m</td>
+</tr>
+<tr>
+<td>x, v（ばね）</td>
+<td>変位、速度（状態。RC の v とは別）</td>
+<td>m、m/s</td>
+</tr>
+<tr>
+<td>E</td>
+<td>ばねの力学的エネルギー</td>
+<td>J</td>
+</tr>
+<tr>
+<td>C, G（熱）</td>
+<td>熱容量、熱コンダクタンス</td>
+<td>J/K、W/K</td>
+</tr>
+<tr>
+<td>T, TOut</td>
+<td>温度、外気温度</td>
+<td>K</td>
+</tr>
+<tr>
+<td>dt</td>
+<td>Euler の刻み</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="三つの系の対応"><h2>三つの系の対応</h2><pre><code class="language-mermaid">flowchart TB
+  S[&quot;保存則: 蓄えの変化率 = 流入 - 流出&quot;] --&gt; E[&quot;電気: C*der(v) = (V-v)/R（1 階）&quot;]
+  S --&gt; H[&quot;熱: C*der(T) = G*(TOut-T)（1 階）&quot;]
+  S --&gt; M[&quot;機械: der(x)=v、m*der(v) = -k*x-d*v（2 階）&quot;]
+  E --&gt; F1[&quot;指数関数。時定数 R*C&quot;]
+  H --&gt; F2[&quot;指数関数。時定数 C/G&quot;]
+  M --&gt; F3[&quot;減衰振動。包絡線の時定数 2*m/d&quot;]
 </code></pre>
-<p>蓄積と散逸という共通の観点を示しますが、各物理量の単位や状態の数は同じではありません。</p>
-</section><section class="slide" id="slide-5" aria-label="初期条件と比較"><h2>初期条件と比較</h2><p>RCの電圧0 V、ばね変位1 mと速度0 m/s、熱容量の温度283.15 Kが初期値です。予測に初期値を入れると、グラフの出発点を先に決められます。</p>
-</section><section class="slide" id="slide-6" aria-label="実行"><h2>実行</h2><p><code>python3 src/Python/examples/basics.py</code> でRC数値解と解析解を比較します。<a href="../../src/Python/examples/basics.py">Python実装</a>は標準ライブラリのみです。CSV列は時刻、数値解、解析解です。</p>
-</section><section class="slide" id="slide-7" aria-label="期待結果と限界"><h2>期待結果と限界</h2><p>t=0で0 V、5秒で約0.993 V、RC最大誤差約0.00371 Vです。ばねと熱も <code>cd src/Python/examples &amp;&amp; python3 -c 'import basics; print(basics.compare_spring_and_heat())'</code> で独立したEuler法と解析解を比較できます。ただしこのPythonは独立のEuler法で、Modelicaの数値出力は得られません。Modelica例の実行はCIの <code>openmodelica</code> ジョブ（S012）で確かめ、部品版と式版の最大差などの結果は下の「三系の解析解・エネルギー収支」に書いています。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>単位が合わない場合は各項をSI単位で書き直します。<a href="../../book/exercises/08.md">演習08</a>で熱の時定数を求めます。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Python 3.12.3でRC比較を実行、ModelicaはCI（OpenModelica 1.27.2、2026-11-08、S012）で実行済み。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>三系の解析解・エネルギー収支</h3>
-<p>ばねの固有角振動数を <code>w=sqrt(1-0.05^2)</code> [rad/s] とすると、初期x=1 m、v=0の解は <code>x=exp(-0.05*t)*(cos(w*t)+0.05/w*sin(w*t))</code> [m]。熱は <code>T=293.15-10*exp(-t/100)</code> [K]。<code>cd src/Python/examples &amp;&amp; python3 -c 'import basics; print(basics.compare_spring_and_heat())'</code> の既定刻み0.002 sでは最大差はそれぞれ約0.00742 m、0.0000368 K（各区間20 s、600 s）でした。</p>
-<p>ばねのエネルギー <code>E=(m*v^2+k*x^2)/2</code> [J] は <code>dE/dt=-d*v^2</code> [W]。熱は <code>C*(T-T0)=∫G*(TOut-T)dt</code> [J]。<code>cd src/Python/examples &amp;&amp; python3 -c 'import basics; print(basics.energy_balance_errors(0.002))'</code> は20秒区間の積分収支残差を出します。実行済Pythonではばね約0.00876 J、熱約2.56e-9 J。Euler法の離散化誤差でばね収支は厳密ゼロではなく、熱の小さな残差は同じ離散更新を両辺で使うため独立な正しさの証明ではありません。</p>
-<p>MSL部品版の <code>capacitor.v</code>、<code>mass.s</code>、<code>capacity.T</code> を式版 <code>v</code>、<code>x</code>、<code>T</code> と同時刻・同初期値で比較する手順は<a href="../../src/Modelica/ModelicaLearningJP/check.mos">check.mos</a>を実行後、結果を可視化して行います。スクリプト自体は比較判定を行いませんが、CIの <code>src/Modelica/verify_results.py</code>（S012）が同じ時刻・初期値で比べ、部品版と式版の最大差はRC 0、ばね 6.11e-16、熱 3.99e-4 Kでした。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>電気（RC）</th>
+<th>熱（集中熱容量）</th>
+<th>機械（ばね質点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状態</td>
+<td>v</td>
+<td>T</td>
+<td>x と v</td>
+</tr>
+<tr>
+<td>流れ</td>
+<td>電流 (V-v)/R [A]</td>
+<td>熱流量 G*(TOut-T) [W]</td>
+<td>力 -k<em>x-d</em>v [N]</td>
+</tr>
+<tr>
+<td>式</td>
+<td><code>C*der(v)=(V-v)/R</code></td>
+<td><code>C*der(T)=G*(TOut-T)</code></td>
+<td><code>der(x)=v</code>、<code>m*der(v)=-k*x-d*v</code></td>
+</tr>
+<tr>
+<td>時間の尺度</td>
+<td>R*C = 1 s</td>
+<td>C/G = 100 s</td>
+<td>2*m/d = 20 s、周期 6.29 s</td>
+</tr>
+</tbody>
+</table>
+<p>RC と熱は R を 1/G に、V を TOut に、v を T に置き換えれば同じ式です。時定数は R*C（Ω·F = s）と C/G（(J/K)/(W/K) = s）で、どちらも秒です。05 章の Euler の議論はそのまま熱容量に使えます。機械と電気には、質量をインダクタンス、ばねの柔らかさ（コンプライアンス）を静電容量、ダンパを抵抗に対応させる類推があります [50]。</p>
+</section><section class="slide" id="slide-4" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>質量 m に働く力はばねの -k<em>x と減衰の -d</em>v です。運動方程式は <code>m*der(v)=-k*x-d*v</code> と <code>der(x)=v</code> です。<code>m*der(v)</code> は kg·m/s² = N、<code>k*x</code> は N/m·m = N、<code>d*v</code> は N·s/m·m/s = N で、どの項も N です。</li>
+<li>m = k = 1、d = 0.1 なら <code>der(der(x))+0.1*der(x)+x=0</code> です。減衰比 <code>d/(2*sqrt(m*k))</code> が 0.05 で 1 より小さいので、解は振動しながら減衰します [48]。x(0)=1、v(0)=0 の解は <code>x=exp(-0.05*t)*(cos(w*t)+0.05/w*sin(w*t))</code>、<code>w=sqrt(1-0.05^2)=0.99875</code> rad/s（周期 6.29 s）です。包絡線 <code>exp(-0.05*t)</code> は 20 s で 0.368 まで下がります。</li>
+<li>エネルギーは <code>E=(m*v^2+k*x^2)/2</code> [J] です。時間で微分し、運動方程式を入れると <code>dE/dt=m*v*der(v)+k*x*der(x)=v*(-k*x-d*v)+k*x*v=-d*v^2</code> になります。単位は N·s/m·(m/s)² = N·m/s = W です。減衰がある限り E は減り、初期値は 0.5 J です。</li>
+<li>熱の式は <code>C*der(T)=G*(TOut-T)</code> で、<code>C*der(T)</code> は J/K·K/s = W、<code>G*(TOut-T)</code> は W/K·K = W です。時定数は <code>C/G=100</code> s、解は <code>T=293.15-10*exp(-t/100)</code> K で、t = 600 s（時定数の 6 倍）で 293.1252 K です。時間で積分すると <code>C*(T-T0)=∫G*(TOut-T)dt</code> で、蓄えた熱の増加は流入した熱に等しい、という J の式になります。</li>
+</ol>
+</section><section class="slide" id="slide-5" aria-label="Euler の収支の残差"><h2>Euler の収支の残差</h2><p>Euler の更新は、ばねが <code>x_next=x+dt*v</code> と <code>v_next=v+dt*(-k*x-d*v)/m</code>、熱が <code>T_next=T+dt*G*(TOut-T)/C</code> です。収支の残差は現在のエネルギーに失った分を足して初期値を引いた量（J）で、ばねの失った分は各ステップの初めの速度で <code>d*v^2*dt</code> を足します。</p>
+<p>m = k = 1 で <code>E_next</code> を展開すると、<code>E_next=E-d*dt*v^2+(dt^2/2)*(v^2+(x+d*v)^2)</code> になります。1 ステップの残差の増分は <code>(dt^2/2)*(v^2+(x+d*v)^2)</code> で、常に 0 以上です。dt^2 の項が 20/dt 回積み上がるので、残差は dt に比例します。05 章の局所誤差と大域誤差の関係と同じです。</p>
+<p><code>v^2+(der(v))^2</code> は包絡線 <code>exp(-0.1*t)</code> に近いので、残差は約 <code>(dt/2)*∫exp(-0.1*t)dt=5*(1-exp(-2))*dt=4.32*dt</code> J と見積もれます（近似）。コードは、増分の総和が <code>basics.energy_balance_errors</code> の値と 1e-9 以内で一致することを確かめます。</p>
+<p>熱は <code>C*(T_next-T)=dt*G*(TOut-T)</code> で、更新式がそのまま収支の式です。残差は 0 のはずで、表に出るのは丸め誤差だけです。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 1: 応答と解析解"><h2>数値例 1: 応答と解析解</h2><p>与える値は、ばねが m = k = 1、d = 0.1、x(0) = 1、v(0) = 0 で 20 s、熱が C = 1000、G = 10、TOut = 293.15、T(0) = 283.15 で 600 s です。手計算では、ばねの周期は 6.29 s、20 s での包絡線は 0.368、熱の時定数は 100 s です。</p>
+<p>Euler の最大誤差（解析解との差の最大値）を、<code>basics.compare_spring_and_heat</code> で求めます。</p>
+<table>
+<thead>
+<tr>
+<th>dt s</th>
+<th>ばね m</th>
+<th>熱 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>0.0386</td>
+<td>0.000184</td>
+</tr>
+<tr>
+<td>0.002</td>
+<td>0.00742</td>
+<td>3.68e-5</td>
+</tr>
+</tbody>
+</table>
+<p>dt を 5 分の 1 にすると、ばねの誤差は 5.19 倍、熱は 5.00 倍小さくなります。05 章の RC と同じ 1 次の収束です。熱の誤差は温度の変化幅 10 K の 100 万分の 4 ほどで、ばねの 0.00742 m は初期の変位 1 m の 0.7 % です。結果の区分は Python の計算（手元で実行）です。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 2: 収支の残差と刻み"><h2>数値例 2: 収支の残差と刻み</h2><p><code>basics.energy_balance_errors(dt)</code> が返す、20 s までの残差の最大値です。「4.32*dt」は上の見積りで、次数は隣の行との比から求めます。</p>
+<table>
+<thead>
+<tr>
+<th>dt s</th>
+<th>ステップ数</th>
+<th>ばねの残差 J</th>
+<th>4.32*dt J</th>
+<th>次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>200</td>
+<td>1.00</td>
+<td>0.432</td>
+<td></td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>400</td>
+<td>0.316</td>
+<td>0.216</td>
+<td>1.66</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>1000</td>
+<td>0.0998</td>
+<td>0.0865</td>
+<td>1.26</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>2000</td>
+<td>0.0464</td>
+<td>0.0432</td>
+<td>1.11</td>
+</tr>
+<tr>
+<td>0.005</td>
+<td>4000</td>
+<td>0.0224</td>
+<td>0.0216</td>
+<td>1.05</td>
+</tr>
+<tr>
+<td>0.002</td>
+<td>10000</td>
+<td>0.00876</td>
+<td>0.00865</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>20000</td>
+<td>0.00435</td>
+<td>0.00432</td>
+<td>1.01</td>
+</tr>
+</tbody>
+</table>
+<p>dt = 0.01 s から 0.002 s に 5 分の 1 にすると、残差は 0.0464 J から 0.00876 J に、5.29 倍小さくなります。数値例 1 の最大誤差の比（5.19 倍）とほぼ同じで、1 次です。dt が大きい行は次数が 1 を超え、dt = 0.1 s の残差 1.00 J は初期のエネルギー 0.5 J の 2 倍で、収支が意味を失っています。</p>
+<p>熱の残差はどの行も 3.5e-10 から 4.9e-9 J の間です（dt = 0.002 s で 2.56e-9 J）。刻みを小さくしても減らず、ステップが増えるほどむしろ大きくなる傾向があります。更新式と同じ式で収支を取っているので、離散化の誤差を見つけられません。区分は Python の計算（手元で実行）です。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 3: Modelica の結果との比較"><h2>数値例 3: Modelica の結果との比較</h2><p>CI の openmodelica ジョブは <code>package.mo</code> の <code>SpringMass</code>（20 s）と <code>HeatCapacity</code>（600 s）を OpenModelica 1.27.2 で実行し、解析解との最大差と、MSL の部品版と式版の最大差を記録しました（S012、run 42459071712）。次は<strong>記録済みの値（CI）</strong> と、Python の Euler（dt = 0.002 s）の対比です。</p>
+<table>
+<thead>
+<tr>
+<th>比べるもの</th>
+<th>ばね m</th>
+<th>熱 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euler と解析解（Python、手元で実行）</td>
+<td>0.00742</td>
+<td>3.68e-5</td>
+</tr>
+<tr>
+<td>式版と解析解（記録済み、CI）</td>
+<td>1.19e-5</td>
+<td>3.58e-4</td>
+</tr>
+<tr>
+<td>部品版と式版（記録済み、CI）</td>
+<td>6.11e-16</td>
+<td>3.99e-4</td>
+</tr>
+</tbody>
+</table>
+<p>ばねは OpenModelica の差が Euler の約 620 分の 1 です。熱は逆で、OpenModelica の 3.58e-4 K が Euler の約 9.7 倍大きく、固定の小さい刻みの Euler の方が小さい差です。誤差の大きさは方程式ではなく、積分の方法・刻み・許容誤差で決まります。CI の判定の基準はばね 1e-3 m、熱 1e-3 K です。</p>
+<p>ソルバ名・許容誤差・出力間隔は記録に無く【未確認】です。部品版と式版で熱の差が 3.99e-4 K 残るのは、式は同じでも変数の消去の仕方が違い、数値の道筋が変わるためと推測しますが【未確認】です。RC は部品版と式版が一致しました（差 0）。この章の Python は OpenModelica の実行の代わりではありません。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">cd src/Python/examples &amp;&amp; python3 -c 'import basics; print(basics.compare_spring_and_heat()); print(basics.energy_balance_errors(0.002))'
+python3 src/Python/figures/fig_numerics.py
+python3 scripts/build_figures.py --check
+</code></pre>
+<p>1 本目は dt = 0.002 s の最大誤差（ばね約 0.00742 m、熱約 3.68e-5 K）と、残差（ばね約 0.00876 J、熱約 2.56e-9 J）を表示します。2 本目は <code>data/numerics/</code> に CSV と SVG を作り、3 本目は作り直した結果を <code>data/</code> とバイト比較します。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見ます。RC の比較は <code>python3 src/Python/examples/basics.py</code> です。</p>
+<p>Modelica 側は <code>omc src/Modelica/ModelicaLearningJP/check.mos</code> で <code>SpringMass</code> と <code>HeatCapacity</code> を動かし、結果を可視化して式版と部品版を比べます（スクリプト自体は判定しません）。CI は <code>src/Modelica/verify_results.py</code> で判定します。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/numerics/spring_response.svg" alt="ばねの変位。青が解析解、赤の破線が dt = 0.1 s の Euler、緑の点線が dt = 0.02 s の Euler" /></p>
+<p>横軸は時間 0〜20 s、縦軸は変位（m）です。青の解析解は包絡線の内側で減衰します。赤（dt = 0.1 s）は 6 s 以降も大きさが 1.00 m のまま減衰せず、解析解の 0.73 m 以下とずれます。緑（dt = 0.02 s）は近づきます。</p>
+<p><img src="../../data/numerics/heat_response.svg" alt="熱容量の温度。青が解析解、赤の破線が dt = 50 s の Euler、緑の点線が dt = 10 s の Euler" /></p>
+<p>横軸は時間 0〜600 s、縦軸は温度（K）です。Euler は立ち上がりで解析解の上を通り、293.15 K へ下から近づいて超えません。dt = 50 s は時定数の半分で、増幅率は 0.5 です。</p>
+<p><img src="../../data/numerics/spring_heat.svg" alt="ばねの収支の残差と刻み。青の実測は赤の破線 4.32*dt に近づく直線で、熱の残差は 0 の線に重なる" /></p>
+<p>横軸は刻み dt（s）、縦軸は 20 s までの残差（J）です。青は dt が小さいほど赤の破線（4.32*dt）に重なり、原点を通る直線なら 1 次です。緑の点線（熱）は約 1e-9 J で、この縦軸では 0 に見えます。</p>
+<p>赤が減衰しない理由は 1 周期で平均すると <code>v^2</code> と <code>(der(v))^2</code> がどちらも E に近く、1 ステップの E の変化が約 <code>E*dt*(dt-d)</code> になるためです（近似）。dt が d = 0.1 より小さければ E は減り、大きければ増えます。20 s のエネルギーは dt = 0.05 s で 0.191 J、dt = 0.1 s で 0.52 J（初期は 0.5 J）、dt = 0.2 s で 3.79 J でした。区分は Python の計算（手元で実行）で、OpenModelica の結果ではありません。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>ばねの振幅が減らない、または増える: 刻み dt が減衰係数の数値 d = 0.1 以上です。確認: <code>data/numerics/spring_heat.csv</code> の残差と、dt を 0.02 s 以下にしたときの変位。</li>
+<li>熱の収支の残差が 1e-9 J なので Euler は正確だと考える: 更新式と同じ式の収支なので、誤差を測れません。確認: <code>compare_spring_and_heat</code> の解析解との差（熱は dt = 0.002 s で 3.68e-5 K）。</li>
+<li>解析解と合わない: 初期値の入れ違いです。ばねは x = 1 m と v = 0、熱は 283.15 K です。確認: <code>package.mo</code> の <code>start=…, fixed=true</code>。</li>
+<li>式の単位が合わない: N と W を混ぜています。確認: 各項を SI 単位で書き、<code>dE/dt</code> の各項が N·m/s = W になるか。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/08.md">演習 08</a> の「時定数と対応」「熱の解析解」「ばねのエネルギー」「減衰振動」「収支の残差」「誤りの指摘」と、発展問題「刻みと減衰」の 7 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch08-spring-heat-balance.html">ch08-spring-heat-balance.html</a>。スライド・スライダー・<code>.mo</code> の実行をまとめたノートは <code>src/marimo/ch08_spring_heat_balance.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>電気・熱・機械の式は蓄えの変化率 = 流入 - 流出から同じ形で立ち、RC と熱は 1 階（時定数 R*C と C/G）、ばね質点は 2 階（周期 6.29 s の減衰振動）です。</li>
+<li>ばねの <code>dE/dt=-d*v^2</code> は W の式で、Euler の収支の残差は dt にほぼ比例します（0.0464 J から 0.00876 J）。熱の収支は更新式と同じ式なので、離散化の誤差を測れません。</li>
+<li>OpenModelica の差（ばね 1.19e-5 m、熱 3.58e-4 K。CI の記録）は、Euler の誤差と比べて、積分の方法と刻みで決まります。</li>
+</ul>
+<p>次は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> で、同じ熱容量の式に暖房と外気を足します。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python 3.12.3 で実行（手元）。Modelica は CI の記録（OpenModelica 1.27.2、S012、run 42459071712）。</li>
+<li>理想化: ばねは m = k = 1、d = 0.1 の線形で、摩擦や非線形は扱いません。熱は温度が一様な 1 つの集中熱容量と一定の外気で、内部の温度分布や放射は扱いません（集中とみなせる条件は [49]）。数値はこの設定の値で、他のモデルへの精度保証ではありません。</li>
+<li>【未確認】: CI の <code>SpringMass</code>・<code>HeatCapacity</code> を出した積分法・許容誤差・出力間隔。部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia を要約モデル経由で読んだ要旨で、教科書への差し替えは未定。</li>
+<li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（旧章から。式と方程式の定義）。</li>
+<li>[44] <a href="https://en.wikipedia.org/wiki/Euler_method">Euler method（Wikipedia）</a>（確認日 2026-12-02 UTC。大域誤差が h に比例し 1 次の方法であること。要約モデル経由）。</li>
+<li>[48] <a href="https://en.wikipedia.org/wiki/Harmonic_oscillator">Harmonic oscillator（Wikipedia）</a>（確認日 2026-12-02 UTC。減衰比 ζ = c/(2√(mk))、ζ &lt; 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰したときのエネルギーの変化率の式は載っていなかった。要約モデル経由）。</li>
+<li>[49] <a href="https://en.wikipedia.org/wiki/Lumped-element_model">Lumped-element model（Wikipedia）</a>（確認日 2026-12-02 UTC。熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つこと。要約モデル経由）。</li>
+<li>[50] <a href="https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies">Mechanical–electrical analogies（Wikipedia）</a>（確認日 2026-12-02 UTC。力と電圧の類推で、質量がインダクタンス、コンプライアンスが静電容量、ダンパが抵抗に対応すること。要約モデル経由）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="07-msl.html">前の章</a> <a href="09-fluid-media.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

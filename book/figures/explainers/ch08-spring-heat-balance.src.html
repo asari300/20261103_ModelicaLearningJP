@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>ばねのエネルギー収支と刻み、熱の収支は誤差を測れない</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.ok { fill: var(--ok); }
+.dot.bad { fill: var(--risk); }
+.dot.edge { fill: none; stroke: var(--accent); stroke-width: 3; }
+.zone-ok { stroke: var(--ok); stroke-width: 10; stroke-linecap: butt; fill: none; }
+.zone-bad { stroke: var(--risk); stroke-width: 10; stroke-linecap: butt; stroke-dasharray: 6 3; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">08 RC・ばね質点・熱容量：式の対応とエネルギー収支</p>
+    <h1>陽 Euler は、刻みが減衰係数より大きいとばねのエネルギーを増やす。熱の収支は更新式そのものなので、誤差を測れない</h1>
+    <p class="lead">ばね（m = k = 1、d = 0.1）の 20 s のエネルギーは、dt = 0.05 s で 0.191 J、0.1 s で 0.52 J、0.2 s で 3.79 J（初期は 0.5 J）。収支の残差は dt = 0.01 s で 0.0464 J、0.002 s で 0.00876 J と、刻みにほぼ比例して減る。どちらも Python の計算で、OpenModelica の結果ではない。</p>
+  </header>
+
+  <figure id="fig-energy">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 250" aria-label="ばねの陽 Euler の刻み dt の軸（0 から 0.2 s）。0 から 0.1 s は 20 s のエネルギーが減る側で、dt が 0.05 s で 0.191 J。0.1 s は境目で 0.52 J。0.1 s より大きい側は増える側で、0.2 s で 3.79 J。">
+      <text class="ve-tag" x="20" y="24">20 s のエネルギー（初期 0.5 J）</text>
+      <path class="zone-ok" d="M20 42H160"/>
+      <path class="zone-bad" d="M160 42H300"/>
+      <path class="guide" d="M160 32V160"/>
+      <text class="ve-tag" x="20" y="70">減る dt &lt; 0.1</text>
+      <text class="ve-tag risk" x="168" y="70">増える dt &gt; 0.1</text>
+      <circle class="dot ok" cx="90" cy="120" r="6"/>
+      <circle class="dot edge" cx="160" cy="120" r="6"/>
+      <circle class="dot bad" cx="300" cy="120" r="6"/>
+      <text class="ve-tag" x="90" y="146" text-anchor="middle">0.191 J</text>
+      <text class="ve-tag key" x="160" y="170" text-anchor="middle">0.52 J</text>
+      <text class="ve-tag risk" x="296" y="146" text-anchor="end">3.79 J</text>
+      <path class="ve-axis" d="M20 190H300"/>
+      <text class="ve-tag" x="20" y="208" text-anchor="middle">0</text>
+      <text class="ve-tag" x="90" y="208" text-anchor="middle">0.05</text>
+      <text class="ve-tag" x="160" y="208" text-anchor="middle">0.1</text>
+      <text class="ve-tag" x="300" y="208" text-anchor="middle">0.2</text>
+      <text class="ve-tag" x="10" y="238">dt（s）。縮尺は 0.1 s = 140 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>丸が 3 つの刻み。1 周期で平均すると、1 ステップのエネルギーの変化は約 <code>E*dt*(dt-d)</code>。dt が d = 0.1 より小さければ減り、dt = 0.1 s はほぼ初期の値を保ち、0.2 s は 3.79 J まで増える。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">収支の残差と刻み</p>
+    <h2>残差は dt に比例し、刻みを 5 分の 1 にすれば残差も約 5 分の 1 になる</h2>
+    <figure id="fig-residual">
+      <div class="frame">
+        <ve-bars max="320" label="ばねの収支の残差。dt = 0.05 s で 316 mJ、0.02 s で 99.8 mJ、0.01 s で 46.4 mJ、0.005 s で 22.4 mJ、0.002 s で 8.76 mJ、0.001 s で 4.35 mJ"><ve-bar value="316">dt 0.05</ve-bar><ve-bar value="99.8">dt 0.02</ve-bar><ve-bar value="46.4" hot>dt 0.01</ve-bar><ve-bar value="22.4">dt 0.005</ve-bar><ve-bar value="8.76" hot>dt 0.002</ve-bar><ve-bar value="4.35">dt 0.001</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>棒の値は 20 s までの残差の最大を mJ で示したもの（0.0464 J = 46.4 mJ）。1 ステップの残差の増分は <code>(dt^2/2)*(v^2+(x+d*v)^2)</code> で、20/dt 回積み上がって dt に比例する。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">dt を 0.01 s から 0.002 s にしたときの残差の比</span><span class="val">5.29<span class="unit">倍小さい</span></span></div>
+      <div class="kpi"><span class="ve-label">熱の残差（dt = 0.002 s）</span><span class="val">2.56e-9<span class="unit">J、丸め誤差</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、Python の計算と CI の記録だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>Euler の最大誤差（ばね 0.00742 m、熱 3.68e-5 K）、収支の残差、エネルギー</td><td>Python の計算（手元で実行）。OpenModelica の結果ではない</td></tr>
+        <tr><td>OpenModelica の解析解との差（ばね 1.19e-5 m、熱 3.58e-4 K）、部品版と式版（6.11e-16 m、3.99e-4 K）</td><td>記録済みの値（CI、S012、run 42459071712）。ソルバと許容誤差は記録に無く【未確認】</td></tr>
+        <tr><td>減衰振動の解、エネルギーの式、集中熱容量の条件</td><td>Wikipedia の 3 ページ（要約モデル経由）。一次の教科書は【未確認】</td></tr>
+        <tr><td>実機・実 FMU・実測</td><td>この章では扱わない</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>電気・熱・機械の式が、同じ保存則から立つことを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch08-spring-heat-balance-diagram.svg" width="968" height="636" alt="蓄えの変化率が流入から流出を引いた量に等しいという保存則から、電気の RC（1 階）、熱の集中熱容量（1 階）、機械のばね質点（2 階）の式が立つ図。ばねのエネルギー収支は dE/dt が負の d と v の 2 乗に等しい">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch08-spring-heat-balance.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/08-basic-models.md">RC・ばね質点・熱容量を比べる</a>。演習: <a href="../../exercises/08.md">演習 08</a>。ノート: <code>src/marimo/ch08_spring_heat_balance.py</code>。数値は本文と <code>src/Python/figures/fig_numerics.py</code> の出力に合わせ、ここでは新しい数値を作っていない（棒の単位だけ J から mJ に直した）。</p>
+  </section>
+</main></body>
+</html>

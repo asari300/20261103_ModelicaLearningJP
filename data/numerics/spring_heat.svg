@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Energy-balance residual at 20 s against the step size</title>
+<desc>Residual of the spring energy balance for step sizes from 0.001 to 0.1 s. It follows a straight line through the origin, about 4.32 times dt, so it is first order. The heat-capacity residual stays at about 1e-9 J, the size of floating-point round-off.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="294.83" x2="698" y2="294.83" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.83" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="235.65" x2="698" y2="235.65" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.65" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="176.48" x2="698" y2="176.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="117.31" x2="698" y2="117.31" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.31" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="58.13" x2="698" y2="58.13" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.13" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.00</text>
+<line x1="202.00" y1="354" x2="202.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="202.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.02</text>
+<line x1="326.00" y1="354" x2="326.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="326.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.04</text>
+<line x1="450.00" y1="354" x2="450.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="450.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.06</text>
+<line x1="574.00" y1="354" x2="574.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="574.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.08</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.10</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="698.00,58.00 388.00,260.42 202.00,324.48 140.00,340.28 109.00,347.38 90.40,351.41 84.20,352.71" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="698.00,226.09 388.00,290.04 202.00,328.42 140.00,341.21 109.00,347.60 90.40,351.44 84.20,352.72" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="698.00,354.00 388.00,354.00 202.00,354.00 140.00,354.00 109.00,354.00 90.40,354.00 84.20,354.00" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">spring residual</text>
+<line x1="217" y1="24" x2="235" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="241" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">4.32*dt (first order)</text>
+<line x1="398" y1="24" x2="416" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="422" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">heat residual (round-off)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">step size dt (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">residual (J)</text>
+</svg>
