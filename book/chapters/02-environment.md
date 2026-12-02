@@ -1,43 +1,139 @@
 # 実行環境を整える
 
-## 目標と前提
-30分。Linuxの端末で現在地と利用可能なツールを確認し、PythonとModelicaの検証範囲を分けます。第01章の実行例を前提とします。
+## 学習目標・前提・時間
 
-## 環境の構成
-Pythonは数値比較、OpenModelicaはModelicaの翻訳・実行に使います。Rustや特定ライブラリは後続章の任意依存です。
+- この教材を手元で動かすのに要るもの（Python の `.venv`、mise、任意で OpenModelica）を、設定ファイルから挙げられる。
+- CI の 13 ジョブを、手元にタスクがあるものと、手元に入れないものに分けられる。
+- 結果を「実行した」「合成 fixture」「loopback」「未実行」に分けて書ける。
 
-```mermaid
-sequenceDiagram
-  participant U as 学習者
-  participant P as Python
-  participant O as OpenModelica
-  U->>P: 解析解とEuler法を比較
-  U->>O: モデルを翻訳・実行
-  O-->>U: 結果または診断
+前提は [01](01-learning-path.md) です。時間は 30 分。次は [03](03-language.md) です。
+
+## 原理: 手元で動かすものと CI に任せるもの
+
+読み手が自分で動かして確かめるものは手元に入れ、重い外部の道具は CI に任せる方針です。Python の例は標準ライブラリだけで動きます。スライドの生成と試験では `.venv` に固定の依存を入れ、Julia・Rust・Node などは mise が版を固定して入れます。OpenModelica は任意の道具です。無くても本文は読めます。OpenFOAM と preCICE は手元に入れません（ADR-0002・0004）。
+
+道具の版は `mise.toml` に書き、`mise.lock` で固定します [220]。`mise.toml` の `[tasks.名前]` は `mise run 名前` で動きます [221]。Python は mise に書かず、`python3` が `.venv` を作ります。CI の Python は 3.12 です。
+
+## 準備の手順
+
+```bash
+git clone <リポジトリの URL> ~/work/ModelicaLearningJP
+cd ~/work/ModelicaLearningJP
+mise trust && mise install --locked
+mise run setup
 ```
 
-Pythonの成功はModelicaコンパイルの成功を意味しません。
+`mise install --locked` は、`mise.lock` に無い版を解決しません [220]。要る道具だけ入れてもかまいません。`mise run setup` は `.venv` を作り、スライド生成の依存を入れます。mise を使わないなら、`sh scripts/setup.sh` でも同じ `.venv` ができます。その先の `mise run check` が core の試験で、CI の `core` ジョブと同じ検査です。
 
-## 実行前の確認
-リポジトリ直下で `python3 --version`、`command -v omc` を実行します。後者が何も表示しなければ、このシェルでは見つかっていません。サーバー提供環境でもOS権限や導入状態を推測しません。
+## 数値例 1: 道具の数と版の固定
 
-## Pythonの最小例
-`python3 src/Python/examples/basics.py` でCSVとSVGを作ります。詳細な実装は[basics.py](../../src/Python/examples/basics.py)を参照してください。Python本体は標準ライブラリだけを使います。
+`mise.toml` の `[tools]` は 9 つで、`mise.lock` が記録する名前も 9 つです（Julia は 2 項で、項は計 10）。8 つは版の数字で固定し、Rust だけ `stable`（チャンネルの名前）です。
 
-## Modelicaツール
-OpenModelicaがある環境ではOMEditで[package.mo](../../src/Modelica/ModelicaLearningJP/package.mo)を開き、目的のモデルを選びます。OMEditの操作は公式ガイド[3]を参照してください。
+| 道具 | 版 | 使う所 |
+| --- | --- | --- |
+| uv | 0.13.6 | Python 3.12 の別環境 |
+| rust | stable | `src/Rust` |
+| julia | 1.13.2 | RC の例 |
+| zig | 0.17.0 | RC の例 |
+| go | 1.27.2 | RC の例 |
+| erlang | 27.3.4.19 | Elixir・Gleam |
+| elixir | 1.18.3-otp-27 | RC の例 |
+| gleam | 1.19.2 | RC の例 |
+| node | 24.23.0 | 図解のレンダラ |
 
-## スライドの再生成
-`mise run setup`（または `sh scripts/setup.sh`。`.venv` に固定依存を入れる）を実行したあと、`.venv/bin/python scripts/build_slides.py` を実行します。`python3 -m http.server 8000` で `http://localhost:8000/slides/` を開きます。file://ではブラウザのClipboard制約が異なるため、失敗時は選択してコピーします。
+Python の依存は 4 つの要求ファイルに分かれ、`==` で固定した数は 2・1・19・24 です。
 
-## よくあるエラー
-`No module named markdown_it` はHTML生成依存の不足です。`mise run setup` で `.venv` に固定依存を導入します。`omc: command not found` の場合、Modelicaは未実行として扱います。
+| ファイル | 固定した数 | 主な中身 |
+| --- | --- | --- |
+| `scripts/requirements-slides.txt` | 2 | `.venv`（スライド） |
+| `requirements-browser.txt` | 1 | Playwright 1.64.1 |
+| `requirements-fmi.txt` | 19 | FMPy 0.3.26 |
+| `requirements-marimo.txt` | 24 | marimo 0.26.0 |
 
-## 演習と解答
-[演習02](../exercises/02.md)。`command -v omc` が空のとき、Python成功だけで何を結論できるか考えます。答えはPython例だけの成功です。
+## 数値例 2: CI の 13 ジョブと手元の対応
+
+`ci.yml` のジョブは 13 で、4 つに分けます。
+
+| 分け方 | ジョブ | 数 |
+| --- | --- | --- |
+| mise のタスクがある | core・lang・rust・fmi・browser・marimo | 6 |
+| 別の `.venv` で動かせる | protocols | 1 |
+| 外部の道具を別に入れる | openmodelica・buildings・rumoca | 3 |
+| 手元に入れない | precice・precice-openfoam・openfoam | 3 |
+
+タスクは 11 あります。CI と対応する 6 つは `check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check` で、残りは `setup`・`docs:check` と、図解を作る `explainers:build`・`explainers:check`・`explainers:excalidraw` です。
+
+## 構成図
+
+```mermaid
+flowchart LR
+  T[mise.toml: 道具 9・タスク 11] --> L[mise.lock: 版を固定]
+  T --> R[mise run: CI と同じ 6 タスク]
+  R --> C[CI の 13 ジョブのうち 6]
+  X[OpenModelica・OpenFOAM・preCICE] -.->|CI だけ| J[CI の残り 7 ジョブ]
+```
+
+実線は手元で動かせるもの、点線は手元に入れない道具で、`mise.toml` が版を決め、`mise.lock` が固定します。手元と CI で同じ検査を回せるのは 6 ジョブで、残りの 7 ジョブは外部の道具の有無で分かれます。
+
+## 実行
+
+```bash
+python3 src/Python/examples/env_inventory.py
+mise tasks ls
+command -v omc
+```
+
+1 本目は設定ファイルを読み、数値例の数を 3 行で表示します。2 本目は mise のタスクの一覧、3 本目は `omc` の場所です。
+
+## 期待結果と図の読み方
+
+この章に結果の図はありません。
+
+| 確かめること | 期待 | 区分 |
+| --- | --- | --- |
+| 1 本目の出力 | 道具 9・lock 9（10 項）・タスク 11、ジョブ 13 は 6・1・3・3 | 手元で実行（Python、試験） |
+| 3 本目 | パスなら導入済み、空なら未導入 | 読み手の機械で決まる |
+| 13 ジョブの成功 | CI の記録（2026-12-02、run 46897821491、S081 の作業記録より） | CI の記録 |
+
+## OpenModelica と notebook の入れ方
+
+OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は `omc=1.27.2-1` を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示していて、1.27.2 の入手の状況は【未確認】です。Windows と macOS の手順は書きません。IDE の OMEdit は [19](19-ide-history.md) に任せます。
+
+図解とノートの開き方は [01](01-learning-path.md) にあります。依存の入れ方だけ書くと、`mise run marimo:check` が Python 3.12 の `.venv-marimo` を作り、`requirements-marimo.txt` の 24 を入れて、ノートを検査して実行します [223]。このタスクは `omc` を動かしません。
+
+## 検証の約束
+
+結果は 4 つに分けて書きます。「実行した」はその場で動かしたもの、「合成 fixture」は作った入力での試験、「loopback」は同じ機械の中の通信、「未実行」は動かしていないものです。Python の成功を、実 FMU・実 CFD・実機の成功の代わりにしません。この教材の通信の例は loopback だけで、実機は接続していません。OpenModelica の実行は CI の記録で、手元の `omc` の結果と区別して書きます。
+
+## よくある誤りと切り分け
+
+- 症状: `mise install --locked` が `bun@latest is not in the lockfile` で止まる。原因: mise の全体の設定にある道具も対象になり、この `mise.lock` に無い。確認: `mise config ls` で道具の出どころを見ます。この 9 つが入っていれば、教材の実行には響きません。
+- 症状: `venv/ensurepip unavailable`。原因: `python3 -m venv` が使えない。確認: `python3 -m ensurepip --version`。管理者に venv の部品を頼みます。
+- 症状: スライド生成が依存の不足で止まる。原因: `.venv` を使っていない。確認: `ls .venv/bin/python` と `mise run setup`。
+- 症状: `omc: command not found`。原因: 未導入。扱い: Modelica は未実行として書きます。
+
+## 演習
+
+[演習 02](../exercises/02.md) の「数える」「分ける」「区分」「誤りの指摘」「手順」と発展問題。
+
+図解は [ch02-environment-split.html](../figures/explainers/ch02-environment-split.html)、ノートは `src/marimo/ch02_environment_split.py`（[開き方](../../src/marimo/README.md)）。
+
+## まとめと次の章
+
+- 手元で動かすのは `.venv`・mise・任意の OpenModelica で、版は `mise.toml` と `mise.lock` が決めます。
+- CI の 13 ジョブのうち 6 は同じ検査を手元で回せ、3 は外部の道具が要り、3 は手元に入れません。
+- 結果は「実行した」「合成 fixture」「loopback」「未実行」に分けて書きます。
+
+次は [03](03-language.md) です。
 
 ## 制約と出典
-確認日 2026-11-05 UTC。検証環境のPythonは3.12.3、OpenModelicaは未導入でした。2026-11-08 からはCI（GitHub Actions、Python 3.12、OpenModelica 1.27.2）でも実行しています。別環境の動作を保証しません。一次資料: [3] [OMEdit User’s Guide](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html)。
 
-### 検証の順序と診断
-直下で `python3 -m unittest tests.test_basics -v` を実行し、`OK` を確認します。テストは一時ディレクトリに出力し、標準ライブラリだけを使います。次に `command -v omc` がパスを表示する環境だけで `omc src/Modelica/ModelicaLearningJP/check.mos` を使います。スクリプトはカレントディレクトリに生成物を作るため、重要な同名ファイルを置かないでください。各 `checkModel` の診断、`simulate` の結果ファイル名と `getErrorString()` を個別に読みます。終了コードだけでは各モデルの成功を保証しません。[実行スクリプト](../../src/Modelica/ModelicaLearningJP/check.mos)と同じ8モデルを、CIが `src/Modelica/verify.mos` でOpenModelica 1.27.2・MSL 4.0.0 を読み込んで検査・実行しています（S012）。手元の環境では使う版を確かめてください。OMC API一次資料: [OpenModelica Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/scripting_api.html)（ページ取得 2026-11-05 UTC、版固定なし）。
+- 確認日: 2026-12-02。数は `mise.toml`・`mise.lock`・`ci.yml`・要求ファイルを読んだ値です。
+- 版: CI は Ubuntu 24.04、Python 3.12、OpenModelica 1.27.2。
+- 【未確認】: Windows・macOS で動くか。`mise.lock` に両方の取得先が載る道具はあるが、動作は確かめていません。OpenModelica 1.27.2 の配布元での入手の状況。
+- [220] [mise.lock](https://mise.jdx.dev/dev-tools/mise-lock.html)（2026-12-02 UTC。`lockfile = true` と `install --locked`。要約モデル経由）。
+- [221] [mise tasks](https://mise.jdx.dev/tasks/)（同。`[tasks.名前]` と `mise run`。要約モデル経由）。
+- [222] [OpenModelica Linux](https://openmodelica.org/download/download-linux/)（同。apt の手順と版の表示。要約モデル経由）。
+- [223] [marimo の導入](https://docs.marimo.io/getting_started/installation/)（同。pip・uv での導入と仮想環境。要約モデル経由）。
+
+[//]: # (chapter-type: v2)

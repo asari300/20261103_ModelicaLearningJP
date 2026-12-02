@@ -1,0 +1,359 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "ModelicaLearningJP",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 40,
+      "y": 24,
+      "width": 920,
+      "height": 35,
+      "text": "手元で動かすものと、CI に任せるもの",
+      "originalText": "手元で動かすものと、CI に任せるもの",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 40,
+      "y": 76,
+      "width": 920,
+      "height": 25,
+      "text": "mise の 6 つのタスクは CI の 13 ジョブのうち 6 と同じ検査。重い外部の道具は手元に入れない",
+      "originalText": "mise の 6 つのタスクは CI の 13 ジョブのうち 6 と同じ検査。重い外部の道具は手元に入れない",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#495057",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "L_head",
+      "type": "text",
+      "x": 40,
+      "y": 118,
+      "width": 380,
+      "height": 26,
+      "text": "手元の機械",
+      "originalText": "手元の機械",
+      "fontSize": 22,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#495057",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "R_head",
+      "type": "text",
+      "x": 560,
+      "y": 118,
+      "width": 400,
+      "height": 26,
+      "text": "GitHub Actions（13 ジョブ）",
+      "originalText": "GitHub Actions（13 ジョブ）",
+      "fontSize": 22,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#495057",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "L1_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 150,
+      "width": 380,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d0ebff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "L1",
+      "type": "text",
+      "x": 40,
+      "y": 160,
+      "width": 380,
+      "height": 70,
+      "text": ".venv\nスライドの依存 2・要求ファイル 4",
+      "originalText": ".venv\nスライドの依存 2・要求ファイル 4",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "L2_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 270,
+      "width": 380,
+      "height": 100,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffec99",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "L2",
+      "type": "text",
+      "x": 40,
+      "y": 280,
+      "width": 380,
+      "height": 80,
+      "text": "mise の道具 9・タスク 11\nmise run の 6 つが CI と同じ検査",
+      "originalText": "mise の道具 9・タスク 11\nmise run の 6 つが CI と同じ検査",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "L3_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 400,
+      "width": 380,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e9ecef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "L3",
+      "type": "text",
+      "x": 40,
+      "y": 410,
+      "width": 380,
+      "height": 70,
+      "text": "OpenModelica（任意）\nCI が確かめた版は 1.27.2",
+      "originalText": "OpenModelica（任意）\nCI が確かめた版は 1.27.2",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "R1_box",
+      "type": "rectangle",
+      "x": 560,
+      "y": 150,
+      "width": 400,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d3f9d8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "R1",
+      "type": "text",
+      "x": 560,
+      "y": 160,
+      "width": 400,
+      "height": 70,
+      "text": "同じ検査を手元で回せる 6\ncore・lang・rust\nfmi・browser・marimo",
+      "originalText": "同じ検査を手元で回せる 6\ncore・lang・rust\nfmi・browser・marimo",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "R2_box",
+      "type": "rectangle",
+      "x": 560,
+      "y": 270,
+      "width": 400,
+      "height": 100,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffd8a8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "R2",
+      "type": "text",
+      "x": 560,
+      "y": 280,
+      "width": 400,
+      "height": 80,
+      "text": "外部の道具や別の .venv が要る 4\nopenmodelica・buildings\nrumoca・protocols",
+      "originalText": "外部の道具や別の .venv が要る 4\nopenmodelica・buildings\nrumoca・protocols",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "R3_box",
+      "type": "rectangle",
+      "x": 560,
+      "y": 400,
+      "width": 400,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e5dbff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "R3",
+      "type": "text",
+      "x": 560,
+      "y": 410,
+      "width": 400,
+      "height": 70,
+      "text": "手元に入れない 3（ADR-0002・0004）\nprecice・precice-openfoam\nopenfoam",
+      "originalText": "手元に入れない 3（ADR-0002・0004）\nprecice・precice-openfoam\nopenfoam",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "A1",
+      "type": "arrow",
+      "x": 420,
+      "y": 320,
+      "width": 140,
+      "height": 125,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          140,
+          -125
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "a1",
+      "type": "text",
+      "x": 428,
+      "y": 334,
+      "width": 120,
+      "height": 24,
+      "text": "同じ検査",
+      "originalText": "同じ検査",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1971c2",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "A2",
+      "type": "arrow",
+      "x": 420,
+      "y": 445,
+      "width": 140,
+      "height": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          140,
+          -100
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "strokeStyle": "dashed"
+    },
+    {
+      "id": "a2",
+      "type": "text",
+      "x": 428,
+      "y": 456,
+      "width": 130,
+      "height": 24,
+      "text": "omc があれば",
+      "originalText": "omc があれば",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1971c2",
+      "roughness": 0,
+      "autoResize": false
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  },
+  "files": {}
+}

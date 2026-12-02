@@ -5,6 +5,7 @@
 | ファイル | 章 |
 | --- | --- |
 | [ch01_learning_path.py](ch01_learning_path.py) | [01 Modelicaの全体像と学習経路](../../book/chapters/01-learning-path.md)（実行できる `.mo` が無い章。ノートの開き方とボタンの意味を最初の 1 枚で説明。RC の `.mo` は 05 章） |
+| [ch02_environment_split.py](ch02_environment_split.py) | [02 実行環境を整える](../../book/chapters/02-environment.md)（実行できる `.mo` が無い章（`# no-mo:`）。`mise.toml`・`mise.lock`・`ci.yml`・要求ファイルを読んで、CI のジョブと mise の道具を選ぶと、手元の対応と版が出る。`omc` の有無と版を 1 回表示するだけ） |
 | [ch03_declaration_equation_count.py](ch03_declaration_equation_count.py) | [03 Modelicaの文法と方程式](../../book/chapters/03-language.md)（`package.mo` の model を選ぶと宣言と方程式の一覧と数が出る。同じモデルを 05・08 章のノートが実行しているので、`.mo` のセルは置かない（`# no-mo:`）） |
 | [ch06_package_design.py](ch06_package_design.py) | [06 再利用できるモデルの設計](../../book/chapters/06-design.md)（`package.mo` の model を、式の有無・`replaceable`・`redeclare` で絞る。`FluidCircuit` は CI が実行しているので、`.mo` のセルは置かない（`# no-mo:`）） |
 | [ch04_connection_equations.py](ch04_connection_equations.py) | [04 非因果モデリングと接続](../../book/chapters/04-acausal.md)（接続集合の大きさ k のスライダーと、`package.mo` の部品版 model を選んで接続の式を数える対話。同じモデルを CI が動かすので、`.mo` のセルは置かない（`# no-mo:`）） |
@@ -21,6 +22,7 @@
 | [ch16_library_selection_matrix.py](ch16_library_selection_matrix.py) | [16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる](../../book/chapters/16-library-comparison.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで軸ごとに絞る表と、`N_runs × t_run` のスライダー） |
 | [ch20_fmu_anatomy.py](ch20_fmu_anatomy.py) | [20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い](../../book/chapters/20-fmi.md)（実行できる `.mo` が無い章。C 製の熱 FMU の xml と ZIP の構成の読み取りと、ME・CS の呼び出しの並び。FMU は作らず動かさない） |
 | [ch22_fmu_io.py](ch22_fmu_io.py) | [22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ](../../book/chapters/22-python-fmu.md)（実行できる `.mo` が無い章。`modelDescription.xml` の役割と start、記録した Feedthrough の入力と出力の 1 刻みの遅れ、Q の書き忘れ。FMU も FMPy も動かさない） |
+| [ch23_rust_fmi_order.py](ch23_rust_fmi_order.py) | [23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける](../../book/chapters/23-rust.md)（実行できる `.mo` が無い章。Rust のソースを読んで、作る順と壊す順、`unsafe` の数を示す。22 章の 5 段を選ぶと Rust と Python の行が並ぶ。cargo も FMU も動かさない） |
 | [ch25_cosim_step.py](ch25_cosim_step.py) | [25 協調シミュレーションの master：通信刻みと誤差、代数ループ](../../book/chapters/25-cosimulation.md)（実行できる `.mo` が無い章。玩具の 2 部分系の master と代数ループの反復の Python の計算。preCICE・OpenFOAM は動かさない） |
 | [ch26_openfoam_convergence.py](ch26_openfoam_convergence.py) | [26 OpenFOAMと熱境界](../../book/chapters/26-openfoam.md)（実行できる `.mo` が無い章。solid-slab の格子と刻みの収束の CI の記録を読み、期待される次数の線と比べる。解析解の温度分布は `check.py` の関数。OpenFOAM・preCICE は動かさない） |
 | [ch17_domain_map.py](ch17_domain_map.py) | [17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](../../book/chapters/17-other-domains.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで、分野の語を選ぶとその語の件と空欄が見える表。16 章の図のモジュールの関数で計算） |

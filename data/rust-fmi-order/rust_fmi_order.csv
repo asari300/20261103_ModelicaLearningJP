@@ -1,0 +1,15 @@
+seq,event,kind,source_line,unsafe
+1,dlopen,ffi,24,U
+2,Library(raw),rust,26,
+3,dlsym x9 (sym!),ffi,34-36,U
+4,fmi2Instantiate,ffi,41,U
+5,"Instance { c, free }",rust,43,
+6,fmi2SetupExperiment,ffi,45,U
+7,fmi2EnterInitializationMode,ffi,45,U
+8,fmi2ExitInitializationMode,ffi,45,U
+9,fmi2SetReal,ffi,47,U
+10,fmi2DoStep,ffi,48,U
+11,fmi2GetReal,ffi,49,U
+12,fmi2Terminate,ffi,51,U
+13,drop(instance) = fmi2FreeInstance,ffi,53,U
+14,drop(lib) = dlclose,ffi,53,U
