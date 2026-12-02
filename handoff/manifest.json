@@ -1,6 +1,6 @@
 {
-  "git_base": "b538920d12efbc5dc328ee6049f2e1681e35c062",
-  "created_utc": "2026-12-02T12:05:57.617142+00:00",
+  "git_base": "27ec05d4e7064d677591215f2a24bd8872861450",
+  "created_utc": "2026-12-02T12:10:34.818283+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -294,8 +294,8 @@
     },
     {
       "path": "book/chapters/01-learning-path.md",
-      "size": 12532,
-      "sha256": "8419de41b237ae41e1f3f76c4ea9edcf8f31f0ed0198af1c4cf8dd36943645df"
+      "size": 12926,
+      "sha256": "2a3de970720479855d1349d57f90adc70ea37f725766b32b44522dbb0c6df677"
     },
     {
       "path": "book/chapters/02-environment.md",
@@ -345,7 +345,7 @@
     {
       "path": "book/chapters/11-buildings.md",
       "size": 13274,
-      "sha256": "41080798f0dad4b4f5dd265464d13b3e78e8eb8ecbcd16be919a4c056b8c0219"
+      "sha256": "627bf7ea8ebad19120ff365078269a28cb8c44ce0852572afe35c00f66eb65ff"
     },
     {
       "path": "book/chapters/12-ibpsa.md",
@@ -429,13 +429,13 @@
     },
     {
       "path": "book/chapters/28-controls.md",
-      "size": 14033,
-      "sha256": "8042282c1aad284daaf4eb4499cd3706efbbca960c737a5eee2caa302dfe08ae"
+      "size": 14167,
+      "sha256": "6ba91b936b1d9c95fe64b9c892f290a83fa79cadcead96b804eb71a23c90f636"
     },
     {
       "path": "book/chapters/29-modbus.md",
       "size": 15951,
-      "sha256": "9c593771b92731a600f76ff2ccb2e3774dd8af669fa5102c53ebe0e348d342b0"
+      "sha256": "8f5210e657e78d5b6cb5b79d617b4590314741af9c20b9422a159a816c8fdcf8"
     },
     {
       "path": "book/chapters/30-bacnet.md",
@@ -474,8 +474,8 @@
     },
     {
       "path": "book/exercises/01.md",
-      "size": 5097,
-      "sha256": "03738b7f7d82c78872427c2fb1406042fd81d305ec557e5e28e2570fcf41fc11"
+      "size": 5123,
+      "sha256": "56408b275bf69fd670ca1a72c7c118d51061cd477f2b407f2673e6e1630f4b97"
     },
     {
       "path": "book/exercises/02.md",
@@ -664,13 +664,13 @@
     },
     {
       "path": "book/figures/explainers/ch01-learning-path.html",
-      "size": 61381,
-      "sha256": "1c3b5c424afbd6833a32229f13843445731da2627d167e0d85138be6865f7b4b"
+      "size": 61391,
+      "sha256": "6cf874f42ce595e6284793d933cf94ad84a243f7b5be734f8cf61de2d13d847d"
     },
     {
       "path": "book/figures/explainers/ch01-learning-path.src.html",
-      "size": 7972,
-      "sha256": "3efd6b9b9deb0851abd2f1bb970088db6f4f79f828d5a8f468dceca49d411246"
+      "size": 7982,
+      "sha256": "b905b5d57f9bee40a5bba2246b86ec8c1644304272cd1f193094470a341d51c5"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability-diagram.svg",
@@ -924,8 +924,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 7380,
-      "sha256": "c4a1f1bd6020b947f41059296347a6d5ed5d3cc293952742daee41520f88cf55"
+      "size": 9422,
+      "sha256": "b20a682f80f8f806c7b9a9b025592acf2e1a9478913f8019f1dd734392afe451"
     },
     {
       "path": "catalog/compatibility.md",
@@ -1439,8 +1439,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 85071,
-      "sha256": "f6c9aaa6cf0d0d6c96bdd9e6b42effe1b2e406c6fe7d1ab991dc6915b3ad4102"
+      "size": 85650,
+      "sha256": "7f3e4a49f5e939395e31713212d161762c9867e44ed14007d78b59863ce8870f"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1574,8 +1574,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 23962,
-      "sha256": "b5fa6e9faec388ac619b28aa0b9710a260b1529cc0736039eb58e60c9ce918b7"
+      "size": 31749,
+      "sha256": "478de77b3e280638fc07369ddef89cd180a7e2e1594fd0e57352ca7eaffb6a93"
     },
     {
       "path": "doc/research/sources-core.json",
@@ -1594,8 +1594,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 34115,
-      "sha256": "d44d2eb4465578dcc1ba40620a58db14160a2d3e0eec243287b3a74cc6edccf2"
+      "size": 34845,
+      "sha256": "7418b249afaf2e196c1b82cb52ba4f7b322694c6c1d726b8785ae7cf56c6e283"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2273,6 +2273,16 @@
       "sha256": "10740168b7db0fa3cc036e0a0439ef713d270f3154a9c6f4bd26fd279107b8ab"
     },
     {
+      "path": "doc/sessions/S070-refs-ch11-ch29/slides.html",
+      "size": 4519,
+      "sha256": "bcdc3e3e53d5b3c5c4d9fe09a56c257399ab01f654ea57784b9f942215d31f64"
+    },
+    {
+      "path": "doc/sessions/S070-refs-ch11-ch29/\u89e3\u8aac\u66f8.md",
+      "size": 5853,
+      "sha256": "b6a96f0989e9cc7b00277f4e8b6d20d4350810431ce34c46f9f9409a3d9f86c4"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2768,6 +2778,11 @@
       "sha256": "3b3f10763dc54bf509043855716850079683e48ec08afe05cbcd88a6b1f9d43a"
     },
     {
+      "path": "log/work/2026-12-02-s070-refs-ch11-ch29.md",
+      "size": 3585,
+      "sha256": "fa9ee2e738ed0225e8fe362b6794f06a7ed7caffb5024fd4ce82db58a57e6fb5"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -2899,8 +2914,8 @@
     },
     {
       "path": "slides/chapters/01-learning-path.html",
-      "size": 20171,
-      "sha256": "4f6e780b4f2d04d8b3c0d554b45160c5e671cf13f65f1a526d88dca9339cdc70"
+      "size": 20725,
+      "sha256": "c41894fad30ac5adf42ccf294c01b6aa0dadba424ff37ccdee912beb4ace1dca"
     },
     {
       "path": "slides/chapters/02-environment.html",
@@ -2950,7 +2965,7 @@
     {
       "path": "slides/chapters/11-buildings.html",
       "size": 21398,
-      "sha256": "a2668a40ee9481ef9882c3f191763da01d4c0a55c907b1802450667d2eed2340"
+      "sha256": "e9b45530145564a9eba1096f7f9c19d5417456ca78770bcca3f765ef7bf2ddb2"
     },
     {
       "path": "slides/chapters/12-ibpsa.html",
@@ -3034,13 +3049,13 @@
     },
     {
       "path": "slides/chapters/28-controls.html",
-      "size": 22446,
-      "sha256": "6b1bdd12bc39a87e444f25549fa6958609aed98d39ee5397510e972392a79d1d"
+      "size": 22580,
+      "sha256": "ef9d3c2c0138921b117fcf9e2974d4140cb9be53c692d654a0a5341a22188146"
     },
     {
       "path": "slides/chapters/29-modbus.html",
       "size": 25149,
-      "sha256": "338757e6f87dba383c04db14adbcb234801761f809e95175827980d922a5de14"
+      "sha256": "f79662e446269f7235adeb577f2fbf5b2804f924213023c3ea3d1a2c6cda1b6f"
     },
     {
       "path": "slides/chapters/30-bacnet.html",
@@ -3684,8 +3699,8 @@
     },
     {
       "path": "src/marimo/ch01_learning_path.py",
-      "size": 7842,
-      "sha256": "7ac45c0f55da47e944ab3456582d9cad30a673bfdbf0b2cf6188891d6fb48d94"
+      "size": 7852,
+      "sha256": "6f52131f0d0af90c1b187972560be80f45896e63cdc684195cf1944817d8215c"
     },
     {
       "path": "src/marimo/ch05_euler_stability.py",
@@ -3774,8 +3789,8 @@
     },
     {
       "path": "tests/test_book_shape.py",
-      "size": 8101,
-      "sha256": "1e6b70f6a87fefbd94155e66d97a56c02100cf65815cc313147b5830b367133a"
+      "size": 8163,
+      "sha256": "53ff17d09873e0cb2977c6e0da2533179c03146a1a9ef58c16c13e7beeeeab33"
     },
     {
       "path": "tests/test_catalog.py",
