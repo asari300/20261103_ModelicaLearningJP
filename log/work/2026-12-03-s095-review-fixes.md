@@ -45,7 +45,7 @@ S094 のレビュー（`log/review/2026-12-03-s094-book-review.md`）の指摘�
 - `validate_repository.py`: 0 validation errors。
 - `check_docs.py`: 切れ 0 件（文書 415 件・相対リンク 1159 件）。
 - `mise run check`・`lang:test` などの全体は回していない（CI に回す）。
-- CI の結果: 【親が記入】
+- CI の結果: main 6f1e720（S093・S094 まで）の run は、GitHub Actions の障害（2026-12-02T18:48Z から状況のページで Actions が major outage、Webhooks が degraded）で、push から 10 分たっても作られなかった。結果は次の記録に書く
 
 ## 残したこと
 
