@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>PythonからFMUを動かす流れ</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</p>
+    <h1>FMU は 5 段で動かす。書かない入力には start の値が入る</h1>
+    <p class="lead">Python から FMU を動かすとき、時間を進めるのは呼び出し側の <code>fmi2DoStep</code> だけで、入力を書くのも呼び出し側の仕事になる。ここに載せた数値は、本文と記録の値に合わせた。手元では FMU を動かしておらず、実行の根拠は CI の記録。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">流れ</p>
+    <h2>読む、作る、初期化する、刻みを繰り返す、終了する</h2>
+    <figure id="fig-flow">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 400" aria-label="FMU を動かす 5 段。1 読む: modelDescription.xml。2 作る: instantiate と、C・G・初期値の setReal。3 初期化: setupExperiment、enter、exit。4 刻みの繰り返し: 入力を setReal、doStep(t, h)、出力を getReal。ここだけが時間を進める。5 終了: terminate、freeInstance。">
+      <rect class="ve-slot" x="20" y="12" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="34" text-anchor="middle">① 読む</text>
+      <text class="ve-axis-t" x="160" y="56">modelDescription.xml</text>
+      <rect class="ve-slot" x="20" y="88" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="110" text-anchor="middle">② 作る</text>
+      <text class="ve-axis-t" x="160" y="132">instantiate、setReal（C・G）</text>
+      <rect class="ve-slot" x="20" y="164" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="186" text-anchor="middle">③ 初期化</text>
+      <text class="ve-axis-t" x="160" y="208">setupExperiment、enter、exit</text>
+      <rect class="ve-slot is-on" x="20" y="240" width="280" height="76" rx="6"/>
+      <text class="ve-tag key" x="160" y="262" text-anchor="middle">④ 刻みごとに繰り返す</text>
+      <text class="ve-axis-t" x="160" y="284">入力を setReal → doStep(t, h)</text>
+      <text class="ve-axis-t" x="160" y="304">→ 出力を getReal</text>
+      <rect class="ve-slot" x="20" y="336" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="358" text-anchor="middle">⑤ 終了</text>
+      <text class="ve-axis-t" x="160" y="380">terminate、freeInstance</text>
+      <g class="ve-dim"><path class="ln" d="M160 68V88M156 82l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 144V164M156 158l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 220V240M156 234l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 316V336M156 330l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>④ だけが時間を進める。<code>setupExperiment</code> は <code>instantiate</code> の後、<code>enterInitializationMode</code> の前に呼ぶ。入力は刻みの始めの時刻の値として設定し、<code>set</code> の直後に <code>doStep</code> を挟まず <code>get</code> を呼ぶことは認められない。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">役割</p>
+    <h2>入力は呼び出し側が書き、出力は読み、パラメータは初期化の前に決める</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>変数</th><th>役割</th><th>単位</th><th>start</th></tr></thead>
+      <tbody>
+        <tr><td>TEnv</td><td>input</td><td>K</td><td>293.15</td></tr>
+        <tr><td>Q</td><td>input</td><td>W</td><td>0</td></tr>
+        <tr><td>T</td><td>output</td><td>K</td><td>293.15</td></tr>
+        <tr><td>C</td><td>parameter</td><td>J/K</td><td>1000</td></tr>
+        <tr><td>G</td><td>parameter</td><td>W/K</td><td>10</td></tr>
+      </tbody>
+    </table></div>
+    <p>C 製の熱 FMU の <code>modelDescription.xml</code>。書かない input には <code>start</code> が使われる。Modelica 由来の FMU は <code>TEnv</code>・<code>Q</code> の start が 0.0 で、<code>.mo</code> の既定値は入らない（21 章）。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">1 刻みの遅れ</p>
+    <h2>Feedthrough の出力は、前の通信点の入力になる</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>時刻 t</th><th>入力 u(t)</th><th>出力 y</th></tr></thead>
+      <tbody>
+        <tr><td>0.000 s</td><td>0.000</td><td>0.000</td></tr>
+        <tr><td>0.004 s</td><td>0.004</td><td>0.000</td></tr>
+        <tr><td>0.008 s</td><td>0.008</td><td>0.004</td></tr>
+        <tr><td>0.012 s</td><td>0.012</td><td>0.008</td></tr>
+        <tr><td>2 s</td><td>2</td><td>1.996</td></tr>
+      </tbody>
+    </table></div>
+    <p>FMPy は時刻 t の入力を設定し、<code>doStep</code> で次の通信点に進んでから出力を記録する。501 行（500 刻み、刻み 0.004 s）の記録で、入力との最大の差は 1 刻み分の 0.004。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">書き忘れ</p>
+    <h2>TEnv を書かないと、0 K の外気で定常になる</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>TEnv</th><th>定常の室温</th></tr></thead>
+      <tbody>
+        <tr><td>書かない（0 K）</td><td>248.458 K</td></tr>
+        <tr><td>293.15 K を設定</td><td>297.317 K</td></tr>
+        <tr><td>差</td><td>48.9 K</td></tr>
+      </tbody>
+    </table></div>
+    <p>preCICE の連成で Room を Modelica 由来の FMU にした例（S018）。書かない run は 42461476413、設定した run は 42461793763。差は式 (G TEnv + K Tset)/(G + K) の TEnv = 0 と一致する。C 製の熱 FMU は TEnv の start が 293.15 なので、書かなくても同じ。FMPy の <code>simulate_fmu</code> は、信号表に無い入力ごとに <code>missing input</code> の警告を出すが、止めない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>実 FMU の実行は CI の記録、手元では動かしていない</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>図、XML の読み、呼び出し順の確認</td><td>実行した（手元、Python の標準ライブラリ。FMU は動かさない）</td></tr>
+        <tr><td>Feedthrough と C 製の熱 FMU（FMI 群 9 件合格）</td><td>CI で実行（<code>fmi</code> ジョブ、run 46887221268）</td></tr>
+        <tr><td>Modelica 由来の FMU。刻み 10 s で解析解と 0.96 K</td><td>CI で実行（<code>openmodelica</code> ジョブ、run 46887221268）</td></tr>
+        <tr><td>手元での FMU の実行、実機</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>呼び出し側が時間を進め、入力を書き、出力を読む</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch22-fmu-call-flow-diagram.svg" width="1008" height="608" alt="Python の呼び出し側が、FMU に対して instantiate、初期化、刻みごとの setReal と doStep と getReal、terminate を呼ぶ。入力は呼び出し側が書き、書かなければ modelDescription.xml の start が使われる。Feedthrough の出力は 1 刻み遅れる。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch22-fmu-call-flow.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/22-python-fmu.md">PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a>。演習: <a href="../../exercises/22-python-fmu.md">演習 22</a>。ノート: <code>src/marimo/ch22_fmu_io.py</code>。数値は本文と <code>src/Python/figures/fig_fmu_io.py</code> の出力、CI の記録に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
