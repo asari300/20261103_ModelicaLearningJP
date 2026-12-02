@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>FOSSEE の資料と、この教材の章</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</p>
+    <h1>活動とライブラリは別。数は日付つきで、題の語は内容の一致ではない</h1>
+    <p class="lead">FOSSEE（IIT Bombay）の OpenModelica の頁を、2026-12-03 に読んだ。この教材は、FOSSEE の解答コードも OMChemSim も取得せず、実行していない。ここに新しい数値は無く、本文と <code>fig_fossee_map.py</code> の値に合わせている。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">対象の区別</p>
+    <h2>3 つの活動と、1 つのライブラリ</h2>
+    <figure id="fig-kinds">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 372" aria-label="FOSSEE は IIT Bombay の事業。その下に 3 つの活動、Textbook Companion の解答コード、Spoken Tutorial の動画 14 本、Flowsheeting のフローシートがある。別の枠に、ライブラリの OMChemSim があり、docs の License 頁は BSD 3-Clause、README にライセンスの記述は無い。">
+      <rect class="ve-slot" x="20" y="12" width="280" height="56" rx="6"/>
+      <text class="ve-tag key" x="160" y="34" text-anchor="middle">① FOSSEE（IIT Bombay）</text>
+      <text class="ve-axis-t" x="160" y="56">自由なソフトウェアで教育</text>
+      <rect class="ve-slot" x="20" y="88" width="280" height="132" rx="6"/>
+      <text class="ve-tag key" x="160" y="110" text-anchor="middle">② 活動（人が参加）</text>
+      <text class="ve-axis-t" x="160" y="136">Textbook Companion</text>
+      <text class="ve-axis-t" x="160" y="156">解答コード 完了 68 冊</text>
+      <text class="ve-axis-t" x="160" y="178">Spoken Tutorial 14 本</text>
+      <text class="ve-axis-t" x="160" y="204">Flowsheeting</text>
+      <rect class="ve-slot is-on" x="20" y="252" width="280" height="108" rx="6"/>
+      <text class="ve-tag key" x="160" y="274" text-anchor="middle">③ ライブラリ（配布物）</text>
+      <text class="ve-axis-t" x="160" y="300">OMChemSim</text>
+      <text class="ve-axis-t" x="160" y="322">License 頁: BSD 3-Clause</text>
+      <text class="ve-axis-t" x="160" y="344">README には記述なし</text>
+      <g class="ve-dim"><path class="ln" d="M160 68V88M156 82l4 6 4-6"/></g>
+      <g class="ve-dim"><path class="ln" d="M160 220V252M156 246l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>③ は ② と別の枠で、条件の頁も別。ライセンスは配布物ごとに読む。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">公開されている数</p>
+    <h2>確認日 2026-12-03 の値</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>資料</th><th>数</th><th>読み方</th></tr></thead>
+      <tbody>
+        <tr><td>Completed Books</td><td>68 冊</td><td>本文</td></tr>
+        <tr><td>Journal</td><td>2 件</td><td>本文</td></tr>
+        <tr><td>Conference</td><td>5 件</td><td>本文</td></tr>
+        <tr><td>Fellowship</td><td>14 件</td><td>本文</td></tr>
+        <tr><td>Spoken Tutorial</td><td>14 本</td><td>要旨のみ</td></tr>
+      </tbody>
+    </table></div>
+    <p>上の数は、配布元の頁の数え方（一覧の Sl No、Resources の各節、検索の件数）のまま。完了の年は 2017 年 18 冊、2018 年 11 冊、2019 年 27 冊、2020 年 11 冊、2021 年 1 冊で、和は 68。この年は完了の年で、出版年ではない（Sl No 6 は出版年 2010、一覧は 2017）。数は更新で変わる。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">題の語と章</p>
+    <h2>題に語を含む冊を数えただけ</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>題の語</th><th>冊</th><th>近い章</th></tr></thead>
+      <tbody>
+        <tr><td>heat transfer</td><td>9</td><td>08・10</td></tr>
+        <tr><td>fluid</td><td>11</td><td>09</td></tr>
+        <tr><td>thermodynamics</td><td>8</td><td>14・15</td></tr>
+        <tr><td>chemical</td><td>14</td><td>17</td></tr>
+        <tr><td>control</td><td>1</td><td>28</td></tr>
+      </tbody>
+    </table></div>
+    <p>内容は読んでいないので、題が近いことは、同じ内容を意味しない。heat transfer と fluid の両方を含むのは 1 冊で、3 語の和 28 から引いて和集合は 27 冊。語の並びが違う題は数えない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>読んだだけ。動かしたものは無い</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>区分</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>読んだだけ</td><td>一覧の 68 冊、Resources の 3 つの数、各頁の記述（本文を取得）</td></tr>
+        <tr><td>要旨のみ</td><td>Spoken Tutorial の 14 本（検索の頁）</td></tr>
+        <tr><td>手元の Python</td><td>年ごとの数、題の語の数</td></tr>
+        <tr><td>未実行</td><td>解答コード、OMChemSim、フローシート</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>FOSSEE から、この教材の章まで</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch18-fossee-resource-map-diagram.svg" width="1008" height="540" alt="FOSSEE（IIT Bombay）から、活動（Textbook Companion の完了 68 冊、Spoken Tutorial 14 本、Flowsheeting）と、ライブラリの OMChemSim（docs の License 頁は BSD 3-Clause）に分かれる。活動の題の語から、この教材の章を候補にするが、内容は読んでいない。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch18-fossee-resource-map.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/18-fossee.md">FOSSEE：OpenModelica の公開資料と、この教材との併用</a>。演習: <a href="../../exercises/18-fossee.md">演習 18</a>。ノート: <code>src/marimo/ch18_fossee_resource_map.py</code>。数値は本文と <code>src/Python/figures/fig_fossee_map.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

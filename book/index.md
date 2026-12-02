@@ -30,6 +30,8 @@
 15. [VCLib と VCLibPy：ヒートポンプの COP](chapters/15-vclib.md)
 16. [ライブラリ比較：カタログの表を読み、計算の手間を見積もる](chapters/16-library-comparison.md)
 17. [他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](chapters/17-other-domains.md)
+18. [FOSSEE：OpenModelica の公開資料と、この教材との併用](chapters/18-fossee.md)
+19. [IDEの変遷と選定](chapters/19-ide-history.md)
 18. [FOSSEEと教材資源](chapters/18-fossee.md)
 19. [Modelica とその周りの版の年表：自分の版はどこにあるか](chapters/19-ide-history.md)
 
@@ -53,5 +55,5 @@
 32. [FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](chapters/32-integration.md)
 33. [検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](chapters/33-validation.md)
 34. [国内外の既存知財・利用例](chapters/34-ip-cases.md)
-35. [FMUの流通と運用](chapters/35-fmu-distribution.md)
+35. [FMUの流通と再現可能性：SHA-256 が保証することと、しないこと](chapters/35-fmu-distribution.md)
 36. [総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](chapters/36-integrated-hvac.md)
