@@ -47,7 +47,7 @@
 ## 制御・検証・運用
 
 28. [PID・オンオフ・1 ステップ MPC：同一プラントでの比較](chapters/28-controls.md)
-29. [Modbus連携](chapters/29-modbus.md)
+29. [Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](chapters/29-modbus.md)
 30. [BACnet連携](chapters/30-bacnet.md)
 31. [KNX連携](chapters/31-knx.md)
 32. [統合制御演習](chapters/32-integration.md)

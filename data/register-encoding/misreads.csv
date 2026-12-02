@@ -1,0 +1,4 @@
+case,word,decoded
+-1.0 degC read as unsigned,65526,6552.6
+21.5 degC with scale 1/100,215,2.15
+float32 high word read as int16,16812,1681.2

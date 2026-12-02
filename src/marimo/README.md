@@ -12,6 +12,7 @@
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
 | [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
+| [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の本物のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
 | [ch33_identification.py](ch33_identification.py) | [33 検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](../../book/chapters/33-validation.md)（実行できる `.mo` が無い章。合成データの推定） |
 | [ch36_capstone_sweep.py](ch36_capstone_sweep.py) | [36 総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](../../book/chapters/36-integrated-hvac.md)（実行できる `.mo` が無い章。合成の一室の Python の計算） |
 | [_common.py](_common.py) | 各ノートブックが共有する部品（図のモジュールの定数の差し替え、omc の実行） |

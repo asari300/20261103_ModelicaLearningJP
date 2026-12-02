@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S065 book-p8-ch29 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S065 book-p8-ch29">
+
+<section class="slide" id="S01">
+  <span class="tag">S065 · 2026-12-02 · 本編 P8</span>
+  <h1>29 章を、Modbus のレジスタの符号化と FC03 のフレームの章に組み直した</h1>
+  <p class="lead">温度を 1 語にし、同じ PDU を TCP と RTU の枠で包むところまでを、バイト列で読めるようにした</p>
+  <div class="big">21.5 ℃ は <b>00 D7</b>。応答は TCP が <b>11 バイト</b>、RTU が <b>7 バイト</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P8 の 29 章の分</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。符号化の表、float32 の語順 4 通り、FC03 のフレーム、取り違えの表を、既存のコードの出力で書く</li>
+    <li>出典を一覧ページ 1 つから、仕様書 3 文書（取得して確認）に差し替える</li>
+    <li>演習 29 を 6 問と発展 1 問に。marimo ノートと図解 HTML・Excalidraw を 1 組。30・31 章は触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>既存のコードを動かして、バイト列を得る</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>TCP の枠</td><td>本物の <code>Handler</code> と <code>read_temperature</code> をメモリ上でつなぐ</td><td>ソケットを開かず、本物のコードのバイト列を得る</td></tr>
+    <tr><td>RTU の枠</td><td>Python で CRC を独立に書き、Rust の試験の値と文字列で照合</td><td>Rust は手元で動かさない（CPU の指示）。CI の <code>rust</code> ジョブが根拠</td></tr>
+    <tr><td>「同じバイト列」</td><td>同じ <b>PDU</b>。枠は違うと明記</td><td>TCP は MBAP で CRC なし、RTU は宛先と CRC</td></tr>
+    <tr><td>符号化</td><td>Python に無いので <code>encode_int16</code> を新しく書き、Rust に合わせる</td><td>丸めの方向が違う（-0.25 ℃ は Rust が -3、<code>round</code> は -2）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>-1.0 ℃ のレジスタ語</td><td>65526（0xFFF6）。符号なしで読むと 6552.6 ℃</td></tr>
+    <tr><td>FC03 の応答 PDU</td><td><code>03 02 00 D7</code></td></tr>
+    <tr><td>RTU の応答と CRC</td><td><code>01 03 02 00 D7 F8 1A</code>、CRC 0x1AF8</td></tr>
+    <tr><td>21.5 を ABCD で書き CDAB と読む</td><td>2.36e-41（0 に近く気づきにくい）</td></tr>
+    <tr><td>区分</td><td>Python の計算（手元で実行、ソケットなし）。実機は未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="温度を語にし、PDU を作り、TCP と RTU の枠で包む流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">温度を 1 語に</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">PDU</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">TCP と RTU の枠</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>30 章（優先度配列）と 31 章（DPT 9.001 の量子化誤差）が <code>fig_register_encoding.py</code> に図を足す</li>
+    <li>01 章の章の地図に 29 章の行を足す（S064 の後）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
