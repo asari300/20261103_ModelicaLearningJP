@@ -1,19 +1,135 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23 RustとFMUライフサイクル</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>23 RustとFMUライフサイクル</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と用語</a></li><li><a href="#slide-3">適用時の判断</a></li><li><a href="#slide-4">データの流れ</a></li><li><a href="#slide-5">コードと具体例</a></li><li><a href="#slide-6">実行と期待値</a></li><li><a href="#slide-7">エラーと対処</a></li><li><a href="#slide-8">演習</a></li><li><a href="#slide-9">解答・評価</a></li><li><a href="#slide-10">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目的はRustとFMUライフサイクルの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と用語"><h2>原理と用語</h2><p>RustではFMUインスタンスの所有者を一つに保ち、instantiate、初期化、step、terminate、freeの順序と失敗時の片付けを型またはRAIIで表す。</p>
-</section><section class="slide" id="slide-3" aria-label="適用時の判断"><h2>適用時の判断</h2><p>熱流保存則の例に加え、Rust FFIで公式FMI 2 CS Feedthroughをロードする例がある。Linux x86_64の限定実行記録は<a href="../../src/Rust/fmi-feedthrough/README.md">Rust README</a>と<a href="../../doc/reports/validation.md">検証記録</a>を参照。正常系とsetup失敗時のfreeおよびNaN拒否を試験したが、任意FMU・全異常経路・他ABIの検証ではない。信頼できないFMUはネイティブコードであり隔離が必要。</p>
-</section><section class="slide" id="slide-4" aria-label="データの流れ"><h2>データの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  A[入力と単位の確認] --&gt; B[モデル・変換]
-  B --&gt; C[出力と品質]
-  C --&gt; D[残差・範囲の確認]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">作る順と壊す順</a></li><li><a href="#slide-4">数値例 1: 実 FMU の記録 t=1 output=2</a></li><li><a href="#slide-5">数値例 2: ソースから数える</a></li><li><a href="#slide-6">22 章との対応</a></li><li><a href="#slide-7">構成図</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>Rust の FMI 呼び出しで、作る順と壊す順を、ソースの行つきで説明できる。</li>
+<li>FFI で呼ぶ FMI の関数と <code>unsafe</code> の数を、ソースから数えられる。</li>
+<li>失敗して戻っても <code>fmi2FreeInstance</code>、<code>dlclose</code> の順で片付く理由を、<code>Drop</code> で説明できる。</li>
+</ul>
+<p>前提は <a href="22-python-fmu.html">22 PythonによるFMU実行</a> の 5 段と <a href="20-fmi.html">20 FMIとFMUの境界</a>。時間は 60 分。次は <a href="24-ssp.html">24 SSPによる構成</a>。信頼できない FMU は読み込まず、実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は呼び出し側が守る。Rust なら片付けを <code>Drop</code> に任せられる [231]。C を呼ぶには <code>extern &quot;C&quot;</code> で関数を宣言し、呼び出しを <code>unsafe</code> に入れる [232]。<code>unsafe</code> は、コンパイラが確かめない約束を人が守る印である。</p>
+<p>この例の C との境界は 3 つ。共有ライブラリの <code>dlopen</code>・<code>dlsym</code>・<code>dlclose</code>、メモリの <code>calloc</code>・<code>free</code>、可変引数のロガー <code>fmi_logger</code>（C の 7 行）。FMU の 9 個の関数は <code>dlsym</code> で探し、<code>transmute</code> で関数ポインタにする。型が C の署名と違っても通るので、一致は人が守る。</p>
+</section><section class="slide" id="slide-3" aria-label="作る順と壊す順"><h2>作る順と壊す順</h2><ol>
+<li>作る: <code>dlopen</code> で開き（<code>fmi2-feedthrough.rs:24</code>）、すぐ <code>Library</code> に包む（<code>fmi2-feedthrough.rs:26</code>）。<code>fmi2Instantiate</code> の結果を <code>Instance</code> に包む（<code>fmi2-feedthrough.rs:43</code>）。包む前の失敗には、閉じる物が無い。</li>
+<li>使う: 初期化、<code>fmi2SetReal</code>、<code>fmi2DoStep</code>[62]、<code>fmi2GetReal</code>、<code>fmi2Terminate</code>。</li>
+<li>壊す: <code>Library</code> と <code>Instance</code> に <code>Drop</code> がある（<code>fmi2-feedthrough.rs:10</code>、<code>fmi2-feedthrough.rs:19</code>）。所有者がスコープを出ると値は破棄され [230]、ローカル変数は宣言の逆順に破棄される [231][233]。<code>lib</code> を先に宣言したので、<code>fmi2FreeInstance</code>、次に <code>dlclose</code> の順になる。FMU の関数は共有ライブラリの中にあるので、先に <code>dlclose</code> すると free を呼べない [235]。成功の経路は <code>drop(instance); drop(lib);</code> と明示し（<code>fmi2-feedthrough.rs:53</code>）、戻る経路も同じ規則で同じ順になる。</li>
+<li>型が守らないこと: <code>Instance</code> は <code>Library</code> を借用しない。順序は宣言の並びと明示の <code>drop</code> が守り、入れ替えてもコンパイラは止めない。順序そのものを見る試験も無い。</li>
+<li><code>terminate</code> は成功の経路だけ（<code>fmi2-feedthrough.rs:51</code>）。FMI は <code>fmi2Error</code>・<code>fmi2Fatal</code> の後の <code>fmi2Terminate</code> を認めない [234]。<code>status()</code> は 0・1 以外を <code>Err</code> にして <code>?</code> で戻す。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 実 FMU の記録 t=1 output=2"><h2>数値例 1: 実 FMU の記録 t=1 output=2</h2><p>公式 Feedthrough FMU に入力 2.0 を設定し、<code>doStep(0.0, 1.0)</code> で t = 1 に進めて読むと出力は 2.0 になる。許容は 1e-12（<code>fmi2-feedthrough.rs:50</code>）。</p>
+<p>22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。区分は CI で実行。<code>rust</code> ジョブは run 46887221268 で合格し、<code>t=1 output=2</code> は run 42457703276 の記録。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: ソースから数える"><h2>数値例 2: ソースから数える</h2><p><code>fmi2-feedthrough.rs</code> は 55 行で、図のモジュールが正規表現で数えた（ソースを読んだだけ）。</p>
+<ul>
+<li><code>dlsym</code> で探す FMI の関数は 9 個で、試験のモック FMU の 9 個と同じ。</li>
+<li><code>extern</code> の関数は 7 個。<code>unsafe</code> ブロックは 8（<code>Drop</code> の中 2、<code>dlopen</code> と <code>dlerror</code> 2、記号の探索 2、<code>fmi2Instantiate</code> 1、実験 1）。</li>
+<li><code>Instance</code> を作った後に戻る場所は 8 か所（<code>?</code> が 7、<code>return Err</code> が 1）。</li>
+</ul>
+</section><section class="slide" id="slide-6" aria-label="22 章との対応"><h2>22 章との対応</h2><table>
+<thead>
+<tr>
+<th>段</th>
+<th>Python（<code>fmu_bridge.py</code>）</th>
+<th>Rust（<code>fmi2-feedthrough.rs</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>読む</td>
+<td><code>read_model_description</code>（10）</td>
+<td>読まず、GUID（41）と値の参照（47・49）は直書き</td>
+</tr>
+<tr>
+<td>作る</td>
+<td><code>instantiate</code>（20〜23）</td>
+<td><code>dlopen</code>（24）、<code>dlsym</code>（34〜36）、<code>fmi2Instantiate</code>（41）</td>
+</tr>
+<tr>
+<td>初期化</td>
+<td>24〜26</td>
+<td>45</td>
+</tr>
+<tr>
+<td>刻み</td>
+<td>29〜31</td>
+<td>47〜49</td>
+</tr>
+<tr>
+<td>終了</td>
+<td><code>finally</code> の <code>terminate</code>、<code>freeInstance</code>（35〜39）</td>
+<td><code>terminate</code>（51）、<code>Drop</code>（53）</td>
+</tr>
+</tbody>
+</table>
+<p>Python は <code>finally</code>、Rust は <code>Drop</code> で片付ける。</p>
+</section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart TB
+  A[&quot;dlopen: Library&quot;] --&gt; B[&quot;dlsym 9 個&quot;]
+  B --&gt; C[&quot;fmi2Instantiate: Instance&quot;]
+  C --&gt; D[&quot;初期化 3 つ&quot;]
+  D --&gt; E[&quot;SetReal, DoStep, GetReal&quot;]
+  E --&gt; F[&quot;fmi2Terminate&quot;]
+  F --&gt; G[&quot;drop Instance: fmi2FreeInstance&quot;]
+  G --&gt; H[&quot;drop Library: dlclose&quot;]
+  D -.-&gt;|&quot;失敗して戻る&quot;| G
+  E -.-&gt;|&quot;失敗して戻る&quot;| G
 </code></pre>
-<p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
-</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../src/Rust/fmi-feedthrough/src/bin/fmi2-feedthrough.rs">実装</a>ではインスタンスを所有する<code>Instance</code>の<code>Drop</code>でfreeし、共有ライブラリより先に解放する。FMI 2のloggerは可変引数なので<a href="../../src/Rust/fmi-feedthrough/src/fmi_callbacks.c">C側の実装</a>で<code>va_list</code>を扱う。構造体は<code>repr(C)</code>、VRはu32、配列長はusize、ステータスとBooleanはC intである。ターゲットのABIと一致することが前提で、任意FMU対応ではない。</p>
-<pre><code class="language-sh">REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
+<p>破線は失敗して戻る経路で、<code>terminate</code> を通らず、<code>Instance</code>、<code>Library</code> の順に破棄される。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_rust_fmi_order.py
+cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
+REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 </code></pre>
-<p>実FMUの値2とsetup失敗時freeを検証する。詳細とライセンスは<a href="../../src/Rust/fmi-feedthrough/README.md">Rust README</a>。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上のコマンドの前に取得scriptを実行。環境変数なしでは実FMU試験は実行されない。</p>
-</section><section class="slide" id="slide-7" aria-label="エラーと対処"><h2>エラーと対処</h2><p><code>missing symbol</code>はFMI版またはモデルの不一致。<code>dlopen</code>失敗はLinux版バイナリや依存ライブラリを確認する。</p>
-</section><section class="slide" id="slide-8" aria-label="演習"><h2>演習</h2><p>初期化に失敗したインスタンスのfreeは？ ヒント: 「原理と用語」の節に戻る。</p>
-</section><section class="slide" id="slide-9" aria-label="解答・評価"><h2>解答・評価</h2><p>取得できた資源の所有権に応じ必ずfreeする。terminateが可能かは状態に依存する。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: rustc 1.99.1。一次情報: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
+<p>1 本目は <code>data/rust-fmi-order/</code> に CSV と図を作り、cargo は呼ばない。2 本目はモック試験 3 件、3 本目は <code>python3 scripts/fetch_reference_fmu.py</code> で参照 FMU を取得してから動かす実 FMU の試験。2・3 本目は未実行。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/rust-fmi-order/ownership_order.svg" alt="fmi2-feedthrough.rs の 14 の出来事と、Library と Instance の寿命の棒" /></p>
+<p>縦はソースの順、右の 2 本の棒が <code>Library</code> と <code>Instance</code> の寿命である。内側の <code>Instance</code> が先（1）、<code>Library</code> が後（2）に閉じる。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>図と、行・数の読み取り</td>
+<td>実行した（手元、Python の標準ライブラリ）</td>
+<td>図のモジュール（S085）</td>
+</tr>
+<tr>
+<td>モック FMU の試験 3 件</td>
+<td>CI で実行</td>
+<td>run 46887221268 の <code>rust</code> ジョブ</td>
+</tr>
+<tr>
+<td>公式 Feedthrough の実 FMU の試験 1 件</td>
+<td>CI で実行</td>
+<td>同上。<code>t=1 output=2</code> は run 42457703276</td>
+</tr>
+<tr>
+<td>手元の <code>cargo</code>、順序そのものの試験、他 ABI、実機</td>
+<td>未実行</td>
+<td>動かしていない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li><code>missing symbol fmi2…</code>: FMU の版か名前が違う。確認: <code>dlsym</code> の 9 個の名前と <code>fmiVersion</code>。</li>
+<li><code>dlopen</code> の失敗: <code>Feedthrough.so</code> が無い。確認: エラー文（<code>fmi2-feedthrough.rs:25</code>）。</li>
+<li><code>fmi2Instantiate failed</code>: GUID（<code>fmi2-feedthrough.rs:41</code>）が別の FMU のもの。この例は公式 Feedthrough 専用である。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/23-rust.md">演習 23</a> の 5 問と発展 1 問（順序、読み替え、戻る経路、数える、区分、型）。</p>
+<p>図解は <a href="../../book/figures/explainers/ch23-rust-ownership-order.html">ch23-rust-ownership-order.html</a>。ノートは <code>src/marimo/ch23_rust_fmi_order.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>壊す順は作る順の逆で、Rust は宣言の逆順に <code>Drop</code> を呼ぶ。</li>
+<li>FMI の関数 9 個と <code>unsafe</code> ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。</li>
+<li>Rust の実行は CI の記録（手元は未実行）。</li>
+</ul>
+<p>次は <a href="24-ssp.html">24 SSPによる構成</a>。組込みは <a href="29-modbus.html">29 Modbus のレジスタ</a>。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Linux x86_64 だけ、公式 Feedthrough 専用（GUID と値の参照は直書き）、CS のみ。</li>
+<li>【未確認】: <code>fmi2Fatal</code> の後は他の関数を呼べない [234] が、この例は free を呼ぶ。</li>
+<li>[62] <a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc</a>（22 章で取得）。</li>
+<li>[230] <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html">https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html</a>（確認日 2026-12-02 UTC）。</li>
+<li>[231] <a href="https://doc.rust-lang.org/book/ch15-03-drop.html">https://doc.rust-lang.org/book/ch15-03-drop.html</a>（同上）。</li>
+<li>[232] <a href="https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html">https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html</a>（同上）。</li>
+<li>[233] <a href="https://doc.rust-lang.org/reference/destructors.html">https://doc.rust-lang.org/reference/destructors.html</a>（同上）。</li>
+<li>[234] <a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc</a>（同上）。</li>
+<li>[235] <a href="https://man7.org/linux/man-pages/man3/dlclose.3.html">https://man7.org/linux/man-pages/man3/dlclose.3.html</a>（同上、要旨のみ）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="22-python-fmu.html">前の章</a> <a href="24-ssp.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
