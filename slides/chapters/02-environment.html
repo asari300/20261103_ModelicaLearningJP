@@ -11,7 +11,7 @@ cd ~/work/ModelicaLearningJP
 mise trust &amp;&amp; mise install --locked
 mise run setup
 </code></pre>
-<p><code>mise install --locked</code> は、<code>mise.lock</code> に無い版を解決しません [220]。要る道具だけ入れてもかまいません。<code>mise run setup</code> は <code>.venv</code> を作り、スライド生成の依存を入れます。mise を使わないなら、<code>sh scripts/setup.sh</code> でも同じ <code>.venv</code> ができます。その先の <code>mise run check</code> が core の試験で、CI の <code>core</code> ジョブと同じ検査です。</p>
+<p><code>mise install --locked</code> は、<code>mise.lock</code> に無い版を解決しません [220]。要る道具だけで足ります。<code>mise run setup</code> は <code>.venv</code> を作り、スライド生成の依存を入れます。<code>sh scripts/setup.sh</code> でも同じ <code>.venv</code> ができます。<code>mise run check</code> は core の試験で、CI の <code>core</code> 4 step の 3 つです（残りは <code>docs:check</code>）。</p>
 </section><section class="slide" id="slide-4" aria-label="数値例 1: 道具の数と版の固定"><h2>数値例 1: 道具の数と版の固定</h2><p><code>mise.toml</code> の <code>[tools]</code> は 9 つで、<code>mise.lock</code> が記録する名前も 9 つです（Julia は 2 項で、項は計 10）。8 つは版の数字で固定し、Rust だけ <code>stable</code>（チャンネルの名前）です。</p>
 <table>
 <thead>

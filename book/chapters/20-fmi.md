@@ -32,8 +32,8 @@ FMI 3.0 は ME・CS に Scheduled Execution（SE、外部のスケジューラ�
 熱 FMU の式 `C*der(T) = G*(TEnv - T) + Q` の単位を、`UnitDefinitions` の `BaseUnit` の指数で確かめる。`fig_fmu_anatomy.py` が同じ確認を assert する。
 
 1. 4 つの単位の指数は下の表のとおり（K・W・J/K・W/K）。
-2. 左辺は J/K に K/s を掛けるので、`kg m^2 s^-3`、すなわち W。
-3. 右辺の `G*(TEnv - T)` は W/K に K を掛けて W、`Q` は W。3 項とも W である。
+2. 左辺は J/K に K/s を掛けるので、`kg m^2 s^-3` で W。
+3. 右辺の `G*(TEnv - T)` は W/K に K を掛けて W、`Q` は W。3 項とも W。
 4. `C/G` は J/K を W/K で割るので `s^1`。start の値で 1000 ÷ 10 = 100 s。
 
 | 単位 | kg | m | s | K |
@@ -45,7 +45,7 @@ FMI 3.0 は ME・CS に Scheduled Execution（SE、外部のスケジューラ�
 
 ## 数値例 1: 熱 FMU の modelDescription.xml を数える
 
-[`src/C/thermal-fmu/modelDescription.xml`](../../src/C/thermal-fmu/modelDescription.xml) は FMI 2.0 の CS。変数は 5 個で、入力 2（`TEnv` 293.15 K、`Q` 0 W）、出力 1（`T`、start 293.15 K、`initial="exact"`）、パラメータ 2（`C` 1000 J/K、`G` 10 W/K、`variability="fixed"`）。`valueReference` は 0 から 4、単位は 4 つ、`numberOfEventIndicators` は 0。start はどれも min と max の内側にある。
+[`src/C/thermal-fmu/modelDescription.xml`](../../src/C/thermal-fmu/modelDescription.xml) は FMI 2.0 の CS。変数は 5 個で、入力 2（`TEnv` 293.15 K、`Q` 0 W）、出力 1（`T`、start 293.15 K、`initial="exact"`）、パラメータ 2（`C` 1000 J/K、`G` 10 W/K、`variability="fixed"`）。`valueReference` は 0 から 4、単位は 4 つ、`numberOfEventIndicators` は 0。start は min と max の間（`Q` は min と同じ 0）。
 
 `ModelStructure` の出力は `T` だけで、`dependencies=""`。仕様は空のリストを「どの既知の変数にも依存しない」と定める [172]。`T` は状態なので、同じ通信点の入力には直接依存しない。25 章の代数ループが起きない形である。
 
@@ -93,7 +93,7 @@ python3 -m unittest tests.test_book_figures -v
 | 内容 | 区分 | 根拠 |
 | --- | --- | --- |
 | xml の変数 5・単位 4・能力 1 宣言、ZIP の 3 ファイル、呼び出し 7 と 3 | 実行した（手元、ソースの読み取り） | 図のモジュール（2026-12-02、S078）。FMU は作っていない |
-| 公式 Feedthrough FMU（FMI 2 CS、Reference FMUs v0.0.42）の Rust からの実行 | CI で実行（既存の記録） | rust ジョブ `t=1 output=2`、fmi ジョブ FMI 9 件（run 42457703276、S009） [177] |
+| 公式 Feedthrough FMU（FMI 2 CS、Reference FMUs v0.0.42）の Rust からの実行 | CI で実行（既存の記録） | rust ジョブの実 FMU の試験、fmi ジョブ FMI 9 件（run 42457703276、S009。`t=1 output=2` は手元の記録） [177] |
 | C 製の熱 FMU（`cc` でビルド）の開ループ・閉ループの試験 | CI で実行（既存の記録） | fmi ジョブの FMI 9 件（run 42457703276、S009） |
 | 同 FMU の `fmpy validate` | 過去の手元の記録 | `No problems found`（2026-11-06）。今回は動かしていない |
 | OpenModelica 1.27.2 が書き出した FMU | CI で生成・実行（既存の記録） | openmodelica ジョブ（run 42459071712、S012）。xml は CI のビルドで生成され、この章では読んでいない |

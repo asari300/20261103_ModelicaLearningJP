@@ -25,7 +25,7 @@ TOPIC = 'rust-fmi-order'
 CHAPTERS = ('book/chapters/23-rust.md', 'book/exercises/23-rust.md')
 # copied from CI records; the strings must appear in the record file
 RECORDED = (
-    ('t=1 output=2', 'doc/reports/STATUS.md', 'run 42457703276'),
+    ('t=1 output=2', 'doc/reports/STATUS.md', 'S009 (local run)'),
     ('test frees_instance_after_setup_error ... ok', 'log/work/2026-12-02-s085-book-p13-ch23.md', 'run 46887221268'),
     ('test rejects_nan_from_successful_mock_fmu ... ok', 'log/work/2026-12-02-s085-book-p13-ch23.md', 'run 46887221268'),
     ('test reference_feedthrough_at_communication_points ... ok', 'log/work/2026-12-02-s085-book-p13-ch23.md', 'run 46887221268'),

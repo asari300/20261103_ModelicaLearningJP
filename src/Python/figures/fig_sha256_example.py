@@ -88,6 +88,7 @@ def read_pins():
     lines = fetch.splitlines()
     l_fmu = next(i for i, t in enumerate(lines, 1) if t.startswith('FMU_HASH ='))
     l_mismatch = next(i for i, t in enumerate(lines, 1) if 'SHA-256 mismatch' in t)
+    l_first = next(i for i, t in enumerate(lines, 1) if re.search(r"'[0-9a-f]{64}'", t))     # S099: the three expected values sit on l_first..l_fmu
     lock = LOCK.read_text(encoding='utf-8')
     names, with_sum, n_sum, tool = [], set(), 0, None
     for line in lock.splitlines():
@@ -111,7 +112,7 @@ def read_pins():
         raise AssertionError('pins changed')
     zip_line = next(i for i, t in enumerate(BUILD_SSP.read_text(encoding='utf-8').splitlines(), 1) if 'z.write(' in t)
     return {
-        'digests': digests, 'l_fmu_hash': l_fmu, 'l_mismatch': l_mismatch,
+        'digests': digests, 'l_fmu_hash': l_fmu, 'l_mismatch': l_mismatch, 'l_first': l_first,
         'lock_tools': [n for n in names if n in with_sum], 'lock_without': [n for n in names if n not in with_sum],
         'n_lock_checksums': n_sum, 'fprs': fprs, 'l_zip_write': zip_line,
     }
@@ -187,7 +188,7 @@ def build(out_dir):
         'h_release8': release[:8], 'h_ssp8': ssp[:8], 'h_fmu8': fmu[:8],
         'fp_new8': fp_new[:8], 'fp_old8': fp_old[:8],
         'n_lock_checksums': str(pins['n_lock_checksums']), 'n_lock_tools': str(len(pins['lock_tools'])),
-        'l_fmu_hash': str(pins['l_fmu_hash']), 'l_mismatch': str(pins['l_mismatch']), 'l_zip_write': str(pins['l_zip_write']),
+        'l_first': str(pins['l_first']), 'l_fmu_hash': str(pins['l_fmu_hash']), 'l_mismatch': str(pins['l_mismatch']), 'l_zip_write': str(pins['l_zip_write']),
     }
 
 
@@ -236,7 +237,7 @@ def CLAIMS(values):
         v['zip_len'], v['zip_a8'], v['zip_b8'], v['member8'],
         v['h_release8'], v['h_fmu8'], v['n_lock_checksums'], v['n_lock_tools'],
         v['fp_new8'], v['fp_old8'],
-        f'fetch_reference_fmu.py:{v["l_fmu_hash"]}', f'fetch_reference_fmu.py:{v["l_mismatch"]}', f'build_ssp.py:{v["l_zip_write"]}',
+        f'fetch_reference_fmu.py:{v["l_first"]}`〜`:{v["l_fmu_hash"]}', f'fetch_reference_fmu.py:{v["l_fmu_hash"]}', f'fetch_reference_fmu.py:{v["l_mismatch"]}', f'build_ssp.py:{v["l_zip_write"]}',
     ]
 
 

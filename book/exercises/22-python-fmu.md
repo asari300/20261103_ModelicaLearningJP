@@ -1,4 +1,3 @@
-[//]: # (chapter-type: v2)
 # 演習22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ
 
 特に断らない限り、公式 Feedthrough FMU は入力 u(t) = t（0、1、2 s の 3 点を線形補間）で、FMPy が刻み 0.004 s、2 s まで動かした記録を使う（`data/fmi/feedthrough_result.csv`）。熱 FMU は C 製（`src/C/thermal-fmu/`）で、TEnv の `start` は 293.15 K、Q は 0 W、C = 1000 J/K、G = 10 W/K。数値は `src/Python/figures/fig_fmu_io.py` の出力に合わせてある。この演習では FMU を動かさず、記録を読む。

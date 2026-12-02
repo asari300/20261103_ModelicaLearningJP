@@ -1,4 +1,3 @@
-[//]: # (chapter-type: v2)
 # 演習24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方
 
 特に断らない限り、対象は `src/Python/ssp/SystemStructure.ssd`（19 行）と `resources/` の 2 つの XML、検査は `src/Python/ssp/build_ssp.py`。数は `src/Python/figures/fig_ssp_tree.py` が XML とソースから数えた値に合わせてある。この演習では SSP を作らず、実行もしない。

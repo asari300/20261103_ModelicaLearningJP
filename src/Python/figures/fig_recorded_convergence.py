@@ -60,7 +60,7 @@ RECORDED = (
     # run 42458286935 (S011): the case as it is, 100 s, and a steady copy
     ('0.1124', STATUS, 'run 42458286935'),
     ('0.001', STATUS, 'run 42458286935'),
-    # run 42466555449 (S025, 2026-11-08): Rumoca v0.10.4 on Decay.mo, t_end 10 s, output interval 0.1 s, default tolerance
+    # run 42466555449 (S025, 2026-11-08): Rumoca v0.10.4 on Decay.mo, t_end 10 s, --dt 0.1, default tolerance
     ('v0.10.4', RUMOCA_README, 'run 42466555449'),
     ('101', RUMOCA_README, 'run 42466555449'),
     ('0.36787963', RUMOCA_README, 'run 42466555449'),
@@ -85,7 +85,7 @@ HOT_WALL_J = 1.35799e7                                                   # recor
 RUMOCA_LOG_ROWS = ((0.0, 1.0), (0.1, 0.9900498356586674), (0.2, 0.98019867522383),
                    (9.9, 0.3715768791695538), (10.0, 0.36787962728322426))
 RUMOCA_MAX_ERROR = 1.9403256468208951e-07   # recorded: verify_decay.py "max_error" in the same job (README: 1.94e-7)
-RUMOCA_DT, RUMOCA_T_END = 0.1, 10.0         # --dt (output interval) and --t-end of the CI command
+RUMOCA_DT, RUMOCA_T_END = 0.1, 10.0         # --dt (101 points in the CI log; its meaning is not documented) and --t-end of the CI command
 EX = dict(areas=[2, 3], dt_s=5, temperature_k=300, capacity_j_k=100)     # exercise: fixture exchange
 
 
@@ -235,6 +235,10 @@ def fig_rumoca(out):
         'k': f'{k:g}', 'points': f'{steps + 1}', 'x10': f'{recorded[10.0]:.8f}', 'exact10': f'{math.exp(-k * 10.0):.8f}',
         'diff10': _sci(rumoca_err[10.0]), 'diff99': _sci(rumoca_err[9.9]), 'diff01': _sci(rumoca_err[0.1]),
         'rel10': _sci(rumoca_err[10.0] / math.exp(-k * 10.0), 2),
+        # S099: the difference of the two printed 8-digit numbers is not the difference of the full-precision values
+        'diff10_8digit': _sci(float(f'{recorded[10.0]:.8f}') - float(f'{math.exp(-k * 10.0):.8f}'), 2),
+        'x10_full': f'{recorded[10.0]:.9f}',
+        'n_log_rows': f'{sum(1 for t, _ in RUMOCA_LOG_ROWS if t > 0)}',
         'gain': f'{gain:g}', 'euler10': f'{euler[steps]:.5f}', 'euler_err': _sci(euler_err[steps], 3),
         'euler_ratio': f'{round(euler_err[steps] / RUMOCA_MAX_ERROR, -2):.0f}',
     }
@@ -281,7 +285,11 @@ def CLAIMS(values):
             + [values['py_max_diff'],
                p['alpha'], p['length'], p['cells_in_length'], p['q_steady'],
                e['q_in'], e['power_0d'], e['energy_0d'], e['t_after'], c['gained_j'], c['share'],
-               r['x10'], r['exact10'], r['diff10'], r['diff99'], r['diff01'], r['gain'], r['euler10'], r['euler_err'], r['euler_ratio']])
+               r['x10'], r['exact10'], r['diff10'], r['diff99'], r['diff01'], r['gain'], r['euler10'], r['euler_err'], r['euler_ratio'],
+               # S099: 8 桁の引き算（1.9e-7）と全桁の差（1.86e-7）を文ごとに守る
+               f"x(10) は {r['x10']}（全桁 {r['x10_full']}…）、exp(-1) は {r['exact10']} で、全桁の差は {r['diff10']}（8 桁の引き算は {r['diff10_8digit']}）",
+               f"ログの {r['n_log_rows']} 行（t = 0 を除く）の差は",
+               f"差は {r['diff10']}（ログの全桁 {r['x10_full']}… との差。8 桁の {r['x10']} - {r['exact10']} の引き算は {r['diff10_8digit']}）"])
 
 
 if __name__ == '__main__':

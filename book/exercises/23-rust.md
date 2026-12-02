@@ -1,4 +1,3 @@
-[//]: # (chapter-type: v2)
 # 演習23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける
 
 特に断らない限り、対象は `src/Rust/fmi-feedthrough/src/bin/fmi2-feedthrough.rs`（55 行）で、行番号はこのファイルのもの。数は `src/Python/figures/fig_rust_fmi_order.py` が正規表現で数えた値に合わせてある。この演習では Rust を動かさず、ソースと CI の記録を読む。
@@ -58,6 +57,6 @@
 2. (a) `Instance` の `Drop`（19 行）。明示の `drop(instance)` は 53 行。(b) GUID は 41 行、値の参照は 47 行（入力 7）と 49 行（出力 8）に直書き。別の FMU では `fmi2Instantiate failed` で戻るか、読む変数が違う。評価基準: Python は XML から読み、Rust は読まないので汎用の読み込みではないと述べている。
 3. (a) どれも呼ばれない。`Library` を作る前に戻る。(b) `fmi2Terminate` は呼ばれず、`fmi2FreeInstance`、`dlclose` の順に呼ばれる（試験は free の印のファイルで確かめ、メッセージは `setup: FMI status 3`）。(c) `fmi2Terminate` は呼ばれず、`fmi2FreeInstance`、`dlclose` の順（この経路で free が呼ばれることは、ソースを読んで言えるが、試験は確かめていない）。(d) `fmi2Terminate`、`fmi2FreeInstance`、`dlclose` の順（51 行と 53 行）。評価基準: 8 か所の戻る場所で片付けが同じ順であることと、`terminate` は成功の経路だけであることを述べている。
 4. (a) 9 個。実験のブロックの中は 7 個（`fmi2SetupExperiment`、`fmi2EnterInitializationMode`、`fmi2ExitInitializationMode`、`fmi2SetReal`、`fmi2DoStep`、`fmi2GetReal`、`fmi2Terminate`）。残る 2 個のうち `fmi2Instantiate` は 41 行の別のブロック、`fmi2FreeInstance` は `Drop` の中。(b) 7 個。libdl は 4 個（`dlopen`・`dlsym`・`dlclose`・`dlerror`）。(c) 8 か所。`Drop` の中は 2 か所。評価基準: 数を図のモジュールの出力と同じ値で答えている。
-5. (a) 実行した（手元、Python の標準ライブラリ）。(b) CI で実行（run 46887221268 の `rust` ジョブ）。(c) 未実行（手元では cargo を動かしていない）。(d) CI で実行（`t=1 output=2` は run 42457703276、実 FMU の試験の合格は run 46887221268）。(e) 未実行（Linux x86_64 だけが範囲）。評価基準: 手元と CI の値を混ぜず、run の ID を添えている。
+5. (a) 実行した（手元、Python の標準ライブラリ）。(b) CI で実行（run 46887221268 の `rust` ジョブ）。(c) 未実行（手元では cargo を動かしていない）。(d) CI で実行（実 FMU の試験の合格は run 46887221268。`t=1 output=2` は S009 の手元の記録で、ログには出ない）。(e) 未実行（Linux x86_64 だけが範囲）。評価基準: 手元と CI の値を混ぜず、run の ID を添えている。
 
 発展の解答。`Instance<'a>` が `&'a Library` を持てば、`Library` を先に破棄する書き方はコンパイルできなくなり、順序を型が守る。変えても守れないのは、`transmute` で作った関数ポインタの署名が C の署名と合うことと、FMU が返した status の意味（`fmi2Fatal` の後の呼び出しなど）で、これらは人が確かめる。評価基準: 型が守る範囲（寿命の順序）と守れない範囲（C の署名）を分けている。この変更はこの教材のコードには入れておらず、コンパイルも試していない。

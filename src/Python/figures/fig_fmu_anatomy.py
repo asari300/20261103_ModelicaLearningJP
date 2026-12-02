@@ -26,7 +26,7 @@ TOPIC = 'fmu-anatomy'
 CHAPTERS = ('book/chapters/20-fmi.md', 'book/exercises/20-fmi.md')
 # copied from CI records; the strings must appear in the record file
 RECORDED = (
-    ('t=1 output=2', 'doc/reports/STATUS.md', 'run 42457703276'),
+    ('t=1 output=2', 'doc/reports/STATUS.md', 'S009 (local run)'),
     ('FMI 9', 'doc/plan/rebuild.md', 'run 42457703276'),
     ('42459071712', 'doc/reports/STATUS.md', 'run 42459071712'),
     ('No problems found', 'doc/reports/thermal-closed-loop-validation.md', 'S009'),
@@ -179,6 +179,10 @@ def build(out_dir):
     assert tau_dim == {d: (1 if d == 's' else 0) for d in DIMS}
     tau = by['C']['start'] / by['G']['start']
     declared = [a for a in cs.attrib if a in CS_FLAGS]
+    # S099: chapter 20 says this FMU declares one capability only; canGetAndSetFMUstate stays false, so chapter 25's step retry is not possible
+    assert declared == ['canHandleVariableCommunicationStepSize'] and cs.attrib[declared[0]] == 'true', declared
+    # chapter 20: start is min or above, max or below; Q starts at its min (0)
+    assert [v['name'] for v in variables if v['start'] == v['min']] == ['Q']
     assert set(cs.attrib) - set(CS_FLAGS) == {'modelIdentifier'} and len(CS_FLAGS) == 10
     assert zip_files == ['modelDescription.xml', 'binaries/linux64/ThermalNative.so', 'documentation/fmi2Functions.h']
     present = {f.split('/')[0] + ('/' if '/' in f else '') for f in zip_files}
@@ -211,6 +215,9 @@ def CLAIMS(values):
         values['n_units'], values['tau_s'], values['flags_declared'], values['flags_default'],
         values['zip_present'], values['zip_total'], values['me_calls'], values['cs_calls'],
         values['t_start'], values['c_start'], values['g_start'],
+        # S099: 文ごとに守る。宣言は 1 つ、残りは既定の false
+        f"宣言があるのは `canHandleVariableCommunicationStepSize=\"true\"` の {values['flags_declared']} つで、残る {values['flags_default']} 個は既定の false",
+        'start は min と max の間（`Q` は min と同じ 0）',
     ]
 
 

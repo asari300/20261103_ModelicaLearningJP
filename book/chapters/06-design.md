@@ -32,7 +32,9 @@ MSL の `StaticPipe` は `PartialStraightPipe` を、それは `PartialTwoPort` 
 
 ```modelica
     replaceable package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+    // ...
     Modelica.Fluid.Sources.Boundary_pT source(redeclare package Medium=Medium, nPorts=1, p=200000, T=293.15);
+    Modelica.Fluid.Sources.Boundary_pT sink(redeclare package Medium=Medium, nPorts=1, p=100000, T=293.15);
     Modelica.Fluid.Pipes.StaticPipe pipe(redeclare package Medium=Medium, length=10, diameter=0.05);
 ```
 

@@ -37,7 +37,7 @@
 <li><a href="03-language.html">03</a> の数え方では、未知数は x の 1 つ（k は parameter）、方程式も 1 本。solve IR の状態 1・パラメータ 1 と合う。</li>
 <li>陽 Euler なら <a href="05-numerics.html">05</a> の <code>g = 1 + λ dt</code> で、λ = -k、dt = 0.1 s から g = 0.99。</li>
 </ol>
-</section><section class="slide" id="slide-4" aria-label="数値例 1: Rumoca の結果と解析解"><h2>数値例 1: Rumoca の結果と解析解</h2><p>CI の <code>rumoca</code> ジョブ（run 42466555449）は <code>--t-end 10 --dt 0.1</code>、許容差は既定で、101 点を書いた。t = 10 s の x は 0.36787963、exp(-1) は 0.36787944 で、差は 1.86e-7。全 101 点の最大差は 1.94e-7（基準は 1e-4）。ログに残った 4 行の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と、時間とともに大きい。最大の時刻は記録に無い【未確認】。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: Rumoca の結果と解析解"><h2>数値例 1: Rumoca の結果と解析解</h2><p>CI の <code>rumoca</code> ジョブ（run 42466555449）は <code>--t-end 10 --dt 0.1</code>、許容差は既定で、101 点を書いた。x(10) は 0.36787963（全桁 0.367879627…）、exp(-1) は 0.36787944 で、全桁の差は 1.86e-7（8 桁の引き算は 1.9e-7）。全 101 点の最大差は 1.94e-7（基準は 1e-4）。ログの 4 行（t = 0 を除く）の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と、時間とともに大きい。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 2: 陽 Euler を物差しにする"><h2>数値例 2: 陽 Euler を物差しにする</h2><p>刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。積分法と許容差は記録に無い【未確認】。誤差を決めるのは方程式ではなく積分の方法で、<a href="05-numerics.html">05</a> と同じ。</p>
 </section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   A[&quot;Decay.mo&quot;] --&gt; B[&quot;parse から flatten&quot;] --&gt; C[&quot;DAE&quot;]
@@ -120,12 +120,11 @@ python3 scripts/build_figures.py --check
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li><code>rumoca: command not found</code>: 手元に無い。成功を推測せず CI の記録で確かめる。</li>
 <li>IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: <code>verify_decay.py</code> の基準 2。</li>
-<li><code>--dt 0.1</code> を積分の刻みと読んだ: 出力の間隔。数値例 2 のとおり、結果は Euler の 0.1 s と合わない。</li>
+<li><code>--dt 0.1</code> を積分の刻みと読んだ: 公式の説明は【未確認】で、記録では 101 点が出た。結果は Euler の 0.1 s と合わない（数値例 2）。</li>
 </ul>
 </section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/27-rumoca.md">演習 27</a>。図解は <a href="../../book/figures/explainers/ch27-rumoca-decay.html">ch27-rumoca-decay.html</a>、ノートは <code>src/marimo/ch27_rumoca_decay.py</code>。</p>
 </section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>Rumoca は <code>.mo</code> から solve IR と CSV を出し、Decay の最大差は 1.94e-7（CI の記録）。</li>
-<li>刻み 0.1 s の陽 Euler の誤差は約 9500 倍で、積分法は記録に無い。</li>
 <li>試したのは Decay の 1 モデルだけ。</li>
 </ul>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>

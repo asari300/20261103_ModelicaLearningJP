@@ -294,7 +294,7 @@ python3 scripts/build_catalog.py search VCLibPy
 <p>行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15 になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。表は CSV（<code>catalog_matrix.csv</code>）でも並べ替えられる。結果の区分はカタログの集計（手元で実行）で、各ライブラリの動作は未確認である。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 「未確認」の欄を、そのライブラリが対応していない意味で読む。原因: null は不支持ではなく、確かめていない。確認: 配布元の README を開く。</li>
-<li>症状: 表の Buildings の版（14.0.0、MSL 4.1.0 の宣言）が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: <code>grep -n BUILDINGS_TAG .github/workflows/ci.yml</code>。</li>
+<li>症状: カタログの <code>version_checked</code> の 14.0.0 が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: <code>grep -n BUILDINGS_TAG .github/workflows/ci.yml</code>。</li>
 <li>症状: CI のジョブ全体の秒数を <code>t_run</code> にする。原因: 導入と取得を含む。確認: 実行の step だけの時間を記録から探す。</li>
 <li>症状: カタログの JSON を直したのに表が古い。原因: <code>catalog/*.md</code> は生成物。確認: <code>python3 scripts/build_catalog.py build --check</code>。</li>
 </ul>

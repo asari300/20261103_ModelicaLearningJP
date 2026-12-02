@@ -19,14 +19,14 @@ FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は�
 1. 作る: `dlopen` で開き（`fmi2-feedthrough.rs:24`）、すぐ `Library` に包む（`fmi2-feedthrough.rs:26`）。`fmi2Instantiate` の結果を `Instance` に包む（`fmi2-feedthrough.rs:43`）。包む前の失敗には、閉じる物が無い。
 2. 使う: 初期化、`fmi2SetReal`、`fmi2DoStep`[62]、`fmi2GetReal`、`fmi2Terminate`。
 3. 壊す: `Library` と `Instance` に `Drop` がある（`fmi2-feedthrough.rs:10`、`fmi2-feedthrough.rs:19`）。所有者がスコープを出ると値は破棄され [230]、ローカル変数は宣言の逆順に破棄される [231][233]。`lib` を先に宣言したので、`fmi2FreeInstance`、次に `dlclose` の順になる。FMU の関数は共有ライブラリの中にあるので、先に `dlclose` すると free を呼べない [235]。成功の経路は `drop(instance); drop(lib);` と明示し（`fmi2-feedthrough.rs:53`）、戻る経路も同じ規則で同じ順になる。
-4. 型が守らないこと: `Instance` は `Library` を借用しない。順序は宣言の並びと明示の `drop` が守り、入れ替えてもコンパイラは止めない。順序そのものを見る試験も無い。
+4. 型が守らないこと: `Instance` は `Library` を借用しない。順序は宣言の並びと明示の `drop` が守り、入れ替えても通る。実行時の順序の試験は無い（並びは図が見る）。
 5. `terminate` は成功の経路だけ（`fmi2-feedthrough.rs:51`）。FMI は `fmi2Error`・`fmi2Fatal` の後の `fmi2Terminate` を認めない [234]。`status()` は 0・1 以外を `Err` にして `?` で戻す。
 
 ## 数値例 1: 実 FMU の記録 t=1 output=2
 
 公式 Feedthrough FMU に入力 2.0 を設定し、`doStep(0.0, 1.0)` で t = 1 に進めて読むと出力は 2.0 になる。許容は 1e-12（`fmi2-feedthrough.rs:50`）。
 
-22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。区分は CI で実行。`rust` ジョブは run 46887221268 で合格し、`t=1 output=2` は run 42457703276 の記録。
+22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。区分は CI で実行。`rust` ジョブは run 46887221268 で合格した。`t=1 output=2` は S009 の手元の記録で、ログに無い。
 
 ## 数値例 2: ソースから数える
 
@@ -85,8 +85,8 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 | --- | --- | --- |
 | 図と、行・数の読み取り | 実行した（手元、Python の標準ライブラリ） | 図のモジュール（S085） |
 | モック FMU の試験 3 件 | CI で実行 | run 46887221268 の `rust` ジョブ |
-| 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は run 42457703276 |
-| 手元の `cargo`、順序そのものの試験、他 ABI、実機 | 未実行 | 動かしていない |
+| 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は S009 の手元の記録で、ログには出ない |
+| 手元の `cargo`、実行時の順序の試験、他 ABI、実機 | 未実行 | 動かしていない |
 
 ## よくある誤りと切り分け
 

@@ -190,6 +190,23 @@ class ShapeTest(unittest.TestCase):
             h1 = re.match(r'# (.+)', (ROOT / 'book/chapters' / name).read_text(encoding='utf-8')).group(1)
             self.assertEqual(title, re.sub(r'^\d+ ', '', h1), name)
 
+    def test_exercises_carry_no_chapter_type_marker(self):
+        # マーカーは章の本文の末尾だけに置く（doc/plan/book-chapter-template.md 5 節）。22・23・24 の演習の 1 行目に入っていたのを外した（S099、S098 の B9）。
+        for path in sorted((ROOT / 'book/exercises').glob('*.md')):
+            self.assertNotIn('chapter-type', path.read_text(encoding='utf-8'), path.name)
+
+    def test_map_in_chapter_01_points_at_files_that_exist(self):
+        # 01 章の地図の「ノート」列はバッククォートのパスで、リンクの検査に掛からない。章ごとの行の図解とノートの名前が、実在のファイルで、同じ章番号であることを見る（S099、S097 の L5）。
+        rows = re.findall(r'^\| \[(\d\d)\]\(\1-[^)]+\.md\) \|.*\| \[図解\]\(\.\./figures/explainers/([^)]+\.html)\) \| `(src/marimo/[^`]+\.py)` \|$',
+                          (ROOT / 'book/chapters/01-learning-path.md').read_text(encoding='utf-8'), re.M)
+        self.assertEqual(len(rows), 35)
+        self.assertEqual([n for n, _, _ in rows], [f'{k:02d}' for k in range(2, 37)])
+        for number, html, notebook in rows:
+            self.assertTrue((ROOT / 'book/figures/explainers' / html).is_file(), html)
+            self.assertTrue((ROOT / notebook).is_file(), notebook)
+            self.assertTrue(html.startswith(f'ch{number}-'), html)
+            self.assertTrue(Path(notebook).name.startswith(f'ch{number}_'), notebook)
+
 
 class MarkerCompatibilityTest(unittest.TestCase):
     def test_marker_changes_neither_slides_nor_repository_links(self):

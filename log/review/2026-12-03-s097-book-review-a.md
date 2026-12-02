@@ -153,3 +153,19 @@ print(f.mixed_step(tau, tau, 1), f.mixed_step(tau, tau, 5))
 - 配布元（IBPSA・派生ライブラリ・ClaRa・周辺分野のリポジトリ）の内容は、要旨のみのまま。今回取り直したのは、仕様 3.6 の 2 ページ、GitHub の API 3 回（MSL・IBPSA・OpenModelica のリリース）だけ。
 - 実行しなかった: `mise run check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`explainers:check`・全ノートブックの `marimo_check.sh`。`omc` は 2 回（`checkModel` と `getVersion`）で、`simulate` は動かしていない。03 章の `twice`・04 章の 3 端子・06 章の `Source` の説明用スニペットは、今回も未実行。
 - 手元の CPU が高い間は待った。待ちで下がらず「未実行（CPU）」にしたものは無い。
+
+## 対応（S099）
+
+指摘の本文は書き換えていない。対応は [S099](../../doc/sessions/S099-review-fixes-2/解説書.md)（`feature/s099-review-fixes-2`）。
+
+| ID | 対応 |
+| --- | --- |
+| M1 | 12 章の基準を「t = tau の差」にそろえた（全時刻の最大差 0.285 を 1 文で添えた）。演習の数値と答えは変えない。`fig_pipe_heat_transport.py` が 0.072・0.285 を `assert` し、文ごとに `CLAIMS` で守る。全時刻の最大を基準にする案は判断待ち |
+| M2 | `tests/test_book_excerpts.py` を足した（core）。06 章 `:33` の抜粋に `// ...` と `sink` の行を足し、本文の「3 つ」と合わせた（L7 を含む） |
+| L1 | `02-environment.md:26` と `mise.toml:22` を「CI の `core` の 4 step の 3 つ、残りは `docs:check`」に。「6 ジョブは同じ検査」の他の箇所は判断待ち |
+| L2 | `04-acausal.md` を「`Fluid/Interfaces.mo` だけ 1 行違う」に |
+| L3 | 17 章・ノート・図解を「CI が動かすのは MSL の 1 件、残る 8 件が未実行」に |
+| L5 | `tests/test_book_shape.py` に、地図の図解とノートの実在と章番号を見る試験 |
+| L6 | 01 章・演習 01 を「データの 2・3 行目（見出しの行を除く）」に |
+| L8 | 16 章 `:131` を「カタログの `version_checked` の 14.0.0」に |
+| L4・Q1・L9 | 直さない（ユーザーの判断待ち） |
