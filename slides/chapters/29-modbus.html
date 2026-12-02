@@ -1,16 +1,376 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>29 Modbus TCPとレジスタ</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>29 Modbus TCPとレジスタ</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と変数</a></li><li><a href="#slide-3">構成とデータの流れ</a></li><li><a href="#slide-4">信号と境界条件</a></li><li><a href="#slide-5">実装と読解</a></li><li><a href="#slide-6">実行と期待結果</a></li><li><a href="#slide-7">比較・検証方法</a></li><li><a href="#slide-8">よくあるエラーと対処</a></li><li><a href="#slide-9">演習・ヒント</a></li><li><a href="#slide-10">解答・評価基準</a></li><li><a href="#slide-11">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>レジスタ上の整数表現をTCP通信と単位変換に分解する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と変数"><h2>原理と変数</h2><p>本例はholding register 0に符号付き16 bit整数の0.1 ℃単位を格納。値v[℃]はrawの2の補数を符号拡張して10で割る。FC03が読取、register番号0は通信上の0-based addressである。</p>
-</section><section class="slide" id="slide-3" aria-label="構成とデータの流れ"><h2>構成とデータの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  Client[loopback client] --&gt;|MBAP + FC03| Server[127.0.0.1 server]
-  Server --&gt;|uint16 0.1 C| Client --&gt; Decode[符号拡張]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 温度をレジスタ語に</a></li><li><a href="#slide-5">数値例 2: float32 を 2 レジスタに置く 4 通り</a></li><li><a href="#slide-6">数値例 3: FC03 のフレームを 1 バイトずつ</a></li><li><a href="#slide-7">数値例 4: 取り違えたときの化け方</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>温度を 0.1 ℃ 単位の符号付き 16 ビットのレジスタ語に符号化・復号し、負の値の 2 の補数を手計算できる。</li>
+<li>float32 を 2 つのレジスタに置く 4 通りの順序を区別し、取り違えたときの値を見積もれる。</li>
+<li>FC03（保持レジスタの読み出し）の要求と応答を、TCP と RTU のバイト列で読み、CRC-16 を手順どおりに計算できる。</li>
+</ul>
+<p>前提は <a href="28-controls.html">28 制御</a> の温度の扱いと、16 進数。時間は 60 分。次は <a href="30-bacnet.html">30 BACnet</a>。この章は実設備にも実機にも接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>Modbus のデータモデルは 4 つの表で、コイル（1 ビット、読み書き）、離散入力（1 ビット、読み出しのみ）、入力レジスタ（16 ビット、読み出しのみ）、保持レジスタ（16 ビット、読み書き）である [60]。レジスタは 16 ビットの語で、2 バイト以上の量は上位バイトを先に送る [60]。レジスタの番号は PDU では 0 から数え、1〜16 番は 0〜15 番地になる [60]。</p>
+<p>この教材の例は保持レジスタの 0 番地に温度を 1 語で置く。温度 T [℃] を 10 倍した整数 raw（符号付き 16 ビット）を、2 の補数の語 w として送る。機能コードは FC03 だけで、サーバは読み取り専用である。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>温度</td>
+<td>℃</td>
+</tr>
+<tr>
+<td>raw</td>
+<td>符号付きの整数（0.1 ℃ が 1）</td>
+<td>0.1 ℃</td>
+</tr>
+<tr>
+<td>w</td>
+<td>レジスタ語（符号なしの 16 ビット）</td>
+<td>なし（0〜65535）</td>
+</tr>
+<tr>
+<td>N</td>
+<td>読むレジスタの数（FC03 は 1〜125 [60]）</td>
+<td>個</td>
+</tr>
+</tbody>
+</table>
+<p>仕様書は 16 ビットの語までを定め、PDU の中身の型（float32 など）は定めない（本文に float の語が見つからなかった）。2 語で float32 を運ぶときの順序は、機器の取扱説明書で決まる。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>符号化は <code>raw = round(10*T)</code>。単位は 10 [個/℃] × ℃ = 個（0.1 ℃ の個数）。範囲は raw が -32768〜32767 なので T が -3276.8〜3276.7 ℃、分解能は 0.1 ℃ である。</li>
+<li>送る語は <code>w = raw</code>（raw ≥ 0）、<code>w = 65536 + raw</code>（raw &lt; 0）。これが 2 の補数で、符号ビット（32768）が 1 なら負である。</li>
+<li>復号は <code>raw = w</code>（w &lt; 32768）、<code>raw = w - 65536</code>（w ≥ 32768）、<code>T = raw/10</code>。-1.0 ℃ なら raw = -10、w = 65536 - 10 = 65526（0xFFF6）。</li>
+<li>丸めの誤差は最大 0.05 ℃。丸めは実装で違う。Rust の <code>encode_temperature</code> は 0 から遠ざける四捨五入で、-0.25 ℃ は -2.5 から -3 になる。Python の <code>round(-2.5)</code> は偶数への丸めで -2 になる。両方の実装を比べるときは 0.1 ℃ の差が出る。</li>
+<li>float32 は IEEE 754 の 32 ビット（符号 1・指数 8・仮数 23、指数の偏り 127）である [63]。21.5 は <code>2^4 × 1.34375</code> で、ビット列は 0x41AC0000。上位 16 ビット 0x41AC と下位 16 ビット 0x0000 が 2 語になる。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 温度をレジスタ語に"><h2>数値例 1: 温度をレジスタ語に</h2><p>値はコードの出力（<code>int16_encoding.csv</code>）。語は 0 番地の 1 語で、応答のデータ部の 2 バイトは上位が先である。最後の列は本物のクライアントと本物のサーバの処理（メモリ上の接続）で復号した値である。</p>
+<table>
+<thead>
+<tr>
+<th>T ℃</th>
+<th>raw</th>
+<th>w（10 進）</th>
+<th>w（16 進）</th>
+<th>2 バイト</th>
+<th>復号 ℃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-40.0</td>
+<td>-400</td>
+<td>65136</td>
+<td>0xFE70</td>
+<td>FE 70</td>
+<td>-40.0</td>
+</tr>
+<tr>
+<td>-10.0</td>
+<td>-100</td>
+<td>65436</td>
+<td>0xFF9C</td>
+<td>FF 9C</td>
+<td>-10.0</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td>-10</td>
+<td>65526</td>
+<td>0xFFF6</td>
+<td>FF F6</td>
+<td>-1.0</td>
+</tr>
+<tr>
+<td>-0.25</td>
+<td>-3</td>
+<td>65533</td>
+<td>0xFFFD</td>
+<td>FF FD</td>
+<td>-0.3</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>0</td>
+<td>0</td>
+<td>0x0000</td>
+<td>00 00</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>0.04</td>
+<td>0</td>
+<td>0</td>
+<td>0x0000</td>
+<td>00 00</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>21.5</td>
+<td>215</td>
+<td>215</td>
+<td>0x00D7</td>
+<td>00 D7</td>
+<td>21.5</td>
+</tr>
+<tr>
+<td>25.0</td>
+<td>250</td>
+<td>250</td>
+<td>0x00FA</td>
+<td>00 FA</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>100.0</td>
+<td>1000</td>
+<td>1000</td>
+<td>0x03E8</td>
+<td>03 E8</td>
+<td>100.0</td>
+</tr>
+</tbody>
+</table>
+<p>-0.25 ℃ は 0.1 ℃ の刻みに載らず、-3 に丸まって -0.3 ℃ に戻る（誤差 0.05 ℃）。0.04 ℃ は 0 になる。丸めの方向は Rust の試験の値（21.5 は 215、-10.0 は 0xFF9C、-0.25 は -3、0.04 は 0）と一致した。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: float32 を 2 レジスタに置く 4 通り"><h2>数値例 2: float32 を 2 レジスタに置く 4 通り</h2><p>21.5 ℃ を float32 にした 0x41AC0000 の 4 バイトを A（0x41）・B（0xAC）・C（0x00）・D（0x00）と呼ぶ。2 語への並べ方は 4 通りある。ABCD は上位語が先でバイトも上位が先（<code>extended.float_registers</code> の既定）、CDAB は語の順を入れ替え（同関数の <code>word_swap=True</code>）、BADC は各語の中のバイトを入れ替え、DCBA は全部を逆にする。呼び名は流儀で違うので、この章は文字の並びで書く。</p>
+<p>次の表は、機器が左の順序で書いたとき、読み手が ABCD と CDAB と仮定して読んだ値である。</p>
+<table>
+<thead>
+<tr>
+<th>機器の順序</th>
+<th>レジスタ 0 と 1</th>
+<th>線上のバイト</th>
+<th>ABCD と読む</th>
+<th>CDAB と読む</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABCD</td>
+<td>41AC 0000</td>
+<td>41 AC 00 00</td>
+<td>21.5</td>
+<td>2.36e-41</td>
+</tr>
+<tr>
+<td>CDAB</td>
+<td>0000 41AC</td>
+<td>00 00 41 AC</td>
+<td>2.36e-41</td>
+<td>21.5</td>
+</tr>
+<tr>
+<td>BADC</td>
+<td>AC41 0000</td>
+<td>AC 41 00 00</td>
+<td>-2.74e-12</td>
+<td>6.18e-41</td>
+</tr>
+<tr>
+<td>DCBA</td>
+<td>0000 AC41</td>
+<td>00 00 AC 41</td>
+<td>6.18e-41</td>
+<td>-2.74e-12</td>
+</tr>
+</tbody>
+</table>
+<p>間違えた値のうち 2.36e-41 と 6.18e-41 は float32 の最小の正規数 1.18e-38 より小さい非正規数 [63] で、-2.74e-12 は小さい負の数である。どれも 0 に近く、通信が途切れたときの 0 と見分けにくい。全 16 通りは <code>data/register-encoding/float32_orders.csv</code> にある。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 3: FC03 のフレームを 1 バイトずつ"><h2>数値例 3: FC03 のフレームを 1 バイトずつ</h2><p>要求は保持レジスタの 0 番地から 1 語を読む PDU、<code>03 00 00 00 01</code>（機能コード、開始番地 2 バイト、個数 2 バイト）。応答の PDU は <code>03 02 00 D7</code>（機能コード、バイト数 2、データ）。</p>
+<p>TCP は PDU の前に 7 バイトの MBAP ヘッダを付け、CRC は付けない [61]。ヘッダは取引識別子 2・プロトコル識別子 2（0）・長さ 2（後ろに続くバイト数）・ユニット識別子 1 で、全部上位が先である [61]。</p>
+<table>
+<thead>
+<tr>
+<th>枠</th>
+<th>バイト列</th>
+<th>長さ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP 要求</td>
+<td><code>00 01 00 00 00 06 01 03 00 00 00 01</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td>TCP 応答（21.5 ℃）</td>
+<td><code>00 01 00 00 00 05 01 03 02 00 D7</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td>TCP 応答（-10.0 ℃）</td>
+<td><code>00 01 00 00 00 05 01 03 02 FF 9C</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td>TCP 例外 02（番地 1 を要求）</td>
+<td><code>00 01 00 00 00 03 01 83 02</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td>TCP 例外 01（書込み FC06）</td>
+<td><code>00 01 00 00 00 03 01 86 01</code></td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>応答の長さ 5 はユニット識別子 1 と PDU 4 の合計である。例外は機能コードに 0x80 を足し、続けて例外コード（01 は ILLEGAL FUNCTION、02 は ILLEGAL DATA ADDRESS）を送る [60]。</p>
+<p>RTU は MBAP の代わりに先頭に宛先、末尾に CRC-16 を付ける [62]。CRC は 0xFFFF から始め、バイトごとに下位バイトへ XOR し、右へ 8 回シフトする。シフトで落ちた最下位ビットが 1 のたびに 0xA001 と XOR する。結果は<strong>下位バイトを先に</strong>送る [62]。</p>
+<table>
+<thead>
+<tr>
+<th>枠</th>
+<th>バイト列</th>
+<th>長さ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTU 要求</td>
+<td><code>01 03 00 00 00 01 84 0A</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>RTU 応答（21.5 ℃）</td>
+<td><code>01 03 02 00 D7 F8 1A</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>RTU 応答（-10.0 ℃）</td>
+<td><code>01 03 02 FF 9C F9 DD</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>RTU 例外 02</td>
+<td><code>01 83 02 C0 F1</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>RTU 例外 01</td>
+<td><code>01 86 01 83 A0</code></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>要求の CRC は 0x0A84 で、送るときは 84 0A の順になる。応答の <code>01 03 02 00 D7</code> の CRC は 0x1AF8 で、F8 1A の順である。TCP と RTU の応答は PDU <code>03 02 00 D7</code> が同じで、枠だけが違う。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 4: 取り違えたときの化け方"><h2>数値例 4: 取り違えたときの化け方</h2><table>
+<thead>
+<tr>
+<th>取り違え</th>
+<th>語</th>
+<th>読み値</th>
+<th>正しい値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>負の温度を符号なしで読む</td>
+<td>65526</td>
+<td>6552.6 ℃</td>
+<td>-1.0 ℃</td>
+</tr>
+<tr>
+<td>倍率を 1/100 にする</td>
+<td>215</td>
+<td>2.15 ℃</td>
+<td>21.5 ℃</td>
+</tr>
+<tr>
+<td>float32 の上位語だけを int16 として読む</td>
+<td>16812</td>
+<td>1681.2 ℃</td>
+<td>21.5 ℃</td>
+</tr>
+<tr>
+<td>float32 の語順を逆に読む</td>
+<td>0000 41AC</td>
+<td>2.36e-41</td>
+<td>21.5</td>
+</tr>
+<tr>
+<td>番地を 1 から数えて 1 を要求する</td>
+<td>なし</td>
+<td>例外 <code>83 02</code></td>
+<td>0 番地の 215</td>
+</tr>
+</tbody>
+</table>
+<p>最初の 3 つは大きく外れて気づきやすい。語順の取り違えは 0 に近くなって気づきにくい。番地の取り違えは、サーバが例外で答えるので見つかる。</p>
+</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  T[&quot;温度 21.5 ℃&quot;] --&gt;|&quot;10 倍して丸める&quot;| W[&quot;語 0x00D7&quot;]
+  W --&gt; P[&quot;PDU 03 02 00 D7&quot;]
+  P --&gt; TCP[&quot;TCP: MBAP 7 バイト + PDU、CRC なし&quot;]
+  P --&gt; RTU[&quot;RTU: 宛先 + PDU + CRC-16&quot;]
+  TCP --&gt; PY[&quot;Python: modbus_loopback.py&quot;]
+  RTU --&gt; RS[&quot;Rust: esp32-modbus、no_std&quot;]
 </code></pre>
-<p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
-</section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>MBAPはtransaction ID・protocol ID・length・unit ID、続いてPDU。float32を2レジスタで運ぶ場合はbyte/word順を契約に書く。例の固定int16形式を一般の機器に当てはめない。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/modbus_loopback.py">実TCPの最小例</a>、<a href="../../src/Python/controls/extended.py">float32変換</a>、<a href="../../src/Python/controls/adapters.py">FC03読値→FMU変数setter写像</a>。setterは注入式で、明示したKまたはdegCに変換する。loopbackとmock setterに加え、公式Feedthroughを使う<a href="../../tests/test_modbus_fmu_integration.py">結合試験</a>もある。このFMUの単位属性は未指定で、degCは試験上の仮定である。FMUメタデータの単位照合・鮮度管理・実設備接続は未実装。書込みFCはサーバで実装していない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 src/Python/controls/modbus_loopback.py</code> → <code>loopback FC03 register 0: 21.5 °C</code>。実socketだが両端自作であり、他社機器との相互運用試験ではない。<code>python3 -m unittest tests.test_adapter_acceptance -v</code> はFC03読値−1 ℃をmock setterに272.15 Kで渡す。</p>
-</section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>clientは毎回接続し直すため再接続は新規接続として試験。通信断・タイムアウト・古い値は出力安全側へ、装置に合わせた仕様を別途設計する。実設備への接続は禁止。</p>
-</section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>loopback以外のアドレスはValueError。アドレス誤り、unit ID、応答長、符号・word順を確認する。テストはnetwork fault injectionを網羅しない。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>−1.0 ℃の格納値を符号なし10進数に変換する。 ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/29-modbus.md">追加演習</a>。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>−10の16 bit 2の補数は65526。復号は65526−65536=−10、10で割り−1.0 ℃。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://www.modbus.org/modbus-specifications。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
+<p>温度は 1 語に符号化され、1 つの PDU になる。その PDU を包む枠が TCP と RTU で違い、Python が TCP を、Rust が RTU を受け持つ。この教材の 2 つの実装は、枠は違うが PDU が同じで、符号化の配置（0 番地に温度の 10 倍）も同じである。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_register_encoding.py
+python3 src/Python/controls/modbus_loopback.py
+python3 -m unittest tests.test_modbus_loopback -v
+cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
+</code></pre>
+<p>1 本目は <code>data/register-encoding/</code> に CSV 4 本と図 2 枚を作る。TCP と RTU の枠は Python の本物のサーバ処理とクライアントをメモリ上でつなぎ、ソケットを開かずに作る。RTU の枠は独立に書いた CRC の計算で作り、<code>src/Rust/esp32-modbus/src/lib.rs</code> の試験の値と同じバイト列であることを、作るたびに確かめる。2 本目は 127.0.0.1 の実ソケットで 21.5 ℃ を読む。3 本目はその試験、4 本目は Rust の単体試験（7 件）である。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/register-encoding/int16_wrap.svg" alt="温度のレジスタ語。-30〜30 ℃ で、0 以上は 0〜300、負は 65236〜65535 に分かれ、破線は符号ビット 32768" /></p>
+<p>横軸は温度（℃）、縦軸はレジスタ語（符号なし）である。青は 0 ℃ 以上で語は 0〜300、赤の破線は負の温度で語は 65236〜65535 に出る。-0.5 ℃ が 65531、0 ℃ が 0 で、連続した温度なのに語は 65536 の壁をまたいで不連続になる。符号なしとして読む取り違えはこの壁で 6552.6 ℃ のような値を作る。</p>
+<p><img src="../../data/register-encoding/float32_orders.svg" alt="float32 の読み順の取り違え。縦軸は復号した値の絶対値の常用対数で、ABCD が 1.33、他の 3 つは -41 から -12" /></p>
+<p>機器が ABCD で 21.5 ℃ を書いたとき、読み手が仮定した順序ごとの絶対値の常用対数である。正しい ABCD は log10(21.5)=1.33 で、CDAB・BADC・DCBA の棒は -41 から -12 に下がり、負の符号の値（BADC）も絶対値で描いている。</p>
+<p>結果の区分を分ける。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>符号化の表、フレームの表、取り違えの表</td>
+<td>実行した（手元、Python。ソケットなしの本物のサーバ処理とクライアント）</td>
+<td>図のモジュール（2026-12-02、S065）</td>
+</tr>
+<tr>
+<td>TCP で 21.5 ℃ を読む</td>
+<td>loopback（127.0.0.1 の実ソケット、両端とも自作）</td>
+<td><code>tests/test_modbus_loopback.py</code>（core の試験）</td>
+</tr>
+<tr>
+<td>RTU の枠と CRC</td>
+<td>実行した（Python の CRC を、Rust の試験の値と照合）。Rust 自体は手元で未実行</td>
+<td><code>lib.rs</code> の試験の値。Rust の試験は CI の <code>rust</code> ジョブ（run 44459563568）と S008 の 7 件</td>
+</tr>
+<tr>
+<td>実機（ESP32、RS-485）、他社の Modbus 機器</td>
+<td>未実行</td>
+<td>基板が無い。<code>src/Rust/esp32-modbus/README.md</code></td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>温度が 6552.6 ℃ など極端に大きい: 負の語を符号なしで読んでいる。確認: 語が 32768 以上なら 65536 を引く。表の 65526 の行。</li>
+<li>値が 0 に近い小さな数になる: float32 の語順かバイト順の取り違え。確認: 4 通りを全部試し、21.5 のような想定の値に戻る順序を選ぶ。機器の説明書で確定する。</li>
+<li>要求の番地が違う: 番地を 1 から数えた。確認: <code>83 02</code> が返る。PDU の番地は 0 から数える [60]。</li>
+<li>応答が返らない: Python のサーバは長さの欄が 6 でない要求に、Rust は宛先違いと CRC 違いの枠に、どちらも黙る。確認: 要求の枠の長さと CRC を数値例 3 の表と比べる。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/29-modbus.md">演習 29</a> の「符号化」「CRC」「フレーム」「語順」「例外」「誤りの指摘」と、発展問題「丸めの流儀」の 7 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch29-register-encoding.html">ch29-register-encoding.html</a>。スライド・対話（温度とバイト順を選ぶ）をまとめたノートは <code>src/marimo/ch29_register_encoding.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>温度は 10 倍して符号付き 16 ビットにし、負は 2 の補数（-1.0 ℃ は 65526）。丸めの方向は実装で違う。</li>
+<li>float32 は 2 語で 4 通りの並びがあり、取り違えると 21.5 が 1e-41 〜 1e-12 になる。仕様は決めていないので説明書で確かめる。</li>
+<li>FC03 の PDU は <code>03 02 00 D7</code>。TCP は MBAP（長さ 5）、RTU は宛先と CRC（F8 1A）で包み、Python と Rust の枠は PDU が同じ。</li>
+</ul>
+<p>次は <a href="30-bacnet.html">30 BACnet</a> で、別のプロトコルの値の表し方（優先度）を見る。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python は手元で実行（図のモジュールと既存の試験）。Rust は手元で未実行で、CI の記録（S008、run 44459563568）による。</li>
+<li>範囲: 読み取りの FC03 の 0 番地 1 語だけで、書き込みの機能は作っていない。TCP は 127.0.0.1 だけ。float32 の 2 語の読み出しは図のモジュールの計算で、この教材のサーバには実装していない。他社の機器との相互運用、再接続・タイムアウト、RTU の 3.5 文字の無音による枠の区切りは扱わない。</li>
+<li>【未確認】: 機器ごとの float32 の語順の呼び名と既定。仕様書の PDF は文字を抽出して読み、図表（枠の図）は見ていない。Rust の丸めと Python の丸めの違いが現れる範囲の全域は調べていない。</li>
+<li>[60] Modbus Application Protocol Specification V1.1b3（2012-04-26）。<a href="https://www.modbus.org/file/secure/modbusprotocolspecification.pdf">https://www.modbus.org/file/secure/modbusprotocolspecification.pdf</a>（確認日 2026-12-02 UTC。PDF を取得し文字を抽出して確認。4 つの表、上位バイト先、0 起点の番地、FC03 の PDU と 1〜125 個、例外の機能コード + 0x80 と例外コード 01・02）。</li>
+<li>[61] Modbus Messaging on TCP/IP Implementation Guide V1.0b。<a href="https://www.modbus.org/file/secure/messagingimplementationguide.pdf">https://www.modbus.org/file/secure/messagingimplementationguide.pdf</a>（確認日 2026-12-02 UTC。同上の方法。MBAP ヘッダの 4 つの欄と長さ、ポート 502、欄は上位が先）。</li>
+<li>[62] Modbus Serial Line Protocol and Implementation Guide V1.02。<a href="https://www.modbus.org/file/secure/modbusoverserial.pdf">https://www.modbus.org/file/secure/modbusoverserial.pdf</a>（確認日 2026-12-02 UTC。同上の方法。RTU の枠、CRC は 0xFFFF から始め 0xA001 と XOR、下位バイトを先に送る）。</li>
+<li>[63] Single-precision floating-point format（Wikipedia）。<a href="https://en.wikipedia.org/wiki/Single-precision_floating-point_format">https://en.wikipedia.org/wiki/Single-precision_floating-point_format</a>（確認日 2026-12-02 UTC。ビットの割り当て、偏り 127、最小の正規数 2^-126。要約モデル経由）。</li>
+<li>旧章の一次資料 <a href="https://www.modbus.org/modbus-specifications">https://www.modbus.org/modbus-specifications</a>（確認日 2026-12-02 UTC。上の 3 文書への一覧ページで、版 V1.1b3・V1.0b・V1.02 を確かめた）。</li>
+<li>検証記録: <a href="../../doc/reports/controls-cfd-validation.md">controls-cfd-validation.md</a>。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="28-controls.html">前の章</a> <a href="30-bacnet.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
