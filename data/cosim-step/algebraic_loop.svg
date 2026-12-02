@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Fixed-point iteration of an algebraic loop (toy)</title>
+<desc>Common logarithm of the relative error of the heat flow q against the iteration number, starting from zero. At G Rs = 0.5 the error is halved every iteration. At G Rs = 2 it doubles every iteration and the iteration diverges. At G Rs = 2 with an under-relaxation factor of 0.25 the error is multiplied by 0.25 every iteration.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,206.00 149.54,217.14 209.15,228.28 268.77,239.41 328.38,250.55 388.00,261.69 447.62,272.83 507.23,283.97 566.85,295.10 626.46,306.24 686.08,317.38" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,206.00 149.54,194.86 209.15,183.72 268.77,172.59 328.38,161.45 388.00,150.31 447.62,139.17 507.23,128.03 566.85,116.90 626.46,105.76 686.08,94.62" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,206.00 149.54,228.28 209.15,250.55 268.77,272.83 328.38,295.10 388.00,317.38 447.62,339.66 507.23,361.93 566.85,384.21 626.46,406.49 686.08,428.76" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="317.00" x2="698" y2="317.00" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="329.00" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">tolerance 1e-3</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">G Rs = 0.5</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">G Rs = 2</text>
+<line x1="272" y1="24" x2="290" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="296" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">G Rs = 2, relaxed 0.25</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">iteration k</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of relative error</text>
+</svg>

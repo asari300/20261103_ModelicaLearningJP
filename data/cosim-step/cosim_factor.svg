@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Per-step factor of T1 - T2 against H (toy)</title>
+<desc>Factor by which the temperature difference is multiplied in one communication step, 0 to 24000 s. The true factor and the Gauss-Seidel factor are the same curve. Jacobi with exact parts stays between 0 and minus 0.13. Jacobi with one explicit Euler step per part falls below minus 1 beyond 16000 s, where the difference grows at every step. Dashed lines mark 1 and minus 1.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2.0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.5</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-0.5</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.5</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="207.17" y1="354" x2="207.17" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="207.17" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5000</text>
+<line x1="336.33" y1="354" x2="336.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="336.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10000</text>
+<line x1="465.50" y1="354" x2="465.50" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="465.50" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15000</text>
+<line x1="594.67" y1="354" x2="594.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="594.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20000</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,58.00 90.92,63.98 103.83,69.59 116.75,74.87 129.67,79.82 142.58,84.48 155.50,88.85 168.42,92.96 181.33,96.82 194.25,100.45 207.17,103.85 220.08,107.05 233.00,110.06 245.92,112.88 258.83,115.54 271.75,118.03 284.67,120.37 297.58,122.57 310.50,124.63 323.42,126.58 336.33,128.40 349.25,130.11 362.17,131.72 375.08,133.23 388.00,134.65 400.92,135.99 413.83,137.24 426.75,138.42 439.67,139.52 452.58,140.56 465.50,141.54 478.42,142.45 491.33,143.31 504.25,144.12 517.17,144.88 530.08,145.60 543.00,146.27 555.92,146.90 568.83,147.49 581.75,148.05 594.67,148.57 607.58,149.06 620.50,149.52 633.42,149.95 646.33,150.36 659.25,150.74 672.17,151.10 685.08,151.44 698.00,151.75" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,58.00 90.92,64.04 103.83,69.83 116.75,75.37 129.67,80.70 142.58,85.80 155.50,90.70 168.42,95.40 181.33,99.92 194.25,104.25 207.17,108.42 220.08,112.42 233.00,116.26 245.92,119.96 258.83,123.51 271.75,126.93 284.67,130.22 297.58,133.38 310.50,136.43 323.42,139.37 336.33,142.19 349.25,144.92 362.17,147.55 375.08,150.08 388.00,152.52 400.92,154.88 413.83,157.15 426.75,159.35 439.67,161.47 452.58,163.52 465.50,165.51 478.42,167.42 491.33,169.27 504.25,171.07 517.17,172.80 530.08,174.48 543.00,176.11 555.92,177.69 568.83,179.22 581.75,180.70 594.67,182.14 607.58,183.53 620.50,184.88 633.42,186.20 646.33,187.48 659.25,188.72 672.17,189.92 685.08,191.09 698.00,192.23" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,58.00 90.92,64.17 103.83,70.33 116.75,76.50 129.67,82.67 142.58,88.83 155.50,95.00 168.42,101.17 181.33,107.33 194.25,113.50 207.17,119.67 220.08,125.83 233.00,132.00 245.92,138.17 258.83,144.33 271.75,150.50 284.67,156.67 297.58,162.83 310.50,169.00 323.42,175.17 336.33,181.33 349.25,187.50 362.17,193.67 375.08,199.83 388.00,206.00 400.92,212.17 413.83,218.33 426.75,224.50 439.67,230.67 452.58,236.83 465.50,243.00 478.42,249.17 491.33,255.33 504.25,261.50 517.17,267.67 530.08,273.83 543.00,280.00 555.92,286.17 568.83,292.33 581.75,298.50 594.67,304.67 607.58,310.83 620.50,317.00 633.42,323.17 646.33,329.33 659.25,335.50 672.17,341.67 685.08,347.83 698.00,354.00" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="70.00" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">factor 1</text>
+<text x="694" y="251.33" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">factor -1</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">true and Gauss-Seidel</text>
+<line x1="259" y1="24" x2="277" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="283" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Jacobi, exact parts</text>
+<line x1="426" y1="24" x2="444" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="450" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Jacobi, Euler parts</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">communication step H (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">factor per step</text>
+</svg>

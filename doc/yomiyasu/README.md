@@ -51,4 +51,5 @@
 | [S071-ch31](2026-12-02-S071-ch31.md) | `book/chapters/31-knx.md`、`book/exercises/31-knx.md` | 5 件（章。読点を外した 4 件と、太字の記号の前後の空白 1 件） |
 | [S072-ch13](2026-12-02-S072-ch13.md) | `book/chapters/13-aixlib.md`、`book/exercises/13-aixlib.md` | 12 件（2 ファイル。読点を外した 11 件と、図の説明の言い換え 1 件） |
 | [S073-ch16](2026-12-02-S073-ch16.md) | `book/chapters/16-library-comparison.md`、`book/exercises/16-library-comparison.md` | 6 件（章 2、演習 4。読点を外した 6 件） |
+| [S075-ch25](2026-12-02-S075-ch25.md) | `book/chapters/25-cosimulation.md`、`book/exercises/25-cosimulation.md` | 1 件（演習。読点を外した 1 件） |
 | [S076-ch17](2026-12-02-S076-ch17.md) | `book/chapters/17-other-domains.md`、`book/exercises/17-other-domains.md` | 4 件（章。読点を外した 4 件） |
