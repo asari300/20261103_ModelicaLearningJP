@@ -62,3 +62,4 @@
 | [S082-ch07](2026-12-02-S082-ch07.md) | `book/chapters/07-msl.md`、`book/exercises/07.md` | 7 件（章 5、演習 2。読点を外した 7 件） |
 | [S083-ch02](2026-12-02-S083-ch02.md) | `book/chapters/02-environment.md`、`book/exercises/02.md` | 5 件（章 3、演習 2。文末の繰り返し 2 と読点 3） |
 | [S085-ch23](2026-12-02-S085-ch23.md) | `book/chapters/23-rust.md`、`book/exercises/23-rust.md` | 6 件（演習 2、章 2、ノート 1、図解 1。読点を外した 1 件と、drop の訳語をそろえた 5 件） |
+| [S087-ch24](2026-12-02-S087-ch24.md) | `book/chapters/24-ssp.md`、`book/exercises/24-ssp.md` | 18 件（章 5、演習 3、図解・ノート・Excalidraw 8、読点 2。「入り口」を「エントリ」にそろえた 16 件と読点を外した 2 件） |

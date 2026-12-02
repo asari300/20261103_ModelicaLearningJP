@@ -41,7 +41,7 @@
 21. [FMUの生成と検証](chapters/21-fmu-export.md)
 22. [PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ](chapters/22-python-fmu.md)
 23. [RustとFMUライフサイクル：所有権で、作った順の逆に片付ける](chapters/23-rust.md)
-24. [SSPによる構成](chapters/24-ssp.md)
+24. [SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方](chapters/24-ssp.md)
 25. [協調シミュレーションの master：通信刻みと誤差、代数ループ](chapters/25-cosimulation.md)
 26. [OpenFOAMとの連成](chapters/26-openfoam.md)
 27. [Rumoca](chapters/27-rumoca.md)
