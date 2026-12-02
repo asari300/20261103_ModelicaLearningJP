@@ -1,0 +1,25 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {"id": "title", "type": "text", "x": 40, "y": 20, "width": 960, "height": 40, "text": "第三者の資産は、許諾の原文で 3 つに分ける", "originalText": "第三者の資産は、許諾の原文で 3 つに分ける", "fontSize": 28, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "sub", "type": "text", "x": 40, "y": 66, "width": 960, "height": 30, "text": "読めなかったものを、読めたことにしない", "originalText": "読めなかったものを、読めたことにしない", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false},
+  {"id": "L", "type": "rectangle", "x": 40, "y": 190, "width": 320, "height": 190, "strokeColor": "#1e1e1e", "backgroundColor": "#e7f5ff", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "L_t", "type": "text", "x": 60, "y": 205, "width": 280, "height": 160, "text": "第三者の資産\n\n許諾の原文を\n配布元で読む\n版と日付を記録", "originalText": "第三者の資産\n\n許諾の原文を\n配布元で読む\n版と日付を記録", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "A", "type": "rectangle", "x": 560, "y": 120, "width": 440, "height": 120, "strokeColor": "#1e1e1e", "backgroundColor": "#d3f9d8", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "A_t", "type": "text", "x": 580, "y": 135, "width": 400, "height": 90, "text": "同梱\n許諾の全文と表示を残す\n例: Mermaid の MIT の全文", "originalText": "同梱\n許諾の全文と表示を残す\n例: Mermaid の MIT の全文", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "B", "type": "rectangle", "x": 560, "y": 270, "width": 440, "height": 120, "strokeColor": "#1e1e1e", "backgroundColor": "#fff3bf", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "B_t", "type": "text", "x": 580, "y": 285, "width": 400, "height": 90, "text": "取得だけ\n照合して使い、再配布しない\n例: 参照 FMU", "originalText": "取得だけ\n照合して使い、再配布しない\n例: 参照 FMU", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "C", "type": "rectangle", "x": 560, "y": 420, "width": 440, "height": 120, "strokeColor": "#1e1e1e", "backgroundColor": "#ffe3e3", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "C_t", "type": "text", "x": 580, "y": 435, "width": 400, "height": 90, "text": "同梱しない\n許諾が見つからない\n【未確認】と書いて除く", "originalText": "同梱しない\n許諾が見つからない\n【未確認】と書いて除く", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "a1", "type": "arrow", "x": 360, "y": 260, "width": 200, "height": 80, "points": [[0, 0], [200, -80]], "strokeColor": "#1971c2", "strokeWidth": 3, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "a2", "type": "arrow", "x": 360, "y": 285, "width": 200, "height": 45, "points": [[0, 0], [200, 45]], "strokeColor": "#1971c2", "strokeWidth": 3, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "a3", "type": "arrow", "x": 360, "y": 310, "width": 200, "height": 170, "points": [[0, 0], [200, 170]], "strokeColor": "#1971c2", "strokeWidth": 3, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "foot", "type": "text", "x": 40, "y": 580, "width": 960, "height": 30, "text": "法的な助言ではない。条文・許諾・公報の原文を読み、必要なら専門家に相談する", "originalText": "法的な助言ではない。条文・許諾・公報の原文を読み、必要なら専門家に相談する", "fontSize": 18, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false}
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

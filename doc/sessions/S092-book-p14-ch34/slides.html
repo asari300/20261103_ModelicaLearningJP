@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S092 book-p14-ch34 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S092 book-p14-ch34">
+
+<section class="slide" id="S01">
+  <span class="tag">S092 · 2026-12-03 · 本編 P14</span>
+  <h1>34 章を、第三者の資産の扱いの章に組み直した</h1>
+  <p class="lead">新しい企業・製品・特許・人名を足さず、旧本文の事例は取り直した</p>
+  <div class="big">資産 10 件は <b>5</b>・<b>4</b>・<b>1</b>。カタログのライセンス欄は <b>9</b> / 15</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P14 の最後、34 章だけ</h1>
+  <ul>
+    <li>旧 34 章は定型の見出しで、事例の表と 1 件の特許番号が中心だった</li>
+    <li>所有者の判断 6: 事例（企業・特許）を新しく足さない。確認と【未確認】の整理にとどめる</li>
+    <li>章の中心は、このリポジトリが第三者の資産をどう扱うか（実物から）。法的な助言ではない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>実物を数え、旧事例はページで取り直す</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_ip_inventory.py</code>（標準ライブラリ）。件数でなく性質を assert</td><td>他のセッションの変更で壊れない。通信しない</td></tr>
+    <tr><td>数値例</td><td>2 つ（資産 5・4・1、カタログ 9/15）</td><td>リポジトリの実物から数えられる値。16 章と一致</td></tr>
+    <tr><td>旧事例</td><td>配布元のページで 15 項目を確認。人名と主催企業の名は書かない</td><td>名前を増やさない。確かめた範囲はページの記述まで</td></tr>
+    <tr><td>題</td><td>H1・目次・33 章のリンクの文字をそろえた</td><td>群 d の食い違い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>第三者の資産</td><td>10 件: 同梱 5、取得だけ 4、同梱しない 1</td></tr>
+    <tr><td>カタログのライセンス欄</td><td>15 件のうち 9 が埋まり 6 が空。埋まった 9 のうち注記なし 2、あり 7</td></tr>
+    <tr><td>字数</td><td>886 → 3051（上限 3500）。H2 は 11 → 13</td></tr>
+    <tr><td>出典</td><td>既存の [15]・[16]・[17]・[30]〜[32]。新しい番号は使っていない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>許諾の原文を読めたかで 3 つに分ける</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="第三者の資産について許諾の原文を読む。読めて同梱するなら全文を残す。使うだけなら取得して再配布しない。見つからなければ同梱せず未確認と書く">
+    <rect class="svg-box-accent" x="20" y="90" width="210" height="70" rx="10"/>
+    <text class="svg-text-b" x="125" y="132" text-anchor="middle">許諾の原文を読む</text>
+    <line class="svg-line" x1="230" y1="125" x2="290" y2="125"/>
+    <rect class="svg-box" x="290" y="20" width="250" height="60" rx="10"/>
+    <text class="svg-text-b" x="415" y="56" text-anchor="middle">同梱: 全文を残す</text>
+    <rect class="svg-box" x="290" y="100" width="250" height="60" rx="10"/>
+    <text class="svg-text-b" x="415" y="136" text-anchor="middle">取得だけ: 再配布しない</text>
+    <rect class="svg-box-accent" x="290" y="180" width="250" height="60" rx="10"/>
+    <text class="svg-text-b" x="415" y="216" text-anchor="middle">同梱しない: 未確認</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が 01 章の地図の 34 章の行、用語 3 語を足す（<code>P14.md</code>）</li>
+    <li>官庁の公報（Espacenet は 403、PATENTSCOPE は取れず）は【未確認】のまま</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

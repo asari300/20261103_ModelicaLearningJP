@@ -1,0 +1,11 @@
+id,class,license_as_recorded,license_text_kept_in,recorded_in
+mermaid,bundled,MIT,slides/assets/MERMAID-LICENSE.txt,THIRD_PARTY_NOTICES.md
+frontend-slides,bundled,MIT,.claude/skills/frontend-slides/LICENSE,THIRD_PARTY_NOTICES.md
+visual-explainer,bundled,MIT,.claude/skills/visual-explainer/LICENSE,THIRD_PARTY_NOTICES.md
+openfoam-config,bundled,GPL-3.0-or-later,src/OpenFOAM/solid-slab/OPENFOAM-COPYING,THIRD_PARTY_NOTICES.md
+fmi2-headers,bundled,BSD-2-Clause,src/C/thermal-fmu/include/fmi2Functions.h,doc/adr/0005-license-apache-2.md
+reference-fmus,fetched only,BSD-2-Clause,,THIRD_PARTY_NOTICES.md
+precice-adapter,fetched only,GPL-3.0,,THIRD_PARTY_NOTICES.md
+openfoam-esi,fetched only,GPL-3.0,,THIRD_PARTY_NOTICES.md
+python-deps,fetched only,per package,,THIRD_PARTY_NOTICES.md
+excalidraw-skill,not bundled,none found,,THIRD_PARTY_NOTICES.md
