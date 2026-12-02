@@ -67,6 +67,31 @@ class CheckDocsTest(unittest.TestCase):
         self.assertIn('<style>', out)
         self.assertIn('連番でない', out)
 
+    def explainer(self, body):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(Path(tmp))
+            d = Path(tmp) / 'book/figures/explainers'
+            d.mkdir(parents=True)
+            (d / 'ch01-x.html').write_text('<!doctype html><html><head>%s</head><body></body></html>' % body)
+            return run(Path(tmp))
+
+    def test_explainer_without_external_urls_passes(self):
+        code, out = self.explainer('<style>a{}</style><svg xmlns="http://www.w3.org/2000/svg"></svg>')
+        self.assertEqual(code, 0, out)
+
+    def test_explainer_external_urls_fail(self):
+        for bad in ('<link rel="stylesheet" href="https://example.com/a.css">',
+                    '<script src="http://example.com/a.js"></script>',
+                    '<style>@import url("https://example.com/a.css");</style>',
+                    '<style>@import "https://example.com/a.css";</style>',
+                    '<p>fonts.googleapis.com</p>',
+                    '<a href="vscode://file/x">x</a>',
+                    '<p>/home/someone/repo</p>'):
+            with self.subTest(bad=bad):
+                code, out = self.explainer(bad)
+                self.assertEqual(code, 1, out)
+                self.assertIn('[explainers] book/figures/explainers/ch01-x.html: NG', out)
+
 
 if __name__ == '__main__':
     unittest.main()

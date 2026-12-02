@@ -1,6 +1,6 @@
 {
-  "git_base": "92139922740f88f035181109ce342fa47c515f1c",
-  "created_utc": "2026-12-02T07:53:21.558519+00:00",
+  "git_base": "156232bec99ca766702a8b7ea138edf763fd6079",
+  "created_utc": "2026-12-02T08:27:33.951725+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -18,9 +18,34 @@
       "sha256": "9e807eacf421fd5d1ed80d0bc7f5aff6ca6f79ad8bf909e377e83273189d1ae7"
     },
     {
+      "path": ".claude/skills/README.md",
+      "size": 3002,
+      "sha256": "b09c7591f5854e593066f659e296af8f0def54c4dcd91e2d2791b43a46e60c71"
+    },
+    {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
       "sha256": "dddc5a6e1acbfd4d18e92e4e5b2e72fd4ecd1f09afc7993c8023bb1c201aa641"
+    },
+    {
+      "path": ".claude/skills/frontend-slides/LICENSE",
+      "size": 1067,
+      "sha256": "62928eb197fe4662d1efc3af0735b3ba5df3c0308badd9a2baf2b619009f5366"
+    },
+    {
+      "path": ".claude/skills/frontend-slides/SKILL.md",
+      "size": 30005,
+      "sha256": "98587ede91d4e16b33872cd3151235b2f6f383377f1ff30fdda3021d2656192c"
+    },
+    {
+      "path": ".claude/skills/frontend-slides/animation-patterns.md",
+      "size": 4030,
+      "sha256": "1b7b7409893b68c09effb04f20a4603a5168e4956d76c3999c2ba8f86c4bbc8f"
+    },
+    {
+      "path": ".claude/skills/frontend-slides/viewport-base.css",
+      "size": 2742,
+      "sha256": "7424eb3fca809d85eedb3019a7b5bff571dc553c7b73b02120d068e12b2a6a03"
     },
     {
       "path": ".claude/skills/session-docs/SKILL.md",
@@ -29,8 +54,8 @@
     },
     {
       "path": ".claude/skills/session-docs/check_docs.py",
-      "size": 8424,
-      "sha256": "4138cdc08620bfd6459fb469a5ddc76475e594c307162802e3359bed09c9368a"
+      "size": 9867,
+      "sha256": "5fceb79fe2ff3f2d28c4686140b5cdabc8b535d3b3a9d41d427bfd577c3f1e5d"
     },
     {
       "path": ".claude/skills/session-docs/render_slides.py",
@@ -43,19 +68,189 @@
       "sha256": "6586d977ae322fe23084d89abd1207044759e5e3757fe77f8c0ace3282c7fceb"
     },
     {
+      "path": ".claude/skills/visual-explainer/LICENSE",
+      "size": 1068,
+      "sha256": "871b3c6c64e030c0647ca33543716bdae9511ae2d6a85d6f4ce63783bab52c8f"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/LOCAL-CHANGES.md",
+      "size": 3162,
+      "sha256": "62dcd2b7620fa73b7123ae23540dfe49e2e3e073443e54f16a0cd98a275c7136"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/SKILL.md",
+      "size": 10952,
+      "sha256": "f7e5edd561d4e5a7383ba5cbe13daa919caecb37e7cf3fc19d3bf4a3802c24af"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/commands/compare.md",
+      "size": 1287,
+      "sha256": "55f551f4e54bfcf925edfc08fb13f053eab54e2ade504b3f1a57d972c3c3f346"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/commands/fact-check.md",
+      "size": 1106,
+      "sha256": "3e8d284e6fceb26a7a6ed56428b43cb8cf1fb6d185163625880be28268696536"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/commands/generate-slides.md",
+      "size": 340,
+      "sha256": "862c0565e0e7eea47db2b134d7a5153fe3ae1217020d08681a095956cebf9b51"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/commands/generate-web-diagram.md",
+      "size": 316,
+      "sha256": "b8a783bfe6fc114f1c655b14d0696032be49b8fa68428036aafd2a3d6041ba9d"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/ask.css",
+      "size": 1572,
+      "sha256": "b98c2798e866afe4c930cf12727a2d7d2fab52f30e2a66402ae4cf9a966736e7"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/ask.js",
+      "size": 3281,
+      "sha256": "283aa36b2d6b63a3227606c88ac6ea459e914c214a88c75285e818706d49522c"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/ask.mjs",
+      "size": 4124,
+      "sha256": "47904e8ae2e66756c14b364c4e0294c751a224d590553f6bb7999c6a7889ea47"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/defs.svg",
+      "size": 831,
+      "sha256": "1348383e88561087f7598e0fd9fa6bb5de3dc294bd28b5b1cb3039f811a44dfe"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/files.mjs",
+      "size": 2537,
+      "sha256": "7d8e9dfd28eac72b53f6e831641e6c1b6ddd26d156cd6ce9b2b6c5acc9e40115"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/flow.mjs",
+      "size": 12497,
+      "sha256": "91670d535c809025bfa24d1e44584d530a875b72303ebb3a21d426840a3ee2e8"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/html.mjs",
+      "size": 3950,
+      "sha256": "012030728351d06b96815c227f17413939e0f1a70eb7afb4d49d064467c12de7"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/kit.css",
+      "size": 27387,
+      "sha256": "94aef088169c7a54350a544dfb8485f72bdb32eb0269cd2ece3a905c5744d82d"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/kit.js",
+      "size": 8476,
+      "sha256": "629627844a6cdc3e2fe210050bacc544a994f01dbeb7819d836f650d1bea719c"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/look.mjs",
+      "size": 27648,
+      "sha256": "95ee2aa10cf719de944f27a17a09bbce2fa56d483fc45465f2fe8a1660d60e29"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/machine.mjs",
+      "size": 28778,
+      "sha256": "fe845ee649b581298d6687e9f1b30032e461421102ee25822a7f67af3daa4850"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/mermaid.css",
+      "size": 1869,
+      "sha256": "33aeb4ec8f535eca8f4d84c0caba9490b7bc666f1a5e65fa8e4f60474fb54543"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/render.mjs",
+      "size": 21225,
+      "sha256": "a630e03ea5020be0abf507388bfe36c1b3fe12922d8b6b1126482dd0e2e1ed6f"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/reply.js",
+      "size": 16281,
+      "sha256": "b9cb733626cd2be0ac1105c887844f45441929e18fdd0bc1af6426f714a49ca5"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/tags.mjs",
+      "size": 6635,
+      "sha256": "2df396afe4288380d20a68d639bf64558203d5aaf8b0387e007b383c39832247"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/vendor/PELE-LICENSE",
+      "size": 1934,
+      "sha256": "311bccc30de6f7b9cbfb64232bb0c911ccb2191abe316550813ae25b2c7925b9"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/kit/vendor/pele.mjs",
+      "size": 677817,
+      "sha256": "f5f81e8e796a36340f593f676466189c9183626082a5c6efab9b02a92c9a1da7"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/diagrams.md",
+      "size": 5797,
+      "sha256": "ecd6c35e52e86169982ea72736ae624c347d340d97cbbf0797467946af5d8c3a"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/extras.md",
+      "size": 437,
+      "sha256": "dcd220e7738860eed8114d6a598a2a5a2ae185fac61014af45074052dc1c2b7a"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/kit.md",
+      "size": 6958,
+      "sha256": "8b74533892710552623ae91c161b550ec10a77aefc7557557a5cdeb9104e1760"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/machines.md",
+      "size": 9652,
+      "sha256": "31d285bf643a0b927b6db7fb8600f2e867496948992d80d0cb978840f4d284f5"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/motion.md",
+      "size": 5263,
+      "sha256": "fed82c41a8c56673aa7c4d009e0d3d3f6f180839bc52c9873db0625d2be1cd45"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/slides.md",
+      "size": 2841,
+      "sha256": "26f8ad1053be5ababc69fd73d567144842e7b02c7b3a8e7cbdb2b1d98f367718"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/style-guide.md",
+      "size": 7574,
+      "sha256": "f61c31b82e89e668e61859d3c8e8016fe92a29e2aa02f1bfa507697b63769c81"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/references/themes.md",
+      "size": 3763,
+      "sha256": "d3507474c10fdb8904692b7cb3b5f42c70835f90ef878f2e07bde6c66ef11ef3"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/templates/page.html",
+      "size": 12804,
+      "sha256": "677bc98ededbca962aae3184aff54e0cdfc0fb2958a84ca67a94c3c9d76d1d4a"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/templates/slide-deck.html",
+      "size": 19874,
+      "sha256": "6cb411a87173b7c57bcd4fbf3b05150694cbefaeea899b546d93c3f4907d54e8"
+    },
+    {
       "path": ".github/workflows/ci.yml",
       "size": 25930,
       "sha256": "79731eb2fc3e3320177cbbdae0514977a9ebf700c82d2ed14e8a787629d330b3"
     },
     {
       "path": ".gitignore",
-      "size": 516,
-      "sha256": "ecf7d2643db62c227e2ca77b950197c5e68f99ffe1c4f91133c37aca560a9ec6"
+      "size": 682,
+      "sha256": "b271a7f3ffdaf23a2c72a52779a7dd420933fd7a61b7b49a62ec1d7c4450eb02"
     },
     {
       "path": "CLAUDE.md",
-      "size": 10032,
-      "sha256": "2b36d1622f8bc4f7b9010e33fc8780f09639afd53e71950c814ee1e996a68cc9"
+      "size": 12281,
+      "sha256": "a9a4fce50f3bbaba6749130b6855ab5f023dcd0151f1103e5eb7de7a55dabe0b"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -84,8 +279,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 4803,
-      "sha256": "fcfd98aad10162da7ddf86784e65d75776f467a3d9f91163aff758818441dece"
+      "size": 6340,
+      "sha256": "a64584bc5045cd7b02829d174102d2dc7e4690d64cedd08db11f6b45a569b337"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -644,8 +839,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 64060,
-      "sha256": "43b7f6a3ae7ea0e23256ea0c1c4565ba8020fd159e8eb8f402de1f3e4deab9e8"
+      "size": 66324,
+      "sha256": "520c539018f59f27723edb3608de478706f740a6c2bd7638cb35648d9133e658"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -794,8 +989,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 21833,
-      "sha256": "3f0753bae938b9480e56df1ff8ae4a2ed7f8a4b0c25e3650e0a88d812d1eacf2"
+      "size": 22463,
+      "sha256": "2b2c15e27fe90de3f2bd0659c113c70e72e706dc96eb5df110c1d90afe116769"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1313,6 +1508,16 @@
       "sha256": "0f875a3c00d0f42383a6dc91dbf2ba1342fb28a54850bfe9ed1d0ad89e858111"
     },
     {
+      "path": "doc/sessions/S052-diagram-skills/slides.html",
+      "size": 3742,
+      "sha256": "38df0b894f2b418cd8a698f82bca5c6b24866258978166902a91be868a7d0c4b"
+    },
+    {
+      "path": "doc/sessions/S052-diagram-skills/\u89e3\u8aac\u66f8.md",
+      "size": 8175,
+      "sha256": "318bdc122fdf69f563aa3d3df10815817d31101d9f574916fa55baa379d8a6a9"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1673,6 +1878,11 @@
       "sha256": "ca9421b314d505f61b38c9e7c6e7c7a100d5e0194e66e7ac9c4090ebf3645d60"
     },
     {
+      "path": "log/work/2026-12-02-s052-diagram-skills.md",
+      "size": 4821,
+      "sha256": "fc77153f64be68bdcc2d1eaf332911080f205bf93b69c6c520c0154f3805bd1b"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1754,8 +1964,8 @@
     },
     {
       "path": "scripts/validate_repository.py",
-      "size": 6080,
-      "sha256": "70b581d8473dbff3af0a28ec42cdcd7bc942ea61b799c6bc8a5afdf1d2a637c8"
+      "size": 6261,
+      "sha256": "c1c1c3d532669d6c35b7ea39c1862cfb17d71817b6ee8f6c285f4123f0308c3f"
     },
     {
       "path": "slides/assets/MERMAID-LICENSE.txt",
@@ -2549,8 +2759,8 @@
     },
     {
       "path": "tests/test_check_docs.py",
-      "size": 2761,
-      "sha256": "a9bebd3f2da4ad0e72ef22000ae2af8f5d6d1cf1f71cc3d0be37361a4f9b5cde"
+      "size": 4044,
+      "sha256": "29f6dca8a9ae2c566164520b5517e719c8c664d5007e20a4c3e8704b8dfc33b5"
     },
     {
       "path": "tests/test_ci_workflow.py",

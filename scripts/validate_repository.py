@@ -61,7 +61,8 @@ def parse_file(path):
 def validate(root):
     errors = []
     files = [p for p in root.rglob('*') if p.is_file() and p.suffix.lower() in ('.md', '.html', '.htm') and not SKIP.intersection(p.relative_to(root).parts) and not any(x.startswith('.venv') for x in p.relative_to(root).parts)
-             and p.relative_to(root).parts[:2] not in (('log', 'sessions'), ('log', 'local'))]  # 会話の写しとローカル記録。中のパスは当時の文脈のもので、リンクとして検査しない
+             and p.relative_to(root).parts[:2] not in (('log', 'sessions'), ('log', 'local'))
+             and p.relative_to(root).as_posix() != '.claude/skills/frontend-slides/SKILL.md']  # 会話の写しとローカル記録（中のパスは当時の文脈のもの）と、入れなかったファイルへの元の参照が残る取り込み（S052）は、リンクとして検査しない
     parsed = {p: parse_file(p) for p in files}
     chapters = list((root / 'book/chapters').glob('[0-9][0-9]-*.md'))
     decks = list((root / 'slides/chapters').glob('[0-9][0-9]-*.html'))
