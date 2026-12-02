@@ -1,6 +1,6 @@
 {
-  "git_base": "5e15bc6bcab238aa2ce32df0a06955a4dd0dacdc",
-  "created_utc": "2026-12-02T18:13:10.723432+00:00",
+  "git_base": "9aa918a3598e9f18a7ef98421ee0387b4c4685a3",
+  "created_utc": "2026-12-02T18:15:38.237865+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -384,8 +384,8 @@
     },
     {
       "path": "book/chapters/19-ide-history.md",
-      "size": 3576,
-      "sha256": "49d269d9133812a3ce83ffde75b2c5bc85e353f030fffed2b8d631babb54b37c"
+      "size": 10270,
+      "sha256": "2c17a170ff80b0355edb8a38fbf4b23dc9b3b03f23836c6c8d274b1aa9a67684"
     },
     {
       "path": "book/chapters/20-fmi.md",
@@ -564,8 +564,8 @@
     },
     {
       "path": "book/exercises/19-ide-history.md",
-      "size": 777,
-      "sha256": "b391960208688cde49ba51f22e9f5a5db39d432e7576d803e290c41a43bf4c91"
+      "size": 3675,
+      "sha256": "5cd697bfe736dd66471c5e609e7a9c1ce10e6aa1aca10097bb5d363685b1fe1c"
     },
     {
       "path": "book/exercises/20-fmi.md",
@@ -1013,6 +1013,26 @@
       "sha256": "e7edd5fc1c5a8cd679c0160733b2e06205b7f742053c8c439c4cbe46c5755bb3"
     },
     {
+      "path": "book/figures/explainers/ch19-timeline-diagram.svg",
+      "size": 14902,
+      "sha256": "3af6db769614257955dac46d4af5bcf3a1aec3cea6bc944c8b669e0864cee2f9"
+    },
+    {
+      "path": "book/figures/explainers/ch19-timeline.excalidraw",
+      "size": 6402,
+      "sha256": "d72eca881bd4aa22be63b995a04b0745ac02f969fb7d20427f39696543860570"
+    },
+    {
+      "path": "book/figures/explainers/ch19-timeline.html",
+      "size": 61533,
+      "sha256": "e792175daa641f3c5b7b97ce463e296d41f20fbff022b7a7b1de099a2a565804"
+    },
+    {
+      "path": "book/figures/explainers/ch19-timeline.src.html",
+      "size": 8124,
+      "sha256": "4f54ea5d4a69738a56ccb1150905001d2ffd3a26b010f96577320e7d499b815b"
+    },
+    {
       "path": "book/figures/explainers/ch20-fmu-anatomy-diagram.svg",
       "size": 15596,
       "sha256": "0f3ec1ea4c404e2c8c8a2374c84fea1a8a1f5f25be31da37c0953765b20523ee"
@@ -1339,8 +1359,8 @@
     },
     {
       "path": "book/index.md",
-      "size": 4249,
-      "sha256": "7b70e7e1a067a2c4e362bcfb23883efb927b942a5d6779e6809acec15ec691aa"
+      "size": 4410,
+      "sha256": "3f8ccdf150c9a9b666f92765041e7dab2e092a0d7a0f607f706551868d77b9b8"
     },
     {
       "path": "book/references.md",
@@ -1993,6 +2013,16 @@
       "sha256": "45f0c41234b3b105fe0472ae7bae0ae4d70c9091fa69ee2313338e33b06c99cf"
     },
     {
+      "path": "data/timeline/timeline.csv",
+      "size": 1856,
+      "sha256": "a4ab153f791cc491c4977f91964a720ab1160c226333ae79fcd6883b796a6491"
+    },
+    {
+      "path": "data/timeline/timeline.svg",
+      "size": 17028,
+      "sha256": "ee7c7f47ea86a306fdc83283f929978697e9c156a077d8c1d0f3cef6c1a6e476"
+    },
+    {
       "path": "doc/adr/0001-directory-layout.md",
       "size": 2202,
       "sha256": "2d4c63cede789701c95df44b6ea538bfd6b5bad9cd5782babcad6f20ed9026ca"
@@ -2093,6 +2123,11 @@
       "sha256": "4c9d881b0e06fb18f8cd459b5af43398df261faa542f079dd6cbadd453918d40"
     },
     {
+      "path": "doc/plan/book-handoff/P14-ch19.md",
+      "size": 10851,
+      "sha256": "89976305a8067b635a0b5075d50c401081300cfcbe28b0262ef356c4b4915ddd"
+    },
+    {
       "path": "doc/plan/book-handoff/P14.md",
       "size": 9968,
       "sha256": "810446541447d57ffc4bf1c298491582964fe843f6c584a0991f02ef138191d0"
@@ -2174,8 +2209,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 104477,
-      "sha256": "ee8b01f07070200e15e6cd0087de873a20abd18bf5f37e6721f527ab9d5739cd"
+      "size": 105234,
+      "sha256": "4e7e068ce4f0c430b6c2be60b14c2f6f95a7379adbe9e183d563c0dbdbc1e0bc"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2329,8 +2364,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 58087,
-      "sha256": "cb6394cc8a91b93cf9ad933135b757b51464fe2e4ed2f24b7893d8aae302d37a"
+      "size": 59137,
+      "sha256": "6bc8744527285945cafa1721a66b4cb9321abd94c42631f42721406b8ac2223b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3228,6 +3263,16 @@
       "sha256": "65700af38ab01bc281373958d667ffd4a38e78bee4f22c6ac6ce448653974215"
     },
     {
+      "path": "doc/sessions/S090-book-p14-ch19/slides.html",
+      "size": 4141,
+      "sha256": "df598c38390daa7788812df4ee2c2e1ca078962dcf0c04e28f1c5d46762f3464"
+    },
+    {
+      "path": "doc/sessions/S090-book-p14-ch19/\u89e3\u8aac\u66f8.md",
+      "size": 7915,
+      "sha256": "ba637b29b214787c840fcfbed7c7fc09e02a04185b9eb927b783442ad4b5ce51"
+    },
+    {
       "path": "doc/sessions/S091-book-p14-ch18/slides.html",
       "size": 4661,
       "sha256": "57ff397df82f869f82384c08ef2bee57a2ef47e4e25f1bfeff6edabba318795b"
@@ -3448,14 +3493,19 @@
       "sha256": "ab9298eab807f0e1228e5c09d3d9f3fe469131f171b3d207322cce001777e26e"
     },
     {
+      "path": "doc/yomiyasu/2026-12-03-S090-ch19.md",
+      "size": 2888,
+      "sha256": "7500533645a797ea6dce98e421243d9e79563929dc9b46c70bc63d099b96b1a8"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-03-S091-ch18.md",
       "size": 2523,
       "sha256": "2f5eaacae0e8a205e5526ba90570642be28887074304abe839c305593590d209"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 8238,
-      "sha256": "28968ea00ba8263718a27fc84ceb5d188d46b83d7c405375879898b4504020d8"
+      "size": 8454,
+      "sha256": "a206606056c4bd5cdc900926f043e1f664fd0c1a5039711d29025c10fc7d6897"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3948,6 +3998,11 @@
       "sha256": "973c8bea16887828f36508fa24f81028b1d502219978b0b9cbf948d96e18e399"
     },
     {
+      "path": "log/work/2026-12-03-s090-book-p14-ch19.md",
+      "size": 8354,
+      "sha256": "7de08ac77a526ec2ba9188ad052ed7ebf7a9644535aa77ad9f5a7d187921e9fb"
+    },
+    {
       "path": "log/work/2026-12-03-s091-book-p14-ch18.md",
       "size": 7354,
       "sha256": "31ccaa812750a19a399dcf69b4f49fcf8725a099fda73571e6f187c596974b44"
@@ -4084,188 +4139,188 @@
     },
     {
       "path": "slides/chapters/01-learning-path.html",
-      "size": 26758,
-      "sha256": "781a1598d30f3f39195a87ed790c994209c6d9a2f9c9b8c4d6b2780ee88547d0"
+      "size": 26803,
+      "sha256": "54d74239a97b1b3c30eaa858cb483fd88c1ed0352105dbb022f946be21b65365"
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 17852,
-      "sha256": "9faec2ab6d72e26aad790bb3177e7ad553ae867d9db617bc19c1a53b89475a5a"
+      "size": 17897,
+      "sha256": "d4018c7f5f6315966aa44a40ba1588c7ba9e4c24c4c45c2b253d4317fe4649b3"
     },
     {
       "path": "slides/chapters/03-language.html",
-      "size": 20234,
-      "sha256": "cdf10d429c67e97a19f595241192534f23afc389f09f17debe6aad5ecb4e43c4"
+      "size": 20279,
+      "sha256": "3bd31d45d15a25b44e17f6b0d8530cad4cc14880d69c16b3649b34bcd08e4b81"
     },
     {
       "path": "slides/chapters/04-acausal.html",
-      "size": 20560,
-      "sha256": "5370f496adfead8cd4437958943058691027735457cd85165dbdefe3451c32fd"
+      "size": 20605,
+      "sha256": "5f7f0a24c9fc89519d0271256d1082fcf33dee941957f983643c02653d6a4c27"
     },
     {
       "path": "slides/chapters/05-numerics.html",
-      "size": 23820,
-      "sha256": "dac89e37addba4c35a2a3dc43eb16389947484e4462959989af1657bd3d64293"
+      "size": 23865,
+      "sha256": "49cec8b26d7cc655d373b7416d50a1184b0014d9bd2a426f9f23632773763ca2"
     },
     {
       "path": "slides/chapters/06-design.html",
-      "size": 18438,
-      "sha256": "8423387c69a23a246ac6ee2dcbdd604e6c23df47230fc5a902e55a064ada7d33"
+      "size": 18483,
+      "sha256": "9d383b120de31c405a8734d0ebd77688166ea502270337d68595d7dc37695cb2"
     },
     {
       "path": "slides/chapters/07-msl.html",
-      "size": 23929,
-      "sha256": "545b84259579aa54f1707f8567bf6afe63a1b7d7748e30c1804d951a8bc03769"
+      "size": 23974,
+      "sha256": "8c56462158feb11742fecb9c5d7ea27c6f581d4b9036b68b85512d0618280b76"
     },
     {
       "path": "slides/chapters/08-basic-models.html",
-      "size": 25613,
-      "sha256": "aa6b79b96a3a2b2967bc8b2e52b4867a593d0e6c179e7973facad224a88954f2"
+      "size": 25658,
+      "sha256": "6926cee72fa28d9b465974535d1bd6e8a5c61734691c9e5cc532e9538ad958a7"
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
-      "size": 18402,
-      "sha256": "d084d1195655db1752b43f069490407015def068afa99e1eb4f6dd079143c658"
+      "size": 18447,
+      "sha256": "c009fb02efb60001ad932ae01330012f176ab9c3d9e81f214326c9a457413de6"
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
-      "size": 14949,
-      "sha256": "b3ef7a2540986b4e899f480ff6a633c205aa526eb7c5a55d853b27a0393690ce"
+      "size": 14994,
+      "sha256": "b2f6b89105d998c7e0336e88582f030467784cb3caf46ead7bbf76185e4fd380"
     },
     {
       "path": "slides/chapters/11-buildings.html",
-      "size": 22132,
-      "sha256": "b950bcdea2aa6b7af10140f41ae6d3d5fb5e3b28051a350a4bab2263d3d0738e"
+      "size": 22177,
+      "sha256": "e8fd0b37f35ac57a3ec221c7d26aea977ee7c0c756b922bc5838ae081bab34bc"
     },
     {
       "path": "slides/chapters/12-ibpsa.html",
-      "size": 23685,
-      "sha256": "853d7366addc61a9c71d0132cdfaad36452f5468567d58510087a59c394cc232"
+      "size": 23730,
+      "sha256": "aa4fcb7f215fdb53735d4618e7492e9fdf9a38df130422949d7d876bfe482349"
     },
     {
       "path": "slides/chapters/13-aixlib.html",
-      "size": 23357,
-      "sha256": "ace3c0e45f4f4918727cca0d221eee95db56ddae155ba2467978e90ee62d9236"
+      "size": 23402,
+      "sha256": "81e9fa6b2fca31a1e2bee8f78cd26965a321e04acedf33639faa340bab12f103"
     },
     {
       "path": "slides/chapters/14-clara.html",
-      "size": 22034,
-      "sha256": "7246390be54cb21b03aa83e8779472884ab3dd0d34bc32776abf3d07e845d152"
+      "size": 22079,
+      "sha256": "59ddc84d01c6a625e7ca36994d7bf5eb5904cd059ab17540d57a555fb933117e"
     },
     {
       "path": "slides/chapters/15-vclib.html",
-      "size": 21196,
-      "sha256": "5c7caebf99afe55d73bfc410b5de51b935dd21786615075dbbf1d5a5a02dc583"
+      "size": 21241,
+      "sha256": "36e98bfa8e13aaf8415679231178d4903baa8f8e52b780c504abbbaa14dff87a"
     },
     {
       "path": "slides/chapters/16-library-comparison.html",
-      "size": 23247,
-      "sha256": "ded64c68c8e68de9fd27b3568e3b231a13b037a9a0778045ba8221ddc53a906e"
+      "size": 23292,
+      "sha256": "660f40d4f01165ca14bb6b4d9335985514bded32d31269ceaf011bb12e8b615a"
     },
     {
       "path": "slides/chapters/17-other-domains.html",
-      "size": 20262,
-      "sha256": "901dca82bb9bd7823befc26a73f71f7b60acca7d2b98b5799985ed3d01b838b8"
+      "size": 20307,
+      "sha256": "80a4163d9e044d3f7381135ea2090adc00ec847d3234ad37e1c63220d3647226"
     },
     {
       "path": "slides/chapters/18-fossee.html",
-      "size": 15656,
-      "sha256": "789facc7fa0ad123439806631a62365a5b30fe982861f4d5c70ab3b4945a0383"
+      "size": 15701,
+      "sha256": "a3b977fa993ab85c1d2c4618c979d65c94e8be41fb57c58ecc0e62afebe1f0f4"
     },
     {
       "path": "slides/chapters/19-ide-history.html",
-      "size": 9976,
-      "sha256": "e3134278d851845527ea96d8f978c5509a174a04aa0c32c46c3e118487e9431b"
+      "size": 20414,
+      "sha256": "f2185fe28cddc5d35ed2e15b2f89dc5d6dd4ac28fd9dc54ac08e5b6d83d2e44a"
     },
     {
       "path": "slides/chapters/20-fmi.html",
-      "size": 21272,
-      "sha256": "a7b8c31496bd220eb150fe452a1385ddbf8542660be68ca0fda845240a1fb395"
+      "size": 21317,
+      "sha256": "ca5dcfdab3219811e0eb160f10864db9505fdb5919a8504eb32ecc4edaae56cd"
     },
     {
       "path": "slides/chapters/21-fmu-export.html",
-      "size": 18600,
-      "sha256": "ad18ff41f5f869ac79298c2fe755f842d111a0c7a1c8ff6ccd1e5f755ccb4327"
+      "size": 18645,
+      "sha256": "388b9c1581a2ce56863bb13b78f1f2c74955b48651d8e57c3fb35b822b4ccdd0"
     },
     {
       "path": "slides/chapters/22-python-fmu.html",
-      "size": 18666,
-      "sha256": "0f12cd8ad7eb3acbe6ea4212c1147bac44a6ea82187f6fb8a1a2e1763ac4a9af"
+      "size": 18711,
+      "sha256": "0a64df228834af28d94baaeaf74ee7ad6613d7b79b70a3e0c678bd44b0eccf85"
     },
     {
       "path": "slides/chapters/23-rust.html",
-      "size": 17375,
-      "sha256": "514bfcb93ec5f21437cc7ea597b360060f867abbb6e06777fa6dbc6356c25db9"
+      "size": 17420,
+      "sha256": "095cf3211322458cd415ccfaadf7f759f82c604ba99d3ee442f8510261592940"
     },
     {
       "path": "slides/chapters/24-ssp.html",
-      "size": 17599,
-      "sha256": "5e8ae0c258fa6b2dc0214d1a10c4cb9001cb0955ba7fb36d6c63d7f6f61fb125"
+      "size": 17644,
+      "sha256": "10ead040909ef913012200e2e3689ab0c71d2beabf2d7980d66a307fbf6417e4"
     },
     {
       "path": "slides/chapters/25-cosimulation.html",
-      "size": 17995,
-      "sha256": "baaf29140b8fe81504e312d0ebbb4b1e1f75164394fcb668792d90472b1426f1"
+      "size": 18040,
+      "sha256": "d1a62a75d2381d4315903031442ec6f8115df06f57e33cb34ee9bc9348dadb2e"
     },
     {
       "path": "slides/chapters/26-openfoam.html",
-      "size": 17538,
-      "sha256": "37783d2aa2ce98da3e8950c0c505dd9ed4b083ade1add15eedab3936e898a953"
+      "size": 17583,
+      "sha256": "1f2f2fd56217bad439be824417a90d6ce411f2a406243a5f8d26d62c90204d28"
     },
     {
       "path": "slides/chapters/27-rumoca.html",
-      "size": 14713,
-      "sha256": "47e1a7bcb5773c0aaaf1e5a1338b8d2b75b73916568dee4b6625b19f47e952b2"
+      "size": 14758,
+      "sha256": "62ad59f19c0898a4052f776835df6d43f0eaa421c094a0374be2d115a4ee8a8b"
     },
     {
       "path": "slides/chapters/28-controls.html",
-      "size": 23314,
-      "sha256": "31197bc2d99314bf69fa3e7fa4c0322a06fb27fc9de87ff277a0a9eae03f190f"
+      "size": 23359,
+      "sha256": "a2ef3fea856fb326c029273bc5fd871935928d0d639c979a49c85162078645d4"
     },
     {
       "path": "slides/chapters/29-modbus.html",
-      "size": 25985,
-      "sha256": "3e0cd0fd4ac45b806bf8530a8580abcb5c76f79c7baadc4a6fa62cbc5d4d05b8"
+      "size": 26030,
+      "sha256": "3129225bc977435d22e80666971a037e22cfeeafaf54101c98c558cb08c11e4f"
     },
     {
       "path": "slides/chapters/30-bacnet.html",
-      "size": 24508,
-      "sha256": "2253f3552a98c4d2ad3c76d110df42def4838cbffa58f620134117f1e91be7d7"
+      "size": 24553,
+      "sha256": "fb0aa931592c0655a3b5e0735fa77408a364d701a850b74cc36a3e46d390a190"
     },
     {
       "path": "slides/chapters/31-knx.html",
-      "size": 20356,
-      "sha256": "c1cad91bdd731742083e0035c2884dc350c83226f760cec4211feef6d438c6dd"
+      "size": 20401,
+      "sha256": "212f2fd98fdb0c8ccc1fa57f3f10ecec06b4670e35621f01a13dae494dabd0db"
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 24692,
-      "sha256": "9b82f4d857783ada4ccde6bf613a58fbca1b10485f48c15e151aa940bb0d89dd"
+      "size": 24737,
+      "sha256": "3f85278b8f79d5b713c622c92f5f5ef9f2ecae28a3dc02d85afb172d0ba1f25a"
     },
     {
       "path": "slides/chapters/33-validation.html",
-      "size": 24647,
-      "sha256": "a8353319024862a57c38fb08afe24edbf7f1422d84501d31854aa3a8feecdf7f"
+      "size": 24692,
+      "sha256": "9dd7ea5e3c357d1e273d5c1ac286fb7a29b72c1f371d7b9e6f715a4884e96528"
     },
     {
       "path": "slides/chapters/34-ip-cases.html",
-      "size": 10772,
-      "sha256": "78247c66b75341eb293858d8aa0f69b1c7a7cbc72eb863a394ae2f3eaf0b3cc2"
+      "size": 10817,
+      "sha256": "cb173393fc7853b5321681d79e5af7b136f912a478e2458c118ff1b927bc347f"
     },
     {
       "path": "slides/chapters/35-fmu-distribution.html",
-      "size": 17656,
-      "sha256": "c7c24730c050c49fcff05cc8b41cd7ce7cf38400b826f754d9f242e1c782e305"
+      "size": 17701,
+      "sha256": "ff4fff71fc88c001419137bbdfa6711e96a5f38aa53ad97b630e864b1ffc66c8"
     },
     {
       "path": "slides/chapters/36-integrated-hvac.html",
-      "size": 29551,
-      "sha256": "2b1f89a83adee39b4f63cc56856feb50a01f64569add7187d611fa3851930a3a"
+      "size": 29596,
+      "sha256": "6cff0f7d543d2301b4aaf7cdcfd00762d007ac81faf17b54e04f19833b14161a"
     },
     {
       "path": "slides/index.html",
-      "size": 4220,
-      "sha256": "047ed783bf6bec4b230a181d4069d19e4ae72828f12338b8527dea7c2530ed8b"
+      "size": 4265,
+      "sha256": "a1926ee0b8ccbd76f88bfc138643a595f30ba6c32066e86d128f889780327370"
     },
     {
       "path": "src/C/thermal-fmu-nif/thermal_fmu_nif.c",
@@ -4783,6 +4838,11 @@
       "sha256": "ba92ce0ef9edaaf0c579f201454333da17f9b45aafa10aaa57ea9235a19fa551"
     },
     {
+      "path": "src/Python/figures/fig_timeline.py",
+      "size": 12385,
+      "sha256": "17e7f2d6a9c53812bf83310f67e53ea4fbce828f13e9c5d9113f6d2ed40a4dfa"
+    },
+    {
       "path": "src/Python/figures/svgplot.py",
       "size": 16383,
       "sha256": "b13d6104745e8b3c62300349ef10d4c593e054e113a1425105686e3e37ab397a"
@@ -4929,8 +4989,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 16240,
-      "sha256": "be9de3dd264d12affcfcda63cfbe76384f69381215f4273f29499f2e42ba4cbe"
+      "size": 16661,
+      "sha256": "d9efe8c7459810c26df7f9da0f34799eebc15070163a77124839f8e33d0a760c"
     },
     {
       "path": "src/marimo/_common.py",
@@ -5026,6 +5086,11 @@
       "path": "src/marimo/ch18_fossee_resource_map.py",
       "size": 7759,
       "sha256": "e212cd985752a98d5b2a824ffe428d88f1ed8d12879756d530a245de695f380f"
+    },
+    {
+      "path": "src/marimo/ch19_timeline.py",
+      "size": 8775,
+      "sha256": "bec25a2554036ebaedced43d8514d3f50b7cf3469f9daa4d8cada8b0ab1e23b1"
     },
     {
       "path": "src/marimo/ch20_fmu_anatomy.py",
