@@ -170,8 +170,22 @@ jobs:
           sudo apt-get update -q
           sh scripts/apt-install.sh 120 "./$PRECICE_DEB"
           pkg-config --modversion libprecice
+      # S060: ESI の deb（SourceForge 経由の取得が外部の不調で落ちる。run 44463295341）を actions/cache に置く。戻す → 入れる → 保存の順で、
+      # 保存は入れ終わった後だけ（壊れた取得を残さない。一体型の actions/cache は job の最後に保存するので使わない）。
+      # キーは OpenFOAM の版・runner のイメージ・手で上げる番号（キャッシュの形を変えたら v1 → v2）。戻した deb は apt が索引のハッシュと照合して使う
+      - name: ESI の deb のキャッシュを探す
+        id: esi-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/esi-debs
+          key: esi-debs-v1-ubuntu-24.04-${{ env.OPENFOAM_VERSION }}
+      - name: キャッシュした ESI の deb を apt の archives へ戻す
+        if: steps.esi-cache.outputs.cache-hit == 'true'
+        run: sudo sh scripts/esi-deb-cache.sh restore "$RUNNER_TEMP/esi-debs"
       - name: OpenFOAM v2606（ESI、openfoam.com の apt、noble）を入れる
         shell: bash
+        env:
+          APT_FAIL_HOOK: sudo sh scripts/esi-deb-cache.sh diagnose
         run: |
           # 鍵・スクリプトの指紋は公式が公開していない【未確認】ので照合しない（解説書）。
           # S044: HTTP 200 で HTML が返ることがある（run 44457222808。再実行でも同じ。原因は【未確認】）ので、ファイルに取り、先頭が #! のシェルスクリプトであることを確かめてから root で動かす。
@@ -190,6 +204,19 @@ jobs:
           sh scripts/apt-install.sh 300 openfoam${OPENFOAM_VERSION}-dev
           apt-cache policy openfoam${OPENFOAM_VERSION}-dev | sed -n 1,3p
           ls /usr/lib/openfoam/
+      - name: ESI の deb を集める（キャッシュが外れたとき）
+        id: esi-stage
+        if: steps.esi-cache.outputs.cache-hit != 'true'
+        run: sh scripts/esi-deb-cache.sh stage "$RUNNER_TEMP/esi-debs"
+      - name: ESI の deb を保存する（入れ終わった後だけ）
+        if: steps.esi-cache.outputs.cache-hit != 'true' && steps.esi-stage.outputs.count != '0'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/esi-debs
+          key: ${{ steps.esi-cache.outputs.cache-primary-key }}
+      - name: キャッシュが古くないか確かめる（当たったとき）
+        if: steps.esi-cache.outputs.cache-hit == 'true'
+        run: sh scripts/esi-deb-cache.sh stale "$RUNNER_TEMP/esi-debs"
       - name: adapter をソースからビルドする
         shell: bash
         run: |
