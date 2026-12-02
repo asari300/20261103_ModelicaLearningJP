@@ -2,7 +2,7 @@
 
 ## 1. 目的と現在地
 
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、413枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、415枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
 
 - 現状: [README](README.md)（構成、始め方、CI、検証済みの範囲）、[STATUS](doc/reports/STATUS.md)（2026-11-08 再構築後の節が先頭）、[ファイル案内](FILES.md)。
 - 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字）、設計判断は [ADR-0001 構成](doc/adr/0001-directory-layout.md)・[ADR-0002 外部ツール](doc/adr/0002-external-integrations.md)・[ADR-0003 道具とCI](doc/adr/0003-toolchain-and-ci.md)。

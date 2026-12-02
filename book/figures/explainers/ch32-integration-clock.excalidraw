@@ -1,0 +1,556 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "ModelicaLearningJP",
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  },
+  "files": {},
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 40,
+      "y": 24,
+      "width": 920,
+      "height": 40,
+      "text": "閉ループを 3 つに分け、時刻は呼び出し側だけが進める",
+      "originalText": "閉ループを 3 つに分け、時刻は呼び出し側だけが進める",
+      "fontSize": 28,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 40,
+      "y": 76,
+      "width": 920,
+      "height": 30,
+      "text": "記録: 360 行、10 s 刻み、3600 s。最初の指令は 82.0 W、終点は 293.051902 K",
+      "originalText": "記録: 360 行、10 s 刻み、3600 s。最初の指令は 82.0 W、終点は 293.051902 K",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "clock_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 130,
+      "width": 240,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "clock_name",
+      "type": "text",
+      "x": 40,
+      "y": 140,
+      "width": 240,
+      "height": 50,
+      "text": "時刻の担当\ndoStep を呼ぶ側",
+      "originalText": "時刻の担当\ndoStep を呼ぶ側",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "wall_box",
+      "type": "rectangle",
+      "x": 380,
+      "y": 130,
+      "width": 220,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e9ecef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "wall_name",
+      "type": "text",
+      "x": 380,
+      "y": 140,
+      "width": 220,
+      "height": 50,
+      "text": "壁時計\nmonotonic",
+      "originalText": "壁時計\nmonotonic",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "wall_arrow",
+      "type": "arrow",
+      "x": 368,
+      "y": 165,
+      "width": 76,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -76,
+          0
+        ]
+      ],
+      "strokeColor": "#495057",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "strokeStyle": "dashed"
+    },
+    {
+      "id": "wall_lbl",
+      "type": "text",
+      "x": 284,
+      "y": 172,
+      "width": 92,
+      "height": 26,
+      "text": "待つ・遅れ",
+      "originalText": "待つ・遅れ",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "clock_arrow",
+      "type": "arrow",
+      "x": 160,
+      "y": 200,
+      "width": 0,
+      "height": 60,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "clock_lbl",
+      "type": "text",
+      "x": 172,
+      "y": 218,
+      "width": 110,
+      "height": 26,
+      "text": "t と dt = 10 s",
+      "originalText": "t と dt = 10 s",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "fmu_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 260,
+      "width": 240,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d0ebff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "fmu_name",
+      "type": "text",
+      "x": 40,
+      "y": 270,
+      "width": 240,
+      "height": 70,
+      "text": "熱 FMU\nC 1000 J/K、G 10 W/K",
+      "originalText": "熱 FMU\nC 1000 J/K、G 10 W/K",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "conv_box",
+      "type": "rectangle",
+      "x": 380,
+      "y": 260,
+      "width": 220,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d3f9d8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "conv_name",
+      "type": "text",
+      "x": 380,
+      "y": 270,
+      "width": 220,
+      "height": 70,
+      "text": "変換\nK から ℃ に直す",
+      "originalText": "変換\nK から ℃ に直す",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "pid_box",
+      "type": "rectangle",
+      "x": 700,
+      "y": 260,
+      "width": 260,
+      "height": 90,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffe8cc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "pid_name",
+      "type": "text",
+      "x": 700,
+      "y": 270,
+      "width": 260,
+      "height": 70,
+      "text": "PID\nKp 0.2、Ki 0.0005",
+      "originalText": "PID\nKp 0.2、Ki 0.0005",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "x": 292,
+      "y": 315,
+      "width": 76,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          76,
+          0
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "a1_lbl",
+      "type": "text",
+      "x": 292,
+      "y": 280,
+      "width": 76,
+      "height": 26,
+      "text": "T（K）",
+      "originalText": "T（K）",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "a2",
+      "type": "arrow",
+      "x": 612,
+      "y": 315,
+      "width": 76,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          76,
+          0
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "a2_lbl",
+      "type": "text",
+      "x": 612,
+      "y": 270,
+      "width": 76,
+      "height": 40,
+      "text": "T（℃）\nage",
+      "originalText": "T（℃）\nage",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "a3",
+      "type": "arrow",
+      "x": 830,
+      "y": 350,
+      "width": 0,
+      "height": 70,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          70
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "a3_lbl",
+      "type": "text",
+      "x": 842,
+      "y": 372,
+      "width": 120,
+      "height": 26,
+      "text": "u（0 から 1）",
+      "originalText": "u（0 から 1）",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "scale_box",
+      "type": "rectangle",
+      "x": 700,
+      "y": 420,
+      "width": 260,
+      "height": 80,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e5dbff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "scale_name",
+      "type": "text",
+      "x": 700,
+      "y": 430,
+      "width": 260,
+      "height": 60,
+      "text": "100 W を掛ける\nQ（W）",
+      "originalText": "100 W を掛ける\nQ（W）",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "a4",
+      "type": "arrow",
+      "x": 688,
+      "y": 460,
+      "width": 528,
+      "height": 110,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -528,
+          0
+        ],
+        [
+          -528,
+          -110
+        ]
+      ],
+      "strokeColor": "#1971c2",
+      "strokeWidth": 4,
+      "roughness": 0,
+      "endArrowhead": "arrow",
+      "startArrowhead": null
+    },
+    {
+      "id": "a4_lbl",
+      "type": "text",
+      "x": 380,
+      "y": 430,
+      "width": 200,
+      "height": 26,
+      "text": "Q（W）を FMU へ",
+      "originalText": "Q（W）を FMU へ",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "note1",
+      "type": "text",
+      "x": 200,
+      "y": 370,
+      "width": 440,
+      "height": 50,
+      "text": "PID は記録の温度だけで再実行でき、360 行で電力が一致",
+      "originalText": "PID は記録の温度だけで再実行でき、360 行で電力が一致",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "note2",
+      "type": "text",
+      "x": 120,
+      "y": 508,
+      "width": 640,
+      "height": 34,
+      "text": "壁時計に合わせると 3600 s かかる。最後の刻みは 3590 s に始まる",
+      "originalText": "壁時計に合わせると 3600 s かかる。最後の刻みは 3590 s に始まる",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    },
+    {
+      "id": "safe_box",
+      "type": "rectangle",
+      "x": 40,
+      "y": 550,
+      "width": 920,
+      "height": 80,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 0,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "safe_name",
+      "type": "text",
+      "x": 40,
+      "y": 560,
+      "width": 920,
+      "height": 60,
+      "text": "年齢が 10 s を超える、または範囲（-50〜100 ℃）の外なら PID は 0 W を返す\n年齢 10 s は 82.0 W、11 s は 0.0 W",
+      "originalText": "年齢が 10 s を超える、または範囲（-50〜100 ℃）の外なら PID は 0 W を返す\n年齢 10 s は 82.0 W、11 s は 0.0 W",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e",
+      "roughness": 0,
+      "autoResize": false
+    }
+  ]
+}

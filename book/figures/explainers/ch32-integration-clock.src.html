@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>シミュレーション時刻と信号の年齢</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.mid { fill: var(--accent); }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</p>
+    <h1>時刻を進めるのは呼び出し側だけ。実行が 10 s を超えて遅れると、PID は古い測定を捨てて 0 W を返す</h1>
+    <p class="lead">熱 FMU・変換・PID の閉ループは、記録で 3600 s を 10 s ずつ 360 回進めた。時計は呼び出し側だけが持つので、計算にかかった時間は記録に現れない。壁時計に合わせて実行し、刻みが遅れると、その遅れが測定の年齢になる。PID は年齢が 10 s を超えると 0 を返す。遅れの例は仮定の条件で、測定ではない。</p>
+  </header>
+
+  <figure id="fig-age">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 412" aria-label="測定の年齢の軸（0 から 16 秒）。0 から 10 秒までは PID が受け付ける。10 秒の測定は 82.0 W を返す。5 秒は 1 回停止した後の 2 刻み目。12 秒は 10 秒の刻みに 12 秒かかる計算が 60 秒の刻みで届く値。15 秒は 1 回の停止の直後。10 秒を超えると PID は 0 W を返す。">
+      <path class="ve-axis" d="M180 50V370"/>
+      <circle class="dot" cx="180" cy="370" r="6"/>
+      <circle class="dot" cx="180" cy="270" r="6"/>
+      <circle class="dot mid" cx="180" cy="170" r="6"/>
+      <circle class="dot" cx="180" cy="130" r="6"/>
+      <circle class="dot mid" cx="180" cy="70" r="6"/>
+      <text class="ve-tag" x="168" y="374" text-anchor="end">0 s 予定どおり</text>
+      <text class="ve-tag" x="168" y="274" text-anchor="end">5 s 停止の 2 刻み後</text>
+      <text class="ve-tag key" x="168" y="174" text-anchor="end">10 s 上限 82.0 W</text>
+      <text class="ve-tag" x="168" y="134" text-anchor="end">12 s 60 s で超える</text>
+      <text class="ve-tag key" x="168" y="74" text-anchor="end">15 s 停止の直後</text>
+      <g class="ve-dim is-key"><path class="ext" d="M190 370H236M190 170H236"/><path class="ln" d="M226 370V170M222 364l4 6 4-6M222 176l4-6 4 6"/><text x="278" y="274">受理</text></g>
+      <g class="ve-dim"><path class="ext" d="M190 170H236M190 50H236"/><path class="ln" d="M226 170V50M222 164l4 6 4-6M222 56l4-6 4 6"/><text x="278" y="114">0.0 W</text></g>
+      <text class="ve-tag" x="10" y="406">測定の年齢（s）。1 s = 20 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>PID は <code>0 &lt;= age &lt;= 10</code> のときだけ計算する。年齢 10 s は受理して 82.0 W、11 s は 0.0 W。遅れ <code>= 停止の時間 - 刻み</code> なので、25 s の停止は次の刻みの年齢 15 s になる。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">3 つの時計</p>
+    <h2>シミュレーション時刻、壁時計、信号の年齢は別のもの</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>時計</th><th>誰が進めるか、この章の値</th></tr></thead>
+      <tbody>
+        <tr><td>シミュレーション時刻</td><td>呼び出し側が <code>doStep</code> で与える。FMU は時計を持たない。0〜3600 s、10 s 刻み、360 回で、最後の刻みは 3590 s に始まる</td></tr>
+        <tr><td>壁時計</td><td>OS。<code>time.monotonic()</code> は戻らず、差だけが意味を持つ。記録の実行では測っていない。壁時計に合わせると 3600 s</td></tr>
+        <tr><td>信号の年齢</td><td>測定を取った時刻と使う時刻の差。PID は 0〜10 s だけ受け付ける</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">遅れの例（仮定の条件）</p>
+    <h2>1 回の停止は取り戻せるが、遅い計算の遅れは増え続ける</h2>
+    <figure id="fig-lag">
+      <div class="frame">
+        <p class="ve-label">200 s の刻みが 25 s かかったあとの遅れ（s）</p>
+        <ve-bars max="120" label="1 回の停止のあとの遅れ。次の刻みで 15 秒、その次が 5 秒、その次が 0 秒"><ve-bar value="15" hot>次の刻み</ve-bar><ve-bar value="5">その次</ve-bar><ve-bar value="0">その次</ve-bar></ve-bars>
+        <p class="ve-label">10 s の刻みに 12 s かかる計算の遅れ（s）</p>
+        <ve-bars max="120" label="遅い計算の遅れ。60 秒で 12 秒、600 秒で 120 秒"><ve-bar value="12" hot>60 s</ve-bar><ve-bar value="120" hot>600 s</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>停止は 15 s の 1 刻みだけ年齢の上限を超え、0 W になる。遅い計算は 1 刻みごとに 2 s ずつ遅れ、60 s の刻みで上限を超える。360 刻み全体では 12×360 秒で 1.2 時間かかる。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、記録の CSV の再読みと、合成の条件の計算だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>360 行、10 s 刻み、最初の指令 82.0 W、PID の再実行が 360 行で一致</td><td>記録の CSV の再読みと PID の Python の計算（手元で実行）。FMU は今回実行していない</td></tr>
+        <tr><td>終点 293.051902 K、354647.194924 J</td><td>2026-11-06 の実行の記録</td></tr>
+        <tr><td>遅れ 15 s・5 s・12 s・120 s</td><td>合成の条件（停止 25 s、1 刻み 12 s は仮定）。OS の遅れの測定ではない</td></tr>
+        <tr><td>OpenModelica 生成 FMU の C 製との差 0.0239 K、0.0127 K</td><td>CI で実行（S016、run 42460560782）</td></tr>
+        <tr><td>実機の BACnet・KNX・Modbus、HIL</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>3 つの部品と時刻の担当を 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch32-integration-clock-diagram.svg" width="970" height="654" alt="時刻の担当が doStep で熱 FMU に t と dt を渡し、FMU の温度 K を変換が ℃ に直して PID に渡し、PID の 0 から 1 の出力に 100 W を掛けて FMU に返す。壁時計は時刻の担当に待ちを伝える。年齢が 10 秒を超えるか範囲外なら PID は 0 W を返す">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch32-integration-clock.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/32-integration.md">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a>。演習: <a href="../../exercises/32-integration.md">演習 32</a>。ノート: <code>src/marimo/ch32_integration_clock.py</code>。数値は本文と <code>src/Python/figures/fig_integration_clock.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
