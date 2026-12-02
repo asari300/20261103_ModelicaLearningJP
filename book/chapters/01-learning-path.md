@@ -85,15 +85,21 @@ flowchart LR
 | [15](15-vclib.md) | ヒートポンプの COP | [図解](../figures/explainers/ch15-heat-pump-cop.html) | `src/marimo/ch15_heat_pump_cop.py` |
 | [16](16-library-comparison.md) | カタログの表の読み方と、実行回数 × 1 回の時間の見積もり | [図解](../figures/explainers/ch16-library-selection-matrix.html) | `src/marimo/ch16_library_selection_matrix.py` |
 | [17](17-other-domains.md) | カタログの分野の語の地図、コネクタでの隣り合い、空白を数える | [図解](../figures/explainers/ch17-domain-map.html) | `src/marimo/ch17_domain_map.py` |
+| [18](18-fossee.md) | FOSSEE の活動と OMChemSim の区別、公開資料の数（確認日つき）、題の語と章の対応、配布元の表示の読み方 | [図解](../figures/explainers/ch18-fossee-resource-map.html) | `src/marimo/ch18_fossee_resource_map.py` |
+| [19](19-ide-history.md) | Modelica・MSL・FMI・SSP・OpenModelica の版の年表（37 行、年月は一次情報で確認、CI で動かした 5 行の印）と、2 つの版の間の月数の数え方 | [図解](../figures/explainers/ch19-timeline.html) | `src/marimo/ch19_timeline.py` |
 
-**FMI・連成**
+**FMI・SSP・連成**
 
 | 章 | 学ぶこと | 図解 | ノート |
 | --- | --- | --- | --- |
 | [20](20-fmi.md) | `modelDescription.xml` の読み方、Model Exchange と Co-Simulation の違い | [図解](../figures/explainers/ch20-fmu-anatomy.html) | `src/marimo/ch20_fmu_anatomy.py` |
 | [21](21-fmu-export.md) | Modelica から FMU を書き出す、ThermalPlant の陽 Euler と刻みの誤差 | [図解](../figures/explainers/ch21-fmu-export-solver.html) | `src/marimo/ch21_fmu_export_solver.py` |
 | [22](22-python-fmu.md) | Python で FMU を動かす手順、入力の書き忘れと出力の 1 刻みの遅れ | [図解](../figures/explainers/ch22-fmu-call-flow.html) | `src/marimo/ch22_fmu_io.py` |
+| [23](23-rust.md) | Rust から FMU を動かす手順と後始末の順序（作る順の逆に壊す。`unsafe` の数、`Drop`） | [図解](../figures/explainers/ch23-rust-ownership-order.html) | `src/marimo/ch23_rust_fmi_order.py` |
+| [24](24-ssp.md) | SSP の ZIP のツリーと `.ssd` のつなぎ方（部品・コネクタ・接続・パラメータの binding）、検査が確かめること・確かめないこと | [図解](../figures/explainers/ch24-ssp-zip-structure.html) | `src/marimo/ch24_ssp_tree.py` |
 | [25](25-cosimulation.md) | 協調シミュレーションの master、通信刻みと誤差、代数ループ | [図解](../figures/explainers/ch25-cosim-master.html) | `src/marimo/ch25_cosim_step.py` |
+| [26](26-openfoam.md) | OpenFOAM のケースと、格子・刻みの収束、0D との受け渡し（CI の記録） | [図解](../figures/explainers/ch26-openfoam-exchange.html) | `src/marimo/ch26_openfoam_convergence.py` |
+| [27](27-rumoca.md) | Rumoca が `Decay.mo` を solve IR と CSV にした記録と、解析解との差（CI） | [図解](../figures/explainers/ch27-rumoca-decay.html) | `src/marimo/ch27_rumoca_decay.py` |
 
 **制御・検証・運用**
 
@@ -105,9 +111,11 @@ flowchart LR
 | [31](31-knx.md) | KNX の DPT 9.001、2 バイト浮動小数の符号化と量子化誤差 | [図解](../figures/explainers/ch31-dpt9-quantization.html) | `src/marimo/ch31_dpt9_quantization.py` |
 | [32](32-integration.md) | シミュレーション時刻と壁時計、信号の鮮度 | [図解](../figures/explainers/ch32-integration-clock.html) | `src/marimo/ch32_integration_clock.py` |
 | [33](33-validation.md) | 利得の推定と 1R1C の同定 | [図解](../figures/explainers/ch33-identification.html) | `src/marimo/ch33_identification.py` |
+| [34](34-ip-cases.md) | モデルと教材の公開・再利用に関わる権利の区別、このリポジトリの同梱・取得だけ・同梱しないの分け方、カタログのライセンス欄（9/15）、公開事例の確かめ直し | [図解](../figures/explainers/ch34-ip-handling.html) | `src/marimo/ch34_ip_inventory.py` |
+| [35](35-fmu-distribution.md) | SHA-256 が保証すること・しないこと、1 バイトと ZIP の作り直しでハッシュがどう変わるか、このリポジトリの固定（ハッシュ・指紋・タグ） | [図解](../figures/explainers/ch35-sha256-pins.html) | `src/marimo/ch35_sha256_example.py` |
 | [36](36-integrated-hvac.md) | 一室の熱収支、熱抵抗の掃引、3 方式の比較 | [図解](../figures/explainers/ch36-capstone-sweep.html) | `src/marimo/ch36_capstone_sweep.py` |
 
-表の 27 章（02〜17・20〜22・25・28〜33・36）が組み直し済みで、この 01 章も組み直し済みです。ほかの章は旧版のままで、順に組み直します。
+表の 35 章（02〜36）が組み直し済みで、この 01 章も組み直し済みです。これで 36 章すべてが章の型に組み直されています。
 
 ## 実行
 

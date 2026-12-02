@@ -185,9 +185,21 @@
 <td><a href="../../book/figures/explainers/ch17-domain-map.html">図解</a></td>
 <td><code>src/marimo/ch17_domain_map.py</code></td>
 </tr>
+<tr>
+<td><a href="18-fossee.html">18</a></td>
+<td>FOSSEE の活動と OMChemSim の区別、公開資料の数（確認日つき）、題の語と章の対応、配布元の表示の読み方</td>
+<td><a href="../../book/figures/explainers/ch18-fossee-resource-map.html">図解</a></td>
+<td><code>src/marimo/ch18_fossee_resource_map.py</code></td>
+</tr>
+<tr>
+<td><a href="19-ide-history.html">19</a></td>
+<td>Modelica・MSL・FMI・SSP・OpenModelica の版の年表（37 行、年月は一次情報で確認、CI で動かした 5 行の印）と、2 つの版の間の月数の数え方</td>
+<td><a href="../../book/figures/explainers/ch19-timeline.html">図解</a></td>
+<td><code>src/marimo/ch19_timeline.py</code></td>
+</tr>
 </tbody>
 </table>
-<p><strong>FMI・連成</strong></p>
+<p><strong>FMI・SSP・連成</strong></p>
 <table>
 <thead>
 <tr>
@@ -217,10 +229,34 @@
 <td><code>src/marimo/ch22_fmu_io.py</code></td>
 </tr>
 <tr>
+<td><a href="23-rust.html">23</a></td>
+<td>Rust から FMU を動かす手順と後始末の順序（作る順の逆に壊す。<code>unsafe</code> の数、<code>Drop</code>）</td>
+<td><a href="../../book/figures/explainers/ch23-rust-ownership-order.html">図解</a></td>
+<td><code>src/marimo/ch23_rust_fmi_order.py</code></td>
+</tr>
+<tr>
+<td><a href="24-ssp.html">24</a></td>
+<td>SSP の ZIP のツリーと <code>.ssd</code> のつなぎ方（部品・コネクタ・接続・パラメータの binding）、検査が確かめること・確かめないこと</td>
+<td><a href="../../book/figures/explainers/ch24-ssp-zip-structure.html">図解</a></td>
+<td><code>src/marimo/ch24_ssp_tree.py</code></td>
+</tr>
+<tr>
 <td><a href="25-cosimulation.html">25</a></td>
 <td>協調シミュレーションの master、通信刻みと誤差、代数ループ</td>
 <td><a href="../../book/figures/explainers/ch25-cosim-master.html">図解</a></td>
 <td><code>src/marimo/ch25_cosim_step.py</code></td>
+</tr>
+<tr>
+<td><a href="26-openfoam.html">26</a></td>
+<td>OpenFOAM のケースと、格子・刻みの収束、0D との受け渡し（CI の記録）</td>
+<td><a href="../../book/figures/explainers/ch26-openfoam-exchange.html">図解</a></td>
+<td><code>src/marimo/ch26_openfoam_convergence.py</code></td>
+</tr>
+<tr>
+<td><a href="27-rumoca.html">27</a></td>
+<td>Rumoca が <code>Decay.mo</code> を solve IR と CSV にした記録と、解析解との差（CI）</td>
+<td><a href="../../book/figures/explainers/ch27-rumoca-decay.html">図解</a></td>
+<td><code>src/marimo/ch27_rumoca_decay.py</code></td>
 </tr>
 </tbody>
 </table>
@@ -272,6 +308,18 @@
 <td><code>src/marimo/ch33_identification.py</code></td>
 </tr>
 <tr>
+<td><a href="34-ip-cases.html">34</a></td>
+<td>モデルと教材の公開・再利用に関わる権利の区別、このリポジトリの同梱・取得だけ・同梱しないの分け方、カタログのライセンス欄（9/15）、公開事例の確かめ直し</td>
+<td><a href="../../book/figures/explainers/ch34-ip-handling.html">図解</a></td>
+<td><code>src/marimo/ch34_ip_inventory.py</code></td>
+</tr>
+<tr>
+<td><a href="35-fmu-distribution.html">35</a></td>
+<td>SHA-256 が保証すること・しないこと、1 バイトと ZIP の作り直しでハッシュがどう変わるか、このリポジトリの固定（ハッシュ・指紋・タグ）</td>
+<td><a href="../../book/figures/explainers/ch35-sha256-pins.html">図解</a></td>
+<td><code>src/marimo/ch35_sha256_example.py</code></td>
+</tr>
+<tr>
 <td><a href="36-integrated-hvac.html">36</a></td>
 <td>一室の熱収支、熱抵抗の掃引、3 方式の比較</td>
 <td><a href="../../book/figures/explainers/ch36-capstone-sweep.html">図解</a></td>
@@ -279,7 +327,7 @@
 </tr>
 </tbody>
 </table>
-<p>表の 27 章（02〜17・20〜22・25・28〜33・36）が組み直し済みで、この 01 章も組み直し済みです。ほかの章は旧版のままで、順に組み直します。</p>
+<p>表の 35 章（02〜36）が組み直し済みで、この 01 章も組み直し済みです。これで 36 章すべてが章の型に組み直されています。</p>
 </section><section class="slide" id="slide-7" aria-label="実行"><h2>実行</h2><p>リポジトリ直下で実行します。</p>
 <pre><code class="language-bash">python3 src/Python/examples/basics.py
 python3 src/Python/examples/basics.py --output /tmp/modelica-basics

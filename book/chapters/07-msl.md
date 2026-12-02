@@ -79,7 +79,7 @@ Blocks と Units が 0 なのは、教材の 8 つの model が単位を `unit="
   end HeatCapacityComponents;
 ```
 
-式は `connect` の 2 本だけで、`ambient.port` と `conductor.port_a` はどちらも熱の端子です。CI の checkModel の印字は `RCComponents` が 23 と 23、`SpringMassComponents` が 23 と 23、`HeatCapacityComponents` が 12 と 12、`FluidCircuit` が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、内訳は読んでおらず【未確認】です。部品版が式版と許容差内で一致することは、CI の `src/Modelica/verify_results.py` が比べます（`RCComponents` の `capacitor.v` と `RC` の `v` は 1e-4、他の 2 つは 1e-3）。
+式は `connect` の 2 本だけで、`ambient.port` と `conductor.port_a` はどちらも熱の端子です。CI の checkModel の印字は `RCComponents` が 23 と 23、`SpringMassComponents` が 23 と 23、`HeatCapacityComponents` が 12 と 12、`FluidCircuit` が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、`RCComponents` の内訳は [04](04-acausal.md)。部品版が式版と許容差内で一致することは、CI の `src/Modelica/verify_results.py` が比べます（`RCComponents` の `capacitor.v` と `RC` の `v` は 1e-4、他の 2 つは 1e-3）。
 
 ## 数値例 2: 要求した版と、読み込まれた版
 
@@ -151,7 +151,7 @@ Python の一致は OpenModelica が通した証拠ではありません。
 
 - 確認日: 2026-12-02 UTC。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。
 - 範囲: 数えるのは `package.mo` の名前の字面で、`extends` の先と `import` は数えません。`ThermalPlant.mo` と `Decay.mo` は MSL を引きません。
-- 【未確認】: `Examples` の中身、23 の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。
+- 【未確認】: `Examples` の中身、他の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。
 - 配布元のファイルは全文を取得し、必要な宣言を読みました（要約を使っていません）。端子の表で番号の無い行はそのクラス自身の `.mo`（v4.1.0）の宣言を読みました。
 
 | 番号 | URL | 裏づける事実 |

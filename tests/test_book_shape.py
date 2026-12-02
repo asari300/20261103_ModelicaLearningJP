@@ -173,13 +173,22 @@ class ShapeTest(unittest.TestCase):
                 self.assertEqual(check_chapter(path), [], path.name)
         self.assertGreaterEqual(checked, 1)
 
-    def test_rebuilt_chapters_keep_the_marker(self):
-        # 第 1b 波（S050〜S064）で組み直した 11 章と、第 2 波（S065〜S083）で組み直した 16 章。マーカーを失うと上の検査から外れるので、名前で固定する。第 3 波の章（23・26 など）は足す。
-        rebuilt = ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17',
-                   '20', '21', '22', '25', '28', '29', '30', '31', '32', '33', '36')
-        for number in rebuilt:
-            [path] = sorted((ROOT / 'book/chapters').glob(f'{number}-*.md'))
+    def test_all_36_chapters_keep_the_marker(self):
+        # 本編の 36 章すべてが章の型（第 1b 波 S050〜S064、第 2 波 S065〜S083、第 3 波 S084〜S092 で組み直した）。マーカーを失うと上の検査から外れるので、章が 01〜36 の 36 本あることと、全部にマーカーがあることを固定する。
+        paths = sorted((ROOT / 'book/chapters').glob('*.md'))
+        self.assertEqual([p.name[:2] for p in paths], [f'{n:02d}' for n in range(1, 37)])
+        for path in paths:
             self.assertIn(MARKER, path.read_text(encoding='utf-8'), path.name)
+
+    def test_index_lists_each_chapter_once_with_its_h1(self):
+        # book/index.md の行が、章のファイルを 1 回ずつ（重複も欠けも無く）、今の H1（先頭の番号を除く）で指す。S090 のマージで 18・19 章の行が 2 回ずつ出た事故の再発を防ぐ。
+        rows = re.findall(r'^(\d+)\. \[(.+)\]\(chapters/([^)]+\.md)\)$', (ROOT / 'book/index.md').read_text(encoding='utf-8'), re.M)
+        files = sorted(p.name for p in (ROOT / 'book/chapters').glob('*.md'))
+        self.assertEqual(sorted(name for _, _, name in rows), files)
+        for number, title, name in rows:
+            self.assertEqual(name[:2], f'{int(number):02d}', name)
+            h1 = re.match(r'# (.+)', (ROOT / 'book/chapters' / name).read_text(encoding='utf-8')).group(1)
+            self.assertEqual(title, re.sub(r'^\d+ ', '', h1), name)
 
 
 class MarkerCompatibilityTest(unittest.TestCase):

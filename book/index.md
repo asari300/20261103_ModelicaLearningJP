@@ -41,8 +41,8 @@
 23. [RustとFMUライフサイクル：所有権で、作った順の逆に片付ける](chapters/23-rust.md)
 24. [SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方](chapters/24-ssp.md)
 25. [協調シミュレーションの master：通信刻みと誤差、代数ループ](chapters/25-cosimulation.md)
-26. [OpenFOAMとの連成](chapters/26-openfoam.md)
-27. [Rumoca](chapters/27-rumoca.md)
+26. [OpenFOAMと熱境界](chapters/26-openfoam.md)
+27. [Rumoca：Rust 製のコンパイラで Decay を解く](chapters/27-rumoca.md)
 
 ## 制御・検証・運用
 

@@ -97,7 +97,7 @@ command -v omc
 
 ## OpenModelica と notebook の入れ方
 
-OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は `omc=1.27.2-1` を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示していて、1.27.2 の入手の状況は【未確認】です。Windows と macOS の手順は書きません。IDE の OMEdit は [19](19-ide-history.md) に任せます。
+OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は `omc=1.27.2-1` を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示しますが、GitHub には 1.27.2 の正式リリース（2026-10-30）があります（[19](19-ide-history.md) の年表）。Windows と macOS の手順は書きません。IDE の OMEdit は [19](19-ide-history.md) に任せます。
 
 図解とノートの開き方は [01](01-learning-path.md) にあります。依存の入れ方だけ書くと、`mise run marimo:check` が Python 3.12 の `.venv-marimo` を作り、`requirements-marimo.txt` の 24 を入れて、ノートを検査して実行します [223]。このタスクは `omc` を動かしません。
 
@@ -130,7 +130,7 @@ OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu�
 
 - 確認日: 2026-12-02。数は `mise.toml`・`mise.lock`・`ci.yml`・要求ファイルを読んだ値です。
 - 版: CI は Ubuntu 24.04、Python 3.12、OpenModelica 1.27.2。
-- 【未確認】: Windows・macOS で動くか。`mise.lock` に両方の取得先が載る道具はあるが、動作は確かめていません。OpenModelica 1.27.2 の配布元での入手の状況。
+- 【未確認】: Windows・macOS で動くか。`mise.lock` に両方の取得先が載る道具はあるが、動作は確かめていません。
 - [220] [mise.lock](https://mise.jdx.dev/dev-tools/mise-lock.html)（2026-12-02 UTC。`lockfile = true` と `install --locked`。要約モデル経由）。
 - [221] [mise tasks](https://mise.jdx.dev/tasks/)（同。`[tasks.名前]` と `mise run`。要約モデル経由）。
 - [222] [OpenModelica Linux](https://openmodelica.org/download/download-linux/)（同。apt の手順と版の表示。要約モデル経由）。
