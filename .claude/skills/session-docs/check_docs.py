@@ -17,6 +17,8 @@
      - Markdown のリンク先に空白が無い（HTML の href は空白入りでも開けるので対象外。空白入りは Markdown がリンクとして扱わないので、切れとして報告する）
      - リンク先のファイルがある
      - `file.md#anchor` の anchor が、GitHub と同じ規則で作った見出しの anchor にある
+  3. 図解 HTML（book/figures/explainers/*.html。S052）
+     - 外部を読まない: <link href=http…>・<script src=http…>・@import（http…）・fonts.googleapis・fonts.gstatic・vscode://・/home/ を誤りにする
 
 ひとつでも失敗があれば終了コード 1。
 """
@@ -35,6 +37,14 @@ MD_SPACED = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\n<\"]*\s[^)\n\"]*)\)")  # [x](a 
 MD_IMG = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
+EXPLAINER_BAD = {                                                  # 図解 HTML が外部を読む・絶対パスを持つ印（S052）
+    "<link href が外部": re.compile(r"<link\b[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//", re.I),
+    "<script src が外部": re.compile(r"<script\b[^>]*\bsrc\s*=\s*[\"']?(?:https?:)?//", re.I),
+    "@import が外部": re.compile(r"@import\s+(?:url\(\s*)?[\"']?(?:https?:)?//", re.I),
+    "Google Fonts": re.compile(r"fonts\.(?:googleapis|gstatic)\.com", re.I),
+    "vscode://": re.compile(r"vscode://", re.I),
+    "/home/ の絶対パス": re.compile(r"/home/"),
+}
 
 
 # --------------------------------------------------------------------------- スライド
@@ -107,6 +117,11 @@ def check_topic_links(session: Path) -> list[str]:
     return errs
 
 
+def check_explainer(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    return [f"{label}が {len(m)} 件ある" for label, rx in EXPLAINER_BAD.items() if (m := rx.findall(text))]
+
+
 # --------------------------------------------------------------------------- リンク
 
 def github_anchor(heading: str) -> str:
@@ -163,8 +178,8 @@ def doc_files(root: Path) -> list[Path]:
     files = [root / "README.md", root / "CLAUDE.md"]
     for pat in ("doc/**/*.md", "doc/**/*.html", "log/**/*.md", "src/*/README.md", ".claude/skills/**/*.md"):
         files += root.glob(pat)
-    return sorted({f for f in files
-                   if f.is_file() and "log/local" not in f.as_posix() and "log/sessions/" not in f.as_posix()})
+    skip = ("log/local", "log/sessions/", ".claude/skills/frontend-slides/SKILL.md")   # 最後は入れなかったファイルへの元の参照が残る（S052）
+    return sorted({f for f in files if f.is_file() and not any(s in f.as_posix() for s in skip)})
 
 
 # --------------------------------------------------------------------------- 実行
@@ -185,6 +200,14 @@ def main(argv: list[str]) -> int:
         errs = check_topic_links(session)
         if errs:
             print(f"[topics] {session.relative_to(root).as_posix()}: NG")
+            for e in errs:
+                print(f"    {e}")
+        failed |= bool(errs)
+
+    for page in sorted(root.glob("book/figures/explainers/*.html")):
+        errs = check_explainer(page)
+        if errs:
+            print(f"[explainers] {page.relative_to(root).as_posix()}: NG")
             for e in errs:
                 print(f"    {e}")
         failed |= bool(errs)
