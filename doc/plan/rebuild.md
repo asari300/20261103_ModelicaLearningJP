@@ -8,7 +8,7 @@
 
 1 日で、構成の作り直しと、それまで「未実行」だった外部ツールの実行を CI に載せるところまで進んだ。数字と run の ID は「5. 進捗」の表。
 
-- **構成と運用**: `src/<言語>/`・`book/`・`doc/`・`log/`（ADR-0001）、worktree とセッション文書・作業記録（GlobeMode の 3 スキル）、道具は mise（ADR-0003）、CI は GitHub Actions の 12 ジョブ。
+- **構成と運用**: `src/<言語>/`・`book/`・`doc/`・`log/`（ADR-0001）、worktree とセッション文書・作業記録（GlobeMode の 3 スキル）、道具は mise（ADR-0003）、CI は GitHub Actions の 13 ジョブ。
 - **CI で実際に動かしているもの**: OpenModelica 1.27.2（8 モデル・Modelica 由来の FMU・Buildings の SimpleHouse）、OpenFOAM Foundation 12（solid-slab・0D との連成・収束）、ESI v2606 と preCICE の OpenFOAM adapter、preCICE と fmiprecice（C 製・Modelica 由来の FMU）、Rumoca、Rust（ESP32 の no_std・FMI）、5 言語（Julia・Zig・Go・Elixir・Gleam）から熱 FMU の呼び出し、スライドの UI。
 - **手元の機械**: OpenFOAM・preCICE は入れていない（ADR-0002・0004）。OpenModelica は `omc` 1.27.2-1 が入っている（2026-11-19 に `dpkg -l` で確認。いつ入ったかは【未確認】）。ライブラリの版が CI と同じとは限らないので、教材の数値と図の根拠には CI の結果だけを使う（[book.md](book.md) の 8 節の判断待ち 1）。
 - **まだ実行していないもの**: 実機・実設備（ESP32、BACnet・KNX の実機）、BOPTEST・Spawn・HIL、OMPython の例、Buildings の年間や他のクラス、preCICE の OpenFOAM adapter の Foundation 系。
@@ -37,7 +37,7 @@
   - 本編（`book/` の教材本文）の作業の計画を立て、サブエージェントで続ける → 計画は S047 が `doc/plan/book.md` に書く（まだ無いので、パスの文字で書く）。
 - **残る判断待ち（2026-11-19 午後の時点、所有者へ）**: (a) ライセンスの【未確認】（ADR-0005、`doc/reports/REQUIREMENTS.md:6`。持ち越し）、(b) GitHub 側のメールの設定（所有者の作業）、(c) 履歴に残る個人のメール（書き換えていない。するなら force push が要り、運用の決まり「履歴の書き換え・force push をしない」を変える判断が先に要る）。
   - 判断ではなく次の作業（CI の候補）: OpenFOAM Foundation の鍵（`ci.yml:235` の `trusted.gpg.d`）と ESI のスクリプトの指紋照合（公式が指紋を公開しておらず【未確認】。公開されたら Foundation の鍵は `signed-by` に）、`openfoam12` の `--no-install-recommends`（教材のケースが推奨パッケージを要るか未確認）、ESI のスクリプトの SHA-256 の固定（公式の更新で落ちるので今は入れない）。指摘 9 の残りの動く tag の固定。
-- **2026-11-26〜12-02 の S047〜S052（本編の再構築と図解スキル）**: S047 は本編の計画（[book.md](book.md)。36 章、パッケージ P0〜P15）。S048 は全体監査（`validate_repository.py` が `log/local/` を読む誤りを直す。core 122→124）。S049 は本編の骨格 P0（SVG の共通部品、図のバイト照合。core 124→137）。S050 は 10 章（室温制御）を組み直し、CI の 127 回を解析解で再現。S051 は 09 章（管路の流れと圧力損失）を組み直し、14.6223 kg/s を計算（手元の OpenModelica 1.27.2 で 14.6235 kg/s）。S052（2026-12-02）は図解の外部スキル `frontend-slides`・`visual-explainer` を部分・パッチつきで `.claude/skills/` に入れ、`excalidraw-diagram-skill` はライセンスが無いので入れない（出どころと範囲は [.claude/skills/README.md](../../.claude/skills/README.md)）。main 5c79ed0 の CI は run 46836655745: 12 ジョブすべて成功（2026-12-02、親が `gh run view` で確認。S048〜S051 の 22 コミットを初めて CI に通した）。
+- **2026-11-26〜12-02 の S047〜S052（本編の再構築と図解スキル）**: S047 は本編の計画（[book.md](book.md)。36 章、パッケージ P0〜P15）。S048 は全体監査（`validate_repository.py` が `log/local/` を読む誤りを直す。core 122→124）。S049 は本編の骨格 P0（SVG の共通部品、図のバイト照合。core 124→137）。S050 は 10 章（室温制御）を組み直し、CI の 127 回を解析解で再現。S051 は 09 章（管路の流れと圧力損失）を組み直し、14.6223 kg/s を計算（手元の OpenModelica 1.27.2 で 14.6235 kg/s）。S052（2026-12-02）は図解の外部スキル `frontend-slides`・`visual-explainer` を部分・パッチつきで `.claude/skills/` に入れ、`excalidraw-diagram-skill` はライセンスが無いので入れない（出どころと範囲は [.claude/skills/README.md](../../.claude/skills/README.md)）。main 5c79ed0 の CI は run 46836655745: 12 ジョブすべて成功（2026-12-02、親が `gh run view` で確認。S048〜S051 の 22 コミットを初めて CI に通した）。 S053（2026-12-02）は章ごとの marimo ノートブックの骨格（`src/marimo/`、[README](../../src/marimo/README.md)）。09 章・10 章に `ch09_pipe_flow.py`・`ch10_room_control.py` と図解 HTML を 1 枚ずつ作り、CI に `marimo` ジョブを足して 13 ジョブにした（CI で未実行）。S052 のマージ（main 2bb2f40）の CI は run 46841525415、結果は【親が記入】。
 
 ## 1. 現状（S001 で確認）
 
@@ -158,6 +158,7 @@ log/work/ log/sessions/ log/review/
 | S046 | 2026-11-19 午後のユーザーの判断（作者メールを noreply に、任意の Python の許可を deny に、監査・レビューの既定を Sonnet / high に）を CLAUDE.md・finish-session・計画・ADR-0006 に反映。コードは変えない | Sonnet/high 1 本 | `mise run check`・`validate_repository.py`・`check_docs.py` が通り、コミットの作者メールが noreply |
 | S047 | 本編の作業計画 [book.md](book.md)。36 章の棚卸し、章の型、作業パッケージ P0〜P15（第 1a 波は骨格 P0、第 1b 波は 7 体）、品質の約束。本文は変えない | Sonnet / high | 完了 |
 | S052 | 図解の外部スキルを監査のうえ部分導入する。`frontend-slides`・`visual-explainer`（Google Fonts の埋め込みを消す）を `.claude/skills/` に、`excalidraw-diagram-skill` はコミットしない。置き場所 `book/figures/explainers/` と外部 URL の検査（`check_docs.py`）、CLAUDE.md の運用（CPU 60%・サブエージェント 1 体）。本文は変えない | Sonnet/high 1 本 | `tests/test_check_docs.py` と `check_docs.py`・`validate_repository.py` が通り、manifest が verify を通る |
+| S053 | 章ごとの marimo ノートブックの骨格。`src/marimo/chNN_<slug>.py`（スライド・解説へのリンク・図・対話・`.mo` の実行）を 09・10 章で作り、図解 HTML 1 枚ずつ、`requirements-marimo.txt`・`mise run marimo:check`・CI の `marimo` ジョブ・`tests/test_marimo_notebooks.py`。本文は演習の節に 1 行だけ足す。計画（book.md・章のテンプレート・引き継ぎの雛形）に「章ごとにノートブックと図解 1 枚」を足す | Sonnet/high 1 本 | core の新しい試験が通り、手元で 2 本がスクリプトとして動き、CI の `marimo` ジョブと `openmodelica` の最後の step が通る（CI は親が確認） |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -218,6 +219,7 @@ log/work/ log/sessions/ log/review/
 | 2026-11-26 | S050 | 完了（main にマージ） | 本編 P1。10 章を 11 の H2 に組み直し、`fig_room_control.py`（イベント間の解析解）、図 3 枚と CSV、演習 10 の 5 問、`P1.md`。`svgplot` の空の `stroke-dasharray` を修正。[セッション文書](../sessions/S050-book-p1/解説書.md) | CI の 127 回・帯と一致。手元の OpenModelica 1.27.2 + MSL 4.1.0 でも 127 回（10000 秒以降 115 回）を再現。S012 の run ID と切替回数の数え方は【未確認】。第 1b 波の P2 は S051 |
 | 2026-11-26 | S051 | 完了（`feature/s051-book-p2`。マージは親） | 本編 P2。09 章を 12 の H2 に組み直し、Darcy-Weisbach と Colebrook の Python モジュール、`pressure_flow.svg` と CSV 209 行、演習 5 問、`P2.md`。MSL 4.0.0 の物性・粗さで 14.6223 kg/s、手元の OpenModelica 1.27.2 + MSL 4.0.0 で 14.6235 kg/s（差 0.01% 未満）。CI の 14.6 kg/s は丸めで、run ID は【未確認】。2026-12-02 に仕上げ（まとめの 1.75 乗を 3.87 倍に直し、OMC を再実行） | 他モデルのレビューは未実施。第 1b 波の P3 以降は未着手 |
 | 2026-12-02 | S052 | 完了（`feature/s052-diagram-skills`。マージは親） | 図解スキル。`frontend-slides`（4 ファイル）と `visual-explainer`（34 ファイル、Google Fonts の埋め込みと plan の読み込みを消すパッチ）を `.claude/skills/` に入れ、excalidraw は無視。`check_docs.py` に図解 HTML の外部 URL 検査を足した。[セッション文書](../sessions/S052-diagram-skills/解説書.md) | CI: 親が追記。Node が `mise.toml` に無くレンダラは未使用。判断待ちは解説書の「次回」 |
+| 2026-12-02 | S053 | 完了（`feature/s053-marimo-skeleton`。マージは親） | marimo の骨格。`src/marimo/ch09_pipe_flow.py`・`ch10_room_control.py`、`_common.py`、README、図解 HTML 2 枚、`marimo` ジョブ（13 ジョブ目）、`tests/test_marimo_notebooks.py`（core +11 件）。手元の omc 1.27.2 で FluidCircuit 14.6235 kg/s（Python と 0.008%）と RoomControl 切替 127 回を再現（実行した、教材の数値の根拠にはしない）。[セッション文書](../sessions/S053-marimo-skeleton/解説書.md) | CI は親が追記（`marimo` ジョブと `openmodelica` の追加 step は CI で未実行）。判断待ちは解説書の「次回」 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

@@ -2,7 +2,7 @@
 
 - パッケージ: P<N>
 - 作業日: YYYY-MM-DD
-- 対象: `book/chapters/...`、`book/exercises/...`、`src/Python/figures/...`、`data/...`
+- 対象: `book/chapters/...`、`book/exercises/...`、`src/Python/figures/...`、`data/...`、`src/marimo/chNN_*.py`、`book/figures/explainers/chNN-*.html`
 
 ## 1. 用語の追加
 
@@ -31,6 +31,8 @@
 | コマンド |  |  |
 | データ |  |  |
 | モジュール |  |  |
+| ノートブック |  | `src/marimo/chNN_<slug>.py`。スライドの枚数、対話の量、`.mo` の実行で使う記録済みの値と出どころ |
+| 図解 HTML |  | `book/figures/explainers/chNN-<slug>.html`。何の仕組みの図か |
 
 ## 5. 【未確認】の一覧と、書き手に確かめたい点
 
