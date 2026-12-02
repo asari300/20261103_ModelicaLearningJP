@@ -17,6 +17,7 @@ Mermaidは初期実装時に固定版を取得。資産の版と取得につい�
 
 - Markdown生成: `markdown-it-py==3.0.0` と `mdurl==0.1.2`。固定指定は [requirements-slides.txt](scripts/requirements-slides.txt)。仮想環境はGit追跡対象外。
 - FMI実行: `FMPy==0.3.26` と固定依存は [requirements-fmi.txt](requirements-fmi.txt)。FMPy本体はBSD-2-Clauseで、同梱する第三者要素に追加条件がある。配布元のLICENSE全文を確認し、venvを成果物に含めない。[実行記録と条件](doc/reports/integration-validation.md)。
+- ノートブック（`src/marimo/`）: `marimo==0.26.0`（Apache-2.0。ライセンス・版の確認 https://pypi.org/pypi/marimo/json 、確認日 2026-12-02）と、固定した推移的依存は [requirements-marimo.txt](requirements-marimo.txt)。別の `.venv-marimo`（Git追跡対象外）に入れ、venvを成果物に含めない。推移的依存のライセンスは個別には確認しておらず【未確認】。
 - ブラウザ検証: Playwright 1.56.0、取得したChromiumは開発キャッシュに限定。ブラウザ・依存ライブラリ・キャッシュを教材と一緒に再配布しない。実際の検証対象と版は検証報告に記録する。
 
 ## OpenFOAM由来のケース設定
