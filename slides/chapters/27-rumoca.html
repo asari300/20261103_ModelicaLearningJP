@@ -1,19 +1,137 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rumoca：Rustによる Modelica フロントエンド</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Rumoca：Rustによる Modelica フロントエンド</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">IR と解析解を照合する順序</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：IR生成とシミュレーションを別段階として扱う。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>CogniPilot の Rumoca は Rust 製の Modelica コンパイラで、parse、resolve、instantiate、flatten、DAE を含むパイプラインとシミュレーション・各種出力を掲げる。開発中で不具合に注意と明記する。[8] 公式READMEはコンパイル時の <code>--emit solve-json</code> と <code>sim</code> の別コマンドを示すが、これだけで全言語機能や外部ライブラリをサポートするとは言えない。[8]</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  Modelica --&gt; parse --&gt; flatten --&gt; DAE
-  DAE --&gt; IR
-  DAE --&gt; 数値シミュレーション
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>27 Rumoca：Rust 製のコンパイラで Decay を解く</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>27 Rumoca：Rust 製のコンパイラで Decay を解く</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: Rumoca の結果と解析解</a></li><li><a href="#slide-5">数値例 2: 陽 Euler を物差しにする</a></li><li><a href="#slide-6">構成図</a></li><li><a href="#slide-7">OpenModelica との違い（この教材でやったこと）</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>Rumoca が <code>.mo</code> から何を出すか（solve IR とシミュレーション結果）を、段ごとに言える。</li>
+<li>CI の記録の x(10) を解析解 exp(-1) と比べ、差を数で示せる。</li>
+<li>「コンパイルが通った」と「数値が合った」を別の確認として書き分けられる。</li>
+</ul>
+<p>前提は <a href="03-language.html">03</a> の未知数と方程式の数え方、<a href="05-numerics.html">05</a> の陽 Euler。時間は 45 分。次は <a href="28-controls.html">28</a>。Rumoca は手元に無く（<code>command -v rumoca</code> は何も返さない）、実行は CI の記録。<a href="23-rust.html">23</a> の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>CogniPilot の Rumoca は Rust 製の Modelica コンパイラで、Modelica のパッケージを記号的な式にして他の道具へ渡すことを目標にする [8]。段は parse、resolve、typecheck、instantiate、flatten、DAE で、DAE から solve IR（JSON）、シミュレーション、テンプレートによるコード生成が出る [8]。README は開発中でバグがあり得ると明記し、ライセンスは Apache-2.0 [8]。</p>
+<p>対象は <a href="../../src/Modelica/rumoca/Decay.mo">Decay.mo</a>。<code>der(x) = -k*x</code>、k = 0.1 1/s、x(0) = 1。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k</td>
+<td>減衰率（parameter）</td>
+<td>1/s</td>
+</tr>
+<tr>
+<td>x、t</td>
+<td>状態、時刻</td>
+<td>-、s</td>
+</tr>
+<tr>
+<td>g</td>
+<td>陽 Euler の 1 ステップの倍率</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li><code>der(x)</code> と <code>k*x</code> はどちらも 1/s。k t は無次元で、解は <code>x = exp(-k t)</code>。時定数 1/k は 10 s で、t = 10 s に exp(-1)。</li>
+<li><a href="03-language.html">03</a> の数え方では、未知数は x の 1 つ（k は parameter）、方程式も 1 本。solve IR の状態 1・パラメータ 1 と合う。</li>
+<li>陽 Euler なら <a href="05-numerics.html">05</a> の <code>g = 1 + λ dt</code> で、λ = -k、dt = 0.1 s から g = 0.99。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: Rumoca の結果と解析解"><h2>数値例 1: Rumoca の結果と解析解</h2><p>CI の <code>rumoca</code> ジョブ（run 42466555449）は <code>--t-end 10 --dt 0.1</code>、許容差は既定で、101 点を書いた。t = 10 s の x は 0.36787963、exp(-1) は 0.36787944 で、差は 1.86e-7。全 101 点の最大差は 1.94e-7（基準は 1e-4）。ログに残った 4 行の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と、時間とともに大きい。最大の時刻は記録に無い【未確認】。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 陽 Euler を物差しにする"><h2>数値例 2: 陽 Euler を物差しにする</h2><p>刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。積分法と許容差は記録に無い【未確認】。誤差を決めるのは方程式ではなく積分の方法で、<a href="05-numerics.html">05</a> と同じ。</p>
+</section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  A[&quot;Decay.mo&quot;] --&gt; B[&quot;parse から flatten&quot;] --&gt; C[&quot;DAE&quot;]
+  C --&gt;|&quot;compile --emit solve-json&quot;| D[&quot;solve IR: 状態 1、パラメータ 1&quot;]
+  C --&gt;|&quot;sim --t-end 10 --dt 0.1&quot;| E[&quot;Decay.csv: 101 点&quot;]
+  D --&gt; F[&quot;verify_decay.py&quot;]
+  E --&gt; F
+  F --&gt; G[&quot;exp(-k t) との差 &lt; 1e-4&quot;]
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>同梱 <a href="../../src/Modelica/rumoca/Decay.mo">Decay.mo</a> は dx/dt=−kx、k=0.1 [1/s]、x(0)=1 のため解析解 x=exp(−0.1t)。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>リリース v0.10.4 の配布バイナリ（Linux x86_64、SHA-256 を固定）を取得し、<code>rumoca compile Decay.mo --model Decay --emit solve-json</code> で IR を、<code>rumoca sim Decay.mo --model Decay --t-end 10 --dt 0.1 -o Decay.csv</code> で結果を得る。ソースからのビルドは試していない。[8] 入力と実行環境は <a href="../../src/Modelica/rumoca/README.md">例</a> にある。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p><code>rumoca</code> 不在は依存未導入。コンパイルが成功しても積分結果の一致は別に確かめる。<code>Decay.mo</code> は下の節のとおり解析解と一致した（他のモデルは未検証）。使う版のヘルプとサポート表を確認。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>t=10 s の解析値は？ IR成功だけで検証十分か。</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/27-rumoca.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>exp(−1) ≈ 0.368。IR生成だけでは不十分で、積分結果と初期条件を比較する。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>Rumoca v0.10.4 の CLI は 2026-11-08 に CI で <code>Decay.mo</code> を実行した。Rust でのソースビルドは未実施。READMEの現状は変わり得るため版を固定し、完全な他コンパイラ代替とは扱わない。 情報確認日：2026-11-05 UTC（実行は 2026-11-08）。</p>
-</section><section class="slide" id="slide-10" aria-label="IR と解析解を照合する順序"><h2>IR と解析解を照合する順序</h2><p><code>Decay.mo</code> の状態 x は無次元、k は 0.1 s⁻¹。読み込み成功→モデル解決→flatten→DAE生成→数値積分は別々の検証点である。[8] 生成した IR に状態・初期条件・微分方程式が存在するか確認し、次に t=0 と 10 s の結果を解析解 1 と約 0.368 に照らす。未対応構文や外部関数の失敗はエラーと版を残し、構文全体の互換性を推定しない。CI（run 42466555449、Rumoca v0.10.4）の結果は、solve IR が状態 1・パラメータ 1 を持ち、t=10 s で x = 0.3678796（解析解 0.3678794）、101 点すべてで解析解との最大差 1.9e-7（既定の許容差、基準は 1e-4）だった。</p>
-</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca</p>
+<p>IR を作るコマンドと積分するコマンドは別で、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。</p>
+</section><section class="slide" id="slide-7" aria-label="OpenModelica との違い（この教材でやったこと）"><h2>OpenModelica との違い（この教材でやったこと）</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>OpenModelica 1.27.2</th>
+<th>Rumoca v0.10.4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI のジョブ</td>
+<td><code>openmodelica</code></td>
+<td><code>rumoca</code></td>
+</tr>
+<tr>
+<td>入力</td>
+<td>教材の 8 モデル</td>
+<td><code>Decay.mo</code> の 1 モデル</td>
+</tr>
+<tr>
+<td>出力</td>
+<td>checkModel、simulate、FMU</td>
+<td>solve IR、CSV</td>
+</tr>
+<tr>
+<td>比べた相手</td>
+<td>解析解、方程式版、FMU</td>
+<td>解析解</td>
+</tr>
+</tbody>
+</table>
+<p>同じ Decay を OpenModelica では動かしておらず、2 つのコンパイラどうしは比べていない。Rumoca の 1.94e-7（Decay）と OpenModelica の 2.72e-6 V（RC、<a href="05-numerics.html">05</a>）は別のモデルと許容差で、優劣は言えない。MSL などの大きなライブラリ、構文の範囲、FMU の書き出しは試しておらず【未確認】。README に対応表は無い [8]。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_recorded_convergence.py
+python3 scripts/build_figures.py --check
+</code></pre>
+<p>1 本目は <code>data/recorded-convergence/</code> に CSV 4 本と SVG 4 枚を作り、Rumoca は動かさない。2 本目は作り直した結果とバイト比較する。Rumoca の実行は CI だけで、版 v0.10.4 と SHA-256 は <code>.github/workflows/ci.yml</code> の <code>rumoca</code> ジョブが固定する。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/recorded-convergence/rumoca_decay.svg" alt="Rumoca の記録と陽 Euler の誤差。陽 Euler は 5e-5 から 1.8e-3 へ増え、Rumoca の 4 行は 1e-9 から 1e-7 にある" /></p>
+<p>横軸は時刻（s）、縦軸は解析解との差の常用対数。線は陽 Euler（Python）、点はログの 4 行、破線は記録の最大差。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x(10)、最大差、状態数、射影の失敗 0 回</td>
+<td>CI で実行（既存の記録）</td>
+<td>run 42466555449（S025）</td>
+</tr>
+<tr>
+<td>図、陽 Euler の誤差</td>
+<td>実行した（手元、Python の計算）</td>
+<td>図のモジュール（2026-12-03、S088）</td>
+</tr>
+<tr>
+<td>Rumoca を手元で実行</td>
+<td>未実行</td>
+<td>入れていない</td>
+</tr>
+<tr>
+<td>MSL、FMU、v0.11.0</td>
+<td>未実行</td>
+<td>CI は v0.10.4 の Decay だけ</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li><code>rumoca: command not found</code>: 手元に無い。成功を推測せず CI の記録で確かめる。</li>
+<li>IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: <code>verify_decay.py</code> の基準 2。</li>
+<li><code>--dt 0.1</code> を積分の刻みと読んだ: 出力の間隔。数値例 2 のとおり、結果は Euler の 0.1 s と合わない。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/27-rumoca.md">演習 27</a>。図解は <a href="../../book/figures/explainers/ch27-rumoca-decay.html">ch27-rumoca-decay.html</a>、ノートは <code>src/marimo/ch27_rumoca_decay.py</code>。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>Rumoca は <code>.mo</code> から solve IR と CSV を出し、Decay の最大差は 1.94e-7（CI の記録）。</li>
+<li>刻み 0.1 s の陽 Euler の誤差は約 9500 倍で、積分法は記録に無い。</li>
+<li>試したのは Decay の 1 モデルだけ。</li>
+</ul>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-03。【未確認】: 最大差の時刻、積分法と許容差、MSL・構文の範囲、FMU の書き出し。</li>
+<li>版は v0.10.4（2026-11-02）に固定。v0.11.0（2026-11-30）が出ているが試していない [260]。</li>
+<li>[8] Rumoca の README（v0.10.4 と main で同一）。<a href="https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md">https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md</a>（2026-12-03 UTC、本文を取得）。</li>
+<li>[260] Rumoca のリリース。<a href="https://github.com/CogniPilot/rumoca/releases">https://github.com/CogniPilot/rumoca/releases</a>（同上、版と日付）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="26-openfoam.html">前の章</a> <a href="28-controls.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
