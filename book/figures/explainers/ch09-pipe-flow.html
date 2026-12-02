@@ -355,7 +355,9 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 h1 { max-width: 28ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
 h2 { letter-spacing: 0; }
 .lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
 .big { font: 700 22px var(--font-mono); fill: var(--accent); text-anchor: middle; }
+@media (max-width: 480px) { .ve-table th, .ve-table td { padding: var(--s-2); overflow-wrap: anywhere; } .ve-table thead th { letter-spacing: 0; } .ve-table td.num { white-space: nowrap; } }
 .diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
 </style>
 </head>
@@ -375,19 +377,21 @@ h2 { letter-spacing: 0; }
   </header>
 
   <figure id="fig-balance">
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 280" aria-label="200000 Pa の source から長さ 10 m、内径 0.05 m の StaticPipe を通り、100000 Pa の sink へ水が流れる。圧力差は 100000 Pa で、運転点の流量は 14.62 kg/s。" role="img">
-      <g class="ve-dim is-key"><path class="ext" d="M95 96V52M705 96V52"/><path class="ln" d="M95 58H705M91 62l8-8M701 62l8-8"/><text x="400" y="46">圧力差 100000 Pa が水を押す</text></g>
-      <path class="ve-e is-hot" d="M170 150H248"/>
-      <text class="ve-el" x="209" y="138">流れ込む</text>
-      <path class="ve-e is-hot" d="M550 150H628"/>
-      <text class="ve-el" x="589" y="138">流れ出る</text>
-      <g class="ve-n"><rect class="sh" x="20" y="105" width="150" height="90" rx="6"/><text x="95" y="135">source</text><text class="sub" x="95" y="165">200000 Pa</text></g>
-      <g class="ve-n is-key"><rect class="sh" x="250" y="115" width="300" height="70" rx="6"/><text x="400" y="138">StaticPipe</text><text class="sub" x="400" y="165">L = 10 m · D = 0.05 m</text></g>
-      <g class="ve-n"><rect class="sh" x="630" y="105" width="150" height="90" rx="6"/><text x="705" y="135">sink</text><text class="sub" x="705" y="165">100000 Pa</text></g>
-      <path class="ve-e" d="M550 215H252"/>
-      <text class="ve-el" x="400" y="204">摩擦損失 dp が押し返す</text>
-      <text class="big" x="400" y="252">釣り合う流量 14.62 kg/s（運転点）</text>
-      <text class="ve-tag" x="400" y="274" text-anchor="middle">曲がり・継手・高さ差・入口損失は入れていない</text>
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 546" aria-label="200000 Pa の source から長さ 10 m、内径 0.05 m の StaticPipe を通り、100000 Pa の sink へ水が流れる。圧力差は 100000 Pa で、運転点の流量は 14.62 kg/s。" role="img">
+      <g class="ve-dim is-key"><path class="ext" d="M70 85H30M70 335H30"/><path class="ln" d="M30 85V335M26 89l8-8M26 339l8-8"/><text x="160" y="24">圧力差 100000 Pa が水を押す</text></g>
+      <path class="ve-e is-hot" d="M165 120V168"/>
+      <text class="ve-el r" x="173" y="148">流れ込む</text>
+      <path class="ve-e is-hot" d="M165 250V298"/>
+      <text class="ve-el r" x="173" y="278">流れ出る</text>
+      <g class="ve-n"><rect class="sh" x="60" y="50" width="200" height="70" rx="6"/><text x="160" y="78">source</text><text class="sub" x="160" y="104">200000 Pa</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="60" y="170" width="200" height="80" rx="6"/><text x="160" y="200">StaticPipe</text><text class="sub" x="160" y="228">L = 10 m · D = 0.05 m</text></g>
+      <g class="ve-n"><rect class="sh" x="60" y="300" width="200" height="70" rx="6"/><text x="160" y="328">sink</text><text class="sub" x="160" y="354">100000 Pa</text></g>
+      <text class="ve-el" x="160" y="402">摩擦損失 dp が押し返す</text>
+      <path class="ve-e" d="M260 414H62"/>
+      <text class="big" x="160" y="454">釣り合う流量</text>
+      <text class="big" x="160" y="482">14.62 kg/s（運転点）</text>
+      <text class="ve-tag" x="160" y="512" text-anchor="middle">曲がり・継手・高さ差・</text>
+      <text class="ve-tag" x="160" y="532" text-anchor="middle">入口損失は入れていない</text>
     </svg></div>
     <figcaption><span class="fig-n">Fig. 1</span>上の寸法線の圧力差が水を押す。配管の摩擦損失がそれと等しくなる流量が、1 つだけ決まる。</figcaption>
   </figure>
@@ -396,23 +400,24 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">損失が決まる鎖</p>
     <h2>流量を決めると、損失が 1 つに決まる</h2>
     <figure id="fig-chain">
-      <div class="frame"><svg class="ve-svg" viewBox="0 0 800 250" aria-label="質量流量から流速、レイノルズ数、摩擦係数、圧力損失の順に求める。圧力損失が境界の圧力差に等しくなるまで流量を探し直す。" role="img">
-        <path class="ve-e" d="M126 95H174"/>
-        <path class="ve-e" d="M292 95H340"/>
-        <path class="ve-e" d="M458 95H506"/>
-        <path class="ve-e" d="M624 95H672"/>
-        <path class="ve-e is-hot" d="M732 150V212H68V152"/>
-        <g class="ve-n"><rect class="sh" x="10" y="45" width="116" height="100" rx="6"/><text x="68" y="68">流量 m_dot</text><text x="68" y="96">14.62</text><text class="sub" x="68" y="124">kg/s</text></g>
-        <g class="ve-n"><rect class="sh" x="176" y="45" width="116" height="100" rx="6"/><text x="234" y="68">流速 v</text><text x="234" y="96">7.48</text><text class="sub" x="234" y="124">m/s</text></g>
-        <g class="ve-n"><rect class="sh" x="342" y="45" width="116" height="100" rx="6"/><text x="400" y="68">Re</text><text x="400" y="96">372354</text><text class="sub" x="400" y="124">乱流 &gt; 2300</text></g>
-        <g class="ve-n"><rect class="sh" x="508" y="45" width="116" height="100" rx="6"/><text x="566" y="68">摩擦係数 f</text><text x="566" y="96">0.0180</text><text class="sub" x="566" y="124">Colebrook</text></g>
-        <g class="ve-n is-key"><rect class="sh" x="674" y="45" width="116" height="100" rx="6"/><text x="732" y="68">圧力損失 dp</text><text x="732" y="96">100000</text><text class="sub" x="732" y="124">Pa</text></g>
-        <text class="ve-el" x="150" y="168">÷(ρA)</text>
-        <text class="ve-el" x="316" y="168">ρvD/μ</text>
-        <text class="ve-el" x="482" y="168">Re, ε/D</text>
-        <text class="ve-el" x="648" y="168">f·(L/D)·ρv²/2</text>
-        <text class="ve-el" x="400" y="204">dp = 100000 Pa になるまで、流量を探し直す</text>
-      </svg></div>
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 660" aria-label="質量流量から流速、レイノルズ数、摩擦係数、圧力損失の順に求める。圧力損失が境界の圧力差に等しくなるまで流量を探し直す。" role="img">
+      <path class="ve-e" d="M110 96V140"/>
+      <path class="ve-e" d="M110 216V260"/>
+      <path class="ve-e" d="M110 336V380"/>
+      <path class="ve-e" d="M110 456V500"/>
+      <g class="ve-n"><rect class="sh" x="20" y="20" width="180" height="76" rx="6"/><text x="110" y="42">流量 m_dot</text><text x="110" y="64">14.62</text><text class="sub" x="110" y="86">kg/s</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="140" width="180" height="76" rx="6"/><text x="110" y="162">流速 v</text><text x="110" y="184">7.48</text><text class="sub" x="110" y="206">m/s</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="260" width="180" height="76" rx="6"/><text x="110" y="282">Re</text><text x="110" y="304">372354</text><text class="sub" x="110" y="326">乱流 &gt; 2300</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="380" width="180" height="76" rx="6"/><text x="110" y="402">摩擦係数 f</text><text x="110" y="424">0.0180</text><text class="sub" x="110" y="446">Colebrook</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="500" width="180" height="76" rx="6"/><text x="110" y="522">圧力損失 dp</text><text x="110" y="544">100000</text><text class="sub" x="110" y="566">Pa</text></g>
+      <text class="ve-el r" x="120" y="118">÷(ρA)</text>
+      <text class="ve-el r" x="120" y="238">ρvD/μ</text>
+      <text class="ve-el r" x="120" y="358">Re, ε/D</text>
+      <text class="ve-el r" x="120" y="478">f·(L/D)·ρv²/2</text>
+      <path class="ve-e is-hot" d="M200 538H290V58H202"/>
+      <text class="ve-el" x="160" y="620">dp = 100000 Pa になるまで、</text>
+      <text class="ve-el" x="160" y="642">流量を探し直す</text>
+    </svg></div>
       <figcaption><span class="fig-n">Fig. 2</span>流量から損失は一意に計算できる。逆向きには解けないので、流量を変えながら一致する点を探す。</figcaption>
     </figure>
   </section>
@@ -432,22 +437,22 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">直径の効き</p>
     <h2>直径を小さくすると、損失は 1/D⁵ で増える</h2>
     <figure id="fig-diameter">
-      <div class="frame"><svg class="ve-svg" viewBox="0 0 800 210" aria-label="内径 D を小さくすると、断面積は D の 2 乗、流速は 1/D² で変わり、流速の 2 乗は 1/D⁴、さらに L/D の項が 1/D で効いて、損失は 1/D⁵ に比例する。" role="img">
-        <path class="ve-e" d="M126 80H174"/>
-        <path class="ve-e" d="M292 80H340"/>
-        <path class="ve-e" d="M458 80H506"/>
-        <path class="ve-e is-hot" d="M624 80H672"/>
-        <g class="ve-n"><rect class="sh" x="10" y="35" width="116" height="90" rx="6"/><text x="68" y="62">内径 D</text><text class="sub" x="68" y="92">小さくする</text></g>
-        <g class="ve-n"><rect class="sh" x="176" y="35" width="116" height="90" rx="6"/><text x="234" y="62">断面積 A</text><text class="sub" x="234" y="92">∝ D²</text></g>
-        <g class="ve-n"><rect class="sh" x="342" y="35" width="116" height="90" rx="6"/><text x="400" y="62">流速 v</text><text class="sub" x="400" y="92">∝ 1/D²</text></g>
-        <g class="ve-n"><rect class="sh" x="508" y="35" width="116" height="90" rx="6"/><text x="566" y="62">v²</text><text class="sub" x="566" y="92">∝ 1/D⁴</text></g>
-        <g class="ve-n is-key"><rect class="sh" x="674" y="35" width="116" height="90" rx="6"/><text x="732" y="62">損失 dp</text><text class="sub" x="732" y="92">∝ 1/D⁵</text></g>
-        <text class="ve-el" x="150" y="150">A = πD²/4</text>
-        <text class="ve-el" x="316" y="150">v = m_dot/(ρA)</text>
-        <text class="ve-el" x="482" y="150">2 乗</text>
-        <text class="ve-el" x="648" y="150">× L/D（∝ 1/D）</text>
-        <text class="ve-tag" x="400" y="196" text-anchor="middle">摩擦係数 f を一定とした概算</text>
-      </svg></div>
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 564" aria-label="内径 D を小さくすると、断面積は D の 2 乗、流速は 1/D² で変わり、流速の 2 乗は 1/D⁴、さらに L/D の項が 1/D で効いて、損失は 1/D⁵ に比例する。" role="img">
+      <path class="ve-e" d="M110 84V128"/>
+      <path class="ve-e" d="M110 192V236"/>
+      <path class="ve-e" d="M110 300V344"/>
+      <path class="ve-e is-hot" d="M110 408V452"/>
+      <g class="ve-n"><rect class="sh" x="20" y="20" width="180" height="64" rx="6"/><text x="110" y="46">内径 D</text><text class="sub" x="110" y="72">小さくする</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="128" width="180" height="64" rx="6"/><text x="110" y="154">断面積 A</text><text class="sub" x="110" y="180">∝ D²</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="236" width="180" height="64" rx="6"/><text x="110" y="262">流速 v</text><text class="sub" x="110" y="288">∝ 1/D²</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="344" width="180" height="64" rx="6"/><text x="110" y="370">v²</text><text class="sub" x="110" y="396">∝ 1/D⁴</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="452" width="180" height="64" rx="6"/><text x="110" y="478">損失 dp</text><text class="sub" x="110" y="504">∝ 1/D⁵</text></g>
+      <text class="ve-el r" x="120" y="110">A = πD²/4</text>
+      <text class="ve-el r" x="120" y="218">v = m_dot/(ρA)</text>
+      <text class="ve-el r" x="120" y="326">2 乗</text>
+      <text class="ve-el r" x="120" y="434">× L/D（∝ 1/D）</text>
+      <text class="ve-tag" x="160" y="548" text-anchor="middle">摩擦係数 f を一定とした概算</text>
+    </svg></div>
       <figcaption><span class="fig-n">Fig. 4</span>f も Re と粗さ ε/D で変わるので、これは概算。実際の値は演習 09 の「直径の感度」で、概算と、f の変化を入れた計算を比べる。</figcaption>
     </figure>
   </section>
