@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Amplification factor per step for der(x) = -1000 x</title>
+<desc>Factor by which one step multiplies the state. Explicit Euler is below 1 only for step sizes under 0.002 s and grows above it; implicit Euler stays below 1 for every step size.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.5</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.5</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2.0</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2.5</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.000</text>
+<line x1="233.00" y1="354" x2="233.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="233.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.001</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.002</text>
+<line x1="543.00" y1="354" x2="543.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="543.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.003</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.004</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,255.33 93.50,265.20 109.00,275.07 124.50,284.93 140.00,294.80 155.50,304.67 171.00,314.53 186.50,324.40 202.00,334.27 217.50,344.13 233.00,354.00 248.50,344.13 264.00,334.27 279.50,324.40 295.00,314.53 310.50,304.67 326.00,294.80 341.50,284.93 357.00,275.07 372.50,265.20 388.00,255.33 403.50,245.47 419.00,235.60 434.50,225.73 450.00,215.87 465.50,206.00 481.00,196.13 496.50,186.27 512.00,176.40 527.50,166.53 543.00,156.67 558.50,146.80 574.00,136.93 589.50,127.07 605.00,117.20 620.50,107.33 636.00,97.47 651.50,87.60 667.00,77.73 682.50,67.87 698.00,58.00" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,255.33 93.50,264.30 109.00,271.78 124.50,278.10 140.00,283.52 155.50,288.22 171.00,292.33 186.50,295.96 202.00,299.19 217.50,302.07 233.00,304.67 248.50,307.02 264.00,309.15 279.50,311.10 295.00,312.89 310.50,314.53 326.00,316.05 341.50,317.46 357.00,318.76 372.50,319.98 388.00,321.11 403.50,322.17 419.00,323.17 434.50,324.10 450.00,324.98 465.50,325.81 481.00,326.59 496.50,327.33 512.00,328.04 527.50,328.70 543.00,329.33 558.50,329.93 574.00,330.51 589.50,331.05 605.00,331.58 620.50,332.07 636.00,332.55 651.50,333.01 667.00,333.44 682.50,333.86 698.00,334.27" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="255.33" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">limit 1</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">explicit Euler |1 - 1000 dt|</text>
+<line x1="308" y1="24" x2="326" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="332" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">implicit Euler 1/(1 + 1000 dt)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">step size dt (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">factor per step (-)</text>
+</svg>
