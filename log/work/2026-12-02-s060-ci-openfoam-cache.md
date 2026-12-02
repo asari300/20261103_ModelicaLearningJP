@@ -34,7 +34,7 @@ CI の `precice-openfoam` が ESI 版 OpenFOAM の deb を取りに行く所の�
 - 手元で実行: `tests.test_ci_workflow` 26 件 OK（偽の archives・partial。apt・sudo は動かしていない）。
 - 手元で実行: 締めの検査の数字は下に書く。
 - 未実行: `mise run check` の全体、実際の apt・SourceForge・`actions/cache`。
-- CI: run 46869112981（main f2c38a6、S060 まで）は 13 ジョブすべて成功（2026-12-02、親が `gh run view` で確認）。このセッションを含む run は次のセッションの記録に書く（1 回目 = 外れて保存、2 回目 = 当たる）
+- CI: run 46869112981（main f2c38a6、2026-12-02、親が `gh run view` とログで確認）は 13 ジョブすべて成功。キャッシュが外れる経路と保存を確認した（`Cache not found for input keys: esi-debs-v1-ubuntu-24.04-2606` → `保存する deb: 6 個` → `Cache saved with key: esi-debs-v1-ubuntu-24.04-2606`）。当たる経路は次の run で確かめ、S064 以降の記録に書く。診断の経路は失敗が再発したときだけで、CI では未確認
 
 ## 残したこと
 
