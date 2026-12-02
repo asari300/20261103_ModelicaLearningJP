@@ -1,0 +1,412 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 40,
+   "text": "21.5 ℃ → 0x0C33 → 21.5 ℃: 指数が刻みを決める",
+   "originalText": "21.5 ℃ → 0x0C33 → 21.5 ℃: 指数が刻みを決める",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 30,
+   "text": "DPT 9.001。メモリ上の計算で、実バスとは通信していない",
+   "originalText": "DPT 9.001。メモリ上の計算で、実バスとは通信していない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 220,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b1_t",
+   "type": "text",
+   "x": 40,
+   "y": 150.0,
+   "width": 220,
+   "height": 50,
+   "text": "温度 21.5 ℃\n×100 = 2150",
+   "originalText": "温度 21.5 ℃\n×100 = 2150",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 270,
+   "y": 175,
+   "width": 50,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b2",
+   "type": "rectangle",
+   "x": 330,
+   "y": 130,
+   "width": 400,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b2_t",
+   "type": "text",
+   "x": 330,
+   "y": 150.0,
+   "width": 400,
+   "height": 50,
+   "text": "E を 0 から増やし、M = 2150 / 2^E\nが 2047 以下の最初: E = 1、M = 1075",
+   "originalText": "E を 0 から増やし、M = 2150 / 2^E\nが 2047 以下の最初: E = 1、M = 1075",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 740,
+   "y": 175,
+   "width": 50,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b3",
+   "type": "rectangle",
+   "x": 800,
+   "y": 130,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b3_t",
+   "type": "text",
+   "x": 800,
+   "y": 150.0,
+   "width": 200,
+   "height": 50,
+   "text": "符号 0x0C33\nバイト 0C 33",
+   "originalText": "符号 0x0C33\nバイト 0C 33",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "x": 900,
+   "y": 230,
+   "width": 0,
+   "height": 50,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b4",
+   "type": "rectangle",
+   "x": 800,
+   "y": 290,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#e7f5ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b4_t",
+   "type": "text",
+   "x": 800,
+   "y": 310.0,
+   "width": 200,
+   "height": 50,
+   "text": "グループ\nアドレス 1/2/3",
+   "originalText": "グループ\nアドレス 1/2/3",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "x": 790,
+   "y": 335,
+   "width": 50,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -50,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b5",
+   "type": "rectangle",
+   "x": 330,
+   "y": 290,
+   "width": 400,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b5_t",
+   "type": "text",
+   "x": 330,
+   "y": 310.0,
+   "width": 400,
+   "height": 50,
+   "text": "decode_dpt9\n0.01 × 1075 × 2 = 21.50 ℃",
+   "originalText": "decode_dpt9\n0.01 × 1075 × 2 = 21.50 ℃",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "x": 320,
+   "y": 335,
+   "width": 50,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -50,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b6",
+   "type": "rectangle",
+   "x": 40,
+   "y": 290,
+   "width": 220,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b6_t",
+   "type": "text",
+   "x": 40,
+   "y": 310.0,
+   "width": 220,
+   "height": 50,
+   "text": "戻した値 21.5 ℃\n誤差 0 K",
+   "originalText": "戻した値 21.5 ℃\n誤差 0 K",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "x": 900,
+   "y": 390,
+   "width": 0,
+   "height": 50,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "strokeColor": "#495057",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "strokeStyle": "dashed"
+  },
+  {
+   "id": "b7",
+   "type": "rectangle",
+   "x": 800,
+   "y": 440,
+   "width": 200,
+   "height": 60,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   },
+   "strokeStyle": "dashed"
+  },
+  {
+   "id": "b7_t",
+   "type": "text",
+   "x": 800,
+   "y": 457.5,
+   "width": 200,
+   "height": 25,
+   "text": "実バスは未接続",
+   "originalText": "実バスは未接続",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ]
+}

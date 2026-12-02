@@ -4,7 +4,7 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 425 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (13 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
+**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 426 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (13 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
 
 > 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は下の「検証済みの範囲」と [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
@@ -25,7 +25,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | 場所 | 中身 |
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
-| `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（425枚）と共通CSS/JS/Mermaid。手で直さない |
+| `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（426枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
 | `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
@@ -148,7 +148,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 スライドとカタログは `book/` と `catalog/` から生成する（`mise run setup` の後）。
 
 ```sh
-.venv/bin/python scripts/build_slides.py      # 36章425枚。slides/chapters/ は手で直さない
+.venv/bin/python scripts/build_slides.py      # 36章426枚。slides/chapters/ は手で直さない
 .venv/bin/python scripts/build_catalog.py build
 .venv/bin/python scripts/validate_repository.py
 ```
