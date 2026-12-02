@@ -1,0 +1,26 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {"id": "title", "type": "text", "x": 40, "y": 24, "width": 920, "height": 40, "text": "番号が小さい段が効く: 運転員の 0.2 が PID の 0.5 を隠す", "originalText": "番号が小さい段が効く: 運転員の 0.2 が PID の 0.5 を隠す", "fontSize": 28, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "sub", "type": "text", "x": 40, "y": 76, "width": 920, "height": 30, "text": "28 章の一室（外気 5 ℃、目標 20 ℃）。メモリ上のモックの出力で、通信はしていない", "originalText": "28 章の一室（外気 5 ℃、目標 20 ℃）。メモリ上のモックの出力で、通信はしていない", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false},
+  {"id": "w1", "type": "rectangle", "x": 40, "y": 130, "width": 280, "height": 90, "strokeColor": "#1e1e1e", "backgroundColor": "#ffec99", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "w1_t", "type": "text", "x": 40, "y": 152.5, "width": 280, "height": 50, "text": "運転員の上書き\n優先度 8 = 0.2", "originalText": "運転員の上書き\n優先度 8 = 0.2", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "w2", "type": "rectangle", "x": 40, "y": 260, "width": 280, "height": 90, "strokeColor": "#1e1e1e", "backgroundColor": "#d0ebff", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "w2_t", "type": "text", "x": 40, "y": 282.5, "width": 280, "height": 50, "text": "PID の出力（28 章）\n優先度 12 = 0.5", "originalText": "PID の出力（28 章）\n優先度 12 = 0.5", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "a1", "type": "arrow", "x": 332, "y": 175, "width": 48, "height": 45, "points": [[0, 0], [48, 45]], "strokeColor": "#1971c2", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "a2", "type": "arrow", "x": 332, "y": 305, "width": 48, "height": 45, "points": [[0, 0], [48, -45]], "strokeColor": "#1971c2", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "pa", "type": "rectangle", "x": 390, "y": 170, "width": 300, "height": 140, "strokeColor": "#1e1e1e", "backgroundColor": "#e7f5ff", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "pa_t", "type": "text", "x": 390, "y": 202.5, "width": 300, "height": 75, "text": "優先度配列 1..16\n番号が小さい段の値が効く\n埋まった段: 8=0.2, 12=0.5", "originalText": "優先度配列 1..16\n番号が小さい段の値が効く\n埋まった段: 8=0.2, 12=0.5", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "a3", "type": "arrow", "x": 702, "y": 240, "width": 36, "height": 0, "points": [[0, 0], [36, 0]], "strokeColor": "#1971c2", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "pv", "type": "rectangle", "x": 750, "y": 170, "width": 250, "height": 140, "strokeColor": "#1e1e1e", "backgroundColor": "#b2f2bb", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "pv_t", "type": "text", "x": 750, "y": 215, "width": 250, "height": 50, "text": "Present_Value\n0.2（8 の値）", "originalText": "Present_Value\n0.2（8 の値）", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "a4", "type": "arrow", "x": 875, "y": 322, "width": 0, "height": 38, "points": [[0, 0], [0, 38]], "strokeColor": "#1971c2", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "out", "type": "rectangle", "x": 750, "y": 372, "width": 250, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#ffc9c9", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "out_t", "type": "text", "x": 750, "y": 387, "width": 250, "height": 50, "text": "定常の室温 11.0 ℃\n目標 20 ℃ に届かない", "originalText": "定常の室温 11.0 ℃\n目標 20 ℃ に届かない", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "rd", "type": "rectangle", "x": 390, "y": 372, "width": 300, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#f1f3f5", "fillStyle": "solid", "strokeStyle": "dashed", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "rd_t", "type": "text", "x": 390, "y": 387, "width": 300, "height": 50, "text": "Relinquish_Default\n16 段が全部空のときだけ", "originalText": "Relinquish_Default\n16 段が全部空のときだけ", "fontSize": 20, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "a5", "type": "arrow", "x": 540, "y": 362, "width": 0, "height": 48, "points": [[0, 0], [0, -48]], "strokeColor": "#495057", "strokeWidth": 3, "strokeStyle": "dashed", "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null}
+ ]
+}

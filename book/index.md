@@ -48,7 +48,7 @@
 
 28. [PID・オンオフ・1 ステップ MPC：同一プラントでの比較](chapters/28-controls.md)
 29. [Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](chapters/29-modbus.md)
-30. [BACnet連携](chapters/30-bacnet.md)
+30. [BACnet の優先度配列：書込み・解除の順と Present_Value](chapters/30-bacnet.md)
 31. [KNX連携](chapters/31-knx.md)
 32. [FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](chapters/32-integration.md)
 33. [検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](chapters/33-validation.md)

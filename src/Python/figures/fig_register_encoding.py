@@ -14,7 +14,10 @@ Nothing here talks to a network.  What the chapter shows comes from code that al
 * encode_int16 is the only encoder written here: there is no Python encoder in the repository.  It follows
   encode_temperature in lib.rs (float32 arithmetic, rounding half away from zero).
 
-Each figure has its own function (int16_figure, float32_figure), so that another chapter can add one.
+* src/Python/controls/adapters.py (read only): MockAnalogOutput, the in-memory 16-slot priority mock of chapter 30.
+  It is not BACnet on the wire: the repository never writes with a priority over UDP.
+
+Each figure has its own function (int16_figure, float32_figure, priority_figure), so that another chapter can add one.
 """
 import csv
 import math
@@ -28,9 +31,11 @@ import svgplot
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'controls'))
 import modbus_loopback as mb  # noqa: E402
 from extended import float_registers, registers_float  # noqa: E402
+from adapters import MockAnalogOutput  # noqa: E402
 
 TOPIC = 'register-encoding'
-CHAPTERS = ('book/chapters/29-modbus.md', 'book/exercises/29-modbus.md')
+CHAPTERS = ('book/chapters/29-modbus.md', 'book/exercises/29-modbus.md',
+            'book/chapters/30-bacnet.md', 'book/exercises/30-bacnet.md')
 RUST_LIB = Path(__file__).resolve().parents[2] / 'Rust/esp32-modbus/src/lib.rs'
 
 TEMPS = (-40.0, -10.0, -1.0, -0.25, 0.0, 0.04, 21.5, 25.0, 100.0)   # degC, rows of the int16 table
@@ -174,6 +179,72 @@ def read_float(words, order):
 
 def number(x):
     return f'{x:.3g}'
+
+
+# ---- BACnet priority array (chapter 30): the in-memory mock, nothing on the wire ------------------------------
+
+PA_WRITES = ((8, 0.4), (4, 0.8), (12, 0.6), (4, 0.0), (4, None), (8, None), (12, None))   # (priority, value or NULL)
+PLANT = {'tout': 5.0, 'target': 20.0, 'g': 100.0, 'qmax': 3000.0}   # the room of chapter 28 (degC, degC, W/K, W)
+PID_CASES = (   # the PID output 0.5 holds 20 degC; the operator override is at priority 8
+    ('A', ((12, 0.5),)),
+    ('B', ((12, 0.5), (8, 0.2))),
+    ('C', ((12, 0.5), (8, 0.2), (8, None))),
+    ('D', ((4, 0.5), (8, 0.2))),
+)
+BAD_WRITES = (   # (label, priority, value, unit): the mock must refuse each with ValueError
+    ('priority 0', 0, 0.5, '1'), ('priority 17', 17, 0.5, '1'), ('priority 4.0 (float)', 4.0, 0.5, '1'),
+    ('priority True', True, 0.5, '1'), ('value 1.2', 4, 1.2, '1'), ('value -0.1', 4, -0.1, '1'),
+    ('value NaN', 4, math.nan, '1'), ('unit K', 4, 0.5, 'K'),
+)
+
+
+def slots_text(slots):
+    return ', '.join(f'{p}={slots[p]:.1f}' for p in sorted(slots)) or '-'
+
+
+def priority_run(writes):
+    """Replay (priority, value or None) writes on a new MockAnalogOutput.
+
+    Rows: (step, action, slots text, active priority or '-', present value, slots dict)."""
+    point = MockAnalogOutput('1')
+    rows = [(0, 'start', '-', '-', point.value(), {})]
+    for step, (priority, value) in enumerate(writes, 1):
+        point.write(priority, value, '1')
+        action = f'release {priority}' if value is None else f'write {priority} = {value:.1f}'
+        active = min(point.slots) if point.slots else '-'
+        rows.append((step, action, slots_text(point.slots), active, point.value(), dict(point.slots)))
+    return rows
+
+
+def steady_temperature(u):
+    """Steady room temperature for a heater ratio u: G*(Tout - T) + Qmax*u = 0 (chapter 28)."""
+    return PLANT['tout'] + PLANT['qmax'] * u / PLANT['g']
+
+
+def rejected_writes():
+    """(label, message) for each BAD_WRITES entry; message is '' if the mock wrongly accepted it."""
+    rows = []
+    for label, priority, value, unit in BAD_WRITES:
+        try:
+            MockAnalogOutput('1').write(priority, value, unit)
+        except ValueError as exc:
+            rows.append((label, str(exc)))
+        else:
+            rows.append((label, ''))
+    return rows
+
+
+def priority_figure(out, rows):
+    """Present value and the three occupied slots against the write step (post steps)."""
+    series = [{'name': 'present value', 'x': [r[0] for r in rows], 'y': [r[4] for r in rows], 'dash': ''}]
+    for p, dash, color in zip((4, 8, 12), ('7 4', '2 3', '9 3 2 3'), ('#c1121f', '#2a9d8f', '#8a5a44')):
+        held = [(r[0], r[5][p]) for r in rows if p in r[5]]
+        series.append({'name': f'slot {p}', 'x': [x for x, _ in held], 'y': [y for _, y in held], 'dash': dash, 'color': color})
+    svgplot.step_chart(
+        Path(out) / 'priority_steps.svg', series,
+        title='Present value and priority slots by write step',
+        desc='Seven writes and releases on the priority mock. The present value follows the lowest occupied slot number: 0.4, 0.8, 0.8, 0.0, 0.4, 0.6, then 0.0 when all slots are empty. Slot 4 holds 0.8 then 0.0, slot 8 holds 0.4, slot 12 holds 0.6.',
+        x_label='write step (-)', y_label='value (dimensionless)', y_min=-0.1, y_max=1.0)
 
 
 # ---- build -----------------------------------------------------------------------------------------------
@@ -330,6 +401,32 @@ def build(out):
     float32_figure(out, matrix)
     ex = exercise_values()
 
+    # --- chapter 30: the priority mock (in memory), a PID output written to it, and the refused writes
+    pa = priority_run(PA_WRITES)
+    assert [r[4] for r in pa] == [0.0, 0.4, 0.8, 0.8, 0.0, 0.4, 0.6, 0.0], pa      # the order the chapter walks through
+    write_csv(out / 'priority_steps.csv', ('step', 'action', 'slots', 'active_priority', 'present_value'),
+              [(r[0], r[1], r[2], r[3], f'{r[4]:.1f}') for r in pa])
+    priority_figure(out, pa)
+    u_needed = PLANT['g'] * (PLANT['target'] - PLANT['tout']) / PLANT['qmax']
+    assert u_needed == 0.5 and steady_temperature(u_needed) == PLANT['target']
+    pid_rows = []
+    for name, writes in PID_CASES:
+        last = priority_run(writes)[-1]
+        action = ' / '.join(f'release {p}' if v is None else f'write {p} = {v:.1f}' for p, v in writes)
+        pid_rows.append((name, action, last[2], last[3], f'{last[4]:.1f}', f'{steady_temperature(last[4]):.1f}'))
+    write_csv(out / 'pid_override.csv', ('case', 'writes', 'slots', 'active_priority', 'present_value', 'steady_room_degC'), pid_rows)
+    rejected = rejected_writes()
+    assert all(msg for _, msg in rejected), rejected
+    write_csv(out / 'rejected_writes.csv', ('input', 'mock_message'), rejected)
+    ex30 = {}
+    ex_rows = priority_run(((10, 0.3), (6, 0.7), (14, 0.9), (6, None), (10, None), (14, None)))
+    ex30['q1'] = [f'{r[4]:.1f}' for r in ex_rows]
+    ex30['q3_temp'] = f'{steady_temperature(0.3):.1f}'
+    ex30['q3_gap'] = f'{PLANT["target"] - steady_temperature(0.3):.1f}'
+    ex30['q4_temp'] = f'{steady_temperature(0.35):.1f}'
+    ex30['q4_u'] = f'{PLANT["g"] * (17.0 - PLANT["tout"]) / PLANT["qmax"]:.1f}'
+    ex30['pid_gap'] = f'{PLANT["target"] - steady_temperature(0.2):.1f}'      # deviation PID sees in case B
+
     return {
         'ex': ex, 'rows': rows, 'matrix': matrix, 'misreads': misreads,
         'tcp_req': hexs(request), 'tcp_rsp': hexs(tcp_rsp), 'tcp_rsp_neg': hexs(tcp_rsp_neg),
@@ -347,6 +444,7 @@ def build(out):
         'w_neg1': str(wneg), 'unsigned_read': f'{wneg / 10:.1f}', 'scale100': f'{w215 / 100:.2f}',
         'top_word': str(top_word), 'top_read': f'{signed(top_word) / 10:.1f}',
         'k_resolution': '0.1', 'range_lo': '-3276.8', 'range_hi': '3276.7',
+        'pa': pa, 'pid': pid_rows, 'rejected': rejected, 'ex30': ex30,
     }
 
 
@@ -368,6 +466,13 @@ def CLAIMS(values):
                                'q4_abcd', 'q4_cdab', 'q4_wire', 'q4_read', 'q5_tcp', 'q5_rtu')]
     for rust_word, py_word in ex['q7'].values():
         claims += [str(rust_word), str(py_word)]
+    for _, action, slots, active, present, _ in v['pa'][1:]:
+        claims += [f'`{action}`', f'`{slots}`', f'{present:.1f}']
+    for name, action, slots, active, present, temp in v['pid']:
+        claims += [f'`{action}`', present, temp]
+    claims += [label for label, _ in v['rejected']] + ['invalid priority or unit', 'invalid analog value']
+    e30 = v['ex30']
+    claims += e30['q1'] + [e30['q3_temp'], e30['q3_gap'], e30['q4_temp'], e30['q4_u'], f"{e30['pid_gap']} K"]
     return claims
 
 
