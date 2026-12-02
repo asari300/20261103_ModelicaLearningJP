@@ -1,0 +1,388 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 35,
+   "text": "共有は extends、差し替えは redeclare",
+   "originalText": "共有は extends、差し替えは redeclare",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 25,
+   "text": "FluidCircuit の Medium は、StaticPipe から extends をたどった先の PartialTwoPort に届く",
+   "originalText": "FluidCircuit の Medium は、StaticPipe から extends をたどった先の PartialTwoPort に届く",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 330,
+   "height": 170,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "A_name",
+   "type": "text",
+   "x": 40,
+   "y": 140,
+   "width": 330,
+   "height": 30,
+   "text": "ModelicaLearningJP",
+   "originalText": "ModelicaLearningJP",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A_body",
+   "type": "text",
+   "x": 40,
+   "y": 180,
+   "width": 330,
+   "height": 110,
+   "text": "package.mo: model 8\npackage.order: 8 行\nextends 0・partial 0・block 0\nreplaceable 1・redeclare 3",
+   "originalText": "package.mo: model 8\npackage.order: 8 行\nextends 0・partial 0・block 0\nreplaceable 1・redeclare 3",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 350,
+   "width": 330,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "B_name",
+   "type": "text",
+   "x": 40,
+   "y": 360,
+   "width": 330,
+   "height": 30,
+   "text": "FluidCircuit",
+   "originalText": "FluidCircuit",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B_body",
+   "type": "text",
+   "x": 40,
+   "y": 396,
+   "width": 330,
+   "height": 80,
+   "text": "replaceable package Medium\nredeclare × 3\n（source・sink・pipe）",
+   "originalText": "replaceable package Medium\nredeclare × 3\n（source・sink・pipe）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A_B",
+   "type": "arrow",
+   "x": 205,
+   "y": 300,
+   "width": 0,
+   "height": 50,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "C1_box",
+   "type": "rectangle",
+   "x": 560,
+   "y": 130,
+   "width": 400,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C1",
+   "type": "text",
+   "x": 560,
+   "y": 140,
+   "width": 400,
+   "height": 60,
+   "text": "StaticPipe\n（MSL、pipe の型）",
+   "originalText": "StaticPipe\n（MSL、pipe の型）",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C2_box",
+   "type": "rectangle",
+   "x": 560,
+   "y": 260,
+   "width": 400,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C2",
+   "type": "text",
+   "x": 560,
+   "y": 270,
+   "width": 400,
+   "height": 60,
+   "text": "PartialStraightPipe\n（partial）",
+   "originalText": "PartialStraightPipe\n（partial）",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C3_box",
+   "type": "rectangle",
+   "x": 560,
+   "y": 390,
+   "width": 400,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C3",
+   "type": "text",
+   "x": 560,
+   "y": 398,
+   "width": 400,
+   "height": 74,
+   "text": "PartialTwoPort（partial）\nreplaceable package Medium",
+   "originalText": "PartialTwoPort（partial）\nreplaceable package Medium",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C1_C2",
+   "type": "arrow",
+   "x": 760,
+   "y": 210,
+   "width": 0,
+   "height": 50,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "C2_C3",
+   "type": "arrow",
+   "x": 760,
+   "y": 340,
+   "width": 0,
+   "height": 50,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "l12",
+   "type": "text",
+   "x": 775,
+   "y": 224,
+   "width": 120,
+   "height": 24,
+   "text": "extends",
+   "originalText": "extends",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "l23",
+   "type": "text",
+   "x": 775,
+   "y": 354,
+   "width": 120,
+   "height": 24,
+   "text": "extends",
+   "originalText": "extends",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "B_C1",
+   "type": "arrow",
+   "x": 370,
+   "y": 400,
+   "width": 190,
+   "height": 230,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     190,
+     -230
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "lr",
+   "type": "text",
+   "x": 415,
+   "y": 372,
+   "width": 130,
+   "height": 24,
+   "text": "redeclare",
+   "originalText": "redeclare",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

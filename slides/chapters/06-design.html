@@ -1,22 +1,52 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>再利用できるモデルの設計</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>再利用できるモデルの設計</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">packageによる整理</a></li><li><a href="#slide-3">extendsと継承</a></li><li><a href="#slide-4">partialと契約</a></li><li><a href="#slide-5">replaceableとredeclare</a></li><li><a href="#slide-6">修飾</a></li><li><a href="#slide-7">実行と期待結果</a></li><li><a href="#slide-8">エラーと演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>40分。03〜04章を前提に、共通部分の抽象化と実装の置換を区別します。変更の影響範囲を説明できることが目標です。</p>
-</section><section class="slide" id="slide-2" aria-label="packageによる整理"><h2>packageによる整理</h2><p><a href="../../src/Modelica/ModelicaLearningJP/package.mo">例のpackage</a>はRCと熱容量をひとまとめにします。名前空間を分けることで同名モデルの衝突を避けやすくなります。</p>
-</section><section class="slide" id="slide-3" aria-label="extendsと継承"><h2>extendsと継承</h2><p><code>extends Base;</code> は基底クラスの定義を取り込む仕組みです。[1] 共通パラメータを一箇所に置けますが、深い継承はどこから式が来たか見えにくくします。</p>
-</section><section class="slide" id="slide-4" aria-label="partialと契約"><h2>partialと契約</h2><p><code>partial model</code> は未完成な共通定義を表します。[1] 例えば熱源の共通インターフェースを定め、具体的な熱供給式は派生側に残す設計ができます。</p>
-<pre><code class="language-mermaid">classDiagram
-  class HeatSource { +Q }
-  class ElectricHeater
-  class HeatPump
-  HeatSource &lt;|-- ElectricHeater
-  HeatSource &lt;|-- HeatPump
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>再利用できるモデルの設計</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>再利用できるモデルの設計</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: 部品に分ける単位とパッケージの構成</a></li><li><a href="#slide-3">継承: extends と partial</a></li><li><a href="#slide-4">置換: replaceable と redeclare</a></li><li><a href="#slide-5">因果のあるブロック: block・input・output</a></li><li><a href="#slide-6">パラメータの公開: parameter・既定値・final</a></li><li><a href="#slide-7">数値例 1: package.mo の中を数える</a></li><li><a href="#slide-8">数値例 2: extends の段数を数える</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li><code>package.mo</code> と <code>package.order</code> から、パッケージの構成を読める。</li>
+<li><code>extends</code> の共有と、<code>replaceable</code>・<code>redeclare</code> の差し替えを区別できる。</li>
+<li><code>block</code> と、<code>input</code>・<code>output</code> を付けた model を使い分けられる。</li>
+</ul>
+<p>前提は <a href="03-language.html">03</a> です。コネクタは <a href="04-acausal.html">04</a>、MSL の部品の地図は <a href="07-msl.html">07</a> にあります。時間は 40 分。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 部品に分ける単位とパッケージの構成"><h2>原理: 部品に分ける単位とパッケージの構成</h2><p>部品は 1 つの物理の関係ごとに分け、境はコネクタか <code>input</code>・<code>output</code> に出します。<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a> の 8 つの model は、自分の式を持つ 4 つ（<code>RC</code> など）と、MSL の部品を <code>connect</code> でつなぐ 4 つ（<code>FluidCircuit</code> など）に分かれます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル・句</th>
+<th>役割</th>
+<th>このリポジトリ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package.mo</code></td>
+<td>ディレクトリにした package の本体 [202]</td>
+<td><code>ModelicaLearningJP</code></td>
+</tr>
+<tr>
+<td><code>package.order</code></td>
+<td>中のクラスを 1 行 1 名で並べる [202]</td>
+<td>8 行</td>
+</tr>
+<tr>
+<td><code>within</code></td>
+<td>入れ物のクラスの名前。最上位は名前なし [202]</td>
+<td><code>within ;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Modelica.Mechanics.Rotational</code> は <code>within Modelica.Mechanics;</code> で始まります [202]。</p>
+</section><section class="slide" id="slide-3" aria-label="継承: extends と partial"><h2>継承: extends と partial</h2><p><code>extends</code> は基底クラスの要素を取り込み、<code>final</code> でない要素は取り込んだ側が変更できます [200]。<code>partial</code> は、そのクラスだけでは使えない基底の印です [201]。</p>
+<p>MSL の <code>StaticPipe</code> は <code>PartialStraightPipe</code> を、それは <code>PartialTwoPort</code> を <code>extends</code> します [203]。<code>PartialTwoPortTransport</code> は <code>extends PartialTwoPort(final port_a_exposesState=false, ...)</code> と、<code>final</code> で値を固定します [203]。<code>package.mo</code> は <code>extends</code> も <code>partial</code> も使いません。基底が深いと式の出どころが遠くなります。</p>
+</section><section class="slide" id="slide-4" aria-label="置換: replaceable と redeclare"><h2>置換: replaceable と redeclare</h2><p><code>replaceable</code> を付けた型や部品は、後から <code>redeclare</code> で替えられます [200]。替え先は拘束型の部分型でなければならず、<code>constrainedby</code> で書かなければ宣言した型自身が拘束型です [200]。実例は <code>FluidCircuit</code> です。</p>
+<pre><code class="language-modelica">    replaceable package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+    Modelica.Fluid.Sources.Boundary_pT source(redeclare package Medium=Medium, nPorts=1, p=200000, T=293.15);
+    Modelica.Fluid.Pipes.StaticPipe pipe(redeclare package Medium=Medium, length=10, diameter=0.05);
 </code></pre>
-<p>概念図は共通契約と二つの実装を区別します。例のpackageにはこのクラス自体は含まれません。</p>
-</section><section class="slide" id="slide-5" aria-label="replaceableとredeclare"><h2>replaceableとredeclare</h2><p><code>replaceable</code> は置換可能な型や部品を宣言し、<code>redeclare</code> はその具体型を変更します。[1] 流体の媒体選択に使える一方、インターフェースと物性の互換性を確認する必要があります。</p>
-</section><section class="slide" id="slide-6" aria-label="修飾"><h2>修飾</h2><p>インスタンス化時に <code>RC(R=2, C=1)</code> とすればパラメータを変更できます。RはΩ、CはFで、時定数RCは2秒です。基底を直接変更せず設定を切り替えられます。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 src/Python/examples/basics.py</code> で既定のR=C=1の応答を確認します。<a href="../../src/Python/examples/basics.py">コード</a>。上の修飾値は説明例で、Pythonの既定値は自動で変わりません。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>redeclare先が要求インターフェースを満たさない場合は型や制約を照合します。<a href="../../book/exercises/06.md">演習06</a>で時定数を計算し、解答を確認します。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。構文は言語仕様3.6参照、Modelicaの実行は未確認です。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>制約付きの置換と修飾の読み方</h3>
-<p>以下は構文の説明用で未実行です。<code>partial</code> の共通変数と、置換先が守るべき型を区別します。</p>
+<p><code>PartialTwoPort</code> は <code>replaceable package Medium = Modelica.Media.Interfaces.PartialMedium</code> を持ち [203]、<code>FluidCircuit</code> は自分の <code>Medium</code> を 3 つの部品へ <code>redeclare</code> します。</p>
+<pre><code class="language-mermaid">flowchart LR
+  FC[FluidCircuit の Medium] --&gt;|redeclare package| SP[StaticPipe]
+  SP --&gt;|extends| PS[PartialStraightPipe]
+  PS --&gt;|extends| TP[PartialTwoPort]
+  TP --&gt;|replaceable package| PM[PartialMedium が拘束型]
+</code></pre>
+<p>次は説明用で、実行していません。</p>
 <pre><code class="language-modelica">partial model Source
   Real q(unit=&quot;W&quot;);
 end Source;
@@ -40,5 +70,127 @@ model Variant
   Consumer c(redeclare model Heat = LargeSource);
 end Variant;
 </code></pre>
-<p><code>Consumer</code> の既定は100 W、<code>Variant</code> は200 Wの型に置き換える意図です。<code>power</code> の値だけの変更は例えば <code>SmallSource h(power=150)</code> のような部品修飾です。クラス置換と値変更は別です。制約に合わないredeclareは拒否されるので、まず基底型と名前を確認します。ソースの物理的振る舞いまで型制約が保証するわけではありません。</p>
+<p><code>Consumer</code> は 100 W、<code>Variant</code> は 200 W の意図です。</p>
+</section><section class="slide" id="slide-5" aria-label="因果のあるブロック: block・input・output"><h2>因果のあるブロック: block・input・output</h2><p><code>block</code> は model と同じですが、公開のコネクタの変数すべてに <code>input</code> か <code>output</code> を付けます [201]。向きが決まるので制御器に向きます。熱や流体の部品は非因果です（<a href="04-acausal.html">04</a>）。</p>
+<p>MSL の <code>Modelica.Blocks.Continuous.PI</code> は <code>extends Interfaces.SISO;</code> と書き、<code>SISO</code> は <code>RealInput u</code> と <code>RealOutput y</code> を持つ partial block です。<code>RealInput</code> は <code>input Real</code> のコネクタです [203]。</p>
+<p>このリポジトリの <code>ThermalPlant</code> は block でなく、model の次の宣言が FMU の入出力です（<a href="21-fmu-export.html">21</a>）。</p>
+<pre><code class="language-modelica">  input Real TEnv(unit=&quot;K&quot;) = 293.15;
+  input Real Q(unit=&quot;W&quot;) = 0;
+  output Real T(unit=&quot;K&quot;, start=T0, fixed=true);
+</code></pre>
+</section><section class="slide" id="slide-6" aria-label="パラメータの公開: parameter・既定値・final"><h2>パラメータの公開: parameter・既定値・final</h2><p><code>parameter Real R(unit=&quot;Ohm&quot;)=1;</code> の <code>=1</code> が既定値で、<code>RC(R=2, C=1)</code> と修飾すれば基底を直さずに替えられます。時定数 R×C は 2 秒です。変えさせない要素は <code>final</code> にします [200]。値の修飾（<code>SmallSource h(power=150)</code>）と型の置換（<code>redeclare model Heat = LargeSource</code>）は別の操作です。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 1: package.mo の中を数える"><h2>数値例 1: package.mo の中を数える</h2><p><code>package.mo</code> と <code>package.order</code> を数えます。</p>
+<table>
+<thead>
+<tr>
+<th>数えるもの</th>
+<th>数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package.order</code> の行と、<code>package.mo</code> の model</td>
+<td>8 と 8（並びも同じ）</td>
+</tr>
+<tr>
+<td>自分の式を持つ model と、<code>connect</code> だけの model</td>
+<td>4 と 4</td>
+</tr>
+<tr>
+<td><code>extends</code>・<code>partial</code>・<code>block</code></td>
+<td>0・0・0</td>
+</tr>
+<tr>
+<td><code>replaceable</code> と <code>redeclare</code></td>
+<td>1 と 3（すべて <code>FluidCircuit</code>）</td>
+</tr>
+<tr>
+<td><code>ThermalPlant.mo</code> の <code>input</code> と <code>output</code></td>
+<td>2 と 1</td>
+</tr>
+</tbody>
+</table>
+<p>継承は MSL の側にあります。数は <code>tests/test_ch06_package_structure.py</code> が見ます。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 2: extends の段数を数える"><h2>数値例 2: extends の段数を数える</h2><p>MSL 4.0.0 のソースで、<code>extends</code> の連なりを数えます。</p>
+<table>
+<thead>
+<tr>
+<th>部品</th>
+<th>連なり</th>
+<th>段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StaticPipe</code></td>
+<td>→ <code>PartialStraightPipe</code> → <code>PartialTwoPort</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>PI</code></td>
+<td>→ <code>SISO</code> → <code>Icons.Block</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>どちらも途中の基底は partial で、端の <code>PartialTwoPort</code> と <code>Icons.Block</code> に <code>extends</code> はありません。手元の MSL を読んで数え、同じ行を配布元でも確かめました [203]。派生ライブラリでは <code>extends</code> の先頭の名前が替わります（<a href="12-ibpsa.html">12</a>）。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">grep -nE &quot;extends|partial|replaceable|redeclare&quot; src/Modelica/ModelicaLearningJP/package.mo
+python3 src/Modelica/model_counts.py
+python3 -m unittest tests.test_ch06_package_structure -v
+</code></pre>
+<p>1 本目は <code>FluidCircuit</code> の 4 行、2 本目は式を持つ model の数、3 本目は表との一致です。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。</p>
+<table>
+<thead>
+<tr>
+<th>確かめること</th>
+<th>期待</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grep</code> の出力</td>
+<td>4 行</td>
+<td>手元で実行</td>
+</tr>
+<tr>
+<td>数値例 1 の表</td>
+<td>試験が一致を見る</td>
+<td>手元で実行（Python）</td>
+</tr>
+<tr>
+<td><code>extends</code> の連なり</td>
+<td>2 段と 2 段</td>
+<td>読んだだけ（MSL のソース）</td>
+</tr>
+<tr>
+<td><code>Source</code>・<code>Consumer</code> のスニペット</td>
+<td>動くか不明</td>
+<td>未実行</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>症状: <code>redeclare</code> が効かない。原因: 宣言に <code>replaceable</code> が無い。確認: <code>grep -n replaceable</code> です。</li>
+<li>症状: <code>redeclare</code> が拒否される。原因: 替え先が拘束型の部分型でない。確認: 拘束型と替え先の <code>extends</code> の連なりを比べます。</li>
+<li>症状: 派生側で値を変えられない。原因: 基底の <code>final</code>。確認: <code>extends</code> の修飾を見ます。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/06.md">演習 06</a> の「時定数」「数える」「修飾と置換」「block」「誤りの指摘」と発展問題。</p>
+<p>図解は <a href="../../book/figures/explainers/ch06-package-design.html">ch06-package-design.html</a>、ノートは <code>src/marimo/ch06_package_design.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>パッケージは <code>package.mo</code> と <code>package.order</code> で組み、部品は 1 つの物理の関係ごとに分けます。</li>
+<li><code>extends</code> は共有、<code>replaceable</code> と <code>redeclare</code> は差し替えです。</li>
+<li>向きを決めるなら <code>block</code> か <code>input</code>・<code>output</code> です。</li>
+</ul>
+<p>次は <a href="07-msl.html">07</a> です。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。</li>
+<li>【未確認】: <code>inner</code>・<code>outer</code>（<code>FluidCircuit</code> の <code>inner ... system</code>）。</li>
+<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（2026-12-02 UTC）。</li>
+<li>[200] <a href="https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html">Inheritance, Modification, and Redeclaration</a>（同。7.1 extends、7.2.6 final、7.3 redeclare・constrainedby。要約モデル経由）。</li>
+<li>[201] <a href="https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html">Classes, Predefined Types, and Declarations</a>（同。4.6 block、4.4.2 partial。要約モデル経由）。</li>
+<li>[202] <a href="https://specification.modelica.org/maint/3.6/packages.html">Packages</a>（同。13.4.1 package.mo・package.order、13.4.3 within。要約モデル経由）。</li>
+<li>[203] Modelica Standard Library v4.0.0（同。raw の本文を要約モデル経由で確認）: https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/ の <code>Fluid/</code>・<code>Blocks/</code>。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="05-numerics.html">前の章</a> <a href="07-msl.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

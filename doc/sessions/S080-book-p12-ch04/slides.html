@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S080 book-p12-ch04 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S080 book-p12-ch04">
+
+<section class="slide" id="S01">
+  <span class="tag">S080 · 2026-12-02 · 本編 P12</span>
+  <h1>04 章を、connect が足す式を数える章に組み直した</h1>
+  <p class="lead">potential は等しく、flow は和が 0。大きさ k の接続集合は k 本の式を足す。RCComponents の 23 本を、部品の式と接続の式に分けて数えた</p>
+  <div class="big">23 = 部品 <b>16</b> + connect <b>7</b>、熱の部品版は 12 = <b>8 + 4</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P12 のうち 04 章だけ</h1>
+  <ul>
+    <li>旧 04 章は potential と flow を 1 文ずつ述べ、3 端子の例と stream の例で終わっていた。03 章が数えた 7 本の中身と、23 の内訳が無かった</li>
+    <li>Pin と HeatPort の宣言、connect が足す式、flow の符号（部品に入る向きが正）を、実在の <code>package.mo</code> の model で示した</li>
+    <li>stream は名前だけにして 09 章へ、因果のブロックは 06 章への予告 1 文にした</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>図のモジュールは足さず、新しい試験 1 本で数を守る</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数の守り方</td><td><code>test_ch04_connection_equations.py</code> 9 件（core）</td><td>03 章の <code>model_counts.py</code> を import して接続の式を数え、読んだ部品の式の表と足して CI の 23・12 と合わせる。03 章の試験は触らない</td></tr>
+    <tr><td>内訳の根拠</td><td>MSL v4.0.0 のソース 14 ファイルを取得して読んだ</td><td>手元の omc の結果を根拠にしない（判断 1 の既定）。CI の印字（run 46891730483）と合計が合う</td></tr>
+    <tr><td>字数</td><td>3992 字（上限 4000）</td><td>4964 字から削った。数値例は 2 つ</td></tr>
+    <tr><td>ノート</td><td><code># no-mo:</code></td><td>同じモデルは CI が動かし、05・08 章のノートが照合する</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>RCComponents の内訳</td><td>変数 6+9+6+2 = 23、式 4+7+4+1 = 16 に connect 7 本（集合 2・2・3）で 23</td></tr>
+    <tr><td>HeatCapacityComponents</td><td>変数 2+6+4 = 12、式 1+4+3 = 8 に connect 4 本（集合 2・2）で 12。初期の熱は 100 W、der(T) = 0.1 K/s（手計算）</td></tr>
+    <tr><td>CI の印字</td><td>23 と 23、12 と 12（run 46891730483）</td></tr>
+    <tr><td>区分</td><td>接続の数は手元の Python。部品の式は読んだだけ。説明用のスニペットは未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>接続集合から式の数まで</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="端子をつなぐと接続集合ができ、potential の等号 k-1 本と flow の和 1 本の合計 k 本の式が足され、部品の式と合わせて model の式の数になる流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">端子と connect</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="385" y="132" text-anchor="middle">接続集合 k → k 本</text>
+    <line class="svg-line" x1="500" y1="125" x2="580" y2="125"/>
+    <rect class="svg-box-accent" x="580" y="90" width="190" height="70" rx="10"/>
+    <text class="svg-text-b" x="675" y="132" text-anchor="middle">部品の式と合計</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 04 章の行、用語 6 語、出典 [190]〜[194] を足す（<code>P12.md</code>）。<code>test_book_shape.py</code> の <code>rebuilt</code> に '04' を足す</li>
+    <li>03 章の「23 の内訳は【未確認】」は古くなった。03 章の担当か統合役が直す</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

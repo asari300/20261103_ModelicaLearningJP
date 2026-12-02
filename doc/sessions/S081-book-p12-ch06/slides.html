@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S081 book-p12-ch06 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S081 book-p12-ch06">
+
+<section class="slide" id="S01">
+  <span class="tag">S081 · 2026-12-02 · 本編 P12</span>
+  <h1>06 章を、パッケージ・継承・置換・因果の章に組み直した</h1>
+  <p class="lead">実在の <code>package.mo</code> と <code>ThermalPlant.mo</code>、MSL 4.0.0 のソースを例にして、共有と差し替えの道具を使い分ける</p>
+  <div class="big">model <b>8</b>、<code>redeclare</code> <b>3</b>、<code>extends</code> は <b>2 段</b>（MSL）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P12 のうち 06 章だけ</h1>
+  <ul>
+    <li>旧 06 章の概念図（<code>HeatSource</code> など）は <code>package.mo</code> に無いクラスで、継承と置換の実例が無かった</li>
+    <li>パッケージの構成、<code>extends</code> と <code>partial</code>、<code>replaceable</code> と <code>redeclare</code>、<code>block</code> と <code>input</code>・<code>output</code>、<code>final</code> を、実在のファイルと MSL で示した</li>
+    <li>02・04・07 章は触らない。04 章（コネクタ）と 07 章（MSL の地図）は 1 文ずつの予告にとどめた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>このリポジトリに継承は無かった。実例は MSL に置いた</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>実例</td><td><code>FluidCircuit</code>（<code>replaceable</code> 1・<code>redeclare</code> 3）、<code>ThermalPlant</code>（<code>input</code> 2・<code>output</code> 1）、MSL の <code>StaticPipe</code>・<code>PI</code></td><td><code>package.mo</code> に <code>extends</code>・<code>partial</code>・<code>block</code> は 0。継承は MSL のソースで確かめた</td></tr>
+    <tr><td>数の守り方</td><td>新しい試験 12 件（core）。図のモジュールは足さない</td><td>03 章の試験は持ち分が違うので触らない。MSL の段数は試験にしない（core に MSL が無い）</td></tr>
+    <tr><td>スニペット</td><td>説明用は <code>Source</code>・<code>Consumer</code> の 1 組と、演習の <code>Fixed</code>・<code>Try</code></td><td>判断 1 の既定で、未実行と明記</td></tr>
+    <tr><td>字数</td><td>3496 字（上限 3500）</td><td>最初の版は 4138 字で、文を削って収めた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>package.mo と package.order</td><td>model 8、8 行、並びも同じ。式を持つ 4、<code>connect</code> だけ 4</td></tr>
+    <tr><td>道具の数</td><td><code>extends</code>・<code>partial</code>・<code>block</code> は 0、<code>replaceable</code> 1、<code>redeclare</code> 3（<code>FluidCircuit</code> だけ）</td></tr>
+    <tr><td>ThermalPlant</td><td><code>input</code> 2（TEnv・Q）、<code>output</code> 1（T）。未知数 1、方程式 1</td></tr>
+    <tr><td>MSL の extends の段</td><td><code>StaticPipe</code> 2、<code>PI</code> 2。読んだだけ（手元の MSL と配布元の同じ行）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>共有と差し替えの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="FluidCircuit の Medium が redeclare で StaticPipe に渡り、StaticPipe が PartialStraightPipe を、それが PartialTwoPort を extends する流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">FluidCircuit</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">StaticPipe</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="260" height="70" rx="10"/>
+    <text class="svg-text-b" x="650" y="132" text-anchor="middle">PartialTwoPort（Medium）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 06 章の行、用語 5 語、出典 [200]〜[203]、<code>test_book_shape.py</code> の <code>rebuilt</code> に '06' を足す（<code>P12.md</code>）</li>
+    <li><code>model_counts.py</code> は <code>output</code> を未知数に数えない（03 章の持ち分）。直すかは判断待ち</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
