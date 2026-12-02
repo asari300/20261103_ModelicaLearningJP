@@ -1,6 +1,6 @@
 {
-  "git_base": "148655226acd14819c87e5d69b60f06bd2bf6eef",
-  "created_utc": "2026-12-02T11:13:24.381921+00:00",
+  "git_base": "13ac8194f294e8e9c5f23e63f5cf23064ca99e39",
+  "created_utc": "2026-12-02T11:26:58.975862+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -294,8 +294,8 @@
     },
     {
       "path": "book/chapters/01-learning-path.md",
-      "size": 2935,
-      "sha256": "82d7635c4023943a342be2516e0f89a099923a5b3aa1f666ce8ab7dda04a9f57"
+      "size": 12021,
+      "sha256": "a00192ac87455894069498b270b3ee0f1b9946a6031a1ff302f725b46e93748f"
     },
     {
       "path": "book/chapters/02-environment.md",
@@ -474,8 +474,8 @@
     },
     {
       "path": "book/exercises/01.md",
-      "size": 732,
-      "sha256": "9b2a9a08b0d2ba53771298fba72e3c4af50d259c73cdea7c5e41cfcc740df2c6"
+      "size": 4951,
+      "sha256": "9e0c0e418f57c7ee83700ab6c366d9b3b8b35faad9084b9eaa9bdab82edf9898"
     },
     {
       "path": "book/exercises/02.md",
@@ -651,6 +651,26 @@
       "path": "book/exercises/36-integrated-hvac.md",
       "size": 2487,
       "sha256": "89db1c6d403e769a6e3520f89d33edc60740ad0e350673c30d24d481fd4332e6"
+    },
+    {
+      "path": "book/figures/explainers/ch01-learning-path-diagram.svg",
+      "size": 13181,
+      "sha256": "d66b4d2fabc39c922bc660f4d1958e0e8cf9a0c78cc6aa94e803622d5c4367c9"
+    },
+    {
+      "path": "book/figures/explainers/ch01-learning-path.excalidraw",
+      "size": 8124,
+      "sha256": "1bb6059c3c04c493d92271e08d74ee1b1325e7979511bd0ec74559d5d5744ff5"
+    },
+    {
+      "path": "book/figures/explainers/ch01-learning-path.html",
+      "size": 61451,
+      "sha256": "4fde7ef18a6f4ca3639e5520962b74a3243c86507124ea4ef8d648405c82f9e7"
+    },
+    {
+      "path": "book/figures/explainers/ch01-learning-path.src.html",
+      "size": 8042,
+      "sha256": "7a48fbb1a358df27acf8d3670ddaff728e30742a60afaeabb481edb5277aa2ee"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability-diagram.svg",
@@ -1164,8 +1184,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P6.md",
-      "size": 10465,
-      "sha256": "73d56c9db77f37e789c50ca65ff9032d05fceaf0b257a9cd42146798f51a6520"
+      "size": 17103,
+      "sha256": "06b620e979a580516d0c2f9530e10fc6e90dc373fcfcdeaaca895936fe0cd65d"
     },
     {
       "path": "doc/plan/book-handoff/_TEMPLATE.md",
@@ -1179,8 +1199,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 77944,
-      "sha256": "df9ab556b42ac951f83f16b96e69210c8cf98833b51c948c8a595822aa96e34f"
+      "size": 78549,
+      "sha256": "f3f9a99f1f5de3a1e7a40ae7958204f770dce569f8cc1cdd0237b07334c97173"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1329,8 +1349,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 28010,
-      "sha256": "4e52eff031f80137339eb5de752fbe7447005103da4cf9a94aaf1cea8cca2085"
+      "size": 28789,
+      "sha256": "bd0e2ad9604d0c41bbea87f2daf8b2b5dd16c94454e5793c62a5bb5184e86fa5"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1938,6 +1958,16 @@
       "sha256": "0ac425ba60c6c19efa66735969e08d58aa592bf70c345ab34cfa1293a41fcea0"
     },
     {
+      "path": "doc/sessions/S063-book-p6-ch01/slides.html",
+      "size": 4142,
+      "sha256": "a1a2719aa6157a99d48b35f4ac44025a3f15180e291f1cdf1aa89ecc798ea003"
+    },
+    {
+      "path": "doc/sessions/S063-book-p6-ch01/\u89e3\u8aac\u66f8.md",
+      "size": 6496,
+      "sha256": "6f620ad70ae21500adaed2325bf0bb31050bf59d8eca40aeeb8cd3dcaf87d554"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2018,9 +2048,14 @@
       "sha256": "fae84f03407db8e8f06ac8d008080aba694c69a6fe3133cdd9afbe76269f670a"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S063-ch01.md",
+      "size": 2317,
+      "sha256": "447fa0e6d3a7c6f766712560bc94a6446e586afe3e2ada0f034202eebdb4ccf6"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 3411,
-      "sha256": "cb2e54f15d7d09212ffc70997a63b315071da36ed69b38dad0651bfab51b6797"
+      "size": 3564,
+      "sha256": "24e8c77d301c58cdaba11aea05af2736fdfa5901a380f379cf9343731e32a8e2"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -2368,6 +2403,11 @@
       "sha256": "b6a11b4f274d5d2e0ef93bffa7e6566c4230276cb79dd95daa24f1596d0585a8"
     },
     {
+      "path": "log/work/2026-12-02-s063-book-p6-ch01.md",
+      "size": 5309,
+      "sha256": "0357f92a1793cf484dcb3711d57568d1e70ae33537655a19d50af7a5c01fe849"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -2499,8 +2539,8 @@
     },
     {
       "path": "slides/chapters/01-learning-path.html",
-      "size": 7900,
-      "sha256": "7dde78b6dc95304f862699c850a82e494a13b3364a6369848cbe7b2b9911a421"
+      "size": 19234,
+      "sha256": "40d0eee62ec701f6e25e29af4c5ecbc835be96dfa2114098056c86285d5c2e66"
     },
     {
       "path": "slides/chapters/02-environment.html",
@@ -3254,13 +3294,18 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 6665,
-      "sha256": "825df48024daf19580bb7e19d90aac5a061c96607777eac57f49279bf9086dc7"
+      "size": 6938,
+      "sha256": "dc595153f316b670e101ac1558f694a34b7a22e7cb35f6ab67efb5a985850132"
     },
     {
       "path": "src/marimo/_common.py",
       "size": 3662,
       "sha256": "95bffd2cce768b25c65dbc81c590c496f8e3c65bd574357f06ffbf0b978aba2a"
+    },
+    {
+      "path": "src/marimo/ch01_learning_path.py",
+      "size": 7858,
+      "sha256": "99d621b7749f56889fc75d5594d71479e082f748f0813634e0eb0c0c6f472767"
     },
     {
       "path": "src/marimo/ch05_euler_stability.py",
