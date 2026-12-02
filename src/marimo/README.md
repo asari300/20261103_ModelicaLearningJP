@@ -26,6 +26,7 @@
 | [ch24_ssp_tree.py](ch24_ssp_tree.py) | [24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方](../../book/chapters/24-ssp.md)（実行できる `.mo` が無い章。`SystemStructure.ssd` を XML として読み、部品を選ぶとコネクタ・接続先・パラメータの binding が出る。`.ssp` も FMU も作らず動かさない） |
 | [ch25_cosim_step.py](ch25_cosim_step.py) | [25 協調シミュレーションの master：通信刻みと誤差、代数ループ](../../book/chapters/25-cosimulation.md)（実行できる `.mo` が無い章。玩具の 2 部分系の master と代数ループの反復の Python の計算。preCICE・OpenFOAM は動かさない） |
 | [ch26_openfoam_convergence.py](ch26_openfoam_convergence.py) | [26 OpenFOAMと熱境界](../../book/chapters/26-openfoam.md)（実行できる `.mo` が無い章。solid-slab の格子と刻みの収束の CI の記録を読み、期待される次数の線と比べる。解析解の温度分布は `check.py` の関数。OpenFOAM・preCICE は動かさない） |
+| [ch27_rumoca_decay.py](ch27_rumoca_decay.py) | [27 Rumoca：Rust 製のコンパイラで Decay を解く](../../book/chapters/27-rumoca.md)（実行できる `.mo` が無い章（`# no-mo:`）。Rumoca v0.10.4 が `Decay.mo` を解いた CI の記録（run 42466555449）の 4 行を解析解と比べ、時刻と許容差を選ぶと差と判定が出る。陽 Euler は物差し。Rumoca は動かさない） |
 | [ch17_domain_map.py](ch17_domain_map.py) | [17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](../../book/chapters/17-other-domains.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで、分野の語を選ぶとその語の件と空欄が見える表。16 章の図のモジュールの関数で計算） |
 | [ch21_fmu_export_solver.py](ch21_fmu_export_solver.py) | [21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差](../../book/chapters/21-fmu-export.md)（ThermalPlant は FMU として CI が動かすので、ノートに `.mo` のセルは置かない（`# no-mo:`）。刻みのスライダーで陽 Euler の最大差を再計算） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |

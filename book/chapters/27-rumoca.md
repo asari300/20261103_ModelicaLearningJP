@@ -1,56 +1,107 @@
-# Rumoca：Rustによる Modelica フロントエンド
+# 27 Rumoca：Rust 製のコンパイラで Decay を解く
 
 ## 学習目標・前提・時間
 
-目標：IR生成とシミュレーションを別段階として扱う。 前提：Modelica の基本式と単位。目安：45分。
+- Rumoca が `.mo` から何を出すか（solve IR とシミュレーション結果）を、段ごとに言える。
+- CI の記録の x(10) を解析解 exp(-1) と比べ、差を数で示せる。
+- 「コンパイルが通った」と「数値が合った」を別の確認として書き分けられる。
 
-## 対象と位置づけ
+前提は [03](03-language.md) の未知数と方程式の数え方、[05](05-numerics.md) の陽 Euler。時間は 45 分。次は [28](28-controls.md)。Rumoca は手元に無く（`command -v rumoca` は何も返さない）、実行は CI の記録。[23](23-rust.md) の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。
 
-CogniPilot の Rumoca は Rust 製の Modelica コンパイラで、parse、resolve、instantiate、flatten、DAE を含むパイプラインとシミュレーション・各種出力を掲げる。開発中で不具合に注意と明記する。[8] 公式READMEはコンパイル時の `--emit solve-json` と `sim` の別コマンドを示すが、これだけで全言語機能や外部ライブラリをサポートするとは言えない。[8]
+## 原理
 
-## 構成と境界
+CogniPilot の Rumoca は Rust 製の Modelica コンパイラで、Modelica のパッケージを記号的な式にして他の道具へ渡すことを目標にする [8]。段は parse、resolve、typecheck、instantiate、flatten、DAE で、DAE から solve IR（JSON）、シミュレーション、テンプレートによるコード生成が出る [8]。README は開発中でバグがあり得ると明記し、ライセンスは Apache-2.0 [8]。
+
+対象は [Decay.mo](../../src/Modelica/rumoca/Decay.mo)。`der(x) = -k*x`、k = 0.1 1/s、x(0) = 1。
+
+| 記号 | 意味 | 単位 |
+| --- | --- | --- |
+| k | 減衰率（parameter） | 1/s |
+| x、t | 状態、時刻 | -、s |
+| g | 陽 Euler の 1 ステップの倍率 | - |
+
+## 式の導出と単位の確認
+
+1. `der(x)` と `k*x` はどちらも 1/s。k t は無次元で、解は `x = exp(-k t)`。時定数 1/k は 10 s で、t = 10 s に exp(-1)。
+2. [03](03-language.md) の数え方では、未知数は x の 1 つ（k は parameter）、方程式も 1 本。solve IR の状態 1・パラメータ 1 と合う。
+3. 陽 Euler なら [05](05-numerics.md) の `g = 1 + λ dt` で、λ = -k、dt = 0.1 s から g = 0.99。
+
+## 数値例 1: Rumoca の結果と解析解
+
+CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`、許容差は既定で、101 点を書いた。t = 10 s の x は 0.36787963、exp(-1) は 0.36787944 で、差は 1.86e-7。全 101 点の最大差は 1.94e-7（基準は 1e-4）。ログに残った 4 行の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と、時間とともに大きい。最大の時刻は記録に無い【未確認】。
+
+## 数値例 2: 陽 Euler を物差しにする
+
+刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。積分法と許容差は記録に無い【未確認】。誤差を決めるのは方程式ではなく積分の方法で、[05](05-numerics.md) と同じ。
+
+## 構成図
 
 ```mermaid
 flowchart LR
-  Modelica --> parse --> flatten --> DAE
-  DAE --> IR
-  DAE --> 数値シミュレーション
+  A["Decay.mo"] --> B["parse から flatten"] --> C["DAE"]
+  C -->|"compile --emit solve-json"| D["solve IR: 状態 1、パラメータ 1"]
+  C -->|"sim --t-end 10 --dt 0.1"| E["Decay.csv: 101 点"]
+  D --> F["verify_decay.py"]
+  E --> F
+  F --> G["exp(-k t) との差 < 1e-4"]
 ```
 
-矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。
+IR を作るコマンドと積分するコマンドは別で、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。
 
-## 原理と単位
+## OpenModelica との違い（この教材でやったこと）
 
-同梱 [Decay.mo](../../src/Modelica/rumoca/Decay.mo) は dx/dt=−kx、k=0.1 [1/s]、x(0)=1 のため解析解 x=exp(−0.1t)。
+| | OpenModelica 1.27.2 | Rumoca v0.10.4 |
+| --- | --- | --- |
+| CI のジョブ | `openmodelica` | `rumoca` |
+| 入力 | 教材の 8 モデル | `Decay.mo` の 1 モデル |
+| 出力 | checkModel、simulate、FMU | solve IR、CSV |
+| 比べた相手 | 解析解、方程式版、FMU | 解析解 |
 
-## 手順と期待結果
+同じ Decay を OpenModelica では動かしておらず、2 つのコンパイラどうしは比べていない。Rumoca の 1.94e-7（Decay）と OpenModelica の 2.72e-6 V（RC、[05](05-numerics.md)）は別のモデルと許容差で、優劣は言えない。MSL などの大きなライブラリ、構文の範囲、FMU の書き出しは試しておらず【未確認】。README に対応表は無い [8]。
 
-リリース v0.10.4 の配布バイナリ（Linux x86_64、SHA-256 を固定）を取得し、`rumoca compile Decay.mo --model Decay --emit solve-json` で IR を、`rumoca sim Decay.mo --model Decay --t-end 10 --dt 0.1 -o Decay.csv` で結果を得る。ソースからのビルドは試していない。[8] 入力と実行環境は [例](../../src/Modelica/rumoca/README.md) にある。
+## 実行
 
-期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。
+```bash
+python3 src/Python/figures/fig_recorded_convergence.py
+python3 scripts/build_figures.py --check
+```
 
-## エラーと切り分け
+1 本目は `data/recorded-convergence/` に CSV 4 本と SVG 4 枚を作り、Rumoca は動かさない。2 本目は作り直した結果とバイト比較する。Rumoca の実行は CI だけで、版 v0.10.4 と SHA-256 は `.github/workflows/ci.yml` の `rumoca` ジョブが固定する。
 
-`rumoca` 不在は依存未導入。コンパイルが成功しても積分結果の一致は別に確かめる。`Decay.mo` は下の節のとおり解析解と一致した（他のモデルは未検証）。使う版のヘルプとサポート表を確認。
+## 期待結果と図の読み方
 
-## 演習とヒント
+![Rumoca の記録と陽 Euler の誤差。陽 Euler は 5e-5 から 1.8e-3 へ増え、Rumoca の 4 行は 1e-9 から 1e-7 にある](../../data/recorded-convergence/rumoca_decay.svg)
 
-t=10 s の解析値は？ IR成功だけで検証十分か。
+横軸は時刻（s）、縦軸は解析解との差の常用対数。線は陽 Euler（Python）、点はログの 4 行、破線は記録の最大差。
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/27-rumoca.md)。
+| 内容 | 区分 | 根拠 |
+| --- | --- | --- |
+| x(10)、最大差、状態数、射影の失敗 0 回 | CI で実行（既存の記録） | run 42466555449（S025） |
+| 図、陽 Euler の誤差 | 実行した（手元、Python の計算） | 図のモジュール（2026-12-03、S088） |
+| Rumoca を手元で実行 | 未実行 | 入れていない |
+| MSL、FMU、v0.11.0 | 未実行 | CI は v0.10.4 の Decay だけ |
 
-## 解答・評価基準
+## よくある誤りと切り分け
 
-exp(−1) ≈ 0.368。IR生成だけでは不十分で、積分結果と初期条件を比較する。
+- `rumoca: command not found`: 手元に無い。成功を推測せず CI の記録で確かめる。
+- IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: `verify_decay.py` の基準 2。
+- `--dt 0.1` を積分の刻みと読んだ: 出力の間隔。数値例 2 のとおり、結果は Euler の 0.1 s と合わない。
 
-## 制約と確認日
+## 演習
 
-Rumoca v0.10.4 の CLI は 2026-11-08 に CI で `Decay.mo` を実行した。Rust でのソースビルドは未実施。READMEの現状は変わり得るため版を固定し、完全な他コンパイラ代替とは扱わない。 情報確認日：2026-11-05 UTC（実行は 2026-11-08）。
+[演習 27](../exercises/27-rumoca.md)。図解は [ch27-rumoca-decay.html](../figures/explainers/ch27-rumoca-decay.html)、ノートは `src/marimo/ch27_rumoca_decay.py`。
 
-## IR と解析解を照合する順序
+## まとめと次の章
 
-`Decay.mo` の状態 x は無次元、k は 0.1 s⁻¹。読み込み成功→モデル解決→flatten→DAE生成→数値積分は別々の検証点である。[8] 生成した IR に状態・初期条件・微分方程式が存在するか確認し、次に t=0 と 10 s の結果を解析解 1 と約 0.368 に照らす。未対応構文や外部関数の失敗はエラーと版を残し、構文全体の互換性を推定しない。CI（run 42466555449、Rumoca v0.10.4）の結果は、solve IR が状態 1・パラメータ 1 を持ち、t=10 s で x = 0.3678796（解析解 0.3678794）、101 点すべてで解析解との最大差 1.9e-7（既定の許容差、基準は 1e-4）だった。
+- Rumoca は `.mo` から solve IR と CSV を出し、Decay の最大差は 1.94e-7（CI の記録）。
+- 刻み 0.1 s の陽 Euler の誤差は約 9500 倍で、積分法は記録に無い。
+- 試したのは Decay の 1 モデルだけ。
 
-## Sources
+## 制約と出典
 
-[8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca
+- 確認日: 2026-12-03。【未確認】: 最大差の時刻、積分法と許容差、MSL・構文の範囲、FMU の書き出し。
+- 版は v0.10.4（2026-11-02）に固定。v0.11.0（2026-11-30）が出ているが試していない [260]。
+- [8] Rumoca の README（v0.10.4 と main で同一）。<https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md>（2026-12-03 UTC、本文を取得）。
+- [260] Rumoca のリリース。<https://github.com/CogniPilot/rumoca/releases>（同上、版と日付）。
+
+[//]: # (chapter-type: v2)

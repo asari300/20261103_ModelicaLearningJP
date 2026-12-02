@@ -1,0 +1,305 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 20,
+   "width": 960,
+   "height": 40,
+   "text": "IR が出ることと、数値が合うことは別の確認",
+   "originalText": "IR が出ることと、数値が合うことは別の確認",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 66,
+   "width": 960,
+   "height": 30,
+   "text": "Rumoca は手元に無い。実行は CI の記録（run 42466555449）",
+   "originalText": "Rumoca は手元に無い。実行は CI の記録（run 42466555449）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "A",
+   "type": "rectangle",
+   "x": 40,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "A_t",
+   "type": "text",
+   "x": 40,
+   "y": 169.0,
+   "width": 260,
+   "height": 72,
+   "text": "Decay.mo\nder(x) = -k*x\nk = 0.1 1/s",
+   "originalText": "Decay.mo\nder(x) = -k*x\nk = 0.1 1/s",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "R",
+   "type": "rectangle",
+   "x": 390,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "R_t",
+   "type": "text",
+   "x": 390,
+   "y": 169.0,
+   "width": 260,
+   "height": 72,
+   "text": "Rumoca v0.10.4\ncompile → solve IR\nsim → CSV 101 点",
+   "originalText": "Rumoca v0.10.4\ncompile → solve IR\nsim → CSV 101 点",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "C",
+   "type": "rectangle",
+   "x": 740,
+   "y": 140,
+   "width": 260,
+   "height": 130,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "C_t",
+   "type": "text",
+   "x": 740,
+   "y": 169.0,
+   "width": 260,
+   "height": 72,
+   "text": "解析解 exp(-k t)\nと比べる\n最大差 1.94e-7",
+   "originalText": "解析解 exp(-k t)\nと比べる\n最大差 1.94e-7",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 300,
+   "y": 205,
+   "width": 90,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 650,
+   "y": 205,
+   "width": 90,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "cap1",
+   "type": "text",
+   "x": 40,
+   "y": 296,
+   "width": 960,
+   "height": 26,
+   "text": "compile は構造（状態 1、パラメータ 1）、sim は数値。確かめることも別",
+   "originalText": "compile は構造（状態 1、パラメータ 1）、sim は数値。確かめることも別",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "S1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "S1_t",
+   "type": "text",
+   "x": 40,
+   "y": 377.0,
+   "width": 300,
+   "height": 96,
+   "text": "CI で実行\nx(10) = 0.36787963\n最大差 1.94e-7\nrun 42466555449",
+   "originalText": "CI で実行\nx(10) = 0.36787963\n最大差 1.94e-7\nrun 42466555449",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "D1",
+   "type": "rectangle",
+   "x": 370,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "D1_t",
+   "type": "text",
+   "x": 370,
+   "y": 389.0,
+   "width": 300,
+   "height": 72,
+   "text": "手元の Python\n陽 Euler の線、図\nRumoca は動かさない",
+   "originalText": "手元の Python\n陽 Euler の線、図\nRumoca は動かさない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U",
+   "type": "rectangle",
+   "x": 700,
+   "y": 350,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "U_t",
+   "type": "text",
+   "x": 700,
+   "y": 377.0,
+   "width": 300,
+   "height": 96,
+   "text": "未実行\nMSL、FMU の書き出し\nv0.11.0\nOpenModelica との比較",
+   "originalText": "未実行\nMSL、FMU の書き出し\nv0.11.0\nOpenModelica との比較",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ }
+}
