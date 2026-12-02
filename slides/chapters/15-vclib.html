@@ -4,7 +4,7 @@
 <li>VCLib（動的、Modelica）と VCLibPy（定常、Python）を、配布元で確かめた事実の範囲で区別できる。</li>
 </ul>
 <p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の熱収支と、<a href="14-clara.html">14 蒸気サイクルの収支と ClaRa</a> の熱と仕事の収支。時間は 75 分。次は <a href="16-library-comparison.html">16 建築設備ライブラリ比較</a>。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>ヒートポンプは蒸発器で低温側から熱を受け取り、圧縮機で仕事を加え、凝縮器で高温側へ熱を渡す。冷媒の循環に熱が溜まらない定常では、高温側へ渡る熱は低温側から取った熱と圧縮機の仕事の和になる。COP は使った熱（暖房なら高温側へ渡した熱、冷房なら低温側から取った熱）を、投入した仕事で割った比である [23]。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>ヒートポンプは蒸発器で低温側から熱を受け取り、圧縮機で仕事を加え、凝縮器で高温側へ熱を渡す。冷媒の循環に熱が溜まらない定常では、高温側へ渡る熱は低温側から取った熱と圧縮機の仕事の和になる。COP は使った熱（暖房なら高温側へ渡した熱、冷房なら低温側から取った熱）を、投入した仕事で割った比である [60]。</p>
 <table>
 <thead>
 <tr>
@@ -53,9 +53,9 @@
 </table>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
 <li>定常のエネルギー保存を、熱と仕事の大きさで書く: <code>Q_hot = Q_cold + W_comp</code>。</li>
-<li>定義は <code>COP_h = Q_hot/W_comp</code>、<code>COP_c = Q_cold/W_comp</code>。1 を使うと <code>COP_h = COP_c + 1</code> になる [23]。</li>
+<li>定義は <code>COP_h = Q_hot/W_comp</code>、<code>COP_c = Q_cold/W_comp</code>。1 を使うと <code>COP_h = COP_c + 1</code> になる [60]。</li>
 <li>補機まで含める場合は <code>COP_sys = Q_hot/(W_comp + W_aux)</code>。「COP」の語だけでは補機の有無が決まらないので、分母に入れた電力の範囲を書く。</li>
-<li>理想（エントロピーを生まない可逆な循環）では <code>Q_hot/T_h = Q_cold/T_c</code>。<code>Q_cold = Q_hot*T_c/T_h</code> を 1 に入れると <code>W_comp = Q_hot*(T_h - T_c)/T_h</code>。よって <code>COP_h,max = T_h/(T_h - T_c)</code>、<code>COP_c,max = T_c/(T_h - T_c)</code>（カルノー COP）[23]。</li>
+<li>理想（エントロピーを生まない可逆な循環）では <code>Q_hot/T_h = Q_cold/T_c</code>。<code>Q_cold = Q_hot*T_c/T_h</code> を 1 に入れると <code>W_comp = Q_hot*(T_h - T_c)/T_h</code>。よって <code>COP_h,max = T_h/(T_h - T_c)</code>、<code>COP_c,max = T_c/(T_h - T_c)</code>（カルノー COP）[60]。</li>
 <li>実機はこれより低い。<code>eta_II = COP/COP_max</code> と置くと 1 未満の値になる。</li>
 </ol>
 <p>単位は kW/kW で無次元。4 の温度は必ず K で入れる。差 <code>T_h - T_c</code>（温度リフト）は K でも °C でも同じ値になるが、分子の T_h は絶対温度でなければならない。</p>
@@ -143,7 +143,7 @@
 </tr>
 <tr>
 <td>ライセンス</td>
-<td>リポジトリのページは BSD-3-Clause を表示する [24]。README に VCLib 個別の記載はない</td>
+<td>リポジトリのページは BSD-3-Clause を表示する [61]。README に VCLib 個別の記載はない</td>
 <td>README のバッジは BSD 3-Clause [5]</td>
 </tr>
 </tbody>
@@ -182,7 +182,7 @@ python3 -m unittest tests.test_book_figures -v
 <li>[5] <a href="https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md">VCLibPy の README</a>（確認日 2026-12-02 UTC。取得し、定常のプロセス設計、RefProp と CoolProp、BSD 3-Clause のバッジ、<code>pip install vclibpy</code> を確認。要約モデル経由）。</li>
 <li>[14] <a href="https://api.crossref.org/works/10.1002/cae.22540">VCLib の論文のメタデータ（Crossref）</a>（確認日 2026-12-02 UTC。Computer Applications in Engineering Education 30(5)、2022、論文の条件は CC BY-NC 4.0、コードは GitHub で公開との記述を確認。要約モデル経由）。</li>
 <li>[22] <a href="https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md">X-HD の README</a>（確認日 2026-12-02 UTC。取得し、動的モデル、開発中、AixLib への統合予定を確認。ライセンス・版・対応ツールの記載は無かった。要約モデル経由）。</li>
-<li>[23] <a href="https://en.wikipedia.org/wiki/Coefficient_of_performance">Coefficient of performance（Wikipedia）</a>（確認日 2026-12-02 UTC。COP の定義、<code>COP_h = COP_c + 1</code>、カルノー COP の式を確認。一般的な定義の確認で、一次の教科書ではない。補機を含むかどうかの記載は無かった。要約モデル経由）。</li>
-<li>[24] <a href="https://github.com/RWTH-EBC/X-HD">RWTH-EBC/X-HD（GitHub）</a>（確認日 2026-12-02 UTC。<code>VCLib</code> フォルダ、BSD-3-Clause license の表示、47 コミットを確認。最終更新日は読み取れなかった。要約モデル経由）。</li>
+<li>[60] <a href="https://en.wikipedia.org/wiki/Coefficient_of_performance">Coefficient of performance（Wikipedia）</a>（確認日 2026-12-02 UTC。COP の定義、<code>COP_h = COP_c + 1</code>、カルノー COP の式を確認。一般的な定義の確認で、一次の教科書ではない。補機を含むかどうかの記載は無かった。要約モデル経由）。</li>
+<li>[61] <a href="https://github.com/RWTH-EBC/X-HD">RWTH-EBC/X-HD（GitHub）</a>（確認日 2026-12-02 UTC。<code>VCLib</code> フォルダ、BSD-3-Clause license の表示、47 コミットを確認。最終更新日は読み取れなかった。要約モデル経由）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="14-clara.html">前の章</a> <a href="16-library-comparison.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

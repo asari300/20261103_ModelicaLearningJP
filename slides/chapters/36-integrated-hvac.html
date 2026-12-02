@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 1 ステップを手で計算し、残差を見る</a></li><li><a href="#slide-5">数値例 2: 6 kW では 21 °C を終日保てない</a></li><li><a href="#slide-6">数値例 3: 3 方式の 24 時間</a></li><li><a href="#slide-7">数値例 4: 熱抵抗 R を掃引する</a></li><li><a href="#slide-8">数値例 5: 目的関数 J に数値を入れる</a></li><li><a href="#slide-9">数値例 6: C 製熱 FMU の閉ループ</a></li><li><a href="#slide-10">構成図</a></li><li><a href="#slide-11">実行</a></li><li><a href="#slide-12">期待結果と図の読み方</a></li><li><a href="#slide-13">よくある誤りと切り分け</a></li><li><a href="#slide-14">BOPTEST と EnergyPlus を区別する</a></li><li><a href="#slide-15">Digital twin・SIL/HIL・QA の受渡し</a></li><li><a href="#slide-16">演習</a></li><li><a href="#slide-17">まとめと次の章</a></li><li><a href="#slide-18">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
-<li>一室の熱収支 <code>C dT/dt = (Tout-T)/R + Qint + Qheat</code> を前進オイラーで離散化し、各項が kW になることと、保存残差の定義、残差が見つけられない誤りを説明できる。</li>
+<li>一室の熱収支 <code>C dT/dt = (Tout-T)/R + Qint + Qheat</code> を陽 Euler で離散化し、各項が kW になることと、保存則の残差の定義、残差が見つけられない誤りを説明できる。</li>
 <li>熱抵抗 R を掃引して、PID・ヒステリシス・1 ステップ MPC の電力量と温度逸脱を比べ、容量の上限で方式の差が消える条件を言える。</li>
 <li>目的関数 J の重み λ で方式の順位が変わることを数値で示し、結果の区分（計算・記録の再読み・未実行）を書き分けられる。</li>
 </ul>
@@ -49,8 +49,8 @@
 <p>比べる 3 方式は同じ入力で動かす。PID は <code>extended.PID(2.0, 0.4, 0.1)</code>（出力 0〜6 kW、飽和中は積分を止める。<a href="28-controls.html">28 章</a>）。ヒステリシスは 20.5 °C 未満で 6 kW、21.5 °C を超えると 0。1 ステップ MPC は次の室温の設定値誤差の 2 乗に <code>0.002 × Qheat の 2 乗</code> を足した値を最小にし、0〜6 kW に収める。入力は乱数なしの 24 h（15 分刻みの 96 点）、初期室温 19 °C、設定 21 °C。外気は <code>5 + 4 sin(2π(t-8)/24)</code> °C、内部発熱は 8〜18 時に 1.0 kW、ほかは 0.3 kW。</p>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
 <li>室の熱収支（流入を正）: <code>C dT/dt = (Tout-T)/R + Qint + Qheat</code>。左辺は kWh/K × K/h で kW、右辺の <code>(Tout-T)/R</code> は K ÷ (K/kW) で kW。</li>
-<li>区間の初めの値で熱流を決める前進オイラー: <code>T_next = T + dt*((Tout-T)/R + Qint + Qheat)/C</code>。右辺第 2 項は h × kW ÷ (kWh/K) で K。係数 <code>dt/(RC)</code> は 0.0417 で、<code>dt &lt; 2RC = 12 h</code> なら発散しない。厳密な指数 <code>1-exp(-dt/RC)</code> との差は 2.1 %。</li>
-<li>保存残差: <code>r = C*(T_next - T) - dt*((Tout-T)/R + Qint + Qheat)</code>（kWh）。式 2 を代入すると 0 になるので、コードの値（約 5.3e-15）は丸め誤差。dt の単位や項の取り違えは見つかるが、モデルが実室と違う誤りは見つからない（0 のまま）。</li>
+<li>区間の初めの値で熱流を決める陽 Euler: <code>T_next = T + dt*((Tout-T)/R + Qint + Qheat)/C</code>。右辺第 2 項は h × kW ÷ (kWh/K) で K。係数 <code>dt/(RC)</code> は 0.0417 で、<code>dt &lt; 2RC = 12 h</code> なら発散しない。厳密な指数 <code>1-exp(-dt/RC)</code> との差は 2.1 %。</li>
+<li>保存則の残差: <code>r = C*(T_next - T) - dt*((Tout-T)/R + Qint + Qheat)</code>（kWh）。式 2 を代入すると 0 になるので、コードの値（約 5.3e-15）は丸め誤差。dt の単位や項の取り違えは見つかるが、モデルが実室と違う誤りは見つからない（0 のまま）。</li>
 <li>電力量 <code>E = Σ Qheat*dt/COP</code>（kWh）、温度逸脱 <code>Σ|e|*dt</code>（K h）、2 乗の逸脱 <code>S2 = Σ e²*dt</code>（K² h）。</li>
 </ol>
 </section><section class="slide" id="slide-4" aria-label="数値例 1: 1 ステップを手で計算し、残差を見る"><h2>数値例 1: 1 ステップを手で計算し、残差を見る</h2><p>PID の 0 h。T = 19 °C、<code>Tout = 5 + 4 sin(-2π/3) = 1.536</code> °C。損失 <code>(1.536-19)/2 = -8.732</code> kW、内部発熱 0.3 kW。e = 2 K なので、PID は P 項 <code>2.0×2 = 4.0</code> と I 項 <code>0.4×(2×0.25) = 0.2</code> を足して 4.2 kW（初回は微分項なし）。</p>
@@ -102,7 +102,7 @@
 </tr>
 </tbody>
 </table>
-<p>最大の保存残差は 3 方式とも 5.3e-15 kWh。PID は 28 章と同じ <code>extended.PID</code> で、S028 の統合で 46.63 から 46.57 kWh になった（記録は <code>doc/reports/STATUS.md</code>）。ヒステリシスの 48.00 kWh は終日 6 kW の上限そのもので、室温が 21.5 °C に届かず（最高 20.99 °C）、止まらなかった。電力量が最小の PID は逸脱が最大で、電力量だけでは快適性を評価できない。</p>
+<p>最大の保存則の残差は 3 方式とも 5.3e-15 kWh。PID は 28 章と同じ <code>extended.PID</code> で、S028 の統合で 46.63 から 46.57 kWh になった（記録は <code>doc/reports/STATUS.md</code>）。ヒステリシスの 48.00 kWh は終日 6 kW の上限そのもので、室温が 21.5 °C に届かず（最高 20.99 °C）、止まらなかった。電力量が最小の PID は逸脱が最大で、電力量だけでは快適性を評価できない。</p>
 <p>MPC の暖房は <code>Q = g(21 - free)/(g² + 0.002)</code> で決まる。<code>g = dt/C = 0.0833</code> K/kW、<code>free</code> は暖房なしの次の室温。係数は 9.32 kW/K で、<code>free</code> が 21 °C を 0.64 K 下回ると 6 kW。16.75 h は <code>free = 20.395</code> °C で 5.64 kW。28 章の MPC は候補 0/1 から選ぶ罰則なしの別物で、この章は電力の罰則つきの連続値。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 4: 熱抵抗 R を掃引する"><h2>数値例 4: 熱抵抗 R を掃引する</h2><p>R を変えて、同じ入力で 3 方式を動かした（<code>data/capstone-sweep/r_sweep.csv</code>）。電力量 kWh と逸脱 K h。</p>
 <table>
@@ -219,8 +219,8 @@
 </section><section class="slide" id="slide-9" aria-label="数値例 6: C 製熱 FMU の閉ループ"><h2>数値例 6: C 製熱 FMU の閉ループ</h2><p>独立の C 製 1R1C 熱 FMU（C = 1000 J/K、G = 10 W/K、時定数 100 s）と PID を、10 s 刻みの 360 ステップ（3600 s）で連成した記録を読む。外気 283.15 K、目標 295.15 K、加熱は 100 W 上限。終点は 293.051902 K、加熱電力量は 354647.194924 J（2026-11-06 の実行の記録）。</p>
 <ul>
 <li>100 W 上限の定常は <code>283.15 + 100/10 = 293.15</code> K で、目標 295.15 K に 2.098 K 届かない。終点が上限より 0.098 K 低いのは、PID の出力が 99.02 W だから。</li>
-<li>FMU は保持した入力で指数の厳密更新をする。最初の 1 ステップは 291.15 K から 291.169033 K（増分 0.019033 K）。同じ式を前進オイラーで解くと 291.170000 K（増分 0.020000 K）で、<code>dt/τ = 0.1</code> では差が約 5 % ある。</li>
-<li>発熱 354647 J のうち蓄熱は 1902 J で、残りは外気へ逃げる。台形則の保存残差は -2 J（蓄熱の -0.08 %）。</li>
+<li>FMU は保持した入力で指数の厳密更新をする。最初の 1 ステップは 291.15 K から 291.169033 K（増分 0.019033 K）。同じ式を陽 Euler で解くと 291.170000 K（増分 0.020000 K）で、<code>dt/τ = 0.1</code> では差が約 5 % ある。</li>
+<li>発熱 354647 J のうち蓄熱は 1902 J で、残りは外気へ逃げる。台形則による保存則の残差は -2 J（蓄熱の -0.08 %）。</li>
 </ul>
 <p>区分は記録した CSV の再読み。今回 FMU は実行していない。OpenModelica 生成の FMU、冷凍サイクル、実建物、HIL、BOPTEST の検証ではない。</p>
 </section><section class="slide" id="slide-10" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
@@ -230,7 +230,7 @@
   Room --&gt;|T| Ctl
   HP --&gt;|Qheat 割る COP| Elec[&quot;電力量 E&quot;]
   Room --&gt; Dev[&quot;逸脱 K h&quot;]
-  Room --&gt; Res[&quot;保存残差 kWh&quot;]
+  Room --&gt; Res[&quot;保存則の残差 kWh&quot;]
   Elec --&gt; J[&quot;J = p E + λ S2&quot;]
   Dev --&gt; J
 </code></pre>
@@ -266,7 +266,7 @@ python3 src/Python/figures/fig_capstone_sweep.py
 <li>確認日: 2026-12-02。</li>
 <li>理想化: 一室 1 点、顕熱のみ、固定 COP=3、外気と内部発熱は与えた関数、3 方式は同一入力。乱数は使わない。価格 30 円/kWh と λ は仮定。</li>
 <li>数値は <code>src/Python/examples/hvac_capstone.py</code>（読むだけ）と <code>src/Python/figures/fig_capstone_sweep.py</code> の計算（手元で実行）。熱 FMU の数値は <code>data/thermal-native/</code> の記録（2026-11-06）の再読みで、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>と<a href="../../src/C/thermal-fmu/README.md">手順・式</a>にある。</li>
-<li>未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL、OpenModelica 生成の FMU の比較。CI の結果は無い（この章は Modelica を実行しない）。</li>
+<li>未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL。OpenModelica 生成の FMU（<code>ThermalPlant</code>）との閉ループの比較は、この章では実行していないが、CI で実行済み（S016、run 42460560782。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。記録は <code>doc/reports/STATUS.md</code>）。この章は Modelica を実行しない。</li>
 <li>[1] <a href="https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md">Buildings（Modelica Buildings Library の README）</a>（確認日 2026-12-02 UTC。Spawn による EnergyPlus との実行時の結合を述べる。要約モデル経由）。</li>
 <li>[9] <a href="https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md">BOPTEST（README）</a>（確認日 2026-12-02 UTC。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。要約モデル経由）。</li>
 <li>[15] <a href="https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn">Spawn of EnergyPlus（米国エネルギー省）</a>（確認日 2026-12-02 UTC。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。要約モデル経由）。</li>
