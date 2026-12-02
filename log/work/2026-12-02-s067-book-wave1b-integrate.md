@@ -43,7 +43,7 @@
 - 手元で実行: `mise run marimo:check`（`.venv-marimo` を作った）。11 本すべて `ran`。
 - HTTP の状態だけ確認: `sources-book.json` の 26 件 + 番号なし 2 件に GET。24 件 + 2 件が 200、[54] が 403、[56] が 503。内容は確かめていない。
 - 未実行: `mise run check` の全体、`mise run lang:test`、CI、OpenModelica、実機、外部モデルのレビュー。
-- CI の結果: S064 は run 46874947434（main 70f05fc）。結果は【親が記入】
+- CI の結果: S064 は run 46874947434（main 70f05fc）。結果はrun 46874947434（main 70f05fc、S064 まで）と run 46875450352（main 56a2fc0、S065・S066）は、どちらも 13 ジョブすべて成功（2026-12-02、親が `gh run view` で確認）
 
 ## 残したこと
 
