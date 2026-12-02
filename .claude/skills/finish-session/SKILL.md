@@ -18,7 +18,7 @@ uptime                                                   # load average が 10 �
 mise run check                                           # core・静的検査・伏せ字の規則。件数（PASS/FAIL/SKIP）を作業記録へ
 mise run lang:test                                       # src/{Julia,Zig,Go,Elixir,Gleam} を触ったら
 .venv/bin/python scripts/validate_all.py --group fmi     # FMI / C の FMU を触ったら
-.venv/bin/python scripts/build_slides.py                 # book/ を触ったら（36 章 426 枚）
+.venv/bin/python scripts/build_slides.py                 # book/ を触ったら（36 章 429 枚）
 .venv/bin/python scripts/build_catalog.py build          # catalog/ を触ったら
 .venv/bin/python scripts/validate_repository.py          # 0 errors
 ```
