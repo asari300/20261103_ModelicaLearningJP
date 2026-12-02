@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S086 book-wave2-integrate — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S086 book-wave2-integrate">
+
+<section class="slide" id="S01">
+  <span class="tag">S086 · 2026-12-02 · 本編 第 2 波の統合</span>
+  <h1>第 2 波（17 章）の統合</h1>
+  <p class="lead">出典 84 件を番号を振り直さずに登録し、用語は 69 件を足し、01 章の章の地図を 27 章にして、未確認 42 件と判断待ちを 1 つの表にした。</p>
+  <div class="big">章の本文の<b>意味と数値は変えず</b>、番号の登録・表記・事実の食い違いだけを直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>P8〜P12 の引き継ぎ 9 本の出典・用語・未確認を集める</li>
+    <li>本文が使う番号を全部洗い、同じ文書の相互の注記を付ける</li>
+    <li>01 章の地図、`book/index.md`、試験の一覧を 17 章に合わせる</li>
+    <li>判断待ちは質問せず、既定つきで群 a〜m の表にする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>出典の番号は振り直さない</h1>
+  <table>
+    <tr><th>見つけたもの</th><th>扱い</th></tr>
+    <tr><td>衝突（同じ番号が別の出典）</td><td>0 件。番号はそのまま登録</td></tr>
+    <tr><td>同じ文書を別の番号で引く</td><td>16 組に相互の注記</td></tr>
+    <tr><td>旧番号 [23]〜[27]（17 章）</td><td>references.md に載せた</td></tr>
+    <tr><td>演習 07 の URL（[219]）</td><td>[219] に登録し、演習を直した</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>表記と事実の食い違い</h1>
+  <table>
+    <tr><th>項目</th><th>直し</th></tr>
+    <tr><td>陽的 Euler（26）・前進 Euler（9）</td><td>陽 Euler に</td></tr>
+    <tr><td>熱貫流・共同シミュレーション</td><td>熱コンダクタンス・協調シミュレーション</td></tr>
+    <tr><td>book/index.md の 20・21 章の重複</td><td>旧い 2 行を消した</td></tr>
+    <tr><td>03 章の「23 の内訳」、25 章の熱 FMU の能力</td><td>04 章・20 章へのリンクに</td></tr>
+    <tr><td>README の道具・タスク・CI</td><td>mise.toml と ci.yml に合わせた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>集めて、分けた</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="引き継ぎから 3 つの成果物へ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">P8〜P12 の引き継ぎ</text>
+    <line class="svg-line" x1="230" y1="130" x2="330" y2="130"/>
+    <rect class="svg-box" x="330" y="20" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="450" y="56" text-anchor="middle">出典 84 件</text>
+    <rect class="svg-box" x="330" y="100" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="450" y="136" text-anchor="middle">用語 69 件</text>
+    <rect class="svg-box" x="330" y="180" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="450" y="216" text-anchor="middle">未確認 42 件と判断待ち</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>検査</h1>
+  <pre><code>python3 scripts/build_figures.py --check
+.venv/bin/python scripts/build_slides.py
+mise run explainers:build
+.venv/bin/python scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">84</span><span class="l">出典</span></div>
+    <div class="kpi"><span class="n">69</span><span class="l">用語</span></div>
+    <div class="kpi"><span class="n">42</span><span class="l">未確認</span></div>
+    <div class="kpi"><span class="n">467</span><span class="l">スライド</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>判断待ち（群 j MSL の版、群 k 字数、群 d カタログ）をユーザーに</li>
+    <li>07 章の「23 の内訳」を 04 章へのリンクに直す</li>
+    <li>第 3 波: S084（26 章）・S085（23 章）のあと、地図に足す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

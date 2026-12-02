@@ -97,7 +97,7 @@ def _(base, mo):
 
     - **Model Exchange**: FMU が導関数を差し出し、積分は使う側のソルバ。疑似コードの 1 刻みは {base["me_calls"]} 回の呼び出し。
     - **Co-Simulation**: FMU がソルバを持ち、使う側は `fmi2DoStep` で進める。1 つの FMU に {base["cs_calls"]} 回。
-    - {base["me_calls"]} は前進 Euler・イベント無しの例の値で、ソルバが変われば変わる。
+    - {base["me_calls"]} は陽 Euler・イベント無しの例の値で、ソルバが変われば変わる。
     """)
     return
 
@@ -180,7 +180,7 @@ def _(mo):
         options={"Model Exchange": "me", "Co-Simulation": "cs"}, value="Model Exchange", label="インターフェース",
     )
     mo.vstack([
-        mo.md("## 対話 2: ME と CS を切り替える\n\nFMI 2.0.5 の疑似コード（前進 Euler、イベント無し）の 1 刻みの呼び出しを、順に並べる。"),
+        mo.md("## 対話 2: ME と CS を切り替える\n\nFMI 2.0.5 の疑似コード（陽 Euler、イベント無し）の 1 刻みの呼び出しを、順に並べる。"),
         kind,
     ])
     return (kind,)

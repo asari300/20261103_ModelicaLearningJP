@@ -174,8 +174,9 @@ class ShapeTest(unittest.TestCase):
         self.assertGreaterEqual(checked, 1)
 
     def test_rebuilt_chapters_keep_the_marker(self):
-        # 第 1b 波（S050〜S064）で組み直した 11 章と、第 2 波の 11・29 章（S065・S066）。マーカーを失うと上の検査から外れるので、名前で固定する。第 2 波の残りは足す。
-        rebuilt = ('01', '05', '08', '09', '10', '11', '14', '15', '28', '29', '32', '33', '36')
+        # 第 1b 波（S050〜S064）で組み直した 11 章と、第 2 波（S065〜S083）で組み直した 16 章。マーカーを失うと上の検査から外れるので、名前で固定する。第 3 波の章（23・26 など）は足す。
+        rebuilt = ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17',
+                   '20', '21', '22', '25', '28', '29', '30', '31', '32', '33', '36')
         for number in rebuilt:
             [path] = sorted((ROOT / 'book/chapters').glob(f'{number}-*.md'))
             self.assertIn(MARKER, path.read_text(encoding='utf-8'), path.name)

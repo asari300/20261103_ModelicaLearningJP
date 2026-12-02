@@ -1,0 +1,5 @@
+seq,zip_entry,kind,bytes_in_repo,spec_rule,in_repo
+1,SystemStructure.ssd,ssd,1212,MUST,yes
+2,resources/Feedthrough.fmu,fmu,,MAY,"no (fetched, SHA-256 pinned)"
+3,resources/parameters.ssv,ssv,298,MAY,yes
+4,resources/mapping.ssm,ssm,249,MAY,yes
