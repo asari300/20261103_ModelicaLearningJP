@@ -1,6 +1,6 @@
 {
-  "git_base": "9b3a7985ae07535ebbc177098e60547b406f3d24",
-  "created_utc": "2026-12-02T10:49:15.476182+00:00",
+  "git_base": "0a722ab28d6e90a8b83dc373f1285f674b9bfd20",
+  "created_utc": "2026-12-02T11:12:39.398596+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 27175,
-      "sha256": "5ac7b090f2ae3c85507ad8e40cf638057c698955a3c5e7b443c10275e055f7ce"
+      "size": 29025,
+      "sha256": "96fe2a5cdc288cb3b057af7e5b3a76569e404d2ca8b8a54beb620d21ec0402c8"
     },
     {
       "path": ".gitignore",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 12929,
-      "sha256": "797486c0096c415d99050b75772e1334271387f0433b644ee9c62d001fb34d07"
+      "size": 13321,
+      "sha256": "c820f102e764c0d0c51e50c39a7fef7cc81ae767780623c53ff47ece846016ad"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -1134,8 +1134,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 75334,
-      "sha256": "e12eb19bd4a12922c0aceeef33d62e102e7dffc8b5cf1da8268cf8491845647c"
+      "size": 76568,
+      "sha256": "52a59a8c826fe15ac406f044fdf3d13b1e74c56013a2a5b31cf8ff65c0e3e622"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1284,8 +1284,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 26485,
-      "sha256": "fe8d5f4c1c6aa6cd3e8da187e1323e5c7f0c7753ed5527a960edc9d550683016"
+      "size": 27256,
+      "sha256": "4117ff179d1ce0014c57f69a76c3bc9a3ad143aed280562cbe1ad0712d9f978e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1873,6 +1873,16 @@
       "sha256": "d70f2061f7e2d8de6888b389fa429b8b70b6e328af689b40a47b33077636f80d"
     },
     {
+      "path": "doc/sessions/S060-ci-openfoam-cache/slides.html",
+      "size": 4319,
+      "sha256": "9aa311dd2b829237be50e6c6f015129a32a025b3745723ef7c8ff0986e3190e3"
+    },
+    {
+      "path": "doc/sessions/S060-ci-openfoam-cache/\u89e3\u8aac\u66f8.md",
+      "size": 11675,
+      "sha256": "0ac425ba60c6c19efa66735969e08d58aa592bf70c345ab34cfa1293a41fcea0"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2288,6 +2298,11 @@
       "sha256": "c2f3fc734ff400ccd99922604e876c6f26bf307486f36b036904768632241628"
     },
     {
+      "path": "log/work/2026-12-02-s060-ci-openfoam-cache.md",
+      "size": 2544,
+      "sha256": "b6a11b4f274d5d2e0ef93bffa7e6566c4230276cb79dd95daa24f1596d0585a8"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -2319,8 +2334,8 @@
     },
     {
       "path": "scripts/apt-install.sh",
-      "size": 3063,
-      "sha256": "9a312b81e6a7af45d1e94a4e483ee3ae986ce12c47262540f7c9b0f32dd7ef3a"
+      "size": 3425,
+      "sha256": "2399cc0143d5633d0ec77ee83e4cd5c858ab6fcbd0d55a74f9dc2b9a28fc6a80"
     },
     {
       "path": "scripts/build_catalog.py",
@@ -2341,6 +2356,11 @@
       "path": "scripts/environment.py",
       "size": 1404,
       "sha256": "37db0b761b2b7729dee627522f95a0977145ebe7aae4190e9561775f4af09b61"
+    },
+    {
+      "path": "scripts/esi-deb-cache.sh",
+      "size": 2892,
+      "sha256": "e8bdad9a0ecd0d0f1188bd110fb610c525d7902d36e91bdbe687bff5b41819ef"
     },
     {
       "path": "scripts/explainers.sh",
@@ -3249,8 +3269,8 @@
     },
     {
       "path": "tests/test_ci_workflow.py",
-      "size": 13990,
-      "sha256": "cfe8cddd62d9ad999a93ca471bba13e44e31a067f98ddde4f63893710344a12f"
+      "size": 22294,
+      "sha256": "92c88a6e2bb4c638d4dada41e7064a661e9a57b17baf1c5f40dd343f707d5f4f"
     },
     {
       "path": "tests/test_controls_extended.py",
