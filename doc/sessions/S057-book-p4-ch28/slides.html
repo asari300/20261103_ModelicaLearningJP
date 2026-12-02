@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S057 book-p4-ch28 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S057 book-p4-ch28">
+
+<section class="slide" id="S01">
+  <span class="tag">S057 · 2026-12-02 · 本編 P4</span>
+  <h1>28 章を、同一プラントでの制御の比較に組み直した</h1>
+  <p class="lead">5 件の試験を読むだけだった章を、式・数値例・図・演習・ノート・図解のそろった型にした。P4 はこれで揃った</p>
+  <div class="big">P 制御は <b>2.143 K</b> の偏差を残し、積分を止めない PID は <b>7.95 K</b> 行き過ぎる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P4 の 28 章の分</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。PID の離散形、P 制御の定常偏差、飽和と積分、オンオフの切替回数、1 ステップ MPC</li>
+    <li>演習 28 を 6 問に。図のモジュール <code>fig_controls_step.py</code> と CSV 8 本・SVG 2 枚</li>
+    <li>marimo ノートと図解 HTML、Excalidraw を 1 組ずつ。スライドの枚数の記載を 397 に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>制御則は書き直さず、プラントは 10 章と同じにする</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>プラント</td><td>10 章の RoomControl と同じ一室。<code>fig_room_control</code> の定数との一致を <code>build</code> が確かめる</td><td>章をまたいで数値が合う（切替 127 回との関係）</td></tr>
+    <tr><td>制御則</td><td><code>extended.py</code> の PID・Thermostat・mpc を import。止めない PID だけ <code>PlainPID</code> として図のモジュール内に置く</td><td>既存のコードを変えない。飽和しない間は一致することを <code>build</code> が確かめる</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>）</td><td>制御則は Python。室モデルの <code>.mo</code> は 10 章のノートにあり、二重の照合になる</td></tr>
+    <tr><td>出典</td><td>Wikipedia の 3 記事（要旨のみ）。教科書 PDF は【未確認】</td><td>PDF の本文を抽出できなかった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>17 °C から 20 °C、外気 5 °C、24 時間</h1>
+  <table>
+    <tr><th>方式</th><th>偏差の積分 K h</th><th>切替</th></tr>
+    <tr><td>P（Kp = 0.2）</td><td>51.77（偏差 2.143 K）</td><td>0</td></tr>
+    <tr><td>PI（Ki = 2e-4）</td><td>1.69（行き過ぎ 0.63 K）</td><td>0</td></tr>
+    <tr><td>サーモスタット ±0.5 K</td><td>6.73</td><td>124（刻み 1 s なら 127）</td></tr>
+    <tr><td>1 ステップ MPC</td><td>0.92</td><td>8457</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="P 制御の定常偏差から、積分と飽和、切替を経て、同一プラントの比較へ進む流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">P の偏差</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">積分と飽和</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">切替と比較</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>P5（33 章、検証・推定）。制御は 28 章に揃った</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+    <li>CI の結果は作業記録に書く</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

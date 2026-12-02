@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>P 制御の偏差と積分の溜まり</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.mid { fill: var(--accent); }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較</p>
+    <h1>P だけでは 20 °C に届かない。積分は偏差を消すが、止めずに溜めると行き過ぎる</h1>
+    <p class="lead">暖房の出力が <b>偏差に比例</b>するだけの P 制御は、偏差が 0 だと出力も 0 になるので、必要な出力を出すために偏差が残る。積分を足すと偏差は 0 になるが、出力の上限で張り付いている間も積分を溜めると、あとで大きく行き過ぎる。</p>
+  </header>
+
+  <figure id="fig-offset">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 392" aria-label="目標 20 度に対し、Kp 0.2 の P 制御は 17.86 度で止まり、差は 2.143 K。必要な出力 0.5 に対し P の出力は 0.429。外気は 5 度。">
+      <path class="ve-axis" d="M180 35V350"/>
+      <circle class="dot mid" cx="180" cy="35" r="6"/>
+      <circle class="dot" cx="180" cy="80" r="6"/>
+      <circle class="dot" cx="180" cy="350" r="6"/>
+      <text class="ve-tag key" x="168" y="39" text-anchor="end">目標 20 °C</text>
+      <text class="ve-tag" x="168" y="84" text-anchor="end">止まる点 17.86 °C</text>
+      <text class="ve-tag" x="168" y="354" text-anchor="end">外気 5 °C</text>
+      <g class="ve-dim is-key"><path class="ext" d="M190 35H236M190 80H236"/><path class="ln" d="M226 35V80M222 41l4-6 4 6M222 74l4 6 4-6"/><text x="278" y="62">2.143 K</text></g>
+      <text class="ve-tag" x="168" y="170" text-anchor="end">必要な u = 0.5</text>
+      <text class="ve-tag key" x="168" y="198" text-anchor="end">P の出力 u = 0.429</text>
+      <text class="ve-tag" x="10" y="382">室温。縮尺は 1 K = 21 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>偏差は <code>(r - Tout)/(1 + Kp*Qmax/G)</code> = 15/7 = 2.143 K。Kp を 0.5 にすると 0.938 K、1.0 で 0.484 K に減るが、0 にはならない。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">飽和と積分</p>
+    <h2>5 °C の冷えた部屋からの立ち上がりで、積分を止めない PID は 8 K 近く行き過ぎる</h2>
+    <figure id="fig-windup">
+      <div class="frame">
+        <ve-bars unit="K" max="8" label="目標 20 度を超えた量は、積分を止める PID で 0.77 K、止めない PID で 7.95 K"><ve-bar value="0.77">止める</ve-bar><ve-bar value="7.95" hot>止めない</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>同じゲイン（Kp = 0.2、Ki = 2e-4）で、積分を止める条件があるかどうかだけが違う。止めない方は、20 °C に着いた時点で積分項が 9.2（出力の上限 1 の 9 倍）あり、出力が 14400 s のあいだ全開のまま。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">切替</p>
+    <h2>サーモスタットの切替は半幅に反比例し、切替の罰則が無い MPC は 1 刻みごとに切り替える</h2>
+    <figure id="fig-switch">
+      <div class="frame">
+        <ve-bars unit="回" max="250" label="サーモスタットの 24 時間の切替回数は、半幅 0.25 K で 242、0.5 K で 124、1 K で 63、2 K で 31"><ve-bar value="242">0.25 K</ve-bar><ve-bar value="124" hot>0.5 K</ve-bar><ve-bar value="63">1 K</ve-bar><ve-bar value="31">2 K</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>半幅を半分にすると回数はほぼ 2 倍。刻み 10 s で数えた値で、連続の解（10 章）は半幅 0.5 K で 127 回。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">1 ステップ MPC、刻み 10 s（実効の半幅 0.015 K）</span><span class="val">8457<span class="unit">回</span></span></div>
+      <div class="kpi"><span class="ve-label">同じ MPC、刻み 60 s（実効の半幅 0.090 K）</span><span class="val">1409<span class="unit">回</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、与えた一室の Python の計算だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>偏差 2.143 K、行き過ぎ 0.63 K と 7.95 K、切替 124 回と 8457 回</td><td>Python の計算（手元で実行）。前進オイラー、刻み 10 s</td></tr>
+        <tr><td>切替 127 回（連続の解）</td><td>10 章の記録の転記（STATUS.md、S012）。この章の実行ではない</td></tr>
+        <tr><td>Kp、Ki、半幅</td><td>与えた値。チューニングの結果ではない</td></tr>
+        <tr><td>Modelica・実機</td><td>この章では実行していない。室モデルの Modelica 版は 10 章のノート</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>4 方式の結果を 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch28-controls-step-diagram.svg" width="968" height="630" alt="同じ一室で、P は偏差 2.143 K、PI は行き過ぎ 0.63 K、サーモスタットは 124 回切替、1 ステップ MPC は 8457 回切替の図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch28-controls-step.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/28-controls.md">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a>。演習: <a href="../../exercises/28-controls.md">演習 28</a>。ノート: <code>src/marimo/ch28_controls_step.py</code>。数値は本文と <code>src/Python/figures/fig_controls_step.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

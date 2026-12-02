@@ -46,7 +46,7 @@
 
 ## 制御・検証・運用
 
-28. [制御設計](chapters/28-controls.md)
+28. [PID・オンオフ・1 ステップ MPC：同一プラントでの比較](chapters/28-controls.md)
 29. [Modbus連携](chapters/29-modbus.md)
 30. [BACnet連携](chapters/30-bacnet.md)
 31. [KNX連携](chapters/31-knx.md)
