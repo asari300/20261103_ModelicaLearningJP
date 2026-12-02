@@ -1,6 +1,6 @@
 {
-  "git_base": "156232bec99ca766702a8b7ea138edf763fd6079",
-  "created_utc": "2026-12-02T08:27:33.951725+00:00",
+  "git_base": "4df96fe253398c625634e318bcac693bc9b29d24",
+  "created_utc": "2026-12-02T08:55:23.743852+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -239,8 +239,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 25930,
-      "sha256": "79731eb2fc3e3320177cbbdae0514977a9ebf700c82d2ed14e8a787629d330b3"
+      "size": 27175,
+      "sha256": "5ac7b090f2ae3c85507ad8e40cf638057c698955a3c5e7b443c10275e055f7ce"
     },
     {
       "path": ".gitignore",
@@ -249,8 +249,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 12281,
-      "sha256": "a9a4fce50f3bbaba6749130b6855ab5f023dcd0151f1103e5eb7de7a55dabe0b"
+      "size": 12307,
+      "sha256": "61baa9801ee413900dacf1cd0d522db56ff3b3cffde6a7b180fabf42fdc61580"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -274,13 +274,13 @@
     },
     {
       "path": "README.md",
-      "size": 30878,
-      "sha256": "dd396f1a57c88956faf362e5aac70f9473c2008a646e4af67d3ceafd28f94633"
+      "size": 31276,
+      "sha256": "70bd5cf481ca5e0db93153c3455ad2813ff9f83a17c07e7041756e831f27c530"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 6340,
-      "sha256": "a64584bc5045cd7b02829d174102d2dc7e4690d64cedd08db11f6b45a569b337"
+      "size": 6773,
+      "sha256": "076b79e6e8cd46c3821602ae69ddae69a7f7ab37a3af70862cd4b1d87caae359"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -324,13 +324,13 @@
     },
     {
       "path": "book/chapters/09-fluid-media.md",
-      "size": 10452,
-      "sha256": "8de977385959a6764b1f76079c448ff4cba2070bc9513abebd1ebee7b55c1ad6"
+      "size": 10697,
+      "sha256": "cd58a962db41a44e2d13e470032ea421072bf94e6e151fe1b6948b078c1a875e"
     },
     {
       "path": "book/chapters/10-building-thermal.md",
-      "size": 7541,
-      "sha256": "7a2f02fe901edfc5226e6bed577026a0f1573f3f846956c42dbac4a45979115a"
+      "size": 7795,
+      "sha256": "e117f4f8925470490ec423c16fb0be94dc044b65387c68603f87a7857f43d4a3"
     },
     {
       "path": "book/chapters/11-buildings.md",
@@ -643,6 +643,16 @@
       "sha256": "89db1c6d403e769a6e3520f89d33edc60740ad0e350673c30d24d481fd4332e6"
     },
     {
+      "path": "book/figures/explainers/ch09-pipe-flow.html",
+      "size": 10977,
+      "sha256": "32f69f4df37ebce78da0ae07742c119cee6357fe6b903aa865324bdd2e2c2d47"
+    },
+    {
+      "path": "book/figures/explainers/ch10-room-control.html",
+      "size": 9915,
+      "sha256": "8fec99aacc367c1218f18b9b31abc4777f4c9cd58eec6583a6dd154d0a9702d8"
+    },
+    {
       "path": "book/glossary.md",
       "size": 1651,
       "sha256": "9092da47f20c743b7a281d61a0077d95d70d1162371b81981df4f9d7af6217c2"
@@ -814,8 +824,8 @@
     },
     {
       "path": "doc/plan/book-chapter-template.md",
-      "size": 6627,
-      "sha256": "bced97e1e5cca1748142f2c1d11c02681477b2217e08b4c6f7b211e49651a257"
+      "size": 7606,
+      "sha256": "a8866b7cfca5b4e0242ce46063669dc625233250fdc53e7cd349e7ceff6290aa"
     },
     {
       "path": "doc/plan/book-handoff/P1.md",
@@ -829,18 +839,18 @@
     },
     {
       "path": "doc/plan/book-handoff/_TEMPLATE.md",
-      "size": 1241,
-      "sha256": "f7d0aa6096171c818b0777f7b8a3070c8b2e0ca37e744c8209c17658609096cf"
+      "size": 1552,
+      "sha256": "4a8871782e8a9194a20dcd7e13c5cd43d07f73bbef446b0ab3e2b1199d4e60a5"
     },
     {
       "path": "doc/plan/book.md",
-      "size": 65340,
-      "sha256": "6cd8d82c8fcf0ff047bffaab5acdba2a032ce3aa833336440ff76d723e0e61c6"
+      "size": 66961,
+      "sha256": "bf283f571a7fe1d4dcf2d8e5ce8003b632f88a5f165c4d364cb43ce9088366af"
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 66324,
-      "sha256": "520c539018f59f27723edb3608de478706f740a6c2bd7638cb35648d9133e658"
+      "size": 68141,
+      "sha256": "26de5946b2119c9f07379832520f5b7dbcb6bb679924569b4fa5e8f23de5a587"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -989,8 +999,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 22463,
-      "sha256": "2b2c15e27fe90de3f2bd0659c113c70e72e706dc96eb5df110c1d90afe116769"
+      "size": 23057,
+      "sha256": "42988146e08131b97c0c1c12d99efe019281ff1b8fb716072fb7da4052803ddd"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1518,6 +1528,16 @@
       "sha256": "318bdc122fdf69f563aa3d3df10815817d31101d9f574916fa55baa379d8a6a9"
     },
     {
+      "path": "doc/sessions/S053-marimo-skeleton/slides.html",
+      "size": 3780,
+      "sha256": "849e5363e481ac104121af2b7373e3baa66cde06d1eeed3ceefeaa8a7eb2597c"
+    },
+    {
+      "path": "doc/sessions/S053-marimo-skeleton/\u89e3\u8aac\u66f8.md",
+      "size": 8051,
+      "sha256": "cfe51b3ebee71042bd9208b4aaf928f9bb6a8c613ed76d65b57b696223cac8fc"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1883,6 +1903,11 @@
       "sha256": "fc77153f64be68bdcc2d1eaf332911080f205bf93b69c6c520c0154f3805bd1b"
     },
     {
+      "path": "log/work/2026-12-02-s053-marimo-skeleton.md",
+      "size": 4975,
+      "sha256": "de52a91d0fcf20991933c3d745da1b31a0090de229ca5ba85ab502202bdf6dff"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -1894,8 +1919,8 @@
     },
     {
       "path": "mise.toml",
-      "size": 3214,
-      "sha256": "23f3a3df270b13914268a832b248639d4f386e7939bfc98114e7ec3ea7729c22"
+      "size": 3634,
+      "sha256": "4146fe884bba4b9641835fe1311d999677a2e88c25ce503a54f021d14ab2af4a"
     },
     {
       "path": "requirements-browser.txt",
@@ -1906,6 +1931,11 @@
       "path": "requirements-fmi.txt",
       "size": 342,
       "sha256": "db4738375121090e19f31cd15cc8a025ba9d38933a76249e4dfb3a2a5b311ed8"
+    },
+    {
+      "path": "requirements-marimo.txt",
+      "size": 657,
+      "sha256": "8dff69578293179f74718c973774a83cf18c20f20cd87af92fd8d73c3bdf0969"
     },
     {
       "path": "scripts/apt-install.sh",
@@ -1943,6 +1973,11 @@
       "sha256": "2535642e59fb3969c724ecfffd92f39f36c45ddf8f2975878dc95c1b3ce5a2ea"
     },
     {
+      "path": "scripts/marimo_check.sh",
+      "size": 562,
+      "sha256": "a262a93cdba91a82508a290dae27cb60de60105a42a10b6e1a132c6241d364b1"
+    },
+    {
       "path": "scripts/requirements-slides.txt",
       "size": 35,
       "sha256": "c3a75e999eb351a6333e73d415a379d71840809a6b9ec0c9d310251841aa8d87"
@@ -1964,8 +1999,8 @@
     },
     {
       "path": "scripts/validate_repository.py",
-      "size": 6261,
-      "sha256": "c1c1c3d532669d6c35b7ea39c1862cfb17d71817b6ee8f6c285f4123f0308c3f"
+      "size": 6277,
+      "sha256": "59eb5d501ffec0836647b18af26a83b7e7df8cde9bb811a6e6d8d405f394f6f0"
     },
     {
       "path": "slides/assets/MERMAID-LICENSE.txt",
@@ -2029,13 +2064,13 @@
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
-      "size": 17029,
-      "sha256": "20ee9d0be6cc6c2dfe9b9d6f598de57cd89e3b4199ca6bdcacab0434f979edca"
+      "size": 17332,
+      "sha256": "316cf6560b7d9809c557221c7b3539fe0cac0252ba160b1806a8aed9fd2ce845"
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
-      "size": 13592,
-      "sha256": "1c7326157b0b3502d8070e60efdd71eedc746ad0e40ca37bcca5056b660a1c3a"
+      "size": 13904,
+      "sha256": "169e4139833ad4eb9586403edb5260c322e734036c95bb9f1ea6234669ff5bda"
     },
     {
       "path": "slides/chapters/11-buildings.html",
@@ -2718,6 +2753,26 @@
       "sha256": "0e3dc73d2b8971d8fa3d7f674902226f01e51cf51ead20c806de195b2c9c1593"
     },
     {
+      "path": "src/marimo/README.md",
+      "size": 5055,
+      "sha256": "349f55ece571a128f21008b3db147fbc43a6d786053aa52c673029f72893a4cc"
+    },
+    {
+      "path": "src/marimo/_common.py",
+      "size": 3113,
+      "sha256": "5e1c814edca8fd86985d2b187b856d79fbaec4a3adfdfd365980c0859c584feb"
+    },
+    {
+      "path": "src/marimo/ch09_pipe_flow.py",
+      "size": 7685,
+      "sha256": "aa3e2573f41fd2b1945f928b04b9906d6d5309f7760df280d82d5ead03245985"
+    },
+    {
+      "path": "src/marimo/ch10_room_control.py",
+      "size": 8719,
+      "sha256": "ca9da6338f48d230c17340edb33dbe6ff3c349422f42d235dc500bb5a4df7f23"
+    },
+    {
       "path": "tests/browser_ui.py",
       "size": 13037,
       "sha256": "c184904b7bd3a4ac1e1f24f22d4a4a71cea822157a4605cceaff12888bfcae9a"
@@ -2806,6 +2861,11 @@
       "path": "tests/test_lang_fmu.py",
       "size": 3390,
       "sha256": "cb648d290238baae08fa71cca140609892f260b08a0d5546dc43b8f9179d28d7"
+    },
+    {
+      "path": "tests/test_marimo_notebooks.py",
+      "size": 6732,
+      "sha256": "4aa6b39a2d1c75373d938eb7637cafc756d2047d2d66ae54bfe6b9e15e72b0ad"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",
@@ -2924,8 +2984,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1324,
-      "sha256": "2c12d21e563096bf52611bfcd51676dd392a6e1f8b2d36ea4e3dc73a12c585ab"
+      "size": 1356,
+      "sha256": "c811fbd1168556b21e81f1bfa68dbfc77b19cf0a82e49889f43ee06b7d564e71"
     }
   ]
 }
