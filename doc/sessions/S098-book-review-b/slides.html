@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S098 book-review-b — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S098 book-review-b">
+
+<section class="slide" id="S01">
+  <span class="tag">S098 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>後半 11 章の読み取りレビュー</h1>
+  <p class="lead">内容の誤りは無く、弱いのは記録の引き方と、試験が守らない箇所</p>
+  <div class="big">高 <b>0</b> · 中 <b>0</b> · 低 <b>11</b>。検算した値 約 <b>282</b> 個で不一致 <b>0</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>読むだけ、報告を 1 枚</h1>
+  <ul>
+    <li>S094 が読めなかった 18・19・20・23・24・27・29・30・31・34・35 章と演習を、本文・図のモジュール・ノート・図解・試験まで読む</li>
+    <li>本文・コード・試験・設定は直さない。確かめるための変更は戻す</li>
+    <li>前半 10 章は S097 が別の worktree で読む。持ち分は重ならない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">検算</span>
+  <h1>手で検算した値</h1>
+  <table>
+    <tr><th>章</th><th>方法</th><th>結果</th></tr>
+    <tr><td>29・30・31</td><td>CRC-16、float32 の並び、優先度配列、DPT 9.001 を標準ライブラリで書き直す</td><td>一致</td></tr>
+    <tr><td>35</td><td><code>hashlib</code> で SHA-256 と 120 通りの反転</td><td>一致</td></tr>
+    <tr><td>19</td><td>月数を手計算、日付 25 件を GitHub のリリースの公開日と照合</td><td>一致</td></tr>
+    <tr><td>20・23・24</td><td>実物の XML・Rust・Python の行を数える。拒否 4 通りは合成の FMU で再現</td><td>一致</td></tr>
+    <tr><td>27</td><td>陽 Euler と差を再計算</td><td>一致（8 桁の引き算だけ 1.9e-7。B2）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">指摘</span>
+  <h1>低の主なもの</h1>
+  <table>
+    <tr><th>ID</th><th>何が起きるか</th></tr>
+    <tr><td>B1</td><td>20 章の「能力の宣言は 1 つ」は、XML を書き換えても試験が落ちない</td></tr>
+    <tr><td>B3</td><td>27 章が <code>--dt</code> の意味を断定する。README に説明は無い</td></tr>
+    <tr><td>B4</td><td>「<code>t=1 output=2</code> は run の記録」だが、その run のログに 0 件</td></tr>
+    <tr><td>B5</td><td>23 章の「順序の試験は無い」。ソースの <code>drop</code> の並びは図のモジュールが守る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">試験の実効性</span>
+  <h1>わざと 1 か所変えた 34 回（30 種）</h1>
+  <div class="cols-2">
+    <div class="card">
+      <h2>落ちた 18</h2>
+      <ul>
+        <li>表の行ごとの照合（34 章、19 章の年表）</li>
+        <li>長く一意な値（ハッシュ、RTU の枠）</li>
+        <li>実物を読むモジュールの <code>assert</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>落ちなかった 16</h2>
+      <ul>
+        <li>別の場所に同じ数字がある（M2 の再現が 10 種）</li>
+        <li>XML の能力の宣言（B1）</li>
+        <li>Rust の CRC（CI が守る設計）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">34 章</span>
+  <h1>名前の突き合わせ</h1>
+  <ul>
+    <li>新しい企業名・特許番号・人名は <b>0</b>。旧本文の部分集合で、人名は外れたまま</li>
+    <li>「法的な助言ではない」の明記あり。評価・優劣の断定は無い</li>
+    <li>18・19 章にも、特定の組織・製品の評価や推奨は無い</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>直す順の案</h1>
+  <ol>
+    <li>B4・B3・B2: 27 章の数の言い方、<code>--dt</code>、20・23 章の「run の記録」</li>
+    <li>B1: <code>fig_fmu_anatomy.py</code> に <code>assert</code> を 1 行</li>
+    <li>B5・B6・B11: 23 章と図解の言い回し</li>
+    <li>B7・B8・B10・B9: 行番号、「内側」、履歴の 1 文、演習の 1 行目</li>
+    <li>M2 の判断のあと、29・30・31・19・24・35 章の照合</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
