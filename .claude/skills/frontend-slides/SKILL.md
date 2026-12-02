@@ -9,7 +9,7 @@ description: Create stunning, animation-rich HTML presentations from scratch or 
 
 - フォントは外部（Google Fonts・Fontshare）を使わない。system font stack（`"Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif`、等幅は `ui-monospace, monospace`）にする。本文の「システムフォントを使うな」「Fontshare / Google Fonts を使う」は、このリポジトリでは無効。
 - CDN・外部スクリプト・外部画像を使わない。HTML 1 枚で完結させる。
-- 公開・デプロイ・PDF 化のスクリプトは無い。使わない（Vercel へ公開しない、`npx`・`npm`・`pip` を実行しない）。本文の Phase 4（PPTX 変換）と Phase 6（共有）は実行しない。
+- 公開・デプロイ・PDF 化のスクリプトは無い。使わない（Vercel へ公開しない、このスキルのために `npx`・`npm`・`pip` を実行しない。2026-12-02 のユーザーの判断で入れたままにした。Node は visual-explainer のレンダラ用、S054）。本文の Phase 4（PPTX 変換）と Phase 6（共有）は実行しない。
 - 出力先は決まった場所だけ。章のスライドは `book/figures/explainers/chNN-<slug>.html`（置き場所の規則は [README.md](../README.md)）。作業フォルダ `.frontend-slides/` はコミットしない（`.gitignore` 済み）。プレビューも `.frontend-slides/` に置き、終わったら消す。
 - `doc/sessions/*/slides.html` はこのスキルの対象外。そちらは `session-docs` の規則（共通 CSS/JS だけ、`<style>`・`style=` なし）に従う。
 

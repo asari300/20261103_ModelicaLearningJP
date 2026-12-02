@@ -17,7 +17,7 @@
      - Markdown のリンク先に空白が無い（HTML の href は空白入りでも開けるので対象外。空白入りは Markdown がリンクとして扱わないので、切れとして報告する）
      - リンク先のファイルがある
      - `file.md#anchor` の anchor が、GitHub と同じ規則で作った見出しの anchor にある
-  3. 図解 HTML（book/figures/explainers/*.html。S052）
+  3. 図解 HTML と Excalidraw の SVG（book/figures/explainers/*.html、*.svg。S052、S054）
      - 外部を読まない: <link href=http…>・<script src=http…>・@import（http…）・fonts.googleapis・fonts.gstatic・vscode://・/home/ を誤りにする
 
 ひとつでも失敗があれば終了コード 1。
@@ -204,7 +204,7 @@ def main(argv: list[str]) -> int:
                 print(f"    {e}")
         failed |= bool(errs)
 
-    for page in sorted(root.glob("book/figures/explainers/*.html")):
+    for page in sorted(f for ext in ("html", "svg") for f in root.glob(f"book/figures/explainers/*.{ext}")):
         errs = check_explainer(page)
         if errs:
             print(f"[explainers] {page.relative_to(root).as_posix()}: NG")

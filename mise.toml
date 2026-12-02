@@ -12,6 +12,7 @@ go     = "1.27.2"
 erlang = "27.3.4.19"
 elixir = "1.18.3-otp-27"           # erlang のメジャー番号と -otp-NN を必ず揃える
 gleam  = "1.19.2"
+node   = "24.23.0"                 # 24 は LTS（Krypton）。図解のレンダラ（.claude/skills/visual-explainer/kit）と playwright-core 用（S054）
 
 [tasks.setup]
 description = "core の .venv を作る（markdown-it ほか固定の依存）"
@@ -69,3 +70,15 @@ run = [
   "uv pip install -q -p .venv-marimo/bin/python -r requirements-marimo.txt",
   "sh scripts/marimo_check.sh",
 ]
+
+[tasks."explainers:build"]
+description = "book/figures/explainers/*.src.html を visual-explainer のレンダラ（kit/render.mjs、Node）で *.html に作り直す。外部への通信なし（S054）"
+run = "sh scripts/explainers.sh build"
+
+[tasks."explainers:check"]
+description = "図解を .explainers-out/ に作り直して描画を検査し（Chromium、playwright-core 1.64.1）、コミット済みの HTML とバイト照合する。手元だけで CI には無い（S054）"
+run = "sh scripts/explainers.sh check"
+
+[tasks."explainers:excalidraw"]
+description = "book/figures/explainers/*.excalidraw を SVG に書き出す。.venv-browser の Playwright で @excalidraw/excalidraw@0.18.1 を esm.sh から取得する（手元の作業時だけの通信、S054）"
+run = "for f in book/figures/explainers/*.excalidraw; do .venv-browser/bin/python scripts/render_excalidraw.py \"$f\"; done"

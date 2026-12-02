@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S054 explainer-toolchain — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S054 explainer-toolchain">
+
+<section class="slide" id="S01">
+  <span class="tag">S054 · 2026-12-02 · 図解</span>
+  <h1>図解の道具立てを入れ、09・10 章を作り直した</h1>
+  <p class="lead">Node のレンダラと固定版の playwright-core、Excalidraw の自前の書き出しを足した</p>
+  <div class="big">図解は<b>ソース（.src.html）から作る</b>。外部の読み込みは成果物に残らない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>ユーザーの判断 13 件を道具にする</h1>
+  <ul>
+    <li>7 Excalidraw を使う、10 Node とレンダラ、11 playwright-core を入れる</li>
+    <li>1・8・9・12・13 は現状維持、6 の外部モデルのレビューは保留</li>
+    <li>09・10 章の図解を、レンダラで作り直し、Excalidraw を 1 枚ずつ足す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>道具と置き場所</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>Node</td><td>24.23.0（mise.toml・mise.lock）</td><td>LTS。ADR-0003 の版固定</td></tr>
+    <tr><td>playwright-core</td><td>1.64.1、visual-explainer の package.json</td><td>Python 側と同じ版。look.mjs が上へ node_modules を探す</td></tr>
+    <tr><td>Excalidraw</td><td>自前の render_excalidraw.py、0.18.1</td><td>スキルの描画は版指定なしの esm.sh</td></tr>
+    <tr><td>タスク</td><td>explainers:build・check・excalidraw</td><td>build は通信なし。CI のジョブは足さない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">安全</span>
+  <h1>動かす前に確かめ、2 行を塞いだ</h1>
+  <ul>
+    <li>model の実行（machine.mjs:50 の spawnSync）は、CLI で models: false にして通らない</li>
+    <li>--open（render.mjs:282）は何もしない</li>
+    <li>rmSync（look.mjs:412・:417）は出力の隣の自分の名前だけ。出力先は無視される .explainers-out/</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>作る流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="ソースからレンダラで図解 HTML を作り、Excalidraw の SVG を参照する流れ">
+    <rect class="svg-box-accent" x="30" y="40" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="82" text-anchor="middle">.src.html</text>
+    <line class="svg-line" x1="230" y1="75" x2="320" y2="75"/>
+    <rect class="svg-box" x="320" y="40" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="420" y="82" text-anchor="middle">render.mjs</text>
+    <line class="svg-line" x1="520" y1="75" x2="570" y2="75"/>
+    <rect class="svg-box-accent" x="570" y="40" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="82" text-anchor="middle">図解 .html</text>
+    <rect class="svg-box" x="30" y="160" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="202" text-anchor="middle">.excalidraw</text>
+    <line class="svg-line" x1="230" y1="195" x2="320" y2="195"/>
+    <rect class="svg-box" x="320" y="160" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="420" y="202" text-anchor="middle">-diagram.svg</text>
+    <line class="svg-line" x1="520" y1="195" x2="670" y2="110"/>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>package.json の置き場所を変えるか（look.mjs:24 を直す必要）</li>
+    <li>explainers:check を CI のジョブにするか</li>
+    <li>S053 の CI（run 46846018446）の結果は親が記入</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

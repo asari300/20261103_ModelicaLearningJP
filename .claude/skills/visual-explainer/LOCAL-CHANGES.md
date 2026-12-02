@@ -37,3 +37,13 @@
 - `kit/render.mjs` の `--open` は `xdg-open` を起動する。使わない。
 - `kit/look.mjs` は `playwright-core` を動的に import し、出力フォルダの `*.sheet*.png` と `*.crops/` を `rmSync` で消す。`--no-check` を付ければ呼ばれない。
 - `kit/vendor/pele.mjs`（縮小版、677,817 バイト）は全文を読んでいない。検索した結果は [解説書](../../../doc/sessions/S052-diagram-skills/解説書.md) に数字で書いた。
+
+## S054 で足した変更（2026-12-02）
+
+| ファイル | 変更 |
+| --- | --- |
+| `kit/render.mjs` 257 | CLI の `renderPage(source, { root })` を `{ root, models: false }` にした。`<script type="text/plain" model>` があると `machine.mjs:50` の `spawnSync` でリポジトリのコードを子プロセスで実行する経路が、CLI では通らなくなる（`machine.mjs:271` が「models run only when …」の誤りを返す） |
+| `kit/render.mjs` 282 | `--open` を `openFile`（`xdg-open` の起動）から、メッセージを出すだけにした。`openFile`（236〜239）と `spawn` の import（7）は残るが呼ばれない |
+| `package.json`、`package-lock.json`（新規） | `playwright-core` 1.64.1 だけ。`kit/look.mjs:24` の `import("playwright-core")` は、`look.mjs` の位置から上へたどる `node_modules` を探すので、このフォルダに置く。`npm ci --ignore-scripts` で入る。`node_modules/` は `.gitignore` 済み |
+
+使わない経路が既定で通らないことの確認は、[S054 の解説書](../../../doc/sessions/S054-explainer-toolchain/解説書.md) に `path:line` つきで書いた。

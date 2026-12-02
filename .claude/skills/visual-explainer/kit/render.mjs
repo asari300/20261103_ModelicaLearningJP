@@ -254,7 +254,7 @@ async function main() {
   }
   const source = readFileSync(input, "utf8");
   const root = value("--root") ?? process.cwd();
-  const result = renderPage(source, { root });
+  const result = renderPage(source, { root, models: false });
   const summary = result.summary ?? (result.kit ? "kit inlined" : "no kit marker; written as given");
   for (const w of result.warnings) console.log(`  ⚠ ${w}`);
   for (const e of result.errors) console.log(`  ✗ ${e}`);
@@ -279,7 +279,7 @@ async function main() {
       process.exitCode = 1;
     }
   }
-  if (flag("--open")) openFile(resolve(output));
+  if (flag("--open")) console.error("--open is disabled in this repository (LOCAL-CHANGES.md)");
 }
 
 // Node resolves symlinks for import.meta.url, so a renderer reached through a symlinked skill folder must compare real paths

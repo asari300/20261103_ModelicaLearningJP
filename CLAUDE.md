@@ -32,8 +32,8 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | --- | --- | --- |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py`）と、5 言語から C 製の熱 FMU を呼ぶ例（S023・S024、Elixir・Gleam は `src/C/thermal-fmu-nif` の NIF、`tests/test_lang_fmu.py`）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
 | `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。旧 `docs/` と `exercises/` | ○ |
-| `book/figures/explainers/` | 章の図解 HTML（`chNN-<slug>.html`。Excalidraw の元は同じ場所に `.excalidraw`）。手で書くか下の 3 スキルで作る。外部 URL を読まない（`check_docs.py` が検査、S052）。`data/<topic>/` の生成図とは別 | ○ |
-| `.claude/skills/` | `start-session`・`finish-session`・`session-docs` のほか、図解の外部スキル `frontend-slides`・`visual-explainer`（部分・パッチつき、コミット）と `excalidraw-diagram`（ライセンスが無く、`.gitignore` 済みでコミットしない）。出どころ・範囲・制限は [.claude/skills/README.md](.claude/skills/README.md)（S052） | ○ |
+| `book/figures/explainers/` | 章の図解。ソース `chNN-<slug>.src.html` → `mise run explainers:build` で `chNN-<slug>.html`（レンダラ生成。HTML を手で直さない）、Excalidraw の `chNN-<slug>.excalidraw` と書き出した `chNN-<slug>-diagram.svg`。外部 URL を読まない（`check_docs.py` が検査、S052・S054）。`data/<topic>/` の生成図とは別 | ○ |
+| `.claude/skills/` | `start-session`・`finish-session`・`session-docs` のほか、図解の外部スキル `frontend-slides`・`visual-explainer`（部分・パッチつき、コミット。Node のレンダラ `kit/render.mjs` を使い、`playwright-core` は固定版の `package.json`）と `excalidraw-diagram`（ライセンスが無く、`.gitignore` 済みでコミットしない）。出どころ・範囲・制限は [.claude/skills/README.md](.claude/skills/README.md)（S052・S054） | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗（`rebuild.md`。本編の計画は `book.md`、S047）、設計判断。覆すときは消さず Superseded にする | ○ |
@@ -76,5 +76,5 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 - ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。
 - `log/sessions/` へのセッション記録のコミットは親が行う（自動モードの許可の都合）。サブエージェントは触らない。
 - 2026-12-02 から、サブエージェントは**同時に 1 体**（Sonnet / effort high）。上の「8 体まで並列」は 12-02 に 1 体へ絞った（ユーザーの指示、S052）。ユーザーの判断が要る事項は質問せずに貯め、既定で進めて、後でまとめて判断してもらう（解説書の「次回」と最終報告に 1 件 1 行）。
-- 図解は `frontend-slides`・`visual-explainer`・`excalidraw-diagram` の 3 スキルを使う（2026-12-02 のユーザーの指示）。制限は [.claude/skills/README.md](.claude/skills/README.md) と各 `SKILL.md` の「このリポジトリでの制限」。外部スクリプトの実行・外部フォントと CDN・公開はしない。
+- 図解は `frontend-slides`・`visual-explainer`・`excalidraw-diagram` の 3 スキルを使う（2026-12-02 のユーザーの指示）。制限は [.claude/skills/README.md](.claude/skills/README.md) と各 `SKILL.md` の「このリポジトリでの制限」。2026-12-02 のユーザーの判断（S054）で、Node（`mise.toml`）の visual-explainer のレンダラ（`mise run explainers:build`）、固定版の `playwright-core`（描画の検査 `explainers:check`）、Excalidraw（描画は自前の `scripts/render_excalidraw.py` で版固定。スキル自体はコミットしない）を使ってよい。`--open`・model・`/state-machine`・plan・動画・pptx・MCP・`npx -y`・外部フォントと CDN・公開はしない。
 - 小さな章ごとに、スライド・解説・`.mo` の実行スクリプトをまとめた marimo の `.py` を `src/marimo/` に置く（骨格は S053）。

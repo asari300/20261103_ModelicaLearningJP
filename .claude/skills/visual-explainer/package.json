@@ -1,0 +1,8 @@
+{
+  "name": "visual-explainer-local",
+  "private": true,
+  "description": "kit/look.mjs が import する playwright-core の固定版（S054）。npm ci だけで入る。レンダラ本体に依存はない",
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  }
+}

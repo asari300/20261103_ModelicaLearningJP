@@ -5,10 +5,12 @@
 - 外部 URL を読み込まない（<script>・<link>・src=・@import）、/home/ を含まない
 - omc のセルは run_button で囲まれ、omc が無いときの「未実行」の分岐がある
 - 組み直した章（chapter-type: v2）ごとに、章の番号で始まるノートブックと図解 HTML がある
+- 図解の .html（レンダラ生成）にはソース .src.html が、.excalidraw には JSON として読める元と、外部を読まない SVG があり、図解とノートブックがその SVG を参照する（S054）
 - _common.patched / rebuild は、図のモジュールを元に戻し、リポジトリに何も書かない
 実際の marimo の実行は CI の marimo ジョブ（scripts/marimo_check.sh）。
 """
 import ast
+import json
 import re
 import subprocess
 import sys
@@ -93,6 +95,34 @@ class NotebookFiles(unittest.TestCase):
                 self.assertIn(f'book/chapters/{number}-', read(path))
 
 
+class ExplainerSources(unittest.TestCase):
+    """レンダラの出力（.html）にはソース（.src.html）が、Excalidraw の .excalidraw には SVG がある。Node も Chromium も要らない。"""
+    folder = ROOT / 'book/figures/explainers'
+
+    def test_each_page_has_a_source_and_each_source_a_page(self):
+        pages = {p.name[:-5] for p in self.folder.glob('*.html') if not p.name.endswith('.src.html')}
+        sources = {p.name[:-9] for p in self.folder.glob('*.src.html')}
+        self.assertTrue(pages)
+        self.assertEqual(pages, sources)
+
+    def test_each_excalidraw_is_json_and_has_an_svg_used_by_the_page_and_a_notebook(self):
+        scenes = sorted(self.folder.glob('*.excalidraw'))
+        self.assertTrue(scenes)
+        notebooks = ''.join(read(p) for p in NOTEBOOKS)
+        for scene in scenes:
+            with self.subTest(scene.name):
+                data = json.loads(read(scene))
+                self.assertEqual(data['type'], 'excalidraw')
+                self.assertTrue(data['elements'])
+                svg_name = f'{scene.stem}-diagram.svg'
+                svg = read(self.folder / svg_name)
+                self.assertIn('<svg', svg)
+                self.assertNotIn('@font-face', svg)
+                self.assertNotRegex(svg.replace('http://www.w3.org/2000/svg', ''), r'https?://')
+                self.assertIn(svg_name, read(self.folder / f'{scene.stem}.src.html'))
+                self.assertIn(svg_name, notebooks)
+
+
 class CommonHelpers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -100,6 +130,11 @@ class CommonHelpers(unittest.TestCase):
         import _common
         import fig_pipe_flow
         cls.common, cls.fig = _common, fig_pipe_flow
+
+    def test_explainer_html_inlines_the_relative_svg(self):
+        html = self.common.explainer_html('ch09-pipe-flow')
+        self.assertIn('src="data:image/svg+xml;base64,', html)
+        self.assertNotIn('-diagram.svg"', html)
 
     def test_patched_restores_even_when_the_body_raises(self):
         before = self.fig.D

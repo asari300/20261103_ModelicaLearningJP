@@ -133,8 +133,8 @@ def _(common, mo):
     mo.vstack([
         mo.md("## 図\n\n最初の 4 時間の室温と設定帯（`data/room-control/room_control.svg`。本文と同じファイル）。"),
         mo.Html((common.ROOT / "data/room-control/room_control.svg").read_text(encoding="utf-8")),
-        mo.md("図解の HTML（`book/figures/explainers/ch10-room-control.html`）。"),
-        mo.iframe((common.ROOT / "book/figures/explainers/ch10-room-control.html").read_text(encoding="utf-8"), height="640px"),
+        mo.md("図解の HTML（`book/figures/explainers/ch10-room-control.html`。最後の節に Excalidraw の図 `book/figures/explainers/ch10-room-control-diagram.svg` が入る）。"),
+        mo.iframe(common.explainer_html("ch10-room-control"), height="640px"),
     ])
     return
 

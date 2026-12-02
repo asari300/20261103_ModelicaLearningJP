@@ -139,8 +139,8 @@ def _(common, mo):
     mo.vstack([
         mo.md("## 図\n\n流量と圧力損失の曲線（`data/pipe-flow/pressure_flow.svg`。本文と同じファイル）。"),
         mo.Html((common.ROOT / "data/pipe-flow/pressure_flow.svg").read_text(encoding="utf-8")),
-        mo.md("図解の HTML（`book/figures/explainers/ch09-pipe-flow.html`）。"),
-        mo.iframe((common.ROOT / "book/figures/explainers/ch09-pipe-flow.html").read_text(encoding="utf-8"), height="640px"),
+        mo.md("図解の HTML（`book/figures/explainers/ch09-pipe-flow.html`。最後の節に Excalidraw の図 `book/figures/explainers/ch09-pipe-flow-diagram.svg` が入る）。"),
+        mo.iframe(common.explainer_html("ch09-pipe-flow"), height="640px"),
     ])
     return
 
