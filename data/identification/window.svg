@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Gain estimate 1/C: window length against bias and noise</title>
+<desc>Relative error of estimate_gain on the 1R1C room against the window length. The bias from neglected losses grows with the window; the noise falls. The total has a minimum.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="206.41" y1="354" x2="206.41" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="206.41" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2000</text>
+<line x1="343.46" y1="354" x2="343.46" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="343.46" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4000</text>
+<line x1="480.51" y1="354" x2="480.51" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="480.51" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6000</text>
+<line x1="617.55" y1="354" x2="617.55" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="617.55" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8000</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.01 110.48,332.24 131.04,321.68 151.59,311.32 172.15,301.17 192.71,291.22 213.27,281.47 233.82,271.90 254.38,262.52 274.94,253.32 295.49,244.29 316.05,235.44 336.61,226.76 357.16,218.25 377.72,209.90 398.28,201.71 418.84,193.67 439.39,185.79 459.95,178.05 480.51,170.47 501.06,163.02 521.62,155.71 542.18,148.54 562.73,141.50 583.29,134.60 603.85,127.82 624.41,121.17 644.96,114.64 665.52,108.23 686.08,101.93" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,89.42 110.48,217.29 131.04,264.11 151.59,287.12 172.15,299.82 192.71,309.76 213.27,316.75 233.82,321.03 254.38,324.66 274.94,327.36 295.49,330.15 316.05,331.91 336.61,333.63 357.16,334.27 377.72,336.22 398.28,337.80 418.84,338.59 439.39,339.21 459.95,340.20 480.51,340.75 501.06,341.20 521.62,341.60 542.18,342.67 562.73,343.03 583.29,343.35 603.85,343.73 624.41,344.33 644.96,344.48 665.52,344.66 686.08,344.93" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,89.19 110.48,215.56 131.04,258.47 151.59,274.66 172.15,278.33 192.71,277.20 213.27,272.46 233.82,265.52 254.38,257.93 274.94,249.85 295.49,241.73 316.05,233.40 336.61,225.14 357.16,216.82 377.72,208.81 398.28,200.85 418.84,192.93 439.39,185.14 459.95,177.51 480.51,169.99 501.06,162.59 521.62,155.33 542.18,148.23 562.73,141.22 583.29,134.34 603.85,127.59 624.41,120.97 644.96,114.45 665.52,108.05 686.08,101.77" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">bias (abs)</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">noise (std)</text>
+<line x1="293" y1="24" x2="311" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="317" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">total (rms)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">window (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">relative error (%)</text>
+</svg>

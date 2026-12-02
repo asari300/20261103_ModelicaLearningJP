@@ -163,6 +163,7 @@ log/work/ log/sessions/ log/review/
 | S055 | 本編 P3 の 14 章（蒸気サイクルの収支と ClaRa）。章を型に組み直し、`fig_rankine_balance.py`・図 2 枚・演習 6 問・marimo ノート（実行できる `.mo` が無いと明記）・図解と Excalidraw。比エンタルピーは与えた値で、物性ライブラリは入れない。15 章は S056 | Sonnet/high 1 本 | `build_figures.py --check` 差 0、型・ノートの試験、`validate_repository.py`・`check_docs.py` が通り、図解の描画の検査が通る（CI は親が確認） |
 | S056 | 本編 P3 の 15 章（VCLib と VCLibPy：ヒートポンプの COP）。章を型に組み直し、`fig_heat_pump_cop.py`・図 2 枚・演習 6 問・marimo ノート（実行できる `.mo` が無いと明記）・図解と Excalidraw。冷媒の物性は載せず、eta_II=0.4 などは演習用の仮定と明記。S055 の後始末 1 件。P3 がそろう | Sonnet/high 1 本 | `build_figures.py --check` 差 0、型・ノートの試験、`validate_repository.py`・`check_docs.py` が通り、図解の描画の検査（ライトとダーク）が通る（CI は親が確認） |
 | S057 | 本編 P4 の 28 章（PID・オンオフ・1 ステップ MPC：同一プラントでの比較）。章を型に組み直し、`fig_controls_step.py`・図 2 枚・演習 6 問・marimo ノート（`# no-mo:`）・図解と Excalidraw。制御則は `extended.py` を import して書き直さない。スライド枚数の記載を 397 に。P4 がそろう | Sonnet/high 1 本 | `build_figures.py --check` 差 0、型・ノートの試験、`validate_repository.py`・`check_docs.py` が通り、図解の描画の検査（ライトとダーク）が通る（CI は親が確認） |
+| S058 | 本編 P5 の 33 章（検証・推定・感度・不確かさ：一室の利得と 1R1C の同定）。章を型に組み直し、`fig_identification.py`・図 4 枚・演習 6 問・marimo ノート（`# no-mo:`）・図解と Excalidraw。`estimate_gain` は `learning.py` を import して書き直さない。スライド枚数の記載を 400 に。CLAUDE.md の yomiyasu の版を 3.4.1 に。P5 がそろう | Sonnet/high 1 本 | `build_figures.py --check` 差 0、型・ノートの試験、`validate_repository.py`・`check_docs.py` が通り、図解の描画の検査（ライトとダーク）が通る（CI は親が確認） |
 | 随時 | README / HANDOFF / FILES の現状合わせ、manifest の再生成 | 親 | `scripts/handoff.py verify` |
 
 サブエージェントの決まりは [CLAUDE.md](../../CLAUDE.md) の「6. 管理役とサブエージェント」。
@@ -228,6 +229,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-02 | S055 | 完了（`feature/s055-book-p3-ch14`。マージは親） | 本編 P3 の 14 章。H2 11→13、収支（ボイラ 6180 = 正味 1980 + 復水器 4200 kW、効率 32.04%）と抽気（出力 200 kW 減・建物へ 1200 kW）、図 2 枚、演習 6 問、ノートと図解（390 px で幅に収まる）。比エンタルピーは与えた値。ClaRa は実行していない（CI に無い）。核の試験は 53 件 OK（手元）。[セッション文書](../sessions/S055-book-p3-ch14/解説書.md) | CI は親が追記。15 章は S056。判断待ちは解説書の「次回」 |
 | 2026-12-02 | S056 | 完了（`feature/s056-book-p3-ch15`。マージは親） | 本編 P3 の 15 章。H2 11→14、COP 3 と 2.4（補機あり）、カルノー COP 18.38 に対する固定 COP=3 の 16.32%、図 2 枚、演習 6 問、ノートと図解（ライトとダークを目で見た）。冷媒の物性なし。VCLib・VCLibPy は実行していない。核の試験は 53 件 OK（手元）。[セッション文書](../sessions/S056-book-p3-ch15/解説書.md) | CI は親が追記。S055 の CI は run 46856504455（main 0740ce9）。次は P4（28 章）。判断待ちは解説書の「次回」 |
 | 2026-12-02 | S057 | 完了（`feature/s057-book-p4-ch28`。マージは親） | 本編 P4 の 28 章。H2 11→14、P 制御の偏差 2.143 K、積分を止める PID 0.77 K と止めない PID 7.95 K の行き過ぎ、サーモスタット 124 回と 1 ステップ MPC 8457 回の切替、図 2 枚、演習 6 問、ノートと図解（ライトとダークを目で見た）。実 Modelica・実機は扱わない。核の試験は 53 件 OK（手元）。[セッション文書](../sessions/S057-book-p4-ch28/解説書.md) | CI は親が追記。次は P5（33 章）。判断待ちは解説書の「次回」 |
+| 2026-12-02 | S058 | 完了（`feature/s058-book-p5-ch33`。マージは親） | 本編 P5 の 33 章。H2 11→14、利得の誤差（最悪の和 10〜12 %、二乗和 0.0589）、損失を無視した窓の偏り（最小は 1500 s の 10.2 %）、同定 G 100.69・C 992891 と 1000 回の標準偏差 0.77 %・1.18 %、感度、保存則の残差、図 4 枚、演習 6 問、ノートと図解（ライトの 390 の全体とダークを目で見た）。合成データで実測ではない。実 Modelica・実機は扱わない。スライド 400 枚。[セッション文書](../sessions/S058-book-p5-ch33/解説書.md) | CI は親が追記。次は P6（01・05・08 章）。判断待ちは解説書の「次回」 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

@@ -1,0 +1,5 @@
+case,g_low,g_high,note
+dT +-0.2 K,0.900,1.100,worst case
+"dT +-0.2 K, P +-2 %",0.882,1.122,worst case corners
+Monte Carlo 2.5 / 97.5 %,0.900,1.099,1000 runs
+standard uncertainty,0.0589,0.0582,"quadrature, Monte Carlo"

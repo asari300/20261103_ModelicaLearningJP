@@ -38,3 +38,4 @@
 | [S055-ch14](2026-12-02-S055-ch14.md) | `book/chapters/14-clara.md`、`book/exercises/14-clara.md` | 9 件（2 ファイル。読点を外した） |
 | [S056-ch15](2026-12-02-S056-ch15.md) | `book/chapters/15-vclib.md`、`book/exercises/15-vclib.md` | 11 件（2 ファイル。読点を外した） |
 | [S057-ch28](2026-12-02-S057-ch28.md) | `book/chapters/28-controls.md`、`book/exercises/28-controls.md` | 5 件（2 ファイル。読点を外した 4 件と、根拠の無い 1 句） |
+| [S058-ch33](2026-12-02-S058-ch33.md) | `book/chapters/33-validation.md`、`book/exercises/33-validation.md` | 6 件（章だけ。読点を外した） |

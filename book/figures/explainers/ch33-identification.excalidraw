@@ -1,0 +1,28 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {"id": "title", "type": "text", "x": 40, "y": 24, "width": 920, "height": 40, "text": "同じ合成データから 4 つの問いに答える", "originalText": "同じ合成データから 4 つの問いに答える", "fontSize": 28, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "sub", "type": "text", "x": 40, "y": 76, "width": 920, "height": 30, "text": "一室 C = 1e6 J/K、G = 100 W/K、1500 W、37 点、雑音 ±0.2 K（合成）", "originalText": "一室 C = 1e6 J/K、G = 100 W/K、1500 W、37 点、雑音 ±0.2 K（合成）", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false},
+  {"id": "A_box", "type": "rectangle", "x": 40, "y": 130, "width": 320, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#d0ebff", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "A_name", "type": "text", "x": 40, "y": 150, "width": 320, "height": 40, "text": "利得 g = ΔT/(P·Δt)", "originalText": "利得 g = ΔT/(P·Δt)", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "A_arrow", "type": "arrow", "x": 372, "y": 170, "width": 88, "height": 0, "points": [[0, 0], [88, 0]], "strokeColor": "#1971c2", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "A_res", "type": "text", "x": 472, "y": 150, "width": 488, "height": 40, "text": "±0.2 K で 0.9〜1.1。二乗和は 0.0589", "originalText": "±0.2 K で 0.9〜1.1。二乗和は 0.0589", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1971c2", "roughness": 0, "autoResize": false},
+  {"id": "B_box", "type": "rectangle", "x": 40, "y": 240, "width": 320, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#d3f9d8", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "B_name", "type": "text", "x": 40, "y": 260, "width": 320, "height": 40, "text": "1R1C の同定", "originalText": "1R1C の同定", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "B_arrow", "type": "arrow", "x": 372, "y": 280, "width": 88, "height": 0, "points": [[0, 0], [88, 0]], "strokeColor": "#2f9e44", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "B_res", "type": "text", "x": 472, "y": 260, "width": 488, "height": 40, "text": "G 100.69、C 992891。ばらつき 0.77 %、1.18 %", "originalText": "G 100.69、C 992891。ばらつき 0.77 %、1.18 %", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#2f9e44", "roughness": 0, "autoResize": false},
+  {"id": "C_box", "type": "rectangle", "x": 40, "y": 350, "width": 320, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#ffe8cc", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "C_name", "type": "text", "x": 40, "y": 370, "width": 320, "height": 40, "text": "感度 S_G と S_C", "originalText": "感度 S_G と S_C", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "C_arrow", "type": "arrow", "x": 372, "y": 390, "width": 88, "height": 0, "points": [[0, 0], [88, 0]], "strokeColor": "#e8590c", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "C_res", "type": "text", "x": 472, "y": 370, "width": 488, "height": 40, "text": "10000 s で -3.96 K と -5.52 K。定常 -15 K", "originalText": "10000 s で -3.96 K と -5.52 K。定常 -15 K", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#e8590c", "roughness": 0, "autoResize": false},
+  {"id": "D_box", "type": "rectangle", "x": 40, "y": 460, "width": 320, "height": 80, "strokeColor": "#1e1e1e", "backgroundColor": "#ffc9c9", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0, "roundness": {"type": 3}},
+  {"id": "D_name", "type": "text", "x": 40, "y": 480, "width": 320, "height": 40, "text": "保存則の残差 r", "originalText": "保存則の残差 r", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+  {"id": "D_arrow", "type": "arrow", "x": 372, "y": 500, "width": 88, "height": 0, "points": [[0, 0], [88, 0]], "strokeColor": "#e03131", "strokeWidth": 4, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+  {"id": "D_res", "type": "text", "x": 472, "y": 480, "width": 488, "height": 40, "text": "G の 10 % は見つかり、1 % は見つからない", "originalText": "G の 10 % は見つかり、1 % は見つからない", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#e03131", "roughness": 0, "autoResize": false},
+  {"id": "foot", "type": "text", "x": 40, "y": 576, "width": 920, "height": 30, "text": "数値は Python の計算（手元で実行）と合成データ。実測ではない", "originalText": "数値は Python の計算（手元で実行）と合成データ。実測ではない", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false}
+ ],
+ "appState": {"viewBackgroundColor": "#ffffff", "gridSize": null},
+ "files": {}
+}

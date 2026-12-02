@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S058 book-p5-ch33 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S058 book-p5-ch33">
+
+<section class="slide" id="S01">
+  <span class="tag">S058 · 2026-12-02 · 本編 P5</span>
+  <h1>33 章を、一室の利得の推定と 1R1C の同定の章に組み直した</h1>
+  <p class="lead">試験の名前を並べるだけだった章を、式・数値例・図・演習・ノート・図解のそろった型にした。データは合成で、実測ではない</p>
+  <div class="big">G の 1 回の同定は真値と <b>0.69 %</b> 違い、1000 回の標準偏差は <b>0.77 %</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P5 の 33 章の分</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。利得の誤差の伝播、窓の偏り、1R1C の同定、感度、保存則の残差</li>
+    <li>演習 33 を 6 問に。図のモジュール <code>fig_identification.py</code> と CSV 7 本・SVG 4 枚</li>
+    <li>marimo ノートと図解 HTML、Excalidraw を 1 組ずつ。スライド枚数の記載を 400 に。CLAUDE.md の yomiyasu の版を 3.4.1 に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>同じ一室、既存の <code>estimate_gain</code>、標準ライブラリだけ</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>プラント</td><td>10・28 章と同じ一室に 1500 W。定数の一致を <code>build</code> が確かめる</td><td>章をまたいで数値が合う</td></tr>
+    <tr><td>データ</td><td>厳密な応答に一様 ±0.2 K の雑音（種 33）。<code>random()</code> の系列だけを使う</td><td>Python の版で系列が変わらない。実測と書かない</td></tr>
+    <tr><td>同定</td><td>tau を黄金分割、T∞ と B は閉形式の最小二乗</td><td>numpy を使わない。雑音なしで真値に戻ることを確かめる</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>）</td><td>合成データの推定で、Modelica の結果を相手にしない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>同じ合成データで 4 つの問いに答える</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th></tr>
+    <tr><td>利得の誤差</td><td>温度差 ±0.2 K で 0.9〜1.1、二乗和は 0.0589</td></tr>
+    <tr><td>損失を無視した窓</td><td>合計が最小なのは 1500 s で 10.2 %</td></tr>
+    <tr><td>同定</td><td>G 100.69、C 992891。1000 回の標準偏差は 0.77 % と 1.18 %</td></tr>
+    <tr><td>保存則の残差</td><td>G の 10 % は見つかり、1 % は見つからない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="利得の推定から、1R1C の同定、感度、保存則の残差へ進む流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">利得の推定</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">1R1C の同定</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">感度と残差</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>P6（01・05・08 章、基礎の数値）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+    <li>CI の結果は作業記録に書く</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
