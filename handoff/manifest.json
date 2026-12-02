@@ -1,6 +1,6 @@
 {
-  "git_base": "f9a856e4cd0a9a774d374889f969a20951bef351",
-  "created_utc": "2026-12-02T14:36:59.256332+00:00",
+  "git_base": "3a2c96d728f02f5c896be2badece58eaec27b54c",
+  "created_utc": "2026-12-02T14:37:57.963567+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -25,7 +25,7 @@
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "678dfb47861f33ddb577fb3f980e0134f9afd8e4760065873d7b1c7b970446f2"
+      "sha256": "7a353fe5661fc596ab297cadcc125924273c54a4e18f320b8d21fad159152e6c"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -275,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "c30b21be37c1e69bc33f32884dcf0291e68648038361b298245faf40a1efc9d3"
+      "sha256": "bfca1266315de17be50701b5dd03c41c3737885d8c78c1634ae6bb666916d632"
     },
     {
       "path": "LICENSE",
@@ -285,7 +285,7 @@
     {
       "path": "README.md",
       "size": 31276,
-      "sha256": "2bd23cf0f8826dbb2eccbddfe773b404d8bdcdb7e9bf7313cdc7f454f1abac45"
+      "sha256": "0b61139398004cd8870433db3417f84396be89db985360896c266c547ceb425a"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -324,8 +324,8 @@
     },
     {
       "path": "book/chapters/07-msl.md",
-      "size": 3379,
-      "sha256": "aed00fff2c6608b46b1ed9d9e15892c0ef6ba816fae60aab9f7036c40998dff9"
+      "size": 13620,
+      "sha256": "a7035929895acb892f22a982b36859bf6e1c32a125905c539c7d544d03a85ff5"
     },
     {
       "path": "book/chapters/08-basic-models.md",
@@ -504,8 +504,8 @@
     },
     {
       "path": "book/exercises/07.md",
-      "size": 737,
-      "sha256": "b40e0f765cc5943b1f1f6e339bcfc2c6b5f1b67a6968028a7a32d9b17a928933"
+      "size": 4635,
+      "sha256": "39ff195e9fd58cbb11eee68592d10449e330ed1d7f149273e17122688c0260fd"
     },
     {
       "path": "book/exercises/08.md",
@@ -751,6 +751,26 @@
       "path": "book/figures/explainers/ch06-package-design.src.html",
       "size": 8790,
       "sha256": "92587d26f94472df4ccde3c6393d36c6979ce5c6d07ad5983cba14283942f3dc"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map-diagram.svg",
+      "size": 14962,
+      "sha256": "acf6eb670134bf281091e713723832fd253ce09c4a6ffa1dd2f1c7ccbf74b8d3"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.excalidraw",
+      "size": 7954,
+      "sha256": "d8c82986ade71203b83ed2f8175268b30264ce1522d875eee85808fca3d3722b"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.html",
+      "size": 61510,
+      "sha256": "17faf2a0a63d1ab0fb0f5074351df608dca12bde8f5252834afc0f965a25a8c4"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.src.html",
+      "size": 7680,
+      "sha256": "d1aed4e0d16e0d826ce693990dd34aa14f054e0da32d057c57b18f552dd59fe4"
     },
     {
       "path": "book/figures/explainers/ch08-spring-heat-balance-diagram.svg",
@@ -1794,8 +1814,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P12.md",
-      "size": 31225,
-      "sha256": "c8f699c6e93e7dee9fd77ca2c69db546f72cd867a44d3a5229b062b0119a74ac"
+      "size": 41769,
+      "sha256": "f4d1662c749e15d1d9f6236c8516296224e6aa3789e324835e880bec1f8ddcf4"
     },
     {
       "path": "doc/plan/book-handoff/P2.md",
@@ -1869,8 +1889,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 95192,
-      "sha256": "61c229cbf0994ebd05cdb99cd7efdac26fdef6a2957a05fb5eb2ddd7e4452d3b"
+      "size": 95979,
+      "sha256": "2651932203a5ddb653ba11aa08de8dbe8ab7782d8949f38e15ba623bb1ab5049"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2024,8 +2044,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 48862,
-      "sha256": "9a827f415336c6333fb7114bd9f5318a00fe947e092846e9d779f8e3d0d8c5d2"
+      "size": 49774,
+      "sha256": "0716bd19e3d1111909ac722a757041e63d24c4493c1ddbb5977b7ed99727dc7b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2843,6 +2863,16 @@
       "sha256": "8ab9c80c8c016b1349eccf5bb9e475e2ce1b963fe13b689f706e924145bb3972"
     },
     {
+      "path": "doc/sessions/S082-book-p12-ch07/slides.html",
+      "size": 5475,
+      "sha256": "bed03d26dc9ddbb8f05364d1e611d77d65b9fd8e217f9c420352ef1989ff1a42"
+    },
+    {
+      "path": "doc/sessions/S082-book-p12-ch07/\u89e3\u8aac\u66f8.md",
+      "size": 8892,
+      "sha256": "c951cc8928a4bb5e71a41f5d978b9aea790afdec3ce82d71fcb649a253a7164a"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -3018,9 +3048,14 @@
       "sha256": "86dd867b8c07754ce462e19f72b31d148210ca962a9a5cc0279f39732a5f1a4e"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S082-ch07.md",
+      "size": 2488,
+      "sha256": "5dd32b7e4dc2b411e2872ae1082d69352164cc2f223a491583e5f59cc6cf6d85"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 6714,
-      "sha256": "a86b2c92b621697464d24319c459886c0e08c187671c756b5678ba7051bcf5b0"
+      "size": 6865,
+      "sha256": "b229004add0d45c40caab8c8e791e2036bdde1710548548a85c5ba4ef52a8950"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3473,6 +3508,11 @@
       "sha256": "49c4c0c01443d5b960b7eb6caff318ab202b8007e05c3170ac6bd16a25f59ade"
     },
     {
+      "path": "log/work/2026-12-02-s082-book-p12-ch07.md",
+      "size": 8914,
+      "sha256": "3d68681e879f7d08bfdb622425cbdd232de6f7a283c89b1160a92b7772ab30ba"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -3634,8 +3674,8 @@
     },
     {
       "path": "slides/chapters/07-msl.html",
-      "size": 9209,
-      "sha256": "8750c346182f24fdcc6a73e665fc6fc45318a050ff401517491f3c6aa0a370d8"
+      "size": 23735,
+      "sha256": "39f7b064be1b15249311cd74fa344246f9fc3bf7281ed5f223c66765faf491fd"
     },
     {
       "path": "slides/chapters/08-basic-models.html",
@@ -3961,6 +4001,16 @@
       "path": "src/Modelica/model_counts.py",
       "size": 4393,
       "sha256": "b54ecea67e53d785ec8f45eb3dda96ba132e249a998dbd019a707b40dd4d8efb"
+    },
+    {
+      "path": "src/Modelica/msl_usage.py",
+      "size": 2553,
+      "sha256": "b0764e7a1783833fca7cbe62e3a888b0413f98529f7e9d96ad8bc06bc1dbbf82"
+    },
+    {
+      "path": "src/Modelica/msl_version.mos",
+      "size": 517,
+      "sha256": "3de6419b246de72e8dd6a801581e676c10a4fc6b549adfe2e6741b98825e388e"
     },
     {
       "path": "src/Modelica/rumoca/Decay.mo",
@@ -4409,8 +4459,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 13107,
-      "sha256": "e49e1bc61c19dd653581afe3b88ab4eb12b85fdf97f80cfc961b8f356b4cdb57"
+      "size": 13462,
+      "sha256": "887bf50b4f6297b9a8df7ba48629994c54a6c0f295223b7c1a9541ce4023d305"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4441,6 +4491,11 @@
       "path": "src/marimo/ch06_package_design.py",
       "size": 8066,
       "sha256": "fa503c176e9600432afcb1dac0f1f2d1e82d01edc77d7edf9fcd9928d0410600"
+    },
+    {
+      "path": "src/marimo/ch07_msl_usage_map.py",
+      "size": 8863,
+      "sha256": "16e302fb61c2a9400e1628d266bfd39e4c05e576ef3c93f70cbe05826fd4540e"
     },
     {
       "path": "src/marimo/ch08_spring_heat_balance.py",
@@ -4596,6 +4651,11 @@
       "path": "tests/test_ch06_package_structure.py",
       "size": 4587,
       "sha256": "4362735bd0b25c27173690ede5169d7d4306de437629ad3992b690c84b5bb4db"
+    },
+    {
+      "path": "tests/test_ch07_msl_usage.py",
+      "size": 4915,
+      "sha256": "d2b3c6c093df8506255ea6483625c144117dbb524b2861632f715698726a859b"
     },
     {
       "path": "tests/test_check_docs.py",
@@ -4774,8 +4834,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1472,
-      "sha256": "18866e659e390ae0d5c8fa4f7137ace05e51da13fa33b768e5f4014eb994b3ba"
+      "size": 1502,
+      "sha256": "3fcf794d7949b694d25b90b30cc0b262eaab38087c0a5e30d1f8708bc1c4c4f5"
     }
   ]
 }

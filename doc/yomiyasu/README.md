@@ -59,3 +59,4 @@
 | [S079-ch03](2026-12-02-S079-ch03.md) | `book/chapters/03-language.md`、`book/exercises/03.md` | 3 件（章。読点を外した 3 件） |
 | [S081-ch06](2026-12-02-S081-ch06.md) | `book/chapters/06-design.md`、`book/exercises/06.md` | 1 件（演習。読点を外した 1 件） |
 | [S080-ch04](2026-12-02-S080-ch04.md) | `book/chapters/04-acausal.md`、`book/exercises/04.md` | 5 件（章。読点を外した 3 件と、文末の繰り返しをほどいた 2 件） |
+| [S082-ch07](2026-12-02-S082-ch07.md) | `book/chapters/07-msl.md`、`book/exercises/07.md` | 7 件（章 5、演習 2。読点を外した 7 件） |

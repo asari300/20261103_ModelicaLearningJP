@@ -1,0 +1,8 @@
+// 07 章（S082）。リポジトリの根から `omc src/Modelica/msl_version.mos`。
+// check.mos と verify.mos が要求する MSL の版（4.0.0）に対して、omc が実際に読み込んだ版を印字する。
+// 期待: 1 行目 true、2 行目 "4.1.0"（OpenModelica 1.27.2、omlibrary に 4.0.0 と 4.1.0 がある環境。S082 の手元の実行）。
+loadModel(Modelica, {"4.0.0"});
+getVersion(Modelica);
+loadFile("src/Modelica/ModelicaLearningJP/package.mo");
+getErrorString();
+getVersion(Modelica);
