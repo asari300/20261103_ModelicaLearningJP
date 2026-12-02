@@ -1,79 +1,124 @@
-# FOSSEE：教育活動と化学
+# 18 FOSSEE：OpenModelica の公開資料と、この教材との併用
 
 ## 学習目標・前提・時間
 
-目標：普及活動と個別ソフトウェアの境界を説明する。 前提：Modelica の基本式と単位。目安：45分。
+- FOSSEE の活動と、ライブラリの OMChemSim を、配布元の記述で区別できる。
+- 公開資料の数を確認日つきの値として引き、数え方を言える。
+- 題の語から近い章を選び、「題が近い」と「内容が同じ」を書き分ける。
 
-## 対象と位置づけ
+前提は [17](17-other-domains.md) の OMChemSim の位置と [02](02-environment.md)。時間は 45 分。次は [19](19-ide-history.md)。FOSSEE の資料とモデルは、取得も実行もしていない。
 
-FOSSEE IIT Bombay は OMChemSim を開発・維持する研究グループとして記載されている。[7] OMChemSim の化学成分モデルと、その周辺の教材・flowsheet 活動は同じ製品ではない。[7][21]
+## 原理: FOSSEE の活動と、OMChemSim という製品
 
-## 構成と境界
+fossee.in は FOSSEE を、教育と研究での自由なソフトウェア（FLOSS）の利用を進める事業で、インドの教育省の ICT による教育の国家ミッションの一部と書く [300]。OpenModelica の頁の目標は商用のライセンスに頼らず使えるようにすることである [301]。
+
+OpenModelica の活動は 3 つ読み取れる。Textbook Companion は標準の教科書の解答例を OpenModelica に移し、書籍の本文は配布しない [35][36]。Spoken Tutorial は約 10 分の画面録画による自習の教材である [302]。Flowsheeting は既存のフローシートを OpenModelica で組み直す活動である [304]。
+
+OMChemSim は活動ではなくライブラリで、README は FOSSEE の研究グループが開発・維持すると書く [7]。条件も別に読む。
+
+## 式の導出と単位の確認: 混合器の収支
+
+最初の確認は単位操作 1 つの収支である。この教材の検算は反応も蓄積も無い混合器で、FOSSEE の資料の値ではない。
+
+1. 全質量: `m_out = m1 + m2`。単位は kg/s。
+2. 成分 A: `m_out*w_out = m1*w1 + m2*w2`。w は質量分率（無次元）で、両辺は kg/s。
+3. m1 = 1 kg/s（w1 = 0.2）、m2 = 3 kg/s（w2 = 0.4）なら、m_out = 4 kg/s、成分 A は 0.2 + 1.2 = 1.4 kg/s、w_out = 1.4/4 で 35%。
+
+## 数値例: 公開されている数と、題の語から見た章
+
+**例 1: 完了した書籍の数。** Completed Books の一覧は 68 冊（Sl No 1〜68）で、Year of Completion の列は 2017 年 18 冊、2018 年 11 冊、2019 年 27 冊、2020 年 11 冊、2021 年 1 冊（和は 68）。2019 年は 39.7% を占める。年は完了の年で、出版年ではない。Sl No 6 の頁は出版年を 2010、一覧は 2017 とする [306]。Resources の頁は Journal Publications 2 件、Conference Proceedings 5 件、Fellowship/Internship Report 14 件を挙げ [37]、Spoken Tutorial の検索は 14 本を返した（要旨のみ）[303]。数は更新で変わる。
+
+**例 2: 題の語と章。** 題に語を含む冊を数える（大文字小文字を区別しない）。内容は読んでいない。
+
+| 題の語 | 冊数 | 近い章 |
+| --- | --- | --- |
+| heat transfer | 9 | 08・10 |
+| fluid | 11 | 09 |
+| thermodynamics | 8 | 14・15 |
+| chemical | 14 | 17 |
+| control | 1 | 28 |
+
+heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。
+
+## 構成図
 
 ```mermaid
 flowchart LR
-  教科書の課題 --> モデル
-  モデル --> flowsheet
-  flowsheet --> 検算
+  F["FOSSEE（IIT Bombay）"] --> A["Textbook Companion: 解答コード"]
+  F --> B["Spoken Tutorial: 動画"]
+  F --> C["Flowsheeting: 化学フローシート"]
+  F --> D["OMChemSim: ライブラリ"]
+  A --> E["題の語から 08・09・10・14・15・17・28 章へ"]
+  B --> G["03・04・19 章の前提"]
+  D --> H["License 頁: BSD 3-Clause"]
 ```
 
-矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。
+上の 3 つは活動、OMChemSim はライブラリで、条件の頁も別。矢印は章への読み方の候補で、内容の一致ではない。
 
-## 原理と単位
+## 実行
 
-混合器の定常物質収支は Σm_in = Σm_out [kg/s]。成分ごとの収支も書き、反応がある場合は生成消費項を追加する。
+```bash
+python3 src/Python/figures/fig_fossee_map.py
+python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_ch18_fossee -v
+```
 
-## 手順と期待結果
+1 本目は `data/fossee-map/` に CSV 3 本と SVG 2 枚を作る。2 本目はバイト比較、3 本目は本文の表との一致を見る。FOSSEE のコードの取得と実行は含めない。
 
-公式ドキュメントで flowsheet の入力単位、物性パッケージ、境界条件を確認し、単位操作一つから追試する。[21] 元教材の配布条件を確認するまではコピーしない。
+## 期待結果と図の読み方
 
-期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。
+![Completed Books の完了年ごとの冊数。2017 が 18、2018 が 11、2019 が 27、2020 が 11、2021 が 1](../../data/fossee-map/completed_by_year.svg)
 
-## エラーと切り分け
+横軸は Year of Completion、縦軸は冊数。2019 年が最も多く、2021 年は 1 冊（Sl No 68）。`keyword_counts.svg` は例 2 の冊数である。
 
-収支が合わないときは質量流量とモル流量の取り違え、組成の合計、入力と出力の符号を調べる。
+| 内容 | 区分 |
+| --- | --- |
+| 一覧の 68 冊、Resources の 3 つの数、各頁の記述 | 配布元のページを読んだだけ（本文を取得、2026-12-03） |
+| Spoken Tutorial の 14 本 | 読んだだけ（要旨のみ） |
+| 年ごとの数、題の語の数 | 実行した（手元、Python の計算） |
+| 解答コード、OMChemSim、フローシート | 未実行（取得もしていない） |
 
-## 演習とヒント
+## 配布元の表示の読み方
 
-2つの流入が 1 kg/s と 3 kg/s の非反応混合器の流出量は？
+om.fossee.in の頁の下には CC BY-SA 4.0 の表示と、FOSSEE のロゴと関連の図の無許諾の利用を禁じる通知が、別に並ぶ [35][301]。一覧はリンク先に例題のコードだけがあり、書籍の部分は複製しないと書く [35]。OMChemSim の docs の License は BSD 3-Clause（Copyright 2020 FOSSEE）で、README には無い [305][7]。表示は別々で、1 つから他の配布物の条件は言えない。使うときはその配布物の表示を読む。法的な判断はしない。
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/18-fossee.md)。
+Flowsheeting の頁が案内する OpenModelica は v1.14.1、ライブラリは Simulator-v1.0.zip である [304]。この教材の 1.27.2 とは版が違い、案内どおりに動くかは確かめるまで書かない。
 
-## 解答・評価基準
+## よくある誤りと切り分け
 
-4 kg/s。密度や体積流量は別途物性を必要とする。
+- 症状: 完了年を出版年と書く。原因: 列名の読み違い。確認: [306] の出版年と比べる。
+- 症状: 題の語が同じなので、同じ内容と書く。原因: 題しか読んでいない。確認: 該当の頁の例題（未実施）。
+- 症状: README に無いので、ライセンスは無いと書く。原因: 頁を 1 つしか読んでいない。確認: [305]。
 
-## 制約と確認日
+## 演習
 
-初回取得はタイムアウトしたが、2026-11-05 UTCの再取得でCompleted Books、Textbook Companion Project、Resourcesの公式本文をHTTP 200で確認した。[35][36][37] 個別コードのダウンロード・OpenModelica実行は未実施。
+[演習 18](../exercises/18-fossee.md) の 6 問と発展 1 問。
 
-## 公開教材を選ぶ具体例
+図解は [ch18-fossee-resource-map.html](../figures/explainers/ch18-fossee-resource-map.html)、ノートは `src/marimo/ch18_fossee_resource_map.py`（[開き方](../../src/marimo/README.md)）。
 
-Textbook Companionは標準教科書の解答例をOpenModelicaコードに移す活動で、書籍本文を配布するものではない。[35][36] Completed Booksで次を確認できる。[35]
+## まとめと次の章
 
-|教材名・著者|一覧の完了年|本教材との接続|
-|---|---|---|
-|Heat Transfer 10th Edition — J P Holman|2017|08・10章の熱伝導/熱収支から追試する|
-|Fluid Mechanics — Frank M. White|2019|09章の圧力と流量、仮定した密度を照合する|
-|Fundamentals Of Engineering Thermodynamics — Moranほか|2021|15章のエネルギー収支/冷媒物性へ進む|
+- 活動と OMChemSim は別の対象で、表示も別に読む。
+- 数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。
+- FOSSEE の資料は取得も実行もしていない。
 
-一覧の完了年は書籍の出版年やOpenModelica対応版ではない。[35] 各書籍リンクから対象例を選び、元の問題番号・入力・単位・媒体・実行環境を記録する。最初の比較対象には [本教材の熱容量例](../../src/Modelica/ModelicaLearningJP/package.mo) と [Python検算](../../src/Python/examples/basics.py) を使える。定常熱移動の式と過渡熱容量の式を同じ問題と思い込まない。
+次は [19](19-ide-history.md) で、OpenModelica の IDE の歴史を読む。
 
-一覧ページのフッターにはCC BY-SA 4.0表示と、FOSSEEロゴ・関連画像について無許諾利用を禁じる別通知がある。[35] この表示だけからダウンロードコード・書籍本文・ロゴに一律の再利用許可があるとは判断せず、個別配布物のLICENSE/著作権表示も読む。本リポジトリには第三者の問題本文・コードを転載していない。
+## 制約と出典
 
-ResourcesにはSpoken Tutorialへの案内と、化学プロセスシミュレーション・物性計算の論文、教材利用の学習経路がある。[37] まず単位操作一つで入出力の物質/熱収支を確認してからflowsheet全体へ進む。収束失敗時は媒体と相状態、境界の自由度、初期値の順に切り分ける。
+- 確認日: 2026-12-03（JST。UTC では 2026-12-02）。[303] 以外は頁を取得して読んだ。[303] は要約経由（要旨のみ。通常の取得は 403）。
+- 【未確認】: Spoken Tutorial の全題と動画の中身、解答コードの中身・版・個別のライセンス、docs の Requirements & Installation の本文（取得した HTML は見出しだけ）、完了年の公式な定義。
+- [7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md
+- [21] https://omchemsim.readthedocs.io/en/latest
+- [35] https://om.fossee.in/textbook-companion/completed-books
+- [36] https://om.fossee.in/textbook-companion-project
+- [37] https://om.fossee.in/resources
+- [300] https://fossee.in/
+- [301] https://om.fossee.in/
+- [302] https://om.fossee.in/spoken-tutorial
+- [303] https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English
+- [304] https://om.fossee.in/chemical/flowsheeting-project
+- [305] https://omchemsim.readthedocs.io/en/latest/license.html
+- [306] https://om.fossee.in/textbook-companion/textbook-run/5
 
-## 再利用の境界：活動とソフトウェア
-
-FOSSEE は IIT Bombay のグループであり、OMChemSim はそのグループが開発する Modelica 化学プロセスモデル群である。[7] 混合器に 1 kg/s と 3 kg/s を流す例はこの教材独自の検算であり、特定の FOSSEE 公開教材を再配布したものではない。教材本文・図・サンプル・ソフトは別々に権利条件を確認する。flowsheet を入手しても媒体定義と相平衡モデルが揃わなければ物質収支以外の物性を再現できない。
-
-## Sources
-
-[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim
-[21] https://omchemsim.readthedocs.io/en/latest — OMChemSim docs
-
-[35] https://om.fossee.in/textbook-companion/completed-books — FOSSEE Completed Books（本文取得）
-
-[36] https://om.fossee.in/textbook-companion-project — Textbook Companionの目的（本文取得）
-
-[37] https://om.fossee.in/resources — FOSSEE学習資源・論文一覧（本文取得）
+[//]: # (chapter-type: v2)
