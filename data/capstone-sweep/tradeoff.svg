@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Electricity and deviation for R = 2 to 6 K/kW</title>
+<desc>Each curve joins the points R = 2, 2.5, 3, 4, 5 and 6 K/kW of one controller. A larger R lowers both the electricity and the deviation. At R = 3 the PID uses the least electricity, the one-step MPC has the smallest deviation.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="311.71" x2="698" y2="311.71" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="315.71" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="269.43" x2="698" y2="269.43" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="273.43" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="227.14" x2="698" y2="227.14" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="231.14" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="184.86" x2="698" y2="184.86" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="188.86" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="142.57" x2="698" y2="142.57" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="146.57" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="100.29" x2="698" y2="100.29" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="104.29" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">70</text>
+<line x1="131.66" y1="354" x2="131.66" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="131.66" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="230.67" y1="354" x2="230.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="230.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">25</text>
+<line x1="329.67" y1="354" x2="329.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="329.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="428.67" y1="354" x2="428.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="428.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">35</text>
+<line x1="527.67" y1="354" x2="527.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="527.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="626.68" y1="354" x2="626.68" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="626.68" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">45</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="657.84,65.17 574.25,203.30 474.52,266.00 290.64,289.81 170.61,298.79 89.92,304.90" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,93.70 606.87,226.20 507.87,279.98 299.97,311.18 191.06,315.77 101.96,315.41" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="683.21,91.23 597.68,229.59 492.27,294.39 304.21,331.44 181.70,337.84 99.10,340.67" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">PID</text>
+<line x1="133" y1="24" x2="151" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="157" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">hysteresis 20.5/21.5</text>
+<line x1="307" y1="24" x2="325" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="331" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">one-step MPC</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">electricity for 24 h (kWh)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">sum of |T - 21| dt (K h)</text>
+</svg>

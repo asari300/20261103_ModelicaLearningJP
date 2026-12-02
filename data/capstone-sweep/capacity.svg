@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Heat needed to hold 21 C and the 6 kW limit, one day</title>
+<desc>The steady heat that holds the set point is 9.70 kW at 2 h, falls to 5.00 kW at 14 h and stays above the 6 kW limit for 64 of 96 steps, so the set point cannot be held all day.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">12</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="214.12" y1="354" x2="214.12" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="214.12" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="338.32" y1="354" x2="338.32" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="338.32" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="462.52" y1="354" x2="462.52" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="462.52" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,121.34 96.13,119.82 102.34,118.49 108.55,117.35 114.76,116.41 120.97,115.68 127.18,115.16 133.39,114.84 139.60,114.73 145.81,114.84 152.02,115.16 158.23,115.68 164.44,116.41 170.65,117.35 176.86,118.49 183.07,119.82 189.28,121.34 195.49,123.05 201.70,124.93 207.91,126.98 214.12,129.18 220.33,131.54 226.54,134.03 232.75,136.66 238.96,139.40 245.17,142.25 251.38,145.19 257.59,148.21 263.80,151.30 270.01,154.44 276.22,157.63 282.43,160.84 288.64,181.33 294.85,184.56 301.06,187.77 307.27,190.96 313.48,194.10 319.69,197.19 325.90,200.21 332.11,203.15 338.32,206.00 344.53,208.74 350.74,211.37 356.95,213.86 363.16,216.22 369.37,218.42 375.58,220.47 381.79,222.35 388.00,224.06 394.21,225.58 400.42,226.91 406.63,228.05 412.84,228.99 419.05,229.72 425.26,230.24 431.47,230.56 437.68,230.67 443.89,230.56 450.10,230.24 456.31,229.72 462.52,228.99 468.73,228.05 474.94,226.91 481.15,225.58 487.36,224.06 493.57,222.35 499.78,220.47 505.99,218.42 512.20,216.22 518.41,213.86 524.62,211.37 530.83,208.74 537.04,188.73 543.25,185.89 549.46,182.95 555.67,179.92 561.88,176.84 568.09,173.69 574.30,170.51 580.51,167.29 586.72,164.07 592.93,160.84 599.14,157.63 605.35,154.44 611.56,151.30 617.77,148.21 623.98,145.19 630.19,142.25 636.40,139.40 642.61,136.66 648.82,134.03 655.03,131.54 661.24,129.18 667.45,126.98 673.66,124.93 679.87,123.05" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,206.00 686.08,206.00" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">heat needed at 21 C (kW)</text>
+<line x1="280" y1="24" x2="298" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="304" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">maximum 6 kW</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heat (kW)</text>
+</svg>
