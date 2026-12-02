@@ -92,6 +92,17 @@ class CheckDocsTest(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn('[explainers] book/figures/explainers/ch01-x.html: NG', out)
 
+    def test_explainer_svg_with_an_external_font_fails(self):
+        # Excalidraw の SVG は外部のフォントを埋め込みやすい（S054）。HTML と同じ検査にかける
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(Path(tmp))
+            d = Path(tmp) / 'book/figures/explainers'
+            d.mkdir(parents=True)
+            (d / 'ch01-x-diagram.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"><style>@import url("https://fonts.googleapis.com/a.css");</style></svg>')
+            code, out = run(Path(tmp))
+        self.assertEqual(code, 1, out)
+        self.assertIn('[explainers] book/figures/explainers/ch01-x-diagram.svg: NG', out)
+
 
 if __name__ == '__main__':
     unittest.main()

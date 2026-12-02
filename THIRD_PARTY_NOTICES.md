@@ -8,8 +8,8 @@
 |---|---|---|
 |Mermaid|10.9.3、[mermaid.min.js](slides/assets/mermaid.min.js)|MIT。著作権・許諾・免責の全文は [MERMAID-LICENSE.txt](slides/assets/MERMAID-LICENSE.txt)。ローカル描画に使用|
 |frontend-slides|[zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) @ 9906a34、取得 2026-12-02、[.claude/skills/frontend-slides/](.claude/skills/frontend-slides/SKILL.md)|MIT。LICENSE は [.claude/skills/frontend-slides/LICENSE](.claude/skills/frontend-slides/LICENSE)。入れた範囲は `SKILL.md`・`animation-patterns.md`・`viewport-base.css`・`LICENSE` で、`scripts/`・プリセット・テンプレートは入れない。先頭に本リポジトリの制限を追記した|
-|visual-explainer（同梱の Pele を含む）|[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) @ 916b212、取得 2026-12-02、[.claude/skills/visual-explainer/](.claude/skills/visual-explainer/SKILL.md)|MIT。LICENSE は [.claude/skills/visual-explainer/LICENSE](.claude/skills/visual-explainer/LICENSE)。`kit/vendor/` の Pele（obsidianmd/pele、同梱の Lucide は ISC）の許諾は [PELE-LICENSE](.claude/skills/visual-explainer/kit/vendor/PELE-LICENSE)。Google Fonts の埋め込みなどを変えた。差と入れなかったものは [LOCAL-CHANGES.md](.claude/skills/visual-explainer/LOCAL-CHANGES.md)|
-|excalidraw-diagram-skill|同梱しない（[coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) @ 8646fcc、確認 2026-12-02）|LICENSE が無く、再配布の許諾が無い。`.claude/skills/excalidraw-diagram/` は `.gitignore` で除外する。手元で使う手順は [.claude/skills/README.md](.claude/skills/README.md)|
+|visual-explainer（同梱の Pele を含む）|[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) @ 916b212、取得 2026-12-02、[.claude/skills/visual-explainer/](.claude/skills/visual-explainer/SKILL.md)|MIT。LICENSE は [.claude/skills/visual-explainer/LICENSE](.claude/skills/visual-explainer/LICENSE)。`kit/vendor/` の Pele（obsidianmd/pele、同梱の Lucide は ISC）の許諾は [PELE-LICENSE](.claude/skills/visual-explainer/kit/vendor/PELE-LICENSE)。Google Fonts の埋め込みなどを変え、S054 で CLI の model と `--open` を止め、固定版の `playwright-core` の `package.json` を足した。差と入れなかったものは [LOCAL-CHANGES.md](.claude/skills/visual-explainer/LOCAL-CHANGES.md)|
+|excalidraw-diagram-skill|同梱しない（[coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) @ 8646fcc、確認 2026-12-02）|LICENSE が無く、再配布の許諾が無い。`.claude/skills/excalidraw-diagram/` は `.gitignore` で除外する。手元で使う手順は [.claude/skills/README.md](.claude/skills/README.md)。描画はスキルでなく自前の `scripts/render_excalidraw.py`|
 
 Mermaidは初期実装時に固定版を取得。資産の版と取得について [基礎検証記録](doc/reports/core-validation.md) を参照。ライセンス表示を削除して再配布しない。本文の図は教材用のMermaid定義であり、第三者資料の図をそのまま転載したものではない。
 
@@ -18,7 +18,11 @@ Mermaidは初期実装時に固定版を取得。資産の版と取得につい�
 - Markdown生成: `markdown-it-py==3.0.0` と `mdurl==0.1.2`。固定指定は [requirements-slides.txt](scripts/requirements-slides.txt)。仮想環境はGit追跡対象外。
 - FMI実行: `FMPy==0.3.26` と固定依存は [requirements-fmi.txt](requirements-fmi.txt)。FMPy本体はBSD-2-Clauseで、同梱する第三者要素に追加条件がある。配布元のLICENSE全文を確認し、venvを成果物に含めない。[実行記録と条件](doc/reports/integration-validation.md)。
 - ノートブック（`src/marimo/`）: `marimo==0.26.0`（Apache-2.0。ライセンス・版の確認 https://pypi.org/pypi/marimo/json 、確認日 2026-12-02）と、固定した推移的依存は [requirements-marimo.txt](requirements-marimo.txt)。別の `.venv-marimo`（Git追跡対象外）に入れ、venvを成果物に含めない。推移的依存のライセンスは個別には確認しておらず【未確認】。
-- ブラウザ検証: Playwright 1.56.0、取得したChromiumは開発キャッシュに限定。ブラウザ・依存ライブラリ・キャッシュを教材と一緒に再配布しない。実際の検証対象と版は検証報告に記録する。
+- ブラウザ検証: Playwright 1.64.1（[requirements-browser.txt](requirements-browser.txt)）、取得したChromiumは開発キャッシュに限定。ブラウザ・依存ライブラリ・キャッシュを教材と一緒に再配布しない。実際の検証対象と版は検証報告に記録する。
+- 図解の道具（S054。どれも成果物に同梱しない。確認日 2026-12-02）:
+  - Node.js 24.23.0（`mise.toml`・`mise.lock`）。手元の開発環境にだけ入れ、visual-explainer のレンダラ（`kit/render.mjs`）を動かす。ライセンスは配布物の `LICENSE`（MIT を主とし、同梱の第三者部分の条件が続く。第三者部分は個別に確認しておらず【未確認】）。取得元 https://nodejs.org/dist/v24.23.0/ 。
+  - `playwright-core` 1.64.1（Apache-2.0、https://registry.npmjs.org/playwright-core/1.64.1 と配布物の LICENSE で確認）。固定は [.claude/skills/visual-explainer/package-lock.json](.claude/skills/visual-explainer/package-lock.json)。`node_modules/` は Git 追跡対象外で、成果物に含めない。ブラウザは入れず、Python 側の Playwright が取得した Chromium のキャッシュを使う。
+  - `@excalidraw/excalidraw` 0.18.1（MIT、https://registry.npmjs.org/@excalidraw/excalidraw/0.18.1 、2026-04-20 公開）と React 18.3.1。[scripts/render_excalidraw.py](scripts/render_excalidraw.py) が手元の作業時だけ esm.sh の固定 URL から取得して SVG を書き出す。取得物は保存せず、書き出した SVG に外部のフォントや URL を残さない。内容の照合（SRI）は無く【未確認】。
 
 ## OpenFOAM由来のケース設定
 

@@ -16,9 +16,9 @@ metadata:
 - 出力先は、リポジトリ内の決まった場所を `-o` で明示する。章の図解は `book/figures/explainers/chNN-<slug>.html`（規則は [../README.md](../README.md)）。既定の `~/.agents/diagrams/` を使わない。ソース `*.src.html` も同じ場所に置いてよい。
 - `<ve-flow>` の model（`<script type="text/plain" model>`）と `/state-machine` を使わない。リポジトリのコードを子プロセスで実行するため。
 - plan ページを作らない（絶対パスが HTML に入る）。`/plan-review`・`/generate-visual-plan` は無い。
-- `--open`、`npm install`、`npx -y`、MCP、動画（`/generate-video`）、pptx（`--pptx`）、AI 画像生成（surf など外部 API）を使わない。
+- `--open`（S054 のパッチで無効）、`npx -y`、MCP、動画（`/generate-video`）、pptx（`--pptx`）、AI 画像生成（surf など外部 API）を使わない。依存の導入は、このフォルダの `package.json` と `package-lock.json` が固定する `playwright-core` 1.64.1 の `npm ci` だけ（`mise run explainers:check` が回す）。
 - 外部フォント・CDN なし。three.js を jsDelivr から読む記述（`references/motion.md` の importmap）は使わない。`references/extras.md` の Images と Older recipes の節は削ってある。
-- レンダラ（`kit/render.mjs`）は Node が要る。`mise.toml` に node が無い（S052 では足していない）ので、既定は「レンダラを使わず、この SKILL.md と `templates/` を手引きとして HTML を手で書く」。レンダラを使うなら、まずユーザーの判断を得る。`kit/look.mjs` はブラウザで見るために `playwright-core` を読み、出力フォルダの `*.sheet*.png` と `*.crops/` を消す。
+- レンダラ（`kit/render.mjs`）は Node 24.23.0（`mise.toml`・`mise.lock`）で動かす。ソース `book/figures/explainers/chNN-<slug>.src.html` を `mise run explainers:build` で `chNN-<slug>.html` にする（ユーザーの判断、2026-12-02、S054）。`render.mjs` の CLI は S054 のパッチで `models: false`（`<script type="text/plain" model>` を実行しない）で、`--open` は何もしない。`kit/look.mjs` は `mise run explainers:check` だけが動かし、出力先は無視される `.explainers-out/`。`look.mjs` は出力フォルダの `<名前>.sheet*.png` と `<名前>.crops/` を `rmSync` で消す（`.explainers-out/` の中だけ）。
 - 生成した HTML は `check_docs.py`（`book/figures/explainers/*.html` の外部 URL 検査）を通す。
 # Visual Explainer
 

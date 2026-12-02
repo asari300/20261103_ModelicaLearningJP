@@ -105,7 +105,8 @@ python3 src/Python/figures/fig_room_control.py
 ## 3.5 ノートブックと図解（S053 から、章ごとに 1 本と 1 枚）
 
 - `src/marimo/chNN_<slug>.py`: スライド 6 枚前後、解説へのリンク、図、対話（スライダー 1〜2 個）、`.mo` の実行（ボタン。omc が無ければ「未実行」と記録済みの値）、演習へのリンク。型は [src/marimo/README.md](../../src/marimo/README.md)。数値と図は図のモジュールを import して呼び、作り直さない。
-- `book/figures/explainers/chNN-<slug>.html`: 仕組みの図解 1 枚（自己完結、日本語、ライトとダーク、外部 URL なし）。新しい数値を作らない。
+- `book/figures/explainers/chNN-<slug>.src.html` と、`mise run explainers:build` が作る `chNN-<slug>.html`: 仕組みの図解 1 枚（visual-explainer のレンダラ。自己完結、日本語、ライトとダーク、外部 URL なし）。新しい数値を作らない。HTML は手で直さず、ソースを直して作り直す（S054）。
+- `chNN-<slug>.excalidraw` と、`mise run explainers:excalidraw` が書き出す `chNN-<slug>-diagram.svg`: 仕組みを 1 枚で示す Excalidraw の図。図解 HTML とノートブックが SVG を 1 か所ずつ参照する。
 - 章の「演習」の節に、両方への相対リンクを 1 行置く（`../figures/explainers/chNN-<slug>.html` と `src/marimo/chNN_<slug>.py`）。
 
 ## 4. 置いてはいけないもの

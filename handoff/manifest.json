@@ -1,6 +1,6 @@
 {
-  "git_base": "b95c6132b1a0846c032449d7ec29fd15f3bdbad9",
-  "created_utc": "2026-12-02T08:56:11.925937+00:00",
+  "git_base": "2389d97e64800f47f3c81e5840050b120c93172b",
+  "created_utc": "2026-12-02T09:38:46.019446+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -19,13 +19,13 @@
     },
     {
       "path": ".claude/skills/README.md",
-      "size": 3002,
-      "sha256": "b09c7591f5854e593066f659e296af8f0def54c4dcd91e2d2791b43a46e60c71"
+      "size": 4909,
+      "sha256": "e3ba1845e477b0c63897c7242c6e7dc8e45c6c14d92597df055f99079c8bdbf4"
     },
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "dddc5a6e1acbfd4d18e92e4e5b2e72fd4ecd1f09afc7993c8023bb1c201aa641"
+      "sha256": "f9aad7a8eee3d8380812d6131e491a8efda285845b2a3d559e143c94384b9cdb"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -34,8 +34,8 @@
     },
     {
       "path": ".claude/skills/frontend-slides/SKILL.md",
-      "size": 30005,
-      "sha256": "98587ede91d4e16b33872cd3151235b2f6f383377f1ff30fdda3021d2656192c"
+      "size": 30152,
+      "sha256": "ceb8e3b938f87b88f40008ab801d06ae6aff1ba0fd872be1bd17f8b208082f3a"
     },
     {
       "path": ".claude/skills/frontend-slides/animation-patterns.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": ".claude/skills/session-docs/check_docs.py",
-      "size": 9867,
-      "sha256": "5fceb79fe2ff3f2d28c4686140b5cdabc8b535d3b3a9d41d427bfd577c3f1e5d"
+      "size": 9945,
+      "sha256": "b9f700c809f608c84221a9e06fffe2017a9ee1a731e8902b26767d4672e57084"
     },
     {
       "path": ".claude/skills/session-docs/render_slides.py",
@@ -74,13 +74,13 @@
     },
     {
       "path": ".claude/skills/visual-explainer/LOCAL-CHANGES.md",
-      "size": 3162,
-      "sha256": "62dcd2b7620fa73b7123ae23540dfe49e2e3e073443e54f16a0cd98a275c7136"
+      "size": 4335,
+      "sha256": "da88e68739238fbde4c1fc9e34d2d8a1866ca9173e10b0c8a9bee89f7a5caefa"
     },
     {
       "path": ".claude/skills/visual-explainer/SKILL.md",
-      "size": 10952,
-      "sha256": "f7e5edd561d4e5a7383ba5cbe13daa919caecb37e7cf3fc19d3bf4a3802c24af"
+      "size": 11377,
+      "sha256": "6b6ebb65b6b7f989db6b1bdd8b98644eca9dccb6031d38f9571bacdfee00e257"
     },
     {
       "path": ".claude/skills/visual-explainer/commands/compare.md",
@@ -164,8 +164,8 @@
     },
     {
       "path": ".claude/skills/visual-explainer/kit/render.mjs",
-      "size": 21225,
-      "sha256": "a630e03ea5020be0abf507388bfe36c1b3fe12922d8b6b1126482dd0e2e1ed6f"
+      "size": 21288,
+      "sha256": "7531d5fd8c7503fc3fb6dfbcbab85dde21568dcb5550a7b676579da45a63b9f9"
     },
     {
       "path": ".claude/skills/visual-explainer/kit/reply.js",
@@ -186,6 +186,16 @@
       "path": ".claude/skills/visual-explainer/kit/vendor/pele.mjs",
       "size": 677817,
       "sha256": "f5f81e8e796a36340f593f676466189c9183626082a5c6efab9b02a92c9a1da7"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/package-lock.json",
+      "size": 652,
+      "sha256": "dcd4c648debc2c4f3e77561f714e1566c35c0fef51c95631cb4cdc88633fe392"
+    },
+    {
+      "path": ".claude/skills/visual-explainer/package.json",
+      "size": 269,
+      "sha256": "87d8956ec372426ec2a8d8d033e30bf04b4316b66906eab76792e6c5102a3db0"
     },
     {
       "path": ".claude/skills/visual-explainer/references/diagrams.md",
@@ -244,13 +254,13 @@
     },
     {
       "path": ".gitignore",
-      "size": 682,
-      "sha256": "b271a7f3ffdaf23a2c72a52779a7dd420933fd7a61b7b49a62ec1d7c4450eb02"
+      "size": 773,
+      "sha256": "6e05f021466f4e501a47c0a8cbdf460bc747af40b26b01f3a9ee8327cec81c4d"
     },
     {
       "path": "CLAUDE.md",
-      "size": 12307,
-      "sha256": "61baa9801ee413900dacf1cd0d522db56ff3b3cffde6a7b180fabf42fdc61580"
+      "size": 12929,
+      "sha256": "d40972efb27f3468e5916063461f0549002e0ab9654437b17f51028b85089a64"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -265,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "ceb3481cab91103f16adfbfed68efb52f0f6944ff7da9e2a1f819e2099ae04e4"
+      "sha256": "c7795edd88f0bad564b75a392e7e9e8224fafbc0c3bd10829df68617ac55edc0"
     },
     {
       "path": "LICENSE",
@@ -275,12 +285,12 @@
     {
       "path": "README.md",
       "size": 31276,
-      "sha256": "70bd5cf481ca5e0db93153c3455ad2813ff9f83a17c07e7041756e831f27c530"
+      "sha256": "bff8ddcc1167c7940955de7ad81598d0cacc69d9b43dce066f60a2c5ae99b291"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 6773,
-      "sha256": "076b79e6e8cd46c3821602ae69ddae69a7f7ab37a3af70862cd4b1d87caae359"
+      "size": 8358,
+      "sha256": "33cf3b556f4896efac3c3fc06452e3238970e18236317128203e7da05c9df039"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -643,14 +653,44 @@
       "sha256": "89db1c6d403e769a6e3520f89d33edc60740ad0e350673c30d24d481fd4332e6"
     },
     {
+      "path": "book/figures/explainers/ch09-pipe-flow-diagram.svg",
+      "size": 10120,
+      "sha256": "fc3dbbe1e7cf82fe9496e27e4b8cc20bbe7e2c75eb109bdcb8b49fa106c2ed91"
+    },
+    {
+      "path": "book/figures/explainers/ch09-pipe-flow.excalidraw",
+      "size": 5192,
+      "sha256": "af889e1a799233be345623f4d52f40d06ece067ee8044625ce40cf87a94af57b"
+    },
+    {
       "path": "book/figures/explainers/ch09-pipe-flow.html",
-      "size": 10977,
-      "sha256": "32f69f4df37ebce78da0ae07742c119cee6357fe6b903aa865324bdd2e2c2d47"
+      "size": 63900,
+      "sha256": "262c258f54acc2d61c3aec786fde45d8e710ecec6806a2794b086ee265c61a95"
+    },
+    {
+      "path": "book/figures/explainers/ch09-pipe-flow.src.html",
+      "size": 10259,
+      "sha256": "f82da1144319bc761463c317140c214ebd208be336e703829381238bb6416614"
+    },
+    {
+      "path": "book/figures/explainers/ch10-room-control-diagram.svg",
+      "size": 19174,
+      "sha256": "cfb6520c7c2bc4c09049686b398c410109799a9945708d8f9b2e2e703e93dbcb"
+    },
+    {
+      "path": "book/figures/explainers/ch10-room-control.excalidraw",
+      "size": 6474,
+      "sha256": "780bc8fffcb415af52a0112c1dd2869564ffe847bba660acfa091a932a44d74b"
     },
     {
       "path": "book/figures/explainers/ch10-room-control.html",
-      "size": 9915,
-      "sha256": "8fec99aacc367c1218f18b9b31abc4777f4c9cd58eec6583a6dd154d0a9702d8"
+      "size": 62467,
+      "sha256": "052cc02025da23db7c927f55f84b6e382e0c7d0d033325fef496d6c15c62b55b"
+    },
+    {
+      "path": "book/figures/explainers/ch10-room-control.src.html",
+      "size": 9024,
+      "sha256": "9aa30487e7629ff44f5354ca6870f3fa6ae8835601d4cb1b8e0a91d8e0c731ca"
     },
     {
       "path": "book/glossary.md",
@@ -824,8 +864,8 @@
     },
     {
       "path": "doc/plan/book-chapter-template.md",
-      "size": 7606,
-      "sha256": "a8866b7cfca5b4e0242ce46063669dc625233250fdc53e7cd349e7ceff6290aa"
+      "size": 8012,
+      "sha256": "b2870b388a4a824010a6076f5eb0f5b11a77df12f64550a5a99224a65b534544"
     },
     {
       "path": "doc/plan/book-handoff/P1.md",
@@ -849,8 +889,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 68199,
-      "sha256": "3a1bf46addbf7bc25f4cc06438e1f5f8dc1c4ef2593cba3638bc7fcf3ea9babc"
+      "size": 70376,
+      "sha256": "0f09d02d5fb9462a5ccedaadad8670b7902506e7d3a72e4cea3987c8ba09c993"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -999,8 +1039,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 23057,
-      "sha256": "42988146e08131b97c0c1c12d99efe019281ff1b8fb716072fb7da4052803ddd"
+      "size": 23745,
+      "sha256": "448fa4979e811691241565a16a1bcd71fb8584fe80b056a0bdabab8340f8b794"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -1538,6 +1578,16 @@
       "sha256": "cfe51b3ebee71042bd9208b4aaf928f9bb6a8c613ed76d65b57b696223cac8fc"
     },
     {
+      "path": "doc/sessions/S054-explainer-toolchain/slides.html",
+      "size": 4141,
+      "sha256": "043d065b86ac8fabcfdb3fa81bdfab869bbeb538f439a599fc80d4b95099592e"
+    },
+    {
+      "path": "doc/sessions/S054-explainer-toolchain/\u89e3\u8aac\u66f8.md",
+      "size": 11873,
+      "sha256": "1f78a04c2ead598628ef86ece820135c6635f570496a37c3ef98398982e2b74f"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -1908,19 +1958,24 @@
       "sha256": "9da6deb1c8fe3edc84fe42548c3a2b92c6da6a1585ba24b312591bcfe39a84ba"
     },
     {
+      "path": "log/work/2026-12-02-s054-explainer-toolchain.md",
+      "size": 5571,
+      "sha256": "0d60c596ee49563c90c686a6cd83eb95e443a58f18aa8c6a0213c4f3c9207862"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
     },
     {
       "path": "mise.lock",
-      "size": 13589,
-      "sha256": "0c8dd3ed75dde653e762765caa8e61b3a3e9832ed5f42ce006f3a6b27f3c1bd7"
+      "size": 15088,
+      "sha256": "da98ef68361a218857a7b40ebe9b1b7f048ed847b4146eef48d5737d3a5a5d20"
     },
     {
       "path": "mise.toml",
-      "size": 3634,
-      "sha256": "4146fe884bba4b9641835fe1311d999677a2e88c25ce503a54f021d14ab2af4a"
+      "size": 4698,
+      "sha256": "7d1d70a1c90192eb128f3f84a3b8be6069a0211773790bab48454ab04d99a569"
     },
     {
       "path": "requirements-browser.txt",
@@ -1963,6 +2018,11 @@
       "sha256": "37db0b761b2b7729dee627522f95a0977145ebe7aae4190e9561775f4af09b61"
     },
     {
+      "path": "scripts/explainers.sh",
+      "size": 1309,
+      "sha256": "4b71a52e573553b2bc62343991180712bc986cb2cefb40e5bb0f49ce785b2af1"
+    },
+    {
       "path": "scripts/fetch_reference_fmu.py",
       "size": 3659,
       "sha256": "2f11e76f251274d3170ee3da62b75f593b5e1b85202f782a23306f6470aed8e3"
@@ -1976,6 +2036,11 @@
       "path": "scripts/marimo_check.sh",
       "size": 562,
       "sha256": "a262a93cdba91a82508a290dae27cb60de60105a42a10b6e1a132c6241d364b1"
+    },
+    {
+      "path": "scripts/render_excalidraw.py",
+      "size": 3460,
+      "sha256": "775c2dbb8f23ea981b5087afcaeda6ae220e8f7fece32ab9d4a80aa57c5f17d3"
     },
     {
       "path": "scripts/requirements-slides.txt",
@@ -1999,8 +2064,8 @@
     },
     {
       "path": "scripts/validate_repository.py",
-      "size": 6277,
-      "sha256": "59eb5d501ffec0836647b18af26a83b7e7df8cde9bb811a6e6d8d405f394f6f0"
+      "size": 6296,
+      "sha256": "a3b36348d7b5c2ed72b4ba3e013f6dc257e92aa9e31e05f90a97c14b37a7cffd"
     },
     {
       "path": "slides/assets/MERMAID-LICENSE.txt",
@@ -2754,23 +2819,23 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 5055,
-      "sha256": "349f55ece571a128f21008b3db147fbc43a6d786053aa52c673029f72893a4cc"
+      "size": 5316,
+      "sha256": "f17810dea578cc469b2d02aa3212b3f852fa6f31f2dea74ca902754c5b9b6c02"
     },
     {
       "path": "src/marimo/_common.py",
-      "size": 3113,
-      "sha256": "5e1c814edca8fd86985d2b187b856d79fbaec4a3adfdfd365980c0859c584feb"
+      "size": 3662,
+      "sha256": "95bffd2cce768b25c65dbc81c590c496f8e3c65bd574357f06ffbf0b978aba2a"
     },
     {
       "path": "src/marimo/ch09_pipe_flow.py",
-      "size": 7685,
-      "sha256": "aa3e2573f41fd2b1945f928b04b9906d6d5309f7760df280d82d5ead03245985"
+      "size": 7734,
+      "sha256": "c2beeabe1c26a0d159386de3e940367788d2009002758d4d86600b3231c50403"
     },
     {
       "path": "src/marimo/ch10_room_control.py",
-      "size": 8719,
-      "sha256": "ca9da6338f48d230c17340edb33dbe6ff3c349422f42d235dc500bb5a4df7f23"
+      "size": 8771,
+      "sha256": "b800c9097ec65a8efac295a20c8a7b406c8dbea1fa911103cda6989b5656d5dd"
     },
     {
       "path": "tests/browser_ui.py",
@@ -2814,8 +2879,8 @@
     },
     {
       "path": "tests/test_check_docs.py",
-      "size": 4044,
-      "sha256": "29f6dca8a9ae2c566164520b5517e719c8c664d5007e20a4c3e8704b8dfc33b5"
+      "size": 4730,
+      "sha256": "a7de25cb9376bdbbded74588c715b47ba6cf507e29a823f645f795a9e4bbdeba"
     },
     {
       "path": "tests/test_ci_workflow.py",
@@ -2864,8 +2929,8 @@
     },
     {
       "path": "tests/test_marimo_notebooks.py",
-      "size": 6732,
-      "sha256": "4aa6b39a2d1c75373d938eb7637cafc756d2047d2d66ae54bfe6b9e15e72b0ad"
+      "size": 8677,
+      "sha256": "f107d927b3d558cdebb8ee91068d0b5e4a769d898c6e22ea52012f0c595f13c1"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",

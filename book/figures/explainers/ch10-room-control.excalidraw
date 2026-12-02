@@ -1,0 +1,40 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "ModelicaLearningJP",
+  "elements": [
+    {"id": "title", "type": "text", "x": 40, "y": 24, "width": 920, "height": 40, "text": "室温は帯の中を往復し、端に着いたときだけ切り替わる", "originalText": "室温は帯の中を往復し、端に着いたときだけ切り替わる", "fontSize": 28, "fontFamily": 2, "textAlign": "left", "verticalAlign": "top", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+
+    {"id": "band", "type": "rectangle", "x": 130, "y": 170, "width": 820, "height": 140, "strokeColor": "#1971c2", "backgroundColor": "#d0ebff", "fillStyle": "solid", "strokeWidth": 2, "strokeStyle": "dashed", "roughness": 0, "roundness": null},
+    {"id": "upper_label", "type": "text", "x": 10, "y": 158, "width": 112, "height": 26, "text": "293.650 K", "originalText": "293.650 K", "fontSize": 20, "fontFamily": 2, "textAlign": "right", "verticalAlign": "middle", "strokeColor": "#1971c2", "roughness": 0, "autoResize": false},
+    {"id": "lower_label", "type": "text", "x": 10, "y": 298, "width": 112, "height": 26, "text": "292.650 K", "originalText": "292.650 K", "fontSize": 20, "fontFamily": 2, "textAlign": "right", "verticalAlign": "middle", "strokeColor": "#1971c2", "roughness": 0, "autoResize": false},
+    {"id": "axis_label", "type": "text", "x": 10, "y": 100, "width": 140, "height": 26, "text": "室温 K", "originalText": "室温 K", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false},
+
+    {"id": "heat_1", "type": "arrow", "x": 170, "y": 430, "width": 180, "height": 260, "points": [[0, 0], [60, -130], [120, -225], [180, -260]], "strokeColor": "#e03131", "strokeWidth": 5, "roughness": 0, "roundness": {"type": 2}, "endArrowhead": "arrow", "startArrowhead": null},
+    {"id": "cool_1", "type": "arrow", "x": 350, "y": 170, "width": 160, "height": 140, "points": [[0, 0], [50, 60], [110, 110], [150, 140]], "strokeColor": "#1971c2", "strokeWidth": 5, "strokeStyle": "dashed", "roughness": 0, "roundness": {"type": 2}, "endArrowhead": "arrow", "startArrowhead": null},
+    {"id": "heat_2", "type": "arrow", "x": 510, "y": 310, "width": 140, "height": 140, "points": [[0, 0], [40, -70], [90, -120], [130, -140]], "strokeColor": "#e03131", "strokeWidth": 5, "roughness": 0, "roundness": {"type": 2}, "endArrowhead": "arrow", "startArrowhead": null},
+    {"id": "cool_2", "type": "arrow", "x": 650, "y": 170, "width": 140, "height": 140, "points": [[0, 0], [50, 60], [100, 110], [140, 140]], "strokeColor": "#1971c2", "strokeWidth": 5, "strokeStyle": "dashed", "roughness": 0, "roundness": {"type": 2}, "endArrowhead": "arrow", "startArrowhead": null},
+    {"id": "heat_3", "type": "arrow", "x": 800, "y": 310, "width": 120, "height": 110, "points": [[0, 0], [40, -60], [90, -100], [120, -110]], "strokeColor": "#e03131", "strokeWidth": 5, "roughness": 0, "roundness": {"type": 2}, "endArrowhead": "arrow", "startArrowhead": null},
+
+    {"id": "dot_off_1", "type": "ellipse", "x": 342, "y": 162, "width": 16, "height": 16, "strokeColor": "#1e1e1e", "backgroundColor": "#1e1e1e", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0},
+    {"id": "dot_on_1", "type": "ellipse", "x": 502, "y": 302, "width": 16, "height": 16, "strokeColor": "#1e1e1e", "backgroundColor": "#1e1e1e", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0},
+    {"id": "dot_off_2", "type": "ellipse", "x": 642, "y": 162, "width": 16, "height": 16, "strokeColor": "#1e1e1e", "backgroundColor": "#1e1e1e", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0},
+    {"id": "dot_on_2", "type": "ellipse", "x": 792, "y": 302, "width": 16, "height": 16, "strokeColor": "#1e1e1e", "backgroundColor": "#1e1e1e", "fillStyle": "solid", "strokeWidth": 2, "roughness": 0},
+
+    {"id": "label_off_1", "type": "text", "x": 270, "y": 118, "width": 170, "height": 30, "text": "上端 → オフへ", "originalText": "上端 → オフへ", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+    {"id": "label_on_1", "type": "text", "x": 420, "y": 328, "width": 170, "height": 30, "text": "下端 → オンへ", "originalText": "下端 → オンへ", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+    {"id": "label_off_2", "type": "text", "x": 570, "y": 118, "width": 170, "height": 30, "text": "上端 → オフへ", "originalText": "上端 → オフへ", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+    {"id": "label_on_2", "type": "text", "x": 720, "y": 328, "width": 170, "height": 30, "text": "下端 → オンへ", "originalText": "下端 → オンへ", "fontSize": 22, "fontFamily": 2, "textAlign": "center", "verticalAlign": "middle", "strokeColor": "#1e1e1e", "roughness": 0, "autoResize": false},
+
+    {"id": "time_arrow", "type": "arrow", "x": 130, "y": 470, "width": 400, "height": 0, "points": [[0, 0], [400, 0]], "strokeColor": "#495057", "strokeWidth": 2, "roughness": 0, "endArrowhead": "arrow", "startArrowhead": null},
+    {"id": "time_label", "type": "text", "x": 540, "y": 456, "width": 300, "height": 28, "text": "時間（縮尺なし）", "originalText": "時間（縮尺なし）", "fontSize": 20, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#495057", "roughness": 0, "autoResize": false},
+
+    {"id": "legend_on", "type": "text", "x": 130, "y": 500, "width": 800, "height": 30, "text": "実線（オン）: 308.15 K を目指して上がる", "originalText": "実線（オン）: 308.15 K を目指して上がる", "fontSize": 22, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#e03131", "roughness": 0, "autoResize": false},
+    {"id": "legend_off", "type": "text", "x": 130, "y": 532, "width": 800, "height": 30, "text": "破線（オフ）: 278.15 K を目指して下がる", "originalText": "破線（オフ）: 278.15 K を目指して下がる", "fontSize": 22, "fontFamily": 2, "textAlign": "left", "verticalAlign": "middle", "strokeColor": "#1971c2", "roughness": 0, "autoResize": false}
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  },
+  "files": {}
+}

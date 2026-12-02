@@ -26,7 +26,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 1. 題と学習目標（本文と同じ目標、本文への相対リンク）
 2. スライド 6 枚前後（1 セル 1 枚、1 枚 1 メッセージ。数値は図のモジュールの値を埋め込む）
 3. 解説（本文・図解 HTML・図のモジュールへのリンクと、手を動かす所だけ。本文の要約は書かない）
-4. 図（`data/<topic>/*.svg` と `book/figures/explainers/chNN-<slug>.html` を読んで表示する。作り直さない）
+4. 図（`data/<topic>/*.svg` と `book/figures/explainers/chNN-<slug>.html`（`_common.explainer_html` が Excalidraw の SVG を data: URI にして iframe へ）を読んで表示する。作り直さない。図解のソースは `.src.html`、Excalidraw は `.excalidraw` と `-diagram.svg`、S054）
 5. 対話（スライダー 1〜2 個。`common.rebuild(fig, 定数=値)` で図のモジュールの `build` を一時フォルダへ呼び直す）
 6. `.mo` の実行（記録済みの値の表、ボタン、ボタンを押したときだけ `omc`）
 7. 演習へのリンク
@@ -43,7 +43,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 
 | 場所 | 内容 |
 | --- | --- |
-| `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある |
+| `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある、図解 HTML に `.src.html` があり `.excalidraw` に JSON と SVG がある |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
 

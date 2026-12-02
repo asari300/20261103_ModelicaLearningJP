@@ -70,3 +70,16 @@ def run_modelica(model, stop_time):
         if not (Path(tmp) / f'{model}_res.csv').is_file():
             raise RuntimeError(f'omc は {model} の結果を出さなかった:\n' + (done.stdout + done.stderr)[-1500:])
         return load_csv(tmp, model)
+
+
+def explainer_html(name):
+    """book/figures/explainers/<name>.html を返す。iframe に渡すと相対パスが開けないので、SVG の <img src> は data: URI にする（S054）。"""
+    import base64
+    import re
+    folder = ROOT / 'book/figures/explainers'
+
+    def inline(m):
+        data = base64.b64encode((folder / m.group(1)).read_bytes()).decode('ascii')
+        return f'src="data:image/svg+xml;base64,{data}"'
+
+    return re.sub(r'src="([A-Za-z0-9_-]+\.svg)"', inline, (folder / f'{name}.html').read_text(encoding='utf-8'))
