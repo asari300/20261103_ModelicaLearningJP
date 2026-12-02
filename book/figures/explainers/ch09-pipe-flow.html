@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圧力損失が流量と直径で変わる仕組み</title>
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --text: #1d2420; --dim: #56605a; --border: #b9c0b8; --accent: #1f6fb2; --hot: #c1121f; --ok: #2a7d6f;
+  --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121614; --surface: #1c221f; --text: #e8ece9; --dim: #a3aca6; --border: #55605a; --accent: #6fb3ee; --hot: #ff7b84; --ok: #62c4b3; }
+}
+:root[data-theme="dark"] { --bg: #121614; --surface: #1c221f; --text: #e8ece9; --dim: #a3aca6; --border: #55605a; --accent: #6fb3ee; --hot: #ff7b84; --ok: #62c4b3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--font); }
+main { max-width: 56rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+.eyebrow { margin: 0; color: var(--dim); font-size: .85rem; }
+h1 { margin: .25rem 0 .5rem; font-size: 1.7rem; line-height: 1.35; }
+h2 { margin: 2.6rem 0 .5rem; font-size: 1.15rem; }
+.lead { margin: 0; max-width: 40rem; color: var(--dim); }
+figure { margin: 1rem 0 0; }
+figcaption { margin-top: .4rem; color: var(--dim); font-size: .9rem; max-width: 40rem; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--font); fill: var(--text); font-size: 15px; }
+svg .dim { fill: var(--dim); }
+svg .mono { font-family: var(--mono); }
+svg .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+svg .key { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+svg .edge { fill: none; stroke: var(--text); stroke-width: 2; }
+svg .hot { fill: none; stroke: var(--hot); stroke-width: 2.5; stroke-dasharray: 7 4; }
+svg .ln { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+svg .bar-a { fill: var(--accent); }
+svg .bar-b { fill: none; stroke: var(--hot); stroke-width: 2; stroke-dasharray: 5 3; }
+svg .num { font-size: 17px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { color: var(--dim); font-weight: 600; }
+code { font-family: var(--mono); font-size: .9em; }
+.note { margin-top: 1rem; padding-left: .8rem; border-left: 3px solid var(--accent); max-width: 40rem; }
+footer { margin-top: 3rem; color: var(--dim); font-size: .9rem; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">09 配管の流れと圧力損失</p>
+    <h1>圧力差が水を押し、摩擦が押し返す。釣り合った所が運転点</h1>
+    <p class="lead">両端の圧力は決まっている。流量は、その差と摩擦損失が等しくなる値に落ち着く。損失は流量と直径で、次の鎖をたどって変わる。</p>
+  </header>
+
+  <h2>1. 何が何を決めるか</h2>
+  <figure>
+    <svg viewBox="0 0 800 250" role="img" aria-labelledby="t1 d1">
+      <title id="t1">圧力境界と配管</title>
+      <desc id="d1">200000 Pa の source から、長さ 10 m、内径 0.05 m の StaticPipe を通り、100000 Pa の sink へ水が流れる。運転点の流量は 14.62 kg/s。</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      </defs>
+      <rect class="box" x="20" y="95" width="150" height="80" rx="6"/>
+      <text x="95" y="128" text-anchor="middle">source</text>
+      <text class="num mono" x="95" y="155" text-anchor="middle">200000 Pa</text>
+      <rect class="key" x="260" y="105" width="280" height="60" rx="6"/>
+      <text x="400" y="132" text-anchor="middle">StaticPipe</text>
+      <text class="dim mono" x="400" y="153" text-anchor="middle">L = 10 m, D = 0.05 m</text>
+      <rect class="box" x="630" y="95" width="150" height="80" rx="6"/>
+      <text x="705" y="128" text-anchor="middle">sink</text>
+      <text class="num mono" x="705" y="155" text-anchor="middle">100000 Pa</text>
+      <path class="edge" d="M170 135H258" marker-end="url(#ah)"/>
+      <path class="edge" d="M540 135H628" marker-end="url(#ah)"/>
+      <path class="hot" d="M95 85V45H705V85"/>
+      <text class="num mono" x="400" y="36" text-anchor="middle" style="fill:var(--hot)">圧力差 100000 Pa</text>
+      <text x="400" y="205" text-anchor="middle">流量 <tspan class="num mono">14.62 kg/s</tspan>（運転点）</text>
+      <text class="dim" x="400" y="228" text-anchor="middle">曲がり・継手・高さ差・入口損失は入れていない</text>
+    </svg>
+    <figcaption>点線の圧力差が押す力。配管の摩擦損失がそれと等しくなる流量が、1 つだけ決まる。</figcaption>
+  </figure>
+
+  <h2>2. 損失が決まる鎖</h2>
+  <figure>
+    <svg viewBox="0 0 800 270" role="img" aria-labelledby="t2 d2">
+      <title id="t2">流量から圧力損失までの計算の鎖</title>
+      <desc id="d2">質量流量から流速、レイノルズ数、摩擦係数、圧力損失の順に求める。圧力損失が境界の圧力差に等しくなるまで流量を探す。</desc>
+      <defs>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      </defs>
+      <rect class="box" x="10" y="50" width="130" height="90" rx="6"/>
+      <text x="75" y="78" text-anchor="middle">流量 m_dot</text>
+      <text class="num mono" x="75" y="104" text-anchor="middle">14.62</text>
+      <text class="dim" x="75" y="126" text-anchor="middle">kg/s</text>
+      <rect class="box" x="170" y="50" width="130" height="90" rx="6"/>
+      <text x="235" y="78" text-anchor="middle">流速 v</text>
+      <text class="num mono" x="235" y="104" text-anchor="middle">7.48</text>
+      <text class="dim" x="235" y="126" text-anchor="middle">m/s</text>
+      <rect class="box" x="330" y="50" width="130" height="90" rx="6"/>
+      <text x="395" y="78" text-anchor="middle">Re</text>
+      <text class="num mono" x="395" y="104" text-anchor="middle">372354</text>
+      <text class="dim" x="395" y="126" text-anchor="middle">乱流（2300 超）</text>
+      <rect class="box" x="490" y="50" width="130" height="90" rx="6"/>
+      <text x="555" y="78" text-anchor="middle">摩擦係数 f</text>
+      <text class="num mono" x="555" y="104" text-anchor="middle">0.0180</text>
+      <text class="dim" x="555" y="126" text-anchor="middle">Colebrook</text>
+      <rect class="key" x="650" y="50" width="140" height="90" rx="6"/>
+      <text x="720" y="78" text-anchor="middle">圧力損失 dp</text>
+      <text class="num mono" x="720" y="104" text-anchor="middle">100000</text>
+      <text class="dim" x="720" y="126" text-anchor="middle">Pa</text>
+      <path class="edge" d="M140 95H168" marker-end="url(#ah2)"/>
+      <path class="edge" d="M300 95H328" marker-end="url(#ah2)"/>
+      <path class="edge" d="M460 95H488" marker-end="url(#ah2)"/>
+      <path class="edge" d="M620 95H648" marker-end="url(#ah2)"/>
+      <text class="dim mono" x="155" y="168" text-anchor="middle">÷(rho*A)</text>
+      <text class="dim mono" x="315" y="168" text-anchor="middle">rho*v*D/mu</text>
+      <text class="dim mono" x="475" y="168" text-anchor="middle">Re, eps/D</text>
+      <text class="dim mono" x="635" y="168" text-anchor="middle">f*(L/D)*rho*v²/2</text>
+      <path class="hot" d="M720 145V215H75V145" marker-end="url(#ah2)"/>
+      <text x="400" y="240" text-anchor="middle" style="fill:var(--hot)">dp が境界の圧力差 100000 Pa に等しくなるまで、流量を探し直す</text>
+    </svg>
+    <figcaption>流量を決めると損失は一意に計算できる。逆向きには解けないので、流量を変えながら一致する点を探す。</figcaption>
+  </figure>
+
+  <h2>3. 流量を 2 倍にすると損失は 4 倍にならない</h2>
+  <figure>
+    <svg viewBox="0 0 800 210" role="img" aria-labelledby="t3 d3">
+      <title id="t3">流量を 2 倍にしたときの損失の倍率</title>
+      <desc id="d3">摩擦係数が一定なら損失は 4 倍。実際は Re が上がって摩擦係数が約 3% 下がるので、約 3.87 倍。</desc>
+      <text x="10" y="42">f が一定と仮定</text>
+      <rect class="bar-b" x="190" y="22" width="400" height="30" rx="3"/>
+      <text class="num mono" x="600" y="44">4 倍</text>
+      <text x="10" y="102">実際（Re で f が下がる）</text>
+      <rect class="bar-a" x="190" y="82" width="387" height="30" rx="3"/>
+      <text class="num mono" x="600" y="104">3.87 倍</text>
+      <text class="dim" x="190" y="150">差は f が約 3% 下がる分。破線は仮定の値、実線は計算の値で、色だけで区別しない。</text>
+      <text class="dim" x="190" y="176">損失は流速の二乗にほぼ比例する。ただし厳密な 2 乗ではない。</text>
+    </svg>
+    <figcaption>図の曲線が直線でないのは、この性質による。倍率は本文の「期待結果と図の読み方」と同じ値。</figcaption>
+  </figure>
+
+  <h2>4. 直径を小さくすると効きが大きい</h2>
+  <div class="note">
+    <p>同じ流量で内径 D を小さくすると、断面積が D² で減るので流速 v は 1/D² で増える。損失 dp = f*(L/D)*rho*v²/2 は、f が一定の概算では 1/D × (1/D²)² で、<b>1/D⁵ に比例</b>する。</p>
+    <p>f も Re と粗さ eps/D で変わるので、これは概算。実際の値は演習 09 の「直径の感度」で、概算と、f の変化を入れた計算を比べる。</p>
+  </div>
+
+  <h2>5. 3 つの流量の読み分け</h2>
+  <table>
+    <thead><tr><th>値</th><th>流量 kg/s</th><th>何の結果か</th></tr></thead>
+    <tbody>
+      <tr><td>Python</td><td>14.6223</td><td>Darcy-Weisbach と Colebrook を別に実装した計算（OpenModelica の結果ではない）</td></tr>
+      <tr><td>手元の OpenModelica 1.27.2 + MSL 4.0.0</td><td>14.6235</td><td>FluidCircuit を実行した記録（差 0.01% 未満）</td></tr>
+      <tr><td>CI</td><td>14.6</td><td>STATUS.md の丸め。run ID は【未確認】</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>本文: <a href="../../chapters/09-fluid-media.md">09 配管の流れと圧力損失</a>。演習: <a href="../../exercises/09.md">演習 09</a>。ノート: <code>src/marimo/ch09_pipe_flow.py</code>。数値は本文と <code>src/Python/figures/fig_pipe_flow.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </footer>
+</main>
+</body>
+</html>

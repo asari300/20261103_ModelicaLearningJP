@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヒステリシス制御と室温の帯</title>
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --text: #1d2420; --dim: #56605a; --border: #b9c0b8; --accent: #1f6fb2; --hot: #c1121f; --ok: #2a7d6f;
+  --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121614; --surface: #1c221f; --text: #e8ece9; --dim: #a3aca6; --border: #55605a; --accent: #6fb3ee; --hot: #ff7b84; --ok: #62c4b3; }
+}
+:root[data-theme="dark"] { --bg: #121614; --surface: #1c221f; --text: #e8ece9; --dim: #a3aca6; --border: #55605a; --accent: #6fb3ee; --hot: #ff7b84; --ok: #62c4b3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--font); }
+main { max-width: 56rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+.eyebrow { margin: 0; color: var(--dim); font-size: .85rem; }
+h1 { margin: .25rem 0 .5rem; font-size: 1.7rem; line-height: 1.35; }
+h2 { margin: 2.6rem 0 .5rem; font-size: 1.15rem; }
+.lead { margin: 0; max-width: 40rem; color: var(--dim); }
+figure { margin: 1rem 0 0; }
+figcaption { margin-top: .4rem; color: var(--dim); font-size: .9rem; max-width: 40rem; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--font); fill: var(--text); font-size: 15px; }
+svg .dim { fill: var(--dim); }
+svg .mono { font-family: var(--mono); }
+svg .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+svg .key { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+svg .edge { fill: none; stroke: var(--text); stroke-width: 2; }
+svg .hot { fill: none; stroke: var(--hot); stroke-width: 2.5; }
+svg .ln { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+svg .band { fill: var(--accent); opacity: .12; }
+svg .bandl { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 7 4; }
+svg .cool { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 4; stroke-linecap: round; }
+svg .num { font-size: 17px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { color: var(--dim); font-weight: 600; }
+code { font-family: var(--mono); font-size: .9em; }
+.note { margin-top: 1rem; padding-left: .8rem; border-left: 3px solid var(--accent); max-width: 40rem; }
+footer { margin-top: 3rem; color: var(--dim); font-size: .9rem; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">10 建物の熱と室温制御</p>
+    <h1>室温は帯の中を往復する。切り替わるのは、帯の外に出た瞬間だけ</h1>
+    <p class="lead">暖房がオンの間、室温は 308.15 K を目指して上がり、オフの間は 278.15 K を目指して下がる。上下の端に着いたときだけ、暖房の状態が入れ替わる。</p>
+  </header>
+
+  <h2>1. 帯の中の往復（概念図）</h2>
+  <figure>
+    <svg viewBox="0 0 800 300" role="img" aria-labelledby="t1 d1">
+      <title id="t1">室温と設定帯の概念図</title>
+      <desc id="d1">室温が帯の下端 292.650 K から上端 293.650 K まで上がると暖房がオフになり、上端から下端まで下がると暖房がオンになる。縮尺のない概念図。</desc>
+      <rect class="band" x="70" y="100" width="700" height="80"/>
+      <path class="bandl" d="M70 100H770"/>
+      <path class="bandl" d="M70 180H770"/>
+      <text class="mono dim" x="62" y="104" text-anchor="end">293.650</text>
+      <text class="mono dim" x="62" y="184" text-anchor="end">292.650</text>
+      <text class="dim" x="70" y="262">時間 →（縮尺なし）</text>
+      <text class="dim" x="10" y="20">室温 K</text>
+      <path class="hot" d="M70 250 C 110 200, 150 160, 200 100"/>
+      <path class="cool" d="M200 100 C 250 110, 290 150, 330 180"/>
+      <path class="hot" d="M330 180 C 360 165, 380 140, 410 100"/>
+      <path class="cool" d="M410 100 C 450 110, 490 150, 530 180"/>
+      <path class="hot" d="M530 180 C 560 165, 580 140, 610 100"/>
+      <path class="cool" d="M610 100 C 650 110, 690 150, 730 180"/>
+      <circle cx="200" cy="100" r="6" fill="var(--text)"/>
+      <circle cx="330" cy="180" r="6" fill="var(--text)"/>
+      <circle cx="410" cy="100" r="6" fill="var(--text)"/>
+      <text x="200" y="84" text-anchor="middle">オフへ</text>
+      <text x="330" y="204" text-anchor="middle">オンへ</text>
+      <text x="410" y="84" text-anchor="middle">オフへ</text>
+      <text x="115" y="150" class="dim">実線: オン（昇温）</text>
+      <text x="540" y="226" class="dim">点線: オフ（降温）</text>
+    </svg>
+    <figcaption>実線と点線で、オンとオフを色に頼らず区別している。最初の昇温は 290.15 K から始まり、帯の上端まで 2162.23 s かかる。その後は 666.91 s ごとに上下する（図は概念で、長さの比は合わせていない）。</figcaption>
+  </figure>
+
+  <h2>2. 状態が変わる条件</h2>
+  <figure>
+    <svg viewBox="0 0 800 210" role="img" aria-labelledby="t2 d2">
+      <title id="t2">サーモスタットの状態</title>
+      <desc id="d2">初期は T が設定値より低ければオン。オンのとき T が 293.650 K を超えるとオフ、オフのとき T が 292.650 K を下回るとオン。</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      </defs>
+      <rect class="key" x="120" y="70" width="150" height="70" rx="35"/>
+      <text class="num" x="195" y="112" text-anchor="middle">On（加熱）</text>
+      <rect class="box" x="530" y="70" width="150" height="70" rx="35"/>
+      <text class="num" x="605" y="112" text-anchor="middle">Off（停止）</text>
+      <path class="edge" d="M270 85C340 40 460 40 530 85" marker-end="url(#ah)"/>
+      <text class="mono" x="400" y="34" text-anchor="middle">T &gt; 293.650 K</text>
+      <path class="edge" d="M530 125C460 170 340 170 270 125" marker-end="url(#ah)"/>
+      <text class="mono" x="400" y="190" text-anchor="middle">T &lt; 292.650 K</text>
+      <path class="edge" d="M30 105H118" marker-end="url(#ah)"/>
+      <text class="dim" x="30" y="90">初期化</text>
+      <text class="dim mono" x="30" y="130">T &lt; 293.15 K なら On</text>
+    </svg>
+    <figcaption>状態は 2 つだけで、切り替えは離散イベント。帯の外に出たときだけ起きるので、境界の上で細かく切り替わらない。帯を外して <code>T &lt; setpoint</code> だけで切り替えると、イベントが連続する。</figcaption>
+  </figure>
+
+  <h2>3. なぜ、オンとオフが同じ長さか</h2>
+  <figure>
+    <svg viewBox="0 0 800 190" role="img" aria-labelledby="t3 d3">
+      <title id="t3">定常点と帯の距離</title>
+      <desc id="d3">暖房オンの定常点 308.15 K も、オフの定常点 278.15 K も、帯の中心 293.15 K から 15 K 離れている。</desc>
+      <path class="ln" d="M60 80H740"/>
+      <circle cx="80" cy="80" r="7" fill="var(--text)"/>
+      <circle cx="400" cy="80" r="7" fill="var(--accent)"/>
+      <circle cx="720" cy="80" r="7" fill="var(--text)"/>
+      <text class="mono" x="80" y="55" text-anchor="middle">278.15 K</text>
+      <text class="dim" x="80" y="112" text-anchor="middle">オフの定常点</text>
+      <text class="mono" x="400" y="55" text-anchor="middle">293.15 K</text>
+      <text class="dim" x="400" y="112" text-anchor="middle">帯の中心（設定値）</text>
+      <text class="mono" x="720" y="55" text-anchor="middle">308.15 K</text>
+      <text class="dim" x="720" y="112" text-anchor="middle">オンの定常点</text>
+      <path class="ln" d="M80 140H400M80 134V146M400 134V146"/>
+      <text class="mono" x="240" y="132" text-anchor="middle">15 K</text>
+      <path class="ln" d="M400 140H720M400 134V146M720 134V146"/>
+      <text class="mono" x="560" y="132" text-anchor="middle">15 K</text>
+      <text class="dim" x="400" y="176" text-anchor="middle">定常点 Tss = Tout + Q/G。時定数 tau = C/G = 10000 s は両方で同じ</text>
+    </svg>
+    <figcaption>目指す先が帯の中心から等距離で、時定数も同じなので、帯の幅を昇る時間と降りる時間が等しくなる。出力や外気温を変えて、この対称が崩れるようすは、ノートのスライダーで確かめられる。</figcaption>
+  </figure>
+
+  <h2>4. 数字の読み分け</h2>
+  <table>
+    <thead><tr><th>値</th><th>結果</th><th>何の結果か</th></tr></thead>
+    <tbody>
+      <tr><td>Python</td><td>切替 127 回、電力量 36.8 kWh</td><td>イベントの間を解析解で進めた計算（OpenModelica の結果ではない）</td></tr>
+      <tr><td>手元の OpenModelica 1.27.2</td><td>切替 127 回、帯 292.650〜293.650 K</td><td>RoomControl を 86400 s 実行した記録</td></tr>
+      <tr><td>CI</td><td>切替 127 回、帯</td><td>STATUS.md の記録。時間窓は【未確認】</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>本文: <a href="../../chapters/10-building-thermal.md">10 建物の熱と室温制御</a>。演習: <a href="../../exercises/10.md">演習 10</a>。ノート: <code>src/marimo/ch10_room_control.py</code>。数値は本文と <code>src/Python/figures/fig_room_control.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </footer>
+</main>
+</body>
+</html>

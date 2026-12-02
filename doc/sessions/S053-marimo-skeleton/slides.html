@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S053 章ごとの marimo ノートブック — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S053 章ごとの marimo ノートブック">
+
+<section class="slide" id="S01">
+  <span class="tag">S053 · 2026-12-02 · 本編の道具</span>
+  <h1>章ごとの marimo ノートブック</h1>
+  <p class="lead">スライド・解説・図・対話・<code>.mo</code> の実行を 1 本にまとめる型を決めた</p>
+  <div class="big"><b>09 章と 10 章</b>で 2 本、以後の章はなぞる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ユーザーの指示: 小さな章ごとに marimo の <code>.py</code> を <code>src/marimo/</code> に置く</li>
+    <li>型を小さく決め、組み直し済みの 09・10 章で 2 本を作る</li>
+    <li>試験は可能な限り GitHub Actions に回す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>1 本の型</h1>
+  <table>
+    <tr><th>部分</th><th>中身</th><th>理由</th></tr>
+    <tr><td>スライド</td><td>1 セル 1 枚、6 枚前後</td><td>marimo はセルの順がスライドの順</td></tr>
+    <tr><td>図・対話</td><td>図のモジュールを呼ぶ</td><td>数値と図を本文と二重にしない</td></tr>
+    <tr><td><code>.mo</code></td><td>ボタンを押したときだけ <code>omc</code></td><td>成功を装わない。無ければ「未実行」</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>どこで何を確かめるか</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="図のモジュールとデータをノートブックが読み、CI の marimo ジョブはスクリプト実行、openmodelica ジョブは omc のセルを実行する">
+    <rect class="svg-box" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">fig_*.py と data/</text>
+    <line class="svg-line" x1="220" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box-accent" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">chNN ノートブック</text>
+    <line class="svg-line" x1="500" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">CI の 2 か所</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>検査と数字</h1>
+  <pre><code>mise run marimo:check
+python3 -m unittest tests.test_marimo_notebooks</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">11</span><span class="l">core の新しい試験</span></div>
+    <div class="kpi"><span class="n">13</span><span class="l">CI のジョブ（+ marimo）</span></div>
+    <div class="kpi"><span class="n">0.008%</span><span class="l">omc と Python の流量の差（手元）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち（既定で進めた）</h1>
+  <ul>
+    <li>Slides レイアウトの JSON をコミットするか（既定: しない）</li>
+    <li><code>openmodelica</code> ジョブの最後の step に足した（既定: 足した）</li>
+    <li>CI の結果は親が確認する。次は本編 P3</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

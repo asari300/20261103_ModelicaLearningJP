@@ -1,5 +1,5 @@
 # S007: main への push と手動実行で回す（GlobeMode・Colorful_DL4US と同じ。PR は使わない）。
-# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）、browser はスライドの UI（S021）。
+# core = mise run check、lang = mise run lang:test、rust = mise run rust:test と同じ。fmi・protocols は任意群（S009）。precice は連成の例（S010）、openfoam は実 CFD（S011）、openmodelica は Modelica の検査・実行と FMU 生成（S012）、browser はスライドの UI（S021）。 marimo は章ごとの marimo ノートブックの検査と実行（S053）。
 name: ci
 on:
   push:
@@ -418,6 +418,11 @@ jobs:
             data/cache/openmodelica/ThermalPlant.fmu
             data/cache/openmodelica/ThermalPlantCVODE.fmu
           retention-days: 1
+      - name: marimo のノートブックで omc のセルを動かし、記録した値と照合（S053）
+        # precice ジョブが上の FMU を使うので、この step は最後に置く（落ちても FMU の受け渡しは止まらない）
+        run: |
+          python -m venv .venv-marimo && .venv-marimo/bin/pip install -q -r requirements-marimo.txt
+          MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh
 
   browser:
     # S021: スライドの UI（tests/browser_ui.py、Chromium）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文。
@@ -436,3 +441,17 @@ jobs:
           sh scripts/apt-install.sh 180 fonts-noto-cjk
       - name: core とブラウザの試験
         run: .venv-browser/bin/python scripts/validate_all.py --browser
+
+  marimo:
+    # S053: src/marimo/ch*.py（章ごとの marimo ノートブック）を marimo check にかけ、スクリプトとして実行する。
+    # omc は入れない（ボタンを押さないので「未実行」の分岐を通る）。omc のセルは openmodelica ジョブの最後の step が動かす
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-marimo && .venv-marimo/bin/pip install -r requirements-marimo.txt
+      - name: marimo check と、各ノートブックをスクリプトとして実行
+        run: sh scripts/marimo_check.sh

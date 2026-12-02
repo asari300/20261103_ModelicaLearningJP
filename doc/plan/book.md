@@ -227,6 +227,8 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 - `book/chapters/` の `.md` は章だけ。ファイル名は `NN-<slug>.md` のまま変えない。
 - 字数の目標（本文。2 節の「字」と同じ数え方）: 重み A は 3,500〜5,000 字、B は 2,500〜4,000 字、C は 2,000〜3,500 字。いまの 36 章の合計 48,662 字が、全体で 1.8〜2.5 倍（約 9〜12 万字）になる見込み【推測。上限は 8 節の所有者の判断】。
 
+- **章ごとの成果物（S053 から）**: 章を組み直したら、`src/marimo/chNN_<slug>.py`（marimo ノートブック 1 本。スライド・解説へのリンク・図・対話・`.mo` の実行。型と約束は [src/marimo/README.md](../../src/marimo/README.md)）と、図解 HTML 1 枚 `book/figures/explainers/chNN-<slug>.html`（本文と既存の図・数値に合わせ、新しい数値を作らない。作り方は `.claude/skills/visual-explainer/`）を足し、章の「演習」の節に両方への相対リンクを 1 行置く。`tests/test_marimo_notebooks.py` が、マーカーのある章に両方があることを見る。
+
 ### 最低の数
 
 | 項目 | A | B | C |
@@ -252,6 +254,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 | 画像のリンク | `build_slides.py` が相対パスを付け替える（`tests/test_slides.py:10-21`）。`validate_repository.py` が実在を見る。`slides/assets/slides.css` に `img` の規則が無いので、幅の広い SVG は枠をはみ出す（P0 が直す） |
 | 本文のコマンド | `tests/test_book_commands.py`: `import x` が標準ライブラリか、リポジトリ直下か `cd` した先にあること。`python3 <path>.py`・`-p test_x.py`・`unittest tests.x` が実在すること |
 | 章の数と名前 | `validate_repository.py` が `book/chapters/[0-9][0-9]-*.md` と `slides/chapters/*.html` の 36 対 36 を見る |
+| ノートブックと図解 | マーカー（`chapter-type: v2`）のある章に `src/marimo/chNN_*.py` と `book/figures/explainers/chNN-*.html` が要り、章の本文がそれぞれへ張る。`tests/test_marimo_notebooks.py`（S053）。CI の `marimo` ジョブ（`marimo check` とスクリプト実行） |
 | 新しい試験 | `tests/validation_groups.json` に登録する（`tests/test_repro_capstone.py:29` が、未登録の試験を落とす）。登録は P0 が 2 本まとめて行い、他のパッケージは試験ファイルを増やさない |
 | 件数の記載 | 「384 枚」は `README.md:7`・`:28`・`:129`・`:145` と `doc/reports/STATUS.md:49`・`:54` にある。試験は件数を固定していない。波の統合役が数え直す |
 
@@ -327,6 +330,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 - 重い検査（`mise run check`、`mise run lang:test`）は回さない。`uptime` の load average が 10 を超えるときは `python3 -m unittest` も 1 本ずつ。
 - `slides/` は触らない。章の枚数は一時のフォルダへ `build_slides.py` を出して数える。
 - 共有ファイルが要ると分かったら、引き継ぎの 6 に書いて、自分では触らない。
+- 章ごとに `src/marimo/chNN_<slug>.py` と図解 HTML 1 枚を作る（4 節。S053）。手本は `src/marimo/ch09_pipe_flow.py`・`ch10_room_control.py`。ノートブックは、章の図のモジュール（`fig_<topic>.py`）を import して呼び、数値や図を作り直さない。`.mo` の実行は `common.run_modelica` を使い、ボタンを押したときだけ動かす。`tests/test_marimo_notebooks.py` は触らず、CI の `marimo` ジョブ（`scripts/marimo_check.sh`）で確かめる。手元では、CPU 使用率が 60% 以下のときに、自分の 1 本だけをスクリプトとして 1 回実行する。
 
 ## 7. 順序（波）
 

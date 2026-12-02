@@ -1,0 +1,57 @@
+# `src/marimo/`: 章ごとのノートブック
+
+小さな章ごとに、スライド・解説へのリンク・図・対話・`.mo` の実行を 1 本の marimo ノートブック（`chNN_<slug>.py`）にまとめる（S053）。本文（`book/chapters/`）が正本で、ノートブックは本文を写さない。
+
+| ファイル | 章 |
+| --- | --- |
+| [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
+| [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
+| [_common.py](_common.py) | 2 本が共有する部品（図のモジュールの定数の差し替え、omc の実行） |
+
+## 開き方
+
+```bash
+mise run marimo:check                       # 依存を .venv-marimo に入れ、検査して、各ノートブックを実行する
+.venv-marimo/bin/marimo edit src/marimo/ch09_pipe_flow.py   # 編集しながら開く
+.venv-marimo/bin/marimo run src/marimo/ch09_pipe_flow.py    # アプリとして開く（コードは隠れる）
+```
+
+- スライドとして見るには、`marimo edit` の右下のプレビューで Layout を Slides にする。スライドの順はセルの順で、ノートブックの上から「スライド 1〜6」のセルが並ぶ。スライドにしないセル（対話・`omc`）は、右のサイドバーで Skip にする。marimo はその設定を `layouts/` に保存する（このリポジトリには置いていない）。
+- `python src/marimo/ch09_pipe_flow.py` はスクリプトとして全セルを 1 回実行する（CI がこれを使う）。UI の値は既定値で、ボタンは押されない。
+
+## 1 本の型
+
+上から次の順。以後の章もなぞる。
+
+1. 題と学習目標（本文と同じ目標、本文への相対リンク）
+2. スライド 6 枚前後（1 セル 1 枚、1 枚 1 メッセージ。数値は図のモジュールの値を埋め込む）
+3. 解説（本文・図解 HTML・図のモジュールへのリンクと、手を動かす所だけ。本文の要約は書かない）
+4. 図（`data/<topic>/*.svg` と `book/figures/explainers/chNN-<slug>.html` を読んで表示する。作り直さない）
+5. 対話（スライダー 1〜2 個。`common.rebuild(fig, 定数=値)` で図のモジュールの `build` を一時フォルダへ呼び直す）
+6. `.mo` の実行（記録済みの値の表、ボタン、ボタンを押したときだけ `omc`）
+7. 演習へのリンク
+
+## `.mo` の実行の約束
+
+- `mo.ui.run_button` を押したときだけ `omc` を動かす。開いただけ・スクリプト実行・CI の `marimo` ジョブでは動かさない。
+- `omc` が PATH に無いときは「未実行」と表示し、記録済みの値（出どころつき）だけを見せる。成功を装わない。
+- 作業ディレクトリは一時フォルダで、リポジトリに生成物を残さない（`_common.run_modelica`）。
+- 環境変数 `MODELICALEARNING_STRICT_OMC=1` のときだけ、ボタンなしで `omc` を動かし、値が合わなければ例外にする。CI の `openmodelica` ジョブの最後の step がこれを使う。
+- 「手元で実行した」結果は、教材の数値の根拠にしない。根拠は本文の記録と CI。
+
+## 検査
+
+| 場所 | 内容 |
+| --- | --- |
+| `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある |
+| CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py`、各ノートブックをスクリプトとして実行（omc なし） |
+| CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
+
+## marimo について確かめたこと（確認日 2026-12-02）
+
+- 版は 0.26.0、ライセンス Apache-2.0、Python 3.11 以上: https://pypi.org/pypi/marimo/json
+- スクリプトとして `python notebook.py` で動き、`marimo check notebook.py` で検査できる: https://docs.marimo.io/guides/scripts/
+- `marimo run` はアプリ表示、スライドは `marimo edit` のアプリのプレビューの Layout で選ぶ（セルの順がスライドの順。固定の 1280×720）: https://docs.marimo.io/guides/apps/
+- `mo.ui.run_button` の値は、押されるまで False: https://docs.marimo.io/api/inputs/run_button/
+- `marimo check` の終了コードは文書に無く、手元（0.26.0）では、整ったノートブックで 0、`_common.py` のようなノートブックでないファイルを渡すと 1 だった。ディレクトリを渡すと `_common.py` で落ちるので、`ch*.py` を渡す。
+- スライドのレイアウトの JSON（`layouts/*.slides.json` のセルごとの型）の書式は文書に無い【未確認】。手書きせず、marimo の UI に保存させる。

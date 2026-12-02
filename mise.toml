@@ -61,3 +61,11 @@ run = [
   "python3 -I .claude/skills/session-docs/check_docs.py",
   "uv run --no-project --with playwright python .claude/skills/session-docs/render_slides.py",
 ]
+
+[tasks."marimo:check"]
+description = "src/marimo のノートブックを marimo check にかけ、スクリプトとして実行する（Python 3.12 の .venv-marimo。CI の marimo ジョブと同じ。omc は動かさない）"
+run = [
+  "test -x .venv-marimo/bin/python || uv venv -p 3.12 .venv-marimo",
+  "uv pip install -q -p .venv-marimo/bin/python -r requirements-marimo.txt",
+  "sh scripts/marimo_check.sh",
+]

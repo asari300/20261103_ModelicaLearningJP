@@ -102,6 +102,12 @@ python3 src/Python/figures/fig_room_control.py
 - 図の説明は本文に書き、`![説明](...)` の alt にも何の図かを書く。
 - Python の別実装を OpenModelica・FMU・CFD の成功と書かない。「実行した」「合成 fixture」「loopback」「未実行」を分ける。
 
+## 3.5 ノートブックと図解（S053 から、章ごとに 1 本と 1 枚）
+
+- `src/marimo/chNN_<slug>.py`: スライド 6 枚前後、解説へのリンク、図、対話（スライダー 1〜2 個）、`.mo` の実行（ボタン。omc が無ければ「未実行」と記録済みの値）、演習へのリンク。型は [src/marimo/README.md](../../src/marimo/README.md)。数値と図は図のモジュールを import して呼び、作り直さない。
+- `book/figures/explainers/chNN-<slug>.html`: 仕組みの図解 1 枚（自己完結、日本語、ライトとダーク、外部 URL なし）。新しい数値を作らない。
+- 章の「演習」の節に、両方への相対リンクを 1 行置く（`../figures/explainers/chNN-<slug>.html` と `src/marimo/chNN_<slug>.py`）。
+
 ## 4. 置いてはいけないもの
 
 - 生の HTML、`<br/>`（26 章の既存使用を除く）、`style=`、外部 CDN
@@ -143,4 +149,5 @@ python3 ~/.agents/skills/yomiyasu/scripts/yomiyasu_lint.py book/chapters/<file>.
 
 - H2 が 11〜14 か、1 枚が 900 字を超えていないか
 - 演習の問が 4 以上（重み A は 5 以上）
+- ノートブックと図解 HTML を作り、手元で 1 回スクリプトとして実行した（CPU 使用率が 60% 以下のとき）。それ以外の検査は CI
 - 用語・出典・【未確認】を `doc/plan/book-handoff/P<N>.md` に残したか
