@@ -51,7 +51,7 @@
 - `validate_all.py`（core）: `PASS=252 FAIL=0 SKIP=0`、終了コード 0（締めの直前の実行）。
 - `build_figures.py --check`: 差分 0。
 - manifest: `chore: regenerate transfer manifest (S101)` で作り直し、`verify` を通した。
-- CI の結果: 【親が記入】
+- CI の結果: run 46969711690（main e584a1b、S100 まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で、run とジョブごとの状態の両方を確認）
 
 ## 残したこと
 
