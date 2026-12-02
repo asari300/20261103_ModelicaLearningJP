@@ -1,24 +1,319 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ライブラリ選定と比較</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>ライブラリ選定と比較</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">選定例：冷凍機と地区の二段階</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：用途、粒度、媒体、ツール依存、検証の軸で比較する。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>Buildings と AixLib は建物設備、IBPSA は共有基盤に重点がある。[1][2][3] ClaRa は発電プラント、VCLibPy は Python の定常冷凍設計を扱う。[4][5] 同じ熱分野でも問題と時間スケールは一致しない。</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  要件 --&gt; 粒度 --&gt; 候補
-  候補 --&gt; ライセンス
-  候補 --&gt; 再現検証
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ライブラリ比較：カタログの表を読み、計算の手間を見積もる</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>ライブラリ比較：カタログの表を読み、計算の手間を見積もる</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: 比べる軸と、空欄の読み方</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例</a></li><li><a href="#slide-5">比較表 1: 建物・プラント・冷凍の 6 件</a></li><li><a href="#slide-6">比較表 2: 周辺分野の 9 件</a></li><li><a href="#slide-7">空欄の読み方: 配布元に記述が無いのか、確かめていないのか</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>カタログ（<code>catalog/libraries.json</code>）の 15 件を、分野・ライセンス・MSL の版・対応ツール・CI での実行の軸で比べ、空欄を空欄のまま読める。</li>
+<li>空欄（null）が「配布元に記述が無い」のか「まだ確かめていない」のかを、配布元の README で切り分ける手順を説明できる。</li>
+<li>計算の手間を <code>N_runs × t_run</code> で見積もり、記録のある実測値だけを使って、予算から回せる回数を逆算できる。</li>
+</ul>
+<p>前提は <a href="11-buildings.html">11</a> の <code>uses</code> の読み方と <a href="15-vclib.html">15</a> までの個別のライブラリ。時間は 60 分。次は <a href="17-other-domains.html">17</a>。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 比べる軸と、空欄の読み方"><h2>原理: 比べる軸と、空欄の読み方</h2><p>カタログは一次資料の調査地図で、網羅した一覧でも動作の保証でもない。各ライブラリの README やパッケージの宣言を読んで欄を埋めており、読んで見つからなかった欄は null のまま残る。表の「未確認」は null の表示である。したがって「未確認」は不支持ではなく、「確かめられていない」か「記述が無い」のどちらかで、カタログからは区別できない。</p>
+<table>
+<thead>
+<tr>
+<th>軸</th>
+<th>カタログの欄</th>
+<th>わかること</th>
+<th>欄が空のとき</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分野</td>
+<td><code>category</code></td>
+<td>何を扱うライブラリか</td>
+<td>全件が埋まっている</td>
+</tr>
+<tr>
+<td>ライセンス</td>
+<td><code>license</code></td>
+<td>使える条件</td>
+<td>条件を確かめるまで使えない</td>
+</tr>
+<tr>
+<td>MSL の版</td>
+<td><code>msl_version</code></td>
+<td>読み込む Modelica Standard Library</td>
+<td>環境の版と合うか判断できない</td>
+</tr>
+<tr>
+<td>対応ツール</td>
+<td><code>supported_tools</code></td>
+<td>動かせると書かれた処理系</td>
+<td>動く処理系が分からない</td>
+</tr>
+<tr>
+<td>実行状況</td>
+<td>カタログに無い</td>
+<td>本リポジトリの CI で動かしたか</td>
+<td>「未実行」と書く</td>
+</tr>
+</tbody>
+</table>
+<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.0.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>候補を絞ったあと、計算の手間を見積もる。</p>
+<ol>
+<li>総時間は <code>T = N_runs × t_run</code>。<code>N_runs</code> は実行の回数（無次元）、<code>t_run</code> は 1 回の実測の時間（s）で、T の単位は s になる。</li>
+<li>予算 <code>T_budget</code>（s）から回せる回数は <code>N_max = floor(T_budget / t_run)</code>（無次元）。</li>
+<li><code>t_run</code> は読み込み・コンパイル・積分を含む 1 回の全体を測る。CI のジョブ全体の秒数（OpenModelica の導入などを含む）は使わない。</li>
+<li>これは手間の目安で、精度の保証ではない。コンパイル結果を使い回せれば実際は小さくなりうるが、本リポジトリでは使い回しを測っていない【未確認】。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N_runs</td>
+<td>実行の回数</td>
+<td>-</td>
+</tr>
+<tr>
+<td>t_run</td>
+<td>1 回の実測の時間</td>
+<td>s</td>
+</tr>
+<tr>
+<td>T_budget</td>
+<td>使える時間の予算</td>
+<td>s</td>
+</tr>
+<tr>
+<td>N_max</td>
+<td>予算で回せる回数</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-4" aria-label="数値例"><h2>数値例</h2><p>記録のある <code>t_run</code> は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s だけである（CI、run 42466555449、S025。<code>doc/reports/STATUS.md:14</code>）。内訳はコンパイル 3.4 s、積分 0.12 s（<code>src/Modelica/external/README.md:30</code>）。</p>
+<p><strong>前向き。</strong> パラメータを 50 通り振る。<code>50 × 12 s = 600 s</code>、つまり 10 分である。</p>
+<p><strong>逆算。</strong> 予算を 1 時間（3600 s）とする。<code>floor(3600 / 12) = 300</code> で、300 回まで回せる。</p>
+<p><strong>妥当性。</strong> 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。この見積もりは毎回全体をやり直す場合の目安である。CI の <code>buildings</code> ジョブ全体は 58 秒（run 44458511976、<code>doc/plan/rebuild.md:28</code>）で、<code>t_run</code> と別の量なので混ぜない。<code>t_run</code> の記録がある候補は 15 件中 1 件だけで、残りは試しに 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、<code>t_run</code> は CI の記録からの転記である。</p>
+</section><section class="slide" id="slide-5" aria-label="比較表 1: 建物・プラント・冷凍の 6 件"><h2>比較表 1: 建物・プラント・冷凍の 6 件</h2><p>次の表は <code>src/Python/figures/fig_catalog_matrix.py</code> が <code>catalog/libraries.json</code> から作り、<code>scripts/build_catalog.py</code> の出力（<code>catalog/libraries.md</code>・<code>catalog/compatibility.md</code>）と名前・件数・各欄が一致することを確かめている。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>分野</th>
+<th>ライセンス</th>
+<th>MSL宣言</th>
+<th>ツール</th>
+<th>CI での実行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buildings</td>
+<td>建築 HVAC 地域熱</td>
+<td>BSD-3-Clause（法務ファイル要確認）</td>
+<td>4.1.0（開発版15.0.0宣言）</td>
+<td>未確認</td>
+<td>CI 実行（v12.1.0 の SimpleHouse）</td>
+</tr>
+<tr>
+<td>IBPSA</td>
+<td>建築 地域熱</td>
+<td>修正BSD（追加条項要確認）</td>
+<td>4.1.0（開発版宣言）</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>AixLib</td>
+<td>建築 HVAC 地区</td>
+<td>BSD-3-Clause（法務ファイル要確認）</td>
+<td>4.0.0（開発版宣言）</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>ClaRa</td>
+<td>プラント 蒸気</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>VCLib（X-HD）</td>
+<td>冷凍 ヒートポンプ</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>VCLibPy</td>
+<td>冷凍 ヒートポンプ 物性</td>
+<td>BSD-3-Clause（README記載）</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+</tbody>
+</table>
+<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 である（<a href="11-buildings.html">11</a>）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。</p>
+</section><section class="slide" id="slide-6" aria-label="比較表 2: 周辺分野の 9 件"><h2>比較表 2: 周辺分野の 9 件</h2><p>分野ごとの読み方は <a href="17-other-domains.html">17</a> で扱う。ここでは同じ列で並べる。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>分野</th>
+<th>ライセンス</th>
+<th>MSL宣言</th>
+<th>ツール</th>
+<th>CI での実行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chemical（Mateják）</td>
+<td>化学 物性 蓄電池</td>
+<td>BSD-3-Clause</td>
+<td>4.0（README記載）</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>OMChemSim</td>
+<td>化学 プロセス</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>Modelica Standard Library</td>
+<td>電気 電力 機械 熱 流体 制御</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>CI 実行（4.0.0 を読む教材のモデル）</td>
+</tr>
+<tr>
+<td>PowerSystems</td>
+<td>電力 電気 風力</td>
+<td>Modelica License 2</td>
+<td>4.0.0（2.0.0宣言）</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>VirtualFCS</td>
+<td>水素 燃料電池 蓄電池 車両</td>
+<td>MIT（README）</td>
+<td>4.1.0（開発README）</td>
+<td>OpenModelica 1.20–1.27（READMEの記載、1.24 win64を常用テスト）</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>AircraftDynamics</td>
+<td>航空 機械 飛行力学</td>
+<td>GPL-3.0（README）</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>VDCWorkbench</td>
+<td>車両 蓄電池 機械 電気 制御</td>
+<td>CC BY-NC-ND 4.0（README。非商用・改変物制限）</td>
+<td>未確認</td>
+<td>Dymola 2026x Refresh 1, OpenModelica 1.27.0 64-bit（開発者報告）</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>ModelicaGym</td>
+<td>制御 最適化 強化学習 FMI</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>CEA HTSE</td>
+<td>水素 電解 熱 電気</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未確認</td>
+<td>未実行</td>
+</tr>
+</tbody>
+</table>
+<p>CI で実行したのは Buildings と MSL の 2 件で、13 件は未実行である。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。</p>
+</section><section class="slide" id="slide-7" aria-label="空欄の読み方: 配布元に記述が無いのか、確かめていないのか"><h2>空欄の読み方: 配布元に記述が無いのか、確かめていないのか</h2><p>ライセンスが空欄の 6 件のうち、配布元の README などを 2026-12-02 に取り直して確かめたのは 4 件である（要旨のみ）。</p>
+<table>
+<thead>
+<tr>
+<th>ライブラリ</th>
+<th>取り直した結果</th>
+<th>空欄の理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMChemSim</td>
+<td>ライセンス・版・ツール・MSL の記述なし [121]</td>
+<td>配布元に記述が無い</td>
+</tr>
+<tr>
+<td>MSL</td>
+<td>3-Clause BSD、最新は v4.1.0（2025-05-23）と書く [120]</td>
+<td>カタログがまだ確かめていない</td>
+</tr>
+<tr>
+<td>ModelicaGym</td>
+<td>ライセンスの記述なし。ツールは Dymola と JModelica を挙げる [122]</td>
+<td>ライセンスは記述なし、ツールは未記入</td>
+</tr>
+<tr>
+<td>CEA HTSE</td>
+<td>modified BSD 3-clause と書く。版の番号はない [123]</td>
+<td>カタログがまだ確かめていない</td>
+</tr>
+</tbody>
+</table>
+<p>ClaRa と VCLib は <a href="14-clara.html">14</a> と <a href="15-vclib.html">15</a> が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のままである。カタログは変えていない。したがって表を使うときは、空欄の件を配布元で確かめる手順が要る。</p>
+</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  Req[&quot;要件&quot;] --&gt; Axes[&quot;軸で絞る（表）&quot;]
+  Axes --&gt; Blank[&quot;空欄を配布元で確かめる&quot;]
+  Blank --&gt; Run[&quot;1 回測る: t_run&quot;]
+  Run --&gt; Est[&quot;N_runs × t_run&quot;]
+  Est --&gt; Ok{&quot;予算内か&quot;}
+  Ok --&gt;|はい| Pick[&quot;候補に残す&quot;]
+  Ok --&gt;|いいえ| Axes
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>選定時の計算負荷の目安は N_runs × t_run [s]。N_runs は無次元の試行数、t_run は1回あたりの実測時間。精度を保証する指標ではない。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p><code>python3 scripts/build_catalog.py search HVAC</code>、<code>python3 scripts/build_catalog.py build --check</code> をリポジトリルートで実行する。詳細は <a href="../../catalog/libraries.md">比較表</a> と <a href="../../catalog/compatibility.md">互換性表</a>。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>検索は全 JSON フィールドの部分一致であり、無結果は該当技術が存在しない証拠ではない。null は不支持でなく未確認。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>冷媒の定常設計と建物年間負荷に同一モデルを使う問題点は？</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/16-library-comparison.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>必要な粒度・時間スケール・外気境界・物性精度が違う。基準モデルとの誤差と計算時間を比較する。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>一覧は調査地図で完全網羅ではない。商用ツール動作、FMI書出しは個別未検証。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-10" aria-label="選定例：冷凍機と地区の二段階"><h2>選定例：冷凍機と地区の二段階</h2><p>ヒートポンプ単体の冷媒選定では VCLibPy の定常計算から候補を絞り、切替時の追従には VCLib の動的モデルを検討する。[5][22] 複数建物に供給する配管・室温が目的なら AixLib / Buildings も比較する。[1][3] ただし Python と Modelica の結合可否は別途検証する。各候補で媒体、公開版、ツール、依存、権利、基準結果、実行時間を記録し、空欄を不支持と解釈しない。</p>
-</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings
-[2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md — IBPSA
-[3] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib
-[4] https://api.github.com/repos/ClaRaLibrary/ClaRa — ClaRa
-[5] https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md — VCLibPy
-[22] https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md — RWTH X-HD: VCLib</p>
+<p>左から右は選定の手順で、データの流れではない。例として、冷媒の定常設計は VCLibPy で候補を絞り、切替時の追従は VCLib の動的モデルを検討し、複数建物の配管と室温は AixLib と Buildings も比べる。ただし Python と Modelica の結合の可否は別に検証が要る。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_catalog_matrix.py
+python3 scripts/build_catalog.py build --check
+python3 scripts/build_catalog.py search VCLibPy
+</code></pre>
+<p>1 本目は <code>data/catalog-matrix/</code> の CSV・表・SVG を作り直す。同じ関数が <code>catalog/</code> の 2 つの表との一致を確かめ、違えば落ちる。2 本目は <code>catalog/</code> が JSON と一致するかの確認で、3 本目は全 JSON の欄への部分一致の検索である。手元でできるのは Python の計算だけで、ライブラリの取得と実行はしない。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/catalog-matrix/matrix.svg" alt="15 件のライブラリの、カタログに値がある欄と CI での実行の行列" /></p>
+<p>行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15 になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。表は CSV（<code>catalog_matrix.csv</code>）でも並べ替えられる。結果の区分はカタログの集計（手元で実行）で、各ライブラリの動作は未確認である。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>症状: 「未確認」の欄を、そのライブラリが対応していない意味で読む。原因: null は不支持ではなく、確かめていない。確認: 配布元の README を開く。</li>
+<li>症状: 表の Buildings の版（14.0.0、MSL 4.1.0 の宣言）が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: <code>grep -n BUILDINGS_TAG .github/workflows/ci.yml</code>。</li>
+<li>症状: CI のジョブ全体の秒数を <code>t_run</code> にする。原因: 導入と取得を含む。確認: 実行の step だけの時間を記録から探す。</li>
+<li>症状: カタログの JSON を直したのに表が古い。原因: <code>catalog/*.md</code> は生成物。確認: <code>python3 scripts/build_catalog.py build --check</code>。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/16-library-comparison.md">演習 16</a> の「表の読み取り」「空欄の理由」「見積もり」「実行の区分」「選定」「誤りの指摘」の 6 問と、発展 1 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch16-library-selection-matrix.html">ch16-library-selection-matrix.html</a>。スライド・軸の選択・<code>N_runs</code> と <code>t_run</code> のスライダーをまとめたノートは <code>src/marimo/ch16_library_selection_matrix.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。CI で動かしたのは Buildings の SimpleHouse と MSL の 2 件だけ。</li>
+<li>空欄は空欄のまま読む。理由は、配布元に記述が無い場合と、まだ確かめていない場合がある。</li>
+<li>計算の手間は <code>N_runs × t_run</code>。記録のある <code>t_run</code> は SimpleHouse の 12 s だけで、残りは 1 回測ってから見積もる。</li>
+</ul>
+<p>次は <a href="17-other-domains.html">17</a> で、周辺分野のライブラリの地図を読む。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。</li>
+<li>カタログは調査地図で網羅ではない。BuildingSystems と IDEAS の項が無い（<a href="12-ibpsa.html">12</a> が扱う）。</li>
+<li>【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、<code>t_run</code> の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。</li>
+<li>CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.0.0 を読む教材の 8 モデル（<code>src/Modelica/verify.mos</code>）だけ。</li>
+<li>[120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md</li>
+<li>[121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md</li>
+<li>[122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md</li>
+<li>[123] https://github.com/CEA-Liten/HTSE</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="15-vclib.html">前の章</a> <a href="17-other-domains.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

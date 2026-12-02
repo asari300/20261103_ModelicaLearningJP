@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>ライブラリ選定の手順と空欄の読み方</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code, .ve-table td:last-child { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる</p>
+    <h1>表の空欄は「不支持」ではない。1 回測ってから N_runs × t_run で見積もる</h1>
+    <p class="lead">カタログの 15 件を、分野・ライセンス・MSL の版・対応ツール・CI での実行で比べる。CI で動かしたのは 2 件だけで、13 件は未実行。空欄は、配布元に記述が無いか、まだ確かめていないかのどちらかで、カタログの JSON だけでは区別できない。</p>
+  </header>
+
+  <figure id="fig-steps">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 408" aria-label="選定の手順。要件から軸で絞り、空欄を配布元で確かめ、1 回測って t_run を得て、N_runs × t_run を予算と比べ、予算内なら候補に残す。">
+      <path class="ve-e" d="M160 64V90"/>
+      <path class="ve-e" d="M160 138V164"/>
+      <path class="ve-e" d="M160 212V238"/>
+      <path class="ve-e" d="M160 286V312"/>
+      <g class="ve-n"><rect class="sh" x="20" y="16" width="280" height="48" rx="6"/><text x="160" y="36">軸で絞る</text><text class="sub" x="160" y="54">分野・ライセンス・MSL・ツール</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="90" width="280" height="48" rx="6"/><text x="160" y="110">空欄を配布元で確かめる</text><text class="sub" x="160" y="128">記述が無いか、未確認か</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="164" width="280" height="48" rx="6"/><text x="160" y="184">1 回測る</text><text class="sub" x="160" y="202">t_run（s）。全体を測る</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="238" width="280" height="48" rx="6"/><text x="160" y="258">N_runs × t_run</text><text class="sub" x="160" y="276">T（s）と回せる回数 N_max</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="312" width="280" height="48" rx="6"/><text x="160" y="332">予算内なら候補に残す</text><text class="sub" x="160" y="350">超えたら軸に戻る</text></g>
+      <text class="ve-tag" x="10" y="388">記録のある t_run は 12 s だけ</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>選定の手順。矢印は作業の順で、データの流れではない。<code>t_run</code> は読み込み・コンパイル・積分を含む 1 回の全体で、CI のジョブ全体の秒数とは別の量。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">埋まっている欄</p>
+    <h2>ツールと FMI の根拠は、ほとんど空欄のまま</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>欄</th><th>埋まっている件数</th></tr></thead>
+      <tbody>
+        <tr><td>ライセンス</td><td>9/15</td></tr>
+        <tr><td>MSL の版</td><td>6/15</td></tr>
+        <tr><td>対応ツール</td><td>2/15</td></tr>
+        <tr><td>依存</td><td>4/15</td></tr>
+        <tr><td>FMI の根拠</td><td>1/15</td></tr>
+        <tr><td>CI での実行</td><td>2/15</td></tr>
+      </tbody>
+    </table></div>
+    <p>カタログの確認日は 2026-11-05。CI で実行したのは Buildings（v12.1.0 の SimpleHouse）と、MSL 4.0.0 を読む教材のモデル。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">空欄の理由</p>
+    <h2>配布元を取り直すと、空欄の理由が分かれる</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>ライブラリ</th><th>ライセンスの空欄</th></tr></thead>
+      <tbody>
+        <tr><td>OMChemSim</td><td>配布元に記述が無い</td></tr>
+        <tr><td>MSL</td><td>README は 3-Clause BSD と書く。カタログが未確認</td></tr>
+        <tr><td>CEA HTSE</td><td>ページは modified BSD 3-clause と書く。カタログが未確認</td></tr>
+        <tr><td>ModelicaGym</td><td>記述が無い（ツールは README が Dymola と JModelica を挙げる）</td></tr>
+      </tbody>
+    </table></div>
+    <p>確認日 2026-12-02（要旨のみ）。カタログは変えていない。表の空欄は空欄のまま。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">見積もり</p>
+    <h2>SimpleHouse の 12 s で、回数と時間を換算する</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>問い</th><th>式と結果</th></tr></thead>
+      <tbody>
+        <tr><td>50 通りの掃引</td><td>50 × 12 s = 600 s（10 分）</td></tr>
+        <tr><td>予算 1 時間</td><td>floor(3600 / 12) = 300 回</td></tr>
+        <tr><td>12 s の内訳</td><td>コンパイル 3.4 s と積分 0.12 s で 3.52 s。残り 8.48 s は【未確認】</td></tr>
+      </tbody>
+    </table></div>
+    <p>CI の記録（run 42466555449）の転記と算術。毎回全体をやり直す場合の目安で、精度の保証ではない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章は、カタログの集計と CI の記録。ライブラリの動作は未実行</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>比較表と件数</td><td>カタログの集計（手元で実行）</td></tr>
+        <tr><td>12 s、3.4 s、0.12 s</td><td>CI の記録の転記</td></tr>
+        <tr><td>MSL・HTSE などの取り直し</td><td>配布元を取得して要約を経由（要旨のみ）</td></tr>
+        <tr><td>13 件のライブラリの動作</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>選定を 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch16-library-selection-matrix-diagram.svg" width="1008" height="519" alt="カタログ 15 件から、軸で絞り、空欄を確かめ、1 回測って N_runs × t_run を予算と比べる流れ。下に、CI で実行した 2 件と未実行の 13 件の枠">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch16-library-selection-matrix.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/16-library-comparison.md">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a>。演習: <a href="../../exercises/16-library-comparison.md">演習 16</a>。ノート: <code>src/marimo/ch16_library_selection_matrix.py</code>。数値は本文と <code>src/Python/figures/fig_catalog_matrix.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

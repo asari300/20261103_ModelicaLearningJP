@@ -13,6 +13,7 @@
 | [ch12_ibpsa_core_and_derivatives.py](ch12_ibpsa_core_and_derivatives.py) | [12 IBPSA：共通の核と、派生ライブラリでの読み方](../../book/chapters/12-ibpsa.md)（実行できる `.mo` が無い章。5 つのライブラリの `within`・`uses` の読み取り結果（要旨のみ）の表と、許容差のスライダー。11 章の図のモジュールの関数で計算） |
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
 | [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
+| [ch16_library_selection_matrix.py](ch16_library_selection_matrix.py) | [16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる](../../book/chapters/16-library-comparison.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで軸ごとに絞る表と、`N_runs × t_run` のスライダー） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [ch32_integration_clock.py](ch32_integration_clock.py) | [32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](../../book/chapters/32-integration.md)（実行できる `.mo` が無い章。記録した C 製熱 FMU の閉ループの再読みと PID・待ち関数の計算） |
 | [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の本物のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
