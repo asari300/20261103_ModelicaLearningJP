@@ -1,6 +1,6 @@
 {
-  "git_base": "3a2c96d728f02f5c896be2badece58eaec27b54c",
-  "created_utc": "2026-12-02T14:37:57.963567+00:00",
+  "git_base": "d525728185605086779ca587801e570015eb1773",
+  "created_utc": "2026-12-02T14:50:58.205575+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -299,8 +299,8 @@
     },
     {
       "path": "book/chapters/02-environment.md",
-      "size": 3817,
-      "sha256": "a625ea86e2e65e2edc6785f01fb7c84508864a70d52838bc4cdfa11ba153d05f"
+      "size": 9067,
+      "sha256": "0c3d7c4f4f2fea8db53ea8348f9ce9fdb6e452eee7d76168b29479daf8f64bae"
     },
     {
       "path": "book/chapters/03-language.md",
@@ -479,8 +479,8 @@
     },
     {
       "path": "book/exercises/02.md",
-      "size": 758,
-      "sha256": "b3ae764c55e566e8fdae336ccc4ffaa66512f913a45cd3a7fa609a398b674d8c"
+      "size": 3733,
+      "sha256": "922730e87f4479f6bf5de3ba887fd64f128107ab109dae9e68c0cefb55939a79"
     },
     {
       "path": "book/exercises/03.md",
@@ -671,6 +671,26 @@
       "path": "book/figures/explainers/ch01-learning-path.src.html",
       "size": 7982,
       "sha256": "b905b5d57f9bee40a5bba2246b86ec8c1644304272cd1f193094470a341d51c5"
+    },
+    {
+      "path": "book/figures/explainers/ch02-environment-split-diagram.svg",
+      "size": 14675,
+      "sha256": "dbab9a8ce711db26557d332ccf1f8256f3cc71a5a77b3f39d17a0181f373c5ee"
+    },
+    {
+      "path": "book/figures/explainers/ch02-environment-split.excalidraw",
+      "size": 8567,
+      "sha256": "de742cad180e92c330a529636fc8be2cb72e0adbacb386a2173d75206bffd4ee"
+    },
+    {
+      "path": "book/figures/explainers/ch02-environment-split.html",
+      "size": 61108,
+      "sha256": "a924a6b91b199210a140a3dabcc9a9e012275f6b0ee31b460b86ac2f97bfbfc1"
+    },
+    {
+      "path": "book/figures/explainers/ch02-environment-split.src.html",
+      "size": 7682,
+      "sha256": "d17b23631fc541f538fe3f2e0c43500c8a8ce44acd64a753490a609a9ea35e51"
     },
     {
       "path": "book/figures/explainers/ch03-declaration-equation-count-diagram.svg",
@@ -1814,8 +1834,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P12.md",
-      "size": 41769,
-      "sha256": "f4d1662c749e15d1d9f6236c8516296224e6aa3789e324835e880bec1f8ddcf4"
+      "size": 49551,
+      "sha256": "c9d9fe00a6e1c2ce7a9580bf8fc15ac4f146ae335360e8ef091c304ef1214b13"
     },
     {
       "path": "doc/plan/book-handoff/P2.md",
@@ -1889,8 +1909,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 95979,
-      "sha256": "2651932203a5ddb653ba11aa08de8dbe8ab7782d8949f38e15ba623bb1ab5049"
+      "size": 96728,
+      "sha256": "45bf4d40babf58cac7a7b04884da87261504965014d1cabdd6c115c8db541638"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2044,8 +2064,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 49774,
-      "sha256": "0716bd19e3d1111909ac722a757041e63d24c4493c1ddbb5977b7ed99727dc7b"
+      "size": 50915,
+      "sha256": "009a2ae9079fd9cbd81a4260c313aecafcf2438c9b30991e002b8fa10f7abc4b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2873,6 +2893,16 @@
       "sha256": "c951cc8928a4bb5e71a41f5d978b9aea790afdec3ce82d71fcb649a253a7164a"
     },
     {
+      "path": "doc/sessions/S083-book-p12-ch02/slides.html",
+      "size": 4720,
+      "sha256": "0eba46a915ec66bc9828ab60ea9a5f87accf65fbc7dbb3525960c010ff7bf7d2"
+    },
+    {
+      "path": "doc/sessions/S083-book-p12-ch02/\u89e3\u8aac\u66f8.md",
+      "size": 7186,
+      "sha256": "c1e7c37d2546d45b7a5b0265253675c746eb2bd2afa40dd16a982a474b471181"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -3053,9 +3083,14 @@
       "sha256": "5dd32b7e4dc2b411e2872ae1082d69352164cc2f223a491583e5f59cc6cf6d85"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S083-ch02.md",
+      "size": 3262,
+      "sha256": "2dc376d3c2916b19f0346104da6cff7ae489e0ce68918f1d0cfbd9ccdb257e18"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 6865,
-      "sha256": "b229004add0d45c40caab8c8e791e2036bdde1710548548a85c5ba4ef52a8950"
+      "size": 7035,
+      "sha256": "94491d72f37843b6e113ec0761930f1115237c00e060c8eff88c888c74cf71e6"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3513,6 +3548,11 @@
       "sha256": "3d68681e879f7d08bfdb622425cbdd232de6f7a283c89b1160a92b7772ab30ba"
     },
     {
+      "path": "log/work/2026-12-02-s083-book-p12-ch02.md",
+      "size": 7060,
+      "sha256": "2aaca4e9b93e09e162624af5cbdbe3608d087b023e4cde340ec62ba1ca496046"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -3649,8 +3689,8 @@
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 9790,
-      "sha256": "9d69430f345ae894f56ead4769ed2a195d9f77623505a3d84d4afe39dbe11dda"
+      "size": 17658,
+      "sha256": "43854d97915e7ea91b0c8a0a49a34a274cc139d236d4a90c41a83416e4d97575"
     },
     {
       "path": "slides/chapters/03-language.html",
@@ -4213,6 +4253,11 @@
       "sha256": "d9e3181442ba79b95a2b7189ccba008d635cb18fcfc13e1d81dccab57d1e66ec"
     },
     {
+      "path": "src/Python/examples/env_inventory.py",
+      "size": 3186,
+      "sha256": "4d223ac5cde0bfe1921081bd1441c1f92c704f6ee636b968b94896bbd9ea8008"
+    },
+    {
       "path": "src/Python/examples/fmu_run.py",
       "size": 1793,
       "sha256": "bf301558f012970f5463dddacf0e7f1831c1f7d9f99661a6ccc34c94da760283"
@@ -4459,8 +4504,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 13462,
-      "sha256": "887bf50b4f6297b9a8df7ba48629994c54a6c0f295223b7c1a9541ce4023d305"
+      "size": 13852,
+      "sha256": "039dff8f57680d9fd01e75a06a11e014afe2f75103b5a25de605765cd4cbd6da"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4471,6 +4516,11 @@
       "path": "src/marimo/ch01_learning_path.py",
       "size": 7852,
       "sha256": "6f52131f0d0af90c1b187972560be80f45896e63cdc684195cf1944817d8215c"
+    },
+    {
+      "path": "src/marimo/ch02_environment_split.py",
+      "size": 8886,
+      "sha256": "3194aba1d48f430095d9b58e4d3d356b39fc33b50836aa37b9f590dcc70b2959"
     },
     {
       "path": "src/marimo/ch03_declaration_equation_count.py",
@@ -4641,6 +4691,11 @@
       "path": "tests/test_cfd_coupling.py",
       "size": 1431,
       "sha256": "371ecb1cd411595b220e2c61048e3598a46338569b45ea866d83ebd0485e2f65"
+    },
+    {
+      "path": "tests/test_ch02_environment.py",
+      "size": 5177,
+      "sha256": "9047c171f91218e91d3c935590e512088ada31bfc217a8bb54f9817299f3943b"
     },
     {
       "path": "tests/test_ch04_connection_equations.py",
@@ -4834,8 +4889,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1502,
-      "sha256": "3fcf794d7949b694d25b90b30cc0b262eaab38087c0a5e30d1f8708bc1c4c4f5"
+      "size": 1534,
+      "sha256": "9d2b7beb30c157a864733ed36f4d693d048cbdfc1b30322a1a1e78172885fc0d"
     }
   ]
 }
