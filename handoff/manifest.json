@@ -1,6 +1,6 @@
 {
-  "git_base": "a5ab542fb79f8e9f92e3e3427e591369c3379ea4",
-  "created_utc": "2026-12-02T20:30:10.269874+00:00",
+  "git_base": "3b40cbdcae858ae926ff4c24e882c50aebb1026b",
+  "created_utc": "2026-12-02T21:23:28.651023+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -254,8 +254,8 @@
     },
     {
       "path": ".gitignore",
-      "size": 773,
-      "sha256": "6e05f021466f4e501a47c0a8cbdf460bc747af40b26b01f3a9ee8327cec81c4d"
+      "size": 869,
+      "sha256": "99b58d00b5e9793cc7001abb99ead9ef04d2fb6e218191a37a9dd87300e03a5b"
     },
     {
       "path": "CLAUDE.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 111319,
-      "sha256": "b303cda718267192f348561f69945e059e1771d96a556a78d5a87c2f48907461"
+      "size": 112083,
+      "sha256": "e14d0b2cc011238d0dc1d1f0469aa6d7a872a68a494171adcba9bc622831f8ea"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 66503,
-      "sha256": "2c8925e9a0526a711f9632214f71e1771cdc240e8d43ecdcfa334a22820e200e"
+      "size": 67386,
+      "sha256": "36e4444a752542066a2806d4622a01ecef87adfc2d3e79aaf4beb07e7b81e2fc"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3398,6 +3398,16 @@
       "sha256": "f183ada33f173935bd49f963f1681a371757f809ba843427f1487f4ec36bd72f"
     },
     {
+      "path": "doc/sessions/S101-marimo-render-check/slides.html",
+      "size": 4831,
+      "sha256": "56c7f656d3c2e6ddb21e05aec48dec4197d099667c8296e9940707771a718056"
+    },
+    {
+      "path": "doc/sessions/S101-marimo-render-check/\u89e3\u8aac\u66f8.md",
+      "size": 16011,
+      "sha256": "523add9ffba312f8e3881f8627a94c2435cba0827e6042971bbe7a0b661c7848"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4176,6 +4186,11 @@
       "path": "log/work/2026-12-03-s099-review-fixes-2.md",
       "size": 5136,
       "sha256": "cc409281dec86fbe20ade9c599c6a1f52053ca793c2621f5803e4ddc4692acb6"
+    },
+    {
+      "path": "log/work/2026-12-03-s101-marimo-render-check.md",
+      "size": 5881,
+      "sha256": "f87d0acfca8cb732ee35e7b9618e4eab0aa5cc87c23ed40d9fe44989a23f8741"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -5164,8 +5179,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 17331,
-      "sha256": "0acaff05573c097a5f303c57994e7afdb8a49ff1f4d502e84b09c564cca799e1"
+      "size": 19531,
+      "sha256": "1a4fa8c8763e566fcd8c11c3a06956663fa4833d78c6c3fa905ae5738388cf4e"
     },
     {
       "path": "src/marimo/_common.py",
@@ -5184,13 +5199,13 @@
     },
     {
       "path": "src/marimo/ch03_declaration_equation_count.py",
-      "size": 9545,
-      "sha256": "baf2f0b2c88a97098b4cca06174472c9b0dc764c21b732bf1dc18811cae4fcf8"
+      "size": 9877,
+      "sha256": "3fc7ddb0993480f9c8b639259d9706eb4dddbeeb27a42f2ea03b8aac9434b4f8"
     },
     {
       "path": "src/marimo/ch04_connection_equations.py",
-      "size": 10139,
-      "sha256": "8f654e4dafa139af0a961014d8f899b59169c54e8ca7e75a556d028a6345f106"
+      "size": 10275,
+      "sha256": "13242d86eb97f1265a2c338712c053901fdce705eb61ac107ecae9411883284c"
     },
     {
       "path": "src/marimo/ch05_euler_stability.py",
@@ -5269,8 +5284,8 @@
     },
     {
       "path": "src/marimo/ch20_fmu_anatomy.py",
-      "size": 9401,
-      "sha256": "b920882195553fa12058a727224c90b8181ea5a2fc36c13cea2e699a5b7eec57"
+      "size": 9407,
+      "sha256": "3c4cca9d50fa8a7e82abd7c8aad83a50c1167888940471beb72196d5247dac4b"
     },
     {
       "path": "src/marimo/ch21_fmu_export_solver.py",
@@ -5359,8 +5374,8 @@
     },
     {
       "path": "tests/marimo_strict.py",
-      "size": 1953,
-      "sha256": "e9190ede485dfd24d1047505efc9192bd8798c5a0c6e2c5f9c26b1675f8fd363"
+      "size": 3484,
+      "sha256": "1201a8854a42272b12124cf9af0d6287788d5c51e6f52a7cf6a8d5acece3c228"
     },
     {
       "path": "tests/test_adapter_acceptance.py",
