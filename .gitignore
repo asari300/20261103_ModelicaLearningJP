@@ -21,3 +21,7 @@ log/local/
 .claude/settings.local.json
 .claude/projects/
 .claude/sessions/
+
+# 図解スキルの作業フォルダと、再配布できないスキル（S052。.claude/skills/README.md）
+.frontend-slides/
+.claude/skills/excalidraw-diagram/

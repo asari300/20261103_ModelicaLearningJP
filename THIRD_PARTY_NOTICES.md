@@ -7,6 +7,9 @@
 |対象|固定版・所在|配布条件・注意|
 |---|---|---|
 |Mermaid|10.9.3、[mermaid.min.js](slides/assets/mermaid.min.js)|MIT。著作権・許諾・免責の全文は [MERMAID-LICENSE.txt](slides/assets/MERMAID-LICENSE.txt)。ローカル描画に使用|
+|frontend-slides|[zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) @ 9906a34、取得 2026-12-02、[.claude/skills/frontend-slides/](.claude/skills/frontend-slides/SKILL.md)|MIT。LICENSE は [.claude/skills/frontend-slides/LICENSE](.claude/skills/frontend-slides/LICENSE)。入れた範囲は `SKILL.md`・`animation-patterns.md`・`viewport-base.css`・`LICENSE` で、`scripts/`・プリセット・テンプレートは入れない。先頭に本リポジトリの制限を追記した|
+|visual-explainer（同梱の Pele を含む）|[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) @ 916b212、取得 2026-12-02、[.claude/skills/visual-explainer/](.claude/skills/visual-explainer/SKILL.md)|MIT。LICENSE は [.claude/skills/visual-explainer/LICENSE](.claude/skills/visual-explainer/LICENSE)。`kit/vendor/` の Pele（obsidianmd/pele、同梱の Lucide は ISC）の許諾は [PELE-LICENSE](.claude/skills/visual-explainer/kit/vendor/PELE-LICENSE)。Google Fonts の埋め込みなどを変えた。差と入れなかったものは [LOCAL-CHANGES.md](.claude/skills/visual-explainer/LOCAL-CHANGES.md)|
+|excalidraw-diagram-skill|同梱しない（[coleam00/excalidraw-diagram-skill](https://github.com/coleam00/excalidraw-diagram-skill) @ 8646fcc、確認 2026-12-02）|LICENSE が無く、再配布の許諾が無い。`.claude/skills/excalidraw-diagram/` は `.gitignore` で除外する。手元で使う手順は [.claude/skills/README.md](.claude/skills/README.md)|
 
 Mermaidは初期実装時に固定版を取得。資産の版と取得について [基礎検証記録](doc/reports/core-validation.md) を参照。ライセンス表示を削除して再配布しない。本文の図は教材用のMermaid定義であり、第三者資料の図をそのまま転載したものではない。
 
