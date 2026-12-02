@@ -1,17 +1,170 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26 OpenFOAMと熱境界</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>26 OpenFOAMと熱境界</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と変数</a></li><li><a href="#slide-3">構成とデータの流れ</a></li><li><a href="#slide-4">信号と境界条件</a></li><li><a href="#slide-5">実装と読解</a></li><li><a href="#slide-6">実行と期待結果</a></li><li><a href="#slide-7">比較・検証方法</a></li><li><a href="#slide-8">よくあるエラーと対処</a></li><li><a href="#slide-9">演習・ヒント</a></li><li><a href="#slide-10">解答・評価基準</a></li><li><a href="#slide-11">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>0Dと3Dの熱授受を定義し、保存則と数値誤差を分けて評価する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と変数"><h2>原理と変数</h2><p>Foundation 12のsolid moduleは固体の非定常熱伝導を扱う。ρc ∂T/∂t=∇·(k∇T)。T[K]、t[s]、ρ[kg/m³]、c[J/(kg K)]、k[W/(m K)]。1D定常の熱流はkA(T_hot−T_cold)/L [W]。</p>
-</section><section class="slide" id="slide-3" aria-label="構成とデータの流れ"><h2>構成とデータの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  A[温度境界 K] --&gt; B[solid slab: CFD候補] --&gt; C[面ごとの wallHeatFlux W/m²&lt;br&gt;CFD内向きが正]
-  C --&gt; D[面積積分 W] --&gt; E[0D モデルへ −Q]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26 OpenFOAMと熱境界</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>26 OpenFOAMと熱境界</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">ケースの構成と構成図</a></li><li><a href="#slide-5">0D との受け渡し：符号と時刻</a></li><li><a href="#slide-6">数値例 1: 格子と刻みを細かくする</a></li><li><a href="#slide-7">数値例 2: CFD と 0D の連成</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">Foundation 版と ESI 版、preCICE との違い</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>solid-slab のケースの辞書が何を決めるか説明できる。</li>
+<li>格子と刻みを細かくした誤差の記録から、収束の次数を求められる。</li>
+<li>壁の熱流束を 0D に渡す符号と時刻の約束を、数値で示せる。</li>
+</ul>
+<p>前提は <a href="05-numerics.html">05</a> の 1 次の収束、<a href="25-cosimulation.html">25</a> の通信刻み。保存則の残差は <a href="33-validation.html">33</a> と同じ考え方。時間は 50 分。次は <a href="27-rumoca.html">27</a>。OpenFOAM は手元に無く（ADR-0002・0004）、実 CFD は CI の記録。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>固体の非定常熱伝導は <code>ρ c ∂T/∂t = ∇·(k∇T)</code>。Foundation 12 では <code>foamRun</code> の solid module が有限体積法で解く [240]。1 次元なら <code>∂T/∂t = α ∂²T/∂x²</code>、<code>α = k/(ρ c)</code>。solid-slab は長さ 1 m のアルミ相当の板で、k = 200、ρ = 2700、c = 900 から α = 8.23e-5 m²/s。</p>
+<p>つなぐのは壁で、CFD は壁の温度を受けて熱流束を返し、0D は熱流の合計を受けて温度を返す。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T、t</td>
+<td>温度、時刻</td>
+<td>K、s</td>
+</tr>
+<tr>
+<td>k、ρ、c、α</td>
+<td>熱伝導率、密度、比熱、温度拡散率</td>
+<td>W/(m K)、kg/m³、J/(kg K)、m²/s</td>
+</tr>
+<tr>
+<td>q_f、A_f</td>
+<td>面の熱流束（<code>wallHeatFlux</code>）、面積</td>
+<td>W/m²、m²</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0D の熱容量</td>
+<td>J/K</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>x = 0 を 310 K、x = 1 m を 300 K、初期値 300 K なら <code>T(x, t) = 310 - 10 x - Σ 20/(nπ) sin(nπx) exp(-α n²π² t)</code>（<code>check.py</code>）。</li>
+<li>定常は <code>T = 310 - 10 x</code>、<code>Q = k A ΔT/L = 2000 W</code>（A = 1 m²）。単位は W/(m K) × m² × K / m で W。</li>
+<li>100 s は過渡で、拡散の長さ <code>√(α t)</code> = 0.091 m は 20 セルの幅 0.05 m の 1.8 倍。</li>
+<li>誤差が <code>h^p</code> なら、幅を半分にした比は <code>2^p</code>、<code>p = log2(比)</code>。空間は中心差分で 2 次、時間は陰的 Euler（<code>ddtSchemes</code> の <code>Euler</code>）で 1 次。</li>
+<li>時間の誤差は、解析解との差に空間の誤差が混ざるので、解どうしの差で見る。</li>
+</ol>
+<p><img src="../../data/recorded-convergence/profile.svg" alt="solid-slab の解析解。100 s では hot 面の近くだけが温まり、20000 s で直線の定常に着く" /></p>
+<p>100 s の曲線は x = 0.5 m で 300 K のまま。</p>
+</section><section class="slide" id="slide-4" aria-label="ケースの構成と構成図"><h2>ケースの構成と構成図</h2><p>ケースは初期値と境界の <code>0/</code>、メッシュと物性の <code>constant/</code>、手順の <code>system/</code> に分かれる [241]。solid-slab（<code>src/OpenFOAM/solid-slab/</code>）では次のとおり。</p>
+<table>
+<thead>
+<tr>
+<th>場所</th>
+<th>決めること</th>
+<th>solid-slab の値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0/T</code></td>
+<td>初期値と境界</td>
+<td>300 K。hot 面 310 K、cold 面 300 K（<code>fixedValue</code>）、他の 4 面は断熱（<code>zeroGradient</code>）</td>
+</tr>
+<tr>
+<td><code>constant/physicalProperties</code></td>
+<td>物性</td>
+<td><code>heSolidThermo</code>、kappa 200、rho 2700、Cv 900</td>
+</tr>
+<tr>
+<td><code>system/blockMeshDict</code></td>
+<td>メッシュ</td>
+<td>1 m の立方体を 20×1×1 に分割</td>
+</tr>
+<tr>
+<td><code>system/controlDict</code></td>
+<td>時間</td>
+<td>solver <code>solid</code>、endTime 100 s、deltaT 1 s</td>
+</tr>
+<tr>
+<td><code>system/fvSchemes</code></td>
+<td>離散化</td>
+<td>ddt <code>Euler</code>、laplacian <code>Gauss linear corrected</code></td>
+</tr>
+<tr>
+<td><code>system/fvSolution</code></td>
+<td>線形ソルバ</td>
+<td><code>GAMG</code>、tolerance 1e-6</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart LR
+  Z[&quot;0D 熱容量 C、温度 T0D&quot;] --&gt;|&quot;cold 面の T に書く&quot;| S[&quot;solid-slab（foamRun）&quot;]
+  H[&quot;hot 面 310 K 固定&quot;] --&gt; S
+  S --&gt;|&quot;wallHeatFlux（面ごと、W/m2）&quot;| A[&quot;field_adapter.py&quot;]
+  A --&gt;|&quot;Q の合計（W）&quot;| Z
 </code></pre>
-<p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
-</section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>交換コードは<a href="../../src/Python/openfoam/field_adapter.py">field_adapter.py</a>の1本で、符号と時刻の約束も1つ。Foundation 12 solidの<code>wallHeatFlux</code>q_f[W/m²]は実装上、輸送モデルの外向きqの負であり、<strong>CFD内向きを正</strong>とする。面積A_f[m²]からQ=Σq_f A_f[W]がCFDに入る熱で、0Dへは−Qが流入する（陽Euler更新はT←T+(−Q)Δt/C）。時刻time_sは<strong>ステップ終了時刻</strong>で、場のファイルは時刻time_sのディレクトリにあり、time_s=(step+1)Δt。出力のstepは次の値step+1。ASCII field合成fixtureで検証し、実CFD（OpenFOAM Foundation 12）との連成はCIで確認した（下の「実行と期待結果」）。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/openfoam/field_adapter.py">field adapter</a>と<a href="../../src/Python/openfoam/run_field.py">実行driver</a>、交換相手のいない教材用の<a href="../../src/Python/openfoam/coupling.py">2lump surrogate</a>（符号はA→Bが正で別の約束）、<a href="../../src/OpenFOAM/solid-slab/README.md">solid slabケース</a>。物性・数値設定は公式例由来、<a href="../../src/OpenFOAM/solid-slab/OPENFOAM-COPYING">ライセンス</a>。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p>Foundation 12環境でケースへ移動して <code>blockMesh &amp;&amp; foamRun</code>。CI（<code>openfoam</code> ジョブ、<code>openfoam12=20250206</code>）で実行済みで、ケースのまま100 sで解析解（級数）との差0.1124 K、定常で0.001 K（run 42458286935、S011）。adapterの検証は <code>python3 -m unittest tests.test_openfoam_field -v</code>。入力は<a href="../../src/OpenFOAM/fixtures/synthetic-field/5/wallHeatFlux">合成fixture</a>のASCII field。安全な相対パスと実在する信頼済みディレクトリが必要で、シンボリックリンクによる脱出と面積の不一致・単位違いは拒否する。呼出側がstep/timeの単調性・再生防止と並行変更防止を担う。</p>
-<p>人工値wallHeatFlux=[10,20] W/m²、面積=[2,3] m²ならCFD内向き80 W、0Dは−80 W、5秒・100 J/Kで300→296 K。<code>python3 src/Python/openfoam/run_field.py /tmp/foam-slab-new --dt 1 --steps 10</code> はFoundation 12を事前設定した環境でのみ実行する。既存パスを上書きせず、ケースをコピーしてblockMeshと時間区間ごとのfoamRunを起動、cold面積1 m²・0D熱容量10000 J/Kで交換する。未導入なら明示エラー。CIでは10秒ごと300区間・0D熱容量1e5 J/Kで回し、hot壁から入った1.35799e7 Jに対し固体と0Dの蓄熱の合計は1.35798e7 J（累積のずれ9.7e-6）、0Dは302.793333 Kまで単調に上がり、独立した1次元モデルとの差は固体7.5e-5 K・0D 1.9e-5 K（run 42460522590、S015）。複数面のパッチでの面の並び順は未確認。実行契約と制限、一次資料は<a href="../../doc/reports/openfoam-field-validation.md">専用記録</a>。</p>
-</section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>単独CFDは他モデルと連成せず固定温度で解き、定常線形温度分布とkAΔT/Lを照合。連成後は両側の界面積分の和と各領域の蓄熱変化・外部熱源の時間積分を比較。通信刻みΔt、Δt/2、Δt/4を同じ終時刻で比較し、さらにメッシュも細分する。CIの結果は、空間が20→40→80セルで解析解との差0.098342→0.024771→0.0063351 K（比3.970・3.910、2次）、時間が刻み1→0.125 sで解の差の比2.002・2.001（1次）（run 42460522590、S015）。</p>
-</section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p><code>foamRun: command not found</code> はFoundation 12未導入または環境未読込。case成功を推測しない。正しい版の環境を準備し、blockMeshと初期条件から再確認する。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>wallHeatFlux q=[10,20] W/m²（CFD内向きが正）、A=[2,3] m²の界面積分は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/26-openfoam.md">追加演習</a>。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>Q=10×2+20×3=80 W（wallHeatFlux正はCFD内向き）。CFD側の流入は+80 W、0D側は−80 W。step・時刻の不一致なら古い値として拒否する。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://openfoam.org/release/12/。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
+</section><section class="slide" id="slide-5" aria-label="0D との受け渡し：符号と時刻"><h2>0D との受け渡し：符号と時刻</h2><p>交換は <a href="../../src/Python/openfoam/field_adapter.py">field_adapter.py</a> の 1 本。cold 面の <code>T</code> に 0D の温度を書き、<code>foamRun</code> を進め、<code>wallHeatFlux</code> を読む。Foundation 12 の <code>wallHeatFlux</code> は CFD 内向きが正で、<code>Q = Σ q_f A_f</code> が CFD に入る熱。0D へは -Q で、<code>T0D ← T0D + (-Q) Δt / C</code>。時刻は区間の終了時刻 <code>time_s = (step + 1) Δt</code>。</p>
+<p>例: q = [10, 20] W/m²、A = [2, 3] m² なら CFD に 80 W、0D は -80 W。5 s、100 J/K、300 K で -400 J、296 K（合成 fixture で、実 CFD ではない）。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 1: 格子と刻みを細かくする"><h2>数値例 1: 格子と刻みを細かくする</h2><p>ケースのまま（20 セル、刻み 1 s）の 100 s は解析解と最大 0.1124 K 差（run 42458286935）。run 42460522590 は複製の格子と刻みを変えた。</p>
+<ul>
+<li>空間: 刻み 0.0125 s、20・40・80 セル（幅 0.05・0.025・0.0125 m）で 0.098342・0.024771・0.0063351 K。比は 3.970・3.910、次数 1.99・1.97 で 2 次。</li>
+<li>時間: 40 セル、刻み 1・0.5・0.25・0.125 s の解どうしの最大差は 0.0069695・0.0034818・0.0017403 K。比は 2.002・2.001、次数 1.00 で 1 次。</li>
+</ul>
+<p>同じ離散化の Python の 1 次元モデル（<code>fv_1d</code>）は、記録と最大 1.0e-6 K で一致した。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 2: CFD と 0D の連成"><h2>数値例 2: CFD と 0D の連成</h2><p><code>run_field.py</code> が <code>foamRun</code> を 10 s ごとに区切り、cold 面の熱流束を熱容量 1e5 J/K の 0D と 3000 s 交換した（run 42460522590）。0D は 300 K から 302.793333 K まで単調に上がった。</p>
+<p>hot 壁から入った 1.35799e7 J に対し、蓄熱（固体と 0D）の合計は 1.35798e7 J、ずれは 9.7e-6。0D が受けたのは (302.793333 - 300) × 1e5 = 279333 J で、入熱の 2.1%（計算）。独立した 1 次元モデルとの差は固体 7.5e-5 K、0D 1.9e-5 K。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_recorded_convergence.py
+python3 -m unittest tests.test_openfoam_field -v
+</code></pre>
+<p>1 本目は <code>data/recorded-convergence/</code> に CSV 3 本と SVG 3 枚を作り、OpenFOAM は動かさない。2 本目は合成 fixture の試験。ケースを解くのは CI の <code>openfoam</code> ジョブだけ。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/recorded-convergence/convergence_space.svg" alt="格子を細かくしたときの最大誤差。3 点が傾き 2 の線に乗る" /></p>
+<p>横軸は幅の、縦軸は最大誤差の常用対数。傾き 2 が 2 次。</p>
+<p><img src="../../data/recorded-convergence/convergence_time.svg" alt="刻みを細かくしたときの隣り合う解の差。3 点が傾き 1 の線に乗る" /></p>
+<p>横軸は刻みの常用対数。傾き 1 が 1 次。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 枚の図、Python の 1 次元モデルとの照合</td>
+<td>実行した（手元、Python の計算）</td>
+<td>図のモジュール（2026-12-02、S084）</td>
+</tr>
+<tr>
+<td>80 W の交換の例</td>
+<td>合成 fixture</td>
+<td><code>src/OpenFOAM/fixtures/synthetic-field</code></td>
+</tr>
+<tr>
+<td>100 s と定常（0.1124 K、0.001 K）</td>
+<td>CI で実行（既存の記録）</td>
+<td>run 42458286935（S011）</td>
+</tr>
+<tr>
+<td>格子と刻みの収束、0D との連成</td>
+<td>CI で実行（既存の記録）</td>
+<td>run 42460522590（S015）</td>
+</tr>
+<tr>
+<td>複数面のパッチの面の並び順、実機</td>
+<td>未実行</td>
+<td>1 面のパッチだけ確かめた</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-10" aria-label="Foundation 版と ESI 版、preCICE との違い"><h2>Foundation 版と ESI 版、preCICE との違い</h2><p><code>openfoam</code> ジョブは Foundation 12（<code>openfoam12=20250206</code>）。<a href="25-cosimulation.html">25</a> の <code>precice-openfoam</code> ジョブは ESI v2606 で、別のケース（<code>src/OpenFOAM/precice-slab/</code>、<code>laplacianFoam</code>）に preCICE の adapter v1.4.0 をつなぎ、熱 FMU と連成した（run 42463173336）。adapter は主に v2606 以前に対応し [242]、Foundation 12 ではヘッダが無く止まった（run 42463390822、ADR-0004）。2 つの結果は比べない。adapter の <code>Heat-Flux</code> は固体から出る向きが正で、<code>wallHeatFlux</code> と逆。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>0D の温度が下がり続ける: <code>wallHeatFlux</code> を外向き正と読んだ。確認: <code>tests.test_openfoam_field</code>。</li>
+<li>刻みを半分にしても解析解との差が半分にならない: 空間の誤差が混ざる。確認: <code>convergence.py</code>。</li>
+<li><code>foamRun: command not found</code>: Foundation 12 が無い。成功を推測せず CI で確かめる。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/26-openfoam.md">演習 26</a>。図解は <a href="../../book/figures/explainers/ch26-openfoam-exchange.html">ch26-openfoam-exchange.html</a>、ノートは <code>src/marimo/ch26_openfoam_convergence.py</code>。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>誤差は格子で 2 次、刻みで 1 次に収束した（CI の記録）。</li>
+<li>0D とは壁の温度と熱流束だけを交換し、<code>wallHeatFlux</code> は CFD 内向きが正。</li>
+<li>実 CFD は CI の記録で、fixture と Python の計算とは別。</li>
+</ul>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。【未確認】: 1.0e-6 K の差の原因、複数面のパッチの面の並び順。</li>
+<li>ケースの物性と数値設定は Foundation の公式例 <code>heatedDuct</code> 由来（<a href="../../src/OpenFOAM/solid-slab/OPENFOAM-COPYING">ライセンス</a>）。</li>
+<li>[240] Foundation 12 のリリース。<a href="https://openfoam.org/release/12/">https://openfoam.org/release/12/</a>（2026-12-02 UTC、要旨のみ）。</li>
+<li>[241] v12 ユーザーガイド。<a href="https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure">https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure</a>（同上、要旨のみ）。</li>
+<li>[242] preCICE adapter v1.4.0。<a href="https://github.com/precice/openfoam-adapter/releases/tag/v1.4.0">https://github.com/precice/openfoam-adapter/releases/tag/v1.4.0</a>（同上、本文を取得）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="25-cosimulation.html">前の章</a> <a href="27-rumoca.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

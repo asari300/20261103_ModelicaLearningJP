@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" role="img">
+<title>The SSP example: 4 ZIP entries and the system structure they describe</title>
+<desc>Left, the ZIP tree: SystemStructure.ssd at the root and, under resources/, Feedthrough.fmu (not in the repository), parameters.ssv and mapping.ssm. Right, the system structure of SystemStructure.ssd: component first with its binding to the two parameter files and an output connector, one connection to the input connector of component second. Both components use the one FMU.</desc>
+<rect x="0" y="0" width="640" height="430" fill="#ffffff"/>
+<text x="24" y="28" font-size="15" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">SSP example: ZIP tree and system structure</text>
+<text x="24" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">read from the files; no archive is built and nothing is simulated</text>
+<text x="24" y="82" font-size="13" font-weight="700" fill="#33475b" font-family="system-ui,sans-serif">ZIP entries (4)</text>
+<rect x="16" y="94" width="288" height="26" fill="#ffffff" stroke="#d4dbe4" stroke-width="2"/>
+<text x="24" y="112" font-size="13" fill="#162236" font-family="system-ui,sans-serif">(archive root)</text>
+<rect x="28" y="126" width="276" height="26" fill="#ffffff" stroke="#1f6fb2" stroke-width="2"/>
+<text x="36" y="144" font-size="13" fill="#162236" font-family="system-ui,sans-serif">SystemStructure.ssd</text>
+<text x="296" y="144" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1212 B</text>
+<rect x="28" y="158" width="276" height="26" fill="#ffffff" stroke="#d4dbe4" stroke-width="2"/>
+<text x="36" y="176" font-size="13" fill="#162236" font-family="system-ui,sans-serif">resources/</text>
+<rect x="48" y="190" width="256" height="26" fill="#ffffff" stroke="#c1121f" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="56" y="208" font-size="13" fill="#162236" font-family="system-ui,sans-serif">Feedthrough.fmu</text>
+<text x="296" y="208" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">not in repo</text>
+<rect x="48" y="222" width="256" height="26" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<text x="56" y="240" font-size="13" fill="#162236" font-family="system-ui,sans-serif">parameters.ssv</text>
+<text x="296" y="240" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">298 B</text>
+<rect x="48" y="254" width="256" height="26" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<text x="56" y="272" font-size="13" fill="#162236" font-family="system-ui,sans-serif">mapping.ssm</text>
+<text x="296" y="272" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">249 B</text>
+<text x="24" y="312" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">blue, teal: XML read here</text>
+<text x="24" y="330" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">red dashed: FMU, fetched (SHA-256)</text>
+<text x="24" y="348" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">MUST: root .ssd; MAY: resources/</text>
+<text x="326" y="82" font-size="13" font-weight="700" fill="#33475b" font-family="system-ui,sans-serif">SystemStructure.ssd (System root)</text>
+<rect x="326" y="94" width="296" height="92" fill="#f1f5f9" stroke="#1f6fb2" stroke-width="2"/>
+<text x="336" y="116" font-size="13" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">Component first</text>
+<text x="336" y="134" font-size="11" fill="#c1121f" font-family="system-ui,sans-serif">source = resources/Feedthrough.fmu</text>
+<text x="336" y="152" font-size="11" fill="#2a9d8f" font-family="system-ui,sans-serif">binding: parameters.ssv, mapping.ssm</text>
+<text x="336" y="170" font-size="11" fill="#2a9d8f" font-family="system-ui,sans-serif">gainSetting=2.0 -&gt; Float64_fixed_parameter</text>
+<rect x="326" y="186" width="296" height="24" fill="#1f6fb2"/>
+<text x="336" y="202" font-size="12" fill="#ffffff" font-family="system-ui,sans-serif">out  Float64_continuous_output</text>
+<line x1="474" y1="210" x2="474" y2="262" stroke="#162236" stroke-width="2.5"/>
+<path d="M 468 254 L 474 264 L 480 254 Z" fill="#162236"/>
+<text x="486" y="240" font-size="12" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">Connection</text>
+<rect x="326" y="264" width="296" height="24" fill="#1f6fb2"/>
+<text x="336" y="280" font-size="12" fill="#ffffff" font-family="system-ui,sans-serif">in   Float64_continuous_input</text>
+<rect x="326" y="288" width="296" height="60" fill="#f1f5f9" stroke="#1f6fb2" stroke-width="2"/>
+<text x="336" y="310" font-size="13" font-weight="700" fill="#162236" font-family="system-ui,sans-serif">Component second</text>
+<text x="336" y="328" font-size="11" fill="#c1121f" font-family="system-ui,sans-serif">source = resources/Feedthrough.fmu</text>
+<line x1="16" y1="366" x2="624" y2="366" stroke="#d4dbe4" stroke-width="1"/>
+<text x="24" y="388" font-size="12" fill="#162236" font-family="system-ui,sans-serif">counted in the SSD: System 1, Component 2, Connector 2, Connection 1, ParameterBinding 1</text>
+<text x="24" y="408" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">validate() makes 16 checks on the archive; none of them runs the system</text>
+</svg>
