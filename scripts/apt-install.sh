@@ -7,6 +7,7 @@
 # S043: やり直しの前に取得元のミラーを替える。runner の ubuntu.sources は mirror+file:/etc/apt/apt-mirrors.txt を読み、
 #   apt は priority が小さい行から使い、**失敗したときだけ**次へ移る（遅いだけでは移らない）。遅いミラーが 1 行目のままだと
 #   やり直しが同じミラーを叩くだけになる（run 44454478529）ので、2 回目以降は別のミラーを priority:1 で先頭に足す。
+# APT_FAIL_HOOK（任意）: 取得が失敗するたびに sh -c で動かす診断のコマンド（S060。scripts/esi-deb-cache.sh diagnose）。
 # 入れる段（2 回目の apt-get install）は取得済みなので速い。キャッシュが無ければ元と同じ（上限なし、ジョブの timeout-minutes が最後の砦）。
 set -eu
 limit=$1
@@ -37,6 +38,8 @@ while [ "$i" -le "$tries" ]; do
     exec sudo apt-get install -y -q "$@"
   fi
   echo "apt-get install の取得が失敗または ${limit} 秒で止まった（${i}/${tries} 回目）" >&2
+  # S060: 失敗のたびに診断を出す（次のやり直しが取りかけを消す前に）。診断の失敗は取得の失敗を隠さない
+  [ -z "${APT_FAIL_HOOK:-}" ] || sh -c "$APT_FAIL_HOOK" || true
   if [ "$i" -lt "$tries" ]; then switch_mirror "$i"; fi
   i=$((i + 1))
 done

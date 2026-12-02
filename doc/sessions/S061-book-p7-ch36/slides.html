@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S061 book-p7-ch36 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S061 book-p7-ch36">
+
+<section class="slide" id="S01">
+  <span class="tag">S061 · 2026-12-02 · 本編 P7</span>
+  <h1>36 章を、一室の離散熱収支と熱抵抗の掃引の章に組み直した</h1>
+  <p class="lead">節を型の順に並べ直し、導出・数値例・図・演習・ノート・図解をそろえた。室は合成の 1 室で、実測でも外部の試験でもない</p>
+  <div class="big">最大 6 kW では夜の 21 °C を保てず、R = 1.0 では 3 方式の電力量が <b>48 kWh</b> の上限に張り付く</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P7 の 36 章の分（32 章は未着手）</h1>
+  <ul>
+    <li>本文を 18 の H2 のまま、型の順に。Sources の後ろに続いていた節を前に出し、最後を「制約と出典」に</li>
+    <li>離散化と保存残差の導出、熱抵抗 R の掃引、目的関数 J、熱 FMU の記録の再読み。既存の 2 つの SVG を埋め込み</li>
+    <li>演習 36 を 10 問に。図のモジュール <code>fig_capstone_sweep.py</code>、marimo ノート、図解と Excalidraw</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1><code>hvac_capstone.simulate</code> を呼ぶだけ、既存のコードとデータは読むだけ</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図のモジュール</td><td><code>simulate</code> を import。<code>data/hvac/</code> と一致を <code>build</code> が確かめる</td><td>室と 3 方式を書き直さず、本文の既存の数値を守る</td></tr>
+    <tr><td>目的関数</td><td>p = 30 円/kWh は仮定。λ を変えた表と、順位が入れ替わる λ を解く</td><td>価格の値を事実と書かない。重みで結論が変わることを示す</td></tr>
+    <tr><td>熱 FMU</td><td>記録した CSV を読むだけ。今回は実行しない</td><td>実 FMU の成功を Python で代用しない</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>）</td><td>この章は Modelica を実行しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>R を変えると、方式の差が現れる</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th></tr>
+    <tr><td>夜間の必要熱量</td><td>9.70 kW。6 kW 超は 96 刻み中 64</td></tr>
+    <tr><td>R = 2 の 3 方式</td><td>PID 46.57 kWh・68.30 K h、最大残差 5.3e-15 kWh</td></tr>
+    <tr><td>R = 3 の MPC</td><td>38.21 kWh・14.10 K h。ヒステリシス（39.00・17.50）を両方で下回る</td></tr>
+    <tr><td>J の最小</td><td>λ 0 は PID、3 は MPC、10 はヒステリシス</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="離散熱収支から、容量の上限、熱抵抗の掃引、目的関数へ進む流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">離散熱収支</text>
+    <line class="svg-line" x1="190" y1="125" x2="250" y2="125"/>
+    <rect class="svg-box" x="250" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="335" y="132" text-anchor="middle">容量の上限</text>
+    <line class="svg-line" x1="420" y1="125" x2="480" y2="125"/>
+    <rect class="svg-box" x="480" y="90" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="555" y="132" text-anchor="middle">R の掃引</text>
+    <line class="svg-line" x1="630" y1="125" x2="670" y2="125"/>
+    <rect class="svg-box-accent" x="670" y="90" width="110" height="70" rx="10"/>
+    <text class="svg-text-b" x="725" y="132" text-anchor="middle">J</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>32 章（P7 の残り）。判断待ちは解説書の「次回」に 1 件 1 行</li>
+    <li>CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

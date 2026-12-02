@@ -47,7 +47,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 
 - 実 FMU・実 CFD・実機通信の成功を、Python やモックの成功で代用しない。報告では「実行した」「合成 fixture」「loopback」「未実行」を分けて書く。
 - 試験は `mise run check`（core・静的検査・伏せ字の規則）と `mise run lang:test`（Julia / Zig / Go / Elixir / Gleam の例と、熱 FMU を呼ぶ例）。任意群は `.venv/bin/python scripts/validate_all.py --fmi|--ssp|--protocols|--lang`。件数を作業記録に数字で書く。
-- CI は GitHub Actions（`.github/workflows/ci.yml`。core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser・marimo の 13 ジョブ。手元の対応は `mise run check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`）。`main` への push で回る。全ジョブに `timeout-minutes` があり、パイプのある step は `shell: bash`（pipefail）で、OpenModelica の apt 鍵は指紋を照合する（S035）。push の後に `gh run list --branch main --limit 3` と `gh run watch <id> --exit-status` で結果を確かめ、作業記録に run の ID を書く。リポジトリは public（2026-11-08 から）なので、push する差分の漏洩検査を省かない。
+- CI は GitHub Actions（`.github/workflows/ci.yml`。core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser・marimo の 13 ジョブ。手元の対応は `mise run check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`）。`main` への push で回る。全ジョブに `timeout-minutes` があり、パイプのある step は `shell: bash`（pipefail）で、OpenModelica の apt 鍵は指紋を照合する（S035）。`precice-openfoam` は ESI の deb を `actions/cache` に置き、取得が失敗したら取りかけの `partial/` を診断に出す（S060）。push の後に `gh run list --branch main --limit 3` と `gh run watch <id> --exit-status` で結果を確かめ、作業記録に run の ID を書く。リポジトリは public（2026-11-08 から）なので、push する差分の漏洩検査を省かない。
 - 教材・カタログを変えたら `python3 scripts/build_slides.py`、`python3 scripts/build_catalog.py build`、`python3 scripts/validate_repository.py` を通す。
 - 追跡ファイルを変えたら `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` で manifest を作り直す。
 - 機械は WSL（RAM 8 GB）。`uptime` の load average が 10 を超えているときは重い検査を並べない。
@@ -75,6 +75,6 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 - 実装の一般ワーカーは **Sonnet / effort high**。共有の骨格を先に固める。
 - ブリーフに必ず書く: 対象 worktree の絶対パス、`git stash`・`pkill` 禁止、コミットの末尾はシステムが指示する Co-Authored-By の行（モデル名を固定しない）、報告は 1 回、`path:line` は書く前に確かめる。
 - `log/sessions/` へのセッション記録のコミットは親が行う（自動モードの許可の都合）。サブエージェントは触らない。
-- 2026-12-02 から、サブエージェントは**同時に 1 体**（Sonnet / effort high）。上の「8 体まで並列」は 12-02 に 1 体へ絞った（ユーザーの指示、S052）。ユーザーの判断が要る事項は質問せずに貯め、既定で進めて、後でまとめて判断してもらう（解説書の「次回」と最終報告に 1 件 1 行）。
+- 2026-12-02 から、サブエージェントは最初**同時に 1 体**（Sonnet / effort high。上の「8 体まで並列」を 1 体へ絞った。ユーザーの指示、S052）。同じ日の後で、ユーザーが「3 体まで増やしてよい」と指示し、今の上限は**同時に 3 体**（S060）。並列のときの持ち分・共有ファイルの規則（上の 2 つ目の項）はそのまま当てはまる。ユーザーの判断が要る事項は質問せずに貯め、既定で進めて、後でまとめて判断してもらう（解説書の「次回」と最終報告に 1 件 1 行）。
 - 図解は `frontend-slides`・`visual-explainer`・`excalidraw-diagram` の 3 スキルを使う（2026-12-02 のユーザーの指示）。制限は [.claude/skills/README.md](.claude/skills/README.md) と各 `SKILL.md` の「このリポジトリでの制限」。2026-12-02 のユーザーの判断（S054）で、Node（`mise.toml`）の visual-explainer のレンダラ（`mise run explainers:build`）、固定版の `playwright-core`（描画の検査 `explainers:check`）、Excalidraw（描画は自前の `scripts/render_excalidraw.py` で版固定。スキル自体はコミットしない）を使ってよい。`--open`・model・`/state-machine`・plan・動画・pptx・MCP・`npx -y`・外部フォントと CDN・公開はしない。
 - 小さな章ごとに、スライド・解説・`.mo` の実行スクリプトをまとめた marimo の `.py` を `src/marimo/` に置く（骨格は S053）。
