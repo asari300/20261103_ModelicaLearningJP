@@ -26,7 +26,7 @@ FMU は ZIP で、`modelDescription.xml`、`binaries/<プラットフォーム>/
 
 ## このリポジトリの配り方
 
-参照 FMU は入れず、取得して SHA-256 を照合する。`scripts/fetch_reference_fmu.py` は、Reference FMUs v0.0.42 の ZIP（b6b4a195…）、SSP 2.0 の ZIP、その中の `2.0/Feedthrough.fmu`（97efc93d…）の期待値を持ち（`fetch_reference_fmu.py:17`）、違えば `ValueError` にする（`fetch_reference_fmu.py:23`）。
+参照 FMU は入れず、取得して SHA-256 を照合する。`scripts/fetch_reference_fmu.py` は、Reference FMUs v0.0.42 の ZIP（b6b4a195…）、SSP 2.0 の ZIP、その中の `2.0/Feedthrough.fmu`（97efc93d…）の期待値を持ち（`fetch_reference_fmu.py:14`〜`:17`）、違えば `ValueError`（`:23`）。
 
 `THIRD_PARTY_NOTICES.md` は、取得した FMU と、SSP に格納した FMU を、元の条件を確認せずに再配布しないとする。`LICENSE`（Apache-2.0）は所有者が書いたものだけに当たる（ADR-0005）。
 

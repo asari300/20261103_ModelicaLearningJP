@@ -13,7 +13,7 @@
 <li>実行時ライブラリを許諾で同梱できないときは、受け取る側が置く。</li>
 </ul>
 <p>配る側はどの OS と CPU のバイナリを入れるか、ソースを入れるか、第三者のライブラリと許諾の文をどこに書くかを決める。可否は許諾の原文を読む。</p>
-</section><section class="slide" id="slide-4" aria-label="このリポジトリの配り方"><h2>このリポジトリの配り方</h2><p>参照 FMU は入れず、取得して SHA-256 を照合する。<code>scripts/fetch_reference_fmu.py</code> は、Reference FMUs v0.0.42 の ZIP（b6b4a195…）、SSP 2.0 の ZIP、その中の <code>2.0/Feedthrough.fmu</code>（97efc93d…）の期待値を持ち（<code>fetch_reference_fmu.py:17</code>）、違えば <code>ValueError</code> にする（<code>fetch_reference_fmu.py:23</code>）。</p>
+</section><section class="slide" id="slide-4" aria-label="このリポジトリの配り方"><h2>このリポジトリの配り方</h2><p>参照 FMU は入れず、取得して SHA-256 を照合する。<code>scripts/fetch_reference_fmu.py</code> は、Reference FMUs v0.0.42 の ZIP（b6b4a195…）、SSP 2.0 の ZIP、その中の <code>2.0/Feedthrough.fmu</code>（97efc93d…）の期待値を持ち（<code>fetch_reference_fmu.py:14</code>〜<code>:17</code>）、違えば <code>ValueError</code>（<code>:23</code>）。</p>
 <p><code>THIRD_PARTY_NOTICES.md</code> は、取得した FMU と、SSP に格納した FMU を、元の条件を確認せずに再配布しないとする。<code>LICENSE</code>（Apache-2.0）は所有者が書いたものだけに当たる（ADR-0005）。</p>
 <p>GitHub の API が v0.0.42 の資産に返す digest は、ZIP の期待値と一致した（2026-12-03、メタデータのみ。資産は取得していない）[272]。ただし同じ配布元の値で、署名ではない。期待値を最初に得た経路は記録から読めなかった【未確認】。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 1: 1 バイトを変える"><h2>数値例 1: 1 バイトを変える</h2><p><code>Feedthrough.fmu</code>（文字列、15 バイト）の SHA-256 は 70ea46e5…。最後の <code>u</code> を <code>t</code> にする（0x75 と 0x74、1 ビットの差）と d172b6fe… で、256 ビットのうち 139 が変わる。1 ビットずつ反転した 120 通りでも、変わるのは 108〜148、平均 127.5 で、半分に近い。入力が近くても、ハッシュは近くならない。<code>printf 'Feedthrough.fmu' | sha256sum</code> も同じ値で、<code>echo</code> は改行を足すので変わる。</p>

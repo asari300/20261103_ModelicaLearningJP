@@ -255,6 +255,11 @@ def domain_values(recs_b, recs_a):
     # t_run is recorded for the libraries in T_RUN only (the CI's SimpleHouse); none of them is in group B.
     known = sum(1 for r in recs_b if r['id'] in T_RUN)
     v['t_known_b'] = f'{n} 件中 {known} 件'
+    # S099: MSL is one of the nine and chapter 16 says CI runs it; the other eight are not run
+    ci_b = [r['id'] for r in recs_b if r['id'] in CI_RUN]
+    assert ci_b == ['msl'], ci_b
+    v['ci_b'] = f'{len(ci_b)}'
+    v['not_run_b'] = f'{n - len(ci_b)}'
     a_filled = sum(filled_of(r) for r in recs_a)
     v['a_filled'] = f'{a_filled}/{len(recs_a) * len(FIELDS)}'
     v['all_filled'] = f'{a_filled + filled}'
@@ -387,7 +392,10 @@ def CLAIMS(values):
 
 def domain_claims(d):
     return [d['n_words'], d['b_filled'], d['axis_libs'], d['axis_filled'], d['rest_libs'], d['rest_filled'],
-            d['zero_libs'], d['t_known_b'], d['a_filled'], d['all_filled'], d['word_sum'], *d['word_fill'].values(), *d['field_fill'].values()]
+            d['zero_libs'], d['t_known_b'], d['a_filled'], d['all_filled'], d['word_sum'], *d['word_fill'].values(), *d['field_fill'].values(),
+            # S099: 9 件のうち CI が動かしたのは MSL の 1 件、残り 8 件が未実行。文ごとに守る
+            f"9 件のうち CI が動かすのは MSL の {d['ci_b']} 件で、残る {d['not_run_b']} 件は取得も実行もしていない",
+            'MSL 以外は未実行']
 
 
 if __name__ == '__main__':

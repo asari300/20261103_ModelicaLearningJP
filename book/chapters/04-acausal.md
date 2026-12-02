@@ -161,13 +161,12 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 - potential は等しく、`flow` は和が 0 で、部品に入る向きが正です。
 - 大きさ k の集合は k 本を足します。`RCComponents` は 16+7 = 23 本、`HeatCapacityComponents` は 8+4 = 12 本です。
-- 部品版の式は 03 章の `HeatCapacity` の 1 本に戻ります。
 
 次は [05](05-numerics.md) です。
 
 ## 制約と出典
 
-- 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om・4.1.0+maint.om と同じ内容でした。CI は 4.1.0 を代用します（03 章）。
+- 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、CI が代用する 4.1.0 とは `Fluid/Interfaces.mo` だけ 1 行違います（03 章）。
 - 範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
 - 【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（2026-12-02 UTC）。

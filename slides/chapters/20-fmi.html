@@ -42,8 +42,8 @@
 </section><section class="slide" id="slide-4" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>熱 FMU の式 <code>C*der(T) = G*(TEnv - T) + Q</code> の単位を、<code>UnitDefinitions</code> の <code>BaseUnit</code> の指数で確かめる。<code>fig_fmu_anatomy.py</code> が同じ確認を assert する。</p>
 <ol>
 <li>4 つの単位の指数は下の表のとおり（K・W・J/K・W/K）。</li>
-<li>左辺は J/K に K/s を掛けるので、<code>kg m^2 s^-3</code>、すなわち W。</li>
-<li>右辺の <code>G*(TEnv - T)</code> は W/K に K を掛けて W、<code>Q</code> は W。3 項とも W である。</li>
+<li>左辺は J/K に K/s を掛けるので、<code>kg m^2 s^-3</code> で W。</li>
+<li>右辺の <code>G*(TEnv - T)</code> は W/K に K を掛けて W、<code>Q</code> は W。3 項とも W。</li>
 <li><code>C/G</code> は J/K を W/K で割るので <code>s^1</code>。start の値で 1000 ÷ 10 = 100 s。</li>
 </ol>
 <table>
@@ -87,7 +87,7 @@
 </tr>
 </tbody>
 </table>
-</section><section class="slide" id="slide-5" aria-label="数値例 1: 熱 FMU の modelDescription.xml を数える"><h2>数値例 1: 熱 FMU の modelDescription.xml を数える</h2><p><a href="../../src/C/thermal-fmu/modelDescription.xml"><code>src/C/thermal-fmu/modelDescription.xml</code></a> は FMI 2.0 の CS。変数は 5 個で、入力 2（<code>TEnv</code> 293.15 K、<code>Q</code> 0 W）、出力 1（<code>T</code>、start 293.15 K、<code>initial=&quot;exact&quot;</code>）、パラメータ 2（<code>C</code> 1000 J/K、<code>G</code> 10 W/K、<code>variability=&quot;fixed&quot;</code>）。<code>valueReference</code> は 0 から 4、単位は 4 つ、<code>numberOfEventIndicators</code> は 0。start はどれも min と max の内側にある。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 1: 熱 FMU の modelDescription.xml を数える"><h2>数値例 1: 熱 FMU の modelDescription.xml を数える</h2><p><a href="../../src/C/thermal-fmu/modelDescription.xml"><code>src/C/thermal-fmu/modelDescription.xml</code></a> は FMI 2.0 の CS。変数は 5 個で、入力 2（<code>TEnv</code> 293.15 K、<code>Q</code> 0 W）、出力 1（<code>T</code>、start 293.15 K、<code>initial=&quot;exact&quot;</code>）、パラメータ 2（<code>C</code> 1000 J/K、<code>G</code> 10 W/K、<code>variability=&quot;fixed&quot;</code>）。<code>valueReference</code> は 0 から 4、単位は 4 つ、<code>numberOfEventIndicators</code> は 0。start は min と max の間（<code>Q</code> は min と同じ 0）。</p>
 <p><code>ModelStructure</code> の出力は <code>T</code> だけで、<code>dependencies=&quot;&quot;</code>。仕様は空のリストを「どの既知の変数にも依存しない」と定める [172]。<code>T</code> は状態なので、同じ通信点の入力には直接依存しない。25 章の代数ループが起きない形である。</p>
 <p><code>CoSimulation</code> 要素の任意の属性は 10 個。宣言があるのは <code>canHandleVariableCommunicationStepSize=&quot;true&quot;</code> の 1 つで、残る 9 個は既定の false [173]。その中に <code>canGetAndSetFMUstate</code> がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 2: 1 刻みの呼び出し数"><h2>数値例 2: 1 刻みの呼び出し数</h2><p>FMI 2.0.5 の疑似コードの 1 刻みを数える。ME（陽 Euler、イベント無し）は 7 回。<code>fmi2GetDerivatives</code>、<code>fmi2SetTime</code>、<code>fmi2SetReal</code>、<code>fmi2SetContinuousStates</code>、<code>fmi2GetEventIndicators</code>、<code>fmi2CompletedIntegratorStep</code>、<code>fmi2GetReal</code> で、<code>x = x + h*der</code> は使う側が計算する [174]。CS は 1 つの FMU に 3 回。<code>fmi2GetReal</code>、<code>fmi2SetReal</code>、<code>fmi2DoStep</code> である [62]。</p>
@@ -124,7 +124,7 @@ python3 -m unittest tests.test_book_figures -v
 <tr>
 <td>公式 Feedthrough FMU（FMI 2 CS、Reference FMUs v0.0.42）の Rust からの実行</td>
 <td>CI で実行（既存の記録）</td>
-<td>rust ジョブ <code>t=1 output=2</code>、fmi ジョブ FMI 9 件（run 42457703276、S009） [177]</td>
+<td>rust ジョブの実 FMU の試験、fmi ジョブ FMI 9 件（run 42457703276、S009。<code>t=1 output=2</code> は手元の記録） [177]</td>
 </tr>
 <tr>
 <td>C 製の熱 FMU（<code>cc</code> でビルド）の開ループ・閉ループの試験</td>

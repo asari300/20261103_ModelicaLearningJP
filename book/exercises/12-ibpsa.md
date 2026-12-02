@@ -48,7 +48,7 @@ within AixLib.Fluid.FixedResistances;
 1. README は、IBPSA が通常は利用者が直接使うものではなく他のライブラリの開発者が取り込むものだと述べ、中核として使うライブラリを挙げる。AixLib（RWTH Aachen）、Buildings（LBNL）、BuildingSystems（UdK Berlin）、IDEAS（KU Leuven）。README が述べるのは取り込みの関係で、実行時のロードではない。実行時のロードは取得版の `uses` で決まる。表の範囲ではどの派生の `uses` にも IBPSA が無い。
 2. 付け替わるのは先頭のパッケージ名（`IBPSA` → `Buildings`、`AixLib`）で、`Fluid.FixedResistances` は同じ。Buildings の `extends` は `extends Buildings.Fluid.FixedResistances.BaseClasses.PlugFlowPipe(` になる。AixLib の行は、このモデルが IBPSA 由来で、AixLib の側で編集をロックしていると読める。Buildings v12.1.0 のファイルに同じ行が無いのは、取り込みの印の付け方が派生ごとに違うということで、取り込んでいないという意味ではない（同じ `PlugFlowPipe` が `Buildings` の名前で存在する）。
 3. cp = 4184 で 612 kW、cp = 4200 で 614 kW。相対差は 0.38 %。許容差 0.1 % の検査なら検出でき、1 % の検査は見逃す。
-4. 差は 0.632 − 0.560 = 0.072。dT = 10 K の階段では約 0.7 K。許容差 0.05 なら検出でき、0.1 では見逃す。
+4. t = tau の値で比べると、差は 0.632 − 0.560 = 0.072。dT = 10 K の階段では約 0.7 K。許容差 0.05 なら検出でき、0.1 では見逃す。
 5. MSL は 4.0.0。宣言としては AixLib のクラスの依存に IBPSA を足す必要が無い。ただし `uses` は宣言で、実際に翻訳が通ることの保証ではない。この章は AixLib を実行していない（未実行）。
 6. 版の番号はライブラリごとの別の体系で、同じ 4.0.0 でも対応の根拠にならない。対応は取り込んだ時点の commit やタグを示す記述で確かめるもので、読んだ範囲に無い【未確認】。
 

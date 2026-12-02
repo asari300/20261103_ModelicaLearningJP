@@ -23,7 +23,7 @@ mise trust && mise install --locked
 mise run setup
 ```
 
-`mise install --locked` は、`mise.lock` に無い版を解決しません [220]。要る道具だけ入れてもかまいません。`mise run setup` は `.venv` を作り、スライド生成の依存を入れます。mise を使わないなら、`sh scripts/setup.sh` でも同じ `.venv` ができます。その先の `mise run check` が core の試験で、CI の `core` ジョブと同じ検査です。
+`mise install --locked` は、`mise.lock` に無い版を解決しません [220]。要る道具だけで足ります。`mise run setup` は `.venv` を作り、スライド生成の依存を入れます。`sh scripts/setup.sh` でも同じ `.venv` ができます。`mise run check` は core の試験で、CI の `core` 4 step の 3 つです（残りは `docs:check`）。
 
 ## 数値例 1: 道具の数と版の固定
 

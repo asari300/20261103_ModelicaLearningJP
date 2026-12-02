@@ -128,7 +128,7 @@ python3 scripts/build_catalog.py search VCLibPy
 ## よくある誤りと切り分け
 
 - 症状: 「未確認」の欄を、そのライブラリが対応していない意味で読む。原因: null は不支持ではなく、確かめていない。確認: 配布元の README を開く。
-- 症状: 表の Buildings の版（14.0.0、MSL 4.1.0 の宣言）が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: `grep -n BUILDINGS_TAG .github/workflows/ci.yml`。
+- 症状: カタログの `version_checked` の 14.0.0 が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: `grep -n BUILDINGS_TAG .github/workflows/ci.yml`。
 - 症状: CI のジョブ全体の秒数を `t_run` にする。原因: 導入と取得を含む。確認: 実行の step だけの時間を記録から探す。
 - 症状: カタログの JSON を直したのに表が古い。原因: `catalog/*.md` は生成物。確認: `python3 scripts/build_catalog.py build --check`。
 

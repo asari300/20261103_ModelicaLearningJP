@@ -19,7 +19,7 @@ description = "core の .venv を作る（markdown-it ほか固定の依存）"
 run = "sh scripts/setup.sh"
 
 [tasks.check]
-description = "core の試験、リポジトリの静的検査、伏せ字の規則の試験（CI の core ジョブと同じ）"
+description = "core の試験、リポジトリの静的検査、伏せ字の規則の試験（CI の core ジョブの 4 step のうち 3 つ。残りは docs:check）"
 run = [
   "python3 .claude/hooks/test_save_session_log.py",
   "PYTHON=.venv/bin/python sh scripts/validate_all.sh",

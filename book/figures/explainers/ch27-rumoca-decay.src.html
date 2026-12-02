@@ -60,7 +60,7 @@ h2 { letter-spacing: 0; }
       <g class="ve-dim"><path class="ln" d="M82 280V300M78 294l4 6 4-6"/></g>
       <g class="ve-dim"><path class="ln" d="M238 280V300M234 294l4 6 4-6"/></g>
       </svg></div>
-      <figcaption><span class="fig-n"></span>③ と ④ は別のコマンドで、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。<code>--dt 0.1</code> は出力の間隔で、積分の刻みとは限らない。</figcaption>
+      <figcaption><span class="fig-n"></span>③ と ④ は別のコマンドで、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。<code>--dt 0.1</code> の意味は README に無く【未確認】。CI の記録では 101 点が出ている。</figcaption>
     </figure>
   </section>
 
@@ -78,7 +78,7 @@ h2 { letter-spacing: 0; }
         <tr><td>差（0.1 s 刻み）</td><td>1.85e-3</td></tr>
       </tbody>
     </table></div>
-    <p>上の 4 行は CI の記録（run 42466555449）。陽 Euler は Python の計算で、刻み 0.1 s の増幅率 g = 0.99 から 0.99^100。ログに残った 4 行の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と時間とともに大きい。最大の時刻、積分法、許容差は記録に無い【未確認】。</p>
+    <p>上の 4 行は CI の記録（run 42466555449）。陽 Euler は Python の計算で、刻み 0.1 s の増幅率 g = 0.99 から 0.99^100。ログの 4 行（t = 0 を除く）の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と時間とともに大きい。最大の時刻、積分法、許容差は記録に無い【未確認】。</p>
   </section>
 
   <section>

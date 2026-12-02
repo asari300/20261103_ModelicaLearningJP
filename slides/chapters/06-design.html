@@ -36,7 +36,9 @@
 <p>MSL の <code>StaticPipe</code> は <code>PartialStraightPipe</code> を、それは <code>PartialTwoPort</code> を <code>extends</code> します [203]。<code>PartialTwoPortTransport</code> は <code>extends PartialTwoPort(final port_a_exposesState=false, ...)</code> と、<code>final</code> で値を固定します [203]。<code>package.mo</code> は <code>extends</code> も <code>partial</code> も使いません。基底が深いと式の出どころが遠くなります。</p>
 </section><section class="slide" id="slide-4" aria-label="置換: replaceable と redeclare"><h2>置換: replaceable と redeclare</h2><p><code>replaceable</code> を付けた型や部品は、後から <code>redeclare</code> で替えられます [200]。替え先は拘束型の部分型でなければならず、<code>constrainedby</code> で書かなければ宣言した型自身が拘束型です [200]。実例は <code>FluidCircuit</code> です。</p>
 <pre><code class="language-modelica">    replaceable package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+    // ...
     Modelica.Fluid.Sources.Boundary_pT source(redeclare package Medium=Medium, nPorts=1, p=200000, T=293.15);
+    Modelica.Fluid.Sources.Boundary_pT sink(redeclare package Medium=Medium, nPorts=1, p=100000, T=293.15);
     Modelica.Fluid.Pipes.StaticPipe pipe(redeclare package Medium=Medium, length=10, diameter=0.05);
 </code></pre>
 <p><code>PartialTwoPort</code> は <code>replaceable package Medium = Modelica.Media.Interfaces.PartialMedium</code> を持ち [203]、<code>FluidCircuit</code> は自分の <code>Medium</code> を 3 つの部品へ <code>redeclare</code> します。</p>

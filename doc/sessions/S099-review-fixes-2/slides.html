@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S099 review-fixes-2 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S099 review-fixes-2">
+
+<section class="slide" id="S01">
+  <span class="tag">S099 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>S097・S098 のレビューの「事実の食い違い」と「守っていない試験」を直す</h1>
+  <p class="lead">先に再現し、足した試験が直す前に落ちることを確かめた</p>
+  <div class="big">教材の数値の変更は無し。字数は直した 12 章のどれも増えていない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">M1 · 12 章</span>
+  <h1>許容差の基準を「t = tau の差」にそろえた</h1>
+  <table>
+    <tr><th>何の差</th><th>値</th></tr>
+    <tr><td>t = tau（0.632 と 0.560）</td><td>0.072（演習 12 の答え。変えない）</td></tr>
+    <tr><td>全時刻の最大（t ≈ 0.477 tau）</td><td>0.285</td></tr>
+  </table>
+  <p>図のモジュールが両方を <code>assert</code> し、本文の文を <code>CLAIMS</code> が守る</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">M2 · 試験</span>
+  <h1>「実在のファイルから」の抜粋を <code>.mo</code> と突き合わせる</h1>
+  <ul>
+    <li><code>package.mo</code> の式を 1 文字変えても、既存の 5 本（56 件）は OK のままだった</li>
+    <li><code>tests/test_book_excerpts.py</code>: 「説明用」でない <code>modelica</code> ブロックは、実物の連続した行（<code>// ...</code> で区切る）</li>
+    <li>06 章の抜粋に <code>// ...</code> と <code>sink</code> を足し、「3 つ」と抜粋が合った</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">B1 · B4</span>
+  <h1>能力の宣言は 1 つ。<code>t=1 output=2</code> は手元の記録</h1>
+  <ul>
+    <li><code>canGetAndSetFMUstate="true"</code> を XML に足しても <code>--check</code> は通っていた。今は <code>assert</code> で落ちる</li>
+    <li><code>t=1 output=2</code> は run のログに出ない（step の名前にだけある）。値は S009 の手元の記録（<code>STATUS.md</code>）。CI は試験が通ったこと</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">言い回しの直し</span>
+  <h1>数の言い方を、どこから来た数かが分かる形に</h1>
+  <ul>
+    <li>27 章: 8 桁の引き算は 1.9e-7、全桁の差は 1.86e-7。<code>--dt</code> の意味は【未確認】</li>
+    <li>17 章: 9 件のうち CI が動かすのは MSL の 1 件、残る 8 件が未実行</li>
+    <li>04 章: <code>Fluid/Interfaces.mo</code> だけ 4.1.0 と 1 行違う。02 章: <code>mise run check</code> は CI の <code>core</code> の 4 step の 3 つ</li>
+    <li>01 章・16 章・20 章・23 章・31 章・35 章・34 章・演習 22〜24: 小さな直し（解説書の表）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>12 章の基準（演習を全時刻の最大で作り直すか）</li>
+    <li>17〜19 章を学習コースに入れるか、<code>RoomControl</code> の初期条件の数え方</li>
+    <li><code>CLAIMS</code> の全体の作り替え、02・19 章ノートの <code>omc --version</code></li>
+    <li>34 章の台帳の製品名、年表と FOSSEE の取り直し</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

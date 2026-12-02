@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fig_pipe_flow as pipe  # noqa: E402
 
 TOPIC = 'pipe-heat-transport'
-CHAPTERS = ('book/chapters/11-buildings.md', 'book/exercises/11-buildings.md')
+CHAPTERS = ('book/chapters/11-buildings.md', 'book/exercises/11-buildings.md',
+            'book/chapters/12-ibpsa.md', 'book/exercises/12-ibpsa.md')
 # Buildings v12.1.0 Examples.SimpleHouse, OpenModelica 1.27.2, one day (S025, CI run 42466555449)
 RUN = '42466555449'
 RECORDED = (('1.403e7', 'doc/reports/STATUS.md', RUN),    # C*dT of the wall [J]
@@ -134,7 +135,13 @@ def outlet_step_figure(out):
         desc='Water at 14.62 kg/s in a 10 m, 50 mm pipe, inlet 20 C to 30 C at t = 0. Plug flow gives the same step delayed by 1.337 s; one mixed volume gives a first order curve with time constant 1.337 s; five volumes in series lie between them.',
         x_label='time (s)', y_label='outlet temperature (C)', x_min=0.0, x_max=STEP_STOP, y_min=lo, y_max=hi)
     at_tau = {n: mixed_step(tau, tau, n) for n in (1, 5, 20)}
+    # S099: chapter 12 compares waveforms at t = tau only; the largest gap over all times is much bigger
+    gap_max = max(abs(mixed_step(i * tau / 1000, tau, 1) - mixed_step(i * tau / 1000, tau, 5)) for i in range(1, 6000))
+    gap_tau = round(at_tau[1], 3) - round(at_tau[5], 3)    # the difference of the two printed values, as the exercise computes it
+    assert f'{gap_tau:.3f}' == '0.072' and f'{gap_max:.3f}' == '0.285', (gap_tau, gap_max)
     return {
+        'gap_tau': f'{gap_tau:.3f}',
+        'gap_max': f'{gap_max:.3f}',
         'mdot': f'{m:.2f}',
         'tau_pipe': fmt(tau),
         'mixed_1_at_tau': f'{at_tau[1]:.3f}',
@@ -212,6 +219,10 @@ def CLAIMS(values):
                              'house_dt_msl', 'cp_gap', 'wall_dt', 'heater_w', 'radiator_w', 'mean_on_w', 'on_fraction', 'on_gap')]
     for row in v['flow'].values():
         claims += [row['m'], row['v'], row['re'], row['tau'], row['q10']]
+    # S099: 12 章は t = tau の差で比べる。1 文ごとに守る（0.285 は全時刻の最大）
+    claims += [f"この章では t = tau の差で比べる（全時刻の最大差は {v['gap_max']}）",
+               't = tau では赤との差が小さく',
+               f"t = tau の値で比べると、差は {v['mixed_1_at_tau']} − {v['mixed_5_at_tau']} = {v['gap_tau']}"]
     return claims
 
 
