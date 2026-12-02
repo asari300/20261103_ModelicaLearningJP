@@ -24,7 +24,7 @@
 ## ライブラリとツール選定
 
 11. [Buildings：熱輸送と依存の読み方](chapters/11-buildings.md)
-12. [IBPSA](chapters/12-ibpsa.md)
+12. [IBPSA：共通の核と派生ライブラリでの読み方](chapters/12-ibpsa.md)
 13. [AixLib](chapters/13-aixlib.md)
 14. [ClaRa](chapters/14-clara.md)
 15. [VCLib と VCLibPy：ヒートポンプの COP](chapters/15-vclib.md)
