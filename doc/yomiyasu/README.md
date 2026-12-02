@@ -53,3 +53,4 @@
 | [S073-ch16](2026-12-02-S073-ch16.md) | `book/chapters/16-library-comparison.md`、`book/exercises/16-library-comparison.md` | 6 件（章 2、演習 4。読点を外した 6 件） |
 | [S075-ch25](2026-12-02-S075-ch25.md) | `book/chapters/25-cosimulation.md`、`book/exercises/25-cosimulation.md` | 1 件（演習。読点を外した 1 件） |
 | [S076-ch17](2026-12-02-S076-ch17.md) | `book/chapters/17-other-domains.md`、`book/exercises/17-other-domains.md` | 4 件（章。読点を外した 4 件） |
+| [S078-ch20](2026-12-02-S078-ch20.md) | `book/chapters/20-fmi.md`、`book/exercises/20-fmi.md` | 6 件（章 4、演習 2。読点を外した 6 件） |

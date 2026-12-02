@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S078 book-p9-ch20 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S078 book-p9-ch20">
+
+<section class="slide" id="S01">
+  <span class="tag">S078 · 2026-12-02 · 本編 P9</span>
+  <h1>20 章を、FMU の中身を読む章に組み直した</h1>
+  <p class="lead">汎用の図と定型文を、C 製の熱 FMU の <code>modelDescription.xml</code> と ZIP の構成にもとづく章に替えた</p>
+  <div class="big">変数 <b>5</b>、能力の宣言は 10 個のうち <b>1</b>。ME は 1 刻み 7 回、CS は 3 回の呼び出し</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P9 の 20 章の分</h1>
+  <ul>
+    <li>本文を 10 から 14 の H2 に。FMU の規格と中身の読み方に絞り、21・22・25・32 章はリンクで受ける</li>
+    <li>図のモジュール <code>fig_fmu_anatomy.py</code> が xml と <code>build.py</code> を読む。FMU は作らず動かさない</li>
+    <li>演習 20 を 6 問と発展 1 問に。ノート・図解・Excalidraw</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>実物の xml を数え、実行は CI の記録で区分する</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数値例</td><td>xml の変数・単位・能力、疑似コードの呼び出し数</td><td>リポジトリにある実物から数えられる</td></tr>
+    <tr><td>区分</td><td>実行は CI の既存の記録（run 42457703276・42459071712）</td><td>手元で FMU を動かしていない</td></tr>
+    <tr><td>OpenModelica 由来</td><td>xml は読まない【未確認】</td><td>CI のビルドで生成され、リポジトリに無い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>熱 FMU の modelDescription.xml</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>変数</td><td>5（入力 2・出力 1・パラメータ 2）</td></tr>
+    <tr><td>単位・時定数</td><td>4 つ、C/G = 100 s</td></tr>
+    <tr><td>能力の宣言</td><td>10 個のうち 1 つ。<code>canGetAndSetFMUstate</code> は既定の false</td></tr>
+    <tr><td>ZIP</td><td>3 ファイル、仕様の 8 項目のうち 3</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>ME と CS の違い</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="FMU の ZIP を使う側が読み、Model Exchange では使う側のソルバが積分し、Co-Simulation では FMU が積分する">
+    <rect class="svg-box" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">FMU の ZIP</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box-accent" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">使う側が読む</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">ME か CS か</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>01 章の地図に 20 章の行を足す（親の統合。文言は <code>P9-ch20.md</code>）</li>
+    <li>OpenModelica 由来の FMU の xml は、CI の成果物を取得すれば読める【未確認】</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
