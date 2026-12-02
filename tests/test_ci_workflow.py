@@ -6,6 +6,7 @@
 - 外部から取った内容を確かめずに shell へ流す形（`curl ... | sudo bash`、`| sh`）が無い。OpenFOAM の追加スクリプトは先頭が `#!` かを確かめてから実行する（S044、断片は偽の curl で動かす）。
 - `apt-get install` は scripts/apt-install.sh を通す（取得に時間の上限を付けてやり直す。S041）。やり直しの合計時間はジョブの timeout-minutes に収まる。
 - scripts/apt-install.sh の動き（S043）は、偽の sudo・timeout・apt-get を PATH に置いて確かめる（実際の apt とミラーでは回していない）。
+- ESI の deb のキャッシュと失敗時の診断（S060）: precice-openfoam の step の順（戻す → 入れる → 保存）、キーに版が入ること、actions の固定の流儀、scripts/esi-deb-cache.sh の動き（偽の archives・partial で。実際の apt・キャッシュでは回していない）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
 """
 import os
@@ -18,6 +19,7 @@ from pathlib import Path
 
 CI = Path(__file__).resolve().parents[1] / '.github/workflows/ci.yml'
 APT_SH = CI.parents[2] / 'scripts/apt-install.sh'
+ESI_SH = CI.parents[2] / 'scripts/esi-deb-cache.sh'
 APT_TRIES = 3                         # scripts/apt-install.sh の既定の試行回数（`APT_TRIES=N sh ...` で替える。S043）
 PIPE = re.compile(r'(?<!\|)\|(?!\|)')
 
@@ -86,6 +88,53 @@ class CiWorkflow(unittest.TestCase):
         for cmd in ('curl -fsSL https://e/x.sh | sudo bash', 'curl -fsSL https://e/x.sh | sh', 'curl -s https://e/x.sh | sudo -E bash -s'):
             self.assertEqual(len([p for p in problems(job % cmd) if 'shell へ流している' in p]), 1, cmd)
         self.assertEqual(problems(job % 'sudo bash "$f"'), [])
+
+
+def job_steps(name):
+    text = CI.read_text(encoding='utf-8')
+    body = re.search(rf'^  {name}:\n(.*?)(?=^  [a-z][a-z-]*:\n|\Z)', text.split('\njobs:\n', 1)[1], re.M | re.S).group(1)
+    return body, re.split(r'^      - ', body, flags=re.M)[1:]
+
+
+class EsiDebCache(unittest.TestCase):
+    def setUp(self):
+        self.body, self.steps = job_steps('precice-openfoam')
+        self.install = next(i for i, s in enumerate(self.steps) if s.startswith('name: OpenFOAM v2606'))
+
+    def uses(self, action):
+        return [i for i, s in enumerate(self.steps) if re.search(rf'^(?:        )?uses: {action}', s, re.M)]
+
+    def test_the_esi_step_dumps_the_partial_files_when_a_download_fails(self):
+        step = self.steps[self.install]
+        self.assertRegex(step, r'(?m)^        env:\n          APT_FAIL_HOOK: .*esi-deb-cache\.sh diagnose')
+        self.assertIn('sh scripts/apt-install.sh 300 openfoam', step)          # 失敗の終了コードは apt-install.sh がそのまま返す
+
+    def test_restore_comes_before_install_and_save_after_it(self):
+        restore, save = self.uses('actions/cache/restore@'), self.uses('actions/cache/save@')
+        self.assertEqual((len(restore), len(save)), (1, 1))
+        self.assertLess(restore[0], self.install)
+        self.assertGreater(save[0], self.install)
+        self.assertIn("steps.esi-cache.outputs.cache-hit != 'true'", self.steps[save[0]])      # 当たったときは保存しない
+        self.assertFalse(self.uses('actions/cache@'))                                          # 一体型は job の最後に保存するので使わない
+        put = next(i for i, s in enumerate(self.steps) if 'esi-deb-cache.sh restore' in s)
+        self.assertTrue(restore[0] < put < self.install)
+        self.assertIn("steps.esi-cache.outputs.cache-hit == 'true'", self.steps[put])
+
+    def test_the_cache_key_carries_the_versions(self):
+        step = self.steps[self.uses('actions/cache/restore@')[0]]
+        key = re.search(r'(?m)^          key: (.*)$', step).group(1)
+        self.assertRegex(key, r'-v\d+-')                                                        # 手で上げる形の版
+        self.assertIn('${{ env.OPENFOAM_VERSION }}', key)
+        self.assertIn(re.search(r'(?m)^    runs-on: (\S+)$', self.body).group(1), key)            # runner のイメージ
+        save = self.steps[self.uses('actions/cache/save@')[0]]
+        self.assertIn('${{ steps.esi-cache.outputs.cache-primary-key }}', save)                 # 保存の鍵は戻した鍵と同じ
+
+    def test_actions_are_pinned_by_a_major_tag_like_the_rest(self):
+        uses = re.findall(r'(?m)^\s*(?:- )?uses: (\S+)$', CI.read_text(encoding='utf-8'))
+        self.assertTrue(uses)
+        for u in uses:
+            self.assertRegex(u, r'^[\w.-]+/[\w.-]+(?:/[\w.-]+)?@v\d+$', u)
+        self.assertEqual({u.split('@')[1] for u in uses if u.startswith('actions/cache')}, {'v6'})
 
 
 FAKE_SUDO = '#!/bin/sh\nexec "$@"\n'
@@ -187,7 +236,7 @@ class OpenFoamScriptFetch(unittest.TestCase):
             (bin_dir / name).write_text(body)
             (bin_dir / name).chmod(0o755)
         text = CI.read_text(encoding='utf-8')
-        m = re.search(r'- name: OpenFOAM v2606[^\n]*\n        shell: bash\n        run: \|\n((?:          .*\n)+?)          sh scripts/apt-install', text)
+        m = re.search(r'- name: OpenFOAM v2606[^\n]*\n        shell: bash\n(?:        env:\n          .*\n)?        run: \|\n((?:          .*\n)+?)          sh scripts/apt-install', text)
         self.assertIsNotNone(m)
         self.fragment = '\n'.join(line[10:] for line in m.group(1).splitlines())
         self.env = {**os.environ, 'PATH': f'{bin_dir}:{os.environ["PATH"]}', 'RUNNER_TEMP': str(self.tmp),
@@ -214,6 +263,89 @@ class OpenFoamScriptFetch(unittest.TestCase):
         self.assertIn('HTTP 200 type=text/html url=https://dl.openfoam.com/x', out)       # 状態・content-type・最終 URL
         self.assertIn('line19', out)                                                       # 先頭 20 行（DOCTYPE + line1〜19）
         self.assertNotIn('line20', out)
+
+
+class AptFailHook(unittest.TestCase):
+    def test_the_hook_runs_after_every_failed_attempt_and_the_exit_code_stays(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        (tmp / 'bin').mkdir()
+        for name, body in (('sudo', FAKE_SUDO), ('timeout', FAKE_TIMEOUT), ('apt-get', FAKE_APT)):
+            (tmp / 'bin' / name).write_text(body)
+            (tmp / 'bin' / name).chmod(0o755)
+        env = {**os.environ, 'PATH': f'{tmp / "bin"}:{os.environ["PATH"]}', 'FAKE_LOG': str(tmp / 'log'), 'FAKE_COUNT': str(tmp / 'count'),
+               'APT_MIRRORS_FILE': str(tmp / 'none'), 'DL_OK': '99', 'APT_FAIL_HOOK': 'echo hook >> "$FAKE_LOG"'}
+        env.pop('APT_TRIES', None)
+        r = subprocess.run(['sh', str(APT_SH), '300', 'pkg=1'], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual((tmp / 'log').read_text().splitlines().count('hook'), APT_TRIES)     # 最後の失敗の後にも出す
+
+
+def make_debs(d, names, size=64):
+    d.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        (d / n).write_bytes(b'!<arch>\ndebian-binary' + bytes(size))
+
+
+class EsiDebCacheScript(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.arch, self.cache = self.tmp / 'archives', self.tmp / 'cache'
+        self.out = self.tmp / 'gh-output'
+
+    def sh(self, *args):
+        return subprocess.run(['sh', str(ESI_SH), *map(str, args)], env={**os.environ, 'GITHUB_OUTPUT': str(self.out)}, capture_output=True, text=True)
+
+    def test_syntax(self):
+        self.assertEqual(subprocess.run(['sh', '-n', str(ESI_SH)]).returncode, 0)
+
+    def test_stage_takes_only_the_esi_debs_and_never_html(self):
+        make_debs(self.arch, ['openfoam2606_2606.0~rc2-1_amd64.deb', 'openfoam-selector_1.0.6-1_all.deb', 'libc6-dev_2.39_amd64.deb'])
+        (self.arch / 'openfoam2606-dev_2606.0~rc2-1_amd64.deb').write_text('<!DOCTYPE html>\n' + 'x' * 12000)      # 壊れた取得
+        r = self.sh('stage', self.arch, self.cache)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(p.name for p in self.cache.iterdir()), ['openfoam-selector_1.0.6-1_all.deb', 'openfoam2606_2606.0~rc2-1_amd64.deb'])
+        self.assertEqual(self.out.read_text(), 'count=2\n')
+        self.assertIn('openfoam2606-dev_2606.0~rc2-1_amd64.deb', r.stdout + r.stderr)                       # 外したものはログに出す
+
+    def test_stage_with_nothing_to_save_reports_zero_and_still_succeeds(self):
+        make_debs(self.arch, ['libc6-dev_2.39_amd64.deb'])
+        r = self.sh('stage', self.arch, self.cache)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.out.read_text(), 'count=0\n')
+        self.assertIn('::warning::', r.stdout)
+
+    def test_restore_copies_the_debs_into_archives(self):
+        make_debs(self.cache, ['openfoam2606_2606.0~rc2-1_amd64.deb'])
+        self.arch.mkdir()
+        r = self.sh('restore', self.cache, self.arch)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([p.name for p in self.arch.iterdir()], ['openfoam2606_2606.0~rc2-1_amd64.deb'])
+
+    def test_stale_warns_when_apt_had_to_download_something_the_cache_did_not_have(self):
+        make_debs(self.cache, ['openfoam2606_2606.0~rc2-1_amd64.deb'])
+        make_debs(self.arch, ['openfoam2606_2606.0~rc2-1_amd64.deb', 'openfoam2606-dev_2606.0-1_amd64.deb'])
+        r = self.sh('stale', self.cache, self.arch)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn('::warning::', r.stdout)
+        self.assertIn('openfoam2606-dev_2606.0-1_amd64.deb', r.stdout)
+        self.assertNotIn('::warning::', self.sh('stale', self.arch, self.arch).stdout)
+
+    def test_diagnose_lists_names_and_sizes_and_shows_only_the_head_of_text(self):
+        part = self.tmp / 'partial'
+        make_debs(part, ['openfoam2606_2606.0~rc2-1_amd64.deb'])
+        (part / 'openfoam2606-dev_2606.0~rc2-1_amd64.deb.FAILED').write_text('<!DOCTYPE html>\n' + 'y' * 5000 + '\n' + ''.join(f'line{i}\n' for i in range(1, 40)))
+        r = self.sh('diagnose', part)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = r.stdout + r.stderr
+        self.assertIn('openfoam2606-dev_2606.0~rc2-1_amd64.deb.FAILED', out)
+        self.assertIn('<!DOCTYPE html>', out)
+        self.assertIn('line18', out)                                                                        # 先頭 20 行（DOCTYPE・長い行・line1〜18）
+        self.assertNotIn('line19', out)
+        self.assertNotIn('debian-binary', out)                                                             # バイナリは中身を出さない
+        self.assertNotIn('y' * 300, out)                                                                    # 長い 1 行も切る
+        self.assertEqual(self.sh('diagnose', self.tmp / 'missing').returncode, 0)
 
 
 class CiWorkflowFingerprints(unittest.TestCase):
