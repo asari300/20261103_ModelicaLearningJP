@@ -168,34 +168,34 @@ def _(ci_print, counts, mo, model_pick):
     _own = bool(_c["unknowns"] or _c["equations"])
     _ci = ci_print.get(_name)
     _ci_line = f"{_ci[0]} の式と {_ci[1]} の変数（CI、run 46891730483）" if _ci else "この章では引いていない"
-    _stmts = "\n    ".join(f"- `{_s}`" for _s in _c["statements"]) or "- （なし）"
+    # 字下げに頼らない（marimo はセルの字下げを変えて読み込むので、f-string の中の字下げは当てにならない。S101）
+    _stmts = "\n".join(f"- `{_s}`" for _s in _c["statements"]) or "- （なし）"
     if _own:
         _verdict = "同数" if len(_c["unknowns"]) == _c["equations"] else "**数が合わない**"
-        _head = f"""
-    | | |
-    | --- | --- |
-    | parameter（既知。数えない） | {', '.join(_c['parameters']) or '（なし）'} |
-    | 未知数 | {', '.join(_c['unknowns'])}（{len(_c['unknowns'])}） |
-    | 方程式 | {_c['equations']} |
-    | 判定 | {_verdict} |
-    | 状態（`der` を付けた変数） | {', '.join(_c['states']) or '（なし）'}、`fixed=true` は {_c['initial_conditions']} |
-    """
+        _head = "\n".join([
+            "| | |",
+            "| --- | --- |",
+            f"| parameter（既知。数えない） | {', '.join(_c['parameters']) or '（なし）'} |",
+            f"| 未知数 | {', '.join(_c['unknowns'])}（{len(_c['unknowns'])}） |",
+            f"| 方程式 | {_c['equations']} |",
+            f"| 判定 | {_verdict} |",
+            f"| 状態（`der` を付けた変数） | {', '.join(_c['states']) or '（なし）'}、`fixed=true` は {_c['initial_conditions']} |",
+        ])
     else:
-        _head = f"""
-    自分の変数と式は無い（MSL の部品を `connect` でつなぐ model）。接続集合の大きさは {_c['connection_sets']}、足される式は {_c['connection_equations']} 本。
-    """
-    mo.md(f"""
-    ### {_name}
-
-{_head}
-    OpenModelica の印字: {_ci_line}
-
-    宣言と式の一覧（`connect` は端子のつなぎ方）:
-
-    {_stmts}
-
-    結果の区分: 数えたのは Python の正規表現（手元で実行）で、OpenModelica の結果ではない。配列・`for`・`if` 方程式は数えられない。
-    """)
+        _head = f"自分の変数と式は無い（MSL の部品を `connect` でつなぐ model）。接続集合の大きさは {_c['connection_sets']}、足される式は {_c['connection_equations']} 本。"
+    mo.md("\n".join([
+        f"### {_name}",
+        "",
+        _head,
+        "",
+        f"OpenModelica の印字: {_ci_line}",
+        "",
+        "宣言と式の一覧（`connect` は端子のつなぎ方）:",
+        "",
+        _stmts,
+        "",
+        "結果の区分: 数えたのは Python の正規表現（手元で実行）で、OpenModelica の結果ではない。配列・`for`・`if` 方程式は数えられない。",
+    ]))
     return
 
 

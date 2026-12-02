@@ -199,26 +199,26 @@ def _(ci_print, counts, mo, model_pick, parts):
     _name = model_pick.value
     _c = counts[_name]
     _conn = _c["connection_equations"]
-    _stmts = "\n    ".join(f"- `{_s}`" for _s in _c["statements"])
+    _stmts = "\n".join(f"- `{_s}`" for _s in _c["statements"])  # 字下げに頼らない（S101）
     _p = parts.get(_name)
     if _p:
         _inside = sum(_e for _, _e in _p.values())
         _detail = f"部品の式 {_inside} 本（MSL のソースを読んだ値）+ 接続 {_conn} 本 = {_inside + _conn} 本"
     else:
         _detail = f"部品の式は、CI の {ci_print[_name]} から接続 {_conn} を引いた {ci_print[_name] - _conn} 本（内訳は読んでいない）"
-    mo.md(f"""
-    ### {_name}
-
-    接続集合の大きさ: {_c['connection_sets']}。足される式: {' + '.join(str(_k) for _k in _c['connection_sets'])} = **{_conn} 本**。
-
-    {_detail}。OpenModelica の印字: {ci_print[_name]} の式と {ci_print[_name]} の変数（CI、run 46891730483）。
-
-    `connect` の一覧:
-
-    {_stmts}
-
-    結果の区分: 接続の数は Python の正規表現（手元で実行）。部品の式は読んだだけで、OpenModelica の結果ではない。
-    """)
+    mo.md("\n".join([
+        f"### {_name}",
+        "",
+        f"接続集合の大きさ: {_c['connection_sets']}。足される式: {' + '.join(str(_k) for _k in _c['connection_sets'])} = **{_conn} 本**。",
+        "",
+        f"{_detail}。OpenModelica の印字: {ci_print[_name]} の式と {ci_print[_name]} の変数（CI、run 46891730483）。",
+        "",
+        "`connect` の一覧:",
+        "",
+        _stmts,
+        "",
+        "結果の区分: 接続の数は Python の正規表現（手元で実行）。部品の式は読んだだけで、OpenModelica の結果ではない。",
+    ]))
     return
 
 

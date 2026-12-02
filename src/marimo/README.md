@@ -51,6 +51,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 ```
 
 - スライドとして見るには、`marimo edit` の右下のプレビューで Layout を Slides にする。スライドの順はセルの順で、ノートブックの上から「スライド 1〜6」のセルが並ぶ。スライドにしないセル（対話・`omc`）は、右のサイドバーで Skip にする。marimo はその設定を `layouts/` に保存する（このリポジトリには置いていない）。
+- 手元だけで開くには `--headless --host 127.0.0.1 -p <空いているポート> --no-token` を付ける（`marimo run` の `--host` の既定は 127.0.0.1。S101 に 05・08・09・10・12・16・21・25・29・35 章で `marimo run`、09 章で `marimo edit` が動くことを確かめた）。`marimo edit` / `marimo run` は notebook の隣に `__marimo__/session/*.json` を作る（`.gitignore` 済み）。
+- 静的な HTML への書き出しは `marimo export html src/marimo/chNN_*.py -o out.html`（コードを消すなら `--no-include-code`）。この教材はコミットしない。書き出した HTML は `cdn.jsdelivr.net` からスクリプトを読むので、オフラインでは開けない（S101、下の節）。
 - `python src/marimo/ch09_pipe_flow.py` はスクリプトとして全セルを 1 回実行する（CI がこれを使う）。UI の値は既定値で、ボタンは押されない。
 
 ## 1 本の型
@@ -91,3 +93,10 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 - `mo.ui.run_button` の値は、押されるまで False: https://docs.marimo.io/api/inputs/run_button/
 - `marimo check` の終了コードは文書に無く、手元（0.26.0）では、整ったノートブックで 0、`_common.py` のようなノートブックでないファイルを渡すと 1 だった。ディレクトリを渡すと `_common.py` で落ちるので、`ch*.py` を渡す。
 - スライドのレイアウトの JSON（`layouts/*.slides.json` のセルごとの型）の書式は文書に無い【未確認】。手書きせず、marimo の UI に保存させる。
+
+## S101 で描画して確かめたこと（確認日 2026-12-03）
+
+- `marimo export html` で 36 本すべてが書き出せ、Chromium（幅 1280、Playwright）で開くと例外・トレースバック・壊れた画像は無かった。`marimo.ui` の見た目は既定のライトのまま、OS のダークに追従しない（05 章をダークの設定で開いても背景は白）。
+- 書き出した HTML は `https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.0/...` を 251 件読む（1 ファイルあたり。他のホストへの要求は無し）。ネットワークが無いと開けない。`marimo export html-wasm` は自己完結の対話 HTML だと公式文書にある: https://docs.marimo.io/guides/exporting/（`export html` の CDN 利用は文書から読み取れず、ネットワーク要求を数えて確かめた）。
+- 書き出しや `marimo run` で開いただけでは `omc` は動かない。動いたのは 02・19 章の `omc --version` だけで、ボタンを押したときだけ（05・08・09・10 章）モデルの実行が 1〜2 回動く。
+- `mo.md` に複数行の値を f-string で埋めるときは、字下げに頼らず行を `"\n".join` で組む（marimo が cleandoc を掛けるので、埋めた行だけ字下げが残り、見出しが生の `###` で出る・箇条書きが入れ子になる）。`tests/marimo_strict.py` の `MarkdownIndentTest` がこれを見る。

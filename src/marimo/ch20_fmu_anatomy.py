@@ -53,7 +53,7 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(base, mo, zip_files):
-    _files = "\n".join(f"    - `{f}`" for f in zip_files)
+    _files = "\n".join(f"- `{f}`" for f in zip_files)
     mo.md(f"""
     ## スライド 2: ZIP の中身
 
@@ -190,12 +190,8 @@ def _(mo):
 def _(fig, kind, mo):
     _calls = fig.ME_STEP if kind.value == "me" else fig.CS_STEP
     _who = "使う側のソルバが x = x + h*der を計算する（呼び出しではない）" if kind.value == "me" else "FMU の中のソルバが通信刻みの間を積分する（fmi2DoStep の中）"
-    _list = "\n".join(f"    {i}. `{c}`" for i, c in enumerate(_calls, 1))
-    mo.md(f"""
-    {_list.strip()}
-
-    1 刻みで {len(_calls)} 回。{_who}。
-    """)
+    _list = "\n".join(f"{i}. `{c}`" for i, c in enumerate(_calls, 1))  # 字下げに頼らない（S101）
+    mo.md(f"{_list}\n\n1 刻みで {len(_calls)} 回。{_who}。")
     return
 
 
