@@ -1,20 +1,235 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ODE・DAEと数値計算</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>ODE・DAEと数値計算</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">ODEとDAE</a></li><li><a href="#slide-3">初期化</a></li><li><a href="#slide-4">刻みとEuler法</a></li><li><a href="#slide-5">解析解との比較</a></li><li><a href="#slide-6">DAEのインデックスと剛性</a></li><li><a href="#slide-7">実行と期待値</a></li><li><a href="#slide-8">エラーと演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>45分。微分を変化率として理解し、刻み幅と誤差、初期化、剛性の関係を説明します。03章のRC式を使います。</p>
-</section><section class="slide" id="slide-2" aria-label="ODEとDAE"><h2>ODEとDAE</h2><p>ODEは状態の微分方程式、DAEは微分式と代数的な拘束を含む系です。部品の接続で代数拘束が生じるため、変数を手で一方向に計算するとは限りません。</p>
-</section><section class="slide" id="slide-3" aria-label="初期化"><h2>初期化</h2><p>シミュレーション開始時には状態の値や拘束を同時に満たす必要があります。RCの <code>v(start=0, fixed=true)</code> は初期電圧0 Vを指定します。<a href="../../src/Modelica/ModelicaLearningJP/package.mo">例</a></p>
-</section><section class="slide" id="slide-4" aria-label="刻みとEuler法"><h2>刻みとEuler法</h2><p>刻みΔt [s] で <code>v_next = v + Δt*(1-v)</code> と更新します。R=1 Ω、C=1 F、入力1 Vの場合です。小さなΔtは通常誤差を減らしますが、演算回数は増えます。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ODE・DAEと数値計算</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>ODE・DAEと数値計算</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 刻みと誤差</a></li><li><a href="#slide-5">数値例 2: 陽 Euler の安定の限界</a></li><li><a href="#slide-6">初期化・インデックス・剛性・許容誤差</a></li><li><a href="#slide-7">数値例 3: Modelica の結果との比較</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>RC 回路の式から陽 Euler の更新式を立て、誤差が刻み dt に比例することを、導出と表で示せる。</li>
+<li><code>der(x)=-1000*x</code> に陽 Euler を使ったとき、安定になる刻みの範囲を式で求め、コードで確かめた表と照らせる。</li>
+<li>ODE と DAE、初期化、index、剛性、許容誤差を、この章の例に結びつけて説明できる。</li>
+</ul>
+<p>前提は <a href="03-language.html">03 Modelicaの文法と方程式</a> の RC 式。時間は 60 分。次は <a href="06-design.html">06 再利用できるモデルの設計</a>。初級の経路では 07 を経て <a href="08-basic-models.html">08 RC・ばね質点・熱容量を比べる</a> が、この章の誤差を別の例で使う。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>ODE（常微分方程式）は状態の微分だけで書けた式、DAE（微分代数方程式）は微分の式と代数的な拘束（<code>0=x+z-1</code> のような式）が混じった式です。部品を接続すると拘束が生じるので、変数を手で一方向に計算できるとは限りません。計算機は連続時間を有限の時刻で近似します。刻み dt を決め、いまの状態から次の状態を作る操作を繰り返します。</p>
+<p>この章は RC 回路（R = 1 Ω、C = 1 F、入力 1 V）を使います。時定数は RC = 1 s で、5 s 間の応答を陽 Euler で計算し、厳密解と比べます。実行できるコードは <code>src/Python/examples/basics.py</code> と <code>src/Python/figures/fig_numerics.py</code> です。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v</td>
+<td>コンデンサの電圧（状態）</td>
+<td>V</td>
+</tr>
+<tr>
+<td>V</td>
+<td>入力電圧</td>
+<td>V</td>
+</tr>
+<tr>
+<td>R, C</td>
+<td>抵抗、静電容量</td>
+<td>Ω、F</td>
+</tr>
+<tr>
+<td>dt</td>
+<td>刻み</td>
+<td>s</td>
+</tr>
+<tr>
+<td>n</td>
+<td>ステップ番号。時刻は t = n·dt</td>
+<td>-</td>
+</tr>
+<tr>
+<td>λ</td>
+<td><code>der(x)=λ*x</code> の係数（固有値）</td>
+<td>1/s</td>
+</tr>
+<tr>
+<td>g</td>
+<td>1 ステップで状態に掛かる倍率（増幅率）</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
 <pre><code class="language-mermaid">flowchart LR
   A[状態 v] --&gt; B[変化率 1-v]
-  B --&gt; C[刻み幅を掛ける]
+  B --&gt; C[刻み dt を掛けて足す]
   C --&gt; D[次の状態]
   D --&gt; A
+  E[刻み dt] --&gt; C
+  E --&gt; F{増幅率の絶対値は 1 未満か}
+  F --&gt;|はい| G[誤差は減衰する]
+  F --&gt;|いいえ| H[発散する]
 </code></pre>
-<p>ループは連続時間を有限の時間点で近似することを示します。</p>
-</section><section class="slide" id="slide-5" aria-label="解析解との比較"><h2>解析解との比較</h2><p>このRCの厳密解は <code>v(t)=1-exp(-t)</code> Vです。<a href="../../src/Python/examples/basics.py">basics.py</a> は同じ時刻の数値解と差をCSVに書きます。解の形だけでなく誤差の大きさを見ます。</p>
-</section><section class="slide" id="slide-6" aria-label="DAEのインデックスと剛性"><h2>DAEのインデックスと剛性</h2><p>インデックスは拘束を解くための微分に関連する概念です。剛性は異なる時間尺度が共存し、単純な陽解法の刻みが安定性で厳しく制限される状況です。ソルバや許容誤差を変えた収束比較が有効です。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待値"><h2>実行と期待値</h2><p><code>python3 src/Python/examples/basics.py</code> は251行と最大誤差約0.00371 Vを表示します。図の青はEuler、赤は解析解です。これらはこの設定の値で、他のモデルへの精度保証ではありません。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>刻みを大きくして不自然に振動する場合、時間刻みや安定性を調べます。<a href="../../book/exercises/05.md">演習05</a>で誤差と刻みを比較し、解答を確認してください。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。Python 3.12.3で実行済み。Modelicaの数値解はCI（OpenModelica 1.27.2、2026-11-08、S012）で実行し、RCは解析解との最大差2.72e-6 V。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>初期条件・index・許容誤差を分けて診断する</h3>
-<p>例 <code>der(x)=-x+z; 0=x+z-1;</code> はxが状態、zが代数未知数のDAEで、拘束からzを解ける単純なindex 1の例です。開始時に <code>x=0</code> と置くと <code>z=1</code> が必要で、同時にzを0に固定すると矛盾します。より高いindexの拘束では追加の微分や状態選択が必要な場合があります。ツールの構造解析後のindexと元の式の見かけを混同しないでください。</p>
-<p><code>der(x)=-1000*x</code> の時間尺度は0.001 s。陽Eulerは <code>x_next=(1-1000*dt)*x</code> なので安定には0 &lt; dt &lt; 0.002 sが必要です。遅い状態と同居すると剛性が問題になります。相対許容誤差と絶対許容誤差はソルバの局所誤差制御の尺度で、結果の全体誤差の保証値ではありません。Modelica実行時はソルバ名、許容誤差、出力間隔を別々に記録し、許容誤差を厳しくして同一時刻の差が十分小さくなるか確認します。Pythonの固定刻みEulerはこの可変刻みの許容誤差実験ではありません。</p>
+<p>左のループが Euler の 1 ステップで、右は刻みの選び方を示します。刻みは精度（誤差）と安定性（発散しないか）の両方を決めます。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>RC の式は <code>C*der(v)=(V-v)/R</code> です。両辺は A で、<code>C*der(v)</code> は F·V/s、<code>(V-v)/R</code> は V/Ω です。R = C = V = 1 なら <code>der(v)=1-v</code>、<code>v(0)=0</code> の解は <code>v(t)=1-exp(-t)</code> V です。</li>
+<li>解を dt だけ進めるテイラー展開は <code>v(t+dt)=v+dt*der(v)+(dt^2/2)*der(der(v))+...</code> です。第 3 項以降を捨てると <code>v_next=v+dt*(1-v)</code> で、陽 Euler になります。捨てた項が 1 ステップの<strong>局所誤差</strong>で、約 <code>dt^2/2*|der(der(v))|</code> です。</li>
+<li>この式は <code>1-v_next=(1-dt)*(1-v)</code> と書き換えられるので、数値解は閉じた形 <code>v_n=1-(1-dt)^n</code> になります。コードがループの値とこの式の一致を 1e-12 以内で確かめます。</li>
+<li>厳密解との差（<strong>大域誤差</strong>）は t = n·dt、<code>(1-dt)^n=exp(n*ln(1-dt))≈exp(-t*(1+dt/2))</code> から <code>v_n-(1-exp(-t))≈(dt/2)*t*exp(-t)</code> です。<code>t*exp(-t)</code> は t = 1 s で最大 1/e なので、最大誤差は約 <code>dt/(2e)</code> V、すなわち dt に比例します（1 次の方法）。1 ステップの誤差は dt^2 ですが、5 s の間に 5/dt 回積み上がるため、全体では dt^1 になります [44]。</li>
+<li>安定性。<code>der(x)=λ*x</code>（λ &lt; 0）に陽 Euler を使うと <code>x_next=(1+λ*dt)*x</code> なので、増幅率は <code>g=1+λ*dt</code> です。λ·dt は無次元で、<code>|g|&lt;1</code> なら状態は 0 へ向かい、<code>|g|&gt;1</code> なら発散します [44]。したがって <code>0&lt;dt&lt;2/|λ|</code> が安定の条件です。RC は λ = -1 で dt &lt; 2 s、<code>der(x)=-1000*x</code> は dt &lt; 0.002 s です。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 刻みと誤差"><h2>数値例 1: 刻みと誤差</h2><p>dt = 0.02 s なら、<code>basics.py</code> の <code>simulate</code> は 251 行（t = 0〜5 s）の表を作り、最大誤差は 0.00371 V です。手計算では <code>dt/(2e)=0.02/5.4366=0.00368</code> V で、差の 0.8 % は導出で捨てた dt の 2 次以上の項です。局所誤差は <code>dt^2/2=0.0002</code> V に対して、コードの値は 0.000199 V です。</p>
+<table>
+<thead>
+<tr>
+<th>dt s</th>
+<th>行数</th>
+<th>最大誤差 V</th>
+<th>dt/(2e) V</th>
+<th>1 ステップの局所誤差 V</th>
+<th>前の行からの次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>51</td>
+<td>0.0192</td>
+<td>0.0184</td>
+<td>0.00484</td>
+<td></td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>101</td>
+<td>0.00939</td>
+<td>0.0092</td>
+<td>0.00123</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>251</td>
+<td>0.00371</td>
+<td>0.00368</td>
+<td>0.000199</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>501</td>
+<td>0.00185</td>
+<td>0.00184</td>
+<td>4.98e-5</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>0.005</td>
+<td>1001</td>
+<td>0.000922</td>
+<td>0.00092</td>
+<td>1.25e-5</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>0.002</td>
+<td>2501</td>
+<td>0.000368</td>
+<td>0.000368</td>
+<td>2e-6</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<p>次数は隣り合う 2 行の誤差の比の対数を刻みの比の対数で割った値です。1 に近いので、誤差は dt に比例します。dt = 0.02 から 0.01 に半分にすると、誤差は 2.01 倍小さくなり、行数（計算量）は 2 倍になります。結果の区分は Python の計算（手元で実行）です。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 陽 Euler の安定の限界"><h2>数値例 2: 陽 Euler の安定の限界</h2><p><code>der(x)=-1000*x</code>、<code>x(0)=1</code> を、t = 0.03 s まで陽 Euler で進めます。時間尺度（1/1000）は 0.001 s で、厳密解は t = 0.03 s で 9.4e-14 です。表の増幅率 <code>1-1000*dt</code> と、ループで得た <code>|x|</code> を並べます。</p>
+<table>
+<thead>
+<tr>
+<th>dt s</th>
+<th>増幅率 g</th>
+<th>ステップ数</th>
+<th>t = 0.03 s の x の大きさ</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0005</td>
+<td>0.5</td>
+<td>60</td>
+<td>8.67e-19</td>
+<td>安定（単調に減る）</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>0</td>
+<td>30</td>
+<td>0</td>
+<td>安定（1 ステップで 0 になる）</td>
+</tr>
+<tr>
+<td>0.0015</td>
+<td>-0.5</td>
+<td>20</td>
+<td>9.54e-7</td>
+<td>安定（符号を変えながら減る）</td>
+</tr>
+<tr>
+<td>0.002</td>
+<td>-1</td>
+<td>15</td>
+<td>1</td>
+<td>限界（振動したまま減らない）</td>
+</tr>
+<tr>
+<td>0.0025</td>
+<td>-1.5</td>
+<td>12</td>
+<td>129.7</td>
+<td>発散</td>
+</tr>
+<tr>
+<td>0.003</td>
+<td>-2</td>
+<td>10</td>
+<td>1024</td>
+<td>発散</td>
+</tr>
+</tbody>
+</table>
+<p><code>|g|&lt;1</code> は <code>0&lt;dt&lt;0.002</code> s と同じ範囲で、表の判定と一致します。dt = 0.003 s は <code>g=-2</code> で、1 ステップごとに符号を変えて 2 倍になり、10 ステップで 1024 になります。安定は正確さを意味しません。dt = 0.001 s は 1 ステップで x を 0 にしますが、厳密解はそこで 0 ではありません。精度を求めるなら、安定の限界よりずっと小さい刻みが要ります。区分は Python の計算（手元で実行）です。</p>
+</section><section class="slide" id="slide-6" aria-label="初期化・インデックス・剛性・許容誤差"><h2>初期化・インデックス・剛性・許容誤差</h2><p>初期化は開始時に状態と拘束を同時に満たす値を決めることです。RC の <code>v(start=0, fixed=true)</code> は初期電圧 0 V を指定します。DAE では、初期値が拘束を満たす必要があります [46]。</p>
+<p>例 <code>der(x)=-x+z; 0=x+z-1;</code> は x が状態、z が代数未知数です。拘束から <code>z=1-x</code> と解け、代入すると <code>der(x)=1-2*x</code> の ODE になります（手計算）。この例の index は 1 です。index は拘束を微分して ODE に直すために要る微分の回数で [46]、ここでは 1 回です。<code>x=0</code> から始めると <code>z=1</code> が要り、z を同時に 0 に固定すると矛盾します。index が高い拘束では、追加の微分や状態選択が要る場合があります。ツールの構造解析の後の index と、式の見かけの index を混同しないでください。</p>
+<p>剛性は、時間尺度が離れた状態が同居し、陽解法の刻みが安定性だけで制限される状況です。固有値が -1 と -1000 なら、遅い方（1 s）だけを見れば dt = 0.02 s で誤差は 0.00371 V、5 s に 250 ステップで足ります。しかし速い方が <code>dt&lt;0.002</code> s を要求し、5 s に 2500 ステップより多くかかります。dt = 0.02 s では増幅率が -19 になり発散します。陰 Euler（<code>x_next=x+dt*(-1000*x_next)</code>）の増幅率は <code>1/(1+1000*dt)</code> で、dt = 0.02 s でも 0.0476 に減ります。剛性の方程式では陰解法が使われます [45]。</p>
+<p>相対許容誤差と絶対許容誤差は、可変刻みのソルバが局所誤差を制御する尺度で、全体誤差の保証値ではありません。この章の固定刻み Euler はその許容誤差の実験ではありません。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 3: Modelica の結果との比較"><h2>数値例 3: Modelica の結果との比較</h2><p>同じ RC を <code>src/Modelica/ModelicaLearningJP/package.mo</code> の <code>RC</code> として、CI の openmodelica ジョブが OpenModelica 1.27.2 で 5 s 実行し、解析解との最大差を 2.72e-6 V と記録しました（S012、run 42459071712）。これは<strong>記録済みの値（CI）</strong> です。</p>
+<p>Euler の dt = 0.02 s の 0.00371 V は、その約 1400 倍です。誤差の大きさは方程式ではなく、積分の方法と刻み・許容誤差で決まります。CI の記録に、ソルバ名と許容誤差は残っていません【未確認】。この章の Python の Euler は OpenModelica の既定の積分法の代わりではありません。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/examples/basics.py
+python3 src/Python/figures/fig_numerics.py
+python3 scripts/build_figures.py --check
+</code></pre>
+<p>1 本目は <code>rows=251 max_error=0.00370976</code> と、出力先を表示します（<code>data/basics/</code> を作り直す）。2 本目は <code>data/numerics/</code> に CSV 2 本と SVG 2 本を作ります。3 本目は作り直した結果を <code>data/</code> とバイト比較します。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見ます。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/basics/basics.svg" alt="RC の応答。青が陽 Euler（dt = 0.02 s）、赤が解析解で、5 s の間ほぼ重なる" /></p>
+<p>横軸は時間 0〜5 s、縦軸は電圧 0〜1 V です。青が Euler、赤が解析解です。dt = 0.02 s の誤差は 0.00371 V で、図の上では重なって見えます。</p>
+<p><img src="../../data/numerics/euler_error_vs_dt.svg" alt="陽 Euler の最大誤差と刻み。青の実測は赤の破線 dt/(2e) にほぼ重なる直線で、緑の 2 次の曲線は曲がる" /></p>
+<p>横軸は刻み dt（s）、縦軸は 5 s 間の最大誤差（V）です。青（実測）は原点を通る直線で、赤の破線（<code>dt/(2e)</code>）に重なります。緑の点線は dt の 2 乗の形で、曲がります。直線なら 1 次です。</p>
+<p><img src="../../data/numerics/stiff_stability.svg" alt="1 ステップの増幅率と刻み。赤の陽 Euler は dt = 0.002 s で 1 を横切って増え、青の陰 Euler は常に 1 未満" /></p>
+<p>横軸は dt（s）、縦軸は <code>der(x)=-1000*x</code> の 1 ステップの増幅率の大きさです。赤（陽 Euler）は dt = 0.002 s で 1 になり、それより大きい刻みで増えます。青の破線（陰 Euler）は 1 を超えません。どれも Python の計算（手元で実行）で、OpenModelica の結果ではありません。</p>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>刻みを大きくすると値が符号を変えながら増える: 増幅率の絶対値が 1 以上です。確認: <code>data/numerics/stiff_stability.csv</code> の増幅率の列と、<code>dt&lt;2/|λ|</code>。</li>
+<li>刻みを半分にしても誤差が半分にならない: 1 次の領域に入っていない（刻みが大きい）か、比べる時刻がずれています。確認: <code>data/numerics/euler_error_vs_dt.csv</code> の次数の列が 1 に近いか。</li>
+<li>初期値が拘束に合わない: DAE の <code>x=0</code> から始めたのに z を別の値に固定しています。確認: 拘束 <code>0=x+z-1</code> に開始時の値を入れて 0 になるか。</li>
+<li>許容誤差を厳しくしたのに誤差が残る: 許容誤差は局所誤差の尺度で、全体誤差の保証値ではありません。確認: ソルバ名、許容誤差、出力間隔を別々に記録し、許容誤差を厳しくして同じ時刻の差が十分小さくなるか見ます。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/05.md">演習 05</a> の「手計算の Euler」「刻みと誤差」「誤差の導出」「安定の限界」「剛性と陰解法」「誤りの指摘」と、発展問題「DAE の簡約」の 7 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch05-euler-stability.html">ch05-euler-stability.html</a>。スライド・スライダー・<code>.mo</code> の実行をまとめたノートは <code>src/marimo/ch05_euler_stability.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>陽 Euler の最大誤差は dt にほぼ比例し（RC で <code>dt/(2e)</code>）、刻みを半分にすると誤差は約半分、計算量は 2 倍になります。</li>
+<li><code>der(x)=λ*x</code> の陽 Euler は <code>0&lt;dt&lt;2/|λ|</code> で安定です。<code>der(x)=-1000*x</code> では 0.002 s 未満で、剛性は、遅い状態に十分な刻みが速い状態に足りなくなる状況です。</li>
+<li>誤差の大きさは方程式ではなく、積分の方法・刻み・許容誤差で決まります。OpenModelica の RC の誤差 2.72e-6 V（CI の記録）は、Euler の 0.00371 V の約 1400 分の 1 です。</li>
+</ul>
+<p>次は <a href="06-design.html">06 再利用できるモデルの設計</a> です。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python 3.12.3 で実行（手元）。</li>
+<li>理想化: R = C = V = 1 の RC と <code>der(x)=-1000*x</code> の 2 つだけ。非線形の方程式、可変刻みのソルバ、イベントを含む系の誤差は扱いません。数値はこの設定の値で、他のモデルへの精度保証ではありません。</li>
+<li>【未確認】: CI の RC の 2.72e-6 V を得た積分法と許容誤差は記録に無い。OpenModelica の既定の積分法の版ごとの違い（利用者の手引きは「既定は auto で、DASSL は 1.27 までの既定」と読める記述があるが、1.27.2 の既定は確かめていない）。</li>
+<li>[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（旧章から。式と方程式の定義）。</li>
+<li>[44] <a href="https://en.wikipedia.org/wiki/Euler_method">Euler method（Wikipedia）</a>（確認日 2026-12-02 UTC。局所誤差が h の 2 乗、大域誤差が h に比例し 1 次の方法であること。試験方程式の安定領域は |z+1| ≤ 1（z = hk）。ページは非厳密不等号で、本文の <code>|g|&lt;1</code> は減衰する側。要約モデル経由）。</li>
+<li>[45] <a href="https://en.wikipedia.org/wiki/Stiff_equation">Stiff equation（Wikipedia）</a>（確認日 2026-12-02 UTC。「剛性の方程式は陽解法が効かない問題」、陰 Euler だけが効率よく扱えること。要約モデル経由）。</li>
+<li>[46] <a href="https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations">Differential-algebraic system of equations（Wikipedia）</a>（確認日 2026-12-02 UTC。微分 index は ODE にするために拘束を微分する回数、初期条件は方程式の解でなければならないこと。要約モデル経由）。</li>
+<li>[47] <a href="https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html">Simulation（OpenModelica 利用者の手引き）</a>（確認日 2026-12-02 UTC。最新版の既定の積分法は auto。許容誤差の既定値は確かめられなかった。要約モデル経由）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="04-acausal.html">前の章</a> <a href="06-design.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

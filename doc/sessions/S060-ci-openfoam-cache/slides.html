@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S060 ESI の deb のキャッシュと診断 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S060 ESI の deb のキャッシュと診断">
+
+<section class="slide" id="S01">
+  <span class="tag">S060 · 2026-12-02 · 保守（CI）</span>
+  <h1>ESI の deb のキャッシュと失敗時の診断</h1>
+  <p class="lead">SourceForge 経由の取得の不調に、キャッシュと診断で備える</p>
+  <div class="big">キャッシュが当たっても、<b>apt が索引と照合</b>する。保存は<b>入れた後だけ</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">背景</span>
+  <h1>何が起きたか</h1>
+  <ul>
+    <li><code>dl.openfoam.com</code> は 302 で SourceForge へ転送する入口（2026-11-19 に手元で確認）</li>
+    <li>run 44463295341 の attempt 1: deb 6 個すべてが <code>File has unexpected size (12180 != 20272)</code>。attempt 2 は成功</li>
+    <li>12 KB の中身はログに残っていない【未確認】。2026-12-02 の 8 回の run では再発していない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>入れたもの</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>診断</td><td>失敗のたびに <code>partial/</code> の名前・大きさ・先頭 20 行（テキストのみ）</td><td>次に起きたら 12 KB の正体が分かる。終了コードは変えない</td></tr>
+    <tr><td>キャッシュ</td><td><code>openfoam*.deb</code> 6 個、約 78 MB、<code>restore</code>・<code>save</code>（v6）</td><td>SourceForge への取得を飛ばす。Ubuntu の deb は入れない</td></tr>
+    <tr><td>キー</td><td><code>esi-debs-v1-ubuntu-24.04-2606</code></td><td>OpenFOAM の版・Ubuntu の版・手で上げる番号</td></tr>
+    <tr><td>やり直し</td><td>足さない</td><td>apt-install.sh が既に 3 回。待ちが効くかは【未確認】</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>step の順</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="restore、apt install、save の順">
+    <rect class="svg-box" x="20" y="70" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="100" y="106" text-anchor="middle">restore</text>
+    <line class="svg-line" x1="180" y1="100" x2="300" y2="100"/>
+    <rect class="svg-box-accent" x="300" y="70" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="106" text-anchor="middle">apt で入れる</text>
+    <line class="svg-line" x1="500" y1="100" x2="620" y2="100"/>
+    <rect class="svg-box" x="620" y="70" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="700" y="106" text-anchor="middle">save</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">残る弱点</span>
+  <h1>キャッシュで防げないもの</h1>
+  <ul>
+    <li><code>add-debian-repo.sh</code> と <code>apt-get update</code>（索引）は毎回取りに行く。ここが落ちる経路は残る</li>
+    <li>版が <code>2606.0~rc2-1</code> から変わると当たったまま取り直す。<code>stale</code> の警告で気づき、<code>v1</code> を <code>v2</code> に上げる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検証</span>
+  <h1>確かめたこと</h1>
+  <pre><code>python3 -m unittest tests.test_ci_workflow    # 26 件 OK（手元、偽の archives・partial）
+python3 scripts/validate_repository.py
+python3 scripts/check_docs.py</code></pre>
+  <ul>
+    <li>apt・sudo・実際のキャッシュは手元で動かしていない。CI での確認は親が記入</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>失敗が再発したら、診断の出力を記録して原因を決める</li>
+    <li>キーに ESI の版を入れる自動化、索引の対策は判断待ち</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
