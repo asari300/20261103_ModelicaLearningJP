@@ -5,6 +5,7 @@ mise・Python の環境・CI は動かさない。mise.toml・mise.lock・ci.yml
 import re
 import subprocess
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -18,6 +19,20 @@ EXERCISE = (ROOT / 'book/exercises/02.md').read_text(encoding='utf-8')
 TOOLS = inv.tools()
 JOBS = inv.ci_jobs()
 SPLIT = inv.job_split()
+
+
+def ci_named_steps(job):
+    """ci.yml の job の `- name:` を持つ step の `run:` 行（run の無い step は ''）。章の「N step」はこの数。"""
+    after = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8').split('\njobs:\n', 1)[1]
+    block = re.split(rf'(?m)^  {re.escape(job)}:\s*$', after, 1)[1]
+    block = re.split(r'(?m)^  [a-z][a-z-]*:\s*$', block, 1)[0]
+    runs = [re.search(r'(?m)^        run: (.+)$', s) for s in re.split(r'(?m)^      - name:', block)[1:]]
+    return [m.group(1) if m else '' for m in runs]
+
+
+def mise_run(task):
+    run = tomllib.loads((ROOT / 'mise.toml').read_text(encoding='utf-8'))['tasks'][task]['run']
+    return [run] if isinstance(run, str) else run
 
 
 class Tools(unittest.TestCase):
@@ -52,6 +67,20 @@ class TasksAndJobs(unittest.TestCase):
         self.assertEqual(sorted(grouped), sorted(JOBS), '分けていないジョブか、ci.yml に無いジョブがある')
         self.assertEqual([len(v) for v in SPLIT.values()], [6, 1, 3, 3])
 
+    def test_check_and_rust_test_are_only_part_of_their_ci_jobs(self):
+        core, rust = ci_named_steps('core'), ci_named_steps('rust')
+        # check の 3 つの検査は core の step の run と一致し、残りの 1 step は docs:check が回す
+        self.assertEqual(len(core), 4)
+        self.assertEqual([r for r in core if r not in mise_run('check')], ['python3 -I .claude/skills/session-docs/check_docs.py'])
+        self.assertIn('python3 -I .claude/skills/session-docs/check_docs.py', mise_run('docs:check'))
+        # rust:test の 3 つは rust ジョブの先頭の 3 step で、後ろの 2 step（実 FMU）は fmi:test が回す
+        self.assertEqual(len(rust), 5)
+        self.assertEqual(rust[:3], mise_run('rust:test'))
+        self.assertIn('--ignored', rust[4])
+        self.assertTrue(any('--ignored' in c for c in mise_run('fmi:test')))
+        for text in (f'`core` {len(core)} step の {len(mise_run("check"))} つ', f'`rust` の {len(rust)} step のうち {len(mise_run("rust:test"))}', '実 FMU の 2 step は `fmi:test`'):
+            self.assertIn(text, CHAPTER)
+
     def test_the_openmodelica_job_pins_1_27_2(self):
         self.assertIn('omc=1.27.2-1', (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8'))
 
@@ -72,7 +101,7 @@ class ChapterAndExercise(unittest.TestCase):
         self.assertEqual(shown, TOOLS)
 
     def test_the_chapter_job_table_matches_the_split(self):
-        for group, row in zip(SPLIT.values(), ('| mise のタスクがある |', '| 別の `.venv` で動かせる |', '| 外部の道具を別に入れる |', '| 手元に入れない |')):
+        for group, row in zip(SPLIT.values(), ('| 対応するタスクがある |', '| 別の `.venv` で動かせる |', '| 外部の道具を別に入れる |', '| 手元に入れない |')):
             line = next(l for l in CHAPTER.splitlines() if l.startswith(row))
             for job in group:
                 self.assertIn(job, line)

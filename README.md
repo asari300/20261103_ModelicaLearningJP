@@ -40,7 +40,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 ```sh
 mise trust && mise install --locked   # uv・Rust・Julia・Zig・Go・BEAM（Erlang・Elixir・Gleam）・Node の 9 つ（mise.toml）。要るものだけ入れてもよい
 mise run setup                        # core の .venv（markdown-it-py など固定の依存）
-mise run check                        # core の試験・リポジトリの静的検査・伏せ字の規則（CIの core と同じ）
+mise run check                        # core の試験・リポジトリの静的検査・伏せ字の規則（CI の `core` の 4 step のうち 3。残りは `docs:check`）
 ```
 
 | タスク | 内容 |

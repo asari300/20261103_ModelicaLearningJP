@@ -169,3 +169,4 @@ print(f.mixed_step(tau, tau, 1), f.mixed_step(tau, tau, 5))
 | L6 | 01 章・演習 01 を「データの 2・3 行目（見出しの行を除く）」に |
 | L8 | 16 章 `:131` を「カタログの `version_checked` の 14.0.0」に |
 | L4・Q1・L9 | 直さない（ユーザーの判断待ち） |
+| L1（続き、S102） | 02 章の残りの「同じ検査」（表の行名・構成図・まとめ・演習 02・図解・ノート・README）を「対応」に直し、`core` と `rust` が一部であることを本文に書いた。`test_ch02_environment` が `ci.yml` と `mise.toml` の step の数と本文を照合する。`mise.toml:34` の `rust:test` の説明は触っていない |

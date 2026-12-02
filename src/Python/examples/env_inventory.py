@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 
-# 同じ検査を回す mise のタスクが手元にあるジョブ（ジョブ名 -> タスク名）
+# 対応する mise のタスクが手元にあるジョブ（ジョブ名 -> タスク名）。検査の範囲は同じとは限らない（core は 4 step のうち 3、rust は 5 step のうち 3）
 WITH_TASK = {'core': 'check', 'lang': 'lang:test', 'rust': 'rust:test', 'fmi': 'fmi:test', 'browser': 'browser:test', 'marimo': 'marimo:check'}
 # タスクは無いが、README の手順で別の .venv を作れば手元で動かせるジョブ
 OTHER_VENV = ('protocols',)
