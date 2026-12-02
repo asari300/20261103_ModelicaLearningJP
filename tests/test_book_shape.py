@@ -173,6 +173,13 @@ class ShapeTest(unittest.TestCase):
                 self.assertEqual(check_chapter(path), [], path.name)
         self.assertGreaterEqual(checked, 1)
 
+    def test_rebuilt_chapters_keep_the_marker(self):
+        # 第 1b 波（S050〜S064）で組み直した 11 章。マーカーを失うと上の検査から外れるので、名前で固定する。第 2 波以降は足す。
+        rebuilt = ('01', '05', '08', '09', '10', '14', '15', '28', '32', '33', '36')
+        for number in rebuilt:
+            [path] = sorted((ROOT / 'book/chapters').glob(f'{number}-*.md'))
+            self.assertIn(MARKER, path.read_text(encoding='utf-8'), path.name)
+
 
 class MarkerCompatibilityTest(unittest.TestCase):
     def test_marker_changes_neither_slides_nor_repository_links(self):

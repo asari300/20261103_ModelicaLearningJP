@@ -344,6 +344,26 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 
 各波の前に `uptime` を見る。波の途中で CI の run を回す必要はない（main に入れるとき 1 回）。
 
+### 第 1b 波は S050〜S064 で済んだ（章とセッションの対応）
+
+2 節の棚卸しの表は当時の記録で、直さない。組み直した 11 章は次のとおり。統合（S067）の結果は [wave1b-open-points.md](book-handoff/wave1b-open-points.md)（【未確認】と判断待ち）と、各 `P<N>.md`（用語・出典・食い違い）。
+
+| パッケージ | 章 | セッション | 図のモジュール | 本文の H2（前 → 後） |
+| --- | --- | --- | --- | --- |
+| P1 | 10 | S050 | `fig_room_control.py` | 9 → 11 |
+| P2 | 09 | S051 | `fig_pipe_flow.py` | 9 → 12 |
+| P3 | 14 | S055 | `fig_rankine_balance.py` | 11 → 13 |
+| P3 | 15 | S056 | `fig_heat_pump_cop.py` | 11 → 14 |
+| P4 | 28 | S057 | `fig_controls_step.py` | 11 → 14 |
+| P5 | 33 | S058 | `fig_identification.py` | 11 → 14 |
+| P6 | 05 | S059 | `fig_numerics.py` | 9 → 13 |
+| P7 | 36 | S061 | `fig_capstone_sweep.py` | 18 → 18 |
+| P6 | 08 | S062 | `fig_numerics.py`（05 章と共用） | 9 → 14 |
+| P6 | 01 | S063 | なし（`data/basics/basics.svg` を埋め込み） | 9 → 13 |
+| P7 | 32 | S064 | `fig_integration_clock.py` | 12 → 14 |
+
+統合（S067）は、出典を [38]〜[63] に整理し（`book/references.md`、`doc/research/sources-book.json`）、用語集に 50 件を足した。スライドは 36 章 415 枚。
+
 ### 第 1a 波: P0 骨格（先に 1 人、単独）
 
 **対象ファイル**（すべて P0 の持ち分）: `src/Python/figures/svgplot.py`、`scripts/build_figures.py`、`tests/test_book_figures.py`、`tests/test_book_shape.py`、`doc/plan/book-chapter-template.md`、`doc/plan/book-handoff/_TEMPLATE.md`。共有ファイルの編集は P0 だけに許す: `tests/validation_groups.json`（core に上の 2 本を足す）、`slides/assets/slides.css`（`.slide img{max-width:100%;height:auto;background:#fff}` 程度）。

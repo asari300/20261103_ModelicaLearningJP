@@ -119,10 +119,10 @@ CSV は層流側の 0.01〜0.09 kg/s を 0.01 刻みで 9 点、Re が 2300 を�
 - 層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化で、実設計の値ではない。
 - 手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.0.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。
 - MSL 4.0.0 の `ConstantPropertyLiquidWater` は rho=995.586 kg/m3、mu=1.0e-3 Pa s（`Media/Water/package.mo:52-53`）、`StaticPipe` の粗さの既定値は 2.5e-5 m（`Fluid/Pipes.mo:244`）。
-- [1] [Modelica.Fluid Users Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)（参照日 2026-11-26。URL の本文はこの環境で未取得）。
-- [2] [Colebrook 1939](https://doi.org/10.1680/ijoti.1939.13150)（参照日 2026-11-26。URL の本文はこの環境で未取得）。
-- [3] [MSL 4.0.0 Media/Water](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo)（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。
-- [4] [MSL 4.0.0 Fluid/Pipes](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo)（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。
-- [5] [STATUS.md](../../doc/reports/STATUS.md) の FluidCircuit の行（14.6 kg/s）。
+- [53] [Modelica.Fluid Users Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)（参照日 2026-11-26。URL の本文はこの環境で未取得）。
+- [54] [Colebrook 1939](https://doi.org/10.1680/ijoti.1939.13150)（参照日 2026-11-26。URL の本文はこの環境で未取得）。
+- [55] [MSL 4.0.0 Media/Water](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo)（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。
+- [56] [MSL 4.0.0 Fluid/Pipes](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo)（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。
+- 記録（番号なし）: [STATUS.md](../../doc/reports/STATUS.md) の FluidCircuit の行（14.6 kg/s）。
 
 [//]: # (chapter-type: v2)

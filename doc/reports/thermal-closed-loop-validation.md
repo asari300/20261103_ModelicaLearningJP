@@ -20,3 +20,5 @@
 ## 限界
 
 OpenModelicaの[Modelicaモデル](../../src/Modelica/ThermalPlant/ThermalPlant.mo)のコンパイル、Modelica生成FMUの出力比較は未実施。FMPy実行とXML検証は全FMI適合性を保証しない。Linux x86_64以外、実プロトコル、障害時の実機フェイルセーフ、実時間期限、機器安全認証は未検証。元のFeedthrough+MockPlantも別例として維持。実行コードは信頼できるローカルFMU専用であり、信頼できないFMUのネイティブコード実行を安全化しない。
+
+**後日の追記（2026-12-02、S067）**: 上の「Modelica生成FMUの出力比較は未実施」は 2026-11-06 の時点の記述で、S016（2026-11-08）の CI（run 42460560782）で実行済み。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K（`doc/reports/STATUS.md`、`doc/plan/rebuild.md`）。この報告の本文は書き換えていない。

@@ -170,7 +170,7 @@ def _(band, base, common, fig, kp, mo):
     | PI のピーク °C | {base['pi_peak']} | {_out['pi_peak']} |
     | サーモスタットの 24 h の切替 | {base['cm']['thermostat']['sw']} | {_out['cm']['thermostat']['sw']} |
 
-    結果の区分: Python の計算（実行した）。模擬は前進オイラー、刻み 10 s で、実機の測定ではない。
+    結果の区分: Python の計算（実行した）。模擬は陽 Euler、刻み 10 s で、実機の測定ではない。
     """)
     return
 

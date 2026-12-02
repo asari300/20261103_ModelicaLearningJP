@@ -10,7 +10,7 @@
 
 ## 原理と記号
 
-ヒートポンプは蒸発器で低温側から熱を受け取り、圧縮機で仕事を加え、凝縮器で高温側へ熱を渡す。冷媒の循環に熱が溜まらない定常では、高温側へ渡る熱は低温側から取った熱と圧縮機の仕事の和になる。COP は使った熱（暖房なら高温側へ渡した熱、冷房なら低温側から取った熱）を、投入した仕事で割った比である [23]。
+ヒートポンプは蒸発器で低温側から熱を受け取り、圧縮機で仕事を加え、凝縮器で高温側へ熱を渡す。冷媒の循環に熱が溜まらない定常では、高温側へ渡る熱は低温側から取った熱と圧縮機の仕事の和になる。COP は使った熱（暖房なら高温側へ渡した熱、冷房なら低温側から取った熱）を、投入した仕事で割った比である [60]。
 
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
@@ -25,9 +25,9 @@
 ## 式の導出と単位の確認
 
 1. 定常のエネルギー保存を、熱と仕事の大きさで書く: `Q_hot = Q_cold + W_comp`。
-2. 定義は `COP_h = Q_hot/W_comp`、`COP_c = Q_cold/W_comp`。1 を使うと `COP_h = COP_c + 1` になる [23]。
+2. 定義は `COP_h = Q_hot/W_comp`、`COP_c = Q_cold/W_comp`。1 を使うと `COP_h = COP_c + 1` になる [60]。
 3. 補機まで含める場合は `COP_sys = Q_hot/(W_comp + W_aux)`。「COP」の語だけでは補機の有無が決まらないので、分母に入れた電力の範囲を書く。
-4. 理想（エントロピーを生まない可逆な循環）では `Q_hot/T_h = Q_cold/T_c`。`Q_cold = Q_hot*T_c/T_h` を 1 に入れると `W_comp = Q_hot*(T_h - T_c)/T_h`。よって `COP_h,max = T_h/(T_h - T_c)`、`COP_c,max = T_c/(T_h - T_c)`（カルノー COP）[23]。
+4. 理想（エントロピーを生まない可逆な循環）では `Q_hot/T_h = Q_cold/T_c`。`Q_cold = Q_hot*T_c/T_h` を 1 に入れると `W_comp = Q_hot*(T_h - T_c)/T_h`。よって `COP_h,max = T_h/(T_h - T_c)`、`COP_c,max = T_c/(T_h - T_c)`（カルノー COP）[60]。
 5. 実機はこれより低い。`eta_II = COP/COP_max` と置くと 1 未満の値になる。
 
 単位は kW/kW で無次元。4 の温度は必ず K で入れる。差 `T_h - T_c`（温度リフト）は K でも °C でも同じ値になるが、分子の T_h は絶対温度でなければならない。
@@ -91,7 +91,7 @@ flowchart LR
 | 言語・性質 | Modelica、冷媒レベルからシステムレベルまでの動的モデル [22] | Python、定常のプロセス設計とシミュレーション [5] |
 | 状態 | README は開発中と書き、AixLib への統合を予定する [22] | `pip install vclibpy` で入れる [5] |
 | 物性 | README に記載なし | CoolProp と REFPROP を使える。REFPROP は別に購入が要る [5] |
-| ライセンス | リポジトリのページは BSD-3-Clause を表示する [24]。README に VCLib 個別の記載はない | README のバッジは BSD 3-Clause [5] |
+| ライセンス | リポジトリのページは BSD-3-Clause を表示する [61]。README に VCLib 個別の記載はない | README のバッジは BSD 3-Clause [5] |
 
 VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、冷媒の物性値は載せず、どちらのライブラリも実行していない。
 
@@ -148,7 +148,7 @@ python3 -m unittest tests.test_book_figures -v
 - [5] [VCLibPy の README](https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md)（確認日 2026-12-02 UTC。取得し、定常のプロセス設計、RefProp と CoolProp、BSD 3-Clause のバッジ、`pip install vclibpy` を確認。要約モデル経由）。
 - [14] [VCLib の論文のメタデータ（Crossref）](https://api.crossref.org/works/10.1002/cae.22540)（確認日 2026-12-02 UTC。Computer Applications in Engineering Education 30(5)、2022、論文の条件は CC BY-NC 4.0、コードは GitHub で公開との記述を確認。要約モデル経由）。
 - [22] [X-HD の README](https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md)（確認日 2026-12-02 UTC。取得し、動的モデル、開発中、AixLib への統合予定を確認。ライセンス・版・対応ツールの記載は無かった。要約モデル経由）。
-- [23] [Coefficient of performance（Wikipedia）](https://en.wikipedia.org/wiki/Coefficient_of_performance)（確認日 2026-12-02 UTC。COP の定義、`COP_h = COP_c + 1`、カルノー COP の式を確認。一般的な定義の確認で、一次の教科書ではない。補機を含むかどうかの記載は無かった。要約モデル経由）。
-- [24] [RWTH-EBC/X-HD（GitHub）](https://github.com/RWTH-EBC/X-HD)（確認日 2026-12-02 UTC。`VCLib` フォルダ、BSD-3-Clause license の表示、47 コミットを確認。最終更新日は読み取れなかった。要約モデル経由）。
+- [60] [Coefficient of performance（Wikipedia）](https://en.wikipedia.org/wiki/Coefficient_of_performance)（確認日 2026-12-02 UTC。COP の定義、`COP_h = COP_c + 1`、カルノー COP の式を確認。一般的な定義の確認で、一次の教科書ではない。補機を含むかどうかの記載は無かった。要約モデル経由）。
+- [61] [RWTH-EBC/X-HD（GitHub）](https://github.com/RWTH-EBC/X-HD)（確認日 2026-12-02 UTC。`VCLib` フォルダ、BSD-3-Clause license の表示、47 コミットを確認。最終更新日は読み取れなかった。要約モデル経由）。
 
 [//]: # (chapter-type: v2)

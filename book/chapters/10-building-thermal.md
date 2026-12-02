@@ -110,6 +110,6 @@ Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも
 - 確認日: 2026-11-26。
 - 室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。
 - Python の図はイベント間を解析解で進める。Modelica の `RoomControl` は手元の OpenModelica 1.27.2 と MSL 4.1.0 でも実行し、127 回と帯を再現した。CI の記録との時間窓の一致は【未確認】。STATUS に S012 の表記と時間窓は無い。
-- [1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（確認日 2026-11-26 UTC）。
+- [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（確認日 2026-11-26 UTC）。
 
 [//]: # (chapter-type: v2)
