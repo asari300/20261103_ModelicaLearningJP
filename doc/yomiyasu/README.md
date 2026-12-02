@@ -66,4 +66,6 @@
 | [S087-ch24](2026-12-02-S087-ch24.md) | `book/chapters/24-ssp.md`、`book/exercises/24-ssp.md` | 18 件（章 5、演習 3、図解・ノート・Excalidraw 8、読点 2。「入り口」を「エントリ」にそろえた 16 件と読点を外した 2 件） |
 | [S088-ch27](2026-12-03-S088-ch27.md) | `book/chapters/27-rumoca.md`、`book/exercises/27-rumoca.md` | 3 件（章 2、演習 1。読点を外した 2 件と、数え方の表記をそろえた 1 件） |
 | [S089-ch35](2026-12-03-S089-ch35.md) | `book/chapters/35-fmu-distribution.md`、`book/exercises/35-fmu-distribution.md` | 5 件（章 3、演習 2。読点を外した 5 件） |
+| [S091-ch18](2026-12-03-S091-ch18.md) | `book/chapters/18-fossee.md`、`book/exercises/18-fossee.md` | 14 件（章 13、演習 1。読点を外した 14 件） |
+| [S090-ch19](2026-12-03-S090-ch19.md) | `book/chapters/19-ide-history.md`、`book/exercises/19-ide-history.md` | 6 件（章 5、演習 1。読点を外した 5 件と、カタカナ語を言い換えた 1 件） |
 | [S092-ch34](2026-12-03-S092-ch34.md) | `book/chapters/34-ip-cases.md`、`book/exercises/34-ip-cases.md` | 8 件（章 6、演習 2。読点を外した 8 件） |

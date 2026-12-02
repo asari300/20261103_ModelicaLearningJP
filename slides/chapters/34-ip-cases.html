@@ -1,123 +1,60 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理：対象ごとに何が関わるか</a></li><li><a href="#slide-3">このリポジトリの扱い</a></li><li><a href="#slide-4">数値例</a></li><li><a href="#slide-5">構成図</a></li><li><a href="#slide-6">公開事例の確かめ直し</a></li><li><a href="#slide-7">再利用の前に確かめる手順</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
-<li>モデルと教材の公開・再利用に関わる権利（著作権とライセンス、規格と名前の条件、特許）を区別できる。</li>
-<li>このリポジトリが第三者の資産を「同梱」「取得だけ」「同梱しない」に分ける根拠を、実物から言える。</li>
-<li>再利用の前に、許諾の原文・版・日付を記録できる。</li>
-</ul>
-<p>前提は <a href="16-library-comparison.html">16</a> と <a href="35-fmu-distribution.html">35</a>、時間は 45 分。この教材は法的な助言ではない。条文・許諾・公報の原文を読み、必要なら専門家に相談する。</p>
-</section><section class="slide" id="slide-2" aria-label="原理：対象ごとに何が関わるか"><h2>原理：対象ごとに何が関わるか</h2><p>一般の区別は次の表で、制度の細部は国や版で違うので踏み込まない。</p>
-<table>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国内外の知財と公開事例</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>国内外の知財と公開事例</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">国内外の一次資料に基づく利用事例</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：公開、採用、実施許諾、特許権を区別する。 前提：Modelica の基本式と単位。目安：45分。</p>
+</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>Modelica Association は Japanese Modelica Conference 2018 の案内を公開し、Toyota の Yutaka Hirano をプログラム委員長として記載する。[17] これは日本でのコミュニティ活動の事実であり特定製品への採用の証拠ではない。CN113591280A は Modelica の計算方法に関する公開公報のミラーであるが、今回官庁の一次公報は未取得。[16]</p>
+</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
+  論文や会議 --&gt; 公開情報
+  公報 --&gt; 請求項
+  許諾 --&gt; 実施条件
+</code></pre>
+<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
+</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>特許の公開番号は単位を持たない識別子であり、公開日・出願人・法的状態・国を別々に記録する。権利範囲を公開番号から数値化しない。</p>
+</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>特許庁または対象国官庁の原公報で公開番号、原文、公開日、出願人、請求項、経過情報を照合する。モデルの利用と特許実施は法務に確認する。</p>
+<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
+</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>Google Patents の表示は官庁一次資料ではない。抄録だけでは権利範囲や有効性を確定できない。</p>
+</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>会議の講演者と商用製品への採用事実を同一視できるか。</p>
+<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/34-ip-cases.md">こちら</a>。</p>
+</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>できない。採用事例は利用主体自身の公開資料で対象製品、用途、年月を確認する。</p>
+</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>日本国内の特許公開番号の一次資料は未確認。研究事例を量産製品採用と混同しない。番号を創作せず、官庁確認を残す。 情報確認日：2026-11-05 UTC。</p>
+</section><section class="slide" id="slide-10" aria-label="国内外の一次資料に基づく利用事例"><h2>国内外の一次資料に基づく利用事例</h2><table>
 <thead>
 <tr>
-<th>対象</th>
-<th>主に関わるもの</th>
-<th>読む原文</th>
+<th>主体・年</th>
+<th>名称と用途</th>
+<th>Modelica/FMI の根拠</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ソースコード・モデル</td>
-<td>著作権と、使い方を許すライセンス</td>
-<td><code>LICENSE</code></td>
+<td>EXEDY、2016</td>
+<td>アークばね型ねじりダンパの振動予測</td>
+<td>Yamakaji の会議論文は Modelica による離散化、物理試験との比較、Modelon FMI Add-in for Excel を記す。[32]</td>
 </tr>
 <tr>
-<td>文書・図</td>
-<td>著作権（転載は許諾次第）</td>
-<td>出典のページ</td>
+<td>Toyota IT Center、2016</td>
+<td>ADAS 仮想試作</td>
+<td>学会論文集は Modelica と Unity を OpenMETA 経由で連成する発表を掲載する。[30] 量産製品への採用を意味しない。</td>
 </tr>
 <tr>
-<td>規格・名前</td>
-<td>規格の利用条件、商標</td>
-<td>規格の文書</td>
+<td>Hitachi / Mitsubishi Hitachi Power Systems、2016</td>
+<td>熱変形解析</td>
+<td>学会論文集の題名・著者所属による報告。[30] 実機導入や商用化は未確認。</td>
 </tr>
 <tr>
-<td>発明</td>
-<td>特許（公開と権利は別）</td>
-<td>公報と権利状態</td>
+<td>DLR ほか、2025</td>
+<td>VDCWorkbench</td>
+<td>車両運動・エネルギー管理の制御開発／検証向け Modelica ライブラリの会議論文。[31]</td>
+</tr>
+<tr>
+<td>米国 DOE、確認済公式資料</td>
+<td>Spawn</td>
+<td>建物モデルと EnergyPlus に関わる公的プロジェクト。[15] この行の開始年は未確認。</td>
 </tr>
 </tbody>
 </table>
-<p>Apache-2.0 の <code>LICENSE</code> は著作権の許諾（第 2 節）、特許の許諾（第 3 節）、商標を許さないこと（第 6 節）を別の節に書く。ソースが公開されていることと、特許を自由に実施できることは同じではない。ライセンスの文が特許や商標に触れているかは、原文で確かめる。</p>
-</section><section class="slide" id="slide-3" aria-label="このリポジトリの扱い"><h2>このリポジトリの扱い</h2><ul>
-<li>自分が書いたものは Apache-2.0（<code>LICENSE</code>、ADR-0005）。第三者のものは元のライセンスのままで、Apache-2.0 には含めない（<code>THIRD_PARTY_NOTICES.md</code>）。</li>
-<li>同梱するときは許諾の全文を残す。Mermaid は MIT の全文を <code>slides/assets/MERMAID-LICENSE.txt</code> に置く。</li>
-<li>取得して使うだけのものは同梱しない。参照 FMU は SHA-256 を照合し、元の条件を確認せず再配布しない（<a href="35-fmu-distribution.html">35</a>）。</li>
-<li>ライセンスが見つからないものは同梱しない。図解スキルの 1 つは <code>LICENSE</code> が無く、<code>.gitignore</code> で除く。</li>
-<li>由来のあるファイルには注記を付ける。OpenFOAM 由来のケース設定 3 ファイルは上流のヘッダと GPL の全文を保つ（<a href="26-openfoam.html">26</a>）。Apache-2.0 の教材として配る扱いは、ADR-0005 が【未確認】に残す。</li>
-<li>カタログのライセンスの欄が空なら「未確認」のまま見せる（<a href="16-library-comparison.html">16</a>）。</li>
-</ul>
-</section><section class="slide" id="slide-4" aria-label="数値例"><h2>数値例</h2><p>例 1。この章を書いた 2026-12-03 時点で、記録のある第三者の資産（主なもの）10 件を分けると、同梱 5、取得だけ 4、同梱しない 1。同梱 5 件は、許諾の全文か著作権表示がリポジトリにある。</p>
-<p>例 2。カタログ 15 件のうち、ライセンスの欄が埋まっているのは 9、空は 6（未確認）。埋まった 9 のうち、注記（「README 記載」「要確認」など）が無いのは 2、ある 7。埋まっていても、確かめた範囲は注記で違う。</p>
-</section><section class="slide" id="slide-5" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
-  A[第三者の資産] --&gt; B{許諾の原文を読めたか}
-  B --&gt;|読めて同梱する| C[許諾の全文を残して同梱]
-  B --&gt;|使うだけ| D[取得して照合し再配布しない]
-  B --&gt;|見つからない| E[同梱せず未確認と書く]
-</code></pre>
-<p>分かれ道は許諾の原文を読めたか、同梱が要るかの 2 つ。読めなかったものを、読めたことにしない。</p>
-</section><section class="slide" id="slide-6" aria-label="公開事例の確かめ直し"><h2>公開事例の確かめ直し</h2><p>旧本文の事例を 2026-12-03 に配布元のページで取り直した。確かめたのはページの記述までで、採用や権利の状態は言えない。</p>
-<ul>
-<li>日本の Modelica の会議（2018 年）: ページは 2018-05-17〜18 の東京開催と、Toyota 所属のプログラム委員長を載せる [17]。会議の事実で、製品への採用の証拠ではない。</li>
-<li>2016 年の会議録: EXEDY の論文は Modelica による離散化、物理試験との比較、Modelon FMI Add-in for Excel を要旨に書く [32]。Toyota IT Center の論文は Modelica と Unity の連成、Hitachi と Mitsubishi Hitachi Power Systems の論文は熱変形解析が題で、所属と題の確認まで [30]。実機導入や商用化は【未確認】。</li>
-<li>DLR ほかの 2025 年の論文（VDCWorkbench）: 要旨は GitHub での公開を予定とするだけで、ライセンスは書かない【未確認】[31]。</li>
-<li>米国 DOE の Spawn: ページは開始を 2012 年と書く [15]。旧本文の「開始年は未確認」を直した。</li>
-<li>CN113591280A: Google Patents のミラーで、題（Modelica モデルの計算方法ほか）、出願 2021-07-13、公開 2021-11-02 を読んだ [16]。ミラーの法的状態は同サイト自身が結論ではないと断る。官庁の公報は取得できず【未確認】。</li>
-</ul>
-</section><section class="slide" id="slide-7" aria-label="再利用の前に確かめる手順"><h2>再利用の前に確かめる手順</h2><ol>
-<li>許諾の原文を配布元で読む。README の一行や表示だけで決めない。</li>
-<li>版と日付を、出典の URL と確認日で記録する。</li>
-<li>同梱か取得かを決める。同梱するなら全文と表示を残す。</li>
-<li>読めなかったものは【未確認】と書き、同梱しない。</li>
-<li>規格・名前・特許はソースのライセンスとは別に条件を見る。</li>
-</ol>
-</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_ip_inventory.py
-python3 src/Python/figures/fig_catalog_matrix.py
-</code></pre>
-<p>1 本目が図と CSV を作る。通信はしない。2 本目は 16 章の図で、ライセンスの 9/15 と合わせる。</p>
-</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/ip-inventory/ip_inventory.svg" alt="第三者の資産を同梱・取得だけ・同梱しないに分けた件数と、カタログのライセンスの欄" /></p>
-<p>上は 3 つの列で、各列の資産とライセンスの記録。下の四角はカタログの 15 件で、塗りは欄が埋まっている、点は注記つき、破線の空は未確認。</p>
-<table>
-<thead>
-<tr>
-<th>内容</th>
-<th>区分</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>図、件数、同梱の許諾ファイルの存在</td>
-<td>実行した（手元、標準ライブラリ。リポジトリの実物を読む）</td>
-</tr>
-<tr>
-<td>公開事例の確かめ直し</td>
-<td>読んだ（配布元のページ、2026-12-03。要旨と題まで）</td>
-</tr>
-<tr>
-<td>許諾の全文の中身、官庁の公報</td>
-<td>未確認</td>
-</tr>
-</tbody>
-</table>
-</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
-<li>「公開されているから自由に使える」: 公開とライセンスは別。確認: 配布元の <code>LICENSE</code>。</li>
-<li>「公報や論文を読める」ことを実施の許諾と読む: 閲覧と実施の条件は別。公報の原文と権利状態を見る。</li>
-<li>「欄が埋まっているから確かめた」: カタログの注記を見る。確認: <code>catalog/libraries.json</code> の <code>license</code>。</li>
-<li>ミラーの表示を官庁の一次資料とする: 原文を取り直す。</li>
-</ul>
-</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/34-ip-cases.md">演習 34</a> の 5 問と発展 1 問。</p>
-<p>図解は <a href="../../book/figures/explainers/ch34-ip-handling.html">ch34-ip-handling.html</a>。ノートは <code>src/marimo/ch34_ip_inventory.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
-</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>権利は対象ごとに別で、公開と許諾も別。</li>
-<li>このリポジトリは同梱・取得だけ・同梱しないを、許諾の原文の有無で分ける。</li>
-<li>確かめた範囲を区分と【未確認】で書く。</li>
-</ul>
-<p>次は <a href="35-fmu-distribution.html">35</a>。</p>
-</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-03 UTC。【未確認】: 官庁の公報、第三者の許諾の中身、GPL 由来 3 ファイルの扱い、DLR のライブラリのライセンス、各社の実機導入。</li>
-<li>[15] <a href="https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn">https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn</a></li>
-<li>[16] <a href="https://patents.google.com/patent/CN113591280A/en">https://patents.google.com/patent/CN113591280A/en</a></li>
-<li>[17] <a href="https://modelica.org/events/modelica2018japan">https://modelica.org/events/modelica2018japan</a></li>
-<li>[30] <a href="https://ep.liu.se/en/conference-issue.aspx?issue=124&amp;series=ecp">https://ep.liu.se/en/conference-issue.aspx?issue=124&amp;series=ecp</a></li>
-<li>[31] <a href="https://elib.dlr.de/222189/">https://elib.dlr.de/222189/</a></li>
-<li>[32] <a href="https://ep.liu.se/en/conference-article.aspx?series=ecp&amp;issue=124&amp;Article_No=1">https://ep.liu.se/en/conference-article.aspx?series=ecp&amp;issue=124&amp;Article_No=1</a></li>
-</ul>
+<p>出願公開番号 CN113591280A は補助的な Google Patents ミラーで確認した識別子であり、官庁原公報・権利状態・適用範囲は未確認。[16] 出願公開、成立、存続、対象国、ライセンス許諾はそれぞれ別の事実である。ソースコードが公開されても特許の自由実施権を推定できない。日本の番号・権利状態は未確認のため作らない。</p>
+</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[16] https://patents.google.com/patent/CN113591280A/en — CN113591280A patent mirror
+[17] https://modelica.org/events/modelica2018japan — Japanese Modelica Conference</p>
+<p>[15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE</p>
+<p>[30] https://ep.liu.se/en/conference-issue.aspx?issue=124&amp;series=ecp — 2016 Japanese Modelica Conference proceedings</p>
+<p>[31] https://elib.dlr.de/222189/ — DLR VDCWorkbench 2025 paper</p>
+<p>[32] https://ep.liu.se/en/conference-article.aspx?series=ecp&amp;issue=124&amp;Article_No=1 — Yamakaji 2016 paper</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="33-validation.html">前の章</a> <a href="35-fmu-distribution.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
