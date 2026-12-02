@@ -1,17 +1,257 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非因果モデリングと接続</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>非因果モデリングと接続</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">potentialとflow</a></li><li><a href="#slide-3">接続を式にする</a></li><li><a href="#slide-4">小さな例</a></li><li><a href="#slide-5">streamの役割</a></li><li><a href="#slide-6">方程式数を数える</a></li><li><a href="#slide-7">実行と予測</a></li><li><a href="#slide-8">エラーと演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>45分。03章の方程式を読み、接続が未知数と式をどう増やすかを説明します。入力と出力を先に決めない考え方を身につけます。</p>
-</section><section class="slide" id="slide-2" aria-label="potentialとflow"><h2>potentialとflow</h2><p>電気端子では電位がpotential、電流がflowの例です。接続された端子の電位は等しく、flowは符号規約に従って和がゼロになります。[1] 電位差V、電流Aを区別します。</p>
-</section><section class="slide" id="slide-3" aria-label="接続を式にする"><h2>接続を式にする</h2><pre><code class="language-mermaid">flowchart LR
-  A[端子 a] --- N((接続点))
-  B[端子 b] --- N
-  C[端子 c] --- N
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非因果モデリングと接続</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>非因果モデリングと接続</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: 因果と非因果、potential と flow</a></li><li><a href="#slide-3">式の導出と単位の確認: connect が足す式</a></li><li><a href="#slide-4">stream と因果のブロック</a></li><li><a href="#slide-5">数値例 1: RCComponents の 23 本の内訳</a></li><li><a href="#slide-6">数値例 2: 熱の部品版 HeatCapacityComponents の 12 本</a></li><li><a href="#slide-7">構成図</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>potential 変数と <code>flow</code> 変数の違いを、<code>Pin</code> と <code>HeatPort</code> の宣言から説明できる。</li>
+<li><code>connect</code> が接続集合の大きさ k ごとに足す k 本の式と、<code>flow</code> の符号を説明できる。</li>
+<li><code>RCComponents</code> の 23 本を、部品の式 16 本と接続の式 7 本に分けて数えられる。</li>
+</ul>
+<p>前提は <a href="03-language.html">03</a> の数え方。時間は 60 分。次は <a href="05-numerics.html">05</a> です。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 因果と非因果、potential と flow"><h2>原理: 因果と非因果、potential と flow</h2><p>03 章の <code>C*der(v)=(V-v)/R</code> は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。向きを先に決めるブロック線図（因果）は <a href="06-design.html">06</a> です。</p>
+<p>部品はコネクタ（端子）でつなぎ、その変数は 2 種類です [190]。</p>
+<ul>
+<li>potential 変数（<code>flow</code> の無い変数）: つなぐと等しくなります。電位、温度、圧力です。</li>
+<li><code>flow</code> 変数: つなぐと和が 0 です。電流、熱流量、質量流量で、部品に流れ込む向きを正とします。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>コネクタ</th>
+<th>potential</th>
+<th>flow</th>
+<th>出典</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pin</code>（電気）</td>
+<td><code>v</code>（電位、V）</td>
+<td><code>i</code>（電流、A）</td>
+<td>[192]</td>
+</tr>
+<tr>
+<td><code>HeatPort</code>（熱）</td>
+<td><code>T</code>（温度、K）</td>
+<td><code>Q_flow</code>（熱流量、W）</td>
+<td>[193]</td>
+</tr>
+<tr>
+<td><code>FluidPort</code>（流体）</td>
+<td><code>p</code>（圧力、Pa）</td>
+<td><code>m_flow</code>（質量流量、kg/s）</td>
+<td>[194]</td>
+</tr>
+</tbody>
+</table>
+<p>端子には potential と <code>flow</code> が 1 つずつ組になります（仕様 9.3.1 節）[190]。03 章の「k 本」はこの組から決まります。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認: connect が足す式"><h2>式の導出と単位の確認: connect が足す式</h2><p><code>connect</code> でつながった端子の集まりが接続集合で、大きさ k の集合は次の k 本の式を足します [190]。</p>
+<ol>
+<li>potential 変数は a1 = a2 = … = ak の等号 k-1 本です。</li>
+<li><code>flow</code> 変数は z1 + z2 + … + zk = 0 の 1 本です。符号は、同じ階層の端子が +1、外側の端子が -1 です。</li>
+<li>端子 a・b・c なら、<code>a.v=b.v</code>、<code>b.v=c.v</code>、<code>a.i+b.i+c.i=0</code> の 3 本です（説明用で未実行）。</li>
+</ol>
+<p>単位は、和や等号で結ぶ項どうしが同じです。<code>Pin</code> は A、<code>HeatPort</code> は W、<code>FluidPort</code> は kg/s どうしの和です。</p>
+<p>熱の部品版 <code>HeatCapacityComponents</code> の式をたどると、03 章の <code>HeatCapacity</code> の 1 本に戻ります。使う式は <code>Q_flow = G*dT</code>、<code>port_b.Q_flow = -Q_flow</code>、<code>C*der(T) = port.Q_flow</code> です [193]。</p>
+<pre><code class="language-text">conductor.port_a.T = TOut                      ambient との接続と port.T = T
+conductor.port_b.T = capacity.port.T = T       接続（potential の等号）
+conductor.port_b.Q_flow = -G*(TOut - T)        Q_flow = G*dT と port_b.Q_flow = -Q_flow
+capacity.port.Q_flow = G*(TOut - T)            接続（flow の和が 0）
+C*der(T) = G*(TOut - T)                        HeatCapacitor の式。03 章の HeatCapacity と同じ
 </code></pre>
-<p>図で同じ接続点の電位が等しく、流入を正と定めた電流の和がゼロです。符号規約を変えると各項の符号も変わります。</p>
-</section><section class="slide" id="slide-4" aria-label="小さな例"><h2>小さな例</h2><p>3端子なら <code>a.v=b.v</code>、<code>b.v=c.v</code> と <code>a.i+b.i+c.i=0</code> が接続から生じます。電位に二つの独立な等式、電流に一つの保存式です。[1]</p>
-</section><section class="slide" id="slide-5" aria-label="streamの役割"><h2>streamの役割</h2><p>流体の流向が反転すると、運ばれる比エンタルピーなどの上流側も変わります。streamはそのような流れに伴う量を接続するための仕組みです。[1] flowと同じ単純な和では表しません。</p>
-</section><section class="slide" id="slide-6" aria-label="方程式数を数える"><h2>方程式数を数える</h2><p>未知数が式より多ければ自由度が残り、少なければ矛盾の可能性があります。ただし数が同じでも式が独立とは限りません。まず境界条件と基準電位を点検します。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と予測"><h2>実行と予測</h2><p><a href="../../src/Modelica/ModelicaLearningJP/package.mo">FluidCircuit</a>は二つの圧力境界を管につなぎます。MSLとOpenModelicaがある環境で実行した場合、高圧側から低圧側への流れを予想します。CI（OpenModelica 1.27.2、S012）で実行済みで、結果は第9章に書きました。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>構造特異の診断では未接続端子や基準値の欠落を調べます。<a href="../../book/exercises/04.md">演習04</a>で独立式を数え、解答を確認します。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。説明は言語仕様3.6、例はMSL 4.0.0を想定し、ツール互換性はOpenModelica 1.27.2のCI（2026-11-08、S012）で8モデルの検査と実行を確かめました（他のツールは未実行です）。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>流体の二端子で符号を追う</h3>
-<p>各部品<strong>への流入を正</strong>とする同一階層の2端子a,bなら、<code>a.p=b.p</code> [Pa]、<code>a.m_flow+b.m_flow=0</code> [kg/s]。例えばaが -0.2、bが +0.2 kg/sなら、aから接続点へ出た流体がbに入ります。<code>a.h_outflow=100000</code>、<code>b.h_outflow=300000</code> [J/kg] なら、bへの流入エンタルピー <code>inStream(b.h_outflow)</code> は100000 J/kgで、bに入るエネルギーは <code>b.m_flow*actualStream(b.h_outflow)=20000 W</code>。反転時は上流が入れ替わります。<code>h_outflow</code> は実際の流向にかかわらず「その部品から出ると仮定した値」で、単なる流量保存和ではありません。多端子では混合、ゼロ流量近傍では特別な扱いが必要です。階層を跨ぐoutside connectorのflow符号は上記の単純な式と異なるため仕様を参照します。<a href="https://specification.modelica.org/maint/3.6/stream-connectors.html">一次資料 Stream Connectors §15</a>（2026-11-05 UTC取得）。</p>
+<p>右辺の G×(TOut-T) は W/K×K、左辺の C×der(T) は J/K×K/s で、どちらも W です。</p>
+</section><section class="slide" id="slide-4" aria-label="stream と因果のブロック"><h2>stream と因果のブロック</h2><p>流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を <code>stream</code> 変数（<code>FluidPort</code> の <code>h_outflow</code>）で表します [191]。読み方は <a href="09-fluid-media.html">09</a> で、ここは名前だけです。<code>input</code>・<code>output</code> の <code>block</code> は <a href="06-design.html">06</a> です。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 1: RCComponents の 23 本の内訳"><h2>数値例 1: RCComponents の 23 本の内訳</h2><p><code>RCComponents</code>（<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a>）は、MSL の部品を <code>connect</code> でつないだ model です。</p>
+<pre><code class="language-modelica">  model RCComponents &quot;MSL electrical components; compare with RC&quot;
+    Modelica.Electrical.Analog.Sources.ConstantVoltage source(V=1);
+    Modelica.Electrical.Analog.Basic.Resistor resistor(R=1);
+    Modelica.Electrical.Analog.Basic.Capacitor capacitor(C=1, v(start=0, fixed=true));
+    Modelica.Electrical.Analog.Basic.Ground ground;
+  equation
+    connect(source.p, resistor.p);
+    connect(resistor.n, capacitor.p);
+    connect(capacitor.n, source.n);
+    connect(source.n, ground.p);
+    annotation(experiment(StopTime=5));
+  end RCComponents;
+</code></pre>
+<p>部品の式は MSL のソースから数えました [192]。<code>OnePort</code> の <code>v = p.v - n.v</code>、<code>0 = p.i + n.i</code>、<code>i = p.i</code> の 3 本を、<code>source</code>・<code>resistor</code>・<code>capacitor</code> が引き継ぎます。<code>Resistor</code> は熱の端子を使わないので、<code>T_heatPort = T</code> を含む 4 本を足します。</p>
+<table>
+<thead>
+<tr>
+<th>部品</th>
+<th>変数</th>
+<th>式</th>
+<th>式の中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>source</td>
+<td>6</td>
+<td>4</td>
+<td>OnePort の 3 本と <code>v = V</code></td>
+</tr>
+<tr>
+<td>resistor</td>
+<td>9</td>
+<td>7</td>
+<td>OnePort の 3 本と、<code>T_heatPort = T</code>・<code>R_actual = R*(...)</code>・<code>v = R_actual*i</code>・<code>LossPower = v*i</code></td>
+</tr>
+<tr>
+<td>capacitor</td>
+<td>6</td>
+<td>4</td>
+<td>OnePort の 3 本と <code>i = C*der(v)</code></td>
+</tr>
+<tr>
+<td>ground</td>
+<td>2</td>
+<td>1</td>
+<td><code>p.v = 0</code></td>
+</tr>
+<tr>
+<td>部品の合計</td>
+<td>23</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td>connect</td>
+<td>0</td>
+<td>7</td>
+<td>接続集合 2・2・3 で 2+2+3</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>23</td>
+<td>23</td>
+<td>CI の checkModel の印字と同じ</td>
+</tr>
+</tbody>
+</table>
+<p>大きさ 3 の集合（capacitor.n・source.n・ground.p）は、電位の等号 2 本と <code>capacitor.n.i + source.n.i + ground.p.i = 0</code> の 3 本です。<code>ground</code> の <code>p.v = 0</code> が電位の基準です。変数は 6+9+6+2 = 23、式は 16+7 = 23 で、印字と合います（CI、run 46891730483）。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 2: 熱の部品版 HeatCapacityComponents の 12 本"><h2>数値例 2: 熱の部品版 HeatCapacityComponents の 12 本</h2><p><code>HeatCapacityComponents</code> は、03 章の <code>HeatCapacity</code> を 3 つの部品でつないだ model です（<code>package.mo</code> から）。</p>
+<pre><code class="language-modelica">  equation
+    connect(ambient.port, conductor.port_a);
+    connect(conductor.port_b, capacity.port);
+</code></pre>
+<p>接続集合は 2 つで、どちらも大きさ 2、式は 2+2 = 4 本です。部品の式 8 本と合わせて 12 本、変数は 12 です（CI、run 46891730483）。</p>
+<table>
+<thead>
+<tr>
+<th>部品</th>
+<th>変数</th>
+<th>式</th>
+<th>式の中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ambient</td>
+<td>2</td>
+<td>1</td>
+<td><code>port.T = T</code></td>
+</tr>
+<tr>
+<td>conductor</td>
+<td>6</td>
+<td>4</td>
+<td>Element1D の 3 本と <code>Q_flow = G*dT</code></td>
+</tr>
+<tr>
+<td>capacity</td>
+<td>4</td>
+<td>3</td>
+<td><code>T = port.T</code>・<code>der_T = der(T)</code>・<code>C*der(T) = port.Q_flow</code></td>
+</tr>
+<tr>
+<td>部品の合計</td>
+<td>12</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>connect</td>
+<td>0</td>
+<td>4</td>
+<td>接続集合 2・2 で 2+2</td>
+</tr>
+<tr>
+<td>全体</td>
+<td>12</td>
+<td>12</td>
+<td>CI の checkModel の印字と同じ</td>
+</tr>
+</tbody>
+</table>
+<p>符号を初期値で確かめます。T=283.15 K、TOut=293.15 K、G=10 W/K なら、通る熱は 10×10 = 100 W です。<code>conductor.port_a.Q_flow</code> は +100 W（部品に入る）、<code>conductor.port_b.Q_flow</code> は -100 W、<code>capacity.port.Q_flow</code> は +100 W、<code>ambient.port.Q_flow</code> は -100 W で、集合ごとの和は 0 です。C=1000 J/K なので der(T) = 100/1000 = 0.1 K/s です（手計算）。</p>
+</section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  A[source.p] --- J1((&quot;k = 2&quot;))
+  B[resistor.p] --- J1
+  C[resistor.n] --- J2((&quot;k = 2&quot;))
+  D[capacitor.p] --- J2
+  E[capacitor.n] --- J3((&quot;k = 3&quot;))
+  F[source.n] --- J3
+  G[ground.p] --- J3
+</code></pre>
+<p>丸が接続集合で、数字が大きさ k です。式は 2+2+3 = 7 本です。<code>connect</code> は 4 本ですが、<code>source.n</code> が 2 本に出るので、集合は 3 つにまとまります。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Modelica/model_counts.py
+python3 -m unittest tests.test_ch04_connection_equations -v
+omc src/Modelica/ModelicaLearningJP/check.mos
+</code></pre>
+<p>1 本目は接続集合の大きさと接続の式の数を出します。2 本目は本文の表と演習の答えの照合です。3 本目は OpenModelica が要り、<code>has N equation(s) and N variable(s)</code> を印字します。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。内訳は表と<a href="../../book/figures/explainers/ch04-connection-equations.html">図解</a>にあります。</p>
+<table>
+<thead>
+<tr>
+<th>確かめること</th>
+<th>期待</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_counts.py</code> の接続の式</td>
+<td><code>RCComponents</code> は <code>[2, 2, 3]</code> と 7、<code>HeatCapacityComponents</code> は <code>[2, 2]</code> と 4</td>
+<td>手元で実行（Python、正規表現）</td>
+</tr>
+<tr>
+<td>部品の式の内訳</td>
+<td><code>RCComponents</code> は 16 本、<code>HeatCapacityComponents</code> は 8 本</td>
+<td>MSL のソースを読んで数えた。試験は表の足し算だけを見る</td>
+</tr>
+<tr>
+<td>checkModel の印字</td>
+<td>23 と 23、12 と 12</td>
+<td>CI の既存の記録（run 46891730483）</td>
+</tr>
+<tr>
+<td>3 端子の式、基準電位の無い model</td>
+<td>本文と演習の説明用</td>
+<td>未実行</td>
+</tr>
+</tbody>
+</table>
+<p>内訳の合計は CI の印字と合います。ただし 1 本ずつの中身は印字ではなく、誤りが打ち消し合えば合計では見つかりません。</p>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>症状: 熱が逆向きに流れる。原因: <code>Q_flow</code> を「出る向きが正」と読んだ。確認: <code>HeatPort</code> の <code>Q_flow</code> は部品に入る向きが正で、<code>port_b.Q_flow = -Q_flow</code> は負です [193]。</li>
+<li>症状: 式の数が合わない。原因: <code>connect</code> の本数で数えた。確認: 端子を集合にまとめ、大きさ k ごとに k 本で数える（<code>model_counts.py</code>）。</li>
+<li>症状: 数は合うのに解けない。原因: <code>ground</code> のような基準が無く、電位が決まらない。<code>RCComponents</code> から外すと 21 変数と 21 本で合います（説明用で未実行）。確認: <code>p.v = 0</code> のような基準の式があるか。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/04.md">演習 04</a> の「接続集合」「符号と数」「基準電位」「誤りの指摘」と発展問題。</p>
+<p>図解は <a href="../../book/figures/explainers/ch04-connection-equations.html">ch04-connection-equations.html</a>、ノートは <code>src/marimo/ch04_connection_equations.py</code>。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>potential は等しく、<code>flow</code> は和が 0 で、部品に入る向きが正です。</li>
+<li>大きさ k の集合は k 本を足します。<code>RCComponents</code> は 16+7 = 23 本、<code>HeatCapacityComponents</code> は 8+4 = 12 本です。</li>
+<li>部品版の式は 03 章の <code>HeatCapacity</code> の 1 本に戻ります。</li>
+</ul>
+<p>次は <a href="05-numerics.html">05</a> です。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om・4.1.0+maint.om と同じ内容でした。CI は 4.1.0 を代用します（03 章）。</li>
+<li>範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
+<li>【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。</li>
+<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（2026-12-02 UTC）。</li>
+<li>[190] <a href="https://specification.modelica.org/maint/3.6/connectors-and-connections.html">Connectors and Connections</a>（2026-12-02 UTC。本文を取得。9.1〜9.3）。</li>
+<li>[191] <a href="https://specification.modelica.org/maint/3.6/stream-connectors.html">Stream Connectors</a>（同。15 章）。</li>
+<li>[192] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Electrical/Analog（同。<code>Interfaces</code>・<code>Basic</code>・<code>Sources</code> の 8 ファイルを raw で取得）。</li>
+<li>[193] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Thermal/HeatTransfer（同。<code>Interfaces</code>・<code>Sources</code>・<code>Components</code> の 5 ファイル）。</li>
+<li>[194] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Interfaces.mo（同。<code>FluidPort</code>）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="03-language.html">前の章</a> <a href="05-numerics.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

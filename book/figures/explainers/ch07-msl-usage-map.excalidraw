@@ -1,0 +1,382 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 30,
+   "y": 24,
+   "width": 920,
+   "height": 35,
+   "text": "部品は 4 つの手順で探す",
+   "originalText": "部品は 4 つの手順で探す",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 30,
+   "y": 76,
+   "width": 920,
+   "height": 25,
+   "text": "領域を決め、見本を見て、コネクタで絞り、extends で端子の出どころを確かめる",
+   "originalText": "領域を決め、見本を見て、コネクタで絞り、extends で端子の出どころを確かめる",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a_box",
+   "type": "rectangle",
+   "x": 30,
+   "y": 130,
+   "width": 220,
+   "height": 190,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "a_name",
+   "type": "text",
+   "x": 30,
+   "y": 142,
+   "width": 220,
+   "height": 30,
+   "text": "① 木をたどる",
+   "originalText": "① 木をたどる",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a_body",
+   "type": "text",
+   "x": 30,
+   "y": 182,
+   "width": 220,
+   "height": 120,
+   "text": "領域から種類へ\nThermal.HeatTransfer\n→ Components\n→ Sources",
+   "originalText": "領域から種類へ\nThermal.HeatTransfer\n→ Components\n→ Sources",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b_box",
+   "type": "rectangle",
+   "x": 270,
+   "y": 130,
+   "width": 220,
+   "height": 190,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b_name",
+   "type": "text",
+   "x": 270,
+   "y": 142,
+   "width": 220,
+   "height": 30,
+   "text": "② Examples",
+   "originalText": "② Examples",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b_body",
+   "type": "text",
+   "x": 270,
+   "y": 182,
+   "width": 220,
+   "height": 120,
+   "text": "各領域に Examples\n使い方の見本\n中身は【未確認】",
+   "originalText": "各領域に Examples\n使い方の見本\n中身は【未確認】",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "c_box",
+   "type": "rectangle",
+   "x": 510,
+   "y": 130,
+   "width": 220,
+   "height": 190,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "c_name",
+   "type": "text",
+   "x": 510,
+   "y": 142,
+   "width": 220,
+   "height": 30,
+   "text": "③ コネクタで絞る",
+   "originalText": "③ コネクタで絞る",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "c_body",
+   "type": "text",
+   "x": 510,
+   "y": 182,
+   "width": 220,
+   "height": 120,
+   "text": "熱: HeatPort\n電気: Pin\n並進: Flange\n流体: FluidPort",
+   "originalText": "熱: HeatPort\n電気: Pin\n並進: Flange\n流体: FluidPort",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "d_box",
+   "type": "rectangle",
+   "x": 750,
+   "y": 130,
+   "width": 220,
+   "height": 190,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "d_name",
+   "type": "text",
+   "x": 750,
+   "y": 142,
+   "width": 220,
+   "height": 30,
+   "text": "④ extends",
+   "originalText": "④ extends",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "d_body",
+   "type": "text",
+   "x": 750,
+   "y": 182,
+   "width": 220,
+   "height": 120,
+   "text": "端子は継承元にある\nElement1D が\nport_a, port_b を持つ",
+   "originalText": "端子は継承元にある\nElement1D が\nport_a, port_b を持つ",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "arr0",
+   "type": "arrow",
+   "x": 250,
+   "y": 225,
+   "width": 20,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "arr1",
+   "type": "arrow",
+   "x": 490,
+   "y": 225,
+   "width": 20,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "arr2",
+   "type": "arrow",
+   "x": 730,
+   "y": 225,
+   "width": 20,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "ex_box",
+   "type": "rectangle",
+   "x": 30,
+   "y": 360,
+   "width": 940,
+   "height": 110,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "ex1",
+   "type": "text",
+   "x": 30,
+   "y": 372,
+   "width": 940,
+   "height": 30,
+   "text": "例: Thermal.HeatTransfer.Components.ThermalConductor",
+   "originalText": "例: Thermal.HeatTransfer.Components.ThermalConductor",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "ex2",
+   "type": "text",
+   "x": 30,
+   "y": 414,
+   "width": 940,
+   "height": 40,
+   "text": "extends Interfaces.Element1D  →  port_a: HeatPort_a、port_b: HeatPort_b",
+   "originalText": "extends Interfaces.Element1D  →  port_a: HeatPort_a、port_b: HeatPort_b",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 30,
+   "y": 490,
+   "width": 940,
+   "height": 28,
+   "text": "この教材が引くのは、17 のパッケージのうち 5 つ、15 クラス。端子は配布元 v4.1.0 のソースの宣言",
+   "originalText": "この教材が引くのは、17 のパッケージのうち 5 つ、15 クラス。端子は配布元 v4.1.0 のソースの宣言",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

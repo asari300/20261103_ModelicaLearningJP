@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>MSL は 17 のパッケージ、この教材が引くのは 5 つ</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--accent); }
+.link { stroke: var(--accent); stroke-width: 2; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.ve-table td, .ve-table th { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">07 Modelica Standard Libraryの地図：最上位のパッケージと、この教材の使い方</p>
+    <h1>MSL は 17 のパッケージ。この教材の package.mo が引くのは 5 つ、15 クラス</h1>
+    <p class="lead">電気・機械・熱・流体の部品は、領域ごとのコネクタ（Pin・Flange・HeatPort・FluidPort）でつながる。Blocks と Units は 0 件。要求した版は 4.0.0 だが、CI が読み込んだのは 4.1.0。</p>
+  </header>
+
+  <figure id="fig-map">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 316" aria-label="領域と、つなぐコネクタと、部品を使う model の対応。Electrical は 4 クラスで Pin、RCComponents。Mechanics は 4 クラスで Flange、SpringMassComponents。Thermal は 3 クラスで HeatPort、HeatCapacityComponents。Fluid は 3 クラスで FluidPort、FluidCircuit。Media は 1 クラスで Medium として FluidCircuit に渡す。">
+      <text class="ve-tag" x="10" y="20">領域とクラス数</text>
+      <text class="ve-tag" x="174" y="20">つなぐ型</text>
+      <path class="guide" d="M10 30H310"/>
+      <circle class="dot" cx="16" cy="58" r="6"/>
+      <text class="ve-tag key" x="30" y="63">Electrical 4</text>
+      <path class="link" d="M142 58H166"/>
+      <text class="ve-tag" x="174" y="63">Pin</text>
+      <text class="ve-tag" x="30" y="81">RCComponents</text>
+      <circle class="dot" cx="16" cy="118" r="6"/>
+      <text class="ve-tag key" x="30" y="123">Mechanics 4</text>
+      <path class="link" d="M142 118H166"/>
+      <text class="ve-tag" x="174" y="123">Flange</text>
+      <text class="ve-tag" x="30" y="141">SpringMassComponents</text>
+      <circle class="dot" cx="16" cy="178" r="6"/>
+      <text class="ve-tag key" x="30" y="183">Thermal 3</text>
+      <path class="link" d="M142 178H166"/>
+      <text class="ve-tag" x="174" y="183">HeatPort</text>
+      <text class="ve-tag" x="30" y="201">HeatCapacityComponents</text>
+      <circle class="dot" cx="16" cy="238" r="6"/>
+      <text class="ve-tag key" x="30" y="243">Fluid 3</text>
+      <path class="link" d="M142 238H166"/>
+      <text class="ve-tag" x="174" y="243">FluidPort</text>
+      <text class="ve-tag" x="30" y="261">FluidCircuit</text>
+      <text class="ve-tag" x="10" y="288">Media 1 は Medium として</text>
+      <text class="ve-tag" x="10" y="306">FluidCircuit に渡す</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>左が領域と、<code>package.mo</code> が引く異なるクラスの数、右が端子の型の種類、下の行が部品をつなぐ model。端子の型は配布元（v4.1.0）のソースを手で読んだもの。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">引くクラスの数</p>
+    <h2>異なるクラス 15、使用 16。最上位ごとに 4・4・3・3・1</h2>
+    <figure id="fig-bars">
+      <div class="frame">
+        <ve-bars max="4" label="package.mo が引く MSL のクラス数。Electrical 4、Mechanics 4、Fluid 3、Thermal 3、Media 1。Blocks、Units、Math は 0"><ve-bar value="4">電気</ve-bar><ve-bar value="4">機械</ve-bar><ve-bar value="3">流体</ve-bar><ve-bar value="3">熱</ve-bar><ve-bar value="1" hot>媒体</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>電気は Electrical、機械は Mechanics、流体は Fluid、熱は Thermal、媒体は Media。Boundary_pT を source と sink で 2 回宣言するので、使用は 16。RC・SpringMass・HeatCapacity・RoomControl は MSL を引かない。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">異なるクラス</span><span class="val">15<span class="unit">個</span></span></div>
+      <div class="kpi"><span class="ve-label">使用</span><span class="val">16<span class="unit">回</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">版の事実</p>
+    <h2>要求した版と、読み込まれた版は別</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>何</th><th>版</th></tr></thead>
+      <tbody>
+        <tr><td>package.mo の uses、check.mos と verify.mos の loadModel</td><td>4.0.0（要求）</td></tr>
+        <tr><td>CI のログの通知（run 46892562086）</td><td>4.0.0 を要求、4.1.0 を使う</td></tr>
+        <tr><td>手元の omc 1.27.2 の getVersion</td><td>"4.1.0"</td></tr>
+        <tr><td>配布元の現行</td><td>v4.1.0（2025-05-23）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数は、字面の数え方と CI のログだけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>15 クラス、16 使用、4・4・3・3・1</td><td>手元で実行（Python、正規表現）</td></tr>
+        <tr><td>読み込まれた版 4.1.0</td><td>CI のログの通知。手元の omc でも同じ</td></tr>
+        <tr><td>checkModel の 23・23・12・72</td><td>CI の既存の記録（run 46892562086）</td></tr>
+        <tr><td>端子の型</td><td>配布元のソースを手で読んだ。機械の照合は無い</td></tr>
+        <tr><td>23 の内訳、Examples の中身</td><td>【未確認】</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>部品を探す 4 つの手順を 1 枚で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch07-msl-usage-map-diagram.svg" width="988" height="542" alt="部品の探し方の 4 つの手順。木をたどる、Examples を見る、コネクタの型で絞る、extends をたどる。例は ThermalConductor が Element1D から port_a と port_b を受ける">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch07-msl-usage-map.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/07-msl.md">Modelica Standard Libraryの地図</a>。演習: <a href="../../exercises/07.md">演習 07</a>。ノート: <code>src/marimo/ch07_msl_usage_map.py</code>。数値は本文と <code>src/Modelica/msl_usage.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
