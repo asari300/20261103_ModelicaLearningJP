@@ -4,6 +4,7 @@
 
 | ファイル | 章 |
 | --- | --- |
+| [ch01_learning_path.py](ch01_learning_path.py) | [01 Modelicaの全体像と学習経路](../../book/chapters/01-learning-path.md)（実行できる `.mo` が無い章。ノートの開き方とボタンの意味を最初の 1 枚で説明。RC の `.mo` は 05 章） |
 | [ch05_euler_stability.py](ch05_euler_stability.py) | [05 ODE・DAEと数値計算](../../book/chapters/05-numerics.md)（`.mo` の `RC` を実行する。CI の記録 2.72e-6 V と照合） |
 | [ch08_spring_heat_balance.py](ch08_spring_heat_balance.py) | [08 RC・ばね質点・熱容量を比べる](../../book/chapters/08-basic-models.md)（`.mo` の `SpringMass` と `HeatCapacity` を実行する。CI の記録 1.19e-5 m・3.58e-4 K と照合） |
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |

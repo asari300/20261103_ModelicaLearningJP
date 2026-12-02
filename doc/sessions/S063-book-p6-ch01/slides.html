@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S063 book-p6-ch01 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S063 book-p6-ch01">
+
+<section class="slide" id="S01">
+  <span class="tag">S063 · 2026-12-02 · 本編 P6</span>
+  <h1>01 章を、最初の 1 枚の図の読み方と学習経路の地図の章に組み直した</h1>
+  <p class="lead">入口の章で、図の軸と単位を読み、自分のコースと次に開く章を決められるようにした</p>
+  <div class="big">青が陽 Euler、赤が解析解。最大の差 <b>0.00371 V</b> は図の縦で約 <b>0.7 px</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P6 の 01 章の分</h1>
+  <ul>
+    <li>本文を 9 から 13 の H2 に。<code>data/basics/basics.svg</code> を埋め込み、青が Euler・赤が解析解と読み方を書く</li>
+    <li>3 つのコースと、組み直した 7 章の図解・ノートの地図。ノートの開き方とボタンの意味</li>
+    <li>演習 01 を 5 問と発展 1 問に。marimo ノートと図解 HTML・Excalidraw を 1 組。新しい図のモジュールは作らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>新しい数値を作らず、05 章と役割を分ける</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>01 と 05 の役割</td><td>01 は図の読み方、05 は誤差と刻み</td><td>同じ図の説明が二重にならない</td></tr>
+    <tr><td>数値</td><td><code>basics.csv</code> の 1 秒の行と 05 章と同じ値だけ</td><td>計画の「新しい数値を作らない」</td></tr>
+    <tr><td>図のモジュール</td><td>作らない</td><td>試験は組み直した章に求めず、<code>fig_numerics.py</code> は S062 が編集中</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>、05 章のノートへ）</td><td>同じ RC の二重の照合になる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>最初の図の数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>行数（0〜5 s、dt = 0.02 s）</td><td>251</td></tr>
+    <tr><td>t = 1 s の Euler と解析解</td><td>0.63583 V と 0.63212 V（差 0.00371 V）</td></tr>
+    <tr><td>図の縦の長さ（1 V = 180 px）</td><td>約 0.7 px。線の太さより小さい</td></tr>
+    <tr><td>区分</td><td>Python の計算（手元で実行）。OpenModelica の結果ではない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="最初の図を読み、コースを選び、図解とノートを開く流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">最初の図を読む</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">コースを選ぶ</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">図解とノートを開く</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>08 章（S062）と 36 章（S061）が組み直されたら、01 章の章の地図の表と図解に足す</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+    <li>CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
