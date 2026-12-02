@@ -44,7 +44,7 @@
 - 手元で実行: `python3 -m unittest tests.test_marimo_notebooks tests.test_check_docs` 22 件 OK（このセッションで足したのは 4 件）。`check_docs.py` はデッキ・図解とも NG なし。
 - 未実行: `mise run check` の全体、`marimo:check`（指示により CI で見る）、CI 全体、`explainers:check` の CI（作らない）。
 - CPU: すべて実行の前に idle を見た（`top -bn1 | sed -n 3p`、idle 40% 未満なら 60 秒待ち、最大 15 回）。例外が 2 回ある。`npm ci`（idle 0%）と `render.mjs --lint`（idle 0.3%）は、idle を見たのと同じコマンドの中で、結果を待たずに実行してしまった。以後は待つスクリプトを前に置いた。マシンは他のセッションの負荷で idle が 40% を下回り続け、待ちが数十分あった。
-- S053 の CI は run 46846018446（main c085eaf）、結果は【親が記入】。
+- S053 の CI は run 46846018446（main c085eaf）、結果は 13 ジョブすべて成功（2026-12-02、親が `gh run view` で確認。`marimo` ジョブと `openmodelica` の notebook の step を初めて CI に通した）。
 
 ## 残したこと
 
