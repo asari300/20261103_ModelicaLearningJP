@@ -66,14 +66,16 @@ flowchart LR
 | [08](08-basic-models.md) | RC・ばね質点・熱容量の対応とエネルギー収支 | [図解](../figures/explainers/ch08-spring-heat-balance.html) | `src/marimo/ch08_spring_heat_balance.py` |
 | [09](09-fluid-media.md) | 配管の圧力損失と流量 | [図解](../figures/explainers/ch09-pipe-flow.html) | `src/marimo/ch09_pipe_flow.py` |
 | [10](10-building-thermal.md) | 一室の熱と室温制御 | [図解](../figures/explainers/ch10-room-control.html) | `src/marimo/ch10_room_control.py` |
+| [11](11-buildings.md) | 熱輸送と配管の遅れ、Buildings の依存の読み方 | [図解](../figures/explainers/ch11-pipe-heat-transport.html) | `src/marimo/ch11_pipe_heat_transport.py` |
 | [14](14-clara.md) | 蒸気サイクルの収支 | [図解](../figures/explainers/ch14-rankine-balance.html) | `src/marimo/ch14_rankine_balance.py` |
 | [15](15-vclib.md) | ヒートポンプの COP | [図解](../figures/explainers/ch15-heat-pump-cop.html) | `src/marimo/ch15_heat_pump_cop.py` |
 | [28](28-controls.md) | PID・オンオフ・MPC の比較 | [図解](../figures/explainers/ch28-controls-step.html) | `src/marimo/ch28_controls_step.py` |
+| [29](29-modbus.md) | Modbus のレジスタの符号化と FC03 のフレーム | [図解](../figures/explainers/ch29-register-encoding.html) | `src/marimo/ch29_register_encoding.py` |
 | [32](32-integration.md) | シミュレーション時刻と壁時計、信号の鮮度 | [図解](../figures/explainers/ch32-integration-clock.html) | `src/marimo/ch32_integration_clock.py` |
 | [33](33-validation.md) | 利得の推定と 1R1C の同定 | [図解](../figures/explainers/ch33-identification.html) | `src/marimo/ch33_identification.py` |
 | [36](36-integrated-hvac.md) | 一室の熱収支、熱抵抗の掃引、3 方式の比較 | [図解](../figures/explainers/ch36-capstone-sweep.html) | `src/marimo/ch36_capstone_sweep.py` |
 
-表の 10 章（05・08・09・10・14・15・28・32・33・36）が組み直し済みです。ほかの章は旧版のままで、順に組み直します。
+表の 12 章（05・08・09・10・11・14・15・28・29・32・33・36）が組み直し済みです。ほかの章は旧版のままで、順に組み直します。
 
 ## 実行
 
