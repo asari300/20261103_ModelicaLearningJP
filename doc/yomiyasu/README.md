@@ -55,3 +55,4 @@
 | [S076-ch17](2026-12-02-S076-ch17.md) | `book/chapters/17-other-domains.md`、`book/exercises/17-other-domains.md` | 4 件（章。読点を外した 4 件） |
 | [S074-ch21](2026-12-02-S074-ch21.md) | `book/chapters/21-fmu-export.md`、`book/exercises/21-fmu-export.md` | 3 件（章 2 件、演習 1 件。読点を外した 3 件） |
 | [S078-ch20](2026-12-02-S078-ch20.md) | `book/chapters/20-fmi.md`、`book/exercises/20-fmi.md` | 6 件（章 4、演習 2。読点を外した 6 件） |
+| [S077-ch22](2026-12-02-S077-ch22.md) | `book/chapters/22-python-fmu.md`、`book/exercises/22-python-fmu.md` | 10 件（章 6、演習 4。読点を外した 10 件） |
