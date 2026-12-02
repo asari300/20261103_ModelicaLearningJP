@@ -1,6 +1,6 @@
 {
-  "git_base": "9b5f3115df6cda9ec53fb5b5953df9f296ce9f30",
-  "created_utc": "2026-12-02T20:08:51.480866+00:00",
+  "git_base": "a7802dc7406e51fe8ff22e855ea113aced6f135f",
+  "created_utc": "2026-12-02T20:07:25.540170+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 110076,
-      "sha256": "27827ff0678dc0087dd6cdf8f37092e030a8f50d9458d756cc23372762cfe1d8"
+      "size": 109949,
+      "sha256": "2cb0dedcbe88d56d3ecf4a8b833c5bc65e5c708ff8ac672b631a3b3b643dd0bd"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 64452,
-      "sha256": "6f662cc8f841e1d5d7d596a870bc4ea05f8a05c3b7fcf0a0fd060c110c1116ca"
+      "size": 64475,
+      "sha256": "59fcd469f599bf2529476fc42450aede823d882f47362644a215cb593d4df70f"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3368,14 +3368,14 @@
       "sha256": "7b690aeb06f6b1ff5cb7a47175bbb730392281618c3bbaaa2d545c2b2414bb99"
     },
     {
-      "path": "doc/sessions/S098-book-review-b/slides.html",
-      "size": 4573,
-      "sha256": "e8573add61043c567ebe49b922a8cd850854f057557d2e08df3a9a248749541b"
+      "path": "doc/sessions/S097-book-review-a/slides.html",
+      "size": 3554,
+      "sha256": "f749eba6d35e01701a2f3ab617f3494dc6d56ce0e25a1b80cac227913f235903"
     },
     {
-      "path": "doc/sessions/S098-book-review-b/\u89e3\u8aac\u66f8.md",
-      "size": 4398,
-      "sha256": "fca9585dd363da9db6fdb93c7c6e19cc8d1267f50d2ea42853fb07a8abd55d6a"
+      "path": "doc/sessions/S097-book-review-a/\u89e3\u8aac\u66f8.md",
+      "size": 4875,
+      "sha256": "5cb7c2003bcce552c82860129e076472059a386d9d99e9b45698c667605f6510"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -3643,9 +3643,9 @@
       "sha256": "c5282bdd6f49f26da4d365785d51da3c09fa38a0ee31c663c0668766fc5c4dd6"
     },
     {
-      "path": "log/review/2026-12-03-s098-book-review-b.md",
-      "size": 35076,
-      "sha256": "746b7e173a3ee2b79d9608f9b9fb6ce7c159c5b514709c52b52596a80b3467bc"
+      "path": "log/review/2026-12-03-s097-book-review-a.md",
+      "size": 29082,
+      "sha256": "53821a989dfd209eb612d2b288b7de8e0ca58eb5e8753c563c3f41184830b278"
     },
     {
       "path": "log/review/_TEMPLATE.md",
@@ -3659,8 +3659,8 @@
     },
     {
       "path": "log/sessions/2026-11-09-ef94b6db-efd3-4859-815a-bd7900b21335.md",
-      "size": 1355655,
-      "sha256": "d5b700705d6edbe210c017865cebb336ac533c69e7a5b8436dc346438c82789c"
+      "size": 1361958,
+      "sha256": "6f17a1b77bef1eba43a1b3f35f574f7810ad4fb1fbe24160142e07394537354d"
     },
     {
       "path": "log/work/2026-11-08-s001-rebuild-plan.md",
@@ -4138,9 +4138,9 @@
       "sha256": "5435301fd7f45d0a21a8b678c1b0763169a9d59c6a24914ee1f9e69921f286eb"
     },
     {
-      "path": "log/work/2026-12-03-s098-book-review-b.md",
-      "size": 2900,
-      "sha256": "e2c8fbb98adba5e64abad1d07505cac261bd087b568c2387dcf2c958bc76dd00"
+      "path": "log/work/2026-12-03-s097-book-review-a.md",
+      "size": 3381,
+      "sha256": "b38e2b80830fa26b6dad3337fa4d1f5b487b7abbb9c95df575725ce994e98ab4"
     },
     {
       "path": "log/work/_TEMPLATE.md",

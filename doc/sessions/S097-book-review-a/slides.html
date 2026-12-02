@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S097 book-review-a — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S097 book-review-a">
+
+<section class="slide" id="S01">
+  <span class="tag">S097 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>前半 10 章の読み取りレビュー</h1>
+  <p class="lead">数値の誤りは無く、守る仕組みと基準の食い違いが中</p>
+  <div class="big">高 <b>0</b> · 中 <b>2</b> · 低 <b>9</b>。試験の改変 20 件のうち、落ちたのは <b>8</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>読むだけ、報告を 1 枚</h1>
+  <ul>
+    <li>01・02・03・04・06・07・12・14・16・17 章と演習を、最初から最後まで読む</li>
+    <li>本文・コード・試験・設定は直さない。確かめるための変更は戻す</li>
+    <li>既知の判断待ちは数えない。S098 とは持ち分が重ならない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>中の 2 件</h1>
+  <table>
+    <tr><th>ID</th><th>何が起きるか</th><th>確かめ</th></tr>
+    <tr><td>M1</td><td>12 章の許容差の定義は「差の最大」だが、数値例・演習・ノートは t = tau の 1 点（0.072）。最大は 0.285。演習 12 の解答 4 が逆になる</td><td>実行</td></tr>
+    <tr><td>M2</td><td>「実在のファイルから」のコード抜粋 8 ブロックを <code>.mo</code> と突き合わせる試験が無い</td><td>改変 2 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験の実効性</span>
+  <h1>わざと 1 か所変えた 20 件</h1>
+  <div class="cols-2">
+    <div class="card">
+      <h2>落ちた 8</h2>
+      <ul>
+        <li>設定ファイル・<code>.mo</code> の数と表の突き合わせ</li>
+        <li>表の全体や固有の数字を <code>CLAIMS</code> にしたもの</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>落ちなかった 12</h2>
+      <ul>
+        <li>別の場所に同じ数字がある（M2 の型）</li>
+        <li>12 章は <code>CLAIMS</code> が無い（既知）</li>
+        <li>説明文・パス・<code>.mo</code> の式</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">確かめたこと</span>
+  <h1>問題の無かったもの</h1>
+  <ul>
+    <li>手元の <code>omc</code> 1.27.2 で 9 モデルの式の数（23/23、12/12、72/72 ほか）が本文と一致</li>
+    <li>CI のログ（run 46892562086）の印字と通知の文が、03・04・07 章の記述と一致</li>
+    <li>14 章の全数値、16・17 章のカタログの件数、12 章の 0.38 % ほかが再計算と一致</li>
+    <li>01 章の地図 35 行は、章・図解・ノートがすべて実在</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>直す順の案</h1>
+  <ol>
+    <li>M1: 12 章の許容差の基準を 1 つに</li>
+    <li>M2: コード抜粋と <code>.mo</code> を突き合わせる試験</li>
+    <li>言い回し 1 行ずつ（L1・L2・L3・L6・L7・L8）</li>
+    <li>L5: 01 章の地図のノート列をリンクに</li>
+    <li>S094 の M2 の型を行ごとの照合に</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
