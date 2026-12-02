@@ -18,7 +18,7 @@
 6. [モデルの設計](chapters/06-design.md)
 7. [MSL概観](chapters/07-msl.md)
 8. [MSL演習と解析解](chapters/08-basic-models.md)
-9. [FluidとMedia](chapters/09-fluid-media.md)
+9. [配管の流れと圧力損失](chapters/09-fluid-media.md)
 10. [建物の熱モデル](chapters/10-building-thermal.md)
 
 ## ライブラリとツール選定
