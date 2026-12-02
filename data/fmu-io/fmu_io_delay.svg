@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Feedthrough FMU: the output lags the input by one step</title>
+<desc>Official Feedthrough FMU run by FMPy, first 0.04 s of a 2 s record with 0.004 s steps. The input is u(t) = t. Each recorded output is the input of the previous communication point, so the points lie one step (0.004) below the line.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.00</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.01</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.02</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.03</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.04</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.00</text>
+<line x1="238.96" y1="354" x2="238.96" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="238.96" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.01</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.02</text>
+<line x1="537.04" y1="354" x2="537.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="537.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.03</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.04</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,354.00 149.54,324.40 209.15,294.80 268.77,265.20 328.38,235.60 388.00,206.00 447.62,176.40 507.23,146.80 566.85,117.20 626.46,87.60 686.08,58.00" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="89.92" cy="354.00" r="4" fill="#c1121f"/>
+<circle cx="149.54" cy="354.00" r="4" fill="#c1121f"/>
+<circle cx="209.15" cy="324.40" r="4" fill="#c1121f"/>
+<circle cx="268.77" cy="294.80" r="4" fill="#c1121f"/>
+<circle cx="328.38" cy="265.20" r="4" fill="#c1121f"/>
+<circle cx="388.00" cy="235.60" r="4" fill="#c1121f"/>
+<circle cx="447.62" cy="206.00" r="4" fill="#c1121f"/>
+<circle cx="507.23" cy="176.40" r="4" fill="#c1121f"/>
+<circle cx="566.85" cy="146.80" r="4" fill="#c1121f"/>
+<circle cx="626.46" cy="117.20" r="4" fill="#c1121f"/>
+<circle cx="686.08" cy="87.60" r="4" fill="#c1121f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">input u(t) = t</text>
+<line x1="210" y1="24" x2="228" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="234" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">output y recorded by FMPy</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">value (dimensionless)</text>
+</svg>
