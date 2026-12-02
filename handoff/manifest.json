@@ -1,6 +1,6 @@
 {
-  "git_base": "5fe74a22db0ada704e0af88a5b3e724b3ad4ea14",
-  "created_utc": "2026-12-02T14:01:01.444484+00:00",
+  "git_base": "b4403f4aefe3e0afad73c18f5229c795acffa91e",
+  "created_utc": "2026-12-02T14:36:06.911247+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -324,8 +324,8 @@
     },
     {
       "path": "book/chapters/07-msl.md",
-      "size": 3379,
-      "sha256": "aed00fff2c6608b46b1ed9d9e15892c0ef6ba816fae60aab9f7036c40998dff9"
+      "size": 13620,
+      "sha256": "a7035929895acb892f22a982b36859bf6e1c32a125905c539c7d544d03a85ff5"
     },
     {
       "path": "book/chapters/08-basic-models.md",
@@ -504,8 +504,8 @@
     },
     {
       "path": "book/exercises/07.md",
-      "size": 737,
-      "sha256": "b40e0f765cc5943b1f1f6e339bcfc2c6b5f1b67a6968028a7a32d9b17a928933"
+      "size": 4635,
+      "sha256": "39ff195e9fd58cbb11eee68592d10449e330ed1d7f149273e17122688c0260fd"
     },
     {
       "path": "book/exercises/08.md",
@@ -711,6 +711,26 @@
       "path": "book/figures/explainers/ch05-euler-stability.src.html",
       "size": 7642,
       "sha256": "fec7dfff07784d68970e72400daa016cc09409a4c3192664482a979c5b86db31"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map-diagram.svg",
+      "size": 14962,
+      "sha256": "acf6eb670134bf281091e713723832fd253ce09c4a6ffa1dd2f1c7ccbf74b8d3"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.excalidraw",
+      "size": 7954,
+      "sha256": "d8c82986ade71203b83ed2f8175268b30264ce1522d875eee85808fca3d3722b"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.html",
+      "size": 61510,
+      "sha256": "17faf2a0a63d1ab0fb0f5074351df608dca12bde8f5252834afc0f965a25a8c4"
+    },
+    {
+      "path": "book/figures/explainers/ch07-msl-usage-map.src.html",
+      "size": 7680,
+      "sha256": "d1aed4e0d16e0d826ce693990dd34aa14f054e0da32d057c57b18f552dd59fe4"
     },
     {
       "path": "book/figures/explainers/ch08-spring-heat-balance-diagram.svg",
@@ -1754,8 +1774,8 @@
     },
     {
       "path": "doc/plan/book-handoff/P12.md",
-      "size": 11513,
-      "sha256": "facd18130b084dafc9e32238e2d52c319861b02a4b33f826804cfff692d833f6"
+      "size": 22058,
+      "sha256": "7727b76257cd4b050de4156bdb05234673316891034d9f10ef79fc3671288d8c"
     },
     {
       "path": "doc/plan/book-handoff/P2.md",
@@ -1829,8 +1849,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 93920,
-      "sha256": "e9da0705d6f7abd55a9d547009557431fe7b35e8f940ccc8e37d563fb150850e"
+      "size": 94707,
+      "sha256": "e6d979807e24b5aa2d250d31f9055c5afb6886c9387f1d80b705eeb6614cd7eb"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1984,8 +2004,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 46800,
-      "sha256": "973db00e6272c914f992c63fc448c84b49df825d9c81e9096f0320e2b4a7c77a"
+      "size": 47712,
+      "sha256": "ae842d787f0fc0c2ea1697d913c9fc54ff3e92c7b7db7a5be90c36a5ba4adaf6"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2783,6 +2803,16 @@
       "sha256": "7846ebe2e13f113665606e66f5822caa72716dc5cd8ecb594885dc8ea28b5650"
     },
     {
+      "path": "doc/sessions/S082-book-p12-ch07/slides.html",
+      "size": 5475,
+      "sha256": "bed03d26dc9ddbb8f05364d1e611d77d65b9fd8e217f9c420352ef1989ff1a42"
+    },
+    {
+      "path": "doc/sessions/S082-book-p12-ch07/\u89e3\u8aac\u66f8.md",
+      "size": 8892,
+      "sha256": "c951cc8928a4bb5e71a41f5d978b9aea790afdec3ce82d71fcb649a253a7164a"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2948,9 +2978,14 @@
       "sha256": "71c4cbf64e2e3961c5f95af37f20396a6a4db469eacb9fb78d134c6a708d99bb"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S082-ch07.md",
+      "size": 2488,
+      "sha256": "5dd32b7e4dc2b411e2872ae1082d69352164cc2f223a491583e5f59cc6cf6d85"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 6380,
-      "sha256": "bf2bb24a37c63c501a2de2a7578006ed1c4f037d7289e2657d036df3e352840e"
+      "size": 6531,
+      "sha256": "6f371c4fa639d9a50f23896ebea33af147b14ed925ea4cf74fc2e07878ac5aec"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3393,6 +3428,11 @@
       "sha256": "7e48f2a044d5569896ad54ac949f8960dc8045b97c523817feff39d45628f12c"
     },
     {
+      "path": "log/work/2026-12-02-s082-book-p12-ch07.md",
+      "size": 8725,
+      "sha256": "e09c8e060621b394fa201adfd7e6ed30a5d24f0356cae1cfa5cb6a25df96010e"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -3554,8 +3594,8 @@
     },
     {
       "path": "slides/chapters/07-msl.html",
-      "size": 9209,
-      "sha256": "8750c346182f24fdcc6a73e665fc6fc45318a050ff401517491f3c6aa0a370d8"
+      "size": 23735,
+      "sha256": "39f7b064be1b15249311cd74fa344246f9fc3bf7281ed5f223c66765faf491fd"
     },
     {
       "path": "slides/chapters/08-basic-models.html",
@@ -3881,6 +3921,16 @@
       "path": "src/Modelica/model_counts.py",
       "size": 4393,
       "sha256": "b54ecea67e53d785ec8f45eb3dda96ba132e249a998dbd019a707b40dd4d8efb"
+    },
+    {
+      "path": "src/Modelica/msl_usage.py",
+      "size": 2553,
+      "sha256": "b0764e7a1783833fca7cbe62e3a888b0413f98529f7e9d96ad8bc06bc1dbbf82"
+    },
+    {
+      "path": "src/Modelica/msl_version.mos",
+      "size": 517,
+      "sha256": "3de6419b246de72e8dd6a801581e676c10a4fc6b549adfe2e6741b98825e388e"
     },
     {
       "path": "src/Modelica/rumoca/Decay.mo",
@@ -4329,8 +4379,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 12424,
-      "sha256": "7654a23eb3c4724fb99387b5b0dd9160b7fa15e8051450fe0be2d2293fcedad9"
+      "size": 12779,
+      "sha256": "76c3a1706ad4d564b69727c9dbe537186253ce314077fe665f5b0c31b6a63d95"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4351,6 +4401,11 @@
       "path": "src/marimo/ch05_euler_stability.py",
       "size": 9586,
       "sha256": "c802518de33a9f0410c700b280a8feb131e1b2e9f0293b29085047d340b39b17"
+    },
+    {
+      "path": "src/marimo/ch07_msl_usage_map.py",
+      "size": 8863,
+      "sha256": "16e302fb61c2a9400e1628d266bfd39e4c05e576ef3c93f70cbe05826fd4540e"
     },
     {
       "path": "src/marimo/ch08_spring_heat_balance.py",
@@ -4496,6 +4551,11 @@
       "path": "tests/test_cfd_coupling.py",
       "size": 1431,
       "sha256": "371ecb1cd411595b220e2c61048e3598a46338569b45ea866d83ebd0485e2f65"
+    },
+    {
+      "path": "tests/test_ch07_msl_usage.py",
+      "size": 4915,
+      "sha256": "d2b3c6c093df8506255ea6483625c144117dbb524b2861632f715698726a859b"
     },
     {
       "path": "tests/test_check_docs.py",
@@ -4674,8 +4734,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1393,
-      "sha256": "58c0a92fd848013344d8f7db86a206afda497e9cfddc3963eb6e38792e9273f2"
+      "size": 1423,
+      "sha256": "6f22f2825b4a40174ac806db9da99d7ad228a2d1eef22b9c490e961f056f1ac3"
     }
   ]
 }
