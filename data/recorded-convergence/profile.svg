@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Analytic temperature of the slab</title>
+<desc>Analytic series solution of the one-dimensional heat conduction in the slab at 100, 1000 and 20000 s. The hot wall at x = 0 is 310 K, the cold wall at x = 1 m is 300 K and the initial temperature is 300 K. At 100 s only the part near the hot wall has warmed up; at 20000 s the profile is the straight steady line 310 - 10 x.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="329.33" x2="698" y2="329.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="333.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">300</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">302</text>
+<line x1="78" y1="230.67" x2="698" y2="230.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="234.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">304</text>
+<line x1="78" y1="181.33" x2="698" y2="181.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="185.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">306</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">308</text>
+<line x1="78" y1="82.67" x2="698" y2="82.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="86.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">310</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,82.67 104.83,120.78 119.73,157.47 134.63,191.49 149.54,221.85 164.44,247.95 179.35,269.55 194.25,286.77 209.15,299.97 224.06,309.73 238.96,316.67 253.87,321.42 268.77,324.55 283.67,326.54 298.58,327.76 313.48,328.48 328.38,328.88 343.29,329.11 358.19,329.22 373.10,329.28 388.00,329.31 402.90,329.32 417.81,329.33 432.71,329.33 447.62,329.33 462.52,329.33 477.42,329.33 492.33,329.33 507.23,329.33 522.13,329.33 537.04,329.33 551.94,329.33 566.85,329.33 581.75,329.33 596.65,329.33 611.56,329.33 626.46,329.33 641.37,329.33 656.27,329.33 671.17,329.33 686.08,329.33" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,82.67 104.83,94.79 119.73,106.86 134.63,118.84 149.54,130.69 164.44,142.36 179.35,153.81 194.25,165.00 209.15,175.90 224.06,186.47 238.96,196.69 253.87,206.52 268.77,215.96 283.67,224.98 298.58,233.56 313.48,241.70 328.38,249.39 343.29,256.63 358.19,263.41 373.10,269.76 388.00,275.66 402.90,281.14 417.81,286.20 432.71,290.86 447.62,295.14 462.52,299.06 477.42,302.63 492.33,305.88 507.23,308.83 522.13,311.51 537.04,313.93 551.94,316.12 566.85,318.10 581.75,319.90 596.65,321.54 611.56,323.05 626.46,324.44 641.37,325.74 656.27,326.98 671.17,328.17 686.08,329.33" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,82.67 104.83,88.83 119.73,95.00 134.63,101.17 149.54,107.33 164.44,113.50 179.35,119.67 194.25,125.83 209.15,132.00 224.06,138.17 238.96,144.33 253.87,150.50 268.77,156.67 283.67,162.83 298.58,169.00 313.48,175.17 328.38,181.33 343.29,187.50 358.19,193.67 373.10,199.83 388.00,206.00 402.90,212.17 417.81,218.33 432.71,224.50 447.62,230.67 462.52,236.83 477.42,243.00 492.33,249.17 507.23,255.33 522.13,261.50 537.04,267.67 551.94,273.83 566.85,280.00 581.75,286.17 596.65,292.33 611.56,298.50 626.46,304.67 641.37,310.83 656.27,317.00 671.17,323.17 686.08,329.33" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">t = 100 s</text>
+<line x1="175" y1="24" x2="193" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="199" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">t = 1000 s</text>
+<line x1="279" y1="24" x2="297" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="303" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">t = 20000 s</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">x (m)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">temperature (K)</text>
+</svg>

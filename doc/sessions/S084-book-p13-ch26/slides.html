@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S084 book-p13-ch26 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S084 book-p13-ch26">
+
+<section class="slide" id="S01">
+  <span class="tag">S084 · 2026-12-02 · 本編 P13</span>
+  <h1>26 章を、OpenFOAM の収束の記録と 0D の受け渡しの章に組み直した</h1>
+  <p class="lead">solid-slab のケースの構成、格子と刻みを細かくしたときの CI の記録、0D との値の受け渡しを書いた。OpenFOAM は手元に無く、実 CFD の値はすべて CI の記録</p>
+  <div class="big">格子で <b>2 次</b>、刻みで <b>1 次</b>、0D は <b>302.793333 K</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P13 のうち 26 章だけ</h1>
+  <ul>
+    <li>旧 26 章は 2491 字で、収束の値も実行の記録も 1 つの段落に詰めていた</li>
+    <li>ケースの構成（<code>0/</code>・<code>constant/</code>・<code>system/</code>）、解析解、収束の次数、受け渡しの符号と時刻、preCICE との違いを書いた</li>
+    <li>23 章は S085、24・27 章は別。25 章と 33 章はリンクだけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>CI の記録を図にし、OpenFOAM は動かさない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_recorded_convergence.py</code>（図ごとの関数）</td><td>記録の値を <code>RECORDED</code> に run の ID つきで置き、27 章が後から足せる形にした</td></tr>
+    <tr><td>解析解</td><td><code>check.py</code> の <code>exact</code>・<code>fv_1d</code> を import</td><td>既存の関数。Python の 1 次元モデルと記録の差は最大 1.0e-6 K</td></tr>
+    <tr><td>字数</td><td>3498 字（上限 3500）</td><td>出典は箇条書きのまま。ライセンスの注記を残すため他を削った</td></tr>
+    <tr><td>区分</td><td>CI の記録、合成 fixture、手元の Python を分けた表</td><td>実 CFD の成功を fixture や Python で代用しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字（CI の記録）</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>格子（刻み 0.0125 s）</td><td>20・40・80 セルで 0.098342・0.024771・0.0063351 K、比 3.970・3.910（2 次）</td></tr>
+    <tr><td>刻み（40 セル）</td><td>解どうしの差 0.0069695・0.0034818・0.0017403 K、比 2.002・2.001（1 次）</td></tr>
+    <tr><td>連成（3000 s）</td><td>0D は 302.793333 K、入熱 1.35799e7 J、蓄熱の合計 1.35798e7 J、ずれ 9.7e-6</td></tr>
+    <tr><td>run</td><td>42460522590（収束と連成）、42458286935（100 s で 0.1124 K）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>0D と CFD の間で渡るもの</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="0D の部屋から solid-slab の cold 面へ温度 T0D が渡り、solid-slab から 0D へ wallHeatFlux が CFD 内向きを正として戻り、0D は -Q で更新される">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="90" rx="8"/>
+    <text class="svg-text-b" x="120" y="100" text-anchor="middle">0D の部屋</text>
+    <text class="svg-text" x="120" y="126" text-anchor="middle">C、T0D</text>
+    <rect class="svg-box" x="580" y="60" width="200" height="90" rx="8"/>
+    <text class="svg-text-b" x="680" y="100" text-anchor="middle">solid-slab</text>
+    <text class="svg-text" x="680" y="126" text-anchor="middle">foamRun（Foundation 12）</text>
+    <text class="svg-text" x="400" y="84" text-anchor="middle">cold 面の T = T0D（K）</text>
+    <text class="svg-text" x="400" y="134" text-anchor="middle">wallHeatFlux q_f（内向きが正）</text>
+    <text class="svg-text" x="400" y="170" text-anchor="middle">0D へは -Q、Q = Σ q_f A_f</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役: 01 章の地図に 26 章の行、用語 4 語、出典 [240]〜[242]、<code>test_book_shape.py</code> の <code>rebuilt</code> に '26'</li>
+    <li>27 章の担当は同じ図のモジュールに関数を足せる。24 章は未着手</li>
+    <li>CI の結果は作業記録（親が記入）。判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

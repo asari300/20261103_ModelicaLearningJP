@@ -1,6 +1,6 @@
 {
-  "git_base": "041899cfee95cb0393eb5a1e59d308fa3173c5e0",
-  "created_utc": "2026-12-02T14:58:52.051717+00:00",
+  "git_base": "93ae2488fcd7391ce8a036e39ecb8fbae1fe82ee",
+  "created_utc": "2026-12-02T15:04:48.743711+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -25,7 +25,7 @@
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "d937f99a3e0b94531aae944633455a7ef9f5e210eed7cd0095b73678e0765e84"
+      "sha256": "190b6c709192b51162f91cc1a91084d814e871e5bf17d1e843f9e3a089e3a628"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -275,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "791d990b5560151d8db47cb1467569ff39df9c0232637198980d7a471400db32"
+      "sha256": "97addf29eacf98db00ed370b3cdcdd964988a7b061363f3ca377e87ac53d5459"
     },
     {
       "path": "LICENSE",
@@ -285,7 +285,7 @@
     {
       "path": "README.md",
       "size": 31276,
-      "sha256": "990e80e769428994bf02cb6389793cce53fc1c81fa53a319ac6bb28b3ec63976"
+      "sha256": "493485bde961877c3d6c874e6c52e2422cfdda74b01e64f601ecd99940858dde"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -419,8 +419,8 @@
     },
     {
       "path": "book/chapters/26-openfoam.md",
-      "size": 5044,
-      "sha256": "8c0c7888d60b873be85f5cf375945c42f99e5cdc0105da9af19a5f0e2388777a"
+      "size": 8813,
+      "sha256": "6fe3c225f89510b73abc6ba48691ad2c0724f7bacb2a2ddde6237538a130704c"
     },
     {
       "path": "book/chapters/27-rumoca.md",
@@ -599,8 +599,8 @@
     },
     {
       "path": "book/exercises/26-openfoam.md",
-      "size": 2673,
-      "sha256": "96e6872bf84cc89b5ea899d5a4e71d040416d91c3a4ab32119cc58a4314d69e6"
+      "size": 4995,
+      "sha256": "e914ada851845316d7354d36782511b069420e850bdc714b0b56ed7058baa0c1"
     },
     {
       "path": "book/exercises/27-rumoca.md",
@@ -1091,6 +1091,26 @@
       "path": "book/figures/explainers/ch25-cosim-master.src.html",
       "size": 9573,
       "sha256": "a95365ed8d5a6bd90fadafe3d3f87a5009294de6f96a98136a9adc721f665c90"
+    },
+    {
+      "path": "book/figures/explainers/ch26-openfoam-exchange-diagram.svg",
+      "size": 14425,
+      "sha256": "0680e06efd9dc0bd12251ad19d9806b487b12181df23cf0905cd5149c9c1dd7f"
+    },
+    {
+      "path": "book/figures/explainers/ch26-openfoam-exchange.excalidraw",
+      "size": 6830,
+      "sha256": "01cdec36d12ba4cda236cc85a36bd582fb0cc87360a073d3cf1f419b9c37e6e6"
+    },
+    {
+      "path": "book/figures/explainers/ch26-openfoam-exchange.html",
+      "size": 62230,
+      "sha256": "3e2b878083f745a4348e709f9d40f518056b0fa0e99ea454e407fd57e253ee4c"
+    },
+    {
+      "path": "book/figures/explainers/ch26-openfoam-exchange.src.html",
+      "size": 8821,
+      "sha256": "55cc954aa9f6379a7b4b9058792a28aeff8c72b3eeec075fc2dcdca2a16b3869"
     },
     {
       "path": "book/figures/explainers/ch28-controls-step-diagram.svg",
@@ -1663,6 +1683,36 @@
       "sha256": "0428f3f2ae421ff6678718291ba9932e9d46246c1e8ce0e14d541cf0fba8696a"
     },
     {
+      "path": "data/recorded-convergence/convergence_space.csv",
+      "size": 200,
+      "sha256": "dc32d63f722a18c2c5a85bd311e667f27b98f9f096dc9f586849b4a9fbf9562d"
+    },
+    {
+      "path": "data/recorded-convergence/convergence_space.svg",
+      "size": 4675,
+      "sha256": "7cf1bf53dace70c75a25f442d713373dc31340b7b60d2a38609618c373dbfaa9"
+    },
+    {
+      "path": "data/recorded-convergence/convergence_time.csv",
+      "size": 178,
+      "sha256": "273da264188d73f522882b643fce577bc62f85ebeaa821a034672dc09c7a9751"
+    },
+    {
+      "path": "data/recorded-convergence/convergence_time.svg",
+      "size": 4488,
+      "sha256": "e54512976ed8be566143251eaceea9560844f8d043c8b6bcd57a584d9f856e18"
+    },
+    {
+      "path": "data/recorded-convergence/profile.csv",
+      "size": 1387,
+      "sha256": "6be449ce468f5c2b69f1704f1e63c052abd1669bf65f45315d5468e21f8fc2b8"
+    },
+    {
+      "path": "data/recorded-convergence/profile.svg",
+      "size": 6090,
+      "sha256": "e008b6ab54a1e960d2b89185cc89dcdcefda93ed3d60aafb5f80b935e553220a"
+    },
+    {
       "path": "data/register-encoding/dpt9_codes.csv",
       "size": 539,
       "sha256": "7e84abbc991f93856ff79cc3940348a76cffc01e3eec9d42537bcb5d81f06642"
@@ -1878,6 +1928,11 @@
       "sha256": "dd89993bf727e7a0233795d28f23282ac05236ed3bd795c206f9d5b8f1388be3"
     },
     {
+      "path": "doc/plan/book-handoff/P13.md",
+      "size": 7226,
+      "sha256": "39c6cc5a8f331cd242879a12e9212227ec478a6c87f050aa123dd92b925f3c51"
+    },
+    {
       "path": "doc/plan/book-handoff/P2.md",
       "size": 6722,
       "sha256": "eddcc0711c0daf1c5f8847b9f4ff4deb099d96f504645924c87bf28ec67b93a6"
@@ -1949,8 +2004,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 97438,
-      "sha256": "3c21a32f6e072ce2d4f1ff81a92a2e63eef02f30e3d8ad23b1e2cdb21b594b64"
+      "size": 98346,
+      "sha256": "2712d224695193655db602198959c1c14c1e287d0ead6915fb79e46977e06e76"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2104,8 +2159,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 51832,
-      "sha256": "efa04eb730c10568bf2305e1e53a01cfa59d226f4df322dc2ab7a891df67ecba"
+      "size": 52856,
+      "sha256": "b031ea51e6e59a8597445521fc470a0618af135d0f93f4beeaa3022f4bb614ec"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2943,6 +2998,16 @@
       "sha256": "c1e7c37d2546d45b7a5b0265253675c746eb2bd2afa40dd16a982a474b471181"
     },
     {
+      "path": "doc/sessions/S084-book-p13-ch26/slides.html",
+      "size": 4816,
+      "sha256": "0ea7ea8dc06c27cade1fca12c94bc60000fdff98661e376fb1f6b96c946359d0"
+    },
+    {
+      "path": "doc/sessions/S084-book-p13-ch26/\u89e3\u8aac\u66f8.md",
+      "size": 6180,
+      "sha256": "2678c63455f2610eaec10e30a7f440e93c0a5d44ab38be9e8eaff55e4e3ba88b"
+    },
+    {
       "path": "doc/sessions/S085-book-p13-ch23/slides.html",
       "size": 4609,
       "sha256": "615cc0daa369bbdd2904f57fb00b966a6ed9be0bde4c9f72665e6078391b3cee"
@@ -3138,14 +3203,19 @@
       "sha256": "2dc376d3c2916b19f0346104da6cff7ae489e0ce68918f1d0cfbd9ccdb257e18"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S084-ch26.md",
+      "size": 2447,
+      "sha256": "aa8b35c63f3b1494e0a34ef0ec551e24a71e85c56fcd3b38364c70e532181383"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-02-S085-ch23.md",
       "size": 2523,
       "sha256": "0ea74a816348f2870a228c4fc1515db768abc918a5b1ffa09f535e67b7a54ebf"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 7258,
-      "sha256": "eaaaba37c9d9de8d45bd4add7d88f1bc053d468a876986c6d99c24252740f7b6"
+      "size": 7423,
+      "sha256": "8ed5312d9d6fdfbd2bf9631473508fc13181ea3d5f93d87341db54e76dc05203"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3608,6 +3678,11 @@
       "sha256": "2aaca4e9b93e09e162624af5cbdbe3608d087b023e4cde340ec62ba1ca496046"
     },
     {
+      "path": "log/work/2026-12-02-s084-book-p13-ch26.md",
+      "size": 8416,
+      "sha256": "3b6a972ad5b989f6626585722f40e4767123fc71435853cfb5eeef9297487ad9"
+    },
+    {
       "path": "log/work/2026-12-02-s085-book-p13-ch23.md",
       "size": 7174,
       "sha256": "4026dd41032629208b3488a25174655ea122324841d731a989c57bd908edea62"
@@ -3869,8 +3944,8 @@
     },
     {
       "path": "slides/chapters/26-openfoam.html",
-      "size": 11339,
-      "sha256": "181f7b9d60714029c12a8c0853a6b74d4a23070dc8443bc2a7d868712b2cdf84"
+      "size": 17395,
+      "sha256": "c8a06b2f2e0bf358641e8d3ce38d009d3075cc6a022e8b7679837a97ef838985"
     },
     {
       "path": "slides/chapters/27-rumoca.html",
@@ -4403,6 +4478,11 @@
       "sha256": "ee64aa5b2a940c16120c3bc32b3a6f8309589bc548d1fb71ee433d4515505be6"
     },
     {
+      "path": "src/Python/figures/fig_recorded_convergence.py",
+      "size": 11724,
+      "sha256": "d77340f9ee32bc0171ff9f83e442a22452c18cb0de4935e05bd6415ccf10a39e"
+    },
+    {
       "path": "src/Python/figures/fig_register_encoding.py",
       "size": 29297,
       "sha256": "dfed9d8e31862b5e3d07ed46c0c7d0bd8ae6edc722107df55cb2423afddcd583"
@@ -4569,8 +4649,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 14247,
-      "sha256": "ce3f150effc6f417e1c04f3d91ff52f0a0d4d811adf7b94a28f9a5824bbdd6cd"
+      "size": 14615,
+      "sha256": "6f6f5aed47ae9806a2a7912609bdebff95a0f10fef935516e97fe35da9274044"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4686,6 +4766,11 @@
       "path": "src/marimo/ch25_cosim_step.py",
       "size": 10297,
       "sha256": "f719ac9647fb132d9b826bb80b111e4acaa18cf361a6eb96cab04bb1c7b49755"
+    },
+    {
+      "path": "src/marimo/ch26_openfoam_convergence.py",
+      "size": 10165,
+      "sha256": "6017e413b4863c71003f0a3c7541fb81ee0ec859cfc47d462ceb5f25f7a1cd46"
     },
     {
       "path": "src/marimo/ch28_controls_step.py",
