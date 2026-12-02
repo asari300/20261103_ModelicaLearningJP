@@ -1,0 +1,8 @@
+target,what is fixed,value,checked by,where
+Reference FMUs v0.0.42 ZIP,SHA-256,b6b4a195b9c0f6bdd3459cd949cbb35fc21ee2049d6dab4cb7a3ba7da63b1e97,compared at every fetch (hashlib),scripts/fetch_reference_fmu.py
+SSP 2.0 standard ZIP,SHA-256,18886b84f7e5814c5c8eed718b5527558d1c01d3153b51402029fb048126f133,compared at every fetch (hashlib),scripts/fetch_reference_fmu.py
+Feedthrough.fmu inside the first ZIP,SHA-256,97efc93d9317a4f313a7075aac199107416015dfe394407ff341030861914f96,compared after the ZIP matched,scripts/fetch_reference_fmu.py
+tools (mise),56 checksums for 8 tools; rust has none,,mise install --locked,mise.lock
+apt key of OpenModelica,primary key fingerprints,5DE86CC050F6623BBA7995B864CE41328E03B30A D229AF1CE5AED74E5F59DF303A59B53664970947,compared with gpg --show-keys,.github/workflows/ci.yml
+GitHub Actions,"major tags (@v7 and so on), none by commit SHA",,resolved by GitHub at each run,.github/workflows/ci.yml
+transfer manifest,SHA-256 and size of the tracked files,,scripts/handoff.py verify,handoff/manifest.json

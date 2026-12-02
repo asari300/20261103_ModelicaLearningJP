@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S089 book-p14-ch35 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S089 book-p14-ch35">
+
+<section class="slide" id="S01">
+  <span class="tag">S089 · 2026-12-03 · 本編 P14</span>
+  <h1>35 章を、SHA-256 が保証することとしないことの章に組み直した</h1>
+  <p class="lead">1 ビットの変更、ZIP の作り直し、このリポジトリの固定を、実物で示した</p>
+  <div class="big">1 ビットで <b>139</b> / 256 が変わり、ZIP の違いは <b>2</b> / 178 バイト</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P14 のうち 35 章だけ</h1>
+  <ul>
+    <li>旧 35 章は定型の見出しと汎用の図で、<code>sha256sum</code> の例が無かった</li>
+    <li>一致から言えるのは「同じバイト列」。作者・安全・期待値の正しさは言えない</li>
+    <li>18・19・34 章は後のセッション。34 章の事例（企業・特許）は足さない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>図は標準ライブラリで作り、FMU は取得しない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_sha256_example.py</code>（<code>hashlib</code> と <code>zipfile</code>）</td><td>FMU が無くても再現でき、CI の core で決定性を見られる</td></tr>
+    <tr><td>数値例</td><td>2 つ（1 ビット、ZIP の入れ物）</td><td>計画の上限</td></tr>
+    <tr><td>照合の区分</td><td>CI で実行（run 46887221268）。手元では取得しない</td><td>実 FMU の照合を Python の計算で代えない</td></tr>
+    <tr><td>字数</td><td>3472（上限 3500）</td><td>出典は箇条書きのまま</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>1 バイトの変更</td><td>256 ビット中 139。120 通りの 1 ビット反転は 108〜148、平均 127.5</td></tr>
+    <tr><td>ZIP の作り直し</td><td>178 バイト中 2 バイトが違う。中身のハッシュは同じ、ZIP 全体は別</td></tr>
+    <tr><td>固定</td><td>参照 FMU・SSP の SHA-256 3 つ、mise.lock 8 道具 56 件（Rust は無し）、apt 鍵の指紋 2 本</td></tr>
+    <tr><td>出典</td><td>[270]〜[275]。各に URL と確認日 2026-12-03</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>期待値の経路が、確かめられることを決める</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="ZIP と期待値を別の経路で受け取り、計算値と比べると同じバイト列と言える。作者と安全は言えない">
+    <rect class="svg-box-accent" x="20" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="135" y="132" text-anchor="middle">ZIP と期待値</text>
+    <line class="svg-line" x1="250" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="425" y="132" text-anchor="middle">計算値と比べる</text>
+    <line class="svg-line" x1="540" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="210" height="70" rx="10"/>
+    <text class="svg-text-b" x="675" y="132" text-anchor="middle">同じバイト列まで</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 35 章の行、用語 4 語、出典 [270]〜[275] を足す（<code>P14.md</code>）</li>
+    <li>S087 の「毎回バイトが変わる」は「元ファイルの時刻が変われば変わる」が正しい（記録は直していない）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

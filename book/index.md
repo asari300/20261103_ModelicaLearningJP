@@ -53,5 +53,5 @@
 32. [FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](chapters/32-integration.md)
 33. [検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](chapters/33-validation.md)
 34. [国内外の既存知財・利用例](chapters/34-ip-cases.md)
-35. [FMUの流通と運用](chapters/35-fmu-distribution.md)
+35. [FMUの流通と再現可能性：SHA-256 が保証することと、しないこと](chapters/35-fmu-distribution.md)
 36. [総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](chapters/36-integrated-hvac.md)

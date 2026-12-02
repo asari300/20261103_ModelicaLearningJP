@@ -1,129 +1,53 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18 FOSSEE：OpenModelica の公開資料と、この教材との併用</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>18 FOSSEE：OpenModelica の公開資料と、この教材との併用</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: FOSSEE の活動と、OMChemSim という製品</a></li><li><a href="#slide-3">式の導出と単位の確認: 混合器の収支</a></li><li><a href="#slide-4">数値例: 公開されている数と、題の語から見た章</a></li><li><a href="#slide-5">構成図</a></li><li><a href="#slide-6">実行</a></li><li><a href="#slide-7">期待結果と図の読み方</a></li><li><a href="#slide-8">配布元の表示の読み方</a></li><li><a href="#slide-9">よくある誤りと切り分け</a></li><li><a href="#slide-10">演習</a></li><li><a href="#slide-11">まとめと次の章</a></li><li><a href="#slide-12">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
-<li>FOSSEE の活動と、ライブラリの OMChemSim を、配布元の記述で区別できる。</li>
-<li>公開資料の数を確認日つきの値として引き、数え方を言える。</li>
-<li>題の語から近い章を選び、「題が近い」と「内容が同じ」を書き分ける。</li>
-</ul>
-<p>前提は <a href="17-other-domains.html">17</a> の OMChemSim の位置と <a href="02-environment.html">02</a>。時間は 45 分。次は <a href="19-ide-history.html">19</a>。FOSSEE の資料とモデルは、取得も実行もしていない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理: FOSSEE の活動と、OMChemSim という製品"><h2>原理: FOSSEE の活動と、OMChemSim という製品</h2><p>fossee.in は FOSSEE を、教育と研究での自由なソフトウェア（FLOSS）の利用を進める事業で、インドの教育省の ICT による教育の国家ミッションの一部と書く [300]。OpenModelica の頁の目標は商用のライセンスに頼らず使えるようにすることである [301]。</p>
-<p>OpenModelica の活動は 3 つ読み取れる。Textbook Companion は標準の教科書の解答例を OpenModelica に移し、書籍の本文は配布しない [35][36]。Spoken Tutorial は約 10 分の画面録画による自習の教材である [302]。Flowsheeting は既存のフローシートを OpenModelica で組み直す活動である [304]。</p>
-<p>OMChemSim は活動ではなくライブラリで、README は FOSSEE の研究グループが開発・維持すると書く [7]。条件も別に読む。</p>
-</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認: 混合器の収支"><h2>式の導出と単位の確認: 混合器の収支</h2><p>最初の確認は単位操作 1 つの収支である。この教材の検算は反応も蓄積も無い混合器で、FOSSEE の資料の値ではない。</p>
-<ol>
-<li>全質量: <code>m_out = m1 + m2</code>。単位は kg/s。</li>
-<li>成分 A: <code>m_out*w_out = m1*w1 + m2*w2</code>。w は質量分率（無次元）で、両辺は kg/s。</li>
-<li>m1 = 1 kg/s（w1 = 0.2）、m2 = 3 kg/s（w2 = 0.4）なら、m_out = 4 kg/s、成分 A は 0.2 + 1.2 = 1.4 kg/s、w_out = 1.4/4 で 35%。</li>
-</ol>
-</section><section class="slide" id="slide-4" aria-label="数値例: 公開されている数と、題の語から見た章"><h2>数値例: 公開されている数と、題の語から見た章</h2><p><strong>例 1: 完了した書籍の数。</strong> Completed Books の一覧は 68 冊（Sl No 1〜68）で、Year of Completion の列は 2017 年 18 冊、2018 年 11 冊、2019 年 27 冊、2020 年 11 冊、2021 年 1 冊（和は 68）。2019 年は 39.7% を占める。年は完了の年で、出版年ではない。Sl No 6 の頁は出版年を 2010、一覧は 2017 とする [306]。Resources の頁は Journal Publications 2 件、Conference Proceedings 5 件、Fellowship/Internship Report 14 件を挙げ [37]、Spoken Tutorial の検索は 14 本を返した（要旨のみ）[303]。数は更新で変わる。</p>
-<p><strong>例 2: 題の語と章。</strong> 題に語を含む冊を数える（大文字小文字を区別しない）。内容は読んでいない。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOSSEE：教育活動と化学</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>FOSSEE：教育活動と化学</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">公開教材を選ぶ具体例</a></li><li><a href="#slide-11">再利用の境界：活動とソフトウェア</a></li><li><a href="#slide-12">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：普及活動と個別ソフトウェアの境界を説明する。 前提：Modelica の基本式と単位。目安：45分。</p>
+</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>FOSSEE IIT Bombay は OMChemSim を開発・維持する研究グループとして記載されている。[7] OMChemSim の化学成分モデルと、その周辺の教材・flowsheet 活動は同じ製品ではない。[7][21]</p>
+</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
+  教科書の課題 --&gt; モデル
+  モデル --&gt; flowsheet
+  flowsheet --&gt; 検算
+</code></pre>
+<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
+</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>混合器の定常物質収支は Σm_in = Σm_out [kg/s]。成分ごとの収支も書き、反応がある場合は生成消費項を追加する。</p>
+</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>公式ドキュメントで flowsheet の入力単位、物性パッケージ、境界条件を確認し、単位操作一つから追試する。[21] 元教材の配布条件を確認するまではコピーしない。</p>
+<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
+</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>収支が合わないときは質量流量とモル流量の取り違え、組成の合計、入力と出力の符号を調べる。</p>
+</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>2つの流入が 1 kg/s と 3 kg/s の非反応混合器の流出量は？</p>
+<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/18-fossee.md">こちら</a>。</p>
+</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>4 kg/s。密度や体積流量は別途物性を必要とする。</p>
+</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>初回取得はタイムアウトしたが、2026-11-05 UTCの再取得でCompleted Books、Textbook Companion Project、Resourcesの公式本文をHTTP 200で確認した。[35][36][37] 個別コードのダウンロード・OpenModelica実行は未実施。</p>
+</section><section class="slide" id="slide-10" aria-label="公開教材を選ぶ具体例"><h2>公開教材を選ぶ具体例</h2><p>Textbook Companionは標準教科書の解答例をOpenModelicaコードに移す活動で、書籍本文を配布するものではない。[35][36] Completed Booksで次を確認できる。[35]</p>
 <table>
 <thead>
 <tr>
-<th>題の語</th>
-<th>冊数</th>
-<th>近い章</th>
+<th>教材名・著者</th>
+<th>一覧の完了年</th>
+<th>本教材との接続</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>heat transfer</td>
-<td>9</td>
-<td>08・10</td>
+<td>Heat Transfer 10th Edition — J P Holman</td>
+<td>2017</td>
+<td>08・10章の熱伝導/熱収支から追試する</td>
 </tr>
 <tr>
-<td>fluid</td>
-<td>11</td>
-<td>09</td>
+<td>Fluid Mechanics — Frank M. White</td>
+<td>2019</td>
+<td>09章の圧力と流量、仮定した密度を照合する</td>
 </tr>
 <tr>
-<td>thermodynamics</td>
-<td>8</td>
-<td>14・15</td>
-</tr>
-<tr>
-<td>chemical</td>
-<td>14</td>
-<td>17</td>
-</tr>
-<tr>
-<td>control</td>
-<td>1</td>
-<td>28</td>
+<td>Fundamentals Of Engineering Thermodynamics — Moranほか</td>
+<td>2021</td>
+<td>15章のエネルギー収支/冷媒物性へ進む</td>
 </tr>
 </tbody>
 </table>
-<p>heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。</p>
-</section><section class="slide" id="slide-5" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
-  F[&quot;FOSSEE（IIT Bombay）&quot;] --&gt; A[&quot;Textbook Companion: 解答コード&quot;]
-  F --&gt; B[&quot;Spoken Tutorial: 動画&quot;]
-  F --&gt; C[&quot;Flowsheeting: 化学フローシート&quot;]
-  F --&gt; D[&quot;OMChemSim: ライブラリ&quot;]
-  A --&gt; E[&quot;題の語から 08・09・10・14・15・17・28 章へ&quot;]
-  B --&gt; G[&quot;03・04・19 章の前提&quot;]
-  D --&gt; H[&quot;License 頁: BSD 3-Clause&quot;]
-</code></pre>
-<p>上の 3 つは活動、OMChemSim はライブラリで、条件の頁も別。矢印は章への読み方の候補で、内容の一致ではない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_fossee_map.py
-python3 scripts/build_figures.py --check
-python3 -m unittest tests.test_ch18_fossee -v
-</code></pre>
-<p>1 本目は <code>data/fossee-map/</code> に CSV 3 本と SVG 2 枚を作る。2 本目はバイト比較、3 本目は本文の表との一致を見る。FOSSEE のコードの取得と実行は含めない。</p>
-</section><section class="slide" id="slide-7" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/fossee-map/completed_by_year.svg" alt="Completed Books の完了年ごとの冊数。2017 が 18、2018 が 11、2019 が 27、2020 が 11、2021 が 1" /></p>
-<p>横軸は Year of Completion、縦軸は冊数。2019 年が最も多く、2021 年は 1 冊（Sl No 68）。<code>keyword_counts.svg</code> は例 2 の冊数である。</p>
-<table>
-<thead>
-<tr>
-<th>内容</th>
-<th>区分</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>一覧の 68 冊、Resources の 3 つの数、各頁の記述</td>
-<td>配布元のページを読んだだけ（本文を取得、2026-12-03）</td>
-</tr>
-<tr>
-<td>Spoken Tutorial の 14 本</td>
-<td>読んだだけ（要旨のみ）</td>
-</tr>
-<tr>
-<td>年ごとの数、題の語の数</td>
-<td>実行した（手元、Python の計算）</td>
-</tr>
-<tr>
-<td>解答コード、OMChemSim、フローシート</td>
-<td>未実行（取得もしていない）</td>
-</tr>
-</tbody>
-</table>
-</section><section class="slide" id="slide-8" aria-label="配布元の表示の読み方"><h2>配布元の表示の読み方</h2><p>om.fossee.in の頁の下には CC BY-SA 4.0 の表示と、FOSSEE のロゴと関連の図の無許諾の利用を禁じる通知が、別に並ぶ [35][301]。一覧はリンク先に例題のコードだけがあり、書籍の部分は複製しないと書く [35]。OMChemSim の docs の License は BSD 3-Clause（Copyright 2020 FOSSEE）で、README には無い [305][7]。表示は別々で、1 つから他の配布物の条件は言えない。使うときはその配布物の表示を読む。法的な判断はしない。</p>
-<p>Flowsheeting の頁が案内する OpenModelica は v1.14.1、ライブラリは Simulator-v1.0.zip である [304]。この教材の 1.27.2 とは版が違い、案内どおりに動くかは確かめるまで書かない。</p>
-</section><section class="slide" id="slide-9" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
-<li>症状: 完了年を出版年と書く。原因: 列名の読み違い。確認: [306] の出版年と比べる。</li>
-<li>症状: 題の語が同じなので、同じ内容と書く。原因: 題しか読んでいない。確認: 該当の頁の例題（未実施）。</li>
-<li>症状: README に無いので、ライセンスは無いと書く。原因: 頁を 1 つしか読んでいない。確認: [305]。</li>
-</ul>
-</section><section class="slide" id="slide-10" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/18-fossee.md">演習 18</a> の 6 問と発展 1 問。</p>
-<p>図解は <a href="../../book/figures/explainers/ch18-fossee-resource-map.html">ch18-fossee-resource-map.html</a>、ノートは <code>src/marimo/ch18_fossee_resource_map.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
-</section><section class="slide" id="slide-11" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>活動と OMChemSim は別の対象で、表示も別に読む。</li>
-<li>数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。</li>
-<li>FOSSEE の資料は取得も実行もしていない。</li>
-</ul>
-<p>次は <a href="19-ide-history.html">19</a> で、OpenModelica の IDE の歴史を読む。</p>
-</section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-03（JST。UTC では 2026-12-02）。[303] 以外は頁を取得して読んだ。[303] は要約経由（要旨のみ。通常の取得は 403）。</li>
-<li>【未確認】: Spoken Tutorial の全題と動画の中身、解答コードの中身・版・個別のライセンス、docs の Requirements &amp; Installation の本文（取得した HTML は見出しだけ）、完了年の公式な定義。</li>
-<li>[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md</li>
-<li>[21] https://omchemsim.readthedocs.io/en/latest</li>
-<li>[35] https://om.fossee.in/textbook-companion/completed-books</li>
-<li>[36] https://om.fossee.in/textbook-companion-project</li>
-<li>[37] https://om.fossee.in/resources</li>
-<li>[300] https://fossee.in/</li>
-<li>[301] https://om.fossee.in/</li>
-<li>[302] https://om.fossee.in/spoken-tutorial</li>
-<li>[303] https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&amp;search_language=English</li>
-<li>[304] https://om.fossee.in/chemical/flowsheeting-project</li>
-<li>[305] https://omchemsim.readthedocs.io/en/latest/license.html</li>
-<li>[306] https://om.fossee.in/textbook-companion/textbook-run/5</li>
-</ul>
+<p>一覧の完了年は書籍の出版年やOpenModelica対応版ではない。[35] 各書籍リンクから対象例を選び、元の問題番号・入力・単位・媒体・実行環境を記録する。最初の比較対象には <a href="../../src/Modelica/ModelicaLearningJP/package.mo">本教材の熱容量例</a> と <a href="../../src/Python/examples/basics.py">Python検算</a> を使える。定常熱移動の式と過渡熱容量の式を同じ問題と思い込まない。</p>
+<p>一覧ページのフッターにはCC BY-SA 4.0表示と、FOSSEEロゴ・関連画像について無許諾利用を禁じる別通知がある。[35] この表示だけからダウンロードコード・書籍本文・ロゴに一律の再利用許可があるとは判断せず、個別配布物のLICENSE/著作権表示も読む。本リポジトリには第三者の問題本文・コードを転載していない。</p>
+<p>ResourcesにはSpoken Tutorialへの案内と、化学プロセスシミュレーション・物性計算の論文、教材利用の学習経路がある。[37] まず単位操作一つで入出力の物質/熱収支を確認してからflowsheet全体へ進む。収束失敗時は媒体と相状態、境界の自由度、初期値の順に切り分ける。</p>
+</section><section class="slide" id="slide-11" aria-label="再利用の境界：活動とソフトウェア"><h2>再利用の境界：活動とソフトウェア</h2><p>FOSSEE は IIT Bombay のグループであり、OMChemSim はそのグループが開発する Modelica 化学プロセスモデル群である。[7] 混合器に 1 kg/s と 3 kg/s を流す例はこの教材独自の検算であり、特定の FOSSEE 公開教材を再配布したものではない。教材本文・図・サンプル・ソフトは別々に権利条件を確認する。flowsheet を入手しても媒体定義と相平衡モデルが揃わなければ物質収支以外の物性を再現できない。</p>
+</section><section class="slide" id="slide-12" aria-label="Sources"><h2>Sources</h2><p>[7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim
+[21] https://omchemsim.readthedocs.io/en/latest — OMChemSim docs</p>
+<p>[35] https://om.fossee.in/textbook-companion/completed-books — FOSSEE Completed Books（本文取得）</p>
+<p>[36] https://om.fossee.in/textbook-companion-project — Textbook Companionの目的（本文取得）</p>
+<p>[37] https://om.fossee.in/resources — FOSSEE学習資源・論文一覧（本文取得）</p>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="17-other-domains.html">前の章</a> <a href="19-ide-history.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
