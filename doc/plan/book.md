@@ -364,6 +364,32 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 
 統合（S067）は、出典を [38]〜[63] に整理し（`book/references.md`、`doc/research/sources-book.json`）、用語集に 50 件を足した。スライドは 36 章 415 枚。
 
+### 第 2 波は S065〜S083 で済んだ（章とセッションの対応）
+
+組み直した 17 章は次のとおり（章の数は、依頼の「16 章」でなく 17 章）。統合（S086）の結果は [wave2-open-points.md](book-handoff/wave2-open-points.md)（【未確認】42 件と判断待ちの群 a〜m）と、各 `P<N>.md`・`P9-ch20.md`・`P9-ch22.md`・`P9-ch25.md`（用語・出典・食い違い）。
+
+| パッケージ | 章 | セッション | 図のモジュール・数を守るもの | 本文の H2（前 → 後） |
+| --- | --- | --- | --- | --- |
+| P8 | 29 | S065 | `fig_register_encoding.py` | 11 → 14 |
+| P10 | 11 | S066 | `fig_pipe_heat_transport.py` | 11 → 14 |
+| P8 | 30 | S068 | `fig_register_encoding.py`（29 章と共用） | 12 → 14 |
+| P10 | 12 | S069 | なし（11 章のモジュールの値を引く） | 11 → 13 |
+| P8 | 31 | S071 | `fig_register_encoding.py`（29・30 章と共用） | 12 → 13 |
+| P10 | 13 | S072 | なし（同上） | 11 → 14 |
+| P11 | 16 | S073 | `fig_catalog_matrix.py` | 11 → 14 |
+| P9 | 21 | S074 | `fig_thermal_plant_euler.py` | 11 → 14 |
+| P9 | 25 | S075 | `fig_cosim_step.py` | 10 → 12 |
+| P11 | 17 | S076 | `fig_catalog_matrix.py`（16 章と共用） | 11 → 13 |
+| P9 | 22 | S077 | `fig_fmu_io.py`（計画に無い） | 11 → 13 |
+| P9 | 20 | S078 | `fig_fmu_anatomy.py`（計画に無い） | 10 → 14 |
+| P12 | 03 | S079 | `src/Modelica/model_counts.py` と試験（計画に無い） | 9 → 14 |
+| P12 | 04 | S080 | `tests/test_ch04_connection_equations.py`（計画に無い） | 9 → 13 |
+| P12 | 06 | S081 | `tests/test_ch06_package_structure.py`（計画に無い） | 9 → 14 |
+| P12 | 07 | S082 | `src/Modelica/msl_usage.py` と試験（計画に無い） | 9 → 12 |
+| P12 | 02 | S083 | `src/Python/examples/env_inventory.py` と試験（計画に無い） | 9 → 14 |
+
+統合（S086）は、出典を番号を振り直さずに登録し（[70]〜[77]、[90]〜[95]、[100]〜[104]、[110]〜[118]、[120]〜[123]、[130]〜[134]、[140]〜[142]、[150]〜[154]、[160]〜[162]・[164]、[170]〜[177]、[180]〜[183]、[190]〜[194]、[200]〜[203]、[210]〜[219]、[220]〜[223]。17 章が引く旧番号 [23]〜[27] も `references.md` に載せた）、用語集に 69 件を足し、01 章の章の地図を 27 章にした。スライドは 36 章 467 枚。第 3 波（P13・P14）は S084（26 章）・S085（23 章）が進行中で、18・19・24・27・34・35 章が残る。
+
 ### 第 1a 波: P0 骨格（先に 1 人、単独）
 
 **対象ファイル**（すべて P0 の持ち分）: `src/Python/figures/svgplot.py`、`scripts/build_figures.py`、`tests/test_book_figures.py`、`tests/test_book_shape.py`、`doc/plan/book-chapter-template.md`、`doc/plan/book-handoff/_TEMPLATE.md`。共有ファイルの編集は P0 だけに許す: `tests/validation_groups.json`（core に上の 2 本を足す）、`slides/assets/slides.css`（`.slide img{max-width:100%;height:auto;background:#fff}` 程度）。

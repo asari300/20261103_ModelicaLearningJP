@@ -372,8 +372,8 @@ h2 { letter-spacing: 0; }
   </defs>
 </svg><main>
   <header>
-    <p class="eyebrow">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</p>
-    <h1>Co-Simulation の FMU は積分を自分で持つ。1.27.2 の既定は通信刻みの陽的 Euler で、刻み 10 s の最大差は 0.96 K</h1>
+    <p class="eyebrow">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</p>
+    <h1>Co-Simulation の FMU は積分を自分で持つ。1.27.2 の既定は通信刻みの陽 Euler で、刻み 10 s の最大差は 0.96 K</h1>
     <p class="lead">ThermalPlant（<code>C*der(T)=G*(TEnv-T)+Q</code>）を <code>buildModelFMU</code> で書き出すと、<code>modelDescription.xml</code> と共有ライブラリの zip ができる。使う側は <code>doStep(t, h)</code> で時間を進め、刻み h の中の積分は FMU が行う。数値は CI の記録と、この教材の Python の計算で、ここでは新しい数値を作っていない。</p>
   </header>
 
@@ -381,7 +381,7 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">書き出しと使い方</p>
     <h2>時間を進めるのは使う側、積分は FMU の中</h2>
     <figure id="fig-flow">
-      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 470" aria-label="ThermalPlant.mo を omc で書き出すと、modelDescription.xml と ThermalPlant.so を含む ThermalPlant.fmu になる。使う側の FMPy は setReal、doStep(t, h)、getReal で FMU を呼ぶ。刻み h の中の積分は ThermalPlant.so の陽的 Euler。" role="img">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 470" aria-label="ThermalPlant.mo を omc で書き出すと、modelDescription.xml と ThermalPlant.so を含む ThermalPlant.fmu になる。使う側の FMPy は setReal、doStep(t, h)、getReal で FMU を呼ぶ。刻み h の中の積分は ThermalPlant.so の陽 Euler。" role="img">
       <path class="ve-e" d="M160 84V132"/>
       <text class="ve-el r" x="172" y="114">omc で書き出し</text>
       <path class="ve-e is-hot" d="M160 376V322"/>
@@ -390,7 +390,7 @@ h2 { letter-spacing: 0; }
       <text class="ve-bnd-t" x="22" y="158">ThermalPlant.fmu（zip）</text>
       <g class="ve-n" transform="translate(20 20)"><rect class="sh" width="280" height="64" rx="6"/><text x="140" y="28">ThermalPlant.mo</text><text class="sub" x="140" y="50">C*der(T)=G*(TEnv-T)+Q</text></g>
       <g class="ve-n" transform="translate(25 168)"><rect class="sh" width="270" height="56" rx="6"/><text x="135" y="25">modelDescription.xml</text><text class="sub" x="135" y="45">入力 TEnv・Q、出力 T</text></g>
-      <g class="ve-n is-key" transform="translate(25 244)"><rect class="sh" width="270" height="62" rx="6"/><text x="135" y="27">ThermalPlant.so</text><text class="sub" x="135" y="49">刻み h の陽的 Euler 1 回</text></g>
+      <g class="ve-n is-key" transform="translate(25 244)"><rect class="sh" width="270" height="62" rx="6"/><text x="135" y="27">ThermalPlant.so</text><text class="sub" x="135" y="49">刻み h の陽 Euler 1 回</text></g>
       <g class="ve-n" transform="translate(20 376)"><rect class="sh" width="280" height="64" rx="6"/><text x="140" y="28">使う側（FMPy など）</text><text class="sub" x="140" y="50">setReal・getReal・時計</text></g>
       </svg></div>
       <figcaption><span class="fig-n">Fig. 1</span>Model Exchange の FMU は導関数を渡し、積分は使う側が行う。この章の FMU は Co-Simulation（<code>fmuType="cs"</code>）で、積分は <code>ThermalPlant.so</code> の中。</figcaption>
@@ -420,7 +420,7 @@ h2 { letter-spacing: 0; }
       <thead><tr><th>値（刻み 10 s / 1 s）</th><th>区分</th></tr></thead>
       <tbody>
         <tr><td>FMU と解析解の最大差: 0.96 K / 0.0924 K</td><td>CI で実行（OpenModelica 1.27.2、run 42459071712）</td></tr>
-        <tr><td>Python の陽的 Euler と解析解の最大差: 0.96005 K / 0.092355 K</td><td>手元で実行（Python。FMU は動かさない）</td></tr>
+        <tr><td>Python の陽 Euler と解析解の最大差: 0.96005 K / 0.092355 K</td><td>手元で実行（Python。FMU は動かさない）</td></tr>
         <tr><td>FMU と Euler の漸化式の最大差: 5.68e-14 K / 5.68e-14 K</td><td>CI で実行（同じ run）</td></tr>
         <tr><td>手元で書き出した FMU の最大差: 0.96 K / 0.0924 K</td><td>手元で実行（2026-12-02。再現の確認）</td></tr>
         <tr><td>CVODE の FMU と解析解の最大差: 5.79e-4 K（刻み 10 s）</td><td>CI で実行（run 42459651986）</td></tr>
@@ -433,14 +433,14 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">手描きの図</p>
     <h2>書き出しから刻みの誤差まで</h2>
     <figure id="fig-excalidraw">
-      <img class="diagram" src="ch21-fmu-export-solver-diagram.svg" width="1028" height="544" alt="ThermalPlant.mo を omc で書き出すと modelDescription.xml と ThermalPlant.so を含む FMU になる。使う側は setReal、doStep(t, h)、getReal で呼ぶ。FMU の中は通信刻み h ごとの陽的 Euler 1 刻みで、h が 10 秒なら最大差 0.96 K、1 秒なら 0.0924 K。CVODE は 5.79e-4 K。Model Exchange は積分が使う側で扱わない">
+      <img class="diagram" src="ch21-fmu-export-solver-diagram.svg" width="1028" height="544" alt="ThermalPlant.mo を omc で書き出すと modelDescription.xml と ThermalPlant.so を含む FMU になる。使う側は setReal、doStep(t, h)、getReal で呼ぶ。FMU の中は通信刻み h ごとの陽 Euler 1 刻みで、h が 10 秒なら最大差 0.96 K、1 秒なら 0.0924 K。CVODE は 5.79e-4 K。Model Exchange は積分が使う側で扱わない">
       <figcaption><span class="fig-n">Fig. 2</span>Excalidraw の元ファイルは <code>ch21-fmu-export-solver.excalidraw</code>。</figcaption>
     </figure>
   </section>
 
   <section class="sources" aria-label="Sources">
     <p class="ve-label caps">出典</p>
-    <p>本文: <a href="../../chapters/21-fmu-export.md">ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a>。演習: <a href="../../exercises/21-fmu-export.md">演習 21</a>。ノート: <code>src/marimo/ch21_fmu_export_solver.py</code>。数値は本文と <code>src/Python/figures/fig_thermal_plant_euler.py</code> の出力、CI の記録（<code>doc/reports/STATUS.md</code>）に合わせ、ここでは新しい数値を作っていない。</p>
+    <p>本文: <a href="../../chapters/21-fmu-export.md">ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a>。演習: <a href="../../exercises/21-fmu-export.md">演習 21</a>。ノート: <code>src/marimo/ch21_fmu_export_solver.py</code>。数値は本文と <code>src/Python/figures/fig_thermal_plant_euler.py</code> の出力、CI の記録（<code>doc/reports/STATUS.md</code>）に合わせ、ここでは新しい数値を作っていない。</p>
   </section>
 </main><script data-ve-kit>
 // Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
