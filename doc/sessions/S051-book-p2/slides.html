@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S051 配管の流れ（P2） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S051 配管の流れ（P2）">
+
+<section class="slide" id="S01">
+  <span class="tag">S051 · 2026-11-26 · 本編 P2</span>
+  <h1>配管の圧力損失を、式と図で確かめる</h1>
+  <p class="lead">09 章を章の型に組み直し、流量と圧力差を結ぶ Python のモジュールを足した</p>
+  <div class="big">Python <b>14.6223 kg/s</b>、OMC <b>14.6235 kg/s</b>、CI <b>14.6 kg/s</b> を別の数として比べる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">数えた結果</span>
+  <h1>このセッションで変えたもの</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">12</span><span class="l">章の H2（旧 9）</span></div>
+    <div class="kpi"><span class="n">389</span><span class="l">スライド（+3 枚）</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">生成ファイル（図 1 枚と CSV）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分・validation の誤り</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">課題</span>
+  <h1>式はあるが、結果と運転点が見えない</h1>
+  <table class="compact">
+    <tr><th>旧 09 章</th><th>影響</th></tr>
+    <tr><td>9 つの H2。図が無い</td><td class="warn">流量と圧力差の関係を目で確かめられない</td></tr>
+    <tr><td>圧力損失の式と、層流・乱流の境目が離れている</td><td class="warn">読者が同じ 14.6 kg/s を再計算できない</td></tr>
+    <tr><td>CI の 14.6 kg/s だけを書く</td><td class="warn">物性・粗さ・丸めの違いを説明できない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">方法</span>
+  <h1>圧力差から流量を、二分法で解く</h1>
+  <p>定常の Darcy-Weisbach では、流量を決めると流速・レイノルズ数・摩擦係数・圧力損失が順に決まる。摩擦係数は Colebrook の式を反復し、流量は圧力損失が境界に一致するまで二分する</p>
+  <table class="compact">
+    <tr><th>量</th><th>式</th></tr>
+    <tr><td>流速</td><td><code>v = m_dot/(rho*A)</code></td></tr>
+    <tr><td>レイノルズ数</td><td><code>Re = rho*v*D/mu</code></td></tr>
+    <tr><td>圧力損失</td><td><code>dp = f*(L/D)*(rho*v^2/2)</code></td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">数値</span>
+  <h1>手計算と CI を、別々に確かめた</h1>
+  <table class="compact">
+    <tr><th>量</th><th>値</th><th>照合</th></tr>
+    <tr><td>質量流量</td><td>14.6223 kg/s</td><td>Python の解</td></tr>
+    <tr><td>レイノルズ数</td><td>372354</td><td>乱流（Re &gt; 4000）</td></tr>
+    <tr><td>摩擦係数</td><td>0.0180</td><td>Colebrook の反復</td></tr>
+    <tr><td>手元の OMC</td><td>14.6235 kg/s</td><td class="ok">Python との差 0.01% 未満</td></tr>
+    <tr><td>CI の記録</td><td>14.6 kg/s</td><td>STATUS の丸め。run ID は【未確認】</td></tr>
+    <tr><td>直径 0.04 m</td><td>8.12 kg/s</td><td>f も変わる。概算 8.37 との差は 3%</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">図</span>
+  <h1>曲線と境界の交点が運転点</h1>
+  <ul>
+    <li><code>pressure_flow.svg</code>: 横軸が質量流量 kg/s、縦軸が圧力損失 Pa</li>
+    <li>実線が Darcy-Weisbach の損失。横向きの破線が 100000 Pa</li>
+    <li>縦向きの破線が 14.62 kg/s。交点が境界の圧力差と一致する</li>
+    <li><code>pressure_flow.csv</code>: 0.01〜0.09 kg/s を 0.01 刻みで 9 点、Re が 2300 を超える側の 0.1〜20 kg/s を 0.1 刻みで 200 点、合計 209 行</li>
+  </ul>
+  <p>図は <code>fig_pipe_flow.py</code> から作り、<code>--check</code> が <code>data/</code> とバイト比較する</p>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">検査の結果</span>
+  <h1>数字で見る</h1>
+  <table class="compact">
+    <tr><th>検査</th><th>結果</th></tr>
+    <tr><td><code>build_figures.py --check</code></td><td class="ok">2 モジュール・6 ファイル・差分 0（P2 は 1 モジュール・2 ファイル追加）</td></tr>
+    <tr><td>章の型（<code>test_book_shape</code>）</td><td class="ok">マーカーのある 2 章が合格</td></tr>
+    <tr><td>core</td><td>11-26 の手元で 147 件。今回は未実行（CI で確認）</td></tr>
+    <tr><td><code>validate_repository.py</code></td><td class="ok">0 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">仕上げで直した点</span>
+  <h1>本文の自己矛盾を 1 件直した</h1>
+  <ul>
+    <li>まとめが「損失は流量の約 1.75 乗」と書き、図の節の「3.87 倍」と食い違っていた</li>
+    <li>Python で 2 倍の流量の損失比を計算し直し、3.87 倍（2 乗より少し小さい）に統一した</li>
+    <li>手元の OpenModelica で FluidCircuit を再実行し、14.62353486929266 kg/s を再現した</li>
+    <li>他のモデルによるレビュー（Mimo・Qwen・GLM）は未実施。親が回す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S09">
+  <span class="tag">次回</span>
+  <h1>冷凍空調と蒸気へ</h1>
+  <ul>
+    <li>P3（14・15 章）: ヒートポンプの COP とランキンサイクルの収支</li>
+    <li>配管の損失を冷媒回路に使うときは、定物性・単相の仮定を引き継がない</li>
+    <li>MSL 4.0.0 の物性・粗さはローカルで確認。CI の run ID と時間窓は【未確認】</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
