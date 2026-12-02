@@ -23,7 +23,7 @@
 
 ## ライブラリとツール選定
 
-11. [Buildings](chapters/11-buildings.md)
+11. [Buildings：熱輸送と依存の読み方](chapters/11-buildings.md)
 12. [IBPSA](chapters/12-ibpsa.md)
 13. [AixLib](chapters/13-aixlib.md)
 14. [蒸気サイクルの収支と ClaRa](chapters/14-clara.md)
@@ -47,7 +47,7 @@
 ## 制御・検証・運用
 
 28. [PID・オンオフ・1 ステップ MPC：同一プラントでの比較](chapters/28-controls.md)
-29. [Modbus連携](chapters/29-modbus.md)
+29. [Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](chapters/29-modbus.md)
 30. [BACnet連携](chapters/30-bacnet.md)
 31. [KNX連携](chapters/31-knx.md)
 32. [FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](chapters/32-integration.md)

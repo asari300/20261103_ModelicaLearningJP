@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>21.5 ℃ のレジスタ語と TCP・RTU の枠</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</p>
+    <h1>21.5 ℃ は 1 語 00 D7。応答は TCP が 11 バイト、RTU が 7 バイト</h1>
+    <p class="lead">温度を 10 倍して符号付き 16 ビットにし、保持レジスタの 0 番地に置く。FC03 の応答の PDU は <code>03 02 00 D7</code>。TCP は前に 7 バイトの MBAP を付け、RTU は前に宛先、後ろに CRC-16 を付ける。Python の Handler と Rust の試験の値は、この PDU が同じ。通信は 127.0.0.1 の loopback とメモリ上の計算だけで、実機とは通信していない。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">TCP の応答</p>
+    <h2>MBAP の 7 バイトと PDU の 4 バイト。長さの欄は 5</h2>
+    <figure id="fig-tcp">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 330" aria-label="TCP の応答 11 バイト。取引識別子 00 01、プロトコル識別子 00 00、長さ 00 05、ユニット識別子 01 の 7 バイトが MBAP。機能コード 03、バイト数 02、データ 00 D7 の 4 バイトが PDU。">
+      <rect class="ve-slot" x="20" y="30" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="46" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="46">取引識別子 上</text>
+      <rect class="ve-slot" x="20" y="56" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="72" text-anchor="middle">01</text>
+      <text class="ve-tag" x="88" y="72">取引識別子 下</text>
+      <rect class="ve-slot" x="20" y="82" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="98" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="98">プロトコル 上</text>
+      <rect class="ve-slot" x="20" y="108" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="124" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="124">プロトコル 下</text>
+      <rect class="ve-slot" x="20" y="134" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="150" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="150">長さ 上</text>
+      <rect class="ve-slot" x="20" y="160" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="176" text-anchor="middle">05</text>
+      <text class="ve-tag" x="88" y="176">長さ 下</text>
+      <rect class="ve-slot" x="20" y="186" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="202" text-anchor="middle">01</text>
+      <text class="ve-tag" x="88" y="202">ユニット識別子</text>
+      <rect class="ve-slot is-on" x="20" y="212" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="228" text-anchor="middle">03</text>
+      <text class="ve-tag" x="88" y="228">機能コード</text>
+      <rect class="ve-slot is-on" x="20" y="238" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="254" text-anchor="middle">02</text>
+      <text class="ve-tag" x="88" y="254">バイト数</text>
+      <rect class="ve-slot is-on" x="20" y="264" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="280" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="280">データ 上</text>
+      <rect class="ve-slot is-on" x="20" y="290" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="306" text-anchor="middle">D7</text>
+      <text class="ve-tag" x="88" y="306">データ 下</text>
+      <g class="ve-dim is-key"><path class="ext" d="M236 30H258M236 208H258"/><path class="ln" d="M258 30V208M254 36l4-6 4 6M254 202l4 6 4-6"/><text x="292" y="124">MBAP 7</text></g>
+      <g class="ve-dim is-key"><path class="ext" d="M236 212H258M236 312H258"/><path class="ln" d="M258 212V312M254 218l4-6 4 6M254 306l4 6 4-6"/><text x="292" y="267">PDU 4</text></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>長さの欄 5 は、ユニット識別子 1 と PDU 4 の合計。CRC は無い。ヘッダは取引識別子 2・プロトコル識別子 2・長さ 2・ユニット識別子 1 で、全部上位バイトが先。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">RTU の応答</p>
+    <h2>宛先 1 バイト、PDU 4 バイト、CRC 2 バイト（下位が先）</h2>
+    <figure id="fig-rtu">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 224" aria-label="RTU の応答 7 バイト。宛先 01、PDU の 03 02 00 D7、CRC は 0x1AF8 を下位バイト F8、上位バイト 1A の順に送る。">
+      <rect class="ve-slot" x="20" y="30" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="46" text-anchor="middle">01</text>
+      <text class="ve-tag" x="88" y="46">宛先</text>
+      <rect class="ve-slot is-on" x="20" y="56" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="72" text-anchor="middle">03</text>
+      <text class="ve-tag" x="88" y="72">機能コード</text>
+      <rect class="ve-slot is-on" x="20" y="82" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="98" text-anchor="middle">02</text>
+      <text class="ve-tag" x="88" y="98">バイト数</text>
+      <rect class="ve-slot is-on" x="20" y="108" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="124" text-anchor="middle">00</text>
+      <text class="ve-tag" x="88" y="124">データ 上</text>
+      <rect class="ve-slot is-on" x="20" y="134" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="150" text-anchor="middle">D7</text>
+      <text class="ve-tag" x="88" y="150">データ 下</text>
+      <rect class="ve-slot" x="20" y="160" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="176" text-anchor="middle">F8</text>
+      <text class="ve-tag" x="88" y="176">CRC 下位（先）</text>
+      <rect class="ve-slot" x="20" y="186" width="56" height="22" rx="4"/>
+      <text class="ve-tag key" x="48" y="202" text-anchor="middle">1A</text>
+      <text class="ve-tag" x="88" y="202">CRC 上位</text>
+      <g class="ve-dim is-key"><path class="ext" d="M236 56H258M236 156H258"/><path class="ln" d="M258 56V156M254 62l4-6 4 6M254 150l4 6 4-6"/><text x="292" y="111">PDU 4</text></g>
+      <g class="ve-dim is-key"><path class="ext" d="M236 160H258M236 208H258"/><path class="ln" d="M258 160V208M254 166l4-6 4 6M254 202l4 6 4-6"/><text x="292" y="189">CRC 2</text></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>CRC は 0xFFFF から始め、バイトごとに XOR して右へ 8 回シフトし、落ちた最下位ビットが 1 のたびに 0xA001 と XOR する。<code>01 03 02 00 D7</code> の CRC は 0x1AF8 で、F8 1A の順に送る。要求 <code>01 03 00 00 00 01</code> の CRC は 0x0A84（84 0A）。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">符号化</p>
+    <h2>負の温度は 2 の補数。-1.0 ℃ は 65526（0xFFF6）</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>T ℃</th><th>raw</th><th>語（10・16 進）</th><th>復号 ℃</th></tr></thead>
+      <tbody>
+        <tr><td>-40.0</td><td>-400</td><td>65136 <code>FE 70</code></td><td>-40.0</td></tr>
+        <tr><td>-1.0</td><td>-10</td><td>65526 <code>FF F6</code></td><td>-1.0</td></tr>
+        <tr><td>-0.25</td><td>-3</td><td>65533 <code>FF FD</code></td><td>-0.3</td></tr>
+        <tr><td>0.04</td><td>0</td><td>0 <code>00 00</code></td><td>0.0</td></tr>
+        <tr><td>21.5</td><td>215</td><td>215 <code>00 D7</code></td><td>21.5</td></tr>
+      </tbody>
+    </table></div>
+    <p>-0.25 ℃ の 10 倍は -2.5。Rust の <code>encode_temperature</code> は 0 から遠ざけて -3、Python の <code>round</code> は偶数へ丸めて -2 になる。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">float32 の 2 語</p>
+    <h2>21.5 ℃ を ABCD で書き、読み手が CDAB と仮定すると 2.36e-41 になる</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>機器</th><th>語 0 と 1</th><th>ABCD 読み</th><th>CDAB 読み</th></tr></thead>
+      <tbody>
+        <tr><td>ABCD</td><td><code>41AC 0000</code></td><td>21.5</td><td>2.36e-41</td></tr>
+        <tr><td>CDAB</td><td><code>0000 41AC</code></td><td>2.36e-41</td><td>21.5</td></tr>
+        <tr><td>BADC</td><td><code>AC41 0000</code></td><td>-2.74e-12</td><td>6.18e-41</td></tr>
+        <tr><td>DCBA</td><td><code>0000 AC41</code></td><td>6.18e-41</td><td>-2.74e-12</td></tr>
+      </tbody>
+    </table></div>
+    <p>間違えた値は 0 に近く、通信が途切れたときの 0 と見分けにくい。仕様書は 16 ビットの語までで、float32 の順序は定めていない。機器の説明書で確かめる。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、Python のメモリ上の計算と、既存の試験・CI の記録だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>符号化・フレーム・取り違えの表</td><td>実行した（手元、Python。本物の Handler とクライアントをメモリ上でつなぐ。ソケットなし）</td></tr>
+        <tr><td>TCP で 21.5 ℃ を読む</td><td>loopback（127.0.0.1 の実ソケット、両端とも自作）。<code>tests/test_modbus_loopback.py</code></td></tr>
+        <tr><td>RTU の枠と CRC</td><td>Python の CRC を Rust の試験の値と照合。Rust は CI の <code>rust</code> ジョブ（run 44459563568）。手元の cargo は未実行</td></tr>
+        <tr><td>実機（ESP32、RS-485）、他社の Modbus 機器</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>温度から PDU、2 つの枠、2 つの実装まで</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch29-register-encoding-diagram.svg" width="998" height="660" alt="温度 21.5 度から、10 倍の整数 215、レジスタ語 0x00D7、PDU 03 02 00 D7 を作り、TCP の枠（Python）と RTU の枠（Rust）に包む流れ">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch29-register-encoding.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/29-modbus.md">Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a>。演習: <a href="../../exercises/29-modbus.md">演習 29</a>。ノート: <code>src/marimo/ch29_register_encoding.py</code>。数値は本文と <code>src/Python/figures/fig_register_encoding.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

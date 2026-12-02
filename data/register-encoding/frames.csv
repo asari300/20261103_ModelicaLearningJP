@@ -1,0 +1,11 @@
+name,hex,length,source
+tcp_request_fc03,00 01 00 00 00 06 01 03 00 00 00 01,12,Handler/read_temperature (in memory)
+tcp_response_21.5,00 01 00 00 00 05 01 03 02 00 D7,11,Handler (in memory)
+tcp_response_-10.0,00 01 00 00 00 05 01 03 02 FF 9C,11,Handler (in memory)
+tcp_exception_02_address,00 01 00 00 00 03 01 83 02,9,Handler (in memory)
+tcp_exception_01_write,00 01 00 00 00 03 01 86 01,9,Handler (in memory)
+rtu_request_fc03,01 03 00 00 00 01 84 0A,8,lib.rs test vector
+rtu_response_21.5,01 03 02 00 D7 F8 1A,7,lib.rs test vector
+rtu_response_-10.0,01 03 02 FF 9C F9 DD,7,lib.rs test vector
+rtu_exception_02_address,01 83 02 C0 F1,5,lib.rs test vector
+rtu_exception_01_write,01 86 01 83 A0,5,lib.rs test vector
