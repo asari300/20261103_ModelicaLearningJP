@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Titles on the Completed Books list that contain a keyword</title>
+<desc>Bar chart of how many of the 68 titles contain each word: heat transfer 9, fluid 11, thermodynamics 8, chemical 14, control 1. A title can contain more than one word.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="317.00" x2="698" y2="317.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="321.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="243.00" x2="698" y2="243.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="247.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="169.00" x2="698" y2="169.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="173.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">12</text>
+<line x1="78" y1="95.00" x2="698" y2="95.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="99.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">14</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">16</text>
+<rect x="116.00" y="187.50" width="48.00" height="166.50" fill="#1f6fb2" opacity="0.85"/>
+<text x="140.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">heat transfer</text>
+<rect x="240.00" y="150.50" width="48.00" height="203.50" fill="#1f6fb2" opacity="0.85"/>
+<text x="264.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">fluid</text>
+<rect x="364.00" y="206.00" width="48.00" height="148.00" fill="#1f6fb2" opacity="0.85"/>
+<text x="388.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">thermodynamics</text>
+<rect x="488.00" y="95.00" width="48.00" height="259.00" fill="#1f6fb2" opacity="0.85"/>
+<text x="512.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">chemical</text>
+<rect x="612.00" y="335.50" width="48.00" height="18.50" fill="#1f6fb2" opacity="0.85"/>
+<text x="636.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">control</text>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">titles (count)</text>
+</svg>
