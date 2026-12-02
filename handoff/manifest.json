@@ -1,6 +1,6 @@
 {
-  "git_base": "b01e47c46893c0ee963c9ee8a9875244ecd3ad2f",
-  "created_utc": "2026-12-02T20:47:20.930956+00:00",
+  "git_base": "7583b450bbe57918ebff79a21927f3e188c4eda0",
+  "created_utc": "2026-12-02T21:00:51.398857+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -824,13 +824,13 @@
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.html",
-      "size": 63900,
-      "sha256": "262c258f54acc2d61c3aec786fde45d8e710ecec6806a2794b086ee265c61a95"
+      "size": 64332,
+      "sha256": "b88ca52a9df47f3ac97659863dba49dd4ee2528c72364cac1ce6d71591b2d68d"
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.src.html",
-      "size": 10259,
-      "sha256": "f82da1144319bc761463c317140c214ebd208be336e703829381238bb6416614"
+      "size": 10691,
+      "sha256": "14659d3c3e96f7098513209c845109478e814b8450346d8ab27b001721399398"
     },
     {
       "path": "book/figures/explainers/ch10-room-control-diagram.svg",
@@ -844,13 +844,13 @@
     },
     {
       "path": "book/figures/explainers/ch10-room-control.html",
-      "size": 62467,
-      "sha256": "052cc02025da23db7c927f55f84b6e382e0c7d0d033325fef496d6c15c62b55b"
+      "size": 62834,
+      "sha256": "0c5d05ce2b051ccfbbc68d5cfdc9e2971609adf02f3bed00ae137fc4163370a1"
     },
     {
       "path": "book/figures/explainers/ch10-room-control.src.html",
-      "size": 9024,
-      "sha256": "9aa30487e7629ff44f5354ca6870f3fa6ae8835601d4cb1b8e0a91d8e0c731ca"
+      "size": 9391,
+      "sha256": "1b97e46e0c8bf4d01ea3829a2ef7231bee3ec9e18ffae6a1470c7a05933d43ac"
     },
     {
       "path": "book/figures/explainers/ch11-pipe-heat-transport-diagram.svg",
@@ -1364,13 +1364,13 @@
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.html",
-      "size": 62976,
-      "sha256": "09795651e95555e336de2c3e9c890c21c07328ed1b65d409cb06cf9cbfaf6734"
+      "size": 63142,
+      "sha256": "64fa4fc33a866f03ca19e9c0d81e68ce531ba2ab294c0f04da2d787f522b6a5b"
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.src.html",
-      "size": 8445,
-      "sha256": "61b287b5cae6709b2a262dc2912a82fa13e6711fc1d82d8228f0a0d64598c208"
+      "size": 8611,
+      "sha256": "dd1f5875a0a2b4ce076e6f123e7a569b73c9a6d4985f557b8fb0682e11d5a213"
     },
     {
       "path": "book/glossary.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 111987,
-      "sha256": "0ae31f0e1a8ab60992c95c959b8c1a1f993c3e409ea6a5f95ee6477e1b041aeb"
+      "size": 112583,
+      "sha256": "c12802fe90eaf07d9182a5fbcbdeb7de5e864d082f5109bd23f74ea7186731d7"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 67360,
-      "sha256": "194c99980011252d28116247f0b3af6967dc5f739a2a739db1d4923b3c4ceb38"
+      "size": 68360,
+      "sha256": "69c1a63afdea12976607d720c0d09ee826bc454fe075ff026068bb6e5f631218"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3398,6 +3398,16 @@
       "sha256": "f183ada33f173935bd49f963f1681a371757f809ba843427f1487f4ec36bd72f"
     },
     {
+      "path": "doc/sessions/S100-explainers-visual-check/slides.html",
+      "size": 5127,
+      "sha256": "61cf778ec3679aadc291654be2b4fd8a269616753e7cb0bd7895657445e27c6a"
+    },
+    {
+      "path": "doc/sessions/S100-explainers-visual-check/\u89e3\u8aac\u66f8.md",
+      "size": 18146,
+      "sha256": "47471f02a80295a5ada4dd7515af81c9fa072a61531872cf8ede8cebf80044c9"
+    },
+    {
       "path": "doc/sessions/S102-ch02-core-wording/slides.html",
       "size": 2871,
       "sha256": "fbb1ade6c47bde8284a43d2d4c746570e509ae6bfc5a13c3fcfd41d62a788f4b"
@@ -4186,6 +4196,11 @@
       "path": "log/work/2026-12-03-s099-review-fixes-2.md",
       "size": 5136,
       "sha256": "cc409281dec86fbe20ade9c599c6a1f52053ca793c2621f5803e4ddc4692acb6"
+    },
+    {
+      "path": "log/work/2026-12-03-s100-explainers-visual-check.md",
+      "size": 5881,
+      "sha256": "8205e74aab85a1162edb73faf7812fccacf6dda10d90e33778c80b0b1d417248"
     },
     {
       "path": "log/work/2026-12-03-s102-ch02-core-wording.md",

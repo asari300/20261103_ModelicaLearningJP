@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S100 explainers-visual-check — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S100 explainers-visual-check">
+
+<section class="slide" id="S01">
+  <span class="tag">S100 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>図解 36 枚を、同じ条件で 4 通りに描画して見た</h1>
+  <p class="lead">ライト・ダーク × 390・1280。下までスクロールしてから撮った</p>
+  <div class="big">崩れは <b>3 章（09・10・36）</b>だけ。390 幅で右が切れていた。直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>これまでの確認の穴</h1>
+  <ul>
+    <li>章ごとの担当は自分の 1 枚だけを見た。ダークを見ていない章、スクロール前の空の画面を見た章、ライトの 1280 を見ていない章があった</li>
+    <li>今回は同じ撮影スクリプト（Playwright、Chromium、<code>--disable-gpu</code>）で 36 章 × 4 通り = 144 通り（368 枚）</li>
+    <li>直すのは、読めない・切れている・重なっているものだけ。好みは直さない。02 章は S102 が触るので直さない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">機械的な測定</span>
+  <h1>144 通りの測定（直す前）</h1>
+  <table>
+    <tr><th>測ったこと</th><th>結果</th></tr>
+    <tr><td>ページの横スクロール</td><td>0 通り</td></tr>
+    <tr><td>枠の中の横スクロール</td><td>5 章（09・10 は SVG 3 つと表、29・35・36 は表）</td></tr>
+    <tr><td>最小の文字</td><td>12.3 px（09・10 の 390）、ほかは 390 で 12.5 px、1280 で 12.8 px</td></tr>
+    <tr><td>コンソールのエラー・警告</td><td>0 件</td></tr>
+    <tr><td>外部への要求（<code>file:</code>・<code>data:</code> 以外）</td><td>0 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">見つけた崩れ</span>
+  <h1>明らかな崩れは 3 章</h1>
+  <table>
+    <tr><th>章</th><th>条件</th><th>何が起きていたか</th><th>直したか</th></tr>
+    <tr><td>09</td><td>390（ライト・ダーク）</td><td>Fig.1・2・4 は SVG の右半分（sink、Re、摩擦係数、圧力損失）が枠の中で切れ、表は 3 列目が切れる</td><td>直した</td></tr>
+    <tr><td>10</td><td>390（ライト・ダーク）</td><td>Fig.2 は Off 側と遷移条件が見えず、Fig.3 は 2 つの定常点が見えない。表は 3 列目が切れる</td><td>直した</td></tr>
+    <tr><td>36</td><td>390（ライト・ダーク）</td><td>表の 5 列目「最小」が枠の右に隠れ、結論の列が最初は読めない</td><td>直した</td></tr>
+  </table>
+  <p>ほかの 33 章は、4 通りとも崩れなし</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">直し方</span>
+  <h1>14 章以降と同じ narrow の形にした</h1>
+  <table>
+    <tr><th>場所</th><th>直し</th></tr>
+    <tr><td>09・10 章の SVG 6 枚</td><td><code>viewBox</code> を 800 幅から 320 幅に。箱を縦に並べ、式は矢印の脇に置いた。数値・主張・式は同じ。<code>.ve-svg.narrow</code> を足した</td></tr>
+    <tr><td>09・10・36 章の表</td><td>390 幅だけ、セルの余白を狭める。09・10 は長い語を折る（数値の列は折らない）</td></tr>
+  </table>
+  <p>直した 3 章は撮り直して見た。枠の中の横スクロール 0、最小の文字 12.5 px</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検査</span>
+  <h1><code>explainers:check</code> は 36 枚とも通った</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36</span><span class="l">no problems</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">コミット済み HTML との差</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">作り直した HTML（09・10・36）</span></div>
+  </div>
+  <p>ただし、枠の中の横スクロールは <code>look.mjs</code> が許すので、09・10 章の切れは拾えなかった</p>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回・判断待ち</span>
+  <h1>直さなかったもの</h1>
+  <ul>
+    <li>390 幅の Excalidraw は、図の中の文字が 5.2〜7.7 px に縮む（36 章すべて）。最小の直しでは済まないので直さない。書き手の判断を待つ</li>
+    <li>ダークの Excalidraw は白地のカードのまま（読める）</li>
+    <li>390 幅の表の、語の途中での折れ（03・04・07・11・12・32 章ほか）。読めるので直さない</li>
+    <li>検査の強化案（枠の中の横スクロール、Excalidraw の文字の大きさ）は解説書の 5 節。CI に Node・Chromium のジョブは足さない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
