@@ -10,9 +10,9 @@
 
 ## 原理: 手元で動かすものと CI に任せるもの
 
-読み手が自分で動かして確かめるものは手元に入れ、重い外部の道具は CI に任せる方針です。Python の例は標準ライブラリだけで動きます。スライドの生成と試験では `.venv` に固定の依存を入れ、Julia・Rust・Node などは mise が版を固定して入れます。OpenModelica は任意の道具です。無くても本文は読めます。OpenFOAM と preCICE は手元に入れません（ADR-0002・0004）。
+読み手が自分で動かして確かめるものは手元に入れ、重い外部の道具は CI に任せる方針です。Python の例は標準ライブラリだけで動きます。スライドの生成と試験では `.venv` に固定の依存を入れ、Julia・Rust・Node などは mise が版を固定して入れます。OpenModelica は任意の道具です。OpenFOAM と preCICE は手元に入れません（ADR-0002・0004）。
 
-道具の版は `mise.toml` に書き、`mise.lock` で固定します [220]。`mise.toml` の `[tasks.名前]` は `mise run 名前` で動きます [221]。Python は mise に書かず、`python3` が `.venv` を作ります。CI の Python は 3.12 です。
+道具の版は `mise.toml` に書き、`mise.lock` で固定します [220]。`mise.toml` の `[tasks.名前]` は `mise run 名前` で動きます [221]。Python は mise に書かず、`python3` が `.venv` を作ります。
 
 ## 準備の手順
 
@@ -23,7 +23,7 @@ mise trust && mise install --locked
 mise run setup
 ```
 
-`mise install --locked` は、`mise.lock` に無い版を解決しません [220]。要る道具だけで足ります。`mise run setup` は `.venv` を作り、スライド生成の依存を入れます。`sh scripts/setup.sh` でも同じ `.venv` ができます。`mise run check` は core の試験で、CI の `core` 4 step の 3 つです（残りは `docs:check`）。
+`mise install --locked` は、`mise.lock` に無い版を解決しません [220]。`mise run setup` は `.venv` を作り、スライド生成の依存を入れます。`sh scripts/setup.sh` でも同じ `.venv` ができます。`mise run check` は core の試験で、CI の `core` 4 step の 3 つです（残りは `docs:check`）。
 
 ## 数値例 1: 道具の数と版の固定
 
@@ -56,24 +56,24 @@ Python の依存は 4 つの要求ファイルに分かれ、`==` で固定し�
 
 | 分け方 | ジョブ | 数 |
 | --- | --- | --- |
-| mise のタスクがある | core・lang・rust・fmi・browser・marimo | 6 |
+| 対応するタスクがある | core・lang・rust・fmi・browser・marimo | 6 |
 | 別の `.venv` で動かせる | protocols | 1 |
 | 外部の道具を別に入れる | openmodelica・buildings・rumoca | 3 |
 | 手元に入れない | precice・precice-openfoam・openfoam | 3 |
 
-タスクは 11 あります。CI と対応する 6 つは `check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check` で、残りは `setup`・`docs:check` と、図解を作る `explainers:build`・`explainers:check`・`explainers:excalidraw` です。
+タスクは 11 あります。CI と対応する 6 つは `check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check` で、残りは `setup`・`docs:check` と、図解を作る `explainers:build`・`explainers:check`・`explainers:excalidraw` です。範囲は同じとは限りません。`check` は `core` の一部で、`rust:test` は `rust` の 5 step のうち 3 で、実 FMU の 2 step は `fmi:test` が回します。
 
 ## 構成図
 
 ```mermaid
 flowchart LR
   T[mise.toml: 道具 9・タスク 11] --> L[mise.lock: 版を固定]
-  T --> R[mise run: CI と同じ 6 タスク]
+  T --> R[mise run: CI に対応する 6 タスク]
   R --> C[CI の 13 ジョブのうち 6]
   X[OpenModelica・OpenFOAM・preCICE] -.->|CI だけ| J[CI の残り 7 ジョブ]
 ```
 
-実線は手元で動かせるもの、点線は手元に入れない道具で、`mise.toml` が版を決め、`mise.lock` が固定します。手元と CI で同じ検査を回せるのは 6 ジョブで、残りの 7 ジョブは外部の道具の有無で分かれます。
+実線は手元で動かせるもの、点線は手元に入れない道具です。手元にタスクがあるのは 6 ジョブで、残りの 7 ジョブは外部の道具の有無で分かれます。
 
 ## 実行
 
@@ -97,9 +97,9 @@ command -v omc
 
 ## OpenModelica と notebook の入れ方
 
-OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）では、署名の鍵と apt のソースを追加して入れる手順が公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は `omc=1.27.2-1` を指定します。2026-12-02 のそのページは公式の版を 1.27.1 と示しますが、GitHub には 1.27.2 の正式リリース（2026-10-30）があります（[19](19-ide-history.md) の年表）。Windows と macOS の手順は書きません。IDE の OMEdit は [19](19-ide-history.md) に任せます。
+OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu）の手順は、署名の鍵と apt のソースの追加で、公式のページにあります。この教材が確かめた版は 1.27.2 で、CI は `omc=1.27.2-1` です。2026-12-02 のそのページは公式の版を 1.27.1 と示しますが、GitHub には 1.27.2 の正式リリース（2026-10-30）があります（[19](19-ide-history.md) の年表）。Windows と macOS の手順は書きません。IDE の OMEdit は [19](19-ide-history.md) に任せます。
 
-図解とノートの開き方は [01](01-learning-path.md) にあります。依存の入れ方だけ書くと、`mise run marimo:check` が Python 3.12 の `.venv-marimo` を作り、`requirements-marimo.txt` の 24 を入れて、ノートを検査して実行します [223]。このタスクは `omc` を動かしません。
+開き方は [01](01-learning-path.md) にあります。依存の入れ方だけ書くと、`mise run marimo:check` が Python 3.12 の `.venv-marimo` を作り、`requirements-marimo.txt` の 24 を入れて、ノートを検査して実行します [223]。このタスクは `omc` を動かしません。
 
 ## 検証の約束
 
@@ -121,7 +121,7 @@ OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu�
 ## まとめと次の章
 
 - 手元で動かすのは `.venv`・mise・任意の OpenModelica で、版は `mise.toml` と `mise.lock` が決めます。
-- CI の 13 ジョブのうち 6 は同じ検査を手元で回せ、3 は外部の道具が要り、3 は手元に入れません。
+- CI の 13 ジョブのうち 6 は対応するタスクが手元にあり、3 は外部の道具が要り、3 は手元に入れません。
 - 結果は「実行した」「合成 fixture」「loopback」「未実行」に分けて書きます。
 
 次は [03](03-language.md) です。

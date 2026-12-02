@@ -95,7 +95,7 @@ def _(inv, mo, split):
     mo.md(f"""
     ## スライド 4: CI は {len(inv.ci_jobs())} ジョブ
 
-    - mise のタスクがある: {len(split['with_task'])}（{'・'.join(split['with_task'])}）
+    - 対応するタスクがある: {len(split['with_task'])}（{'・'.join(split['with_task'])}）
     - 別の `.venv` で動かせる: {len(split['other_venv'])}（{'・'.join(split['other_venv'])}）
     - 外部の道具を別に入れる: {len(split['own_tool'])}（{'・'.join(split['own_tool'])}）
     - 手元に入れない: {len(split['not_local'])}（{'・'.join(split['not_local'])}）
@@ -162,9 +162,10 @@ def _(inv, mo, tools):
 @app.cell(hide_code=True)
 def _(inv, job_info, job_pick, mo, split):
     _group = next(k for k, v in split.items() if job_pick.value in v)
-    _label = {"with_task": "mise のタスクがある", "other_venv": "別の `.venv` で動かせる", "own_tool": "外部の道具を別に入れる", "not_local": "手元に入れない"}[_group]
+    _label = {"with_task": "対応するタスクがある", "other_venv": "別の `.venv` で動かせる", "own_tool": "外部の道具を別に入れる", "not_local": "手元に入れない"}[_group]
     _task = inv.WITH_TASK.get(job_pick.value)
-    _hand = f"`mise run {_task}`" if _task else {"other_venv": "`validate_all.py --protocols`（README の手順で `.venv-protocols` を作る）", "own_tool": "`omc` などを別に入れれば自分で動かせる（タスクは無い）", "not_local": "手元では動かさない（CI だけ）"}[_group]
+    _part = {"core": "（`core` の 4 step のうち 3。残りは `docs:check`）", "rust": "（`rust` の 5 step のうち 3。実 FMU の 2 step は `fmi:test`）"}.get(job_pick.value, "")
+    _hand = f"`mise run {_task}`{_part}" if _task else {"other_venv": "`validate_all.py --protocols`（README の手順で `.venv-protocols` を作る）", "own_tool": "`omc` などを別に入れれば自分で動かせる（タスクは無い）", "not_local": "手元では動かさない（CI だけ）"}[_group]
     _i = job_info[job_pick.value]
     mo.md(f"""
     ### {job_pick.value}: {_label}

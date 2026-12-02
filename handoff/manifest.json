@@ -1,6 +1,6 @@
 {
-  "git_base": "df8d9ed79ebf205f9fb208b51dcf134af9c97de6",
-  "created_utc": "2026-12-02T20:59:30.060828+00:00",
+  "git_base": "b01e47c46893c0ee963c9ee8a9875244ecd3ad2f",
+  "created_utc": "2026-12-02T20:47:20.930956+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 32413,
-      "sha256": "2b8a823af53bcc29257d36247d8103190f4ff9c90dc18df99436cca13ad9307d"
+      "size": 32454,
+      "sha256": "811fbe9ee6912d381fbb54fc5e1b066a9e5cd832bfef704a49fbb884480853de"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -299,8 +299,8 @@
     },
     {
       "path": "book/chapters/02-environment.md",
-      "size": 9037,
-      "sha256": "b39c0b3703d01a6a70cd5a203fae7bde153c05e5c5e756101f8eb07cfa515cf6"
+      "size": 9011,
+      "sha256": "fc992896078da303023c6466d3967714473384b34a3d111bdce0d50d9f2ce687"
     },
     {
       "path": "book/chapters/03-language.md",
@@ -479,8 +479,8 @@
     },
     {
       "path": "book/exercises/02.md",
-      "size": 3733,
-      "sha256": "922730e87f4479f6bf5de3ba887fd64f128107ab109dae9e68c0cefb55939a79"
+      "size": 3991,
+      "sha256": "8c18aeaac4e78bd47401c957e73b3c3c1364ee92744e0800c11107702f842723"
     },
     {
       "path": "book/exercises/03.md",
@@ -674,23 +674,23 @@
     },
     {
       "path": "book/figures/explainers/ch02-environment-split-diagram.svg",
-      "size": 14675,
-      "sha256": "dbab9a8ce711db26557d332ccf1f8256f3cc71a5a77b3f39d17a0181f373c5ee"
+      "size": 14654,
+      "sha256": "4c71c504b46056c9e4962837a96255de00fda44b06c311bf812226dfe9c197ea"
     },
     {
       "path": "book/figures/explainers/ch02-environment-split.excalidraw",
-      "size": 8567,
-      "sha256": "de742cad180e92c330a529636fc8be2cb72e0adbacb386a2173d75206bffd4ee"
+      "size": 8525,
+      "sha256": "ce7398df6a570768bcba4e57187c47b3309421d317dec5eb0440114365a5628a"
     },
     {
       "path": "book/figures/explainers/ch02-environment-split.html",
-      "size": 61080,
-      "sha256": "17c40b0d2a4833225023fb2119474f45d48cad03aa49d2dae9767d466afc4342"
+      "size": 61115,
+      "sha256": "9b52d513a3678c064cbfb8d0a8a04bf3af3c261561da8124c9167becb6d71fcb"
     },
     {
       "path": "book/figures/explainers/ch02-environment-split.src.html",
-      "size": 7654,
-      "sha256": "69669ffa3ce162648d9493c8f81180c96055cfffecd21edaea9fcc04ff753846"
+      "size": 7689,
+      "sha256": "7f875d4f5f3c2b4d1d02c40d2f698bb50ce5556edf8716bb2ed90d728cd51e48"
     },
     {
       "path": "book/figures/explainers/ch03-declaration-equation-count-diagram.svg",
@@ -824,13 +824,13 @@
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.html",
-      "size": 64332,
-      "sha256": "b88ca52a9df47f3ac97659863dba49dd4ee2528c72364cac1ce6d71591b2d68d"
+      "size": 63900,
+      "sha256": "262c258f54acc2d61c3aec786fde45d8e710ecec6806a2794b086ee265c61a95"
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow.src.html",
-      "size": 10691,
-      "sha256": "14659d3c3e96f7098513209c845109478e814b8450346d8ab27b001721399398"
+      "size": 10259,
+      "sha256": "f82da1144319bc761463c317140c214ebd208be336e703829381238bb6416614"
     },
     {
       "path": "book/figures/explainers/ch10-room-control-diagram.svg",
@@ -844,13 +844,13 @@
     },
     {
       "path": "book/figures/explainers/ch10-room-control.html",
-      "size": 62834,
-      "sha256": "0c5d05ce2b051ccfbbc68d5cfdc9e2971609adf02f3bed00ae137fc4163370a1"
+      "size": 62467,
+      "sha256": "052cc02025da23db7c927f55f84b6e382e0c7d0d033325fef496d6c15c62b55b"
     },
     {
       "path": "book/figures/explainers/ch10-room-control.src.html",
-      "size": 9391,
-      "sha256": "1b97e46e0c8bf4d01ea3829a2ef7231bee3ec9e18ffae6a1470c7a05933d43ac"
+      "size": 9024,
+      "sha256": "9aa30487e7629ff44f5354ca6870f3fa6ae8835601d4cb1b8e0a91d8e0c731ca"
     },
     {
       "path": "book/figures/explainers/ch11-pipe-heat-transport-diagram.svg",
@@ -1364,13 +1364,13 @@
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.html",
-      "size": 63142,
-      "sha256": "64fa4fc33a866f03ca19e9c0d81e68ce531ba2ab294c0f04da2d787f522b6a5b"
+      "size": 62976,
+      "sha256": "09795651e95555e336de2c3e9c890c21c07328ed1b65d409cb06cf9cbfaf6734"
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep.src.html",
-      "size": 8611,
-      "sha256": "dd1f5875a0a2b4ce076e6f123e7a569b73c9a6d4985f557b8fb0682e11d5a213"
+      "size": 8445,
+      "sha256": "61b287b5cae6709b2a262dc2912a82fa13e6711fc1d82d8228f0a0d64598c208"
     },
     {
       "path": "book/glossary.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 111915,
-      "sha256": "5bc72c986f4a746ca2eddc06518c56414e8e1dd9df77a3bc89b81b27f734238c"
+      "size": 111987,
+      "sha256": "0ae31f0e1a8ab60992c95c959b8c1a1f993c3e409ea6a5f95ee6477e1b041aeb"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 67503,
-      "sha256": "3c80c60ccf32e067ddd6be7ece65a4bc67c368767008f92cd74aedd2c09aa625"
+      "size": 67360,
+      "sha256": "194c99980011252d28116247f0b3af6967dc5f739a2a739db1d4923b3c4ceb38"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3398,14 +3398,14 @@
       "sha256": "f183ada33f173935bd49f963f1681a371757f809ba843427f1487f4ec36bd72f"
     },
     {
-      "path": "doc/sessions/S100-explainers-visual-check/slides.html",
-      "size": 5127,
-      "sha256": "61cf778ec3679aadc291654be2b4fd8a269616753e7cb0bd7895657445e27c6a"
+      "path": "doc/sessions/S102-ch02-core-wording/slides.html",
+      "size": 2871,
+      "sha256": "fbb1ade6c47bde8284a43d2d4c746570e509ae6bfc5a13c3fcfd41d62a788f4b"
     },
     {
-      "path": "doc/sessions/S100-explainers-visual-check/\u89e3\u8aac\u66f8.md",
-      "size": 18146,
-      "sha256": "47471f02a80295a5ada4dd7515af81c9fa072a61531872cf8ede8cebf80044c9"
+      "path": "doc/sessions/S102-ch02-core-wording/\u89e3\u8aac\u66f8.md",
+      "size": 6872,
+      "sha256": "8d2a441d0230812b562e7368cc7539c370fbbf1cc7c4045c222777efc03cfa49"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -3674,8 +3674,8 @@
     },
     {
       "path": "log/review/2026-12-03-s097-book-review-a.md",
-      "size": 30511,
-      "sha256": "c72afe87474f24171bc00a14522b014c5081e48ff5e4da1a3ecd931dda6f00c3"
+      "size": 30909,
+      "sha256": "b19f8e1989586ecd04689dc632a421b072b712d17fe19dd0546e0fec9ef7d28f"
     },
     {
       "path": "log/review/2026-12-03-s098-book-review-b.md",
@@ -4188,9 +4188,9 @@
       "sha256": "cc409281dec86fbe20ade9c599c6a1f52053ca793c2621f5803e4ddc4692acb6"
     },
     {
-      "path": "log/work/2026-12-03-s100-explainers-visual-check.md",
-      "size": 5726,
-      "sha256": "88974a6c549f4d513d36a3e5d85513bef1d252f610f410a8c19f70a06a7883ea"
+      "path": "log/work/2026-12-03-s102-ch02-core-wording.md",
+      "size": 3702,
+      "sha256": "53d3f286470bd99a0920746acd81f49987cca7d207fc4aac16fac209ab7879a2"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -4329,8 +4329,8 @@
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 17957,
-      "sha256": "024c233aa254cace12021b490d7371542a63b62cffe18aee04dd659f9bfd7bfc"
+      "size": 17964,
+      "sha256": "3d66764f9f8577ab5e643d08b4360b6d8d00255e2c569ce3499f8ac7bdc65bec"
     },
     {
       "path": "slides/chapters/03-language.html",
@@ -4894,8 +4894,8 @@
     },
     {
       "path": "src/Python/examples/env_inventory.py",
-      "size": 3186,
-      "sha256": "4d223ac5cde0bfe1921081bd1441c1f92c704f6ee636b968b94896bbd9ea8008"
+      "size": 3285,
+      "sha256": "d6a49bdfc1814135bc8bdd044a6bb1d114ec73f3b952b063b7a061644f60ac03"
     },
     {
       "path": "src/Python/examples/fmu_run.py",
@@ -5194,8 +5194,8 @@
     },
     {
       "path": "src/marimo/ch02_environment_split.py",
-      "size": 8886,
-      "sha256": "3194aba1d48f430095d9b58e4d3d356b39fc33b50836aa37b9f590dcc70b2959"
+      "size": 9093,
+      "sha256": "8c99a8a836e45061bcb6e40c66120a65084f1841a66f1fe5d28141ca926f600b"
     },
     {
       "path": "src/marimo/ch03_declaration_equation_count.py",
@@ -5419,8 +5419,8 @@
     },
     {
       "path": "tests/test_ch02_environment.py",
-      "size": 5177,
-      "sha256": "9047c171f91218e91d3c935590e512088ada31bfc217a8bb54f9817299f3943b"
+      "size": 7021,
+      "sha256": "c8b1fc509791275d9e91fc6299fe983eb6711973d412aee2dea76e56ae90af89"
     },
     {
       "path": "tests/test_ch04_connection_equations.py",
