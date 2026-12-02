@@ -3,11 +3,10 @@
 実 omc は使わない。PATH の先頭に置いた代役の `omc`（シェルスクリプト）が、モデルの結果 CSV を途中まで（または最後まで）書く。
 実 omc の出力の形（`resultFile = ""`、終了コード 0）は S094 のレビューと S095 の作業記録に残してある。
 実 Modelica の成功は CI の openmodelica ジョブが見る。
+marimo が要る STRICT のノートの試験は tests/marimo_strict.py（core は skip を失敗にするので置かない。scripts/marimo_check.sh が動かす）。
 """
-import importlib.util
 import os
 import stat
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,14 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/marimo'))
 import _common  # noqa: E402
 
-# .mos から fileNamePrefix と stopTime を読み、時刻 0..stopTime（FAKE_LAST までで止める）を cwd に書く
+# .mos から fileNamePrefix と stopTime を読み、時刻 0..FAKE_LAST（既定は stopTime）の 11 点を cwd に書く
 FAKE_OMC = r'''#!/bin/sh
 mos=$1
 prefix=$(sed -n 's/.*fileNamePrefix="\([A-Za-z0-9_]*\)".*/\1/p' "$mos")
 stop=$(sed -n 's/.*stopTime=\([0-9.]*\).*/\1/p' "$mos")
 last=${FAKE_LAST:-$stop}
-printf 'time,x\n' > "${prefix}_res.csv"
-for t in 0 $(awk -v l="$last" 'BEGIN{for(i=1;i<=10;i++) printf "%g ", l*i/10}'); do printf '%s,1\n' "$t" >> "${prefix}_res.csv"; done
+# v は RC の解析解 1-exp(-t)（ノートが解析解と比べるので、途中で止めても値は合う）
+awk -v l="$last" 'BEGIN{print "time,x,v"; for(i=0;i<=10;i++){t=l*i/10; printf "%g,1,%.10f\n", t, 1-exp(-t)}}' > "${prefix}_res.csv"
 if [ "${FAKE_FAILED_RECORD:-0}" = 1 ]; then
   printf 'record SimulationResult\n    resultFile = "",\n    messages = "Simulation execution failed for model: %s\n"\nend SimulationResult;\n' "$prefix"
 else
@@ -72,22 +71,6 @@ class RunModelicaTest(unittest.TestCase):
         with mock.patch.object(_common, 'omc_path', return_value=None):
             with self.assertRaises(FileNotFoundError):
                 _common.run_modelica('RC', 5)
-
-
-@unittest.skipUnless(importlib.util.find_spec('marimo'), 'marimo が無い（CI の marimo / openmodelica ジョブが同じ経路を通す）')
-class StrictNotebookTest(unittest.TestCase):
-    def run_notebook(self, **env):
-        with tempfile.TemporaryDirectory() as tmp:
-            omc = Path(tmp) / 'omc'
-            omc.write_text(FAKE_OMC, encoding='utf-8')
-            omc.chmod(omc.stat().st_mode | stat.S_IXUSR)
-            full = {**os.environ, 'PATH': f'{tmp}:{os.environ["PATH"]}', 'MODELICALEARNING_STRICT_OMC': '1', **env}
-            return subprocess.run([sys.executable, str(ROOT / 'src/marimo/ch05_euler_stability.py')],
-                                  env=full, capture_output=True, text=True, timeout=300)
-
-    def test_strict_notebook_fails_when_omc_stops_early(self):
-        done = self.run_notebook(FAKE_LAST='2.5', FAKE_FAILED_RECORD='1')
-        self.assertNotEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
 if __name__ == '__main__':

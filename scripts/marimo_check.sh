@@ -10,3 +10,5 @@ for f in src/marimo/ch*.py; do
     "$BIN/python" "$f"
     echo "ran $f"
 done
+# S095: STRICT のノートが、途中で止まった omc（代役）で失敗することの試験。marimo が要るのでここで動かす
+"$BIN/python" -m unittest tests.marimo_strict
