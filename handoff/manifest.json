@@ -1,6 +1,6 @@
 {
-  "git_base": "04789eea3b780149dbe25e28888e5a4ab5336cca",
-  "created_utc": "2026-12-02T18:27:59.973199+00:00",
+  "git_base": "b4c84b64086fe1ef2b6ab876a493242a5b1a4d8f",
+  "created_utc": "2026-12-02T18:52:18.559267+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2244,8 +2244,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 106074,
-      "sha256": "011eaaccef569e8f0c94a5eb5fa6e779953655d65d2b78455a40759386bc9f6c"
+      "size": 106625,
+      "sha256": "bd6460d6c73fd698a6c0cbca51d69296fd515caf0e23f057d09c308bd0caf93c"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2399,8 +2399,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 60394,
-      "sha256": "05f8cd210a576b49ad49c62b5c92d5c3072fadcc31e75a809409a738e40d2152"
+      "size": 61363,
+      "sha256": "c42ebc50654bb3e303a620b6963536101d433cb2358f84e5896efa535a7dd92c"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3328,6 +3328,16 @@
       "sha256": "271d56276ff8c3a4be3ba00acfbd82ce6dfbf99bf438459706e3c79513d04df9"
     },
     {
+      "path": "doc/sessions/S094-book-review/slides.html",
+      "size": 3928,
+      "sha256": "1da36971e94fe0c757e509ffa70aa1682344be73e8ab088900ce762a2d58d6ed"
+    },
+    {
+      "path": "doc/sessions/S094-book-review/\u89e3\u8aac\u66f8.md",
+      "size": 4900,
+      "sha256": "0cd9fc80541ad7d44058458c9f55ed13cdeb448c5b53d977e1271e6b38289b34"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -3586,6 +3596,11 @@
       "path": "log/review/2026-11-26-s050-review-self.md",
       "size": 2273,
       "sha256": "303030e3b240a7c92fbdb19dcb17e02a900c8d40f230b8eefb3a9310913b3f16"
+    },
+    {
+      "path": "log/review/2026-12-03-s094-book-review.md",
+      "size": 21935,
+      "sha256": "bcc8eef1c96def53a439c460530bff0e7f7eca0406cf7bf508bce20b8808c238"
     },
     {
       "path": "log/review/_TEMPLATE.md",
@@ -4061,6 +4076,11 @@
       "path": "log/work/2026-12-03-s092-book-p14-ch34.md",
       "size": 7567,
       "sha256": "a79d862fb14302e0fe26cbf4d57dbe908bd3e47ac420148c79464201ae3c5ff6"
+    },
+    {
+      "path": "log/work/2026-12-03-s094-book-review.md",
+      "size": 2709,
+      "sha256": "814bc397472cfa5e71eef9b2ec5344bdb48def19187df65a5534d2a2ac1dbe3c"
     },
     {
       "path": "log/work/_TEMPLATE.md",
