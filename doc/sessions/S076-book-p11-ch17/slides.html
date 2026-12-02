@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S076 book-p11-ch17 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S076 book-p11-ch17">
+
+<section class="slide" id="S01">
+  <span class="tag">S076 · 2026-12-02 · 本編 P11</span>
+  <h1>17 章を、分野の語で地図を作り、空白を数える章に組み直した</h1>
+  <p class="lead">旧 17 章の定型文を、語の数え方・コネクタでの隣り合い・空白の読み方・<code>t_run</code> が分からない理由のそろった型にした</p>
+  <div class="big">周辺分野 9 件の 45 欄のうち、埋まっているのは <b>13 欄</b>。熱は 0/10、流体は 0/5</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P11 の 17 章の分（P11 の最後）</h1>
+  <ul>
+    <li>本文を 11 から 13 の H2 に。16 章の表は載せ直さず、分野の語の地図と空白の数え方に使う</li>
+    <li>図のモジュール <code>fig_catalog_matrix.py</code> に語ごとの関数を足し、16 章の出力は 1 バイトも変えない</li>
+    <li>演習 17 を 5 問と発展 1 問に。ノート・図解・Excalidraw。カタログは変えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>語はラベル、つながるかはコネクタ。空白は不支持ではない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>分野の語</td><td><code>category</code> を空白で分けた延べ 20 語</td><td>カタログの欄そのまま。推測で足さない</td></tr>
+    <tr><td>コネクタ</td><td>MSL v4.0.0 の 5 種をソースの全文で確認</td><td>他のライブラリのコネクタはカタログに欄が無く【未確認】</td></tr>
+    <tr><td>数値例</td><td>件数と埋まり率、周辺分野の <code>t_run</code> は 0 件</td><td>12 s は別のモデルの値で借りない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>45 欄の埋まり</h1>
+  <table>
+    <tr><th>集団</th><th>埋まった欄 / 総数</th></tr>
+    <tr><td>周辺分野の 9 件</td><td>13/45（空白 32）</td></tr>
+    <tr><td>主軸の語をもつ 4 件</td><td>4/20</td></tr>
+    <tr><td>もたない 5 件</td><td>9/25</td></tr>
+    <tr><td>熱・流体・制御</td><td>0/10・0/5・4/15</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="カタログの分野の語を数え、主軸の語と同じ件にある語を地図にし、空白を数え、確かめる順を決める流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">語を数える</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">空白を数える</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">確かめる順</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>01 章の地図に 17 章の行を足す（親の統合。文言は <code>P11.md</code>）</li>
+    <li>他のライブラリのコネクタの確認は、各 README とソースが要る</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

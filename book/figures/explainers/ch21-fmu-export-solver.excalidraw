@@ -1,0 +1,428 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 960,
+   "height": 40,
+   "text": "ThermalPlant.mo → FMU → 使う側: 積分は FMU の中",
+   "originalText": "ThermalPlant.mo → FMU → 使う側: 積分は FMU の中",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 960,
+   "height": 30,
+   "text": "Co-Simulation の FMU。値は CI の記録（OpenModelica 1.27.2）。この図は新しい数値を作らない",
+   "originalText": "Co-Simulation の FMU。値は CI の記録（OpenModelica 1.27.2）。この図は新しい数値を作らない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 200,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b1_t",
+   "type": "text",
+   "x": 40,
+   "y": 152.5,
+   "width": 200,
+   "height": 75,
+   "text": "ThermalPlant.mo\nC*der(T)=\nG*(TEnv-T)+Q",
+   "originalText": "ThermalPlant.mo\nC*der(T)=\nG*(TEnv-T)+Q",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 250,
+   "y": 190,
+   "width": 120,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a1_l",
+   "type": "text",
+   "x": 250,
+   "y": 140,
+   "width": 120,
+   "height": 40,
+   "text": "omc\nbuildModelFMU",
+   "originalText": "omc\nbuildModelFMU",
+   "fontSize": 16,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b2",
+   "type": "rectangle",
+   "x": 380,
+   "y": 130,
+   "width": 360,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b2_t",
+   "type": "text",
+   "x": 380,
+   "y": 152.5,
+   "width": 360,
+   "height": 75,
+   "text": "ThermalPlant.fmu（zip）\nmodelDescription.xml\nbinaries/linux64/ThermalPlant.so",
+   "originalText": "ThermalPlant.fmu（zip）\nmodelDescription.xml\nbinaries/linux64/ThermalPlant.so",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 750,
+   "y": 170,
+   "width": 60,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "x": 810,
+   "y": 210,
+   "width": 60,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b3",
+   "type": "rectangle",
+   "x": 820,
+   "y": 130,
+   "width": 190,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b3_t",
+   "type": "text",
+   "x": 820,
+   "y": 140.0,
+   "width": 190,
+   "height": 100,
+   "text": "使う側（FMPy）\nsetReal TEnv, Q\ndoStep(t, h)\ngetReal T",
+   "originalText": "使う側（FMPy）\nsetReal TEnv, Q\ndoStep(t, h)\ngetReal T",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "x": 560,
+   "y": 260,
+   "width": 0,
+   "height": 40,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "c1",
+   "type": "rectangle",
+   "x": 300,
+   "y": 300,
+   "width": 520,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "c1_t",
+   "type": "text",
+   "x": 300,
+   "y": 307.5,
+   "width": 520,
+   "height": 75,
+   "text": "FMU の中の積分（1.27.2 の既定）\nT_next = T + h (G (TEnv - T) + Q) / C\n通信刻み h ごとの陽的 Euler 1 刻み",
+   "originalText": "FMU の中の積分（1.27.2 の既定）\nT_next = T + h (G (TEnv - T) + Q) / C\n通信刻み h ごとの陽的 Euler 1 刻み",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a5",
+   "type": "arrow",
+   "x": 340,
+   "y": 400,
+   "width": 0,
+   "height": 40,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a6",
+   "type": "arrow",
+   "x": 580,
+   "y": 400,
+   "width": 0,
+   "height": 40,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "d1",
+   "type": "rectangle",
+   "x": 30,
+   "y": 440,
+   "width": 370,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "d1_t",
+   "type": "text",
+   "x": 30,
+   "y": 455.0,
+   "width": 370,
+   "height": 50,
+   "text": "h = 10 s: 解析解との最大差 0.96 K\nh = 1 s: 0.0924 K（CI、run 42459071712）",
+   "originalText": "h = 10 s: 解析解との最大差 0.96 K\nh = 1 s: 0.0924 K（CI、run 42459071712）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "d2",
+   "type": "rectangle",
+   "x": 410,
+   "y": 440,
+   "width": 380,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "d2_t",
+   "type": "text",
+   "x": 410,
+   "y": 455.0,
+   "width": 380,
+   "height": 50,
+   "text": "CVODE（--fmiFlags=s:cvode）\nh = 10 s: 5.79e-4 K（CI、run 42459651986）",
+   "originalText": "CVODE（--fmiFlags=s:cvode）\nh = 10 s: 5.79e-4 K（CI、run 42459651986）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "d3",
+   "type": "rectangle",
+   "x": 800,
+   "y": 440,
+   "width": 210,
+   "height": 80,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#f1f3f5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   },
+   "strokeStyle": "dashed"
+  },
+  {
+   "id": "d3_t",
+   "type": "text",
+   "x": 800,
+   "y": 442.5,
+   "width": 210,
+   "height": 75,
+   "text": "Model Exchange\n積分は使う側\n（この章は扱わない）",
+   "originalText": "Model Exchange\n積分は使う側\n（この章は扱わない）",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>他分野の語の地図と空白の数え方</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code, .ve-table td:last-child { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</p>
+    <h1>語は能力の一覧ではない。主軸の語をもつ 4 件で、熱と流体の欄は 1 つも埋まっていない</h1>
+    <p class="lead">周辺分野の 9 件に、延べ 20 語の分野の語がある。この教材の主軸（熱・流体・制御）の語をもつのは 4 件。5 欄 × 9 件 = 45 欄のうち埋まっているのは 13 欄で、空白は不支持ではなく、カタログが確かめた量の少なさである。</p>
+  </header>
+
+  <figure id="fig-map">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 440" aria-label="分野の語の地図。主軸の熱・流体・制御と同じ件にある語を、MSL、CEA HTSE、VDCWorkbench、ModelicaGym の 4 件ごとに並べる。下に、主軸の語が無い 5 件。">
+      <text class="ve-tag" x="10" y="14">主軸の語</text>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="22" width="280" height="48" rx="6"/><text x="160" y="42">熱・流体・制御</text><text class="sub" x="160" y="60">この教材の主軸の 3 語</text></g>
+      <text class="ve-tag" x="10" y="92">同じ件にある語（カタログの分野の欄）</text>
+      <g class="ve-n"><rect class="sh" x="20" y="100" width="280" height="48" rx="6"/><text x="160" y="120">MSL</text><text class="sub" x="160" y="138">熱 流体 制御 + 電気 電力 機械</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="154" width="280" height="48" rx="6"/><text x="160" y="174">CEA HTSE</text><text class="sub" x="160" y="192">熱 + 水素 電解 電気</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="208" width="280" height="48" rx="6"/><text x="160" y="228">VDCWorkbench</text><text class="sub" x="160" y="246">制御 + 車両 蓄電池 機械 電気</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="262" width="280" height="48" rx="6"/><text x="160" y="282">ModelicaGym</text><text class="sub" x="160" y="300">制御 + 最適化 強化学習 FMI</text></g>
+      <text class="ve-tag" x="10" y="334">主軸の語が無い 5 件</text>
+      <g class="ve-n"><rect class="sh" x="20" y="342" width="280" height="82" rx="6"/><text x="160" y="362">語が無い ≠ 扱わない</text><text class="sub" x="160" y="380">Chemical, OMChemSim,</text><text class="sub" x="160" y="396">PowerSystems, VirtualFCS,</text><text class="sub" x="160" y="412">AircraftDynamics</text></g>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>分野の語の地図。同じ件にある語を並べただけで、変数がつながることは示さない。語はカタログのラベルである。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">埋まっている欄</p>
+    <h2>主軸の語をもつ側のほうが、埋まりは低い。ただし 4 件と 5 件の比</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>集団</th><th>埋まった欄 / 欄の総数</th></tr></thead>
+      <tbody>
+        <tr><td>周辺分野の 9 件</td><td>13/45（空白 32）</td></tr>
+        <tr><td>主軸の語をもつ 4 件</td><td>4/20</td></tr>
+        <tr><td>もたない 5 件</td><td>9/25</td></tr>
+        <tr><td>語「熱」（2 件）</td><td>0/10</td></tr>
+        <tr><td>語「流体」（1 件）</td><td>0/5</td></tr>
+        <tr><td>語「制御」（3 件）</td><td>4/15</td></tr>
+      </tbody>
+    </table></div>
+    <p>語ごとの数の合計は 49 で、13 欄とは一致しない。複数の語をもつ件は語の数だけ数える。カタログの確認日は 2026-11-05。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">隣り合う</p>
+    <h2>つながるかを決めるのは語ではなくコネクタ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>語</th><th>potential</th><th>flow</th></tr></thead>
+      <tbody>
+        <tr><td>熱</td><td>T（K）</td><td>Q_flow（W）</td></tr>
+        <tr><td>電気</td><td>v（V）</td><td>i（A）</td></tr>
+        <tr><td>機械（回転）</td><td>phi（rad）</td><td>tau（N·m）</td></tr>
+        <tr><td>流体</td><td>p（Pa）</td><td>m_flow（kg/s）</td></tr>
+        <tr><td>制御</td><td>信号の値</td><td>なし</td></tr>
+      </tbody>
+    </table></div>
+    <p>MSL v4.0.0 のコネクタのソースの全文（確認日 2026-12-02）。ほかのライブラリが同じ形のコネクタかは【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">空白の理由</p>
+    <h2>5 欄がすべて空の 3 件のうち、2 件は配布元に記述があった</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>ライブラリ</th><th>空白の理由</th></tr></thead>
+      <tbody>
+        <tr><td>OMChemSim</td><td>配布元に記述が無い</td></tr>
+        <tr><td>MSL</td><td>README は 3-Clause BSD と書く。カタログが未確認</td></tr>
+        <tr><td>CEA HTSE</td><td>ページは modified BSD 3-clause と書く。カタログが未確認</td></tr>
+      </tbody>
+    </table></div>
+    <p>16 章が 2026-12-02 に取り直した結果（要旨のみ）。カタログは変えていない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章は、カタログの集計。9 件の動作と t_run は未実行</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>件数と埋まり率</td><td>カタログの集計（手元で実行）</td></tr>
+        <tr><td>MSL のコネクタ</td><td>ソースの全文を取得（確認日 2026-12-02）</td></tr>
+        <tr><td>周辺分野の t_run</td><td>記録なし（9 件中 0 件）。12 s は借りない</td></tr>
+        <tr><td>9 件のライブラリの動作</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>地図と空白を 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch17-domain-map-diagram.svg" width="1008" height="519" alt="主軸の熱・流体・制御と、同じ件にある語の地図。下に、45 欄のうち埋まった 13 欄と空白 32 欄、5 欄すべて空の 3 件">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch17-domain-map.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/17-other-domains.md">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a>。演習: <a href="../../exercises/17-other-domains.md">演習 17</a>。ノート: <code>src/marimo/ch17_domain_map.py</code>。数値は本文と <code>src/Python/figures/fig_catalog_matrix.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S074 book-p9-ch21 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S074 book-p9-ch21">
+
+<section class="slide" id="S01">
+  <span class="tag">S074 · 2026-12-02 · 本編 P9</span>
+  <h1>21 章を、FMU の中のソルバと陽的 Euler の刻みの誤差の章に組み直した</h1>
+  <p class="lead">ThermalPlant の FMU が解析解と 0.96 K 違うのは壊れているのではなく、通信刻み 10 s の陽的 Euler の誤差であることを、CI の記録と Python の計算で示した</p>
+  <div class="big">刻み 10 s で <b>0.96 K</b>、1 s で <b>0.0924 K</b>（t = 100 s）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P9 の 21 章の分</h1>
+  <ul>
+    <li>旧 21 章は、数値 3 つが 1 段落に入り、図が無かった。H2 を 11 から 14 に、演習を 3 問から 6 問と発展 1 問に</li>
+    <li>FMU の中身（<code>modelDescription.xml</code>）、Model Exchange と Co-Simulation、ソルバの置き場所、ThermalPlant の式と解析解、陽的 Euler の誤差と刻み</li>
+    <li>20・22・25 章は後続のセッション。25 章の <code>fig_cosim_step.py</code> と 20 章の図の差し替えは今回は作らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>0.96 K は、陽的 Euler の最大差</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>0.96 K と 0.0924 K</td><td>FMU と解析解の 600 s の最大差。刻み 10 s と 1 s。どちらも t = 100 s（= 時定数）</td><td>手計算 0.96005 K と 0.092355 K が表示の桁で一致。FMU と漸化式の差は 5.68e-14 K</td></tr>
+    <tr><td>Python の実装</td><td>05 章の <code>basics.simulate</code> を時間と温度で拡大縮小して使う</td><td>書き直さない。05 章と同じ 1 次の収束であることが式で見える</td></tr>
+    <tr><td>既定の積分法</td><td>CI の 1.27.2 は Euler。手引きは版で既定が変わる</td><td>v1.26.0 は Forward Euler、開発版は CVODE。1.27.2 の手引きは【未確認】</td></tr>
+    <tr><td><code>.mo</code></td><td>ノートに置かない（<code># no-mo:</code>）</td><td>FMU として動かす。書き出しは C コンパイラ、実行は FMPy が要る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>最初の 1 刻み（10 s）</td><td>Euler 298.15 K、解析解 297.9081 K、差 0.2419 K</td></tr>
+    <tr><td>最大差（dt 10・5・2・1 s）</td><td>0.96005・0.46968・0.1855・0.092355 K。10 s と 1 s の比は 10.4</td></tr>
+    <tr><td>CI の値と Python の値</td><td>印字の桁で 0。印字されない桁は 5.68e-14 K 以内</td></tr>
+    <tr><td>区分</td><td>CI で実行（run 42459071712・42459651986）、手元で実行（Python と、書き出した FMU の再現）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Modelica のモデルを FMU に書き出し、使う側が doStep で進め、FMU の中の陽的 Euler が刻みの誤差を作る流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">ThermalPlant.mo</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">FMU（Euler 刻み h）</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">最大差 0.96 K</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の章の地図に 21 章の行を足し、用語と出典 [130]〜[134] を足す（<code>P9.md</code>）</li>
+    <li>20・22・25 章は後続のセッション。25 章で <code>fig_cosim_step.py</code>（双方向 master、代数ループ）を作る</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

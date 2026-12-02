@@ -15,8 +15,11 @@
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
 | [ch15_heat_pump_cop.py](ch15_heat_pump_cop.py) | [15 VCLib と VCLibPy：ヒートポンプの COP](../../book/chapters/15-vclib.md)（実行できる `.mo` が無い章） |
 | [ch16_library_selection_matrix.py](ch16_library_selection_matrix.py) | [16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる](../../book/chapters/16-library-comparison.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで軸ごとに絞る表と、`N_runs × t_run` のスライダー） |
+| [ch20_fmu_anatomy.py](ch20_fmu_anatomy.py) | [20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い](../../book/chapters/20-fmi.md)（実行できる `.mo` が無い章。C 製の熱 FMU の xml と ZIP の構成の読み取りと、ME・CS の呼び出しの並び。FMU は作らず動かさない） |
 | [ch22_fmu_io.py](ch22_fmu_io.py) | [22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ](../../book/chapters/22-python-fmu.md)（実行できる `.mo` が無い章。`modelDescription.xml` の役割と start、記録した Feedthrough の入力と出力の 1 刻みの遅れ、Q の書き忘れ。FMU も FMPy も動かさない） |
 | [ch25_cosim_step.py](ch25_cosim_step.py) | [25 協調シミュレーションの master：通信刻みと誤差、代数ループ](../../book/chapters/25-cosimulation.md)（実行できる `.mo` が無い章。玩具の 2 部分系の master と代数ループの反復の Python の計算。preCICE・OpenFOAM は動かさない） |
+| [ch17_domain_map.py](ch17_domain_map.py) | [17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](../../book/chapters/17-other-domains.md)（実行できる `.mo` が無い章。`catalog/libraries.json` を読んで、分野の語を選ぶとその語の件と空欄が見える表。16 章の図のモジュールの関数で計算） |
+| [ch21_fmu_export_solver.py](ch21_fmu_export_solver.py) | [21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差](../../book/chapters/21-fmu-export.md)（ThermalPlant は FMU として CI が動かすので、ノートに `.mo` のセルは置かない（`# no-mo:`）。刻みのスライダーで陽的 Euler の最大差を再計算） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [ch32_integration_clock.py](ch32_integration_clock.py) | [32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](../../book/chapters/32-integration.md)（実行できる `.mo` が無い章。記録した C 製熱 FMU の閉ループの再読みと PID・待ち関数の計算） |
 | [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の本物のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
