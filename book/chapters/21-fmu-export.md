@@ -1,50 +1,135 @@
-# 21 ModelicaからFMUを生成する
+# 21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差
 
 ## 学習目標・前提・時間
-目的はModelicaからのFMU生成の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。
 
-## 原理と用語
-熱容量モデル C dT/dt = G(Tenv−T)+Q をCSとしてexportする。CはJ/K、GはW/K、TはK、QはWである。初期温度はパラメータ T0（既定 293.15 K）で与える（S016）。
+- Modelica から書き出した FMU の中身と、ソルバが FMU の中にあるか外にあるかを説明できる。
+- ThermalPlant の陽的 Euler と解析解の差を手計算し、刻みとの関係を数値で言える。
+- CI が記録した FMU の値と Python の値を、区分を分けて比べられる。
 
-## 適用時の判断
-定常点は T∞=Tenv+Q/G、時定数は C/G=100 s。一定入力の解析解とFMU結果を比較し、初期値と出力時刻を揃える。CI（OpenModelica 1.27.2）で生成・比較した。刻み10 sではFMUは陽的オイラー法の漸化式と5.68e-14 Kで一致し、解析解とは0.96 K（刻み1 sでは0.0924 K）離れる（S012、run 42459071712）。FMU内の積分法をCVODEにすると、刻み10 sでの解析解との最大差は5.79e-4 Kになる（S014、run 42459651986）。
+前提は [05](05-numerics.md) の陽 Euler と 1 次の収束、[08](08-basic-models.md) の熱容量。時間は 50 分。次は [22](22-python-fmu.md)。実設備には接続しない。
 
-## データの流れ
+## 原理
+
+FMU は zip で、ルートに `modelDescription.xml`、`binaries/<プラットフォーム>/` に共有ライブラリを置く [131]。xml は変数の名前・単位・役割（`input`・`output`・`parameter`）と、`CoSimulation` 要素の `modelIdentifier` などを宣言する [132]。使う側は xml を読み、変数を名前で引く。
+
+| 記号 | 意味 | 単位 |
+| --- | --- | --- |
+| C | 熱容量 | J/K |
+| G | 熱貫流 | W/K |
+| TEnv | 外気温（入力） | K |
+| Q | 加熱（入力） | W |
+| T | 室温（状態、出力） | K |
+| dt | 通信刻み（`doStep` の `h`） | s |
+
+## ソルバの置き場所
+
+| | Model Exchange | Co-Simulation |
+| --- | --- | --- |
+| 積分する側 | 使う側 | FMU の中 |
+| 使う側が呼ぶもの | 導関数 | `fmi2DoStep(t, h)` |
+| この章 | 扱わない | ThermalPlant（`fmuType="cs"`） |
+
+Model Exchange は微分方程式を渡して、積分は使う側が行う。Co-Simulation は FMU が自分のソルバを持ち、使う側は `t + h` まで進める [130][62]。OpenModelica は `buildModelFMU(ThermalPlant, version="2.0", fmuType="cs")` で書き出す。積分法は Forward Euler か CVODE で、Forward Euler は `fmi2DoStep` の中で通信刻みの Euler 刻みを 1 回行う [133]。手元の omc 1.27.2 の xml は、`Q`・`TEnv` が `input`、`T` が `output`、`C`・`G`・`T0` が `parameter` だった（手元で実行）。
+
+## 式の導出と単位の確認
+
+1. `C*der(T) = G*(TEnv - T) + Q`。各項は J/K × K/s、W/K × K、W で、すべて W。
+2. 一定入力の定常点は `T_eq = TEnv + Q/G`、時定数は `tau = C/G`。解析解は `T(t) = T_eq + (T0 - T_eq) exp(-t/tau)`。
+3. 陽 Euler は `T_next = T + (dt/tau)(T_eq - T)`。n 刻み後は `T_eq + (T0 - T_eq)(1 - dt/tau)^n`。
+4. t = tau では `(1 - dt/tau)^(tau/dt)` が `exp(-1)` より小さい。差の主要項は `|T_eq - T0| dt / (2 e tau)` で、05 章の RC の `dt/(2e)` と同じ形になる。
+
+## 数値例 1: 刻み 10 s の最初の 1 刻みと、最大差
+
+CI の条件（`src/Modelica/verify_results.py` の `FMU_CASE`）は、C = 1000 J/K、G = 10 W/K、TEnv = 293.15 K、Q = 500 W、T0 = 293.15 K。`T_eq = 343.15 K`、`tau = 100 s`。
+
+dt = 10 s の最初の 1 刻みは、Euler が `293.15 + 10 × 500 / 1000 = 298.15 K`、解析解が `343.15 - 50 exp(-0.1) = 297.9081 K`。Euler が 0.2419 K 先に進む。600 s まで続けると、差は t = 100 s（= tau）で最大の 0.96005 K になり、その後は縮む。1 次の見積もりは 0.9197 K。
+
+## 数値例 2: 刻みを細かくしたときの誤差
+
+dt = 1 s の最大差は 0.092355 K（t = 100 s）で、dt = 10 s の 10.4 分の 1。
+
+| dt s | 最大差 K | 1 次の見積もり K |
+| --- | --- | --- |
+| 10 | 0.96005 | 0.9197 |
+| 5 | 0.46968 | 0.4598 |
+| 2 | 0.1855 | 0.1839 |
+| 1 | 0.092355 | 0.09197 |
+| 0.5 | 0.046081 | 0.04598 |
+
+dt = 10 s から 5 s への次数は 1.03 で、1 次の方法である。誤差を 0.1 K 以内にする最大の刻みは約 1.08 s。
+
+## 構成図
 
 ```mermaid
 flowchart LR
-  A[入力と単位の確認] --> B[モデル・変換]
-  B --> C[出力と品質]
-  C --> D[残差・範囲の確認]
+  MO["ThermalPlant.mo: C*der(T)=G*(TEnv-T)+Q"] -->|"omc buildModelFMU(cs)"| FMU["ThermalPlant.fmu: modelDescription.xml と ThermalPlant.so（Euler 刻み h）"]
+  M["使う側（FMPy など）: 時計を持つ"] -->|"setReal TEnv, Q と doStep(t, h)"| FMU
+  FMU -->|"getReal T"| M
 ```
 
-入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。
+時間を進めるのは使う側の `doStep(t, h)` だけで、刻み h の中の積分は FMU に入っている。中が Euler の 1 刻みなので、誤差は h に比例する。
 
-## コードと具体例
-熱モデルの定常温度は `T_ss = Tenv + Q/G`、時定数は `tau=C/G` [s]。定数入力なら `T(t)=T_ss+(T(0)-T_ss) exp(-t/tau)` と比較できる。温度はK、熱入力QはW、GはW/K、CはJ/K。これらを混ぜて摂氏との差分を絶対温度と扱わない。
+## 実行
 
-```sh
-cd src/Modelica/ThermalPlant
-omc export.mos
+```bash
+python3 src/Python/figures/fig_thermal_plant_euler.py
+D=$(mktemp -d) && cp src/Modelica/ThermalPlant/* "$D" && cd "$D" && omc export.mos
 ```
 
-[モデル](../../src/Modelica/ThermalPlant/ThermalPlant.mo)をFMI 2 CSとして出力する手順。結果の実測はCIの `openmodelica` ジョブ（`src/Modelica/verify.mos` と `verify_results.py`）が行い、出力だけでは解の正しさは証明できない。
+1 本目は CSV 2 本と図 2 枚を作る（FMU は動かさない）。2 本目は一時フォルダで FMU に書き出す（`omc` が要る）。CI は `src/Modelica/verify.mos` で書き出し、`verify_results.py` で FMPy を使って照合する。
 
-## 実行と期待値
-`omc --version` の後、上のexportを実施し、生成FMUのmodelDescriptionと定常解・時定数を照合する。
+## 期待結果と図の読み方
 
-## エラーと対処
-`omc: command not found`はコンパイラ未導入。失敗をFMU生成成功と記録しない。
+![ThermalPlant の陽的 Euler と解析解の差。刻み 10 s は t = 100 s で 0.96 K、刻み 1 s は 0.0924 K。破線は CI の記録](../../data/thermal-plant-euler/error_vs_time.svg)
+
+縦軸は Euler − 解析解（K）。差は常に正で、t = 100 s の山の高さが刻みに比例する。破線は CI の記録で、頂点に重なる。
+
+![陽的 Euler の最大差と刻み。ほぼ直線で、1 次の見積もりに近く、CI の 2 点が乗る](../../data/thermal-plant-euler/error_vs_dt.svg)
+
+| 値 | 刻み 10 s | 刻み 1 s | 区分 |
+| --- | --- | --- | --- |
+| FMU と解析解の最大差 | 0.96 K | 0.0924 K | CI で実行（OpenModelica 1.27.2、run 42459071712） |
+| Python の Euler と解析解の最大差 | 0.96005 K | 0.092355 K | 手元で実行（Python。この章の図のモジュール） |
+| FMU と Euler の漸化式の最大差 | 5.68e-14 K | 5.68e-14 K | CI で実行（同じ run） |
+| 手元で書き出した FMU（omc 1.27.2、FMPy 0.3.26）の最大差 | 0.96 K | 0.0924 K | 手元で実行（2026-12-02。再現の確認で、根拠は CI） |
+
+CI の値と Python の値の差は CI の印字（3 桁）では 0 である。0.96 と 0.96005 の差 0.00005 K、0.0924 と 0.092355 の差 0.000045 K は表示の丸めで、印字されない桁を含めた差は 5.68e-14 K が上限になる。
+
+## 積分法を替える（CVODE）と、版による既定
+
+`--fmiFlags=s:cvode` で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K になった（S014、run 42459651986、CI で実行）。式は同じで、積分法が違う。CVODE の許容誤差は記録に無い【未確認】。
+
+既定は版で変わる。手引きは v1.26.0 で Forward Euler を既定、開発版で CVODE を既定と書く [133][134]。CI の 1.27.2 は Euler だった。1.27.2 の手引きは確かめていない【未確認】。
+
+## よくある誤りと切り分け
+
+- 0.96 K の差を FMU の故障と見る: 刻み 10 s の Euler の誤差。確認: 刻み 1 s で 0.0924 K に下がるか。
+- 入力を与えずに室温が合わない: `TEnv`・`Q` の `start` は 0.0 で、`.mo` の既定 293.15 K は入らない（手元の xml）。確認: 毎刻み前に `setReal`。
+- 初期温度が合わない: 状態 `T` の start は設定できず `T0` を使う（S016）。確認: [ThermalPlant](../../src/Modelica/ThermalPlant/ThermalPlant.mo)。
+- C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、100 s 後は 300.64 K（記録 300.6406286221184 K、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)）。ThermalPlant は Euler。[手順](../../src/C/thermal-fmu/README.md)。
 
 ## 演習
-Q=100 W、Tenv=293.15 Kの定常温度は？ ヒント: 対象の入力と符号を上の定義に戻す。
 
-## 解答・評価
-303.15 K。 根拠と単位を説明できたかを評価する。
+[演習 21](../exercises/21-fmu-export.md) の 6 問と発展 1 問。図解は [ch21-fmu-export-solver.html](../figures/explainers/ch21-fmu-export-solver.html)。スライド・対話（刻みを動かして誤差を見る）のノートは `src/marimo/ch21_fmu_export_solver.py`（[開き方](../../src/marimo/README.md)）。
 
-## 制約と一次出典
-確認日2026-11-05 UTC、対象: OpenModelica 1.27.2（CI、2026-11-08）。2026-11-05 時点は版未確認。一次情報: https://fmi-standard.org/docs/3.0.2/ 。取得状態は[出典台帳](../../doc/research/sources-integration.json)を参照。実行済み範囲と未実施は[検証記録](../../doc/reports/integration-validation.md)。
+## まとめと次の章
 
-## C製熱FMUによる再現可能な閉ループ
+- Co-Simulation の FMU はソルバを中に持ち、使う側は `doStep(t, h)` で時間を進める。
+- OpenModelica 1.27.2 の既定は通信刻みの陽的 Euler で、最大差は刻みに比例する（10 s で 0.96 K、1 s で 0.0924 K）。CI の値は漸化式と 5.68e-14 K で一致する。
+- CVODE にすると 5.79e-4 K。既定は版で変わる。
 
-一定入力TEnv=300 K、Q=50 W、C=1000 J/K、G=10 W/K、初期293.15 Kを100秒保持すると、解析解とFMPyの出力が一致する（テストは温度10桁まで）。これは独立C製FMUでありOpenModelica生成物ではない。 [手順・式と制約](../../src/C/thermal-fmu/README.md)、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)、[CSV](../../data/thermal-native/thermal_closed_loop.csv)、[SVG](../../data/thermal-native/thermal_closed_loop.svg)。
+次は [22](22-python-fmu.md)。
+
+## 制約と出典
+
+- 確認日: 2026-12-02。FMU の値は CI の記録（S012・S014、[STATUS.md](../../doc/reports/STATUS.md)）と手元の再現。
+- 範囲: 一定入力、600 s。入力を切り替える閉ループは [32](32-integration.md)。
+- 【未確認】: CVODE の許容誤差。1.27.2 の手引きの既定の記述。
+- [130] FMI 2.0.5 概要。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc>（確認日 2026-12-02 UTC、要旨のみ）。
+- [131] FMI 2.0.5 FMU の配布。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc>（同上）。
+- [132] FMI 2.0.5 CS のスキーマ。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc>（同上）。
+- [133] OpenModelica 手引き v1.26.0（FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html>（同上）。
+- [134] OpenModelica 手引き（開発版、FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html>（同上）。
+- [62] FMI 2.0.5 Co-Simulation API（`fmi2DoStep`）。書誌は `book/references.md`。
+
+[//]: # (chapter-type: v2)
