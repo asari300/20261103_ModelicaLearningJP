@@ -1,24 +1,143 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>22 PythonによるFMU実行</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>22 PythonによるFMU実行</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と用語</a></li><li><a href="#slide-3">適用時の判断</a></li><li><a href="#slide-4">データの流れ</a></li><li><a href="#slide-5">コードと具体例</a></li><li><a href="#slide-6">OMPython と掃引</a></li><li><a href="#slide-7">実行と期待値</a></li><li><a href="#slide-8">エラーと対処</a></li><li><a href="#slide-9">演習</a></li><li><a href="#slide-10">解答・評価</a></li><li><a href="#slide-11">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目的はPythonによるFMU実行の境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と用語"><h2>原理と用語</h2><p>FMPyのsimulate_fmuに時刻付き構造化配列を与え、通信点出力をCSVとSVGへ保存する。入力は単調増加の秒で、FMU内の実際の入力名と厳密に一致させる。</p>
-</section><section class="slide" id="slide-3" aria-label="適用時の判断"><h2>適用時の判断</h2><p>公式Reference FMUsのFMI 2 Feedthroughを実行済み。missing input警告の他変数は未指定であり、明示入力した連続入力のみを比較する。OMPythonではなくFMPyの例である。</p>
-</section><section class="slide" id="slide-4" aria-label="データの流れ"><h2>データの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  A[入力と単位の確認] --&gt; B[モデル・変換]
-  B --&gt; C[出力と品質]
-  C --&gt; D[残差・範囲の確認]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">呼び出しの順序</a></li><li><a href="#slide-4">数値例 1: 出力は 1 刻み遅れる</a></li><li><a href="#slide-5">数値例 2: 入力を書かないと start が使われる</a></li><li><a href="#slide-6">実行</a></li><li><a href="#slide-7">期待結果と図の読み方</a></li><li><a href="#slide-8">simulate_fmu と FMU2Slave</a></li><li><a href="#slide-9">よくある誤りと切り分け</a></li><li><a href="#slide-10">FMU ではない 2 例</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li><code>modelDescription.xml</code> から、変数の役割（入力・出力・パラメータ）と <code>start</code> を読み取れる。</li>
+<li>生成から終了までの呼び出し順と、<code>fmi2DoStep</code> を刻みごとに呼ぶ流れを説明できる。</li>
+<li>入力の書き忘れと、出力が 1 刻み遅れる現象を、記録の数値で説明できる。</li>
+</ul>
+<p>前提は <a href="20-fmi.html">20 FMIとFMUの境界</a> と <a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a>。時間は 50 分。次は <a href="23-rust.html">23 RustとFMUライフサイクル</a>。信頼できない FMU は読み込まず、実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>手順は 5 段。(1) <code>modelDescription.xml</code> を読む。(2) インスタンスを作る。(3) 初期化する。(4) <code>fmi2DoStep</code> を通信刻みごとに呼び、入力を書いて出力を読む。(5) 終了して解放する [62][161]。時間を進めるのは呼び出し側で、刻みの中の積分は FMU が行う。</p>
+<p>変数は役割（<code>causality</code>）で分かれる。<code>input</code> は呼び出し側が書き、<code>output</code> は読み、<code>parameter</code> は初期化の前に設定して以後は固定する。<code>input</code> に書かなければ FMU は <code>start</code> を使う [160]。C 製の熱 FMU の XML を標準ライブラリで読むと次のとおり。</p>
+<table>
+<thead>
+<tr>
+<th>変数</th>
+<th>役割</th>
+<th>単位</th>
+<th><code>start</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEnv</td>
+<td>input</td>
+<td>K</td>
+<td>293.15</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>input</td>
+<td>W</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T</td>
+<td>output</td>
+<td>K</td>
+<td>293.15</td>
+</tr>
+<tr>
+<td>C</td>
+<td>parameter（fixed）</td>
+<td>J/K</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>G</td>
+<td>parameter（fixed）</td>
+<td>W/K</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>OpenModelica 由来の FMU は <code>TEnv</code>・<code>Q</code> の <code>start</code> が 0.0 で、<code>.mo</code> の既定値 293.15 が入らない（<a href="21-fmu-export.html">21 章</a>）。<code>start</code> は XML を読んで確かめる。</p>
+</section><section class="slide" id="slide-3" aria-label="呼び出しの順序"><h2>呼び出しの順序</h2><pre><code class="language-mermaid">flowchart LR
+  R[&quot;読む: modelDescription.xml&quot;] --&gt; I[&quot;作る: instantiate&quot;]
+  I --&gt; P[&quot;setReal: C, G, 初期値&quot;]
+  P --&gt; S[&quot;setupExperiment, enterInitializationMode, exitInitializationMode&quot;]
+  S --&gt; L[&quot;刻みごと: setReal 入力, doStep(t, h), getReal 出力&quot;]
+  L --&gt;|&quot;終了時刻まで繰り返す&quot;| L
+  L --&gt; E[&quot;terminate, freeInstance&quot;]
 </code></pre>
-<p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
-</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../data/fmi/feedthrough_input.csv">入力CSV</a>はu(t)=tの線形補間。FMPy 0.3.26のFMI2 CSでは通信点t_nで入力を設定し、次の点まで保持して<code>doStep</code>、t_(n+1)として出力を保存する。直接通過FMUならy(t_(n+1))=u(t_n)=t_n（初期値は0）。同じ行の時刻との差を許容差で隠さず、直前の時刻と1e-12で比較する<a href="../../tests/test_integration_fmu_runner.py">テスト</a>。この遅れはFMPyの実行順序に依存し、すべてのmasterに一般化しない。</p>
-<pre><code class="language-sh">REFERENCE_FMU=&quot;$PWD/data/cache/fmi-ssp/Feedthrough.fmu&quot; .venv/bin/python -m unittest tests.test_integration_fmu_runner -v
+<p><code>setupExperiment</code> は <code>instantiate</code> の後、<code>enterInitializationMode</code> の前に呼ぶ [161]。入力は刻みの始めの時刻の値として設定し、<code>set</code> の直後に <code>doStep</code> を挟まず <code>get</code> を呼ぶことは認められない [62]。通信点と刻みの規則は <a href="32-integration.html">32 章</a> と <a href="25-cosimulation.html">25 章</a> にある。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 出力は 1 刻み遅れる"><h2>数値例 1: 出力は 1 刻み遅れる</h2><p>公式 Reference FMUs v0.0.42 の Feedthrough（FMI 2、CS）[164] は、入力 <code>Float64_continuous_input</code> をそのまま出力に返す。入力は u(t) = t（0、1、2 s の 3 点を線形補間）。FMPy 0.3.26 の <code>simulate_fmu</code> は刻み 0.004 s で 500 回 <code>doStep</code> を呼び、記録は 501 行になる。</p>
+<p>FMPy は時刻 t の入力を設定し、<code>doStep</code> で次の通信点に進んで出力を記録する [162]。入力は刻みの間保持されるので、y(t + h) = u(t) = t になる。t = 0.008 s の出力は 0.004、t = 0.012 s は 0.008、終点の t = 2 s は 1.996 で、入力との最大の差は 1 刻み分の 0.004。刻みの終わりの値を先に設定する master なら遅れは変わる。区分は 2026-11-05 の記録の再読み。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 入力を書かないと start が使われる"><h2>数値例 2: 入力を書かないと start が使われる</h2><p>preCICE の例（S010、S018）は、Room を FMU にして加熱量 Q だけを交換する。定常の室温は <code>(G TEnv + K Tset)/(G + K)</code>（G = 10 W/K、K = 50 W/K、Tset = 298.15 K）で、TEnv = 293.15 K なら 297.316667 K、0 K なら 248.458333 K。差は 48.9 K。</p>
+<p>Modelica 由来の FMU に <code>TEnv</code> を設定しなかった最初の run（42461476413）は 248.458 K で終わり、TEnv = 0 K の値と一致した。<code>TEnv = 293.15</code> を足すと 297.316667 K、解析値との差は 5.68e-14 K（run 42461793763）。C 製の熱 FMU は <code>start</code> が 293.15 なので、書かなくても同じ。</p>
+<p>Q の書き忘れも同じで、start の 0 W が使われ、定常 <code>TEnv + Q/G</code> は 293.15 K になり、100 W を書いた場合の 303.15 K より 10 K 低い。FMPy は信号表に無い入力ごとに <code>Warning: missing input for variable</code> を出すが止めない [162]。Feedthrough では 5 つの入力に出た（run 46887221268）。</p>
+</section><section class="slide" id="slide-6" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_fmu_io.py
+python3 -m unittest tests.test_book_figures -v
+REFERENCE_FMU=&quot;$PWD/data/cache/fmi-ssp/Feedthrough.fmu&quot; .venv/bin/python -m unittest tests.test_integration_fmu_runner -v
 </code></pre>
-<p>501行のCSVとSVGを一時領域に生成し検証する。未供給の他の型の入力についてFMPyは警告を出す。</p>
-</section><section class="slide" id="slide-6" aria-label="OMPython と掃引"><h2>OMPython と掃引</h2><p><a href="../../src/Python/examples/ompython_example.py">OMPython最小呼出</a> は <code>OMCSessionZMQ</code> を開始し MSL をロードしてバージョンを照会する。別途 OMPython、OpenModelica/omc と MSL が必要。CIにはOpenModelica本体はあるがOMPythonは入っておらず、この例は未実行。<code>python3 src/Python/examples/ompython_example.py</code> で実行し、起動失敗時は PATH とインストール先を確認する。FMU 実行ではない。</p>
-<p><a href="../../src/Python/examples/parameter_sweep.py">掃引</a> は次のコマンドで熱抵抗 1, 2, 3 K/kW と不正値 -1 を評価する。標準ライブラリのみの合成 1R1C モデルであり、FMU 掃引ではない。</p>
-<pre><code class="language-sh">python3 src/Python/examples/parameter_sweep.py /tmp/sweep.csv
+<p>1 本目は <code>data/fmu-io/</code> に CSV と図を作り、XML の <code>start</code>、記録の 501 行と 1 刻みの遅れ、呼び出し順を assert で確かめる。3 本目は FMPy と参照 FMU が要り、手元では動かしていない。</p>
+</section><section class="slide" id="slide-7" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/fmu-io/fmu_io_delay.svg" alt="Feedthrough FMU の入力と出力。入力 u(t) = t の直線に対し、FMPy が記録した出力の点は 1 刻み（0.004）下に並ぶ" /></p>
+<p>横軸は時刻（0〜0.04 s、10 刻み）、縦軸は無次元の値。線が入力、点が出力で、点は常に 1 刻み分だけ線の下にある。最初の 2 点は 0。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本章の図、XML の読み、呼び出し順の確認</td>
+<td>手元で実行（Python の標準ライブラリ。FMU は動かさない）</td>
+<td>図のモジュール（2026-12-02、S077）</td>
+</tr>
+<tr>
+<td>Feedthrough（実 FMU）を FMPy で 500 刻み</td>
+<td>CI で実行（<code>fmi</code> ジョブ、FMI 群 9 件合格）</td>
+<td>run 46887221268。値は <code>data/fmi/</code> の記録</td>
+</tr>
+<tr>
+<td>C 製の熱 FMU（開ループ、不正値の拒否、PID 閉ループ）</td>
+<td>CI で実行（同じ <code>fmi</code> ジョブ）</td>
+<td>同上。閉ループ 293.051902 K</td>
+</tr>
+<tr>
+<td>OpenModelica 由来の FMU を FMPy で</td>
+<td>CI で実行（<code>openmodelica</code> ジョブ。刻み 10 s で解析解と 0.96 K）</td>
+<td>run 46887221268（S012 の run 42459071712 と同じ値）</td>
+</tr>
+<tr>
+<td>入力を書かない Modelica 由来の FMU（preCICE）</td>
+<td>CI で実行（<code>precice</code> ジョブ）</td>
+<td>run 42461476413、42461793763</td>
+</tr>
+<tr>
+<td>手元での FMU の実行、信頼できない FMU、実機</td>
+<td>未実行</td>
+<td>FMPy を手元の環境に入れていない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-8" aria-label="simulate_fmu と FMU2Slave"><h2>simulate_fmu と FMU2Slave</h2><p><code>simulate_fmu</code>（高水準）は <code>time</code> 列つきの入力表を渡すと、補間・刻み・記録を FMPy が行う。連続入力は線形補間、離散入力は直前の値で、刻みは <code>output_interval</code>（CI の照合は 10 s と 1 s）[162]。<code>fmu_run.py</code> と <code>verify_results.py</code> が使う。</p>
+<p>入力が出力に依存する閉ループは、表を先に作れない。そのときは低水準の <code>FMU2Slave</code> で上の手順を自分で書く（<code>fmu_bridge.py</code>、<code>thermal_closed_loop.py</code>）。ループが手元にあるので、単位の変換や年齢の検査（32 章）を挟める。</p>
+</section><section class="slide" id="slide-9" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>定常値がずれる: 書かない入力は <code>start</code> で進む。確認: XML の <code>start</code> と <code>missing input</code> の警告。</li>
+<li>初期温度が合わない: OpenModelica 由来の FMU は状態 <code>T</code> の <code>start</code> を設定できず、<code>T0</code> を使う（S016）。確認: <a href="../../src/Modelica/ThermalPlant/ThermalPlant.mo">ThermalPlant</a>。</li>
+<li>K と ℃を取り違える: Feedthrough は単位が未指定で、機械は検出できない。熱 FMU は XML の <code>unit</code> が K で、K のまま ℃ の PID に渡すと 0 W になる（32 章）。確認: 境界の変換。</li>
+<li>同じ通信点でやり直す: 拒否される。確認: <code>test_thermal_native_fmi.py</code>。</li>
+</ul>
+</section><section class="slide" id="slide-10" aria-label="FMU ではない 2 例"><h2>FMU ではない 2 例</h2><p><a href="../../src/Python/examples/ompython_example.py">OMPython の最小呼出</a> は <code>omc</code> にバージョンを問い合わせる。CI に OMPython は無く、未実行。<a href="../../src/Python/examples/parameter_sweep.py">掃引</a> は標準ライブラリの 1R1C で熱抵抗 1、2、3 K/kW と不正値 -1 を評価する。</p>
+<pre><code class="language-bash">python3 src/Python/examples/parameter_sweep.py /var/tmp/sweep.csv
 </code></pre>
-<p>4行のうち3行は <code>ok</code>、負の抵抗は <code>error</code> と理由を記録し、エネルギー欄は空。失敗をゼロ値と混同しない。出力先への書込権限がなければ作業可能なパスを選ぶ。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上記テストを実行。依存FMPyとreference FMUが必要で、環境変数がない場合はスキップする。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと対処"><h2>エラーと対処</h2><p>入力名がFMU定義と異なると入力されない。時刻の重複・逆順・非有限値はrunnerが拒否する。</p>
-</section><section class="slide" id="slide-9" aria-label="演習"><h2>演習</h2><p>入力時刻が逆順なら？ ヒント: 対象の入力と符号を上の定義に戻す。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価"><h2>解答・評価</h2><p>呼出前の検証でValueErrorとし、結果を作らない。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: FMPy 0.3.26。一次情報: https://fmpy.readthedocs.io/en/latest/ 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
+<p>4 行のうち 3 行が <code>ok</code>、負の抵抗は <code>error</code> と理由を記録し、エネルギー欄は空。</p>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/22-python-fmu.md">演習 22</a> の 7 問と発展 1 問（遅れ、start、書き忘れ、呼び出し順、入力時刻、高水準と低水準、区分）。</p>
+<p>図解は <a href="../../book/figures/explainers/ch22-fmu-call-flow.html">ch22-fmu-call-flow.html</a>。ノートは <code>src/marimo/ch22_fmu_io.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>手順は XML を読む、作る、初期化する、<code>doStep</code> を刻みごとに呼ぶ、終了する。書かない入力は <code>start</code> が使われる。</li>
+<li>Feedthrough の出力は 1 刻み（0.004 s）遅れる。TEnv を書かないと室温は 248.458 K で止まり、48.9 K ずれた。</li>
+<li>FMU の実行は CI の記録で、手元では動かしていない。</li>
+</ul>
+<p>次は <a href="23-rust.html">23 RustとFMUライフサイクル</a>。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。FMPy 0.3.26、FMI 2.0.5。</li>
+<li>【未確認】: FMPy の公式文書（<a href="https://fmpy.readthedocs.io/en/latest/">https://fmpy.readthedocs.io/en/latest/</a> は入口のみ。挙動はソースで確認）。Feedthrough の XML。</li>
+<li>[62] FMI 2.0.5 Co-Simulation API。<a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc</a>（確認日 2026-12-02 UTC、本文を取得）。</li>
+<li>[160] 共通スキーマ。<a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_2_common_schema.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_2_common_schema.adoc</a>（同上）。</li>
+<li>[161] 共通 API。<a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc</a>（同上）。</li>
+<li>[162] FMPy 0.3.26 の <code>simulation.py</code>。<a href="https://github.com/CATIA-Systems/FMPy/blob/v0.3.26/src/fmpy/simulation.py">https://github.com/CATIA-Systems/FMPy/blob/v0.3.26/src/fmpy/simulation.py</a>（同上）。</li>
+<li>[164] Reference FMUs v0.0.42。<a href="https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42">https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.42</a>（同上、頁のみ）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="21-fmu-export.html">前の章</a> <a href="23-rust.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
