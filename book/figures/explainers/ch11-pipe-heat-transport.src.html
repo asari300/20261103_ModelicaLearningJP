@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>流量が決める熱と遅れ</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code, .ve-table td { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">11 Buildings：熱輸送・配管の遅れ・依存の読み方</p>
+    <h1>同じ質量流量が、運ぶ熱と届くまでの遅れを決める。SimpleHouse の水の回路に配管は無い</h1>
+    <p class="lead">水が配管を流れると、熱は <code>Q = m_dot*cp*dT</code> で運ばれ、温度の変化は <code>tau = rho*A*L/m_dot</code> だけ遅れて届く。09 章の配管（14.62 kg/s）では 612 kW（10 K のとき）と 1.337 s。流量を 1 kg/s に落とすと、熱は 41.84 kW、遅れは 19.55 s になる。Python の計算で、Modelica の結果ではない。</p>
+  </header>
+
+  <figure id="fig-flow">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 340" aria-label="質量流量 14.62 kg/s から 2 つの量が決まる。熱流 Q は m_dot*cp*dT で、10 K のとき 612 kW。輸送遅れ tau は M/m_dot で、水の質量 19.55 kg から 1.337 s。">
+      <path class="ve-e" d="M95 100V130"/>
+      <path class="ve-e" d="M225 100V130"/>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="20" width="280" height="80" rx="6"/><text x="160" y="46">質量流量 m_dot</text><text class="sub" x="160" y="76">14.62 kg/s（09 章）</text></g>
+      <g class="ve-n"><rect class="sh" x="10" y="130" width="145" height="130" rx="6"/><text x="82" y="154">熱流 Q</text><text class="sub" x="82" y="184">m_dot*cp*dT</text><text class="sub" x="82" y="212">dT = 10 K で</text><text class="sub" x="82" y="238">612 kW</text></g>
+      <g class="ve-n"><rect class="sh" x="165" y="130" width="145" height="130" rx="6"/><text x="237" y="154">遅れ tau</text><text class="sub" x="237" y="184">M/m_dot</text><text class="sub" x="237" y="212">M = 19.55 kg</text><text class="sub" x="237" y="238">1.337 s</text></g>
+      <text class="ve-tag" x="10" y="296">1 kg/s のとき Q 41.84 kW</text>
+      <text class="ve-tag" x="10" y="318">tau 19.55 s（m_dot に反比例）</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>Q は m_dot に比例し、tau は反比例する。M は配管が抱える水の質量 <code>rho*A*L</code>（体積 19.6 L）。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">完全混合の近似</p>
+    <h2>1 個の完全混合は t = tau で 0.632、数を増やすと階段の途中の 0.5 に近づく</h2>
+    <figure id="fig-mixed">
+      <div class="frame">
+        <ve-bars max="1" label="入口の階段に対する出口の上昇の割合（t = tau のとき）。完全混合 1 個が 0.632、5 個が 0.560、20 個が 0.530"><ve-bar value="0.632" hot>1 個</ve-bar><ve-bar value="0.560">5 個</ve-bar><ve-bar value="0.530">20 個</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>平均の遅れはどの個数でも tau。個数が少ないほど、遅れの分布が広く、t = tau より早く届く分が多い。90 % に達するのは、1 個で <code>tau*ln(10) = 3.08 s</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">依存の読み方</p>
+    <h2><code>uses</code> は宣言。読み込まれた版は翻訳ログで確かめる</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>取得した版</th><th>uses の MSL</th><th>CI</th></tr></thead>
+      <tbody>
+        <tr><td>v12.1.0（CI の版）</td><td>4.0.0</td><td>4.0.0 を指定して一致</td></tr>
+        <tr><td>開発ブランチ 15.0.0</td><td>4.1.0</td><td>実行していない</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">SimpleHouse の流量</p>
+    <h2>700 W と 10 K から決まる 0.01667 kg/s。cp が 4200 と 4184 で 0.38 % ずれる</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>式と値</th><th>何の結果か</th></tr></thead>
+      <tbody>
+        <tr><td><code>700/10/4200 = 0.01667 kg/s</code></td><td>SimpleHouse の <code>mWat_flow_nominal</code>（v12.1.0 の記述）</td></tr>
+        <tr><td><code>0.01667*4200*10 = 700 W</code></td><td>sizing の定数で閉じる</td></tr>
+        <tr><td><code>0.01667*4184*10 = 697.3 W</code></td><td>媒体の cp（MSL の ConstantPropertyLiquidWater）。700 W には 10.04 K</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、Python の計算と CI の記録の再読み。手元では Buildings を実行していない</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>Q、tau、完全混合の割合</td><td>Python の計算（手元で実行）。Modelica の結果ではない</td></tr>
+        <tr><td>1247 式、19.84〜22.00 ℃、85 %、1.403e7 J、5.10e7 J、5.17e7 J</td><td>実行した（CI、run 42466555449、Buildings v12.1.0、OpenModelica 1.27.2）の記録の転記</td></tr>
+        <tr><td>598 W、590 W、0.855、0.281 K</td><td>上の記録を割り算した Python の算術</td></tr>
+        <tr><td>配管の遅れ 1173 s</td><td>仮に 09 章の配管を入れた算数。SimpleHouse に配管は無い</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>仕組みを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch11-pipe-heat-transport-diagram.svg" width="968" height="691" alt="質量流量 14.62 kg/s から、熱流 Q と輸送遅れ tau が決まる。下に完全混合の近似と、SimpleHouse の水回路に配管が無いことの 2 つの枠">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch11-pipe-heat-transport.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/11-buildings.md">Buildings：熱輸送・配管の遅れ・依存の読み方</a>。演習: <a href="../../exercises/11-buildings.md">演習 11</a>。ノート: <code>src/marimo/ch11_pipe_heat_transport.py</code>。数値は本文と <code>src/Python/figures/fig_pipe_heat_transport.py</code> の出力、CI の記録に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

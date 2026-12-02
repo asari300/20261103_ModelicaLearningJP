@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S066 book-p10-ch11 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S066 book-p10-ch11">
+
+<section class="slide" id="S01">
+  <span class="tag">S066 · 2026-12-02 · 本編 P10</span>
+  <h1>11 章を、熱輸送・配管の遅れ・依存の読み方の章に組み直した</h1>
+  <p class="lead">Buildings の紹介と SimpleHouse の結果の羅列だった章を、式・数値例・図・演習・ノート・図解のそろった型にした</p>
+  <div class="big">09 章の配管（14.62 kg/s）で、遅れは <b>1.337 s</b>、10 K の熱は <b>612 kW</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P10 の 11 章の分</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。<code>Q = m_dot*cp*dT</code> と <code>tau = rho*A*L/m_dot</code> の導出と単位、完全混合の近似との比較</li>
+    <li><code>uses</code> の読み方（v12.1.0 は Modelica 4.0.0、開発ブランチは 4.1.0）と、SimpleHouse の CI の記録の整理（図は作らない）</li>
+    <li>演習 11 を 7 問と発展 1 問に。<code>fig_pipe_heat_transport.py</code>・図 2 枚・ノート・図解・Excalidraw。12・13 章は触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>09 章の配管にそろえ、CI の値は転記と算術に分ける</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>配管</td><td><code>fig_pipe_flow</code> を import（L = 10 m、D = 0.05 m、14.62 kg/s）</td><td>記号・数値を 09 章とそろえる</td></tr>
+    <tr><td>cp</td><td>4184（MSL）。SimpleHouse の流量は 4200 で決まり、0.38 % の差</td><td>どちらも出典つきで、差を数値で示す</td></tr>
+    <tr><td>SimpleHouse</td><td>水回路に配管は無い。遅れの 1173 s は「仮に入れた算数」</td><td>記録と算術を混ぜない</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>）</td><td>Buildings は <code>buildings</code> ジョブだけが取得</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>熱・遅れ・完全混合・CI の記録</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th></tr>
+    <tr><td>14.62 kg/s の配管</td><td>水 19.55 kg、遅れ 1.337 s、61.2 kW/K（10 K で 612 kW）</td></tr>
+    <tr><td>流量を 1 kg/s に</td><td>遅れ 19.55 s、41.84 kW（反比例と比例）</td></tr>
+    <tr><td>t = tau の上昇</td><td>完全混合 1 個 0.632、5 個 0.560、20 個 0.530（階段の途中の 0.5 に近づく）</td></tr>
+    <tr><td>SimpleHouse の流量</td><td>700/10/4200 = 0.01667 kg/s。cp = 4184 なら 697.3 W</td></tr>
+    <tr><td>CI の記録（run 42466555449）</td><td>加熱器 5.17e7 J は平均 598 W、オン率 0.855（記録 85 %）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="質量流量が熱流と輸送遅れの両方を決め、SimpleHouse の水回路には配管が無いので遅れは CI の記録に現れない流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">質量流量 m_dot</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">熱流 Q と遅れ tau</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">SimpleHouse に配管なし</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>12・13 章は後続のセッション。13 章の演習の「二つ」の件（S042）は 13 章の分</li>
+    <li>01 章の地図に 11 章の行を足す（S064 が 01 章を触っているので、親が統合）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
