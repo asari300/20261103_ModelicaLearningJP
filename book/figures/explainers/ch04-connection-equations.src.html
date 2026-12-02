@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>つなぐと potential は等しく、flow は和が 0 になる</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--accent); }
+.dot.known { fill: var(--border-bright); }
+.link { stroke: var(--accent); stroke-width: 2; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.ve-table td, .ve-table th { overflow-wrap: anywhere; }
+.num td:nth-child(n+2), .num th:nth-child(n+2) { white-space: nowrap; overflow-wrap: normal; text-align: right; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">04 非因果モデリングと接続：connect が足す式</p>
+    <h1>つなぐと、potential は等しくなり、flow は和が 0 になる。大きさ k の接続集合は k 本の式を足す</h1>
+    <p class="lead">3 つの端子をつなぐと、電位の等号が 2 本、電流の和が 1 本で、合計 3 本。RCComponents の 23 本は、部品の式 16 本と、接続の式 7 本（2 + 2 + 3）の合計。熱でも形は同じで、HeatCapacityComponents の 12 本は 8 + 4。</p>
+  </header>
+
+  <figure id="fig-set">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 280" aria-label="3 つの端子 a、b、c が 1 つの接続点につながる。電位は a.v = b.v = c.v の等号 2 本、電流は a.i + b.i + c.i = 0 の和 1 本。合計 3 本で、接続集合の大きさ k = 3 と同じ。">
+      <circle class="dot" cx="160" cy="110" r="8"/>
+      <path class="link" d="M50 40L160 110"/>
+      <path class="link" d="M160 20V110"/>
+      <path class="link" d="M270 40L160 110"/>
+      <text class="ve-tag key" x="30" y="30" text-anchor="middle">a</text>
+      <text class="ve-tag key" x="160" y="14" text-anchor="middle">b</text>
+      <text class="ve-tag key" x="290" y="30" text-anchor="middle">c</text>
+      <text class="ve-tag" x="10" y="150">接続集合 {a, b, c}、k = 3</text>
+      <path class="guide" d="M10 164H310"/>
+      <text class="ve-tag" x="10" y="190">potential: a.v = b.v = c.v</text>
+      <text class="ve-tag key" x="10" y="212">等号 k-1 = 2 本</text>
+      <text class="ve-tag" x="10" y="238">flow: a.i + b.i + c.i = 0</text>
+      <text class="ve-tag key" x="10" y="260">和 1 本。合計 3 本</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>connect が 2 本（a-b と b-c）でも、足される式は端子の集合の大きさ 3 で決まる。説明用で、実行していない。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">flow の符号</p>
+    <h2>flow は部品に入る向きが正。熱が流れ込む側は +、出る側は -</h2>
+    <figure id="fig-sign">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 330" aria-label="HeatCapacityComponents の初期値での熱の流れ。ambient から conductor を通って capacity へ 100 W が流れる。ambient.port の Q_flow は -100 W、conductor.port_a は +100 W。conductor.port_b は -100 W、capacity.port は +100 W。接続ごとの和は 0。">
+        <g class="ve-n"><rect class="sh" x="90" y="10" width="140" height="44" rx="8"/><text x="160" y="37">ambient</text></g>
+        <path class="ve-e is-hot" d="M160 54V124"/>
+        <text class="ve-tag key" x="150" y="84" text-anchor="end">-100 W</text>
+        <text class="ve-tag key" x="170" y="84">+100 W</text>
+        <text class="ve-tag" x="170" y="108">和 = 0</text>
+        <g class="ve-n"><rect class="sh" x="90" y="124" width="140" height="44" rx="8"/><text x="160" y="151">conductor</text></g>
+        <path class="ve-e is-hot" d="M160 168V238"/>
+        <text class="ve-tag key" x="150" y="198" text-anchor="end">-100 W</text>
+        <text class="ve-tag key" x="170" y="198">+100 W</text>
+        <text class="ve-tag" x="170" y="222">和 = 0</text>
+        <g class="ve-n"><rect class="sh" x="90" y="238" width="140" height="44" rx="8"/><text x="160" y="265">capacity</text></g>
+        <text class="ve-tag" x="10" y="312">Q_flow は、部品に入る向きが正</text>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>T = 283.15 K、TOut = 293.15 K、G = 10 W/K の初期値。通る熱は 10 × 10 = 100 W。線の両側の値は、左が上の部品の port、右が下の部品の port の Q_flow。C = 1000 J/K なので der(T) = 100 / 1000 = 0.1 K/s（手計算）。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">RCComponents の内訳</p>
+    <h2>23 本は、部品の式 16 本と、接続の式 7 本の合計</h2>
+    <div class="ve-table"><table class="num">
+      <thead><tr><th>部品</th><th>変数</th><th>式</th></tr></thead>
+      <tbody>
+        <tr><td>source（ConstantVoltage）</td><td>6</td><td>4</td></tr>
+        <tr><td>resistor</td><td>9</td><td>7</td></tr>
+        <tr><td>capacitor</td><td>6</td><td>4</td></tr>
+        <tr><td>ground</td><td>2</td><td>1</td></tr>
+        <tr><td>connect（集合 2・2・3）</td><td>0</td><td>7</td></tr>
+        <tr><td>全体</td><td>23</td><td>23</td></tr>
+      </tbody>
+    </table></div>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">部品の式</span><span class="val">16<span class="unit">本</span></span></div>
+      <div class="kpi"><span class="ve-label">connect が足す式</span><span class="val">7<span class="unit">本</span></span></div>
+      <div class="kpi"><span class="ve-label">CI の印字（全体）</span><span class="val">23<span class="unit">の式と 23 の変数</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">熱でも同じ形</p>
+    <h2>HeatCapacityComponents は 8 + 4 = 12 本。03 章の HeatCapacity の 1 本に戻る</h2>
+    <div class="ve-table"><table class="num">
+      <thead><tr><th>部品</th><th>変数</th><th>式</th></tr></thead>
+      <tbody>
+        <tr><td>ambient（FixedTemperature）</td><td>2</td><td>1</td></tr>
+        <tr><td>conductor（ThermalConductor）</td><td>6</td><td>4</td></tr>
+        <tr><td>capacity（HeatCapacitor）</td><td>4</td><td>3</td></tr>
+        <tr><td>connect（集合 2・2）</td><td>0</td><td>4</td></tr>
+        <tr><td>全体</td><td>12</td><td>12</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数は、字面の数え方、ソースを読んだ内訳、CI の印字の 3 つ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>接続集合の大きさと接続の式（7 本、4 本）</td><td>手元で実行（Python、正規表現）</td></tr>
+        <tr><td>部品の式の内訳（16 本、8 本）</td><td>MSL v4.0.0 のソースを読んだ。試験は表の足し算だけを見る</td></tr>
+        <tr><td>checkModel の印字（23 と 23、12 と 12）</td><td>CI の既存の記録（run 46891730483）</td></tr>
+        <tr><td>3 端子の式、基準電位の無い model</td><td>未実行（説明用）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>端子をつなぐと、potential と flow の式が 1 組ずつ足され、model の式の数になる</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch04-connection-equations-diagram.svg" width="968" height="594" alt="3 つの端子 a、b、c の connect が接続集合を作り、potential の等号 2 本と flow の和 1 本を足す。RCComponents は部品の式 16 本と connect の式 7 本で 23 本">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch04-connection-equations.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/04-acausal.md">非因果モデリングと接続</a>。演習: <a href="../../exercises/04.md">演習 04</a>。ノート: <code>src/marimo/ch04_connection_equations.py</code>。数値は本文と <code>src/Modelica/model_counts.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

@@ -6,6 +6,7 @@
 | --- | --- |
 | [ch01_learning_path.py](ch01_learning_path.py) | [01 Modelicaの全体像と学習経路](../../book/chapters/01-learning-path.md)（実行できる `.mo` が無い章。ノートの開き方とボタンの意味を最初の 1 枚で説明。RC の `.mo` は 05 章） |
 | [ch03_declaration_equation_count.py](ch03_declaration_equation_count.py) | [03 Modelicaの文法と方程式](../../book/chapters/03-language.md)（`package.mo` の model を選ぶと宣言と方程式の一覧と数が出る。同じモデルを 05・08 章のノートが実行しているので、`.mo` のセルは置かない（`# no-mo:`）） |
+| [ch04_connection_equations.py](ch04_connection_equations.py) | [04 非因果モデリングと接続](../../book/chapters/04-acausal.md)（接続集合の大きさ k のスライダーと、`package.mo` の部品版 model を選んで接続の式を数える対話。同じモデルを CI が動かすので、`.mo` のセルは置かない（`# no-mo:`）） |
 | [ch05_euler_stability.py](ch05_euler_stability.py) | [05 ODE・DAEと数値計算](../../book/chapters/05-numerics.md)（`.mo` の `RC` を実行する。CI の記録 2.72e-6 V と照合） |
 | [ch08_spring_heat_balance.py](ch08_spring_heat_balance.py) | [08 RC・ばね質点・熱容量を比べる](../../book/chapters/08-basic-models.md)（`.mo` の `SpringMass` と `HeatCapacity` を実行する。CI の記録 1.19e-5 m・3.58e-4 K と照合） |
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
