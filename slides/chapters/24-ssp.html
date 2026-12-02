@@ -1,21 +1,144 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 SSPの構造とパラメータ</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>24 SSPの構造とパラメータ</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と用語</a></li><li><a href="#slide-3">適用時の判断</a></li><li><a href="#slide-4">データの流れ</a></li><li><a href="#slide-5">コードと具体例</a></li><li><a href="#slide-6">実行と期待値</a></li><li><a href="#slide-7">エラーと対処</a></li><li><a href="#slide-8">演習</a></li><li><a href="#slide-9">解答・評価</a></li><li><a href="#slide-10">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目的はSSPの構造とパラメータの境界と検証範囲を説明できること。前提は基本的な微分方程式とPython、目安30分。安全上、実設備に接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と用語"><h2>原理と用語</h2><p>SSP 2.0ではZIPルートにSystemStructure.ssdを置き、SSDがシステム、コンポーネント、コネクタと接続を記述する。SSVはパラメータ値、SSMはその名前等の写像を担う。</p>
-</section><section class="slide" id="slide-3" aria-label="適用時の判断"><h2>適用時の判断</h2><p>SSDのParameterBindingがSSVと必要なSSMを参照する。例専用検査はコネクタとFMUおよび接続両端の単位属性の文字列一致を確認する。両方未指定なら通すが、無次元と断定せず単位不明として扱う。片側だけ未指定や異なる単位は拒否する。単位定義の次元等価性・変換、SSVパラメータの単位整合、一般SSP全体の検証は行わない。XSD検証は構文の検査であり、SSP実行器による動作は未検証。</p>
-</section><section class="slide" id="slide-4" aria-label="データの流れ"><h2>データの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  A[入力と単位の確認] --&gt; B[モデル・変換]
-  B --&gt; C[出力と品質]
-  C --&gt; D[残差・範囲の確認]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">ZIP の構造のツリー</a></li><li><a href="#slide-4">.ssd・.ssv・.ssm の中身</a></li><li><a href="#slide-5">数値例 1: .ssd の要素を数える</a></li><li><a href="#slide-6">数値例 2: CI の記録</a></li><li><a href="#slide-7">検査が確かめること、確かめないこと</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>SSP の ZIP に入るファイルの役割（<code>.ssd</code>・<code>.ssv</code>・<code>.ssm</code>・<code>resources/</code>）を言える。</li>
+<li><code>.ssd</code> から、部品・コネクタ・接続の数を数えられる。</li>
+<li>検査が確かめることと、確かめないことを分けて言える。</li>
+</ul>
+<p>前提は <a href="20-fmi.html">20 FMIとFMUの中身</a>。呼び出しの順は <a href="22-python-fmu.html">22</a>・<a href="23-rust.html">23</a>。時間は 45 分。次は <a href="25-cosimulation.html">25 協調シミュレーションの master</a>。実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>SSP（System Structure and Parameterization）は、複数の部品（主に FMU）のつなぎ方とパラメータを、道具に依らずに運ぶ規格で、FMI の延長にある [253]。FMU は 1 つのモデルの入れ物、SSP は FMU をいくつ、どうつなぐかの記述である。</p>
+<p>つなぎ方は <code>.ssd</code>、パラメータの値は <code>.ssv</code>、値の名前の対応づけは <code>.ssm</code> に、XML で書く。これらと FMU を 1 つの ZIP にしたものが <code>.ssp</code> である。</p>
+</section><section class="slide" id="slide-3" aria-label="ZIP の構造のツリー"><h2>ZIP の構造のツリー</h2><p>SSP 2.0 は ZIP に次を求める [250]。</p>
+<ul>
+<li>ルートの <code>SystemStructure.ssd</code>（MUST）。別名の <code>.ssd</code> を足して変種にしてもよい。</li>
+<li><code>resources/</code> に FMU・<code>.ssv</code>・<code>.ssm</code> を置いてよい（MAY）。<code>extra/</code> と <code>documentation/</code> も MAY で、ほかの接頭辞は予約。</li>
+</ul>
+<p><code>build_ssp.py</code> が書く <code>.ssp</code> のエントリは 4 つ（<code>build_ssp.py:15</code>）。FMU を除く 3 つがリポジトリにある。</p>
+<pre><code class="language-text">two.ssp
+├─ SystemStructure.ssd      1212 B   src/Python/ssp/
+└─ resources/
+   ├─ Feedthrough.fmu       リポジトリに無い（取得して SHA-256 を照合する）
+   ├─ parameters.ssv         298 B   src/Python/ssp/resources/
+   └─ mapping.ssm            249 B   src/Python/ssp/resources/
 </code></pre>
-<p>入力と出力の対応を保つため、各境界で単位、時刻、失敗時の扱いを確認する。矢印は実ネットワークの存在を意味しない。</p>
-</section><section class="slide" id="slide-5" aria-label="コードと具体例"><h2>コードと具体例</h2><p><a href="../../src/Python/ssp/SystemStructure.ssd">SSD</a>でfirst出力をsecond入力へ接続し、<a href="../../src/Python/ssp/resources/parameters.ssv">SSV</a>の<code>gainSetting</code>を<a href="../../src/Python/ssp/resources/mapping.ssm">SSM</a>でfirstの<code>Float64_fixed_parameter</code>に写像する。この値は固定パラメータであり、信号のゲインを意味しない。XMLはZIPを開かず閲覧できる。</p>
-<pre><code class="language-sh">python3 scripts/fetch_reference_fmu.py
+<p>FMU は公式の参照 FMU で、<code>scripts/fetch_reference_fmu.py</code> が SHA-256 を固定して取得する。エントリが過不足なく 4 つでなければ検査は落ちる（<code>build_ssp.py:22</code>）。</p>
+</section><section class="slide" id="slide-4" aria-label=".ssd・.ssv・.ssm の中身"><h2>.ssd・.ssv・.ssm の中身</h2><p><code>SystemStructure.ssd</code> は、System の中に Component（部品。<code>source</code> で FMU を指す）と Connections を持つ [251]。コネクタの名前は FMU の変数の名前と一致させるが、接続に使う分だけあればよい。Connection の <code>start</code>・<code>end</code> は向きでなく、データの向きはコネクタの kind（input・output）が決める。</p>
+<p>ParameterBinding が <code>.ssv</code> を、その中の ParameterMapping が <code>.ssm</code> を指す。<code>.ssm</code> の <code>source</code> が <code>.ssv</code> の名前、<code>target</code> が部品の変数の名前で、書かない値は適用されない [252]。この例は <code>first</code> だけに、<code>gainSetting</code>（2.0）を FMU の固定パラメータ <code>Float64_fixed_parameter</code> へ写す。信号のゲインではない。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 1: .ssd の要素を数える"><h2>数値例 1: .ssd の要素を数える</h2><p><code>SystemStructure.ssd</code>（19 行）を標準ライブラリの XML で数えると、System 1、Component 2、Connector 2、Connection 1、ParameterBinding 1。2 つの部品は同じ FMU を指し、<code>first</code> の出力を <code>second</code> の入力につなぐ（<code>SystemStructure.ssd:5</code>、<code>SystemStructure.ssd:17</code>）。</p>
+<p>コネクタが 2 つなのは、接続の両端だけを宣言したからで、FMU の変数 15 個（手元で <code>two.ssp</code> を作って数えた）の残りは宣言していない。区分は実行した（手元、図のモジュール）。ZIP も FMU も開いていない。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 2: CI の記録"><h2>数値例 2: CI の記録</h2><p>CI の <code>fmi</code> ジョブは <code>--ssp</code> の 5 件を実行して合格した（run 46887221268、<code>SSP: PASS=5 FAIL=0 SKIP=0</code>）。内訳は作って検査する 1 件、<code>Real</code> を <code>Integer</code> に書き換えると拒否する 1 件、単位の 3 件（<code>unit=&quot;1&quot;</code> の一致は通す、K と s の接続は拒否、単位の無いコネクタに K と書くと拒否）。出力の <code>SSP references verified; XSD not checked</code> は、XSD を見ていないことを示す。</p>
+</section><section class="slide" id="slide-7" aria-label="検査が確かめること、確かめないこと"><h2>検査が確かめること、確かめないこと</h2><p><code>validate()</code> の確認は 16 個で（<code>build_ssp.py:22</code> から <code>build_ssp.py:79</code>）、ZIP と XML を読むだけで FMU は呼ばない。</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>確かめること</th>
+<th>件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZIP</td>
+<td>エントリが 4 つで過不足・重複が無い、危険なパスが無い</td>
+<td>2</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>3 文書のルートと version 2.0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>FMU</td>
+<td>FMI 2 の Co-Simulation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>部品</td>
+<td>2 つ、FMU の参照、コネクタ（名前・kind・Real）、単位の文字列一致</td>
+<td>4</td>
+</tr>
+<tr>
+<td>接続</td>
+<td>存在、両端、両端の単位</td>
+<td>3</td>
+</tr>
+<tr>
+<td>パラメータ</td>
+<td>binding が 1 つ、mapping の参照、空でない、target が FMU の parameter</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>確かめないこと。</p>
+<ul>
+<li>SSP をつないで実行すること。SSP を読み込んで連成を動かす道具は、このリポジトリで使っておらず未実行。</li>
+<li>一般の SSP。部品は 2 つ、FMU は 1 つ（<code>build_ssp.py:40</code>）で、start を output、end を input に固定する（<code>build_ssp.py:62</code>）。仕様より厳しい。</li>
+<li>単位の次元の等価と換算。文字列の一致だけ（<code>build_ssp.py:52</code>、<code>build_ssp.py:65</code>）。</li>
+<li>XSD。<code>--xsd</code> を付けたときだけ動く（<code>build_ssp.py:80</code>）。CI は付けない。</li>
+</ul>
+</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  SSD[&quot;SystemStructure.ssd&quot;] --&gt;|&quot;source&quot;| FMU[&quot;resources/Feedthrough.fmu&quot;]
+  SSD --&gt;|&quot;ParameterBinding&quot;| SSV[&quot;resources/parameters.ssv&quot;]
+  SSD --&gt;|&quot;ParameterMapping&quot;| SSM[&quot;resources/mapping.ssm&quot;]
+  SSD --&gt;|&quot;Connection&quot;| CON[&quot;first の出力 から second の入力&quot;]
+</code></pre>
+<p>矢印は <code>.ssd</code> が何を指すかで、実行の流れではない。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_ssp_tree.py
+python3 scripts/fetch_reference_fmu.py
 python3 src/Python/ssp/build_ssp.py data/cache/fmi-ssp/two.ssp
 .venv/bin/python src/Python/ssp/build_ssp.py --validate --xsd data/cache/fmi-ssp/two.ssp
 </code></pre>
-<p>独自の例専用参照検査に加え、公式SSP 2.0 XSDで3文書を検証する。適合する構造でもSSP実行器での動作や数値結果は未検証。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待値"><h2>実行と期待値</h2><p>上記コマンドで構築とXSD確認。lxmlが必要。</p>
-</section><section class="slide" id="slide-7" aria-label="エラーと対処"><h2>エラーと対処</h2><p><code>missing resource</code>ならSSDの相対パス、XML namespace、ZIPのルートを確認。schema不足は取得scriptで補う。</p>
-</section><section class="slide" id="slide-8" aria-label="演習"><h2>演習</h2><p>パッケージの必須ルート項目は？ ヒント: 「原理と用語」の節に戻る。</p>
-</section><section class="slide" id="slide-9" aria-label="解答・評価"><h2>解答・評価</h2><p>SystemStructure.ssd。 根拠と単位を説明できたかを評価する。</p>
-</section><section class="slide" id="slide-10" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC、対象: SSP 2.0。一次情報: https://ssp-standard.org/docs/2.0/ 。取得状態は<a href="../../doc/research/sources-integration.json">出典台帳</a>を参照。実行済み範囲と未実施は<a href="../../doc/reports/integration-validation.md">検証記録</a>。</p>
+<p>1 本目は図と CSV を作る。2 本目は参照 FMU と公式 XSD を取得し（ネットワーク）、3 本目は <code>.ssp</code> を作って検査し、4 本目は XSD も見る（lxml が要る）。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/ssp-tree/ssp_tree.svg" alt="SSP の ZIP のツリーと、SystemStructure.ssd が 2 つの部品をつなぐ様子" /></p>
+<p>左は ZIP のエントリ 4 つで、赤の破線の FMU だけリポジトリに無い。右は <code>.ssd</code> で、接続が 1 本、binding は <code>first</code> にだけある。数は <code>data/ssp-tree/ssd_elements.csv</code>。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>図と、要素・確認の数</td>
+<td>実行した（手元、標準ライブラリ）</td>
+<td>図のモジュール（S087）</td>
+</tr>
+<tr>
+<td>SSP の構造の検査 5 件</td>
+<td>CI で実行</td>
+<td>run 46887221268 の <code>fmi</code> ジョブ</td>
+</tr>
+<tr>
+<td>XSD つきの検査</td>
+<td>実行した（手元、<code>SSP 2.0 XSD valid</code>）。CI は未実行</td>
+<td>作業記録</td>
+</tr>
+<tr>
+<td>SSP を読む実行器、連成の実行</td>
+<td>未実行</td>
+<td>道具を使っていない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li><code>unexpected, missing, or duplicate archive entries</code>: ZIP のルートか名前が違う（<code>resources/</code> の付け忘れ、フォルダごとの圧縮）。確認: <code>python3 -m zipfile -l two.ssp</code>。</li>
+<li><code>connector unit does not match FMU</code>: 単位が FMU の宣言と違う。FMU に単位が無ければコネクタにも書かない。確認: <code>modelDescription.xml</code> の <code>unit</code>。</li>
+<li><code>invalid mapped parameter</code>: <code>.ssm</code> の <code>source</code> が <code>.ssv</code> に無いか、<code>target</code> が parameter でない。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/24-ssp.md">演習 24</a> の 5 問と発展 1 問。</p>
+<p>図解は <a href="../../book/figures/explainers/ch24-ssp-zip-structure.html">ch24-ssp-zip-structure.html</a>。ノートは <code>src/marimo/ch24_ssp_tree.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li><code>.ssp</code> は ZIP で、ルートの <code>SystemStructure.ssd</code> が部品とつなぎ方、<code>resources/</code> が FMU とパラメータを持つ。</li>
+<li>この例はエントリ 4 つ、部品 2、コネクタ 2、接続 1。検査の 16 の確認は構造で、実行しない。</li>
+<li>構造の検査は CI で実行。SSP を実行する道具は未実行。</li>
+</ul>
+<p>次は <a href="25-cosimulation.html">25 協調シミュレーションの master</a>。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02 UTC。SSP 2.0 と、この例（FMI 2 の Co-Simulation、Real）だけ。</li>
+<li>【未確認】: <code>.ssv</code> の章は冒頭しか読んでいない。</li>
+<li>[250] <a href="https://github.com/modelica/ssp-standard/blob/v2.0/docs/3___packaging.adoc">https://github.com/modelica/ssp-standard/blob/v2.0/docs/3___packaging.adoc</a></li>
+<li>[251] <a href="https://github.com/modelica/ssp-standard/blob/v2.0/docs/5___ssd.adoc">https://github.com/modelica/ssp-standard/blob/v2.0/docs/5___ssd.adoc</a></li>
+<li>[252] <a href="https://github.com/modelica/ssp-standard/blob/v2.0/docs/7___ssm.adoc">https://github.com/modelica/ssp-standard/blob/v2.0/docs/7___ssm.adoc</a></li>
+<li>[253] <a href="https://github.com/modelica/ssp-standard/blob/v2.0/docs/1___overview.adoc">https://github.com/modelica/ssp-standard/blob/v2.0/docs/1___overview.adoc</a></li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="23-rust.html">前の章</a> <a href="25-cosimulation.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
