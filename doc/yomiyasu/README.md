@@ -47,3 +47,4 @@
 | [S065-ch29](2026-12-02-S065-ch29.md) | `book/chapters/29-modbus.md`、`book/exercises/29-modbus.md` | 9 件（2 ファイル。読点を外した 8 件と、主述が合わない 1 文の組み替え 1 件） |
 | [S066-ch11](2026-12-02-S066-ch11.md) | `book/chapters/11-buildings.md`、`book/exercises/11-buildings.md` | 19 か所（2 ファイル。読点を外した 17、「熱量」の言い換え 2） |
 | [S068-ch30](2026-12-02-S068-ch30.md) | `book/chapters/30-bacnet.md`、`book/exercises/30-bacnet.md` | 5 件（章。読点を外した 4 件と、言い換え 1 件） |
+| [S071-ch31](2026-12-02-S071-ch31.md) | `book/chapters/31-knx.md`、`book/exercises/31-knx.md` | 5 件（章。読点を外した 4 件と、太字の記号の前後の空白 1 件） |

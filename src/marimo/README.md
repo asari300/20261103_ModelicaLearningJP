@@ -16,6 +16,7 @@
 | [ch32_integration_clock.py](ch32_integration_clock.py) | [32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](../../book/chapters/32-integration.md)（実行できる `.mo` が無い章。記録した C 製熱 FMU の閉ループの再読みと PID・待ち関数の計算） |
 | [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の本物のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
 | [ch30_priority_array.py](ch30_priority_array.py) | [30 BACnet の優先度配列：書込み・解除の順と Present_Value](../../book/chapters/30-bacnet.md)（実行できる `.mo` が無い章。`MockAnalogOutput` のメモリ上の計算で、ソケットは開かない） |
+| [ch31_dpt9_quantization.py](ch31_dpt9_quantization.py) | [31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差](../../book/chapters/31-knx.md)（実行できる `.mo` が無い章。`encode_dpt9`・`decode_dpt9` のメモリ上の計算で、ソケットは開かない） |
 | [ch33_identification.py](ch33_identification.py) | [33 検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](../../book/chapters/33-validation.md)（実行できる `.mo` が無い章。合成データの推定） |
 | [ch36_capstone_sweep.py](ch36_capstone_sweep.py) | [36 総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](../../book/chapters/36-integrated-hvac.md)（実行できる `.mo` が無い章。合成の一室の Python の計算） |
 | [_common.py](_common.py) | 各ノートブックが共有する部品（図のモジュールの定数の差し替え、omc の実行） |
