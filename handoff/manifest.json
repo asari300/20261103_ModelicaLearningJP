@@ -1,6 +1,6 @@
 {
-  "git_base": "1dfd39bb66e8c8d4c6911a6d31b4d0dcba04a8ac",
-  "created_utc": "2026-12-02T14:00:27.788319+00:00",
+  "git_base": "5fe74a22db0ada704e0af88a5b3e724b3ad4ea14",
+  "created_utc": "2026-12-02T14:01:01.444484+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -25,7 +25,7 @@
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "967b93dee75360c05ce5c13d0567a64165cad9f90831abcfa4917bb7cebbee26"
+      "sha256": "28cacf3d58e165575b638b3ef3f2b68a406013723ba9a8ceda1d0d621168bd6f"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -275,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "d0ba3a55433ea2d6c30dcc4cfaef1d242ad3d944f3f65f7de6012fd30cf340d2"
+      "sha256": "18d2ded2a07c9d7e14cb7243307d86b1ba8f560a51bdf3b79b798e55713ecc35"
     },
     {
       "path": "LICENSE",
@@ -285,7 +285,7 @@
     {
       "path": "README.md",
       "size": 31276,
-      "sha256": "274e01668174e779d118ee66bbd18b83419f3befac85d5802d5d87faf1cbe92b"
+      "sha256": "31682e56681248fb25bb8d39f6d37d22f7267ede222e64c83781355f6a172b60"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -304,8 +304,8 @@
     },
     {
       "path": "book/chapters/03-language.md",
-      "size": 3523,
-      "sha256": "733173189749683a73ef89391c8f642ada65c09b979621a49d6ef212dd462596"
+      "size": 10752,
+      "sha256": "f1d308e5c5b3a49a403e66dafa3340fe3b1a6ef2fa87838775d8501262162064"
     },
     {
       "path": "book/chapters/04-acausal.md",
@@ -484,8 +484,8 @@
     },
     {
       "path": "book/exercises/03.md",
-      "size": 648,
-      "sha256": "87699d947256071e482d5746bda13a4feebec699d8a2f0151c0d73c5efedeefc"
+      "size": 4737,
+      "sha256": "260552cdeda69fb7bd8888ec38623427cf18b12587131441d234c233e949260b"
     },
     {
       "path": "book/exercises/04.md",
@@ -671,6 +671,26 @@
       "path": "book/figures/explainers/ch01-learning-path.src.html",
       "size": 7982,
       "sha256": "b905b5d57f9bee40a5bba2246b86ec8c1644304272cd1f193094470a341d51c5"
+    },
+    {
+      "path": "book/figures/explainers/ch03-declaration-equation-count-diagram.svg",
+      "size": 10358,
+      "sha256": "12c6d25517cab60c89d9951f3e206aff364f079a218069232f700e8060e28e7a"
+    },
+    {
+      "path": "book/figures/explainers/ch03-declaration-equation-count.excalidraw",
+      "size": 5906,
+      "sha256": "2e14a4ee3178ed86bc8baf7cc3efb6aad6e51d02bd00e75f841b0a5a26124d09"
+    },
+    {
+      "path": "book/figures/explainers/ch03-declaration-equation-count.html",
+      "size": 60848,
+      "sha256": "64e1bb655171b7efea9da1acd63b6ef336fd9964d4d3442de8eb980ee4303f6c"
+    },
+    {
+      "path": "book/figures/explainers/ch03-declaration-equation-count.src.html",
+      "size": 7133,
+      "sha256": "09d73b2355089556c39c31d179f770bfdc8e2ef8ae481f1c004179d8f28ed20d"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability-diagram.svg",
@@ -1733,6 +1753,11 @@
       "sha256": "9df048405431f3d30e471bea9ce55c199e148e4e87dcc3fd1a6f2ee25e500cfc"
     },
     {
+      "path": "doc/plan/book-handoff/P12.md",
+      "size": 11513,
+      "sha256": "facd18130b084dafc9e32238e2d52c319861b02a4b33f826804cfff692d833f6"
+    },
+    {
       "path": "doc/plan/book-handoff/P2.md",
       "size": 6722,
       "sha256": "eddcc0711c0daf1c5f8847b9f4ff4deb099d96f504645924c87bf28ec67b93a6"
@@ -1804,8 +1829,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 93309,
-      "sha256": "066b962183997c5f44f6744fb955715fbbc2d1008d8628a5e9abdcbdb1238d1d"
+      "size": 93920,
+      "sha256": "e9da0705d6f7abd55a9d547009557431fe7b35e8f940ccc8e37d563fb150850e"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -1959,8 +1984,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 45809,
-      "sha256": "0163b03c7cfa3a8785eaafc91c7c535d35adbf7293217200481e058150ad2185"
+      "size": 46800,
+      "sha256": "973db00e6272c914f992c63fc448c84b49df825d9c81e9096f0320e2b4a7c77a"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -2748,6 +2773,16 @@
       "sha256": "d6ffa0faa79236d66aff8a0e1264c35d44a99094be4f5769ead0a1e5fffd967c"
     },
     {
+      "path": "doc/sessions/S079-book-p12-ch03/slides.html",
+      "size": 4826,
+      "sha256": "2a77ec0e8b971e7b5a480ba254634534005169654e595fdda09b5aea9bcb1fdf"
+    },
+    {
+      "path": "doc/sessions/S079-book-p12-ch03/\u89e3\u8aac\u66f8.md",
+      "size": 7765,
+      "sha256": "7846ebe2e13f113665606e66f5822caa72716dc5cd8ecb594885dc8ea28b5650"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -2908,9 +2943,14 @@
       "sha256": "c757fbea54108726f96d828368c43f942d5f8c25fae9b981a8452051af291fbb"
     },
     {
+      "path": "doc/yomiyasu/2026-12-02-S079-ch03.md",
+      "size": 2352,
+      "sha256": "71c4cbf64e2e3961c5f95af37f20396a6a4db469eacb9fb78d134c6a708d99bb"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 6237,
-      "sha256": "7ae1a7484b765de4c913210a4a182f0417635b208a5f134a0bbd244ae5a92bcc"
+      "size": 6380,
+      "sha256": "bf2bb24a37c63c501a2de2a7578006ed1c4f037d7289e2657d036df3e352840e"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -3348,6 +3388,11 @@
       "sha256": "391f8cf121b2a113f9aee29786a9a6a04864be5fc12225d9954503ab9b75d651"
     },
     {
+      "path": "log/work/2026-12-02-s079-book-p12-ch03.md",
+      "size": 8255,
+      "sha256": "7e48f2a044d5569896ad54ac949f8960dc8045b97c523817feff39d45628f12c"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -3489,8 +3534,8 @@
     },
     {
       "path": "slides/chapters/03-language.html",
-      "size": 9504,
-      "sha256": "3e330b38ca7e26dbd379b2c40e7aadb464e6327d88fba63541a451aa28377163"
+      "size": 20032,
+      "sha256": "bba23a443e5762400a5913cfb03522bf03421000135dd0368c43ddb5083d761f"
     },
     {
       "path": "slides/chapters/04-acausal.html",
@@ -3831,6 +3876,11 @@
       "path": "src/Modelica/external/verify_buildings.py",
       "size": 6433,
       "sha256": "2f44a2d8fe224adc32111e2fee370db8a9fdaa68ddc28e0df3a2db6e2080b5a9"
+    },
+    {
+      "path": "src/Modelica/model_counts.py",
+      "size": 4393,
+      "sha256": "b54ecea67e53d785ec8f45eb3dda96ba132e249a998dbd019a707b40dd4d8efb"
     },
     {
       "path": "src/Modelica/rumoca/Decay.mo",
@@ -4279,8 +4329,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 12070,
-      "sha256": "b4b1e72cb7d1f22ded10aa1e99b0267fa126ec90dce50c3e4ce65383fba46b6a"
+      "size": 12424,
+      "sha256": "7654a23eb3c4724fb99387b5b0dd9160b7fa15e8051450fe0be2d2293fcedad9"
     },
     {
       "path": "src/marimo/_common.py",
@@ -4291,6 +4341,11 @@
       "path": "src/marimo/ch01_learning_path.py",
       "size": 7852,
       "sha256": "6f52131f0d0af90c1b187972560be80f45896e63cdc684195cf1944817d8215c"
+    },
+    {
+      "path": "src/marimo/ch03_declaration_equation_count.py",
+      "size": 9539,
+      "sha256": "3907481fd1f3ec9483f11dad381cf4fc6e67bfdef3a6ce3c8ae8c1532e756ccc"
     },
     {
       "path": "src/marimo/ch05_euler_stability.py",
@@ -4513,6 +4568,11 @@
       "sha256": "8ed6ce348b54b033f733b9941b29dafe4928b3daed8e4f26c8ef76eb3c4f90fb"
     },
     {
+      "path": "tests/test_modelica_model_counts.py",
+      "size": 4094,
+      "sha256": "f0631a3fce262c4f98508cd6c316ce9deb303e4a649b2682e23c2ebd2522847e"
+    },
+    {
       "path": "tests/test_modelica_rumoca_check.py",
       "size": 1819,
       "sha256": "7bf118b474ac3e36facd1e74a2c6078f71c059ba4ec31fd19b81b757174b7b6c"
@@ -4614,8 +4674,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1356,
-      "sha256": "c811fbd1168556b21e81f1bfa68dbfc77b19cf0a82e49889f43ee06b7d564e71"
+      "size": 1393,
+      "sha256": "58c0a92fd848013344d8f7db86a206afda497e9cfddc3963eb6e38792e9273f2"
     }
   ]
 }

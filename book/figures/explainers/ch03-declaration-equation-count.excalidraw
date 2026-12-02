@@ -1,0 +1,275 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 35,
+   "text": "宣言が未知数を、式が方程式を作る",
+   "originalText": "宣言が未知数を、式が方程式を作る",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 25,
+   "text": "model は未知数の数と方程式の数が同じ。RC は 1 と 1、SpringMass は 2 と 2",
+   "originalText": "model は未知数の数と方程式の数が同じ。RC は 1 と 1、SpringMass は 2 と 2",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 400,
+   "height": 150,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "U_name",
+   "type": "text",
+   "x": 40,
+   "y": 142,
+   "width": 400,
+   "height": 30,
+   "text": "宣言",
+   "originalText": "宣言",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U_body",
+   "type": "text",
+   "x": 40,
+   "y": 178,
+   "width": 400,
+   "height": 90,
+   "text": "parameter は既知で数えない\nReal の x と v が未知数 2 つ\nder(x) は x と別に数えない",
+   "originalText": "parameter は既知で数えない\nReal の x と v が未知数 2 つ\nder(x) は x と別に数えない",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E1_box",
+   "type": "rectangle",
+   "x": 560,
+   "y": 130,
+   "width": 400,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "E1",
+   "type": "text",
+   "x": 560,
+   "y": 140,
+   "width": 400,
+   "height": 50,
+   "text": "equation 節: 式を 1 本ずつ\nwhen は中の代入ごとに 1 本",
+   "originalText": "equation 節: 式を 1 本ずつ\nwhen は中の代入ごとに 1 本",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "E2_box",
+   "type": "rectangle",
+   "x": 560,
+   "y": 210,
+   "width": 400,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "E2",
+   "type": "text",
+   "x": 560,
+   "y": 220,
+   "width": 400,
+   "height": 50,
+   "text": "connect: 接続集合の大きさ k ごとに k 本\n電位の等号 k-1 本と flow の和 1 本",
+   "originalText": "connect: 接続集合の大きさ k ごとに k 本\n電位の等号 k-1 本と flow の和 1 本",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "Q_box",
+   "type": "rectangle",
+   "x": 310,
+   "y": 340,
+   "width": 380,
+   "height": 70,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "Q",
+   "type": "text",
+   "x": 310,
+   "y": 355,
+   "width": 380,
+   "height": 40,
+   "text": "未知数の数 = 方程式の数 か",
+   "originalText": "未知数の数 = 方程式の数 か",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "U_q",
+   "type": "arrow",
+   "x": 240,
+   "y": 284,
+   "width": 120,
+   "height": 52,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     52
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "E_q",
+   "type": "arrow",
+   "x": 760,
+   "y": 284,
+   "width": 120,
+   "height": 52,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -120,
+     52
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 40,
+   "y": 440,
+   "width": 920,
+   "height": 30,
+   "text": "RC 1 = 1　SpringMass 2 = 2　HeatCapacity 1 = 1　RoomControl 2 = 2",
+   "originalText": "RC 1 = 1　SpringMass 2 = 2　HeatCapacity 1 = 1　RoomControl 2 = 2",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 40,
+   "y": 480,
+   "width": 920,
+   "height": 30,
+   "text": "RCComponents: connect の 3 集合（2・2・3）で式 7 本。全体は 23 = 23（CI の印字）",
+   "originalText": "RCComponents: connect の 3 集合（2・2・3）で式 7 本。全体は 23 = 23（CI の印字）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}

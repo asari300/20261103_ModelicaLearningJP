@@ -1,61 +1,178 @@
 # Modelicaの文法と方程式
 
-## 目標と前提
-40分。01〜02章を終え、宣言と方程式を読み分けます。型、定数、単位の役割を説明できることが目標です。
+## 学習目標・前提・時間
 
-## modelとpackage
-`model` は物理モデルをまとめ、`package` は関連する定義をまとめます。[1] [package.mo](../../src/Modelica/ModelicaLearningJP/package.mo)にはRCなど複数のmodelがあります。
+- クラスの種類と変数の接頭辞を、`package.mo` の宣言から読み分けられる。
+- `equation` と `algorithm`、`start` と `fixed` の違いを説明できる。
+- model の未知数と方程式を数え、同数であることを確かめられる。
 
-## 変数とparameter
-`parameter Real R(unit="Ohm")=1;` は抵抗Rの設定値です。`Real v(unit="V")` は電圧で、時間と共に変わります。単位属性は読み違いの防止に役立ちますが、実行前に数値と単位を確認します。
+前提は [01](01-learning-path.md) と [02](02-environment.md)。時間は 60 分。次は [04](04-acausal.md) です。
 
-## 方程式は代入ではない
-`C*der(v)=(V-v)/R;` は左右が等しいという関係です。`der(v)` は電圧vの時間微分、CはF、RはΩ、Vは入力電圧です。式の両辺は電流Aになります。
+## 原理: クラスの種類と宣言の接頭辞
+
+Modelica の定義はすべてクラスで、用途を絞った 7 つの種類があります [180]。[package.mo](../../src/Modelica/ModelicaLearningJP/package.mo) は 1 つの package に 8 つの model を並べたものです。
+
+| 種類 | 役割 | 例 |
+| --- | --- | --- |
+| model | 方程式でふるまいを書く | `RC`（`package.mo`） |
+| block | 入力と出力の向きを決めた model | `Modelica.Blocks`（06・07 章） |
+| connector | 接続の端子。式を持たず変数だけ | `Modelica.Electrical.Analog.Interfaces.Pin` |
+| package | 名前の入れ物 | `ModelicaLearningJP` |
+| function | `algorithm` で値を返す | 下の `twice`（未実行） |
+| record | 値の束 | この章では使わない |
+| type | 型の別名。単位や範囲をまとめる | `Modelica.Units.SI.Temperature` |
+
+| 接頭辞 | 意味 | 例 |
+| --- | --- | --- |
+| `parameter` | 初期化のときに値が決まり、実行中は変わらない [180] | `parameter Real R(unit="Ohm")=1;` |
+| `constant` | 実行中も変わらない定数 [180] | この教材の model では使わない |
+| `input` `output` | 外から受ける量、外へ出す量 | 06 章 |
+| `flow` `stream` | コネクタの変数。名前だけ | `flow SI.Current i`（`Pin`）。04 章 |
+
+接頭辞の無い `Real` は時間で変わる変数で、後で数える**未知数**です。
+
+## 式の導出と単位の確認
+
+`package.mo` の `RC` の全文です（実在のファイルから）。
+
+```modelica
+  model RC
+    parameter Real R(unit="Ohm")=1;
+    parameter Real C(unit="F")=1;
+    parameter Real V(unit="V")=1;
+    Real v(unit="V", start=0, fixed=true);
+  equation
+    C*der(v)=(V-v)/R;
+    annotation(experiment(StopTime=5));
+  end RC;
+```
+
+1. `C*der(v)=(V-v)/R;` は左右が等しいという関係で、代入ではありません。`der(v)` は v の時間微分です。
+2. 左辺は F×V/s = C/s = A、右辺は V/Ω = A で、両辺とも A です。
+3. 単位は `unit="V"` の属性か、`SI.HeatCapacity`（J/K）のような型で書きます。手元の MSL の `Units.mo` では、`Temperature` は単位 K・下限 0 の `Real` の型です。
+4. `annotation(...)` は停止時刻（`experiment(StopTime=5)`）や使う MSL の版（`uses`）をツールに伝える欄で、式ではありません。仕様の注釈の章は読んでおらず【未確認】です。
+
+## equation と algorithm
+
+`equation` 節の式は順序のない同時に成り立つ関係です [181]。`algorithm` 節は `:=` の代入を書いた順に実行します [183]。次は説明用で、`package.mo` に無く、このスニペットは実行していません。
+
+```modelica
+function twice
+  input Real x;
+  output Real y;
+algorithm
+  y := 2*x;
+end twice;
+```
+
+model の `equation` に `y=twice(x);` と書けば 1 本の方程式で、`twice` の中の代入は数えません。両者を混ぜて因果の向きを勝手に決めないことが大切です。
+
+## 初期値: start・fixed・initial equation
+
+`Real v(unit="V", start=0, fixed=true)` は、`fixed=true` で `start` の値が初期条件になります。付かない `start` は初期化の計算の目安です [181]。`fixed` の既定は確かめておらず【未確認】です。
+
+`der` を付けた変数（状態）の数だけ初期条件が要り、`RC` は 1、`SpringMass` は 2 です。離散変数 `heater` には、`RoomControl` が `when` の `initial()` で最初の値を与えます。`initial equation` 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。
+
+## 未知数と方程式の数え方
+
+次の 3 つで数えます。
+
+1. 未知数は `parameter`・`constant`・`input` の付かない変数です。`der(v)` は v と別に数えません。
+2. 方程式は `equation` 節の式を 1 本ずつ。`when` は中の代入ごとに 1 本です。
+3. `connect` は接続集合（つながった端子の集まり）の大きさ k ごとに、電位の等号 k-1 本と `flow` の和 = 0 の 1 本を足します [182]。`Pin` は電位と流れを 1 つずつ持つので k 本です。
+
+シミュレーションする model はフラット化した後で未知数と方程式が同数です [180]。
 
 ```mermaid
 flowchart LR
-  V[入力電圧 V] --> R[抵抗 R]
-  R --> C[容量 C]
-  C --> v[電圧 v]
+  D[宣言] -->|parameter 以外の変数| U[未知数]
+  E[equation 節] -->|1 本ずつ| N[方程式]
+  C[connect] -->|接続集合ごとに k 本| N
+  U --> Q{同数か}
+  N --> Q
+  Q -->|はい| OK[checkModel が通る]
+  Q -->|いいえ| NG[式が足りない、または余る]
 ```
 
-電流を通じて電圧が変化する関係を概念的に表します。
+接続の式の中身は 04 章です。
 
-## equationとalgorithm
-`equation` 節は関係式を表します。`algorithm` 節は代入を順番に並べる手続きです。[1] 同じ数学的意味にできても、記述方法を混ぜて因果方向を勝手に決めないことが大切です。
+## 数値例 1: 4 つのモデルを数える
 
-## 初期値
-`start=0, fixed=true` は初期化時にvを0 Vに固定する指定です。初期条件が過不足だと初期化に失敗したり意図しない結果になるため、未知数と条件を確認します。
+`SpringMass` を数えます。m・k・d は `parameter` で数えません。未知数は x と v の 2 つ、方程式は `der(x)=v;` と `m*der(v)=-k*x-d*v;` の 2 本で、どちらも `fixed=true` です。`RoomControl` は、未知数が T と `heater`、方程式が `when` の中の `heater=...` と `C*der(T)=...` の 2 本です。
 
-## 実行と期待結果
-`python3 src/Python/examples/basics.py` は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。[コード](../../src/Python/examples/basics.py)。Modelica版の実行は別途OpenModelicaが必要です。収録packageの8モデルはCI（OpenModelica 1.27.2、S012）で実行しています。
+| モデル | 未知数 | 数 | 方程式の数 | 初期条件の数 |
+| --- | --- | --- | --- | --- |
+| RC | v | 1 | 1 | 1 |
+| SpringMass | x, v | 2 | 2 | 2 |
+| HeatCapacity | T | 1 | 1 | 1 |
+| RoomControl | T, heater | 2 | 2 | 1 |
 
-## エラーと演習
-型名やセミコロンを間違えたときは最初の構文エラー行から直します。[演習03](../exercises/03.md)で単位を確かめましょう。解答例は演習にあります。
+4 つとも同数です。CI の checkModel は `Class ModelicaLearningJP.RC has 1 equation(s) and 1 variable(s).` のように同じ数を印字しました（CI、run 46891730483）。表は `src/Modelica/model_counts.py` の出力で、`tests/test_modelica_model_counts.py` が一致を見ます。
 
-## 版と出典
-確認日 2026-11-05 UTC。説明はModelica 3.6仕様に基づきますが、ツール別の対応範囲は別確認です。[1] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)。
+## 数値例 2: connect が足す式
 
-### class・model・packageとalgorithmの具体例
-`class` は一般のクラス、`model` は物理モデル向けの制約付きクラス、`package` は型やモデルの名前空間です。以下は文法を読むための独立例で、収録packageのクラスではなく実行未確認です。
+`RCComponents` は MSL の部品で RC 回路を作り、自分の変数と式は無く `connect` だけです（`package.mo` から）。
 
 ```modelica
-package LanguageExample
-  function twice
-    input Real x;
-    output Real y;
-  algorithm
-    y := 2*x;
-  end twice;
-  model Example
-    parameter Real gain=2;
-    Real x(start=1, fixed=true);
-    Real y;
-  equation
-    der(x)=-gain*x;
-    y=twice(x);
-  end Example;
-end LanguageExample;
+    connect(source.p, resistor.p);
+    connect(resistor.n, capacitor.p);
+    connect(capacitor.n, source.n);
+    connect(source.n, ground.p);
 ```
 
-`:=` はalgorithm内の順序付き代入、`=` はequationの等式です。xを無次元、時間を秒とするとgainは1/s、yも無次元です。`parameter Real gain(unit="1/s")=2;` と単位を明示できます。`class` を使っても `model` の代わりに何でも書けるという意味ではなく、制約と用途を仕様で確認します。[言語仕様: クラス](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（2026-11-05 UTC参照）。
+端子は 7 個、接続集合は 3 つで、大きさは 2（source.p と resistor.p）、2（resistor.n と capacitor.p）、3（capacitor.n と source.n と ground.p）です。足される式は 2+2+3 = 7 本（電位の等号 1+1+2 = 4、`flow` の和 3）で、端子の数と同じです。OpenModelica は全体を 23 の式と 23 の変数と数えます（CI、run 46891730483）。残りは部品の中の式で、04・07 章の範囲です。
+
+## 実行
+
+```bash
+python3 src/Modelica/model_counts.py
+python3 -m unittest tests.test_modelica_model_counts -v
+omc src/Modelica/ModelicaLearningJP/check.mos
+```
+
+1 本目は各 model の数を表にし、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、`has N equation(s) and N variable(s)` を印字します。
+
+## 期待結果と図の読み方
+
+この章に結果の図はありません。数えるだけで、時間応答は 05・08 章の図です。
+
+| 確かめること | 期待 | 区分 |
+| --- | --- | --- |
+| `model_counts.py` の 4 つの model | 未知数と方程式が 1/1、2/2、1/1、2/2 | 手元で実行（Python、正規表現） |
+| `RCComponents` の接続集合と式 | `[2, 2, 3]` と 7 | 手元で実行（同上） |
+| checkModel の印字 | 4 つとも同数、`RCComponents` は 23 と 23 | CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも同じ |
+
+式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。
+
+## よくある誤りと切り分け
+
+- 症状: 式が 1 本足りない。原因: 宣言した変数に式が無い。確認: `Real` の宣言を数え、`equation` の式と対応づけます。
+- 症状: 初期値が思った値にならない。原因: `start` だけで `fixed=true` が無い。確認: 状態の数と `fixed=true` の数を比べます。
+- 症状: `equation` に `y := 2*x;` と書いて構文エラー。原因: `:=` は `algorithm` の代入。確認: 最初の構文エラーの行を見ます。
+
+## 演習
+
+[演習 03](../exercises/03.md) の「単位」「数える」「接続の式」「初期条件」「誤りの指摘」と発展問題の 6 問。
+
+図解は [ch03-declaration-equation-count.html](../figures/explainers/ch03-declaration-equation-count.html)、ノートは `src/marimo/ch03_declaration_equation_count.py`（[開き方](../../src/marimo/README.md)）。
+
+## まとめと次の章
+
+- model は宣言（未知数）と `equation`（方程式）でできていて、同数です。`RC` は 1 と 1、`SpringMass` は 2 と 2 です。
+- `equation` は同時に成り立つ関係、`algorithm` は順に実行する代入です。状態の数だけ初期条件が要ります。
+- `connect` は接続集合の大きさ k ごとに k 本の式を足します。`RCComponents` は 7 本です。
+
+次は [04](04-acausal.md) です。
+
+## 制約と出典
+
+- 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。
+- 範囲: 数え方は字面の規則で、配列・`for`・`if` 方程式・`initial equation` は扱いません。
+- 【未確認】: `fixed` の既定、注釈の節、23 の内訳。CI も手元も「要求した MSL 4.0.0 の代わりに 4.1.0 を使う」と印字しました。`SI` の型は手元の MSL 4.0.0+maint.om の `Units.mo` を読みました。
+- [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（2026-12-02 UTC）。
+- [180] [Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（2026-12-02 UTC。4.6 の特殊クラス、4.4 の parameter、4.7 の balanced。要約モデル経由）。
+- [181] [Equations](https://specification.modelica.org/maint/3.6/equations.html)（同。8 章の式に順序が無いこと、8.6 の初期化）。
+- [182] [Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（同。9.2 の接続の式）。
+- [183] [Statements and Algorithm Sections](https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html)（同。11 章の algorithm は書いた順に実行）。
+
+[//]: # (chapter-type: v2)
