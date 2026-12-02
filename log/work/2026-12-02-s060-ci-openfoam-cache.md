@@ -34,7 +34,7 @@ CI の `precice-openfoam` が ESI 版 OpenFOAM の deb を取りに行く所の�
 - 手元で実行: `tests.test_ci_workflow` 26 件 OK（偽の archives・partial。apt・sudo は動かしていない）。
 - 手元で実行: 締めの検査の数字は下に書く。
 - 未実行: `mise run check` の全体、実際の apt・SourceForge・`actions/cache`。
-- CI: 【親が記入】（1 回目 = 外れて保存、2 回目 = 当たる）
+- CI: run 46869112981（main f2c38a6、S060 まで）は 13 ジョブすべて成功（2026-12-02、親が `gh run view` で確認）。このセッションを含む run は次のセッションの記録に書く（1 回目 = 外れて保存、2 回目 = 当たる）
 
 ## 残したこと
 

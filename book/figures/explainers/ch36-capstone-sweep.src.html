@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>6 kW の上限と熱抵抗の掃引</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.mid { fill: var(--accent); }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">36 総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</p>
+    <h1>最大 6 kW では夜の 21 °C を保てない。熱抵抗 R を大きくして初めて、3 方式の違いが見える</h1>
+    <p class="lead">一室（C = 3 kWh/K、R = 2 K/kW）に、ヒートポンプは最大 6 kW しか入れられない。21 °C を保つのに要る熱量は夜間に 9.70 kW で、足りない。容量が足りない条件では PID・ヒステリシス・1 ステップ MPC の電力量はどれも上限の 48 kWh に近づき、差は見えない。合成の 1 室の Python の計算で、実測ではない。</p>
+  </header>
+
+  <figure id="fig-capacity">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 392" aria-label="熱量の軸（0 から 10 kW）。21 度を保つのに要る熱量は、2 時に最大の 9.70 kW、日平均 7.41 kW、14 時に最小の 5.00 kW。暖房の上限は 6 kW で、最大の必要熱量との間が不足。">
+      <path class="ve-axis" d="M180 50V350"/>
+      <circle class="dot mid" cx="180" cy="59" r="6"/>
+      <circle class="dot" cx="180" cy="128" r="6"/>
+      <circle class="dot mid" cx="180" cy="170" r="6"/>
+      <circle class="dot" cx="180" cy="200" r="6"/>
+      <text class="ve-tag key" x="168" y="63" text-anchor="end">2 h 最大 9.70 kW</text>
+      <text class="ve-tag" x="168" y="132" text-anchor="end">日平均 7.41 kW</text>
+      <text class="ve-tag key" x="168" y="174" text-anchor="end">上限 6 kW</text>
+      <text class="ve-tag" x="168" y="204" text-anchor="end">14 h 最小 5.00 kW</text>
+      <g class="ve-dim is-key"><path class="ext" d="M190 59H236M190 170H236"/><path class="ln" d="M226 59V170M222 65l4-6 4 6M222 164l4 6 4-6"/><text x="278" y="118">不足</text></g>
+      <text class="ve-tag" x="10" y="382">必要な熱量（kW）。1 kW = 30 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>必要な熱量は <code>q_need = (21 - Tout)/R - Qint</code>。6 kW を超える刻みは 96 のうち 64（16 h）。6 kW を終日出しても電力量は <code>96×0.25×6/3 = 48</code> kWh が上限。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">R の掃引</p>
+    <h2>R = 1.0 では 3 方式の電力量が上限に張り付き、R = 3.0 で差が現れる</h2>
+    <figure id="fig-energy">
+      <div class="frame">
+        <p class="ve-label">R = 1.0 K/kW の電力量（kWh）</p>
+        <ve-bars max="50" label="R 1.0 の 24 時間の電力量。PID 47.85、ヒステリシス 48.00、MPC 48.00"><ve-bar value="47.85">PID</ve-bar><ve-bar value="48.00">ヒステリシス</ve-bar><ve-bar value="48.00">MPC</ve-bar></ve-bars>
+        <p class="ve-label">R = 3.0 K/kW の電力量（kWh）</p>
+        <ve-bars max="50" label="R 3.0 の 24 時間の電力量。PID 37.32、ヒステリシス 39.00、MPC 38.21"><ve-bar value="37.32" hot>PID</ve-bar><ve-bar value="39.00" hot>ヒステリシス</ve-bar><ve-bar value="38.21" hot>MPC</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>R = 1.0 では MPC とヒステリシスは全 96 刻みで 6 kW を出す。R = 3.0 では PID が最小の電力量で、MPC がヒステリシスより低い。</figcaption>
+    </figure>
+    <figure id="fig-deviation">
+      <div class="frame">
+        <p class="ve-label">R = 3.0 K/kW の逸脱（K h）</p>
+        <ve-bars max="25" label="R 3.0 の温度逸脱の合計。PID 20.81、ヒステリシス 17.50、MPC 14.10"><ve-bar value="20.81">PID</ve-bar><ve-bar value="17.50">ヒステリシス</ve-bar><ve-bar value="14.10" hot>MPC</ve-bar></ve-bars>
+        <p class="ve-label">R = 6.0 K/kW の逸脱（K h）</p>
+        <ve-bars max="25" label="R 6.0 の温度逸脱の合計。PID 11.61、ヒステリシス 9.13、MPC 3.15"><ve-bar value="11.61">PID</ve-bar><ve-bar value="9.13">ヒステリシス</ve-bar><ve-bar value="3.15" hot>MPC</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>R を大きくすると電力量も逸脱も下がる。R が 3 以上では MPC の逸脱が最小。PID は電力量が最小でも逸脱が最大。R = 1.0 の逸脱は 3 方式とも約 199.5〜199.95 K h と大きい。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">目的関数</p>
+    <h2>J = p×E + λ×S2 は、重み λ で最小の方式が入れ替わる</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>λ 円/(K² h)</th><th>PID</th><th>ヒステリシス</th><th>MPC</th><th>最小</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>1397.2</td><td>1440.0</td><td>1435.7</td><td>PID</td></tr>
+        <tr><td>1</td><td>1646.6</td><td>1668.3</td><td>1665.0</td><td>PID</td></tr>
+        <tr><td>3</td><td>2145.5</td><td>2124.8</td><td>2123.6</td><td>MPC</td></tr>
+        <tr><td>10</td><td>3891.4</td><td>3722.7</td><td>3728.8</td><td>ヒステリシス</td></tr>
+      </tbody>
+    </table></div>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">PID と MPC の J が等しくなる λ</span><span class="val">1.91<span class="unit">円/(K² h)</span></span></div>
+      <div class="kpi"><span class="ve-label">PID とヒステリシスの J が等しくなる λ</span><span class="val">2.02<span class="unit">円/(K² h)</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、与えた一室の Python の計算と、記録した熱 FMU の CSV の再読みだけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>必要熱量、電力量、逸脱、残差 5.3e-15 kWh、J</td><td>Python の計算（手元で実行）。合成の 1 室で、実測ではない</td></tr>
+        <tr><td>価格 30 円/kWh と λ</td><td>仮定。料金ではない</td></tr>
+        <tr><td>熱 FMU の終点 293.051902 K、354647.194924 J</td><td>2026-11-06 の実行の記録を CSV から再読み。今回は FMU を実行していない</td></tr>
+        <tr><td>BOPTEST・EnergyPlus・HIL・Modelica</td><td>この章では実行していない</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>5 つの問いを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch36-capstone-sweep-diagram.svg" width="968" height="740" alt="同じ一室で、離散熱収支と残差、容量と 6 kW、熱抵抗の掃引、目的関数の重み、C 製熱 FMU の閉ループの 5 つの問いと、それぞれの数値の図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch36-capstone-sweep.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/36-integrated-hvac.md">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a>。演習: <a href="../../exercises/36-integrated-hvac.md">演習 36</a>。ノート: <code>src/marimo/ch36_capstone_sweep.py</code>。数値は本文と <code>src/Python/figures/fig_capstone_sweep.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

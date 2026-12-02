@@ -1,31 +1,274 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>総合：HVAC、最適制御、検証</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>総合：HVAC、最適制御、検証</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">再現実習：室とヒートポンプ</a></li><li><a href="#slide-10">合成入力と比較条件</a></li><li><a href="#slide-11">実行と成果の読み方</a></li><li><a href="#slide-12">Digital twin の更新設計</a></li><li><a href="#slide-13">QA とチームの受渡し</a></li><li><a href="#slide-14">学習順と次の実験</a></li><li><a href="#slide-15">制約と確認日</a></li><li><a href="#slide-16">BOPTESTとEnergyPlusを区別する</a></li><li><a href="#slide-17">Sources</a></li><li><a href="#slide-18">C製熱FMUによる再現可能な閉ループ</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：プラント、制御、検証基盤、実装の責任境界を設計する。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>BOPTEST は建物制御の性能評価フレームワークとして公開される。[9] Buildings は Spawn を介した EnergyPlus 実行時結合を説明する。[1] モデルベース制御は予測器と制御対象の分離、測定同化、誤差監視が要る。</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  気象予測 --&gt; MPC
-  MPC --&gt; 設備モデル --&gt; 室温
-  室温 --&gt; 測定同化 --&gt; MPC
-  BOPTEST --&gt; MPC
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 1 ステップを手で計算し、残差を見る</a></li><li><a href="#slide-5">数値例 2: 6 kW では 21 °C を終日保てない</a></li><li><a href="#slide-6">数値例 3: 3 方式の 24 時間</a></li><li><a href="#slide-7">数値例 4: 熱抵抗 R を掃引する</a></li><li><a href="#slide-8">数値例 5: 目的関数 J に数値を入れる</a></li><li><a href="#slide-9">数値例 6: C 製熱 FMU の閉ループ</a></li><li><a href="#slide-10">構成図</a></li><li><a href="#slide-11">実行</a></li><li><a href="#slide-12">期待結果と図の読み方</a></li><li><a href="#slide-13">よくある誤りと切り分け</a></li><li><a href="#slide-14">BOPTEST と EnergyPlus を区別する</a></li><li><a href="#slide-15">Digital twin・SIL/HIL・QA の受渡し</a></li><li><a href="#slide-16">演習</a></li><li><a href="#slide-17">まとめと次の章</a></li><li><a href="#slide-18">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>一室の熱収支 <code>C dT/dt = (Tout-T)/R + Qint + Qheat</code> を前進オイラーで離散化し、各項が kW になることと、保存残差の定義、残差が見つけられない誤りを説明できる。</li>
+<li>熱抵抗 R を掃引して、PID・ヒステリシス・1 ステップ MPC の電力量と温度逸脱を比べ、容量の上限で方式の差が消える条件を言える。</li>
+<li>目的関数 J の重み λ で方式の順位が変わることを数値で示し、結果の区分（計算・記録の再読み・未実行）を書き分けられる。</li>
+</ul>
+<p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の一室モデル、<a href="28-controls.html">28 PID・オンオフ・1 ステップ MPC</a> の 3 方式、<a href="33-validation.html">33 検証・推定・感度・不確かさ</a> の保存則の残差。固定 COP の位置づけは <a href="15-vclib.html">15 VCLib と VCLibPy</a>。時間は 120 分。この章は本編の最後で、FMU・制御・通信を分ける側は <a href="32-integration.html">32 FMU・制御・通信の分離</a>。実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>室を 1 点の熱容量 C と、外気への熱抵抗 R で表す。外気温 Tout と内部発熱 Qint は時刻の関数として与え、ヒートポンプは熱量 Qheat を室に入れる。電力は Qheat を COP（固定の 3）で割った値。R は「1 kW の熱が逃げるときの温度差」で、C = 3 kWh/K、R = 2 K/kW なら時定数 RC は 6 h。暖房の最大は 6 kW。この室は顕熱だけで、冷房・湿度・除霜・COP の変化は含まない。固定 COP は方式の比較には使えるが、絶対の電力の根拠にはならない（<a href="15-vclib.html">15 章</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T、Tout</td>
+<td>室温、外気温</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>Qint、Qheat</td>
+<td>内部発熱、暖房の熱量</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>C、R</td>
+<td>熱容量、外気への熱抵抗</td>
+<td>kWh/K、K/kW</td>
+</tr>
+<tr>
+<td>dt</td>
+<td>時間刻み（0.25 h）</td>
+<td>h</td>
+</tr>
+<tr>
+<td>E</td>
+<td>電力量（Qheat dt/COP の和）</td>
+<td>kWh</td>
+</tr>
+<tr>
+<td>e</td>
+<td>設定値との差（21 - T）</td>
+<td>K</td>
+</tr>
+</tbody>
+</table>
+<p>比べる 3 方式は同じ入力で動かす。PID は <code>extended.PID(2.0, 0.4, 0.1)</code>（出力 0〜6 kW、飽和中は積分を止める。<a href="28-controls.html">28 章</a>）。ヒステリシスは 20.5 °C 未満で 6 kW、21.5 °C を超えると 0。1 ステップ MPC は次の室温の設定値誤差の 2 乗に <code>0.002 × Qheat の 2 乗</code> を足した値を最小にし、0〜6 kW に収める。入力は乱数なしの 24 h（15 分刻みの 96 点）、初期室温 19 °C、設定 21 °C。外気は <code>5 + 4 sin(2π(t-8)/24)</code> °C、内部発熱は 8〜18 時に 1.0 kW、ほかは 0.3 kW。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>室の熱収支（流入を正）: <code>C dT/dt = (Tout-T)/R + Qint + Qheat</code>。左辺は kWh/K × K/h で kW、右辺の <code>(Tout-T)/R</code> は K ÷ (K/kW) で kW。</li>
+<li>区間の初めの値で熱流を決める前進オイラー: <code>T_next = T + dt*((Tout-T)/R + Qint + Qheat)/C</code>。右辺第 2 項は h × kW ÷ (kWh/K) で K。係数 <code>dt/(RC)</code> は 0.0417 で、<code>dt &lt; 2RC = 12 h</code> なら発散しない。厳密な指数 <code>1-exp(-dt/RC)</code> との差は 2.1 %。</li>
+<li>保存残差: <code>r = C*(T_next - T) - dt*((Tout-T)/R + Qint + Qheat)</code>（kWh）。式 2 を代入すると 0 になるので、コードの値（約 5.3e-15）は丸め誤差。dt の単位や項の取り違えは見つかるが、モデルが実室と違う誤りは見つからない（0 のまま）。</li>
+<li>電力量 <code>E = Σ Qheat*dt/COP</code>（kWh）、温度逸脱 <code>Σ|e|*dt</code>（K h）、2 乗の逸脱 <code>S2 = Σ e²*dt</code>（K² h）。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 1 ステップを手で計算し、残差を見る"><h2>数値例 1: 1 ステップを手で計算し、残差を見る</h2><p>PID の 0 h。T = 19 °C、<code>Tout = 5 + 4 sin(-2π/3) = 1.536</code> °C。損失 <code>(1.536-19)/2 = -8.732</code> kW、内部発熱 0.3 kW。e = 2 K なので、PID は P 項 <code>2.0×2 = 4.0</code> と I 項 <code>0.4×(2×0.25) = 0.2</code> を足して 4.2 kW（初回は微分項なし）。</p>
+<ul>
+<li>正味の熱流は <code>-8.732 + 0.3 + 4.2 = -4.232</code> kW。</li>
+<li><code>ΔT = 0.25 × (-4.232)/3 = -0.3527</code> K で、<code>T_next = 18.6473</code> °C。蓄熱 <code>C ΔT = -1.058</code> kWh は <code>dt × 正味の熱流</code> と一致し、残差は 0。</li>
+<li>電力量は <code>4.2 × 0.25/3 = 0.35</code> kWh。</li>
+</ul>
+<p>暖房 4.2 kW は損失 8.7 kW に足りず、室温は下がる。結果の区分は Python の計算（手元で実行）で、同じ値を <code>fig_capstone_sweep.py</code> が出す。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 6 kW では 21 °C を終日保てない"><h2>数値例 2: 6 kW では 21 °C を終日保てない</h2><p>21 °C を保つのに要る熱量は <code>q_need = (21 - Tout)/R - Qint</code>（kW）。外気が最低の 2 h に 9.70 kW、最小は 14 h の 5.00 kW。6 kW を超える刻みは 96 のうち 64（16 h）で、日平均でも 7.41 kW 要る。6 kW を終日出した電力量は <code>96×0.25×6/3 = 48</code> kWh で、これが 24 h の上限。</p>
+<p><img src="../../data/capstone-sweep/capacity.svg" alt="21 °C を保つのに要る熱量と 6 kW の上限。夜間は 9.70 kW 要り、14 時に 5.00 kW まで下がる" /></p>
+<p>横軸は時刻（h）、縦軸は熱量（kW）。青の曲線の 8 時と 18 時の段差は内部発熱の切替。曲線が 6 kW の線を下回る昼間（10〜18 時）だけ、容量が足りる。夜間は容量不足で、室温は設定値に届かない。この条件の結果を、方式の一般的な優劣としない。区分は Python の計算（手元で実行）。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 3: 3 方式の 24 時間"><h2>数値例 3: 3 方式の 24 時間</h2><p>R = 2 K/kW での合計（<code>hvac_capstone.py</code> の出力で、<code>data/hvac/hvac_summary.csv</code> と一致を <code>fig_capstone_sweep.py</code> が確かめる）。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>電力量 kWh</th>
+<th>逸脱 K h</th>
+<th>2 乗の逸脱 K² h</th>
+<th>最低温度 °C</th>
+<th>6 kW の刻み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PID</td>
+<td>46.57</td>
+<td>68.30</td>
+<td>249.41</td>
+<td>15.84</td>
+<td>65</td>
+</tr>
+<tr>
+<td>ヒステリシス</td>
+<td>48.00</td>
+<td>61.56</td>
+<td>228.27</td>
+<td>15.92</td>
+<td>96</td>
+</tr>
+<tr>
+<td>1 ステップ MPC</td>
+<td>47.86</td>
+<td>62.14</td>
+<td>229.31</td>
+<td>15.92</td>
+<td>91</td>
+</tr>
+</tbody>
+</table>
+<p>最大の保存残差は 3 方式とも 5.3e-15 kWh。PID は 28 章と同じ <code>extended.PID</code> で、S028 の統合で 46.63 から 46.57 kWh になった（記録は <code>doc/reports/STATUS.md</code>）。ヒステリシスの 48.00 kWh は終日 6 kW の上限そのもので、室温が 21.5 °C に届かず（最高 20.99 °C）、止まらなかった。電力量が最小の PID は逸脱が最大で、電力量だけでは快適性を評価できない。</p>
+<p>MPC の暖房は <code>Q = g(21 - free)/(g² + 0.002)</code> で決まる。<code>g = dt/C = 0.0833</code> K/kW、<code>free</code> は暖房なしの次の室温。係数は 9.32 kW/K で、<code>free</code> が 21 °C を 0.64 K 下回ると 6 kW。16.75 h は <code>free = 20.395</code> °C で 5.64 kW。28 章の MPC は候補 0/1 から選ぶ罰則なしの別物で、この章は電力の罰則つきの連続値。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 4: 熱抵抗 R を掃引する"><h2>数値例 4: 熱抵抗 R を掃引する</h2><p>R を変えて、同じ入力で 3 方式を動かした（<code>data/capstone-sweep/r_sweep.csv</code>）。電力量 kWh と逸脱 K h。</p>
+<table>
+<thead>
+<tr>
+<th>R K/kW</th>
+<th>PID 電力量</th>
+<th>PID 逸脱</th>
+<th>ヒステリシス 電力量</th>
+<th>ヒステリシス 逸脱</th>
+<th>MPC 電力量</th>
+<th>MPC 逸脱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>47.85</td>
+<td>199.95</td>
+<td>48.00</td>
+<td>199.50</td>
+<td>48.00</td>
+<td>199.50</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>46.57</td>
+<td>68.30</td>
+<td>48.00</td>
+<td>61.56</td>
+<td>47.86</td>
+<td>62.14</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>37.32</td>
+<td>20.81</td>
+<td>39.00</td>
+<td>17.50</td>
+<td>38.21</td>
+<td>14.10</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>28.03</td>
+<td>15.18</td>
+<td>28.50</td>
+<td>10.13</td>
+<td>28.71</td>
+<td>5.34</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>17.89</td>
+<td>11.61</td>
+<td>18.50</td>
+<td>9.13</td>
+<td>18.36</td>
+<td>3.15</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>R = 1.0 と 1.5 では、MPC とヒステリシスは全 96 刻みで 6 kW を出し、電力量は 48 kWh の上限。方式の差は消える。</li>
+<li>R = 2.0 では PID が電力量最小、ヒステリシスが逸脱最小で、方式の間にトレードオフがある。</li>
+<li>R = 3.0 では MPC が 38.21 kWh・14.10 K h で、ヒステリシス（39.00・17.50）を両方で下回る。PID は電力量が最小（37.32）で逸脱が最大。</li>
+<li><code>parameter_sweep.py</code> は MPC だけを R = 1、2、3 で動かし、48.000・47.855・38.212 kWh を出す（上の表と同じ値）。R が負なら <code>ValueError</code> で、失敗の行を CSV に残す。</li>
+</ul>
+<p><img src="../../data/capstone-sweep/tradeoff.svg" alt="R = 2 から 6 K/kW までの電力量と逸脱。R を大きくすると 3 方式とも左下へ動き、R が 3 以上では MPC の逸脱が最小になる" /></p>
+<p>横軸は 24 h の電力量（kWh）、縦軸は逸脱（K h）。各曲線は 1 方式の R = 2、2.5、3、4、5、6 の 6 点を結ぶ。R を大きくする（断熱を良くする）と電力量も逸脱も下がり、トレードオフは同じ R の 3 方式の間にある。区分は Python の計算（手元で実行）。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 5: 目的関数 J に数値を入れる"><h2>数値例 5: 目的関数 J に数値を入れる</h2><p><code>J = p×E + λ×S2</code>。p は価格（円/kWh）、λ は 2 乗の逸脱の重み（円/(K² h)）。刻みごとの和に dt を掛け、時間の次元（h）を入れた。p = 30 円/kWh は例として与えた値で、料金ではない。R = 2 の値（円）。</p>
+<table>
+<thead>
+<tr>
+<th>λ 円/(K² h)</th>
+<th>PID</th>
+<th>ヒステリシス</th>
+<th>MPC</th>
+<th>最小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1397.2</td>
+<td>1440.0</td>
+<td>1435.7</td>
+<td>PID</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1646.6</td>
+<td>1668.3</td>
+<td>1665.0</td>
+<td>PID</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2145.5</td>
+<td>2124.8</td>
+<td>2123.6</td>
+<td>MPC</td>
+</tr>
+<tr>
+<td>10</td>
+<td>3891.4</td>
+<td>3722.7</td>
+<td>3728.8</td>
+<td>ヒステリシス</td>
+</tr>
+</tbody>
+</table>
+<p>λ = 0 の行が価格だけを最小化した場合。順位が入れ替わる λ は、PID とヒステリシスで 2.02、PID と MPC で 1.91、MPC とヒステリシスで 4.17。快適性の重みを決めるのは設計者で、この表は λ を選べば結論が変わることを示すだけ。区分は Python の計算で、価格と λ は仮定。</p>
+</section><section class="slide" id="slide-9" aria-label="数値例 6: C 製熱 FMU の閉ループ"><h2>数値例 6: C 製熱 FMU の閉ループ</h2><p>独立の C 製 1R1C 熱 FMU（C = 1000 J/K、G = 10 W/K、時定数 100 s）と PID を、10 s 刻みの 360 ステップ（3600 s）で連成した記録を読む。外気 283.15 K、目標 295.15 K、加熱は 100 W 上限。終点は 293.051902 K、加熱電力量は 354647.194924 J（2026-11-06 の実行の記録）。</p>
+<ul>
+<li>100 W 上限の定常は <code>283.15 + 100/10 = 293.15</code> K で、目標 295.15 K に 2.098 K 届かない。終点が上限より 0.098 K 低いのは、PID の出力が 99.02 W だから。</li>
+<li>FMU は保持した入力で指数の厳密更新をする。最初の 1 ステップは 291.15 K から 291.169033 K（増分 0.019033 K）。同じ式を前進オイラーで解くと 291.170000 K（増分 0.020000 K）で、<code>dt/τ = 0.1</code> では差が約 5 % ある。</li>
+<li>発熱 354647 J のうち蓄熱は 1902 J で、残りは外気へ逃げる。台形則の保存残差は -2 J（蓄熱の -0.08 %）。</li>
+</ul>
+<p>区分は記録した CSV の再読み。今回 FMU は実行していない。OpenModelica 生成の FMU、冷凍サイクル、実建物、HIL、BOPTEST の検証ではない。</p>
+</section><section class="slide" id="slide-10" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  W[&quot;外気 Tout・内部発熱 Qint&quot;] --&gt; Room[&quot;室 C・R&quot;]
+  Ctl[&quot;制御 PID・ヒステリシス・MPC&quot;] --&gt;|Qheat| HP[&quot;ヒートポンプ COP 3&quot;]
+  HP --&gt;|Qheat| Room
+  Room --&gt;|T| Ctl
+  HP --&gt;|Qheat 割る COP| Elec[&quot;電力量 E&quot;]
+  Room --&gt; Dev[&quot;逸脱 K h&quot;]
+  Room --&gt; Res[&quot;保存残差 kWh&quot;]
+  Elec --&gt; J[&quot;J = p E + λ S2&quot;]
+  Dev --&gt; J
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>目的関数の例 J=Σ(価格 p [通貨/kWh] × 消費 E [kWh] + λ × 温度偏差² [K²])。λ は通貨/K² とし、快適性制約を別途設定する。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>最初に開ループ熱収支、次に PID、最後に予測制御を同じ入力で比較。SIL はソフト同士、HIL は実ハードをループに含み、実時間制約と安全停止を確認する。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>予測時刻ずれ・単位・気象データと測定の時刻系・推定値の stale を確認。物理機器に接続する前に安全条件と人手介入を設計。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>価格だけを最小化すると何が欠けるか。</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/36-integrated-hvac.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>温度快適性、設備制約、始動回数、安全性など。温度制約や重み付き罰則を追加し、ベースラインと同条件で比較する。</p>
-</section><section class="slide" id="slide-9" aria-label="再現実習：室とヒートポンプ"><h2>再現実習：室とヒートポンプ</h2><p><a href="../../src/Python/examples/hvac_capstone.py">標準ライブラリ実装</a> は外気と室間の熱抵抗 R=2 K/kW、熱容量 C=3 kWh/K、固定 COP=3、最大暖房 6 kW の単一室を扱う。1時間当たりの収支は <code>C dT/dt = (Tout-T)/R + Qinternal + Qheat</code>。T と Tout は °C、熱流 Q は kW、時間は h。電力は Qheat/COP。室の蓄熱量 CΔT と各熱流×Δt の差を残差 kWh とする。モデルは顕熱のみで冷房、湿度、除霜、実機 COP 変化を含まない。</p>
-</section><section class="slide" id="slide-10" aria-label="合成入力と比較条件"><h2>合成入力と比較条件</h2><p>乱数を使わず24時間を15分刻み（96点）、初期室温19°C、設定21°C。外気は <code>5 + 4 sin(2π(t-8)/24)</code> °C、内部負荷は8–18時に1.0、それ以外0.3 kW。同一条件でPID（飽和時積分抑制）、20.5/21.5°Cヒステリシス、1ステップ予測制御を比較する。MPCは既知の現在外気・負荷による1ステップ予測で、次温度の設定値誤差² + 0.002 × 熱出力² を最小化し0〜6 kWに制限する。価格予測・長期最適化は含まない。</p>
-</section><section class="slide" id="slide-11" aria-label="実行と成果の読み方"><h2>実行と成果の読み方</h2><pre><code class="language-sh">python3 src/Python/examples/hvac_capstone.py /tmp/hvac-capstone
+<p>外気と内部発熱を受ける室に、制御が決めた熱量をヒートポンプが入れる。電力量・逸脱・残差は室の出力から出し、J は電力量と逸脱の重みつき和。R を変えるのは「室」の枠で、制御の枠は同じ。</p>
+</section><section class="slide" id="slide-11" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/examples/hvac_capstone.py /var/tmp/hvac-capstone
+python3 src/Python/examples/parameter_sweep.py /var/tmp/sweep.csv
+python3 src/Python/figures/fig_capstone_sweep.py
 </code></pre>
-<p><code>hvac_timeseries.csv</code> は3方式×96行、時刻 h、外気/室温 °C、内部負荷/暖房 kW、電力量 kWh、絶対温度逸脱 K h、保存残差 kWh。<code>hvac_summary.csv</code> は方式別合計と最大絶対残差、<code>hvac_temperature.svg</code> は室温の可視化。代表実行では PID 46.57、ヒステリシス 48.00、MPC 47.86 kWh、最大残差約 5.3e-15 kWh。温度逸脱の積分はそれぞれ 68.30、61.56、62.14 K h。PID は第28章などと同じ <code>extended.PID</code>（出力は 0〜6 kW、初回は微分項なし、飽和したら積分を止める）で、S028 で内蔵の PID から統合した（統合前の PID は 46.63 kWh、67.98 K h だった）。容量不足のため設定温度を常時達成できず、この条件での結果を一般的な優劣としない。ファイルは同一入力で再生成できる。</p>
-</section><section class="slide" id="slide-12" aria-label="Digital twin の更新設計"><h2>Digital twin の更新設計</h2><p>この実装は固定の合成オフラインモデルであり twin や同化の実装ではない。実運用に拡張する際はセンサの時刻・単位・品質を検査し、予測室温と測定の残差を計算し、観測更新した状態を次の予測に使う。欠測や古い値を拒否し、残差が継続的に大きい場合は更新停止・点検・安全側運転へ移す。更新前後の推定値、校正期間と未使用検証期間を保存し、適合を汎化性能と混同しない。</p>
-</section><section class="slide" id="slide-13" aria-label="QA とチームの受渡し"><h2>QA とチームの受渡し</h2><p>建築担当は熱容量・境界・単位、設備担当は出力上限と安全制約、制御担当は飽和・時刻同期、データ担当は品質・欠測、QA担当は独立データと残差・回帰を担当する。各自が仮定、版、入力、結果と承認者を記録し、接続点の符号と単位を共同レビューする。実機書込み前に権限・安全停止を別途審査する。</p>
-</section><section class="slide" id="slide-14" aria-label="学習順と次の実験"><h2>学習順と次の実験</h2><p><a href="10-building-thermal.html">建物熱</a> → <a href="28-controls.html">制御</a> → <a href="33-validation.html">検証</a> → この例 → <a href="../../book/exercises/36-integrated-hvac.md">演習</a> の順。Rや最大出力を変え収支と快適性を再計算し、<a href="../../src/Python/examples/parameter_sweep.py">パラメータ掃引</a>の失敗行を確認する。外部のBOPTESTまたはEnergyPlusによる比較は別途セットアップと検証が必要。</p>
-</section><section class="slide" id="slide-15" aria-label="制約と確認日"><h2>制約と確認日</h2><p>BOPTEST、EnergyPlus、外部MPCツール、HIL の実行は今回未実施。上の1ステップMPCは合成モデルで実行した。概念図は統合の成功を意味しない。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-16" aria-label="BOPTESTとEnergyPlusを区別する"><h2>BOPTESTとEnergyPlusを区別する</h2><p>BOPTEST はテストケース、気象・価格などの境界条件、KPI とサービス API を提供し、Modelica の信号交換ブロックから wrapper FMU を作る仕組みを持つ。[9] EnergyPlus は建物エネルギー計算側で、Buildings の Spawn 結合は別の統合経路である。[1][15] 例として同じ天候・初期状態・評価期間で既定制御と MPC を比較し、エネルギーだけでなく温度逸脱時間、ピーク、制約違反を記録する。測定同化ではセンサ値の時刻・欠測・単位を点検し、推定状態をコントローラに戻す前に不確かさを監視する。SIL 合格だけで HIL の実時間期限や機器安全は保証できない。</p>
-</section><section class="slide" id="slide-17" aria-label="Sources"><h2>Sources</h2><p>[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings
-[9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST</p>
-<p>[15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE</p>
-</section><section class="slide" id="slide-18" aria-label="C製熱FMUによる再現可能な閉ループ"><h2>C製熱FMUによる再現可能な閉ループ</h2><p>SILの小さな足場として独立C製1R1C熱FMUとPIDを3600秒連成した。終点293.051902 K、加熱電力量354647.194924 J。外気283.15 K、目標295.15 Kであり、100 W上限では定常到達できない。これは冷凍サイクル、実建物、HIL、BOPTESTの検証ではない。 <a href="../../src/C/thermal-fmu/README.md">手順・式と制約</a>、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>、<a href="../../data/thermal-native/thermal_closed_loop.csv">CSV</a>、<a href="../../data/thermal-native/thermal_closed_loop.svg">SVG</a>。</p>
+<p>1 本目は <code>hvac_timeseries.csv</code>（3 方式 × 96 行。時刻 h、外気・室温 °C、内部発熱・暖房 kW、電力量 kWh、逸脱 K h、残差 kWh）、<code>hvac_summary.csv</code>、<code>hvac_temperature.svg</code> を出す。同じ入力で同じバイト列になる（<code>tests/test_repro_capstone.py</code>）。2 本目は MPC を R = 1、2、3、-1 で動かす。3 本目は <code>data/capstone-sweep/</code> に CSV 3 本と SVG 3 本を作り、<code>data/hvac/</code> と <code>data/thermal-native/</code> の値との一致を確かめる（<code>scripts/build_figures.py --check</code> がバイト比較）。結果の区分は手元で実行。</p>
+</section><section class="slide" id="slide-12" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/hvac/hvac_temperature.svg" alt="3 方式の 24 時間の室温。赤が PID、青がヒステリシス、緑が 1 ステップ MPC。初期 19 °C から 6.5 時に 16 °C 近くまで下がり、17〜18 時に 21 °C 近くまで上がって、また下がる" /></p>
+<p>横軸は 0〜24 h、縦軸は 15〜35 °C（1 K が 10 px）。3 本とも 19 °C から 6.5 h まで下がる（最低 15.84〜15.92 °C）。これは数値例 2 の容量不足で、制御の差ではない。内部発熱が増え外気が上がる昼に回復し、17〜18 h に最高（PID 20.21、MPC 20.87、ヒステリシス 20.99 °C）になる。ヒステリシスは 21.5 °C に届かず、止まらない。夕方からまた下がり、24 h には 17.7〜18.0 °C。縦軸の範囲が広く、3 本の差は小さく見える。</p>
+<p><img src="../../data/thermal-native/thermal_closed_loop.svg" alt="熱 FMU と PID の 3600 s の室温。291.15 K から上がり、293.05 K 付近で平らになる" /></p>
+<p>横軸は 0〜3600 s、縦軸は K（目盛りは無く、1 K が 5 px）。始点 291.15 K から指数的に上がり、終点 293.051902 K で平らになる。平らになるのは、100 W の上限で目標 295.15 K に届かないため。区分は 2 枚とも記録した結果の表示で、今回の FMU の実行ではない。</p>
+</section><section class="slide" id="slide-13" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>残差が 0 なので、モデルは正しいとする: 残差は離散式の内部の整合だけを見る。確認: 暖房を 0 にして、室温が外気と内部発熱の釣り合い（<code>Tout + R*Qint</code>）へ向かうかを見る。</li>
+<li>電力量だけで方式を選ぶ: PID は 46.57 kWh で最小だが、逸脱が最大。確認: <code>hvac_summary.csv</code> の 2 列。</li>
+<li>R を小さくしても方式の差が出ない: 6 kW の上限に張り付いている。確認: <code>r_sweep.csv</code> の <code>saturated_steps</code>。</li>
+<li>固定 COP=3 の電力を絶対値として使う: 方式の比較にだけ使える。確認: <a href="15-vclib.html">15 章</a>。</li>
+<li>負の R や非有限の R を渡す: <code>ValueError</code>。確認: <code>parameter_sweep.py</code> の R = -1 の行。</li>
+<li>予測時刻のずれ、単位の取り違え、気象データと測定の時刻系の違い、推定値の古さ: 比較の前に時刻と単位をそろえ、古い値は使わない。</li>
+</ul>
+</section><section class="slide" id="slide-14" aria-label="BOPTEST と EnergyPlus を区別する"><h2>BOPTEST と EnergyPlus を区別する</h2><p>BOPTEST はテストケース、気象・価格などの境界条件、KPI、サービスの API を提供し、Modelica の信号交換ブロックから wrapper FMU を作る仕組みを持つ [9]。EnergyPlus は建物のエネルギー計算側で、Buildings の Spawn による結合は別の統合経路 [1][15]。この章の室と 3 方式は合成の 1 室で、どちらでもない。外部の試験と比べるときは、同じ天候・初期状態・評価期間で既定の制御と MPC を動かし、エネルギーだけでなく温度逸脱の時間、ピーク、制約の違反を記録する。BOPTEST と EnergyPlus の実行は未実施。</p>
+</section><section class="slide" id="slide-15" aria-label="Digital twin・SIL/HIL・QA の受渡し"><h2>Digital twin・SIL/HIL・QA の受渡し</h2><p>この実装は固定の合成モデルで、twin や同化ではない。運用へ広げるなら、センサの時刻・単位・品質を検査し、予測と測定の残差を計算し、観測で更新した状態を次の予測に使う。欠測や古い値は拒否し、残差が続けて大きいときは更新を止めて点検と安全側の運転へ移す。校正した期間と未使用の検証期間を分けて保存し、適合を汎化性能と混同しない。SIL はソフト同士、HIL は実機をループに入れ、実時間の期限と安全停止を確認する。SIL の合格は HIL の期限や機器の安全を保証しない。建築は熱容量・境界・単位、設備は出力上限と安全制約、制御は飽和と時刻の同期、データは品質と欠測、QA は独立データと残差・回帰を受け持ち、各自が仮定・版・入力・結果・承認者を記録する。実機へ書き込む前の権限と安全停止は別に審査する。</p>
+</section><section class="slide" id="slide-16" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/36-integrated-hvac.md">演習 36</a> の「境界」「離散収支」「再実行と残差」「容量」「方式の比較」「R の掃引」「目的関数 J」「誤りの指摘」「C 製熱 FMU」と、発展問題「外部試験と運用への拡張」の 10 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch36-capstone-sweep.html">ch36-capstone-sweep.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch36_capstone_sweep.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-17" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>室の離散熱収支は 3 項（損失・内部発熱・暖房）の和で、残差は式の内部の整合を見るだけ。PID は 46.57 kWh・68.30 K h、最大残差は約 5.3e-15 kWh。</li>
+<li>R を大きくすると電力量も逸脱も下がる。R が小さく容量が足りない条件では、方式の差が消える。方式の順位は λ で変わる。</li>
+<li>熱 FMU の閉ループは 100 W の上限で目標に届かない。この章の結果は合成と記録の再読みで、外部の試験の成功ではない。</li>
+</ul>
+<p>本編はここまで。次は <a href="32-integration.html">32 FMU・制御・通信の分離</a> で、同じ閉ループを FMU・制御・通信の側から読み直す。</p>
+</section><section class="slide" id="slide-18" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。</li>
+<li>理想化: 一室 1 点、顕熱のみ、固定 COP=3、外気と内部発熱は与えた関数、3 方式は同一入力。乱数は使わない。価格 30 円/kWh と λ は仮定。</li>
+<li>数値は <code>src/Python/examples/hvac_capstone.py</code>（読むだけ）と <code>src/Python/figures/fig_capstone_sweep.py</code> の計算（手元で実行）。熱 FMU の数値は <code>data/thermal-native/</code> の記録（2026-11-06）の再読みで、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>と<a href="../../src/C/thermal-fmu/README.md">手順・式</a>にある。</li>
+<li>未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL、OpenModelica 生成の FMU の比較。CI の結果は無い（この章は Modelica を実行しない）。</li>
+<li>[1] <a href="https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md">Buildings（Modelica Buildings Library の README）</a>（確認日 2026-12-02 UTC。Spawn による EnergyPlus との実行時の結合を述べる。要約モデル経由）。</li>
+<li>[9] <a href="https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md">BOPTEST（README）</a>（確認日 2026-12-02 UTC。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。要約モデル経由）。</li>
+<li>[15] <a href="https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn">Spawn of EnergyPlus（米国エネルギー省）</a>（確認日 2026-12-02 UTC。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。要約モデル経由）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="35-fmu-distribution.html">前の章</a> </nav><div id="notice" role="status" aria-live="polite"></div></body></html>
