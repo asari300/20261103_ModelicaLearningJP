@@ -1,57 +1,157 @@
-# IBPSA：共通基盤と依存
+# IBPSA：共通の核と、派生ライブラリでの読み方
 
 ## 学習目標・前提・時間
 
-目標：共有ソースとライブラリロード依存を分離して説明する。 前提：Modelica の基本式と単位。目安：45分。
+- IBPSA が 4 つの派生ライブラリ（Buildings・AixLib・BuildingSystems・IDEAS）の共通の核であり、単体より派生を通して使うものだと、配布元の記述を挙げて説明できる。
+- 同じ部品が派生ごとに別のパッケージ名で現れることを、`within` と `extends` の行から読み取れる。
+- 11 章の `uses` の読み方を IBPSA と派生に当てはめ、版の対応の表を、確認日つきで作れる。
+- 「同じ部品は同じ結果を出すはずだ」という検査の許容差を、区別したい違いから決められる。
+
+前提は [11](11-buildings.md) の熱輸送・輸送遅れ・`uses` の読み方。時間は 75 分。次は [13](13-aixlib.md)。
 
 ## 対象と位置づけ
 
-IBPSA は建物・地域エネルギーの共通モデルで、Buildings・AixLib 等に開発者が統合する共通基盤と公式に説明される。[2] これは全利用者が必ず独立 IBPSA をロードするという意味ではない。
+Modelica IBPSA Library は建物と地域エネルギー・制御系のモデルの実装の基本形を集めた無償のオープンソースのライブラリである。開発は IBPSA Modelica Working Group が行い、2012〜2017 年は IEA EBC Annex 60、2017〜2022 年は IBPSA Project 1 の枠で進められた [2][70]。ライセンスは 3-clause BSD [2]。
 
-## 構成と境界
+README は、通常は利用者が直接使うものではなく他のライブラリの開発者が取り込むものだと述べ、中核として使う 4 つのライブラリを挙げる [2]。AixLib（RWTH Aachen）、Buildings（LBNL）、BuildingSystems（UdK Berlin）、IDEAS（KU Leuven）である。Project 1 のページも IBPSA を 4 つのライブラリの核と書く [70]。IDEAS の README は自分を IBPSA から派生した 4 つの姉妹ライブラリの 1 つと説明する [75]。
+
+したがって実務では、まず使う派生を決め、その派生の取得版を読む。IBPSA そのものを読むのは、共通の部品の出どころを調べるときである。
+
+## 原理: 核の共有と名前の付け替え
+
+派生ライブラリの中の部品は IBPSA の部品と同じ内容を、自分のパッケージ名の下に持つ。たとえば `PlugFlowPipe`（11 章の輸送遅れを扱う配管）は、5 つのリポジトリにある。
+
+| ライブラリ | `within` の行 | 取得した場所 |
+| --- | --- | --- |
+| IBPSA | `within IBPSA.Fluid.FixedResistances;` | [72] |
+| Buildings | `within Buildings.Fluid.FixedResistances;` | [73] |
+| AixLib | `within AixLib.Fluid.FixedResistances;` | [74] |
+| IDEAS | `within IDEAS.Fluid.FixedResistances;` | [75] |
+| BuildingSystems | `within BuildingSystems.Fluid.FixedResistances;` | [76] |
+
+`extends` の行も同じで、IBPSA は `IBPSA.Fluid.FixedResistances.BaseClasses.PlugFlowPipe`、Buildings は先頭が `Buildings.` に替わる。つまり派生は IBPSA のクラスを `uses` で外から呼ぶのではなく、取り込んで自分の名前に付け替えている。4 つの派生のどれもこの 1 クラスで IBPSA の名前が出るのは、改訂履歴の IBPSA の issue（1494）への注記と、次の AixLib の印だけだった。AixLib のファイルの末尾には `__Dymola_LockedEditing="Model from IBPSA"` があり [74]、IBPSA 由来を示す。Buildings v12.1.0 のファイルには同じ行が無い [73]。取り込みの印の付け方は派生ごとに違う。
+
+もう 1 つの区別は開発上の経路と実行時の依存である。IBPSA のコードが派生へ取り込まれる経路と、特定のモデルを翻訳するときにロードするパッケージの一覧は別の話で、後者は取得版の `uses` で決まる。取り込みの手順（スクリプトか手作業か、どの頻度か）は、読んだ範囲に書かれていなかった【未確認】。開発者向けの文書は非互換の変更について、4 ライブラリの開発者の了承を得る手順を書く [71] だけだった。
+
+| 用語 | 意味 |
+| --- | --- |
+| 取り込み | 派生が IBPSA のクラスを自分のリポジトリへ持ち込むこと。手順は【未確認】 |
+| 付け替え | `within`・`extends` などのパッケージ名を、派生の名前に替えること |
+| `uses` | `package.mo` に書く、依存するライブラリの版の宣言 |
+
+## 式の導出と単位の確認
+
+「同じ部品は、同じ入力に同じ結果を出すはずだ」を検査にするには、比べる量と許容差を決める。
+
+1. 入力をそろえる。11 章の配管なら、質量流量 m_dot、入口と出口の温度差 dT、媒体の比熱 cp、入口の階段。
+2. 出力の 1 つ目は熱流 `Q = m_dot*cp*dT`（単位は `kg/s * J/(kg K) * K = W`）。相対差 `|Qa - Qb| / Q` は無次元で、許容差 ε もそのまま無次元の割合になる。
+3. 出力の 2 つ目は階段に対する出口の上昇の割合（0〜1、無次元）。時刻 t の割合の差の最大値が許容差の候補になる。
+4. ε は、区別したい違いより小さく取る。大きいと、部品の違いを見逃す。小さすぎると、数値積分の丸めや許容誤差の差で落ちる。この下限は実行していないので、この章では値を決められない【未確認】。
+
+## 数値例
+
+**熱流の検査。** 09 章の運転点 14.62 kg/s、dT = 10 K、cp = 4184 J/(kg K) で、熱流は 612 kW（11 章）。両ライブラリが同じ媒体なら、`Qa` と `Qb` は一致するはずである。片方が別の cp を使う場合の大きさは、11 章の SimpleHouse が示す。流量を決める式の cp = 4200 と媒体の cp = 4184 では、熱が 700 W から 697.3 W に変わり、差は 0.38 % である。許容差が 1 % なら、この違いを見逃す。0.1 % なら、検出できる。
+
+**波形の検査。** 同じ配管（遅れ tau = 1.337 s）に入口の階段を入れる。出口の上昇の割合は t = tau で完全混合 1 個が 0.632、5 個が 0.560 である。2 つの部品が違う分割数を持つなら、この時刻で割合が 0.632 と 0.560 に分かれる。許容差をこの差より小さくしておけば検出できる。
+
+**結果の区分。** 上の値は 11 章と同じ式の Python の計算（手元で実行）である。IBPSA も 4 つの派生も手元でも CI でも実行していない。したがって、同じ部品が同じ結果を出したかどうかは、未実行である。検査の立て方を決めただけで、「一致した」とは書けない。
+
+妥当性は許容差を動かしたとき、検出できる違いが単調に増えることで確かめる。
+
+## 依存を読む: IBPSA と派生の uses
+
+11 章の手順を、IBPSA と派生に当てはめる。
+
+1. 使う派生の取得版の `package.mo` を開き、`version` と `uses` を読む。
+2. `uses` に IBPSA があるかを見る。下の表ではどの派生にも無かった。派生のクラスは自分のパッケージ名の下で完結している。
+3. `uses` の Modelica の版と、実行環境で読み込む MSL の版を照合する（11 章）。
+4. IBPSA を直接読むときは、IBPSA の取得版の `uses` を別に読む。派生と IBPSA の版の番号は別の体系で、番号から対応は決まらない。
+
+確認日 2026-12-02（要旨のみ。各ファイルを取得し、要約を経由して読んだ）。
+
+| 取得した版 | version | uses | IBPSA は uses に |
+| --- | --- | --- | --- |
+| IBPSA master [20] | 4.0.0 | Modelica 4.1.0 | - |
+| Buildings v12.1.0（CI の版）[73] | 12.1.0 | Modelica 4.0.0 | 無い |
+| Buildings master [73] | 15.0.0 | Modelica 4.1.0 | 無い |
+| AixLib main [74] | 3.0.1 | SDF 0.4.4、Modelica_DeviceDrivers 2.1.1、Modelica 4.0.0 | 無い |
+| IDEAS master [75] | 4.0.0 | Modelica 4.0.0 | 無い |
+| BuildingSystems master [76] | 2.0.0-beta | NcDataReader2 2.5.1、Modelica 4.0.0 | 無い |
+
+IBPSA の GitHub の最新リリースは v3.0.0（2018-09-27）で [77]、master の `package.mo` は 4.0.0 を宣言する。単体の IBPSA を固定するなら、タグか commit を記録する。派生の「どの版がどの IBPSA を取り込んだか」を示す記述は、読んだ範囲に無かった【未確認】。
+
+## 構成図
 
 ```mermaid
 flowchart LR
-  IBPSA共通コード --> Buildings
-  IBPSA共通コード --> AixLib
-  Buildings --> 利用者モデル
+  Core["IBPSA（共通の核）"] -->|"取り込み・パッケージ名の付け替え"| B["Buildings"]
+  Core --> A["AixLib"]
+  Core --> S["BuildingSystems"]
+  Core --> I["IDEAS"]
+  B --> U["利用者のモデル"]
+  A --> U
+  S --> U
+  I --> U
 ```
 
-矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。
+左から右はコードの経路を表す図で、実行時のロードの図ではない。利用者が `uses` に書くのは、使う派生（図の中ほど）で、IBPSA ではない。核を直す変更が下流に自動で反映されるという意味でもない。取り込みの手順は【未確認】である。
 
-## 原理と単位
+## 実行
 
-熱流 Q = m_dot cp ΔT。m_dot [kg/s]、cp [J/(kg K)]、ΔT [K]、Q [W]。流向の符号と媒体の cp を明示する。
+```bash
+python3 src/Python/figures/fig_pipe_heat_transport.py
+python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_book_figures -v
+```
 
-## 手順と期待結果
+1 本目は 11 章の CSV と SVG を作り直す。この章の数値はすべて 11 章のモジュールの出力と同じである。派生ライブラリの `package.mo` を読む手順は取得先のファイルを開いて `grep -n 'uses(' package.mo` を見るだけで、この章は取得も実行もしていない。
 
-各固定版の package.mo を開いて uses を調べる。取得した開発版では IBPSA は Modelica 4.1.0 を宣言する。[20] 比較は [互換表](../../catalog/compatibility.md) に記載。
+## 期待結果と図の読み方
 
-期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。
+![入口を 20 ℃ から 30 ℃ に変えたときの出口の水温。階段、完全混合 1 個、5 個の比較](../../data/pipe-heat-transport/outlet_step.svg)
 
-## エラーと切り分け
+11 章の図の再掲である。横軸は時間 s、縦軸は出口の水温 ℃。同じ部品を 2 つのライブラリで動かしたとき、この 3 本の曲線のどれかに、両方の出力が重なるかを見るのが、波形の検査である。青の階段（plug flow）と赤の破線（完全混合 1 個）は t = tau で大きく離れる。緑の点線（5 個）は、赤との差が小さく、許容差を大きく取ると見分けられない。
 
-モデル名が見つからない場合、コード共有の系譜図ではなくロード済み名前空間と実際の uses 宣言を点検する。
+結果の区分: 配布元の文書の読み取り（取得して要約を経由して読んだ。要旨のみ）、Python の計算（手元で実行）、派生ライブラリの実行（未実行）。数値の合格の目安は許容差を決めた後に、実行して初めて立てられる。
 
-## 演習とヒント
+## よくある誤りと切り分け
 
-共有基盤の利用と別パッケージへのロード依存の証拠をそれぞれ挙げる。
+- 症状: IBPSA がコードを共有するから、Buildings を使うには IBPSA もロードすると思う。原因: 取り込みの経路と、実行時の依存を混ぜた。確認: 取得版の `package.mo` の `uses`（上の表では、どの派生にも IBPSA が無い）。
+- 症状: `Buildings.Fluid.FixedResistances.PlugFlowPipe` と `AixLib.Fluid.FixedResistances.PlugFlowPipe` を同じクラスとして混ぜて使う。原因: 内容が同じでも、パッケージ名の違う別のクラスである。確認: `grep -n '^within' PlugFlowPipe.mo`。
+- 症状: IBPSA の `version="4.0.0"` と IDEAS の `4.0.0` を同じ世代と見る。原因: 版の番号はライブラリごとの体系である。確認: 表の `version` を、ライブラリ名つきで読む。
+- 症状: 要約を経由して読んだ `uses` を、全文を読んだ事実として書く。原因: 要旨のみの区分を落とした。確認: ファイルを取得し、`grep -n 'uses(' package.mo` を自分で実行する。
 
-ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は [こちら](../exercises/12-ibpsa.md)。
+## 演習
 
-## 解答・評価基準
+[演習 12](../exercises/12-ibpsa.md) の「共通の核」「名前の付け替え」「熱流の検査」「波形の検査」「uses の読み方」「誤りの指摘」の 6 問と、発展 1 問。
 
-前者は公式README、後者は対象版の package.mo とその例の import を調べる。共有だけで別途ロードを結論しない。
+仕組みの図解は [ch12-ibpsa-core-and-derivatives.html](../figures/explainers/ch12-ibpsa-core-and-derivatives.html)。スライド・派生の選択・許容差のスライダーをまとめたノートは `src/marimo/ch12_ibpsa_core_and_derivatives.py`（[開き方](../../src/marimo/README.md)）。
 
-## 制約と確認日
+## まとめと次の章
 
-各リリースの全クラスへの推移的依存は未検証。 情報確認日：2026-11-05 UTC。
+- IBPSA は 4 つの派生の共通の核で、利用者は派生を通して使う。派生は IBPSA のクラスを取り込み、自分のパッケージ名に付け替える。
+- 依存は取得版の `uses` で読む。確認した範囲ではどの派生の `uses` にも IBPSA は無かった。取り込みの手順は【未確認】。
+- 「同じ部品は同じ結果」の検査は、許容差を区別したい違い（0.38 %、0.632 と 0.560）より小さく取る。IBPSA も派生も手元と CI では未実行である。
 
-## 依存を証拠で切り分ける
+次は [13](13-aixlib.md) で、IBPSA の派生の 1 つ AixLib を扱う。
 
-IBPSA のコードが別プロジェクトへ取り込まれる開発上の経路と、特定モデルの実行時にロードするパッケージの一覧は異なる。[2] 開発者なら同期元と同期先を比較し、利用者なら対象版の `uses` とクラス内参照を調べる。図の IBPSA→Buildings は前者を表す。この矢印は、下流のコピーを変更しても上流に自動反映されることは意味しない。
+## 制約と出典
 
-## Sources
+- 確認日: 2026-12-02 UTC。取得したファイルはすべて要約モデルを経由して読んだ（要旨のみ）。全文は読んでいない。
+- IBPSA・Buildings・AixLib・IDEAS・BuildingSystems を、手元でも CI でも実行していない。CI の `buildings` ジョブは Buildings v12.1.0 の SimpleHouse だけを動かす（11 章）。
+- 取り込みの手順、頻度、派生の版と IBPSA の版の対応、`uses` に IBPSA が無い理由は【未確認】。IBPSA の wiki は 3 ページを読み、手順の記述は見つからなかった。AixLib と Buildings v12.1.0 の README に IBPSA の記述は見つからなかった [73][74]。
+- 同じ部品の例は `PlugFlowPipe` の 1 つだけで、全クラスについては確かめていない。
+- 許容差の下限（丸めと積分の許容誤差）は【未確認】。
+- [2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md
+- [20] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo
+- [70] https://ibpsa.github.io/project1
+- [71] https://github.com/ibpsa/modelica-ibpsa/wiki/Workflow-for-code-changes
+- [72] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/Fluid/FixedResistances/PlugFlowPipe.mo
+- [73] Buildings（v12.1.0、同じ日に取得）: https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo、https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo、https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo（master、15.0.0）、https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md
+- [74] AixLib（main）: https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/FixedResistances/PlugFlowPipe.mo、https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo、https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md
+- [75] IDEAS（master）: https://raw.githubusercontent.com/open-ideas/IDEAS/master/IDEAS/Fluid/FixedResistances/PlugFlowPipe.mo、https://raw.githubusercontent.com/open-ideas/IDEAS/master/IDEAS/package.mo、https://raw.githubusercontent.com/open-ideas/IDEAS/master/README.md
+- [76] BuildingSystems（master）: https://raw.githubusercontent.com/UdK-VPT/BuildingSystems/master/BuildingSystems/Fluid/FixedResistances/PlugFlowPipe.mo、https://raw.githubusercontent.com/UdK-VPT/BuildingSystems/master/BuildingSystems/package.mo
+- [77] https://api.github.com/repos/ibpsa/modelica-ibpsa/releases/latest
+- 11 章の `uses` の読み方は [11](11-buildings.md)。版の対応は [互換表](../../catalog/compatibility.md) の宣言と同じ範囲。
 
-[2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md — IBPSA
-[20] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/IBPSA/package.mo — IBPSA package
+[//]: # (chapter-type: v2)

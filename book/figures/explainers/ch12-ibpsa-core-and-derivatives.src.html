@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>IBPSA の核と派生の読み方</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code, .ve-table td:last-child { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">12 IBPSA：共通の核と、派生ライブラリでの読み方</p>
+    <h1>IBPSA は 4 つの派生の核。利用者が読むのは、使う派生の取得版の package.mo</h1>
+    <p class="lead">同じ <code>PlugFlowPipe</code> が、IBPSA と 4 つの派生（Buildings・AixLib・BuildingSystems・IDEAS）に、それぞれのパッケージ名で存在する。確認した範囲では、どの派生の <code>uses</code> にも IBPSA は無い。取得した配布元のファイルは要約を経由して読んだ（要旨のみ）。IBPSA も派生も、手元でも CI でも実行していない。</p>
+  </header>
+
+  <figure id="fig-core">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 392" aria-label="IBPSA（共通の核）の部品 PlugFlowPipe が、Buildings・AixLib・BuildingSystems・IDEAS の 4 つに、それぞれ自分のパッケージ名の下で存在する。取り込みの手順は未確認。">
+      <path class="ve-e" d="M160 96V122"/>
+      <g class="ve-n is-key"><rect class="sh" x="20" y="20" width="280" height="76" rx="6"/><text x="160" y="46">IBPSA（共通の核）</text><text class="sub" x="160" y="76">within IBPSA.…</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="122" width="280" height="46" rx="6"/><text x="160" y="140">Buildings</text><text class="sub" x="160" y="158">within Buildings.…</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="176" width="280" height="46" rx="6"/><text x="160" y="194">AixLib</text><text class="sub" x="160" y="212">within AixLib.…</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="230" width="280" height="46" rx="6"/><text x="160" y="248">BuildingSystems</text><text class="sub" x="160" y="266">within BuildingSystems.…</text></g>
+      <g class="ve-n"><rect class="sh" x="20" y="284" width="280" height="46" rx="6"/><text x="160" y="302">IDEAS</text><text class="sub" x="160" y="320">within IDEAS.…</text></g>
+      <text class="ve-tag" x="10" y="356">取り込みと名前の付け替え</text>
+      <text class="ve-tag" x="10" y="378">手順は未確認</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>5 つとも <code>FixedResistances.PlugFlowPipe</code>。<code>within</code> と <code>extends</code> の先頭のパッケージ名だけが違う。AixLib のファイルの末尾には <code>Model from IBPSA</code> の印があり、Buildings v12.1.0 のファイルには無い。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">依存の読み方</p>
+    <h2>取得した版の <code>uses</code> を、ライブラリ名つきで読む</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>取得した版（version）</th><th>uses と IBPSA</th></tr></thead>
+      <tbody>
+        <tr><td>IBPSA master（4.0.0）</td><td>Modelica 4.1.0</td></tr>
+        <tr><td>Buildings v12.1.0（12.1.0）</td><td>Modelica 4.0.0。IBPSA は無い</td></tr>
+        <tr><td>Buildings master（15.0.0）</td><td>Modelica 4.1.0。IBPSA は無い</td></tr>
+        <tr><td>AixLib main（3.0.1）</td><td>SDF 0.4.4、Modelica_DeviceDrivers 2.1.1、Modelica 4.0.0。IBPSA は無い</td></tr>
+        <tr><td>IDEAS master（4.0.0）</td><td>Modelica 4.0.0。IBPSA は無い</td></tr>
+        <tr><td>BuildingSystems master（2.0.0-beta）</td><td>NcDataReader2 2.5.1、Modelica 4.0.0。IBPSA は無い</td></tr>
+      </tbody>
+    </table></div>
+    <p>確認日 2026-12-02。版の番号はライブラリごとの別の体系で、同じ 4.0.0 でも対応の根拠にならない。<code>uses</code> は宣言で、翻訳が通る保証ではない。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">検査の許容差</p>
+    <h2>「同じ部品は同じ結果」の検査は、区別したい違いより小さな許容差で</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>区別したい違い（大きさ）</th><th>検出できる許容差</th></tr></thead>
+      <tbody>
+        <tr><td>cp の 4200 と 4184（熱流の 0.38 %）</td><td>0.1 %。1 % は見逃す</td></tr>
+        <tr><td>完全混合 1 個と 5 個（t = tau の上昇が 0.632 と 0.560）</td><td>割合 0.05。0.1 は見逃す</td></tr>
+      </tbody>
+    </table></div>
+    <p>数値は 11 章と同じ Python の計算。許容差の下限（丸め・積分の許容誤差）は、実行していないので決められない【未確認】。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章は、配布元の読み取りと Python の計算。派生ライブラリは未実行</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td><code>within</code>・<code>extends</code>・<code>uses</code>・版</td><td>配布元のファイルを取得して要約を経由して読んだ（要旨のみ）</td></tr>
+        <tr><td>0.38 %、0.632、0.560、612 kW</td><td>Python の計算（手元で実行）。11 章と同じ値</td></tr>
+        <tr><td>IBPSA と派生の部品が同じ結果を出したか</td><td>未実行。「一致した」とは書けない</td></tr>
+        <tr><td>取り込みの手順、版の対応</td><td>【未確認】</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>仕組みを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch12-ibpsa-core-and-derivatives-diagram.svg" width="968" height="681" alt="IBPSA の下に Buildings・AixLib・BuildingSystems・IDEAS の 4 つが並び、それぞれの within の行が自分のパッケージ名になる。下に、派生の package.mo を読むことと、検査の許容差の 2 つの枠">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch12-ibpsa-core-and-derivatives.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/12-ibpsa.md">IBPSA：共通の核と、派生ライブラリでの読み方</a>。演習: <a href="../../exercises/12-ibpsa.md">演習 12</a>。ノート: <code>src/marimo/ch12_ibpsa_core_and_derivatives.py</code>。数値は本文と <code>src/Python/figures/fig_pipe_heat_transport.py</code>（11 章）の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

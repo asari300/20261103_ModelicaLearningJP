@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S069 book-p10-ch12 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S069 book-p10-ch12">
+
+<section class="slide" id="S01">
+  <span class="tag">S069 · 2026-12-02 · 本編 P10</span>
+  <h1>12 章を、IBPSA の核と派生での読み方の章に組み直した</h1>
+  <p class="lead">定型文だった章を、核の共有・名前の付け替え・<code>uses</code> の読み方・検査の立て方のそろった型にした</p>
+  <div class="big">同じ <b>PlugFlowPipe</b> が、IBPSA と 4 つの派生に別のパッケージ名である</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P10 の 12 章の分</h1>
+  <ul>
+    <li>本文を 11 から 13 の H2 に。IBPSA が 4 つの派生の共通の核で、単体より派生を通して使うこと（配布元の記述）</li>
+    <li><code>within</code>・<code>extends</code> の付け替え、取得版の <code>uses</code> の表（確認日つき）、11 章と同じ式による「同じ部品は同じ結果」の検査の立て方</li>
+    <li>演習 12 を 6 問と発展 1 問に。図のモジュールは足さない。ノート・図解・Excalidraw。13 章は触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>読んだ範囲だけを書き、実行していないことを前に出す</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>取り込みの手順</td><td>【未確認】。事実として書かない</td><td>wiki 3 ページと各 README に記述が無かった</td></tr>
+    <tr><td>同じ部品の例</td><td><code>PlugFlowPipe</code> 1 つ。5 リポジトリで実在を確認</td><td>全クラスは確かめていない</td></tr>
+    <tr><td>数値</td><td>11 章と同じ値だけ。図のモジュールは足さない</td><td>11 章の出力を 1 バイトも変えない</td></tr>
+    <tr><td>実行</td><td>IBPSA・派生は未実行。「一致した」と書かない</td><td>手元と CI のどちらにも無い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>許容差は、区別したい違いより小さく</h1>
+  <table>
+    <tr><th>違い</th><th>大きさ</th><th>検出できる許容差</th></tr>
+    <tr><td>cp の 4200 と 4184（熱流）</td><td>0.38 %</td><td>0.1 %（1 % は見逃す）</td></tr>
+    <tr><td>完全混合 1 個と 5 個（t = tau）</td><td>0.632 と 0.560</td><td>割合 0.05（0.1 は見逃す）</td></tr>
+    <tr><td>09 章の配管</td><td>14.62 kg/s、遅れ 1.337 s</td><td>熱は 10 K で 612 kW</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="IBPSA の核が 4 つの派生に取り込まれ、利用者は派生の uses を読み、検査は許容差を決める流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">IBPSA（核）</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">4 つの派生</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">uses を読む</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>13 章（AixLib）は後続のセッション。演習 13 の「二つ」の件（S042）は 13 章の分</li>
+    <li>01 章の地図に 12 章の行を足す（親の統合）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
