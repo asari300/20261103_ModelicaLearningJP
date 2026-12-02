@@ -5,6 +5,7 @@
 | ファイル | 章 |
 | --- | --- |
 | [ch05_euler_stability.py](ch05_euler_stability.py) | [05 ODE・DAEと数値計算](../../book/chapters/05-numerics.md)（`.mo` の `RC` を実行する。CI の記録 2.72e-6 V と照合） |
+| [ch08_spring_heat_balance.py](ch08_spring_heat_balance.py) | [08 RC・ばね質点・熱容量を比べる](../../book/chapters/08-basic-models.md)（`.mo` の `SpringMass` と `HeatCapacity` を実行する。CI の記録 1.19e-5 m・3.58e-4 K と照合） |
 | [ch09_pipe_flow.py](ch09_pipe_flow.py) | [09 配管の流れと圧力損失](../../book/chapters/09-fluid-media.md) |
 | [ch10_room_control.py](ch10_room_control.py) | [10 建物の熱と室温制御](../../book/chapters/10-building-thermal.md) |
 | [ch14_rankine_balance.py](ch14_rankine_balance.py) | [14 蒸気サイクルの収支と ClaRa](../../book/chapters/14-clara.md)（実行できる `.mo` が無い章） |
