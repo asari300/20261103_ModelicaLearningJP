@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S056 book-p3-ch15 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S056 book-p3-ch15">
+
+<section class="slide" id="S01">
+  <span class="tag">S056 · 2026-12-02 · 本編 P3</span>
+  <h1>15 章を、ヒートポンプの COP の章に組み直した</h1>
+  <p class="lead">COP の定義だけだった章を、式・数値例・図・演習・ノート・図解のそろった型にした。P3 はこれで揃った</p>
+  <div class="big">固定 COP=3 は、カルノー COP 18.38 の <b>16.32%</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P3 の 15 章の分</h1>
+  <ul>
+    <li>本文を 11 から 14 の H2 に。COP の定義、カルノー COP、補機、固定 COP=3 の位置づけ</li>
+    <li>演習 15 を 6 問に。図のモジュール <code>fig_heat_pump_cop.py</code> と CSV 3 本・SVG 2 枚</li>
+    <li>marimo ノートと図解 HTML、Excalidraw を 1 組ずつ。S055 の後始末 1 件</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>冷媒の物性は使わず、実行できないことは書く</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>カルノー COP</td><td>温度だけで出る。冷媒の物性は載せない</td><td>物性ライブラリは入れない（判断 7）</td></tr>
+    <tr><td>実機との比</td><td>熱交換器の温度差 5・10 K を足した表。eta_II=0.4 は仮定と明記</td><td>実機の値の出典が無い。成功を装わない</td></tr>
+    <tr><td>VCLib の事実</td><td>配布元のページで確かめた分だけ。適用範囲などは【未確認】</td><td>README はライセンスを書かない</td></tr>
+    <tr><td><code>.mo</code></td><td>無し。ノートに理由を書く</td><td>固定 COP=3 は Python の総合例だけにある</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>室内 21 °C、外気 5 °C</h1>
+  <table>
+    <tr><th>量</th><th>値</th></tr>
+    <tr><td>COP_h / COP_c</td><td>3 / 2（6 kW、2 kW）</td></tr>
+    <tr><td>補機 0.5 kW を含む COP</td><td>2.4（20% 低い）</td></tr>
+    <tr><td>カルノー COP（リフト 16 K）</td><td>18.38。固定 3 は 16.32%</td></tr>
+    <tr><td>温度差 5 K / 10 K を足す</td><td>11.51（26.07%） / 8.45（35.51%）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="熱と電力の比として COP を定義し、カルノー COP と比べて、固定 COP=3 の位置づけを決める流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">COP の定義</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">カルノー COP</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">固定 COP=3</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>P4（28 章、制御）。COP は 15 章に揃った</li>
+    <li>S055 の CI は run 46856504455（main 0740ce9）。S054 の分は S055 の文書に事実を記入した</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

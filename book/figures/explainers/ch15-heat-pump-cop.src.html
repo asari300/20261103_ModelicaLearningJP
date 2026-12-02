@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>ヒートポンプの COP と固定 COP=3</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">15 VCLib と VCLibPy：ヒートポンプの COP</p>
+    <h1>COP は熱と電力の比。固定の 3 は、カルノー COP の 16% にあたる</h1>
+    <p class="lead">高温側へ渡す熱を、使った電力で割ったものが暖房 COP。電力の範囲（補機を入れるか）で値が変わる。総合例の固定 COP=3 は、温度から決まる上限の一部で、実機の性能ではない。温度は絶対温度で式に入れる。</p>
+  </header>
+
+  <figure id="fig-balance">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 392" aria-label="低温側から 4 kW の熱を取り、圧縮機の電力 2 kW を加えて、高温側へ 6 kW を渡すヒートポンプ。暖房 COP は 6 割る 2 で 3、冷房 COP は 4 割る 2 で 2。">
+      <path class="ve-e is-hot" d="M200 150V70"/>
+      <path class="ve-e" d="M200 290V210"/>
+      <path class="ve-e" d="M12 180H90"/>
+      <text class="ve-el r" x="208" y="116">6 kW</text>
+      <text class="ve-el r" x="208" y="256">4 kW</text>
+      <text class="ve-el" x="50" y="164">電力</text>
+      <text class="ve-el" x="50" y="204">2 kW</text>
+      <g class="ve-n"><rect class="sh" x="90" y="10" width="220" height="60" rx="6"/><text x="200" y="36">高温側 T_h</text><text class="sub" x="200" y="58">渡す熱 Q_hot</text></g>
+      <g class="ve-n is-key"><rect class="sh" x="90" y="150" width="220" height="60" rx="6"/><text x="200" y="176">ヒートポンプ</text><text class="sub" x="200" y="198">COP_h = 6/2 = 3</text></g>
+      <g class="ve-n"><rect class="sh" x="90" y="290" width="220" height="60" rx="6"/><text x="200" y="316">低温側 T_c</text><text class="sub" x="200" y="338">取る熱 Q_cold</text></g>
+      <text class="ve-tag" x="160" y="376" text-anchor="middle">6 = 4 + 2 kW。残差 0 kW</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>定常では <code>Q_hot = Q_cold + W_comp</code>。暖房 COP は 6/2 = 3、冷房 COP は 4/2 = 2 で、差は 1。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">補機</p>
+    <h2>補機を分母に入れると、COP は 3 から 2.4 に 20% 下がる</h2>
+    <figure id="fig-aux">
+      <div class="frame">
+        <ve-bars max="3" label="補機を含めない COP は 3、補機 0.5 kW を含めたシステム COP は 2.4"><ve-bar value="3">補機なし</ve-bar><ve-bar value="2.4" hot>補機あり</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>同じ 6 kW と圧縮機の 2 kW でも、分母が 2 kW か 2.5 kW かで COP が変わる。比べる前に、分母の電力の範囲をそろえる。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">カルノー COP</p>
+    <h2>温度差を足すほどカルノー COP は下がる。固定の 3 はそれでも小さい</h2>
+    <figure id="fig-carnot">
+      <div class="frame">
+        <ve-bars max="20" label="室内 21 度、外気 5 度のカルノー COP は、熱交換器の温度差 0 K で 18.38、5 K で 11.51、10 K で 8.45。固定 COP は 3"><ve-bar value="18.38">0 K</ve-bar><ve-bar value="11.51">5 K</ve-bar><ve-bar value="8.45">10 K</ve-bar><ve-bar value="3" hot>固定 3</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>室内 294.15 K、外気 278.15 K。<code>T_h/(T_h - T_c)</code> に、凝縮器と蒸発器の温度差を両側へ足した値。3 が占める割合は 16.32%、26.07%、35.51%。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、与えた温度と電力の Python の計算だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>COP 3、2.4、カルノー COP 18.38</td><td>Python の計算（手元で実行）。温度と電力は与えた値</td></tr>
+        <tr><td>eta_II = 0.4 の COP 3.38</td><td>仮定。演習用の値で、測定値ではない</td></tr>
+        <tr><td>VCLib・VCLibPy の実行</td><td>無し。配布元の記述を読んだだけ</td></tr>
+        <tr><td>冷媒の物性</td><td>使っていない。ライブラリを入れない方針</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>仕組みを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch15-heat-pump-cop-diagram.svg" width="968" height="590" alt="低温側の熱 4 kW と電力 2 kW が高温側の熱 6 kW になる。補機 0.5 kW を入れると COP は 2.4。固定 COP=3 はカルノー COP 18.38 の 16.32% の図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch15-heat-pump-cop.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/15-vclib.md">15 VCLib と VCLibPy：ヒートポンプの COP</a>。演習: <a href="../../exercises/15-vclib.md">演習 15</a>。ノート: <code>src/marimo/ch15_heat_pump_cop.py</code>。数値は本文と <code>src/Python/figures/fig_heat_pump_cop.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
