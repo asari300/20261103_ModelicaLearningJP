@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Heating COP against the temperature lift</title>
+<desc>The Carnot heating COP for a 294.15 K hot side falls from about 29 at a 10 K lift to about 5 at 60 K; 0.4 times Carnot crosses the fixed COP 3 near a 39 K lift.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">25</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">50</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,63.77 113.77,112.14 137.62,146.69 161.46,172.61 185.31,192.76 209.15,208.89 233.00,222.08 256.85,233.07 280.69,242.37 304.54,250.35 328.38,257.26 352.23,263.30 376.08,268.64 399.92,273.38 423.77,277.62 447.62,281.44 471.46,284.90 495.31,288.04 519.15,290.91 543.00,293.54 566.85,295.95 590.69,298.19 614.54,300.25 638.38,302.17 662.23,303.96 686.08,305.63" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,237.91 113.77,257.26 137.62,271.08 161.46,281.44 185.31,289.50 209.15,295.95 233.00,301.23 256.85,305.63 280.69,309.35 304.54,312.54 328.38,315.30 352.23,317.72 376.08,319.86 399.92,321.75 423.77,323.45 447.62,324.98 471.46,326.36 495.31,327.62 519.15,328.76 543.00,329.81 566.85,330.78 590.69,331.67 614.54,332.50 638.38,333.27 662.23,333.98 686.08,334.65" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,324.40 686.08,324.40" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="161.46,354.00 161.46,58.00" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Carnot COP</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">assumed 0.4 x Carnot</text>
+<line x1="356" y1="24" x2="374" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="380" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">fixed COP 3</text>
+<line x1="467" y1="24" x2="485" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="491" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">example lift 16 K</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">temperature lift T_h - T_c (K)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heating COP (-)</text>
+</svg>

@@ -27,7 +27,7 @@
 12. [IBPSA](chapters/12-ibpsa.md)
 13. [AixLib](chapters/13-aixlib.md)
 14. [ClaRa](chapters/14-clara.md)
-15. [VCLib等の冷凍空調](chapters/15-vclib.md)
+15. [VCLib と VCLibPy：ヒートポンプの COP](chapters/15-vclib.md)
 16. [建築設備ライブラリ比較](chapters/16-library-comparison.md)
 17. [他分野ライブラリ地図](chapters/17-other-domains.md)
 18. [FOSSEEと教材資源](chapters/18-fossee.md)

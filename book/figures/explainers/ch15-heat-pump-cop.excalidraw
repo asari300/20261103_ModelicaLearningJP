@@ -1,0 +1,489 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 40,
+   "text": "COP は熱と電力の比。補機を入れると下がる",
+   "originalText": "COP は熱と電力の比。補機を入れると下がる",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "row1",
+   "type": "text",
+   "x": 40,
+   "y": 84,
+   "width": 500,
+   "height": 30,
+   "text": "補機なし",
+   "originalText": "補機なし",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "cold_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 240,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "cold_name",
+   "type": "text",
+   "x": 40,
+   "y": 150,
+   "width": 240,
+   "height": 30,
+   "text": "低温側 T_c",
+   "originalText": "低温側 T_c",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "cold_val",
+   "type": "text",
+   "x": 40,
+   "y": 196,
+   "width": 240,
+   "height": 34,
+   "text": "4 kW 取る",
+   "originalText": "4 kW 取る",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1971c2",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "hp_box",
+   "type": "rectangle",
+   "x": 380,
+   "y": 130,
+   "width": 240,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "hp_name",
+   "type": "text",
+   "x": 380,
+   "y": 150,
+   "width": 240,
+   "height": 30,
+   "text": "ヒートポンプ",
+   "originalText": "ヒートポンプ",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "hp_val",
+   "type": "text",
+   "x": 380,
+   "y": 196,
+   "width": 240,
+   "height": 34,
+   "text": "COP_h = 3",
+   "originalText": "COP_h = 3",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "hot_box",
+   "type": "rectangle",
+   "x": 720,
+   "y": 130,
+   "width": 240,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffe3e3",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "hot_name",
+   "type": "text",
+   "x": 720,
+   "y": 150,
+   "width": 240,
+   "height": 30,
+   "text": "高温側 T_h",
+   "originalText": "高温側 T_h",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "hot_val",
+   "type": "text",
+   "x": 720,
+   "y": 196,
+   "width": 240,
+   "height": 34,
+   "text": "6 kW 渡す",
+   "originalText": "6 kW 渡す",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 284,
+   "y": 190,
+   "width": 92,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 624,
+   "y": 190,
+   "width": 92,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     0
+    ]
+   ],
+   "strokeColor": "#e03131",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "x": 500,
+   "y": 60,
+   "width": 0,
+   "height": 66,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     66
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a3_label",
+   "type": "text",
+   "x": 516,
+   "y": 70,
+   "width": 200,
+   "height": 30,
+   "text": "電力 2 kW",
+   "originalText": "電力 2 kW",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#2f9e44",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "balance",
+   "type": "text",
+   "x": 40,
+   "y": 262,
+   "width": 700,
+   "height": 30,
+   "text": "6 = 4 + 2（kW）。COP_h = COP_c + 1 = 2 + 1",
+   "originalText": "6 = 4 + 2（kW）。COP_h = COP_c + 1 = 2 + 1",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "row2",
+   "type": "text",
+   "x": 40,
+   "y": 316,
+   "width": 500,
+   "height": 30,
+   "text": "補機 0.5 kW を分母に入れる",
+   "originalText": "補機 0.5 kW を分母に入れる",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "aux_box",
+   "type": "rectangle",
+   "x": 40,
+   "y": 362,
+   "width": 300,
+   "height": 100,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "aux_name",
+   "type": "text",
+   "x": 40,
+   "y": 376,
+   "width": 300,
+   "height": 30,
+   "text": "全体の電力",
+   "originalText": "全体の電力",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "aux_val",
+   "type": "text",
+   "x": 40,
+   "y": 414,
+   "width": 300,
+   "height": 34,
+   "text": "2 + 0.5 = 2.5 kW",
+   "originalText": "2 + 0.5 = 2.5 kW",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#2f9e44",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "x": 344,
+   "y": 412,
+   "width": 92,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     0
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "sys_box",
+   "type": "rectangle",
+   "x": 440,
+   "y": 362,
+   "width": 300,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "sys_name",
+   "type": "text",
+   "x": 440,
+   "y": 376,
+   "width": 300,
+   "height": 30,
+   "text": "システム COP",
+   "originalText": "システム COP",
+   "fontSize": 24,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sys_val",
+   "type": "text",
+   "x": 440,
+   "y": 414,
+   "width": 300,
+   "height": 34,
+   "text": "6/2.5 = 2.4",
+   "originalText": "6/2.5 = 2.4",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sys_note",
+   "type": "text",
+   "x": 756,
+   "y": 396,
+   "width": 200,
+   "height": 34,
+   "text": "3 より 20% 低い",
+   "originalText": "3 より 20% 低い",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#e03131",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "res_box",
+   "type": "rectangle",
+   "x": 100,
+   "y": 490,
+   "width": 780,
+   "height": 64,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 3,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "res_text",
+   "type": "text",
+   "x": 100,
+   "y": 506,
+   "width": 780,
+   "height": 32,
+   "text": "固定 COP=3 はカルノー COP 18.38 の 16.32%",
+   "originalText": "固定 COP=3 はカルノー COP 18.38 の 16.32%",
+   "fontSize": 26,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}
