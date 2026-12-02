@@ -5,6 +5,7 @@
 | ファイル | 章 |
 | --- | --- |
 | [ch01_learning_path.py](ch01_learning_path.py) | [01 Modelicaの全体像と学習経路](../../book/chapters/01-learning-path.md)（実行できる `.mo` が無い章。ノートの開き方とボタンの意味を最初の 1 枚で説明。RC の `.mo` は 05 章） |
+| [ch02_environment_split.py](ch02_environment_split.py) | [02 実行環境を整える](../../book/chapters/02-environment.md)（実行できる `.mo` が無い章（`# no-mo:`）。`mise.toml`・`mise.lock`・`ci.yml`・要求ファイルを読んで、CI のジョブと mise の道具を選ぶと、手元の対応と版が出る。`omc` の有無と版を 1 回表示するだけ） |
 | [ch03_declaration_equation_count.py](ch03_declaration_equation_count.py) | [03 Modelicaの文法と方程式](../../book/chapters/03-language.md)（`package.mo` の model を選ぶと宣言と方程式の一覧と数が出る。同じモデルを 05・08 章のノートが実行しているので、`.mo` のセルは置かない（`# no-mo:`）） |
 | [ch06_package_design.py](ch06_package_design.py) | [06 再利用できるモデルの設計](../../book/chapters/06-design.md)（`package.mo` の model を、式の有無・`replaceable`・`redeclare` で絞る。`FluidCircuit` は CI が実行しているので、`.mo` のセルは置かない（`# no-mo:`）） |
 | [ch04_connection_equations.py](ch04_connection_equations.py) | [04 非因果モデリングと接続](../../book/chapters/04-acausal.md)（接続集合の大きさ k のスライダーと、`package.mo` の部品版 model を選んで接続の式を数える対話。同じモデルを CI が動かすので、`.mo` のセルは置かない（`# no-mo:`）） |
