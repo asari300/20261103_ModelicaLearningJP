@@ -1,0 +1,11 @@
+case,residual_j,percent_of_stored
+"exact data, trapezoid 3600 s",-143009,-1.08
+"exact data, trapezoid 1800 s",-35810,-0.27
+"exact data, trapezoid 600 s",-3981,-0.03
+"exact data, trapezoid 300 s",-995,-0.01
+"measured, true C and G",-93161,-0.70
+"measured, fitted C and G",-53640,-0.40
+"measured, G x 1.01",98516,0.74
+"measured, G x 1.10",1823616,13.74
+"measured, losses neglected (G = 0)",-19260937,-145.15
+noise std of the residual (Monte Carlo),170582,1.29

@@ -1,18 +1,327 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>33 検証・推定・感度・不確かさ</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>33 検証・推定・感度・不確かさ</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と変数</a></li><li><a href="#slide-3">構成とデータの流れ</a></li><li><a href="#slide-4">信号と境界条件</a></li><li><a href="#slide-5">実装と読解</a></li><li><a href="#slide-6">実行と期待結果</a></li><li><a href="#slide-7">比較・検証方法</a></li><li><a href="#slide-8">よくあるエラーと対処</a></li><li><a href="#slide-9">演習・ヒント</a></li><li><a href="#slide-10">解答・評価基準</a></li><li><a href="#slide-11">制約と一次出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>保存則・同定・感度を別々の仮定と共に評価する。前提: Python、温度と熱量の基本。目安45分。実設備には接続しない。</p>
-</section><section class="slide" id="slide-2" aria-label="原理と変数"><h2>原理と変数</h2><p>損失無視の単純モデルΔT=g P Δt。g[K/(W s)]、P[W]、Δt[s]。観測からg=(T1−T0)/(PΔt)と推定するが、未計測の熱損失があるとgは偏る。</p>
-</section><section class="slide" id="slide-3" aria-label="構成とデータの流れ"><h2>構成とデータの流れ</h2><pre><code class="language-mermaid">flowchart LR
-  Measurements[温度・電力・時刻] --&gt; Estimate[利得推定]
-  Estimate --&gt; Predict[予測]
-  Predict --&gt; Residual[残差・保存則]
-  Estimate --&gt; Sweep[感度・不確かさ]
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理と記号</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 利得の推定と誤差の伝播</a></li><li><a href="#slide-5">数値例 2: 窓の長さと偏り</a></li><li><a href="#slide-6">数値例 3: 1R1C の同定と不確かさ</a></li><li><a href="#slide-7">数値例 4: 感度</a></li><li><a href="#slide-8">数値例 5: 保存則の残差</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>利得 g = ΔT/(P·Δt) の誤差を、最悪の和と二乗和で伝播させ、<code>estimate_gain</code> の出力と照合できる。</li>
+<li>一室のステップ試験（合成データ）から G と C を最小二乗で同定し、真値との差と、雑音を変えたときのばらつきを区別して言える。</li>
+<li>感度（有限差分と閉形式）と保存則の残差を、どの誤りを見つけられ、どの誤りを見つけられないかとして説明できる。</li>
+</ul>
+<p>前提は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> の一室モデルと、<a href="28-controls.html">28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a> の同じ一室。時間は 90 分。次は <a href="34-ip-cases.html">34 国内外の知財と公開事例</a>。実設備には接続しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理と記号"><h2>原理と記号</h2><p>制御の前に、モデルの数 G・C を測って確かめる必要がある。この章は 10・28 章と同じ一室（C = 1e6 J/K、G = 100 W/K、外気 5 °C）に 1500 W（28 章の u = 0.5）を加える<strong>ステップ試験</strong>を使い、利得の推定、同定、感度、保存則の残差を 1 つのデータで扱う。計測データは<strong>合成</strong>で、厳密な応答に ±0.2 K の一様な雑音を足したもの。実測ではない。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T, Tout</td>
+<td>室温、外気温</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>加熱電力</td>
+<td>W</td>
+</tr>
+<tr>
+<td>C, G</td>
+<td>熱容量、熱コンダクタンス</td>
+<td>J/K、W/K</td>
+</tr>
+<tr>
+<td>tau = C/G</td>
+<td>時定数</td>
+<td>s</td>
+</tr>
+<tr>
+<td>g</td>
+<td>利得 ΔT/(P·Δt)</td>
+<td>K/(W s)</td>
+</tr>
+<tr>
+<td>S_p = p·dT/dp</td>
+<td>規格化した感度（p を 100 % 変えたときの T の変化）</td>
+<td>K</td>
+</tr>
+<tr>
+<td>r</td>
+<td>保存則の残差</td>
+<td>J</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart LR
+  M[温度・電力・時刻] --&gt; E[利得 g の推定]
+  M --&gt; F[1R1C の最小二乗]
+  F --&gt; P[G, C, tau]
+  P --&gt; S[感度 S_G, S_C]
+  M --&gt; R[保存則の残差 r]
+  P --&gt; R
+  N[雑音を変えた 1000 回] --&gt; F
 </code></pre>
-<p>矢印は契約上の情報の流れを表し、実接続の存在を保証しない。</p>
-</section><section class="slide" id="slide-4" aria-label="信号と境界条件"><h2>信号と境界条件</h2><p>有限差分感度はS≈(y(p+δ)−y(p−δ))/(2δ)、単位は出力単位/パラメータ単位。センサ校正誤差、時刻ずれとモデル誤差を分け、入力分布を仮定して複数回評価する。乱数ならseedも保存。</p>
-</section><section class="slide" id="slide-5" aria-label="実装と読解"><h2>実装と読解</h2><p><a href="../../src/Python/controls/learning.py">estimate_gain</a>、<a href="../../tests/test_cfd_coupling.py">2lump解析解との収束</a>。後者はCFDの検証ではない。</p>
-</section><section class="slide" id="slide-6" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 -m unittest discover -s tests -p test_cfd_coupling.py -v</code> と <code>python3 -m unittest discover -s tests -p test_controls_learning.py -v</code>。熱保存とstep細分での誤差減少、利得計算の各試験が通る。</p>
-</section><section class="slide" id="slide-7" aria-label="比較・検証方法"><h2>比較・検証方法</h2><p>保存残差は蓄熱変化−境界熱量−発熱量[J]。刻みと空間格子を別々に細分し、同じ時刻を比較する。残差が小さくても実測と一致することは意味しない。</p>
-</section><section class="slide" id="slide-8" aria-label="よくあるエラーと対処"><h2>よくあるエラーと対処</h2><p>dt≤0、電力≤0や非有限入力はValueError。無励振データは利得を同定できず、熱損失を無視した推定も一般には偏る。</p>
-</section><section class="slide" id="slide-9" aria-label="演習・ヒント"><h2>演習・ヒント</h2><p>20→22 ℃、2 s、1 Wでの利得と、測定温度差±0.2 Kに基づく範囲は？ ヒント: 式の変数・単位・符号を先に揃える。<a href="../../book/exercises/33-validation.md">追加演習</a>。</p>
-</section><section class="slide" id="slide-10" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>g=1 K/(W s)。温度差を1.8〜2.2 Kと置けば0.9〜1.1 K/(W s)。この範囲は指定した測定温度差の誤差幅（±0.2 K）だけによるもので、損失・電力誤差は含まない。</p>
-</section><section class="slide" id="slide-11" aria-label="制約と一次出典"><h2>制約と一次出典</h2><p>確認日2026-11-05 UTC。一次資料: https://www.bipm.org/en/committees/jc/jcgm/publications。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</p>
+<p>測定から g、G、C を求め、求めたパラメータで感度と残差を調べる。雑音を変えた繰り返しが不確かさを与える。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>熱収支は <code>C*dT/dt = G*(Tout - T) + Q</code>（各項 W）。T(0) = Tout なら <code>T(t) = Tout + (Q/G)*(1 - exp(-t/tau))</code>、<code>tau = C/G = 10000 s</code>、定常は <code>Tout + Q/G = 20 °C</code>。</li>
+<li>損失を無視する（G = 0）と <code>dT/dt = Q/C</code> で、<code>g = ΔT/(P*Δt) = 1/C</code>（K/(W s)）。窓の長さ w で測ると、<code>s = w/tau</code> として <code>g_est*C = (1 - exp(-s))/s</code>。偏りは <code>(1 - exp(-s))/s - 1</code>、s が小さいと約 <code>-s/2</code>。</li>
+<li>誤差の伝播。<code>g = ΔT/(P*Δt)</code> の 1 次の最悪の和は <code>δg/g = δΔT/ΔT + δP/P + δΔt/Δt</code>。入力が独立で、半幅 a の一様分布なら標準不確かさは <code>a/sqrt(3)</code>、合成は相対値の二乗和の平方根 [41][42]。</li>
+<li>同定。<code>y = Tinf + B*exp(-t/tau)</code> は、tau を固定すると (Tinf, B) の線形最小二乗で、正規方程式 <code>[n, Σe; Σe, Σe²]*[Tinf; B] = [Σy; Σe*y]</code>（<code>e = exp(-t/tau)</code>）を解く。tau は黄金分割で探す。<code>G = Q/(Tinf - Tout)</code>、<code>C = tau*G</code>。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 利得の推定と誤差の伝播"><h2>数値例 1: 利得の推定と誤差の伝播</h2><p>20 → 22 °C、2 s、1 W の <code>estimate_gain</code> は g = 1 K/(W s)。温度差の誤差が ±0.2 K（1.8〜2.2 K）なら、<code>estimate_gain</code> は 0.9〜1.1 を返す。相対誤差は 0.2/2 = 10 %。電力も ±2 % なら、最悪の和は 12 % で 0.88〜1.12。両方を端に取ると 0.882〜1.122（1 次の近似との差は 2 次の項）。</p>
+<p>温度差を一様分布（半幅 0.2 K）、電力を ±2 % とみなして二乗和を取る。標準不確かさは温度差が 5.77 %、電力が 1.15 %、合成して 0.0589 K/(W s)（相対 5.89 %）。種 34 の乱数で 1000 回引いた標準偏差は 0.0582、2.5〜97.5 % の範囲は 0.900〜1.099。最悪の和 ±0.1 より狭いのは、2 つの誤差が同時に最大になることが少ないから。</p>
+<p>結果の区分は Python の計算（手元で実行）。一様分布は仮定で、実際のセンサの分布ではない。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 窓の長さと偏り"><h2>数値例 2: 窓の長さと偏り</h2><p>一室に 1500 W を加え、5 °C から窓 w だけ測って <code>estimate_gain</code> に渡す。損失を無視すると、真の <code>1/C = 1e-6 K/(W s)</code> に対して偏る（導出 2）。雑音（一様 ±0.2 K、標準偏差 0.115 K）を足すと、短い窓は温度差が小さく相対誤差が大きい。</p>
+<table>
+<thead>
+<tr>
+<th>窓 s</th>
+<th>温度差 K</th>
+<th>C の推定 J/K（雑音なし）</th>
+<th>偏り %</th>
+<th>雑音 %</th>
+<th>合計 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>0.44</td>
+<td>1015075</td>
+<td>-1.5</td>
+<td>35.8</td>
+<td>35.8</td>
+</tr>
+<tr>
+<td>600</td>
+<td>0.87</td>
+<td>1030300</td>
+<td>-2.9</td>
+<td>18.5</td>
+<td>18.7</td>
+</tr>
+<tr>
+<td>1800</td>
+<td>2.47</td>
+<td>1092699</td>
+<td>-8.5</td>
+<td>6.0</td>
+<td>10.4</td>
+</tr>
+<tr>
+<td>3600</td>
+<td>4.53</td>
+<td>1190777</td>
+<td>-16.0</td>
+<td>3.0</td>
+<td>16.3</td>
+</tr>
+<tr>
+<td>7200</td>
+<td>7.70</td>
+<td>1402831</td>
+<td>-28.7</td>
+<td>1.5</td>
+<td>28.8</td>
+</tr>
+</tbody>
+</table>
+<p>合計（偏りと雑音の二乗和の平方根）が最小なのは 1500 s で 10.2 %。損失を無視する方式は、窓を選んでも 10 % 前後が限界。全点の当てはめ（次の例）は損失を含めるので、この偏りが無い。区分は Python の計算。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 3: 1R1C の同定と不確かさ"><h2>数値例 3: 1R1C の同定と不確かさ</h2><p>37 点（600 s ごと、6 時間）の合成データ（種 33）に、導出 4 の最小二乗を当てる。雑音なしのデータでは、G と C が真値の 1e-6 以内で戻ることを <code>build</code> が確かめる。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>真値</th>
+<th>1 回の同定</th>
+<th>真値との差</th>
+<th>1000 回の標準偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G W/K</td>
+<td>100</td>
+<td>100.69</td>
+<td>0.69 %</td>
+<td>0.77（0.77 %）</td>
+</tr>
+<tr>
+<td>C J/K</td>
+<td>1000000</td>
+<td>992891</td>
+<td>-0.71 %</td>
+<td>11842（1.18 %）</td>
+</tr>
+<tr>
+<td>tau s</td>
+<td>10000</td>
+<td>9861</td>
+<td>-1.39 %</td>
+<td>190（1.90 %）</td>
+</tr>
+<tr>
+<td>Tinf °C</td>
+<td>20</td>
+<td>19.90</td>
+<td></td>
+<td>0.116</td>
+</tr>
+</tbody>
+</table>
+<p>残差の二乗平均平方根は 0.112 K で、雑音の標準偏差 0.115 K に近い。最大の残差は 0.206 K。1 回の「真値との差」は、その 1 組の雑音の結果で、不確かさそのものではない。1000 回の標準偏差が、この試験条件で期待できるばらつきを表す。1000 回の平均（G 100.02、C 1000096）は真値に近く、最小二乗に目立つ偏りは無い。</p>
+<p>表の丸めた値から手で計算すると、<code>G = 1500/(19.90 - 5) = 100.67</code>、<code>C = 9861 * 100.67 = 992718</code>。丸めのため 100.69・992891 と少し違う。区分は Python の計算で、合成データ。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 4: 感度"><h2>数値例 4: 感度</h2><p>規格化した感度 <code>S_p = p*dT/dp</code> は、<code>x = t/tau</code> として閉形式で出る。<code>S_G = -(Q/G)*(1 - exp(-x) - x*exp(-x))</code>、<code>S_C = -(Q/G)*x*exp(-x)</code>。両者の和は <code>-(T - Tout)</code>（G と C を同じ倍率で変えると x が変わらないため）で、<code>build</code> が確かめる。</p>
+<table>
+<thead>
+<tr>
+<th>t s</th>
+<th>T °C</th>
+<th>S_G K</th>
+<th>S_C K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>600</td>
+<td>5.87</td>
+<td>-0.03</td>
+<td>-0.85</td>
+</tr>
+<tr>
+<td>3600</td>
+<td>9.53</td>
+<td>-0.77</td>
+<td>-3.77</td>
+</tr>
+<tr>
+<td>10000</td>
+<td>14.48</td>
+<td>-3.96</td>
+<td>-5.52</td>
+</tr>
+<tr>
+<td>21600</td>
+<td>18.27</td>
+<td>-9.53</td>
+<td>-3.74</td>
+</tr>
+<tr>
+<td>43200</td>
+<td>19.80</td>
+<td>-13.94</td>
+<td>-0.86</td>
+</tr>
+</tbody>
+</table>
+<p>C の影響は t = tau で最大の -5.52 K（<code>-(Q/G)/e</code>）になり、定常では 0 に向かう。G の影響は単調に増え、定常で <code>-Q/G = -15</code> K。<strong>定常に近いデータは G を、立ち上がりのデータは C を決める</strong>。t = 10000 s で G を 10 % 増やしたときの低下は、線形近似で 0.40 K、G = 110 で再計算すると 0.38 K。</p>
+<p>有限差分は、中心差分 <code>(T(p(1+h)) - T(p(1-h)))/(2h)</code> と前進差分の相対誤差を、10000 s の S_G で比べる。</p>
+<table>
+<thead>
+<tr>
+<th>相対の刻み h</th>
+<th>前進</th>
+<th>中心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>3.0e-02</td>
+<td>7.2e-04</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>3.0e-03</td>
+<td>7.2e-06</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>3.0e-04</td>
+<td>7.2e-08</td>
+</tr>
+<tr>
+<td>0.0001</td>
+<td>3.0e-05</td>
+<td>7.2e-10</td>
+</tr>
+</tbody>
+</table>
+<p>前進は h に、中心は h の 2 乗に比例して減る。h = 1e-12 まで小さくすると、丸め誤差が勝って中心差分の誤差は h = 1e-4 より大きくなる（<code>build</code> が確かめる）。閉形式との差が 1e-6 以内であることも <code>build</code> が確かめる。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 5: 保存則の残差"><h2>数値例 5: 保存則の残差</h2><p>蓄熱の変化から、境界を通る熱と発熱量を引いた残差を <code>r = C*(T_end - T_0) - ∫G*(Tout - T)dt - Q*t_end</code>（J）と定義する。積分は標本点の台形則で出す。合成データの 6 時間では、発熱 32.4 MJ のうち 13.27 MJ が蓄熱され、19.13 MJ（59 %）が外へ逃げる。</p>
+<p>厳密な応答を台形則で積分すると、標本間隔 3600・1800・600・300 s で残差の大きさは 143.0・35.8・4.0・1.0 kJ（蓄熱の 1.08・0.27・0.03・0.01 %）。符号は負で、間隔の 2 乗にほぼ比例して減る。</p>
+<p>雑音つきの同じデータ（37 点）に、パラメータを変えて当てる。</p>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>残差 kJ</th>
+<th>蓄熱に対する %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真の C・G</td>
+<td>-93</td>
+<td>-0.7</td>
+</tr>
+<tr>
+<td>同定した C・G</td>
+<td>-54</td>
+<td>-0.4</td>
+</tr>
+<tr>
+<td>G を 1.01 倍</td>
+<td>99</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>G を 1.10 倍</td>
+<td>1824</td>
+<td>13.7</td>
+</tr>
+<tr>
+<td>損失を無視（G = 0）</td>
+<td>-19261</td>
+<td>-145.1</td>
+</tr>
+</tbody>
+</table>
+<p>雑音だけによる残差の標準偏差（1000 回）は 171 kJ。G が 1 % ずれた残差は雑音の 0.6 倍で<strong>見つからず</strong>、10 % ずれると 11 倍で見つかる。残差が小さいことは、保存則に矛盾が無いことしか意味せず、モデルが実測と一致する証拠ではない。区分は Python の計算（合成データ）。別の保存の試験として、2 つの集中容量の熱交換が <code>100*a + 200*b = 88000</code> を小数 7 桁で守ることを <code>tests/test_cfd_coupling.py</code> が見る（CFD の検証ではない）。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_identification.py
+python3 scripts/build_figures.py --check
+python3 -m unittest discover -s tests -p test_controls_learning.py -v
+</code></pre>
+<p>1 本目が <code>data/identification/</code> に CSV 7 本と SVG 4 本を作る。2 本目は作り直した結果を <code>data/</code> とバイト比較する。3 本目は <code>estimate_gain</code> の既存の試験で、2 件が通る（手元で実行）。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見る。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/identification/fit.svg" alt="合成データと最小二乗の当てはめ。5 °C から 20 °C へ向かう指数関数の上に 37 点が散らばり、当てはめの曲線は真の応答にほぼ重なる" /></p>
+<p>横軸は時間（s）、縦軸は室温（°C）。緑の点が合成した測定、赤の破線が当てはめで、青の真の応答はその下にほぼ隠れる。重なりが良くても、真値との差（G で 0.69 %）は雑音の関数で、再現して初めて不確かさになる。</p>
+<p><img src="../../data/identification/residual.svg" alt="当てはめの残差。37 点が 0 のまわりに約 ±0.2 K の幅で、傾向なく散らばる" /></p>
+<p>縦軸は測定から当てはめを引いた残差（K）。傾向や周期が見えたらモデルの形（1R1C）が足りない印で、雑音だけなら 0 の周りにランダムに散る。</p>
+<p><img src="../../data/identification/window.svg" alt="窓の長さと推定の誤差。損失を無視した偏りは窓とともに増え、雑音は減り、合計は 1500 s 付近で最小になる" /></p>
+<p><img src="../../data/identification/sensitivity.svg" alt="G と C の規格化した感度。C の影響は 10000 s 付近で最大になり、G の影響は定常で -15 K に近づく" /></p>
+<p>どれも合成データの Python の計算で、実測や Modelica の結果ではない。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>1 回の同定の差を不確かさと呼ぶ: 差は 1 組の雑音の結果。確認: 種を変えた 1000 回の標準偏差（<code>fit_monte_carlo.csv</code>）。</li>
+<li>損失を無視した <code>estimate_gain</code> を長い窓で使う: 偏りが窓とともに増す。確認: <code>gain_window.csv</code> の偏りの列と、<code>s = w/tau</code>。</li>
+<li>残差が小さいから正しいとする: 雑音以下の誤りは見えない。確認: <code>balance.csv</code> の「G を 1.01 倍」の行（雑音の 0.6 倍）。</li>
+<li>有限差分の刻みが小さすぎる、または大きすぎる: 丸めか打ち切りが勝つ。確認: <code>fd_step.csv</code>。</li>
+<li>乱数の種を保存しない: 結果が再現できない。確認: 種 33 と 34〜37 が図のモジュールの定数にあること。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/33-validation.md">演習 33</a> の「誤差の伝播」「同定の読解」「感度」「保存則の残差」「誤りの指摘」と、発展問題「窓と全点の当てはめ」の 6 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch33-identification.html">ch33-identification.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch33_identification.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>利得の誤差は、最悪の和（10〜12 %）と二乗和（5.89 %）で別の値になり、どちらを言うかを書く。損失を無視した推定は窓の長さで偏る。</li>
+<li>同定の「真値との差」と「ばらつき」は別。1000 回で G は 0.77 %、C は 1.18 %。感度が、どのデータがどのパラメータを決めるかを教える。</li>
+<li>保存則の残差は、大きな矛盾（損失の無視、G の 10 %）は見つけるが、雑音以下の誤りは見つけない。</li>
+</ul>
+<p>次は <a href="34-ip-cases.html">34 国内外の知財と公開事例</a> で、調べた事実の扱い方を見る。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。</li>
+<li>理想化: 一室 1 点、外気温一定、加熱は一定、1R1C の厳密な応答に一様な雑音を足した<strong>合成データ</strong>。センサの校正誤差、時刻のずれ、モデルの誤差（壁の熱容量や日射）は入っていない。実測の検証ではなく、手法の確認。</li>
+<li>乱数は <code>random.Random(種).random()</code> の整数の種（33 から 37）。この系列は Python の版で変わらないと文書が保証している [43]。同定と感度の数値は <code>src/Python/figures/fig_identification.py</code> の計算（手元で実行）。</li>
+<li><code>src/Python/controls/learning.py</code> の <code>estimate_gain</code> は読むだけ。実機・実 FMU・実 CFD の結果は無い。実行範囲と制約は<a href="../../doc/reports/controls-cfd-validation.md">検証記録</a>。</li>
+<li>【未確認】: JCGM 100:2008（GUM、https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf）は取得したが PDF の本文を抽出できず、式の番号を確かめていない。モンテカルロ法による伝播（JCGM 101）は取得していない。</li>
+<li>[41] <a href="https://physics.nist.gov/cuu/Uncertainty/combination.html">Combining uncertainty components（NIST）</a>（確認日 2026-12-02 UTC。合成標準不確かさが 1 次のテイラー展開に基づく「不確かさの伝播則」で、偏導関数が感度係数と呼ばれること、相関が無ければ共分散の項が落ちること。式は画像で、本文の抽出は要約モデル経由）。</li>
+<li>[42] <a href="https://physics.nist.gov/cuu/Uncertainty/typeb.html">Type B evaluation（NIST）</a>（確認日 2026-12-02 UTC。一様分布で半幅 a のとき標準不確かさは a を 3 の平方根で割った値。要約モデル経由）。</li>
+<li>[43] <a href="https://docs.python.org/3/library/random.html">random --- Notes on Reproducibility（Python 3 文書）</a>（確認日 2026-12-02 UTC。整数の種に対して <code>random()</code> の系列は版が変わっても同じと保証されること。ほかのアルゴリズムは変わりうる。要約モデル経由）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="32-integration.html">前の章</a> <a href="34-ip-cases.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>1 回の同定の差と不確かさ</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.mid { fill: var(--accent); }
+.band { stroke: var(--accent); stroke-width: 10; stroke-linecap: butt; fill: none; }
+.range { stroke: var(--border); stroke-width: 10; stroke-linecap: butt; fill: none; }
+.guide { stroke: var(--border); stroke-dasharray: 4 3; fill: none; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">33 検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</p>
+    <h1>1 回の同定の「真値との差」は不確かさではない。雑音を変えた繰り返しのばらつきが、不確かさを表す</h1>
+    <p class="lead">合成データ（厳密な応答に ±0.2 K の一様な雑音）から G と C を最小二乗で求めた。1 回の結果は真値から 0.69 % ずれたが、これは 1 組の雑音の結果にすぎない。種を変えて 1000 回求めた標準偏差が、この試験条件で期待できるばらつきを与える。実測ではない。</p>
+  </header>
+
+  <figure id="fig-spread">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 250" aria-label="G の軸（97 から 103 W/K）。1000 回の最小から最大は 97.77 から 102.42、平均 100.02 の前後 0.77 が標準偏差の帯、真値は 100、1 回の同定は 100.69。">
+      <path class="guide" d="M160 28V200"/>
+      <text class="ve-tag" x="20" y="30">1000 回の最小〜最大 97.77〜102.42</text>
+      <path class="range" d="M56 42H273"/>
+      <text class="ve-tag" x="20" y="80">平均 100.02 ± 標準偏差 0.77</text>
+      <path class="band" d="M125 92H197"/>
+      <text class="ve-tag" x="20" y="130">真値 100</text>
+      <circle class="dot" cx="160" cy="142" r="6"/>
+      <text class="ve-tag key" x="20" y="168">1 回の同定 100.69</text>
+      <circle class="dot mid" cx="192" cy="180" r="6"/>
+      <path class="ve-axis" d="M20 200H300"/>
+      <text class="ve-tag" x="20" y="218" text-anchor="middle">97</text>
+      <text class="ve-tag" x="113" y="218" text-anchor="middle">99</text>
+      <text class="ve-tag" x="207" y="218" text-anchor="middle">101</text>
+      <text class="ve-tag" x="300" y="218" text-anchor="middle">103</text>
+      <text class="ve-tag" x="10" y="242">G（W/K）。縮尺は 1 W/K = 47 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>G の 1 回の同定値 100.69 と真値 100 の差は 0.69 %。1000 回（種 36）の標準偏差は 0.77 W/K（0.77 %）。C は 1.18 %、時定数は 1.90 %。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">窓と全点</p>
+    <h2>損失を無視した推定は窓で偏り、全点の当てはめは損失を含めるので 1.18 % まで下がる</h2>
+    <figure id="fig-window">
+      <div class="frame">
+        <ve-bars unit="%" max="40" label="1/C を estimate_gain で推定したときの合計の誤差は、窓 300 s で 35.8 %、600 s で 18.7 %、1800 s で 10.4 %、3600 s で 16.3 %、7200 s で 28.8 %。全点の当てはめ（右端の全点）の C の標準偏差は 1.18 %"><ve-bar value="35.8">300 s</ve-bar><ve-bar value="18.7">600 s</ve-bar><ve-bar value="10.4">1800 s</ve-bar><ve-bar value="16.3">3600 s</ve-bar><ve-bar value="28.8">7200 s</ve-bar><ve-bar value="1.18" hot>全点</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>窓が短いと雑音が、長いと損失の無視による偏りが効く。合計が最小なのは 1500 s の 10.2 %。全点の当てはめは偏りが無く、37 点で雑音が平均される。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">感度</p>
+    <h2>立ち上がりのデータは C を、定常に近いデータは G を決める</h2>
+    <figure id="fig-sensitivity">
+      <div class="frame">
+        <ve-bars unit="K" max="15" label="規格化した感度の大きさ。G は 3600 s で 0.77、10000 s で 3.96、43200 s で 13.94。C は 3600 s で 3.77、10000 s で 5.52、43200 s で 0.86"><ve-bar value="0.77">G 3600 s</ve-bar><ve-bar value="3.77" hot>C 3600 s</ve-bar><ve-bar value="3.96">G 10000 s</ve-bar><ve-bar value="5.52" hot>C 10000 s</ve-bar><ve-bar value="13.94">G 43200 s</ve-bar><ve-bar value="0.86" hot>C 43200 s</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>S_p = p·dT/dp の大きさ（p を 100 % 変えたときの室温の変化）。C の影響は時定数 10000 s で最大の 5.52 K、定常では 0 に向かう。G の影響は増え続け、定常で Q/G = 15 K。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">保存則の残差が見つける G の誤り（雑音 171 kJ に対して）</span><span class="val">10<span class="unit">%（11 倍）</span></span></div>
+      <div class="kpi"><span class="ve-label">見つけられない G の誤り（雑音の 0.6 倍）</span><span class="val">1<span class="unit">%</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、与えた一室の Python の計算と合成データだけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>G 100.69、C 992891、標準偏差 0.77 と 1.18 %、感度、残差</td><td>Python の計算（手元で実行）。合成データ（種 33〜37）で、実測ではない</td></tr>
+        <tr><td>一様な雑音の分布</td><td>仮定。実際のセンサの分布ではない</td></tr>
+        <tr><td>不確かさの伝播則、一様分布の a/√3</td><td>NIST の 2 ページ（要約モデル経由）。GUM の PDF は【未確認】</td></tr>
+        <tr><td>Modelica・実機・実 FMU</td><td>この章では実行していない</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>推定から感度・残差までを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch33-identification-diagram.svg" width="968" height="630" alt="合成データから利得の推定、1R1C の同定、感度、保存則の残差へ進む流れと、それぞれの数値の図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch33-identification.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/33-validation.md">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a>。演習: <a href="../../exercises/33-validation.md">演習 33</a>。ノート: <code>src/marimo/ch33_identification.py</code>。数値は本文と <code>src/Python/figures/fig_identification.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
