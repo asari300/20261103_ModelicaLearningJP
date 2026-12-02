@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S075 book-p9-ch25 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S075 book-p9-ch25">
+
+<section class="slide" id="S01">
+  <span class="tag">S075 · 2026-12-02 · 本編 P9</span>
+  <h1>25 章を、玩具の双方向 master で通信刻みと誤差、代数ループを示す章に組み直した</h1>
+  <p class="lead">部屋と壁の 2 つの熱容量を、通信刻みごとに温度だけを交換して進める。解析解と比べて、誤差が刻みに比例することを示した</p>
+  <div class="big">刻みを半分にすると、誤差は約 <b>半分</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P9 のうち 25 章だけ</h1>
+  <ul>
+    <li>旧 25 章は疑似コード 1 つと CI の 5.68e-14 K だけで、「この教材に自作の双方向 master は無い」と書いていた</li>
+    <li>Jacobi 型と Gauss-Seidel 型の master を標準ライブラリだけで作り、通信刻みと誤差、順番の影響、陽 Euler の限界、代数ループを導出と数値で示した</li>
+    <li>preCICE と OpenFOAM の連成は、CI の既存の記録を 1 つの表で引くだけにし、玩具の結果と混ぜない。20・22 章と 21 章（S074）は触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>系の定数は 10・28 章に合わせた</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>系</td><td>部屋 C1 = 1e6 J/K、壁 C2 = 4e6 J/K、G = 100 W/K、17 ℃ と 5 ℃</td><td>10・28 章の定数を import して一致を assert。C2 は玩具の仮定</td></tr>
+    <tr><td>部分の解き方</td><td>刻みの中は厳密に解く</td><td>誤差を交換だけに絞る。陽 Euler の限界は別に導く</td></tr>
+    <tr><td>代数ループ</td><td>表面抵抗を挟んだ 1 点の例（熱流と表面温度）</td><td>動的な例の出力は状態だけで決まるので、ループが現れない</td></tr>
+    <tr><td>字数</td><td>4,000 字（重み B の上限）</td><td>数値例は 2 つ、表は要点だけ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>減衰率と限界</td><td>lam = 1.25e-4 1/s、時定数 8000 s、陽 Euler の限界 2/lam = 16000 s</td></tr>
+    <tr><td>最大誤差（H = 1000 s）</td><td>Jacobi 型 0.076 K、Gauss-Seidel 型 A 先 0.102 K、B 先 0.105 K。500 s で約半分</td></tr>
+    <tr><td>代数ループ</td><td>G Rs = 0.5 は 10 回で収束、2 は発散（5 回目 13200 W）、緩和 0.25 で 5 回</td></tr>
+    <tr><td>区分</td><td>玩具は手元の Python。preCICE などは CI の既存の記録。実機は未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="master が部分 A と部分 B に相手の温度を設定し、doStep で通信刻み H だけ進めて、結果を受け取る流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">部分 A: 部屋</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">master</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">部分 B: 壁</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 25 章の行、用語 5 語、出典 [140]〜[142] を足す（<code>P9-ch25.md</code>）</li>
+    <li>20・22 章の担当は、25 章の能力フラグの説明（<code>canGetAndSetFMUstate</code>）と重ならないようリンクで受ける</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

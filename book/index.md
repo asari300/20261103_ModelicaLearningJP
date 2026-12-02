@@ -40,7 +40,7 @@
 22. [Pythonでの利用](chapters/22-python-fmu.md)
 23. [Rustでの利用](chapters/23-rust.md)
 24. [SSPによる構成](chapters/24-ssp.md)
-25. [連成計算の設計](chapters/25-cosimulation.md)
+25. [協調シミュレーションの master：通信刻みと誤差、代数ループ](chapters/25-cosimulation.md)
 26. [OpenFOAMとの連成](chapters/26-openfoam.md)
 27. [Rumoca](chapters/27-rumoca.md)
 

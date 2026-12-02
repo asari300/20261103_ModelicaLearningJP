@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>協調シミュレーションの master と通信刻み</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.ve-table:not(.tight) td code { overflow-wrap: anywhere; }
+.tight th, .tight td { white-space: nowrap; padding-inline: .5rem; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</p>
+    <h1>刻みの間、相手の値は古いまま。刻みを半分にすると誤差は約半分になる</h1>
+    <p class="lead">2 つの部分モデル（部屋 C1 = 1e6 J/K と壁 C2 = 4e6 J/K を G = 100 W/K でつないだ玩具）は、通信刻み H ごとにだけ温度を交換する。Jacobi 型は両方が時刻 t の値で始め、Gauss-Seidel 型は先に進んだ側の新しい値を後の側が使う。数値は Python の計算で、FMU・preCICE は動かしていない。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">Jacobi 型</p>
+    <h2>どちらも時刻 t の値で始める</h2>
+    <figure id="fig-jacobi">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 300" aria-label="Jacobi 型の 1 通信刻み。時刻 t に、部分 A の温度 T1 が部分 B へ、部分 B の温度 T2 が部分 A へ同時に渡される。その後、A と B はどちらも t から t+H まで自分の doStep を進め、時刻 t+H の T1 と T2 を返す。">
+      <text class="ve-tag" x="50" y="26" text-anchor="middle">A 部屋</text>
+      <text class="ve-tag" x="270" y="26" text-anchor="middle">B 壁</text>
+      <path class="ve-axis" d="M18 70H302M18 260H302"/>
+      <text class="ve-axis-t" x="160" y="62">時刻 t</text>
+      <rect class="ve-slot is-on" x="18" y="70" width="64" height="190" rx="6"/>
+      <rect class="ve-slot is-on" x="238" y="70" width="64" height="190" rx="6"/>
+      <text class="ve-tag key" x="50" y="170" text-anchor="middle">doStep</text>
+      <text class="ve-tag key" x="270" y="170" text-anchor="middle">doStep</text>
+      <g class="ve-dim is-key"><path class="ln" d="M82 100H238M232 96l6 4-6 4"/><text x="160" y="92">T1(t)</text></g>
+      <g class="ve-dim is-key"><path class="ln" d="M238 130H82M88 126l-6 4 6 4"/><text x="160" y="122">T2(t)</text></g>
+      <text class="ve-tag" x="50" y="282" text-anchor="middle">T1(t+H)</text>
+      <text class="ve-axis-t" x="160" y="282">時刻 t+H</text>
+      <text class="ve-tag" x="270" y="282" text-anchor="middle">T2(t+H)</text>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>2 本の受け渡しは時刻 t に済み、2 つの <code>doStep</code> は同じ区間を進む。並列に実行できる。1 刻みで差 T1 - T2 は <code>exp(-a1) + exp(-a2) - 1</code> 倍になる。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">Gauss-Seidel 型</p>
+    <h2>A を進めてから、その新しい T1 を B に渡す</h2>
+    <figure id="fig-gs">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 300" aria-label="Gauss-Seidel 型で A を先に進める場合。時刻 t に B の温度 T2 が A に渡され、A が t から t+H まで進む。A が返した時刻 t+H の T1 を B に渡してから、B が同じ区間を進む。B は A の新しい値を使い、A は B の古い値を使う。">
+      <text class="ve-tag" x="50" y="26" text-anchor="middle">A 部屋</text>
+      <text class="ve-tag" x="270" y="26" text-anchor="middle">B 壁</text>
+      <path class="ve-axis" d="M18 70H302M18 260H302"/>
+      <text class="ve-axis-t" x="160" y="62">時刻 t</text>
+      <rect class="ve-slot is-on" x="18" y="70" width="64" height="190" rx="6"/>
+      <rect class="ve-slot is-on" x="238" y="70" width="64" height="190" rx="6"/>
+      <text class="ve-tag key" x="50" y="160" text-anchor="middle">① 先に</text>
+      <text class="ve-tag key" x="50" y="180" text-anchor="middle">doStep</text>
+      <text class="ve-tag key" x="270" y="160" text-anchor="middle">② 後に</text>
+      <text class="ve-tag key" x="270" y="180" text-anchor="middle">doStep</text>
+      <g class="ve-dim"><path class="ln" d="M238 100H82M88 96l-6 4 6 4"/><text x="160" y="92">T2(t) 古い</text></g>
+      <g class="ve-dim is-key"><path class="ln" d="M82 250L238 130M232.5 139.3L238 130L227.7 132.9"/><text x="190" y="224">T1(t+H)</text><text x="190" y="242">新しい値</text></g>
+      <text class="ve-axis-t" x="160" y="282">時刻 t+H</text>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>B は A の時刻 t+H の値を使って、同じ区間 t から t+H を進める。順番を B 先に替えると、古い値を使う側が替わり、誤差の符号が逆になる。1 刻みで差 T1 - T2 は <code>exp(-lam H)</code> 倍で、厳密と同じ。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">通信刻みと誤差</p>
+    <h2>H を半分にすると、最大誤差もほぼ半分になる</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>型</th><th>H = 1000 s</th><th>H = 500 s</th></tr></thead>
+      <tbody>
+        <tr><td>Jacobi</td><td>0.076 K</td><td>0.038 K</td></tr>
+        <tr><td>GS A 先</td><td>0.102 K</td><td>0.052 K</td></tr>
+        <tr><td>GS B 先</td><td>0.105 K</td><td>0.052 K</td></tr>
+      </tbody>
+    </table></div>
+    <p>通信点での T1・T2 の大きい方の誤差（16000 s まで、厳密解との差）。Gauss-Seidel 型の最後の T1 の誤差は A 先で -0.102 K、B 先で +0.105 K。部分が刻みごとに陽 Euler を 1 回だけ使うなら、H &lt; 2/lam = 16000 s が安定の限界（05 章と同じ形）。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">代数ループ</p>
+    <h2>出力が同時刻の相手の入力に依存すると、交換だけでは解けない</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>G Rs</th><th>誤差の倍率</th><th>結果</th></tr></thead>
+      <tbody>
+        <tr><td>0.5</td><td>-0.5</td><td>10 回で収束</td></tr>
+        <tr><td>2</td><td>-2</td><td>発散</td></tr>
+        <tr><td>2、ω = 0.25</td><td>0.25</td><td>5 回で収束</td></tr>
+      </tbody>
+    </table></div>
+    <p>部分 A は <code>q = G (T1 - Ts)</code>、部分 B は <code>Ts = T2 + Rs q</code>。解は <code>q = G (T1 - T2) / (1 + G Rs)</code> で、G Rs = 0.5 は 800 W、2 は 400 W（5 回目の交換だけの値は 13200 W）。FMI 2 では、通信点の代数ループは get と set の並びでは扱えず、反復には状態の保存と復元が要る。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>玩具は手元の Python、preCICE は CI の記録、実機は未実行</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>玩具の master、代数ループ（上の数値）</td><td>実行した（手元、Python の計算）</td></tr>
+        <tr><td>preCICE の連成（serial-explicit）。定常値との差 5.68e-14 K</td><td>CI で実行（既存の記録、run 42457940336、S010）</td></tr>
+        <tr><td>preCICE と OpenFOAM の adapter。室温 308.944657 K</td><td>CI で実行（既存の記録、run 42463173336、S020）</td></tr>
+        <tr><td>実機・HIL、implicit の連成</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>master が値を設定し、doStep を呼び、結果を受け取る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch25-cosim-master-diagram.svg" width="1008" height="608" alt="master が部分 A（部屋）と部分 B（壁）に相手の温度を設定し、doStep で通信刻み H だけ進めさせ、時刻 t+H の温度を受け取る。Jacobi 型は設定が先、Gauss-Seidel 型は A の新しい温度を B に設定してから B を進める。H を半分にすると誤差は約半分。代数ループは G Rs が 1 を超えると交換だけでは発散する。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch25-cosim-master.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/25-cosimulation.md">協調シミュレーションの master：通信刻みと誤差、代数ループ</a>。演習: <a href="../../exercises/25-cosimulation.md">演習 25</a>。ノート: <code>src/marimo/ch25_cosim_step.py</code>。数値は本文と <code>src/Python/figures/fig_cosim_step.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
