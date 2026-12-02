@@ -32,7 +32,7 @@ S094 のレビューが本文を読めなかった章のうち、後半の 11 �
 - `gh run view`（読み取り）: run 46887221268・46892562086・42457703276 のジョブの状態とログを確認。Actions は起動していない。
 - 外部ページの読み直し 5 回（Rumoca の README、FOSSEE の Resources、DOE の Spawn、Google Patents、FMI 2.0.5 の共通 API）。
 - `validate_repository.py`: 0 validation error(s)。`check_docs.py`: デッキ OK（S098 を含む）/ 文書 425 件・相対リンク 1198 件中の切れ 0 件。`validate_all.py`: `CORE: PASS=247 FAIL=0 SKIP=0 EXPECTED_FAIL=0`、終了コード 0。
-- CI: 【親が記入】
+- CI: run 46954001402（main 9bc0eec、S095 の修正とセッションの記録まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で、run とジョブごとの状態の両方を確認）
 
 ## 残したこと
 
