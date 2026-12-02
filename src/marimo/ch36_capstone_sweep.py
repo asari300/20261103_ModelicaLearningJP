@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は Python の合成の一室（hvac_capstone.py）の熱収支・熱抵抗の掃引・目的関数と、記録した C 製熱 FMU の CSV の再読みで、実行できる Modelica のモデルは無い。ThermalPlant の .mo は OpenModelica で生成した FMU の比較が未実施で、この章は扱わない。室モデルの Modelica 版（RoomControl）は 10 章のノートで omc を動かす
+# no-mo: この章の対象は Python の合成の一室（hvac_capstone.py）の熱収支・熱抵抗の掃引・目的関数と、記録した C 製熱 FMU の CSV の再読みで、実行できる Modelica のモデルは無い。ThermalPlant の .mo から生成した FMU の閉ループの比較は CI で実行済み（S016、run 42460560782）で、この章は扱わない。室モデルの Modelica 版（RoomControl）は 10 章のノートで omc を動かす
 
 
 @app.cell(hide_code=True)
@@ -24,7 +24,7 @@ def _(mo):
 
     学習目標
 
-    - 一室の熱収支を前進オイラーで離散化し、各項が kW になることと、保存残差の定義、残差が見つけられない誤りを説明できる。
+    - 一室の熱収支を陽 Euler で離散化し、各項が kW になることと、保存則の残差の定義、残差が見つけられない誤りを説明できる。
     - 熱抵抗 R を掃引して 3 方式の電力量と温度逸脱を比べ、容量の上限で方式の差が消える条件を言える。
     - 目的関数 J の重み λ で方式の順位が変わることを数値で示し、結果の区分を書き分けられる。
     """)
@@ -197,7 +197,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、Python の合成の一室の熱収支・熱抵抗の掃引・目的関数と、記録した C 製熱 FMU の CSV の再読み。実行できる Modelica のモデルは無い。OpenModelica で生成した FMU の比較は未実施で、一室の Modelica 版（`src/Modelica/ModelicaLearningJP/package.mo` の `RoomControl`）は 10 章のノートで、ボタンを押したときだけ `omc` が動く。
+    この章の対象は、Python の合成の一室の熱収支・熱抵抗の掃引・目的関数と、記録した C 製熱 FMU の CSV の再読み。実行できる Modelica のモデルは無い。OpenModelica で生成した FMU の閉ループの比較は CI で実行済み（S016、run 42460560782）で、この章は扱わない。一室の Modelica 版（`src/Modelica/ModelicaLearningJP/package.mo` の `RoomControl`）は 10 章のノートで、ボタンを押したときだけ `omc` が動く。
 
     したがって、ここにはボタンも記録済みの Modelica の値も置かない。本文の数値は、図のモジュールの計算（上の対話と同じ式）と、2026-11-06 に記録した熱 FMU の CSV だけ。
     """)

@@ -2,7 +2,7 @@
 
 ## 学習目標・前提・時間
 
-- 一室の熱収支 `C dT/dt = (Tout-T)/R + Qint + Qheat` を前進オイラーで離散化し、各項が kW になることと、保存残差の定義、残差が見つけられない誤りを説明できる。
+- 一室の熱収支 `C dT/dt = (Tout-T)/R + Qint + Qheat` を陽 Euler で離散化し、各項が kW になることと、保存則の残差の定義、残差が見つけられない誤りを説明できる。
 - 熱抵抗 R を掃引して、PID・ヒステリシス・1 ステップ MPC の電力量と温度逸脱を比べ、容量の上限で方式の差が消える条件を言える。
 - 目的関数 J の重み λ で方式の順位が変わることを数値で示し、結果の区分（計算・記録の再読み・未実行）を書き分けられる。
 
@@ -26,8 +26,8 @@
 ## 式の導出と単位の確認
 
 1. 室の熱収支（流入を正）: `C dT/dt = (Tout-T)/R + Qint + Qheat`。左辺は kWh/K × K/h で kW、右辺の `(Tout-T)/R` は K ÷ (K/kW) で kW。
-2. 区間の初めの値で熱流を決める前進オイラー: `T_next = T + dt*((Tout-T)/R + Qint + Qheat)/C`。右辺第 2 項は h × kW ÷ (kWh/K) で K。係数 `dt/(RC)` は 0.0417 で、`dt < 2RC = 12 h` なら発散しない。厳密な指数 `1-exp(-dt/RC)` との差は 2.1 %。
-3. 保存残差: `r = C*(T_next - T) - dt*((Tout-T)/R + Qint + Qheat)`（kWh）。式 2 を代入すると 0 になるので、コードの値（約 5.3e-15）は丸め誤差。dt の単位や項の取り違えは見つかるが、モデルが実室と違う誤りは見つからない（0 のまま）。
+2. 区間の初めの値で熱流を決める陽 Euler: `T_next = T + dt*((Tout-T)/R + Qint + Qheat)/C`。右辺第 2 項は h × kW ÷ (kWh/K) で K。係数 `dt/(RC)` は 0.0417 で、`dt < 2RC = 12 h` なら発散しない。厳密な指数 `1-exp(-dt/RC)` との差は 2.1 %。
+3. 保存則の残差: `r = C*(T_next - T) - dt*((Tout-T)/R + Qint + Qheat)`（kWh）。式 2 を代入すると 0 になるので、コードの値（約 5.3e-15）は丸め誤差。dt の単位や項の取り違えは見つかるが、モデルが実室と違う誤りは見つからない（0 のまま）。
 4. 電力量 `E = Σ Qheat*dt/COP`（kWh）、温度逸脱 `Σ|e|*dt`（K h）、2 乗の逸脱 `S2 = Σ e²*dt`（K² h）。
 
 ## 数値例 1: 1 ステップを手で計算し、残差を見る
@@ -58,7 +58,7 @@ R = 2 K/kW での合計（`hvac_capstone.py` の出力で、`data/hvac/hvac_summ
 | ヒステリシス | 48.00 | 61.56 | 228.27 | 15.92 | 96 |
 | 1 ステップ MPC | 47.86 | 62.14 | 229.31 | 15.92 | 91 |
 
-最大の保存残差は 3 方式とも 5.3e-15 kWh。PID は 28 章と同じ `extended.PID` で、S028 の統合で 46.63 から 46.57 kWh になった（記録は `doc/reports/STATUS.md`）。ヒステリシスの 48.00 kWh は終日 6 kW の上限そのもので、室温が 21.5 °C に届かず（最高 20.99 °C）、止まらなかった。電力量が最小の PID は逸脱が最大で、電力量だけでは快適性を評価できない。
+最大の保存則の残差は 3 方式とも 5.3e-15 kWh。PID は 28 章と同じ `extended.PID` で、S028 の統合で 46.63 から 46.57 kWh になった（記録は `doc/reports/STATUS.md`）。ヒステリシスの 48.00 kWh は終日 6 kW の上限そのもので、室温が 21.5 °C に届かず（最高 20.99 °C）、止まらなかった。電力量が最小の PID は逸脱が最大で、電力量だけでは快適性を評価できない。
 
 MPC の暖房は `Q = g(21 - free)/(g² + 0.002)` で決まる。`g = dt/C = 0.0833` K/kW、`free` は暖房なしの次の室温。係数は 9.32 kW/K で、`free` が 21 °C を 0.64 K 下回ると 6 kW。16.75 h は `free = 20.395` °C で 5.64 kW。28 章の MPC は候補 0/1 から選ぶ罰則なしの別物で、この章は電力の罰則つきの連続値。
 
@@ -101,8 +101,8 @@ R を変えて、同じ入力で 3 方式を動かした（`data/capstone-sweep/
 独立の C 製 1R1C 熱 FMU（C = 1000 J/K、G = 10 W/K、時定数 100 s）と PID を、10 s 刻みの 360 ステップ（3600 s）で連成した記録を読む。外気 283.15 K、目標 295.15 K、加熱は 100 W 上限。終点は 293.051902 K、加熱電力量は 354647.194924 J（2026-11-06 の実行の記録）。
 
 - 100 W 上限の定常は `283.15 + 100/10 = 293.15` K で、目標 295.15 K に 2.098 K 届かない。終点が上限より 0.098 K 低いのは、PID の出力が 99.02 W だから。
-- FMU は保持した入力で指数の厳密更新をする。最初の 1 ステップは 291.15 K から 291.169033 K（増分 0.019033 K）。同じ式を前進オイラーで解くと 291.170000 K（増分 0.020000 K）で、`dt/τ = 0.1` では差が約 5 % ある。
-- 発熱 354647 J のうち蓄熱は 1902 J で、残りは外気へ逃げる。台形則の保存残差は -2 J（蓄熱の -0.08 %）。
+- FMU は保持した入力で指数の厳密更新をする。最初の 1 ステップは 291.15 K から 291.169033 K（増分 0.019033 K）。同じ式を陽 Euler で解くと 291.170000 K（増分 0.020000 K）で、`dt/τ = 0.1` では差が約 5 % ある。
+- 発熱 354647 J のうち蓄熱は 1902 J で、残りは外気へ逃げる。台形則による保存則の残差は -2 J（蓄熱の -0.08 %）。
 
 区分は記録した CSV の再読み。今回 FMU は実行していない。OpenModelica 生成の FMU、冷凍サイクル、実建物、HIL、BOPTEST の検証ではない。
 
@@ -116,7 +116,7 @@ flowchart LR
   Room -->|T| Ctl
   HP -->|Qheat 割る COP| Elec["電力量 E"]
   Room --> Dev["逸脱 K h"]
-  Room --> Res["保存残差 kWh"]
+  Room --> Res["保存則の残差 kWh"]
   Elec --> J["J = p E + λ S2"]
   Dev --> J
 ```
@@ -179,7 +179,7 @@ BOPTEST はテストケース、気象・価格などの境界条件、KPI、サ
 - 確認日: 2026-12-02。
 - 理想化: 一室 1 点、顕熱のみ、固定 COP=3、外気と内部発熱は与えた関数、3 方式は同一入力。乱数は使わない。価格 30 円/kWh と λ は仮定。
 - 数値は `src/Python/examples/hvac_capstone.py`（読むだけ）と `src/Python/figures/fig_capstone_sweep.py` の計算（手元で実行）。熱 FMU の数値は `data/thermal-native/` の記録（2026-11-06）の再読みで、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)と[手順・式](../../src/C/thermal-fmu/README.md)にある。
-- 未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL、OpenModelica 生成の FMU の比較。CI の結果は無い（この章は Modelica を実行しない）。
+- 未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL。OpenModelica 生成の FMU（`ThermalPlant`）との閉ループの比較は、この章では実行していないが、CI で実行済み（S016、run 42460560782。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。記録は `doc/reports/STATUS.md`）。この章は Modelica を実行しない。
 - [1] [Buildings（Modelica Buildings Library の README）](https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md)（確認日 2026-12-02 UTC。Spawn による EnergyPlus との実行時の結合を述べる。要約モデル経由）。
 - [9] [BOPTEST（README）](https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md)（確認日 2026-12-02 UTC。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。要約モデル経由）。
 - [15] [Spawn of EnergyPlus（米国エネルギー省）](https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn)（確認日 2026-12-02 UTC。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。要約モデル経由）。
