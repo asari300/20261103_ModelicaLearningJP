@@ -1,17 +1,196 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClaRa：蒸気とプラント</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>ClaRa：蒸気とプラント</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">タービンと建物負荷を接続する前に</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">ClaRa：蒸気とプラント</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：室内空調ではなく発電用 Rankine サイクルの境界を設定する。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>ClaRa の公開リポジトリは発電所における Clausius–Rankine サイクルの Modelica ライブラリと説明する。[4] 室の空調負荷そのものとプラント側の蒸気・熱供給は別のモデル境界である。</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  ポンプ --&gt; ボイラ --&gt; タービン --&gt; 復水器 --&gt; ポンプ
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蒸気サイクルの収支と ClaRa</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>蒸気サイクルの収支と ClaRa</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">蒸気サイクルと ClaRa とは</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">数値例 1: 4 つの状態から収支を閉じる</a></li><li><a href="#slide-5">数値例 2: タービンの仕事と建物への熱は別の量</a></li><li><a href="#slide-6">構成図</a></li><li><a href="#slide-7">ClaRa で動かすときの境界</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：蒸気圧縮</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">28 PID・状態機械・MPC</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">33 検証・推定・感度・不確かさ</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：HVAC、最適制御、検証</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>ポンプ・ボイラ・タービン・復水器の熱と仕事を、比エンタルピーの差から計算できる。</li>
+<li>与えた比エンタルピーでサイクルの収支（ボイラの熱 = 正味の仕事 + 復水器の熱）を閉じ、熱効率を求められる。</li>
+<li>タービンの軸仕事と建物へ渡せる熱（抽気と熱交換器）を区別し、数値で説明できる。</li>
+</ul>
+<p>前提は <a href="09-fluid-media.html">09 配管の流れと圧力損失</a> の質量流量と、<a href="10-building-thermal.html">10 建物の熱と室温制御</a> の熱収支。時間は 90 分。次は <a href="15-vclib.html">15 VCLib と VCLibPy</a>。</p>
+</section><section class="slide" id="slide-2" aria-label="蒸気サイクルと ClaRa とは"><h2>蒸気サイクルと ClaRa とは</h2><p>ClaRa の公開リポジトリは自身を「発電所の Clausius-Rankine サイクルを模擬する Modelica ライブラリ」と説明している [1]。扱うのは、ボイラで水を蒸気にし、タービンで仕事を取り出し、復水器で水に戻し、ポンプで圧力を上げてボイラへ戻す閉じた循環である。室内の空調負荷とは別のモデル境界で、建物とは熱交換器を挟んで初めてつながる。</p>
+<p>最も単純な理想ランキンサイクルは 4 つの過程からなる [3]。</p>
+<ol>
+<li>ポンプ（状態 1 から 2）: 液の圧力を上げる。</li>
+<li>ボイラ（2 から 3）: 一定の圧力で加熱する。</li>
+<li>タービン（3 から 4）: 蒸気が膨張して仕事を出す。</li>
+<li>復水器（4 から 1）: 一定の圧力で熱を捨て、液に戻す。</li>
+</ol>
+<p>各状態の比エンタルピー h が分かれば、機器ごとの熱と仕事は引き算で出る。この章は物性のライブラリを持たないので、h は物性表から引いた値ではなく、<strong>演習用に与えた値</strong>を使う。サイクルの収支と、仕事と熱の区別を理解するのが目的で、実在のプラントの効率を見積もる章ではない。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m_dot</td>
+<td>質量流量</td>
+<td>kg/s</td>
+</tr>
+<tr>
+<td>h</td>
+<td>比エンタルピー（状態 1〜4）</td>
+<td>kJ/kg</td>
+</tr>
+<tr>
+<td>w_t, w_p</td>
+<td>タービン仕事、ポンプ仕事（1 kg あたり）</td>
+<td>kJ/kg</td>
+</tr>
+<tr>
+<td>q_in, q_out</td>
+<td>ボイラで受ける熱、復水器で捨てる熱（1 kg あたり）</td>
+<td>kJ/kg</td>
+</tr>
+<tr>
+<td>P_t, P_p</td>
+<td>タービンの出力、ポンプの入力</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>Q_b, Q_c</td>
+<td>ボイラの熱、復水器の熱</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>eta</td>
+<td>熱効率</td>
+<td>無次元</td>
+</tr>
+<tr>
+<td>eta_t</td>
+<td>タービンの等エントロピー効率</td>
+<td>無次元</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>定常に流れる機器 1 つに、質量保存（入口と出口の m_dot が等しい）とエネルギー保存を書く。運動エネルギーと位置エネルギーの変化、外への放熱は 0 とする。エネルギー保存は <code>Q_in - W_out = m_dot*(h_out - h_in)</code>。Q_in は機器へ入る熱、W_out は機器が外へ出す仕事。</li>
+<li>断熱のタービンは Q_in=0 なので <code>P_t = m_dot*(h3 - h4)</code>。ポンプは <code>P_p = m_dot*(h2 - h1)</code>。ボイラは仕事が 0 なので <code>Q_b = m_dot*(h3 - h2)</code>。復水器が捨てる熱は <code>Q_c = m_dot*(h4 - h1)</code>（正の値で書く）。[3]</li>
+<li>閉じた循環にはエネルギーが溜まらない。ボイラの熱とポンプの入力が入り、タービンの出力と復水器の熱が出るので <code>Q_b + P_p = P_t + Q_c</code>。正味の出力 <code>P_net = P_t - P_p</code> は <code>Q_b - Q_c</code> に等しい。</li>
+<li>熱効率は <code>eta = P_net/Q_b = ((h3-h4) - (h2-h1))/(h3-h2)</code>。ポンプ仕事はタービン仕事よりずっと小さいので、<code>eta</code> は <code>w_t/q_in</code> で近似されることが多い [3]。</li>
+<li>実機のタービンは理想（エントロピー一定）の出口 h4s まで下がりきらない。<code>eta_t = (h3-h4)/(h3-h4s)</code> と定義すると <code>h4 = h3 - eta_t*(h3-h4s)</code>。h4s は物性から決まる量なので、本章では与える。</li>
+</ol>
+<p>単位は <code>kg/s * kJ/kg = kJ/s = kW</code>。h を J/kg で与えるなら結果は W になる。kJ/kg と J/kg を 1 つの式に混ぜると 1000 倍ずれる。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 4 つの状態から収支を閉じる"><h2>数値例 1: 4 つの状態から収支を閉じる</h2><p>与える値は次の表と m_dot=2 kg/s。ポンプ仕事は <code>w_p=10 kJ/kg</code> なので、h2=h1+w_p=210 kJ/kg。</p>
+<table>
+<thead>
+<tr>
+<th>状態</th>
+<th>場所</th>
+<th>h kJ/kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>復水器の出口、ポンプの入口</td>
+<td>200</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ポンプの出口、ボイラの入口</td>
+<td>210</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ボイラの出口、タービンの入口</td>
+<td>3300</td>
+</tr>
+<tr>
+<td>4</td>
+<td>タービンの出口、復水器の入口</td>
+<td>2300</td>
+</tr>
+</tbody>
+</table>
+<p>手計算（1 kg あたり）: タービン <code>w_t=3300-2300=1000 kJ/kg</code>、ボイラ <code>q_in=3300-210=3090 kJ/kg</code>、復水器 <code>q_out=2300-200=2100 kJ/kg</code>、正味 <code>w_net=1000-10=990 kJ/kg</code>。<code>q_in - q_out=990 kJ/kg</code> で <code>w_net</code> と一致する。熱効率は <code>990/3090=0.3204</code>、つまり 32.04%。</p>
+<p>2 kg/s を掛けると、タービン 2000 kW、ポンプ 20 kW、ボイラ 6180 kW、復水器 4200 kW、正味 1980 kW。<code>6180 = 1980 + 4200</code> で収支の残差は 0 kW。</p>
+<p>妥当性の確認: ポンプ仕事はタービン仕事の 1%（10/1000）で小さい。ポンプを無視した <code>w_t/q_in</code> は 32.36% で、32.04% との差は 0.32 ポイント。この効率は与えた h の結果であって、実在のプラントの値ではない。結果の区分は「Python の計算（手元で実行）」で、Modelica や ClaRa の実行ではない。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: タービンの仕事と建物への熱は別の量"><h2>数値例 2: タービンの仕事と建物への熱は別の量</h2><p>流量 2 kg/s、タービンの比エンタルピー差 100 kJ/kg なら、理想のタービン出力は <code>2*100=200 kW</code>。これは軸の理論仕事で、建物へ供給される熱ではない。建物へ熱を渡すにはタービンの途中から蒸気を抜き（抽気）、熱交換器で凝縮させる。</p>
+<p>数値例 1 のサイクルに、抽気 0.5 kg/s を足す。抽気蒸気の h は 2700 kJ/kg、熱交換器で凝縮した水は h=300 kJ/kg でボイラの給水に戻るとする（どちらも与えた値。交換器の損失は 0）。タービンは、2 kg/s が 3300 から 2700 まで、残りの 1.5 kg/s が 2700 から 2300 まで下がる。</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>式</th>
+<th>値 kW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>タービン出力</td>
+<td>2*(3300-2700) + 1.5*(2700-2300)</td>
+<td>1800</td>
+</tr>
+<tr>
+<td>ポンプ入力</td>
+<td>1.5*10</td>
+<td>15</td>
+</tr>
+<tr>
+<td>建物へ渡す熱</td>
+<td>0.5*(2700-300)</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>復水器の熱</td>
+<td>1.5*(2300-200)</td>
+<td>3150</td>
+</tr>
+<tr>
+<td>ボイラの熱</td>
+<td>2<em>3300 - (1.5</em>210 + 0.5*300)</td>
+<td>6135</td>
+</tr>
+</tbody>
+</table>
+<p>収支は <code>6135 = (1800-15) + 1200 + 3150</code>（正味の出力 1785 kW）で、残差は 0 kW。抽気でタービン出力は 2000 kW から 1800 kW へ 200 kW 減り、その代わりに 1200 kW の熱が建物へ渡る。渡る熱は出力の減少の 6 倍で、「タービンの 200 kW を暖房の 200 kW と見なす」ことはできない。実際の建物側の熱は交換器の損失と制御でこれより小さくなる。</p>
+</section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  P[ポンプ] --&gt; B[ボイラ]
+  B --&gt; T[タービン]
+  T --&gt; C[復水器]
+  C --&gt; P
+  T --&gt;|抽気| X[熱交換器]
+  X --&gt;|凝縮した水| B
+  X -.-&gt;|熱| H[建物側の水]
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>定常タービンの近似出力 P = m_dot(h_in − h_out)。m_dot [kg/s]、h [J/kg]、P [W]。損失・補機は含めない。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>対象版の公式配布物・依存・媒体条件を確認し、まず公式単一コンポーネント例を実行して圧力・エンタルピーを保存する。独自例は <a href="../../src/Modelica/external/README.md">外部用ディレクトリ</a> に分離する。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>蒸気表や初期状態が解決しない場合、物性モデルの範囲、圧力単位 Pa、初期値と相の指定を調べる。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>流量 2 kg/s、比エンタルピー差 100 kJ/kg の理想出力は？</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/14-clara.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>200 kW。熱損失や効率を入れた実機出力とは異なる。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>配布版、ライセンス、公式例の実行と地域熱の適用範囲は未確認。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-10" aria-label="タービンと建物負荷を接続する前に"><h2>タービンと建物負荷を接続する前に</h2><p>プラント側は蒸気の圧力・比エンタルピー・流量、需要側は供給水温・還水温・熱流を必要とする。両者は熱交換器の一次側と二次側に分け、各流路の質量収支と両側熱流の符号を確認する。理想タービン 200 kW の計算は軸の理論仕事であり、建物へ供給される熱量ではない。実際の熱利用には抽気と交換器の損失・制御を含む別モデルが必要。</p>
-</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[4] https://api.github.com/repos/ClaRaLibrary/ClaRa — ClaRa</p>
+<p>実線の輪が蒸気サイクルで、ポンプ・ボイラ・タービン・復水器が輪になる。タービンの途中の抽気が熱交換器で水に戻り、ボイラの給水へ合流する。破線の「熱」が建物側へ渡る量で、軸の仕事とは別の流れ。ボイラと建物側の水は、それぞれ質量保存とエネルギー保存を別に書く。</p>
+</section><section class="slide" id="slide-7" aria-label="ClaRa で動かすときの境界"><h2>ClaRa で動かすときの境界</h2><p>公開情報で確かめたのは次の 3 点。リポジトリは Clausius-Rankine サイクルの Modelica ライブラリで、コミットは 19 件 [1]。配布元のサイトは、無料の縮小版 ClaRa と、機能を足した商用の ClaRa+ があり、どちらも Modelica License 2.0 で提供されると書く [2]。開発環境の主は Dymola だと書く [2]。</p>
+<p>確かめられなかった点は【未確認】とする。リポジトリの最新の版と更新日、OpenModelica で動くか、物性ライブラリへの依存。この教材の CI に ClaRa は入っておらず、ClaRa のモデルを実行した記録も無い。したがって、この章の数値はすべて Python の計算で、ClaRa や Modelica の実行結果ではない。蒸気の実際の h は ClaRa のようなライブラリか蒸気表から引く値で、この教材は物性ライブラリを入れていない（導入しない方針）。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_rankine_balance.py
+python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_book_figures -v
+</code></pre>
+<p>1 本目が <code>data/rankine-balance/</code> に CSV 2 本と SVG 2 本を作る。2 本目は作り直した結果を <code>data/</code> とバイト比較し、3 本目は本文の数値が図のモジュールの出力と一致するかを確かめる。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/rankine-balance/energy_balance.svg" alt="ボイラの熱、タービン、ポンプ、復水器の熱、正味の出力を kW で並べた棒グラフ" /></p>
+<p>縦軸は kW。左端のボイラの熱 6180 kW が正味の出力 1980 kW と復水器の熱 4200 kW に分かれる。タービン 2000 kW からポンプ 20 kW を引いたものが正味。棒の高さは <code>energy_balance.csv</code> の値と一致し、残差の行は 0.0。</p>
+<p><img src="../../data/rankine-balance/extraction.svg" alt="抽気の流量に対する、タービンの出力、建物へ渡す熱、ボイラの熱の曲線" /></p>
+<p>横軸は抽気の流量 kg/s（0〜2）、縦軸は kW。抽気を増やすと、タービンの出力は 2000 kW から 1200 kW へ直線的に減り、建物へ渡す熱は 0 から 4800 kW へ増える。縦の線が数値例 2 の 0.5 kg/s で、出力 1800 kW と熱 1200 kW の点を通る。ボイラの熱は 6180 kW から 6000 kW へ少ししか変わらない。つまり抽気は、同じ燃料で電力を熱に置き換える操作として読める。</p>
+<p>どちらの図も、与えた h から Python が計算したもので、実在のプラントの特性ではない。結果の区分は「Python の計算（手元で実行）」。</p>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>単位を混ぜる: h を kJ/kg で与え、m_dot を掛けた結果を W と読む。1000 倍ずれる。確認: 結果の単位を <code>kg/s * kJ/kg = kW</code> と書き下す。2 kg/s に 100 kJ/kg を掛けて 200 W と書いたら誤り。</li>
+<li>ポンプ仕事を引き忘れる: 効率を <code>(h3-h4)/(h3-h2)</code> だけで計算すると 32.36% で、<code>(w_t - w_p)/q_in</code> の 32.04% とずれる。確認: <code>P_t - P_p = Q_b - Q_c</code> が成り立つか。</li>
+<li>収支が閉じない: 抽気を入れたとき、ポンプと復水器の流量に <code>m_dot - m_ext</code> を使っていない。確認: 抽気流量を 0 にして数値例 1 の値に戻るか。</li>
+<li>タービンの仕事を建物の熱と読む: 200 kW は軸仕事。確認: 熱交換器の入口と出口の h と流量から <code>m_ext*(h_ext - h_ret)</code> を別に計算する。</li>
+<li>与えた h を物性表の値と思う: 本章の h は演習用。実在の蒸気の値として他の計算へ流用しない。</li>
+</ul>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/14-clara.md">演習 14</a> の「理想タービン出力」「サイクルの収支と効率」「流量を変える」「抽気と建物の熱」「単位と式の誤り」と、発展問題「等エントロピー効率」の 6 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch14-rankine-balance.html">ch14-rankine-balance.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch14_rankine_balance.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。この章に実行できる Modelica のモデルは無いので、ノートの <code>.mo</code> の節は未実行の理由を書いている。</p>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>各機器の熱と仕事は、比エンタルピーの差に質量流量を掛けて出る。閉じた循環ではボイラの熱 = 正味の出力 + 復水器の熱。</li>
+<li>数値例では、与えた h から効率 32.04%。抽気 0.5 kg/s でタービンの出力は 200 kW 減り、建物へ 1200 kW の熱が渡る。軸仕事と供給熱は別の量。</li>
+<li>ClaRa の実行も実在の物性もこの章では扱っていない。数値はすべて Python の計算。</li>
+</ul>
+<p>次は <a href="15-vclib.html">15 VCLib と VCLibPy</a> で、圧縮式のサイクルの収支と COP を扱う。</p>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。</li>
+<li>理想化: 定常、運動・位置エネルギーの変化なし、機器は断熱、配管の圧力損失なし、熱交換器の損失なし。h は与えた値で、物性表の値ではない。実プラントの設計や効率の見積もりには使えない。</li>
+<li>Modelica・ClaRa の実行は無く、数値はすべて <code>src/Python/figures/fig_rankine_balance.py</code> の計算（手元で実行）。</li>
+<li>【未確認】: ClaRa の最新の版と更新日、OpenModelica での動作、物性ライブラリへの依存。</li>
+<li>[1] <a href="https://github.com/ClaRaLibrary/ClaRa">ClaRaLibrary/ClaRa（GitHub）</a>（確認日 2026-12-02 UTC。ページを取得し、説明文と 19 コミットを確認。ライセンスの記載はページに無かった）。</li>
+<li>[2] <a href="https://www.claralib.com">ClaRa の配布元</a>（確認日 2026-12-02 UTC。ページを取得し、ClaRa と ClaRa+、Modelica License 2.0、主な開発環境が Dymola との記述を確認）。</li>
+<li>[3] <a href="https://en.wikipedia.org/wiki/Rankine_cycle">Rankine cycle（Wikipedia）</a>（確認日 2026-12-02 UTC。ページを取得し、4 過程と、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、効率の式を確認。一般的な定義の確認で、一次の教科書ではない）。</li>
+<li>[4] https://api.github.com/repos/ClaRaLibrary/ClaRa（既存の出典。<code>catalog/libraries.json</code>）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="13-aixlib.html">前の章</a> <a href="15-vclib.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

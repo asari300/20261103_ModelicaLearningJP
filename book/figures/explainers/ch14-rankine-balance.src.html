@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>蒸気サイクルの収支と抽気の熱</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 28ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">14 蒸気サイクルの収支と ClaRa</p>
+    <h1>ボイラの熱は、仕事と捨てる熱に分かれる。建物へ渡る熱は別の流れ</h1>
+    <p class="lead">比エンタルピーを与えれば、4 つの機器の熱と仕事は引き算で出て、収支は<b>閉じる</b>。タービンの仕事と、建物へ渡す熱は、同じ量ではない。比エンタルピーは演習用に与えた値で、物性表の値ではない。</p>
+  </header>
+
+  <figure id="fig-cycle">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 366" aria-label="ボイラ、タービン、復水器、ポンプが輪になる。流量 2 kg/s で、ボイラが 6180 kW を受け、タービンが 2000 kW を出し、復水器が 4200 kW を捨て、ポンプが 20 kW を入れる。比エンタルピーは状態 1 から 4 の順に 200、210、3300、2300 kJ/kg。">
+      <path class="ve-e is-hot" d="M115 90H205"/>
+      <path class="ve-e" d="M260 130V200"/>
+      <path class="ve-e" d="M205 240H115"/>
+      <path class="ve-e" d="M60 200V130"/>
+      <text class="ve-el" x="160" y="78">h3 = 3300</text>
+      <text class="ve-el l" x="252" y="170">h4 = 2300</text>
+      <text class="ve-el" x="160" y="228">h1 = 200</text>
+      <text class="ve-el r" x="68" y="170">h2 = 210</text>
+      <g class="ve-n is-key"><rect class="sh" x="5" y="50" width="110" height="80" rx="6"/><text x="60" y="80">ボイラ</text><text class="sub" x="60" y="108">入 6180 kW</text></g>
+      <g class="ve-n"><rect class="sh" x="205" y="50" width="110" height="80" rx="6"/><text x="260" y="80">タービン</text><text class="sub" x="260" y="108">出 2000 kW</text></g>
+      <g class="ve-n"><rect class="sh" x="5" y="200" width="110" height="80" rx="6"/><text x="60" y="230">ポンプ</text><text class="sub" x="60" y="258">入 20 kW</text></g>
+      <g class="ve-n"><rect class="sh" x="205" y="200" width="110" height="80" rx="6"/><text x="260" y="230">復水器</text><text class="sub" x="260" y="258">出 4200 kW</text></g>
+      <text class="ve-tag" x="160" y="312" text-anchor="middle">入る 6180 + 20 kW</text>
+      <text class="ve-tag" x="160" y="332" text-anchor="middle">出る 2000 + 4200 kW</text>
+      <text class="ve-tag" x="160" y="354" text-anchor="middle">流量 2 kg/s。残差 0 kW</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>機器ごとの熱と仕事は <code>m_dot*(h の差)</code>。入る熱と仕事の和が、出る熱と仕事の和に等しい。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">収支</p>
+    <h2>6180 kW のボイラの熱が、1980 kW の正味の出力と 4200 kW の捨てる熱になる</h2>
+    <figure id="fig-balance">
+      <div class="frame">
+        <ve-bars max="7000" label="ボイラの熱は 6180 kW、タービンは 2000 kW、ポンプは 20 kW、復水器の熱は 4200 kW、正味の出力は 1980 kW"><ve-bar value="6180">ボイラ熱</ve-bar><ve-bar value="2000">タービン</ve-bar><ve-bar value="20">ポンプ</ve-bar><ve-bar value="4200">復水器熱</ve-bar><ve-bar value="1980" hot>正味</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>タービン 2000 kW からポンプ 20 kW を引いたものが正味の 1980 kW。熱効率は 1980/6180 の約 32.04%（本文の式では 990/3090）。値は本文の数値例 1 と同じ。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">仕事と熱</p>
+    <h2>抽気 0.5 kg/s で、出力は 200 kW 減り、建物へ 1200 kW の熱が渡る</h2>
+    <figure id="fig-extraction">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 360" aria-label="タービンの途中から 0.5 kg/s の蒸気を抜き、熱交換器で凝縮させて 1200 kW の熱を建物側へ渡す。残りの 1.5 kg/s は復水器へ行く。タービン出力は 2000 kW から 1800 kW に 200 kW 減る。">
+        <path class="ve-e" d="M120 90V160"/>
+        <path class="ve-e is-hot" d="M200 90V160"/>
+        <path class="ve-e is-hot" d="M245 230V280"/>
+        <text class="ve-el l" x="112" y="130">1.5 kg/s</text>
+        <text class="ve-el r" x="208" y="130">0.5 kg/s</text>
+        <text class="ve-el l" x="237" y="262">1200 kW</text>
+        <g class="ve-n"><rect class="sh" x="80" y="20" width="160" height="70" rx="6"/><text x="160" y="48">タービン</text><text class="sub" x="160" y="74">1800 kW</text></g>
+        <g class="ve-n"><rect class="sh" x="5" y="160" width="140" height="70" rx="6"/><text x="75" y="188">復水器</text><text class="sub" x="75" y="214">3150 kW 捨てる</text></g>
+        <g class="ve-n is-key"><rect class="sh" x="175" y="160" width="140" height="70" rx="6"/><text x="245" y="188">熱交換器</text><text class="sub" x="245" y="214">抽気を凝縮</text></g>
+        <g class="ve-n"><rect class="sh" x="175" y="280" width="140" height="60" rx="6"/><text x="245" y="316">建物側の水</text></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>抽気を 0 から 0.5 kg/s にすると、タービン出力は 2000 kW から 1800 kW に下がる。下がった分は 200 kW で、渡る熱 1200 kW の 1/6。</figcaption>
+    </figure>
+    <div class="frame">
+      <ve-bars max="1200" label="抽気で出力は 200 kW 減り、建物へ 1200 kW の熱が渡る。熱は出力の減少の 6 倍"><ve-bar value="200">出力減</ve-bar><ve-bar value="1200" hot>建物へ熱</ve-bar></ve-bars>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、与えた値の Python の計算だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>収支、効率 32.04%、抽気の 1200 kW</td><td>Python の計算（手元で実行）。比エンタルピーは与えた値</td></tr>
+        <tr><td>ClaRa のモデルの実行</td><td>無し。この教材の CI に ClaRa は入っていない</td></tr>
+        <tr><td>実在の蒸気の物性</td><td>使っていない。ライブラリを入れない方針</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>仕組みを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch14-rankine-balance-diagram.svg" width="968" height="590" alt="ボイラの熱 6180 kW がタービンの仕事と復水器の熱に分かれ、タービンの軸仕事とは別に、抽気の熱交換器から建物へ熱が渡る図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch14-rankine-balance.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/14-clara.md">14 蒸気サイクルの収支と ClaRa</a>。演習: <a href="../../exercises/14-clara.md">演習 14</a>。ノート: <code>src/marimo/ch14_rankine_balance.py</code>。数値は本文と <code>src/Python/figures/fig_rankine_balance.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
