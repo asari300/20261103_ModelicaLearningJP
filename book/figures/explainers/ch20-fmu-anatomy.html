@@ -419,7 +419,7 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">1 刻みの呼び出し</p>
     <h2>疑似コードの 1 刻みは、ME が 7 回、CS が 3 回</h2>
     <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="1 刻みの FMI の呼び出し数。Model Exchange は 7 回、Co-Simulation は 1 つの FMU に 3 回"><text y="12">ME</text><rect x="84" y="5" width="100" height="14" rx="2"/><text x="192" y="12">7回</text><text y="40">CS</text><rect class="hot" x="84" y="33" width="42.86" height="14" rx="2"/><text x="134.86" y="40">3回</text></svg>
-    <p>FMI 2.0.5 の疑似コード（前進 Euler、イベント無し）の数。ME は <code>fmi2GetDerivatives</code>・<code>fmi2SetTime</code>・<code>fmi2SetReal</code>・<code>fmi2SetContinuousStates</code>・<code>fmi2GetEventIndicators</code>・<code>fmi2CompletedIntegratorStep</code>・<code>fmi2GetReal</code>。CS は <code>fmi2GetReal</code>・<code>fmi2SetReal</code>・<code>fmi2DoStep</code>。7 は前進 Euler の例の値で、ソルバが変われば変わる。</p>
+    <p>FMI 2.0.5 の疑似コード（陽 Euler、イベント無し）の数。ME は <code>fmi2GetDerivatives</code>・<code>fmi2SetTime</code>・<code>fmi2SetReal</code>・<code>fmi2SetContinuousStates</code>・<code>fmi2GetEventIndicators</code>・<code>fmi2CompletedIntegratorStep</code>・<code>fmi2GetReal</code>。CS は <code>fmi2GetReal</code>・<code>fmi2SetReal</code>・<code>fmi2DoStep</code>。7 は陽 Euler の例の値で、ソルバが変われば変わる。</p>
   </section>
 
   <section>

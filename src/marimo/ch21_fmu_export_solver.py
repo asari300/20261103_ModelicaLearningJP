@@ -18,14 +18,14 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    # 21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差
+    # 21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差
 
     本文: [21 ModelicaからFMUを書き出す](../../book/chapters/21-fmu-export.md)。演習: [演習 21](../../book/exercises/21-fmu-export.md)。
 
     学習目標
 
     - Modelica のモデルから書き出した FMU の中身（`modelDescription.xml` と共有ライブラリ）と、ソルバが FMU の中にあるか外にあるかを説明できる。
-    - ThermalPlant の解析解と陽的 Euler の差を手計算し、刻みを 10 分の 1 にすると誤差もほぼ 10 分の 1 になることを数値で言える。
+    - ThermalPlant の解析解と陽 Euler の差を手計算し、刻みを 10 分の 1 にすると誤差もほぼ 10 分の 1 になることを数値で言える。
     - CI が記録した FMU の値と Python の値を、区分を分けて比べられる。
     """)
     return
@@ -57,7 +57,7 @@ def _(mo):
 
     - FMU は zip。ルートに `modelDescription.xml`、`binaries/linux64/ThermalPlant.so`。xml が変数名・単位・`input`/`output`/`parameter` を宣言する。
     - Model Exchange は微分方程式を渡し、積分は使う側。Co-Simulation は FMU が自分のソルバを持ち、使う側は `doStep(t, h)` で進める。
-    - OpenModelica 1.27.2 の既定は、通信刻み h の陽的 Euler 1 刻み（CI の記録）。
+    - OpenModelica 1.27.2 の既定は、通信刻み h の陽 Euler 1 刻み（CI の記録）。
     """)
     return
 
@@ -109,7 +109,7 @@ def _(base, mo):
 
     `--fmiFlags=s:cvode` の FMU は刻み 10 s で解析解と 5.79e-4 K（CI、run 42459651986）。手引きは v1.26.0 で Forward Euler、開発版で CVODE を既定と書く。1.27.2 の手引きは確かめていない【未確認】。
 
-    誤差を 0.1 K 以内にする陽的 Euler の最大の刻みは約 {base['step_tol']} s。
+    誤差を 0.1 K 以内にする陽 Euler の最大の刻みは約 {base['step_tol']} s。
     """)
     return
 
@@ -148,7 +148,7 @@ def _(common, mo):
 def _(mo):
     dt = mo.ui.slider(0.5, 10.0, step=0.5, value=10.0, label="通信刻み dt (s)", show_value=True, full_width=True)
     mo.vstack([
-        mo.md("## 対話: 刻みを動かして、陽的 Euler の最大差を見る\n\n`fig_thermal_plant_euler` の `euler_error`・`first_order` で再計算する（既定は 10 s）。FMU は動かさない。"),
+        mo.md("## 対話: 刻みを動かして、陽 Euler の最大差を見る\n\n`fig_thermal_plant_euler` の `euler_error`・`first_order` で再計算する（既定は 10 s）。FMU は動かさない。"),
         dt,
     ])
     return (dt,)

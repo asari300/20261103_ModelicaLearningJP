@@ -1,9 +1,9 @@
-# 21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差
+# 21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差
 
 ## 学習目標・前提・時間
 
 - Modelica から書き出した FMU の中身と、ソルバが FMU の中にあるか外にあるかを説明できる。
-- ThermalPlant の陽的 Euler と解析解の差を手計算し、刻みとの関係を数値で言える。
+- ThermalPlant の陽 Euler と解析解の差を手計算し、刻みとの関係を数値で言える。
 - CI が記録した FMU の値と Python の値を、区分を分けて比べられる。
 
 前提は [05](05-numerics.md) の陽 Euler と 1 次の収束、[08](08-basic-models.md) の熱容量。時間は 50 分。次は [22](22-python-fmu.md)。実設備には接続しない。
@@ -15,7 +15,7 @@ FMU は zip で、ルートに `modelDescription.xml`、`binaries/<プラット�
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
 | C | 熱容量 | J/K |
-| G | 熱貫流 | W/K |
+| G | 熱コンダクタンス | W/K |
 | TEnv | 外気温（入力） | K |
 | Q | 加熱（入力） | W |
 | T | 室温（状態、出力） | K |
@@ -80,11 +80,11 @@ D=$(mktemp -d) && cp src/Modelica/ThermalPlant/* "$D" && cd "$D" && omc export.m
 
 ## 期待結果と図の読み方
 
-![ThermalPlant の陽的 Euler と解析解の差。刻み 10 s は t = 100 s で 0.96 K、刻み 1 s は 0.0924 K。破線は CI の記録](../../data/thermal-plant-euler/error_vs_time.svg)
+![ThermalPlant の陽 Euler と解析解の差。刻み 10 s は t = 100 s で 0.96 K、刻み 1 s は 0.0924 K。破線は CI の記録](../../data/thermal-plant-euler/error_vs_time.svg)
 
 縦軸は Euler − 解析解（K）。差は常に正で、t = 100 s の山の高さが刻みに比例する。破線は CI の記録で、頂点に重なる。
 
-![陽的 Euler の最大差と刻み。ほぼ直線で、1 次の見積もりに近く、CI の 2 点が乗る](../../data/thermal-plant-euler/error_vs_dt.svg)
+![陽 Euler の最大差と刻み。ほぼ直線で、1 次の見積もりに近く、CI の 2 点が乗る](../../data/thermal-plant-euler/error_vs_dt.svg)
 
 | 値 | 刻み 10 s | 刻み 1 s | 区分 |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ CI の値と Python の値の差は CI の印字（3 桁）では 0 である。
 ## まとめと次の章
 
 - Co-Simulation の FMU はソルバを中に持ち、使う側は `doStep(t, h)` で時間を進める。
-- OpenModelica 1.27.2 の既定は通信刻みの陽的 Euler で、最大差は刻みに比例する（10 s で 0.96 K、1 s で 0.0924 K）。CI の値は漸化式と 5.68e-14 K で一致する。
+- OpenModelica 1.27.2 の既定は通信刻みの陽 Euler で、最大差は刻みに比例する（10 s で 0.96 K、1 s で 0.0924 K）。CI の値は漸化式と 5.68e-14 K で一致する。
 - CVODE にすると 5.79e-4 K。既定は版で変わる。
 
 次は [22](22-python-fmu.md)。

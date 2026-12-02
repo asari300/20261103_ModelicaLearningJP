@@ -1,4 +1,4 @@
-# 演習 21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差
+# 演習 21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差
 
 特に断らない限り、条件は ThermalPlant の C = 1000 J/K、G = 10 W/K、TEnv = 293.15 K、Q = 500 W、T0 = 293.15 K。数値は `src/Python/figures/fig_thermal_plant_euler.py` の出力と `data/thermal-plant-euler/` の CSV に合わせてある。FMU の値は CI の記録（run 42459071712、OpenModelica 1.27.2）で、このページの計算は FMU を動かさない。
 
@@ -8,7 +8,7 @@ Q = 100 W、TEnv = 293.15 K の定常温度と、時定数 `C/G` を求めよ。
 
 ## 問題2 最初の 1 刻み
 
-刻み 10 s の陽的 Euler で、最初の 1 刻み後の温度を求めよ。同じ時刻の解析解との差も答えよ。どちらが先に進んでいるか。
+刻み 10 s の陽 Euler で、最初の 1 刻み後の温度を求めよ。同じ時刻の解析解との差も答えよ。どちらが先に進んでいるか。
 
 ## 問題3 刻みと誤差
 
@@ -33,7 +33,7 @@ C = 1000 J/K、G = 10 W/K、T0 = 293.15 K、TEnv = 300 K、Q = 50 W の 100 s �
 
 ## 発展問題 許容誤差から刻みを決める
 
-ThermalPlant の FMU の最大差を 0.1 K 以内にしたい。陽的 Euler で許される刻みの上限は約何 s か。刻み 1 s の値 0.092355 K と 1 次の関係から手計算で見積もり、`tolerance_step` の出力と比べよ。CVODE に替えると、この制約はどう変わるか。
+ThermalPlant の FMU の最大差を 0.1 K 以内にしたい。陽 Euler で許される刻みの上限は約何 s か。刻み 1 s の値 0.092355 K と 1 次の関係から手計算で見積もり、`tolerance_step` の出力と比べよ。CVODE に替えると、この制約はどう変わるか。
 
 ### ヒント
 
