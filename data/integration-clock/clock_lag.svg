@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Lag behind a real-time schedule (synthetic costs)</title>
+<desc>Lag of a paced loop against the wall-clock schedule, 0 to 600 s of simulation time. A single 25 s stall leaves a lag of 15 s and then 5 s before it is caught up. Work that takes 12 s per 10 s step falls further behind by 2 s every step. The dashed line is the 10 s age limit of the PID.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="308.46" x2="698" y2="308.46" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="312.46" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="262.92" x2="698" y2="262.92" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="266.92" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="217.38" x2="698" y2="217.38" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="221.38" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="171.85" x2="698" y2="171.85" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="175.85" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">80</text>
+<line x1="78" y1="126.31" x2="698" y2="126.31" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="130.31" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="78" y1="80.77" x2="698" y2="80.77" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="84.77" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">120</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">100</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">200</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">300</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">400</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">500</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">600</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,354.00 99.86,354.00 109.79,354.00 119.73,354.00 129.67,354.00 139.60,354.00 149.54,354.00 159.47,354.00 169.41,354.00 179.35,354.00 189.28,354.00 199.22,354.00 209.15,354.00 219.09,354.00 229.03,354.00 238.96,354.00 248.90,354.00 258.83,354.00 268.77,354.00 278.71,354.00 288.64,354.00 298.58,319.85 308.51,342.62 318.45,354.00 328.38,354.00 338.32,354.00 348.26,354.00 358.19,354.00 368.13,354.00 378.06,354.00 388.00,354.00 397.94,354.00 407.87,354.00 417.81,354.00 427.74,354.00 437.68,354.00 447.62,354.00 457.55,354.00 467.49,354.00 477.42,354.00 487.36,354.00 497.29,354.00 507.23,354.00 517.17,354.00 527.10,354.00 537.04,354.00 546.97,354.00 556.91,354.00 566.85,354.00 576.78,354.00 586.72,354.00 596.65,354.00 606.59,354.00 616.53,354.00 626.46,354.00 636.40,354.00 646.33,354.00 656.27,354.00 666.21,354.00 676.14,354.00 686.08,354.00" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,354.00 99.86,349.45 109.79,344.89 119.73,340.34 129.67,335.78 139.60,331.23 149.54,326.68 159.47,322.12 169.41,317.57 179.35,313.02 189.28,308.46 199.22,303.91 209.15,299.35 219.09,294.80 229.03,290.25 238.96,285.69 248.90,281.14 258.83,276.58 268.77,272.03 278.71,267.48 288.64,262.92 298.58,258.37 308.51,253.82 318.45,249.26 328.38,244.71 338.32,240.15 348.26,235.60 358.19,231.05 368.13,226.49 378.06,221.94 388.00,217.38 397.94,212.83 407.87,208.28 417.81,203.72 427.74,199.17 437.68,194.62 447.62,190.06 457.55,185.51 467.49,180.95 477.42,176.40 487.36,171.85 497.29,167.29 507.23,162.74 517.17,158.18 527.10,153.63 537.04,149.08 546.97,144.52 556.91,139.97 566.85,135.42 576.78,130.86 586.72,126.31 596.65,121.75 606.59,117.20 616.53,112.65 626.46,108.09 636.40,103.54 646.33,98.98 656.27,94.43 666.21,89.88 676.14,85.32 686.08,80.77" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="331.23" x2="698" y2="331.23" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="331.23" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">age limit 10 s</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">one 25 s stall at 200 s</text>
+<line x1="273" y1="24" x2="291" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="297" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">12 s of work per 10 s step</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">simulation time (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">lag (s)</text>
+</svg>

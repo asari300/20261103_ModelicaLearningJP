@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S064 book-p7-ch32 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S064 book-p7-ch32">
+
+<section class="slide" id="S01">
+  <span class="tag">S064 · 2026-12-02 · 本編 P7</span>
+  <h1>32 章を、シミュレーション時刻と壁時計と信号の年齢を区別する章に組み直した</h1>
+  <p class="lead">閉ループを熱 FMU・変換・PID に分け、既存の記録（360 行、10 s 刻み）の数字で時計の違いを示した</p>
+  <div class="big">年齢 10 s の測定は <b>82.0 W</b>、11 s の測定は <b>0.0 W</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P7 の 32 章の分と、01 章の地図</h1>
+  <ul>
+    <li>本文を 12 から 14 の H2 に。<code>thermal_closed_loop.svg</code> を埋め込み、読み方と時刻の違いを書く</li>
+    <li>演習 32 を 6 問と発展 1 問に。marimo ノートと図解 HTML・Excalidraw を 1 組。図のモジュールは 1 本</li>
+    <li>01 章の章の地図に 08・32・36 章を足し、「作業中」の記述を直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>36 章と重ならず、新しい数値は既存のデータだけ</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>36 章との役割</td><td>1 刻みの前進オイラーと厳密更新の差はリンクだけ</td><td>数値例 6 と重複させない</td></tr>
+    <tr><td>図のモジュール</td><td><code>fig_integration_clock.py</code> を作る</td><td>記録の数字と遅れの例を <code>CLAIMS</code> で守る</td></tr>
+    <tr><td>遅れの例</td><td>偽の時計で <code>wait_until</code> を回す。仮定の条件と明記</td><td>実機の遅れの測定ではない</td></tr>
+    <tr><td><code>.mo</code></td><td>置かない（<code># no-mo:</code>）</td><td>閉ループは Python と FMU で、Modelica の実行は CI の記録を引くだけ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>記録と遅れの数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>記録</td><td>360 行、10 s 刻み、3600 s。最後の刻みは 3590 s に始まる</td></tr>
+    <tr><td>最初の指令</td><td>0.2×4.0 + 0.0005×40 = 0.82、82.0 W。PID の再実行は 360 行で差 0</td></tr>
+    <tr><td>停止 25 s の後の遅れ</td><td>15、5、0 s（仮定の条件）</td></tr>
+    <tr><td>1 刻み 12 s の計算</td><td>60 s の刻みで 12 s になり上限 10 s を超える。600 s で 120 s</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>時刻と年齢の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="doStep が時刻を進め、遅れが年齢になり、PID が受け付けるか 0 W を返す流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="132" text-anchor="middle">doStep で時刻が進む</text>
+    <line class="svg-line" x1="230" y1="125" x2="310" y2="125"/>
+    <rect class="svg-box" x="310" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="132" text-anchor="middle">遅れが年齢になる</text>
+    <line class="svg-line" x1="510" y1="125" x2="570" y2="125"/>
+    <rect class="svg-box-accent" x="570" y="90" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="132" text-anchor="middle">10 s 超なら 0 W</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>演習 01 の問題 5 の評価基準が、01 章の表の変更で古くなった（持ち分外）</li>
+    <li>36 章の「OpenModelica 生成 FMU の比較は未実行」は、S016 の CI で実行済み</li>
+    <li>CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
