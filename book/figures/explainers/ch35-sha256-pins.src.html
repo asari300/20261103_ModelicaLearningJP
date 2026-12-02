@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>SHA-256 の一致が言えること</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.tight th, .tight td { padding-inline: .5rem; }
+.tight td:first-child, .tight th:first-child { white-space: nowrap; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</p>
+    <h1>ハッシュの一致が言うのは「同じバイト列」まで。作者と安全は別の話</h1>
+    <p class="lead">FMU を配る側と受け取る側が SHA-256 を比べると、バイト列の同一性が確かめられる。誰が作ったか、安全か、期待値が正しいかは、署名と、期待値を受け取る経路の信頼で決まる。数は手元の Python の計算で、署名の検証は未実行。</p>
+  </header>
+
+  <section>
+    <p class="ve-label caps">照合の流れ</p>
+    <h2>期待値を別の経路で受け取り、計算値と比べる</h2>
+    <figure id="fig-flow">
+      <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 408" aria-label="照合の流れ。1 配る側が FMU の ZIP を渡し、SHA-256 の期待値を別の経路で渡す。2 受け取る側が ZIP のバイト列から hashlib で計算値を作る。3 計算値と期待値を比べる。4 一致すれば同じバイト列と言える。作者と安全は言えない。一致しなければ使わない。">
+      <rect class="ve-slot is-on" x="20" y="12" width="280" height="76" rx="6"/>
+      <text class="ve-tag key" x="160" y="36" text-anchor="middle">① 配る側</text>
+      <text class="ve-axis-t" x="160" y="58">FMU の ZIP を渡す</text>
+      <text class="ve-axis-t" x="160" y="78">期待値は別の経路で渡す</text>
+      <rect class="ve-slot" x="20" y="108" width="280" height="64" rx="6"/>
+      <text class="ve-tag key" x="160" y="132" text-anchor="middle">② 受け取る側</text>
+      <text class="ve-axis-t" x="160" y="156">hashlib で計算値を作る</text>
+      <rect class="ve-slot" x="20" y="192" width="280" height="64" rx="6"/>
+      <text class="ve-tag key" x="160" y="216" text-anchor="middle">③ 比べる</text>
+      <text class="ve-axis-t" x="160" y="240">計算値 と 期待値</text>
+      <rect class="ve-slot" x="20" y="276" width="130" height="120" rx="6"/>
+      <text class="ve-tag key" x="85" y="300" text-anchor="middle">④ 一致</text>
+      <text class="ve-axis-t" x="85" y="324">同じバイト列</text>
+      <text class="ve-axis-t" x="85" y="344">作者と安全は</text>
+      <text class="ve-axis-t" x="85" y="364">言えない</text>
+      <rect class="ve-slot" x="170" y="276" width="130" height="120" rx="6"/>
+      <text class="ve-tag key" x="235" y="300" text-anchor="middle">④ 不一致</text>
+      <text class="ve-axis-t" x="235" y="324">使わない</text>
+      <text class="ve-axis-t" x="235" y="344">取り直して</text>
+      <text class="ve-axis-t" x="235" y="364">出どころを見る</text>
+      <g class="ve-dim"><path class="ln" d="M160 88V108M156 102l4 6 4-6M160 172V192M156 186l4 6 4-6M85 256V276M81 270l4 6 4-6M235 256V276M231 270l4 6 4-6"/></g>
+      </svg></div>
+      <figcaption><span class="fig-n"></span>期待値が ZIP と同じ経路で届くなら、確かめられるのは転送の破損までである。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="ve-label caps">言えること、言えないこと</p>
+    <h2>一致から言えるのは 1 つだけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>問い</th><th>一致から</th></tr></thead>
+      <tbody>
+        <tr><td>同じバイト列か</td><td>言える</td></tr>
+        <tr><td>誰が作ったか</td><td>言えない（署名の話）</td></tr>
+        <tr><td>安全か</td><td>言えない</td></tr>
+        <tr><td>期待値は正しいか</td><td>言えない（経路の話）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">数値例 1</p>
+    <h2>1 バイトを変えると、256 ビットのうち 139 が変わる</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>入力</th><th>先頭 8</th><th>差</th></tr></thead>
+      <tbody>
+        <tr><td>Feedthrough.fmu</td><td>70ea46e5</td><td>0</td></tr>
+        <tr><td>Feedthrough.fmt</td><td>d172b6fe</td><td>139</td></tr>
+        <tr><td>1 ビット反転 120 通り</td><td>-</td><td>108〜148</td></tr>
+      </tbody>
+    </table></div>
+    <p>差は 256 ビットのうち違うビット数。120 通りの平均は 127.5。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">数値例 2</p>
+    <h2>中身が同じでも、ZIP を作り直すと別のハッシュ</h2>
+    <div class="ve-table tight"><table>
+      <thead><tr><th>ZIP</th><th>更新時刻</th><th>中身</th><th>ZIP 全体</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>00:00:00</td><td>4aa03ad9</td><td>96d6a784</td></tr>
+        <tr><td>B</td><td>00:00:02</td><td>4aa03ad9</td><td>6be6fe07</td></tr>
+      </tbody>
+    </table></div>
+    <p>178 バイトのうち違うのは 2 バイト（時刻の欄）。<code>build_ssp.py:98</code> の <code>ZipFile.write</code> は元ファイルの更新時刻を入れるので、時刻が変われば <code>.ssp</code> のバイトも変わる。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">このリポジトリの固定</p>
+    <h2>ハッシュ、指紋、タグで、確かめる強さが違う</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>対象</th><th>固定と手段</th></tr></thead>
+      <tbody>
+        <tr><td>参照 FMU・SSP</td><td>SHA-256 3 つを <code>hashlib</code> で</td></tr>
+        <tr><td>mise の道具</td><td>56 件（8 道具）を <code>--locked</code> で</td></tr>
+        <tr><td>CI の deb・Rumoca</td><td>SHA-256 を <code>sha256sum -c</code> で</td></tr>
+        <tr><td>OpenModelica の鍵</td><td>指紋 2 本を <code>gpg</code> と比較</td></tr>
+        <tr><td>Actions</td><td>主版のタグ。実行ごとに解決</td></tr>
+        <tr><td>manifest</td><td>追跡ファイルを <code>verify</code> で</td></tr>
+      </tbody>
+    </table></div>
+    <p>Rust の <code>stable</code> にチェックサムは無い。Actions に完全なコミット SHA で固定したものは無い。</p>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>計算は手元、取得と照合は CI の記録、署名は未実行</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>内容</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>ハッシュの計算、図、固定の数</td><td>実行した（手元、Python の標準ライブラリ）</td></tr>
+        <tr><td>参照 FMU・SSP の取得と照合</td><td>CI で実行（<code>fmi</code> ジョブ、run 46887221268）</td></tr>
+        <tr><td>GitHub の digest との一致</td><td>読んだ（メタデータ、2026-12-03）</td></tr>
+        <tr><td>署名の検証</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>同じ中身でも、入れ物のハッシュは別</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch35-sha256-pins-diagram.svg" width="1008" height="638" alt="左に 1 つの中身。右に 2 つの ZIP。更新時刻が違う 2 つの ZIP は、中身のハッシュが同じで、ZIP 全体のハッシュが違う。その下に、一致から言えること（同じバイト列）と言えないこと（作者、安全、期待値の正しさ）。">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch35-sha256-pins.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/35-fmu-distribution.md">FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a>。演習: <a href="../../exercises/35-fmu-distribution.md">演習 35</a>。ノート: <code>src/marimo/ch35_sha256_example.py</code>。数値は本文と <code>src/Python/figures/fig_sha256_example.py</code> の出力、CI の記録に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

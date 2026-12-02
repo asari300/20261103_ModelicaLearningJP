@@ -1,20 +1,135 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FMUの流通と再現可能性</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>FMUの流通と再現可能性</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">実物を入手できる経路</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：FMUの規格、成果物、実行環境と知財を切り分ける。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>FMI はモデル交換と協調シミュレーションのための標準インターフェースを定義する。[11] FMU を受け取れたことは実行成功、正確性、安全性、完全な秘密保護を意味しない。</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  モデル --&gt; エクスポータ --&gt; FMU
-  FMU --&gt; 検査 --&gt; 実行器
-  FMU --&gt; ハッシュ照合
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">FMU に入るものと、配るときの注意</a></li><li><a href="#slide-4">このリポジトリの配り方</a></li><li><a href="#slide-5">数値例 1: 1 バイトを変える</a></li><li><a href="#slide-6">数値例 2: 中身が同じでも、入れ物が違えば別のハッシュ</a></li><li><a href="#slide-7">構成図</a></li><li><a href="#slide-8">このリポジトリの固定</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>SHA-256 の一致が言えること（内容が同じ）と言えないこと（誰が作ったか、安全か）を分けられる。</li>
+<li>1 バイトの変更と ZIP の作り直しで、ハッシュがどう変わるかを説明できる。</li>
+<li>このリポジトリの固定（ハッシュ・指紋・版）を、何を何で確かめるかで言える。</li>
+</ul>
+<p>前提は <a href="20-fmi.html">20</a>・<a href="24-ssp.html">24</a>、道具は <a href="02-environment.html">02</a>。時間は 45 分。実設備には接続せず、手元で FMU を取得しない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>SHA-256 は任意の長さのバイト列から 256 ビット（16 進で 64 文字）のダイジェストを作る。NIST の FIPS 180-4 はダイジェストを、作った後にメッセージが変わったかの検出に使うと定める [270]。一致して言えるのは、バイト列がダイジェストを作ったときと同じことだけである。</p>
+<p>言えないことは 3 つ。誰が作ったか、安全か、期待値が正しいか。期待値も差し替えられるなら、一致に意味は無い【筆者の整理】。作者の確認は署名と、期待値を受け取る経路の信頼の話で、この章は扱わない。</p>
+</section><section class="slide" id="slide-3" aria-label="FMU に入るものと、配るときの注意"><h2>FMU に入るものと、配るときの注意</h2><p>FMU は ZIP で、<code>modelDescription.xml</code>、<code>binaries/&lt;プラットフォーム&gt;/</code> の共有ライブラリ、任意の <code>sources/</code>・<code>resources/</code>・<code>documentation/</code> を持つ（<a href="20-fmi.html">20</a>、<a href="21-fmu-export.html">21</a>）。FMI 2.0.5 は次を定める [271]。</p>
+<ul>
+<li>実装はソースかバイナリの少なくとも 1 つ。バイナリは <code>win64</code>・<code>linux64</code> などの名前の下に置く。</li>
+<li>外部の資源に依存するなら <code>documentation/externalDependencies.{txt|html}</code> に書く。ライセンスの文は <code>documentation/licenses/</code> に置ける。</li>
+<li>実行時ライブラリを許諾で同梱できないときは、受け取る側が置く。</li>
+</ul>
+<p>配る側はどの OS と CPU のバイナリを入れるか、ソースを入れるか、第三者のライブラリと許諾の文をどこに書くかを決める。可否は許諾の原文を読む。</p>
+</section><section class="slide" id="slide-4" aria-label="このリポジトリの配り方"><h2>このリポジトリの配り方</h2><p>参照 FMU は入れず、取得して SHA-256 を照合する。<code>scripts/fetch_reference_fmu.py</code> は、Reference FMUs v0.0.42 の ZIP（b6b4a195…）、SSP 2.0 の ZIP、その中の <code>2.0/Feedthrough.fmu</code>（97efc93d…）の期待値を持ち（<code>fetch_reference_fmu.py:17</code>）、違えば <code>ValueError</code> にする（<code>fetch_reference_fmu.py:23</code>）。</p>
+<p><code>THIRD_PARTY_NOTICES.md</code> は、取得した FMU と、SSP に格納した FMU を、元の条件を確認せずに再配布しないとする。<code>LICENSE</code>（Apache-2.0）は所有者が書いたものだけに当たる（ADR-0005）。</p>
+<p>GitHub の API が v0.0.42 の資産に返す digest は、ZIP の期待値と一致した（2026-12-03、メタデータのみ。資産は取得していない）[272]。ただし同じ配布元の値で、署名ではない。期待値を最初に得た経路は記録から読めなかった【未確認】。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 1: 1 バイトを変える"><h2>数値例 1: 1 バイトを変える</h2><p><code>Feedthrough.fmu</code>（文字列、15 バイト）の SHA-256 は 70ea46e5…。最後の <code>u</code> を <code>t</code> にする（0x75 と 0x74、1 ビットの差）と d172b6fe… で、256 ビットのうち 139 が変わる。1 ビットずつ反転した 120 通りでも、変わるのは 108〜148、平均 127.5 で、半分に近い。入力が近くても、ハッシュは近くならない。<code>printf 'Feedthrough.fmu' | sha256sum</code> も同じ値で、<code>echo</code> は改行を足すので変わる。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 2: 中身が同じでも、入れ物が違えば別のハッシュ"><h2>数値例 2: 中身が同じでも、入れ物が違えば別のハッシュ</h2><p>1 つのファイル（<code>modelDescription.xml</code>、非圧縮）だけの ZIP を、更新時刻 00:00:00 と 00:00:02 の 2 通りで作る。178 バイトのうち違うのは 2 か所（時刻の欄）。中身の SHA-256（4aa03ad9…）は同じで、ZIP の SHA-256 は 96d6a784… と 6be6fe07… になる。ZIP は各エントリに更新時刻を持つ [273]。</p>
+<p><code>build_ssp.py</code> は <code>ZipFile.write</code> で元ファイルの更新時刻を ZIP に入れる（<code>build_ssp.py:98</code>）。小さなファイルで試すと、時刻が同じならバイトも同じで、変えれば変わった（手元で実行）。照合するのは ZIP 全体か、中の各ファイルかを決める。</p>
+</section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  Maker[&quot;配る側: FMU の ZIP&quot;] --&gt;|&quot;バイト列&quot;| Recv[&quot;受け取る側&quot;]
+  Maker --&gt;|&quot;SHA-256 を別の経路で&quot;| Exp[&quot;期待値&quot;]
+  Recv --&gt;|&quot;hashlib で計算&quot;| Got[&quot;計算値&quot;]
+  Exp --&gt; Cmp{&quot;一致&quot;}
+  Got --&gt; Cmp
+  Cmp --&gt;|&quot;する&quot;| Same[&quot;同じバイト列。作者と安全は言えない&quot;]
+  Cmp --&gt;|&quot;しない&quot;| Stop[&quot;使わない&quot;]
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>ファイル照合は SHA-256 の digest が一致するかで確認する。ハッシュ一致は同一性の確認であり、発行者の真正性は署名と鍵検証が別途必要。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>配布元と規格版、ME/CS、CPU、OS、依存 DLL、物性と著作権条件を記録し、<code>sha256sum sample.fmu</code> とマニフェストで照合する。信頼境界内のサンドボックスで入力範囲と結果を試す。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>ロード失敗は FMI バージョン、実行形式、ABI、依存 DLL と外部物性ファイルを切り分ける。ライブラリの FMU 可否をエクスポータの一般機能だけで断言しない。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>ハッシュが一致すれば作者の認証もできるか。</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/35-fmu-distribution.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>できない。信頼した署名鍵または別経路で認証した digest が必要。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>Reference FMUs 以外の配布物の条件や各例のFMU書出しは未確認。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-10" aria-label="実物を入手できる経路"><h2>実物を入手できる経路</h2><p>Modelica Association の Reference FMUs は試験・デバッグ用の手書き FMU 群で、公式 README の latest release から ZIP を入手できる。[29] これは Modelica から生成した HVAC モデルとは限らない。まず配布ページで固定リリース、ライセンス、FMI 版、ME/CS、対応アーキテクチャを確認する。ZIP を検査し、信頼した別経路の digest または署名と照合してから、OS/ABI の合う実行器で lifecycle と基準出力を試す。動作環境・外部資源・派生 FMU の再配布条件は個別に確認する。ソース非同梱のバイナリにも解析・推定される可能性があり完全な IP 保護ではない。</p>
-</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[11] https://fmi-standard.org — FMI</p>
-<p>[29] https://raw.githubusercontent.com/modelica/Reference-FMUs/main/README.md — Reference FMUs README</p>
+<p>期待値が ZIP と同じ経路で届くなら、確かめられるのは転送の破損までである。</p>
+</section><section class="slide" id="slide-8" aria-label="このリポジトリの固定"><h2>このリポジトリの固定</h2><table>
+<thead>
+<tr>
+<th>対象</th>
+<th>固定するもの</th>
+<th>確かめる手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参照 FMU・SSP の ZIP</td>
+<td>SHA-256 3 つ</td>
+<td>取得のたびに <code>hashlib</code></td>
+</tr>
+<tr>
+<td>mise の道具</td>
+<td>配布物の SHA-256 56 件（8 道具）</td>
+<td><code>mise install --locked</code></td>
+</tr>
+<tr>
+<td>CI の deb・Rumoca</td>
+<td>SHA-256</td>
+<td><code>sha256sum -c</code></td>
+</tr>
+<tr>
+<td>OpenModelica の apt 鍵</td>
+<td>主鍵の指紋 2 本</td>
+<td><code>gpg --show-keys</code> と比較</td>
+</tr>
+<tr>
+<td>GitHub Actions</td>
+<td>主版のタグ</td>
+<td>GitHub が実行ごとに解決</td>
+</tr>
+<tr>
+<td>転送 manifest</td>
+<td>追跡ファイルの SHA-256</td>
+<td><code>handoff.py verify</code></td>
+</tr>
+</tbody>
+</table>
+<p>mise の Rust は <code>stable</code> で、チェックサムが無い。指紋 5DE86CC0… と D229AF1C… は OpenModelica の告知と同じである [275]。Actions は完全なコミット SHA での固定が無く、GitHub の文書はその固定を勧める [274]。</p>
+<p>manifest は、<code>build</code> が追跡ファイルの SHA-256 を <code>handoff/manifest.json</code> に書き、<code>verify</code> が今のファイルと照合して、違う path を出す。変更は分かるが作者は言えない。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_sha256_example.py
+python3 -c &quot;import hashlib; print(hashlib.sha256(b'Feedthrough.fmu').hexdigest())&quot;
+python3 scripts/handoff.py verify
+</code></pre>
+<p>1 本目は図と CSV を作る。参照 FMU の取得（<code>scripts/fetch_reference_fmu.py</code>）は手元で動かさない。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/sha256-example/sha256_example.svg" alt="1 バイトを変えたときの SHA-256 の差と、同じ中身の 2 つの ZIP のハッシュ" /></p>
+<p>左は 256 ビットの格子で、塗ったマスが変わったビット。右は、中身のハッシュが同じで ZIP のハッシュが違う 2 つ。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数値例 1・2、図、固定の数</td>
+<td>実行した（手元、標準ライブラリ）</td>
+<td>図のモジュール（S089）</td>
+</tr>
+<tr>
+<td>参照 FMU・SSP の取得と照合</td>
+<td>CI で実行（既存の記録）</td>
+<td>run 46887221268 の <code>fmi</code> ジョブ</td>
+</tr>
+<tr>
+<td>GitHub の digest との一致</td>
+<td>読んだ（API のメタデータ）</td>
+<td>2026-12-03</td>
+</tr>
+<tr>
+<td>署名の検証、発行元の確認</td>
+<td>未実行</td>
+<td>このリポジトリは行っていない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li><code>SHA-256 mismatch</code>: 取得の途切れ、版の違い、上流の差し替え。取り直しても違えば使わない（壊れたキャッシュは取り直す。<code>tests/test_tooling.py</code>）。</li>
+<li>同じ中身で <code>.ssp</code> のハッシュが違う: ZIP の更新時刻。確認: <code>python3 -m zipfile -l two.ssp</code>。</li>
+<li>ハッシュが合うのに実行できない: 同一性しか見ていない。<code>binaries/</code> の OS と CPU、依存ライブラリを確かめる（<a href="20-fmi.html">20</a>）。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/35-fmu-distribution.md">演習 35</a> の 5 問と発展 1 問。</p>
+<p>図解は <a href="../../book/figures/explainers/ch35-sha256-pins.html">ch35-sha256-pins.html</a>。ノートは <code>src/marimo/ch35_sha256_example.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>一致は「同じバイト列」を言う。作者・安全・期待値の正しさは別。</li>
+<li>ZIP の作り直しでハッシュは変わる。何を照合するかを決める。</li>
+<li>このリポジトリの固定は、ハッシュ・指紋・タグで強さが違う。署名の検証は未実行。</li>
+</ul>
+<p>次は <a href="36-integrated-hvac.html">36 統合</a>。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-03 UTC。【未確認】: FIPS 180-4 は要旨のみ。Reference FMUs の署名の有無。法的な可否は扱わない。</li>
+<li>[270] <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">https://csrc.nist.gov/pubs/fips/180-4/upd1/final</a></li>
+<li>[271] <a href="https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc">https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc</a></li>
+<li>[272] <a href="https://api.github.com/repos/modelica/Reference-FMUs/releases/tags/v0.0.42">https://api.github.com/repos/modelica/Reference-FMUs/releases/tags/v0.0.42</a></li>
+<li>[273] <a href="https://docs.python.org/3/library/zipfile.html">https://docs.python.org/3/library/zipfile.html</a></li>
+<li>[274] <a href="https://docs.github.com/en/actions/reference/security/secure-use">https://docs.github.com/en/actions/reference/security/secure-use</a></li>
+<li>[275] <a href="https://openmodelica.org/news/january-27-2026-new-gpg-key/">https://openmodelica.org/news/january-27-2026-new-gpg-key/</a></li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="34-ip-cases.html">前の章</a> <a href="36-integrated-hvac.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

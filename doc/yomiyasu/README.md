@@ -64,3 +64,4 @@
 | [S085-ch23](2026-12-02-S085-ch23.md) | `book/chapters/23-rust.md`、`book/exercises/23-rust.md` | 6 件（演習 2、章 2、ノート 1、図解 1。読点を外した 1 件と、drop の訳語をそろえた 5 件） |
 | [S084-ch26](2026-12-02-S084-ch26.md) | `book/chapters/26-openfoam.md`、`book/exercises/26-openfoam.md` | 6 件（章 2、演習 4。読点を外した 6 件） |
 | [S087-ch24](2026-12-02-S087-ch24.md) | `book/chapters/24-ssp.md`、`book/exercises/24-ssp.md` | 18 件（章 5、演習 3、図解・ノート・Excalidraw 8、読点 2。「入り口」を「エントリ」にそろえた 16 件と読点を外した 2 件） |
+| [S089-ch35](2026-12-03-S089-ch35.md) | `book/chapters/35-fmu-distribution.md`、`book/exercises/35-fmu-distribution.md` | 5 件（章 3、演習 2。読点を外した 5 件） |
