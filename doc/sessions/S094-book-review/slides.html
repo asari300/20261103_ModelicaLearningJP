@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S094 book-review — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S094 book-review">
+
+<section class="slide" id="S01">
+  <span class="tag">S094 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>本編 36 章の全体の読み取りレビュー</h1>
+  <p class="lead">数値の誤りは見つからず、弱いのは「守る仕組み」だった</p>
+  <div class="big">高 <b>0</b> · 中 <b>3</b> · 低 <b>9</b>。試験の改変 14 件のうち、落ちたのは <b>8</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>読むだけ、報告を 1 枚</h1>
+  <ul>
+    <li>2026-11-26〜12-03 に組み直した 36 章・演習・図のモジュール・ノート・図解・試験・CI の追加分を、main a86f2e0 で読む</li>
+    <li>本文・コード・試験・設定は直さない。確かめるための変更は戻す</li>
+    <li>S093 が直す点と、wave1b・wave2 の既知の判断待ちは数えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>中の 3 件</h1>
+  <table>
+    <tr><th>ID</th><th>何が起きるか</th><th>確かめ</th></tr>
+    <tr><td>M1</td><td><code>run_modelica</code> は途中で止まった omc の結果も成功にする。CI の STRICT の step が緑になりうる</td><td>実 omc 1 回と代役</td></tr>
+    <tr><td>M2</td><td><code>CLAIMS</code> は本文を連結して数字を探すだけ。表の 1 か所を変えても落ちない（61 % の数字は 2 回以上ある）</td><td>改変 5 件</td></tr>
+    <tr><td>M3</td><td>10 章 <code>:90</code> の「10 倍」は 1000 倍。演習 10 の解答と食い違う</td><td>手計算</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験の実効性</span>
+  <h1>わざと 1 か所変えた 14 件</h1>
+  <div class="cols-2">
+    <div class="card">
+      <h2>落ちた 8</h2>
+      <ul>
+        <li>固有の数字を変えた（129.7）</li>
+        <li>章のひな型・リンク・コマンド・版・件数の表</li>
+        <li><code>.mo</code> の式の数、データのバイト</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>落ちなかった 6</h2>
+      <ul>
+        <li>表の 1 つの数字（別の場所に同じ数字がある）</li>
+        <li>34 章の件数（1 桁の数字ばかり）</li>
+        <li>ノートの手書きの数字、<code>.mo</code> のパラメータ（CI が守る）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">確かめたこと</span>
+  <h1>問題の無かったもの</h1>
+  <ul>
+    <li><code>build_figures.py --check</code>: 23 モジュール・120 ファイル・差分 0・誤り 0</li>
+    <li>05・08・09・10・15・25・26・28・32・33・36 章の表と手計算・再計算が一致</li>
+    <li>章をまたぐ定数（10・28・33 の C・G・外気、09・11・13 の配管）は一致。36 章の別の室は、記号表に単位がある</li>
+    <li><code>RECORDED</code> 90 件の run ID は、すべて引用先のファイルにある</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>直す順の案</h1>
+  <ol>
+    <li>M1: <code>run_modelica</code> に終了時刻と <code>resultFile</code> の検査</li>
+    <li>M3・L1: 10 章 <code>:90</code> と演習 10 の解答 5</li>
+    <li>M2: <code>CLAIMS</code> を行ごとの文字列に。34・20・10 章から</li>
+    <li>L2・L6・L7: 30・31 章の「最後の記録」ほか</li>
+    <li>L9: ESI の deb の個数の検査</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
