@@ -4,7 +4,10 @@ marimo が要るので core の群には置かない（core は skip を失敗�
 scripts/marimo_check.sh が .venv-marimo の Python で動かす（CI の marimo ジョブと openmodelica ジョブの最後の step）。
 代役の omc は tests/test_marimo_common.py のもの。実 omc は使わない。
 """
+import inspect
 import os
+import re
+import runpy
 import stat
 import subprocess
 import sys
@@ -35,6 +38,39 @@ class StrictNotebookTest(unittest.TestCase):
     def test_strict_notebook_fails_when_omc_stops_early(self):
         done = self.run_notebook(FAKE_LAST='2.5', FAKE_FAILED_RECORD='1')
         self.assertNotEqual(done.returncode, 0, done.stdout + done.stderr)
+
+
+class MarkdownIndentTest(unittest.TestCase):
+    """mo.md に渡す文字列で、見出し・箇条書き・番号つきの行が 4 空白以上字下げされたまま残らないこと（S101）。
+
+    f-string に複数行の値（箇条書きなど）を埋めると、marimo が行う cleandoc の後に字下げが残り、
+    見出しが生の `###` で出る・箇条書きが入れ子になる。表の行（`|`）は字下げされていても描画されるので見ない。
+    """
+    BAD = re.compile(r'^ {4,}(#{1,6} |[-*] |\d+\. )')
+
+    def test_no_notebook_leaves_indented_heading_or_list_lines(self):
+        import marimo as mo
+        seen = []
+        real = mo.md
+        mo.md = lambda text, *a, **k: (seen.append(text), real(text, *a, **k))[1]
+        found = []
+        try:
+            for path in sorted((ROOT / 'src/marimo').glob('ch*.py')):
+                seen.clear()
+                sys.path.insert(0, str(path.parent))
+                try:
+                    runpy.run_path(str(path), run_name='__main__')
+                except SystemExit:
+                    pass
+                finally:
+                    sys.path.remove(str(path.parent))
+                for text in seen:
+                    for line in inspect.cleandoc(text).split('\n'):
+                        if self.BAD.match(line):
+                            found.append(f'{path.name}: {line.strip()[:60]}')
+        finally:
+            mo.md = real
+        self.assertEqual(found, [])
 
 
 if __name__ == '__main__':

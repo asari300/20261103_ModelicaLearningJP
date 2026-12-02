@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S101 marimo の描画の確認 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S101 marimo の描画の確認">
+
+<section class="slide" id="S01">
+  <span class="tag">S101 · 2026-12-03</span>
+  <h1>marimo の 36 本を、実際に描画して見た</h1>
+  <p class="lead">誰も見ていなかった notebook の画面を、書き出しと <code>marimo run</code> で確かめた。</p>
+  <div class="big">36 本すべて書き出せた。直したのは<b>見出しと箇条書きが生で出る不具合 3 本</b>。</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">やったこと</span>
+  <h1>2 つの方法で確かめた</h1>
+  <ul>
+    <li>静的な HTML に書き出し、Chromium（幅 1280）で全体を撮る。画像 32 枚を開いて見た。</li>
+    <li><code>marimo run</code>（127.0.0.1 だけ）を 1 本ずつ起動し、10 本を操作した。</li>
+    <li>書き出す前後の omc の呼び出しを、代役のスクリプトで数えた。</li>
+    <li>書き出した HTML のネットワーク要求を数えた。</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>書き出しと目視</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36/36</span><span class="l">書き出し成功</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">例外・壊れた画像</span></div>
+    <div class="kpi"><span class="n">24</span><span class="l">本は画像を見た</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">本は DOM の検査だけ</span></div>
+  </div>
+  <p>目視していない 12 本は 07・11・13・15・18・23・24・28・32・33・34・35 章。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">対話</span>
+  <h1>操作した 10 本</h1>
+  <table>
+    <tr><th>章</th><th>操作</th><th>結果</th></tr>
+    <tr><td>05</td><td>ボタン</td><td>omc 1 回。2.72e-06 V、記録 2.72e-6 V と一致</td></tr>
+    <tr><td>08</td><td>ボタン</td><td>omc 2 回。1.19e-05 m・0.000358 K、記録と一致</td></tr>
+    <tr><td>09</td><td>ボタン</td><td>omc 1 回。14.6235 kg/s、差 0.008%</td></tr>
+    <tr><td>10</td><td>ボタン</td><td>omc 1 回。切替 127 回、292.650〜293.650 K</td></tr>
+    <tr><td>12・16・21・25・29・35</td><td>スライダー・選択</td><td>6 本とも表示が変わった</td></tr>
+  </table>
+  <p>開いただけでは omc は動かない。動いたのは 02・19 章の <code>omc --version</code> の各 1 回だけ。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">不具合と直し</span>
+  <h1>字下げに頼った Markdown が崩れた</h1>
+  <table>
+    <tr><th>章</th><th>直す前</th><th>直した後</th></tr>
+    <tr><td>03</td><td>見出しが生の <code>###</code>、式の一覧が生の <code>- `...`</code></td><td>見出し・表・箇条書きが描画</td></tr>
+    <tr><td>04</td><td><code>connect</code> の一覧が入れ子の箇条書き</td><td>平らな箇条書き</td></tr>
+    <tr><td>20</td><td>呼び出しの番号つき一覧と ZIP の一覧が入れ子</td><td>平らな一覧</td></tr>
+  </table>
+  <p>原因: f-string に複数行の値を埋めると、cleandoc の後に 4 空白が残る。<code>MarkdownIndentTest</code> を足し、直す前の 3 本で落ちることを確かめた。</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">約束と実態</span>
+  <h1>書き出した HTML は CDN を読む</h1>
+  <ul>
+    <li>1 ファイル 252 件の要求のうち 251 件が <code>cdn.jsdelivr.net</code>。他のホストは 0。</li>
+    <li>ネットワークが無いと開けない。コミットはしていないので影響なし。</li>
+    <li><code>marimo run</code> / <code>edit</code> は README のとおり動く。<code>__marimo__/</code> を <code>.gitignore</code> に足した。</li>
+    <li><code>marimo run</code> では、本文・演習・図解への相対リンク 7 本が 404（05 章）。直していない。</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li><code>marimo run</code> の相対リンクの 404（既定: 直さない）</li>
+    <li>書き出した HTML のコミット・オフライン化（既定: しない）</li>
+    <li>目視していない 12 本（既定: 見ない）</li>
+    <li>02・03・04・06・07 章で図が 2 回出る（既定: 直さない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

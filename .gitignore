@@ -28,3 +28,6 @@ log/local/
 
 # 図解の描画検査の出力（scripts/explainers.sh check。S054）
 .explainers-out/
+
+# marimo edit / run が notebook の隣に作るセッションの控え（S101）
+__marimo__/
