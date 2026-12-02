@@ -23,7 +23,7 @@
 
 ## ライブラリとツール選定
 
-11. [Buildings](chapters/11-buildings.md)
+11. [Buildings：熱輸送と依存の読み方](chapters/11-buildings.md)
 12. [IBPSA](chapters/12-ibpsa.md)
 13. [AixLib](chapters/13-aixlib.md)
 14. [ClaRa](chapters/14-clara.md)

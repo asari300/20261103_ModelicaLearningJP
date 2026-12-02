@@ -1,19 +1,233 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buildings：建物設備と制御</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Buildings：建物設備と制御</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">公式 SimpleHouse を読む</a></li><li><a href="#slide-11">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：建物設備と制御</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：HVACモデルを選び、配布版と開発版の依存宣言を区別する。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>Buildings は建物、地域エネルギー、蓄熱、制御を扱う。EnergyPlus との Spawn 結合も提供する。[1] README が挙げる安定配布 14.0.0 と、取得時点の開発ブランチ package.mo に書かれた 15.0.0／Modelica 4.1.0 は別物である。[1][18]</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  屋外条件 --&gt; 外皮 --&gt; 室温
-  空調制御 --&gt; 熱源 --&gt; 室温
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buildings：熱輸送・配管の遅れ・依存の読み方</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Buildings：熱輸送・配管の遅れ・依存の読み方</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">原理: 熱輸送と輸送遅れ</a></li><li><a href="#slide-4">式の導出と単位の確認</a></li><li><a href="#slide-5">数値例</a></li><li><a href="#slide-6">依存を読む: package.mo の uses</a></li><li><a href="#slide-7">構成図</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">SimpleHouse の CI の記録を読む</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通基盤と依存</a></li><li><a href="13-aixlib.html">AixLib：建物から地区へ</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ選定と比較</a></li><li><a href="17-other-domains.html">化学と多分野のライブラリ</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 共シミュレーションと刻み</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus TCPとレジスタ</a></li><li><a href="30-bacnet.html">30 BACnetと優先度</a></li><li><a href="31-knx.html">31 KNX group addressとDPT</a></li><li><a href="32-integration.html">32 FMU・制御・通信の分離</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>熱輸送 <code>Q = m_dot*cp*dT</code> を保存則から導き、単位が W になることを確かめられる。</li>
+<li>配管の輸送遅れ <code>tau = rho*A*L/m_dot</code> を、流量を変えて計算し、完全混合の近似との違いを数値で示せる。</li>
+<li><code>package.mo</code> の <code>uses</code> から依存する MSL の版を読み、SimpleHouse の CI の記録を、何が実行され何が実行されていないかと分けて説明できる。</li>
+</ul>
+<p>前提は <a href="09-fluid-media.html">09</a> の配管と流量、<a href="10-building-thermal.html">10</a> の熱容量。時間は 90 分。次は <a href="12-ibpsa.html">12</a>。</p>
+</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>Modelica Buildings Library は、建物のエネルギーと制御系の動的モデルを集めた無償のオープンソースのライブラリで、空調機器・蓄熱・制御・伝熱・多ゾーンの空気の流れなどを含む [1]。EnergyPlus との実行時の結合（Spawn of EnergyPlus）も README に書かれているが、本章では扱わない。ライセンスは 3-clause BSD [62]。</p>
+<p>本章が扱う版は、CI が commit まで固定している v12.1.0（2025-05-29 のリリース）[62]。2026-12-02 に取得した README の現行の案内は 14.0.0（2026-10-05）、開発ブランチの <code>package.mo</code> は 15.0.0 で、どちらも別の版である [1][18]。IBPSA ライブラリとの関係は <a href="12-ibpsa.html">12</a> で扱う。</p>
+<p>手元では Buildings を取得も実行もしない。SimpleHouse の結果は CI の記録だけを読む。</p>
+</section><section class="slide" id="slide-3" aria-label="原理: 熱輸送と輸送遅れ"><h2>原理: 熱輸送と輸送遅れ</h2><p>水が配管を流れると、熱は 2 つの形で運ばれる。1 つは流れが持つ熱の量である。入口と出口の温度差 dT と質量流量 m_dot から <code>Q = m_dot*cp*dT</code> が決まる。もう 1 つは輸送遅れで、入口の温度の変化は、水の塊が入口から出口まで動く時間 tau だけ遅れて出口に届く。</p>
+<p>どちらも質量流量 m_dot で決まる。流量が大きいほど運ぶ熱は増え、遅れは短くなる。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m_dot</td>
+<td>質量流量</td>
+<td>kg/s</td>
+</tr>
+<tr>
+<td>cp</td>
+<td>比熱</td>
+<td>J/(kg K)</td>
+</tr>
+<tr>
+<td>dT</td>
+<td>入口と出口の温度差</td>
+<td>K</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>運ばれる熱流</td>
+<td>W</td>
+</tr>
+<tr>
+<td>rho</td>
+<td>密度</td>
+<td>kg/m3</td>
+</tr>
+<tr>
+<td>A, L</td>
+<td>配管の断面積、長さ</td>
+<td>m2、m</td>
+</tr>
+<tr>
+<td>M</td>
+<td>配管が抱える水の質量 <code>rho*A*L</code></td>
+<td>kg</td>
+</tr>
+<tr>
+<td>tau</td>
+<td>輸送遅れ</td>
+<td>s</td>
+</tr>
+<tr>
+<td>n</td>
+<td>直列にした完全混合の体積の数</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-4" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
+<li>配管を 1 つの検査体積とし、定常・非圧縮・cp 一定、軸方向の熱伝導と壁への熱損失は無視する。入る熱流は <code>m_dot*cp*T_in</code>、出る熱流は <code>m_dot*cp*T_out</code> で、その差が水から取り去られる熱流 <code>Q = m_dot*cp*(T_in - T_out)</code>。</li>
+<li>単位は <code>kg/s * J/(kg K) * K = J/s = W</code>。</li>
+<li>配管が抱える水の質量は <code>M = rho*A*L</code>。これが流量 m_dot で入れ替わる時間が <code>tau = M/m_dot</code>。単位は <code>kg / (kg/s) = s</code>。流速 <code>v = m_dot/(rho*A)</code> を使うと <code>tau = L/v</code> に書き直せる。</li>
+<li>近似として、M を n 個に分け、各体積が完全に混ざるとして直列につなぐ。各体積の時定数は <code>tau/n</code>。入口が階段に変わったときの出口の上昇は <code>1 - exp(-x)*sum(x^k/k!, k=0..n-1)</code>、<code>x = n*t/tau</code>。n = 1 は <code>1 - exp(-t/tau)</code>。どの n でも平均の遅れは tau で、n を増やすほど階段（plug flow）に近づく。MSL の <code>DynamicPipe</code> は配管を nNodes 個の体積に分ける [66]。Buildings の <code>PlugFlowPipe</code> は遅れそのものを plug flow として扱う [63]。</li>
+</ol>
+</section><section class="slide" id="slide-5" aria-label="数値例"><h2>数値例</h2><p><strong>09 章の配管。</strong> L = 10 m、D = 0.05 m、rho = 995.586 kg/m3、cp = 4184 J/(kg K)、m_dot = 14.62 kg/s。断面積は 0.0019635 m2、配管の体積は 19.6 L、水の質量は M = 19.55 kg。遅れは <code>19.55/14.62 = 1.337 s</code>。流速 7.48 m/s から <code>L/v = 10/7.48 = 1.337 s</code> と同じになる。熱は 1 K あたり <code>14.62*4184 = 61.2 kW/K</code>、dT = 10 K なら 612 kW。</p>
+<p><strong>SimpleHouse の流量。</strong> 加熱の公称は 700 W、放熱器は入口 50 ℃・出口 40 ℃ で dT = 10 K。SimpleHouse は <code>mWat_flow_nominal = 700/10/4200</code> と書き [61]、0.01667 kg/s になる。4200 を使えば <code>0.01667*4200*10 = 700 W</code> で閉じる。同じ水の媒体は MSL の <code>ConstantPropertyLiquidWater</code>（cp = 4184）を拡張している [64] ので（cp = 4184 は MSL 4.0.0 で確認 [65]）、<code>0.01667*4184*10 = 697.3 W</code>。700 W を出すには dT = 10.04 K で、4200 と 4184 の差は 0.38 % である。</p>
+<p>妥当性は、Q が m_dot に比例し tau が m_dot に反比例することで確かめる。</p>
+</section><section class="slide" id="slide-6" aria-label="依存を読む: package.mo の uses"><h2>依存を読む: package.mo の uses</h2><p><code>package.mo</code> の先頭の注釈 <code>annotation(version=&quot;…&quot;, uses(Modelica(version=&quot;…&quot;)))</code> がそのライブラリの版と、依存する MSL の版の宣言である。</p>
+<ol>
+<li>取得した版の <code>Buildings/package.mo</code> を開き、<code>version</code> と <code>uses</code> を読む。</li>
+<li><code>uses</code> の MSL の版と、実行環境で読み込む MSL の版を照合する。</li>
+<li>合わなければ、翻訳ログの警告を読み、版を揃えるか、別の版の Buildings を選ぶ。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>取得した版</th>
+<th>version</th>
+<th>uses の MSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v12.1.0（CI の版）</td>
+<td>12.1.0</td>
+<td>4.0.0 [60]</td>
+</tr>
+<tr>
+<td>開発ブランチ（2026-12-02）</td>
+<td>15.0.0</td>
+<td>4.1.0 [18]</td>
+</tr>
+</tbody>
+</table>
+<p>12.1.1 以降は MSL 4.1.0 を使う（<code>src/Modelica/external/README.md</code> に OpenModelica のパッケージ索引の確認 2026-11-08 として記録）。CI の <code>buildings</code> ジョブは <code>loadModel(Modelica, {&quot;4.0.0&quot;})</code> で MSL 4.0.0 を指定し、v12.1.0 の <code>uses</code> と一致させた。<code>uses</code> は宣言であり、実際に読み込まれた版は翻訳ログで確かめる。</p>
+</section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  In[&quot;入口の水温 T_in&quot;] --&gt;|&quot;輸送遅れ tau&quot;| Pipe[&quot;配管 M = rho*A*L&quot;]
+  Pipe --&gt; Out[&quot;出口の水温 T_out&quot;]
+  Out --&gt;|&quot;Q = m_dot*cp*dT&quot;| Load[&quot;放熱器・負荷&quot;]
+  Flow[&quot;質量流量 m_dot&quot;] --&gt; Pipe
+  Flow --&gt; Load
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>室の簡易熱収支 C dT/dt = UA(Tout − T) + Q。C [J/K]、UA [W/K]、T [K]、Q [W]。実ライブラリの多ゾーン式の代替ではない。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>配布ページから版を固定し、ツールで Buildings/package.mo を開く。公式 Examples 内の小さな例を選んで実行し、温度と熱流を保存する。外部ライブラリは <a href="../../src/Modelica/external/README.md">隔離ディレクトリ</a> に扱い方を記載する。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>媒体の不足や初期化不良では、まず package の uses と翻訳ログ、外部バイナリ、単位を確認。Spawn は OS 向けバイナリを伴うため単なる package ロードだけでは足りない。[1]</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>外気が室温より低く Q=0 のとき、室温変化の符号を判定する。</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/11-buildings.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>C&gt;0、UA&gt;0 なら右辺は負で室温は低下する。時定数は C/UA [s]。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>公式例は 2026-11-08 に CI（OpenModelica 1.27.2、Buildings v12.1.0）で実行した（下の「公式 SimpleHouse を読む」）。手元の環境での実行は未実施。README のリリース版と開発版の宣言を混同しない。 情報確認日：2026-11-05 UTC（実行は 2026-11-08）。</p>
-</section><section class="slide" id="slide-10" aria-label="公式 SimpleHouse を読む"><h2>公式 SimpleHouse を読む</h2><p>公式 <code>Buildings.Examples.SimpleHouse</code> は水放熱器、空気ゾーン、壁熱容量、気象読込を含む。壁容量が短周期の熱流を平滑化し、放熱器が水からゾーンに熱を渡す。加熱能力の公称値は 700 W、空気と水は別媒体である。気象資源を含む外部依存のため最初のモデルロードと数値積分の成否を分ける。[1] <a href="../../src/Modelica/external/README.md">具体的な load/check/simulate スクリプト</a> は公式クラスを呼ぶ。CI（run 42466555449）で checkModel が成功し、1 日（86400 s、60 s 間隔）を 12 秒で実行した（Chicago の 1 月 1 日の気象、外気 −12.3〜−1.1 ℃）。室温は 19.84〜22.00 ℃ に収まり、暖房は 20〜22 ℃ のヒステリシスどおりに動いた（85 % の時間オン、切り替え 4 回、放熱器が出した熱 5.10e7 J に対し加熱器が入れた熱 5.17e7 J）。壁の熱容量は C ΔT = 1.403e7 J で、ポートの熱流の積分 1.405e7 J と 0.1 % 以内で一致した。運転を真似る前に入力気象、温度単位、初期条件を記録する。</p>
-</section><section class="slide" id="slide-11" aria-label="Sources"><h2>Sources</h2><p>[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings
-[18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo — Buildings package</p>
+<p>本章の式の流れを表す図で、Buildings のモデルの接続図ではない。質量流量 m_dot が遅れ tau と熱流 Q の両方を決める。SimpleHouse の水の回路は加熱器・ポンプ・放熱器・圧力境界で、配管を持たない [61]。したがって tau は SimpleHouse の結果には現れず、09 章の配管と同じ寸法を仮に使った算数である。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_pipe_heat_transport.py
+python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_book_figures -v
+</code></pre>
+<p>1 本目は <code>data/pipe-heat-transport/</code> の CSV と SVG を作り直す。手元で実行できるのは Python の計算だけである。SimpleHouse の実行の手順と基準は <a href="../../src/Modelica/external/README.md">外部ライブラリの README</a> にあり、CI の <code>buildings</code> ジョブが回す。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>流量を変えたときの配管（L = 10 m、D = 0.05 m）の値（Python の計算、手元で実行）。熱は dT = 10 K、cp = 4184 の場合。</p>
+<table>
+<thead>
+<tr>
+<th>m_dot kg/s</th>
+<th>v m/s</th>
+<th>Re</th>
+<th>tau s</th>
+<th>Q kW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14.62（09 章）</td>
+<td>7.48</td>
+<td>372354</td>
+<td>1.337</td>
+<td>611.8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.5116</td>
+<td>25465</td>
+<td>19.55</td>
+<td>41.84</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.05116</td>
+<td>2546</td>
+<td>195.5</td>
+<td>4.184</td>
+</tr>
+<tr>
+<td>0.01667（SimpleHouse の公称）</td>
+<td>0.008526</td>
+<td>424</td>
+<td>1173</td>
+<td>0.6973</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../data/pipe-heat-transport/outlet_step.svg" alt="入口を 20 ℃ から 30 ℃ に変えたときの出口の水温。階段、完全混合 1 個、5 個の比較" /></p>
+<p>横軸は時間 s、縦軸は出口の水温 ℃。青の階段（plug flow）は 1.337 s で立ち上がる。赤の破線（完全混合 1 個）は t = tau で上昇の 0.632 に届き、90 % には 3.08 s かかる。緑の点線（5 個）は t = tau で 0.560。n = 20 では 0.530 で、n を増やすと階段の途中の 0.5 に近づく。</p>
+<p><img src="../../data/pipe-heat-transport/delay_vs_flow.svg" alt="配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点" /></p>
+<p>横軸は質量流量 kg/s、縦軸は遅れ s。流量が小さいと遅れは急に長くなる。表の Re が 424 の行は層流で、2546 は 09 章の遷移域に近いが、遅れは質量の収支だけで決まり、摩擦の式には依らない。</p>
+</section><section class="slide" id="slide-10" aria-label="SimpleHouse の CI の記録を読む"><h2>SimpleHouse の CI の記録を読む</h2><p>実行した（CI、run 42466555449、2026-11-08、Buildings v12.1.0、OpenModelica 1.27.2）。手元では未実行。右の列の割り算は Python の算術で、Modelica の新しい結果ではない。</p>
+<table>
+<thead>
+<tr>
+<th>記録</th>
+<th>値</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>checkModel</td>
+<td>1247 式・1247 変数</td>
+<td>式と変数の数が等しい</td>
+</tr>
+<tr>
+<td>室温</td>
+<td>19.84〜22.00 ℃</td>
+<td>暖房の 20〜22 ℃ のヒステリシスの範囲</td>
+</tr>
+<tr>
+<td>暖房のオン時間</td>
+<td>85 %</td>
+<td>公称 700 W なら平均 595 W</td>
+</tr>
+<tr>
+<td>壁 C ΔT</td>
+<td>1.403e7 J（ポートの積分 1.405e7 J）</td>
+<td>C = 5e7 J/K なら壁の温度の上昇は 0.281 K</td>
+</tr>
+<tr>
+<td>放熱器 5.10e7 J、加熱器 5.17e7 J</td>
+<td>86400 s で割る</td>
+<td>平均 590 W と 598 W</td>
+</tr>
+</tbody>
+</table>
+<p>加熱器の 5.17e7 J から、700 W のオン率は 0.855 と読める。記録の 85 % との差は 0.5 ポイントで、丸めの範囲である。配管が無いので、輸送遅れの検証にはならない。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>症状: 熱流が約 0.4 % ずれる（697.3 W と 700 W）。原因: 比熱 4200 と 4184 の違い。確認: <code>python3 src/Python/figures/fig_pipe_heat_transport.py</code> の <code>house_q_msl</code>。</li>
+<li>症状: SimpleHouse の結果に配管の遅れを探しても見つからない。原因: 水の回路に配管が無い。確認: <code>SimpleHouse.mo</code> のインスタンス一覧 [61]。</li>
+<li>症状: ロード時に MSL の版の警告が出る。原因: <code>uses</code> の版と読み込んだ MSL の版の不一致。確認: <code>grep -n 'uses(Modelica' Buildings/package.mo</code> と <code>loadModel(Modelica, {&quot;4.0.0&quot;})</code>。</li>
+<li>症状: 放熱器の <code>Q_flow</code> が負で、放熱していないと読んでしまう。原因: Buildings の放熱器は出した熱の符号を反転する（暖房中は -700 W）。確認: <code>src/Modelica/external/README.md</code> の符号の約束。</li>
+<li>症状: 完全混合 1 個を遅れの代わりにして、出口が t = 0 から動く。原因: 平均の遅れは同じでも、立ち上がりの形が違う。確認: 上の図 1。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/11-buildings.md">演習 11</a> の「熱輸送」「SimpleHouse の流量」「輸送遅れ」「完全混合の近似」「uses の読み方」「CI の記録を読む」「誤りの指摘」の 7 問と、発展 1 問。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch11-pipe-heat-transport.html">ch11-pipe-heat-transport.html</a>。スライド・スライダー（流量・温度差・配管の長さ）をまとめたノートは <code>src/marimo/ch11_pipe_heat_transport.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>熱輸送 <code>m_dot*cp*dT</code> と輸送遅れ <code>rho*A*L/m_dot</code> はどちらも質量流量で決まる。</li>
+<li><code>uses</code> は依存の宣言で、CI は MSL 4.0.0 を指定して v12.1.0 と一致させた。読み込まれた版は翻訳ログで確かめる。</li>
+<li>SimpleHouse は CI の 1 日の記録で、水の回路に配管は無く、手元では実行していない。</li>
+</ul>
+<p>次は <a href="12-ibpsa.html">12</a> で、Buildings と共通の部品を持つ IBPSA ライブラリを扱う。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02 UTC。版は Buildings v12.1.0（commit 560c8e4337169b95d6570716784ff0bff5d7ad4e）、MSL 4.0.0、OpenModelica 1.27.2。</li>
+<li>水は非圧縮・cp 一定（MSL 4.0.0 の <code>Media/Water/package.mo:50</code> で 4184 を確認）。cp の温度・圧力による変化の大きさは【未確認】。4200 は SimpleHouse の流量を決める定数。</li>
+<li>輸送遅れは 1 次元の押し出し流れで、軸方向の熱伝導、壁の熱容量、壁からの熱損失を無視する。完全混合の直列が MSL の <code>DynamicPipe</code> の方程式と一致するかは確かめていない【未確認】。</li>
+<li>Buildings のファイルは、ページを取得して要約モデル経由で読んだ（要旨のみ）。SimpleHouse の水の回路の接続の順と放熱器の熱の式は【未確認】。</li>
+<li>[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md</li>
+<li>[18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo</li>
+<li>[60] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo</li>
+<li>[61] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Examples/SimpleHouse.mo</li>
+<li>[62] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md</li>
+<li>[63] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo</li>
+<li>[64] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Media/Water.mo</li>
+<li>[65] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo（ローカルの MSL 4.0.0 で確認）</li>
+<li>[66] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo（同上）</li>
+<li>CI の記録は <a href="../../doc/reports/STATUS.md">STATUS.md</a> と <a href="../../src/Modelica/external/README.md">外部ライブラリの README</a>。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="10-building-thermal.html">前の章</a> <a href="12-ibpsa.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Pipe outlet temperature after a 10 K inlet step</title>
+<desc>Water at 14.62 kg/s in a 10 m, 50 mm pipe, inlet 20 C to 30 C at t = 0. Plug flow gives the same step delayed by 1.337 s; one mixed volume gives a first order curve with time constant 1.337 s; five volumes in series lie between them.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="294.80" x2="698" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">22</text>
+<line x1="78" y1="235.60" x2="698" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">24</text>
+<line x1="78" y1="176.40" x2="698" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">26</text>
+<line x1="78" y1="117.20" x2="698" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">28</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="181.33" y1="354" x2="181.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="181.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="284.67" y1="354" x2="284.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="284.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="491.33" y1="354" x2="491.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="491.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="594.67" y1="354" x2="594.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="594.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<path d="M 78.00 354.00 H 216.14 V 58.00 H 698.00 V 58.00" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+<polyline points="78.00,354.00 83.17,343.13 88.33,332.67 93.50,322.58 98.67,312.87 103.83,303.51 109.00,294.50 114.17,285.82 119.33,277.46 124.50,269.40 129.67,261.64 134.83,254.16 140.00,246.96 145.17,240.03 150.33,233.34 155.50,226.91 160.67,220.71 165.83,214.73 171.00,208.98 176.17,203.44 181.33,198.10 186.50,192.96 191.67,188.00 196.83,183.23 202.00,178.63 207.17,174.20 212.33,169.94 217.50,165.83 222.67,161.87 227.83,158.06 233.00,154.38 238.17,150.85 243.33,147.44 248.50,144.15 253.67,140.99 258.83,137.95 264.00,135.01 269.17,132.18 274.33,129.46 279.50,126.84 284.67,124.31 289.83,121.88 295.00,119.53 300.17,117.27 305.33,115.10 310.50,113.00 315.67,110.98 320.83,109.04 326.00,107.16 331.17,105.36 336.33,103.62 341.50,101.94 346.67,100.33 351.83,98.78 357.00,97.28 362.17,95.84 367.33,94.45 372.50,93.11 377.67,91.82 382.83,90.58 388.00,89.39 393.17,88.23 398.33,87.12 403.50,86.05 408.67,85.02 413.83,84.03 419.00,83.08 424.17,82.16 429.33,81.27 434.50,80.41 439.67,79.59 444.83,78.80 450.00,78.04 455.17,77.30 460.33,76.59 465.50,75.91 470.67,75.25 475.83,74.62 481.00,74.01 486.17,73.42 491.33,72.85 496.50,72.31 501.67,71.78 506.83,71.28 512.00,70.79 517.17,70.32 522.33,69.87 527.50,69.43 532.67,69.01 537.83,68.61 543.00,68.22 548.17,67.84 553.33,67.48 558.50,67.14 563.67,66.80 568.83,66.48 574.00,66.17 579.17,65.87 584.33,65.58 589.50,65.30 594.67,65.03 599.83,64.77 605.00,64.52 610.17,64.28 615.33,64.05 620.50,63.83 625.67,63.62 630.83,63.41 636.00,63.21 641.17,63.02 646.33,62.84 651.50,62.66 656.67,62.49 661.83,62.32 667.00,62.16 672.17,62.01 677.33,61.86 682.50,61.72 687.67,61.59 692.83,61.45 698.00,61.33" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,354.00 83.17,354.00 88.33,353.99 93.50,353.91 98.67,353.69 103.83,353.18 109.00,352.25 114.17,350.76 119.33,348.56 124.50,345.55 129.67,341.66 134.83,336.85 140.00,331.11 145.17,324.46 150.33,316.96 155.50,308.68 160.67,299.71 165.83,290.16 171.00,280.14 176.17,269.76 181.33,259.12 186.50,248.35 191.67,237.54 196.83,226.79 202.00,216.17 207.17,205.77 212.33,195.65 217.50,185.85 222.67,176.43 227.83,167.41 233.00,158.83 238.17,150.69 243.33,143.01 248.50,135.79 253.67,129.03 258.83,122.73 264.00,116.86 269.17,111.43 274.33,106.41 279.50,101.78 284.67,97.52 289.83,93.62 295.00,90.06 300.17,86.80 305.33,83.84 310.50,81.15 315.67,78.71 320.83,76.50 326.00,74.51 331.17,72.71 336.33,71.09 341.50,69.64 346.67,68.34 351.83,67.17 357.00,66.13 362.17,65.19 367.33,64.36 372.50,63.62 377.67,62.96 382.83,62.37 388.00,61.85 393.17,61.39 398.33,60.98 403.50,60.62 408.67,60.30 413.83,60.02 419.00,59.77 424.17,59.55 429.33,59.36 434.50,59.19 439.67,59.04 444.83,58.91 450.00,58.79 455.17,58.69 460.33,58.60 465.50,58.52 470.67,58.46 475.83,58.40 481.00,58.35 486.17,58.30 491.33,58.26 496.50,58.23 501.67,58.20 506.83,58.17 512.00,58.15 517.17,58.13 522.33,58.11 527.50,58.10 532.67,58.08 537.83,58.07 543.00,58.06 548.17,58.05 553.33,58.05 558.50,58.04 563.67,58.03 568.83,58.03 574.00,58.03 579.17,58.02 584.33,58.02 589.50,58.02 594.67,58.01 599.83,58.01 605.00,58.01 610.17,58.01 615.33,58.01 620.50,58.01 625.67,58.01 630.83,58.00 636.00,58.00 641.17,58.00 646.33,58.00 651.50,58.00 656.67,58.00 661.83,58.00 667.00,58.00 672.17,58.00 677.33,58.00 682.50,58.00 687.67,58.00 692.83,58.00 698.00,58.00" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">plug flow (delay only)</text>
+<line x1="266" y1="24" x2="284" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="290" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">1 mixed volume</text>
+<line x1="398" y1="24" x2="416" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="422" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">5 mixed volumes</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">outlet temperature (C)</text>
+</svg>
