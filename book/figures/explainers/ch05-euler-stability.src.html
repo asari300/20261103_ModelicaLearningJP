@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>刻みと誤差、陽 Euler の安定の限界</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--text); }
+.dot.ok { fill: var(--ok); }
+.dot.bad { fill: var(--risk); }
+.dot.edge { fill: none; stroke: var(--accent); stroke-width: 3; }
+.zone-ok { stroke: var(--ok); stroke-width: 10; stroke-linecap: butt; fill: none; }
+.zone-bad { stroke: var(--risk); stroke-width: 10; stroke-linecap: butt; stroke-dasharray: 6 3; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">05 ODE・DAEと数値計算：刻み・誤差・安定</p>
+    <h1>刻みを小さくすれば誤差は dt に比例して減る。ただし陽 Euler は、dt が 2/|λ| を超えると発散する</h1>
+    <p class="lead">RC 回路（R = C = V = 1）の陽 Euler の最大誤差は、dt = 0.02 s で 0.00371 V、0.01 s で 0.00185 V と、刻みにほぼ比例する。一方 <code>der(x)=-1000*x</code> は、dt が 0.002 s 未満でないと増幅率の大きさが 1 を超えて発散する。どちらも Python の計算で、OpenModelica の結果ではない。</p>
+  </header>
+
+  <figure id="fig-stability">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 250" aria-label="der(x)=-1000*x の陽 Euler の刻み dt の軸（0 から 0.003 s）。0 から 0.002 s は安定で、増幅率は dt が 0.0005、0.001、0.0015 s で 0.5、0、-0.5。0.002 s は限界で -1。0.0025 と 0.003 s は発散し、-1.5 と -2。">
+      <text class="ve-tag" x="20" y="24">増幅率 g = 1 - 1000 dt</text>
+      <path class="zone-ok" d="M20 42H207"/>
+      <path class="zone-bad" d="M207 42H300"/>
+      <path class="guide" d="M207 32V160"/>
+      <text class="ve-tag" x="20" y="70">安定 0 &lt; dt &lt; 0.002</text>
+      <text class="ve-tag risk" x="214" y="70">発散 &gt; 0.002</text>
+      <circle class="dot ok" cx="67" cy="120" r="6"/>
+      <circle class="dot ok" cx="113" cy="120" r="6"/>
+      <circle class="dot ok" cx="160" cy="120" r="6"/>
+      <circle class="dot edge" cx="207" cy="120" r="6"/>
+      <circle class="dot bad" cx="253" cy="120" r="6"/>
+      <circle class="dot bad" cx="300" cy="120" r="6"/>
+      <text class="ve-tag" x="67" y="146" text-anchor="middle">0.5</text>
+      <text class="ve-tag" x="113" y="146" text-anchor="middle">0</text>
+      <text class="ve-tag" x="160" y="146" text-anchor="middle">-0.5</text>
+      <text class="ve-tag key" x="207" y="170" text-anchor="middle">-1</text>
+      <text class="ve-tag risk" x="253" y="146" text-anchor="middle">-1.5</text>
+      <text class="ve-tag risk" x="300" y="146" text-anchor="middle">-2</text>
+      <path class="ve-axis" d="M20 190H300"/>
+      <text class="ve-tag" x="20" y="208" text-anchor="middle">0</text>
+      <text class="ve-tag" x="113" y="208" text-anchor="middle">0.001</text>
+      <text class="ve-tag" x="207" y="208" text-anchor="middle">0.002</text>
+      <text class="ve-tag" x="300" y="208" text-anchor="middle">0.003</text>
+      <text class="ve-tag" x="10" y="238">dt（s）。縮尺は 0.001 s = 93 px</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>丸が表の 6 行。dt = 0.002 s は増幅率 -1 で、符号を変えながら大きさ 1 のまま減らない。dt = 0.003 s は 10 ステップ（t = 0.03 s）で大きさが 1024 になる。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">刻みと誤差</p>
+    <h2>誤差は dt に比例し、刻みを半分にすれば誤差も約半分になる</h2>
+    <figure id="fig-error">
+      <div class="frame">
+        <ve-bars max="20" label="RC の陽 Euler の最大誤差。dt = 0.1 s で 19.2 mV、0.05 s で 9.39 mV、0.02 s で 3.71 mV、0.01 s で 1.85 mV、0.005 s で 0.922 mV、0.002 s で 0.368 mV"><ve-bar value="19.2">dt 0.1</ve-bar><ve-bar value="9.39">dt 0.05</ve-bar><ve-bar value="3.71" hot>dt 0.02</ve-bar><ve-bar value="1.85">dt 0.01</ve-bar><ve-bar value="0.922">dt 0.005</ve-bar><ve-bar value="0.368">dt 0.002</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>棒の値は最大誤差を mV で示したもの（0.00371 V = 3.71 mV）。導出した <code>dt/(2e)</code> に近く、隣の行との次数は 1.0 に近い。行数（計算量）は 251 から 501 へ 2 倍になる。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">dt = 0.02 s の速い方の増幅率（陽 Euler）</span><span class="val">-19<span class="unit">発散</span></span></div>
+      <div class="kpi"><span class="ve-label">同じ dt = 0.02 s の陰 Euler</span><span class="val">0.0476<span class="unit">減衰</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数値は、Python の計算と CI の記録だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>Euler の誤差 0.00371 V、増幅率の表、陰 Euler</td><td>Python の計算（手元で実行）。OpenModelica の結果ではない</td></tr>
+        <tr><td>OpenModelica の RC の最大差 2.72e-6 V</td><td>記録済みの値（CI、S012、run 42459071712）。ソルバと許容誤差は記録に無く【未確認】</td></tr>
+        <tr><td>誤差が dt に比例、安定の条件、index の定義</td><td>Wikipedia の 3 ページ（要約モデル経由）。一次の教科書は【未確認】</td></tr>
+        <tr><td>実機・実 FMU・実測</td><td>この章では扱わない</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>Euler の 1 ステップから、誤差と安定の 2 つの見方までを 1 枚の絵で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch05-euler-stability-diagram.svg" width="968" height="630" alt="状態から次の状態への Euler の 1 ステップと、刻みが決める誤差（dt に比例）と安定（dt が 2 を |λ| で割った値より小さいこと）の 2 つの図">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch05-euler-stability.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/05-numerics.md">ODE・DAEと数値計算</a>。演習: <a href="../../exercises/05.md">演習 05</a>。ノート: <code>src/marimo/ch05_euler_stability.py</code>。数値は本文と <code>src/Python/figures/fig_numerics.py</code> の出力に合わせ、ここでは新しい数値を作っていない（棒の単位だけ V から mV に直した）。</p>
+  </section>
+</main></body>
+</html>

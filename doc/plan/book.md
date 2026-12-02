@@ -281,7 +281,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 6. **既存の `data/` と `src/` は読むだけ**（`data/basics`・`data/hvac`・`data/fmi`・`data/thermal-native`、`src/Python/examples`・`controls`）。変える必要が出たら統合役に頼む（既存の試験が決定性を見ている: `tests/test_repro_capstone.py`、`tests/test_thermal_native_fmi.py`）。
 7. **結果の区分を書く。** 結果を述べる段落ごとに「実行した（手元 / CI の run ID）」「合成 fixture」「loopback」「未実行」のどれかを書く。Python の別実装の成功を、OpenModelica・FMU・CFD の成功と書かない。
 8. **実設備に接続する手順を書かない。** 通信はループバックとモックだけ。
-9. **日本語は yomiyasu の規則で書く**（`~/.agents/skills/yomiyasu`、2.5.0。補助動詞と形式名詞はひらがな、主述を合わせる、比喩を避ける）。書いた章に `python3 ~/.agents/skills/yomiyasu/scripts/yomiyasu_lint.py <file>` をかけ、候補を見直す。敬体 / 常体は、その章がいまの文体を保つ。
+9. **日本語は yomiyasu の規則で書く**（`~/.agents/skills/yomiyasu`、3.4.1。補助動詞と形式名詞はひらがな、主述を合わせる、比喩を避ける）。書いた章に `python3 ~/.agents/skills/yomiyasu/scripts/yomiyasu_lint.py <file>` をかけ、候補を見直す。敬体 / 常体は、その章がいまの文体を保つ。
 10. **Markdown**: 見出し・リスト・表・コードブロックの前後を空行にする。見出しの改名は自分の章の中だけ。他の章へのリンクは**ファイル名だけ**（`05-numerics.md`）で張り、他の章の見出しの `#` を使わない。
 11. **統合役への引き継ぎ**（6 節）を、パッケージごとに 1 ファイルで残す。共有ファイル（用語集・references.md・book/index.md・slides/・索引・計画・manifest・`tests/validation_groups.json`）に触らない。
 

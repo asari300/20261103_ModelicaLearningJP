@@ -125,7 +125,7 @@
 </tr>
 </tbody>
 </table>
-<p>合計（偏りと雑音の二乗和の平方根）が最小なのは 1500 s で 10.2 %。損失を無視する方式は、窓を選んでも 10 % 前後が限界。全点の当てはめ（次の例）は損失を含めるので、この偏りが無い。区分は Python の計算。</p>
+<p>合計（偏りと雑音の二乗和の平方根）が最小なのは 1500 s で 10.2 %。損失を無視する方式は窓を選んでも 10 % 前後が限界。全点の当てはめ（次の例）は損失を含めるので、この偏りが無い。区分は Python の計算。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 3: 1R1C の同定と不確かさ"><h2>数値例 3: 1R1C の同定と不確かさ</h2><p>37 点（600 s ごと、6 時間）の合成データ（種 33）に、導出 4 の最小二乗を当てる。雑音なしのデータでは、G と C が真値の 1e-6 以内で戻ることを <code>build</code> が確かめる。</p>
 <table>
 <thead>
@@ -168,9 +168,9 @@
 </tr>
 </tbody>
 </table>
-<p>残差の二乗平均平方根は 0.112 K で、雑音の標準偏差 0.115 K に近い。最大の残差は 0.206 K。1 回の「真値との差」は、その 1 組の雑音の結果で、不確かさそのものではない。1000 回の標準偏差が、この試験条件で期待できるばらつきを表す。1000 回の平均（G 100.02、C 1000096）は真値に近く、最小二乗に目立つ偏りは無い。</p>
+<p>残差の二乗平均平方根は 0.112 K で、雑音の標準偏差 0.115 K に近い。最大の残差は 0.206 K。1 回の「真値との差」は、その 1 組の雑音の結果で、不確かさそのものではない。1000 回の標準偏差がこの試験条件で期待できるばらつきを表す。1000 回の平均（G 100.02、C 1000096）は真値に近く、最小二乗に目立つ偏りは無い。</p>
 <p>表の丸めた値から手で計算すると、<code>G = 1500/(19.90 - 5) = 100.67</code>、<code>C = 9861 * 100.67 = 992718</code>。丸めのため 100.69・992891 と少し違う。区分は Python の計算で、合成データ。</p>
-</section><section class="slide" id="slide-7" aria-label="数値例 4: 感度"><h2>数値例 4: 感度</h2><p>規格化した感度 <code>S_p = p*dT/dp</code> は、<code>x = t/tau</code> として閉形式で出る。<code>S_G = -(Q/G)*(1 - exp(-x) - x*exp(-x))</code>、<code>S_C = -(Q/G)*x*exp(-x)</code>。両者の和は <code>-(T - Tout)</code>（G と C を同じ倍率で変えると x が変わらないため）で、<code>build</code> が確かめる。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 4: 感度"><h2>数値例 4: 感度</h2><p>規格化した感度 <code>S_p = p*dT/dp</code> は <code>x = t/tau</code> として閉形式で出る。<code>S_G = -(Q/G)*(1 - exp(-x) - x*exp(-x))</code>、<code>S_C = -(Q/G)*x*exp(-x)</code>。両者の和は <code>-(T - Tout)</code>（G と C を同じ倍率で変えると x が変わらないため）で、<code>build</code> が確かめる。</p>
 <table>
 <thead>
 <tr>
@@ -214,7 +214,7 @@
 </tbody>
 </table>
 <p>C の影響は t = tau で最大の -5.52 K（<code>-(Q/G)/e</code>）になり、定常では 0 に向かう。G の影響は単調に増え、定常で <code>-Q/G = -15</code> K。<strong>定常に近いデータは G を、立ち上がりのデータは C を決める</strong>。t = 10000 s で G を 10 % 増やしたときの低下は、線形近似で 0.40 K、G = 110 で再計算すると 0.38 K。</p>
-<p>有限差分は、中心差分 <code>(T(p(1+h)) - T(p(1-h)))/(2h)</code> と前進差分の相対誤差を、10000 s の S_G で比べる。</p>
+<p>有限差分は中心差分 <code>(T(p(1+h)) - T(p(1-h)))/(2h)</code> と前進差分の相対誤差を、10000 s の S_G で比べる。</p>
 <table>
 <thead>
 <tr>
@@ -309,9 +309,9 @@ python3 -m unittest discover -s tests -p test_controls_learning.py -v
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/33-validation.md">演習 33</a> の「誤差の伝播」「同定の読解」「感度」「保存則の残差」「誤りの指摘」と、発展問題「窓と全点の当てはめ」の 6 問。</p>
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch33-identification.html">ch33-identification.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch33_identification.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>利得の誤差は、最悪の和（10〜12 %）と二乗和（5.89 %）で別の値になり、どちらを言うかを書く。損失を無視した推定は窓の長さで偏る。</li>
+<li>利得の誤差は最悪の和（10〜12 %）と二乗和（5.89 %）で別の値になり、どちらを言うかを書く。損失を無視した推定は窓の長さで偏る。</li>
 <li>同定の「真値との差」と「ばらつき」は別。1000 回で G は 0.77 %、C は 1.18 %。感度が、どのデータがどのパラメータを決めるかを教える。</li>
-<li>保存則の残差は、大きな矛盾（損失の無視、G の 10 %）は見つけるが、雑音以下の誤りは見つけない。</li>
+<li>保存則の残差は大きな矛盾（損失の無視、G の 10 %）は見つけるが、雑音以下の誤りは見つけない。</li>
 </ul>
 <p>次は <a href="34-ip-cases.html">34 国内外の知財と公開事例</a> で、調べた事実の扱い方を見る。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
