@@ -1,22 +1,406 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica IDEとツールの系譜</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Modelica IDEとツールの系譜</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">構成と境界</a></li><li><a href="#slide-4">原理と単位</a></li><li><a href="#slide-5">手順と期待結果</a></li><li><a href="#slide-6">エラーと切り分け</a></li><li><a href="#slide-7">演習とヒント</a></li><li><a href="#slide-8">解答・評価基準</a></li><li><a href="#slide-9">制約と確認日</a></li><li><a href="#slide-10">製品とソルバを識別する比較手順</a></li><li><a href="#slide-11">供給元の公開情報に見る変化</a></li><li><a href="#slide-12">Sources</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><p>目標：言語、IDE、コンパイラ、実行器を混同しない。 前提：Modelica の基本式と単位。目安：45分。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>OMEdit は編集環境、Dymola や System Modeler 等は Modelica モデルを扱うツール群として比較する。JModelica と Modelon Impact は名前だけで同一製品・同一開発系譜と決めない。Modelica Association の一覧を一次調査起点とする。[12]</p>
-</section><section class="slide" id="slide-3" aria-label="構成と境界"><h2>構成と境界</h2><pre><code class="language-mermaid">flowchart LR
-  Modelicaソース --&gt; フロントエンド --&gt; 方程式
-  方程式 --&gt; ソルバ --&gt; 結果
-  方程式 --&gt; FMU
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19 Modelica とその周りの版の年表：自分の版はどこにあるか</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>19 Modelica とその周りの版の年表：自分の版はどこにあるか</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理</a></li><li><a href="#slide-3">年表 1: 言語仕様と MSL</a></li><li><a href="#slide-4">年表 2: FMI と SSP</a></li><li><a href="#slide-5">年表 3: OpenModelica と道具</a></li><li><a href="#slide-6">数値例 1: MSL の 4.0.0 と 4.1.0 の間</a></li><li><a href="#slide-7">数値例 2: FMI の 2.0 と 3.0、並行する 2 系列</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>この教材が使う版（OpenModelica 1.27.2、MSL 4.1.0、FMI 2.0、SSP 2.0）が、年表のどこにあるかを言える。</li>
+<li>2 つの行の年月から、間隔を月で数えられる。</li>
+<li>「配布元の一覧を読んだだけの版」と「CI で動かした版」を書き分けられる。</li>
+</ul>
+<p>前提は <a href="02-environment.html">02</a> の環境と <a href="07-msl.html">07</a> の MSL の版。時間は 40 分。次は <a href="20-fmi.html">20</a>。IDE の使い方は書かない。商用の道具の評価や比較もしない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>言語仕様、MSL、FMI、SSP は Modelica Association の成果で [280][282][283][284]、OpenModelica は Open Source Modelica Consortium の処理系 [287]。それぞれ別の速さで版を重ねるので、「Modelica の版」を 1 つの番号では言えない。</p>
+<p>年表の 1 行は版と年月（年だけの行もある）、出典、区分の 4 つ。年月は 2026-12-03 に配布元の一覧とリリースの一覧から写した。区分の「CI で実行」はこの教材の CI が動かした行で、そのほかは読んだだけ。間隔は <code>Δ = (Y2*12 + M2) - (Y1*12 + M1)</code> を月で数える。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y、M</td>
+<td>年、月</td>
+<td>年、月</td>
+</tr>
+<tr>
+<td>Δ</td>
+<td>2 つの行の間隔</td>
+<td>か月</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-3" aria-label="年表 1: 言語仕様と MSL"><h2>年表 1: 言語仕様と MSL</h2><p>仕様の一覧は年だけを載せる [280]。3.5 以降の月は GitHub のリリースの公開日 [281]。3.4 は一覧が 2017 年、リリースの公開日が 2019-05-10 で食い違うため、年は一覧に従った。この教材の本文が引く仕様は 3.6 で、3.7 が出ている。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>1997</td>
+<td>[280]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>2002</td>
+<td>[280]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>2007</td>
+<td>[280]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>2012</td>
+<td>[280]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>2017</td>
+<td>[280]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>2021-02</td>
+<td>[280][281]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>2023-03</td>
+<td>[280][281]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>2026-05</td>
+<td>[280][281]</td>
+<td>読んだだけ</td>
+</tr>
+</tbody>
+</table>
+<p>MSL の日付はリリース名に書かれたもの [282]。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.3.1</td>
+<td>1999-12</td>
+<td>[282]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>2008-03</td>
+<td>[282]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.2.3</td>
+<td>2019-01</td>
+<td>[282]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>4.0.0</td>
+<td>2020-06</td>
+<td>[282]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>4.1.0</td>
+<td>2025-05</td>
+<td>[282]</td>
+<td>CI で実行</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-4" aria-label="年表 2: FMI と SSP"><h2>年表 2: FMI と SSP</h2><p>FMI の日付は FMI の知らせの日付 [283]、SSP は SSP の知らせの日付 [284]。FMI 1.0 の日付は取得できず、載せていない【未確認】。この教材の熱 FMU の <code>fmiVersion</code> は <code>2.0</code> で、2.0.x のどれかは書かれない（<a href="20-fmi.html">20</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0</td>
+<td>2014-07</td>
+<td>[283]</td>
+<td>CI で実行</td>
+</tr>
+<tr>
+<td>1.0.1</td>
+<td>2017-07</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0.1</td>
+<td>2019-10</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0.2</td>
+<td>2020-12</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0.3</td>
+<td>2021-11</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>2022-05</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0.4</td>
+<td>2022-12</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.0.1</td>
+<td>2023-07</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0.5</td>
+<td>2024-11</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>3.0.2</td>
+<td>2024-11</td>
+<td>[283]</td>
+<td>読んだだけ</td>
+</tr>
+</tbody>
+</table>
+<p>SSP の 2.0 は ZIP の構造の検査だけを CI が動かし、SSP を読んで動かす道具は使っていない（<a href="24-ssp.html">24</a>）。2.0.1 は使っていない。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>2019-03</td>
+<td>[284]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.0.1</td>
+<td>2022-08</td>
+<td>[284]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>2024-12</td>
+<td>[284]</td>
+<td>CI で実行</td>
+</tr>
+<tr>
+<td>2.0.1</td>
+<td>2026-05</td>
+<td>[284]</td>
+<td>読んだだけ</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-5" aria-label="年表 3: OpenModelica と道具"><h2>年表 3: OpenModelica と道具</h2><p>OpenModelica の日付は GitHub のリリースの公開日 [285]。公式のダウンロードページは 2026-12-03 に最新を 1.27.1 と示すが [222]、リリースには 1.27.2（2026-10-30）があり、CI は 1.27.2 を入れた（<a href="02-environment.html">02</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.16.0</td>
+<td>2020-10</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.20.0</td>
+<td>2023-02</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.25.0</td>
+<td>2025-03</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.26.0</td>
+<td>2025-12</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.27.0</td>
+<td>2026-07</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.27.1</td>
+<td>2026-09</td>
+<td>[285]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>1.27.2</td>
+<td>2026-10</td>
+<td>[285]</td>
+<td>CI で実行</td>
+</tr>
+</tbody>
+</table>
+<p>OMEdit は OpenModelica の図式のモデル編集環境で、Qt で書かれている [286]。Dymola、Wolfram SystemModeler、Modelon Impact は協会の一覧で商用の環境に並ぶ [287]。JModelica は同じ一覧に無い。Modelon は Assimulo・PyFMI・FMI Library を GitHub へ移し、コンパイラと最適化機能の公開オープンソースの提供を終えるが、プラットフォームは学術と商用に提供し続けると書く [33]。JModelica と Modelon Impact の系譜は【未確認】。</p>
+<table>
+<thead>
+<tr>
+<th>版</th>
+<th>年月</th>
+<th>出典</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelon Impact</td>
+<td>2020-07</td>
+<td>[34]</td>
+<td>読んだだけ</td>
+</tr>
+<tr>
+<td>Rumoca v0.10.4</td>
+<td>2026-11</td>
+<td>[260]</td>
+<td>CI で実行</td>
+</tr>
+<tr>
+<td>Rumoca v0.11.0</td>
+<td>2026-11</td>
+<td>[260]</td>
+<td>読んだだけ</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-6" aria-label="数値例 1: MSL の 4.0.0 と 4.1.0 の間"><h2>数値例 1: MSL の 4.0.0 と 4.1.0 の間</h2><p><code>Δ = (2025*12 + 5) - (2020*12 + 6) = 59</code> で、59 か月（4 年 11 か月）。この教材の <code>uses</code> は 4.0.0 を要求し、CI が読み込んだのは 4.1.0（<a href="07-msl.html">07</a>）。年だけの行の間は月を数えず、範囲で書く（演習 2）。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 2: FMI の 2.0 と 3.0、並行する 2 系列"><h2>数値例 2: FMI の 2.0 と 3.0、並行する 2 系列</h2><p><code>Δ = (2022*12 + 5) - (2014*12 + 7) = 94</code> で、94 か月（7 年 10 か月）。3.0 の後に出た 2.0 系は 2.0.4 と 2.0.5 の 2 件で、2.0.5 と 3.0.2 は同じ 2024-11 に出ている（Δ = 0）。新しい系列が古い系列を置き換えたのではなく、2 つが並行して保守されている。</p>
+</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+  A[&quot;配布元の一覧とリリース&quot;] --&gt; B[&quot;ROWS 37 行&quot;]
+  B --&gt; C[&quot;timeline.csv と timeline.svg&quot;]
+  B --&gt; D[&quot;本文の年表&quot;]
+  E[&quot;omc --version&quot;] --&gt; F[&quot;自分の版を表で探す&quot;]
+  B --&gt; F
 </code></pre>
-<p>矢印は情報・エネルギーまたは作業の関係を示す。接続変数の符号と実装依存は別途確認する。</p>
-</section><section class="slide" id="slide-4" aria-label="原理と単位"><h2>原理と単位</h2><p>同じモデルでも誤差 |T1−T2| [K] は許容差・イベント処理・初期化に依存する。比較時は時刻と入力を揃える。</p>
-</section><section class="slide" id="slide-5" aria-label="手順と期待結果"><h2>手順と期待結果</h2><p>ツール名・固定版・OS・MSL版・ソルバ・許容差を記録し、同じ小さな例を翻訳、初期化、積分の順に評価する。</p>
-<p>期待結果は境界条件と版を記した再現可能な記録であり、この章の説明だけでは実行成功の証拠にならない。</p>
-</section><section class="slide" id="slide-6" aria-label="エラーと切り分け"><h2>エラーと切り分け</h2><p>GUI が起動してもモデルが翻訳・実行できるとは限らない。エラー段階を分けてログを保存。</p>
-</section><section class="slide" id="slide-7" aria-label="演習とヒント"><h2>演習とヒント</h2><p>旧来の IDE が読めることと新ツールで再現できることは同値か。</p>
-<p>ヒント：上の境界と式に戻り、何が既知でどの単位かを書き出す。演習一覧は <a href="../../book/exercises/19-ide-history.md">こちら</a>。</p>
-</section><section class="slide" id="slide-8" aria-label="解答・評価基準"><h2>解答・評価基準</h2><p>同値ではない。言語仕様、外部関数、ライブラリ版、ソルバ、結果を別々に評価する。</p>
-</section><section class="slide" id="slide-9" aria-label="制約と確認日"><h2>制約と確認日</h2><p>全製品の網羅的な年表は未確認。 情報確認日：2026-11-05 UTC。</p>
-</section><section class="slide" id="slide-10" aria-label="製品とソルバを識別する比較手順"><h2>製品とソルバを識別する比較手順</h2><p>OMEdit は OpenModelica の GUI、Dymola は商用 Modelica 環境、Wolfram System Modeler も別の Modelica ツールである。JModelica.org は旧プロジェクト、Modelon Impact は Modelon の製品であり、名称の連続性だけから現行サポート範囲を推定しない。確認時点の公式一覧と提供元に、製品版、OS、FMI 書出し方式、対応ライブラリ版を問い合わせ、同じ入力を用いて翻訳・初期化・積分のログを比較する。[12] 初出年や終了年は裏付けがないため未記入とする。</p>
-</section><section class="slide" id="slide-11" aria-label="供給元の公開情報に見る変化"><h2>供給元の公開情報に見る変化</h2><p>Modelon は JModelica.org のうち Assimulo・PyFMI・FMI Library を GitHub に移し、Modelica コンパイラと最適化機能などの公開オープンソース提供を終了すると説明する。同時にプラットフォーム自体は学術・商用利用向けに開発を続けると記載しており、プロジェクト全体の消滅と解釈しない。[33] Modelon の 2020 年決算報告書は Impact が 2020 年 7 月にリリースされたと記す。[34] これらは別製品・提供形態の事実であり、新旧ツール間の自動互換性を意味しない。JModelica の終了日付、他製品の初出年は未確認。</p>
-</section><section class="slide" id="slide-12" aria-label="Sources"><h2>Sources</h2><p>[12] https://modelica.org/libraries — Modelica libraries</p>
-<p>[33] https://www.modelon.com/open-source/ — Modelon open source
-[34] https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf — Modelon annual report</p>
+<p>37 行の表は図のモジュールにあり、本文の年表は 1 行ずつ同じ文字列で、試験が一致を確かめる。自分の版は表示された文字列を OpenModelica の行と照らす。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_timeline.py
+python3 scripts/build_figures.py --check
+omc --version
+</code></pre>
+<p>1 本目は <code>data/timeline/</code> に CSV 1 本と SVG 1 枚を作る。ネットワークは使わず、何も動かさない。3 本目は自分の環境の <code>omc</code> の版で、この教材では 1.27.2。無ければ <a href="02-environment.html">02</a>。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/timeline/timeline.svg" alt="年表。7 本の行に 37 行の版を置く。四角は CI で実行した 5 行、丸は読んだだけの 32 行" /></p>
+<p>横軸は年、1 本の行が 1 系列。右の点線は確認日。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>区分</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37 行の年月</td>
+<td>一次情報を読んだだけ（2026-12-03）</td>
+<td>[280]〜[285]、[34]、[260]</td>
+</tr>
+<tr>
+<td>図と月数</td>
+<td>実行した（手元、標準ライブラリ）</td>
+<td>図のモジュール（S090）</td>
+</tr>
+<tr>
+<td>「CI で実行」の 5 行</td>
+<td>CI で実行（既存の記録）</td>
+<td>OpenModelica は run 46892562086、FMI 2 は run 42457703276、SSP は run 46887221268、Rumoca は run 42466555449</td>
+</tr>
+<tr>
+<td>FMI 3 の FMU、SSP の実行器、新しい版での再実行</td>
+<td>未実行</td>
+<td>この教材に無い</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>年表に載っている版を、動く版と読んだ。一覧にあるのは配布元が公開した事実で、この教材が動かした印は区分の列だけ。</li>
+<li>要求した版と読み込まれた版を同じとした。MSL は 4.0.0 を要求して 4.1.0 が読み込まれた。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
+<li>公式ページの「最新」を信じた。OpenModelica は公式ページが 1.27.1、リリースが 1.27.2。確認: 2 つを見比べる。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/19-ide-history.md">演習 19</a> の 5 問（間隔、年だけの行、区分、誤り探し、確かめ方）と発展 1 問。図解は <a href="../../book/figures/explainers/ch19-timeline.html">ch19-timeline.html</a>、ノートは <code>src/marimo/ch19_timeline.py</code>。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>年表は 37 行で、CI で実行したのは 5 行。残りは読んだだけ。</li>
+<li>この教材の MSL は 59 か月、FMI の 2 と 3 は 94 か月離れ、2 系列は並行する。</li>
+<li>初出年と系譜の多くは【未確認】で、年表に入れていない。</li>
+</ul>
+<p>次は <a href="20-fmi.html">20 FMIとFMUの中身</a>。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-03 UTC。ページとリリースの一覧は本文を取得した。</li>
+<li>【未確認】で載せなかったもの: FMI 1.0、OpenModelica と Dymola の初出、OMEdit の初出、JModelica の終了日、JModelica と Modelon Impact の系譜。</li>
+<li>[33] Modelon open source。<a href="https://www.modelon.com/open-source/">https://www.modelon.com/open-source/</a>（本文を取得）。</li>
+<li>[34] Modelon の 2020 年の報告。<a href="https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf">https://www.modelon.com/wp-content/uploads/2021/03/Modelon-2020Q4-year-end-report.pdf</a>（PDF の文字を抽出。Impact は 2020 年 7 月）。</li>
+<li>[222] OpenModelica: Linux。<a href="https://openmodelica.org/download/download-linux/">https://openmodelica.org/download/download-linux/</a>（本文を取得）。</li>
+<li>[260] Rumoca のリリース。<a href="https://github.com/CogniPilot/rumoca/releases">https://github.com/CogniPilot/rumoca/releases</a>（本文を取得）。</li>
+<li>[280] 仕様の版の一覧。<a href="https://specification.modelica.org/">https://specification.modelica.org/</a>（本文を取得、年のみ）。</li>
+<li>[281] 仕様のリリース。<a href="https://github.com/modelica/ModelicaSpecification/releases">https://github.com/modelica/ModelicaSpecification/releases</a>（<code>gh api</code> で取得）。</li>
+<li>[282] MSL のリリース。<a href="https://github.com/modelica/ModelicaStandardLibrary/releases">https://github.com/modelica/ModelicaStandardLibrary/releases</a>（同上）。</li>
+<li>[283] FMI の知らせ。<a href="https://fmi-standard.org/news/">https://fmi-standard.org/news/</a>（本文を取得）。</li>
+<li>[284] SSP の知らせ。<a href="https://ssp-standard.org/news/">https://ssp-standard.org/news/</a>（本文を取得）。</li>
+<li>[285] OpenModelica のリリース。<a href="https://github.com/OpenModelica/OpenModelica/releases">https://github.com/OpenModelica/OpenModelica/releases</a>（<code>gh api</code> で取得）。</li>
+<li>[286] OMEdit の説明。<a href="https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html">https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html</a>（本文を取得）。</li>
+<li>[287] 道具の一覧。<a href="https://modelica.org/tools/">https://modelica.org/tools/</a>（本文を取得）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="18-fossee.html">前の章</a> <a href="20-fmi.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

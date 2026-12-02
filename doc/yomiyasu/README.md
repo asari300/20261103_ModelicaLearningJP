@@ -67,3 +67,4 @@
 | [S088-ch27](2026-12-03-S088-ch27.md) | `book/chapters/27-rumoca.md`、`book/exercises/27-rumoca.md` | 3 件（章 2、演習 1。読点を外した 2 件と、数え方の表記をそろえた 1 件） |
 | [S089-ch35](2026-12-03-S089-ch35.md) | `book/chapters/35-fmu-distribution.md`、`book/exercises/35-fmu-distribution.md` | 5 件（章 3、演習 2。読点を外した 5 件） |
 | [S091-ch18](2026-12-03-S091-ch18.md) | `book/chapters/18-fossee.md`、`book/exercises/18-fossee.md` | 14 件（章 13、演習 1。読点を外した 14 件） |
+| [S090-ch19](2026-12-03-S090-ch19.md) | `book/chapters/19-ide-history.md`、`book/exercises/19-ide-history.md` | 6 件（章 5、演習 1。読点を外した 5 件と、カタカナ語を言い換えた 1 件） |

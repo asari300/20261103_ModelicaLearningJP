@@ -32,6 +32,8 @@
 17. [他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える](chapters/17-other-domains.md)
 18. [FOSSEE：OpenModelica の公開資料と、この教材との併用](chapters/18-fossee.md)
 19. [IDEの変遷と選定](chapters/19-ide-history.md)
+18. [FOSSEEと教材資源](chapters/18-fossee.md)
+19. [Modelica とその周りの版の年表：自分の版はどこにあるか](chapters/19-ide-history.md)
 
 ## FMI・SSP・連成
 
