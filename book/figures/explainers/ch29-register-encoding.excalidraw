@@ -1,0 +1,488 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "ModelicaLearningJP",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 920,
+   "height": 40,
+   "text": "温度 21.5 ℃ は 1 語の PDU になり、2 つの枠で運ばれる",
+   "originalText": "温度 21.5 ℃ は 1 語の PDU になり、2 つの枠で運ばれる",
+   "fontSize": 28,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 40,
+   "y": 76,
+   "width": 920,
+   "height": 30,
+   "text": "保持レジスタ 0 番地、10 倍の符号付き 16 ビット、機能コード FC03",
+   "originalText": "保持レジスタ 0 番地、10 倍の符号付き 16 ビット、機能コード FC03",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#495057",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "b0",
+   "type": "rectangle",
+   "x": 40,
+   "y": 130,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b0_t",
+   "type": "text",
+   "x": 40,
+   "y": 144.2,
+   "width": 200,
+   "height": 61.599999999999994,
+   "text": "温度\n21.5 ℃",
+   "originalText": "温度\n21.5 ℃",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a0",
+   "type": "arrow",
+   "x": 252,
+   "y": 175,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b1",
+   "type": "rectangle",
+   "x": 290,
+   "y": 130,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b1_t",
+   "type": "text",
+   "x": 290,
+   "y": 144.2,
+   "width": 200,
+   "height": 61.599999999999994,
+   "text": "10 倍して丸める\nraw = 215",
+   "originalText": "10 倍して丸める\nraw = 215",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 502,
+   "y": 175,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b2",
+   "type": "rectangle",
+   "x": 540,
+   "y": 130,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b2_t",
+   "type": "text",
+   "x": 540,
+   "y": 144.2,
+   "width": 200,
+   "height": 61.599999999999994,
+   "text": "2 の補数の語\n0x00D7",
+   "originalText": "2 の補数の語\n0x00D7",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "x": 752,
+   "y": 175,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "b3",
+   "type": "rectangle",
+   "x": 790,
+   "y": 130,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "b3_t",
+   "type": "text",
+   "x": 790,
+   "y": 144.2,
+   "width": 200,
+   "height": 61.599999999999994,
+   "text": "応答の PDU\n03 02 00 D7",
+   "originalText": "応答の PDU\n03 02 00 D7",
+   "fontSize": 22,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a_tcp",
+   "type": "arrow",
+   "x": 890,
+   "y": 232,
+   "width": 630,
+   "height": 68,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -630,
+     68
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a_rtu",
+   "type": "arrow",
+   "x": 890,
+   "y": 232,
+   "width": 150,
+   "height": 68,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -150,
+     68
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "tcp",
+   "type": "rectangle",
+   "x": 40,
+   "y": 304,
+   "width": 440,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "tcp_t",
+   "type": "text",
+   "x": 40,
+   "y": 326.0,
+   "width": 440,
+   "height": 56.0,
+   "text": "TCP の枠（11 バイト、CRC なし）\n00 01 00 00 00 05 01 | 03 02 00 D7",
+   "originalText": "TCP の枠（11 バイト、CRC なし）\n00 01 00 00 00 05 01 | 03 02 00 D7",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1864ab",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "rtu",
+   "type": "rectangle",
+   "x": 520,
+   "y": 304,
+   "width": 440,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "rtu_t",
+   "type": "text",
+   "x": 520,
+   "y": 326.0,
+   "width": 440,
+   "height": 56.0,
+   "text": "RTU の枠（7 バイト）\n01 | 03 02 00 D7 | F8 1A",
+   "originalText": "RTU の枠（7 バイト）\n01 | 03 02 00 D7 | F8 1A",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#2b8a3e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "a_py",
+   "type": "arrow",
+   "x": 260,
+   "y": 416,
+   "width": 0,
+   "height": 36,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     36
+    ]
+   ],
+   "strokeColor": "#1971c2",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "a_rs",
+   "type": "arrow",
+   "x": 740,
+   "y": 416,
+   "width": 0,
+   "height": 36,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     36
+    ]
+   ],
+   "strokeColor": "#2f9e44",
+   "strokeWidth": 4,
+   "roughness": 0,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "id": "py",
+   "type": "rectangle",
+   "x": 40,
+   "y": 464,
+   "width": 440,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "py_t",
+   "type": "text",
+   "x": 40,
+   "y": 481.0,
+   "width": 440,
+   "height": 56.0,
+   "text": "Python: modbus_loopback.py\n127.0.0.1 の loopback（実ソケット）",
+   "originalText": "Python: modbus_loopback.py\n127.0.0.1 の loopback（実ソケット）",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "rs",
+   "type": "rectangle",
+   "x": 520,
+   "y": 464,
+   "width": 440,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "rs_t",
+   "type": "text",
+   "x": 520,
+   "y": 481.0,
+   "width": 440,
+   "height": 56.0,
+   "text": "Rust: esp32-modbus（no_std）\nCI の cargo test。実機は未実行",
+   "originalText": "Rust: esp32-modbus（no_std）\nCI の cargo test。実機は未実行",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e",
+   "roughness": 0,
+   "autoResize": false
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 40,
+   "y": 580,
+   "width": 920,
+   "height": 56,
+   "text": "float32 は 2 語で 4 通りの順序。21.5 を ABCD で書き、CDAB と読むと 2.36e-41\n0 に近く、通信が途切れたときの 0 と見分けにくい",
+   "originalText": "float32 は 2 語で 4 通りの順序。21.5 を ABCD で書き、CDAB と読むと 2.36e-41\n0 に近く、通信が途切れたときの 0 と見分けにくい",
+   "fontSize": 20,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "middle",
+   "strokeColor": "#c92a2a",
+   "roughness": 0,
+   "autoResize": false
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": null
+ },
+ "files": {}
+}
