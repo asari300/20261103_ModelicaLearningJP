@@ -1,6 +1,6 @@
 # yomiyasu の推敲記録
 
-日本語の文章を yomiyasu（`~/.agents/skills/yomiyasu`、2.5.0）で推敲したときの、直した箇所のビフォー/アフターを残す場所。
+日本語の文章を yomiyasu（`~/.agents/skills/yomiyasu`、3.4.1）で推敲したときの、直した箇所のビフォー/アフターを残す場所。
 
 ## 置き方
 
@@ -39,3 +39,4 @@
 | [S056-ch15](2026-12-02-S056-ch15.md) | `book/chapters/15-vclib.md`、`book/exercises/15-vclib.md` | 11 件（2 ファイル。読点を外した） |
 | [S057-ch28](2026-12-02-S057-ch28.md) | `book/chapters/28-controls.md`、`book/exercises/28-controls.md` | 5 件（2 ファイル。読点を外した 4 件と、根拠の無い 1 句） |
 | [S058-ch33](2026-12-02-S058-ch33.md) | `book/chapters/33-validation.md`、`book/exercises/33-validation.md` | 6 件（章だけ。読点を外した） |
+| [S059-ch05](2026-12-02-S059-ch05.md) | `book/chapters/05-numerics.md`、`book/exercises/05.md` | 12 件（章だけ。読点を外した 11 件と、太字の記号の外側のスペース 1 件） |
