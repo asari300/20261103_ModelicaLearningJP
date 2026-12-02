@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S079 book-p12-ch03 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S079 book-p12-ch03">
+
+<section class="slide" id="S01">
+  <span class="tag">S079 · 2026-12-02 · 本編 P12</span>
+  <h1>03 章を、宣言と方程式の数を数える章に組み直した</h1>
+  <p class="lead">実在の <code>package.mo</code> の model で、未知数と方程式を 1 つずつ数え、同数であることを示した。CI の checkModel の印字と一致する</p>
+  <div class="big">RC <b>1 と 1</b>、SpringMass <b>2 と 2</b>、connect は <b>7 本</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P12 のうち 03 章だけ</h1>
+  <ul>
+    <li>旧 03 章は式と単位を示し、独立例は「実行未確認」だった。未知数と方程式の数え方が無かった</li>
+    <li>クラスの種類、接頭辞、equation と algorithm、初期値、単位を、<code>package.mo</code> の抜粋で示した</li>
+    <li>02・04・06・07 章は触らない。04 章（接続）・06 章（設計）・07 章（MSL）は 1 文ずつの予告にとどめた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>図のモジュールは足さず、数え上げと試験を足した</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数の守り方</td><td><code>model_counts.py</code> と試験 9 件（core）</td><td>計画は図のモジュールを作らない。数は正規表現で足りる範囲なので、実在の <code>.mo</code> から数えて本文の表と照合</td></tr>
+    <tr><td>スニペット</td><td>実在のファイルから抜く（<code>RC</code>・<code>connect</code>）。説明用は <code>twice</code> だけ</td><td>判断 1 の既定で、説明用は「実行していない」と明記</td></tr>
+    <tr><td>ノート</td><td><code># no-mo:</code>（実行のセルを置かない）</td><td>同じモデルを 05・08 章のノートが CI の記録と照合している</td></tr>
+    <tr><td>字数</td><td>3989 字（上限 4000）</td><td>5774 字から削った。数値例は 2 つ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>4 つの model（未知数と方程式）</td><td>RC 1 と 1、SpringMass 2 と 2、HeatCapacity 1 と 1、RoomControl 2 と 2</td></tr>
+    <tr><td>RCComponents の connect</td><td>接続集合 2・2・3、式 7 本（電位の等号 4、flow の和 3）</td></tr>
+    <tr><td>CI の印字</td><td>RCComponents 全体は 23 の式と 23 の変数（run 46891730483）</td></tr>
+    <tr><td>区分</td><td>数えたのは手元の Python（正規表現）。印字は CI の既存の記録。説明用のスニペットは未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>数え方の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="宣言が未知数に、equation と connect が方程式になり、2 つの数を比べて同数なら checkModel が通る流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">宣言 → 未知数</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">同数か</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="230" height="70" rx="10"/>
+    <text class="svg-text-b" x="635" y="132" text-anchor="middle">equation と connect → 方程式</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 03 章の行、用語 5 語、出典 [180]〜[183] を足す（<code>P12.md</code>）。<code>test_book_shape.py</code> の <code>rebuilt</code> に '03' を足す</li>
+    <li>02・04・06・07 章の担当は、同じ <code>P12.md</code> に自分の節を足す。04 章は <code>flow</code> と <code>stream</code> の意味と符号を持つ</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

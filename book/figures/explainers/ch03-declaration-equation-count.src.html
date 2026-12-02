@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>宣言が未知数を作り、equation と connect が方程式を作る</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--accent); }
+.dot.known { fill: var(--border-bright); }
+.link { stroke: var(--accent); stroke-width: 2; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.ve-table td, .ve-table th { overflow-wrap: anywhere; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">03 Modelica の文法と方程式：未知数と方程式の数</p>
+    <h1>宣言が未知数を作り、equation と connect が方程式を作る。2 つの数が同じなら、モデルは検査を通る</h1>
+    <p class="lead">SpringMass は parameter が 3 つ（m・k・d、既知）、未知数が x と v の 2 つ、方程式が 2 本で、2 = 2。RCComponents は connect が 3 つの接続集合（大きさ 2・2・3）を作り、式を 7 本足す。OpenModelica が RCComponents 全体で数えるのは 23 の式と 23 の変数（CI の記録）。</p>
+  </header>
+
+  <figure id="fig-count">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 260" aria-label="SpringMass の宣言と方程式の対応。左の宣言は parameter の m、k、d が既知で数えない。Real の x と v が未知数。右の equation 節の der(x)=v; が x に、m*der(v)=-k*x-d*v; が v に対応する。未知数 2 と方程式 2 が同数。">
+      <text class="ve-tag" x="10" y="22">宣言</text>
+      <text class="ve-tag" x="130" y="22">equation 節</text>
+      <circle class="dot known" cx="20" cy="62" r="6"/>
+      <text class="ve-tag" x="34" y="67">m, k, d</text>
+      <text class="ve-tag" x="130" y="67">既知。数えない</text>
+      <circle class="dot" cx="20" cy="120" r="6"/>
+      <text class="ve-tag key" x="34" y="125">x</text>
+      <path class="link" d="M50 120H124"/>
+      <text class="ve-tag" x="130" y="125">der(x)=v;</text>
+      <circle class="dot" cx="20" cy="170" r="6"/>
+      <text class="ve-tag key" x="34" y="175">v</text>
+      <path class="link" d="M50 170H124"/>
+      <text class="ve-tag" x="130" y="175">m*der(v)=-k*x-d*v;</text>
+      <path class="guide" d="M10 204H310"/>
+      <text class="ve-tag key" x="10" y="228">未知数 2 = 方程式 2</text>
+      <text class="ve-tag" x="10" y="250">der(x) は x と別に数えない</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>SpringMass（<code>package.mo</code>）。青い丸が未知数、灰色の丸が既知の parameter。x と v は <code>fixed=true</code> なので、初期条件も 2 つで状態の数と同じ。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">4 つのモデル</p>
+    <h2>未知数と方程式の数は、どのモデルでも同じ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>モデル</th><th>未知数</th><th>方程式</th></tr></thead>
+      <tbody>
+        <tr><td>RC</td><td>1（v）</td><td>1</td></tr>
+        <tr><td>SpringMass</td><td>2（x, v）</td><td>2</td></tr>
+        <tr><td>HeatCapacity</td><td>1（T）</td><td>1</td></tr>
+        <tr><td>RoomControl</td><td>2（T, heater）</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">connect が足す式</p>
+    <h2>接続集合の大きさ k ごとに k 本。RCComponents は 2 + 2 + 3 = 7 本</h2>
+    <figure id="fig-sets">
+      <div class="frame">
+        <ve-bars max="3" label="RCComponents の接続集合の大きさ。source.p と resistor.p が 2、resistor.n と capacitor.p が 2、capacitor.n と source.n と ground.p が 3"><ve-bar value="2">p 側 2</ve-bar><ve-bar value="2">中間 2</ve-bar><ve-bar value="3" hot>n 側 3</ve-bar></ve-bars>
+      </div>
+      <figcaption><span class="fig-n"></span>端子は 7 個。電位の等号が 1 + 1 + 2 = 4 本、flow の和が 3 本。Pin は電位 v と流れ i を 1 つずつ持つので、式の数は端子の数と同じ 7。</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">connect が足す式</span><span class="val">7<span class="unit">本</span></span></div>
+      <div class="kpi"><span class="ve-label">OpenModelica の数（全体、CI）</span><span class="val">23<span class="unit">の式と 23 の変数</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数は、字面の数え方と CI の印字だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>数値</th><th>区分</th></tr></thead>
+      <tbody>
+        <tr><td>4 つのモデルの未知数・方程式、RCComponents の 7 本</td><td>手元で実行（Python、正規表現）</td></tr>
+        <tr><td>checkModel の印字（1/1、2/2、1/1、2/2、23/23）</td><td>CI の既存の記録（run 46891730483）。手元の omc でも同じ</td></tr>
+        <tr><td>RCComponents の 23 の内訳</td><td>【未確認】。部品の中の式で、04・07 章の範囲</td></tr>
+        <tr><td>説明用のスニペット（twice、Tank、Bad）</td><td>未実行</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>宣言・equation・connect が、未知数と方程式の数にどう効くかを 1 枚で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch03-declaration-equation-count-diagram.svg" width="968" height="534" alt="宣言の parameter 以外の変数が未知数に、equation 節の式と connect の式が方程式になり、2 つの数を比べる図。RC は 1 と 1、SpringMass は 2 と 2">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch03-declaration-equation-count.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/03-language.md">Modelicaの文法と方程式</a>。演習: <a href="../../exercises/03.md">演習 03</a>。ノート: <code>src/marimo/ch03_declaration_equation_count.py</code>。数値は本文と <code>src/Modelica/model_counts.py</code> の出力に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>

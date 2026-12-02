@@ -1,36 +1,237 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelicaの文法と方程式</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Modelicaの文法と方程式</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">目標と前提</a></li><li><a href="#slide-2">modelとpackage</a></li><li><a href="#slide-3">変数とparameter</a></li><li><a href="#slide-4">方程式は代入ではない</a></li><li><a href="#slide-5">equationとalgorithm</a></li><li><a href="#slide-6">初期値</a></li><li><a href="#slide-7">実行と期待結果</a></li><li><a href="#slide-8">エラーと演習</a></li><li><a href="#slide-9">版と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="目標と前提"><h2>目標と前提</h2><p>40分。01〜02章を終え、宣言と方程式を読み分けます。型、定数、単位の役割を説明できることが目標です。</p>
-</section><section class="slide" id="slide-2" aria-label="modelとpackage"><h2>modelとpackage</h2><p><code>model</code> は物理モデルをまとめ、<code>package</code> は関連する定義をまとめます。[1] <a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a>にはRCなど複数のmodelがあります。</p>
-</section><section class="slide" id="slide-3" aria-label="変数とparameter"><h2>変数とparameter</h2><p><code>parameter Real R(unit=&quot;Ohm&quot;)=1;</code> は抵抗Rの設定値です。<code>Real v(unit=&quot;V&quot;)</code> は電圧で、時間と共に変わります。単位属性は読み違いの防止に役立ちますが、実行前に数値と単位を確認します。</p>
-</section><section class="slide" id="slide-4" aria-label="方程式は代入ではない"><h2>方程式は代入ではない</h2><p><code>C*der(v)=(V-v)/R;</code> は左右が等しいという関係です。<code>der(v)</code> は電圧vの時間微分、CはF、RはΩ、Vは入力電圧です。式の両辺は電流Aになります。</p>
-<pre><code class="language-mermaid">flowchart LR
-  V[入力電圧 V] --&gt; R[抵抗 R]
-  R --&gt; C[容量 C]
-  C --&gt; v[電圧 v]
-</code></pre>
-<p>電流を通じて電圧が変化する関係を概念的に表します。</p>
-</section><section class="slide" id="slide-5" aria-label="equationとalgorithm"><h2>equationとalgorithm</h2><p><code>equation</code> 節は関係式を表します。<code>algorithm</code> 節は代入を順番に並べる手続きです。[1] 同じ数学的意味にできても、記述方法を混ぜて因果方向を勝手に決めないことが大切です。</p>
-</section><section class="slide" id="slide-6" aria-label="初期値"><h2>初期値</h2><p><code>start=0, fixed=true</code> は初期化時にvを0 Vに固定する指定です。初期条件が過不足だと初期化に失敗したり意図しない結果になるため、未知数と条件を確認します。</p>
-</section><section class="slide" id="slide-7" aria-label="実行と期待結果"><h2>実行と期待結果</h2><p><code>python3 src/Python/examples/basics.py</code> は同じRC方程式を数値比較し、t=0で0、長時間後に1へ近づくCSVを出力します。<a href="../../src/Python/examples/basics.py">コード</a>。Modelica版の実行は別途OpenModelicaが必要です。収録packageの8モデルはCI（OpenModelica 1.27.2、S012）で実行しています。</p>
-</section><section class="slide" id="slide-8" aria-label="エラーと演習"><h2>エラーと演習</h2><p>型名やセミコロンを間違えたときは最初の構文エラー行から直します。<a href="../../book/exercises/03.md">演習03</a>で単位を確かめましょう。解答例は演習にあります。</p>
-</section><section class="slide" id="slide-9" aria-label="版と出典"><h2>版と出典</h2><p>確認日 2026-11-05 UTC。説明はModelica 3.6仕様に基づきますが、ツール別の対応範囲は別確認です。[1] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>。</p>
-<h3>class・model・packageとalgorithmの具体例</h3>
-<p><code>class</code> は一般のクラス、<code>model</code> は物理モデル向けの制約付きクラス、<code>package</code> は型やモデルの名前空間です。以下は文法を読むための独立例で、収録packageのクラスではなく実行未確認です。</p>
-<pre><code class="language-modelica">package LanguageExample
-  function twice
-    input Real x;
-    output Real y;
-  algorithm
-    y := 2*x;
-  end twice;
-  model Example
-    parameter Real gain=2;
-    Real x(start=1, fixed=true);
-    Real y;
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelicaの文法と方程式</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Modelicaの文法と方程式</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: クラスの種類と宣言の接頭辞</a></li><li><a href="#slide-3">式の導出と単位の確認</a></li><li><a href="#slide-4">equation と algorithm</a></li><li><a href="#slide-5">初期値: start・fixed・initial equation</a></li><li><a href="#slide-6">未知数と方程式の数え方</a></li><li><a href="#slide-7">数値例 1: 4 つのモデルを数える</a></li><li><a href="#slide-8">数値例 2: connect が足す式</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">FOSSEE：教育活動と化学</a></li><li><a href="19-ide-history.html">Modelica IDEとツールの系譜</a></li><li><a href="20-fmi.html">20 FMIとFMUの境界</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">Rumoca：Rustによる Modelica フロントエンド</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">国内外の知財と公開事例</a></li><li><a href="35-fmu-distribution.html">FMUの流通と再現可能性</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<li>クラスの種類と変数の接頭辞を、<code>package.mo</code> の宣言から読み分けられる。</li>
+<li><code>equation</code> と <code>algorithm</code>、<code>start</code> と <code>fixed</code> の違いを説明できる。</li>
+<li>model の未知数と方程式を数え、同数であることを確かめられる。</li>
+</ul>
+<p>前提は <a href="01-learning-path.html">01</a> と <a href="02-environment.html">02</a>。時間は 60 分。次は <a href="04-acausal.html">04</a> です。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: クラスの種類と宣言の接頭辞"><h2>原理: クラスの種類と宣言の接頭辞</h2><p>Modelica の定義はすべてクラスで、用途を絞った 7 つの種類があります [180]。<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a> は 1 つの package に 8 つの model を並べたものです。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>役割</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model</td>
+<td>方程式でふるまいを書く</td>
+<td><code>RC</code>（<code>package.mo</code>）</td>
+</tr>
+<tr>
+<td>block</td>
+<td>入力と出力の向きを決めた model</td>
+<td><code>Modelica.Blocks</code>（06・07 章）</td>
+</tr>
+<tr>
+<td>connector</td>
+<td>接続の端子。式を持たず変数だけ</td>
+<td><code>Modelica.Electrical.Analog.Interfaces.Pin</code></td>
+</tr>
+<tr>
+<td>package</td>
+<td>名前の入れ物</td>
+<td><code>ModelicaLearningJP</code></td>
+</tr>
+<tr>
+<td>function</td>
+<td><code>algorithm</code> で値を返す</td>
+<td>下の <code>twice</code>（未実行）</td>
+</tr>
+<tr>
+<td>record</td>
+<td>値の束</td>
+<td>この章では使わない</td>
+</tr>
+<tr>
+<td>type</td>
+<td>型の別名。単位や範囲をまとめる</td>
+<td><code>Modelica.Units.SI.Temperature</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>接頭辞</th>
+<th>意味</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parameter</code></td>
+<td>初期化のときに値が決まり、実行中は変わらない [180]</td>
+<td><code>parameter Real R(unit=&quot;Ohm&quot;)=1;</code></td>
+</tr>
+<tr>
+<td><code>constant</code></td>
+<td>実行中も変わらない定数 [180]</td>
+<td>この教材の model では使わない</td>
+</tr>
+<tr>
+<td><code>input</code> <code>output</code></td>
+<td>外から受ける量、外へ出す量</td>
+<td>06 章</td>
+</tr>
+<tr>
+<td><code>flow</code> <code>stream</code></td>
+<td>コネクタの変数。名前だけ</td>
+<td><code>flow SI.Current i</code>（<code>Pin</code>）。04 章</td>
+</tr>
+</tbody>
+</table>
+<p>接頭辞の無い <code>Real</code> は時間で変わる変数で、後で数える<strong>未知数</strong>です。</p>
+</section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p><code>package.mo</code> の <code>RC</code> の全文です（実在のファイルから）。</p>
+<pre><code class="language-modelica">  model RC
+    parameter Real R(unit=&quot;Ohm&quot;)=1;
+    parameter Real C(unit=&quot;F&quot;)=1;
+    parameter Real V(unit=&quot;V&quot;)=1;
+    Real v(unit=&quot;V&quot;, start=0, fixed=true);
   equation
-    der(x)=-gain*x;
-    y=twice(x);
-  end Example;
-end LanguageExample;
+    C*der(v)=(V-v)/R;
+    annotation(experiment(StopTime=5));
+  end RC;
 </code></pre>
-<p><code>:=</code> はalgorithm内の順序付き代入、<code>=</code> はequationの等式です。xを無次元、時間を秒とするとgainは1/s、yも無次元です。<code>parameter Real gain(unit=&quot;1/s&quot;)=2;</code> と単位を明示できます。<code>class</code> を使っても <code>model</code> の代わりに何でも書けるという意味ではなく、制約と用途を仕様で確認します。<a href="https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html">言語仕様: クラス</a>（2026-11-05 UTC参照）。</p>
+<ol>
+<li><code>C*der(v)=(V-v)/R;</code> は左右が等しいという関係で、代入ではありません。<code>der(v)</code> は v の時間微分です。</li>
+<li>左辺は F×V/s = C/s = A、右辺は V/Ω = A で、両辺とも A です。</li>
+<li>単位は <code>unit=&quot;V&quot;</code> の属性か、<code>SI.HeatCapacity</code>（J/K）のような型で書きます。手元の MSL の <code>Units.mo</code> では、<code>Temperature</code> は単位 K・下限 0 の <code>Real</code> の型です。</li>
+<li><code>annotation(...)</code> は停止時刻（<code>experiment(StopTime=5)</code>）や使う MSL の版（<code>uses</code>）をツールに伝える欄で、式ではありません。仕様の注釈の章は読んでおらず【未確認】です。</li>
+</ol>
+</section><section class="slide" id="slide-4" aria-label="equation と algorithm"><h2>equation と algorithm</h2><p><code>equation</code> 節の式は順序のない同時に成り立つ関係です [181]。<code>algorithm</code> 節は <code>:=</code> の代入を書いた順に実行します [183]。次は説明用で、<code>package.mo</code> に無く、このスニペットは実行していません。</p>
+<pre><code class="language-modelica">function twice
+  input Real x;
+  output Real y;
+algorithm
+  y := 2*x;
+end twice;
+</code></pre>
+<p>model の <code>equation</code> に <code>y=twice(x);</code> と書けば 1 本の方程式で、<code>twice</code> の中の代入は数えません。両者を混ぜて因果の向きを勝手に決めないことが大切です。</p>
+</section><section class="slide" id="slide-5" aria-label="初期値: start・fixed・initial equation"><h2>初期値: start・fixed・initial equation</h2><p><code>Real v(unit=&quot;V&quot;, start=0, fixed=true)</code> は、<code>fixed=true</code> で <code>start</code> の値が初期条件になります。付かない <code>start</code> は初期化の計算の目安です [181]。<code>fixed</code> の既定は確かめておらず【未確認】です。</p>
+<p><code>der</code> を付けた変数（状態）の数だけ初期条件が要り、<code>RC</code> は 1、<code>SpringMass</code> は 2 です。離散変数 <code>heater</code> には、<code>RoomControl</code> が <code>when</code> の <code>initial()</code> で最初の値を与えます。<code>initial equation</code> 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。</p>
+</section><section class="slide" id="slide-6" aria-label="未知数と方程式の数え方"><h2>未知数と方程式の数え方</h2><p>次の 3 つで数えます。</p>
+<ol>
+<li>未知数は <code>parameter</code>・<code>constant</code>・<code>input</code> の付かない変数です。<code>der(v)</code> は v と別に数えません。</li>
+<li>方程式は <code>equation</code> 節の式を 1 本ずつ。<code>when</code> は中の代入ごとに 1 本です。</li>
+<li><code>connect</code> は接続集合（つながった端子の集まり）の大きさ k ごとに、電位の等号 k-1 本と <code>flow</code> の和 = 0 の 1 本を足します [182]。<code>Pin</code> は電位と流れを 1 つずつ持つので k 本です。</li>
+</ol>
+<p>シミュレーションする model はフラット化した後で未知数と方程式が同数です [180]。</p>
+<pre><code class="language-mermaid">flowchart LR
+  D[宣言] --&gt;|parameter 以外の変数| U[未知数]
+  E[equation 節] --&gt;|1 本ずつ| N[方程式]
+  C[connect] --&gt;|接続集合ごとに k 本| N
+  U --&gt; Q{同数か}
+  N --&gt; Q
+  Q --&gt;|はい| OK[checkModel が通る]
+  Q --&gt;|いいえ| NG[式が足りない、または余る]
+</code></pre>
+<p>接続の式の中身は 04 章です。</p>
+</section><section class="slide" id="slide-7" aria-label="数値例 1: 4 つのモデルを数える"><h2>数値例 1: 4 つのモデルを数える</h2><p><code>SpringMass</code> を数えます。m・k・d は <code>parameter</code> で数えません。未知数は x と v の 2 つ、方程式は <code>der(x)=v;</code> と <code>m*der(v)=-k*x-d*v;</code> の 2 本で、どちらも <code>fixed=true</code> です。<code>RoomControl</code> は、未知数が T と <code>heater</code>、方程式が <code>when</code> の中の <code>heater=...</code> と <code>C*der(T)=...</code> の 2 本です。</p>
+<table>
+<thead>
+<tr>
+<th>モデル</th>
+<th>未知数</th>
+<th>数</th>
+<th>方程式の数</th>
+<th>初期条件の数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC</td>
+<td>v</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SpringMass</td>
+<td>x, v</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>HeatCapacity</td>
+<td>T</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RoomControl</td>
+<td>T, heater</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>4 つとも同数です。CI の checkModel は <code>Class ModelicaLearningJP.RC has 1 equation(s) and 1 variable(s).</code> のように同じ数を印字しました（CI、run 46891730483）。表は <code>src/Modelica/model_counts.py</code> の出力で、<code>tests/test_modelica_model_counts.py</code> が一致を見ます。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 2: connect が足す式"><h2>数値例 2: connect が足す式</h2><p><code>RCComponents</code> は MSL の部品で RC 回路を作り、自分の変数と式は無く <code>connect</code> だけです（<code>package.mo</code> から）。</p>
+<pre><code class="language-modelica">    connect(source.p, resistor.p);
+    connect(resistor.n, capacitor.p);
+    connect(capacitor.n, source.n);
+    connect(source.n, ground.p);
+</code></pre>
+<p>端子は 7 個、接続集合は 3 つで、大きさは 2（source.p と resistor.p）、2（resistor.n と capacitor.p）、3（capacitor.n と source.n と ground.p）です。足される式は 2+2+3 = 7 本（電位の等号 1+1+2 = 4、<code>flow</code> の和 3）で、端子の数と同じです。OpenModelica は全体を 23 の式と 23 の変数と数えます（CI、run 46891730483）。残りは部品の中の式で、04・07 章の範囲です。</p>
+</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Modelica/model_counts.py
+python3 -m unittest tests.test_modelica_model_counts -v
+omc src/Modelica/ModelicaLearningJP/check.mos
+</code></pre>
+<p>1 本目は各 model の数を表にし、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、<code>has N equation(s) and N variable(s)</code> を印字します。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。数えるだけで、時間応答は 05・08 章の図です。</p>
+<table>
+<thead>
+<tr>
+<th>確かめること</th>
+<th>期待</th>
+<th>区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_counts.py</code> の 4 つの model</td>
+<td>未知数と方程式が 1/1、2/2、1/1、2/2</td>
+<td>手元で実行（Python、正規表現）</td>
+</tr>
+<tr>
+<td><code>RCComponents</code> の接続集合と式</td>
+<td><code>[2, 2, 3]</code> と 7</td>
+<td>手元で実行（同上）</td>
+</tr>
+<tr>
+<td>checkModel の印字</td>
+<td>4 つとも同数、<code>RCComponents</code> は 23 と 23</td>
+<td>CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも同じ</td>
+</tr>
+</tbody>
+</table>
+<p>式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。</p>
+</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<li>症状: 式が 1 本足りない。原因: 宣言した変数に式が無い。確認: <code>Real</code> の宣言を数え、<code>equation</code> の式と対応づけます。</li>
+<li>症状: 初期値が思った値にならない。原因: <code>start</code> だけで <code>fixed=true</code> が無い。確認: 状態の数と <code>fixed=true</code> の数を比べます。</li>
+<li>症状: <code>equation</code> に <code>y := 2*x;</code> と書いて構文エラー。原因: <code>:=</code> は <code>algorithm</code> の代入。確認: 最初の構文エラーの行を見ます。</li>
+</ul>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/03.md">演習 03</a> の「単位」「数える」「接続の式」「初期条件」「誤りの指摘」と発展問題の 6 問。</p>
+<p>図解は <a href="../../book/figures/explainers/ch03-declaration-equation-count.html">ch03-declaration-equation-count.html</a>、ノートは <code>src/marimo/ch03_declaration_equation_count.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+<li>model は宣言（未知数）と <code>equation</code>（方程式）でできていて、同数です。<code>RC</code> は 1 と 1、<code>SpringMass</code> は 2 と 2 です。</li>
+<li><code>equation</code> は同時に成り立つ関係、<code>algorithm</code> は順に実行する代入です。状態の数だけ初期条件が要ります。</li>
+<li><code>connect</code> は接続集合の大きさ k ごとに k 本の式を足します。<code>RCComponents</code> は 7 本です。</li>
+</ul>
+<p>次は <a href="04-acausal.html">04</a> です。</p>
+</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。</li>
+<li>範囲: 数え方は字面の規則で、配列・<code>for</code>・<code>if</code> 方程式・<code>initial equation</code> は扱いません。</li>
+<li>【未確認】: <code>fixed</code> の既定、注釈の節、23 の内訳。CI も手元も「要求した MSL 4.0.0 の代わりに 4.1.0 を使う」と印字しました。<code>SI</code> の型は手元の MSL 4.0.0+maint.om の <code>Units.mo</code> を読みました。</li>
+<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（2026-12-02 UTC）。</li>
+<li>[180] <a href="https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html">Classes, Predefined Types, and Declarations</a>（2026-12-02 UTC。4.6 の特殊クラス、4.4 の parameter、4.7 の balanced。要約モデル経由）。</li>
+<li>[181] <a href="https://specification.modelica.org/maint/3.6/equations.html">Equations</a>（同。8 章の式に順序が無いこと、8.6 の初期化）。</li>
+<li>[182] <a href="https://specification.modelica.org/maint/3.6/connectors-and-connections.html">Connectors and Connections</a>（同。9.2 の接続の式）。</li>
+<li>[183] <a href="https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html">Statements and Algorithm Sections</a>（同。11 章の algorithm は書いた順に実行）。</li>
+</ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="02-environment.html">前の章</a> <a href="04-acausal.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>
