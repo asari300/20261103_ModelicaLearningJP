@@ -207,7 +207,7 @@
     annotation(experiment(StopTime=600));
   end HeatCapacityComponents;
 </code></pre>
-<p>式は <code>connect</code> の 2 本だけで、<code>ambient.port</code> と <code>conductor.port_a</code> はどちらも熱の端子です。CI の checkModel の印字は <code>RCComponents</code> が 23 と 23、<code>SpringMassComponents</code> が 23 と 23、<code>HeatCapacityComponents</code> が 12 と 12、<code>FluidCircuit</code> が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、内訳は読んでおらず【未確認】です。部品版が式版と許容差内で一致することは、CI の <code>src/Modelica/verify_results.py</code> が比べます（<code>RCComponents</code> の <code>capacitor.v</code> と <code>RC</code> の <code>v</code> は 1e-4、他の 2 つは 1e-3）。</p>
+<p>式は <code>connect</code> の 2 本だけで、<code>ambient.port</code> と <code>conductor.port_a</code> はどちらも熱の端子です。CI の checkModel の印字は <code>RCComponents</code> が 23 と 23、<code>SpringMassComponents</code> が 23 と 23、<code>HeatCapacityComponents</code> が 12 と 12、<code>FluidCircuit</code> が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、<code>RCComponents</code> の内訳は <a href="04-acausal.html">04</a>。部品版が式版と許容差内で一致することは、CI の <code>src/Modelica/verify_results.py</code> が比べます（<code>RCComponents</code> の <code>capacitor.v</code> と <code>RC</code> の <code>v</code> は 1e-4、他の 2 つは 1e-3）。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.0.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.0.0&quot;})</code> で 4.0.0 を要求します。CI の <code>openmodelica</code> ジョブ（OpenModelica 1.27.2、<code>omlibrary</code> に Modelica 3.2.3・4.0.0+maint.om・4.1.0+maint.om）のログには、次の通知がありました（run 46892562086）。</p>
 <pre><code class="language-text">Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 </code></pre>
@@ -274,7 +274,7 @@ omc src/Modelica/msl_version.mos
 </section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
 <li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引きません。</li>
-<li>【未確認】: <code>Examples</code> の中身、23 の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。</li>
+<li>【未確認】: <code>Examples</code> の中身、他の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。</li>
 <li>配布元のファイルは全文を取得し、必要な宣言を読みました（要約を使っていません）。端子の表で番号の無い行はそのクラス自身の <code>.mo</code>（v4.1.0）の宣言を読みました。</li>
 </ul>
 <table>

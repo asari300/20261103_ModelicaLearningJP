@@ -41,7 +41,7 @@
 <li>x = 0 を 310 K、x = 1 m を 300 K、初期値 300 K なら <code>T(x, t) = 310 - 10 x - Σ 20/(nπ) sin(nπx) exp(-α n²π² t)</code>（<code>check.py</code>）。</li>
 <li>定常は <code>T = 310 - 10 x</code>、<code>Q = k A ΔT/L = 2000 W</code>（A = 1 m²）。単位は W/(m K) × m² × K / m で W。</li>
 <li>100 s は過渡で、拡散の長さ <code>√(α t)</code> = 0.091 m は 20 セルの幅 0.05 m の 1.8 倍。</li>
-<li>誤差が <code>h^p</code> なら、幅を半分にした比は <code>2^p</code>、<code>p = log2(比)</code>。空間は中心差分で 2 次、時間は陰的 Euler（<code>ddtSchemes</code> の <code>Euler</code>）で 1 次。</li>
+<li>誤差が <code>h^p</code> なら、幅を半分にした比は <code>2^p</code>、<code>p = log2(比)</code>。空間は中心差分で 2 次、時間は陰 Euler（<code>ddtSchemes</code> の <code>Euler</code>）で 1 次。</li>
 <li>時間の誤差は、解析解との差に空間の誤差が混ざるので、解どうしの差で見る。</li>
 </ol>
 <p><img src="../../data/recorded-convergence/profile.svg" alt="solid-slab の解析解。100 s では hot 面の近くだけが温まり、20000 s で直線の定常に着く" /></p>

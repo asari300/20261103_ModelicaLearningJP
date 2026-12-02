@@ -3,7 +3,7 @@
 <li>FFI で呼ぶ FMI の関数と <code>unsafe</code> の数を、ソースから数えられる。</li>
 <li>失敗して戻っても <code>fmi2FreeInstance</code>、<code>dlclose</code> の順で片付く理由を、<code>Drop</code> で説明できる。</li>
 </ul>
-<p>前提は <a href="22-python-fmu.html">22 PythonによるFMU実行</a> の 5 段と <a href="20-fmi.html">20 FMIとFMUの境界</a>。時間は 60 分。次は <a href="24-ssp.html">24 SSPによる構成</a>。信頼できない FMU は読み込まず、実設備には接続しない。</p>
+<p>前提は <a href="22-python-fmu.html">22 PythonによるFMU実行</a> の 5 段と <a href="20-fmi.html">20 FMIとFMUの境界</a>。時間は 60 分。次は <a href="24-ssp.html">24 SSPの構造</a>。信頼できない FMU は読み込まず、実設備には接続しない。</p>
 </section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は呼び出し側が守る。Rust なら片付けを <code>Drop</code> に任せられる [231]。C を呼ぶには <code>extern &quot;C&quot;</code> で関数を宣言し、呼び出しを <code>unsafe</code> に入れる [232]。<code>unsafe</code> は、コンパイラが確かめない約束を人が守る印である。</p>
 <p>この例の C との境界は 3 つ。共有ライブラリの <code>dlopen</code>・<code>dlsym</code>・<code>dlclose</code>、メモリの <code>calloc</code>・<code>free</code>、可変引数のロガー <code>fmi_logger</code>（C の 7 行）。FMU の 9 個の関数は <code>dlsym</code> で探し、<code>transmute</code> で関数ポインタにする。型が C の署名と違っても通るので、一致は人が守る。</p>
 </section><section class="slide" id="slide-3" aria-label="作る順と壊す順"><h2>作る順と壊す順</h2><ol>
@@ -120,7 +120,7 @@ REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --m
 <li>FMI の関数 9 個と <code>unsafe</code> ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。</li>
 <li>Rust の実行は CI の記録（手元は未実行）。</li>
 </ul>
-<p>次は <a href="24-ssp.html">24 SSPによる構成</a>。組込みは <a href="29-modbus.html">29 Modbus のレジスタ</a>。</p>
+<p>次は <a href="24-ssp.html">24 SSPの構造</a>。組込みは <a href="29-modbus.html">29 Modbus のレジスタ</a>。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Linux x86_64 だけ、公式 Feedthrough 専用（GUID と値の参照は直書き）、CS のみ。</li>
 <li>【未確認】: <code>fmi2Fatal</code> の後は他の関数を呼べない [234] が、この例は free を呼ぶ。</li>

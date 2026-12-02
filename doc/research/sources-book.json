@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じで、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。",
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[307] 以降。[29]（Reference FMUs README）はどの章も引かない。",
   "sources": [
     {
       "id": 38,
@@ -604,7 +604,8 @@
         "21",
         "22",
         "25",
-        "32"
+        "32",
+        "23"
       ],
       "checks": [
         {
@@ -622,6 +623,13 @@
             "21",
             "22",
             "25"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "how": "22 章で取得した記述を引いた（再取得なし。P13-ch23 の記述）",
+          "chapters": [
+            "23"
           ]
         }
       ],
@@ -1699,7 +1707,8 @@
       ],
       "evidence": "zip のルートに `modelDescription.xml`、`binaries/<プラットフォーム>/`、`sources/`、`resources/`。",
       "same_document_as": [
-        171
+        171,
+        271
       ],
       "reachability_s086": {
         "date": "2026-12-03",
@@ -2006,7 +2015,10 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "same_document_as": [
+        234
+      ]
     },
     {
       "id": 162,
@@ -2098,7 +2110,8 @@
       ],
       "evidence": "ZIP の最上位（`modelDescription.xml` 必須、`documentation`・`sources`・`binaries`・`resources`・`extra`・`terminalsAndIcons`）、`linux64` などの名前。",
       "same_document_as": [
-        131
+        131,
+        271
       ],
       "reachability_s086": {
         "date": "2026-12-03",
@@ -2828,7 +2841,8 @@
       "title": "OpenModelica: Linux",
       "url": "https://openmodelica.org/download/download-linux/",
       "chapters": [
-        "02"
+        "02",
+        "19"
       ],
       "checks": [
         {
@@ -2836,6 +2850,13 @@
           "how": "要旨のみ（要約モデル経由）",
           "chapters": [
             "02"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で全文。02 章は要旨のみ）",
+          "chapters": [
+            "19"
           ]
         }
       ],
@@ -2863,6 +2884,789 @@
       ],
       "evidence": "pip・uv で入れる。pip と conda は先に仮想環境を作る。Python の最低版はこのページに無い。",
       "reachability_s086": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 230,
+      "title": "The Rust Programming Language: What is Ownership?",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（ソースの ch04-01-what-is-ownership.md を raw で取得）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "所有者がスコープを出ると値は drop される（md の 94 行）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 231,
+      "title": "The Rust Programming Language: Drop",
+      "url": "https://doc.rust-lang.org/book/ch15-03-drop.html",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（ソースの ch15-03-drop.md を raw で取得。頁の存在は curl -I で 200）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "Drop で値が出るときの処理を定義する。変数は作った逆順に drop される（md の 58〜60 行）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 232,
+      "title": "The Rust Programming Language: Unsafe Rust",
+      "url": "https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（ソースの ch20-01-unsafe-rust.md を raw で取得）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "`unsafe extern \"C\"` で外部関数の名前と型を並べる。`unsafe` で使える 5 つの操作。安全な抽象で包む（md の 33〜64、332〜339 行）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 233,
+      "title": "The Rust Reference: Destructors",
+      "url": "https://doc.rust-lang.org/reference/destructors.html",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（ソースの destructors.md を raw で取得）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "drop スコープを出るとき、変数は宣言の逆順に drop される（md の 59 行）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 234,
+      "title": "FMI 2.0.5 共通 API（2_1_common_api.adoc）",
+      "url": "https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/2_1_common_api.adoc",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（raw）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "`fmi2Terminate` は `fmi2Error`・`fmi2Fatal` の後に呼べない（`:622` 付近）。`fmi2FreeInstance` はインスタンスを破棄して資源を解放し、null は無視（`:529`）。`fmi2Status` の列挙（0〜5。`:254`）。`fmi2Fatal` の後は他の関数を呼べない（`:312`）。",
+      "same_document_as": [
+        161
+      ],
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 235,
+      "title": "dlclose(3)（Linux man-pages）",
+      "url": "https://man7.org/linux/man-pages/man3/dlclose.3.html",
+      "chapters": [
+        "23"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由。原文の引用は返ったが、頁を直接は読んでいない）",
+          "chapters": [
+            "23"
+          ]
+        }
+      ],
+      "evidence": "`dlclose()` は参照の数を減らし、0 になると解放する。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 240,
+      "title": "OpenFOAM Foundation: OpenFOAM v12 リリース",
+      "url": "https://openfoam.org/release/12/",
+      "chapters": [
+        "26"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（WebFetch。solid solver module の修正の記述まで。`foamRun` は要旨に出なかった）",
+          "chapters": [
+            "26"
+          ]
+        }
+      ],
+      "evidence": "Foundation 12 に solid solver module がある。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 241,
+      "title": "OpenFOAM v12 User Guide: Case file structure",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+      "chapters": [
+        "26"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（`blockMeshDict` の記載は要旨に無かった）",
+          "chapters": [
+            "26"
+          ]
+        }
+      ],
+      "evidence": "ケースの `0/`・`constant/`・`system/` の役割、`controlDict`・`fvSchemes`・`fvSolution`・`physicalProperties`。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 242,
+      "title": "preCICE openfoam-adapter v1.4.0 リリース",
+      "url": "https://github.com/precice/openfoam-adapter/releases/tag/v1.4.0",
+      "chapters": [
+        "26"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（`gh api`）",
+          "chapters": [
+            "26"
+          ]
+        }
+      ],
+      "evidence": "adapter v1.4.0 は OpenFOAM v2606 以前に対応し、他の枝は保守しない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 250,
+      "title": "SSP 2.0: Packaging（3___packaging.adoc）",
+      "url": "https://github.com/modelica/ssp-standard/blob/v2.0/docs/3___packaging.adoc",
+      "chapters": [
+        "24"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（raw）",
+          "chapters": [
+            "24"
+          ]
+        }
+      ],
+      "evidence": "ZIP のルートに `SystemStructure.ssd`（MUST、`:20`）、別名の `.ssd`（MAY、`:22`）、`resources/`（MAY、`:33`）、`extra/`（`:39`）、`documentation/`（`:47`）、ほかの接頭辞は予約（`:50`）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 251,
+      "title": "SSP 2.0: System Structure Description（5___ssd.adoc）",
+      "url": "https://github.com/modelica/ssp-standard/blob/v2.0/docs/5___ssd.adoc",
+      "chapters": [
+        "24"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（raw）",
+          "chapters": [
+            "24"
+          ]
+        }
+      ],
+      "evidence": "System は Elements・Connections を持つ（`:500` 付近）。Component の `source` は SSP 内では相対 URI（`:797` 付近）。コネクタ名は FMU の変数名と一致、接続に使う分だけあればよい（`:92` 付近）。Connection の start・end は向きでない（`:534` 付近）。ParameterBinding（`:368` 付近）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 252,
+      "title": "SSP 2.0: System Structure Parameter Mapping（7___ssm.adoc）",
+      "url": "https://github.com/modelica/ssp-standard/blob/v2.0/docs/7___ssm.adoc",
+      "chapters": [
+        "24"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（raw）",
+          "chapters": [
+            "24"
+          ]
+        }
+      ],
+      "evidence": "MappingEntry の `source`（ssv の名前）と `target`（部品の変数）。mapping に書かないパラメータは適用されない（`:23`〜`:25`）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 253,
+      "title": "SSP 2.0: Overview（1___overview.adoc）",
+      "url": "https://github.com/modelica/ssp-standard/blob/v2.0/docs/1___overview.adoc",
+      "chapters": [
+        "24"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "本文を取得（raw）",
+          "chapters": [
+            "24"
+          ]
+        }
+      ],
+      "evidence": "SSP は道具に依らない記述・パッケージ・交換の形式で、FMI の延長（`:3`〜`:8`）。`6___ssv.adoc` は冒頭しか読んでいないので出典の番号は付けていない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 260,
+      "title": "Rumoca のリリース（CogniPilot/rumoca）",
+      "url": "https://github.com/CogniPilot/rumoca/releases",
+      "chapters": [
+        "19",
+        "27"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（27 章: `gh api` のリリース一覧と v0.10.4・v0.11.0 の本体。19 章: 27 章（S088）の記録を引き、リリース一覧の再確認はしていない）",
+          "chapters": [
+            "19",
+            "27"
+          ]
+        }
+      ],
+      "evidence": "v0.10.4 は 2026-11-02、v0.11.0 は 2026-11-30 に公開。v0.10.4 の資産に `rumoca-linux-x86_64` がある。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 270,
+      "title": "NIST FIPS 180-4（Secure Hash Standard）",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "要旨のみ（CSRC のページの Abstract。PDF は取得したが、この環境に PDF を読む道具が無く本文は読んでいない）",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "FIPS 180-4 は、ダイジェストをメッセージが作った後に変わったかの検出に使うと定める。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 271,
+      "title": "FMI 2.0.5 FMU の配布（2_3_fmu_distribution.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（全体を読んだ）",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "実装はソースかバイナリの少なくとも 1 つ。プラットフォーム名（`win64`・`linux64` など）。`documentation/externalDependencies.{txt|html}` と `documentation/licenses/`。実行時ライブラリを許諾で同梱できないときは受け取る側が置く。",
+      "same_document_as": [
+        131,
+        171
+      ],
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 272,
+      "title": "Reference-FMUs v0.0.42 のリリース（GitHub API）",
+      "url": "https://api.github.com/repos/modelica/Reference-FMUs/releases/tags/v0.0.42",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（API の JSON のメタデータ。資産の ZIP は取得していない）",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "資産 `Reference-FMUs.zip` の digest が `sha256:b6b4a195…b1e97` で、`scripts/fetch_reference_fmu.py` の期待値と一致する。公開日は 2026-10-23。同じ配布元の値で、署名ではない。",
+      "related_to": [
+        164,
+        177
+      ],
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 273,
+      "title": "Python: zipfile",
+      "url": "https://docs.python.org/3/library/zipfile.html",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "`ZipInfo.date_time` は ZIP のメンバーの最終更新の時刻と日付（中央ディレクトリの欄）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 274,
+      "title": "GitHub Docs: Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（HTTP 200 を確認。内容は github/docs の content/actions/reference/security/secure-use.md の raw で読んだ）",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "「Pin actions to a full-length commit SHA」を勧める。タグでの固定は作者を信頼できるときだけ。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 275,
+      "title": "OpenModelica: New GPG key（2026-01-27）",
+      "url": "https://openmodelica.org/news/january-27-2026-new-gpg-key/",
+      "chapters": [
+        "35"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "35"
+          ]
+        }
+      ],
+      "evidence": "新しい鍵 `5DE86CC050F6623BBA7995B864CE41328E03B30A`（rsa4096、2026-01-27）と旧い鍵 `D229 AF1C E5AE D74E 5F59 DF30 3A59 B536 6497 0947`（`.github/workflows/ci.yml` の `OPENMODELICA_KEY_FPRS` と空白を除いて一致を確かめた）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 280,
+      "title": "Modelica Specification（版の一覧）",
+      "url": "https://specification.modelica.org/",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`、HTML のテキスト化）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "仕様の版の一覧。公開年: 1.0=1997、2.0=2002、3.0=2007、3.3=2012、3.4=2017、3.5=2021、3.6=2023、3.7=2026。月は載っていない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 281,
+      "title": "ModelicaSpecification のリリース",
+      "url": "https://github.com/modelica/ModelicaSpecification/releases",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`gh api repos/.../releases`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "公開日: v3.5=2021-02-25、v3.6=2023-03-02、v3.7=2026-05-19、v3.4=2019-05-10（一覧の 2017 と食い違う）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 282,
+      "title": "ModelicaStandardLibrary のリリース",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary/releases",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`gh api`。リリース名の日付）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "v1.3.1=1999-12-13、v3.0=2008-03-01、v3.2.3=2019-01-23、v4.0.0=2020-06-04、v4.1.0=2025-05-23。最新のリリースは v4.1.0。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 283,
+      "title": "FMI standard: News",
+      "url": "https://fmi-standard.org/news/",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "2.0=2014-07-25、1.0.1=2017-07-10、2.0.1=2019-10-31、2.0.2=2020-12-15、2.0.3=2021-11-15、3.0=2022-05-10、2.0.4=2022-12-01、3.0.1=2023-07-10、2.0.5 と 3.0.2=2024-11-27。FMI 1.0 の日付は載っていない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 284,
+      "title": "SSP standard: News",
+      "url": "https://ssp-standard.org/news/",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "SSP 1.0=2019-03-05、1.0.1=2022-08-10、2.0=2024-12-20、2.0.1=2026-05-05。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 285,
+      "title": "OpenModelica のリリース（GitHub）",
+      "url": "https://github.com/OpenModelica/OpenModelica/releases",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`gh api`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "v1.16.0=2020-10-24、v1.20.0=2023-02-02、v1.25.0=2025-03-21、v1.26.0=2025-12-18、v1.27.0=2026-07-02、v1.27.1=2026-09-08、v1.27.2=2026-10-30（正式リリース。2.0.0-dev は開発版）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 286,
+      "title": "OpenModelica User’s Guide: OMEdit",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "OMEdit は OpenModelica Connection Editor で、グラフィカルなモデル編集の環境。C++ と Qt で実装。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 287,
+      "title": "Modelica Association: Tools",
+      "url": "https://modelica.org/tools/",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "Dymola・Wolfram SystemModeler・Modelon Impact は商用の環境の節、OpenModelica と Rumoca は無償の環境の節。ページ全体に JModelica の語は無い。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 300,
+      "title": "FOSSEE",
+      "url": "https://fossee.in/",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "FOSSEE は FLOSS の利用を学術・研究で進める事業で、MoE の ICT による国家ミッションの一部。15 のソフトウェアを挙げ、Textbook Companion・Lab Migration などの活動を持つ。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 301,
+      "title": "FOSSEE OpenModelica",
+      "url": "https://om.fossee.in/",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "OpenModelica の活動の目標（商用ライセンスに頼らず使えるように）。頁の下の CC BY-SA 4.0 の表示と、FOSSEE のロゴ・関連の図の無許諾の利用を禁じる通知。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 302,
+      "title": "FOSSEE OpenModelica: Spoken Tutorial",
+      "url": "https://om.fossee.in/spoken-tutorial",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Spoken Tutorial は約 10 分の画面録画による自習の教材。OpenModelica の検索へのリンク。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 303,
+      "title": "Spoken Tutorial: OpenModelica の検索結果",
+      "url": "https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "要旨のみ（`curl` は 403 だったので `WebFetch` の要約）",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "検索結果「About 14 results found」。先頭の題は Overview of OpenModelica、Introduction to OMEdit、Examples through OMEdit、OpenModelica Connectors、Developing an equation-based model（PDF 3 件は別）。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 403
+      }
+    },
+    {
+      "id": 304,
+      "title": "FOSSEE OpenModelica: Flowsheeting Project",
+      "url": "https://om.fossee.in/chemical/flowsheeting-project",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Flowsheeting は既存のフローシートを OpenModelica に組み直す活動。案内する OpenModelica は v1.14.1、OM Chemical Simulator Library は Simulator-v1.0.zip。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 305,
+      "title": "OMChemSim docs: License",
+      "url": "https://omchemsim.readthedocs.io/en/latest/license.html",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "OMChemSim の docs の License は BSD 3-Clause、Copyright (c) 2020, FOSSEE。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 306,
+      "title": "FOSSEE Textbook Companion: textbook-run 5",
+      "url": "https://om.fossee.in/textbook-companion/textbook-run/5",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Sl No 6 の書籍の頁。出版年 2010（一覧の完了年は 2017）。",
+      "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
       }
@@ -2975,15 +3779,27 @@
       "title": "Spawn of EnergyPlus（米国エネルギー省）",
       "same_as": "doc/research/sources-research.json",
       "chapters": [
-        "36"
+        "36",
+        "34"
       ],
       "checks": [
         {
           "date": "2026-12-02",
           "how": "要旨のみ（要約モデル経由）"
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`）",
+          "chapters": [
+            "34"
+          ]
         }
       ],
-      "evidence": "EnergyPlus の一部を残し、HVAC と制御を Modelica で組み直す次世代のエンジンで、Modelica と FMI を使う。"
+      "evidence": "EnergyPlus の一部を残し、HVAC と制御を Modelica で組み直す次世代のエンジンで、Modelica と FMI を使う。 ／ 米国 DOE のページが Spawn の Project Term を「2012 –」と書く。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
     },
     {
       "id": 22,
@@ -3083,7 +3899,8 @@
       "same_as": "doc/research/sources-research.json",
       "chapters": [
         "16",
-        "17"
+        "17",
+        "18"
       ],
       "checks": [
         {
@@ -3093,12 +3910,23 @@
             "16",
             "17"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（再取得。[121] と同じ文書）",
+          "chapters": [
+            "18"
+          ]
         }
       ],
-      "evidence": "ライセンス・版・対応ツール・MSL の版の記述は無い（[121]）。",
+      "evidence": "ライセンス・版・対応ツール・MSL の版の記述は無い（[121]）。 ／ ライセンスの記述が README に無い（16 章の記述と同じ）。",
       "same_document_as": [
         121
-      ]
+      ],
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
     },
     {
       "id": 23,
@@ -3269,6 +4097,270 @@
         74,
         111
       ]
+    },
+    {
+      "id": 8,
+      "title": "Rumoca README",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "27"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`gh api` で main と v0.10.4 の README を取得し、2 つは同一。17447 バイト）",
+          "chapters": [
+            "27"
+          ]
+        }
+      ],
+      "evidence": "Rust 製、段（parse・resolve・typecheck・instantiate・flatten・DAE）、solve IR・シミュレーション・コード生成、開発中でバグに注意、Apache-2.0、`--emit solve-json` と `sim` のコマンド。Modelica の対応範囲の表は無い。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 16,
+      "title": "CN113591280A（Google Patents のミラー）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "34"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（Google Patents のミラー。官庁の原文ではない）",
+          "chapters": [
+            "34"
+          ]
+        }
+      ],
+      "evidence": "題は Modelica model calculation method, device, equipment and storage medium。出願 2021-07-13、公開 2021-11-02。Google の注記は法的状態が「結論ではない」と断る。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 17,
+      "title": "Japanese Modelica Conference 2018",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "34"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得",
+          "chapters": [
+            "34"
+          ]
+        }
+      ],
+      "evidence": "2018-05-17〜18 に東京で開かれる予定の案内。Program Chairman の所属が Toyota Motor Corporation。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 21,
+      "title": "OMChemSim docs",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（再取得）",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "docs の入口。Requirements & Installation の頁は、取得した HTML が見出しだけだった【未確認】。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 30,
+      "title": "2016 Japanese Modelica Conference proceedings（会議録の目次）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "34"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（目次。題と所属だけ）",
+          "chapters": [
+            "34"
+          ]
+        }
+      ],
+      "evidence": "会議録（2016-05-18 公開）の目次に、Toyota IT Center と Hitachi・Mitsubishi Hitachi Power Systems の論文の題がある。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 31,
+      "title": "DLR VDCWorkbench 2025 paper",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "34"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（書誌と要旨）",
+          "chapters": [
+            "34"
+          ]
+        }
+      ],
+      "evidence": "2025-09 の 16th International Modelica & FMI Conference の論文。要旨は GitHub での公開を 2025-09 に予定とだけ書き、ライセンスは書かない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 32,
+      "title": "Yamakaji 2016 paper（EXEDY）",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "34"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（論文のページ。要旨と書誌。PDF は取得していない）",
+          "chapters": [
+            "34"
+          ]
+        }
+      ],
+      "evidence": "要旨が Modelica による離散化、物理試験との比較、Modelon FMI Add-in for Excel を書く。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 33,
+      "title": "Modelon open source",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl`。再取得）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "Assimulo・PyFMI・FMI Library は GitHub へ移る。コンパイラと最適化機能は公開オープンソースの提供を終了。日付は載っていない。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 34,
+      "title": "Modelon 2020 annual report",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "19"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（PDF を `gs -sDEVICE=txtwrite` で文字にした。再取得）",
+          "chapters": [
+            "19"
+          ]
+        }
+      ],
+      "evidence": "「Modelon Impact released in July 2020」。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 35,
+      "title": "FOSSEE OpenModelica Completed Books",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（再取得）",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Completed Books 68 冊、年、3 冊の題と年、リンク先の注記、頁の下の通知。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 36,
+      "title": "FOSSEE Textbook Companion Project",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（再取得）",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Textbook Companion Project の目的。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
+    },
+    {
+      "id": 37,
+      "title": "FOSSEE OpenModelica Resources",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "18"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（再取得）",
+          "chapters": [
+            "18"
+          ]
+        }
+      ],
+      "evidence": "Journal 2 件・Conference 5 件・Fellowship/Internship Report 14 件。",
+      "reachability_s093": {
+        "date": "2026-12-03",
+        "http_status": 200
+      }
     }
   ],
   "unnumbered": [
