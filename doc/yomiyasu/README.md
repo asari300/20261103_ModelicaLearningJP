@@ -52,3 +52,4 @@
 | [S072-ch13](2026-12-02-S072-ch13.md) | `book/chapters/13-aixlib.md`、`book/exercises/13-aixlib.md` | 12 件（2 ファイル。読点を外した 11 件と、図の説明の言い換え 1 件） |
 | [S073-ch16](2026-12-02-S073-ch16.md) | `book/chapters/16-library-comparison.md`、`book/exercises/16-library-comparison.md` | 6 件（章 2、演習 4。読点を外した 6 件） |
 | [S075-ch25](2026-12-02-S075-ch25.md) | `book/chapters/25-cosimulation.md`、`book/exercises/25-cosimulation.md` | 1 件（演習。読点を外した 1 件） |
+| [S077-ch22](2026-12-02-S077-ch22.md) | `book/chapters/22-python-fmu.md`、`book/exercises/22-python-fmu.md` | 10 件（章 6、演習 4。読点を外した 10 件） |

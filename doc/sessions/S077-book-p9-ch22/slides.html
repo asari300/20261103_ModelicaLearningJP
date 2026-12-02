@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S077 book-p9-ch22 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S077 book-p9-ch22">
+
+<section class="slide" id="S01">
+  <span class="tag">S077 · 2026-12-02 · 本編 P9</span>
+  <h1>22 章を、Python から FMU を動かす手順と、入力の落とし穴の章に組み直した</h1>
+  <p class="lead">XML を読む、作る、初期化する、doStep を刻みごとに呼ぶ、終了する。書かない入力には start の値が入り、Feedthrough の出力は 1 刻み遅れる</p>
+  <div class="big">TEnv を書かないと、室温は <b>248.458 K</b> で止まる（297.317 K との差 48.9 K）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P9 のうち 22 章だけ</h1>
+  <ul>
+    <li>旧 22 章は FMPy の <code>simulate_fmu</code> の説明と OMPython・掃引の紹介で、手順と落とし穴の数値が無かった</li>
+    <li>手元で FMU は動かさない。既存の記録（<code>data/fmi/</code>、preCICE の run、CI の <code>fmi</code>・<code>openmodelica</code> ジョブ）を読み、XML の役割と start は標準ライブラリで読んだ</li>
+    <li>20 章（後のセッション）、21 章（S074）、25 章（S075）、32 章とは矛盾させず、リンクで受けた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>図は記録を読むだけ、FMU は CI の記録</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>図</td><td><code>fig_fmu_io.py</code> を新設。<code>data/fmi/</code> の記録の先頭 11 行を入力と出力の 1 枚に</td><td>既存の SVG は出力だけで、1 刻みの遅れが見えない</td></tr>
+    <tr><td>数値例</td><td>1 刻みの遅れ（0.004 s）と、TEnv の書き忘れ（248.458 K）</td><td>どちらも既存の記録で裏づく</td></tr>
+    <tr><td>区分</td><td>CI の run 46887221268（13 ジョブ成功）の <code>fmi</code>（9 件）と <code>openmodelica</code></td><td>手元に FMPy を入れない</td></tr>
+    <tr><td>字数</td><td>3,995 字（重み B の上限 4,000）</td><td>数値例は 2 つ、表は要点だけ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>Feedthrough の記録</td><td>501 行、500 刻み、刻み 0.004 s。t = 0.008 s の出力 0.004、t = 2 s は 1.996。y(t + h) = u(t)</td></tr>
+    <tr><td>TEnv の書き忘れ</td><td>297.316667 K と 248.458333 K、差 48.9 K（run 42461476413・42461793763）</td></tr>
+    <tr><td>Q の書き忘れ</td><td>start の 0 W で 293.15 K。100 W なら 303.15 K（10 K 低い）</td></tr>
+    <tr><td>区分</td><td>図と XML の読みは手元（FMU は動かさない）。実 FMU は CI の記録。手元の FMPy は未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Python の呼び出し側が、FMU の XML を読み、作って初期化し、刻みごとに入力を書いて doStep を呼び、出力を読んで終了する流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">読む・作る</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">初期化</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">doStep の繰り返し</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>統合役が、01 章の地図の 22 章の行、用語 4 語、出典 [160]〜[162]・[164] を足す（<code>P9-ch22.md</code>）</li>
+    <li>20 章の担当は、変数の役割と start の説明を 22 章へのリンクで受ける</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
