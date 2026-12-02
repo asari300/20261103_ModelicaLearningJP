@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja" data-register="paper">
+<head>
+<title>パッケージで束ね、extends で共有し、redeclare で差し替える</title>
+<link rel="stylesheet" href="../../../.claude/skills/visual-explainer/kit/kit.css" data-ve-kit>
+<style>
+:root {
+  --font-body: 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  --font-display: var(--font-body);
+}
+h1 { max-width: 34ch; font-size: clamp(1.7rem, 4.4vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
+h2 { letter-spacing: 0; }
+.lead { max-width: 46em; }
+.ve-svg.narrow { --ve-min: 280px; max-width: 24rem; margin-inline: auto; }
+.sources code, figcaption code { overflow-wrap: anywhere; }
+.dot { fill: var(--accent); }
+.dot.known { fill: var(--border-bright); }
+.link { stroke: var(--accent); stroke-width: 2; fill: none; }
+.guide { stroke: var(--border-bright); stroke-dasharray: 4 3; fill: none; }
+.box { fill: none; stroke: var(--border-bright); stroke-width: 1.5; }
+.box.key { stroke: var(--accent); }
+.ve-table td, .ve-table th { overflow-wrap: anywhere; }
+.ve-table td:first-child { white-space: nowrap; }
+.diagram { display: block; width: 100%; max-width: 52rem; height: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+</style>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">06 モデルの設計：パッケージ・継承・置換</p>
+    <h1>パッケージで束ね、extends で共有し、redeclare で差し替える。向きを決めるなら block か input・output</h1>
+    <p class="lead">package.mo には 8 つの model があり、extends・partial・block は 0、replaceable は 1、redeclare は 3（すべて FluidCircuit）。継承の実例は MSL の側にあり、StaticPipe も PI も extends を 2 段たどる。</p>
+  </header>
+
+  <figure id="fig-tree">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 330" aria-label="ModelicaLearningJP のフォルダ。package.mo に 8 つの model があり、package.order は 8 行で同じ並び。自分の式を持つ model は RC、SpringMass、HeatCapacity、RoomControl の 4 つ。MSL の部品を connect でつなぐ model は FluidCircuit、RCComponents、SpringMassComponents、HeatCapacityComponents の 4 つ。extends、partial、block は 0、replaceable は 1、redeclare は 3。">
+      <text class="ve-tag key" x="10" y="22">ModelicaLearningJP/</text>
+      <circle class="dot" cx="24" cy="48" r="5"/>
+      <text class="ve-tag" x="38" y="53">package.mo：model 8</text>
+      <circle class="dot" cx="24" cy="74" r="5"/>
+      <text class="ve-tag" x="38" y="79">package.order：8 行</text>
+      <path class="guide" d="M10 94H310"/>
+      <text class="ve-tag key" x="10" y="118">自分の式を持つ 4</text>
+      <text class="ve-tag" x="20" y="138">RC · SpringMass</text>
+      <text class="ve-tag" x="20" y="156">HeatCapacity · RoomControl</text>
+      <text class="ve-tag key" x="10" y="184">connect だけの 4</text>
+      <text class="ve-tag" x="20" y="204">FluidCircuit</text>
+      <text class="ve-tag" x="20" y="222">RCComponents</text>
+      <text class="ve-tag" x="20" y="240">SpringMassComponents</text>
+      <text class="ve-tag" x="20" y="258">HeatCapacityComponents</text>
+      <path class="guide" d="M10 274H310"/>
+      <text class="ve-tag" x="10" y="296">extends 0 · partial 0 · block 0</text>
+      <text class="ve-tag" x="10" y="316">replaceable 1 · redeclare 3</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span><code>package.mo</code> と <code>package.order</code>。並びは同じ。replaceable と redeclare は FluidCircuit だけにある。</figcaption>
+  </figure>
+
+  <figure id="fig-chain">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 300" aria-label="FluidCircuit の pipe は StaticPipe で、StaticPipe は PartialStraightPipe を、PartialStraightPipe は PartialTwoPort を extends する。PartialTwoPort は replaceable package Medium を持ち、FluidCircuit の Medium が redeclare で渡される。">
+      <rect class="box key" x="10" y="8" width="300" height="34" rx="6"/>
+      <text class="ve-tag key" x="22" y="30">FluidCircuit：Medium</text>
+      <path class="link" d="M160 42V68M155 62L160 68L165 62"/>
+      <text class="ve-tag" x="172" y="60">redeclare</text>
+      <rect class="box" x="10" y="68" width="300" height="34" rx="6"/>
+      <text class="ve-tag" x="22" y="90">StaticPipe</text>
+      <path class="link" d="M160 102V128M155 122L160 128L165 122"/>
+      <text class="ve-tag" x="172" y="120">extends</text>
+      <rect class="box" x="10" y="128" width="300" height="34" rx="6"/>
+      <text class="ve-tag" x="22" y="150">PartialStraightPipe</text>
+      <path class="link" d="M160 162V188M155 182L160 188L165 182"/>
+      <text class="ve-tag" x="172" y="180">extends</text>
+      <rect class="box" x="10" y="188" width="300" height="34" rx="6"/>
+      <text class="ve-tag" x="22" y="210">PartialTwoPort</text>
+      <text class="ve-tag key" x="10" y="246">replaceable package Medium</text>
+      <path class="guide" d="M10 262H310"/>
+      <text class="ve-tag" x="10" y="286">PI → SISO → Icons.Block も 2 段</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>MSL 4.0.0 の <code>StaticPipe</code>。途中の基底はどれも partial で、端の <code>PartialTwoPort</code> に extends は無い。FluidCircuit の Medium は、PartialTwoPort の replaceable な Medium を替える。</figcaption>
+  </figure>
+
+  <section>
+    <p class="ve-label caps">道具の使い分け</p>
+    <h2>共有は extends、差し替えは replaceable と redeclare、向きは block</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>道具</th><th>役割と実例</th></tr></thead>
+      <tbody>
+        <tr><td>extends</td><td>基底の要素を取り込む。StaticPipe（MSL）</td></tr>
+        <tr><td>partial</td><td>単独では使えない基底の印。PartialTwoPort（MSL）</td></tr>
+        <tr><td>redeclare</td><td>replaceable な宣言を差し替える。FluidCircuit の Medium（この教材）</td></tr>
+        <tr><td>block</td><td>input・output でつなぐ向きを決める。PI（MSL）、ThermalPlant の input 2・output 1（この教材）</td></tr>
+        <tr><td>final</td><td>修飾で変えさせない。PartialTwoPortTransport（MSL）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="kpis">
+      <div class="kpi"><span class="ve-label">package.mo の model</span><span class="val">8</span></div>
+      <div class="kpi"><span class="ve-label">redeclare（FluidCircuit）</span><span class="val">3</span></div>
+      <div class="kpi"><span class="ve-label">extends の段（StaticPipe・PI）</span><span class="val">2<span class="unit">段ずつ</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">結果の区分</p>
+    <h2>この章の数は、ファイルを数えた値と、ソースを読んだ値だけ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>区分</th><th>数値</th></tr></thead>
+      <tbody>
+        <tr><td>手元で実行</td><td>package.mo と package.order の数、ThermalPlant の input 2・output 1（Python、試験）</td></tr>
+        <tr><td>読んだだけ</td><td>extends の段数（StaticPipe 2、PI 2）。MSL のソース</td></tr>
+        <tr><td>未実行</td><td>Source・Consumer のスニペット</td></tr>
+        <tr><td>【未確認】</td><td>inner・outer</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="ve-label caps">手描きの図</p>
+    <h2>共有と差し替えの流れを 1 枚で見る</h2>
+    <figure id="fig-excalidraw">
+      <img class="diagram" src="ch06-package-design-diagram.svg" width="968" height="504" alt="package.mo の中身と、extends で基底を共有し、redeclare で replaceable な Medium を差し替える流れを示す図。FluidCircuit の Medium が StaticPipe、PartialStraightPipe を通って PartialTwoPort の replaceable package Medium に届く">
+      <figcaption><span class="fig-n"></span>Excalidraw の元ファイルは <code>ch06-package-design.excalidraw</code>。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sources" aria-label="Sources">
+    <p class="ve-label caps">出典</p>
+    <p>本文: <a href="../../chapters/06-design.md">再利用できるモデルの設計</a>。演習: <a href="../../exercises/06.md">演習 06</a>。ノート: <code>src/marimo/ch06_package_design.py</code>。数値は本文と <code>tests/test_ch06_package_structure.py</code> に合わせ、ここでは新しい数値を作っていない。</p>
+  </section>
+</main></body>
+</html>
