@@ -36,7 +36,7 @@
 ## FMI・SSP・連成
 
 20. [FMIとFMU](chapters/20-fmi.md)
-21. [FMUの生成と検証](chapters/21-fmu-export.md)
+21. [ModelicaからFMUを書き出す：ThermalPlantの陽的Eulerと刻みの誤差](chapters/21-fmu-export.md)
 22. [Pythonでの利用](chapters/22-python-fmu.md)
 23. [Rustでの利用](chapters/23-rust.md)
 24. [SSPによる構成](chapters/24-ssp.md)
