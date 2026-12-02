@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S068 book-p8-ch30 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S068 book-p8-ch30">
+
+<section class="slide" id="S01">
+  <span class="tag">S068 · 2026-12-02 · 本編 P8</span>
+  <h1>30 章を、BACnet の優先度配列で Present_Value が決まる章に組み直した</h1>
+  <p class="lead">書込みと解除の順を表で追い、28 章の PID の出力が上書きされて効かない例まで、モックの出力で書いた</p>
+  <div class="big">番号が小さい段が効く。<b>0 を書くのは指令</b>、解除は <b>NULL</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>計画 P8 の 30 章の分</h1>
+  <ul>
+    <li>本文を 12 から 14 の H2 に。オブジェクトとプロパティ、16 段の優先度配列、書込みと解除の順の表、PID の出力の上書き、拒否される書込み</li>
+    <li>出典を「bacnet.org の一覧 1 つ」から、取得できた 6 つ（公式サイト・BACpypes3・ベンダー 2・OPC UA・Wikipedia）に差し替え。規格の本文は有料で未取得</li>
+    <li>演習 30 を 6 問と発展 1 問に。marimo ノートと図解 HTML・Excalidraw を 1 組。31 章は触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>既存のモックを動かして、優先度配列の値を得る</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>優先度配列</td><td><code>adapters.MockAnalogOutput</code> を import して使う</td><td>図のモジュールに書き直さない。モックはメモリ内で、UDP に何も送らない</td></tr>
+    <tr><td>全部空のとき</td><td>モックの 0.0 を「Relinquish_Default の代わり」と明記</td><td>実機の値は機器の設定による【未確認】</td></tr>
+    <tr><td>PID の優先度</td><td>仮に 12 とし、一次情報で確かめていないと明記</td><td>規格の表で名前があるのは 1・2・5・6・8 だけ</td></tr>
+    <tr><td>室温</td><td>28 章の式 <code>T = Tout + Qmax*u/G</code> を独立に書く</td><td>28 章の図のモジュールを import しない（持ち分が別）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">数値</span>
+  <h1>章の主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>Present_Value の推移</td><td>0.4、0.8、0.8、0.0、0.4、0.6、0.0（書込み 8・4・12・4=0.0、解除 4・8・12）</td></tr>
+    <tr><td>運転員の 8（0.2）が PID の 12（0.5）に勝つ</td><td>定常の室温 11.0 ℃（20.0 ℃ に届かない）、偏差 9.0 K</td></tr>
+    <tr><td>モックが拒否する入力</td><td>8 件すべて ValueError（メッセージ 2 種類）</td></tr>
+    <tr><td>区分</td><td>Python のメモリ上のモック（手元で実行）。WriteProperty の優先度と実機は未実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>章の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="2 人の書き手が優先度配列に書き、番号が小さい段の値が Present_Value になる流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="132" text-anchor="middle">PID と運転員</text>
+    <line class="svg-line" x1="190" y1="125" x2="270" y2="125"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="355" y="132" text-anchor="middle">優先度配列</text>
+    <line class="svg-line" x1="440" y1="125" x2="520" y2="125"/>
+    <rect class="svg-box-accent" x="520" y="90" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="605" y="132" text-anchor="middle">Present_Value</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと次</h1>
+  <ul>
+    <li>31 章（DPT 9.001 の量子化誤差）が <code>fig_register_encoding.py</code> に図を足す</li>
+    <li>01 章の章の地図に 29・30 章の行を足す。28 章のリンクの題の更新（旧題）も統合役</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行。CI の結果は作業記録に書く（親が記入）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

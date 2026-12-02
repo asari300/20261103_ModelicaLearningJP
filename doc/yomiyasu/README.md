@@ -46,3 +46,5 @@
 | [S064-ch32](2026-12-02-S064-ch32.md) | `book/chapters/32-integration.md`、`book/exercises/32-integration.md` | 3 件（章 2、演習 1。読点を外した） |
 | [S065-ch29](2026-12-02-S065-ch29.md) | `book/chapters/29-modbus.md`、`book/exercises/29-modbus.md` | 9 件（2 ファイル。読点を外した 8 件と、主述が合わない 1 文の組み替え 1 件） |
 | [S066-ch11](2026-12-02-S066-ch11.md) | `book/chapters/11-buildings.md`、`book/exercises/11-buildings.md` | 19 か所（2 ファイル。読点を外した 17、「熱量」の言い換え 2） |
+| [S068-ch30](2026-12-02-S068-ch30.md) | `book/chapters/30-bacnet.md`、`book/exercises/30-bacnet.md` | 5 件（章。読点を外した 4 件と、言い換え 1 件） |
+| [S069-ch12](2026-12-02-S069-ch12.md) | `book/chapters/12-ibpsa.md`、`book/exercises/12-ibpsa.md` | 40 件（2 ファイル。読点を外した 38 件と、README の要約の引用符を外した 2 件） |
