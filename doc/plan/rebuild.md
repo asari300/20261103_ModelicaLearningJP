@@ -281,6 +281,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-03 | S102 | 完了（`feature/s102-ch02-core-wording`。マージは親） | S097 の L1 の続き。02 章の「手元のタスクは CI のジョブと同じ検査」を、`mise.toml` と `ci.yml` の突き合わせ（`core`・`rust` は一部、`lang`・`fmi`・`browser`・`marimo` は同じ、残り 7 は対応なし）に合わせて、本文・演習・図解・ノート・README で直した。数値例 2 の 6・1・3・3 は変えず、字数は 3405 → 3402。`test_ch02_environment` に step の数を `ci.yml`・`mise.toml` と照合する試験を足した（旧い試験は本文の数を変えても通った）。 | CI は親が追記 |
 | 2026-12-03 | S100 | 完了（`feature/s100-explainers-visual-check`。マージは親） | 図解 36 枚の描画の確認（ライト・ダーク × 390・1280、全 144 通り）。明らかな崩れは 09・10・36 章の 390 幅だけ（枠の中で SVG と表の右が切れる）で、09・10 章の SVG 6 枚を narrow（320 幅）に描き直し、3 章の表の余白を狭めた。`explainers:check` は 36 枚とも通った。core `PASS=252 FAIL=0 SKIP=0` | 390 幅の Excalidraw の文字（5.2〜7.7 px）と、ダークの白地のカードは判断待ち。CI は親が追記 |
 | 2026-12-03 | S101 | 完了（`feature/s101-marimo-render-check`。マージは親） | marimo の notebook 36 本の描画の確認。静的な HTML への書き出し 36/36 成功、Chromium で画像 32 枚を開いて見た（12 本は DOM の自動検査だけ）、`marimo run` で 10 本を操作（`.mo` の 4 本は手元の omc でボタン → 照合が動いた）。03・04・20 章の `mo.md` の字下げの不具合を直し、`tests/marimo_strict.py` に `MarkdownIndentTest`。書き出した HTML は CDN（jsdelivr）を読む。`marimo run` の相対リンクは 404（判断待ち）。CI の結果は作業記録 | 判断待ち: `marimo run` の相対リンクの 404、書き出した HTML のコミット、目視していない 12 本 |
+| 2026-12-03 | S106 | 完了（`feature/s106-source-status`。マージは親） | 所有者の判断「一次情報の水準は取得状態を併記」の反映。`book/references.md` の全項に区分（本文・一部・要旨・未取得・不明）と確認日を付けた（193 件: 77・6・102・4・4）。`sources-book.json` に `read_level`・`checked_on`、試験 `test_references_status.py`（core）。6 URL を取得して 7 項を本文に上げた。章の側との食い違い 14 項は次の統合で直す。章の本文・図解・notebook は触っていない |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

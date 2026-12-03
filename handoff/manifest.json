@@ -1,6 +1,6 @@
 {
-  "git_base": "51141c8caf563a2941f699c55b10d10c0f68ea98",
-  "created_utc": "2026-12-02T21:30:26.984651+00:00",
+  "git_base": "2f7e517be7bcee18009006e11b227094dbc94132",
+  "created_utc": "2026-12-03T00:15:58.600506+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 34748,
-      "sha256": "da6bc5a4c225519614705409a08384a0e0a912bef987e75313ffca12292b6fcf"
+      "size": 42711,
+      "sha256": "99c51250c8de7079ea77aa3946dcfe7cc5f450ca38acecc0a560d92b2c42f285"
     },
     {
       "path": "catalog/compatibility.md",
@@ -2229,8 +2229,8 @@
     },
     {
       "path": "doc/plan/book-handoff/open-points-index.md",
-      "size": 8072,
-      "sha256": "d2b11881a36d981b356b2920642b2de9c7ad5ec490eba52479f2e52697d76382"
+      "size": 8194,
+      "sha256": "a1ef4b88e9d72e95a2f08b9a6ab68ddd6d33e368ec02aacb6389b2a588e866ff"
     },
     {
       "path": "doc/plan/book-handoff/wave1b-open-points.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 113347,
-      "sha256": "cf62f7ee3e2becc68f66db0eee9bb45ab1a728622b99d8cee152d0a0d348b05f"
+      "size": 113933,
+      "sha256": "0ce17cf27c6e8ab019727edcf3321903f340f7b1dfc9ff727d5e6c750d54032d"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2388,9 +2388,14 @@
       "sha256": "29d2d0677d2199459866a2c629958ef74e7379ef4b767307bf347fec52cda597"
     },
     {
+      "path": "doc/research/source-status-2026-12-03.md",
+      "size": 27204,
+      "sha256": "e40b2e8d3a1eb4abced04cc76a689190f78cac9a6fd30a891df76cfdac14de36"
+    },
+    {
       "path": "doc/research/sources-book.json",
-      "size": 140315,
-      "sha256": "9c878a41f022b1d1129851ce88a860ea0b4531e338fef099bec04d2634544019"
+      "size": 159810,
+      "sha256": "a56740a3119ce48b9f996ba8440486a4a3718741a82bc81015d38d4839f811fc"
     },
     {
       "path": "doc/research/sources-core.json",
@@ -2409,8 +2414,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 69243,
-      "sha256": "5f7212d09e707d72f44b61816fc7d4957037f261545fc0913ee9ee07c20ca3a9"
+      "size": 70104,
+      "sha256": "957684347f9e328e7d36a4b54488f0492e23659dc989c224317f35e89d202a19"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3428,6 +3433,16 @@
       "sha256": "8d2a441d0230812b562e7368cc7539c370fbbf1cc7c4045c222777efc03cfa49"
     },
     {
+      "path": "doc/sessions/S106-source-status/slides.html",
+      "size": 4157,
+      "sha256": "8aa26b31686b4375cfd2e6ef8d6fd9ba0e2a57e076e89e047a2f4f0a39b0ca28"
+    },
+    {
+      "path": "doc/sessions/S106-source-status/\u89e3\u8aac\u66f8.md",
+      "size": 7960,
+      "sha256": "7891a92b199d4bc1f680797578f795c67e79e68dbea80e23b3f9b5d6a9c53978"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -3714,8 +3729,8 @@
     },
     {
       "path": "log/sessions/2026-11-09-ef94b6db-efd3-4859-815a-bd7900b21335.md",
-      "size": 1502995,
-      "sha256": "648cba7fecccf0428af888f078409f0dde1ddecfe2e4d5643ce1c46daf20b40c"
+      "size": 1509195,
+      "sha256": "02bdbedfdb64cdf57020b35d4cceba99587e47b1e850625b7c2ab1e980c36f07"
     },
     {
       "path": "log/work/2026-11-08-s001-rebuild-plan.md",
@@ -4221,6 +4236,11 @@
       "path": "log/work/2026-12-03-s102-ch02-core-wording.md",
       "size": 3702,
       "sha256": "53d3f286470bd99a0920746acd81f49987cca7d207fc4aac16fac209ab7879a2"
+    },
+    {
+      "path": "log/work/2026-12-03-s106-source-status.md",
+      "size": 3829,
+      "sha256": "91160b2cf118d89d133a2f340b99f8f75323541f92a38d1af04874b8645fc3f9"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -5613,6 +5633,11 @@
       "sha256": "8103b010779a28e46089da1abdfdffd659978f31e9ffe604f900dbad63f06917"
     },
     {
+      "path": "tests/test_references_status.py",
+      "size": 5786,
+      "sha256": "e7a84c5daccff812d0473018016ba7c03b24ca82c3f5b7a11b47c0a231cb3c24"
+    },
+    {
       "path": "tests/test_repository_validation.py",
       "size": 6901,
       "sha256": "ca38456185fb43b20728aa055833c20cafe600dbddd7be7985ce388831af7aff"
@@ -5654,8 +5679,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1619,
-      "sha256": "9876a63a9a7639ae0f17bf94d68c11e58d56089fb7098d35270f5b971f3aec5f"
+      "size": 1652,
+      "sha256": "37d29e47684f7818cceb537040def697b47d31b48c87053a1f613f057de36554"
     }
   ]
 }
