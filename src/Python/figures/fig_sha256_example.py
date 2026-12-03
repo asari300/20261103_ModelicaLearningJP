@@ -5,8 +5,8 @@ Example 1 hashes a 15-byte string and the same string with its last byte changed
 bits of the two 256-bit digests (also for all 120 one-bit changes).  Example 2 builds the same one-file ZIP twice in memory
 (stored, fixed fields) with two modification times 2 s apart: the member bytes and their SHA-256 are equal, the ZIP bytes
 and their SHA-256 are not.  A third check writes a small file to a temporary folder, zips it with ZipFile.write twice with
-the same modification time and once with another: only the changed time changes the bytes (the way build_ssp.py writes
-its .ssp).  Nothing is fetched, no FMU is opened, no .zip is written to the repository.
+the same modification time and once with another: only the changed time changes the bytes (build_ssp.py used to write
+its .ssp this way; since S105 it fixes the time with ZipInfo, so the same inputs give the same bytes).  Nothing is fetched, no FMU is opened, no .zip is written to the repository.
 
 The pins are read from the real files as text: the three SHA-256 values of scripts/fetch_reference_fmu.py, the checksums of
 mise.lock and the fingerprints and `uses:` lines of .github/workflows/ci.yml.  Only properties that rarely change are
@@ -67,7 +67,7 @@ def make_zip(date_time):
 
 
 def zip_of_file_with_mtime(mtime):
-    """ZipFile.write takes the modification time from the file, as build_ssp.py does."""
+    """ZipFile.write takes the modification time from the file (build_ssp.py no longer relies on this)."""
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'a.txt'
         path.write_bytes(b'same content\n')
@@ -110,7 +110,7 @@ def read_pins():
         raise AssertionError('CI no longer checks a SHA-256 or the apt key fingerprints')
     if len(digests) != 3 or [len(f) for f in fprs] != [40, 40]:
         raise AssertionError('pins changed')
-    zip_line = next(i for i, t in enumerate(BUILD_SSP.read_text(encoding='utf-8').splitlines(), 1) if 'z.write(' in t)
+    zip_line = next(i for i, t in enumerate(BUILD_SSP.read_text(encoding='utf-8').splitlines(), 1) if 'z.writestr(zipfile.ZipInfo(' in t and '(1980, 1, 1, 0, 0, 0)' in t)
     return {
         'digests': digests, 'l_fmu_hash': l_fmu, 'l_mismatch': l_mismatch, 'l_first': l_first,
         'lock_tools': [n for n in names if n in with_sum], 'lock_without': [n for n in names if n not in with_sum],
@@ -140,7 +140,7 @@ def build(out_dir):
     positions = [i for i in range(len(za)) if za[i] != zb[i]]
     if len(positions) != 2:
         raise AssertionError(f'the two ZIPs should differ in 2 bytes: {positions}')
-    # the way build_ssp.py writes: the file's own time goes into the ZIP
+    # plain ZipFile.write: the file's own time goes into the ZIP (build_ssp.py fixes the time instead)
     same_a, same_b = zip_of_file_with_mtime(1700000000), zip_of_file_with_mtime(1700000000)
     other = zip_of_file_with_mtime(1700000100)
     if same_a != same_b or same_a == other:

@@ -18,7 +18,7 @@
 <p>GitHub の API が v0.0.42 の資産に返す digest は、ZIP の期待値と一致した（2026-12-03、メタデータのみ。資産は取得していない）[272]。ただし同じ配布元の値で、署名ではない。期待値を最初に得た経路は記録から読めなかった【未確認】。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 1: 1 バイトを変える"><h2>数値例 1: 1 バイトを変える</h2><p><code>Feedthrough.fmu</code>（文字列、15 バイト）の SHA-256 は 70ea46e5…。最後の <code>u</code> を <code>t</code> にする（0x75 と 0x74、1 ビットの差）と d172b6fe… で、256 ビットのうち 139 が変わる。1 ビットずつ反転した 120 通りでも、変わるのは 108〜148、平均 127.5 で、半分に近い。入力が近くても、ハッシュは近くならない。<code>printf 'Feedthrough.fmu' | sha256sum</code> も同じ値で、<code>echo</code> は改行を足すので変わる。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 2: 中身が同じでも、入れ物が違えば別のハッシュ"><h2>数値例 2: 中身が同じでも、入れ物が違えば別のハッシュ</h2><p>1 つのファイル（<code>modelDescription.xml</code>、非圧縮）だけの ZIP を、更新時刻 00:00:00 と 00:00:02 の 2 通りで作る。178 バイトのうち違うのは 2 か所（時刻の欄）。中身の SHA-256（4aa03ad9…）は同じで、ZIP の SHA-256 は 96d6a784… と 6be6fe07… になる。ZIP は各エントリに更新時刻を持つ [273]。</p>
-<p><code>build_ssp.py</code> は <code>ZipFile.write</code> で元ファイルの更新時刻を ZIP に入れる（<code>build_ssp.py:98</code>）。小さなファイルで試すと、時刻が同じならバイトも同じで、変えれば変わった（手元で実行）。照合するのは ZIP 全体か、中の各ファイルかを決める。</p>
+<p><code>ZipFile.write</code> は元ファイルの更新時刻を入れるので、時刻が変われば変わる（手元で実行）。<code>build_ssp.py</code> は 1980-01-01 に固定する（<code>build_ssp.py:93</code>）。照合するのは ZIP 全体か、中の各ファイルかを決める。</p>
 </section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   Maker[&quot;配る側: FMU の ZIP&quot;] --&gt;|&quot;バイト列&quot;| Recv[&quot;受け取る側&quot;]
   Maker --&gt;|&quot;SHA-256 を別の経路で&quot;| Exp[&quot;期待値&quot;]
@@ -112,7 +112,7 @@ python3 scripts/handoff.py verify
 </table>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li><code>SHA-256 mismatch</code>: 取得の途切れ、版の違い、上流の差し替え。取り直しても違えば使わない（壊れたキャッシュは取り直す。<code>tests/test_tooling.py</code>）。</li>
-<li>同じ中身で <code>.ssp</code> のハッシュが違う: ZIP の更新時刻。確認: <code>python3 -m zipfile -l two.ssp</code>。</li>
+<li>同じ中身で ZIP のハッシュが違う: 更新時刻。確認: <code>python3 -m zipfile -l two.zip</code>。</li>
 <li>ハッシュが合うのに実行できない: 同一性しか見ていない。<code>binaries/</code> の OS と CPU、依存ライブラリを確かめる（<a href="20-fmi.html">20</a>）。</li>
 </ul>
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/35-fmu-distribution.md">演習 35</a> の 5 問と発展 1 問。</p>

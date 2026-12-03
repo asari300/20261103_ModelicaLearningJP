@@ -49,9 +49,8 @@ class ThermalPlantInterface(unittest.TestCase):
     def test_two_inputs_one_output_and_a_balanced_model(self):
         self.assertEqual(len(re.findall(r'(?m)^\s*input\s', PLANT)), 2)
         self.assertEqual(len(re.findall(r'(?m)^\s*output\s', PLANT)), 1)
-        # model_counts は output を未知数に数えない（package.mo に output は無い）ので、03 章の規則（parameter・constant・input 以外）で数える
-        unknowns = [m.group(1) for m in re.finditer(r'(?m)^\s*(?!parameter|constant|input)(?:output\s+)?Real\s+(\w+)', PLANT)]
-        self.assertEqual(unknowns, ['T'])
+        # 03 章の規則（parameter・constant・input 以外が未知数）で、model_counts が output の T を数える（S105）
+        self.assertEqual(mc.count_model(PLANT)['unknowns'], ['T'])
         self.assertEqual(mc.count_model(PLANT)['equations'], 1)
 
 

@@ -446,7 +446,7 @@ h2 { letter-spacing: 0; }
         <tr><td>B</td><td>00:00:02</td><td>4aa03ad9</td><td>6be6fe07</td></tr>
       </tbody>
     </table></div>
-    <p>178 バイトのうち違うのは 2 バイト（時刻の欄）。<code>build_ssp.py:98</code> の <code>ZipFile.write</code> は元ファイルの更新時刻を入れるので、時刻が変われば <code>.ssp</code> のバイトも変わる。</p>
+    <p>178 バイトのうち違うのは 2 バイト（時刻の欄）。<code>ZipFile.write</code> は元ファイルの更新時刻を入れるので、時刻が変われば ZIP のバイトも変わる。<code>build_ssp.py:93</code> は <code>ZipInfo</code> で 1980-01-01 に固定するので、<code>.ssp</code> は同じ入力なら同じバイトになる。</p>
   </section>
 
   <section>

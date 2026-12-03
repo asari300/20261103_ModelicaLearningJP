@@ -86,5 +86,5 @@
 <text x="408" y="488" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">53</text>
 <text x="472" y="488" font-size="12" font-weight="700" fill="#c1121f" font-family="system-ui,sans-serif">U</text>
 <text x="24" y="522" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">filled dot = owner made, hollow square = Drop runs; solid blue = Library, dashed red = Instance</text>
-<text x="24" y="540" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">an early return (? or return Err) after row 5 drops Instance (1), then Library (2); terminate is skipped</text>
+<text x="24" y="540" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">an early return (? or return Err) after row 5 drops Instance (1), then Library (2); no terminate on error</text>
 </svg>

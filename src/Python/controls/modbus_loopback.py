@@ -21,10 +21,13 @@ class Handler(socketserver.BaseRequestHandler):
         try:
             header = receive(self.request, 7)
             tid, proto, length, unit = struct.unpack('>HHHB', header)
-            if proto != 0 or length != 6:
+            if proto != 0 or not 2 <= length <= 254:
                 return
-            function, address, count = struct.unpack('>BHH', receive(self.request, 5))
-            if function == 3 and address == 0 and count == 1:
+            body = receive(self.request, length - 1)   # function code and data; read it all so a long FC16 gets an answer too
+            function = body[0]
+            if function == 3 and length != 6:
+                return
+            if body == b'\x03\x00\x00\x00\x01':
                 pdu = struct.pack('>BBH', 3, 2, self.server.register)
             else:
                 pdu = bytes((function | 0x80, 2 if function == 3 else 1))

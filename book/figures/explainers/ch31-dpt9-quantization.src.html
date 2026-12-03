@@ -116,7 +116,7 @@ h2 { letter-spacing: 0; }
         <tr><td>40.95</td><td><code>0x1400</code></td><td>2</td><td>40.96</td><td>+0.010</td></tr>
       </tbody>
     </table></div>
-    <p>20.49 ℃ は <code>2049 / 2 = 1024.5</code> で、Python の <code>round</code> が偶数の 1024 に丸めるので 20.48 ℃ に戻る。0x7FFF（670760.96 ℃）は KNX では無効データで、<code>encode_dpt9</code> は返し、<code>decode_dpt9</code> は 670760.96 に戻す（既存のコードの食い違い。変えていない）。</p>
+    <p>20.49 ℃ は <code>2049 / 2 = 1024.5</code> で、Python の <code>round</code> が偶数の 1024 に丸めるので 20.48 ℃ に戻る。0x7FFF（670760.96 ℃）は KNX では無効データで、<code>encode_dpt9</code> は 670433.28 ℃ までしか受け付けず、<code>decode_dpt9</code> は <code>ValueError</code> で弾く。</p>
   </section>
 
   <section>
