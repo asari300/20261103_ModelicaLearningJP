@@ -87,7 +87,7 @@ python3 src/Python/figures/fig_room_control.py
 ## 制約と出典
 
 - 確認日: 2026-11-26
-- 版: Modelica 4.0.0、MSL 4.0.0
+- 版: Modelica 4.1.0、MSL 4.1.0
 - [1] https://example.org/ （確認日 2026-11-26 UTC）
 ``````
 

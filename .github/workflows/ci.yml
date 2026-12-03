@@ -333,7 +333,7 @@ jobs:
             --temporal "$RUNNER_TEMP/conv-dt1" "$RUNNER_TEMP/conv-dt0.5" "$RUNNER_TEMP/conv-dt0.25" "$RUNNER_TEMP/conv-dt0.125"
 
   buildings:
-    # S025: 外部ライブラリ Buildings v12.1.0（commit を固定、MSL 4.0.0 を使う）の Buildings.Examples.SimpleHouse を OpenModelica 1.27.2 で
+    # S025: 外部ライブラリ Buildings v12.1.0（commit を固定。`uses` は MSL 4.0.0 で、読み込まれるのは 4.1.0）の Buildings.Examples.SimpleHouse を OpenModelica 1.27.2 で
     # checkModel・simulate（1 日）し、verify_buildings.py が物理として言えること（室温の範囲、暖房のヒステリシス、壁のエネルギー収支など）を確かめる。
     # 取得は git clone --depth 1 --branch v12.1.0 を commit の確認つきで行い、actions/cache に置く（ADR なし。理由は src/Modelica/external/README.md）
     runs-on: ubuntu-24.04

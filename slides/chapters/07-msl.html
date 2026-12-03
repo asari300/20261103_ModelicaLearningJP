@@ -208,10 +208,10 @@
   end HeatCapacityComponents;
 </code></pre>
 <p>式は <code>connect</code> の 2 本だけで、<code>ambient.port</code> と <code>conductor.port_a</code> はどちらも熱の端子です。CI の checkModel の印字は <code>RCComponents</code> が 23 と 23、<code>SpringMassComponents</code> が 23 と 23、<code>HeatCapacityComponents</code> が 12 と 12、<code>FluidCircuit</code> が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、<code>RCComponents</code> の内訳は <a href="04-acausal.html">04</a>。部品版が式版と許容差内で一致することは、CI の <code>src/Modelica/verify_results.py</code> が比べます（<code>RCComponents</code> の <code>capacitor.v</code> と <code>RC</code> の <code>v</code> は 1e-4、他の 2 つは 1e-3）。</p>
-</section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.0.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.0.0&quot;})</code> で 4.0.0 を要求します。CI の <code>openmodelica</code> ジョブ（OpenModelica 1.27.2、<code>omlibrary</code> に Modelica 3.2.3・4.0.0+maint.om・4.1.0+maint.om）のログには、次の通知がありました（run 46892562086）。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.1.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.1.0&quot;})</code> で 4.1.0 を要求します。S104（2026-12-03）までは 4.0.0 を要求しており、CI の <code>openmodelica</code> ジョブのログに次の通知がありました（run 46892562086）。</p>
 <pre><code class="language-text">Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 </code></pre>
-<p>手元の omc 1.27.2 でも、<code>loadModel(Modelica, {&quot;4.0.0&quot;})</code> の直後の <code>getVersion(Modelica)</code> が <code>&quot;4.1.0&quot;</code> を返しました（手元で実行、2026-12-02）。CI が動かした MSL は 4.1.0 です。配布元の現行版も v4.1.0（2025-05-23）です [10]。「互換」という言葉は処理系の通知の文で、互換性を確かめたわけではありません。</p>
+<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と、同じ形で通知しました（同じ run、<a href="11-buildings.html">11</a>）。確かめるには <code>uses</code>、<code>getVersion(Modelica)</code>、翻訳ログの通知を読みます。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。</p>
 </section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   E[Electrical 4] --&gt;|Pin| RCC[RCComponents]
   M[Mechanics 4] --&gt;|Flange| SMC[SpringMassComponents]
@@ -224,7 +224,7 @@
 python3 -m unittest tests.test_ch07_msl_usage -v
 omc src/Modelica/msl_version.mos
 </code></pre>
-<p>1 本目は引くクラスの一覧を出し、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、要求した 4.0.0 に対して読み込まれた版を印字します。</p>
+<p>1 本目は引くクラスの一覧を出し、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、要求した 4.1.0 に対して読み込まれた版を印字します。</p>
 </section><section class="slide" id="slide-8" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。数えるのは名前だけで、部品の時間応答は <a href="08-basic-models.html">08</a> と <a href="09-fluid-media.html">09</a> です。</p>
 <table>
 <thead>
@@ -243,7 +243,7 @@ omc src/Modelica/msl_version.mos
 <tr>
 <td><code>getVersion(Modelica)</code></td>
 <td><code>&quot;4.1.0&quot;</code></td>
-<td>手元で実行（omc 1.27.2）。CI は回さず、通知の文が同じ事実</td>
+<td>手元で実行（omc 1.27.2）。CI は回さず、run 46892562086 の通知が同じ事実（4.1.0 が使われた）</td>
 </tr>
 <tr>
 <td>checkModel の印字</td>
@@ -260,7 +260,7 @@ omc src/Modelica/msl_version.mos
 <p>Python の一致は OpenModelica が通した証拠ではありません。</p>
 </section><section class="slide" id="slide-9" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: <code>Class Modelica not found</code>。原因: MSL が読み込まれていません。確認: <code>loadModel(Modelica)</code> が <code>true</code> を返すかを見ます。</li>
-<li>症状: 4.0.0 で動いたと書いたら、実際は 4.1.0 だった。原因: <code>uses</code> と <code>loadModel</code> は要求で、処理系が替えます。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
+<li>症状: 要求した版で動いたと書いたら、別の版が使われていた。原因: <code>uses</code> と <code>loadModel</code> は要求で、処理系が替えます。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
 <li>症状: <code>Blocks</code> の信号線を <code>HeatPort</code> につなぎたくなる。原因: 信号と物理端子は別物です。確認: 両端の宣言を <code>extends</code> までたどり、端子の型を比べます（説明で、実行していません）。</li>
 </ul>
 </section><section class="slide" id="slide-10" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/07.md">演習 07</a> の「数える」「領域」「端子」「版」「誤りの指摘」と発展問題の 6 問。</p>
@@ -268,13 +268,13 @@ omc src/Modelica/msl_version.mos
 </section><section class="slide" id="slide-11" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>MSL は 17 のパッケージで、この教材は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。</li>
 <li>部品は領域のコネクタでつながり、端子は <code>extends</code> の先に書いてあります。</li>
-<li><code>uses</code> の版は要求で、CI が読んだのは 4.1.0 です。版は処理系の出力で確かめます。</li>
+<li>この教材は MSL 4.1.0 を要求し、4.1.0 が読み込まれます。版は処理系の出力で確かめます。</li>
 </ul>
 <p>次は <a href="08-basic-models.html">08</a> です。</p>
 </section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
 <li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引きません。</li>
-<li>【未確認】: <code>Examples</code> の中身、他の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。</li>
+<li>【未確認】: <code>Examples</code> の中身、他の内訳、4.0.0 を実際に読み込んだときのふるまい。</li>
 <li>配布元のファイルは全文を取得し、必要な宣言を読みました（要約を使っていません）。端子の表で番号の無い行はそのクラス自身の <code>.mo</code>（v4.1.0）の宣言を読みました。</li>
 </ul>
 <table>
@@ -294,12 +294,12 @@ omc src/Modelica/msl_version.mos
 <tr>
 <td>[55]</td>
 <td>https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo</td>
-<td><code>ConstantPropertyLiquidWater</code> の定義</td>
+<td><code>ConstantPropertyLiquidWater</code> の定義（v4.1.0 も同一、2026-12-03）</td>
 </tr>
 <tr>
 <td>[56]</td>
 <td>https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo</td>
-<td><code>StaticPipe</code> は <code>PartialStraightPipe</code> から <code>PartialTwoPort</code> を受ける</td>
+<td><code>StaticPipe</code> は <code>PartialStraightPipe</code> から <code>PartialTwoPort</code> を受ける（v4.1.0 も同じ、2026-12-03）</td>
 </tr>
 <tr>
 <td>[210]</td>

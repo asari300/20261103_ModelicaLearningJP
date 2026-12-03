@@ -38,10 +38,14 @@ class Counts(unittest.TestCase):
             if path.name != 'package.mo':
                 self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
 
-    def test_the_requested_version_is_4_0_0_everywhere(self):
-        self.assertIn('uses(Modelica(version="4.0.0"))', mu.mc.PACKAGE.read_text(encoding='utf-8'))
+    def test_the_requested_version_is_4_1_0_everywhere(self):
+        self.assertIn('uses(Modelica(version="4.1.0"))', mu.mc.PACKAGE.read_text(encoding='utf-8'))
         for name in ('ModelicaLearningJP/check.mos', 'verify.mos', 'msl_version.mos'):
-            self.assertIn('loadModel(Modelica, {"4.0.0"})', (ROOT / 'src/Modelica' / name).read_text(encoding='utf-8'), name)
+            self.assertIn('loadModel(Modelica, {"4.1.0"})', (ROOT / 'src/Modelica' / name).read_text(encoding='utf-8'), name)
+
+    def test_buildings_still_requests_4_0_0(self):
+        # S104: 統一したのは教材の要求だけ。Buildings v12.1.0 の uses は 4.0.0 なので、その側の読み込みの指定は変えない
+        self.assertIn('loadModel(Modelica, {"4.0.0"})', (ROOT / 'src/Modelica/external/verify-buildings.mos').read_text(encoding='utf-8'))
 
     def test_every_class_exists_in_the_top_level_list(self):
         self.assertEqual(len(mu.TOP_LEVEL), 17)
@@ -66,7 +70,7 @@ class Chapter(unittest.TestCase):
 
     def test_the_chapter_quotes_the_counts_and_the_ci_facts(self):
         for text in ('異なる 15 個で、使用は 16 回', 'Electrical 4、Mechanics 4、Fluid 3、Thermal 3、Media 1', '合計 15', 'run 46892562086',
-                     'requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead', '`"4.1.0"`', '23 と 23', '12 と 12', '72 と 72'):
+                     'requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead', 'Buildings requested package Modelica of version 4.0.0', '`"4.1.0"`', '23 と 23', '12 と 12', '72 と 72'):
             self.assertIn(text, CHAPTER)
 
     def test_cited_numbers_match_the_list(self):

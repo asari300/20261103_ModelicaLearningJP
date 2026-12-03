@@ -7,7 +7,7 @@
 | | |
 | --- | --- |
 | 版 | Buildings **v12.1.0**（2025-05-29）、commit `560c8e4337169b95d6570716784ff0bff5d7ad4e` |
-| MSL | 4.0.0（`Buildings/package.mo` の `uses(Modelica(version="4.0.0"))`）。教材の他のモデルと同じ MSL で、OpenModelica 1.27.2 の `omlibrary` に入っている |
+| MSL | `uses` は 4.0.0（`Buildings/package.mo` の `uses(Modelica(version="4.0.0"))`）。OpenModelica 1.27.2 は 4.1.0 を読み込み（CI のログの通知、run 46892562086）、教材の他のモデルと同じ MSL 4.1.0 を使う。どちらも `omlibrary` に入っている |
 | OpenModelica との相性 | OpenModelica のパッケージ索引で `fullSupport`（12.0.0・12.1.0・12.1.2・13.0.1・14.0.0 などが `fullSupport`。12.1.1 以降は MSL 4.1.0 を使う） |
 | 取得 | `git clone --depth 1 --branch v12.1.0` して、`git rev-parse HEAD` が上の commit と一致するかを確かめる。リリースの zip（255 MB）ではなく git にした理由: GitHub のリリース資産の直リンクが 504 を返し続けることがあり（この回の run 42466173046 の Rumoca の取得と、手元での Buildings の zip の取得で確認）、git の commit は内容で決まるので SHA-256 の固定と同じ強さになる。`actions/cache`（キー = commit）で 2 回目以降は取得しない |
 | ライセンス | 3-clause BSD（[Buildings README](https://github.com/lbl-srg/modelica-buildings/blob/v12.1.0/README.md)、[legal.html](https://github.com/lbl-srg/modelica-buildings/blob/v12.1.0/Buildings/legal.html)）。リポジトリには取り込まない |

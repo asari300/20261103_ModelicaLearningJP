@@ -376,7 +376,7 @@ h2 { letter-spacing: 0; }
   <header>
     <p class="eyebrow">07 Modelica Standard Libraryの地図：最上位のパッケージと、この教材の使い方</p>
     <h1>MSL は 17 のパッケージ。この教材の package.mo が引くのは 5 つ、15 クラス</h1>
-    <p class="lead">電気・機械・熱・流体の部品は、領域ごとのコネクタ（Pin・Flange・HeatPort・FluidPort）でつながる。Blocks と Units は 0 件。要求した版は 4.0.0 だが、CI が読み込んだのは 4.1.0。</p>
+    <p class="lead">電気・機械・熱・流体の部品は、領域ごとのコネクタ（Pin・Flange・HeatPort・FluidPort）でつながる。Blocks と Units は 0 件。要求した版も読み込まれた版も 4.1.0（2026-12-03 までの要求は 4.0.0）。</p>
   </header>
 
   <figure id="fig-map">
@@ -431,8 +431,9 @@ h2 { letter-spacing: 0; }
     <div class="ve-table"><table>
       <thead><tr><th>何</th><th>版</th></tr></thead>
       <tbody>
-        <tr><td>package.mo の uses、check.mos と verify.mos の loadModel</td><td>4.0.0（要求）</td></tr>
-        <tr><td>CI のログの通知（run 46892562086）</td><td>4.0.0 を要求、4.1.0 を使う</td></tr>
+        <tr><td>package.mo の uses、check.mos と verify.mos の loadModel</td><td>4.1.0（要求。12-03 までは 4.0.0）</td></tr>
+        <tr><td>CI のログの通知（run 46892562086、要求が 4.0.0 だったとき）</td><td>4.0.0 を要求、4.1.0 を使う</td></tr>
+        <tr><td>Buildings v12.1.0 の uses（buildings ジョブの通知）</td><td>4.0.0 を要求、4.1.0 を使う</td></tr>
         <tr><td>手元の omc 1.27.2 の getVersion</td><td>"4.1.0"</td></tr>
         <tr><td>配布元の現行</td><td>v4.1.0（2025-05-23）</td></tr>
       </tbody>

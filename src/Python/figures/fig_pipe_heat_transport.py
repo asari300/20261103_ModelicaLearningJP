@@ -33,7 +33,7 @@ RECORDED = (('1.403e7', 'doc/reports/STATUS.md', RUN),    # C*dT of the wall [J]
             ('1247', 'src/Modelica/external/README.md', RUN),   # equations (and variables) after checkModel
             ('85', 'src/Modelica/external/README.md', RUN))     # heater on-time [%]
 
-CP = 4184.0               # J/(kg K): ConstantPropertyLiquidWater, MSL 4.0.0 Media/Water/package.mo:50 (Buildings.Media.Water extends it)
+CP = 4184.0               # J/(kg K): ConstantPropertyLiquidWater, MSL Media/Water/package.mo:50, same in v4.0.0 and v4.1.0 (Buildings.Media.Water extends it)
 CP_SIZING = 4200.0        # J/(kg K): the constant in SimpleHouse mWat_flow_nominal = QHea_flow_nominal/10/4200
 Q_HOUSE = 700.0           # W, SimpleHouse QHea_flow_nominal
 DT_RADIATOR = 10.0        # K, SimpleHouse T_a_nominal 50 C - T_b_nominal 40 C

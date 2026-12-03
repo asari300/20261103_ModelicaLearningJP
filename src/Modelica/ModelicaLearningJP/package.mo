@@ -1,6 +1,6 @@
 within ;
 package ModelicaLearningJP
-  "Small equation examples; SI units. FluidCircuit uses MSL 4.0.0."
+  "Small equation examples; SI units. FluidCircuit uses MSL 4.1.0."
   model RC
     parameter Real R(unit="Ohm")=1;
     parameter Real C(unit="F")=1;
@@ -96,5 +96,5 @@ package ModelicaLearningJP
     connect(conductor.port_b, capacity.port);
     annotation(experiment(StopTime=600));
   end HeatCapacityComponents;
-  annotation(uses(Modelica(version="4.0.0")));
+  annotation(uses(Modelica(version="4.1.0")));
 end ModelicaLearningJP;

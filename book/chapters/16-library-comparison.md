@@ -20,7 +20,7 @@
 | 対応ツール | `supported_tools` | 動かせると書かれた処理系 | 動く処理系が分からない |
 | 実行状況 | カタログに無い | 本リポジトリの CI で動かしたか | 「未実行」と書く |
 
-最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.0.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。
+最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.1.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。
 
 ## 式の導出と単位の確認
 
@@ -61,7 +61,7 @@
 | VCLib（X-HD） | 冷凍 ヒートポンプ | 未確認 | 未確認 | 未確認 | 未実行 |
 | VCLibPy | 冷凍 ヒートポンプ 物性 | BSD-3-Clause（README記載） | 未確認 | 未確認 | 未実行 |
 
-Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 である（[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。
+Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。
 
 ## 比較表 2: 周辺分野の 9 件
 
@@ -71,7 +71,7 @@ Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.
 |---|---|---|---|---|---|
 | Chemical（Mateják） | 化学 物性 蓄電池 | BSD-3-Clause | 4.0（README記載） | 未確認 | 未実行 |
 | OMChemSim | 化学 プロセス | 未確認 | 未確認 | 未確認 | 未実行 |
-| Modelica Standard Library | 電気 電力 機械 熱 流体 制御 | 未確認 | 未確認 | 未確認 | CI 実行（4.0.0 を読む教材のモデル） |
+| Modelica Standard Library | 電気 電力 機械 熱 流体 制御 | 未確認 | 未確認 | 未確認 | CI 実行（4.1.0 を読む教材のモデル） |
 | PowerSystems | 電力 電気 風力 | Modelica License 2 | 4.0.0（2.0.0宣言） | 未確認 | 未実行 |
 | VirtualFCS | 水素 燃料電池 蓄電池 車両 | MIT（README） | 4.1.0（開発README） | OpenModelica 1.20–1.27（READMEの記載、1.24 win64を常用テスト） | 未実行 |
 | AircraftDynamics | 航空 機械 飛行力学 | GPL-3.0（README） | 未確認 | 未確認 | 未実行 |
@@ -151,7 +151,7 @@ python3 scripts/build_catalog.py search VCLibPy
 - 確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。
 - カタログは調査地図で網羅ではない。BuildingSystems と IDEAS の項が無い（[12](12-ibpsa.md) が扱う）。
 - 【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、`t_run` の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。
-- CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.0.0 を読む教材の 8 モデル（`src/Modelica/verify.mos`）だけ。
+- CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（`src/Modelica/verify.mos`）だけ。
 - [120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md
 - [121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md
 - [122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md

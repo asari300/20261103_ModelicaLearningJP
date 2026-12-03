@@ -47,7 +47,7 @@
 </tr>
 </tbody>
 </table>
-<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.0.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。</p>
+<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.1.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。</p>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>候補を絞ったあと、計算の手間を見積もる。</p>
 <ol>
 <li>総時間は <code>T = N_runs × t_run</code>。<code>N_runs</code> は実行の回数（無次元）、<code>t_run</code> は 1 回の実測の時間（s）で、T の単位は s になる。</li>
@@ -153,7 +153,7 @@
 </tr>
 </tbody>
 </table>
-<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 である（<a href="11-buildings.html">11</a>）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。</p>
+<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。<a href="11-buildings.html">11</a>）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。</p>
 </section><section class="slide" id="slide-6" aria-label="比較表 2: 周辺分野の 9 件"><h2>比較表 2: 周辺分野の 9 件</h2><p>分野ごとの読み方は <a href="17-other-domains.html">17</a> で扱う。ここでは同じ列で並べる。</p>
 <table>
 <thead>
@@ -189,7 +189,7 @@
 <td>未確認</td>
 <td>未確認</td>
 <td>未確認</td>
-<td>CI 実行（4.0.0 を読む教材のモデル）</td>
+<td>CI 実行（4.1.0 を読む教材のモデル）</td>
 </tr>
 <tr>
 <td>PowerSystems</td>
@@ -310,7 +310,7 @@ python3 scripts/build_catalog.py search VCLibPy
 <li>確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。</li>
 <li>カタログは調査地図で網羅ではない。BuildingSystems と IDEAS の項が無い（<a href="12-ibpsa.html">12</a> が扱う）。</li>
 <li>【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、<code>t_run</code> の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。</li>
-<li>CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.0.0 を読む教材の 8 モデル（<code>src/Modelica/verify.mos</code>）だけ。</li>
+<li>CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（<code>src/Modelica/verify.mos</code>）だけ。</li>
 <li>[120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md</li>
 <li>[121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md</li>
 <li>[122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md</li>

@@ -83,7 +83,7 @@ end Variant;
 
 MSL の `Modelica.Blocks.Continuous.PI` は `extends Interfaces.SISO;` と書き、`SISO` は `RealInput u` と `RealOutput y` を持つ partial block です。`RealInput` は `input Real` のコネクタです [203]。
 
-このリポジトリの `ThermalPlant` は block でなく、model の次の宣言が FMU の入出力です（[21](21-fmu-export.md)）。
+教材の `ThermalPlant` は block でなく、model の次の宣言が FMU の入出力です（[21](21-fmu-export.md)）。
 
 ```modelica
   input Real TEnv(unit="K") = 293.15;
@@ -111,14 +111,14 @@ MSL の `Modelica.Blocks.Continuous.PI` は `extends Interfaces.SISO;` と書き
 
 ## 数値例 2: extends の段数を数える
 
-MSL 4.0.0 のソースで、`extends` の連なりを数えます。
+MSL の `extends` の連なりを数えます。
 
 | 部品 | 連なり | 段 |
 | --- | --- | --- |
 | `StaticPipe` | → `PartialStraightPipe` → `PartialTwoPort` | 2 |
 | `PI` | → `SISO` → `Icons.Block` | 2 |
 
-どちらも途中の基底は partial で、端の `PartialTwoPort` と `Icons.Block` に `extends` はありません。手元の MSL を読んで数え、同じ行を配布元でも確かめました [203]。派生ライブラリでは `extends` の先頭の名前が替わります（[12](12-ibpsa.md)）。
+どちらも途中の基底は partial で、端の `PartialTwoPort` と `Icons.Block` に `extends` はありません。手元の MSL で数え、同じ行を配布元でも確かめました [203]。派生ライブラリでは `extends` の先頭の名前が替わります（[12](12-ibpsa.md)）。
 
 ## 実行
 
@@ -163,7 +163,7 @@ python3 -m unittest tests.test_ch06_package_structure -v
 
 ## 制約と出典
 
-- 確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。
+- 確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。v4.1.0 も同じ（全文、12-03）。
 - 【未確認】: `inner`・`outer`（`FluidCircuit` の `inner ... system`）。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（2026-12-02 UTC）。
 - [200] [Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（同。7.1 extends、7.2.6 final、7.3 redeclare・constrainedby。要約モデル経由）。
