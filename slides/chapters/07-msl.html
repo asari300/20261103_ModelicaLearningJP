@@ -1,10 +1,10 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica Standard Libraryの地図</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Modelica Standard Libraryの地図</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: 最上位のパッケージ</a></li><li><a href="#slide-3">部品の探し方</a></li><li><a href="#slide-4">数値例 1: 教材が名前で引く MSL のクラス</a></li><li><a href="#slide-5">数値例 2: 要求した版と、読み込まれた版</a></li><li><a href="#slide-6">構成図</a></li><li><a href="#slide-7">実行</a></li><li><a href="#slide-8">期待結果と図の読み方</a></li><li><a href="#slide-9">よくある誤りと切り分け</a></li><li><a href="#slide-10">演習</a></li><li><a href="#slide-11">まとめと次の章</a></li><li><a href="#slide-12">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica Standard Libraryの地図</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>Modelica Standard Libraryの地図</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">原理: 最上位のパッケージ</a></li><li><a href="#slide-3">部品の探し方</a></li><li><a href="#slide-4">数値例 1: 教材が名前で引く MSL のクラス</a></li><li><a href="#slide-5">数値例 2: 要求した版と、読み込まれた版</a></li><li><a href="#slide-6">数値例 3: `Examples` を 3 つ実行する</a></li><li><a href="#slide-7">構成図</a></li><li><a href="#slide-8">実行</a></li><li><a href="#slide-9">期待結果と図の読み方</a></li><li><a href="#slide-10">よくある誤りと切り分け</a></li><li><a href="#slide-11">演習</a></li><li><a href="#slide-12">まとめと次の章</a></li><li><a href="#slide-13">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
 <li>4 つの手順で、MSL の部品を領域から探せる。</li>
 <li><code>package.mo</code> が引く MSL のクラスを数え、どのコネクタでつながるかを読める。</li>
 <li><code>uses</code> で要求した版と、処理系が読み込んだ版を区別して書ける。</li>
 </ul>
 <p>前提は <a href="03-language.html">03</a>（宣言）と <a href="04-acausal.html">04</a>（接続）です。時間は 45 分。次は <a href="08-basic-models.html">08</a> です。</p>
-</section><section class="slide" id="slide-2" aria-label="原理: 最上位のパッケージ"><h2>原理: 最上位のパッケージ</h2><p>MSL は Modelica Association が言語と並行して開発する無償のライブラリで、機械・電気・磁気・熱・流体・制御の部品を含みます [10]。<code>Modelica</code> の下に 17 のパッケージが並び、v4.0.0 と v4.1.0 で同じです [210]。主軸の建築設備・熱流体・制御は Thermal・Fluid・Media・Blocks に当たります。電気と機械は、解を予測しやすい小さな系で部品の仕組みを学ぶ入口です。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 最上位のパッケージ"><h2>原理: 最上位のパッケージ</h2><p>MSL は Modelica Association が言語と並行して開発する無償のライブラリで、機械・電気・磁気・熱・流体・制御の部品を含みます [10]。<code>Modelica</code> の下に 17 のパッケージが並び、v4.0.0 と v4.1.0 で同じです [210]。主軸の建築設備・熱流体・制御は Thermal・Fluid・Media・Blocks に当たります。</p>
 <p>右の列はこの教材の <code>package.mo</code> が引く異なるクラスの数です。</p>
 <table>
 <thead>
@@ -102,10 +102,10 @@
 </tr>
 </tbody>
 </table>
-<p>Blocks と Units が 0 なのは、教材の 8 つの model が単位を <code>unit=&quot;V&quot;</code> の属性で書き、切替を <code>when</code> で書くからです。MSL の能力とは関係ありません。</p>
+<p>Blocks と Units が 0 なのは、教材の model が単位を属性で、切替を <code>when</code> で書くからで、MSL の能力とは関係ありません。</p>
 </section><section class="slide" id="slide-3" aria-label="部品の探し方"><h2>部品の探し方</h2><ol>
-<li>パッケージの木をたどります。領域の下は <code>Examples</code>・<code>Interfaces</code> と、部品の種類（<code>Components</code>・<code>Basic</code>・<code>Sources</code>・<code>Sensors</code>・<code>Pipes</code> など）に分かれます。熱は <code>Thermal.HeatTransfer</code> の <code>Components</code> に <code>ThermalConductor</code> と <code>HeatCapacitor</code>、<code>Sources</code> に <code>FixedTemperature</code> があります [211]。</li>
-<li><code>Examples</code> を見ます。電気・並進機械・伝熱・流体の下位のパッケージの一覧に、それぞれ <code>Examples</code> があります [211]〜[214]。中身は読んでおらず、使い方の見本としての質は【未確認】です。</li>
+<li>パッケージの木をたどります。領域の下は <code>Examples</code>・<code>Interfaces</code> と、部品の種類（<code>Components</code>・<code>Sources</code> など）に分かれます。熱は <code>Thermal.HeatTransfer</code> の <code>Components</code> に <code>ThermalConductor</code> と <code>HeatCapacitor</code>、<code>Sources</code> に <code>FixedTemperature</code> があります [211]。</li>
+<li><code>Examples</code> を見ます。電気・並進機械・伝熱・流体の下位のパッケージに、それぞれ <code>Examples</code> があります [211]〜[214]。そのうち 3 つを数値例 3 で実行しました。</li>
 <li>コネクタの型で絞ります。つなげるのは同じ領域の端子どうしで、熱は <code>HeatPort</code>、電気は <code>Pin</code>、並進は <code>Flange</code>、流体は <code>FluidPort</code> です（変数の表は <a href="17-other-domains.html">17</a>）。信号の <code>Blocks</code> は保存則を伴いません。</li>
 <li><code>extends</code> をたどります。<code>ThermalConductor</code> は端子を自分で宣言せず、<code>Interfaces.Element1D</code> から <code>port_a</code> と <code>port_b</code> を受けます [217]。継承は <a href="06-design.html">06</a> です。</li>
 </ol>
@@ -207,25 +207,59 @@
     annotation(experiment(StopTime=600));
   end HeatCapacityComponents;
 </code></pre>
-<p>式は <code>connect</code> の 2 本だけで、<code>ambient.port</code> と <code>conductor.port_a</code> はどちらも熱の端子です。CI の checkModel の印字は <code>RCComponents</code> が 23 と 23、<code>SpringMassComponents</code> が 23 と 23、<code>HeatCapacityComponents</code> が 12 と 12、<code>FluidCircuit</code> が 72 と 72 でした（CI、run 46892562086）。部品の中の式が加わった数で、<code>RCComponents</code> の内訳は <a href="04-acausal.html">04</a>。部品版が式版と許容差内で一致することは、CI の <code>src/Modelica/verify_results.py</code> が比べます（<code>RCComponents</code> の <code>capacitor.v</code> と <code>RC</code> の <code>v</code> は 1e-4、他の 2 つは 1e-3）。</p>
+<p>式は <code>connect</code> の 2 本だけで、<code>ambient.port</code> と <code>conductor.port_a</code> はどちらも熱の端子です。CI の checkModel の印字は <code>RCComponents</code> が 23 と 23、<code>SpringMassComponents</code> が 23 と 23、<code>HeatCapacityComponents</code> が 12 と 12、<code>FluidCircuit</code> が 72 と 72 でした（CI、run 46892562086。<code>RCComponents</code> の内訳は <a href="04-acausal.html">04</a>）。部品版が式版と許容差内で一致することは、CI の <code>src/Modelica/verify_results.py</code> が比べます（<code>RCComponents</code> は 1e-4、他の 2 つは 1e-3）。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.1.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.1.0&quot;})</code> で 4.1.0 を要求します。S104（2026-12-03）までは 4.0.0 を要求しており、CI の <code>openmodelica</code> ジョブのログに次の通知がありました（run 46892562086）。</p>
 <pre><code class="language-text">Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 </code></pre>
-<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と、同じ形で通知しました（同じ run、<a href="11-buildings.html">11</a>）。確かめるには <code>uses</code>、<code>getVersion(Modelica)</code>、翻訳ログの通知を読みます。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。</p>
-</section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と、同じ形で通知しました（同じ run、<a href="11-buildings.html">11</a>）。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 3: `Examples` を 3 つ実行する"><h2>数値例 3: `Examples` を 3 つ実行する</h2><p>MSL 4.1.0 の <code>Examples</code> から 3 つを <code>msl-examples.mos</code> で <code>checkModel</code> と <code>simulate</code> し、<code>verify_msl_examples.py</code> が物理で照合します（どちらも <code>src/Modelica/</code>）。手元で実行しました（OpenModelica 1.27.2、2026-12-03）。CI の <code>openmodelica</code> ジョブが同じ検査を回します。</p>
+<table>
+<thead>
+<tr>
+<th><code>Examples</code></th>
+<th>自作モデル（08 章）</th>
+<th>checkModel の式と変数</th>
+<th>照合した物理（許容幅）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Modelica.Thermal.HeatTransfer.Examples.TwoMasses</code></td>
+<td><code>HeatCapacity</code></td>
+<td>20 と 20</td>
+<td>熱容量 x 温度の和が一定（1e-6 J）。温度は時定数 0.75 s の解析解と合い（5e-3 K）、単調に 323.15 K へ寄って交わらない</td>
+</tr>
+<tr>
+<td><code>Modelica.Mechanics.Translational.Examples.Oscillator</code></td>
+<td><code>SpringMass</code></td>
+<td>50 と 50</td>
+<td>共鳴で押した質点が、減衰なしも減衰つきも解析解と合う（5e-5 m）。減衰つきの振幅（約 1 mm）が小さく、ダンパの損失は 0 以上</td>
+</tr>
+<tr>
+<td><code>Modelica.Electrical.Analog.Examples.Resistor</code></td>
+<td><code>RC</code> の抵抗</td>
+<td>28 と 28</td>
+<td>損失電力 = v x i = 環境へ出る熱（1e-6 W）。熱ポートは 293.15 K + P/G。ピーク電力は 2 次式の解 479.4 W と 0.1 W 以内</td>
+</tr>
+</tbody>
+</table>
+<p>違いは、<code>TwoMasses</code> は 2 つの熱容量が寄り合うこと、<code>Oscillator</code> は固有角周波数 100 rad/s で外力を加えること、<code>Resistor</code> は電気の損失を熱ポートで熱に移すことです。</p>
+</section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   E[Electrical 4] --&gt;|Pin| RCC[RCComponents]
   M[Mechanics 4] --&gt;|Flange| SMC[SpringMassComponents]
   T[Thermal 3] --&gt;|HeatPort| HCC[HeatCapacityComponents]
   F[Fluid 3] --&gt;|FluidPort| FC[FluidCircuit]
   Me[Media 1] --&gt;|Medium| FC
 </code></pre>
-<p>左が領域、数字が引くクラス数、右が部品をつなぐ model です。矢印の上の語はつなぐコネクタの型の種類です。<code>Blocks</code> は 0 件なので描きません。</p>
-</section><section class="slide" id="slide-7" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Modelica/msl_usage.py
+<p>左が領域、数字が引くクラス数、右が部品をつなぐ model、矢印の上の語がコネクタの型です。</p>
+</section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Modelica/msl_usage.py
 python3 -m unittest tests.test_ch07_msl_usage -v
 omc src/Modelica/msl_version.mos
+omc src/Modelica/msl-examples.mos | tee /tmp/msl-examples.log
+python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl-examples
 </code></pre>
-<p>1 本目は引くクラスの一覧を出し、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、要求した 4.1.0 に対して読み込まれた版を印字します。</p>
-</section><section class="slide" id="slide-8" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。数えるのは名前だけで、部品の時間応答は <a href="08-basic-models.html">08</a> と <a href="09-fluid-media.html">09</a> です。</p>
+<p>1 本目はクラスの一覧、2 本目は本文の表との一致の試験、3 本目は読み込まれた版（OpenModelica が要る）、4・5 本目は数値例 3 の実行と照合です。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章に結果の図はありません。部品の時間応答は <a href="08-basic-models.html">08</a> と <a href="09-fluid-media.html">09</a> です。</p>
 <table>
 <thead>
 <tr>
@@ -251,31 +285,34 @@ omc src/Modelica/msl_version.mos
 <td>CI の既存の記録（run 46892562086）</td>
 </tr>
 <tr>
+<td><code>Examples</code> 3 つの checkModel と物理</td>
+<td>20 と 20、50 と 50、28 と 28。照合は全項目が許容幅内</td>
+<td>手元で実行（omc 1.27.2、2026-12-03）。CI の <code>openmodelica</code> ジョブが同じ検査を回す</td>
+</tr>
+<tr>
 <td>端子の型の表</td>
 <td>配布元のソースの宣言と一致</td>
 <td>手で読んだ（機械の照合は無い）</td>
 </tr>
 </tbody>
 </table>
-<p>Python の一致は OpenModelica が通した証拠ではありません。</p>
-</section><section class="slide" id="slide-9" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+</section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: <code>Class Modelica not found</code>。原因: MSL が読み込まれていません。確認: <code>loadModel(Modelica)</code> が <code>true</code> を返すかを見ます。</li>
 <li>症状: 要求した版で動いたと書いたら、別の版が使われていた。原因: <code>uses</code> と <code>loadModel</code> は要求で、処理系が替えます。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
-<li>症状: <code>Blocks</code> の信号線を <code>HeatPort</code> につなぎたくなる。原因: 信号と物理端子は別物です。確認: 両端の宣言を <code>extends</code> までたどり、端子の型を比べます（説明で、実行していません）。</li>
 </ul>
-</section><section class="slide" id="slide-10" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/07.md">演習 07</a> の「数える」「領域」「端子」「版」「誤りの指摘」と発展問題の 6 問。</p>
+</section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/07.md">演習 07</a> の「数える」「領域」「端子」「版」「誤りの指摘」「動かして比べる」と発展問題の 7 問。</p>
 <p>図解は <a href="../../book/figures/explainers/ch07-msl-usage-map.html">ch07-msl-usage-map.html</a>、ノートは <code>src/marimo/ch07_msl_usage_map.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
-</section><section class="slide" id="slide-11" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+</section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>MSL は 17 のパッケージで、この教材は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。</li>
 <li>部品は領域のコネクタでつながり、端子は <code>extends</code> の先に書いてあります。</li>
 <li>この教材は MSL 4.1.0 を要求し、4.1.0 が読み込まれます。版は処理系の出力で確かめます。</li>
 </ul>
 <p>次は <a href="08-basic-models.html">08</a> です。</p>
-</section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-02 UTC。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
+</section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+<li>確認日: 2026-12-02 UTC（[55][56] の本文の取得と数値例 3 の実行は 2026-12-03）。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
 <li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引きません。</li>
-<li>【未確認】: <code>Examples</code> の中身、他の内訳、4.0.0 を実際に読み込んだときのふるまい。</li>
-<li>配布元のファイルは全文を取得し、必要な宣言を読みました（要約を使っていません）。端子の表で番号の無い行はそのクラス自身の <code>.mo</code>（v4.1.0）の宣言を読みました。</li>
+<li>【未確認】: 実行しなかった <code>Examples</code> の中身、4.0.0 を実際に読み込んだときのふるまい。</li>
+<li>配布元のファイルは全文を取得し、必要な宣言を読みました。[10] は他章では要旨で、この章は全文です。端子の表で番号の無い行と数値例 3 の 3 つは、手元の MSL 4.1.0 の <code>.mo</code> の宣言を読みました（URL の出典は未登録）。</li>
 </ul>
 <table>
 <thead>
