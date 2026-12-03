@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S108 MSL の Examples を実行 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S108 MSL の Examples を実行">
+
+<section class="slide" id="S01">
+  <span class="tag">S108 · 2026-12-03 · 07 章</span>
+  <h1>MSL の Examples を 3 つ実行</h1>
+  <p class="lead">07 章の「Examples は読んだだけ・未実行」を、実行の事実に置き換えた</p>
+  <div class="big">3 つとも <b>checkModel と simulate が通り</b>、<b>物理で照合</b>した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>所有者の判断「扱うライブラリを増やす」「実行してよい」</h1>
+  <ul>
+    <li>MSL 4.1.0 の <code>Examples</code> から、教材の自作モデルと同じ物理のものを 3 つ選ぶ</li>
+    <li>手元の omc 1.27.2 で実行し、CI の <code>openmodelica</code> ジョブに step を足す</li>
+    <li>07 章（字数の上限 3,500 字）に実行の結果を載せる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">選んだ 3 つ</span>
+  <h1>自作モデルとの対応</h1>
+  <table>
+    <tr><th>Examples（<code>Modelica.</code> の下）</th><th>自作（08 章）</th><th>式と変数</th></tr>
+    <tr><td><code>Thermal.HeatTransfer.Examples.TwoMasses</code></td><td><code>HeatCapacity</code></td><td>20 と 20</td></tr>
+    <tr><td><code>Mechanics.Translational.Examples.Oscillator</code></td><td><code>SpringMass</code></td><td>50 と 50</td></tr>
+    <tr><td><code>Electrical.Analog.Examples.Resistor</code></td><td><code>RC</code> の抵抗</td><td>28 と 28</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">照合した物理</span>
+  <h1>数値の一致だけにしない</h1>
+  <table>
+    <tr><th>例</th><th>確かめたこと</th></tr>
+    <tr><td>TwoMasses</td><td>熱容量 x 温度の和が一定、時定数 0.75 s の解析解、単調で交わらない</td></tr>
+    <tr><td>Oscillator</td><td>共鳴で押した質点が減衰なし・ありの解析解と合う、ダンパの損失は 0 以上</td></tr>
+    <tr><td>Resistor</td><td>損失電力 = v x i = 環境へ出る熱、熱ポートの温度、ピーク電力 479.4 W</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">CI</span>
+  <h1><code>openmodelica</code> ジョブに step を 1 つ</h1>
+  <ul>
+    <li>新しいジョブは作らない（S107 がジョブを足しているため）</li>
+    <li>FMU の受け渡しの後、marimo の step の前に置く</li>
+    <li>CI の結果は親がマージ後に確かめる（作業記録の欄）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">字数</span>
+  <h1>07 章は 3,493 字から 3,500 字へ</h1>
+  <p>足した分は、同じ量を別の箇所から削って収めた。出典は表に逃がしていない。演習は 1 問足して 7 問。</p>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>omc src/Modelica/msl-examples.mos | tee /tmp/msl-examples.log
+python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl-examples</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">Examples を実行</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">core の FAIL</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>判断待ちと積み残し</h1>
+  <ul>
+    <li>3 つの <code>Examples</code> の URL の出典を <code>references.md</code> に足すか</li>
+    <li>Excalidraw の SVG は、描画を回さず同じ字を差し替えた</li>
+    <li>Fluid の <code>Examples</code> は未採用（PumpingSystem は checkModel だけ通った）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

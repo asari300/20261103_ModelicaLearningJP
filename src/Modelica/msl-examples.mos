@@ -1,0 +1,10 @@
+// S108: MSL 4.1.0 の Examples から 3 つを checkModel・simulate する（リポジトリの根を cwd に `omc src/Modelica/msl-examples.mos`）。
+// CI の openmodelica ジョブの step が回し、照合は src/Modelica/verify_msl_examples.py。simulate の区間は各 Example の experiment 注釈の値。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+mkdir("data/cache/msl-examples"); cd("data/cache/msl-examples");
+checkModel(Modelica.Thermal.HeatTransfer.Examples.TwoMasses); getErrorString();
+checkModel(Modelica.Mechanics.Translational.Examples.Oscillator); getErrorString();
+checkModel(Modelica.Electrical.Analog.Examples.Resistor); getErrorString();
+simulate(Modelica.Thermal.HeatTransfer.Examples.TwoMasses, outputFormat="csv", fileNamePrefix="TwoMasses"); getErrorString();
+simulate(Modelica.Mechanics.Translational.Examples.Oscillator, outputFormat="csv", fileNamePrefix="Oscillator"); getErrorString();
+simulate(Modelica.Electrical.Analog.Examples.Resistor, outputFormat="csv", fileNamePrefix="Resistor"); getErrorString();
