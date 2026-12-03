@@ -42,7 +42,7 @@
 - `validate_repository.py`: 0 errors。`check_docs.py`: 文書 444 件・相対リンク 1243 件・切れ 0 件。manifest: 最後のコミットで作り直し、`verify` を通した。
 - `--protocols`: `.venv-protocols` が無く作らず、CI の `protocols` ジョブに任せる（Modbus の loopback は core の `tests.test_modbus_loopback` と新しい試験が実ソケットで通った）。
 - セッション記録の `--check`・漏洩検査: 親が行う。
-- CI の結果: 【親が記入】
+- CI の結果: S105 自身の CI は、マージ後に親が確かめる（Rust は、親が 2026-12-03 に手元で `cargo test --locked` を回し、fmi-feedthrough の 7 件が通り 1 件が ignored（参照 FMU が要る）であることを確認した）
 
 ## 残したこと
 
