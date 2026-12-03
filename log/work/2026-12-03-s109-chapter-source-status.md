@@ -40,7 +40,7 @@ S106 が `book/references.md` の全 193 項に付けた取得状態の区分と
 - `scripts/validate_repository.py`: 0 errors。`check_docs.py`: 切れ 0 件。`scripts/build_figures.py --check`: 差 0・エラー 0。
 - `scripts/validate_all.py`: `CORE: PASS=276 FAIL=0 SKIP=0 EXPECTED_FAIL=0`、終了コード 0。
 - 回していない: `mise run check` の全体、任意群（FMI・SSP・protocols・lang・browser）。図解 3 枚の `.src.html` の作り直し（`mise run explainers:build`、未実行）。
-- CI の結果: 【親が記入】
+- CI の結果: S109 自身の CI は、マージ後に親が確かめる
 
 ## 残したこと
 
