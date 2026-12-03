@@ -34,7 +34,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[package.order](src/Modelica/ModelicaLearningJP/package.order) / [check.mos](src/Modelica/ModelicaLearningJP/check.mos)|パッケージ順序とOpenModelica検査・実行手順|
 |[basics.py](src/Python/examples/basics.py)|Python数値解・解析解・保存則比較|
 |[data/basics/](data/basics/)|基礎例のCSVとSVG。合成計算結果|
-|[外部ライブラリ例](src/Modelica/external/README.md) / [verify-buildings.mos](src/Modelica/external/verify-buildings.mos) / [verify_buildings.py](src/Modelica/external/verify_buildings.py)|Buildings v12.1.0 の SimpleHouse を CI の OpenModelica で検査・1 日実行し、室温・暖房・エネルギー収支を確かめる（S025）。MSL基礎と分離|
+|[外部ライブラリ例](src/Modelica/external/README.md) / [verify-buildings.mos](src/Modelica/external/verify-buildings.mos) / [verify_buildings.py](src/Modelica/external/verify_buildings.py)|Buildings v12.1.0 の SimpleHouse を CI の OpenModelica で検査・1 日実行し、室温・暖房・エネルギー収支を確かめる（S025）。IBPSA の PlugFlowPipe と AixLib の SimpleRoomOneElement は verify-ibpsa.mos・verify_ibpsa.py・verify-aixlib.mos・verify_aixlib.py（S107）。MSL基礎と分離|
 |[ThermalPlant.mo](src/Modelica/ThermalPlant/ThermalPlant.mo) / [export.mos](src/Modelica/ThermalPlant/export.mos)|設備FMUの生成元とコマンド。CI の `openmodelica` ジョブで FMU を生成・照合（S012、[verify.mos](src/Modelica/verify.mos) / [verify_results.py](src/Modelica/verify_results.py)）|
 |[fmu_run.py](src/Python/examples/fmu_run.py)|FMPyで入力CSVから出力CSV/SVGを得る|
 |[Rust README](src/Rust/fmi-feedthrough/README.md)|Linux x86_64のFMI2 CS raw FFI例、数値例、build/test|

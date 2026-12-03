@@ -380,6 +380,83 @@ jobs:
       - name: 物理として言えることを確かめる
         run: python3 src/Modelica/external/verify_buildings.py "$RUNNER_TEMP/buildings.log" "$RUNNER_TEMP/buildings-out"
 
+  ibpsa-aixlib:
+    # S107: 外部ライブラリの 2 つ目と 3 つ目。ライブラリ自身の Examples を 1 つずつ OpenModelica 1.27.2 で checkModel・simulate し、物理として言えることを確かめる。
+    #   IBPSA（commit 7d578c0。master の 4.0.0 で、4.0.0 のタグは無い）の Fluid.FixedResistances.Examples.PlugFlowPipe（1000 s。12 章）
+    #   AixLib v3.0.1 の ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement（1 年。13 章。SDF・Modelica_DeviceDrivers は入れない）
+    # 取得は commit を確かめてから actions/cache に置く（Buildings と同じ。理由は src/Modelica/external/README.md）。2 つを 1 ジョブにしたのは OpenModelica を入れる時間を 1 回にするため
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      IBPSA_COMMIT: 7d578c0f5296cbea426f033d03a5d1993cdfc100
+      AIXLIB_TAG: v3.0.1
+      AIXLIB_COMMIT: e5df9a8da27833ee391c2f7a0adbcd80278f47d2
+    steps:
+      - uses: actions/checkout@v7
+      - name: OpenModelica 1.27.2 を入れる
+        shell: bash
+        run: |
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors https://build.openmodelica.org/apt/openmodelica.asc -o "$RUNNER_TEMP/openmodelica.asc"
+          got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
+          test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
+          sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          sudo apt-get update -q
+          sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
+      - uses: actions/cache@v6
+        id: cache-ibpsa
+        with:
+          path: ${{ runner.temp }}/modelica-ibpsa
+          key: ibpsa-${{ env.IBPSA_COMMIT }}
+      - uses: actions/cache@v6
+        id: cache-aixlib
+        with:
+          path: ${{ runner.temp }}/modelica-aixlib
+          key: aixlib-${{ env.AIXLIB_COMMIT }}
+      - name: IBPSA を commit で取得する
+        if: steps.cache-ibpsa.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-ibpsa"
+            git init -q "$RUNNER_TEMP/modelica-ibpsa" \
+              && git -C "$RUNNER_TEMP/modelica-ibpsa" remote add origin https://github.com/ibpsa/modelica-ibpsa.git \
+              && git -C "$RUNNER_TEMP/modelica-ibpsa" fetch -q --depth 1 origin "$IBPSA_COMMIT" \
+              && git -C "$RUNNER_TEMP/modelica-ibpsa" checkout -q --detach FETCH_HEAD && break
+            sleep 20
+          done
+      - name: AixLib を取得する
+        if: steps.cache-aixlib.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-aixlib"
+            git clone --depth 1 --branch "$AIXLIB_TAG" https://github.com/RWTH-EBC/AixLib.git "$RUNNER_TEMP/modelica-aixlib" && break
+            sleep 20
+          done
+      - name: commit を確かめる
+        run: |
+          test "$(git -C "$RUNNER_TEMP/modelica-ibpsa" rev-parse HEAD)" = "$IBPSA_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/modelica-aixlib" rev-parse HEAD)" = "$AIXLIB_COMMIT"
+          grep -n 'uses(Modelica' "$RUNNER_TEMP/modelica-ibpsa/IBPSA/package.mo" "$RUNNER_TEMP/modelica-aixlib/AixLib/package.mo"
+          du -sh "$RUNNER_TEMP/modelica-ibpsa" "$RUNNER_TEMP/modelica-aixlib"
+      - name: IBPSA の PlugFlowPipe を検査・1000 s 実行
+        shell: bash
+        run: |
+          export IBPSA_ROOT="$RUNNER_TEMP/modelica-ibpsa" OUTDIR="$RUNNER_TEMP/ibpsa-out"
+          time omc src/Modelica/external/verify-ibpsa.mos | tee "$RUNNER_TEMP/ibpsa.log"
+          ls -la "$OUTDIR"
+      - name: IBPSA: 物理として言えることを確かめる
+        run: python3 src/Modelica/external/verify_ibpsa.py "$RUNNER_TEMP/ibpsa.log" "$RUNNER_TEMP/ibpsa-out"
+      - name: AixLib の SimpleRoomOneElement を検査・1 年実行
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          export AIXLIB_ROOT="$RUNNER_TEMP/modelica-aixlib" OUTDIR="$RUNNER_TEMP/aixlib-out"
+          time omc src/Modelica/external/verify-aixlib.mos | tee "$RUNNER_TEMP/aixlib.log"
+          ls -la "$OUTDIR"
+      - name: AixLib: 物理として言えることを確かめる
+        if: ${{ !cancelled() }}
+        run: python3 src/Modelica/external/verify_aixlib.py "$RUNNER_TEMP/aixlib.log" "$RUNNER_TEMP/aixlib-out"
+
   rumoca:
     # S025: Rumoca（Rust 製の Modelica コンパイラ）v0.10.4 の CLI（Linux x86_64、SHA-256 固定。GlobeMode の fetch-rumoca と同じ考え方）で
     # src/Modelica/rumoca/Decay.mo を solve IR にし、シミュレーションして解析解 x = exp(-0.1 t) と比べる。Rumoca は Apache-2.0

@@ -60,12 +60,12 @@ class TasksAndJobs(unittest.TestCase):
             self.assertIn(task, tasks)
         self.assertEqual(sorted(set(tasks) - set(inv.WITH_TASK.values())), ['docs:check', 'explainers:build', 'explainers:check', 'explainers:excalidraw', 'setup'])
 
-    def test_thirteen_jobs_each_in_exactly_one_group(self):
-        self.assertEqual(len(JOBS), 13)
-        self.assertEqual(len(set(JOBS)), 13)
+    def test_fourteen_jobs_each_in_exactly_one_group(self):
+        self.assertEqual(len(JOBS), 14)
+        self.assertEqual(len(set(JOBS)), 14)
         grouped = [j for group in SPLIT.values() for j in group]
         self.assertEqual(sorted(grouped), sorted(JOBS), '分けていないジョブか、ci.yml に無いジョブがある')
-        self.assertEqual([len(v) for v in SPLIT.values()], [6, 1, 3, 3])
+        self.assertEqual([len(v) for v in SPLIT.values()], [6, 1, 4, 3])
 
     def test_check_and_rust_test_are_only_part_of_their_ci_jobs(self):
         core, rust = ci_named_steps('core'), ci_named_steps('rust')
@@ -92,7 +92,7 @@ class ChapterAndExercise(unittest.TestCase):
     def test_the_command_prints_the_counts_in_the_chapter(self):
         out = subprocess.run([sys.executable, str(ROOT / 'src/Python/examples/env_inventory.py')], capture_output=True, text=True, check=True).stdout.splitlines()
         self.assertEqual(out[0], 'tools=9 lock_names=9 lock_entries=10 tasks=11')
-        self.assertEqual(out[1], 'ci_jobs=13 with_task=6 other_venv=1 own_tool=3 not_local=3')
+        self.assertEqual(out[1], 'ci_jobs=14 with_task=6 other_venv=1 own_tool=4 not_local=3')
         self.assertEqual(out[2], 'requirements=slides:2 browser:1 fmi:19 marimo:24')
 
     def test_the_chapter_tools_table_matches_mise_toml(self):
@@ -113,7 +113,7 @@ class ChapterAndExercise(unittest.TestCase):
         self.assertIn('2・1・19・24', CHAPTER)
 
     def test_the_chapter_task_numbers(self):
-        for text in ('9 つ', '10', '13 ジョブ', 'タスクは 11 あります', '`check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`', 'omc=1.27.2-1'):
+        for text in ('9 つ', '10', '14 ジョブ', 'タスクは 11 あります', '`check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`', 'omc=1.27.2-1'):
             self.assertIn(text, CHAPTER)
 
     def test_the_chapter_keeps_the_four_result_labels_and_the_unconfirmed_notes(self):

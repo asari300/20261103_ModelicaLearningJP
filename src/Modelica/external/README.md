@@ -1,4 +1,4 @@
-# 外部 Modelica ライブラリの例（Buildings の SimpleHouse、CI で実行）
+# 外部 Modelica ライブラリの例（Buildings の SimpleHouse は CI で実行。IBPSA と AixLib は S107 で追加）
 
 外部ライブラリは同梱しない。Buildings の公式 `Buildings.Examples.SimpleHouse`（水放熱器、空気ゾーン、壁熱容量、気象読込）を、CI の OpenModelica 1.27.2 でロード・検査・1 日積分している（S025）。
 
@@ -38,5 +38,42 @@ python3 src/Modelica/external/verify_buildings.py /tmp/buildings.log /tmp/buildi
 
 - 1 日（1 月 1 日）だけ。年間（SimpleHouse の既定は 3.1536e7 s）は回していない。
 - 結果の絶対値（暖房 5.2e7 J など）は、この気象とモデルの設定での値で、実建物の性能ではない。参照結果（Buildings 付属の `Resources/ReferenceResults`）との比較はしていない。
-- 他の Buildings のクラス（`Buildings.Examples.Tutorial` など）、Buildings 以外の外部ライブラリ（IBPSA、AixLib など）は未実行。
+- 他の Buildings のクラス（`Buildings.Examples.Tutorial` など）と、Buildings・IBPSA・AixLib 以外の外部ライブラリ（BuildingSystems、IDEAS など）は未実行。IBPSA と AixLib は下の節。
 - [buildings-simplehouse.mos](buildings-simplehouse.mos) は、手元に Buildings を `Buildings/` に展開した人向けの元のスクリプトで、CI では使わない。
+
+
+# IBPSA と AixLib の例（CI の `ibpsa-aixlib` ジョブ、S107）
+
+Buildings と同じ形（commit を固定して取得し、取得後に commit を照合し、`actions/cache` に置き、`checkModel` と `simulate` と物理の照合）で、ライブラリ自身が配布する `Examples` を 1 つずつ回す。コードはこのリポジトリに取り込まない。
+
+| | IBPSA | AixLib |
+| --- | --- | --- |
+| 版 | master の `version="4.0.0"`、commit `7d578c0f5296cbea426f033d03a5d1993cdfc100`（2026-11-30）。GitHub のタグは v3.0.0（2018）が最後で、4.0.0 のタグは無いので commit で固定する | v3.0.1、commit `e5df9a8da27833ee391c2f7a0adbcd80278f47d2`（タグ。13 章の版） |
+| `uses` | Modelica 4.1.0 | Modelica 4.0.0・SDF 0.4.4・Modelica_DeviceDrivers 2.1.1 |
+| 例 | `IBPSA.Fluid.FixedResistances.Examples.PlugFlowPipe`（12 章の `PlugFlowPipe`。配管壁と出口の混合体積がある管と無い管に、50 ℃→70 ℃の階段を入れる。1000 s） | `AixLib.ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement`（13 章の `OneElement`。外壁 1 要素、冷暖房なし、San Francisco の TMY3。1 年） |
+| ライセンス | 3-clause BSD（[README](https://github.com/ibpsa/modelica-ibpsa/blob/7d578c0f5296cbea426f033d03a5d1993cdfc100/README.md)、`IBPSA/legal.html`。2026-12-03 に取得して読んだ） | 3 節の BSD に「改良を非独占・無償で許諾する」段落を足したもの（`AixLib/UsersGuide/License.mo`。`getTimeSpan.c` だけ NetBSD 財団の BSD 系ライセンス）。2026-12-03 に取得して読んだ |
+| OpenModelica | 手元の 1.27.2 で checkModel・simulate が通った（下） | 同じ。SDF・Modelica_DeviceDrivers は入れず、読み込みを飛ばした通知が出るが、この例は使わない |
+| 取得 | `git init` → `git fetch --depth 1 origin <commit>` → `git checkout`（タグの無い commit を固定）。約 131 MB（展開後） | `git clone --depth 1 --branch v3.0.1`。約 277 MB（展開後。Resources が 182 MB） |
+| キャッシュの鍵 | `ibpsa-<commit>` | `aixlib-<commit>` |
+
+実行（リポジトリの根で。手元で試すなら `HOME` を SDF などの入っていないものにすると CI と同じ条件になる）:
+
+```sh
+export IBPSA_ROOT=/tmp/modelica-ibpsa AIXLIB_ROOT=/tmp/modelica-aixlib OUTDIR=/tmp/ibpsa-out
+omc src/Modelica/external/verify-ibpsa.mos | tee /tmp/ibpsa.log
+python3 src/Modelica/external/verify_ibpsa.py /tmp/ibpsa.log /tmp/ibpsa-out
+OUTDIR=/tmp/aixlib-out omc src/Modelica/external/verify-aixlib.mos | tee /tmp/aixlib.log
+python3 src/Modelica/external/verify_aixlib.py /tmp/aixlib.log /tmp/aixlib-out
+```
+
+## 手元の結果（OpenModelica 1.27.2、2026-12-03。CI の run は未確認）
+
+- IBPSA `PlugFlowPipe`: `checkModel` 成功（343 式・343 変数）。1000 s を全体 2.9 秒で実行。配管壁と混合体積の無い管の出口が 333.15 K を超えた時刻は 360.6438 s で、`100 + rho A L / m_flow` = 100 + 995.586 × (π × 0.1² / 4) × 100 / 3 = 360.6438 s と一致（許容は 2 s）。混合体積のある管は 390 s で、遅れて立ち上がる。終わりの状態で `m_flow cp (入口 - 出口)` = 1615 W、周囲へ失う熱 1591 W（差 1.5 %、基準は 5 %）。
+- AixLib `SimpleRoomOneElement`: `checkModel` 成功（816 式・816 変数）。1 年（35040 区間）を、シミュレーション 6.8 秒（全体 10.2 秒）で実行。外気温は 2.2〜33.2 ℃、年平均 13.8 ℃（San Francisco）。内部発熱の積分は放射 1.0512e9 J・対流 3.6792e9 J で、表の計算値と一致。壁の熱容量の収支は C ΔT = 3.301e7 J と ∫Q = 3.415e7 J（流れた量 2.7e10 J の 0.004 %）、部屋全体の収支は 3.285e7 J と 3.442e7 J（0.006 %）。外壁ポート・窓ポートからの積分は −4.87e9 J・−3.02e10 J（熱は外へ出る）。室温は 10.3〜79.2 ℃、年平均 35.5 ℃（冷房も遮光も無い例で、実建物の性能ではない）。
+
+## 制限
+
+- 手元で通った 1 回。CI の run で同じ検査が通るかは、push 後の結果による。
+- IBPSA は master の commit。タグ付きのリリース（v3.0.0、2018）は MSL 3.2 系で、この教材の MSL 4.1.0 とは別の版。
+- 2 つとも 1 つの `Examples` だけ。他のクラス、ライブラリ付属の参照結果（`Resources/ReferenceResults`）との比較はしていない。
+- 検査の閾値は、手元の試し運転を見てから、式で説明できる幅に置いた（`verify_ibpsa.py`・`verify_aixlib.py` の冒頭）。

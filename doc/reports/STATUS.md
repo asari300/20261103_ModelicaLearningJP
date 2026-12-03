@@ -4,7 +4,7 @@
 
 ## 再構築後の現状（S001〜S046、2026-11-19）
 
-構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の12ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
+構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の14ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
 
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|
@@ -12,6 +12,7 @@
 |実行した（CI）|12ジョブ|run 42466555449（feature/s025）で、2 回目の試行（`gh run rerun --failed`。1 回目は github.com の 504 で fmi と precice が落ちた）にすべて成功（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。それまでの10ジョブは run 42465100400、9ジョブは run 42462334376、8ジョブは run 42459071712|—|
 |実行した（CI）|2026-11-19 の S030〜S045 の push 後の run（6 回）|S030（main 2826227）の run 44449999172: 10ジョブ成功、`openfoam` と `precice` がインストールの step で17〜18分止まり、親が取り消した（cancelled。当時の ci.yml に timeout は無かった）。S031〜S037（main ca46385）の run 44451724135: 11ジョブ成功（`openfoam`・`precice-openfoam`・`openmodelica`・`buildings` を含む）、`precice` だけが「libprecice 3.4.1 を入れる」の `apt-get install`（Ubuntu のミラーからの依存の取得）で `timeout-minutes: 10` に達して cancelled、全体の結論は cancelled。S041 までを取り込んだ main 1e4561d の run 44454478529: 11ジョブ成功（`precice` を含む）、`openfoam` だけ failure（「OpenFOAM 12 を入れる」の取得が遅い Ubuntu のミラーで300秒の上限を3回とも超えた）。全体の結論は failure。S042・S043 を取り込んだ main e89f091 の run 44457222808 は 2 回の試行とも 11ジョブ成功（`openfoam` を含む）、`precice-openfoam` だけ failure（「OpenFOAM v2606 を入れる」で `dl.openfoam.com` のスクリプトが HTTP 200 の HTML で返り、root の bash に流して exit 2。親が手元から取ると正しいスクリプトが返るので、runner からの取得にだけ HTML が返っている可能性がある。原因【未確認】。S044 が先頭 `#!` の確認と、違うときの状態・先頭 20 行のログ出力を足した）。S044 を取り込んだ main 222c1d4 の run 44458511976 は、1 回目の試行で **12ジョブすべて成功**（`openfoam` 176 秒・`precice-openfoam` 184 秒・`openmodelica` 98 秒・`precice` 96 秒・`browser` 94 秒・`lang` 62 秒ほか）。S044 の新しい step は 1 回目の取得で `HTTP 200 type=application/x-sh` を受け取りスクリプトを実行でき、`scripts/apt-install.sh` は 7 つの step で通った。S045 を取り込んだ main e3d7e9e の run 44459563568 も 1 回目の試行で **12ジョブすべて成功**し、`openfoam` と `precice` で 1 回目の取得が時間切れになって S043 のミラーの切り替えが実際に動き、2 回目で通った（`openfoam` 426 秒、`precice` 256 秒、`precice-openfoam` 333 秒）|確かめられていないこと: S044 の取り直しと HTML の診断の出力（run 44458511976・44459563568 とも HTML が返らなかった）。run 44457222808 で runner に HTML が返った原因は【未確認】|
 |実行した（CI）|外部 Modelica ライブラリ Buildings v12.1.0 の `Buildings.Examples.SimpleHouse`（OpenModelica 1.27.2、S025）|run 42466555449: checkModel 成功、1 日を 12 秒で実行。室温 19.84〜22.00 ℃、暖房は 20〜22 ℃のヒステリシスどおり、壁のエネルギー収支は C ΔT 1.403e7 J とポートの積分 1.405e7 J で一致、放熱器 5.10e7 J と加熱器 5.17e7 J|1 日だけ。年間、他のクラス、付属の参照結果との比較は未実行|
+|実行した（手元）|外部 Modelica ライブラリ IBPSA（commit 7d578c0）の `Fluid.FixedResistances.Examples.PlugFlowPipe` と AixLib v3.0.1 の `ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement`（OpenModelica 1.27.2、2026-12-03、S107）|手元: checkModel 成功（343 式・816 式）、PlugFlowPipe は 1000 s を全体 2.9 秒、出口が階段の中ほどを超える時刻が 100 + rho A L / m_flow = 360.64 s と一致。SimpleRoomOneElement は 1 年を 6.8 秒（全体 10.2 秒）で、部屋のエネルギー収支が流れた量の 0.01 % 以内。CI の `ibpsa-aixlib` ジョブは未実行|手元の 1 回。CI では未実行。年間の実建物の性能ではない（冷房も遮光も無い例）|
 |実行した（CI）|Rumoca v0.10.4 の CLI で `Decay.mo`（S025）|run 42466555449: solve IR は状態 1・パラメータ 1、解析解との最大差 1.9e-7|ソースからのビルド、MSL などの大きなモデルは未実行|
 |実行した|公式 Feedthrough FMU（FMI 2 CS）と C 製熱FMU|Rust の実FMU試験が `t=1 output=2`（S009）。熱FMUの閉ループ3600 sは 293.051902 K / 354647.194924 J（下の2026-11-08整理時点）|OpenModelica生成FMUではない。Linux x86_64のみ|
 |実行した（CI）|preCICE の連成|run 42457940336: 362行、T_end 297.316666667 K、解析的な定常値との差 5.68e-14 K（S010）。Modelica 由来の FMU（既定のオイラー版と CVODE 版）を Room にしても同じく 5.68e-14 K（S018、run 42461793763。TEnv は設定で 293.15 K を明示）|手元には preCICE 未導入。preCICE と OpenFOAM の結合は下の S020 の行
@@ -76,7 +77,7 @@
 1. 隔離したOpenModelica/MSL環境で8モデルと設備FMUを実行し、解析解と照合する。
 2. 熱設備FMU＋制御器の閉ループ、OpenFOAM固有field adapterを実装し実ツール連成を検証する。
 3. 必要な場合にBACnet/KNX loopback模擬device通信を追加する。実設備は別途明示許可が必要。
-4. SSP実行器、Buildings以外の外部ライブラリ/Spawn/BOPTESTを版固定して追試する（Buildings の SimpleHouse と Rumoca の Decay は S025 で CI 実行済み）。
+4. SSP実行器、IBPSA・AixLib 以外の外部ライブラリ/Spawn/BOPTESTを版固定して追試する（Buildings の SimpleHouse と Rumoca の Decay は S025 で CI 実行済み。IBPSA の PlugFlowPipe と AixLib の SimpleRoomOneElement は S107 で手元実行済みで、CI の `ibpsa-aixlib` は未実行）。
 5. 特許原公報・IDE年表・個別ライブラリ版/配布条件を追加調査する。
 
 [検証結果](validation.md) / [引き継ぎ](../../HANDOFF.md) / [学習目次](../../book/index.md) / [元要件](REQUIREMENTS.md)
