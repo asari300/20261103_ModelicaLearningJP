@@ -161,11 +161,11 @@ Modelica 側は `omc src/Modelica/ModelicaLearningJP/check.mos` で `SpringMass`
 
 - 確認日: 2026-12-02。Python 3.12.3 で実行（手元）。Modelica は CI の記録（OpenModelica 1.27.2、S012、run 42459071712）。
 - 理想化: ばねは m = k = 1、d = 0.1 の線形で、摩擦や非線形は扱いません。熱は温度が一様な 1 つの集中熱容量と一定の外気で、内部の温度分布や放射は扱いません（集中とみなせる条件は [49]）。数値はこの設定の値で、他のモデルへの精度保証ではありません。
-- 【未確認】: CI の `SpringMass`・`HeatCapacity` を出した積分法・許容誤差・出力間隔。部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia を要約モデル経由で読んだ要旨で、教科書への差し替えは未定。
-- [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（旧章から。式と方程式の定義）。
-- [44] [Euler method（Wikipedia）](https://en.wikipedia.org/wiki/Euler_method)（確認日 2026-12-02 UTC。大域誤差が h に比例し 1 次の方法であること。要約モデル経由）。
-- [48] [Harmonic oscillator（Wikipedia）](https://en.wikipedia.org/wiki/Harmonic_oscillator)（確認日 2026-12-02 UTC。減衰比 ζ = c/(2√(mk))、ζ < 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰したときのエネルギーの変化率の式は載っていなかった。要約モデル経由）。
-- [49] [Lumped-element model（Wikipedia）](https://en.wikipedia.org/wiki/Lumped-element_model)（確認日 2026-12-02 UTC。熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つこと。要約モデル経由）。
-- [50] [Mechanical–electrical analogies（Wikipedia）](https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies)（確認日 2026-12-02 UTC。力と電圧の類推で、質量がインダクタンス、コンプライアンスが静電容量、ダンパが抵抗に対応すること。要約モデル経由）。
+- 【未確認】: CI の `SpringMass`・`HeatCapacity` を出した積分法・許容誤差・出力間隔。部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia の本文を取得して読んだもので、教科書への差し替えは未定。
+- [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（旧章から。式と方程式の定義。要旨のみ）。
+- [44] [Euler method（Wikipedia）](https://en.wikipedia.org/wiki/Euler_method)（確認日 2026-12-03。大域誤差が h に比例し 1 次の方法であること。本文を取得）。
+- [48] [Harmonic oscillator（Wikipedia）](https://en.wikipedia.org/wiki/Harmonic_oscillator)（確認日 2026-12-03。減衰比 ζ = c/(2√(mk))、ζ < 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰したときのエネルギーの変化率の式は載っていなかった。本文を取得）。
+- [49] [Lumped-element model（Wikipedia）](https://en.wikipedia.org/wiki/Lumped-element_model)（確認日 2026-12-03。熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つこと。本文を取得）。
+- [50] [Mechanical–electrical analogies（Wikipedia）](https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies)（確認日 2026-12-03。力と電圧の類推で、質量がインダクタンス、コンプライアンスが静電容量、ダンパが抵抗に対応すること。本文を取得）。
 
 [//]: # (chapter-type: v2)

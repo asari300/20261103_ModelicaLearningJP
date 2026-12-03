@@ -6,10 +6,10 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 77 | 2 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 6 | 0 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 102 | 17 |
-| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 4 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 92 | 17 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 10 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 86 | 1 |
+| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
 | 合計 | | 193 | 23 |
 
@@ -32,7 +32,7 @@
 
 ## Sources
 
-[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings 〔要旨、2026-12-02〕
+[1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md — Buildings 〔本文、2026-12-03；S109 で取得〕
 [2] https://raw.githubusercontent.com/ibpsa/modelica-ibpsa/master/README.md — IBPSA 〔要旨、2026-12-02〕
 [3] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md — AixLib（[110] と同じ文書。[74] にも含まれる） 〔要旨、2026-12-02〕
 [4] https://api.github.com/repos/ClaRaLibrary/ClaRa — ClaRa 〔不明（取得の方法の記録なし）、2026-11-05〕
@@ -40,13 +40,13 @@
 [6] https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md — Chemical 〔要旨、2026-11-05〕
 [7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md — OMChemSim（[121] と同じ文書。16・17・18 章） 〔要旨、2026-12-02；18 章は本文〕
 [8] https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md — Rumoca（27 章） 〔本文、2026-12-03〕
-[9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST 〔要旨、2026-12-02〕
+[9] https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md — BOPTEST 〔本文、2026-12-03；S109 で取得〕
 [10] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md — MSL（[120] と同じ文書） 〔要旨、2026-12-02；07 章は本文〕
 [11] https://fmi-standard.org — FMI 〔不明（取得の方法の記録なし）、2026-11-05〕
 [12] https://modelica.org/libraries — Modelica libraries 〔不明（取得の方法の記録なし）、2026-11-05〕
 [13] https://www.ltt.rwth-aachen.de/cms/ltt/forschung/publikationen/~ivor/details?file=848010&lidx=1 — VCLib author bibliography 〔不明（取得の方法の記録なし）、2026-11-05〕
 [14] https://api.crossref.org/works/10.1002/cae.22540 — VCLib DOI metadata 〔要旨、2026-12-02〕
-[15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE 〔要旨、2026-12-02；34 章は本文〕
+[15] https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn — Spawn DOE 〔本文、2026-12-03；S109 で取得〕
 [16] https://patents.google.com/patent/CN113591280A/en — CN113591280A patent mirror 〔本文、2026-12-03〕
 [17] https://modelica.org/events/modelica2018japan — Japanese Modelica Conference 〔本文、2026-12-03〕
 [18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo — Buildings package（[73] に含まれる） 〔要旨、2026-12-02〕
@@ -59,23 +59,23 @@
 
 第 1b 波（01・05・08・09・10・14・15・28・32・33・36 章）の「制約と出典」が引く番号。章の本文の [n] はこの番号に合わせてある。[1]〜[22] のうち章が引くもの（[1] [4] [5] [9] [14] [15] [22]）は上の表のまま。取得の方法は、本文を取得したもの、要約モデル経由の要旨だけのもの、ローカルのファイルで確かめたもの、取得できず【未確認】のものに分かれる。Wikipedia は一般的な定義の確認で、一次の教科書ではない。
 
-[38] https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller — PID controller（Wikipedia）（28 章） 〔要旨、2026-12-02〕
-[39] https://en.wikipedia.org/wiki/Integral_windup — Integral windup（Wikipedia）（28 章） 〔要旨、2026-12-02〕
-[40] https://en.wikipedia.org/wiki/Model_predictive_control — Model predictive control（Wikipedia）（28 章） 〔要旨、2026-12-02〕
-[41] https://physics.nist.gov/cuu/Uncertainty/combination.html — Combining uncertainty components（NIST）（33 章） 〔要旨、2026-12-02〕
-[42] https://physics.nist.gov/cuu/Uncertainty/typeb.html — Type B evaluation（NIST）（33 章） 〔要旨、2026-12-02〕
-[43] https://docs.python.org/3/library/random.html — random — Notes on Reproducibility（Python 3 文書）（33 章） 〔要旨、2026-12-02〕
-[44] https://en.wikipedia.org/wiki/Euler_method — Euler method（Wikipedia）（05・08 章） 〔要旨、2026-12-02〕
-[45] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia）（05 章） 〔要旨、2026-12-02〕
-[46] https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations — Differential-algebraic system of equations（Wikipedia）（05 章） 〔要旨、2026-12-02〕
-[47] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — Simulation（OpenModelica 利用者の手引き）（05 章） 〔要旨、2026-12-02〕
-[48] https://en.wikipedia.org/wiki/Harmonic_oscillator — Harmonic oscillator（Wikipedia）（08 章） 〔要旨、2026-12-02〕
-[49] https://en.wikipedia.org/wiki/Lumped-element_model — Lumped-element model（Wikipedia）（08 章） 〔要旨、2026-12-02〕
-[50] https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies — Mechanical–electrical analogies（Wikipedia）（08 章） 〔要旨、2026-12-02〕
+[38] https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller — PID controller（Wikipedia）（28 章） 〔本文、2026-12-03；S109 で取得〕
+[39] https://en.wikipedia.org/wiki/Integral_windup — Integral windup（Wikipedia）（28 章） 〔本文、2026-12-03；S109 で取得〕
+[40] https://en.wikipedia.org/wiki/Model_predictive_control — Model predictive control（Wikipedia）（28 章） 〔本文、2026-12-03；S109 で取得〕
+[41] https://physics.nist.gov/cuu/Uncertainty/combination.html — Combining uncertainty components（NIST）（33 章） 〔一部（式 (6) は画像で見ていない）、2026-12-03；S109 で取得〕
+[42] https://physics.nist.gov/cuu/Uncertainty/typeb.html — Type B evaluation（NIST）（33 章） 〔本文、2026-12-03；S109 で取得〕
+[43] https://docs.python.org/3/library/random.html — random — Notes on Reproducibility（Python 3 文書）（33 章） 〔本文、2026-12-03；S109 で取得〕
+[44] https://en.wikipedia.org/wiki/Euler_method — Euler method（Wikipedia）（05・08 章） 〔本文、2026-12-03；S109 で取得〕
+[45] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia）（05 章） 〔本文、2026-12-03；S109 で取得〕
+[46] https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations — Differential-algebraic system of equations（Wikipedia）（05 章） 〔本文、2026-12-03；S109 で取得〕
+[47] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — Simulation（OpenModelica 利用者の手引き）（05 章） 〔本文、2026-12-03；S109 で取得〕
+[48] https://en.wikipedia.org/wiki/Harmonic_oscillator — Harmonic oscillator（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
+[49] https://en.wikipedia.org/wiki/Lumped-element_model — Lumped-element model（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
+[50] https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies — Mechanical–electrical analogies（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
 [51] https://specification.modelica.org/maint/3.6/ — Modelica Language Specification 3.6（01・05・08・10 章） 〔要旨、2026-12-03；S106 で取得。5・8 章の「式と方程式の定義」はこのページに無い〕
 [52] https://docs.marimo.io/guides/apps/ — Apps（marimo 文書）（01 章） 〔要旨、2026-12-02〕
-[53] https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html — Modelica.Fluid Users Guide（09 章） 〔未取得、2026-11-26〕
-[54] https://doi.org/10.1680/ijoti.1939.13150 — Colebrook 1939（乱流の摩擦係数）（09 章） 〔未取得（403）、2026-11-26〕
+[53] https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html — Modelica.Fluid Users Guide（09 章） 〔一部（概要とリリースノートのみ。Re の境界と摩擦の式は載っていない）、2026-12-03；S109 で取得〕
+[54] https://doi.org/10.1680/ijoti.1939.13150 — Colebrook 1939（乱流の摩擦係数）（09 章） 〔未取得（403。S109 の再取得も同じ）、2026-12-03〕
 [55] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo — MSL 4.0.0 Media/Water（09 章。[85] と同じ文書） 〔本文、2026-12-03；S106 で取得〕
 [56] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo — MSL 4.0.0 Fluid/Pipes（09 章。[86] と同じ文書） 〔本文、2026-12-03；S106 で取得〕
 [57] https://github.com/ClaRaLibrary/ClaRa — ClaRaLibrary/ClaRa（GitHub）（14 章） 〔要旨、2026-12-02〕
@@ -88,8 +88,8 @@
 
 取得したが本文を読めなかったもの（番号なし。本文の根拠にしていない）:
 
-- https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf — Åström・Murray, Feedback Systems（PID の章の PDF）（28 章） 〔未取得（PDF の本文を抽出できず）、2026-12-02〕
-- https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf — JCGM 100:2008（GUM）（33 章） 〔未取得（PDF の本文を抽出できず）、2026-12-02〕
+- https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf — Åström・Murray, Feedback Systems（PID の章の PDF）（28 章） 〔一部（PDF の文字抽出。図表は見ていない）、2026-12-03；S109 で取得〕
+- https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf — JCGM 100:2008（GUM）（33 章） 〔一部（PDF の文字抽出。図表は見ていない）、2026-12-03；S109 で取得〕
 
 ## 第 2 波の章で足した出典
 

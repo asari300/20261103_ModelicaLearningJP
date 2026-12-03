@@ -180,8 +180,8 @@ BOPTEST はテストケース、気象・価格などの境界条件、KPI、サ
 - 理想化: 一室 1 点、顕熱のみ、固定 COP=3、外気と内部発熱は与えた関数、3 方式は同一入力。乱数は使わない。価格 30 円/kWh と λ は仮定。
 - 数値は `src/Python/examples/hvac_capstone.py`（読むだけ）と `src/Python/figures/fig_capstone_sweep.py` の計算（手元で実行）。熱 FMU の数値は `data/thermal-native/` の記録（2026-11-06）の再読みで、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)と[手順・式](../../src/C/thermal-fmu/README.md)にある。
 - 未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL。OpenModelica 生成の FMU（`ThermalPlant`）との閉ループの比較は、この章では実行していないが、CI で実行済み（S016、run 42460560782。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。記録は `doc/reports/STATUS.md`）。この章は Modelica を実行しない。
-- [1] [Buildings（Modelica Buildings Library の README）](https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md)（確認日 2026-12-02 UTC。Spawn による EnergyPlus との実行時の結合を述べる。要約モデル経由）。
-- [9] [BOPTEST（README）](https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md)（確認日 2026-12-02 UTC。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。要約モデル経由）。
-- [15] [Spawn of EnergyPlus（米国エネルギー省）](https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn)（確認日 2026-12-02 UTC。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。要約モデル経由）。
+- [1] [Buildings（Modelica Buildings Library の README）](https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md)（確認日 2026-12-03。Spawn による EnergyPlus との実行時の結合を述べる。本文を取得）。
+- [9] [BOPTEST（README）](https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md)（確認日 2026-12-03。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。本文を取得）。
+- [15] [Spawn of EnergyPlus（米国エネルギー省）](https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn)（確認日 2026-12-03。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。本文を取得）。
 
 [//]: # (chapter-type: v2)
