@@ -1,0 +1,9 @@
+// S107: CI の ibpsa-aixlib ジョブが回す。AIXLIB_ROOT（AixLib v3.0.1 の clone）と OUTDIR（結果の置き場）は環境変数で渡す。
+// AixLib 3.0.1 は `uses` で Modelica 4.0.0・SDF 0.4.4・Modelica_DeviceDrivers 2.1.1 を要求する。MSL は Buildings と同じく 4.0.0 を要求し、読み込まれるのは 4.1.0。
+// SDF と Modelica_DeviceDrivers は CI に入れない（この例は使わない。読み込みを飛ばした通知がログに出る）。
+// 照合は src/Modelica/external/verify_aixlib.py。出力の間隔は 900 s（台形則でエネルギー収支を見るため。35040 区間）。
+loadModel(Modelica, {"4.0.0"}); getErrorString();
+loadFile(getEnvironmentVar("AIXLIB_ROOT") + "/AixLib/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(AixLib.ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement); getErrorString();
+simulate(AixLib.ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement, stopTime=3.1536e7, numberOfIntervals=35040, tolerance=1e-6, outputFormat="csv", fileNamePrefix="SimpleRoomOneElement", variableFilter="time|weaBus\\.TDryBul|thermalZoneOneElement\\.TAir|thermalZoneOneElement\\.extWallRC\\.thermCapExt\\[1\\]\\.T|thermalZoneOneElement\\.volAir\\.(dynBal\\.)?U|thermalZoneOneElement\\.(extWall|window|intGainsConv|intGainsRad|convHeatSol)\\.Q_flow|thermalZoneOneElement\\.radHeatSol\\[[12]\\]\\.Q_flow|thermalZoneOneElement\\.extWallRC\\.thermCapExt\\[1\\]\\.port\\.Q_flow|thermalZoneOneElement\\.volAir\\.heatPort\\.Q_flow"); getErrorString();

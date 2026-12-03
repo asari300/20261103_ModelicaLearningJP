@@ -61,7 +61,7 @@
 | VCLib（X-HD） | 冷凍 ヒートポンプ | 未確認 | 未確認 | 未確認 | 未実行 |
 | VCLibPy | 冷凍 ヒートポンプ 物性 | BSD-3-Clause（README記載） | 未確認 | 未確認 | 未実行 |
 
-Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。
+Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、S107 で例を 1 つずつ手元で実行し、CI のジョブを足した（CI の run は未確認で、表は catalog の値のまま）。
 
 ## 比較表 2: 周辺分野の 9 件
 

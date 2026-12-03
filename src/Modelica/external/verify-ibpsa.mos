@@ -1,0 +1,8 @@
+// S107: CI の ibpsa-aixlib ジョブが回す。IBPSA_ROOT（IBPSA の commit を取得した場所）と OUTDIR（結果の置き場）は環境変数で渡す。
+// IBPSA の package.mo は `uses` で Modelica 4.1.0 を要求する（教材の MSL と同じ）。
+// 照合は src/Modelica/external/verify_ibpsa.py。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile(getEnvironmentVar("IBPSA_ROOT") + "/IBPSA/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(IBPSA.Fluid.FixedResistances.Examples.PlugFlowPipe); getErrorString();
+simulate(IBPSA.Fluid.FixedResistances.Examples.PlugFlowPipe, stopTime=1000, numberOfIntervals=1000, tolerance=1e-6, outputFormat="csv", fileNamePrefix="PlugFlowPipe", variableFilter="time|senTemIn\\.T|senTemOut\\.T|senTemInNoMix\\.T|senTemOutNoMix\\.T|pip\\.QEnv_flow"); getErrorString();

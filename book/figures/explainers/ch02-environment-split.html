@@ -380,11 +380,11 @@ h2 { letter-spacing: 0; }
   <header>
     <p class="eyebrow">02 実行環境：手元と CI の線引き</p>
     <h1>手元で動かすのは mise の 9 つの道具と .venv、重い外部の道具は CI に任せる</h1>
-    <p class="lead">mise.toml の道具は 9、タスクは 11。CI は 13 ジョブで、対応するタスクがあるのは 6（範囲は同じとは限らない）、外部の道具を別に入れるのが 3、別の .venv が 1、手元に入れないのが 3。OpenModelica は任意で、CI が確かめた版は 1.27.2。</p>
+    <p class="lead">mise.toml の道具は 9、タスクは 11。CI は 14 ジョブで、対応するタスクがあるのは 6（範囲は同じとは限らない）、外部の道具を別に入れるのが 4、別の .venv が 1、手元に入れないのが 3。OpenModelica は任意で、CI が確かめた版は 1.27.2。</p>
   </header>
 
   <figure id="fig-split">
-    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 266" aria-label="CI の 13 ジョブの分け方。対応するタスクがある 6 つは core、lang、rust、fmi、browser、marimo。別の .venv で動かせるのは protocols の 1 つ。外部の道具を別に入れる 3 つは openmodelica、buildings、rumoca。手元に入れない 3 つは precice、precice-openfoam、openfoam。" role="img">
+    <div class="frame"><svg class="ve-svg narrow" viewBox="0 0 320 266" aria-label="CI の 14 ジョブの分け方。対応するタスクがある 6 つは core、lang、rust、fmi、browser、marimo。別の .venv で動かせるのは protocols の 1 つ。外部の道具を別に入れる 4 つは openmodelica、buildings、ibpsa-aixlib、rumoca。手元に入れない 3 つは precice、precice-openfoam、openfoam。" role="img">
       <text class="ve-tag key" x="10" y="22">対応するタスクがある 6</text>
       <text class="ve-tag" x="20" y="42">core · lang · rust</text>
       <text class="ve-tag" x="20" y="60">fmi · browser · marimo</text>
@@ -392,15 +392,15 @@ h2 { letter-spacing: 0; }
       <text class="ve-tag key" x="10" y="94">別の .venv で動かせる 1</text>
       <text class="ve-tag" x="20" y="114">protocols</text>
       <path class="guide" d="M10 126H310"/>
-      <text class="ve-tag key" x="10" y="148">外部の道具を別に入れる 3</text>
+      <text class="ve-tag key" x="10" y="148">外部の道具を別に入れる 4</text>
       <text class="ve-tag" x="20" y="168">openmodelica · buildings</text>
-      <text class="ve-tag" x="20" y="186">rumoca</text>
+      <text class="ve-tag" x="20" y="186">ibpsa-aixlib · rumoca</text>
       <path class="guide" d="M10 198H310"/>
       <text class="ve-tag key" x="10" y="220">手元に入れない 3</text>
       <text class="ve-tag" x="20" y="238">precice · precice-openfoam</text>
       <text class="ve-tag" x="20" y="256">openfoam</text>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 1</span><code>ci.yml</code> の 13 ジョブ。手元に入れない 3 つは ADR-0002・0004 の preCICE と OpenFOAM。</figcaption>
+    <figcaption><span class="fig-n">Fig. 1</span><code>ci.yml</code> の 14 ジョブ。手元に入れない 3 つは ADR-0002・0004 の preCICE と OpenFOAM。</figcaption>
   </figure>
 
   <figure id="fig-steps">
@@ -432,14 +432,14 @@ h2 { letter-spacing: 0; }
         <tr><td>道具</td><td>9（mise.toml）</td></tr>
         <tr><td>lock の名前</td><td>9（10 項）</td></tr>
         <tr><td>タスク</td><td>11</td></tr>
-        <tr><td>CI ジョブ</td><td>13</td></tr>
+        <tr><td>CI ジョブ</td><td>14</td></tr>
         <tr><td>固定の依存</td><td>2・1・19・24</td></tr>
       </tbody>
     </table></div>
     <div class="kpis">
       <div class="kpi"><span class="ve-label">mise の道具</span><span class="val">9</span></div>
       <div class="kpi"><span class="ve-label">mise のタスク</span><span class="val">11</span></div>
-      <div class="kpi"><span class="ve-label">CI のジョブ</span><span class="val">13</span></div>
+      <div class="kpi"><span class="ve-label">CI のジョブ</span><span class="val">14</span></div>
     </div>
   </section>
 
@@ -450,7 +450,7 @@ h2 { letter-spacing: 0; }
       <thead><tr><th>区分</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>手元で実行</td><td>設定ファイルの数え上げ（Python、試験）</td></tr>
-        <tr><td>CI の記録</td><td>13 ジョブの成功（run 46897821491）</td></tr>
+        <tr><td>CI の記録</td><td>13 ジョブの成功（run 46897821491。ibpsa-aixlib を足す前）</td></tr>
         <tr><td>読んだだけ</td><td>mise・OpenModelica・marimo の公式の文書</td></tr>
         <tr><td>【未確認】</td><td>Windows・macOS</td></tr>
       </tbody>
@@ -461,7 +461,7 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">手描きの図</p>
     <h2>手元と CI の線引きを 1 枚で見る</h2>
     <figure id="fig-excalidraw">
-      <img class="diagram" src="ch02-environment-split-diagram.svg" width="968" height="514" alt="手元の機械と GitHub Actions の線引きを示す図。手元は .venv と mise の 9 つの道具と任意の OpenModelica で、mise のタスク 6 つが CI の 13 ジョブのうち 6 に対応する。残りの 7 ジョブは外部の道具が要る">
+      <img class="diagram" src="ch02-environment-split-diagram.svg" width="968" height="514" alt="手元の機械と GitHub Actions の線引きを示す図。手元は .venv と mise の 9 つの道具と任意の OpenModelica で、mise のタスク 6 つが CI の 14 ジョブのうち 6 に対応する。残りの 8 ジョブは外部の道具が要る">
       <figcaption><span class="fig-n">Fig. 3</span>Excalidraw の元ファイルは <code>ch02-environment-split.excalidraw</code>。</figcaption>
     </figure>
   </section>

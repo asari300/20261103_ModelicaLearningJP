@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 WITH_TASK = {'core': 'check', 'lang': 'lang:test', 'rust': 'rust:test', 'fmi': 'fmi:test', 'browser': 'browser:test', 'marimo': 'marimo:check'}
 # タスクは無いが、README の手順で別の .venv を作れば手元で動かせるジョブ
 OTHER_VENV = ('protocols',)
-# 外部の道具（OpenModelica・Buildings・Rumoca の CLI）を別に入れれば動かせるジョブ
-OWN_TOOL = ('openmodelica', 'buildings', 'rumoca')
+# 外部の道具（OpenModelica・Buildings・IBPSA と AixLib・Rumoca の CLI）を別に入れれば動かせるジョブ
+OWN_TOOL = ('openmodelica', 'buildings', 'ibpsa-aixlib', 'rumoca')
 # 手元に入れないジョブ（ADR-0002・0004: preCICE・OpenFOAM）
 NOT_LOCAL = ('precice', 'precice-openfoam', 'openfoam')
 

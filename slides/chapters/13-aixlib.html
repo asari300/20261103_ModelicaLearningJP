@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">原理: AixLib の中身と、低次・高次の選び方</a></li><li><a href="#slide-4">式の導出と単位の確認</a></li><li><a href="#slide-5">数値例</a></li><li><a href="#slide-6">依存を読む: uses と OpenModelica</a></li><li><a href="#slide-7">地区配管をどちらのモデルが持つか</a></li><li><a href="#slide-8">構成図</a></li><li><a href="#slide-9">実行</a></li><li><a href="#slide-10">期待結果と図の読み方</a></li><li><a href="#slide-11">よくある誤りと切り分け</a></li><li><a href="#slide-12">演習</a></li><li><a href="#slide-13">まとめと次の章</a></li><li><a href="#slide-14">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</title><link rel="stylesheet" href="../assets/slides.css"><script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/slides.js"></script></head><body><header><a href="../index.html">全章トップ</a><strong>AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</strong><span id="position" aria-live="polite"></span><button id="toc-button" aria-expanded="false" aria-controls="toc">一覧</button></header><aside id="toc" hidden><h2>章内</h2><ol><li><a href="#slide-1">学習目標・前提・時間</a></li><li><a href="#slide-2">対象と位置づけ</a></li><li><a href="#slide-3">原理: AixLib の中身と、低次・高次の選び方</a></li><li><a href="#slide-4">式の導出と単位の確認</a></li><li><a href="#slide-5">数値例</a></li><li><a href="#slide-6">依存を読む: uses と OpenModelica</a></li><li><a href="#slide-7">SimpleRoomOneElement を実行した結果</a></li><li><a href="#slide-8">地区配管をどちらのモデルが持つか</a></li><li><a href="#slide-9">構成図</a></li><li><a href="#slide-10">実行</a></li><li><a href="#slide-11">期待結果と図の読み方</a></li><li><a href="#slide-12">よくある誤りと切り分け</a></li><li><a href="#slide-13">演習</a></li><li><a href="#slide-14">まとめと次の章</a></li><li><a href="#slide-15">制約と出典</a></li></ol><h2>全章</h2><ol><li><a href="01-learning-path.html">Modelicaの全体像と学習経路</a></li><li><a href="02-environment.html">実行環境を整える</a></li><li><a href="03-language.html">Modelicaの文法と方程式</a></li><li><a href="04-acausal.html">非因果モデリングと接続</a></li><li><a href="05-numerics.html">ODE・DAEと数値計算</a></li><li><a href="06-design.html">再利用できるモデルの設計</a></li><li><a href="07-msl.html">Modelica Standard Libraryの地図</a></li><li><a href="08-basic-models.html">RC・ばね質点・熱容量を比べる</a></li><li><a href="09-fluid-media.html">配管の流れと圧力損失</a></li><li><a href="10-building-thermal.html">建物の熱と室温制御</a></li><li><a href="11-buildings.html">Buildings：熱輸送・配管の遅れ・依存の読み方</a></li><li><a href="12-ibpsa.html">IBPSA：共通の核と、派生ライブラリでの読み方</a></li><li><a href="13-aixlib.html">AixLib：低次の建物モデルと HVAC の部品、追加の依存の読み方</a></li><li><a href="14-clara.html">蒸気サイクルの収支と ClaRa</a></li><li><a href="15-vclib.html">VCLib と VCLibPy：ヒートポンプの COP</a></li><li><a href="16-library-comparison.html">ライブラリ比較：カタログの表を読み、計算の手間を見積もる</a></li><li><a href="17-other-domains.html">他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える</a></li><li><a href="18-fossee.html">18 FOSSEE：OpenModelica の公開資料と、この教材との併用</a></li><li><a href="19-ide-history.html">19 Modelica とその周りの版の年表：自分の版はどこにあるか</a></li><li><a href="20-fmi.html">20 FMIとFMUの中身：modelDescription.xml の読み方と、Model Exchange・Co-Simulation の違い</a></li><li><a href="21-fmu-export.html">21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差</a></li><li><a href="22-python-fmu.html">22 PythonによるFMU実行：modelDescriptionを読み、入力を書いて doStep を呼ぶ</a></li><li><a href="23-rust.html">23 RustとFMUライフサイクル：所有権で、作った順の逆に片付ける</a></li><li><a href="24-ssp.html">24 SSPの構造とパラメータ：ZIP のツリーと、部品のつなぎ方</a></li><li><a href="25-cosimulation.html">25 協調シミュレーションの master：通信刻みと誤差、代数ループ</a></li><li><a href="26-openfoam.html">26 OpenFOAMと熱境界</a></li><li><a href="27-rumoca.html">27 Rumoca：Rust 製のコンパイラで Decay を解く</a></li><li><a href="28-controls.html">PID・オンオフ・1 ステップ MPC：同一プラントでの比較</a></li><li><a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a></li><li><a href="30-bacnet.html">30 BACnet の優先度配列：書込み・解除の順と Present_Value</a></li><li><a href="31-knx.html">31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差</a></li><li><a href="32-integration.html">FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a></li><li><a href="33-validation.html">検証・推定・感度・不確かさ：一室の利得と 1R1C の同定</a></li><li><a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a></li><li><a href="35-fmu-distribution.html">35 FMUの流通と再現可能性：SHA-256 が保証することと、しないこと</a></li><li><a href="36-integrated-hvac.html">総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較</a></li></ol></aside><main><section class="slide" id="slide-1" aria-label="学習目標・前提・時間"><h2>学習目標・前提・時間</h2><ul>
 <li>AixLib の開発元・中身・ライセンスを、配布元の記述を挙げて説明できる。</li>
 <li>低次（ReducedOrder）と高次（HighOrder）の建物モデルを、三つの基準で比べて選べる。</li>
 <li>追加の依存（SDF、Modelica_DeviceDrivers）と、OpenModelica で使えるかどうかを、「配布元の記述」「第三者の試験ページ」「自分で実行した結果」に分けて書ける。</li>
@@ -48,13 +48,13 @@
 </ol>
 </section><section class="slide" id="slide-4" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
 <li>1R1C（10 章）は <code>C*dT/dt = G*(Tout-T) + Q</code>。熱抵抗 <code>R = 1/G</code> [K/W] とすると、時定数は <code>tau = R*C</code>。単位は <code>(K/W)*(J/K) = J/W = s</code>。</li>
-<li>RC の鎖は蓄熱の要素（C）の数だけ状態を持つ。<code>OneElement</code> の宣言は外壁の <code>CExt[nExt]</code>（nExt 個）、<code>RExt[nExt]</code> と <code>RExtRem</code>（nExt + 1 個）、窓の <code>RWin</code>（1 個）である [115]。室内空気の容量が状態に加わるかは宣言から確かめていない【未確認】。</li>
+<li>RC の鎖は蓄熱の要素（C）の数だけ状態を持つ。<code>OneElement</code> の宣言は外壁の <code>CExt[nExt]</code>（nExt 個）、<code>RExt[nExt]</code> と <code>RExtRem</code>（nExt + 1 個）、窓の <code>RWin</code>（1 個）である [115]。室内空気の容量は、実行の結果で効いていた（下の収支）。</li>
 <li>配管は 11 章の式をそのまま使う。熱流は <code>Q = m_dot*cp*dT</code>（単位は <code>kg/s * J/(kg K) * K = W</code>）、遅れは <code>tau = rho*A*L/m_dot</code>（<code>(kg/m3)*m2*m/(kg/s) = s</code>）。</li>
 </ol>
 </section><section class="slide" id="slide-5" aria-label="数値例"><h2>数値例</h2><p><strong>1. 配管の部分負荷。</strong> 11 章の表（09 章の配管、L = 10 m、D = 0.05 m、cp = 4184）の 2 行を使う。流量 1 kg/s、dT = 10 K で熱は 41.84 kW、遅れは 19.55 s。流量を 0.1 kg/s に下げると、熱は 4.184 kW に減り、遅れは 195.5 s に伸びる。流量が 1/10 になると、熱は 1/10、遅れは 10 倍である。旧版の演習が 42 kW と書いたのは cp = 4200 を使った値で、4184 との差は 0.38 % である。遅れは配管の長さに比例し、10 m の配管の値を地区の配管の長さに読み替えてはならない。</p>
 <p><strong>2. 次数と時定数。</strong> 10 章の C = 1e6 J/K、G = 100 W/K では <code>R = 1/100 = 0.01 K/W</code>、<code>tau = R*C = 10000 s</code>。時定数は 1 つで、C が 1 つ、R が 1 つである。<code>OneElement</code> を nExt = 3 にすると、外壁の C は 3 つ、R は 4 つ、窓の R が別に 1 つになる。壁の蓄熱だけで状態が 3 つあるので、時定数は最大 3 つで、1R1C の 1 つの値 10000 s には畳めない。R と C の値を AixLib の実際のパラメータで決めた計算は、していない。</p>
-<p><strong>結果の区分。</strong> 配管の値と 10 章の値は 11 章・10 章と同じ Python の計算（手元で実行）。AixLib のモデルは手元でも CI でも未実行で、<code>OneElement</code> の応答が 1R1C とどれだけ違うかは書けない。</p>
-</section><section class="slide" id="slide-6" aria-label="依存を読む: uses と OpenModelica"><h2>依存を読む: uses と OpenModelica</h2><p>AixLib 3.0.1 の <code>uses</code> は Modelica 4.0.0、SDF 0.4.4、Modelica_DeviceDrivers 2.1.1 である [111]。Modelica 4.0.0 は 11 章・12 章と同じ読み方で MSL の版を合わせる。SDF と Modelica_DeviceDrivers は MSL ではない追加の依存で、中身と OpenModelica での扱いは確かめていない【未確認】。</p>
+<p><strong>結果の区分。</strong> 配管の値と 10 章の値は 11 章・10 章と同じ Python の計算（手元で実行）。<code>OneElement</code> の応答が 1R1C とどれだけ違うかは、パラメータを揃えた比較をしていないので書けない。</p>
+</section><section class="slide" id="slide-6" aria-label="依存を読む: uses と OpenModelica"><h2>依存を読む: uses と OpenModelica</h2><p>AixLib 3.0.1 の <code>uses</code> は Modelica 4.0.0、SDF 0.4.4、Modelica_DeviceDrivers 2.1.1 である [111]。Modelica 4.0.0 は 11 章・12 章と同じ読み方で MSL の版を合わせる。SDF と Modelica_DeviceDrivers は MSL ではない追加の依存で、中身は確かめていない【未確認】。</p>
 <p>「OpenModelica で使えるか」は、次の三つに分けて書く。</p>
 <table>
 <thead>
@@ -74,14 +74,61 @@
 </tr>
 <tr>
 <td>この教材</td>
-<td>AixLib を取得も実行もしていない。未実行</td>
+<td>v3.0.1 の例 1 つ（<code>SimpleRoomOneElement</code>）を手元で実行した（OpenModelica 1.27.2、2026-12-03）。SDF と Modelica_DeviceDrivers は入れず、<code>checkModel</code> と 1 年の <code>simulate</code> が通った。CI の <code>ibpsa-aixlib</code> ジョブが同じ検査を回す</td>
 </tr>
 </tbody>
 </table>
-<p>試験ページの「シミュレーション 1025」は、シミュレーションの段階まで終わったモデルの数で、結果が正しいことを示さない。「検証 0」の理由はページに書かれていなかった【未確認】。このページの値は OpenModelica 側が回した結果で、手元でも CI でも再現していない。したがって、この教材は AixLib が OpenModelica で動くとは書かない。</p>
-</section><section class="slide" id="slide-7" aria-label="地区配管をどちらのモデルが持つか"><h2>地区配管をどちらのモデルが持つか</h2><p>住宅一棟の室温制御なら、建物と端末だけを先に検証する。地区では熱源から各建物への往復の配管が入り、その遅れと熱損失を、どのモデルが持つかを先に決める。建物側のモデル、熱源側のモデル、配管の専用のモデルのどれかである。AixLib には <code>Fluid/DistrictHeatingCooling</code> があり、Demands・Pipes・Supplies・BaseClasses を持つ [117]。ただし中身は読んでいない【未確認】。同じ <code>PlugFlowPipe</code> は <code>AixLib.Fluid.FixedResistances</code> にもあり、12 章で扱った。</p>
+<p>試験ページの「シミュレーション 1025」は、シミュレーションの段階まで終わったモデルの数で、結果が正しいことを示さない。「検証 0」の理由はページに書かれていなかった【未確認】。このページの値は OpenModelica 側が回した結果で、手元でも CI でも再現していない。したがって、書けるのは「1 例が手元で通った」までで、AixLib が動くとは書かない。</p>
+</section><section class="slide" id="slide-7" aria-label="SimpleRoomOneElement を実行した結果"><h2>SimpleRoomOneElement を実行した結果</h2><p>AixLib 自身の例を実行した。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>例と版</td>
+<td><code>AixLib.ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement</code>、v3.0.1（commit <code>e5df9a8</code>）</td>
+</tr>
+<tr>
+<td>条件</td>
+<td>外壁を 1 つの RC 要素（<code>nExt = 1</code>、CExt = 5.26e6 J/K）にした空気 52.5 m3 の 1 室。冷暖房も換気も無い。San Francisco の TMY3、内部発熱は毎日 7〜17 時の表。SDF と Modelica_DeviceDrivers は入れず、読み込みを飛ばす通知が出たが、<code>checkModel</code> は成功した</td>
+</tr>
+<tr>
+<td>実行</td>
+<td>手元の OpenModelica 1.27.2、2026-12-03。816 式・816 変数。1 年を、シミュレーション 6.8 秒、全体 10.2 秒で実行。手元の 1 回で、CI の <code>ibpsa-aixlib</code> ジョブが同じ検査を回す。手順は <code>src/Modelica/external/README.md</code>、基準は <code>src/Modelica/external/verify_aixlib.py</code> の冒頭</td>
+</tr>
+<tr>
+<td>外気温</td>
+<td>2.2〜33.2 ℃、年平均 13.8 ℃（基準 12〜16 ℃。気象ファイルが読めている）</td>
+</tr>
+<tr>
+<td>内部発熱の積分</td>
+<td>放射 1.0512e9 J、対流 3.6792e9 J（表から 80 W × 10 h × 365 日 = 1.0512e9 J など、0.1 % 以内）</td>
+</tr>
+<tr>
+<td>壁の熱容量の収支</td>
+<td>C ΔT = 3.30e7 J、∫Q = 3.41e7 J（流れた量 2.7e10 J の 0.1 % 以内。差は 0.004 %）</td>
+</tr>
+<tr>
+<td>部屋全体の収支</td>
+<td>蓄熱の変化 3.28e7 J、流入の積分 3.44e7 J（同じく 0.1 % 以内。差は 0.006 %）。空気の収支 dU = ∫Q も同じ幅で成り立ち、空気の容量は効いている</td>
+</tr>
+<tr>
+<td>外壁・窓から出る熱</td>
+<td>−4.9e9 J、−3.0e10 J（どちらも負で、熱は外へ出る）</td>
+</tr>
+<tr>
+<td>室温</td>
+<td>10.3〜79.2 ℃、年平均 35.5 ℃（基準は年平均が外気より高く、0〜100 ℃）。夏に 79 ℃になるのは日射を遮らず冷房も無い例だからで、実建物の性能ではない</td>
+</tr>
+</tbody>
+</table>
+</section><section class="slide" id="slide-8" aria-label="地区配管をどちらのモデルが持つか"><h2>地区配管をどちらのモデルが持つか</h2><p>住宅一棟の室温制御なら、建物と端末だけを先に検証する。地区では熱源から各建物への往復の配管が入り、その遅れと熱損失を、どのモデルが持つかを先に決める。建物側のモデル、熱源側のモデル、配管の専用のモデルのどれかである。AixLib には <code>Fluid/DistrictHeatingCooling</code> があり、Demands・Pipes・Supplies・BaseClasses を持つ [117]。ただし中身は読んでいない【未確認】。同じ <code>PlugFlowPipe</code> は <code>AixLib.Fluid.FixedResistances</code> にもあり、12 章で扱った。</p>
 <p>どれを選んでも、検証は両端で行う。熱源の出口と需要家の入口で流量と温度を比べ、供給と還りの温度差だけで配管の損失を無視しない。</p>
-</section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
+</section><section class="slide" id="slide-9" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   W[&quot;BoundaryConditions（気象）&quot;] --&gt; Z[&quot;ThermalZones（低次・高次）&quot;]
   P[&quot;Fluid・Systems（熱源・配管・端末）&quot;] &lt;--&gt; Z
   C[&quot;Controls（制御）&quot;] --&gt; P
@@ -90,32 +137,32 @@
   P --&gt; A
 </code></pre>
 <p>パッケージ名から整理した役割の関係を表す図で、特定のモデルの接続ではない。破線は <code>uses</code> による依存の宣言である。矢印の向きは役割の関係で、<code>&lt;--&gt;</code> は熱と流量のやり取り、ほかは情報の流れを表す。</p>
-</section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_pipe_heat_transport.py
+</section><section class="slide" id="slide-10" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_pipe_heat_transport.py
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>1 本目は 11 章の CSV と SVG を作り直す。この章の配管の数値は 11 章のモジュールの出力と同じである。AixLib の取得と実行は、この章のコマンドに含めない。</p>
-</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/pipe-heat-transport/delay_vs_flow.svg" alt="配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点" /></p>
+<p>1 本目は 11 章の CSV と SVG を作り直す。この章の配管の数値は 11 章のモジュールの出力と同じである。</p>
+</section><section class="slide" id="slide-11" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/pipe-heat-transport/delay_vs_flow.svg" alt="配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点" /></p>
 <p>11 章の図の再掲である。横軸は質量流量 kg/s、縦軸は遅れ s。1 kg/s の点が 19.55 s、流量が小さいほど遅れは急に長くなる。数値例 1 の「流量が 1/10 になると遅れが 10 倍」を、この曲線の上で確かめる。</p>
-<p>結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（ページを取得して表を読んだ。第三者の結果で、未再現）、Python の計算（手元で実行）、AixLib の実行（未実行）。</p>
-</section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
+<p>結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（ページを取得して表を読んだ。第三者の結果で、未再現）、Python の計算（手元で実行）、AixLib の例の実行（手元で実行）。</p>
+</section><section class="slide" id="slide-12" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 「試験ページで 1025 モデルがシミュレーションまで進んだので、AixLib の結果は正しい」と書く。原因: 段階の通過と、結果の検証を混ぜた。確認: 同じ行の Verification の列（0）。</li>
 <li>症状: 「配布元が Dymola だけと書くので、OpenModelica では動かない」と書く。原因: 試験した範囲の記述を、動かない保証と読んだ。確認: 配布元の文は「試験した」と述べるだけで、動かないとは述べない。</li>
 <li>症状: MSL の版だけをそろえて、SDF と Modelica_DeviceDrivers の解決を見ない。原因: 追加の依存を見落とした。確認: 取得版の <code>package.mo</code> の <code>grep -n 'uses(' package.mo</code> と、翻訳ログの読み込みの行。</li>
 <li>症状: <code>OneElement</code> を 10 章の 1R1C の置き換えとして扱う。原因: C と R の数が違う。確認: 宣言の <code>nExt</code>、<code>CExt</code>、<code>RExt</code>、<code>RExtRem</code>、<code>RWin</code>。</li>
 </ul>
-</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/13-aixlib.md">演習 13</a> の「比較基準」「配布元の記述」「部分負荷の配管」「次数と時定数」「uses と試験ページ」「誤りの指摘」の 6 問と、発展 1 問。</p>
+</section><section class="slide" id="slide-13" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/13-aixlib.md">演習 13</a> の「比較基準」「配布元の記述」「部分負荷の配管」「次数と時定数」「uses と試験ページ」「誤りの指摘」の 6 問と、発展 1 問。</p>
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch13-aixlib-order-and-uses.html">ch13-aixlib-order-and-uses.html</a>。スライド・低次モデルの次数・流量のスライダーをまとめたノートは <code>src/marimo/ch13_aixlib_order_and_uses.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
-</section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
+</section><section class="slide" id="slide-14" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>AixLib は RWTH Aachen の E.ON ERC が開発する IBPSA の派生の 1 つで、<code>ThermalZones</code>（低次・高次）と <code>Fluid</code>・<code>Systems</code>（HVAC の部品）を持つ。低次と高次は、計算時間・分解能・同定の測定値の三つで選ぶ。</li>
-<li>依存は取得版の <code>uses</code>（MSL 4.0.0、SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）で読む。OpenModelica で使えるかは、配布元の記述、第三者の試験ページ、自分の実行を分ける。この教材は未実行である。</li>
+<li>依存は取得版の <code>uses</code>（MSL 4.0.0、SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）で読む。OpenModelica で使えるかは、配布元の記述、第三者の試験ページ、自分の実行を分ける。この教材の実行は 1 例だけ。</li>
 <li>配管の流量が下がると、熱は流量に比例して減り、遅れは反比例して伸びる。</li>
 </ul>
 <p>次は <a href="14-clara.html">14</a> で、蒸気サイクルの ClaRa を扱う。</p>
-</section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
+</section><section class="slide" id="slide-15" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC。[116] は表を直接取得して読んだ。そのほかは取得して要約モデルを経由して読んだ（要旨のみ）。全文は読んでいない。</li>
-<li>AixLib・SDF・Modelica_DeviceDrivers を、手元でも CI でも取得・実行していない。</li>
-<li>【未確認】: IBPSA と AixLib の部品の差、SDF と Modelica_DeviceDrivers の中身と OpenModelica での扱い、室内空気の容量が状態に入るか、<code>DistrictHeatingCooling</code> の中身、試験ページで検証が 0 の理由、README が案内する submodule の扱い（main のルートの一覧に <code>.gitmodules</code> は見えなかった）。</li>
+<li>取得・実行したのは AixLib v3.0.1 の <code>SimpleRoomOneElement</code> だけ（手元。CI の <code>ibpsa-aixlib</code> ジョブが同じ検査を回す）。SDF・Modelica_DeviceDrivers は入れていない。</li>
+<li>【未確認】: IBPSA と AixLib の部品の差、SDF と Modelica_DeviceDrivers の中身、<code>DistrictHeatingCooling</code> の中身、試験ページで検証が 0 の理由、README が案内する submodule の扱い（main のルートの一覧に <code>.gitmodules</code> は見えなかった）。</li>
 <li>版: AixLib 3.0.1（main、リリース v3.0.1）。MSL 4.0.0。</li>
 <li>[110] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md</li>
 <li>[111] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/package.mo</li>

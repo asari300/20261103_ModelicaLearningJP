@@ -99,9 +99,9 @@ def _(mo):
     | --- | --- |
     | 配布元の記述 | package.mo と UsersGuide は「Dymola でしか試験していない」。README は OpenModelica のバッジだけ |
     | 第三者の試験ページ | OpenModelica 1.27.2 で AixLib 3.0.1 は全 1172 モデル、フロントエンド 1131、コンパイル 1122、シミュレーション 1025、検証 0。無効 13 |
-    | この教材 | 未実行 |
+    | この教材 | 例 1 つ（`SimpleRoomOneElement`）を手元で実行（OpenModelica 1.27.2、2026-12-03）。SDF・Modelica_DeviceDrivers は入れず通った。CI の `ibpsa-aixlib` ジョブが同じ検査を回す |
 
-    段階を通ったことと、結果が正しいことは別。「動く」とは書かない。
+    段階を通ったことと、結果が正しいことは別。AixLib が「動く」とは書かない。
     """)
     return
 
@@ -114,7 +114,8 @@ def _(mo):
     - `uses`・版・ライセンス・パッケージ名・RC の宣言: 配布元のファイルを取得して要約を経由して読んだ（要旨のみ）。
     - 試験ページの数: 第三者（OpenModelica 側）の結果。再現していない。
     - 配管の熱・遅れ、1R1C の R と tau: 11 章・10 章と同じ Python の計算（手元で実行）。
-    - AixLib のモデルの応答: **未実行**。`OneElement` が 1R1C とどれだけ違うかは書けない。
+    - `SimpleRoomOneElement` の 1 年: 手元で実行。部屋全体のエネルギー収支は流れた量の 0.01 % 以内で閉じ、空気の容量も効いていた（13 章の表）。
+    - `OneElement` の応答が 1R1C とどれだけ違うか: 比較していないので書けない。
     """)
     return
 
@@ -182,7 +183,7 @@ def _(C_ROOM, G_ROOM, mo, n_ext):
     | 10 章の 1R1C（tau = {C_ROOM / G_ROOM:.0f} s） | 1 | 1 | 1 |
     | `OneElement`（nExt = {_n}） | {_n}（`CExt`） | {_n + 1}（`RExt` と `RExtRem`）。窓の `RWin` が別に 1 | {_n} |
 
-    読み方: 壁の蓄熱だけで状態は {_n} 個、時定数は最大 {_n} 個。室内空気の容量が状態に入るかは【未確認】。AixLib のパラメータの値は決めておらず、応答の比較はしていない（AixLib は未実行）。
+    読み方: 壁の蓄熱だけで状態は {_n} 個、時定数は最大 {_n} 個。室内空気の容量が状態に入るかは、宣言からは【未確認】。AixLib のパラメータの値は決めておらず、1R1C との応答の比較はしていない。
     """)
     return
 
@@ -192,9 +193,9 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、AixLib の `package.mo`・README・RC の宣言と OpenModelica の試験ページを読んだ結果と、Python の算術。AixLib・SDF・Modelica_DeviceDrivers は手元にも CI にも無く（Buildings は CI の `buildings` ジョブが SimpleHouse だけを動かす。`src/Modelica/external/README.md`）、実行できる Modelica のモデルは無い。
+    この章の対象は、AixLib の `package.mo`・README・RC の宣言と OpenModelica の試験ページを読んだ結果と、Python の算術。AixLib の例 `SimpleRoomOneElement` は手元で実行し（CI の `ibpsa-aixlib` ジョブが同じ検査を回す。`src/Modelica/external/README.md`）、SDF・Modelica_DeviceDrivers は入れていない。この notebook から実行できるモデルは無い。
 
-    したがって、ここにはボタンも記録済みの Modelica の値の再実行も置かない。「AixLib が OpenModelica で動くか」は未実行である。
+    したがって、ここにはボタンも記録済みの Modelica の値の再実行も置かない。「AixLib が OpenModelica で動くか」は、1 例が通っただけで言えない。
     """)
     return
 

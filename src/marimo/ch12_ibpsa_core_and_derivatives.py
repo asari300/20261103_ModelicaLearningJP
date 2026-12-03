@@ -154,7 +154,7 @@ def _(fig, mo):
     | cp の 4200 と {fig.CP:.0f}（熱流） | {(1.0 - fig.CP / fig.CP_SIZING) * 100:.2f} % |
     | 完全混合 1 個と 5 個（t = tau の上昇） | {fig.mixed_step(_tau, _tau, 1):.3f} と {fig.mixed_step(_tau, _tau, 5):.3f} |
 
-    許容差が大きいと違いを見逃し、小さすぎると丸めで落ちる。下限は、実行していないので決められない【未確認】。
+    許容差が大きいと違いを見逃し、小さすぎると丸めで落ちる。下限は、派生の結果を並べていないので決められない【未確認】。
     """)
     return
 
@@ -166,6 +166,7 @@ def _(mo):
 
     - `within`・`extends`・`uses`・版: 配布元のファイルを取得して要約を経由して読んだ（要旨のみ）。
     - 熱流・割合の数値: 11 章と同じ Python の計算（手元で実行）。
+    - IBPSA の `PlugFlowPipe` の例: 手元で実行（OpenModelica 1.27.2、2026-12-03）。無い管の出口の遅れは 100 + rho A L / m_flow = 360.64 s と 2 s 以内で一致。CI の `ibpsa-aixlib` ジョブが同じ検査を回す。
     - IBPSA と派生の部品が同じ結果を出したか: **未実行**。「一致した」とは書けない。
     - 取り込みの手順、版の対応: 【未確認】。
     """)
@@ -225,7 +226,7 @@ def _(LIBS, lib, mo):
     | `uses` | {_d['uses']} |
     | IBPSA は `uses` に | {_d['ibpsa_in_uses']} |
 
-    読み方: `uses` に IBPSA が無ければ、宣言の上では IBPSA を別にロードする必要は書かれていない。ただし宣言であり、翻訳が通る保証ではない（この章は未実行）。
+    読み方: `uses` に IBPSA が無ければ、宣言の上では IBPSA を別にロードする必要は書かれていない。ただし宣言であり、翻訳が通る保証ではない（派生は未実行）。
     """)
     return
 
@@ -255,7 +256,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、IBPSA と 4 つの派生の `package.mo`・`PlugFlowPipe.mo` を読んだ結果と、Python の算術による検査の立て方。IBPSA・AixLib・IDEAS・BuildingSystems は手元にも CI にも無く、Buildings は CI の `buildings` ジョブが SimpleHouse だけを動かす（`src/Modelica/external/README.md`）。実行できる Modelica のモデルは無い。
+    この章の対象は、IBPSA と 4 つの派生の `package.mo`・`PlugFlowPipe.mo` を読んだ結果と、Python の算術による検査の立て方。IBPSA の例は手元で実行し（CI の `ibpsa-aixlib` ジョブが同じ検査を回す）、Buildings は `buildings` ジョブが SimpleHouse を動かす（`src/Modelica/external/README.md`）。派生の `PlugFlowPipe`、IDEAS、BuildingSystems は未実行で、この notebook から実行できるモデルは無い。
 
     したがって、ここにはボタンも記録済みの Modelica の値の再実行も置かない。「同じ部品が同じ結果を出したか」は未実行である。
     """)

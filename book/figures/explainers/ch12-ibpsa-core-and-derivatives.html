@@ -372,7 +372,7 @@ h2 { letter-spacing: 0; }
   <header>
     <p class="eyebrow">12 IBPSA：共通の核と、派生ライブラリでの読み方</p>
     <h1>IBPSA は 4 つの派生の核。利用者が読むのは、使う派生の取得版の package.mo</h1>
-    <p class="lead">同じ <code>PlugFlowPipe</code> が、IBPSA と 4 つの派生（Buildings・AixLib・BuildingSystems・IDEAS）に、それぞれのパッケージ名で存在する。確認した範囲では、どの派生の <code>uses</code> にも IBPSA は無い。取得した配布元のファイルは要約を経由して読んだ（要旨のみ）。IBPSA も派生も、手元でも CI でも実行していない。</p>
+    <p class="lead">同じ <code>PlugFlowPipe</code> が、IBPSA と 4 つの派生（Buildings・AixLib・BuildingSystems・IDEAS）に、それぞれのパッケージ名で存在する。確認した範囲では、どの派生の <code>uses</code> にも IBPSA は無い。取得した配布元のファイルは要約を経由して読んだ（要旨のみ）。IBPSA の例 1 つは手元で実行した。派生は未実行。</p>
   </header>
 
   <figure id="fig-core">
@@ -416,17 +416,18 @@ h2 { letter-spacing: 0; }
         <tr><td>完全混合 1 個と 5 個（t = tau の上昇が 0.632 と 0.560）</td><td>割合 0.05。0.1 は見逃す</td></tr>
       </tbody>
     </table></div>
-    <p>数値は 11 章と同じ Python の計算。許容差の下限（丸め・積分の許容誤差）は、実行していないので決められない【未確認】。</p>
+    <p>数値は 11 章と同じ Python の計算。許容差の下限（丸め・積分の許容誤差）は、派生の結果を並べていないので決められない【未確認】。</p>
   </section>
 
   <section>
     <p class="ve-label caps">結果の区分</p>
-    <h2>この章は、配布元の読み取りと Python の計算。派生ライブラリは未実行</h2>
+    <h2>この章は、配布元の読み取りと Python の計算。IBPSA の例は手元で実行、派生は未実行</h2>
     <div class="ve-table"><table>
       <thead><tr><th>内容</th><th>区分</th></tr></thead>
       <tbody>
         <tr><td><code>within</code>・<code>extends</code>・<code>uses</code>・版</td><td>配布元のファイルを取得して要約を経由して読んだ（要旨のみ）</td></tr>
         <tr><td>0.38 %、0.632、0.560、612 kW</td><td>Python の計算（手元で実行）。11 章と同じ値</td></tr>
+        <tr><td>IBPSA の <code>PlugFlowPipe</code> の例（OpenModelica 1.27.2、2026-12-03）</td><td>手元で実行。出口の遅れが 100 + rho A L / m_flow = 360.64 s と 2 s 以内で一致。CI の <code>ibpsa-aixlib</code> ジョブが同じ検査を回す</td></tr>
         <tr><td>IBPSA と派生の部品が同じ結果を出したか</td><td>未実行。「一致した」とは書けない</td></tr>
         <tr><td>取り込みの手順、版の対応</td><td>【未確認】</td></tr>
       </tbody>
