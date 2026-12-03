@@ -39,6 +39,13 @@
           "chapters": [
             "28"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "28"
+          ]
         }
       ],
       "evidence": "時間領域の式 u = Kp e + Ki ∫e + Kd de/dt、離散形（積分の累積、微分は差分）、P 制御は定常偏差を残すこと、積分の溜まりの対策。一般的な説明で、一次の教科書ではない。ページが長く、先頭 100000 字までの抽出。",
@@ -47,8 +54,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "時間領域の式と標準形、P 制御の定常偏差、積分の溜まりと 3 つの対策、離散形（後退差分）を確認。章の位置形 I_k=I_{k-1}+e_k·dt は載っていない（速度形）"
+      }
     },
     {
       "id": 39,
@@ -64,6 +77,13 @@
           "chapters": [
             "28"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "28"
+          ]
         }
       ],
       "evidence": "大きな設定値の変化と出力の飽和で積分が溜まり、行き過ぎを起こすこと。対策に条件つき積分、積分の上限、逆算がある（clamping の名では載っていない）。",
@@ -72,8 +92,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "積分の溜まりの定義と対策（初期化、設定値のランプ、条件つき積分、上限、逆算、Clegg）を確認"
+      }
     },
     {
       "id": 40,
@@ -89,6 +115,13 @@
           "chapters": [
             "28"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "28"
+          ]
         }
       ],
       "evidence": "有限の先読み区間を前へずらす後退する区間の制御。有限制御集合の MPC と切替の罰則の記載は無かった。",
@@ -97,8 +130,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "有限区間の最適化を前へずらす receding horizon を確認。有限制御集合と切替の罰則の記載は無い"
+      }
     },
     {
       "id": 41,
@@ -114,6 +153,13 @@
           "chapters": [
             "33"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "33"
+          ]
         }
       ],
       "evidence": "合成標準不確かさは 1 次のテイラー展開に基づく不確かさの伝播則で、偏導関数が感度係数。相関が無ければ共分散の項が落ちる。",
@@ -121,8 +167,15 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "partial",
+      "checked_on": "2026-12-03",
+      "read_level_detail": "式 (6) は画像で見ていない",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "合成標準不確かさ、1 次のテイラー展開、感度係数、相関が無いと共分散の項が落ちること、積の形の相対不確かさの式を確認。式 (6) は画像で見ていない"
+      }
     },
     {
       "id": 42,
@@ -138,6 +191,13 @@
           "chapters": [
             "33"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "33"
+          ]
         }
       ],
       "evidence": "一様分布で半幅 a のとき標準不確かさは a/sqrt(3)。",
@@ -145,8 +205,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "一様分布は半幅 a を 3 の平方根で割る、三角分布は 6 の平方根で割ることを確認"
+      }
     },
     {
       "id": 43,
@@ -162,6 +228,13 @@
           "chapters": [
             "33"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "33"
+          ]
         }
       ],
       "evidence": "整数の種に対して random() の系列は版が変わっても同じと保証される。ほかの乱数のアルゴリズムは変わりうる。",
@@ -169,8 +242,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "Notes on Reproducibility を確認。互換の seeder が同じ種を受ければ random() の系列は版が変わっても同じと保証。ほかのアルゴリズムは版で変わりうる"
+      }
     },
     {
       "id": 44,
@@ -188,6 +267,14 @@
             "05",
             "08"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "05",
+            "08"
+          ]
         }
       ],
       "evidence": "局所誤差が h の 2 乗、大域誤差が h に比例して 1 次の方法。試験方程式の線形安定領域は |z+1| ≤ 1（z = hk、ページは非厳密不等号）。陰 Euler は式の両辺に y_{n+1} を持つ。",
@@ -196,8 +283,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "1 次の方法、1 ステップの誤差が h の 2 乗、大域誤差が h に比例、安定領域 |z+1|≤1 を確認"
+      }
     },
     {
       "id": 45,
@@ -213,6 +306,13 @@
           "chapters": [
             "05"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "05"
+          ]
         }
       ],
       "evidence": "剛性の方程式は陽解法が効かない問題（Hairer と Wanner の引用）。陰 Euler だけが効率よく扱える。陽 Euler の安定は -2 ≤ hλ ≤ 0。",
@@ -221,8 +321,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "剛性の方程式は陽解法が効かない問題で、陰 Euler は刻みの安定性の制限を受けないことを確認"
+      }
     },
     {
       "id": 46,
@@ -238,6 +344,13 @@
           "chapters": [
             "05"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "05"
+          ]
         }
       ],
       "evidence": "微分 index は ODE にするために DAE を微分する回数。初期条件は方程式の解でなければならない。index 1 は g が y について解けること。",
@@ -246,8 +359,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "微分 index の定義、初期条件は方程式の解でなければならないこと、半陽的 index 1 を確認"
+      }
     },
     {
       "id": 47,
@@ -263,6 +382,13 @@
           "chapters": [
             "05"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "05"
+          ]
         }
       ],
       "evidence": "最新版の既定の積分法は auto（DASSL は 1.27 までの既定で非推奨と読める）。許容誤差の既定値は確かめられなかった【未確認】。",
@@ -270,8 +396,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "既定の auto は、状態なしは陽 Euler、daeMode は IDA、それ以外は CVODE。DASSL は 1.27 までの auto の選択。許容誤差の既定値はこのページに無い"
+      }
     },
     {
       "id": 48,
@@ -287,6 +419,13 @@
           "chapters": [
             "08"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "08"
+          ]
         }
       ],
       "evidence": "減衰比 ζ = c/(2√(mk))、ζ < 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰時のエネルギーの変化率の式は載っていない（本文は運動方程式から導出）。",
@@ -295,8 +434,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "減衰比 ζ=c/(2√(mk))、ζ<1 の不足減衰、ω₀√(1−ζ²)、解の包絡線 e^(−ζω₀t) を確認。エネルギーの変化率の式は無い"
+      }
     },
     {
       "id": 49,
@@ -312,6 +457,13 @@
           "chapters": [
             "08"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "08"
+          ]
         }
       ],
       "evidence": "熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つ。熱と機械の類推は載っていない。",
@@ -320,8 +472,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "集中要素モデル、時定数 C/(hA)、ビオ数が 0.1 より小さいとき集中近似が成り立つことを確認"
+      }
     },
     {
       "id": 50,
@@ -337,6 +495,13 @@
           "chapters": [
             "08"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "08"
+          ]
         }
       ],
       "evidence": "力と電圧の類推で、質量がインダクタンス、コンプライアンスが静電容量、ダンパが抵抗に対応する。ばね定数そのものの対応は載っていない。",
@@ -345,8 +510,14 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "インピーダンス類推（力と電圧）で、質量はインダクタンス、コンプライアンスは静電容量、ダンパは抵抗に対応することを確認"
+      }
     },
     {
       "id": 51,
@@ -446,6 +617,13 @@
           "chapters": [
             "09"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "09"
+          ]
         }
       ],
       "evidence": "Modelica.Fluid の境界・配管・Medium の考え方（本文の根拠にした記述の内容そのものは未確認）。",
@@ -453,8 +631,15 @@
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "not_fetched",
-      "checked_on": "2026-11-26"
+      "read_level": "partial",
+      "checked_on": "2026-12-03",
+      "read_level_detail": "概要とリリースノートのみ。Re の境界と摩擦の式は載っていない",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "Modelica.Fluid の概要とリリースノートを読んだ。Re の境界（2300・4000）、Colebrook、inner System の記述は無い。System（旧 Ambient）への言及はある"
+      }
     },
     {
       "id": 54,
@@ -470,6 +655,13 @@
           "chapters": [
             "09"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "再取得も 403（Cloudflare の確認ページ。本文は取得できず）",
+          "chapters": [
+            "09"
+          ]
         }
       ],
       "evidence": "Colebrook の乱流摩擦係数の式（教科書的な定義を使った。URL の内容そのものは未確認）。",
@@ -478,8 +670,12 @@
         "http_status": 403
       },
       "read_level": "not_fetched",
-      "checked_on": "2026-11-26",
-      "read_level_detail": "403"
+      "checked_on": "2026-12-03",
+      "read_level_detail": "403。S109 の再取得も同じ",
+      "s109_fetch_failed": {
+        "date": "2026-12-03",
+        "how": "`curl` で DOI を辿ったが、出版社の Cloudflare の確認ページ（403）"
+      }
     },
     {
       "id": 55,
@@ -4084,11 +4280,25 @@
           "chapters": [
             "11"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "36",
+            "11"
+          ]
         }
       ],
       "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。",
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "README 全文。ライブラリの説明に EnergyPlus との実行時の結合（Spawn of EnergyPlus）がある。README の現行の版は 14.0.0（2026-10-05）"
+      }
     },
     {
       "id": 18,
@@ -4156,11 +4366,24 @@
         {
           "date": "2026-12-02",
           "how": "要旨のみ（要約モデル経由）"
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "36"
+          ]
         }
       ],
       "evidence": "テストケース、KPI を計算するコード、RESTful HTTP API、wrapper FMU を作るスクリプト。README は「評価」「ベンチマーク」の語を自分の説明に使わない。",
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "README 全文。/testcases、/kpis、/parsing（signal exchange blocks から wrapper FMU と KPI json）、RESTful HTTP API を確認"
+      }
     },
     {
       "id": 14,
@@ -4198,6 +4421,14 @@
           "chapters": [
             "34"
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "36",
+            "34"
+          ]
         }
       ],
       "evidence": "EnergyPlus の一部を残し、HVAC と制御を Modelica で組み直す次世代のエンジンで、Modelica と FMI を使う。 ／ 米国 DOE のページが Spawn の Project Term を「2012 –」と書く。",
@@ -4205,9 +4436,14 @@
         "date": "2026-12-03",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02",
-      "read_level_note": "34 章は本文"
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "Spawn は EnergyPlus の照明・外皮・負荷を再利用し、HVAC と制御を Modelica で再実装、FMI で連成することを確認"
+      }
     },
     {
       "id": 22,
@@ -4833,14 +5069,29 @@
         "28"
       ],
       "checked": "2026-12-02",
-      "status": "取得したが PDF の本文を抽出できなかった【未確認】。本文の根拠にしていない。",
+      "status": "文字を抽出して読んだ（図表は見ていない）。本文の根拠にした箇所は章の制約と出典を参照。",
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "not_fetched",
-      "checked_on": "2026-12-02",
-      "read_level_detail": "PDF の本文を抽出できず"
+      "read_level": "partial",
+      "checked_on": "2026-12-03",
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "read_level_detail": "PDF の文字抽出。図表は見ていない",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+        "checked": "10 章 PID Control の文字を抽出（52 KB）。10.1 の基本、10.4 Integrator Windup（飽和で積分が溜まる、逆算の anti-windup）を確認。MPC の記述は無い"
+      }
     },
     {
       "title": "JCGM 100:2008（GUM）",
@@ -4849,14 +5100,29 @@
         "33"
       ],
       "checked": "2026-12-02",
-      "status": "取得したが PDF の本文を抽出できず、式の番号を確かめていない【未確認】。本文の根拠にしていない。",
+      "status": "文字を抽出して読んだ（図表は見ていない）。本文の根拠にした箇所は章の制約と出典を参照。",
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
       },
-      "read_level": "not_fetched",
-      "checked_on": "2026-12-02",
-      "read_level_detail": "PDF の本文を抽出できず"
+      "read_level": "partial",
+      "checked_on": "2026-12-03",
+      "checks": [
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+          "chapters": [
+            "33"
+          ]
+        }
+      ],
+      "read_level_detail": "PDF の文字抽出。図表は見ていない",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+        "checked": "文字を抽出（400 KB）。式 (10) 伝播則、(11b) 感度係数、(12) 積・商の相対形、(13) 相関あり、4.3.7 一様分布の分散 a²/3 を確認。式の記号は文字が崩れる"
+      }
     },
     {
       "title": "KNX 仕様書 03.07.02 Datapoint Types（PDF）",

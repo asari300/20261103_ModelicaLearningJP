@@ -176,9 +176,9 @@ python3 -m unittest discover -s tests -p test_controls_learning.py -v
 - 理想化: 一室 1 点、外気温一定、加熱は一定、1R1C の厳密な応答に一様な雑音を足した**合成データ**。センサの校正誤差、時刻のずれ、モデルの誤差（壁の熱容量や日射）は入っていない。実測の検証ではなく、手法の確認。
 - 乱数は `random.Random(種).random()` の整数の種（33 から 37）。この系列は Python の版で変わらないと文書が保証している [43]。同定と感度の数値は `src/Python/figures/fig_identification.py` の計算（手元で実行）。
 - `src/Python/controls/learning.py` の `estimate_gain` は読むだけ。実機・実 FMU・実 CFD の結果は無い。実行範囲と制約は[検証記録](../../doc/reports/controls-cfd-validation.md)。
-- 【未確認】: JCGM 100:2008（GUM、https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf）は取得したが PDF の本文を抽出できず、式の番号を確かめていない。モンテカルロ法による伝播（JCGM 101）は取得していない。
-- [41] [Combining uncertainty components（NIST）](https://physics.nist.gov/cuu/Uncertainty/combination.html)（確認日 2026-12-02 UTC。合成標準不確かさが 1 次のテイラー展開に基づく「不確かさの伝播則」で、偏導関数が感度係数と呼ばれること、相関が無ければ共分散の項が落ちること。式は画像で、本文の抽出は要約モデル経由）。
-- [42] [Type B evaluation（NIST）](https://physics.nist.gov/cuu/Uncertainty/typeb.html)（確認日 2026-12-02 UTC。一様分布で半幅 a のとき標準不確かさは a を 3 の平方根で割った値。要約モデル経由）。
-- [43] [random --- Notes on Reproducibility（Python 3 文書）](https://docs.python.org/3/library/random.html)（確認日 2026-12-02 UTC。整数の種に対して `random()` の系列は版が変わっても同じと保証されること。ほかのアルゴリズムは変わりうる。要約モデル経由）。
+- 【未確認】: JCGM 100:2008（GUM、https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf）は文字を抽出して読み（12-03。図は見ていない）、式 (10)(12)(13) と 4.3.7 を確かめた。モンテカルロ法による伝播（JCGM 101）は取得していない。
+- [41] [Combining uncertainty components（NIST）](https://physics.nist.gov/cuu/Uncertainty/combination.html)（確認日 2026-12-03。合成標準不確かさが 1 次のテイラー展開に基づく「不確かさの伝播則」で、偏導関数が感度係数と呼ばれること、相関が無ければ共分散の項が落ちること。式 (6) は画像で見ていない）。
+- [42] [Type B evaluation（NIST）](https://physics.nist.gov/cuu/Uncertainty/typeb.html)（確認日 2026-12-03。一様分布で半幅 a のとき標準不確かさは a を 3 の平方根で割った値。本文を取得）。
+- [43] [random --- Notes on Reproducibility（Python 3 文書）](https://docs.python.org/3/library/random.html)（確認日 2026-12-03。整数の種に対して `random()` の系列は版が変わっても同じと保証されること。ほかのアルゴリズムは変わりうる。本文を取得）。
 
 [//]: # (chapter-type: v2)

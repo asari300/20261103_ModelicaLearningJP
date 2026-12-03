@@ -125,10 +125,10 @@ CI の値と Python の値の差は CI の印字（3 桁）では 0 である。
 - 確認日: 2026-12-02。FMU の値は CI の記録（S012・S014、[STATUS.md](../../doc/reports/STATUS.md)）と手元の再現。
 - 範囲: 一定入力、600 s。入力を切り替える閉ループは [32](32-integration.md)。
 - 【未確認】: CVODE の許容誤差。1.27.2 の手引きの既定の記述。
-- [130] FMI 2.0.5 概要。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc>（確認日 2026-12-02 UTC、要旨のみ）。
+- [130] FMI 2.0.5 概要。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc>（確認日 2026-12-03、本文を取得）。
 - [131] FMI 2.0.5 FMU の配布。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc>（同上）。
 - [132] FMI 2.0.5 CS のスキーマ。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc>（同上）。
-- [133] OpenModelica 手引き v1.26.0（FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html>（同上）。
+- [133] OpenModelica 手引き v1.26.0（FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html>（要旨のみ）。
 - [134] OpenModelica 手引き（開発版、FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html>（同上）。
 - [62] FMI 2.0.5 Co-Simulation API（`fmi2DoStep`）。書誌は `book/references.md`。
 

@@ -267,8 +267,8 @@ python3 src/Python/figures/fig_capstone_sweep.py
 <li>理想化: 一室 1 点、顕熱のみ、固定 COP=3、外気と内部発熱は与えた関数、3 方式は同一入力。乱数は使わない。価格 30 円/kWh と λ は仮定。</li>
 <li>数値は <code>src/Python/examples/hvac_capstone.py</code>（読むだけ）と <code>src/Python/figures/fig_capstone_sweep.py</code> の計算（手元で実行）。熱 FMU の数値は <code>data/thermal-native/</code> の記録（2026-11-06）の再読みで、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>と<a href="../../src/C/thermal-fmu/README.md">手順・式</a>にある。</li>
 <li>未実行: BOPTEST、EnergyPlus・Spawn、外部の MPC ツール、HIL。OpenModelica 生成の FMU（<code>ThermalPlant</code>）との閉ループの比較は、この章では実行していないが、CI で実行済み（S016、run 42460560782。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。記録は <code>doc/reports/STATUS.md</code>）。この章は Modelica を実行しない。</li>
-<li>[1] <a href="https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md">Buildings（Modelica Buildings Library の README）</a>（確認日 2026-12-02 UTC。Spawn による EnergyPlus との実行時の結合を述べる。要約モデル経由）。</li>
-<li>[9] <a href="https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md">BOPTEST（README）</a>（確認日 2026-12-02 UTC。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。要約モデル経由）。</li>
-<li>[15] <a href="https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn">Spawn of EnergyPlus（米国エネルギー省）</a>（確認日 2026-12-02 UTC。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。要約モデル経由）。</li>
+<li>[1] <a href="https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md">Buildings（Modelica Buildings Library の README）</a>（確認日 2026-12-03。Spawn による EnergyPlus との実行時の結合を述べる。本文を取得）。</li>
+<li>[9] <a href="https://raw.githubusercontent.com/ibpsa/project1-boptest/master/README.md">BOPTEST（README）</a>（確認日 2026-12-03。テストケース、KPI を計算するコード、RESTful HTTP API、信号交換ブロックの Modelica から wrapper FMU を作るスクリプトの記述。本文を取得）。</li>
+<li>[15] <a href="https://www.energy.gov/cmei/buildings/articles/spawn-energyplus-spawn">Spawn of EnergyPlus（米国エネルギー省）</a>（確認日 2026-12-03。EnergyPlus の一部と Modelica・FMI を組み合わせる次世代のエンジン。本文を取得）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="35-fmu-distribution.html">前の章</a> </nav><div id="notice" role="status" aria-live="polite"></div></body></html>

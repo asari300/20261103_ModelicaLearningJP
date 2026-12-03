@@ -147,7 +147,7 @@ python3 -m unittest tests.test_book_figures -v
 - 確認日: 2026-12-02 UTC。版は Buildings v12.1.0（commit 560c8e4337169b95d6570716784ff0bff5d7ad4e）、MSL は 4.0.0 を要求し 4.1.0 が読み込まれた、OpenModelica 1.27.2。
 - 水は非圧縮・cp 一定（MSL v4.0.0 の `Media/Water/package.mo:50` で 4184 を確認。v4.1.0 も同一、2026-12-03）。cp の温度・圧力による変化の大きさは【未確認】。4200 は SimpleHouse の流量を決める定数。
 - 輸送遅れは 1 次元の押し出し流れで、軸方向の熱伝導、壁の熱容量、壁からの熱損失を無視する。完全混合の直列が MSL の `DynamicPipe` の方程式と一致するかは確かめていない【未確認】。
-- Buildings のファイルは、ページを取得して要約モデル経由で読んだ（要旨のみ）。SimpleHouse の水の回路の接続の順と放熱器の熱の式は【未確認】。
+- Buildings のファイルは、[1] 以外はページを要約モデル経由で読んだ（要旨のみ）。SimpleHouse の水の回路の接続の順と放熱器の熱の式は【未確認】。
 - [1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md
 - [18] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/package.mo
 - [80] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/package.mo
@@ -155,7 +155,7 @@ python3 -m unittest tests.test_book_figures -v
 - [82] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/README.md
 - [83] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/FixedResistances/PlugFlowPipe.mo
 - [84] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Media/Water.mo
-- [85] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo（ローカルの MSL 4.0.0 で確認）
+- [85] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo（ローカルと配布元の本文で確認）
 - [86] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo（同上）
 - CI の記録は [STATUS.md](../../doc/reports/STATUS.md) と [外部ライブラリの README](../../src/Modelica/external/README.md)。
 
