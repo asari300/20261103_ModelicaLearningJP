@@ -444,7 +444,7 @@ jobs:
           export IBPSA_ROOT="$RUNNER_TEMP/modelica-ibpsa" OUTDIR="$RUNNER_TEMP/ibpsa-out"
           time omc src/Modelica/external/verify-ibpsa.mos | tee "$RUNNER_TEMP/ibpsa.log"
           ls -la "$OUTDIR"
-      - name: IBPSA: 物理として言えることを確かめる
+      - name: "IBPSA: 物理として言えることを確かめる"
         run: python3 src/Modelica/external/verify_ibpsa.py "$RUNNER_TEMP/ibpsa.log" "$RUNNER_TEMP/ibpsa-out"
       - name: AixLib の SimpleRoomOneElement を検査・1 年実行
         if: ${{ !cancelled() }}
@@ -453,7 +453,7 @@ jobs:
           export AIXLIB_ROOT="$RUNNER_TEMP/modelica-aixlib" OUTDIR="$RUNNER_TEMP/aixlib-out"
           time omc src/Modelica/external/verify-aixlib.mos | tee "$RUNNER_TEMP/aixlib.log"
           ls -la "$OUTDIR"
-      - name: AixLib: 物理として言えることを確かめる
+      - name: "AixLib: 物理として言えることを確かめる"
         if: ${{ !cancelled() }}
         run: python3 src/Modelica/external/verify_aixlib.py "$RUNNER_TEMP/aixlib.log" "$RUNNER_TEMP/aixlib-out"
 
