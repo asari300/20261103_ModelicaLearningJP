@@ -1,6 +1,6 @@
 {
-  "git_base": "51141c8caf563a2941f699c55b10d10c0f68ea98",
-  "created_utc": "2026-12-02T21:30:26.984651+00:00",
+  "git_base": "fb1c52c242a63753203f3d1212e8bc1b90a16e5e",
+  "created_utc": "2026-12-03T00:22:29.764854+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -404,8 +404,8 @@
     },
     {
       "path": "book/chapters/23-rust.md",
-      "size": 8349,
-      "sha256": "6bb1045ca2e8f7fb5e743208f131f25428f10e0e35837ca609ed3b51517d6981"
+      "size": 8488,
+      "sha256": "97fb352cb057b214fd443dafc11bc934846b85eb0b84451936de5043a707654d"
     },
     {
       "path": "book/chapters/24-ssp.md",
@@ -434,8 +434,8 @@
     },
     {
       "path": "book/chapters/29-modbus.md",
-      "size": 16053,
-      "sha256": "87baa069ce4403cf2285ed1b062e270420bb9e5b1537b2b61721ef70a37fff78"
+      "size": 16047,
+      "sha256": "4cc1547b3f02de48c226fb1e2d9115b38da02907a3f291e0ae294d1e9acd3b34"
     },
     {
       "path": "book/chapters/30-bacnet.md",
@@ -444,8 +444,8 @@
     },
     {
       "path": "book/chapters/31-knx.md",
-      "size": 10861,
-      "sha256": "2720166f38530887d84c4b3c2baf628bf26750ceab1020c2283f13e3a36e1402"
+      "size": 10738,
+      "sha256": "fd178157ce7d26c0672387d9761827397044abee07bdf350788ab1726a2174a0"
     },
     {
       "path": "book/chapters/32-integration.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "book/chapters/35-fmu-distribution.md",
-      "size": 8922,
-      "sha256": "d1840a9dd347f188b00ea9ef1785d5bd498a79dbd5a3b4bb1a7b30277d301a47"
+      "size": 8864,
+      "sha256": "0233008faeda74fa271ba3e9873d9701780b81b464a10819f2988fcb555add7a"
     },
     {
       "path": "book/chapters/36-integrated-hvac.md",
@@ -584,8 +584,8 @@
     },
     {
       "path": "book/exercises/23-rust.md",
-      "size": 6130,
-      "sha256": "e6b1eccdfea4342acd95048147a84d9b1c051e6eff201ed5c3259b0b817c2dee"
+      "size": 6175,
+      "sha256": "efc584e3f0726850baf20cdd126de588f693c0ea76d4ce3fcd46db9ff29ee264"
     },
     {
       "path": "book/exercises/24-ssp.md",
@@ -624,8 +624,8 @@
     },
     {
       "path": "book/exercises/31-knx.md",
-      "size": 6335,
-      "sha256": "dbe0b6f97dc0a918399ddf3acd1084b92e5e9fe39749c257551ae7d3cbc63d1d"
+      "size": 6290,
+      "sha256": "a2e84c20beb6caa55be649f33e016ffbefa61389e428d6a6a3cc61c814e41cc4"
     },
     {
       "path": "book/exercises/32-integration.md",
@@ -644,8 +644,8 @@
     },
     {
       "path": "book/exercises/35-fmu-distribution.md",
-      "size": 5272,
-      "sha256": "5fc4539fa73538939381e071a2a1ebe0a9b4ec79d97a96fb13ac70475eabbdc7"
+      "size": 5301,
+      "sha256": "620d223287b845cde776398a238f185891d45cbf514415e4b8f4ffa0888e5276"
     },
     {
       "path": "book/exercises/36-integrated-hvac.md",
@@ -1104,13 +1104,13 @@
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.html",
-      "size": 63199,
-      "sha256": "cff7a261f23051f6789b227633b6bf3b0f681cb804a936bad9668ca7766456fa"
+      "size": 63558,
+      "sha256": "5b00756f2aee7aae5bb48eb66f92c5ce15bc44c31ac4282e3f2dd8e00528e7f5"
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.src.html",
-      "size": 9773,
-      "sha256": "d0423744094a088568f1b40f7d83ac29ea1fcab08db920b3aa8cf21968d062b7"
+      "size": 10132,
+      "sha256": "0661825f1d1d93aa4ef3b1be6a0987d1b6018124ae72561dd38493f2dd3b739e"
     },
     {
       "path": "book/figures/explainers/ch24-ssp-zip-structure-diagram.svg",
@@ -1264,13 +1264,13 @@
     },
     {
       "path": "book/figures/explainers/ch31-dpt9-quantization.html",
-      "size": 64134,
-      "sha256": "ea0db92c2b3ff89442420bb9745aed84bec59132710b19ad86dc55fbbb793c27"
+      "size": 64124,
+      "sha256": "4f35ef4e8b1dd5dc8e69be66ce9f82aa60505227737c14425b9b333d173be89a"
     },
     {
       "path": "book/figures/explainers/ch31-dpt9-quantization.src.html",
-      "size": 10725,
-      "sha256": "5ee14acf1b8b70b033a4915b2a301899683e324887dfcb0c3d3493464c2394cd"
+      "size": 10715,
+      "sha256": "104b5e37af7822bc53bce128f1b9a6de8fdc34b77231283c61a3bcab383c2abb"
     },
     {
       "path": "book/figures/explainers/ch32-integration-clock-diagram.svg",
@@ -1344,13 +1344,13 @@
     },
     {
       "path": "book/figures/explainers/ch35-sha256-pins.html",
-      "size": 62586,
-      "sha256": "7ea5ab0703db7d234e967c1538d6070739d9ad4d04f47fa09b3b01ece387bf2e"
+      "size": 62698,
+      "sha256": "970af21318ae9cf91cd1c13b8af0290caf07d91cc7701c63798c1233fbab0765"
     },
     {
       "path": "book/figures/explainers/ch35-sha256-pins.src.html",
-      "size": 9177,
-      "sha256": "1de4bc0af45e94dea821f635c78d59ec16fbe2ded8aaf35b69c12f3e6f2307f9"
+      "size": 9289,
+      "sha256": "8984f1263b456f6812682651474f16c4a5173cd41dc180aa8ca268c701bcd267"
     },
     {
       "path": "book/figures/explainers/ch36-capstone-sweep-diagram.svg",
@@ -1969,8 +1969,8 @@
     },
     {
       "path": "data/rust-fmi-order/ownership_order.svg",
-      "size": 9698,
-      "sha256": "428a6461f760d33230eceb7a7a3a7b5c4e4a986716ff95a766c0ea893fed04de"
+      "size": 9699,
+      "sha256": "c91fafc9527ee4b0f463be41a992810cdae45199df574911241cd3d0ec2011ec"
     },
     {
       "path": "data/rust-fmi-order/rust_fmi_order.csv",
@@ -2229,8 +2229,8 @@
     },
     {
       "path": "doc/plan/book-handoff/open-points-index.md",
-      "size": 8072,
-      "sha256": "d2b11881a36d981b356b2920642b2de9c7ad5ec490eba52479f2e52697d76382"
+      "size": 8167,
+      "sha256": "b5fea3644752e9b69cb706ed7cf1202458e6bd224f71839ee7f0729fb5330588"
     },
     {
       "path": "doc/plan/book-handoff/wave1b-open-points.md",
@@ -2254,8 +2254,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 113347,
-      "sha256": "cf62f7ee3e2becc68f66db0eee9bb45ab1a728622b99d8cee152d0a0d348b05f"
+      "size": 114312,
+      "sha256": "5a57ffe6b3a35000e4516f2048a47addf6d5a21b1995692fc439a89e7c78494d"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2409,8 +2409,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 69243,
-      "sha256": "5f7212d09e707d72f44b61816fc7d4957037f261545fc0913ee9ee07c20ca3a9"
+      "size": 70195,
+      "sha256": "8106cf601baee64b6e05f5476f433877a86f8f518c793b30a336bc05bb420975"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3428,6 +3428,16 @@
       "sha256": "8d2a441d0230812b562e7368cc7539c370fbbf1cc7c4045c222777efc03cfa49"
     },
     {
+      "path": "doc/sessions/S105-existing-code-fixes/slides.html",
+      "size": 3982,
+      "sha256": "5bbadb8ac02e5d7b857dd079deab8966cea634733bdc426557ba66999e488aed"
+    },
+    {
+      "path": "doc/sessions/S105-existing-code-fixes/\u89e3\u8aac\u66f8.md",
+      "size": 12817,
+      "sha256": "ea1a41f5b8ecbb467e436e2455e2ca52528803c488a50208357886000e77568b"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4223,6 +4233,11 @@
       "sha256": "53d3f286470bd99a0920746acd81f49987cca7d207fc4aac16fac209ab7879a2"
     },
     {
+      "path": "log/work/2026-12-03-s105-existing-code-fixes.md",
+      "size": 4815,
+      "sha256": "96555a80b88da9d17729115a1dc50bfc6651cc80471ca6837a51c11f90f50517"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4464,8 +4479,8 @@
     },
     {
       "path": "slides/chapters/23-rust.html",
-      "size": 17528,
-      "sha256": "7be8166cd9051468d55caa09a58c7c7a985c59f700b27dc02e15329a2df3da45"
+      "size": 17756,
+      "sha256": "ee3c34202d27427224d6ee63fbe7f0dc9e70b2593e4b8678badecfbfbb20ffa4"
     },
     {
       "path": "slides/chapters/24-ssp.html",
@@ -4494,8 +4509,8 @@
     },
     {
       "path": "slides/chapters/29-modbus.html",
-      "size": 26096,
-      "sha256": "f1749c508898a89397800538411e46a6e671f54a87f0ed8a92451d9972ccc3c6"
+      "size": 26090,
+      "sha256": "adef60c59db420cb6b98cc20e4e247e3d760dd73067613c6e620a9ef850b95e0"
     },
     {
       "path": "slides/chapters/30-bacnet.html",
@@ -4504,8 +4519,8 @@
     },
     {
       "path": "slides/chapters/31-knx.html",
-      "size": 20499,
-      "sha256": "d3e09dd2ec8d36e0a875b4a8a09afb3326126cd81d4f0f9bc3bc6c609059fa85"
+      "size": 20376,
+      "sha256": "530722360454106530bd4d0d84d02fa1eddaa7e319dfbc93c34569a90c833e61"
     },
     {
       "path": "slides/chapters/32-integration.html",
@@ -4524,8 +4539,8 @@
     },
     {
       "path": "slides/chapters/35-fmu-distribution.html",
-      "size": 17754,
-      "sha256": "f01c55c6016ba17d1dffc2509cefc243aacdf248f1dcc5f0c0f9fdef31938f0b"
+      "size": 17685,
+      "sha256": "71744e0c99e7254f8bb10cedbeba7f0bea11836bbdeb859e26d95e81e853b22f"
     },
     {
       "path": "slides/chapters/36-integrated-hvac.html",
@@ -4709,8 +4724,8 @@
     },
     {
       "path": "src/Modelica/model_counts.py",
-      "size": 4393,
-      "sha256": "b54ecea67e53d785ec8f45eb3dda96ba132e249a998dbd019a707b40dd4d8efb"
+      "size": 4430,
+      "sha256": "8f6275deef8d89f1c5db85066afe36fd948c4d3f55ebf38311519d8076103188"
     },
     {
       "path": "src/Modelica/msl_usage.py",
@@ -4744,8 +4759,8 @@
     },
     {
       "path": "src/Modelica/verify_results.py",
-      "size": 11167,
-      "sha256": "26cb81620052631a5bf6fe3466e715c7be0f589cfd314e5f7319dbc62e3815f9"
+      "size": 11168,
+      "sha256": "247fb0df281d67c85a4cf91db92b80cc161544c64b3d5f160be8bd0f39046b83"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
@@ -4879,8 +4894,8 @@
     },
     {
       "path": "src/Python/controls/adapters.py",
-      "size": 2338,
-      "sha256": "8bdd3ea05d6c2d1fa1a2ee2cbc0633345b5938ec7484aa2a812dbd26ccc137c2"
+      "size": 2856,
+      "sha256": "d401e79555a9af28d85b77844a4635cd34ce7de5f5447b4b2701b8ebe9138afd"
     },
     {
       "path": "src/Python/controls/extended.py",
@@ -4889,8 +4904,8 @@
     },
     {
       "path": "src/Python/controls/fmu_bridge.py",
-      "size": 1595,
-      "sha256": "4fdab0a757acc2dd0fdce28155fe9feeea3e62269d2d8c7d811d29c13ecd49a3"
+      "size": 1770,
+      "sha256": "60f6b33b74f86cd71323175ce5633bf445d36b82832e5838614acc5fefa3bf15"
     },
     {
       "path": "src/Python/controls/learning.py",
@@ -4899,8 +4914,8 @@
     },
     {
       "path": "src/Python/controls/modbus_loopback.py",
-      "size": 2615,
-      "sha256": "fb01046e09e5dfa3c2db56b71e9f6052d47cd6ca77a9b916193f0f67c00abfab"
+      "size": 2752,
+      "sha256": "0e7cea8c23eae751157a4e1fd5679948bcc9507504c3d1e4b35518e90aba5cb2"
     },
     {
       "path": "src/Python/controls/protocol_loopback.py",
@@ -5029,8 +5044,8 @@
     },
     {
       "path": "src/Python/figures/fig_register_encoding.py",
-      "size": 29297,
-      "sha256": "dfed9d8e31862b5e3d07ed46c0c7d0bd8ae6edc722107df55cb2423afddcd583"
+      "size": 29537,
+      "sha256": "190f313bef3c43cde725515294271e1518500b9436c2c71dd165f493b7b5ebf3"
     },
     {
       "path": "src/Python/figures/fig_room_control.py",
@@ -5039,13 +5054,13 @@
     },
     {
       "path": "src/Python/figures/fig_rust_fmi_order.py",
-      "size": 15671,
-      "sha256": "5843213e68e6dbeb356a6ffd1508ebb667a45f5323da8e923c1e8a6f0b0e823b"
+      "size": 16177,
+      "sha256": "c0a99a4bcd3e615bc07c8b3de7a642f0d712722224e2f459926ee9553138037c"
     },
     {
       "path": "src/Python/figures/fig_sha256_example.py",
-      "size": 14515,
-      "sha256": "e443a6bde1085c36a8070df137679a9515a9f6f34eb489c70b0c4406424ceeb2"
+      "size": 14706,
+      "sha256": "54d56bc074af3b964876fe47c44f0424d30ccc8a5a5f7b37dc4f01161140abfd"
     },
     {
       "path": "src/Python/figures/fig_ssp_tree.py",
@@ -5124,8 +5139,8 @@
     },
     {
       "path": "src/Python/ssp/build_ssp.py",
-      "size": 5833,
-      "sha256": "9ad6660b0eeb1754d2c4bc9ff9472eeadeaeac863d05ff672db3bfb578f81278"
+      "size": 5996,
+      "sha256": "4490be5be36d51fefc1301dfa6cea04bd4d618755f709b8959097082634f38b4"
     },
     {
       "path": "src/Python/ssp/resources/mapping.ssm",
@@ -5179,8 +5194,8 @@
     },
     {
       "path": "src/Rust/fmi-feedthrough/src/bin/fmi2-feedthrough.rs",
-      "size": 4753,
-      "sha256": "26c4ffaea9ad2d3eb5c9ce079d670119a7123168d55c3b7abd4a8310f356a350"
+      "size": 5069,
+      "sha256": "3e687dfd8acd8679240d35f09a8ea72edf7dafd44b77dfbb6fef9189abfe213a"
     },
     {
       "path": "src/Rust/fmi-feedthrough/src/fmi_callbacks.c",
@@ -5191,6 +5206,11 @@
       "path": "src/Rust/fmi-feedthrough/tests/fmi_reference.rs",
       "size": 2768,
       "sha256": "29534ebbbcd95893049ed2b1295049edb08354a54b47ed5ff537665754d2f89e"
+    },
+    {
+      "path": "src/Rust/fmi-feedthrough/tests/fmi_shutdown.rs",
+      "size": 3492,
+      "sha256": "4563ec6b5fcbf26e56a1c5117ee22113dc7e6d74849dbdfded8d902877a4995c"
     },
     {
       "path": "src/Rust/fmi-feedthrough/tests/nan_output.rs",
@@ -5329,8 +5349,8 @@
     },
     {
       "path": "src/marimo/ch23_rust_fmi_order.py",
-      "size": 8103,
-      "sha256": "f401283c24c0c55f73c30d7aefd6c0e07ec64640d846682fe42d92d19363ef6c"
+      "size": 8272,
+      "sha256": "6d5d68601ea6c848c0df1f8a47edb3e970726ac2e47f02b035f8b09cadc7c8f7"
     },
     {
       "path": "src/marimo/ch24_ssp_tree.py",
@@ -5369,8 +5389,8 @@
     },
     {
       "path": "src/marimo/ch31_dpt9_quantization.py",
-      "size": 8858,
-      "sha256": "a124c6c898d5dbd1c332b299c1feee224f15475dd89f4178c4b59b763fac840c"
+      "size": 8869,
+      "sha256": "cb665fab5c2de9821a4f544eb79a330909e09c0b78edebb05cd1321149c74fa8"
     },
     {
       "path": "src/marimo/ch32_integration_clock.py",
@@ -5459,8 +5479,8 @@
     },
     {
       "path": "tests/test_ch06_package_structure.py",
-      "size": 4587,
-      "sha256": "4362735bd0b25c27173690ede5169d7d4306de437629ad3992b690c84b5bb4db"
+      "size": 4446,
+      "sha256": "27d909f6d5938f10ddde3d4606c2b55106211f8c75f3db164c4c10cfd480016c"
     },
     {
       "path": "tests/test_ch07_msl_usage.py",
@@ -5496,6 +5516,11 @@
       "path": "tests/test_controls_learning.py",
       "size": 1128,
       "sha256": "9c87b3a12c0be0e07dba0a5cc5ea774cfe7a725e9d5226039c12ab66967c206a"
+    },
+    {
+      "path": "tests/test_existing_code_fixes.py",
+      "size": 9144,
+      "sha256": "087f5dad5d31cfc89da01d5a433a8a1d29d7ff72922d1edc9cc36cd6ccd461c4"
     },
     {
       "path": "tests/test_fetch_retry.py",
@@ -5654,8 +5679,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1619,
-      "sha256": "9876a63a9a7639ae0f17bf94d68c11e58d56089fb7098d35270f5b971f3aec5f"
+      "size": 1654,
+      "sha256": "b7ad2f474d520b13254f56aa22ac51558ab19cca99822753dfcb3f4d0f103188"
     }
   ]
 }
