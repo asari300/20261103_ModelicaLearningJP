@@ -146,9 +146,9 @@ python3 -m unittest tests.test_book_figures -v
 - 理想化: 定常、運動・位置エネルギーの変化なし、機器は断熱、配管の圧力損失なし、熱交換器の損失なし。h は与えた値で、物性表の値ではない。実プラントの設計や効率の見積もりには使えない。
 - Modelica・ClaRa の実行は無く、数値はすべて `src/Python/figures/fig_rankine_balance.py` の計算（手元で実行）。
 - 【未確認】: ClaRa の最新の版と更新日、OpenModelica での動作、物性ライブラリへの依存。
-- [57] [ClaRaLibrary/ClaRa（GitHub）](https://github.com/ClaRaLibrary/ClaRa)（確認日 2026-12-02 UTC。ページを取得し、説明文と 19 コミットを確認。ライセンスの記載はページに無かった）。
-- [58] [ClaRa の配布元](https://www.claralib.com)（確認日 2026-12-02 UTC。ページを取得し、ClaRa と ClaRa+、Modelica License 2.0、主な開発環境が Dymola との記述を確認）。
-- [59] [Rankine cycle（Wikipedia）](https://en.wikipedia.org/wiki/Rankine_cycle)（確認日 2026-12-02 UTC。ページを取得し、4 過程と、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、効率の式を確認。一般的な定義の確認で、一次の教科書ではない）。
+- [57] [ClaRaLibrary/ClaRa（GitHub）](https://github.com/ClaRaLibrary/ClaRa)（確認日 2026-12-02 UTC。要約経由で、説明文と 19 コミットを確認。ライセンスの記載はページに無かった）。
+- [58] [ClaRa の配布元](https://www.claralib.com)（確認日 2026-12-02 UTC。要約経由で、ClaRa と ClaRa+、Modelica License 2.0、主な開発環境が Dymola との記述を確認）。
+- [59] [Rankine cycle（Wikipedia）](https://en.wikipedia.org/wiki/Rankine_cycle)（確認日 2026-12-02 UTC。要約経由で、4 過程と、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、効率の式を確認。一般的な定義の確認で、一次の教科書ではない）。
 - [4] https://api.github.com/repos/ClaRaLibrary/ClaRa（既存の出典。`catalog/libraries.json`）。
 
 [//]: # (chapter-type: v2)

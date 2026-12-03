@@ -524,6 +524,11 @@ jobs:
             data/cache/openmodelica/ThermalPlant.fmu
             data/cache/openmodelica/ThermalPlantCVODE.fmu
           retention-days: 1
+      - name: MSL 4.1.0 の Examples 3 つを実行し、物理で照合（S108）
+        shell: bash
+        run: |
+          omc src/Modelica/msl-examples.mos | tee "$RUNNER_TEMP/msl-examples.log"
+          .venv/bin/python src/Modelica/verify_msl_examples.py "$RUNNER_TEMP/msl-examples.log" data/cache/msl-examples
       - name: marimo のノートブックで omc のセルを動かし、記録した値と照合（S053）
         # precice ジョブが上の FMU を使うので、この step は最後に置く（落ちても FMU の受け渡しは止まらない）
         run: |

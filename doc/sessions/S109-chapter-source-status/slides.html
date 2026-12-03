@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S109 章の出典の取得状態をそろえる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S109 章の出典の取得状態をそろえる">
+
+<section class="slide" id="S01">
+  <span class="tag">S109 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>章の出典の取得状態をそろえる</h1>
+  <p class="lead">主軸の章が引く「要旨」と「未取得」を、配布元から取り直した</p>
+  <div class="big">主軸の 23 件: 本文 <b>2 → 17</b>、要旨 <b>17 → 1</b>、未取得 <b>4 → 1</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>S106 の宿題を 2 つ片づける</h1>
+  <ul>
+    <li>章の「制約と出典」を、一覧の区分と食い違わないようにする（13 章）</li>
+    <li>教材の中心の章ほど裏付けが浅かった。主軸の要旨 17 件と未取得 4 件を取り直す</li>
+    <li>主張・数値・出典の番号は変えない。字数は増やさない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">A. 章の側</span>
+  <h1>13 章の記述を直した</h1>
+  <table>
+    <tr><th>章</th><th>直し</th></tr>
+    <tr><td>21</td><td>[130]〜[132] を本文に。[133]・[134] は「要旨のみ」と明記</td></tr>
+    <tr><td>09・11</td><td>[55][56][85][86] は配布元の本文で確認</td></tr>
+    <tr><td>14</td><td>[57]〜[59] は要約経由と書く</td></tr>
+    <tr><td>03・04・05・06・08・10</td><td>[51] の状態（要旨）を書く</td></tr>
+    <tr><td>05・08・28・33・36</td><td>取り直した出典の「要約モデル経由」を「本文を取得」に</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">B. 取り直し</span>
+  <h1>21 件を 1 件ずつ取得して読んだ</h1>
+  <table>
+    <tr><th>結果</th><th>件</th><th>番号</th></tr>
+    <tr><td>本文に上げた</td><td>15</td><td>[38][39][40][42]〜[50][1][9][15]</td></tr>
+    <tr><td>一部に上げた</td><td>4</td><td>[41][53]、Åström・Murray と GUM の PDF</td></tr>
+    <tr><td>据え置き</td><td>2</td><td>[54]（403）、[51]（定義は別のページ）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>区分を上げる条件</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="取得して主張を確かめ、あれば区分を上げ、無ければ報告する流れ">
+    <rect class="svg-box" x="20" y="50" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="105" y="86" text-anchor="middle">配布元から取得</text>
+    <line class="svg-line" x1="190" y1="80" x2="260" y2="80"/>
+    <rect class="svg-box-accent" x="260" y="50" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="360" y="86" text-anchor="middle">章の主張が本文にあるか</text>
+    <line class="svg-line" x1="460" y1="80" x2="530" y2="80"/>
+    <rect class="svg-box" x="530" y="50" width="250" height="60" rx="10"/>
+    <text class="svg-text-b" x="655" y="86" text-anchor="middle">ある: 区分を上げる</text>
+    <line class="svg-line" x1="360" y1="110" x2="360" y2="150"/>
+    <rect class="svg-box" x="240" y="150" width="240" height="50" rx="10"/>
+    <text class="svg-text-b" x="360" y="181" text-anchor="middle">無い: 上げず、報告する</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">支えられていない主張</span>
+  <h1>本文は直さず、報告する</h1>
+  <ul>
+    <li>28 章 17 行: 1 ステップ 2 候補の MPC は [40] に載っていない（一般形だけ）</li>
+    <li>28 章 28 行: 積分を止める規則の細部と位置形は [38][39] に無い</li>
+    <li>04 章 13 行: 「非因果（acausal）」の語は [51] に無い</li>
+    <li>05・08 章: 「式と方程式の定義」は [51] のトップに無く、[181] のページにある</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現と検証</span>
+  <h1>検査と件数</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_references_status</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">24</span><span class="l">外部への取得（上限 30）</span></div>
+    <div class="kpi"><span class="n">486</span><span class="l">スライドの枚数（変わらず）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>5・8 章の [51] を [181] に付け替えるか</li>
+    <li>図解 3 枚の「要約モデル経由」の行を直すか</li>
+    <li>支えられていない主張の扱い</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

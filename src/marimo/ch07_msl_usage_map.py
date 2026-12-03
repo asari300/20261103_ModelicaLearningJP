@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章が引く MSL のクラスを使う 4 つの model のうち、RCComponents・SpringMassComponents・HeatCapacityComponents は CI の src/Modelica/verify_results.py が式版と比べ、FluidCircuit は 09 章のノートが omc で実行して CI の記録と照合する。ここで同じモデルを同じ値で二重に照合しない。このノートは package.mo を読んで、引いている MSL のクラスを数えるだけ。数えた値と OpenModelica の印字は CI の run 46892562086
+# no-mo: この章が引く MSL のクラスを使う 4 つの model のうち、RCComponents・SpringMassComponents・HeatCapacityComponents は CI の src/Modelica/verify_results.py が式版と比べ、FluidCircuit は 09 章のノートが omc で実行して CI の記録と照合する。ここで同じモデルを同じ値で二重に照合しない。このノートは package.mo を読んで、引いている MSL のクラスを数えるだけ。数えた値と OpenModelica の印字は CI の run 46892562086。MSL の Examples 3 つ（S108）は、ModelicaLearningJP の model ではないので run_modelica では動かせず、CI の openmodelica ジョブの step（src/Modelica/verify_msl_examples.py）と手元の omc で実行する
 
 
 @app.cell(hide_code=True)
@@ -189,7 +189,9 @@ def _(mo):
 
     この章が数える MSL を引く 4 つの model は、CI の `openmodelica` ジョブが `package.mo` から実行している。部品版 3 つが式版と許容差内で一致するかは `src/Modelica/verify_results.py` が比べ、`FluidCircuit` は 09 章のノート（`src/marimo/ch09_pipe_flow.py`）が omc で実行して CI の記録と照合する。
 
-    ここで同じモデルを同じ値でもう一度照合しても新しい確認にならないので、ボタンも omc のセルも置かない。読み込まれる MSL の版は、本文の「実行」の 3 本目（`omc` で、版を印字する小さなスクリプトを動かす）で手元でも確かめられる。
+    ここで同じモデルを同じ値でもう一度照合しても新しい確認にならないので、ボタンも omc のセルも置かない。
+
+    本文の数値例 3 の `Examples` 3 つ（`TwoMasses`・`Oscillator`・`Resistor`）は、教材の `package.mo` の外の MSL のクラスなので、このノートの omc の関数では動かせない。手元の omc（`src/Modelica/` の下の `msl-examples.mos`）と CI の `openmodelica` ジョブの step が実行し、`src/Modelica/verify_msl_examples.py` が物理で照合する。読み込まれる MSL の版は、本文の「実行」の 3 本目（`omc` で、版を印字する小さなスクリプトを動かす）で手元でも確かめられる。
     """)
     return
 
@@ -199,7 +201,7 @@ def _(mo):
     mo.md("""
     ## 演習
 
-    [演習 07](../../book/exercises/07.md): 数える / 領域を選ぶ / 端子を読む / 版を書き分ける / 誤りの指摘 / 発展（ヒステリシスを MSL で探す）。
+    [演習 07](../../book/exercises/07.md): 数える / 領域を選ぶ / 端子を読む / 版を書き分ける / 誤りの指摘 / 動かして比べる / 発展（ヒステリシスを MSL で探す）。
 
     「数える」は、上の対話で Thermal を選ぶと答えが見える。
     """)
