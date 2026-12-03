@@ -33,7 +33,7 @@
 - `tests.test_references_status`: 7 件 OK。
 - 試験の効き: [38] の区分を消す・件数の表を 1 ずらす・[38] を本文に・[53] を本文に、の 4 通りで、既存の検査（`validate_repository.py`・`test_repository_validation`・`test_book_shape`）は通り、新しい試験は落ちた。
 - 外部への取得: 6 件（curl、各 1 回、間に 3 秒）。リポジトリや個人の情報は送っていない。
-- CI の結果: 【親が記入】
+- CI の結果: run 46975095778（main aeda7a2、S103 まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で、run とジョブごとの状態の両方を確認）
 - `validate_repository.py`: 0 errors。`check_docs.py`: 切れ 0 件（文書 445 件、相対リンク 1243 件）。`build_figures.py --check`: 差 0・エラー 0。`build_slides.py`: `references.md` はスライドに入らないので回していない。
 - `scripts/validate_all.py`: `CORE: PASS=260 FAIL=0 SKIP=0 EXPECTED_FAIL=0`、終了コード 0。
 - 回していない: `mise run check` の全体、FMI・SSP・protocols・lang・browser の任意群（未実行）。
