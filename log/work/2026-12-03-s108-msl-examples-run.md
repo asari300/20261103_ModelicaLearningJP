@@ -38,7 +38,7 @@
 - `build_figures.py --check`: 23 モジュール、差 0・エラー 0。`build_slides.py`: 36 章・487 枚。`build_catalog.py build`: カタログに差分なし。
 - `validate_repository.py`: 0 errors。`check_docs.py`: 切れ 0 件（文書 455 件、相対リンク 1264 件）。`scripts/validate_all.py`: `CORE: PASS=279 FAIL=0 SKIP=0 EXPECTED_FAIL=0`、終了コード 0。`sh scripts/marimo_check.sh`（Python 3.12 の `.venv-marimo`）: 終了コード 0、`tests.marimo_strict` 3 件 OK。manifest は最後のコミット。
 - `mise run check` の全体、cargo、`fmi:test` は回していない（未実行。CI に任せる）。
-- CI の結果: 【親が記入】
+- CI の結果: run 47003345153（main 43c9775、S105 まで）は 13 ジョブすべて成功（2026-12-03、親が `gh run view` で確認）。S108 自身の CI は、マージ後に親が確かめる
 
 ## 残したこと
 
