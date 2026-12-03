@@ -1,6 +1,6 @@
 {
-  "git_base": "f2d993b678cb869cf53df13c7e6d695341a10190",
-  "created_utc": "2026-12-03T00:24:40.801034+00:00",
+  "git_base": "812070fe7675d2c9f90c6306062efc8907b81a2b",
+  "created_utc": "2026-12-03T00:44:05.226716+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -25,7 +25,7 @@
     {
       "path": ".claude/skills/finish-session/SKILL.md",
       "size": 7734,
-      "sha256": "822ff2db9fe47fb7f157352fe0146ef9de41113c850bb528a6cbbcb0c8d931e4"
+      "sha256": "3ff455aca03d4d316ee09e65f59dff0f610189c9b8fec247a7a166b5dd0f142f"
     },
     {
       "path": ".claude/skills/frontend-slides/LICENSE",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 29206,
-      "sha256": "0e6ae3a505dcfda21217c1eee9da749c19f43e3595ba037bc2e3b4364df5c8cf"
+      "size": 29525,
+      "sha256": "e6e89d7a22e7aac0915653aed4d60946767b47d1e66a37399921cef210f86138"
     },
     {
       "path": ".gitignore",
@@ -275,7 +275,7 @@
     {
       "path": "HANDOFF.md",
       "size": 9671,
-      "sha256": "8062b3595feebb040cc135f919a9a610251cd2475eb4c2d1f4a694873f468fd1"
+      "sha256": "3fb01b822d4fb16826798f460517df222459d66218867da74fba457f43115a28"
     },
     {
       "path": "LICENSE",
@@ -285,7 +285,7 @@
     {
       "path": "README.md",
       "size": 32502,
-      "sha256": "92288fcf8cd8c2a8db7594c651c1e1f4101b21dab60ba837606e0d7a3b14fde9"
+      "sha256": "baa249508689652b87e30894ffeac845a814705282d9fe6e64050cb094afc13e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -324,8 +324,8 @@
     },
     {
       "path": "book/chapters/07-msl.md",
-      "size": 13754,
-      "sha256": "536af9be3ebb4e4dd93796be574f6829fd9d7995bffb3c3fb7c1a1c7199518db"
+      "size": 14942,
+      "sha256": "49ca11cb065ae949e8e3e7930e25674a80e98f63fae23dd16d567d8bdff963bf"
     },
     {
       "path": "book/chapters/08-basic-models.md",
@@ -504,8 +504,8 @@
     },
     {
       "path": "book/exercises/07.md",
-      "size": 4637,
-      "sha256": "9996b21bb22299c42f0adab5f7be7e0768ec4fb06a6411f6ced176374d1e3eeb"
+      "size": 5572,
+      "sha256": "f18b545bfda9e44b055cdde9e57b0cdaa357e888a4719eaff73a2553df341532"
     },
     {
       "path": "book/exercises/08.md",
@@ -774,23 +774,23 @@
     },
     {
       "path": "book/figures/explainers/ch07-msl-usage-map-diagram.svg",
-      "size": 14962,
-      "sha256": "acf6eb670134bf281091e713723832fd253ce09c4a6ffa1dd2f1c7ccbf74b8d3"
+      "size": 14969,
+      "sha256": "09bc1b8632278a9e10371211ff6b13c6b5665a14e48e711ebecfaee7390f653d"
     },
     {
       "path": "book/figures/explainers/ch07-msl-usage-map.excalidraw",
-      "size": 7954,
-      "sha256": "d8c82986ade71203b83ed2f8175268b30264ce1522d875eee85808fca3d3722b"
+      "size": 7968,
+      "sha256": "f70b5774b82d14431812fa4e08a4ebc01d9fb1f503fc2392960bb52c9e403349"
     },
     {
       "path": "book/figures/explainers/ch07-msl-usage-map.html",
-      "size": 61719,
-      "sha256": "40fe83be1a5c6e4ad50b534bb420e91835cbe730b5b14892a614d75a5abcf6ea"
+      "size": 61837,
+      "sha256": "291b6e53c69b870171679b2703fb3d5c97d412b0a86ee5cade4c88d4be4550d0"
     },
     {
       "path": "book/figures/explainers/ch07-msl-usage-map.src.html",
-      "size": 7889,
-      "sha256": "b8bac3cb57c5e63e7d9ac3fff1b0258ff0fc2f2d3d48a158b0668afaed386c2d"
+      "size": 8007,
+      "sha256": "7010e417aca2d0978e9ea944551a590ba08c6e946be75a2b833a68f2b47860b1"
     },
     {
       "path": "book/figures/explainers/ch08-spring-heat-balance-diagram.svg",
@@ -2259,8 +2259,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 116044,
-      "sha256": "087db09003627d0f369b53bcff92f70a6637840507865910aa07b30a79ad47b5"
+      "size": 116562,
+      "sha256": "6ad7dfb3980f1515d13943d11deef058eb3e8f7741dea40961cdec3e102cc32b"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2419,8 +2419,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 72101,
-      "sha256": "b7580114f3d45ec8bf78d9820a13f6b8762ee9d1c07faafeb615c00c1182507f"
+      "size": 73021,
+      "sha256": "7be185230f6ad4903c6e4ae6e4dd9ef7b4ee7ad2186e10ba84f0f07f685c9a97"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3468,6 +3468,16 @@
       "sha256": "7891a92b199d4bc1f680797578f795c67e79e68dbea80e23b3f9b5d6a9c53978"
     },
     {
+      "path": "doc/sessions/S108-msl-examples-run/slides.html",
+      "size": 4147,
+      "sha256": "349606c365dfc83066d19e92ad605bcf310274d468f9e6251da74f956fa95396"
+    },
+    {
+      "path": "doc/sessions/S108-msl-examples-run/\u89e3\u8aac\u66f8.md",
+      "size": 4969,
+      "sha256": "9de4d4325145a1b39d44769291e4f9bb9bf0fe2d0b518ebdf9c02552ea746450"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4278,6 +4288,11 @@
       "sha256": "91160b2cf118d89d133a2f340b99f8f75323541f92a38d1af04874b8645fc3f9"
     },
     {
+      "path": "log/work/2026-12-03-s108-msl-examples-run.md",
+      "size": 4231,
+      "sha256": "1fa4fad8899a88fa8b5a3ba3b862ed8c3f72549c3962dd32bfff9fb4ad7edb1d"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4439,8 +4454,8 @@
     },
     {
       "path": "slides/chapters/07-msl.html",
-      "size": 24191,
-      "sha256": "cf328d6a909d8d5062cdf7de266960e8f1e5caebaeea7a89f0e8f4e025ec07c1"
+      "size": 25824,
+      "sha256": "0586f7ac066e89861a33a4ca864c6ea87d762393bfc18e3fdbd2bac1ad20f8c7"
     },
     {
       "path": "slides/chapters/08-basic-models.html",
@@ -4768,6 +4783,11 @@
       "sha256": "8f6275deef8d89f1c5db85066afe36fd948c4d3f55ebf38311519d8076103188"
     },
     {
+      "path": "src/Modelica/msl-examples.mos",
+      "size": 1052,
+      "sha256": "0c4f5bdbf51a2705762ef5bad685a998d8abc716feae5c8d0db8556931625065"
+    },
+    {
       "path": "src/Modelica/msl_usage.py",
       "size": 2553,
       "sha256": "b0764e7a1783833fca7cbe62e3a888b0413f98529f7e9d96ad8bc06bc1dbbf82"
@@ -4796,6 +4816,11 @@
       "path": "src/Modelica/verify.mos",
       "size": 2494,
       "sha256": "a321a19f7f72e4ccdbeddb65045db2c246bc81668c333b98212da0dd6d9b1df3"
+    },
+    {
+      "path": "src/Modelica/verify_msl_examples.py",
+      "size": 6416,
+      "sha256": "8ad1fc1bbe06012eb9adc98c7d53c8a4e48e035cbba225d1257fbb76c688be83"
     },
     {
       "path": "src/Modelica/verify_results.py",
@@ -5309,8 +5334,8 @@
     },
     {
       "path": "src/marimo/ch07_msl_usage_map.py",
-      "size": 8969,
-      "sha256": "4b899361f12f00334c96efc29b5a14960abb840ad50cb157d73c651499326fbc"
+      "size": 9628,
+      "sha256": "8a0689a758e41c384e649212221a9d7f172db1383960f17c19fc85d91520f600"
     },
     {
       "path": "src/marimo/ch08_spring_heat_balance.py",
@@ -5623,6 +5648,11 @@
       "sha256": "7bf118b474ac3e36facd1e74a2c6078f71c059ba4ec31fd19b81b757174b7b6c"
     },
     {
+      "path": "tests/test_modelica_verify_msl_examples.py",
+      "size": 3320,
+      "sha256": "0490a59f07dc08c23aba8f6fc7f80bf608e1aeeec991ff29c2c5d565e864a0e3"
+    },
+    {
       "path": "tests/test_modelica_verify_results.py",
       "size": 2333,
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
@@ -5724,8 +5754,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1687,
-      "sha256": "cc768d81358538235bc4b29d21d621fe8eeedacda2bc69387eab25c716067304"
+      "size": 1731,
+      "sha256": "3640d228fe6e97df469d106ce9a3d5c3933424662f05c2f9391d814dc78527d1"
     }
   ]
 }
