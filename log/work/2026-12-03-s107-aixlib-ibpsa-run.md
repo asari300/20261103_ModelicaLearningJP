@@ -32,7 +32,7 @@
 - `scripts/validate_all.py`: `CORE: PASS=294 FAIL=0 SKIP=0`、終了コード 0。
 - `build_figures.py --check`: 差 0。`build_slides.py`: 36 章 488 枚。`build_catalog.py build`: 差分なし。
 - `explainers:build` の後、直した図解 3 枚（02・12・13 章）を幅 390 で下までスクロールして撮り、見た。横スクロール 0、外部への要求 0。
-- CI の `ibpsa-aixlib` ジョブ: **【親が記入】**
+- CI の `ibpsa-aixlib` ジョブ: **S107 自身の CI は、マージ後に親が確かめる**
 
 ## 残したこと
 
