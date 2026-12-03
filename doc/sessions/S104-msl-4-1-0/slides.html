@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S104 MSL は 4.1.0 に統一 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S104 MSL は 4.1.0 に統一">
+
+<section class="slide" id="S01">
+  <span class="tag">S104 · 2026-12-03 · 群 j</span>
+  <h1>MSL は 4.1.0 に統一</h1>
+  <p class="lead">教材が要求する版を、実態（CI も手元の omc も 4.1.0 を読み込む）にそろえた</p>
+  <div class="big">数値は<b>変わらない</b>。Buildings の要求（4.0.0）は<b>変えない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">3 種類に分ける</span>
+  <h1>「4.0.0」を機械的に置き換えない</h1>
+  <table>
+    <tr><th>種類</th><th>扱い</th><th>例</th></tr>
+    <tr><td>(a) 教材の要求・使う版</td><td>4.1.0 にそろえた</td><td><code>uses</code>、<code>loadModel</code>、本文の「使う版」</td></tr>
+    <tr><td>(b) 第三者の事実</td><td>変えない</td><td>Buildings v12.1.0 の <code>uses</code>、年表、<code>v4.0.0</code> の URL</td></tr>
+    <tr><td>(c) 過去の記録</td><td>書き換えない</td><td>各波の open-points、<code>log/</code>、CI の通知の引用</td></tr>
+  </table>
+  <p>HEAD の 301 行のうち、変えた 95 行、残した 206 行。迷った 2 行は (b)。</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">手元の omc 1.27.2</span>
+  <h1>4.1.0 を要求しても、数は同じ</h1>
+  <ul>
+    <li><code>checkModel</code> の式と変数: 1/1、2/2、1/1、2/2、23/23、23/23、12/12、72/72</li>
+    <li>「requested … is used instead」の通知は出なくなった（<code>msl_version.mos</code> の 4 行目が空）</li>
+    <li><code>verify_results.py</code> は終了コード 0、FluidCircuit 14.62 kg/s</li>
+    <li>STRICT の notebook 36 本が通る（05・08・09・10 章の omc のセルを含む）</li>
+  </ul>
+  <p>手元で実行した結果。教材の数値の根拠は CI。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">07 章</span>
+  <h1>主題は「要求と読み込みが違うとき」に</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="教材と Buildings の要求と、読み込まれる MSL">
+    <rect class="svg-box-accent" x="40" y="40" width="260" height="70" rx="10"/>
+    <text class="svg-text-b" x="170" y="82" text-anchor="middle">教材: 4.1.0 を要求</text>
+    <rect class="svg-box" x="40" y="150" width="260" height="70" rx="10"/>
+    <text class="svg-text-b" x="170" y="192" text-anchor="middle">Buildings: 4.0.0 を要求</text>
+    <line class="svg-line" x1="300" y1="75" x2="520" y2="130"/>
+    <line class="svg-line" x1="300" y1="185" x2="520" y2="140"/>
+    <rect class="svg-box-accent" x="520" y="95" width="240" height="80" rx="10"/>
+    <text class="svg-text-b" x="640" y="141" text-anchor="middle">読み込まれる 4.1.0</text>
+  </svg>
+  <p>字数は 3,499 から 3,493。通知の引用と数値例 1（15 クラス・16 回）は変えない。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">v4.0.0 のソースを読んだ箇所</span>
+  <h1>v4.1.0 と比べた（2026-12-03）</h1>
+  <table>
+    <tr><th>ファイル</th><th>結果</th></tr>
+    <tr><td><code>Media/Water/package.mo</code>、<code>HeatPort.mo</code>、<code>Pin.mo</code>、<code>Flange_a.mo</code></td><td>同一</td></tr>
+    <tr><td><code>Fluid/Interfaces.mo</code>、<code>Blocks/Interfaces.mo</code></td><td>別のクラスの 1 行、文書の URL の 1 行</td></tr>
+    <tr><td><code>Fluid/Pipes.mo</code></td><td><code>DynamicPipe</code> は違う。<code>StaticPipe</code> と粗さは同じ（244 → 241 行目）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ちと、CI で見ること</h1>
+  <ul>
+    <li>言語仕様 3.7、OpenModelica・Rumoca・SSP の追随（既定: しない）</li>
+    <li>Buildings を MSL 4.1.0 の版に替えるか（既定: 替えない）</li>
+    <li>CI: <code>openmodelica</code> の通知が消える・8 モデルの数、<code>buildings</code> の通知は残る、<code>precice</code></li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

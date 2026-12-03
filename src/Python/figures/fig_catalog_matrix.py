@@ -36,10 +36,10 @@ RECORDED = (('12 秒', 'doc/reports/STATUS.md', RUN),                           
             ('0.12 s', 'src/Modelica/external/README.md', RUN),                 # integration
             ('58 秒', 'doc/plan/rebuild.md', '44458511976'),                   # whole `buildings` job, not a t_run
             ('BUILDINGS_TAG: v12.1.0', '.github/workflows/ci.yml', 'S025'),
-            ('loadModel(Modelica, {"4.0.0"})', 'src/Modelica/verify.mos', 'S012'))
+            ('loadModel(Modelica, {"4.1.0"})', 'src/Modelica/verify.mos', 'S104'))
 # id -> text of the CI column.  Everything else is 未実行.  Buildings: Examples.SimpleHouse of v12.1.0 only.
-# Modelica Standard Library: the CI models load MSL 4.0.0 (src/Modelica/verify.mos:4), no MSL-specific test.
-CI_RUN = {'buildings': 'CI 実行（v12.1.0 の SimpleHouse）', 'msl': 'CI 実行（4.0.0 を読む教材のモデル）'}
+# Modelica Standard Library: the CI models load MSL 4.1.0 (src/Modelica/verify.mos:4), no MSL-specific test.
+CI_RUN = {'buildings': 'CI 実行（v12.1.0 の SimpleHouse）', 'msl': 'CI 実行（4.1.0 を読む教材のモデル）'}
 NOT_RUN = '未実行'
 # t_run recorded in this repository (s): Buildings SimpleHouse, one day, whole run (compile 3.4 s + integration 0.12 s + the rest)
 T_RUN = {'buildings': 12.0}

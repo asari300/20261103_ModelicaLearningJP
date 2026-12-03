@@ -184,7 +184,7 @@ def _(fig, mdot, mo):
     | 値 | 流量 kg/s | 出どころ |
     | --- | --- | --- |
     | Python | {mdot:.4f} | `fig_pipe_flow.solve()`（いま計算） |
-    | 手元の OpenModelica 1.27.2 + MSL 4.0.0 | 14.6235 | 本文 09 章の数値例（S051、手元で実行） |
+    | 手元の OpenModelica 1.27.2 + MSL 4.1.0 | 14.6235 | 本文 09 章の数値例（S051、手元で実行） |
     | CI | {fig.RECORDED[0][0]}（丸め） | `{ci_path}`（run ID は【未確認】） |
     """)
     return

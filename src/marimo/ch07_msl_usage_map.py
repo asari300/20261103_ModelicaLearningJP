@@ -105,9 +105,9 @@ def _(mo):
     mo.md("""
     ## スライド 5: 要求した版と、読み込まれた版
 
-    `package.mo` は `uses(Modelica(version="4.0.0"))`、`check.mos` と `verify.mos` も 4.0.0 を要求する。
+    `package.mo` は `uses(Modelica(version="4.1.0"))`、`check.mos` と `verify.mos` も 4.1.0 を要求する（2026-12-03 までは 4.0.0）。
 
-    CI のログ（run 46892562086）: `Modelica 4.1.0 is used instead`。CI が動かした MSL は 4.1.0。
+    CI のログ（run 46892562086、4.0.0 を要求していたとき）: `Modelica 4.1.0 is used instead`。Buildings v12.1.0 は今も 4.0.0 を要求し、4.1.0 が使われる。
     """)
     return
 

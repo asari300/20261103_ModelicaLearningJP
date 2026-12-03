@@ -74,10 +74,10 @@
 <p>単位は、<code>m_dot</code> が (kg/m3)<em>(m2)</em>(m/s)=kg/s、<code>dp</code> が (m/m)<em>(kg/m3)</em>(m/s)^2=kg/(m*s2)=Pa です。kPa と Pa、絶対圧とゲージ圧を混ぜないよう、入力の圧力を先に Pa にそろえます。</p>
 </section><section class="slide" id="slide-4" aria-label="媒体の選び方と物性"><h2>媒体の選び方と物性</h2><p>Modelica の例では、<code>Modelica.Media.Water.ConstantPropertyLiquidWater</code> を <code>Medium</code> として使います。これは密度と比熱を一定とし、沸騰・蒸気・温度依存の物性を表しません。配管と境界のすべての部品で同じ <code>Medium</code> を <code>redeclare</code> し、<code>inner Modelica.Fluid.System</code> を 1 つ置きます。</p>
 <p>流向が反転し得る接続では、<code>m_flow</code> の符号と <code>stream</code> 量を合わせて読みます。<code>port_a.m_flow</code> はポートへ入る向きが正で、上流側の比エンタルピーは <code>actualStream(port_a.h_outflow)</code> で選ばれます。境界の <code>p</code> は絶対圧です。ゲージ圧で与えたい場合は、大気圧を足してから入力します。</p>
-<p>Python の計算では、MSL 4.0.0 の <code>ConstantPropertyLiquidWater</code> の rho=995.586 kg/m3、mu=1.0e-3 Pa s と、<code>StaticPipe</code> の粗さの既定値 eps=2.5e-5 m を使います。値はローカルに取得した MSL 4.0.0 の <code>Media/Water/package.mo:52-53</code> と <code>Fluid/Pipes.mo:244</code> で確認しました。</p>
+<p>Python の計算では、MSL の <code>ConstantPropertyLiquidWater</code> の rho=995.586 kg/m3、mu=1.0e-3 Pa s と、<code>StaticPipe</code> の粗さの既定値 eps=2.5e-5 m を使います。値はローカルに取得した MSL v4.0.0 の <code>Media/Water/package.mo:52-53</code> と <code>Fluid/Pipes.mo:244</code> で確認しました。この教材が使う v4.1.0 の同じ値と同じファイルは、配布元で比べて同じです（<code>Pipes.mo</code> は 241 行目。2026-12-03）。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例: 14.62 kg/s の運転点"><h2>数値例: 14.62 kg/s の運転点</h2><p>断面積は <code>pi*0.05^2/4=0.0019635</code> m2 です。圧力差 100000 Pa に対する解は、m_dot=14.62 kg/s、v=7.48 m/s、Re=372354、f=0.0180 です。Re は 2300 を大きく超えるので乱流と判定できます。</p>
 <p>同じ流量を層流とみなすと f=64/Re=0.000172 となり、損失は 957 Pa しか出ません。層流の式を乱流に使うと、圧力差を 104 倍ほど読み違えます。</p>
-<p>CI（OpenModelica 1.27.2）の記録は 14.6 kg/s です。手元でも OpenModelica 1.27.2 と MSL 4.0.0 で <code>FluidCircuit</code> を 10 秒実行し、14.6235 kg/s、v=7.4807 m/s、Re=372385 を得ました。Python の 14.6223 kg/s との差は 0.01% 未満です。CI の 14.6 は STATUS の丸めで、run ID は【未確認】。同じ式を別に実装した結果の比較で、厳密なソルバー一致ではありません。</p>
+<p>CI（OpenModelica 1.27.2）の記録は 14.6 kg/s です。手元でも OpenModelica 1.27.2 と MSL 4.1.0 で <code>FluidCircuit</code> を 10 秒実行し、14.6235 kg/s、v=7.4807 m/s、Re=372385 を得ました。Python の 14.6223 kg/s との差は 0.01% 未満です。CI の 14.6 は STATUS の丸めで、run ID は【未確認】。同じ式を別に実装した結果の比較で、厳密なソルバー一致ではありません。</p>
 </section><section class="slide" id="slide-6" aria-label="構成図: 圧力境界と配管"><h2>構成図: 圧力境界と配管</h2><pre><code class="language-mermaid">flowchart LR
   S[source 200000 Pa] --&gt; P[StaticPipe L=10 m, D=0.05 m]
   P --&gt; K[sink 100000 Pa]
@@ -87,7 +87,7 @@
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>Modelica の <code>FluidCircuit</code> は CI の S012 が実行しました。S012 は <code>.github/workflows/ci.yml</code> のコメントのラベルで、STATUS に S012 の表記はありません。手元でも OpenModelica 1.27.2 と MSL 4.0.0 で実行し、14.6235 kg/s を再現しました。CI の run ID と時間窓は【未確認】です。</p>
+<p>Modelica の <code>FluidCircuit</code> は CI の S012 が実行しました。S012 は <code>.github/workflows/ci.yml</code> のコメントのラベルで、STATUS に S012 の表記はありません。手元でも OpenModelica 1.27.2 と MSL 4.1.0 で実行し、14.6235 kg/s を再現しました。CI の run ID と時間窓は【未確認】です。</p>
 </section><section class="slide" id="slide-8" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/pipe-flow/pressure_flow.svg" alt="流量と圧力損失の曲線、運転点、境界の圧力差" /></p>
 <p>横軸は質量流量 kg/s、縦軸は圧力損失 Pa です。曲線が Darcy-Weisbach の損失、横向きの破線が境界の圧力差 100000 Pa、縦向きの破線が運転点 14.62 kg/s、緑の点が CI の 14.6 kg/s です。曲線と横向きの破線の交点が運転点で、そこで圧力差と損失が釣り合います。</p>
 <p>図の曲線はほとんどが乱流で、層流の範囲は流量 0.09 kg/s 未満の原点近くにあり、この縮尺では見えません。層流の式は数値例で別に確かめます。流量を 2 倍にすると損失は約 3.87 倍になります。f が一定なら 4 倍ですが、Re が上がると f が約 3% 下がるため、3.87 倍程度になります。1.75 乗で 3.4 倍とする近似は、f の変化を無視した別の見積もりで、この範囲では成り立ちません。図の曲線が直線でないことで、比例関係ではないことを確かめられます。運転点が大きくずれる場合は、直径・粗さ・物性の単位を疑います。</p>
@@ -113,12 +113,12 @@ python3 -m unittest tests.test_book_figures -v
 <li>確認日: 2026-11-26。</li>
 <li>定常、非圧縮、一定物性、1 本の直管、曲がり・継手・高さ差・入口損失なし。実配管の設計値や省エネ効果の保証には使えない。</li>
 <li>層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化で、実設計の値ではない。</li>
-<li>手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.0.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。</li>
-<li>MSL 4.0.0 の <code>ConstantPropertyLiquidWater</code> は rho=995.586 kg/m3、mu=1.0e-3 Pa s（<code>Media/Water/package.mo:52-53</code>）、<code>StaticPipe</code> の粗さの既定値は 2.5e-5 m（<code>Fluid/Pipes.mo:244</code>）。</li>
+<li>手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.1.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。</li>
+<li>MSL の <code>ConstantPropertyLiquidWater</code> は rho=995.586 kg/m3、mu=1.0e-3 Pa s（<code>Media/Water/package.mo:52-53</code>）、<code>StaticPipe</code> の粗さの既定値は 2.5e-5 m（<code>Fluid/Pipes.mo</code>。v4.0.0 は 244 行目、v4.1.0 は 241 行目）。値は v4.0.0 と v4.1.0 で同じ（2026-12-03）。</li>
 <li>[53] <a href="https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html">Modelica.Fluid Users Guide</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
 <li>[54] <a href="https://doi.org/10.1680/ijoti.1939.13150">Colebrook 1939</a>（参照日 2026-11-26。URL の本文はこの環境で未取得）。</li>
-<li>[55] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo">MSL 4.0.0 Media/Water</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
-<li>[56] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo">MSL 4.0.0 Fluid/Pipes</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認）。</li>
+<li>[55] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo">MSL 4.0.0 Media/Water</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認。v4.1.0 のファイルは同一、2026-12-03）。</li>
+<li>[56] <a href="https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo">MSL 4.0.0 Fluid/Pipes</a>（参照日 2026-11-26。ローカルの MSL 4.0.0 で確認。v4.1.0 は <code>DynamicPipe</code> の式などが違うが、<code>StaticPipe</code> と粗さの既定値は同じ、2026-12-03）。</li>
 <li>記録（番号なし）: <a href="../../doc/reports/STATUS.md">STATUS.md</a> の FluidCircuit の行（14.6 kg/s）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="08-basic-models.html">前の章</a> <a href="10-building-thermal.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

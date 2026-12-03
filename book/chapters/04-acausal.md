@@ -166,7 +166,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 ## 制約と出典
 
-- 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、CI が代用する 4.1.0 とは `Fluid/Interfaces.mo` だけ 1 行違います（03 章）。
+- 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは `Fluid/Interfaces.mo` だけ 1 行違います（03 章）。
 - 範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
 - 【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（2026-12-02 UTC）。

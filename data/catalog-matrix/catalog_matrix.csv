@@ -7,7 +7,7 @@ vclib,VCLib（X-HD）,冷凍 ヒートポンプ,Modelica,,,,,,未実行
 vclibpy,VCLibPy,冷凍 ヒートポンプ 物性,Python,BSD-3-Clause（README記載）,,,CoolProp または REFPROP（任意）,,未実行
 chemical,Chemical（Mateják）,化学 物性 蓄電池,Modelica,BSD-3-Clause,4.0（README記載）,,,,未実行
 omchemsim,OMChemSim,化学 プロセス,Modelica,,,,,,未実行
-msl,Modelica Standard Library,電気 電力 機械 熱 流体 制御,Modelica,,,,,,CI 実行（4.0.0 を読む教材のモデル）
+msl,Modelica Standard Library,電気 電力 機械 熱 流体 制御,Modelica,,,,,,CI 実行（4.1.0 を読む教材のモデル）
 powersystems,PowerSystems,電力 電気 風力,Modelica,Modelica License 2,4.0.0（2.0.0宣言）,,,,未実行
 virtualfcs,VirtualFCS,水素 燃料電池 蓄電池 車両,Modelica,MIT（README）,4.1.0（開発README）,OpenModelica 1.20–1.27（READMEの記載、1.24 win64を常用テスト）,,,未実行
 aircraftdynamics,AircraftDynamics,航空 機械 飛行力学,Modelica,GPL-3.0（README）,,,PropulsionSystem; FluidSystemComponents,,未実行

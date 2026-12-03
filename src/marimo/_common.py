@@ -62,7 +62,7 @@ def run_modelica(model, stop_time):
     with tempfile.TemporaryDirectory() as tmp:
         mos = Path(tmp) / 'run.mos'
         mos.write_text(
-            'loadModel(Modelica, {"4.0.0"}); getErrorString();\n'
+            'loadModel(Modelica, {"4.1.0"}); getErrorString();\n'
             f'loadFile("{package}"); getErrorString();\n'
             f'cd("{tmp}");\n'
             f'simulate(ModelicaLearningJP.{model}, stopTime={stop_time}, outputFormat="csv", '
