@@ -57,6 +57,12 @@ class CiWorkflow(unittest.TestCase):
     def test_hardening(self):
         self.assertEqual(problems(CI.read_text(encoding='utf-8')), [])
 
+    def test_step_names_with_a_colon_are_quoted(self):
+        # 「- name: IBPSA: …」は YAML として読めず、run がジョブ 0 件で失敗する（run 47007255146、S107）
+        bad = re.compile(r'^\s+(?:- )?name: [^"\'\n][^\n]*: ', re.M)
+        self.assertEqual(bad.findall(CI.read_text(encoding='utf-8')), [])
+        self.assertTrue(bad.search('      - name: IBPSA: 物理\n'))
+
     def test_detects_problems(self):
         bad = 'x\njobs:\n  a:\n    runs-on: x\n    steps:\n      - name: t\n        run: omc a.mos | tee b.log\n'
         self.assertEqual(len(problems(bad)), 2)
