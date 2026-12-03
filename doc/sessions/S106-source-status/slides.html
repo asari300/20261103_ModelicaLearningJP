@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S106 出典の取得状態の併記 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S106 出典の取得状態の併記">
+
+<section class="slide" id="S01">
+  <span class="tag">S106 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>出典の取得状態の併記</h1>
+  <p class="lead">出典を差し替えず、どこまで読んだかを読者に見せる</p>
+  <div class="big">193 項に<b>〔区分、確認日〕</b>を付けた。<b>要旨 102・本文 77</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>所有者の判断を反映する</h1>
+  <ul>
+    <li>「一次情報の水準」は「取得状態を併記」（2026-12-03）</li>
+    <li>直したのは <code>book/references.md</code> と <code>sources-book.json</code>、検査だけ</li>
+    <li>章の本文・演習・図解・notebook には触れていない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>区分は 5 つ</h1>
+  <table>
+    <tr><th>区分</th><th>意味</th><th>件数</th></tr>
+    <tr><td>本文</td><td>配布元の本文を取得して読んだ</td><td>77</td></tr>
+    <tr><td>一部</td><td>図表を見ていない PDF、表の 1 行など</td><td>6</td></tr>
+    <tr><td>要旨</td><td>要約経由、または要旨・目次・書誌だけ</td><td>102</td></tr>
+    <tr><td>未取得</td><td>403・404、PDF を抽出できない</td><td>4</td></tr>
+    <tr><td>不明</td><td>取得の方法の記録が無い</td><td>4</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>区分が決まる流れ</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="台帳と章の記録から区分を決め、references.md と試験に渡す流れ">
+    <rect class="svg-box" x="20" y="50" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="120" y="86" text-anchor="middle">章・台帳の記録</text>
+    <line class="svg-line" x1="220" y1="80" x2="300" y2="80"/>
+    <rect class="svg-box-accent" x="300" y="50" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="400" y="86" text-anchor="middle">いちばん浅い区分</text>
+    <line class="svg-line" x1="500" y1="80" x2="580" y2="80"/>
+    <rect class="svg-box" x="580" y="50" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="680" y="86" text-anchor="middle">references.md</text>
+    <rect class="svg-box" x="300" y="150" width="200" height="50" rx="10"/>
+    <text class="svg-text-b" x="400" y="181" text-anchor="middle">S106 の取得 6 件</text>
+    <line class="svg-line" x1="400" y1="150" x2="400" y2="110"/>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">S106 の取得</span>
+  <h1>6 URL を 1 回ずつ読んだ</h1>
+  <ul>
+    <li>[55]・[85]・[56]・[86]・[130]・[131]・[132] は<b>本文</b>に上がった</li>
+    <li>[51] は取得しても<b>要旨</b>。05・08 章の「式と方程式の定義」はそのページに無い</li>
+    <li>取得していないものは本文にしていない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現と検証</span>
+  <h1>試験は 7 件</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_references_status</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">4/4</span><span class="l">変えると既存は通り新しい試験は落ちた</span></div>
+    <div class="kpi"><span class="n">14</span><span class="l">章の側と食い違う項</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次の統合で</h1>
+  <ul>
+    <li>14 項の章の「制約と出典」を区分にそろえる</li>
+    <li>判断待ち: 不明 4 件の取得、主軸の要旨 17 件の取り直し</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

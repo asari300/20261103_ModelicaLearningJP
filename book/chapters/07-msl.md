@@ -83,13 +83,13 @@ Blocks と Units が 0 なのは、教材の 8 つの model が単位を `unit="
 
 ## 数値例 2: 要求した版と、読み込まれた版
 
-`package.mo` の末尾は `uses(Modelica(version="4.0.0"))` で、`check.mos` と `verify.mos` も `loadModel(Modelica, {"4.0.0"})` で 4.0.0 を要求します。CI の `openmodelica` ジョブ（OpenModelica 1.27.2、`omlibrary` に Modelica 3.2.3・4.0.0+maint.om・4.1.0+maint.om）のログには、次の通知がありました（run 46892562086）。
+`package.mo` の末尾は `uses(Modelica(version="4.1.0"))` で、`check.mos` と `verify.mos` も `loadModel(Modelica, {"4.1.0"})` で 4.1.0 を要求します。S104（2026-12-03）までは 4.0.0 を要求しており、CI の `openmodelica` ジョブのログに次の通知がありました（run 46892562086）。
 
 ```text
 Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 ```
 
-手元の omc 1.27.2 でも、`loadModel(Modelica, {"4.0.0"})` の直後の `getVersion(Modelica)` が `"4.1.0"` を返しました（手元で実行、2026-12-02）。CI が動かした MSL は 4.1.0 です。配布元の現行版も v4.1.0（2025-05-23）です [10]。「互換」という言葉は処理系の通知の文で、互換性を確かめたわけではありません。
+4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、`uses` は 4.0.0、`buildings` ジョブは `Buildings requested package Modelica of version 4.0.0 …` と、同じ形で通知しました（同じ run、[11](11-buildings.md)）。確かめるには `uses`、`getVersion(Modelica)`、翻訳ログの通知を読みます。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。
 
 ## 構成図
 
@@ -112,7 +112,7 @@ python3 -m unittest tests.test_ch07_msl_usage -v
 omc src/Modelica/msl_version.mos
 ```
 
-1 本目は引くクラスの一覧を出し、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、要求した 4.0.0 に対して読み込まれた版を印字します。
+1 本目は引くクラスの一覧を出し、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、要求した 4.1.0 に対して読み込まれた版を印字します。
 
 ## 期待結果と図の読み方
 
@@ -121,7 +121,7 @@ omc src/Modelica/msl_version.mos
 | 確かめること | 期待 | 区分 |
 | --- | --- | --- |
 | `msl_usage.py` の数 | 異なるクラス 15、使用 16、最上位ごとに 4・4・3・3・1 | 手元で実行（Python、正規表現） |
-| `getVersion(Modelica)` | `"4.1.0"` | 手元で実行（omc 1.27.2）。CI は回さず、通知の文が同じ事実 |
+| `getVersion(Modelica)` | `"4.1.0"` | 手元で実行（omc 1.27.2）。CI は回さず、run 46892562086 の通知が同じ事実（4.1.0 が使われた） |
 | checkModel の印字 | 23・23・12・72 | CI の既存の記録（run 46892562086） |
 | 端子の型の表 | 配布元のソースの宣言と一致 | 手で読んだ（機械の照合は無い） |
 
@@ -130,7 +130,7 @@ Python の一致は OpenModelica が通した証拠ではありません。
 ## よくある誤りと切り分け
 
 - 症状: `Class Modelica not found`。原因: MSL が読み込まれていません。確認: `loadModel(Modelica)` が `true` を返すかを見ます。
-- 症状: 4.0.0 で動いたと書いたら、実際は 4.1.0 だった。原因: `uses` と `loadModel` は要求で、処理系が替えます。確認: `omc src/Modelica/msl_version.mos`。
+- 症状: 要求した版で動いたと書いたら、別の版が使われていた。原因: `uses` と `loadModel` は要求で、処理系が替えます。確認: `omc src/Modelica/msl_version.mos`。
 - 症状: `Blocks` の信号線を `HeatPort` につなぎたくなる。原因: 信号と物理端子は別物です。確認: 両端の宣言を `extends` までたどり、端子の型を比べます（説明で、実行していません）。
 
 ## 演習
@@ -143,7 +143,7 @@ Python の一致は OpenModelica が通した証拠ではありません。
 
 - MSL は 17 のパッケージで、この教材は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。
 - 部品は領域のコネクタでつながり、端子は `extends` の先に書いてあります。
-- `uses` の版は要求で、CI が読んだのは 4.1.0 です。版は処理系の出力で確かめます。
+- この教材は MSL 4.1.0 を要求し、4.1.0 が読み込まれます。版は処理系の出力で確かめます。
 
 次は [08](08-basic-models.md) です。
 
@@ -151,14 +151,14 @@ Python の一致は OpenModelica が通した証拠ではありません。
 
 - 確認日: 2026-12-02 UTC。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。
 - 範囲: 数えるのは `package.mo` の名前の字面で、`extends` の先と `import` は数えません。`ThermalPlant.mo` と `Decay.mo` は MSL を引きません。
-- 【未確認】: `Examples` の中身、他の内訳、MSL の版を変えたときのふるまい。他の章に「MSL 4.0.0 で実行」と書いた箇所があり、そろえ方は所有者の判断待ちです。
+- 【未確認】: `Examples` の中身、他の内訳、4.0.0 を実際に読み込んだときのふるまい。
 - 配布元のファイルは全文を取得し、必要な宣言を読みました（要約を使っていません）。端子の表で番号の無い行はそのクラス自身の `.mo`（v4.1.0）の宣言を読みました。
 
 | 番号 | URL | 裏づける事実 |
 | --- | --- | --- |
 | [10] | https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md | 用途、3-Clause BSD、現行は v4.1.0（2025-05-23） |
-| [55] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo | `ConstantPropertyLiquidWater` の定義 |
-| [56] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo | `StaticPipe` は `PartialStraightPipe` から `PartialTwoPort` を受ける |
+| [55] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo | `ConstantPropertyLiquidWater` の定義（v4.1.0 も同一、2026-12-03） |
+| [56] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo | `StaticPipe` は `PartialStraightPipe` から `PartialTwoPort` を受ける（v4.1.0 も同じ、2026-12-03） |
 | [210] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/package.order | 17 のパッケージの並び（v4.0.0 も同じ）。1 行説明は各パッケージの冒頭 |
 | [211] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Thermal/HeatTransfer/package.order | `Examples`・`Components`・`Sources`・`Sensors`・`Interfaces` |
 | [212] | https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Electrical/Analog/package.order | `Examples`・`Basic`・`Sources`・`Interfaces` |

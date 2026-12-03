@@ -327,7 +327,7 @@
 </tr>
 </tbody>
 </table>
-</section><section class="slide" id="slide-6" aria-label="数値例 1: MSL の 4.0.0 と 4.1.0 の間"><h2>数値例 1: MSL の 4.0.0 と 4.1.0 の間</h2><p><code>Δ = (2025*12 + 5) - (2020*12 + 6) = 59</code> で、59 か月（4 年 11 か月）。この教材の <code>uses</code> は 4.0.0 を要求し、CI が読み込んだのは 4.1.0（<a href="07-msl.html">07</a>）。年だけの行の間は月を数えず、範囲で書く（演習 2）。</p>
+</section><section class="slide" id="slide-6" aria-label="数値例 1: MSL の 4.0.0 と 4.1.0 の間"><h2>数値例 1: MSL の 4.0.0 と 4.1.0 の間</h2><p><code>Δ = (2025*12 + 5) - (2020*12 + 6) = 59</code> で、59 か月（4 年 11 か月）。この教材の <code>uses</code> は 4.1.0（2026-12-03 までは 4.0.0 で、CI は 4.1.0 を読み込んだ。<a href="07-msl.html">07</a>）。年だけの行の間は月を数えず、範囲で書く（演習 2）。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 2: FMI の 2.0 と 3.0、並行する 2 系列"><h2>数値例 2: FMI の 2.0 と 3.0、並行する 2 系列</h2><p><code>Δ = (2022*12 + 5) - (2014*12 + 7) = 94</code> で、94 か月（7 年 10 か月）。3.0 の後に出た 2.0 系は 2.0.4 と 2.0.5 の 2 件で、2.0.5 と 3.0.2 は同じ 2024-11 に出ている（Δ = 0）。新しい系列が古い系列を置き換えたのではなく、2 つが並行して保守されている。</p>
 </section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   A[&quot;配布元の一覧とリリース&quot;] --&gt; B[&quot;ROWS 37 行&quot;]
@@ -377,7 +377,7 @@ omc --version
 </table>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>年表に載っている版を、動く版と読んだ。一覧にあるのは配布元が公開した事実で、この教材が動かした印は区分の列だけ。</li>
-<li>要求した版と読み込まれた版を同じとした。MSL は 4.0.0 を要求して 4.1.0 が読み込まれた。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
+<li>要求した版と読み込まれた版を同じとした。MSL は 4.1.0 を要求して 4.1.0 が読み込まれた（2026-12-03 までの要求は 4.0.0）。確認: <code>omc src/Modelica/msl_version.mos</code>。</li>
 <li>公式ページの「最新」を信じた。OpenModelica は公式ページが 1.27.1、リリースが 1.27.2。確認: 2 つを見比べる。</li>
 </ul>
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/19-ide-history.md">演習 19</a> の 5 問（間隔、年だけの行、区分、誤り探し、確かめ方）と発展 1 問。図解は <a href="../../book/figures/explainers/ch19-timeline.html">ch19-timeline.html</a>、ノートは <code>src/marimo/ch19_timeline.py</code>。</p>

@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|
 | Chemical（Mateják） | 化学 物性 蓄電池 | BSD-3-Clause | 4.0（README記載） | 未確認 | 未実行 |
 | OMChemSim | 化学 プロセス | 未確認 | 未確認 | 未確認 | 未実行 |
-| Modelica Standard Library | 電気 電力 機械 熱 流体 制御 | 未確認 | 未確認 | 未確認 | CI 実行（4.0.0 を読む教材のモデル） |
+| Modelica Standard Library | 電気 電力 機械 熱 流体 制御 | 未確認 | 未確認 | 未確認 | CI 実行（4.1.0 を読む教材のモデル） |
 | PowerSystems | 電力 電気 風力 | Modelica License 2 | 4.0.0（2.0.0宣言） | 未確認 | 未実行 |
 | VirtualFCS | 水素 燃料電池 蓄電池 車両 | MIT（README） | 4.1.0（開発README） | OpenModelica 1.20–1.27（READMEの記載、1.24 win64を常用テスト） | 未実行 |
 | AircraftDynamics | 航空 機械 飛行力学 | GPL-3.0（README） | 未確認 | 未確認 | 未実行 |

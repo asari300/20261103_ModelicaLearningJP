@@ -1,5 +1,5 @@
 // S025: CI の buildings ジョブが回す。BUILDINGS_ROOT（Buildings v12.1.0 の clone）と OUTDIR（結果の置き場）は環境変数で渡す。
-// Buildings 12.1.0 は Modelica Standard Library 4.0.0 を使う（`uses`）ので、教材の他のモデルと同じ MSL。
+// Buildings 12.1.0 は `uses` で Modelica Standard Library 4.0.0 を要求する。ここも 4.0.0 を要求するが（S104 は Buildings の側を変えない）、読み込まれるのは 4.1.0 で、教材の他のモデルと同じ MSL。
 // 照合は src/Modelica/external/verify_buildings.py。
 loadModel(Modelica, {"4.0.0"}); getErrorString();
 loadFile(getEnvironmentVar("BUILDINGS_ROOT") + "/Buildings/package.mo"); getErrorString();

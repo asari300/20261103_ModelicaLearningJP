@@ -1,6 +1,29 @@
 {
   "version": 1,
   "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[307] 以降。[29]（Reference FMUs README）はどの章も引かない。",
+  "read_level_legend": {
+    "body": {
+      "label": "本文",
+      "meaning": "配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文）"
+    },
+    "partial": {
+      "label": "一部",
+      "meaning": "本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など）"
+    },
+    "summary": {
+      "label": "要旨",
+      "meaning": "要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない"
+    },
+    "not_fetched": {
+      "label": "未取得",
+      "meaning": "取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】"
+    },
+    "unknown": {
+      "label": "不明",
+      "meaning": "取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う"
+    }
+  },
+  "read_level_readme": "S106（2026-12-03）で付けた。各項の read_level と checked_on が book/references.md の末尾の〔区分、確認日〕と一致する（tests/test_references_status.py）。複数の確認が食い違う項は、いちばん浅い区分にする（深く読んだ章は各項の read_level_note）。S106 で取得したものは s106_fetch に残した。根拠の一覧は doc/research/source-status-2026-12-03.md。",
   "sources": [
     {
       "id": 38,
@@ -23,7 +46,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 39,
@@ -46,7 +71,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 40,
@@ -69,7 +96,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 41,
@@ -91,7 +120,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 42,
@@ -113,7 +144,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 43,
@@ -135,7 +168,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 44,
@@ -160,7 +195,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 45,
@@ -183,7 +220,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 46,
@@ -206,7 +245,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 47,
@@ -228,7 +269,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 48,
@@ -251,7 +294,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 49,
@@ -274,7 +319,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 50,
@@ -297,7 +344,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 51,
@@ -349,6 +398,14 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得。5・8 章の「式と方程式の定義」はこのページに無い",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "トップのページを取得（HTML 78 KB。Version 3.6 の概要と目次だけ）。概要の「微分・代数・離散の方程式」「どの変数も手で解かなくてよい」を確認。5・8 章が引く「式と方程式の定義」はこのページに無い（8 章 Equations の本文は [181]）"
       }
     },
     {
@@ -371,7 +428,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 53,
@@ -393,7 +452,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "not_fetched",
+      "checked_on": "2026-11-26"
     },
     {
       "id": 54,
@@ -415,7 +476,10 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 403
-      }
+      },
+      "read_level": "not_fetched",
+      "checked_on": "2026-11-26",
+      "read_level_detail": "403"
     },
     {
       "id": 55,
@@ -448,7 +512,15 @@
       },
       "same_document_as": [
         85
-      ]
+      ],
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "Media/Water/package.mo を raw で取得。ConstantPropertyLiquidWater と cp_const=4184（50 行目）を確認"
+      }
     },
     {
       "id": 56,
@@ -481,7 +553,15 @@
       },
       "same_document_as": [
         86
-      ]
+      ],
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "Fluid/Pipes.mo を raw で取得。StaticPipe と DynamicPipe の PartialStraightPipe（PartialTwoPort を継ぐ）、nNodes を確認"
+      }
     },
     {
       "id": 57,
@@ -503,7 +583,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 58,
@@ -525,7 +607,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 59,
@@ -548,7 +632,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 60,
@@ -571,7 +657,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 61,
@@ -593,7 +681,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 62,
@@ -637,7 +727,10 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02",
+      "read_level_note": "20・22・23・25・32 章は本文"
     },
     {
       "id": 63,
@@ -659,7 +752,9 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 64,
@@ -677,7 +772,10 @@
           ]
         }
       ],
-      "evidence": "4 つの表（コイル・離散入力・入力レジスタ・保持レジスタ）、上位バイトが先、PDU の番地は 0 から、FC03 の PDU と 1〜125 個、例外は機能コード + 0x80 と例外コード 01・02、float の語が本文に無いこと。"
+      "evidence": "4 つの表（コイル・離散入力・入力レジスタ・保持レジスタ）、上位バイトが先、PDU の番地は 0 から、FC03 の PDU と 1〜125 個、例外は機能コード + 0x80 と例外コード 01・02、float の語が本文に無いこと。",
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "PDF の文字抽出。図表は見ていない"
     },
     {
       "id": 65,
@@ -695,7 +793,10 @@
           ]
         }
       ],
-      "evidence": "MBAP ヘッダの 4 つの欄と「長さ = 後ろに続くバイト数」、ポート 502、欄は上位が先、TCP の枠に CRC が無いこと（誤り検出はイーサネットの CRC-32）。"
+      "evidence": "MBAP ヘッダの 4 つの欄と「長さ = 後ろに続くバイト数」、ポート 502、欄は上位が先、TCP の枠に CRC が無いこと（誤り検出はイーサネットの CRC-32）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "PDF の文字抽出。図表は見ていない"
     },
     {
       "id": 66,
@@ -713,7 +814,10 @@
           ]
         }
       ],
-      "evidence": "RTU の枠（宛先・機能コード・データ・CRC 16 ビット）、CRC は 0xFFFF から始め 0xA001 と XOR、下位バイトを先に送る、枠の間に 3.5 文字以上の無音。"
+      "evidence": "RTU の枠（宛先・機能コード・データ・CRC 16 ビット）、CRC は 0xFFFF から始め 0xA001 と XOR、下位バイトを先に送る、枠の間に 3.5 文字以上の無音。",
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "PDF の文字抽出。図表は見ていない"
     },
     {
       "id": 67,
@@ -732,7 +836,9 @@
         }
       ],
       "evidence": "ビットの割り当て（1・8・23）、偏り 127、最小の正規数 2^-126（1.18e-38）。教科書か IEEE 754 の規格への差し替えは未定。",
-      "secondary_source": true
+      "secondary_source": true,
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 70,
@@ -754,7 +860,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 71,
@@ -776,7 +884,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 72,
@@ -798,7 +908,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 73,
@@ -833,7 +945,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 74,
@@ -867,7 +981,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 75,
@@ -894,7 +1010,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 76,
@@ -920,7 +1038,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 77,
@@ -942,7 +1062,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 80,
@@ -963,7 +1085,9 @@
       "evidence": "v12.1.0 は `version=\"12.1.0\"`、`uses(Modelica(version=\"4.0.0\"))`。",
       "same_document_as": [
         73
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 81,
@@ -981,7 +1105,9 @@
           ]
         }
       ],
-      "evidence": "`QHea_flow_nominal=700`、`mWat_flow_nominal=QHea_flow_nominal/10/4200`、放熱器 `T_a_nominal=273.15+50`・`T_b_nominal=273.15+40`、`walCap` の `C=10*AWall*0.05*1000*1000`、水の回路は加熱器・ポンプ・放熱器・圧力境界で配管なし、媒体は `Buildings.Media.Water`。接続の順と放熱器の熱の式は【未確認】。"
+      "evidence": "`QHea_flow_nominal=700`、`mWat_flow_nominal=QHea_flow_nominal/10/4200`、放熱器 `T_a_nominal=273.15+50`・`T_b_nominal=273.15+40`、`walCap` の `C=10*AWall*0.05*1000*1000`、水の回路は加熱器・ポンプ・放熱器・圧力境界で配管なし、媒体は `Buildings.Media.Water`。接続の順と放熱器の熱の式は【未確認】。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 82,
@@ -1002,7 +1128,9 @@
       "evidence": "3-clause BSD、Buildings Library 12.1.0（2025-05-29）。",
       "same_document_as": [
         73
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 83,
@@ -1023,7 +1151,9 @@
       "evidence": "`spatialDistribution` による温度波の伝播、輸送遅れを plug flow として扱う。軸方向の熱拡散は無視。",
       "same_document_as": [
         73
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 84,
@@ -1041,7 +1171,9 @@
           ]
         }
       ],
-      "evidence": "`Buildings.Media.Water` は `Modelica.Media.Water.ConstantPropertyLiquidWater` を拡張し、`cp_const` を上書きしない。"
+      "evidence": "`Buildings.Media.Water` は `Modelica.Media.Water.ConstantPropertyLiquidWater` を拡張し、`cp_const` を上書きしない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 85,
@@ -1062,7 +1194,15 @@
       "evidence": "`cp_const=4184`（同ファイルの 50 行目）、`d_const=995.586`、`lambda_const=0.598`。",
       "same_document_as": [
         55
-      ]
+      ],
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "[55] と同じファイル。同上"
+      }
     },
     {
       "id": 86,
@@ -1083,7 +1223,15 @@
       "evidence": "`DynamicPipe` は nNodes 個の体積の有限体積法（既定 nNodes=2）、上流差分。",
       "same_document_as": [
         56
-      ]
+      ],
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "[56] と同じファイル。同上"
+      }
     },
     {
       "id": 90,
@@ -1105,7 +1253,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 91,
@@ -1127,7 +1277,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 92,
@@ -1149,7 +1301,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 93,
@@ -1171,7 +1325,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 94,
@@ -1193,7 +1349,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 95,
@@ -1216,7 +1374,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 100,
@@ -1238,7 +1398,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 101,
@@ -1260,7 +1422,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 102,
@@ -1282,7 +1446,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 103,
@@ -1304,7 +1470,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 104,
@@ -1326,7 +1494,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 110,
@@ -1352,7 +1522,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 111,
@@ -1378,7 +1550,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 112,
@@ -1404,7 +1578,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 113,
@@ -1430,7 +1606,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 114,
@@ -1460,7 +1638,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 115,
@@ -1487,7 +1667,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 116,
@@ -1509,7 +1691,10 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "表の該当行のみ"
     },
     {
       "id": 117,
@@ -1535,7 +1720,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 118,
@@ -1561,7 +1748,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 120,
@@ -1586,7 +1775,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 121,
@@ -1611,7 +1802,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 122,
@@ -1636,7 +1829,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 123,
@@ -1662,7 +1857,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 130,
@@ -1687,6 +1884,14 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "1___overview.adoc を raw で取得。Model Exchange と Co-Simulation の説明（積分器の持ち主）を確認"
       }
     },
     {
@@ -1713,6 +1918,14 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "2_3_fmu_distribution.adoc を raw で取得。ZIP、modelDescription.xml、binaries を確認"
       }
     },
     {
@@ -1739,6 +1952,14 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S106 で取得",
+      "s106_fetch": {
+        "date": "2026-12-03",
+        "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
+        "checked": "4_3_co-simulation_schema.adoc を raw で取得。modelIdentifier と能力の属性を確認"
       }
     },
     {
@@ -1761,7 +1982,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 134,
@@ -1783,7 +2006,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 140,
@@ -1809,7 +2034,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 141,
@@ -1831,7 +2058,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 142,
@@ -1853,7 +2082,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 150,
@@ -1876,7 +2107,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 151,
@@ -1899,7 +2132,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 152,
@@ -1921,7 +2156,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 153,
@@ -1946,7 +2183,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 154,
@@ -1968,7 +2207,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 160,
@@ -1993,7 +2234,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 161,
@@ -2018,7 +2261,9 @@
       },
       "same_document_as": [
         234
-      ]
+      ],
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 162,
@@ -2040,7 +2285,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 164,
@@ -2065,7 +2312,10 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "頁の存在のみ。Feedthrough の記述は無い"
     },
     {
       "id": 170,
@@ -2090,7 +2340,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 171,
@@ -2116,7 +2368,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 172,
@@ -2141,7 +2395,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 173,
@@ -2167,7 +2423,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 174,
@@ -2189,7 +2447,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 175,
@@ -2211,7 +2471,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 176,
@@ -2233,7 +2495,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 177,
@@ -2258,7 +2522,10 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "partial",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "リリースのページと README のみ。FMU 自体は未取得"
     },
     {
       "id": 180,
@@ -2283,7 +2550,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 181,
@@ -2305,7 +2574,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 182,
@@ -2330,7 +2601,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 183,
@@ -2352,7 +2625,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 190,
@@ -2377,7 +2652,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 191,
@@ -2399,7 +2676,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 192,
@@ -2422,7 +2701,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 193,
@@ -2445,7 +2726,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 194,
@@ -2470,7 +2753,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 200,
@@ -2492,7 +2777,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 201,
@@ -2517,7 +2804,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 202,
@@ -2539,7 +2828,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 203,
@@ -2569,7 +2860,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 210,
@@ -2591,7 +2884,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 211,
@@ -2613,7 +2908,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 212,
@@ -2635,7 +2932,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 213,
@@ -2657,7 +2956,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 214,
@@ -2679,7 +2980,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 215,
@@ -2701,7 +3004,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 216,
@@ -2723,7 +3028,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 217,
@@ -2745,7 +3052,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 218,
@@ -2767,7 +3076,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 219,
@@ -2790,7 +3101,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 220,
@@ -2812,7 +3125,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 221,
@@ -2834,7 +3149,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 222,
@@ -2864,7 +3181,10 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02",
+      "read_level_note": "19 章は本文"
     },
     {
       "id": 223,
@@ -2886,7 +3206,9 @@
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 230,
@@ -2908,7 +3230,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 231,
@@ -2930,7 +3254,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 232,
@@ -2952,7 +3278,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 233,
@@ -2974,7 +3302,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 234,
@@ -2999,7 +3329,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 235,
@@ -3021,7 +3353,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 240,
@@ -3043,7 +3377,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 241,
@@ -3065,7 +3401,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 242,
@@ -3087,7 +3425,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 250,
@@ -3109,7 +3449,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 251,
@@ -3131,7 +3473,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 252,
@@ -3153,7 +3497,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 253,
@@ -3175,7 +3521,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 260,
@@ -3199,7 +3547,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 270,
@@ -3221,7 +3571,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 271,
@@ -3247,7 +3599,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 272,
@@ -3273,7 +3627,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 273,
@@ -3295,7 +3651,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 274,
@@ -3317,7 +3675,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 275,
@@ -3339,7 +3699,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 280,
@@ -3361,7 +3723,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 281,
@@ -3383,7 +3747,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 282,
@@ -3405,7 +3771,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 283,
@@ -3427,7 +3795,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 284,
@@ -3449,7 +3819,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 285,
@@ -3471,7 +3843,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 286,
@@ -3493,7 +3867,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 287,
@@ -3515,7 +3891,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 300,
@@ -3537,7 +3915,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 301,
@@ -3559,7 +3939,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 302,
@@ -3581,7 +3963,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 303,
@@ -3603,7 +3987,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 403
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 304,
@@ -3625,7 +4011,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 305,
@@ -3647,7 +4035,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 306,
@@ -3669,7 +4059,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     }
   ],
   "existing_numbers_rechecked": [
@@ -3694,7 +4086,9 @@
           ]
         }
       ],
-      "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。"
+      "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 18,
@@ -3712,7 +4106,9 @@
       "evidence": "開発ブランチは `version=\"15.0.0\"`、`uses(Modelica(version=\"4.1.0\"))`。",
       "same_document_as": [
         73
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 4,
@@ -3727,7 +4123,10 @@
           "how": "既存の出典（再確認なし）"
         }
       ],
-      "evidence": "ClaRa の概要。catalog/libraries.json の出典。"
+      "evidence": "ClaRa の概要。catalog/libraries.json の出典。",
+      "read_level": "unknown",
+      "checked_on": "2026-11-05",
+      "read_level_detail": "取得の方法の記録なし"
     },
     {
       "id": 5,
@@ -3742,7 +4141,9 @@
           "how": "要旨のみ（要約モデル経由）"
         }
       ],
-      "evidence": "定常のプロセス設計の Python ライブラリ、RefProp と CoolProp、BSD 3-Clause のバッジ、pip install vclibpy。COP の定義の記載は無し。"
+      "evidence": "定常のプロセス設計の Python ライブラリ、RefProp と CoolProp、BSD 3-Clause のバッジ、pip install vclibpy。COP の定義の記載は無し。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 9,
@@ -3757,7 +4158,9 @@
           "how": "要旨のみ（要約モデル経由）"
         }
       ],
-      "evidence": "テストケース、KPI を計算するコード、RESTful HTTP API、wrapper FMU を作るスクリプト。README は「評価」「ベンチマーク」の語を自分の説明に使わない。"
+      "evidence": "テストケース、KPI を計算するコード、RESTful HTTP API、wrapper FMU を作るスクリプト。README は「評価」「ベンチマーク」の語を自分の説明に使わない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 14,
@@ -3772,7 +4175,9 @@
           "how": "要旨のみ（要約モデル経由）"
         }
       ],
-      "evidence": "Computer Applications in Engineering Education 30(5)、2022、論文の版は CC BY-NC 4.0、コードは GitHub で公開との記述。"
+      "evidence": "Computer Applications in Engineering Education 30(5)、2022、論文の版は CC BY-NC 4.0、コードは GitHub で公開との記述。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 15,
@@ -3799,7 +4204,10 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02",
+      "read_level_note": "34 章は本文"
     },
     {
       "id": 22,
@@ -3814,7 +4222,9 @@
           "how": "要旨のみ（要約モデル経由）"
         }
       ],
-      "evidence": "冷媒レベルからシステムレベルまでの動的モデル、work in progress、AixLib への統合予定。ライセンス・版・対応ツールの記載は無い。"
+      "evidence": "冷媒レベルからシステムレベルまでの動的モデル、work in progress、AixLib への統合予定。ライセンス・版・対応ツールの記載は無い。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 2,
@@ -3832,7 +4242,9 @@
           ]
         }
       ],
-      "evidence": "通常は利用者が直接使わず、AixLib・Buildings・BuildingSystems・IDEAS が取り込む。2012〜2017 年は IEA EBC Annex 60、2017〜2022 年は IBPSA Project 1。3-clause BSD。取り込みの手順と名前の付け替えは書かれていない。"
+      "evidence": "通常は利用者が直接使わず、AixLib・Buildings・BuildingSystems・IDEAS が取り込む。2012〜2017 年は IEA EBC Annex 60、2017〜2022 年は IBPSA Project 1。3-clause BSD。取り込みの手順と名前の付け替えは書かれていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 20,
@@ -3850,7 +4262,9 @@
           ]
         }
       ],
-      "evidence": "`version=\"4.0.0\"`、`uses(Modelica(version=\"4.1.0\"))`。"
+      "evidence": "`version=\"4.0.0\"`、`uses(Modelica(version=\"4.1.0\"))`。",
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 10,
@@ -3873,7 +4287,10 @@
       "evidence": "用途、3-Clause BSD、現行は v4.1.0（2025-05-23）。",
       "same_document_as": [
         120
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02",
+      "read_level_note": "07 章は本文"
     },
     {
       "id": 6,
@@ -3891,7 +4308,9 @@
           ]
         }
       ],
-      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。"
+      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
+      "read_level": "summary",
+      "checked_on": "2026-11-05"
     },
     {
       "id": 7,
@@ -3926,7 +4345,10 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-02",
+      "read_level_note": "18 章は本文"
     },
     {
       "id": 23,
@@ -3944,7 +4366,9 @@
           ]
         }
       ],
-      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。"
+      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
+      "read_level": "summary",
+      "checked_on": "2026-11-05"
     },
     {
       "id": 24,
@@ -3962,7 +4386,9 @@
           ]
         }
       ],
-      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。"
+      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
+      "read_level": "summary",
+      "checked_on": "2026-11-05"
     },
     {
       "id": 25,
@@ -3980,7 +4406,9 @@
           ]
         }
       ],
-      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。"
+      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
+      "read_level": "summary",
+      "checked_on": "2026-11-05"
     },
     {
       "id": 26,
@@ -3998,7 +4426,9 @@
           ]
         }
       ],
-      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。"
+      "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
+      "read_level": "summary",
+      "checked_on": "2026-11-05"
     },
     {
       "id": 27,
@@ -4027,7 +4457,9 @@
       "evidence": "旧 17 章から引き継いだ。周辺分野の候補としての記述。",
       "same_document_as": [
         122
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 28,
@@ -4048,7 +4480,9 @@
       "evidence": "modified BSD 3-clause。版の番号は無い（[123]）。",
       "same_document_as": [
         123
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 3,
@@ -4072,7 +4506,9 @@
       "same_document_as": [
         74,
         110
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 19,
@@ -4096,7 +4532,9 @@
       "same_document_as": [
         74,
         111
-      ]
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-02"
     },
     {
       "id": 8,
@@ -4118,7 +4556,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 16,
@@ -4140,7 +4580,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 17,
@@ -4162,7 +4604,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 21,
@@ -4184,7 +4628,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 30,
@@ -4206,7 +4652,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 31,
@@ -4228,7 +4676,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 32,
@@ -4250,7 +4700,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "summary",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 33,
@@ -4272,7 +4724,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 34,
@@ -4294,7 +4748,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 35,
@@ -4316,7 +4772,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 36,
@@ -4338,7 +4796,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     },
     {
       "id": 37,
@@ -4360,7 +4820,9 @@
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
-      }
+      },
+      "read_level": "body",
+      "checked_on": "2026-12-03"
     }
   ],
   "unnumbered": [
@@ -4375,7 +4837,10 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "PDF の本文を抽出できず"
     },
     {
       "title": "JCGM 100:2008（GUM）",
@@ -4388,7 +4853,10 @@
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
-      }
+      },
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "PDF の本文を抽出できず"
     },
     {
       "title": "KNX 仕様書 03.07.02 Datapoint Types（PDF）",
@@ -4397,7 +4865,10 @@
         "31"
       ],
       "checked": "2026-12-02",
-      "status": "404 で取得できなかった【未確認】。support.knx.org のページは 403。`0x7FFF` の規則は [102] の引用を通した二次情報。（S071 の記録。S086 は開き直していない）"
+      "status": "404 で取得できなかった【未確認】。support.knx.org のページは 403。`0x7FFF` の規則は [102] の引用を通した二次情報。（S071 の記録。S086 は開き直していない）",
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-02",
+      "read_level_detail": "404"
     },
     {
       "title": "Modbus 仕様の一覧ページ",
@@ -4406,7 +4877,47 @@
         "29"
       ],
       "checked": "2026-12-02",
-      "status": "本文を取得。[64]〜[66] の 3 文書への一覧で、版 V1.1b3・V1.0b・V1.02 を確かめた（S065 の記録）。"
+      "status": "本文を取得。[64]〜[66] の 3 文書への一覧で、版 V1.1b3・V1.0b・V1.02 を確かめた（S065 の記録）。",
+      "read_level": "body",
+      "checked_on": "2026-12-02"
+    }
+  ],
+  "existing_numbers_unrecorded": [
+    {
+      "id": 11,
+      "title": "FMI",
+      "url": "https://fmi-standard.org",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [],
+      "checks": [],
+      "evidence": "references.md の「分野と調査の空白」の表が入口として挙げる。どの章も引かない。sources-research.json に accessed の日付だけがあり、取得の方法の記録が無い。",
+      "read_level": "unknown",
+      "checked_on": "2026-11-05",
+      "read_level_detail": "取得の方法の記録なし"
+    },
+    {
+      "id": 12,
+      "title": "Modelica libraries",
+      "url": "https://modelica.org/libraries",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [],
+      "checks": [],
+      "evidence": "references.md の「分野と調査の空白」の表が入口として挙げる。どの章も引かない。sources-research.json に accessed の日付だけがあり、取得の方法の記録が無い。",
+      "read_level": "unknown",
+      "checked_on": "2026-11-05",
+      "read_level_detail": "取得の方法の記録なし"
+    },
+    {
+      "id": 13,
+      "title": "VCLib author bibliography",
+      "url": "https://www.ltt.rwth-aachen.de/cms/ltt/forschung/publikationen/~ivor/details?file=848010&lidx=1",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [],
+      "checks": [],
+      "evidence": "references.md の「分野と調査の空白」の表が入口として挙げる。どの章も引かない。sources-research.json に accessed の日付だけがあり、取得の方法の記録が無い。",
+      "read_level": "unknown",
+      "checked_on": "2026-11-05",
+      "read_level_detail": "取得の方法の記録なし"
     }
   ]
 }

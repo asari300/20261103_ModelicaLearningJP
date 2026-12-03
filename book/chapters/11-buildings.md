@@ -45,7 +45,7 @@ Modelica Buildings Library は、建物のエネルギーと制御系の動的�
 
 **09 章の配管。** L = 10 m、D = 0.05 m、rho = 995.586 kg/m3、cp = 4184 J/(kg K)、m_dot = 14.62 kg/s。断面積は 0.0019635 m2、配管の体積は 19.6 L、水の質量は M = 19.55 kg。遅れは `19.55/14.62 = 1.337 s`。流速 7.48 m/s から `L/v = 10/7.48 = 1.337 s` と同じになる。熱は 1 K あたり `14.62*4184 = 61.2 kW/K`、dT = 10 K なら 612 kW。
 
-**SimpleHouse の流量。** 加熱の公称は 700 W、放熱器は入口 50 ℃・出口 40 ℃ で dT = 10 K。SimpleHouse は `mWat_flow_nominal = 700/10/4200` と書き [81]、0.01667 kg/s になる。4200 を使えば `0.01667*4200*10 = 700 W` で閉じる。同じ水の媒体は MSL の `ConstantPropertyLiquidWater`（cp = 4184）を拡張している [84] ので（cp = 4184 は MSL 4.0.0 で確認 [85]）、`0.01667*4184*10 = 697.3 W`。700 W を出すには dT = 10.04 K で、4200 と 4184 の差は 0.38 % である。
+**SimpleHouse の流量。** 加熱の公称は 700 W、放熱器は入口 50 ℃・出口 40 ℃ で dT = 10 K。SimpleHouse は `mWat_flow_nominal = 700/10/4200` と書き [81]、0.01667 kg/s になる。4200 を使えば `0.01667*4200*10 = 700 W` で閉じる。同じ水の媒体は MSL の `ConstantPropertyLiquidWater`（cp = 4184）を拡張している [84] ので（cp = 4184 は MSL v4.0.0 で確認 [85]。v4.1.0 も同一）、`0.01667*4184*10 = 697.3 W`。700 W を出すには dT = 10.04 K で、4200 と 4184 の差は 0.38 % である。
 
 妥当性は、Q が m_dot に比例し tau が m_dot に反比例することで確かめる。
 
@@ -62,7 +62,7 @@ Modelica Buildings Library は、建物のエネルギーと制御系の動的�
 | v12.1.0（CI の版） | 12.1.0 | 4.0.0 [80] |
 | 開発ブランチ（2026-12-02） | 15.0.0 | 4.1.0 [18] |
 
-12.1.1 以降は MSL 4.1.0 を使う（`src/Modelica/external/README.md` に OpenModelica のパッケージ索引の確認 2026-11-08 として記録）。CI の `buildings` ジョブは `loadModel(Modelica, {"4.0.0"})` で MSL 4.0.0 を指定し、v12.1.0 の `uses` と一致させた。`uses` は宣言であり、実際に読み込まれた版は翻訳ログで確かめる。
+12.1.1 以降は MSL 4.1.0 を使う（`src/Modelica/external/README.md` に OpenModelica のパッケージ索引の確認 2026-11-08 として記録）。CI の `buildings` ジョブは `loadModel(Modelica, {"4.0.0"})` で v12.1.0 の `uses` と同じ 4.0.0 を要求するが、読み込まれるのは 4.1.0 で、`Buildings requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead` と通知される（run 46892562086）。`uses` は宣言であり、実際に読み込まれた版は翻訳ログで確かめる。教材の他のモデルも 2026-12-03 から 4.1.0 を要求するので（[07](07-msl.md)）、同じ MSL 4.1.0 が使われる。
 
 ## 構成図
 
@@ -137,15 +137,15 @@ python3 -m unittest tests.test_book_figures -v
 ## まとめと次の章
 
 - 熱輸送 `m_dot*cp*dT` と輸送遅れ `rho*A*L/m_dot` はどちらも質量流量で決まる。
-- `uses` は依存の宣言で、CI は MSL 4.0.0 を指定して v12.1.0 と一致させた。読み込まれた版は翻訳ログで確かめる。
+- `uses` は依存の宣言で、CI は MSL 4.0.0 を要求したが、読み込まれたのは 4.1.0（通知）。読み込まれた版は翻訳ログで確かめる。
 - SimpleHouse は CI の 1 日の記録で、水の回路に配管は無く、手元では実行していない。
 
 次は [12](12-ibpsa.md) で、Buildings と共通の部品を持つ IBPSA ライブラリを扱う。
 
 ## 制約と出典
 
-- 確認日: 2026-12-02 UTC。版は Buildings v12.1.0（commit 560c8e4337169b95d6570716784ff0bff5d7ad4e）、MSL 4.0.0、OpenModelica 1.27.2。
-- 水は非圧縮・cp 一定（MSL 4.0.0 の `Media/Water/package.mo:50` で 4184 を確認）。cp の温度・圧力による変化の大きさは【未確認】。4200 は SimpleHouse の流量を決める定数。
+- 確認日: 2026-12-02 UTC。版は Buildings v12.1.0（commit 560c8e4337169b95d6570716784ff0bff5d7ad4e）、MSL は 4.0.0 を要求し 4.1.0 が読み込まれた、OpenModelica 1.27.2。
+- 水は非圧縮・cp 一定（MSL v4.0.0 の `Media/Water/package.mo:50` で 4184 を確認。v4.1.0 も同一、2026-12-03）。cp の温度・圧力による変化の大きさは【未確認】。4200 は SimpleHouse の流量を決める定数。
 - 輸送遅れは 1 次元の押し出し流れで、軸方向の熱伝導、壁の熱容量、壁からの熱損失を無視する。完全混合の直列が MSL の `DynamicPipe` の方程式と一致するかは確かめていない【未確認】。
 - Buildings のファイルは、ページを取得して要約モデル経由で読んだ（要旨のみ）。SimpleHouse の水の回路の接続の順と放熱器の熱の式は【未確認】。
 - [1] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md

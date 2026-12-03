@@ -75,7 +75,7 @@ end Variant;
 <p><code>Consumer</code> は 100 W、<code>Variant</code> は 200 W の意図です。</p>
 </section><section class="slide" id="slide-5" aria-label="因果のあるブロック: block・input・output"><h2>因果のあるブロック: block・input・output</h2><p><code>block</code> は model と同じですが、公開のコネクタの変数すべてに <code>input</code> か <code>output</code> を付けます [201]。向きが決まるので制御器に向きます。熱や流体の部品は非因果です（<a href="04-acausal.html">04</a>）。</p>
 <p>MSL の <code>Modelica.Blocks.Continuous.PI</code> は <code>extends Interfaces.SISO;</code> と書き、<code>SISO</code> は <code>RealInput u</code> と <code>RealOutput y</code> を持つ partial block です。<code>RealInput</code> は <code>input Real</code> のコネクタです [203]。</p>
-<p>このリポジトリの <code>ThermalPlant</code> は block でなく、model の次の宣言が FMU の入出力です（<a href="21-fmu-export.html">21</a>）。</p>
+<p>教材の <code>ThermalPlant</code> は block でなく、model の次の宣言が FMU の入出力です（<a href="21-fmu-export.html">21</a>）。</p>
 <pre><code class="language-modelica">  input Real TEnv(unit=&quot;K&quot;) = 293.15;
   input Real Q(unit=&quot;W&quot;) = 0;
   output Real T(unit=&quot;K&quot;, start=T0, fixed=true);
@@ -113,7 +113,7 @@ end Variant;
 </tbody>
 </table>
 <p>継承は MSL の側にあります。数は <code>tests/test_ch06_package_structure.py</code> が見ます。</p>
-</section><section class="slide" id="slide-8" aria-label="数値例 2: extends の段数を数える"><h2>数値例 2: extends の段数を数える</h2><p>MSL 4.0.0 のソースで、<code>extends</code> の連なりを数えます。</p>
+</section><section class="slide" id="slide-8" aria-label="数値例 2: extends の段数を数える"><h2>数値例 2: extends の段数を数える</h2><p>MSL の <code>extends</code> の連なりを数えます。</p>
 <table>
 <thead>
 <tr>
@@ -135,7 +135,7 @@ end Variant;
 </tr>
 </tbody>
 </table>
-<p>どちらも途中の基底は partial で、端の <code>PartialTwoPort</code> と <code>Icons.Block</code> に <code>extends</code> はありません。手元の MSL を読んで数え、同じ行を配布元でも確かめました [203]。派生ライブラリでは <code>extends</code> の先頭の名前が替わります（<a href="12-ibpsa.html">12</a>）。</p>
+<p>どちらも途中の基底は partial で、端の <code>PartialTwoPort</code> と <code>Icons.Block</code> に <code>extends</code> はありません。手元の MSL で数え、同じ行を配布元でも確かめました [203]。派生ライブラリでは <code>extends</code> の先頭の名前が替わります（<a href="12-ibpsa.html">12</a>）。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">grep -nE &quot;extends|partial|replaceable|redeclare&quot; src/Modelica/ModelicaLearningJP/package.mo
 python3 src/Modelica/model_counts.py
 python3 -m unittest tests.test_ch06_package_structure -v
@@ -187,7 +187,7 @@ python3 -m unittest tests.test_ch06_package_structure -v
 </ul>
 <p>次は <a href="07-msl.html">07</a> です。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。</li>
+<li>確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。v4.1.0 も同じ（全文、12-03）。</li>
 <li>【未確認】: <code>inner</code>・<code>outer</code>（<code>FluidCircuit</code> の <code>inner ... system</code>）。</li>
 <li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（2026-12-02 UTC）。</li>
 <li>[200] <a href="https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html">Inheritance, Modification, and Redeclaration</a>（同。7.1 extends、7.2.6 final、7.3 redeclare・constrainedby。要約モデル経由）。</li>
