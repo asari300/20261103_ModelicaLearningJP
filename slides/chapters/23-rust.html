@@ -11,10 +11,10 @@
 <li>使う: 初期化、<code>fmi2SetReal</code>、<code>fmi2DoStep</code>[62]、<code>fmi2GetReal</code>、<code>fmi2Terminate</code>。</li>
 <li>壊す: <code>Library</code> と <code>Instance</code> に <code>Drop</code> がある（<code>fmi2-feedthrough.rs:10</code>、<code>fmi2-feedthrough.rs:19</code>）。所有者がスコープを出ると値は破棄され [230]、ローカル変数は宣言の逆順に破棄される [231][233]。<code>lib</code> を先に宣言したので、<code>fmi2FreeInstance</code>、次に <code>dlclose</code> の順になる。FMU の関数は共有ライブラリの中にあるので、先に <code>dlclose</code> すると free を呼べない [235]。成功の経路は <code>drop(instance); drop(lib);</code> と明示し（<code>fmi2-feedthrough.rs:53</code>）、戻る経路も同じ規則で同じ順になる。</li>
 <li>型が守らないこと: <code>Instance</code> は <code>Library</code> を借用しない。順序は宣言の並びと明示の <code>drop</code> が守り、入れ替えても通る。実行時の順序の試験は無い（並びは図が見る）。</li>
-<li><code>terminate</code> は成功の経路だけ（<code>fmi2-feedthrough.rs:51</code>）。FMI は <code>fmi2Error</code>・<code>fmi2Fatal</code> の後の <code>fmi2Terminate</code> を認めない [234]。<code>status()</code> は 0・1 以外を <code>Err</code> にして <code>?</code> で戻す。</li>
+<li><code>terminate</code> は status が成功のときだけ（<code>:51</code>、出力不一致は <code>:50</code>）。FMI は <code>fmi2Error</code>・<code>fmi2Fatal</code> の後の <code>fmi2Terminate</code>、<code>fmi2Fatal</code> の後の <code>fmi2FreeInstance</code> を認めない [234][62]。<code>status()</code> が 0・1 以外を <code>Err</code> にして <code>?</code> で戻し、4 なら <code>Drop</code> が free を飛ばす（<code>:20</code>）。</li>
 </ol>
-</section><section class="slide" id="slide-4" aria-label="数値例 1: 実 FMU の記録 t=1 output=2"><h2>数値例 1: 実 FMU の記録 t=1 output=2</h2><p>公式 Feedthrough FMU に入力 2.0 を設定し、<code>doStep(0.0, 1.0)</code> で t = 1 に進めて読むと出力は 2.0 になる。許容は 1e-12（<code>fmi2-feedthrough.rs:50</code>）。</p>
-<p>22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。区分は CI で実行。<code>rust</code> ジョブは run 46887221268 で合格した。<code>t=1 output=2</code> は S009 の手元の記録で、ログに無い。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 実 FMU の記録 t=1 output=2"><h2>数値例 1: 実 FMU の記録 t=1 output=2</h2><p>公式 Feedthrough FMU に入力 2.0 を設定し、<code>doStep(0.0, 1.0)</code> で t = 1 に進めて読むと 2.0 になる。許容は 1e-12（<code>fmi2-feedthrough.rs:50</code>）。</p>
+<p>22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。<code>rust</code> ジョブは run 46887221268 で合格した。<code>t=1 output=2</code> は S009 の手元の記録で、ログに無い。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 2: ソースから数える"><h2>数値例 2: ソースから数える</h2><p><code>fmi2-feedthrough.rs</code> は 55 行で、図のモジュールが正規表現で数えた（ソースを読んだだけ）。</p>
 <ul>
 <li><code>dlsym</code> で探す FMI の関数は 9 個で、試験のモック FMU の 9 個と同じ。</li>
@@ -37,22 +37,22 @@
 </tr>
 <tr>
 <td>作る</td>
-<td><code>instantiate</code>（20〜23）</td>
+<td><code>instantiate</code>（19〜22）</td>
 <td><code>dlopen</code>（24）、<code>dlsym</code>（34〜36）、<code>fmi2Instantiate</code>（41）</td>
 </tr>
 <tr>
 <td>初期化</td>
-<td>24〜26</td>
+<td>23〜25</td>
 <td>45</td>
 </tr>
 <tr>
 <td>刻み</td>
-<td>29〜31</td>
+<td>27〜29</td>
 <td>47〜49</td>
 </tr>
 <tr>
 <td>終了</td>
-<td><code>finally</code> の <code>terminate</code>、<code>freeInstance</code>（35〜39）</td>
+<td><code>terminate</code>（30）、<code>finally</code> の <code>freeInstance</code>（34〜37）</td>
 <td><code>terminate</code>（51）、<code>Drop</code>（53）</td>
 </tr>
 </tbody>
@@ -74,7 +74,7 @@
 cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 </code></pre>
-<p>1 本目は <code>data/rust-fmi-order/</code> に CSV と図を作り、cargo は呼ばない。2 本目はモック試験 3 件、3 本目は <code>python3 scripts/fetch_reference_fmu.py</code> で参照 FMU を取得してから動かす実 FMU の試験。2・3 本目は未実行。</p>
+<p>1 本目は <code>data/rust-fmi-order/</code> に CSV と図を作り、cargo は呼ばない。2 本目はモック試験、3 本目は <code>python3 scripts/fetch_reference_fmu.py</code> で参照 FMU を取得してから動かす実 FMU の試験。2・3 本目は未実行。</p>
 </section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/rust-fmi-order/ownership_order.svg" alt="fmi2-feedthrough.rs の 14 の出来事と、Library と Instance の寿命の棒" /></p>
 <p>縦はソースの順、右の 2 本の棒が <code>Library</code> と <code>Instance</code> の寿命である。内側の <code>Instance</code> が先（1）、<code>Library</code> が後（2）に閉じる。</p>
 <table>
@@ -95,6 +95,11 @@ REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --m
 <td>モック FMU の試験 3 件</td>
 <td>CI で実行</td>
 <td>run 46887221268 の <code>rust</code> ジョブ</td>
+</tr>
+<tr>
+<td>後始末のモック試験 4 件（<code>fmi_shutdown.rs</code>）</td>
+<td>未実行（手元ではコンパイルもしていない）</td>
+<td>CI の <code>rust</code> ジョブで確かめる</td>
 </tr>
 <tr>
 <td>公式 Feedthrough の実 FMU の試験 1 件</td>
@@ -123,7 +128,6 @@ REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --m
 <p>次は <a href="24-ssp.html">24 SSPの構造</a>。組込みは <a href="29-modbus.html">29 Modbus のレジスタ</a>。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Linux x86_64 だけ、公式 Feedthrough 専用（GUID と値の参照は直書き）、CS のみ。</li>
-<li>【未確認】: <code>fmi2Fatal</code> の後は他の関数を呼べない [234] が、この例は free を呼ぶ。</li>
 <li>[62] <a href="https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc">https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc</a>（22 章で取得）。</li>
 <li>[230] <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html">https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html</a>（確認日 2026-12-02 UTC）。</li>
 <li>[231] <a href="https://doc.rust-lang.org/book/ch15-03-drop.html">https://doc.rust-lang.org/book/ch15-03-drop.html</a>（同上）。</li>

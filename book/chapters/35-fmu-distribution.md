@@ -40,7 +40,7 @@ GitHub の API が v0.0.42 の資産に返す digest は、ZIP の期待値と�
 
 1 つのファイル（`modelDescription.xml`、非圧縮）だけの ZIP を、更新時刻 00:00:00 と 00:00:02 の 2 通りで作る。178 バイトのうち違うのは 2 か所（時刻の欄）。中身の SHA-256（4aa03ad9…）は同じで、ZIP の SHA-256 は 96d6a784… と 6be6fe07… になる。ZIP は各エントリに更新時刻を持つ [273]。
 
-`build_ssp.py` は `ZipFile.write` で元ファイルの更新時刻を ZIP に入れる（`build_ssp.py:98`）。小さなファイルで試すと、時刻が同じならバイトも同じで、変えれば変わった（手元で実行）。照合するのは ZIP 全体か、中の各ファイルかを決める。
+`ZipFile.write` は元ファイルの更新時刻を入れるので、時刻が変われば変わる（手元で実行）。`build_ssp.py` は 1980-01-01 に固定する（`build_ssp.py:93`）。照合するのは ZIP 全体か、中の各ファイルかを決める。
 
 ## 構成図
 
@@ -98,7 +98,7 @@ python3 scripts/handoff.py verify
 ## よくある誤りと切り分け
 
 - `SHA-256 mismatch`: 取得の途切れ、版の違い、上流の差し替え。取り直しても違えば使わない（壊れたキャッシュは取り直す。`tests/test_tooling.py`）。
-- 同じ中身で `.ssp` のハッシュが違う: ZIP の更新時刻。確認: `python3 -m zipfile -l two.ssp`。
+- 同じ中身で ZIP のハッシュが違う: 更新時刻。確認: `python3 -m zipfile -l two.zip`。
 - ハッシュが合うのに実行できない: 同一性しか見ていない。`binaries/` の OS と CPU、依存ライブラリを確かめる（[20](20-fmi.md)）。
 
 ## 演習

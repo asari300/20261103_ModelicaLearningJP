@@ -85,6 +85,14 @@ def validate(archive, xsd=False):
     print('SSP references verified' + ('; SSP 2.0 XSD valid' if xsd else '; XSD not checked'))
 
 
+def build(archive):
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+        for name in FILES:
+            src = CACHE / 'Feedthrough.fmu' if name.endswith('.fmu') else HERE / name
+            z.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), src.read_bytes(), zipfile.ZIP_DEFLATED)  # fixed time: same inputs, same bytes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--validate', action='store_true')
@@ -92,10 +100,7 @@ def main():
     parser.add_argument('archive', type=Path)
     args = parser.parse_args()
     if not args.validate:
-        args.archive.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(args.archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
-            for name in FILES:
-                z.write(CACHE / 'Feedthrough.fmu' if name.endswith('.fmu') else HERE / name, name)
+        build(args.archive)
     validate(args.archive, args.xsd)
 
 

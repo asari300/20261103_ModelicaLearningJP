@@ -15,7 +15,6 @@ def run(path):
     out = variables['Float64_continuous_output'].valueReference
     directory = extract(path)
     fmu = None
-    initialized = False
     try:
         fmu = FMU2Slave(guid=md.guid, unzipDirectory=directory,
                         modelIdentifier=md.coSimulation.modelIdentifier,
@@ -24,18 +23,17 @@ def run(path):
         fmu.setupExperiment(startTime=0)
         fmu.enterInitializationMode()
         fmu.exitInitializationMode()
-        initialized = True
         plant = MockPlant(18, 100, 0)
         fmu.setReal([inp], [plant.read_temperature()])
         fmu.doStep(currentCommunicationPoint=0, communicationStepSize=1)
         measured = fmu.getReal([out])[0]
+        fmu.terminate()  # only when every call above succeeded: FMI 2.0.5 allows no fmi2Terminate after fmi2Error or fmi2Fatal
         output = PID(1, 0).step(20, measured, 1)
         plant.advance(output, 1)
         print(f'FMU={measured:.1f} C output={output:.1f} mock_plant={plant.temperature:.1f} C')
     finally:
-        if fmu is not None:
-            if initialized:
-                fmu.terminate()
+        # after fmi2Fatal (status 4) no call is allowed, not even fmi2FreeInstance; after fmi2Error it is
+        if fmu is not None and getattr(sys.exc_info()[1], 'status', None) != 4:
             fmu.freeInstance()
         shutil.rmtree(directory)
 

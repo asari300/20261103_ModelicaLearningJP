@@ -495,14 +495,20 @@ def build(out):
     assert max(abs(e) for t, e in errors if t < 20.475) <= 0.005 + 1e-9
     assert max(abs(e) for t, e in errors if t >= 20.48) <= 0.01 + 1e-9 and abs(errors[-1][1]) <= 0.01
     dpt9_figure(out, errors)
-    for bad in (float('nan'), True, 670761.0, -671089.0):
+    for bad in (float('nan'), True, 670760.96, -273.01, -671089.0):
         try:
             encode_dpt9(bad)
         except ValueError:
             continue
         raise AssertionError(f'encode_dpt9 accepted {bad!r}')
-    top = encode_dpt9(670760.96)
-    assert top == bytes.fromhex('7fff') and decode_dpt9(top) == 670760.96   # 7FFF is "invalid" in the KNX rule; the codec has no such case
+    top = bytes.fromhex('7fff')                                          # 7FFF is "invalid data" in the KNX rule: the codec neither makes nor reads it
+    try:
+        decode_dpt9(top)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('decode_dpt9 accepted 0x7FFF')
+    assert encode_dpt9(670433.28) == bytes.fromhex('7ffe') and decode_dpt9(bytes.fromhex('7ffe')) == 670433.28
     by_t = {r[0]: r for r in dpt9}
     bits = struct.unpack('>I', struct.pack('>f', 21.5))[0]
     f32_step = struct.unpack('>f', struct.pack('>I', bits + 1))[0] - 21.5      # float32 spacing at 21.5 degC (2**-19)

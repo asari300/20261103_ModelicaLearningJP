@@ -4,7 +4,7 @@
 使い方: python3 src/Modelica/model_counts.py [package.mo]
 
 数える規則（Modelica 言語仕様 3.6 の 4.7 節の「未知数の数 = 方程式の数」を、字面で数える範囲に絞ったもの）:
-- 未知数: `parameter`・`constant`・`input` の付かない `Real`・`Boolean`・`Integer` の宣言（`der(x)` は x と別に数えない）
+- 未知数: `parameter`・`constant`・`input` の付かない（`output` は数える） `Real`・`Boolean`・`Integer` の宣言（`der(x)` は x と別に数えない）
 - 方程式: equation 節の `;` で区切った式。`when` は中の代入 1 本を 1 式と数える。`connect(...)` は別に集める
 - 接続の式: 接続集合（端子の集まり）の大きさ k ごとに k 本（電位の等号 k-1 本と flow の和 1 本、仕様 9.2 節）
 
@@ -57,7 +57,7 @@ def union_sets(connects):
 def count_model(body):
     """model の本体（宣言と equation 節）を数える。返り値は辞書。"""
     head, _, eq = re.sub(r'//[^\n]*', '', strip_annotation(body)).partition('equation\n')
-    unknowns = [m.group(3) for line in head.splitlines() if (m := DECL.match(line)) and (m.group(1) or '').strip() in ('', 'discrete')]
+    unknowns = [m.group(3) for line in head.splitlines() if (m := DECL.match(line)) and (m.group(1) or '').strip() in ('', 'discrete', 'output')]
     states = sorted(set(re.findall(r'der\((\w+)\)', eq)))
     fixed = [n for n in states if re.search(rf'\b{n}\b\s*\([^)]*fixed\s*=\s*true', head)]
     eq = re.sub(r'(?s)\bwhen\b.*?\bthen\b(.*?)\bend when\s*;', r'\1', eq)

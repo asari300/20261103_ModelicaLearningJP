@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S105 existing-code-fixes — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S105 existing-code-fixes">
+
+<section class="slide" id="S01">
+  <span class="tag">S105 · 2026-12-03 · 本編 第 4 波</span>
+  <h1>既存コードの後始末を「直す」</h1>
+  <p class="lead">所有者の判断（問い 6）。失敗する試験で再現してから直し、本文・演習・図解・ノートを直した後の事実に合わせた</p>
+  <div class="big">教材の数値の変更は無し。23 章は 55 行・<code>unsafe</code> 8・戻る場所 8 のまま</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">FMI 2.0.5</span>
+  <h1>後始末の規則（配布元の raw を読んだ）</h1>
+  <table>
+    <tr><th>状態</th><th><code>fmi2Terminate</code></th><th><code>fmi2FreeInstance</code></th></tr>
+    <tr><td>stepComplete・stepFailed</td><td>可</td><td>可</td></tr>
+    <tr><td><code>fmi2Error</code> の後</td><td>不可</td><td>可</td></tr>
+    <tr><td><code>fmi2Fatal</code> の後</td><td>不可</td><td>不可</td></tr>
+  </table>
+  <p>確認日 2026-12-03。<code>2_1_common_api.adoc</code> の 622〜628 行、<code>4_2_co-simulation_api.adoc</code> の状態表と終了の擬似コード</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">FMI の 3 件</span>
+  <h1>Python と Rust の後始末</h1>
+  <ul>
+    <li>Python <code>fmu_bridge.py</code>: <code>getReal</code> の直後に <code>terminate</code>。<code>fmi2Fatal</code>（status 4）の後は <code>freeInstance</code> も呼ばない。偽の FMU で 4 通り（モック）</li>
+    <li>Rust: <code>FATAL</code> の旗で <code>Drop</code> が free を飛ばす。出力が違うときも status は成功なので <code>terminate</code> してから戻る</li>
+    <li>Rust は手元では未コンパイル（<code>rustfmt</code> で構文だけ）。CI の <code>rust</code> ジョブで確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">そのほかを直した</span>
+  <h1>落ちる試験を先に書いた</h1>
+  <ul>
+    <li><code>model_counts.py</code>: <code>output</code> も未知数（<code>ThermalPlant</code> の <code>T</code>）。03 章の数は同じ</li>
+    <li><code>decode_dpt9</code>: <code>0x7FFF</code> を弾く。<code>encode_dpt9</code> は -273〜670433.28 ℃</li>
+    <li><code>modbus_loopback.py</code>: FC16 など長い要求に例外 01 を返す</li>
+    <li><code>build_ssp.py</code>: ZIP の時刻を 1980-01-01 に固定。同じ入力なら同じバイト</li>
+    <li><code>MockAnalogOutput</code>: <code>relinquish_default</code>。<code>verify_results.py</code> の docstring は 0.0924 K</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">直さない</span>
+  <h1>理由つきで残した件</h1>
+  <ul>
+    <li><code>estimate_gain</code> の符号: 雑音で負になる試行を例外にすると偏りが隠れる</li>
+    <li>start=output・end=input、<code>encode_int16</code> の置き場所: 仕様違反でなく設計の好み</li>
+    <li>hvac の SVG の <code>&lt;title&gt;</code>・目盛り: 図のバイトと決定性の試験が動く。別セッション</li>
+    <li>H05〜H09: 数値が変わる、または約束で触らない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>hvac の SVG に <code>&lt;title&gt;</code>・<code>&lt;desc&gt;</code>・目盛りを足すか</li>
+    <li><code>estimate_gain</code> の符号の検査</li>
+    <li>KNX 03.07.02 の本文を取得したら <code>0x7FFE</code> と -273 を確かめ直す</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

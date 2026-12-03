@@ -51,7 +51,7 @@
 </ol>
 <p>収まる最小の E が最も細かい刻みで、XKNX [103] と C++ の knx [104] も同じである。</p>
 <p>同じ値を表す符号は複数ある。20.0 ℃ は E = 0 の M = 2000（<code>0x07D0</code>）、E = 1 の M = 1000（<code>0x0BE8</code>）、E = 2 の M = 500（<code>0x11F4</code>）など 5 通りで、どれも 20.00 ℃ に戻る。<code>encode_dpt9</code> は最小の E を採るので <code>0x07D0</code> になる。</p>
-<p>範囲の端に無効値がある。型 9.xxx の <code>0x7FFF</code> は無効データに予約され、有効な最大は 670433.28 ℃（<code>0x7FFE</code>）になる [102]。<code>0x7FFF</code> は 670760.96 ℃（E = 15、M = 2047）に当たる。<code>encode_dpt9</code> はこれを受け入れて <code>0x7FFF</code> を返し、<code>decode_dpt9</code> も 670760.96 に戻す。室温には現れない範囲で、既存のコードは変えていない。9.001 の下限 -273 ℃ [103] も <code>encode_dpt9</code> は持たない。</p>
+<p>範囲の端に無効値がある。型 9.xxx の <code>0x7FFF</code> は無効データに予約され、有効な最大は 670433.28 ℃（<code>0x7FFE</code>）になる [102]。<code>0x7FFF</code> は 670760.96 ℃（E = 15、M = 2047）に当たる。<code>encode_dpt9</code> は -273〜670433.28 ℃ だけを受け付け [103]、<code>decode_dpt9</code> は <code>0x7FFF</code> を <code>ValueError</code> で弾く。</p>
 </section><section class="slide" id="slide-4" aria-label="数値例 1: 20・21・21.5 ℃ の符号"><h2>数値例 1: 20・21・21.5 ℃ の符号</h2><p>20.0 ℃ は <code>100 × 20 = 2000</code> で E = 0 に収まり、符号は <code>0x07D0</code>。21.0 ℃ は 2100 で E = 0 に収まらず、E = 1 で <code>2100 / 2 = 1050</code>。符号は <code>0x0800 + 0x041A = 0x0C1A</code>。-5.0 ℃ は M = -500 で、11 ビットでは <code>2048 - 500 = 1548 = 0x60C</code>、符号ビットを足して <code>0x860C</code>。</p>
 <table>
 <thead>

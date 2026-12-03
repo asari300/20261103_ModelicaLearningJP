@@ -115,9 +115,14 @@ def analyse(text):
         if r['kind'] == 'ffi' and r['event'].startswith('fmi2') and r['event'] != 'fmi2Instantiate':
             if not first <= r['line'] <= last:
                 raise AssertionError(f"{r['event']} is outside the unsafe block")
-    # 7. terminate is called only when everything before it succeeded: after the output check, once
-    if text.count('terminate(c)') != 1 or text.index('terminate(c)') < text.index('wrong output'):
-        raise AssertionError('terminate must be called once, after the output check')
+    # 7. terminate is called only when every status was OK: on the success path after the output check, and before the
+    # return of a failed output check (statuses OK); never on a `?` path (FMI 2.0.5: no fmi2Terminate after Error or Fatal)
+    wrong = text.index('wrong output')
+    if text.count('terminate(c)') != 2 or not text.index('terminate(c)') < wrong < text.rindex('terminate(c)'):
+        raise AssertionError('terminate must be called before the failed output check returns, and once after the check')
+    # 7b. after fmi2Fatal (status 4) the Instance does not call fmi2FreeInstance
+    if 'FATAL.store(true' not in text or not re.search(r'impl Drop for Instance \{[^\n]*if !FATAL\.load', text):
+        raise AssertionError('the Fatal flag no longer stops fmi2FreeInstance')
     # 8. status(): 0 (OK) and 1 (warning) pass, anything else is an Err
     if not re.search(r'fn status\(.*?if s<=1 && s>=0', text):
         raise AssertionError('status() changed')
@@ -201,7 +206,7 @@ def ownership_svg(path, rows, meta):
             p.append(f'<text x="{xu - 6}" y="{y}" font-size="12" font-weight="700" fill="#c1121f" {font}>U</text>')
     yb = ys[-1] + 34
     p.append(f'<text x="{xl}" y="{yb}" font-size="12" fill="#33475b" {font}>filled dot = owner made, hollow square = Drop runs; solid blue = Library, dashed red = Instance</text>')
-    p.append(f'<text x="{xl}" y="{yb + 18}" font-size="12" fill="#33475b" {font}>an early return (? or return Err) after row 5 drops Instance (1), then Library (2); terminate is skipped</text>')
+    p.append(f'<text x="{xl}" y="{yb + 18}" font-size="12" fill="#33475b" {font}>an early return (? or return Err) after row 5 drops Instance (1), then Library (2); no terminate on error</text>')
     p.append('</svg>')
     svgplot.Path(path).write_bytes(('\n'.join(p) + '\n').encode('utf-8'))
 

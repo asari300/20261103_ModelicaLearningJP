@@ -81,7 +81,7 @@ def check_fmu(path):
 
     OpenModelica 1.27 の CS の FMU は、既定で通信刻みの陽的オイラー法で進む（S012 の CI で、刻み 10 s の
     解析解との差 0.96 K がオイラー法の誤差と一致した）。そこで刻み 10 s ではオイラー法の漸化式と一致すること、
-    刻み 1 s では解析解に近づくこと（理論上の最大差は約 0.093 K）を確かめる。
+    刻み 1 s では解析解に近づくこと（理論上の最大差は約 0.0924 K）を確かめる。
     """
     from fmpy import simulate_fmu  # FMI の任意群の依存（requirements-fmi.txt）
     c, g, t_env, q, t0, t_eq = FMU_CASE
