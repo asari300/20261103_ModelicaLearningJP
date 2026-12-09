@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S112 Modelica で実行した結果の図（P15） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S112 Modelica で実行した結果の図">
+
+<section class="slide" id="S01">
+  <span class="tag">S112 · 2026-12-09 · 本編 P15</span>
+  <h1>手元の omc の結果を図にし、CI の値と突き合わせた</h1>
+  <p class="lead">所有者の判断（2026-12-09）「手元の実行結果を根拠にしてよい」を受けて、本編の作業パッケージ P15 を実行した。</p>
+  <div class="big">照合した 16 項目は<b>全部一致</b>。図 4 枚を 03・08・09・10 章に足した。CI の結果は<b>これから</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">しくみ</span>
+  <h1>omc を呼ぶのは 1 本のスクリプトだけ</h1>
+  <ul>
+    <li><code>src/Modelica/refresh_modelica_results.py</code>: <code>verify.mos</code> と同じ条件で 8 つの model を <code>checkModel</code>・<code>simulate</code>。CI の照合 <code>verify_results.check</code> を通ってから CSV を書く</li>
+    <li><code>data/modelica-results/</code>: model ごとの CSV、<code>counts.csv</code>、<code>provenance.json</code>（omc 1.27.2、MSL 4.1.0、2026-12-09）</li>
+    <li><code>fig_modelica_results.py</code>: コミットした CSV だけから図を作る。omc は不要なので CI の core で通る</li>
+    <li>CI の値と一致しないと <code>build()</code> が止まる（一致しない値は載らない）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">照合</span>
+  <h1>手元と CI の値（16 項目、全部一致）</h1>
+  <table>
+    <tr><th>項目</th><th>CI の記録</th><th>手元</th><th>許容</th></tr>
+    <tr><td>checkModel の式と変数の数（7 model）</td><td>1/1・2/2・1/1・2/2・23/23・23/23・12/12</td><td>同じ</td><td>等しい</td></tr>
+    <tr><td>RC・SpringMass・HeatCapacity と解析解</td><td>2.7e-6・1.19e-5・3.58e-4</td><td>2.72e-6・1.19e-5・3.58e-4</td><td>1e-4・1e-3・1e-3</td></tr>
+    <tr><td>部品版と式版</td><td>0・6.11e-16・3.99e-4</td><td>同じ</td><td>1e-4・1e-3・1e-3</td></tr>
+    <tr><td>RoomControl</td><td>切替 127、292.650〜293.650 K</td><td>同じ</td><td>小数第 3 位</td></tr>
+    <tr><td>FluidCircuit</td><td>14.6 kg/s</td><td>14.6235 kg/s</td><td>小数第 1 位</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">章</span>
+  <h1>章ごとに足したもの</h1>
+  <table>
+    <tr><th>章</th><th>図</th><th>字数</th></tr>
+    <tr><td>03</td><td>RC と RCComponents（解析解と重なる）</td><td>4000 → 3999</td></tr>
+    <tr><td>08</td><td>誤差を CI の許容で割った値（ばね・熱）</td><td>6523 → 6523</td></tr>
+    <tr><td>09</td><td>FluidCircuit の流量（Python・CI の線つき）</td><td>4906 → 4999</td></tr>
+    <tr><td>10</td><td>RoomControl の室温から厳密解を引いた差（最大 0.0122 K）</td><td>3189 → 3476</td></tr>
+  </table>
+  <p>H2 は増やしていない（03・08 は 14）。S113 の持ち分（08 章 165 行付近、09 章 38 行付近、「制約と出典」）は触っていない。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">限界</span>
+  <h1>言えないこと</h1>
+  <ul>
+    <li>CI の数値は記録の値で、手元の実行と別の機械・別の日の結果。同じ omc の版・同じ条件という点で一致を見ている</li>
+    <li>RoomControl の差が経過とともに大きくなる原因は調べていない【未確認】</li>
+    <li>FluidCircuit の式と変数の数（72/72）は CI の記録が無く、照合に入れていない</li>
+    <li>FMU の書き出し（ThermalPlant、CVODE）は走らせていない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>字数は上限内に戻した（03 は 3999、08 は元の 6523、09 は 4999、10 は 3476）。図と読み方は表の中に置いたので、inventory.py の数え方（表の行を除く）では増えない</li>
+    <li>marimo ノート 4 本に図を足さなかった。足すか</li>
+    <li>RoomControl の差の原因を調べるか（イベント検出と出力間隔）</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

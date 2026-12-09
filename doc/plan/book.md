@@ -275,7 +275,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 
 1. **数値は、コードの出力か CI の記録で確かめた値だけ。** 本文に書く計算値は、`src/Python/figures/fig_<topic>.py` が出力する値と同じ文字列で書く。モジュールに `CLAIMS`（本文に現れるべき文字列）を持たせ、試験 `tests/test_book_figures.py` が、その文字列が対象の章・演習に含まれることを確かめる。コードの数字を変えると、本文が古くなったことを試験が知らせる。
 2. **CI の値は転記と明示する。** `RECORDED = [(文字列, 記録の path, 出典の run ID)]` に書く。試験が、記録の path に文字列があることを確かめる（例: `doc/reports/STATUS.md:27` の `127`）。本文には run の ID か S 番号を添える。
-3. **外部ツールが要る結果**（OpenModelica・OpenFOAM・FMPy・Rumoca）は、CI の記録か既存の検証報告からだけ引く。手元で `omc` を実行して新しい数値を載せるのは、8 節の判断 1 が出てから。それまでは Python の独立した実装（「Python による同じ式の別実装」と明記）で図を作り、CI の数値とどれだけ違うかを書く。一致を前提にしない。
+3. **外部ツールが要る結果**（OpenModelica・OpenFOAM・FMPy・Rumoca）は、CI の記録か既存の検証報告からだけ引く。手元で `omc` を実行して新しい数値を載せるのは、8 節の判断 1 が出てから（2026-12-09 に「採る」と判断。P15、S112）。それまでは Python の独立した実装（「Python による同じ式の別実装」と明記）で図を作り、CI の数値とどれだけ違うかを書く。一致を前提にしない。
 4. **新しい事実**（規格・ライブラリ・版・物性値・URL）は、一次情報の本文を取得して確かめ、`[n] URL（確認日 YYYY-MM-DD UTC）` を `book/references.md` か `doc/research/sources-book.json`（統合役が作る）に載せる。検索の抜粋だけで書かない。取れなければ **【未確認】** と書き、断定しない。章の新しい文では「未確認」ではなく【未確認】の形にする。
 5. **図はコードから生成する。** 手で書いた座標や数値を SVG に入れない。置き場は `src/Python/figures/fig_<topic>.py`、出力は `data/<topic>/`（CSV と SVG を一緒に）。SVG の決まり: `viewBox` つき、`<title>` と `<desc>` つき、`<script>` なし、1 本 40 KB 以下、同じ入力で同じバイト列。SVG の文字は英数字と単位（既存の `data/basics/basics.svg` と同じ。日本語のフォントが無い環境で崩れない）で、日本語の説明は本文の下に書く。色だけで区別せず、線の種類も変える。本文には `![説明](…)` の説明文と、「何を見る図か」の文を書く。
 6. **既存の `data/` と `src/` は読むだけ**（`data/basics`・`data/hvac`・`data/fmi`・`data/thermal-native`、`src/Python/examples`・`controls`）。変える必要が出たら統合役に頼む（既存の試験が決定性を見ている: `tests/test_repro_capstone.py`、`tests/test_thermal_native_fmi.py`）。
@@ -308,7 +308,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 | P12 言語入門 | 2 | 02・03・04・06・07 章、演習 02・03・04・06・07 | なし（図は新規に作らない。計算は P6 のモジュールに依存しない） | 式の導出、方程式数の数え方、継承と置換の例の整理、MSL の部品の地図。スニペットの実行は、判断 1 の結果に従う | なし | 共通。スニペットの検査は 8 節の判断 1 | 大 |
 | P13 連成・CFD・SSP・Rust・Rumoca | 3 | 23・24・26・27 章、演習 23・24・26・27 | `fig_recorded_convergence.py` | CI の記録（run ID つき）を図にする、ZIP 構造のツリー、Rust の所有権の順序の図、Rumoca の解析解比較 | `data/recorded-convergence/` | 共通＋`RECORDED` が記録と一致 | 大 |
 | P14 調査系 | 3 | 18・19・34・35 章、演習 18・19・34・35 | `fig_sha256_example.py` | 一次情報の取得と【未確認】の整理、SHA-256 の実例、年表。事実の追加は一次 URL つき | `data/sha256-example/`（FMU が要る部分は取得済みのときだけ） | 共通＋追加した事実の全部に URL と確認日 | 大 |
-| P15 Modelica 側の結果図（条件つき） | 3 | 03・08・09・10 章に節を足す（P12・P6・P2・P1 の後に回す） | `fig_modelica_results.py` | 手元の `omc` の実行結果から図を作り、CI の数値と照合 | `data/modelica-results/` | 判断 1 が「採る」の場合だけ。CI の数値と一致しなければ載せない | 中 |
+| P15 Modelica 側の結果図（条件つき） | 3 | 03・08・09・10 章に節を足す（P12・P6・P2・P1 の後に回す） | `fig_modelica_results.py` | 手元の `omc` の実行結果から図を作り、CI の数値と照合 | `data/modelica-results/` | 判断 1 が「採る」の場合だけ。CI の数値と一致しなければ載せない **【完了（S112、2026-12-09）。手元の omc 1.27.2・MSL 4.1.0 の CSV を `data/modelica-results/` に置き、図 4 枚を 03・08・09・10 章の「期待結果と図の読み方」に足した。CI と照合した 16 項目は全部一致（一致しない値は build が止まる）。節は足さず（03・08 章は H2 が 14）、章の字数は 03 が 3999（±0）、08 が 6523（±0）、09 が 4999（+93）、10 が 3476（+287）で、03・08 は図と読み方を表の中に置いた。】** | 中 |
 
 「共通の完了条件」: (1) `python3 -m unittest tests.test_book_figures tests.test_book_shape tests.test_book_commands -v` が通る、(2) `python3 scripts/build_figures.py --check` が差分 0、(3) `.venv/bin/python scripts/validate_repository.py` が 0 errors、(4) `.venv/bin/python scripts/build_slides.py --source book/chapters --output <一時のフォルダ>` が通り、自分の章の H2 が 11〜14、(5) 型の最低の数（4 節）を満たす、(6) 引き継ぎのファイルを書く、(7) 本文の新しい文に `yomiyasu_lint.py` をかけた。
 
@@ -506,7 +506,7 @@ python3 doc/sessions/S047-book-plan/inventory.py --md
 
 | # | 判断 | 既定（判断が出るまで） | 影響するパッケージ |
 | --- | --- | --- | --- |
-| 1 | 手元の `omc`（1.27.2、MSL 4.0.0+maint.om）の実行結果を、CSV にして `data/` に置き、図と数値の根拠にしてよいか。CI は同じ 1.27.2 だが、MSL が `+maint.om` で、Buildings は 12.1.2 と CI の v12.1.0 と違う。採るなら「手元で実行した」と版を書き、CI の数値と一致するものだけを載せる | 採らない。P12 のスニペットは「未実行」のまま、P15 は動かさない | P12・P15（と P1・P2 の比較の強さ） |
+| 1 | 手元の `omc`（1.27.2、MSL 4.0.0+maint.om）の実行結果を、CSV にして `data/` に置き、図と数値の根拠にしてよいか。CI は同じ 1.27.2 だが、MSL が `+maint.om` で、Buildings は 12.1.2 と CI の v12.1.0 と違う。採るなら「手元で実行した」と版を書き、CI の数値と一致するものだけを載せる **【2026-12-09 に所有者が「採る」と判断。MSL は S104 で 4.1.0 に統一済み。P15 を S112 で実行（結果は下の P15 の行）】** | 採らない。P12 のスニペットは「未実行」のまま、P15 は動かさない（判断は「採る」に決まったので、この既定は使わない） | P12・P15（と P1・P2 の比較の強さ） |
 | 2 | 演習 13 の問い（「二つ」と解答の 3 項目）、13 章の「モデルの所有境界」（S042 の積み残し） | P10 が演習 13 を「三つ」に直して解答に合わせる案を出し、親が確認 | P10 |
 | 3 | 「契約」という語（06・26・28〜33 章）を残すか | 残す。型の定型文「矢印は契約上…」は無くす | P4・P7・P13 |
 | 4 | 文体: 01〜10 章は敬体、11〜36 章は常体。章をまたいで揃えるか | 揃えない。書き直す章がいまの文体を保つ | 全員 |

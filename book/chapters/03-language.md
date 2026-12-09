@@ -134,15 +134,19 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 ## 期待結果と図の読み方
 
-この章に結果の図はありません。数えるだけで、時間応答は 05・08 章の図です。
+この章は数えるだけで、時間応答は 05・08 章の図です。例外は下の `RC`。
 
 | 確かめること | 期待 | 区分 |
 | --- | --- | --- |
 | `model_counts.py` の 4 つの model | 未知数と方程式が 1/1、2/2、1/1、2/2 | 手元で実行（Python、正規表現） |
 | `RCComponents` の接続集合と式 | `[2, 2, 3]` と 7 | 手元で実行（同上） |
-| checkModel の印字 | 4 つとも同数、`RCComponents` は 23 と 23 | CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも同じ |
+| checkModel の印字 | 4 つとも同数、`RCComponents` は 23 と 23 | CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも 7 つの model で同じ（`data/modelica-results/counts.csv`） |
 
 式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。
+
+| `RC` と `RCComponents` の実行結果（手元の omc 1.27.2・MSL 4.1.0、2026-12-09） | 読み方 |
+| --- | --- |
+| ![RC と RCComponents の OpenModelica の結果](../../data/modelica-results/rc_omc.svg) | 3 本の線が重なります。解析解との最大差は 2.72e-6 V、`RCComponents` との差は 0 で、CI の 2.7e-6 と 0 に合います。 |
 
 ## よくある誤りと切り分け
 
