@@ -1,6 +1,6 @@
 {
-  "git_base": "9d924cc7416c408c254e1c5c9498f1eb6a947b95",
-  "created_utc": "2026-12-09T12:45:34.671089+00:00",
+  "git_base": "45c0cce0eaf0460710b36a520ea9612a0c0cdf6b",
+  "created_utc": "2026-12-09T22:05:23.181734+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 38077,
-      "sha256": "1f7bce4917dc3079aa768fea81298b5df7ef61ebc4c212cb11912be516a1e431"
+      "size": 44722,
+      "sha256": "269e44b1bdecceff477b3bdc3c37efaf40866030fc50482eb2d0225c14f35be6"
     },
     {
       "path": ".gitignore",
@@ -374,8 +374,8 @@
     },
     {
       "path": "book/chapters/17-other-domains.md",
-      "size": 13491,
-      "sha256": "1387424afc8ee453c447a1cc700cec508c710b0c939aa3521dfc8dcce8f1f23a"
+      "size": 14907,
+      "sha256": "4efde4a1dadf319d9cfe71378779f79e6f90ee7bbf0c056922c1882384d59f19"
     },
     {
       "path": "book/chapters/18-fossee.md",
@@ -2339,8 +2339,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 121741,
-      "sha256": "e22c16ceab338ac28bbb80d8c44a8c5f3ad125fdc808d29cb9af6533708e9c71"
+      "size": 122270,
+      "sha256": "6864dee867b0cc24f5a900141b288f8ec1e55872126f4d61e248d441c43d7025"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2473,6 +2473,11 @@
       "sha256": "25939c0de29204c52465b2b62a7cf7340a601b4e7eee4131780060dc9f5699fd"
     },
     {
+      "path": "doc/research/libraries-2026-12-10.md",
+      "size": 19516,
+      "sha256": "816d28fc537466f542f3369b19a0fb9d0afebe909ed499fc45d9f73ebec31910"
+    },
+    {
       "path": "doc/research/library-upgrade-check-2026-12-09.md",
       "size": 16013,
       "sha256": "6ac2879db8ed7003b7889f2d6fbf56baec9193c7ecd007b574511677003b7a1b"
@@ -2514,8 +2519,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 80496,
-      "sha256": "60f761945063b6b3e456122ccf1aebe3e1a551558045257fc867e33998a30b95"
+      "size": 81520,
+      "sha256": "d7c72aec7c0205844776cbcf648a0157e1c4fdfb7b158ad0bafd6b7b2579e432"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3653,6 +3658,16 @@
       "sha256": "cb1971bd206a8e7f4c0148de5c62564e874ef59a83f6e89ac58c796c6fc8b385"
     },
     {
+      "path": "doc/sessions/S117-remaining-libraries/slides.html",
+      "size": 4172,
+      "sha256": "db47c50f042fa8ced0b7505fbb9c015f28e5114de9d600e0bffde9a829bc0a6a"
+    },
+    {
+      "path": "doc/sessions/S117-remaining-libraries/\u89e3\u8aac\u66f8.md",
+      "size": 7194,
+      "sha256": "bf0be938a62fff0714b31e2658e1bf49ff97b69f17b70d985f3bec6666eaf587"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4508,6 +4523,11 @@
       "sha256": "05ed1a0cbb518bf7ce76f59056d417f8fe300d930bf8f0c062e0f9bb33326b5c"
     },
     {
+      "path": "log/work/2026-12-10-s117-remaining-libraries.md",
+      "size": 2986,
+      "sha256": "4457abfeda3652b46194d954fb8532f9218819620034db4a4f037ad2ca4a9730"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4719,8 +4739,8 @@
     },
     {
       "path": "slides/chapters/17-other-domains.html",
-      "size": 21943,
-      "sha256": "08772e3fbbcc8c0086fd5722593f346f35ffd87d39ab6a3695845308e5e5376a"
+      "size": 23529,
+      "sha256": "0d94f0c77bbc6e26a4e099d300a151a797e6f222722e6261edb6de8b6bf38a5d"
     },
     {
       "path": "slides/chapters/18-fossee.html",
@@ -4974,8 +4994,8 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 12233,
-      "sha256": "cbd8e0ea9a8f178e5c4d854767189abee8fea626adb4c1c66b52c58bf7065382"
+      "size": 15966,
+      "sha256": "217f4a802e3eaf37361485b7417a33162e2609eaf41fd8f71de9ac0ab5a2c313"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
@@ -4998,14 +5018,29 @@
       "sha256": "e4b46dd2c2db84b77c6e75dbd28175a1e26e271cb7da8c84260a0b9116f59518"
     },
     {
+      "path": "src/Modelica/external/verify-clara.mos",
+      "size": 2425,
+      "sha256": "b65027e0f0f7ece9c13f9aebb3d102713a937702f45eaf03f4b3e2d00e9b7bb4"
+    },
+    {
       "path": "src/Modelica/external/verify-ibpsa.mos",
       "size": 895,
       "sha256": "52f9b595d18405b1cfcc2e0f2a73b88a2e2f18bf9c9445661f24b10a8190c45f"
     },
     {
+      "path": "src/Modelica/external/verify-omchemsim.mos",
+      "size": 1025,
+      "sha256": "ded4550a13bc851c4c238cc6d11463dd8b04bee32fe5ca9d8ef782df33304df8"
+    },
+    {
       "path": "src/Modelica/external/verify-powersystems.mos",
       "size": 1005,
       "sha256": "2f199bfa5d0564097c2efac318e31309386e550f30ae45ccc42438bba3bc323f"
+    },
+    {
+      "path": "src/Modelica/external/verify-virtualfcs.mos",
+      "size": 1272,
+      "sha256": "451e6e7e16bd0d3716bcbcdd311dc6e59392112ab164220b58df4c094597c715"
     },
     {
       "path": "src/Modelica/external/verify_aixlib.py",
@@ -5023,14 +5058,29 @@
       "sha256": "96fa36392fbf97c9f71ca56b528faa34eab1f56738365cec14f47a0131b561c6"
     },
     {
+      "path": "src/Modelica/external/verify_clara.py",
+      "size": 7856,
+      "sha256": "639063160c38ecefd5df78fcf07f9708fd55ed56339abb2ac3ecf7a2f725bb34"
+    },
+    {
       "path": "src/Modelica/external/verify_ibpsa.py",
       "size": 6249,
       "sha256": "2130fed4cfd8af87a2c81c1729471639206c6a0ee5a320a0eae0be469244d6a1"
     },
     {
+      "path": "src/Modelica/external/verify_omchemsim.py",
+      "size": 8414,
+      "sha256": "905ab0e9a3b1aa0c6fabecd007e71feeed23a10130cf0cfdf3dab8851b457b15"
+    },
+    {
       "path": "src/Modelica/external/verify_powersystems.py",
       "size": 5201,
       "sha256": "7576257a4061449040d7b55745f59a6cb58f14d52555976a1665c57f16898f6d"
+    },
+    {
+      "path": "src/Modelica/external/verify_virtualfcs.py",
+      "size": 6659,
+      "sha256": "3be0e01bcc5c0c64dbab55ab692dc434c0469f49744bac0f8a959deb4ac38844"
     },
     {
       "path": "src/Modelica/model_counts.py",
@@ -5908,6 +5958,11 @@
       "sha256": "f7747abf93627c89043f919b4ebbfa0db648ff32f9bd8db78e959dabb77f8cb5"
     },
     {
+      "path": "tests/test_modelica_clara_omchemsim_virtualfcs_check.py",
+      "size": 13300,
+      "sha256": "f411f6f9129b18769e55ad15aee530e54b590e8c97b946f5268524e17a69abac"
+    },
+    {
       "path": "tests/test_modelica_ibpsa_aixlib_check.py",
       "size": 6968,
       "sha256": "ac34138ee96303e0f76871242518dc416a657fbf2db5f977643d9f486cb61206"
@@ -6034,8 +6089,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1858,
-      "sha256": "b9ac1473cac39725c96af94390aacb0269783eb7da48f0c7eee8d25192ee9ba7"
+      "size": 1915,
+      "sha256": "c1ae8b3f5ca2a47f0c4d1c9734fc696a6ef38936618e748a8f875bb6cbc0aeb3"
     }
   ]
 }
