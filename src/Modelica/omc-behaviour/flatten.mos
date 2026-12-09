@@ -1,0 +1,6 @@
+// S116 項目 2: 04 章の 23 と 12 の式を、omc の flatten（instantiateModel）の出力と 1 本ずつ突き合わせる。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/flatten.mos`。MSL は 4.1.0 だけを読む。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("src/Modelica/ModelicaLearningJP/package.mo"); getErrorString();
+instantiateModel(ModelicaLearningJP.RCComponents); getErrorString();
+instantiateModel(ModelicaLearningJP.HeatCapacityComponents); getErrorString();

@@ -67,7 +67,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 ```
 
-Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも実行でき、86400 秒で切替 127 回、10000 秒以降で 115 回、帯 292.650〜293.650 K を再現しました。CI の S012（`ci.yml` のコメントのラベル）は STATUS に帯と切替 127 回だけを記録し、run ID と時間窓は書いていません。手元の 86400 秒と同じ窓かは【未確認】です。
+Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも実行でき、86400 秒で切替 127 回、10000 秒以降で 115 回、帯 292.650〜293.650 K を再現しました。CI のログ（run 48304977822）も、同じ 86400 秒の実行で、10000 秒以降の帯と切替 127 回を印字しています。
 
 ## 期待結果と図の読み方
 
@@ -85,7 +85,7 @@ Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも
 
 ![OpenModelica の室温から Python の厳密解を引いた差](../../data/modelica-results/room_omc_minus_exact.svg)
 
-縦軸は、手元の omc 1.27.2・MSL 4.1.0（2026-12-09 に実行）の `RoomControl`（172.8 s ごとの出力）の室温から、上の Python の厳密解を引いた差（K）です。差は 1 日の終わりに近いほど大きく、最大は 0.0122 K でした。切替は 127 回、10000 秒以降は 292.650〜293.650 K で、CI の記録（S012）と同じです。差の原因は調べておらず【未確認】です。
+縦軸は、手元の omc 1.27.2・MSL 4.1.0（2026-12-09 に実行）の `RoomControl`（172.8 s ごとの出力）の室温から、上の Python の厳密解を引いた差（K）です。差は 1 日の終わりに近いほど大きく、最大は 0.0122 K でした。切替は 127 回、10000 秒以降は 292.650〜293.650 K で、CI の記録（S012）と同じです。差の原因は DASSL の許容誤差 1e-6 で、1e-10 にすると最大 5.2e-6 K でした（手元で実行、2026-12-10）。
 
 ## よくある誤りと切り分け
 
@@ -113,7 +113,7 @@ Modelica の `RoomControl` は OpenModelica 1.27.2 と MSL 4.1.0 で手元でも
 
 - 確認日: 2026-11-26。
 - 室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。
-- Python の図はイベント間を解析解で進める。Modelica の `RoomControl` は手元の OpenModelica 1.27.2 と MSL 4.1.0 でも実行し、127 回と帯を再現した。CI の記録との時間窓の一致は【未確認】。STATUS に S012 の表記と時間窓は無い。
+- Python の図はイベント間を解析解で進める。Modelica の `RoomControl` は手元の OpenModelica 1.27.2 と MSL 4.1.0 でも実行し、127 回と帯を再現した。CI のログ（run 48304977822）も同じ 86400 秒・10000 秒以降の窓。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-11-26）。
 
 [//]: # (chapter-type: v2)

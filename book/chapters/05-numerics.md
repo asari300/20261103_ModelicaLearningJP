@@ -90,7 +90,7 @@ dt = 0.02 s なら、`basics.py` の `simulate` は 251 行（t = 0〜5 s）の�
 
 同じ RC を `src/Modelica/ModelicaLearningJP/package.mo` の `RC` として、CI の openmodelica ジョブが OpenModelica 1.27.2 で 5 s 実行し、解析解との最大差を 2.72e-6 V と記録しました（S012、run 42459071712）。これは**記録済みの値（CI）** です。
 
-Euler の dt = 0.02 s の 0.00371 V は、その約 1400 倍です。誤差の大きさは方程式ではなく、積分の方法と刻み・許容誤差で決まります。CI の記録に、ソルバ名と許容誤差は残っていません【未確認】。この章の Python の Euler は OpenModelica の既定の積分法の代わりではありません。
+Euler の dt = 0.02 s の 0.00371 V は、その約 1400 倍です。誤差の大きさは方程式ではなく、積分の方法と刻み・許容誤差で決まります。CI のログは dassl と 1e-6 を印字しました（run 48304977822）。この章の Python の Euler は OpenModelica の既定の積分法の代わりではありません。
 
 ## 実行
 
@@ -141,7 +141,7 @@ python3 scripts/build_figures.py --check
 
 - 確認日: 2026-12-02。Python 3.12.3 で実行（手元）。
 - 理想化: R = C = V = 1 の RC と `der(x)=-1000*x` の 2 つだけ。非線形の方程式、可変刻みのソルバ、イベントを含む系の誤差は扱いません。数値はこの設定の値で、他のモデルへの精度保証ではありません。
-- 【未確認】: CI の RC の 2.72e-6 V を得た積分法と許容誤差は記録に無い。OpenModelica の既定の積分法の版ごとの違い（利用者の手引きは「既定は auto で、DASSL は 1.27 までの既定」と読める記述があるが、1.27.2 の既定は確かめていない）。
+- 手元で実行（omc 1.27.2、2026-12-10）: 既定は dassl・1e-6。`auto` は受け付けず、手引きの「既定は auto」がどの版からかは【未確認】。
 - [181] [Modelica 仕様 3.6: Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-09。8 章冒頭の式の定義と、式の間に順序が無いこと。本文を取得）。
 - [44] [Euler method（Wikipedia）](https://en.wikipedia.org/wiki/Euler_method)（確認日 2026-12-03。局所誤差が h の 2 乗、大域誤差が h に比例し 1 次の方法であること。試験方程式の安定領域は |z+1| ≤ 1（z = hk）。ページは非厳密不等号で、本文の `|g|<1` は減衰する側。本文を取得）。
 - [45] [Stiff equation（Wikipedia）](https://en.wikipedia.org/wiki/Stiff_equation)（確認日 2026-12-03。「剛性の方程式は陽解法が効かない問題」、陰 Euler だけが効率よく扱えること。本文を取得）。

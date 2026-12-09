@@ -196,7 +196,7 @@
 <p>剛性は、時間尺度が離れた状態が同居し、陽解法の刻みが安定性だけで制限される状況です。固有値が -1 と -1000 なら、遅い方（1 s）だけを見れば dt = 0.02 s で誤差は 0.00371 V、5 s に 250 ステップで足ります。しかし速い方が <code>dt&lt;0.002</code> s を要求し、5 s に 2500 ステップより多くかかります。dt = 0.02 s では増幅率が -19 になり発散します。陰 Euler（<code>x_next=x+dt*(-1000*x_next)</code>）の増幅率は <code>1/(1+1000*dt)</code> で、dt = 0.02 s でも 0.0476 に減ります。剛性の方程式では陰解法が使われます [45]。</p>
 <p>相対許容誤差と絶対許容誤差は、可変刻みのソルバが局所誤差を制御する尺度で、全体誤差の保証値ではありません。この章の固定刻み Euler はその許容誤差の実験ではありません。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 3: Modelica の結果との比較"><h2>数値例 3: Modelica の結果との比較</h2><p>同じ RC を <code>src/Modelica/ModelicaLearningJP/package.mo</code> の <code>RC</code> として、CI の openmodelica ジョブが OpenModelica 1.27.2 で 5 s 実行し、解析解との最大差を 2.72e-6 V と記録しました（S012、run 42459071712）。これは<strong>記録済みの値（CI）</strong> です。</p>
-<p>Euler の dt = 0.02 s の 0.00371 V は、その約 1400 倍です。誤差の大きさは方程式ではなく、積分の方法と刻み・許容誤差で決まります。CI の記録に、ソルバ名と許容誤差は残っていません【未確認】。この章の Python の Euler は OpenModelica の既定の積分法の代わりではありません。</p>
+<p>Euler の dt = 0.02 s の 0.00371 V は、その約 1400 倍です。誤差の大きさは方程式ではなく、積分の方法と刻み・許容誤差で決まります。CI のログは dassl と 1e-6 を印字しました（run 48304977822）。この章の Python の Euler は OpenModelica の既定の積分法の代わりではありません。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/examples/basics.py
 python3 src/Python/figures/fig_numerics.py
 python3 scripts/build_figures.py --check
@@ -225,7 +225,7 @@ python3 scripts/build_figures.py --check
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Python 3.12.3 で実行（手元）。</li>
 <li>理想化: R = C = V = 1 の RC と <code>der(x)=-1000*x</code> の 2 つだけ。非線形の方程式、可変刻みのソルバ、イベントを含む系の誤差は扱いません。数値はこの設定の値で、他のモデルへの精度保証ではありません。</li>
-<li>【未確認】: CI の RC の 2.72e-6 V を得た積分法と許容誤差は記録に無い。OpenModelica の既定の積分法の版ごとの違い（利用者の手引きは「既定は auto で、DASSL は 1.27 までの既定」と読める記述があるが、1.27.2 の既定は確かめていない）。</li>
+<li>手元で実行（omc 1.27.2、2026-12-10）: 既定は dassl・1e-6。<code>auto</code> は受け付けず、手引きの「既定は auto」がどの版からかは【未確認】。</li>
 <li>[181] <a href="https://specification.modelica.org/maint/3.6/equations.html">Modelica 仕様 3.6: Equations</a>（確認日 2026-12-09。8 章冒頭の式の定義と、式の間に順序が無いこと。本文を取得）。</li>
 <li>[44] <a href="https://en.wikipedia.org/wiki/Euler_method">Euler method（Wikipedia）</a>（確認日 2026-12-03。局所誤差が h の 2 乗、大域誤差が h に比例し 1 次の方法であること。試験方程式の安定領域は |z+1| ≤ 1（z = hk）。ページは非厳密不等号で、本文の <code>|g|&lt;1</code> は減衰する側。本文を取得）。</li>
 <li>[45] <a href="https://en.wikipedia.org/wiki/Stiff_equation">Stiff equation（Wikipedia）</a>（確認日 2026-12-03。「剛性の方程式は陽解法が効かない問題」、陰 Euler だけが効率よく扱えること。本文を取得）。</li>
