@@ -1,6 +1,6 @@
 {
-  "git_base": "0266658939e75618cd058e9012d663fa045b65bf",
-  "created_utc": "2026-12-09T12:04:02.283237+00:00",
+  "git_base": "ab61607324d2a9131b1a9708510b4c859fa4d95a",
+  "created_utc": "2026-12-09T12:21:29.818574+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2259,8 +2259,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 119169,
-      "sha256": "97046df51152916a8f242b505c3305077041c0f8e57d732a4b22f9a0dda42899"
+      "size": 119742,
+      "sha256": "7cade7bfde9c2865e49f0ca8a08d9f20616c8f599ebeee9d557ad5c4c1f6a063"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2384,8 +2384,13 @@
     },
     {
       "path": "doc/research/libraries-2026-12-09.md",
-      "size": 9396,
-      "sha256": "8e670b2ad8214b08afbd980a0c3d2bd193ef67d32fda8dd0eb48891ae90c7de9"
+      "size": 9952,
+      "sha256": "25939c0de29204c52465b2b62a7cf7340a601b4e7eee4131780060dc9f5699fd"
+    },
+    {
+      "path": "doc/research/library-upgrade-check-2026-12-09.md",
+      "size": 16013,
+      "sha256": "6ac2879db8ed7003b7889f2d6fbf56baec9193c7ecd007b574511677003b7a1b"
     },
     {
       "path": "doc/research/research-followup.md",
@@ -2424,8 +2429,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 76642,
-      "sha256": "bcbc99fef4c0530a1bea173f762eddad57f620af541f5e92c143ce3f7c1ff1e5"
+      "size": 77628,
+      "sha256": "6081a50d65ae5c80a34e928f45d9058976aea4cae3dd5ab26631b0c492e9b220"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3523,6 +3528,16 @@
       "sha256": "279849e6e2ea8d21605d485c69d83c30d9ad9f6b1b94a24edec99a6e89505fe5"
     },
     {
+      "path": "doc/sessions/S114-library-upgrade-check/slides.html",
+      "size": 4112,
+      "sha256": "f9f5e0a61f8f2445313e0f0da825c5e2e71deffaf75e77bd5f2038c9311ca9c6"
+    },
+    {
+      "path": "doc/sessions/S114-library-upgrade-check/\u89e3\u8aac\u66f8.md",
+      "size": 4852,
+      "sha256": "a8b788a2b8529135bcfbef0ab41e69d9b581c2f943262468abcd7a78da9ee1f9"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4358,6 +4373,11 @@
       "sha256": "299502da0c48a39c9bc09724b4e2ad07476568fbd421cbd2821a4bb42b740280"
     },
     {
+      "path": "log/work/2026-12-09-s114-library-upgrade-check.md",
+      "size": 3883,
+      "sha256": "0a0b7853b89217c658e8d992113937d3ecb26eb05f911f26cbf03e8dcaf6f8b5"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4824,8 +4844,8 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 11913,
-      "sha256": "144299c39fb0325d188c869bc39c701fa9f85f904c33ce118b45a7fb8704fc61"
+      "size": 12233,
+      "sha256": "cbd8e0ea9a8f178e5c4d854767189abee8fea626adb4c1c66b52c58bf7065382"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
