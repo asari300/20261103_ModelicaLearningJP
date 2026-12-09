@@ -80,3 +80,7 @@ Error: Failed to load package VCLib () using MODELICAPATH ....
 ## 6. CI
 
 `ibpsa-aixlib` ジョブ（20 分）に、取得・commit の照合・実行・検証の step を Chemical と PowerSystems の分だけ足した。取得は commit で固定し、`actions/cache` のキーに commit を入れる（IBPSA と同じ）。VCLib は足さない。
+
+## 7. 追記（S114、2026-12-09）: 新しい版に上げられるか
+
+Chemical・PowerSystems とも、v2.0.0 より新しい候補（Chemical は `master` の 2.0.1 と `Branch_21818556` の 2.0.2、PowerSystems は `master` の 2.1.0）で、上の同じ例・同じ検証が手元でそのまま通った。assertion 警告 2 件は Chemical の新版でも消えない。CI の固定は変えていない。候補・変更点・比較表・適用するならの差分は [library-upgrade-check-2026-12-09.md](library-upgrade-check-2026-12-09.md)。
