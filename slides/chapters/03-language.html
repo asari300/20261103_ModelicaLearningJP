@@ -98,7 +98,7 @@
 <li><code>C*der(v)=(V-v)/R;</code> は左右が等しいという関係で、代入ではありません。<code>der(v)</code> は v の時間微分です。</li>
 <li>左辺は F×V/s = C/s = A、右辺は V/Ω = A で、両辺とも A です。</li>
 <li>単位は <code>unit=&quot;V&quot;</code> の属性か、<code>SI.HeatCapacity</code>（J/K）のような型で書きます。手元の MSL の <code>Units.mo</code> では、<code>Temperature</code> は単位 K・下限 0 の <code>Real</code> の型です。</li>
-<li><code>annotation(...)</code> は停止時刻（<code>experiment(StopTime=5)</code>）や使う MSL の版（<code>uses</code>）をツールに伝える欄で、式ではありません。仕様の注釈の章は読んでおらず【未確認】です。</li>
+<li><code>annotation(...)</code> は停止時刻（<code>experiment(StopTime=5)</code>）や使う MSL の版（<code>uses</code>）をツールに伝える欄で、式ではありません [307]。</li>
 </ol>
 </section><section class="slide" id="slide-4" aria-label="equation と algorithm"><h2>equation と algorithm</h2><p><code>equation</code> 節の式は順序のない同時に成り立つ関係です [181]。<code>algorithm</code> 節は <code>:=</code> の代入を書いた順に実行します [183]。次は説明用で、<code>package.mo</code> に無く、このスニペットは実行していません。</p>
 <pre><code class="language-modelica">function twice
@@ -109,7 +109,7 @@ algorithm
 end twice;
 </code></pre>
 <p>model の <code>equation</code> に <code>y=twice(x);</code> と書けば 1 本の方程式で、<code>twice</code> の中の代入は数えません。両者を混ぜて因果の向きを勝手に決めないことが大切です。</p>
-</section><section class="slide" id="slide-5" aria-label="初期値: start・fixed・initial equation"><h2>初期値: start・fixed・initial equation</h2><p><code>Real v(unit=&quot;V&quot;, start=0, fixed=true)</code> は、<code>fixed=true</code> で <code>start</code> の値が初期条件になります。付かない <code>start</code> は初期化の計算の目安です [181]。<code>fixed</code> の既定は確かめておらず【未確認】です。</p>
+</section><section class="slide" id="slide-5" aria-label="初期値: start・fixed・initial equation"><h2>初期値: start・fixed・initial equation</h2><p><code>Real v(unit=&quot;V&quot;, start=0, fixed=true)</code> は、<code>fixed=true</code> で <code>start</code> の値が初期条件になります。付かない <code>start</code> は初期化の計算の目安で、<code>fixed</code> の既定は parameter が true、ほかは false です [181]。</p>
 <p><code>der</code> を付けた変数（状態）の数だけ初期条件が要り、<code>RC</code> は 1、<code>SpringMass</code> は 2 です。離散変数 <code>heater</code> には、<code>RoomControl</code> が <code>when</code> の <code>initial()</code> で最初の値を与えます。<code>initial equation</code> 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。</p>
 </section><section class="slide" id="slide-6" aria-label="未知数と方程式の数え方"><h2>未知数と方程式の数え方</h2><p>次の 3 つで数えます。</p>
 <ol>
@@ -241,11 +241,12 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。</li>
 <li>範囲: 数え方は字面の規則で、配列・<code>for</code>・<code>if</code> 方程式・<code>initial equation</code> は扱いません。</li>
-<li>【未確認】: <code>fixed</code> の既定、注釈の節。12-03 までは「要求した 4.0.0 の代わりに 4.1.0 を使う」と印字された。<code>SI</code> の型は手元の 4.0.0+maint.om の <code>Units.mo</code> を読み、3 型は v4.1.0 と同一です。</li>
+<li>12-03 までは「要求した 4.0.0 の代わりに 4.1.0 を使う」と印字された。<code>SI</code> の型は手元の 4.0.0+maint.om の <code>Units.mo</code> を読み、3 型は v4.1.0 と同一です。</li>
 <li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02）。</li>
 <li>[180] <a href="https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html">Classes, Predefined Types, and Declarations</a>（2026-12-02 UTC。4.6 の特殊クラス、4.4 の parameter、4.7 の balanced。要約モデル経由）。</li>
 <li>[181] <a href="https://specification.modelica.org/maint/3.6/equations.html">Equations</a>（同。8 章の式に順序が無いこと、8.6 の初期化）。</li>
 <li>[182] <a href="https://specification.modelica.org/maint/3.6/connectors-and-connections.html">Connectors and Connections</a>（同。9.2 の接続の式）。</li>
 <li>[183] <a href="https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html">Statements and Algorithm Sections</a>（同。11 章の algorithm は書いた順に実行）。</li>
+<li>[307] 仕様 18.4・18.8（12-09。本文）。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="02-environment.html">前の章</a> <a href="04-acausal.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -164,11 +164,11 @@ python3 -m unittest tests.test_ch06_package_structure -v
 ## 制約と出典
 
 - 確認日: 2026-12-02。MSL は手元の 4.0.0+maint.om を読み、配布元の v4.0.0 は要旨のみ。v4.1.0 も同じ（全文、12-03）。
-- 【未確認】: `inner`・`outer`（`FluidCircuit` の `inner ... system`）。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-12-02）。
 - [200] [Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（同。7.1 extends、7.2.6 final、7.3 redeclare・constrainedby。要約モデル経由）。
 - [201] [Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（同。4.6 block、4.4.2 partial。要約モデル経由）。
 - [202] [Packages](https://specification.modelica.org/maint/3.6/packages.html)（同。13.4.1 package.mo・package.order、13.4.3 within。要約モデル経由）。
 - [203] Modelica Standard Library v4.0.0（同。raw の本文を要約モデル経由で確認）: https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/ の `Fluid/`・`Blocks/`。
+- [308] 仕様 5.4（2026-12-09。本文）。`outer` は最も近い同名の `inner` を指す。
 
 [//]: # (chapter-type: v2)

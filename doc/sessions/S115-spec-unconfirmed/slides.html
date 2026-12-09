@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S115 仕様の本文で解ける【未確認】を解く — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S115 仕様の本文で解ける【未確認】を解く">
+
+<section class="slide" id="S01">
+  <span class="tag">S115 · 2026-12-09 · 本編 第 4 波</span>
+  <h1>仕様の本文で解ける【未確認】を解く</h1>
+  <p class="lead">02〜07 章に残る【未確認】のうち、Modelica 言語仕様 3.6 に答えがあるものを本文で確かめた</p>
+  <div class="big">解けたのは 3 件。<b>03 章 2 件・06 章 1 件</b>。字数は増やしていない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S113 が取得した仕様 8 章（[181]）の本文で、03 章の <code>fixed</code> の既定を確かめる</li>
+    <li>02〜07 章と演習の【未確認】を洗い、仕様に答えがあるものだけを同じやり方で解く</li>
+    <li>ツールの挙動・環境の事情は触らず、一覧にして残す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>解いた 3 件</h1>
+  <table class="compact">
+    <tr><th>章</th><th>以前の【未確認】</th><th>仕様の文言</th><th>出典</th></tr>
+    <tr><td>03</td><td><code>fixed</code> の既定</td><td>8.6: parameter は true、ほかは false</td><td>[181]</td></tr>
+    <tr><td>03</td><td>注釈の節</td><td>18.4 experiment の StopTime、18.8 uses の版</td><td>[307] 新</td></tr>
+    <tr><td>06</td><td><code>inner</code>・<code>outer</code></td><td>5.4: outer は最も近い同名の inner を指す</td><td>[308] 新</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>洗った【未確認】の分け方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="02〜07 章の未確認を、仕様に答えがあるものと、ツールや環境の事情のものに分ける図">
+    <rect class="svg-box-accent" x="30" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="115" y="136" text-anchor="middle">02〜07 章の【未確認】</text>
+    <line class="svg-line" x1="200" y1="115" x2="320" y2="60"/>
+    <line class="svg-line" x1="200" y1="150" x2="320" y2="200"/>
+    <rect class="svg-box" x="320" y="30" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="440" y="66" text-anchor="middle">仕様に答えがある 3 件</text>
+    <rect class="svg-box" x="320" y="170" width="240" height="60" rx="10"/>
+    <text class="svg-text-b" x="440" y="206" text-anchor="middle">ツール・環境の事情</text>
+    <line class="svg-line" x1="560" y1="60" x2="620" y2="60"/>
+    <rect class="svg-box-accent" x="620" y="30" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="700" y="66" text-anchor="middle">事実と番号に直す</text>
+    <line class="svg-line" x1="560" y1="200" x2="620" y2="200"/>
+    <rect class="svg-box" x="620" y="170" width="160" height="60" rx="10"/>
+    <text class="svg-text-b" x="700" y="206" text-anchor="middle">触らず一覧に</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_references_status tests.test_book_shape
+python3 doc/sessions/S047-book-plan/inventory.py --md
+.venv/bin/python scripts/build_slides.py
+.venv/bin/python scripts/validate_all.py
+.venv/bin/python scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">解いた【未確認】</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">新しい出典 [307]・[308]</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">字数の上限超え</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>演習 03 の問 4（初期条件が 1 つ足りないときのツールの扱い）は、仕様が「診断つきで fixed とみなしてよい」と任せる書き方。OpenModelica の実際の扱いを手元で確かめて書くか（既定は【未確認】のまま）</li>
+    <li>04 章の「階層をまたぐ接続の符号の実例」は MSL の実例が要る。仕様 9 章の規則だけで足りるか（既定は触らない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
