@@ -33,7 +33,7 @@
 - `.venv/bin/python scripts/validate_all.py`（core）: PASS=298 FAIL=0 SKIP=0 EXPECTED_FAIL=0。
 - `.venv/bin/python scripts/build_slides.py`: 36 章 / 489 枚、`slides/` に差なし。
 - `.venv/bin/python scripts/validate_repository.py`・`check_docs.py`: 最後の実行の結果は下の「最終」の行。
-- CI: 【親が記入】
+- CI: S110 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`・漏洩検査: 親が行う。
 
 最終: `validate_repository.py` 0 errors、`check_docs.py` 切れ 0 件（リンク 1304 件）。`mise run explainers:check` 終了コード 0。
