@@ -139,11 +139,11 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 | 確かめること | 期待 | 区分 |
 | --- | --- | --- |
 | `model_counts.py` の接続の式 | `RCComponents` は `[2, 2, 3]` と 7、`HeatCapacityComponents` は `[2, 2]` と 4 | 手元で実行（Python、正規表現） |
-| 部品の式の内訳 | `RCComponents` は 16 本、`HeatCapacityComponents` は 8 本 | MSL のソースを読んで数えた。試験は表の足し算だけを見る |
+| 部品の式の内訳 | `RCComponents` は 16 本、`HeatCapacityComponents` は 8 本 | MSL のソースを読んで数え、`instantiateModel` の式と 1 本ずつ対応（手元で実行、omc 1.27.2・MSL 4.1.0、2026-12-10）。試験は表の足し算だけを見る |
 | checkModel の印字 | 23 と 23、12 と 12 | CI の既存の記録（run 46891730483） |
 | 3 端子の式、基準電位の無い model | 本文と演習の説明用 | 未実行 |
 
-ただし 1 本ずつの中身は印字ではなく、誤りが打ち消し合えば合計では見つかりません。
+ただし checkModel の印字は合計だけで、誤りが打ち消し合えば見つかりません。
 
 ## よくある誤りと切り分け
 
@@ -167,8 +167,9 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 ## 制約と出典
 
 - 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは `Fluid/Interfaces.mo` だけ 1 行違います（03 章）。
-- 範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
-- 【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。
+- 範囲: 印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
+- 手元で実行（omc 1.27.2、2026-12-10）: 式の中身は表と 1 本ずつ対応。
+- 【未確認】: 階層をまたぐ接続の符号の実例。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-12-02）。
 - [195] 仕様 1.1（2026-12-09。本文）。
 - [190] [Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（2026-12-02。本文を取得。9.1〜9.3）。

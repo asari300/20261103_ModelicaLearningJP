@@ -28,7 +28,7 @@ class CommittedResults(unittest.TestCase):
 
     def test_every_compared_value_agrees_with_the_ci_record(self):
         rows = list(csv.DictReader((DATA / 'comparison.csv').read_text().splitlines()))
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 17)
         self.assertEqual({r['result'] for r in rows}, {'agree'})
 
     def test_a_value_that_differs_from_ci_is_refused(self):

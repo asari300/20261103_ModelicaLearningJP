@@ -1,0 +1,8 @@
+// S116 項目 1（続き）: 警告が案内する -d=initialization で、足りない初期条件がどう補われるかを見る。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/initial_condition_d.mos`。
+loadFile("src/Modelica/omc-behaviour/OmcBehaviour.mo"); getErrorString();
+mkdir("data/cache/omc-behaviour"); cd("data/cache/omc-behaviour");
+setCommandLineOptions("-d=initialization"); getErrorString();
+simulate(OmcBehaviour.SpringMassXNotFixed, stopTime=20, outputFormat="csv", fileNamePrefix="XNotFixedD"); getErrorString();
+simulate(OmcBehaviour.SpringMassNoneFixed, stopTime=20, outputFormat="csv", fileNamePrefix="NoneFixedD"); getErrorString();
+simulate(OmcBehaviour.SpringMassXNoStart, stopTime=20, outputFormat="csv", fileNamePrefix="XNoStartD"); getErrorString();

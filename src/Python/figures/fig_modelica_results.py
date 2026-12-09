@@ -4,7 +4,7 @@
 The inputs are the CSVs in data/modelica-results/ written by src/Modelica/refresh_modelica_results.py
 (OpenModelica 1.27.2, MSL 4.1.0, same conditions as src/Modelica/verify.mos).  This module never calls omc:
 it copies the committed CSVs, compares them with the values the CI openmodelica job recorded (STATUS.md,
-chapter 08 quoting run 42459071712, chapter 04 quoting run 46891730483) and draws the figures.
+chapter 08 quoting run 42459071712, chapter 04 quoting run 46891730483, FluidCircuit from the log of run 48304977822) and draws the figures.
 build() raises when a local value does not agree with the CI record, so a figure is only made for values that agree.
 """
 import csv
@@ -43,14 +43,16 @@ RECORDED = (
     ('293.650', 'doc/reports/STATUS.md', 'S012'),
     ('14.6', 'doc/reports/STATUS.md', 'S012'),
     ('23', 'book/chapters/04-acausal.md', 'run 46891730483'),
+    ('72', 'doc/research/omc-behaviour-2026-12-10.md', 'run 48304977822'),
+    ('14.62', 'doc/research/omc-behaviour-2026-12-10.md', 'run 48304977822'),
 )
 
 # the CI record: (value as the record prints it, number of significant digits of the print)
 CI_ANALYTIC = {('RC', 'v'): ('2.7e-6', 2), ('SpringMass', 'x'): ('1.19e-5', 3), ('HeatCapacity', 'T'): ('3.58e-4', 3)}
 CI_PAIRS = {'RCComponents': ('0', 1), 'SpringMassComponents': ('6.11e-16', 3), 'HeatCapacityComponents': ('3.99e-4', 3)}
-CI_COUNTS = {'RC': 1, 'SpringMass': 2, 'HeatCapacity': 1, 'RoomControl': 2,
+CI_COUNTS = {'RC': 1, 'SpringMass': 2, 'HeatCapacity': 1, 'RoomControl': 2, 'FluidCircuit': 72,
              'RCComponents': 23, 'SpringMassComponents': 23, 'HeatCapacityComponents': 12}
-CI_FLOW = 14.6        # kg/s, STATUS.md prints one decimal
+CI_FLOW = 14.62       # kg/s, the log of run 48304977822 prints 4 significant digits (STATUS.md rounds to 14.6)
 CI_SWITCHES = 127
 BAND = (292.650, 293.650)
 
@@ -121,13 +123,13 @@ def build(out):
     if switches != CI_SWITCHES or not in_band:
         problems.append('RoomControl')
 
-    # 4. FluidCircuit: the CI prints one decimal
+    # 4. FluidCircuit: the CI log prints 14.62
     fl = data['FluidCircuit']['pipe.port_a.m_flow']
     flow = fl[-1]
     py = fig_pipe_flow.solve()
     steady = max(fl) - min(fl) < 1e-9
-    ok = round(flow, 1) == CI_FLOW and steady
-    rows.append(('FluidCircuit m_flow', f'{CI_FLOW}', f'{flow:.4f}', 'same at 0.1 kg/s', 'agree' if ok else 'DIFFER'))
+    ok = round(flow, 2) == CI_FLOW and steady
+    rows.append(('FluidCircuit m_flow', f'{CI_FLOW}', f'{flow:.4f}', 'same at 0.01 kg/s', 'agree' if ok else 'DIFFER'))
     if not ok:
         problems.append('FluidCircuit')
     if problems:
@@ -167,7 +169,7 @@ def build(out):
         title='FluidCircuit mass flow run with OpenModelica',
         desc=f'Mass flow through the pipe of ModelicaLearningJP.FluidCircuit for 10 s, run with OpenModelica 1.27.2 and MSL 4.1.0 on the local machine: {flow:.4f} kg/s from the first sample on, against the Python value {py_flow:.4f} kg/s (chapter 09) and the CI record {CI_FLOW} kg/s.',
         x_label='time (s)', y_label='mass flow (kg/s)', y_min=14.55, y_max=14.65,
-        hlines=((py_flow, f'Python {py_flow:.4f}', '4 3', 12), (CI_FLOW, 'CI 14.6', '2 3', -6)))
+        hlines=((py_flow, f'Python {py_flow:.4f}', '4 3', 12), (CI_FLOW, 'CI 14.62', '2 3', -6)))
 
     segs = room.segments()
     diff = [T - room.at(segs, t)[0] for t, T in zip(rc['time'], rc['T'])]

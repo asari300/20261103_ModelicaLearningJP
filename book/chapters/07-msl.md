@@ -89,7 +89,7 @@ Blocks と Units が 0 なのは、教材の model が単位を属性で、切�
 Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 ```
 
-4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、`uses` は 4.0.0、`buildings` ジョブは `Buildings requested package Modelica of version 4.0.0 …` と、同じ形で通知しました（同じ run、[11](11-buildings.md)）。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。
+4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、`uses` は 4.0.0、`buildings` ジョブは `Buildings requested package Modelica of version 4.0.0 …` と通知しました（同じ run、[11](11-buildings.md)）。「互換」は通知の文です。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。
 
 ## 数値例 3: `Examples` を 3 つ実行する
 
@@ -163,7 +163,7 @@ python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl
 
 - 確認日: 2026-12-02 UTC（[55][56] の本文の取得と数値例 3 の実行は 2026-12-03）。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。
 - 範囲: 数えるのは `package.mo` の名前の字面で、`extends` の先と `import` は数えません。`ThermalPlant.mo` と `Decay.mo` は MSL を引きません。
-- 【未確認】: 実行しなかった `Examples` の中身、4.0.0 を実際に読み込んだときのふるまい。
+- 【未確認】: 実行しなかった `Examples` の中身。
 - 配布元のファイルは全文を取得し、必要な宣言を読みました。[10] は他章では要旨で、この章は全文です。端子の表で番号の無い行と数値例 3 の 3 つは、手元の MSL 4.1.0 の `.mo` の宣言を読みました（URL の出典は未登録）。
 
 | 番号 | URL | 裏づける事実 |

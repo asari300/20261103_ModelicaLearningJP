@@ -1,0 +1,11 @@
+// S116 項目 1: 演習 03 の問 4。初期条件が足りないとき OpenModelica がどう扱うか。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/initial_condition.mos`。MSL は使わない。
+getVersion();
+loadFile("src/Modelica/omc-behaviour/OmcBehaviour.mo"); getErrorString();
+mkdir("data/cache/omc-behaviour"); cd("data/cache/omc-behaviour");
+checkModel(OmcBehaviour.SpringMassXNotFixed); getErrorString();
+simulate(OmcBehaviour.SpringMassXNotFixed, stopTime=20, outputFormat="csv", fileNamePrefix="XNotFixed"); getErrorString();
+checkModel(OmcBehaviour.SpringMassNoneFixed); getErrorString();
+simulate(OmcBehaviour.SpringMassNoneFixed, stopTime=20, outputFormat="csv", fileNamePrefix="NoneFixed"); getErrorString();
+checkModel(OmcBehaviour.SpringMassXNoStart); getErrorString();
+simulate(OmcBehaviour.SpringMassXNoStart, stopTime=20, outputFormat="csv", fileNamePrefix="XNoStart"); getErrorString();

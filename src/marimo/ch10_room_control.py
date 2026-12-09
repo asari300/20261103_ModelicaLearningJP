@@ -94,7 +94,7 @@ def _(mo):
 
     - Python: イベントの間を解析解で進めた計算
     - 手元の OpenModelica: 実行した記録（本文に記載）
-    - CI: STATUS.md の記録（切替 127 回と帯。時間窓は【未確認】）
+    - CI: STATUS.md の記録と run 48304977822 のログ（切替 127 回と帯。同じ 86400 s・10000 s 以降の窓）
 
     Python の成功を OpenModelica の成功と書かない。
     """)
@@ -180,7 +180,7 @@ def _(base, fig, mo):
     | --- | --- | --- | --- |
     | Python | {base['switches']} | {base['min_after_10000']}〜{base['max_after_10000']} | `fig_room_control.build()`（いま計算） |
     | 手元の OpenModelica 1.27.2 | 127 | {base['band_low']}〜{base['band_high']} | 本文 10 章の「実行」の節（S050、手元で実行） |
-    | CI | {fig.RECORDED[0][0]} | {fig.RECORDED[1][0]}〜{fig.RECORDED[2][0]} | `{fig.RECORDED[0][1]}`（時間窓は【未確認】） |
+    | CI | {fig.RECORDED[0][0]} | {fig.RECORDED[1][0]}〜{fig.RECORDED[2][0]} | `{fig.RECORDED[0][1]}`・run 48304977822 のログ（同じ窓） |
     """)
     return
 

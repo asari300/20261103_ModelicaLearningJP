@@ -115,7 +115,7 @@ def _(counts, mo, parts):
     | connect | 0 | {counts['RCComponents']['connection_equations']} |
     | 全体 | {sum(_v for _v, _ in _rc.values())} | {_inside + counts['RCComponents']['connection_equations']} |
 
-    部品の式は MSL のソースを読んで数えた（読んだだけ）。全体は CI の印字（23 と 23）と合う。
+    部品の式は MSL のソースを読んで数え、omc の flatten（`instantiateModel`）の式と 1 本ずつ対応した（手元で実行、2026-12-10）。全体は CI の印字（23 と 23）と合う。
     """)
     return
 

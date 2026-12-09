@@ -211,7 +211,7 @@
 </section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.1.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.1.0&quot;})</code> で 4.1.0 を要求します。S104（2026-12-03）までは 4.0.0 を要求しており、CI の <code>openmodelica</code> ジョブのログに次の通知がありました（run 46892562086）。</p>
 <pre><code class="language-text">Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 </code></pre>
-<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と読み込みが違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と、同じ形で通知しました（同じ run、<a href="11-buildings.html">11</a>）。「互換」は処理系の通知の文で、互換性を確かめたわけではありません。</p>
+<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と通知しました（同じ run、<a href="11-buildings.html">11</a>）。「互換」は通知の文です。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 3: `Examples` を 3 つ実行する"><h2>数値例 3: `Examples` を 3 つ実行する</h2><p>MSL 4.1.0 の <code>Examples</code> から 3 つを <code>msl-examples.mos</code> で <code>checkModel</code> と <code>simulate</code> し、<code>verify_msl_examples.py</code> が物理で照合します（どちらも <code>src/Modelica/</code>）。手元で実行しました（OpenModelica 1.27.2、2026-12-03）。CI の <code>openmodelica</code> ジョブが同じ検査を回します。</p>
 <table>
 <thead>
@@ -311,7 +311,7 @@ python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC（[55][56] の本文の取得と数値例 3 の実行は 2026-12-03）。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
 <li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引きません。</li>
-<li>【未確認】: 実行しなかった <code>Examples</code> の中身、4.0.0 を実際に読み込んだときのふるまい。</li>
+<li>【未確認】: 実行しなかった <code>Examples</code> の中身。</li>
 <li>配布元のファイルは全文を取得し、必要な宣言を読みました。[10] は他章では要旨で、この章は全文です。端子の表で番号の無い行と数値例 3 の 3 つは、手元の MSL 4.1.0 の <code>.mo</code> の宣言を読みました（URL の出典は未登録）。</li>
 </ul>
 <table>

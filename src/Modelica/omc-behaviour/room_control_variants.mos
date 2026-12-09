@@ -1,0 +1,17 @@
+// S116 項目 5: RoomControl の omc と Python の厳密解の差（最大 0.0122 K）の原因を、設定を変えた実行で切り分ける。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/room_control_variants.mos`、そのあと
+// `python3 src/Modelica/omc-behaviour/room_diff.py` で data/cache/omc-behaviour の CSV を厳密解と比べる。RoomControl 自体は MSL を使わないが、package.mo の uses に合わせて 4.1.0 だけを読む。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("src/Modelica/ModelicaLearningJP/package.mo"); getErrorString();
+mkdir("data/cache/omc-behaviour"); cd("data/cache/omc-behaviour");
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_base", tolerance=1e-6, numberOfIntervals=500); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_n5000", tolerance=1e-6, numberOfIntervals=5000); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_n50", tolerance=1e-6, numberOfIntervals=50); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_tol1e-4", tolerance=1e-4, numberOfIntervals=500); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_tol1e-8", tolerance=1e-8, numberOfIntervals=500); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_tol1e-10", tolerance=1e-10, numberOfIntervals=500); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_tol1e-8n5000", tolerance=1e-8, numberOfIntervals=5000); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_noEventEmit", tolerance=1e-6, numberOfIntervals=500, simflags="-noEventEmit"); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_cvode", tolerance=1e-6, numberOfIntervals=500, method="cvode"); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_ida", tolerance=1e-6, numberOfIntervals=500, method="ida"); getErrorString();
+simulate(ModelicaLearningJP.RoomControl, stopTime=86400, outputFormat="csv", fileNamePrefix="Room_rk1s", numberOfIntervals=86400, method="rungekutta"); getErrorString();
