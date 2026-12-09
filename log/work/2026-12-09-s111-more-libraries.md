@@ -40,7 +40,7 @@
 - `scripts/validate_all.py`: `CORE: PASS=317 FAIL=0 SKIP=0 EXPECTED_FAIL=0`、終了コード 0。
 - `build_slides.py`: 36 章 489 枚。`build_catalog.py build`: 差分なし。
 - `validate_repository.py`: 作業記録を足す前は 1 件（索引が指す作業記録が無い）。足した後の結果は下。
-- CI の `ibpsa-aixlib` ジョブ: 【親が記入】
+- CI の `ibpsa-aixlib` ジョブ: S111 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
