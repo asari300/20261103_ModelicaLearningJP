@@ -4,7 +4,7 @@
 <li><code>RCComponents</code> の 23 本を、部品の式 16 本と接続の式 7 本に分けて数えられる。</li>
 </ul>
 <p>前提は <a href="03-language.html">03</a> の数え方。時間は 60 分。次は <a href="05-numerics.html">05</a> です。</p>
-</section><section class="slide" id="slide-2" aria-label="原理: 因果と非因果、potential と flow"><h2>原理: 因果と非因果、potential と flow</h2><p>03 章の <code>C*der(v)=(V-v)/R</code> は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。向きを先に決めるブロック線図（因果）は <a href="06-design.html">06</a> です。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 因果と非因果、potential と flow"><h2>原理: 因果と非因果、potential と flow</h2><p>03 章の <code>C*der(v)=(V-v)/R</code> は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです。仕様は acausal の定義を載せず、acausal な接続を言語の特徴に挙げ [195]、変数を手で解かなくてよいと述べます [51]。向きを先に決めるブロック線図（因果）は <a href="06-design.html">06</a> です。</p>
 <p>部品はコネクタ（端子）でつなぎ、その変数は 2 種類です [190]。</p>
 <ul>
 <li>potential 変数（<code>flow</code> の無い変数）: つなぐと等しくなります。電位、温度、圧力です。</li>
@@ -246,7 +246,8 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 <li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは <code>Fluid/Interfaces.mo</code> だけ 1 行違います（03 章）。</li>
 <li>範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
 <li>【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。</li>
-<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02）。</li>
+<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02。入口のページに「どの変数も手で解かなくてよい」とある。acausal の語は無い）。</li>
+<li>[195] <a href="https://specification.modelica.org/maint/3.6/introduction1.html">Introduction</a>（2026-12-09。1.1 に「acausal connection of components governed by mathematical equations」とある。定義の文ではない。本文を取得）。</li>
 <li>[190] <a href="https://specification.modelica.org/maint/3.6/connectors-and-connections.html">Connectors and Connections</a>（2026-12-02 UTC。本文を取得。9.1〜9.3）。</li>
 <li>[191] <a href="https://specification.modelica.org/maint/3.6/stream-connectors.html">Stream Connectors</a>（同。15 章）。</li>
 <li>[192] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Electrical/Analog（同。<code>Interfaces</code>・<code>Basic</code>・<code>Sources</code> の 8 ファイルを raw で取得）。</li>

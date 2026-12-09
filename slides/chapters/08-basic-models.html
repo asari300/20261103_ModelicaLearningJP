@@ -261,7 +261,7 @@ python3 scripts/build_figures.py --check
 <li>確認日: 2026-12-02。Python 3.12.3 で実行（手元）。Modelica は CI の記録（OpenModelica 1.27.2、S012、run 42459071712）。</li>
 <li>理想化: ばねは m = k = 1、d = 0.1 の線形で、摩擦や非線形は扱いません。熱は温度が一様な 1 つの集中熱容量と一定の外気で、内部の温度分布や放射は扱いません（集中とみなせる条件は [49]）。数値はこの設定の値で、他のモデルへの精度保証ではありません。</li>
 <li>【未確認】: CI の <code>SpringMass</code>・<code>HeatCapacity</code> を出した積分法・許容誤差・出力間隔。部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia の本文を取得して読んだもので、教科書への差し替えは未定。</li>
-<li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（旧章から。式と方程式の定義。要旨のみ）。</li>
+<li>[181] <a href="https://specification.modelica.org/maint/3.6/equations.html">Equations</a>（2026-12-09。8 章冒頭の式の定義。本文を取得）。</li>
 <li>[44] <a href="https://en.wikipedia.org/wiki/Euler_method">Euler method（Wikipedia）</a>（確認日 2026-12-03。大域誤差が h に比例し 1 次の方法であること。本文を取得）。</li>
 <li>[48] <a href="https://en.wikipedia.org/wiki/Harmonic_oscillator">Harmonic oscillator（Wikipedia）</a>（確認日 2026-12-03。減衰比 ζ = c/(2√(mk))、ζ &lt; 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰したときのエネルギーの変化率の式は載っていなかった。本文を取得）。</li>
 <li>[49] <a href="https://en.wikipedia.org/wiki/Lumped-element_model">Lumped-element model（Wikipedia）</a>（確認日 2026-12-03。熱容量を集中要素として扱う、時定数、RC 回路との類似、ビオ数がおよそ 0.1 より小さいとき集中近似が成り立つこと。本文を取得）。</li>

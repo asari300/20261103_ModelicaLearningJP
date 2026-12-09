@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 92 | 17 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 97 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 10 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 86 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 85 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 193 | 23 |
+| 合計 | | 197 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 191 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 195 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[194]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[306]（旧番号の [30]〜[37] も）で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[306]（旧番号の [30]〜[37] も）で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -72,7 +72,7 @@
 [48] https://en.wikipedia.org/wiki/Harmonic_oscillator — Harmonic oscillator（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
 [49] https://en.wikipedia.org/wiki/Lumped-element_model — Lumped-element model（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
 [50] https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies — Mechanical–electrical analogies（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
-[51] https://specification.modelica.org/maint/3.6/ — Modelica Language Specification 3.6（01・05・08・10 章） 〔要旨、2026-12-03；S106 で取得。5・8 章の「式と方程式の定義」はこのページに無い〕
+[51] https://specification.modelica.org/maint/3.6/ — Modelica Language Specification 3.6（01・03・04・06・10 章） 〔要旨、2026-12-03；S106 で取得。5・8 章の「式と方程式の定義」は [181] に付け替えた（S113）〕
 [52] https://docs.marimo.io/guides/apps/ — Apps（marimo 文書）（01 章） 〔要旨、2026-12-02〕
 [53] https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html — Modelica.Fluid Users Guide（09 章） 〔一部（概要とリリースノートのみ。Re の境界と摩擦の式は載っていない）、2026-12-03；S109 で取得〕
 [54] https://doi.org/10.1680/ijoti.1939.13150 — Colebrook 1939（乱流の摩擦係数）（09 章） 〔未取得（403。S109 の再取得も同じ）、2026-12-03〕
@@ -193,7 +193,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 [153] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Fluid/Interfaces.mo — MSL v4.0.0 Fluid/Interfaces.mo（17 章。[194] と同じ文書） 〔本文、2026-12-02〕
 [154] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.0.0/Modelica/Blocks/Interfaces.mo — MSL v4.0.0 Blocks/Interfaces.mo（17 章） 〔本文、2026-12-02〕
 [180] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica 仕様 3.6: Classes, Predefined Types, and Declarations（03 章。[201] と同じ文書） 〔要旨、2026-12-02〕
-[181] https://specification.modelica.org/maint/3.6/equations.html — Modelica 仕様 3.6: Equations（03 章） 〔要旨、2026-12-02〕
+[181] https://specification.modelica.org/maint/3.6/equations.html — Modelica 仕様 3.6: Equations（03・05・08 章） 〔本文、2026-12-09；S113 で取得〕
 [182] https://specification.modelica.org/maint/3.6/connectors-and-connections.html — Modelica 仕様 3.6: Connectors and Connections（03 章。[190] と同じ文書） 〔要旨、2026-12-02〕
 [183] https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html — Modelica 仕様 3.6: Statements and Algorithm Sections（03 章） 〔要旨、2026-12-02〕
 [190] https://specification.modelica.org/maint/3.6/connectors-and-connections.html — Modelica 仕様 3.6: Connectors and Connections（04 章の読み直し）（04 章。[182] と同じ文書） 〔本文、2026-12-02〕
@@ -201,6 +201,10 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 [192] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Electrical/Analog — MSL v4.0.0 Electrical/Analog（8 ファイル）（04 章） 〔本文、2026-12-02〕
 [193] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Thermal/HeatTransfer — MSL v4.0.0 Thermal/HeatTransfer（5 ファイル）（04 章） 〔本文、2026-12-02〕
 [194] https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Interfaces.mo — MSL v4.0.0 Fluid/Interfaces.mo（04 章。[153] と同じ文書） 〔本文、2026-12-02〕
+[195] https://specification.modelica.org/maint/3.6/introduction1.html — Modelica 仕様 3.6: Introduction（04 章。1.1 に acausal な接続） 〔本文、2026-12-09；S113 で取得〕
+[196] http://cse.lab.imtlucca.it/~bemporad/teaching/ac/pdf/AC2-09-AntiWindup.pdf — Bemporad, Anti-windup techniques（Automatic Control 2 の講義資料）（28 章） 〔本文、2026-12-09；S113 で取得〕
+[197] https://idus.us.es/bitstream/handle/11441/80174/IEEETIE_Vazquez_Franquelo_2017_model_postprint.pdf — Vazquez ほか, Model Predictive Control for Power Converters and Drives: Advances and Trends（査読後原稿。28 章） 〔本文、2026-12-09；S113 で取得〕
+[198] https://arxiv.org/pdf/2005.07021 — Praks・Brkić, Review of new flow friction equations（09 章。Colebrook の式 (1)） 〔本文、2026-12-09；S113 で取得〕
 [200] https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html — Modelica 仕様 3.6: Inheritance, Modification, and Redeclaration（06 章） 〔要旨、2026-12-02〕
 [201] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica 仕様 3.6: Classes, Predefined Types, and Declarations（06 章の読み直し）（06 章。[180] と同じ文書） 〔要旨、2026-12-02〕
 [202] https://specification.modelica.org/maint/3.6/packages.html — Modelica 仕様 3.6: Packages（06 章） 〔要旨、2026-12-02〕

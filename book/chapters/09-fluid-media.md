@@ -32,7 +32,7 @@
 2. レイノルズ数は `Re = rho*v*D/mu` で、無次元です。
 3. 圧力損失は `dp = f*(L/D)*(rho*v^2/2)` です。
 
-乱流の f は、管の粗さ eps を使って次の式で解きます。
+乱流の f は、管の粗さ eps を使って次の式 [198] で解きます。
 
 ```text
 1/sqrt(f) = -2*log10(eps/(3.7*D) + 2.51/(Re*sqrt(f)))
@@ -116,13 +116,14 @@ CSV は層流側の 0.01〜0.09 kg/s を 0.01 刻みで 9 点、Re が 2300 を�
 
 - 確認日: 2026-11-26。
 - 定常、非圧縮、一定物性、1 本の直管、曲がり・継手・高さ差・入口損失なし。実配管の設計値や省エネ効果の保証には使えない。
-- 層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化で、実設計の値ではない。
+- 層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化。
 - 手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.1.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。
-- MSL の `ConstantPropertyLiquidWater` は rho=995.586 kg/m3、mu=1.0e-3 Pa s（`Media/Water/package.mo:52-53`）、`StaticPipe` の粗さの既定値は 2.5e-5 m（`Fluid/Pipes.mo`。v4.0.0 は 244 行目、v4.1.0 は 241 行目）。値は v4.0.0 と v4.1.0 で同じ（2026-12-03）。
-- [53] [Modelica.Fluid Users Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)（参照日 2026-12-03。取得して一部を読んだ。Re の境界と摩擦の式は載っていない）。
-- [54] [Colebrook 1939](https://doi.org/10.1680/ijoti.1939.13150)（参照日 2026-12-03。403 で本文は未取得）。
-- [55] [MSL 4.0.0 Media/Water](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo)（参照日 2026-12-03。配布元の本文を取得して確認。v4.1.0 のファイルは同一）。
-- [56] [MSL 4.0.0 Fluid/Pipes](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo)（参照日 2026-12-03。配布元の本文を取得して確認。v4.1.0 は `DynamicPipe` の式などが違うが、`StaticPipe` と粗さの既定値は同じ）。
-- 記録（番号なし）: [STATUS.md](../../doc/reports/STATUS.md) の FluidCircuit の行（14.6 kg/s）。
+- MSL の `ConstantPropertyLiquidWater` は rho=995.586 kg/m3、mu=1.0e-3 Pa s（`Media/Water/package.mo:52-53`）、`StaticPipe` の粗さの既定値は 2.5e-5 m（`Fluid/Pipes.mo`。v4.0.0 は 244 行目、v4.1.0 は 241 行目）。
+- [53] [Modelica.Fluid Users Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)（2026-12-03。一部を取得。境界・摩擦の式は無い）。
+- [54] [Colebrook 1939](https://doi.org/10.1680/ijoti.1939.13150)（2026-12-03。403 で未取得【未確認】。定数は [198] で 3.71、本章で 3.7）。
+- [198] [Praks・Brkić](https://arxiv.org/pdf/2005.07021)（2026-12-09）。
+- [55] [MSL 4.0.0 Media/Water](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Media/Water/package.mo)（2026-12-03。本文を取得。v4.1.0 と同一）。
+- [56] [MSL 4.0.0 Fluid/Pipes](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.0.0/Modelica/Fluid/Pipes.mo)（2026-12-03。本文を取得。`DynamicPipe` の式は v4.1.0 と違うが、`StaticPipe` と粗さの既定値は不変。完全粗面の式は 3.7）。
+- 記録: [STATUS.md](../../doc/reports/STATUS.md) の FluidCircuit の行。
 
 [//]: # (chapter-type: v2)

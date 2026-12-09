@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S113 出典に支えられていなかった主張 5 か所の検証 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S113 出典に支えられていなかった主張 5 か所の検証">
+
+<section class="slide" id="S01">
+  <span class="tag">S113 · 2026-12-09 · 本編 第 4 波</span>
+  <h1>出典に支えられていなかった主張 5 か所の検証</h1>
+  <p class="lead">S109 が見つけた 5 か所を、仕様・講義資料・総説・ライブラリのソースを取得して読み直した</p>
+  <div class="big">支えられた 2、一部 3。<b>出典が言う範囲まで本文を弱め</b>、新しい出典 4 件を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>所有者の問い「検証できる？」に、一次情報の本文で答える</li>
+    <li>支えられたら出典を正しい番号へ。片方だけなら出典の範囲に弱め、取得できないものは【未確認】</li>
+    <li>検証の記録は <code>doc/research/claim-verification-2026-12-09.md</code></li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>5 か所の結論</h1>
+  <table class="compact">
+    <tr><th>章</th><th>主張</th><th>結論</th><th>出典</th></tr>
+    <tr><td>28</td><td>1 ステップ MPC</td><td>支えられた（室温の例は教材の適用）</td><td>[197] 新</td></tr>
+    <tr><td>28</td><td>位置形 PID・条件つき積分</td><td>一部。条件はコードの規則と明記</td><td>[196] 新、Åström・Murray</td></tr>
+    <tr><td>04</td><td>acausal の説明</td><td>一部。仕様は定義を載せない</td><td>[195] 新、[51]</td></tr>
+    <tr><td>05・08</td><td>式と方程式の定義</td><td>支えられた</td><td>[51] → [181]</td></tr>
+    <tr><td>09</td><td>Colebrook の式</td><td>式の形は支えられた。定数 3.7 と 3.71 で差</td><td>[198] 新、[54] は 403</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>判定の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="主張を一次情報で確かめ、支えられたか、片方だけか、取得できないかに分ける図">
+    <rect class="svg-box-accent" x="30" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="115" y="136" text-anchor="middle">主張 5 か所</text>
+    <line class="svg-line" x1="200" y1="115" x2="320" y2="50"/>
+    <line class="svg-line" x1="200" y1="130" x2="320" y2="130"/>
+    <line class="svg-line" x1="200" y1="150" x2="320" y2="210"/>
+    <rect class="svg-box" x="320" y="20" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="430" y="56" text-anchor="middle">支えられた 2</text>
+    <rect class="svg-box" x="320" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="430" y="136" text-anchor="middle">一部 3</text>
+    <rect class="svg-box" x="320" y="180" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="430" y="216" text-anchor="middle">原論文 [54] は 403 のまま</text>
+    <line class="svg-line" x1="540" y1="50" x2="620" y2="130"/>
+    <line class="svg-line" x1="540" y1="130" x2="620" y2="130"/>
+    <rect class="svg-box-accent" x="620" y="95" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="136" text-anchor="middle">出典と本文を直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_references_status tests.test_book_shape
+python3 scripts/build_slides.py
+.venv/bin/python scripts/validate_all.py
+python3 scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">取得（403・転送・404 が各 1）</span></div>
+    <div class="kpi"><span class="n">4</span><span class="l">新しい出典 [195]〜[198]</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">08・09 章の字数の増加</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>28 章の条件つき積分を出典の形にそろえ、コード・数値・図を作り直すか（既定は直さない）</li>
+    <li>09 章の Colebrook の定数を 3.7 のままにするか 3.71 にするか（既定は 3.7）</li>
+    <li>03 章 72 行の <code>fixed</code> の既定は [181] にある。S112 のマージ後に直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

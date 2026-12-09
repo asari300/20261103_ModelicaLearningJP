@@ -74,6 +74,9 @@ class ReferencesStatus(unittest.TestCase):
                 self.assertIn('s109_fetch', it, f'{key}: S109 で取得と書くなら s109_fetch が要る')
                 self.assertTrue(all(it['s109_fetch'].get(k) for k in ('date', 'how', 'checked')), f'{key}: s109_fetch の欄が足りない')
             self.assertEqual('s109_fetch' in it, bool(m.group(4)) and 'S109 で取得' in m.group(4))
+            if m.group(4) and 'S113 で取得' in m.group(4):
+                self.assertIn('s113_fetch', it, f'{key}: S113 で取得と書くなら s113_fetch が要る')
+                self.assertTrue(all(it['s113_fetch'].get(k) for k in ('date', 'how', 'checked')), f'{key}: s113_fetch の欄が足りない')
 
     def test_every_ledger_item_has_a_level(self):
         for it in json_items().values():
@@ -108,7 +111,7 @@ class ReferencesStatus(unittest.TestCase):
         """記録に「要旨のみ」「取得できず」とある出典を、S106 の取得なしに `本文` へ上げない。"""
         weak = re.compile(r'要旨のみ|要約モデル経由(?!ではない)|取得できず|URL の本文は(取得していない|未取得)')
         for it in json_items().values():
-            if it['read_level'] == 'body' and 's106_fetch' not in it and 's109_fetch' not in it:
+            if it['read_level'] == 'body' and 's106_fetch' not in it and 's109_fetch' not in it and 's113_fetch' not in it:
                 for c in it['checks']:
                     self.assertIsNone(weak.search(c['how']), f"{it['id']}: 記録は弱いのに区分が本文: {c['how']}")
 

@@ -527,9 +527,7 @@
         "01",
         "03",
         "04",
-        "05",
         "06",
-        "08",
         "10"
       ],
       "checks": [
@@ -563,16 +561,25 @@
             "04",
             "06"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "how": "付け替えのみ（再取得なし）。05・08 章の「式と方程式の定義」は [181]、04 章の acausal の語は [195] へ",
+          "chapters": [
+            "04",
+            "05",
+            "08"
+          ]
         }
       ],
-      "evidence": "Version 3.6（2023-03-09）。モデルは微分・代数・離散の方程式で記述され、どの変数を手で解くかを決めなくてよい（01 章）。離散イベントと when の意味（10 章）。式と方程式の定義（05・08 章は旧章から引き継ぎ）。",
+      "evidence": "Version 3.6（2023-03-09）。モデルは微分・代数・離散の方程式で記述され、どの変数を手で解くかを決めなくてよい（01 章）。離散イベントと when の意味（10 章）。式と方程式の定義は [181]（S113 で 05・08 章を付け替え）。acausal の語は入口のページに無い（[195] の 1.1 にある）。",
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
       },
       "read_level": "summary",
       "checked_on": "2026-12-03",
-      "read_level_note": "S106 で取得。5・8 章の「式と方程式の定義」はこのページに無い",
+      "read_level_note": "S106 で取得。5・8 章の「式と方程式の定義」は [181] に付け替えた（S113）",
       "s106_fetch": {
         "date": "2026-12-03",
         "how": "curl で配布元のファイルを保存して読んだ（要約を経由していない）",
@@ -2755,7 +2762,9 @@
       "title": "Modelica 仕様 3.6: Equations",
       "url": "https://specification.modelica.org/maint/3.6/equations.html",
       "chapters": [
-        "03"
+        "03",
+        "05",
+        "08"
       ],
       "checks": [
         {
@@ -2764,15 +2773,30 @@
           "chapters": [
             "03"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "03",
+            "05",
+            "08"
+          ]
         }
       ],
-      "evidence": "8 章: equation 節の式の間に順序は無い。8.6 節: 初期化（initial equation・initial algorithm）。",
+      "evidence": "8 章の冒頭: 式はクラス定義の一部、スカラー式は変数どうしの関係で、n 個のうち n-1 個が既知なら残りの 1 つが解ける（式の定義）。equation 節の式には順序が無く別々に解ける。8.6: 初期化、fixed の既定（parameter は true、ほかは false）、start の扱い。",
       "reachability_s086": {
         "date": "2026-12-03",
         "http_status": 200
       },
-      "read_level": "summary",
-      "checked_on": "2026-12-02"
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S113 で取得",
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 406 KB。",
+        "checked": "8 章の冒頭（式の定義と、式に順序が無いこと）、8.1、8.6 の初期化と 8.6.2 を確認。05・08 章の「式と方程式の定義」の出典は [51] から付け替えた"
+      }
     },
     {
       "id": 182,
@@ -2952,6 +2976,110 @@
       },
       "read_level": "body",
       "checked_on": "2026-12-02"
+    },
+    {
+      "id": 195,
+      "title": "Modelica 仕様 3.6: Introduction",
+      "url": "https://specification.modelica.org/maint/3.6/introduction1.html",
+      "chapters": [
+        "04"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 52 KB。",
+          "chapters": [
+            "04"
+          ]
+        }
+      ],
+      "evidence": "1.1 Overview of Modelica: acausal な接続の記述。1.2 に flat hybrid DAE（微分・代数・離散の方程式）の説明。04 章の「非因果（acausal）」の語は仕様では定義でなく特徴として出る。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S113 で取得",
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 52 KB。",
+        "checked": "1.1「Modelica is a language for modeling of cyber-physical systems, supporting acausal connection of components governed by mathematical equations」を確認。acausal の定義の文は無い。8 章（equations.html）と入口のページにも acausal の語は無い"
+      }
+    },
+    {
+      "id": 196,
+      "title": "Bemporad, Anti-windup techniques（Automatic Control 2 の講義資料、Trento 大学、2010-2011）",
+      "url": "http://cse.lab.imtlucca.it/~bemporad/teaching/ac/pdf/AC2-09-AntiWindup.pdf",
+      "chapters": [
+        "28"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "evidence": "条件つき積分の定義（比例帯の中だけ積分を更新する）。章の符号による条件は載っていない。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S113 で取得",
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない）",
+        "checked": "「Anti-windup #3: Conditional integration」の節を確認: 積分項 I(t) を、比例帯（出力が飽和しない範囲）の中にあるときだけ更新する。ヒステリシスで chattering を防ぐこともある。結論の節に「阻止の条件と chattering の回避を見つけるのは容易でない」。章の「出力が限界を外れているとき、偏差が戻す向きの場合だけ更新」の形は無い"
+      }
+    },
+    {
+      "id": 197,
+      "title": "Vazquez ほか, Model Predictive Control for Power Converters and Drives: Advances and Trends（IEEE Trans. Ind. Electron.、査読後原稿）",
+      "url": "https://idus.us.es/bitstream/handle/11441/80174/IEEETIE_Vazquez_Franquelo_2017_model_postprint.pdf",
+      "chapters": [
+        "28"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない）",
+          "chapters": [
+            "28"
+          ]
+        }
+      ],
+      "evidence": "有限制御集合 MPC（予測区間 1、候補の列挙、費用の最小）の説明。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S113 で取得",
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない）",
+        "checked": "II 節: 費用関数が予測出力と参照を比べ、区間の制御列を最小にして最初の要素だけを適用し、毎刻み繰り返す。予測区間 1 の基本の例。FCS-MPC（OSV-MPC）は制御の候補の集合に対してだけ予測を計算し、列挙して探す。電力変換器（インバータ）の総説で、室温・0/1 の暖房の例は無い"
+      }
+    },
+    {
+      "id": 198,
+      "title": "Praks・Brkić, Review of new flow friction equations: Constructing Colebrook’s explicit correlations accurately",
+      "url": "https://arxiv.org/pdf/2005.07021",
+      "chapters": [
+        "09"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出し、1 ページ目を画像にして式を目で確かめた）",
+          "chapters": [
+            "09"
+          ]
+        }
+      ],
+      "evidence": "Colebrook の式の形（Re、相対粗さ、f の暗黙の式）。定数 3.71。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S113 で取得",
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出し、1 ページ目を画像にして式を目で確かめた）",
+        "checked": "式 (1): 1/√f = -2 log10( (2.51/Re)(1/√f) + ε/3.71 )（ε は相対粗さ）。Colebrook 1939（J. Inst. Civ. Eng., 11:133–156, doi:10.1680/ijoti.1939.13150）を文献 [1] に挙げる。定数は 3.71 で、章の式の 3.7 とは違う（0.3 %）"
+      }
     },
     {
       "id": 200,
@@ -5083,6 +5211,13 @@
           "chapters": [
             "28"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+          "chapters": [
+            "28"
+          ]
         }
       ],
       "read_level_detail": "PDF の文字抽出。図表は見ていない",
@@ -5091,6 +5226,11 @@
         "date": "2026-12-03",
         "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
         "checked": "10 章 PID Control の文字を抽出（52 KB）。10.1 の基本、10.4 Integrator Windup（飽和で積分が溜まる、逆算の anti-windup）を確認。MPC の記述は無い"
+      },
+      "s113_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図表は見ていない）",
+        "checked": "10.4 Integrator Windup（飽和で積分が溜まる、逆算の anti-windup）、10.5 の式 (10.16) I(t_{k+1}) = I(t_k) + k_i h e(t_k) + (h/T_t)(sat(v) - v)（積分を和で近似）、演習 10.11（条件つき積分は「偏差が十分小さいときだけ積分を更新」）を確認。章の符号による条件は無い"
       }
     },
     {
