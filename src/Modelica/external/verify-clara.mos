@@ -1,4 +1,4 @@
-// S117: CI の ibpsa-aixlib ジョブが回す。CLARA_ROOT（中に ClaRa/ がある。ClaRa の commit）、TILMEDIA_ROOT（TILMedia ClaRa 1.9.0 の clone）、OUTDIR（結果の置き場）は環境変数で渡す。
+// S117: 手元で回す（CI には足していない。TILMedia のバイナリの扱いが所有者の判断待ち）。CLARA_ROOT（中に ClaRa/ がある。ClaRa の commit）、TILMEDIA_ROOT（TILMedia ClaRa 1.9.0 の clone）、OUTDIR（結果の置き場）は環境変数で渡す。
 // ClaRa の `uses` は Modelica 4.0.0（4.1.0 が読み込まれる）・TILMedia 1.9.0 ClaRa・SMArtInt 0.5.1。この例（StaticCycles）は SMArtInt を使わないので取得しない（読み込みを飛ばした通知が出る）。
 // TILMedia ClaRa は C/C++ の共有ライブラリ（リポジトリ同梱の libTILMedia190ClaRa.so。ソースは無い）を呼ぶ。水の性質はこのライブラリが返す。
 // 参照値は MSL の IAPWS-IF97（Modelica.Media.Water.IF97_Utilities。TILMedia とは独立の Modelica 実装）で、同じ状態の h を IF97_reference.csv に書く。照合は src/Modelica/external/verify_clara.py。

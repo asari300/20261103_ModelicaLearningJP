@@ -48,7 +48,7 @@
 - `ClaRa.Examples.SteamCycle_01`（全体の蒸気サイクル、1400 行）は、TILMedia と SMArtInt を読み込んだ状態で `checkModel` が成功した（14182 式・14182 変数）。単位の不整合の警告（`H_flow_*` の単位が J/kg と W で食い違う、58 件）が出る。`simulate` は回していない（大きく、RAM 8 GB の手元で重いため）【未実行】。
 - SMArtInt（TensorFlow Lite と ONNX Runtime の共有ライブラリを持つ ML 補間）が要るのは、ClaRa の一部のモデル（`Components/Mills/HardCoalMills/VerticalMill_L3`、`PipeFlowVLE_L1_TML`、`SlidingMean`、`Basics/Functions/ClaRaDelay`）だけで、`StaticCycles` の例は使わない。SMArtInt を取得しなくても読み込みは通り、通知（`Skipped loading package SMArtInt (0.5.1)`）が出るだけ。そのため CI は SMArtInt（約 170 MB）を取得しない。
 - 実行した例は `ClaRa.StaticCycles.Check.TestStacy1`（5 部品の静的な Rankine サイクル）。結果は次の 2.3 節。
-- 実行には、TILMedia の**ソースの無いコンパイル済みの共有ライブラリ**を、シミュレーションの実行ファイルが読み込む。この点は所有者の判断事項（解説書の「次回」）。CI のジョブは使い捨ての環境で、取得は commit 固定とし、SHA-256 をログに出す。
+- 実行には、TILMedia の**ソースの無いコンパイル済みの共有ライブラリ**を、シミュレーションの実行ファイルが読み込む。この点は所有者の判断事項（解説書の「次回」）。**CI には足していない**（TILMedia はソースの無い物性ライブラリで、`doc/plan/book.md` 8 節の既定は新しい物性ライブラリを入れないこと）。手元の記録は、上の SHA と `.so` の SHA-256 で再現できる。
 - 読み込みで、ファイル名とクラス名の大文字・小文字の食い違いの警告（`Proceeding since only the case of the names are different`）が多数出る。ClaRa 側の綴りの不統一で、結果には影響しない。
 
 ### 2.3 実行した結果（`StaticCycles.Check.TestStacy1`）
@@ -144,7 +144,9 @@ Li-ion セル 1 個（容量 2.6 Ah、質量 0.08 kg、比熱 1000 J/(kg K)、�
 
 ## 6. CI
 
-`ibpsa-aixlib` ジョブ（20 分。ジョブ数は 14 のまま）に、取得・commit の照合・実行・検証の step を足した。取得は commit で固定し（ClaRa・TILMedia・OMChemSim・VirtualFCS の 4 つ）、`actions/cache` のキーに commit を入れる。ClaRa は `modelica-clara/ClaRa` に取得する（ディレクトリ名が `ClaRa` でないと読み込めない）。ジョブの step は 19 から 33 になった。直前の CI の run（48304977822）の同ジョブは 73 秒だった。
+`ibpsa-aixlib` ジョブ（20 分。ジョブ数は 14 のまま）に、OMChemSim と VirtualFCS の取得・commit の照合・実行・検証の step を足した。取得は commit で固定し、`actions/cache` のキーに commit を入れる。ジョブの step は 19 から 27 になった。直前の CI の run（48304977822）の同ジョブは 73 秒だった。
+
+**ClaRa は CI に足していない**（手元で実行した。CI では未実行で、判断待ち）。理由は 2.2 節のとおり、TILMedia がソースの無いコンパイル済みの共有ライブラリだから。外した step は `doc/sessions/S117-remaining-libraries/解説書.md` の 7 節にある。
 
 ## 出典（確認日 2026-12-10）
 

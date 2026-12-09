@@ -192,8 +192,8 @@ class VirtualfcsCheck(unittest.TestCase):
 
 
 class CiJob(unittest.TestCase):
-    LIBS = (('CLARA', 'clara', 'ClaRaLibrary/ClaRa'), ('TILMEDIA', 'tilmedia', 'TLK-Thermo/TILMediaClaRa'),
-            ('OMCHEMSIM', 'omchemsim', 'FOSSEE/OMChemSim'), ('VIRTUALFCS', 'virtualfcs', 'Virtual-FCS/VirtualFCS'))
+    # ClaRa と TILMedia（ソースの無いコンパイル済みの共有ライブラリ）は、所有者の判断待ちで CI に足していない（S117）
+    LIBS = (('OMCHEMSIM', 'omchemsim', 'FOSSEE/OMChemSim'), ('VIRTUALFCS', 'virtualfcs', 'Virtual-FCS/VirtualFCS'))
 
     def setUp(self):
         text = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8').split('\njobs:\n', 1)[1]
@@ -208,32 +208,32 @@ class CiJob(unittest.TestCase):
 
     def test_the_fetch_comes_before_the_verification_and_the_runs(self):
         verify = self.body.index('commit を確かめる')
-        for needle in ('ClaRa を commit', 'TILMedia ClaRa を commit', 'OMChemSim を commit', 'VirtualFCS を commit'):
+        for needle in ('OMChemSim を commit', 'VirtualFCS を commit'):
             self.assertLess(self.body.index(needle), verify)
-        for needle in ('verify-clara.mos', 'verify-omchemsim.mos', 'verify-virtualfcs.mos'):
+        for needle in ('verify-omchemsim.mos', 'verify-virtualfcs.mos'):
             self.assertLess(verify, self.body.index(needle))
 
-    def test_the_three_examples_and_verifiers_run(self):
-        for needle in ('verify-clara.mos', 'verify_clara.py', 'verify-omchemsim.mos', 'verify_omchemsim.py', 'verify-virtualfcs.mos', 'verify_virtualfcs.py'):
+    def test_the_two_examples_and_verifiers_run(self):
+        for needle in ('verify-omchemsim.mos', 'verify_omchemsim.py', 'verify-virtualfcs.mos', 'verify_virtualfcs.py'):
             self.assertIn(needle, self.body)
 
     def test_the_mos_files_read_the_environment_the_job_sets(self):
-        for mos, vars_ in (('verify-clara.mos', ('CLARA_ROOT', 'TILMEDIA_ROOT')), ('verify-omchemsim.mos', ('OMCHEMSIM_ROOT',)), ('verify-virtualfcs.mos', ('VIRTUALFCS_ROOT',))):
-            text = (ROOT / 'src/Modelica/external' / mos).read_text(encoding='utf-8')
-            for var in vars_:
-                self.assertIn(f'getEnvironmentVar("{var}")', text)
-                self.assertIn(f'{var}="$RUNNER_TEMP/', self.body)
+        for mos, var in (('verify-omchemsim.mos', 'OMCHEMSIM_ROOT'), ('verify-virtualfcs.mos', 'VIRTUALFCS_ROOT')):
+            self.assertIn(f'getEnvironmentVar("{var}")', (ROOT / 'src/Modelica/external' / mos).read_text(encoding='utf-8'))
+            self.assertIn(f'{var}="$RUNNER_TEMP/', self.body)
 
-    def test_clara_is_cloned_into_a_directory_named_clara(self):
-        # ClaRa の package.mo は within ; package ClaRa で、ディレクトリ名が ClaRa でないと omc が読み込みに失敗する（S117 の試し運転）
-        self.assertIn('modelica-clara/ClaRa', self.body)
-        self.assertIn('/ClaRa/package.mo', (ROOT / 'src/Modelica/external/verify-clara.mos').read_text(encoding='utf-8'))
+    def test_the_unreviewed_binary_and_the_unused_libraries_are_not_in_ci(self):
+        # 戻すときは解説書の 7 節（S117）。この試験の LIBS にも ClaRa・TILMedia を足す
+        for needle in ('TILMedia', 'TILMEDIA', 'libTILMedia', 'ClaRaLibrary', 'verify-clara', 'verify_clara', 'SMArtInt', 'Modelica_DeviceDrivers.git'):
+            self.assertNotIn(needle, self.body.replace('#   ClaRa は手元で実行済み。CI は TILMedia のバイナリの扱いが所有者の判断待ち（S117）', ''))
+        self.assertIn('TILMedia のバイナリの扱いが所有者の判断待ち', self.body)
 
-    def test_the_job_stays_within_its_time_limit_and_does_not_fetch_the_unused_libraries(self):
+    def test_the_job_stays_within_its_time_limit(self):
         self.assertRegex(self.body, r'(?m)^    timeout-minutes: 20$')
-        for lib in ('SMArtInt', 'Modelica_DeviceDrivers'):
-            self.assertNotIn(f'github.com/xrg-simulation/{lib}', self.body)
-            self.assertNotIn(f'modelica-{lib.lower()}', self.body)
+
+    def test_the_clara_verifier_still_expects_a_directory_named_clara(self):
+        # ClaRa の package.mo は within ; package ClaRa で、ディレクトリ名が ClaRa でないと omc が読み込みに失敗する（S117 の手元の試し運転）
+        self.assertIn('/ClaRa/package.mo', (ROOT / 'src/Modelica/external/verify-clara.mos').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

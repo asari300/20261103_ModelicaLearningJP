@@ -106,9 +106,9 @@ VCLib（X-HD の `issue01_VCLibDev`）は、`HeatPumpFlowSheets/HPS_model/Compon
 
 # ClaRa・OMChemSim・VirtualFCS の例（S117）
 
-同じ `ibpsa-aixlib` ジョブが、commit を固定して取得した 3 つのライブラリ（と ClaRa が呼ぶ TILMedia ClaRa）の例を 1 つずつ回す。調査（ライセンス・版・`uses`・出典・確認日・実行しなかったもの）は [doc/research/libraries-2026-12-10.md](../../../doc/research/libraries-2026-12-10.md)。
+OMChemSim と VirtualFCS は、同じ `ibpsa-aixlib` ジョブが commit を固定して取得して回す。**ClaRa は手元で実行しただけで、CI では未実行**（TILMedia がソースの無いコンパイル済みの共有ライブラリで、CI で動かすかは所有者の判断待ち。S117）。調査（ライセンス・版・`uses`・出典・確認日・実行しなかったもの）は [doc/research/libraries-2026-12-10.md](../../../doc/research/libraries-2026-12-10.md)。
 
-| | ClaRa | OMChemSim | VirtualFCS |
+| | ClaRa（手元のみ） | OMChemSim（CI） | VirtualFCS（CI） |
 | --- | --- | --- | --- |
 | 版 | commit `573a02b1194e3eb2fb289e560b717f66de4b0f65`（タグ無し、1.9.0）と、TILMedia ClaRa のタグ 1.9.0（commit `1845376fb70a32e51c8bbf75ae999c27662b376e`） | `master` の commit `264512978659af5120530be307d371735224743b`（v0.9.0 には `Heater` の例が無い） | v3.0.1、commit `9830f03d094c5ebb7aa6edfd51ba8887e32d6f60` |
 | ライセンス | ソースの頭書きは BSD 3-Clause（リポジトリに `LICENSE` は無く、配布元のサイトは Modelica License 2.0）。TILMedia ClaRa は BSD 3-Clause | BSD 3-Clause | MIT |
@@ -129,10 +129,10 @@ OUTDIR=/tmp/virtualfcs-out omc src/Modelica/external/verify-virtualfcs.mos | tee
 python3 src/Modelica/external/verify_virtualfcs.py /tmp/virtualfcs.log /tmp/virtualfcs-out
 ```
 
-手元の結果（OpenModelica 1.27.2、2026-12-10。CI の run は未確認）は全項目が許容幅内だった。数値と許容誤差の根拠は調査ファイルの 2〜4 節と各 `verify_*.py` の冒頭。
+手元の結果（OpenModelica 1.27.2、2026-12-10。OMChemSim・VirtualFCS の CI の run は未確認）は全項目が許容幅内だった。数値と許容誤差の根拠は調査ファイルの 2〜4 節と各 `verify_*.py` の冒頭。
 
 ## 制限
 
-- 手元で通った 1 回。CI の run で同じ検査が通るかは、push 後の結果による。
+- 手元で通った 1 回。OMChemSim・VirtualFCS は、CI の run で同じ検査が通るかは push 後の結果による。ClaRa は CI に無い。
 - ClaRa は `StaticCycles` の 1 例だけ。全体の蒸気サイクル（`Examples.SteamCycle_01`）は `checkModel` だけで、`simulate` は未実行。SMArtInt を使うモデルは未実行。
 - TILMedia の共有ライブラリはソースが無く、中身を確かめていない（commit の固定で内容は決まる）。

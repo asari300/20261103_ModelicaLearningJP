@@ -117,9 +117,9 @@ python3 scripts/build_catalog.py search 化学
 | Chemical v2.0.0（BSD 3-Clause） | `Examples.HeatingOfWater`（水 1 kg に 4180 W を 1 s）。264 式・264 変数で `checkModel` と `simulate` が通り、1 s の上昇は 1.0000 K、暗黙の比熱は 4179.8 J/(kg K)（MSL の 4184 の 0.5 % 以内）。初期化で t = 0 に範囲外の assertion 警告が 2 件出る |
 | PowerSystems v2.0.0（Modelica License 2.0） | `Examples.Introductory.Units`（408 V・20 Ω の三相抵抗負荷を SI と pu で 2 つ）。208 式・208 変数で通り、P = V²/R = 8323.2 W、I = 20.4 A、pu と SI の一致、50 Hz の回転が許容幅内 |
 | VCLib（X-HD の開発ブランチ） | 動かなかった。`package.order` が挙げる `HPS_model/Components` に `package.mo` が無く、読み込みの段階で失敗した。CI には足していない |
-| OMChemSim（`master` の commit `26451297`、BSD 3-Clause。2026-12-10） | `Simulator.Examples.Heater.HeaterSimulation`（メタノール・エタノール・水の液 100 mol/s を 2 MW で加熱）。347 式・347 変数で `checkModel` と `simulate` が通り、モル収支・F (H_out - H_in) = Q = 2 MW・気液平衡の式が成り立ち、水の K P は IAPWS-IF97 の飽和圧力と 4.4e-4 の差。v0.9.0 のタグには `Heater` の例が無く使えない |
-| VirtualFCS v3.0.1（MIT。2026-12-10） | `Examples.ElectrochemicalComponents.CycleBatteryCell`（Li-ion セルに ±2.6 A を 3600 s ずつ）。253 式・253 変数で通り、SOC はクーロン計数（∫i dt / 9360 C）と 5.2e-6 以内で一致し、熱収支 m cp ΔT = 1181.5 J は積分した熱量 1181.3 J と合う。Modelica_DeviceDrivers は入れていない（実時間の例だけが使う） |
-| ClaRa 1.9.0（ソースの頭書きは BSD 3-Clause、配布元のサイトは Modelica License 2.0。2026-12-10） | `StaticCycles.Check.TestStacy1`（再熱つき Rankine サイクルの静的な 5 部品）。57 式・57 変数で通り、各点の h は IAPWS-IF97 と 1.7e-3 以内、熱効率 0.4689 は IF97 の 0.4690 と合い Carnot の 0.637 より小さい。TILMedia ClaRa 1.9.0 の**ソースの無い共有ライブラリ**を呼ぶ。SMArtInt は使わない例だけを回した |
+| OMChemSim（`master` の commit `26451297`、BSD 3-Clause。2026-12-10。CI に追加） | `Simulator.Examples.Heater.HeaterSimulation`（メタノール・エタノール・水の液 100 mol/s を 2 MW で加熱）。347 式・347 変数で `checkModel` と `simulate` が通り、モル収支・F (H_out - H_in) = Q = 2 MW・気液平衡の式が成り立ち、水の K P は IAPWS-IF97 の飽和圧力と 4.4e-4 の差。v0.9.0 のタグには `Heater` の例が無く使えない |
+| VirtualFCS v3.0.1（MIT。2026-12-10。CI に追加） | `Examples.ElectrochemicalComponents.CycleBatteryCell`（Li-ion セルに ±2.6 A を 3600 s ずつ）。253 式・253 変数で通り、SOC はクーロン計数（∫i dt / 9360 C）と 5.2e-6 以内で一致し、熱収支 m cp ΔT = 1181.5 J は積分した熱量 1181.3 J と合う。Modelica_DeviceDrivers は入れていない（実時間の例だけが使う） |
+| ClaRa 1.9.0（ソースの頭書きは BSD 3-Clause、配布元のサイトは Modelica License 2.0。2026-12-10） | `StaticCycles.Check.TestStacy1`（再熱つき Rankine サイクルの静的な 5 部品）。57 式・57 変数で通り、各点の h は IAPWS-IF97 と 1.7e-3 以内、熱効率 0.4689 は IF97 の 0.4690 と合い Carnot の 0.637 より小さい。TILMedia ClaRa 1.9.0 の**ソースの無い共有ライブラリ**を呼ぶ。SMArtInt は使わない例だけを回した。CI では未実行（判断待ち） |
 
 ## よくある誤りと切り分け
 
