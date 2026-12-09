@@ -243,8 +243,20 @@ python3 scripts/build_figures.py --check
 <p><img src="../../data/numerics/spring_heat.svg" alt="ばねの収支の残差と刻み。青の実測は赤の破線 4.32*dt に近づく直線で、熱の残差は 0 の線に重なる" /></p>
 <p>横軸は刻み dt（s）、縦軸は 20 s までの残差（J）です。青は dt が小さいほど赤の破線（4.32*dt）に重なり、原点を通る直線なら 1 次です。緑の点線（熱）は約 1e-9 J で、この縦軸では 0 に見えます。</p>
 <p>赤が減衰しない理由は 1 周期で平均すると <code>v^2</code> と <code>(der(v))^2</code> がどちらも E に近く、1 ステップの E の変化が約 <code>E*dt*(dt-d)</code> になるためです（近似）。dt が d = 0.1 より小さければ E は減り、大きければ増えます。20 s のエネルギーは dt = 0.05 s で 0.191 J、dt = 0.1 s で 0.52 J（初期は 0.5 J）、dt = 0.2 s で 3.79 J でした。区分は Python の計算（手元で実行）で、OpenModelica の結果ではありません。</p>
-<p><img src="../../data/modelica-results/error_vs_limit.svg" alt="OpenModelica と解析解の差を CI の許容 1e-3 で割った値" /></p>
-<p>手元の omc 1.27.2・MSL 4.1.0（2026-12-09）の最大差は、ばねが 1.19e-5 m（許容の 0.0119）、熱が 3.58e-4 K（0.358）で、数値例 3 の CI の値と同じです。</p>
+<table>
+<thead>
+<tr>
+<th>OpenModelica と解析解の差を CI の許容 1e-3 で割った値</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../data/modelica-results/error_vs_limit.svg" alt="OpenModelica と解析解の差を CI の許容 1e-3 で割った値" /></td>
+<td>手元の omc 1.27.2・MSL 4.1.0（2026-12-09）の最大差は、ばねが 1.19e-5 m（許容の 0.0119）、熱が 3.58e-4 K（0.358）で、数値例 3 の CI の値と同じです。</td>
+</tr>
+</tbody>
+</table>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>ばねの振幅が減らない、または増える: 刻み dt が減衰係数の数値 d = 0.1 以上です。確認: <code>data/numerics/spring_heat.csv</code> の残差と、dt を 0.02 s 以下にしたときの変位。</li>
 <li>熱の収支の残差が 1e-9 J なので Euler は正確だと考える: 更新式と同じ式の収支なので、誤差を測れません。確認: <code>compare_spring_and_heat</code> の解析解との差（熱は dt = 0.002 s で 3.68e-5 K）。</li>

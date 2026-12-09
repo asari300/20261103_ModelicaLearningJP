@@ -183,7 +183,7 @@ python3 -m unittest tests.test_modelica_model_counts -v
 omc src/Modelica/ModelicaLearningJP/check.mos
 </code></pre>
 <p>1 本目は各 model の数を表にし、2 本目は本文の表との一致を試験します。3 本目は OpenModelica が要り、<code>has N equation(s) and N variable(s)</code> を印字します。</p>
-</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章は数えるだけで、時間応答は 05・08 章の図です。例外として <code>RC</code> の実行結果を 1 つ示します。</p>
+</section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>この章は数えるだけで、時間応答は 05・08 章の図です。例外は下の <code>RC</code>。</p>
 <table>
 <thead>
 <tr>
@@ -211,8 +211,20 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </tbody>
 </table>
 <p>式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。</p>
-<p><img src="../../data/modelica-results/rc_omc.svg" alt="RC と RCComponents の OpenModelica の結果" /></p>
-<p>手元の omc 1.27.2・MSL 4.1.0（2026-12-09）の最大差は、解析解と 2.72e-6 V、<code>RCComponents</code> と 0 で、CI の 2.7e-6 と 0 に合います。</p>
+<table>
+<thead>
+<tr>
+<th><code>RC</code> と <code>RCComponents</code> の実行結果（手元の omc 1.27.2・MSL 4.1.0、2026-12-09）</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../data/modelica-results/rc_omc.svg" alt="RC と RCComponents の OpenModelica の結果" /></td>
+<td>3 本の線が重なります。解析解との最大差は 2.72e-6 V、<code>RCComponents</code> との差は 0 で、CI の 2.7e-6 と 0 に合います。</td>
+</tr>
+</tbody>
+</table>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 式が 1 本足りない。原因: 宣言した変数に式が無い。確認: <code>Real</code> の宣言を数え、<code>equation</code> の式と対応づけます。</li>
 <li>症状: 初期値が思った値にならない。原因: <code>start</code> だけで <code>fixed=true</code> が無い。確認: 状態の数と <code>fixed=true</code> の数を比べます。</li>

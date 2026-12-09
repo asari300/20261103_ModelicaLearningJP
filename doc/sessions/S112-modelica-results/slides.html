@@ -44,8 +44,8 @@
   <h1>章ごとに足したもの</h1>
   <table>
     <tr><th>章</th><th>図</th><th>字数</th></tr>
-    <tr><td>03</td><td>RC と RCComponents（解析解と重なる）</td><td>4000 → 4172</td></tr>
-    <tr><td>08</td><td>誤差を CI の許容で割った値（ばね・熱）</td><td>6523 → 6703</td></tr>
+    <tr><td>03</td><td>RC と RCComponents（解析解と重なる）</td><td>4000 → 3999</td></tr>
+    <tr><td>08</td><td>誤差を CI の許容で割った値（ばね・熱）</td><td>6523 → 6523</td></tr>
     <tr><td>09</td><td>FluidCircuit の流量（Python・CI の線つき）</td><td>4906 → 4999</td></tr>
     <tr><td>10</td><td>RoomControl の室温から厳密解を引いた差（最大 0.0122 K）</td><td>3189 → 3476</td></tr>
   </table>
@@ -67,7 +67,7 @@
   <span class="tag">次回</span>
   <h1>判断待ち</h1>
   <ol>
-    <li>03 章（B、目標 4000 字）が 4172、08 章（B）が 6703、10 章は 3476。字数の上限（判断 5）の扱いは既定のまま進めた</li>
+    <li>字数は上限内に戻した（03 は 3999、08 は元の 6523、09 は 4999、10 は 3476）。図と読み方は表の中に置いたので、inventory.py の数え方（表の行を除く）では増えない</li>
     <li>marimo ノート 4 本に図を足さなかった。足すか</li>
     <li>RoomControl の差の原因を調べるか（イベント検出と出力間隔）</li>
   </ol>

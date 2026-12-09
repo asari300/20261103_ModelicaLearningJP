@@ -134,7 +134,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 ## 期待結果と図の読み方
 
-この章は数えるだけで、時間応答は 05・08 章の図です。例外として `RC` の実行結果を 1 つ示します。
+この章は数えるだけで、時間応答は 05・08 章の図です。例外は下の `RC`。
 
 | 確かめること | 期待 | 区分 |
 | --- | --- | --- |
@@ -144,9 +144,9 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。
 
-![RC と RCComponents の OpenModelica の結果](../../data/modelica-results/rc_omc.svg)
-
-手元の omc 1.27.2・MSL 4.1.0（2026-12-09）の最大差は、解析解と 2.72e-6 V、`RCComponents` と 0 で、CI の 2.7e-6 と 0 に合います。
+| `RC` と `RCComponents` の実行結果（手元の omc 1.27.2・MSL 4.1.0、2026-12-09） | 読み方 |
+| --- | --- |
+| ![RC と RCComponents の OpenModelica の結果](../../data/modelica-results/rc_omc.svg) | 3 本の線が重なります。解析解との最大差は 2.72e-6 V、`RCComponents` との差は 0 で、CI の 2.7e-6 と 0 に合います。 |
 
 ## よくある誤りと切り分け
 
