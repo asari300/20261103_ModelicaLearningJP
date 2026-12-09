@@ -77,3 +77,26 @@ python3 src/Modelica/external/verify_aixlib.py /tmp/aixlib.log /tmp/aixlib-out
 - IBPSA は master の commit。タグ付きのリリース（v3.0.0、2018）は MSL 3.2 系で、この教材の MSL 4.1.0 とは別の版。
 - 2 つとも 1 つの `Examples` だけ。他のクラス、ライブラリ付属の参照結果（`Resources/ReferenceResults`）との比較はしていない。
 - 検査の閾値は、手元の試し運転を見てから、式で説明できる幅に置いた（`verify_ibpsa.py`・`verify_aixlib.py` の冒頭）。
+
+## Chemical と PowerSystems の例（S111。VCLib は動かなかった）
+
+同じ `ibpsa-aixlib` ジョブが、commit を固定して取得した 2 つのライブラリの例を 1 つずつ回す。調査（ライセンス・版・`uses`・出典・確認日）は [doc/research/libraries-2026-12-09.md](../../../doc/research/libraries-2026-12-09.md)。
+
+| | Chemical | PowerSystems |
+| --- | --- | --- |
+| 版 | v2.0.0、commit `2da36279db8adf3effa142a8dfa270c40b0e517d`（BSD 3-Clause。`uses` は Modelica 4.0.0 で、4.1.0 が読み込まれる） | v2.0.0、commit `1ecfd2648d7cd54ed88926594455b713186529de`（Modelica License 2.0。`uses` は Modelica 4.0.0 で、4.1.0 が読み込まれる） |
+| 例 | `Chemical.Examples.HeatingOfWater`（水 1 kg に 4180 W、1 s） | `PowerSystems.Examples.Introductory.Units`（三相 408 V・20 Ω の抵抗負荷を SI と pu で 2 つ、0.1 s） |
+| 検査 | 264 式・264 変数。質量保存、1 s の上昇 1.0000 K、暗黙の比熱 4179.8 J/(kg K)（MSL の 4184 の 0.5 % 以内） | 208 式・208 変数。P = V²/R = 8323.2 W、I = 20.4 A、pu と SI の一致、50 Hz の回転 |
+| 照合 | `verify-chemical.mos`・`verify_chemical.py` | `verify-powersystems.mos`・`verify_powersystems.py` |
+
+```sh
+export CHEMICAL_ROOT=/tmp/modelica-chemical POWERSYSTEMS_ROOT=/tmp/modelica-powersystems   # 各 commit を git fetch --depth 1 して checkout
+OUTDIR=/tmp/chemical-out omc src/Modelica/external/verify-chemical.mos | tee /tmp/chemical.log
+python3 src/Modelica/external/verify_chemical.py /tmp/chemical.log /tmp/chemical-out
+OUTDIR=/tmp/powersystems-out omc src/Modelica/external/verify-powersystems.mos | tee /tmp/powersystems.log
+python3 src/Modelica/external/verify_powersystems.py /tmp/powersystems.log /tmp/powersystems-out
+```
+
+手元の結果（OpenModelica 1.27.2、2026-12-09。CI の run は未確認）は上の表のとおりで、全項目が許容幅内だった。Chemical の `HeatingOfWater` は、初期化で t = 0 に範囲外の assertion 警告が 2 件出る（初期化もシミュレーションも成功する。`verify_chemical.py` は件数を出すだけ）。
+
+VCLib（X-HD の `issue01_VCLibDev`）は、`HeatPumpFlowSheets/HPS_model/Components/` に `package.mo` が無く、`omc` が `Expected file .../HPS_model/Components.mo to exist` で読み込みに失敗した。CI には足していない。
