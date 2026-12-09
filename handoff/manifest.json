@@ -1,6 +1,6 @@
 {
-  "git_base": "0266658939e75618cd058e9012d663fa045b65bf",
-  "created_utc": "2026-12-09T12:04:02.283237+00:00",
+  "git_base": "6487a5a68b3f6cb7ff7d9d6c943d729751e72623",
+  "created_utc": "2026-12-09T12:20:48.115663+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -304,8 +304,8 @@
     },
     {
       "path": "book/chapters/03-language.md",
-      "size": 10766,
-      "sha256": "ee0bc2eb0a03ac333f5f0380e5ab38be07827f166a18bff9ad275ac880029fa6"
+      "size": 11101,
+      "sha256": "66ade4fc758b31bf1af48432fffb86a10daf31c7cf7f44979429da27e6820dc5"
     },
     {
       "path": "book/chapters/04-acausal.md",
@@ -329,18 +329,18 @@
     },
     {
       "path": "book/chapters/08-basic-models.md",
-      "size": 16432,
-      "sha256": "bfde4e2dd818e966479dc5494d11ce2e076185dd6b1a6a1f246cae6ff69d28a9"
+      "size": 16741,
+      "sha256": "21c3a6ed4fe21bf064654451142e53ce8d926662f9711fc9a94dc3da5d18c91f"
     },
     {
       "path": "book/chapters/09-fluid-media.md",
-      "size": 11123,
-      "sha256": "ea05a4fae2f19e78f33f4739dd0a6fc1f82cabf7e118e1fe354de1a08567905f"
+      "size": 11276,
+      "sha256": "f94b4762c205f89a01ad3461280bd2e97df3270e01988a5bfd8f43ef2498dcfd"
     },
     {
       "path": "book/chapters/10-building-thermal.md",
-      "size": 7974,
-      "sha256": "7fdb77de9b382e077c2383773a3d7c1e9c0dfad1f1e58c48879d888685ce1468"
+      "size": 8533,
+      "sha256": "7e2d30639d7d359f8bf98b3d8ab71b11dfefc70f762ee89ee58663365dad2bbc"
     },
     {
       "path": "book/chapters/11-buildings.md",
@@ -1743,6 +1743,86 @@
       "sha256": "3605ff34b60bac21d9f3d13e3dd0ae1f76890bc62b984b87dbce6a0353667910"
     },
     {
+      "path": "data/modelica-results/FluidCircuit.csv",
+      "size": 12002,
+      "sha256": "012c1ff5d9a41c52447357e9ca96ab2f79d249b10148ccea3c533776cc031fc8"
+    },
+    {
+      "path": "data/modelica-results/HeatCapacity.csv",
+      "size": 11832,
+      "sha256": "5e828df60f44dd038e5f147af6aaf38d25c1c207132380bcb9bf5683127233bb"
+    },
+    {
+      "path": "data/modelica-results/HeatCapacityComponents.csv",
+      "size": 11839,
+      "sha256": "eca71850a829ab82e80e1887cb85cc20287350779ebd39e05924692b4af89fe8"
+    },
+    {
+      "path": "data/modelica-results/RC.csv",
+      "size": 11999,
+      "sha256": "abc366d1f3200e91837e10d86236eb383a92d172f25e28ea512f050e277c1d89"
+    },
+    {
+      "path": "data/modelica-results/RCComponents.csv",
+      "size": 12009,
+      "sha256": "cbe7617acb803e7c0d10cff67968fbe93156aeb4ee3047405662f5f448aab8d5"
+    },
+    {
+      "path": "data/modelica-results/README.md",
+      "size": 1125,
+      "sha256": "263e8ce99fd3b4b6b3d1f68eb3a522ee3050c2bbf18fb01ac1c8585a587afb34"
+    },
+    {
+      "path": "data/modelica-results/RoomControl.csv",
+      "size": 33437,
+      "sha256": "17129fd794285efefe004d4a1d90e5002ccb48954b12785950ffc44695329a3f"
+    },
+    {
+      "path": "data/modelica-results/SpringMass.csv",
+      "size": 22447,
+      "sha256": "d9350dc0d6c6618a1238290ed210498aa85e1eb7b2dbc988bd7e3bc694a57172"
+    },
+    {
+      "path": "data/modelica-results/SpringMassComponents.csv",
+      "size": 12662,
+      "sha256": "2de58489e748ddece30988a3042856d4eabd9c08a02e4c273a0ae38b6406ec1e"
+    },
+    {
+      "path": "data/modelica-results/comparison.csv",
+      "size": 926,
+      "sha256": "6ed1d60b94ad2b05a0a39e41fb945e6c09b9cdd3b545fb381890c80d9c9504c9"
+    },
+    {
+      "path": "data/modelica-results/counts.csv",
+      "size": 175,
+      "sha256": "7ba4a4be3c07629fcee42ac3ab31268c2dc321dac23cd14dd279bcce18918957"
+    },
+    {
+      "path": "data/modelica-results/error_vs_limit.svg",
+      "size": 15567,
+      "sha256": "db0f03ed4426e2e484d78b1b9fc722c0eb53df5cef5f10d52bc34c4204c9e026"
+    },
+    {
+      "path": "data/modelica-results/flow_omc.svg",
+      "size": 9554,
+      "sha256": "8de9e80928aacf8248c61a5eb5d019f532a04476d810b7f4cb3c8847b58922f0"
+    },
+    {
+      "path": "data/modelica-results/provenance.json",
+      "size": 1047,
+      "sha256": "fd1b1aac19ecca26305591eff862fb53fada6f462f4bf4f55bd8f7f1c4fa72e7"
+    },
+    {
+      "path": "data/modelica-results/rc_omc.svg",
+      "size": 20428,
+      "sha256": "f1c756c85bf6d05cddfc04f8609f9989a592106449cda1ec0cace22cd662fb61"
+    },
+    {
+      "path": "data/modelica-results/room_omc_minus_exact.svg",
+      "size": 8902,
+      "sha256": "1335f061e8525a1dcc9730f07bc406da620e24d863c3fe29a0097873de3b057d"
+    },
+    {
       "path": "data/numerics/euler_error_vs_dt.csv",
       "size": 411,
       "sha256": "dd7bc0a51c4df128af8d0d5dda40db42f678d8c86c15790cb95a2e48baa535ec"
@@ -2254,13 +2334,13 @@
     },
     {
       "path": "doc/plan/book.md",
-      "size": 72777,
-      "sha256": "2bc177c67263c499186553f51b641058f2921479e17f12bfe8b08a92437a5817"
+      "size": 73489,
+      "sha256": "3810152f7123487044b0a060c28846b7c4f8002748e98724ace9821942332da6"
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 119169,
-      "sha256": "97046df51152916a8f242b505c3305077041c0f8e57d732a4b22f9a0dda42899"
+      "size": 119994,
+      "sha256": "bca4f2e4c6950133819194f2eb85eae3ba32dbddc9e5b0239e480e4e97e34741"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2424,8 +2504,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 76642,
-      "sha256": "bcbc99fef4c0530a1bea173f762eddad57f620af541f5e92c143ce3f7c1ff1e5"
+      "size": 77479,
+      "sha256": "bb8489adeea5c31e903b9c315bfe0e250be3c1ca941ff56c1713e10e03eca7ff"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3523,6 +3603,16 @@
       "sha256": "279849e6e2ea8d21605d485c69d83c30d9ad9f6b1b94a24edec99a6e89505fe5"
     },
     {
+      "path": "doc/sessions/S112-modelica-results/slides.html",
+      "size": 4541,
+      "sha256": "e786119877bc45c20b3df27449ac0b972a13e6790a9cce4881a5e2039e52c8e2"
+    },
+    {
+      "path": "doc/sessions/S112-modelica-results/\u89e3\u8aac\u66f8.md",
+      "size": 4388,
+      "sha256": "af4a98006230d4197010380575b5074f546aaca4626b0d7e4a7cd881a01b5619"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4358,6 +4448,11 @@
       "sha256": "299502da0c48a39c9bc09724b4e2ad07476568fbd421cbd2821a4bb42b740280"
     },
     {
+      "path": "log/work/2026-12-09-s112-modelica-results.md",
+      "size": 3635,
+      "sha256": "bf46447e79b966afef811529947b3d6969c56915ff5a30b083e5a69ed6d864e9"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4499,8 +4594,8 @@
     },
     {
       "path": "slides/chapters/03-language.html",
-      "size": 20364,
-      "sha256": "5e2cf67bf221c448fce53b6d5da55d385eb4c084c06d53a16d1ecbb336448bb4"
+      "size": 20760,
+      "sha256": "8e4390cb3911ca37acaabe0d8bfdbc108e83168e2fdecc332382196d115fef02"
     },
     {
       "path": "slides/chapters/04-acausal.html",
@@ -4524,18 +4619,18 @@
     },
     {
       "path": "slides/chapters/08-basic-models.html",
-      "size": 25696,
-      "sha256": "e331c05772aecd2e85e98a0fe021d66303d67fea6f822ffb3e54ff90ee223f41"
+      "size": 26033,
+      "sha256": "5fa60fd416d35e2ff04a6df96d1ee0538e47abd7b7fe140512af1e59910ed8c4"
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
-      "size": 18946,
-      "sha256": "2fd48ecaec8d95927c0c68403546bb381a7f0818132702396d5e309320f3c566"
+      "size": 19127,
+      "sha256": "52528e48a08b27c104b6c75559271677a036d6d7ea59f0d358284c405b025568"
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
-      "size": 15238,
-      "sha256": "8ce73e4b4638eb3164f561113fa0fb93dde3c67c67414a0955c079a1de8f109b"
+      "size": 15836,
+      "sha256": "128666d31066beb4acc2987e227c83c4da241978983bc6fdd1c350e63f661b54"
     },
     {
       "path": "slides/chapters/11-buildings.html",
@@ -4903,6 +4998,11 @@
       "sha256": "193b706e1761b4ad3ad6cdcbd83716de39578380fc61e404c3c9247d9a605c62"
     },
     {
+      "path": "src/Modelica/refresh_modelica_results.py",
+      "size": 4173,
+      "sha256": "90526fc559e4c2bea9d9092601646c040249dd395cf3401dd20bb809bbdd1ecb"
+    },
+    {
       "path": "src/Modelica/rumoca/Decay.mo",
       "size": 118,
       "sha256": "976eb836bcfe9b493340819998bc1d735d9ac9933514544e213df59f325fd59c"
@@ -5186,6 +5286,11 @@
       "path": "src/Python/figures/fig_ip_inventory.py",
       "size": 10896,
       "sha256": "5fff5aa33cc36f068264b5183d63cf9e93ae329ed8b81e939252486d55adbdd8"
+    },
+    {
+      "path": "src/Python/figures/fig_modelica_results.py",
+      "size": 12589,
+      "sha256": "e25d87f1fbed819f2869a53eaa2e81d3dd17529598d5c198603dd07d850c969c"
     },
     {
       "path": "src/Python/figures/fig_numerics.py",
@@ -5758,6 +5863,11 @@
       "sha256": "f0631a3fce262c4f98508cd6c316ce9deb303e4a649b2682e23c2ebd2522847e"
     },
     {
+      "path": "tests/test_modelica_results.py",
+      "size": 2022,
+      "sha256": "aead9e9882f8564dcbe97387e7166d817b026584c43306ed1f60cac0ed97880f"
+    },
+    {
       "path": "tests/test_modelica_rumoca_check.py",
       "size": 1819,
       "sha256": "7bf118b474ac3e36facd1e74a2c6078f71c059ba4ec31fd19b81b757174b7b6c"
@@ -5869,8 +5979,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1826,
-      "sha256": "f13cfc5c97a9575d1d5a58ccfbc51d7d6c498f27e712e589888b4832eae52426"
+      "size": 1858,
+      "sha256": "b9ac1473cac39725c96af94390aacb0269783eb7da48f0c7eee8d25192ee9ba7"
     }
   ]
 }
