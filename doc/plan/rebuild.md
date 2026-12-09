@@ -297,3 +297,4 @@ log/work/ log/sessions/ log/review/
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
 - ローカルブランチ `origin/main`、prunable な worktree `asari300/flatworm` は削除済み。主 checkout の未コミット `README.md` 差分は破棄済み（いずれもユーザー判断）。
+| 2026-12-10 | S117 | 完了（`feature/s117-remaining-libraries`。マージは親） | 教材が挙げて未実行のライブラリを洗い出し、ClaRa（TILMedia ClaRa 1.9.0 を足して `StaticCycles.Check.TestStacy1`）・OMChemSim（`master` の `Heater`）・VirtualFCS v3.0.1（`CycleBatteryCell`）を手元で実行して IF97・保存則で照合。`ibpsa-aixlib` に step を足した（14 ジョブのまま）。17 章の表に 3 行。14 章の本文は変えない。判断 7 件は解説書の「次回」 |

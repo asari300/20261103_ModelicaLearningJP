@@ -102,3 +102,37 @@ python3 src/Modelica/external/verify_powersystems.py /tmp/powersystems.log /tmp/
 新しい版（Chemical の `master`・2.0.2、PowerSystems の `master`）でも、同じ `.mos` と `verify_*.py` が無改造で通った（S114、手元で実行。[doc/research/library-upgrade-check-2026-12-09.md](../../../doc/research/library-upgrade-check-2026-12-09.md)）。CI の固定は v2.0.0 のまま。
 
 VCLib（X-HD の `issue01_VCLibDev`）は、`HeatPumpFlowSheets/HPS_model/Components/` に `package.mo` が無く、`omc` が `Expected file .../HPS_model/Components.mo to exist` で読み込みに失敗した。CI には足していない。
+
+
+# ClaRa・OMChemSim・VirtualFCS の例（S117）
+
+同じ `ibpsa-aixlib` ジョブが、commit を固定して取得した 3 つのライブラリ（と ClaRa が呼ぶ TILMedia ClaRa）の例を 1 つずつ回す。調査（ライセンス・版・`uses`・出典・確認日・実行しなかったもの）は [doc/research/libraries-2026-12-10.md](../../../doc/research/libraries-2026-12-10.md)。
+
+| | ClaRa | OMChemSim | VirtualFCS |
+| --- | --- | --- | --- |
+| 版 | commit `573a02b1194e3eb2fb289e560b717f66de4b0f65`（タグ無し、1.9.0）と、TILMedia ClaRa のタグ 1.9.0（commit `1845376fb70a32e51c8bbf75ae999c27662b376e`） | `master` の commit `264512978659af5120530be307d371735224743b`（v0.9.0 には `Heater` の例が無い） | v3.0.1、commit `9830f03d094c5ebb7aa6edfd51ba8887e32d6f60` |
+| ライセンス | ソースの頭書きは BSD 3-Clause（リポジトリに `LICENSE` は無く、配布元のサイトは Modelica License 2.0）。TILMedia ClaRa は BSD 3-Clause | BSD 3-Clause | MIT |
+| 例 | `ClaRa.StaticCycles.Check.TestStacy1`（再熱つき Rankine サイクルの静的な 5 部品） | `Simulator.Examples.Heater.HeaterSimulation`（3 成分の液を 2 MW で加熱） | `VirtualFCS.Examples.ElectrochemicalComponents.CycleBatteryCell`（Li-ion セルの 2 時間の充放電） |
+| 検査 | 57 式・57 変数。h が IAPWS-IF97（MSL）と一致、等エントロピー膨張、圧力・流量、熱効率、第 1・第 2 法則 | 347 式・347 変数。モル収支、質量流量、エネルギー収支、相、気液平衡、水の飽和蒸気圧 | 253 式・253 変数。クーロン計数、充放電の 1 周期、熱収支、対流と放射の法則 |
+| 照合 | `verify-clara.mos`・`verify_clara.py` | `verify-omchemsim.mos`・`verify_omchemsim.py` | `verify-virtualfcs.mos`・`verify_virtualfcs.py` |
+
+ClaRa は TILMedia ClaRa の**ソースの無いコンパイル済みの共有ライブラリ**（`libTILMedia190ClaRa.so`）を呼ぶ。ClaRa のディレクトリ名が `ClaRa` でないと `omc` が読み込めない。ClaRa の SMArtInt と VirtualFCS の Modelica_DeviceDrivers は、この 2 つの例が使わないので取得しない（読み込みを飛ばした通知が出る）。
+
+```sh
+export CLARA_ROOT=/tmp/modelica-clara TILMEDIA_ROOT=/tmp/modelica-tilmedia   # CLARA_ROOT の中に ClaRa/（ClaRa の clone）。TILMEDIA_ROOT は TILMedia ClaRa の clone
+export OMCHEMSIM_ROOT=/tmp/modelica-omchemsim VIRTUALFCS_ROOT=/tmp/modelica-virtualfcs
+OUTDIR=/tmp/clara-out omc src/Modelica/external/verify-clara.mos | tee /tmp/clara.log
+python3 src/Modelica/external/verify_clara.py /tmp/clara.log /tmp/clara-out
+OUTDIR=/tmp/omchemsim-out omc src/Modelica/external/verify-omchemsim.mos | tee /tmp/omchemsim.log
+python3 src/Modelica/external/verify_omchemsim.py /tmp/omchemsim.log /tmp/omchemsim-out
+OUTDIR=/tmp/virtualfcs-out omc src/Modelica/external/verify-virtualfcs.mos | tee /tmp/virtualfcs.log
+python3 src/Modelica/external/verify_virtualfcs.py /tmp/virtualfcs.log /tmp/virtualfcs-out
+```
+
+手元の結果（OpenModelica 1.27.2、2026-12-10。CI の run は未確認）は全項目が許容幅内だった。数値と許容誤差の根拠は調査ファイルの 2〜4 節と各 `verify_*.py` の冒頭。
+
+## 制限
+
+- 手元で通った 1 回。CI の run で同じ検査が通るかは、push 後の結果による。
+- ClaRa は `StaticCycles` の 1 例だけ。全体の蒸気サイクル（`Examples.SteamCycle_01`）は `checkModel` だけで、`simulate` は未実行。SMArtInt を使うモデルは未実行。
+- TILMedia の共有ライブラリはソースが無く、中身を確かめていない（commit の固定で内容は決まる）。

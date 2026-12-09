@@ -139,7 +139,7 @@ python3 scripts/build_catalog.py search 化学
 <thead>
 <tr>
 <th>候補（配布元の版）</th>
-<th>手元で実行（OpenModelica 1.27.2、2026-12-09。CI の run は未確認で、カタログの「CI での実行」の列は未更新。<a href="../../src/Modelica/external/README.md">手順と結果</a>）</th>
+<th>手元で実行（OpenModelica 1.27.2、行に日付がなければ 2026-12-09。CI の run は未確認で、カタログの「CI での実行」の列は未更新。<a href="../../src/Modelica/external/README.md">手順と結果</a>）</th>
 </tr>
 </thead>
 <tbody>
@@ -154,6 +154,18 @@ python3 scripts/build_catalog.py search 化学
 <tr>
 <td>VCLib（X-HD の開発ブランチ）</td>
 <td>動かなかった。<code>package.order</code> が挙げる <code>HPS_model/Components</code> に <code>package.mo</code> が無く、読み込みの段階で失敗した。CI には足していない</td>
+</tr>
+<tr>
+<td>OMChemSim（<code>master</code> の commit <code>26451297</code>、BSD 3-Clause。2026-12-10）</td>
+<td><code>Simulator.Examples.Heater.HeaterSimulation</code>（メタノール・エタノール・水の液 100 mol/s を 2 MW で加熱）。347 式・347 変数で <code>checkModel</code> と <code>simulate</code> が通り、モル収支・F (H_out - H_in) = Q = 2 MW・気液平衡の式が成り立ち、水の K P は IAPWS-IF97 の飽和圧力と 4.4e-4 の差。v0.9.0 のタグには <code>Heater</code> の例が無く使えない</td>
+</tr>
+<tr>
+<td>VirtualFCS v3.0.1（MIT。2026-12-10）</td>
+<td><code>Examples.ElectrochemicalComponents.CycleBatteryCell</code>（Li-ion セルに ±2.6 A を 3600 s ずつ）。253 式・253 変数で通り、SOC はクーロン計数（∫i dt / 9360 C）と 5.2e-6 以内で一致し、熱収支 m cp ΔT = 1181.5 J は積分した熱量 1181.3 J と合う。Modelica_DeviceDrivers は入れていない（実時間の例だけが使う）</td>
+</tr>
+<tr>
+<td>ClaRa 1.9.0（ソースの頭書きは BSD 3-Clause、配布元のサイトは Modelica License 2.0。2026-12-10）</td>
+<td><code>StaticCycles.Check.TestStacy1</code>（再熱つき Rankine サイクルの静的な 5 部品）。57 式・57 変数で通り、各点の h は IAPWS-IF97 と 1.7e-3 以内、熱効率 0.4689 は IF97 の 0.4690 と合い Carnot の 0.637 より小さい。TILMedia ClaRa 1.9.0 の<strong>ソースの無い共有ライブラリ</strong>を呼ぶ。SMArtInt は使わない例だけを回した</td>
 </tr>
 </tbody>
 </table>

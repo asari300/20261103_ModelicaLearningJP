@@ -1,0 +1,8 @@
+// S117: CI の ibpsa-aixlib ジョブが回す。VIRTUALFCS_ROOT（VirtualFCS v3.0.1 の clone。中に VirtualFCS/ がある）と OUTDIR（結果の置き場）は環境変数で渡す。
+// VirtualFCS の package.mo は `uses` で Modelica 4.1.0 と Modelica_DeviceDrivers 2.1.0 を要求する。DeviceDrivers は実時間の例（キー入力・ジョイスティック）だけが使うので入れない（読み込みを飛ばした通知が出る）。
+// 照合は src/Modelica/external/verify_virtualfcs.py。2 時間（7200 s）の充放電を 10 s 間隔で出す。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile(getEnvironmentVar("VIRTUALFCS_ROOT") + "/VirtualFCS/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(VirtualFCS.Examples.ElectrochemicalComponents.CycleBatteryCell); getErrorString();
+simulate(VirtualFCS.Examples.ElectrochemicalComponents.CycleBatteryCell, stopTime=7200, numberOfIntervals=720, tolerance=1e-6, outputFormat="csv", fileNamePrefix="CycleBatteryCell", variableFilter="time|liIonCell\\.(pin_p\\.i|pin_p\\.v|chargeCounter\\.SOC|heatCapacitor\\.T|heatSource\\.Q_flow)|BMS\\.chargeCounter\\.SOC|convection\\.Q_flow|bodyRadiation\\.Q_flow"); getErrorString();

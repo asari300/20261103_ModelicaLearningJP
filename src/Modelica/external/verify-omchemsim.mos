@@ -1,0 +1,8 @@
+// S117: CI の ibpsa-aixlib ジョブが回す。OMCHEMSIM_ROOT（OMChemSim の clone。中に Simulator/ がある）と OUTDIR（結果の置き場）は環境変数で渡す。
+// OMChemSim の Simulator パッケージは `uses` を持たない（Modelica.Units.SI と Modelica.Icons だけを使う）。外部関数・外部ライブラリは無い。
+// 照合は src/Modelica/external/verify_omchemsim.py。定常の例なので 1 区間・1 時刻だけ出す。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile(getEnvironmentVar("OMCHEMSIM_ROOT") + "/Simulator/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(Simulator.Examples.Heater.HeaterSimulation); getErrorString();
+simulate(Simulator.Examples.Heater.HeaterSimulation, stopTime=1, numberOfIntervals=1, tolerance=1e-6, outputFormat="csv", fileNamePrefix="Heater", variableFilter="time|B1\\.Q|S[12]\\.(F_p|F_pc|Fm_p|H_p|x_pc|K_c)\\[.*|S[12]\\.(P|T|Pbubl|Pdew|xvap)"); getErrorString();

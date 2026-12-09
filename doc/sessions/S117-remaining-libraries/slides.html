@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S117 残りのライブラリを動かす（ClaRa・OMChemSim・VirtualFCS） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S117 残りのライブラリを動かす">
+
+<section class="slide" id="S01">
+  <span class="tag">S117 · 2026-12-10 · 本編 第 4 波</span>
+  <h1>未実行だったライブラリのうち 3 つが動いた</h1>
+  <p class="lead">所有者の判断「扱うライブラリを増やす」「実行してよい」の続き。教材が名前を挙げて未実行だった Modelica ライブラリ 8 件のうち、ClaRa・OMChemSim・VirtualFCS を OpenModelica 1.27.2 + MSL 4.1.0 で試した。</p>
+  <div class="big">3 つとも<b>手元で実行</b>して物理で照合した。CI の run は<b>これから</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">一覧</span>
+  <h1>教材が挙げるライブラリの区分</h1>
+  <table>
+    <tr><th>区分</th><th>ライブラリ</th></tr>
+    <tr><td>CI で実行済み</td><td>MSL、Buildings、IBPSA、AixLib、Chemical、PowerSystems</td></tr>
+    <tr><td>S111 で失敗</td><td>VCLib（package.order の不整合）</td></tr>
+    <tr><td>S117 で実行</td><td>ClaRa、OMChemSim、VirtualFCS</td></tr>
+    <tr><td>未実行</td><td>AircraftDynamics、VDCWorkbench、CEA HTSE、BuildingSystems、IDEAS</td></tr>
+    <tr><td>対象外</td><td>VCLibPy、ModelicaGym（Python）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">ClaRa（14 章）</span>
+  <h1>動いた: TILMedia の共有ライブラリを呼ぶ</h1>
+  <ul>
+    <li>ClaRa 1.9.0 は TILMedia ClaRa 1.9.0（BSD、<b>ソースの無い</b>コンパイル済みの .so）を要する。SMArtInt はこの例では要らない</li>
+    <li>StaticCycles.Check.TestStacy1: 57 式・57 変数、2 s を 1.4 秒で実行</li>
+    <li>各点の h は MSL の IAPWS-IF97 と 1.7e-3 以内（ポンプ出口）、ほかは 1.2e-4 以内</li>
+    <li>熱効率 0.4689（IF97 で組むと 0.4690）、Carnot の 0.637 より小さい、出力 747 MW</li>
+    <li>ライセンスはソースの頭書きが BSD、配布元のサイトは Modelica License 2.0 で食い違う</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">OMChemSim・VirtualFCS</span>
+  <h1>保存則と平衡の式で照合した</h1>
+  <table>
+    <tr><th>例</th><th>式・変数</th><th>照合した物理</th></tr>
+    <tr><td>OMChemSim Heater（<code>master</code>）</td><td>347・347</td><td>モル収支、F ΔH = 2 MW、気液平衡、水の K P が IF97 と 4.4e-4 の差</td></tr>
+    <tr><td>VirtualFCS CycleBatteryCell（v3.0.1）</td><td>253・253</td><td>SOC がクーロン計数と 5.2e-6、m cp ΔT = 1181.5 J と積分した熱量 1181.3 J</td></tr>
+  </table>
+  <p>OMChemSim の v0.9.0 のタグには Heater の例が無く、<code>master</code> の commit に固定した。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">CI</span>
+  <h1><code>ibpsa-aixlib</code> ジョブに step を足した</h1>
+  <ul>
+    <li>ジョブ数は 14 のまま。step は 19 から 33（<code>timeout-minutes: 20</code>。直前の run は 73 秒）</li>
+    <li>commit 固定（4 つ）、<code>rev-parse HEAD</code> で照合、<code>actions/cache</code> の鍵は commit</li>
+    <li>ClaRa は <code>modelica-clara/ClaRa</code> に取得する（ディレクトリ名が違うと読み込めない）</li>
+    <li>試験は合成データで 28 件。CI の run は未実行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>ソースの無い共有ライブラリ（TILMedia）を CI で実行してよいか</li>
+    <li>14 章の「実行できる .mo が無い」を書き換えるか</li>
+    <li>未実行の次の候補（IDEAS、HTSE）を回すか</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

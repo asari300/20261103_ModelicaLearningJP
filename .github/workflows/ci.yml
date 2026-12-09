@@ -386,7 +386,9 @@ jobs:
     #   AixLib v3.0.1 の ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement（1 年。13 章。SDF・Modelica_DeviceDrivers は入れない）
     # S111: Chemical v2.0.0（BSD-3-Clause）の Examples.HeatingOfWater（1 s、熱収支）と PowerSystems v2.0.0（Modelica License 2）の Examples.Introductory.Units（0.1 s、回路の式）を足した。
     #   VCLib（X-HD の issue01_VCLibDev）は package.order が指すファイルが無く読み込みで失敗するので足さない（doc/research/libraries-2026-12-09.md）
-    # 取得は commit を確かめてから actions/cache に置く（Buildings と同じ。理由は src/Modelica/external/README.md）。4 つを 1 ジョブにしたのは OpenModelica を入れる時間を 1 回にするため
+    # S117: ClaRa 1.9.0（StaticCycles.Check.TestStacy1。TILMedia ClaRa 1.9.0 の同梱の共有ライブラリを呼ぶ）、OMChemSim（Examples.Heater.HeaterSimulation）、VirtualFCS v3.0.1（Examples.ElectrochemicalComponents.CycleBatteryCell）を足した（doc/research/libraries-2026-12-10.md）。
+    #   ClaRa は SMArtInt を使わない例だけを回すので SMArtInt は取得しない。VirtualFCS の Modelica_DeviceDrivers も同様
+    # 取得は commit を確かめてから actions/cache に置く（Buildings と同じ。理由は src/Modelica/external/README.md）。7 つを 1 ジョブにしたのは OpenModelica を入れる時間を 1 回にするため
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -395,6 +397,10 @@ jobs:
       AIXLIB_COMMIT: e5df9a8da27833ee391c2f7a0adbcd80278f47d2
       CHEMICAL_COMMIT: 2da36279db8adf3effa142a8dfa270c40b0e517d
       POWERSYSTEMS_COMMIT: 1ecfd2648d7cd54ed88926594455b713186529de
+      CLARA_COMMIT: 573a02b1194e3eb2fb289e560b717f66de4b0f65
+      TILMEDIA_COMMIT: 1845376fb70a32e51c8bbf75ae999c27662b376e
+      OMCHEMSIM_COMMIT: 264512978659af5120530be307d371735224743b
+      VIRTUALFCS_COMMIT: 9830f03d094c5ebb7aa6edfd51ba8887e32d6f60
     steps:
       - uses: actions/checkout@v7
       - name: OpenModelica 1.27.2 を入れる
@@ -427,6 +433,26 @@ jobs:
         with:
           path: ${{ runner.temp }}/modelica-powersystems
           key: powersystems-${{ env.POWERSYSTEMS_COMMIT }}
+      - uses: actions/cache@v6
+        id: cache-clara
+        with:
+          path: ${{ runner.temp }}/modelica-clara
+          key: clara-${{ env.CLARA_COMMIT }}
+      - uses: actions/cache@v6
+        id: cache-tilmedia
+        with:
+          path: ${{ runner.temp }}/modelica-tilmedia
+          key: tilmedia-${{ env.TILMEDIA_COMMIT }}
+      - uses: actions/cache@v6
+        id: cache-omchemsim
+        with:
+          path: ${{ runner.temp }}/modelica-omchemsim
+          key: omchemsim-${{ env.OMCHEMSIM_COMMIT }}
+      - uses: actions/cache@v6
+        id: cache-virtualfcs
+        with:
+          path: ${{ runner.temp }}/modelica-virtualfcs
+          key: virtualfcs-${{ env.VIRTUALFCS_COMMIT }}
       - name: IBPSA を commit で取得する
         if: steps.cache-ibpsa.outputs.cache-hit != 'true'
         run: |
@@ -468,14 +494,65 @@ jobs:
               && git -C "$RUNNER_TEMP/modelica-powersystems" checkout -q --detach FETCH_HEAD && break
             sleep 20
           done
+      - name: ClaRa を commit（1.9.0）で取得する
+        if: steps.cache-clara.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-clara"
+            git init -q "$RUNNER_TEMP/modelica-clara/ClaRa" \
+              && git -C "$RUNNER_TEMP/modelica-clara/ClaRa" remote add origin https://github.com/ClaRaLibrary/ClaRa.git \
+              && git -C "$RUNNER_TEMP/modelica-clara/ClaRa" fetch -q --depth 1 origin "$CLARA_COMMIT" \
+              && git -C "$RUNNER_TEMP/modelica-clara/ClaRa" checkout -q --detach FETCH_HEAD && break
+            sleep 20
+          done
+      - name: TILMedia ClaRa を commit（タグ 1.9.0）で取得する
+        if: steps.cache-tilmedia.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-tilmedia"
+            git init -q "$RUNNER_TEMP/modelica-tilmedia" \
+              && git -C "$RUNNER_TEMP/modelica-tilmedia" remote add origin https://github.com/TLK-Thermo/TILMediaClaRa.git \
+              && git -C "$RUNNER_TEMP/modelica-tilmedia" fetch -q --depth 1 origin "$TILMEDIA_COMMIT" \
+              && git -C "$RUNNER_TEMP/modelica-tilmedia" checkout -q --detach FETCH_HEAD && break
+            sleep 20
+          done
+      - name: OMChemSim を commit で取得する
+        if: steps.cache-omchemsim.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-omchemsim"
+            git init -q "$RUNNER_TEMP/modelica-omchemsim" \
+              && git -C "$RUNNER_TEMP/modelica-omchemsim" remote add origin https://github.com/FOSSEE/OMChemSim.git \
+              && git -C "$RUNNER_TEMP/modelica-omchemsim" fetch -q --depth 1 origin "$OMCHEMSIM_COMMIT" \
+              && git -C "$RUNNER_TEMP/modelica-omchemsim" checkout -q --detach FETCH_HEAD && break
+            sleep 20
+          done
+      - name: VirtualFCS を commit（v3.0.1）で取得する
+        if: steps.cache-virtualfcs.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/modelica-virtualfcs"
+            git init -q "$RUNNER_TEMP/modelica-virtualfcs" \
+              && git -C "$RUNNER_TEMP/modelica-virtualfcs" remote add origin https://github.com/Virtual-FCS/VirtualFCS.git \
+              && git -C "$RUNNER_TEMP/modelica-virtualfcs" fetch -q --depth 1 origin "$VIRTUALFCS_COMMIT" \
+              && git -C "$RUNNER_TEMP/modelica-virtualfcs" checkout -q --detach FETCH_HEAD && break
+            sleep 20
+          done
       - name: commit を確かめる
         run: |
           test "$(git -C "$RUNNER_TEMP/modelica-ibpsa" rev-parse HEAD)" = "$IBPSA_COMMIT"
           test "$(git -C "$RUNNER_TEMP/modelica-aixlib" rev-parse HEAD)" = "$AIXLIB_COMMIT"
           test "$(git -C "$RUNNER_TEMP/modelica-chemical" rev-parse HEAD)" = "$CHEMICAL_COMMIT"
           test "$(git -C "$RUNNER_TEMP/modelica-powersystems" rev-parse HEAD)" = "$POWERSYSTEMS_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/modelica-clara/ClaRa" rev-parse HEAD)" = "$CLARA_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/modelica-tilmedia" rev-parse HEAD)" = "$TILMEDIA_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/modelica-omchemsim" rev-parse HEAD)" = "$OMCHEMSIM_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/modelica-virtualfcs" rev-parse HEAD)" = "$VIRTUALFCS_COMMIT"
           grep -n 'uses(Modelica' "$RUNNER_TEMP/modelica-ibpsa/IBPSA/package.mo" "$RUNNER_TEMP/modelica-aixlib/AixLib/package.mo" "$RUNNER_TEMP/modelica-chemical/Chemical/package.mo" "$RUNNER_TEMP/modelica-powersystems/PowerSystems/package.mo"
-          du -sh "$RUNNER_TEMP/modelica-ibpsa" "$RUNNER_TEMP/modelica-aixlib" "$RUNNER_TEMP/modelica-chemical" "$RUNNER_TEMP/modelica-powersystems"
+          grep -n -A1 'uses(' "$RUNNER_TEMP/modelica-clara/ClaRa/package.mo" "$RUNNER_TEMP/modelica-virtualfcs/VirtualFCS/package.mo"
+          test -f "$RUNNER_TEMP/modelica-tilmedia/TILMedia/Resources/Library/linux64/libTILMedia190ClaRa.so"
+          sha256sum "$RUNNER_TEMP/modelica-tilmedia/TILMedia/Resources/Library/linux64/libTILMedia190ClaRa.so"
+          du -sh "$RUNNER_TEMP/modelica-ibpsa" "$RUNNER_TEMP/modelica-aixlib" "$RUNNER_TEMP/modelica-chemical" "$RUNNER_TEMP/modelica-powersystems" "$RUNNER_TEMP/modelica-clara" "$RUNNER_TEMP/modelica-tilmedia" "$RUNNER_TEMP/modelica-omchemsim" "$RUNNER_TEMP/modelica-virtualfcs"
       - name: IBPSA の PlugFlowPipe を検査・1000 s 実行
         shell: bash
         run: |
@@ -514,6 +591,36 @@ jobs:
       - name: "PowerSystems: 物理として言えることを確かめる"
         if: ${{ !cancelled() }}
         run: python3 src/Modelica/external/verify_powersystems.py "$RUNNER_TEMP/powersystems.log" "$RUNNER_TEMP/powersystems-out"
+      - name: ClaRa の TestStacy1 を検査・2 s 実行
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          export CLARA_ROOT="$RUNNER_TEMP/modelica-clara" TILMEDIA_ROOT="$RUNNER_TEMP/modelica-tilmedia" OUTDIR="$RUNNER_TEMP/clara-out"
+          time omc src/Modelica/external/verify-clara.mos | tee "$RUNNER_TEMP/clara.log"
+          ls -la "$OUTDIR"
+      - name: "ClaRa: 物理として言えることを確かめる"
+        if: ${{ !cancelled() }}
+        run: python3 src/Modelica/external/verify_clara.py "$RUNNER_TEMP/clara.log" "$RUNNER_TEMP/clara-out"
+      - name: OMChemSim の HeaterSimulation を検査・実行
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          export OMCHEMSIM_ROOT="$RUNNER_TEMP/modelica-omchemsim" OUTDIR="$RUNNER_TEMP/omchemsim-out"
+          time omc src/Modelica/external/verify-omchemsim.mos | tee "$RUNNER_TEMP/omchemsim.log"
+          ls -la "$OUTDIR"
+      - name: "OMChemSim: 物理として言えることを確かめる"
+        if: ${{ !cancelled() }}
+        run: python3 src/Modelica/external/verify_omchemsim.py "$RUNNER_TEMP/omchemsim.log" "$RUNNER_TEMP/omchemsim-out"
+      - name: VirtualFCS の CycleBatteryCell を検査・7200 s 実行
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          export VIRTUALFCS_ROOT="$RUNNER_TEMP/modelica-virtualfcs" OUTDIR="$RUNNER_TEMP/virtualfcs-out"
+          time omc src/Modelica/external/verify-virtualfcs.mos | tee "$RUNNER_TEMP/virtualfcs.log"
+          ls -la "$OUTDIR"
+      - name: "VirtualFCS: 物理として言えることを確かめる"
+        if: ${{ !cancelled() }}
+        run: python3 src/Modelica/external/verify_virtualfcs.py "$RUNNER_TEMP/virtualfcs.log" "$RUNNER_TEMP/virtualfcs-out"
 
   rumoca:
     # S025: Rumoca（Rust 製の Modelica コンパイラ）v0.10.4 の CLI（Linux x86_64、SHA-256 固定。GlobeMode の fetch-rumoca と同じ考え方）で
