@@ -99,4 +99,6 @@ python3 src/Modelica/external/verify_powersystems.py /tmp/powersystems.log /tmp/
 
 手元の結果（OpenModelica 1.27.2、2026-12-09。CI の run は未確認）は上の表のとおりで、全項目が許容幅内だった。Chemical の `HeatingOfWater` は、初期化で t = 0 に範囲外の assertion 警告が 2 件出る（初期化もシミュレーションも成功する。`verify_chemical.py` は件数を出すだけ）。
 
+新しい版（Chemical の `master`・2.0.2、PowerSystems の `master`）でも、同じ `.mos` と `verify_*.py` が無改造で通った（S114、手元で実行。[doc/research/library-upgrade-check-2026-12-09.md](../../../doc/research/library-upgrade-check-2026-12-09.md)）。CI の固定は v2.0.0 のまま。
+
 VCLib（X-HD の `issue01_VCLibDev`）は、`HeatPumpFlowSheets/HPS_model/Components/` に `package.mo` が無く、`omc` が `Expected file .../HPS_model/Components.mo to exist` で読み込みに失敗した。CI には足していない。

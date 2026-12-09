@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S114 Chemical と PowerSystems の版上げの検証 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S114 版上げの検証">
+
+<section class="slide" id="S01">
+  <span class="tag">S114 · 2026-12-09 · 本編 第 4 波</span>
+  <h1>Chemical と PowerSystems は新しい版に上げられるか</h1>
+  <p class="lead">所有者の依頼「バージョンアップできるか検証したい」。S111 が CI で回す v2.0.0 を、配布元の新しい候補に置き換えて、同じ検証を手元の OpenModelica 1.27.2 + MSL 4.1.0 で回した。</p>
+  <div class="big">どちらも<b>同じ検証がそのまま通った</b>。CI の固定は<b>変えていない</b>（上げるかは所有者の判断）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">候補</span>
+  <h1>配布元の候補（確認 2026-12-09）</h1>
+  <table>
+    <tr><th>候補</th><th>commit</th><th>日付</th><th>version</th><th>uses（MSL）</th></tr>
+    <tr><td>Chemical v2.0.0（今）</td><td><code>2da36279</code></td><td>2025-09-06</td><td>2.0.0</td><td>4.0.0</td></tr>
+    <tr><td>Chemical master</td><td><code>33474b4f</code></td><td>2026-05-01</td><td>2.0.1</td><td>4.0.0</td></tr>
+    <tr><td>Chemical Branch_21818556</td><td><code>b25facbd</code></td><td>2026-04-05</td><td>2.0.2</td><td>4.1.0</td></tr>
+    <tr><td>PowerSystems v2.0.0（今）</td><td><code>1ecfd264</code></td><td>2024-05-07</td><td>2.0.0</td><td>4.0.0</td></tr>
+    <tr><td>PowerSystems master</td><td><code>a6ec86f7</code></td><td>2026-10-02</td><td>2.1.0</td><td>4.0.0</td></tr>
+  </table>
+  <p>新しい 3 つにタグ・Release は無い。ライセンスは変わっていない。</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">Chemical</span>
+  <h1>HeatingOfWater: 検証は通り、警告 2 件は消えない</h1>
+  <table>
+    <tr><th></th><th>v2.0.0</th><th>master</th><th>2.0.2</th></tr>
+    <tr><td>checkModel</td><td>264 式</td><td>272 式</td><td>272 式</td></tr>
+    <tr><td>暗黙の比熱</td><td>4179.805</td><td>4179.794</td><td>4179.794</td></tr>
+    <tr><td>assertion 警告</td><td>2 件</td><td>2 件（同じ値）</td><td>2 件（同じ値）</td></tr>
+    <tr><td>fallback ソルバ警告</td><td>あり</td><td>なし</td><td>なし</td></tr>
+    <tr><td>timeTotal</td><td>2.8〜3.4 s</td><td>1.4〜1.7 s</td><td>1.5〜1.8 s</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">PowerSystems</span>
+  <h1>Units: master は v2.0.0 と全桁一致</h1>
+  <ul>
+    <li>変更は 1 commit・2 ファイル（<code>AC3ph.Ports</code> の <code>replaceable</code> 化と version）</li>
+    <li>208 式・208 変数、P = 8323.2 W、I = 20.4 A、回転の誤差 1.4068746168049984e-12 V が v2.0.0 と同一</li>
+    <li>警告は 0 件のまま</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結論</span>
+  <h1>上げるなら、差分は env の 2 行と表記だけ</h1>
+  <ul>
+    <li>検証スクリプトと試験の手直しは<b>要らない</b></li>
+    <li><code>ci.yml</code> の <code>CHEMICAL_COMMIT</code>・<code>POWERSYSTEMS_COMMIT</code>、コメント、step 名の「（v2.0.0）」</li>
+    <li>README の表（Chemical は 272 式）。17 章の記述は章の編集で別セッション</li>
+    <li>方針が「タグ固定」から「ブランチの commit 固定」に変わる点は所有者が決める</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li>上げるか。上げるなら Chemical は master（2.0.1）か Branch_21818556（2.0.2）か</li>
+    <li>タグの無い commit に固定する方針でよいか</li>
+    <li>17 章の v2.0.0・264 式の記述を、上げた後に直すか</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
