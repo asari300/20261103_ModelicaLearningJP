@@ -1,6 +1,6 @@
 {
-  "git_base": "45c0cce0eaf0460710b36a520ea9612a0c0cdf6b",
-  "created_utc": "2026-12-09T22:05:23.181734+00:00",
+  "git_base": "3b2d5320fe3586d68fb6be0fe45bf5fa213e52f9",
+  "created_utc": "2026-12-09T22:08:08.165910+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 44722,
-      "sha256": "269e44b1bdecceff477b3bdc3c37efaf40866030fc50482eb2d0225c14f35be6"
+      "size": 41770,
+      "sha256": "59d5afa061abfa0b81804acbf8c889670d97934e1ec1abdb0fd02e8c100729b5"
     },
     {
       "path": ".gitignore",
@@ -374,8 +374,8 @@
     },
     {
       "path": "book/chapters/17-other-domains.md",
-      "size": 14907,
-      "sha256": "4efde4a1dadf319d9cfe71378779f79e6f90ee7bbf0c056922c1882384d59f19"
+      "size": 14976,
+      "sha256": "a8a61129a0315cb3dd27d3cb8d167f9b55e769a1560873ac7aefb3f3272684b4"
     },
     {
       "path": "book/chapters/18-fossee.md",
@@ -2339,8 +2339,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 122270,
-      "sha256": "6864dee867b0cc24f5a900141b288f8ec1e55872126f4d61e248d441c43d7025"
+      "size": 122406,
+      "sha256": "9ec3b4c6e85260a0a8e154abdb3ce3a7e8c2a657eeecf4d84cb1267036d3caea"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2474,8 +2474,8 @@
     },
     {
       "path": "doc/research/libraries-2026-12-10.md",
-      "size": 19516,
-      "sha256": "816d28fc537466f542f3369b19a0fb9d0afebe909ed499fc45d9f73ebec31910"
+      "size": 19841,
+      "sha256": "cab555d2bc2b9553bce8843499789e8276f1741afad521bd95bc0b5904427156"
     },
     {
       "path": "doc/research/library-upgrade-check-2026-12-09.md",
@@ -2519,8 +2519,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 81520,
-      "sha256": "d7c72aec7c0205844776cbcf648a0157e1c4fdfb7b158ad0bafd6b7b2579e432"
+      "size": 81656,
+      "sha256": "f34bb9ab6ed3785133c87828a92cecf4bb763bb20826e01498283bb25c6a8389"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3659,13 +3659,13 @@
     },
     {
       "path": "doc/sessions/S117-remaining-libraries/slides.html",
-      "size": 4172,
-      "sha256": "db47c50f042fa8ced0b7505fbb9c015f28e5114de9d600e0bffde9a829bc0a6a"
+      "size": 4396,
+      "sha256": "308c2f1246b7fafdca057926998f701b6984f00d0121667cdb3968fbf87b80d5"
     },
     {
       "path": "doc/sessions/S117-remaining-libraries/\u89e3\u8aac\u66f8.md",
-      "size": 7194,
-      "sha256": "bf0be938a62fff0714b31e2658e1bf49ff97b69f17b70d985f3bec6666eaf587"
+      "size": 12257,
+      "sha256": "add5e42af491dfd499e909f832376f13a3c5457a3372d9f8e33f27efb5b99a60"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -4524,8 +4524,8 @@
     },
     {
       "path": "log/work/2026-12-10-s117-remaining-libraries.md",
-      "size": 2986,
-      "sha256": "4457abfeda3652b46194d954fb8532f9218819620034db4a4f037ad2ca4a9730"
+      "size": 3454,
+      "sha256": "0ab72a2db78992a21380486ebbccc465a926fe8bf19f8b4aad437faf498ce174"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -4739,8 +4739,8 @@
     },
     {
       "path": "slides/chapters/17-other-domains.html",
-      "size": 23529,
-      "sha256": "0d94f0c77bbc6e26a4e099d300a151a797e6f222722e6261edb6de8b6bf38a5d"
+      "size": 23598,
+      "sha256": "e699f48ee6ae4ca7766008184b64f5160775879d4bdc0c23ef48c03398e545f1"
     },
     {
       "path": "slides/chapters/18-fossee.html",
@@ -4994,8 +4994,8 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 15966,
-      "sha256": "217f4a802e3eaf37361485b7417a33162e2609eaf41fd8f71de9ac0ab5a2c313"
+      "size": 16229,
+      "sha256": "bc87829ccc7e6053f1d5c2ad26077e726bede66f10db28cc1b50c5b6597f94b5"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
@@ -5019,8 +5019,8 @@
     },
     {
       "path": "src/Modelica/external/verify-clara.mos",
-      "size": 2425,
-      "sha256": "b65027e0f0f7ece9c13f9aebb3d102713a937702f45eaf03f4b3e2d00e9b7bb4"
+      "size": 2498,
+      "sha256": "f7f0d5b0483621edc6575f66e0f12bf378763b6e482cb773e35bb3bfbb30ad1d"
     },
     {
       "path": "src/Modelica/external/verify-ibpsa.mos",
@@ -5959,8 +5959,8 @@
     },
     {
       "path": "tests/test_modelica_clara_omchemsim_virtualfcs_check.py",
-      "size": 13300,
-      "sha256": "f411f6f9129b18769e55ad15aee530e54b590e8c97b946f5268524e17a69abac"
+      "size": 13462,
+      "sha256": "aa47abb4cd48548aa53bbdc9bf8b16c0d03da970cd48caf1eb4de0688f6b59d4"
     },
     {
       "path": "tests/test_modelica_ibpsa_aixlib_check.py",
