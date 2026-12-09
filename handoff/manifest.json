@@ -1,6 +1,6 @@
 {
-  "git_base": "2ac465346f36fa7b536c2da5661214074184cc02",
-  "created_utc": "2026-12-03T00:56:43.924994+00:00",
+  "git_base": "72df502c594ca1795806551adb9f40347109cc37",
+  "created_utc": "2026-12-09T11:57:56.212141+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -744,13 +744,13 @@
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability.html",
-      "size": 61570,
-      "sha256": "2cda2b24cf74e5ea830e9c743a2cb2612d94ae96e341740cea4c48c9383b44df"
+      "size": 61599,
+      "sha256": "fec98a140c70a803fdc421dc01ea4a6fc2a114c68babf6007f1afef4f76b056f"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability.src.html",
-      "size": 7642,
-      "sha256": "fec7dfff07784d68970e72400daa016cc09409a4c3192664482a979c5b86db31"
+      "size": 7671,
+      "sha256": "4c156b193711ffb4a49086bc7715463e453c68a94d52bf89f19eff1b40ebc93f"
     },
     {
       "path": "book/figures/explainers/ch06-package-design-diagram.svg",
@@ -804,13 +804,13 @@
     },
     {
       "path": "book/figures/explainers/ch08-spring-heat-balance.html",
-      "size": 61604,
-      "sha256": "027d8b9f4a2213b00f31cd956a58581150db02def1553e583105e8b5591578c6"
+      "size": 61773,
+      "sha256": "8cbf040d4a5412fbbcc203d9a62cb1727c525e502838a8ffc62df4327f0c8dc3"
     },
     {
       "path": "book/figures/explainers/ch08-spring-heat-balance.src.html",
-      "size": 7672,
-      "sha256": "8d0747ecf8ffe4ca5dfcb1754671d45e4f5e0726896d179de56390645c002684"
+      "size": 7841,
+      "sha256": "f122344869e80d2dc2864f38a71f403e463760446c44cf2188b3a2ecb518680a"
     },
     {
       "path": "book/figures/explainers/ch09-pipe-flow-diagram.svg",
@@ -1304,13 +1304,13 @@
     },
     {
       "path": "book/figures/explainers/ch33-identification.html",
-      "size": 62290,
-      "sha256": "2f07ca608bb6fc3393717f66917184fbcc1d4360e3965d8d9a750eb918a93c29"
+      "size": 62458,
+      "sha256": "3644608f6b43529fd0e3c09776567939e3ee518febdec861a372028119562bb9"
     },
     {
       "path": "book/figures/explainers/ch33-identification.src.html",
-      "size": 7835,
-      "sha256": "7bf7a52f5ec58d95755e8b72dbff3d1cefe9622c1da35851bb04cb5aaf303f0d"
+      "size": 8003,
+      "sha256": "1ed52390bda6623cd0d315b077dcdc57e0b75d72b4ea2658e4d4a1bc6f9d1cda"
     },
     {
       "path": "book/figures/explainers/ch34-ip-handling-diagram.svg",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 43200,
-      "sha256": "048dc690352bfcf4d327b604e5c72dfc1b280b9e27148b71cb3045f570077571"
+      "size": 43153,
+      "sha256": "ce981369270b7b3b64c6b002954d45493b1ebb3f85cec95dd814c46fe2bd382e"
     },
     {
       "path": "catalog/compatibility.md",
@@ -2259,8 +2259,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 118086,
-      "sha256": "35462499c5280d2314df813d374d2a19c4fdfdfbcd5055f32ae8bbe121e0830c"
+      "size": 118428,
+      "sha256": "7843714de2050a97168ff10a0e4d16e295522c88b2a641bc78de2283a64e81b2"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2419,8 +2419,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 74846,
-      "sha256": "4806d2868dad949cbd658cf4e4e77dcf367a2c9c96f164be47393bdb273f197d"
+      "size": 75475,
+      "sha256": "cdf3e45764368faeaecee84ca91de09f866f4c288b07360743193c053e343ed4"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3498,6 +3498,16 @@
       "sha256": "ed0e5fdf2913784e899d0cd19cfa6f790e0f1d28fb99a493a36c3b19e8ce08b4"
     },
     {
+      "path": "doc/sessions/S110-explainer-source-notes/slides.html",
+      "size": 3691,
+      "sha256": "5c96b165b0a8533b61e8f427be70b561ecee58b53b4b18744de709e6f0b6517a"
+    },
+    {
+      "path": "doc/sessions/S110-explainer-source-notes/\u89e3\u8aac\u66f8.md",
+      "size": 3628,
+      "sha256": "96c8704f78ee531f7bf1de955dace2dd7cabe3c3afcfba9c8b5f909384845c82"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4321,6 +4331,11 @@
       "path": "log/work/2026-12-03-s109-chapter-source-status.md",
       "size": 4369,
       "sha256": "7032b44d5bf393c01ec2cf5e0a3eba218db6b084ae182654ea16dafec1fe1953"
+    },
+    {
+      "path": "log/work/2026-12-09-s110-explainer-source-notes.md",
+      "size": 3285,
+      "sha256": "b5c39e12781edeb3343b9559cfbeaac8b7db94cb5f64e1dd18018d9fa6a0310c"
     },
     {
       "path": "log/work/_TEMPLATE.md",

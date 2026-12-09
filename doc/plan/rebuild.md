@@ -287,6 +287,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-03 | S108 | 完了（`feature/s108-msl-examples-run`。マージは親） | 所有者の判断「扱うライブラリを増やす」「実行してよい」。MSL 4.1.0 の `Examples` から `TwoMasses`・`Oscillator`・`Resistor` を手元の omc で実行し（`checkModel` 20/20・50/50・28/28）、`verify_msl_examples.py` が保存則・解析解で照合。`ci.yml` の `openmodelica` ジョブに step を 1 つ足した（CI の結果は未）。07 章に数値例 3、字数 3500、演習 7 問 |
 | 2026-12-03 | S109 | 完了（`feature/s109-chapter-source-status`。マージは親） | S106 の宿題。章の「制約と出典」の取得の記述を一覧の区分にそろえ（13 章。2・7・12・13 章は S107・S108 の持ち分で未着手）、主軸の章が引く要旨 17 件・未取得 4 件を配布元から取り直して、章の主張が本文にあるかを確かめた。主軸の 23 件は 本文 2 → 17、一部 0 → 4、要旨 → [51] だけ、未取得 → [54] だけ（403）。全体は 本文 92・一部 10・要旨 86・未取得 1・不明 4。支えられていない主張（28 章 17・28 行ほか）は本文を直さず報告。`test_references_status.py` に `s109_fetch` の検査。章の本文・主張・数値・出典の番号は変えていない |
 | 2026-12-03 | S107 | 完了（`feature/s107-aixlib-ibpsa-run`。マージは親） | 所有者の判断「扱うライブラリを増やす」「実行してよい」に従い、IBPSA の `PlugFlowPipe`（master の commit `7d578c0`）と AixLib v3.0.1 の `SimpleRoomOneElement` を、手元の OpenModelica 1.27.2 で `checkModel`・`simulate` し、物理（出口の遅れ = rho A L / m_flow が 360.64 s と一致、部屋全体のエネルギー収支が 0.006 % 以内など）を確かめた。CI に `ibpsa-aixlib` ジョブを足した（13 から 14 ジョブ。CI の run は未実行）。12・13 章の「未実行」を「手元で実行」に置き換え、2 章ほかのジョブの数を直した |
+| 2026-12-09 | S110 | 完了（`feature/s110-explainer-source-notes`。マージは親） | 5・8・33 章の図解の出典の記述を、S106・S109 の区分にそろえた（`要約モデル経由` を本文・一部に）。章本文・ノートの該当 29 行は区分が要旨のままで直さない。`explainers:check` 36 件 OK |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
