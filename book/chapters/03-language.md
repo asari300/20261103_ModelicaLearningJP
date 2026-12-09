@@ -50,7 +50,7 @@ Modelica の定義はすべてクラスで、用途を絞った 7 つの種類�
 1. `C*der(v)=(V-v)/R;` は左右が等しいという関係で、代入ではありません。`der(v)` は v の時間微分です。
 2. 左辺は F×V/s = C/s = A、右辺は V/Ω = A で、両辺とも A です。
 3. 単位は `unit="V"` の属性か、`SI.HeatCapacity`（J/K）のような型で書きます。手元の MSL の `Units.mo` では、`Temperature` は単位 K・下限 0 の `Real` の型です。
-4. `annotation(...)` は停止時刻（`experiment(StopTime=5)`）や使う MSL の版（`uses`）をツールに伝える欄で、式ではありません。仕様の注釈の章は読んでおらず【未確認】です。
+4. `annotation(...)` は停止時刻（`experiment(StopTime=5)`）や使う MSL の版（`uses`）をツールに伝える欄で、式ではありません [307]。
 
 ## equation と algorithm
 
@@ -69,7 +69,7 @@ model の `equation` に `y=twice(x);` と書けば 1 本の方程式で、`twic
 
 ## 初期値: start・fixed・initial equation
 
-`Real v(unit="V", start=0, fixed=true)` は、`fixed=true` で `start` の値が初期条件になります。付かない `start` は初期化の計算の目安です [181]。`fixed` の既定は確かめておらず【未確認】です。
+`Real v(unit="V", start=0, fixed=true)` は、`fixed=true` で `start` の値が初期条件になります。付かない `start` は初期化の計算の目安で、`fixed` の既定は parameter が true、ほかは false です [181]。
 
 `der` を付けた変数（状態）の数だけ初期条件が要り、`RC` は 1、`SpringMass` は 2 です。離散変数 `heater` には、`RoomControl` が `when` の `initial()` で最初の値を与えます。`initial equation` 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。
 
@@ -172,11 +172,12 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 - 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。
 - 範囲: 数え方は字面の規則で、配列・`for`・`if` 方程式・`initial equation` は扱いません。
-- 【未確認】: `fixed` の既定、注釈の節。12-03 までは「要求した 4.0.0 の代わりに 4.1.0 を使う」と印字された。`SI` の型は手元の 4.0.0+maint.om の `Units.mo` を読み、3 型は v4.1.0 と同一です。
+- 12-03 までは「要求した 4.0.0 の代わりに 4.1.0 を使う」と印字された。`SI` の型は手元の 4.0.0+maint.om の `Units.mo` を読み、3 型は v4.1.0 と同一です。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-12-02）。
 - [180] [Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（2026-12-02 UTC。4.6 の特殊クラス、4.4 の parameter、4.7 の balanced。要約モデル経由）。
 - [181] [Equations](https://specification.modelica.org/maint/3.6/equations.html)（同。8 章の式に順序が無いこと、8.6 の初期化）。
 - [182] [Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（同。9.2 の接続の式）。
 - [183] [Statements and Algorithm Sections](https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html)（同。11 章の algorithm は書いた順に実行）。
+- [307] 仕様 18.4・18.8（12-09。本文）。
 
 [//]: # (chapter-type: v2)

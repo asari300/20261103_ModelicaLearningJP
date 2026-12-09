@@ -292,6 +292,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-09 | S114 | 完了（`feature/s114-library-upgrade-check`。マージは親） | 所有者の依頼「バージョンアップできるか検証したい」。Chemical（`master` 2.0.1・`Branch_21818556` 2.0.2）と PowerSystems（`master` 2.1.0）で、S111 の例と検証を無改造で手元実行し、すべて通った（Chemical は 272 式、assertion 警告 2 件は消えない。PowerSystems は v2.0.0 と全桁一致）。CI の固定は変えず、上げるかは所有者の判断。調査は `doc/research/library-upgrade-check-2026-12-09.md` |
 | 2026-12-09 | S111 | 完了（`feature/s111-more-libraries`。マージは親） | 所有者の判断「扱うライブラリを増やす」「実行してよい」の続き。Chemical v2.0.0 の `HeatingOfWater` と PowerSystems v2.0.0 の `Introductory.Units` を手元の OpenModelica 1.27.2 で実行し、熱収支（暗黙の比熱 4179.8 J/(kg K)）と回路の式（P = V²/R = 8323.2 W）で照合した。`ibpsa-aixlib` ジョブに step を足した（14 ジョブのまま。CI の run は未実行）。VCLib は `package.order` の不整合で読み込みに失敗（足さない）。調査は `doc/research/libraries-2026-12-09.md`。17 章に表を足した（字数は同じ）。カタログは未編集で判断待ち |
 | 2026-12-09 | S110 | 完了（`feature/s110-explainer-source-notes`。マージは親） | 5・8・33 章の図解の出典の記述を、S106・S109 の区分にそろえた（`要約モデル経由` を本文・一部に）。章本文・ノートの該当 29 行は区分が要旨のままで直さない。`explainers:check` 36 件 OK |
+| 2026-12-09 | S115 | 完了（`feature/s115-spec-unconfirmed`。マージは親） | S113 が取得した仕様 3.6 の本文で、02〜07 章の【未確認】のうち仕様に答えがあるものを解いた（03 章の `fixed` の既定と注釈、06 章の `inner`・`outer`）。新しい出典 [307]・[308]。06 章の図解と用語集も同じ結論にそろえた。ツール・環境の事情のものは触らず一覧に。字数は 03 が 3998、06 が 3495 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

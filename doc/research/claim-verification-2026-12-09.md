@@ -101,3 +101,25 @@ S109 が「引いている出典の本文に書かれていない」と見つけ
 - 28 章の条件（偏差が戻す向き）は、出典の形ではなくコードの規則。出典の形にそろえるとコード・数値・図が変わるので、そろえていない。
 - 09 章の定数 3.7 と [198] の 3.71。
 - 図解（`book/figures/explainers/`）と marimo ノートは、これらの主張・出典番号を写していない（`[51]`・`[38]`〜`[40]`・`[54]` の番号つき引用が 0 件）ので、作り直しは要らなかった。
+
+## 6 追補（S115）: 仕様 3.6 の本文で解ける【未確認】
+
+S113 が取得した 8 章（[181]）と、新しく取得した 18 章・5 章のページで、02〜07 章と演習 02〜07 に残る【未確認】のうち、仕様の本文に答えがあるものを解いた。取得は 2026-12-09、`curl` で配布元の HTML を保存して読んだ（要約を経由していない）。要求に利用者・リポジトリの情報は入れていない。取得したのは equations・annotations・scoping-name-lookup-and-flattening・class-predefined-types-and-declarations の 4 ページで、すべて 200、1 ページ 1 回。最後の 4 章のページは、`fixed` の既定が 8.6 にあったので引いていない。
+
+| 章 | 以前の【未確認】 | 仕様の文言（短く） | 出典 |
+|---|---|---|---|
+| 03 | `fixed` の既定 | 8.6 Initialization, initial equation, and initial algorithm: 「For parameters, fixed defaults to true. For other variables, fixed defaults to false.」。続けて「Constants shall be determined by declaration equations, and fixed = false is not allowed.」 | [181] |
+| 03 | 注釈の節 | 18 章冒頭「Annotations are intended for storing extra information about a model, such as graphics, documentation or versioning」。18.4「The experiment annotation defines the default start time (StartTime) in [s], the default stop time (StopTime) in [s] …」。18.8.2「uses ( IDENT ( version = VERSION-NUMBER … ) ) Defines that classes within this top-level class uses version VERSION-NUMBER of classes within the top-level class IDENT」 | [307]（新） |
+| 06 | `inner`・`outer` | 5.4 Inner Declarations - Instance Hierarchy Name Lookup: 「An element declared with the prefix outer references an element instance with the same name but using the prefix inner which is nearest in the enclosing instance hierarchy of the outer element declaration.」 | [308]（新） |
+
+解かなかったもの（仕様に答えが無い、またはツールや環境の事情）:
+
+| 場所 | 【未確認】の内容 | 理由 |
+|---|---|---|
+| 02 章 | Windows・macOS で動くか | 環境の事情。仕様の範囲外 |
+| 04 章 | OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例 | 前者はツールの出力。後者は仕様の規則（9 章）ではなく MSL の実例を求めている |
+| 05 章 | CI の RC の 2.72e-6 V を得た積分法・許容誤差、1.27.2 の既定の積分法 | CI の記録とツールの挙動 |
+| 07 章 | 実行しなかった `Examples` の中身、4.0.0 を読み込んだときのふるまい | MSL のソースとツールの挙動 |
+| 演習 03 の問 4 | 初期条件が 1 つ足りないときツールがどう扱うか | 8.6 は「ツールは、診断つきで fixed でない `start` を fixed とみなしてよい（may）」と任せる書き方（許可であって要求ではない）。実際の OpenModelica の扱いはツールの挙動 |
+
+03 章の字数は 3999 → 3998、06 章は 3498 → 3495（上限は 03 が 4000、06 が 3500。どちらも超えない）。図解は 06 章の `ch06-package-design.src.html` の「結果の区分」の表が同じ【未確認】を写していたので、同じ結論にそろえて作り直した。用語集の `fixed` の項（【未確認】）も直した。件数（`book/references.md`）: 本文 97 → 99、全体 197 → 199、主軸の章が引く分は変わらない。

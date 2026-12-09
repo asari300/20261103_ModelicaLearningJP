@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[307] 以降。[29]（Reference FMUs README）はどの章も引かない。",
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[309] 以降。[29]（Reference FMUs README）はどの章も引かない。",
   "read_level_legend": {
     "body": {
       "label": "本文",
@@ -2782,6 +2782,13 @@
             "05",
             "08"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "how": "本文を取り直した（S115。`curl`、HTML 397 KB）。8.6 の fixed の既定の文言を確かめた",
+          "chapters": [
+            "03"
+          ]
         }
       ],
       "evidence": "8 章の冒頭: 式はクラス定義の一部、スカラー式は変数どうしの関係で、n 個のうち n-1 個が既知なら残りの 1 つが解ける（式の定義）。equation 節の式には順序が無く別々に解ける。8.6: 初期化、fixed の既定（parameter は true、ほかは false）、start の扱い。",
@@ -4386,6 +4393,58 @@
       },
       "read_level": "body",
       "checked_on": "2026-12-03"
+    },
+    {
+      "id": 307,
+      "title": "Modelica 仕様 3.6: Annotations",
+      "url": "https://specification.modelica.org/maint/3.6/annotations.html",
+      "chapters": [
+        "03"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 729 KB。",
+          "chapters": [
+            "03"
+          ]
+        }
+      ],
+      "evidence": "18 章の冒頭: 注釈はグラフィックス・文書・版などの追加情報を持たせる欄。18.4 の experiment は StartTime・StopTime・Interval・Tolerance の既定値で、StartTime の既定は 0.0。18.8.2 の uses(IDENT(version=...)) は、その最上位クラスが使う別の最上位クラスの版を宣言する。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S115 で取得",
+      "s115_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 729 KB。",
+        "checked": "「Chapter 18 Annotations: Annotations are intended for storing extra information about a model, such as graphics, documentation or versioning」、18.4「The experiment annotation defines the default start time (StartTime) in [s], the default stop time (StopTime) in [s], ...」、18.8.2「uses(IDENT(version = VERSION-NUMBER ...)) Defines that classes within this top-level class uses version VERSION-NUMBER of classes within the top-level class IDENT」を確認。03 章の「停止時刻や使う MSL の版をツールに伝える欄」はこの 2 つで支えられる"
+      }
+    },
+    {
+      "id": 308,
+      "title": "Modelica 仕様 3.6: Scoping, Name Lookup, and Flattening",
+      "url": "https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html",
+      "chapters": [
+        "06"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-09",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 201 KB。",
+          "chapters": [
+            "06"
+          ]
+        }
+      ],
+      "evidence": "5.4 Inner Declarations - Instance Hierarchy Name Lookup: outer を付けた要素は、同じ名前で inner を付けた、外側の階層でいちばん近い要素の実体を指す。outer の宣言に修飾（束縛式を含む）は付けられない。対応する inner が無いとき、一意に決まる非 partial のクラスなら、最上位に inner が診断つきで自動で足される。",
+      "read_level": "body",
+      "checked_on": "2026-12-09",
+      "read_level_note": "S115 で取得",
+      "s115_fetch": {
+        "date": "2026-12-09",
+        "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 201 KB。",
+        "checked": "5.4「An element declared with the prefix outer references an element instance with the same name but using the prefix inner which is nearest in the enclosing instance hierarchy of the outer element declaration. Outer component declarations shall not have modifications (including binding equations).」を確認。MSL の `FluidCircuit` の `inner ... system` が実際にどの部品の `outer` に対応するかは読んでいない"
+      }
     }
   ],
   "existing_numbers_rechecked": [
