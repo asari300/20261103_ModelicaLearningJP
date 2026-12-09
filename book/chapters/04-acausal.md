@@ -10,7 +10,7 @@
 
 ## 原理: 因果と非因果、potential と flow
 
-03 章の `C*der(v)=(V-v)/R` は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。向きを先に決めるブロック線図（因果）は [06](06-design.md) です。
+03 章の `C*der(v)=(V-v)/R` は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。仕様は特徴に挙げるだけで定義は無い [195]。向きを先に決めるブロック線図（因果）は [06](06-design.md) です。
 
 部品はコネクタ（端子）でつなぎ、その変数は 2 種類です [190]。
 
@@ -143,7 +143,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 | checkModel の印字 | 23 と 23、12 と 12 | CI の既存の記録（run 46891730483） |
 | 3 端子の式、基準電位の無い model | 本文と演習の説明用 | 未実行 |
 
-内訳の合計は CI の印字と合います。ただし 1 本ずつの中身は印字ではなく、誤りが打ち消し合えば合計では見つかりません。
+ただし 1 本ずつの中身は印字ではなく、誤りが打ち消し合えば合計では見つかりません。
 
 ## よくある誤りと切り分け
 
@@ -170,7 +170,8 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 - 範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
 - 【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-12-02）。
-- [190] [Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（2026-12-02 UTC。本文を取得。9.1〜9.3）。
+- [195] 仕様 1.1（2026-12-09。本文）。
+- [190] [Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（2026-12-02。本文を取得。9.1〜9.3）。
 - [191] [Stream Connectors](https://specification.modelica.org/maint/3.6/stream-connectors.html)（同。15 章）。
 - [192] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Electrical/Analog（同。`Interfaces`・`Basic`・`Sources` の 8 ファイルを raw で取得）。
 - [193] https://github.com/modelica/ModelicaStandardLibrary/tree/v4.0.0/Modelica/Thermal/HeatTransfer（同。`Interfaces`・`Sources`・`Components` の 5 ファイル）。
