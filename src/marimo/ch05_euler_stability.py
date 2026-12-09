@@ -203,7 +203,7 @@ def _(base, fig, mo):
     | Python の陽 Euler（dt = 0.02 s） | {base['euler']['0.02']['err']} | `fig_numerics.euler_error`（いま計算） |
     | CI の OpenModelica 1.27.2 | {fig.RECORDED[0][0]} | `{fig.RECORDED[0][1]}`（run {fig.RECORDED[0][2]}） |
 
-    ソルバ名と許容誤差は記録に無い【未確認】。判定は CI の `src/Modelica/verify_results.py` と同じ 1e-4 V 以内。
+    CI のログの印字は dassl・許容誤差 1e-6（run 48304977822）。判定は CI の `src/Modelica/verify_results.py` と同じ 1e-4 V 以内。
     """)
     return
 

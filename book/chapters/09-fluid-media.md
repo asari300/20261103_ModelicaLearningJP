@@ -56,7 +56,7 @@ Python の計算では、MSL の `ConstantPropertyLiquidWater` の rho=995.586 k
 
 同じ流量を層流とみなすと f=64/Re=0.000172 となり、損失は 957 Pa しか出ません。層流の式を乱流に使うと、圧力差を 104 倍ほど読み違えます。
 
-CI（OpenModelica 1.27.2）の記録は 14.6 kg/s です。手元でも OpenModelica 1.27.2 と MSL 4.1.0 で `FluidCircuit` を 10 秒実行し、14.6235 kg/s、v=7.4807 m/s、Re=372385 を得ました。Python の 14.6223 kg/s との差は 0.01% 未満です。CI の 14.6 は STATUS の丸めで、run ID は【未確認】。同じ式を別に実装した結果の比較で、厳密なソルバー一致ではありません。
+CI（OpenModelica 1.27.2）の記録は 14.6 kg/s です。手元でも OpenModelica 1.27.2 と MSL 4.1.0 で `FluidCircuit` を 10 秒実行し、14.6235 kg/s、v=7.4807 m/s、Re=372385 を得ました。Python の 14.6223 kg/s との差は 0.01% 未満です。CI の 14.6 は STATUS の丸めです。同じ式を別に実装した結果の比較で、厳密なソルバー一致ではありません。
 
 ## 構成図: 圧力境界と配管
 
@@ -76,7 +76,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 ```
 
-Modelica の `FluidCircuit` は CI の S012 が実行しました。S012 は `.github/workflows/ci.yml` のコメントのラベルで、STATUS に S012 の表記はありません。手元の結果は下の図です。CI の run ID と時間窓は【未確認】です。
+Modelica の `FluidCircuit` は CI の `openmodelica` ジョブが 10 秒実行しました（run 48304977822 のログ）。手元の結果は下の図です。
 
 ## 期待結果と図の読み方
 
@@ -121,7 +121,7 @@ CSV は層流側の 0.01〜0.09 kg/s を 0.01 刻みで 9 点、Re が 2300 を�
 - 確認日: 2026-11-26。
 - 定常、非圧縮、一定物性、1 本の直管、曲がり・継手・高さ差・入口損失なし。実配管の設計値や省エネ効果の保証には使えない。
 - 層流と乱流の境界は、Python では Re=2300、MSL の StaticPipe は Re=4000 を既定にする。運転点 Re≈3.7e5 はどちらも大きく超えるため、境界の違いは流量に影響しない。2300〜4000 の遷移域も Colebrook で概算した教材用の単純化。
-- 手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.1.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI の STATUS は 14.6 kg/s（丸め）で、run ID は【未確認】。
+- 手計算は Colebrook の式を反復で解いた。手元の OpenModelica 1.27.2 + MSL 4.1.0 の FluidCircuit は 14.6235 kg/s、Python は 14.6223 kg/s。CI は 14.62 kg/s（run 48304977822 のログ。STATUS は丸めて 14.6）。
 - MSL の `ConstantPropertyLiquidWater` は rho=995.586 kg/m3、mu=1.0e-3 Pa s（`Media/Water/package.mo:52-53`）、`StaticPipe` の粗さの既定値は 2.5e-5 m（`Fluid/Pipes.mo`。v4.0.0 は 244 行目、v4.1.0 は 241 行目）。
 - [53] [Modelica.Fluid Users Guide](https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Fluid_UsersGuide.html)（2026-12-03。一部を取得。境界・摩擦の式は無い）。
 - [54] [Colebrook 1939](https://doi.org/10.1680/ijoti.1939.13150)（2026-12-03。403 で未取得【未確認】。定数は [198] で 3.71、本章で 3.7）。

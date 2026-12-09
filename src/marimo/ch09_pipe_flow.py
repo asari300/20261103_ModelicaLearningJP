@@ -185,7 +185,7 @@ def _(fig, mdot, mo):
     | --- | --- | --- |
     | Python | {mdot:.4f} | `fig_pipe_flow.solve()`（いま計算） |
     | 手元の OpenModelica 1.27.2 + MSL 4.1.0 | 14.6235 | 本文 09 章の数値例（S051、手元で実行） |
-    | CI | {fig.RECORDED[0][0]}（丸め） | `{ci_path}`（run ID は【未確認】） |
+    | CI | {fig.RECORDED[0][0]}（丸め） | `{ci_path}`（丸め前は run 48304977822 のログの 14.62） |
     """)
     return
 

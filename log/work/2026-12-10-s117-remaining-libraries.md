@@ -37,7 +37,7 @@
 - `.venv/bin/python scripts/validate_all.py`（core）: `PASS=350 FAIL=0 SKIP=0 EXPECTED_FAIL=0`（ClaRa・TILMedia の step を外した後）、終了コード 0
 - `.venv/bin/python scripts/validate_repository.py`: 0 validation error(s)
 - ステージした差分の漏洩検査:
-- CI: 【親が記入】
+- CI: s117 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 

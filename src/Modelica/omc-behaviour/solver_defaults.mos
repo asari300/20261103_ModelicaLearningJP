@@ -1,0 +1,13 @@
+// S116 項目 3: OpenModelica 1.27.2 の既定の積分法と許容誤差。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/solver_defaults.mos`。MSL は 4.1.0 だけを読む。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("src/Modelica/ModelicaLearningJP/package.mo"); getErrorString();
+loadFile("src/Modelica/omc-behaviour/OmcBehaviour.mo"); getErrorString();
+mkdir("data/cache/omc-behaviour"); cd("data/cache/omc-behaviour");
+// experiment 注釈が StopTime しか持たない RC と、注釈が無いモデル。getSimulationOptions は注釈の値と既定値を返す
+getSimulationOptions(ModelicaLearningJP.RC); getErrorString();
+getSimulationOptions(OmcBehaviour.NoExperiment); getErrorString();
+// method を指定しない simulate（CI の verify.mos と同じ形）。返る simulationOptions と、実行体の -lv LOG_SOLVER の印字
+simulate(ModelicaLearningJP.RC, stopTime=5, outputFormat="csv", fileNamePrefix="RCDefault", simflags="-lv=LOG_SOLVER"); getErrorString();
+// 比較: method="auto"（利用者の手引きの最新版にある値。1.27.2 の実行体が受け付けるか）
+simulate(ModelicaLearningJP.RC, stopTime=5, method="auto", outputFormat="csv", fileNamePrefix="RCAuto", simflags="-lv=LOG_SOLVER"); getErrorString();

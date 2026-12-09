@@ -215,7 +215,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 <tr>
 <td>部品の式の内訳</td>
 <td><code>RCComponents</code> は 16 本、<code>HeatCapacityComponents</code> は 8 本</td>
-<td>MSL のソースを読んで数えた。試験は表の足し算だけを見る</td>
+<td>MSL のソースを読んで数え、<code>instantiateModel</code> の式と 1 本ずつ対応（手元で実行、omc 1.27.2・MSL 4.1.0、2026-12-10）。試験は表の足し算だけを見る</td>
 </tr>
 <tr>
 <td>checkModel の印字</td>
@@ -229,7 +229,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </tr>
 </tbody>
 </table>
-<p>ただし 1 本ずつの中身は印字ではなく、誤りが打ち消し合えば合計では見つかりません。</p>
+<p>ただし checkModel の印字は合計だけで、誤りが打ち消し合えば見つかりません。</p>
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 熱が逆向きに流れる。原因: <code>Q_flow</code> を「出る向きが正」と読んだ。確認: <code>HeatPort</code> の <code>Q_flow</code> は部品に入る向きが正で、<code>port_b.Q_flow = -Q_flow</code> は負です [193]。</li>
 <li>症状: 式の数が合わない。原因: <code>connect</code> の本数で数えた。確認: 端子を集合にまとめ、大きさ k ごとに k 本で数える（<code>model_counts.py</code>）。</li>
@@ -244,8 +244,9 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 <p>次は <a href="05-numerics.html">05</a> です。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは <code>Fluid/Interfaces.mo</code> だけ 1 行違います（03 章）。</li>
-<li>範囲: 内訳はソースを読んだ数え方で、印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
-<li>【未確認】: OpenModelica の 23 と 12 の式が表の式と 1 本ずつ対応するか。階層をまたぐ接続の符号の実例。</li>
+<li>範囲: 印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
+<li>手元で実行（omc 1.27.2、2026-12-10）: 式の中身は表と 1 本ずつ対応。</li>
+<li>【未確認】: 階層をまたぐ接続の符号の実例。</li>
 <li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02）。</li>
 <li>[195] 仕様 1.1（2026-12-09。本文）。</li>
 <li>[190] <a href="https://specification.modelica.org/maint/3.6/connectors-and-connections.html">Connectors and Connections</a>（2026-12-02。本文を取得。9.1〜9.3）。</li>

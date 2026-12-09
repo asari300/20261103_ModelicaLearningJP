@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S116 OpenModelica の挙動に関する【未確認】を手元の実行で解く — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S116 OpenModelica の挙動に関する【未確認】を手元の実行で解く">
+
+<section class="slide" id="S01">
+  <span class="tag">S116 · 2026-12-10 · 本編 第 4 波</span>
+  <h1>OpenModelica の挙動に関する【未確認】を手元の実行で解く</h1>
+  <p class="lead">omc 1.27.2・MSL 4.1.0 で実行し、CI のログ（run 48304977822）と突き合わせた</p>
+  <div class="big">6 項目すべて解けた。<b>差 0.0122 K の原因は DASSL の許容誤差</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>所有者の判断「手元の実行結果を根拠にしてよい」（2026-12-09）に従い、ツールの挙動の【未確認】を実行で確かめる</li>
+    <li>S115 が一覧にした 4 件（演習 03 の問 4、04 章、05 章、07 章）と、S112 の残り 2 件</li>
+    <li>実行しても言い切れないものは【未確認】のまま残し、実行の記録に書く</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>解けた 6 項目</h1>
+  <table class="compact">
+    <tr><th>項目</th><th>分かったこと</th></tr>
+    <tr><td>演習 03 の問 4</td><td>警告を出し、<code>start</code> を fixed とみなして進む</td></tr>
+    <tr><td>04 章</td><td>flatten の式 23 本と 12 本が表と 1 本ずつ対応</td></tr>
+    <tr><td>05 章</td><td>既定は dassl・1e-6（CI のログも同じ）。<code>auto</code> は 1.27.2 に無い</td></tr>
+    <tr><td>07 章</td><td>4.0.0 を直接読んでも式の数と流量は 4.1.0 と同じ</td></tr>
+    <tr><td>RoomControl</td><td>差 0.0122 K は許容誤差。1e-10 で 5.2e-6 K</td></tr>
+    <tr><td>FluidCircuit</td><td>checkModel 72 と 72 が CI のログと一致</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>RoomControl の差の原因を切り分けた</h1>
+  <table class="compact">
+    <tr><th>変えたこと</th><th>最大差 [K]</th></tr>
+    <tr><td>なし（許容誤差 1e-6、500 区間）</td><td>0.0122</td></tr>
+    <tr><td>出力 50 区間・5000 区間</td><td>0.0108・0.0139</td></tr>
+    <tr><td><code>-noEventEmit</code></td><td>0.0122</td></tr>
+    <tr><td>許容誤差 1e-4・1e-8・1e-10</td><td>0.0247・0.00072・5.2e-6</td></tr>
+    <tr><td>固定刻み 1 s の RK4</td><td>1.7e-5</td></tr>
+  </table>
+  <p>切替は毎回 0.06 s ほど早まり、127 回で約 8 s。熱が入る間の変化率 1.5e-3 K/s を掛けると 0.012 K。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>omc src/Modelica/omc-behaviour/room_control_variants.mos
+python3 src/Modelica/omc-behaviour/room_diff.py
+.venv/bin/python scripts/build_figures.py --check
+.venv/bin/python scripts/validate_all.py
+.venv/bin/python scripts/validate_repository.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">6</span><span class="l">解けた項目</span></div>
+    <div class="kpi"><span class="n">17</span><span class="l">CI と照合した項目（16 から）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">字数の上限超え</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>階層をまたぐ接続の符号の実例（04 章）は MSL の実例が要る。既定は触らない</li>
+    <li>手引きの「既定は auto」がどの版からか、DASSL の絶対許容誤差の値は【未確認】のまま。[47] の説明を直すか</li>
+    <li>教材の <code>RoomControl</code> に <code>Tolerance</code> を足せば差は消えるが、モデルは変えない約束。足すか</li>
+    <li>09 章の本文の 14.6 を 14.62 にそろえるか（字数は 1 字の余り）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

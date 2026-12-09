@@ -1,0 +1,19 @@
+// S116 項目 4: MSL 4.0.0 を要求して読み込んだときのふるまい（S104・ADR-0007 の続き）。
+// リポジトリの根から `omc src/Modelica/omc-behaviour/msl_400.mos`。1 回の実行で読む MSL は 1 つだけ（loadModel と loadFile を混ぜない）。
+// A: loadModel で 4.0.0 を要求する。読み込まれた版とファイル
+loadModel(Modelica, {"4.0.0"}); getErrorString();
+getVersion(Modelica);
+getSourceFile(Modelica);
+// B: 4.0.0+maint.om の package.mo を直接 loadFile で読んだあと、教材のパッケージ（uses は 4.1.0）を読む
+clear();
+loadFile(getModelicaPath() + "/Modelica 4.0.0+maint.om/package.mo"); getErrorString();
+getVersion(Modelica);
+getSourceFile(Modelica);
+loadFile("src/Modelica/ModelicaLearningJP/package.mo"); getErrorString();
+getVersion(Modelica);
+mkdir("data/cache/omc-behaviour"); cd("data/cache/omc-behaviour");
+checkModel(ModelicaLearningJP.RCComponents); getErrorString();
+checkModel(ModelicaLearningJP.SpringMassComponents); getErrorString();
+checkModel(ModelicaLearningJP.HeatCapacityComponents); getErrorString();
+checkModel(ModelicaLearningJP.FluidCircuit); getErrorString();
+simulate(ModelicaLearningJP.FluidCircuit, stopTime=10, outputFormat="csv", fileNamePrefix="FluidCircuit400"); getErrorString();
