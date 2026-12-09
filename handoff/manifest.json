@@ -1,6 +1,6 @@
 {
-  "git_base": "72df502c594ca1795806551adb9f40347109cc37",
-  "created_utc": "2026-12-09T11:57:56.212141+00:00",
+  "git_base": "87047e9d508099782d2e20776e739e3f341d5299",
+  "created_utc": "2026-12-09T12:02:54.664773+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 34289,
-      "sha256": "3acad475d4505fa3e5f7616f8cc4e17b52e4530d84c0ef57155088e1477af052"
+      "size": 38077,
+      "sha256": "1f7bce4917dc3079aa768fea81298b5df7ef61ebc4c212cb11912be516a1e431"
     },
     {
       "path": ".gitignore",
@@ -374,8 +374,8 @@
     },
     {
       "path": "book/chapters/17-other-domains.md",
-      "size": 12429,
-      "sha256": "ebfb6ebd850740c556c341898c868bdd177e228552f1786604bf4fcefb7cc1ec"
+      "size": 13491,
+      "sha256": "1387424afc8ee453c447a1cc700cec508c710b0c939aa3521dfc8dcce8f1f23a"
     },
     {
       "path": "book/chapters/18-fossee.md",
@@ -2259,8 +2259,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 118428,
-      "sha256": "7843714de2050a97168ff10a0e4d16e295522c88b2a641bc78de2283a64e81b2"
+      "size": 119169,
+      "sha256": "97046df51152916a8f242b505c3305077041c0f8e57d732a4b22f9a0dda42899"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2383,6 +2383,11 @@
       "sha256": "2b6dc0e2c83d6d9f0e9ee5e8be39b95babac813c15a94a7100d1ae8a4f3c8e5b"
     },
     {
+      "path": "doc/research/libraries-2026-12-09.md",
+      "size": 9396,
+      "sha256": "8e670b2ad8214b08afbd980a0c3d2bd193ef67d32fda8dd0eb48891ae90c7de9"
+    },
+    {
       "path": "doc/research/research-followup.md",
       "size": 3853,
       "sha256": "ae1291996ee0e0198dfec5b33be69991251740f7fc14af01788603f3fd4bd863"
@@ -2419,8 +2424,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 75475,
-      "sha256": "cdf3e45764368faeaecee84ca91de09f866f4c288b07360743193c053e343ed4"
+      "size": 76642,
+      "sha256": "bcbc99fef4c0530a1bea173f762eddad57f620af541f5e92c143ce3f7c1ff1e5"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3508,6 +3513,16 @@
       "sha256": "96c8704f78ee531f7bf1de955dace2dd7cabe3c3afcfba9c8b5f909384845c82"
     },
     {
+      "path": "doc/sessions/S111-more-libraries/slides.html",
+      "size": 5053,
+      "sha256": "0594577da49447587209839abf85504e14deda7f1feb54b33c1b8a9f91efd477"
+    },
+    {
+      "path": "doc/sessions/S111-more-libraries/\u89e3\u8aac\u66f8.md",
+      "size": 6667,
+      "sha256": "279849e6e2ea8d21605d485c69d83c30d9ad9f6b1b94a24edec99a6e89505fe5"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4338,6 +4353,11 @@
       "sha256": "b5c39e12781edeb3343b9559cfbeaac8b7db94cb5f64e1dd18018d9fa6a0310c"
     },
     {
+      "path": "log/work/2026-12-09-s111-more-libraries.md",
+      "size": 3896,
+      "sha256": "299502da0c48a39c9bc09724b4e2ad07476568fbd421cbd2821a4bb42b740280"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4549,8 +4569,8 @@
     },
     {
       "path": "slides/chapters/17-other-domains.html",
-      "size": 20665,
-      "sha256": "f8ac1ff1bafdb2bc30338b647d3aafe02b20ec50e701a503d6ba0f28d5288ade"
+      "size": 21943,
+      "sha256": "08772e3fbbcc8c0086fd5722593f346f35ffd87d39ab6a3695845308e5e5376a"
     },
     {
       "path": "slides/chapters/18-fossee.html",
@@ -4804,8 +4824,8 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 9516,
-      "sha256": "4d85d7341e79d57956d6c0fc4b31dd1d09ab66c299a7e5f8c7b14380d6758fe5"
+      "size": 11913,
+      "sha256": "144299c39fb0325d188c869bc39c701fa9f85f904c33ce118b45a7fb8704fc61"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
@@ -4823,9 +4843,19 @@
       "sha256": "5d55704f198df58637d776010394ad9a78f0e60520e9033e39f65a2a37033690"
     },
     {
+      "path": "src/Modelica/external/verify-chemical.mos",
+      "size": 925,
+      "sha256": "e4b46dd2c2db84b77c6e75dbd28175a1e26e271cb7da8c84260a0b9116f59518"
+    },
+    {
       "path": "src/Modelica/external/verify-ibpsa.mos",
       "size": 895,
       "sha256": "52f9b595d18405b1cfcc2e0f2a73b88a2e2f18bf9c9445661f24b10a8190c45f"
+    },
+    {
+      "path": "src/Modelica/external/verify-powersystems.mos",
+      "size": 1005,
+      "sha256": "2f199bfa5d0564097c2efac318e31309386e550f30ae45ccc42438bba3bc323f"
     },
     {
       "path": "src/Modelica/external/verify_aixlib.py",
@@ -4838,9 +4868,19 @@
       "sha256": "2f44a2d8fe224adc32111e2fee370db8a9fdaa68ddc28e0df3a2db6e2080b5a9"
     },
     {
+      "path": "src/Modelica/external/verify_chemical.py",
+      "size": 4561,
+      "sha256": "96fa36392fbf97c9f71ca56b528faa34eab1f56738365cec14f47a0131b561c6"
+    },
+    {
       "path": "src/Modelica/external/verify_ibpsa.py",
       "size": 6249,
       "sha256": "2130fed4cfd8af87a2c81c1729471639206c6a0ee5a320a0eae0be469244d6a1"
+    },
+    {
+      "path": "src/Modelica/external/verify_powersystems.py",
+      "size": 5201,
+      "sha256": "7576257a4061449040d7b55745f59a6cb58f14d52555976a1665c57f16898f6d"
     },
     {
       "path": "src/Modelica/model_counts.py",
@@ -5703,6 +5743,11 @@
       "sha256": "8ed6ce348b54b033f733b9941b29dafe4928b3daed8e4f26c8ef76eb3c4f90fb"
     },
     {
+      "path": "tests/test_modelica_chemical_powersystems_check.py",
+      "size": 6921,
+      "sha256": "f7747abf93627c89043f919b4ebbfa0db648ff32f9bd8db78e959dabb77f8cb5"
+    },
+    {
       "path": "tests/test_modelica_ibpsa_aixlib_check.py",
       "size": 6968,
       "sha256": "ac34138ee96303e0f76871242518dc416a657fbf2db5f977643d9f486cb61206"
@@ -5824,8 +5869,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1774,
-      "sha256": "fa85a5bc5cecfe26a792f5a0c95e81ec14df7b14e86f5383db0add4b74f69a43"
+      "size": 1826,
+      "sha256": "f13cfc5c97a9575d1d5a58ccfbc51d7d6c498f27e712e589888b4832eae52426"
     }
   ]
 }
