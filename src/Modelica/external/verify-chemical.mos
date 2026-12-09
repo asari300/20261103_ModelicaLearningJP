@@ -1,0 +1,8 @@
+// S111: CI の ibpsa-aixlib ジョブが回す。CHEMICAL_ROOT（Chemical v2.0.0 の clone）と OUTDIR（結果の置き場）は環境変数で渡す。
+// Chemical の package.mo は `uses` で Modelica 4.0.0 を要求する。読み込まれるのは 4.1.0（OpenModelica の通知は「変換スクリプト不要で互換」）。
+// 照合は src/Modelica/external/verify_chemical.py。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile(getEnvironmentVar("CHEMICAL_ROOT") + "/Chemical/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(Chemical.Examples.HeatingOfWater); getErrorString();
+simulate(Chemical.Examples.HeatingOfWater, stopTime=1, numberOfIntervals=100, tolerance=1e-6, outputFormat="csv", fileNamePrefix="HeatingOfWater", variableFilter="time|solution\\.solution\\.T|solution\\.mass|solution\\.heatPort\\.Q_flow"); getErrorString();

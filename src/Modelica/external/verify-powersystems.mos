@@ -1,0 +1,8 @@
+// S111: CI の ibpsa-aixlib ジョブが回す。POWERSYSTEMS_ROOT（PowerSystems v2.0.0 の clone）と OUTDIR（結果の置き場）は環境変数で渡す。
+// PowerSystems の package.mo は `uses` で Modelica 4.0.0 を要求する。読み込まれるのは 4.1.0（通知は互換）。
+// 照合は src/Modelica/external/verify_powersystems.py。出力の間隔は 1 ms（50 Hz の 1 周期が 20 点）。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile(getEnvironmentVar("POWERSYSTEMS_ROOT") + "/PowerSystems/package.mo"); getErrorString();
+mkdir(getEnvironmentVar("OUTDIR")); cd(getEnvironmentVar("OUTDIR"));
+checkModel(PowerSystems.Examples.Introductory.Units); getErrorString();
+simulate(PowerSystems.Examples.Introductory.Units, stopTime=0.1, numberOfIntervals=100, tolerance=1e-6, outputFormat="csv", fileNamePrefix="Units", variableFilter="time|meter_SI\\.(p|v|i)\\[[12]\\]|meter_SI\\.(v_norm|i_norm|cos_phi)|meter_pu\\.(p\\[1\\]|v_norm|i_norm|cos_phi)"); getErrorString();

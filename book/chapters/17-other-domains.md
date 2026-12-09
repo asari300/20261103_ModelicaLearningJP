@@ -112,6 +112,12 @@ python3 scripts/build_catalog.py search 化学
 - 車両: VDCWorkbench は CC BY-NC-ND 4.0 なので、商用・改変物の条件に注意する [24]。
 - 強化学習: ModelicaGym は Python の FMU/Gym 接続ツールで、Modelica ライブラリとは区別する [27]。
 
+| 候補（配布元の版） | 手元で実行（OpenModelica 1.27.2、2026-12-09。CI の run は未確認で、カタログの「CI での実行」の列は未更新。[手順と結果](../../src/Modelica/external/README.md)） |
+| --- | --- |
+| Chemical v2.0.0（BSD 3-Clause） | `Examples.HeatingOfWater`（水 1 kg に 4180 W を 1 s）。264 式・264 変数で `checkModel` と `simulate` が通り、1 s の上昇は 1.0000 K、暗黙の比熱は 4179.8 J/(kg K)（MSL の 4184 の 0.5 % 以内）。初期化で t = 0 に範囲外の assertion 警告が 2 件出る |
+| PowerSystems v2.0.0（Modelica License 2.0） | `Examples.Introductory.Units`（408 V・20 Ω の三相抵抗負荷を SI と pu で 2 つ）。208 式・208 変数で通り、P = V²/R = 8323.2 W、I = 20.4 A、pu と SI の一致、50 Hz の回転が許容幅内 |
+| VCLib（X-HD の開発ブランチ） | 動かなかった。`package.order` が挙げる `HPS_model/Components` に `package.mo` が無く、読み込みの段階で失敗した。CI には足していない |
+
 ## よくある誤りと切り分け
 
 - 症状: 語に「熱」が無いライブラリを、熱を扱わないと読む。原因: 語はラベルで、能力の一覧ではない。確認: 配布元の README とソース。
