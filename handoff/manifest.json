@@ -1,6 +1,6 @@
 {
-  "git_base": "6487a5a68b3f6cb7ff7d9d6c943d729751e72623",
-  "created_utc": "2026-12-09T12:20:48.115663+00:00",
+  "git_base": "b9849d0d0cd77274928ede5d3cd89b5ad563cc59",
+  "created_utc": "2026-12-09T12:24:22.365560+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -304,8 +304,8 @@
     },
     {
       "path": "book/chapters/03-language.md",
-      "size": 11101,
-      "sha256": "66ade4fc758b31bf1af48432fffb86a10daf31c7cf7f44979429da27e6820dc5"
+      "size": 11180,
+      "sha256": "e66c2c7366d07dd5535a0d84de0ed837c25ba66330e9a33ef638e5476236e691"
     },
     {
       "path": "book/chapters/04-acausal.md",
@@ -329,8 +329,8 @@
     },
     {
       "path": "book/chapters/08-basic-models.md",
-      "size": 16741,
-      "sha256": "21c3a6ed4fe21bf064654451142e53ce8d926662f9711fc9a94dc3da5d18c91f"
+      "size": 16845,
+      "sha256": "9088359df309f792b3537d4b2b3c2dcc9b77de9f83ebabf5eb8a3c0dd1351501"
     },
     {
       "path": "book/chapters/09-fluid-media.md",
@@ -2334,8 +2334,8 @@
     },
     {
       "path": "doc/plan/book.md",
-      "size": 73489,
-      "sha256": "3810152f7123487044b0a060c28846b7c4f8002748e98724ace9821942332da6"
+      "size": 73583,
+      "sha256": "07319ab2bd5ac49b94f6fa13082b9e9662eb074df6c27d38f15da3bc6a9c9124"
     },
     {
       "path": "doc/plan/rebuild.md",
@@ -2504,8 +2504,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 77479,
-      "sha256": "bb8489adeea5c31e903b9c315bfe0e250be3c1ca941ff56c1713e10e03eca7ff"
+      "size": 77500,
+      "sha256": "30f3f141c26d0fe762f6ac38bdd31ca820c5d43de57301350599081c899f900e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3604,13 +3604,13 @@
     },
     {
       "path": "doc/sessions/S112-modelica-results/slides.html",
-      "size": 4541,
-      "sha256": "e786119877bc45c20b3df27449ac0b972a13e6790a9cce4881a5e2039e52c8e2"
+      "size": 4606,
+      "sha256": "708febf58a636dc36758b2ca578ab5d58a626ff9ef864a0fbc203e79a7bf483a"
     },
     {
       "path": "doc/sessions/S112-modelica-results/\u89e3\u8aac\u66f8.md",
-      "size": 4388,
-      "sha256": "af4a98006230d4197010380575b5074f546aaca4626b0d7e4a7cd881a01b5619"
+      "size": 4720,
+      "sha256": "e9cb6534c3379a9ad316ae616cdaaa9184ba6984bab2f5de4b95a7c54e5c577d"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -4449,8 +4449,8 @@
     },
     {
       "path": "log/work/2026-12-09-s112-modelica-results.md",
-      "size": 3635,
-      "sha256": "bf46447e79b966afef811529947b3d6969c56915ff5a30b083e5a69ed6d864e9"
+      "size": 3905,
+      "sha256": "8072a99e4a1170f923415d11a5a6b0ea2449a80c75e06cf7a79018774141ac52"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -4594,8 +4594,8 @@
     },
     {
       "path": "slides/chapters/03-language.html",
-      "size": 20760,
-      "sha256": "8e4390cb3911ca37acaabe0d8bfdbc108e83168e2fdecc332382196d115fef02"
+      "size": 20931,
+      "sha256": "04e1d704de0bb775c99d15b1454e6f4db3502f9bfdcd9e4c73272ce9986267a1"
     },
     {
       "path": "slides/chapters/04-acausal.html",
@@ -4619,8 +4619,8 @@
     },
     {
       "path": "slides/chapters/08-basic-models.html",
-      "size": 26033,
-      "sha256": "5fa60fd416d35e2ff04a6df96d1ee0538e47abd7b7fe140512af1e59910ed8c4"
+      "size": 26207,
+      "sha256": "28e76871db7e4b47b73c3cdea804bf63600ef6df0cdccaf1557180c9199a3623"
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
