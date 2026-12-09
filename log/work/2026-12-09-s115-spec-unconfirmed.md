@@ -37,4 +37,4 @@ S113 が取得した Modelica 言語仕様 3.6 の 8 章（[181]）などの本�
 - `build_slides.py`: 36 章、489 枚。`validate_all.py`（core）PASS=321 FAIL=0 SKIP=0。`validate_repository.py` 0 件。`check_docs.py` 文書 482 件・相対リンク 1324 件・切れ 0 件、スライド OK。
 - 実行しなかったもの: `explainers:check`（npm ci と Chromium が要る。`build` は実行し、06 章の `.html` の差分は表の 2 行だけ）、`lang:test`・`fmi:test`・`mise run check` の全体、`mise install --locked`（lock の都合で失敗。`mise run setup` は成功）。
 - 外部への取得に利用者の名前・メール・プロジェクト名を含めていない。
-- CI の run: 【親が記入】
+- CI の run: s115 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
