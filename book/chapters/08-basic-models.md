@@ -136,6 +136,10 @@ Modelica 側は `omc src/Modelica/ModelicaLearningJP/check.mos` で `SpringMass`
 
 赤が減衰しない理由は 1 周期で平均すると `v^2` と `(der(v))^2` がどちらも E に近く、1 ステップの E の変化が約 `E*dt*(dt-d)` になるためです（近似）。dt が d = 0.1 より小さければ E は減り、大きければ増えます。20 s のエネルギーは dt = 0.05 s で 0.191 J、dt = 0.1 s で 0.52 J（初期は 0.5 J）、dt = 0.2 s で 3.79 J でした。区分は Python の計算（手元で実行）で、OpenModelica の結果ではありません。
 
+| OpenModelica と解析解の差を CI の許容 1e-3 で割った値 | 読み方 |
+| --- | --- |
+| ![OpenModelica と解析解の差を CI の許容 1e-3 で割った値](../../data/modelica-results/error_vs_limit.svg) | 手元の omc 1.27.2・MSL 4.1.0（2026-12-09）の最大差は、ばねが 1.19e-5 m（許容の 0.0119）、熱が 3.58e-4 K（0.358）で、数値例 3 の CI の値と同じです。 |
+
 ## よくある誤りと切り分け
 
 - ばねの振幅が減らない、または増える: 刻み dt が減衰係数の数値 d = 0.1 以上です。確認: `data/numerics/spring_heat.csv` の残差と、dt を 0.02 s 以下にしたときの変位。

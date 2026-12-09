@@ -1,0 +1,65 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "msl": "4.1.0",
+  "date": "2026-12-09",
+  "models": {
+    "RC": {
+      "stop_time_s": 5,
+      "columns": [
+        "time",
+        "v"
+      ]
+    },
+    "SpringMass": {
+      "stop_time_s": 20,
+      "columns": [
+        "time",
+        "x",
+        "v"
+      ]
+    },
+    "HeatCapacity": {
+      "stop_time_s": 600,
+      "columns": [
+        "time",
+        "T"
+      ]
+    },
+    "RoomControl": {
+      "stop_time_s": 86400,
+      "columns": [
+        "time",
+        "T",
+        "heater"
+      ]
+    },
+    "FluidCircuit": {
+      "stop_time_s": 10,
+      "columns": [
+        "time",
+        "pipe.port_a.m_flow"
+      ]
+    },
+    "RCComponents": {
+      "stop_time_s": 5,
+      "columns": [
+        "time",
+        "capacitor.v"
+      ]
+    },
+    "SpringMassComponents": {
+      "stop_time_s": 20,
+      "columns": [
+        "time",
+        "mass.s"
+      ]
+    },
+    "HeatCapacityComponents": {
+      "stop_time_s": 600,
+      "columns": [
+        "time",
+        "capacity.T"
+      ]
+    }
+  }
+}

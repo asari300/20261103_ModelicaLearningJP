@@ -1,0 +1,17 @@
+item,ci_record,local,tolerance,result
+checkModel RC,1/1,1/1,equal,agree
+checkModel SpringMass,2/2,2/2,equal,agree
+checkModel HeatCapacity,1/1,1/1,equal,agree
+checkModel RoomControl,2/2,2/2,equal,agree
+checkModel RCComponents,23/23,23/23,equal,agree
+checkModel SpringMassComponents,23/23,23/23,equal,agree
+checkModel HeatCapacityComponents,12/12,12/12,equal,agree
+RC.v vs analytic,2.7e-6,2.72e-06,<= 0.0001,agree
+SpringMass.x vs analytic,1.19e-5,1.19e-05,<= 0.001,agree
+HeatCapacity.T vs analytic,3.58e-4,0.000358,<= 0.001,agree
+RCComponents.capacitor.v vs RC.v,0,0,<= 0.0001,agree
+SpringMassComponents.mass.s vs SpringMass.x,6.11e-16,6.11e-16,<= 0.001,agree
+HeatCapacityComponents.capacity.T vs HeatCapacity.T,3.99e-4,0.000399,<= 0.001,agree
+RoomControl switches,127,127,equal,agree
+RoomControl T after 10000 s,292.650 to 293.650 K,292.650 to 293.650 K,3 decimals,agree
+FluidCircuit m_flow,14.6,14.6235,same at 0.1 kg/s,agree

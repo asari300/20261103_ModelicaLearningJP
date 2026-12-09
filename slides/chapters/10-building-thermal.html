@@ -73,6 +73,8 @@ python3 -m unittest tests.test_book_figures -v
 <p>24 時間の図では、室温が帯の中を繰り返し、10000 秒以降の最小 292.650 K・最大 293.650 K に収まることを読みます。室温が帯を大きく外れる、片側に張り付く、周期が極端に短い場合は、符号・設定値・G の単位を疑います。</p>
 <p><img src="../../data/room-control/heater_state.svg" alt="加熱の状態" /></p>
 <p>加熱の状態は 1 がオン、0 がオフです。オンとオフの長さがほぼ同じなので、1 日の半分ほど暖房が入り、3000 W で 36.8 kWh になります。これは一定の外気温と一定の設定値での結果で、実際の気象や内部負荷を入れた値ではありません。</p>
+<p><img src="../../data/modelica-results/room_omc_minus_exact.svg" alt="OpenModelica の室温から Python の厳密解を引いた差" /></p>
+<p>縦軸は、手元の omc 1.27.2・MSL 4.1.0（2026-12-09 に実行）の <code>RoomControl</code>（172.8 s ごとの出力）の室温から、上の Python の厳密解を引いた差（K）です。差は 1 日の終わりに近いほど大きく、最大は 0.0122 K でした。切替は 127 回、10000 秒以降は 292.650〜293.650 K で、CI の記録（S012）と同じです。差の原因は調べておらず【未確認】です。</p>
 </section><section class="slide" id="slide-8" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>室温が上がり続ける: <code>G*(Tout-T)</code> の符号を逆にしている。外気が低いとき右辺が負になることを確かめる。</li>
 <li>境界でスイッチが暴れる: ヒステリシスを外している。<code>T &lt; setpoint</code> と <code>T &gt; setpoint</code> だけで切り替えると、離散イベントが連続する。</li>
