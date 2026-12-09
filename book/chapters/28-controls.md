@@ -14,7 +14,7 @@
 
 - PID: u = Kp*e + Ki*∫e dt + Kd*de/dt を 0〜1 に収める [38]。
 - サーモスタット: 下限以下でオン、上限以上でオフ、中間は前の状態を保つ。
-- 1 ステップ MPC: u = 0 と 1 の 2 候補それぞれで 1 刻み先の室温を予測し、目標に近い方を選ぶ。制御の候補が有限個で予測区間が 1 の MPC（FCS-MPC）にあたる [197]。一般の MPC は [40]。
+- 1 ステップ MPC: u = 0 と 1 の 2 候補それぞれで 1 刻み先の室温を予測し、目標に近い方を選ぶ [40][197]。
 
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 | Kp, Ki, Kd | ゲイン | 1/K、1/(K s)、s/K |
 | dt | 制御と模擬の刻み | s |
 
-離散形（`extended.PID`）は `u_k = clip(Kp*e_k + Ki*I_k + Kd*(e_k - e_{k-1})/dt)`、`I_k = I_{k-1} + e_k*dt`（積分を和で近似する形。Åström・Murray 10.5 の式 (10.16) と同じ考え方）。初回の微分は 0。出力が上下の限界を外れているときは、偏差が限界から戻す向きの場合だけ `I` を更新する。積分を条件つきで止める方法の一つで [39][196]、この条件そのものはこのコードの規則であり、出典の形とは違う。
+離散形（`extended.PID`）は `u_k = clip(Kp*e_k + Ki*I_k + Kd*(e_k - e_{k-1})/dt)`、`I_k = I_{k-1} + e_k*dt`。初回の微分は 0。出力が上下の限界を外れているときは、偏差が限界から戻す向きの場合だけ `I` を更新する（条件つき積分 [38][39][196]）。この条件はこのコードの規則で、出典の形とは違う。
 
 ## 式の導出と単位の確認
 
@@ -166,12 +166,11 @@ python3 -m unittest discover -s tests -p test_controls_extended.py -v
 - 確認日: 2026-12-02。
 - 理想化: 一室 1 点、外気温一定、外乱なし、陽 Euler（dt = 10 s）、出力の遅れとセンサ誤差なし。MPC の予測モデルはプラントと同じ式で、モデル誤差を扱っていない。実設備のチューニングには使えない。
 - 数値はすべて `src/Python/figures/fig_controls_step.py` の計算（手元で実行）。`PlainPID` は積分を止める条件だけを除いた教材用で、安全の検査を持たない。
-- 【未確認】: 有限制御集合の MPC の最初の文献（[197] は総説）と、切替の罰則を入れる標準形。「偏差が戻す向きのときだけ更新」の形は読んだ出典に無い（MathWorks の文書は 403）。
-- Åström・Murray の PDF（https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf。2026-12-09。文字を抽出し、図は見ていない）: 10.4 の積分の溜まりと逆算、10.5 の式 (10.16)。条件つき積分は演習 10.11 で「偏差が十分小さいときだけ更新」。
+- 【未確認】: Åström・Murray の教科書 PDF（https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf）は文字を抽出して読んだ（12-09。図は見ていない。10.5 の式 (10.16) の和による積分を確認）。有限制御集合の MPC の最初の文献と、MPC に切替の罰則を入れる標準的な形は確かめていない。MathWorks の文書は 403。
 - [38] [PID controller（Wikipedia）](https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller)（確認日 2026-12-03。時間領域の式、離散形の積分の累積と微分の差分、P 制御の定常偏差、積分の溜まりの対策を確認。一般的な説明で一次の教科書ではない。本文を取得）。
 - [39] [Integral windup（Wikipedia）](https://en.wikipedia.org/wiki/Integral_windup)（確認日 2026-12-03。大きな設定値の変化と出力の飽和で積分が溜まり、行き過ぎを起こすこと、対策に積分の条件つき停止・上限・逆算があることを確認。本文を取得）。
 - [40] [Model predictive control（Wikipedia）](https://en.wikipedia.org/wiki/Model_predictive_control)（確認日 2026-12-03。有限の先読み区間を前へずらす「後退する区間の制御」を確認。有限制御集合と切替の罰則の記載は無かった。本文を取得）。
-- [196] [Bemporad, Anti-windup techniques（講義資料）](http://cse.lab.imtlucca.it/~bemporad/teaching/ac/pdf/AC2-09-AntiWindup.pdf)（2026-12-09。条件つき積分は、比例帯の中だけ積分を更新する方法。本文を取得）。
-- [197] [Vazquez ほか, MPC for Power Converters and Drives（査読後原稿）](https://idus.us.es/bitstream/handle/11441/80174/IEEETIE_Vazquez_Franquelo_2017_model_postprint.pdf)（2026-12-09。予測区間 1 で、候補ごとの費用を比べて最小を選ぶ。FCS-MPC は候補を列挙する。電力変換器の総説で、室温の例ではない。本文を取得）。
+- [196] Bemporad の講義資料（2026-12-09。条件つき積分の定義。本文を取得）。
+- [197] Vazquez ほかの電力変換器の MPC の総説（2026-12-09。予測区間 1 の FCS-MPC。本文を取得）。
 
 [//]: # (chapter-type: v2)

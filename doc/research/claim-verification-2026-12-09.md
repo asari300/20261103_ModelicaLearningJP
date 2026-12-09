@@ -41,7 +41,7 @@ S109 が「引いている出典の本文に書かれていない」と見つけ
   - II 節: 「MPC defines the control action by minimizing a cost function ... compares the predicted system output with a reference」「only the first element of this sequence is applied」。同じ節に「a basic MPC strategy with a prediction horizon equal to 1」の 4 手順（現在値を測る、モデルで予測する、費用関数を評価する、費用が最小の操作を選ぶ）。
   - 概要の節: 「FCS-MPC takes into account the discrete nature of the power converter」。OSV-MPC は「uses the possible output voltage vectors ... as the control set」「only calculates predictions for this control set, and it reduces the optimal problem to an enumerated search algorithm」。
 - 結論: 支えられた。操作の候補が有限個で、候補ごとの予測を参照と比べて最小を選ぶ予測区間 1 の MPC は、確立した形（FCS-MPC）である。ただし出典は電力変換器の総説で、室温の 0/1 暖房の例は無い。章の例は同じ形の当てはめで、教材の適用。最初の文献は取得していないので、章の【未確認】に「最初の文献」と残した。
-- 変更: 17 行に「制御の候補が有限個で予測区間が 1 の MPC（FCS-MPC）にあたる [197]。一般の MPC は [40]」。[40]（Wikipedia）は区分も内容も変えていない。
+- 変更: 17 行の末尾を「目標に近い方を選ぶ [40][197]。」にした。章には番号だけ置き、FCS-MPC の説明はここと `book/references.md` に任せる。[40]（Wikipedia）は区分も内容も変えていない。
 - 費用が目標との差の 2 乗である点（`extended.mpc` は `(T_next - target)**2` を最小にする）は、Vazquez ほかの「cost function compares the predicted and reference」と同じ形。
 
 ### 3.2 位置形の離散 PID と条件つき積分（28 章 28 行）
@@ -51,7 +51,7 @@ S109 が「引いている出典の本文に書かれていない」と見つけ
   - Åström・Murray, Feedback Systems の 10 章（PDF、文字抽出）。10.4 Integrator Windup: 飽和で積分項が溜まる、逆算（back-calculation）。10.5 の式 (10.16): `I(t_{k+1}) = I(t_k) + k_i h e(t_k) + (h/T_t)(sat(v) - v)`。積分を和で近似する形で、章の位置形（ゲインを外に出す、現在の誤差を使う）と同じ考え方。演習 10.11: 「conditional integration is to update the integral only when the error is sufficiently small」。
   - Bemporad の講義資料（Trento 大学、2010-2011）「Anti-windup #3: Conditional integration」: 「update the integral term I(t) only when yp is within the proportional band」。結論の節に「it may not be immediate to find the conditions to block integration」。
 - 結論: 一部。積分を和で近似する形と、積分を条件つきで止める考え方は支えられた。章の条件（限界を外れているとき、偏差が戻す向きなら更新する）は、Åström・Murray（偏差が小さいときだけ）とも Bemporad（比例帯の中だけ）とも違う。章の規則は `src/Python/controls/extended.py` の `PID.step`（出力が範囲内、または上限超えで偏差が負、または下限割れで偏差が正のとき更新）をそのまま写したもので、コードと一致する。MathWorks の文書にある clamping がこの形だと推測したが、403 で取得できず【未確認】。
-- 変更: 28 行を「積分を和で近似する形。Åström・Murray 10.5 の式 (10.16) と同じ考え方」「積分を条件つきで止める方法の一つで [39][196]、この条件そのものはこのコードの規則であり、出典の形とは違う」とした。「（条件つき積分）[38][39]」の言い切りを外した。
+- 変更: 28 行を「…だけ `I` を更新する（条件つき積分 [38][39][196]）。この条件はこのコードの規則で、出典の形とは違う。」とした。「（条件つき積分）[38][39]」の言い切りを外した。Åström・Murray 10.5 の式 (10.16) の確認は【未確認】の行に 1 句だけ置いた。
 
 ### 3.3 acausal の説明（04 章 13 行）
 
@@ -61,7 +61,7 @@ S109 が「引いている出典の本文に書かれていない」と見つけ
   - 1 章 1.1（`introduction1.html`）: 「Modelica is a language for modeling of cyber-physical systems, supporting acausal connection of components governed by mathematical equations to facilitate modeling from first principles.」
   - 8 章（`equations.html`）に acausal の語は無い。入口にも無い。
 - 結論: 一部。仕様は acausal を、定義せずに特徴として使う。「どの変数を解くかを道具に任せる」は入口の [51] にある。2 つをつないだ「だから acausal」は教材の言い方で、仕様の定義ではない。
-- 変更: 13 行を「…書き方が非因果（acausal）モデリングです。仕様は acausal の定義を載せず、acausal な接続を言語の特徴に挙げ [195]、変数を手で解かなくてよいと述べます [51]。」とした。
+- 変更: 13 行を「…書き方が非因果（acausal）モデリングです [51]。仕様は特徴に挙げるだけで定義は無い [195]。」とした。「手で解かなくてよい」は [51] のまま。
 
 ### 3.4 式と方程式の定義（05 章 145 行、08 章 165 行）
 
