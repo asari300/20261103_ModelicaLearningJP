@@ -38,7 +38,7 @@
 - `validate_all.py`（core）PASS=321 FAIL=0 SKIP=0。`validate_repository.py` 0 件。
 - 実行しなかったもの: `mise run marimo:check`・`explainers:check`・`lang:test`・`fmi:test`・`mise run check` の全体（CI に回す）、`mise install --locked`（lock の都合で失敗。`mise run setup` は成功）。
 - 外部への取得は `gh run view` で CI のログを読んだだけ。利用者の名前・メール・プロジェクト名は含めていない。omc の出力のホームのパスは `~` に直して記録した。
-- CI の run: 【親が記入】
+- CI の run: s116 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
