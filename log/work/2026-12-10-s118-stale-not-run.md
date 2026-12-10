@@ -42,7 +42,12 @@ CI の `ibpsa-aixlib` ジョブが IBPSA・AixLib・Chemical・PowerSystems・OM
 
 ## 締めの検査
 
-【締めの検査の数字は、下に追記する】
+- 実行した（手元）: `.venv/bin/python scripts/validate_all.py`（core）は `PASS=350 FAIL=0 SKIP=0 EXPECTED_FAIL=0`。
+- 実行した（手元）: `.venv/bin/python scripts/validate_repository.py` は 0 validation error(s)。
+- 実行した（手元）: `.claude/skills/session-docs/check_docs.py` は 117 件の `: OK`（S118 の `slides.html` を含む）、リンクは文書 493 件・相対リンク 1344 件・切れ 0 件。
+- 実行した（手元）: `scripts/build_catalog.py build --check` は終了コード 0、`git diff --cached --stat -- catalog` は空（`catalog/` は変えていない）。
+- ステージした差分の漏洩検査: `/home/`・ログイン名・ホスト名・メール・トークンの文字列は 0 件。`git config user.email` は noreply。
+- `scripts/handoff.py build --base <最後のコミットの 1 つ前>` → `verify`: 下のコミットの後に結果を書く（最後のコミット）。
 
 ## 残したこと
 
