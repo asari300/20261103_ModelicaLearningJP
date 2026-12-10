@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は catalog/libraries.json の周辺分野 9 件の分野の語と欄の埋まり具合の集計。9 件のうち MSL 以外の 8 件は手元にも CI にも無い（CI で動かしたのは MSL を読む教材のモデルだけ）。動かせるモデルは無い。新しい .mo は足していない
+# no-mo: この章の対象は catalog/libraries.json の周辺分野 9 件の分野の語と欄の埋まり具合の集計。9 件のうち MSL 以外の 8 件は、表の CI 欄では未実行（欄は S118 時点で未更新で、Chemical・PowerSystems・OMChemSim・VirtualFCS の例は ibpsa-aixlib ジョブが動かす）。この notebook から動かせるモデルは無い。新しい .mo は足していない
 
 
 @app.cell(hide_code=True)
@@ -122,7 +122,8 @@ def _(mo):
 
     - 件数と埋まり率: カタログの集計（手元で実行）。
     - MSL のコネクタ: ソースの全文を取得（確認日 2026-12-02）。
-    - MSL 以外 8 件の動作と 9 件の t_run: **未実行**（記録なし）。
+    - MSL 以外 8 件の動作: 表の CI 欄では**未実行**。欄は S118 時点で未更新で、Chemical・PowerSystems・OMChemSim・VirtualFCS の例は CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。
+    - 9 件の t_run: 記録なし（この章の集計の範囲）。
     """)
     return
 
@@ -191,7 +192,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、カタログの語と欄の集計。周辺分野の 9 件のうち MSL 以外の 8 件は手元にも CI にも無く、CI が動かしたのは MSL を読む教材のモデルだけである。実行できる Modelica のモデルは無い。
+    この章の対象は、カタログの語と欄の集計。周辺分野の 9 件のうち、表の CI 欄で実行済みなのは MSL を読む教材のモデルだけである（欄は S118 時点で未更新）。この notebook から実行できる Modelica のモデルは無い。
 
     したがって、ここにはボタンも記録済みの Modelica の値の再実行も置かない。
     """)

@@ -47,7 +47,7 @@
 </tr>
 </tbody>
 </table>
-<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.1.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。</p>
+<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.1.0 を読む教材のモデルである。欄は S118 時点で未更新（下の注）。実行していないライブラリは「動く」と書かず、配布元の記述として書く。</p>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>候補を絞ったあと、計算の手間を見積もる。</p>
 <ol>
 <li>総時間は <code>T = N_runs × t_run</code>。<code>N_runs</code> は実行の回数（無次元）、<code>t_run</code> は 1 回の実測の時間（s）で、T の単位は s になる。</li>
@@ -153,7 +153,7 @@
 </tr>
 </tbody>
 </table>
-<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。<a href="11-buildings.html">11</a>）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、S107 で例を 1 つずつ手元で実行し、CI のジョブを足した（CI の run は未確認で、表は catalog の値のまま）。</p>
+<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。<a href="11-buildings.html">11</a>）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の <code>ibpsa-aixlib</code> ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。</p>
 </section><section class="slide" id="slide-6" aria-label="比較表 2: 周辺分野の 9 件"><h2>比較表 2: 周辺分野の 9 件</h2><p>分野ごとの読み方は <a href="17-other-domains.html">17</a> で扱う。ここでは同じ列で並べる。</p>
 <table>
 <thead>
@@ -241,7 +241,7 @@
 </tr>
 </tbody>
 </table>
-<p>CI で実行したのは Buildings と MSL の 2 件で、13 件は未実行である。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。</p>
+<p>この表の欄で CI 実行は Buildings と MSL の 2 件、13 件は未実行である。Chemical・PowerSystems・OMChemSim・VirtualFCS も同じジョブが実行して成功した。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。</p>
 </section><section class="slide" id="slide-7" aria-label="空欄の読み方: 配布元に記述が無いのか、確かめていないのか"><h2>空欄の読み方: 配布元に記述が無いのか、確かめていないのか</h2><p>ライセンスが空欄の 6 件のうち、配布元の README などを 2026-12-02 に取り直して確かめたのは 4 件である（要旨のみ）。</p>
 <table>
 <thead>
@@ -274,7 +274,7 @@
 </tr>
 </tbody>
 </table>
-<p>ClaRa と VCLib は <a href="14-clara.html">14</a> と <a href="15-vclib.html">15</a> が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のままである。カタログは変えていない。したがって表を使うときは、空欄の件を配布元で確かめる手順が要る。</p>
+<p>ClaRa と VCLib は <a href="14-clara.html">14</a> と <a href="15-vclib.html">15</a> が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のまま（カタログは変えていない）。表を使うときは、空欄の件を配布元で確かめる。</p>
 </section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   Req[&quot;要件&quot;] --&gt; Axes[&quot;軸で絞る（表）&quot;]
   Axes --&gt; Blank[&quot;空欄を配布元で確かめる&quot;]
@@ -284,14 +284,14 @@
   Ok --&gt;|はい| Pick[&quot;候補に残す&quot;]
   Ok --&gt;|いいえ| Axes
 </code></pre>
-<p>左から右は選定の手順で、データの流れではない。例として、冷媒の定常設計は VCLibPy で候補を絞り、切替時の追従は VCLib の動的モデルを検討し、複数建物の配管と室温は AixLib と Buildings も比べる。ただし Python と Modelica の結合の可否は別に検証が要る。</p>
+<p>左から右は選定の手順で、データの流れではない。例として、冷媒の定常設計は VCLibPy で候補を絞り、切替時の追従は VCLib の動的モデルを検討し、複数建物の配管と室温は AixLib と Buildings も比べる。Python と Modelica の結合の可否は別に検証する。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_catalog_matrix.py
 python3 scripts/build_catalog.py build --check
 python3 scripts/build_catalog.py search VCLibPy
 </code></pre>
 <p>1 本目は <code>data/catalog-matrix/</code> の CSV・表・SVG を作り直す。同じ関数が <code>catalog/</code> の 2 つの表との一致を確かめ、違えば落ちる。2 本目は <code>catalog/</code> が JSON と一致するかの確認で、3 本目は全 JSON の欄への部分一致の検索である。手元でできるのは Python の計算だけで、ライブラリの取得と実行はしない。</p>
 </section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/catalog-matrix/matrix.svg" alt="15 件のライブラリの、カタログに値がある欄と CI での実行の行列" /></p>
-<p>行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15 になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。表は CSV（<code>catalog_matrix.csv</code>）でも並べ替えられる。結果の区分はカタログの集計（手元で実行）で、各ライブラリの動作は未確認である。</p>
+<p>行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15（欄は未更新）になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。結果の区分はカタログの集計（手元で実行）。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 「未確認」の欄を、そのライブラリが対応していない意味で読む。原因: null は不支持ではなく、確かめていない。確認: 配布元の README を開く。</li>
 <li>症状: カタログの <code>version_checked</code> の 14.0.0 が CI で動いたと書く。原因: CI は v12.1.0（MSL 4.0.0）の SimpleHouse だけ。確認: <code>grep -n BUILDINGS_TAG .github/workflows/ci.yml</code>。</li>
@@ -301,16 +301,16 @@ python3 scripts/build_catalog.py search VCLibPy
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/16-library-comparison.md">演習 16</a> の「表の読み取り」「空欄の理由」「見積もり」「実行の区分」「選定」「誤りの指摘」の 6 問と、発展 1 問。</p>
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch16-library-selection-matrix.html">ch16-library-selection-matrix.html</a>。スライド・軸の選択・<code>N_runs</code> と <code>t_run</code> のスライダーをまとめたノートは <code>src/marimo/ch16_library_selection_matrix.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。CI で動かしたのは Buildings の SimpleHouse と MSL の 2 件だけ。</li>
+<li>15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。表の CI 欄は Buildings の SimpleHouse と MSL の 2 件で未更新。</li>
 <li>空欄は空欄のまま読む。理由は、配布元に記述が無い場合と、まだ確かめていない場合がある。</li>
 <li>計算の手間は <code>N_runs × t_run</code>。記録のある <code>t_run</code> は SimpleHouse の 12 s だけで、残りは 1 回測ってから見積もる。</li>
 </ul>
 <p>次は <a href="17-other-domains.html">17</a> で、周辺分野のライブラリの地図を読む。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。</li>
-<li>カタログは調査地図で網羅ではない。BuildingSystems と IDEAS の項が無い（<a href="12-ibpsa.html">12</a> が扱う）。</li>
+<li>カタログに BuildingSystems と IDEAS の項が無い（<a href="12-ibpsa.html">12</a> が扱う）。</li>
 <li>【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、<code>t_run</code> の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。</li>
-<li>CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（<code>src/Modelica/verify.mos</code>）だけ。</li>
+<li>表の CI 欄が数えるのは Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（<code>verify.mos</code>）だけ。</li>
 <li>[120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md</li>
 <li>[121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md</li>
 <li>[122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md</li>

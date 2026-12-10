@@ -372,7 +372,7 @@ h2 { letter-spacing: 0; }
   <header>
     <p class="eyebrow">16 ライブラリ比較：カタログの表を読み、計算の手間を見積もる</p>
     <h1>表の空欄は「不支持」ではない。1 回測ってから N_runs × t_run で見積もる</h1>
-    <p class="lead">カタログの 15 件を、分野・ライセンス・MSL の版・対応ツール・CI での実行で比べる。CI で動かしたのは 2 件だけで、13 件は未実行。空欄は、配布元に記述が無いか、まだ確かめていないかのどちらかで、カタログの JSON だけでは区別できない。</p>
+    <p class="lead">カタログの 15 件を、分野・ライセンス・MSL の版・対応ツール・CI での実行で比べる。表の CI 欄は 2 件だけが実行済みで、13 件は未実行（欄は S118 時点で未更新）。空欄は、配布元に記述が無いか、まだ確かめていないかのどちらかで、カタログの JSON だけでは区別できない。</p>
   </header>
 
   <figure id="fig-steps">
@@ -405,7 +405,7 @@ h2 { letter-spacing: 0; }
         <tr><td>CI での実行</td><td>2/15</td></tr>
       </tbody>
     </table></div>
-    <p>カタログの確認日は 2026-11-05。CI で実行したのは Buildings（v12.1.0 の SimpleHouse）と、MSL 4.1.0 を読む教材のモデル。</p>
+    <p>カタログの確認日は 2026-11-05。この欄の実行済みは Buildings（v12.1.0 の SimpleHouse）と、MSL 4.1.0 を読む教材のモデル。表の CI 欄は S118 時点で未更新で、IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の例は CI の ibpsa-aixlib ジョブが実行して成功した（run 48416949005）。</p>
   </section>
 
   <section>
@@ -439,14 +439,14 @@ h2 { letter-spacing: 0; }
 
   <section>
     <p class="ve-label caps">結果の区分</p>
-    <h2>この章は、カタログの集計と CI の記録。ライブラリの動作は未実行</h2>
+    <h2>この章は、カタログの集計と CI の記録。13 件の動作は欄の上では未実行</h2>
     <div class="ve-table"><table>
       <thead><tr><th>内容</th><th>区分</th></tr></thead>
       <tbody>
         <tr><td>比較表と件数</td><td>カタログの集計（手元で実行）</td></tr>
         <tr><td>12 s、3.4 s、0.12 s</td><td>CI の記録の転記</td></tr>
         <tr><td>MSL・HTSE などの取り直し</td><td>配布元を取得して要約を経由（要旨のみ）</td></tr>
-        <tr><td>13 件のライブラリの動作</td><td>未実行</td></tr>
+        <tr><td>13 件のライブラリの動作</td><td>欄の上では未実行（6 件の例は CI で成功。上の注）</td></tr>
       </tbody>
     </table></div>
   </section>

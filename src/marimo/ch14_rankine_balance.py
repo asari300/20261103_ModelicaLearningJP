@@ -112,7 +112,7 @@ def _(mo):
     ## スライド 6: 何を実行したか
 
     - 数値はすべて Python の計算（手元で実行）。比エンタルピーは与えた値
-    - ClaRa のモデルは実行していない。この教材の CI に ClaRa は入っていない
+    - この章では ClaRa のモデルを実行していない。手元で 1 例を実行した（S117）。CI に ClaRa は入っていない
     - 実在の蒸気の物性は使っていない（ライブラリを入れない方針）
 
     このノートで動かすのは、下の「対話」だけ。
@@ -179,7 +179,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    ClaRa は、この教材の CI（OpenModelica 1.27.2）に入っていない。`catalog/libraries.json` の ClaRa は「動作未検証」で、版・ライセンス・対応ツールも未確認の項目が残る。ClaRa のモデルを実行した記録は、手元にも CI にも無い。
+    ClaRa は、この教材の CI（OpenModelica 1.27.2）に入っていない。`catalog/libraries.json` の ClaRa は「動作未検証」で、版・ライセンス・対応ツールも未確認の項目が残る（カタログは S118 時点で未更新）。ClaRa のモデルは、手元で 1 例（`StaticCycles.Check.TestStacy1`、TILMedia ClaRa 1.9.0 を足して OpenModelica 1.27.2 で実行、S117）だけ実行した。CI では未実行で、この notebook からは実行できない。
 
     `src/Modelica/ModelicaLearningJP/package.mo` にあるモデル（`FluidCircuit` など）は、この章の蒸気サイクルとは別の問題を扱う。章の式をそのまま書いた小さな `.mo` も、CI の `openmodelica` ジョブで値を照合できる形では足していない。
 

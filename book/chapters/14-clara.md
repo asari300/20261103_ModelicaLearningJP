@@ -94,7 +94,7 @@ flowchart LR
 
 公開情報で確かめたのは次の 3 点。リポジトリは Clausius-Rankine サイクルの Modelica ライブラリで、コミットは 19 件 [57]。配布元のサイトは、無料の縮小版 ClaRa と、機能を足した商用の ClaRa+ があり、どちらも Modelica License 2.0 で提供されると書く [58]。開発環境の主は Dymola だと書く [58]。
 
-確かめられなかった点は【未確認】とする。リポジトリの最新の版と更新日、OpenModelica で動くか、物性ライブラリへの依存。この教材の CI に ClaRa は入っておらず、ClaRa のモデルを実行した記録も無い。したがって、この章の数値はすべて Python の計算で、ClaRa や Modelica の実行結果ではない。蒸気の実際の h は ClaRa のようなライブラリか蒸気表から引く値で、この教材は物性ライブラリを入れていない（導入しない方針）。
+確かめられなかった点は【未確認】とする。リポジトリの最新の版と更新日。ClaRa は MSL だけでは動かず、物性の共有ライブラリ TILMedia が要る。手元では OpenModelica で 1 例が動いた（S117）が、CI に ClaRa は入っていない。この章の数値はすべて Python の計算で、ClaRa や Modelica の実行結果ではない。蒸気の実際の h は ClaRa のようなライブラリか蒸気表から引く値で、この教材は物性ライブラリを入れていない（導入しない方針）。
 
 ## 実行
 
@@ -144,8 +144,8 @@ python3 -m unittest tests.test_book_figures -v
 
 - 確認日: 2026-12-02。
 - 理想化: 定常、運動・位置エネルギーの変化なし、機器は断熱、配管の圧力損失なし、熱交換器の損失なし。h は与えた値で、物性表の値ではない。実プラントの設計や効率の見積もりには使えない。
-- Modelica・ClaRa の実行は無く、数値はすべて `src/Python/figures/fig_rankine_balance.py` の計算（手元で実行）。
-- 【未確認】: ClaRa の最新の版と更新日、OpenModelica での動作、物性ライブラリへの依存。
+- Modelica・ClaRa の実行は使わず、数値はすべて `src/Python/figures/fig_rankine_balance.py` の計算（手元で実行）。
+- 【未確認】: ClaRa の最新の版と更新日。手元の 1 例は S117、CI は未実行。
 - [57] [ClaRaLibrary/ClaRa（GitHub）](https://github.com/ClaRaLibrary/ClaRa)（確認日 2026-12-02 UTC。要約経由で、説明文と 19 コミットを確認。ライセンスの記載はページに無かった）。
 - [58] [ClaRa の配布元](https://www.claralib.com)（確認日 2026-12-02 UTC。要約経由で、ClaRa と ClaRa+、Modelica License 2.0、主な開発環境が Dymola との記述を確認）。
 - [59] [Rankine cycle（Wikipedia）](https://en.wikipedia.org/wiki/Rankine_cycle)（確認日 2026-12-02 UTC。要約経由で、4 過程と、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、効率の式を確認。一般的な定義の確認で、一次の教科書ではない）。

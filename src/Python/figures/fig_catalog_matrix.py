@@ -393,9 +393,10 @@ def CLAIMS(values):
 def domain_claims(d):
     return [d['n_words'], d['b_filled'], d['axis_libs'], d['axis_filled'], d['rest_libs'], d['rest_filled'],
             d['zero_libs'], d['t_known_b'], d['a_filled'], d['all_filled'], d['word_sum'], *d['word_fill'].values(), *d['field_fill'].values(),
-            # S099: 9 件のうち CI が動かしたのは MSL の 1 件、残り 8 件が未実行。文ごとに守る
-            f"9 件のうち CI が動かすのは MSL の {d['ci_b']} 件で、残る {d['not_run_b']} 件は取得も実行もしていない",
-            'MSL 以外は未実行']
+            # S099: 9 件のうち表の CI 欄が実行済みなのは MSL の 1 件、残り 8 件が未実行。文ごとに守る。
+            # S118: 欄は CI_RUN の固定表で、実際の CI（ibpsa-aixlib）はもっと多く動かす。文はその前提で書く
+            f"この表の CI 欄は MSL の {d['ci_b']} 件だけが実行済みで、{d['not_run_b']} 件は未実行",
+            'CI 欄は MSL 以外が未実行']
 
 
 if __name__ == '__main__':

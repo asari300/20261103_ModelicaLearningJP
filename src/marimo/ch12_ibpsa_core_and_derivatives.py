@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は、IBPSA と 4 つの派生ライブラリの package.mo と PlugFlowPipe.mo を読んだ結果（配布元のファイルを取得し、要約を経由して読んだ、要旨のみ）と、11 章と同じ熱輸送・輸送遅れの Python の算術による検査の立て方。IBPSA・Buildings（SimpleHouse 以外）・AixLib・IDEAS・BuildingSystems は手元にも CI にも無く、動かせるモデルは無い。新しい .mo は足していない
+# no-mo: この章の対象は、IBPSA と 4 つの派生ライブラリの package.mo と PlugFlowPipe.mo を読んだ結果（配布元のファイルを取得し、要約を経由して読んだ、要旨のみ）と、11 章と同じ熱輸送・輸送遅れの Python の算術による検査の立て方。IBPSA の例 1 つは手元と CI の ibpsa-aixlib ジョブで実行した。Buildings（SimpleHouse 以外）・派生の PlugFlowPipe・IDEAS・BuildingSystems は手元にも CI にも無い。この notebook から動かせるモデルは無い。新しい .mo は足していない
 
 
 @app.cell(hide_code=True)

@@ -3,7 +3,7 @@
 <li>公開資料の数を確認日つきの値として引き、数え方を言える。</li>
 <li>題の語から近い章を選び、「題が近い」と「内容が同じ」を書き分ける。</li>
 </ul>
-<p>前提は <a href="17-other-domains.html">17</a> の OMChemSim の位置と <a href="02-environment.html">02</a>。時間は 45 分。次は <a href="19-ide-history.html">19</a>。FOSSEE の資料とモデルは、取得も実行もしていない。</p>
+<p>前提は <a href="17-other-domains.html">17</a> の OMChemSim の位置と <a href="02-environment.html">02</a>。時間は 45 分。次は <a href="19-ide-history.html">19</a>。</p>
 </section><section class="slide" id="slide-2" aria-label="原理: FOSSEE の活動と、OMChemSim という製品"><h2>原理: FOSSEE の活動と、OMChemSim という製品</h2><p>fossee.in は FOSSEE を、教育と研究での自由なソフトウェア（FLOSS）の利用を進める事業で、インドの教育省の ICT による教育の国家ミッションの一部と書く [300]。OpenModelica の頁の目標は商用のライセンスに頼らず使えるようにすることである [301]。</p>
 <p>OpenModelica の活動は 3 つ読み取れる。Textbook Companion は標準の教科書の解答例を OpenModelica に移し、書籍の本文は配布しない [35][36]。Spoken Tutorial は約 10 分の画面録画による自習の教材である [302]。Flowsheeting は既存のフローシートを OpenModelica で組み直す活動である [304]。</p>
 <p>OMChemSim は活動ではなくライブラリで、README は FOSSEE の研究グループが開発・維持すると書く [7]。条件も別に読む。</p>
@@ -90,8 +90,12 @@ python3 -m unittest tests.test_ch18_fossee -v
 <td>実行した（手元、Python の計算）</td>
 </tr>
 <tr>
-<td>解答コード、OMChemSim、フローシート</td>
+<td>解答コード、フローシート</td>
 <td>未実行（取得もしていない）</td>
+</tr>
+<tr>
+<td>OMChemSim の <code>Heater</code> の例 1 つ</td>
+<td>実行した（手元と、CI の <code>ibpsa-aixlib</code> ジョブ。run 48416949005、S117）</td>
 </tr>
 </tbody>
 </table>
@@ -107,7 +111,7 @@ python3 -m unittest tests.test_ch18_fossee -v
 </section><section class="slide" id="slide-11" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>活動と OMChemSim は別の対象で、表示も別に読む。</li>
 <li>数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。</li>
-<li>FOSSEE の資料は取得も実行もしていない。</li>
+<li>FOSSEE の資料は取得も実行もしていない。OMChemSim の 1 例だけ実行した（S117）。</li>
 </ul>
 <p>次は <a href="19-ide-history.html">19</a> で、OpenModelica の IDE の歴史を読む。</p>
 </section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>

@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は catalog/libraries.json の 15 件の表と、N_runs × t_run の算術。Buildings は CI の buildings ジョブが SimpleHouse だけを動かし、ほかのライブラリは手元にも CI にも無い。動かせるモデルは無い。新しい .mo は足していない
+# no-mo: この章の対象は catalog/libraries.json の 15 件の表と、N_runs × t_run の算術。Buildings は CI の buildings ジョブが SimpleHouse だけを動かす。ほかのライブラリの例は ibpsa-aixlib ジョブが動かすが、この notebook から動かせるモデルは無い。新しい .mo は足していない
 
 
 @app.cell(hide_code=True)
@@ -96,12 +96,12 @@ def _(fig, mo):
     _c = fig.counts(fig.records())
     _n_not = _c['total'] - _c['ci']
     mo.md(f"""
-    ## スライド 4: CI で実行したのは 2 件
+    ## スライド 4: 表の CI 欄で実行済みなのは 2 件
 
     - Buildings: v12.1.0 の `Buildings.Examples.SimpleHouse` を 1 日分（OpenModelica 1.27.2）。カタログの確認版 14.0.0 とは別の版。
     - Modelica Standard Library: 4.1.0 を読む教材のモデル（CI の `openmodelica` ジョブの `verify.mos`）。
 
-    ほかの {_n_not} 件は未実行。「動く」とは書かず、配布元の記述として書く。
+    ほかの {_n_not} 件は欄では未実行。欄は S118 時点で未更新で、IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の例は CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行。「動く」とは書かず、配布元の記述として書く。
     """)
     return
 
@@ -129,7 +129,7 @@ def _(mo):
     - 比較表と件数: カタログの集計（手元で実行）。
     - 12 s・3.4 s・0.12 s: CI の記録の転記。
     - MSL・HTSE などの取り直し: 配布元を取得して要約を経由（要旨のみ）。
-    - 13 件のライブラリの動作: **未実行**。
+    - 13 件のライブラリの動作: 欄の上では**未実行**（6 件の例は CI で成功。スライド 4）。
     """)
     return
 
@@ -213,7 +213,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、カタログの表と `N_runs × t_run` の算術。Buildings は CI の `buildings` ジョブが SimpleHouse だけを動かし（`src/Modelica/external/README.md`）、ほかのライブラリは手元にも CI にも無い。実行できる Modelica のモデルは無い。
+    この章の対象は、カタログの表と `N_runs × t_run` の算術。Buildings は CI の `buildings` ジョブが SimpleHouse だけを動かし（`src/Modelica/external/README.md`）、ほかのライブラリの例は `ibpsa-aixlib` ジョブが動かす。この notebook から実行できる Modelica のモデルは無い。
 
     したがって、ここにはボタンも記録済みの Modelica の値の再実行も置かない。
     """)

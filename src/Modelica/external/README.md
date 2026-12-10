@@ -1,4 +1,4 @@
-# 外部 Modelica ライブラリの例（Buildings の SimpleHouse は CI で実行。IBPSA と AixLib は S107 で追加）
+# 外部 Modelica ライブラリの例（Buildings の SimpleHouse は CI で実行。IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS は `ibpsa-aixlib` ジョブで実行。ClaRa は手元だけ）
 
 外部ライブラリは同梱しない。Buildings の公式 `Buildings.Examples.SimpleHouse`（水放熱器、空気ゾーン、壁熱容量、気象読込）を、CI の OpenModelica 1.27.2 でロード・検査・1 日積分している（S025）。
 
@@ -38,7 +38,7 @@ python3 src/Modelica/external/verify_buildings.py /tmp/buildings.log /tmp/buildi
 
 - 1 日（1 月 1 日）だけ。年間（SimpleHouse の既定は 3.1536e7 s）は回していない。
 - 結果の絶対値（暖房 5.2e7 J など）は、この気象とモデルの設定での値で、実建物の性能ではない。参照結果（Buildings 付属の `Resources/ReferenceResults`）との比較はしていない。
-- 他の Buildings のクラス（`Buildings.Examples.Tutorial` など）と、Buildings・IBPSA・AixLib 以外の外部ライブラリ（BuildingSystems、IDEAS など）は未実行。IBPSA と AixLib は下の節。
+- 他の Buildings のクラス（`Buildings.Examples.Tutorial` など）と、Buildings 以外で CI が回すのは下の節のライブラリの例で、BuildingSystems、IDEAS などは未実行。
 - [buildings-simplehouse.mos](buildings-simplehouse.mos) は、手元に Buildings を `Buildings/` に展開した人向けの元のスクリプトで、CI では使わない。
 
 
@@ -66,14 +66,14 @@ OUTDIR=/tmp/aixlib-out omc src/Modelica/external/verify-aixlib.mos | tee /tmp/ai
 python3 src/Modelica/external/verify_aixlib.py /tmp/aixlib.log /tmp/aixlib-out
 ```
 
-## 手元の結果（OpenModelica 1.27.2、2026-12-03。CI の run は未確認）
+## 手元の結果（OpenModelica 1.27.2、2026-12-03。CI は run 47007480352 以降で成功）
 
 - IBPSA `PlugFlowPipe`: `checkModel` 成功（343 式・343 変数）。1000 s を全体 2.9 秒で実行。配管壁と混合体積の無い管の出口が 333.15 K を超えた時刻は 360.6438 s で、`100 + rho A L / m_flow` = 100 + 995.586 × (π × 0.1² / 4) × 100 / 3 = 360.6438 s と一致（許容は 2 s）。混合体積のある管は 390 s で、遅れて立ち上がる。終わりの状態で `m_flow cp (入口 - 出口)` = 1615 W、周囲へ失う熱 1591 W（差 1.5 %、基準は 5 %）。
 - AixLib `SimpleRoomOneElement`: `checkModel` 成功（816 式・816 変数）。1 年（35040 区間）を、シミュレーション 6.8 秒（全体 10.2 秒）で実行。外気温は 2.2〜33.2 ℃、年平均 13.8 ℃（San Francisco）。内部発熱の積分は放射 1.0512e9 J・対流 3.6792e9 J で、表の計算値と一致。壁の熱容量の収支は C ΔT = 3.301e7 J と ∫Q = 3.415e7 J（流れた量 2.7e10 J の 0.004 %）、部屋全体の収支は 3.285e7 J と 3.442e7 J（0.006 %）。外壁ポート・窓ポートからの積分は −4.87e9 J・−3.02e10 J（熱は外へ出る）。室温は 10.3〜79.2 ℃、年平均 35.5 ℃（冷房も遮光も無い例で、実建物の性能ではない）。
 
 ## 制限
 
-- 手元で通った 1 回。CI の run で同じ検査が通るかは、push 後の結果による。
+- 手元で通った 1 回に加え、CI の `ibpsa-aixlib` ジョブでも通った。IBPSA・AixLib は run 47007480352（main f9d8fc2、2026-12-03。14/14 成功）が最初で、run 48416949005（main 69c378a、2026-12-09 22:08 UTC 開始）でも IBPSA 343 式・AixLib 816 式の検査と物理の照合が通った。この run 全体は `precice` ジョブが GitHub の課金側の理由で開始されず failure（ほかの 13 ジョブは成功）。
 - IBPSA は master の commit。タグ付きのリリース（v3.0.0、2018）は MSL 3.2 系で、この教材の MSL 4.1.0 とは別の版。
 - 2 つとも 1 つの `Examples` だけ。他のクラス、ライブラリ付属の参照結果（`Resources/ReferenceResults`）との比較はしていない。
 - 検査の閾値は、手元の試し運転を見てから、式で説明できる幅に置いた（`verify_ibpsa.py`・`verify_aixlib.py` の冒頭）。
@@ -97,7 +97,7 @@ OUTDIR=/tmp/powersystems-out omc src/Modelica/external/verify-powersystems.mos |
 python3 src/Modelica/external/verify_powersystems.py /tmp/powersystems.log /tmp/powersystems-out
 ```
 
-手元の結果（OpenModelica 1.27.2、2026-12-09。CI の run は未確認）は上の表のとおりで、全項目が許容幅内だった。Chemical の `HeatingOfWater` は、初期化で t = 0 に範囲外の assertion 警告が 2 件出る（初期化もシミュレーションも成功する。`verify_chemical.py` は件数を出すだけ）。
+手元の結果（OpenModelica 1.27.2、2026-12-09）は上の表のとおりで、全項目が許容幅内だった。CI でも `ibpsa-aixlib` ジョブで通った（run 48304977822、14/14 成功。run 48416949005 のジョブも成功。Chemical 264 式、PowerSystems 208 式）。Chemical の `HeatingOfWater` は、初期化で t = 0 に範囲外の assertion 警告が 2 件出る（初期化もシミュレーションも成功する。`verify_chemical.py` は件数を出すだけ）。
 
 新しい版（Chemical の `master`・2.0.2、PowerSystems の `master`）でも、同じ `.mos` と `verify_*.py` が無改造で通った（S114、手元で実行。[doc/research/library-upgrade-check-2026-12-09.md](../../../doc/research/library-upgrade-check-2026-12-09.md)）。CI の固定は v2.0.0 のまま。
 
@@ -129,10 +129,10 @@ OUTDIR=/tmp/virtualfcs-out omc src/Modelica/external/verify-virtualfcs.mos | tee
 python3 src/Modelica/external/verify_virtualfcs.py /tmp/virtualfcs.log /tmp/virtualfcs-out
 ```
 
-手元の結果（OpenModelica 1.27.2、2026-12-10。OMChemSim・VirtualFCS の CI の run は未確認）は全項目が許容幅内だった。数値と許容誤差の根拠は調査ファイルの 2〜4 節と各 `verify_*.py` の冒頭。
+手元の結果（OpenModelica 1.27.2、2026-12-10）は全項目が許容幅内だった。OMChemSim（347 式）・VirtualFCS（253 式）は CI の `ibpsa-aixlib` ジョブ（run 48416949005）でも通った。数値と許容誤差の根拠は調査ファイルの 2〜4 節と各 `verify_*.py` の冒頭。
 
 ## 制限
 
-- 手元で通った 1 回。OMChemSim・VirtualFCS は、CI の run で同じ検査が通るかは push 後の結果による。ClaRa は CI に無い。
+- ClaRa は手元で通った 1 回だけで、CI に無い。OMChemSim・VirtualFCS は手元と CI（run 48416949005 の `ibpsa-aixlib` ジョブ）で通った。
 - ClaRa は `StaticCycles` の 1 例だけ。全体の蒸気サイクル（`Examples.SteamCycle_01`）は `checkModel` だけで、`simulate` は未実行。SMArtInt を使うモデルは未実行。
 - TILMedia の共有ライブラリはソースが無く、中身を確かめていない（commit の固定で内容は決まる）。

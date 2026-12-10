@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は FOSSEE の公開ページ（配布元のページを読んだだけ）で、実行できる Modelica のモデルは無い。FOSSEE の解答コードと OMChemSim は取得も実行もしていない
+# no-mo: この章の対象は FOSSEE の公開ページ（配布元のページを読んだだけ）で、実行できる Modelica のモデルは無い。FOSSEE の解答コードは取得も実行もしていない。OMChemSim の 1 例は手元と CI で実行した（S117）が、この notebook からは実行しない
 
 
 @app.cell(hide_code=True)
@@ -45,7 +45,7 @@ def _(fig, mo):
 
     FOSSEE の OpenModelica の資料は、この教材のどの章の前提・補足になるか。そして、どこまでを「読んだ」と書けるか。
 
-    頁は {fig.CHECKED}（JST）に読んだ。FOSSEE の解答コードと OMChemSim は取得も実行もしていない。
+    頁は {fig.CHECKED}（JST）に読んだ。FOSSEE の解答コードは取得も実行もしていない。OMChemSim の `Heater` の例 1 つは、S117 で手元と CI（`ibpsa-aixlib` ジョブ）で実行した。
     """)
     return
 
@@ -100,7 +100,8 @@ def _(mo):
     | 一覧の 68 冊、Resources の数、各頁の記述 | 読んだだけ（本文を取得） |
     | Spoken Tutorial の 14 本 | 読んだだけ（要旨のみ） |
     | 年ごとの数、題の語の数 | 実行した（手元、Python の計算） |
-    | 解答コード、OMChemSim、フローシート | 未実行 |
+    | 解答コード、フローシート | 未実行 |
+    | OMChemSim の `Heater` の例 1 つ | 実行した（手元と CI の `ibpsa-aixlib` ジョブ、S117） |
     """)
     return
 
@@ -169,9 +170,9 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は FOSSEE の公開ページで、配布元のページを読んだだけである。FOSSEE の解答コードも OMChemSim も取得していない。したがって、ここにはボタンも記録済みの Modelica の値も置かない。
+    この章の対象は FOSSEE の公開ページで、配布元のページを読んだだけである。FOSSEE の解答コードは取得していない。OMChemSim の 1 例は S117 で実行したが、この notebook からは動かさない。したがって、ここにはボタンも記録済みの Modelica の値も置かない。
 
-    解答コードの取得と OpenModelica での実行、OMChemSim の実行は未実行。
+    解答コードの取得と OpenModelica での実行は未実行。
     """)
     return
 

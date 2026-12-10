@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S118 「未実行」と書いた古い記述を事実に合わせる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S118 未実行の古い記述を直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S118 · 2026-12-10 · 本編 第 4 波</span>
+  <h1>CI が実行している 6 ライブラリを「未実行」と書いた記述を直した</h1>
+  <p class="lead">S107・S111・S117 で IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の例が CI の <code>ibpsa-aixlib</code> ジョブで回るようになった。ClaRa は手元だけ。</p>
+  <div class="big">本文・図解・ノート・README・STATUS を事実に合わせた。<b>カタログと比較表の数字は変えず</b>、「未更新」と書いた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>CI の run（<code>gh run view</code> で読んだ）</h1>
+  <table>
+    <tr><th>ライブラリ</th><th>CI で成功した run</th></tr>
+    <tr><td>IBPSA・AixLib</td><td>47007480352（S107 のマージ、14/14 成功）</td></tr>
+    <tr><td>Chemical・PowerSystems</td><td>48304977822（14/14 成功）</td></tr>
+    <tr><td>6 例そろって</td><td>48416949005 の <code>ibpsa-aixlib</code> ジョブ（OMChemSim 347 式・VirtualFCS 253 式を含む）</td></tr>
+    <tr><td>最新の 14/14 成功</td><td>48414584544（S116 のマージ）</td></tr>
+    <tr><td>ClaRa</td><td>手元で 1 例を実行（S117）。CI は未実行（判断待ち）</td></tr>
+  </table>
+  <p>run 48416949005 の全体は <code>precice</code> が課金側の理由で開始されず failure。書くときはジョブ単位。</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">直したもの</span>
+  <h1>古い記述 50 か所あまり</h1>
+  <ul>
+    <li>本文: 02・14・16・17・18 章と演習 16・18</li>
+    <li>図解（<code>.src.html</code> と ch18 の図）とノート（ch12〜18）</li>
+    <li>README の CI の節、STATUS、外部ライブラリの README</li>
+    <li>直さない: 12・13 章（事実と合う）、日付つきの記録、カタログ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">字数</span>
+  <h1>どの章も増やしていない</h1>
+  <table>
+    <tr><th>章</th><th>前</th><th>後</th></tr>
+    <tr><td>14</td><td>5205</td><td>5205</td></tr>
+    <tr><td>16</td><td>4537</td><td>4537</td></tr>
+    <tr><td>17</td><td>5135</td><td>5130</td></tr>
+    <tr><td>18</td><td>3485</td><td>3483</td></tr>
+  </table>
+  <p>文章を表へ移していない。重複する文を削って合わせた。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">カタログ</span>
+  <h1>変えずに提案だけ置いた</h1>
+  <ul>
+    <li><code>catalog/</code> は 1 文字も変えない。提案は解説書の 5.2 節の表（7 ライブラリ + VCLib）</li>
+    <li>16・17 章の「CI での実行」欄は <code>fig_catalog_matrix.py</code> の <code>CI_RUN</code> から出る。数字は 2/15 のまま、「S118 時点で未更新」と書いた</li>
+    <li>更新すると 16・17・34 章、演習、ノート、図解、<code>data/catalog-matrix/</code> に波及する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ol>
+    <li><code>CI_RUN</code> を 8 件に更新するか（波及の直し）</li>
+    <li>カタログの提案を入れるか</li>
+    <li>17 章の <code>t_run</code> の「0 件」を S111・S117 の全体時間で更新するか</li>
+    <li>15 章の「VCLib は実行していない」を「読み込みに失敗」と書き分けるか</li>
+    <li>ClaRa のライセンスの食い違い、TILMedia の CI 実行（S117 から継続）</li>
+  </ol>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

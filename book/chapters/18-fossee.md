@@ -6,7 +6,7 @@
 - 公開資料の数を確認日つきの値として引き、数え方を言える。
 - 題の語から近い章を選び、「題が近い」と「内容が同じ」を書き分ける。
 
-前提は [17](17-other-domains.md) の OMChemSim の位置と [02](02-environment.md)。時間は 45 分。次は [19](19-ide-history.md)。FOSSEE の資料とモデルは、取得も実行もしていない。
+前提は [17](17-other-domains.md) の OMChemSim の位置と [02](02-environment.md)。時間は 45 分。次は [19](19-ide-history.md)。
 
 ## 原理: FOSSEE の活動と、OMChemSim という製品
 
@@ -76,7 +76,8 @@ python3 -m unittest tests.test_ch18_fossee -v
 | 一覧の 68 冊、Resources の 3 つの数、各頁の記述 | 配布元のページを読んだだけ（本文を取得、2026-12-03） |
 | Spoken Tutorial の 14 本 | 読んだだけ（要旨のみ） |
 | 年ごとの数、題の語の数 | 実行した（手元、Python の計算） |
-| 解答コード、OMChemSim、フローシート | 未実行（取得もしていない） |
+| 解答コード、フローシート | 未実行（取得もしていない） |
+| OMChemSim の `Heater` の例 1 つ | 実行した（手元と、CI の `ibpsa-aixlib` ジョブ。run 48416949005、S117） |
 
 ## 配布元の表示の読み方
 
@@ -100,7 +101,7 @@ Flowsheeting の頁が案内する OpenModelica は v1.14.1、ライブラリは
 
 - 活動と OMChemSim は別の対象で、表示も別に読む。
 - 数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。
-- FOSSEE の資料は取得も実行もしていない。
+- FOSSEE の資料は取得も実行もしていない。OMChemSim の 1 例だけ実行した（S117）。
 
 次は [19](19-ide-history.md) で、OpenModelica の IDE の歴史を読む。
 
