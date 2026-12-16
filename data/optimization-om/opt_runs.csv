@@ -1,0 +1,10 @@
+case,class,np,rc,ipopt_exit,iterations,ipopt_objective,value,control_min,control_max,ipopt
+batch_class,BatchReactorClass,3,0,Optimal Solution Found.,8,0.000000e+00,0.5085829406,0.781842,2.48464,3.14.19 MUMPS 5.8.1
+batch_class,BatchReactorClass,1,0,Optimal Solution Found.,6,0.000000e+00,0.4835124781,0.659095,1.84849,3.14.19 MUMPS 5.8.1
+batch_class_min,BatchReactorMin,3,0,Optimal Solution Found.,8,0.000000e+00,0.5085829406,0.781842,2.48464,3.14.19 MUMPS 5.8.1
+batch_class_min,BatchReactorMin,1,0,Optimal Solution Found.,6,0.000000e+00,0.4835124781,0.659095,1.84849,3.14.19 MUMPS 5.8.1
+batch_mayer,BatchReactorMayer,3,0,Optimal Solution Found.,10,-5.735303e-01,0.5735303425,0.748293,5,3.14.19 MUMPS 5.8.1
+batch_mayer,BatchReactorMayer,1,0,Optimal Solution Found.,9,-5.578488e-01,0.5578488381,0.7926,5,3.14.19 MUMPS 5.8.1
+room_class,RoomJClass,1,0,Optimal Solution Found.,9,0.000000e+00,426.6502225,3,3,3.14.19 MUMPS 5.8.1
+room_mayer,RoomOCP,1,0,Optimal Solution Found.,12,1.431912e+01,,3.40093,6,3.14.19 MUMPS 5.8.1
+room_mayer,RoomOCP,3,0,Optimal Solution Found.,13,1.473234e+01,,0.308736,6,3.14.19 MUMPS 5.8.1

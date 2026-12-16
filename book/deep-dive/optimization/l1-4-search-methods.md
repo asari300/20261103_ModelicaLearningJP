@@ -117,10 +117,10 @@ python3 -m unittest tests/test_optimization_experiments.py
 
 ## もっと深く
 
-- 前のページ: [L1-3 パラメータ推定（同定）の入口](l1-3-identification.md)
+- 前のページ: [L1-3](l1-3-identification.md)
 - 次のページ: [L1-5](l1-5-gradient-methods.md)、[L1-6](l1-6-global-methods.md)
-- [L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)
-- 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
+- [L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L3-4](l3-4-omc-optimize.md)
+- 入口: [入口](index.md)
 
 ## 出典
 

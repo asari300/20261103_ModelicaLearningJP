@@ -6362,6 +6362,126 @@
       "evidence": "ガウス過程の名前の出どころ（L1-10）。内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 500,
+      "title": "OpenModelica User's Guide 1.27: Parameter Sensitivities",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--calculateSensitivities` でコンパイル、`simulate(..., method=\"ida\", simflags=\"-idaSensitivity\")`、結果の `$Sensitivities`、最上位の Real 型パラメータ。「very short preliminary」の注記は感度の節に無い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 501,
+      "title": "OpenModelica User's Guide 1.27: Optimization",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "注釈の形（isMayer・isLagrange）、Optimica の形（currently partially supported、very short preliminary description）、Radau IIA、optimizerNP、Ipopt のログ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 502,
+      "title": "OpenModelica v1.27.2 simulation_input_xml.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/simulation_input_xml.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で原文を取得し、`-override` を適用する関数を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`isValueChangeable` が真のものだけを上書きし、それ以外は警告（structural・final・protected・evaluated・非定数の束縛）。名前が無いときは not found の警告。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 503,
+      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Optimization",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、1.27 と比べた。開発版（v2.0.0-dev）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1.27 の節から、CasADi・OMOptim の箇条書きが無くなり、`-g=Optimica` の表記にそろう。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 504,
+      "title": "Wächter・Biegler (2006) On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming (Math. Programming 106)",
+      "url": "https://doi.org/10.1007/s10107-004-0559-y",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Ipopt の原論文の書誌（L3-4）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 505,
+      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Parameter Sensitivities",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、1.27 と diff を取った。開発版（v2.0.0-dev）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "手順は 1.27 と同じ。例の最後に図を描く命令が足してあるだけ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
     }
   ],
   "existing_numbers_rechecked": [

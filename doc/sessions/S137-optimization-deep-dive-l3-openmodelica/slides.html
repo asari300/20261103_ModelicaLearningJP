@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S137 最適化 L3（OpenModelica を動かす） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S137 最適化 L3">
+
+<section class="slide" id="S01">
+  <span class="tag">S137 · 2026-12-16 · 掘り下げ資料</span>
+  <h1>最適化の掘り下げ資料 L3: OpenModelica を動かす</h1>
+  <p class="lead">omc 1.27.2 で掃引・前進感度・動的最適化を実行して確かめた</p>
+  <div class="big">手引きの形の <b>objective=</b> は効かず、注釈の形は自作の解と一致</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L3-1: <code>-override</code> の掃引。L1-1 の格子を omc で再現</li>
+    <li>L3-3: 前進感度（IDA）を 33 章の閉形式・差分と比べる</li>
+    <li>L3-4: <code>-g=Optimica</code> と同梱の Ipopt で動的最適化</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>実行した数字</h1>
+  <table>
+    <tr><th>ページ</th><th>結果</th></tr>
+    <tr><td>L3-1</td><td>42 点中 36 成功・6 失敗（L1-1 と同じ点）。差は丸め以内</td></tr>
+    <tr><td>L3-3</td><td>IDA の相対誤差 3.3e-9（許容誤差 1e-10、G）。dassl は感度 0</td></tr>
+    <tr><td>L3-4</td><td>Ipopt 3.14.19 が同梱。注釈の形は自作の解と一致</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="モデルから CSV、ページと試験への流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">omc を呼ぶスクリプト</text>
+    <line class="svg-line" x1="230" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">CSV</text>
+    <line class="svg-line" x1="500" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">ページと試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Modelica/optimization-experiments/refresh_optimization_om.py
+python3 src/Python/figures/fig_optimization_om.py
+python3 -m unittest tests/test_optimization_om_results.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">新しいページ</span></div>
+    <div class="kpi"><span class="n">22</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>L1-2・L1-4 の旧い文書の引用と、L1-1 の併用不可の記述を直すか</li>
+    <li>objective= が効かない原因を調べるか</li>
+    <li>次は L3-5・L2-2・L2-7</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

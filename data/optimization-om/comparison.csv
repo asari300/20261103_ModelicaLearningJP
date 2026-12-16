@@ -1,0 +1,15 @@
+item,python,omc,result
+sweep: successful runs / failed runs (L1-1 has 36 / 6),36/6,36/6,agree
+sweep: max energy difference [kWh] (the L1-1 csv has 3 decimals),<=5e-4,4.24e-04,agree
+sweep: max deviation difference [K h] (the L1-1 csv has 2 decimals),<=5e-3,4.91e-03,agree
+"sensitivity: S_G = G dT/dG at 10000 s, ida tolerance 1e-10 [K]",-3.963617,-3.963617,agree
+"sensitivity: S_C = C dT/dC at 10000 s, ida tolerance 1e-10 [K]",-5.518192,-5.518175,agree
+optimize: a model built without -g=Optimica stops with the Optimica assert; a file with an optimization class cannot be loaded,assert; load false,assert; load false,agree
+sensitivity: a build without --calculateSensitivities stops at IDASensInit with an incomplete result file,"failed, incomplete","failed, incomplete",agree
+sensitivity: -s=dassl with -idaSensitivity gives only zeros,all 0,C=0 G=0 Q=0 TOut=0,agree
+"optimize: batch x2(1), isMayer, np=1 against the Python optimum",0.55784884,0.55784884,agree
+"optimize: room J, isLagrange, np=1 against the Python optimum",14.319122,14.319120,agree
+"optimize: room q, max |q_omc - q_python| [kW]",<=1e-4,1.00e-06,agree
+optimize: BatchReactorClass (objective= form) is worse than the constant u = 1 on the same discretization,0.507732,0.483512,agree
+optimize: BatchReactorMin (objective= form) is worse than the constant u = 1 on the same discretization,0.507732,0.483512,agree
+optimize: the two objective= forms (x2 and -x2) give the same result,0.4835124781,0.4835124781,agree
