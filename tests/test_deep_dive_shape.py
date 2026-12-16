@@ -20,8 +20,8 @@ FENCE = re.compile(r'^```.*?^```\n?', re.M | re.S)
 REF_LINE = re.compile(r'^- \[(\d+)\] \[[^\]]+\]\((https?://[^)\s]+)\)')
 
 
-def pages(root=DEEP):
-    return sorted(p for p in root.glob('*/l*.md') if PAGE.match(p.name))
+def pages(root=DEEP, topic='*'):
+    return sorted(p for p in root.glob(f'{topic}/l*.md') if PAGE.match(p.name))
 
 
 def prose_chars(text):
@@ -100,20 +100,20 @@ def check_page(path, refs):
     return errors
 
 
-def index_errors(root=DEEP):
-    """入口 index.md の一覧: 書いたページはリンクつき、準備中はリンクなし、ページは 25 個。"""
+def index_errors(root=DEEP, topic='solvers', expected=25):
+    """話題の入口 <topic>/index.md の一覧: 書いたページはリンクつき、準備中はリンクなし、ページは expected 個。"""
     errors = []
-    text = (root / 'solvers/index.md').read_text(encoding='utf-8')
+    text = (root / topic / 'index.md').read_text(encoding='utf-8')
     rows = re.findall(r'^\| (L[123]-\d+) \|(.*)\|\s*(あり|準備中)\s*\|$', text, re.M)
-    if len(rows) != 25:
-        errors.append(f'index: expected 25 page rows, found {len(rows)}')
-    existing = {f'L{PAGE.match(p.name).group(1)}-{PAGE.match(p.name).group(2)}': p.name for p in pages(root)}
+    if len(rows) != expected:
+        errors.append(f'index: expected {expected} page rows, found {len(rows)}')
+    existing = {f'L{PAGE.match(p.name).group(1)}-{PAGE.match(p.name).group(2)}': p.name for p in pages(root, topic)}
     for label, middle, state in rows:
         link = re.search(r'\]\(([^)]+\.md)\)', middle)
         if state == 'あり':
             if not link:
                 errors.append(f'index: {label} is あり but has no link')
-            elif not (root / 'solvers' / link.group(1)).is_file():
+            elif not (root / topic / link.group(1)).is_file():
                 errors.append(f'index: {label} links to a missing file {link.group(1)}')
             elif existing.get(label) != link.group(1):
                 errors.append(f'index: {label} links to {link.group(1)}, the file is {existing.get(label)}')
@@ -126,7 +126,7 @@ def index_errors(root=DEEP):
     for label in existing:
         if label not in listed:
             errors.append(f'index: {label} is not in the list')
-    for p in pages(root):
+    for p in pages(root, topic):
         if p.name not in text:
             errors.append(f'index: no link to {p.name}')
     return errors
@@ -147,6 +147,11 @@ class DeepDiveShape(unittest.TestCase):
     def test_index_matches_the_files(self):
         self.assertEqual(index_errors(), [])
 
+    def test_optimization_index_matches_the_files(self):
+        self.assertEqual(index_errors(topic='optimization', expected=27), [])
+        self.assertEqual({p.name for p in pages(topic='optimization')},
+                         {'l1-1-sweep-and-doe.md', 'l1-2-sensitivity.md', 'l1-3-identification.md', 'l1-4-search-methods.md'})
+
     def test_readme_and_template_exist(self):
         self.assertTrue((DEEP / 'README.md').is_file())
         self.assertTrue((DEEP / '_TEMPLATE.md').is_file())
@@ -158,7 +163,9 @@ class DeepDiveShape(unittest.TestCase):
         # 05 章は字数の上限を超えているので、導線は目次（book/index.md）だけに置く（S123 の差し戻し）。章の本文は変えない
         chapter = (ROOT / 'book/chapters/05-numerics.md').read_text(encoding='utf-8')
         self.assertFalse('deep-dive' in chapter, '05 章に導線を足していない（字数を増やさない）')
-        self.assertTrue('deep-dive/solvers/index.md' in (ROOT / 'book/index.md').read_text(encoding='utf-8'), '目次に入口が無い')
+        toc = (ROOT / 'book/index.md').read_text(encoding='utf-8')
+        self.assertTrue('deep-dive/solvers/index.md' in toc, '目次に入口が無い')
+        self.assertTrue('deep-dive/optimization/index.md' in toc, '目次に最適化の入口が無い')
 
 
 class Detection(unittest.TestCase):

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Finite difference error of S_G against the relative step</title>
+<desc>log10 of the relative error of the forward and central difference of the scaled sensitivity S_G at t = tau, against log10 of the relative step h from 1e-14 to 1e-1. Truncation error falls with h, rounding error grows as h gets small; the central difference has its minimum near h = 3e-6, the forward difference near 3e-8.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="352.46" x2="698" y2="352.46" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="356.46" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-12</text>
+<line x1="78" y1="298.32" x2="698" y2="298.32" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="302.32" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-10</text>
+<line x1="78" y1="244.18" x2="698" y2="244.18" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="248.18" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-8</text>
+<line x1="78" y1="190.04" x2="698" y2="190.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="194.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="135.90" x2="698" y2="135.90" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="139.90" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="81.75" x2="698" y2="81.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="85.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-14</text>
+<line x1="181.64" y1="354" x2="181.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="181.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-12</text>
+<line x1="273.36" y1="354" x2="273.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="273.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-10</text>
+<line x1="365.07" y1="354" x2="365.07" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="365.07" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-8</text>
+<line x1="456.79" y1="354" x2="456.79" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="456.79" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-6</text>
+<line x1="548.50" y1="354" x2="548.50" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="548.50" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-4</text>
+<line x1="640.22" y1="354" x2="640.22" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="640.22" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,68.96 663.15,82.31 640.22,95.79 617.29,109.30 594.36,122.83 571.43,136.36 548.50,149.90 525.57,163.43 502.64,176.97 479.72,190.50 456.79,204.02 433.86,217.66 410.93,231.95 388.00,251.77 365.07,242.00 342.14,217.84 319.21,223.75 296.28,182.55 273.36,170.13 250.43,167.83 227.50,165.57 204.57,167.83 181.64,122.76 158.71,115.64 135.78,115.02 112.85,87.32 89.92,77.77" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,112.71 663.15,139.78 640.22,166.85 617.29,193.92 594.36,220.99 571.43,248.06 548.50,275.06 525.57,301.59 502.64,317.41 479.72,343.04 456.79,285.64 433.86,286.16 410.93,258.07 388.00,251.77 365.07,242.00 342.14,217.84 319.21,223.75 296.28,198.84 273.36,170.13 250.43,198.84 227.50,165.57 204.57,167.83 181.64,138.28 158.71,131.26 135.78,115.02 112.85,78.39 89.92,83.84" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">forward</text>
+<line x1="161" y1="24" x2="179" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="185" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">central</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of relative step h (-)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of relative error (-)</text>
+</svg>
