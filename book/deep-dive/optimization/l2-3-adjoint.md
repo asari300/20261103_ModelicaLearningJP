@@ -106,6 +106,7 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)、[L3-3](l3-3-omc-forward-sensitivity.md)
 - 関連: [L1-9](l1-9-multistep-mpc.md)（`q_k` を変数にした問題）、[L2-7](l2-7-shooting.md)（射撃と選点）
 - [L3-2](l3-2-fmi-flags.md)（方向微分・随伴微分）
+- ソルバーの資料: [SUNDIALS などのライブラリ](../solvers/l3-3-libraries.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

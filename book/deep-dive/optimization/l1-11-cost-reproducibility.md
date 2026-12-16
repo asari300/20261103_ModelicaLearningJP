@@ -94,7 +94,7 @@ python3 src/Python/optimization/cost.py --time
 python3 -m unittest tests/test_optimization_experiments.py
 ```
 
-試験は、`ceil(N/P)` と CPU 時間の式、記録のハッシュが別のプロセスと `PYTHONHASHSEED` で変わらないこと、種で変わること、失敗した行が記録に残ること、並列の足し算の順で和が変わっても `math.fsum` と 1e-12 の範囲で合うこと、プロセスの池の結果が直列と一致することを確かめます。OpenModelica・FMU の並列実行は、この教材では実行していません（FMU の 1 プロセス 1 回の制約は L3-2 の予定、準備中）。
+試験は、`ceil(N/P)` と CPU 時間の式、記録のハッシュが別のプロセスと `PYTHONHASHSEED` で変わらないこと、種で変わること、失敗した行が記録に残ること、並列の足し算の順で和が変わっても `math.fsum` と 1e-12 の範囲で合うこと、プロセスの池の結果が直列と一致することを確かめます。OpenModelica・FMU の並列実行は、この教材では実行していません（FMU の 1 プロセス 1 回の制約は [L3-2](l3-2-fmi-flags.md) で扱いました）。
 
 ## よくある誤り
 

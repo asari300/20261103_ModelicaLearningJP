@@ -81,7 +81,7 @@ python3 src/Python/optimization/horizon.py
 python3 -m unittest tests/test_optimization_experiments_2.py
 ```
 
-試験は、N = 1 の計画が 36 章の閉形式と一致すること、N = 1 の 1 日の結果が 36 章の MPC（`data/capstone-sweep/r_sweep.csv`）と同じこと、勾配が差分と合うこと、暖房が 0〜6 kW に収まること、全探索の候補数が `2^N` であることを確かめます。OpenModelica の `optimize` は実行していません。
+試験は、N = 1 の計画が 36 章の閉形式と一致すること、N = 1 の 1 日の結果が 36 章の MPC（`data/capstone-sweep/r_sweep.csv`）と同じこと、勾配が差分と合うこと、暖房が 0〜6 kW に収まること、全探索の候補数が `2^N` であることを確かめます。OpenModelica の `optimize` は L3-4 で実行しました。
 
 ## よくある誤り
 
@@ -109,4 +109,4 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - [423] [Mayne（2014）Model predictive control: Recent developments and future promise（Automatica 50）](https://doi.org/10.1016/j.automatica.2014.10.128)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。MPC の概観として挙げた）。
 - [424] [Beck・Teboulle（2009）A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems（SIAM Journal on Imaging Sciences 2）](https://doi.org/10.1137/080716542)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。慣性の項つきの勾配法の名前の出どころで、ここの実装は自作）。
 - [425] [OpenModelica v1.27.2 `ModelicaBuiltin.mo`（`optimize` の定義）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/FrontEnd/ModelicaBuiltin.mo)（確認日 2026-12-16。`optimize` の引数と既定値（`numberOfIntervals = 500`、`method = "optimization"`）。`curl` で原文を取得）。
-- 【未確認】[422]〜[424] の本文。OpenModelica 1.27.2 で `optimize` が動くか（実行していない）。予報に誤差があるときの結果。16 刻みで結果が戻る原因。
+- 【未確認】[422]〜[424] の本文。予報に誤差があるときの結果。16 刻みで結果が戻る原因。
