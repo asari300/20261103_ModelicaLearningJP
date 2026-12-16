@@ -7182,6 +7182,406 @@
       "evidence": "大規模な SQP の実装の名前として挙げる（L2-2）。名前だけ。",
       "read_level": "summary",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 540,
+      "title": "Gomes ほか, Co-simulation: State of the Art（arXiv 版 PDF）",
+      "url": "https://arxiv.org/pdf/1702.00686",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "PDF を `curl -sL` で取得し `mutool` で文字抽出して該当節を読んだ。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Jacobi 型と Gauss–Seidel 型、安定性、状態をまたぐ代数ループ、Richardson 外挿と巻き戻し。arXiv 版の PDF（157 ページ）を mutool で文字に抽出し、該当節を読んだ。図表は見ていない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 541,
+      "title": "preCICE 文書: Coupling scheme configuration（141 番と同じ文書）",
+      "url": "https://precice.org/docs/configuration/basics/coupling/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "直列・並列、陽的・陰的、時間窓、加速なしの陰的連成に利益が無いこと。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 542,
+      "title": "preCICE 文書: Step 6 – Implicit coupling",
+      "url": "https://precice.org/docs/couple-your-code/step-by-step/implicit-coupling/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "チェックポイントの書き込み・読み込み、同じ入力なら同じ出力になる条件。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 543,
+      "title": "preCICE 文書: Acceleration configuration",
+      "url": "https://precice.org/docs/configuration/basics/acceleration/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "加速なしの陰的連成は単純な固定点反復、一定の緩和・Aitken・IQN-ILS・IQN-IMVJ。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 544,
+      "title": "preCICE 文書: Waveform iteration for time interpolation of coupling data",
+      "url": "https://precice.org/docs/couple-your-code/advanced/waveform/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時間補間が使える連成方式の表（serial-explicit は 2 番目の参加者だけ）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 545,
+      "title": "FMPy v0.3.26 src/fmpy/ssp/simulation.py",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/ssp/simulation.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`simulate_ssp` の固定刻みの手順（全部品に doStep、そのあとで接続の値を移す）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 546,
+      "title": "OMSimulator 文書（master）: OMSimulator（コマンドラインのフラグ）",
+      "url": "https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulator.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--algLoopSolver`（fixedpoint・kinsol、既定 kinsol）、`--master`、`--maxLoopIteration`。版は v3.0.0.post258-g26336ef の開発版。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 547,
+      "title": "OMSimulator 文書（master）: OMSimulatorLib（API）",
+      "url": "https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`oms_system_wc` と `oms_system_sc` の許容誤差の使い方（弱結合は適応刻みのマスター、強結合は CVODE）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 548,
+      "title": "OpenFOAM v12 ユーザーガイド: fvSchemes",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/fvschemes",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`ddtSchemes`（steadyState・Euler・backward・CrankNicolson・localEuler）の説明。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 549,
+      "title": "OpenFOAM v12 ユーザーガイド: fvSolution",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/fvsolution",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "線形ソルバーとモジュール型ソルバーの区別、`tolerance`・`relTol`・`maxIter`、SIMPLE・PIMPLE。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 550,
+      "title": "OpenFOAM v12 ユーザーガイド: controlDict",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`deltaT`、`adjustTimeStep`、`maxCo`。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 551,
+      "title": "OpenSees 文書: Newmark Integrator",
+      "url": "https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/Newmark.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Newmark 法の β・γ、無条件安定の条件、平均加速度法、β = 0 で陽的な中心差分。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 552,
+      "title": "OpenSees 文書: CentralDifference Integrator",
+      "url": "https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/CentralDifference.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "中心差分の安定条件 Δt/Tn < 1/π、質量が対角なら対角のシステム。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 553,
+      "title": "Ngspice User’s Manual（Version 47+ 開発版、2026-11-15）",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-manual.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "PDF を `curl -sL` で取得し `mutool` で文字抽出して該当箇所を読んだ。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`METHOD`・`MAXORD`・`XMU`・`TRTOL`、Newton-Raphson、用語集の MNA。PDF を mutool で文字に抽出し、該当の記述だけ読んだ（765 ページ）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 554,
+      "title": "EnergyPlus Engineering Reference 26.2: Summary of Time-marching Solution",
+      "url": "https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/summary-of-time-marching-solution.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "階段状の境界値、予測子・修正子、ゾーンの刻みとシステムの刻み。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 555,
+      "title": "EnergyPlus Engineering Reference 26.2: Conduction Through The Walls",
+      "url": "https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-through-the-walls.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "応答係数と伝達関数（CTF）の時系列の解。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 556,
+      "title": "EnergyPlus Engineering Reference 26.2: Conduction Finite Difference Solution",
+      "url": "https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-finite-difference-solution.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Crank–Nicolson（2 次）と fully implicit（1 次）、Gauss–Seidel 反復と under-relaxation。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 557,
+      "title": "Issa（1986）Solution of the implicitly discretised fluid flow equations by operator-splitting（J. Comput. Phys. 62）",
+      "url": "https://doi.org/10.1016/0021-9991%2886%2990099-9",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "PISO の原典の書誌（書誌のみ）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 558,
+      "title": "Ho・Ruehli・Brennan（1975）The modified nodal approach to network analysis（IEEE Trans. Circuits Syst. 22）",
+      "url": "https://doi.org/10.1109/tcs.1975.1084079",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "修正節点解析の原典の書誌（書誌のみ）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 559,
+      "title": "Patankar・Spalding（1972）A calculation procedure for heat, mass and momentum transfer in three-dimensional parabolic flows（Int. J. Heat Mass Transfer 15）",
+      "url": "https://doi.org/10.1016/0017-9310%2872%2990054-3",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SIMPLE の原典の書誌（書誌のみ）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

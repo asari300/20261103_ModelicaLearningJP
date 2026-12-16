@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S139 ソルバーの掘り下げ資料 L3-7・L3-8 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S139 ソルバーの掘り下げ資料 L3-7・L3-8">
+
+<section class="slide" id="S01">
+  <span class="tag">S139 · 2026-12-17 · ソルバーの教材</span>
+  <h1>連成のマスターと、他の CAE のソルバー</h1>
+  <p class="lead">L3-7「マスターアルゴリズムと連成の安定」と L3-8「他の CAE でのソルバーの役割」を足した</p>
+  <div class="big">数字は<b>自作の実験</b>（標準ライブラリの Python）。実 FMU・preCICE は<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>25 章の 2 部品の熱の系で、Jacobi 型と Gauss–Seidel 型、外挿、反復の誤差と安定の境目を測る（L3-7）</li>
+    <li>CFD・構造・回路・建物のエネルギー計算で、ソルバーが指すものを 1 枚の表にする（L3-8）</li>
+    <li>前のページに残っていた古い「準備中」をリンクに直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>実験の系</td><td>25 章の 2 質点を 2 部品に分ける</td><td>25 章の数字を試験で再現できる</td></tr>
+    <tr><td>実 FMU・preCICE</td><td>実行しない。自作の実験と書く</td><td>モックの成功を実機の成功にしない</td></tr>
+    <tr><td>CFD の数字</td><td>CI の記録を引用</td><td>新しい CFD の実行はしない指示</td></tr>
+    <tr><td>可変の通信刻み</td><td>優位が出なかったと書く</td><td>滑らかな減衰では固定刻みのほうが良かった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">cosim.py（標準ライブラリ）</text>
+    <line class="svg-line" x1="250" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">data/solver-cosim</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">2 ページと試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の数字</span>
+  <h1>測った結果（自作の実験）</h1>
+  <table>
+    <tr><th>実験</th><th>結果</th></tr>
+    <tr><td>誤差の次数</td><td>保持は 1 次、線形外挿は 2 次</td></tr>
+    <tr><td>H=250 s の最大誤差</td><td>Jacobi 保持 0.01887 K、外挿 0.0009259 K、反復 9.798e-5 K</td></tr>
+    <tr><td>安定の境目（Euler の部品）</td><td>Jacobi 型は λH＜2、GS 型は 4.00・6.25・2.29・2.04</td></tr>
+    <tr><td>代数ループ</td><td>素 30 回・発散・発散、Aitken 型は 2・2・2 回</td></tr>
+    <tr><td>可変の通信刻み</td><td>同じ評価回数の固定刻みのほうが誤差が小さい</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_solver_cosim.py --rows
+python3 scripts/build_figures.py --check
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">603</span><span class="l">core PASS（SKIP 0）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
