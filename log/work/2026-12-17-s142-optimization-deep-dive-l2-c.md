@@ -35,14 +35,17 @@
 実行した（手元、Python 3.14.7、CPU idle 85% 以上）:
 
 - 新しい試験 `test_optimization_experiments_l2c.py` 31 件 OK（約 1 秒）。`test_deep_dive_shape`・`test_references_status` OK。
-- core `validate_all.py`: PASS=652 FAIL=0 SKIP=0
+- main（8a6ea12）取り込み後の再検査:
+  - core `validate_all.py`: PASS=671 FAIL=0 SKIP=0
+  - `test_optimization_experiments_l2c`・`test_deep_dive_shape`・`test_references_status`: 49 件 OK
+  - `check_docs`: 文書 577 件・相対リンク 1518 件・切れ 0 件
+  - `validate_repository.py`: 0 件の誤り
+  - `build_figures.py --check`: 35 モジュール 344 ファイル、差 0・誤り 0（147 秒）
+  - `build_slides.py`: 36 章 489 スライド（生成物に差なし）
+  - `mise run site:check`: 14 件 OK。site/dist は HTML 160 ページ（最適化は 23 ページ）
+- 取り込み前（52 件の変更をコミットした時点）: core PASS=652 FAIL=0 SKIP=0、`build_figures.py --check` 34 モジュール 336 ファイル（81 秒）。
 - 図の構築: `fig_optimization_l2c.py` 22.6 秒（負荷の大きい回で 27.1 秒。内訳は事後分布約 5 秒、ガウス過程約 10 秒、NSGA-II 約 8 秒）
-- `check_docs`: スライド全件 OK、文書 567 件・相対リンク 1499 件・切れ 0 件
-- `validate_repository.py`: 0 件の誤り
-- `build_figures.py --check`: 34 モジュール 336 ファイル、差 0・誤り 0（81 秒）
-- `build_slides.py`: 36 章 489 スライド（生成物に差なし）
-- `mise run site:check`: 14 件 OK（12.4 秒、ビルドの確認のみ）
-- 漏洩検査: 下のコミット前に、ステージした差分で、ホームのパス・ログイン名・メール・秘密情報の一致 0 件（確認は下の手順）、`git log main..HEAD` の作者メールは noreply のみ（コミット後に確認）
+- 漏洩検査: ステージした差分で、ホームのパス・ログイン名・メール・秘密情報の一致 0 件、`git log main..HEAD` の作者メールは noreply のみ
 
 未実行: omc の実行、Stan・PyMC・Optuna・scikit-optimize・pymoo の実行（名前だけ）、GitHub Actions。
 
