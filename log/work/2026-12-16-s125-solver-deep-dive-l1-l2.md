@@ -43,9 +43,9 @@
 
 | 検査 | 件数 |
 | --- | --- |
-| `check_docs.py` | 下で記入 |
-| `handoff.py build` → `verify` | 下で記入 |
-| 漏洩検査 | 下で記入 |
+| `check_docs.py`（デッキ・リンク） | 文書 521 件・相対リンク 1404 件中の切れ 0 件 |
+| `handoff.py build` → `verify` | 1324 ファイル、verified（最後のコミットで作り直した） |
+| ステージした差分の漏洩検査（`/home/`・ログイン名・メール・トークン） | 0 件。`git log main..HEAD --format=%ae` は noreply のみ |
 
 ## 残したこと
 
