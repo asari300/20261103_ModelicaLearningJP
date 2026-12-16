@@ -42,6 +42,12 @@
 - `scripts/validate_repository.py`: 0 validation errors。`scripts/validate_all.py`（core）: PASS=462 FAIL=0 SKIP=0。`mise run site:check`: 未実行（サイトは変えていない。node_modules なし）。handoff: manifest の再生成と verify はコミットの最後に実行。
 - CI の結果: 【親が記入】
 
+## main の取り込みと MathWorks の出典の確認
+
+- `git merge main`（f50a5b9、S129 を含む）。衝突は `book/references.md`・`doc/research/sources-book.json`・`handoff/manifest.json` の 3 つ。3 つとも main の側を土台にし、references は S132 の節（[400]〜[407]）を戻して件数の表（本文 138 → 143、要旨 107 → 110、合計 265 → 273、番号のある出典 263 → 271）・範囲の行・欠番の行（[396]〜[399]・[408] 以降）を直し、sources-book.json は id で 8 件を足し、manifest は最後に作り直した。用語集・`doc/sessions/README.md`・`doc/plan/rebuild.md`・`tests/*` は自動で両方が残った（S 番号の重複なし）。
+- MathWorks の [402]・[403]・[407]: 2026-12-16 に `curl -sL` で再取得し、HTTP 200・本文の HTML（68912・94834・63489 バイト。`isLoggedIn: false`、release R2026b）で、Access Denied の文言は 0 件だった。引用した文言（「A fixed-step solver is recommended for a model that contains several switches, like an inverter power system」「you can use only a fixed-step solver」「None of these solvers have an error control mechanism」「ode45 should be the first solver you try」「ode15s and ode23t solvers can solve index-1 DAEs」「is called the differential index」）が空白をそろえた本文にあることを照合した。回避の操作はしていない。取得状態は「本文」のまま。
+- 検査（merge 後）: `validate_all.py --site` の core 487 件 PASS・FAIL 0・SKIP 0、site 14 件 PASS、`mise run site:check` 14 件 OK（101 ページをビルド。`deep-dive/solvers/` は index と 14 ページ）、`test_references_status`・`test_deep_dive_shape`・`test_solver_experiments`・`test_optimization_experiments` 138 件 OK、`build_figures.py --check` 216 files・差 0、check_docs 切れ 0 件、`validate_repository.py` 0 errors、`build_slides.py` 差分なし。
+
 ## 残したこと
 
 - 実行していない: omc・OpenModelica・IDA・Simulink・MATLAB。CI。
