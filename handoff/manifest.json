@@ -1,6 +1,6 @@
 {
-  "git_base": "315de572e1401be52cbaaf8a82e7b13f07da5110",
-  "created_utc": "2026-12-16T17:55:03.527118+00:00",
+  "git_base": "9b0ce4cb9c8c2471cc0a00fc22a7f8e13379f23a",
+  "created_utc": "2026-12-16T18:21:39.653991+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -624,8 +624,8 @@
     },
     {
       "path": "book/deep-dive/solvers/index.md",
-      "size": 10328,
-      "sha256": "43aa9be7feb34e830342ce2a5d2280d2da625b80ebc358b7827a98caef8acb15"
+      "size": 11525,
+      "sha256": "1dc05aee643d6fbcebf0684661e4945b9ff25dd2e8e688fb18c44f6fb2c0c5c7"
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
@@ -639,23 +639,23 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-3-explicit-implicit.md",
-      "size": 10327,
-      "sha256": "2f6f4972eb1452b26a799df6bbe2f4e47f9924d8e138773d9558cc743e97c572"
+      "size": 10441,
+      "sha256": "f59e62fb8fb1cce39cb5788c1d0453ed82cf290dbeba1d7763cd6e00f8626657"
     },
     {
       "path": "book/deep-dive/solvers/l1-4-order-accuracy.md",
-      "size": 10722,
-      "sha256": "9029546784271a92eb4052fb9ff2619604dd7dab20e8659d18ee3c1664723bbe"
+      "size": 10824,
+      "sha256": "b6ed593271002c84dc68a3e16f303623165cb328302536976905ad6635e1c04f"
     },
     {
       "path": "book/deep-dive/solvers/l1-5-stiffness.md",
-      "size": 10363,
-      "sha256": "862c267ee17a9b86c025383f65c02c4edb62ef7898cfd02b4a895210bb302e55"
+      "size": 10477,
+      "sha256": "6f837b5d064f28c0eb08b0c8969a8d1c03fb4650dd9ebcc2048092c4fb0636b8"
     },
     {
       "path": "book/deep-dive/solvers/l1-6-step-control.md",
-      "size": 12057,
-      "sha256": "b721f25637e1b00ad64c3a1e7de650849852ed3f3adb423db06a0069fa65da69"
+      "size": 12166,
+      "sha256": "ba2d1fecc41875de2c26434d143d57f05e27c025e260f3e381c654d00c6b9ff8"
     },
     {
       "path": "book/deep-dive/solvers/l1-7-dae-events.md",
@@ -3784,8 +3784,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 150239,
-      "sha256": "fe23c69f08246e756b1a9bca936bf4762092ea93987198548e94241ea3b6ca2a"
+      "size": 150954,
+      "sha256": "216453b13a4b6191855fb16a8d74dfd8176dfc618346ac5ca6fb0095514f303f"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -4024,8 +4024,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 115312,
-      "sha256": "9db095876fef8b93edc6a89b34d83f6208b368ff9fc1024facae8ea94eda5f06"
+      "size": 116150,
+      "sha256": "140bfd728ee0e516999619dbdacb38037128c4d06a46285a051736d18a85b117"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5493,6 +5493,16 @@
       "sha256": "213da59c1d84488517bf03adbb9de2a6c8991e474c514ea8ca98881ed12e1d19"
     },
     {
+      "path": "doc/sessions/S150-marimo-solver-deep-dive/slides.html",
+      "size": 4015,
+      "sha256": "934a6b7ec5421620dc73eefb06ec84bf32688c409b8c0230f88c9532948d1491"
+    },
+    {
+      "path": "doc/sessions/S150-marimo-solver-deep-dive/\u89e3\u8aac\u66f8.md",
+      "size": 4994,
+      "sha256": "b038b5c2bf1049240f9d64db3ccdded8c56986e838b7f1104412b76146f2a738"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6523,6 +6533,11 @@
       "sha256": "fd10c76e188ff8843d68bc600db78661d6a18636a64be127a930cdb934781e49"
     },
     {
+      "path": "log/work/2026-12-17-s150-marimo-solver-deep-dive.md",
+      "size": 6214,
+      "sha256": "2a706f8fddc5fe5ca694f84b1fdb44466280882753a6260d720ffcea0f4d5771"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -6604,8 +6619,8 @@
     },
     {
       "path": "scripts/marimo_check.sh",
-      "size": 752,
-      "sha256": "8180528c3f2ec03f19eef00f28383c7d4c35d3e3b9dc1fc53b1628f09fdff2f1"
+      "size": 863,
+      "sha256": "0f1ebf4c2ec422847bb3fbddc8e3cf8b87ba632829c7446526867cec7b4a0261"
     },
     {
       "path": "scripts/render_excalidraw.py",
@@ -8034,13 +8049,18 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 19531,
-      "sha256": "1a4fa8c8763e566fcd8c11c3a06956663fa4833d78c6c3fa905ae5738388cf4e"
+      "size": 23096,
+      "sha256": "5df10cb9f9b028a798dc0d3e5835d82fb414a8fa8dcaa3b644e6037f524e871f"
     },
     {
       "path": "src/marimo/_common.py",
       "size": 4384,
       "sha256": "7cdaf9b0de08dba693e47053c04e3fe7157cb71d6482ee284cb9d78c76855bce"
+    },
+    {
+      "path": "src/marimo/_dd_solver.py",
+      "size": 14021,
+      "sha256": "1a0571857bee753d7a67c2121b3d68f167fe1ce71019f0ea2cee2c2823caf3e6"
     },
     {
       "path": "src/marimo/ch01_learning_path.py",
@@ -8223,14 +8243,44 @@
       "sha256": "1a1fba16ea1e64a681abf63944daace00de9f017f4e14d7cab96ee57dfddc784"
     },
     {
+      "path": "src/marimo/dd_solver_cosim.py",
+      "size": 11487,
+      "sha256": "680905878ffdd5e110384828848b613494bdf3675729ae4c792859cbfd0f840c"
+    },
+    {
+      "path": "src/marimo/dd_solver_events.py",
+      "size": 11511,
+      "sha256": "69aaa79ebee6265ac659a2d391ef1a6e0ad1a0a92bf2e7b297ec66a8b922daad"
+    },
+    {
+      "path": "src/marimo/dd_solver_explicit_implicit.py",
+      "size": 7931,
+      "sha256": "bc520195b98fc788e34b0bdc44e66e25f943175144b177f53199c29ed249844d"
+    },
+    {
+      "path": "src/marimo/dd_solver_order.py",
+      "size": 7153,
+      "sha256": "59bd907104db642312ca078e7abeec0d9bef816d90c547269bda91d9c97a57e8"
+    },
+    {
+      "path": "src/marimo/dd_solver_stability.py",
+      "size": 8588,
+      "sha256": "47d5a845e10fc02c6fbcf8877f9018972c2bbaadcc69e16e2d8f98bae3cb453b"
+    },
+    {
+      "path": "src/marimo/dd_solver_step_control.py",
+      "size": 10000,
+      "sha256": "6e6573adecfb0295de97f23fa86b383dbfb575ab7c74985425034d4d56cdeb38"
+    },
+    {
       "path": "tests/browser_ui.py",
       "size": 14262,
       "sha256": "d7134d7a1ad72fc603b7967f435d8b95c98e073c494aa60d2eae3cb04df06163"
     },
     {
       "path": "tests/marimo_strict.py",
-      "size": 3484,
-      "sha256": "1201a8854a42272b12124cf9af0d6287788d5c51e6f52a7cf6a8d5acece3c228"
+      "size": 3532,
+      "sha256": "4984eb7ad148e1a5fe08614752bd961d1a9a354b5c96b993c5550e3135c94339"
     },
     {
       "path": "tests/test_adapter_acceptance.py",
@@ -8366,6 +8416,11 @@
       "path": "tests/test_marimo_common.py",
       "size": 3685,
       "sha256": "16e51784287bee700690657549ad9fa755be2f3df0ad527f3b0728b5d4cacfe9"
+    },
+    {
+      "path": "tests/test_marimo_dd_solver.py",
+      "size": 13273,
+      "sha256": "219d5258e207b6c131d9c5144e9b7c6cb8767d477d84cc0a86358f616ea7c5f3"
     },
     {
       "path": "tests/test_marimo_notebooks.py",
@@ -8619,8 +8674,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2697,
-      "sha256": "bdfa6c934caa688f5dd463ab6fe664036e42379c582d15dba3de666ae8278726"
+      "size": 2729,
+      "sha256": "1588998ed16c86d94fa3bdaddfd632b46c642009dd871f0b31e253c4e027e616"
     }
   ]
 }
