@@ -39,7 +39,7 @@ README は、BOPTEST を IBPSA Project 2 の一部として開発していて、
 
 ## GenOpt
 
-GenOpt は、カリフォルニア大学と Lawrence Berkeley National Laboratory が著作権を持つ Java のプログラムで、外部のシミュレーションで評価する費用関数の最小化に使います。マニュアルは、勾配が得られない場合を想定し、入力をテキストで読み、出力をテキストに書くプログラムなら、どれにでもつなげると書きます [676]。連続の変数、離散の変数、両方に対応し、制約は罰則か障壁の関数で扱い、並列にシミュレーションを走らせます [676]。線形・2 次の計画や、勾配が得られる問題向けではない、とも書きます。
+GenOpt は、カリフォルニア大学と Lawrence Berkeley National Laboratory が著作権を持つ Java のプログラムで、外部のシミュレーションで評価する目的関数の最小化に使います。マニュアルは、勾配が得られない場合を想定し、入力をテキストで読み、出力をテキストに書くプログラムなら、どれにでもつなげると書きます [676]。連続の変数、離散の変数、両方に対応し、制約は罰則か障壁の関数で扱い、並列にシミュレーションを走らせます [676]。線形・2 次の計画や、勾配が得られる問題向けではない、とも書きます。
 
 つなぐ仕組みは、テキストファイルの差し替えです。入力のテンプレートの中の変数の位置に、最適化器が値を書き込み、コマンドでシミュレーションを起動し、出力のファイルから費用を読みます [676]。README の例のフォルダには、EnergyPlus・IDA・Java・Dymola 用の評価器の名前があります [675]。この教材の Modelica では、`-override`（L3-1）や FMU（L3-2）が、この役を果たします。
 
@@ -47,17 +47,17 @@ GenOpt は、カリフォルニア大学と Lawrence Berkeley National Laborator
 
 | L1 の方法 | GenOpt のアルゴリズムの名前 | マニュアルの記述 |
 | --- | --- | --- |
-| 格子（L1-1） | Parametric（1 変数ずつ、または格子 EquMesh） | 1 次元では、複数の局所解が見込まれるときに勧める |
-| 黄金分割（L1-4） | Golden Section、Fibonacci | 1 変数の区間分割 |
-| Nelder–Mead 法（L1-4） | Simplex of Nelder and Mead（O'Neill の修正） | 不連続な費用では、勧めない |
-| パターン探索（L1-4） | Coordinate Search、Hooke–Jeeves（GPS） | Hooke–Jeeves を、微分できない費用に勧める。複数の出発点も可 |
-| 多スタート（L1-6） | Multi-start GPS | Hooke–Jeeves の複数の出発点 |
-| 最急降下（L1-5） | Discrete Armijo Gradient | 勾配を有限差分で近似する。不連続に弱く、勧めない |
-| 差分進化・焼きなまし（L1-6） | 該当なし | 粒子群（Particle Swarm Optimization）と、GPS との混合はある |
+| 格子（[L1-1](l1-1-sweep-and-doe.md)） | Parametric（1 変数ずつ、または格子 EquMesh） | 1 次元では、複数の局所解が見込まれるときに勧める |
+| 黄金分割（[L1-4](l1-4-search-methods.md)） | Golden Section、Fibonacci | 1 変数の区間分割 |
+| Nelder–Mead 法（[L1-4](l1-4-search-methods.md)） | Simplex of Nelder and Mead（O'Neill の修正） | 不連続な費用では、勧めない |
+| パターン探索（[L1-4](l1-4-search-methods.md)） | Coordinate Search、Hooke–Jeeves（GPS） | Hooke–Jeeves を、微分できない費用に勧める。複数の出発点も可 |
+| 多スタート（[L1-6](l1-6-global-methods.md)） | Multi-start GPS | Hooke–Jeeves の複数の出発点 |
+| 最急降下（[L1-5](l1-5-gradient-methods.md)） | Discrete Armijo Gradient | 勾配を有限差分で近似する。不連続に弱く、勧めない |
+| 差分進化・焼きなまし（[L1-6](l1-6-global-methods.md)） | 該当なし | 粒子群（Particle Swarm Optimization）と、GPS との混合はある |
 
 名前の対応は、マニュアルの目次と各節からです [676]。同じ名前でも、実装の細部はこの教材の自作とは違うので、結果は比べていません。
 
-マニュアルの 4.1.4 は、建物のシミュレーションの費用関数が、積分器の反復回数や刻みの選び方の変化で、設計変数に対して不連続になりうると書きます。L1-4 の数値雑音と同じ話です。4.2 は、微分できない場合や近似誤差を制御できない場合に、混合のアルゴリズム、Hooke–Jeeves（複数の出発点も可）、粒子群を勧め、Nelder–Mead 法と Discrete Armijo Gradient は勧めない、と書きます [676]。
+マニュアルの 4.1.4 は、建物のシミュレーションの目的関数が、積分器の反復回数や刻みの選び方の変化で、設計変数に対して不連続になりうると書きます。L1-4 の数値雑音と同じ話です。4.2 は、微分できない場合や近似誤差を制御できない場合に、混合のアルゴリズム、Hooke–Jeeves（複数の出発点も可）、粒子群を勧め、Nelder–Mead 法と Discrete Armijo Gradient は勧めない、と書きます [676]。
 
 ## リポジトリの状態
 

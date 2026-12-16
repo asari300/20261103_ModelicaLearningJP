@@ -91,7 +91,7 @@ python3 src/Python/figures/fig_optimization.py
 python3 -m unittest tests/test_optimization_experiments.py
 ```
 
-試験は、1e-1〜1e-4 の行が 33 章の `data/identification/fd_step.csv` と一致すること、最良の刻みの範囲、Morris が線形の関数で `μ*` を正確に返し相互作用のある関数で `σ` が 0 にならないこと、COP の逸脱への効果が 0 であることを確かめます。OpenModelica の感度（下の節）は実行していません。
+試験は、1e-1〜1e-4 の行が 33 章の `data/identification/fd_step.csv` と一致すること、最良の刻みの範囲、Morris が線形の関数で `μ*` を正確に返し相互作用のある関数で `σ` が 0 にならないこと、COP の逸脱への効果が 0 であることを確かめます。OpenModelica の感度（下の節）は L3-3 で実行しました。
 
 ## OpenModelica の前進感度（公式の記述）
 
@@ -120,4 +120,4 @@ OpenModelica 1.27 の手引きは、感度を IDA（SUNDIALS の積分器）の�
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica の節冒頭の「very short preliminary description」の注記。本文を取得）。
 - [339] [Morris（1991）Factorial Sampling Plans for Preliminary Computational Experiments（Technometrics）](https://doi.org/10.1080/00401706.1991.10484804)（確認日 2026-12-16。Morris 法の原論文。書誌だけ確認し、本文は読んでいない。本文の `μ*` は後の文献の定義で、原論文の記述ではない【未確認】）。
 - [342] [Saltelli ほか『Global Sensitivity Analysis. The Primer』（Wiley）](https://doi.org/10.1002/9780470725184)（確認日 2026-12-16。書誌だけ確認。内容はここでは引いていない）。
-- 【未確認】Morris の `μ*` の定義の出どころ、刻みの目安 `√ε`・`ε^(1/3)` の教科書の記述（一般論として書いた）、OpenModelica の感度が階層モデルで動く範囲（L3-3 も実行していない）。
+- 【未確認】Morris の `μ*` の定義の出どころ、刻みの目安 `√ε`・`ε^(1/3)` の教科書の記述（一般論として書いた）、OpenModelica の感度が階層モデルで動く範囲（L3-3 も測っていない）。

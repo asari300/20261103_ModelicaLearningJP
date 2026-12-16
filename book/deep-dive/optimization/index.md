@@ -8,40 +8,49 @@
 
 | 知りたいこと | 読むページ |
 | --- | --- |
-| パラメータを 2 つ以上動かすと、何回計算することになるか | [L1-1 パラメータスイープと実験計画](l1-1-sweep-and-doe.md) |
+| パラメータを 2 つ以上動かす（スイープ）と、何回計算することになるか | [L1-1 パラメータスイープと実験計画](l1-1-sweep-and-doe.md) |
 | 計算が失敗した点は、どう記録するか | [L1-1](l1-1-sweep-and-doe.md)（失敗した実行の節） |
-| 格子をやめて、少ない点で広く調べるには | [L1-1](l1-1-sweep-and-doe.md)（ラテン超方格の節） |
+| 格子をやめて、少ない点で広く調べる（実験計画）には | [L1-1](l1-1-sweep-and-doe.md)（ラテン超方格の節） |
 | 微分の刻みはいくつにするか。小さいほど良いか | [L1-2 感度解析の入口](l1-2-sensitivity.md) |
 | どのパラメータが効くか。5 つのうち後回しにできるのは | [L1-2](l1-2-sensitivity.md)（Morris の節） |
 | 測定からモデルのパラメータを求めるには | [L1-3 パラメータ推定（同定）の入口](l1-3-identification.md) |
 | 窓を短くすると、なぜ推定が決まらなくなるか | [L1-3](l1-3-identification.md)（条件数の節） |
 | 当てはまりが良いのに、予測が外れるのはなぜか | [L1-3](l1-3-identification.md)（過適合の節） |
-| 最適化の方法は、何をどう選ぶか | [L1-4 最適化の方法の地図](l1-4-search-methods.md) |
+| 最適化の方法は、何をどう選ぶか。導関数を使わない探索は | [L1-4 最適化の方法の地図](l1-4-search-methods.md) |
 | 変数の単位が桁違いだと、なぜ遅いか | [L1-4](l1-4-search-methods.md)（Nelder–Mead 法の節） |
 | 微分を差分で作るとき、積分の許容誤差と刻みの関係は | [L1-4](l1-4-search-methods.md)（数値雑音の節） |
-| 最急降下とニュートン法と BFGS は、何回で収束するか | [L1-5 勾配を使う最適化](l1-5-gradient-methods.md) |
+| 勾配を使う方法（最急降下・ニュートン法・BFGS）は、何回で収束するか | [L1-5 勾配を使う最適化](l1-5-gradient-methods.md) |
 | 制約の乗数は何を表すか。罰則法・SQP・内点法はどう違うか | [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md) |
 | 正規方程式は、どこで精度を失うか。同定できない向きはどう見つけるか | [L2-1 最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md) |
 | 谷が複数あるとき、最適を見つけたと言えるか | [L1-6 大域的な方法](l1-6-global-methods.md) |
-| 電力量と快適性のように両立しない目的は、どう選ぶか。重み λ で取れない設計はあるか | [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md) |
+| 電力量と快適性のように両立しない目的（多目的）は、どう選ぶか。重み λ で取れない設計はあるか | [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md) |
 | 計算が失敗した点を、探索の目的関数にどう入れるか | [L1-7](l1-7-pareto-front.md)（失敗した実行の節） |
-| 33 章の 1000 回の繰り返しは何か。標本数と誤差の関係は | [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md) |
+| 入力の不確かさは、どう調べるか。33 章の 1000 回の繰り返しは何か。標本数と誤差の関係は | [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md) |
 | 先を何刻み見る MPC にするか。評価回数はどう増えるか | [L1-9 多ステップの MPC](l1-9-multistep-mpc.md) |
 | 感度を微分方程式で出すには。パラメータが 100 個あるとき、勾配は何回の計算で出るか | [L2-3 前進感度と随伴法](l2-3-adjoint.md) |
 | 出力のばらつきを、どのパラメータがどれだけ担うか。標本数はいくつ要るか | [L2-4 Sobol 指数の分散分解](l2-4-sobol.md) |
 | 単一射撃と選点法は何が違うか。不安定な系で単一射撃が困るのはなぜか | [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md) |
-| 重いモデルを安い近似で置き換えるには。どこで外れるか | [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md) |
-| 並列にすると何が割れるか。結果が再現するかの確かめ方は | [L1-11 計算コストと再現性](l1-11-cost-reproducibility.md) |
+| 重いモデルを安い近似（応答曲面）で置き換えるには。どこで外れるか | [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md) |
+| 計算のコストと再現性。並列にすると何が割れるか。結果が再現するかの確かめ方は | [L1-11 計算コストと再現性](l1-11-cost-reproducibility.md) |
+| パラメータを 1 つの値でなく分布で求めるには。観測の雑音を事後分布の幅にするには | [L2-5 ベイズ推定と事後分布](l2-5-bayes.md) |
+| 評価が高価なとき、次の点を賢く選ぶには（ベイズ最適化・ガウス過程） | [L2-6 ベイズ最適化とガウス過程](l2-6-gp-bo.md) |
+| 設計を 1 つでなく、前線ごと進化計算で求めるには（NSGA-II） | [L2-8 多目的最適化（NSGA-II）](l2-8-nsga2.md) |
+| FMU は感度・随伴・状態の保存に対応しているか。掃引で FMU を使い回せるか | [L3-2 FMI の能力フラグと最適化](l3-2-fmi-flags.md) |
+| OMPython・OMSens・OMSysIdent・OMOptim は、いま使えるか | [L3-5 OMPython・OMSens・OMSysIdent・OMOptim の現状](l3-5-om-tools.md) |
+| SciPy・SALib・pyDOE・Optuna の何が、自作のどれに当たるか | [L3-6 SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md) |
+| Dymola・Modelon OCT・MATLAB・Wolfram に、同じ機能はあるか（名前だけ） | [L3-7 商用ツールの対応表](l3-7-commercial.md) |
+| 建物の制御の評価（BOPTEST の KPI）と、GenOpt のアルゴリズムは | [L3-8 BOPTEST と GenOpt](l3-8-boptest-genopt.md) |
+| ソルバーの許容誤差や刻みが、最適化や感度に何を起こすか | [ソルバーの資料](../solvers/index.md)（[L1-4 の数値雑音](l1-4-search-methods.md)、[L3-3 の感度の許容誤差](l3-3-omc-forward-sensitivity.md)） |
 | OpenModelica で掃引・感度・最適化をするには | [L3-1](l3-1-omc-override-sweep.md)（`-override` の掃引）、[L3-3](l3-3-omc-forward-sensitivity.md)（前進感度）、[L3-4](l3-4-omc-optimize.md)（動的最適化）。手元の omc 1.27.2 で実行 |
 
 ## 3 つの動詞の地図
 
 | 動詞 | 問い | 話題（T 番号は下の地図） | 章にあるもの | この資料 |
 | --- | --- | --- | --- | --- |
-| 調べる | 値を変えると結果はどうなるか。何が効くか。結果はどれだけ不確かか | T01 掃引、T02 実験計画、T03 局所感度、T04 大域的感度、T13 不確かさ | 33・36 章 | L1-1、L1-2、[L2-3](l2-3-adjoint.md)、[L2-4](l2-4-sobol.md)、[L3-1](l3-1-omc-override-sweep.md)、[L3-3](l3-3-omc-forward-sensitivity.md) |
-| 合わせる | 測定にモデルを合わせるには。合っているとは何か | T05 同定、T06 ベイズ推定、T15 検証と妥当性確認 | 33 章 | L1-3 |
-| 決める | どの値にするのが最良か。時間の関数として決めるには | T07〜T12 最適化・多目的・動的最適化・MPC、T14 サロゲート | 28・36 章 | [L1-4](l1-4-search-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L2-7](l2-7-shooting.md)、[L1-10](l1-10-surrogate.md)、[L3-4](l3-4-omc-optimize.md) |
-| 土台 | 全体の費用と再現性 | T16 計算コスト、T17 再現性 | 16 章 | L1-1 ほか |
+| 調べる | 値を変えると結果はどうなるか。何が効くか。結果はどれだけ不確かか | T01 掃引、T02 実験計画、T03 局所感度、T04 大域的感度、T13 不確かさ | 33・36 章 | [L1-1](l1-1-sweep-and-doe.md)、[L1-2](l1-2-sensitivity.md)、[L1-8](l1-8-monte-carlo.md)、[L2-3](l2-3-adjoint.md)、[L2-4](l2-4-sobol.md)、[L3-1](l3-1-omc-override-sweep.md)、[L3-3](l3-3-omc-forward-sensitivity.md)、[L3-2](l3-2-fmi-flags.md) |
+| 合わせる | 測定にモデルを合わせるには。合っているとは何か | T05 同定、T06 ベイズ推定、T15 検証と妥当性確認 | 33 章 | [L1-3](l1-3-identification.md)、[L2-1](l2-1-least-squares-qr-svd.md)、[L2-5](l2-5-bayes.md)、[L3-5](l3-5-om-tools.md) |
+| 決める | どの値にするのが最良か。時間の関数として決めるには | T07〜T12 最適化・多目的・動的最適化・MPC、T14 サロゲート | 28・36 章 | [L1-4](l1-4-search-methods.md)、[L1-5](l1-5-gradient-methods.md)、[L1-6](l1-6-global-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L1-10](l1-10-surrogate.md)、[L2-2](l2-2-kkt-sqp-interior-point.md)、[L2-6](l2-6-gp-bo.md)、[L2-7](l2-7-shooting.md)、[L2-8](l2-8-nsga2.md)、[L3-4](l3-4-omc-optimize.md) |
+| 土台 | 全体の費用と再現性 | T16 計算コスト、T17 再現性 | 16 章 | [L1-1](l1-1-sweep-and-doe.md)、[L1-11](l1-11-cost-reproducibility.md)、[L3-6](l3-6-py-libs.md)、[L3-7](l3-7-commercial.md)、[L3-8](l3-8-boptest-genopt.md) |
 
 どの動詞も、モデルを何度も動かします。回数が増えれば総時間が `N_runs × t_run`（16 章）で伸びるので、どの話題でも「何回動かすか」を数えます。
 
@@ -51,12 +60,12 @@ S122 の調査（`doc/research/optimization-sweep-2026-12-16.md`）が、章と�
 
 | 章 | 実際に教えていること | 実際の計算 | この資料での続き |
 | --- | --- | --- | --- |
-| [36 統合](../../chapters/36-integrated-hvac.md) | R を 1 から 6 K/kW まで動かし、3 方式の電力量と逸脱を比べる。`J = p·E + λ·S2` を λ = 0・1・3・10 で比べる。順位が入れ替わる λ を解く | 掃引は 1 変数。「最適」は 3 方式から J 最小を選ぶ表で、探索はしない | L1-1（2 変数の格子）、L1-4（探索）、[L1-7](l1-7-pareto-front.md)（パレート前線） |
-| [33 検証・推定](../../chapters/33-validation.md) | 利得の誤差の伝播、1R1C の同定、感度、保存則の残差 | 実際には種を決めて 1000 回繰り返しており、本文は「モンテカルロ法」という語を使っていない（出典の注にだけ 1 回出る）。同定は `tau` を黄金分割で探す 3 パラメータの当てはめ | L1-2（感度の続き）、L1-3（同定の続き）、[L1-8](l1-8-monte-carlo.md) |
+| [36 統合](../../chapters/36-integrated-hvac.md) | R を 1 から 6 K/kW まで動かし、3 方式の電力量と逸脱を比べる。`J = p·E + λ·S2` を λ = 0・1・3・10 で比べる。順位が入れ替わる λ を解く | 掃引は 1 変数。「最適」は 3 方式から J 最小を選ぶ表で、探索はしない | [L1-1](l1-1-sweep-and-doe.md)（2 変数の格子）、[L1-4](l1-4-search-methods.md)（探索）、[L1-7](l1-7-pareto-front.md)（パレート前線） |
+| [33 検証・推定](../../chapters/33-validation.md) | 利得の誤差の伝播、1R1C の同定、感度、保存則の残差 | 実際には種を決めて 1000 回繰り返しており、本文は「モンテカルロ法」という語を使っていない（出典の注にだけ 1 回出る）。同定は `tau` を黄金分割で探す 3 パラメータの当てはめ | [L1-2](l1-2-sensitivity.md)（感度の続き）、[L1-3](l1-3-identification.md)（同定の続き）、[L1-8](l1-8-monte-carlo.md) |
 | [28 制御](../../chapters/28-controls.md) | PID・オンオフ・1 ステップ MPC | `mpc` は候補 0 と 1 の全探索で、コードの説明文が「制約つき最適化器ではない」と書く | [L1-9](l1-9-multistep-mpc.md)（多ステップ） |
-| [22 Python と FMU](../../chapters/22-python-fmu.md) | R = 1・2・3 と不正値 -1 の `parameter_sweep.py` | 失敗を CSV の行に残す 1 変数の掃引 | L1-1（格子へ） |
+| [22 Python と FMU](../../chapters/22-python-fmu.md) | R = 1・2・3 と不正値 -1 の `parameter_sweep.py` | 失敗を CSV の行に残す 1 変数の掃引 | [L1-1](l1-1-sweep-and-doe.md)（格子へ） |
 | [05 数値計算](../../chapters/05-numerics.md) | 刻み `dt` の掃引で誤差と次数を表にする | 刻みの掃引。許容誤差の掃引はない | [ソルバーの資料](../solvers/index.md) |
-| [16 ライブラリ比較](../../chapters/16-library-comparison.md) | `N_runs × t_run`。`t_run` の記録は SimpleHouse の 12 s だけ | 式だけ | L1-1（回数の見積もり）、[L1-11](l1-11-cost-reproducibility.md) |
+| [16 ライブラリ比較](../../chapters/16-library-comparison.md) | `N_runs × t_run`。`t_run` の記録は SimpleHouse の 12 s だけ | 式だけ | [L1-1](l1-1-sweep-and-doe.md)（回数の見積もり）、[L1-11](l1-11-cost-reproducibility.md) |
 
 「最適」の語は 16・17・19 章にもありますが、最適化の方法を教えてはいません。
 
@@ -85,8 +94,6 @@ S122 の調査（`doc/research/optimization-sweep-2026-12-16.md`）が、章と�
 | T17 | 再現性 | 乱数は種と条件を残し、結果を版と一緒に保存する | [L1-1](l1-1-sweep-and-doe.md)、[L1-11](l1-11-cost-reproducibility.md) |
 
 ## 段とページの一覧
-
-「状態」が準備中のページは、まだ書いていないのでリンクしません。
 
 ### 段の読み替え
 
@@ -120,19 +127,19 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
 | L2-1 | [最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md) | 正規方程式の条件数の悪さ（多項式の次数 9 まで）、Householder 法の QR と Jacobi 法の特異値分解、ランク落ちと同定できない向き、ティホノフ正則化 | あり |
-| L2-2 | [KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md) | KKT の 4 条件と乗数の意味（差分と照合）、罰則法・拡大ラグランジュ法・SQP・対数障壁、L3-4 の部屋と Ipopt の実行との対応 | あり |
+| L2-2 | [KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md) | KKT の 4 条件と乗数の意味（差分と照合）、罰則法・拡大ラグランジュ法・SQP・対数障壁、[L3-4](l3-4-omc-optimize.md) の部屋と Ipopt の実行との対応 | あり |
 | L2-3 | [前進感度と随伴法](l2-3-adjoint.md) | 感度方程式を手で導き、差分・閉形式・IDA と比較。パラメータ数 N と、モデルを通す回数（差分・前進は N に比例、随伴は一定）。離散の随伴と連続の随伴の勾配の差 | あり |
 | L2-4 | [Sobol 指数の分散分解](l2-4-sobol.md) | 1 次指数・全効果指数、Saltelli の標本と推定式、Ishigami 関数で標本数と誤差、36 章の部屋、Morris との使い分け | あり |
 | L2-5 | [ベイズ推定と事後分布](l2-5-bayes.md) | 最尤と MAP（ティホノフ）、線形ガウスの事後分布、Metropolis 法の自作（受理率・有効標本数・R̂）、同定できない向きの尾根、信用区間の被覆 | あり |
 | L2-6 | [ベイズ最適化とガウス過程](l2-6-gp-bo.md) | ガウス過程回帰（Cholesky）、期待改善量と信頼上限、部屋と Rastrigin で乱択・Nelder–Mead 法・差分進化と比較、長さの尺度と変数の数 | あり |
-| L2-7 | [単一射撃・多重射撃・直接選点法](l2-7-shooting.md) | L3-4 の部屋で 3 つを自作。変数・制約・非零の割合、Ipopt の解との一致、不安定な系で単一射撃が桁を失う例 | あり |
+| L2-7 | [単一射撃・多重射撃・直接選点法](l2-7-shooting.md) | [L3-4](l3-4-omc-optimize.md) の部屋で 3 つを自作。変数・制約・非零の割合、Ipopt の解との一致、不安定な系で単一射撃が桁を失う例 | あり |
 | L2-8 | [多目的最適化（NSGA-II）](l2-8-nsga2.md) | 非優越ソート・混雑距離・SBX の自作、ハイパーボリュームの世代推移、重み付き和・ε 制約法との比較（評価回数 1200） | あり |
 
 ### L3 実装・仕様・ツール別（8 ページ）
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（従属・`final`・`Evaluate`・配列の大きさ）、L1-1 の格子の再現、1 回の時間 | あり |
+| L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（従属・`final`・`Evaluate`・配列の大きさ）、[L1-1](l1-1-sweep-and-doe.md) の格子の再現、1 回の時間 | あり |
 | L3-2 | [FMI の能力フラグと最適化](l3-2-fmi-flags.md) | 方向微分・随伴微分・FMU 状態・`fixed` と `tunable`・1 プロセス 1 回、omc と C 製 FMU の宣言と呼び出しの結果、動かなかった呼び出し | あり |
 | L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
 | L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |
@@ -143,25 +150,36 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 
 ## 網羅性の点検
 
-S122 は、話題の地図の 17 件に無いが、スペシャリストに要る話題を 15 件挙げました。どのページで扱うかの予定です。
+S122 は、話題の地図の 17 件に無いが、スペシャリストに要る話題を 15 件挙げました。どのページで扱ったかの現状です。「名前だけ」は、この表にだけ書いてあり、どのページにも書いていない話題です。
 
-| 話題 | 予定 |
+| 話題 | 扱うページ |
 | --- | --- |
 | 目的関数の数値雑音（許容誤差・事象・不連続） | [L1-4](l1-4-search-methods.md) で 1 変数の実験。事象は未測定 |
 | 失敗した実行の扱い | [L1-1](l1-1-sweep-and-doe.md)（記録）。目的関数への入れ方は [L1-7](l1-7-pareto-front.md) |
 | 目的関数の設計と正規化（スケーリング） | [L1-4](l1-4-search-methods.md) |
-| 励起と実験の設計（同定に使う入力信号） | L1-3 の窓の話の続き（入力信号の設計は予定なし。名前だけ） |
-| 状態推定（観測器・カルマンフィルタ） | 名前だけ（予定なし） |
-| モデルの選択と複雑さ（AIC・BIC） | [L1-3](l1-3-identification.md) の過適合の続き。[L1-10](l1-10-surrogate.md) |
+| 励起と実験の設計（同定に使う入力信号） | [L1-3](l1-3-identification.md) の窓の話が近い。入力信号の設計は名前だけ |
+| 状態推定（観測器・カルマンフィルタ） | 名前だけ |
+| モデルの選択と複雑さ（AIC・BIC） | [L1-3](l1-3-identification.md) の過適合と [L1-10](l1-10-surrogate.md) の検証点が近い。AIC・BIC は名前だけ |
 | 停止基準と収束の診断 | [L1-5](l1-5-gradient-methods.md) |
 | ロバスト最適化・確率的最適化 | 名前だけ |
 | 時系列の検証（時間順の分割・欠測） | [L1-3](l1-3-identification.md)（時間順の分割） |
 | 多忠実度 | 名前だけ |
-| 結果の可視化（散布図行列・並行座標） | [L1-11](l1-11-cost-reproducibility.md) には書かなかった（予定は未定） |
+| 結果の可視化（散布図行列・並行座標） | [L1-11](l1-11-cost-reproducibility.md) には書いていない。名前だけ |
 | ワークフローの管理 | [L1-11](l1-11-cost-reproducibility.md)（1 行の記録とハッシュまで。管理の道具は名前だけ） |
-| ハードウェア（並列・GPU）と計算の予算 | [L1-11](l1-11-cost-reproducibility.md)（並列と予算の見積もりまで。GPU は予定なし） |
+| ハードウェア（並列・GPU）と計算の予算 | [L1-11](l1-11-cost-reproducibility.md)（並列と予算の見積もりまで。GPU は名前だけ） |
 | 自動微分 | [L2-3](l2-3-adjoint.md)（1 段落） |
-| 倫理・安全（最適化の結果をそのまま実設備に入れない） | 各ページの「よくある誤り」。専用の記述は予定なし |
+| 倫理・安全（最適化の結果をそのまま実設備に入れない） | 各ページの「よくある誤り」。専用の記述は無く、名前だけ |
+
+## 2 つの部屋と、評価回数の数え方
+
+ページの数値は、次の 2 つの問題にまとまります。ページをまたいで値を比べないでください。
+
+| 問題 | 条件 | 使うページ |
+| --- | --- | --- |
+| 36 章の部屋 | 1 ステップ MPC と R = 3 K/kW など、36 章のコード。目的関数は `J = p·E + λ·S2`（円） | [L1-1](l1-1-sweep-and-doe.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L1-10](l1-10-surrogate.md)、[L2-6](l2-6-gp-bo.md)、[L2-8](l2-8-nsga2.md) |
+| [L3-4](l3-4-omc-optimize.md) の部屋 | 1 状態、`R = C = 3`、96 区間、`0 ≤ q ≤ 6`、`J = ∫((T−21)² + 0.002q²)dt`。最小は 14.3191 | [L2-2](l2-2-kkt-sqp-interior-point.md)、[L2-3](l2-3-adjoint.md)、[L2-7](l2-7-shooting.md)、[L3-4](l3-4-omc-optimize.md) |
+
+評価回数の数え方も、ページで違います。[L1-4](l1-4-search-methods.md) は、目的関数 1 回の評価をモデル 1 回の計算とします。[L1-5](l1-5-gradient-methods.md) は、目的関数と勾配の評価を分けます。[L1-9](l1-9-multistep-mpc.md) の「勾配の評価」は前向きと後ろ向き 1 回ずつで、[L2-3](l2-3-adjoint.md) の「モデルを通す回数」は 1 刻みの計算を通した回数です。回数を比べるときは、同じ数え方のものだけを比べます。
 
 ## 保守が止まっている道具の注意
 
@@ -179,7 +197,7 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 ## この資料の数値
 
-数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）と [`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
+数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）、[`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）、[`data/optimization-l2c/`](../../../data/optimization-l2c/README.md)（L2-5・L2-6・L2-8）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
 
 ## 出典
 
