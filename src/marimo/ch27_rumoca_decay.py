@@ -78,7 +78,7 @@ def _(base, mo):
     mo.md(f"""
     ## スライド 4: 陽 Euler を物差しにする
 
-    刻み 0.1 s の陽 Euler は g = {_r["gain"]}、10 s に {_r["euler10"]}、誤差 {_r["euler_err"]}。Rumoca の最大差の約 {_r["euler_ratio"]} 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。積分法と許容差は記録に無い【未確認】。
+    刻み 0.1 s の陽 Euler は g = {_r["gain"]}、10 s に {_r["euler10"]}、誤差 {_r["euler_err"]}。Rumoca の最大差の約 {_r["euler_ratio"]} 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。既定は `auto`（BDF か rk-like）で許容誤差の既定は 1e-6（公式 docs とソース）。CI の Decay をどちらが解いたかは記録に無い【未確認】。
     """)
     return
 
@@ -109,7 +109,7 @@ def _(mo):
     | x(10)、最大差 1.94e-7、状態 1・パラメータ 1 | CI で実行（既存の記録、run 42466555449） |
     | 図、陽 Euler の線 | 実行した（手元、Python の計算） |
     | README の開発状態とライセンス | 読んだだけ |
-    | MSL、FMU の書き出し、v0.11.0、OpenModelica との比較 | 未実行 |
+    | MSL、FMU の書き出し、v0.11.1、OpenModelica との比較 | 未実行 |
     """)
     return
 
@@ -182,7 +182,7 @@ def _(mo):
 
     この章の対象は、Rumoca v0.10.4 が Decay.mo を解いた CI の記録で、omc で動かして照合する記録は無い。Decay は OpenModelica の CI の 8 モデルに入っていない。Rumoca の実行は CI の `rumoca` ジョブだけで、手元では動かさない。
 
-    したがって、ここにはボタンも記録済みの Modelica の値も置かない。同じ Decay の OpenModelica との比較、MSL などの大きなライブラリ、FMU の書き出し、v0.11.0 は未実行。
+    したがって、ここにはボタンも記録済みの Modelica の値も置かない。同じ Decay の OpenModelica との比較、MSL などの大きなライブラリ、FMU の書き出し、v0.11.1 は未実行。
     """)
     return
 

@@ -1,0 +1,13 @@
+---
+// 章・演習・用語集などの 1 ページ分。本文の H1 はそのまま使う（Markdown の最初の見出しがタイトル）
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { h1 } from '../lib/book';
+const { entry, kind } = Astro.props;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+---
+<Base title={h1(entry)} mermaid={entry.body.includes('```mermaid')}>
+  <p class="crumbs"><a href={base}>目次</a>{kind && ` / ${kind}`}</p>
+  <article><Content /></article>
+</Base>

@@ -53,19 +53,19 @@ class Tools(unittest.TestCase):
 
 
 class TasksAndJobs(unittest.TestCase):
-    def test_eleven_tasks_and_the_six_ci_twins_exist(self):
+    def test_thirteen_tasks_and_the_seven_ci_twins_exist(self):
         tasks = inv.tasks()
-        self.assertEqual(len(tasks), 11)
+        self.assertEqual(len(tasks), 13)
         for task in inv.WITH_TASK.values():
             self.assertIn(task, tasks)
-        self.assertEqual(sorted(set(tasks) - set(inv.WITH_TASK.values())), ['docs:check', 'explainers:build', 'explainers:check', 'explainers:excalidraw', 'setup'])
+        self.assertEqual(sorted(set(tasks) - set(inv.WITH_TASK.values())), ['docs:check', 'explainers:build', 'explainers:check', 'explainers:excalidraw', 'setup', 'site:build'])
 
-    def test_fourteen_jobs_each_in_exactly_one_group(self):
-        self.assertEqual(len(JOBS), 14)
-        self.assertEqual(len(set(JOBS)), 14)
+    def test_fifteen_jobs_each_in_exactly_one_group(self):
+        self.assertEqual(len(JOBS), 15)
+        self.assertEqual(len(set(JOBS)), 15)
         grouped = [j for group in SPLIT.values() for j in group]
         self.assertEqual(sorted(grouped), sorted(JOBS), '分けていないジョブか、ci.yml に無いジョブがある')
-        self.assertEqual([len(v) for v in SPLIT.values()], [6, 1, 4, 3])
+        self.assertEqual([len(v) for v in SPLIT.values()], [7, 1, 4, 3])
 
     def test_check_and_rust_test_are_only_part_of_their_ci_jobs(self):
         core, rust = ci_named_steps('core'), ci_named_steps('rust')
@@ -91,8 +91,8 @@ class TasksAndJobs(unittest.TestCase):
 class ChapterAndExercise(unittest.TestCase):
     def test_the_command_prints_the_counts_in_the_chapter(self):
         out = subprocess.run([sys.executable, str(ROOT / 'src/Python/examples/env_inventory.py')], capture_output=True, text=True, check=True).stdout.splitlines()
-        self.assertEqual(out[0], 'tools=9 lock_names=9 lock_entries=10 tasks=11')
-        self.assertEqual(out[1], 'ci_jobs=14 with_task=6 other_venv=1 own_tool=4 not_local=3')
+        self.assertEqual(out[0], 'tools=9 lock_names=9 lock_entries=10 tasks=13')
+        self.assertEqual(out[1], 'ci_jobs=15 with_task=7 other_venv=1 own_tool=4 not_local=3')
         self.assertEqual(out[2], 'requirements=slides:2 browser:1 fmi:19 marimo:24')
 
     def test_the_chapter_tools_table_matches_mise_toml(self):
@@ -113,7 +113,7 @@ class ChapterAndExercise(unittest.TestCase):
         self.assertIn('2・1・19・24', CHAPTER)
 
     def test_the_chapter_task_numbers(self):
-        for text in ('9 つ', '10', '14 ジョブ', 'タスクは 11 あります', '`check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`', 'omc=1.27.2-1'):
+        for text in ('9 つ', '10', '15 ジョブ', 'タスクは 13 あります', '`check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`・`site:check`', 'omc=1.27.2-1'):
             self.assertIn(text, CHAPTER)
 
     def test_the_chapter_keeps_the_four_result_labels_and_the_unconfirmed_notes(self):
@@ -125,7 +125,7 @@ class ChapterAndExercise(unittest.TestCase):
             self.assertNotIn('/home/', text)
 
     def test_exercise_answers_match(self):
-        for text in ('9 個、名前は 9 個で項は 10 個（Julia が 2 項）', '`stable` と書かれているのは Rust', '6 個（core・lang・rust・fmi・browser・marimo）', '`tasks=11`'):
+        for text in ('9 個、名前は 9 個で項は 10 個（Julia が 2 項）', '`stable` と書かれているのは Rust', '7 個（core・lang・rust・fmi・browser・marimo・site）', '`tasks=13`'):
             self.assertIn(text, EXERCISE)
 
 

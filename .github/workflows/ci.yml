@@ -683,3 +683,23 @@ jobs:
       - run: python -m venv .venv-marimo && .venv-marimo/bin/pip install -r requirements-marimo.txt
       - name: marimo check と、各ノートブックをスクリプトとして実行
         run: sh scripts/marimo_check.sh
+
+  site:
+    # S120: site/（Astro の静的サイト）。book/ の Markdown を読んで site/dist を作り、36 章・H1・内部リンク・外部の読み込み 0・絶対パスなしを検査する。
+    # 公開（Pages・deploy・artifact）はしない（公開先は所有者の判断待ち。doc/adr/0008-astro-site.md）。telemetry は切る
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MISE_DISABLE_TOOLS: julia,zig,go,erlang,elixir,gleam,rust,uv
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node
+      - name: 依存を npm ci で入れる（site/package-lock.json の版のまま）
+        run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      - name: 静的サイトを作る
+        run: npm run build --prefix site
+      - name: ビルド結果の検査
+        run: python3 -m unittest -v tests/test_site_build.py

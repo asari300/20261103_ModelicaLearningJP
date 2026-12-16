@@ -8,6 +8,7 @@ doc/reports/apply-*.py
 __pycache__/
 *.py[cod]
 node_modules/
+.astro/
 target/
 dist/
 .env

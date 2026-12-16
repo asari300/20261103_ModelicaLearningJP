@@ -64,7 +64,7 @@ flowchart LR
 
 | 章 | 学ぶこと | 図解 | ノート |
 | --- | --- | --- | --- |
-| [02](02-environment.md) | 手元で動かすものと CI に任せるものの分け方（道具 9・タスク 11・CI 14 ジョブ） | [図解](../figures/explainers/ch02-environment-split.html) | `src/marimo/ch02_environment_split.py` |
+| [02](02-environment.md) | 手元で動かすものと CI に任せるものの分け方（道具 9・タスク 13・CI 15 ジョブ） | [図解](../figures/explainers/ch02-environment-split.html) | `src/marimo/ch02_environment_split.py` |
 | [03](03-language.md) | model・宣言・equation と algorithm、未知数と方程式の数え方 | [図解](../figures/explainers/ch03-declaration-equation-count.html) | `src/marimo/ch03_declaration_equation_count.py` |
 | [04](04-acausal.md) | コネクタの potential と `flow`、`connect` が足す式の数え方 | [図解](../figures/explainers/ch04-connection-equations.html) | `src/marimo/ch04_connection_equations.py` |
 | [05](05-numerics.md) | Euler の誤差と刻み、安定の限界 | [図解](../figures/explainers/ch05-euler-stability.html) | `src/marimo/ch05_euler_stability.py` |

@@ -1,0 +1,217 @@
+"""site/（Astro）のビルド結果の検査（S120）。`mise run site:check`（ビルドしてから）か `validate_all.py --site` で動かす。
+
+Node が要るので core には入れず、群 `site` に置く。site/dist が無ければ SKIP でなく失敗にする（先に `mise run site:build`）。
+標準ライブラリだけ。検査:
+- 36 章・全演習・目次・用語集・参考文献のページがあり、章と演習の H1 が book/ の Markdown と一致する。
+- 内部リンクと画像（href・src・#アンカー）が切れていない。サイトに置いたもの（book/figures と data/ の図）も含めて見る。
+- 外部の読み込み（script・link・img・iframe などの src・href、CSS の @import・url()）が 0。外部へのリンク（<a href>）は読み込みでないので数えない。
+- 絶対パス（/home/ など）がビルド結果に入っていない。
+- mermaid のコードブロックが <pre class="mermaid"> になり、mermaid.min.js はサイトの中のものを読む。
+shortcut: HTML は html.parser で読むだけ（ブラウザで描画しない）。mermaid の描画の成否は見ない（slides/ の browser 試験と同じ mermaid.min.js）。
+"""
+import html
+import os
+import re
+import shutil
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'site/dist'
+BASE = os.environ.get('SITE_BASE', '/')
+TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.csv', '.json', '.txt', '.xml', '.mjs'}
+LOAD_ATTRS = {('script', 'src'), ('link', 'href'), ('img', 'src'), ('iframe', 'src'), ('source', 'src'), ('video', 'src'), ('audio', 'src'), ('embed', 'src'), ('object', 'data')}
+EXTERNAL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)
+
+
+class Page(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.refs, self.ids, self.h1, self._in_h1 = [], set(), '', False
+        self.mermaid = 0
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            self.ids.add(a['id'])
+        if tag == 'a' and 'name' in a:
+            self.ids.add(a['name'])
+        if tag == 'h1' and not self.h1:
+            self._in_h1 = True
+        if tag == 'pre' and 'mermaid' in (a.get('class') or '').split():
+            self.mermaid += 1
+        for k, v in a.items():
+            if k in ('href', 'src', 'data') and v is not None:
+                self.refs.append((tag, k, v))
+
+    def handle_endtag(self, tag):
+        if tag == 'h1':
+            self._in_h1 = False
+
+    def handle_data(self, data):
+        if self._in_h1:
+            self.h1 += data
+
+
+def read_pages(dist):
+    return {p: Page(p.read_text(encoding='utf-8')) for p in sorted(dist.rglob('*.html'))}
+
+
+def target_file(dist, page, href):
+    """href を dist の中のファイルに解く。サイトの外（base の外）は None、無ければ (None, 理由)。"""
+    url = '/' + (page.parent.relative_to(dist).as_posix() + '/' if page.parent != dist else '')
+    parts = urlsplit(urljoin(url, href))
+    path = unquote(parts.path)
+    if not path.startswith(BASE):
+        return None, 'base の外'
+    rel = path[len(BASE):]
+    f = dist / (rel + 'index.html' if rel.endswith('/') or rel == '' else rel)
+    return (f if f.is_file() else None), unquote(parts.fragment)
+
+
+def link_problems(dist, pages):
+    out = []
+    for page, p in pages.items():
+        name = page.relative_to(dist).as_posix()
+        for tag, attr, value in p.refs:
+            if tag == 'link' and value.startswith('data:'):
+                continue
+            if value.startswith('data:') or value.startswith('mailto:'):
+                continue
+            if EXTERNAL.match(value):
+                if (tag, attr) in LOAD_ATTRS:
+                    out.append(f'{name}: 外部の読み込み <{tag} {attr}={value[:60]}>')
+                continue
+            if value.startswith('#') or value == '':
+                frag = unquote(value[1:])
+                if frag and frag not in p.ids:
+                    out.append(f'{name}: ページ内のアンカー #{frag} が無い')
+                continue
+            f, frag = target_file(dist, page, value)
+            if f is None:
+                out.append(f'{name}: リンク切れ {value}')
+            elif frag and f.suffix == '.html' and frag not in pages[f].ids:
+                out.append(f'{name}: アンカー切れ {value}')
+    return out
+
+
+def external_style_problems(dist):
+    out = []
+    pat = re.compile(r'@import\s+(?:url\()?\s*[\'"]?(?:https?:)?//|url\(\s*[\'"]?(?:https?:)?//', re.I)
+    for f in dist.rglob('*'):
+        if f.suffix in ('.css', '.html', '.svg') and f.is_file():
+            text = f.read_text(encoding='utf-8')
+            if f.suffix == '.html':
+                text = ''.join(re.findall(r'<style[^>]*>(.*?)</style>', text, re.S))
+            out += [f'{f.relative_to(dist)}: 外部の CSS 読み込み {m.group(0)}' for m in pat.finditer(text)]
+    return out
+
+
+def path_problems(dist):
+    out = []
+    for f in dist.rglob('*'):
+        if f.is_file() and f.suffix in TEXT_SUFFIXES:
+            text = f.read_text(encoding='utf-8', errors='replace')
+            for needle in ('/home/', '/Users/', 'C:\\Users'):
+                if needle in text:
+                    out.append(f'{f.relative_to(dist)}: 絶対パス {needle}')
+    return out
+
+
+def plain(text):
+    """Markdown の H1 と HTML の H1 を比べるための正規化（装飾の記号を除き、空白を詰める）。"""
+    return re.sub(r'\s+', '', html.unescape(re.sub(r'[`*]', '', text)))
+
+
+def md_h1(path):
+    return re.search(r'(?m)^# (.+)$', path.read_text(encoding='utf-8')).group(1)
+
+
+def all_problems(dist):
+    pages = read_pages(dist)
+    return link_problems(dist, pages) + external_style_problems(dist) + path_problems(dist)
+
+
+class BuiltSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not (DIST / 'index.html').is_file():
+            raise AssertionError('site/dist が無い。先に mise run site:build（npm ci と astro build）')
+        cls.pages = read_pages(DIST)
+
+    def page(self, rel):
+        return self.pages[DIST / rel]
+
+    def test_thirty_six_chapters_with_the_same_h1_as_the_markdown(self):
+        chapters = sorted((ROOT / 'book/chapters').glob('*.md'))
+        self.assertEqual(len(chapters), 36)
+        for md in chapters:
+            p = self.page(f'chapters/{md.stem}/index.html')
+            self.assertEqual(plain(p.h1), plain(md_h1(md)), md.name)
+        self.assertEqual(len(list((DIST / 'chapters').glob('*/index.html'))), 36)
+
+    def test_every_exercise_front_page_and_the_toc(self):
+        for md in sorted((ROOT / 'book/exercises').glob('*.md')):
+            self.assertEqual(plain(self.page(f'exercises/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
+        for name in ('glossary', 'references'):
+            self.assertEqual(plain(self.page(f'{name}/index.html').h1), plain(md_h1(ROOT / f'book/{name}.md')))
+        hrefs = {v for _, _, v in self.page('index.html').refs}
+        for md in (ROOT / 'book/chapters').glob('*.md'):
+            self.assertIn(f'{BASE}chapters/{md.stem}/', hrefs, f'目次に {md.name} へのリンクが無い')
+        for md in (ROOT / 'book/exercises').glob('*.md'):
+            self.assertIn(f'{BASE}exercises/{md.stem}/', hrefs, f'目次に演習 {md.stem} へのリンクが無い')
+
+    def test_no_broken_internal_links_no_external_loads_no_absolute_paths(self):
+        self.assertEqual(all_problems(DIST), [])
+
+    def test_figures_and_data_are_on_the_site_and_the_explainer_links_are_rewritten(self):
+        self.assertTrue((DIST / 'book/figures/explainers/ch02-environment-split.html').is_file())
+        self.assertTrue((DIST / 'data/basics/basics.svg').is_file())
+        self.assertFalse(list((DIST / 'book/figures').rglob('*.src.html')))
+        self.assertNotRegex((DIST / 'book/figures/explainers/ch02-environment-split.html').read_text(encoding='utf-8'), r'href="\.\./\.\./(?:chapters|exercises)/[^"]*\.md"')
+
+    def test_mermaid_blocks_become_pre_and_use_the_local_script(self):
+        for md in sorted((ROOT / 'book/chapters').glob('*.md')):
+            n = len(re.findall(r'(?m)^```mermaid$', md.read_text(encoding='utf-8')))
+            p = self.page(f'chapters/{md.stem}/index.html')
+            self.assertEqual(p.mermaid, n, md.name)
+            self.assertEqual(sum(1 for t, a, v in p.refs if t == 'script' and v.endswith('assets/mermaid.min.js')), 1 if n else 0, md.name)
+        self.assertTrue((DIST / 'assets/mermaid.min.js').is_file())
+
+
+class Detection(unittest.TestCase):
+    """検査そのものが、壊れたサイトを落とすことの確認（合成した dist で）。"""
+
+    def make(self, files):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        for name, text in files.items():
+            (tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / name).write_text(text, encoding='utf-8')
+        return tmp
+
+    def test_clean_site_has_no_problems(self):
+        d = self.make({'index.html': '<h1 id="top">a</h1><a href="/b/#x">b</a><a href="https://e.example/">e</a><img src="/img.svg">',
+                       'b/index.html': '<h2 id="x">x</h2><a href="../">back</a>', 'img.svg': '<svg/>'})
+        self.assertEqual(all_problems(d), [])
+
+    def test_broken_link_anchor_and_image_are_found(self):
+        d = self.make({'index.html': '<a href="/nope/">n</a><a href="/b/#zz">z</a><img src="/missing.svg"><a href="#none">s</a>', 'b/index.html': '<h2 id="x">x</h2>'})
+        self.assertEqual(len(all_problems(d)), 4)
+
+    def test_external_loads_are_found_but_external_links_are_not(self):
+        d = self.make({'index.html': '<link rel="stylesheet" href="https://f.example/a.css"><script src="//c.example/x.js"></script>'
+                                     '<link rel="icon" href="data:image/svg+xml,x"><a href="https://ok.example/">ok</a>', 'x.css': '@import url("https://f.example/a.css");'})
+        self.assertEqual(len(all_problems(d)), 3)
+
+    def test_absolute_paths_are_found(self):
+        d = self.make({'index.html': '<p>/home/someone/x</p>', 'a.svg': '<text>C:\\Users\\x</text>'})
+        self.assertEqual(len(all_problems(d)), 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

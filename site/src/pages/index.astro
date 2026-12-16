@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { h1 } from '../lib/book';
+const base = import.meta.env.BASE_URL;
+const front = await getCollection('front');
+const toc = front.find((e) => e.id === 'index')!;
+const { Content } = await render(toc);
+const exercises = (await getCollection('exercises')).sort((a, b) => a.id.localeCompare(b.id));
+---
+<Base title="学習目次">
+  <article><Content /></article>
+  <section>
+    <h2>演習</h2>
+    <p>章ごとの演習です。各章の末尾からも行けます。</p>
+    <ul class="exercise-list">
+      {exercises.map((e) => <li><a href={`${base}exercises/${e.id}/`}>{h1(e)}</a></li>)}
+    </ul>
+  </section>
+</Base>

@@ -11,7 +11,7 @@ from markdown_it import MarkdownIt
 from build_slides import slug  # one heading-to-fragment rule for generator and checker
 
 KEYS = set('id name category implementation_language purpose official_url repository_url documentation_url license version_checked checked_at maintenance_status msl_version supported_tools dependencies fmi_support_evidence strengths limitations first_example sources verification_status'.split())
-SKIP = {'.git', '.git-worktree', '.venv', '.venv-browser', '.venv-marimo', '__pycache__', 'cache', 'node_modules', '.explainers-out', 'target', 'handoff', 'research-evidence'}
+SKIP = {'.git', '.git-worktree', '.venv', '.venv-browser', '.venv-marimo', '__pycache__', 'cache', 'node_modules', 'dist', '.explainers-out', 'target', 'handoff', 'research-evidence'}
 
 class HTML(HTMLParser):
     def __init__(self):
