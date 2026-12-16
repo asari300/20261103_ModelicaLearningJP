@@ -1,0 +1,4 @@
+rtol,atol,accepted_steps,rejected_steps,f_evaluations,max_error_v
+0.001,1e-06,18,2,121,0.0005187
+1e-06,1e-09,62,4,397,2.959e-07
+1e-09,1e-12,240,6,1477,2.468e-10

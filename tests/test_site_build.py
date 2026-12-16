@@ -189,7 +189,8 @@ class BuiltSite(unittest.TestCase):
         for md in found:
             self.assertEqual(plain(self.page(f'deep-dive/solvers/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         built = sorted(p.relative_to(DIST).as_posix() for p in (DIST / 'deep-dive').rglob('index.html'))
-        self.assertEqual(len(built), 2 + len(found), built)          # README、入口、各ページ。雛形（_TEMPLATE.md）は出さない
+        solvers_built = [b for b in built if '/optimization/' not in b]
+        self.assertEqual(len(solvers_built), 2 + len(found), built)          # README、入口、各ページ。雛形（_TEMPLATE.md）は出さない
         index_hrefs = {v for _, _, v in self.page('deep-dive/solvers/index.html').refs}
         for md in found:
             self.assertIn(f'{BASE}deep-dive/solvers/{md.stem}/', index_hrefs, f'入口に {md.name} へのリンクが無い')
@@ -199,6 +200,17 @@ class BuiltSite(unittest.TestCase):
         # 出典のリンクと図は、章と同じ書き換えで効く（画像はサイトのパス、src/ は文字だけ）
         page = self.page('deep-dive/solvers/l1-4-order-accuracy/index.html')
         self.assertIn(f'{BASE}data/solvers/order_slopes.svg', {v for _, _, v in page.refs})
+
+    def test_optimization_deep_dive_entry_is_built_and_lists_only_existing_pages(self):
+        deep = ROOT / 'book/deep-dive/optimization'
+        self.assertEqual(plain(self.page('deep-dive/optimization/index.html').h1), plain(md_h1(deep / 'index.md')))
+        found = sorted(deep.glob('l[123]-*.md'))
+        self.assertGreaterEqual(len(found), 4)
+        hrefs = {v for _, _, v in self.page('deep-dive/optimization/index.html').refs}
+        for md in found:
+            self.assertIn(f'{BASE}deep-dive/optimization/{md.stem}/', hrefs, f'入口に {md.name} へのリンクが無い')
+            self.assertTrue((DIST / f'deep-dive/optimization/{md.stem}/index.html').is_file(), md.name)
+        self.assertIn(f'{BASE}deep-dive/optimization/', {v for _, _, v in self.page('index.html').refs}, '目次から最適化の入口へ行けない')
 
     def test_no_broken_internal_links_no_external_loads_no_absolute_paths(self):
         self.assertEqual(all_problems(DIST), [])

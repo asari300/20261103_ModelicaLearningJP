@@ -47,6 +47,16 @@ DOPRI5 = Table('Dormand-Prince 5(4)', [F(0), F(1, 5), F(3, 10), F(4, 5), F(8, 9)
                [F(5179, 57600), F(0), F(7571, 16695), F(393, 640), F(-92097, 339200), F(187, 2100), F(1, 40)])
 TABLES = (EULER, HEUN, RK4, DOPRI5)
 
+# S125 (L2-1, L2-3): the other 2-stage 2nd-order explicit methods, and three implicit tables (A is not strictly lower triangular).
+# Kept out of TABLES, whose four members the S123 checks and CSV rows are about.  step() and integrate() are for explicit tables only.
+MIDPOINT = Table('Midpoint', [F(0), F(1, 2)], _lower([[], [F(1, 2)]], 2), [F(0), F(1)])
+RALSTON = Table('Ralston', [F(0), F(2, 3)], _lower([[], [F(2, 3)]], 2), [F(1, 4), F(3, 4)])
+FAMILY2 = (MIDPOINT, HEUN, RALSTON)
+BACKWARD_EULER = Table('Backward Euler', [F(1)], [[F(1)]], [F(1)])
+TRAPEZOID = Table('Trapezoid', [F(0), F(1)], [[F(0), F(0)], [F(1, 2), F(1, 2)]], [F(1, 2), F(1, 2)])
+IMPLICIT_MIDPOINT = Table('Implicit midpoint', [F(1, 2)], [[F(1, 2)]], [F(1)])
+IMPLICIT = (BACKWARD_EULER, TRAPEZOID, IMPLICIT_MIDPOINT)
+
 
 def step(table, f, t, y, h):
     """One explicit RK step for a scalar y' = f(t, y), in floating point."""

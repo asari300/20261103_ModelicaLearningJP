@@ -1,0 +1,6 @@
+parameter,unit,low,high,mu_star_energy_kwh,sigma_energy_kwh,mu_star_deviation_kh,sigma_deviation_kh
+R,K/kW,2.0,5.0,20.037,12.834,105.195,72.302
+cap,kW,4.0,8.0,8.204,9.803,53.087,54.938
+setpoint,degC,19.0,23.0,5.418,4.196,48.847,39.903
+cop,-,2.0,4.0,22.059,6.231,0.000,0.000
+capacity,kWh/K,2.0,4.0,0.688,0.688,6.898,8.479
