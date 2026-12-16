@@ -25,7 +25,7 @@ FMI 3.0.2 は、混在系の ODE ソルバーに、不連続を厳密に見つ�
 
 OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました（2026-12-16、手元）。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」になります [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、イベントでの再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
 
-ThermalPlant の ME で、Euler の最大差は S131 の CS の Euler と同じ値でした（同じ前進 Euler）。
+ThermalPlant の ME で、Euler の最大誤差は S131 の CS の Euler と同じ値でした（同じ前進 Euler）。
 
 | 刻み・出力間隔 s | ME + FMPy の Euler | CS の Euler の FMU |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ ThermalPlant の ME で、Euler の最大差は S131 の CS の Euler と同じ�
 
 `step_size` を出力間隔より小さくしても、`relative_tolerance` を替えても、Euler の結果は変わりませんでした。
 
-| Euler の設定（出力間隔 10 s） | 最大差 K |
+| Euler の設定（出力間隔 10 s） | 最大誤差 K |
 | --- | --- |
 | step_size 1 s、output_interval 10 s | 0.9601 |
 | step_size 0.1 s、output_interval 10 s | 0.9601 |
@@ -118,9 +118,9 @@ python3 src/Python/figures/fig_solver_fmu_types.py                    # CSV か�
 python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 ```
 
-![ME と CS の CVode の許容誤差と最大差（log10）](../../../data/solver-fmu-types/tolerance_me_vs_cs.svg)
+![ME と CS の CVode の許容誤差と最大誤差（log10）](../../../data/solver-fmu-types/tolerance_me_vs_cs.svg)
 
-図は、許容誤差と最大差の log10 で、ME の線は下がり、CS の線は水平です。値は [`data/solver-fmu-types/`](../../../data/solver-fmu-types/me_error.csv) にあります。
+図は、許容誤差と最大誤差の log10 で、ME の線は下がり、CS の線は水平です。値は [`data/solver-fmu-types/`](../../../data/solver-fmu-types/me_error.csv) にあります。
 
 ## よくある誤り
 

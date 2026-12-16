@@ -65,7 +65,7 @@ OpenModelica 1.27 の手引きは、この区別を旗の名前に反映して�
 | A 安定・L 安定 | A-stable / L-stable | 左半平面すべてで安定・さらに無限遠で倍率が 0 | [L2-3](l2-3-stability-regions.md) |
 | 剛性 | stiffness | 安定性が刻みを縛る状況 | [L1-5](l1-5-stiffness.md) |
 | 1 段法・多段法 | one-step / multistep method | 前の 1 点だけ使う・過去の複数点を使う | [L2-4](l2-4-multistep.md) |
-| Jacobian | Jacobian | 右辺の各変数による偏微分の行列 | [L2-5](l2-5-implicit-newton.md) |
+| ヤコビアン | Jacobian | 右辺の各変数による偏微分の行列 | [L2-5](l2-5-implicit-newton.md) |
 | index | (differentiation) index | DAE を ODE に直すのに要る微分の回数 | [L1-2](l1-2-model-to-solver.md) |
 | イベント・ゼロ交差 | event / zero crossing | 条件が切り替わる時刻・その検出 | [L1-7](l1-7-dae-events.md) |
 | 整合な初期値 | consistent initial values | 拘束をすべて満たす開始時の値 | [L2-6](l2-6-dae-math.md) |
