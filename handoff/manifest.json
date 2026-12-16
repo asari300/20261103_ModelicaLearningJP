@@ -1,6 +1,6 @@
 {
-  "git_base": "f22fee022625141729ad4b37e3619b530b50a4da",
-  "created_utc": "2026-12-16T12:12:36.817332+00:00",
+  "git_base": "d8280e02c26d1b5a8d268a01d2be07854a0c2538",
+  "created_utc": "2026-12-16T12:19:41.495115+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -314,8 +314,8 @@
     },
     {
       "path": "book/chapters/05-numerics.md",
-      "size": 14788,
-      "sha256": "96afe6a0697b8e75ee0c3359e5e25e9040c2fdfd2b550f74d2f0bee92cee9277"
+      "size": 14741,
+      "sha256": "73e71988eeb19060b31fdca326c645f762d8a7a79996c3dc8a944580ab4d3050"
     },
     {
       "path": "book/chapters/06-design.md",
@@ -1464,8 +1464,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 53988,
-      "sha256": "979acad1438bd267bfe91c3237680eb3817548a967966c8c0a90a19a70e06a8e"
+      "size": 54040,
+      "sha256": "714323901084e82e594c3b7bc4239ca91c9133fa14c0e77caaf49b271c7ebde2"
     },
     {
       "path": "book/start/browser.md",
@@ -2624,8 +2624,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 131936,
-      "sha256": "6d24bcfcfd07ab660330cffee3f5a754f7b910a31b9e2ca561a05db6fe099be3"
+      "size": 132676,
+      "sha256": "08368e9ae096fcd6c49d3b25147ad470b850559b666261a52943f804687d32c1"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2819,8 +2819,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 221902,
-      "sha256": "2dd6017554283d6d8971e37abbecf372c4507c56bd3cc7d4ec8ae6a6cb45e46a"
+      "size": 222457,
+      "sha256": "b6b52560e6f09e15a0c0066124a12add679efdcf6eb723cd1f76edd2bd504104"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -2864,8 +2864,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 93633,
-      "sha256": "01781c240ad8b7fc1c1d09e29861878c708d921a460a141711f87ce7c0804be7"
+      "size": 94407,
+      "sha256": "bf6934d68cd440f8a4ccf2af8ac3842488f68022e4599500b78cf40130a0742e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -4123,6 +4123,16 @@
       "sha256": "145de5b24130795fde94c6040382289bc78c5dd17ab21a09eafbd386010905d8"
     },
     {
+      "path": "doc/sessions/S130-ch05-solver-default/slides.html",
+      "size": 3102,
+      "sha256": "cdfe6922c6180d4abdadd150cfa4558f72fa7cddee31cfbe35a382c467f09bdb"
+    },
+    {
+      "path": "doc/sessions/S130-ch05-solver-default/\u89e3\u8aac\u66f8.md",
+      "size": 5565,
+      "sha256": "f2f33cac139d35bf9e2973153a200c77b4e73c79b58dc6e19faa8d2d889bab4e"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -5038,6 +5048,11 @@
       "sha256": "0dc71aa095c324ae8c636a3ce645c4b39acce44a98e2bd8092b09a1960d8376d"
     },
     {
+      "path": "log/work/2026-12-16-s130-ch05-solver-default.md",
+      "size": 4173,
+      "sha256": "6a845e589cb8e25e2962f20cb3822e2be9696fc2140f5e2a4ced4c9fe530424c"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -5294,8 +5309,8 @@
     },
     {
       "path": "slides/chapters/05-numerics.html",
-      "size": 23828,
-      "sha256": "ea6114d68aa5f647ca40483607e98fc0194c06bef9027cfa39cf7b0fbbabf8b9"
+      "size": 23781,
+      "sha256": "a089cb8c67b0623003393c2b2449758b0c054b220afa4a5a1bff1f49e819e04b"
     },
     {
       "path": "slides/chapters/06-design.html",
