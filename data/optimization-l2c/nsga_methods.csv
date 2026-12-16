@@ -1,0 +1,6 @@
+method,evaluations,designs_shown,hv_share_final_median,hv_share_final_min,hv_share_final_max,hv_share_all_designs_median
+grid,14641,3300,1.0000,,,
+L1-7,17,15,0.8424,,,
+weighted_sum,1200,12,0.5009,0.1884,0.7036,0.9518
+epsilon,1200,12,0.8836,0.8347,0.9330,0.9884
+nsga2,1200,40,0.9714,0.9657,0.9751,0.9982

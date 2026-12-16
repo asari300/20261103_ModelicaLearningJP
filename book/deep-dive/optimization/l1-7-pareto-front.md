@@ -115,7 +115,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 次のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 関連: [L1-9 多ステップの MPC](l1-9-multistep-mpc.md)（`w` を持つ計画器の本体）
 - 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)
-- 準備中: L2-8「多目的最適化（NSGA-II）」
+- 次の段: [L2-8 多目的最適化（NSGA-II）](l2-8-nsga2.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

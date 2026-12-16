@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S142 最適化 L2（ベイズ・ガウス過程・NSGA-II） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S142 最適化 L2">
+
+<section class="slide" id="S01">
+  <span class="tag">S142 · 2026-12-17 · 掘り下げ資料</span>
+  <h1>最適化の掘り下げ資料 L2: ベイズ・ガウス過程・NSGA-II</h1>
+  <p class="lead">標準ライブラリだけの Python で、手法の中身を数字で確かめた</p>
+  <div class="big">評価回数 1200 で、前線の面積は NSGA-II が <b>97.1 %</b>、重み付き和の提示は <b>50.1 %</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L2-5: 最尤と MAP、線形ガウスの事後分布、Metropolis 法の自作と診断</li>
+    <li>L2-6: ガウス過程回帰と期待改善量で、評価が高いときの探索を他の方法と比べる</li>
+    <li>L2-8: NSGA-II の部品を自作し、重み付き和・ε 制約法と評価回数をそろえて比べる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>実験の数字</h1>
+  <table>
+    <tr><th>ページ</th><th>結果</th></tr>
+    <tr><td>L2-5</td><td>窓 3600 s で、等方の提案は有効標本数 3〜44、共分散の形にそろえた提案は 222 と 442。R̂ は 1.002・1.001</td></tr>
+    <tr><td>L2-5</td><td>90 % 信用区間が真値を含んだ回数は G で 51 / 60、C で 50 / 60。同定できない向きの標準偏差は事前分布と同じ 0.99</td></tr>
+    <tr><td>L2-6</td><td>部屋の 2 変数で 36 回の後、EI の中央値 2.3 円は乱択の 7.1 円の約 3 分の 1。ただし Nelder–Mead 法は 0.5 円で勝つ</td></tr>
+    <tr><td>L2-6</td><td>Rosenbrock で EI / 乱択は 0.09、0.32、1.08（2・4・8 変数）。ℓ = 0.05 の最悪は 209.3 円</td></tr>
+    <tr><td>L2-8</td><td>面積は NSGA-II 97.1 %、ε 制約法 88.4 %、重み付き和 50.1 %。凸包より上の設計は 98.4 %</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="自作のコードから CSV、ページと試験への流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">bayes・gpbo・nsga2</text>
+    <line class="svg-line" x1="230" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">CSV</text>
+    <line class="svg-line" x1="500" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">ページと試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_optimization_l2c.py
+python3 -m unittest tests/test_optimization_experiments_l2c.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">新しいページ</span></div>
+    <div class="kpi"><span class="n">31</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>L2-5 の事前分布の中心は、真値から外れた値（G で 60）。短い窓で事後平均が中央値で悪くなった</li>
+    <li>L2-6 はベイズ最適化が Nelder–Mead 法に勝たなかった結果をそのまま書いた</li>
+    <li>L2-8 は ε 制約法が NSGA-II に近い。個体数を変える実験はしていない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

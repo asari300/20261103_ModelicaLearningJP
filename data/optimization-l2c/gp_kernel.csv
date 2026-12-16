@@ -1,0 +1,5 @@
+length_scale,condition_number,cholesky_vs_qr
+0.05,2.3e+00,< 1e-15
+0.2,4.3e+02,< 1e-14
+0.8,1.4e+07,< 1e-10
+2.0,1.9e+07,< 1e-09
