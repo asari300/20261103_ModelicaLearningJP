@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Best value so far against the number of runs, room with two weights</title>
+<desc>Median over 16 seeds of J minus its least value (log10, floored at -1.3), against the number of model runs 1 to 36, for random search, Nelder-Mead, differential evolution and Bayesian optimization with expected improvement. Nelder-Mead ends lowest; Bayesian optimization leads random search and differential evolution; the Bayesian curve stops at the floor of its 400 candidates.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="319.01" x2="698" y2="319.01" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="323.01" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="275.54" x2="698" y2="275.54" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="279.54" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.5</text>
+<line x1="78" y1="232.07" x2="698" y2="232.07" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="236.07" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="188.60" x2="698" y2="188.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="192.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.5</text>
+<line x1="78" y1="145.13" x2="698" y2="145.13" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="149.13" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2.0</text>
+<line x1="78" y1="101.66" x2="698" y2="101.66" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="105.66" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2.5</text>
+<line x1="78" y1="58.19" x2="698" y2="58.19" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.19" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3.0</text>
+<line x1="243.22" y1="354" x2="243.22" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="243.22" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="413.55" y1="354" x2="413.55" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="413.55" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="583.88" y1="354" x2="583.88" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="583.88" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 106.96,149.72 123.99,178.54 141.02,180.32 158.05,181.95 175.09,182.76 192.12,183.51 209.15,190.33 226.19,190.33 243.22,198.27 260.25,202.07 277.29,205.35 294.32,219.47 311.35,219.47 328.38,219.47 345.42,219.47 362.45,219.47 379.48,219.47 396.52,219.47 413.55,225.85 430.58,225.85 447.62,225.85 464.65,225.85 481.68,225.85 498.71,230.15 515.75,230.15 532.78,230.44 549.81,234.85 566.85,236.76 583.88,236.76 600.91,236.76 617.95,241.04 634.98,241.04 652.01,241.04 669.04,241.04 686.08,244.84" fill="none" stroke="#6b7785" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,68.96 106.96,68.96 123.99,68.96 141.02,83.56 158.05,140.05 175.09,191.66 192.12,204.17 209.15,206.25 226.19,208.20 243.22,208.20 260.25,213.46 277.29,223.46 294.32,223.46 311.35,227.37 328.38,240.08 345.42,241.35 362.45,243.05 379.48,245.54 396.52,245.54 413.55,245.54 430.58,245.65 447.62,247.05 464.65,247.05 481.68,261.56 498.71,264.76 515.75,274.60 532.78,274.60 549.81,274.77 566.85,274.77 583.88,275.02 600.91,278.52 617.95,278.52 634.98,316.28 652.01,322.80 669.04,322.80 686.08,343.04" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,68.96 106.96,149.72 123.99,178.54 141.02,180.32 158.05,181.95 175.09,182.76 192.12,183.51 209.15,190.33 226.19,190.33 243.22,198.27 260.25,198.27 277.29,198.27 294.32,198.27 311.35,206.46 328.38,220.51 345.42,220.51 362.45,225.32 379.48,233.78 396.52,233.78 413.55,242.64 430.58,243.60 447.62,243.81 464.65,243.81 481.68,243.81 498.71,243.81 515.75,243.81 532.78,244.49 549.81,244.49 566.85,244.49 583.88,244.49 600.91,244.49 617.95,244.49 634.98,244.49 652.01,244.49 669.04,244.49 686.08,244.49" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<polyline points="89.92,75.41 106.96,114.21 123.99,114.21 141.02,182.32 158.05,184.03 175.09,205.51 192.12,208.30 209.15,216.10 226.19,216.10 243.22,216.10 260.25,216.10 277.29,221.50 294.32,229.55 311.35,229.55 328.38,236.28 345.42,237.58 362.45,237.58 379.48,237.58 396.52,238.72 413.55,238.72 430.58,238.72 447.62,243.90 464.65,243.90 481.68,243.90 498.71,243.90 515.75,249.90 532.78,249.90 549.81,249.90 566.85,263.39 583.88,263.39 600.91,263.39 617.95,263.39 634.98,273.56 652.01,273.56 669.04,287.53 686.08,287.53" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#6b7785" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">random</text>
+<line x1="154" y1="24" x2="172" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="178" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Nelder-Mead</text>
+<line x1="265" y1="24" x2="283" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="289" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">differential evolution</text>
+<line x1="453" y1="24" x2="471" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="477" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Bayesian (EI)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">number of model runs</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of (best J - least J)</text>
+</svg>

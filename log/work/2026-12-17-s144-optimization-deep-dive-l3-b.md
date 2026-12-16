@@ -48,6 +48,14 @@
 
 未実行: GitHub Actions、`tunable` の FMU、FMI 3.0 の FMU、OMPython・OMSens・OMSysIdent・OMOptim・BOPTEST・GenOpt。
 
+## main の取り込み（e5fb517）
+
+- 衝突は 7 件。`book/references.md` と `doc/research/sources-book.json` は main を土台に [660]〜[676] の 17 件を足し直した（件数の表は 本文 239・一部 22・要旨 160・未取得 2・不明 4・合計 427、番号のある出典 425、欠番の行は `…[606]〜[624]・[644]〜[659]・[677] 以降`、範囲の行に `[660]〜[676]`）。`book/glossary.md` は S142 の節の後に S144 の節。`doc/sessions/README.md`・`doc/plan/rebuild.md` は S144 の後に S145。`tests/test_deep_dive_shape.py` のページ一覧は main の 25 ページの形に L3-2・L3-5・L3-8 を足した。`handoff/manifest.json` は main 側を採って作り直した。
+- `l2-5-bayes.md` の「準備中: L3-5」をリンクに直した（3946 → 3945 字）。
+- 最適化の 25 ページで 4000 字を超えるのは L1-4（4142、元から）だけ。
+- 取り込み後の検査: core `validate_all.py` PASS=706 FAIL=0 SKIP=0（246 秒）、`build_figures.py --check` 38 モジュール 362 ファイル 差 0・誤り 0、`validate_repository.py` 0 件、`check_docs` 文書 583 件・切れ 0、`test_references_status` 7 件 OK、`mise run site:check` 14 件 OK（ビルド 129 ページ）。
+- OMOptim の `archived: true`・`pushed_at: 2026-12-07` は API の応答のとおり（最後のコミットは README に非推奨の注を足したもので、同じ時刻）。
+
 ## 残したこと
 
 - `tunable` のパラメータを持つ FMU での取り直し。BOPTEST の API と GenOpt の実行。

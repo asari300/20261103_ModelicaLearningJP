@@ -1,0 +1,52 @@
+problem,method,tool,condition,cost_kind,cost,max_error,switches,source
+rc,Euler,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.00390625 s,f 評価,1280,0.0007197,,solvers/work_for_error.csv、order_slopes.csv
+rc,Heun,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.0625 s,f 評価,160,0.0002511,,solvers/work_for_error.csv、order_slopes.csv
+rc,RK4,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.5 s,f 評価,40,0.0002914,,solvers/work_for_error.csv、order_slopes.csv
+rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 0.001、atol 1e-06,f 評価,121,0.0005187,,solvers/adaptive_tolerance.csv
+rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 1e-06、atol 1e-09,f 評価,397,2.959e-07,,solvers/adaptive_tolerance.csv
+rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 1e-09、atol 1e-12,f 評価,1477,2.468e-10,,solvers/adaptive_tolerance.csv
+rc,dassl,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,90,2.719e-06,,solver-om/methods.csv
+rc,ida,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,90,2.719e-06,,solver-om/methods.csv
+rc,cvode,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,511,8.957e-07,,solver-om/methods.csv
+rc,gbode,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,198,2.074e-07,,solver-om/methods.csv
+rc,euler,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,500,0.001847,,solver-om/methods.csv
+rc,rungekutta,omc 1.27.2,tolerance 1e-6、500 区間,f 評価,2500,3.091e-11,,solver-om/methods.csv
+rc,bdf（auto と同じ出力）,Rumoca 0.10.4,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,2.52e-06,,solver-rumoca/runs.csv
+rc,rk-like,Rumoca 0.10.4,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,3.537e-07,,solver-rumoca/runs.csv
+rc,velimplicit,Rumoca 0.10.4,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,0.0001839,,solver-rumoca/runs.csv
+stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.02 s,歩数,250,0.001824,,solvers/two_mode.csv
+stiff,前進 Euler（陽）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0025 s,歩数,2000,発散（36 歩目）,,solvers/two_mode.csv
+stiff,前進 Euler（陽）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0016 s,歩数,3125,0.0001472,,solvers/two_mode.csv
+stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0016 s,歩数,3125,0.0001471,,solvers/two_mode.csv
+stiff,RK4（陽）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）1040400、（三重対角）1040400,f 評価,3468,1.064e-13,,solvers/explicit_vs_implicit.csv
+stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）1880900、（三重対角）131306,f 評価,292,0.0009426,,solvers/explicit_vs_implicit.csv
+stiff,BDF2（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）793800、（三重対角）11172,f 評価,24,0.0008012,,solvers/explicit_vs_implicit.csv
+stiff,dassl,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,202,1.899e-06,,solver-om/methods.csv
+stiff,ida,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,202,1.899e-06,,solver-om/methods.csv
+stiff,cvode,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,607,5.523e-07,,solver-om/methods.csv
+stiff,gbode,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,414,1.607e-07,,solver-om/methods.csv
+stiff,euler,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,500,inf,,solver-om/methods.csv
+stiff,rungekutta,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,2500,inf,,solver-om/methods.csv
+stiff,bdf,Rumoca 0.10.4、Stiff2,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,1.283e-06,,solver-rumoca/runs.csv
+stiff,rk-like,Rumoca 0.10.4、Stiff2,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,1.855e-06,,solver-rumoca/runs.csv
+stiff,velimplicit,Rumoca 0.10.4、Stiff2,許容誤差の既定 1e-6、--dt 0.01,数えていない,—,0.0009271,,solver-rumoca/runs.csv
+event,RK4（固定刻み）、切替が歩の中,Python（標準ライブラリ、手元）、ヒーター,刻み 0.0625 s、48 歩,f 評価,192,0.004465,,solvers/heater_fixed.csv
+event,RK4（固定刻み）、切替で歩を切る,Python（標準ライブラリ、手元）、ヒーター,刻み 0.0625 s、48 歩,歩数,48,4.811e-08,,solvers/heater_fixed.csv
+event,Dormand-Prince 5(4)、切替を無視,Python（標準ライブラリ、手元）、ヒーター,可変刻み rtol 1e-06,f 評価,223,1.73e-06,,solvers/heater_adaptive.csv
+event,Dormand-Prince 5(4)、切替で止めて再開,Python（標準ライブラリ、手元）、ヒーター,可変刻み rtol 1e-06,f 評価,98,3.992e-08,,solvers/heater_adaptive.csv
+event,dassl,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,2329,0.0122,127,solver-om/methods.csv
+event,ida,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,2405,0.01219,127,solver-om/methods.csv
+event,cvode,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,3075,0.04011,127,solver-om/methods.csv
+event,gbode,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,5107,1.555e-05,127,solver-om/methods.csv
+event,euler,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,99212,0.9992,128,solver-om/methods.csv
+event,rungekutta,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,491185,0.04945,127,solver-om/methods.csv
+event,dassl（`-noRootFinding`）,omc 1.27.2、RoomControl,tolerance 1e-6、500 区間,f 評価,3642,0.03754,—,solver-om/flags.csv
+event,bdf（auto と同じ出力）,Rumoca 0.10.4、RoomControl,許容誤差の既定 1e-6、--dt 60,数えていない,—,0.0002786,127,solver-rumoca/runs.csv
+event,rk-like,Rumoca 0.10.4、RoomControl,許容誤差の既定 1e-6、--dt 60,数えていない,—,2.169e-05,127,solver-rumoca/runs.csv
+event,velimplicit,Rumoca 0.10.4、RoomControl,許容誤差の既定 1e-6、--dt 60,数えていない,—,6.64e-06,127,solver-rumoca/runs.csv
+event,FMPy の CVode,FMPy 0.3.26（ME の FMU）,出力間隔 60 s,数えていない,—,—,68,solver-fmu-types/me_events.csv
+event,FMPy の CVode,FMPy 0.3.26（ME の FMU）,出力間隔 60 s、relative_tolerance 1e-8,数えていない,—,—,106,solver-fmu-types/me_events.csv
+event,FMPy の Euler,FMPy 0.3.26（ME の FMU）,出力間隔 1 s,数えていない,—,—,127,solver-fmu-types/me_events.csv
+event,FMPy の CVode,FMPy 0.3.32（ME の FMU）,既定（毎回初期化し直す）,数えていない,—,—,127,solver-borrow/cvode_events.csv
+event,自作の RK4、イベントの処理なし,自作の積分器（Python）＋ ME の FMU,刻み 10 s,数えていない,—,—,0,solver-borrow/events_borrow.csv
+event,自作の RK4、刻みの終わりで事象指標を見る,自作の積分器（Python）＋ ME の FMU,刻み 1 s,数えていない,—,—,127,solver-borrow/events_borrow.csv

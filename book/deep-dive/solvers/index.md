@@ -8,6 +8,7 @@
 
 | 知りたいこと | 読むページ |
 | --- | --- |
+| 自分のモデルに、どの方法を選ぶか。うまくいかない症状から、原因をたどるには | [L1-8 ソルバーの選び方（早見）](l1-8-choosing.md) |
 | 刻みを大きくすると、値が符号を変えながら増えるのはなぜか | [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)、[L1-5 剛性とは](l1-5-stiffness.md) |
 | ソルバーまわりの言葉（次数・剛性・index・安定）の意味。モデルから結果までの流れ | [L1-1 用語と全体の地図](l1-1-glossary-map.md) |
 | Modelica のモデルは、どんな形でソルバーに渡るか。仕様は何を決めているか | [L1-2 Modelica のモデルとソルバーの受け取る形](l1-2-model-to-solver.md) |
@@ -19,7 +20,8 @@
 | ode45・RK45 の中身（Dormand–Prince、誤差の見積もり、採用と棄却） | [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md) |
 | 安定領域、A 安定・L 安定とは。陽的な方法はなぜ剛い問題に向かないか | [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md) |
 | 許容誤差（tolerance）を変えると何が変わるか | [L1-6 刻み制御と許容誤差](l1-6-step-control.md)、[L2-2](l2-2-dormand-prince.md)（実験の節） |
-| DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、[L2-4 多段法](l2-4-multistep.md)（BDF と Adams、次数）、L2-8（準備中） |
+| 方法ごとの特性（陽・陰、次数、安定領域、費用）を 1 枚で比べたい。同じ方法が道具ごとにどの名前か | [L2-8 比較表](l2-8-comparison.md) |
+| DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、[L2-4 多段法](l2-4-multistep.md)（BDF と Adams、次数）、[L2-8 比較表](l2-8-comparison.md) |
 | 不連続（イベント）や代数ループがあると、ソルバーに何が起きるか | [L1-7 DAE とイベントの入口](l1-7-dae-events.md) |
 | index とは何か。Pantelides の算法。振り子の拘束がずれていくのはなぜか | [L2-6 DAE の数学](l2-6-dae-math.md) |
 | 推奨されないソルバーとその理由。公式の助言と、この教材の実験の対応 | [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md) |
@@ -27,6 +29,8 @@
 | OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
 | FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 | Rumoca では何を選べるか | [L3-4](l3-4-rumoca-solvers.md) |
+| Dymola・Wolfram・Modelon・MapleSim・Simulink は、どんなソルバーを挙げているか（公式の公開文書だけ。未実行） | [L3-2](l3-2-other-tools.md) |
+| SUNDIALS・SciPy・Julia・Fortran のコードは、いまのツールのどこにあるか | [L3-3](l3-3-libraries.md) |
 | ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
 | FMU をつなぐ側は何をするか。連成の刻みを大きくすると、なぜ発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
 | CFD・構造・回路・建物のエネルギー計算で、「ソルバー」は何を指すか。OpenFOAM の `ddtSchemes` と `solvers` | [L3-8](l3-8-solver-in-other-cae.md) |
@@ -34,7 +38,7 @@
 
 ## 段とページの一覧
 
-段は、読み手の前提で分けています。L1 は微積分の初歩、L2 は線形代数と微積分、L3 は L1 とツールの経験です。「状態」が「準備中」のページは、まだ書いていないのでリンクしません。
+段は、読み手の前提で分けています。L1 は微積分の初歩、L2 は線形代数と微積分、L3 は L1 とツールの経験です。25 ページがそろっています。「状態」の列は、書いたページを「あり」とします。
 
 ### L1 もう少し詳しく（8 ページ）
 
@@ -47,7 +51,7 @@
 | L1-5 | [剛性（stiff）とは](l1-5-stiffness.md) | 安定性が刻みを縛る。固有値 -1 と -1000 の系。見分け方 | あり |
 | L1-6 | [刻み制御と許容誤差](l1-6-step-control.md) | 固定刻みと可変刻み。`tolerance` は局所誤差の物差し | あり |
 | L1-7 | [DAE とイベントの入口](l1-7-dae-events.md) | 代数ループ、拘束、`when` とゼロ交差 | あり |
-| L1-8 | ソルバーの選び方（早見） | 剛いか、イベントは、index は、規模は、で選ぶ | 準備中 |
+| L1-8 | [ソルバーの選び方（早見）](l1-8-choosing.md) | 問いの順（イベント、剛さ、DAE、精度と速さ、実時間、FMU、連成）の流れ図と、症状から引く表 | あり |
 
 ### L2 アルゴリズムの中身（8 ページ）
 
@@ -60,15 +64,15 @@
 | L2-5 | [陰解法の中身: Newton・Jacobian・線形ソルバー](l2-5-implicit-newton.md) | 非線形方程式の反復、Jacobian、密・疎・Krylov | あり |
 | L2-6 | [DAE の数学](l2-6-dae-math.md) | index、Pantelides の算法、整合な初期値、拘束のドリフト | あり |
 | L2-7 | [「推奨されない」の根拠](l2-7-not-recommended.md) | 公式の助言・教科書の一般論・実験の 3 区分。早見表 | あり |
-| L2-8 | 特性・アルゴリズム・実装の比較表 | 方法を行、性質を列にした 1 枚 | 準備中 |
+| L2-8 | [特性・アルゴリズム・実装の比較表](l2-8-comparison.md) | 方法を行、特性を列にした表、道具ごとの名前の対応、同じ問題の数字の横並び | あり |
 
 ### L3 実装・仕様・ツール別（9 ページ）
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
 | L3-1 | [OpenModelica のソルバー](l3-1-openmodelica-solvers.md) | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | あり |
-| L3-2 | 他の Modelica ツールと商用ツール | 公式の言い方だけを並べる | 準備中 |
-| L3-3 | Python・Julia・C/Fortran のライブラリ | SciPy、SUNDIALS、ODEPACK、DifferentialEquations.jl | 準備中 |
+| L3-2 | [ほかのツールのソルバー](l3-2-other-tools.md) | Dymola・Wolfram・Modelon・MapleSim・Simulink の公式の言い方だけを並べる | あり |
+| L3-3 | [ライブラリのソルバー](l3-3-libraries.md) | SUNDIALS、SciPy、Julia、ODEPACK などの Fortran と、自作の実装との対応 | あり |
 | L3-4 | [Rumoca のソルバー](l3-4-rumoca-solvers.md) | `auto`・`bdf`・`rk-like`、`--dt` の意味、許容誤差、イベントと DAE | あり |
 | L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
 | L3-6 | [他の FMU 形式とソルバー](l3-6-other-fmu-types.md) | ME は取り込み側が積分、FMI 3.0 の CS の追加、SE とスケジューラ | あり |
