@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Hypervolume share of the NSGA-II front against the number of runs</title>
+<desc>Percent of the reference front hypervolume dominated by the non-dominated members of the NSGA-II population, median and minimum over 16 seeds, against 40 to 1200 model runs; it rises from about 89 percent at the random start to 97 percent by 400 runs. Dashed lines: the 17 designs of L1-7 (84 percent) and the best that any weighted sum can reach (88 percent).</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="348.17" x2="698" y2="348.17" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="352.17" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">84</text>
+<line x1="78" y1="306.02" x2="698" y2="306.02" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="310.02" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">86</text>
+<line x1="78" y1="263.86" x2="698" y2="263.86" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="267.86" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">88</text>
+<line x1="78" y1="221.70" x2="698" y2="221.70" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="225.70" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">90</text>
+<line x1="78" y1="179.54" x2="698" y2="179.54" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="183.54" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">92</text>
+<line x1="78" y1="137.38" x2="698" y2="137.38" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="141.38" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">94</text>
+<line x1="78" y1="95.23" x2="698" y2="95.23" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="99.23" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">96</text>
+<line x1="172.15" y1="354" x2="172.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="172.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">200</text>
+<line x1="274.94" y1="354" x2="274.94" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="274.94" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">400</text>
+<line x1="377.72" y1="354" x2="377.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="377.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">600</text>
+<line x1="480.51" y1="354" x2="480.51" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="480.51" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">800</text>
+<line x1="583.29" y1="354" x2="583.29" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="583.29" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1000</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1200</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,233.59 110.48,172.92 131.04,128.26 151.59,99.36 172.15,88.80 192.71,81.81 213.27,76.38 233.82,76.51 254.38,72.76 274.94,72.66 295.49,70.40 316.05,72.12 336.61,72.89 357.16,71.84 377.72,72.80 398.28,71.76 418.84,72.59 439.39,72.75 459.95,71.85 480.51,69.44 501.06,73.19 521.62,75.34 542.18,73.10 562.73,72.36 583.29,71.57 603.85,71.06 624.41,69.15 644.96,69.39 665.52,68.96 686.08,71.09" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,332.59 110.48,307.55 131.04,174.75 151.59,140.31 172.15,116.86 192.71,101.59 213.27,96.11 233.82,106.05 254.38,93.99 274.94,109.32 295.49,104.74 316.05,93.54 336.61,96.50 357.16,82.07 377.72,81.60 398.28,85.32 418.84,90.62 439.39,83.92 459.95,84.19 480.51,76.82 501.06,76.71 521.62,83.15 542.18,78.36 562.73,78.59 583.29,79.29 603.85,83.93 624.41,80.93 644.96,75.45 665.52,85.41 686.08,83.15" fill="none" stroke="#8fb4d9" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,343.04 686.08,343.04" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,268.27 686.08,268.27" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">NSGA-II median</text>
+<line x1="210" y1="24" x2="228" y2="24" stroke="#8fb4d9" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="234" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">NSGA-II minimum</text>
+<line x1="349" y1="24" x2="367" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="373" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">L1-7 (17 designs)</text>
+<line x1="502" y1="24" x2="520" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="526" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">weighted sum hull</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">number of model runs</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">hypervolume share (%)</text>
+</svg>

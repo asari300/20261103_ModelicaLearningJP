@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 220 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 223 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 21 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 144 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 160 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 391 | 27 |
+| 合計 | | 410 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 389 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 408 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[479]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[479]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606]〜[624]・[644] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -560,3 +560,27 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [603] https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html — SciPy 1.18.0 `scipy.integrate.solve_ivp`（`events`、ヤコビアン、ODE の系）（掘り下げ L3-9） 〔本文、2026-12-17〕
 [604] https://specification.modelica.org/maint/3.6/functions.html — Modelica 言語仕様 3.6: Functions（§12.9 外部関数、外部オブジェクト）（掘り下げ L3-9） 〔本文、2026-12-17〕
 [605] https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/LICENSE.txt — FMPy v0.3.26 LICENSE.txt（2-Clause BSD）（掘り下げ L3-9） 〔本文、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L2-5・L2-6・L2-8、S142）
+
+`book/deep-dive/optimization/` の L2-5・L2-6・L2-8 が引く（[336]・[421] は既存の番号を再び引く。[640] は L2-6 と L2-8 が引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。
+
+[625] https://doi.org/10.1201/b16018 — Gelman・Carlin・Stern・Dunson（2013）Bayesian Data Analysis, 3rd ed.（Chapman and Hall/CRC）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[626] https://doi.org/10.1063/1.1699114 — Metropolis ほか（1953）Equation of State Calculations by Fast Computing Machines（J. Chem. Phys. 21）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[627] https://doi.org/10.1093/biomet/57.1.97 — Hastings（1970）Monte Carlo sampling methods using Markov chains and their applications（Biometrika 57）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[628] https://doi.org/10.1214/aoap/1034625254 — Roberts・Gelman・Gilks（1997）Weak convergence and optimal scaling of random walk Metropolis algorithms（Ann. Appl. Probab. 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[629] https://doi.org/10.1214/ss/1177011136 — Gelman・Rubin（1992）Inference from Iterative Simulation Using Multiple Sequences（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[630] https://doi.org/10.1214/ss/1177011137 — Geyer（1992）Practical Markov Chain Monte Carlo（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[631] https://doi.org/10.18637/jss.v076.i01 — Carpenter ほか（2017）Stan: A Probabilistic Programming Language（J. Stat. Softw. 76）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[632] https://doi.org/10.7717/peerj-cs.55 — Salvatier・Wiecki・Fonnesbeck（2016）Probabilistic programming in Python using PyMC3（PeerJ Computer Science 2）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[633] https://doi.org/10.1007/b138659 — Kaipio・Somersalo（2005）Statistical and Computational Inverse Problems（Springer）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[634] https://gaussianprocess.org/gpml/ — Rasmussen・Williams（2006）Gaussian Processes for Machine Learning（MIT Press）（本のページの紹介文のみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[635] https://doi.org/10.1023/A:1008306431147 — Jones・Schonlau・Welch（1998）Efficient Global Optimization of Expensive Black-Box Functions（J. Global Optim. 13）（書誌のみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[636] https://arxiv.org/abs/0912.3995 — Srinivas・Krause・Kakade・Seeger（2010）Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design（arXiv 0912.3995）（arXiv の要旨のページのみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[637] https://doi.org/10.1109/JPROC.2015.2494218 — Shahriari ほか（2016）Taking the Human Out of the Loop: A Review of Bayesian Optimization（Proc. IEEE 104）（書誌のみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[638] https://arxiv.org/abs/1301.1942 — Wang ほか（2013）Bayesian Optimization in High Dimensions via Random Embeddings（arXiv 1301.1942）（arXiv の要旨のページのみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[639] https://arxiv.org/abs/1807.02811 — Frazier（2018）A Tutorial on Bayesian Optimization（arXiv 1807.02811）（arXiv の要旨のページのみ。掘り下げ最適化 L2-6） 〔要旨、2026-12-17〕
+[640] https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.NSGAIISampler.html — Optuna 5.1.0 documentation: optuna.samplers.NSGAIISampler（`NSGAIISampler` の既定値と、目次の `GPSampler`。掘り下げ最適化 L2-6・L2-8） 〔本文、2026-12-17〕
+[641] https://doi.org/10.1109/4235.797969 — Zitzler・Thiele（1999）Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach（IEEE Transactions on Evolutionary Computation 3）（書誌のみ。掘り下げ最適化 L2-8） 〔要旨、2026-12-17〕
+[642] https://pymoo.org/algorithms/moo/nsga2.html — pymoo 0.6.2 documentation: NSGA-II: Non-dominated Sorting Genetic Algorithm（前線ごとの生き残り・混雑距離・トーナメント選択。掘り下げ最適化 L2-8） 〔本文、2026-12-17〕
+[643] https://raw.githubusercontent.com/anyoptimization/pymoo/0.6.1.3/pymoo/algorithms/moo/nsga2.py — pymoo 0.6.1.3 `pymoo/algorithms/moo/nsga2.py`（GitHub）（`SBX(eta=15, prob=0.9)`・`PM(eta=20)`の既定。掘り下げ最適化 L2-8） 〔本文、2026-12-17〕
