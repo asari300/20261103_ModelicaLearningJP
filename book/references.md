@@ -568,7 +568,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [625] https://doi.org/10.1201/b16018 — Gelman・Carlin・Stern・Dunson（2013）Bayesian Data Analysis, 3rd ed.（Chapman and Hall/CRC）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [626] https://doi.org/10.1063/1.1699114 — Metropolis ほか（1953）Equation of State Calculations by Fast Computing Machines（J. Chem. Phys. 21）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [627] https://doi.org/10.1093/biomet/57.1.97 — Hastings（1970）Monte Carlo sampling methods using Markov chains and their applications（Biometrika 57）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
-[628] https://doi.org/10.1214/aoap/1034625254 — Roberts・Gelman・Gilks（1997）Weak convergence and optimal scaling of random walk Metropolis algorithms（Ann. Appl. Probab. 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[628] https://doi.org/10.1214/aoap/1034625254 — Roberts・Gelman・Gilks（1997）Weak convergence and optimal scaling of random walk Metropolis algorithms（Ann. Appl. Probab. 7）（書誌と要旨（Crossref の API の応答。次元が無限大の極限と最適な受理率 0.234 を述べる）。Project Euclid の本文は、ボット確認の応答で未取得。`2.38/√d` は数値実験で確かめた。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [629] https://doi.org/10.1214/ss/1177011136 — Gelman・Rubin（1992）Inference from Iterative Simulation Using Multiple Sequences（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [630] https://doi.org/10.1214/ss/1177011137 — Geyer（1992）Practical Markov Chain Monte Carlo（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [631] https://doi.org/10.18637/jss.v076.i01 — Carpenter ほか（2017）Stan: A Probabilistic Programming Language（J. Stat. Softw. 76）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕

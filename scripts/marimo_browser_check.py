@@ -6,6 +6,7 @@
     .venv-browser/bin/python scripts/marimo_browser_check.py                         # src/marimo/dd_*.py をすべて
     .venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_solver_order.py --shots /tmp/shots --json /tmp/r.json
     .venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/ch*.py --skip-label omc   # 章のノート。omc を起動するボタンは押さない（S154）
+    .venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/ch05_euler_stability.py --button-timeout 300   # omc を起動するボタンも押す。押したあとに増えた文字も出す（S158）
 
 ノートごとに `marimo run --headless --host 127.0.0.1` を空きポートで 1 つだけ起動し（終われば PID を指定して止める）、次を確かめる。
   - 描画とセルの例外（サーバーのログの Traceback、ブラウザの console の内部エラー、pageerror）
@@ -252,11 +253,19 @@ def try_widget(sess, i, w):
     return res
 
 
+BUTTON_TIMEOUT = 180   # run_button を押してから出力が変わるまでの上限の秒数（--button-timeout）。omc を起動するボタン用に S158 で引数にした
+
+
+def page_texts(sess):
+    return sess.page.evaluate(SNAPSHOT_JS).split('\u0000')[0].split('|')
+
+
 def press_button(sess, i, w, before):
     el = sess.widget(i)
+    before_texts = page_texts(sess)
     t0 = time.time()
     el.locator('button').first.click(force=True)
-    deadline = t0 + 180
+    deadline = t0 + BUTTON_TIMEOUT
     changed = False
     while time.time() < deadline:
         if sess.snapshot() != before:
@@ -267,7 +276,9 @@ def press_button(sess, i, w, before):
     secs = time.time() - t0
     err = sess.check_errors(f'ボタン {w["label"][:20]}')
     err = sess.check_raw_markdown(f'ボタン {w["label"][:20]}') or err
-    return {'tag': 'button', 'label': w['label'][:40], 'changed': changed, 'secs': secs, 'error': err}
+    # 押したあとに増えた文字（omc の結果の数字を読み取るため。S158）
+    added = [s for s in page_texts(sess) if s and s not in before_texts]
+    return {'tag': 'button', 'label': w['label'][:40], 'changed': changed, 'secs': secs, 'error': err, 'added': added}
 
 
 def check_notebook(browser, nb, shots, skip_labels=()):
@@ -351,6 +362,8 @@ def report(results):
             if bad:
                 for t in w.get('tried', []):
                     print(f'        {t}')
+            for s in w.get('added', []):
+                print(f'        + {s[:300]}')
         for c in r['charts']:
             if not c['ok']:
                 defects += 1
@@ -370,12 +383,15 @@ def report(results):
 
 
 def main():
+    global BUTTON_TIMEOUT
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('notebooks', nargs='*', type=Path)
     ap.add_argument('--shots', help='スクリーンショットの置き場（コミットしない場所）')
     ap.add_argument('--skip-label', action='append', default=[], help='run_button のラベルにこの語を含むものは押さない（繰り返し可。例: omc）')
     ap.add_argument('--json', help='結果の JSON')
+    ap.add_argument('--button-timeout', type=int, default=BUTTON_TIMEOUT, help='run_button を押してから出力が変わるまで待つ秒数の上限（omc の実行用。既定 180）')
     a = ap.parse_args()
+    BUTTON_TIMEOUT = a.button_timeout
     if not MARIMO.exists():
         sys.exit(f'{MARIMO} が無い。`uv venv -p 3.12 .venv-marimo && uv pip install -p .venv-marimo/bin/python -r requirements-marimo.txt`')
     notebooks = a.notebooks or sorted((ROOT / 'src/marimo').glob('dd_*.py'))

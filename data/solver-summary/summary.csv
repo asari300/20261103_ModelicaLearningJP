@@ -1,7 +1,7 @@
 problem,method,tool,condition,cost_kind,cost,max_error,switches,source
-rc,Euler,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.00390625 s,f 評価,1280,0.0007197,,solvers/work_for_error.csv、order_slopes.csv
-rc,Heun,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.0625 s,f 評価,160,0.0002511,,solvers/work_for_error.csv、order_slopes.csv
-rc,RK4,Python（標準ライブラリ、手元）,最大差 1e-3 V 以下で最大の刻み 0.5 s,f 評価,40,0.0002914,,solvers/work_for_error.csv、order_slopes.csv
+rc,Euler,Python（標準ライブラリ、手元）,最大誤差 1e-3 V 以下で最大の刻み 0.00390625 s,f 評価,1280,0.0007197,,solvers/work_for_error.csv、order_slopes.csv
+rc,Heun,Python（標準ライブラリ、手元）,最大誤差 1e-3 V 以下で最大の刻み 0.0625 s,f 評価,160,0.0002511,,solvers/work_for_error.csv、order_slopes.csv
+rc,RK4,Python（標準ライブラリ、手元）,最大誤差 1e-3 V 以下で最大の刻み 0.5 s,f 評価,40,0.0002914,,solvers/work_for_error.csv、order_slopes.csv
 rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 0.001、atol 1e-06,f 評価,121,0.0005187,,solvers/adaptive_tolerance.csv
 rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 1e-06、atol 1e-09,f 評価,397,2.959e-07,,solvers/adaptive_tolerance.csv
 rc,Dormand-Prince 5(4),Python（標準ライブラリ、手元）,可変刻み rtol 1e-09、atol 1e-12,f 評価,1477,2.468e-10,,solvers/adaptive_tolerance.csv
@@ -18,9 +18,9 @@ stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、2 蓄�
 stiff,前進 Euler（陽）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0025 s,歩数,2000,発散（36 歩目）,,solvers/two_mode.csv
 stiff,前進 Euler（陽）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0016 s,歩数,3125,0.0001472,,solvers/two_mode.csv
 stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、2 蓄熱体,刻み 0.0016 s,歩数,3125,0.0001471,,solvers/two_mode.csv
-stiff,RK4（陽）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）1040400、（三重対角）1040400,f 評価,3468,1.064e-13,,solvers/explicit_vs_implicit.csv
-stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）1880900、（三重対角）131306,f 評価,292,0.0009426,,solvers/explicit_vs_implicit.csv
-stiff,BDF2（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大差 1e-3 以下の最小の方法。演算（密）793800、（三重対角）11172,f 評価,24,0.0008012,,solvers/explicit_vs_implicit.csv
+stiff,RK4（陽）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大誤差 1e-3 以下の最小の方法。演算（密）1040400、（三重対角）1040400,f 評価,3468,1.064e-13,,solvers/explicit_vs_implicit.csv
+stiff,後退 Euler（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大誤差 1e-3 以下の最小の方法。演算（密）1880900、（三重対角）131306,f 評価,292,0.0009426,,solvers/explicit_vs_implicit.csv
+stiff,BDF2（陰）,Python（標準ライブラリ、手元）、熱伝導の鎖 n=100,最大誤差 1e-3 以下の最小の方法。演算（密）793800、（三重対角）11172,f 評価,24,0.0008012,,solvers/explicit_vs_implicit.csv
 stiff,dassl,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,202,1.899e-06,,solver-om/methods.csv
 stiff,ida,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,202,1.899e-06,,solver-om/methods.csv
 stiff,cvode,omc 1.27.2、Stiff2,tolerance 1e-6、500 区間,f 評価,607,5.523e-07,,solver-om/methods.csv

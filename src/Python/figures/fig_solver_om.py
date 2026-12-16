@@ -121,12 +121,12 @@ def outcome(d, model, method, build='default'):
     if 'integrator_failed' in note:
         return f"止まった（時刻 {r['last_time_s']} で Integrator failed）"
     if 'past_stop_time' in note:
-        return f"動いたが、終了時刻を超えて {float(r['last_time_s']):.2f} s まで進み、最大差 {r['max_error']}"
+        return f"動いたが、終了時刻を超えて {float(r['last_time_s']):.2f} s まで進み、最大誤差 {r['max_error']}"
     if r['max_error'] == 'inf':
         return '「成功」と出たが、値が nan'
     if r['steps'] == '0':
-        return f"「成功」と出たが、値が不正（最大差 {r['max_error']}）"
-    return f"動いた（歩数 {r['steps']}、最大差 {r['max_error']}）"
+        return f"「成功」と出たが、値が不正（最大誤差 {r['max_error']}）"
+    return f"動いた（歩数 {r['steps']}、最大誤差 {r['max_error']}）"
 
 
 DEPRECATED_ROWS = (('rungekutta', 'default', '`rungekutta`'), ('symSolver', 'default', '`symSolver`（`--symSolver` なし）'),
@@ -165,13 +165,13 @@ def flag_cases(d):
     return d.flags
 
 
-NOTE_TEXT = {'jacobian_fallback': '警告を出して数値 Jacobian に切り替えた', 'unknown_flag_value': '値を受理せず、選べる値を列挙して終了',
+NOTE_TEXT = {'jacobian_fallback': '警告を出して数値ヤコビアンに切り替えた', 'unknown_flag_value': '値を受理せず、選べる値を列挙して終了',
              'not_recommended_combination': '警告（BDF と固定点反復の組は勧めない）'}
 
 
 def row_flag(r):
     flags = f"`{r['flags']}`" if r['flags'] else '（なし）'
-    result = '受理されない' if r['accepted'] == 'no' else f"歩数 {r['steps']}、f 評価 {r['f_calls']}、最大差 {r['max_error']}"
+    result = '受理されない' if r['accepted'] == 'no' else f"歩数 {r['steps']}、f 評価 {r['f_calls']}、最大誤差 {r['max_error']}"
     notes = []
     for n in r['note'].split(';') if r['note'] else []:
         notes.append(f"LOG_SOLVER が印字した方法は {n.split('=')[1]}" if n.startswith('cvode_lmm=') else NOTE_TEXT[n])
@@ -197,7 +197,7 @@ def row_fmu_tolerance(r):
 
 
 def row_fmu_swap(r):
-    res = '動いた、最大差 ' + r['max_error_K_at_10s'] + ' K' if r['result'] == 'ran' else '動かなかった（fmi2DoStep が fmi2Fatal）'
+    res = '動いた、最大誤差 ' + r['max_error_K_at_10s'] + ' K' if r['result'] == 'ran' else '動かなかった（fmi2DoStep が fmi2Fatal）'
     return f"| {r['fmu']} | `{r['flags_json']}` | {res} |"
 
 
@@ -211,7 +211,7 @@ def all_rows(d):
         rows[f'methods {model}'] = [row_method(d, model, m, lab) for m, lab in METHOD_ROWS]
     rows['deprecated'] = [row_deprecated(d, *x) for x in DEPRECATED_ROWS]
     rows['intervals steps'] = [row_interval(d, f'{lab} の歩数', 'RC', m, 'steps') for m, lab in (('dassl', 'RC・dassl'), ('cvode', 'RC・cvode'), ('euler', 'RC・euler'))]
-    rows['intervals error'] = [row_interval(d, f'{lab} の最大差', model, m, 'max_error') for model, m, lab in
+    rows['intervals error'] = [row_interval(d, f'{lab} の最大誤差', model, m, 'max_error') for model, m, lab in
                                (('Stiff2', 'euler', 'Stiff2・euler'), ('Stiff2', 'rungekutta', 'Stiff2・rungekutta'), ('Stiff2', 'dassl', 'Stiff2・dassl'))]
     rows['tolerance'] = [row_tolerance(d, t) for t in ('1e-3', '1e-4', '1e-6', '1e-8', '1e-10')]
     rows['tolerance solvers'] = [row_tol_solvers(d, t) for t in ('1e-4', '1e-6', '1e-8', '1e-10')]
