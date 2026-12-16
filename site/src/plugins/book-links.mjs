@@ -15,6 +15,10 @@ export function mapUrl(url, fromDir, { base, repoUrl, repoRoot }) {
   const rel = path.relative(repoRoot, target).split(path.sep).join('/');
   let m;
   if ((m = rel.match(/^book\/(chapters|exercises)\/([^/]+)\.md$/))) return { url: `${base}${m[1]}/${m[2]}/${frag}` };
+  if ((m = rel.match(/^book\/deep-dive\/(.+)\.md$/)) && !m[1].split('/').some((x) => x.startsWith('_'))) {
+    const id = m[1] === 'README' ? '' : m[1].replace(/(^|\/)index$/, '');
+    return { url: `${base}deep-dive/${id ? `${id}/` : ''}${frag}` };
+  }
   if ((m = rel.match(/^book\/(glossary|references)\.md$/))) return { url: `${base}${m[1]}/${frag}` };
   if (rel === 'book/index.md') return { url: `${base}${frag}` };
   if (/^(book\/figures|data)\//.test(rel) && fs.existsSync(target) && fs.statSync(target).isFile()) return { url: `${base}${rel}${frag}` };

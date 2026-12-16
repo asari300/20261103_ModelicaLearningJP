@@ -3,6 +3,7 @@
 Node が要るので core には入れず、群 `site` に置く。site/dist が無ければ SKIP でなく失敗にする（先に `mise run site:build`）。
 標準ライブラリだけ。検査:
 - 36 章・全演習・目次・用語集・参考文献のページがあり、章と演習の H1 が book/ の Markdown と一致する。
+- 掘り下げ資料（book/deep-dive/、S123）のページ: README、話題の入口、各ページが出ていて、H1 が Markdown と一致し、入口の一覧が実在のページへだけ張る。目次から入口へ行ける（05 章は字数の上限のため変えていない）。
 - 内部リンクと画像（href・src・#アンカー）が切れていない。サイトに置いたもの（book/figures と data/ の図）も含めて見る。
 - 外部の読み込み（script・link・img・iframe などの src・href、CSS の @import・url()）が 0。外部へのリンク（<a href>）は読み込みでないので数えない。
 - 絶対パス（/home/ など）がビルド結果に入っていない。
@@ -164,6 +165,26 @@ class BuiltSite(unittest.TestCase):
             self.assertIn(f'{BASE}chapters/{md.stem}/', hrefs, f'目次に {md.name} へのリンクが無い')
         for md in (ROOT / 'book/exercises').glob('*.md'):
             self.assertIn(f'{BASE}exercises/{md.stem}/', hrefs, f'目次に演習 {md.stem} へのリンクが無い')
+
+    def test_deep_dive_pages_are_built_and_linked_from_chapter_five_and_the_toc(self):
+        deep = ROOT / 'book/deep-dive'
+        self.assertEqual(plain(self.page('deep-dive/index.html').h1), plain(md_h1(deep / 'README.md')))
+        self.assertEqual(plain(self.page('deep-dive/solvers/index.html').h1), plain(md_h1(deep / 'solvers/index.md')))
+        found = sorted(p for p in (deep / 'solvers').glob('l[123]-*.md'))
+        self.assertGreaterEqual(len(found), 3)
+        for md in found:
+            self.assertEqual(plain(self.page(f'deep-dive/solvers/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
+        built = sorted(p.relative_to(DIST).as_posix() for p in (DIST / 'deep-dive').rglob('index.html'))
+        self.assertEqual(len(built), 2 + len(found), built)          # README、入口、各ページ。雛形（_TEMPLATE.md）は出さない
+        index_hrefs = {v for _, _, v in self.page('deep-dive/solvers/index.html').refs}
+        for md in found:
+            self.assertIn(f'{BASE}deep-dive/solvers/{md.stem}/', index_hrefs, f'入口に {md.name} へのリンクが無い')
+        self.assertEqual(len([h for h in index_hrefs if h.startswith(f'{BASE}deep-dive/solvers/l')]), len(found), '入口が書いていないページへ張っている')
+        self.assertIn(f'{BASE}deep-dive/solvers/', {v for _, _, v in self.page('index.html').refs}, '目次から入口へ行けない')
+        self.assertTrue((DIST / 'data/solvers/order_slopes.svg').is_file())
+        # 出典のリンクと図は、章と同じ書き換えで効く（画像はサイトのパス、src/ は文字だけ）
+        page = self.page('deep-dive/solvers/l1-4-order-accuracy/index.html')
+        self.assertIn(f'{BASE}data/solvers/order_slopes.svg', {v for _, _, v in page.refs})
 
     def test_no_broken_internal_links_no_external_loads_no_absolute_paths(self):
         self.assertEqual(all_problems(DIST), [])

@@ -17,6 +17,7 @@
     "test_ci_workflow.py",
     "test_controls_extended.py",
     "test_controls_learning.py",
+    "test_deep_dive_shape.py",
     "test_existing_code_fixes.py",
     "test_fetch_retry.py",
     "test_handoff.py",
@@ -45,6 +46,7 @@
     "test_repository_validation.py",
     "test_repro_capstone.py",
     "test_slides.py",
+    "test_solver_experiments.py",
     "test_solver_sources.py",
     "test_ssp_offline.py",
     "test_tooling.py"

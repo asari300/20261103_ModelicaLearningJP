@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S123 ソルバーの掘り下げ資料 L1 の最初の 3 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S123 ソルバーの掘り下げ資料 L1 の最初の 3 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S123 · 2026-12-16 · ソルバーの教材</span>
+  <h1>掘り下げ資料の型を固め、L1 の 3 ページを書いた</h1>
+  <p class="lead">所有者の指示（2026-12-16）「大学入学レベルから少しずつ掘り下げる。まず外観だけ示し、必要に応じて学習者が能動的に学ぶ形」の最初の実装。</p>
+  <div class="big">章の外の <b>book/deep-dive/solvers/</b> に、入口 1 ページと L1 の 3 ページ（陽解法と陰解法・次数と精度・剛性）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>S119 の構成案（26 ページ）の最初の 4 ページで、型を決める</h1>
+  <ul>
+    <li>骨格: <code>book/deep-dive/README.md</code>（段 L0〜L3・ページの型）と <code>solvers/index.md</code>（知りたいことから降りる地図、25 ページの一覧）</li>
+    <li>ページ 3 つ: L1-3 陽解法と陰解法、L1-4 次数と精度、L1-5 剛性とは</li>
+    <li>実験 X01・X04 と、X02（Butcher 表の検算。ページは次回）。ページの数字は実験の出力から引く</li>
+    <li>書かない: L1 の残り 5 ページ、L2・L3 の 17 ページ、OpenModelica の実行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>ページの型と、数字の守り方</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>置き場所</td><td><code>book/deep-dive/solvers/</code>（章の外）</td><td>36 章の番号・字数の上限・スライドに波及しない。05 章は外観のまま</td></tr>
+    <tr><td>ページの型</td><td>冒頭の欄（段・前提・時間・分かること）→ 本文 → 数値例 → よくある誤り → もっと深く → 出典</td><td>どのページからでも降りられ、前提が分かる</td></tr>
+    <tr><td>実験</td><td>標準ライブラリだけの Python（numpy でない）</td><td>core の <code>.venv</code> に numpy が無い。新しい依存を入れない</td></tr>
+    <tr><td>数字</td><td><code>fig_solvers.py</code> の CLAIMS が、表の行ごとにページと照合</td><td>写し間違いを試験で落とす。既存の章と同じ仕組み</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験からページ、サイトまで</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="Python の実験が data/solvers に CSV と SVG を作り、ページがその数字を含むことを CLAIMS が確かめ、Astro が book/deep-dive を読んでサイトに出す">
+    <rect class="svg-box" x="10" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="110" y="100" text-anchor="middle">src/Python/solvers</text>
+    <text class="svg-text" x="110" y="126" text-anchor="middle">X01・X02・X04</text>
+    <line class="svg-line" x1="210" y1="105" x2="290" y2="105"/>
+    <rect class="svg-box-accent" x="290" y="40" width="210" height="130" rx="10"/>
+    <text class="svg-text-b" x="395" y="82" text-anchor="middle">data/solvers</text>
+    <text class="svg-text" x="395" y="110" text-anchor="middle">CSV 7・SVG 3</text>
+    <text class="svg-text" x="395" y="134" text-anchor="middle">CLAIMS で照合</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="210" height="90" rx="10"/>
+    <text class="svg-text-b" x="685" y="100" text-anchor="middle">book/deep-dive</text>
+    <text class="svg-text" x="685" y="126" text-anchor="middle">→ site /deep-dive/</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の結果（実行した）</span>
+  <h1>次数 1・2・4、限界 0.002 s、17 個の条件</h1>
+  <ul>
+    <li>X01: 刻みを半分にした観測次数は Euler 1.00、Heun 2.01、RK4 4.01。RK4 は 3.44e-15 V で下げ止まる（丸め誤差）</li>
+    <li>X04: 陽 Euler の限界 <code>dt=2/1000</code> で 100 歩後の大きさは 1。0.00199 s で 0.366、0.00201 s で 2.7</li>
+    <li>X02: Dormand–Prince 5(4) は、行和 = c、重みの和 = 1、17 個の木の条件がすべて成り立ち、5 次。4 次の組は 4 次</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">1280→40</span><span class="l">誤差 1e-3 に要る f の評価（Euler→RK4）</span></div>
+    <div class="kpi"><span class="n">250</span><span class="l">陰 Euler の 5 s の歩数（陽は 2500 超）</span></div>
+    <div class="kpi"><span class="n">17</span><span class="l">5 次の条件の数</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検査</span>
+  <h1>型を外れたページと、サイトの崩れを落とす</h1>
+  <ul>
+    <li><code>tests/test_deep_dive_shape.py</code>: 冒頭の欄、節の並び、出典の URL と確認日、字数（2000〜4500）、出典の番号が <code>references.md</code> にあること、入口の一覧とファイルの一致</li>
+    <li><code>tests/test_solver_experiments.py</code>: 次数・安定の限界・Butcher 表（係数を 1 つ壊すと落ちる）</li>
+    <li><code>tests/test_site_build.py</code>: <code>/deep-dive/</code> の 5 ページ、H1 の一致、内部リンク切れ 0</li>
+    <li>05 章は元から 4000 字を超えている（5936 字）ので、字数を増やさず本文は変えない。導線は目次だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ちと、残りの順番</h1>
+  <ol>
+    <li>順番の提案: L1-1・L1-2 → L2-1〜L2-3（X02・X03 が numpy 不要で使える）→ L1-6・L1-7 → L2-4・L2-5 → L3-1 → 残り</li>
+    <li>numpy でなく標準ライブラリだけで書いたこと（既定のまま）</li>
+    <li>05 章の字数の上限と現状のずれ（既定: 05 章は変えず、導線は目次のみ）</li>
+    <li>折りたたみ（<code>&lt;details&gt;</code>）と marimo ノートを足すか</li>
+  </ol>
+  <p><a href="解説書.md">解説書</a></p>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

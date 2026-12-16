@@ -1,0 +1,4 @@
+method,stages,largest_dt_s,steps,evaluations,target_v
+Euler,1,0.00390625,1280,1280,0.001
+Heun,2,0.0625,80,160,0.001
+RK4,4,0.5,10,40,0.001
