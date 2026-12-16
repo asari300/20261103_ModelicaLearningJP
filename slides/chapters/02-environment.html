@@ -6,7 +6,8 @@
 <p>前提は <a href="01-learning-path.html">01</a> です。時間は 30 分。次は <a href="03-language.html">03</a> です。</p>
 </section><section class="slide" id="slide-2" aria-label="原理: 手元で動かすものと CI に任せるもの"><h2>原理: 手元で動かすものと CI に任せるもの</h2><p>読み手が自分で動かして確かめるものは手元に入れ、重い外部の道具は CI に任せる方針です。Python の例は標準ライブラリだけで動きます。スライドの生成と試験では <code>.venv</code> に固定の依存を入れ、Julia・Rust・Node などは mise が版を固定して入れます。OpenModelica は任意の道具です。OpenFOAM と preCICE は手元に入れません（ADR-0002・0004）。</p>
 <p>道具の版は <code>mise.toml</code> に書き、<code>mise.lock</code> で固定します [220]。<code>mise.toml</code> の <code>[tasks.名前]</code> は <code>mise run 名前</code> で動きます [221]。Python は mise に書かず、<code>python3</code> が <code>.venv</code> を作ります。</p>
-</section><section class="slide" id="slide-3" aria-label="準備の手順"><h2>準備の手順</h2><pre><code class="language-bash">git clone &lt;リポジトリの URL&gt; ~/work/ModelicaLearningJP
+</section><section class="slide" id="slide-3" aria-label="準備の手順"><h2>準備の手順</h2><p>先に動きだけ見たいなら、<a href="../../book/start/browser.md">ブラウザ版の入口</a>があります。</p>
+<pre><code class="language-bash">git clone &lt;リポジトリの URL&gt; ~/work/ModelicaLearningJP
 cd ~/work/ModelicaLearningJP
 mise trust &amp;&amp; mise install --locked
 mise run setup

@@ -7,24 +7,29 @@ Node が要るので core には入れず、群 `site` に置く。site/dist が
 - 内部リンクと画像（href・src・#アンカー）が切れていない。サイトに置いたもの（book/figures と data/ の図）も含めて見る。
 - 外部の読み込み（script・link・img・iframe などの src・href、CSS の @import・url()）が 0。外部へのリンク（<a href>）は読み込みでないので数えない。
 - 絶対パス（/home/ など）がビルド結果に入っていない。
+- ブラウザで動かす入口（book/start/、S126）: ページがあり、初期の HTML に iframe も外部の読み込みも無く（押すまで接続しない）、外部へのリンクは版を固定した URL で、リンクの中の設定が package.mo の model と一致する。
 - mermaid のコードブロックが <pre class="mermaid"> になり、mermaid.min.js はサイトの中のものを読む。
 shortcut: HTML は html.parser で読むだけ（ブラウザで描画しない）。mermaid の描画の成否は見ない（slides/ の browser 試験と同じ mermaid.min.js）。
 """
 import html
+import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import unittest
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'site/dist'
 BASE = os.environ.get('SITE_BASE', '/')
 TEXT_SUFFIXES = {'.html', '.css', '.js', '.svg', '.csv', '.json', '.txt', '.xml', '.mjs'}
 LOAD_ATTRS = {('script', 'src'), ('link', 'href'), ('img', 'src'), ('iframe', 'src'), ('source', 'src'), ('video', 'src'), ('audio', 'src'), ('embed', 'src'), ('object', 'data')}
+PINNED = 'https://playground.openmodelica.org/v1.28.0-dev.beta.1/'   # site/src/lib/try-it.mjs と book/start/browser.md の固定と同じ
 EXTERNAL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)
 
 
@@ -33,10 +38,12 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.h1, self._in_h1 = [], set(), '', False
         self.mermaid = 0
+        self.tags = Counter()
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.tags[tag] += 1
         if 'id' in a:
             self.ids.add(a['id'])
         if tag == 'a' and 'name' in a:
@@ -132,6 +139,13 @@ def md_h1(path):
     return re.search(r'(?m)^# (.+)$', path.read_text(encoding='utf-8')).group(1)
 
 
+def model_text(name):
+    """package.mo の `  model NAME` から `  end NAME;` まで、字下げ 2 を外した文（site/src/lib/try-it.mjs の extractModel と独立に書いた）。"""
+    text = (ROOT / 'src/Modelica/ModelicaLearningJP/package.mo').read_text(encoding='utf-8')
+    block = re.search(rf'(?ms)^  model {name}\b.*?^  end {name};$', text).group(0)
+    return re.sub(r'(?m)^  ', '', block) + '\n'
+
+
 def all_problems(dist):
     pages = read_pages(dist)
     return link_problems(dist, pages) + external_style_problems(dist) + path_problems(dist)
@@ -195,6 +209,41 @@ class BuiltSite(unittest.TestCase):
         self.assertFalse(list((DIST / 'book/figures').rglob('*.src.html')))
         self.assertNotRegex((DIST / 'book/figures/explainers/ch02-environment-split.html').read_text(encoding='utf-8'), r'href="\.\./\.\./(?:chapters|exercises)/[^"]*\.md"')
 
+    def test_browser_entry_connects_to_nothing_until_clicked_and_links_the_pinned_version(self):
+        md = ROOT / 'book/start/browser.md'
+        p = self.page('start/browser/index.html')
+        self.assertEqual(plain(p.h1), plain(md_h1(md)))
+        self.assertEqual(p.tags['modelica-try-it'], 1)
+        self.assertEqual(p.tags['iframe'], 0, '押す前に iframe がある')
+        self.assertEqual([x for x in link_problems(DIST, {DIST / 'start/browser/index.html': p}) if '外部の読み込み' in x], [])
+        self.assertIn(f'{BASE}start/browser/', {v for _, _, v in self.page('index.html').refs}, '目次から入口へ行けない')
+        # 外部の URL は、スクリプトにも書かない（iframe の src は、ページの中のリンクから取る）
+        for f in (DIST / '_astro').glob('*.js') if (DIST / '_astro').is_dir() else []:
+            self.assertNotIn('https://', f.read_text(encoding='utf-8'), f.name)
+        hosts = [v for t, k, v in p.refs if t == 'a' and 'openmodelica.org' in v]
+        self.assertGreaterEqual(len(hosts), 3)
+        for v in hosts:
+            if 'playground.openmodelica.org' in v and v != 'https://playground.openmodelica.org/':   # ルートは版の一覧（出典 [354]）
+                self.assertTrue(v.startswith(PINNED), f'版が固定されていない: {v[:80]}')
+        opens = [v for t, k, v in p.refs if t == 'a' and v.startswith(PINNED + 'simulator/index.html?config=')]
+        self.assertEqual(len(opens), 1)
+        config = json.loads(unquote(parse_qs(urlsplit(opens[0]).query)['config'][0].split(',', 1)[1]))
+        self.assertEqual(config['defaultExample'], parse_qs(urlsplit(opens[0]).query)['id'][0])
+        ex = {e['id']: e for e in config['examples']}[config['defaultExample']]
+        self.assertEqual(set(ex), {'id', 'label', 'source'})
+        self.assertEqual(ex['source'], model_text('RC'))
+
+    def test_the_config_generator_reads_package_mo(self):
+        script = ("import { extractModel, buildConfig, simulatorUrl } from './site/src/lib/try-it.mjs';"
+                  "import fs from 'node:fs';"
+                  "const s = fs.readFileSync('src/Modelica/ModelicaLearningJP/package.mo', 'utf8');"
+                  "console.log(JSON.stringify({ rc: extractModel(s, 'RC'), rcc: extractModel(s, 'RCComponents'), url: simulatorUrl(buildConfig('RC', extractModel(s, 'RC'))) }));")
+        got = json.loads(subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got['rc'], model_text('RC'))
+        self.assertEqual(got['rcc'], model_text('RCComponents'))
+        self.assertNotEqual(got['rc'], got['rcc'])               # RC が RCComponents に前方一致しない
+        self.assertIn(got['url'], (DIST / 'start/browser/index.html').read_text(encoding='utf-8').replace('&amp;', '&'))
+
     def test_mermaid_blocks_become_pre_and_use_the_local_script(self):
         for md in sorted((ROOT / 'book/chapters').glob('*.md')):
             n = len(re.findall(r'(?m)^```mermaid$', md.read_text(encoding='utf-8')))
@@ -228,6 +277,12 @@ class Detection(unittest.TestCase):
         d = self.make({'index.html': '<link rel="stylesheet" href="https://f.example/a.css"><script src="//c.example/x.js"></script>'
                                      '<link rel="icon" href="data:image/svg+xml,x"><a href="https://ok.example/">ok</a>', 'x.css': '@import url("https://f.example/a.css");'})
         self.assertEqual(len(all_problems(d)), 3)
+
+    def test_an_iframe_before_the_click_is_found_but_the_link_to_the_pinned_site_is_not(self):
+        d = self.make({'index.html': '<a href="https://playground.openmodelica.org/v1.28.0-dev.beta.1/">p</a>'})
+        self.assertEqual(all_problems(d), [])
+        d = self.make({'index.html': '<iframe src="https://playground.openmodelica.org/v1.28.0-dev.beta.1/"></iframe>'})
+        self.assertEqual(len(all_problems(d)), 1)
 
     def test_absolute_paths_are_found(self):
         d = self.make({'index.html': '<p>/home/someone/x</p>', 'a.svg': '<text>C:\\Users\\x</text>'})

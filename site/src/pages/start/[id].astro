@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import EntryPage from '../../components/EntryPage.astro';
+// 章の外の入口（book/start/）。/start/<名前>/
+export async function getStaticPaths() {
+  return (await getCollection('start')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+---
+<EntryPage entry={Astro.props.entry} kind="入口" />

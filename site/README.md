@@ -4,10 +4,11 @@
 
 ```sh
 mise run site:build    # npm ci（版は package-lock.json）→ astro build → site/dist
-mise run site:check    # 上に加えて、36 章・掘り下げ資料のページ・H1・内部リンク・外部の読み込み 0・絶対パスなしを検査
+mise run site:check    # 上に加えて、36 章・掘り下げ資料のページ・入口のページ（押すまで外部へ接続しない・固定の版・設定が `.mo` と一致）・H1・内部リンク・外部の読み込み 0・絶対パスなしを検査
 ```
 
 - 掘り下げ資料（`../book/deep-dive/`、章の外の参考書。S123）は `deepdive` のコレクションが読み、`/deep-dive/`（README）、`/deep-dive/solvers/`（入口）、`/deep-dive/solvers/<ページ>/` に出す。`_` で始まるファイル（雛形）は出さない。
 - 公開しない。`SITE_BASE`（サブパス）と `SITE_REPO_URL`（サイトに無いファイルへのリンク先）は、公開先が決まってから渡す。
 - 外部の CDN・フォント・解析タグを読まない。依存は `package.json` の正確な版と `package-lock.json` で固定し、`npm ci` で入れる。
-- アイランド（ブラウザで動く部品）は `src/components/` に足す。足すときは、必要になった章のページにだけ読み込み、UI フレームワークは所有者の判断を待つ。
+- アイランド（ブラウザで動く部品）は `src/components/` と `src/scripts/` に足す。UI フレームワークは入れない（所有者の判断待ち）。必要になったページにだけ読み込む。
+- 「インストール無しで動かす」入口（`../book/start/browser.md`、S126、[ADR-0009](../doc/adr/0009-browser-entry-island.md)）は `/start/browser/`。Markdown の `<!-- modelica-try-it: RC -->`（GitHub では見えない）を、`src/plugins/book-links.mjs` が島 `<modelica-try-it>` に置き換える。島の HTML と OpenModelica Playground の設定は、ビルド時に `src/lib/try-it.mjs` が `src/Modelica/ModelicaLearningJP/package.mo` の model から作る（手で複製しない）。初期の HTML に iframe も外部の読み込みも無く、ボタン（`src/scripts/try-it.js`、島のあるページにだけ載る）を押したときだけ、版を固定した Playground（`v1.28.0-dev.beta.1/`）を iframe で開く。JavaScript が無効でも外部リンクと手順が読める。版を替えるときは `src/lib/try-it.mjs` と `book/start/browser.md` の両方。
