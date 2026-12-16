@@ -3872,15 +3872,22 @@
             "19",
             "27"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "how": "GitHub API の `releases/latest` を取得して読んだ（tag_name = v0.11.1、published_at = 2026-12-09）。v0.10.4 の公開日 2026-11-02 も `releases/tags/v0.10.4` で再確認",
+          "chapters": [
+            "27"
+          ]
         }
       ],
-      "evidence": "v0.10.4 は 2026-11-02、v0.11.0 は 2026-11-30 に公開。v0.10.4 の資産に `rumoca-linux-x86_64` がある。",
+      "evidence": "v0.10.4 は 2026-11-02、v0.11.0 は 2026-11-30 に公開。v0.10.4 の資産に `rumoca-linux-x86_64` がある。 2026-12-16 の時点の最新は v0.11.1（2026-12-09）。",
       "reachability_s093": {
         "date": "2026-12-03",
         "http_status": 200
       },
       "read_level": "body",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-16"
     },
     {
       "id": 270,
@@ -4444,6 +4451,110 @@
         "date": "2026-12-09",
         "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 201 KB。",
         "checked": "5.4「An element declared with the prefix outer references an element instance with the same name but using the prefix inner which is nearest in the enclosing instance hierarchy of the outer element declaration. Outer component declarations shall not have modifications (including binding equations).」を確認。MSL の `FluidCircuit` の `inner ... system` が実際にどの部品の `outer` に対応するかは読んでいない"
+      }
+    },
+    {
+      "id": 350,
+      "title": "OpenModelica User's Guide 1.27（FMI）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/fmitlm.html",
+      "chapters": [
+        "21"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 31 KB。ページの題は「v1.27.2 documentation」。",
+          "chapters": [
+            "21"
+          ]
+        }
+      ],
+      "evidence": "CS の FMU の積分法は Forward Euler [default] と SUNDIALS CVODE。Forward Euler は fmi2DoStep の中で communicationStepSize の Euler 刻みを 1 回行う。v1.26.0（[133]）の本文とは、題の版と著作権の年のほかは同じ（語単位の diff）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S124 で取得",
+      "s124_fetch": {
+        "date": "2026-12-16",
+        "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 31 KB。ページの題は「v1.27.2 documentation」。",
+        "checked": "「For the Co-Simulation FMU two integrator methods are available: Forward Euler [default] / SUNDIALS CVODE」を確認。版なしの `/1.27/` の URL が v1.27.2 の本文を返す。CVODE の許容誤差の既定は本文に無い。"
+      }
+    },
+    {
+      "id": 351,
+      "title": "Rumoca docs: Solvers and Accuracy（solvers.md）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/main/docs/user-guide/src/simulation/solvers.md",
+      "chapters": [
+        "27"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。3,180 バイト。v0.10.4 のタグの同じファイルとバイトまで同一（diff）。",
+          "chapters": [
+            "27"
+          ]
+        }
+      ],
+      "evidence": "`--solver` は auto（既定。「picks a method from the model's structure」）・bdf・rk-like の 3 つ。`--dt` は「the output interval — and the fixed step for the explicit solver path. If omitted, the runtime chooses automatically」。Tolerance・Interval の annotation は scenario とブラウザの実行で使う。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S124 で取得",
+      "s124_fetch": {
+        "date": "2026-12-16",
+        "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。3,180 バイト。v0.10.4 のタグの同じファイルとバイトまで同一（diff）。",
+        "checked": "全文を読んだ。CLI の直接実行が許容誤差の既定を上書きするかは本文に無く【未確認】"
+      }
+    },
+    {
+      "id": 352,
+      "title": "Rumoca: SimOptions の既定（rumoca-solver/src/solver.rs、v0.10.4）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver/src/solver.rs",
+      "chapters": [
+        "27"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。18,613 バイト。",
+          "chapters": [
+            "27"
+          ]
+        }
+      ],
+      "evidence": "`impl Default for SimOptions` は rtol = 1e-6、atol = 1e-6、dt = None、solver_mode = SimSolverMode::Auto。main でも同じ値。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S124 で取得",
+      "s124_fetch": {
+        "date": "2026-12-16",
+        "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。18,613 バイト。",
+        "checked": "`Default` の本体を確認。CLI がこの値を上書きするかは読んでいない"
+      }
+    },
+    {
+      "id": 353,
+      "title": "Rumoca: auto の選択（rumoca-sim/src/diffsol.rs、v0.10.4）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-sim/src/diffsol.rs",
+      "chapters": [
+        "27"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。79,860 バイト。main の同名の関数も読んだ（19,544 バイト、`select_auto_integrator_with_observation`）。",
+          "chapters": [
+            "27"
+          ]
+        }
+      ],
+      "evidence": "BdfCapability が Eligible なら BDF、InitialLinearizationUnavailable なら rk-like を選ぶ（ログ「auto selected rk-like because the initial BDF linearization is unavailable」）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S124 で取得",
+      "s124_fetch": {
+        "date": "2026-12-16",
+        "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。79,860 バイト。main の同名の関数も読んだ（19,544 バイト、`select_auto_integrator_with_observation`）。",
+        "checked": "v0.10.4 に `InitialLinearizationUnavailable` とそのログ文があることを確認。CI の Decay がどちらに入ったかのログは無い"
       }
     }
   ],
