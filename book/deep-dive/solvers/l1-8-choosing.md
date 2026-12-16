@@ -10,7 +10,7 @@
 
 ## このページの使い方
 
-このページは、ソルバーを 1 つに決めるものではありません。公式の文書が書いていることと、この教材の実験でこうだったことを、問いの順に並べて、読むページへ案内します。根拠は、表の「区分」の列で「公」（公式の文書の記述）と「実」（この教材の実験・実行）に分けます。「最良」と言い切れる根拠は、どちらにもありません。避ける理由は [L2-7](l2-7-not-recommended.md) に、方法ごとの特性の比較は [L2-8](l2-8-comparison.md) にあります。ここでは繰り返さず、選ぶ道筋だけを書きます。
+このページは、ソルバーを 1 つに決めるものではありません。公式の文書が書いていることと、この教材の実験でこうだったことを、問いの順に並べて、読むページへ案内します。根拠は、表の「区分」の列で「公」（公式の文書の記述）と「実」（この教材の実験・実行）に分けます。「最良」と言い切れる根拠は、どちらにもありません。避ける理由は [L2-7](l2-7-not-recommended.md) に、方法ごとの特性の比較は [L2-8](l2-8-comparison.md) にあります。ここでは繰り返さず、選ぶ道筋だけを書きます。略語は、ME・CS が FMU の 2 方式（[20 章](../../chapters/20-fmi.md)）、BDF・RK・Dormand–Prince が方法の名前（[L2-8](l2-8-comparison.md)）です。
 
 ## 判断の流れ
 
@@ -58,7 +58,7 @@ flowchart TD
 
 **精度と速さのどちらか。** 可変刻みは、同じ最大誤差に要る `f` の評価回数が、固定刻みの 1/1.41 から 1/3.39 でした（L1-6）。次数が高いと評価回数が減る例もあります。誤差 1e-3 V 以下に要る評価は、Euler が 1280 回、RK4 が 40 回です（L1-4）。ただし許容誤差は局所の物差しで、`rtol` 1e-6 で 80 s 走ると誤差は `rtol` の 14.6 倍でした。CVODE の手引きは、許容誤差を欲しい精度の 0.01 倍にするよう勧めます [361]。
 
-**実時間か、固定刻みが要るか。** 固定刻みは、歩数が走る前に決まります（L1-6）。Simulink の手引きは、スイッチの多いモデルに固定刻みを勧め、生成したコードに使えるのは固定刻みだけと書きます [402]。固定刻みのソルバーに誤差制御はなく、精度は刻み幅で決まります [407]。omc の `euler` は RoomControl で 99212 歩を使い、最大差は 0.9992 K でした（L3-1）。
+**実時間か、固定刻みが要るか。** 固定刻みは、歩数が走る前に決まります（L1-6）。Simulink の手引きは、スイッチの多いモデルに固定刻みを勧め、生成したコードに使えるのは固定刻みだけと書きます [402]。固定刻みのソルバーに誤差制御はなく、精度は刻みで決まります [407]。omc の `euler` は RoomControl で 99212 歩を使い、最大差は 0.9992 K でした（L3-1）。
 
 **FMU で渡すか。** CS の FMU の中のソルバーは、FMI の仕様の外にあります。OpenModelica 1.27.2 の CVODE の FMU は、取り込み側の許容誤差を無視しました（L3-5）。ME の FMU は、取り込む側の積分器が積分とイベントの探索をします。切替の回数が合わないときは、積分器を初期化し直しているかを疑います（L3-6、L3-9）。
 
@@ -70,16 +70,16 @@ flowchart TD
 
 | 症状 | 疑う原因 | この教材の数字（出どころ） | 読むページ | 区分 |
 | --- | --- | --- | --- | --- |
-| 刻みが極端に小さくなる、歩数が異様に多い | 剛い系に陽的な方法、不連続の上の可変刻み、`atol` が小さすぎる | 前進 Euler は刻み 0.0025 s で 36 歩目に発散（`solvers/two_mode.csv`）。SciPy の助言 [309] | L1-5、L1-7、L1-6 | 実・公 |
-| 成功と表示されるのに値がおかしい | 安定でない刻み、必要な旗の欠け | omc の Stiff2 の `euler` は「成功」で最大差 inf（`solver-om/methods.csv`） | L3-1、L1-5 | 実 |
-| 許容誤差を詰めても誤差が減らない（FMU） | 許容誤差が中のソルバーに届かない | 許容誤差 1e-3 でも 1e-10 でも 0.0005793 K（`solver-om/fmu_tolerance.csv`） | L3-5、L3-6 | 実 |
-| 許容誤差を詰めても誤差が減らない（切替のあるモデル） | 局所の物差し、切替のずれの積み上がり | RoomControl の dassl は 1e-3 で 0.01092、1e-4 で 0.02466（`solver-om/tolerance.csv`） | L1-6、L3-1 | 実 |
-| 刻みを小さくしても下げ止まる | 丸め誤差 | RK4 の最大差が 3.44e-15 から 2.44e-15（刻みを半分に。`solvers/order_slopes.csv`） | L1-4 | 実 |
-| 切替の回数が合わない | イベントを探す側がいない、1 歩に零点が複数、初期化し直さない | FMPy 0.3.26 の CVode は 68 / 127。毎回初期化し直す包みで 127（`solver-borrow/cvode_events.csv`） | L3-9、L3-6、L1-7 | 実 |
-| 道具を変えたら結果が変わった | 許容誤差の既定・意味・実装の違い | 同じ `tolerance` 1e-6 の RoomControl で、dassl は 0.0122 K、gbode は 1.555e-05 K（`solver-om/methods.csv`） | L3-1、L3-2、L3-4 | 実・公 |
-| 拘束がずれる、初期化に失敗する | 微分した式だけの積分、整合でない初期値 | 刻み 0.1 s で拘束のずれが 0.01594（0〜10 s）から 0.2816（20〜40 s）（`solvers/constraint_drift.csv`） | L2-6 | 実 |
-| 大きな系で遅い | 密な線形ソルバー | n = 1000 の LU 分解は三重対角の約 166833 倍の演算（L2-5 の式の値） | L2-5 | 実（式） |
-| 連成の刻みを大きくすると発散する | 陽的連成の安定の境目 | Jacobi 型、部品は Euler 1 回で `λH` の上限 2.0000（`solver-cosim/stability_limits.csv`） | L3-7 | 実 |
+| 刻みが極端に小さくなる、歩数が異様に多い | 剛い系に陽的な方法、不連続の上の可変刻み、`atol` が小さすぎる | 前進 Euler は刻み 0.0025 s で 36 歩目に発散（`solvers/two_mode.csv`）。SciPy の助言 [309] | [L1-5](l1-5-stiffness.md)、[L1-7](l1-7-dae-events.md)、[L1-6](l1-6-step-control.md) | 実・公 |
+| 成功と表示されるのに値がおかしい | 安定でない刻み、必要な旗の欠け | omc の Stiff2 の `euler` は「成功」で最大差 inf（`solver-om/methods.csv`） | [L3-1](l3-1-openmodelica-solvers.md)、[L1-5](l1-5-stiffness.md) | 実 |
+| 許容誤差を詰めても誤差が減らない（FMU） | 許容誤差が中のソルバーに届かない | 許容誤差 1e-3 でも 1e-10 でも 0.0005793 K（`solver-om/fmu_tolerance.csv`） | [L3-5](l3-5-fmu-embedded-solvers.md)、[L3-6](l3-6-other-fmu-types.md) | 実 |
+| 許容誤差を詰めても誤差が減らない（切替のあるモデル） | 局所の物差し、切替のずれの積み上がり | RoomControl の dassl は 1e-3 で 0.01092、1e-4 で 0.02466（`solver-om/tolerance.csv`） | [L1-6](l1-6-step-control.md)、[L3-1](l3-1-openmodelica-solvers.md) | 実 |
+| 刻みを小さくしても下げ止まる | 丸め誤差 | RK4 の最大差が 3.44e-15 から 2.44e-15（刻みを半分に。`solvers/order_slopes.csv`） | [L1-4](l1-4-order-accuracy.md) | 実 |
+| 切替の回数が合わない | イベントを探す側がいない、1 歩に零点が複数、初期化し直さない | FMPy 0.3.26 の CVode は 68 / 127。毎回初期化し直す包みで 127（`solver-borrow/cvode_events.csv`） | [L3-9](l3-9-borrowing-solvers.md)、[L3-6](l3-6-other-fmu-types.md)、[L1-7](l1-7-dae-events.md) | 実 |
+| 道具を変えたら結果が変わった | 許容誤差の既定・意味・実装の違い | 同じ `tolerance` 1e-6 の RoomControl で、dassl は 0.0122 K、gbode は 1.555e-05 K（`solver-om/methods.csv`） | [L3-1](l3-1-openmodelica-solvers.md)、[L3-2](l3-2-other-tools.md)、[L3-4](l3-4-rumoca-solvers.md) | 実・公 |
+| 拘束がずれる、初期化に失敗する | 微分した式だけの積分、整合でない初期値 | 刻み 0.1 s で拘束のずれが 0.01594（0〜10 s）から 0.2816（20〜40 s）（`solvers/constraint_drift.csv`） | [L2-6](l2-6-dae-math.md) | 実 |
+| 大きな系で遅い | 密な線形ソルバー | n = 1000 の LU 分解は三重対角の約 166833 倍の演算（[L2-5](l2-5-implicit-newton.md) の式の値） | [L2-5](l2-5-implicit-newton.md) | 実（式） |
+| 連成の刻みを大きくすると発散する | 陽的連成の安定の境目 | Jacobi 型、部品は Euler 1 回で `λH` の上限 2.0000（`solver-cosim/stability_limits.csv`） | [L3-7](l3-7-master-algorithm.md) | 実 |
 
 ## OpenModelica 1.27.2 で最初に比べる旗
 
@@ -121,6 +121,7 @@ python3 -m unittest tests/test_solver_summary.py
 - 避ける理由: [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
 - 方法ごとの特性: [L2-8 特性・アルゴリズム・実装の比較表](l2-8-comparison.md)
 - 道具ごとの旗: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
+- ほかのツール: [L3-2](l3-2-other-tools.md)。他の CAE のソルバー: [L3-8](l3-8-solver-in-other-cae.md)。外部のソルバーを借りる: [L3-9](l3-9-borrowing-solvers.md)
 - 全体の入口: [ソルバーの掘り下げ資料](index.md)
 
 ## 出典

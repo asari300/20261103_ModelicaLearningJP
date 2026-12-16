@@ -14,9 +14,9 @@ OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] �
 
 | 値 | 手引きの説明（1.27） | 手引きの扱い |
 | --- | --- | --- |
-| `dassl` | BDF 法、陰的、密行列、次数 1〜5、刻み適応。DASPK2.0 を f2c で C にしたもの | 既定 |
+| `dassl` | BDF 法、陰的、密行列、次数 1〜5、刻み適応。DASPK2.0 を f2c で C にしたもの（手引き。1.27.2 のソースは DDASKR を呼ぶ。L3-3） | 既定 |
 | `ida` | SUNDIALS の IDA。BDF 法、疎・密（既定は疎）、次数 1〜5 | |
-| `cvode` | SUNDIALS の CVODE。BDF 法か Adams-Moulton 法、密、次数 1〜12 | |
+| `cvode` | SUNDIALS の CVODE。BDF 法か Adams-Moulton 法、密、次数 1〜12（BDF は 5 まで） | |
 | `gbode` | 汎用の Runge-Kutta 法。陽・陰、次数 1〜14。既定は ESDIRK4 の単刻み | |
 | `euler` | 陽 Euler 法、固定刻み、1 次 | |
 | `rungekutta` | 古典的な RK4、陽、固定刻み | 非推奨 |
@@ -66,8 +66,8 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 読み取れることは次のとおりです。
 
-- RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。実行時間は、`qss`（RoomControl）が 0.3 s の桁で、ほかは数 ms でした（表には入れていません）。
-- `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は変わりません。理由は未確認です。
+- RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。
+- `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は変わりません。`cvode_solver.c` は区間ごとに `CVodeSetStopTime` で終点を決めて呼ぶので、1 区間に 1 歩以上かかるためと読めます [371]。DDASSL は、`INFO(4)` が 0 なら出力点を越えて積分し補間すると書きます [311]。`dassl.c` はこの設定を足しません（DDASKR は未読）。
 - Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大差は 0.3682 です。
 - RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大差が 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
 
@@ -170,7 +170,7 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![dassl・cvode・gbode の Stiff2 での許容誤差と f 評価回数の関係](../../../data/solver-om/tolerance_work_precision.svg)
 
-縦軸は最大差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。omc が要るのは [`refresh_solver_om.py`](../../../src/Modelica/solver-experiments/refresh_solver_om.py) だけです。
+縦軸は最大差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。
 
 ## よくある誤り
 
@@ -192,7 +192,8 @@ python3 -m unittest tests/test_solver_om_results.py
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-s` の値、`-tolerance`、`-jacobian`・`-ls`。本文を取得）。
 - [323] [OpenModelica 利用者の手引き 1.27: Solving](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-16。方法の性質、非推奨の一覧、CVODE の既定。本文を取得）。
 - [330] [OpenModelica v1.27.2: `simulation_options.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c)（確認日 2026-12-16。`-s` の値の配列。本文を取得）。
+- [311] [netlib: `ddassl.f`](https://www.netlib.org/ode/ddassl.f)（確認日 2026-12-17。`INFO(4)`、出力点を越えて積分し補間する。本文を取得）。
 - [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-16。`rtol`・`atol`。本文を取得）。
-- [371] [OpenModelica v1.27.2: `cvode_solver.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c)（確認日 2026-12-16。`-cvodeLinearMultistepMethod` の条件の 363・367 行、許容誤差の 573・577 行。本文を取得）。
+- [371] [OpenModelica v1.27.2: `cvode_solver.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c)（確認日 2026-12-16。`-cvodeLinearMultistepMethod` の条件の 363・367 行、許容誤差の 573・577 行、区間ごとの `CVodeSetStopTime` の 920〜922 行。本文を取得）。
 - [376] [OpenModelica 利用者の手引き 1.22: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html)（確認日 2026-12-16。`-s` の値に `heun`・`impeuler`・`trapezoid` があること。本文を取得）。
-- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。Euler・RK4 の歩数が出力区間より多い理由。`cvode` の歩数が出力点で決まる理由。実行時間の厳密な値（桁だけを書いた）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
+- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。Euler・RK4 の歩数が出力区間より多い理由。DDASKR が出力点を越えて積分するか。手元の omc の結果の、CI での再現（CI にまだ足していない）。
