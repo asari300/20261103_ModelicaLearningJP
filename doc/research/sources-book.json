@@ -8425,9 +8425,16 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-17",
+          "how": "`mutool draw -F txt` で文字を抽出し、掃引・最適化・較正の語を grep した（S146）。該当なし。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
-      "evidence": "解析の例で DASSL が既定の積分法と書き、ESDIRK45A のほうが適切と示す。2 ページの文書。",
+      "evidence": "解析の例で DASSL が既定の積分法と書き、ESDIRK45A のほうが適切と示す。2 ページの文書。 S146 が掃引・最適化・較正の語を探したが、無かった（2 ページ、図は見ていない）。",
       "read_level": "partial",
       "checked_on": "2026-12-17",
       "read_level_detail": "PDF の文字抽出。図は見ていない",
@@ -8447,9 +8454,16 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ（S146）。目次、Model Experimentation（掃引・Monte Carlo）、Model Calibration（`Design.Calibration.calibrate` の脚注）、Design Optimization（Optimization 1.0・2.x）の節。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
-      "evidence": "474 ページ。traditional solvers（Lsodar・Dassl・Euler・Rkfix2・Rkfix3・Rkfix4）の名前の箇所だけ読んだ。ソルバーの一覧の表は無い。",
+      "evidence": "474 ページ。traditional solvers（Lsodar・Dassl・Euler・Rkfix2・Rkfix3・Rkfix4）の名前の箇所だけ読んだ。ソルバーの一覧の表は無い。 S146（掘り下げ最適化 L3-7）は、Design.Experimentation の関数（perturbParameters・sweepParameter・sweepTwoParameters・sweepManyParameters・MonteCarloAnalysis）、Design.Calibration.calibrate（脚注に「正則化つきの最小二乗」）、staticCalibrate・calibrateSteadyState・checkCalibrationSensitivity、Design Optimization（旧 Design.Optimization と新しい Optimization 2.x のライブラリ。手引きはライブラリの中）の節を読んだ。",
       "read_level": "partial",
       "checked_on": "2026-12-17",
       "read_level_detail": "PDF の文字抽出。図は見ていない",
@@ -9195,6 +9209,986 @@
       ],
       "evidence": "Version 3.1.1、2016-03-29、109 ページ。アルゴリズムの一覧、外部プログラムとの接続、4.1.4・4.2 の推奨。",
       "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 710,
+      "title": "SciPy v1.18.1 `optimize/_minimize.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_minimize.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。docstring と本体の選択の分岐を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。method の一覧 15 種。None のとき constraints があれば SLSQP、bounds があれば L-BFGS-B、どちらも無ければ BFGS。tol は method ごとの許容誤差に設定される。docstring の例は Nelder-Mead と BFGS の呼び出し。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 711,
+      "title": "SciPy v1.18.1 `optimize/_optimize.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_optimize.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。`_minimize_neldermead`・`_minimize_bfgs` の署名と係数の箇所を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。Nelder-Mead は xatol=1e-4・fatol=1e-4・adaptive=False、係数 rho=1・chi=2・psi=0.5・sigma=0.5。BFGS は gtol=1e-5・norm=inf、直線探索は `_line_search_wolfe12`、`_epsilon = sqrt(eps)`。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 712,
+      "title": "SciPy v1.18.1 `optimize/_lsq/least_squares.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_lsq/least_squares.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。署名と docstring の method・x_scale の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。method は trf（既定）・dogbox・lm。lm は MINPACK の Levenberg-Marquardt で、境界と疎なヤコビアンは扱えず、小さな制約なしの問題に通常最も効率がよいと書く。ftol・xtol・gtol は 1e-8。x_scale の既定は trf・dogbox が 1、lm が 'jac'。lm は m < n のとき使えない。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 713,
+      "title": "SciPy v1.18.1 `optimize/_differentialevolution.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_differentialevolution.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。署名と docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。strategy=best1bin、maxiter=1000、popsize=15（個体数は popsize×変数の数）、tol=0.01、mutation=(0.5, 1)（世代ごとに一様に振る）、recombination=0.7、init=latinhypercube、updating=immediate、polish=True（L-BFGS-B）。停止は np.std(population_energies) <= atol + tol*|mean|。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 714,
+      "title": "SciPy v1.18.1 `optimize/_dual_annealing.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_dual_annealing.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。署名と docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。maxiter=1000、initial_temp=5230.0、restart_temp_ratio=2e-5、visit=2.62、accept=-5.0、maxfun=1e7、no_local_search=False。minimizer_kwargs の既定は L-BFGS-B。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 715,
+      "title": "SciPy v1.18.1 `optimize/_shgo.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_shgo.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。署名とサンプリング方法の検査を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。shgo(func, bounds, args=(), constraints=None, n=100, iters=1, ..., sampling_method=simplicial)。sampling_method は simplicial・sobol・halton か関数。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 716,
+      "title": "SciPy v1.18.1 `stats/_qmc.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/stats/_qmc.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.18.1。Sobol・LatinHypercube のクラスと署名を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。Sobol(d, scramble=True, bits=None, rng=None, optimization=None)。n が 2 のべきでないとバランスの性質が成り立たないと警告する。LatinHypercube(d, scramble=True, strength=1, optimization=None, rng=None)。Halton・PoissonDisk もある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 717,
+      "title": "SciPy の保守の状態（GitHub の API）",
+      "url": "https://api.github.com/repos/scipy/scipy",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で GitHub の API（`api.github.com/repos/scipy/scipy` と `/releases/latest`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。archived: false、pushed_at 2026-12-15、最新のリリースは v1.18.1（2026-08-21）。PyPI は 1.18.1（[470]。今回の取得でも 2026-08-21、Python 3.12 以上）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 718,
+      "title": "SALib v1.6.0 README",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/README.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。手法の一覧と、`from SALib.sample import saltelli`・`sobol.analyze(problem, Y, print_to_console=True)` の例。戻りの辞書の鍵は S1・S1_conf・ST・ST_conf。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 719,
+      "title": "SALib v1.6.0 `sample/morris/morris.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/morris/morris.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。署名と docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。sample(problem, N, num_levels=4, optimal_trajectories=None, local_optimization=True, seed=None)。行数は N(g+1)。optimal_trajectories は Campolongo の最適な軌道の選択。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 720,
+      "title": "SALib v1.6.0 `analyze/morris.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/morris.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。署名と統計量の計算を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。analyze(problem, X, Y, num_resamples=100, conf_level=0.95, scaled=False, print_to_console=False, num_levels=4, seed=None)。mu_star = 要素効果の絶対値の平均、sigma = np.std(ddof=1)、mu_star_conf はブートストラップ。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 721,
+      "title": "SALib v1.6.0 `util/__init__.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/util/__init__.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。`_compute_delta` の箇所を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。_compute_delta(num_levels) = num_levels / (2.0 * (num_levels - 1))。num_levels=4 なら 2/3。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 722,
+      "title": "SALib v1.6.0 `sample/sobol.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/sobol.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。v1.5.2（[578]）との差分も取って確かめた。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。sample(problem, N, *, calc_second_order=True, scramble=True, skip_values=0, seed=None)。行数は第 2 次ありで N(2D+2)、なしで N(D+2)。qmc.Sobol(d=2*D, scramble=scramble, seed=seed) を使う。skip_values は「勧めない」と書く。v1.5.2 の [578] とは diff で差が無かった。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 723,
+      "title": "SALib v1.6.0 `analyze/sobol.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/sobol.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。v1.5.2（[577]）との差分も取って確かめた。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。first_order = mean(B*(AB-A))/var、total_order = 0.5*mean((A-AB)^2)/var、var = np.var(r_[A, B])。analyze(problem, Y, calc_second_order=True, num_resamples=100, conf_level=0.95, ...)。v1.5.2 との差は import（multiprocess）と、分散が 0 のときの扱いの保護。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 724,
+      "title": "SALib v1.6.0 `sample/saltelli.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/saltelli.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。docstring の deprecated の注記と、DeprecationWarning の箇所を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。docstring に `.. deprecated:: 1.4.6`。sample 本体が DeprecationWarning を出す。README の例（[718]）は同じ版でも saltelli を使っている。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 725,
+      "title": "SALib v1.6.0 `sample/latin.py`",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/latin.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.6.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。sample(problem, N, seed=None)。区間 d=1/N の中で uniform に取り、軸ごとに rng.shuffle する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 726,
+      "title": "SALib の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/SALib/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/SALib/SALib` と `/releases/latest`）の応答を保存して読んだ。タグ v1.6.0 のファイルの存在も確かめた。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 1.6.0（2026-09-19、Python 3.10 以上、MIT）。GitHub は archived: false、pushed_at 2026-12-16、最新のリリース v1.5.2（2025-10-12）。タグ v1.6.0 は存在する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 727,
+      "title": "pyDOE v1.8.0 README",
+      "url": "https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.8.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。Factorial・Mixture・Response-Surface・Space-Filling（lhs・oa_lhd・sliced_lhs・nested_lhs など）・Low-Discrepancy（sobol_sequence・halton_sequence など）・Sensitivity Analysis（morris_sampling・saltelli_sampling）・Taguchi・Optimal・Sparse Grid の一覧。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 728,
+      "title": "pyDOE v1.8.0 `space_filling/stochastic/lhs.py`",
+      "url": "https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/pydoe/space_filling/stochastic/lhs.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.8.0。署名と docstring、`_lhsclassic` を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。lhs(n, samples, criterion, iterations, random_state, correlation_matrix, seed)。n は因子の数、samples の既定は n。criterion は center・maximin・centermaximin・correlation。criterion を指定しなければ区間の中で一様に取って並べ替える（`_lhsclassic`）。iterations の既定は 5。random_state は非推奨。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 729,
+      "title": "pyDOE v1.8.0 `factorial/factorial.py`",
+      "url": "https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/pydoe/factorial/factorial.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v1.8.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。fullfact(levels) は、各因子の水準の数の配列から、コード化した水準 0〜k-1 の設計行列を返す。ff2n・fracfact も同じファイル。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 730,
+      "title": "pyDOE の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/pyDOE/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/pydoe/pydoe` と `/releases/latest`。旧名 tisimst/pyDOE の API は同じ応答に転送される）を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 1.8.0（2026-11-27、Python 3.11 以上、BSD-3-Clause）。GitHub pydoe/pydoe は archived: false、pushed_at 2026-12-14、最新のリリース v1.8.0（2026-11-27）。tisimst/pyDOE の API は pydoe/pydoe の応答を返す。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 731,
+      "title": "pyDOE2 の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/pyDOE2/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/clicumu/pyDOE2`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 1.3.0（2020-01-27、BSD）。GitHub clicumu/pyDOE2 は fork: true（API の parent は pydoe/pydoe）、archived: false、pushed_at 2023-10-13。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 732,
+      "title": "pyDOE3 の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/pyDOE3/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/relf/pyDOE3`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 1.6.2（2026-01-12、BSD-3-Clause）。GitHub relf/pyDOE3 は archived: true、pushed_at 2026-02-09。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 733,
+      "title": "Optuna v5.1.0 README",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。README の例は `study = optuna.create_study()`・`study.optimize(objective, n_trials=100)`。objective は trial.suggest_* で値を受け取り、目的の値を返す。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 734,
+      "title": "Optuna v5.1.0 `samplers/__init__.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/__init__.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。__all__ に BaseSampler・BaseGASampler・BruteForceSampler・CmaEsSampler・GridSampler・NSGAIISampler・NSGAIIISampler・PartialFixedSampler・QMCSampler・RandomSampler・TPESampler・GPSampler。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 735,
+      "title": "Optuna v5.1.0 `study/study.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/study/study.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。`Study.__init__` と `create_study`・`optimize` の docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。self.sampler = sampler or samplers.TPESampler()。docstring は「sampler が None なら TPESampler が既定」。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 736,
+      "title": "Optuna v5.1.0 `samplers/_tpe/sampler.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_tpe/sampler.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。署名を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。TPESampler(*, ..., n_startup_trials=10, n_ei_candidates=24, gamma=None, weights=None, seed=None, multivariate=None, group=False, ..., constant_liar=True, constraints_func=None)。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 737,
+      "title": "Optuna v5.1.0 `samplers/nsgaii/_sampler.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/nsgaii/_sampler.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。署名と docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。population_size=50、mutation_prob=None（None なら 1/パラメータ数）、crossover_prob=0.9、swapping_prob=0.5。crossover の既定は UniformCrossover。mutation が None なら RandomSampler で独立に再サンプルする。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 738,
+      "title": "Optuna v5.1.0 `samplers/_gp/sampler.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_gp/sampler.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。署名と docstring を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。GPSampler(*, seed=None, independent_sampler=None, n_startup_trials=10, deterministic_objective=False, ...)。核は nu=2.5 の Matern、ハイパーパラメータは周辺対数尤度の最大化（ガンマ事前分布つき）、獲得関数は単目的で logEI。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 739,
+      "title": "Optuna v5.1.0 `samplers/_qmc.py`",
+      "url": "https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_qmc.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ v5.1.0。署名を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。QMCSampler(*, qmc_type=\"sobol\", scramble=False, seed=None, independent_sampler=None, ...)。scramble の既定が False なのは、分散環境での簡単さのためとコメントにある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 740,
+      "title": "Optuna の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/optuna/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/optuna/optuna` と `/releases/latest`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 5.1.0（2026-11-16、Python 3.10 以上、MIT）。GitHub は archived: false、pushed_at 2026-12-11、最新のリリース v5.1.0（2026-11-16）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 741,
+      "title": "pymoo 0.6.2 `pymoo/algorithms/moo/nsga2.py`（GitHub）",
+      "url": "https://raw.githubusercontent.com/anyoptimization/pymoo/0.6.2/pymoo/algorithms/moo/nsga2.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 タグ 0.6.2。署名を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。NSGA2(pop_size=100, ..., crossover=SBX(eta=15, prob=0.9), mutation=PM(eta=20), ...)。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 742,
+      "title": "pymoo の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/pymoo/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/anyoptimization/pymoo` と `/releases/latest`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 0.6.2（2026-06-28、Python 3.10 以上、Apache-2.0。project_urls に GitHub は無い）。GitHub の API の応答は full_name が the-dual-space/pymoo、archived: false、pushed_at 2026-12-13、最新のリリース 0.6.2（2026-06-28）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 743,
+      "title": "scikit-optimize の保守の状態（PyPI の JSON と GitHub の API）",
+      "url": "https://pypi.org/pypi/scikit-optimize/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PyPI の JSON と GitHub の API（`api.github.com/repos/scikit-optimize/scikit-optimize` と `/holgern/scikit-optimize`）の応答を保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。PyPI 0.10.2（2024-06-04）。project_urls は Bug Tracker・Source Code とも holgern/scikit-optimize。GitHub scikit-optimize/scikit-optimize は archived: true、pushed_at 2024-02-23。holgern/scikit-optimize は archived: false、pushed_at 2024-06-04、fork: false。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 744,
+      "title": "Dymola Model Design Tools（3ds.com の製品のページ）",
+      "url": "https://www.3ds.com/products/catia/dymola/model-design-tools",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて該当の語を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。パラメータ掃引は GUI で変数をドラッグし、全コアで並列に走る。Design Optimization は複数の基準・複数のケースでパラメータを調整し、基準の値はシミュレーション結果・周波数応答・固有値から作る。Model Calibration は測定に合うようにパラメータを調整する。関数名・算法の名前は書かない。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 745,
+      "title": "Modelon Help Center: OPTIMICA Compiler Toolkit",
+      "url": "https://help.modelon.com/latest/reference/oct/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML 全文（6000 行ほど）を保存し、タグを除いて「Solving optimization problems」「Dynamic optimization」「Derivative-Free Model Calibration of FMUs」の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。OCT は Modelon Impact の計算エンジン。最適化の算法は 2 つ。既定は LocalDAECollocationAlg（直接選点法、CasADi と IPOPT、DAE で不連続が無いとき）。もう 1 つは FMU を使う導関数を使わない較正で、Nelder-Mead に頼り、モデルが大きくパラメータ数が少ない・不連続や混合の要素があるときに使う。他のツールの FMU にも使える。n_e=50、n_cp=3、discr=LGR。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 746,
+      "title": "Modelon Help Center: Calibration（Modelon Impact のライブラリ）",
+      "url": "https://help.modelon.com/latest/library_documentation/users_guide/calibration/general_information/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて本文を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。実装は Nelder-Mead 法に限られ、小さな較正（熱交換器 1 台ほど）に向く。ライブラリは beta。軌道（時間依存）の較正は未対応で、動的シミュレーションは最後の点だけを参照と比べる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 747,
+      "title": "Modelon Help Center: Parameter sweeps",
+      "url": "https://help.modelon.com/latest/articles/how_to_parameter_sweep/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて本文を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。Method の列で Value・Range（開始・終了・ステップ数）・Choices を選ぶ。全組合せがシミュレーションされるので、実行数は急増する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 748,
+      "title": "MathWorks: Get Started with Simulink Design Optimization",
+      "url": "https://www.mathworks.com/help/sldo/getting-started-with-simulink-design-optimization.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて本文を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。Design Optimization は、モデルのパラメータの解析と調整のための関数・対話ツール・ブロック。感度の決定、試験データへの当てはめ、要件に合う調整。Monte Carlo と実験計画で設計空間を調べる。Parameter Estimation・Response Optimization・Sensitivity Analysis の節がある。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 749,
+      "title": "MathWorks: How the Optimization Algorithm Formulates Minimization Problems",
+      "url": "https://www.mathworks.com/help/sldo/ug/how-the-optimization-algorithm-formulates-minimization-problems.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて本文と式（MathML）を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。要件を制約つき最小化に変換し、モデルを繰り返しシミュレーションする。Gradient descent は fmincon、Simplex search は fminsearch（1 変数なら fminbnd）、Pattern search は patternsearch（Global Optimization Toolbox）。勾配は数値の摂動 dx = eps の 3 乗根 × max(|x|, x_typical/10) で作り、dx は積分の許容誤差に合わせて大きいと書く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 750,
+      "title": "MathWorks: sdo.OptimizeOptions",
+      "url": "https://www.mathworks.com/help/sldo/ref/sdo.optimizeoptions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて Method の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。Method: 'fmincon'（既定、導関数を使う）・'fminsearch'（導関数を使わない）・'lsqnonlin'（パラメータ推定の既定。モデル出力とデータの残差の勾配を使う）・'patternsearch'・'paretosearch'（多目的）・'surrogateopt'（代理モデル、境界が要る）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 751,
+      "title": "MathWorks: sdo.sample",
+      "url": "https://www.mathworks.com/help/sldo/ref/sdo.sample.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて例の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。格子の空間は既定で exhaustive（格子の全組合せ）。sdo.SampleOptions の Method に \"lhs\" を指定するとラテン超方格で 50 点を作る例がある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 752,
+      "title": "MathWorks: Optimization Decision Table",
+      "url": "https://www.mathworks.com/help/optim/ug/optimization-decision-table.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて表を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。目的と制約の種類ごとの解法の表。最小二乗は lsqcurvefit・lsqnonlin・lsqlin など、滑らかな非線形は fminunc・fmincon、導関数を使わないのは fminsearch。fmincon は最小二乗・線形・二次の計画には勧めない（専用の解法のほうが普通は効率的）と書く。ga・surrogateopt は混合整数、bayesopt は Statistics and Machine Learning Toolbox。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 753,
+      "title": "MathWorks: Table for Choosing a Solver（Global Optimization Toolbox）",
+      "url": "https://www.mathworks.com/help/gads/table-for-choosing-a-solver.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて表を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。滑らかで局所解なら Optimization Toolbox、滑らかで大域解なら GlobalSearch か MultiStart、滑らかでなく局所解なら patternsearch、滑らかでなく大域解なら surrogateopt か複数の初期点の patternsearch、滑らかでなく計算が重いなら surrogateopt。ga と particleswarm も挙げる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 754,
+      "title": "MathWorks: gamultiobj",
+      "url": "https://www.mathworks.com/help/gads/gamultiobj.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて Algorithms の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。gamultiobj は controlled, elitist genetic algorithm（NSGA-II の variant）を使う。多様性の維持に ParetoFraction ほかのオプション。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 755,
+      "title": "Wolfram: SystemModelParametricSimulate",
+      "url": "https://reference.wolfram.com/language/ref/SystemModelParametricSimulate.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて用法と例を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。SystemModelParametricSimulate[model, v, {p1, p2, ...}] は、パラメータ p_i を持つ変数 v の応答を作る。例に NMaximize で最適な投擲のパラメータを探すものがある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 756,
+      "title": "Wolfram: SystemModelSimulateSensitivity",
+      "url": "https://reference.wolfram.com/language/ref/SystemModelSimulateSensitivity.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて用法・Method の説明・FindFit との例を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。SystemModelSimulateSensitivity[model, {p1, ...}] は、モデルとパラメータへの感度をシミュレーションする。Method -> {\"Sensitivity\" -> \"WSM\"} は、SystemModel の状態変数の感度を CVODES で計算する。FindFit の Gradient -> \"FiniteDifference\" と比べる例がある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 757,
+      "title": "Wolfram: NMinimize",
+      "url": "https://reference.wolfram.com/language/ref/NMinimize.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて Method の説明を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。Heuristic methods として \"NelderMead\"・\"DifferentialEvolution\"・\"SimulatedAnnealing\"・\"RandomSearch\"（複数のランダムな初期点で最良の局所最小）。ほかに凸問題向けの外部ライブラリ。Method の既定は Automatic。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 758,
+      "title": "Wolfram: FindFit",
+      "url": "https://reference.wolfram.com/language/ref/FindFit.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 HTML を保存し、タグを除いて Method の説明を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く。Method の設定に ConjugateGradient・PrincipalAxis・LevenbergMarquardt・Newton・NMinimize・QuasiNewton があり、既定は Automatic。",
+      "read_level": "body",
       "checked_on": "2026-12-17"
     }
   ],

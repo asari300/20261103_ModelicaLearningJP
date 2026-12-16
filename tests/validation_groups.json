@@ -47,6 +47,7 @@
     "test_optimization_om_results.py",
     "test_optimization_fmi_results.py",
     "test_optimization_tools_results.py",
+    "test_optimization_tools_tables.py",
     "test_parameter_sweep.py",
     "test_pid_unify.py",
     "test_precice_launchers.py",

@@ -156,7 +156,8 @@ class DeepDiveShape(unittest.TestCase):
                           'l1-9-multistep-mpc.md', 'l1-10-surrogate.md', 'l1-11-cost-reproducibility.md',
                           'l2-1-least-squares-qr-svd.md', 'l2-2-kkt-sqp-interior-point.md', 'l2-3-adjoint.md', 'l2-4-sobol.md', 'l2-5-bayes.md', 'l2-6-gp-bo.md', 'l2-7-shooting.md', 'l2-8-nsga2.md',
                       'l3-1-omc-override-sweep.md', 'l3-2-fmi-flags.md', 'l3-3-omc-forward-sensitivity.md', 'l3-4-omc-optimize.md',
-                      'l3-5-om-tools.md', 'l3-8-boptest-genopt.md'})
+                      'l3-5-om-tools.md', 'l3-6-py-libs.md', 'l3-7-commercial.md',
+                      'l3-8-boptest-genopt.md'})
 
     def test_readme_and_template_exist(self):
         self.assertTrue((DEEP / 'README.md').is_file())

@@ -109,6 +109,7 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)、[L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 関連: [L2-3](l2-3-adjoint.md)（局所の感度を微分方程式で得る方法）
 - 次のページ: [L2-5 ベイズ推定と事後分布](l2-5-bayes.md)
+- SALib との対応: [L3-6](l3-6-py-libs.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
