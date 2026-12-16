@@ -1,0 +1,30 @@
+fmu,name,causality,variability,initial
+omc CS,Q,input,（なし）,（なし）
+omc CS,T,output,（なし）,（なし）
+omc CS,TEnv,input,（なし）,（なし）
+omc CS,C,parameter,fixed,（なし）
+omc CS,G,parameter,fixed,（なし）
+omc CS,T0,parameter,fixed,（なし）
+omc ME,Q,input,（なし）,（なし）
+omc ME,T,output,（なし）,（なし）
+omc ME,TEnv,input,（なし）,（なし）
+omc ME,C,parameter,fixed,（なし）
+omc ME,G,parameter,fixed,（なし）
+omc ME,T0,parameter,fixed,（なし）
+omc CS (-d=fmuExperimental),Q,input,（なし）,（なし）
+omc CS (-d=fmuExperimental),T,output,（なし）,（なし）
+omc CS (-d=fmuExperimental),TEnv,input,（なし）,（なし）
+omc CS (-d=fmuExperimental),C,parameter,fixed,（なし）
+omc CS (-d=fmuExperimental),G,parameter,fixed,（なし）
+omc CS (-d=fmuExperimental),T0,parameter,fixed,（なし）
+omc ME (-d=fmuExperimental),Q,input,（なし）,（なし）
+omc ME (-d=fmuExperimental),T,output,（なし）,（なし）
+omc ME (-d=fmuExperimental),TEnv,input,（なし）,（なし）
+omc ME (-d=fmuExperimental),C,parameter,fixed,（なし）
+omc ME (-d=fmuExperimental),G,parameter,fixed,（なし）
+omc ME (-d=fmuExperimental),T0,parameter,fixed,（なし）
+C thermal FMU (CS),TEnv,input,continuous,（なし）
+C thermal FMU (CS),Q,input,continuous,（なし）
+C thermal FMU (CS),T,output,continuous,exact
+C thermal FMU (CS),C,parameter,fixed,exact
+C thermal FMU (CS),G,parameter,fixed,exact

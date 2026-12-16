@@ -297,3 +297,8 @@
 
 - **右辺関数を借りる**：モデルの式を `f(t, x)` の関数にして、ほかの道具の積分器に渡すこと。ME の FMU では、`fmi2GetDerivatives` が `f` に当たる。イベントと再初期化は、渡した側の責任になる（L3-9）。
 - **積分器の再初期化（CVodeReInit）**：多段法の積分器が持つ過去の値（履歴）を捨て、新しい初期値から始め直すこと。右辺が不連続に変わるとき、SUNDIALS の手引きは止めて再初期化するのが普通と書く。FMPy 0.3.26 は状態が変わらないイベントのあとにしなかった（L3-9）。
+
+## 掘り下げ資料（最適化 L3-2・L3-5・L3-8）で足した用語（S144）
+
+- **方向微分・随伴微分（FMI）**：FMU の出力を入力で微分した結果に、方向（seed）の列ベクトルを右から掛けたものが方向微分（`fmi2GetDirectionalDerivative`、宣言は `providesDirectionalDerivative`）。左から掛けたものが随伴微分（FMI 3.0 の `fmi3GetAdjointDerivative`、宣言は `providesAdjointDerivatives`）。手元の omc 1.27.2 の FMU は、宣言が true でも `Function not implemented` を返した（L3-2）。
+- **KPI（BOPTEST）**：BOPTEST がテストケースごとに計算する評価量。熱的不快（K·h/ゾーン）、エネルギー使用（kWh/m²）、ピーク需要、CO2、運用費用など。面積やゾーンで正規化する（L3-8）。

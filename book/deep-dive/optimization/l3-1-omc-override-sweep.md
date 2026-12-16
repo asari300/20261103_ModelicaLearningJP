@@ -65,7 +65,7 @@ L1-1 の格子（R が 7 点、上限が 6 点）を動かした結果は、成�
 
 ## 掃引のスクリプト
 
-この教材では、Python の標準ライブラリの `subprocess` で実行体を呼びました。点ごとに、旗を作る、実行する、終了コードとログの警告を見る、結果ファイルの最後の行を表にする、の 4 つだけです。並列の実行は、実行していません。OMPython などの道具は、L3-5（準備中）で確かめます。
+この教材では、Python の標準ライブラリの `subprocess` で実行体を呼びました。点ごとに、旗を作る、実行する、終了コードとログの警告を見る、結果ファイルの最後の行を表にする、の 4 つだけです。並列の実行は、実行していません。OMPython などは [L3-5](l3-5-om-tools.md)。
 
 ## 数値例（この教材で実行したもの）
 
@@ -99,7 +99,7 @@ python3 -m unittest tests/test_optimization_om_results.py                  # CSV
 
 - 前のページ: [L1-1 パラメータスイープと実験計画](l1-1-sweep-and-doe.md)（掃引の考え方と L1-1 の表）
 - 関連: [L1-11](l1-11-cost-reproducibility.md)（`t_run` の実測は、このページが 0.02 s の桁）、[L3-3](l3-3-omc-forward-sensitivity.md)（差分による感度に `-override` を使う）
-- 準備中: L3-2「FMI の能力フラグと最適化」、L3-5「OMPython・OMSens・OMSysIdent・OMOptim の現状」
+- [L3-2](l3-2-fmi-flags.md)、[L3-5](l3-5-om-tools.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

@@ -1,0 +1,41 @@
+fmu,procedure,g_w_per_k,t600_k,analytic_t600_k
+omc CS,new instance per point,5,388.543020101,388.171293163
+omc CS,new instance per point,10,343.060149485,343.026062391
+omc CS,new instance per point,20,318.149961688,318.149846395
+omc CS,new instance per point,40,305.65,305.65
+omc CS,new instance per point,80,299.4,299.4
+omc CS,fmi2Reset on one instance,5,388.543020101,388.171293163
+omc CS,fmi2Reset on one instance,10,343.060149485,343.026062391
+omc CS,fmi2Reset on one instance,20,318.149961688,318.149846395
+omc CS,fmi2Reset on one instance,40,305.65,305.65
+omc CS,fmi2Reset on one instance,80,299.4,299.4
+omc CS,simulate_fmu(start_values),5,388.543020101,388.171293163
+omc CS,simulate_fmu(start_values),10,343.060149485,343.026062391
+omc CS,simulate_fmu(start_values),20,318.149961688,318.149846395
+omc CS,simulate_fmu(start_values),40,305.65,305.65
+omc CS,simulate_fmu(start_values),80,299.4,299.4
+omc CS,3 worker processes,5,388.543020101,388.171293163
+omc CS,3 worker processes,10,343.060149485,343.026062391
+omc CS,3 worker processes,20,318.149961688,318.149846395
+omc CS,3 worker processes,40,305.65,305.65
+omc CS,3 worker processes,80,299.4,299.4
+C thermal FMU (CS),new instance per point,5,388.171293163,388.171293163
+C thermal FMU (CS),new instance per point,10,343.026062391,343.026062391
+C thermal FMU (CS),new instance per point,20,318.149846395,318.149846395
+C thermal FMU (CS),new instance per point,40,305.65,305.65
+C thermal FMU (CS),new instance per point,80,299.4,299.4
+C thermal FMU (CS),fmi2Reset on one instance,5,388.171293163,388.171293163
+C thermal FMU (CS),fmi2Reset on one instance,10,343.026062391,343.026062391
+C thermal FMU (CS),fmi2Reset on one instance,20,318.149846395,318.149846395
+C thermal FMU (CS),fmi2Reset on one instance,40,305.65,305.65
+C thermal FMU (CS),fmi2Reset on one instance,80,299.4,299.4
+C thermal FMU (CS),simulate_fmu(start_values),5,388.171293163,388.171293163
+C thermal FMU (CS),simulate_fmu(start_values),10,343.026062391,343.026062391
+C thermal FMU (CS),simulate_fmu(start_values),20,318.149846395,318.149846395
+C thermal FMU (CS),simulate_fmu(start_values),40,305.65,305.65
+C thermal FMU (CS),simulate_fmu(start_values),80,299.4,299.4
+C thermal FMU (CS),3 worker processes,5,388.171293163,388.171293163
+C thermal FMU (CS),3 worker processes,10,343.026062391,343.026062391
+C thermal FMU (CS),3 worker processes,20,318.149846395,318.149846395
+C thermal FMU (CS),3 worker processes,40,305.65,305.65
+C thermal FMU (CS),3 worker processes,80,299.4,299.4

@@ -1,0 +1,27 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "fmpy": "0.3.26",
+  "numpy": "2.5.4",
+  "python": "3.14.7",
+  "date": "2026-12-17",
+  "command": "<python with FMPy> src/Modelica/optimization-experiments/refresh_optimization_fmi.py",
+  "models": {
+    "ThermalPlant": "src/Modelica/ThermalPlant/ThermalPlant.mo (C*der(T) = G*(TEnv - T) + Q, exported as FMI 2.0 CS and ME, with and without -d=fmuExperimental)",
+    "ThermalNative": "src/C/thermal-fmu (FMI 2.0 CS, exponential update, C and G fixed)"
+  },
+  "setup": {
+    "C": 1000.0,
+    "G": 10.0,
+    "TEnv": 293.15,
+    "Q": 500.0,
+    "communication step s": 10.0,
+    "sweep G": [
+      5.0,
+      10.0,
+      20.0,
+      40.0,
+      80.0
+    ]
+  },
+  "timing": "wall times are printed, not stored"
+}

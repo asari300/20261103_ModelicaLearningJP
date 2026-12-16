@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 204 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 19 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 220 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 20 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 144 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 372 | 27 |
+| 合計 | | 389 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 370 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 387 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]・[540]〜[559]・[570]〜[584]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606]〜[659]・[677] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -536,3 +536,25 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [603] https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html — SciPy 1.18.0 `scipy.integrate.solve_ivp`（`events`、ヤコビアン、ODE の系）（掘り下げ L3-9） 〔本文、2026-12-17〕
 [604] https://specification.modelica.org/maint/3.6/functions.html — Modelica 言語仕様 3.6: Functions（§12.9 外部関数、外部オブジェクト）（掘り下げ L3-9） 〔本文、2026-12-17〕
 [605] https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/LICENSE.txt — FMPy v0.3.26 LICENSE.txt（2-Clause BSD）（掘り下げ L3-9） 〔本文、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L3-2・L3-5・L3-8、S144）
+
+`book/deep-dive/optimization/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。
+
+[660] https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/2_4_common_schema.adoc — FMI 3.0.2 共通スキーマ（2_4_common_schema.adoc。`canGetAndSetFMUState`・`providesDirectionalDerivatives`・`providesAdjointDerivatives`・`tunable`）（掘り下げ最適化 L3-2） 〔本文、2026-12-17〕
+[661] https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/2_2_common_mechanisms.adoc — FMI 3.0.2 共通の仕組み（2_2_common_mechanisms.adoc。FMU 状態、方向微分・随伴微分）（掘り下げ最適化 L3-2） 〔本文、2026-12-17〕
+[662] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMU2.tpl — OpenModelica v1.27.2 CodegenFMU2.tpl（FMI 2.0 CS のフラグ）（掘り下げ最適化 L3-2） 〔本文、2026-12-17〕
+[663] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMUCommon.tpl — OpenModelica v1.27.2 CodegenFMUCommon.tpl（ME のフラグ）（掘り下げ最適化 L3-2） 〔本文、2026-12-17〕
+[664] https://raw.githubusercontent.com/OpenModelica/OMSens/master/README.md — OMSens README（GitHub）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[665] https://raw.githubusercontent.com/OpenModelica/OMPython/master/README.md — OMPython README（GitHub）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[666] https://raw.githubusercontent.com/OpenModelica/OMSens_Qt/master/README.md — OMSens_Qt README（GitHub）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[667] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/systemidentification.html — OpenModelica 利用者の手引き 1.27: System Identification（OMSysIdent）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[668] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/systemidentification.html — OpenModelica 利用者の手引き latest（v2.0.0-dev）: System Identification（OMSysIdent）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[669] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ompython.html — OpenModelica 利用者の手引き 1.27: OMPython（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[670] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html — OpenModelica 利用者の手引き latest（v2.0.0-dev）: OMPython（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[671] https://api.github.com/repos/OpenModelica/OMSens — GitHub REST API: OpenModelica/OMSens（ほかの OpenModelica 組織のリポジトリも同じ形の URL）（掘り下げ最適化 L3-5） 〔本文、2026-12-17〕
+[672] https://ibpsa.github.io/project1-boptest/ — BOPTEST の公式サイト（RTE・テストケース・KPI）（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
+[673] https://ibpsa.github.io/project1-boptest/docs-design/core_kpi.html — BOPTEST 設計仕様: Core KPI Specification and Calculation（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
+[674] https://api.github.com/repos/ibpsa/project1-boptest — GitHub REST API: ibpsa/project1-boptest（状態と `testcases/` の一覧）（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
+[675] https://raw.githubusercontent.com/lbl-srg/GenOpt/master/README.md — GenOpt README（GitHub）（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
+[676] https://raw.githubusercontent.com/lbl-srg/GenOpt/master/documentation/manual.pdf — GenOpt マニュアル 3.1.1（manual.pdf）（掘り下げ最適化 L3-8） 〔一部、2026-12-17〕
