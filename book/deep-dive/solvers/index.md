@@ -11,7 +11,7 @@
 | 自分のモデルに、どの方法を選ぶか。うまくいかない症状から、原因をたどるには | [L1-8 ソルバーの選び方（早見）](l1-8-choosing.md) |
 | 刻みを大きくすると、値が符号を変えながら増えるのはなぜか | [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)、[L1-5 剛性とは](l1-5-stiffness.md) |
 | ソルバーまわりの言葉（次数・剛性・index・安定）の意味。モデルから結果までの流れ | [L1-1 用語と全体の地図](l1-1-glossary-map.md) |
-| Modelica のモデルは、どんな形でソルバーに渡るか。仕様は何を決めているか | [L1-2 Modelica のモデルとソルバーの受け取る形](l1-2-model-to-solver.md) |
+| ODE・DAE の式と Modelica のモデルの関係。モデルは、どんな形でソルバーに渡るか。仕様は何を決めているか | [L1-2 Modelica のモデルとソルバーの受け取る形](l1-2-model-to-solver.md) |
 | 陽解法と陰解法は何が違うか | [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md) |
 | 「n 次の方法」とは何か。次数はどう測るか | [L1-4 次数と精度](l1-4-order-accuracy.md) |
 | 刻みを小さくすれば、いくらでも正確になるか | [L1-4 次数と精度](l1-4-order-accuracy.md)（丸め誤差の節） |
@@ -27,7 +27,7 @@
 | 推奨されないソルバーとその理由。公式の助言と、この教材の実験の対応 | [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md) |
 | 陰解法は 1 歩の中で何を解いているか。Newton 法・Jacobian とは | [L2-5 陰解法の中身](l2-5-implicit-newton.md) |
 | OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
-| FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
+| FMU（Co-Simulation）に同梱できる積分法は何か。FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 | Rumoca では何を選べるか | [L3-4](l3-4-rumoca-solvers.md) |
 | Dymola・Wolfram・Modelon・MapleSim・Simulink は、どんなソルバーを挙げているか（公式の公開文書だけ。未実行） | [L3-2](l3-2-other-tools.md) |
 | SUNDIALS・SciPy・Julia・Fortran のコードは、いまのツールのどこにあるか | [L3-3](l3-3-libraries.md) |

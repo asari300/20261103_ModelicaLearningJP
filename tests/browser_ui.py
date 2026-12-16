@@ -128,6 +128,23 @@ class BrowserUI(unittest.TestCase):
                 self.assertNotIn('図の描画に失敗', page.locator('#notice').inner_text())
         print(f'\nMeasured {total} diagrams in {len(files)} chapters on screen and print', flush=True)
 
+    def test_deep_dive_mermaid_syntax(self):
+        """掘り下げ資料（book/deep-dive/*/*.md）の mermaid が、スライドと同じ mermaid.min.js で構文を通り、描ける（S147）。"""
+        import re
+        sources = [(md.name, src) for md in sorted((ROOT / 'book/deep-dive').glob('*/*.md'))
+                   for src in re.findall(r'^```mermaid\n(.*?)^```', md.read_text(encoding='utf-8'), re.M | re.S)]
+        self.assertGreaterEqual(len(sources), 1)
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.set_content('<div id="out"></div>')
+        page.add_script_tag(path=str(ROOT / 'slides/assets/mermaid.min.js'))
+        page.evaluate("mermaid.initialize({startOnLoad: false, securityLevel: 'strict'})")
+        for index, (name, src) in enumerate(sources):
+            with self.subTest(page=name, diagram=index):
+                result = page.evaluate("""async ([id, src]) => { try { await mermaid.parse(src); const r = await mermaid.render(id, src); return {ok: r.svg.includes('<svg')}; }
+                    catch (e) { return {ok: false, error: String(e).slice(0, 300)}; } }""", [f'dd{index}', src])
+                self.assertTrue(result['ok'], result)
+
     def test_four_mermaid_types_navigate_and_print(self):
         page = self.browser.new_page(viewport={'width':1280, 'height':800})
         self.addCleanup(page.close)

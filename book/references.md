@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 239 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 288 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 22 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 160 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 427 | 27 |
+| 合計 | | 476 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 425 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 474 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[479]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606]〜[624]・[644]〜[659]・[677] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[479]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606]〜[624]・[644]〜[659]・[677]〜[709]・[759] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -524,9 +524,9 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [551] https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/Newmark.html — OpenSees 文書: Newmark Integrator（掘り下げL3-8） 〔本文、2026-12-17〕
 [552] https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/CentralDifference.html — OpenSees 文書: CentralDifference Integrator（掘り下げL3-8） 〔本文、2026-12-17〕
 [553] https://ngspice.sourceforge.io/docs/ngspice-manual.pdf — Ngspice User’s Manual（Version 47+ 開発版、2026-11-15）（掘り下げL3-8） 〔一部、2026-12-17〕
-[554] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/summary-of-time-marching-solution.html — EnergyPlus Engineering Reference 26.2: Summary of Time-marching Solution（掘り下げL3-8） 〔本文、2026-12-17〕
-[555] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-through-the-walls.html — EnergyPlus Engineering Reference 26.2: Conduction Through The Walls（掘り下げL3-8） 〔本文、2026-12-17〕
-[556] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-finite-difference-solution.html — EnergyPlus Engineering Reference 26.2: Conduction Finite Difference Solution（掘り下げL3-8） 〔本文、2026-12-17〕
+[554] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/summary-of-time-marching-solution.html — EnergyPlus Engineering Reference 26.2: Summary of Time-marching Solution（公式のドメインではない独立のアーカイブ。EnergyPlus の README が Big Ladder の独立したアーカイブと書く。掘り下げL3-8） 〔本文、2026-12-17〕
+[555] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-through-the-walls.html — EnergyPlus Engineering Reference 26.2: Conduction Through The Walls（公式のドメインではない独立のアーカイブ。EnergyPlus の README が Big Ladder の独立したアーカイブと書く。掘り下げL3-8） 〔本文、2026-12-17〕
+[556] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-finite-difference-solution.html — EnergyPlus Engineering Reference 26.2: Conduction Finite Difference Solution（公式のドメインではない独立のアーカイブ。EnergyPlus の README が Big Ladder の独立したアーカイブと書く。掘り下げL3-8） 〔本文、2026-12-17〕
 [557] https://doi.org/10.1016/0021-9991%2886%2990099-9 — Issa（1986）Solution of the implicitly discretised fluid flow equations by operator-splitting（J. Comput. Phys. 62）（掘り下げL3-8） 〔要旨、2026-12-17〕
 [558] https://doi.org/10.1109/tcs.1975.1084079 — Ho・Ruehli・Brennan（1975）The modified nodal approach to network analysis（IEEE Trans. Circuits Syst. 22）（掘り下げL3-8） 〔要旨、2026-12-17〕
 [559] https://doi.org/10.1016/0017-9310%2872%2990054-3 — Patankar・Spalding（1972）A calculation procedure for heat, mass and momentum transfer in three-dimensional parabolic flows（Int. J. Heat Mass Transfer 15）（掘り下げL3-8） 〔要旨、2026-12-17〕
@@ -606,3 +606,57 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [674] https://api.github.com/repos/ibpsa/project1-boptest — GitHub REST API: ibpsa/project1-boptest（状態と `testcases/` の一覧）（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
 [675] https://raw.githubusercontent.com/lbl-srg/GenOpt/master/README.md — GenOpt README（GitHub）（掘り下げ最適化 L3-8） 〔本文、2026-12-17〕
 [676] https://raw.githubusercontent.com/lbl-srg/GenOpt/master/documentation/manual.pdf — GenOpt マニュアル 3.1.1（manual.pdf）（掘り下げ最適化 L3-8） 〔一部、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L3-6・L3-7、S146）
+
+`book/deep-dive/optimization/` の L3-6・L3-7 が引く。[336]・[470]・[477]・[478]・[577]・[578]・[640]・[642]・[643] は既存の番号を再び引く。章ではないので、件数の表の「主軸の章が引く」には数えない。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [710]〜[758] は、すべて使った。
+[710] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_minimize.py — SciPy v1.18.1 `optimize/_minimize.py`（`minimize` の method の一覧、method が None のときの選び方（制約があれば SLSQP、境界だけなら L-BFGS-B、どちらも無ければ BFGS）、`tol` が各 method の許容誤差に配られること。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[711] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_optimize.py — SciPy v1.18.1 `optimize/_optimize.py`（Nelder–Mead の既定（`xatol`・`fatol` 1e-4、`adaptive=False`、係数 1・2・0.5・0.5）、BFGS の既定（`gtol` 1e-5、無限大ノルム、強 Wolfe 条件の直線探索）、差分の刻み `_epsilon`。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[712] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_lsq/least_squares.py — SciPy v1.18.1 `optimize/_lsq/least_squares.py`（`least_squares` の既定（`method='trf'`、`ftol`・`xtol`・`gtol` 1e-8、`loss='linear'`、`jac='2-point'`）と method の説明。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[713] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_differentialevolution.py — SciPy v1.18.1 `optimize/_differentialevolution.py`（`differential_evolution` の既定（`best1bin`、`popsize` 15、`tol` 0.01、`mutation` (0.5, 1)、`recombination` 0.7、`init='latinhypercube'`、`polish=True`）と収束の判定。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[714] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_dual_annealing.py — SciPy v1.18.1 `optimize/_dual_annealing.py`（`dual_annealing` の既定（`maxiter` 1000、`initial_temp` 5230、`restart_temp_ratio` 2e-5、`visit` 2.62、`accept` -5.0）と、局所探索に L-BFGS-B を使うこと。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[715] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_shgo.py — SciPy v1.18.1 `optimize/_shgo.py`（`shgo` の既定（`n` 100、`iters` 1、`sampling_method='simplicial'`）と、標本の方法 `sobol`・`halton`。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[716] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/stats/_qmc.py — SciPy v1.18.1 `stats/_qmc.py`（`scipy.stats.qmc` の `Sobol`（`scramble=True` が既定、2 のべき乗の個数が望ましい）と `LatinHypercube`（`scramble=True`、`strength=1`、`optimization=None`）、`Halton`・`PoissonDisk`。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[717] https://api.github.com/repos/scipy/scipy — SciPy の保守の状態（GitHub の API）（`archived` と最後の push、最新のリリース。PyPI 側は [470]。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[718] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/README.rst — SALib v1.6.0 README（手法の一覧（Sobol・Morris・eFAST・RBD-FAST・Delta・DGSM・Shapley・HDMR・PAWN など）と、`saltelli.sample`・`sobol.analyze` の例。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[719] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/morris/morris.py — SALib v1.6.0 `sample/morris/morris.py`（Morris の標本（`num_levels` 4、`optimal_trajectories`、`local_optimization`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[720] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/morris.py — SALib v1.6.0 `analyze/morris.py`（Morris の解析（`mu`・`mu_star`・`sigma`・`mu_star_conf`、`num_resamples` 100、`conf_level` 0.95、`num_levels` 4）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[721] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/util/__init__.py — SALib v1.6.0 `util/__init__.py`（`_compute_delta`（`num_levels / (2 (num_levels - 1))`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[722] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/sobol.py — SALib v1.6.0 `sample/sobol.py`（Sobol 指数の標本（`calc_second_order` が既定で真、行数 `N(2D+2)` または `N(D+2)`、`scramble=True`、内部で `scipy.stats.qmc.Sobol`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[723] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/sobol.py — SALib v1.6.0 `analyze/sobol.py`（1 次・全効果の推定式（`first_order`・`total_order`）、分散は `A` と `B` を合わせた `np.var`、`num_resamples` 100。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[724] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/saltelli.py — SALib v1.6.0 `sample/saltelli.py`（`saltelli.sample` が 1.4.6 から非推奨と書くこと。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[725] https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/sample/latin.py — SALib v1.6.0 `sample/latin.py`（ラテン超方格の標本（各軸を N 区間に切り、区間の中で一様に取り、軸ごとに並べ替える）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[726] https://pypi.org/pypi/SALib/json — SALib の保守の状態（PyPI の JSON と GitHub の API）（PyPI の最新 1.6.0（2026-09-19）、GitHub の最新リリース v1.5.2 との食い違い、`archived` と最後の push。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[727] https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/README.md — pyDOE v1.8.0 README（機能の一覧（`fullfact`・`lhs`・Sobol 列など）。GitHub の所在は pydoe/pydoe。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[728] https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/pydoe/space_filling/stochastic/lhs.py — pyDOE v1.8.0 `space_filling/stochastic/lhs.py`（`lhs(n, samples=None, criterion=None, iterations=None, ..., seed=None)` の引数の順と既定。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[729] https://raw.githubusercontent.com/pydoe/pydoe/v1.8.0/pydoe/factorial/factorial.py — pyDOE v1.8.0 `factorial/factorial.py`（`fullfact(levels)`（水準の数の配列から全組合せ）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[730] https://pypi.org/pypi/pyDOE/json — pyDOE の保守の状態（PyPI の JSON と GitHub の API）（pyDOE 1.8.0（2026-11-27）、GitHub の所在 pydoe/pydoe、最後の push。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[731] https://pypi.org/pypi/pyDOE2/json — pyDOE2 の保守の状態（PyPI の JSON と GitHub の API）（pyDOE2 1.3.0（2020-01-27）、GitHub clicumu/pyDOE2 の最後の push 2023-10-13、pydoe/pydoe の fork。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[732] https://pypi.org/pypi/pyDOE3/json — pyDOE3 の保守の状態（PyPI の JSON と GitHub の API）（pyDOE3 1.6.2（2026-01-12）、GitHub relf/pyDOE3 は archived。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[733] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/README.md — Optuna v5.1.0 README（`objective(trial)`・`trial.suggest_float`・`study.optimize` の例。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[734] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/__init__.py — Optuna v5.1.0 `samplers/__init__.py`（サンプラーの一覧（`TPESampler`・`CmaEsSampler`・`GPSampler`・`NSGAIISampler`・`NSGAIIISampler`・`QMCSampler`・`GridSampler`・`RandomSampler`・`BruteForceSampler` ほか）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[735] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/study/study.py — Optuna v5.1.0 `study/study.py`（サンプラーを指定しないときの既定（`TPESampler`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[736] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_tpe/sampler.py — Optuna v5.1.0 `samplers/_tpe/sampler.py`（`TPESampler` の既定（`n_startup_trials` 10、`n_ei_candidates` 24、`seed` None、`multivariate`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[737] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/nsgaii/_sampler.py — Optuna v5.1.0 `samplers/nsgaii/_sampler.py`（`NSGAIISampler` の既定（`population_size` 50、`crossover_prob` 0.9、`swapping_prob` 0.5、交叉は一様交叉、突然変異は独立にサンプル）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[738] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_gp/sampler.py — Optuna v5.1.0 `samplers/_gp/sampler.py`（`GPSampler` の既定（`n_startup_trials` 10、`deterministic_objective=False`）と、Matérn 2.5 の核・logEI・周辺対数尤度の最大化。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[739] https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_qmc.py — Optuna v5.1.0 `samplers/_qmc.py`（`QMCSampler` の既定（`qmc_type="sobol"`、`scramble=False`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[740] https://pypi.org/pypi/optuna/json — Optuna の保守の状態（PyPI の JSON と GitHub の API）（Optuna 5.1.0（2026-11-16）、MIT、`archived` と最後の push。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[741] https://raw.githubusercontent.com/anyoptimization/pymoo/0.6.2/pymoo/algorithms/moo/nsga2.py — pymoo 0.6.2 `pymoo/algorithms/moo/nsga2.py`（GitHub）（`NSGA2` の既定（`pop_size=100`、`SBX(eta=15, prob=0.9)`、`PM(eta=20)`）。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[742] https://pypi.org/pypi/pymoo/json — pymoo の保守の状態（PyPI の JSON と GitHub の API）（pymoo 0.6.2（2026-06-28）、Apache-2.0。GitHub の API は anyoptimization/pymoo を the-dual-space/pymoo に転送。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[743] https://pypi.org/pypi/scikit-optimize/json — scikit-optimize の保守の状態（PyPI の JSON と GitHub の API）（PyPI 0.10.2（2024-06-04）の project_urls は holgern/scikit-optimize を指す。scikit-optimize/scikit-optimize は archived。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[744] https://www.3ds.com/products/catia/dymola/model-design-tools — Dymola Model Design Tools（3ds.com の製品のページ）（Dymola の設計ツールの 3 つの節（Sweeping Parameters・Design Optimization・Model Calibration）の説明。製品紹介で、手引きではない。版は不明。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[745] https://help.modelon.com/latest/reference/oct/ — Modelon Help Center: OPTIMICA Compiler Toolkit（OCT の動的最適化（直接選点法と IPOPT、`n_e` 50・`n_cp` 3・`LGR`）と、導関数を使わない較正（Nelder–Mead 法）。Help Center v10.27.0。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[746] https://help.modelon.com/latest/library_documentation/users_guide/calibration/general_information/ — Modelon Help Center: Calibration（Modelon Impact のライブラリ）（Calibration ライブラリは Nelder–Mead 法だけ、beta 版、時間依存の較正は未対応。Help Center v10.27.0。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[747] https://help.modelon.com/latest/articles/how_to_parameter_sweep/ — Modelon Help Center: Parameter sweeps（パラメータ掃引の方法（Value・Range・Choices）と、全組合せを実行すること。Help Center v10.27.0。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[748] https://www.mathworks.com/help/sldo/getting-started-with-simulink-design-optimization.html — MathWorks: Get Started with Simulink Design Optimization（機能の一覧（パラメータ推定・応答の最適化・感度解析・Monte Carlo・実験計画）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[749] https://www.mathworks.com/help/sldo/ug/how-the-optimization-algorithm-formulates-minimization-problems.html — MathWorks: How the Optimization Algorithm Formulates Minimization Problems（3 つの方法（Gradient Descent は fmincon、Simplex Search は fminsearch と fminbnd、Pattern Search は patternsearch）と、勾配を数値の摂動で作る式。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[750] https://www.mathworks.com/help/sldo/ref/sdo.optimizeoptions.html — MathWorks: sdo.OptimizeOptions（`Method` の選択肢（`fmincon` が最適化の既定、`lsqnonlin` がパラメータ推定の既定、`fminsearch`・`patternsearch`・`paretosearch`・`surrogateopt`）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[751] https://www.mathworks.com/help/sldo/ref/sdo.sample.html — MathWorks: sdo.sample（標本の方法（格子の `exhaustive`、`lhs`）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[752] https://www.mathworks.com/help/optim/ug/optimization-decision-table.html — MathWorks: Optimization Decision Table（Optimization Toolbox の解法の選び方の表（`fminsearch`・`fminunc`・`fmincon`・`lsqnonlin`・`lsqcurvefit`・`linprog`・`quadprog`）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[753] https://www.mathworks.com/help/gads/table-for-choosing-a-solver.html — MathWorks: Table for Choosing a Solver（Global Optimization Toolbox）（問題の性質ごとの推奨（`GlobalSearch`・`MultiStart`・`patternsearch`・`surrogateopt`、そのほか `ga`・`particleswarm`）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[754] https://www.mathworks.com/help/gads/gamultiobj.html — MathWorks: gamultiobj（多目的の遺伝的アルゴリズム（制御つきエリート戦略の GA、NSGA-II の変種）。R2026b の表示。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[755] https://reference.wolfram.com/language/ref/SystemModelParametricSimulate.html — Wolfram: SystemModelParametricSimulate（パラメータを引数にして、モデルをシミュレーションする関数。2018 年（11.3）導入、2022 年（13.2）更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[756] https://reference.wolfram.com/language/ref/SystemModelSimulateSensitivity.html — Wolfram: SystemModelSimulateSensitivity（パラメータへの感度のシミュレーションと、`Method -> {"Sensitivity" -> "WSM"}`（CVODES）。2018 年（11.3）導入。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[757] https://reference.wolfram.com/language/ref/NMinimize.html — Wolfram: NMinimize（大域的な数値最小化。Method の選択肢（`NelderMead`・`DifferentialEvolution`・`SimulatedAnnealing`・`RandomSearch`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
+[758] https://reference.wolfram.com/language/ref/FindFit.html — Wolfram: FindFit（当てはめ。Method の選択肢（`LevenbergMarquardt`・`Newton`・`QuasiNewton`・`ConjugateGradient`・`PrincipalAxis`・`NMinimize`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕

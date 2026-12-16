@@ -96,6 +96,7 @@ python3 -m unittest tests/test_optimization_om_results.py
 - 関連: [L1-4](l1-4-search-methods.md)・[L1-5](l1-5-gradient-methods.md)（手引きの記述だけを書いた最適化）、[L3-3](l3-3-omc-forward-sensitivity.md)
 - 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)（Ipopt の内点法の考え方）
 - 次の段: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
+- 商用の最適化: [L3-7](l3-7-commercial.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
