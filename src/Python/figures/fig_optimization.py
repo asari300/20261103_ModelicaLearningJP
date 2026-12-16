@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Optimization deep dive, level 1 (S127, S129): sweep and design of experiments, sensitivity, Gauss-Newton identification, search methods,
-gradient methods, global methods, Monte Carlo, cost and reproducibility.
+"""Optimization deep dive, level 1 (S127, S129, S133): sweep and design of experiments, sensitivity, Gauss-Newton identification, search methods,
+gradient methods, global methods, Monte Carlo, cost and reproducibility; S133: Pareto front, multi-step MPC, response surface.
 
-The computations are in src/Python/optimization/ (doe, sensitivity, identify, search; S129: gradient, globalopt, montecarlo, cost).  The room, the MPC and the
+The computations are in src/Python/optimization/ (doe, sensitivity, identify, search; S129: gradient, globalopt, montecarlo, cost; S133: pareto, horizon, surrogate).  The room, the MPC and the
 objective are those of chapter 36, the 1R1C room and its synthetic data are those of chapter 33; nothing is rewritten.
 This module writes data/optimization/ (CSV and SVG) and says which numbers the pages of book/deep-dive/optimization/ must contain.
 Wall-clock timing is not written here: it changes from run to run (python3 src/Python/optimization/doe.py --time, cost.py --time).
@@ -24,6 +24,9 @@ import gradient as gd  # noqa: E402
 import globalopt as go  # noqa: E402
 import montecarlo as mc  # noqa: E402
 import cost  # noqa: E402
+import horizon as hz  # noqa: E402
+import pareto as pa  # noqa: E402
+import surrogate as sg  # noqa: E402
 
 ident = idf.ident
 TOPIC = 'optimization'
@@ -33,7 +36,10 @@ CHAPTERS = ('book/deep-dive/optimization/l1-1-sweep-and-doe.md',
             'book/deep-dive/optimization/l1-4-search-methods.md',
             'book/deep-dive/optimization/l1-5-gradient-methods.md',
             'book/deep-dive/optimization/l1-6-global-methods.md',
+            'book/deep-dive/optimization/l1-7-pareto-front.md',
             'book/deep-dive/optimization/l1-8-monte-carlo.md',
+            'book/deep-dive/optimization/l1-9-multistep-mpc.md',
+            'book/deep-dive/optimization/l1-10-surrogate.md',
             'book/deep-dive/optimization/l1-11-cost-reproducibility.md')
 
 GRID_SHOW_R = doe.GRID_R
@@ -424,10 +430,164 @@ def cost_part(out):
             'cost_runs': str(len(text.splitlines()) - 1), 'cost_first_row': text.splitlines()[1], 'cost_bad_row': bad_text.splitlines()[4]}
 
 
+# --- page 7: weighted sum and Pareto front (S133) ------------------------------------------------------------------
+
+SQ_LAMBDAS = (0.0, 1.0, 3.0, 10.0, 100.0, 1000.0)
+PENALTY_MUS = (0.01, 0.03, 0.1, 0.3, 10.0)
+TOY_LAMBDAS = (0.5, 1.0, 2.0)
+STRATEGY_JA = {'exception': '何も返さない（例外のまま）', 'nan': 'nan を返す', 'zero': '0 を返す', 'large': '1e9 を返す'}
+
+
+def pareto_part(out):
+    ds = pa.designs()
+    sq = [(d['cost'], d['sq']) for d in ds]
+    dv = [(d['cost'], d['dev']) for d in ds]
+    front_sq, hull_sq = pa.pareto_front(sq), pa.supported(sq)
+    front_dv, hull_dv = pa.pareto_front(dv), pa.supported(dv)
+    write_csv(out / 'pareto_designs.csv', ('design', 'cost_yen', 'sq_deviation_k2h', 'deviation_kh', 'energy_kwh', 'front_sq', 'weighted_sq', 'front_dev', 'weighted_dev'),
+              [(d['name'], f"{d['cost']:.2f}", f"{d['sq']:.3f}", f"{d['dev']:.3f}", f"{d['energy']:.4f}", int(i in front_sq), int(i in hull_sq), int(i in front_dv), int(i in hull_dv))
+               for i, d in enumerate(ds)])
+    name = lambda i: ds[i]['name']
+    nice = lambda n: {'pid': 'PID', 'hysteresis': 'ヒステリシス', 'mpc': '1 ステップ MPC'}.get(n, f'w = {n[2:]}')
+    ctrl_rows = []
+    for i, d in enumerate(ds[:3]):
+        doms = [name(j) for j in range(len(ds)) if j != i and pa.dominates(sq[j], sq[i])]
+        ctrl_rows.append(f"| {nice(d['name'])} | {d['energy']:.2f} | {d['cost']:.1f} | {d['sq']:.2f} | {d['dev']:.2f} | "
+                         + ('なし（非支配）' if not doms else f'{len(doms)} 設計（例: {nice(doms[0])}）') + ' |')
+    lam_rows, lam_csv = [], []
+    for lam in SQ_LAMBDAS:
+        i = pa.weighted_choice(sq, lam)
+        lam_rows.append(f"| {lam:g} | {nice(name(i))} | {ds[i]['cost']:.1f} | {ds[i]['sq']:.2f} |")
+        lam_csv.append(('sq', f'{lam:g}', name(i), f'{sq[i][0]:.2f}', f'{sq[i][1]:.3f}'))
+    bp_sq = pa.breakpoints(sq, hull_sq)
+    bp_dv = pa.breakpoints(dv, hull_dv)
+    edges = [0.0] + bp_dv + [math.inf]
+    dev_rows = []
+    for k, i in enumerate(hull_dv):
+        lo, hi = edges[k], edges[k + 1]
+        span_text = f'{hi:.2f} より小さい' if k == 0 else (f'{lo:.2f} より大きい' if k == len(hull_dv) - 1 else f'{lo:.2f} から {hi:.2f}')
+        dev_rows.append(f"| {span_text} | {nice(name(i))} | {ds[i]['cost']:.1f} | {ds[i]['dev']:.2f} |")
+        lam_csv.append(('dev', span_text, name(i), f'{dv[i][0]:.2f}', f'{dv[i][1]:.3f}'))
+    write_csv(out / 'pareto_lambda.csv', ('penalty', 'lambda', 'chosen_design', 'cost_yen', 'penalty_value'), lam_csv)
+    missed = [i for i in front_dv if i not in hull_dv]
+    eps_i = pa.epsilon_choice(dv, pa.LIMIT)
+    pen_rows, pen_csv = [], []
+    for mu in PENALTY_MUS:
+        i = pa.penalty_choice(dv, pa.LIMIT, mu)
+        over = max(0.0, dv[i][1] - pa.LIMIT)
+        pen_rows.append(f"| {mu:g} | {nice(name(i))} | {ds[i]['cost']:.1f} | {ds[i]['dev']:.2f} | {over:.2f} |")
+        pen_csv.append((f'{mu:g}', name(i), f'{dv[i][0]:.2f}', f'{dv[i][1]:.3f}', f'{over:.3f}'))
+    write_csv(out / 'pareto_penalty.csv', ('mu', 'chosen_design', 'cost_yen', 'deviation_kh', 'excess_over_limit_kh'), pen_csv)
+    toy = [(n, x, y) for n, x, y in pa.TOY]
+    toy_rows, toy_csv = [], []
+    for lam in TOY_LAMBDAS:
+        js = [x + lam * y for _, x, y in toy]
+        toy_rows.append(f'| {lam:g} | ' + ' | '.join(f'{j:.1f}' for j in js) + ' |')
+        toy_csv.append((f'{lam:g}', *(f'{j:.3f}' for j in js)))
+    write_csv(out / 'pareto_toy.csv', ('lambda', 'J_A', 'J_B', 'J_C'), toy_csv)
+    fails = {s: pa.search_with_failures(s) for s in pa.STRATEGIES}
+    write_csv(out / 'pareto_failure.csv', ('strategy', 'status', 'w', 'j', 'evaluations', 'failed_runs'),
+              [(s, r['status'], f"{r['w']:.6f}", '' if r['j'] is None else f"{r['j']:.3f}", r['evals'], r['failed']) for s, r in fails.items()])
+    fail_rows = []
+    for s, r in fails.items():
+        if r['status'] == 'stopped':
+            fail_rows.append(f"| {STRATEGY_JA[s]} | {r['evals']} 回目の評価で中断（w = {r['w']:.2f}） | - | - |")
+        else:
+            fail_rows.append(f"| {STRATEGY_JA[s]} | {r['evals']} 回（うち失敗 {r['failed']} 回） | {r['w']:.4f} | {r['j']:.2f} |")
+    kinds = {i: ('weighted' if i in hull_dv else 'front' if i in front_dv else 'dominated') for i in range(len(ds))}
+    series = []
+    for kind, label, color in (('dominated', 'dominated', '#8a8a8a'), ('front', 'non-dominated, no weight selects it', '#c1121f'), ('weighted', 'selected by some weight', '#1f6fb2')):
+        idx = [i for i in range(len(ds)) if kinds[i] == kind]
+        series.append({'name': label, 'x': [dv[i][0] for i in idx], 'y': [dv[i][1] for i in idx], 'color': color})
+    svgplot.scatter_chart(
+        out / 'pareto_front.svg', series,
+        title='Cost and deviation of 17 designs of the room at R = 3 K/kW',
+        desc=f'Electricity cost in yen against the deviation sum |e| dt in K h for {len(ds)} designs. {len(front_dv)} are non-dominated; only {len(hull_dv)} of them minimise the weighted sum for some weight, the other {len(missed)} lie above the line between neighbours.',
+        x_label='cost for 24 h (yen)', y_label='sum of |T - 21| dt (K h)')
+    toy_hull = pa.supported([(x, y) for _, x, y in toy])
+    return {
+        'pa_designs': str(len(ds)), 'pa_front_sq': str(len(front_sq)), 'pa_hull_sq': str(len(hull_sq)),
+        'pa_front_dev': str(len(front_dv)), 'pa_hull_dev': str(len(hull_dv)), 'pa_missed': str(len(missed)),
+        'pa_ctrl_rows': ctrl_rows, 'pa_lam_rows': lam_rows, 'pa_dev_rows': dev_rows, 'pa_pen_rows': pen_rows, 'pa_toy_rows': toy_rows,
+        'pa_fail_rows': fail_rows, 'pa_bp_first': f'{bp_sq[0]:.2f}', 'pa_bp_last': f'{bp_sq[-1]:.1f}', 'pa_bp_dev': [f'{b:.2f}' for b in bp_dv],
+        'pa_eps_name': nice(name(eps_i)), 'pa_eps_cost': f'{dv[eps_i][0]:.1f}', 'pa_eps_dev': f'{dv[eps_i][1]:.2f}', 'pa_limit': f'{pa.LIMIT:g}',
+        'pa_eps_on_hull': str(eps_i in hull_dv), 'pa_toy_hull': str(len(toy_hull)),
+        'pa_nan_first': str(pa.min_with_nan([math.nan, 3.0, 2.0])), 'pa_nan_second': f'{pa.min_with_nan([3.0, math.nan, 2.0]):.1f}',
+        'pa_opt_w': f"{fails['large']['w']:.4f}",
+    }
+
+
+# --- page 9: multi-step MPC (S133) ----------------------------------------------------------------------------------
+
+HORIZONS = (1, 2, 4, 8, 16)
+BINARY_RUN = (1, 2, 4, 8)
+BINARY_COUNT_ONLY = (16, 24)
+
+
+def horizon_part(out):
+    rows_csv, rows3, rows2, bin_rows, res2 = [], [], [], [], {}
+    for resistance in (3.0, 2.0):
+        for n in HORIZONS:
+            r = hz.run_gradient(n, resistance)
+            rows_csv.append(('gradient', n, f'{resistance:.1f}', f"{r['energy']:.3f}", f"{r['dev']:.3f}", f"{r['sq']:.3f}", r['solves'], r['evals'], f"{r['per_solve']:.1f}"))
+            if resistance == 3.0:
+                rows3.append(f"| {n} | {r['energy']:.2f} | {r['dev']:.2f} | {r['sq']:.2f} | {r['per_solve']:.1f} | {r['evals']} | {2 ** n} |")
+            else:
+                res2[n] = r
+                rows2.append(f"| {n} | {r['energy']:.2f} | {r['dev']:.2f} |")
+    per = {n: next(float(r[8]) for r in rows_csv if r[0] == 'gradient' and r[1] == n and r[2] == '3.0') for n in HORIZONS}
+    for n in BINARY_RUN:
+        r = hz.run_binary(n, 3.0)
+        rows_csv.append(('binary', n, '3.0', f"{r['energy']:.3f}", f"{r['dev']:.3f}", f"{r['sq']:.3f}", r['solves'], r['evals'], f"{r['per_solve']:.1f}"))
+        bin_rows.append(f"| {n} | {r['energy']:.2f} | {r['dev']:.2f} | {r['sq']:.2f} | {2 ** n} | {r['evals']} |")
+    for n in BINARY_COUNT_ONLY:
+        bin_rows.append(f"| {n} | 未実行 | 未実行 | 未実行 | {2 ** n} | {96 * 2 ** n} |")
+    write_csv(out / 'horizon_closed_loop.csv', ('method', 'steps', 'resistance_k_per_kw', 'energy_kwh', 'deviation_kh', 'sq_deviation_k2h', 'solves', 'evaluations', 'evaluations_per_solve'), rows_csv)
+    svgplot.line_chart(
+        out / 'horizon_evals.svg',
+        [{'name': 'projected gradient (evaluations per solve)', 'x': list(HORIZONS), 'y': [math.log10(per[n]) for n in HORIZONS], 'color': '#1f6fb2'},
+         {'name': 'all on/off sequences (2^N)', 'x': list(HORIZONS), 'y': [math.log10(2 ** n) for n in HORIZONS], 'color': '#c1121f', 'dash': '7 4'}],
+        title='Evaluations per solve against the prediction horizon N',
+        desc='log10 of the evaluations of one solve against the number of steps N from 1 to 16. The enumeration of all on/off sequences needs 2^N; the projected gradient method, warm started, needs 2.0 gradient evaluations at N = 1 and 246.3 at N = 16.',
+        x_label='prediction horizon N (steps of 0.25 h)', y_label='log10 of evaluations per solve (-)')
+    ch36 = hz.cap.run('mpc', 3.0)               # chapter 36's one-step MPC: N = 1 must give the same numbers
+    r2 = res2
+    r2_text = (f"電力量は N = 1 の {r2[1]['energy']:.2f} が N = 4 で {r2[4]['energy']:.2f}、逸脱は {r2[1]['dev']:.2f} が {r2[4]['dev']:.2f} で止まり")
+    assert (f"{r2[8]['energy']:.2f}", f"{r2[8]['dev']:.2f}") == (f"{r2[4]['energy']:.2f}", f"{r2[4]['dev']:.2f}") == (f"{r2[16]['energy']:.2f}", f"{r2[16]['dev']:.2f}")
+    return {'hz_rows': rows3, 'hz_rows_r2': rows2, 'hz_r2_text': r2_text, 'hz_bin_rows': bin_rows, 'hz_ch36_e': f"{ch36['energy']:.2f}", 'hz_ch36_dev': f"{ch36['dev']:.2f}",
+            'hz_tol': f'{hz.TOL:.0e}'.replace('e-0', 'e-'), 'hz_tau_steps': f"{3.0 * hz.hv.CAPACITY / hz.hv.DT:.0f}"}
+
+
+
+# --- page 10: response surface (S133) -------------------------------------------------------------------------------
+
+def surrogate_part(out):
+    rows, (lo, hi) = sg.study()
+    write_csv(out / 'surrogate_fit.csv', ('degree', 'coefficients', 'train_rms_kwh', 'validation_rms_kwh', 'validation_max_kwh', 'leave_one_out_rms_kwh'),
+              [(r['degree'], r['coefficients'], f"{r['train']:.4f}", f"{r['valid']:.4f}", f"{r['valid_max']:.4f}", f"{r['loo']:.4f}") for r in rows])
+    fit_rows = [f"| {r['degree']} 次 | {r['coefficients']} | {r['train']:.3f} | {r['valid']:.3f} | {r['valid_max']:.2f} | {r['loo']:.3f} |" for r in rows]
+    ext = sg.extrapolation()
+    write_csv(out / 'surrogate_extrapolation.csv', ('resistance_k_per_kw', 'heater_limit_kw', 'true_kwh', 'quadratic_kwh', 'error_kwh'),
+              [(f"{e['r']:.1f}", f'{sg.EXTRAPOLATION_CAP:.1f}', f"{e['true']:.3f}", f"{e['pred']:.3f}", f"{e['pred'] - e['true']:.3f}") for e in ext])
+    ext_rows = [f"| {e['r']:.1f} | {e['true']:.2f} | {e['pred']:.2f} | {e['pred'] - e['true']:+.2f} |" for e in ext]
+    svgplot.line_chart(
+        out / 'surrogate_extrapolation.svg',
+        [{'name': 'room model (24 h electricity)', 'x': [e['r'] for e in ext], 'y': [e['true'] for e in ext], 'color': '#1f6fb2'},
+         {'name': 'quadratic response surface', 'x': [e['r'] for e in ext], 'y': [e['pred'] for e in ext], 'color': '#c1121f', 'dash': '7 4'}],
+        title='Quadratic response surface against the room model along R (heater limit 6 kW)',
+        desc='Electricity for 24 h in kWh against the thermal resistance R from 1 to 8 K/kW. The fit used samples with R from 2 to 6. Inside that range the surface is within 4 kWh; below 2 the model is flat at 48 kWh while the surface rises, and above 6 the model keeps falling while the surface rises again.',
+        x_label='thermal resistance R (K/kW)', y_label='electricity for 24 h (kWh)')
+    by = {r['degree']: r for r in rows}
+    inside = max(abs(e['pred'] - e['true']) for e in ext if 2.0 <= e['r'] <= 6.0)
+    return {'sg_fit_rows': fit_rows, 'sg_ext_rows': ext_rows, 'sg_lo': f'{lo:.2f}', 'sg_hi': f'{hi:.2f}', 'sg_inside': f'{inside:.2f}',
+            'sg_ratio4': f"{by[4]['valid'] / by[4]['train']:.0f}", 'sg_first': f"{by[1]['valid'] / by[1]['train']:.2f}"}
+
+
 def build(out):
     out = Path(out)
     values = {}
-    for part in (sweep_part, design_part, sensitivity_part, identification_part, search_part, gradient_part, global_part, monte_carlo_part, cost_part):
+    for part in (sweep_part, design_part, sensitivity_part, identification_part, search_part, gradient_part, global_part, monte_carlo_part, cost_part,
+                 pareto_part, horizon_part, surrogate_part):
         values.update(part(out))
     values.pop('fit', None)
     return values
@@ -449,6 +609,11 @@ def CLAIMS(values):
     claims += v['go_rows'] + [v['go_fail_seed'], v['go_fail_f'], v['go_room_total'], v['go_room_min'], v['go_room_max'], v['go_room_spread']]
     claims += [v['mc_first_std'], v['mc_first_lo'], v['mc_first_hi'], v['mc_sigma'], v['mc_exact_mean']] + v['mc_err_rows'] + v['mc_dist_rows'] + v['mc_lin_rows']
     claims += v['cost_rows'] + v['cost_wall_rows'] + [v['cost_hash'], v['cost_hash_other'], v['cost_hash_error'], v['cost_error_rows'], v['cost_first_row'], v['cost_bad_row']] + v['cost_sum_rows'] + [v['cost_sum_fsum']]
+    claims += v['pa_ctrl_rows'] + v['pa_lam_rows'] + v['pa_dev_rows'] + v['pa_pen_rows'] + v['pa_toy_rows'] + v['pa_fail_rows']
+    claims += [v['pa_designs'], v['pa_front_dev'], v['pa_hull_dev'], v['pa_missed'], v['pa_bp_first'], v['pa_bp_last'], *v['pa_bp_dev'],
+               v['pa_eps_cost'], v['pa_eps_dev'], v['pa_limit'], v['pa_opt_w'], v['pa_nan_second']]
+    claims += v['hz_rows'] + [v['hz_r2_text']] + v['hz_bin_rows'] + [v['hz_ch36_e'], v['hz_ch36_dev'], v['hz_tol'], v['hz_tau_steps']]
+    claims += v['sg_fit_rows'] + v['sg_ext_rows'] + [v['sg_lo'], v['sg_hi'], v['sg_inside'], v['sg_ratio4']]
     seen = []
     for c in claims:
         if c not in seen:

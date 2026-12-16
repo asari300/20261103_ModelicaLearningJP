@@ -152,7 +152,9 @@ class DeepDiveShape(unittest.TestCase):
         self.assertEqual(index_errors(topic='optimization', expected=27), [])
         self.assertEqual({p.name for p in pages(topic='optimization')},
                          {'l1-1-sweep-and-doe.md', 'l1-2-sensitivity.md', 'l1-3-identification.md', 'l1-4-search-methods.md',
-                          'l1-5-gradient-methods.md', 'l1-6-global-methods.md', 'l1-8-monte-carlo.md', 'l1-11-cost-reproducibility.md'})
+                          'l1-5-gradient-methods.md', 'l1-6-global-methods.md', 'l1-7-pareto-front.md', 'l1-8-monte-carlo.md',
+                          'l1-9-multistep-mpc.md', 'l1-10-surrogate.md', 'l1-11-cost-reproducibility.md',
+                          'l3-1-omc-override-sweep.md', 'l3-3-omc-forward-sensitivity.md', 'l3-4-omc-optimize.md'})
 
     def test_readme_and_template_exist(self):
         self.assertTrue((DEEP / 'README.md').is_file())

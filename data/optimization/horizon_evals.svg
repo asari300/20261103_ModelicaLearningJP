@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Evaluations per solve against the prediction horizon N</title>
+<desc>log10 of the evaluations of one solve against the number of steps N from 1 to 16. The enumeration of all on/off sequences needs 2^N; the projected gradient method, warm started, needs 2.0 gradient evaluations at N = 1 and 246.3 at N = 16.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="300.61" x2="698" y2="300.61" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="304.61" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1</text>
+<line x1="78" y1="239.91" x2="698" y2="239.91" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="243.91" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="179.22" x2="698" y2="179.22" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="183.22" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3</text>
+<line x1="78" y1="118.52" x2="698" y2="118.52" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="122.52" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="248.90" y1="354" x2="248.90" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="248.90" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="646.33" y1="354" x2="646.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="646.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.04 129.67,299.08 209.15,262.04 368.13,237.38 686.08,216.15" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,343.04 129.67,324.77 209.15,288.22 368.13,215.14 686.08,68.96" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">projected gradient (evaluations per solve)</text>
+<line x1="406" y1="24" x2="424" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="430" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">all on/off sequences (2^N)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">prediction horizon N (steps of 0.25 h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of evaluations per solve (-)</text>
+</svg>

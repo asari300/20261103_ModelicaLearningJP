@@ -107,7 +107,9 @@ python3 -m unittest tests/test_optimization_experiments.py
 ## もっと深く
 
 - 前のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
-- 準備中: L1-7「重み付き和とパレート前線」（失敗を目的関数にどう入れるか）、L3-2「FMI の能力フラグと最適化」、L3-1「OpenModelica の `-override` 掃引」
+- 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)（失敗を目的関数にどう入れるか）
+- 準備中: L3-2「FMI の能力フラグと最適化」
+- `t_run` の実測: [L3-1 OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md)（0.02 s の桁）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

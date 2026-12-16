@@ -1,0 +1,3 @@
+case,rc,message
+no_optimica,255,The model was not compiled with -g=Optimica and the corresponding goal function. The optimization solver cannot be used.
+load_without_optimica_flag,false,Missing token: SEMICOLON

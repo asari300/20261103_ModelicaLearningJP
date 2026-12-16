@@ -1,0 +1,14 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "msl": "4.1.0",
+  "date": "2026-12-16",
+  "ipopt": "3.14.19 MUMPS 5.8.1",
+  "command": "python3 src/Modelica/optimization-experiments/refresh_optimization_om.py",
+  "models": {
+    "sweep": "OptimizationExperiments.RoomMPC",
+    "probe": "OptimizationExperiments.OverrideProbe",
+    "sensitivity": "OptimizationExperiments.Room1R1C",
+    "optimize": "OptimalControl.{BatchReactorClass,BatchReactorMin,BatchReactorMayer,RoomOCP,RoomJClass}"
+  },
+  "timing": "wall times are not stored (they change from run to run)"
+}
