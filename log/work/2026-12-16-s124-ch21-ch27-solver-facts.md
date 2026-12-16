@@ -33,7 +33,7 @@ S119 の調査（`doc/research/solvers-2026-12-16.md` の 8 節）の 3・5・6�
 - 実行した（手元）: `tests.test_references_status` 7 件 OK。`.venv/bin/python scripts/validate_all.py`（core）は `PASS=352 FAIL=0 SKIP=0 EXPECTED_FAIL=0`。
 - 実行した（手元）: `check_docs.py`・`validate_repository.py` は締めの検査の欄。
 - 未実行: Rumoca・omc の実行（新しい実験はしない）、`mise run explainers:check`（Chromium。CI にない）、`render_excalidraw.py`（esm.sh の取得が要る）、`mise run check`・`lang:test` など。
-- CI の結果: 【親が記入】
+- CI の結果: S124 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 締めの検査
 
