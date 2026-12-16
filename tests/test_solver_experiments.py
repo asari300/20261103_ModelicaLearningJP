@@ -18,6 +18,7 @@ for sub in ('src/Python/solvers', 'src/Python/figures', 'scripts'):
 import build_figures as bf  # noqa: E402
 import adaptive as ad  # noqa: E402
 import control as ct  # noqa: E402
+import dae as dx  # noqa: E402
 import events as evt  # noqa: E402
 import experiments as ex  # noqa: E402
 import fig_solvers  # noqa: E402
@@ -512,15 +513,88 @@ class PagesMatchTheOutput(unittest.TestCase):
             values = bf.build_module(module, Path(tmp))
         claims = module.CLAIMS(values)
         text = (ROOT / 'book/deep-dive/solvers/l1-4-order-accuracy.md').read_text(encoding='utf-8')
-        self.assertEqual(bf.missing_claims(claims, text + '\n'.join(
-            (ROOT / 'book/deep-dive/solvers' / n).read_text(encoding='utf-8') for n in (
-                'l1-3-explicit-implicit.md', 'l1-5-stiffness.md', 'l2-1-runge-kutta-butcher.md', 'l2-2-dormand-prince.md', 'l2-3-stability-regions.md',
-                'l1-6-step-control.md', 'l1-7-dae-events.md', 'l2-4-multistep.md', 'l2-5-implicit-newton.md'))), [])
+        every_page = '\n'.join(p.read_text(encoding='utf-8') for p in sorted((ROOT / 'book/deep-dive/solvers').glob('l[123]-*.md')))   # all pages of the topic (S132: not a fixed list)
+        self.assertEqual(bf.missing_claims(claims, text + every_page), [])
         broken = text.replace('| 0.25 | 20 | 0.0515 |', '| 0.25 | 20 | 0.0516 |')
         self.assertNotEqual(broken, text)
         self.assertTrue(bf.missing_claims([fig_solvers.order_row(values, '0.25')], broken))
         page = (ROOT / 'book/deep-dive/solvers/l2-3-stability-regions.md').read_text(encoding='utf-8')
         self.assertTrue(bf.missing_claims([fig_solvers.limit_row(values, 'RK4', 4)], page.replace('| 2.7853 |', '| 2.7854 |')))
+
+
+class DaeIndexAndDrift(unittest.TestCase):
+    """S132 (L2-6, L2-7): the structural analysis, the drift of the constraint, the index-3 backward Euler.  The page numbers are in fig_solvers.py's CLAIMS."""
+
+    def test_the_matching_gives_the_known_indices_and_the_pendulum_differentiates_the_constraint_twice(self):
+        got = {k: dx.analyse(v) for k, v in dx.EXAMPLES.items()}
+        self.assertEqual({k: r['index'] for k, r in got.items()}, {'chapter05': 1, 'capacitors': 2, 'pendulum': 3})
+        self.assertEqual({k: r['dof'] for k, r in got.items()}, {'chapter05': 1, 'capacitors': 1, 'pendulum': 2})
+        diffs = {label: d for label, d, _, _ in got['pendulum']['equations']}
+        self.assertEqual(diffs, {'E1': 0, 'E2': 0, 'E3': 0, 'E4': 0, 'E5': 0, "E5'": 1, "E1'": 1, "E2'": 1, "E5''": 2})
+        self.assertEqual(got['capacitors']['max_diff'], 1)
+
+    def test_every_matched_variable_is_in_its_equation_and_used_once(self):
+        for key, eqs in dx.EXAMPLES.items():
+            r = dx.analyse(eqs)
+            matched = [m for _, _, _, m in r['equations'] if m is not None]
+            self.assertEqual(len(matched), len(set(matched)), key)
+            for _, _, inc, m in r['equations']:
+                if m is not None:
+                    self.assertIn(m, inc)
+                    self.assertFalse((m[0], m[1] + 1) in r['variables'], 'only the highest derivative is matched')
+
+    def test_a_system_that_needs_no_differentiation_gets_none(self):
+        r = dx.analyse([('a', [('x', 1), ('y', 0)]), ('b', [('y', 0), ('x', 0)])])
+        self.assertEqual((r['max_diff'], r['index'], len(r['equations'])), (0, 1, 2))
+
+    def test_the_newton_matrix_of_backward_euler_is_the_jacobian_of_its_residual(self):
+        h, prev, u = 0.01, dx.START, [0.4, -0.9, 0.1, 0.05, 8.0]
+
+        def residual(u):
+            x, y, vx, vy, lam = u
+            return [x - prev[0] - h * vx, y - prev[1] - h * vy, vx - prev[2] + h * lam * x, vy - prev[3] + h * (lam * y + dx.G), x * x + y * y - dx.L ** 2]
+        a, eps = dx.be_matrix(u, h), 1e-7
+        for j in range(5):
+            up = list(u)
+            up[j] += eps
+            for i, (f1, f0) in enumerate(zip(residual(up), residual(u))):
+                self.assertAlmostEqual((f1 - f0) / eps, a[i][j], delta=1e-5, msg=(i, j))
+
+    def test_the_drift_grows_with_time_and_with_the_fourth_power_of_the_step_and_baumgarte_holds_it(self):
+        plain, _ = dx.drift_run(0.1)
+        plain_half, _ = dx.drift_run(0.05)
+        stab, _ = dx.drift_run(0.1, dx.ALPHA, dx.BETA)
+        self.assertAlmostEqual(plain_half[2] / plain_half[1], 4.0, delta=0.3)          # windows 10-20 and 20-40 s: the time doubles, the drift quadruples
+        self.assertAlmostEqual(plain[2] / plain_half[2], 16.0, delta=1.5)              # the step halves, the drift falls by 2^4
+        self.assertLess(max(stab) / min(stab), 1.1)                                    # flat in time
+        self.assertLess(stab[2] * 500, plain[2])
+
+    def test_index_three_backward_euler_converges_but_the_condition_number_grows_and_an_inconsistent_start_blows_up_lam(self):
+        ref = dx.reference()
+        a, b = dx.be_run(0.01, ref), dx.be_run(0.005, ref)
+        for key in ('x', 'vx', 'lam'):
+            self.assertAlmostEqual(a[key] / b[key], 2.0, delta=0.4, msg=key)           # first order
+        self.assertAlmostEqual(b['cond'] / a['cond'], 4.0, delta=0.5)
+        starts = dx.inconsistent_starts()
+        l1, l2 = (dx.first_step(h, starts['velocity']) for h in (0.005, 0.0025))
+        p1, p2 = (dx.first_step(h, starts['position']) for h in (0.005, 0.0025))
+        self.assertAlmostEqual(l2 / l1, 2.0, delta=0.3)
+        self.assertAlmostEqual(p2 / p1, 4.0, delta=0.5)
+        self.assertAlmostEqual(dx.first_step(0.0025, starts['consistent']), dx.lam_consistent(dx.START), delta=0.01)
+
+    def test_the_files_of_the_new_pages_are_the_output_of_the_experiments(self):
+        module = bf.load_module(ROOT / 'src/Python/figures/fig_solvers.py')
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            values = module.dae_part(out)
+            for name in ('pantelides_structure.csv', 'pantelides_summary.csv', 'constraint_drift.csv', 'constraint_drift.svg',
+                         'index3_backward_euler.csv', 'index3_inconsistent_start.csv'):
+                self.assertEqual((out / name).read_bytes(), (ROOT / 'data/solvers' / name).read_bytes(), name)
+        claims = module.dae_claims(values)
+        self.assertEqual(len(claims), len(set(claims)))
+        pages = ''.join((ROOT / 'book/deep-dive/solvers' / n).read_text(encoding='utf-8') for n in ('l2-6-dae-math.md', 'l2-7-not-recommended.md'))
+        self.assertEqual(bf.missing_claims(claims, pages), [])
+        self.assertTrue(bf.missing_claims([module.dae_drift_row(values, '0.05')], pages.replace('| 0.0042 |', '| 0.0043 |')))
 
 
 if __name__ == '__main__':
