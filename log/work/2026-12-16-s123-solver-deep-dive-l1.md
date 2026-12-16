@@ -42,7 +42,7 @@
 - `python3 scripts/validate_repository.py`: 0 件。`build_figures.py --check`: 25 モジュール、146 ファイル、差 0、誤り 0。`build_slides.py`: 36 章・489 枚（05 章を戻したので、`slides/` は main と同じ）。
 - ページの字数（`inventory.py` の数え方）: L1-3 3462、L1-4 3032、L1-5 3353。05 章: 5936 → 5936（変えていない。上限 4000 はすでに超過）。
 - `check_docs.py`、`handoff.py`、漏洩検査: 下の表。
-- CI の結果: 【親が記入】
+- CI の結果: S123 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 | 検査 | 件数 |
 | --- | --- |
