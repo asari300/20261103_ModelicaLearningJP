@@ -1,0 +1,10 @@
+# S134: ESI の deb（OpenFOAM v2606、ubuntu noble）の SHA-256。sha256sum -c の形（`<hash>  <name>`）。# の行は読み飛ばす。
+# 出どころ: https://dl.openfoam.com/repos/deb/dists/noble/main/binary-amd64/Packages（2026-12-16 に取得。Release の日付 2026-06-22）。
+#   Release.gpg を repo の公開鍵（https://dl.openfoam.com/pubkey.gpg）で gpgv 検査（Good signature）し、Release の SHA256 が Packages のそれと一致するのを確かめた。
+# 一覧が無い・空のときは、scripts/esi-deb-cache.sh verify が従来の経路（apt が配布元の索引で照合）に倒す。版を変えたら作り直す（ファイル名は OPENFOAM_VERSION）。
+79666b921aa19085a963501b4fc45e8ec6e7783413e80bf1ad1e8e4c971da9c4  openfoam-selector_1.0.6-1_all.deb
+db8b1e75f3e8af5a5ec39f3f0a37f601b31c05eed6667aac25de58034a11f6ba  openfoam2606-common_2606.0~rc2-1_all.deb
+8e93dc4b0da213219ff18d9d510ead0614d75c42bb2392f7ea94b9a69ed4e296  openfoam2606-dev_2606.0~rc2-1_amd64.deb
+96ab1deea6f9818492c7603809e2eb03e3b4f3a3d61791b1089623ffc9c1de69  openfoam2606-source_2606.0~rc2-1_all.deb
+1923c6c4f90d0d87a91d18dc54033aa5eec271ffb1441b696792a4fcb1391d11  openfoam2606-tools_2606.0~rc2-1_amd64.deb
+ef129961af180427090ff04938845c54a21419376474baa371559bad31e19a26  openfoam2606_2606.0~rc2-1_amd64.deb
