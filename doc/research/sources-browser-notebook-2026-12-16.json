@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "title": "Rumoca ブラウザ版（Playground）",
+      "url": "https://cognipilot.github.io/rumoca/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（HTML と Chromium での操作）",
+      "evidence": "タイトル「Rumoca WASM + Monaco Editor」。X-Frame-Options・CSP なし、access-control-allow-origin: *、coi-serviceworker.js を使い crossOriginIsolated になる。モデルを URL で渡す記述は無い"
+    },
+    {
+      "id": 2,
+      "title": "Rumoca README（main）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "Rust 製の Modelica コンパイラ。Apache-2.0。npm @cognipilot/rumoca と PyPI rumoca がある。Playground は「インストール不要」"
+    },
+    {
+      "id": 3,
+      "title": "Rumoca リリース v0.11.1",
+      "url": "https://github.com/CogniPilot/rumoca/releases/tag/v0.11.1",
+      "accessed": "2026-12-16",
+      "status": "一部（GitHub API でアセット一覧と digest を読んだ）",
+      "evidence": "2026-12-09。rumoca-linux-x86_64 の digest は sha256:c3ab50ef…。v0.11.0 は 2026-11-30"
+    },
+    {
+      "id": 4,
+      "title": "npm @cognipilot/rumoca",
+      "url": "https://www.npmjs.com/package/@cognipilot/rumoca",
+      "accessed": "2026-12-16",
+      "status": "一部（レジストリの JSON と tarball を読んだ）",
+      "evidence": "0.11.1、Apache-2.0、解凍 83,687,652 B、23 ファイル、tarball 25,239,516 B。核の WASM 54,842,778 B。simulate_model などの API を d.ts で確認"
+    },
+    {
+      "id": 5,
+      "title": "Rumoca 言語対応の状況",
+      "url": "https://github.com/CogniPilot/rumoca/blob/main/docs/user-guide/src/language/support-status.md",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "できること（when・connect・BLT・index 低下など）と既知の制限（高 index、イベントの多いモデルで auto が止まる、大きなライブラリ）"
+    },
+    {
+      "id": 6,
+      "title": "Rumoca Web Playground の章",
+      "url": "https://github.com/CogniPilot/rumoca/blob/main/docs/user-guide/src/tools/playground.md",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "フル WASM の Playground。実行ブロックは同じ WASM。MSL 規模はブラウザの保管域とメモリが制約。大きいものはネイティブを勧める"
+    },
+    {
+      "id": 7,
+      "title": "Rumoca ライブラリの章",
+      "url": "https://github.com/CogniPilot/rumoca/blob/main/docs/user-guide/src/language/libraries.md",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "--source-root、MODELICAPATH、MSL・CMM の固定版"
+    },
+    {
+      "id": 8,
+      "title": "Rumoca Python API の章",
+      "url": "https://github.com/CogniPilot/rumoca/blob/main/docs/user-guide/src/tools/python.md",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（先頭 70 行）",
+      "evidence": "pip install rumoca、rumoca[all] に %%modelica マジック"
+    },
+    {
+      "id": 9,
+      "title": "Rumoca ユーザーガイド（Running Simulations、公開版）",
+      "url": "https://cognipilot.github.io/rumoca/user-guide/simulation/running.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（Chromium で操作）",
+      "evidence": "▶ Simulate の実行ブロック。SympyDecay は 501 点・302.0 ms。ブロックはシナリオ（モデル名）に結びつく"
+    },
+    {
+      "id": 10,
+      "title": "Rumoca リポジトリ（GitHub API）",
+      "url": "https://api.github.com/repos/CogniPilot/rumoca",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（JSON）",
+      "evidence": "license Apache-2.0、pushed_at 2026-12-16、homepage http://rumoca.cognipilot.org/"
+    },
+    {
+      "id": 11,
+      "title": "OpenModelica Playground 1.28",
+      "url": "https://playground.openmodelica.org/1.28/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（HTML と Chromium での操作）",
+      "evidence": "クライアント: Home・OMShell・Simulator・FMI・OMPlot・OMNotebook・OMEdit・Files・Storage。COOP same-origin と COEP require-corp。X-Frame-Options・frame-ancestors なし。ホームの版は v1.28.0-dev.beta.1.25+g240fd7004f.rust"
+    },
+    {
+      "id": 12,
+      "title": "playground.openmodelica.org のルートの一覧と README.html",
+      "url": "https://playground.openmodelica.org/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "1.28/・latest/・v1.28.0-dev.beta.1/ と zip（87M・89M）。「latest/ は master のビルド」。uploadRustNightlyWeb in .CI/common.groovy"
+    },
+    {
+      "id": 13,
+      "title": "OpenModelicaCompiler-web-1.28.zip 内の README.md",
+      "url": "https://playground.openmodelica.org/OpenModelicaCompiler-web-1.28.zip",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（zip 91,324,444 B を取得して README を読んだ）",
+      "evidence": "自前ホストの手順、COOP/COEP の要件（無くても動くが取り消し・進捗・ネイティブ FMU の書き出しが使えない）、解凍 295,515,452 B・261 ファイル、simulator/config.json の形と ?config=。omc の WASM は 80,795,057 B"
+    },
+    {
+      "id": 14,
+      "title": "OpenModelica User's Guide: Web build",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/webbrowser.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "ネットワーク接続は libraries.openmodelica.org・クラウドストレージ・LLM だけ。モデルも結果も送らない。制限、プライバシー、URL でモデルを渡す記述は無い"
+    },
+    {
+      "id": 15,
+      "title": "Simulator ページのソース",
+      "url": "https://playground.openmodelica.org/1.28/simulator/index.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "URL 引数 class・package・version・action・embed・config・id・driver"
+    },
+    {
+      "id": 16,
+      "title": "OMShell Terminal ページのソースとホーム",
+      "url": "https://playground.openmodelica.org/1.28/omc-terminal/index.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ",
+      "evidence": "起動時に installPackage(Modelica)。ホームは omc_eval('getVersion()') を表示"
+    },
+    {
+      "id": 17,
+      "title": "OpenModelica の OSMC-License.txt と README",
+      "url": "https://github.com/OpenModelica/OpenModelica/blob/master/OSMC-License.txt",
+      "accessed": "2026-12-16",
+      "status": "一部（冒頭を読んだ）",
+      "evidence": "AGPL v3 か OSMC-PL v1.8 を受け取り手が選ぶ。GitHub の API の判定は NOASSERTION"
+    },
+    {
+      "id": 18,
+      "title": "OpenModelica リリース（GitHub API）",
+      "url": "https://github.com/OpenModelica/OpenModelica/releases",
+      "accessed": "2026-12-16",
+      "status": "一部（API の最新 6 件）",
+      "evidence": "v1.27.2 2026-10-30、v1.28.0-dev.beta.1 2026-12-04（pre-release）、v2.0.0-dev 2026-12-01"
+    },
+    {
+      "id": 19,
+      "title": "OpenModelica ダウンロード（Linux）",
+      "url": "https://openmodelica.org/download/download-linux/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "apt install openmodelica（全部入り）、omc（CLI のみ）。最新の正式版は 1.27.1 と書く。OMNotebook への言及は無い"
+    },
+    {
+      "id": 20,
+      "title": "OpenModelica ダウンロード（Windows）",
+      "url": "https://openmodelica.org/download/download-windows/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "openmodelicaup（管理者権限なし）。OMEdit を挙げ、OMNotebook・OMShell への言及は無い"
+    },
+    {
+      "id": 21,
+      "title": "OpenModelica User's Guide: OMNotebook",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "ガイドは v2.0.0-dev の表記。.onb は XML、Shift+Enter で omc に送る、DrModelica・DrControl"
+    },
+    {
+      "id": 22,
+      "title": "OMNotebook リポジトリ（archived）",
+      "url": "https://github.com/OpenModelica/OMNotebook",
+      "accessed": "2026-12-16",
+      "status": "一部（API の JSON）",
+      "evidence": "archived、pushed_at 2019-03-20。現在は OpenModelica 本体の OMNotebook/"
+    },
+    {
+      "id": 23,
+      "title": "OMWebbook",
+      "url": "https://github.com/OpenModelica/OMWebbook",
+      "accessed": "2026-12-16",
+      "status": "一部（README の冒頭）",
+      "evidence": "オンラインの対話ノート。Docker で自前ホスト。2026-12-11 に更新"
+    },
+    {
+      "id": 24,
+      "title": "jupyter-openmodelica",
+      "url": "https://github.com/OpenModelica/jupyter-openmodelica",
+      "accessed": "2026-12-16",
+      "status": "一部（README の冒頭と API）",
+      "evidence": "OMPython 経由のカーネル。最後の更新 2020-10-16"
+    },
+    {
+      "id": 25,
+      "title": "OMJulia.jl",
+      "url": "https://github.com/OpenModelica/OMJulia.jl",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "v1.1.0（2026-11-19）、BSD-3-Clause"
+    },
+    {
+      "id": 26,
+      "title": "OMPython",
+      "url": "https://github.com/OpenModelica/OMPython",
+      "accessed": "2026-12-16",
+      "status": "一部（API と PyPI の JSON）",
+      "evidence": "v4.1.0（2026-09-01）。LICENSE の冒頭は OpenModelica Run-Time System Public License 系"
+    },
+    {
+      "id": 27,
+      "title": "ModelingToolkit.jl",
+      "url": "https://github.com/SciML/ModelingToolkit.jl",
+      "accessed": "2026-12-16",
+      "status": "一部（API と LICENSE の冒頭）",
+      "evidence": "v11.48.0（2026-12-03）、MIT"
+    },
+    {
+      "id": 28,
+      "title": "Modia.jl",
+      "url": "https://github.com/ModiaSim/Modia.jl",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "v0.12.3（2026-02-16）、MIT"
+    },
+    {
+      "id": 29,
+      "title": "Pluto.jl",
+      "url": "https://github.com/fonsp/Pluto.jl",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "v1.1.1（2026-12-13）、MIT"
+    },
+    {
+      "id": 30,
+      "title": "IJulia.jl",
+      "url": "https://github.com/JuliaLang/IJulia.jl",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "v1.34.5（2026-12-03）、MIT"
+    },
+    {
+      "id": 31,
+      "title": "FMPy",
+      "url": "https://github.com/CATIA-Systems/FMPy",
+      "accessed": "2026-12-16",
+      "status": "一部（API、PyPI、LICENSE の冒頭）",
+      "evidence": "v0.3.32（2026-09-09）、BSD-2-Clause"
+    },
+    {
+      "id": 32,
+      "title": "PyFMI",
+      "url": "https://github.com/modelon-community/PyFMI",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "PyFMI-2.24.0（2026-11-23）、LGPL-3.0"
+    },
+    {
+      "id": 33,
+      "title": "JupyterLite",
+      "url": "https://jupyterlite.readthedocs.io/en/stable/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約と API）",
+      "evidence": "ブラウザだけで動く JupyterLab、静的ホスティング。jupyterlite 0.9.0（2026-12-14）、BSD-3-Clause"
+    },
+    {
+      "id": 34,
+      "title": "jupyterlite pyodide-kernel",
+      "url": "https://github.com/jupyterlite/pyodide-kernel",
+      "accessed": "2026-12-16",
+      "status": "一部（API と PyPI）",
+      "evidence": "0.9.0（2026-12-15）、BSD-3-Clause"
+    },
+    {
+      "id": 35,
+      "title": "marimo",
+      "url": "https://github.com/marimo-team/marimo",
+      "accessed": "2026-12-16",
+      "status": "一部（API と PyPI）",
+      "evidence": "0.26.1（2026-12-03）、Apache-2.0、Python 3.11 以上"
+    },
+    {
+      "id": 36,
+      "title": "marimo: WASM guide",
+      "url": "https://docs.marimo.io/guides/wasm/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "Pyodide。メモリ 2 GB、スレッド・プロセスは協調的な代用、Chrome を推奨"
+    },
+    {
+      "id": 37,
+      "title": "marimo: exporting guide",
+      "url": "https://docs.marimo.io/guides/exporting/",
+      "accessed": "2026-12-16",
+      "status": "要旨だけ（S101 の記録の引用。今回は再取得せず）",
+      "evidence": "export html-wasm は自己完結の対話 HTML。export html は CDN から読む（S101 が 251 件を観測）"
+    },
+    {
+      "id": 38,
+      "title": "Quarto",
+      "url": "https://github.com/quarto-dev/quarto-cli",
+      "accessed": "2026-12-16",
+      "status": "一部（API と LICENSE の冒頭）",
+      "evidence": "v1.11.9（2026-10-30）、MIT"
+    },
+    {
+      "id": 39,
+      "title": "Binder: user guidelines",
+      "url": "https://mybinder.readthedocs.io/en/latest/about/user-guidelines.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "メモリ 1〜2 GB、10 分無操作で停止、ボランティア運営、保証なし"
+    },
+    {
+      "id": 40,
+      "title": "Google Colab FAQ",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "最大 12 時間、資源は保証されない。apt への言及は無い"
+    },
+    {
+      "id": 41,
+      "title": "GitHub Codespaces の課金",
+      "url": "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "個人アカウントの無料枠: 120 コンピュート時間・15 GB 月"
+    },
+    {
+      "id": 42,
+      "title": "FMI Standard のサイト",
+      "url": "https://fmi-standard.org/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "layered standard に FMI-LS-WASM を挙げる（版の記載なし）"
+    },
+    {
+      "id": 43,
+      "title": "fmi-ls-wasm",
+      "url": "https://github.com/modelica/fmi-ls-wasm",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（README）",
+      "evidence": "FMI 3.0 API の WIT への対応づけの草案。規範ではない。2026-11-12 に更新"
+    },
+    {
+      "id": 44,
+      "title": "Bodylight.js",
+      "url": "https://github.com/creative-connections/Bodylight-Scenarios",
+      "accessed": "2026-12-16",
+      "status": "要旨だけ（検索結果の要約と GitHub の API）",
+      "evidence": "FMU を Emscripten で WASM にして Web コンポーネントで載せる。Scenarios は MIT・2026-11-09、Components は MIT・2026-05-07"
+    },
+    {
+      "id": 45,
+      "title": "WASM 系の GitHub リポジトリ（modelscript ほか）",
+      "url": "https://github.com/modelscript/modelscript",
+      "accessed": "2026-12-16",
+      "status": "要旨だけ（GitHub の検索結果と README の冒頭）",
+      "evidence": "modelscript は AGPL-3.0-or-later（README）、2026-12-15 更新。omc-web は作業中、OpenModelica-Full-Wasm は第三者"
+    },
+    {
+      "id": 46,
+      "title": "Astro: Islands",
+      "url": "https://docs.astro.build/en/concepts/islands/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "client:load・idle・visible は UI フレームワークのコンポーネントに結びつく例。指示子なしは HTML と CSS だけにする"
+    },
+    {
+      "id": 47,
+      "title": "Astro: Client-side scripts",
+      "url": "https://docs.astro.build/en/guides/client-side-scripts/",
+      "accessed": "2026-12-16",
+      "status": "本文を読んだ（WebFetch の要約）",
+      "evidence": "属性なしの <script> は処理・バンドルされる。カスタム要素の例（connectedCallback）"
+    },
+    {
+      "id": 48,
+      "title": "npm: astro",
+      "url": "https://registry.npmjs.org/astro",
+      "accessed": "2026-12-16",
+      "status": "一部（レジストリの JSON）",
+      "evidence": "最新 7.5.2（2026-12-15）、MIT"
+    },
+    {
+      "id": 49,
+      "title": "tshort/openmodelica-javascript",
+      "url": "https://github.com/tshort/openmodelica-javascript",
+      "accessed": "2026-12-16",
+      "status": "一部（API）",
+      "evidence": "最後の更新 2014-02-21"
+    },
+    {
+      "id": 50,
+      "title": "Modelica Playground の論文（Modelica Conference）",
+      "url": "https://ecp.ep.liu.se/index.php/modelica/article/view/628",
+      "accessed": "2026-12-16",
+      "status": "検索結果のタイトルだけ",
+      "evidence": "いま動いているサイトかは確認していない"
+    }
+  ]
+}

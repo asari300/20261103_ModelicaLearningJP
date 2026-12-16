@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S121 ブラウザ入口と Notebook の調査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S121 ブラウザ入口と Notebook の調査">
+
+<section class="slide" id="S01">
+  <span class="tag">S121 · 2026-12-16 · 調査と設計案</span>
+  <h1>インストール無しの入口と Notebook</h1>
+  <p class="lead">公開サイト 2 つで教材の最小モデルを動かし、Astro への載せ方と付録の置き場所を決めた</p>
+  <div class="big">推奨は <b>OpenModelica Playground を、クリックで読み込む iframe</b> で載せ、外部リンクを常に併記</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>所有者の指示（2026-12-16）</h1>
+  <ul>
+    <li>最初期の導入は、ソフトを入れずにブラウザで試せる形にしたい。Astro のアイランドに埋め込んでもよい</li>
+    <li>Notebook での学習（OMNotebook・marimo・Jupyter + Julia など）も、付録か発展編に置きたい</li>
+    <li>調査と設計案だけ。本文・CI・カタログは触らない。新しい依存は入れない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">調べた 2 サイト</span>
+  <h1>どちらも WASM で、ブラウザの中で動く</h1>
+  <table class="compact">
+    <tr><th></th><th>Rumoca（cognipilot.github.io）</th><th>OpenModelica Playground 1.28</th></tr>
+    <tr><td>中身</td><td>Rust 製コンパイラの WASM。v0.11.1、Apache-2.0</td><td>omc の WASM（Rust 版 1.28 開発ビルド）。AGPL v3 / OSMC-PL</td></tr>
+    <tr><td>自サイトへ</td><td>npm で同梱できる（WASM 15 MB gzip）</td><td>zip は 91 MB。iframe は可</td></tr>
+    <tr><td>iframe</td><td>ヘッダの禁止なし。動いた</td><td>ヘッダの禁止なし。動いた</td></tr>
+    <tr><td>モデルの渡し方</td><td>URL では渡せない（ZIP）</td><td><code>?config=</code> に data: URL で渡せた</td></tr>
+    <tr><td>MSL</td><td>ソースルートで渡す。手元の確認は未達</td><td>自動で取得して動いた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試した結果</span>
+  <h1>実行した・できなかった</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">7 / 7</span><span class="l">OpenModelica でモデルが動いた（MSL 2 件を含む）</span></div>
+    <div class="kpi"><span class="n">4.0e-8 V</span><span class="l">RC の v(5) と解析解の差</span></div>
+    <div class="kpi"><span class="n">0 / 3</span><span class="l">Rumoca のエディタからの実行（未達）</span></div>
+  </div>
+  <p>Rumoca は balanced の確認と、ガイドの実行ブロックでの Decay・RC の実行まで。Node の WASM と v0.11.1 の CLI は通った。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">設計案</span>
+  <h1>推奨は案 (b)、(a) を併記</h1>
+  <table class="compact">
+    <tr><th>案</th><th>内容</th><th>評価</th></tr>
+    <tr><td>(a)</td><td>外部リンク + 手順</td><td>最小。画面の変更に弱い</td></tr>
+    <tr><td class="ok">(b)</td><td>クリックで読み込む iframe（フレームワーク無しのカスタム要素）</td><td>小さく、再配布なし。サイト停止時はリンク</td></tr>
+    <tr><td>(c)</td><td>Rumoca の WASM を同梱</td><td>外部依存なし。npm 83.7 MB と実装が大きい。判断待ち</td></tr>
+  </table>
+  <p>版は <code>v1.28.0-dev.beta.1/</code> に固定し、本編の 1.27.2（CI）とは別の区分で書く。</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">Notebook</span>
+  <h1>付録 A「Notebook で学ぶ」に 3 本</h1>
+  <ul>
+    <li>marimo の 36 本は「読む・触る」。変えない</li>
+    <li>足すのは「実行する」側: OMNotebook（ブラウザ版あり）、Jupyter + Julia、Jupyter + FMPy</li>
+    <li>36 章を変えない案 1 を推奨。依存（Julia のパッケージ、Jupyter、npm の WASM など）は入れず、判断待ち</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>外部サービスを入口に使うか、版の固定先、別区分の表記</li>
+    <li>案 (c) と npm の依存、CI の Rumoca を v0.11.1 に上げるか</li>
+    <li>付録 A の案と Notebook の依存の一覧（調査報告の末尾に 10 件）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
