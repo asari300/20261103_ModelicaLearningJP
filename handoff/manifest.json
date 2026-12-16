@@ -1,6 +1,6 @@
 {
-  "git_base": "0b2b6f8030c54a5bd84c5a3e6ea6720ba367ea81",
-  "created_utc": "2026-12-16T16:11:04.026558+00:00",
+  "git_base": "f3c1d7790b78794d6df22aa3d2041047fdc4f840",
+  "created_utc": "2026-12-16T16:39:14.602772+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -584,8 +584,8 @@
     },
     {
       "path": "book/deep-dive/solvers/index.md",
-      "size": 8917,
-      "sha256": "35623744fca3f32905e81c665e04fe6ce629c2cfc2fe7bc76661781eca479dcf"
+      "size": 9317,
+      "sha256": "c81633a4f06ddf0a092e55c0f1a06518fad48eb52667531319af42c17043032f"
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
@@ -654,18 +654,28 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-7-not-recommended.md",
-      "size": 16034,
-      "sha256": "aea26934f46019180f4e36b95b0e525472e9e0cfb57dc3aafaf55bac9d656c1f"
+      "size": 16115,
+      "sha256": "131e7f1411d55d904959f1c514d6e272bc88cfda366ede452e86e99c6e57f437"
     },
     {
       "path": "book/deep-dive/solvers/l3-1-openmodelica-solvers.md",
-      "size": 18034,
-      "sha256": "4b00f4162f9b2753015250ae1827ff7b7dd4cdc9485fc4d1eb553c20b96da3fa"
+      "size": 18005,
+      "sha256": "fb65cb59debadb9d86cc858caaf1a53051acfe784829c4d2df83420497e37aa8"
+    },
+    {
+      "path": "book/deep-dive/solvers/l3-2-other-tools.md",
+      "size": 17714,
+      "sha256": "c60175551d35f01b07561f0cdae07d64dd177f3990295a9d9802396aa3e8e371"
+    },
+    {
+      "path": "book/deep-dive/solvers/l3-3-libraries.md",
+      "size": 16041,
+      "sha256": "977963abfa73e60853e3e365487eb7b1037b038bde418cde70ddf51e4e6084bf"
     },
     {
       "path": "book/deep-dive/solvers/l3-4-rumoca-solvers.md",
-      "size": 15308,
-      "sha256": "59005d384030523c2968ad30f48e1219a8267e8d995d1dbe3112e19d7ab284f6"
+      "size": 15355,
+      "sha256": "7209f8f0eadaf51b5a38278a6a9e1fba52746b213e4e6380a13faa1fc6fbe06d"
     },
     {
       "path": "book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md",
@@ -684,8 +694,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l3-8-solver-in-other-cae.md",
-      "size": 12135,
-      "sha256": "764f6a0f5d0cccdb78135b722bb7b2cd15976773aefd5e53f24115a4f6bf55dc"
+      "size": 12225,
+      "sha256": "318b290fad6b640cbbd891a152c80450255de23c93f967eef1226a5b5f9af20d"
     },
     {
       "path": "book/exercises/01.md",
@@ -1589,8 +1599,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 55295,
-      "sha256": "eab935475e2e9a0d0f00b14965e88f0145b76a82ad65a0bd44354afde3b3e865"
+      "size": 55911,
+      "sha256": "9a1c3b3c6c6cc4fc20597fc7c619ee7d2f905e6b63232c0eecdc0f7d29c25041"
     },
     {
       "path": "book/index.md",
@@ -1599,8 +1609,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 87373,
-      "sha256": "b461173273e42b4851d53e5a5b6222bf06eeb19fe9526dc27e7e7de39ec3c551"
+      "size": 91135,
+      "sha256": "4d458a2da978ba7e7279d0d8834adf3f63543183ddd8f34e32f57ab1d31bc32d"
     },
     {
       "path": "book/start/browser.md",
@@ -3449,8 +3459,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 142918,
-      "sha256": "858491ddc8d7339d3c578040b9c9cb4110b0bf568077744dc6eaecab4baf26f0"
+      "size": 143840,
+      "sha256": "9167fcc2410cb338eba40f59929b7fe21374da62c4b6c9f073f5f7aa269b3263"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -3644,8 +3654,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 319885,
-      "sha256": "2ae9292414b74128b9aaf55047bf391ff540c72bed212abed5e90c2e0517a22c"
+      "size": 333329,
+      "sha256": "736f955623f6374181c6bdd76dae8da77e8f0dca3b4596a33523aa812a4ba523"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -3689,8 +3699,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 106419,
-      "sha256": "b701bb2398f2b9d3caa9b732463d058bed2668f88cfb8beef6dfce15ebac76e5"
+      "size": 107473,
+      "sha256": "2304644eb5979e9930802ce616c073254a1fefad8d029e339f4a35ea05315a25"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5028,6 +5038,16 @@
       "sha256": "399cce9dadfdf104115c8424d4b60c26767a4971e8ea7825d14699161e1bd780"
     },
     {
+      "path": "doc/sessions/S136-solver-deep-dive-l3-tools-libraries/slides.html",
+      "size": 4139,
+      "sha256": "eb0d4bb57fe7cc610dbbd28a8d1758e29ac8b51ac55517be16b6ae8fba8e6fd4"
+    },
+    {
+      "path": "doc/sessions/S136-solver-deep-dive-l3-tools-libraries/\u89e3\u8aac\u66f8.md",
+      "size": 7055,
+      "sha256": "451541cf27794ebf2c2099fb7a6494818271190d31f167b0694eecf3393b99f8"
+    },
+    {
       "path": "doc/sessions/S137-optimization-deep-dive-l3-openmodelica/slides.html",
       "size": 3407,
       "sha256": "b2f8e6427c9dac1080fbafe1906459be231b0a4367103e8dfae746178a29fd13"
@@ -6026,6 +6046,11 @@
       "path": "log/work/2026-12-16-s137-optimization-deep-dive-l3-openmodelica.md",
       "size": 5127,
       "sha256": "05f02f4dd7915bf040500d4209accd3b7070c8dc115c9ba9ae304fb55872b221"
+    },
+    {
+      "path": "log/work/2026-12-17-s136-solver-deep-dive-l3-tools-libraries.md",
+      "size": 4318,
+      "sha256": "fe5a967aab5a248689205499ef5501b9cbe8392f1a50626dbc34567f3deb18df"
     },
     {
       "path": "log/work/2026-12-17-s138-optimization-deep-dive-l2-a.md",
@@ -8013,6 +8038,11 @@
       "sha256": "d3c55d89d67b134605f74a8efd8df21610957606b1a3e4063ebc7198ded29ef0"
     },
     {
+      "path": "tests/test_solver_tools_libraries.py",
+      "size": 5730,
+      "sha256": "ae5a916d7b37405d83e9518354c7cc535e600e8045afbfad1d3d550d62eec3be"
+    },
+    {
       "path": "tests/test_ssp_offline.py",
       "size": 639,
       "sha256": "dee0b29852a5f682a570c6905abc36e557f19242e3839b82812b5454b6f00c05"
@@ -8039,8 +8069,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2397,
-      "sha256": "a8894cd85a9c64fce738042bc470751320499d432268f18d8906fcbda4f7506e"
+      "size": 2435,
+      "sha256": "266c514274f1590d15c242fd4e165c428ae2d5146f45096dbbf62224d48d2da7"
     }
   ]
 }
