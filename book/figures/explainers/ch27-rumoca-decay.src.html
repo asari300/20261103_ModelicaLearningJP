@@ -60,7 +60,7 @@ h2 { letter-spacing: 0; }
       <g class="ve-dim"><path class="ln" d="M82 280V300M78 294l4 6 4-6"/></g>
       <g class="ve-dim"><path class="ln" d="M238 280V300M234 294l4 6 4-6"/></g>
       </svg></div>
-      <figcaption><span class="fig-n"></span>③ と ④ は別のコマンドで、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。<code>--dt 0.1</code> の意味は README に無く【未確認】。CI の記録では 101 点が出ている。</figcaption>
+      <figcaption><span class="fig-n"></span>③ と ④ は別のコマンドで、確かめることも別。IR は状態とパラメータの数、CSV は解析解との差。<code>--dt 0.1</code> は、公式 docs では出力の間隔で、陽の経路では固定刻みにもなる。CI の記録では 101 点が出ている。</figcaption>
     </figure>
   </section>
 
@@ -78,7 +78,7 @@ h2 { letter-spacing: 0; }
         <tr><td>差（0.1 s 刻み）</td><td>1.85e-3</td></tr>
       </tbody>
     </table></div>
-    <p>上の 4 行は CI の記録（run 42466555449）。陽 Euler は Python の計算で、刻み 0.1 s の増幅率 g = 0.99 から 0.99^100。ログの 4 行（t = 0 を除く）の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と時間とともに大きい。最大の時刻、積分法、許容差は記録に無い【未確認】。</p>
+    <p>上の 4 行は CI の記録（run 42466555449）。陽 Euler は Python の計算で、刻み 0.1 s の増幅率 g = 0.99 から 0.99^100。ログの 4 行（t = 0 を除く）の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と時間とともに大きい。最大の時刻と、CI の Decay が BDF と rk-like のどちらで解かれたかは記録に無い【未確認】。既定は `auto`、許容誤差の既定は 1e-6（公式 docs とソース）。</p>
   </section>
 
   <section>
@@ -105,7 +105,7 @@ h2 { letter-spacing: 0; }
         <tr><td>CI で実行</td><td>x(10)、最大差 1.94e-7、状態 1・パラメータ 1。run 42466555449（S025）</td></tr>
         <tr><td>手元の Python</td><td>図と陽 Euler の線。Rumoca は動かさない</td></tr>
         <tr><td>読んだだけ</td><td>README の開発状態とライセンス（Apache-2.0）</td></tr>
-        <tr><td>未実行</td><td>MSL、FMU の書き出し、v0.11.0、OpenModelica との比較</td></tr>
+        <tr><td>未実行</td><td>MSL、FMU の書き出し、v0.11.1、OpenModelica との比較</td></tr>
       </tbody>
     </table></div>
   </section>

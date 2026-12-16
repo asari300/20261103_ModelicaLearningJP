@@ -3,7 +3,7 @@
 <li>ThermalPlant の陽 Euler と解析解の差を手計算し、刻みとの関係を数値で言える。</li>
 <li>CI が記録した FMU の値と Python の値を、区分を分けて比べられる。</li>
 </ul>
-<p>前提は <a href="05-numerics.html">05</a> の陽 Euler と 1 次の収束、<a href="08-basic-models.html">08</a> の熱容量。時間は 50 分。次は <a href="22-python-fmu.html">22</a>。実設備には接続しない。</p>
+<p>前提は <a href="05-numerics.html">05</a> の陽 Euler と 1 次の収束、<a href="08-basic-models.html">08</a> の熱容量。時間は 50 分。実設備には接続しない。</p>
 </section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>FMU は zip で、ルートに <code>modelDescription.xml</code>、<code>binaries/&lt;プラットフォーム&gt;/</code> に共有ライブラリを置く [131]。xml は変数の名前・単位・役割（<code>input</code>・<code>output</code>・<code>parameter</code>）と、<code>CoSimulation</code> 要素の <code>modelIdentifier</code> などを宣言する [132]。使う側は xml を読み、変数を名前で引く。</p>
 <table>
 <thead>
@@ -124,7 +124,7 @@
   M[&quot;使う側（FMPy など）: 時計を持つ&quot;] --&gt;|&quot;setReal TEnv, Q と doStep(t, h)&quot;| FMU
   FMU --&gt;|&quot;getReal T&quot;| M
 </code></pre>
-<p>時間を進めるのは使う側の <code>doStep(t, h)</code> だけで、刻み h の中の積分は FMU に入っている。中が Euler の 1 刻みなので、誤差は h に比例する。</p>
+<p>時間を進めるのは使う側の <code>doStep(t, h)</code> だけで、刻み h の中の積分は FMU の中で、Euler の 1 刻みなので誤差は h に比例する。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_thermal_plant_euler.py
 D=$(mktemp -d) &amp;&amp; cp src/Modelica/ThermalPlant/* &quot;$D&quot; &amp;&amp; cd &quot;$D&quot; &amp;&amp; omc export.mos
 </code></pre>
@@ -169,15 +169,15 @@ D=$(mktemp -d) &amp;&amp; cp src/Modelica/ThermalPlant/* &quot;$D&quot; &amp;&am
 </tbody>
 </table>
 <p>CI の値と Python の値の差は CI の印字（3 桁）では 0 である。0.96 と 0.96005 の差 0.00005 K、0.0924 と 0.092355 の差 0.000045 K は表示の丸めで、印字されない桁を含めた差は 5.68e-14 K が上限になる。</p>
-</section><section class="slide" id="slide-10" aria-label="積分法を替える（CVODE）と、版による既定"><h2>積分法を替える（CVODE）と、版による既定</h2><p><code>--fmiFlags=s:cvode</code> で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K になった（S014、run 42459651986、CI で実行）。式は同じで、積分法が違う。CVODE の許容誤差は記録に無い【未確認】。</p>
-<p>既定は版で変わる。手引きは v1.26.0 で Forward Euler を既定、開発版で CVODE を既定と書く [133][134]。CI の 1.27.2 は Euler だった。1.27.2 の手引きは確かめていない【未確認】。</p>
+</section><section class="slide" id="slide-10" aria-label="積分法を替える（CVODE）と、版による既定"><h2>積分法を替える（CVODE）と、版による既定</h2><p><code>--fmiFlags=s:cvode</code> で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K になった（S014、run 42459651986、CI で実行）。CVODE の許容誤差は記録に無い【未確認】。</p>
+<p>既定は版で変わる。手引きは v1.26.0 と 1.27 系で Forward Euler、開発版で CVODE を既定と書く [133][350][134]。CI の 1.27.2 も Euler。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>0.96 K の差を FMU の故障と見る: 刻み 10 s の Euler の誤差。確認: 刻み 1 s で 0.0924 K に下がるか。</li>
 <li>入力を与えずに室温が合わない: <code>TEnv</code>・<code>Q</code> の <code>start</code> は 0.0 で、<code>.mo</code> の既定 293.15 K は入らない（手元の xml）。確認: 毎刻み前に <code>setReal</code>。</li>
 <li>初期温度が合わない: 状態 <code>T</code> の start は設定できず <code>T0</code> を使う（S016）。確認: <a href="../../src/Modelica/ThermalPlant/ThermalPlant.mo">ThermalPlant</a>。</li>
 <li>C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、100 s 後は 300.64 K（記録 300.6406286221184 K、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>）。ThermalPlant は Euler。<a href="../../src/C/thermal-fmu/README.md">手順</a>。</li>
 </ul>
-</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/21-fmu-export.md">演習 21</a> の 6 問と発展 1 問。図解は <a href="../../book/figures/explainers/ch21-fmu-export-solver.html">ch21-fmu-export-solver.html</a>。スライド・対話（刻みを動かして誤差を見る）のノートは <code>src/marimo/ch21_fmu_export_solver.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
+</section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/21-fmu-export.md">演習 21</a> の 6 問と発展 1 問。図解は <a href="../../book/figures/explainers/ch21-fmu-export-solver.html">ch21-fmu-export-solver.html</a>。スライド・対話のノートは <code>src/marimo/ch21_fmu_export_solver.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>Co-Simulation の FMU はソルバを中に持ち、使う側は <code>doStep(t, h)</code> で時間を進める。</li>
 <li>OpenModelica 1.27.2 の既定は通信刻みの陽 Euler で、最大差は刻みに比例する（10 s で 0.96 K、1 s で 0.0924 K）。CI の値は漸化式と 5.68e-14 K で一致する。</li>
@@ -187,12 +187,13 @@ D=$(mktemp -d) &amp;&amp; cp src/Modelica/ThermalPlant/* &quot;$D&quot; &amp;&am
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。FMU の値は CI の記録（S012・S014、<a href="../../doc/reports/STATUS.md">STATUS.md</a>）と手元の再現。</li>
 <li>範囲: 一定入力、600 s。入力を切り替える閉ループは <a href="32-integration.html">32</a>。</li>
-<li>【未確認】: CVODE の許容誤差。1.27.2 の手引きの既定の記述。</li>
+<li>【未確認】: CVODE の許容誤差。</li>
 <li>[130] FMI 2.0.5 概要。<a href="https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc">https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc</a>（確認日 2026-12-03、本文を取得）。</li>
 <li>[131] FMI 2.0.5 FMU の配布。<a href="https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc">https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc</a>（同上）。</li>
 <li>[132] FMI 2.0.5 CS のスキーマ。<a href="https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc">https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc</a>（同上）。</li>
 <li>[133] OpenModelica 手引き v1.26.0（FMI）。<a href="https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html">https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html</a>（要旨のみ）。</li>
 <li>[134] OpenModelica 手引き（開発版、FMI）。<a href="https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html">https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html</a>（同上）。</li>
+<li>[350] OpenModelica 手引き 1.27。<a href="https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/fmitlm.html">https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/fmitlm.html</a>（2026-12-16、本文）。</li>
 <li>[62] FMI 2.0.5 Co-Simulation API（<code>fmi2DoStep</code>）。書誌は <code>book/references.md</code>。</li>
 </ul>
 </section></main><nav aria-label="スライド操作"><button id="previous">前へ</button><button id="next">次へ</button><a href="20-fmi.html">前の章</a> <a href="22-python-fmu.html">次の章</a></nav><div id="notice" role="status" aria-live="polite"></div></body></html>

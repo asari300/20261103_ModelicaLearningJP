@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S124 21・27 章のソルバーの事実を直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S124 21・27 章のソルバーの事実を直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S124 · 2026-12-16 · 本文の修正</span>
+  <h1>【未確認】だった 4 件を、原文を直読して直した</h1>
+  <p class="lead">S119 の調査が見つけた 21 章・27 章の食い違いのうち、原文で解けた 4 件を本文・演習・図解・ノートにそろえた。</p>
+  <div class="big">CVODE の許容誤差と、CI の Decay を解いた積分法は<b>未確認のまま</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">直した事実</span>
+  <h1>4 件の前と後</h1>
+  <table class="compact">
+    <tr><th>章</th><th>前</th><th>後（根拠）</th></tr>
+    <tr><td>21</td><td>1.27.2 の手引きは確かめていない</td><td>1.27 の手引き（題は v1.27.2）も Forward Euler が既定。CI の 1.27.2 と合う</td></tr>
+    <tr><td>27</td><td>積分法と許容差は記録に無い</td><td>既定は <code>auto</code>（BDF か rk-like）、rtol = atol = 1e-6（docs とソース）</td></tr>
+    <tr><td>27</td><td><code>--dt</code> の公式の説明は未確認</td><td>出力の間隔。陽の経路では固定刻みにもなる（docs）</td></tr>
+    <tr><td>27</td><td>v0.11.0 が出ている</td><td>最新は v0.11.1（2026-12-09）。CI は v0.10.4 のまま</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">区分</span>
+  <h1>公式の記述・ソース・CI・未実測を分ける</h1>
+  <table class="compact">
+    <tr><th>内容</th><th>区分</th></tr>
+    <tr><td>Forward Euler が既定（1.27 系）、<code>--dt</code>、<code>auto</code> の規則、既定の許容誤差</td><td>公式の記述とソースの直読（2026-12-16）</td></tr>
+    <tr><td>CI の 1.27.2 の FMU が Euler だったこと</td><td>CI で実行（run 42459071712）</td></tr>
+    <tr><td>CI の Decay が BDF と rk-like のどちらだったか</td><td class="warn">未実測【未確認】</td></tr>
+    <tr><td>CLI が許容誤差の既定を上書きするか</td><td class="warn">未確認</td></tr>
+    <tr><td>CVODE の FMU の許容誤差</td><td class="warn">未実験【未確認】</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">字数</span>
+  <h1>上限を超えない</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3980→3998</span><span class="l">21 章（型 B、上限 4000）</span></div>
+    <div class="kpi"><span class="n">2575→3244</span><span class="l">27 章（型 C、上限 3500）</span></div>
+    <div class="kpi"><span class="n">+4</span><span class="l">出典 [350]〜[353]（本文を取得）</span></div>
+  </div>
+  <p>21 章は出典の行の分を、重複した文（次の章の案内など）を削って収めた。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>Rumoca の固定版を v0.11.1 へ上げるか（SHA-256 の更新と CI の再実行が要る）。</li>
+    <li>CI の <code>rumoca</code> ジョブに、<code>--solver bdf</code> と <code>rk-like</code> の比較と許容誤差の確認を足すか（X15）。</li>
+    <li>CVODE の許容誤差は omc の実験（X13）で解く。</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
