@@ -101,7 +101,8 @@ python3 -m unittest tests/test_solver_experiments.py
 - 前のページ: [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - 次のページ: [L1-5 剛性とは](l1-5-stiffness.md)
 - 教科書: 次数と刻み制御の標準的な教科書として Hairer・Nørsett・Wanner の第 1 巻があります [313]（書誌だけ確認。内容はここでは引いていません）。
-- 準備中: L2-1「ルンゲ＝クッタ法と Butcher 表」（段・重み・次数条件。Euler・Heun・RK4 の表）、L1-6「刻み制御と許容誤差」
+- 段・重み・次数条件: [L2-1 ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md)（Euler・Heun・RK4 の表）。可変刻みの実験: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)
+- 準備中: L1-6「刻み制御と許容誤差」
 
 ## 出典
 
