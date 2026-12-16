@@ -4,7 +4,7 @@
 - 出典の列を持つ表のすべての行が、`[番号]（取得状態）` を 1 つ以上持ち、番号が references.md と台帳（sources-book.json）に在り、
   括弧の取得状態が台帳の read_level と一致し、番号がページの出典の節に定義されていること。
 - 冒頭の近くに「未実行」と書いてあること。コードブロックは公式の例の引用で、各ブロックに「未実行」の語があること。
-- このセッションが足した [710]〜[759] が台帳に 50 件あり、取得できなかった [759] だけが未取得で、2 つのページがすべて引いていること。
+- このセッションが足した [710]〜[758] が台帳に 49 件あり、すべて本文で、2 つのページがすべて引いていること。存在を確かめていない文書（[759]）を出典にしていないこと。
 - data/optimization-tools-libs/py_packages.csv と commercial.csv が、ページの表・台帳の URL と取得状態に合うこと。
 - 「同じ点」に書いた自作の値が、src/Python/optimization/ のソースの文字列と合うこと。
 """
@@ -21,7 +21,7 @@ LEDGER = {s['id']: s for s in json.loads((ROOT / 'doc/research/sources-book.json
 LEGEND = {'body': '本文', 'partial': '一部', 'summary': '要旨', 'not_fetched': '未取得', 'unknown': '不明'}
 REFS = (ROOT / 'book/references.md').read_text(encoding='utf-8')
 CITE = re.compile(r'\[(\d+)\]（([^）]+)）')
-MINE = range(710, 760)
+MINE = range(710, 759)
 REUSED = {470, 477, 478, 577, 578, 640, 643}
 SRC = ROOT / 'src/Python/optimization'
 
@@ -89,10 +89,12 @@ class RowsMatchSources(unittest.TestCase):
 
 
 class LedgerForThisSession(unittest.TestCase):
-    def test_numbers_710_to_759(self):
+    def test_numbers_710_to_758(self):
         mine = {n: s for n, s in LEDGER.items() if n in MINE}
         self.assertEqual(sorted(mine), list(MINE))
-        self.assertEqual({n: s['read_level'] for n, s in mine.items() if s['read_level'] != 'body'}, {759: 'not_fetched'})
+        self.assertEqual({s['read_level'] for s in mine.values()}, {'body'})
+        self.assertNotIn(759, LEDGER)
+        self.assertNotIn('\n[759] https', REFS)
         for s in mine.values():
             self.assertEqual(s['chapters'], ['deep-dive'])
             self.assertEqual(s['checked_on'], '2026-12-17')
@@ -104,7 +106,7 @@ class LedgerForThisSession(unittest.TestCase):
 
     def test_official_domains_for_the_commercial_page(self):
         allowed = ('https://www.3ds.com/', 'https://help.modelon.com/', 'https://www.mathworks.com/', 'https://reference.wolfram.com/')
-        for n in range(744, 760):
+        for n in range(744, 759):
             self.assertTrue(LEDGER[n]['url'].startswith(allowed), n)
 
 
@@ -122,7 +124,7 @@ class Csv(unittest.TestCase):
 
     def test_commercial_csv_matches_the_ledger(self):
         rows = csv_rows('data/optimization-tools-libs/commercial.csv')
-        self.assertEqual(len(rows), 17)
+        self.assertEqual(len(rows), 16)
         page = read('L3-7')
         for r in rows:
             n = int(r['source'])

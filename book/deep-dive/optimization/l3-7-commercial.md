@@ -53,7 +53,6 @@ R2026b の表示がある文書です。Simulink Design Optimization は、要�
 | Optimization Toolbox | `fminsearch`・`fminunc`・`fmincon`・`lsqnonlin`・`lsqcurvefit`・`linprog`・`quadprog`。`fmincon` は最小二乗・線形・二次の計画には勧めない | [752]（本文） |
 | Global Optimization Toolbox | `GlobalSearch`・`MultiStart`・`patternsearch`・`surrogateopt`・`ga`・`particleswarm` | [753]（本文） |
 | `gamultiobj` | 制御つきエリート戦略の遺伝的アルゴリズム。NSGA-II の変種 | [754]（本文） |
-| パラメータ推定の定式化 | 推測した URL が 404 で、取得できず | [759]（未取得） |
 
 ## Wolfram System Modeler
 
@@ -90,7 +89,7 @@ Wolfram 言語の関数で、System Modeler のモデルを扱います。専用
 - MapleSim: 取得した設定の文書と製品の紹介のページに、掃引・最適化・較正の機能の名前が見つかりませんでした。表に入れません。
 - SimulationX・Amesim: S136 で公式の公開文書が取れず、このセッションでも探し直していません。
 - Dymola の Optimization 2.x の手引き: ライブラリの中にあり、公開の文書を取得できていません。
-- MathWorks のパラメータ推定の定式化 [759]: 404 でした。表の `lsqnonlin` の記述は [750] によります。
+- MathWorks のパラメータ推定の定式化を説明するページ: 題だけが [748] の一覧にあり、リンク先は読んでいません（題から組み立てた URL は 404 でした）。公式のページとして確かめられたものは無いので、表の `lsqnonlin` の記述は [750] によります。
 
 ## 数値例（この教材で実行したもの）
 
@@ -128,7 +127,6 @@ python3 -m unittest tests/test_optimization_tools_tables.py   # 表の行と出�
 - [752] [MathWorks: Optimization Decision Table](https://www.mathworks.com/help/optim/ug/optimization-decision-table.html)（確認日 2026-12-17。R2026b。本文を取得）。
 - [753] [MathWorks: Table for Choosing a Solver](https://www.mathworks.com/help/gads/table-for-choosing-a-solver.html)（確認日 2026-12-17。R2026b。本文を取得）。
 - [754] [MathWorks: gamultiobj](https://www.mathworks.com/help/gads/gamultiobj.html)（確認日 2026-12-17。R2026b。本文を取得）。
-- [759] [MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem](https://www.mathworks.com/help/sldo/ug/how-the-software-formulates-parameter-estimation-as-an-optimization-problem.html)（確認日 2026-12-17。推測した URL が HTTP 404。取得できず、回避しない）。
 - [755] [Wolfram: SystemModelParametricSimulate](https://reference.wolfram.com/language/ref/SystemModelParametricSimulate.html)（確認日 2026-12-17。本文を取得）。
 - [756] [Wolfram: SystemModelSimulateSensitivity](https://reference.wolfram.com/language/ref/SystemModelSimulateSensitivity.html)（確認日 2026-12-17。本文を取得）。
 - [757] [Wolfram: NMinimize](https://reference.wolfram.com/language/ref/NMinimize.html)（確認日 2026-12-17。本文を取得）。

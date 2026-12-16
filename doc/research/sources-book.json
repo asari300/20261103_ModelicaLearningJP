@@ -10190,26 +10190,6 @@
       "evidence": "掘り下げ最適化 L3-7 が引く。Method の設定に ConjugateGradient・PrincipalAxis・LevenbergMarquardt・Newton・NMinimize・QuasiNewton があり、既定は Automatic。",
       "read_level": "body",
       "checked_on": "2026-12-17"
-    },
-    {
-      "id": 759,
-      "title": "MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem（取得できず）",
-      "url": "https://www.mathworks.com/help/sldo/ug/how-the-software-formulates-parameter-estimation-as-an-optimization-problem.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "`curl -sL` で取得を試みた。HTTP 404（URL は題から推測したもの）。回避せず、これで止めた。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "掘り下げ最適化 L3-7 が引く。取得できなかった。パラメータ推定の定式化（残差の式）の本文の主張は【未確認】。",
-      "read_level": "not_fetched",
-      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [
