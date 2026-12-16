@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420" role="img">
+<title>Latin hypercube design, 16 points (seed 127)</title>
+<desc>16 points in the unit square (axes: thermal resistance and heater limit, scaled to 0-1). Every one of the 16 strata of each axis holds exactly one point.</desc>
+<rect x="0" y="0" width="480" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="458" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="294.80" x2="458" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="235.60" x2="458" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="176.40" x2="458" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="117.20" x2="458" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="58.00" x2="458" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="154.00" y1="354" x2="154.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="154.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="230.00" y1="354" x2="230.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="230.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="306.00" y1="354" x2="306.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="306.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="382.00" y1="354" x2="382.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="382.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="458.00" y1="354" x2="458.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="458.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="458" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<circle cx="277.06" cy="210.63" r="4" fill="#1f6fb2"/>
+<circle cx="245.73" cy="239.35" r="4" fill="#1f6fb2"/>
+<circle cx="203.73" cy="286.28" r="4" fill="#1f6fb2"/>
+<circle cx="138.18" cy="168.39" r="4" fill="#1f6fb2"/>
+<circle cx="240.17" cy="301.31" r="4" fill="#1f6fb2"/>
+<circle cx="171.52" cy="351.06" r="4" fill="#1f6fb2"/>
+<circle cx="324.48" cy="96.88" r="4" fill="#1f6fb2"/>
+<circle cx="192.15" cy="246.48" r="4" fill="#1f6fb2"/>
+<circle cx="356.71" cy="134.79" r="4" fill="#1f6fb2"/>
+<circle cx="86.80" cy="119.25" r="4" fill="#1f6fb2"/>
+<circle cx="442.55" cy="65.35" r="4" fill="#1f6fb2"/>
+<circle cx="374.24" cy="263.56" r="4" fill="#1f6fb2"/>
+<circle cx="390.95" cy="78.36" r="4" fill="#1f6fb2"/>
+<circle cx="306.17" cy="197.84" r="4" fill="#1f6fb2"/>
+<circle cx="433.76" cy="328.02" r="4" fill="#1f6fb2"/>
+<circle cx="121.84" cy="172.34" r="4" fill="#1f6fb2"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">lhs</text>
+<text x="268.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">resistance (0-1)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heater limit (0-1)</text>
+</svg>

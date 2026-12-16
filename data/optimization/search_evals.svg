@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Evaluations of the sum of squares to fit G and C</title>
+<desc>Gauss-Newton needs 7 iterations, each with one residual and one closed form Jacobian. Nelder-Mead needs 107 evaluations in log coordinates, 118 in scaled coordinates, 125 with initial edges of 10 percent in raw coordinates and 202 with an initial edge of 1 in raw coordinates.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="294.80" x2="698" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="235.60" x2="698" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="78" y1="176.40" x2="698" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">150</text>
+<line x1="78" y1="117.20" x2="698" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">200</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">250</text>
+<rect x="116.00" y="345.71" width="48.00" height="8.29" fill="#1f6fb2" opacity="0.85"/>
+<text x="140.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">Gauss-Newton</text>
+<rect x="240.00" y="227.31" width="48.00" height="126.69" fill="#1f6fb2" opacity="0.85"/>
+<text x="264.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">Nelder-Mead log</text>
+<rect x="364.00" y="214.29" width="48.00" height="139.71" fill="#1f6fb2" opacity="0.85"/>
+<text x="388.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">Nelder-Mead scaled</text>
+<rect x="488.00" y="206.00" width="48.00" height="148.00" fill="#1f6fb2" opacity="0.85"/>
+<text x="512.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">Nelder-Mead raw 10 percent</text>
+<rect x="612.00" y="114.83" width="48.00" height="239.17" fill="#1f6fb2" opacity="0.85"/>
+<text x="636.00" y="374" font-size="11" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">Nelder-Mead raw 1</text>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">evaluations or iterations</text>
+</svg>

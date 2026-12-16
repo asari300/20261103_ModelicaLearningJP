@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S127 最適化の掘り下げ資料: 入口と L1 の 4 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S127 最適化の掘り下げ資料 入口と L1 の 4 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S127 · 2026-12-16 · 最適化の教材</span>
+  <h1>調べる・合わせる・決めるの入口と、L1 の 4 ページを書いた</h1>
+  <p class="lead">所有者の問い「パラメータ最適化やスイープ探索などは網羅している？」に、S122 の調査は「部分的」と答えた。S127 はその最初の実装。</p>
+  <div class="big">章の外の <b>book/deep-dive/optimization/</b> に、入口 1 ページと L1 の 4 ページ（スイープと実験計画・感度・同定・最適化の方法の地図）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>外観から 1 段降りるところまでを、実験つきで</h1>
+  <ul>
+    <li>入口: 知りたいことから降りる表、17 話題の地図、27 ページの一覧、既存章の棚卸し、保守が止まった道具</li>
+    <li>L1 の 4 ページ: スイープと実験計画、感度解析の入口、パラメータ推定の入口、最適化の方法の地図</li>
+    <li>実験は標準ライブラリだけの Python。部屋と MPC は 36 章、1R1C と合成データは 33 章のコードを呼ぶ</li>
+    <li>書かない: OpenModelica の実行、商用ツール、L1 の残り 7 ページ、L2・L3 の 16 ページ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>段の割り直しと数字の守り方</h1>
+  <table>
+    <tr><th>調査の段</th><th>README の段</th><th>ページ</th></tr>
+    <tr><td>L0 外観</td><td>L0（章）</td><td>新しいページは作らない。入口の地図の 1 行</td></tr>
+    <tr><td>L1 中身を追う</td><td>L1</td><td>11 ページ（今回は 4）</td></tr>
+    <tr><td>L3 原論文・厳密な数学</td><td>L2</td><td>8 ページ（準備中）</td></tr>
+    <tr><td>L2 実装・仕様・道具</td><td>L3</td><td>8 ページ（準備中）</td></tr>
+  </table>
+  <p>数字は <code>fig_optimization.py</code> の CLAIMS が表の行ごとにページと照合。33・36 章と同じ条件なら同じ値になることを試験で見る。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>既存の章のコードを呼んで、ページの数字まで</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="36 章と 33 章のコードを呼ぶ 4 つの実験が data/optimization に CSV と SVG を作り、ページがその数字を含むことを CLAIMS が確かめる">
+    <rect class="svg-box" x="10" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="110" y="100" text-anchor="middle">33・36 章のコード</text>
+    <text class="svg-text" x="110" y="126" text-anchor="middle">写しを作らない</text>
+    <line class="svg-line" x1="210" y1="105" x2="290" y2="105"/>
+    <rect class="svg-box-accent" x="290" y="40" width="210" height="130" rx="10"/>
+    <text class="svg-text-b" x="395" y="82" text-anchor="middle">src/Python/optimization</text>
+    <text class="svg-text" x="395" y="110" text-anchor="middle">doe・sensitivity</text>
+    <text class="svg-text" x="395" y="134" text-anchor="middle">identify・search</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="210" height="90" rx="10"/>
+    <text class="svg-text-b" x="685" y="100" text-anchor="middle">data/optimization</text>
+    <text class="svg-text" x="685" y="126" text-anchor="middle">CSV 11・SVG 6</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の結果（実行した）</span>
+  <h1>回数・刻み・反復・評価の数を数えた</h1>
+  <ul>
+    <li>掃引: 7 × 6 = 42 回（誤り 6）。ラテン超方格は各軸 16 区間を全部使う（無作為は平均 10.4）。2 変数では 4 × 4 の格子が最良（誤差 0.06 kWh）</li>
+    <li>感度: 最良の刻みは中心 3.2e-06、前進 3.2e-08。Morris は 72 回で COP の逸脱への効果は 0.00</li>
+    <li>同定: ガウス・ニュートン法 7 反復で G = 100.96、C = 986844。窓 1800 s の条件数 47.3。8 次の多項式は検証 RMS 1496 K</li>
+    <li>最適化: 黄金分割 34 回（理論と一致）、Nelder–Mead 107〜202 回、ガウス・ニュートン 7 反復</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">42</span><span class="l">格子の実行（成功 36）</span></div>
+    <div class="kpi"><span class="n">72</span><span class="l">Morris の実行（12 × 6）</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">ガウス・ニュートンの反復</span></div>
+    <div class="kpi"><span class="n">34</span><span class="l">黄金分割の評価</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検査</span>
+  <h1>試験 28 件と、既存の検査の一般化</h1>
+  <ul>
+    <li><code>tests/test_optimization_experiments.py</code>（core）: 格子の件数、36 章との一致、ラテン超方格の性質、有限差分、Morris、ガウス・ニュートン法、黄金分割、Nelder–Mead 法、ページの数字の一致</li>
+    <li><code>tests/test_deep_dive_shape.py</code>: 入口の検査を話題と件数の引数つきにして、最適化の入口（27 件）を足した</li>
+    <li><code>tests/test_site_build.py</code>: 最適化の入口の 1 件を足し、solvers の件数の検査を直した。<code>site/</code> は変えていない（85 ページ）</li>
+    <li>章の本文は変えていない。導線は目次の 1 行だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>残りの順番と、所有者の判断待ち</h1>
+  <ol>
+    <li>順番: L1-5・L1-6（勾配・大域的）→ L1-8・L1-11（モンテカルロ・コスト）→ L1-7・L1-9 → L3-1・L3-3（<code>omc</code> を実行）→ L2</li>
+    <li>章の末尾に入口へのリンクを足すか（既定: 足さない）</li>
+    <li>SciPy などを入れるか（既定: 入れない）</li>
+    <li>OpenModelica の最適化・感度を試すか（既定: 試して動いたものだけ）</li>
+  </ol>
+  <p><a href="解説書.md">解説書</a></p>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
