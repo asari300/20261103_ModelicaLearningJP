@@ -94,7 +94,8 @@ python3 -m unittest tests/test_optimization_om_results.py
 
 - 前のページ: [L1-9 多ステップの MPC](l1-9-multistep-mpc.md)
 - 関連: [L1-4](l1-4-search-methods.md)・[L1-5](l1-5-gradient-methods.md)（手引きの記述だけを書いた最適化）、[L3-3](l3-3-omc-forward-sensitivity.md)
-- 準備中: L2-2「KKT 条件と逐次二次計画法・内点法」、L2-7「単一射撃・多重射撃・直接選点法」
+- 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)（Ipopt の内点法の考え方）
+- 準備中: L2-7「単一射撃・多重射撃・直接選点法」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
@@ -103,4 +104,4 @@ python3 -m unittest tests/test_optimization_om_results.py
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。注釈の形、Optimica の形、Radau IIA、`optimizerNP`、Ipopt のログ。本文を取得。「v1.27.2 documentation」と題す）。
 - [503] [OpenModelica 利用者の手引き（latest）: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html)（確認日 2026-12-16。v2.0.0-dev の開発版。静的最適化の案内の変更。本文を取得）。
 - [504] [Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Mathematical Programming 106）](https://doi.org/10.1007/s10107-004-0559-y)（確認日 2026-12-16。Ipopt の原論文。Crossref で題名・著者・誌名を確かめた書誌のみ。本文は読んでいない）。
-- 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。`optimizerNP=3` の結果が連続の真の値に近いか。Ipopt の内部（内点法の詳細は L2-2、準備中）。他の版の omc での挙動。
+- 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。`optimizerNP=3` の結果が連続の真の値に近いか。Ipopt の内部（内点法の考え方は L2-2、Ipopt の実装は読んでいない）。他の版の omc での挙動。

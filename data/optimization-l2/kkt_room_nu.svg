@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Lagrange multipliers of the heater limit q &lt;= 6 kW in the first hours of the room problem</title>
+<desc>The multiplier of the upper bound of each of the 32 intervals where the heater is at its limit of 6 kW, against the time of the interval from 0.25 h to 8 h. All are positive.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.62" x2="698" y2="343.62" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.62" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="295.09" x2="698" y2="295.09" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="299.09" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="246.56" x2="698" y2="246.56" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="250.56" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="198.03" x2="698" y2="198.03" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="202.03" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="149.50" x2="698" y2="149.50" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="153.50" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="100.97" x2="698" y2="100.97" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="104.97" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="224.54" y1="354" x2="224.54" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="224.54" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="378.38" y1="354" x2="378.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="378.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="532.23" y1="354" x2="532.23" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="532.23" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 109.15,80.91 128.38,92.63 147.62,104.16 166.85,115.52 186.08,126.74 205.31,137.85 224.54,148.85 243.77,159.76 263.00,170.58 282.23,181.32 301.46,191.97 320.69,202.52 339.92,212.96 359.15,223.27 378.38,233.44 397.62,243.42 416.85,253.21 436.08,262.75 455.31,272.01 474.54,280.95 493.77,289.53 513.00,297.69 532.23,305.39 551.46,312.56 570.69,319.15 589.92,325.11 609.15,330.36 628.38,334.85 647.62,338.50 666.85,341.25 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">multiplier of q &lt;= 6</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">multiplier (cost per kW)</text>
+</svg>

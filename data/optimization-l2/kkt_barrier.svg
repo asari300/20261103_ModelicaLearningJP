@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Distance from the constrained solution of the 2 variable problem as the method parameter tightens</title>
+<desc>log10 of the gap f - f* of the log barrier method against log10 of 1/mu for mu = 1 down to 1e-6, and log10 of the violation of the quadratic penalty method against log10 of mu for mu = 1 up to 1e4. The barrier gap falls by one decade per decade of mu, from the feasible side; the penalty violation falls by one decade per decade of mu, from the infeasible side.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.04" x2="698" y2="343.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="296.54" x2="698" y2="296.54" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="300.54" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="250.04" x2="698" y2="250.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="254.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="203.55" x2="698" y2="203.55" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="207.55" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3</text>
+<line x1="78" y1="157.05" x2="698" y2="157.05" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="161.05" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="110.55" x2="698" y2="110.55" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="114.55" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1</text>
+<line x1="78" y1="64.06" x2="698" y2="64.06" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="68.06" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 189.28,111.18 288.64,157.11 388.00,203.55 487.36,250.04 586.72,296.54 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,69.07 189.28,105.36 288.64,149.77 388.00,196.02 487.36,242.50" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">log barrier: f - f*</text>
+<line x1="245" y1="24" x2="263" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="269" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">penalty: violation g</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">tightening: log10 of 1/mu (barrier), log10 of mu (penalty)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of gap or violation</text>
+</svg>
