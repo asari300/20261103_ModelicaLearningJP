@@ -34,14 +34,14 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 | 0.1 | 0.009201 | 7.854e-06 | 4.485e-08 | 6.821e-13 |
 
 - Euler は通信刻みに比例します（10 s で 0.9601 K、1 s で 0.09235 K）。この 2 点は CI の記録（0.96 K、0.0924 K、run 42459071712）と一致します。
-- CVODE は単調に下がりません。10 s の 5.793e-4 K は CI の記録（5.79e-4 K、run 42459651986）と一致しますが、3 s の 2.734e-4 K より 1 s の 5.306e-4 K が大きくなります。内部の刻みは許容誤差で決まり、通信刻みは止まる点を決めるだけなので、と見られます（推定。内部の刻みの数は測っていません）。
-- C 製は、通信刻みに依らず最大 6.821e-13 K（丸め誤差）です。入力が一定の間は `T_next = T + (T_eq - T)(1 - exp(-G h/C))` が厳密だからです。入力が変わると、保持による 1 次の誤差が入ります（[32 章](../../chapters/32-integration.md)）。
+- CVODE は単調に下がりません。10 s の 5.793e-4 K は CI の記録（5.79e-4 K、run 42459651986）と一致しますが、3 s の 2.734e-4 K より 1 s の 5.306e-4 K が大きくなります。内部の刻みは許容誤差で決まり、通信刻みは止まる点を決めるだけだからと見られます（推定。内部の刻みの数は測っていません）。
+- C 製は、通信刻みに依らず最大 6.821e-13 K（丸め誤差）です。入力が一定の間は指数の更新が厳密だからで、入力が変わると保持による 1 次の誤差が入ります（[32 章](../../chapters/32-integration.md)）。
 
 ## CVODE の許容誤差（21 章の【未確認】）
 
 21 章は、CVODE 版の許容誤差を【未確認】としていました。書き出した FMU から読めます。
 
-- `DefaultExperiment` は `tolerance="1e-6"`、`stepSize="0.002"` です。`ThermalPlant.mo` に `experiment` の注釈がないので、omc の既定値です。
+- `DefaultExperiment` は `tolerance="1e-6"` です。`ThermalPlant.mo` に `experiment` の注釈がないので、omc の既定値です。
 - 同梱の `_init_fmu.c` に `simulationInfo->tolerance = 1e-6;` があり、`cvode_solver.c` は相対許容誤差にこの値を、絶対許容誤差に `tolerance * max(|nominal|, 1e-32)` を渡します（573〜577 行 [371]）。
 - `fmi2SetupExperiment` の `tolerance` 引数は、ゼロ交差の許容誤差（874 行 [372]）にだけ使われ、CVODE に届きません。FMPy の `relative_tolerance` を替えても結果は変わりませんでした。
 
@@ -52,7 +52,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 | ThermalPlantCVODE | fmi2SetupExperiment tolerance = 1e-10 | 0.0005793 |
 | ThermalPlantTightCVODE | experiment(Tolerance=1e-10) at export | 3.423e-07 |
 
-つまり、CVODE の許容誤差は、書き出すときの `experiment(Tolerance=...)` で決まり、書き出した後は FMI の呼び出しでも `_flags.json` でも変えられません（1.27.2）。`_flags.json` は `s` の 1 つの鍵にだけ働きます（`fmu_read_flags.c` の 133 行 [373]）。5.793e-4 K は、1e-6 に T の大きさ（約 300 K）を掛けた値と同じ桁です（推定）。
+つまり、CVODE の許容誤差は書き出すときの `experiment(Tolerance=...)` で決まり、書き出した後は FMI の呼び出しでも `_flags.json` でも変えられません（1.27.2）。`_flags.json` は `s` の 1 つの鍵にだけ働きます（`fmu_read_flags.c` の 133 行 [373]）。
 
 ## 能力フラグを読む
 
@@ -72,7 +72,6 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 
 - Euler と CVODE の FMU は、宣言が同じです。
 - `canGetAndSetFMUstate="false"` なので、`fmi2Discard` の後に状態を戻して刻みを縮めるやり直し（4.2.2 [368]）は、この FMU ではできません。陰的な連成や可変刻みのマスターは使えません（L3-7、準備中）。C 製の FMU も `fmi2GetFMUstate`・`fmi2SetFMUstate` が `fmi2Error` を返します（`thermal.c` の 37・38 行）。
-- `canInterpolateInputs="true"`、`maxOutputDerivativeOrder="1"` は、入力の時間微分を受け取る宣言です。今回は渡していません。
 
 FMI 3.0.2 の 4.4 は、`fixedInternalStepSize`・`providesIntermediateUpdate`・`hasEventMode` などを足し、`canInterpolateInputs` と `canRunAsynchronuously` を持ちません [370]。状態の保存は、共通の能力フラグ（2.4.2）の `canGetAndSetFMUState` です（綴りが変わりました）[176]。
 
@@ -85,7 +84,7 @@ CVODE の FMU は `resources/ThermalPlantCVODE_flags.json`（`{"s": "cvode"}`）
 | ThermalPlantCVODE | `{"s":"euler"}` | 動いた、最大差 0.9601 K |
 | ThermalPlant | `{"s":"cvode"}` | 動かなかった（fmi2DoStep が fmi2Fatal） |
 
-CVODE の FMU を `euler` に替えると、Euler の FMU と同じ 0.9601 K になり、再コンパイルは要りません。Euler の FMU に `cvode` を書くと、CVODE のソースも SUNDIALS も持たないので、`fmi2DoStep` が「FMU not compiled with SUNDIALS but solver CVODE selected」で `fmi2Fatal` を返します（2353 行 [372]）。
+CVODE の FMU を `euler` に替えると、Euler の FMU と同じ 0.9601 K になります。Euler の FMU に `cvode` を書くと、CVODE のソースも SUNDIALS も持たないので、`fmi2DoStep` が「FMU not compiled with SUNDIALS but solver CVODE selected」で `fmi2Fatal` を返します（2353 行 [372]）。
 
 ## 同梱物とライセンス
 
@@ -95,11 +94,11 @@ CVODE の FMU を `euler` に替えると、Euler の FMU と同じ 0.9601 K に
 | `sundials_config.h` の `SUNDIALS_VERSION` | なし | 5.4.0 |
 | `binaries/linux64/` | `ThermalPlant.so` | `ThermalPlantCVODE.so`、`libsundials_cvode.so.5.4.0`、`libsundials_nvecserial.so.5.4.0`（と `.so.5`） |
 
-SUNDIALS のライセンスは BSD-3-Clause です（v7.9.0 と v5.4.0 の `LICENSE` の冒頭 [374]・[375]）。書き出した FMU の中に、`LICENSE` や NOTICE のファイルは見つかりませんでした（展開して `find` で探しました）。OpenModelica 本体のライセンスが FMU の再配布にどう及ぶかは、調べていません（法的な判断ではありません）。
+SUNDIALS のライセンスは BSD-3-Clause です（v7.9.0 と v5.4.0 の `LICENSE` の冒頭 [374]・[375]）。書き出した FMU の中に `LICENSE` や NOTICE のファイルは見つかりませんでした。OpenModelica 本体のライセンスが FMU の再配布にどう及ぶかは、調べていません（法的な判断ではありません）。
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2 と FMPy 0.3.26（2026-12-16）で、FMU を一時フォルダに書き出して動かした結果です。FMU はコミットしません。
+表は、手元の omc 1.27.2 と FMPy 0.3.26（2026-12-16）で、FMU を一時フォルダに書き出して動かした結果です。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc と FMPy が要る（requirements-fmi.txt）
@@ -109,13 +108,13 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![ThermalPlant の 4 つの FMU の最大差と通信刻み（log10）](../../../data/solver-om/fmu_error_vs_step.svg)
 
-図は、通信刻みと最大差の log10 です。Euler は傾き 1 の直線、CVODE は単調でなく、C 製は丸め誤差の水準です。結果は [`data/solver-om/`](../../../data/solver-om/fmu_error.csv) です。
+図は、通信刻みと最大差の log10 です。Euler は傾き 1 の直線、CVODE は単調でなく、C 製は丸め誤差の水準です。値は [`data/solver-om/`](../../../data/solver-om/fmu_error.csv) にあります。
 
 ## よくある誤り
 
 - 「FMPy の `relative_tolerance` で、FMU の許容誤差が決まる」: この CVODE は無視します。確認: 1e-3 と 1e-10 で最大差が変わるか見ます。
 - 「通信刻みを小さくすれば、CVODE の FMU は必ず正確になる」: 3 s から 1 s で最大差が増えました。確認: 3〜4 通り振って表にします。
-- 「能力フラグが `true` なら、その機能が使える」: `canInterpolateInputs="true"` でも、入力の微分を渡す側の実装が要ります（今回は渡していません）。確認: 渡した場合と渡さない場合を比べます。
+- 「FMU の宣言は、積分法で変わる」: Euler と CVODE の FMU は能力フラグが同じでした。確認: `modelDescription.xml` を比べます。
 
 ## もっと深く
 

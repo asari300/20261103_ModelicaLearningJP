@@ -25,7 +25,7 @@ OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] �
 | `qss` | QSS 法（実験的） | 非推奨 |
 | `optimization` | 動的最適化の専用 | |
 
-手引きは、DASSL を既定にする理由を「陰的・高次・多段で、広い範囲のモデルで安定」とし、線形方程式は密行列で解くと書きます [323]。既定の許容誤差は書かれていません（「Specifies solver tolerance」だけ [310]）。手元の 1.27.2 では、指定なしの実行が `dassl`、`tolerance = 1e-6`、500 区間でした（S116）。`dassl.c` は `rtol = tolerance`、`atol = tolerance * max(|nominal|, 1e-32)` を設定します [362]。
+手引きは、DASSL を既定にする理由を「陰的・高次・多段で、広い範囲のモデルで安定」とし、線形方程式は密行列で解くと書きます [323]。既定の許容誤差は書かれていません（「Specifies solver tolerance」だけ [310]）。手元の 1.27.2 では、指定なしの実行が `dassl`、1e-6、500 区間でした（S116）。`dassl.c` は `rtol = tolerance`、`atol = tolerance * max(|nominal|, 1e-32)` を設定します [362]。
 
 ## 同じモデルを方法だけ替えて動かす
 
@@ -66,10 +66,10 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 読み取れることは次のとおりです。
 
-- RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。実行時間は、RoomControl の `qss` が 0.3 s の桁で、ほかは数 ms でした（回ごとに変わるので表に入れていません）。
-- `cvode` の歩数は出力の区間数で決まり（下の表）、`dassl` は変わりません。理由は未確認です。
-- Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最初の歩で `b` が 1.0（厳密は 0.632）になり、最大差は 0.3682 です。
-- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は、`dassl` の 0.0122 より約 3 桁小さくなりました。`euler` は切替が 128 回で、位相がずれ、最大差は 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
+- RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。実行時間は、`qss`（RoomControl）が 0.3 s の桁で、ほかは数 ms でした（表には入れていません）。
+- `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は変わりません。理由は未確認です。
+- Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大差は 0.3682 です。
+- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大差が 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
 
 出力の区間数を替えたときの歩数と最大差（50・500・5000 区間）:
 
@@ -84,7 +84,7 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 ## 推奨されない方法を動かす
 
-1.27 の手引きは、`rungekutta`・`symSolver`・`symSolverSsc`・`qss` を「将来の版で削除する」非推奨とし、`rungekutta` の置き換えに `-s=gbode -gbm=rungekutta -gbctrl=const` を挙げますが、理由は書きません [323]。実行体は、起動時に「is deprecated and will be removed」の警告を出します（手元の実行）。
+1.27 の手引きは、`rungekutta`・`symSolver`・`symSolverSsc`・`qss` を「将来の版で削除する」非推奨とし、`rungekutta` の置き換えに `-s=gbode -gbm=rungekutta -gbctrl=const` を挙げますが、理由は書きません [323]。実行体は起動時に「is deprecated and will be removed」と警告します。
 
 | 方法 | RC | Stiff2 | RoomControl |
 | --- | --- | --- | --- |
@@ -97,9 +97,9 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 | `optimization` | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） |
 | `auto`（最新版の既定） | 受理されない（unrecognized option） | 受理されない（unrecognized option） | 受理されない（unrecognized option） |
 
-`optimization` と `auto` は非推奨の一覧にありませんが、比較のために入れました。
+`optimization` と `auto` は非推奨の一覧にありませんが、比べるために入れました。1.27.2 の実行体は `auto` を受理しません。
 
-根拠は分けて読みます。公式の助言は、非推奨の一覧と置き換えの案までです。Stiff2 の `rungekutta` が nan になるのは、誤差制御のない固定刻みの陽的な方法を剛い系に使った一般論どおりで、再現しましたが、公式の記述ではありません。`--symSolver` なしの `symSolverSsc` が、「成功」と表示して不正な値を返すのは、手引きに書かれていない挙動です。
+根拠は分けて読みます。公式の助言は、非推奨の一覧と置き換えの案までです。Stiff2 の `rungekutta` が nan になるのは、誤差制御のない固定刻みの陽的な方法を剛い系に使った一般論どおりで、公式の記述ではありません。`--symSolver` なしの `symSolverSsc` が「成功」と表示して不正な値を返すのは、手引きに書かれていない挙動です。
 
 ## 許容誤差を振る
 
@@ -113,7 +113,7 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 | 1e-8 | 122 | 4.069e-08 | 302 | 4.207e-08 | 3352 | 0.0007213 |
 | 1e-10 | 229 | 8.673e-10 | 547 | 1.168e-09 | 5027 | 5.205e-06 |
 
-RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大差は、S112 の記録（10 章。0.02466、0.0122、0.0007213、5.205e-06）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替の時刻のずれが積み上がる問題では、最大差が許容誤差に単調に従いません。ソルバーを替えた比較は次のとおりです。
+RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大差が許容誤差に単調に従いません。ソルバーを替えた比較は次のとおりです。
 
 | tolerance | dassl | ida | cvode | gbode |
 | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 | 1e-8 | 0.0007213 | 0.0007213 | 6.348e-05 | 5.453e-07 |
 | 1e-10 | 5.205e-06 | 5.205e-06 | 4.053e-06 | 7.459e-08 |
 
-`dassl` と `ida` は同じ BDF 法で、最大差もほぼ同じです。`cvode` は 1e-4 で 0.4879 K と大きく、1e-8 では `dassl` より小さくなります。`gbode` は、どの許容誤差でも最小でした。
+`dassl` と `ida` は同じ BDF 法で、最大差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、どの許容誤差でも最小でした。
 
 ## ソルバーに関わる旗
 
@@ -151,16 +151,16 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 - `-jacobian` は `dassl` と `ida` だけに効きます。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では f の評価回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回と多くなります。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
 - `-noRootFinding` は、DASSL・IDA の内部の根探索を止めます。RoomControl は、歩数が 2021 から 3277 に増え、最大差が 0.0122 から 0.03754 になりました。
-- 手元の 1.27.2 では、`-cvodeLinearMultistepMethod` の値と選ばれる方法が逆でした。`CV_ADAMS` と指定すると BDF、`CV_BDF` と指定すると Adams-Moulton で、LOG_SOLVER の印字（「CVODE linear multistep method」）と、`cvode_solver.c` の `strcmp` の条件（363・367 行 [371]）が合います。`-cvodeNonlinearSolverIteration` も同じ向きに見えます（`CV_ITER_NEWTON` と指定したのに、警告は BDF と固定点反復の組を名指しし、歩数が 581 から 6760 に増えました）。手引きは、既定を BDF と Newton 反復とします [323]。最新版で直っているかは未確認です。
-- `-ls` と `-nls` は、手引き [310] の列挙だけを見ました（実行していません）。
+- この教材の 1.27.2 の実行では、`-cvodeLinearMultistepMethod=CV_ADAMS` で選ばれた方法が BDF、`CV_BDF` で Adams-Moulton でした（`-lv=LOG_SOLVER` の印字で確認）。v1.27.2 の `cvode_solver.c` の 363・367 行の `strcmp` の条件と、読みが合います [371]。`-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` では、警告が BDF と固定点反復の組を挙げ、歩数が 581 から 6760 になりました。手引きは既定を BDF と Newton 反復とします [323]。最新版は未確認です。
+- `-ls` と `-nls` は、手引き [310] の列挙だけを見ました（未実行）。
 
 ## 最新版（v2.0.0-dev）と、古い版
 
-最新の手引き（v2.0.0-dev）では、`-s` の既定が `auto` で、状態のないモデルは陽 Euler、`--daeMode` なら IDA、それ以外は CVODE を選びます。DASSL は非推奨で、2.0.0 で削除され、IDA を使うように書かれています [47]。1.27 までの `auto` が DASSL を選ぶ扱いだったとも書きますが、1.27.2 の実行体は `-s auto` を受理しません（上の表）。1.22 の手引きの `-s` には `heun`・`impeuler`・`trapezoid` などがあり [376]、1.27.2 にはありません。版で既定も一覧も変わるので、手引きの版を確かめてから読みます。
+最新の手引き（v2.0.0-dev）では、`-s` の既定が `auto` で、状態のないモデルは陽 Euler、`--daeMode` なら IDA、それ以外は CVODE を選びます。DASSL は非推奨で、2.0.0 で削除され、IDA を使うよう書かれています [47]。1.22 の手引きの `-s` には `heun`・`impeuler`・`trapezoid` などがあり [376]、1.27.2 にはありません。版で既定も一覧も変わるので、手引きの版を確かめてから読みます。
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを 1 回ずつ `buildModel` し、実行体を旗を替えて動かした結果です。`LOG_STATS` の統計と最大差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
+表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。`LOG_STATS` の統計と最大差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc が要る。FMPy の入った環境で回すと、L3-5 の FMU の部分も更新する
@@ -175,8 +175,8 @@ python3 -m unittest tests/test_solver_om_results.py
 ## よくある誤り
 
 - 「成功と表示されたから、結果は正しい」: Stiff2 の `euler` は nan を返しました。確認: 結果の最後の行が有限か、`dassl` と比べます。
-- 「`tolerance` を 100 分の 1 にすれば、誤差も 100 分の 1」: RoomControl の `dassl` では、比が一定になりません。確認: 許容誤差を 2〜3 通り振ります（L1-6）。
-- 「旗の値は名前どおりに効く」: `-cvodeLinearMultistepMethod` は 1.27.2 で逆でした。確認: `-lv=LOG_SOLVER` で、選ばれた方法を見ます。
+- 「`tolerance` を 100 分の 1 にすれば、誤差も 100 分の 1」: RoomControl の `dassl` では、比が一定になりません。確認: 2〜3 通り振ります（L1-6）。
+- 「旗の値は名前どおりに効く」: `-cvodeLinearMultistepMethod` は、1.27.2 の実行で指定と逆の方法が選ばれました。確認: `-lv=LOG_SOLVER` で見ます。
 
 ## もっと深く
 
@@ -194,4 +194,4 @@ python3 -m unittest tests/test_solver_om_results.py
 - [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-16。`rtol`・`atol`。本文を取得）。
 - [371] [OpenModelica v1.27.2: `cvode_solver.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c)（確認日 2026-12-16。`-cvodeLinearMultistepMethod` の条件の 363・367 行、許容誤差の 573・577 行。本文を取得）。
 - [376] [OpenModelica 利用者の手引き 1.22: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html)（確認日 2026-12-16。`-s` の値に `heun`・`impeuler`・`trapezoid` があること。本文を取得）。
-- 【未確認】`-cvode*` の値の反転が最新版で直っているか。`-ls`・`-nls` の実行時の効果。Euler・RK4 の歩数が出力区間より多い理由。`cvode` の歩数が出力点で決まる理由。実行時間の厳密な値（桁だけを書いた）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
+- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。Euler・RK4 の歩数が出力区間より多い理由。`cvode` の歩数が出力点で決まる理由。実行時間の厳密な値（桁だけを書いた）。手元の omc の結果の、CI での再現（CI にまだ足していない）。

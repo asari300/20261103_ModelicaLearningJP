@@ -18,7 +18,7 @@
 - omc を呼ぶのは `src/Modelica/solver-experiments/refresh_solver_om.py` の 1 本だけ。結果は `data/solver-om/` の CSV と `provenance.json`（omc・MSL・FMPy の版、日付、実行のコマンド）。core の試験は CSV の形と前提だけを見る。SKIP は作らない。
 - モデルは 3 つ（RC、Stiff2、RoomControl）。Stiff2 は固有値 -1 と -1000 で厳密解がある。実行時間は回ごとに変わるので CSV に置かず、桁だけをページに書いた。
 - FMU はコミットしない。書き出しも実行も一時フォルダ。FMPy は `requirements-fmi.txt` の 0.3.26 を、リポジトリの外の venv に入れた（新しい依存は足していない）。
-- 見つけた不具合（`-cvodeLinearMultistepMethod` の値の反転）は、事実と根拠の行（`cvode_solver.c` 363・367 行）だけをページに書く。報告は利用者の判断（既定は報告しない）。
+- `-cvodeLinearMultistepMethod` で指定と逆の方法が選ばれた件は、「1.27.2 の実行と v1.27.2 のソースの該当行（`cvode_solver.c` 363・367 行）で確かめた」事実だけをページに書く（不具合とは断定しない）。報告は利用者の判断（既定は報告しない）。
 - 21 章の【未確認】（CVODE の許容誤差）は L3-5 で解いた。21 章の本文は持ち分の外なので触らない。
 - FMI 2.0.5 の公式 HTML は 404 だったので、2.0.5 の節番号は adoc の見出しの並びから数えた。ページと出典の【未確認】に書いた。
 
@@ -49,6 +49,6 @@
 
 ## 残したこと
 
-- 【未確認】: FMI 2.0.5 の節番号（HTML で確認できなかった）、`-cvode*` の反転が最新版で直っているか、RoomControl の `euler` の歩数が出力区間より多い理由、`cvode` の歩数が出力点で決まる理由、T の `nominal`、OpenModelica の FMU の再配布へのライセンス。
+- 【未確認】: FMI 2.0.5 の節番号（HTML で確認できなかった）、`-cvode*` の挙動が最新版で同じか、RoomControl の `euler` の歩数が出力区間より多い理由、`cvode` の歩数が出力点で決まる理由、T の `nominal`、OpenModelica の FMU の再配布へのライセンス。
 - 書いていない: 他のツールと商用ツール（L3-2）、Windows・macOS の FMU。
 - 次の順の提案と判断待ち、CI への追加の候補は解説書の「次回」。
