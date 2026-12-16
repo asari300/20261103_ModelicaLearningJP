@@ -68,7 +68,7 @@
 [44] https://en.wikipedia.org/wiki/Euler_method — Euler method（Wikipedia）（05・08 章） 〔本文、2026-12-03；S109 で取得〕
 [45] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia）（05 章） 〔本文、2026-12-03；S109 で取得〕
 [46] https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations — Differential-algebraic system of equations（Wikipedia）（05 章） 〔本文、2026-12-03；S109 で取得〕
-[47] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — Simulation（OpenModelica 利用者の手引き）（05 章） 〔本文、2026-12-03；S109 で取得〕
+[47] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — Simulation（OpenModelica 利用者の手引き、latest = 開発版 v2.0.0-dev）（05 章） 〔本文、2026-12-16；S109 で取得、S130 で再取得〕
 [48] https://en.wikipedia.org/wiki/Harmonic_oscillator — Harmonic oscillator（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
 [49] https://en.wikipedia.org/wiki/Lumped-element_model — Lumped-element model（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
 [50] https://en.wikipedia.org/wiki/Mechanical%E2%80%93electrical_analogies — Mechanical–electrical analogies（Wikipedia）（08 章） 〔本文、2026-12-03；S109 で取得〕
