@@ -38,7 +38,7 @@ CI の `ibpsa-aixlib` ジョブが IBPSA・AixLib・Chemical・PowerSystems・OM
 - 実行した（手元）: `gh run view`・`gh api`（読み取りだけ）で run 47007480352・48304977822・48414584544・48416949005 のジョブと step を確かめた。48416949005 の `ibpsa-aixlib` は step 14〜28 が success、`equations_variables` は (343,343)・(816,816)・(264,264)・(208,208)・(347,347)・(253,253)。`precice` の注釈は「支払いの失敗か支出上限のため開始されなかった」。
 - 字数（`inventory.py`）: 02 は 3402 → 3402、14 は 5205 → 5205、16 は 4537 → 4537、17 は 5135 → 5130、18 は 3485 → 3483。12・13 は触っていない。
 - core・`validate_repository.py`・`check_docs.py`・manifest: 下の「締めの検査」。
-- 未実行: `mise run explainers:check`（Playwright の描画の検査。CI の `browser` ジョブに任せる）、Excalidraw の再描画（外部への通信が要る）、omc の再実行（今回は不要）。CI の結果: 【親が記入】
+- 未実行: `mise run explainers:check`（Playwright の描画の検査。CI の `browser` ジョブに任せる）、Excalidraw の再描画（外部への通信が要る）、omc の再実行（今回は不要）。CI の結果: S118 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 締めの検査
 
