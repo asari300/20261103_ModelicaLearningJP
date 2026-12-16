@@ -40,7 +40,7 @@ Modelica のモデルを書いて「実行」を押すと、結果の波形が�
 - 非線形方程式のソルバー: 陰的な方法の 1 歩や、代数ループの中で出てくる `g(y)=0` を解くもの。Newton 法が代表です。L1-3 で、`der(x)=-x^3` の陰 Euler の 1 歩を Newton 法で解きました。
 - 線形方程式のソルバー: Newton 法の 1 反復が解く、行列の連立方程式を解くもの。LU 分解や疎行列のソルバーなど。
 
-OpenModelica 1.27 の手引きは、この区別を旗の名前に反映しています。積分法は `-s`、非線形方程式のソルバーは `-nls`、線形方程式のソルバーは `-ls` です [310]。手引きの DASSL の説明にも、内部の非線形・線形方程式は密行列の方法で解くと書かれています [323]。実行時の旗の一覧は、L3-1（準備中）で扱います。
+OpenModelica 1.27 の手引きは、この区別を旗の名前に反映しています。積分法は `-s`、非線形方程式のソルバーは `-nls`、線形方程式のソルバーは `-ls` です [310]。手引きの DASSL の説明にも、内部の非線形・線形方程式は密行列の方法で解くと書かれています [323]。実行時の旗の一覧は、[L3-1](l3-1-openmodelica-solvers.md) で扱います。
 
 ある結果がおかしいとき、どの層の問題かを区別すると、原因に近づけます。刻みが小さくなりすぎるのは積分法（と、問題の剛性や不連続）、Newton 法が収束しないのは非線形方程式のソルバー、計算が遅いのは線形方程式のソルバーが、よく疑われる場所です。ただし、これは切り分けの順序の目安で、必ずそうだという一般則ではありません。
 
@@ -64,11 +64,11 @@ OpenModelica 1.27 の手引きは、この区別を旗の名前に反映して�
 | 安定性・安定領域 | stability / stability region | 刻みと固有値の組で、数値解が発散しない範囲 | [L2-3](l2-3-stability-regions.md) |
 | A 安定・L 安定 | A-stable / L-stable | 左半平面すべてで安定・さらに無限遠で倍率が 0 | [L2-3](l2-3-stability-regions.md) |
 | 剛性 | stiffness | 安定性が刻みを縛る状況 | [L1-5](l1-5-stiffness.md) |
-| 1 段法・多段法 | one-step / multistep method | 前の 1 点だけ使う・過去の複数点を使う | L2-4（準備中） |
-| Jacobian | Jacobian | 右辺の各変数による偏微分の行列 | L2-5（準備中） |
+| 1 段法・多段法 | one-step / multistep method | 前の 1 点だけ使う・過去の複数点を使う | [L2-4](l2-4-multistep.md) |
+| Jacobian | Jacobian | 右辺の各変数による偏微分の行列 | [L2-5](l2-5-implicit-newton.md) |
 | index | (differentiation) index | DAE を ODE に直すのに要る微分の回数 | [L1-2](l1-2-model-to-solver.md) |
-| イベント・ゼロ交差 | event / zero crossing | 条件が切り替わる時刻・その検出 | L1-7（準備中） |
-| 整合な初期値 | consistent initial values | 拘束をすべて満たす開始時の値 | L2-6（準備中） |
+| イベント・ゼロ交差 | event / zero crossing | 条件が切り替わる時刻・その検出 | [L1-7](l1-7-dae-events.md) |
+| 整合な初期値 | consistent initial values | 拘束をすべて満たす開始時の値 | [L2-6](l2-6-dae-math.md) |
 
 ## 同じ語が指す別のもの
 

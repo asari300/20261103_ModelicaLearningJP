@@ -1,0 +1,10 @@
+model,solver,completed,rows,columns,max_error,constraint_residual,integrated_by_solve,note
+Dae1,auto,yes,51,2,5.646e-06,,,
+Dae1,bdf,yes,51,2,5.646e-06,,,
+Dae1,rk-like,yes,51,2,1.932e-06,,,
+Dae2,auto,yes,51,4,4.462e-07,0,,
+Dae2,bdf,yes,51,4,4.462e-07,0,,
+Dae2,rk-like,yes,51,4,2.816e-07,0,,
+Pendulum,auto,yes,1035,13,,1.986e-10,"y, vy",
+Pendulum,bdf,yes,1035,13,,1.986e-10,"y, vy",
+Pendulum,rk-like,yes,1035,13,,1.876e-10,"y, vy",

@@ -268,3 +268,8 @@
 - **`--calculateSensitivities`・`-idaSensitivity`**：前者は感度つきでビルドするコンパイラの旗、後者は実行時に IDA で感度を出す旗。結果は mat 形式の `$Sensitivities.<パラメータ>.<状態>`（L3-3）。
 - **`-g=Optimica`**：Optimica の構文と動的最適化の目的関数を有効にする旗。読み込みの前に要る。Ipopt は omc に同梱（L3-4）。
 - **`optimizerNP`**：最適化の 1 区間に置く点の数。1 は暗黙 Euler と同じ 1 次、既定の 3 は Radau IIA の 5 次（L3-4）。
+
+## 掘り下げ資料（ソルバー L3-4・L3-6）で足した用語（S135）
+
+- **rk-like・velimplicit（Rumoca）**：Rumoca v0.10.4 の `--solver` の値。`rk-like` は Dormand–Prince 5(4) の陽的な方法で、`velimplicit` は 1 ms の固定刻みの線形陰的 Euler（使うと決めたときだけ）。`auto` は構造から bdf か rk-like を選び、手元の 4 モデルでは bdf と同じ出力だった（L3-4）。
+- **早い戻り・イベントモード（FMI 3.0 の CS）**：`fmi3DoStep` が通信区間の途中で戻る仕組み（`earlyReturn`）と、FMU が見つけたイベントを取り込み側が処理するモード。`hasEventMode` で宣言する。FMI 2.0.5 の CS には無い（L3-6）。

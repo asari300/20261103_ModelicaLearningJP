@@ -6482,6 +6482,426 @@
       "evidence": "手順は 1.27 と同じ。例の最後に図を描く命令が足してあるだけ。",
       "read_level": "body",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 440,
+      "title": "Rumoca v0.10.4 docs: CLI（cli.md）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/tools/cli.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--solver` の表は auto・bdf・rk-like の 3 つ。`--t-end` は experiment の StopTime が既定。`--rtol`・`--atol` は表に無い（`--help` にはある）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 441,
+      "title": "Rumoca v0.10.4 docs: Support Status（support-status.md）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/language/support-status.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "高 index の多くはダミー導関数で下げる。直交座標の振り子の一部は構造的に特異として拒否される。切替が密な系で implicit が止まりうる（回避策は rk-like）。「直接の CLI は experiment の停止時刻を無視する」という記述があり、cli.md と食い違う。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 442,
+      "title": "Rumoca v0.10.4 rumoca-solver-diffsol me_integrator.rs",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-diffsol/src/me_integrator.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "diffsol の Bdf を ME の積分器として使う。ニュートン法と後退の直線探索、密行列、絶対許容誤差は状態ごとに atol に公称値を掛けた値、初期刻みの目安 1e-3。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 443,
+      "title": "Rumoca v0.10.4 vendor/diffsol/RUMOCA_PATCH.md",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/vendor/diffsol/RUMOCA_PATCH.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "diffsol 0.13.2 に bdf.rs と line_search.rs の修正が入っている。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 444,
+      "title": "Rumoca v0.10.4 rumoca-solver fmi_me/root.rs",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver/src/fmi_me/root.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "イベントは、受理した刻みの上で積分器の連続拡張を走査して探し、最初の交差を Illinois 型の割線法で絞る。刻みは棄却も短縮もしない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 445,
+      "title": "Rumoca v0.10.4 SPEC_0038 Unified FMI Execution",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/spec/SPEC_0038_UNIFIED_FMI_EXECUTION.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "状態は DRAFT。内部のソルバーの境界は FMI 3 の Model Exchange だけ、と書く設計文書。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 446,
+      "title": "Rumoca v0.10.4 rumoca-solver-rk45 me_integrator.rs",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-rk45/src/me_integrator.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Dormand–Prince 5(4)。誤差は状態ごとの尺度の最大ノルム、誤差が 1 を超えれば棄却し、刻みの係数は 0.9 × err の −0.2 乗を 0.2〜5 に収める。Discard では 0.25 倍に縮める。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 447,
+      "title": "Rumoca v0.11.0 リリースノート（GitHub の API）",
+      "url": "https://api.github.com/repos/CogniPilot/rumoca/releases/tags/v0.11.0",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "GitHub の API の応答（JSON）の本文欄だけを読んだ。リリースのページの HTML と添付物は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "NDF の誤差の次数の修正、疎な LU 分解の再利用。リリースの日付（v0.11.0 は 2026-11-30）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 448,
+      "title": "Rumoca v0.11.1 solver.rs",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-solver/src/solver.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SimSolverMode に FixedStep（名前 fixedstep）が加わり、DiffsolMethod の列挙が消えた。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 449,
+      "title": "Rumoca v0.11.1 rumoca-sim diffsol.rs",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-sim/src/diffsol.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "auto が BDF の初期の線形化ができないときに rk-like を選ぶ作りは v0.11.1 にも残る。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 450,
+      "title": "FMI 2.0.5 Model Exchange の数式（3_1_model_exchange_math.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/3_1_model_exchange_math.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時間・状態・刻みのイベント、イベントの反復、状態イベントの時刻を前の刻みと今の刻みの間の反復で決めること。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 451,
+      "title": "FMI 3.0.2 Model Exchange の API（3_2_model_exchange_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/3_2_model_exchange_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "fmi3SetTime の制約（直前の fmi3CompletedIntegratorStep と最後の fmi3EnterEventMode より前へは戻れない）、fmi3EnterEventMode を呼ぶ条件、needsCompletedIntegratorStep。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 452,
+      "title": "FMI 3.0.2 概要（1___overview.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/1___overview.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "インターフェースの機能表（Solver Included・Scheduler included・Event Indicators・Early Return の ME・CS・SE ごとの欄）。SE は「スケジューリングのアルゴリズムを外へ出す」、ME は「ODE/DAE ソルバーを外へ出す」。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 453,
+      "title": "FMI 3.0.2 Model Exchange の数式（3_1_model_exchange_math.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/3_1_model_exchange_math.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "混在系の ODE ソルバーは、不連続を厳密に見つけてイベントモードに入り、再開しなければならない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 454,
+      "title": "FMI 3.0.2 Scheduled Execution の数式（5_1_scheduled_execution_math.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/5_1_scheduled_execution_math.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "クロックの priority、先取り（preemption）の支え方、ロックの手順。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 455,
+      "title": "FMI 3.0.2 Scheduled Execution の API（5_2_scheduled_execution_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/5_2_scheduled_execution_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "スケジューラが fmi3ActivateModelPartition に activationTime を渡して区画を動かす。同じクロックでは時刻が単調増加。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 456,
+      "title": "FMI 3.0.2 Scheduled Execution のスキーマ（5_4_scheduled_execution_schema.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/5_4_scheduled_execution_schema.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ScheduledExecution 要素は共通の能力フラグのほかに属性を持たない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 457,
+      "title": "FMPy v0.3.26 src/fmpy/sundials/__init__.py",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/sundials/__init__.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SUNDIALS のライブラリを読み込み CVODE を呼ぶ結び付け。バージョンの取得は SUNDIALSGetVersionNumber。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 458,
+      "title": "FMI 3.0.2 Co-Simulation の数式（4_1_co-simulation_math.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_1_co-simulation_math.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "通信点の間の変化はすべて連続と仮定する。イベントモードのない CS では、連続入力の不連続な変化の検出にヒューリスティクスが要る。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 459,
+      "title": "Rumoca v0.10.4 docs: Troubleshooting（troubleshooting.md）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/troubleshooting.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「Step size is too small at time = ...」は implicit が止まったときのエラーで、回避策は --solver rk-like。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S135 で取得"
     }
   ],
   "existing_numbers_rechecked": [

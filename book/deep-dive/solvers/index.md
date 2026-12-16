@@ -26,6 +26,8 @@
 | 陰解法は 1 歩の中で何を解いているか。Newton 法・Jacobian とは | [L2-5 陰解法の中身](l2-5-implicit-newton.md) |
 | OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
 | FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
+| Rumoca では何を選べるか | [L3-4](l3-4-rumoca-solvers.md) |
+| ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
 
 ## 段とページの一覧
 
@@ -64,9 +66,9 @@
 | L3-1 | [OpenModelica のソルバー](l3-1-openmodelica-solvers.md) | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | あり |
 | L3-2 | 他の Modelica ツールと商用ツール | 公式の言い方だけを並べる | 準備中 |
 | L3-3 | Python・Julia・C/Fortran のライブラリ | SciPy、SUNDIALS、ODEPACK、DifferentialEquations.jl | 準備中 |
-| L3-4 | Rumoca のソルバー | `auto`・`bdf`・`rk-like`、`--dt` の意味 | 準備中 |
+| L3-4 | [Rumoca のソルバー](l3-4-rumoca-solvers.md) | `auto`・`bdf`・`rk-like`、`--dt` の意味、許容誤差、イベントと DAE | あり |
 | L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
-| L3-6 | 他の FMU 形式での利用 | ME は取り込み側が積分、SE とクロック | 準備中 |
+| L3-6 | [他の FMU 形式とソルバー](l3-6-other-fmu-types.md) | ME は取り込み側が積分、FMI 3.0 の CS の追加、SE とスケジューラ | あり |
 | L3-7 | マスターアルゴリズムと連成の安定 | Jacobi と Gauss-Seidel、補間、ロールバック | 準備中 |
 | L3-8 | 他の CAE でのソルバーの役割 | 1D・FEM・CFD・マルチボディ・回路・HIL | 準備中 |
 | L3-9 | 外部のソルバーを借りる | ライブラリ、FMI、連成ソフト、`external "C"` | 準備中 |

@@ -1,0 +1,12 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "fmpy": "0.3.26",
+  "numpy": "2.5.4",
+  "date": "2026-12-16",
+  "command": "<python with FMPy> src/Modelica/solver-experiments/refresh_solver_fmu_types.py",
+  "models": {
+    "ThermalPlant": "src/Modelica/ThermalPlant/ThermalPlant.mo (C*der(T) = G*(TEnv - T) + Q, 600 s, analytic solution)",
+    "RoomControl": "ModelicaLearningJP.RoomControl (86400 s, 127 switches in the exact solution)"
+  },
+  "timing": "wall times are not stored"
+}

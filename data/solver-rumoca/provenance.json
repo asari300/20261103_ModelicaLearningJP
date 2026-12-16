@@ -1,0 +1,39 @@
+{
+  "rumoca": "rumoca 0.10.4",
+  "sha256": "1b99d867b62240955feb980af1ef0aa5cf35f8b0901e248b533f57f4879b216b",
+  "platform": "linux x86_64 (release binary rumoca-linux-x86_64)",
+  "date": "2026-12-16",
+  "command": "python3 src/Modelica/solver-experiments/refresh_solver_rumoca.py --rumoca <path>",
+  "models": {
+    "Decay": {
+      "file": "src/Modelica/rumoca/Decay.mo",
+      "class": "Decay",
+      "stop_time_s": 10.0,
+      "output_interval_s": 0.1
+    },
+    "RC": {
+      "file": "src/Modelica/ModelicaLearningJP/package.mo",
+      "class": "ModelicaLearningJP.RC",
+      "stop_time_s": 5.0,
+      "output_interval_s": 0.01
+    },
+    "Stiff2": {
+      "file": "src/Modelica/solver-experiments/SolverExperiments.mo",
+      "class": "SolverExperiments.Stiff2",
+      "stop_time_s": 5.0,
+      "output_interval_s": 0.01
+    },
+    "RoomControl": {
+      "file": "src/Modelica/ModelicaLearningJP/package.mo",
+      "class": "ModelicaLearningJP.RoomControl",
+      "stop_time_s": 86400.0,
+      "output_interval_s": 60.0
+    }
+  },
+  "defaults": {
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "source": "crates/rumoca-solver/src/solver.rs (v0.10.4), confirmed by the --rtol/--atol runs"
+  },
+  "timing": "wall_s is rounded to 2 digits and varies from run to run; the pages do not use it as a number"
+}
