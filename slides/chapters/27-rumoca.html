@@ -38,7 +38,7 @@
 <li>陽 Euler なら <a href="05-numerics.html">05</a> の <code>g = 1 + λ dt</code> で、λ = -k、dt = 0.1 s から g = 0.99。</li>
 </ol>
 </section><section class="slide" id="slide-4" aria-label="数値例 1: Rumoca の結果と解析解"><h2>数値例 1: Rumoca の結果と解析解</h2><p>CI の <code>rumoca</code> ジョブ（run 42466555449）は <code>--t-end 10 --dt 0.1</code>、許容差は既定で、101 点を書いた。x(10) は 0.36787963（全桁 0.367879627…）、exp(-1) は 0.36787944 で、全桁の差は 1.86e-7（8 桁の引き算は 1.9e-7）。全 101 点の最大差は 1.94e-7（基準は 1e-4）。ログの 4 行（t = 0 を除く）の差は 0.1 s で 1.91e-9、9.9 s で 1.88e-7 と、時間とともに大きい。</p>
-</section><section class="slide" id="slide-5" aria-label="数値例 2: 陽 Euler を物差しにする"><h2>数値例 2: 陽 Euler を物差しにする</h2><p>刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。公式の記述とソースでは、既定の <code>--solver</code> は <code>auto</code>（初期点の線形化が使えれば BDF、使えなければ陽 Runge–Kutta 系の rk-like）、許容誤差の既定は rtol = atol = 1e-6 [351][352][353]。CI の Decay をどちらが解いたかは記録に無く【未確認】。誤差を決めるのは方程式ではなく積分の方法で、<a href="05-numerics.html">05</a> と同じ。</p>
+</section><section class="slide" id="slide-5" aria-label="数値例 2: 陽 Euler を物差しにする"><h2>数値例 2: 陽 Euler を物差しにする</h2><p>刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。公式の記述とソースでは、既定の <code>--solver</code> は <code>auto</code>（初期点の線形化が使えれば BDF、使えなければ陽 Runge–Kutta 系の rk-like）、許容誤差の既定は rtol = atol = 1e-6 [351][352][353]。CI の Decay は BDF と推定する。掘り下げ資料 <a href="../../book/deep-dive/solvers/l3-4-rumoca-solvers.md">L3-4</a> が手元で動かした v0.10.4（CI と同じ実行体、2026-12-16）では、<code>auto</code> が 4 モデルすべてで <code>bdf</code> とバイト単位で同じ出力で、最大差 1.94e-7 は <code>auto</code>・<code>bdf</code> と一致し、rk-like の 5.015e-07 と違った。CI の実行が使った方法の表示は見ていない。誤差を決めるのは方程式ではなく積分の方法で、<a href="05-numerics.html">05</a> と同じ。</p>
 </section><section class="slide" id="slide-6" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   A[&quot;Decay.mo&quot;] --&gt; B[&quot;parse から flatten&quot;] --&gt; C[&quot;DAE&quot;]
   C --&gt;|&quot;compile --emit solve-json&quot;| D[&quot;solve IR: 状態 1、パラメータ 1&quot;]
@@ -128,7 +128,7 @@ python3 scripts/build_figures.py --check
 <li>試したのは Decay の 1 モデルだけ。</li>
 </ul>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-03（積分法・<code>--dt</code>・最新の版は 2026-12-16）。【未確認】: 最大差の時刻、CI の Decay が BDF と rk-like のどちらで解かれたか、CLI が許容誤差の既定を上書きするか、MSL・構文の範囲、FMU の書き出し。</li>
+<li>確認日: 2026-12-03（積分法・<code>--dt</code>・最新の版は 2026-12-16）。【未確認】: 最大差の時刻、CI の Decay が BDF だったこと（推定）、CLI が許容誤差の既定を上書きするか、MSL・構文の範囲、FMU の書き出し。</li>
 <li>版は v0.10.4（2026-11-02）に固定。最新は v0.11.1（2026-12-09）で、試していない [260]。</li>
 <li>[8] Rumoca の README（v0.10.4 と main で同一）。<a href="https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md">https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md</a>（2026-12-03 UTC、本文を取得）。</li>
 <li>[260] Rumoca のリリース。<a href="https://github.com/CogniPilot/rumoca/releases">https://github.com/CogniPilot/rumoca/releases</a>（2026-12-16、API で最新の版と日付を取得）。</li>
