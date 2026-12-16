@@ -98,7 +98,7 @@ python3 -m unittest tests/test_optimization_om_results.py
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)（差分の刻みと閉形式）
 - 関連: [L3-1](l3-1-omc-override-sweep.md)（`-override` の限界）、[L3-4](l3-4-omc-optimize.md)（動的最適化）
 - 次の段: [L2-3 前進感度と随伴法](l2-3-adjoint.md)
-- 準備中: L3-5「OMPython・OMSens・OMSysIdent・OMOptim の現状」（手引きは OMSens も紹介します）
+- [L3-5](l3-5-om-tools.md)（OMSens も紹介します）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

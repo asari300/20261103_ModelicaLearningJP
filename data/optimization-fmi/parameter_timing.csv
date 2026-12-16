@@ -1,0 +1,9 @@
+fmu,when,status,effect
+omc CS,instantiated,ok,G=20 used from the start
+omc CS,init,ok,G=20 used from the start
+omc CS,after_exit_init,ok,G=20 used from the start
+omc CS,after_3_steps,ok,G=20 used from the next step
+C thermal FMU (CS),instantiated,ok,G=20 used from the start
+C thermal FMU (CS),init,ok,G=20 used from the start
+C thermal FMU (CS),after_exit_init,error 3,ignored (value kept)
+C thermal FMU (CS),after_3_steps,error 3,ignored (value kept)

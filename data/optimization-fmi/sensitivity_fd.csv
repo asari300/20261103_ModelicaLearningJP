@@ -1,0 +1,6 @@
+fmu,relative_step,fd_dT_dG,analytic_dT_dG,rel_error,fmu_runs
+C thermal FMU (CS),0.1,-1.32215529,-1.32120559,7.188e-04,2
+C thermal FMU (CS),0.001,-1.32120568,-1.32120559,7.186e-08,2
+C thermal FMU (CS),1e-05,-1.32120559,-1.32120559,1.273e-10,2
+C thermal FMU (CS),1e-07,-1.32120559,-1.32120559,5.181e-10,2
+C thermal FMU (CS),1e-09,-1.32120306,-1.32120559,1.915e-06,2

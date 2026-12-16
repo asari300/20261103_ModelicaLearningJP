@@ -8856,6 +8856,346 @@
       "evidence": "掘り下げ最適化 L2-8 が引く。`SBX(eta=15, prob=0.9)`・`PM(eta=20)`の既定。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 660,
+      "title": "FMI 3.0.2 共通スキーマ（2_4_common_schema.adoc。`canGetAndSetFMUState`・`providesDirectionalDerivatives`・`providesAdjointDerivatives`・`tunable`）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/2_4_common_schema.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`canGetAndSetFMUState`・`providesDirectionalDerivatives`・`providesAdjointDerivatives`（288〜303 行付近）、`fixed`・`tunable` の定義（1005〜1022 行付近）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 661,
+      "title": "FMI 3.0.2 共通の仕組み（2_2_common_mechanisms.adoc。FMU 状態、方向微分・随伴微分）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/2_2_common_mechanisms.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "FMU 状態の用途に非線形 MPC（433 行付近）、随伴微分の用途（1299〜1335 行付近）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 662,
+      "title": "OpenModelica v1.27.2 CodegenFMU2.tpl（FMI 2.0 CS のフラグ）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMU2.tpl",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CS の `canGetAndSetFMUstate`・`canSerializeFMUstate`・`providesDirectionalDerivative` が `FMU_EXPERIMENTAL`（`-d=fmuExperimental`）で `true` になる（190〜192 行付近）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 663,
+      "title": "OpenModelica v1.27.2 CodegenFMUCommon.tpl（ME のフラグ）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMUCommon.tpl",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ME の状態の 2 つのフラグが `FMU_EXPERIMENTAL` に従い、`providesDirectionalDerivative` はヤコビアンの有無で決まる（101〜103 行付近）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 664,
+      "title": "OMSens README（GitHub）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMSens/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。0.9 KB）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "感度解析と最適化のモジュール。Python 3.12 以上、`pip install OMSens`。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 665,
+      "title": "OMPython README（GitHub）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMPython/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。3 KB）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ZeroMQ で OpenModelica と通信する Python のインターフェース。Python 3.10 以上、OpenModelica の選び方、pip・conda での導入。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 666,
+      "title": "OMSens_Qt README（GitHub）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMSens_Qt/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。1 KB）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "OMSens の GUI で、OMEdit のプラグインとして載せる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 667,
+      "title": "OpenModelica 利用者の手引き 1.27: System Identification（OMSysIdent）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/systemidentification.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「OMSysIdent は OpenModelica の道具の一部だが、主な配布物に同梱されず、別に取得する」。Ceres ソルバー、2020 年 9 月に切り出し、2020-10-07 時点で Linux。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 668,
+      "title": "OpenModelica 利用者の手引き latest（v2.0.0-dev）: System Identification（OMSysIdent）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/systemidentification.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1.27 と同じ文面。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 669,
+      "title": "OpenModelica 利用者の手引き 1.27: OMPython",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ompython.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「OMPython は単独のパッケージではなく、OpenModelica のインストールに依存する」。Enhanced OMPython の節。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 670,
+      "title": "OpenModelica 利用者の手引き latest（v2.0.0-dev）: OMPython",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "OMPython v4.0.0 の主な使い方への互換の層。実行体を直接動かして OMC を使わずに走れる形。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 671,
+      "title": "GitHub REST API: OpenModelica/OMSens（ほかの OpenModelica 組織のリポジトリも同じ形の URL）",
+      "url": "https://api.github.com/repos/OpenModelica/OMSens",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "GitHub の API（`gh api`、読み取りだけ）の応答を取得して読んだ。`repos/OpenModelica/{OMSens,OMSens_Qt,OMSysIdent,OMOptim,OMPython,OpenModelica-doc,OpenModelica}` と `releases/latest`。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`archived`・`pushed_at`・最新の release を data/optimization-tools/repos.csv に記録。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 672,
+      "title": "BOPTEST の公式サイト（RTE・テストケース・KPI）",
+      "url": "https://ibpsa.github.io/project1-boptest/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RTE、テストケースのリポジトリ、KPI の報告。IBPSA Project 1 の作業パッケージ 1.2 に始まり Project 2 で続く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 673,
+      "title": "BOPTEST 設計仕様: Core KPI Specification and Calculation",
+      "url": "https://ibpsa.github.io/project1-boptest/docs-design/core_kpi.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "熱的不快（K·h/ゾーン）、エネルギー使用（kWh/m²）、ピーク需要、CO2、運用費用（$/m²、料金の 3 つの型）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 674,
+      "title": "GitHub REST API: ibpsa/project1-boptest（状態と `testcases/` の一覧）",
+      "url": "https://api.github.com/repos/ibpsa/project1-boptest",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "GitHub の API（`gh api`、読み取りだけ）の応答を取得して読んだ。`repos/ibpsa/project1-boptest`、`releases/latest`、`contents/testcases`。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "archived: false、pushed_at 2026-11-25、v0.9.0（2025-11-18）、testcases/ の 12 フォルダ。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 675,
+      "title": "GenOpt README（GitHub）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/GenOpt/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Java、`java -jar genopt.jar`、著作権表示（1998-2016）と BSD 系の文面。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 676,
+      "title": "GenOpt マニュアル 3.1.1（manual.pdf）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/GenOpt/master/documentation/manual.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "PDF を取得し、`mutool` で文字を抜き出して読んだ。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Version 3.1.1、2016-03-29、109 ページ。アルゴリズムの一覧、外部プログラムとの接続、4.1.4・4.2 の推奨。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

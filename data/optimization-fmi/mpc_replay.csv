@@ -1,0 +1,5 @@
+strategy,fmu,candidates,history_steps,horizon_steps,dostep_calls,end_temperatures_k,best_q_w,agrees_with_replay
+replay the history for every candidate,omc CS,5,60,6,330,319.6743;331.388275;343.10225;354.816225;366.5302,500,yes
+replay the history for every candidate,C thermal FMU (CS),5,60,6,330,320.522563;331.802273;343.081982;354.361691;365.6414,500,"not compared (exponential update, not Euler)"
+"restore the state once, set it for every candidate",omc CS (-d=fmuExperimental),5,60,6,72,26524592.9;nan,,no (fmi2DoStep failed at the second candidate)
+"restore the state once, set it for every candidate and set C, G, T0 again",omc CS (-d=fmuExperimental),5,60,6,90,319.6743;331.388275;343.10225;354.816225;366.5302,500,yes

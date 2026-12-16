@@ -1,0 +1,16 @@
+item,expected,measured,result
+"omc CS FMU, G = 5: T(600 s) against the Python Euler recursion of the same step",388.543020101,388.543020101,agree
+"C thermal FMU, G = 5: T(600 s) against the closed form",388.171293163,388.171293163,agree
+"omc CS FMU, G = 10: T(600 s) against the Python Euler recursion of the same step",343.060149485,343.060149485,agree
+"C thermal FMU, G = 10: T(600 s) against the closed form",343.026062391,343.026062391,agree
+"omc CS FMU, G = 20: T(600 s) against the Python Euler recursion of the same step",318.149961688,318.149961688,agree
+"C thermal FMU, G = 20: T(600 s) against the closed form",318.149846395,318.149846395,agree
+"omc CS FMU, G = 40: T(600 s) against the Python Euler recursion of the same step",305.650000000,305.650000000,agree
+"C thermal FMU, G = 40: T(600 s) against the closed form",305.650000000,305.650000000,agree
+"omc CS FMU, G = 80: T(600 s) against the Python Euler recursion of the same step",299.400000000,299.400000000,agree
+"C thermal FMU, G = 80: T(600 s) against the closed form",299.400000000,299.400000000,agree
+every sweep procedure agrees with the new-instance-per-point values,yes,yes,agree
+"central difference of the C thermal FMU, best relative error against dT/dG",< 1e-8,1.30e-09,agree
+"restore plus setting C, G, T0 again reproduces the replay end temperatures",319.6743;331.388275;343.10225;354.816225;366.5302,319.6743;331.388275;343.10225;354.816225;366.5302,agree
+doStep calls: replay = candidates x (history + horizon),330,330,agree
+doStep calls: one restored state = history + candidates x horizon,90,90,agree
