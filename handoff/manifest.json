@@ -1,6 +1,6 @@
 {
-  "git_base": "c06cbe9fb8105804f36d9db1c736fc3c00c37329",
-  "created_utc": "2026-12-16T18:58:24.639135+00:00",
+  "git_base": "eb5b143534837aa6e0a737b07861e00daf124792",
+  "created_utc": "2026-12-16T20:15:22.234001+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -424,8 +424,8 @@
     },
     {
       "path": "book/chapters/27-rumoca.md",
-      "size": 8120,
-      "sha256": "73d800faaa51fda3973e2c58854117856166cade9c79d627698550f61a4aa2bc"
+      "size": 8112,
+      "sha256": "3cb20d99489d591e467224e8a1a035fcd2dc221203db2ace7edd0c68cf571b22"
     },
     {
       "path": "book/chapters/28-controls.md",
@@ -3789,8 +3789,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 152414,
-      "sha256": "ac1ca57ca12b468639e53bce4d0f9ee8853eef8df56a126a6152f49eb2d86261"
+      "size": 153218,
+      "sha256": "1f56736f644a5f88378d936a1357d3e29c594ad0f9552ad46282c1e34361e673"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -4029,8 +4029,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 118163,
-      "sha256": "912b8a868c065b32e3d9d4705c7a3f1ddb98c179aca031377d76de6bc167afa0"
+      "size": 119274,
+      "sha256": "74e7e0c38ca5df5e12cb1b1c1bcedf4c608df792c81e82ba7762d82fd809bfb9"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5528,6 +5528,16 @@
       "sha256": "7cc3aff00f2adeae1f6dcbf2600ae67fe4ad0a56dfca47d2421942bca3ad2d79"
     },
     {
+      "path": "doc/sessions/S153-marimo-dd-browser-check/slides.html",
+      "size": 3600,
+      "sha256": "dc716e3c3899f34500c9d89ebfff5f38f25fd31b7a80eb0a09026dbedee05c12"
+    },
+    {
+      "path": "doc/sessions/S153-marimo-dd-browser-check/\u89e3\u8aac\u66f8.md",
+      "size": 8711,
+      "sha256": "e0ed7b7443ed6e0dedb53da981daccde6eec1e8ee00d07efbdff1f64abfa3618"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6578,6 +6588,11 @@
       "sha256": "eb4bd77b7c6cd94017aea382aa3cef10825d0ca74cee90d242b43a24297e783f"
     },
     {
+      "path": "log/work/2026-12-17-s153-marimo-dd-browser-check.md",
+      "size": 8922,
+      "sha256": "b6873308a59e4c2048a2c6928dbcd26396d7d43b9f75078dfb55c0cf3bbc92ce"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -6656,6 +6671,11 @@
       "path": "scripts/handoff.py",
       "size": 3923,
       "sha256": "2535642e59fb3969c724ecfffd92f39f36c45ddf8f2975878dc95c1b3ce5a2ea"
+    },
+    {
+      "path": "scripts/marimo_browser_check.py",
+      "size": 18119,
+      "sha256": "51eb7d20a6a8e0d75dc846f1d0555a155e6294b474dec7e9f2b52b9d9fdca68b"
     },
     {
       "path": "scripts/marimo_check.sh",
@@ -6949,8 +6969,8 @@
     },
     {
       "path": "slides/chapters/27-rumoca.html",
-      "size": 16589,
-      "sha256": "5e12026eec66787c411d2d62041fff608474eb76b188ba3539915936411424ad"
+      "size": 16581,
+      "sha256": "df591a453021daeeeea84b386f5958ab3476b626171ac4fa01f0ee8fe103b99e"
     },
     {
       "path": "slides/chapters/28-controls.html",
@@ -8089,8 +8109,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 28275,
-      "sha256": "8aa54893602f4d55577a8b7d55fbec66ba694d3fb79908c1a64a16cf6116da1b"
+      "size": 28811,
+      "sha256": "8cbfb2e7533f277b916201bc6133af4449767c9b7f1d4d599b3e6b4f39a27e76"
     },
     {
       "path": "src/marimo/_common.py",
@@ -8099,8 +8119,8 @@
     },
     {
       "path": "src/marimo/_dd_optimization.py",
-      "size": 29466,
-      "sha256": "3f056d17ef51edb793f71741842b35537eb84fc3b67c2c4592394d27bddb3ceb"
+      "size": 29789,
+      "sha256": "2786010e0eacfa972e11b50f9f36a16c6c683f46f2f49df42e468dddb2b4a9fd"
     },
     {
       "path": "src/marimo/_dd_solver.py",
@@ -8239,8 +8259,8 @@
     },
     {
       "path": "src/marimo/ch27_rumoca_decay.py",
-      "size": 8749,
-      "sha256": "b6a6590c23d1d602890dea9ba14a1d16148b6f6b50537f6b75a5a51b460b831c"
+      "size": 8847,
+      "sha256": "e39ff57729760b8a0e0b02dfe555c6499c16ae81c7e9f641e0ae48ef5d9c18e8"
     },
     {
       "path": "src/marimo/ch28_controls_step.py",
@@ -8294,8 +8314,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_identify.py",
-      "size": 12702,
-      "sha256": "7076d451e880c09492fee59012222ebd135a8f8c22fdf53418bd8b97a4030f45"
+      "size": 13035,
+      "sha256": "644b960cb93dfb7d0dd8931f7ea420d46e634c31f4414412f8766fc5cb32b8cb"
     },
     {
       "path": "src/marimo/dd_optimization_mpc.py",
@@ -8309,8 +8329,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_search.py",
-      "size": 13909,
-      "sha256": "1938a9d2853a779242d005d8a92db4132c6d3649acf17da06fc57c786cd10baa"
+      "size": 13917,
+      "sha256": "84308be87101ca4273e270aa7f222e260c0d127baf28f22495df7145daa3b8fe"
     },
     {
       "path": "src/marimo/dd_optimization_sensitivity.py",
@@ -8319,8 +8339,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_sweep.py",
-      "size": 13278,
-      "sha256": "c6c89d6344e69e6d84e3d86354f9dbd946f89d54fd5787efced62f26673d730f"
+      "size": 13279,
+      "sha256": "bbe1a09cdf9bcf55afd4cccc4c615ee63a81d9a3f63a80813a3a14d592fff9bc"
     },
     {
       "path": "src/marimo/dd_solver_cosim.py",
@@ -8359,8 +8379,8 @@
     },
     {
       "path": "tests/marimo_strict.py",
-      "size": 3532,
-      "sha256": "4984eb7ad148e1a5fe08614752bd961d1a9a354b5c96b993c5550e3135c94339"
+      "size": 4033,
+      "sha256": "a01e4756b8245720e7808b08589675f2c63c7f9144b3209495bf49ee46acbecd"
     },
     {
       "path": "tests/test_adapter_acceptance.py",
@@ -8499,8 +8519,8 @@
     },
     {
       "path": "tests/test_marimo_dd_optimization.py",
-      "size": 23152,
-      "sha256": "1ee44fa6cd650be88f64aced899feba54551722b042e051ad9a904bdb61c4dfb"
+      "size": 23654,
+      "sha256": "a3dc9f8ca4c0e28d347b43a9645bd3b15f7fa711ac934edc3dcc5b81ca1b638a"
     },
     {
       "path": "tests/test_marimo_dd_solver.py",
