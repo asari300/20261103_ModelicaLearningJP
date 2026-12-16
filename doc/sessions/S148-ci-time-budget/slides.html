@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S148 CI の所要時間の見直し — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S148 CI の所要時間の見直し">
+
+<section class="slide" id="S01">
+  <span class="tag">S148 · 2026-12-17 · 運用（CI）</span>
+  <h1>core を回し直さない</h1>
+  <p class="lead">fmi・protocols・browser の 3 ジョブは、自分の群だけを回す</p>
+  <div class="big">1 回の push で回す core は <b>4 回から 1 回</b>。重複の約 5.7 分（中央値）が消える</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>core の試験が 487 件から 700 件超に増え、<code>browser</code> ジョブが 15 分で打ち切られた回があった</li>
+    <li>各ジョブの所要時間と <code>timeout-minutes</code> の余裕を数字で出す</li>
+    <li>重複を除き、どの試験もどこかのジョブで回ることを試験で確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">計測</span>
+  <h1>余裕が 2 倍に満たないジョブは無い</h1>
+  <table>
+    <tr><th>ジョブ</th><th>timeout</th><th>最大</th><th>余裕</th><th>後</th></tr>
+    <tr><td>core</td><td>10 分</td><td>3.4 分</td><td>2.9 倍</td><td>変えない</td></tr>
+    <tr><td>fmi</td><td>10 分</td><td>3.0 分</td><td>3.3 倍</td><td>0.6 分</td></tr>
+    <tr><td>protocols</td><td>10 分</td><td>3.1 分</td><td>3.2 倍</td><td>0.4 分</td></tr>
+    <tr><td>browser</td><td>15 分</td><td>4.3 分</td><td>3.5 倍</td><td>2.1 分</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>旗</td><td><code>validate_all.py --no-core</code></td><td>既定は変えない。手元の <code>mise run</code> は今までどおり</td></tr>
+    <tr><td>網羅</td><td>ci.yml の試験を追加</td><td>どの群もどこかで回る。core を回すのは core ジョブだけ</td></tr>
+    <tr><td>timeout</td><td>変えない</td><td>余裕は足りている。外部の遅さは再実行で対処する</td></tr>
+    <tr><td>core の試験</td><td>1 組を「クラスで 1 回」に</td><td>同じ図の組み立てを 2 回やり直していた（10.6 秒から 5.6 秒）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>core を回すジョブ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="変更前は 4 ジョブが core を回し、変更後は core ジョブだけが回す">
+    <rect class="svg-box" x="40" y="40" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="115" y="76" text-anchor="middle">core</text>
+    <rect class="svg-box" x="210" y="40" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="285" y="76" text-anchor="middle">fmi</text>
+    <rect class="svg-box" x="380" y="40" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="455" y="76" text-anchor="middle">protocols</text>
+    <rect class="svg-box" x="550" y="40" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="625" y="76" text-anchor="middle">browser</text>
+    <text class="svg-text" x="40" y="130">変更前: 4 ジョブすべてで core を回す</text>
+    <rect class="svg-box-accent" x="40" y="160" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="115" y="196" text-anchor="middle">core</text>
+    <rect class="svg-box" x="210" y="160" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="285" y="196" text-anchor="middle">FMI・SSP</text>
+    <rect class="svg-box" x="380" y="160" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="455" y="196" text-anchor="middle">通信</text>
+    <rect class="svg-box" x="550" y="160" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="625" y="196" text-anchor="middle">ブラウザ</text>
+    <text class="svg-text" x="40" y="250">変更後: core は core ジョブだけ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と、push の後の確認</h1>
+  <pre><code>mise run site:build
+.venv/bin/python scripts/validate_all.py --no-core --site</code></pre>
+  <ul>
+    <li>push の後: fmi・protocols・browser のログに <code>CORE: NOT RUN</code>、群の件数は FMI 9・SSP 5・PROTOCOLS 8・BROWSER 7</li>
+    <li>判断待ち: 図の組み立ての共有（約 60 秒）、<code>build_figures --check</code> を CI に足すか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

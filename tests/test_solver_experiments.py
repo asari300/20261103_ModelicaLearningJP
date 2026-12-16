@@ -490,27 +490,31 @@ class PagesOfLevelTwo(unittest.TestCase):
 
 
 class PagesMatchTheOutput(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # S148: the figure module is built once for the class (it took 5 s per test)
+        cls.module = bf.load_module(ROOT / 'src/Python/figures/fig_solvers.py')
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.out = Path(tmp.name)
+        cls.values = bf.build_module(cls.module, cls.out)
+
     def test_numbers_in_the_pages_are_the_output_of_the_experiments(self):
-        module = bf.load_module(ROOT / 'src/Python/figures/fig_solvers.py')
+        module, out, values = self.module, self.out, self.values
         self.assertEqual(bf.contract_errors(module), [])
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
-            values = bf.build_module(module, out)
-            self.assertEqual(bf.claim_errors(module, values), [])
-            for name in ('order_slopes.csv', 'order_slopes.svg', 'amplification.svg', 'stiff_factors.svg', 'two_mode.csv', 'butcher_checks.csv',
-                         'family2_errors.csv', 'order_tree_counts.csv', 'tableau_orders.csv', 'adaptive_trace.csv', 'adaptive_tolerance.csv', 'adaptive_late_step.csv',
-                         'adaptive_steps.svg', 'stability_limits.csv', 'stability_stepper.csv', 'stability_real_axis.svg', 'stability_regions.svg',
-                         'fixed_vs_adaptive.csv', 'work_precision.csv', 'work_precision.svg', 'global_error.csv', 'atol_effect.csv', 'heater_fixed.csv',
-                         'heater_adaptive.csv', 'event_errors.svg', 'ball_bounce.csv', 'missed_crossings.csv', 'algebraic_loop.csv',
-                         'bdf_coefficients.csv', 'bdf_stability.csv', 'bdf_probe.csv', 'bdf_orders.csv', 'adams.csv', 'bdf_regions.svg',
-                         'bdf_regions_left.svg', 'ops_check.csv', 'explicit_vs_implicit.csv', 'newton_residuals.csv', 'jacobian_checks.csv'):
-                self.assertEqual((out / name).read_bytes(), (ROOT / 'data/solvers' / name).read_bytes(), name)
+        self.assertEqual(bf.claim_errors(module, values), [])
+        for name in ('order_slopes.csv', 'order_slopes.svg', 'amplification.svg', 'stiff_factors.svg', 'two_mode.csv', 'butcher_checks.csv',
+                     'family2_errors.csv', 'order_tree_counts.csv', 'tableau_orders.csv', 'adaptive_trace.csv', 'adaptive_tolerance.csv', 'adaptive_late_step.csv',
+                     'adaptive_steps.svg', 'stability_limits.csv', 'stability_stepper.csv', 'stability_real_axis.svg', 'stability_regions.svg',
+                     'fixed_vs_adaptive.csv', 'work_precision.csv', 'work_precision.svg', 'global_error.csv', 'atol_effect.csv', 'heater_fixed.csv',
+                     'heater_adaptive.csv', 'event_errors.svg', 'ball_bounce.csv', 'missed_crossings.csv', 'algebraic_loop.csv',
+                     'bdf_coefficients.csv', 'bdf_stability.csv', 'bdf_probe.csv', 'bdf_orders.csv', 'adams.csv', 'bdf_regions.svg',
+                     'bdf_regions_left.svg', 'ops_check.csv', 'explicit_vs_implicit.csv', 'newton_residuals.csv', 'jacobian_checks.csv'):
+            self.assertEqual((out / name).read_bytes(), (ROOT / 'data/solvers' / name).read_bytes(), name)
         self.assertEqual(len(module.CLAIMS(values)), len(set(module.CLAIMS(values))))
 
     def test_a_changed_number_in_a_page_is_reported(self):
-        module = bf.load_module(ROOT / 'src/Python/figures/fig_solvers.py')
-        with tempfile.TemporaryDirectory() as tmp:
-            values = bf.build_module(module, Path(tmp))
+        module, values = self.module, self.values
         claims = module.CLAIMS(values)
         text = (ROOT / 'book/deep-dive/solvers/l1-4-order-accuracy.md').read_text(encoding='utf-8')
         every_page = '\n'.join(p.read_text(encoding='utf-8') for p in sorted((ROOT / 'book/deep-dive/solvers').glob('l[123]-*.md')))   # all pages of the topic (S132: not a fixed list)

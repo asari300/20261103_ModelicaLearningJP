@@ -16,6 +16,7 @@ env:
 # 10 分を下限にした。理由は doc/sessions/S035-ci-hardening/解説書.md。
 # S041: apt-get install は scripts/apt-install.sh を通す（取得に上限を付けて 3 回までやり直す）。そのやり直しの合計（3 回 × 上限）が収まるよう、precice・precice-openfoam・buildings・openmodelica・browser の timeout-minutes を延ばした（tests/test_ci_workflow.py が確かめる）
 # S043: 取得のやり直しの前に取得元のミラーを替える（scripts/apt-install.sh）。`openfoam` は取得が大きい（450 MB）ので APT_TRIES=5、5 回 × 300 秒 + 更新・入れる段・実行の余裕で timeout-minutes を 40 にした
+# S148: fmi・protocols・browser は自分の群だけを回す（validate_all.py --no-core）。core は core ジョブだけ。どの群もどこかのジョブで回ることは tests/test_ci_workflow.py が確かめる
 # パイプ（`a | b`）で a の失敗を隠さないよう、パイプのある run は shell: bash（-eo pipefail）で動かす。既定の shell は bash -e で pipefail が無い
 jobs:
   core:
@@ -96,10 +97,10 @@ jobs:
       - run: .venv/bin/pip install -r requirements-fmi.txt
       - name: 参照 FMU と SSP の XSD の取得（版と SHA-256 を固定）
         run: .venv/bin/python scripts/fetch_reference_fmu.py
-      - name: core・FMI・SSP の群
+      - name: FMI・SSP の群（core は core ジョブが回す。S148）
         env:
           REFERENCE_FMU: ${{ github.workspace }}/data/cache/fmi-ssp/Feedthrough.fmu
-        run: .venv/bin/python scripts/validate_all.py --fmi --ssp
+        run: .venv/bin/python scripts/validate_all.py --no-core --fmi --ssp
 
   protocols:
     # S009: BACnet（BACpypes3）と KNX（XKNX）の UDP loopback。Python 3.12 の別環境（依存は 3.12 で解決してある）
@@ -112,8 +113,8 @@ jobs:
           python-version: "3.12"
       - run: python -m venv .venv-protocols
       - run: .venv-protocols/bin/pip install -r src/Python/controls/requirements-protocols.txt -r scripts/requirements-slides.txt
-      - name: core・通信の群
-        run: .venv-protocols/bin/python scripts/validate_all.py --protocols
+      - name: 通信の群（core は core ジョブが回す。S148）
+        run: .venv-protocols/bin/python scripts/validate_all.py --no-core --protocols
 
   precice:
     # S010: preCICE の連成例（熱 FMU を fmiprecice、ヒーターを pyprecice）を回し、最終の室温を解析的な定常値と比べる。
@@ -683,8 +684,8 @@ jobs:
         run: |
           .venv-browser/bin/python -m playwright install --with-deps chromium
           sh scripts/apt-install.sh 180 fonts-noto-cjk
-      - name: core とブラウザの試験
-        run: .venv-browser/bin/python scripts/validate_all.py --browser
+      - name: ブラウザの試験（core は core ジョブが回す。S148）
+        run: .venv-browser/bin/python scripts/validate_all.py --no-core --browser
 
   marimo:
     # S053: src/marimo/ch*.py（章ごとの marimo ノートブック）を marimo check にかけ、スクリプトとして実行する。
