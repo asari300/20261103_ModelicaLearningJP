@@ -103,6 +103,7 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_sensitivity.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)、[L3-3](l3-3-omc-forward-sensitivity.md)
 - 関連: [L1-9](l1-9-multistep-mpc.md)（`q_k` を変数にした問題）、[L2-7](l2-7-shooting.md)（射撃と選点）
 - [L3-2](l3-2-fmi-flags.md)（方向微分・随伴微分）

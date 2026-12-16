@@ -195,6 +195,20 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 「更新が無い」は、動かないことの証明ではありません。この教材では、いずれも今回は実行していません。手引き・リポジトリ・配布物の確認は [L3-5](l3-5-om-tools.md)（動かしてはいません）。
 
+## 動かして学ぶ
+
+値を動かして確かめるノート（marimo）です。起動の仕方は [`src/marimo/README.md`](../../../src/marimo/README.md) にあります。サイトには載せません。乱数を使う実験は、種を変えると結果が変わることを、ノートの中で見せます。
+
+| 主題 | 対応ページ | ノート |
+| --- | --- | --- |
+| 点の数と配り方（格子・無作為・ラテン超方格）、失敗した点、回数の爆発 | [L1-1](l1-1-sweep-and-doe.md) | `src/marimo/dd_optimization_sweep.py` |
+| 差分の刻みの谷、Morris の種、パラメータ数と勾配の費用 | [L1-2](l1-2-sensitivity.md)・[L2-3](l2-3-adjoint.md) | `src/marimo/dd_optimization_sensitivity.py` |
+| 観測の窓と雑音、条件数と区間、正規方程式と QR | [L1-3](l1-3-identification.md)・[L2-1](l2-1-least-squares-qr-svd.md)・[L2-5](l2-5-bayes.md) | `src/marimo/dd_optimization_identify.py` |
+| 探索法と初期点、局所解に捕まる例 | [L1-4](l1-4-search-methods.md)・[L1-5](l1-5-gradient-methods.md)・[L1-6](l1-6-global-methods.md) | `src/marimo/dd_optimization_search.py` |
+| 重み λ・ε 制約・罰則、重みで取れない点、失敗の返し方 | [L1-7](l1-7-pareto-front.md)・[L2-8](l2-8-nsga2.md) | `src/marimo/dd_optimization_pareto.py` |
+| 予測区間 N、全探索との費用、不安定な系の射撃法 | [L1-9](l1-9-multistep-mpc.md)・[L2-7](l2-7-shooting.md) | `src/marimo/dd_optimization_mpc.py` |
+| 罰則・障壁の経路と条件数、乗数と感度の一致 | [L2-2](l2-2-kkt-sqp-interior-point.md) | `src/marimo/dd_optimization_constrained.py` |
+
 ## この資料の数値
 
 数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）、[`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）、[`data/optimization-l2c/`](../../../data/optimization-l2c/README.md)（L2-5・L2-6・L2-8）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。

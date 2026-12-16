@@ -85,6 +85,7 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_pareto.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
 - 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)、[L1-6](l1-6-global-methods.md)（差分進化）、[L2-6](l2-6-gp-bo.md)（評価が高いとき）
 - ライブラリの対応: [L3-6](l3-6-py-libs.md)（pymoo・Optuna の NSGA-II）

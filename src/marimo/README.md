@@ -58,6 +58,25 @@
 
 L3 の omc・Rumoca・FMPy が要る実験（L3-1・L3-4・L3-5・L3-6 の ME の FMU の一部）は、実行体が要るのでノートにしない。起動は下の「開き方」と同じ（`.venv-marimo/bin/marimo edit src/marimo/dd_solver_order.py`（先に `mise run marimo:check` で `.venv-marimo` を作る））。
 
+## 最適化の掘り下げ資料のノート（`dd_optimization_*.py`、S151）
+
+[最適化・スイープ・同定の掘り下げ資料](../../book/deep-dive/optimization/index.md)の実験を、値を動かして確かめるノート。名前は `dd_optimization_<主題>.py`。型は上のソルバーのノートと同じで、冒頭の 3 行、スライド 4 枚、解説、対話、ページの CSV との照合、`.mo` の節（`# no-mo:`）の順。計算は `src/Python/optimization/` の関数を呼ぶだけで、ノートに算法を書かない。呼び出しの束ね・表の行・SVG の組み立てと CSV の読み出しは共有の部品 `_dd_optimization.py` にあり、既定の値で計算した結果が `data/optimization*/` の CSV と一致することを `tests/test_marimo_dd_optimization.py`（core）が見る。依存は `requirements-marimo.txt` のまま（図は `svgplot` の SVG）。サイトには載せない。重い計算（1 秒を超えるもの）は `run_button` の後ろに置き、スクリプトとしての実行では動かさない。
+
+乱数の扱い: 種は既定値（ページと同じ）に固定し、種を変えると結果が変わることをノートの中で見せる（1 回の結果を一般的な結論のように見せない）。`random()` だけを使う計算（無作為な点・局所探索・多スタート）は、版によらず CSV と同じなので試験が一致を assert する。`shuffle`・`choice`・`sample`・`randrange` を使う計算（ラテン超方格・Morris・差分進化）は、Python の版で列が変わりうる（CSV は 3.14.7 で作成、CI の `marimo` ジョブは 3.12）ので、ノートは「CSV と一致した数」を表示するだけにして、試験は性質（各軸の区間に 1 点ずつ、など）だけを見る。版に依存する照合を assert にしない。
+
+| ファイル | 対応ページ | 動かすもの |
+| --- | --- | --- |
+| [dd_optimization_sweep.py](dd_optimization_sweep.py) | [L1-1](../../book/deep-dive/optimization/l1-1-sweep-and-doe.md) | 格子と失敗した点（R = 0）、点の配り方（格子・無作為・ラテン超方格）・点の数・種、変数の数と 1 回の時間（総時間）。平均の誤差（200 個の種、ボタン） |
+| [dd_optimization_sensitivity.py](dd_optimization_sensitivity.py) | [L1-2](../../book/deep-dive/optimization/l1-2-sensitivity.md)・[L2-3](../../book/deep-dive/optimization/l2-3-adjoint.md) | 差分の刻み（10 の何乗か）、Morris の軌跡の本数と種、パラメータ数 N と前進感度の RK4 の刻み数 |
+| [dd_optimization_identify.py](dd_optimization_identify.py) | [L1-3](../../book/deep-dive/optimization/l1-3-identification.md)・[L2-1](../../book/deep-dive/optimization/l2-1-least-squares-qr-svd.md)・[L2-5](../../book/deep-dive/optimization/l2-5-bayes.md) | 観測の窓・雑音の倍率・種。推定値・条件数・95 % 区間、種を変えた散らばり、正規方程式と QR（多項式の表はボタン） |
+| [dd_optimization_search.py](dd_optimization_search.py) | [L1-4](../../book/deep-dive/optimization/l1-4-search-methods.md)・[L1-5](../../book/deep-dive/optimization/l1-5-gradient-methods.md)・[L1-6](../../book/deep-dive/optimization/l1-6-global-methods.md) | 初期点（近い・遠い）での全方法の評価回数、Rastrigin の方法・予算・種・成功率、黄金分割の区間（成功率の表の作り直しはボタン） |
+| [dd_optimization_pareto.py](dd_optimization_pareto.py) | [L1-7](../../book/deep-dive/optimization/l1-7-pareto-front.md)・[L2-8](../../book/deep-dive/optimization/l2-8-nsga2.md) | 重み λ・ε 制約の上限・罰則の重み μ、逸脱の数え方、NSGA-II の前線（CSV を読んで重ねる）、失敗の返し方 |
+| [dd_optimization_mpc.py](dd_optimization_mpc.py) | [L1-9](../../book/deep-dive/optimization/l1-9-multistep-mpc.md)・[L2-7](../../book/deep-dive/optimization/l2-7-shooting.md) | 予測区間 N と熱抵抗 R、全探索との比、不安定な系の成長率 λ と刻み数、3 つの射撃法 |
+| [dd_optimization_constrained.py](dd_optimization_constrained.py) | [L2-2](../../book/deep-dive/optimization/l2-2-kkt-sqp-interior-point.md) | 罰則・障壁のパラメータの締め方、拡大ラグランジュ法の μ、SQP の始点、乗数と感度（部屋の障壁法はボタン） |
+| [_dd_optimization.py](_dd_optimization.py) | （部品） | 上の 7 本が共有する、呼び出しの束ね・表の行・SVG・CSV の読み出し |
+
+外した候補は無い（7 本とも、既定の値の実行が 0.9〜2.6 秒）。NSGA-II の再計算（約 25 秒）・Sobol 指数・ベイズ最適化・OpenModelica の実験は、重いか実行体が要るのでノートにしない。起動は下の「開き方」と同じ（`.venv-marimo/bin/marimo edit src/marimo/dd_optimization_search.py`）。
+
 ## 開き方
 
 ```bash
@@ -99,6 +118,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | --- | --- |
 | `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある、図解 HTML に `.src.html` があり `.excalidraw` に JSON と SVG がある |
 | `tests/test_marimo_dd_solver.py`（core、marimo を import しない） | `dd_solver_*.py` の静的な検査と、`_dd_solver.py` の計算の CSV との照合（S150） |
+| `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
 

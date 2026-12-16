@@ -111,6 +111,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_pareto.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-6 大域的な方法](l1-6-global-methods.md)
 - 次のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 関連: [L1-9 多ステップの MPC](l1-9-multistep-mpc.md)（`w` を持つ計画器の本体）

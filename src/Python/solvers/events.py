@@ -8,6 +8,7 @@ E1  a heater that switches off when y crosses 0.5:  y' = -y + u,  u = 1 until y 
 E2  a bouncing ball (y'' = -g, v+ = -e v-):  a step-end check against locating the impact by bisection.  RK4 is exact for the constant
     acceleration, so the whole difference is the event handling.
 E3  two zero crossings inside one step are missed by a check of the sign at the step ends.
+E4  the chapter 10 thermostat checked only at the end of each grid step (thermostat_switch_times): the delay of every switch adds up (S147, S151).
 Page numbers come from fig_solvers.py, which writes these results to data/solvers/.  tests/test_solver_experiments.py checks them.
 """
 import math
@@ -169,3 +170,23 @@ def dae_run(steps, t_end=5.0):
     for i in range(steps):
         x = rk4_step(f, i * h, x, h)
     return state['evals'], state['iters'], x
+
+
+def thermostat_switch_times(h):
+    """Switch times of the chapter 10 thermostat (RoomControl, 86400 s) found by checking the condition only at the end of each grid step of h s.
+    Inside a step the room is solved exactly, so the whole error is the detection delay (it adds up over the switches).
+    The same way an FMPy Euler grid and a fixed step RK4 find a switch (S147: 127 switches, 137.6 s at h = 1; 124 at h = 10)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'figures'))
+    import fig_room_control as room
+    temp, heater, found = room.T0, True, []
+    for i in range(round(room.STOP / h)):
+        tss = room.steady(room.QMAX if heater else 0.0)
+        temp = tss + (temp - tss) * math.exp(-h / room.TAU)
+        t = (i + 1) * h
+        if heater and temp > room.SETPOINT + room.BAND:
+            heater = False
+            found.append(t)
+        elif not heater and temp < room.SETPOINT - room.BAND:
+            heater = True
+            found.append(t)
+    return found

@@ -82,6 +82,7 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_mpc.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-9](l1-9-multistep-mpc.md)、[L2-2](l2-2-kkt-sqp-interior-point.md)、[L3-4](l3-4-omc-optimize.md)
 - 関連: [L2-3](l2-3-adjoint.md)（射撃の勾配を随伴で得る）
 - 次のページ: [L2-8 多目的最適化（NSGA-II）](l2-8-nsga2.md)
