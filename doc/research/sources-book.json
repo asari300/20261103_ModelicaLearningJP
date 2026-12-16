@@ -10210,6 +10210,246 @@
       "evidence": "掘り下げ最適化 L3-7 が引く（S146 の宿題を S151 で取得）。最適化法は Nonlinear Least Squares（lsqnonlin。残差のベクトルが要り、時間軸が固定）・Gradient Descent（fmincon）・Simplex Search（fminsearch、Nelder-Mead 法）・Pattern Search（patternsearch）の 4 つ。R2026b の表示。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 780,
+      "title": "SUNDIALS v7.9.0 IDA Usage（Usage/index.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Usage/index.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 200,916 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "IDAGetDky が最後の内部の歩の中の時刻の補間値と導関数を返すこと、IDACalcIC の 2 つの方式。掘り下げ L2-9・L1-9 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 781,
+      "title": "Modelica 仕様 3.6: Synchronous Language Elements",
+      "url": "https://specification.modelica.org/maint/3.6/synchronous-language-elements.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 HTML 572,265 バイト。タグを除いて 16.3・16.4・16.5・16.8 を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Clock の構成子（Clock(intervalCounter, resolution)・Clock(interval)・Clock(condition, startInterval)・Clock(c, solverMethod)）、previous・sample・hold、SolverMethod の標準名（ExplicitEuler ほか）と固定刻み、クロックのティックはイベントでなく積分器が着く刻み。掘り下げ L1-10・L3-10 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 782,
+      "title": "Modelica 仕様 3.6: Operators and Expressions",
+      "url": "https://specification.modelica.org/maint/3.6/operators-and-expressions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 HTML 608,440 バイト。タグを除いて該当の演算子を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "sample(start, interval) は start + i*interval に時間イベントを起こし最初のイベント反復だけ true、homotopy(actual, simplified) は λ を 0 から 1 にして最後は actual に戻る組合せを返してよい。掘り下げ L1-9・L1-10 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 783,
+      "title": "SUNDIALS v7.9.0 SUNLinSol_KLU（SUNLinSol_KLU.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_KLU.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 11,908 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "KLU の記号的な分解がブロック三角形への並べ替えと fill-in を減らす並べ替えを計算し、既定は COLAMD。数値の分解と再分解（ピボットの使い回し）。掘り下げ L2-10 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 784,
+      "title": "SUNDIALS v7.9.0 SUNLinSol_SPGMR（SUNLinSol_SPGMR.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_SPGMR.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 9,697 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SPGMR は scaled, preconditioned GMRES で、基底の本数 maxl と再始動の回数を設定でき、前処理は SUN_PREC_NONE・LEFT・RIGHT・BOTH。掘り下げ L2-10 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 785,
+      "title": "Hardware-in-the-loop simulation（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Hardware-in-the-loop_simulation",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 HTML 126,464 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "HIL は実時間の組込みシステムの開発・試験の技術で、HIL の環境は決定論的でなければならず、OS は実時間で機器を監視・制御できなければならない。二次情報。掘り下げ L3-10 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 786,
+      "title": "Shampine: Some practical Runge-Kutta formulas（Math. Comp. 46(173), 135-150, 1986）",
+      "url": "https://doi.org/10.1090/S0025-5718-1986-0815836-3",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名・巻号・ページ・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・Math. Comp. 46(173)・pp. 135-150・1986）の確認だけ。SciPy の rk.py が RK45 の連続拡張の出どころとして挙げる論文。掘り下げ L2-9 が書誌として引く。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 787,
+      "title": "Saad, Schultz: GMRES（SIAM J. Sci. Stat. Comput. 7(3), 856-869, 1986）",
+      "url": "https://doi.org/10.1137/0907058",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名・巻号・ページ・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・SIAM J. Sci. Stat. Comput. 7(3)・pp. 856-869・1986）の確認だけ。掘り下げ L2-10 が GMRES の出どころとして引く。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 788,
+      "title": "Saad: Iterative Methods for Sparse Linear Systems（SIAM、2003）",
+      "url": "https://doi.org/10.1137/1.9780898718003",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・出版社・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-10 が、直接法と反復法の使い分けの一般論の出どころ候補として挙げるだけで、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 789,
+      "title": "Davis, Palamadai Natarajan: Algorithm 907: KLU（ACM Trans. Math. Softw. 37(3), 2010）",
+      "url": "https://doi.org/10.1145/1824801.1824814",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・副題・著者・誌名・巻号・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。KLU が回路シミュレーション向けの直接法であること（題名）。掘り下げ L2-10 が引く。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 790,
+      "title": "Cuthill, McKee: Reducing the bandwidth of sparse symmetric matrices（1969）",
+      "url": "https://doi.org/10.1145/800195.805928",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・論文集・ページ・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ（pp. 157-172、1969）。掘り下げ L2-10 が、逆 Cuthill–McKee が帯を狭める方法であることの出どころとして題名だけ引く。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 791,
+      "title": "Davis: Direct Methods for Sparse Linear Systems（SIAM、2006）",
+      "url": "https://doi.org/10.1137/1.9780898718881",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・出版社・年を確認、S156）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-10 が教科書として名前を挙げるだけで、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

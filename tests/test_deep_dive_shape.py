@@ -146,7 +146,7 @@ class DeepDiveShape(unittest.TestCase):
             self.assertEqual(check_page(path, refs), [], path.name)
 
     def test_index_matches_the_files(self):
-        self.assertEqual(index_errors(), [])
+        self.assertEqual(index_errors(expected=30), [])
 
     def test_optimization_index_matches_the_files(self):
         self.assertEqual(index_errors(topic='optimization', expected=27), [])

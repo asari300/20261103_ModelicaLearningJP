@@ -72,3 +72,4 @@
 | [S143-chapters-unknowns](2026-12-17-S143-chapters-unknowns.md) | `book/chapters/21-fmu-export.md`、`27-rumoca.md`、`32-integration.md`（演習 21・27 は解答を合わせた） | 新しい文 6 件（lint 候補 1 件を直した）と、字数のための短縮 20 か所 |
 | [S147-solver-deep-dive-audit](2026-12-17-S147-solver-deep-dive-audit.md) | `book/deep-dive/solvers/` の 20 ページと入口 | 字数のための短縮 16 組（7 ページを 4000 字以下に）、用語の統一 6 語（意味は同じ） |
 | [S149-optimization-deep-dive-audit](2026-12-17-S149-optimization-deep-dive-audit.md) | `book/deep-dive/optimization/` の入口と 27 ページ、`book/glossary.md` | L1-4 の字数のための短縮 12 組（4141→3998）、用語の統一 2 語（意味は同じ）、語句の補い 2 件 |
+| [S156-solver-deep-dive-missing-a](2026-12-17-S156-solver-deep-dive-missing-a.md) | `book/deep-dive/solvers/` の新規 5 ページ | 言い回し 2 件と、事実の訂正 4 件（yomiyasu のスキルは起動していない） |
