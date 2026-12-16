@@ -1,0 +1,46 @@
+fmu,key,value
+ThermalPlantME,fmiVersion,2.0
+ThermalPlantME,numberOfEventIndicators,0
+ThermalPlantME,continuousStates,1
+ThermalPlantME,ModelExchange.needsExecutionTool,false
+ThermalPlantME,ModelExchange.completedIntegratorStepNotNeeded,false
+ThermalPlantME,ModelExchange.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantME,ModelExchange.canNotUseMemoryManagementFunctions,false
+ThermalPlantME,ModelExchange.canGetAndSetFMUstate,false
+ThermalPlantME,ModelExchange.canSerializeFMUstate,false
+ThermalPlantME,ModelExchange.providesDirectionalDerivative,false
+ThermalPlantME,has CoSimulation element,no
+ThermalPlantME,DefaultExperiment.startTime,0.0
+ThermalPlantME,DefaultExperiment.stopTime,1.0
+ThermalPlantME,DefaultExperiment.tolerance,1e-6
+ThermalPlantME,DefaultExperiment.stepSize,0.002
+RoomControlME,fmiVersion,2.0
+RoomControlME,numberOfEventIndicators,2
+RoomControlME,continuousStates,1
+RoomControlME,ModelExchange.needsExecutionTool,false
+RoomControlME,ModelExchange.completedIntegratorStepNotNeeded,false
+RoomControlME,ModelExchange.canBeInstantiatedOnlyOncePerProcess,false
+RoomControlME,ModelExchange.canNotUseMemoryManagementFunctions,false
+RoomControlME,ModelExchange.canGetAndSetFMUstate,false
+RoomControlME,ModelExchange.canSerializeFMUstate,false
+RoomControlME,ModelExchange.providesDirectionalDerivative,false
+RoomControlME,has CoSimulation element,no
+RoomControlME,DefaultExperiment.startTime,0.0
+RoomControlME,DefaultExperiment.stopTime,86400.0
+RoomControlME,DefaultExperiment.tolerance,1e-6
+RoomControlME,DefaultExperiment.stepSize,172.8
+ThermalPlantMECS,fmiVersion,2.0
+ThermalPlantMECS,numberOfEventIndicators,0
+ThermalPlantMECS,continuousStates,1
+ThermalPlantMECS,ModelExchange.needsExecutionTool,false
+ThermalPlantMECS,ModelExchange.completedIntegratorStepNotNeeded,false
+ThermalPlantMECS,ModelExchange.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantMECS,ModelExchange.canNotUseMemoryManagementFunctions,false
+ThermalPlantMECS,ModelExchange.canGetAndSetFMUstate,false
+ThermalPlantMECS,ModelExchange.canSerializeFMUstate,false
+ThermalPlantMECS,ModelExchange.providesDirectionalDerivative,false
+ThermalPlantMECS,has CoSimulation element,yes
+ThermalPlantMECS,DefaultExperiment.startTime,0.0
+ThermalPlantMECS,DefaultExperiment.stopTime,1.0
+ThermalPlantMECS,DefaultExperiment.tolerance,1e-6
+ThermalPlantMECS,DefaultExperiment.stepSize,0.002

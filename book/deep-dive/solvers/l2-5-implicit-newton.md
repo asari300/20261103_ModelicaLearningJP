@@ -109,6 +109,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - 前のページ: [L2-4 多段法（BDF と Adams）](l2-4-multistep.md)、[L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - [L2-6 DAE の数学](l2-6-dae-math.md)、[L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
 - ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)（`-jacobian` の実行。`-ls`・`-nls` は手引きの列挙だけ）
+- ツール別: [L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)（`bdf` と `rk-like` の実行）
 - Krylov 法（GMRES）の中身と前処理、疎行列の fill-in と並べ替え、Rosenbrock 法（Jacobian を陽的に使う 1 段法）は、まだ扱っていません。
 - 教科書: Hairer・Wanner の第 2 巻が、この章の話題を詳しく扱います [314]（書誌だけ確認。内容は引いていません）。
 

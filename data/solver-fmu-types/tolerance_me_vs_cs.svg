@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>ThermalPlant: largest error against the importer relative tolerance, ME and CS FMUs (log10 scale)</title>
+<desc>Largest difference from the analytic solution over 600 s. The ME FMU is solved by FMPy CVode with relative_tolerance from 1e-3 to 1e-10 and its error falls as the tolerance tightens. The OpenModelica Co-Simulation FMU with CVODE gives the same error whatever relative_tolerance the importer passes (three values measured in S131).</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="353.49" x2="698" y2="353.49" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="357.49" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-7</text>
+<line x1="78" y1="306.90" x2="698" y2="306.90" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="310.90" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="260.31" x2="698" y2="260.31" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="264.31" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="213.72" x2="698" y2="213.72" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="217.72" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="167.13" x2="698" y2="167.13" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="171.13" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3</text>
+<line x1="78" y1="120.55" x2="698" y2="120.55" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="124.55" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="73.96" x2="698" y2="73.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="77.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-10</text>
+<line x1="175.09" y1="354" x2="175.09" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="175.09" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-9</text>
+<line x1="260.25" y1="354" x2="260.25" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="260.25" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-8</text>
+<line x1="345.42" y1="354" x2="345.42" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="345.42" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-7</text>
+<line x1="430.58" y1="354" x2="430.58" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="430.58" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-6</text>
+<line x1="515.75" y1="354" x2="515.75" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="515.75" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-5</text>
+<line x1="600.91" y1="354" x2="600.91" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="600.91" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-4</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-3</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,68.96 600.91,80.70 515.75,144.93 430.58,159.16 260.25,265.88 89.92,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,178.18 430.58,178.18 89.92,178.18" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ME FMU, FMPy CVode</text>
+<line x1="238" y1="24" x2="256" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="262" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">CS FMU (OpenModelica CVODE)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of relative_tolerance</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of largest error (K)</text>
+</svg>

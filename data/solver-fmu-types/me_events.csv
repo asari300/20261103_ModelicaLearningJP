@@ -1,0 +1,12 @@
+model,solver,output_interval_s,relative_tolerance,rows,event_time_error_s,velocity_after_error,switches,exact_switches,max_switch_time_error_s
+Ball,CVode,0.1,,38,1.802e-06,1.414e-05,,,
+Ball,CVode,0.01,,353,1.299e-06,1.02e-05,,,
+Ball,CVode,0.1,1e-08,38,1.965e-08,1.542e-07,,,
+Ball,Euler,0.1,,38,0.06659,0.5226,,,
+Ball,Euler,0.01,,353,0.006586,0.05169,,,
+Ball,Euler,0.001,,3503,0.000586,0.004599,,,
+RoomControl,CVode,60,,1715,,,68,127,
+RoomControl,CVode,60,1e-08,1867,,,106,127,
+RoomControl,CVode,5,,17555,,,68,127,
+RoomControl,Euler,10,,8890,,,124,127,
+RoomControl,Euler,1,,86656,,,127,127,137.6

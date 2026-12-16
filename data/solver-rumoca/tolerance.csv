@@ -1,0 +1,41 @@
+model,solver,how,tolerance,completed,max_error
+RC,bdf,default,(1e-6),yes,2.52e-06
+RC,bdf,--rtol --atol,1e-3,yes,0.0004567
+RC,bdf,--rtol --atol,1e-4,yes,0.0001068
+RC,bdf,--rtol --atol,1e-5,yes,9.198e-06
+RC,bdf,--rtol --atol,1e-6,yes,2.52e-06
+RC,bdf,--rtol --atol,1e-7,yes,4.075e-07
+RC,bdf,--rtol --atol,1e-8,yes,6.07e-08
+RC,bdf,--rtol --atol,1e-9,yes,9.016e-09
+RC,bdf,--rtol --atol,1e-10,yes,1.282e-09
+RC,rk-like,default,(1e-6),yes,3.537e-07
+RC,rk-like,--rtol --atol,1e-3,yes,0.0004857
+RC,rk-like,--rtol --atol,1e-4,yes,3.707e-05
+RC,rk-like,--rtol --atol,1e-5,yes,3.345e-06
+RC,rk-like,--rtol --atol,1e-6,yes,3.537e-07
+RC,rk-like,--rtol --atol,1e-7,yes,3.681e-08
+RC,rk-like,--rtol --atol,1e-8,yes,3.772e-09
+RC,rk-like,--rtol --atol,1e-9,yes,3.836e-10
+RC,rk-like,--rtol --atol,1e-10,yes,3.881e-11
+Stiff2,bdf,default,(1e-6),yes,1.283e-06
+Stiff2,bdf,--rtol --atol,1e-3,yes,0.0005817
+Stiff2,bdf,--rtol --atol,1e-4,yes,9.057e-05
+Stiff2,bdf,--rtol --atol,1e-5,yes,1.541e-05
+Stiff2,bdf,--rtol --atol,1e-6,yes,1.283e-06
+Stiff2,bdf,--rtol --atol,1e-7,yes,1.901e-07
+Stiff2,bdf,--rtol --atol,1e-8,yes,6.772e-08
+Stiff2,bdf,--rtol --atol,1e-9,yes,5.807e-09
+Stiff2,bdf,--rtol --atol,1e-10,yes,1.128e-09
+Stiff2,bdf,--rtol only,1e-8,yes,1.424e-06
+Stiff2,bdf,--atol only,1e-8,yes,5.409e-07
+Stiff2,rk-like,default,(1e-6),yes,1.855e-06
+Stiff2,rk-like,--rtol --atol,1e-3,yes,0.001903
+Stiff2,rk-like,--rtol --atol,1e-4,yes,0.0001751
+Stiff2,rk-like,--rtol --atol,1e-5,yes,1.878e-05
+Stiff2,rk-like,--rtol --atol,1e-6,yes,1.855e-06
+Stiff2,rk-like,--rtol --atol,1e-7,yes,1.655e-07
+Stiff2,rk-like,--rtol --atol,1e-8,yes,1.659e-08
+Stiff2,rk-like,--rtol --atol,1e-9,yes,1.942e-09
+Stiff2,rk-like,--rtol --atol,1e-10,yes,1.674e-10
+Stiff2,bdf,experiment(Tolerance=1e-8),1e-8,yes,1.283e-06
+Stiff2,rk-like,experiment(Tolerance=1e-8),1e-8,yes,1.855e-06

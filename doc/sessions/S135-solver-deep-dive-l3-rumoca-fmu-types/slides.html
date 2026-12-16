@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S135 ソルバーの掘り下げ資料 L3-4・L3-6 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S135 ソルバーの掘り下げ資料 L3-4・L3-6">
+
+<section class="slide" id="S01">
+  <span class="tag">S135 · 2026-12-16 · ソルバーの教材</span>
+  <h1>Rumoca と、ME・CS・SE の FMU のソルバー</h1>
+  <p class="lead">L3-4「Rumoca のソルバー」と L3-6「他の FMU 形式とソルバー」を足した</p>
+  <div class="big">数字は手元の Rumoca v0.10.4、omc 1.27.2、FMPy を<b>実行した結果</b>。CI では<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>Rumoca v0.10.4 で選べるもの（<code>--solver</code>、許容誤差、<code>--dt</code>）を、実行して確かめる（L3-4）</li>
+    <li>ME の FMU では取り込み側が積分し、イベントを探すことを、FMPy の CVode と Euler で確かめる（L3-6）</li>
+    <li>FMI 3.0 の CS の追加と、SE のスケジューラを、公式の仕様から整理する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>Rumoca の版</td><td>v0.10.4 のまま。v0.11.x は読んだだけ</td><td>版を上げない指示</td></tr>
+    <tr><td>実行体</td><td>SHA-256 を CI のピンと照合</td><td>CI の記録と突き合わせられる</td></tr>
+    <tr><td>FMI 3.0 の FMU</td><td>未実行と書く</td><td>omc 1.27.2 は書き出せない</td></tr>
+    <tr><td>RoomControl の ME</td><td>数が合わなかった事実だけ。原因は【未確認】</td><td>不具合とは断定しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">rumoca・omc・FMPy</text>
+    <line class="svg-line" x1="250" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">data の CSV 2 組</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">2 ページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の数字</span>
+  <h1>実行した結果（手元、2026-12-16）</h1>
+  <table>
+    <tr><th>実験</th><th>結果</th></tr>
+    <tr><td>Rumoca の auto</td><td>4 モデルすべてで bdf と同じ出力</td></tr>
+    <tr><td>Decay の最大差</td><td>1.94e-07（CI の 1.94e-7 と一致。rk-like は 5.015e-07）</td></tr>
+    <tr><td>Tolerance の注釈</td><td>直接の CLI では効かない（Solver と StopTime は効く）</td></tr>
+    <tr><td>ME の Euler の最大差（10 s）</td><td>0.9601 K。CS の Euler と全桁で同じ</td></tr>
+    <tr><td>ME の CVode の許容誤差</td><td>1e-3 で 0.128、1e-10 で 1.676e-07。CS の CVODE は変わらない</td></tr>
+    <tr><td>Ball の衝突時刻</td><td>Euler は刻みに比例、CVode は 1.802e-06 s</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Modelica/solver-experiments/refresh_solver_rumoca.py --rumoca &lt;実行体&gt;
+python3 scripts/build_figures.py --check
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">519</span><span class="l">core PASS（SKIP 0）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の <code>rumoca</code> ジョブに <code>--solver</code> の実行を足すか（候補）</li>
+    <li>FMPy の CVode が ME で切替を見落とした原因を切り分ける</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

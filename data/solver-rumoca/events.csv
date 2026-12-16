@@ -1,0 +1,7 @@
+model,solver,completed,rows,switches,first_event_time_error_s,max_switch_time_error_s,last_value,note
+Ball,auto,yes,39,,1.974e-09,,3.123192575730271,
+Ball,bdf,yes,39,,1.974e-09,,3.123192575730271,
+Ball,rk-like,yes,40,,9.992e-15,,3.1231927206168115,
+Thermostat,auto,yes,426,87（厳密 87）,9.113e-06,0.000489,21.433936705652506,
+Thermostat,bdf,yes,426,87（厳密 87）,9.113e-06,0.000489,21.433936705652506,
+Thermostat,rk-like,yes,434,87（厳密 87）,0.0002531,0.02048,21.43336217257796,
