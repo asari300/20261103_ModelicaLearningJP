@@ -71,7 +71,7 @@ L1-4 は、変数の単位をそろえると Nelder–Mead 法の評価が減る
 
 **Levenberg–Marquardt 法**は、ガウス・ニュートン法の `JᵀJ` の対角に `λ` を足して `(JᵀJ + λ diag(JᵀJ)) δ = Jᵀr` を解きます [384]・[385]（書誌のみ）。`λ` が大きいと最急降下に近い短い歩み、小さいとガウス・ニュートン法です。下がれば `λ` を 1/3、下がらなければ 3 倍にします。実験では近い初期値で 6 反復、遠い初期値で 5 反復で収束しました。
 
-制約（36 章の暖房 0〜6 kW の上限など）は、範囲へ射影する、罰則を足す、制約を扱う方法を使う、のいずれかです。このページでは実験していません（罰則は[L1-7](l1-7-pareto-front.md)、射影は[L1-9](l1-9-multistep-mpc.md)で扱い、L2-2 は準備中）。OpenModelica の動的最適化は Ipopt を使うと、手引きは書きます [332]（実行していない）。
+制約（36 章の暖房 0〜6 kW の上限など）は、範囲へ射影する、罰則を足す、制約を扱う方法を使う、のいずれかです。このページでは実験していません（罰則は[L1-7](l1-7-pareto-front.md)、射影は[L1-9](l1-9-multistep-mpc.md)で扱い、[L2-2](l2-2-kkt-sqp-interior-point.md)）。OpenModelica の動的最適化は Ipopt を使うと、手引きは書きます [501]（L3-4 で実行）。
 
 ## 数値例（この教材で実行したもの）
 
@@ -97,7 +97,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 前のページ: [L1-4 最適化の方法の地図](l1-4-search-methods.md)
 - 次のページ: [L1-6 大域的な方法](l1-6-global-methods.md)
 - 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)（罰則）、[L1-9 多ステップの MPC](l1-9-multistep-mpc.md)（射影勾配法）、[L3-4](l3-4-omc-optimize.md)（omc の動的最適化）
-- 準備中: L2-1「最小二乗の QR 分解と特異値分解」、L2-2「KKT 条件と逐次二次計画法・内点法」
+- 次の段: [L2-1 最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md)、[L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
@@ -111,5 +111,5 @@ python3 -m unittest tests/test_optimization_experiments.py
 - [385] [Marquardt（1963）An Algorithm for Least-Squares Estimation of Nonlinear Parameters（SIAM Journal 11）](https://doi.org/10.1137/0111030)（確認日 2026-12-16。書誌だけ確認）。
 - [386] [Armijo（1966）Minimization of functions having Lipschitz continuous first partial derivatives（Pacific Journal of Mathematics 16）](https://doi.org/10.2140/pjm.1966.16.1)（確認日 2026-12-16。直線探索の十分減少の条件の出どころ。書誌だけ確認）。
 - [341] [Nocedal・Wright『Numerical Optimization』（Springer、第 2 版）](https://doi.org/10.1007/978-0-387-40065-5)（確認日 2026-12-16。書誌だけ確認。最急降下の収束の速さなどの一般論として引く。内容は読んでいない）。
-- [332] [OpenModelica User's Guide: Optimization（`optimization.rst`）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/optimization.rst)（確認日 2026-12-16。Ipopt。L1-4 で原文を取得）。
+- [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Ipopt。本文を取得。旧い文書 [332] の差し替え、L1-4 の出典を参照）。
 - 【未確認】[380]〜[386]・[341] の本文（更新式の導出・収束の理論）。最急降下の収束の係数（`(κ−1)/(κ+1)`）は教科書の一般論で、この教材では導出していない。丸め誤差の大きさ 5e-7 K² は、機械イプシロンと `f` の桁からの見積もり（測っていない）。

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S138 最適化 L2（最小二乗・KKT） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S138 最適化 L2">
+
+<section class="slide" id="S01">
+  <span class="tag">S138 · 2026-12-17 · 掘り下げ資料</span>
+  <h1>最適化の掘り下げ資料 L2: 最小二乗と KKT</h1>
+  <p class="lead">標準ライブラリだけの Python で、手法の中身を数字で確かめた</p>
+  <div class="big">正規方程式は次数 9 で <b>3.2e-3</b>、QR は <b>3.3e-10</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L1 の誤り 2 件の訂正（<code>-overrideFile</code> の併用、手引きの注記の帰属）</li>
+    <li>L2-1: 最小二乗を正規方程式・QR・特異値分解・ティホノフで解き比べる</li>
+    <li>L2-2: KKT・罰則法・拡大ラグランジュ法・SQP・対数障壁を、L3-4 の部屋で確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>実験の数字</h1>
+  <table>
+    <tr><th>ページ</th><th>結果</th></tr>
+    <tr><td>L2-1</td><td>10×10 格子の多項式、条件数 5.3 から 4.9e7。正規方程式 3.2e-3、QR 3.3e-10、SVD 5.7e-10</td></tr>
+    <tr><td>L2-1</td><td>ランク落ち: 特異値 54.65・4.09・1.8e-15。QR は破綻、特異値分解は最小ノルム解</td></tr>
+    <tr><td>L2-2</td><td>乗数 1.4533。SQP は 5 回で KKT 残差 2.2e-16。罰則法の条件数は 2 から 6417</td></tr>
+    <tr><td>L2-2</td><td>部屋: 乗数の和 15.2266 が上限 6 kW の感度と一致。Ipopt は 12 回、自作は 69 回</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="自作のソルバーから CSV、ページと試験への流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">lsq.py・kkt.py</text>
+    <line class="svg-line" x1="230" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">CSV</text>
+    <line class="svg-line" x1="500" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">ページと試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_optimization_l2.py
+python3 -m unittest tests/test_optimization_experiments_l2.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">2</span><span class="l">新しいページ</span></div>
+    <div class="kpi"><span class="n">23</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li><code>-override</code> と <code>-overrideFile</code>: 手引きは併用不可、実行は併用可。本文は「併用でき、ファイルが勝つ」</li>
+    <li>6.0000001 の原因（Ipopt の bound_relax_factor）は文書の記述のみ。実行で確かめるか</li>
+    <li>次は L2-3・L2-7 など</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

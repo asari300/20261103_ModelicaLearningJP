@@ -20,6 +20,8 @@
 | 変数の単位が桁違いだと、なぜ遅いか | [L1-4](l1-4-search-methods.md)（Nelder–Mead 法の節） |
 | 微分を差分で作るとき、積分の許容誤差と刻みの関係は | [L1-4](l1-4-search-methods.md)（数値雑音の節） |
 | 最急降下とニュートン法と BFGS は、何回で収束するか | [L1-5 勾配を使う最適化](l1-5-gradient-methods.md) |
+| 制約の乗数は何を表すか。罰則法・SQP・内点法はどう違うか | [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md) |
+| 正規方程式は、どこで精度を失うか。同定できない向きはどう見つけるか | [L2-1 最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md) |
 | 谷が複数あるとき、最適を見つけたと言えるか | [L1-6 大域的な方法](l1-6-global-methods.md) |
 | 電力量と快適性のように両立しない目的は、どう選ぶか。重み λ で取れない設計はあるか | [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md) |
 | 計算が失敗した点を、探索の目的関数にどう入れるか | [L1-7](l1-7-pareto-front.md)（失敗した実行の節） |
@@ -65,9 +67,9 @@ S122 の調査（`doc/research/optimization-sweep-2026-12-16.md`）が、章と�
 | T02 | 実験計画法 | 全部の組合せを試せないとき、少ない点で空間を偏りなく覆う配置（要因計画・ラテン超方格・Sobol 列） | [L1-1](l1-1-sweep-and-doe.md) |
 | T03 | 局所感度解析 | パラメータを少し変えたときの出力の変化（偏微分）。単位をそろえて比べる | [L1-2](l1-2-sensitivity.md) |
 | T04 | 大域的感度解析 | 全範囲を動かして、出力のばらつきをどのパラメータが担うかを見る | [L1-2](l1-2-sensitivity.md)（Morris）、L2-4（Sobol） |
-| T05 | パラメータ推定・同定 | 測定とモデルの差（残差）の二乗和を最小にする。識別できるか、別のデータでも合うかを確かめる | [L1-3](l1-3-identification.md) |
+| T05 | パラメータ推定・同定 | 測定とモデルの差（残差）の二乗和を最小にする。識別できるか、別のデータでも合うかを確かめる | [L1-3](l1-3-identification.md)、[L2-1](l2-1-least-squares-qr-svd.md) |
 | T06 | ベイズ推定 | パラメータを 1 つの値でなく、もっともらしさの分布で表す。名前と外観まで | L2-5 |
-| T07 | 勾配を使う最適化 | 谷を下る。傾きと曲がりを使うと速い。制約つきは SQP・内点法 | [L1-5](l1-5-gradient-methods.md) |
+| T07 | 勾配を使う最適化 | 谷を下る。傾きと曲がりを使うと速い。制約つきは SQP・内点法 | [L1-5](l1-5-gradient-methods.md)、[L2-2](l2-2-kkt-sqp-interior-point.md) |
 | T08 | 導関数を使わない方法 | 勾配が信頼できないとき、値の比較だけで進む（Nelder–Mead） | [L1-4](l1-4-search-methods.md) |
 | T09 | 大域的な方法 | 谷が複数あるとき、多スタートや集団で探す。乱数の種を決める | [L1-6](l1-6-global-methods.md) |
 | T10 | ベイズ最適化 | 評価が高価なとき、これまでの結果から次の点を賢く選ぶ | L2-6 |
@@ -110,12 +112,12 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 | L1-10 | [応答曲面とサロゲートの入口](l1-10-surrogate.md) | 2 次の応答曲面（正規方程式）、検証点の誤差、範囲外で外れる例、1 点除外の交差検証（ガウス過程・ニューラルネットは名前まで） | あり |
 | L1-11 | [計算コストと再現性](l1-11-cost-reproducibility.md) | 方法ごとの `N_runs`、並列の壁時計、1 行の記録とハッシュ、再現を壊す落とし穴 | あり |
 
-### L2 アルゴリズムの中身（8 ページ）
+### L2 アルゴリズムの中身（8 ページ。L2-1・L2-2 あり）
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L2-1 | 最小二乗の QR 分解と特異値分解 | 正規方程式の条件数の悪さ、数値的に安定な解き方、正則化 | 準備中 |
-| L2-2 | KKT 条件と逐次二次計画法・内点法 | 制約つき最適化の条件の導出と、解き方の構造 | 準備中 |
+| L2-1 | [最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md) | 正規方程式の条件数の悪さ（多項式の次数 9 まで）、Householder 法の QR と Jacobi 法の特異値分解、ランク落ちと同定できない向き、ティホノフ正則化 | あり |
+| L2-2 | [KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md) | KKT の 4 条件と乗数の意味（差分と照合）、罰則法・拡大ラグランジュ法・SQP・対数障壁、L3-4 の部屋と Ipopt の実行との対応 | あり |
 | L2-3 | 前進感度と随伴法 | 感度を微分方程式として解く。パラメータが多いと随伴が有利 | 準備中 |
 | L2-4 | Sobol 指数の分散分解 | 一次指数・全次指数、モンテカルロ推定 | 準備中 |
 | L2-5 | ベイズ推定と事後分布 | 尤度・事前分布・事後分布、MCMC は名前だけ | 準備中 |
@@ -174,7 +176,7 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 ## この資料の数値
 
-数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
+数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) と L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md) にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
 
 ## 出典
 

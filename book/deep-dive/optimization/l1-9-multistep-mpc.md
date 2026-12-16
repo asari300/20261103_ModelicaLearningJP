@@ -69,7 +69,7 @@ N = 8 では、全探索の 24576 回の前進計算と、勾配法の 10568 回
 
 single shooting は、変数が暖房だけで少ない代わりに、先の温度が前の暖房すべてに依存します。**multiple shooting** は区間を分け、各区間の初期の状態も変数にして、区間のつなぎ目の一致を拘束にします [422]（L2-7、準備中）。**選点法**（collocation）は、状態も各点の変数にして、微分方程式を区間の点での条件にします。
 
-OpenModelica の手引きは、組み込みの動的最適化を、Optimica（「currently partially supported」）と選点法で、1 回の実行で解くと書きます。`-g=Optimica` のあと `optimize(...)` を呼び、手引きの例は `numberOfIntervals=16` です [332]。組み込み関数の `optimize` の引数の既定の `numberOfIntervals` は 500 です [425]。この教材では実行していません（L3-4、準備中）。
+OpenModelica の手引きは、組み込みの動的最適化を、Optimica（「currently partially supported」）と選点法で、1 回の実行で解くと書きます。`-g=Optimica` のあと `optimize(...)` を呼び、手引きの例は `numberOfIntervals=16` です [501]。組み込み関数の `optimize` の引数の既定の `numberOfIntervals` は 500 です [425]。実行した結果は [L3-4](l3-4-omc-optimize.md) です。
 
 ## 数値例（この教材で実行したもの）
 
@@ -96,6 +96,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 前のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 次のページ: [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md)
 - 関連: [L1-7](l1-7-pareto-front.md)（重み `w` を設計変数にする）、[L1-5](l1-5-gradient-methods.md)
+- 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)（入力の上限の乗数）
 - 準備中: L2-7「単一射撃・多重射撃・直接選点法」
 - 実行して確かめた: [L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
@@ -103,7 +104,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
-- [332] [OpenModelica User's Guide: Optimization（`optimization.rst`）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/optimization.rst)（確認日 2026-12-16 に再取得。Optimica「currently partially supported」、選点法、1 回の実行、`optimize(..., numberOfIntervals=16, ...)`。`curl` で原文を取得）。
+- [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica「currently partially supported」、選点法、1 回の実行、`optimize(..., numberOfIntervals=16, ...)`。本文を取得。旧い文書 [332] の差し替え）。
 - [422] [Bock・Plitt（1984）A Multiple Shooting Algorithm for Direct Solution of Optimal Control Problems（IFAC Proceedings Volumes 17）](https://doi.org/10.1016/S1474-6670%2817%2961205-9)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない）。
 - [423] [Mayne（2014）Model predictive control: Recent developments and future promise（Automatica 50）](https://doi.org/10.1016/j.automatica.2014.10.128)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。MPC の概観として挙げた）。
 - [424] [Beck・Teboulle（2009）A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems（SIAM Journal on Imaging Sciences 2）](https://doi.org/10.1137/080716542)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。慣性の項つきの勾配法の名前の出どころで、ここの実装は自作）。

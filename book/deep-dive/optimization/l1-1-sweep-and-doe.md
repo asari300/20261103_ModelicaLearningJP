@@ -85,7 +85,7 @@ R = 0.0 の行は、`hvac_capstone.simulate` が「熱抵抗は有限の正の�
 
 ## OpenModelica での掃引（公式の記述）
 
-OpenModelica 1.27.2 のシミュレーション実行ファイルは、XML の設定ファイルの変数の初期値を、フラグ `-override`（`var1=start1,var2=start2,par3=start3` の形）または `-overrideFile`（`var=start` の行のファイル）で上書きできます。`-overrideFile` は `-override` と併用できず、上書きする変数が多いときに使う、とソースの説明文にあります [330]。この教材では今回実行していません。次回以降のページで実行して確かめます。
+OpenModelica 1.27.2 のシミュレーション実行ファイルは、XML の設定ファイルの変数の初期値を、フラグ `-override`（`var1=start1,var2=start2,par3=start3` の形）または `-overrideFile`（`var=start` の行のファイル）で上書きできます。`-overrideFile` は変数が多いときに使い、ソースの説明文 [330] は「`-override` と併用できない」と書きます。1.27.2 の実行では併用でき、同じ名前はファイルが勝ちました（L3-1）。
 
 ## 数値例（この教材で実行したもの）
 
@@ -97,7 +97,7 @@ python3 src/Python/optimization/doe.py --time
 python3 -m unittest tests/test_optimization_experiments.py
 ```
 
-2 本目が、1 回あたりの時間を測ります（上に書いた約 0.18 ms の出どころ）。試験は、格子の件数（42・36・6）、上限 6 kW の列と 36 章の `data/capstone-sweep/r_sweep.csv` の一致、ラテン超方格の性質（各軸の区間に 1 点ずつ）、種による再現を確かめます。OpenModelica は実行していません。
+2 本目が、1 回あたりの時間を測ります（上に書いた約 0.18 ms の出どころ）。試験は、格子の件数（42・36・6）、上限 6 kW の列と 36 章の `data/capstone-sweep/r_sweep.csv` の一致、ラテン超方格の性質（各軸の区間に 1 点ずつ）、種による再現を確かめます。OpenModelica は L3-1 で実行。
 
 ## よくある誤り
 
@@ -117,7 +117,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
-- [330] [OpenModelica v1.27.2 `simulation_options.c`（`-override`・`-overrideFile` の説明）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c)（確認日 2026-12-16。2 つのフラグの形と「併用できない」の説明文。`curl` で原文を取得）。
+- [330] [OpenModelica v1.27.2 `simulation_options.c`（`-override`・`-overrideFile` の説明）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c)（確認日 2026-12-16。2 つのフラグの形と「併用できない」の説明文。`curl` で原文を取得）。同じ文が 1.27 の手引き（Simulation Flags、[310]）にもある。実行体の読み込み処理は、1.27.2 でも 1.22.0 でも、両方の指定を 1 つの表にまとめる書き方（説明文の読み違いでも、版の違いでもない。1.22.0 のソースは `curl` で確認、確認日 2026-12-16）。
 - [338] [McKay・Beckman・Conover（1979）Comparison of Three Methods for Selecting Values of Input Variables（Technometrics）](https://doi.org/10.1080/00401706.1979.10489755)（確認日 2026-12-16。ラテン超方格の原論文。書誌だけ確認し、本文は読んでいない）。
 - [43] [random --- Notes on Reproducibility（Python 3 文書）](https://docs.python.org/3/library/random.html)（33 章の出典。確認日 2026-12-03。整数の種に対する `random()` の系列の保証）。
-- 【未確認】ラテン超方格の原論文の本文。OpenModelica の `-override` が実際に再コンパイル無しで掃引になること（今回は実行していない）。点の固まりを抑える最大最小距離などの発展。
+- 【未確認】ラテン超方格の原論文の本文。点の固まりを抑える最大最小距離などの発展。

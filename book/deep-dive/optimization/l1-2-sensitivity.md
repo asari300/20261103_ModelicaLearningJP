@@ -95,7 +95,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 
 ## OpenModelica の前進感度（公式の記述）
 
-OpenModelica の手引きは、感度を IDA（SUNDIALS の積分器）の前進感度で出す機能を書きます。`setCommandLineOptions("--calculateSensitivities")` のあと、`simulate(モデル, method="ida", simflags="-idaSensitivity")` を実行すると、結果ファイルの `$Sensitivities` に、最上位の Real 型パラメータすべての感度が入ります。手引き自身が「very short preliminary description」と書く新しい機能です [331]。この教材では実行していません。階層のあるモデルでどこまで動くかは【未確認】です。
+OpenModelica 1.27 の手引きは、感度を IDA（SUNDIALS の積分器）の前進感度で出す機能を書きます [500]。`setCommandLineOptions("--calculateSensitivities")` のあと、`simulate(モデル, method="ida", simflags="-idaSensitivity")` を実行すると、結果ファイルの `$Sensitivities` に、最上位の Real 型パラメータすべての感度が入ります。実行した結果は L3-3 です。「very short preliminary」の注記は、1.27 の手引きでは Optimica の節にあり、感度の節にはありません [501]。
 
 ## よくある誤り
 
@@ -116,7 +116,8 @@ OpenModelica の手引きは、感度を IDA（SUNDIALS の積分器）の前進
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
-- [331] [OpenModelica User's Guide: Parameter Sensitivities（`parametersensitivity.rst`）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst)（確認日 2026-12-16。`--calculateSensitivities`、`-idaSensitivity`、`$Sensitivities`、最上位の Real 型パラメータ、「very short preliminary」。`curl` で原文を取得）。
+- [500] [OpenModelica 利用者の手引き 1.27: Parameter Sensitivities](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html)（確認日 2026-12-16。`--calculateSensitivities`、`-idaSensitivity`、`$Sensitivities`、最上位の Real 型パラメータ。「v1.27.2 documentation」と題す。本文を取得）。S137 までここが引いていた旧い文書 [331]（OpenModelica-doc の `parametersensitivity.rst`）は、リポジトリが archive 済みで最後の push は 2019-06-17。その版にだけ「very short preliminary」の注記があった（GitHub の API と原文で確認、確認日 2026-12-16）。
+- [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica の節冒頭の「very short preliminary description」の注記。本文を取得）。
 - [339] [Morris（1991）Factorial Sampling Plans for Preliminary Computational Experiments（Technometrics）](https://doi.org/10.1080/00401706.1991.10484804)（確認日 2026-12-16。Morris 法の原論文。書誌だけ確認し、本文は読んでいない。本文の `μ*` は後の文献の定義で、原論文の記述ではない【未確認】）。
 - [342] [Saltelli ほか『Global Sensitivity Analysis. The Primer』（Wiley）](https://doi.org/10.1002/9780470725184)（確認日 2026-12-16。書誌だけ確認。内容はここでは引いていない）。
-- 【未確認】Morris の `μ*` の定義の出どころ、刻みの目安 `√ε`・`ε^(1/3)` の教科書の記述（一般論として書いた）、OpenModelica の感度が階層モデルで動く範囲。
+- 【未確認】Morris の `μ*` の定義の出どころ、刻みの目安 `√ε`・`ε^(1/3)` の教科書の記述（一般論として書いた）、OpenModelica の感度が階層モデルで動く範囲（L3-3 も実行していない）。

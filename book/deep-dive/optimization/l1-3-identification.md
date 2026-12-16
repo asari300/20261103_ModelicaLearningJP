@@ -112,7 +112,8 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)
 - 次のページ: [L1-4 最適化の方法の地図](l1-4-search-methods.md)
 - 関連: [L1-5](l1-5-gradient-methods.md)（Levenberg–Marquardt 法を含む）、[L1-10](l1-10-surrogate.md)（応答曲面の過適合）
-- 準備中: L2-1「最小二乗の QR 分解と特異値分解」（正則化を含む）、L3-5「OMPython・OMSens・OMSysIdent・OMOptim の現状」
+- 次の段: [L2-1 最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md)（正則化を含む）
+- 準備中: L3-5「OMPython・OMSens・OMSysIdent・OMOptim の現状」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

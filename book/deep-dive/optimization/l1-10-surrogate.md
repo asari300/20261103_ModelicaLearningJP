@@ -92,7 +92,8 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 前のページ: [L1-9 多ステップの MPC](l1-9-multistep-mpc.md)
 - 次のページ: [L1-11 計算コストと再現性](l1-11-cost-reproducibility.md)
 - 関連: [L1-8](l1-8-monte-carlo.md)（近似でモンテカルロ法を回す）、[L1-3](l1-3-identification.md)（過適合）
-- 準備中: L2-1「最小二乗の QR 分解と特異値分解」（正規方程式の条件数の悪さ）、L2-6「ベイズ最適化とガウス過程」
+- 次の段: [L2-1 最小二乗の QR 分解と特異値分解](l2-1-least-squares-qr-svd.md)（正規方程式の条件数の悪さ）
+- 準備中: L2-6「ベイズ最適化とガウス過程」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

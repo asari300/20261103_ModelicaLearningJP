@@ -6902,6 +6902,286 @@
       "read_level": "body",
       "checked_on": "2026-12-16",
       "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 520,
+      "title": "Trefethen・Bau（1997）Numerical Linear Algebra（SIAM）",
+      "url": "https://doi.org/10.1137/1.9780898719574",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "条件数・QR・特異値分解・誤差の目安の教科書として挙げる（L2-1）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 521,
+      "title": "Björck（1996）Numerical Methods for Least Squares Problems（SIAM）",
+      "url": "https://doi.org/10.1137/1.9781611971484",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最小二乗の解き方の教科書として挙げる（L2-1）。大規模・疎行列・反復法は名前だけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 522,
+      "title": "Householder（1958）Unitary Triangularization of a Nonsymmetric Matrix（J. ACM 5）",
+      "url": "https://doi.org/10.1145/320941.320947",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Householder 鏡映による QR 分解の出どころとして挙げる（L2-1）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 523,
+      "title": "Hestenes（1958）Inversion of Matrices by Biorthogonalization and Related Results（J. SIAM 6）",
+      "url": "https://doi.org/10.1137/0106005",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "一方向 Jacobi 法の出どころとして挙げる（L2-1）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 524,
+      "title": "Python 3 documentation: decimal",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Decimal(float)` が値を厳密に変換すること、精度を利用者が決められること（既定 28 桁）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 525,
+      "title": "Hansen（1998）Rank-Deficient and Discrete Ill-Posed Problems（SIAM）",
+      "url": "https://doi.org/10.1137/1.9780898719697",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "打ち切り特異値分解とティホノフ正則化の教科書として挙げる（L2-1）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 526,
+      "title": "Boyd・Vandenberghe（2004）Convex Optimization（Cambridge UP）",
+      "url": "https://doi.org/10.1017/CBO9780511804441",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない（著者のサイトの PDF は取得したが、本文の抽出はしていない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "KKT・感度・障壁法の教科書として挙げる（L2-2）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 527,
+      "title": "Kuhn・Tucker（1951）Nonlinear Programming（Proc. 2nd Berkeley Symposium）",
+      "url": "https://doi.org/10.1525/9780520411586-036",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・書名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "KKT 条件の出どころとして挙げる（L2-2）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 528,
+      "title": "Fiacco・McCormick（SIAM 版 1990）Nonlinear Programming: Sequential Unconstrained Minimization Techniques",
+      "url": "https://doi.org/10.1137/1.9781611971316",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "障壁法の出どころとして挙げる（L2-2）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 529,
+      "title": "Hestenes（1969）Multiplier and gradient methods（JOTA 4）",
+      "url": "https://doi.org/10.1007/BF00927673",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "乗数法（拡大ラグランジュ法）の出どころの 1 つとして挙げる（L2-2）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 530,
+      "title": "Boggs・Tolle（1995）Sequential Quadratic Programming（Acta Numerica 4）",
+      "url": "https://doi.org/10.1017/S0962492900002518",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SQP の概説として挙げる（L2-2）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 531,
+      "title": "Ipopt documentation 3.14.20: Ipopt Options",
+      "url": "https://coin-or.github.io/Ipopt/OPTIONS.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。文書は 3.14.20）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`bound_relax_factor` は既定 1e-8 で実行前に境界を緩める。`mu_strategy` の既定は monotone（Fiacco-McCormick）。omc の同梱は 3.14.19。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 532,
+      "title": "Fletcher・Leyffer（2002）Nonlinear programming without a penalty function（Math. Programming 91）",
+      "url": "https://doi.org/10.1007/s101070100244",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "フィルタ法の名前の出どころとして挙げる（L2-2）。名前だけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 533,
+      "title": "Gill・Murray・Saunders（2005）SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization（SIAM Review 47）",
+      "url": "https://doi.org/10.1137/S0036144504446096",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "大規模な SQP の実装の名前として挙げる（L2-2）。名前だけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
     }
   ],
   "existing_numbers_rechecked": [

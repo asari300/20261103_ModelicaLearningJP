@@ -95,7 +95,7 @@ SSE を、刻み制御つきの積分器で計算します。Heun 法と Euler �
 
 ## OpenModelica の動的最適化（公式の記述）
 
-OpenModelica の手引きは、組み込みの動的最適化を、Optimica という言語拡張（「currently partially」対応）と選点法（collocation）、Ipopt で解くと書きます。`setCommandLineOptions("-g=Optimica")` のあと、`optimize(モデル, numberOfIntervals=16, stopTime=1, tolerance=1e-8)` を実行します。手引き自身が「very short preliminary」と書く記述です [332]。この教材では実行していません。1.27.2 で動くかは【未確認】です。
+OpenModelica の手引きは、組み込みの動的最適化を、Optimica という言語拡張（「currently partially」対応）と選点法（collocation）、Ipopt で解くと書きます。`setCommandLineOptions("-g=Optimica")` のあと、`optimize(モデル, numberOfIntervals=16, stopTime=1, tolerance=1e-8)` を実行します。手引きの Optimica の節は、冒頭に「very short preliminary」と書きます [501]。1.27.2 で実行した結果は L3-4 です。
 
 ## 数値例（この教材で実行したもの）
 
@@ -125,7 +125,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
-- [332] [OpenModelica User's Guide: Optimization（`optimization.rst`）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/optimization.rst)（確認日 2026-12-16。Optimica、選点法、Ipopt、`optimize` の呼び方、「very short preliminary」。`curl` で原文を取得）。
+- [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica、選点法、Ipopt、`optimize` の呼び方、節冒頭の「very short preliminary」。「v1.27.2 documentation」と題す。本文を取得）。S137 までここが引いていた旧い文書 [332]（OpenModelica-doc の `optimization.rst`）は、リポジトリが archive 済みで最後の push は 2019-06-17（GitHub の API で確認、確認日 2026-12-16）。
 - [340] [Nelder・Mead（1965）A Simplex Method for Function Minimization（The Computer Journal）](https://doi.org/10.1093/comjnl/7.4.308)（確認日 2026-12-16。Nelder–Mead 法の原論文。書誌だけ確認し、本文は読んでいない）。
 - [341] [Nocedal・Wright『Numerical Optimization』（Springer、第 2 版）](https://doi.org/10.1007/978-0-387-40065-5)（確認日 2026-12-16。書誌だけ確認。内容はここでは引いていない）。方法の分類は教科書の一般論として書いた。
 - 【未確認】教科書・原論文の本文（[340]・[341]）。変数が 10 以下という目安の出どころ。OpenModelica 1.27.2 で `optimize` が動くか。事象を含むモデルでの目的関数の不揃いの大きさ。
