@@ -46,7 +46,7 @@ S147 の監査（`doc/audit/2026-12-17-solver-deep-dive.md`）が挙げた「欠
 - `scripts/build_slides.py`: 36 章・489 枚（生成物に差分なし）
 - `mise run site:check`（Astro のビルド）: 未実行（CI の `site` ジョブで確かめる）。`site/node_modules` が無く、`site/` は変えていない。
 - 実行していないもの: GPU、SimulationX・Amesim・Scilab/Xcos・JModelica、OpenModelica の並列のフラグ（`-jacobianThreads`・`--parmodauto`）、SUNDIALS・CVODES・IDAS、SciPy の `Radau`。商用ツールと GPU の記述はすべて公式の文書の内容。
-- CI の結果: 【親が記入】
+- CI の結果: S159 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
