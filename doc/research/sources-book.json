@@ -10450,6 +10450,566 @@
       "evidence": "書誌の確認だけ。掘り下げ L2-10 が教科書として名前を挙げるだけで、内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 792,
+      "title": "SciPy radau.py（`Radau`。main の版）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/radau.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイル（main）を保存し、冒頭の説明、係数の固有分解、LU の部分を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Radau IIA（5 次）の実装の記述（誤差は 3 次の埋め込み式、実数 1 つと複素共役の対で LU を分ける）。掘り下げ L2-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 793,
+      "title": "SciML DiffEqDocs: SDE Solvers（sde_solve.md。master の版）",
+      "url": "https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/sde_solve.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイル（master）を保存し、冒頭の表と推奨の節、`EM` の記述を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Euler–Maruyama（`EM`）が Itô の意味で強い 0.5 次であること、SDE ソルバーの族。掘り下げ L1-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 794,
+      "title": "SciML DiffEqDocs: ODE Solvers（ode_solve.md。master の版）",
+      "url": "https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/ode_solve.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイル（master）を保存し、ソルバーの表と、剛い問題の推奨の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RadauIIA3/5/9、Rosenbrock23・Rodas5P、KenCarp（IMEX の分割）の位置づけ。掘り下げ L2-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 795,
+      "title": "SciML DiffEqDocs: DDE Solvers（dde_solve.md。master の版）",
+      "url": "https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/dde_solve.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイル（master）を保存し、冒頭の表と推奨の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "DDE が `MethodOfSteps` で ODE の積分器を包んで解かれること、剛い DDE には Rosenbrock などを選べること。掘り下げ L1-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 796,
+      "title": "Rosenbrock「Some general implicit processes for the numerical solution of differential equations」（The Computer Journal 5(4)、1963。書誌のみ）",
+      "url": "https://doi.org/10.1093/comjnl/5.4.329",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-11 が Rosenbrock 法の原典として名前を挙げるだけで、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 797,
+      "title": "Verwer ほか「A Second-Order Rosenbrock Method Applied to Photochemical Dispersion Problems」（SIAM J. Sci. Comput. 20(4)、1999。書誌のみ）",
+      "url": "https://doi.org/10.1137/S1064827597326651",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-11 の ROS2 の出典として挙げる。式は本文を見ず、この教材の試験で次数 2 と R(-1e6) がほぼ 0 を確かめた。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 798,
+      "title": "Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3)、1997。書誌のみ）",
+      "url": "https://doi.org/10.1016/S0168-9274(97)00056-1",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-11 が IMEX の RK 法の文献として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 799,
+      "title": "Higham「An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations」（SIAM Review 43(3)、2001。書誌のみ）",
+      "url": "https://doi.org/10.1137/S0036144500378302",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L1-11 が Euler–Maruyama の収束の文献として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 800,
+      "title": "Kloeden・Platen『Numerical Solution of Stochastic Differential Equations』（Springer、1992。書誌のみ）",
+      "url": "https://doi.org/10.1007/978-3-662-12616-5",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L1-11 が SDE の数値解法の教科書として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 801,
+      "title": "Bellen・Zennaro『Numerical Methods for Delay Differential Equations』（Oxford University Press、2003。書誌のみ）",
+      "url": "https://doi.org/10.1093/acprof:oso/9780198506546.001.0001",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L1-11 が DDE の教科書として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 802,
+      "title": "Hundsdorfer・Verwer『Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations』（Springer、2003。書誌のみ）",
+      "url": "https://doi.org/10.1007/978-3-662-09017-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L1-11 が線の方法の教科書として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 803,
+      "title": "Shampine・Thompson「Solving DDEs in Matlab」（Appl. Numer. Math. 37(4)、2001。書誌のみ）",
+      "url": "https://doi.org/10.1016/S0168-9274(00)00055-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L1-11 が DDE の積分器の文献として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 804,
+      "title": "Cao・Li・Petzold・Serban「Adjoint Sensitivity Analysis for Differential-Algebraic Equations: The Adjoint DAE System and Its Numerical Solution」（SIAM J. Sci. Comput. 24(3)、2003。書誌のみ）",
+      "url": "https://doi.org/10.1137/S1064827501380630",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-12 が随伴 DAE の文献として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 805,
+      "title": "Maly・Petzold「Numerical methods and software for sensitivity analysis of differential-algebraic systems」（Appl. Numer. Math. 20(1-2)、1996。書誌のみ）",
+      "url": "https://doi.org/10.1016/0168-9274(95)00117-4",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L2-12 が DAE の感度解析の文献として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 806,
+      "title": "SUNDIALS v7.9.0 IDAS Mathematics Considered（Mathematics.rst。前進感度の節の冒頭と、感度の右辺の評価の節）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/idas/guide/source/Mathematics.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、前進感度の節の冒頭と、感度の右辺の評価（差分・方向微分）の節を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "IDAS が DAE に対して前進感度・随伴感度を持つこと、感度の右辺の評価の方法。掘り下げ L2-12 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 807,
+      "title": "SciML DiffEqGPU.jl の README（master の版。GPU の 2 つの使い方、対応する GPU）",
+      "url": "https://raw.githubusercontent.com/SciML/DiffEqGPU.jl/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイル（master）を保存し、冒頭の 2 つの使い方の節と、対応する GPU の表を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "GPU の 2 つの使い方（大きな ODE で `CuArray`、多数の `u0`・`p` でアンサンブル）と対応する GPU。掘り下げ L3-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 808,
+      "title": "Amdahl「Validity of the single processor approach to achieving large scale computing capabilities」（AFIPS '67 Spring。書誌のみ）",
+      "url": "https://doi.org/10.1145/1465482.1465560",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L3-11 が Amdahl の限界の出典として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 809,
+      "title": "Lions・Maday・Turinici「Résolution d'EDP par un schéma en temps «pararéel »」（C. R. Acad. Sci. Paris, Sér. I 332(7)、2001。書誌のみ）",
+      "url": "https://doi.org/10.1016/S0764-4442(00)01793-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌のみ（Crossref の API で題名・著者・誌名または出版社・年・ページを確認、S159）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌の確認だけ。掘り下げ L3-11 が時間方向の並列の提案（Parareal）として名前を挙げるだけ。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 810,
+      "title": "SUNDIALS v7.9.0: NVECTOR_CUDA（NVector_CUDA.rst。冒頭の説明）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/nvectors/NVector_CUDA.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、冒頭の説明（GPU 上のベクトルの演算、CUDA のコンパイラが要ること）を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "NVECTOR_CUDA が NVIDIA の GPU でベクトルの演算を動かす実装であること。掘り下げ L3-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 811,
+      "title": "Scilab ヘルプ 2027.0.0: Xcos の Comparisons（ソルバーの族の分類と助言）",
+      "url": "https://help.scilab.org/docs/2027.0.0/en_US/Comparisons.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Xcos のソルバー（LSodar・CVode・IDA・固定刻みの 4 つ）の分類、実時間には固定刻み、助言。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 812,
+      "title": "Scilab ヘルプ 6.1.1: scicos_params（`tol` ベクトル）",
+      "url": "https://help.scilab.org/docs/6.1.1/en_US/scicos_params.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`tol` ベクトルの `solver`（0 が ODE、100 が DAE）と `scale`（実時間のスケール）。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 813,
+      "title": "SimulationX 4.3: Explanation of Solvers Settings（ESI ITI の公式文書）",
+      "url": "https://doc.simulationx.com/4.3/1033/Content/Simulation/SolverSettings.htm",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SimulationX のソルバーの選び方の規則と助言、純粋な Modelica モデルの CVODE への自動の切り替え。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 814,
+      "title": "SimulationX 4.3: Time Domain Simulation (Transient Simulation)（ESI ITI の公式文書）",
+      "url": "https://doc.simulationx.com/4.3/1033/Content/Simulation/TransientSimulationInTheTimeDomain.htm",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SimulationX の時間領域のソルバー（BDF・MEBDF・CVODE・固定刻み）。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 815,
+      "title": "SimulationX 4.0: CVODE（ESI ITI の公式文書。版 4.0）",
+      "url": "http://doc.simulationx.com/4.0/1033/Content/06_Computations/CVODE.htm",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CVODE の `bStiff`・次数の既定、`bParJac`（ヤコビアンの並列計算）。掘り下げ L3-12・L3-11 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 816,
+      "title": "Siemens「Virtual Commissioning with Simcenter Amesim Models」（Entry-ID 109814061、V1.0、2023 年 1 月。PDF）",
+      "url": "https://cache.industry.siemens.com/dl/files/061/109814061/att_1125959/v1/Manual_Amesim_VC_Example_V100.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で PDF を保存し、`mutool` で文字を取り出して、ソルバーを書いた節（固定刻みの選び方、安定領域）を読んだ。93 ページのうち該当の節だけ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Amesim の固定刻みの 3 系統（Euler・Runge–Kutta・Adams–Bashforth）と、固定刻みの注意。掘り下げ L3-12 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 817,
+      "title": "GitHub API: modelon-community/Assimulo の最新の release（Assimulo-3.9.0、2026-11-20）",
+      "url": "https://api.github.com/repos/modelon-community/Assimulo/releases/latest",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Assimulo の最新の版 3.9.0（2026-11-20）、LGPL-3.0、アーカイブされていないこと。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 818,
+      "title": "Modelica Standard Library 4.1.0: Modelica/Blocks/Noise.mo（`BandLimitedWhiteNoise` の `when sample(...)`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Noise.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`when generateNoise and sample(...)` と `BandLimitedWhiteNoise` の説明を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "雑音ブロックが標本時刻に乱数を引き、次の標本まで一定であること。掘り下げ L1-11 が引く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 819,
+      "title": "GitHub API: modelon-community/PyFMI の最新の release（PyFMI-2.24.0、2026-11-23）",
+      "url": "https://api.github.com/repos/modelon-community/PyFMI/releases/latest",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "PyFMI の最新の版 2.24.0（2026-11-23）、LGPL-3.0、アーカイブされていないこと。掘り下げ L3-12 が引く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

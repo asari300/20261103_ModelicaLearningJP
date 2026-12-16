@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Euler-Maruyama for geometric Brownian motion: strong and weak error against the number of steps N (log10 scale)</title>
+<desc>The strong error falls with slope 0.5 and the weak error of the mean with slope 1. Own Python experiment, 2000 paths.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="331.24" x2="698" y2="331.24" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="335.24" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3.0</text>
+<line x1="78" y1="269.06" x2="698" y2="269.06" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="273.06" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2.5</text>
+<line x1="78" y1="206.88" x2="698" y2="206.88" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.88" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2.0</text>
+<line x1="78" y1="144.69" x2="698" y2="144.69" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="148.69" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.5</text>
+<line x1="78" y1="82.51" x2="698" y2="82.51" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="86.51" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="221.27" y1="354" x2="221.27" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="221.27" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="386.30" y1="354" x2="386.30" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="386.30" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.5</text>
+<line x1="551.33" y1="354" x2="551.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="551.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 189.28,90.59 288.64,110.25 388.00,129.15 487.36,147.68 586.72,166.70 686.08,185.12" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,123.39 189.28,158.36 288.64,194.52 388.00,231.30 487.36,268.41 586.72,305.68 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">strong error</text>
+<line x1="196" y1="24" x2="214" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="220" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">weak error of the mean</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of N</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of error</text>
+</svg>

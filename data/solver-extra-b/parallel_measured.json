@@ -1,0 +1,17 @@
+{
+  "what": "16 independent RK4 runs of the heat chain (n=10, h=1e-4, t_end=0.5, kappa 20..95), best of 3, wall time in seconds, by number of processes",
+  "seconds": {
+    "1": 1.331,
+    "2": 0.803,
+    "4": 0.503
+  },
+  "speedup": {
+    "1": 1.0,
+    "2": 1.66,
+    "4": 2.65
+  },
+  "python": "3.14.7",
+  "cpu_count": 16,
+  "date": "2026-12-17",
+  "note": "a record of one machine, not a result: nothing compares these numbers"
+}

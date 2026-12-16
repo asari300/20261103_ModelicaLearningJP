@@ -1,0 +1,5 @@
+parameters,run_ops,sensitivity_ops,forward_difference_ops,central_difference_ops,largest_difference
+1,4628,5548,9256,9256,4.03e-11
+2,4628,6108,13884,18512,4.03e-11
+5,4628,7788,27768,46280,4.4e-11
+10,4628,10588,50908,92560,4.4e-11
