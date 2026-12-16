@@ -12,7 +12,7 @@
 
 1.27 の手引きは、パラメータの感度を、SUNDIALS の IDA による前進感度で求めると書きます [500]。コンパイラの旗 `--calculateSensitivities` を付けて、`simulate(モデル, method="ida", simflags="-idaSensitivity")` で動かすと、結果ファイルの `$Sensitivities` に、最上位の Real 型パラメータすべての、すべての状態への感度が入ります。旗の説明にも、モデルを `--calculateSensitivities` でコンパイルしたときだけ `-idaSensitivity` が効くとあります [310]。
 
-L1-2 は、この機能を「手引き自身が very short preliminary と書く」と紹介しました。1.27.2 の手引きの感度の節に、その注記はありません。注記が残るのは Optimica の節です [501]。L1-2 が引いた [331] は、2019 年で更新が止まった旧い文書のリポジトリでした（API で確認）。latest（開発版）の同じ節 [505] も、手順は同じでした。以下は 1.27.2 の手引き [500] に従います。
+旧い文書 [331]（2019 年で更新が止まったリポジトリ。API で確認）は、感度の機能に「very short preliminary」の注記を付けていました。1.27.2 の手引きの感度の節に、その注記はありません。注記が残るのは Optimica の節です [501]。latest（開発版）の同じ節 [505] も、手順は同じでした。以下は 1.27.2 の手引き [500] に従います。
 
 ## 実験: 33 章の 1R1C
 
@@ -99,6 +99,7 @@ python3 -m unittest tests/test_optimization_om_results.py
 - 関連: [L3-1](l3-1-omc-override-sweep.md)（`-override` の限界）、[L3-4](l3-4-omc-optimize.md)（動的最適化）
 - 次の段: [L2-3 前進感度と随伴法](l2-3-adjoint.md)
 - [L3-5](l3-5-om-tools.md)（OMSens も紹介します）
+- ソルバーの資料: [OpenModelica のソルバー](../solvers/l3-1-openmodelica-solvers.md)（`-s=ida`）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
@@ -108,5 +109,5 @@ python3 -m unittest tests/test_optimization_om_results.py
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica の節の「very short preliminary」の注記。本文を取得）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-idaSensitivity` の説明。本文を取得）。
 - [505] [OpenModelica 利用者の手引き（latest）: Parameter Sensitivities](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html)（確認日 2026-12-16。v2.0.0-dev の開発版。1.27 との差は、例の最後に図を描く命令が足してあるだけ。本文を取得して diff）。
-- [331] [OpenModelica User's Guide: Parameter Sensitivities（`parametersensitivity.rst`、OpenModelica-doc）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst)（確認日 2026-12-16。L1-2 が引いた旧い文書。リポジトリは archive 済みで最後の push は 2019-06-17。API で確認）。
+- [331] [OpenModelica User's Guide: Parameter Sensitivities（`parametersensitivity.rst`、OpenModelica-doc）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst)（確認日 2026-12-16。旧い文書。リポジトリは archive 済みで最後の push は 2019-06-17。API で確認）。
 - 【未確認】IDA が感度の誤差を制御する条件、`C` の感度の誤差が許容誤差と単調でない原因。階層のあるモデル・イベントのあるモデルでの感度。随伴法の有無。

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S149 最適化の掘り下げ資料の通し監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S149 最適化の掘り下げ資料の通し監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S149 · 2026-12-17 · 最適化の教材</span>
+  <h1>27 ページの通し監査</h1>
+  <p class="lead">9 回のセッションの数字・用語・出典・導線・形を、通して調べた</p>
+  <div class="big">数字の誤りは無く、<b>古くなった「実行していません」</b>が残っていた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ページの数字を CSV と、出典を実際の応答と Crossref と突き合わせる</li>
+    <li>L2・L3 ができた後も L1 に残る古い記述、ページ間の食い違い</li>
+    <li>入口から全ページへの導線、所有者の問い「網羅している？」への対応</li>
+    <li>用語、乱数の結果の書き方、出典、字数</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>古い記述</td><td>「実行していません」「準備中」「L3-2 の予定」を、実行したページへのリンクに</td><td>L2-8・L3-2・L3-3・L3-4 が実行済み</td></tr>
+    <tr><td>入口</td><td>問いの表に 9 行、動詞の地図の全ページをリンクに、2 つの部屋と評価回数の節</td><td>8 ページに問いの表から届かなかった</td></tr>
+    <tr><td>字数</td><td>L1-4 を 4141 から 3998 に</td><td>意味と数字は変えない</td></tr>
+    <tr><td>ヤコビアン</td><td>そろえない。用語集に書く</td><td>字数が増え 3 ページが 4000 を超える</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">読んで疑う</text>
+    <line class="svg-line" x1="220" y1="130" x2="290" y2="130"/>
+    <rect class="svg-box-accent" x="290" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="510" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">直して通す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結果</span>
+  <h1>指摘 21 件</h1>
+  <table>
+    <tr><th>重さ</th><th>件数</th><th>主な内容</th></tr>
+    <tr><td>高</td><td>0</td><td>数字の誤りは無かった</td></tr>
+    <tr><td>中</td><td>10</td><td>古い「実行していません」、準備中、L1-1 の誤った案内、入口の導線、L1-4 の字数</td></tr>
+    <tr><td>低</td><td>7</td><td>用語、表のリンク、ソルバーとの導線、乱数の書き方</td></tr>
+    <tr><td>残</td><td>4</td><td>ヤコビアン、5 変数の試行数、記憶から書いた式、欠けている主題</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 scripts/build_figures.py --check
+.venv/bin/python -m unittest tests/test_optimization_audit.py
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">28</span><span class="l">足した試験</span></div>
+    <div class="kpi"><span class="n">2374</span><span class="l">数字の字面</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字超</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>欠けている主題のページを足すか（既定: 足さない）</li>
+    <li>ヤコビアンを Jacobian にそろえるか（既定: そろえない）</li>
+    <li>5 変数の成功率に誤差の幅を書くか（既定: 書かない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
