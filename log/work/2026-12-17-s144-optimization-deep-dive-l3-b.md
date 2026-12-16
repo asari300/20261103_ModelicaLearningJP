@@ -44,7 +44,7 @@
 - `mise run site:check`: 14 件 OK（12 秒。`npm ci` とビルドはしていない）
 - 実行した実験: omc 1.27.2 と FMPy 0.3.26（2026-12-17）、`refresh_optimization_fmi.py` を 3 回（`data/optimization-fmi/` は最後の実行の値）
 - 実行した取得: `gh api`（読み取りだけ）で 9 リポジトリ、`refresh_optimization_tools.py`
-- 漏洩検査と作者メールの確認: コミット前後に下の「漏洩検査」に書く
+- 漏洩検査: ステージした差分でホームのパス・ログイン名・メール・秘密情報の一致は、試験の中の検査用の文字列 1 件だけ。`git log main..HEAD` の作者メールは noreply のみ
 
 未実行: GitHub Actions、`tunable` の FMU、FMI 3.0 の FMU、OMPython・OMSens・OMSysIdent・OMOptim・BOPTEST・GenOpt。
 
