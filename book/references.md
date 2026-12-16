@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 289 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 295 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 22 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 160 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 166 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 477 | 27 |
+| 合計 | | 489 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 475 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 487 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -661,3 +661,21 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [757] https://reference.wolfram.com/language/ref/NMinimize.html — Wolfram: NMinimize（大域的な数値最小化。Method の選択肢（`NelderMead`・`DifferentialEvolution`・`SimulatedAnnealing`・`RandomSearch`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
 [758] https://reference.wolfram.com/language/ref/FindFit.html — Wolfram: FindFit（当てはめ。Method の選択肢（`LevenbergMarquardt`・`Newton`・`QuasiNewton`・`ConjugateGradient`・`PrincipalAxis`・`NMinimize`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
 [759] https://www.mathworks.com/help/sldo/ug/optimization-problem-formulation-for-parameter-estimation.html — MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem（パラメータ推定の最適化法 4 つ（Nonlinear Least Squares の `lsqnonlin`・Gradient Descent の `fmincon`・Simplex Search の `fminsearch`・Pattern Search の `patternsearch`）。R2026b。掘り下げ最適化 L3-7、S146 の宿題を S151 で取得） 〔本文、2026-12-17〕
+
+### 掘り下げ資料で足した出典（ソルバー L1-9・L1-10・L2-9・L2-10・L3-10、S156）
+
+`book/deep-dive/solvers/` の L1-9・L1-10・L2-9・L2-10・L3-10 が引く（[309]・[310]・[313]・[316]・[318]・[322]・[359]〜[361]・[367]・[407] は既存の番号を再び引く。台帳の確認日は S156 では更新していない）。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・ソースは `curl -sL` で原文を取得して読んだ（`本文`）。Wikipedia は二次情報。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめた書誌だけで、本文は読んでいない（`要旨`）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [780]〜[819] のうち、[792]〜[819] は使わなかった。
+
+[780] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Usage/index.rst — IDA Usage（`IDAGetDky` の範囲、`IDACalcIC` の 2 つの方式（`IDA_YA_YDP_INIT`・`IDA_Y_INIT`）。掘り下げ L2-9・L1-9） 〔本文、2026-12-17〕
+[781] https://specification.modelica.org/maint/3.6/synchronous-language-elements.html — Modelica 仕様 3.6: Synchronous Language Elements（`Clock` の構成子、`previous`・`sample`・`hold`、`SolverMethod` の標準名、クロックのティックは積分器が着く刻みでイベントではないこと。掘り下げ L1-10・L3-10） 〔本文、2026-12-17〕
+[782] https://specification.modelica.org/maint/3.6/operators-and-expressions.html — Modelica 仕様 3.6: Operators and Expressions（`sample(start, interval)` が時間イベントを起こすこと、`homotopy(actual, simplified)`。掘り下げ L1-9・L1-10） 〔本文、2026-12-17〕
+[783] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_KLU.rst — SUNLinSol_KLU（KLU の並べ替え（AMD・COLAMD・CHOLAMD・自然・利用者の順）、既定 COLAMD、記号的な分解と数値の分解、ピボットを使い回す再分解。掘り下げ L2-10） 〔本文、2026-12-17〕
+[784] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_SPGMR.rst — SUNLinSol_SPGMR（スケール・前処理つき GMRES、基底の本数 `maxl`、再始動の回数、前処理の左・右・両側。掘り下げ L2-10） 〔本文、2026-12-17〕
+[785] https://en.wikipedia.org/wiki/Hardware-in-the-loop_simulation — Hardware-in-the-loop simulation（Wikipedia）（HIL の定義、環境が決定論的でなければならないこと、OS の遅れ。二次情報。掘り下げ L3-10） 〔本文、2026-12-17〕
+[786] https://doi.org/10.1090/S0025-5718-1986-0815836-3 — Shampine「Some practical Runge-Kutta formulas」（Math. Comp. 46(173)、1986。書誌のみ。掘り下げ L2-9） 〔要旨、2026-12-17〕
+[787] https://doi.org/10.1137/0907058 — Saad・Schultz「GMRES: A Generalized Minimal Residual Algorithm for Solving Nonsymmetric Linear Systems」（SIAM J. Sci. Stat. Comput. 7(3)、1986。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[788] https://doi.org/10.1137/1.9780898718003 — Saad『Iterative Methods for Sparse Linear Systems』（SIAM、2003。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[789] https://doi.org/10.1145/1824801.1824814 — Davis・Palamadai Natarajan「Algorithm 907: KLU, A Direct Sparse Solver for Circuit Simulation Problems」（ACM TOMS 37(3)、2010。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[790] https://doi.org/10.1145/800195.805928 — Cuthill・McKee「Reducing the bandwidth of sparse symmetric matrices」（Proc. 24th National Conference of the ACM、1969。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[791] https://doi.org/10.1137/1.9780898718881 — Davis『Direct Methods for Sparse Linear Systems』（SIAM、2006。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕

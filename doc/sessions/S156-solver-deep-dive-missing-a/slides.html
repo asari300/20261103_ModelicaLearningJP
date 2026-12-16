@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S156 ソルバー資料に欠けていた主題 5 つ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S156 ソルバー資料に欠けていた主題 5 つ">
+
+<section class="slide" id="S01">
+  <span class="tag">S156 · 2026-12-17 · 教材（ソルバー）</span>
+  <h1>ソルバーの掘り下げ資料に 5 ページを足した</h1>
+  <p class="lead">S147 の監査が挙げた「欠けている主題」10 件のうち、優先順の上から 5 件</p>
+  <div class="big">25 ページが <b>30 ページ</b>に。残る 5 件は S159</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>初期化・クロック・密出力・疎行列と Krylov 法・実時間と固定刻みを、既存と同じ型で書く</li>
+    <li>各ページに、標準ライブラリだけの小さな実験と、出典つきの公式の記述を置く</li>
+    <li>入口・用語集・出典台帳・試験を、新しいページに合わせる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">ページ</span>
+  <h1>書いた 5 ページ</h1>
+  <table>
+    <tr><th>ページ</th><th>題</th><th>字数</th></tr>
+    <tr><td>L1-9</td><td>初期化（整合初期値）</td><td>3797</td></tr>
+    <tr><td>L1-10</td><td>離散時間とクロック</td><td>3173</td></tr>
+    <tr><td>L2-9</td><td>連続拡張と密出力</td><td>3499</td></tr>
+    <tr><td>L2-10</td><td>疎行列と Krylov 法</td><td>3717</td></tr>
+    <tr><td>L3-10</td><td>実時間・HIL と固定刻み</td><td>3112</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>実験で分かったこと（手元で実行）</h1>
+  <table>
+    <tr><th>ページ</th><th>数字</th></tr>
+    <tr><td>L1-9</td><td>素の Newton は 13 個の開始値のうち 1 個だけ収束。減衰つきは 13 個すべて</td></tr>
+    <tr><td>L1-10</td><td>安定の限界の Ts は 0.5502 s。刻みがティックを割り切らないと誤差が 6 万倍以上</td></tr>
+    <tr><td>L2-9</td><td>密出力は出力点を 10 から 1000 に増やしても評価が 1411 回のまま</td></tr>
+    <tr><td>L2-10</td><td>n=1600 で最小次数は自然な順の 3.1 分の 1 の非零。ILU(0) で GMRES の反復が 0.37〜0.44 倍</td></tr>
+    <tr><td>L3-10</td><td>Newton 1 回に固定すると、最悪の 1 歩は 156 演算で一定</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">正直な結果</span>
+  <h1>期待どおりにならなかったこと</h1>
+  <ul>
+    <li>ホモトピーは、減衰 Newton より 4.9〜12 倍の反復で、得になる例は作れなかった</li>
+    <li>OpenModelica 1.27.2 は、素の Newton が失敗する開始値でも 12 通りすべて初期化できた（理由は未確認）</li>
+    <li>対角が一定の行列では、Jacobi の前処理は前処理なしと同じ回数</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S159 が残り 5 件（Radau・Rosenbrock・IMEX、並列・GPU、SDE・PDE・DDE、追加のツール、感度・随伴）</li>
+    <li>S159 の番号は L1-11、L2-11、L3-11 から（既定）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

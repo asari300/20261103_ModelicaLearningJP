@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Nonzeros of L+U of the 2D heat grid matrix against the number of unknowns n (log10 scale)</title>
+<desc>The natural order grows faster than n log n; minimum degree keeps the factors smallest; a dense factor would need n squared entries. Own Python experiment.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="349.92" x2="698" y2="349.92" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="353.92" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3</text>
+<line x1="78" y1="267.49" x2="698" y2="267.49" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="271.49" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="185.05" x2="698" y2="185.05" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="189.05" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="102.62" x2="698" y2="102.62" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="106.62" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="188.94" y1="354" x2="188.94" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="188.94" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.2</text>
+<line x1="287.96" y1="354" x2="287.96" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="287.96" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.4</text>
+<line x1="386.98" y1="354" x2="386.98" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="386.98" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.6</text>
+<line x1="486.00" y1="354" x2="486.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="486.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.8</text>
+<line x1="585.02" y1="354" x2="585.02" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="585.02" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.0</text>
+<line x1="684.04" y1="354" x2="684.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="684.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.2</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,326.60 388.00,251.48 686.08,176.64" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,335.17 388.00,262.73 686.08,189.45" fill="none" stroke="#e76f51" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,343.04 388.00,279.96 686.08,216.62" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,267.49 388.00,168.22 686.08,68.96" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">natural</text>
+<line x1="161" y1="24" x2="179" y2="24" stroke="#e76f51" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="185" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">reverse Cuthill-McKee</text>
+<line x1="342" y1="24" x2="360" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="366" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">minimum degree</text>
+<line x1="474" y1="24" x2="492" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="498" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">dense n^2</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of n</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of nonzeros of L+U</text>
+</svg>

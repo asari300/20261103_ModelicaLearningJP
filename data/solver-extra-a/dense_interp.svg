@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Largest error between the nodes of fixed Dormand-Prince steps (log10 scale)</title>
+<desc>Linear interpolation has slope 2, cubic Hermite about 4 and the quartic dense output about 5; the nodes themselves are most accurate. Own Python experiment.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="328.46" x2="698" y2="328.46" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="332.46" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-8</text>
+<line x1="78" y1="253.45" x2="698" y2="253.45" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="257.45" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="178.43" x2="698" y2="178.43" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="182.43" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="103.42" x2="698" y2="103.42" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="107.42" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="91.28" y1="354" x2="91.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="91.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.6</text>
+<line x1="223.31" y1="354" x2="223.31" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="223.31" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.4</text>
+<line x1="355.33" y1="354" x2="355.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="355.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.2</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="619.38" y1="354" x2="619.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="619.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-0.8</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,68.96 487.36,88.03 288.64,108.73 89.92,130.35" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,136.29 487.36,174.98 288.64,217.79 89.92,261.88" fill="none" stroke="#e76f51" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,144.87 487.36,207.55 288.64,267.85 89.92,326.50" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,153.17 487.36,220.86 288.64,283.38 89.92,343.04" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">linear</text>
+<line x1="154" y1="24" x2="172" y2="24" stroke="#e76f51" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="178" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">cubic Hermite</text>
+<line x1="279" y1="24" x2="297" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="303" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">quartic dense output</text>
+<line x1="453" y1="24" x2="471" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="477" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">step nodes</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of step h (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of largest error</text>
+</svg>
