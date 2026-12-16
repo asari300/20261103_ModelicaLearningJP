@@ -6,7 +6,7 @@
 - ThermalPlant の陽 Euler と解析解の差を手計算し、刻みとの関係を数値で言える。
 - CI が記録した FMU の値と Python の値を、区分を分けて比べられる。
 
-前提は [05](05-numerics.md) の陽 Euler と 1 次の収束、[08](08-basic-models.md) の熱容量。時間は 50 分。次は [22](22-python-fmu.md)。実設備には接続しない。
+前提は [05](05-numerics.md) の陽 Euler と 1 次の収束、[08](08-basic-models.md) の熱容量。時間は 50 分。実設備には接続しない。
 
 ## 原理
 
@@ -67,7 +67,7 @@ flowchart LR
   FMU -->|"getReal T"| M
 ```
 
-時間を進めるのは使う側の `doStep(t, h)` だけで、刻み h の中の積分は FMU に入っている。中が Euler の 1 刻みなので、誤差は h に比例する。
+時間を進めるのは使う側の `doStep(t, h)` だけで、刻み h の中の積分は FMU の中で、Euler の 1 刻みなので誤差は h に比例する。
 
 ## 実行
 
@@ -97,9 +97,9 @@ CI の値と Python の値の差は CI の印字（3 桁）では 0 である。
 
 ## 積分法を替える（CVODE）と、版による既定
 
-`--fmiFlags=s:cvode` で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K になった（S014、run 42459651986、CI で実行）。式は同じで、積分法が違う。CVODE の許容誤差は記録に無い【未確認】。
+`--fmiFlags=s:cvode` で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K になった（S014、run 42459651986、CI で実行）。CVODE の許容誤差は記録に無い【未確認】。
 
-既定は版で変わる。手引きは v1.26.0 で Forward Euler を既定、開発版で CVODE を既定と書く [133][134]。CI の 1.27.2 は Euler だった。1.27.2 の手引きは確かめていない【未確認】。
+既定は版で変わる。手引きは v1.26.0 と 1.27 系で Forward Euler、開発版で CVODE を既定と書く [133][350][134]。CI の 1.27.2 も Euler。
 
 ## よくある誤りと切り分け
 
@@ -110,7 +110,7 @@ CI の値と Python の値の差は CI の印字（3 桁）では 0 である。
 
 ## 演習
 
-[演習 21](../exercises/21-fmu-export.md) の 6 問と発展 1 問。図解は [ch21-fmu-export-solver.html](../figures/explainers/ch21-fmu-export-solver.html)。スライド・対話（刻みを動かして誤差を見る）のノートは `src/marimo/ch21_fmu_export_solver.py`（[開き方](../../src/marimo/README.md)）。
+[演習 21](../exercises/21-fmu-export.md) の 6 問と発展 1 問。図解は [ch21-fmu-export-solver.html](../figures/explainers/ch21-fmu-export-solver.html)。スライド・対話のノートは `src/marimo/ch21_fmu_export_solver.py`（[開き方](../../src/marimo/README.md)）。
 
 ## まとめと次の章
 
@@ -124,12 +124,13 @@ CI の値と Python の値の差は CI の印字（3 桁）では 0 である。
 
 - 確認日: 2026-12-02。FMU の値は CI の記録（S012・S014、[STATUS.md](../../doc/reports/STATUS.md)）と手元の再現。
 - 範囲: 一定入力、600 s。入力を切り替える閉ループは [32](32-integration.md)。
-- 【未確認】: CVODE の許容誤差。1.27.2 の手引きの既定の記述。
+- 【未確認】: CVODE の許容誤差。
 - [130] FMI 2.0.5 概要。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/1___overview.adoc>（確認日 2026-12-03、本文を取得）。
 - [131] FMI 2.0.5 FMU の配布。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/2_3_fmu_distribution.adoc>（同上）。
 - [132] FMI 2.0.5 CS のスキーマ。<https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_3_co-simulation_schema.adoc>（同上）。
 - [133] OpenModelica 手引き v1.26.0（FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.26.0/fmitlm.html>（要旨のみ）。
 - [134] OpenModelica 手引き（開発版、FMI）。<https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/fmitlm.html>（同上）。
+- [350] OpenModelica 手引き 1.27。<https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/fmitlm.html>（2026-12-16、本文）。
 - [62] FMI 2.0.5 Co-Simulation API（`fmi2DoStep`）。書誌は `book/references.md`。
 
 [//]: # (chapter-type: v2)

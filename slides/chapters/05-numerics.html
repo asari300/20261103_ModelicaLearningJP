@@ -215,7 +215,7 @@ python3 scripts/build_figures.py --check
 <li>許容誤差を厳しくしたのに誤差が残る: 許容誤差は局所誤差の尺度で、全体誤差の保証値ではありません。確認: ソルバ名、許容誤差、出力間隔を別々に記録し、許容誤差を厳しくして同じ時刻の差が十分小さくなるか見ます。</li>
 </ul>
 </section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/05.md">演習 05</a> の「手計算の Euler」「刻みと誤差」「誤差の導出」「安定の限界」「剛性と陰解法」「誤りの指摘」と、発展問題「DAE の簡約」の 7 問。</p>
-<p>仕組みの図解は <a href="../../book/figures/explainers/ch05-euler-stability.html">ch05-euler-stability.html</a>。スライド・スライダー・<code>.mo</code> の実行をまとめたノートは <code>src/marimo/ch05_euler_stability.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。この章の続き（陽解法と陰解法、次数、剛性）は <a href="../../book/deep-dive/solvers/index.md">ソルバーの掘り下げ資料</a>。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch05-euler-stability.html">ch05-euler-stability.html</a>。スライド・スライダー・<code>.mo</code> の実行をまとめたノートは <code>src/marimo/ch05_euler_stability.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>陽 Euler の最大誤差は dt にほぼ比例し（RC で <code>dt/(2e)</code>）、刻みを半分にすると誤差は約半分、計算量は 2 倍になります。</li>
 <li><code>der(x)=λ*x</code> の陽 Euler は <code>0&lt;dt&lt;2/|λ|</code> で安定です。<code>der(x)=-1000*x</code> では 0.002 s 未満で、剛性は、遅い状態に十分な刻みが速い状態に足りなくなる状況です。</li>

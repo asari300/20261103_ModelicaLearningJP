@@ -32,7 +32,7 @@ CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`、許容
 
 ## 数値例 2: 陽 Euler を物差しにする
 
-刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。積分法と許容差は記録に無い【未確認】。誤差を決めるのは方程式ではなく積分の方法で、[05](05-numerics.md) と同じ。
+刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。公式の記述とソースでは、既定の `--solver` は `auto`（初期点の線形化が使えれば BDF、使えなければ陽 Runge–Kutta 系の rk-like）、許容誤差の既定は rtol = atol = 1e-6 [351][352][353]。CI の Decay をどちらが解いたかは記録に無く【未確認】。誤差を決めるのは方程式ではなく積分の方法で、[05](05-numerics.md) と同じ。
 
 ## 構成図
 
@@ -79,13 +79,13 @@ python3 scripts/build_figures.py --check
 | x(10)、最大差、状態数、射影の失敗 0 回 | CI で実行（既存の記録） | run 42466555449（S025） |
 | 図、陽 Euler の誤差 | 実行した（手元、Python の計算） | 図のモジュール（2026-12-03、S088） |
 | Rumoca を手元で実行 | 未実行 | 入れていない |
-| MSL、FMU、v0.11.0 | 未実行 | CI は v0.10.4 の Decay だけ |
+| MSL、FMU、v0.11.1 | 未実行 | CI は v0.10.4 の Decay だけ |
 
 ## よくある誤りと切り分け
 
 - `rumoca: command not found`: 手元に無い。成功を推測せず CI の記録で確かめる。
 - IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: `verify_decay.py` の基準 2。
-- `--dt 0.1` を積分の刻みと読んだ: 公式の説明は【未確認】で、記録では 101 点が出た。結果は Euler の 0.1 s と合わない（数値例 2）。
+- `--dt 0.1` を積分の刻みと読んだ: 公式 docs では出力の間隔で、陽の経路では固定刻みにもなる [351]。記録は 101 点で、結果は Euler の 0.1 s と合わない（数値例 2）。
 
 ## 演習
 
@@ -98,9 +98,12 @@ python3 scripts/build_figures.py --check
 
 ## 制約と出典
 
-- 確認日: 2026-12-03。【未確認】: 最大差の時刻、積分法と許容差、MSL・構文の範囲、FMU の書き出し。
-- 版は v0.10.4（2026-11-02）に固定。v0.11.0（2026-11-30）が出ているが試していない [260]。
+- 確認日: 2026-12-03（積分法・`--dt`・最新の版は 2026-12-16）。【未確認】: 最大差の時刻、CI の Decay が BDF と rk-like のどちらで解かれたか、CLI が許容誤差の既定を上書きするか、MSL・構文の範囲、FMU の書き出し。
+- 版は v0.10.4（2026-11-02）に固定。最新は v0.11.1（2026-12-09）で、試していない [260]。
 - [8] Rumoca の README（v0.10.4 と main で同一）。<https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md>（2026-12-03 UTC、本文を取得）。
-- [260] Rumoca のリリース。<https://github.com/CogniPilot/rumoca/releases>（同上、版と日付）。
+- [260] Rumoca のリリース。<https://github.com/CogniPilot/rumoca/releases>（2026-12-16、API で最新の版と日付を取得）。
+- [351] Rumoca docs の Solvers and Accuracy。<https://raw.githubusercontent.com/CogniPilot/rumoca/main/docs/user-guide/src/simulation/solvers.md>（2026-12-16、本文。v0.10.4 と同一）。
+- [352] Rumoca の `SimOptions` の既定。<https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver/src/solver.rs>（同上、v0.10.4 の本文）。
+- [353] Rumoca の `auto` の選択。<https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-sim/src/diffsol.rs>（同上、v0.10.4 の本文）。
 
 [//]: # (chapter-type: v2)
