@@ -134,7 +134,7 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - 前のページ: [L2-4 Sobol 指数の分散分解](l2-4-sobol.md)
 - 次のページ: [L2-6 ベイズ最適化とガウス過程](l2-6-gp-bo.md)（事後分布の式をそのまま使う）
 - 関連: [L1-3](l1-3-identification.md)（同定）、[L2-1](l2-1-least-squares-qr-svd.md)（ティホノフ）、[L1-8](l1-8-monte-carlo.md)（標本数と誤差）
-- 準備中: L3-5「OMPython・OMSens・OMSysIdent・OMOptim の現状」
+- [L3-5](l3-5-om-tools.md)（OMSysIdent・OMSens の現状）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

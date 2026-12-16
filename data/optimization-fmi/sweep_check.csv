@@ -1,0 +1,11 @@
+fmu,procedure,points,agrees_with_new_instance,max_abs_diff_k
+omc CS,new instance per point,5,yes,0
+omc CS,fmi2Reset on one instance,5,yes,0
+omc CS,simulate_fmu(start_values),5,yes,0
+omc CS,3 worker processes,5,yes,0
+omc CS,two instances stepped alternately (G = 10 and 40),2,yes,0
+C thermal FMU (CS),new instance per point,5,yes,0
+C thermal FMU (CS),fmi2Reset on one instance,5,yes,0
+C thermal FMU (CS),simulate_fmu(start_values),5,yes,0
+C thermal FMU (CS),3 worker processes,5,yes,0
+C thermal FMU (CS),two instances stepped alternately (G = 10 and 40),2,yes,0

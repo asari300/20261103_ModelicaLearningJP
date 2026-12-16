@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S144 最適化の掘り下げ L3（FMI フラグ・OM の道具・BOPTEST と GenOpt） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S144 最適化の掘り下げ L3">
+
+<section class="slide" id="S01">
+  <span class="tag">S144 · 2026-12-17 · 本編の掘り下げ資料</span>
+  <h1>最適化の掘り下げ L3: FMU のフラグと周辺の道具</h1>
+  <p class="lead">FMU に書かれたフラグは、掃引・感度・MPC で、そのまま信じられるとは限らなかった。</p>
+  <div class="big">omc 1.27.2 の FMU は、<b>方向微分の宣言が true でも「Function not implemented」</b>を返した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L3-2: 最適化が FMU に求める 4 つの機能を、omc と C 製の FMU で実行して確かめる</li>
+    <li>L3-5: OMPython・OMSens・OMSysIdent・OMOptim の現状を、日付つきの事実で整理する（入れず、動かさない）</li>
+    <li>L3-8: BOPTEST の KPI と GenOpt のアルゴリズムを、36 章と L1 の方法に対応づける（未実行）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>FMPy</td><td>リポジトリの外の一時の venv。requirements は変えない</td><td>依存を増やさない指示</td></tr>
+    <tr><td>実験の結果</td><td>CSV に入れ、ページの表は CSV から作る。試験は omc・FMPy を呼ばない</td><td>値の転記ミスを試験で落とす</td></tr>
+    <tr><td>時間</td><td>ページに桁だけ。CSV には入れない</td><td>機械で変わる</td></tr>
+    <tr><td>道具の状態</td><td>GitHub の API の値を日付つきで CSV に。「止まっている」は日付の事実だけ</td><td>評価の言葉を使わない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>実行した結果</h1>
+  <table>
+    <tr><th>FMU</th><th>状態</th><th>方向微分</th></tr>
+    <tr><td>omc の CS（既定）</td><td>false</td><td>false。呼ぶと fmi2Error</td></tr>
+    <tr><td>omc の CS（fmuExperimental）</td><td>true</td><td>true。呼ぶと fmi2Error</td></tr>
+    <tr><td>C 製の熱 FMU</td><td>なし</td><td>なし。呼ぶと fmi2Error</td></tr>
+  </table>
+  <p>状態を戻した直後、omc ではパラメータが 1e-300 未満に化けた。入れ直すと 330 回が 90 回で済んだ。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Modelica/optimization-experiments/refresh_optimization_fmi.py
+python3 src/Modelica/optimization-experiments/refresh_optimization_tools.py
+python3 scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">新ページ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">SKIP</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>`tunable` のパラメータを持つ FMU（Dymola などの書き出し）で、L3-2 の表を取り直す</li>
+    <li>BOPTEST と GenOpt を動かすかどうかは、依存（Docker・Java）を入れる判断のあとに</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

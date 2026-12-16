@@ -1,0 +1,10 @@
+item,present,where
+OMSimulator (command),yes,bin/OMSimulator
+OMSimulatorPython3 (command),yes,bin/OMSimulatorPython3
+libOMSimulator.so,yes,lib/omc/libOMSimulator.so
+libomsensplugin.so (the OMSens_Qt plugin for OMEdit),yes,lib/omc/libomsensplugin.so
+libipopt.a,yes,lib/omc/libipopt.a
+OMOptim (command),no,bin/OMOptim
+OMSysIdent (any file named OMSysIdent*),no,lib/omc/ or bin/
+Python module OMPython (system python3),no,python3 -c import
+Python module OMSens (system python3),no,python3 -c import
