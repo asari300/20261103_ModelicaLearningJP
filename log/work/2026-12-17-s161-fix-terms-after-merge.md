@@ -31,7 +31,7 @@ main の CI（run 49922225856）の `core` が 1 件落ちた（`test_solver_aud
 - `test_solver_audit` と `test_solver_extra_a`（手元）: 32 件 OK。
 - 直した後の core（手元）: PASS 836 / FAIL 0 / SKIP 0。`build_slides.py`: 36 章 489 スライド。`validate_repository.py`: 0 error。`check_docs.py`: 切れ 0 件（文書 624・相対リンク 1640）。
 - ステージした差分の漏洩検査: 0 件（下で実行）。
-- CI: 【親が記入】
+- CI: S161 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
