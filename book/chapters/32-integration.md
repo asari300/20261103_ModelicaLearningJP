@@ -52,11 +52,11 @@
 - P 項は `0.2×4.0 = 0.8`、I 項は `0.0005×(4.0×10) = 0.02`。u は 0.82。
 - 熱入力は `100×0.82 = 82.0` W で、CSV の `power_W` の最初の値と同じ。
 
-記録の 360 行すべてで、PID を記録した温度だけで再実行し、電力と比べた。最大の差は 0e+00 W（完全に一致）。PID は FMU を知らなくても動くので、制御と FMU は別々に試験できる。最後の行の電力は 99.02 W で、100 W の上限の手前にある。区分は記録の再読みと、PID の Python の計算（手元で実行）。FMU は今回実行していない。
+記録の 360 行すべてで、PID を記録した温度だけで再実行し電力と比べた。最大の差は 0e+00 W（完全に一致）。PID は FMU を知らなくても動くので、制御と FMU は別々に試験できる。最後の行の電力は 99.02 W で、上限 100 W の手前。区分は記録の再読みと、PID の Python の計算（手元で実行）。FMU は今回実行していない。
 
 ## 数値例 2: シミュレーション時刻は doStep で進む
 
-記録は 360 行で、`time_s` は 0 から 3590 まで 10 s ずつ増え、3600 s を 360 刻みで進む。どの行の `next_temperature_K` も次の行の `temperature_K` と同じ値。つまり時刻は、呼び出し側が `doStep` を 1 回呼ぶごとにだけ 10 s 進み、計算にかかった時間とは無関係。
+記録は 360 行で、`time_s` は 0 から 3590 まで 10 s ずつ増え、3600 s を 360 刻みで進む。どの行の `next_temperature_K` も次の行の `temperature_K` と同じ値。時刻は、呼び出し側が `doStep` を 1 回呼ぶごとにだけ 10 s 進み、計算にかかった時間とは無関係。
 
 最後の刻みは 3590 s から始まり、3590 + 10 = 3600 s で停止時刻に達する。もう 1 回呼ぶと `time + dt > stop` で `ValueError`。同じ時刻をもう一度呼んでも、直前の通信点と合わないので `ValueError`（FMU は刻みの巻き戻しに対応しない）。
 
@@ -64,14 +64,14 @@
 
 ## 数値例 3: 壁時計に合わせると、遅れが信号の年齢になる
 
-記録は待ちを入れずに走らせたので、3600 s の計算に 1 時間はかかっていない（実際の所要時間は測っていない）。壁時計に合わせて刻みを予定どおりに始めるなら、0 s から 3590 s まで 10 s ごとに始めることになり、全体で 3600 s、つまり 1 時間かかる。
+記録は待ちを入れずに走らせたので、3600 s の計算に 1 時間はかかっていない（実際の所要時間は測っていない）。壁時計に合わせて刻みを予定どおりに始めるなら、0 s から 3590 s まで 10 s ごとに始めることになり、全体で 3600 s（1 時間）かかる。
 
-実行が遅れたときの影響を、`learning.wait_until` に偽の時計を与えて調べた。条件は仮定で、測定ではない。測定は予定の時刻に取り、実行が lag 秒遅れたなら、PID が見る年齢は lag 秒とする。
+実行が遅れたときの影響を、`learning.wait_until` に偽の時計を与えて調べた。条件は仮定で、測定ではない。測定は予定の時刻に取り、実行が lag 秒遅れたなら、年齢は lag 秒とする。
 
 - 1 回の停止: 200 s の刻みが 25 s かかり、ほかは 0 s とする。次の刻みから遅れは 15、5、0 s。15 s は年齢の上限 10 s を超えるので、その 1 刻みだけ PID は 0 W を返す。
-- 遅い計算: 10 s の刻みごとに 12 s かかるとする。遅れは 1 刻みごとに 2 s ずつ増え、60 s の刻みで 12 s になって上限を超える。600 s では 120 s 遅れ、360 刻み全体では 12×360 秒、つまり 1.2 時間かかる。遅れは取り戻せない。
+- 遅い計算: 10 s の刻みごとに 12 s かかるとする。遅れは 1 刻みごとに 2 s 増え、60 s の刻みで 12 s になって上限を超える。600 s では 120 s 遅れ、360 刻み全体では 12×360 秒、つまり 1.2 時間かかる。遅れは取り戻せない。
 
-年齢が 10 s の測定は受け付けて 82.0 W を返し、11 s の測定は 0.0 W を返す（同じ 291.15 K での PID の出力）。区分は合成の条件の Python の計算（手元で実行）で、実際の OS の遅れの測定ではない。
+年齢が 10 s の測定は受け付けて 82.0 W を返し、11 s の測定は 0.0 W（同じ 291.15 K での PID の出力）。区分は合成の条件の Python の計算（手元で実行）で、実際の OS の遅れの測定ではない。
 
 ## 構成図
 
@@ -97,7 +97,7 @@ python3 -m unittest tests.test_controls_learning tests.test_controls_extended -v
 .venv-integration/bin/python src/Python/controls/thermal_closed_loop.py data/cache/thermal-native/ThermalNative.fmu /var/tmp/thermal-native
 ```
 
-1 本目は `data/integration-clock/` に CSV と SVG を作り、記録との一致（360 行、10 s 刻み、PID の再実行）を確かめる。2 本目は `wait_until` と PID の試験。3・4 本目は C 製の熱 FMU を作って閉ループを回す（FMPy が要る。仮想環境は `requirements-fmi.txt`）。結果の区分は、1・2 本目は手元で実行、3・4 本目は今回は未実行で、CI の `fmi` ジョブが同じ試験を回す。実行の記録は 2026-11-06 の `final_K=293.051902 energy_J=354647.194924 max_power_W=99.954053`（[検証記録](../../doc/reports/thermal-closed-loop-validation.md)）。
+1 本目は `data/integration-clock/` に CSV と SVG を作り、記録との一致（360 行、10 s 刻み、PID の再実行）を確かめる。2 本目は `wait_until` と PID の試験。3・4 本目は C 製の熱 FMU を作って閉ループを回す（FMPy が要る。仮想環境は `requirements-fmi.txt`）。結果の区分は、1・2 本目は手元で実行、3・4 本目は今回未実行で、CI の `fmi` ジョブが同じ試験を回す。実行の記録は 2026-11-06 の `final_K=293.051902 energy_J=354647.194924 max_power_W=99.954053`（[検証記録](../../doc/reports/thermal-closed-loop-validation.md)）。
 
 ## 期待結果と図の読み方
 
@@ -124,7 +124,7 @@ SVG は幅 600 px。横軸は 40 px（0 s）から 560 px（3600 s）で、1 刻
 | 対象 | 区分 | 根拠 |
 | --- | --- | --- |
 | C 製熱 FMU と PID の閉ループ（3600 s） | 記録済み（2026-11-06 に実行）。今回は未実行 | [検証記録](../../doc/reports/thermal-closed-loop-validation.md) |
-| OpenModelica 生成の FMU（`ThermalPlant`）の閉ループ | CI で実行（OpenModelica 1.27.2、S016、run 42460560782）。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。CVODE 版の差は入力を切り替えた刻みで一度だけ入り、原因は【未確認】 | `doc/reports/STATUS.md` |
+| OpenModelica 生成の FMU（`ThermalPlant`）の閉ループ | CI で実行（OpenModelica 1.27.2、S016、run 42460560782）。C 製との最大の差は陽的オイラー版 0.0239 K、CVODE 版 0.0127 K。CVODE 版の差は入力を切り替えた刻みで一度だけ入り、1.27.2 では入力の変化で CVODE が初期化し直されないことが原因（手元の実験。制約の節） | `doc/reports/STATUS.md` |
 | 公式 Feedthrough FMU と MockPlant（`fmu_bridge.py`） | 実行した。`FMU=18.0 C output=1.0 mock_plant=19.0 C`。設備 FMU ではない | [検証記録](../../doc/reports/controls-cfd-validation.md) |
 | FC03 の読み値から FMU の変数へ（`adapters.py`） | loopback とモック。Feedthrough は単位属性が未指定で、℃は試験上の仮定 | `tests/test_modbus_fmu_integration.py` |
 | 実機の BACnet・KNX・Modbus、HIL、実時間の保証 | 未実行 | |
@@ -148,10 +148,10 @@ SVG は幅 600 px。横軸は 40 px（0 s）から 560 px（3600 s）で、1 刻
 ## 制約と出典
 
 - 確認日: 2026-12-02。
-- 理想化: 熱 FMU は 1 点の熱容量の 1R1C で、外気 283.15 K と目標 295.15 K は固定。遅れの例の費用（25 s、12 s）は仮定で、測定ではない。測定の年齢は遅れと同じとみなした。
+- 理想化: 熱 FMU は 1 点の熱容量の 1R1C で、外気 283.15 K と目標 295.15 K は固定。遅れの例の費用（25 s、12 s）は仮定で、測定ではない。
 - 数値は `data/thermal-native/thermal_closed_loop.csv`（2026-11-06 の記録、読むだけ）と `src/Python/figures/fig_integration_clock.py` の計算（手元で実行）。
 - 未実行: 今回の FMU のビルドと閉ループ、実際の壁時計での実行、実機、HIL、実時間の期限の保証。
-- 【未確認】: CVODE 版の 0.0127 K の原因（入力を切り替えても積分器を初期化し直していないためと推定）。FMI 2 の仕様の他の節（`fmi2DoStep` の返す状態など）は読んでいない。
+- 手元の実験（2026-12-17）: FMU の同梱ソースを毎回初期化し直す形に書き換えると、差は 0.01272 K から 0.0005831 K に下がった（掘り下げ L3-9）。最新版は【未確認】。FMI 2 の仕様の他の節（`fmi2DoStep` の返す状態など）は読んでいない。
 - [62] [FMI 2.0.5 の Co-Simulation API（`fmi2DoStep`）](https://github.com/modelica/fmi-standard/blob/v2.0.5/docs/4_2_co-simulation_api.adoc)（確認日 2026-12-02 UTC。通信点は呼び出し側が決め、刻みは 0 より大きく、`fmi2DoStep` は各刻みの終わりまで正確に進める。ファイルの本文を取得して確認。この節に壁時計の語は無い）。
 - [63] [time — Time access and conversions（Python 3 文書）](https://docs.python.org/3/library/time.html)（確認日 2026-12-02 UTC。`time.monotonic()` は戻らない時計で、システム時計の更新に影響されず、基準点は未定義で、2 回の差だけが有効。要約モデル経由）。
 
