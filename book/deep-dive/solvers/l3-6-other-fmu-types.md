@@ -131,7 +131,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 ## もっと深く
 
 - 前のページ: [L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)、[L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
-- 準備中: L3-7「マスターアルゴリズムと連成の安定」
+- 次のページ: [L3-7 マスターアルゴリズムと連成の安定](l3-7-master-algorithm.md)
 
 ## 出典
 

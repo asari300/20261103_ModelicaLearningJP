@@ -28,6 +28,8 @@
 | FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 | Rumoca では何を選べるか | [L3-4](l3-4-rumoca-solvers.md) |
 | ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
+| FMU をつなぐ側は何をするか。連成の刻みを大きくすると、なぜ発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
+| CFD・構造・回路・建物のエネルギー計算で、「ソルバー」は何を指すか。OpenFOAM の `ddtSchemes` と `solvers` | [L3-8](l3-8-solver-in-other-cae.md) |
 
 ## 段とページの一覧
 
@@ -69,8 +71,8 @@
 | L3-4 | [Rumoca のソルバー](l3-4-rumoca-solvers.md) | `auto`・`bdf`・`rk-like`、`--dt` の意味、許容誤差、イベントと DAE | あり |
 | L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
 | L3-6 | [他の FMU 形式とソルバー](l3-6-other-fmu-types.md) | ME は取り込み側が積分、FMI 3.0 の CS の追加、SE とスケジューラ | あり |
-| L3-7 | マスターアルゴリズムと連成の安定 | Jacobi と Gauss-Seidel、補間、ロールバック | 準備中 |
-| L3-8 | 他の CAE でのソルバーの役割 | 1D・FEM・CFD・マルチボディ・回路・HIL | 準備中 |
+| L3-7 | [マスターアルゴリズムと連成の安定](l3-7-master-algorithm.md) | Jacobi と Gauss-Seidel、外挿、陽的連成の安定の境目、反復と巻き戻し、代数ループの加速、可変の通信刻み | あり |
+| L3-8 | [他の CAE でのソルバーの役割](l3-8-solver-in-other-cae.md) | Modelica・CFD・構造の動解析・回路・建物のエネルギー計算で「ソルバー」が指すものを 1 枚の表に | あり |
 | L3-9 | 外部のソルバーを借りる | ライブラリ、FMI、連成ソフト、`external "C"` | 準備中 |
 
 ## この資料の数値

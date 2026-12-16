@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 180 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 16 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 130 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 195 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 18 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 133 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 331 | 27 |
+| 合計 | | 351 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 329 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 349 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]・[540]〜[559]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[539]・[560] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -481,3 +481,28 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [531] https://coin-or.github.io/Ipopt/OPTIONS.html — Ipopt 文書: Ipopt Options（`bound_relax_factor`・`mu_strategy`。掘り下げ最適化 L2-2） 〔本文、2026-12-16〕
 [532] https://doi.org/10.1007/s101070100244 — Fletcher・Leyffer（2002）Nonlinear programming without a penalty function（Math. Programming 91。書誌のみ。掘り下げ最適化 L2-2） 〔要旨、2026-12-16〕
 [533] https://doi.org/10.1137/S0036144504446096 — Gill・Murray・Saunders（2005）SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization（SIAM Review 47。書誌のみ。掘り下げ最適化 L2-2） 〔要旨、2026-12-16〕
+
+### 掘り下げ資料で足した出典（ソルバー L3-7・L3-8、S139）
+
+`book/deep-dive/solvers/` の L3-7・L3-8 が引く（[132]・[175]・[368]・[369] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。文書・ソースは `curl -sL` で原文を取得して読んだ（`本文`）。総説と ngspice のマニュアルは PDF を文字に抽出して該当箇所だけ読み、図表を見ていないので `一部`。原典は Crossref の API で書誌だけ確かめた（`要旨`）。[541] は [141] と同じ文書。OMSimulator の文書は開発版（master、v3.0.0.post258-g26336ef）で、固定した版ではない。
+
+[540] https://arxiv.org/pdf/1702.00686 — Gomes ほか, Co-simulation: State of the Art（arXiv 版 PDF）（掘り下げL3-7） 〔一部、2026-12-17〕
+[541] https://precice.org/docs/configuration/basics/coupling/ — preCICE 文書: Coupling scheme configuration（141 番と同じ文書）（掘り下げL3-7） 〔本文、2026-12-17〕
+[542] https://precice.org/docs/couple-your-code/step-by-step/implicit-coupling/ — preCICE 文書: Step 6 – Implicit coupling（掘り下げL3-7） 〔本文、2026-12-17〕
+[543] https://precice.org/docs/configuration/basics/acceleration/ — preCICE 文書: Acceleration configuration（掘り下げL3-7） 〔本文、2026-12-17〕
+[544] https://precice.org/docs/couple-your-code/advanced/waveform/ — preCICE 文書: Waveform iteration for time interpolation of coupling data（掘り下げL3-7） 〔本文、2026-12-17〕
+[545] https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/ssp/simulation.py — FMPy v0.3.26 src/fmpy/ssp/simulation.py（掘り下げL3-7） 〔本文、2026-12-17〕
+[546] https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulator.html — OMSimulator 文書（master）: OMSimulator（コマンドラインのフラグ）（掘り下げL3-7） 〔本文、2026-12-17〕
+[547] https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html — OMSimulator 文書（master）: OMSimulatorLib（API）（掘り下げL3-7） 〔本文、2026-12-17〕
+[548] https://doc.cfd.direct/openfoam/user-guide-v12/fvschemes — OpenFOAM v12 ユーザーガイド: fvSchemes（掘り下げL3-8） 〔本文、2026-12-17〕
+[549] https://doc.cfd.direct/openfoam/user-guide-v12/fvsolution — OpenFOAM v12 ユーザーガイド: fvSolution（掘り下げL3-8） 〔本文、2026-12-17〕
+[550] https://doc.cfd.direct/openfoam/user-guide-v12/controldict — OpenFOAM v12 ユーザーガイド: controlDict（掘り下げL3-8） 〔本文、2026-12-17〕
+[551] https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/Newmark.html — OpenSees 文書: Newmark Integrator（掘り下げL3-8） 〔本文、2026-12-17〕
+[552] https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/CentralDifference.html — OpenSees 文書: CentralDifference Integrator（掘り下げL3-8） 〔本文、2026-12-17〕
+[553] https://ngspice.sourceforge.io/docs/ngspice-manual.pdf — Ngspice User’s Manual（Version 47+ 開発版、2026-11-15）（掘り下げL3-8） 〔一部、2026-12-17〕
+[554] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/summary-of-time-marching-solution.html — EnergyPlus Engineering Reference 26.2: Summary of Time-marching Solution（掘り下げL3-8） 〔本文、2026-12-17〕
+[555] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-through-the-walls.html — EnergyPlus Engineering Reference 26.2: Conduction Through The Walls（掘り下げL3-8） 〔本文、2026-12-17〕
+[556] https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/conduction-finite-difference-solution.html — EnergyPlus Engineering Reference 26.2: Conduction Finite Difference Solution（掘り下げL3-8） 〔本文、2026-12-17〕
+[557] https://doi.org/10.1016/0021-9991%2886%2990099-9 — Issa（1986）Solution of the implicitly discretised fluid flow equations by operator-splitting（J. Comput. Phys. 62）（掘り下げL3-8） 〔要旨、2026-12-17〕
+[558] https://doi.org/10.1109/tcs.1975.1084079 — Ho・Ruehli・Brennan（1975）The modified nodal approach to network analysis（IEEE Trans. Circuits Syst. 22）（掘り下げL3-8） 〔要旨、2026-12-17〕
+[559] https://doi.org/10.1016/0017-9310%2872%2990054-3 — Patankar・Spalding（1972）A calculation procedure for heat, mass and momentum transfer in three-dimensional parabolic flows（Int. J. Heat Mass Transfer 15）（掘り下げL3-8） 〔要旨、2026-12-17〕
