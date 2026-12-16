@@ -22,8 +22,8 @@
 | DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、[L2-4 多段法](l2-4-multistep.md)（BDF と Adams、次数）、L2-8（準備中） |
 | 不連続（イベント）や代数ループがあると、ソルバーに何が起きるか | [L1-7 DAE とイベントの入口](l1-7-dae-events.md) |
 | 陰解法は 1 歩の中で何を解いているか。Newton 法・Jacobian とは | [L2-5 陰解法の中身](l2-5-implicit-newton.md) |
-| OpenModelica の `-s` に何を指定できるか | L3-1（準備中） |
-| FMU の中のソルバーは誰が決めるか | L3-5（準備中） |
+| OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
+| FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 
 ## 段とページの一覧
 
@@ -59,11 +59,11 @@
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L3-1 | OpenModelica のソルバー | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | 準備中 |
+| L3-1 | [OpenModelica のソルバー](l3-1-openmodelica-solvers.md) | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | あり |
 | L3-2 | 他の Modelica ツールと商用ツール | 公式の言い方だけを並べる | 準備中 |
 | L3-3 | Python・Julia・C/Fortran のライブラリ | SciPy、SUNDIALS、ODEPACK、DifferentialEquations.jl | 準備中 |
 | L3-4 | Rumoca のソルバー | `auto`・`bdf`・`rk-like`、`--dt` の意味 | 準備中 |
-| L3-5 | FMU Co-Simulation に同梱するソルバー | FMU の中の積分法、能力フラグ | 準備中 |
+| L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
 | L3-6 | 他の FMU 形式での利用 | ME は取り込み側が積分、SE とクロック | 準備中 |
 | L3-7 | マスターアルゴリズムと連成の安定 | Jacobi と Gauss-Seidel、補間、ロールバック | 準備中 |
 | L3-8 | 他の CAE でのソルバーの役割 | 1D・FEM・CFD・マルチボディ・回路・HIL | 準備中 |

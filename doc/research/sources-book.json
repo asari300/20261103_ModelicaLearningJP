@@ -5507,6 +5507,216 @@
       "read_level": "body",
       "checked_on": "2026-12-16",
       "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 368,
+      "title": "FMI 2.0.5 Co-Simulation API（4_2_co-simulation_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "fmi2DoStep が通信点 tc+h までちょうど積分すること、fmi2Discard 後に fmi2GetFMUstate・fmi2SetFMUstate で戻して刻みを縮める手順。節番号は adoc の見出しの並びから数えた（公式 HTML の目次では確かめていない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 369,
+      "title": "FMI 3.0.2 Co-Simulation API（4_2_co-simulation_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "固定刻みの内部ソルバーは通信点にちょうど着けないことがあり、lastSuccessfulTime が期待とずれてよいという例示（4.2.1 Step Mode）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 370,
+      "title": "FMI 3.0.2 Co-Simulation スキーマ（4_4_co-simulation_schema.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_4_co-simulation_schema.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CS の属性 fixedInternalStepSize（取り込む側はその整数倍を使う）、providesIntermediateUpdate、mightReturnEarlyFromDoStep、hasEventMode など。canGetAndSetFMUState は共通の属性で CS の表にない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 371,
+      "title": "OpenModelica v1.27.2 cvode_solver.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "363・367 行の strcmp の条件（-cvodeLinearMultistepMethod の値と選ばれる方法が逆）、573〜577 行の rtol = tolerance、atol = tolerance × max(|nominal|, 1e-32)、cvode_solver_fmi_step（CVodeSetStopTime、CV_NORMAL）。書き出した FMU が同梱するソースの同じ行と一致した。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 372,
+      "title": "OpenModelica v1.27.2 fmu2_model_interface.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "fmi2DoStep の Euler（2337〜2341 行）、CVODE を持たない FMU が CVODE を選ぶと fmi2Fatal（2353 行）、fmi2SetupExperiment の tolerance が comp->tolerance に保存されゼロ交差にだけ使われること（854・855・874 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 373,
+      "title": "OpenModelica v1.27.2 fmu_read_flags.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu_read_flags.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "_flags.json の読み取りが s の鍵（FMU_FLAG_SOLVER、133 行）にだけ働くこと。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 374,
+      "title": "SUNDIALS v7.9.0 LICENSE",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/LICENSE",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BSD 3-Clause のライセンス文。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 375,
+      "title": "SUNDIALS v5.4.0 LICENSE",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v5.4.0/LICENSE",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BSD 3-Clause のライセンス文。書き出した CVODE の FMU が同梱する版（sundials_config.h の SUNDIALS_VERSION 5.4.0）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 376,
+      "title": "OpenModelica 利用者の手引き 1.22 Simulation Flags",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "-s の値に heun・impeuler・trapezoid などがあること（1.27.2 の実行体の一覧にはない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 377,
+      "title": "FMPy v0.3.26 src/fmpy/simulation.py",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/simulation.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CS の通信刻みが output_interval であること、relative_tolerance が fmi2SetupExperiment へ渡されること。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
     }
   ],
   "existing_numbers_rechecked": [

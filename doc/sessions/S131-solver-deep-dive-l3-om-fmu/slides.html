@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S131 ソルバーの掘り下げ資料 L3-1・L3-5 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S131 ソルバーの掘り下げ資料 L3-1・L3-5">
+
+<section class="slide" id="S01">
+  <span class="tag">S131 · 2026-12-16 · ソルバーの教材</span>
+  <h1>OpenModelica と FMU の中のソルバー</h1>
+  <p class="lead">L3-1「OpenModelica のソルバー」と L3-5「FMU Co-Simulation に同梱するソルバー」を足した</p>
+  <div class="big">数字は手元の omc 1.27.2 と FMPy を<b>実行した結果</b>。CI では<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li><code>-s</code> の 10 個の値を、RC・Stiff2・RoomControl で動かして比べる（L3-1）</li>
+    <li>非推奨の 4 つが、動いたか、警告が出たか、動かなかったかを記録する</li>
+    <li>書き出した FMU の能力フラグ・同梱物・許容誤差を読み、通信刻みを振る（L3-5）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>omc を呼ぶ所</td><td><code>refresh_solver_om.py</code> の 1 本</td><td>core の CI は omc を持たない</td></tr>
+    <tr><td>core の試験</td><td>CSV の形と前提だけ。SKIP なし</td><td>実行の成功を試験で代用しない</td></tr>
+    <tr><td>FMU</td><td>一時フォルダに書き出し、コミットしない</td><td>生成物の規則</td></tr>
+    <tr><td>21 章の【未確認】</td><td>L3-5 で解いた。章の本文は触らない</td><td>章は持ち分の外</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">omc と FMPy</text>
+    <line class="svg-line" x1="250" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">data/solver-om</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">2 ページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の数字</span>
+  <h1>実行した結果（手元、2026-12-16）</h1>
+  <table>
+    <tr><th>実験</th><th>結果</th></tr>
+    <tr><td>RC の dassl の最大差</td><td>2.719e-06（CI の記録 2.7e-6 と一致）</td></tr>
+    <tr><td>Stiff2 の euler</td><td>成功と表示して nan（5000 区間なら安定）</td></tr>
+    <tr><td>非推奨の symSolver</td><td>--symSolver なしで Integrator failed</td></tr>
+    <tr><td>FMU の通信刻み 10 s</td><td>Euler 0.9601 K、CVODE 5.793e-4 K、C 製 5.684e-14 K</td></tr>
+    <tr><td>CVODE の FMU の許容誤差</td><td>書き出し時の 1e-6。FMPy の値は効かない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Modelica/solver-experiments/refresh_solver_om.py
+python3 scripts/build_figures.py --check
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">463</span><span class="l">core PASS（SKIP 0）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li><code>-ls</code>・<code>-nls</code> の実行（X10）、21 章の【未確認】の書き直し</li>
+    <li>CI の <code>openmodelica</code> ジョブに再実行と CSV の照合を足すか（候補）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

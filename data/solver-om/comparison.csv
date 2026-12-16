@@ -1,0 +1,12 @@
+item,record,local,result
+"RC dassl 1e-6 vs analytic (CI, S012)",2.7e-6,2.719e-06,agree
+RoomControl dassl tolerance 1e-4 (S112),0.02466,0.02466,agree
+RoomControl dassl tolerance 1e-6 (S112),0.0122,0.0122,agree
+RoomControl dassl tolerance 1e-8 (S112),0.0007213,0.0007213,agree
+RoomControl dassl tolerance 1e-10 (S112),5.205e-06,5.205e-06,agree
+RoomControl cvode tolerance 1e-6 (S112),0.04011,0.04011,agree
+RoomControl ida tolerance 1e-6 (S112),0.01219,0.01219,agree
+"ThermalPlant FMU 10 s (CI, run 42459071712)",0.96,0.9601,agree
+"ThermalPlant FMU 1 s (CI, run 42459071712)",0.0924,0.09235,agree
+"ThermalPlantCVODE FMU 10 s (CI, run 42459651986)",5.79e-4,0.0005793,agree
+"RoomControl dassl switches (CI, S012)",127,127,agree

@@ -1,0 +1,3 @@
+fmu,flags_json,result,max_error_K_at_10s
+ThermalPlantCVODE,"{""s"":""euler""}",ran,0.9601
+ThermalPlant,"{""s"":""cvode""}",failed (FMICallException: fatal),

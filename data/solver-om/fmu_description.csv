@@ -1,0 +1,77 @@
+fmu,key,value
+ThermalPlant,fmiVersion,2.0
+ThermalPlant,generationTool,OpenModelica Compiler OpenModelica 1.27.2
+ThermalPlant,CoSimulation.modelIdentifier,ThermalPlant
+ThermalPlant,CoSimulation.needsExecutionTool,false
+ThermalPlant,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlant,CoSimulation.canInterpolateInputs,true
+ThermalPlant,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlant,CoSimulation.canRunAsynchronuously,false
+ThermalPlant,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlant,CoSimulation.canNotUseMemoryManagementFunctions,false
+ThermalPlant,CoSimulation.canGetAndSetFMUstate,false
+ThermalPlant,CoSimulation.canSerializeFMUstate,false
+ThermalPlant,CoSimulation.providesDirectionalDerivative,false
+ThermalPlant,DefaultExperiment.startTime,0.0
+ThermalPlant,DefaultExperiment.stopTime,1.0
+ThermalPlant,DefaultExperiment.tolerance,1e-6
+ThermalPlant,DefaultExperiment.stepSize,0.002
+ThermalPlant,SourceFiles.count,113
+ThermalPlant,binaries,linux64/ThermalPlant.so
+ThermalPlant,resources.flags_json,(none)
+ThermalPlant,sources.sundials_version,(none)
+ThermalPlant,sources.cvode_solver_c,no
+ThermalPlant,sources.init_fmu_tolerance,1e-6
+ThermalPlant,sources.read_flags_acted_keys,1
+ThermalPlantCVODE,fmiVersion,2.0
+ThermalPlantCVODE,generationTool,OpenModelica Compiler OpenModelica 1.27.2
+ThermalPlantCVODE,CoSimulation.modelIdentifier,ThermalPlantCVODE
+ThermalPlantCVODE,CoSimulation.needsExecutionTool,false
+ThermalPlantCVODE,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlantCVODE,CoSimulation.canInterpolateInputs,true
+ThermalPlantCVODE,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlantCVODE,CoSimulation.canRunAsynchronuously,false
+ThermalPlantCVODE,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantCVODE,CoSimulation.canNotUseMemoryManagementFunctions,false
+ThermalPlantCVODE,CoSimulation.canGetAndSetFMUstate,false
+ThermalPlantCVODE,CoSimulation.canSerializeFMUstate,false
+ThermalPlantCVODE,CoSimulation.providesDirectionalDerivative,false
+ThermalPlantCVODE,DefaultExperiment.startTime,0.0
+ThermalPlantCVODE,DefaultExperiment.stopTime,1.0
+ThermalPlantCVODE,DefaultExperiment.tolerance,1e-6
+ThermalPlantCVODE,DefaultExperiment.stepSize,0.002
+ThermalPlantCVODE,SourceFiles.count,115
+ThermalPlantCVODE,binaries,linux64/ThermalPlantCVODE.so linux64/libsundials_cvode.so.5 linux64/libsundials_cvode.so.5.4.0 linux64/libsundials_nvecserial.so.5 linux64/libsundials_nvecserial.so.5.4.0
+ThermalPlantCVODE,resources.flags_json,"{ ""s"" : ""cvode"" }"
+ThermalPlantCVODE,sources.sundials_version,5.4.0
+ThermalPlantCVODE,sources.cvode_solver_c,yes
+ThermalPlantCVODE,sources.init_fmu_tolerance,1e-6
+ThermalPlantCVODE,sources.read_flags_acted_keys,1
+ThermalPlantTightCVODE,fmiVersion,2.0
+ThermalPlantTightCVODE,generationTool,OpenModelica Compiler OpenModelica 1.27.2
+ThermalPlantTightCVODE,CoSimulation.modelIdentifier,ThermalPlantTightCVODE
+ThermalPlantTightCVODE,CoSimulation.needsExecutionTool,false
+ThermalPlantTightCVODE,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlantTightCVODE,CoSimulation.canInterpolateInputs,true
+ThermalPlantTightCVODE,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlantTightCVODE,CoSimulation.canRunAsynchronuously,false
+ThermalPlantTightCVODE,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantTightCVODE,CoSimulation.canNotUseMemoryManagementFunctions,false
+ThermalPlantTightCVODE,CoSimulation.canGetAndSetFMUstate,false
+ThermalPlantTightCVODE,CoSimulation.canSerializeFMUstate,false
+ThermalPlantTightCVODE,CoSimulation.providesDirectionalDerivative,false
+ThermalPlantTightCVODE,DefaultExperiment.startTime,0.0
+ThermalPlantTightCVODE,DefaultExperiment.stopTime,600.0
+ThermalPlantTightCVODE,DefaultExperiment.tolerance,1e-10
+ThermalPlantTightCVODE,DefaultExperiment.stepSize,1.2
+ThermalPlantTightCVODE,SourceFiles.count,115
+ThermalPlantTightCVODE,binaries,linux64/ThermalPlantTightCVODE.so linux64/libsundials_cvode.so.5 linux64/libsundials_cvode.so.5.4.0 linux64/libsundials_nvecserial.so.5 linux64/libsundials_nvecserial.so.5.4.0
+ThermalPlantTightCVODE,resources.flags_json,"{ ""s"" : ""cvode"" }"
+ThermalPlantTightCVODE,sources.sundials_version,5.4.0
+ThermalPlantTightCVODE,sources.cvode_solver_c,yes
+ThermalPlantTightCVODE,sources.init_fmu_tolerance,1e-10
+ThermalPlantTightCVODE,sources.read_flags_acted_keys,1
+ThermalNative,fmiVersion,2.0
+ThermalNative,generationTool,independent C educational implementation
+ThermalNative,CoSimulation.modelIdentifier,ThermalNative
+ThermalNative,CoSimulation.canHandleVariableCommunicationStepSize,true
