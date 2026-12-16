@@ -7,11 +7,13 @@
 - `apt-get install` は scripts/apt-install.sh を通す（取得に時間の上限を付けてやり直す。S041）。やり直しの合計時間はジョブの timeout-minutes に収まる。
 - scripts/apt-install.sh の動き（S043）は、偽の sudo・timeout・apt-get を PATH に置いて確かめる（実際の apt とミラーでは回していない）。
 - ESI の deb のキャッシュが当たったら、SHA-256 の一覧と照合して配布元に接続せず入れる（S134）。一覧が無い・合わないときの落ち先、一覧と ESI_DEB_MIN・ファイル名の整合、stale が接続できなくても落ちないこと。
+- どの試験の群もどこかのジョブで回る。core を回すのは core ジョブだけで、ほかのジョブは `validate_all.py --no-core` で自分の群だけを回す（S148）。
 - ESI の deb のキャッシュと失敗時の診断（S060）: precice-openfoam の step の順（戻す → 入れる → 保存）、キーに版が入ること、actions の固定の流儀、scripts/esi-deb-cache.sh の動き（偽の archives・partial で。実際の apt・キャッシュでは回していない）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
 """
 import gzip
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -104,6 +106,55 @@ def job_steps(name):
     text = CI.read_text(encoding='utf-8')
     body = re.search(rf'^  {name}:\n(.*?)(?=^  [a-z][a-z-]*:\n|\Z)', text.split('\njobs:\n', 1)[1], re.M | re.S).group(1)
     return body, re.split(r'^      - ', body, flags=re.M)[1:]
+
+
+GROUPS_JSON = CI.parents[2] / 'tests/validation_groups.json'
+OPTIONAL_FLAGS = ('fmi', 'ssp', 'protocols', 'lang', 'site')
+
+
+def validate_all_calls(text):
+    """ジョブ名 -> そのジョブの validate_all の呼び出し（コメント行を除く各行の、validate_all.py|sh より後ろ）。"""
+    out = {}
+    jobs = re.split(r'^  ([a-z][a-z-]*):\n', text.split('\njobs:\n', 1)[1], flags=re.M)[1:]
+    for name, body in zip(jobs[::2], jobs[1::2]):
+        out[name] = [m for line in body.splitlines() if not line.lstrip().startswith('#') for m in re.findall(r'validate_all\.(?:py|sh)(.*)', line)]
+    return out
+
+
+def covered_groups(text, groups):
+    """ci.yml のどこかのジョブで回る群の名前。旗（--fmi など）か、群の試験ファイルをすべて run に書いた形（lang・site のジョブ）。"""
+    calls = [c for cs in validate_all_calls(text).values() for c in cs]
+    runs = '\n'.join(l for l in text.splitlines() if not l.lstrip().startswith('#'))
+    covered = {'core'} if any('--no-core' not in c for c in calls) else set()
+    for g in OPTIONAL_FLAGS:
+        if any(f'--{g}' in c for c in calls) or (groups[g] and all(f in runs for f in groups[g])):
+            covered.add(g)
+    return covered
+
+
+class CiCoversEveryTestGroup(unittest.TestCase):
+    def setUp(self):
+        self.groups = json.loads(GROUPS_JSON.read_text(encoding='utf-8'))
+        self.text = CI.read_text(encoding='utf-8')
+
+    def test_every_group_runs_in_some_job(self):
+        self.assertEqual(covered_groups(self.text, self.groups), {'core', *OPTIONAL_FLAGS})
+        self.assertEqual(set(self.groups), {'core', *OPTIONAL_FLAGS})          # 群が増えたら、ここと validate_all.py と ci.yml に足す
+
+    def test_the_browser_suite_runs_in_some_job(self):
+        self.assertTrue(any('--browser' in c for cs in validate_all_calls(self.text).values() for c in cs))
+
+    def test_only_the_core_job_runs_core(self):
+        calls = validate_all_calls(self.text)
+        self.assertEqual([j for j, cs in calls.items() if any('--no-core' not in c for c in cs)], ['core'])
+        self.assertEqual(sorted(j for j, cs in calls.items() if cs and any('--no-core' in c for c in cs)), ['browser', 'fmi', 'protocols'])
+
+    def test_detects_a_group_that_no_job_runs(self):
+        groups = {'core': ['test_a.py'], 'fmi': ['test_f.py'], 'ssp': ['test_s.py'], 'protocols': ['test_p.py'], 'lang': ['test_l.py'], 'site': ['test_site.py']}
+        ci = 'x\njobs:\n  core:\n    steps:\n      - run: sh scripts/validate_all.sh\n  fmi:\n    steps:\n      - run: py scripts/validate_all.py --no-core --fmi\n  lang:\n    steps:\n      - run: python3 -m unittest tests/test_l.py\n'
+        self.assertEqual(covered_groups(ci, groups), {'core', 'fmi', 'lang'})
+        self.assertEqual(covered_groups(ci.replace('sh scripts/validate_all.sh', 'echo'), groups), {'fmi', 'lang'})   # --no-core しか無ければ core は回らない
+        self.assertEqual(covered_groups(ci.replace('--fmi', '').replace('tests/test_l.py', 'tests/x.py'), groups), {'core'})
 
 
 class EsiDebCache(unittest.TestCase):

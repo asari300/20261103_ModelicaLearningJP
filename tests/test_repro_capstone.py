@@ -46,6 +46,23 @@ class ReproducibilityTest(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             self.assertIn('FMI: PASS=1 FAIL=0 SKIP=0', p.stdout)
 
+    def test_no_core_runs_only_the_requested_group_and_alone_is_rejected(self):
+        # S148: CI の fmi・protocols・browser ジョブは core を回し直さない（core は core ジョブ）
+        with tempfile.TemporaryDirectory() as tmp:
+            tests = Path(tmp)
+            (tests / 'validation_groups.json').write_text('{"core": ["test_core.py"], "fmi": ["test_extra.py"], "ssp": [], "protocols": []}')
+            (tests / 'test_core.py').write_text('raise RuntimeError("core must not be imported")\n')
+            (tests / 'test_extra.py').write_text('import unittest\nclass Optional(unittest.TestCase):\n def test_optional(self): pass\n')
+            run = lambda *a: subprocess.run([sys.executable, str(ROOT / 'scripts/validate_all.py'), *a], env={**os.environ, 'TESTS_DIR': str(tests)}, capture_output=True, text=True)
+            p = run('--no-core', '--fmi')
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn('CORE: NOT RUN (--no-core', p.stdout)
+            self.assertIn('FMI: PASS=1 FAIL=0 SKIP=0', p.stdout)
+            self.assertNotIn('core must not be imported', p.stdout + p.stderr)
+            p = run('--no-core')
+            self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+            self.assertNotIn('CORE:', p.stdout)
+
     def test_capstone_cli_writes_deterministic_physical_results(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
