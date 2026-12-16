@@ -20,7 +20,7 @@
 | 対応ツール | `supported_tools` | 動かせると書かれた処理系 | 動く処理系が分からない |
 | 実行状況 | カタログに無い | 本リポジトリの CI で動かしたか | 「未実行」と書く |
 
-最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。CI で実行したのは 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.1.0 を読む教材のモデルである。「実行していないライブラリについて動く」とは書かず、配布元の記述として書く。
+最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.1.0 を読む教材のモデルである。欄は S118 時点で未更新（下の注）。実行していないライブラリは「動く」と書かず、配布元の記述として書く。
 
 ## 式の導出と単位の確認
 
@@ -61,7 +61,7 @@
 | VCLib（X-HD） | 冷凍 ヒートポンプ | 未確認 | 未確認 | 未確認 | 未実行 |
 | VCLibPy | 冷凍 ヒートポンプ 物性 | BSD-3-Clause（README記載） | 未確認 | 未確認 | 未実行 |
 
-Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、S107 で例を 1 つずつ手元で実行し、CI のジョブを足した（CI の run は未確認で、表は catalog の値のまま）。
+Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。
 
 ## 比較表 2: 周辺分野の 9 件
 
@@ -79,7 +79,7 @@ Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.
 | ModelicaGym | 制御 最適化 強化学習 FMI | 未確認 | 未確認 | 未確認 | 未実行 |
 | CEA HTSE | 水素 電解 熱 電気 | 未確認 | 未確認 | 未確認 | 未実行 |
 
-CI で実行したのは Buildings と MSL の 2 件で、13 件は未実行である。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。
+この表の欄で CI 実行は Buildings と MSL の 2 件、13 件は未実行である。Chemical・PowerSystems・OMChemSim・VirtualFCS も同じジョブが実行して成功した。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。
 
 ## 空欄の読み方: 配布元に記述が無いのか、確かめていないのか
 
@@ -92,7 +92,7 @@ CI で実行したのは Buildings と MSL の 2 件で、13 件は未実行で�
 | ModelicaGym | ライセンスの記述なし。ツールは Dymola と JModelica を挙げる [122] | ライセンスは記述なし、ツールは未記入 |
 | CEA HTSE | modified BSD 3-clause と書く。版の番号はない [123] | カタログがまだ確かめていない |
 
-ClaRa と VCLib は [14](14-clara.md) と [15](15-vclib.md) が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のままである。カタログは変えていない。したがって表を使うときは、空欄の件を配布元で確かめる手順が要る。
+ClaRa と VCLib は [14](14-clara.md) と [15](15-vclib.md) が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のまま（カタログは変えていない）。表を使うときは、空欄の件を配布元で確かめる。
 
 ## 構成図
 
@@ -107,7 +107,7 @@ flowchart LR
   Ok -->|いいえ| Axes
 ```
 
-左から右は選定の手順で、データの流れではない。例として、冷媒の定常設計は VCLibPy で候補を絞り、切替時の追従は VCLib の動的モデルを検討し、複数建物の配管と室温は AixLib と Buildings も比べる。ただし Python と Modelica の結合の可否は別に検証が要る。
+左から右は選定の手順で、データの流れではない。例として、冷媒の定常設計は VCLibPy で候補を絞り、切替時の追従は VCLib の動的モデルを検討し、複数建物の配管と室温は AixLib と Buildings も比べる。Python と Modelica の結合の可否は別に検証する。
 
 ## 実行
 
@@ -123,7 +123,7 @@ python3 scripts/build_catalog.py search VCLibPy
 
 ![15 件のライブラリの、カタログに値がある欄と CI での実行の行列](../../data/catalog-matrix/matrix.svg)
 
-行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15 になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。表は CSV（`catalog_matrix.csv`）でも並べ替えられる。結果の区分はカタログの集計（手元で実行）で、各ライブラリの動作は未確認である。
+行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15（欄は未更新）になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。結果の区分はカタログの集計（手元で実行）。
 
 ## よくある誤りと切り分け
 
@@ -140,7 +140,7 @@ python3 scripts/build_catalog.py search VCLibPy
 
 ## まとめと次の章
 
-- 15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。CI で動かしたのは Buildings の SimpleHouse と MSL の 2 件だけ。
+- 15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。表の CI 欄は Buildings の SimpleHouse と MSL の 2 件で未更新。
 - 空欄は空欄のまま読む。理由は、配布元に記述が無い場合と、まだ確かめていない場合がある。
 - 計算の手間は `N_runs × t_run`。記録のある `t_run` は SimpleHouse の 12 s だけで、残りは 1 回測ってから見積もる。
 
@@ -149,9 +149,9 @@ python3 scripts/build_catalog.py search VCLibPy
 ## 制約と出典
 
 - 確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。
-- カタログは調査地図で網羅ではない。BuildingSystems と IDEAS の項が無い（[12](12-ibpsa.md) が扱う）。
+- カタログに BuildingSystems と IDEAS の項が無い（[12](12-ibpsa.md) が扱う）。
 - 【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、`t_run` の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。
-- CI の実行は Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（`src/Modelica/verify.mos`）だけ。
+- 表の CI 欄が数えるのは Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（`verify.mos`）だけ。
 - [120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md
 - [121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md
 - [122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md

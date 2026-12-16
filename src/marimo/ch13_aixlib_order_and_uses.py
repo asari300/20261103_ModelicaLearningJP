@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は、AixLib の package.mo・README・ThermalZones/ReducedOrder/RC のファイルと OpenModelica の試験ページを読んだ結果（配布元のファイルは取得し、要約を経由して読んだ、要旨のみ。試験ページは表を直接読んだ）と、11 章・10 章と同じ配管・1R1C の Python の算術。AixLib・SDF・Modelica_DeviceDrivers は手元にも CI にも無く、動かせるモデルは無い。新しい .mo は足していない
+# no-mo: この章の対象は、AixLib の package.mo・README・ThermalZones/ReducedOrder/RC のファイルと OpenModelica の試験ページを読んだ結果（配布元のファイルは取得し、要約を経由して読んだ、要旨のみ。試験ページは表を直接読んだ）と、11 章・10 章と同じ配管・1R1C の Python の算術。AixLib の例 1 つは手元と CI の ibpsa-aixlib ジョブで実行した（SDF・Modelica_DeviceDrivers は入れていない）。この notebook から動かせるモデルは無い。新しい .mo は足していない
 
 
 @app.cell(hide_code=True)

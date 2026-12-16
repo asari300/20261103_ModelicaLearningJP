@@ -88,7 +88,7 @@ python3 scripts/build_catalog.py search 化学
 
 行は分野の語（英字の名前。先頭が熱 heat、流体 fluid、制御 control）、列は件数 n と 5 欄で、各セルは「埋まっている件数 / n」である。塗りの四角は全件が埋まり、薄い四角は一部、破線の空の四角は 1 件も埋まっていない。右端の塗りの丸が主軸の語である。
 
-熱と流体は、どの欄も破線で、0/10 と 0/5 になる。制御だけが 4/15 で、ライセンス・ツール・依存・FMI の根拠に 1 件ずつ入る。語ごとの数の合計は 49 で、9 件の 13 欄とは一致しない。複数の語をもつ件は語の数だけ数えるからである。結果の区分はカタログの集計（手元で実行）。MSL 以外は未実行。
+熱と流体は、どの欄も破線で、0/10 と 0/5 になる。制御だけが 4/15 で、ライセンス・ツール・依存・FMI の根拠に 1 件ずつ入る。語ごとの数の合計は 49 で、9 件の 13 欄とは一致しない。結果の区分はカタログの集計（手元で実行）。CI 欄は MSL 以外が未実行（未更新）。
 
 ## 空白の読み方: 5 欄とも空の 3 件
 
@@ -104,7 +104,7 @@ python3 scripts/build_catalog.py search 化学
 
 ## 分野ごとの候補: 何を扱い、何に注意するか
 
-各 README の宣言はこの環境での動作の実証ではない。
+README の宣言は動作の実証ではない。
 
 - 電力: PowerSystems は AC/DC と可変周波数の系統モデルで、v2.0.0 は MSL 4.0.0 を宣言する [23]。
 - 水素: VirtualFCS は燃料電池・電解槽・蓄電池を扱う。実行環境の制約を確認する [26]。
@@ -112,7 +112,7 @@ python3 scripts/build_catalog.py search 化学
 - 車両: VDCWorkbench は CC BY-NC-ND 4.0 なので、商用・改変物の条件に注意する [24]。
 - 強化学習: ModelicaGym は Python の FMU/Gym 接続ツールで、Modelica ライブラリとは区別する [27]。
 
-| 候補（配布元の版） | 手元で実行（OpenModelica 1.27.2、行に日付がなければ 2026-12-09。CI の run は未確認で、カタログの「CI での実行」の列は未更新。[手順と結果](../../src/Modelica/external/README.md)） |
+| 候補（配布元の版） | 手元で実行（OpenModelica 1.27.2、行に日付がなければ 2026-12-09。OMChemSim・VirtualFCS・Chemical・PowerSystems は CI の `ibpsa-aixlib` ジョブが同じ検査を回して成功（run 48416949005）。ClaRa は CI 未実行。カタログと表の「CI での実行」の欄は S118 時点で未更新。[手順と結果](../../src/Modelica/external/README.md)） |
 | --- | --- |
 | Chemical v2.0.0（BSD 3-Clause） | `Examples.HeatingOfWater`（水 1 kg に 4180 W を 1 s）。264 式・264 変数で `checkModel` と `simulate` が通り、1 s の上昇は 1.0000 K、暗黙の比熱は 4179.8 J/(kg K)（MSL の 4184 の 0.5 % 以内）。初期化で t = 0 に範囲外の assertion 警告が 2 件出る |
 | PowerSystems v2.0.0（Modelica License 2.0） | `Examples.Introductory.Units`（408 V・20 Ω の三相抵抗負荷を SI と pu で 2 つ）。208 式・208 変数で通り、P = V²/R = 8323.2 W、I = 20.4 A、pu と SI の一致、50 Hz の回転が許容幅内 |
@@ -144,10 +144,10 @@ python3 scripts/build_catalog.py search 化学
 
 ## 制約と出典
 
-- 確認日: [150]〜[154] は 2026-12-02 UTC に MSL v4.0.0 のファイルの全文を取得した（v4.1.0 の同じファイルは 2026-12-03 UTC に比べた。差は `Fluid/Interfaces.mo` の別のクラスの 1 行と、`Blocks/Interfaces.mo` の文書の URL の 1 行だけ）。[6]・[7]・[23]〜[27] とカタログの欄の確認日は 2026-11-05 UTC（読み取りは要旨のみ）。16 章が取り直した [120]〜[123] は、番号でなく 16 章へのリンクで引いた。
-- カタログは調査地図で、網羅した一覧でも動作の保証でもない。コネクタを書く欄は無い。
-- 【未確認】: PowerSystems・VirtualFCS・Chemical などのコネクタが MSL と同じ形か。周辺分野の 9 件の `t_run`。5 欄すべて空の 3 件以外の空白の理由。広い分野（電力・水素・航空・車両）の網羅性と、各候補の版・実行。
-- 実行したのはカタログの集計だけ。9 件のうち CI が動かすのは MSL の 1 件で、残る 8 件は取得も実行もしていない（未実行）。
+- 確認日: [150]〜[154] は 2026-12-02 UTC に MSL v4.0.0 のファイルの全文を取得した（v4.1.0 の同じファイルは 2026-12-03 UTC に比べた。差は `Fluid/Interfaces.mo` の別のクラスの 1 行と、`Blocks/Interfaces.mo` の文書の URL の 1 行だけ）。[6]・[7]・[23]〜[27] とカタログの欄の確認日は 2026-11-05 UTC（読み取りは要旨のみ）。
+- コネクタを書く欄はカタログに無い。
+- 【未確認】: PowerSystems・VirtualFCS・Chemical などのコネクタが MSL と同じ形か。周辺分野の 9 件の `t_run`。5 欄すべて空の 3 件以外の空白の理由。広い分野（電力・水素・航空・車両）の網羅性と、各候補の版と、例以外の実行。
+- 実行したのはカタログの集計だけ。この表の CI 欄は MSL の 1 件だけが実行済みで、8 件は未実行。Chemical・PowerSystems・OMChemSim・VirtualFCS の例は `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。
 - [6] https://raw.githubusercontent.com/modelica-3rdparty/Chemical/master/README.md
 - [7] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md
 - [23] https://raw.githubusercontent.com/modelica-3rdparty/PowerSystems/master/README.md
