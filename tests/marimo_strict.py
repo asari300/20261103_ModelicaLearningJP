@@ -4,6 +4,7 @@ marimo が要るので core の群には置かない（core は skip を失敗�
 scripts/marimo_check.sh が .venv-marimo の Python で動かす（CI の marimo ジョブと openmodelica ジョブの最後の step）。
 代役の omc は tests/test_marimo_common.py のもの。実 omc は使わない。
 """
+import ast
 import inspect
 import os
 import re
@@ -13,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +77,81 @@ class MarkdownIndentTest(unittest.TestCase):
                         prev = line
         finally:
             mo.md = real
+        self.assertEqual(found, [])
+
+
+class ArrayDisplayTest(unittest.TestCase):
+    """mo.ui.array を、そのまま mo.hstack・mo.vstack に並べたり、セルの最後の式にしたりしないこと（S154、ブラウザで開いて見つけた）。
+
+    そのままだと marimo は配列を JSON の木（`"array": [ 4 Items`、`0:`、`1:`）として出す。部品としては動くが、学習者には部品に見えない。
+    `array.vstack()`・`array.hstack()`（中の部品を並べる）か `array[i]` を使う。
+    """
+
+    @staticmethod
+    def stacked_arrays(source):
+        tree = ast.parse(source)
+        arrays = {t.id for n in ast.walk(tree) if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call)
+                  and ast.unparse(n.value.func) == 'mo.ui.array' for t in n.targets if isinstance(t, ast.Name)}
+        found = []
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ('hstack', 'vstack') and n.args and isinstance(n.args[0], ast.List):
+                found += [e.id for e in n.args[0].elts if isinstance(e, ast.Name) and e.id in arrays]
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Name) and n.value.id in arrays:
+                found.append(n.value.id)
+        return found
+
+    def test_the_check_sees_a_bare_array_in_hstack(self):
+        # 検査自身が、誤りの形を見つけられること（直す前の ch30 の形）
+        bad = 'rows = mo.ui.array([mo.ui.slider(0, 1)])\nmo.hstack([rows, 1])\n'
+        good = 'rows = mo.ui.array([mo.ui.slider(0, 1)])\nmo.hstack([rows.vstack(), 1])\n'
+        self.assertEqual(self.stacked_arrays(bad), ['rows'])
+        self.assertEqual(self.stacked_arrays(good), [])
+
+    def test_no_notebook_shows_an_array_as_a_json_tree(self):
+        found = []
+        for path in sorted((ROOT / 'src/marimo').glob('*.py')):
+            found += [f'{path.name}: {name}' for name in self.stacked_arrays(path.read_text(encoding='utf-8'))]
+        self.assertEqual(found, [])
+
+
+class SliderGridTest(unittest.TestCase):
+    """mo.ui.slider(start, stop, step=…, value=…) の既定値と上端が、start から step の整数倍で、小数の桁が step より多くないこと（S154、ブラウザで開いて見つけた）。
+
+    つまみを動かした値は、start + k*step を step の桁に丸めた値になる。`273.15, 283.15, step=1, value=278.15` だと、動かした後の値は 278 で、
+    既定の 278.15 には戻れない（本文の条件に戻れず、出力が最初と違う）。そういうときは `steps=[…]` で値の一覧を渡す。
+    """
+
+    @staticmethod
+    def off_grid(source):
+        found = []
+        for n in ast.walk(ast.parse(source)):
+            if not (isinstance(n, ast.Call) and ast.unparse(n.func) == 'mo.ui.slider'):
+                continue
+            a = dict(zip(('start', 'stop', 'step'), n.args))
+            a.update({k.arg: k.value for k in n.keywords})
+            try:
+                start, stop, step, value = (ast.literal_eval(a[k]) if k in a else None for k in ('start', 'stop', 'step', 'value'))
+            except ValueError:
+                continue  # 値が式（steps= や変数）のものは、この検査では見ない
+            if start is None or stop is None:
+                continue
+            step = 1 if step is None else step
+            D = lambda x: Decimal(str(x))
+            digits = lambda x: max(0, -D(x).as_tuple().exponent)
+            if any((D(v) - D(start)) % D(step) != 0 for v in (value, stop) if v is not None) \
+                    or any(digits(v) > digits(step) for v in (start, stop, value) if v is not None):
+                found.append(ast.unparse(n)[:80])
+        return found
+
+    def test_the_check_sees_an_off_grid_default(self):
+        self.assertEqual(len(self.off_grid('mo.ui.slider(273.15, 283.15, step=1, value=278.15)')), 1)
+        self.assertEqual(self.off_grid('mo.ui.slider(0.1, 1.0, step=0.1, value=0.2)'), [])
+        self.assertEqual(self.off_grid('mo.ui.slider(steps=[273.15, 274.15], value=273.15)'), [])
+
+    def test_every_slider_default_is_on_its_grid(self):
+        found = []
+        for path in sorted((ROOT / 'src/marimo').glob('*.py')):
+            found += [f'{path.name}: {c}' for c in self.off_grid(path.read_text(encoding='utf-8'))]
         self.assertEqual(found, [])
 
 

@@ -167,7 +167,7 @@ def _(mo):
     row_values = mo.ui.array([mo.ui.slider(0.0, 1.0, step=0.1, value=v, label="値") for v in (0.4, 0.8, 0.5, 0.0)])
     mo.vstack([
         mo.md("## 対話: 優先度と値を選んで書き込み・解除する\n\n4 手までの書込み（または解除）を順に `MockAnalogOutput` に行う。解除のときは値を使わない。メモリ上の計算で、ソケットは開かず、通信しない。既定は 8 に 0.4、4 に 0.8、12 に 0.5、4 に 0.0。"),
-        mo.hstack([row_ops, row_prios, row_values], justify="start"),
+        mo.hstack([row_ops.vstack(), row_prios.vstack(), row_values.vstack()], justify="start"),
     ])
     return row_ops, row_prios, row_values
 

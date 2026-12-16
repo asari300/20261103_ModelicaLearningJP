@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S154 章の marimo ノートをブラウザで確かめる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S154 章の marimo ノートをブラウザで確かめる">
+
+<section class="slide" id="S01">
+  <span class="tag">S154 · 2026-12-17 · 教材（marimo）</span>
+  <h1>章のノート 36 本を、実際にブラウザで動かした</h1>
+  <p class="lead">omc を起動するボタン 4 つは押さず、ほかの部品 80 をすべて動かした</p>
+  <div class="big">見つかった不具合は <b>4 本のノートで 4 種類</b>。直して、全件で不具合 <b>0 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S153 が掘り下げ資料のノート 13 本で使った確認を、章のノート（<code>ch*.py</code>）36 本にも回す</li>
+    <li>omc などの外部の道具を起動するボタンは押さない（ラベルの語で除く）</li>
+    <li>壊れているものは原因を特定して直し、静的に見つけられる型は検査にする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">方法</span>
+  <h1>どう確かめたか</h1>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>道具</td><td>S153 と同じ（Playwright 1.64.1 の Chromium 156、<code>marimo run</code> をノートごとに 1 つ、127.0.0.1）</td></tr>
+    <tr><td>足したもの</td><td>radio・text・<code>mo.ui.array</code> の中身を動かす。<code>--skip-label omc</code> で押さないボタンを除く</td></tr>
+    <tr><td>図の判定</td><td>空でないこと（文字と系列がある）だけ。章の図には軸の無いものがある</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>手元・ブラウザの結果</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">84</span><span class="l">部品（80 で出力が変化、4 は押さず）</span></div>
+    <div class="kpi"><span class="n">60</span><span class="l">図（すべて空でない）</span></div>
+    <div class="kpi"><span class="n">4</span><span class="l">見つけて直した不具合の種類</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">不具合</span>
+  <h1>見つかった 4 種類</h1>
+  <table>
+    <tr><th>ノート</th><th>不具合</th><th>直し方</th></tr>
+    <tr><td>30 章</td><td>配列の部品が JSON の木で出る</td><td><code>array.vstack()</code> で中の部品を並べた</td></tr>
+    <tr><td>10 章</td><td>外気温を動かすと 278.15 K に戻れない</td><td><code>steps=</code> で値の一覧を渡した</td></tr>
+    <tr><td>14 章</td><td>抽気 0 kg/s で例外（結果が空白）</td><td>理由を表示して止める</td></tr>
+    <tr><td>28 章</td><td>Kp 0.5 以上で例外（演習の値 0.938 K が出ない）</td><td>表の 4 値を同じ関数で直接出す</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>omc のボタン 4 つの実行（10 章など）を、手元の omc で押して確かめるか（既定: 押さない）</li>
+    <li>ブラウザの確認を CI に入れるか（既定: 入れない。約 15 分）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
