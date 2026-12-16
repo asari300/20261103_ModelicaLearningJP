@@ -1,6 +1,6 @@
 {
-  "git_base": "fccfcd9e4200a5b363aebac9e3c77b1cd827f9cc",
-  "created_utc": "2026-12-16T11:23:43.354531+00:00",
+  "git_base": "34ce672a8acf990fa87fbbbed58df258b2550af2",
+  "created_utc": "2026-12-16T11:32:13.822786+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -394,8 +394,8 @@
     },
     {
       "path": "book/chapters/21-fmu-export.md",
-      "size": 9323,
-      "sha256": "5b1eb3f9e90d5c00d18484fcbc4c61f7e1d68d77e2b27baa824bdfff3c104a69"
+      "size": 9224,
+      "sha256": "0d43b45c25f162d6d473a6a073c0d96ee3c5660c576cd7932772d0cc221f67b7"
     },
     {
       "path": "book/chapters/22-python-fmu.md",
@@ -424,8 +424,8 @@
     },
     {
       "path": "book/chapters/27-rumoca.md",
-      "size": 6785,
-      "sha256": "e86476bc1211cb4607245fae9cfd1865bcb8a066ee937a89dee66da8e0f84902"
+      "size": 7791,
+      "sha256": "b95032d6a603e3ec464900984312d95d88bec2a2a6595380ca99a2c716df1070"
     },
     {
       "path": "book/chapters/28-controls.md",
@@ -604,8 +604,8 @@
     },
     {
       "path": "book/exercises/27-rumoca.md",
-      "size": 4284,
-      "sha256": "6cb1fd8c9e4fc463c7a013355e9d9c5e395cca42ea25e15a175b9607fb990e98"
+      "size": 4359,
+      "sha256": "826e282e4385bd285d1ff669935e0ba3a09cdeb4e8f1087e502125b84ac6f997"
     },
     {
       "path": "book/exercises/28-controls.md",
@@ -1064,13 +1064,13 @@
     },
     {
       "path": "book/figures/explainers/ch21-fmu-export-solver.html",
-      "size": 61110,
-      "sha256": "13cf883fecf531e30146ce20064caa0473b5dd45f2d6ac3df2aa5155433d2e30"
+      "size": 61087,
+      "sha256": "0f6073685099033a0f2fd267c23bd3bd49b274141ebcfe1a34cf7b6415a13569"
     },
     {
       "path": "book/figures/explainers/ch21-fmu-export-solver.src.html",
-      "size": 7701,
-      "sha256": "3a6a77028e32bee66a1c08ec08d1db58f5f9648bc5802b98c467bf7cf98fca7e"
+      "size": 7678,
+      "sha256": "172957c34e3e1010800e1e4924285a115f98837b6eccb6c716a797283d533f69"
     },
     {
       "path": "book/figures/explainers/ch22-fmu-call-flow-diagram.svg",
@@ -1175,22 +1175,22 @@
     {
       "path": "book/figures/explainers/ch27-rumoca-decay-diagram.svg",
       "size": 14854,
-      "sha256": "2f53caf4ea4bb352d000296abc51788253ce1ce9d974c155820fefbd5189dc5d"
+      "sha256": "8cec3907df3f069e498f3962fd60429bd9dfae803a81d6e3e8e8e78cdd001897"
     },
     {
       "path": "book/figures/explainers/ch27-rumoca-decay.excalidraw",
       "size": 6313,
-      "sha256": "c8602605f3267861e03ede04775a004d81c8aa760ccbc17d7288133a32cd1de6"
+      "sha256": "2ccb9e6a73dc8a1e2c55e65b54fe3895207fb3168fba136524e045577523e77b"
     },
     {
       "path": "book/figures/explainers/ch27-rumoca-decay.html",
-      "size": 61771,
-      "sha256": "3a8b5bcbf8a30a8fafa251eb5efd3fd0b44c430ab83c120cec0aa886c74fa834"
+      "size": 61940,
+      "sha256": "9f81f71cef1554d8907f0960e66eb3913354dd24966d8d21413a7cc5f4e92909"
     },
     {
       "path": "book/figures/explainers/ch27-rumoca-decay.src.html",
-      "size": 8362,
-      "sha256": "55d148ea42ac8de062904545c2233edc4584ca95cbf91e3db97a73635a9672c4"
+      "size": 8531,
+      "sha256": "3b262c9c7033b81340263ba1ea495fe81a5f800281cc95b08e17e27539825ee5"
     },
     {
       "path": "book/figures/explainers/ch28-controls-step-diagram.svg",
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 44470,
-      "sha256": "1035e37a24f7d77f585f9120e2aaca4dd6870639059059b2953c747051037e5e"
+      "size": 45363,
+      "sha256": "d5b3c345ef01a3f21d7143a7c3b7e697bf55b523af9733b81d3b8dae4923bc5c"
     },
     {
       "path": "catalog/compatibility.md",
@@ -2344,8 +2344,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 126343,
-      "sha256": "bca5efa96476b59423eb2b3223ca74482f018ad7eef481f7884e695aebff02ec"
+      "size": 127019,
+      "sha256": "756e6e6c305a20fdbd592b549928c5134b795571e27ee7c2699d030aedb6fe90"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2534,8 +2534,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 184298,
-      "sha256": "0283deb869ba7d50c6a057d8ee978300f9bf237186b1039570be73d2f9194f67"
+      "size": 190265,
+      "sha256": "2566babcf9fb44684f9b58c92f879d3b47d3a847573f35d71012dbf7f7ffab42"
     },
     {
       "path": "doc/research/sources-core.json",
@@ -2574,8 +2574,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 87016,
-      "sha256": "ceec59ded1c817e2fbcfb76af04face313ca8d7b92dfc06a64d8e0b776b11c8f"
+      "size": 88000,
+      "sha256": "bcd578987ce6afc69b5eeb12afbd059452309fa0558692c6a629ad2873dd1521"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3773,6 +3773,16 @@
       "sha256": "e03169eab439fa70b4848acb688d33a85c548c82203284678ab2d9cf277f479a"
     },
     {
+      "path": "doc/sessions/S124-ch21-ch27-solver-facts/slides.html",
+      "size": 3713,
+      "sha256": "c260cd9b73f6db626f508483a1f56a754d8c6e25aef0fb920c52f7497b73efc8"
+    },
+    {
+      "path": "doc/sessions/S124-ch21-ch27-solver-facts/\u89e3\u8aac\u66f8.md",
+      "size": 4338,
+      "sha256": "a8375e9e00066b84f7b8f4af3cfaeafa9bf0471e3d39c2716d2f02af83c2e426"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4658,6 +4668,11 @@
       "sha256": "630510b9bf1be105ce3862e1eb67ca6eade16a304555fd2380199562e89a127b"
     },
     {
+      "path": "log/work/2026-12-16-s124-ch21-ch27-solver-facts.md",
+      "size": 4019,
+      "sha256": "8443eab39be9b1bf4620ad767b77e63a7de7853c025d5edac2d816a6959330d6"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -4969,8 +4984,8 @@
     },
     {
       "path": "slides/chapters/21-fmu-export.html",
-      "size": 18716,
-      "sha256": "bc423947e2eddc9d2705b9c36979cfa05ba84c9b0fefce60ad601e852fbb74b6"
+      "size": 18692,
+      "sha256": "f4ed428e34be2c19efeb71bd4c3798968b08e2f2f217b3a00fb5f7b33d706bc2"
     },
     {
       "path": "slides/chapters/22-python-fmu.html",
@@ -4999,8 +5014,8 @@
     },
     {
       "path": "slides/chapters/27-rumoca.html",
-      "size": 14792,
-      "sha256": "b8d4b2aaffdd5a555770edc380aaec14bcf510e548870e2e3d930c18e3dc949e"
+      "size": 16197,
+      "sha256": "e4e631e6d6d49238b311705c8dd65a94329dab0f762bf27a8e88c5135daa0bb8"
     },
     {
       "path": "slides/chapters/28-controls.html",
@@ -5969,8 +5984,8 @@
     },
     {
       "path": "src/marimo/ch21_fmu_export_solver.py",
-      "size": 9126,
-      "sha256": "7cebba990ed3c4cd0c1cef973670c333d93dea153d7a843c5aeef574d145175c"
+      "size": 9207,
+      "sha256": "c8a00b0c17b46412a37e80a3fd4a669dd00b4c7cee630cdbe0f40aa96bca17e9"
     },
     {
       "path": "src/marimo/ch22_fmu_io.py",
@@ -5999,8 +6014,8 @@
     },
     {
       "path": "src/marimo/ch27_rumoca_decay.py",
-      "size": 8368,
-      "sha256": "3185fb70c4695107f415f18f56170eb3cf6e30fdbc5fc77eec7ce86af1ba174e"
+      "size": 8489,
+      "sha256": "94a234cc448856caedc797cac5ee9c513b4c8e80a13907a122cb41a1ab7f08bc"
     },
     {
       "path": "src/marimo/ch28_controls_step.py",
