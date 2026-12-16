@@ -47,6 +47,13 @@
 - `scripts/build_slides.py`: 36 章 489 スライド、追跡ファイルの差分なし。`scripts/build_catalog.py build`: 追跡ファイルの差分なし。
 - CI の結果: 【親が記入】
 
+## main の取り込み（0b151f1）
+
+- 衝突: `book/glossary.md`（main の節の後に、S135 の節を足した）、`book/references.md`・`doc/research/sources-book.json`（main を土台に、[440]〜[459] の節と 20 件を id で足した。件数の表は 本文 159 → 178、一部 15 → 16、要旨 118、未取得 1、不明 4、合計 297 → 317、番号のある出典 295 → 315。欠番の行は [408]〜[419]・[428]〜[439]・[460]〜[499]・[506] 以降）、`doc/plan/rebuild.md`・`doc/sessions/README.md`（S133・S134・S135・S137 の順）、`handoff/manifest.json`（main 側を採り、最後に作り直し）。
+- `l1-1-glossary-map.md` の「準備中」を、できたページ（L3-1、L2-4、L2-5、L1-7、L2-6）へのリンクに直した（L3-7 は未着手のまま）。地の文は 2715 → 2742 字。
+- 検証（取り込み後）: `validate_all.py` core PASS=566 FAIL=0 SKIP=0。`mise run site:check`: 14 件 OK、111 ページ。`build_figures.py --check`: 30 modules、275 files、0 differences、0 errors。`test_references_status.py`・`test_deep_dive_shape.py`・自分の試験 34 件 OK。`validate_repository.py`: 0 errors。`check_docs.py`: 文書 555 件、相対リンク 1475 件、切れ 0 件。`build_slides.py`・`build_catalog.py build`: 差分なし。
+- GlobeMode の実行体: 読んで複製しただけ。GlobeMode 側の `git status --porcelain` は `.agents/` と `skills-lock.json`（2026-11-08 の作成で、今回の変更ではない）の 2 件。コミットしたファイルに GlobeMode・`/home/`・scratchpad のパスは無い（grep 済み）。
+
 ## 残したこと
 
 - 【未確認】: v0.11.x の実行結果、`--dt` が rk-like の刻みにどう効くか、Stiff2 の velimplicit で `--dt` 0.001 だけ大きくなる原因、RoomControl の ME の切替の数が合わない原因、FMI 3.0 の ME のスキーマ（404）、FMI 3.0・SE の FMU の実行。
