@@ -153,9 +153,10 @@ class DeepDiveShape(unittest.TestCase):
         for word in ('L0', 'L1', 'L2', 'L3', 'ページの型', '2500〜4000'):
             self.assertTrue(word in readme, word)
 
-    def test_chapter_five_points_to_the_deep_dive_and_the_toc_lists_it(self):
+    def test_the_toc_lists_the_entry_and_chapter_five_is_not_changed_for_it(self):
+        # 05 章は字数の上限を超えているので、導線は目次（book/index.md）だけに置く（S123 の差し戻し）。章の本文は変えない
         chapter = (ROOT / 'book/chapters/05-numerics.md').read_text(encoding='utf-8')
-        self.assertTrue('deep-dive/solvers/index.md' in chapter, '05 章に入口へのリンクが無い')
+        self.assertFalse('deep-dive' in chapter, '05 章に導線を足していない（字数を増やさない）')
         self.assertTrue('deep-dive/solvers/index.md' in (ROOT / 'book/index.md').read_text(encoding='utf-8'), '目次に入口が無い')
 
 

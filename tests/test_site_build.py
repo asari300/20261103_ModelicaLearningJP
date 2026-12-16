@@ -3,7 +3,7 @@
 Node が要るので core には入れず、群 `site` に置く。site/dist が無ければ SKIP でなく失敗にする（先に `mise run site:build`）。
 標準ライブラリだけ。検査:
 - 36 章・全演習・目次・用語集・参考文献のページがあり、章と演習の H1 が book/ の Markdown と一致する。
-- 掘り下げ資料（book/deep-dive/、S123）のページ: README、話題の入口、各ページが出ていて、H1 が Markdown と一致し、入口の一覧が実在のページへだけ張る。05 章と目次から入口へ行ける。
+- 掘り下げ資料（book/deep-dive/、S123）のページ: README、話題の入口、各ページが出ていて、H1 が Markdown と一致し、入口の一覧が実在のページへだけ張る。目次から入口へ行ける（05 章は字数の上限のため変えていない）。
 - 内部リンクと画像（href・src・#アンカー）が切れていない。サイトに置いたもの（book/figures と data/ の図）も含めて見る。
 - 外部の読み込み（script・link・img・iframe などの src・href、CSS の @import・url()）が 0。外部へのリンク（<a href>）は読み込みでないので数えない。
 - 絶対パス（/home/ など）がビルド結果に入っていない。
@@ -180,8 +180,7 @@ class BuiltSite(unittest.TestCase):
         for md in found:
             self.assertIn(f'{BASE}deep-dive/solvers/{md.stem}/', index_hrefs, f'入口に {md.name} へのリンクが無い')
         self.assertEqual(len([h for h in index_hrefs if h.startswith(f'{BASE}deep-dive/solvers/l')]), len(found), '入口が書いていないページへ張っている')
-        for page in ('chapters/05-numerics/index.html', 'index.html'):
-            self.assertIn(f'{BASE}deep-dive/solvers/', {v for _, _, v in self.page(page).refs}, f'{page} から入口へ行けない')
+        self.assertIn(f'{BASE}deep-dive/solvers/', {v for _, _, v in self.page('index.html').refs}, '目次から入口へ行けない')
         self.assertTrue((DIST / 'data/solvers/order_slopes.svg').is_file())
         # 出典のリンクと図は、章と同じ書き換えで効く（画像はサイトのパス、src/ は文字だけ）
         page = self.page('deep-dive/solvers/l1-4-order-accuracy/index.html')

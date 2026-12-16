@@ -18,7 +18,7 @@
 - 置き場所は `book/deep-dive/solvers/`（D18 の既定）。ページの型・字数の目安（2500〜4000 字）・敬体（D20・D22 の既定）。ユーザーと決めたことではなく、S119 の判断待ちの既定どおり。
 - 実験は numpy でなく標準ライブラリだけの Python。core の `.venv` に numpy が無く、新しい依存を入れない指示のため（親の指示は「numpy だけ」だったが、core で回すには標準ライブラリだけにするしかなかった）。
 - X02 は係数の検算に、行和・重みの和だけでなく、根つき木の次数条件（17 個）の全部を使った。S119 の照合（`Σ b c^k = 1/(k+1)`）より強い。
-- 05 章は元から 5936 字で型 B の上限 4000 字を超えていた。導線は「演習」の節の関連の段落の末尾に 1 文（+67 字、6003 字）。上限に収める置き場がなく、本文を表へ移して数えない形にはしていない。
+- 05 章は元から 5936 字で型 B の上限 4000 字を超えていた。最初は導線を 1 文（+67 字）足したが、「すでに超えている章は 1 字も増やさない」決まりで差し戻された。同じ段落の言い換えを詰めても、導線の増分（最小で 41 字、URL を含む）を消せなかったので、05 章は変えず（5936 字のまま）、導線は `book/index.md` の目次だけにした。
 - 参考文献は [309]〜[314]。直読（今回 curl で取得して読んだ）3 件は `本文`、Wikipedia と教科書の書誌は `要旨`。
 - 折りたたみ（`<details>`）と marimo ノートは入れていない。
 
@@ -28,7 +28,7 @@
 - `src/Python/solvers/{rk,experiments}.py`、`src/Python/figures/fig_solvers.py`、`data/solvers/`（CSV 7・SVG 3）。
 - `tests/test_solver_experiments.py`、`tests/test_deep_dive_shape.py`（どちらも `tests/validation_groups.json` の core）。`tests/test_site_build.py` に 1 件。
 - `site/`: `deepdive` のコレクション、`pages/deep-dive/[...slug].astro`、リンクの書き換え、段のバッジ、ヘッダの「掘り下げ」、`site/README.md`。
-- `book/chapters/05-numerics.md`・`book/index.md` に導線、`book/glossary.md` に 9 項、`book/references.md` と `doc/research/sources-book.json` に [309]〜[314]（件数の表: 本文 99 → 102、要旨 85 → 88、合計 199 → 205）。`slides/chapters/05-numerics.html` を作り直し。`CLAUDE.md` の 2 節の表の `book/` の行に `deep-dive/` を 1 か所。
+- `book/index.md` に導線（05 章は変えない）、`book/glossary.md` に 9 項、`book/references.md` と `doc/research/sources-book.json` に [309]〜[314]（件数の表: 本文 99 → 102、要旨 85 → 88、合計 199 → 205）。`slides/chapters/05-numerics.html` を作り直し。`CLAUDE.md` の 2 節の表の `book/` の行に `deep-dive/` を 1 か所。
 - `doc/sessions/S123-solver-deep-dive-l1/`、`doc/sessions/README.md`、`doc/plan/rebuild.md`。
 
 ## 検証
@@ -39,8 +39,8 @@
 - `.venv/bin/python scripts/validate_all.py`（core）: PASS=381 FAIL=0 SKIP=0 EXPECTED_FAIL=0。
 - `.venv/bin/python scripts/validate_all.py --site`（`mise run site:check` の後）: SITE PASS=10 FAIL=0 SKIP=0。サイトは 80 ページ（75 → 80。`/deep-dive/` が 5）。
 - `tests/test_solver_experiments.py` 19 件、`tests/test_deep_dive_shape.py` 10 件、`tests/test_references_status.py` 7 件、`tests/test_book_shape.py`（36 章）に失敗なし。
-- `python3 scripts/validate_repository.py`: 0 件。`build_figures.py --check`: 25 モジュール、146 ファイル、差 0、誤り 0。`build_slides.py`: 36 章・489 枚（枚数は変わらず、05 章の HTML が 1 本変わった）。
-- ページの字数（`inventory.py` の数え方）: L1-3 3462、L1-4 3032、L1-5 3353。05 章: 5936 → 6003（`inventory.py` の数え方。上限 4000 はすでに超過）。
+- `python3 scripts/validate_repository.py`: 0 件。`build_figures.py --check`: 25 モジュール、146 ファイル、差 0、誤り 0。`build_slides.py`: 36 章・489 枚（05 章を戻したので、`slides/` は main と同じ）。
+- ページの字数（`inventory.py` の数え方）: L1-3 3462、L1-4 3032、L1-5 3353。05 章: 5936 → 5936（変えていない。上限 4000 はすでに超過）。
 - `check_docs.py`、`handoff.py`、漏洩検査: 下の表。
 - CI の結果: 【親が記入】
 
