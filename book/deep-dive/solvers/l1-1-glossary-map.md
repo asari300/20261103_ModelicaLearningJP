@@ -104,4 +104,4 @@ OpenModelica 1.27 の手引きは、この区別を旗の名前に反映して�
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（L1-3 の出典。確認日 2026-12-16 に `curl` で取り直した。`-nls`（非線形方程式のソルバー）、`-ls`（線形方程式のソルバー）の説明。本文を取得）。
 - [320] [Stiff equation（Wikipedia）](https://en.wikipedia.org/wiki/Stiff_equation)（確認日 2026-12-16。剛性は厳密な定義より直感的な説明が多いこと、剛性比は必要でも十分でもないこと。本文を取得。二次情報）。
 - 05 章（初期化・インデックス・剛性・許容誤差の節）と 27 章（出力の間隔）。
-- 【未確認】「どの層の問題かの切り分けの順序」は筆者の整理で、一次情報では確かめていません。FMU が内部に持つ積分法の扱い（L3-5 で扱う予定）。
+- 【未確認】「どの層の問題かの切り分けの順序」は筆者の整理で、一次情報では確かめていません。FMU が内部に持つ積分法の扱い（L3-5 で扱った）。

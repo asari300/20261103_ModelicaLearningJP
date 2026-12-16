@@ -1,0 +1,15 @@
+fmu,call,declared,status,detail
+C thermal FMU (CS),fmi2GetDirectionalDerivative,（なし）,error 3,
+C thermal FMU (CS),fmi2GetFMUstate,（なし）,error 3,
+omc CS,fmi2GetDirectionalDerivative,false,error 3,log: [ERROR] fmi2GetDirectionalDerivative: Function not implemented.
+omc CS,fmi2GetFMUstate,false,ok,
+omc CS,fmi2SetFMUstate,false,ok,C and G read back below 1e-300 after the restore; the next fmi2DoStep: error 3
+omc CS (-d=fmuExperimental),fmi2GetDirectionalDerivative,true,error 3,log: [ERROR] fmi2GetDirectionalDerivative: Function not implemented.
+omc CS (-d=fmuExperimental),fmi2GetFMUstate,true,ok,
+omc CS (-d=fmuExperimental),fmi2SetFMUstate,true,ok,C and G read back below 1e-300 after the restore; the next fmi2DoStep: error 3
+omc ME,fmi2GetDirectionalDerivative,false,error 3,log: [ERROR] fmi2GetDirectionalDerivative: Function not implemented.
+omc ME,fmi2GetFMUstate,false,ok,
+omc ME,fmi2SetFMUstate,false,ok,C and G read back below 1e-300 after the restore
+omc ME (-d=fmuExperimental),fmi2GetDirectionalDerivative,false,error 3,log: [ERROR] fmi2GetDirectionalDerivative: Function not implemented.
+omc ME (-d=fmuExperimental),fmi2GetFMUstate,true,ok,
+omc ME (-d=fmuExperimental),fmi2SetFMUstate,true,ok,C and G read back below 1e-300 after the restore

@@ -1,0 +1,40 @@
+fmu,flag,value
+omc CS,canGetAndSetFMUstate,false
+omc CS,canSerializeFMUstate,false
+omc CS,providesDirectionalDerivative,false
+omc CS,canBeInstantiatedOnlyOncePerProcess,false
+omc CS,canHandleVariableCommunicationStepSize,true
+omc CS,canInterpolateInputs,true
+omc CS,maxOutputDerivativeOrder,1
+omc CS,canRunAsynchronuously,false
+omc CS,canNotUseMemoryManagementFunctions,false
+omc ME,canGetAndSetFMUstate,false
+omc ME,canSerializeFMUstate,false
+omc ME,providesDirectionalDerivative,false
+omc ME,canBeInstantiatedOnlyOncePerProcess,false
+omc ME,canNotUseMemoryManagementFunctions,false
+omc ME,completedIntegratorStepNotNeeded,false
+omc CS (-d=fmuExperimental),canGetAndSetFMUstate,true
+omc CS (-d=fmuExperimental),canSerializeFMUstate,true
+omc CS (-d=fmuExperimental),providesDirectionalDerivative,true
+omc CS (-d=fmuExperimental),canBeInstantiatedOnlyOncePerProcess,false
+omc CS (-d=fmuExperimental),canHandleVariableCommunicationStepSize,true
+omc CS (-d=fmuExperimental),canInterpolateInputs,true
+omc CS (-d=fmuExperimental),maxOutputDerivativeOrder,1
+omc CS (-d=fmuExperimental),canRunAsynchronuously,false
+omc CS (-d=fmuExperimental),canNotUseMemoryManagementFunctions,false
+omc ME (-d=fmuExperimental),canGetAndSetFMUstate,true
+omc ME (-d=fmuExperimental),canSerializeFMUstate,true
+omc ME (-d=fmuExperimental),providesDirectionalDerivative,false
+omc ME (-d=fmuExperimental),canBeInstantiatedOnlyOncePerProcess,false
+omc ME (-d=fmuExperimental),canNotUseMemoryManagementFunctions,false
+omc ME (-d=fmuExperimental),completedIntegratorStepNotNeeded,false
+C thermal FMU (CS),canGetAndSetFMUstate,（なし）
+C thermal FMU (CS),canSerializeFMUstate,（なし）
+C thermal FMU (CS),providesDirectionalDerivative,（なし）
+C thermal FMU (CS),canBeInstantiatedOnlyOncePerProcess,（なし）
+C thermal FMU (CS),canHandleVariableCommunicationStepSize,true
+C thermal FMU (CS),canInterpolateInputs,（なし）
+C thermal FMU (CS),maxOutputDerivativeOrder,（なし）
+C thermal FMU (CS),canRunAsynchronuously,（なし）
+C thermal FMU (CS),canNotUseMemoryManagementFunctions,（なし）

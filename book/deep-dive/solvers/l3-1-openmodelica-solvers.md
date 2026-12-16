@@ -29,7 +29,7 @@ OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] �
 
 ## 同じモデルを方法だけ替えて動かす
 
-次の 3 モデルを、手元の omc 1.27.2・MSL 4.1.0 で `-s` だけ替えて動かしました（2026-12-16、許容誤差 1e-6、500 区間）。RC は 05 章の回路、Stiff2 は固有値 -1 と -1000 の 2 状態の線形系（L1-5 と同じ）、RoomControl は 10 章のサーモスタット（86400 s）です。最大差は、出力点での厳密解との差の最大です。
+次の 3 モデルを、手元の omc 1.27.2・MSL 4.1.0 で `-s` だけ替えて動かしました（2026-12-16、許容誤差 1e-6、500 区間）。RC は 05 章の回路、Stiff2 は固有値 -1 と -1000 の 2 状態の線形系（L1-5 とは別の系）、RoomControl は 10 章のサーモスタット（86400 s）です。最大差は、出力点での厳密解との差の最大です。
 
 RC（歩数、f の評価回数、最大差 V）:
 
@@ -122,7 +122,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 | 1e-8 | 0.0007213 | 0.0007213 | 6.348e-05 | 5.453e-07 |
 | 1e-10 | 5.205e-06 | 5.205e-06 | 4.053e-06 | 7.459e-08 |
 
-`dassl` と `ida` は同じ BDF 法で、最大差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、どの許容誤差でも最小でした。
+`dassl` と `ida` は同じ BDF 法で、最大差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、表の 4 行とも最小でした。
 
 ## ソルバーに関わる旗
 
@@ -170,7 +170,7 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![dassl・cvode・gbode の Stiff2 での許容誤差と f 評価回数の関係](../../../data/solver-om/tolerance_work_precision.svg)
 
-縦軸は最大差、横軸は f の評価回数（log10）です。この問題では `gbode` の評価回数が最少で、他のモデルでの優劣は調べていません。omc が要るのは [`refresh_solver_om.py`](../../../src/Modelica/solver-experiments/refresh_solver_om.py) だけです。
+縦軸は最大差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。omc が要るのは [`refresh_solver_om.py`](../../../src/Modelica/solver-experiments/refresh_solver_om.py) だけです。
 
 ## よくある誤り
 

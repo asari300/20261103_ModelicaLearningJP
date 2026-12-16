@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S145 ソルバーの掘り下げ資料 L1-8・L2-8 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S145 ソルバーの掘り下げ資料 L1-8・L2-8">
+
+<section class="slide" id="S01">
+  <span class="tag">S145 · 2026-12-17 · ソルバーの教材</span>
+  <h1>選び方の早見と、特性の比較表</h1>
+  <p class="lead">L1-8 と L2-8 を足して、25 ページがそろった</p>
+  <div class="big">新しい実験はない。<b>23 ページの数字を、引ける形に並べ直した</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L1-8: 問いの順（イベント、剛さ、DAE、精度と速さ、実時間、FMU、連成）に進む流れ図と、症状から引く表</li>
+    <li>L2-8: 10 の方法 × 特性の表、道具ごとの名前の対応、同じ問題を方法ごとに解いた数字の横並び</li>
+    <li>23 ページの数字と記述の食い違いを探して、直せるものは字数を増やさずに直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数字の集め方</td><td>既存の CSV を読むだけの図のモジュール <code>fig_solver_summary.py</code></td><td>再計算しない。入力が変わると <code>build_figures --check</code> が見つける</td></tr>
+    <tr><td>横並びの表</td><td>条件を列に書き、順位をつけない</td><td>許容誤差・刻み・出力点・版が行ごとに違う</td></tr>
+    <tr><td>未実装の方法</td><td>Radau IIA・Rosenbrock は「未」の区分で出典の記述だけ</td><td>動かしていないものを動かしたように書かない</td></tr>
+    <tr><td>OpenModelica の旗</td><td>3 通りの実行を並べる手順。公式の助言とは区分を分ける</td><td>L3-1 の実行だけが根拠</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>数字の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">data/ の既存の CSV</text>
+    <line class="svg-line" x1="220" y1="130" x2="290" y2="130"/>
+    <rect class="svg-box-accent" x="290" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">fig_solver_summary.py</text>
+    <line class="svg-line" x1="510" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">summary.csv と 2 ページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結果</span>
+  <h1>見つけた食い違いと、直したもの</h1>
+  <table>
+    <tr><th>場所</th><th>内容</th><th>扱い</th></tr>
+    <tr><td>L3-1 の図の説明</td><td>「gbode の評価回数が最少」は CSV と合わない</td><td>直した</td></tr>
+    <tr><td>L3-1 の表の説明</td><td>「どの許容誤差でも最小」は 1e-3 で逆</td><td>直した</td></tr>
+    <tr><td>L3-1 の Stiff2</td><td>L1-5 の系とは別の系</td><td>直した</td></tr>
+    <tr><td>dassl の元のコード</td><td>手引きは DASPK2.0、ソースは DDASKR を呼ぶ</td><td>直さず報告</td></tr>
+    <tr><td>切替時刻の誤差 137.6 s</td><td>別の実行 2 つで同じ値</td><td>直さず報告</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_solver_summary.py --rows
+python3 scripts/build_figures.py --check
+python3 -m unittest tests/test_solver_summary.py
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">25</span><span class="l">そろったページ</span></div>
+    <div class="kpi"><span class="n">51</span><span class="l">まとめの CSV の行</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">残る準備中</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

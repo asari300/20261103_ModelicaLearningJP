@@ -133,13 +133,13 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
 | L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（従属・`final`・`Evaluate`・配列の大きさ）、L1-1 の格子の再現、1 回の時間 | あり |
-| L3-2 | FMI の能力フラグと最適化 | 方向微分・随伴微分・FMU 状態・`fixed` と `tunable`・1 プロセス 1 回 | 準備中 |
+| L3-2 | [FMI の能力フラグと最適化](l3-2-fmi-flags.md) | 方向微分・随伴微分・FMU 状態・`fixed` と `tunable`・1 プロセス 1 回、omc と C 製 FMU の宣言と呼び出しの結果、動かなかった呼び出し | あり |
 | L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
 | L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |
-| L3-5 | OMPython・OMSens・OMSysIdent・OMOptim の現状 | 何が生きていて何が止まっているか | 準備中 |
+| L3-5 | [OMPython・OMSens・OMSysIdent・OMOptim の現状](l3-5-om-tools.md) | 手引きの記述、リポジトリの状態（日付）、手元の配布物にあるか。入れず動かしていない | あり |
 | L3-6 | [SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md) | 道具の関数・既定値と保守の状態の表、自作との同じ点・違う点。入れず・実行せず、公式の記述の範囲 | あり |
 | L3-7 | [商用ツールの対応表](l3-7-commercial.md) | Dymola・Modelon OCT・MATLAB / Simulink Design Optimization・Wolfram の機能の名前。公式の記述の範囲 | あり |
-| L3-8 | BOPTEST と GenOpt | 建築設備の評価の枠組みと、古い最適化プログラム | 準備中 |
+| L3-8 | [BOPTEST と GenOpt](l3-8-boptest-genopt.md) | テストケース・KPI・API と 36 章の評価量の対応、GenOpt のアルゴリズムと L1 の方法の対応。未実行 | あり |
 
 ## 網羅性の点検
 
@@ -175,11 +175,11 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 | scikit-optimize | archive 済み。最後の push は 2024-02-23 | [336] |
 | GenOpt | 最後の push は 2016-10-17（archive ではない） | [337] |
 
-「更新が無い」は、動かないことの証明ではありません。この教材では、いずれも今回は実行していません。動くかどうかを確かめるのは L3-5 の仕事です（準備中）。
+「更新が無い」は、動かないことの証明ではありません。この教材では、いずれも今回は実行していません。手引き・リポジトリ・配布物の確認は [L3-5](l3-5-om-tools.md)（動かしてはいません）。
 
 ## この資料の数値
 
-数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）と [`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
+数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）と [`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
 
 ## 出典
 
