@@ -1,6 +1,6 @@
 {
-  "git_base": "5a27cc9ae22be29ea2d4adc297e0064638da9d13",
-  "created_utc": "2026-12-16T11:05:32.420979+00:00",
+  "git_base": "268829dfdc7a9dccada3646b4b2df4058091abc3",
+  "created_utc": "2026-12-16T11:13:18.854570+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2344,8 +2344,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 124728,
-      "sha256": "7b5d73fc649082832574f31f2c867979978e6cbbeb5b3f26f187a26f60162a8d"
+      "size": 125527,
+      "sha256": "02b09aee6ba9b32d4a108941191c09ec2c6d2053699be458ec7182f72bd8c3bd"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2503,6 +2503,26 @@
       "sha256": "29d2d0677d2199459866a2c629958ef74e7379ef4b767307bf347fec52cda597"
     },
     {
+      "path": "doc/research/solvers-2026-12-16-A-theory.md",
+      "size": 102035,
+      "sha256": "e0bf2c753176bf8cef9e4148e4b8d1dc91ab75f39a27ff40f0194c8dc060c702"
+    },
+    {
+      "path": "doc/research/solvers-2026-12-16-B-tools.md",
+      "size": 83465,
+      "sha256": "d0be961d93c17d1f4472f80efde6cc501df9fb45777f94e345469d91ec355062"
+    },
+    {
+      "path": "doc/research/solvers-2026-12-16-C-fmi-coupling-cae.md",
+      "size": 92763,
+      "sha256": "c52e77075846c37d8d2419c9acc2a86fcb07ed2c3b8394a2ecbd0e48b95d00c6"
+    },
+    {
+      "path": "doc/research/solvers-2026-12-16.md",
+      "size": 56583,
+      "sha256": "96697789f0e8b4768b67369af2d6cea63a2fc1f8dc3d95838199d938f8a523a9"
+    },
+    {
       "path": "doc/research/source-status-2026-12-03.md",
       "size": 33516,
       "sha256": "9bb1cd7b5b0a284a5ededd9bb06f949b780e2f0cc61850b5bfae04442cd25ff0"
@@ -2528,9 +2548,24 @@
       "sha256": "10bc6909e4b6722043b42d12eea95cfedb44414d756dd4e5f58db21dde5b4236"
     },
     {
+      "path": "doc/research/sources-solvers-2026-12-16-A-theory.json",
+      "size": 49256,
+      "sha256": "6cfa65bd6692f44b88b73fc065dc76b6120fa5e7802853216d3f70cecca9fc40"
+    },
+    {
+      "path": "doc/research/sources-solvers-2026-12-16-B-tools.json",
+      "size": 33643,
+      "sha256": "d9a752ee6b1dccc24ba466540236a8e27f448d4781cc7380d1a57b91181d5af7"
+    },
+    {
+      "path": "doc/research/sources-solvers-2026-12-16-C-fmi-coupling-cae.json",
+      "size": 26494,
+      "sha256": "c154b6dc643261a474a3a1c12f3270db9cf2908e3dec55843749af52aed96a95"
+    },
+    {
       "path": "doc/sessions/README.md",
-      "size": 84593,
-      "sha256": "c5ffb266dda457e005883127a3ee4ab8a607d5bd555bb4e0ac2fd213ec827c93"
+      "size": 85792,
+      "sha256": "e9f3006aa2e6bd6faa23fbcc842de14da654a882d40f47423d99bc50a5adcf5c"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3698,6 +3733,16 @@
       "sha256": "397a8a41a5814671f244acdd29f01bd0100517dce45e0eb5b54c9ae2821ea172"
     },
     {
+      "path": "doc/sessions/S119-solver-research/slides.html",
+      "size": 9026,
+      "sha256": "0db7b0cb5dbe8cdcc68a1c1642e62d87631471e2c0397c4cc3ec023878ee008f"
+    },
+    {
+      "path": "doc/sessions/S119-solver-research/\u89e3\u8aac\u66f8.md",
+      "size": 6423,
+      "sha256": "6bc48e9670ec67510d254640a08b1e0262ef3464e1b8b4ca281521ac9b982865"
+    },
+    {
       "path": "doc/sessions/S120-astro-site/slides.html",
       "size": 5885,
       "sha256": "528e5c780c9aeba4664b6f46a3176b50abbc2ed617b0364ef804fd9f1a8f320b"
@@ -4576,6 +4621,11 @@
       "path": "log/work/2026-12-10-s118-stale-not-run.md",
       "size": 4900,
       "sha256": "f421f29e91c31a30f35026a8837e85bdd47fd3888f3496ec8fc5ac2a51a9d47c"
+    },
+    {
+      "path": "log/work/2026-12-16-s119-solver-research.md",
+      "size": 5836,
+      "sha256": "95ea11548974f5d67ada8f3db2cdbe3e58707488e757bc4ac2a750e81868ddc3"
     },
     {
       "path": "log/work/2026-12-16-s120-astro-site.md",
@@ -6243,6 +6293,11 @@
       "sha256": "20328d649c37326c632d784fec35d2310b5aa9799c1dd3933cbf55ea27d113fb"
     },
     {
+      "path": "tests/test_solver_sources.py",
+      "size": 1620,
+      "sha256": "d3c55d89d67b134605f74a8efd8df21610957606b1a3e4063ebc7198ded29ef0"
+    },
+    {
       "path": "tests/test_ssp_offline.py",
       "size": 639,
       "sha256": "dee0b29852a5f682a570c6905abc36e557f19242e3839b82812b5454b6f00c05"
@@ -6269,8 +6324,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 1957,
-      "sha256": "a88b535b5f93a1dff7db5ab18fb727c9275230db5ff328bf1e65db27bc49ffcc"
+      "size": 1987,
+      "sha256": "3ae7cb676c9645863b263778e0ac68652e637ea6dbca6ab56318ef2ae8519f37"
     }
   ]
 }
