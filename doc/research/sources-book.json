@@ -389,16 +389,23 @@
           "chapters": [
             "05"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "how": "本文を再取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。latest の題は v2.0.0-dev の手引き",
+          "chapters": [
+            "05"
+          ]
         }
       ],
-      "evidence": "最新版の既定の積分法は auto（DASSL は 1.27 までの既定で非推奨と読める）。許容誤差の既定値は確かめられなかった【未確認】。",
+      "evidence": "latest は開発版 v2.0.0-dev の手引きで、既定の積分法は auto（状態なしは陽 Euler、daeMode は IDA、他は CVODE）。DASSL は 1.27 までの auto の選択で、2.0.0 で削除予定の非推奨。1.27.2 の既定は dassl（版つきの 1.27 の手引き、v1.27.2 のソースも同じ）。auto が既定になった版は【未確認】。許容誤差の既定値はこのページに無い。",
       "reachability_s067": {
         "date": "2026-12-02",
         "http_status": 200
       },
       "read_level": "body",
-      "checked_on": "2026-12-03",
-      "read_level_note": "S109 で取得",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S109 で取得、S130 で再取得",
       "s109_fetch": {
         "date": "2026-12-03",
         "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
