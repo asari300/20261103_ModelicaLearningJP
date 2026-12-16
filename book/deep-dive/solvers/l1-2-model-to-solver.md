@@ -101,7 +101,7 @@ OpenModelica 1.27 の手引きの旗の一覧は、変換の中の選択を、�
 - 次のページ: [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - [L1-7 DAE とイベントの入口](l1-7-dae-events.md)（`when` とゼロ交差、代数ループ）
 - [L2-6 DAE の数学](l2-6-dae-math.md)（index、Pantelides の算法、整合な初期値、拘束のドリフト）
-- 準備中: L3-1「OpenModelica のソルバー」
+- ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)
 
 ## 出典
 

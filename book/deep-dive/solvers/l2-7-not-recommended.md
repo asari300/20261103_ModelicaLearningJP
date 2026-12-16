@@ -91,7 +91,8 @@ python3 -m unittest tests/test_solver_experiments.py
 ## もっと深く
 
 - 前のページ: [L2-6 DAE の数学](l2-6-dae-math.md)、[L2-4 多段法](l2-4-multistep.md)
-- 準備中: L1-8「ソルバーの選び方」、L3-1「OpenModelica のソルバー」（非推奨の中身と版の差）、L3-2「他の Modelica ツールと商用ツール」
+- ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)（非推奨を実際に動かした記録と版の差）
+- 準備中: L1-8「ソルバーの選び方」、L3-2「他の Modelica ツールと商用ツール」
 - 教科書: [314]、[406]（書誌だけ確認。内容は引いていません）。
 
 ## 出典

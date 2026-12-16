@@ -1,0 +1,19 @@
+model,method,build,flags,accepted,completed,steps,f_calls,jac_calls,max_error,note
+Stiff2,dassl,default,,yes,yes,160,202,28,1.899e-06,
+Stiff2,dassl,default,-jacobian=coloredNumerical,yes,yes,160,202,28,1.899e-06,
+Stiff2,dassl,default,-jacobian=internalNumerical,yes,yes,160,258,28,1.899e-06,
+Stiff2,dassl,default,-jacobian=numerical,yes,yes,160,202,28,1.899e-06,
+Stiff2,dassl,default,-jacobian=coloredSymbolical,yes,yes,160,202,28,1.899e-06,jacobian_fallback
+Stiff2,dassl,default,-jacobian=symbolical,yes,yes,160,202,28,1.899e-06,jacobian_fallback
+Stiff2,dassl,default,-jacobian=nonsense,no,no,,,,,unknown_flag_value
+Stiff2,dassl,symjac,-jacobian=coloredSymbolical,yes,yes,160,202,28,1.899e-06,
+Stiff2,dassl,symjac,-jacobian=symbolical,yes,yes,160,202,28,1.899e-06,
+Stiff2,cvode,default,,yes,yes,581,607,10,5.523e-07,
+Stiff2,cvode,default,-cvodeLinearMultistepMethod=CV_ADAMS,yes,yes,581,607,10,5.523e-07,cvode_lmm=CV_BDF
+Stiff2,cvode,default,-cvodeLinearMultistepMethod=CV_BDF,yes,yes,9419,9677,0,2.37e-05,cvode_lmm=CV_ADAMS
+Stiff2,cvode,default,-cvodeNonlinearSolverIteration=CV_ITER_FIXED_POINT,yes,yes,581,607,10,5.523e-07,cvode_lmm=CV_BDF
+Stiff2,cvode,default,-cvodeNonlinearSolverIteration=CV_ITER_NEWTON,yes,yes,6760,7272,0,0.00011,cvode_lmm=CV_BDF;not_recommended_combination
+RoomControl,dassl,default,,yes,yes,2021,2329,1671,0.0122,
+RoomControl,dassl,default,-noRootFinding,yes,yes,3277,3642,2732,0.03754,
+RoomControl,ida,default,-noRootFinding,yes,yes,3533,3849,2732,0.03754,
+RoomControl,gbode,default,-gbm=rungekutta -gbctrl=const,yes,yes,755,3775,0,1.527e-05,
