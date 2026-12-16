@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S130 05 章の既定の積分法を事実に合わせる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S130 05 章の既定の積分法を事実に合わせる">
+
+<section class="slide" id="S01">
+  <span class="tag">S130 · 2026-12-16 · 本文の修正</span>
+  <h1>「既定は auto」は開発版の話だった</h1>
+  <p class="lead">05 章の出典 [47] の latest は v2.0.0-dev。1.27.2 の既定は dassl で、05 章の字数は増やさずに直した。</p>
+  <div class="big">auto が既定になった版は<b>未確認のまま</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">直した事実</span>
+  <h1>2 か所の前と後</h1>
+  <table class="compact">
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>144 行</td><td>手引きの「既定は auto」がどの版からかは【未確認】</td><td><code>auto</code> は受け付けず、auto が既定になった版は【未確認】</td></tr>
+    <tr><td>149 行 [47]</td><td>最新版の既定の積分法は auto。許容誤差の既定値は確かめられなかった</td><td>latest は開発版 v2.0.0-dev で、既定は auto、DASSL は非推奨</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">区分</span>
+  <h1>公式の記述・ソース・手元・CI を分ける</h1>
+  <table class="compact">
+    <tr><th>内容</th><th>区分</th></tr>
+    <tr><td>1.27（題 v1.27.2）の手引き: dassl が既定。latest: auto が既定、DASSL は非推奨</td><td>公式の記述の直読（2026-12-16）</td></tr>
+    <tr><td>v1.27.2 のソース: <code>dassl (default)</code></td><td>ソースの直読</td></tr>
+    <tr><td>omc 1.27.2 は dassl・1e-6、<code>-s auto</code> は不可</td><td>手元で実行（S116 の記録。今回は実行していない）</td></tr>
+    <tr><td>CI のログは dassl・1e-6</td><td>CI で実行（run 48304977822）</td></tr>
+    <tr><td>auto が既定になった版</td><td class="warn">未確認【未確認】</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">字数</span>
+  <h1>上限を超えた章は 1 字も増やさない</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5936→5933</span><span class="l">05 章（型 B、上限 4000 を超過済み）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">導線・新しい出典（字数の余裕 3 字）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>05 章から掘り下げへの導線を入れるか（字数が要る。既定は入れない）。</li>
+    <li>05 章の Sources に 1.27 の手引き [323] を足すか（既定は足さない）。</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

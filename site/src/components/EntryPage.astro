@@ -1,6 +1,7 @@
 ---
 // 章・演習・用語集などの 1 ページ分。本文の H1 はそのまま使う（Markdown の最初の見出しがタイトル）
 import { render } from 'astro:content';
+import TryItScript from './TryItScript.astro';
 import Base from '../layouts/Base.astro';
 import { h1 } from '../lib/book';
 const { entry, kind } = Astro.props;
@@ -12,4 +13,5 @@ const level = kind === '掘り下げ資料' ? entry.id.match(/(?:^|\/)l([123])-\
 <Base title={h1(entry)} mermaid={entry.body.includes('```mermaid')}>
   <p class="crumbs"><a href={base}>目次</a>{kind && ` / ${kind}`}{level && <> <span class={`level level-${level}`}>L{level}</span></>}</p>
   <article><Content /></article>
+  {entry.body.includes('<!-- modelica-try-it:') && <TryItScript />}
 </Base>

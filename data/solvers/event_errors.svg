@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Largest error of fixed-step RK4 across a switching event, with and without locating the event</title>
+<desc>Heater switched off when y reaches 0.5, over 3 s. log10 of the largest error against log10 of the step size. When the jump falls inside a step, the error does not fall steadily: it depends on where the jump falls in the step and is of the size 0.01 to 0.3 times the step. With the event located by bisection, the error falls with the 4th power of the step and reaches round-off level.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="330.47" x2="698" y2="330.47" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="334.47" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-14</text>
+<line x1="78" y1="288.75" x2="698" y2="288.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="292.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-12</text>
+<line x1="78" y1="247.04" x2="698" y2="247.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="251.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-10</text>
+<line x1="78" y1="205.32" x2="698" y2="205.32" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="209.32" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-8</text>
+<line x1="78" y1="163.60" x2="698" y2="163.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="167.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="121.88" x2="698" y2="121.88" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="125.88" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="80.16" x2="698" y2="80.16" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="84.16" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="92.47" y1="354" x2="92.47" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="92.47" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-3.0</text>
+<line x1="216.25" y1="354" x2="216.25" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="216.25" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2.5</text>
+<line x1="340.02" y1="354" x2="340.02" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="340.02" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2.0</text>
+<line x1="463.79" y1="354" x2="463.79" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="463.79" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.5</text>
+<line x1="587.57" y1="354" x2="587.57" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="587.57" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,77.39 611.56,68.96 537.04,87.47 462.52,108.44 388.00,91.04 313.48,102.38 238.96,100.27 164.44,120.75 89.92,128.27" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,140.90 611.56,166.14 537.04,191.09 462.52,216.40 388.00,241.58 313.48,266.69 238.96,291.81 164.44,316.91 89.92,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">jump inside a step</text>
+<line x1="238" y1="24" x2="256" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="262" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">event located by bisection</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of step size dt (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of largest error (V)</text>
+</svg>

@@ -1,0 +1,7 @@
+rtol,treatment,accepted_steps,rejected_steps,f_evaluations,smallest_step_s,max_error_v
+0.001,jump ignored,6,2,49,0.1,0.01426
+0.001,stopped at the event,7,0,44,0.009892,0.0001266
+1e-06,jump ignored,25,12,223,0.0001313,1.73e-06
+1e-06,stopped at the event,16,0,98,0.07342,3.992e-08
+1e-09,jump ignored,73,19,553,3.579e-07,1.442e-08
+1e-09,stopped at the event,56,3,356,0.003918,3.157e-11

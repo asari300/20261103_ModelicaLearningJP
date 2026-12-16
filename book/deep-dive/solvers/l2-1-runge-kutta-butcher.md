@@ -128,7 +128,7 @@ python3 -m unittest tests/test_solver_experiments.py
 
 - 前のページ: [L1-4 次数と精度](l1-4-order-accuracy.md)
 - 次のページ: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)、[L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)
-- 準備中: L2-5「陰解法の中身: Newton・Jacobian・線形ソルバー」
+- [L2-5 陰解法の中身: Newton・Jacobian・線形ソルバー](l2-5-implicit-newton.md)
 - 教科書: Butcher の本 [326] と Hairer・Nørsett・Wanner の第 1 巻 [313] に、根つき木と次数条件の証明があります（書誌だけ確認。内容は引いていません）。
 
 ## 出典

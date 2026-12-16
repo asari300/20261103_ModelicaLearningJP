@@ -12,6 +12,8 @@
 
 章の外の参考書: [最適化・スイープ・同定の掘り下げ資料](deep-dive/optimization/index.md)（28・33・36 章の続きを、調べる・合わせる・決めるの順に、必要なページだけ降りて読む）。
 
+ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす。章の外の入口）。
+
 ## 基礎とMSL
 
 1. [Modelicaの全体像と学習経路](chapters/01-learning-path.md)

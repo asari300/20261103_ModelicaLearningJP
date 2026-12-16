@@ -1,6 +1,6 @@
 {
-  "git_base": "92eee91659725c4117d55108b4b0a95e5c04cc98",
-  "created_utc": "2026-12-16T12:47:56.806734+00:00",
+  "git_base": "104016318152da6fe25a71bbdde6c39269feafb7",
+  "created_utc": "2026-12-16T12:44:47.259741+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 13829,
-      "sha256": "b8e793ef00aecfec35a0a384e8933e64d5e356d2163bbfd963f2050004f386af"
+      "size": 14014,
+      "sha256": "ca0e672e2588f60cfd9ae41086368a89987c9a674b4481b16cd01a0dc519f8ad"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -299,8 +299,8 @@
     },
     {
       "path": "book/chapters/02-environment.md",
-      "size": 9328,
-      "sha256": "7d594fb21ff4e58497e77c9f34541c3fc11403a7b17bdcc3a88bab5dee0ad38f"
+      "size": 9431,
+      "sha256": "fe165df17ce16ac1d9c5df5e40f9f014e24b5180ca2382c3ee1a4ac8476e3706"
     },
     {
       "path": "book/chapters/03-language.md",
@@ -314,8 +314,8 @@
     },
     {
       "path": "book/chapters/05-numerics.md",
-      "size": 14788,
-      "sha256": "96afe6a0697b8e75ee0c3359e5e25e9040c2fdfd2b550f74d2f0bee92cee9277"
+      "size": 14741,
+      "sha256": "73e71988eeb19060b31fdca326c645f762d8a7a79996c3dc8a944580ab4d3050"
     },
     {
       "path": "book/chapters/06-design.md",
@@ -484,53 +484,33 @@
     },
     {
       "path": "book/deep-dive/optimization/index.md",
-      "size": 19711,
-      "sha256": "4b355b7698e774f0c46ab0ee737931dc7b51af0285a7b8fd5f6a987bc72ea78a"
+      "size": 18376,
+      "sha256": "a599f563f7c9988c9cc50488fbc6a21cb83ae76570042f65fd317bb9a3a242f3"
     },
     {
       "path": "book/deep-dive/optimization/l1-1-sweep-and-doe.md",
-      "size": 11925,
-      "sha256": "d3c8ea13273df2061633fa44ec0f24f31c79e53f3438724406a44a9797c21198"
-    },
-    {
-      "path": "book/deep-dive/optimization/l1-11-cost-reproducibility.md",
-      "size": 12392,
-      "sha256": "3ea33e97cc628c7c47a52a24cf2189ada2b180bdd05d2889864b5894ce8f9f90"
+      "size": 11936,
+      "sha256": "e77d2a816d5879bd58ec8f65fafeefe8ad74a5a58be6620096d63656b7c49aa5"
     },
     {
       "path": "book/deep-dive/optimization/l1-2-sensitivity.md",
-      "size": 11914,
-      "sha256": "d2db7f08ae625d6b54a27457e7b25ceb195ff841dca32ea0450e93c56961ae4b"
+      "size": 11831,
+      "sha256": "86b89fed4dcb175c8c770326d686bb181b095c616f76b95de72e249f22d039ff"
     },
     {
       "path": "book/deep-dive/optimization/l1-3-identification.md",
-      "size": 11678,
-      "sha256": "e54251a8d9edb0d860ff4ed130e20abc5a8f8f750a3a1bbd32e2c33199379b7f"
+      "size": 11672,
+      "sha256": "6fd0d276a04e915b417f044e0d62e45bf836ea9f1538bc9dc6da3da9f05bb09c"
     },
     {
       "path": "book/deep-dive/optimization/l1-4-search-methods.md",
-      "size": 13312,
-      "sha256": "67785bef027e26e38c2ddbf2099b1427e39e136ea619584973f890026a7eba17"
-    },
-    {
-      "path": "book/deep-dive/optimization/l1-5-gradient-methods.md",
-      "size": 12816,
-      "sha256": "d77e2ae5f9b0a533432b385bbcd336f7f9632b1542e427d016df3ac279fd01c7"
-    },
-    {
-      "path": "book/deep-dive/optimization/l1-6-global-methods.md",
-      "size": 10594,
-      "sha256": "18dd769b0cecfd946b5e49cb06159419619102f77285e5df16142d4f462f1a23"
-    },
-    {
-      "path": "book/deep-dive/optimization/l1-8-monte-carlo.md",
-      "size": 10208,
-      "sha256": "134759e82996e8f0cf94cd3ef2188d52d561033cee5c8c466fd1f82c43363dc3"
+      "size": 13306,
+      "sha256": "486e18b5759698eb5106582757a5502dece1e551959fde80499f93e91a18daca"
     },
     {
       "path": "book/deep-dive/solvers/index.md",
-      "size": 7076,
-      "sha256": "9de8ace577ea0355dbdbf82b99755b62b5fac964dc68246f7df89e95e7b3697f"
+      "size": 7550,
+      "sha256": "77b36c0f2399200d60799f58b2097f988e60531a2798062cdb1bfa4f1675bef5"
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
@@ -539,38 +519,58 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-2-model-to-solver.md",
-      "size": 14148,
-      "sha256": "66a7088ecadb0e6f023767302b040c6b6742a0c048058ef43770e924f863d1e7"
+      "size": 14165,
+      "sha256": "a510019829850f7cd4d040ef75e0b673ad7ce64023e1a9a8adb87c7400c0b96b"
     },
     {
       "path": "book/deep-dive/solvers/l1-3-explicit-implicit.md",
-      "size": 10288,
-      "sha256": "1d07cc6514205e9929ce535cfe5a338dd96a9338e318d3ba887cb2ecc4b58ce1"
+      "size": 10299,
+      "sha256": "9729b11524f232374de2487a59c97de823846bb1c9891ca1f298b2a0f5e92cbc"
     },
     {
       "path": "book/deep-dive/solvers/l1-4-order-accuracy.md",
-      "size": 10608,
-      "sha256": "c6a4b1c1b60b122767d2051e017d088e4188a29ccd3d2fee1994e7fb1ba34f5c"
+      "size": 10616,
+      "sha256": "245eaf107c941ece2c128b4a492a4d3f1d944e71655131eb4233f9611a0e6428"
     },
     {
       "path": "book/deep-dive/solvers/l1-5-stiffness.md",
-      "size": 10265,
-      "sha256": "708d9654c2db75e44c6f1b6ae2b0f7c97793c99c2f62d64f5e2b39f535dadc7f"
+      "size": 10337,
+      "sha256": "e7c7c71df1a0d5a5a55742f0b5e67af4f627ce90ceda236267d8181c5806cc3c"
+    },
+    {
+      "path": "book/deep-dive/solvers/l1-6-step-control.md",
+      "size": 11972,
+      "sha256": "97635bb5c196d10bdc068170ea6672b961e1f2754bff3ba8d708d16bacbdc62a"
+    },
+    {
+      "path": "book/deep-dive/solvers/l1-7-dae-events.md",
+      "size": 13509,
+      "sha256": "f75dc1a9a3d21ad8e82b79971ec916b03b8dbcf9b7fd75f0c21a99bb7ad1f269"
     },
     {
       "path": "book/deep-dive/solvers/l2-1-runge-kutta-butcher.md",
-      "size": 13135,
-      "sha256": "056ed20cdd12f49d249ec5f58905da2752c7de701bd28e90ce6a33367691d9d9"
+      "size": 13146,
+      "sha256": "7f7d9411b5761edb57efec56a2a1198d6ffdc144af722948c46fc8700430b7b7"
     },
     {
       "path": "book/deep-dive/solvers/l2-2-dormand-prince.md",
-      "size": 14791,
-      "sha256": "0c077ecdbcd885776a3c7012fa270e3c73a9193a00a5e1d39796b79cf706d5d8"
+      "size": 14810,
+      "sha256": "97b8c5447635d45829dd6a196d9be9e831c60600e84f7170e725deb7a94c1393"
     },
     {
       "path": "book/deep-dive/solvers/l2-3-stability-regions.md",
-      "size": 12167,
-      "sha256": "24dab3930ddcadddbce0ac3139208ce658cb3a5c1a124213c57b4ae6144f6eaa"
+      "size": 12183,
+      "sha256": "4318abe8ae1a6d2183d295b9dc1e4858d0a124f0b0b2374324e7deefb696a0fe"
+    },
+    {
+      "path": "book/deep-dive/solvers/l2-4-multistep.md",
+      "size": 13820,
+      "sha256": "b2cded26b09f2e60f85211926b16a1b3943122448ea139b7adbd32e2ee58de19"
+    },
+    {
+      "path": "book/deep-dive/solvers/l2-5-implicit-newton.md",
+      "size": 13339,
+      "sha256": "19ba6e41bed57e757c76604ac10317b03d69dd74acd48340a257ad8b7bd412ba"
     },
     {
       "path": "book/exercises/01.md",
@@ -1474,18 +1474,23 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 45126,
-      "sha256": "e080085c2c9e83c85637616b82b9a6b15dc8e7793d5c0f270da8db0b208fea72"
+      "size": 44236,
+      "sha256": "e68f2ea972a9d875f544abc1f248357cfde9067f320bcfd84d337a36bc79ae1d"
     },
     {
       "path": "book/index.md",
-      "size": 4809,
-      "sha256": "5f0b47d30872cbe6f3eed25abf97f1c97587f460112d398743bb904e0812fd38"
+      "size": 4978,
+      "sha256": "faed3d66d15064381ce48515b6c65c945dc35b5711af5499ae084144feb0a40b"
     },
     {
       "path": "book/references.md",
-      "size": 56695,
-      "sha256": "3607cc9a3df689a1f990d8c3c42794ad8f03b1a8cde8e86e4d5cd8466408aea9"
+      "size": 56428,
+      "sha256": "e378282df29cf6c0629cf60d915032c52a88985390ea98d8e473bba31cb72bfe"
+    },
+    {
+      "path": "book/start/browser.md",
+      "size": 10121,
+      "sha256": "f54454f6818568d58aec306f211239f531edc8de2c951883944f5d0e3f5f7951"
     },
     {
       "path": "catalog/compatibility.md",
@@ -1968,16 +1973,6 @@
       "sha256": "330965b4fe8cca92a8d43d235941a1c733f5258605dc808b6999c891624a4d8f"
     },
     {
-      "path": "data/optimization/cost_counts.csv",
-      "size": 699,
-      "sha256": "0276974103152f3f3d91a89bc68711a3b2b06a0df07fcd5bf59be400e7e3d6be"
-    },
-    {
-      "path": "data/optimization/cost_wall.csv",
-      "size": 139,
-      "sha256": "ff225c96136a50bdd413ab8a362d9b210495a57b974f0c3968d26d8f249f5469"
-    },
-    {
       "path": "data/optimization/design_error.csv",
       "size": 133,
       "sha256": "40044f93169d195bd8e5273155e25d21140816a08797febee2d99c35c506f192"
@@ -2008,39 +2003,9 @@
       "sha256": "18e3d10769865fac9e6849623d7f60515e68ae06146f41b0b6e8e48f85efedd7"
     },
     {
-      "path": "data/optimization/global_room.csv",
-      "size": 736,
-      "sha256": "f9936a6d95ae9b8a602903d05c5bfff60f45c0b80221d5b319c640607546e076"
-    },
-    {
-      "path": "data/optimization/global_study.csv",
-      "size": 432,
-      "sha256": "e67917781b2a49ba234be15bfe33f043bd833ad3dde8c700dd85b212658aa2e0"
-    },
-    {
-      "path": "data/optimization/global_success.svg",
-      "size": 3914,
-      "sha256": "6f51dc79eb0284c16b624195e4857ded737c621887d213ffc117a3ca9280e386"
-    },
-    {
       "path": "data/optimization/gn_trace.csv",
       "size": 1148,
       "sha256": "05a4841367116b611a315647c75a5e1b3504ccf648d41aea43637eb8da3d95b1"
-    },
-    {
-      "path": "data/optimization/gradient_convergence.svg",
-      "size": 5450,
-      "sha256": "88f89560cd916ff2d9e58aa45bd4ff6e073ff41f1f07116858769695d6813a05"
-    },
-    {
-      "path": "data/optimization/gradient_fd.csv",
-      "size": 767,
-      "sha256": "d79a71060d4b153c0cfad5628782f52109fae0dcae42f20a5363a72af694ff6b"
-    },
-    {
-      "path": "data/optimization/gradient_methods.csv",
-      "size": 742,
-      "sha256": "db09dc00105523c938d2d39bb5805b3bdceff2d82a32bcb518e5cac4c9c8ef19"
     },
     {
       "path": "data/optimization/gradient_noise.csv",
@@ -2058,26 +2023,6 @@
       "sha256": "e97f4dac19b23d8a80c7a134de6962b2c56ccdf512fdcb381199b75e89c71a98"
     },
     {
-      "path": "data/optimization/mc_distribution.csv",
-      "size": 168,
-      "sha256": "81fc1bdddde3992647b552dc9c19a82e249bc61a2c6edab31a3c78d0503286b7"
-    },
-    {
-      "path": "data/optimization/mc_error.csv",
-      "size": 180,
-      "sha256": "b9e7274c5152e526e12f97885486cc5d8fde8fdb9533fa17e2a662d371dde836"
-    },
-    {
-      "path": "data/optimization/mc_error.svg",
-      "size": 3800,
-      "sha256": "e17fadfa380ef3d8615ab84c022925b923dcd9a97ce0101c905a572365d97065"
-    },
-    {
-      "path": "data/optimization/mc_linearisation.csv",
-      "size": 174,
-      "sha256": "d6c511e860064e39d7b0764400ed0ac5e7bd4b8d5e6ff99955919120eed00ed3"
-    },
-    {
       "path": "data/optimization/morris.csv",
       "size": 327,
       "sha256": "44d756db0fcd345a30337f0f48f90d6bc029037fb7a080319b2a6135035eb1cf"
@@ -2086,11 +2031,6 @@
       "path": "data/optimization/run_count.csv",
       "size": 128,
       "sha256": "dc8e81a483b3c402c453b00243e3ebb2c4bc080bcd66e7c6045b291391b4f40e"
-    },
-    {
-      "path": "data/optimization/run_records.csv",
-      "size": 1165,
-      "sha256": "abc0a93938f02add7b6fbf63aacedf16aece5b91e22cc63a08c1b9982a7652e3"
     },
     {
       "path": "data/optimization/search_evals.csv",
@@ -2111,11 +2051,6 @@
       "path": "data/optimization/split_rms.svg",
       "size": 4767,
       "sha256": "6d12e59eab79be9ee1dd678c751303d57e92ccc490031f8ec84efab1d7feebb7"
-    },
-    {
-      "path": "data/optimization/sum_by_workers.csv",
-      "size": 223,
-      "sha256": "ce8ab6daf088106d92e1e6b5bb901781b09a7a0ca1eda423252f45b6bad3644c"
     },
     {
       "path": "data/optimization/window.csv",
@@ -2338,6 +2273,11 @@
       "sha256": "d3f796af177ecbaa1b3084162a3e89e80aa56d2728ac87bb08ae8e2da5315594"
     },
     {
+      "path": "data/solvers/adams.csv",
+      "size": 390,
+      "sha256": "869eef971a26328fab2910f73de20b09ed675c4ef0bdeda4941bb61070eae149"
+    },
+    {
       "path": "data/solvers/adaptive_late_step.csv",
       "size": 218,
       "sha256": "15a3aecdbdfeb935408327a5323dbb3b1df038ce570b5ff8058b3b7bcc3c405c"
@@ -2358,6 +2298,11 @@
       "sha256": "79f87cf23f528215a9aa7694a00f71c2f9c81ec3a07cd8073e201e51c064dd27"
     },
     {
+      "path": "data/solvers/algebraic_loop.csv",
+      "size": 195,
+      "sha256": "1c74105b80345f14a9b41ec4a2550ff287b1d8b69644b4430c281afab1e52691"
+    },
+    {
       "path": "data/solvers/amplification.csv",
       "size": 1507,
       "sha256": "9a9aa94d7a8626752b4b00f3cf4e15f0b9b428409bebd84fa4fbaf6d58a5354b"
@@ -2368,9 +2313,59 @@
       "sha256": "b4462252fabe1f98b7055e4ad82487835d544756af717a0a8ab8c108cf66c87a"
     },
     {
+      "path": "data/solvers/atol_effect.csv",
+      "size": 205,
+      "sha256": "a7a5517d2e470e36b994de6d17097f58fe6b303c2d27f44957de8f43d538965f"
+    },
+    {
+      "path": "data/solvers/ball_bounce.csv",
+      "size": 227,
+      "sha256": "8f7496901f45d7b90e48e74dbb5c895a241ac3b3fcb0f39b4407c91c8c8a4104"
+    },
+    {
+      "path": "data/solvers/bdf_coefficients.csv",
+      "size": 545,
+      "sha256": "e12ebc068b2f11cfd71ac038fbb81cac6a9f8094bd157ae67661fff6620551f2"
+    },
+    {
+      "path": "data/solvers/bdf_orders.csv",
+      "size": 867,
+      "sha256": "7ce3aa622a352a42405c1c607577b7a806710ea55943140c7cc71b6d377d3d43"
+    },
+    {
+      "path": "data/solvers/bdf_probe.csv",
+      "size": 285,
+      "sha256": "69cf4e637223f7c2c15c510f7e57ab99be4ffcd6057ed1b8df1062cb5b9217cd"
+    },
+    {
+      "path": "data/solvers/bdf_regions.svg",
+      "size": 35625,
+      "sha256": "cb8858d051e858b57331f315df67baf1aa9fde6ecc91e9bbcb60d7e5983181eb"
+    },
+    {
+      "path": "data/solvers/bdf_regions_left.svg",
+      "size": 25037,
+      "sha256": "86edf45ce26c4f0e58e5165fd3bf67334237a2f96259614e68ecd2e587a27d93"
+    },
+    {
+      "path": "data/solvers/bdf_stability.csv",
+      "size": 460,
+      "sha256": "93028ce91c5f78befb3202bf39c68c5b5299195c9ba55faed6ae907e6c490a45"
+    },
+    {
       "path": "data/solvers/butcher_checks.csv",
       "size": 231,
       "sha256": "c6d5e3d4d81d23601bf69786cbb4f87f5f34ab87f4816e2d02bc549002e60ccd"
+    },
+    {
+      "path": "data/solvers/event_errors.svg",
+      "size": 4524,
+      "sha256": "3a7a0b0d81b0b501844a9dce57d3c7654a4a4264c67ddaf57936583d6e053203"
+    },
+    {
+      "path": "data/solvers/explicit_vs_implicit.csv",
+      "size": 370,
+      "sha256": "a882e996cfbf7ca51f5f9175244e5eae3d1716afa3ac248b963e8e4c6189871a"
     },
     {
       "path": "data/solvers/family2_errors.csv",
@@ -2378,14 +2373,54 @@
       "sha256": "b34949fcd8f974b05260d2535dfbecf1d975c22a3d5aaa649a26854a3234c043"
     },
     {
+      "path": "data/solvers/fixed_vs_adaptive.csv",
+      "size": 389,
+      "sha256": "202f3a68bef3b77815160ca882a2de189166cc7c26c8d147c3b641181d59b3ab"
+    },
+    {
+      "path": "data/solvers/global_error.csv",
+      "size": 275,
+      "sha256": "fd95a22d2c3dae30686e5c7dff4dca9a5d4250f2eb2a0176efc61676c71f74fa"
+    },
+    {
+      "path": "data/solvers/heater_adaptive.csv",
+      "size": 390,
+      "sha256": "161cba533b27c90b26a2fc1d98d2bfcc9e132e74daa01ad39b3d991e54aa2877"
+    },
+    {
+      "path": "data/solvers/heater_fixed.csv",
+      "size": 358,
+      "sha256": "1cdff6cbf502d18a1d4c3b1e6c23216b3eebcb273b9b2ed870f152dc1614bcc6"
+    },
+    {
       "path": "data/solvers/implicit_newton.csv",
       "size": 281,
       "sha256": "3a3da12fc92db99604206d467948b858be97c4758c285e0dc95f7726520ade04"
     },
     {
+      "path": "data/solvers/jacobian_checks.csv",
+      "size": 204,
+      "sha256": "3ca4194675a937118ddf1ee537757e5b0bdd01f9688a1d722c88e5f3c706161e"
+    },
+    {
       "path": "data/solvers/limit_scan.csv",
       "size": 220,
       "sha256": "789548cedaf2bb236434dd6af3e93578ed056a02e087c44fd5b23199fc625bee"
+    },
+    {
+      "path": "data/solvers/missed_crossings.csv",
+      "size": 68,
+      "sha256": "63a6cd2827faf83e2f29d63511eeddfd3b777dac56df6ec237a4181920a60ef0"
+    },
+    {
+      "path": "data/solvers/newton_residuals.csv",
+      "size": 667,
+      "sha256": "9de516b1339d5e13782397df7b4a3e66e0d8c03579d4280e6a41ae681836e6c8"
+    },
+    {
+      "path": "data/solvers/ops_check.csv",
+      "size": 338,
+      "sha256": "0c996e46cd188abff01c1a5b9dc5b06d5aa777372a91d13d526da44b733f3d1b"
     },
     {
       "path": "data/solvers/order_slopes.csv",
@@ -2441,6 +2476,16 @@
       "path": "data/solvers/work_for_error.csv",
       "size": 142,
       "sha256": "e6c171e14e1c156d0e95302eb3549bb9f01e2e329054dfb62bb8292c9e768b7e"
+    },
+    {
+      "path": "data/solvers/work_precision.csv",
+      "size": 354,
+      "sha256": "63cfb7f291e47d6fd84bf85f418c5f8039c90ea255adb27ade869c59881f85d2"
+    },
+    {
+      "path": "data/solvers/work_precision.svg",
+      "size": 4038,
+      "sha256": "fe46f7c1fa31098283dbc9cb2c21205df7906ed0b88e73f3cd7b394f7cb25f48"
     },
     {
       "path": "data/ssp-tree/ssd_elements.csv",
@@ -2536,6 +2581,11 @@
       "path": "doc/adr/0008-astro-site.md",
       "size": 3898,
       "sha256": "04dd6cfda1900d9981671a6739e99055087bdee958cc66c1faf4492dcb4cc110"
+    },
+    {
+      "path": "doc/adr/0009-browser-entry-island.md",
+      "size": 5880,
+      "sha256": "0c336a9a63629670647bd2f2d96db59199917fcebe5be2f5c9007758e3961cd4"
     },
     {
       "path": "doc/assets/slides.css",
@@ -2704,8 +2754,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 132090,
-      "sha256": "cf763efca1510b6c0204a15429aae710f9e1cd76d4cc1ad33c150169815d947d"
+      "size": 133465,
+      "sha256": "64f119d55e3fd4a50e42a97d07591a508acb7e56f01a3429a50debc9682a7205"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2899,8 +2949,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 229710,
-      "sha256": "2fe5afe1e1b7251f8f2f1822bd43fb4df44e347efbff5240a970dae0be3905f9"
+      "size": 230184,
+      "sha256": "c419ceb41ccc869b99c363faeec50fafea67644cdf8dd7dddc2c29df42b103c4"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -2944,8 +2994,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 93944,
-      "sha256": "1c8e341f73753d19992767acb721b3e2394bcdf07056be7e101fc473bbbc4db1"
+      "size": 95174,
+      "sha256": "879e5ee7ff7891c3f5d428e44b196748f008f6c20bb842055f862905ddfdc0e5"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -4183,6 +4233,16 @@
       "sha256": "f71f09e79f454689050002bffc42716f622257fecfa50fef22ca009f063254c4"
     },
     {
+      "path": "doc/sessions/S126-browser-entry/slides.html",
+      "size": 5139,
+      "sha256": "1a32c96a8cf85f574779b9f8a861f318a31892cc98225e36a52394f49383d4c0"
+    },
+    {
+      "path": "doc/sessions/S126-browser-entry/\u89e3\u8aac\u66f8.md",
+      "size": 6089,
+      "sha256": "68993a2b6aba804712eeb8f36f44cc16c56b4ca04f92e6529f4be9d4103082d4"
+    },
+    {
       "path": "doc/sessions/S127-optimization-deep-dive-1/slides.html",
       "size": 6777,
       "sha256": "48680d41f675baf30b4fae534c8071222472b5c4f0851e2126c455cc7608990e"
@@ -4193,14 +4253,24 @@
       "sha256": "145de5b24130795fde94c6040382289bc78c5dd17ab21a09eafbd386010905d8"
     },
     {
-      "path": "doc/sessions/S129-optimization-deep-dive-2/slides.html",
-      "size": 6790,
-      "sha256": "d5a9e73b9d9099bdad17dbb82f0590d9e6219d9060f209fc15b4ea578dfcec7f"
+      "path": "doc/sessions/S128-solver-deep-dive-3/slides.html",
+      "size": 4736,
+      "sha256": "43f82de77c7bbe30581cce47fa014eda0b40475465942ea89f2ea13d411d425d"
     },
     {
-      "path": "doc/sessions/S129-optimization-deep-dive-2/\u89e3\u8aac\u66f8.md",
-      "size": 8704,
-      "sha256": "a3c8d019f589f901437482c6e327798996f757e326f0edf548425f930a00cb4c"
+      "path": "doc/sessions/S128-solver-deep-dive-3/\u89e3\u8aac\u66f8.md",
+      "size": 5572,
+      "sha256": "3b36918442779432fd1406a75769b0bcd9127a6a3d25e2b299a32ea741354d45"
+    },
+    {
+      "path": "doc/sessions/S130-ch05-solver-default/slides.html",
+      "size": 3102,
+      "sha256": "cdfe6922c6180d4abdadd150cfa4558f72fa7cddee31cfbe35a382c467f09bdb"
+    },
+    {
+      "path": "doc/sessions/S130-ch05-solver-default/\u89e3\u8aac\u66f8.md",
+      "size": 5565,
+      "sha256": "f2f33cac139d35bf9e2973153a200c77b4e73c79b58dc6e19faa8d2d889bab4e"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -5108,14 +5178,24 @@
       "sha256": "d42049aa82e7239a4a3189c3638249ffe3c9000ee2df58545b08426670266600"
     },
     {
+      "path": "log/work/2026-12-16-s126-browser-entry.md",
+      "size": 4450,
+      "sha256": "ac59037e5d6078e1370ebe9b29e2a21315ff78967a7ce156e406be664e6660bf"
+    },
+    {
       "path": "log/work/2026-12-16-s127-optimization-deep-dive-1.md",
       "size": 4518,
       "sha256": "0dc71aa095c324ae8c636a3ce645c4b39acce44a98e2bd8092b09a1960d8376d"
     },
     {
-      "path": "log/work/2026-12-16-s129-optimization-deep-dive-2.md",
-      "size": 4948,
-      "sha256": "6bad6264b90e85b961b6776477f5dc89ca9d87d4d1df3ded07a41f5fb18b24d8"
+      "path": "log/work/2026-12-16-s128-solver-deep-dive-3.md",
+      "size": 6537,
+      "sha256": "ba0e90a502cf121b90515a2a84ae1783415fdeb08eb6792205c8b2e797c1b70d"
+    },
+    {
+      "path": "log/work/2026-12-16-s130-ch05-solver-default.md",
+      "size": 4173,
+      "sha256": "6a845e589cb8e25e2962f20cb3822e2be9696fc2140f5e2a4ced4c9fe530424c"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -5229,8 +5309,8 @@
     },
     {
       "path": "site/README.md",
-      "size": 1441,
-      "sha256": "924df20004bb26992d8485e050c3b29c273e45a46977a2d7c28e479738597860"
+      "size": 2471,
+      "sha256": "02c1beb16ceac807f342d87d0e0852af877fd4fbd75a07897e10c5d75005c8e1"
     },
     {
       "path": "site/astro.config.mjs",
@@ -5249,13 +5329,18 @@
     },
     {
       "path": "site/src/components/EntryPage.astro",
-      "size": 830,
-      "sha256": "e7d7ac05170b82749863b162224ea09472546fbff49d8bc9c94c6ecdf940ab7c"
+      "size": 945,
+      "sha256": "c3c5e262f0af56eecdd7a0be175e3fe8db3dca3e0c4141dca208f301a2d57770"
+    },
+    {
+      "path": "site/src/components/TryItScript.astro",
+      "size": 184,
+      "sha256": "c0667de7bc1fd03c1c286d8739221bebdcc69d0826376aeef70e4ac77df1c483"
     },
     {
       "path": "site/src/content.config.ts",
-      "size": 705,
-      "sha256": "85a1066af697450cb841e571981bc808d5b8e6b47ad82eb8ce2d012c0d5306a7"
+      "size": 818,
+      "sha256": "c2884ef2e99a78c366329c0c8ac1341e37075e4bfbb24123ce02b291915c43f4"
     },
     {
       "path": "site/src/integrations/book-assets.mjs",
@@ -5271,6 +5356,11 @@
       "path": "site/src/lib/book.ts",
       "size": 481,
       "sha256": "09a94611bd277c54f89d7107100e9e567dd2e5567e984bcfc8e2fd49b78e660e"
+    },
+    {
+      "path": "site/src/lib/try-it.mjs",
+      "size": 3281,
+      "sha256": "3a3a427f357a45870a8f9d2bbabf283e60642999875f1c7c2b73ffb1efca901a"
     },
     {
       "path": "site/src/pages/[doc].astro",
@@ -5298,14 +5388,24 @@
       "sha256": "2f9858b9d5d9ebc0cb19a81421748ef5f3f96b43548a5006cd0cf645183b3fcd"
     },
     {
+      "path": "site/src/pages/start/[id].astro",
+      "size": 374,
+      "sha256": "b4122d14c18db9d3cf1f54478264a8e309b1404b2b0ebd2e5520cd13fb8f5208"
+    },
+    {
       "path": "site/src/plugins/book-links.mjs",
-      "size": 2777,
-      "sha256": "0de85e6af60ea5da3fe102d44d43816cd41306bd80892ff48ac37d38e4d5afe7"
+      "size": 3237,
+      "sha256": "ec1dcc57be82161c4b0b242effc01175f60b147910992387c25e33931689599d"
+    },
+    {
+      "path": "site/src/scripts/try-it.js",
+      "size": 2031,
+      "sha256": "f057df962ab6102436219e51470d43ffc1ea5b0a78894c347b68338b53d83e93"
     },
     {
       "path": "site/src/styles/site.css",
-      "size": 2118,
-      "sha256": "abadec4082594ea5b0d41460cdeac5e5eadb081363f884e7084b3aa78c8ae8fa"
+      "size": 2501,
+      "sha256": "c1635e959ccbfa07386f5137dc8acc9d055859b39d127834ab378621942f9661"
     },
     {
       "path": "site/tsconfig.json",
@@ -5339,8 +5439,8 @@
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 18325,
-      "sha256": "0e47cad58e3b7739c86ad6ba48b1556d543e1a054ed7666359714cf51148bcf2"
+      "size": 18453,
+      "sha256": "90e3e1539cc16b5d3adeccf64ddebd321b4b80b2f3da815d2cd14afaec836067"
     },
     {
       "path": "slides/chapters/03-language.html",
@@ -5354,8 +5454,8 @@
     },
     {
       "path": "slides/chapters/05-numerics.html",
-      "size": 23828,
-      "sha256": "ea6114d68aa5f647ca40483607e98fc0194c06bef9027cfa39cf7b0fbbabf8b9"
+      "size": 23781,
+      "sha256": "a089cb8c67b0623003393c2b2449758b0c054b220afa4a5a1bff1f49e819e04b"
     },
     {
       "path": "slides/chapters/06-design.html",
@@ -6119,8 +6219,8 @@
     },
     {
       "path": "src/Python/figures/fig_optimization.py",
-      "size": 33448,
-      "sha256": "54ae3081d03de83b936c0a5f603ca3d919100ed84196aab7007069af07ee9376"
+      "size": 18716,
+      "sha256": "71d63cebe8861d89daebc06367d9a0fc6e907e53ee8d3e394ec75fe43fe82479"
     },
     {
       "path": "src/Python/figures/fig_pipe_flow.py",
@@ -6164,8 +6264,8 @@
     },
     {
       "path": "src/Python/figures/fig_solvers.py",
-      "size": 23797,
-      "sha256": "fcae75cff8870b7ca7063005b54ee8993c1c39b6b3c95cd954c48d757fccc54b"
+      "size": 46933,
+      "sha256": "807651985ac2f09452c7deb86e20366c22de10e3b0aa4930df0558c907693fe9"
     },
     {
       "path": "src/Python/figures/fig_ssp_tree.py",
@@ -6203,34 +6303,14 @@
       "sha256": "1382624f7ac936549b55de720c49fe7ed58ea07b0528ab061ddc72bb23888999"
     },
     {
-      "path": "src/Python/optimization/cost.py",
-      "size": 5173,
-      "sha256": "94e5aae1b0b403f136c27acbdfbe84279c70f56c1a916a933d38bb8e31f20867"
-    },
-    {
       "path": "src/Python/optimization/doe.py",
       "size": 5656,
       "sha256": "d5353c0fab1271d6642046c4d1574d83717ea372951bda31ccdecdf342887744"
     },
     {
-      "path": "src/Python/optimization/globalopt.py",
-      "size": 6617,
-      "sha256": "4245890bb98d812f7da0659a76650b8a96d34697873b162e07cd3f50d039d1da"
-    },
-    {
-      "path": "src/Python/optimization/gradient.py",
-      "size": 8923,
-      "sha256": "2519b01c04f36c0c3f9843133cb0230adedd77a815a137d31c9ec6077533cd68"
-    },
-    {
       "path": "src/Python/optimization/identify.py",
       "size": 8160,
       "sha256": "3d581b4d16471b962f5ab3a413fce2bbd25f8fc24879b22ea1aac73c25a8f81e"
-    },
-    {
-      "path": "src/Python/optimization/montecarlo.py",
-      "size": 4331,
-      "sha256": "7ff70680bc31148df7264d09dd39f526783e372db4ca2122e65928d55a28992e"
     },
     {
       "path": "src/Python/optimization/search.py",
@@ -6283,9 +6363,29 @@
       "sha256": "8abaee156990911b3f9a753ef902709573ddd241f531b817ce36fc219987742b"
     },
     {
+      "path": "src/Python/solvers/control.py",
+      "size": 3903,
+      "sha256": "d469ef69431398499e9846e47306331e778b5b0682216dd0780d1c0273aef064"
+    },
+    {
+      "path": "src/Python/solvers/events.py",
+      "size": 8026,
+      "sha256": "5584a972299bf178f2bde9832b64f4c10946fc6685c7863a5c51aa1e91f0fe1e"
+    },
+    {
       "path": "src/Python/solvers/experiments.py",
       "size": 5855,
       "sha256": "c81655e0971a5ca601e95e8914f1d69f50e5c4b3134e3ab163ce00d8f333a678"
+    },
+    {
+      "path": "src/Python/solvers/implicit.py",
+      "size": 13412,
+      "sha256": "43e205cce8c55809ad25cac91e1fbb330db73013cd222adc3b88a23728830b18"
+    },
+    {
+      "path": "src/Python/solvers/multistep.py",
+      "size": 6770,
+      "sha256": "e4eaac3da0b88bc69b1df7bfe5a312451c6cdf5b753a8004ef2505c752083fce"
     },
     {
       "path": "src/Python/solvers/rk.py",
@@ -6623,6 +6723,11 @@
       "sha256": "50a18c6b9edcc9e8bd134fca48bcf20a7b69b552be907f97991003b5b50a6408"
     },
     {
+      "path": "tests/test_browser_entry.py",
+      "size": 2523,
+      "sha256": "5bf828a41e285adfae6b8b7cbf18fb086d0a629ec0b8e1b43f91b3309229334f"
+    },
+    {
       "path": "tests/test_catalog.py",
       "size": 1955,
       "sha256": "f047be1209a6b76520a510a5418a09cbe3212355fac6d05fbb899d36002c0c2b"
@@ -6684,8 +6789,8 @@
     },
     {
       "path": "tests/test_deep_dive_shape.py",
-      "size": 13217,
-      "sha256": "f73a9a82cb3f4fb1f0f1e07cbf841cb186f81664b9ed59ac068b03c6638baec6"
+      "size": 13200,
+      "sha256": "8a7c21098ae56cacf78bf68a5d6f3fbc50ae92317d6ecde20421db6a6cfc78b2"
     },
     {
       "path": "tests/test_existing_code_fixes.py",
@@ -6809,8 +6914,8 @@
     },
     {
       "path": "tests/test_optimization_experiments.py",
-      "size": 24476,
-      "sha256": "7f01f6d75a717b61d7bcc499084925239cfdba49d4c3bb49d18d5c90fa3e7518"
+      "size": 13266,
+      "sha256": "ff53ed911ccb48e167825d9133d594244f053e7014732307af6d0c5788fc9aac"
     },
     {
       "path": "tests/test_parameter_sweep.py",
@@ -6854,8 +6959,8 @@
     },
     {
       "path": "tests/test_site_build.py",
-      "size": 13491,
-      "sha256": "32e9af223664a9f5366942c925f03919f638e5ef32ded59f023b26c00b9fdb8b"
+      "size": 17785,
+      "sha256": "0e8204ee5773021146716199c0d8e0662c562e3c5bc99ebb9e676832ebaab5ac"
     },
     {
       "path": "tests/test_slides.py",
@@ -6864,8 +6969,8 @@
     },
     {
       "path": "tests/test_solver_experiments.py",
-      "size": 17730,
-      "sha256": "4a79c569679e27a52c86dd5bcea7fc1cc89ca841e67f68a39876c21a201a21cf"
+      "size": 28198,
+      "sha256": "7c8ceb2b96b578df9526f79c13e1f72ef32271cb2e9f7b349cedbd8a2a84d7f3"
     },
     {
       "path": "tests/test_solver_sources.py",
@@ -6899,8 +7004,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2092,
-      "sha256": "80407c0d57b2042e56879adc966a78298bde2c4b6af7c8fecae432a6cc47bc6b"
+      "size": 2121,
+      "sha256": "f3d2dc2c1d6bc60a954cea0b3623a735422ee68bf2aec300a31d242e814e82bc"
     }
   ]
 }

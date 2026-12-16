@@ -16,6 +16,8 @@
 
 ## 準備の手順
 
+先に動きだけ見たいなら、[ブラウザ版の入口](../start/browser.md)があります。
+
 ```bash
 git clone <リポジトリの URL> ~/work/ModelicaLearningJP
 cd ~/work/ModelicaLearningJP
