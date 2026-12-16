@@ -30,6 +30,7 @@
 | ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
 | FMU をつなぐ側は何をするか。連成の刻みを大きくすると、なぜ発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
 | CFD・構造・回路・建物のエネルギー計算で、「ソルバー」は何を指すか。OpenFOAM の `ddtSchemes` と `solvers` | [L3-8](l3-8-solver-in-other-cae.md) |
+| 自分のモデルの式を、ほかの道具の積分器に解かせるには。preCICE はソルバーを貸すか。借りた積分器でイベントを見落とすのはなぜか | [L3-9](l3-9-borrowing-solvers.md) |
 
 ## 段とページの一覧
 
@@ -73,7 +74,7 @@
 | L3-6 | [他の FMU 形式とソルバー](l3-6-other-fmu-types.md) | ME は取り込み側が積分、FMI 3.0 の CS の追加、SE とスケジューラ | あり |
 | L3-7 | [マスターアルゴリズムと連成の安定](l3-7-master-algorithm.md) | Jacobi と Gauss-Seidel、外挿、陽的連成の安定の境目、反復と巻き戻し、代数ループの加速、可変の通信刻み | あり |
 | L3-8 | [他の CAE でのソルバーの役割](l3-8-solver-in-other-cae.md) | Modelica・CFD・構造の動解析・回路・建物のエネルギー計算で「ソルバー」が指すものを 1 枚の表に | あり |
-| L3-9 | 外部のソルバーを借りる | ライブラリ、FMI、連成ソフト、`external "C"` | 準備中 |
+| L3-9 | [外部のソルバーを借りる](l3-9-borrowing-solvers.md) | 5 つの経路（ME の FMU、右辺関数、CS の FMU、連成ライブラリ、ツールの設定）と、借りた積分器のイベントの見落とし | あり |
 
 ## この資料の数値
 

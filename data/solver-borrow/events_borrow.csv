@@ -1,0 +1,4 @@
+variant,step_s,switches,exact_switches,final_T_K,max_switch_time_error_s
+"RK4, no event handling",10,0,127,308.15,
+"RK4, event indicators checked at the end of each step",10,124,127,293.53,
+"RK4, event indicators checked at the end of each step",1,127,127,293.54,137.6

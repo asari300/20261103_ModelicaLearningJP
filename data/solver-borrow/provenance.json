@@ -1,0 +1,27 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "fmpy_runs": {
+    "0.3.26": [
+      "cs",
+      "cvode",
+      "events",
+      "rhs"
+    ],
+    "0.3.32": [
+      "cvode"
+    ]
+  },
+  "numpy": "2.5.4",
+  "date": "2026-12-17",
+  "command": "<python with FMPy> src/Modelica/solver-experiments/refresh_solver_borrow.py [--parts rhs,events,cvode,cs]",
+  "models": {
+    "ThermalPlant": "src/Modelica/ThermalPlant/ThermalPlant.mo (C*der(T) = G*(TEnv - T) + Q, 600 s, analytic solution)",
+    "RoomControl": "ModelicaLearningJP.RoomControl (86400 s, 127 switches in the exact solution)"
+  },
+  "cs_patch": {
+    "file": "sources/simulation/solver/cvode_solver.c (inside the CVODE CS FMU)",
+    "old": "if (solverInfo->didEventStep || !cvodeData->isInitialized)    // TODO Save if we have had an event",
+    "new": "if (1 /* reinitialise at every fmi2DoStep */ || solverInfo->didEventStep || !cvodeData->isInitialized)"
+  },
+  "timing": "wall times are not stored"
+}
