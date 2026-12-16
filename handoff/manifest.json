@@ -1,6 +1,6 @@
 {
-  "git_base": "268829dfdc7a9dccada3646b4b2df4058091abc3",
-  "created_utc": "2026-12-16T11:13:18.854570+00:00",
+  "git_base": "fccfcd9e4200a5b363aebac9e3c77b1cd827f9cc",
+  "created_utc": "2026-12-16T11:23:43.354531+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2344,8 +2344,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 125527,
-      "sha256": "02b09aee6ba9b32d4a108941191c09ec2c6d2053699be458ec7182f72bd8c3bd"
+      "size": 126343,
+      "sha256": "bca5efa96476b59423eb2b3223ca74482f018ad7eef481f7884e695aebff02ec"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2493,6 +2493,11 @@
       "sha256": "4b34feb7250f2fbab420beea836be081532cfe6c18a86df372811a7a85c84460"
     },
     {
+      "path": "doc/research/optimization-sweep-2026-12-16.md",
+      "size": 51974,
+      "sha256": "55b4b38d71ba1e537295ed4a31b60cf5dcb4b218b1955c64aaeff82efe574452"
+    },
+    {
       "path": "doc/research/research-followup.md",
       "size": 3853,
       "sha256": "ae1291996ee0e0198dfec5b33be69991251740f7fc14af01788603f3fd4bd863"
@@ -2543,6 +2548,11 @@
       "sha256": "a6af4dc404bc3af28ba18269127bae3debdf534a7f47f46a5975cc2d7301faf3"
     },
     {
+      "path": "doc/research/sources-optimization-sweep-2026-12-16.json",
+      "size": 33359,
+      "sha256": "73806b5c07659cf684ca7e5369a5e3ef251710f7a7f4c7a4b6463c5b1a854673"
+    },
+    {
       "path": "doc/research/sources-research.json",
       "size": 8167,
       "sha256": "10bc6909e4b6722043b42d12eea95cfedb44414d756dd4e5f58db21dde5b4236"
@@ -2564,8 +2574,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 85792,
-      "sha256": "e9f3006aa2e6bd6faa23fbcc842de14da654a882d40f47423d99bc50a5adcf5c"
+      "size": 87016,
+      "sha256": "ceec59ded1c817e2fbcfb76af04face313ca8d7b92dfc06a64d8e0b776b11c8f"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3753,6 +3763,16 @@
       "sha256": "de09fd7af2c048e025a8c8eaac809183e025f41b066d64efda4afa4cc7848ce2"
     },
     {
+      "path": "doc/sessions/S122-optimization-sweep-research/slides.html",
+      "size": 5312,
+      "sha256": "fcfe0617754b2b1ebcd40ea966bdae7c2b6abe16e09ecfe8105fd0efd2cb9155"
+    },
+    {
+      "path": "doc/sessions/S122-optimization-sweep-research/\u89e3\u8aac\u66f8.md",
+      "size": 4181,
+      "sha256": "e03169eab439fa70b4848acb688d33a85c548c82203284678ab2d9cf277f479a"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4631,6 +4651,11 @@
       "path": "log/work/2026-12-16-s120-astro-site.md",
       "size": 5932,
       "sha256": "8a3a59c6b2bb2cfaf976e813f8b79e3ebef201ce102024f03b1a223c1f5d29d5"
+    },
+    {
+      "path": "log/work/2026-12-16-s122-optimization-sweep-research.md",
+      "size": 3900,
+      "sha256": "630510b9bf1be105ce3862e1eb67ca6eade16a304555fd2380199562e89a127b"
     },
     {
       "path": "log/work/_TEMPLATE.md",
