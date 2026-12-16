@@ -1,6 +1,6 @@
 {
-  "git_base": "ede313c5be03a9ba3b137971befb12abef5bce9f",
-  "created_utc": "2026-12-16T17:27:19.569452+00:00",
+  "git_base": "91b1bd0175cd3069209b27b32f819ce11589b2dd",
+  "created_utc": "2026-12-16T17:54:23.866675+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 44498,
-      "sha256": "728653dc5ea2c8ed0418a38ee6ce52d6dc23e2aeecd039b5059aa738d1a600ee"
+      "size": 44865,
+      "sha256": "e6f7ff35681b6927a06aa9fa26bd4faba2a6d3632c37ea36552b8760b1c9308c"
     },
     {
       "path": ".gitignore",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 14138,
-      "sha256": "fbca80753bbf726bed70b2934549e2d3d02a5012939743eaef8f3e9603c4c5da"
+      "size": 14399,
+      "sha256": "dcabb23aa95adb6fb63cee350ab76ca0a53a1ff114aae9924bfc0a94e5a65a73"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -3754,8 +3754,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 148326,
-      "sha256": "81635ff80373bf7e64b0e26ed4fcb92fea0487a24bfb505791147fb8f71f1dbf"
+      "size": 148846,
+      "sha256": "b4b621493eca8352f5420f96bbcb10991a4751203375b5b52005ff74de4b5ae8"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -3994,8 +3994,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 112641,
-      "sha256": "499716e851345071a725c4f0d267c54f0b2b4341b4681e2a0b280b0e692c6ef5"
+      "size": 113349,
+      "sha256": "cc14cc93ef0fdc022af5433aa59019b4f953e51a31a95dd97d59947fd0aa87d7"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5433,6 +5433,16 @@
       "sha256": "f7701a0e6f8e3fc58156602c85d35df8473ddcbb94ed9ae837abc508eabca3b3"
     },
     {
+      "path": "doc/sessions/S148-ci-time-budget/slides.html",
+      "size": 4941,
+      "sha256": "6d62baa7b76a5dd5a0a1e6b3ef0144d7faa08a0f22768ea348474596af362131"
+    },
+    {
+      "path": "doc/sessions/S148-ci-time-budget/\u89e3\u8aac\u66f8.md",
+      "size": 17040,
+      "sha256": "213da59c1d84488517bf03adbb9de2a6c8991e474c514ea8ca98881ed12e1d19"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6443,6 +6453,11 @@
       "sha256": "1311fc48bbd40e410abc6eece44406fd3cf74bd943bcc5f1bc11db18a65565a4"
     },
     {
+      "path": "log/work/2026-12-17-s148-ci-time-budget.md",
+      "size": 4381,
+      "sha256": "205a8111a5d8c3cd64325abbfdaa01af29682da3068ca026d29014c0a56b59aa"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -6544,8 +6559,8 @@
     },
     {
       "path": "scripts/validate_all.py",
-      "size": 4079,
-      "sha256": "caad778541238945b08a43434f9660ed020f95c3aa0f0abe8da9201b983098cb"
+      "size": 4626,
+      "sha256": "a820880241aacc3dacc56c71dd27f0c81e990de74894e05ce2ca2385ec12d950"
     },
     {
       "path": "scripts/validate_all.sh",
@@ -8229,8 +8244,8 @@
     },
     {
       "path": "tests/test_ci_workflow.py",
-      "size": 32022,
-      "sha256": "07f8f0f292e4abf705b072b8004f1e6e9a84053b933c12e1119fcd6914035bd7"
+      "size": 35303,
+      "sha256": "9af42599f18c1dcab10f53585f43076cec78d836adf8a3e8ecd8533da45f55a1"
     },
     {
       "path": "tests/test_controls_extended.py",
@@ -8449,8 +8464,8 @@
     },
     {
       "path": "tests/test_repro_capstone.py",
-      "size": 4196,
-      "sha256": "4bf47db000e2e1d94ac624f898eda9b11a41b28da3ad4bd97f643312367824c5"
+      "size": 5504,
+      "sha256": "82628fd358515f901ff2f301b3d066bd030cc57458c9819de976a196959ba042"
     },
     {
       "path": "tests/test_site_build.py",
@@ -8474,8 +8489,8 @@
     },
     {
       "path": "tests/test_solver_experiments.py",
-      "size": 32936,
-      "sha256": "a08a919e32ad6d94f4faeadeb70ecb1b3cae2a0ca8126d16e3731b17ca533177"
+      "size": 33011,
+      "sha256": "e3e683abea5a26c00564dce6ff0e73034acba747bf563082aac65748bc74dde1"
     },
     {
       "path": "tests/test_solver_om_results.py",
