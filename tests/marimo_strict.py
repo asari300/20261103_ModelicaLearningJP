@@ -44,9 +44,12 @@ class MarkdownIndentTest(unittest.TestCase):
     """mo.md に渡す文字列で、見出し・箇条書き・番号つきの行が 4 空白以上字下げされたまま残らないこと（S101）。
 
     f-string に複数行の値（箇条書きなど）を埋めると、marimo が行う cleandoc の後に字下げが残り、
-    見出しが生の `###` で出る・箇条書きが入れ子になる。表の行（`|`）は字下げされていても描画されるので見ない。
+    見出しが生の `###` で出る・箇条書きが入れ子になる。表の行（`|`）は、表の途中なら字下げされていても描画されるので見ない。
+    ただし空行の直後の行（表の最初の行・地の文）が 4 空白以上残ると、コードブロックになって生の `|` や `` ` `` で出る（S153、ブラウザで開いて見つけた。
+    `"\n".join(` の先頭が 0 字下げで、cleandoc が字下げを引ききれなかった）。
     """
     BAD = re.compile(r'^ {4,}(#{1,6} |[-*] |\d+\. )')
+    TABLE_START = re.compile(r'^ {4,}\S')
 
     def test_no_notebook_leaves_indented_heading_or_list_lines(self):
         import marimo as mo
@@ -65,9 +68,11 @@ class MarkdownIndentTest(unittest.TestCase):
                 finally:
                     sys.path.remove(str(path.parent))
                 for text in seen:
+                    prev = ''
                     for line in inspect.cleandoc(text).split('\n'):
-                        if self.BAD.match(line):
+                        if self.BAD.match(line) or (self.TABLE_START.match(line) and not prev.strip()):
                             found.append(f'{path.name}: {line.strip()[:60]}')
+                        prev = line
         finally:
             mo.md = real
         self.assertEqual(found, [])

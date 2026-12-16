@@ -127,10 +127,7 @@ def _(dd, mo, with_zero):
              "`min` は比較が False になる `nan` が先頭にあると、それを返し続ける。失敗の行を残すときは、集計の前に `status` で選ぶ。"
              if len(_valid) < len(_col) else f"失敗の行が無いので、`min` は {min(_valid):.2f} kWh。")
     mo.vstack([
-        mo.md("\n".join([_head, _sep, _lines]) + f"""
-
-        成功 {len(_valid)}、失敗 {len(_col) - len(_valid)}（全 {len(_rows)}）。{_note}
-        """),
+        mo.md("\n".join([_head, _sep, _lines]) + f"\n\n成功 {len(_valid)}、失敗 {len(_col) - len(_valid)}（全 {len(_rows)}）。{_note}"),
         mo.Html(dd.sweep_chart(_rows)),
     ])
     return
@@ -154,19 +151,14 @@ def _(dd, kind, mo, npts, seed):
     _seeds = range(int(seed.value), int(seed.value) + 5)
     _scan = [dd.design_row(kind.value, npts.value, s) for s in _seeds] if kind.value != "grid" else []
     _lines = "\n".join(f"| {s} | {x['hit']:.1f} | {x['error']:+.2f} | `{x['hash']}` |" for s, x in zip(_seeds, _scan))
-    _tail = (f"""
-    ### 種を 5 通り変える
-
-    | 種 | 各軸の区間のうち点のある区間（平均） | 平均の誤差 kWh（符号つき） | ハッシュ |
-    | --- | --- | --- | --- |
-    {_lines}
-
-    1 つの種の誤差は、符号も大きさも動く。ページの「平均の誤差」は 200 個の種の二乗平均平方根で、1 回の結果とは別の量。
-    """) if _scan else "\n格子は種を使わないので、同じ点・同じ誤差。"
+    _text = f"点 {_r['n']}、各軸の区間のうち点のある区間 {_r['hit']:.1f}（平均）、基準の平均 {dd.reference_mean():.2f} kWh との差 {_r['error']:+.3f} kWh、ハッシュ `{_r['hash']}`。"
+    if _scan:
+        _text += "\n\n### 種を 5 通り変える\n\n| 種 | 各軸の区間のうち点のある区間（平均） | 平均の誤差 kWh（符号つき） | ハッシュ |\n| --- | --- | --- | --- |\n" + _lines
+        _text += "\n\n1 つの種の誤差は、符号も大きさも動く。ページの「平均の誤差」は 200 個の種の二乗平均平方根で、1 回の結果とは別の量。"
+    else:
+        _text += "\n\n格子は種を使わないので、同じ点・同じ誤差。"
     mo.vstack([
-        mo.md(f"""
-        点 {_r["n"]}、各軸の区間のうち点のある区間 {_r["hit"]:.1f}（平均）、基準の平均 {dd.reference_mean():.2f} kWh との差 {_r["error"]:+.3f} kWh、ハッシュ `{_r["hash"]}`。
-        """ + _tail),
+        mo.md(_text),
         mo.Html(dd.design_chart(_r["points"], _r["n"])),
     ])
     return

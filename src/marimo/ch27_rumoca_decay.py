@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は、Rumoca v0.10.4 が Decay.mo を解いた CI の記録で、omc で動かして照合する記録は無い（Decay は OpenModelica の CI の 8 モデルに無い）。Rumoca はこのノートでは動かさない（手元に入れていない）
+# no-mo: この章の対象は、Rumoca v0.10.4 が Decay.mo を解いた CI の記録で、omc で動かして照合する記録は無い（Decay は OpenModelica の CI の 8 モデルに無い）。Rumoca はこのノートでは動かさない（手元の実行は掘り下げ L3-4 にある）
 
 
 @app.cell(hide_code=True)
@@ -45,7 +45,7 @@ def _(mo):
 
     `der(x) = -k*x`、k = 0.1 1/s、x(0) = 1 の Decay.mo を Rumoca に渡すと、何が出て、何と比べて合っていると言えるか。
 
-    Rumoca は手元に入れていない。値はすべて GitHub Actions の `rumoca` ジョブの記録（run 42466555449）を読むだけで、このノートは Rumoca を動かさない。
+    Rumoca の手元の実行は掘り下げ L3-4 にある。このノートの値はすべて GitHub Actions の `rumoca` ジョブの記録（run 42466555449）を読むだけで、このノートは Rumoca を動かさない。
     """)
     return
 
@@ -180,7 +180,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、Rumoca v0.10.4 が Decay.mo を解いた CI の記録で、omc で動かして照合する記録は無い。Decay は OpenModelica の CI の 8 モデルに入っていない。Rumoca の実行は CI の `rumoca` ジョブだけで、手元では動かさない。
+    この章の対象は、Rumoca v0.10.4 が Decay.mo を解いた CI の記録で、omc で動かして照合する記録は無い。Decay は OpenModelica の CI の 8 モデルに入っていない。Rumoca の実行は CI の `rumoca` ジョブで、このノートでは動かさない（手元の実行は掘り下げ L3-4）。
 
     したがって、ここにはボタンも記録済みの Modelica の値も置かない。同じ Decay の OpenModelica との比較、MSL などの大きなライブラリ、FMU の書き出し、v0.11.1 は未実行。
     """)
