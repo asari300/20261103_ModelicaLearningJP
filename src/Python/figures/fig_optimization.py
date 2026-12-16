@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Optimization deep dive, level 1 (S127): sweep and design of experiments, sensitivity, Gauss-Newton identification, search methods.
+"""Optimization deep dive, level 1 (S127, S129): sweep and design of experiments, sensitivity, Gauss-Newton identification, search methods,
+gradient methods, global methods, Monte Carlo, cost and reproducibility.
 
-The computations are in src/Python/optimization/ (doe, sensitivity, identify, search).  The room, the MPC and the
+The computations are in src/Python/optimization/ (doe, sensitivity, identify, search; S129: gradient, globalopt, montecarlo, cost).  The room, the MPC and the
 objective are those of chapter 36, the 1R1C room and its synthetic data are those of chapter 33; nothing is rewritten.
 This module writes data/optimization/ (CSV and SVG) and says which numbers the pages of book/deep-dive/optimization/ must contain.
-Wall-clock timing is not written here: it changes from run to run (python3 src/Python/optimization/doe.py --time).
+Wall-clock timing is not written here: it changes from run to run (python3 src/Python/optimization/doe.py --time, cost.py --time).
 """
 import csv
 import math
@@ -19,13 +20,21 @@ import doe  # noqa: E402
 import identify as idf  # noqa: E402
 import search as sr  # noqa: E402
 import sensitivity as sens  # noqa: E402
+import gradient as gd  # noqa: E402
+import globalopt as go  # noqa: E402
+import montecarlo as mc  # noqa: E402
+import cost  # noqa: E402
 
 ident = idf.ident
 TOPIC = 'optimization'
 CHAPTERS = ('book/deep-dive/optimization/l1-1-sweep-and-doe.md',
             'book/deep-dive/optimization/l1-2-sensitivity.md',
             'book/deep-dive/optimization/l1-3-identification.md',
-            'book/deep-dive/optimization/l1-4-search-methods.md')
+            'book/deep-dive/optimization/l1-4-search-methods.md',
+            'book/deep-dive/optimization/l1-5-gradient-methods.md',
+            'book/deep-dive/optimization/l1-6-global-methods.md',
+            'book/deep-dive/optimization/l1-8-monte-carlo.md',
+            'book/deep-dive/optimization/l1-11-cost-reproducibility.md')
 
 GRID_SHOW_R = doe.GRID_R
 WINDOWS = (1800, 3600, 7200, 14400, 21600)
@@ -245,11 +254,180 @@ def search_part(out):
         'gn_iters': str(gn['iterations']), 'grad_rows': grad_rows, 'grad_ref': f'{ref:.1f}',
     }
 
+# --- page 5: gradient methods (S129) -------------------------------------------------------------------------------
+
+METHOD_JA = {'steepest': '最急降下', 'newton': 'ニュートン法', 'bfgs': 'BFGS'}
+
+
+def gradient_part(out):
+    ts, y = sr.data()
+    rows = gd.compare_methods(ts, y)
+    lm = {name: gd.levenberg_marquardt(ts, y, start) for name, start in (('near', gd.START_LOG), ('far', gd.FAR_LOG))}
+    write_csv(out / 'gradient_methods.csv', ('method', 'variables', 'start', 'iterations', 'f_evals', 'grad_evals', 'stopped', 'G_w_per_k', 'C_j_per_k', 'sse_k2'),
+              [(r['method'], r['variables'], r['start'], r['iterations'], r['f_evals'], r['g_evals'], r['stopped'],
+                f"{math.exp(r['x'][0]) if r['variables'] == 'log' else r['x'][0]:.4f}",
+                f"{math.exp(r['x'][1]) if r['variables'] == 'log' else r['x'][1]:.1f}", f"{r['f']:.6f}") for r in rows] +
+              [('levenberg-marquardt', 'log', name, r['iterations'], r['f_evals'], r['g_evals'], r['stopped'],
+                f"{math.exp(r['x'][0]):.4f}", f"{math.exp(r['x'][1]):.1f}", f"{r['f']:.6f}") for name, r in lm.items()])
+    by = {(r['method'], r['start'], r['variables']): r for r in rows}
+    method_rows = []
+    for name in ('steepest', 'newton', 'bfgs'):
+        a, b = by[(name, 'near', 'log')], by[(name, 'far', 'log')]
+        method_rows.append(f"| {METHOD_JA[name]} | {a['iterations']} | {a['f_evals']} | {a['g_evals']} | {b['iterations']} | {b['f_evals']} | {b['g_evals']} |")
+    a, b = lm['near'], lm['far']
+    method_rows.append(f"| Levenberg–Marquardt 法 | {a['iterations']} | {a['f_evals']} | {a['g_evals']} | {b['iterations']} | {b['f_evals']} | {b['g_evals']} |")
+    raw_rows = []
+    for name in ('steepest', 'bfgs'):
+        r = by[(name, 'near', 'raw')]
+        raw_rows.append(f"| {METHOD_JA[name]}（G と C のまま） | {r['iterations']} | {r['f_evals']} | {r['g_evals']} | {'収束' if r['stopped'] == 'converged' else '収束せず'} | {r['x'][0]:.1f} |")
+    series = []
+    for name, color, dash in (('steepest', '#c1121f', '7 4'), ('bfgs', '#1f6fb2', ''), ('newton', '#2a9d8f', '2 3')):
+        tr = by[(name, 'near', 'log')]['trace']
+        series.append({'name': name, 'x': list(range(len(tr))), 'y': [math.log10(max(v, 1e-12)) for v in tr], 'color': color, 'dash': dash})
+    svgplot.line_chart(
+        out / 'gradient_convergence.svg', series,
+        title='Largest gradient component against the iteration, sum of squares of G and C',
+        desc=f"log10 of the largest absolute gradient component (K^2) in ln G and ln C from the start G = 60, C = 1.6e6. Newton needs {by[('newton', 'near', 'log')]['iterations']} iterations, BFGS {by[('bfgs', 'near', 'log')]['iterations']}, steepest descent {by[('steepest', 'near', 'log')]['iterations']}; the steepest descent line falls with a constant slope, the others bend downward.",
+        x_label='iteration (-)', y_label='log10 of the largest gradient component (K^2)')
+    fd = {}
+    for tol in gd.FD_TOLS:
+        for h in gd.FD_STEPS:
+            fd[(tol, h)] = gd.fd_bfgs(ts, y, tol, h)
+    write_csv(out / 'gradient_fd.csv', ('tolerance', 'step_h', 'iterations', 'objective_evals', 'stopped', 'G_w_per_k', 'C_j_per_k', 'sse_k2'),
+              [('closed form' if tol is None else f'{tol:.0e}', f'{h:.0e}', r['iterations'], r['evals'], r['stopped'],
+                f"{math.exp(r['x'][0]):.3f}", f"{math.exp(r['x'][1]):.0f}", f"{r['f']:.8f}") for (tol, h), r in fd.items()])
+    fd_rows = []
+    for tol in gd.FD_TOLS:
+        cells = []
+        for h in gd.FD_STEPS:
+            r = fd[(tol, h)]
+            cells.append(f"{r['iterations']} / {r['evals']}" if r['stopped'] == 'converged' else f"停止せず / {r['evals']}")
+        label = '閉形式の応答' if tol is None else f'{tol:.0e}'.replace('e-0', 'e-')
+        fd_rows.append(f"| {label} | " + ' | '.join(cells) + f" | {math.exp(fd[(tol, 1e-6)]['x'][1]):.0f} |")
+    near = {name: by[(name, 'near', 'log')] for name in ('steepest', 'newton', 'bfgs')}
+    big, small = idf.eig2(gd.fd_hessian(gd.grad_exact(ts, y), near['bfgs']['x']))     # eigenvalues of the Hessian at the minimum
+    kappa = big / small
+    return {'gd_method_rows': method_rows, 'gd_raw_rows': raw_rows, 'gd_fd_rows': fd_rows, 'gd_g': f"{math.exp(near['bfgs']['x'][0]):.2f}",
+            'gd_c': f"{math.exp(near['bfgs']['x'][1]):.0f}", 'gd_sse': f"{near['bfgs']['f']:.3f}", 'gd_gtol': f'{gd.GTOL:.0e}',
+            'gd_kappa': f'{kappa:.1f}', 'gd_rate': f'{(kappa - 1) / (kappa + 1):.3f}'}
+
+
+# --- page 6: global methods (S129) ---------------------------------------------------------------------------------
+
+def global_part(out):
+    rows = go.study()
+    write_csv(out / 'global_study.csv', ('method', 'dimension', 'budget', 'trials', 'success_percent', 'median_evaluations'),
+              [(r['method'], r['dim'], '' if r['budget'] is None else r['budget'], r['reps'], f"{r['success'] * 100:.1f}", f"{r['median_evals']:.1f}") for r in rows])
+    table = []
+    for r in rows:
+        label = {'NM 1 start': '局所探索 1 回（Nelder–Mead）', 'multistart': '多スタート（Nelder–Mead）', 'DE pop 20': '差分進化（個体数 20）', 'DE pop 50': '差分進化（個体数 50）'}[r['method']]
+        budget = '-' if r['budget'] is None else str(r['budget'])
+        table.append(f"| {label} | {r['dim']} | {budget} | {r['success'] * 100:.1f} | {r['median_evals']:.0f} |")
+    two = [r for r in rows if r['dim'] == 2 and r['budget'] is not None]
+    series = []
+    for label, color, dash in (('multistart', '#c1121f', '7 4'), ('DE pop 20', '#1f6fb2', '')):
+        pts = [r for r in two if r['method'] == label]
+        series.append({'name': label, 'x': [math.log10(r['budget']) for r in pts], 'y': [r['success'] * 100 for r in pts], 'color': color, 'dash': dash})
+    svgplot.line_chart(
+        out / 'global_success.svg', series,
+        title='Success rate against the budget of evaluations, 2 variable Rastrigin function',
+        desc='Percent of 200 seeded runs that end in the global minimum, against log10 of the budget of evaluations from 200 to 2000. Differential evolution rises from 5 percent to about 98 percent; the multistart Nelder-Mead stays below 10 percent.',
+        x_label='log10 of the budget (-)', y_label='success (%)', y_min=0.0, y_max=100.0)
+    fail = go.failing_seed()
+    room = go.room_multistart()
+    write_csv(out / 'global_room.csv', ('start', 'G_w_per_k', 'C_j_per_k', 'sse_k2', 'evaluations'),
+              [(i, f"{r['g']:.4f}", f"{r['c']:.1f}", f"{r['sse']:.6f}", r['evals']) for i, r in enumerate(room)])
+    return {'go_rows': table, 'go_fail_seed': str(fail['seed']), 'go_fail_f': f"{fail['f']:.4f}", 'go_fail_again': f"{fail['again']:.4f}",
+            'go_room_total': str(sum(r['evals'] for r in room)), 'go_room_min': str(min(r['evals'] for r in room)),
+            'go_room_max': str(max(r['evals'] for r in room)),
+            'go_room_spread': sci(max(r['c'] for r in room) / min(r['c'] for r in room) - 1.0), 'go_room_sse': f"{room[0]['sse']:.3f}",
+            'go_local_min': '0.995'}
+
+
+# --- page 8: Monte Carlo (S129) ------------------------------------------------------------------------------------
+
+def monte_carlo_part(out):
+    import statistics
+    first = mc.gain_samples(ident.REPS, random.Random(mc.CH33_SEED))
+    ordered = sorted(first)
+    rows, sigma = mc.error_table()
+    write_csv(out / 'mc_error.csv', ('n', 'rmse_of_mean', 'sigma_over_sqrt_n', 'relative_scatter_of_std'),
+              [(r['n'], f"{r['rmse']:.6f}", f"{r['theory']:.6f}", f"{r['sd_scatter']:.4f}") for r in rows])
+    svgplot.line_chart(
+        out / 'mc_error.svg',
+        [{'name': 'error of the Monte Carlo mean (rms of 200 seeds)', 'x': [math.log10(r['n']) for r in rows], 'y': [math.log10(r['rmse']) for r in rows], 'color': '#1f6fb2'},
+         {'name': 'sigma over sqrt N', 'x': [math.log10(r['n']) for r in rows], 'y': [math.log10(r['theory']) for r in rows], 'color': '#c1121f', 'dash': '7 4'}],
+        title='Error of the Monte Carlo mean against the number of draws',
+        desc='log10 of the root mean square error of the sample mean of the gain of chapter 33 against log10 of the number of draws N from 10 to 10000, with the line sigma over square root of N. A hundredfold more draws give a tenfold smaller error.',
+        x_label='log10 of the number of draws N (-)', y_label='log10 of the error (K/(W s))')
+    dists = mc.distribution_table()
+    write_csv(out / 'mc_distribution.csv', ('distribution', 'std', 'p2_5', 'p97_5', 'min', 'max'),
+              [(d['dist'], f"{d['std']:.4f}", f"{d['lo']:.4f}", f"{d['hi']:.4f}", f"{d['min']:.4f}", f"{d['max']:.4f}") for d in dists])
+    name = {'uniform': '一様（半幅 0.2 K と 2 %）', 'normal': '正規（標準偏差は一様と同じ）', 'normal2': '正規（半幅を 2 標準偏差に）'}
+    dist_rows = [f"| {name[d['dist']]} | {d['std']:.4f} | {d['lo']:.3f} | {d['hi']:.3f} | {d['min']:.3f} | {d['max']:.3f} |" for d in dists]
+    lin = mc.linearisation_table()
+    write_csv(out / 'mc_linearisation.csv', ('power_half_width', 'first_order_std', 'monte_carlo_std', 'exact_std', 'mean_shift'),
+              [(l['p_rel'], f"{l['linear']:.4f}", f"{l['mc']:.4f}", f"{l['exact']:.4f}", f"{l['shift']:.5f}") for l in lin])
+    lin_rows = [f"| ±{l['p_rel'] * 100:.0f} % | {l['linear']:.4f} | {l['mc']:.4f} | {l['exact']:.4f} | {l['shift']:.4f} |" for l in lin]
+    err_rows = [f"| {r['n']} | {r['rmse']:.5f} | {r['theory']:.5f} | {r['sd_scatter'] * 100:.1f} |" for r in rows]
+    return {'mc_first_std': f'{statistics.stdev(first):.4f}', 'mc_first_lo': f'{mc.percentile(ordered, 0.025):.3f}', 'mc_first_hi': f'{mc.percentile(ordered, 0.975):.3f}',
+            'mc_err_rows': err_rows, 'mc_sigma': f'{sigma:.4f}', 'mc_exact_mean': f'{mc.exact_mean_gain():.4f}',
+            'mc_dist_rows': dist_rows, 'mc_lin_rows': lin_rows}
+
+
+# --- page 11: cost and reproducibility (S129) ----------------------------------------------------------------------
+
+T_RUN = 12.0                      # s, the SimpleHouse record of chapter 16
+WORKERS = (1, 2, 4, 8, 16)
+
+
+def cost_part(out):
+    ts, y = sr.data()
+    _, morris_runs = sens.room_morris()
+    golden_n = sr.golden_section(sr.sse_of_c(ts, y), 2e5, 5e6, 1.0)[2]
+    nm_n = sr.nelder_mead(lambda a, b: idf.sse_gc(ts, y, math.exp(a), math.exp(b)), [math.log(60.0), math.log(1.6e6)], [0.1, 0.1])[2]
+    bfgs_fd = gd.fd_bfgs(ts, y, None, 1e-6)
+    de_n = 20 * 50
+    grid_n = len(doe.GRID_R) * len(doe.GRID_CAP)
+    counts = [('格子', '各変数の値の数の積', f'{len(doe.GRID_R)} × {len(doe.GRID_CAP)}', grid_n),
+              ('ラテン超方格・無作為', '点の数 N（自由）', '16 点', 16),
+              ('Morris の要素効果', 'r (k + 1)', f'r = 12、k = 5', morris_runs),
+              ('黄金分割（1 変数）', 'log(幅 / 許容) / log(1.618) + 2', '区間 4.8e6 を 1 まで', golden_n),
+              ('Nelder–Mead 法', '変数の数 k とともに増える（この教材は k = 2 だけ）', 'G と C（対数）', nm_n),
+              ('BFGS と中心差分の勾配', '反復 × (2 k + 線探索)', 'G と C、h = 1e-6', bfgs_fd['evals']),
+              ('差分進化', '個体数 × 世代', '20 × 50', de_n),
+              ('モンテカルロ法', '標本数 N', '33 章の 1000 回', 1000)]
+    write_csv(out / 'cost_counts.csv', ('method', 'rule', 'example', 'runs', 'total_seconds_at_12_s', 'wall_seconds_4_workers'),
+              [(m, r, e, n, f'{cost.cpu_time(n, T_RUN):.0f}', f'{cost.wall_time(n, T_RUN, 4):.0f}') for m, r, e, n in counts])
+    count_rows = [f'| {m} | {r} | {e} | {n} | {cost.cpu_time(n, T_RUN):.0f} s（{span(cost.cpu_time(n, T_RUN))}） | {cost.wall_time(n, T_RUN, 4):.0f} s（{span(cost.wall_time(n, T_RUN, 4))}） |'
+                  for m, r, e, n in counts]
+    wall_rows = []
+    write_rows = []
+    for w in WORKERS:
+        wall = cost.wall_time(1000, T_RUN, w)
+        write_rows.append((w, f'{wall:.0f}', f'{cost.cpu_time(1000, T_RUN):.0f}', f'{cost.cpu_time(1000, T_RUN) / wall:.2f}'))
+        wall_rows.append(f'| {w} | {wall:.0f} s（{span(wall)}） | {cost.cpu_time(1000, T_RUN):.0f} s | {cost.cpu_time(1000, T_RUN) / wall:.2f} |')
+    write_csv(out / 'cost_wall.csv', ('workers', 'wall_seconds', 'cpu_seconds', 'speedup'), write_rows)
+    text = cost.run_records()
+    (out / 'run_records.csv').write_text(text, encoding='utf-8', newline='')
+    digest = cost.results_hash(text)
+    again = cost.results_hash(cost.run_records())
+    other = cost.results_hash(cost.run_records(seed=cost.SEED + 1))
+    broken = cost.results_hash(cost.run_records(bad=3))
+    bad_text = cost.run_records(bad=3)
+    n_err = sum(1 for line in bad_text.splitlines()[1:] if ',error,' in line)
+    sums, exact = cost.sum_by_workers()
+    write_csv(out / 'sum_by_workers.csv', ('workers', 'sum', 'difference_from_1_worker'), [(w, repr(t), f'{d:.3e}') for w, t, d in sums] + [('fsum', repr(exact), '')])
+    sum_rows = [f'| {w} | {t:.6f} | {d:.1e} |' for w, t, d in sums]
+    return {'cost_rows': count_rows, 'cost_wall_rows': wall_rows, 'cost_hash': digest, 'cost_hash_again': again, 'cost_hash_other': other,
+            'cost_hash_error': broken, 'cost_error_rows': str(n_err), 'cost_sum_rows': sum_rows, 'cost_sum_fsum': f'{exact:.6f}',
+            'cost_runs': str(len(text.splitlines()) - 1), 'cost_first_row': text.splitlines()[1], 'cost_bad_row': bad_text.splitlines()[4]}
+
 
 def build(out):
     out = Path(out)
     values = {}
-    for part in (sweep_part, design_part, sensitivity_part, identification_part, search_part):
+    for part in (sweep_part, design_part, sensitivity_part, identification_part, search_part, gradient_part, global_part, monte_carlo_part, cost_part):
         values.update(part(out))
     values.pop('fit', None)
     return values
@@ -267,6 +445,10 @@ def CLAIMS(values):
                v['split_g'], v['split_c'], v['n_train'], v['n_valid']]
     claims += [v['golden_x'], v['golden_n'], v['golden_theory'], v['golden_f'], *v['bi_both'], *v['bi_right'], *v['nm'].values(), v['nm_g'], v['nm_c']]
     claims += v['grad_rows'] + [v['grad_ref']]
+    claims += v['gd_method_rows'] + v['gd_raw_rows'] + v['gd_fd_rows'] + [v['gd_g'], v['gd_c'], v['gd_sse'], v['gd_kappa'], v['gd_rate']]
+    claims += v['go_rows'] + [v['go_fail_seed'], v['go_fail_f'], v['go_room_total'], v['go_room_min'], v['go_room_max'], v['go_room_spread']]
+    claims += [v['mc_first_std'], v['mc_first_lo'], v['mc_first_hi'], v['mc_sigma'], v['mc_exact_mean']] + v['mc_err_rows'] + v['mc_dist_rows'] + v['mc_lin_rows']
+    claims += v['cost_rows'] + v['cost_wall_rows'] + [v['cost_hash'], v['cost_hash_other'], v['cost_hash_error'], v['cost_error_rows'], v['cost_first_row'], v['cost_bad_row']] + v['cost_sum_rows'] + [v['cost_sum_fsum']]
     seen = []
     for c in claims:
         if c not in seen:

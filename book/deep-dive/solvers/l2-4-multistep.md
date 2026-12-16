@@ -134,7 +134,7 @@ OpenModelica・DASSL・SUNDIALS は実行していません。
 
 - 前のページ: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)
 - 次のページ: [L2-5 陰解法の中身](l2-5-implicit-newton.md)（Newton 法・Jacobian・線形ソルバー）
-- 準備中: L2-7「『推奨されない』の根拠」
+- [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
 - ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)
 - 教科書: Hairer・Wanner の第 2 巻 [314]（書誌だけ確認。内容は引いていません）。
 - 可変刻みの係数の導出と NDF は、まだ扱っていません。
