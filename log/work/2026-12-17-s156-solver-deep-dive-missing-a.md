@@ -42,7 +42,7 @@ S147 の監査（`doc/audit/2026-12-17-solver-deep-dive.md`）が挙げた「欠
 - `check_docs.py`: 文書 615 件 / 相対リンク 1626 件 / 切れ 0 件。S156 のスライドは OK
 - `validate_repository.py`: 0 validation error(s)
 - 漏洩検査（ログイン名・メール・トークン・`/home/`・ホスト名。`git log main..HEAD --format=%ae` は noreply だけ）: 追跡するファイル 47 件にログイン名・メール・トークン・`/home/` は無し（既存の `asari300/flatworm` の記述 2 行を除く。S002 からのもの）。`git log main..HEAD --format=%ae` は noreply の 1 種類のみ
-- CI の結果（run の ID）: 【親が記入】
+- CI の結果（run の ID）: S156 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
