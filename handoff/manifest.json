@@ -1,6 +1,6 @@
 {
-  "git_base": "3680705d0a9f41416999fbeea4c1a72978ef68b8",
-  "created_utc": "2026-12-16T10:44:12.708658+00:00",
+  "git_base": "e69b573598fe78c190b58377c7fb244d47befc98",
+  "created_utc": "2026-12-16T11:37:15.393475+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2339,8 +2339,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 123754,
-      "sha256": "bcf16810514c13afd96997575883bde099e25a95bec126530f44aed3b5fb8936"
+      "size": 124478,
+      "sha256": "942c69ed4bf9ddf6e03bfed8dc51e1c8366fa5d1beac7606687fbb5f1995ba96"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2458,6 +2458,11 @@
       "sha256": "48337876c2872a542b634b8533ae211edd204e190e1a7df38a355794a6004177"
     },
     {
+      "path": "doc/research/browser-notebook-2026-12-16.md",
+      "size": 52555,
+      "sha256": "9e9db5bbb034e50f74406380f94576a51447326a4cd8661e2fed74e41c7426e9"
+    },
+    {
       "path": "doc/research/claim-verification-2026-12-09.md",
       "size": 17312,
       "sha256": "83fd6560f17706141ac8f4c1c09deb6dd9dd6fe6b2daa7cdf0e3df53af73b3f8"
@@ -2508,6 +2513,11 @@
       "sha256": "0283deb869ba7d50c6a057d8ee978300f9bf237186b1039570be73d2f9194f67"
     },
     {
+      "path": "doc/research/sources-browser-notebook-2026-12-16.json",
+      "size": 17563,
+      "sha256": "8fa8eb565b8b7c2eb9f55d064f64bfee86bd11cc64e3de0a2c8c558173396306"
+    },
+    {
       "path": "doc/research/sources-core.json",
       "size": 859,
       "sha256": "334733821af0b24f5289d6c89f357f8b631d900b6c7192da5d6cbcaee270e043"
@@ -2524,8 +2534,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 83665,
-      "sha256": "188021c0dc41243530d75ec589377ca5593e5810740bc068474f33996da2b3ad"
+      "size": 84834,
+      "sha256": "50bfb5b879a8dc942b778fc0e3c038ce8b3685e76b80b879c8413ce7f0fa139e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -3693,6 +3703,16 @@
       "sha256": "397a8a41a5814671f244acdd29f01bd0100517dce45e0eb5b54c9ae2821ea172"
     },
     {
+      "path": "doc/sessions/S121-browser-notebook-research/slides.html",
+      "size": 4764,
+      "sha256": "3c1a0d1e99cf9291a4c50e6ed0a09e2183e7922f66afe707e5be9715795c7cac"
+    },
+    {
+      "path": "doc/sessions/S121-browser-notebook-research/\u89e3\u8aac\u66f8.md",
+      "size": 6741,
+      "sha256": "68d71d01859e185e0cf82fac271ac0e0c887079c8b5e89749775295a147a3f8d"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -4561,6 +4581,11 @@
       "path": "log/work/2026-12-10-s118-stale-not-run.md",
       "size": 4900,
       "sha256": "f421f29e91c31a30f35026a8837e85bdd47fd3888f3496ec8fc5ac2a51a9d47c"
+    },
+    {
+      "path": "log/work/2026-12-16-s121-browser-notebook-research.md",
+      "size": 5014,
+      "sha256": "745883f177ed7e586f7731f5dc28585330c33f80cd9fbd77577fd7ea96518c78"
     },
     {
       "path": "log/work/_TEMPLATE.md",
