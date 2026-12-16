@@ -53,11 +53,13 @@
     "test_repository_validation.py",
     "test_repro_capstone.py",
     "test_slides.py",
+    "test_solver_borrow_results.py",
     "test_solver_cosim.py",
     "test_solver_experiments.py",
     "test_solver_om_results.py",
     "test_solver_rumoca_fmu_types_results.py",
     "test_solver_sources.py",
+    "test_solver_tools_libraries.py",
     "test_ssp_offline.py",
     "test_tooling.py"
   ],

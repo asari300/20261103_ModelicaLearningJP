@@ -107,7 +107,7 @@ def _(base, mo):
     mo.md(f"""
     ## スライド 6: CVODE と版による既定
 
-    `--fmiFlags=s:cvode` の FMU は刻み 10 s で解析解と 5.79e-4 K（CI、run 42459651986）。手引きは v1.26.0 と 1.27 系（v1.27.2 の本文を 2026-12-16 に取得）で Forward Euler、開発版で CVODE を既定と書く。CI の 1.27.2 も Euler。CVODE の許容誤差は記録に無い【未確認】。
+    `--fmiFlags=s:cvode` の FMU は刻み 10 s で解析解と 5.79e-4 K（CI、run 42459651986）。手引きは v1.26.0 と 1.27 系（v1.27.2 の本文を 2026-12-16 に取得）で Forward Euler、開発版で CVODE を既定と書く。CI の 1.27.2 も Euler。許容誤差は書き出し時の 1e-6 で決まり、`relative_tolerance` で変わらなかった（手元、2026-12-16、掘り下げ L3-5）。
 
     誤差を 0.1 K 以内にする陽 Euler の最大の刻みは約 {base['step_tol']} s。
     """)

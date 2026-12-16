@@ -26,8 +26,8 @@
 
 - コード: `src/Python/optimization/{bayes,gpbo,nsga2,mpcday}.py`、`src/Python/figures/fig_optimization_l2c.py`、`data/optimization-l2c/`（CSV・SVG・`claims.json`・README の 24 ファイル）。既存の関数は変えていない。
 - 試験: `tests/test_optimization_experiments_l2c.py` 31 件（core に登録。約 1 秒）。
-- ページ: L2-5（3946 字）、L2-6（3949 字）、L2-8（3724 字）、入口 `index.md`（L2 を「全部あり」、T06・T10 にリンク）。「準備中」をリンクに直したのは L1-3・L1-6・L1-7・L1-8・L1-10・L2-1・L2-2・L2-4・L2-7。字数は L1-3 3922→3979、L2-1 3994→4002、L2-2 3992→3988。いずれも上限 4500 字の内で、L1-4 は触っていない。
-- 文書: `book/glossary.md`（7 項）、`book/references.md`・`doc/research/sources-book.json`（[625]〜[643] の 19 件。件数の表は 本文 198・一部 19・要旨 144・合計 366・番号のある出典 364 から 201・19・160・385・383）。欠番の行に、[625]〜[643] は使用中で [644]〜[654] は未使用と書いた。
+- ページ: L2-5（3946 字）、L2-6（3949 字）、L2-8（3724 字）、入口 `index.md`（L2 を「全部あり」、T06・T10 にリンク）。「準備中」をリンクに直したのは L1-3・L1-6・L1-7・L1-8・L1-10・L2-1・L2-2・L2-4・L2-7。字数は L1-3 3922→3979、L2-1 3994→3999（親の指摘で、リンクの行を前の行に統合して 4000 以下に戻した）、L2-2 3992→3988。いずれも上限 4500 字の内で、L1-4 は触っていない。
+- 文書: `book/glossary.md`（7 項）、`book/references.md`・`doc/research/sources-book.json`（[625]〜[643] の 19 件。件数の表は main（8a6ea12）を取り込んだあとの 本文 223・一部 21・要旨 160・未取得 2・不明 4・合計 410・番号のある出典 408。欠番の行は `[585]〜[599]・[606]〜[624]・[644] 以降` とした）。
 - 変えていない: `book/chapters/`、`site/`、`.github/`、`.claude/`、`catalog/`、`CLAUDE.md`、`mise.toml`、`book/deep-dive/solvers/`、既存の `data/` のファイル。
 
 ## 検証
@@ -51,5 +51,5 @@ CI の結果: 【親が記入】
 ## 残したこと
 
 - 所有者の判断待ちは `doc/sessions/S142-optimization-deep-dive-l2-c/解説書.md` の「次回」に 1 件 1 行。
-- 並行のワーカーの出典との統合（`references.md` の件数の表・欠番の行、用語集の並び、`doc/sessions/README.md`・`doc/plan/rebuild.md` の行、索引・manifest）は親が行う。
+- main（8a6ea12。S136・S141・S143）を取り込んだ。衝突は `references.md`（main を土台に [625]〜[643] の節と件数・範囲・欠番の行を戻して数え直し）、`sources-book.json`（main を土台に 19 件を足す）、用語集（main の項のあとに S142 の節）、`doc/sessions/README.md`・`doc/plan/rebuild.md`（S141・S142・S143 の順）、`handoff/manifest.json`（main を採って作り直し）。
 - 【未確認】: [625]〜[643] のうち書誌・要旨だけを見た 16 件の本文。ベイズ最適化が高価な評価で優位に立つかは、評価が軽い問題だけで測った。

@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 201 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 19 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 223 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 21 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 160 | 1 |
-| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
+| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 385 | 27 |
+| 合計 | | 410 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 383 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 408 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]・[540]〜[559]・[570]〜[584]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585] 以降（最適化 L2-5・L2-6・L2-8 の [625]〜[643] は使用中。[644]〜[654] は未使用）。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[479]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585]〜[599]・[606]〜[624]・[644] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -279,9 +279,9 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 
 `book/deep-dive/solvers/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。調査（`doc/research/solvers-2026-12-16*.md`）で原文と照合したものは `本文`、要約や書誌だけのものは `要旨`。
 
-[309] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py — SciPy `solve_ivp` の実装（`method` の説明。掘り下げ L1-3・L1-5） 〔本文、2026-12-16〕
+[309] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py — SciPy `solve_ivp` の実装（`method` の説明。掘り下げ L1-3・L1-5） 〔本文、2026-12-17；S136 で再取得〕
 [310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3） 〔本文、2026-12-16〕
-[311] https://www.netlib.org/ode/ddassl.f — netlib `ddassl.f`（DDASSL の冒頭の説明。掘り下げ L1-3） 〔本文、2026-12-16〕
+[311] https://www.netlib.org/ode/ddassl.f — netlib `ddassl.f`（DDASSL の冒頭の説明。掘り下げ L1-3） 〔本文、2026-12-17；S136 で再取得〕
 [312] https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods — Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L1-4） 〔要旨、2026-12-16〕
 [313] https://doi.org/10.1007/978-3-540-78862-1 — Hairer・Nørsett・Wanner『Solving Ordinary Differential Equations I: Nonstiff Problems』（書誌のみ。掘り下げ L1-4） 〔要旨、2026-12-16〕
 [314] https://doi.org/10.1007/978-3-642-05221-7 — Hairer・Wanner『Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems』（書誌のみ。掘り下げ L1-5） 〔要旨、2026-12-16〕
@@ -298,7 +298,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [320] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia。二次情報。掘り下げ L1-1・L2-3） 〔本文、2026-12-16；S125 で取得〕
 [321] https://en.wikipedia.org/wiki/List_of_Runge%E2%80%93Kutta_methods — List of Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L2-1） 〔本文、2026-12-16；S125 で取得〕
 [322] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html — OpenModelica 利用者の手引き 1.27: Compiler Flags（掘り下げ L1-2。版なしの URL） 〔本文、2026-12-16；S125 で取得〕
-[323] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html — OpenModelica 利用者の手引き 1.27: Solving Modelica Models（掘り下げ L1-1・L1-2。版なしの URL） 〔本文、2026-12-16；S125 で取得〕
+[323] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html — OpenModelica 利用者の手引き 1.27: Solving Modelica Models（掘り下げ L1-1・L1-2。版なしの URL） 〔本文、2026-12-17；S125 で取得、S136 で再取得〕
 [324] https://doi.org/10.1016/0771-050X%2880%2990013-3 — Dormand・Prince「A family of embedded Runge-Kutta formulae」（書誌のみ。掘り下げ L2-2） 〔要旨、2026-12-16〕
 [325] https://doi.org/10.1137/0909014 — Pantelides「The Consistent Initialization of Differential-Algebraic Systems」（書誌のみ。掘り下げ L1-2） 〔要旨、2026-12-16〕
 [326] https://doi.org/10.1002/9781119121534 — Butcher『Numerical Methods for Ordinary Differential Equations』（書誌のみ。掘り下げ L2-1） 〔要旨、2026-12-16〕
@@ -327,15 +327,15 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 `book/deep-dive/solvers/` の L1-6・L1-7・L2-4・L2-5 が引く。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の記述は `curl -sL` で原文を取得して読んだ（`本文`）。Wikipedia は二次情報で、Wolfram の手引きは版が不明。
 
 
-[359] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst — SUNDIALS v7.9.0 CVODE Mathematics Considered（Mathematics.rst）（掘り下げ L1-6・L1-7・L2-4・L2-5） 〔本文、2026-12-16；S128 で取得〕
-[360] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst — SUNDIALS v7.9.0 IDA Mathematics Considered（Mathematics.rst）（掘り下げ L1-7・L2-4） 〔本文、2026-12-16；S128 で取得〕
-[361] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Usage/index.rst — SUNDIALS v7.9.0 CVODE Usage（Usage/index.rst）（掘り下げ L1-6） 〔本文、2026-12-16；S128 で取得〕
+[359] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst — SUNDIALS v7.9.0 CVODE Mathematics Considered（Mathematics.rst）（掘り下げ L1-6・L1-7・L2-4・L2-5） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
+[360] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst — SUNDIALS v7.9.0 IDA Mathematics Considered（Mathematics.rst）（掘り下げ L1-7・L2-4） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
+[361] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Usage/index.rst — SUNDIALS v7.9.0 CVODE Usage（Usage/index.rst）（掘り下げ L1-6） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
 [362] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c — OpenModelica v1.27.2 dassl.c（掘り下げ L1-6・L1-7・L2-4） 〔本文、2026-12-16；S128 で取得〕
 [363] https://en.wikipedia.org/wiki/Backward_differentiation_formula — Backward differentiation formula（Wikipedia）（掘り下げ L2-4。二次情報） 〔本文、2026-12-16；S128 で取得〕
 [364] https://en.wikipedia.org/wiki/Linear_multistep_method — Linear multistep method（Wikipedia）（掘り下げ L2-4。二次情報） 〔本文、2026-12-16；S128 で取得〕
 [365] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/bdf.py — SciPy bdf.py（BDF）（掘り下げ L2-4・L2-5） 〔本文、2026-12-16；S128 で取得〕
 [366] https://reference.wolfram.com/language/tutorial/NDSolveWhenEvents.html — Wolfram: Events and Discontinuities in Differential Equations（NDSolveWhenEvents）（掘り下げ L1-7） 〔本文、2026-12-16；S128 で取得〕
-[367] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst — SUNDIALS v7.9.0 CVODE Introduction（Introduction.rst）（掘り下げ L2-5） 〔本文、2026-12-16；S128 で取得〕
+[367] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst — SUNDIALS v7.9.0 CVODE Introduction（Introduction.rst）（掘り下げ L2-5） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
 
 ### 掘り下げ資料で足した出典（ソルバー L3-1・L3-5、S131）
 
@@ -379,12 +379,12 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 
 [400] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html — OpenModelica 利用者の手引き（latest）: Solving Modelica Models（掘り下げ L2-7。版なしの URL。v2.0.0-dev） 〔本文、2026-12-16；S132 で取得〕
 [401] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/simulationflags.html — OpenModelica 利用者の手引き（latest）: Simulation Flags（掘り下げ L2-7。版なしの URL。v2.0.0-dev） 〔本文、2026-12-16；S132 で取得〕
-[402] https://www.mathworks.com/help/simulink/ug/choose-a-solver.html — Simulink: Choose a Solver（掘り下げ L2-7。ページに R2026b の表示） 〔本文、2026-12-16；S132 で取得〕
-[403] https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html — MATLAB: Choose an ODE Solver（掘り下げ L2-6・L2-7。ページに R2026b の表示） 〔本文、2026-12-16；S132 で取得〕
+[402] https://www.mathworks.com/help/simulink/ug/choose-a-solver.html — Simulink: Choose a Solver（掘り下げ L2-7。ページに R2026b の表示） 〔本文、2026-12-17；S132 で取得、S136 で再取得〕
+[403] https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html — MATLAB: Choose an ODE Solver（掘り下げ L2-6・L2-7。ページに R2026b の表示） 〔本文、2026-12-17；S132 で取得、S136 で再取得〕
 [404] https://doi.org/10.1137/0914043 — Mattsson・Söderlind: Index Reduction in Differential-Algebraic Equations Using Dummy Derivatives（SIAM J. Sci. Comput. 14(3), 1993）（書誌と要旨のみ。掘り下げ L2-6） 〔要旨、2026-12-16〕
 [405] https://doi.org/10.1016/0045-7825%2872%2990018-7 — Baumgarte: Stabilization of constraints and integrals of motion in dynamical systems（Comput. Methods Appl. Mech. Eng. 1(1), 1972）（書誌のみ。掘り下げ L2-6） 〔要旨、2026-12-16〕
 [406] https://doi.org/10.1137/1.9781611971224 — Brenan・Campbell・Petzold: Numerical Solution of Initial-Value Problems in Differential-Algebraic Equations（SIAM、1995）（書誌のみ。掘り下げ L2-6・L2-7） 〔要旨、2026-12-16〕
-[407] https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html — Simulink: Fixed-Step Solvers in Simulink（掘り下げ L2-7。ページに R2026b の表示） 〔本文、2026-12-16；S132 で取得〕
+[407] https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html — Simulink: Fixed-Step Solvers in Simulink（掘り下げ L2-7。ページに R2026b の表示） 〔本文、2026-12-17；S132 で取得、S136 で再取得〕
 
 ### 掘り下げ資料で足した出典（最適化 L1-7・L1-9・L1-10、S133）
 
@@ -409,6 +409,30 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [503] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Optimization（開発版との差。掘り下げ最適化 L3-4） 〔本文、2026-12-16〕
 [504] https://doi.org/10.1007/s10107-004-0559-y — Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Ipopt の原論文。書誌のみ。掘り下げ最適化 L3-4） 〔要旨、2026-12-16〕
 [505] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Parameter Sensitivities（開発版との差。掘り下げ最適化 L3-3） 〔本文、2026-12-16〕
+
+### 掘り下げ資料で足した出典（ソルバー L3-2・L3-3、S136）
+
+`book/deep-dive/solvers/` の L3-2・L3-3 が引く（[309]・[311]・[323]・[359]〜[361]・[367]・[374]・[402]・[403]・[407] は既存の番号を再び引く。374 以外は S136 で取り直したので確認日を 2026-12-17 にした）。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の公開文書は `curl -sL` で原文を取得して読んだ（`本文`）。[460] は公式のドメインではない写しで、Dymola の名も版も書かず、出どころは不明（公式の文書と同列にしない）。[477]・[478] は Dymola の公式のドメイン（3ds.com）の PDF の文字抽出（`一部`）。[476] は 403 で取得できなかった（回避していない）。商用ツールは実行していない。
+
+[460] https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm — Dymosim Integrators（公式のドメインではない写し。出どころ・版は不明）（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[461] https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html — Wolfram System Modeler: Experiment Settings（掘り下げ L3-2・L3-3） 〔本文、2026-12-17；S136 で取得〕
+[462] https://reference.wolfram.com/language/ref/SystemModelSimulate.html — Wolfram: SystemModelSimulate（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[463] https://help.modelon.com/latest/articles/how_to_dynamic_settings/ — Modelon Impact: Dynamic settings（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[464] https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings — MapleSim: Simulation Settings（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[465] https://www.mathworks.com/help/simulink/ug/compare-solvers.html — Simulink: Compare Solvers（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[466] https://www.mathworks.com/help/simulink/gui/solver.html — Simulink: Solver Pane（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[467] https://www.mathworks.com/help/physmod/simscape/ug/making-optimal-solver-choices-for-physical-simulation.html — Simscape: Making Optimal Solver Choices for Physical Simulation（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[468] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst — SUNDIALS v7.9.0: IDA Introduction（Introduction.rst）（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[469] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst — SUNDIALS v7.9.0: ARKODE Introduction（Introduction.rst）（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[470] https://pypi.org/pypi/scipy/json — PyPI: scipy の JSON（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[471] https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/ — DifferentialEquations.jl: ODE Solvers（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[472] https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/ — DifferentialEquations.jl: Common Solver Options（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[473] https://computing.llnl.gov/projects/odepack — LLNL: ODEPACK（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[474] https://www.netlib.org/ode/ — netlib: ode/ の目録（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[475] https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md — Assimulo の README（掘り下げ L3-2・L3-3） 〔本文、2026-12-17；S136 で取得〕
+[477] https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-analyzing-numeric-integration.pdf — Dymola: Analyzing numeric integration（3ds.com、Dymola 2018 向け。PDF の文字抽出、図は見ていない。掘り下げ L3-2） 〔一部、2026-12-17；S136 で取得〕
+[478] https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-user-manual-volume-2.pdf — Dymola User Manual Volume 2（3ds.com、2020x。PDF の文字抽出、図は見ていない。掘り下げ L3-2） 〔一部、2026-12-17；S136 で取得〕
+[476] https://www.unige.ch/~hairer/software.html — Hairer のソフトのページ（RADAU5・DOPRI5 などの原本。HTTP 403。掘り下げ L3-3） 〔未取得、2026-12-17；S136 で取得を試みた〕
 
 ### 旧番号 [30]〜[37]（18・19・34 章）
 
@@ -525,6 +549,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [582] https://doi.org/10.2514/3.20223 — Hargraves・Paris（1987）Direct trajectory optimization using nonlinear programming and collocation（J. Guidance, Control, and Dynamics 10。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
 [583] https://doi.org/10.1137/16M1062569 — Kelly（2017）An Introduction to Trajectory Optimization: How to Do Your Own Direct Collocation（SIAM Review 59。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
 [584] https://doi.org/10.1137/1.9781611971231 — Ascher・Mattheij・Russell（1995）Numerical Solution of Boundary Value Problems for Ordinary Differential Equations（SIAM。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
+
+### 掘り下げ資料で足した出典（ソルバー L3-9、S141）
+
+`book/deep-dive/solvers/` の L3-9 が引く（[174]・[361]・[371]・[374]・[377]・[450]・[457]・[543]・[544] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。文書・ソースは `curl -sL` で原文を取得して読んだ（`本文`）。
+
+[600] https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.32/src/fmpy/simulation.py — FMPy v0.3.32 src/fmpy/simulation.py（イベントのあと毎回 `solver.reset`）（掘り下げ L3-9） 〔本文、2026-12-17〕
+[601] https://api.github.com/repos/CATIA-Systems/FMPy/releases/tags/v0.3.30 — FMPy v0.3.30 のリリース（GitHub API。「Always reset solver after event」）（掘り下げ L3-9） 〔本文、2026-12-17〕
+[602] https://precice.org/docs/fundamentals/overview/ — preCICE 文書: The preCICE documentation（overview。最小侵襲、既存のソルバーを結ぶ、LGPL3）（掘り下げ L3-9） 〔本文、2026-12-17〕
+[603] https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html — SciPy 1.18.0 `scipy.integrate.solve_ivp`（`events`、ヤコビアン、ODE の系）（掘り下げ L3-9） 〔本文、2026-12-17〕
+[604] https://specification.modelica.org/maint/3.6/functions.html — Modelica 言語仕様 3.6: Functions（§12.9 外部関数、外部オブジェクト）（掘り下げ L3-9） 〔本文、2026-12-17〕
+[605] https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/LICENSE.txt — FMPy v0.3.26 LICENSE.txt（2-Clause BSD）（掘り下げ L3-9） 〔本文、2026-12-17〕
 
 ### 掘り下げ資料で足した出典（最適化 L2-5・L2-6・L2-8、S142）
 

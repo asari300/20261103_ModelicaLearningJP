@@ -25,7 +25,7 @@ CI が使う v0.10.4（`rumoca` ジョブ）の `--solver` の値は、`auto`・
 v0.10.4 の実行体（SHA-256 が CI のピンと一致）で、4 モデルを 4 つの方法で解きました（2026-12-16、手元。CI ではありません）。表は解析解との最大差です（Decay は無次元、RC は V、Stiff2 は無次元、RoomControl は K）。
 
 - `auto` は、4 モデルすべてで `bdf` とバイト単位で同じ出力でした。`rk-like` を選んだものはありません。
-- CI の Decay の最大差 1.94e-7 は、手元の `auto` と `bdf` の値と一致し、`rk-like` の 5.015e-07 とは違います。27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます（同じ実行体・同じ入力。27 章は直していません）。
+- CI の Decay の最大差 1.94e-7 は、手元の `auto` と `bdf` の値と一致し、`rk-like` の 5.015e-07 とは違います。27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます（同じ実行体・同じ入力。27 章に書きました）。
 - どちらが小さいかはモデル次第です。Decay は bdf、RC は rk-like が小さくなりました。
 
 | モデル | auto | bdf | rk-like | velimplicit |
@@ -132,6 +132,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 - 前のページ: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L2-5 陰的ソルバーとニュートン法](l2-5-implicit-newton.md)
 - 次のページ: [L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)
+- 他のツール: [L3-2](l3-2-other-tools.md)
 
 ## 出典
 

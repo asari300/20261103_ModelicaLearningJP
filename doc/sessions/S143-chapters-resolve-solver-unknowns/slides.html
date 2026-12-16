@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S143 章の【未確認】3 件を直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S143 章の未確認 3 件を直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S143 · 2026-12-17 · ソルバーの教材</span>
+  <h1>章の【未確認】3 件を直す</h1>
+  <p class="lead">掘り下げ資料で解けた 21・27・32 章の未確認を、字数を増やさずに本文へ戻した</p>
+  <div class="big">21 章 <b>3998</b>、27 章 <b>3424</b>、32 章 <b>5652</b> 字（上限内は上限内、超過はそのまま）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>21 章: CVODE の許容誤差は書き出し時の 1e-6</li>
+    <li>27 章: CI の Decay は BDF と推定</li>
+    <li>32 章: 0.0127 K の原因は、入力の変化で CVODE を初期化し直さないこと</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>字数</td><td>新しい文のぶんを同じ章の言い回しの短縮で相殺</td><td>字数の規則が最優先</td></tr>
+    <tr><td>リンク</td><td>27 章だけリンク、21・32 章は文字</td><td>リンク 1 本が約 50 字</td></tr>
+    <tr><td>27 章の言い方</td><td>推定。CI の表示は見ていない</td><td>CI の実行そのものは見ていない</td></tr>
+    <tr><td>32 章の言い方</td><td>1.27.2 の手元の実験。不具合と断定しない</td><td>最新版は未確認</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">波及</span>
+  <h1>合わせて直したもの</h1>
+  <ul>
+    <li>演習 21・27 の解答</li>
+    <li>27 章の図解（ソースを直して再生成）</li>
+    <li>marimo のノート 21・27</li>
+    <li>掘り下げ L3-4・L3-9 の「章は直していない」</li>
+    <li>章のスライド 3 枚（枚数は 489 のまま）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 doc/sessions/S047-book-plan/inventory.py --md
+.venv/bin/python scripts/build_slides.py</code></pre>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>27 章の「Rumoca を手元で実行 未実行」の表は L3-4 と食い違う（既定: 別セッションで直す）</li>
+    <li>21・32 章のリンクは字数に余裕ができたとき</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -96,7 +96,7 @@ SSP は構造の記述で、実行は読む道具の仕事です（24 章。こ�
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の標準ライブラリの Python（2026-12-17）の出力です。FMU・FMPy・preCICE・OMSimulator は実行していません。32 章の「CVODE 版 0.0127 K」の原因と、RoomControl の ME の FMU を FMPy の CVode で解くと切替がずれる件は、切り分けておらず【未確認】です。
+表は、手元の標準ライブラリの Python（2026-12-17）の出力です。FMU・FMPy・preCICE・OMSimulator は実行していません。32 章の 0.0127 K と切替のずれの原因は [L3-9](l3-9-borrowing-solvers.md) にあります。
 
 ```bash
 python3 src/Python/figures/fig_solver_cosim.py      # data/solver-cosim/ の CSV と図を作る（数秒）
@@ -117,7 +117,7 @@ python3 -m unittest tests/test_solver_cosim.py
 
 - 前のページ: [L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)
 - 次のページ: [L3-8 他の CAE でのソルバーの役割](l3-8-solver-in-other-cae.md)
-- 準備中: L3-9「外部のソルバーを借りる」
+- 次: [L3-9](l3-9-borrowing-solvers.md)
 
 ## 出典
 
@@ -134,4 +134,4 @@ python3 -m unittest tests/test_solver_cosim.py
 - [545] [FMPy v0.3.26 src/fmpy/ssp/simulation.py](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/ssp/simulation.py)（確認日 2026-12-17。`simulate_ssp` の固定刻みの手順（全部品に doStep、そのあとで接続の値を移す）。本文を取得）。
 - [546] [OMSimulator 文書（master）: OMSimulator（コマンドラインのフラグ）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulator.html)（確認日 2026-12-17。`--algLoopSolver`（fixedpoint・kinsol、既定 kinsol）、`--master`、`--maxLoopIteration`。版は v3.0.0.post258-g26336ef の開発版。本文を取得）。
 - [547] [OMSimulator 文書（master）: OMSimulatorLib（API）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html)（確認日 2026-12-17。`oms_system_wc` と `oms_system_sc` の許容誤差の使い方（弱結合は適応刻みのマスター、強結合は CVODE）。本文を取得）。
-- 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。FMI 2.0.5 の節番号は原文の見出しの並びから数えた。書き出した FMU が入力の微分を使うか。FMPy の `simulate_ssp` と OMSimulator の弱結合のマスターの実行結果。32 章の CVODE 版 0.0127 K の原因。RoomControl の ME の FMU の切替のずれ。
+- 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。FMI 2.0.5 の節番号は原文の見出しの並びから数えた。書き出した FMU が入力の微分を使うか。FMPy の `simulate_ssp` と OMSimulator の弱結合のマスターの実行結果。
