@@ -4445,6 +4445,126 @@
         "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。HTML 201 KB。",
         "checked": "5.4「An element declared with the prefix outer references an element instance with the same name but using the prefix inner which is nearest in the enclosing instance hierarchy of the outer element declaration. Outer component declarations shall not have modifications (including binding equations).」を確認。MSL の `FluidCircuit` の `inner ... system` が実際にどの部品の `outer` に対応するかは読んでいない"
       }
+    },
+    {
+      "id": 309,
+      "title": "SciPy solve_ivp の実装（ivp.py、main）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 Python ソース 32 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "solve_ivp の method の説明: 陽的 RK（RK23・RK45・DOP853）は剛くない問題に、陰的（Radau・BDF）は剛い問題に。迷ったらまず RK45 を試し、異様に反復が多い・発散・失敗するなら剛い可能性が高く Radau か BDF を使う。LSODA は剛性の自動検出つき。S119 の照合（V24）と同じ原文を、2026-12-16 に再取得して読んだ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 310,
+      "title": "OpenModelica 利用者の手引き 1.27: Simulation Flags",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 HTML 83 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "-s の説明: 「dassl (default) - BDF method - implicit (dense solver), variable step size control, adaptive order 1-5, event location」。S119 の照合（V01・V02）と同じページを 2026-12-16 に再取得して読んだ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 311,
+      "title": "netlib ddassl.f",
+      "url": "https://www.netlib.org/ode/ddassl.f",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 Fortran ソース（301 の転送先 netlib.org/ode/ddassl.f を取得）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "冒頭の説明（Description）: 「Subroutine DDASSL uses the backward differentiation formulas of orders one through five to solve a system of the above form for Y and YPRIME」。初期値は G(T,Y,YPRIME)=0 を満たす整合なものを与える。キーワードに BACKWARD DIFFERENTIATION FORMULAS。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 312,
+      "title": "Runge–Kutta methods（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "要旨のみ（要約モデル経由。S119 の調査 A-32 の記録）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "p 次の方法の局所打ち切り誤差は O(h^(p+1))。2 段 2 次の族に中点法・Heun 法・Ralston 法。古典的な 4 次の方法の重み 1/6・1/3・1/3・1/6。二次情報で、S119 の調査 A-32 の要旨（要約経由）。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 313,
+      "title": "Hairer, Nørsett, Wanner: Solving Ordinary Differential Equations I: Nonstiff Problems（第 2 改訂版）",
+      "url": "https://doi.org/10.1007/978-3-540-78862-1",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌のみ（Crossref で確認、S119 の調査 A の記録 2-29）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（Springer SSCM 8、1993、DOI）の確認だけ。本文は読んでいない。掘り下げ L1-4 は次数と刻みの標準的な教科書として名前を挙げるだけで、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 314,
+      "title": "Hairer, Wanner: Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems（第 2 改訂版）",
+      "url": "https://doi.org/10.1007/978-3-642-05221-7",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌のみ（Crossref で確認、S119 の調査 A の記録 2-29）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（Springer SSCM 14、1996、DOI）の確認だけ。本文は読んでいない。掘り下げ L1-5 は剛い問題の標準的な教科書として名前を挙げるだけで、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
     }
   ],
   "existing_numbers_rechecked": [

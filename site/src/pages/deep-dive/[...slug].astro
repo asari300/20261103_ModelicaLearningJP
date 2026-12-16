@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import EntryPage from '../../components/EntryPage.astro';
+import { deepSlug } from '../../lib/book';
+// 掘り下げ資料（book/deep-dive/）。README は /deep-dive/、話題の入口は /deep-dive/solvers/、各ページは /deep-dive/solvers/l1-3-…/
+export async function getStaticPaths() {
+  return (await getCollection('deepdive')).map((entry) => ({ params: { slug: deepSlug(entry.id) }, props: { entry } }));
+}
+---
+<EntryPage entry={Astro.props.entry} kind="掘り下げ資料" />

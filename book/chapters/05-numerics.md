@@ -127,7 +127,7 @@ python3 scripts/build_figures.py --check
 
 [演習 05](../exercises/05.md) の「手計算の Euler」「刻みと誤差」「誤差の導出」「安定の限界」「剛性と陰解法」「誤りの指摘」と、発展問題「DAE の簡約」の 7 問。
 
-仕組みの図解は [ch05-euler-stability.html](../figures/explainers/ch05-euler-stability.html)。スライド・スライダー・`.mo` の実行をまとめたノートは `src/marimo/ch05_euler_stability.py`（[開き方](../../src/marimo/README.md)）。
+仕組みの図解は [ch05-euler-stability.html](../figures/explainers/ch05-euler-stability.html)。スライド・スライダー・`.mo` の実行をまとめたノートは `src/marimo/ch05_euler_stability.py`（[開き方](../../src/marimo/README.md)）。この章の続き（陽解法と陰解法、次数、剛性）は [ソルバーの掘り下げ資料](../deep-dive/solvers/index.md)。
 
 ## まとめと次の章
 

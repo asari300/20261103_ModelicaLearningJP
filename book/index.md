@@ -8,6 +8,8 @@
 
 [HTMLスライド入口](../slides/index.html) / [過去のHostinger移行手順](../doc/setup/hostinger.md) / [用語集](glossary.md) / [参考文献](references.md)
 
+章の外の参考書: [ソルバーの掘り下げ資料](deep-dive/solvers/index.md)（05 章の続きを、必要なページだけ降りて読む）。
+
 ## 基礎とMSL
 
 1. [Modelicaの全体像と学習経路](chapters/01-learning-path.md)

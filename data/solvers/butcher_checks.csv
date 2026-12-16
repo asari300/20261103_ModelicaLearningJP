@@ -1,0 +1,5 @@
+method,stages,max_row_sum_minus_c,sum_b,order_by_tree_conditions,conditions_checked,first_failing_order,fsal,order_of_b_hat
+Euler,1,0,1,1,1,2,no,
+Heun,2,0,1,2,2,3,no,
+RK4,4,0,1,4,8,5,no,
+Dormand-Prince 5(4),7,0,1,5,17,6,yes,4

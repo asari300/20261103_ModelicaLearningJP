@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Factor per step of the test equation against z = lambda times dt</title>
+<desc>For der(x) = lambda x with lambda &lt; 0, one step multiplies x by a factor that depends only on z = lambda times dt. The exact factor exp(z) falls toward 0. Explicit Euler follows |1 + z|, which is below 1 only for z between -2 and 0 and then grows. Implicit Euler follows 1/(1 - z), which is below 1 for every negative z.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="284.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="132.00" x2="698" y2="132.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="136.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-5</text>
+<line x1="202.00" y1="354" x2="202.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="202.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-4</text>
+<line x1="326.00" y1="354" x2="326.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="326.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-3</text>
+<line x1="450.00" y1="354" x2="450.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="450.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2</text>
+<line x1="574.00" y1="354" x2="574.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="574.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="698.00,280.00 685.60,287.04 673.20,293.41 660.80,299.18 648.40,304.40 636.00,309.12 623.60,313.39 611.20,317.25 598.80,320.75 586.40,323.91 574.00,326.78 561.60,329.37 549.20,331.71 536.80,333.83 524.40,335.75 512.00,337.49 499.60,339.06 487.20,340.48 474.80,341.77 462.40,342.93 450.00,343.99 437.60,344.94 425.20,345.80 412.80,346.58 400.40,347.29 388.00,347.93 375.60,348.50 363.20,349.03 350.80,349.50 338.40,349.93 326.00,350.32 313.60,350.67 301.20,350.98 288.80,351.27 276.40,351.53 264.00,351.77 251.60,351.98 239.20,352.17 226.80,352.34 214.40,352.50 202.00,352.64 189.60,352.77 177.20,352.89 164.80,353.00 152.40,353.09 140.00,353.18 127.60,353.26 115.20,353.33 102.80,353.39 90.40,353.45 78.00,353.50" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="698.00,280.00 685.60,287.40 673.20,294.80 660.80,302.20 648.40,309.60 636.00,317.00 623.60,324.40 611.20,331.80 598.80,339.20 586.40,346.60 574.00,354.00 561.60,346.60 549.20,339.20 536.80,331.80 524.40,324.40 512.00,317.00 499.60,309.60 487.20,302.20 474.80,294.80 462.40,287.40 450.00,280.00 437.60,272.60 425.20,265.20 412.80,257.80 400.40,250.40 388.00,243.00 375.60,235.60 363.20,228.20 350.80,220.80 338.40,213.40 326.00,206.00 313.60,198.60 301.20,191.20 288.80,183.80 276.40,176.40 264.00,169.00 251.60,161.60 239.20,154.20 226.80,146.80 214.40,139.40 202.00,132.00 189.60,124.60 177.20,117.20 164.80,109.80 152.40,102.40 140.00,95.00 127.60,87.60 115.20,80.20 102.80,72.80 90.40,65.40 78.00,58.00" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="698.00,280.00 685.60,286.73 673.20,292.33 660.80,297.08 648.40,301.14 636.00,304.67 623.60,307.75 611.20,310.47 598.80,312.89 586.40,315.05 574.00,317.00 561.60,318.76 549.20,320.36 536.80,321.83 524.40,323.17 512.00,324.40 499.60,325.54 487.20,326.59 474.80,327.57 462.40,328.48 450.00,329.33 437.60,330.13 425.20,330.88 412.80,331.58 400.40,332.24 388.00,332.86 375.60,333.44 363.20,334.00 350.80,334.53 338.40,335.03 326.00,335.50 313.60,335.95 301.20,336.38 288.80,336.79 276.40,337.18 264.00,337.56 251.60,337.91 239.20,338.26 226.80,338.58 214.40,338.90 202.00,339.20 189.60,339.49 177.20,339.77 164.80,340.04 152.40,340.30 140.00,340.55 127.60,340.79 115.20,341.02 102.80,341.24 90.40,341.46 78.00,341.67" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="280.00" x2="698" y2="280.00" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="280.00" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">limit 1</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">exact exp(z)</text>
+<line x1="196" y1="24" x2="214" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="220" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">explicit Euler |1 + z|</text>
+<line x1="384" y1="24" x2="402" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="408" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">implicit Euler 1/(1 - z)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">z = lambda * dt (-)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">factor per step (-)</text>
+</svg>

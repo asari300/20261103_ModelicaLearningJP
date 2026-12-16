@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Factor per step for the fast and the slow eigenvalue against the step size</title>
+<desc>A system with eigenvalues -1 and -1000 per second. The slow eigenvalue gives a factor just below 1 for every step size shown. For the fast eigenvalue, explicit Euler has a factor below 1 only for step sizes under 0.002 s and a factor of 9 at 0.01 s; implicit Euler stays below 1.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="294.80" x2="698" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="235.60" x2="698" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="176.40" x2="698" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="117.20" x2="698" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.000</text>
+<line x1="202.00" y1="354" x2="202.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="202.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.002</text>
+<line x1="326.00" y1="354" x2="326.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="326.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.004</text>
+<line x1="450.00" y1="354" x2="450.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="450.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.006</text>
+<line x1="574.00" y1="354" x2="574.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="574.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.008</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.010</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,324.40 90.40,330.32 102.80,336.24 115.20,342.16 127.60,348.08 140.00,354.00 152.40,348.08 164.80,342.16 177.20,336.24 189.60,330.32 202.00,324.40 214.40,318.48 226.80,312.56 239.20,306.64 251.60,300.72 264.00,294.80 276.40,288.88 288.80,282.96 301.20,277.04 313.60,271.12 326.00,265.20 338.40,259.28 350.80,253.36 363.20,247.44 375.60,241.52 388.00,235.60 400.40,229.68 412.80,223.76 425.20,217.84 437.60,211.92 450.00,206.00 462.40,200.08 474.80,194.16 487.20,188.24 499.60,182.32 512.00,176.40 524.40,170.48 536.80,164.56 549.20,158.64 561.60,152.72 574.00,146.80 586.40,140.88 598.80,134.96 611.20,129.04 623.60,123.12 636.00,117.20 648.40,111.28 660.80,105.36 673.20,99.44 685.60,93.52 698.00,87.60" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,324.40 90.40,324.41 102.80,324.41 115.20,324.42 127.60,324.42 140.00,324.43 152.40,324.44 164.80,324.44 177.20,324.45 189.60,324.45 202.00,324.46 214.40,324.47 226.80,324.47 239.20,324.48 251.60,324.48 264.00,324.49 276.40,324.49 288.80,324.50 301.20,324.51 313.60,324.51 326.00,324.52 338.40,324.52 350.80,324.53 363.20,324.54 375.60,324.54 388.00,324.55 400.40,324.55 412.80,324.56 425.20,324.57 437.60,324.57 450.00,324.58 462.40,324.58 474.80,324.59 487.20,324.60 499.60,324.60 512.00,324.61 524.40,324.61 536.80,324.62 549.20,324.62 561.60,324.63 574.00,324.64 586.40,324.64 598.80,324.65 611.20,324.65 623.60,324.66 636.00,324.67 648.40,324.67 660.80,324.68 673.20,324.68 685.60,324.69 698.00,324.70" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="78.00,324.40 90.40,329.33 102.80,332.86 115.20,335.50 127.60,337.56 140.00,339.20 152.40,340.55 164.80,341.67 177.20,342.62 189.60,343.43 202.00,344.13 214.40,344.75 226.80,345.29 239.20,345.78 251.60,346.21 264.00,346.60 276.40,346.95 288.80,347.27 301.20,347.57 313.60,347.83 326.00,348.08 338.40,348.31 350.80,348.52 363.20,348.71 375.60,348.90 388.00,349.07 400.40,349.23 412.80,349.38 425.20,349.52 437.60,349.65 450.00,349.77 462.40,349.89 474.80,350.00 487.20,350.11 499.60,350.21 512.00,350.30 524.40,350.39 536.80,350.48 549.20,350.56 561.60,350.64 574.00,350.71 586.40,350.78 598.80,350.85 611.20,350.92 623.60,350.98 636.00,351.04 648.40,351.10 660.80,351.15 673.20,351.21 685.60,351.26 698.00,351.31" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="324.40" x2="698" y2="324.40" stroke="#6b7785" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="694" y="324.40" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">limit 1</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">explicit, lambda = -1000</text>
+<line x1="280" y1="24" x2="298" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="304" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">explicit, lambda = -1</text>
+<line x1="461" y1="24" x2="479" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="485" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">implicit, lambda = -1000</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">step size dt (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">factor per step (-)</text>
+</svg>

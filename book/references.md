@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 99 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 102 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 10 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 85 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 88 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 199 | 27 |
+| 合計 | | 205 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 197 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 203 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[314] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -274,6 +274,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [306] https://om.fossee.in/textbook-companion/textbook-run/5 — FOSSEE Textbook Companion: textbook-run 5（18 章） 〔本文、2026-12-03〕
 [307] https://specification.modelica.org/maint/3.6/annotations.html — Modelica 仕様 3.6: Annotations（03 章。18.4 experiment、18.8 uses） 〔本文、2026-12-09；S115 で取得〕
 [308] https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html — Modelica 仕様 3.6: Scoping, Name Lookup, and Flattening（06 章。5.4 inner・outer） 〔本文、2026-12-09；S115 で取得〕
+
+### 掘り下げ資料で足した出典（ソルバー L1、S123）
+
+`book/deep-dive/solvers/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。調査（`doc/research/solvers-2026-12-16*.md`）で原文と照合したものは `本文`、要約や書誌だけのものは `要旨`。
+
+[309] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py — SciPy `solve_ivp` の実装（`method` の説明。掘り下げ L1-3・L1-5） 〔本文、2026-12-16〕
+[310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3） 〔本文、2026-12-16〕
+[311] https://www.netlib.org/ode/ddassl.f — netlib `ddassl.f`（DDASSL の冒頭の説明。掘り下げ L1-3） 〔本文、2026-12-16〕
+[312] https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods — Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L1-4） 〔要旨、2026-12-16〕
+[313] https://doi.org/10.1007/978-3-540-78862-1 — Hairer・Nørsett・Wanner『Solving Ordinary Differential Equations I: Nonstiff Problems』（書誌のみ。掘り下げ L1-4） 〔要旨、2026-12-16〕
+[314] https://doi.org/10.1007/978-3-642-05221-7 — Hairer・Wanner『Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems』（書誌のみ。掘り下げ L1-5） 〔要旨、2026-12-16〕
 
 ### 旧番号 [30]〜[37]（18・19・34 章）
 
