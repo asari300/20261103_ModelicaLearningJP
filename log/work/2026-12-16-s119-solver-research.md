@@ -42,7 +42,11 @@
 
 ## 締めの検査
 
-下のコミットの後に書く（最後のコミットで更新）。
+- 実行した（手元）: `.venv/bin/python scripts/validate_all.py`（core）は `PASS=352 FAIL=0 SKIP=0 EXPECTED_FAIL=0`。
+- 実行した（手元）: `.venv/bin/python scripts/validate_repository.py` は 0 validation error(s)。
+- 実行した（手元）: `check_docs.py` はデッキ全件 OK、リンクは文書 500 件・相対リンク 1362 件・切れ 0 件。
+- ステージした差分の漏洩検査: ログイン名・メール・トークンの文字列は 0 件（`/hom` と `e/` を含む絶対パスも 0 件）。`git log main..HEAD --format=%ae` は noreply のアドレスだけ。
+- `scripts/handoff.py build --base <最後の内容コミット>` → `verify`: 最後のコミット（manifest の再生成）で実行する。結果は報告に書く。
 
 ## 残したこと
 
