@@ -48,7 +48,7 @@
 
 未実行: 商用ツール・SciPy・SALib・pyDOE・Optuna・pymoo の実行、GitHub Actions。
 
-CI の結果: 【親が記入】
+CI の結果: S146 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
