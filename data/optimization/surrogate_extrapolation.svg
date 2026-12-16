@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Quadratic response surface against the room model along R (heater limit 6 kW)</title>
+<desc>Electricity for 24 h in kWh against the thermal resistance R from 1 to 8 K/kW. The fit used samples with R from 2 to 6. Inside that range the surface is within 4 kWh; below 2 the model is flat at 48 kWh while the surface rises, and above 6 the model keeps falling while the surface rises again.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="307.55" x2="698" y2="307.55" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="311.55" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="256.04" x2="698" y2="256.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="260.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="204.52" x2="698" y2="204.52" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="208.52" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="153.00" x2="698" y2="153.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="157.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="101.48" x2="698" y2="101.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="105.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="175.09" y1="354" x2="175.09" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="175.09" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="260.25" y1="354" x2="260.25" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="260.25" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="345.42" y1="354" x2="345.42" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="345.42" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="430.58" y1="354" x2="430.58" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="430.58" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="515.75" y1="354" x2="515.75" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="515.75" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="600.91" y1="354" x2="600.91" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="600.91" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">7</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,163.30 132.51,163.30 175.09,164.05 345.42,262.66 515.75,316.03 600.91,331.45 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,68.96 132.51,111.40 175.09,149.44 345.42,257.61 515.75,295.40 600.91,287.89 686.08,262.80" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">room model (24 h electricity)</text>
+<line x1="315" y1="24" x2="333" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="339" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">quadratic response surface</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">thermal resistance R (K/kW)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">electricity for 24 h (kWh)</text>
+</svg>

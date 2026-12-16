@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S133 最適化の掘り下げ資料: パレート・多ステップ MPC・応答曲面 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S133 最適化の掘り下げ資料 パレート・多ステップ MPC・応答曲面">
+
+<section class="slide" id="S01">
+  <span class="tag">S133 · 2026-12-16 · 最適化の教材</span>
+  <h1>L1 の残り 3 ページを足して、L1 の 11 ページがそろった</h1>
+  <p class="lead">L1-7 重み付き和とパレート前線、L1-9 多ステップの MPC、L1-10 応答曲面とサロゲートの入口。最適化の資料は 27 ページ中 11 ページになった。</p>
+  <div class="big">重み付き和は、前線の <b>15 設計のうち 4 設計</b>にしか着かないことがある。先を長く見ても、結果は N = 4 で頭打ち</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>36 章・28 章・L1-1 の続きを、実験で書く</h1>
+  <ul>
+    <li>L1-7: 36 章の λ を振ると何が選ばれるか。支配の判定、重み付き和で取れない点、罰則、失敗した実行の返し方</li>
+    <li>L1-9: 28 章は 0/1 の全探索、36 章は 1 刻み。先を N 刻み見ると候補は <code>2^N</code>。連続にして勾配法で解く形（single shooting）</li>
+    <li>L1-10: L1-1 の 16 点に 2 次の多項式を当てる。検証点・範囲の外・過適合</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>部屋は 36 章のまま、計画器だけ差し替える</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>多ステップの MPC</td><td>PID の位置に計画器を差し替えて 36 章の <code>simulate</code> を動かす</td><td>部屋・電力量・逸脱の写しを作らない。N = 1 が 36 章と同じ値</td></tr>
+    <tr><td>応答曲面</td><td>L1-1 の 16 点と 900 点の格子を再利用</td><td>新しい実行を増やさない</td></tr>
+    <tr><td>試験</td><td>新しい 25 件は別ファイル。既存の図の再構築を 1 回に</td><td>51.3 秒が 32.3 秒に</td></tr>
+    <tr><td>既存ページ</td><td>「もっと深く」のリンクだけ。L1-4 は字数を増やさない</td><td>本文は変えない約束</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>3 つのモジュールが data/optimization を増やす</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="36 章の部屋と L1-1 の標本を呼ぶ pareto・horizon・surrogate が data/optimization に CSV 8 と SVG 3 を足し、3 つのページがその数字を含むことを CLAIMS が確かめる">
+    <rect class="svg-box" x="10" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="110" y="100" text-anchor="middle">36 章の部屋</text>
+    <text class="svg-text" x="110" y="126" text-anchor="middle">L1-1 の標本も使う</text>
+    <line class="svg-line" x1="210" y1="105" x2="290" y2="105"/>
+    <rect class="svg-box-accent" x="290" y="30" width="210" height="150" rx="10"/>
+    <text class="svg-text-b" x="395" y="70" text-anchor="middle">src/Python/optimization</text>
+    <text class="svg-text" x="395" y="100" text-anchor="middle">pareto・horizon</text>
+    <text class="svg-text" x="395" y="126" text-anchor="middle">surrogate</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="210" height="90" rx="10"/>
+    <text class="svg-text-b" x="685" y="100" text-anchor="middle">data/optimization</text>
+    <text class="svg-text" x="685" y="126" text-anchor="middle">CSV 8・SVG 3 を追加</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の結果（実行した）</span>
+  <h1>前線・評価回数・外挿の誤差</h1>
+  <ul>
+    <li>パレート: 逸脱を第 2 目的にすると、前線 15 設計のうち λ で選ばれるのは 4。上限を決めて最小にする形なら <code>w = 0.1</code> に着く</li>
+    <li>失敗した実行: 0 を返すと探索は無効な領域（w = -0.04）に着く。1e9 を返すと w = 0.0190 に着く</li>
+    <li>MPC: 逸脱は 14.10 から 12.69（N = 8）。勾配の評価は 1 回の解で 2.0 から 246.3。全探索の候補は N = 24 で 16777216</li>
+    <li>応答曲面: 2 次の検証 RMS 2.384 kWh。R = 8 では逆向き（+15.57 kWh）。4 次は訓練の 75 倍</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">4 / 15</span><span class="l">重み付き和で取れる前線の設計</span></div>
+    <div class="kpi"><span class="n">12.69</span><span class="l">N = 8 の逸脱 K h（N = 1 は 14.10）</span></div>
+    <div class="kpi"><span class="n">+15.57</span><span class="l">R = 8 での応答曲面の誤差 kWh</span></div>
+    <div class="kpi"><span class="n">51 → 32 秒</span><span class="l">既存の試験の所要時間</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検査</span>
+  <h1>試験 25 件を足した</h1>
+  <ul>
+    <li><code>tests/test_optimization_experiments_2.py</code>（core、約 0.5 秒）: N = 1 が 36 章の閉形式と同じ、勾配が差分と合う、最適性の条件、連続の解は全探索より悪くない、支配の定義、3 点の例、重み付き和の選択が 36 章の表と同じ、罰則の単調性、失敗の返し方、2 次式の厳密な復元、外挿が悪い</li>
+    <li><code>tests/test_deep_dive_shape.py</code>: ページ一覧に 3 ページ。字数は 3122〜3776</li>
+    <li>既存の CSV・SVG はバイトを変えていない（<code>build_figures.py --check</code> 差 0）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>残りの順番と、所有者の判断待ち</h1>
+  <ol>
+    <li>順番: L3-1・L3-3・L3-4（<code>omc</code> を実行）→ L2-1・L2-2 → L2-7・L2-8・L2-4 → L2-5・L2-6・L2-3 → L3 の残り</li>
+    <li>失敗の例のため計画器が <code>w &lt; 0</code> を拒否する（既定: このまま）</li>
+    <li>非凸になる理由は調べていない（既定: 調べない）</li>
+    <li>L1-4・L1-5 の本文に「準備中」が残る（既定: 直さない）</li>
+  </ol>
+  <p><a href="解説書.md">解説書</a></p>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

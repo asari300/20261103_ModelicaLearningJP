@@ -96,7 +96,8 @@ python3 -m unittest tests/test_optimization_experiments.py
 
 - 前のページ: [L1-4 最適化の方法の地図](l1-4-search-methods.md)
 - 次のページ: [L1-6 大域的な方法](l1-6-global-methods.md)
-- 準備中: L1-7「重み付き和とパレート前線」、L2-1「最小二乗の QR 分解と特異値分解」、L2-2「KKT 条件と逐次二次計画法・内点法」
+- 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)（罰則）、[L1-9 多ステップの MPC](l1-9-multistep-mpc.md)（射影勾配法）
+- 準備中: L2-1「最小二乗の QR 分解と特異値分解」、L2-2「KKT 条件と逐次二次計画法・内点法」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

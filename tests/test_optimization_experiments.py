@@ -432,27 +432,31 @@ class CostAndReproducibility(unittest.TestCase):
 
 
 class PagesMatchTheOutput(unittest.TestCase):
+    """The figure module is built once for the class (about 25 s): both tests read the same build.  Nothing in the numbers changes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.module = bf.load_module(ROOT / 'src/Python/figures/fig_optimization.py')
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.out = Path(cls.tmp.name)
+        cls.values = bf.build_module(cls.module, cls.out)
+
     def test_numbers_in_the_pages_are_the_output_of_the_experiments(self):
-        module = bf.load_module(ROOT / 'src/Python/figures/fig_optimization.py')
+        module, values = self.module, self.values
         self.assertEqual(bf.contract_errors(module), [])
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
-            values = bf.build_module(module, out)
-            self.assertEqual(bf.claim_errors(module, values), [])
-            for p in sorted(out.iterdir()):
-                self.assertEqual(p.read_bytes(), (ROOT / 'data/optimization' / p.name).read_bytes(), p.name)
+        self.assertEqual(bf.claim_errors(module, values), [])
+        for p in sorted(self.out.iterdir()):
+            self.assertEqual(p.read_bytes(), (ROOT / 'data/optimization' / p.name).read_bytes(), p.name)
         claims = module.CLAIMS(values)
         self.assertEqual(len(claims), len(set(claims)))
 
     def test_a_changed_number_in_a_page_is_reported(self):
-        module = bf.load_module(ROOT / 'src/Python/figures/fig_optimization.py')
-        with tempfile.TemporaryDirectory() as tmp:
-            values = bf.build_module(module, Path(tmp))
         text = ''.join(p.read_text(encoding='utf-8') for p in sorted(PAGES.glob('l1-*.md')))
-        self.assertEqual(bf.missing_claims(module.CLAIMS(values), text), [])
+        self.assertEqual(bf.missing_claims(self.module.CLAIMS(self.values), text), [])
         broken = text.replace('| 3 | 102.75 | 984313 |', '| 3 | 102.76 | 984313 |')
         self.assertNotEqual(broken, text)
-        self.assertTrue(bf.missing_claims(module.CLAIMS(values), broken))
+        self.assertTrue(bf.missing_claims(self.module.CLAIMS(self.values), broken))
 
 
 if __name__ == '__main__':
