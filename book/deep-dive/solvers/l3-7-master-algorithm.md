@@ -92,7 +92,7 @@ FMI 2.0.5 の 4.1 は、マスター（FMU をつなぐ側）が通信点で出�
 
 ## 道具の側
 
-SSP は構造の記述で、実行は読む道具の仕事です（24 章。この教材は実行していません）。FMPy 0.3.26 の `simulate_ssp` のソースは、固定の刻みで全部品に `doStep` を呼び、そのあとで接続の値を移します [545]。入力は前の刻みの出力なので Jacobi 型の保持に当たります（筆者の読み）。OMSimulator は、弱結合の系（`oms_system_wc`）で適応刻みのマスターを使い、強結合の系（`oms_system_sc`）は CVODE を使うと文書が書きます [547]。preCICE は直列／並列、陽／陰を選び、時間窓の副刻みは各ソルバーが決めます [541]。
+SSP は構造の記述で、実行は読む道具の仕事です（24 章。この教材は実行していません）。FMPy 0.3.26 の `simulate_ssp` のソースは、固定の刻みで全部品に `doStep` を呼び、そのあとで接続の値を移します [545]。入力は前の刻みの出力なので Jacobi 型の保持に当たります（筆者の読み）。OMSimulator は、弱結合の系（`oms_system_wc`）で可変刻みのマスターを使い、強結合の系（`oms_system_sc`）は CVODE を使うと文書が書きます [547]。preCICE は直列／並列、陽／陰を選び、時間窓の副刻みは各ソルバーが決めます [541]。
 
 ## 数値例（この教材で実行したもの）
 
@@ -133,5 +133,5 @@ python3 -m unittest tests/test_solver_cosim.py
 - [544] [preCICE 文書: Waveform iteration for time interpolation of coupling data](https://precice.org/docs/couple-your-code/advanced/waveform/)（確認日 2026-12-17。時間補間が使える連成方式の表（serial-explicit は 2 番目の参加者だけ）。本文を取得）。
 - [545] [FMPy v0.3.26 src/fmpy/ssp/simulation.py](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/ssp/simulation.py)（確認日 2026-12-17。`simulate_ssp` の固定刻みの手順（全部品に doStep、そのあとで接続の値を移す）。本文を取得）。
 - [546] [OMSimulator 文書（master）: OMSimulator（コマンドラインのフラグ）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulator.html)（確認日 2026-12-17。`--algLoopSolver`（fixedpoint・kinsol、既定 kinsol）、`--master`、`--maxLoopIteration`。版は v3.0.0.post258-g26336ef の開発版。本文を取得）。
-- [547] [OMSimulator 文書（master）: OMSimulatorLib（API）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html)（確認日 2026-12-17。`oms_system_wc` と `oms_system_sc` の許容誤差の使い方（弱結合は適応刻みのマスター、強結合は CVODE）。本文を取得）。
+- [547] [OMSimulator 文書（master）: OMSimulatorLib（API）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html)（確認日 2026-12-17。`oms_system_wc` と `oms_system_sc` の許容誤差の使い方（弱結合は可変刻みのマスター、強結合は CVODE）。本文を取得）。
 - 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。FMI 2.0.5 の節番号は原文の見出しの並びから数えた。書き出した FMU が入力の微分を使うか。FMPy の `simulate_ssp` と OMSimulator の弱結合のマスターの実行結果。

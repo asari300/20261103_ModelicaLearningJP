@@ -12,7 +12,7 @@
 
 CI が使う v0.10.4（`rumoca` ジョブ）の `--solver` の値は、`auto`・`bdf`・`rk-like`・`velimplicit` です。手引きの表（`solvers.md`）に載るのは前の 3 つで、表にない名前は、別の方法へ黙って替えず、有効な名前を挙げてエラーにする、と書かれています [351]。`velimplicit` は `--help` と `SimSolverMode` にあり、1 ms の固定刻みで線形陰的 Euler を使う、使うと決めたときだけの方法です [352]。
 
-`auto` は、モデルの構造から選びます。ソースでは、BDF の初期の線形化ができれば BDF、できないときだけ rk-like になり、選択は 1 回の実行の間変わりません [353]。許容誤差の既定は相対・絶対とも 1e-6 です [352]。`--rtol`・`--atol` は `--help` にありますが、`cli.md` の表にはありません [440]。選べない方法もあります。`euler`・`dopri5`・`BDF` は、手元でも終了コード 2 のエラーでした。
+`auto` は、モデルの構造から選びます。ソースでは、BDF の初期の線形化ができれば BDF、できないときだけ rk-like になり、選択は 1 回の実行の間変わりません [353]。許容誤差の既定は相対・絶対とも 1e-6 です [352]。`--rtol`・`--atol` は `--help` にありますが、`cli.md` の表にはありません [440]。選べない方法もあります。`euler`・`dopri5`・`BDF` は、終了コード 2 のエラーでした。
 
 ## ソースで読んだ積分器
 
@@ -22,10 +22,10 @@ CI が使う v0.10.4（`rumoca` ジョブ）の `--solver` の値は、`auto`・
 
 ## 手元の実行で分かったこと
 
-v0.10.4 の実行体（SHA-256 が CI のピンと一致）で、4 モデルを 4 つの方法で解きました（2026-12-16、手元。CI ではありません）。表は解析解との最大差です（Decay は無次元、RC は V、Stiff2 は無次元、RoomControl は K）。
+v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 4 つの方法で解きました（2026-12-16、手元。CI ではありません）。表は解析解との最大差です（Decay・Stiff2 は無次元、RC は V、RoomControl は K）。出力間隔は Decay 0.1 s、RC・Stiff2 0.01 s、RoomControl 60 s で、L3-1 の omc（500 区間）と測る点が違います。
 
 - `auto` は、4 モデルすべてで `bdf` とバイト単位で同じ出力でした。`rk-like` を選んだものはありません。
-- CI の Decay の最大差 1.94e-7 は、手元の `auto` と `bdf` の値と一致し、`rk-like` の 5.015e-07 とは違います。27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます（同じ実行体・同じ入力。27 章に書きました）。
+- CI の Decay の最大差 1.94e-7 は、手元の `auto` と `bdf` の値と一致し、`rk-like` の 5.015e-07 とは違います。27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます（27 章に書きました）。
 - どちらが小さいかはモデル次第です。Decay は bdf、RC は rk-like が小さくなりました。
 
 | モデル | auto | bdf | rk-like | velimplicit |
@@ -50,9 +50,9 @@ v0.10.4 の実行体（SHA-256 が CI のピンと一致）で、4 モデルを 
 | --rtol only（1e-8） | 1.424e-06 |
 | --atol only（1e-8） | 5.409e-07 |
 
-注釈の効き方は、手引きの記述と合いました。`experiment(Tolerance=1e-8)` は、直接の CLI の実行で出力を変えませんでした。手引きは `Tolerance` と `Interval` を scenario とブラウザの実行用と書きます [351]。`experiment(Solver="rk-like")` と `StopTime` は効きました（`--solver rk-like` と同じ出力、`--t-end` なしで t = 5 まで）。`support-status.md` の「直接の CLI は StopTime を無視する」は、この版の実行と合いません。同じ手引きの `cli.md` が「`StopTime` が既定」と書いており、文書の中で食い違っています [441]。
+注釈の効き方は手引きと合いました。`experiment(Tolerance=1e-8)` は、直接の CLI の実行で出力を変えませんでした。手引きは `Tolerance` と `Interval` を scenario とブラウザの実行用と書きます [351]。`experiment(Solver="rk-like")` と `StopTime` は効きました（`--solver rk-like` と同じ出力、`--t-end` なしで t = 5 まで）。`support-status.md` の「直接の CLI は StopTime を無視する」は、この版の実行と合いません。同じ手引きの `cli.md` が「`StopTime` が既定」と書いており、文書の中で食い違っています [441]。
 
-`--dt` は出力間隔でした。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大差が変わるのは、出力点が変わるからです。手引きは、陽解法の固定刻みでもあると書きます。この実行では、その効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。
+`--dt` は出力間隔でした。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。
 
 | 出力間隔 `--dt` | 0.1 | 0.01 | 0.001 | 指定なし |
 | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ v0.10.4 の実行体（SHA-256 が CI のピンと一致）で、4 モデルを 
 | rk-like | 127 | 0.01402 |
 | velimplicit | 127 | 0.004284 |
 
-硬い系（Van der Pol、mu = 1000、t = 3000）では、bdf が 0.1 秒未満で終わり、rk-like は 4〜7 秒かかりました。velimplicit は完了しませんでした。手引きの記述と合います。時間は実行のたびに変わります。
+剛い系（Van der Pol、mu = 1000、t = 3000）では、bdf が 0.1 秒未満で終わり、rk-like は 4〜7 秒かかりました。velimplicit は完了しませんでした。手引きと合います。
 
 | 方法 | 結果 | x(3000) |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 ![RC と Stiff2 の最大差と許容誤差（log10）](../../../data/solver-rumoca/tolerance_error.svg)
 
-図は、許容誤差と最大差の log10 です。値は [`data/solver-rumoca/`](../../../data/solver-rumoca/runs.csv) にあります。
+値は [`data/solver-rumoca/`](../../../data/solver-rumoca/runs.csv) にあります。
 
 ## よくある誤り
 

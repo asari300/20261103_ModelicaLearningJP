@@ -70,3 +70,4 @@
 | [S090-ch19](2026-12-03-S090-ch19.md) | `book/chapters/19-ide-history.md`、`book/exercises/19-ide-history.md` | 6 件（章 5、演習 1。読点を外した 5 件と、カタカナ語を言い換えた 1 件） |
 | [S092-ch34](2026-12-03-S092-ch34.md) | `book/chapters/34-ip-cases.md`、`book/exercises/34-ip-cases.md` | 8 件（章 6、演習 2。読点を外した 8 件） |
 | [S143-chapters-unknowns](2026-12-17-S143-chapters-unknowns.md) | `book/chapters/21-fmu-export.md`、`27-rumoca.md`、`32-integration.md`（演習 21・27 は解答を合わせた） | 新しい文 6 件（lint 候補 1 件を直した）と、字数のための短縮 20 か所 |
+| [S147-solver-deep-dive-audit](2026-12-17-S147-solver-deep-dive-audit.md) | `book/deep-dive/solvers/` の 20 ページと入口 | 字数のための短縮 16 組（7 ページを 4000 字以下に）、用語の統一 6 語（意味は同じ） |
