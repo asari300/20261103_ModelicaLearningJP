@@ -4,7 +4,7 @@
 
 ## 再構築後の現状（S001〜S046、2026-11-19）
 
-構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の14ジョブ（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
+構成は `src/<言語>/`・`book/`・`doc/`・`log/`（[ADR-0001](../adr/0001-directory-layout.md)）、道具は mise、検査は GitHub Actions の15ジョブ（S120 で `site` を足した）（[ADR-0003](../adr/0003-toolchain-and-ci.md)）。詳しい進捗は [計画](../plan/rebuild.md)、読み方の入口は [README](../../README.md)。区分は実行した（手元またはCI。実FMU・実CFD・実連成ライブラリを含む）/ 合成fixture / loopback / 未実行。
 
 |区分|対象|結果（出典）|残り|
 |---|---|---|---|

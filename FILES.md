@@ -62,6 +62,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 - [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
 - [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の12ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。
 
+- [site/](site/): `book/` の Markdown を直接読む Astro の静的サイト（S120、[ADR-0008](doc/adr/0008-astro-site.md)）。検査は [tests/test_site_build.py](tests/test_site_build.py)。
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
 - [scripts/build_slides.py](scripts/build_slides.py): 本文から章別HTMLを生成。
 - [scripts/validate_repository.py](scripts/validate_repository.py): 章数・ローカル参照・カタログ等の静的検証。

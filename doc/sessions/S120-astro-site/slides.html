@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S120 Astro の Web サイトの骨格 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S120 Astro の Web サイトの骨格">
+
+<section class="slide" id="S01">
+  <span class="tag">S120 · 2026-12-16 · Web サイト（現行と並行）</span>
+  <h1>Astro の静的サイトの骨格を作った</h1>
+  <p class="lead">所有者の判断（2026-12-16）「教材は現行の Markdown、HTML と並行し Astro の Web サイトを追加で並行して作成する」の土台。</p>
+  <div class="big">正本は <b>book/ の Markdown のまま</b>。site/ は読んで表示するだけで、文章を写さない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>初学者のソフト導入の壁を、後でブラウザに載せるための土台</h1>
+  <ul>
+    <li>後のセッションで、ブラウザで Modelica を試せる導入（Rumoca のブラウザ版、OpenModelica Playground）をアイランドとして載せる</li>
+    <li>今回は骨格だけ: 36 章と演習の表示、リンクと画像、mermaid、検査、CI</li>
+    <li>作らない: ブラウザで Modelica を動かす部分、デザインの作り込み、検索、多言語、<b>公開</b></li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>写さずに読む</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>本文の持ち方</td><td><code>glob()</code> ローダーで <code>../book</code> を直接読む</td><td>二重管理にしない。写しを作ると、ずれを検査で追うことになる</td></tr>
+    <tr><td>Markdown の処理</td><td>Astro 7 の既定の Sätteri に mdast プラグイン</td><td>remark は既定で入っていない。リンクの書き換えと mermaid の変換を 1 つのプラグインにした</td></tr>
+    <tr><td>mermaid</td><td>スライドと同じ <code>mermaid.min.js</code> をサイトへコピー</td><td>外部 CDN を読まない。ビルドの最後に <code>dist/</code> へ置き、コミットしない</td></tr>
+    <tr><td>公開</td><td>しない</td><td>公開先は所有者の判断待ち。Pages・deploy・artifact なし</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>book/ から dist/ まで</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="book の Markdown を Astro が読み、リンクを直して site/dist に静的ページを作る。図と mermaid はコピーする">
+    <rect class="svg-box" x="20" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="120" y="100" text-anchor="middle">book/</text>
+    <text class="svg-text" x="120" y="126" text-anchor="middle">章 36・演習・用語集</text>
+    <line class="svg-line" x1="220" y1="105" x2="300" y2="105"/>
+    <rect class="svg-box-accent" x="300" y="40" width="200" height="130" rx="10"/>
+    <text class="svg-text-b" x="400" y="82" text-anchor="middle">site/ (Astro)</text>
+    <text class="svg-text" x="400" y="110" text-anchor="middle">glob で読む</text>
+    <text class="svg-text" x="400" y="134" text-anchor="middle">リンクを直す</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="680" y="100" text-anchor="middle">site/dist</text>
+    <text class="svg-text" x="680" y="126" text-anchor="middle">75 ページ（生成物）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">検査</span>
+  <h1>壊れたサイトを落とす検査</h1>
+  <ul>
+    <li>36 章のページがあり、H1 が <code>book/chapters</code> と一致する</li>
+    <li>内部リンクと画像（アンカーを含む）の切れ 0</li>
+    <li>外部の読み込み（script・link・img など）0。外部へのリンクは数えない</li>
+    <li>絶対パス（<code>/home/</code> など）が入っていない</li>
+    <li>Node が要るので core に入れず、群 <code>site</code>（<code>validate_all.py --site</code>）にした</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">75</span><span class="l">ページ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">外部の読み込み</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">波及</span>
+  <h1>CI のジョブが 14 から 15 になった</h1>
+  <ul>
+    <li><code>ci.yml</code> に <code>site</code> ジョブ。<code>mise run site:check</code> が手元の対応（タスクは 11 から 13）</li>
+    <li>直した: 02 章・演習 02・01 章の表・図解（.src.html、.html、.excalidraw、.svg）・ノート・試験</li>
+    <li>直した: README・STATUS・CLAUDE.md の現状の行。日付つきの過去の記録は直さない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ol>
+    <li>公開先と URL の形（<code>SITE_BASE</code>・<code>SITE_REPO_URL</code> を渡す先）</li>
+    <li>デザイン（今は素朴な自前の CSS）</li>
+    <li>アイランドに使う UI フレームワーク（今は入れていない）</li>
+    <li>サイトに無い <code>src/</code>・<code>doc/</code> へのリンクを、文字だけにするか GitHub へ向けるか</li>
+  </ol>
+  <p><a href="解説書.md">解説書</a></p>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

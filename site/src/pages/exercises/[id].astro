@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import EntryPage from '../../components/EntryPage.astro';
+export async function getStaticPaths() {
+  return (await getCollection('exercises')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+---
+<EntryPage entry={Astro.props.entry} kind="演習" />

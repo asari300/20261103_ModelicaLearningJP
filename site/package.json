@@ -1,0 +1,13 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "description": "book/ の Markdown を読む Astro の静的サイト（S120）。依存は版を固定し、npm ci で入れる",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.5.0",
+    "astro": "7.5.2"
+  }
+}
