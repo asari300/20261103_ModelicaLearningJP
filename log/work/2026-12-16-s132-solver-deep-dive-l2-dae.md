@@ -40,7 +40,7 @@
 - `python3 -I .claude/skills/session-docs/check_docs.py`: 切れ 0 件。
 - `.venv/bin/python scripts/build_slides.py`: 36 章 489 スライド、追跡ファイルの差分なし。
 - `scripts/validate_repository.py`: 0 validation errors。`scripts/validate_all.py`（core）: PASS=462 FAIL=0 SKIP=0。`mise run site:check`: 未実行（サイトは変えていない。node_modules なし）。handoff: manifest の再生成と verify はコミットの最後に実行。
-- CI の結果: 【親が記入】
+- CI の結果: S132 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## main の取り込みと MathWorks の出典の確認
 
