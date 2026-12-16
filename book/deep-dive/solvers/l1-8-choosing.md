@@ -123,6 +123,7 @@ python3 -m unittest tests/test_solver_summary.py
 - 道具ごとの旗: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
 - ほかのツール: [L3-2](l3-2-other-tools.md)。他の CAE のソルバー: [L3-8](l3-8-solver-in-other-cae.md)。外部のソルバーを借りる: [L3-9](l3-9-borrowing-solvers.md)
 - 初期化・クロック・密出力・疎行列と Krylov 法・実時間と固定刻み: [L1-9](l1-9-initialization.md)、[L1-10](l1-10-clocks.md)、[L2-9](l2-9-dense-output.md)、[L2-10](l2-10-sparse-krylov.md)、[L3-10](l3-10-fixed-realtime.md)
+- Radau 系・追加のツール: [L2-11](l2-11-radau-ros-imex.md)、[L3-12](l3-12-more-tools.md)
 - 全体の入口: [ソルバーの掘り下げ資料](index.md)
 
 ## 出典

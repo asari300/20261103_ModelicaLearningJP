@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S159 ソルバー資料に欠けていた主題 5 つ（後半） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S159 ソルバー資料に欠けていた主題 5 つ（後半）">
+
+<section class="slide" id="S01">
+  <span class="tag">S159 · 2026-12-17 · 教材（ソルバー）</span>
+  <h1>ソルバーの掘り下げ資料に、残りの 5 ページを足した</h1>
+  <p class="lead">S147 の監査が挙げた「欠けている主題」10 件の、後半の 5 件</p>
+  <div class="big">30 ページが <b>35 ページ</b>に</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">ページ</span>
+  <h1>書いた 5 ページ</h1>
+  <table>
+    <tr><th>ページ</th><th>題</th><th>字数</th></tr>
+    <tr><td>L1-11</td><td>ODE の外の方程式（偏微分・確率・遅延）</td><td>3080</td></tr>
+    <tr><td>L2-11</td><td>Radau IIA・Rosenbrock・IMEX</td><td>3885</td></tr>
+    <tr><td>L2-12</td><td>感度方程式を積分器に足すと</td><td>3512</td></tr>
+    <tr><td>L3-11</td><td>並列・GPU・大規模系</td><td>3187</td></tr>
+    <tr><td>L3-12</td><td>追加のツール（実験なし）</td><td>3117</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>実験で分かったこと（手元で実行）</h1>
+  <table>
+    <tr><th>ページ</th><th>数字</th></tr>
+    <tr><td>L1-11</td><td>格子を 2 倍にすると陽的 Euler の歩数は約 4 倍。Euler–Maruyama の傾きは強収束 0.5、弱収束 1.0</td></tr>
+    <tr><td>L2-11</td><td>剛い設定で Radau IIA 3 段の傾きは 5 から 2.97 に下がる。誤差 1e-8 以下では Radau IIA 3 段が最安</td></tr>
+    <tr><td>L2-12</td><td>感度を誤差判定に入れると歩数は 22 から 35、感度の最大誤差は約 3.7 分の 1。パラメータ 10 個で費用は 2.3 倍</td></tr>
+    <tr><td>L3-11</td><td>三重対角の鎖が残ると、64 コアでも加速は 1.58 倍（限界 1.6）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">実行したこと・しなかったこと</span>
+  <h1>実行と未実行</h1>
+  <ul>
+    <li>実行した（手元）: 標準ライブラリだけの Python の実験 4 本、omc 1.27.2 の 7 通り、並列の実測 1 回</li>
+    <li>実行していない: GPU、SimulationX・Amesim・Scilab・JModelica、OpenModelica の並列のフラグ</li>
+    <li>取得できなかった: <code>jmodelica.org</code> と <code>www.simulationx.com</code> の入口（403。回避しない）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>判断待ちは解説書の「次回」に、既定つきで書いた</li>
+    <li>Amesim の可変刻みの一覧は、公開の文書では確かめられなかった</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

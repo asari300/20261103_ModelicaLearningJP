@@ -102,7 +102,7 @@ python3 -m unittest tests/test_solver_experiments.py
 
 - 「陰解法は 1 歩が高いので、剛くなければ損」: そのとおりで、上の `n = 20` がその例です。陰解法が得になるのは、陽解法の刻みが安定性で縛られる場合です（L1-5）。
 - 「ヤコビアンは正確でなければ Newton 法が収束しない」: 近似でも収束しますが、収束は遅くなります（簡易 Newton 法の表）。そのかわり、LU 分解を何歩も使い回せます。
-- 「疎行列なら必ず速い」: 三重対角は特別に有利な例です。一般の疎行列では、分解の中で非零が増える（fill-in）ので、並べ替えが要ります。この資料は扱っていません。
+- 「疎行列なら必ず速い」: 三重対角は特別に有利な例です。一般の疎行列では、分解の中で非零が増える（fill-in）ので、並べ替えが要ります。
 
 ## もっと深く
 
@@ -110,7 +110,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - [L2-6 DAE の数学](l2-6-dae-math.md)、[L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
 - ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)（`-jacobian` の実行。`-ls`・`-nls` は手引きの列挙だけ）
 - ツール別: [L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)（`bdf` と `rk-like` の実行）
-- Krylov 法（GMRES）の中身と前処理、疎行列の fill-in と並べ替え、Rosenbrock 法（Jacobian を陽的に使う 1 段法）は、まだ扱っていません。
+- Krylov 法・fill-in: [L2-10](l2-10-sparse-krylov.md)。Rosenbrock 法: [L2-11](l2-11-radau-ros-imex.md)。
 - 教科書: Hairer・Wanner の第 2 巻が、この章の話題を詳しく扱います [314]（書誌だけ確認。内容は引いていません）。
 
 ## 出典

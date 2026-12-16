@@ -140,7 +140,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - 次のページ: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)（刻みの頭打ちの理由）
 - [L1-6 刻み制御と許容誤差](l1-6-step-control.md)
 - [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
-- 他の埋め込み対（Fehlberg、Cash–Karp ほか）と連続拡張（dense output。SciPy の `RK45` は 4 次の補間多項式 [318]）は、まだ扱っていません。
+- 他の埋め込み対（Fehlberg、Cash–Karp ほか）は、まだ扱っていません。連続拡張は [L2-9](l2-9-dense-output.md)。
 
 ## 出典
 

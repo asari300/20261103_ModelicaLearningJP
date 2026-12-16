@@ -1,0 +1,17 @@
+target,method,steps,ops
+0.0001,後退 Euler,10,14260
+0.0001,ROS2,5,2950
+0.0001,Radau IIA 2 段,5,41660
+0.0001,Radau IIA 3 段,5,100840
+1e-6,後退 Euler,80,58310
+1e-6,ROS2,40,23600
+1e-6,Radau IIA 2 段,10,53880
+1e-6,Radau IIA 3 段,5,100840
+1e-8,後退 Euler,2560,1393630
+1e-8,ROS2,320,188800
+1e-8,Radau IIA 2 段,40,162620
+1e-8,Radau IIA 3 段,10,145250
+1e-10,後退 Euler,,
+1e-10,ROS2,,
+1e-10,Radau IIA 2 段,160,585160
+1e-10,Radau IIA 3 段,20,254860

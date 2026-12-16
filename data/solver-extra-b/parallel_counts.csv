@@ -1,0 +1,11 @@
+method,work,span,workers,speedup
+explicit,3000,3,1,1.0000
+explicit,3000,3,2,1.9980
+explicit,3000,3,4,3.9880
+explicit,3000,3,8,7.9444
+explicit,3000,3,64,60.2070
+implicit,7996,4999,1,1.0000
+implicit,7996,4999,2,1.2306
+implicit,7996,4999,4,1.3910
+implicit,7996,4999,8,1.4880
+implicit,7996,4999,64,1.5847

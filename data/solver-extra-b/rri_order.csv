@@ -1,0 +1,29 @@
+method,regime,steps,max_error_at_t1
+後退 Euler,nonstiff,8,0.333327
+後退 Euler,nonstiff,16,0.163741
+後退 Euler,nonstiff,32,0.0810265
+ROS2,nonstiff,8,0.0758163
+ROS2,nonstiff,16,0.0265164
+ROS2,nonstiff,32,0.00785246
+Radau IIA 2 段,nonstiff,8,0.00175658
+Radau IIA 2 段,nonstiff,16,0.000220158
+Radau IIA 2 段,nonstiff,32,2.75204e-5
+Radau IIA 3 段,nonstiff,8,1.4652e-6
+Radau IIA 3 段,nonstiff,16,4.59233e-8
+Radau IIA 3 段,nonstiff,32,1.43628e-9
+後退 Euler,stiff,5,2.3107e-6
+後退 Euler,stiff,10,1.31439e-6
+後退 Euler,stiff,20,7.0182e-7
+後退 Euler,stiff,40,3.62716e-7
+ROS2,stiff,5,0.243695
+ROS2,stiff,10,0.0807961
+ROS2,stiff,20,0.0231738
+ROS2,stiff,40,0.00619901
+Radau IIA 2 段,stiff,5,4.12965e-7
+Radau IIA 2 段,stiff,10,1.17484e-7
+Radau IIA 2 段,stiff,20,3.13048e-8
+Radau IIA 2 段,stiff,40,8.06864e-9
+Radau IIA 3 段,stiff,5,2.99602e-8
+Radau IIA 3 段,stiff,10,4.10497e-9
+Radau IIA 3 段,stiff,20,5.40398e-10
+Radau IIA 3 段,stiff,40,6.89266e-11
