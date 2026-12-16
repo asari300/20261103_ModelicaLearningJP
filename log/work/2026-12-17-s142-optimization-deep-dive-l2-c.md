@@ -49,7 +49,7 @@
 
 未実行: omc の実行、Stan・PyMC・Optuna・scikit-optimize・pymoo の実行（名前だけ）、GitHub Actions。
 
-CI の結果: 【親が記入】
+CI の結果: S142 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
