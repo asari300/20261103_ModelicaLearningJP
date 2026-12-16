@@ -65,4 +65,5 @@ S153 が掘り下げ資料のノート 13 本でやったブラウザの確認�
 
 ## 最終
 
-（最後のコミットの前に数字を書く）
+- 作者メール: `git log main..HEAD --format=%ae` は noreply だけ。ステージした差分の漏洩検査（`/home/`・メール・トークン）: 新しく足した行に該当 0 件。
+- manifest: `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify` を、最後のコミットで実行（1760 ファイル）。
