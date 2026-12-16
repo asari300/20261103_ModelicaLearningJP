@@ -141,11 +141,11 @@ python3 scripts/build_figures.py --check
 
 - 確認日: 2026-12-02。Python 3.12.3 で実行（手元）。
 - 理想化: R = C = V = 1 の RC と `der(x)=-1000*x` の 2 つだけ。非線形の方程式、可変刻みのソルバ、イベントを含む系の誤差は扱いません。数値はこの設定の値で、他のモデルへの精度保証ではありません。
-- 手元で実行（omc 1.27.2、2026-12-10）: 既定は dassl・1e-6。`auto` は受け付けず、手引きの「既定は auto」がどの版からかは【未確認】。
+- 手元で実行（omc 1.27.2、2026-12-10）: 既定は dassl・1e-6。`auto` は受け付けず、auto が既定になった版は【未確認】。
 - [181] [Modelica 仕様 3.6: Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-09。8 章冒頭の式の定義と、式の間に順序が無いこと。本文を取得）。
 - [44] [Euler method（Wikipedia）](https://en.wikipedia.org/wiki/Euler_method)（確認日 2026-12-03。局所誤差が h の 2 乗、大域誤差が h に比例し 1 次の方法であること。試験方程式の安定領域は |z+1| ≤ 1（z = hk）。ページは非厳密不等号で、本文の `|g|<1` は減衰する側。本文を取得）。
 - [45] [Stiff equation（Wikipedia）](https://en.wikipedia.org/wiki/Stiff_equation)（確認日 2026-12-03。「剛性の方程式は陽解法が効かない問題」、陰 Euler だけが効率よく扱えること。本文を取得）。
 - [46] [Differential-algebraic system of equations（Wikipedia）](https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations)（確認日 2026-12-03。微分 index は ODE にするために拘束を微分する回数、初期条件は方程式の解でなければならないこと。本文を取得）。
-- [47] [Simulation（OpenModelica 利用者の手引き）](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html)（確認日 2026-12-03。最新版の既定の積分法は auto。許容誤差の既定値は確かめられなかった。本文を取得）。
+- [47] [Simulation（OpenModelica 利用者の手引き）](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html)（確認日 2026-12-16。latest は開発版 v2.0.0-dev で、既定は auto、DASSL は非推奨。本文を取得）。
 
 [//]: # (chapter-type: v2)

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S126 インストール無しで動かす入口 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S126 インストール無しで動かす入口">
+
+<section class="slide" id="S01">
+  <span class="tag">S126 · 2026-12-16 · Web サイト（現行と並行）</span>
+  <h1>ブラウザだけで最初のモデルを動かす入口</h1>
+  <p class="lead">所有者の指示「最初期の導入ではソフトを入れるのが大変だろうから、ブラウザ版で試せるようにしたい」の実装。</p>
+  <div class="big">外部の Playground は<b>ボタンを押したときだけ</b>読み込む。区分は「ブラウザ版で実行した」で、本編の CI と<b>別</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>S121 の推奨（案 b）を作る</h1>
+  <ul>
+    <li>入口のページ <code>book/start/browser.md</code>（章の外。Markdown だけで読んでも成り立つ）</li>
+    <li>Astro の島 <code>&lt;modelica-try-it&gt;</code>（フレームワーク無し）。押すまで外部へ接続しない</li>
+    <li>検査（core と site）と、Playwright での実機の確認</li>
+    <li>作らない: 自前ホスト、Rumoca の WASM の同梱、監視ジョブ、公開</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>ADR-0009 の要点</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>接続</td><td>押すまでしない。初期の HTML に iframe なし</td><td>外部サービスへの接続を、読み手が知ってから起こす</td></tr>
+    <tr><td>版</td><td><code>v1.28.0-dev.beta.1/</code> に固定</td><td><code>1.28/</code> は更新され続ける。URL は全部この版</td></tr>
+    <tr><td>モデル</td><td>package.mo の model からビルド時に <code>?config=</code> を作る</td><td>手で写さない。検査が一致を見る</td></tr>
+    <tr><td>区分</td><td>ブラウザ版（1.28 の Rust 版）と本編（1.27.2、CI）を分ける</td><td>別の実装</td></tr>
+    <tr><td>自前ホスト</td><td>しない</td><td>91 MB、AGPL v3 / OSMC-PL、判断待ち</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>Markdown からボタンまで</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="Markdown の目印をサイトのプラグインが島に置き換え、押したときだけ外部の Playground を iframe で開く">
+    <rect class="svg-box" x="20" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="120" y="100" text-anchor="middle">browser.md</text>
+    <text class="svg-text" x="120" y="126" text-anchor="middle">目印のコメント</text>
+    <line class="svg-line" x1="220" y1="105" x2="300" y2="105"/>
+    <rect class="svg-box-accent" x="300" y="40" width="200" height="130" rx="10"/>
+    <text class="svg-text-b" x="400" y="82" text-anchor="middle">島 + リンク</text>
+    <text class="svg-text" x="400" y="110" text-anchor="middle">package.mo から作る</text>
+    <text class="svg-text" x="400" y="134" text-anchor="middle">押すまで接続なし</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="680" y="100" text-anchor="middle">iframe</text>
+    <text class="svg-text" x="680" y="126" text-anchor="middle">外部 Playground</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>実機の確認（手元、Playwright）</h1>
+  <ul>
+    <li>初期状態の通信は 127.0.0.1 のみ（リクエスト 1 件、外部 0）</li>
+    <li>Enter（キーボード）で iframe ができる。sandbox・referrerpolicy・title・loading を確認</li>
+    <li>RC が 502 点、t = 0〜5 s で動き、<code>v(5)</code> = 0.9932620931645695 V（約 12 秒）</li>
+    <li>接続先は <code>playground.openmodelica.org</code> と <code>libraries.openmodelica.org</code></li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">81</span><span class="l">サイトのページ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">押す前の外部接続</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>外部サービス（Playground）を入口に使ってよいか（既定: 使う）</li>
+    <li>Rumoca の WASM の同梱・Playground の自前ホスト（既定: しない）</li>
+    <li>公開サイトの定期確認ジョブ（既定: 作らない）</li>
+    <li>01 章への導線（字数が上限超過のため未実施。既定: 目次の 1 行のみ）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -28,3 +28,7 @@ blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--li
 .level { display: inline-block; padding: 0 .5em; border-radius: .6em; font-size: .8rem; font-weight: bold; color: #fff; background: #1f6fb2; }
 .level-2 { background: #2a9d8f; }
 .level-3 { background: #8a5a44; }
+modelica-try-it { display: block; margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 4px; }
+modelica-try-it p { margin: .4rem 0; }
+modelica-try-it button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+modelica-try-it iframe { display: block; width: 100%; height: 44rem; margin-top: .6rem; border: 1px solid var(--line); background: #fff; }
