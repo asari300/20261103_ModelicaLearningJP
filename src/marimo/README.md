@@ -42,6 +42,22 @@
 | [ch36_capstone_sweep.py](ch36_capstone_sweep.py) | [36 総合：一室とヒートポンプの離散熱収支、熱抵抗の掃引、3 方式の比較](../../book/chapters/36-integrated-hvac.md)（実行できる `.mo` が無い章。合成の一室の Python の計算） |
 | [_common.py](_common.py) | 各ノートブックが共有する部品（図のモジュールの定数の差し替え、omc の実行） |
 
+## ソルバーの掘り下げ資料のノート（`dd_solver_*.py`、S150）
+
+章ではなく、[ソルバーの掘り下げ資料](../../book/deep-dive/solvers/index.md)の実験を、値を動かして確かめるノート。名前は `dd_solver_<主題>.py`（章のノートの `chNN_` と区別する）。型は上の章のノートと同じで、冒頭の 3 行（動かすもの・見るもの・確かめること）、スライド 4 枚、解説、対話、ページの CSV との照合、`.mo` の節（`# no-mo:`）の順。計算は `src/Python/solvers/` の関数を呼ぶだけで、ノートに算法を書かない。呼び出しの束ね・表の行・SVG の組み立ては共有の部品 `_dd_solver.py` にあり、既定の値と、ページが載せる格子の値で計算した結果が `data/solvers/`・`data/solver-cosim/`・`data/solver-fmu-types/` の CSV と一致することを `tests/test_marimo_dd_solver.py`（core）が見る。依存は `requirements-marimo.txt` のまま（図は `svgplot` の SVG）。サイトには載せない。
+
+| ファイル | 対応ページ | 動かすもの |
+| --- | --- | --- |
+| [dd_solver_explicit_implicit.py](dd_solver_explicit_implicit.py) | [L1-3](../../book/deep-dive/solvers/l1-3-explicit-implicit.md)・[L1-5](../../book/deep-dive/solvers/l1-5-stiffness.md) | 剛さ λ と刻み（`2/λ` の倍率）、固有値 -1・-1000 の系の刻み。陽 Euler が発散する境目と、陰 Euler が発散しないこと |
+| [dd_solver_order.py](dd_solver_order.py) | [L1-4](../../book/deep-dive/solvers/l1-4-order-accuracy.md)・[L2-1](../../book/deep-dive/solvers/l2-1-runge-kutta-butcher.md) | 方法（Euler・Heun・RK4・Dormand–Prince 5(4)）と刻みの範囲。両対数の誤差の図と傾き |
+| [dd_solver_step_control.py](dd_solver_step_control.py) | [L1-6](../../book/deep-dive/solvers/l1-6-step-control.md)・[L2-2](../../book/deep-dive/solvers/l2-2-dormand-prince.md) | 許容誤差 rtol と剛さ。採用・棄却の数、刻みの列、固定刻みとの費用（ボタン） |
+| [dd_solver_stability.py](dd_solver_stability.py) | [L2-3](../../book/deep-dive/solvers/l2-3-stability-regions.md) | 方法と z = λ·dt（実部・虚部）。安定領域の図に自分の点、200 歩後の大きさ |
+| [dd_solver_events.py](dd_solver_events.py) | [L1-7](../../book/deep-dive/solvers/l1-7-dae-events.md)・[L3-6](../../book/deep-dive/solvers/l3-6-other-fmu-types.md)・[L3-9](../../book/deep-dive/solvers/l3-9-borrowing-solvers.md) | 暖房・ボール・零点の刻み、サーモスタットの検出の格子（切替の遅れの積み上がり） |
+| [dd_solver_cosim.py](dd_solver_cosim.py) | [L3-7](../../book/deep-dive/solvers/l3-7-master-algorithm.md) | つなぎ方（Jacobi・Gauss–Seidel・保持・外挿・反復）、通信刻み、熱容量の比、λ·H。誤差と発散の境目 |
+| [_dd_solver.py](_dd_solver.py) | （部品） | 上の 6 本が共有する、呼び出しの束ね・表の行・SVG・CSV の読み出し |
+
+L3 の omc・Rumoca・FMPy が要る実験（L3-1・L3-4・L3-5・L3-6 の ME の FMU の一部）は、実行体が要るのでノートにしない。起動は下の「開き方」と同じ（`.venv-marimo/bin/marimo edit src/marimo/dd_solver_order.py`（先に `mise run marimo:check` で `.venv-marimo` を作る））。
+
 ## 開き方
 
 ```bash
@@ -82,7 +98,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | 場所 | 内容 |
 | --- | --- |
 | `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある、図解 HTML に `.src.html` があり `.excalidraw` に JSON と SVG がある |
-| CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py`、各ノートブックをスクリプトとして実行（omc なし） |
+| `tests/test_marimo_dd_solver.py`（core、marimo を import しない） | `dd_solver_*.py` の静的な検査と、`_dd_solver.py` の計算の CSV との照合（S150） |
+| CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
 
 ## marimo について確かめたこと（確認日 2026-12-02）

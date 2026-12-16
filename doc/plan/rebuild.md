@@ -326,6 +326,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S148 | 完了（`feature/s148-ci-time-budget`。マージは親） | CI の `fmi`・`protocols`・`browser` が core を回し直す重複を除いた。`validate_all.py` に `--no-core`（既定は変えない）、3 ジョブが自分の群だけを回す。15 ジョブの所要時間と余裕を表にし、`timeout-minutes` は変えない。網羅の試験（どの群もどこかのジョブで回る、core を回すのは core ジョブだけ）を足した。CI の結果はS148 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く） |
 | 2026-12-17 | S146 | 完了（`feature/s146-optimization-deep-dive-l3-tables`。マージは親） | 最適化の掘り下げ資料に L3-6（Python ライブラリの対応表）と L3-7（商用ツールの対応表）を足した。公式の公開文書とソースの範囲で、どれも未実行。字数は L3-6 2827・L3-7 2741。出典 [710]〜[758] の 49 件（すべて本文）。試験 `test_optimization_tools_tables.py`。MapleSim・SimulationX・Amesim は入れていない。 | CI の結果は、マージ後に親が作業記録へ書く |
 | 2026-12-17 | S147 | 完了（`feature/s147-solver-deep-dive-audit`。マージは親） | ソルバーの掘り下げ資料 25 ページの通し監査。137.6 s は刻みの終わりでしか切替を見つけない遅れの積み上がり（CSV は作り直さない。L3-6 の誤った原因を訂正）。dassl の元のコード・cvode の歩数と次数・EnergyPlus の出典の注記・4000 字超 7 ページ・用語の揺れを直し、12 要件の対応と欠けている主題の候補を `doc/audit/2026-12-17-solver-deep-dive.md` に記録。試験 `tests/test_solver_audit.py`（13 件）と、CI の browser ジョブ用の mermaid の描画の試験。 | CI の結果は、マージ後に親が作業記録へ書く |
+| 2026-12-17 | S150 | 完了（`feature/s150-marimo-solver-deep-dive`。マージは親） | ソルバーの掘り下げ資料の L1・L2・L3-6・L3-7 の実験 6 主題を、値を動かして確かめる marimo ノート `src/marimo/dd_solver_*.py` にした（陽解法と陰解法、次数、刻み制御、安定領域、切替、連成）。計算は `src/Python/solvers/` を呼ぶだけで、共有の部品 `_dd_solver.py` を core の試験 `test_marimo_dd_solver.py`（18 件）が CSV と文字列で照合する。`marimo_check.sh` が `dd_*.py` も回す（約 57 秒から 68 秒）。依存・CI の定義・サイトは変えない。CI の結果は、マージ後に親が作業記録へ書く |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

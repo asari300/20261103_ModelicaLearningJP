@@ -55,7 +55,7 @@ class MarkdownIndentTest(unittest.TestCase):
         mo.md = lambda text, *a, **k: (seen.append(text), real(text, *a, **k))[1]
         found = []
         try:
-            for path in sorted((ROOT / 'src/marimo').glob('ch*.py')):
+            for path in sorted((ROOT / 'src/marimo').glob('ch*.py')) + sorted((ROOT / 'src/marimo').glob('dd_*.py')):
                 seen.clear()
                 sys.path.insert(0, str(path.parent))
                 try:

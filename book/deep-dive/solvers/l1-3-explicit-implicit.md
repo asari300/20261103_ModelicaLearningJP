@@ -91,6 +91,7 @@ python3 -m unittest tests/test_solver_experiments.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_explicit_implicit.py`（[開き方](../../../src/marimo/README.md)）
 - 次数の測り方: [L1-4 次数と精度](l1-4-order-accuracy.md)
 - 剛さと刻みの関係: [L1-5 剛性とは](l1-5-stiffness.md)
 - 安定領域の厳密な言い方: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)（「刻みによらず安定」が A 安定）
