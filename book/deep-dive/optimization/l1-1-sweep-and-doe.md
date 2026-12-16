@@ -110,7 +110,8 @@ python3 -m unittest tests/test_optimization_experiments.py
 
 - 前のページ: なし（この資料の最初）
 - 次のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)
-- 準備中: L1-8「モンテカルロ法と不確かさ」（無作為な点で平均を見積もる）、L1-11「計算コストと再現性」、L3-1「OpenModelica の `-override` 掃引」（実行して確かめる）
+- 関連: [L1-8](l1-8-monte-carlo.md)（無作為な点で平均を見積もる）、[L1-11](l1-11-cost-reproducibility.md)
+- 準備中: L3-1「OpenModelica の `-override` 掃引」（実行して確かめる）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

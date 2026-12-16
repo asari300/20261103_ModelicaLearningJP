@@ -1,0 +1,12 @@
+method,dimension,budget,trials,success_percent,median_evaluations
+NM 1 start,2,,200,1.5,115.5
+multistart,2,200,200,2.5,201.0
+multistart,2,1000,200,7.5,1000.0
+multistart,2,2000,200,10.0,2001.0
+DE pop 20,2,200,200,5.5,200.0
+DE pop 20,2,500,200,50.5,500.0
+DE pop 20,2,1000,200,98.5,1000.0
+DE pop 20,2,2000,200,98.5,1220.0
+multistart,5,10000,40,0.0,10000.5
+DE pop 20,5,10000,40,45.0,10000.0
+DE pop 50,5,10000,40,0.0,10000.0
