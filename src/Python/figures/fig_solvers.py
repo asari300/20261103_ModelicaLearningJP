@@ -724,7 +724,7 @@ def CLAIMS(values):
     claims += [ops_row(v, n) for n in ('8', '16', '32', '64', '1000')]
     claims += [run_row(v, n, name, label) for n in (20, 100) for name, label in (('RK4', 'RK4（陽）'), ('backward Euler', '後退 Euler'), ('BDF2', 'BDF2'))]
     claims += [resid_row(v, i) for i in range(6)]
-    claims += [newton_row(v, k, label) for k, label in (('newton', 'Newton'), ('simplified', '簡易 Newton（Jacobian は最初の 1 回）'), ('newton_fd', 'Newton（差分の Jacobian、3 色）'))]
+    claims += [newton_row(v, k, label) for k, label in (('newton', 'Newton'), ('simplified', '簡易 Newton（ヤコビアンは最初の 1 回）'), ('newton_fd', 'Newton（差分のヤコビアン、3 色）'))]
     claims += [v['ratio_min'], v['ratio_max'], v['ball_impacts'], v['ball_t_inf'], v['ball_exact'], v['jac']['dense'], v['jac']['mf'], v['ratio_1000'], v['real_axis_max']]
     claims += [f"{v['wedge'][k]} 度" for k in ('3', '4', '5', '6')]
     claims += RECORDED_TEXT + v['omc_ratios'] + [v['atol_factor']]

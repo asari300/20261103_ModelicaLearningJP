@@ -165,7 +165,7 @@ def flag_cases(d):
     return d.flags
 
 
-NOTE_TEXT = {'jacobian_fallback': '警告を出して数値 Jacobian に切り替えた', 'unknown_flag_value': '値を受理せず、選べる値を列挙して終了',
+NOTE_TEXT = {'jacobian_fallback': '警告を出して数値ヤコビアンに切り替えた', 'unknown_flag_value': '値を受理せず、選べる値を列挙して終了',
              'not_recommended_combination': '警告（BDF と固定点反復の組は勧めない）'}
 
 
