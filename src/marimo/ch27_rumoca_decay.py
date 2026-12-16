@@ -78,7 +78,7 @@ def _(base, mo):
     mo.md(f"""
     ## スライド 4: 陽 Euler を物差しにする
 
-    刻み 0.1 s の陽 Euler は g = {_r["gain"]}、10 s に {_r["euler10"]}、誤差 {_r["euler_err"]}。Rumoca の最大差の約 {_r["euler_ratio"]} 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。既定は `auto`（BDF か rk-like）で許容誤差の既定は 1e-6（公式 docs とソース）。CI の Decay をどちらが解いたかは記録に無い【未確認】。
+    刻み 0.1 s の陽 Euler は g = {_r["gain"]}、10 s に {_r["euler10"]}、誤差 {_r["euler_err"]}。Rumoca の最大差の約 {_r["euler_ratio"]} 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。既定は `auto`（BDF か rk-like）で許容誤差の既定は 1e-6（公式 docs とソース）。CI の Decay は BDF と推定する。手元の v0.10.4（CI と同じ実行体、2026-12-16、掘り下げ L3-4）では、`auto` が 4 モデルすべてで `bdf` と同じ出力で、最大差 1.94e-7 は `auto`・`bdf` と一致し、rk-like の 5.015e-07 と違った。CI の実行が使った方法の表示は見ていない。
     """)
     return
 

@@ -32,7 +32,7 @@ CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`、許容
 
 ## 数値例 2: 陽 Euler を物差しにする
 
-刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。公式の記述とソースでは、既定の `--solver` は `auto`（初期点の線形化が使えれば BDF、使えなければ陽 Runge–Kutta 系の rk-like）、許容誤差の既定は rtol = atol = 1e-6 [351][352][353]。CI の Decay をどちらが解いたかは記録に無く【未確認】。誤差を決めるのは方程式ではなく積分の方法で、[05](05-numerics.md) と同じ。
+刻み 0.1 s の陽 Euler は 10 s に 0.99^100 = 0.36603、誤差は 1.85e-3。Rumoca の最大差の約 9500 倍で、CI の結果は刻み 0.1 s の陽 Euler ではない。公式の記述とソースでは、既定の `--solver` は `auto`（初期点の線形化が使えれば BDF、使えなければ陽 Runge–Kutta 系の rk-like）、許容誤差の既定は rtol = atol = 1e-6 [351][352][353]。CI の Decay は BDF と推定する。掘り下げ資料 [L3-4](../deep-dive/solvers/l3-4-rumoca-solvers.md) が手元で動かした v0.10.4（CI と同じ実行体、2026-12-16）では、`auto` が 4 モデルすべてで `bdf` とバイト単位で同じ出力で、最大差 1.94e-7 は `auto`・`bdf` と一致し、rk-like の 5.015e-07 と違った。CI の実行が使った方法の表示は見ていない。誤差を決めるのは方程式ではなく積分の方法で、[05](05-numerics.md) と同じ。
 
 ## 構成図
 
@@ -98,7 +98,7 @@ python3 scripts/build_figures.py --check
 
 ## 制約と出典
 
-- 確認日: 2026-12-03（積分法・`--dt`・最新の版は 2026-12-16）。【未確認】: 最大差の時刻、CI の Decay が BDF と rk-like のどちらで解かれたか、CLI が許容誤差の既定を上書きするか、MSL・構文の範囲、FMU の書き出し。
+- 確認日: 2026-12-03（積分法・`--dt`・最新の版は 2026-12-16）。【未確認】: 最大差の時刻、CI の Decay が BDF だったこと（推定）、CLI が許容誤差の既定を上書きするか、MSL・構文の範囲、FMU の書き出し。
 - 版は v0.10.4（2026-11-02）に固定。最新は v0.11.1（2026-12-09）で、試していない [260]。
 - [8] Rumoca の README（v0.10.4 と main で同一）。<https://raw.githubusercontent.com/CogniPilot/rumoca/main/README.md>（2026-12-03 UTC、本文を取得）。
 - [260] Rumoca のリリース。<https://github.com/CogniPilot/rumoca/releases>（2026-12-16、API で最新の版と日付を取得）。

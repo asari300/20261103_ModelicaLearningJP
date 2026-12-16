@@ -1,6 +1,6 @@
 {
-  "git_base": "5e8edff62ddfda6ccd429061280e5eb3c3484381",
-  "created_utc": "2026-12-16T16:50:19.438221+00:00",
+  "git_base": "9f3981291cd74e3b872c011e3657e6445af3c289",
+  "created_utc": "2026-12-16T16:45:09.189245+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -394,8 +394,8 @@
     },
     {
       "path": "book/chapters/21-fmu-export.md",
-      "size": 9224,
-      "sha256": "0d43b45c25f162d6d473a6a073c0d96ee3c5660c576cd7932772d0cc221f67b7"
+      "size": 9175,
+      "sha256": "93bdb6ba92e43f15575b49b09c4281537964dba35f34aa587816f46d01c30515"
     },
     {
       "path": "book/chapters/22-python-fmu.md",
@@ -424,8 +424,8 @@
     },
     {
       "path": "book/chapters/27-rumoca.md",
-      "size": 7791,
-      "sha256": "b95032d6a603e3ec464900984312d95d88bec2a2a6595380ca99a2c716df1070"
+      "size": 8120,
+      "sha256": "73d800faaa51fda3973e2c58854117856166cade9c79d627698550f61a4aa2bc"
     },
     {
       "path": "book/chapters/28-controls.md",
@@ -449,8 +449,8 @@
     },
     {
       "path": "book/chapters/32-integration.md",
-      "size": 15713,
-      "sha256": "d6a605a293491674dbf39b4b705fe4df42df16bbfd321be9b353df8fd817361a"
+      "size": 15770,
+      "sha256": "a41e4460869c0d95eedfb5f9fc921a270b917b9d7678259019d978bcf7500e27"
     },
     {
       "path": "book/chapters/33-validation.md",
@@ -584,8 +584,8 @@
     },
     {
       "path": "book/deep-dive/solvers/index.md",
-      "size": 9667,
-      "sha256": "3b0928a13fe86224fa3bfcba1ba41763e5b6685602f946a5eb9a131096e9e27e"
+      "size": 9267,
+      "sha256": "d6448c2e0361c3ae05550cd34390875b846ca74f92cd2fc642e47afc997698de"
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
@@ -654,28 +654,18 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-7-not-recommended.md",
-      "size": 16115,
-      "sha256": "131e7f1411d55d904959f1c514d6e272bc88cfda366ede452e86e99c6e57f437"
+      "size": 16034,
+      "sha256": "aea26934f46019180f4e36b95b0e525472e9e0cfb57dc3aafaf55bac9d656c1f"
     },
     {
       "path": "book/deep-dive/solvers/l3-1-openmodelica-solvers.md",
-      "size": 18005,
-      "sha256": "fb65cb59debadb9d86cc858caaf1a53051acfe784829c4d2df83420497e37aa8"
-    },
-    {
-      "path": "book/deep-dive/solvers/l3-2-other-tools.md",
-      "size": 19808,
-      "sha256": "aaa5ea5c28a70c078245aec9383a35a59eac86a96cc78b7ff1439572888000f1"
-    },
-    {
-      "path": "book/deep-dive/solvers/l3-3-libraries.md",
-      "size": 16117,
-      "sha256": "b49366d55dea7f50f6744a391a710bc6cd4ad35075e9a0095fc74df6708d7ab4"
+      "size": 18034,
+      "sha256": "4b00f4162f9b2753015250ae1827ff7b7dd4cdc9485fc4d1eb553c20b96da3fa"
     },
     {
       "path": "book/deep-dive/solvers/l3-4-rumoca-solvers.md",
-      "size": 15355,
-      "sha256": "7209f8f0eadaf51b5a38278a6a9e1fba52746b213e4e6380a13faa1fc6fbe06d"
+      "size": 15302,
+      "sha256": "23786ea2457fcbf7233caec01aa2f8f12dfd24d71e375137c8285a3880d814f1"
     },
     {
       "path": "book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md",
@@ -694,13 +684,13 @@
     },
     {
       "path": "book/deep-dive/solvers/l3-8-solver-in-other-cae.md",
-      "size": 12255,
-      "sha256": "bb95a20de5038afd61ac26efbca1d48e1dee9d0c435974248e3497299afead1c"
+      "size": 12165,
+      "sha256": "b988347890bd7035c46b13c2a397b011329831a8008e22f03e8fb8b9e3914f16"
     },
     {
       "path": "book/deep-dive/solvers/l3-9-borrowing-solvers.md",
-      "size": 16158,
-      "sha256": "27e043eb787fe7e330fd0f3572bc8702a7d3e3e0b5430b5a320535787827cdf0"
+      "size": 16161,
+      "sha256": "8cb7ca05b9733b33ffceb4860c50bde5534b133e87ca558ac8f5ca7bfc2a0b46"
     },
     {
       "path": "book/exercises/01.md",
@@ -804,8 +794,8 @@
     },
     {
       "path": "book/exercises/21-fmu-export.md",
-      "size": 5234,
-      "sha256": "d7382854b8b9c0bca2328ebf71e0c2d4d813b55ab9fa24c5c5cc3d913a4b7128"
+      "size": 5282,
+      "sha256": "1d06cdda5a7d0050e7bca1ed76ef8acedaa07363324ae285342aa8b7ed0c738a"
     },
     {
       "path": "book/exercises/22-python-fmu.md",
@@ -834,8 +824,8 @@
     },
     {
       "path": "book/exercises/27-rumoca.md",
-      "size": 4359,
-      "sha256": "826e282e4385bd285d1ff669935e0ba3a09cdeb4e8f1087e502125b84ac6f997"
+      "size": 4436,
+      "sha256": "da837ec57ad56c06b5624fd092588ea345317423c9ef00b4a508d01f09cd5f08"
     },
     {
       "path": "book/exercises/28-controls.md",
@@ -1414,13 +1404,13 @@
     },
     {
       "path": "book/figures/explainers/ch27-rumoca-decay.html",
-      "size": 61940,
-      "sha256": "9f81f71cef1554d8907f0960e66eb3913354dd24966d8d21413a7cc5f4e92909"
+      "size": 62187,
+      "sha256": "4141269e1681af11f61045236fc69ab5c2b6d486d5bd7a114b1b0c4c5eec6b2b"
     },
     {
       "path": "book/figures/explainers/ch27-rumoca-decay.src.html",
-      "size": 8531,
-      "sha256": "3b262c9c7033b81340263ba1ea495fe81a5f800281cc95b08e17e27539825ee5"
+      "size": 8778,
+      "sha256": "4b6f8362ec3986f8a2c6644fdf57122f9aa25994ce9e79828edc79133ee0fa24"
     },
     {
       "path": "book/figures/explainers/ch28-controls-step-diagram.svg",
@@ -1604,8 +1594,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 56622,
-      "sha256": "786ad54c089c67ed106cc50817f22807acb44a5233518aa37d44df889786e04d"
+      "size": 56006,
+      "sha256": "e5fc3dfab51abad4dd36f0b21fe4649daa498d9b04391e3b096bd120755f85df"
     },
     {
       "path": "book/index.md",
@@ -1614,8 +1604,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 93874,
-      "sha256": "8e30925721f16b380cd367658f66aebc6fc2bcb477415c21727322282bf44fe6"
+      "size": 89062,
+      "sha256": "ca89c48ce72d3c9a3a37d2d743737306fbc7592c1bc75d84b534f462da791cd4"
     },
     {
       "path": "book/start/browser.md",
@@ -3504,8 +3494,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 144592,
-      "sha256": "e0bb178ee05d8354bd18b6b3616cfc077ea61ecc8822c871b69d334e8ee2adc2"
+      "size": 144387,
+      "sha256": "c31ac9602122340da79f527bc4355fdb2f982e1220094e93d9ffd9a6f146ada2"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -3699,8 +3689,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 342491,
-      "sha256": "65e2f279a41114c202685cd908f2a489432f77b259aa28fb0724038c21b60d78"
+      "size": 324149,
+      "sha256": "13cdf34564ae0ebc5cc6d5b07d3488304580456778706d2ba178a888e2b85fb9"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -3744,8 +3734,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 108636,
-      "sha256": "ba8da58cec5bafcd13d593b31e36b5844dc5a716b3ea9cfc160fdb8c2d2083d0"
+      "size": 108741,
+      "sha256": "ca3e9f9c6f4c652059b36fc214d0b72a66c8ef90cf880553c69f6bb7e18bc32b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5083,16 +5073,6 @@
       "sha256": "399cce9dadfdf104115c8424d4b60c26767a4971e8ea7825d14699161e1bd780"
     },
     {
-      "path": "doc/sessions/S136-solver-deep-dive-l3-tools-libraries/slides.html",
-      "size": 4213,
-      "sha256": "b946f3642ea062d4f70c8eb3119ee45b4cac34351fe7d34e802ef377ff42c2d8"
-    },
-    {
-      "path": "doc/sessions/S136-solver-deep-dive-l3-tools-libraries/\u89e3\u8aac\u66f8.md",
-      "size": 8131,
-      "sha256": "ab28a650464581c368cf9c163f2b5f76372cda66e180687d1822358b9e8b76b5"
-    },
-    {
       "path": "doc/sessions/S137-optimization-deep-dive-l3-openmodelica/slides.html",
       "size": 3407,
       "sha256": "b2f8e6427c9dac1080fbafe1906459be231b0a4367103e8dfae746178a29fd13"
@@ -5141,6 +5121,16 @@
       "path": "doc/sessions/S141-solver-deep-dive-l3-borrowing/\u89e3\u8aac\u66f8.md",
       "size": 6941,
       "sha256": "4d50c6a8dea8772c2ced0119e84f0baf1e0196ea0f3d4c3d82c367b3a010c626"
+    },
+    {
+      "path": "doc/sessions/S143-chapters-resolve-solver-unknowns/slides.html",
+      "size": 2929,
+      "sha256": "2b425e2455ab814bf93a9a589436366484faf4f7fce1a152fc510deb2ca3efba"
+    },
+    {
+      "path": "doc/sessions/S143-chapters-resolve-solver-unknowns/\u89e3\u8aac\u66f8.md",
+      "size": 3814,
+      "sha256": "011963a557ff22cea27d58e611268ab89e6d3c8d4720752547442422b5874ab0"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -5368,9 +5358,14 @@
       "sha256": "bf711d8dff4505b97bf605460edc2e16c0d7961e3cbc4197a7a2fe594cd5f8d9"
     },
     {
+      "path": "doc/yomiyasu/2026-12-17-S143-chapters-unknowns.md",
+      "size": 5884,
+      "sha256": "a626ec261e21f1998f88783d26c0bf5521e41139500a1c1d301b5399f7b07288"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 8619,
-      "sha256": "cb7a3fd5f9d34a99c669206fb80abf94858daf201c8960ac231f65f66dcad2aa"
+      "size": 8901,
+      "sha256": "0fc2a4a20f80e1a9905c4a8c2d08bae08d658a01462d580bea4b4f8ea100652e"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -6103,11 +6098,6 @@
       "sha256": "05f02f4dd7915bf040500d4209accd3b7070c8dc115c9ba9ae304fb55872b221"
     },
     {
-      "path": "log/work/2026-12-17-s136-solver-deep-dive-l3-tools-libraries.md",
-      "size": 4491,
-      "sha256": "98523196da8a2d419d7109b8cce722c17e7e560068598eeb03f9b1fb350a04b0"
-    },
-    {
       "path": "log/work/2026-12-17-s138-optimization-deep-dive-l2-a.md",
       "size": 4209,
       "sha256": "79e10e281ef2229c4cf8f60c91a912e5d35a2117f23f09eb53df8fee22a5e22c"
@@ -6126,6 +6116,11 @@
       "path": "log/work/2026-12-17-s141-solver-deep-dive-l3-borrowing.md",
       "size": 4881,
       "sha256": "1f9fbdba4615b72786cca05f1746c0ae9234dcaed7c9e28213a8b4aafdccf706"
+    },
+    {
+      "path": "log/work/2026-12-17-s143-chapters-resolve-solver-unknowns.md",
+      "size": 3878,
+      "sha256": "c2a1c3821cd671cdfd821b374fe47bdcc9f54da32bcc24cd9c0ad3663e056df8"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -6469,8 +6464,8 @@
     },
     {
       "path": "slides/chapters/21-fmu-export.html",
-      "size": 18692,
-      "sha256": "f4ed428e34be2c19efeb71bd4c3798968b08e2f2f217b3a00fb5f7b33d706bc2"
+      "size": 18665,
+      "sha256": "5f756ed2caa3ca05262c0c8e2b215ca1133182c74317942ad8f878323e75a27f"
     },
     {
       "path": "slides/chapters/22-python-fmu.html",
@@ -6499,8 +6494,8 @@
     },
     {
       "path": "slides/chapters/27-rumoca.html",
-      "size": 16197,
-      "sha256": "e4e631e6d6d49238b311705c8dd65a94329dab0f762bf27a8e88c5135daa0bb8"
+      "size": 16589,
+      "sha256": "5e12026eec66787c411d2d62041fff608474eb76b188ba3539915936411424ad"
     },
     {
       "path": "slides/chapters/28-controls.html",
@@ -6524,8 +6519,8 @@
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 24803,
-      "sha256": "35377802dcff420ff553ff2e3b52b57df303e6a050184107d7ada12ac05f0388"
+      "size": 24860,
+      "sha256": "0aba30e8c3243952a1af1aa986459f20599f6a8f17601ac16616ad90202d6b19"
     },
     {
       "path": "slides/chapters/33-validation.html",
@@ -7699,8 +7694,8 @@
     },
     {
       "path": "src/marimo/ch21_fmu_export_solver.py",
-      "size": 9207,
-      "sha256": "c8a00b0c17b46412a37e80a3fd4a669dd00b4c7cee630cdbe0f40aa96bca17e9"
+      "size": 9297,
+      "sha256": "706a0c3566e5dbdbc053d40d3e6dc18f11e3135c04761c8dc599891ef5ee490c"
     },
     {
       "path": "src/marimo/ch22_fmu_io.py",
@@ -7729,8 +7724,8 @@
     },
     {
       "path": "src/marimo/ch27_rumoca_decay.py",
-      "size": 8489,
-      "sha256": "94a234cc448856caedc797cac5ee9c513b4c8e80a13907a122cb41a1ab7f08bc"
+      "size": 8749,
+      "sha256": "b6a6590c23d1d602890dea9ba14a1d16148b6f6b50537f6b75a5a51b460b831c"
     },
     {
       "path": "src/marimo/ch28_controls_step.py",
@@ -8113,11 +8108,6 @@
       "sha256": "d3c55d89d67b134605f74a8efd8df21610957606b1a3e4063ebc7198ded29ef0"
     },
     {
-      "path": "tests/test_solver_tools_libraries.py",
-      "size": 6914,
-      "sha256": "f32a213bb2fa71ee5dcdc23d5f773e742ac0c145326df7f40fbf791d7c168782"
-    },
-    {
       "path": "tests/test_ssp_offline.py",
       "size": 639,
       "sha256": "dee0b29852a5f682a570c6905abc36e557f19242e3839b82812b5454b6f00c05"
@@ -8144,8 +8134,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2472,
-      "sha256": "d1e1ed3d2d8b477beba46ec81f69e9c428ebed1a97c8b460f592078fea5bc6c1"
+      "size": 2434,
+      "sha256": "6b11701d995376d91cdbbeadd84171890e276f23343bea2c49eebd9a5b1a5b2b"
     }
   ]
 }
