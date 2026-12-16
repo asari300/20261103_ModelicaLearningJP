@@ -60,7 +60,7 @@ S150・S151 の掘り下げ資料のノート 13 本（`dd_solver_*.py` 6 本、
 - 27 章の字数（`inventory.py` の `prose_chars`）: 3424 から 3424（上限 3500）。
 - `scripts/validate_repository.py`、`check_docs.py`（リンク切れ 0）、manifest: 最後のコミットで確かめた（下の「最終」）。
 - 未実行: ブラウザの確認の CI（入れない方針）。章のノート `ch*.py` 36 本のブラウザ確認（omc を動かすボタンがあるので、今回は dd のみ）。スライダーのマウスのドラッグ。
-- CI（GitHub Actions）の結果: 【親が記入】
+- CI（GitHub Actions）の結果: S153 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
