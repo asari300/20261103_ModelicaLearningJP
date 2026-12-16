@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S147 ソルバーの掘り下げ資料の通し監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S147 ソルバーの掘り下げ資料の通し監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S147 · 2026-12-17 · ソルバーの教材</span>
+  <h1>25 ページの通し監査</h1>
+  <p class="lead">9 回のセッションの数字・用語・出典・形を、通して調べた</p>
+  <div class="big">137.6 s は<b>計算の誤りではなく、遅れの積み上がり</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ページの数字を CSV と、記述をソースと突き合わせ、直す</li>
+    <li>S145 が残した 4 件（dassl の元のコード、137.6 s、cvode の歩数、RoomControl の条件）</li>
+    <li>用語、L1 の読みやすさ、12 の要件の対応、出典、形</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>137.6 s</td><td>刻みの終わりでしか見つけない遅れが切替ごとに約 1.09 s 積み上がる。CSV は作り直さない</td><td>純 Python で 127 回・137.637 s を再現</td></tr>
+    <tr><td>dassl の元</td><td>手引きは DASPK2.0、ソースは DDASKR。両方を書き【未確認】</td><td>一次情報で関係が取れない</td></tr>
+    <tr><td>cvode の歩数</td><td>区間ごとに終点を決めて呼ぶ</td><td>ソース 920〜945 行</td></tr>
+    <tr><td>字数</td><td>7 ページを 4000 以下に</td><td>意味と数字は変えない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">読んで疑う</text>
+    <line class="svg-line" x1="220" y1="130" x2="290" y2="130"/>
+    <rect class="svg-box-accent" x="290" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="510" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">直して通す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結果</span>
+  <h1>指摘 18 件</h1>
+  <table>
+    <tr><th>重さ</th><th>件数</th><th>主な内容</th></tr>
+    <tr><td>高</td><td>1</td><td>L3-6 の 137.6 s の原因</td></tr>
+    <tr><td>中</td><td>6</td><td>dassl の元、cvode の歩数と次数、EnergyPlus の出典、4000 字超 7 ページ、数字の守り</td></tr>
+    <tr><td>低</td><td>7</td><td>用語の揺れ、FSAL・略語、L1-8 の導線、mermaid の試験ほか</td></tr>
+    <tr><td>残</td><td>4</td><td>最大誤差・最大差、L1-2 の濃さ、Dymola が薄い、DDASKR の詳細</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 scripts/build_figures.py --check
+.venv/bin/python -m unittest tests/test_solver_audit.py
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">足した試験</span></div>
+    <div class="kpi"><span class="n">1298</span><span class="l">数字の字面</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字超</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>欠けている主題のページを足すか（既定: 足さない）</li>
+    <li>dassl の元のコードの書き方（既定: 両方を書く）</li>
+    <li>最大誤差と最大差（既定: そろえない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

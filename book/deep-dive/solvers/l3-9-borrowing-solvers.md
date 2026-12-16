@@ -28,7 +28,7 @@ FMI 2.0.5 は、ME の FMU が導関数と事象指標を返し、取り込む�
 
 ME の FMU の導関数を f(t, x) とみなし、自作の積分器に渡しました。FMPy の低水準の API で、`setTime`・`setContinuousStates` のあとに `getDerivatives` を呼ぶ関数を作ります。SUNDIALS・SciPy・Julia の類に渡す形も、f(t, x) を渡す点は同じです（ライブラリの比較は [入口の一覧](index.md)の L3-3）。
 
-対象は ThermalPlant（600 s、解析解あり）です。前進 Euler は FMPy の Euler と、式を Python で書いた右辺と、どちらとも全桁同じでした（22 件の比較）。RK4 は 240 回で 1.666e-05 K ですが、硬くない 1 変数の線形な問題なので、優劣は示しません。後退 Euler は、FMU が方向微分を出さない（`providesDirectionalDerivative` は false、L3-6）ため差分のヤコビアンを使い、1 刻みに 5 回前後の呼び出しです。
+対象は ThermalPlant（600 s、解析解あり）です。前進 Euler は FMPy の Euler と、式を Python で書いた右辺と、どちらとも全桁同じでした（22 件の比較）。RK4 は 240 回で 1.666e-05 K ですが、剛くない 1 変数の線形な問題なので、優劣は示しません。後退 Euler は、FMU が方向微分を出さない（`providesDirectionalDerivative` は false、L3-6）ため差分のJacobianを使い、1 刻みに 5 回前後の呼び出しです。
 
 | 積分器 | 設定 | 導関数の呼び出し | 最大差 K |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ OpenModelica は SUNDIALS の CVODE・IDA を同梱し（L3-1）、Rumoca は di
 
 ## 借りるときの落とし穴
 
-**イベント。** SciPy の `solve_ivp` は `events` の符号変化を 1 刻みごとに見るので、1 刻みに複数回の零点があると見落とすと公式が書きます [603]。RoomControl の ME の FMU をイベント処理のない自作の RK4 に渡すと、切替は 0 回で、温度は暖房の定常（308.15 K）へ向かいました。刻みの終わりで事象指標を見る処理を足すと、1 s 刻みで 127 回、10 s 刻みで 124 回です。
+**イベント。** SciPy の `solve_ivp` は `events` の符号変化を 1 刻みごとに見るので、1 刻みに複数回の零点があると見落とすと公式が書きます [603]。RoomControl の ME の FMU をイベント処理のない自作の RK4 に渡すと、切替は 0 回で、温度は暖房の定常（308.15 K）へ向かいました。刻みの終わりで事象指標を見る処理を足すと、1 s 刻みで 127 回、10 s 刻みで 124 回です。1 s 刻みでも、切替の遅れが積み上がり、最大の誤差は 137.6 s でした（L3-6）。
 
 | 方法 | 刻み s | 切替 / 厳密 | 最後の温度 K |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ SUNDIALS の手引きは、右辺に跳びがあるときは不連続点で止�
 
 **DAE。** `solve_ivp` は ODE の系を解きます [603]。ME の FMU は、導関数と代数的な局所変数をともに返す関数で書かれ [450]、積分器が見るのは導関数です。式だけを借りるなら、代数方程式を先に消します（L2-6）。
 
-**ヤコビアン。** SciPy の文書は、ヤコビアンを渡すほうがよく、渡さなければ差分で近似すると書きます [603]。状態が n 個なら、差分のヤコビアンは導関数の呼び出し n + 1 回です。
+**Jacobian。** SciPy の文書は、Jacobianを渡すほうがよく、渡さなければ差分で近似すると書きます [603]。状態が n 個なら、差分のJacobianは導関数の呼び出し n + 1 回です。
 
 **許容誤差と単位。** FMU は状態の公称値を返す関数を持ちますが [174]、自作の積分器は公称値を知らないので、`atol` は自分で決めます。温度を K で渡すと、20 ℃のとき `rtol` が掛かる値は ℃の約 15 倍（293.15 / 20）です（筆者の算術）。
 
@@ -127,7 +127,7 @@ python3 -m unittest tests/test_solver_borrow_results.py
 ## もっと深く
 
 - 前のページ: [L3-8](l3-8-solver-in-other-cae.md)、[L3-7](l3-7-master-algorithm.md)
-- 関連: [L2-5](l2-5-implicit-newton.md)（ヤコビアン）、[L2-6](l2-6-dae-math.md)（DAE）、[L1-7](l1-7-dae-events.md)（イベント）
+- 関連: [L2-5](l2-5-implicit-newton.md)（Jacobian）、[L2-6](l2-6-dae-math.md)（DAE）、[L1-7](l1-7-dae-events.md)（イベント）
 - ツール別: [L3-3](l3-3-libraries.md)
 
 ## 出典
@@ -145,7 +145,7 @@ python3 -m unittest tests/test_solver_borrow_results.py
 - [600] [FMPy v0.3.32 `simulation.py`](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.32/src/fmpy/simulation.py)（確認日 2026-12-17。イベント後に毎回 `solver.reset`。本文を取得）。
 - [601] [FMPy v0.3.30 のリリース（GitHub API）](https://api.github.com/repos/CATIA-Systems/FMPy/releases/tags/v0.3.30)（確認日 2026-12-17。「Always reset solver after event」。API の応答を取得）。
 - [602] [preCICE 文書: The preCICE documentation（overview）](https://precice.org/docs/fundamentals/overview/)（確認日 2026-12-17。最小侵襲、既存のソルバーを結ぶ、LGPL3。本文を取得）。
-- [603] [SciPy 1.18.0: `scipy.integrate.solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)（確認日 2026-12-17。`events`、ヤコビアン、ODE の系。本文を取得）。
+- [603] [SciPy 1.18.0: `scipy.integrate.solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)（確認日 2026-12-17。`events`、Jacobian、ODE の系。本文を取得）。
 - [604] [Modelica 言語仕様 3.6: Functions（§12.9 外部関数）](https://specification.modelica.org/maint/3.6/functions.html)（確認日 2026-12-17。C89・FORTRAN 77、外部オブジェクト。本文を取得）。
 - [605] [FMPy v0.3.26 `LICENSE.txt`](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/LICENSE.txt)（確認日 2026-12-17。2-Clause BSD。本文を取得）。
 - 【未確認】MpCCI・MUSCLE3・DACCOSIM など、preCICE 以外の連成ソフトの公式の記述。SciPy・SUNDIALS・Julia の積分器に FMU の導関数を渡す実行。`external "C"` から外部の積分器を呼ぶ実行。FMPy 0.3.27〜0.3.29 の実行（ソースの有無だけ確かめた）。CVode が履歴を残したまま根を見落とす数値的な仕組み。OpenModelica の CS の FMU が入力の変化で初期化し直さないことの、上流の意図。

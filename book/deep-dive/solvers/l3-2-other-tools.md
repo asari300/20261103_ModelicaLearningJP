@@ -36,7 +36,7 @@ Simulation Center の文書（版の表示なし）[461] と `SystemModelSimulat
 | Heun | 固定 | 2 次 | [461]（本文）・[462]（本文） |
 | Runge–Kutta（RK4） | 固定 | 4 次 | [461]（本文）・[462]（本文） |
 
-許容誤差の既定は適応刻みで 10^-6、固定刻みの刻み幅の既定は 10^-3、区間数の既定は 2000 です [461][462]。`Method` の既定は Automatic で、その中身は書かれていません [462]。許容誤差は 1 歩ごとの局所誤差で、助言は「全体の許容誤差に 0.01 を掛けて使う」です [461]。固定刻みで「Accurate event detection」を切ると、イベントは次の出力点で起こります [461]。
+許容誤差の既定は可変刻みで 10^-6、固定刻みの刻みの既定は 10^-3、区間数の既定は 2000 です [461][462]。`Method` の既定は Automatic で、その中身は書かれていません [462]。許容誤差は 1 歩ごとの局所誤差で、助言は「全体の許容誤差に 0.01 を掛けて使う」です [461]。固定刻みで「Accurate event detection」を切ると、イベントは次の出力点で起こります [461]。
 
 ## Modelon Impact
 
@@ -64,7 +64,7 @@ Help Center v10.27.0 の記述です [463]。
 | Implicit Euler | 固定 | 陰的。剛い系に向く | [464]（本文） |
 | RK2・RK3・RK4 | 固定 | 2・3・4 次の Runge–Kutta | [464]（本文） |
 
-既定は可変刻みの CK45 です。絶対・相対の許容誤差はどちらも 1e-5 で、可変刻みだけに効きます。刻み幅の既定は 0.0010 で、固定刻みだけに効きます。複雑なモデルは剛いソルバーで時間が減るかもしれない、とも書きます。固定刻みは、書き出したコードのものと同じだとされます [464]。
+既定は可変刻みの CK45 です。絶対・相対の許容誤差はどちらも 1e-5 で、可変刻みだけに効きます。刻みの既定は 0.0010 で、固定刻みだけに効きます。複雑なモデルは剛いソルバーで時間が減るかもしれない、とも書きます。固定刻みは、書き出したコードのものと同じだとされます [464]。
 
 ## Simulink・Simscape・MATLAB
 
@@ -85,7 +85,7 @@ R2026b の表示がある文書です [402][465][466][467]。新しいモデル�
 | ode5・ode8 | 固定 | Dormand–Prince（RK5）、Dormand–Prince RK8(7)（次数は 5・8） | [407]（本文） |
 | ode14x・ode1be | 固定・陰的 | Newton 法と外挿の組。次数の記述なし | [407]（本文） |
 
-固定刻みの 6 つに誤差制御の仕組みはなく、精度は刻み幅で決まります [407]。Simscape の文書は、Simscape のブロックと DAE を含み R2021a 以降に作ったモデルで auto が daessc を選び、それ以前は ode23t と書きます [467]。MATLAB 本体は、ode45 を最初に試し、剛ければ ode15s を試すと助言し、ode15i を完全陰の形 f(t, y, y') = 0 用とします [403]。許容誤差の既定は、この文書群では確かめていません。
+固定刻みの 6 つに誤差制御の仕組みはなく、精度は刻みで決まります [407]。Simscape の文書は、Simscape のブロックと DAE を含み R2021a 以降に作ったモデルで auto が daessc を選び、それ以前は ode23t と書きます [467]。MATLAB 本体は、ode45 を最初に試し、剛ければ ode15s を試すと助言し、ode15i を完全陰の形 f(t, y, y') = 0 用とします [403]。許容誤差の既定は、この文書群では確かめていません。
 
 ## 公式の助言の書き方
 
@@ -152,7 +152,7 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - 確認日: 2026-12-17。商用ツールは実行していない。
 - [460] [Dymosim Integrators](https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm)（確認日 2026-12-17。可変刻み 12・固定刻み 4 の表と助言。本文を取得。公式のドメインではない写しで、Dymola の名も版もなく、出どころは不明）。
 - [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-17。5 つのソルバー、許容誤差の目安。本文を取得。版は不明）。
-- [462] [Wolfram: SystemModelSimulate](https://reference.wolfram.com/language/ref/SystemModelSimulate.html)（確認日 2026-12-17。Method の名前と許容誤差・刻み幅の既定。本文を取得。2018 年導入、2022 年更新）。
+- [462] [Wolfram: SystemModelSimulate](https://reference.wolfram.com/language/ref/SystemModelSimulate.html)（確認日 2026-12-17。Method の名前と許容誤差・刻みの既定。本文を取得。2018 年導入、2022 年更新）。
 - [463] [Modelon Impact: Dynamic settings](https://help.modelon.com/latest/articles/how_to_dynamic_settings/)（確認日 2026-12-17。7 つのソルバー、CVode の既定。本文を取得。Help Center v10.27.0）。
 - [464] [MapleSim: Simulation Settings](https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings)（確認日 2026-12-17。可変刻み 3・固定刻み 5、許容誤差の既定。本文を取得。版は不明）。
 - [465] [Simulink: Compare Solvers](https://www.mathworks.com/help/simulink/ug/compare-solvers.html)（確認日 2026-12-17。ode113・ode15s の次数。本文を取得。R2026b の表示）。

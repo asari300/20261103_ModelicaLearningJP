@@ -95,7 +95,7 @@ OpenModelica 1.27 の手引きは、この区別を旗の名前に反映して�
 
 - 次のページ: [L1-2 Modelica のモデルとソルバーの受け取る形](l1-2-model-to-solver.md)、[L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - 方法の中身を読みたいとき: [L2-1 ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md)、[L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)、[L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)
-- ツールを知りたいとき: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)
+- ツールを知りたいとき: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)、[L3-8 他の CAE でのソルバーの役割](l3-8-solver-in-other-cae.md)
 
 ## 出典
 

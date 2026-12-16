@@ -89,7 +89,7 @@ SciPy の `solve_ivp` は、各歩の符号の変化を見るので、1 歩に�
 
 ## ツールでの扱い
 
-OpenModelica には、`dassl` と `ida` の「内部の求根手順」を止める `-noRootFinding` があります [310]。`dassl.c` は DDASKR を呼びます [362]。netlib の `ddassl.f` には、求根やイベントの機能の記述がありません [311]。DDASKR がどこまでの求根を持つかは、今回は確かめていません。10 章の `RoomControl` の差は、切替 127 回の時刻のずれの積み上がりでした（L1-6）。この資料では omc を実行していません。
+OpenModelica には、`dassl` と `ida` の「内部の根探索の手順」を止める `-noRootFinding` があります [310]。`dassl.c` は DDASKR を呼びます [362]（手引きの DASPK2.0 との関係は L3-1）。netlib の `ddassl.f` には、根探索やイベントの機能の記述がありません [311]が、DDASKR を含む DASKR は「根探索つき」と説明されています [474]。根探索の中身は読んでいません。10 章の `RoomControl` の差は、切替 127 回の時刻のずれの積み上がりでした（L1-6）。この資料では omc を実行していません。
 
 ## 数値例（この教材で実行したもの）
 
@@ -120,11 +120,12 @@ OpenModelica の実行はしていません。
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
 - [309] [SciPy: `ivp.py`（`solve_ivp`、main）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py)（確認日 2026-12-16。`events` の説明「歩ごとの符号変化を見るので、1 歩に複数の零点があると見逃しうる」。本文を取得）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-noRootFinding`。本文を取得）。
-- [311] [netlib: `ddassl.f`](https://www.netlib.org/ode/ddassl.f)（確認日 2026-12-16。全体に求根・イベントの記述がないこと。本文を取得）。
+- [311] [netlib: `ddassl.f`](https://www.netlib.org/ode/ddassl.f)（確認日 2026-12-16。全体に根探索・イベントの記述がないこと。本文を取得）。
 - [315] [Modelica 仕様 3.6: Appendix B Modelica DAE Representation](https://specification.modelica.org/maint/3.6/modelica-dae-representation.html)（確認日 2026-12-16。ハイブリッド DAE、Pantelides の算法、index 縮約後の陽的 RK。本文を取得）。
 - [316] [Modelica 仕様 3.6: Chapter 8 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-16。8.5 節のイベント、根探索、「次数 n の方法は n 階まで微分可能なモデルを要する」。本文を取得）。
 - [359] [SUNDIALS v7.9.0: CVODE Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst)（確認日 2026-12-16。Rootfinding の節（奇数重の零点、各歩の符号変化）。本文を取得）。
 - [360] [SUNDIALS v7.9.0: IDA Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst)（確認日 2026-12-16。Rootfinding の節。本文を取得）。
 - [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-16。`DDASKR` の呼び出し。本文を取得）。
 - [366] [Wolfram: Events and Discontinuities in Differential Equations](https://reference.wolfram.com/language/tutorial/NDSolveWhenEvents.html)（確認日 2026-12-16。不連続のある方程式で解法の質が落ちる、刻みが極端に小さくなる、との記述。本文を取得。版は不明）。
-- 【未確認】DDASKR の求根の機能の一次情報（DASSL の後継とされるコードで、OpenModelica の `dassl.c` が呼ぶものです）。スイッチの多いモデルで固定刻みを勧める Simulink の記述（読めていません）。Park・Barton らの、刻みの途中の複数の遷移を見つける方法。
+- [474] [netlib: `ode/` の目録](https://www.netlib.org/ode/)（確認日 2026-12-17。daskr の説明「differential-algebraic system solver with rootfinding」。本文を取得）。
+- 【未確認】DDASKR の根探索の機能の一次情報（netlib の目録の説明だけ読みました。OpenModelica の `dassl.c` が呼ぶコードです）。スイッチの多いモデルで固定刻みを勧める Simulink の記述（読めていません）。Park・Barton らの、刻みの途中の複数の遷移を見つける方法。

@@ -76,7 +76,7 @@ RADAU5 などの原本は読めていないので、二次の記述だけを引�
 | --- | --- | --- |
 | VODE・VODPK | SUNDIALS の CVODE | [367]（本文） |
 | DASPK | SUNDIALS の IDA | [468]（本文） |
-| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述） | [323]（本文） |
+| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述。1.27.2 のソースは DDASKR を呼び [362]、両者の関係は【未確認】） | [323]（本文）・[362]（本文） |
 | ODEPACK の LSODA | SciPy の `LSODA`。Julia では `lsoda`（LSODA.jl の拡張） | [309]（本文）・[471]（本文） |
 | Hairer の DOP853 | SciPy の `DOP853`（Python 実装） | [309]（本文） |
 | Hairer の Radau5・Rodas・Dopri5 | Assimulo が「使える」と書く | [475]（本文） |
@@ -94,7 +94,7 @@ L3-1 の実行（手元の omc 1.27.2、許容誤差 1e-6、出力 500 区間）
 | ida | 161 | 202 | 1.899e-06 |
 | cvode | 581 | 607 | 5.523e-07 |
 
-`dassl` と `ida` は同じ BDF 法で、数字もほぼ同じです。`cvode` の歩数は出力の区間数に追随しました（RC で 50・500・5000 区間が 89・507・5004 歩）。理由は未確認です（L3-1）。
+`dassl` と `ida` は同じ BDF 法で、数字もほぼ同じです。`cvode` の歩数は出力の区間数に追随しました（RC で 50・500・5000 区間が 89・507・5004 歩）。理由は、`cvode` が出力の区間ごとに終点を決めて呼ばれるためと読めます（L3-1）。
 
 ## この教材の実装との対応
 
@@ -138,6 +138,7 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - [360] [SUNDIALS v7.9.0: IDA Mathematics（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst)（確認日 2026-12-17。BDF 1〜5 次、index 1 の初期値の計算。本文を再取得）。
 - [361] [SUNDIALS v7.9.0: CVODE Usage（`Usage/index.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Usage/index.rst)（確認日 2026-12-17。`lmm`・反復の助言、`reltol`。本文を再取得）。
 - [367] [SUNDIALS v7.9.0: CVODE Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst)（確認日 2026-12-17。VODE・VODPK の統合、GMRES の推奨。本文を再取得）。
+- [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-17。`DDASKR` の呼び出し。本文を取得）。
 - [468] [SUNDIALS v7.9.0: IDA Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst)（確認日 2026-12-17。DASPK に基づく、C で書いた。本文を取得）。
 - [469] [SUNDIALS v7.9.0: ARKODE Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst)（確認日 2026-12-17。4 つの時間積分モジュール、内蔵の表の次数。本文を取得）。
 - [374] [SUNDIALS v7.9.0: `LICENSE`](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/LICENSE)（確認日 2026-12-16。BSD 3-Clause。本文を取得）。
