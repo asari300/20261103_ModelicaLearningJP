@@ -25,7 +25,7 @@ FMI 3.0.2 は、混在系の ODE ソルバーに、不連続を厳密に見つ�
 
 OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました（2026-12-16、手元）。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」になります [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、イベントでの再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
 
-ThermalPlant の ME で、Euler の最大差は、S131 の CS の Euler と同じ値になりました。同じ前進 Euler だからです（表の 2 つの列）。
+ThermalPlant の ME で、Euler の最大差は、S131 の CS の Euler と同じ値でした。同じ前進 Euler だからです。
 
 | 刻み・出力間隔 s | ME + FMPy の Euler | CS の Euler の FMU |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ CVode は、ME では `relative_tolerance` に従います。L3-5 の CS の CVO
 | Euler | 0.01 | （既定） | 0.006586 | 0.05169 |
 | Euler | 0.001 | （既定） | 0.000586 | 0.004599 |
 
-10 章のサーモスタット（RoomControl、86400 s、切替は厳密に 127 回）では、うまくいきませんでした。CVode は 68 回で、許容誤差を 1e-8 にすると 106 回でした。Euler は出力間隔 10 s で 124 回、1 s で 127 回でしたが、切替時刻の最大の誤差は 137.6 s でした。原因は切り分けていません（FMPy の根の探索、FMU の事象指標、最大刻みのどれか【未確認】）。
+10 章のサーモスタット（RoomControl、86400 s、切替は厳密に 127 回）では、うまくいきませんでした。CVode は 68 回で、許容誤差を 1e-8 にすると 106 回でした。Euler は出力間隔 10 s で 124 回、1 s で 127 回でしたが、切替時刻の最大の誤差は 137.6 s でした。原因は FMPy 0.3.26 の再初期化の欠如（[L3-9](l3-9-borrowing-solvers.md)）。
 
 | 方法 | 出力間隔 s | relative_tolerance | 見つけた切替 / 厳密 | 切替時刻の誤差の最大 s |
 | --- | --- | --- | --- | --- |
@@ -150,4 +150,4 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 - [456] [FMI 3.0.2 Scheduled Execution のスキーマ（`5_4_scheduled_execution_schema.adoc`）](https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/5_4_scheduled_execution_schema.adoc)（確認日 2026-12-16。`ScheduledExecution` 要素。本文を取得）。
 - [457] [FMPy v0.3.26: `sundials/__init__.py`](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/sundials/__init__.py)（確認日 2026-12-16。CVODE の結び付け。本文を取得）。
 - [458] [FMI 3.0.2 Co-Simulation の数式（`4_1_co-simulation_math.adoc`）](https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_1_co-simulation_math.adoc)（確認日 2026-12-16。通信点の間の連続性。本文を取得）。
-- 【未確認】FMI 3.0.2 の ME のスキーマ（`3_3_model_exchange_schema.adoc`）は 404 で、`needsCompletedIntegratorStep` などの能力フラグは API の文章から読みました。FMI 3.0 の FMU を動かした結果。SE の FMU の実行。RoomControl の ME の事象数が合わない原因。節番号は adoc の見出しの並びから数えました。
+- 【未確認】FMI 3.0.2 の ME のスキーマ（`3_3_model_exchange_schema.adoc`）は 404 で、`needsCompletedIntegratorStep` などの能力フラグは API の文章から読みました。FMI 3.0 の FMU を動かした結果。SE の FMU の実行。節番号は adoc の見出しの並びから数えました。

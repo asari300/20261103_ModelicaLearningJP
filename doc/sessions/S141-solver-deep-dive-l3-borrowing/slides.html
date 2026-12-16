@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S141 ソルバーの掘り下げ資料 L3-9 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S141 ソルバーの掘り下げ資料 L3-9">
+
+<section class="slide" id="S01">
+  <span class="tag">S141 · 2026-12-17 · ソルバーの教材</span>
+  <h1>外部のソルバーを借りる</h1>
+  <p class="lead">L3-9 を足し、S135・S131 の宿題 2 件を切り分けた</p>
+  <div class="big">借りた積分器は、右辺の<b>不連続</b>を知らない。<b>再初期化</b>が要る</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>式をほかの道具の積分器に解かせる 5 つの経路を、渡すもの・積分する者・時間を握る者で整理する</li>
+    <li>ME の FMU の導関数を自作の積分器（RK4・Dormand–Prince・後退 Euler）に渡して実行する</li>
+    <li>宿題 2 件: RoomControl の切替 68 / 127 回と、32 章の CVODE 版 0.0127 K の原因</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>借りた右辺</td><td>FMPy の低水準 API で <code>getDerivatives</code> を f(t, x) にする</td><td>FMU の式と自作の積分器を直接つなげる</td></tr>
+    <tr><td>FMPy の改変</td><td>しない。実行中に CVodeSolver を包む</td><td>ライブラリは版の違いとして書く</td></tr>
+    <tr><td>OpenModelica の FMU</td><td>同梱ソースの 1 行を直して cmake で再ビルド</td><td>原因を実験で確かめる</td></tr>
+    <tr><td>preCICE</td><td>文書だけ。実行しない</td><td>ソルバーは貸さない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="20" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="120" y="136" text-anchor="middle">omc が FMU を出力</text>
+    <line class="svg-line" x1="220" y1="130" x2="290" y2="130"/>
+    <rect class="svg-box-accent" x="290" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">FMPy と自作の積分器</text>
+    <line class="svg-line" x1="510" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">data/solver-borrow</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結果</span>
+  <h1>測った結果（手元で実行）</h1>
+  <table>
+    <tr><th>実験</th><th>結果</th></tr>
+    <tr><td>FMU の右辺 = 式の右辺</td><td>22 件の比較で全桁一致</td></tr>
+    <tr><td>RoomControl の切替（FMPy 0.3.26）</td><td>68 / 127。初期化し直す包みで 127、最大刻み 10 s でも 125</td></tr>
+    <tr><td>FMPy 0.3.32</td><td>127 / 127。0.3.30 から毎回初期化し直す</td></tr>
+    <tr><td>OpenModelica の CS（CVODE）</td><td>閉ループの差 0.01272 K。再初期化で 0.0005831 K</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_solver_borrow.py --rows
+python3 scripts/build_figures.py --check
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3935</span><span class="l">L3-9 の字数</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

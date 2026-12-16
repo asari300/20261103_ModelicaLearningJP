@@ -118,8 +118,8 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ## もっと深く
 
-- 前のページ: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L2-4 多段法](l2-4-multistep.md)
-- 次のページ: [L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)
+- 前: [L3-1](l3-1-openmodelica-solvers.md)、[L2-4](l2-4-multistep.md)
+- 次: [L3-6](l3-6-other-fmu-types.md)、[L3-9](l3-9-borrowing-solvers.md)
 - 次: [L3-7 マスターアルゴリズムと連成の安定](l3-7-master-algorithm.md)
 
 ## 出典
@@ -138,4 +138,4 @@ python3 -m unittest tests/test_solver_om_results.py
 - [374] [SUNDIALS v7.9.0: `LICENSE`](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/LICENSE)（確認日 2026-12-16。BSD 3-Clause。本文を取得）。
 - [375] [SUNDIALS v5.4.0: `LICENSE`](https://raw.githubusercontent.com/LLNL/sundials/v5.4.0/LICENSE)（確認日 2026-12-16。BSD 3-Clause。FMU が同梱する版。本文を取得）。
 - [377] [FMPy v0.3.26: `simulation.py`](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/simulation.py)（確認日 2026-12-16。CS の通信刻みが `output_interval`、`relative_tolerance` が `fmi2SetupExperiment` へ。本文を取得）。
-- 【未確認】FMI 2.0.5 の節番号（4.1.1・4.1.2・4.2.2・4.3.1）は、原文の見出しの並びから数えました。公式 HTML の目次では確かめていません。T の `nominal` の値。OpenModelica の FMU の再配布へのライセンスの及び方。FMU が Windows・macOS の場合の同梱物（Linux の FMU だけを見ました）。入力の微分を渡したときの `canInterpolateInputs` の効果。32 章の CVODE 版 0.0127 K の原因。
+- 【未確認】FMI 2.0.5 の節番号（4.1.1・4.1.2・4.2.2・4.3.1）は、原文の見出しの並びから数えました。公式 HTML の目次では確かめていません。T の `nominal` の値。OpenModelica の FMU の再配布へのライセンスの及び方。FMU が Windows・macOS の場合の同梱物（Linux の FMU だけを見ました）。入力の微分を渡したときの `canInterpolateInputs` の効果。

@@ -7882,6 +7882,126 @@
       "evidence": "境界値問題の多重射撃の教科書として挙げる（L2-7）。内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 600,
+      "title": "FMPy v0.3.32 src/fmpy/simulation.py（イベントのあと毎回 `solver.reset`）",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.32/src/fmpy/simulation.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "0.3.30 以降の `simulateME` は、イベントのたびに無条件に `solver.reset(time)` を呼ぶ。0.3.26 は、状態値か公称値が変わったときだけ。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 601,
+      "title": "FMPy v0.3.30 のリリース（GitHub API。「Always reset solver after event」）",
+      "url": "https://api.github.com/repos/CATIA-Systems/FMPy/releases/tags/v0.3.30",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "API の応答を取得（`curl -sL`。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "v0.3.30 のリリースの変更点に「Always reset solver after event」（PR 870）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 602,
+      "title": "preCICE 文書: The preCICE documentation",
+      "url": "https://precice.org/docs/fundamentals/overview/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "preCICE は既存のプログラム（ソルバー）を結ぶ最小侵襲の連成。数値手法の詳細は文書に載せない。LGPL3 で、閉じたソルバーからも使える。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 603,
+      "title": "SciPy 1.18.0 `scipy.integrate.solve_ivp`",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`events` は 1 刻みの符号変化を見るので、1 刻みに複数の零点があると見落とす。ヤコビアンは渡すのが望ましく、無ければ差分。ODE の系を解く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 604,
+      "title": "Modelica 言語仕様 3.6: Functions（§12.9 外部関数、外部オブジェクト）",
+      "url": "https://specification.modelica.org/maint/3.6/functions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を取得し、該当の節を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "§12.9: 外部関数は C89 と FORTRAN 77。外部オブジェクトは `constructor` と `destructor` を持つ。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 605,
+      "title": "FMPy v0.3.26 LICENSE.txt（2-Clause BSD）",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/LICENSE.txt",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL`。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "FMPy は 2-Clause BSD。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [
