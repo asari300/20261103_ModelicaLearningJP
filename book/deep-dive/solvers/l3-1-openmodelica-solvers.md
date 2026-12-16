@@ -160,7 +160,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。`LOG_STATS` の統計と最大差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
+表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc が要る。FMPy の入った環境で回すと、L3-5 の FMU の部分も更新する
@@ -175,7 +175,7 @@ python3 -m unittest tests/test_solver_om_results.py
 ## よくある誤り
 
 - 「成功と表示されたから、結果は正しい」: Stiff2 の `euler` は nan を返しました。確認: 結果の最後の行が有限か、`dassl` と比べます。
-- 「`tolerance` を 100 分の 1 にすれば、誤差も 100 分の 1」: RoomControl の `dassl` では、比が一定になりません。確認: 2〜3 通り振ります（L1-6）。
+- 「`tolerance` を 100 分の 1 にすれば、誤差も 100 分の 1」: RoomControl の `dassl` では、比が一定になりません。確認: 2〜3 通り振ります。
 - 「旗の値は名前どおりに効く」: `-cvodeLinearMultistepMethod` は、1.27.2 の実行で指定と逆の方法が選ばれました。確認: `-lv=LOG_SOLVER` で見ます。
 
 ## もっと深く
@@ -183,7 +183,7 @@ python3 -m unittest tests/test_solver_om_results.py
 - 前のページ: [L2-5 陰解法の中身](l2-5-implicit-newton.md)、[L2-4 多段法](l2-4-multistep.md)
 - 次のページ: [L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)
 - 別のツール: [L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
-- 準備中: L2-7「『推奨されない』の根拠」、L3-2（他の Modelica ツール）
+- 参照: [L2-7](l2-7-not-recommended.md)。準備中: L3-2（他の Modelica ツール）
 
 ## 出典
 
