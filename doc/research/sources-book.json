@@ -5318,6 +5318,195 @@
       "read_level": "partial",
       "checked_on": "2026-12-16",
       "read_level_note": "S126 で取得"
+    },
+    {
+      "id": 359,
+      "title": "SUNDIALS v7.9.0 CVODE Mathematics Considered（Mathematics.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 36,534 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "誤差の重み W_i = 1/(rtol*|y_i|+atol_i)。Adams–Moulton 1〜12 次、BDF 1〜5 次、固定先頭係数の形、次数 1 から開始、BDF の 1・2 次は A 安定で 3〜5 次は A 安定でない（STALD）。Newton 法の M ≈ I−γJ、修正 Newton、M と Jacobian の更新条件、Jv の差商、Rootfinding の節（奇数重の零点、各歩の符号変化）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 360,
+      "title": "SUNDIALS v7.9.0 IDA Mathematics Considered（Mathematics.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 29,775 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変次数・可変係数の BDF（固定先頭係数の形）、次数 1〜5、最初の数歩で刻みを倍にして次数を上げる。Rootfinding の節（偶数重の零点を見逃しうる）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 361,
+      "title": "SUNDIALS v7.9.0 CVODE Usage（Usage/index.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Usage/index.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 246,212 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "許容誤差の助言: reltol は 1e-3 より大きくしない、abstol は成分のノイズの大きさに合わせる、許容誤差は欲しい精度の 0.01 倍、許容誤差は 1 歩ごとの誤差を抑えるもので全体の誤差は累積。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 362,
+      "title": "OpenModelica v1.27.2 dassl.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 48,681 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "rtol = tolerance、atol = tolerance*max(|nominal|, 1e-32)、DDASKR の呼び出し、最大次数 1〜5 の検査、LOG_SOLVER の相対許容誤差の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 363,
+      "title": "Backward differentiation formula（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Backward_differentiation_formula",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 144,645 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BDF の定義と後退差分の形。s > 6 の BDF は零安定でなく使えない、との記述。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 364,
+      "title": "Linear multistep method（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Linear_multistep_method",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 289,854 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Adams–Bashforth・Adams–Moulton・BDF の 3 族、Dahlquist の第 1・第 2 の壁（A 安定は 2 次まで）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 365,
+      "title": "SciPy bdf.py（BDF）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/bdf.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 17,989 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "MAX_ORDER = 5、jac を与えないと差分で作る、jac_sparsity による列のまとめ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 366,
+      "title": "Wolfram: Events and Discontinuities in Differential Equations（NDSolveWhenEvents）",
+      "url": "https://reference.wolfram.com/language/tutorial/NDSolveWhenEvents.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 496,675 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "不連続のある方程式では解の質が落ちるか解けないことがある、刻みを許容誤差が満たされるまで縮める、との記述。版は不明（ページに版の表示がない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
+    },
+    {
+      "id": 367,
+      "title": "SUNDIALS v7.9.0 CVODE Introduction（Introduction.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。 10,585 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "大きな剛い系では Krylov 法が直接法より望ましく、GMRES が総合的に最良。前処理がほぼ必須。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S128 で取得"
     }
   ],
   "existing_numbers_rechecked": [

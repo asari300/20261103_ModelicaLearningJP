@@ -94,7 +94,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - 次数の測り方: [L1-4 次数と精度](l1-4-order-accuracy.md)
 - 剛さと刻みの関係: [L1-5 剛性とは](l1-5-stiffness.md)
 - 安定領域の厳密な言い方: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)（「刻みによらず安定」が A 安定）
-- 準備中: L2-5「陰解法の中身: Newton・Jacobian・線形ソルバー」
+- [L2-5 陰解法の中身: Newton・Jacobian・線形ソルバー](l2-5-implicit-newton.md)
 
 ## 出典
 

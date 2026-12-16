@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S128 ソルバーの掘り下げ資料 L1-6・L1-7・L2-4・L2-5 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S128 ソルバーの掘り下げ資料 L1-6・L1-7・L2-4・L2-5">
+
+<section class="slide" id="S01">
+  <span class="tag">S128 · 2026-12-16 · ソルバーの教材</span>
+  <h1>ソルバーの掘り下げ資料に 4 ページ足した</h1>
+  <p class="lead">刻み制御と許容誤差、DAE とイベント、多段法（BDF と Adams）、陰解法の中身</p>
+  <div class="big">数字は標準ライブラリの<b>実験の出力</b>と照合した。omc は<b>実行していない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L1-6、L1-7、L2-4、L2-5 の 4 ページを書く（25 ページ中 12 ページが「あり」に）</li>
+    <li>入口の「準備中」をリンクにし、既存ページの「もっと深く」だけに導線を足す</li>
+    <li>実験 4 組（刻み制御・イベント・BDF・Newton と線形ソルバー）を標準ライブラリで書く</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>定理</td><td>BDF の零安定（6 次まで）と A(α) の角度は自分の計算、A 安定は 2 次まで（Dahlquist）は二次情報</td><td>実験で確かめた範囲と分ける</td></tr>
+    <tr><td>DASSL・IDA・CVODE</td><td>次数と Newton の運用は SUNDIALS v7.9.0 と netlib の原文だけ</td><td>教科書は書誌のみ</td></tr>
+    <tr><td>OpenModelica</td><td>手元の omc は回さない。10 章の記録は出典つきで引用</td><td>今回の指示</td></tr>
+    <tr><td>費用の比較</td><td>演算回数（密行列と三重対角）。実時間は測らない</td><td>標準ライブラリだけで公平に数える</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">control / events / multistep / implicit</text>
+    <line class="svg-line" x1="250" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">fig_solvers CLAIMS</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">4 ページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の数字</span>
+  <h1>実行した結果（手元、標準ライブラリ）</h1>
+  <table>
+    <tr><th>実験</th><th>結果</th></tr>
+    <tr><td>固定刻み / 可変刻みの f 評価（同じ精度）</td><td>1.41〜3.39 倍</td></tr>
+    <tr><td>BDF3〜6 の A(α)</td><td>86.03・73.35・51.84・17.84 度。BDF7 は零安定でない（1.0222）</td></tr>
+    <tr><td>Newton / 簡易 Newton の反復</td><td>5 回と 37 回（LU は 5 回と 1 回）</td></tr>
+    <tr><td>イベント（可変刻み rtol 1e-6）</td><td>棄却 12 回・223 評価 / 止めて再開は 0 回・98 評価</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_solver_experiments tests.test_deep_dive_shape
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">455</span><span class="l">core PASS（SKIP 0）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L2-6（DAE の数学）→ L2-7（「推奨されない」の根拠）→ L1-8（選び方）→ L2-8（比較表）</li>
+    <li>L3-1 は omc の実行が要る。実行の許可が出てから</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
