@@ -27,15 +27,15 @@
 | 先を何刻み見る MPC にするか。評価回数はどう増えるか | [L1-9 多ステップの MPC](l1-9-multistep-mpc.md) |
 | 重いモデルを安い近似で置き換えるには。どこで外れるか | [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md) |
 | 並列にすると何が割れるか。結果が再現するかの確かめ方は | [L1-11 計算コストと再現性](l1-11-cost-reproducibility.md) |
-| OpenModelica で掃引・感度・最適化をするには | 各ページの「公式の記述」の節。実行は L3-1・L3-3・L3-4（準備中） |
+| OpenModelica で掃引・感度・最適化をするには | [L3-1](l3-1-omc-override-sweep.md)（`-override` の掃引）、[L3-3](l3-3-omc-forward-sensitivity.md)（前進感度）、[L3-4](l3-4-omc-optimize.md)（動的最適化）。手元の omc 1.27.2 で実行 |
 
 ## 3 つの動詞の地図
 
 | 動詞 | 問い | 話題（T 番号は下の地図） | 章にあるもの | この資料 |
 | --- | --- | --- | --- | --- |
-| 調べる | 値を変えると結果はどうなるか。何が効くか。結果はどれだけ不確かか | T01 掃引、T02 実験計画、T03 局所感度、T04 大域的感度、T13 不確かさ | 33・36 章 | L1-1、L1-2 |
+| 調べる | 値を変えると結果はどうなるか。何が効くか。結果はどれだけ不確かか | T01 掃引、T02 実験計画、T03 局所感度、T04 大域的感度、T13 不確かさ | 33・36 章 | L1-1、L1-2、[L3-1](l3-1-omc-override-sweep.md)、[L3-3](l3-3-omc-forward-sensitivity.md) |
 | 合わせる | 測定にモデルを合わせるには。合っているとは何か | T05 同定、T06 ベイズ推定、T15 検証と妥当性確認 | 33 章 | L1-3 |
-| 決める | どの値にするのが最良か。時間の関数として決めるには | T07〜T12 最適化・多目的・動的最適化・MPC、T14 サロゲート | 28・36 章 | [L1-4](l1-4-search-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L1-10](l1-10-surrogate.md) |
+| 決める | どの値にするのが最良か。時間の関数として決めるには | T07〜T12 最適化・多目的・動的最適化・MPC、T14 サロゲート | 28・36 章 | [L1-4](l1-4-search-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L1-10](l1-10-surrogate.md)、[L3-4](l3-4-omc-optimize.md) |
 | 土台 | 全体の費用と再現性 | T16 計算コスト、T17 再現性 | 16 章 | L1-1 ほか |
 
 どの動詞も、モデルを何度も動かします。回数が増えれば総時間が `N_runs × t_run`（16 章）で伸びるので、どの話題でも「何回動かすか」を数えます。
@@ -127,10 +127,10 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L3-1 | OpenModelica の `-override` 掃引 | `-override` と `-overrideFile`、併用不可、実行して時間を測る | 準備中 |
+| L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（従属・`final`・`Evaluate`・配列の大きさ）、L1-1 の格子の再現、1 回の時間 | あり |
 | L3-2 | FMI の能力フラグと最適化 | 方向微分・随伴微分・FMU 状態・`fixed` と `tunable`・1 プロセス 1 回 | 準備中 |
-| L3-3 | OpenModelica の前進感度 | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式との比較 | 準備中 |
-| L3-4 | OpenModelica の動的最適化 | `-g=Optimica`・`optimize`・Ipopt が動くかの確認 | 準備中 |
+| L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
+| L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |
 | L3-5 | OMPython・OMSens・OMSysIdent・OMOptim の現状 | 何が生きていて何が止まっているか | 準備中 |
 | L3-6 | SciPy・SALib・pyDOE・Optuna の対応表 | 道具の対応と最小の例（依存を入れる判断が要る） | 準備中 |
 | L3-7 | 商用ツールの対応表 | Dymola・Modelon OCT・MATLAB / Simulink Design Optimization の機能の名前。公式の記述の範囲 | 準備中 |
@@ -174,7 +174,7 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 ## この資料の数値
 
-数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・感度・最適化、商用ツールは、今回は実行していません。商用ツールは名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
+数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
 
 ## 出典
 
@@ -184,4 +184,4 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 - [335] [ModestPy（GitHub）](https://github.com/sdu-cfei/modest-py)（確認日 2026-12-16。README の「no longer actively developed」。最後の push は API）。
 - [336] [scikit-optimize（GitHub）](https://github.com/scikit-optimize/scikit-optimize)（確認日 2026-12-16。API の `archived` と最後の push だけを確認）。
 - [337] [GenOpt（GitHub）](https://github.com/lbl-srg/GenOpt)（確認日 2026-12-16。API の最後の push だけを確認）。
-- 【未確認】上の 5 つの道具が今も動くか。OpenModelica 1.27.2 での `-override`・感度・`optimize` の実行。商用ツールの機能の本文。
+- 【未確認】上の 5 つの道具が今も動くか。商用ツールの機能の本文。L3-4 の `objective=` が効かなかった原因。

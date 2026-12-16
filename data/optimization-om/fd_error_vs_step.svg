@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>OpenModelica central difference of dT/dG: relative error against the relative step (log10 scale)</title>
+<desc>Central difference of the temperature at 10000 s with respect to G, from two omc runs with -override=G=..., against the closed form. log10 of the relative error against log10 of the relative step h from 1e-1 to 1e-8, for the integrator tolerance 1e-6 and 1e-10. With 1e-6 the error stops falling near 1e-5 whatever the step; with 1e-10 it reaches about 5e-10 at h = 1e-5 and rises again for smaller steps.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="330.90" x2="698" y2="330.90" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="334.90" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-9</text>
+<line x1="78" y1="286.21" x2="698" y2="286.21" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="290.21" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-8</text>
+<line x1="78" y1="241.51" x2="698" y2="241.51" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="245.51" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-7</text>
+<line x1="78" y1="196.82" x2="698" y2="196.82" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="200.82" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="152.13" x2="698" y2="152.13" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="156.13" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="107.44" x2="698" y2="107.44" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.44" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="62.75" x2="698" y2="62.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="66.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-8</text>
+<line x1="175.09" y1="354" x2="175.09" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="175.09" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-7</text>
+<line x1="260.25" y1="354" x2="260.25" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="260.25" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-6</text>
+<line x1="345.42" y1="354" x2="345.42" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="345.42" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-5</text>
+<line x1="430.58" y1="354" x2="430.58" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="430.58" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-4</text>
+<line x1="515.75" y1="354" x2="515.75" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="515.75" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-3</text>
+<line x1="600.91" y1="354" x2="600.91" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="600.91" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,68.96 600.91,96.80 515.75,150.64 430.58,150.46 345.42,150.46 260.25,150.64 89.92,150.82" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,69.15 600.91,158.43 515.75,241.32 430.58,326.11 345.42,343.04 260.25,326.26 89.92,253.05" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ida tolerance 1e-6</text>
+<line x1="238" y1="24" x2="256" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="262" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ida tolerance 1e-10</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of relative step h</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of relative error</text>
+</svg>

@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 154 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 159 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 15 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 117 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 118 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 291 | 27 |
+| 合計 | | 297 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 289 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 295 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[500]〜[505]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[499]・[506] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -398,6 +398,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [425] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/FrontEnd/ModelicaBuiltin.mo — OpenModelica v1.27.2 `ModelicaBuiltin.mo`（`optimize` の引数と既定値。掘り下げ最適化 L1-9） 〔本文、2026-12-16〕
 [426] https://doi.org/10.1111/j.2517-6161.1951.tb00067.x — Box・Wilson（1951）On the Experimental Attainment of Optimum Conditions（応答曲面法。書誌のみ。掘り下げ最適化 L1-10） 〔要旨、2026-12-16〕
 [427] https://doi.org/10.7551/mitpress/3206.001.0001 — Rasmussen・Williams（2006）Gaussian Processes for Machine Learning（名前のみ。書誌のみ。掘り下げ最適化 L1-10） 〔要旨、2026-12-16〕
+
+### 掘り下げ資料で足した出典（最適化 L3-1・L3-3・L3-4、S137）
+
+`book/deep-dive/optimization/` の L3-1・L3-3・L3-4 が引く（[310]・[330]・[331] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。手引きは 1.27 版（v1.27.2 documentation）を `curl -sL` で取得した本文、ソースは v1.27.2 の raw。書誌だけのものは Crossref の API で題名・著者・誌名・年を確かめた。
+
+[500] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html — OpenModelica 利用者の手引き 1.27: Parameter Sensitivities（`--calculateSensitivities`・`-idaSensitivity`。掘り下げ最適化 L3-3） 〔本文、2026-12-16〕
+[501] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html — OpenModelica 利用者の手引き 1.27: Optimization（注釈の形・Optimica の形・Ipopt。掘り下げ最適化 L3-3・L3-4） 〔本文、2026-12-16〕
+[502] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/simulation_input_xml.c — OpenModelica v1.27.2 `simulation_input_xml.c`（`-override` が変えられるものの判定。掘り下げ最適化 L3-1） 〔本文、2026-12-16〕
+[503] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Optimization（開発版との差。掘り下げ最適化 L3-4） 〔本文、2026-12-16〕
+[504] https://doi.org/10.1007/s10107-004-0559-y — Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Ipopt の原論文。書誌のみ。掘り下げ最適化 L3-4） 〔要旨、2026-12-16〕
+[505] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Parameter Sensitivities（開発版との差。掘り下げ最適化 L3-3） 〔本文、2026-12-16〕
 
 ### 旧番号 [30]〜[37]（18・19・34 章）
 

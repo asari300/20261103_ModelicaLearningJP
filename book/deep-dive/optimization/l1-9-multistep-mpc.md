@@ -96,7 +96,8 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 前のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 次のページ: [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md)
 - 関連: [L1-7](l1-7-pareto-front.md)（重み `w` を設計変数にする）、[L1-5](l1-5-gradient-methods.md)
-- 準備中: L2-7「単一射撃・多重射撃・直接選点法」、L3-4「OpenModelica の動的最適化」
+- 準備中: L2-7「単一射撃・多重射撃・直接選点法」
+- 実行して確かめた: [L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
