@@ -1,0 +1,5 @@
+steps,lambda_T,dx_dU1,exp_lambda_T,cond_single_hessian,rel_error_single,rel_error_multiple,dx_per_segment
+10,5,5.840e+01,1.484e+02,1.4e+05,< 1e-11,< 1e-11,6.487e-01
+20,10,8.667e+03,2.203e+04,3.1e+09,1e-07,< 1e-11,1.070e+00
+40,20,1.909e+08,4.852e+08,> 1e12,1e+01,< 1e-11,4.793e+00
+80,40,9.262e+16,2.354e+17,> 1e12,1e+11,< 1e-11,5.840e+01
