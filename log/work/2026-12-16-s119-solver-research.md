@@ -38,7 +38,7 @@
 - 未実行: omc・Rumoca・FMU・numpy の実験（計画だけ。依頼で今回は回さない）、`mise run check` と `lang:test` と `fmi:test`（触っていない）、`render_slides.py`（Playwright の描画の検査。CI の `browser` ジョブに任せる）、`build_slides.py`・`build_catalog.py`（`book/`・`catalog/` を触っていない）。
 - 外部への要求: 利用者の名前・メール・このリポジトリの名前は送っていない。要求先は raw.githubusercontent.com、api.github.com（公開の読み取り）、openmodelica.org、specification.modelica.org、fmi-standard.org、pypi.org、netlib.org、docs.sciml.ai、mathworks.com、unige.ch。
 - ステージした差分の漏洩検査: 下の「締めの検査」。
-- CI の結果: 【親が記入】
+- CI の結果: S119 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 締めの検査
 
