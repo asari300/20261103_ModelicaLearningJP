@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Expected squared jump distance of random walk Metropolis for a standard normal target, relative to its maximum</title>
+<desc>For d = 1, 2, 5, 10 and 20, the expected squared jump distance (divided by its maximum over the grid) against l, where the proposal width is l divided by the square root of d. Every curve peaks between l = 2 and l = 3 and is flat near the top.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="328.97" x2="698" y2="328.97" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="332.97" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="263.97" x2="698" y2="263.97" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="267.97" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="198.97" x2="698" y2="198.97" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="202.97" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="133.97" x2="698" y2="133.97" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="137.97" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="68.96" x2="698" y2="68.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="72.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="175.09" y1="354" x2="175.09" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="175.09" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="345.42" y1="354" x2="345.42" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="345.42" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="515.75" y1="354" x2="515.75" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="515.75" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,317.29 132.51,254.68 175.09,195.98 217.67,147.64 260.25,112.50 302.84,87.16 345.42,74.70 388.00,69.76 430.58,68.96 473.16,71.54 515.75,72.36 558.33,79.67 600.91,87.42 643.49,95.82 686.08,100.46" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,330.76 132.51,274.28 175.09,216.94 217.67,167.14 260.25,127.01 302.84,97.31 345.42,78.26 388.00,71.60 430.58,68.96 473.16,71.71 515.75,81.18 558.33,91.93 600.91,107.84 643.49,121.22 686.08,136.40" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,338.75 132.51,286.48 175.09,230.73 217.67,177.87 260.25,133.16 302.84,101.30 345.42,79.53 388.00,69.41 430.58,68.96 473.16,72.90 515.75,83.06 558.33,100.74 600.91,128.56 643.49,149.80 686.08,169.06" fill="none" stroke="#e9a820" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,341.68 132.51,291.19 175.09,236.14 217.67,183.36 260.25,137.71 302.84,102.81 345.42,79.88 388.00,68.96 430.58,70.56 473.16,79.76 515.75,92.56 558.33,113.83 600.91,141.08 643.49,164.63 686.08,188.93" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<polyline points="89.92,343.04 132.51,293.65 175.09,239.25 217.67,187.01 260.25,141.31 302.84,106.06 345.42,81.79 388.00,69.19 430.58,68.96 473.16,79.84 515.75,95.67 558.33,120.73 600.91,144.29 643.49,171.84 686.08,202.41" fill="none" stroke="#6a4c93" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">d = 1</text>
+<line x1="147" y1="24" x2="165" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="171" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">d = 2</text>
+<line x1="216" y1="24" x2="234" y2="24" stroke="#e9a820" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="240" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">d = 5</text>
+<line x1="285" y1="24" x2="303" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="309" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">d = 10</text>
+<line x1="361" y1="24" x2="379" y2="24" stroke="#6a4c93" stroke-width="3"/>
+<text x="385" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">d = 20</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">l = proposal width x sqrt(d)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">ESJD / its maximum</text>
+</svg>

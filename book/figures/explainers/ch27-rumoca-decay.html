@@ -375,7 +375,7 @@ h2 { letter-spacing: 0; }
   <header>
     <p class="eyebrow">27 Rumoca：Rust 製のコンパイラで Decay を解く</p>
     <h1>IR が出ることと、数値が合うことは別の確認</h1>
-    <p class="lead">Decay.mo は <code>der(x) = -k*x</code>、k = 0.1 1/s、x(0) = 1 の 1 状態のモデル。Rumoca v0.10.4 は CI の <code>rumoca</code> ジョブだけで動いた（run 42466555449）。手元に Rumoca は無く、ここでは新しい Rumoca の数値を作っていない。</p>
+    <p class="lead">Decay.mo は <code>der(x) = -k*x</code>、k = 0.1 1/s、x(0) = 1 の 1 状態のモデル。Rumoca v0.10.4 は CI の <code>rumoca</code> ジョブ（run 42466555449）と、手元（2026-12-16、掘り下げ L3-4）で動いた。ここに載せる数値は CI の記録で、手元の Decay も最大差 1.94e-7 で一致した。</p>
   </header>
 
   <section>
@@ -449,12 +449,12 @@ h2 { letter-spacing: 0; }
 
   <section>
     <p class="ve-label caps">結果の区分</p>
-    <h2>Rumoca の実行は CI だけ</h2>
+    <h2>Rumoca の実行は CI と手元</h2>
     <div class="ve-table"><table>
       <thead><tr><th>区分</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td>CI で実行</td><td>x(10)、最大差 1.94e-7、状態 1・パラメータ 1。run 42466555449（S025）</td></tr>
-        <tr><td>手元の Python</td><td>図と陽 Euler の線。Rumoca は動かさない</td></tr>
+        <tr><td>手元で実行</td><td>Rumoca v0.10.4（CI と同じ実行体、L3-4）。図と陽 Euler の線は手元の Python</td></tr>
         <tr><td>読んだだけ</td><td>README の開発状態とライセンス（Apache-2.0）</td></tr>
         <tr><td>未実行</td><td>MSL、FMU の書き出し、v0.11.1、OpenModelica との比較</td></tr>
       </tbody>
@@ -465,7 +465,7 @@ h2 { letter-spacing: 0; }
     <p class="ve-label caps">手描きの図</p>
     <h2>Decay.mo から最大差 1.94e-7 まで</h2>
     <figure id="fig-excalidraw">
-      <img class="diagram" src="ch27-rumoca-decay-diagram.svg" width="1008" height="528" alt="Decay.mo の der(x) = -k*x、k = 0.1 から、Rumoca v0.10.4 が compile で solve IR を、sim で CSV を作り、解析解 exp(-k t) と比べて最大差 1.94e-7 になる。CI で実行したのは x(10) と最大差、手元の Python は陽 Euler の線と図、未実行は MSL・FMU の書き出し・v0.11.0。">
+      <img class="diagram" src="ch27-rumoca-decay-diagram.svg" width="1008" height="528" alt="Decay.mo の der(x) = -k*x、k = 0.1 から、Rumoca v0.10.4 が compile で solve IR を、sim で CSV を作り、解析解 exp(-k t) と比べて最大差 1.94e-7 になる。CI で実行したのは x(10) と最大差、手元では Rumoca v0.10.4 と、Python の陽 Euler の線と図、未実行は MSL・FMU の書き出し・v0.11.0。">
       <figcaption><span class="fig-n">Fig. 2</span>Excalidraw の元ファイルは <code>ch27-rumoca-decay.excalidraw</code>。</figcaption>
     </figure>
   </section>
