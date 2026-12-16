@@ -141,7 +141,7 @@ def _(common, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    tout = mo.ui.slider(273.15, 283.15, step=1, value=278.15, label="外気温 (K)")
+    tout = mo.ui.slider(steps=[round(273.15 + _k, 2) for _k in range(11)], value=278.15, label="外気温 (K)")  # steps で渡す: step=1 だと動かした後に 278.15 へ戻れない
     qmax = mo.ui.slider(2500, 4000, step=250, value=3000, label="暖房の出力 (W)")
     mo.vstack([mo.md("## 対話: 外気温と暖房の出力を変える\n\n`fig_room_control.build` を再計算する（既定は 278.15 K と 3000 W で、本文の値）。"), mo.hstack([tout, qmax])])
     return qmax, tout

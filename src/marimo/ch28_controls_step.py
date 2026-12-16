@@ -161,14 +161,19 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(band, base, common, fig, kp, mo):
-    _out, _files = common.rebuild(fig, KP=float(kp.value), BAND=float(band.value))
+    # build() は呼ばない。build は既定の Kp 用の自己検査（Kp = 1.0 で出力が飽和して AssertionError）と、PI が目標に届かない Kp（0.5 以上）での書式（None）で止まる。
+    # 表の 4 値は、build と同じ関数（p_offset・simulate・metrics）で直接出す
+    with common.patched(fig, KP=float(kp.value), BAND=float(band.value)):
+        _offset = fig.p_offset(fig.KP)
+        _pi = fig.metrics(fig.simulate(fig.pid_control(fig.KP, fig.KI), fig.T0, fig.STEP_STOP), stop=fig.STEP_STOP)
+        _sw = fig.metrics(fig.simulate(fig.thermostat_control(), fig.T0, fig.STOP), stop=fig.STOP)["switches"]
     mo.md(f"""
     | | 本文の条件 | いまの設定 |
     | --- | --- | --- |
-    | P の偏差 K | {base['offset']} | {_out['offset']} |
-    | P の止まる点 °C | {base['p_final']} | {_out['p_final']} |
-    | PI のピーク °C | {base['pi_peak']} | {_out['pi_peak']} |
-    | サーモスタットの 24 h の切替 | {base['cm']['thermostat']['sw']} | {_out['cm']['thermostat']['sw']} |
+    | P の偏差 K | {base['offset']} | {_offset:.3f} |
+    | P の止まる点 °C | {base['p_final']} | {fig.R - _offset:.2f} |
+    | PI のピーク °C | {base['pi_peak']} | {_pi['peak']:.2f} |
+    | サーモスタットの 24 h の切替 | {base['cm']['thermostat']['sw']} | {_sw} |
 
     結果の区分: Python の計算（実行した）。模擬は陽 Euler、刻み 10 s で、実機の測定ではない。
     """)

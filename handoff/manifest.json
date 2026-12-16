@@ -1,6 +1,6 @@
 {
-  "git_base": "c9a7c00128251facb599a499a5da56e451212fcc",
-  "created_utc": "2026-12-16T20:15:59.396672+00:00",
+  "git_base": "5b9bb170132f1242cf35cd1b90da8a1e435b4d27",
+  "created_utc": "2026-12-16T21:31:36.878105+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -3789,8 +3789,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 153218,
-      "sha256": "1f56736f644a5f88378d936a1357d3e29c594ad0f9552ad46282c1e34361e673"
+      "size": 153955,
+      "sha256": "5300899697dd6b7d5052cf8adac5109a9b1e72dbe1b83116abd8346a882553bf"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -4029,8 +4029,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 119274,
-      "sha256": "74e7e0c38ca5df5e12cb1b1c1bcedf4c608df792c81e82ba7762d82fd809bfb9"
+      "size": 120288,
+      "sha256": "35eb99b9b5bb82de7c61b9882bcb18ed2586c3db4dd34624ce1b0c39643e944d"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5538,6 +5538,16 @@
       "sha256": "e0ed7b7443ed6e0dedb53da981daccde6eec1e8ee00d07efbdff1f64abfa3618"
     },
     {
+      "path": "doc/sessions/S154-marimo-chapters-browser-check/slides.html",
+      "size": 3758,
+      "sha256": "812b23a4e7e10b32689be5a873eac49656b358383b1802e559ee020c8ea31e18"
+    },
+    {
+      "path": "doc/sessions/S154-marimo-chapters-browser-check/\u89e3\u8aac\u66f8.md",
+      "size": 9785,
+      "sha256": "0474debc9536fd0f7e0e10ae9f47dc88291bb982e26d3a4842deb588bf7ba551"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6593,6 +6603,11 @@
       "sha256": "cbf39732d458d4a3899247c44c750317564eb4d23c47426e5b0334b4c68e58f8"
     },
     {
+      "path": "log/work/2026-12-17-s154-marimo-chapters-browser-check.md",
+      "size": 8605,
+      "sha256": "26e8eb6a8c24ee3f3c0477d0c45b1a869bc50a090d46318d07e74c533fef3994"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -6674,8 +6689,8 @@
     },
     {
       "path": "scripts/marimo_browser_check.py",
-      "size": 18119,
-      "sha256": "51eb7d20a6a8e0d75dc846f1d0555a155e6294b474dec7e9f2b52b9d9fdca68b"
+      "size": 21495,
+      "sha256": "f4f4c33cb9df5383b8cd7e4c45841969bcfa870ba94b68e04a50d1f0ac5c876b"
     },
     {
       "path": "scripts/marimo_check.sh",
@@ -8109,8 +8124,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 28811,
-      "sha256": "8cbfb2e7533f277b916201bc6133af4449767c9b7f1d4d599b3e6b4f39a27e76"
+      "size": 28947,
+      "sha256": "1e45168550177673e97973caf2931d835b859150139d0e3f215b226dbc6b787a"
     },
     {
       "path": "src/marimo/_common.py",
@@ -8174,8 +8189,8 @@
     },
     {
       "path": "src/marimo/ch10_room_control.py",
-      "size": 8820,
-      "sha256": "d4214ca6440d2a8d83c76c7c4f960aa896d0a200737f24592e9e04edbb870da2"
+      "size": 8922,
+      "sha256": "dc897564bb6117fda154f578331b30b4e46709f285d2bd746bf9232a832b4154"
     },
     {
       "path": "src/marimo/ch11_pipe_heat_transport.py",
@@ -8194,8 +8209,8 @@
     },
     {
       "path": "src/marimo/ch14_rankine_balance.py",
-      "size": 8556,
-      "sha256": "c2e6bcc040453d34b8a8de6bc29a419024e80031fd7c8bcf2354b37708b2cfe3"
+      "size": 8832,
+      "sha256": "cbd58248487f7b739e6e471ab00579b81846f2c83d6f084b8d4e8caa62f83551"
     },
     {
       "path": "src/marimo/ch15_heat_pump_cop.py",
@@ -8264,8 +8279,8 @@
     },
     {
       "path": "src/marimo/ch28_controls_step.py",
-      "size": 8521,
-      "sha256": "d694eba870edcc324f0c003708a6ab160bc0374be280f59ac97d742d575b6e7e"
+      "size": 9064,
+      "sha256": "2f6fbf2c981e509e2a5e19ade3233423c54284a68c42059d63b1d32f043d8ac6"
     },
     {
       "path": "src/marimo/ch29_register_encoding.py",
@@ -8274,8 +8289,8 @@
     },
     {
       "path": "src/marimo/ch30_priority_array.py",
-      "size": 9803,
-      "sha256": "48a9843c6cf875912ca42e900184e53d34171a6a8400cec0c522a06ae873f748"
+      "size": 9830,
+      "sha256": "919182e335820a8e753e12d2e78defac23876a168acf76b26702ec0cdbcf439b"
     },
     {
       "path": "src/marimo/ch31_dpt9_quantization.py",
@@ -8379,8 +8394,8 @@
     },
     {
       "path": "tests/marimo_strict.py",
-      "size": 4033,
-      "sha256": "a01e4756b8245720e7808b08589675f2c63c7f9144b3209495bf49ee46acbecd"
+      "size": 8461,
+      "sha256": "468225d7b68b3191c109fe20ed686df1d634510e97707650ebdcab9fd26ba8e3"
     },
     {
       "path": "tests/test_adapter_acceptance.py",

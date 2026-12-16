@@ -159,7 +159,10 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(base, common, fig, h4, m_ext, mo):
-    _out, _files = common.rebuild(fig, H4=float(h4.value), M_EXT=float(m_ext.value))
+    try:
+        _out, _files = common.rebuild(fig, H4=float(h4.value), M_EXT=float(m_ext.value))
+    except ZeroDivisionError:
+        mo.stop(True, mo.md("抽気が 0 kg/s のときは、建物へ渡す熱も出力の減りも 0 で、図のモジュールが出す比（建物の熱 ÷ 出力の減り）が 0 ÷ 0 になる。0.1 kg/s 以上を選ぶ。"))
     mo.vstack([
         mo.md(f"""
         | | 熱効率 % | タービン kW | ボイラ kW | 復水器 kW | 抽気で建物へ kW | 抽気で出力が減る kW |
