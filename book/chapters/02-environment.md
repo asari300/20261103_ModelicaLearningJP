@@ -3,7 +3,7 @@
 ## 学習目標・前提・時間
 
 - この教材を手元で動かすのに要るもの（Python の `.venv`、mise、任意で OpenModelica）を、設定ファイルから挙げられる。
-- CI の 14 ジョブを、手元にタスクがあるものと、手元に入れないものに分けられる。
+- CI の 15 ジョブを、手元にタスクがあるものと、手元に入れないものに分けられる。
 - 結果を「実行した」「合成 fixture」「loopback」「未実行」に分けて書ける。
 
 前提は [01](01-learning-path.md) です。時間は 30 分。次は [03](03-language.md) です。
@@ -50,30 +50,30 @@ Python の依存は 4 つの要求ファイルに分かれ、`==` で固定し�
 | `requirements-fmi.txt` | 19 | FMPy 0.3.26 |
 | `requirements-marimo.txt` | 24 | marimo 0.26.0 |
 
-## 数値例 2: CI の 14 ジョブと手元の対応
+## 数値例 2: CI の 15 ジョブと手元の対応
 
-`ci.yml` のジョブは 14 で、4 つに分けます。
+`ci.yml` のジョブは 15 で、4 つに分けます。
 
 | 分け方 | ジョブ | 数 |
 | --- | --- | --- |
-| 対応するタスクがある | core・lang・rust・fmi・browser・marimo | 6 |
+| 対応するタスクがある | core・lang・rust・fmi・browser・marimo・site | 7 |
 | 別の `.venv` で動かせる | protocols | 1 |
 | 外部の道具を別に入れる | openmodelica・buildings・ibpsa-aixlib・rumoca | 4 |
 | 手元に入れない | precice・precice-openfoam・openfoam | 3 |
 
-タスクは 11 あります。CI と対応する 6 つは `check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check` で、残りは `setup`・`docs:check` と、図解を作る `explainers:build`・`explainers:check`・`explainers:excalidraw` です。範囲は同じとは限りません。`check` は `core` の一部で、`rust:test` は `rust` の 5 step のうち 3 で、実 FMU の 2 step は `fmi:test` が回します。
+タスクは 13 あります。CI と対応する 7 つは `check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`marimo:check`・`site:check` で、残りは `setup`・`docs:check`、図解を作る `explainers:build`・`explainers:check`・`explainers:excalidraw`、サイトを作る `site:build` です。範囲は同じとは限りません。`check` は `core` の一部で、`rust:test` は `rust` の 5 step のうち 3 で、実 FMU の 2 step は `fmi:test` が回します。
 
 ## 構成図
 
 ```mermaid
 flowchart LR
-  T[mise.toml: 道具 9・タスク 11] --> L[mise.lock: 版を固定]
-  T --> R[mise run: CI に対応する 6 タスク]
-  R --> C[CI の 14 ジョブのうち 6]
+  T[mise.toml: 道具 9・タスク 13] --> L[mise.lock: 版を固定]
+  T --> R[mise run: CI に対応する 7 タスク]
+  R --> C[CI の 15 ジョブのうち 7]
   X[OpenModelica・OpenFOAM・preCICE] -.->|CI だけ| J[CI の残り 8 ジョブ]
 ```
 
-実線は手元で動かせるもの、点線は手元に入れない道具です。手元にタスクがあるのは 6 ジョブで、残りの 8 ジョブは外部の道具の有無で分かれます。
+実線は手元で動かせるもの、点線は手元に入れない道具です。手元にタスクがあるのは 7 ジョブで、残りの 8 ジョブは外部の道具の有無で分かれます。
 
 ## 実行
 
@@ -91,9 +91,9 @@ command -v omc
 
 | 確かめること | 期待 | 区分 |
 | --- | --- | --- |
-| 1 本目の出力 | 道具 9・lock 9（10 項）・タスク 11、ジョブ 14 は 6・1・4・3 | 手元で実行（Python、試験） |
+| 1 本目の出力 | 道具 9・lock 9（10 項）・タスク 13、ジョブ 15 は 7・1・4・3 | 手元で実行（Python、試験） |
 | 3 本目 | パスなら導入済み、空なら未導入 | 読み手の機械で決まる |
-| 13 ジョブの成功 | CI の記録（2026-12-02、run 46897821491、S081 の作業記録より。`ibpsa-aixlib` を足す前の 13 ジョブ。14 ジョブ全部の成功は run 47007480352（2026-12-03）と、最新は run 48414584544（2026-12-09）で確かめた） | CI の記録 |
+| 13 ジョブの成功 | CI の記録（2026-12-02、run 46897821491、S081 の作業記録より。`ibpsa-aixlib` を足す前の 13 ジョブ。14 ジョブ全部の成功は run 47007480352（2026-12-03）と、最新は run 48414584544（2026-12-09）で確かめた。`site` を足した 15 ジョブの結果は S120 の作業記録に書く） | CI の記録 |
 
 ## OpenModelica と notebook の入れ方
 
@@ -121,7 +121,7 @@ OpenModelica は公式の手順で入れます [222]。Linux（Debian・Ubuntu�
 ## まとめと次の章
 
 - 手元で動かすのは `.venv`・mise・任意の OpenModelica で、版は `mise.toml` と `mise.lock` が決めます。
-- CI の 14 ジョブのうち 6 は対応するタスクが手元にあり、4 は外部の道具が要り、3 は手元に入れません。
+- CI の 15 ジョブのうち 7 は対応するタスクが手元にあり、4 は外部の道具が要り、3 は手元に入れません。
 - 結果は「実行した」「合成 fixture」「loopback」「未実行」に分けて書きます。
 
 次は [03](03-language.md) です。
