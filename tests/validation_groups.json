@@ -65,5 +65,8 @@
   "lang": [
     "test_lang_examples.py",
     "test_lang_fmu.py"
+  ],
+  "site": [
+    "test_site_build.py"
   ]
 }

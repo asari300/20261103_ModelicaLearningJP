@@ -25,6 +25,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | 場所 | 中身 |
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
+| `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
@@ -52,6 +53,7 @@ mise run check                        # core の試験・リポジトリの静�
 | `mise run docs:check` | セッションのスライドとリンクの検査、Playwrightでの表示 |
 | `mise run browser:test` | スライドの UI の試験（Chromium、Python 3.12 の `.venv-browser`。CI の `browser` ジョブと同じ） |
 | `mise run marimo:check` | `src/marimo` のノートブックを `marimo check` にかけ、スクリプトとして実行する（Python 3.12 の `.venv-marimo`。CI の `marimo` ジョブと同じ。omc は動かさない） |
+| `mise run site:build` / `site:check` | `site/`（Astro の静的サイト）を `npm ci` で入れて `site/dist` に作り（`site:build`）、36章・H1・内部リンク・外部の読み込み 0 を検査する（`site:check`。CI の `site` ジョブと同じ。公開はしない。S120） |
 | `mise run explainers:build` | `book/figures/explainers/*.src.html` を Node のレンダラで `*.html` に作り直す。外部への通信なし |
 | `mise run explainers:check` | 図解を作り直して描画を検査し（Chromium、playwright-core）、コミット済みの HTML とバイト照合する。手元だけで CI には無い |
 | `mise run explainers:excalidraw` | `*.excalidraw` を SVG に書き出す（`.venv-browser` の Playwright。手元の作業時だけ esm.sh へ通信する） |
@@ -71,7 +73,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 ## CI（GitHub Actions）
 
-`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。14ジョブ（S053 で `marimo` を、S107 で `ibpsa-aixlib` を足した。14ジョブすべて成功を確かめた最新の run は 48414584544（main 99fec15、S116 のマージ、2026-12-09 21:55 UTC。`ibpsa-aixlib` は IBPSA・AixLib・Chemical・PowerSystems の例を実行して成功）で、最初の 14/14 成功は run 47007480352（main f9d8fc2、S107 のマージ、2026-12-03。IBPSA・AixLib の例）。その後の run 48416949005（main 69c378a、S117 のマージ、2026-12-09 22:08 UTC 開始）は、`precice` ジョブが GitHub の課金側の理由（支払いの失敗か支出上限）で開始されず failure で、ほかの 13 ジョブは成功した。この run の `ibpsa-aixlib` は 1 分 25 秒で、IBPSA 343 式、AixLib 816、Chemical 264、PowerSystems 208、OMChemSim 347、VirtualFCS 253 の各例の検査（`equations_variables`）と物理の照合がすべて通った）。以下の 13ジョブの記録は S107 の前のもの。13ジョブすべて成功を確かめた最新の run は 46907461132（main e217ff0、S083 のマージ、2026-12-02。13/13 成功）で、その前は run 46904892717（main 09010c1、S082 のマージ、13/13 成功）。12ジョブのときに全ジョブ成功を確かめた最後の run は 44459563568（main e3d7e9e、S045 のマージ、2026-11-19。1 回目の試行で 12ジョブすべて成功。この run では `openfoam` と `precice` で 1 回目の取得が時間切れになり、S043 の apt のミラーの切り替えが実際に動いて 2 回目で通った）。その前の run 44458511976（main 222c1d4、S044 のマージ）も 1 回目の試行で 12ジョブすべて成功した。同じ日の先の 4 回の run は、取得に関わる止まりで全ジョブ成功にならなかった: 44449999172（S030、10ジョブ成功、`openfoam` と `precice` がインストールで止まり取り消し）、44451724135（S031〜S037、11ジョブ成功、`precice` が apt の取得の停止で cancelled）、44454478529（S041、11ジョブ成功、`openfoam` が遅い Ubuntu のミラーで時間切れ）、44457222808（S042・S043、2 回の試行とも 11ジョブ成功、`precice-openfoam` が `dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り failure。原因【未確認】）。確かめられていないこと: S044 の取り直し・HTML の診断の出力（HTML が返らなかった）。S043 のミラーの切り替えは run 44459563568 で動いた（run 44458511976 では速いミラーでやり直しが起きなかった）。その前の全ジョブ成功は run 42474954787（main、S029、2026-11-08）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
+`.github/workflows/ci.yml`。`main` への push と手動実行で回る（PRは使わない）。15ジョブ（S053 で `marimo` を、S107 で `ibpsa-aixlib` を、S120 で `site` を足した。`site` を足す前の 14ジョブすべて成功を確かめた最新の run は 48414584544（main 99fec15、S116 のマージ、2026-12-09 21:55 UTC。`ibpsa-aixlib` は IBPSA・AixLib・Chemical・PowerSystems の例を実行して成功）で、最初の 14/14 成功は run 47007480352（main f9d8fc2、S107 のマージ、2026-12-03。IBPSA・AixLib の例）。その後の run 48416949005（main 69c378a、S117 のマージ、2026-12-09 22:08 UTC 開始）は、`precice` ジョブが GitHub の課金側の理由（支払いの失敗か支出上限）で開始されず failure で、ほかの 13 ジョブは成功した。この run の `ibpsa-aixlib` は 1 分 25 秒で、IBPSA 343 式、AixLib 816、Chemical 264、PowerSystems 208、OMChemSim 347、VirtualFCS 253 の各例の検査（`equations_variables`）と物理の照合がすべて通った）。以下の 13ジョブの記録は S107 の前のもの。13ジョブすべて成功を確かめた最新の run は 46907461132（main e217ff0、S083 のマージ、2026-12-02。13/13 成功）で、その前は run 46904892717（main 09010c1、S082 のマージ、13/13 成功）。12ジョブのときに全ジョブ成功を確かめた最後の run は 44459563568（main e3d7e9e、S045 のマージ、2026-11-19。1 回目の試行で 12ジョブすべて成功。この run では `openfoam` と `precice` で 1 回目の取得が時間切れになり、S043 の apt のミラーの切り替えが実際に動いて 2 回目で通った）。その前の run 44458511976（main 222c1d4、S044 のマージ）も 1 回目の試行で 12ジョブすべて成功した。同じ日の先の 4 回の run は、取得に関わる止まりで全ジョブ成功にならなかった: 44449999172（S030、10ジョブ成功、`openfoam` と `precice` がインストールで止まり取り消し）、44451724135（S031〜S037、11ジョブ成功、`precice` が apt の取得の停止で cancelled）、44454478529（S041、11ジョブ成功、`openfoam` が遅い Ubuntu のミラーで時間切れ）、44457222808（S042・S043、2 回の試行とも 11ジョブ成功、`precice-openfoam` が `dl.openfoam.com` のスクリプトの取得で HTTP 200 の HTML を受け取り failure。原因【未確認】）。確かめられていないこと: S044 の取り直し・HTML の診断の出力（HTML が返らなかった）。S043 のミラーの切り替えは run 44459563568 で動いた（run 44458511976 では速いミラーでやり直しが起きなかった）。その前の全ジョブ成功は run 42474954787（main、S029、2026-11-08）。その前の確認は run 42466555449（feature/s025、12ジョブすべて成功、2026-11-08。1 回目の試行は github.com の 504 で fmi と precice が落ち、`gh run rerun --failed` の 2 回目で全成功）。それまでの10ジョブは run 42465100400（feature/s020）、9ジョブは run 42462334376（feature/s021）、8ジョブは run 42459071712（feature/s012）、7ジョブは run 42458773915（main a7f5f05）。
 
 | ジョブ | 内容 |
 | --- | --- |
@@ -89,6 +91,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `rumoca` | Rumoca v0.10.4 の CLI（Linux x86_64、SHA-256 固定）で `Decay.mo` を solve IR にして解き、解析解と比べる（S025、`src/Modelica/rumoca/`） |
 | `browser` | スライドの UI（`tests/browser_ui.py`、Playwright 1.64.1 の Chromium、Noto CJK）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文 |
 | `marimo` | `src/marimo/` の章ごとのノートブックを `marimo check` にかけ、スクリプトとして実行する（S053。omc は動かさない）。`openmodelica` ジョブの最後の step が、同じノートブックの omc のセルを動かして記録した値と照合する |
+| `site` | `site/`（Astro）を `npm ci` で入れて `book/` の Markdown から静的サイトを作り、36章のページ・H1・内部リンク切れ 0・外部の読み込み 0・絶対パスなしを検査する（S120。Node は `mise.toml` の版。公開・deploy・artifact はしない） |
 
 ブラウザの試験（Playwright、7件）は `browser` ジョブ（S021）。
 

@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--ssp', action='store_true', help='require cached SSP reference FMU (XSD checked separately)')
     parser.add_argument('--protocols', action='store_true', help='require .venv-protocols (BACpypes3, XKNX) for UDP loopback')
     parser.add_argument('--browser', action='store_true', help='require Playwright and Chromium')
+    parser.add_argument('--site', action='store_true', help='require site/dist (mise run site:build) for the Astro site checks')
     parser.add_argument('--lang', action='store_true', help='require the mise tools for src/{Julia,Zig,Go,Elixir,Gleam}')
     args = parser.parse_args()
     directory = Path(os.environ.get('TESTS_DIR', ROOT / 'tests')).resolve()
@@ -33,8 +34,9 @@ def main():
         groups = json.loads((directory / 'validation_groups.json').read_text())
         if isinstance(groups, dict):
             groups.setdefault('lang', [])  # optional group (S007)
-        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp', 'protocols', 'lang'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
-            raise ValueError('expected core, fmi, ssp, protocols and optional lang lists')
+            groups.setdefault('site', [])  # optional group (S120)
+        if not isinstance(groups, dict) or set(groups) != {'core', 'fmi', 'ssp', 'protocols', 'lang', 'site'} or any(not isinstance(v, list) or any(not isinstance(n, str) for n in v) for v in groups.values()):
+            raise ValueError('expected core, fmi, ssp, protocols and optional lang and site lists')
         names = [name for group in groups.values() for name in group]
         actual = {p.name for p in directory.glob('test_*.py')}
         if len(names) != len(set(names)):
@@ -64,6 +66,10 @@ def main():
         ok = run_suite('LANG', suite('lang')) and ok
     else:
         print('LANG: NOT RUN (optional; use --lang)')
+    if args.site:
+        ok = run_suite('SITE', suite('site')) and ok
+    else:
+        print('SITE: NOT RUN (optional; use --site after mise run site:build)')
     if args.browser:
         ok = run_suite('BROWSER', loader.discover(str(directory), pattern='browser_ui.py')) and ok
     else:

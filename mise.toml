@@ -82,3 +82,16 @@ run = "sh scripts/explainers.sh check"
 [tasks."explainers:excalidraw"]
 description = "book/figures/explainers/*.excalidraw を SVG に書き出す。.venv-browser の Playwright で @excalidraw/excalidraw@0.18.1 を esm.sh から取得する（手元の作業時だけの通信、S054）"
 run = "for f in book/figures/explainers/*.excalidraw; do .venv-browser/bin/python scripts/render_excalidraw.py \"$f\"; done"
+
+[tasks."site:build"]
+description = "site/（Astro）を npm ci で入れて、book/ の Markdown から静的サイトを site/dist に作る。公開はしない。telemetry は切る（S120）"
+env = { ASTRO_TELEMETRY_DISABLED = "1" }
+run = [
+  "npm ci --prefix site --ignore-scripts --no-audit --no-fund",
+  "npm run build --prefix site",
+]
+
+[tasks."site:check"]
+description = "site:build の後に、ビルド結果を検査する（36 章、H1、内部リンク切れ 0、外部の読み込み 0、絶対パスなし。CI の site ジョブと同じ。S120）"
+depends = ["site:build"]
+run = "python3 -m unittest -v tests/test_site_build.py"
