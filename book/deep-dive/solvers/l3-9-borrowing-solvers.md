@@ -128,7 +128,7 @@ python3 -m unittest tests/test_solver_borrow_results.py
 
 - 前のページ: [L3-8](l3-8-solver-in-other-cae.md)、[L3-7](l3-7-master-algorithm.md)
 - 関連: [L2-5](l2-5-implicit-newton.md)（ヤコビアン）、[L2-6](l2-6-dae-math.md)（DAE）、[L1-7](l1-7-dae-events.md)（イベント）
-- 準備中: L3-3（[入口の一覧](index.md)）
+- ツール別: [L3-3](l3-3-libraries.md)
 
 ## 出典
 
