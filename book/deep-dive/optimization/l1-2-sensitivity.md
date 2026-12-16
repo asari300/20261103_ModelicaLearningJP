@@ -108,6 +108,7 @@ OpenModelica の手引きは、感度を IDA（SUNDIALS の積分器）の前進
 
 - 前のページ: [L1-1 パラメータスイープと実験計画](l1-1-sweep-and-doe.md)
 - 次のページ: [L1-3 パラメータ推定（同定）の入口](l1-3-identification.md)
+- 関連: [L1-8](l1-8-monte-carlo.md)（入力の不確かさを乱数で振る）
 - 準備中: L2-3「前進感度と随伴法」、L2-4「Sobol 指数の分散分解」、L3-3「OpenModelica の前進感度」（実行して確かめる）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
