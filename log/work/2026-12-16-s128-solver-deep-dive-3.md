@@ -25,7 +25,7 @@
 - ページ 4: `l1-6-step-control.md`、`l1-7-dae-events.md`、`l2-4-multistep.md`、`l2-5-implicit-newton.md`。表は `fig_solvers.py` の行の関数から生成した（数字がコードの出力と同じになる）。`index.md` の 4 行を「あり」に、「知りたいことから降りる」の表に 2 行足し 2 行を直した。既存 7 ページ（L1-2〜L1-5、L2-1〜L2-3）の「もっと深く」の節だけにリンクを足した。
 - コード: `src/Python/solvers/{control,events,multistep,implicit}.py`（新）、`src/Python/figures/fig_solvers.py`（CHAPTERS 4 つ、4 つの部、行の関数、CLAIMS）。`data/solvers/` に CSV 21・SVG 4 を追加。既存の CSV・SVG は不変。
 - 試験: `tests/test_solver_experiments.py` に 4 クラス（刻み制御・イベントと代数ループ・多段法・陰解法の中身）を足し、既存の 2 つの試験の対象を広げた。`tests/test_deep_dive_shape.py` のページの存在を 12 ページに。新しい試験ファイルは無い（登録済み）。
-- 出典: `book/references.md` と `doc/research/sources-book.json` に [359]〜[367]（9 件、すべて本文）。件数の表: 本文 122 → 131、合計 235 → 244、番号のある出典 233 → 242。欠番の行に [354]〜[358]・[368] 以降を反映。用語集に 6 項（S128 の節）。
+- 出典: `book/references.md` と `doc/research/sources-book.json` に [359]〜[367]（9 件、すべて本文）。件数の表（main の S126・S130 の取り込み後に数え直した）: 本文 125 → 134、一部 14、要旨 96、未取得 1、不明 4、合計 240 → 249、番号のある出典 238 → 247。欠番の行は [327]・[329]・[343]〜[349]・[368] 以降。用語集に 6 項（S128 の節）。
 
 ## 検証
 
@@ -37,11 +37,16 @@
 - 陰解法: 演算回数の閉じた式は、`n` = 8・16・32・64 で数えた値と一致。n = 1000 は式だけ（密 333333000、三重対角 1998）。Newton 5 反復・LU 5 回、簡易 Newton 37 反復・LU 1 回、差分 Jacobian の相対差 1.04e-8（評価 20 回、色分けで 3 回）。目標誤差 1e-3 の演算回数は n = 20 で RK4 9120、BDF2（密）11560、BDF2（三重対角）2212、n = 100 で 1040400、793800、11172。
 - `build_figures.py --check`: 26 modules, 196 files, 0 differences, 0 errors。
 - `tests/test_solver_experiments.py`: 60 件 OK。`tests/test_deep_dive_shape.py`・`tests/test_references_status.py`・`tests/test_book_figures.py`: OK。
-- `scripts/validate_all.py`（core）: PASS=451 FAIL=0 SKIP=0。
+- `scripts/validate_all.py`（core）: PASS=455 FAIL=0 SKIP=0（main の d7a8e51 を取り込んだ後）。`--site`: 14 件 PASS。`mise run site:check`: 14 件 OK。
 - `python3 -I .claude/skills/session-docs/check_docs.py`: 切れ 0 件。
 - `scripts/validate_repository.py`: 0 validation errors（`doc/sessions/README.md` の行を足した後）。
 - `scripts/build_slides.py`: 36 章 489 スライド、追跡ファイルの差分なし。
 - CI の結果: 【親が記入】
+
+## main の取り込み
+
+- `git merge main`（d7a8e51）で衝突したのは `book/references.md`・`doc/research/sources-book.json`・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`handoff/manifest.json`。references は main 側を土台に S128 の分を足して数え直し、sources-book.json は main を土台に id で [359]〜[367] を足し、plan と README は S 番号順に両方残し、manifest は main 側を採って最後に作り直した。
+- L2-4 の字数を 4085 → 3985 に詰めた（出典・数値・表は変えず、地の文の重複を削った）。
 
 ## 残したこと
 
