@@ -27,6 +27,8 @@
 | OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
 | FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 | Rumoca では何を選べるか | [L3-4](l3-4-rumoca-solvers.md) |
+| Dymola・Wolfram・Modelon・MapleSim・Simulink は、どんなソルバーを挙げているか（公式の公開文書だけ。未実行） | [L3-2](l3-2-other-tools.md) |
+| SUNDIALS・SciPy・Julia・Fortran のコードは、いまのツールのどこにあるか | [L3-3](l3-3-libraries.md) |
 | ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
 | FMU をつなぐ側は何をするか。連成の刻みを大きくすると、なぜ発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
 | CFD・構造・回路・建物のエネルギー計算で、「ソルバー」は何を指すか。OpenFOAM の `ddtSchemes` と `solvers` | [L3-8](l3-8-solver-in-other-cae.md) |
@@ -66,8 +68,8 @@
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
 | L3-1 | [OpenModelica のソルバー](l3-1-openmodelica-solvers.md) | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | あり |
-| L3-2 | 他の Modelica ツールと商用ツール | 公式の言い方だけを並べる | 準備中 |
-| L3-3 | Python・Julia・C/Fortran のライブラリ | SciPy、SUNDIALS、ODEPACK、DifferentialEquations.jl | 準備中 |
+| L3-2 | [ほかのツールのソルバー](l3-2-other-tools.md) | Dymola・Wolfram・Modelon・MapleSim・Simulink の公式の言い方だけを並べる | あり |
+| L3-3 | [ライブラリのソルバー](l3-3-libraries.md) | SUNDIALS、SciPy、Julia、ODEPACK などの Fortran と、自作の実装との対応 | あり |
 | L3-4 | [Rumoca のソルバー](l3-4-rumoca-solvers.md) | `auto`・`bdf`・`rk-like`、`--dt` の意味、許容誤差、イベントと DAE | あり |
 | L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
 | L3-6 | [他の FMU 形式とソルバー](l3-6-other-fmu-types.md) | ME は取り込み側が積分、FMI 3.0 の CS の追加、SE とスケジューラ | あり |

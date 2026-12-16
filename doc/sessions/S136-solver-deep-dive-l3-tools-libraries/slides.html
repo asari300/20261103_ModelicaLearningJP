@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S136 ソルバーの掘り下げ資料 L3-2・L3-3 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S136 ソルバーの掘り下げ資料 L3-2・L3-3">
+
+<section class="slide" id="S01">
+  <span class="tag">S136 · 2026-12-17 · ソルバーの教材</span>
+  <h1>ほかのツールと、ライブラリのソルバー</h1>
+  <p class="lead">L3-2「ほかのツールのソルバー（商用を含む）」と L3-3「ライブラリのソルバー」を足した</p>
+  <div class="big">表は<b>公式の公開文書</b>の記述だけ。商用ツールとライブラリは<b>未実行</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>Dymola の文書・Wolfram・Modelon Impact・MapleSim・Simulink／Simscape が挙げるソルバーを、名前・種類・既定・助言で並べる（L3-2）</li>
+    <li>SUNDIALS・SciPy・Julia・古典の Fortran と、いまのツールの中の系譜を並べる（L3-3）</li>
+    <li>この教材の自作の実装と名前の対応を表にして、L2 の実験の数字へつなぐ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>商用ツール</td><td>公式の公開文書だけ。実行しない</td><td>ライセンスがなく、優劣を書かない約束</td></tr>
+    <tr><td>取得状態</td><td>表の各行に出典の番号と（本文）などを付ける</td><td>試験が台帳と突き合わせる</td></tr>
+    <tr><td>SciPy・Julia</td><td>入れない。未実行</td><td>依存を足さない判断が出ていない</td></tr>
+    <tr><td>入れなかったもの</td><td>SimulationX・Amesim・Hairer の原本</td><td>公開文書なし、または 403</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>情報の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">公式の公開文書（curl）</text>
+    <line class="svg-line" x1="250" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">表の行＋出典と状態</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">試験が台帳と照合</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">結果</span>
+  <h1>表に入れたもの</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L3-2</td><td>Dymosim（出どころ未確認）・Wolfram・Modelon Impact・MapleSim・Simulink／Simscape／MATLAB の本文を取得</td></tr>
+    <tr><td>L3-3</td><td>SUNDIALS 3・SciPy 6・Julia 9・Fortran 4 行と、系譜 7 行、自作との対応 5 行</td></tr>
+    <tr><td>出典</td><td>[460]〜[476] の 17 件。本文 16、未取得 1（Hairer の原本、403）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_solver_tools_libraries
+python3 scripts/validate_repository.py
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">627</span><span class="l">core PASS（SKIP 0）</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

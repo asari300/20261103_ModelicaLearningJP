@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[354] 以降（掘り下げ資料の [309]〜[314] は S123、[315]〜[326]・[328] は S125、[330]〜[342] は S127 が足した）。[29]（Reference FMUs README）はどの章も引かない。",
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[354] 以降（掘り下げ資料の [309]〜[314] は S123、[315]〜[326]・[328] は S125、[330]〜[342] は S127 が足した）。[29]（Reference FMUs README）はどの章も引かない。 S136 で、掘り下げ資料の [460]〜[476] を足した（[460]〜[463] は 2026-12-16、[464]〜[476] は 2026-12-17 に取得。[476] は 403 で未取得）。",
   "read_level_legend": {
     "body": {
       "label": "本文",
@@ -7882,6 +7882,364 @@
       "evidence": "境界値問題の多重射撃の教科書として挙げる（L2-7）。内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 460,
+      "title": "Dymosim Integrators",
+      "url": "https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻み 12 個・固定刻み 4 個の表（次数、剛い系、A 安定、根探索、方法）と、イベントの数と剛さによる助言。ページは Dymola の名も版も書かず、メタ情報は Copyright 2005。Dymola の公式マニュアルの写しかは未確認。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 461,
+      "title": "Wolfram System Modeler: Experiment Settings",
+      "url": "https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Simulation Center の 5 つのソルバー（DASSL・CVODES・Explicit Euler・Heun・RK4）、許容誤差の目安、区間数の既定 2000、固定刻みの Accurate event detection。版の表示なし。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 462,
+      "title": "Wolfram: SystemModelSimulate",
+      "url": "https://reference.wolfram.com/language/ref/SystemModelSimulate.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Method の名前（DASSL・CVODES・Euler・Heun・RungeKutta）、Tolerance の既定 10^-6、StepSize の既定 10^-3、Method の既定は Automatic。2018 年（11.3）導入、2022 年（13.2）更新。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 463,
+      "title": "Modelon Impact: Dynamic settings",
+      "url": "https://help.modelon.com/latest/articles/how_to_dynamic_settings/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "solver の値 7 つと推奨 CVODE、CVODE の rtol・atol・maxord・discr・iter の既定、ExplicitEuler の h、with_jacobian。Help Center v10.27.0。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 464,
+      "title": "MapleSim: Simulation Settings",
+      "url": "https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻み 3（CK45・RKF45・Rosenbrock）・固定刻み 5 のソルバー、許容誤差の既定 1e-5、刻み幅の既定 0.0010。版の表示なし（ページの著作権表示は 2026）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 465,
+      "title": "Simulink: Compare Solvers",
+      "url": "https://www.mathworks.com/help/simulink/ug/compare-solvers.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ode113（陽・多段、1〜13 次）と ode15s（陰・多段、1〜5 次）。固定刻みと可変刻み、陽と陰の説明。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 466,
+      "title": "Simulink: Solver Pane",
+      "url": "https://www.mathworks.com/help/simulink/gui/solver.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻みの solver の一覧（auto が既定、ode45・ode23・ode113・ode15s・ode23s・ode23t・ode23tb・daessc）と各方法の説明。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 467,
+      "title": "Simscape: Making Optimal Solver Choices for Physical Simulation",
+      "url": "https://www.mathworks.com/help/physmod/simscape/ug/making-optimal-solver-choices-for-physical-simulation.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "デスクトップでは可変刻み、auto が daessc を選ぶ条件（R2021a 以降）、ode15s と ode23t の特徴、固定刻みはローカルソルバー。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 468,
+      "title": "SUNDIALS v7.9.0: IDA Introduction（Introduction.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "IDA は DASPK に基づき、Fortran でなく ANSI C で書いた。Newton と直接法、Inexact Newton と Krylov を選べる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 469,
+      "title": "SUNDIALS v7.9.0: ARKODE Introduction（Introduction.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時間積分モジュールは ARKStep・ERKStep・SPRKStep・MRIStep の 4 つ。内蔵の表は陽が 2〜9 次、陰が 2〜5 次、ImEx が 2〜5 次。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 470,
+      "title": "PyPI: scipy の JSON",
+      "url": "https://pypi.org/pypi/scipy/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最新の版が 1.18.1。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 471,
+      "title": "DifferentialEquations.jl: ODE Solvers",
+      "url": "https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "推奨の方法（AutoTsit5(Rosenbrock23())、Tsit5、Vern9、Rosenbrock23・TRBDF2、Rodas5P、radau、QNDF・FBDF、IDA・DFBDF）、ODEInterfaceDiffEq の Hairer・Wanner の Fortran。DifferentialEquations.jl v8 / OrdinaryDiffEq v7、ページの生成日 2026-06-24。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 472,
+      "title": "DifferentialEquations.jl: Common Solver Options",
+      "url": "https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "abstol の既定 1e-6、reltol の既定 1e-3（決定論的な方程式）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 473,
+      "title": "LLNL: ODEPACK",
+      "url": "https://computing.llnl.gov/projects/odepack",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "9 つのソルバー（LSODE と 8 つの変種）、LSODE は Adams（非剛性）と BDF（剛性）、public domain。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 474,
+      "title": "netlib: ode/ の目録",
+      "url": "https://www.netlib.org/ode/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "daskr（根探索つき DAE ソルバー、BDF と Krylov）、daspk・ddassl は superseded by daskr.tgz の注記。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 475,
+      "title": "Assimulo の README",
+      "url": "https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SUNDIALS の CVode・IDA を包み、Hairer の Radau5・Rodas・Dopri5 も使えると書く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 476,
+      "title": "Hairer のソフトのページ（unige.ch）",
+      "url": "https://www.unige.ch/~hairer/software.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl` で取得を試みたが HTTP 403 で本文は取れなかった。回避していない（S119 も 403）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RADAU5・DOPRI5・DOP853・RODAS・SEULEX の原本のページ。本文は読めていない。",
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-17",
+      "read_level_detail": "HTTP 403",
+      "read_level_note": "S136 で取得を試みた"
     }
   ],
   "existing_numbers_rechecked": [

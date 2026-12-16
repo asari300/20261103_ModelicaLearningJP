@@ -183,7 +183,7 @@ python3 -m unittest tests/test_solver_om_results.py
 - 前のページ: [L2-5 陰解法の中身](l2-5-implicit-newton.md)、[L2-4 多段法](l2-4-multistep.md)
 - 次のページ: [L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)
 - 別のツール: [L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
-- 参照: [L2-7](l2-7-not-recommended.md)。準備中: L3-2（他の Modelica ツール）
+- [L2-7](l2-7-not-recommended.md) [L3-2](l3-2-other-tools.md)
 
 ## 出典
 

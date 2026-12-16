@@ -132,6 +132,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 - 前のページ: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L2-5 陰的ソルバーとニュートン法](l2-5-implicit-newton.md)
 - 次のページ: [L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)
+- 他のツール: [L3-2](l3-2-other-tools.md)
 
 ## 出典
 

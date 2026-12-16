@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 198 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 214 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 19 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 144 | 1 |
-| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
+| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 366 | 27 |
+| 合計 | | 383 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 364 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 381 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]・[540]〜[559]・[570]〜[584]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[476]・[500]〜[505]・[540]〜[559]・[570]〜[584]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[477]〜[499]・[506]〜[519]・[534]〜[539]・[560]〜[569]・[585] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -409,6 +409,28 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [503] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Optimization（開発版との差。掘り下げ最適化 L3-4） 〔本文、2026-12-16〕
 [504] https://doi.org/10.1007/s10107-004-0559-y — Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Ipopt の原論文。書誌のみ。掘り下げ最適化 L3-4） 〔要旨、2026-12-16〕
 [505] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html — OpenModelica 利用者の手引き（latest、v2.0.0-dev）: Parameter Sensitivities（開発版との差。掘り下げ最適化 L3-3） 〔本文、2026-12-16〕
+
+### 掘り下げ資料で足した出典（ソルバー L3-2・L3-3、S136）
+
+`book/deep-dive/solvers/` の L3-2・L3-3 が引く（[309]・[311]・[323]・[359]〜[361]・[367]・[374]・[402]・[403]・[407] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の公開文書は `curl -sL` で原文を取得して読んだ（`本文`）。[460] は Dymola の名も版も書かず、公式マニュアルの写しかは確かめていない。[476] は 403 で取得できなかった（回避していない）。商用ツールは実行していない。
+
+[460] https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm — Dymosim Integrators（掘り下げ L3-2） 〔本文、2026-12-16；S136 で取得〕
+[461] https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html — Wolfram System Modeler: Experiment Settings（掘り下げ L3-2・L3-3） 〔本文、2026-12-16；S136 で取得〕
+[462] https://reference.wolfram.com/language/ref/SystemModelSimulate.html — Wolfram: SystemModelSimulate（掘り下げ L3-2） 〔本文、2026-12-16；S136 で取得〕
+[463] https://help.modelon.com/latest/articles/how_to_dynamic_settings/ — Modelon Impact: Dynamic settings（掘り下げ L3-2） 〔本文、2026-12-16；S136 で取得〕
+[464] https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings — MapleSim: Simulation Settings（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[465] https://www.mathworks.com/help/simulink/ug/compare-solvers.html — Simulink: Compare Solvers（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[466] https://www.mathworks.com/help/simulink/gui/solver.html — Simulink: Solver Pane（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[467] https://www.mathworks.com/help/physmod/simscape/ug/making-optimal-solver-choices-for-physical-simulation.html — Simscape: Making Optimal Solver Choices for Physical Simulation（掘り下げ L3-2） 〔本文、2026-12-17；S136 で取得〕
+[468] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst — SUNDIALS v7.9.0: IDA Introduction（Introduction.rst）（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[469] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst — SUNDIALS v7.9.0: ARKODE Introduction（Introduction.rst）（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[470] https://pypi.org/pypi/scipy/json — PyPI: scipy の JSON（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[471] https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/ — DifferentialEquations.jl: ODE Solvers（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[472] https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/ — DifferentialEquations.jl: Common Solver Options（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[473] https://computing.llnl.gov/projects/odepack — LLNL: ODEPACK（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[474] https://www.netlib.org/ode/ — netlib: ode/ の目録（掘り下げ L3-3） 〔本文、2026-12-17；S136 で取得〕
+[475] https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md — Assimulo の README（掘り下げ L3-2・L3-3） 〔本文、2026-12-17；S136 で取得〕
+[476] https://www.unige.ch/~hairer/software.html — Hairer のソフトのページ（RADAU5・DOPRI5 などの原本。HTTP 403。掘り下げ L3-3） 〔未取得、2026-12-17；S136 で取得を試みた〕
 
 ### 旧番号 [30]〜[37]（18・19・34 章）
 
