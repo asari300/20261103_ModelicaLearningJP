@@ -6,7 +6,10 @@ fig_optimization.py の CLAIMS（build_figures.py --check が見る）で、こ�
 """
 import csv
 import math
+import os
 import random
+import statistics
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -22,6 +25,10 @@ import fig_optimization  # noqa: E402
 import identify as idf  # noqa: E402
 import search as sr  # noqa: E402
 import sensitivity as sens  # noqa: E402
+import gradient as gd  # noqa: E402
+import globalopt as go  # noqa: E402
+import montecarlo as mc  # noqa: E402
+import cost  # noqa: E402
 
 ident = idf.ident
 PAGES = ROOT / 'book/deep-dive/optimization'
@@ -231,6 +238,197 @@ class Search(unittest.TestCase):
         ts, y = sr.data()
         errs, ref = sr.gradient_errors(ts, y, tols=(1e-9,), steps=(1e-4, 1e-10))
         self.assertGreater(errs[1e-9][1], 100 * errs[1e-9][0])
+
+
+class GradientMethods(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ts, cls.y = gd.data()
+        cls.f, cls.grad = staticmethod(gd.sse_log(cls.ts, cls.y)), staticmethod(gd.grad_exact(cls.ts, cls.y))
+        cls.gn = idf.gauss_newton(cls.ts, cls.y)
+
+    def test_closed_form_gradient_matches_the_central_difference(self):
+        x = gd.START_LOG
+        exact = self.grad(*x)
+        fd = gd.grad_fd(self.f, 1e-6)(*x)
+        for a, b in zip(exact, fd):
+            self.assertLess(abs(a - b) / abs(a), 1e-6)
+
+    def test_every_method_reaches_the_gauss_newton_solution_from_both_starts(self):
+        for method in ('steepest', 'newton', 'bfgs'):
+            for start in (gd.START_LOG, gd.FAR_LOG):
+                r = gd.minimize(self.f, self.grad, start, method)
+                self.assertEqual(r['stopped'], 'converged', (method, start))
+                self.assertAlmostEqual(math.exp(r['x'][0]) / self.gn['g'], 1.0, places=5)
+                self.assertAlmostEqual(math.exp(r['x'][1]) / self.gn['c'], 1.0, places=5)
+        for start in (gd.START_LOG, gd.FAR_LOG):
+            r = gd.levenberg_marquardt(self.ts, self.y, start)
+            self.assertEqual(r['stopped'], 'converged')
+            self.assertAlmostEqual(math.exp(r['x'][1]) / self.gn['c'], 1.0, places=5)
+
+    def test_iterations_are_ordered_and_the_far_start_breaks_plain_gauss_newton_only(self):
+        it = {m: gd.minimize(self.f, self.grad, gd.START_LOG, m)['iterations'] for m in ('steepest', 'newton', 'bfgs')}
+        self.assertLess(it['newton'], it['bfgs'])
+        self.assertLess(it['bfgs'] * 5, it['steepest'])
+        newton = gd.minimize(self.f, self.grad, gd.START_LOG, 'newton')
+        self.assertGreater(newton['g_evals'], 4 * newton['iterations'])      # the finite difference Hessian costs 4 gradients per iteration
+        self.assertTrue(idf.gauss_newton(self.ts, self.y, start=idf.FAR_START)['diverged'])
+
+    def test_unscaled_steepest_descent_does_not_converge_but_log_variables_do(self):
+        raw_f = lambda g, c: idf.sse_gc(self.ts, self.y, g, c)
+        raw_grad = lambda g, c: [self.grad(math.log(g), math.log(c))[0] / g, self.grad(math.log(g), math.log(c))[1] / c]
+        r = gd.minimize(raw_f, raw_grad, (60.0, 1.6e6), 'steepest', max_iter=300)
+        self.assertEqual(r['stopped'], 'max_iter')
+        self.assertLess(r['x'][0], 60.0)
+        self.assertEqual(gd.minimize(self.f, self.grad, gd.START_LOG, 'steepest')['stopped'], 'converged')
+
+    def test_steepest_descent_rate_follows_the_eigenvalue_ratio(self):
+        r = gd.minimize(self.f, self.grad, gd.START_LOG, 'bfgs')
+        big, small = idf.eig2(gd.fd_hessian(self.grad, r['x']))
+        kappa = big / small
+        self.assertTrue(10.0 < kappa < 15.0)                        # about the squared condition number (3.6) of L1-3
+        tr = gd.minimize(self.f, self.grad, gd.START_LOG, 'steepest')['trace']
+        late = [b / a for a, b in zip(tr[60:90], tr[61:91])]
+        self.assertLess(statistics.fmean(late), 1.0)
+
+    def test_tiny_difference_step_never_meets_the_stopping_rule(self):
+        ok = gd.fd_bfgs(self.ts, self.y, None, 1e-6)
+        bad = gd.fd_bfgs(self.ts, self.y, None, 1e-10)
+        self.assertEqual((ok['stopped'], bad['stopped']), ('converged', 'max_iter'))
+        self.assertAlmostEqual(math.exp(bad['x'][1]) / self.gn['c'], 1.0, places=5)     # the answer is right, the stop is not
+        self.assertEqual(ok['evals'], ok['f_evals'] + 4 * ok['g_evals'])
+
+    def test_coarse_tolerance_moves_the_minimum(self):
+        coarse = gd.fd_bfgs(self.ts, self.y, 1e-3, 1e-6)
+        fine = gd.fd_bfgs(self.ts, self.y, 1e-5, 1e-6)
+        shift = lambda r: abs(math.exp(r['x'][1]) / self.gn['c'] - 1.0)
+        self.assertGreater(shift(coarse), 5 * shift(fine))
+
+
+class GlobalMethods(unittest.TestCase):
+    def test_rastrigin_minima(self):
+        self.assertEqual(go.rastrigin(0.0, 0.0), 0.0)
+        self.assertAlmostEqual(go.local_search(go.rastrigin, [1.0, 0.1])[1], 0.99496, places=4)    # the best local minimum
+        self.assertLess(go.local_search(go.rastrigin, [0.2, -0.1])[1], 1e-6)
+
+    def test_the_same_seed_gives_the_same_trial_and_another_seed_another(self):
+        run = lambda seed: go.differential_evolution(go.rastrigin, 2, 20, 600, random.Random(seed))
+        self.assertEqual(run(go.SEED), run(go.SEED))
+        self.assertNotEqual(run(go.SEED)[0][0], run(go.SEED + 1)[0][0])
+
+    def test_a_failed_trial_can_be_reproduced_from_its_seed(self):
+        fail = go.failing_seed()
+        self.assertEqual(fail['seed'], 177)
+        self.assertGreater(fail['f'], go.SUCCESS)
+        self.assertEqual(fail['f'], fail['again'])
+
+    def test_differential_evolution_beats_the_multistart_at_the_same_budget_and_is_not_certain(self):
+        de = go.trials(go._de(2, 20, 1000), reps=60)
+        ms = go.trials(go._multistart(2, 1000), reps=60)
+        one = go.trials(go._one_start(2), reps=60)
+        self.assertGreater(de['success'], 0.9)
+        self.assertLess(de['success'], 1.0 + 1e-9)
+        self.assertLess(ms['success'], 0.3)
+        self.assertLess(one['success'], ms['success'] + 0.2)
+        self.assertGreater(de['success'], ms['success'] + 0.5)
+
+    def test_the_budget_is_respected(self):
+        _, used, _ = go.differential_evolution(go.rastrigin, 2, 20, 500, random.Random(1))
+        self.assertLessEqual(used, 500)
+        _, used, _ = go.multistart(go.rastrigin, 2, 300, random.Random(1))
+        self.assertLessEqual(used, 300 + 10)
+
+    def test_the_room_sum_of_squares_has_one_valley(self):
+        rows = go.room_multistart(6)
+        self.assertLess(max(r['c'] for r in rows) / min(r['c'] for r in rows) - 1.0, 1e-5)
+        self.assertLess(max(r['sse'] for r in rows) - min(r['sse'] for r in rows), 1e-9)
+
+
+class MonteCarlo(unittest.TestCase):
+    def test_seed_34_and_1000_runs_are_the_numbers_of_chapter_33(self):
+        s = sorted(mc.gain_samples(1000, random.Random(mc.CH33_SEED)))
+        row = {r['case']: r for r in read_csv(ROOT / 'data/identification/gain_propagation.csv')}['Monte Carlo 2.5 / 97.5 %']
+        self.assertEqual(f'{mc.percentile(s, 0.025):.3f}', row['g_low'])
+        self.assertEqual(f'{mc.percentile(s, 0.975):.3f}', row['g_high'])
+        std = {r['case']: r for r in read_csv(ROOT / 'data/identification/gain_propagation.csv')}['standard uncertainty']
+        self.assertEqual(f'{statistics.stdev(s):.4f}', std['g_high'])
+
+    def test_exact_moments_agree_with_a_large_sample(self):
+        s = mc.gain_samples(200000, random.Random(5))
+        self.assertAlmostEqual(statistics.fmean(s), mc.exact_mean_gain(), delta=5 * mc.exact_std() / math.sqrt(200000))
+        self.assertAlmostEqual(statistics.stdev(s) / mc.exact_std(), 1.0, delta=0.01)
+        self.assertAlmostEqual(mc.exact_std(), 0.0589, places=4)
+
+    def test_error_falls_as_one_over_root_n(self):
+        rows, sigma = mc.error_table(sizes=(10, 100, 1000), reps=120)
+        for r in rows:
+            self.assertAlmostEqual(r['rmse'] / r['theory'], 1.0, delta=0.25)
+        self.assertAlmostEqual(rows[0]['rmse'] / rows[2]['rmse'], 10.0, delta=3.0)         # 100 times the draws, a tenth of the error
+        self.assertTrue(rows[0]['sd_scatter'] > rows[1]['sd_scatter'] > rows[2]['sd_scatter'])
+
+    def test_distribution_assumption_changes_the_extremes_more_than_the_interval(self):
+        u, n, n2 = mc.distribution_table(n=5000)
+        self.assertAlmostEqual(u['std'], n['std'], delta=0.003)
+        self.assertLess((n['hi'] - n['lo']) / (u['hi'] - u['lo']), 1.2)
+        self.assertGreater((n['max'] - n['min']) / (u['max'] - u['min']), 1.3)
+        self.assertLess(u['max'], 1.2 + 1e-9)                       # the uniform input is bounded: 2.2 / (2 * 0.98) at most
+        self.assertLess(n2['std'], u['std'])
+
+    def test_first_order_propagation_holds_for_small_input_error_and_fails_for_large(self):
+        small, mid, big = mc.linearisation_table(n=40000)
+        self.assertAlmostEqual(small['linear'] / small['exact'], 1.0, delta=1e-3)
+        self.assertGreater(1.0 - big['linear'] / big['exact'], 0.15)
+        self.assertGreater(big['shift'], 0.05)
+        self.assertAlmostEqual(big['mc'] / big['exact'], 1.0, delta=0.02)
+
+
+class CostAndReproducibility(unittest.TestCase):
+    def test_wall_time_and_cpu_time(self):
+        self.assertEqual(cost.wall_time(1000, 12.0, 16), 63 * 12.0)
+        self.assertEqual(cost.wall_time(1000, 12.0, 1), cost.cpu_time(1000, 12.0))
+        self.assertEqual(cost.wall_time(10, 1.0, 4, overhead=2.0), 5.0)
+        self.assertLess(cost.cpu_time(1000, 12.0) / cost.wall_time(1000, 12.0, 16), 16.0)
+
+    def test_the_record_is_the_file_and_has_one_row_per_run(self):
+        text = cost.run_records()
+        self.assertEqual(text.encode('utf-8'), (ROOT / 'data/optimization/run_records.csv').read_bytes())
+        self.assertEqual(len(text.splitlines()), 17)
+        self.assertEqual(text.splitlines()[0], cost.HEADER)
+        self.assertEqual(cost.results_hash(text), cost.results_hash(cost.run_records()))
+        self.assertNotEqual(cost.results_hash(text), cost.results_hash(cost.run_records(seed=cost.SEED + 1)))
+
+    def test_a_failed_run_is_a_row_not_an_exception(self):
+        rows = cost.run_records(bad=3).splitlines()
+        self.assertTrue(rows[4].startswith('3,129,') and ',error,,,' in rows[4])
+        self.assertEqual(sum(',error,' in r for r in rows), 1)
+        self.assertNotEqual(cost.results_hash(cost.run_records()), cost.results_hash(cost.run_records(bad=3)))
+
+    def test_the_hash_does_not_depend_on_the_process_or_the_hash_seed(self):
+        code = ("import sys; sys.path.insert(0, 'src/Python/optimization'); import cost; print(cost.results_hash(cost.run_records()))")
+        seen = set()
+        for hash_seed in ('0', '1'):
+            out = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True, check=True,
+                                 env={**os.environ, 'PYTHONHASHSEED': hash_seed})
+            seen.add(out.stdout.strip())
+        self.assertEqual(seen, {cost.results_hash(cost.run_records())})
+
+    def test_set_iteration_order_of_strings_depends_on_the_hash_seed(self):
+        code = "print(''.join(set('abcdefghijkl')))"
+        orders = {subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, check=True,
+                                 env={**os.environ, 'PYTHONHASHSEED': h}).stdout for h in ('1', '2', '3')}
+        self.assertGreater(len(orders), 1)
+
+    def test_summation_order_changes_the_last_digits_and_fsum_is_the_reference(self):
+        sums, exact = cost.sum_by_workers()
+        values = [t for _, t, _ in sums]
+        self.assertGreater(len(set(values)), 1)
+        for t in values:
+            self.assertLess(abs(t - exact) / abs(exact), 1e-12)
+
+    def test_the_pool_gives_the_serial_result(self):
+        n, t_serial, t_pool, t_start = cost.timing(tasks=[(2.0, 4.0), (3.0, 5.0), (4.0, 6.0), (5.0, 3.0)], workers=2)
+        self.assertEqual(n, 4)
+        self.assertGreater(t_start, 0.0)
 
 
 class PagesMatchTheOutput(unittest.TestCase):

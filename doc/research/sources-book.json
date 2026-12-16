@@ -5509,6 +5509,326 @@
       "read_level_note": "S128 で取得"
     },
     {
+      "id": 380,
+      "title": "Broyden（1970）The Convergence of a Class of Double-rank Minimization Algorithms 1. General Considerations（IMA Journal of Applied Mathematics 6）",
+      "url": "https://doi.org/10.1093/imamat/6.1.76",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BFGS 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 381,
+      "title": "Fletcher（1970）A new approach to variable metric algorithms（The Computer Journal 13）",
+      "url": "https://doi.org/10.1093/comjnl/13.3.317",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BFGS 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 382,
+      "title": "Goldfarb（1970）A family of variable-metric methods derived by variational means（Mathematics of Computation 24）",
+      "url": "https://doi.org/10.1090/S0025-5718-1970-0258249-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BFGS 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 383,
+      "title": "Shanno（1970）Conditioning of quasi-Newton methods for function minimization（Mathematics of Computation 24）",
+      "url": "https://doi.org/10.1090/S0025-5718-1970-0274029-X",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BFGS 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 384,
+      "title": "Levenberg（1944）A method for the solution of certain non-linear problems in least squares（Quarterly of Applied Mathematics 2）",
+      "url": "https://doi.org/10.1090/qam/10666",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Levenberg–Marquardt 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 385,
+      "title": "Marquardt（1963）An Algorithm for Least-Squares Estimation of Nonlinear Parameters（SIAM Journal 11）",
+      "url": "https://doi.org/10.1137/0111030",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Levenberg–Marquardt 法の原論文の 1 つとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 386,
+      "title": "Armijo（1966）Minimization of functions having Lipschitz continuous first partial derivatives（Pacific Journal of Mathematics 16）",
+      "url": "https://doi.org/10.2140/pjm.1966.16.1",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "直線探索の十分減少の条件（Armijo の条件）の出どころとして引く（L1-5）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 387,
+      "title": "Storn・Price（1997）Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces（Journal of Global Optimization 11）",
+      "url": "https://doi.org/10.1023/A:1008202821328",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "差分進化の原論文として引く（L1-6）。教材の実装は一般的な説明にもとづく自作で、原論文の記述との一致は確かめていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 388,
+      "title": "Kirkpatrick・Gelatt・Vecchi（1983）Optimization by Simulated Annealing（Science 220）",
+      "url": "https://doi.org/10.1126/science.220.4598.671",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "焼きなましの原論文として引く（L1-6）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 389,
+      "title": "Rastrigin Function（Virtual Library of Simulation Experiments, Simon Fraser University）",
+      "url": "https://www.sfu.ca/~ssurjano/rastr.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTML を `curl` で取得して読んだ（要約を経由していない）。 HTML 3.3 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "入力範囲は通常 [-5.12, 5.12] の超立方体、「複数の局所解があり、谷が規則的に並ぶ」。ページ内の式は画像で、式と大域的な最小の値は教材の実験で独立に確かめた。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 390,
+      "title": "JCGM 101:2008 Evaluation of measurement data — Supplement 1 to the GUM — Propagation of distributions using a Monte Carlo method",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "PDF（1.4 MB）を `curl` で取得し、内容ストリームから文字を抽出して読んだ（語の間の空白が落ちる粗い抽出）。序・6.4（分布の割り当て: 矩形・ガウス）・7.2（試行数 M）・7.9（適応的な手順）を確かめた。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "モンテカルロ法は、モデルの線形化が不十分なとき、または出力の分布がガウス分布から大きく外れるときに価値がある。M = 10^6 は 95 % 区間の長さを 1〜2 桁の精度で得る目安。M は 1/(1−p) の 10^4 倍以上を勧める。適応的な手順は、結果が安定するまで試行を増やす。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 391,
+      "title": "Metropolis・Ulam（1949）The Monte Carlo Method（Journal of the American Statistical Association 44）",
+      "url": "https://doi.org/10.1080/01621459.1949.10483310",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "モンテカルロ法の名前の由来の論文として引く（L1-8）。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 392,
+      "title": "Python 3 文書: Command line and environment（-R・PYTHONHASHSEED）",
+      "url": "https://docs.python.org/3/using/cmdline.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTML を `curl` で取得して読んだ（要約を経由していない）。 HTML 172 KB。版なしの URL で、取得時は 3.15.3 の文書。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "str・bytes の hash() はランダム化され、同じプロセスの中でだけ一定で、起動のたびには予測できない。PYTHONHASHSEED で固定できる。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 393,
+      "title": "Python 3 文書: math（math.fsum）",
+      "url": "https://docs.python.org/3/library/math.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTML を `curl` で取得して読んだ（要約を経由していない）。 HTML 120 KB。版なしの URL。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "math.fsum は部分和を追って、正確な浮動小数点の和を返す。精度は IEEE-754 と丸めモードに依存する。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 394,
+      "title": "Python 3 文書: multiprocessing（起動方式）",
+      "url": "https://docs.python.org/3/library/multiprocessing.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTML を `curl` で取得して読んだ（要約を経由していない）。 HTML 453 KB。版なしの URL。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "3.14 で fork は既定の起動方式でなくなった。spawn は fork・forkserver より遅い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 395,
+      "title": "Sandve ほか（2013）Ten Simple Rules for Reproducible Computational Research（PLoS Computational Biology 9）",
+      "url": "https://doi.org/10.1371/journal.pcbi.1003285",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "再現のための一般的な指針として挙げる（L1-11）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
       "id": 400,
       "title": "OpenModelica 利用者の手引き（latest）: Solving Modelica Models",
       "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html",

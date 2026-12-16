@@ -118,7 +118,8 @@ python3 -m unittest tests/test_optimization_experiments.py
 ## もっと深く
 
 - 前のページ: [L1-3 パラメータ推定（同定）の入口](l1-3-identification.md)
-- 次の段: 準備中: L1-5「勾配を使う最適化」、L1-6「大域的な方法」、L1-7「重み付き和とパレート前線」、L1-9「多ステップの MPC」、L2-2「KKT 条件と逐次二次計画法・内点法」
+- 次のページ: [L1-5](l1-5-gradient-methods.md)、[L1-6](l1-6-global-methods.md)
+- 準備中: L1-7「重み付き和とパレート前線」、L1-9「多ステップの MPC」、L2-2「KKT 条件と逐次二次計画法・内点法」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

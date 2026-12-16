@@ -1,0 +1,11 @@
+method,variables,start,iterations,f_evals,grad_evals,stopped,G_w_per_k,C_j_per_k,sse_k2
+steepest,log,near,103,209,104,converged,100.9607,986844.2,0.432908
+steepest,log,far,96,194,97,converged,100.9607,986844.2,0.432908
+newton,log,near,6,7,31,converged,100.9607,986844.2,0.432908
+newton,log,far,11,38,56,converged,100.9607,986844.2,0.432908
+bfgs,log,near,12,16,13,converged,100.9607,986844.2,0.432908
+bfgs,log,far,15,24,16,converged,100.9607,986844.2,0.432908
+steepest,raw,near,300,301,301,max_iter,50.2443,1600000.0,49.489387
+bfgs,raw,near,33,34,34,converged,100.9607,986844.2,0.432908
+levenberg-marquardt,log,near,6,11,7,converged,100.9607,986844.2,0.432908
+levenberg-marquardt,log,far,5,10,6,converged,100.9607,986844.2,0.432908

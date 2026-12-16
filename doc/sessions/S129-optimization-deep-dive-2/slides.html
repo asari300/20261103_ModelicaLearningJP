@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S129 最適化の掘り下げ資料: 勾配・大域・モンテカルロ・コスト — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S129 最適化の掘り下げ資料 勾配・大域・モンテカルロ・コスト">
+
+<section class="slide" id="S01">
+  <span class="tag">S129 · 2026-12-16 · 最適化の教材</span>
+  <h1>勾配・大域・モンテカルロ・コストの 4 ページを足した</h1>
+  <p class="lead">S127 の入口と L1-1〜L1-4 に、L1-5・L1-6・L1-8・L1-11 を続けた。最適化の資料は 27 ページ中 8 ページになった。</p>
+  <div class="big">大域的な方法は<b>最適を保証しない</b>。差分進化の成功率は予算で 5.5 % から 98.5 %、5 変数では個体数で 0 % から 45 %</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>L1-4 の積み残しと、33 章の 1000 回に名前を付ける</h1>
+  <ul>
+    <li>L1-5: 勾配を使う方法を自作して、G と C の同定で反復と評価を数える。差分の勾配の注意</li>
+    <li>L1-6: 谷が複数あるとき、多スタートと差分進化で成功率と予算を測る。種と失敗の再現</li>
+    <li>L1-8: 33 章の「種を決めて 1000 回」はモンテカルロ法。標本数と誤差、入力の分布、1 次近似との比較</li>
+    <li>L1-11: 方法ごとの回数、並列の壁時計、1 行の記録とハッシュ、再現を壊す落とし穴</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>既存のコードを呼び、ページの数字は出力から</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>実験</td><td>標準ライブラリだけ。33・36 章のコードと search.py を呼ぶ</td><td>写しを作らない。依存を足さない</td></tr>
+    <tr><td>谷が複数ある例</td><td>Rastrigin 関数（部屋のモデルではない）</td><td>33 章の SSE は谷が 1 つ</td></tr>
+    <tr><td>数字</td><td>CLAIMS が表の行ごとに照合。時間の実測は入れない</td><td>実行のたびに変わる</td></tr>
+    <tr><td>既存ページ</td><td>「もっと深く」にリンクだけ</td><td>本文は変えない約束</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>4 つのモジュールが data/optimization を増やす</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="33・36 章のコードと search.py を呼ぶ gradient・globalopt・montecarlo・cost が data/optimization に CSV 11 と SVG 3 を足し、4 つのページがその数字を含むことを CLAIMS が確かめる">
+    <rect class="svg-box" x="10" y="60" width="200" height="90" rx="10"/>
+    <text class="svg-text-b" x="110" y="100" text-anchor="middle">33・36 章のコード</text>
+    <text class="svg-text" x="110" y="126" text-anchor="middle">search.py も呼ぶ</text>
+    <line class="svg-line" x1="210" y1="105" x2="290" y2="105"/>
+    <rect class="svg-box-accent" x="290" y="30" width="210" height="150" rx="10"/>
+    <text class="svg-text-b" x="395" y="70" text-anchor="middle">src/Python/optimization</text>
+    <text class="svg-text" x="395" y="100" text-anchor="middle">gradient・globalopt</text>
+    <text class="svg-text" x="395" y="126" text-anchor="middle">montecarlo・cost</text>
+    <line class="svg-line" x1="500" y1="105" x2="580" y2="105"/>
+    <rect class="svg-box" x="580" y="60" width="210" height="90" rx="10"/>
+    <text class="svg-text-b" x="685" y="100" text-anchor="middle">data/optimization</text>
+    <text class="svg-text" x="685" y="126" text-anchor="middle">CSV 11・SVG 3 を追加</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の結果（実行した）</span>
+  <h1>反復・成功率・誤差・ハッシュ</h1>
+  <ul>
+    <li>勾配: 最急降下 103 反復、ニュートン法 6（勾配 31 回）、BFGS 12、Levenberg–Marquardt 法 6。G と C のままだと最急降下は 300 反復でも収束しない</li>
+    <li>大域的な方法: 局所探索 1 回 1.5 %、多スタート 10.0 %、差分進化 98.5 %（予算 1000 以上）。残り 1.5 % は予算を倍にしても救われない</li>
+    <li>モンテカルロ: 33 章と同じ 0.0582。誤差は <code>σ/√N</code>。電力 ±50 % で 1 次近似は 18 % 小さい</li>
+    <li>再現: 同じ種のハッシュは別プロセス・<code>PYTHONHASHSEED</code> でも同じ。並列の足し算の順で和の最後の桁が変わる</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">103 → 12</span><span class="l">最急降下 → BFGS の反復</span></div>
+    <div class="kpi"><span class="n">98.5 %</span><span class="l">差分進化の成功率（予算 1000）</span></div>
+    <div class="kpi"><span class="n">0.0582</span><span class="l">33 章と同じ標準偏差</span></div>
+    <div class="kpi"><span class="n">15.87</span><span class="l">16 並列の理想の倍率</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">検査</span>
+  <h1>試験 25 件を足した</h1>
+  <ul>
+    <li><code>tests/test_optimization_experiments.py</code>（core、28 件から 53 件）: 全方法が同じ解に着く、スケールをそろえないと最急降下が止まる、<code>h</code> = 1e-10 で停止しない、同じ種で同じ結果、33 章と同じ 1000 回、<code>1/√N</code>、1 次近似の限界、ハッシュが別プロセスで同じ、足し算の順</li>
+    <li><code>tests/test_deep_dive_shape.py</code>: ページの一覧に 4 ページを足した。字数は 3217〜3684</li>
+    <li>既存の CSV・SVG はバイトを変えていない（<code>build_figures.py --check</code> 差 0）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>残りの順番と、所有者の判断待ち</h1>
+  <ol>
+    <li>順番: L1-7・L1-9（パレート・多ステップの MPC）→ L1-10 → L3-1・L3-3（<code>omc</code> を実行）→ L2</li>
+    <li>部屋に近い多峰の例を L1-6 に足すか（既定: 足さない）</li>
+    <li>差分進化の設定を調整した結果も載せるか（既定: 載せない）</li>
+    <li>CI の Python が変わったら CSV の再生成が要る（既定: <code>mise.lock</code> で固定のまま）</li>
+  </ol>
+  <p><a href="解説書.md">解説書</a></p>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
