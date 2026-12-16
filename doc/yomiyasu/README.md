@@ -75,3 +75,4 @@
 | [S158-owner-decisions](2026-12-17-S158-owner-decisions.md) | `book/deep-dive/optimization/l2-5-bayes.md`、`book/deep-dive/solvers/` の 2 ページ、27 章の図解 | 字数のための短縮 8 組、図解の言い回し 4 か所（スキルは呼んでいない。手作業の記録） |
 | [S156-solver-deep-dive-missing-a](2026-12-17-S156-solver-deep-dive-missing-a.md) | `book/deep-dive/solvers/` の新規 5 ページ | 言い回し 2 件と、事実の訂正 4 件（yomiyasu のスキルは起動していない） |
 | [S159-solver-deep-dive-missing-b](2026-12-17-S159-solver-deep-dive-missing-b.md) | `book/deep-dive/solvers/` の新規 5 ページ（L1-11・L2-11・L2-12・L3-11・L3-12） | 読点を外した 30 か所と、用語の事実の訂正 3 件（スキルは起動し、lint のみ。原文との差分の検査は未実行） |
+| [S161-fix-terms-after-merge](2026-12-17-S161-fix-terms-after-merge.md) | `book/deep-dive/solvers/` の 3 ページ | 表記の統一 3 か所（スキルは呼んでいない） |

@@ -1,6 +1,6 @@
 {
-  "git_base": "81cbf2a1ec561f6b6df4d58b1ef57ec7e6e631f7",
-  "created_utc": "2026-12-16T22:34:40.840962+00:00",
+  "git_base": "5b27fd07e1b07ce2c088fa47eaf90fcfd0f79fef",
+  "created_utc": "2026-12-16T22:55:49.332802+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -634,8 +634,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-10-clocks.md",
-      "size": 9907,
-      "sha256": "ae9eba5a9b58491e1a75bf3d58aa860f6cd31425fc9315503233776fccec9242"
+      "size": 9904,
+      "sha256": "eafc14e4a4af82329beeb98efe7a58219976e7988b7b2b6cc095760b0de535ea"
     },
     {
       "path": "book/deep-dive/solvers/l1-2-model-to-solver.md",
@@ -684,8 +684,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-10-sparse-krylov.md",
-      "size": 12781,
-      "sha256": "ee8e5178849f413413f7b6d4276edd60cde393f75ff7743b825de642c161f013"
+      "size": 12787,
+      "sha256": "ce153343e66a0ebd81aa20ea4374e5c8847e9e979e3b52d94bcb253023d87de2"
     },
     {
       "path": "book/deep-dive/solvers/l2-2-dormand-prince.md",
@@ -734,8 +734,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l3-10-fixed-realtime.md",
-      "size": 10010,
-      "sha256": "0a8cfcecc44234470a7baf9675d02c26cb4ef4a91052f995c9803fab83477f8f"
+      "size": 10015,
+      "sha256": "c6f0cdb6a20ee1768680cb59ed803f4d05e3d7c7e5ded0cf2dd828dda364d76a"
     },
     {
       "path": "book/deep-dive/solvers/l3-2-other-tools.md",
@@ -3924,8 +3924,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 155190,
-      "sha256": "ddc930bacb43610d50e7d1449080865db705295a6b1867562250db3ae8fb4c4f"
+      "size": 155477,
+      "sha256": "e503266ba70da73de0c3cd3c0c1f3ab1b0f5ddcb2f245bdb8bbe0316ac008bd2"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4169,8 +4169,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 122155,
-      "sha256": "e0a4776ecf16d858a1465c5da8164c31574d7066acb39e6f405b47f662cca29b"
+      "size": 122561,
+      "sha256": "e348efdd1d903280ca3209ec296dfe435db93101f5f3b4bf56cd63256376d84e"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5708,6 +5708,16 @@
       "sha256": "a5db7bfc57e2dd1e917edf52ca1ac3d935d721b5cf82d6e2fe1bc025309073c4"
     },
     {
+      "path": "doc/sessions/S161-fix-terms-after-merge/slides.html",
+      "size": 2613,
+      "sha256": "ad295ee90ba8b300a63dca44ba63be5fd35d72ac826ac0ed8854cf07e48f8ef1"
+    },
+    {
+      "path": "doc/sessions/S161-fix-terms-after-merge/\u89e3\u8aac\u66f8.md",
+      "size": 2231,
+      "sha256": "6ddaf2c59439c2d4bd593cb0703388974dc55c93a876a671cbb037fc7c3a4bd3"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -5958,9 +5968,14 @@
       "sha256": "0e0eb7e1a64de491c67d569edfff78e59dee6b01fbf8b834f9cbd3757fcec8f0"
     },
     {
+      "path": "doc/yomiyasu/2026-12-17-S161-fix-terms-after-merge.md",
+      "size": 544,
+      "sha256": "62d563bc505b97c3cfac2d924fade7e299a3191a898572bbe1c9ffaadeaa9839"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 9974,
-      "sha256": "3883bd011c95835731934d58b8a904e898b140388f0f13c6217f607db49625d9"
+      "size": 10156,
+      "sha256": "33a1b7face0e6970473e694f910ddadfeaf23e8581f5737b8bfeaae0e6e18d6c"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -6786,6 +6801,11 @@
       "path": "log/work/2026-12-17-s158-owner-decisions-2026-12-17.md",
       "size": 8798,
       "sha256": "34bd27fb16338de7959268ea14ebe95a0fbcfc2e43a34467e21062da1ab1df7c"
+    },
+    {
+      "path": "log/work/2026-12-17-s161-fix-terms-after-merge.md",
+      "size": 2188,
+      "sha256": "c13376a7a231941d057ea1f59cac322a7a1e035a20b79d176286542f40c3fd37"
     },
     {
       "path": "log/work/_TEMPLATE.md",
