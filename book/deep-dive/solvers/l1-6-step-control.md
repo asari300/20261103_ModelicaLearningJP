@@ -99,7 +99,7 @@ OpenModelica の表は 10 章と `doc/research/omc-behaviour-2026-12-10.md` の�
 - 次のページ: [L1-7 DAE とイベントの入口](l1-7-dae-events.md)（不連続で刻み制御が崩れる実験）
 - 誤差ノルムの式と採用・棄却の規則: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)
 - 多段法の刻みと次数の制御: [L2-4 多段法（BDF と Adams）](l2-4-multistep.md)
-- 準備中: L3-1「OpenModelica のソルバー」（`-s`・`-tolerance` ほかの旗）
+- 次のページ: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)（`-s`・`-tolerance` ほかの旗。手元の omc の実行）
 - PI 制御など、刻み制御の理論は、まだ扱っていません。
 
 ## 出典

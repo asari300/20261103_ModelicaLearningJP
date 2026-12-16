@@ -6,9 +6,12 @@
 - 外部から取った内容を確かめずに shell へ流す形（`curl ... | sudo bash`、`| sh`）が無い。OpenFOAM の追加スクリプトは先頭が `#!` かを確かめてから実行する（S044、断片は偽の curl で動かす）。
 - `apt-get install` は scripts/apt-install.sh を通す（取得に時間の上限を付けてやり直す。S041）。やり直しの合計時間はジョブの timeout-minutes に収まる。
 - scripts/apt-install.sh の動き（S043）は、偽の sudo・timeout・apt-get を PATH に置いて確かめる（実際の apt とミラーでは回していない）。
+- ESI の deb のキャッシュが当たったら、SHA-256 の一覧と照合して配布元に接続せず入れる（S134）。一覧が無い・合わないときの落ち先、一覧と ESI_DEB_MIN・ファイル名の整合、stale が接続できなくても落ちないこと。
 - ESI の deb のキャッシュと失敗時の診断（S060）: precice-openfoam の step の順（戻す → 入れる → 保存）、キーに版が入ること、actions の固定の流儀、scripts/esi-deb-cache.sh の動き（偽の archives・partial で。実際の apt・キャッシュでは回していない）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
 """
+import gzip
+import hashlib
 import os
 import re
 import shutil
@@ -20,6 +23,7 @@ from pathlib import Path
 CI = Path(__file__).resolve().parents[1] / '.github/workflows/ci.yml'
 APT_SH = CI.parents[2] / 'scripts/apt-install.sh'
 ESI_SH = CI.parents[2] / 'scripts/esi-deb-cache.sh'
+ESI_LIST = CI.parents[2] / 'scripts/esi-debs-2606.sha256'
 APT_TRIES = 3                         # scripts/apt-install.sh の既定の試行回数（`APT_TRIES=N sh ...` で替える。S043）
 PIPE = re.compile(r'(?<!\|)\|(?!\|)')
 
@@ -105,7 +109,9 @@ def job_steps(name):
 class EsiDebCache(unittest.TestCase):
     def setUp(self):
         self.body, self.steps = job_steps('precice-openfoam')
-        self.install = next(i for i, s in enumerate(self.steps) if s.startswith('name: OpenFOAM v2606'))
+        self.install = next(i for i, s in enumerate(self.steps) if s.startswith('name: OpenFOAM v2606（ESI'))      # 従来の経路（配布元から取る）
+        self.offline = next(i for i, s in enumerate(self.steps) if s.startswith('name: OpenFOAM v2606 を入れる'))  # S134: キャッシュの deb だけ
+        self.verify = next(i for i, s in enumerate(self.steps) if 'esi-deb-cache.sh verify' in s)
 
     def uses(self, action):
         return [i for i, s in enumerate(self.steps) if re.search(rf'^(?:        )?uses: {action}', s, re.M)]
@@ -124,7 +130,35 @@ class EsiDebCache(unittest.TestCase):
         self.assertFalse(self.uses('actions/cache@'))                                          # 一体型は job の最後に保存するので使わない
         put = next(i for i, s in enumerate(self.steps) if 'esi-deb-cache.sh restore' in s)
         self.assertTrue(restore[0] < put < self.install)
-        self.assertIn("steps.esi-cache.outputs.cache-hit == 'true'", self.steps[put])
+        self.assertIn("steps.esi-verify.outputs.result == 'nolist'", self.steps[put])          # 一覧が無いときだけ（S134）
+
+    def test_the_cached_debs_are_installed_without_the_vendor_when_the_list_matches(self):
+        # S134: 一致したら配布元（dl.openfoam.com）に一切触れない。合わない・一覧が無いときは従来の step に落ちる
+        restore = self.uses('actions/cache/restore@')[0]
+        self.assertTrue(restore < self.verify < self.offline < self.install)
+        verify, off, old = self.steps[self.verify], self.steps[self.offline], self.steps[self.install]
+        self.assertIn('id: esi-verify', verify)
+        self.assertIn("steps.esi-cache.outputs.cache-hit == 'true'", verify)
+        self.assertIn('scripts/esi-debs-${OPENFOAM_VERSION}.sha256', verify)
+        self.assertIn("if: steps.esi-verify.outputs.result == 'ok'", off)
+        self.assertIn("if: steps.esi-verify.outputs.result != 'ok'", old)                      # 外れ・nolist・mismatch はここ
+        for word in ('dl.openfoam.com', 'add-debian-repo', 'apt-get update'):
+            self.assertNotIn(word, off.split('\n', 1)[1])
+        self.assertRegex(off, r'sh scripts/apt-install\.sh \d+ "\$RUNNER_TEMP"/esi-debs/\*\.deb')     # ESI の deb は ./path で渡し、依存は Ubuntu から
+        save = self.steps[self.uses('actions/cache/save@')[0]]
+        self.assertIn("steps.esi-cache.outputs.cache-hit != 'true'", save)                     # 保存は外れたときだけ（一覧が合わないときに上書きしない）
+
+    def test_the_list_matches_the_workflow(self):
+        rows = [l.split() for l in ESI_LIST.read_text(encoding='utf-8').splitlines() if re.match(r'^[0-9a-f]{64}  ', l)]
+        self.assertEqual(len(rows), 6)
+        for h, name in rows:
+            self.assertRegex(name, r'^openfoam[\w.+~-]*_(?:all|amd64)\.deb$')
+        self.assertEqual(len({n for _, n in rows}), 6)
+        step = next(s for s in self.steps if 'esi-deb-cache.sh stage' in s)
+        self.assertEqual(int(re.search(r'ESI_DEB_MIN: (\d+)', step).group(1)), len(rows))           # 期待の個数と一覧の個数
+        version = re.search(r'OPENFOAM_VERSION: "(\d+)"', self.body).group(1)
+        self.assertEqual(ESI_LIST.name, f'esi-debs-{version}.sha256')
+        self.assertTrue(all(f'{version}.0' in n or n.startswith('openfoam-selector') for _, n in rows))
 
     def test_the_cache_key_carries_the_versions(self):
         step = self.steps[self.uses('actions/cache/restore@')[0]]
@@ -242,7 +276,7 @@ class OpenFoamScriptFetch(unittest.TestCase):
             (bin_dir / name).write_text(body)
             (bin_dir / name).chmod(0o755)
         text = CI.read_text(encoding='utf-8')
-        m = re.search(r'- name: OpenFOAM v2606[^\n]*\n        shell: bash\n(?:        env:\n          .*\n)?        run: \|\n((?:          .*\n)+?)          sh scripts/apt-install', text)
+        m = re.search(r'- name: OpenFOAM v2606（ESI[^\n]*\n        if: [^\n]*\n        shell: bash\n(?:        env:\n          .*\n)?        run: \|\n((?:          .*\n)+?)          sh scripts/apt-install', text)
         self.assertIsNotNone(m)
         self.fragment = '\n'.join(line[10:] for line in m.group(1).splitlines())
         self.env = {**os.environ, 'PATH': f'{bin_dir}:{os.environ["PATH"]}', 'RUNNER_TEMP': str(self.tmp),
@@ -339,6 +373,7 @@ class EsiDebCacheScript(unittest.TestCase):
         r = self.stage_with_min(6, 6)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.out.read_text(), 'count=6\n')
+        self.assertEqual(len(re.findall(r'(?m)^[0-9a-f]{64}  openfoam\d_1\.0_amd64\.deb$', r.stdout)), 6)       # 一覧を作り直す材料（S134）
 
     def test_the_workflow_passes_the_expected_count_to_stage(self):
         body, steps = job_steps('precice-openfoam')
@@ -360,6 +395,88 @@ class EsiDebCacheScript(unittest.TestCase):
         self.assertIn('::warning::', r.stdout)
         self.assertIn('openfoam2606-dev_2606.0-1_amd64.deb', r.stdout)
         self.assertNotIn('::warning::', self.sh('stale', self.arch, self.arch).stdout)
+
+    def write_list(self, names, **kw):
+        lst = self.tmp / 'list.sha256'
+        lst.write_text('# コメント\n\n' + ''.join(f'{hashlib.sha256((self.cache / n).read_bytes()).hexdigest()}  {n}\n' for n in names))
+        return lst
+
+    def result(self):
+        return self.out.read_text().strip().split('=')[1]
+
+    def test_verify_ok_when_the_cache_matches_the_list_exactly(self):
+        names = ['openfoam2606_2606.0~rc2-1_amd64.deb', 'openfoam-selector_1.0.6-1_all.deb']
+        make_debs(self.cache, names)
+        (self.cache / names[1]).write_bytes(b'!<arch>\nother')
+        r = self.sh('verify', self.cache, self.write_list(names))
+        self.assertEqual((r.returncode, self.result()), (0, 'ok'), r.stdout + r.stderr)
+        self.assertNotIn('::warning::', r.stdout)
+
+    def test_verify_rejects_a_changed_missing_or_extra_deb_and_never_fails_the_step(self):
+        names = ['openfoam2606_2606.0~rc2-1_amd64.deb', 'openfoam-selector_1.0.6-1_all.deb']
+        make_debs(self.cache, names)
+        lst = self.write_list(names)
+        (self.cache / names[0]).write_bytes(b'!<arch>\ntampered')                      # ハッシュ違い
+        self.out.write_text('')
+        r = self.sh('verify', self.cache, lst)
+        self.assertEqual((r.returncode, self.result()), (0, 'mismatch'))
+        self.assertIn('::warning::', r.stdout)
+        (self.cache / names[0]).write_bytes(b'!<arch>\ndebian-binary' + bytes(64))
+        (self.cache / names[1]).unlink()                                                # 足りない
+        self.out.write_text('')
+        self.assertEqual((self.sh('verify', self.cache, lst).returncode, self.result()), (0, 'mismatch'))
+        make_debs(self.cache, names)
+        (self.cache / 'openfoam-extra_1_all.deb').write_bytes(b'!<arch>\nx')           # 余計
+        self.out.write_text('')
+        self.assertEqual((self.sh('verify', self.cache, lst).returncode, self.result()), (0, 'mismatch'))
+
+    def test_verify_without_a_list_falls_back_and_prints_the_hashes_to_make_one(self):
+        make_debs(self.cache, ['openfoam2606_2606.0~rc2-1_amd64.deb'])
+        for lst in (self.tmp / 'missing', self.write_list([])):                          # 無い・コメントだけ
+            self.out.write_text('')
+            r = self.sh('verify', self.cache, lst)
+            self.assertEqual((r.returncode, self.result()), (0, 'nolist'))
+            self.assertIn('::warning::', r.stdout)
+            self.assertRegex(r.stdout, r'(?m)^[0-9a-f]{64}  openfoam2606_2606\.0~rc2-1_amd64\.deb$')
+
+    def test_verify_with_a_missing_cache_directory_is_a_mismatch_not_a_crash(self):
+        make_debs(self.cache, ['openfoam2606_1_amd64.deb'])
+        lst = self.write_list(['openfoam2606_1_amd64.deb'])
+        r = self.sh('verify', self.tmp / 'nodir', lst)
+        self.assertEqual((r.returncode, self.result()), (0, 'mismatch'))
+
+    def index(self, hashes):
+        d = self.tmp / 'idx'
+        d.mkdir(exist_ok=True)
+        (d / 'Packages.gz').write_bytes(gzip.compress(''.join(f'Package: p\nSHA256: {h}\n\n' for h in hashes).encode()))
+        return f'file://{d}/Packages.gz'
+
+    def stale(self, url, lst):
+        return subprocess.run(['sh', str(ESI_SH), 'stale', str(self.cache), str(self.arch), str(lst)], env={**os.environ, 'ESI_INDEX_URL': url}, capture_output=True, text=True)
+
+    def test_stale_checks_the_vendor_index_when_it_can_and_only_warns_when_it_cannot(self):
+        names = ['openfoam2606_1_amd64.deb']
+        make_debs(self.cache, names)
+        self.arch.mkdir()
+        lst = self.write_list(names)
+        h = hashlib.sha256((self.cache / names[0]).read_bytes()).hexdigest()
+        r = self.stale(self.index([h, 'f' * 64]), lst)                                   # 索引にある → 警告なし
+        self.assertEqual((r.returncode, '::warning::' in r.stdout), (0, False))
+        r = self.stale(self.index(['f' * 64]), lst)                                      # 索引に無い → 古い疑い
+        self.assertEqual((r.returncode, '::warning::' in r.stdout, h in r.stdout), (0, True, True))
+        r = self.stale(f'file://{self.tmp}/nothing.gz', lst)                             # 取れない → 落とさず「確認できなかった」
+        self.assertEqual(r.returncode, 0)
+        self.assertIn('確認できなかった', r.stdout)
+        (self.tmp / 'html.gz').write_text('<!DOCTYPE html><title>One moment, please...</title>')   # ボット確認の HTML
+        r = self.stale(f'file://{self.tmp}/html.gz', lst)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn('確認できなかった', r.stdout)
+
+    def test_stale_without_a_list_does_not_touch_the_network(self):
+        make_debs(self.cache, ['openfoam2606_1_amd64.deb'])
+        self.arch.mkdir()
+        r = self.stale('http://127.0.0.1:9/never', self.tmp / 'missing')
+        self.assertEqual((r.returncode, r.stdout), (0, ''))
 
     def test_diagnose_lists_names_and_sizes_and_shows_only_the_head_of_text(self):
         part = self.tmp / 'partial'

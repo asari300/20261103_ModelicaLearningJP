@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>OpenModelica Stiff2: error against function evaluations as tolerance goes from 1e-3 to 1e-10 (log10 scale)</title>
+<desc>Stiff2 (eigenvalues -1 and -1000, 5 s) run with the OpenModelica 1.27.2 executable. log10 of the largest error against log10 of the number of right-hand-side evaluations, for dassl, cvode and gbode, with tolerance 1e-3, 1e-4, ..., 1e-10. All three curves fall as the tolerance tightens; gbode reaches a given error with the fewest evaluations here.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="352.27" x2="698" y2="352.27" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="356.27" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-10</text>
+<line x1="78" y1="312.63" x2="698" y2="312.63" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="316.63" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-9</text>
+<line x1="78" y1="272.99" x2="698" y2="272.99" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="276.99" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-8</text>
+<line x1="78" y1="233.34" x2="698" y2="233.34" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="237.34" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-7</text>
+<line x1="78" y1="193.70" x2="698" y2="193.70" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="197.70" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="154.06" x2="698" y2="154.06" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="158.06" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="114.41" x2="698" y2="114.41" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="118.41" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="74.77" x2="698" y2="74.77" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="78.77" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3</text>
+<line x1="108.98" y1="354" x2="108.98" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="108.98" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="192.27" y1="354" x2="192.27" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="192.27" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.2</text>
+<line x1="275.56" y1="354" x2="275.56" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="275.56" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.4</text>
+<line x1="358.84" y1="354" x2="358.84" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="358.84" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.6</text>
+<line x1="442.13" y1="354" x2="442.13" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="442.13" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.8</text>
+<line x1="525.42" y1="354" x2="525.42" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="525.42" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.0</text>
+<line x1="608.71" y1="354" x2="608.71" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="608.71" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.2</text>
+<line x1="692.00" y1="354" x2="692.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="692.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.4</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 134.26,98.51 189.40,130.37 236.14,182.66 303.40,207.35 342.64,248.25 365.92,275.01 432.73,309.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="414.98,103.44 428.14,114.26 430.61,145.81 435.13,203.92 550.85,232.34 459.36,258.77 476.74,284.37 508.96,319.41" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="184.71,128.69 243.16,163.77 297.76,195.27 365.92,225.18 452.99,249.05 513.84,281.72 624.97,313.27 686.08,343.04" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">dassl</text>
+<line x1="147" y1="24" x2="165" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="171" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">cvode</text>
+<line x1="216" y1="24" x2="234" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="240" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">gbode</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of f evaluations</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of largest error</text>
+</svg>

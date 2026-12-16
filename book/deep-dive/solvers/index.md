@@ -21,9 +21,11 @@
 | 許容誤差（tolerance）を変えると何が変わるか | [L1-6 刻み制御と許容誤差](l1-6-step-control.md)、[L2-2](l2-2-dormand-prince.md)（実験の節） |
 | DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、[L2-4 多段法](l2-4-multistep.md)（BDF と Adams、次数）、L2-8（準備中） |
 | 不連続（イベント）や代数ループがあると、ソルバーに何が起きるか | [L1-7 DAE とイベントの入口](l1-7-dae-events.md) |
+| index とは何か。Pantelides の算法。振り子の拘束がずれていくのはなぜか | [L2-6 DAE の数学](l2-6-dae-math.md) |
+| 推奨されないソルバーとその理由。公式の助言と、この教材の実験の対応 | [L2-7 「推奨されない」の根拠](l2-7-not-recommended.md) |
 | 陰解法は 1 歩の中で何を解いているか。Newton 法・Jacobian とは | [L2-5 陰解法の中身](l2-5-implicit-newton.md) |
-| OpenModelica の `-s` に何を指定できるか | L3-1（準備中） |
-| FMU の中のソルバーは誰が決めるか | L3-5（準備中） |
+| OpenModelica の `-s` に何を指定できるか | [L3-1](l3-1-openmodelica-solvers.md) |
+| FMU の中のソルバーは誰が決めるか | [L3-5](l3-5-fmu-embedded-solvers.md) |
 
 ## 段とページの一覧
 
@@ -51,19 +53,19 @@
 | L2-3 | [安定領域と A 安定・L 安定](l2-3-stability-regions.md) | 試験方程式、安定になる `z` の範囲、陽的 RK が A 安定になれない理由 | あり |
 | L2-4 | [多段法（BDF と Adams）](l2-4-multistep.md) | DASSL・IDA・CVODE の次数と刻みの選び方 | あり |
 | L2-5 | [陰解法の中身: Newton・Jacobian・線形ソルバー](l2-5-implicit-newton.md) | 非線形方程式の反復、Jacobian、密・疎・Krylov | あり |
-| L2-6 | DAE の数学 | index、Pantelides の算法、整合な初期値 | 準備中 |
-| L2-7 | 「推奨されない」の根拠 | 剛い系×陽解法、不連続×高次法、高 index×積分器 | 準備中 |
+| L2-6 | [DAE の数学](l2-6-dae-math.md) | index、Pantelides の算法、整合な初期値、拘束のドリフト | あり |
+| L2-7 | [「推奨されない」の根拠](l2-7-not-recommended.md) | 公式の助言・教科書の一般論・実験の 3 区分。早見表 | あり |
 | L2-8 | 特性・アルゴリズム・実装の比較表 | 方法を行、性質を列にした 1 枚 | 準備中 |
 
 ### L3 実装・仕様・ツール別（9 ページ）
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L3-1 | OpenModelica のソルバー | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | 準備中 |
+| L3-1 | [OpenModelica のソルバー](l3-1-openmodelica-solvers.md) | `-s` の値、既定、`-jacobian`・`-ls`、非推奨、版の差 | あり |
 | L3-2 | 他の Modelica ツールと商用ツール | 公式の言い方だけを並べる | 準備中 |
 | L3-3 | Python・Julia・C/Fortran のライブラリ | SciPy、SUNDIALS、ODEPACK、DifferentialEquations.jl | 準備中 |
 | L3-4 | Rumoca のソルバー | `auto`・`bdf`・`rk-like`、`--dt` の意味 | 準備中 |
-| L3-5 | FMU Co-Simulation に同梱するソルバー | FMU の中の積分法、能力フラグ | 準備中 |
+| L3-5 | [FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md) | FMU の中の積分法、能力フラグ | あり |
 | L3-6 | 他の FMU 形式での利用 | ME は取り込み側が積分、SE とクロック | 準備中 |
 | L3-7 | マスターアルゴリズムと連成の安定 | Jacobi と Gauss-Seidel、補間、ロールバック | 準備中 |
 | L3-8 | 他の CAE でのソルバーの役割 | 1D・FEM・CFD・マルチボディ・回路・HIL | 準備中 |

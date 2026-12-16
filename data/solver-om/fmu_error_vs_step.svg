@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>ThermalPlant FMUs: largest error against the communication step (log10 scale)</title>
+<desc>Largest difference from the analytic solution over 600 s, against the communication step from 30 s to 0.1 s, for four Co-Simulation FMUs run with FMPy: ThermalPlant with the default explicit Euler, ThermalPlantCVODE, ThermalPlantTightCVODE exported with tolerance 1e-10, and the C FMU with an exponential update. Euler falls in proportion to the step, CVODE does not fall steadily, and the C FMU stays at round-off (values below 1e-15 are drawn at 1e-16).</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="326.43" x2="698" y2="326.43" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="330.43" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-15</text>
+<line x1="78" y1="243.39" x2="698" y2="243.39" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="247.39" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-10</text>
+<line x1="78" y1="160.34" x2="698" y2="160.34" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="164.34" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="77.30" x2="698" y2="77.30" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="81.30" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="210.26" y1="354" x2="210.26" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="210.26" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-0.5</text>
+<line x1="330.59" y1="354" x2="330.59" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="330.59" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="450.92" y1="354" x2="450.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="450.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.5</text>
+<line x1="571.25" y1="354" x2="571.25" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="571.25" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="691.58" y1="354" x2="691.58" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="691.58" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.5</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,68.96 571.25,77.60 445.41,86.50 330.59,94.49 204.75,103.19 89.92,111.12" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,123.70 571.25,131.07 445.41,136.48 330.59,131.70 204.75,149.82 89.92,162.09" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,186.24 571.25,184.69 445.41,197.59 330.59,191.41 204.75,201.62 89.92,199.35" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<polyline points="686.08,343.04 571.25,297.29 445.41,289.36 330.59,283.25 204.75,280.68 89.92,279.36" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ThermalPlant</text>
+<line x1="196" y1="24" x2="214" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="220" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ThermalPlantCVODE</text>
+<line x1="349" y1="24" x2="367" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="373" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ThermalPlantTightCVODE</text>
+<line x1="537" y1="24" x2="555" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="561" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ThermalNative</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of communication step (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of largest error (K)</text>
+</svg>
