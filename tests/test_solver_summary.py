@@ -163,7 +163,7 @@ class L18Numbers(unittest.TestCase):
                 self.assertEqual(cell, f"{r['f_calls']}、{r['max_error']}", (model, method, tol))
         self.assertEqual(t[('RoomControl', 'dassl', '1e-3')]['max_error'], '0.01092')
         self.assertEqual(t[('RoomControl', 'gbode', '1e-3')]['max_error'], '0.01541')
-        # gbode は 1e-6 で dassl・ida・cvode・gbode のうち最大差が最小（3 モデル）
+        # gbode は 1e-6 で dassl・ida・cvode・gbode のうち最大誤差が最小（3 モデル）
         om = {(r['model'], r['method']): float(r['max_error']) for r in read('solver-om/methods.csv') if r['build'] == 'default' and r['max_error'] not in ('', 'inf')}
         for model in ('RC', 'Stiff2', 'RoomControl'):
             self.assertEqual(min(('dassl', 'ida', 'cvode', 'gbode'), key=lambda m: om[(model, m)]), 'gbode', model)
