@@ -6,16 +6,16 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 106 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 10 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 88 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 112 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 12 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 93 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 209 | 27 |
+| 合計 | | 222 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 207 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 220 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
-旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[314]、21・27 章の [350]〜[353] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
+旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[314]・[330]〜[342]、21・27 章の [350]〜[353] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
 ## 分野と調査の空白
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[315]〜[349]・[354] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[315]〜[329]・[343]〜[349]・[354] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -286,6 +286,23 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [313] https://doi.org/10.1007/978-3-540-78862-1 — Hairer・Nørsett・Wanner『Solving Ordinary Differential Equations I: Nonstiff Problems』（書誌のみ。掘り下げ L1-4） 〔要旨、2026-12-16〕
 [314] https://doi.org/10.1007/978-3-642-05221-7 — Hairer・Wanner『Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems』（書誌のみ。掘り下げ L1-5） 〔要旨、2026-12-16〕
 
+### 掘り下げ資料で足した出典（最適化 L1、S127）
+
+`book/deep-dive/optimization/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の記述は `curl` で原文を取得したものを `本文`、GitHub の API の応答だけのものを `一部`、書誌だけのものを `要旨` とした。
+
+[330] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c — OpenModelica v1.27.2 `simulation_options.c`（`-override`・`-overrideFile`。掘り下げ最適化 L1-1） 〔本文、2026-12-16〕
+[331] https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst — OpenModelica 利用者の手引き: Parameter Sensitivities（掘り下げ最適化 L1-2） 〔本文、2026-12-16〕
+[332] https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/optimization.rst — OpenModelica 利用者の手引き: Optimization（掘り下げ最適化 L1-4） 〔本文、2026-12-16〕
+[333] https://raw.githubusercontent.com/OpenModelica/OMOptim/master/README.md — OMOptim README（保守終了。掘り下げ最適化の入口） 〔本文、2026-12-16〕
+[334] https://raw.githubusercontent.com/OpenModelica/OMSysIdent/master/README.MD — OMSysIdent README（掘り下げ最適化の入口） 〔本文、2026-12-16〕
+[335] https://github.com/sdu-cfei/modest-py — ModestPy（GitHub。掘り下げ最適化の入口） 〔本文、2026-12-16〕
+[336] https://github.com/scikit-optimize/scikit-optimize — scikit-optimize（GitHub の API だけ。掘り下げ最適化の入口） 〔一部、2026-12-16〕
+[337] https://github.com/lbl-srg/GenOpt — GenOpt（GitHub の API だけ。掘り下げ最適化の入口） 〔一部、2026-12-16〕
+[338] https://doi.org/10.1080/00401706.1979.10489755 — McKay・Beckman・Conover（1979）ラテン超方格（書誌のみ。掘り下げ最適化 L1-1） 〔要旨、2026-12-16〕
+[339] https://doi.org/10.1080/00401706.1991.10484804 — Morris（1991）Factorial Sampling Plans（書誌のみ。掘り下げ最適化 L1-2） 〔要旨、2026-12-16〕
+[340] https://doi.org/10.1093/comjnl/7.4.308 — Nelder・Mead（1965）A Simplex Method for Function Minimization（書誌のみ。掘り下げ最適化 L1-4） 〔要旨、2026-12-16〕
+[341] https://doi.org/10.1007/978-0-387-40065-5 — Nocedal・Wright『Numerical Optimization』（書誌のみ。掘り下げ最適化 L1-3・L1-4） 〔要旨、2026-12-16〕
+[342] https://doi.org/10.1002/9780470725184 — Saltelli ほか『Global Sensitivity Analysis. The Primer』（書誌のみ。掘り下げ最適化 L1-2） 〔要旨、2026-12-16〕
 ### 旧番号 [30]〜[37]（18・19・34 章）
 
 `sources-research.json` にあり、これまで本ファイルに無かった。同じ番号で載せる（取得の方法と確認日は 18・19・34 章が 2026-12-03 に取り直した記録で、`sources-book.json` の `existing_numbers_rechecked`）。

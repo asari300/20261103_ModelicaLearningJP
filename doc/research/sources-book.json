@@ -4574,6 +4574,266 @@
       "checked_on": "2026-12-16"
     },
     {
+      "id": 330,
+      "title": "OpenModelica v1.27.2 simulation_options.c（-override・-overrideFile の説明）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 C ソース 94 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "FLAG_OVERRIDE: 「Override the variables in the XML setup file. For example: var1=start1,var2=start2,par3=start3」。FLAG_OVERRIDE_FILE: 「-overrideFile CANNOT be used with -override. Use when variables for -override are too many.」「var=start」の行のファイル。S122 の調査（R03）と同じファイルを S127 で再取得して読んだ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 331,
+      "title": "OpenModelica User's Guide: Parameter Sensitivities（parametersensitivity.rst）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 rst 2.9 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--calculateSensitivities`、`simulate(..., method=\"ida\", simflags=\"-idaSensitivity\")`、`$Sensitivities` ブロック、最上位（top-level）の Real 型パラメータ、冒頭の「very short preliminary description」。S122（R02）と同じファイルを S127 で再取得。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 332,
+      "title": "OpenModelica User's Guide: Optimization（optimization.rst）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/optimization.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 rst 21.7 KB。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Builtin Dynamic Optimization with OpenModelica and IpOpt。「very short preliminary」、Optimica（部分対応）、collocation、`setCommandLineOptions(\"-g=Optimica\")`、`optimize(nmpcBatchReactor, numberOfIntervals=16, stopTime=1, tolerance=1e-8)`。S122（R01）と同じファイルを S127 で再取得。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 333,
+      "title": "OMOptim README（GitHub）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMOptim/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 README 1.4 KB と、GitHub の API（`api.github.com/repos/OpenModelica/OMOptim`）の `archived`・`pushed_at`。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「OMOptim is no longer maintained and was removed from OpenModelica after version 1.28」。1.28 が最後にビルドできる版で、maintenance/v1.28 を使う。API は archived: true、pushed_at 2026-12-07。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 334,
+      "title": "OMSysIdent README（GitHub）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMSysIdent/master/README.MD",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 README 1.9 KB と、GitHub の API の `archived`・`pushed_at`。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "FMU 化した動的モデルのパラメータ推定。Ceres solver を使う。「As of 2020-10-07 the project is working on Linux but some more efforts are needed」。API は archived: false、pushed_at 2021-10-14。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 335,
+      "title": "ModestPy（GitHub）",
+      "url": "https://github.com/sdu-cfei/modest-py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl` で配布元のファイルを保存して読んだ。要約を経由していない）。 GitHub のページの HTML 262 KB と、API の `archived`・`pushed_at`。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "README の「Due to time constraints, ModestPy is no longer actively developed. The last system known to work well was Ubuntu 18.04.」。API は archived: false、pushed_at 2022-06-22。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 336,
+      "title": "scikit-optimize（GitHub）",
+      "url": "https://github.com/scikit-optimize/scikit-optimize",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "GitHub の API（`api.github.com/repos/scikit-optimize/scikit-optimize`）の応答だけを取得して読んだ。README は S127 では読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "archived: true、pushed_at 2024-02-23。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 337,
+      "title": "GenOpt（GitHub）",
+      "url": "https://github.com/lbl-srg/GenOpt",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "GitHub の API（`api.github.com/repos/lbl-srg/GenOpt`）の応答だけを取得して読んだ。README は S127 では読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "archived: false、pushed_at 2016-10-17。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 338,
+      "title": "McKay・Beckman・Conover（1979）Comparison of Three Methods for Selecting Values of Input Variables（Technometrics）",
+      "url": "https://doi.org/10.1080/00401706.1979.10489755",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ラテン超方格の原論文として引く。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 339,
+      "title": "Morris（1991）Factorial Sampling Plans for Preliminary Computational Experiments（Technometrics）",
+      "url": "https://doi.org/10.1080/00401706.1991.10484804",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Morris 法の原論文として引く。内容（要素効果の定義）は読んでいない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 340,
+      "title": "Nelder・Mead（1965）A Simplex Method for Function Minimization（The Computer Journal）",
+      "url": "https://doi.org/10.1093/comjnl/7.4.308",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Nelder–Mead 法の原論文として引く。内容は断定していない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 341,
+      "title": "Nocedal・Wright『Numerical Optimization』（Springer、第 2 版）",
+      "url": "https://doi.org/10.1007/978-0-387-40065-5",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最適化の標準的な教科書として挙げる。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 342,
+      "title": "Saltelli ほか『Global Sensitivity Analysis. The Primer』（Wiley）",
+      "url": "https://doi.org/10.1002/9780470725184",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "大域的感度解析の教科書として挙げる。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
       "id": 350,
       "title": "OpenModelica User's Guide 1.27（FMI）",
       "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/fmitlm.html",

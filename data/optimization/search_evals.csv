@@ -1,0 +1,7 @@
+method,evaluations,G_w_per_k,C_j_per_k,sse_k2
+golden section on C (G fixed at 100),34,100.0000,996655.3,0.461426
+"Nelder-Mead, raw 1",202,100.9607,986844.2,0.432908
+"Nelder-Mead, raw 10",125,100.9607,986844.2,0.432908
+"Nelder-Mead, scaled",118,100.9607,986844.2,0.432908
+"Nelder-Mead, log",107,100.9607,986844.2,0.432908
+Gauss-Newton (iterations),7,100.9607,986844.2,0.432908

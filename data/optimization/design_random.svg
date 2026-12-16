@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420" role="img">
+<title>Random design, 16 points (seed 127)</title>
+<desc>16 points in the unit square (axes: thermal resistance and heater limit, scaled to 0-1). Some strata of each axis hold two points and others none.</desc>
+<rect x="0" y="0" width="480" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="458" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="294.80" x2="458" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="235.60" x2="458" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="176.40" x2="458" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="117.20" x2="458" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="58.00" x2="458" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="154.00" y1="354" x2="154.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="154.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="230.00" y1="354" x2="230.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="230.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="306.00" y1="354" x2="306.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="306.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="382.00" y1="354" x2="382.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="382.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="458.00" y1="354" x2="458.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="458.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="458" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<circle cx="94.94" cy="169.32" r="4" fill="#c1121f"/>
+<circle cx="292.34" cy="324.97" r="4" fill="#c1121f"/>
+<circle cx="89.34" cy="75.72" r="4" fill="#c1121f"/>
+<circle cx="233.09" cy="265.44" r="4" fill="#c1121f"/>
+<circle cx="331.83" cy="77.48" r="4" fill="#c1121f"/>
+<circle cx="195.82" cy="72.39" r="4" fill="#c1121f"/>
+<circle cx="196.83" cy="69.58" r="4" fill="#c1121f"/>
+<circle cx="346.30" cy="317.21" r="4" fill="#c1121f"/>
+<circle cx="428.55" cy="322.18" r="4" fill="#c1121f"/>
+<circle cx="112.16" cy="178.73" r="4" fill="#c1121f"/>
+<circle cx="448.93" cy="347.59" r="4" fill="#c1121f"/>
+<circle cx="439.36" cy="137.14" r="4" fill="#c1121f"/>
+<circle cx="348.27" cy="243.72" r="4" fill="#c1121f"/>
+<circle cx="221.21" cy="270.26" r="4" fill="#c1121f"/>
+<circle cx="270.18" cy="278.37" r="4" fill="#c1121f"/>
+<circle cx="114.76" cy="244.39" r="4" fill="#c1121f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">random</text>
+<text x="268.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">resistance (0-1)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heater limit (0-1)</text>
+</svg>
