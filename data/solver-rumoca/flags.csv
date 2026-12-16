@@ -1,0 +1,9 @@
+case,args,exit_code,rows,note
+solver euler,--solver euler,2,,error: invalid value 'euler' for '--solver <SOLVER>'
+solver dopri5,--solver dopri5,2,,error: invalid value 'dopri5' for '--solver <SOLVER>'
+solver BDF,--solver BDF,2,,error: invalid value 'BDF' for '--solver <SOLVER>'
+solver velimplicit,--solver velimplicit,0,501,
+dt 0,--dt 0 --t-end 5,0,501,
+rtol 0,--rtol 0 --t-end 5 --dt 0.01,1,,[EX001] simulation runtime contract violation: ME relative tolerance must be finite and positive
+"annotation StopTime=5, no --t-end",--dt 0.01,0,501,last time 5
+"annotation Solver=rk-like, no --solver",--t-end 5 --dt 0.01,0,501,output equals --solver rk-like

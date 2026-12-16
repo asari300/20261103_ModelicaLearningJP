@@ -64,8 +64,8 @@ Hairer・Wanner の第 2 巻 [314] と Brenan・Campbell・Petzold の本 [406] 
 | 大きく疎な系 | 密な線形ソルバー | LU 分解の演算が急増 | 公式（OpenModelica 手引き）、実験（式） | L2-5 |
 | 高 index | index を下げずに積分器へ | 条件が悪化。整合な初期値が要る | 公式（仕様・IDA・MATLAB）、実験 | L2-6 |
 | 高 index | 微分した式だけを積分（安定化なし） | 拘束から時間の 2 乗でずれる | 実験 | L2-6 |
-| 古い方法の整理 | OpenModelica 1.27 の `rungekutta`・`symSolver`・`symSolverSsc`・`qss` | 将来削除。理由は書かれていない | 公式（理由なし） | L3-1（準備中） |
-| 版が変わった助言 | OpenModelica latest の DASSL | 2.0.0 で削除。IDA を使う。理由は書かれていない | 公式（理由なし） | L3-1（準備中） |
+| 古い方法の整理 | OpenModelica 1.27 の `rungekutta`・`symSolver`・`symSolverSsc`・`qss` | 将来削除。理由は書かれていない | 公式（理由なし） | [L3-1](l3-1-openmodelica-solvers.md) |
+| 版が変わった助言 | OpenModelica latest の DASSL | 2.0.0 で削除。IDA を使う。理由は書かれていない | 公式（理由なし） | [L3-1](l3-1-openmodelica-solvers.md) |
 | スイッチが多い（逆向き） | 可変刻み | リセットが多く、固定刻みのようにふるまう | 公式（Simulink） | L1-7 |
 
 12 行の根拠の区分は、公式を含むもの 11 行、実験を含むもの 9 行、一般論を含むもの 1 行、実験だけのもの 1 行です。

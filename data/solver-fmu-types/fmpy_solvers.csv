@@ -1,0 +1,9 @@
+item,value
+simulate_fmu solver default,CVode
+simulate_fmu relative_tolerance default,None
+simulate_fmu step_size default,None
+simulate_fmu use_event_mode default (Co-Simulation),False
+simulate_fmu early_return_allowed default (Co-Simulation),False
+simulate_fmu set_input_derivatives default (Co-Simulation),False
+SUNDIALS libraries inside the Linux wheel,sundials_cvode.so sundials_nvecserial.so sundials_sunlinsoldense.so sundials_sunmatrixdense.so
+SUNDIALS version reported by the library,5.3.0

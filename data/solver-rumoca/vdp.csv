@@ -1,0 +1,5 @@
+solver,completed,rows,x_end,y_end,wall_s,note
+auto,yes,301,-1.5105276452102403,0.0011784203493417668,0.027,
+bdf,yes,301,-1.5105276452102403,0.0011784203493417668,0.025,
+rk-like,yes,301,-1.5106066920574392,0.0011782520919723627,7.1,
+velimplicit,no,,,,3,[EX001] non-finite derivative evaluation for state 'y'

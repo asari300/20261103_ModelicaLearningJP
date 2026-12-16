@@ -119,7 +119,8 @@ python3 -m unittest tests/test_solver_om_results.py
 ## もっと深く
 
 - 前のページ: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)、[L2-4 多段法](l2-4-multistep.md)
-- 準備中: L3-6「他の FMU 形式での利用」、L3-7「マスターアルゴリズムと連成の安定」
+- 次のページ: [L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)
+- 準備中: L3-7「マスターアルゴリズムと連成の安定」
 
 ## 出典
 
