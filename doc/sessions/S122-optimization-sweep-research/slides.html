@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S122 最適化・スイープ・感度・同定の調査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S122 最適化・スイープ・感度・同定の調査">
+
+<section class="slide" id="S01">
+  <span class="tag">S122 · 2026-12-16 · 調査と構成案</span>
+  <h1>最適化とスイープの教材は「部分的」</h1>
+  <p class="lead">所有者の問い「パラメータ最適化やスイープ探索などは網羅している？」への調査。</p>
+  <div class="big">掃引・同定・感度・不確かさは<b>1 本ずつ例がある</b>。最適化は<b>方法を教える章が無い</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">棚卸し</span>
+  <h1>いまの教材が教えていること</h1>
+  <table class="compact">
+    <tr><th>領域</th><th>場所</th><th>中身</th></tr>
+    <tr><td>掃引</td><td>36 章・22 章</td><td>R = 1〜6 の 8 点、不正値の失敗行</td></tr>
+    <tr><td>同定</td><td>33 章</td><td>tau 固定の線形最小二乗と黄金分割</td></tr>
+    <tr><td>感度</td><td>33 章</td><td>閉形式と有限差分（丸め誤差まで）</td></tr>
+    <tr><td>不確かさ</td><td>33 章</td><td>伝播と 1000 回の繰り返し（語は未使用）</td></tr>
+    <tr><td>最適化</td><td>16・17・19 章</td><td>語が 3 行出るだけ</td></tr>
+    <tr><td>実験計画・ベイズ・GA・勾配法・パレート</td><td>-</td><td>0 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">地図</span>
+  <h1>話題を 17 に分け、4 段で教える</h1>
+  <div class="cols-2">
+    <div class="card"><b>話題</b><br>掃引・実験計画・局所感度・大域感度・同定・ベイズ・勾配法・導関数不要・大域的方法・ベイズ最適化・多目的・動的最適化・UQ・サロゲート・V&amp;V・コスト・再現性</div>
+    <div class="card"><b>段</b><br>L0 外観（大学入学レベル）／L1 中身を追う（numpy）／L2 実装と仕様（Modelica・FMI・道具）／L3 原論文</div>
+  </div>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">道具</span>
+  <h1>OpenModelica は揃っている。止まっている道具が多い</h1>
+  <table class="compact">
+    <tr><th>用途</th><th>OpenModelica 1.27.2</th><th>状態</th></tr>
+    <tr><td>掃引</td><td><code>-override</code> / <code>-overrideFile</code>（併用不可）</td><td>直読で確認</td></tr>
+    <tr><td>感度</td><td><code>--calculateSensitivities</code> + IDA</td><td>手引きは「preliminary」</td></tr>
+    <tr><td>最適化</td><td><code>-g=Optimica</code> + <code>optimize</code></td><td>動くかは未実行</td></tr>
+    <tr><td>止まっている</td><td>OMOptim（削除）・OMSysIdent（2021）・ModestPy（2022）・scikit-optimize（archive）・GenOpt（2016）</td><td class="warn">保守停止</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">FMI</span>
+  <h1>仕様は最適化の用途を想定している</h1>
+  <ul>
+    <li>FMI 2.0.5 は方向微分だけ（2.1.9）。3.0.2 が随伴微分を足した（2.2.12.2）</li>
+    <li>FMU 状態の節（3.0.2 の 2.2.7.4）が「最適化器の提案する入力で初期化後の状態から再開」を用途に挙げる</li>
+    <li>このリポジトリの熱 FMU は C・G が <code>fixed</code>、状態の取得と方向微分は <code>fmi2Error</code></li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">構成案</span>
+  <h1>推奨は (ア) 章の外の掘り下げ資料</h1>
+  <table>
+    <tr><th>案</th><th>内容</th><th>波及</th></tr>
+    <tr><td>(ア) 推奨</td><td><code>book/deep-dive/optimization/</code>。L0 8・L1 15・L2 9・L3 文献案内。第 1 波は 12 ページ前後</td><td>章の字数と 36 章の検査に触れない</td></tr>
+    <tr><td>(イ)</td><td>37 章を足す</td><td><code>test_book_shape.py</code> の 36 固定、スライド・図解・marimo・カタログ・Astro</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>検証</h1>
+  <pre><code>.venv/bin/python scripts/validate_all.py
+python3 scripts/validate_repository.py
+python3 -I .claude/skills/session-docs/check_docs.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36</span><span class="l">直読の出典</span></div>
+    <div class="kpi"><span class="n">22</span><span class="l">【未確認】</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">実行した数値実験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>構成 (ア) / (イ)、字数の扱い、第 1 波の範囲</li>
+    <li>SciPy・SALib・pyDOE・Optuna・OMPython を依存に入れるか（既定は入れない）</li>
+    <li>OpenModelica の動的最適化と前進感度を手元で試してよいか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
