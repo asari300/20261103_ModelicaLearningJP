@@ -1,6 +1,6 @@
 {
-  "git_base": "2842d9ccebb31d4b12837ace45112ffcec9c5b48",
-  "created_utc": "2026-12-16T16:50:57.224152+00:00",
+  "git_base": "ce3f17f35fc2169664408427832bf46eaf12f0db",
+  "created_utc": "2026-12-16T17:11:06.175406+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -584,13 +584,13 @@
     },
     {
       "path": "book/deep-dive/solvers/index.md",
-      "size": 9667,
-      "sha256": "3b0928a13fe86224fa3bfcba1ba41763e5b6685602f946a5eb9a131096e9e27e"
+      "size": 10226,
+      "sha256": "047c067afa8b68837b673f0b58a19abfd7c5677deec7ac7614f93e0d3a779d2e"
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
-      "size": 11928,
-      "sha256": "d7855db5fe39804d2b1df0d33e1cdf472ea6e644afdfdaed4a1fd9d67233b44a"
+      "size": 11925,
+      "sha256": "732d7571f4f6745b00ace6a226393e1952aff695faf5916e9b641a08337c469a"
     },
     {
       "path": "book/deep-dive/solvers/l1-2-model-to-solver.md",
@@ -604,8 +604,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-4-order-accuracy.md",
-      "size": 10664,
-      "sha256": "931b44e2a1be63fa49979358f8e655426e2c42f785a533f292ee555c54054e95"
+      "size": 10655,
+      "sha256": "df32aa3525d0535df09625fba3ba0546b0327cb82caf601d5f8dee372bd37488"
     },
     {
       "path": "book/deep-dive/solvers/l1-5-stiffness.md",
@@ -621,6 +621,11 @@
       "path": "book/deep-dive/solvers/l1-7-dae-events.md",
       "size": 13690,
       "sha256": "0a8136dcdef683daa381a85cb8b540afc743e96c206b01c1e8e40d13fc567151"
+    },
+    {
+      "path": "book/deep-dive/solvers/l1-8-choosing.md",
+      "size": 15455,
+      "sha256": "29b2c6ebcea082563f5571f4e363562d6be1f13838bbc5b8d4e5d6c81ab38abb"
     },
     {
       "path": "book/deep-dive/solvers/l2-1-runge-kutta-butcher.md",
@@ -654,13 +659,18 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-7-not-recommended.md",
-      "size": 16115,
-      "sha256": "131e7f1411d55d904959f1c514d6e272bc88cfda366ede452e86e99c6e57f437"
+      "size": 16185,
+      "sha256": "688c443d709c462ac0d473df228d32cb7afbe74bd7264d75ec98762c329b3640"
+    },
+    {
+      "path": "book/deep-dive/solvers/l2-8-comparison.md",
+      "size": 29826,
+      "sha256": "62890bf67f79e51a92ae01b78c9505226590b10eeae9fe09bafd300b970a49d1"
     },
     {
       "path": "book/deep-dive/solvers/l3-1-openmodelica-solvers.md",
-      "size": 18005,
-      "sha256": "fb65cb59debadb9d86cc858caaf1a53051acfe784829c4d2df83420497e37aa8"
+      "size": 17981,
+      "sha256": "aeea9a8d4bb21862b8e7f3e4485a67576d504b60c18ce8b592ddff56cb25cde0"
     },
     {
       "path": "book/deep-dive/solvers/l3-2-other-tools.md",
@@ -2993,6 +3003,16 @@
       "sha256": "98e5006aea57ba46d5c146a997f9cecdad85a6a1db1ff7c16be2cd2b6d213e9d"
     },
     {
+      "path": "data/solver-summary/README.md",
+      "size": 748,
+      "sha256": "c78452d6de7edd3cc9ce7715b89ad2eebdfcc149a03aa5b07a7a9fd1f22ce87d"
+    },
+    {
+      "path": "data/solver-summary/summary.csv",
+      "size": 7239,
+      "sha256": "a6aa3a637a8e16cac9a001175de77c2b2b7dc049825bbc343fd6f2b3ba22243b"
+    },
+    {
       "path": "data/solvers/adams.csv",
       "size": 390,
       "sha256": "869eef971a26328fab2910f73de20b09ed675c4ef0bdeda4941bb61070eae149"
@@ -3504,8 +3524,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 145309,
-      "sha256": "4c53bee7ddaf3ee2ebd8b24830f66eb8b434233524a0f9f4efa4a0fb93742e09"
+      "size": 146521,
+      "sha256": "d525a93a9e3f97d64eb90cc55409e141106cfbf09fd53569f099cea59f43b9ae"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -3744,8 +3764,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 109795,
-      "sha256": "b1875906657cbb9b4c1b7eef7a23056a13db2dfca87e78dcd5e13efb1c98e290"
+      "size": 110498,
+      "sha256": "b0663322f02331def3cf9701538073fd641d3e0eb2e6df73adf371e96c5205e8"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5153,6 +5173,16 @@
       "sha256": "011963a557ff22cea27d58e611268ab89e6d3c8d4720752547442422b5874ab0"
     },
     {
+      "path": "doc/sessions/S145-solver-deep-dive-guide-comparison/slides.html",
+      "size": 4602,
+      "sha256": "3614f25c7cf5da25650fdb130872e9a7f17253b97192d97bb72a979627e44fcf"
+    },
+    {
+      "path": "doc/sessions/S145-solver-deep-dive-guide-comparison/\u89e3\u8aac\u66f8.md",
+      "size": 9267,
+      "sha256": "f7701a0e6f8e3fc58156602c85d35df8473ddcbb94ed9ae837abc508eabca3b3"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6146,6 +6176,11 @@
       "path": "log/work/2026-12-17-s143-chapters-resolve-solver-unknowns.md",
       "size": 3878,
       "sha256": "c2a1c3821cd671cdfd821b374fe47bdcc9f54da32bcc24cd9c0ad3663e056df8"
+    },
+    {
+      "path": "log/work/2026-12-17-s145-solver-deep-dive-guide-comparison.md",
+      "size": 3925,
+      "sha256": "f2b1aa2d997f29df589eb83b37db98c30444df82ad92d16494a2e9ace4bb1c5c"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -7308,6 +7343,11 @@
       "sha256": "29179b592e59dfb21a32897222798ee52dd04b346009986fcedd9d656296e1e2"
     },
     {
+      "path": "src/Python/figures/fig_solver_summary.py",
+      "size": 10721,
+      "sha256": "d072f10c3e08244ea8b899271ffae8fc6053f4f719e80f1bdb6c541afab53906"
+    },
+    {
       "path": "src/Python/figures/fig_solvers.py",
       "size": 54568,
       "sha256": "d5edbf13514a3ee47c21573f893b83e2ef6c9614f9c6685cf77d92acdc04ed63"
@@ -8133,6 +8173,11 @@
       "sha256": "d3c55d89d67b134605f74a8efd8df21610957606b1a3e4063ebc7198ded29ef0"
     },
     {
+      "path": "tests/test_solver_summary.py",
+      "size": 12552,
+      "sha256": "d1eb0aa65b2b74a331f8b986ccc94e664efcd6d42f628437accb5f09afdc3302"
+    },
+    {
       "path": "tests/test_solver_tools_libraries.py",
       "size": 6914,
       "sha256": "f32a213bb2fa71ee5dcdc23d5f773e742ac0c145326df7f40fbf791d7c168782"
@@ -8164,8 +8209,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2472,
-      "sha256": "d1e1ed3d2d8b477beba46ec81f69e9c428ebed1a97c8b460f592078fea5bc6c1"
+      "size": 2502,
+      "sha256": "e858c4166fac74de845f8cb83be9d8957c3539dd9009170ebe7dae0a18a9ba29"
     }
   ]
 }
