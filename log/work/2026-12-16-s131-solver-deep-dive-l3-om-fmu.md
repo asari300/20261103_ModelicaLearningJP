@@ -24,11 +24,11 @@
 
 ## やったこと
 
-- ページ 2: `book/deep-dive/solvers/l3-1-openmodelica-solvers.md`（地の文 4184 字）、`l3-5-fmu-embedded-solvers.md`（4178 字）。表の行は `fig_solver_om.py` が生成した行をそのまま貼り、`CLAIMS` で照合。
+- ページ 2: `book/deep-dive/solvers/l3-1-openmodelica-solvers.md`（地の文 3960 字。最初は 4184 字で、親の指示で 4000 字以下に詰めた）、`l3-5-fmu-embedded-solvers.md`（3920 字。最初は 4178 字）。表の行は `fig_solver_om.py` が生成した行をそのまま貼り、`CLAIMS` で照合。
 - コード: `src/Modelica/solver-experiments/{SolverExperiments.mo,ThermalPlantTight.mo,refresh_solver_om.py}`、`src/Python/figures/fig_solver_om.py`（別ファイル。`fig_solvers.py` は触っていない）。`data/solver-om/` に CSV 8、`comparison.csv`、`provenance.json`、`README.md`、SVG 2。既存の CSV・SVG は不変。
 - 試験: `tests/test_solver_om_results.py`（8 件、`tests/validation_groups.json` の core に登録）。
 - 入口: `book/deep-dive/solvers/index.md` の 4 行をリンクと「あり」に。既存 5 ページ（l1-1、l1-2、l1-6、l2-4、l2-5）は「もっと深く」の箇条書きだけにリンクを足した（本文は不変）。
-- 出典: `book/references.md` と `doc/research/sources-book.json` に [368]〜[377]（10 件、すべて本文）。件数の表: 本文 134 → 144、合計 249 → 259、番号のある出典 247 → 257。欠番の行は [378] 以降。
+- 出典: `book/references.md` と `doc/research/sources-book.json` に [368]〜[377]（10 件、すべて本文）。件数の表（main の b79d783 を取り込んだ後に数え直した）: 本文 143 → 153、合計 273 → 283、番号のある出典 271 → 281。欠番の行は [327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408] 以降。
 - セッション文書: `slides.html`、`解説書.md`、この記録、`doc/sessions/README.md` と `doc/plan/rebuild.md` に 1 行ずつ。
 
 ## 検証
@@ -38,14 +38,19 @@
 - 実行した（手元）: `refresh_solver_om.py` を 2 回（2 回目が最終）。omc でのビルドは 4 通り（既定、`--symSolver=impEuler`、`--symSolver=expEuler`、`--generateDynamicJacobian=symbolic`）。`methods.csv` 11 方法 × 3 モデル（と symSolver 系の追加ビルド）、`tolerance.csv`（3 モデル × 4 ソルバー × 8 許容誤差）、`intervals.csv`（50・500・5000 区間）、`flags.csv`、FMU は 4 つ（Euler、CVODE、許容誤差 1e-10 の CVODE、C 製）を 6 通りの通信刻みで実行。
 - 再現: S112 の RoomControl の 4 点（0.02466・0.0122・0.0007213・5.205e-06）、ida 0.01219、cvode 0.04011、CI の RC 2.7e-6、Euler FMU 0.96・0.0924、CVODE FMU 5.79e-4 が、すべて有効数字の全部で一致（`comparison.csv` の全行 agree）。
 - 実行していない: `-ls`・`-nls`・`--tearingMethod`（手引きの列挙だけ）、Windows・macOS の FMU、入力の微分を渡した FMU の実行、CI（未実行。push 後に親が確かめる）。
-- `build_figures.py --check`: 27 modules, 209 files, 0 differences, 0 errors（足す前は 26 modules）。
-- `tests/test_solver_om_results.py`: 8 件 OK。`tests/test_deep_dive_shape.py`・`tests/test_references_status.py`: 18 件 OK。
-- `scripts/validate_all.py`（core）: PASS=463 FAIL=0 SKIP=0（main の 38061ae に S131 を足した状態。S128 時点は 455）。
-- `check_docs.py`: 切れ 0 件（この記録を足した後）。
+- `build_figures.py --check`: 27 modules, 229 files, 0 differences, 0 errors（main 取り込み後。足す前は 26 modules）。
+- `tests/test_solver_om_results.py` 8 件、`test_deep_dive_shape.py`・`test_references_status.py`・`test_solver_experiments.py` を含む 93 件 OK（main 取り込み後）。
+- `scripts/validate_all.py`（core）: PASS=495 FAIL=0 SKIP=0（main の b79d783 を取り込んだ後。取り込む前は 463）。`--site`: 14 件 PASS。`mise run site:check`: 14 件 OK、103 ページ。
+- `check_docs.py`: 切れ 0 件（543 文書、相対リンク 1450 件）。
 - `scripts/validate_repository.py`: 0 validation errors（この記録を足した後）。
 - `scripts/build_slides.py`: 36 章 489 スライド、追跡ファイルの差分なし。`scripts/build_catalog.py build`: 追跡ファイルの差分なし。
 - ステージした差分の漏洩検査（`/home/`・ログイン名・メール・トークン・ホスト名）: 該当 0 件（試験の `assertNotIn` の 2 行を除く）。
 - CI の結果: 【親が記入】
+
+## main の取り込み（b79d783）
+
+- 衝突: `l1-2`・`l2-4`・`l2-5` の「もっと深く」（main の L2-6・L2-7 のリンクと、L3-1 のリンクを両方残した）、`book/references.md`・`doc/research/sources-book.json`（main を土台に [368]〜[377] を id で足した）、`doc/plan/rebuild.md`・`doc/sessions/README.md`（S 番号の順に S130・S131・S132）、`handoff/manifest.json`（main 側を採り、最後に作り直し）。
+- `l2-7-not-recommended.md` の「もっと深く」に L3-1 へのリンクを足した（本文の表の「L3-1（準備中）」は S132 の本文なので触っていない。次回の直し）。
 
 ## 残したこと
 
