@@ -17,6 +17,7 @@ import svgplot
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'solvers'))
 import adaptive as ad  # noqa: E402
 import control as ct  # noqa: E402
+import dae as dx  # noqa: E402
 import events as evt  # noqa: E402
 import experiments as ex  # noqa: E402
 import implicit as imp  # noqa: E402
@@ -40,7 +41,9 @@ CHAPTERS = ('book/deep-dive/solvers/l1-3-explicit-implicit.md',
             'book/deep-dive/solvers/l1-6-step-control.md',
             'book/deep-dive/solvers/l1-7-dae-events.md',
             'book/deep-dive/solvers/l2-4-multistep.md',
-            'book/deep-dive/solvers/l2-5-implicit-newton.md')
+            'book/deep-dive/solvers/l2-5-implicit-newton.md',
+            'book/deep-dive/solvers/l2-6-dae-math.md',
+            'book/deep-dive/solvers/l2-7-not-recommended.md')
 
 Z_GRID = tuple(-0.1 * k for k in range(0, 51))                    # z = lambda*dt from 0 to -5
 LIMIT_DTS = (0.0018, 0.0019, 0.00199, 0.002, 0.00201, 0.0021, 0.0022)   # [s]
@@ -678,7 +681,7 @@ def build(out):
     out = Path(out)
     values = {}
     for part in (order_part, amplification_part, stiff_part, butcher_part, family_part, adaptive_part, stability_part,
-                 control_part, events_part, multistep_part, implicit_part):
+                 control_part, events_part, multistep_part, implicit_part, dae_part):
         values.update(part(out))
     return values
 
@@ -725,7 +728,116 @@ def CLAIMS(values):
     claims += [v['ratio_min'], v['ratio_max'], v['ball_impacts'], v['ball_t_inf'], v['ball_exact'], v['jac']['dense'], v['jac']['mf'], v['ratio_1000'], v['real_axis_max']]
     claims += [f"{v['wedge'][k]} 度" for k in ('3', '4', '5', '6')]
     claims += RECORDED_TEXT + v['omc_ratios'] + [v['atol_factor']]
+    claims += dae_claims(v) + quote_claims(v)
     return claims
+
+
+# --- S132 (L2-6, L2-7): index, Pantelides-style matching, drift of the constraint, an index-3 system as it stands ---------------------
+
+EXAMPLE_LABELS = (('chapter05', '05 章の例'), ('capacitors', '並列コンデンサ'), ('pendulum', '直交座標の振り子'))
+START_LABELS = (('consistent', '整合な開始値'), ('velocity', '速度が x vx + y vy = 0 を破る'), ('position', '位置が x^2 + y^2 = L^2 を破る'))
+START_STEPS = (0.01, 0.005, 0.0025, 0.00125)
+
+
+def dae_part(out):
+    structure, summary, shown_struct, pend = [], [], {}, []
+    for key, _ in EXAMPLE_LABELS:
+        r = dx.analyse(dx.EXAMPLES[key])
+        for label, diff, _, matched in r['equations']:
+            structure.append((key, label, diff, '' if matched is None else dx.var_text(matched)))
+        summary.append((key, len(r['equations']), len(r['variables']), r['unmatched'], r['dof'], r['max_diff'], r['index']))
+        shown_struct[key] = {'eqs': str(len(r['equations'])), 'vars': str(len(r['variables'])), 'unmatched': str(r['unmatched']), 'dof': str(r['dof']),
+                             'max_diff': str(r['max_diff']), 'index': str(r['index'])}
+        if key == 'pendulum':
+            pend = [(label, str(diff), '-' if matched is None else dx.var_text(matched)) for label, diff, _, matched in r['equations']]
+    write_csv(out / 'pantelides_structure.csv', ('example', 'equation', 'differentiations', 'matched_variable'), structure)
+    write_csv(out / 'pantelides_summary.csv', ('example', 'equations', 'variables', 'equations_without_match', 'degrees_of_freedom', 'max_differentiations', 'index'), summary)
+    drift, rows, traces = {}, [], {}
+    for h in dx.DRIFT_STEPS:
+        plain, trace_plain = dx.drift_run(h)
+        stab, trace_stab = dx.drift_run(h, dx.ALPHA, dx.BETA)
+        drift[h] = (plain, stab)
+        rows.append((f'{h:g}', round(dx.DRIFT_T_END / h), *[f'{x:.4g}' for x in plain], *[f'{x:.4g}' for x in stab]))
+        if h == dx.TRACE_STEP:
+            traces = {'plain': trace_plain, 'stab': trace_stab}
+    write_csv(out / 'constraint_drift.csv', ('dt_s', 'steps', 'max_abs_g_0_10_s', 'max_abs_g_10_20_s', 'max_abs_g_20_40_s',
+                                             'stabilized_max_abs_g_0_10_s', 'stabilized_max_abs_g_10_20_s', 'stabilized_max_abs_g_20_40_s'), rows)
+    floor = 1e-16
+    svgplot.line_chart(
+        out / 'constraint_drift.svg',
+        [{'name': 'index 1, no stabilization', 'x': [t for t, _ in traces['plain']], 'y': [math.log10(max(abs(g), floor)) for _, g in traces['plain']], 'color': '#c1121f'},
+         {'name': 'Baumgarte a = b = 5', 'x': [t for t, _ in traces['stab']], 'y': [math.log10(max(abs(g), floor)) for _, g in traces['stab']], 'color': '#1f6fb2', 'dash': '7 4'}],
+        title='Constraint residual of the Cartesian pendulum in index-1 form, with and without Baumgarte stabilization',
+        desc='Pendulum of length 1 m released at 30 degrees, fixed-step RK4 with step 0.05 s over 40 s. log10 of the absolute residual x^2 + y^2 - L^2 against time. Without stabilization the residual keeps growing (it is about four times larger each time the time doubles, up to about 0.017 at 40 s). With Baumgarte stabilization it stays near 2e-5.',
+        x_label='time (s)', y_label='log10 of |x^2 + y^2 - L^2|')
+    ref = dx.reference()
+    be = [(h, dx.be_run(h, ref)) for h in dx.IDX3_STEPS]
+    write_csv(out / 'index3_backward_euler.csv', ('dt_s', 'condition_number_1_norm', 'newton_iterations_total', 'error_x_at_1_s', 'error_vx_at_1_s', 'error_lambda_at_1_s'),
+              [(f'{h:g}', f"{r['cond']:.4g}", r['iters'], f"{r['x']:.4g}", f"{r['vx']:.4g}", f"{r['lam']:.4g}") for h, r in be])
+    starts = {name: [dx.first_step(h, s) for h in START_STEPS] for name, s in dx.inconsistent_starts().items()}
+    write_csv(out / 'index3_inconsistent_start.csv', ('start', *[f'lambda_after_first_step_dt_{h:g}' for h in START_STEPS]),
+              [(name, *[f'{x:.5g}' for x in xs]) for name, xs in starts.items()])
+    ratio = lambda a, b: f'{a / b:.1f}'
+    plain, stab = zip(*[drift[h] for h in dx.DRIFT_STEPS])
+    return {
+        'dae_struct': shown_struct, 'dae_pend': pend,
+        'dae_drift': {f'{h:g}': {'steps': str(round(dx.DRIFT_T_END / h)), 'plain': [fmt(x) for x in drift[h][0]], 'stab': [fmt(x) for x in drift[h][1]]} for h in dx.DRIFT_STEPS},
+        'dae_h_ratios': [ratio(plain[i][2], plain[i + 1][2]) for i in range(3)],
+        'dae_t_ratios': [ratio(plain[1][1], plain[1][0]), ratio(plain[1][2], plain[1][1])],
+        'dae_gain': [ratio(plain[i][2], stab[i][2]) for i in range(4)],
+        'dae_be': {f'{h:g}': {'cond': fmt(r['cond']), 'iters': str(r['iters']), 'x': fmt(r['x']), 'vx': fmt(r['vx']), 'lam': fmt(r['lam'])} for h, r in be},
+        'dae_cond_ratios': [ratio(be[i + 1][1]['cond'], be[i][1]['cond']) for i in range(4)],
+        'dae_lam_ratios': [ratio(be[i][1]['lam'], be[i + 1][1]['lam']) for i in range(4)],
+        'dae_starts': {name: [fmt(x, 4) for x in xs] for name, xs in starts.items()},
+        'dae_start_ratios': {name: ratio(xs[-1], xs[-2]) for name, xs in starts.items() if name != 'consistent'},
+        'dae_lam0': fmt(dx.lam_consistent(dx.START), 4),
+    }
+
+
+def dae_struct_row(v, key, label):
+    r = v['dae_struct'][key]
+    return f"| {label} | {r['eqs']} | {r['vars']} | {r['unmatched']} | {r['dof']} | {r['max_diff']} | {r['index']} |"
+
+
+def dae_pend_row(v, i):
+    label, diff, matched = v['dae_pend'][i]
+    return f'| {label} | {diff} | {matched} |'
+
+
+def dae_drift_row(v, h):
+    r = v['dae_drift'][h]
+    return f"| {h} | {r['steps']} | " + ' | '.join(r['plain']) + ' | ' + ' | '.join(r['stab']) + ' |'
+
+
+def dae_be_row(v, h):
+    r = v['dae_be'][h]
+    return f"| {h} | {r['cond']} | {r['iters']} | {r['x']} | {r['vx']} | {r['lam']} |"
+
+
+def dae_start_row(v, name, label):
+    return f"| {label} | " + ' | '.join(v['dae_starts'][name]) + ' |'
+
+
+def dae_claims(v):
+    claims = [dae_struct_row(v, k, label) for k, label in EXAMPLE_LABELS]
+    claims += [dae_pend_row(v, i) for i in range(len(v['dae_pend']))]
+    claims += [dae_drift_row(v, f'{h:g}') for h in dx.DRIFT_STEPS]
+    claims += [dae_be_row(v, f'{h:g}') for h in dx.IDX3_STEPS]
+    claims += [dae_start_row(v, k, label) for k, label in START_LABELS]
+    times = lambda xs: '、'.join(f'{x} 倍' for x in xs)
+    claims += [times(v['dae_h_ratios']), times(v['dae_t_ratios']), f"{v['dae_gain'][0]} 倍から {v['dae_gain'][3]} 倍", times(v['dae_cond_ratios']),
+               f"速度の破れで {v['dae_start_ratios']['velocity']} 倍、位置の破れで {v['dae_start_ratios']['position']} 倍", v['dae_lam0'],
+               f"`lam` の誤差は {times(v['dae_lam_ratios'])}"]
+    return claims
+
+
+def quote_claims(v):
+    """L2-7 quotes the experiments of the earlier pages: each phrase below is written in l2-7-not-recommended.md (needs the values of all parts)."""
+    ratios = [float(r['ratio']) for k, r in v['cmp'].items()]
+    h = v['heater_adaptive']['1e-6']
+    return [f"刻み {v['limit']} s 未満", f"0.0025 s では {v['two']['0.0025']['div']} 歩目", f"最大誤差 {v['heater_adaptive']['1e-3']['ig_err']}",
+            f"評価 {h['ig_evals']} 回（止めて再開は {h['sp_evals']} 回）", f"可変刻みの {min(ratios):g} 倍から {max(ratios):g} 倍",
+            f"`rtol` の {v['growth']['1e-06|80']['ratio']} 倍", f"{v['wedge']['3']} 度から {v['wedge']['6']} 度", f"約 {v['ratio_1000']} 倍の演算"]
 
 
 if __name__ == '__main__':

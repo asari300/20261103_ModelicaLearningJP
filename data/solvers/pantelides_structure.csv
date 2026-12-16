@@ -1,0 +1,17 @@
+example,equation,differentiations,matched_variable
+chapter05,E1,0,x'
+chapter05,E2,0,z
+capacitors,E1,0,v1'
+capacitors,E2,0,i2
+capacitors,E3,0,
+capacitors,E4,0,i1
+capacitors,E3',1,v2'
+pendulum,E1,0,
+pendulum,E2,0,
+pendulum,E3,0,lam
+pendulum,E4,0,vy'
+pendulum,E5,0,
+pendulum,E5',1,
+pendulum,E1',1,vx'
+pendulum,E2',1,y''
+pendulum,E5'',2,x''

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S132 ソルバーの掘り下げ: L2-6 と L2-7 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S132 ソルバーの掘り下げ L2-6・L2-7">
+
+<section class="slide" id="S01">
+  <span class="tag">S132 · 2026-12-16 · ソルバーの教材</span>
+  <h1>DAE の数学と「推奨されない」の根拠</h1>
+  <p class="lead">ソルバーの掘り下げ資料に L2-6 と L2-7 を足した</p>
+  <div class="big">「推奨されない」は<b>方法の優劣</b>ではなく、<b>問題との組</b>で読む</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L2-6: index、Pantelides の算法（この教材の実装）、dummy derivative、整合な初期値、拘束のドリフト</li>
+    <li>L2-7: 推奨されない根拠を 3 区分（公式の助言・教科書の一般論・実験）で書き、早見表を 1 つ置く</li>
+    <li>実験は標準ライブラリだけの Python。omc は回さない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>Pantelides</td><td>「この教材の実装」と書く</td><td>原論文は書誌だけ</td></tr>
+    <tr><td>高 index をそのまま</td><td>測れたことだけ書く</td><td>整合な開始値では収束した</td></tr>
+    <tr><td>L2-7</td><td>3 区分、逆向きの助言も載せる</td><td>状況次第であることを示す</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>実験の数字</h1>
+  <ul>
+    <li>index: 05 章の例 1、並列コンデンサ 2、振り子 3（拘束を 2 回微分）</li>
+    <li>拘束のずれ: 安定化なしは時間の 2 乗、刻みの 4 乗で増える。Baumgarte は一定</li>
+    <li>後退 Euler の条件数: 刻みを半分にすると 3.8〜4.0 倍</li>
+    <li>早見表 12 行: 公式を含む 11 行、実験を含む 9 行、一般論 1 行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 scripts/build_figures.py --check
+python3 -m unittest tests.test_solver_experiments tests.test_deep_dive_shape
+.venv/bin/python scripts/validate_all.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">0</span><span class="l">図の差分</span></div>
+    <div class="kpi"><span class="n">8</span><span class="l">足した出典（[400]〜[407]）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L1-8（選び方）→ L2-8（比較表）→ L3-1（omc の実行が要る）</li>
+    <li>判断待ちは解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
