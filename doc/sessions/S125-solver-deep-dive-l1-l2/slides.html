@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S125 ソルバーの掘り下げ資料 L1-1・L1-2・L2-1〜L2-3 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S125 ソルバーの掘り下げ資料 L1-1・L1-2・L2-1〜L2-3">
+
+<section class="slide" id="S01">
+  <span class="tag">S125 · 2026-12-16 · ソルバーの教材</span>
+  <h1>ソルバーの掘り下げ資料に 5 ページ足した</h1>
+  <p class="lead">用語と地図、モデルの受け取る形、RK 法と Butcher 表、Dormand–Prince、安定領域</p>
+  <div class="big">数字は標準ライブラリの<b>実験の出力</b>と照合した。原論文との照合は<b>未確認</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L1-1、L1-2、L2-1、L2-2、L2-3 の 5 ページを書く</li>
+    <li>入口の「準備中」をリンクにし、S123 の 3 ページの「もっと深く」から導線を足す</li>
+    <li>実験 X03（安定関数）と可変刻みの Dormand–Prince を足す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>係数の出どころ</td><td>Wikipedia 表を SciPy と照合済み、原論文は未照合と書く</td><td>原論文は書誌のみ</td></tr>
+    <tr><td>教科書</td><td>書誌のみ。内容は断定しない</td><td>本文を読んでいない</td></tr>
+    <tr><td>定理</td><td>二次情報と明記し、実験の範囲と分ける</td><td>実験したのは R(z) と限界</td></tr>
+    <tr><td>仕様の読み</td><td>付録 B を直読。BLT・状態選択の語は無い</td><td>仕様が決めないことを切り分ける</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>実験の構成</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="構成図">
+    <rect class="svg-box" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">rk / stability / adaptive</text>
+    <line class="svg-line" x1="230" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">fig_solvers CLAIMS</text>
+    <line class="svg-line" x1="520" y1="130" x2="590" y2="130"/>
+    <rect class="svg-box" x="590" y="90" width="180" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">5 ページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">実験の数字</span>
+  <h1>実行した結果（手元、標準ライブラリ）</h1>
+  <table>
+    <tr><th>方法</th><th>実軸の限界</th><th>虚軸の限界</th></tr>
+    <tr><td>Euler</td><td>2.0000</td><td>0</td></tr>
+    <tr><td>Heun</td><td>2.0000</td><td>0</td></tr>
+    <tr><td>RK4</td><td>2.7853</td><td>2.8284</td></tr>
+    <tr><td>Dormand–Prince</td><td>3.3066</td><td>0.9972</td></tr>
+  </table>
+  <p>可変刻み（5 s）: 採用 18・62・240、棄却 2・4・6、評価 121・397・1477</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_solvers.py &gt; /dev/null
+.venv/bin/python scripts/build_figures.py --check
+mise run site:check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">0</span><span class="l">図の差</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">新規ページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L1-6 刻み制御と許容誤差（adaptive.py を使い回す）</li>
+    <li>L2-4 多段法（stability.py を使い回す）</li>
+    <li>所有者の判断待ちは解説書の「次回」に 5 件</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

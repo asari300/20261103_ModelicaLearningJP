@@ -1,0 +1,10 @@
+method,stages,explicit,order_by_tree_conditions
+Euler,1,yes,1
+Heun,2,yes,2
+RK4,4,yes,4
+Dormand-Prince 5(4),7,yes,5
+Midpoint,2,yes,2
+Ralston,2,yes,2
+Backward Euler,1,no,1
+Trapezoid,2,no,2
+Implicit midpoint,1,no,2

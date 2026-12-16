@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[309] 以降。[29]（Reference FMUs README）はどの章も引かない。",
+  "note": "本編（book/chapters）の章が [n] で引く出典。1〜37 は sources-research.json の番号と同じ（[30]〜[37] を引く章は 18・19・34 章）で、本編の章が足したのは 38〜67・70〜77・80〜86・90〜95・100〜104・110〜118・120〜123・130〜134・140〜142・150〜154・160〜162・164・170〜177・180〜183・190〜194・200〜203・210〜219・220〜223（S067 が 38〜63、S070 が 64〜67 と 80〜86、S086 が第 2 波の残りを登録した）。番号は振り直していない。飛びは空き（68〜69、78〜79、87〜89、96〜99、105〜109、119、124〜129、135〜139、143〜149、155〜159、163、165〜169、178〜179、184〜189、195〜199、204〜209、224 以降）。取得の方法（how）は、各章の「制約と出典」と doc/plan/book-handoff/P*.md の記述を写したもの（S067・S086 は再取得していない）。same_document_as は、同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない）。reachability_s067 は S067 に URL へ GET して返った HTTP の状態だけで、内容は確かめていない（reachability_s086 は S086 が 2026-12-03 に同じ形で確かめた状態。97 URL がすべて 200。github.com の blob 14 件は一度 503 で、30 秒待って 200）。S070 で足した 64〜67 と 80〜86 は URL を開き直しておらず、どちらの reachability も無い。S086 で足した第 2 波の項（70〜77、90〜95、100〜104、110〜118、120〜123、130〜134、140〜142、150〜154、160〜162、164、170〜177、180〜183、190〜194、200〜203、210〜219、220〜223）は reachability_s086 を持つ。内容は確かめていない。 S093（第 3 波の統合）で、第 3 波の 8 章（18・19・23・24・26・27・34・35）が使う番号を足した: 230〜235、240〜242、250〜253、260、270〜275、280〜287、300〜306 の 35 件（`sources` に）と、旧い番号 [7]・[8]・[15]〜[17]・[21]・[30]〜[37] の再確認（`existing_numbers_rechecked` に）、[62]・[222] の章の追加。 取得の方法（how）は引き継ぎ（P13*.md・P14*.md）の記述を写したもの。reachability_s093 は S093 が 2026-12-03 に GET して返った HTTP の状態だけで、内容は確かめていない（`github.com` の blob 5 件は一度 503 で、30 秒待って 200。Spoken Tutorial の検索は 403 で、18 章の記述と同じ）。 [271] は [131]・[171] と、[234] は [161] と同じ文書。[272] は [164]・[177] と同じリリースで URL が別（related_to）。空き番号は [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[354] 以降（掘り下げ資料の [309]〜[314] は S123、[315]〜[326]・[328] は S125、[330]〜[342] は S127 が足した）。[29]（Reference FMUs README）はどの章も引かない。",
   "read_level_legend": {
     "body": {
       "label": "本文",
@@ -4572,6 +4572,276 @@
       "evidence": "書誌（Springer SSCM 14、1996、DOI）の確認だけ。本文は読んでいない。掘り下げ L1-5 は剛い問題の標準的な教科書として名前を挙げるだけで、内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 315,
+      "title": "Modelica 仕様 3.6: Appendix B Modelica DAE Representation",
+      "url": "https://specification.modelica.org/maint/3.6/modelica-dae-representation.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 80,782 バイト。生成日 2023-03-09。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "平坦化の 4 段階、式 (B.1a)〜(B.1d) と変数 p・t・x・y・z・m・c、ハイブリッド DAE、積分とイベントの 4 段階、DAE index 2 か 3、Pantelides の算法 should be applied、index 低減後は陽的 RK も使える。BLT・状態選択・tearing・dummy derivative の語は無い（sorted の 1 語だけが離散変数の文脈）。付録 B に節番号は無い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 316,
+      "title": "Modelica 仕様 3.6: Chapter 8 Equations",
+      "url": "https://specification.modelica.org/maint/3.6/equations.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 8 章の節の一覧と 8.4〜8.6 を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "8.4 の完全マッチング（perfect matching rule）、8.5 のイベント、8.6 の初期化（index 低減のための微分で式と未知数が増える、式と未知数の数が一致する）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 317,
+      "title": "Dormand–Prince method（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 128,397 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "7 段で評価 6 回（FSAL）、5 次の誤差を最小にする係数選び、局所外挿、Butcher 表。二次情報。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 318,
+      "title": "SciPy: rk.py（RK45 ほか、main）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/rk.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 33,075 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RK45 の C・A・B・E（E = b̂ − b）、SAFETY 0.9・MIN_FACTOR 0.2・MAX_FACTOR 10、誤差ノルムの形、採用（ノルム < 1）と棄却の規則、局所外挿、4 次の補間多項式。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 319,
+      "title": "SciPy: common.py（main）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/common.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 15,995 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RMS ノルム（norm）と、最初の刻みを選ぶ関数 select_initial_step（Hairer ほか II.4）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 320,
+      "title": "Stiff equation（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/Stiff_equation",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 416,167 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "剛性は厳密な定義より直感的な説明が多い、剛性比は必要でも十分でもない、Dahlquist の試験方程式と安定領域、A 安定（安定領域が左半平面を含む）、L 安定（R(∞)=0）、A 安定な線形多段法は 2 次まで、BDF の A 安定は 2 次まで。二次情報。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 321,
+      "title": "List of Runge–Kutta methods（Wikipedia）",
+      "url": "https://en.wikipedia.org/wiki/List_of_Runge%E2%80%93Kutta_methods",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 368,460 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "中点法・Heun 法・Ralston 法の Butcher 表、Ralston 法は minimum local error bound。二次情報。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 322,
+      "title": "OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 143,255 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "--indexReductionMethod の既定 dynamicStateSelection、--matchingAlgorithm の既定 PFPlusExt、--tearingMethod の既定 cellier、--daeMode の既定は false（系全体を IDA に渡し代数ソルバーは使わない）。版なしの URL（1.27 系）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 323,
+      "title": "OpenModelica 利用者の手引き 1.27: Solving Modelica Models",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 102,051 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "積分法の表（DASSL・IDA・CVODE・GBODE・Euler）、DASSL の内部の方程式は密行列の方法、既定の ODE のシミュレーションと --daeMode の DAE モード。版なしの URL（1.27 系）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
+    },
+    {
+      "id": 324,
+      "title": "Dormand, Prince: A family of embedded Runge-Kutta formulae（J. Comput. Appl. Math. 6(1), 1980）",
+      "url": "https://doi.org/10.1016/0771-050X%2880%2990013-3",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・掲載誌・年を確認、S125）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・掲載誌・1980 年・19–26 頁）の確認だけ。係数の原論文との照合はしていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 325,
+      "title": "Pantelides: The Consistent Initialization of Differential-Algebraic Systems（SIAM J. Sci. Stat. Comput. 9(2), 1988）",
+      "url": "https://doi.org/10.1137/0909014",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・掲載誌・年を確認、S125）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・掲載誌・1988 年・213–231 頁）の確認だけ。算法の中身は読んでいない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 326,
+      "title": "Butcher: Numerical Methods for Ordinary Differential Equations（Wiley、2016）",
+      "url": "https://doi.org/10.1002/9781119121534",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・掲載誌・年を確認、S125）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・出版社・2016 年）の確認だけ。根つき木と次数条件の内容は読んでいない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 328,
+      "title": "Runge–Kutta methods（Wikipedia、S125 で本文を取得。312 と同じ URL）",
+      "url": "https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 587,022 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "行和の条件は単独で必要でも十分でもない、2 段 2 次の条件、段数の下限の表（次数 1〜8 で 1・2・3・4・6・7・9・11）と Butcher の障壁、安定関数 R(z) = 1 + z b^T (I − zA)^(-1) e、陽的 RK の R は多項式で A 安定になれない、R(z) = exp(z) + O(z^(p+1))、Gauss–Legendre は s 段で 2s 次・A 安定。二次情報。S123 の [312] は同じページを要約経由で読んだもの。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S125 で取得"
     },
     {
       "id": 330,
