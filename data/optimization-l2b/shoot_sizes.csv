@@ -1,0 +1,4 @@
+method,variables,equality_constraints,kkt_size,hessian_nnz,hessian_fraction,jacobian_nnz,jacobian_fraction,kkt_fraction,multiply_adds
+single,64,0,64,4096,1.0000,0,,1.0000,89440
+multiple,71,7,78,871,0.1728,65,0.1308,0.1645,5079
+collocation,160,96,256,160,0.0063,255,0.0166,0.0102,1051

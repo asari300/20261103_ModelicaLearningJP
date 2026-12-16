@@ -141,7 +141,7 @@ python3 -m unittest tests/test_optimization_experiments_l2.py
 
 - 前のページ: [L1-5](l1-5-gradient-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)（入力の上限）
 - 関連: [L2-1](l2-1-least-squares-qr-svd.md)（条件数）、[L3-4](l3-4-omc-optimize.md)（Ipopt の実行）
-- 準備中: L2-7「単一射撃・多重射撃・直接選点法」、L2-8「多目的最適化（NSGA-II）」
+- 次の段: [L2-7](l2-7-shooting.md)。準備中: L2-8「多目的最適化（NSGA-II）」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

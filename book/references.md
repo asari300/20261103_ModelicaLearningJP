@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 180 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 16 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 130 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 183 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 17 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 141 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 1 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 331 | 27 |
+| 合計 | | 346 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 329 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 344 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[459]・[500]〜[505]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -228,7 +228,7 @@ S070 で、29 章と 11 章の番号が [38]〜[63] と衝突していたのを�
 
 S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が本文で使っている番号を、振り直さずにそのまま登録した。取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。取得の方法は各章の「制約と出典」と `doc/plan/book-handoff/P13*.md`・`P14*.md` の記述を写したもので、S093 が確かめたのは URL に GET して返った HTTP の状態だけ（`reachability_s093`。Spoken Tutorial の検索 [303] は 403）。
 
-- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534] 以降。34 章は [320]〜[339] を予約したが使わなかった。
+- 空き番号（欠番。本文では使われていない）: [224]〜[229]、[236]〜[239]、[243]〜[249]、[254]〜[259]、[261]〜[269]、[276]〜[279]、[288]〜[299]、[327]・[329]・[343]〜[349]・[378]・[379]・[396]〜[399]・[408]〜[419]・[428]〜[439]・[460]〜[499]・[506]〜[519]・[534]〜[569]・[585] 以降。34 章は [320]〜[339] を予約したが使わなかった。
 - 同じ URL・同じ文書を別の番号で引いているもの（本文の番号は変えていない。各項に「同じ文書」と注記した）: [234]＝[161]、[271]＝[131]＝[171]。[272] は [164]＝[177] と同じリリースで、URL は API の JSON で別。
 - 番号が既存の出典を第 3 波の章が引くもの: [7]（18 章）、[8]（27 章）、[15]〜[17]（34 章）、[62]（23 章）、[222]（19 章）、[260]（19・27 章）。
 
@@ -481,3 +481,18 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [531] https://coin-or.github.io/Ipopt/OPTIONS.html — Ipopt 文書: Ipopt Options（`bound_relax_factor`・`mu_strategy`。掘り下げ最適化 L2-2） 〔本文、2026-12-16〕
 [532] https://doi.org/10.1007/s101070100244 — Fletcher・Leyffer（2002）Nonlinear programming without a penalty function（Math. Programming 91。書誌のみ。掘り下げ最適化 L2-2） 〔要旨、2026-12-16〕
 [533] https://doi.org/10.1137/S0036144504446096 — Gill・Murray・Saunders（2005）SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization（SIAM Review 47。書誌のみ。掘り下げ最適化 L2-2） 〔要旨、2026-12-16〕
+[570] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvodes/guide/source/Mathematics.rst — SUNDIALS v7.9.0 CVODES Mathematics Considered（Mathematics.rst。前進感度・随伴感度・チェックポイント。冒頭と随伴感度の節を読んだ。掘り下げ最適化 L2-3） 〔一部、2026-12-17〕
+[571] https://doi.org/10.1175/1520-0493%281997%29125%3C3373%3AFDOAOA%3E2.0.CO%3B2 — Sirkes・Tziperman（1997）Finite Difference of Adjoint or Adjoint of Finite Difference?（Monthly Weather Review 125。書誌のみ。掘り下げ最適化 L2-3） 〔要旨、2026-12-17〕
+[572] https://doi.org/10.1137/1.9780898717761 — Griewank・Walther（2008）Evaluating Derivatives（SIAM、第 2 版。書誌のみ。掘り下げ最適化 L2-3） 〔要旨、2026-12-17〕
+[573] https://arxiv.org/abs/1502.05767 — Baydin ほか（2018）Automatic differentiation in machine learning: a survey（JMLR 18。arXiv の要旨のページのみ。掘り下げ最適化 L2-3） 〔要旨、2026-12-17〕
+[574] https://doi.org/10.1016/S0378-4754%2800%2900270-6 — Sobol'（2001）Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates（Math. Comput. Simul. 55。書誌のみ。掘り下げ最適化 L2-4） 〔要旨、2026-12-17〕
+[575] https://doi.org/10.1016/j.cpc.2009.09.018 — Saltelli ほか（2010）Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index（Comput. Phys. Commun. 181。書誌のみ。掘り下げ最適化 L2-4） 〔要旨、2026-12-17〕
+[576] https://doi.org/10.1016/S0010-4655%2898%2900154-4 — Jansen（1999）Analysis of variance designs for model output（Comput. Phys. Commun. 117。書誌のみ。掘り下げ最適化 L2-4） 〔要旨、2026-12-17〕
+[577] https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/analyze/sobol.py — SALib v1.5.2 `analyze/sobol.py`（1 次・全効果の推定式。掘り下げ最適化 L2-4） 〔本文、2026-12-17〕
+[578] https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/sample/sobol.py — SALib v1.5.2 `sample/sobol.py`（標本の行数 N(D+2)。掘り下げ最適化 L2-4） 〔本文、2026-12-17〕
+[579] https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/test_functions/Ishigami.py — SALib v1.5.2 `test_functions/Ishigami.py`（Ishigami 関数と 1 次指数の値。掘り下げ最適化 L2-4） 〔本文、2026-12-17〕
+[580] https://doi.org/10.1137/1.9780898718577 — Betts（2010）Practical Methods for Optimal Control and Estimation Using Nonlinear Programming（SIAM、第 2 版。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
+[581] https://doi.org/10.1137/1.9780898719383 — Biegler（2010）Nonlinear Programming: Concepts, Algorithms, and Applications to Chemical Processes（SIAM。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
+[582] https://doi.org/10.2514/3.20223 — Hargraves・Paris（1987）Direct trajectory optimization using nonlinear programming and collocation（J. Guidance, Control, and Dynamics 10。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
+[583] https://doi.org/10.1137/16M1062569 — Kelly（2017）An Introduction to Trajectory Optimization: How to Do Your Own Direct Collocation（SIAM Review 59。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕
+[584] https://doi.org/10.1137/1.9781611971231 — Ascher・Mattheij・Russell（1995）Numerical Solution of Boundary Value Problems for Ordinary Differential Equations（SIAM。書誌のみ。掘り下げ最適化 L2-7） 〔要旨、2026-12-17〕

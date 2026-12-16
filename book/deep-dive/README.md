@@ -60,6 +60,7 @@ L0 は章そのもので、新しいページは作りません。章は外観�
 | --- | --- |
 | `tests/test_deep_dive_shape.py` | 冒頭の欄、節の並び、出典の URL と確認日、字数、出典の番号が `references.md` にあること、入口の一覧とファイルの一致 |
 | `tests/test_solver_experiments.py` | 実験の性質（次数、安定の限界、Butcher 表）とページの数値の一致 |
+| `tests/test_optimization_experiments_l2b.py` | L2-3・L2-4・L2-7 の実験の性質（前進感度と随伴の一致と回数、Sobol 推定の誤差、射撃と選点の一致、不安定な系）とページの数字の一致（S140） |
 | `tests/test_optimization_experiments.py` | 最適化の資料の実験の性質（格子・ラテン超方格・有限差分・ガウス・ニュートン法・黄金分割・Nelder–Mead 法）と、ページの数値の一致（S127） |
 | `python3 scripts/validate_repository.py` | Markdown のリンク切れ（この資料も含む） |
 | `mise run site:check` | サイトの `/deep-dive/` の内部リンク切れ 0 |

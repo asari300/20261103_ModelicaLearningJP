@@ -1,0 +1,5 @@
+method,S_G,S_C,rel_error_G,rel_error_C
+closed form,-3.96361676,-5.51819162,0.00e+00,0.00e+00
+"forward sensitivity (RK4, 20 steps)",-3.96361768,-5.51819041,2.30e-07,2.19e-07
+"central difference (RK4, h = 1e-5)",-3.96361768,-5.51819041,2.30e-07,2.19e-07
+"omc IDA (tolerance 1e-10, L3-3)",-3.96361678,-5.51817534,3.32e-09,2.95e-06

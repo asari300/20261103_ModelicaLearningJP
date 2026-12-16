@@ -92,7 +92,8 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 前のページ: [L1-6 大域的な方法](l1-6-global-methods.md)（乱数を探索に使う）
 - 次のページ: [L1-11 計算コストと再現性](l1-11-cost-reproducibility.md)
 - 関連: [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md)（重いモデルの代わりに軽い近似でモンテカルロ法を回す）
-- 準備中: L2-4「Sobol 指数の分散分解」、L2-5「ベイズ推定と事後分布」
+- 次の段: [L2-4 Sobol 指数の分散分解](l2-4-sobol.md)
+- 準備中: L2-5「ベイズ推定と事後分布」
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

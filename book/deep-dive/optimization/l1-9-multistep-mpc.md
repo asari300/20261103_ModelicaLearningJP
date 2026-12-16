@@ -67,7 +67,7 @@ N = 8 では、全探索の 24576 回の前進計算と、勾配法の 10568 回
 
 ## multiple shooting と選点法
 
-single shooting は、変数が暖房だけで少ない代わりに、先の温度が前の暖房すべてに依存します。**multiple shooting** は区間を分け、各区間の初期の状態も変数にして、区間のつなぎ目の一致を拘束にします [422]（L2-7、準備中）。**選点法**（collocation）は、状態も各点の変数にして、微分方程式を区間の点での条件にします。
+single shooting は、変数が暖房だけで少ない代わりに、先の温度が前の暖房すべてに依存します。**multiple shooting** は区間を分け、各区間の初期の状態も変数にして、区間のつなぎ目の一致を拘束にします [422]（[L2-7](l2-7-shooting.md)）。**選点法**（collocation）は、状態も各点の変数にして、微分方程式を区間の点での条件にします。
 
 OpenModelica の手引きは、組み込みの動的最適化を、Optimica（「currently partially supported」）と選点法で、1 回の実行で解くと書きます。`-g=Optimica` のあと `optimize(...)` を呼び、手引きの例は `numberOfIntervals=16` です [501]。組み込み関数の `optimize` の引数の既定の `numberOfIntervals` は 500 です [425]。実行した結果は [L3-4](l3-4-omc-optimize.md) です。
 
@@ -97,7 +97,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 次のページ: [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md)
 - 関連: [L1-7](l1-7-pareto-front.md)（重み `w` を設計変数にする）、[L1-5](l1-5-gradient-methods.md)
 - 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)（入力の上限の乗数）
-- 準備中: L2-7「単一射撃・多重射撃・直接選点法」
+- 次の段: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
 - 実行して確かめた: [L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 

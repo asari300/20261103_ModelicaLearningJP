@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Passes through the model equations for one gradient against the number of parameters</title>
+<desc>log10 of the number of passes through the model equations (f, forward products, reverse products) needed for the gradient of the cost of the 96 step room with respect to N parameters, against log10 of N for N = 1 to 96. The central difference and the forward sensitivity grow in proportion to N; the adjoint stays at 192.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="313.08" x2="698" y2="313.08" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="317.08" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2.5</text>
+<line x1="78" y1="243.94" x2="698" y2="243.94" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="247.94" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3.0</text>
+<line x1="78" y1="174.81" x2="698" y2="174.81" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="178.81" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3.5</text>
+<line x1="78" y1="105.68" x2="698" y2="105.68" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="109.68" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4.0</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="240.29" y1="354" x2="240.29" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="240.29" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.5</text>
+<line x1="390.67" y1="354" x2="390.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="390.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="541.04" y1="354" x2="541.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="541.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.5</text>
+<line x1="691.41" y1="354" x2="691.41" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="691.41" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.04 180.46,301.42 270.99,259.79 361.52,218.17 452.05,176.55 542.59,134.93 686.08,68.96" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,343.04 180.46,318.69 270.99,288.02 361.52,252.72 452.05,214.53 542.59,174.70 686.08,109.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,343.04 180.46,343.04 270.99,343.04 361.52,343.04 452.05,343.04 542.59,343.04 686.08,343.04" fill="none" stroke="#2a9d4b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">central difference</text>
+<line x1="238" y1="24" x2="256" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="262" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">forward sensitivity</text>
+<line x1="405" y1="24" x2="423" y2="24" stroke="#2a9d4b" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="429" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">adjoint</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of the number of parameters N</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of passes</text>
+</svg>

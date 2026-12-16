@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S140 最適化 L2（随伴・Sobol・射撃） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S140 最適化 L2">
+
+<section class="slide" id="S01">
+  <span class="tag">S140 · 2026-12-17 · 掘り下げ資料</span>
+  <h1>最適化の掘り下げ資料 L2: 随伴・Sobol・射撃</h1>
+  <p class="lead">標準ライブラリだけの Python で、手法の中身を数字で確かめた</p>
+  <div class="big">N = 96 のとき、勾配 1 回の計算は差分 <b>18432</b>、随伴 <b>192</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>L2-3: 感度方程式を手で導き、前進感度と随伴法の回数と勾配を比べる</li>
+    <li>L2-4: Sobol 指数を Ishigami 関数と 36 章の部屋で推定する</li>
+    <li>L2-7: 単一射撃・多重射撃・直接選点法を、L3-4 の部屋で解き比べる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>実験の数字</h1>
+  <table>
+    <tr><th>ページ</th><th>結果</th></tr>
+    <tr><td>L2-3</td><td>前進感度は RK4 の次数で閉形式に収束。IDA は S_G で 3.3e-9。N = 96 で差分 18432、前進 9312、随伴 192</td></tr>
+    <tr><td>L2-3</td><td>連続の随伴と離散の随伴の勾配の相対差は刻みに比例（0.156 から 0.009）</td></tr>
+    <tr><td>L2-4</td><td>Ishigami の推定誤差は N = 100 で 0.123、10000 で 0.011（1/√N）。部屋は電力量の ST の和が 1.01</td></tr>
+    <tr><td>L2-7</td><td>3 つの解は 1e-9 以内で一致、omc の q と 9.6e-7 kW。消去の乗加算は 89440、5079、1051</td></tr>
+    <tr><td>L2-7</td><td>不安定な系（λT = 20）で、単一射撃は全部の桁を失い、多重射撃は 1e-11 未満</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="自作のコードから CSV、ページと試験への流れ">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">adjoint・sobol・shooting</text>
+    <line class="svg-line" x1="230" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">CSV</text>
+    <line class="svg-line" x1="500" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">ページと試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/figures/fig_optimization_l2b.py
+python3 -m unittest tests/test_optimization_experiments_l2b.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">新しいページ</span></div>
+    <div class="kpi"><span class="n">18</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>L2-7 は有効集合を L2-2 から借りた。有効集合を探す解法の自作は行わない</li>
+    <li>基準にした選点法の解は、独立な解析解ではない（【未確認】と書いた）</li>
+    <li>references.md の件数と欠番の行は、並行のワーカーの出典が入った後に親が数え直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

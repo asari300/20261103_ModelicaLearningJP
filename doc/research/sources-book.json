@@ -7182,6 +7182,306 @@
       "evidence": "大規模な SQP の実装の名前として挙げる（L2-2）。名前だけ。",
       "read_level": "summary",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 570,
+      "title": "SUNDIALS v7.9.0 CVODES: Mathematics Considered (Mathematics.rst)",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvodes/guide/source/Mathematics.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で raw を取得し、冒頭（前進・随伴の定義）と随伴感度の節（随伴方程式・チェックポイント）を読んだ。ほかの節は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "前進感度はサイズ (1 + N_s) N の方程式にほぼ等しい。随伴は少数の目的の量の勾配に向く。随伴方程式は dλ/dt = -(f_y)* λ - (g_y)*、λ(T) = 0。チェックポイント。半離散化の PDE で、離散化した随伴方程式と離散化した式の随伴のどちらも積分できる（L2-3）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 571,
+      "title": "Sirkes・Tziperman (1997) Finite Difference of Adjoint or Adjoint of Finite Difference? (Monthly Weather Review 125)",
+      "url": "https://doi.org/10.1175/1520-0493%281997%29125%3C3373%3AFDOAOA%3E2.0.CO%3B2",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "離散の随伴と連続の随伴の違いを問う題名として挙げる（L2-3）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 572,
+      "title": "Griewank・Walther (2008) Evaluating Derivatives (SIAM, 2nd ed.)",
+      "url": "https://doi.org/10.1137/1.9780898717761",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "自動微分の教科書として挙げる（L2-3）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 573,
+      "title": "Baydin et al. (2018) Automatic differentiation in machine learning: a survey (JMLR 18)",
+      "url": "https://arxiv.org/abs/1502.05767",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "arXiv の要旨のページを `curl -sL` で取得し、メタデータの要旨を読んだ。本文（PDF）は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "自動微分は、導関数をプログラムとして効率よく正確に求める技術の総称（要旨の記述）。L2-3 で名前として挙げる。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 574,
+      "title": "Sobol' (2001) Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates (Math. Comput. Simul. 55)",
+      "url": "https://doi.org/10.1016/S0378-4754%2800%2900270-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "分散分解（Sobol 指数）の出どころとして挙げる（L2-4）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 575,
+      "title": "Saltelli et al. (2010) Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index (Comput. Phys. Commun. 181)",
+      "url": "https://doi.org/10.1016/j.cpc.2009.09.018",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1 次指数の推定の標本の取り方（A・B・AB_i）の出どころとして挙げる（L2-4）。式は SALib のソース [577] の記述から。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 576,
+      "title": "Jansen (1999) Analysis of variance designs for model output (Comput. Phys. Commun. 117)",
+      "url": "https://doi.org/10.1016/S0010-4655%2898%2900154-4",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "全効果指数の推定式の出どころとして挙げる（L2-4）。式は SALib のソース [577] の記述から。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 577,
+      "title": "SALib v1.5.2 src/SALib/analyze/sobol.py",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/analyze/sobol.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で raw を取得し、読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "first_order = mean(B (AB - A)) / var(A と B を合わせた出力)、total_order = 0.5 mean((A - AB)^2) / var。ブートストラップの信頼区間（L2-4）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 578,
+      "title": "SALib v1.5.2 src/SALib/sample/sobol.py",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/sample/sobol.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で raw を取得し、読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "2 次の指数なしで標本の行数は N (D + 2)。Sobol' 列（scramble）で A と B を作る（L2-4）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 579,
+      "title": "SALib v1.5.2 src/SALib/test_functions/Ishigami.py",
+      "url": "https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/test_functions/Ishigami.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で raw を取得し、読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Ishigami 関数 sin x1 + A sin(x2)^2 + B x3^4 sin x1、A = 7、B = 0.1、期待される 1 次指数 0.3139・0.4424・0.0（L2-4）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 580,
+      "title": "Betts (2010) Practical Methods for Optimal Control and Estimation Using Nonlinear Programming (SIAM, 2nd ed.)",
+      "url": "https://doi.org/10.1137/1.9780898718577",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "直接法の教科書として挙げる（L2-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 581,
+      "title": "Biegler (2010) Nonlinear Programming: Concepts, Algorithms, and Applications to Chemical Processes (SIAM)",
+      "url": "https://doi.org/10.1137/1.9780898719383",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "直接法の教科書として挙げる（L2-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 582,
+      "title": "Hargraves・Paris (1987) Direct trajectory optimization using nonlinear programming and collocation (J. Guidance, Control, and Dynamics 10)",
+      "url": "https://doi.org/10.2514/3.20223",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "直接選点法の名前の出どころとして挙げる（L2-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 583,
+      "title": "Kelly (2017) An Introduction to Trajectory Optimization: How to Do Your Own Direct Collocation (SIAM Review 59)",
+      "url": "https://doi.org/10.1137/16M1062569",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "台形則・Hermite-Simpson 則の直接選点法の入門として挙げる（L2-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 584,
+      "title": "Ascher・Mattheij・Russell (1995) Numerical Solution of Boundary Value Problems for Ordinary Differential Equations (SIAM)",
+      "url": "https://doi.org/10.1137/1.9781611971231",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "境界値問題の多重射撃の教科書として挙げる（L2-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

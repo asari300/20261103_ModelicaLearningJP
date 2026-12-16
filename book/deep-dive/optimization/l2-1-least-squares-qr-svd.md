@@ -133,7 +133,7 @@ python3 -m unittest tests/test_optimization_experiments_l2.py
 
 - 前のページ: [L1-3](l1-3-identification.md)、[L1-10](l1-10-surrogate.md)
 - 関連: [L1-5](l1-5-gradient-methods.md)（Levenberg–Marquardt 法）、[L2-2](l2-2-kkt-sqp-interior-point.md)（ペナルティ法の条件数）
-- 準備中: L2-3「前進感度と随伴法」、L2-5「ベイズ推定と事後分布」
+- 関連: [L2-3](l2-3-adjoint.md)。準備中: L2-5（ベイズ）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
