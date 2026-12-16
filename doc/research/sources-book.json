@@ -10190,6 +10190,26 @@
       "evidence": "掘り下げ最適化 L3-7 が引く。Method の設定に ConjugateGradient・PrincipalAxis・LevenbergMarquardt・Newton・NMinimize・QuasiNewton があり、既定は Automatic。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 759,
+      "title": "MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem",
+      "url": "https://www.mathworks.com/help/sldo/ug/optimization-problem-formulation-for-parameter-estimation.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。 [748] のページのリンクをそのまま 1 回取得（HTTP 200、題は `<title>`・`<h1>` に出る）。HTML を保存し、タグを除いて最適化法の表を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-7 が引く（S146 の宿題を S151 で取得）。最適化法は Nonlinear Least Squares（lsqnonlin。残差のベクトルが要り、時間軸が固定）・Gradient Descent（fmincon）・Simplex Search（fminsearch、Nelder-Mead 法）・Pattern Search（patternsearch）の 4 つ。R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'src/Python/figures'))
 sys.path.insert(0, str(ROOT / 'src/Python/solvers'))
 import fig_room_control as room  # noqa: E402
+import events as evt  # noqa: E402
 import implicit  # noqa: E402
 from test_deep_dive_shape import prose_chars  # noqa: E402
 
@@ -45,20 +46,8 @@ class SwitchTimeDrift(unittest.TestCase):
 
     @staticmethod
     def detect(h):
-        """刻み h の格子の終わりで条件を見て、遅れて切り替える。1 歩の中は厳密解。FMPy の Euler と自作の RK4 の見つけ方と同じ。"""
-        import math
-        temp, heater, found = room.T0, True, []
-        for i in range(round(room.STOP / h)):
-            tss = room.steady(room.QMAX if heater else 0.0)
-            temp = tss + (temp - tss) * math.exp(-h / room.TAU)
-            t = (i + 1) * h
-            if heater and temp > room.SETPOINT + room.BAND:
-                heater = False
-                found.append(t)
-            elif not heater and temp < room.SETPOINT - room.BAND:
-                heater = True
-                found.append(t)
-        return found
+        """刻み h の格子の終わりで条件を見て、遅れて切り替える。1 歩の中は厳密解。FMPy の Euler と自作の RK4 の見つけ方と同じ（S151 から events.py の関数）。"""
+        return evt.thermostat_switch_times(h)
 
     def test_one_second_grid_reproduces_137_6_and_the_error_grows_linearly(self):
         exact = [seg[2] for seg in room.segments()[:-1]]

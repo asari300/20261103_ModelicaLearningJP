@@ -47,6 +47,7 @@ R2026b の表示がある文書です。Simulink Design Optimization は、要�
 | 機能の名前 | 公式の記述 | 出典 |
 | --- | --- | --- |
 | Simulink Design Optimization | Parameter Estimator・Response Optimizer・Sensitivity Analyzer。Monte Carlo と実験計画で設計空間を調べる | [748]（本文） |
+| パラメータ推定の最適化法 | 4 つ。Nonlinear Least Squares（`lsqnonlin`。残差のベクトルが要り、時間軸が固定）、Gradient Descent（`fmincon`）、Simplex Search（`fminsearch`。Nelder–Mead 法）、Pattern Search（`patternsearch`） | [759]（本文） |
 | `sdo.optimize` の `Method` | `fmincon`（最適化の既定）、`lsqnonlin`（パラメータ推定の既定）、`fminsearch`、`patternsearch`、`paretosearch`、`surrogateopt` | [750]（本文） |
 | 勾配の作り方 | 数値の摂動。刻みは eps の 3 乗根 × max(x の絶対値, x_typical/10)。積分の許容誤差に合わせて大きい、と書く | [749]（本文） |
 | `sdo.sample` | 格子は既定で全組合せ（exhaustive）。`lhs` でラテン超方格 | [751]（本文） |
@@ -89,7 +90,6 @@ Wolfram 言語の関数で、System Modeler のモデルを扱います。専用
 - MapleSim: 取得した設定の文書と製品の紹介のページに、掃引・最適化・較正の機能の名前が見つかりませんでした。表に入れません。
 - SimulationX・Amesim: S136 で公式の公開文書が取れず、このセッションでも探し直していません。
 - Dymola の Optimization 2.x の手引き: ライブラリの中にあり、公開の文書を取得できていません。
-- MathWorks のパラメータ推定の定式化を説明するページ: 題だけが [748] の一覧にあり、リンク先は読んでいません（題から組み立てた URL は 404 でした）。公式のページとして確かめられたものは無いので、表の `lsqnonlin` の記述は [750] によります。
 
 ## 数値例（この教材で実行したもの）
 
@@ -131,4 +131,5 @@ python3 -m unittest tests/test_optimization_tools_tables.py   # 表の行と出�
 - [756] [Wolfram: SystemModelSimulateSensitivity](https://reference.wolfram.com/language/ref/SystemModelSimulateSensitivity.html)（確認日 2026-12-17。本文を取得）。
 - [757] [Wolfram: NMinimize](https://reference.wolfram.com/language/ref/NMinimize.html)（確認日 2026-12-17。本文を取得）。
 - [758] [Wolfram: FindFit](https://reference.wolfram.com/language/ref/FindFit.html)（確認日 2026-12-17。本文を取得）。
+- [759] [MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem](https://www.mathworks.com/help/sldo/ug/optimization-problem-formulation-for-parameter-estimation.html)（確認日 2026-12-17。R2026b。本文を取得）。
 - 【未確認】商用ツールの実行結果（未実行）。Dymola の Optimization 2.x の算法。`calibrate` の算法の名前。`fmincon` の算法の名前（`sdo.optimize` の既定の設定）。Modelon の IPOPT の版。Wolfram の `SystemModelSimulateSensitivity` の別の Method。SimulationX・Amesim の公式文書。

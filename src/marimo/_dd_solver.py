@@ -2,7 +2,7 @@
 
 - 計算は src/Python/solvers/ の関数を呼ぶだけ。ここにあるのは、呼び出しの束ね・表の行・SVG の組み立て・CSV の読み出し。
 - 既定の値で計算した結果が data/solvers/・data/solver-cosim/ の CSV と一致することは、core の tests/test_marimo_dd_solver.py が確かめる。
-- 例外は thermostat_switches（切替を格子の終わりでしか見ない検出）。tests/test_solver_audit.py の detect と同じ手順で、その試験が 137.6 s と 124 回を見ている。
+- thermostat_switches の検出は events.thermostat_switch_times（S151 で S147 の試験の detect と 1 つにした）。その試験が 137.6 s と 124 回を見ている。
 """
 import csv
 import functools
@@ -211,19 +211,9 @@ def ball_row(dt):
 
 
 def thermostat_switches(h):
-    """10 章のサーモスタット（RoomControl、86400 s）の切替を、刻み h の格子の終わりで条件を見て探す。1 歩の中は厳密解。
+    """10 章のサーモスタット（RoomControl、86400 s）の切替を、刻み h の格子の終わりで条件を見て探す（`events.thermostat_switch_times`）。
     返り値は {'found': 見つけた時刻の並び, 'exact': 厳密な切替時刻の並び, 'delay': 遅れの並び（個数が合わないときは空）}。"""
-    temp, heater, found = room.T0, True, []
-    for i in range(round(room.STOP / h)):
-        tss = room.steady(room.QMAX if heater else 0.0)
-        temp = tss + (temp - tss) * math.exp(-h / room.TAU)
-        t = (i + 1) * h
-        if heater and temp > room.SETPOINT + room.BAND:
-            heater = False
-            found.append(t)
-        elif not heater and temp < room.SETPOINT - room.BAND:
-            heater = True
-            found.append(t)
+    found = evt.thermostat_switch_times(h)
     exact = [seg[2] for seg in room.segments()[:-1]]
     delay = [a - b for a, b in zip(found, exact)] if len(found) == len(exact) else []
     return {'found': found, 'exact': exact, 'delay': delay}

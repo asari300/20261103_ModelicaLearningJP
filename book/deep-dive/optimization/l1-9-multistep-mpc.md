@@ -93,6 +93,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_mpc.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 次のページ: [L1-10 応答曲面とサロゲートの入口](l1-10-surrogate.md)
 - 関連: [L1-7](l1-7-pareto-front.md)（重み `w` を設計変数にする）、[L1-5](l1-5-gradient-methods.md)

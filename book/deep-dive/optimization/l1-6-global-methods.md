@@ -80,6 +80,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_search.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-5 勾配を使う最適化](l1-5-gradient-methods.md)
 - 次のページ: [L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)（乱数を入力に使う）、[L1-11 計算コストと再現性](l1-11-cost-reproducibility.md)
 - 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)
