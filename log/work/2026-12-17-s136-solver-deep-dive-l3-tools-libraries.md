@@ -48,4 +48,4 @@
 ## 残したこと
 
 - 所有者の判断待ちは `doc/sessions/S136-solver-deep-dive-l3-tools-libraries/解説書.md` の「次回」に 1 件 1 行。
-- CI: 【親が記入】
+- CI: S136 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
