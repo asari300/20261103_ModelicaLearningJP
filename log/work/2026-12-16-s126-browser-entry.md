@@ -35,7 +35,7 @@
 - 実機（手元、固定版 `playwright-core` 1.64.1、Chromium、127.0.0.1 の HTTP サーバ。入力は公開の教材の RC だけ）: (a) 初期状態のリクエスト 1 件（ページ自身）、127.0.0.1 以外 0、iframe 0。(b) Enter で iframe ができ、`title`・`loading=lazy`・`referrerpolicy=no-referrer`・`sandbox="allow-scripts allow-same-origin"` を確認。(c) 外部の Playground が iframe の中で RC を実行（約 12 秒、502 点、t ∈ [0, 5]、build 919 ms + sim 83 ms）、`v(5)` = 0.9932620931645695 V。接続先は `playground.openmodelica.org` と `libraries.openmodelica.org` の 2 つ。外部の実行は 3 回（値の読み出しに 2 回失敗した）。スクリーンショットは作業ツリーの外。
 - 環境の癖: このヘッドレス Chromium は `requestAnimationFrame` が止まることがあり、`loading="lazy"` の iframe が読み込まれなかった。`--disable-frame-rate-limit` と、止まったときの起動し直し（最大 15 回）で通した。コードの問題ではない。
 - 章の字数（`inventory.py`）: 01 章 4264（変更なし）、02 章 3433 → 3482。スライドは 36 章 489 枚。
-- `scripts/validate_repository.py`・`check_docs`・manifest・CI: 下の「締め」に記す。CI: 【親が記入】。
+- `scripts/validate_repository.py`・`check_docs`・manifest・CI: 下の「締め」に記す。CI: S126 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）。
 
 ## 残したこと
 
