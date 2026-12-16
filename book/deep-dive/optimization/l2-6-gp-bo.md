@@ -129,7 +129,7 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - 前のページ: [L2-5 ベイズ推定と事後分布](l2-5-bayes.md)
 - 次のページ: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
 - 関連: [L1-10](l1-10-surrogate.md)（応答曲面）、[L1-6](l1-6-global-methods.md)（差分進化）、[L2-8](l2-8-nsga2.md)（多目的）
-- 準備中: L3-6「SciPy・SALib・pyDOE・Optuna の対応表」
+- ライブラリの対応: [L3-6](l3-6-py-libs.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

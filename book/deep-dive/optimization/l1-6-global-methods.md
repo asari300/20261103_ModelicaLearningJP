@@ -68,7 +68,7 @@ python3 src/Python/figures/fig_optimization.py
 python3 -m unittest tests/test_optimization_experiments.py
 ```
 
-試験は、Rastrigin 関数の最小が原点の 0 で局所の最小が約 0.995 であること、同じ種で同じ結果になること、差分進化が多スタートより成功率が高いこと、谷が 1 つの問題では 20 回の探索が同じ解に着くことを確かめます。OpenModelica・商用ツールの大域的最適化は実行していません（L3-5・L3-7 は準備中）。
+試験は、Rastrigin 関数の最小が原点の 0 で局所の最小が約 0.995 であること、同じ種で同じ結果になること、差分進化が多スタートより成功率が高いこと、谷が 1 つの問題では 20 回の探索が同じ解に着くことを確かめます。OpenModelica・商用ツールの大域的最適化は実行していません（商用の名前は [L3-7](l3-7-commercial.md)、L3-5 は準備中）。
 
 ## よくある誤り
 

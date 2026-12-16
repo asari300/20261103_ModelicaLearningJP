@@ -137,8 +137,8 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 | L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
 | L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |
 | L3-5 | OMPython・OMSens・OMSysIdent・OMOptim の現状 | 何が生きていて何が止まっているか | 準備中 |
-| L3-6 | SciPy・SALib・pyDOE・Optuna の対応表 | 道具の対応と最小の例（依存を入れる判断が要る） | 準備中 |
-| L3-7 | 商用ツールの対応表 | Dymola・Modelon OCT・MATLAB / Simulink Design Optimization の機能の名前。公式の記述の範囲 | 準備中 |
+| L3-6 | [SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md) | 道具の関数・既定値と保守の状態の表、自作との同じ点・違う点。入れず・実行せず、公式の記述の範囲 | あり |
+| L3-7 | [商用ツールの対応表](l3-7-commercial.md) | Dymola・Modelon OCT・MATLAB / Simulink Design Optimization・Wolfram の機能の名前。公式の記述の範囲 | あり |
 | L3-8 | BOPTEST と GenOpt | 建築設備の評価の枠組みと、古い最適化プログラム | 準備中 |
 
 ## 網羅性の点検

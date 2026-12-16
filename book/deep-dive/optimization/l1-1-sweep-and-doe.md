@@ -112,6 +112,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 次のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)
 - 関連: [L1-8](l1-8-monte-carlo.md)（無作為な点で平均を見積もる）、[L1-11](l1-11-cost-reproducibility.md)
 - 実行して確かめた: [L3-1 OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md)
+- ライブラリ・商用の対応: [L3-6](l3-6-py-libs.md)・[L3-7](l3-7-commercial.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
