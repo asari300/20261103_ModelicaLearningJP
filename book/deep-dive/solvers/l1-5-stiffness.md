@@ -83,6 +83,7 @@
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_explicit_implicit.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-4 次数と精度](l1-4-order-accuracy.md)、[L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - 教科書: 剛い問題の標準的な教科書として Hairer・Wanner の第 2 巻があります [314]（書誌だけ確認。内容はここでは引いていません）。
 - 複素数の `z` で安定の範囲を描く: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)。可変刻みの刻みが安定の限界に近づく実験: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)

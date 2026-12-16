@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S150 ソルバーの掘り下げ資料の marimo ノート — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S150 ソルバーの掘り下げ資料の marimo ノート">
+
+<section class="slide" id="S01">
+  <span class="tag">S150 · 2026-12-17 · 教材（marimo）</span>
+  <h1>実験を、値を動かして確かめる</h1>
+  <p class="lead">ソルバーの掘り下げ資料の主題 6 つを marimo のノートにした</p>
+  <div class="big">ノートの数字は、ページの CSV と<b>文字列で一致</b>する。計算は <code>src/Python/solvers/</code> を呼ぶだけ</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>「まず外観、必要なら能動的に学ぶ」ため、L1・L2 の動かして学ぶ価値が高い実験を <code>src/marimo/dd_solver_*.py</code> にする</li>
+    <li>算法を写さず、依存を足さない（図は <code>svgplot</code> の SVG）</li>
+    <li>既定の値の数字を、ページの CSV と照合する試験を core に足す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">できたもの</span>
+  <h1>6 本のノートと共有の部品</h1>
+  <table>
+    <tr><th>ノート</th><th>ページ</th><th>動かすもの</th></tr>
+    <tr><td>explicit_implicit</td><td>L1-3・L1-5</td><td>λ・刻み。陽 Euler が発散する境目</td></tr>
+    <tr><td>order</td><td>L1-4・L2-1</td><td>方法・刻みの範囲。両対数の傾き</td></tr>
+    <tr><td>step_control</td><td>L1-6・L2-2</td><td>rtol・λ。採用と棄却、固定刻みとの費用</td></tr>
+    <tr><td>stability</td><td>L2-3</td><td>方法・z = λ·dt。領域の図に自分の点</td></tr>
+    <tr><td>events</td><td>L1-7・L3-6・L3-9</td><td>切替を探す／探さない。遅れの積み上がり</td></tr>
+    <tr><td>cosim</td><td>L3-7</td><td>つなぎ方・通信刻み・λ·H</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>計算</td><td>束ねる部品 <code>_dd_solver.py</code> に集める</td><td>marimo なしで core が CSV と照合できる</td></tr>
+    <tr><td>実行</td><td><code>marimo_check.sh</code> に <code>dd_*.py</code> を足す</td><td>CI の <code>marimo</code> ジョブは変えずに回る</td></tr>
+    <tr><td>導線</td><td>余裕のある 4 ページに 1 行、ほかは index の表</td><td>4000 字を超えない（3992 字まで）</td></tr>
+    <tr><td>外した実験</td><td>L3 の omc・Rumoca・FMPy が要るもの</td><td>実行体が要る。CSV の記録で足りる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run marimo:check
+.venv-marimo/bin/marimo edit src/marimo/dd_solver_order.py
+.venv/bin/python -m unittest tests.test_marimo_dd_solver</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">6</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">18</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">+11 s</span><span class="l">marimo:check（57 から 68 秒）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>最適化の資料のノート（同じ型で <code>dd_opt_*.py</code>）</li>
+    <li>サーモスタットの格子の検出を <code>src/Python/solvers/events.py</code> へ移すか（判断待ち）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

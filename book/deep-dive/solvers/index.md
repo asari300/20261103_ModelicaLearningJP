@@ -81,6 +81,19 @@
 | L3-8 | [他の CAE でのソルバーの役割](l3-8-solver-in-other-cae.md) | Modelica・CFD・構造の動解析・回路・建物のエネルギー計算で「ソルバー」が指すものを 1 枚の表に | あり |
 | L3-9 | [外部のソルバーを借りる](l3-9-borrowing-solvers.md) | 5 つの経路（ME の FMU、右辺関数、CS の FMU、連成ライブラリ、ツールの設定）と、借りた積分器のイベントの見落とし | あり |
 
+## 動かして学ぶ
+
+値を動かして確かめるノート（marimo）です。起動の仕方は [`src/marimo/README.md`](../../../src/marimo/README.md) にあります。サイトには載せません。
+
+| 主題 | 対応ページ | ノート |
+| --- | --- | --- |
+| 刻みを大きくしたときの陽解法と陰解法 | [L1-3](l1-3-explicit-implicit.md)・[L1-5](l1-5-stiffness.md) | `src/marimo/dd_solver_explicit_implicit.py` |
+| 次数と、刻みと誤差の傾き | [L1-4](l1-4-order-accuracy.md)・[L2-1](l2-1-runge-kutta-butcher.md) | `src/marimo/dd_solver_order.py` |
+| 許容誤差と、刻みの採用・棄却 | [L1-6](l1-6-step-control.md)・[L2-2](l2-2-dormand-prince.md) | `src/marimo/dd_solver_step_control.py` |
+| 安定領域と、自分の `λ*dt` の点 | [L2-3](l2-3-stability-regions.md) | `src/marimo/dd_solver_stability.py` |
+| 切替（イベント）の見つけ方と、遅れの積み上がり | [L1-7](l1-7-dae-events.md)・[L3-6](l3-6-other-fmu-types.md)・[L3-9](l3-9-borrowing-solvers.md) | `src/marimo/dd_solver_events.py` |
+| 連成の通信刻み、つなぎ方、発散の境目 | [L3-7](l3-7-master-algorithm.md) | `src/marimo/dd_solver_cosim.py` |
+
 ## この資料の数値
 
 数値例は、この教材で実行した実験の出力です。コードは [`src/Python/solvers/`](../../../src/Python/solvers/rk.py)、結果は [`data/solvers/`](../../../data/solvers/order_slopes.csv) にあり、標準ライブラリだけの Python で動きます。公式の記述（手引き・ソース・文書）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。確かめていないことは【未確認】と書きます。

@@ -95,6 +95,7 @@ OpenModelica の表は 10 章と `doc/research/omc-behaviour-2026-12-10.md` の�
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_step_control.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-4 次数と精度](l1-4-order-accuracy.md)
 - 次のページ: [L1-7 DAE とイベントの入口](l1-7-dae-events.md)（不連続で刻み制御が崩れる実験）
 - 誤差ノルムの式と採用・棄却の規則: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)

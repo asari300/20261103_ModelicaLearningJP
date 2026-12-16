@@ -98,6 +98,7 @@ python3 -m unittest tests/test_solver_experiments.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_order.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-3 陽解法と陰解法](l1-3-explicit-implicit.md)
 - 次のページ: [L1-5 剛性とは](l1-5-stiffness.md)
 - 教科書: 次数と刻み制御の標準的な教科書として Hairer・Nørsett・Wanner の第 1 巻があります [313]（書誌だけ確認。内容はここでは引いていません）。
