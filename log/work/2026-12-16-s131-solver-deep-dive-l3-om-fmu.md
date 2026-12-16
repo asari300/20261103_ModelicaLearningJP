@@ -45,7 +45,7 @@
 - `scripts/validate_repository.py`: 0 validation errors（この記録を足した後）。
 - `scripts/build_slides.py`: 36 章 489 スライド、追跡ファイルの差分なし。`scripts/build_catalog.py build`: 追跡ファイルの差分なし。
 - ステージした差分の漏洩検査（`/home/`・ログイン名・メール・トークン・ホスト名）: 該当 0 件（試験の `assertNotIn` の 2 行を除く）。
-- CI の結果: 【親が記入】
+- CI の結果: S131 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## main の取り込み（b79d783）
 
