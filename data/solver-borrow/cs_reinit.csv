@@ -1,0 +1,5 @@
+fmu,closed_loop_max_diff_K,step5_diff_K,step6_diff_K,step7_diff_K,step20_diff_K
+C-made FMU (exact for a held input),0,,,,
+"OpenModelica CS, default (forward Euler)",0.02391,-0.128,0.103,0.29,0.752
+"OpenModelica CS, CVODE",0.01272,0.000155,-0.0421,-0.038,-0.0108
+"OpenModelica CS, CVODE, re-initialised at every fmi2DoStep",0.0005831,0.000944,0.00101,0.000877,-0.000827

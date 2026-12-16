@@ -76,7 +76,7 @@ python3 src/Python/figures/fig_solver_cosim.py    # 表の行を CSV から作�
 
 - 前のページ: [L3-7 マスターアルゴリズムと連成の安定](l3-7-master-algorithm.md)
 - ツール別・ライブラリ: [L3-2](l3-2-other-tools.md)、[L3-3](l3-3-libraries.md)
-- 準備中: L3-9「外部のソルバーを借りる」
+- 次のページ: [L3-9 外部のソルバーを借りる](l3-9-borrowing-solvers.md)
 - 範囲外: マルチボディ、HIL、商用の FEM は一次の文書を読んでおらず、扱いません。
 
 ## 出典

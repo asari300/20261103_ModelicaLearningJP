@@ -4,7 +4,8 @@
 - 出典の列を持つ表のすべての行が、`[番号]（取得状態）` を 1 つ以上持ち、番号が references.md と台帳（sources-book.json）に在り、
   括弧の取得状態が台帳の read_level と一致し、番号がページの出典の節に定義されていること。
 - 冒頭の近くに「未実行」と書いてあること（商用ツールとライブラリを動かしていない、という約束）。
-- このセッションが足した [460]〜[476] が台帳に 17 件あり、取得できなかった 1 件（[476]）だけが未取得であること。
+- このセッションが足した [460]〜[478] が台帳に 19 件あり、取得できなかった [476] が未取得、PDF の文字抽出の [477]・[478] が一部であること。
+- 公式のドメインでない写し（[460]）が、公式の表と同列に置かれていないこと（専用の節か、行に「公式と未確認」の語）。
 - ページが引いた既存の実行結果の数字が、data/ の CSV と合うこと。
 """
 import csv
@@ -77,10 +78,11 @@ class RowsMatchSources(unittest.TestCase):
 
 
 class LedgerForThisSession(unittest.TestCase):
-    def test_numbers_460_to_476(self):
-        mine = {n: s for n, s in LEDGER.items() if 460 <= n <= 476}
-        self.assertEqual(sorted(mine), list(range(460, 477)))
-        self.assertEqual([n for n, s in mine.items() if s['read_level'] != 'body'], [476])
+    def test_numbers_460_to_478(self):
+        mine = {n: s for n, s in LEDGER.items() if 460 <= n <= 478}
+        self.assertEqual(sorted(mine), list(range(460, 479)))
+        self.assertEqual({n: s['read_level'] for n, s in mine.items() if s['read_level'] != 'body'},
+                         {476: 'not_fetched', 477: 'partial', 478: 'partial'})
         for s in mine.values():
             self.assertEqual(s['chapters'], ['deep-dive'])
             self.assertIn('S136', s['read_level_note'])
@@ -89,7 +91,25 @@ class LedgerForThisSession(unittest.TestCase):
         for name in PAGES:
             text = read(name)
             used = {int(n) for n in re.findall(r'(?<![\]\w])\[(4[67]\d)\](?!\()', text.split('\n## 出典')[0])}
-            self.assertTrue(used <= set(range(460, 477)), name)
+            self.assertTrue(used <= set(range(460, 479)), name)
+
+
+class UnofficialCopy(unittest.TestCase):
+    def test_460_is_marked_as_not_official(self):
+        self.assertIn('公式のドメインではない写し', LEDGER[460]['title'])
+        self.assertRegex(REFS, r'\[460\] \S+ — [^\n]*公式のドメインではない写し')
+        text = read('L3-2')
+        self.assertNotIn('Dymola の文書（Dymosim）', text)
+        heading = None
+        for line in text.split('\n## 出典')[0].splitlines():
+            if line.startswith('## '):
+                heading = line
+            if line.startswith('|') and '[460]' in line:
+                self.assertTrue('公式と確かめられなかった' in (heading or '') or '公式と未確認' in line, line[:60])
+
+    def test_official_dymola_documents_are_on_the_vendor_domain(self):
+        for n in (477, 478):
+            self.assertRegex(LEDGER[n]['url'], r'^https://www\.3ds\.com/')
 
 
 class QuotedResults(unittest.TestCase):

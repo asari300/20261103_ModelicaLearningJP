@@ -129,10 +129,11 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - 前のページ: [L3-2 ほかのツールのソルバー](l3-2-other-tools.md)、[L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)
 - 方法の中身: [L2-4 多段法](l2-4-multistep.md)、[L2-5 陰解法の中身](l2-5-implicit-newton.md)
 - FMU の中の SUNDIALS: [L3-5 FMU Co-Simulation に同梱するソルバー](l3-5-fmu-embedded-solvers.md)
+- 借りる側: [L3-9 外部のソルバーを借りる](l3-9-borrowing-solvers.md)
 
 ## 出典
 
-- 確認日: 2026-12-17（[323]・[374] は 2026-12-16）。ライブラリは実行していない。手元の omc の数字は L3-1 の既存の結果（2026-12-16）。
+- 確認日: 2026-12-17（[374] は 2026-12-16）。ライブラリは実行していない。手元の omc の数字は L3-1 の既存の結果（2026-12-16）。
 - [359] [SUNDIALS v7.9.0: CVODE Mathematics（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst)（確認日 2026-12-17。Adams–Moulton 1〜12 次、BDF 1〜5 次。本文を再取得）。
 - [360] [SUNDIALS v7.9.0: IDA Mathematics（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst)（確認日 2026-12-17。BDF 1〜5 次、index 1 の初期値の計算。本文を再取得）。
 - [361] [SUNDIALS v7.9.0: CVODE Usage（`Usage/index.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Usage/index.rst)（確認日 2026-12-17。`lmm`・反復の助言、`reltol`。本文を再取得）。
@@ -149,6 +150,6 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - [474] [netlib: `ode/` の目録](https://www.netlib.org/ode/)（確認日 2026-12-17。daskr・daspk の説明と「superseded by daskr.tgz」。本文を取得）。
 - [475] [Assimulo の README](https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md)（確認日 2026-12-17。Hairer の Radau5・Rodas・Dopri5 が使えると書く。本文を取得）。
 - [476] [Hairer のソフトのページ（unige.ch）](https://www.unige.ch/~hairer/software.html)（確認日 2026-12-17。HTTP 403 で取得できず。回避しない）。
-- [323] [OpenModelica 利用者の手引き 1.27: Solving Modelica Models](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-16。DASSL の説明。本文を取得）。
-- [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-16。CVODES から SUNDIALS へのリンク。本文を取得。版は不明）。
+- [323] [OpenModelica 利用者の手引き 1.27: Solving Modelica Models](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-17。DASSL の説明。本文を取得）。
+- [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-17。CVODES から SUNDIALS へのリンク。本文を取得。版は不明）。
 - 【未確認】RADAU5・DOPRI5・RODAS・SEULEX の原本の記述。SciPy の特定の版（main のソースを読んだ）。Julia のコードの実行結果（未実行）。OpenModelica 1.27.2 が組み込む SUNDIALS の版。LSODA・LSODAR の ODEPACK の原文の説明（目録の名前だけ）。
