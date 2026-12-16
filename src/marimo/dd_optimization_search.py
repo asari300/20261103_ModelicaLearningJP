@@ -110,7 +110,7 @@ def _(dd, mo):
 @app.cell(hide_code=True)
 def _(dd, mo, start):
     _rows = dd.fit_methods(start.value)
-    _lines = "\n".join(
+    _lines = "\n        ".join(
         f"| {r['name']} | {r['count']} | {r['f_evals']} | {r['g_evals'] or '-'} | {r['g']:.2f} | {r['c']:.0f} | {r['sse']:.4f} | {r['status']} |" for r in _rows)
     mo.vstack([
         mo.md(f"""

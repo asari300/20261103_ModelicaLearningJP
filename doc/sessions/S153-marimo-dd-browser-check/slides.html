@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S153 掘り下げ資料の marimo ノートをブラウザで確かめる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S153 掘り下げ資料の marimo ノートをブラウザで確かめる">
+
+<section class="slide" id="S01">
+  <span class="tag">S153 · 2026-12-17 · 教材（marimo）</span>
+  <h1>ノート 13 本を、実際にブラウザで動かした</h1>
+  <p class="lead">部品 61 のすべてを 1 つずつ動かし、出力が変わることを確かめた</p>
+  <div class="big">部品が動かない不具合は <b>0 件</b>。見つかったのは<b>表示の誤り 4 件</b>で、直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S150・S151 のノートは、スクリプトとして通ることまでしか確かめていなかった</li>
+    <li>ブラウザで開き、スライダー・選択・ボタンを動かして、再計算されるかを見る</li>
+    <li>確認の手順を、部品を名前で決め打ちしないスクリプトにして残す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">方法</span>
+  <h1>どう確かめたか</h1>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>道具</td><td>Playwright 1.64.1 と、その Chromium 156（既存の要求ファイルのまま）</td></tr>
+    <tr><td>起動</td><td><code>marimo run</code> をノートごとに 1 つ、127.0.0.1 の空きポートで</td></tr>
+    <tr><td>部品</td><td>ページから列挙して動かし、本文と SVG の差を見る。既定に戻すと元に戻るかも</td></tr>
+    <tr><td>例外</td><td>画面には出ないので、サーバーのログと console を見る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>手元・ブラウザの結果</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">61</span><span class="l">部品（61 で出力が変化）</span></div>
+    <div class="kpi"><span class="n">19</span><span class="l">図（すべて軸と系列あり）</span></div>
+    <div class="kpi"><span class="n">4</span><span class="l">見つけて直した表示の誤り</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">不具合</span>
+  <h1>見つかった 4 件</h1>
+  <table>
+    <tr><th>ノート</th><th>不具合</th><th>直し方</th></tr>
+    <tr><td>identify</td><td>窓 1800 s で ZeroDivisionError（結果が空白）</td><td>失敗を「推定できない」と表示</td></tr>
+    <tr><td>search</td><td>対話 1 の表が生の <code>|</code> で出る</td><td>字下げをそろえた</td></tr>
+    <tr><td>sweep（2 か所）</td><td>段落がコードブロックになる</td><td>字下げなしの文字列にした</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>章のノート（<code>ch*.py</code> 36 本）のブラウザ確認（omc のボタンを押さない形で）</li>
+    <li>ブラウザの確認を CI に入れるか（既定: 入れない。約 15 分）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

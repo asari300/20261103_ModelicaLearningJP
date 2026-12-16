@@ -217,10 +217,13 @@ def noisy_window(window, scale, seed=SEED33):
 def window_fit(window, scale=1.0, seed=SEED33):
     """窓の長さ・雑音の倍率・種のときの、減衰つきガウス・ニュートン法の推定値と、予測した相対標準偏差・条件数・95 % 区間（真の値の周りの線形近似）。"""
     ts, y = noisy_window(window, scale, seed)
-    fit = idf.gauss_newton(ts, y, damped=True)
+    try:
+        fit = idf.gauss_newton(ts, y, damped=True)
+    except (ZeroDivisionError, OverflowError):       # 4 点の窓では、G が 0 に落ちて目的関数を計算できない種がある（S153 の確認で見つけた）
+        fit = {'g': math.nan, 'c': math.nan, 'sse': math.nan, 'iterations': None, 'failed': True}
     j = idf.jacobian(ts, ident.G, ident.C)
     sg, sc, rho = idf.predicted_spread(j, sigma=idf.SIGMA * scale)
-    return {'n': len(ts), 'g': fit['g'], 'c': fit['c'], 'sse': fit['sse'], 'iterations': fit['iterations'], 'cond': idf.condition_number(j),
+    return {'n': len(ts), 'failed': fit.get('failed', False), 'g': fit['g'], 'c': fit['c'], 'sse': fit['sse'], 'iterations': fit['iterations'], 'cond': idf.condition_number(j),
             'sd_g': sg, 'sd_c': sc, 'rho': rho,
             'g_lo': fit['g'] * (1 - Z95 * sg), 'g_hi': fit['g'] * (1 + Z95 * sg), 'c_lo': fit['c'] * (1 - Z95 * sc), 'c_hi': fit['c'] * (1 + Z95 * sc)}
 

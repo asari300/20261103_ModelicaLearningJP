@@ -110,11 +110,14 @@ def _(dd, mo):
 
 @app.cell(hide_code=True)
 def _(dd, mo, scale, seed, window):
+    import math as _math
+
     _f = dd.window_fit(window.value, scale.value, int(seed.value))
     _s = int(seed.value)
     _fits = dd.seed_fits(window.value, scale.value, range(_s, _s + 8))
-    _lines = "\n        ".join(f"| {s} | {g:.2f} | {c:.0f} | {'内' if abs(g / 100 - 1) <= dd.Z95 * _f['sd_g'] else '外'} |" for s, g, c in _fits)
-    _gs = [g for _, g, _ in _fits]
+    _lines = "\n        ".join(f"| {s} | " + ("推定できない | - | -" if _math.isnan(g) else f"{g:.2f} | {c:.0f} | {'内' if abs(g / 100 - 1) <= dd.Z95 * _f['sd_g'] else '外'}") + " |" for s, g, c in _fits)
+    _gs = [g for _, g, _ in _fits if not _math.isnan(g)]
+    _note = "。点が少ない窓では、G が 0 に落ちて推定できない種がある（その種の行は「推定できない」）" if len(_gs) < len(_fits) or _f["failed"] else ""
     mo.vstack([
         mo.md(f"""
         窓 {window.value} s（{_f["n"]} 点）、雑音 {scale.value:g} 倍、種 {_s}。
@@ -131,7 +134,7 @@ def _(dd, mo, scale, seed, window):
         | --- | --- | --- | --- |
         {_lines}
 
-        G の最小〜最大は {min(_gs):.1f}〜{max(_gs):.1f}。1 つの種だけでは、この散らばりが見えない。
+        G の最小〜最大は {f"{min(_gs):.1f}〜{max(_gs):.1f}" if _gs else "-"}。1 つの種だけでは、この散らばりが見えない{_note}。
         """),
         mo.Html(dd.window_chart(dd.window_table(), window.value)),
     ])

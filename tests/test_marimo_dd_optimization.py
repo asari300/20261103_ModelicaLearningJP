@@ -194,6 +194,14 @@ class Identify(unittest.TestCase):
         self.assertGreater(abs(dd.window_fit(3600, 1.0, 34)['g'] - f['g']), 0.0)                           # 種を変えると推定値が変わる
         self.assertEqual(len(dd.seed_fits(3600, 1.0, range(33, 41))), 8)
 
+    def test_the_shortest_window_reports_a_failed_fit_instead_of_raising(self):
+        # S153: 1800 s（4 点）で種 9 のとき、G が 0 に落ちて ZeroDivisionError になり、ノートのセルが落ちた
+        self.assertTrue(dd.window_fit(1800, 1.0, 9)['failed'])
+        self.assertFalse(dd.window_fit(1800, 1.0, 33)['failed'])
+        fits = dd.seed_fits(1800, 1.0, range(33, 41))
+        self.assertEqual(len(fits), 8)
+        self.assertTrue(any(math.isnan(g) for _, g, _ in fits))
+
     def test_polynomial_study_equals_the_csv_within_an_order_of_magnitude(self):
         live = {(r['design'], r['degree']): r for r in dd.lsq_poly_live()}
         for c in csv('optimization-l2/lsq_poly.csv'):
