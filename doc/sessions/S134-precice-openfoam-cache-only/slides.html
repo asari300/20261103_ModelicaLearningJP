@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S134 precice-openfoam はキャッシュだけで入れる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S134 precice-openfoam はキャッシュだけで入れる">
+
+<section class="slide" id="S01">
+  <span class="tag">S134 · 2026-12-16 · CI</span>
+  <h1>キャッシュが当たったら配布元に接続しない</h1>
+  <p class="lead">dl.openfoam.com がボット確認の HTML を返す日に、precice-openfoam が落ちた。</p>
+  <div class="big">一覧と全部一致したら、<b>キャッシュの deb だけ</b>で入れる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>何が起きていたか</h1>
+  <ul>
+    <li>run 49783322508 の 1 回目、run 49802544386 の 1 回目と再実行の計 3 回、add-debian-repo.sh が HTTP 200 の HTML だった</li>
+    <li>キャッシュは当たっていたが、リポジトリの追加と apt の索引で毎回接続していた</li>
+    <li>回避の細工（User-Agent・別経路・Cookie・ブラウザ）はしない。不要な接続を減らすだけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>照合を弱めない</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>完全性</td><td>6 個の SHA-256 の一覧と過不足なく一致</td><td>配布元の索引で apt が照合できないので、署名つき索引から作った一覧で代える</td></tr>
+    <tr><td>一致しない</td><td>キャッシュを使わず従来の経路</td><td>壊れたキャッシュを入れない</td></tr>
+    <tr><td>一覧が無い</td><td>従来の経路。SHA-256 をログに出す</td><td>一覧を作る 2 段階目の材料</td></tr>
+    <tr><td>キー</td><td>v1 のまま</td><td>既存のキャッシュを使う</td></tr>
+    <tr><td>stale</td><td>取れなければ警告して続ける</td><td>助言なので落とさない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>分岐</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="キャッシュの当たり外れと一覧の照合による分岐">
+    <rect class="svg-box-accent" x="20" y="90" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="100" y="130" text-anchor="middle">キャッシュ v1</text>
+    <line class="svg-line" x1="180" y1="125" x2="300" y2="125"/>
+    <rect class="svg-box" x="300" y="90" width="180" height="70" rx="10"/>
+    <text class="svg-text-b" x="390" y="130" text-anchor="middle">一覧と照合</text>
+    <line class="svg-line" x1="480" y1="105" x2="580" y2="55"/>
+    <rect class="svg-box-accent" x="580" y="25" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="680" y="60" text-anchor="middle">一致: 接続なし</text>
+    <line class="svg-line" x1="480" y1="145" x2="580" y2="195"/>
+    <rect class="svg-box" x="580" y="165" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="680" y="200" text-anchor="middle">それ以外: 従来</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests.test_ci_workflow
+sh scripts/esi-deb-cache.sh verify &lt;dir&gt; scripts/esi-debs-2606.sha256</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">38</span><span class="l">試験（30 から 8 件増）</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">一覧の deb</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">ジョブ（変更なし）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI は未実行。最初の run で verify が ok になるかを親が確かめる</li>
+    <li>stale が索引を 1 回見る点は判断待ち（既定は残す）</li>
+    <li>mismatch なら、一覧とキャッシュのどちらが誤りかを署名つき索引で確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
