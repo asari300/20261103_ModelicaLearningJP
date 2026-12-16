@@ -1,6 +1,6 @@
 {
-  "git_base": "cb8729c7807cc9ad2c0a3939be04c7d160ca642f",
-  "created_utc": "2026-12-16T17:39:22.451327+00:00",
+  "git_base": "0bfdb49c28209aacd37d332e2825365114480918",
+  "created_utc": "2026-12-16T17:46:04.436142+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -614,8 +614,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-7-commercial.md",
-      "size": 17166,
-      "sha256": "ec9104894c266f09408de80592bec14a538a7f32c7791de01fae19e7af340396"
+      "size": 16943,
+      "sha256": "27f2a399aef6f898f38b1b6afd82732ccee733856a3fc4f129caf31ed84e0e6a"
     },
     {
       "path": "book/deep-dive/optimization/l3-8-boptest-genopt.md",
@@ -1664,8 +1664,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 118862,
-      "sha256": "a98047d6b9285588e749642e62b820d4c86aeb3d2f76dc27dab6b7058da25bdf"
+      "size": 118431,
+      "sha256": "2e4e2bd905e8408cbc3d9a95cfb2493624c3203e47a445f0c204e2852e8ce84d"
     },
     {
       "path": "book/start/browser.md",
@@ -2549,13 +2549,13 @@
     },
     {
       "path": "data/optimization-tools-libs/README.md",
-      "size": 1420,
-      "sha256": "7d235426171e76f6899477ac2552a82305fc4576e90a10c1b51a91ceea89cddd"
+      "size": 1310,
+      "sha256": "e7b4def3e1f22209e6d04748391d124fe3e23ef8e6953f7cdf3dd67dc9b6d2dc"
     },
     {
       "path": "data/optimization-tools-libs/commercial.csv",
-      "size": 3952,
-      "sha256": "19fd52963a96f19458d1ca1f6e0e550401519c8a4c072b75a3885564ddbb5e5a"
+      "size": 3695,
+      "sha256": "4b58bf32632ad764518d34a35231ea91e8485c07b955fde7314f8491019d6ef9"
     },
     {
       "path": "data/optimization-tools-libs/py_packages.csv",
@@ -3779,8 +3779,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 148895,
-      "sha256": "2e6540e96f58a7e5d4e4a6c5387cd9a1229b892d1fe858a0ffc9f9d13227f5d5"
+      "size": 148887,
+      "sha256": "d8f99cf01c68df3c3496c7628a5e88bbf99f92c7350f8909fa3dab98d98f494d"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -3974,8 +3974,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 413387,
-      "sha256": "a214e0a7d6804c39db5ee2dc3c7b550afd39181a38e230daaa831bd149c364b4"
+      "size": 412518,
+      "sha256": "0913377036aeb7a8a63afaae313751d3e05efc786e12b253afc360a7ffa5d59e"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -4019,8 +4019,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 113774,
-      "sha256": "104f179eeb4f6752dbb8e6c77519f67c677068c82836a5febe7a480453d33137"
+      "size": 113766,
+      "sha256": "7fc7c290759912158441ed4281f22c26852299d2b1234eee9441e5b6a71715fb"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5459,13 +5459,13 @@
     },
     {
       "path": "doc/sessions/S146-optimization-deep-dive-l3-tables/slides.html",
-      "size": 4082,
-      "sha256": "aeac4b2a3d4613d9f36f72498e21e28f1b02bd2f9b3257f912a768c0bf4355e0"
+      "size": 4074,
+      "sha256": "4bd2183dad490713f32180b095267a2df629c1f91c3b4c0c9948c802b88a2d39"
     },
     {
       "path": "doc/sessions/S146-optimization-deep-dive-l3-tables/\u89e3\u8aac\u66f8.md",
-      "size": 4270,
-      "sha256": "4d7f39ac8116034094799038bf73d1dc2b76845a855e9580a2a6778b51035d3f"
+      "size": 5241,
+      "sha256": "918a5f23b7771f2d13b9d953edb691eabe42031a23001cabfecb8a4a2a7efc07"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -6479,8 +6479,8 @@
     },
     {
       "path": "log/work/2026-12-17-s146-optimization-deep-dive-l3-tables.md",
-      "size": 4826,
-      "sha256": "78cedc25e4a17a7e64fe0d9ab8e7d000a78ff38d79167e9f9fd3fe3669ff2a37"
+      "size": 5373,
+      "sha256": "62523b6ac4aeaf848edc64ae0240a6bb53abd2c3cf7446e84e0bc3c3ad087c6f"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -8454,8 +8454,8 @@
     },
     {
       "path": "tests/test_optimization_tools_tables.py",
-      "size": 8408,
-      "sha256": "f5963490af73e8bd4a0164c9b076a04505f73d0433f4f2602dd95e8367279931"
+      "size": 8497,
+      "sha256": "9857a2a2df696ac62ed3a01aaa505f42e64a86d80008613efc240e109fd0585e"
     },
     {
       "path": "tests/test_parameter_sweep.py",
