@@ -40,7 +40,7 @@ def order_conditions(table):
 
 
 def orders(table, tol=1e-12):
-    """(classical order from B(p) with p <= 2s - 1 only, stage order q: the largest q with C(q) true).  Order here means the quadrature order B(p); 
+    """(classical order from B(p) with p <= 2s - 1 only, stage order q: the largest q with C(q) true).  Order here means the quadrature order B(p);
     for Runge-Kutta tables of these families it is the order of the method."""
     _, c, a, b = table
     s = len(c)

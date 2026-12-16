@@ -10,13 +10,13 @@
 
 ## 3 つの方法
 
-L2-4 の BDF は、過去の値を使う多段法です。この 3 つは 1 歩法で、1 歩の中で複数の段を使います。
+L2-4 の BDF は過去の値を使う多段法です。この 3 つは 1 歩法で、1 歩の中で複数の段を使います。
 
-**Radau IIA** は、完全陰的な Runge–Kutta 法です。`s` 段で、次数は `2s-1`（2 段で 3 次、3 段で 5 次）。段の値 `s*n` 個を、1 つの非線形方程式として Newton 法で解きます。最終段が 1 歩の終わりの点なので、`R(z)` は `z` が大きいと 0 に近づきます（実験 1）。SciPy の `Radau` は 5 次の Radau IIA で、誤差は 3 次の埋め込み式で見積もります [309]。実装では、段の行列 `A` を固有分解して、実数 1 つと複素共役の対にそろえ、`s*n` 元の連立方程式を、`n` 元の実数 1 つと複素 1 つの LU に分けます [792]。
+**Radau IIA** は完全陰的な Runge–Kutta 法です。`s` 段で、次数は `2s-1`（2 段で 3 次、3 段で 5 次）。段の値 `s*n` 個を、1 つの非線形方程式として Newton 法で解きます。最終段が 1 歩の終わりの点なので、`R(z)` は `z` が大きいと 0 に近づきます（実験 1）。SciPy の `Radau` は 5 次の Radau IIA で、誤差は 3 次の埋め込み式で見積もります [309]。実装では、段の行列 `A` を固有分解して、実数 1 つと複素共役の対にそろえ、`s*n` 元の連立方程式を、`n` 元の実数 1 つと複素 1 つの LU に分けます [792]。
 
-**Rosenbrock 法**は、Newton 反復をやめた陰的 RK です。各段で、`I - γhJ` の線形方程式を 1 回だけ解きます [796]。この教材の ROS2 [797] は、`γ = 1 + 1/√2` として、`(I - γhJ)k1 = f(y)`、`(I - γhJ)k2 = f(y + hk1) - 2k1`、`y_new = y + 1.5hk1 + 0.5hk2` です。ヤコビアンの評価 1 回、LU 1 回、解 2 回、`f` 2 回で、反復の回数が変わらず、1 歩の費用が一定です。
+**Rosenbrock 法**は Newton 反復をやめた陰的 RK です。各段で、`I - γhJ` の線形方程式を 1 回だけ解きます [796]。この教材の ROS2 [797] は `γ = 1 + 1/√2` として、`(I - γhJ)k1 = f(y)`、`(I - γhJ)k2 = f(y + hk1) - 2k1`、`y_new = y + 1.5hk1 + 0.5hk2` です。ヤコビアンの評価 1 回、LU 1 回、解 2 回、`f` 2 回で、反復の回数が変わらず、1 歩の費用が一定です。
 
-**IMEX** は、`y' = f_I(y) + f_E(y)` と分け、剛い `f_I` だけを陰的に、剛くない `f_E` を陽的に扱います。ARKODE の文書は、陰的に解くのは `f^I` の成分だけで、分割を陰的な解法に合わせて作れると説明します [469]。IMEX の RK 法は、文献にまとまっています [798]（書誌だけ）。この教材は、IMEX Euler（`(I - hA)y_new = y + h f_E(y)`）だけを試します。
+**IMEX** は `y' = f_I(y) + f_E(y)` と分け、剛い `f_I` だけを陰的に、剛くない `f_E` を陽的に扱います。ARKODE の文書は、陰的に解くのは `f^I` の成分だけで、分割を陰的な解法に合わせて作れると説明します [469]。IMEX の RK 法は、文献にまとまっています [798]（書誌だけ）。この教材は IMEX Euler（`(I - hA)y_new = y + h f_E(y)`）だけを試します。
 
 ## 実験 1: 次数と次数低下
 
@@ -29,6 +29,15 @@ Prothero–Robinson 型の `y' = λ(y - t^6) + 6t^5`（厳密解は `t^6`）を�
 | Radau IIA 2 段 | 3.00 | 1.96 | -2e-6 |
 | Radau IIA 3 段 | 5.00 | 2.97 | 3e-6 |
 | 台形則 | - | - | -1 |
+
+剛い場合（λ = -1e6）の `t = 1` での最大誤差です。
+
+| 方法 | 5 歩 | 10 歩 | 20 歩 | 40 歩 |
+| --- | --- | --- | --- | --- |
+| 後退 Euler | 2.31e-6 | 1.31e-6 | 7.02e-7 | 3.63e-7 |
+| ROS2 | 0.244 | 0.0808 | 0.0232 | 0.0062 |
+| Radau IIA 2 段 | 4.13e-7 | 1.17e-7 | 3.13e-8 | 8.07e-9 |
+| Radau IIA 3 段 | 3e-8 | 4.1e-9 | 5.4e-10 | 6.89e-11 |
 
 ![剛い場合（λ = -1e6）の最大誤差と刻み数（両対数）。後退 Euler は傾き 1、ROS2 と Radau IIA 2 段は約 2、3 段は約 3](../../../data/solver-extra-b/rri_stiff.svg)
 
@@ -45,16 +54,16 @@ L2-5 の鎖（`n = 10`、`c = 200`、`κ = 50`、`t = 0.5`。固有値は -16 �
 | Radau IIA 2 段 | 6.82e-8 | 136 | 10 | 10 | 58 | 53880 | 26 |
 | Radau IIA 3 段 | 1.97e-9 | 195 | 10 | 10 | 55 | 145250 | 23 |
 
-ROS2 は反復がなく、費用が一定です。後退 Euler と Radau の Newton 反復は、最悪 31 回・26 回・23 回でした。次の表は、目標の誤差に届く最小の歩数（候補は 3 から 2560 の 11 通り）と、そのときの演算です。
+ROS2 は反復がなく、費用が一定です。後退 Euler と Radau の Newton 反復は、最悪 31 回・26 回・23 回でした。次の表は目標の誤差に届く最小の歩数（候補は 3 から 2560 の 11 通り）と、そのときの演算です。
 
 | 目標の誤差 | 後退 Euler | ROS2 | Radau IIA 2 段 | Radau IIA 3 段 |
 | --- | --- | --- | --- | --- |
-| 1e-4 | 10 歩 / 14260 | 5 歩 / 2950 | 5 歩 / 41660 | 5 歩 / 100840 |
+| 0.0001 | 10 歩 / 14260 | 5 歩 / 2950 | 5 歩 / 41660 | 5 歩 / 100840 |
 | 1e-6 | 80 歩 / 58310 | 40 歩 / 23600 | 10 歩 / 53880 | 5 歩 / 100840 |
 | 1e-8 | 2560 歩 / 1393630 | 320 歩 / 188800 | 40 歩 / 162620 | 10 歩 / 145250 |
 | 1e-10 | 届かない | 届かない | 160 歩 / 585160 | 20 歩 / 254860 |
 
-緩い目標では ROS2 が安く、1e-8 で Radau IIA 3 段が追い越し、1e-10 では ROS2 と後退 Euler が候補の範囲で届きません。この表は、この問題と、この数え方での結果です。
+緩い目標では ROS2 が安く、1e-8 で Radau IIA 3 段が追い越し、1e-10 では ROS2 と後退 Euler が候補の範囲で届きません。この表はこの問題と、この数え方での結果です。
 
 ## 実験 3: IMEX Euler
 
@@ -72,13 +81,13 @@ ROS2 は反復がなく、費用が一定です。後退 Euler と Radau の New
 | IMEX Euler | 4838 | 9598 | 19118 | 38158 | 76238 |
 | 後退 Euler（Newton） | 21992 | 37980 | 67744 | 126956 | 246012 |
 
-IMEX Euler は、陽的 Euler の限界の 8 倍の刻み（20 歩）でも安定でした。誤差は後退 Euler と同じ桁で、演算は 3.2〜4.6 倍少なく済みました。次数は 1 のままです。
+IMEX Euler は陽的 Euler の限界の 8 倍の刻み（20 歩）でも安定でした。誤差は後退 Euler と同じ桁で、演算は 3.2〜4.6 倍少なく済みました。次数は 1 のままです。
 
 ## 道具での現れ方
 
-OpenModelica の `gbode` は、`-gbm` に `radauIIA2`〜`radauIIA7`（次数 3〜13、L 安定）などを選べ、既定は `esdirk4` です [310][323]。Rosenbrock と IMEX は、1.27 の `-gbm` の一覧に見つけていません。SciPy は `Radau` [309]、Julia の SciML は `RadauIIA3/5/9`・`Rosenbrock23`・`Rodas5P`・`KenCarp4`（IMEX の分割つき）を挙げます [794]。SUNDIALS の ARKODE は IMEX を扱います [469]。Assimulo は Hairer の `Radau5`・`Rodas` を使えます [475]。
+OpenModelica の `gbode` は、`-gbm` に `radauIIA2`〜`radauIIA7`（次数 3〜13、L 安定）などを選べ、既定は `esdirk4` です [310]、[323]。Rosenbrock と IMEX は、1.27 の `-gbm` の一覧に見つけていません。SciPy は `Radau` [309]、Julia の SciML は `RadauIIA3/5/9`・`Rosenbrock23`・`Rodas5P`・`KenCarp4`（IMEX の分割つき）を挙げます [794]。SUNDIALS の ARKODE は IMEX を扱います [469]。Assimulo は Hairer の `Radau5`・`Rodas` を使えます [475]。
 
-手元の omc 1.27.2 で、同じ鎖（許容誤差 1e-6、出力 50 区間）を動かした結果です。誤差は、Python の RK4 の基準（刻み 1e-4）の `u[5]` との差です。
+手元の omc 1.27.2 で、同じ鎖（許容誤差 1e-6、出力 50 区間）を動かした結果です。誤差は Python の RK4 の基準（刻み 1e-4）の `u[5]` との差です。
 
 | 方法 | 歩数 | f の回数 | ヤコビアンの評価 | 基準との差 |
 | --- | --- | --- | --- | --- |
@@ -119,6 +128,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # omc が要
 - 剛性の判定法、Rosenbrock-W 法（ヤコビアンが近似でもよい方法）、IMEX の高次の表、`gbode` の 2 段階（bi-rate）は、まだ扱っていません。
 
 ## 出典
+
 - 確認日: 2026-12-17。Python 3.14.7 と OpenModelica 1.27.2 で実行（手元）。
 - [309] [SciPy `solve_ivp` の実装（`ivp.py`）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py)（確認日 2026-12-17。`Radau` の説明。本文を取得）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-gbm` の一覧。本文を取得）。
@@ -130,5 +140,5 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # omc が要
 - [794] [SciML DiffEqDocs: ODE Solvers（`ode_solve.md`）](https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/ode_solve.md)（確認日 2026-12-17。RadauIIA・Rosenbrock・KenCarp の一覧。表と剛い問題の節を読んだ。master の版）。
 - [796] [Rosenbrock「Some general implicit processes for the numerical solution of differential equations」（The Computer Journal 5(4), 1963）](https://doi.org/10.1093/comjnl/5.4.329)（確認日 2026-12-17。Crossref の API で確かめた書誌だけ。本文は読んでいない）。
 - [797] [Verwer ほか「A Second-Order Rosenbrock Method Applied to Photochemical Dispersion Problems」（SIAM J. Sci. Comput. 20(4), 1999）](https://doi.org/10.1137/S1064827597326651)（確認日 2026-12-17。Crossref の API で確かめた書誌だけ。式は記憶で書き、この教材の試験で次数 2 と `R(-1e6)` がほぼ 0 であることを確かめた）。
-- [798] [Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3), 1997）](https://doi.org/10.1016/S0168-9274(97)00056-1)（確認日 2026-12-17。Crossref の API で確かめた書誌だけ。本文は読んでいない）。
+- [798] [Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3), 1997）](https://doi.org/10.1016/S0168-9274%2897%2900056-1)（確認日 2026-12-17。Crossref の API で確かめた書誌だけ。本文は読んでいない）。
 - 【未確認】次数低下の理論（段次数との関係の証明）。ROS2 の係数の出典（原論文）との照合。OpenModelica に Rosenbrock・IMEX がないこと（一覧で見た範囲）。商用ツールの Radau の実装。

@@ -172,7 +172,7 @@ class L18Numbers(unittest.TestCase):
 class Links(unittest.TestCase):
     def test_every_page_label_in_the_tables_exists(self):
         have = pages()
-        self.assertEqual(len(have), 30)
+        self.assertEqual(len(have), 35)
         for name, text in (('l1-8', L18), ('l2-8', L28)):
             for label in set(re.findall(r'\bL[123]-\d+\b', text)):
                 self.assertIn(label, have, f'{name}: {label}')

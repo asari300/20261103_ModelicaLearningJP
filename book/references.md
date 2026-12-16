@@ -691,18 +691,18 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [795] https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/dde_solve.md — SciML DiffEqDocs: DDE Solvers（dde_solve.md。master の版）（`MethodOfSteps` と内側の ODE 積分器の選び方。掘り下げ L1-11） 〔一部、2026-12-17〕
 [796] https://doi.org/10.1093/comjnl/5.4.329 — Rosenbrock「Some general implicit processes for the numerical solution of differential equations」（The Computer Journal 5(4)、1963。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
 [797] https://doi.org/10.1137/S1064827597326651 — Verwer ほか「A Second-Order Rosenbrock Method Applied to Photochemical Dispersion Problems」（SIAM J. Sci. Comput. 20(4)、1999。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
-[798] https://doi.org/10.1016/S0168-9274(97)00056-1 — Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3)、1997。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
+[798] https://doi.org/10.1016/S0168-9274%2897%2900056-1 — Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3)、1997。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
 [799] https://doi.org/10.1137/S0036144500378302 — Higham「An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations」（SIAM Review 43(3)、2001。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
 [800] https://doi.org/10.1007/978-3-662-12616-5 — Kloeden・Platen『Numerical Solution of Stochastic Differential Equations』（Springer、1992。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
 [801] https://doi.org/10.1093/acprof:oso/9780198506546.001.0001 — Bellen・Zennaro『Numerical Methods for Delay Differential Equations』（Oxford University Press、2003。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
 [802] https://doi.org/10.1007/978-3-662-09017-6 — Hundsdorfer・Verwer『Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations』（Springer、2003。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
-[803] https://doi.org/10.1016/S0168-9274(00)00055-6 — Shampine・Thompson「Solving DDEs in Matlab」（Appl. Numer. Math. 37(4)、2001。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[803] https://doi.org/10.1016/S0168-9274%2800%2900055-6 — Shampine・Thompson「Solving DDEs in Matlab」（Appl. Numer. Math. 37(4)、2001。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
 [804] https://doi.org/10.1137/S1064827501380630 — Cao・Li・Petzold・Serban「Adjoint Sensitivity Analysis for Differential-Algebraic Equations: The Adjoint DAE System and Its Numerical Solution」（SIAM J. Sci. Comput. 24(3)、2003。書誌のみ）（掘り下げ L2-12） 〔要旨、2026-12-17〕
-[805] https://doi.org/10.1016/0168-9274(95)00117-4 — Maly・Petzold「Numerical methods and software for sensitivity analysis of differential-algebraic systems」（Appl. Numer. Math. 20(1-2)、1996。書誌のみ）（掘り下げ L2-12） 〔要旨、2026-12-17〕
+[805] https://doi.org/10.1016/0168-9274%2895%2900117-4 — Maly・Petzold「Numerical methods and software for sensitivity analysis of differential-algebraic systems」（Appl. Numer. Math. 20(1-2)、1996。書誌のみ）（掘り下げ L2-12） 〔要旨、2026-12-17〕
 [806] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/idas/guide/source/Mathematics.rst — SUNDIALS v7.9.0 IDAS Mathematics Considered（Mathematics.rst。前進感度の節の冒頭と、感度の右辺の評価の節）（掘り下げ L2-12） 〔一部、2026-12-17〕
 [807] https://raw.githubusercontent.com/SciML/DiffEqGPU.jl/master/README.md — SciML DiffEqGPU.jl の README（master の版。GPU の 2 つの使い方、対応する GPU）（掘り下げ L3-11） 〔一部、2026-12-17〕
 [808] https://doi.org/10.1145/1465482.1465560 — Amdahl「Validity of the single processor approach to achieving large scale computing capabilities」（AFIPS '67 Spring。書誌のみ）（掘り下げ L3-11） 〔要旨、2026-12-17〕
-[809] https://doi.org/10.1016/S0764-4442(00)01793-6 — Lions・Maday・Turinici「Résolution d'EDP par un schéma en temps «pararéel »」（C. R. Acad. Sci. Paris, Sér. I 332(7)、2001。書誌のみ）（掘り下げ L3-11） 〔要旨、2026-12-17〕
+[809] https://doi.org/10.1016/S0764-4442%2800%2901793-6 — Lions・Maday・Turinici「Résolution d'EDP par un schéma en temps «pararéel »」（C. R. Acad. Sci. Paris, Sér. I 332(7)、2001。書誌のみ）（掘り下げ L3-11） 〔要旨、2026-12-17〕
 [810] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/nvectors/NVector_CUDA.rst — SUNDIALS v7.9.0: NVECTOR_CUDA（NVector_CUDA.rst。冒頭の説明）（掘り下げ L3-11） 〔一部、2026-12-17〕
 [811] https://help.scilab.org/docs/2027.0.0/en_US/Comparisons.html — Scilab ヘルプ 2027.0.0: Xcos の Comparisons（ソルバーの族の分類と助言）（掘り下げ L3-12） 〔本文、2026-12-17〕
 [812] https://help.scilab.org/docs/6.1.1/en_US/scicos_params.html — Scilab ヘルプ 6.1.1: scicos_params（`tol` ベクトル）（掘り下げ L3-12） 〔本文、2026-12-17〕

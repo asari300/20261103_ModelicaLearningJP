@@ -1,4 +1,4 @@
-"""ソルバーの掘り下げ資料（book/deep-dive/solvers/、30 ページ）の通し監査 S147 の試験。標準ライブラリだけ、通信しない、数秒。
+"""ソルバーの掘り下げ資料（book/deep-dive/solvers/、35 ページ）の通し監査 S147 の試験。標準ライブラリだけ、通信しない、数秒。
 
 監査で見つけた誤りと、既存の CLAIMS・試験が守っていなかった数字を、CSV と実験のコードに当てて固定する。
 - 切替時刻の誤差 137.6 s の原因（刻みの終わりでしか切替を見つけない遅れの積み上がり）。FMU も omc も使わず、同じ現象を解析解で再現する
@@ -159,8 +159,8 @@ class Navigation(unittest.TestCase):
 class Terms(unittest.TestCase):
     BANNED = {'硬い': '剛い', '指数低減': 'index の低減', '次数低減': 'index の低減', '刻み幅': '刻み', '求根': '根探索', '適応刻み': '可変刻み', 'ステップ': '歩・刻み'}
 
-    def test_no_variant_term_in_the_30_pages(self):
-        self.assertEqual(len(all_pages()), 30)
+    def test_no_variant_term_in_the_35_pages(self):
+        self.assertEqual(len(all_pages()), 35)
         for p in all_pages() + [SOLVERS / 'index.md']:
             text = p.read_text(encoding='utf-8')
             for bad, good in self.BANNED.items():
@@ -194,7 +194,7 @@ class Sources(unittest.TestCase):
     OFFICIAL = {'raw.githubusercontent.com', 'api.github.com', 'doi.org', 'en.wikipedia.org', 'openmodelica.org', 'www.mathworks.com', 'precice.org',
                 'specification.modelica.org', 'reference.wolfram.com', 'doc.cfd.direct', 'www.netlib.org', 'docs.sciml.ai', 'www.3ds.com',
                 'opensees.github.io', 'fmi-standard.org', 'help.modelon.com', 'www.maplesoft.com', 'pypi.org', 'computing.llnl.gov', 'www.unige.ch',
-                'arxiv.org', 'ngspice.sourceforge.io', 'docs.scipy.org'}
+                'arxiv.org', 'ngspice.sourceforge.io', 'docs.scipy.org', 'help.scilab.org', 'doc.simulationx.com', 'cache.industry.siemens.com', 'www.modelon.com'}
     NOT_OFFICIAL = {'catiahelp.azurewebsites.net', 'bigladdersoftware.com'}
 
     def test_hosts_are_known_and_unofficial_copies_are_labelled(self):

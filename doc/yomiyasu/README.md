@@ -74,3 +74,4 @@
 | [S149-optimization-deep-dive-audit](2026-12-17-S149-optimization-deep-dive-audit.md) | `book/deep-dive/optimization/` の入口と 27 ページ、`book/glossary.md` | L1-4 の字数のための短縮 12 組（4141→3998）、用語の統一 2 語（意味は同じ）、語句の補い 2 件 |
 | [S158-owner-decisions](2026-12-17-S158-owner-decisions.md) | `book/deep-dive/optimization/l2-5-bayes.md`、`book/deep-dive/solvers/` の 2 ページ、27 章の図解 | 字数のための短縮 8 組、図解の言い回し 4 か所（スキルは呼んでいない。手作業の記録） |
 | [S156-solver-deep-dive-missing-a](2026-12-17-S156-solver-deep-dive-missing-a.md) | `book/deep-dive/solvers/` の新規 5 ページ | 言い回し 2 件と、事実の訂正 4 件（yomiyasu のスキルは起動していない） |
+| [S159-solver-deep-dive-missing-b](2026-12-17-S159-solver-deep-dive-missing-b.md) | `book/deep-dive/solvers/` の新規 5 ページ（L1-11・L2-11・L2-12・L3-11・L3-12） | 読点を外した 30 か所と、用語の事実の訂正 3 件（スキルは起動し、lint のみ。原文との差分の検査は未実行） |
