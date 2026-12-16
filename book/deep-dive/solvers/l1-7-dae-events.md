@@ -111,7 +111,7 @@ OpenModelica の実行はしていません。
 ## もっと深く
 
 - 前のページ: [L1-6 刻み制御と許容誤差](l1-6-step-control.md)、[L1-2 Modelica のモデルとソルバーの受け取る形](l1-2-model-to-solver.md)
-- 準備中: L2-6「DAE の数学」（index、Pantelides の算法、整合な初期値）、L2-7「『推奨されない』の根拠」（不連続×高次法）
+- [L2-6 DAE の数学](l2-6-dae-math.md)（index、Pantelides の算法、整合な初期値）、[L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)（不連続×高次法）
 - Filippov のすべり、ゼノ現象、`smooth`・`noEvent` の使い分けは、まだ扱っていません。
 
 ## 出典

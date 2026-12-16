@@ -5827,6 +5827,171 @@
       "evidence": "再現のための一般的な指針として挙げる（L1-11）。内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": 400,
+      "title": "OpenModelica 利用者の手引き（latest）: Solving Modelica Models",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。 108,429 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "既定の方法 auto（状態なしは陽 Euler、--daeMode は IDA、他は CVODE）。「DASSL is deprecated and will be removed in OpenModelica 2.0.0. Use IDA instead, which uses the same BDF methods.」版は v2.0.0-dev。理由の説明は無い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S132 で取得"
+    },
+    {
+      "id": 401,
+      "title": "OpenModelica 利用者の手引き（latest）: Simulation Flags",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。 90,048 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`-s` の一覧: 「auto (default)」と「dassl - deprecated, use ida」。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S132 で取得"
+    },
+    {
+      "id": 402,
+      "title": "Simulink: Choose a Solver",
+      "url": "https://www.mathworks.com/help/simulink/ug/choose-a-solver.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。 68,912 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "スイッチの多いモデル（インバーターの電力系統など）には、可変刻みのリセットが多くなって固定刻みのようにふるまうので固定刻みを勧める。生成コードに使えるのは固定刻みだけ。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S132 で取得"
+    },
+    {
+      "id": 403,
+      "title": "MATLAB: Choose an ODE Solver",
+      "url": "https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。 94,834 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "微分 index の定義（DAE を ODE に書き直すのに要る微分の回数）、ode15s・ode23t は index 1、ode45 は最初に試すもの、非剛性ソルバーが遅ければ ode15s。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S132 で取得"
+    },
+    {
+      "id": 404,
+      "title": "Mattsson・Söderlind: Index Reduction in Differential-Algebraic Equations Using Dummy Derivatives（SIAM J. Sci. Comput. 14(3), 1993）",
+      "url": "https://doi.org/10.1137/0914043",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌と Crossref の要旨だけ確認（S132）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "要旨: 式の一部を微分して足し、導関数の一部を新しい代数変数（dummy derivative）に置き換える。結果は index 1 以下で過剰決定でなく、拘束の安定化は要らない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 405,
+      "title": "Baumgarte: Stabilization of constraints and integrals of motion in dynamical systems（Comput. Methods Appl. Mech. Eng. 1(1), 1972）",
+      "url": "https://doi.org/10.1016/0045-7825%2872%2990018-7",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・掲載誌・年を確認、S132）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・掲載誌・1972 年・1–16 頁）の確認だけ。安定化の式は本文を読んでいない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 406,
+      "title": "Brenan・Campbell・Petzold: Numerical Solution of Initial-Value Problems in Differential-Algebraic Equations（SIAM、1995）",
+      "url": "https://doi.org/10.1137/1.9781611971224",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確認、S132）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "書誌（題名・著者・1995 年）の確認だけ。内容は読んでいない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 407,
+      "title": "Simulink: Fixed-Step Solvers in Simulink",
+      "url": "https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。 63,489 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "固定刻みソルバー（ode1〜ode8）に誤差制御の仕組みは無く、精度と計算時間は刻みの大きさに直接よる。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S132 で取得"
     }
   ],
   "existing_numbers_rechecked": [
