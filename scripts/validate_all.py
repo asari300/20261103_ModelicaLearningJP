@@ -28,7 +28,10 @@ def main():
     parser.add_argument('--browser', action='store_true', help='require Playwright and Chromium')
     parser.add_argument('--site', action='store_true', help='require site/dist (mise run site:build) for the Astro site checks')
     parser.add_argument('--lang', action='store_true', help='require the mise tools for src/{Julia,Zig,Go,Elixir,Gleam}')
+    parser.add_argument('--no-core', action='store_true', help='skip the core group and run only the requested optional groups (CI jobs other than core; core runs in the core job, S148)')
     args = parser.parse_args()
+    if args.no_core and not (args.fmi or args.ssp or args.protocols or args.browser or args.site or args.lang):
+        parser.error('--no-core needs at least one of --fmi --ssp --protocols --lang --site --browser (otherwise nothing runs)')
     directory = Path(os.environ.get('TESTS_DIR', ROOT / 'tests')).resolve()
     try:
         groups = json.loads((directory / 'validation_groups.json').read_text())
@@ -49,7 +52,11 @@ def main():
     loader = unittest.TestLoader()
     def suite(group):
         return unittest.TestSuite(loader.discover(str(directory), pattern=name) for name in groups[group])
-    ok = run_suite('CORE', suite('core'))
+    if args.no_core:
+        ok = True
+        print('CORE: NOT RUN (--no-core; the core job runs it)')
+    else:
+        ok = run_suite('CORE', suite('core'))
     if args.fmi:
         ok = run_suite('FMI', suite('fmi')) and ok
     else:
