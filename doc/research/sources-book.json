@@ -6202,6 +6202,166 @@
       "read_level": "body",
       "checked_on": "2026-12-16",
       "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 420,
+      "title": "Miettinen（1998）Nonlinear Multiobjective Optimization（Springer）",
+      "url": "https://doi.org/10.1007/978-1-4615-5563-6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "パレート前線と重み付き和の標準的な教科書として挙げる（L1-7）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 421,
+      "title": "Deb ほか（2002）A fast and elitist multiobjective genetic algorithm: NSGA-II（IEEE TEVC 6）",
+      "url": "https://doi.org/10.1109/4235.996017",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "多目的の進化計算の名前だけ（L1-7、L2-8 の予定）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 422,
+      "title": "Bock・Plitt（1984）A Multiple Shooting Algorithm for Direct Solution of Optimal Control Problems（IFAC Proceedings Volumes 17）",
+      "url": "https://doi.org/10.1016/S1474-6670%2817%2961205-9",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "multiple shooting の出どころとして挙げる（L1-9）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 423,
+      "title": "Mayne（2014）Model predictive control: Recent developments and future promise（Automatica 50）",
+      "url": "https://doi.org/10.1016/j.automatica.2014.10.128",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "MPC の概観として挙げる（L1-9）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 424,
+      "title": "Beck・Teboulle（2009）A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems（SIAM J. Imaging Sci. 2）",
+      "url": "https://doi.org/10.1137/080716542",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "慣性の項つきの勾配法の名前の出どころ（L1-9）。実装は自作で、内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 425,
+      "title": "OpenModelica v1.27.2 ModelicaBuiltin.mo（optimize の定義）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/FrontEnd/ModelicaBuiltin.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で原文を取得し、`function optimize` の宣言（3029 行付近）を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`optimize(className, startTime, stopTime=1.0, numberOfIntervals=500, stepSize=0.002, tolerance=1e-6, method=\"optimization\", ...)`。説明は「Modelica/Optimica のモデルの最適化の実行ファイルを作って走らせる」。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 426,
+      "title": "Box・Wilson（1951）On the Experimental Attainment of Optimum Conditions（JRSS B 13）",
+      "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00067.x",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "応答曲面法の原論文として挙げる（L1-10）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 427,
+      "title": "Rasmussen・Williams（2006）Gaussian Processes for Machine Learning（MIT Press）",
+      "url": "https://doi.org/10.7551/mitpress/3206.001.0001",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ガウス過程の名前の出どころ（L1-10）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
     }
   ],
   "existing_numbers_rechecked": [

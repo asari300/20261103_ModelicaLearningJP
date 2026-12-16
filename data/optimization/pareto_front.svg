@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Cost and deviation of 17 designs of the room at R = 3 K/kW</title>
+<desc>Electricity cost in yen against the deviation sum |e| dt in K h for 17 designs. 15 are non-dominated; only 4 of them minimise the weighted sum for some weight, the other 11 lie above the line between neighbours.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="296.57" x2="698" y2="296.57" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="300.57" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="234.26" x2="698" y2="234.26" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="238.26" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="78" y1="171.94" x2="698" y2="171.94" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="175.94" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">150</text>
+<line x1="78" y1="109.62" x2="698" y2="109.62" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="113.62" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">200</text>
+<line x1="174.69" y1="354" x2="174.69" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="174.69" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">200</text>
+<line x1="280.13" y1="354" x2="280.13" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="280.13" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">400</text>
+<line x1="385.57" y1="354" x2="385.57" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="385.57" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">600</text>
+<line x1="491.01" y1="354" x2="491.01" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="491.01" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">800</text>
+<line x1="596.45" y1="354" x2="596.45" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="596.45" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1000</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<circle cx="659.43" cy="332.95" r="4" fill="#8a8a8a"/>
+<circle cx="686.08" cy="337.07" r="4" fill="#8a8a8a"/>
+<circle cx="673.62" cy="341.32" r="4" fill="#c1121f"/>
+<circle cx="677.80" cy="342.95" r="4" fill="#c1121f"/>
+<circle cx="677.10" cy="342.67" r="4" fill="#c1121f"/>
+<circle cx="675.95" cy="342.22" r="4" fill="#c1121f"/>
+<circle cx="666.60" cy="338.64" r="4" fill="#c1121f"/>
+<circle cx="558.10" cy="289.82" r="4" fill="#c1121f"/>
+<circle cx="468.88" cy="246.34" r="4" fill="#c1121f"/>
+<circle cx="361.94" cy="194.31" r="4" fill="#c1121f"/>
+<circle cx="230.66" cy="132.29" r="4" fill="#c1121f"/>
+<circle cx="161.27" cy="100.66" r="4" fill="#c1121f"/>
+<circle cx="118.67" cy="81.63" r="4" fill="#c1121f"/>
+<circle cx="678.03" cy="343.04" r="4" fill="#1f6fb2"/>
+<circle cx="654.97" cy="334.21" r="4" fill="#1f6fb2"/>
+<circle cx="631.99" cy="324.98" r="4" fill="#1f6fb2"/>
+<circle cx="89.92" cy="68.96" r="4" fill="#1f6fb2"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#8a8a8a" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">dominated</text>
+<line x1="175" y1="24" x2="193" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="199" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">non-dominated, no weight selects it</text>
+<line x1="454" y1="24" x2="472" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="478" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">selected by some weight</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">cost for 24 h (yen)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">sum of |T - 21| dt (K h)</text>
+</svg>
