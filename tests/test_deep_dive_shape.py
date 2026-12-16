@@ -135,7 +135,8 @@ def index_errors(root=DEEP, topic='solvers', expected=25):
 class DeepDiveShape(unittest.TestCase):
     def test_pages_exist_for_the_written_topics(self):
         self.assertTrue({'l1-1-glossary-map.md', 'l1-2-model-to-solver.md', 'l1-3-explicit-implicit.md', 'l1-4-order-accuracy.md', 'l1-5-stiffness.md',
-                         'l2-1-runge-kutta-butcher.md', 'l2-2-dormand-prince.md', 'l2-3-stability-regions.md'} <= {p.name for p in pages()})
+                         'l2-1-runge-kutta-butcher.md', 'l2-2-dormand-prince.md', 'l2-3-stability-regions.md',
+                         'l1-6-step-control.md', 'l1-7-dae-events.md', 'l2-4-multistep.md', 'l2-5-implicit-newton.md'} <= {p.name for p in pages()})
 
     def test_every_page_follows_the_form(self):
         refs = reference_urls()

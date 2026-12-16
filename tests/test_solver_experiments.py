@@ -1,6 +1,7 @@
-"""ソルバー掘り下げ資料の実験（S123、S125）: X01 次数、X02 Butcher 表の検算、X04 剛性、X03 安定関数、X08 可変刻みの Dormand-Prince。標準ライブラリだけ。
+"""ソルバー掘り下げ資料の実験（S123、S125、S128）: X01 次数、X02 Butcher 表の検算、X04 剛性、X03 安定関数、X08 可変刻みの Dormand-Prince、
+S128 の刻み制御・イベント・BDF・Newton と線形ソルバー。標準ライブラリだけ。
 
-コード: src/Python/solvers/{rk,experiments,stability,adaptive}.py。ページの数値とコードの出力の一致は fig_solvers.py の CLAIMS（build_figures.py --check と
+コード: src/Python/solvers/{rk,experiments,stability,adaptive,control,events,multistep,implicit}.py。ページの数値とコードの出力の一致は fig_solvers.py の CLAIMS（build_figures.py --check と
 tests/test_book_figures.py が見る）で、ここでは実験そのものの性質と、その一致をもう一度 1 本で確かめる。
 """
 import math
@@ -16,8 +17,12 @@ for sub in ('src/Python/solvers', 'src/Python/figures', 'scripts'):
 
 import build_figures as bf  # noqa: E402
 import adaptive as ad  # noqa: E402
+import control as ct  # noqa: E402
+import events as evt  # noqa: E402
 import experiments as ex  # noqa: E402
 import fig_solvers  # noqa: E402
+import implicit as imp  # noqa: E402
+import multistep as ms  # noqa: E402
 import rk  # noqa: E402
 import stability as st  # noqa: E402
 
@@ -300,6 +305,179 @@ class AdaptiveDormandPrince(unittest.TestCase):
         self.assertAlmostEqual(ad.local_exact(ad.LAMBDA, 0.0, 0.0, 0.7), exact(0.7), places=14)
 
 
+class StepControl(unittest.TestCase):
+    """L1-6: 固定刻みと可変刻みの費用の比較、atol の効き、局所誤差の積み上がり。"""
+
+    def test_adaptive_is_cheaper_than_fixed_at_the_same_accuracy_and_more_so_when_stiffer(self):
+        r = {(lam, rtol): ct.compare(lam, rtol) for lam in (5.0, 50.0) for rtol in (1e-3, 1e-6)}
+        for v in r.values():
+            self.assertGreater(v['ratio'], 1.0)
+            self.assertLessEqual(v['fixed_error'], v['max_error'])
+            self.assertEqual(v['evaluations'], 1 + 6 * (v['accepted'] + v['rejected']))
+            self.assertEqual(v['fixed_evaluations'], 1 + 6 * v['fixed_steps'])
+        self.assertGreater(r[(50.0, 1e-6)]['ratio'], r[(5.0, 1e-6)]['ratio'])
+
+    def test_a_large_atol_hides_a_decaying_solution_and_a_small_one_does_not(self):
+        big, small = ct.decay(1e-6), ct.decay(1e-12)            # (accepted steps, y, exact, relative error)
+        self.assertGreater(big[3], 10)
+        self.assertLess(small[3], 1e-3)
+        self.assertGreater(small[0], big[0])
+
+    def test_the_global_error_grows_with_the_length_of_the_run_for_the_same_rtol(self):
+        errs = [ct.growth(1e-6, run)[1] for run in (5.0, 10.0, 20.0, 40.0, 80.0)]
+        self.assertEqual(errs, sorted(errs))
+        self.assertGreater(errs[-1] / errs[0], 8)
+        self.assertGreater(errs[-1], 1e-6)
+
+
+class EventsAndDae(unittest.TestCase):
+    """L1-7: イベントを位置づけると高次法の次数が戻る。零点は 1 歩に 2 個あると見逃す。代数ループは Newton で解く。"""
+
+    def test_located_event_restores_fourth_order_and_the_jump_inside_a_step_does_not(self):
+        located = [evt.heater_fixed(n, True) for n in (12, 24, 48, 96)]
+        for a, b in zip(located, located[1:]):
+            self.assertAlmostEqual(math.log2(a / b), 4, delta=0.5)
+        jump = [evt.heater_fixed(n, False) for n in evt.SWITCH_STEPS]
+        self.assertTrue(any(b > a for a, b in zip(jump, jump[1:])))        # not monotone: no order is visible
+        for n in evt.SWITCH_STEPS:
+            self.assertGreater(evt.heater_fixed(n, False), 10 * evt.heater_fixed(n, True))
+
+    def test_adaptive_run_over_the_jump_rejects_more_and_is_worse_than_stopping_at_the_event(self):
+        for rtol, atol in evt.TOLERANCES[1:]:
+            ign, split = evt.heater_adaptive(rtol, atol, False), evt.heater_adaptive(rtol, atol, True)
+            self.assertGreater(ign['rejected'], split['rejected'])
+            self.assertGreater(ign['evaluations'], split['evaluations'])
+            self.assertGreater(ign['max_error'], split['max_error'])
+        loose = evt.heater_adaptive(*evt.TOLERANCES[0], False)
+        self.assertGreater(loose['max_error'], 5 * evt.TOLERANCES[0][0])    # the estimator did not see the late switch
+
+    def test_ball_with_the_bisection_finds_every_impact_and_the_step_end_check_does_not(self):
+        n, t_inf = evt.ball_impacts()
+        self.assertEqual(n, 9)
+        self.assertAlmostEqual(t_inf, 4.0637, places=3)
+        for dt in evt.BALL_DTS:
+            err, count = evt.ball_fixed(dt, True)
+            self.assertEqual(count, n)
+            self.assertLess(err, 1e-12)
+        self.assertLess(evt.ball_fixed(0.1, False)[1], n)
+
+    def test_two_zeros_in_one_step_are_missed(self):
+        self.assertEqual([evt.crossings_seen(h) for h in (0.5, 0.25, 0.125, 0.0625)], [0, 0, 0, 2])
+
+    def test_algebraic_loop_needs_several_newton_iterations_per_evaluation(self):
+        z, it = evt.algebraic_z(0.0)
+        self.assertAlmostEqual(z ** 3 + z, 1.0, places=12)
+        evals, iters, x = evt.dae_run(20)
+        self.assertEqual(evals, 4 * 20)
+        self.assertGreater(iters / evals, 2.5)
+        self.assertAlmostEqual(x, evt.dae_run(80)[2], places=4)
+
+
+class MultistepMethods(unittest.TestCase):
+    """L2-4: BDF1-6 の係数、次数、零安定、安定領域、Adams の重み。"""
+
+    def test_known_coefficients(self):
+        self.assertEqual(ms.bdf(2), ([F(1), F(-4, 3), F(1, 3)], F(2, 3)))
+        self.assertEqual(ms.bdf(3), ([F(1), F(-18, 11), F(9, 11), F(-2, 11)], F(6, 11)))
+        self.assertEqual(ms.bdf(6)[1], F(20, 49))
+
+    def test_order_equals_k_by_polynomial_check(self):
+        for k in range(1, 8):
+            alphas, beta = ms.bdf(k)
+            self.assertEqual(ms.order_of(alphas, beta), k)
+            self.assertNotEqual(ms.order_residuals(alphas, beta, k + 1)[k + 1], 0)
+        self.assertEqual(ms.order_residuals(*ms.bdf(3), 4)[4], F(-36, 11))
+
+    def test_only_bdf7_is_not_zero_stable(self):
+        mods = [ms.zero_stability(k) for k in range(1, 8)]
+        self.assertTrue(all(m < 1 for m in mods[:6]))
+        self.assertGreater(mods[6], 1)
+
+    def test_a_stable_up_to_two_and_the_wedge_narrows(self):
+        self.assertIsNone(ms.wedge_angle(1))
+        self.assertIsNone(ms.wedge_angle(2))
+        angles = [ms.wedge_angle(k) for k in (3, 4, 5, 6)]
+        self.assertEqual(angles, sorted(angles, reverse=True))
+        self.assertAlmostEqual(angles[0], 86.0, delta=0.5)
+        self.assertAlmostEqual(angles[-1], 17.8, delta=0.5)
+
+    def test_the_roots_agree_with_the_wedge_angle_at_modulus_two(self):
+        point = lambda deg: 2 * complex(-math.cos(math.radians(deg)), math.sin(math.radians(deg)))
+        for k in (3, 4, 5, 6):
+            self.assertLess(ms.max_root_modulus(k, point(ms.wedge_angle(k) - 5)), 1.0, k)
+        for k, deg in ((4, 80), (5, 70), (6, 45)):          # outside the wedge: unstable (the page's probe table)
+            self.assertGreater(ms.max_root_modulus(k, point(deg)), 1.0, (k, deg))
+
+    def test_the_negative_real_axis_is_stable_for_bdf1_to_6(self):
+        for k in range(1, 7):
+            for z in (-0.1, -1.0, -10.0, -1e3, -1e6):
+                self.assertLess(ms.max_root_modulus(k, z), 1.0, (k, z))
+
+    def test_adams_weights_sum_to_one_and_the_real_limits(self):
+        for kind in ('AB', 'AM'):
+            for p in range(1, 5):
+                self.assertEqual(sum(ms.adams(kind, p).values()), 1, (kind, p))
+        self.assertEqual(ms.adams('AB', 2), {1: F(3, 2), 2: F(-1, 2)})
+        self.assertEqual(ms.adams_real_limit('AB', 1), -2)
+        self.assertEqual(ms.adams_real_limit('AB', 3), F(-6, 11))
+        self.assertEqual(ms.adams_real_limit('AM', 3), -6)
+
+    def test_observed_order_with_exact_start_is_k_and_the_ramp_start_limits_it(self):
+        for k in (2, 3, 4):
+            e1, e2 = ms.bdf_run(k, 0.0625), ms.bdf_run(k, 0.03125)
+            self.assertAlmostEqual(math.log2(e1 / e2), k, delta=0.15)
+        r1, r2 = ms.bdf_run(4, 0.0625, ramp=True), ms.bdf_run(4, 0.03125, ramp=True)
+        self.assertLess(math.log2(r1 / r2), 2.2)
+
+
+class ImplicitInternals(unittest.TestCase):
+    """L2-5: 演算回数の閉じた式、Newton 法、Jacobian の差分、陽解法との比較。"""
+
+    def test_instrumented_counts_equal_the_closed_forms(self):
+        for n in (8, 16, 32):
+            lower, diag, upper = [-1.0] * n, [4.0] * n, [-1.0] * n
+            lu, o = imp.dense_factor(imp.dense_from_bands(lower, diag, upper))
+            self.assertEqual(o, imp.dense_factor_ops(n))
+            self.assertEqual(imp.dense_solve(lu, [1.0] * n)[1], imp.dense_solve_ops(n))
+            m, d, o = imp.tri_factor(lower, diag, upper)
+            self.assertEqual(o, imp.tri_factor_ops(n))
+            self.assertEqual(imp.tri_solve(m, d, upper, [1.0] * n)[1], imp.tri_solve_ops(n))
+        self.assertEqual(imp.dense_factor_ops(8), 168)
+        self.assertEqual(imp.dense_factor_ops(1000), 333333000)
+        self.assertEqual(imp.tri_factor_ops(1000), 1998)
+
+    def test_newton_converges_quadratically_and_the_simplified_version_linearly(self):
+        h = imp.newton_step_histories()
+        newton, simple = h['newton']['residuals'], h['simplified']['residuals']
+        self.assertEqual(h['newton']['iterations'], 5)
+        self.assertEqual(h['newton']['factorizations'], 5)
+        self.assertEqual(h['simplified']['factorizations'], 1)
+        self.assertGreater(h['simplified']['iterations'], 5 * h['newton']['iterations'])
+        self.assertLess(newton[3] / newton[2] ** 1.5, 5)             # (super)quadratic: the next residual is well below the previous one squared times a constant
+        self.assertLess(simple[-1], 1e-12)
+        self.assertEqual(h['newton_fd']['iterations'], h['newton']['iterations'])
+
+    def test_finite_difference_jacobians_match_the_analytic_one_and_the_coloring_needs_three_evaluations(self):
+        d = imp.jacobian_difference()
+        self.assertLess(d['dense_error'], 1e-6)
+        self.assertLess(d['colored_error'], 1e-6)
+        self.assertEqual(d['dense_evals'], 20)
+        self.assertEqual(d['colored_evals'], 3)
+        self.assertLess(imp.matrix_free_product(), 1e-6)
+
+    def test_dense_implicit_loses_at_n_20_and_the_banded_one_wins_at_both_sizes(self):
+        cost = lambda n, evals: 3 * n * evals                       # a right-hand side costs 3 n operations (the page's rule)
+        for n, dense_wins in ((20, False), (100, True)):
+            _, _, evals = imp.cheapest_explicit(n, 0.5, 1e-3)
+            explicit = cost(n, evals)
+            _, dense = imp.cheapest_implicit(n, 0.5, 1e-3, 'bdf2', False)
+            _, tri = imp.cheapest_implicit(n, 0.5, 1e-3, 'bdf2', True)
+            self.assertLess(dense['error'], 1e-3)
+            self.assertEqual(cost(n, dense['f_evals']) + dense['ops'] < explicit, dense_wins, n)
+            self.assertLess(cost(n, tri['f_evals']) + tri['ops'], explicit, n)
+            self.assertLess(tri['ops'], dense['ops'])
+
+
 class PagesOfLevelTwo(unittest.TestCase):
     def test_the_dormand_prince_table_in_the_page_has_every_coefficient(self):
         text = (ROOT / 'book/deep-dive/solvers/l2-2-dormand-prince.md').read_text(encoding='utf-8')
@@ -320,7 +498,11 @@ class PagesMatchTheOutput(unittest.TestCase):
             self.assertEqual(bf.claim_errors(module, values), [])
             for name in ('order_slopes.csv', 'order_slopes.svg', 'amplification.svg', 'stiff_factors.svg', 'two_mode.csv', 'butcher_checks.csv',
                          'family2_errors.csv', 'order_tree_counts.csv', 'tableau_orders.csv', 'adaptive_trace.csv', 'adaptive_tolerance.csv', 'adaptive_late_step.csv',
-                         'adaptive_steps.svg', 'stability_limits.csv', 'stability_stepper.csv', 'stability_real_axis.svg', 'stability_regions.svg'):
+                         'adaptive_steps.svg', 'stability_limits.csv', 'stability_stepper.csv', 'stability_real_axis.svg', 'stability_regions.svg',
+                         'fixed_vs_adaptive.csv', 'work_precision.csv', 'work_precision.svg', 'global_error.csv', 'atol_effect.csv', 'heater_fixed.csv',
+                         'heater_adaptive.csv', 'event_errors.svg', 'ball_bounce.csv', 'missed_crossings.csv', 'algebraic_loop.csv',
+                         'bdf_coefficients.csv', 'bdf_stability.csv', 'bdf_probe.csv', 'bdf_orders.csv', 'adams.csv', 'bdf_regions.svg',
+                         'bdf_regions_left.svg', 'ops_check.csv', 'explicit_vs_implicit.csv', 'newton_residuals.csv', 'jacobian_checks.csv'):
                 self.assertEqual((out / name).read_bytes(), (ROOT / 'data/solvers' / name).read_bytes(), name)
         self.assertEqual(len(module.CLAIMS(values)), len(set(module.CLAIMS(values))))
 
@@ -332,7 +514,8 @@ class PagesMatchTheOutput(unittest.TestCase):
         text = (ROOT / 'book/deep-dive/solvers/l1-4-order-accuracy.md').read_text(encoding='utf-8')
         self.assertEqual(bf.missing_claims(claims, text + '\n'.join(
             (ROOT / 'book/deep-dive/solvers' / n).read_text(encoding='utf-8') for n in (
-                'l1-3-explicit-implicit.md', 'l1-5-stiffness.md', 'l2-1-runge-kutta-butcher.md', 'l2-2-dormand-prince.md', 'l2-3-stability-regions.md'))), [])
+                'l1-3-explicit-implicit.md', 'l1-5-stiffness.md', 'l2-1-runge-kutta-butcher.md', 'l2-2-dormand-prince.md', 'l2-3-stability-regions.md',
+                'l1-6-step-control.md', 'l1-7-dae-events.md', 'l2-4-multistep.md', 'l2-5-implicit-newton.md'))), [])
         broken = text.replace('| 0.25 | 20 | 0.0515 |', '| 0.25 | 20 | 0.0516 |')
         self.assertNotEqual(broken, text)
         self.assertTrue(bf.missing_claims([fig_solvers.order_row(values, '0.25')], broken))

@@ -107,7 +107,8 @@ python3 -m unittest tests/test_solver_experiments.py
 
 - 前のページ: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)、[L1-5 剛性とは](l1-5-stiffness.md)
 - 教科書: Hairer・Wanner の第 2 巻が、剛い問題と A 安定・L 安定を扱います [314]（書誌だけ確認。内容は引いていません）。
-- 準備中: L2-4「多段法（BDF と Adams）」（A(α) 安定と、次数による領域の変化）、L2-7「『推奨されない』の根拠」（剛い系に陽解法を使う場合）
+- [L2-4 多段法（BDF と Adams）](l2-4-multistep.md)（A(α) 安定と、次数による領域の変化）
+- 準備中: L2-7「『推奨されない』の根拠」（剛い系に陽解法を使う場合）
 
 ## 出典
 

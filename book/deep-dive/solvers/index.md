@@ -18,8 +18,10 @@
 | ルンゲ＝クッタ法・Butcher 表とは。同じ次数で何が違うか | [L2-1 ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md) |
 | ode45・RK45 の中身（Dormand–Prince、誤差の見積もり、採用と棄却） | [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md) |
 | 安定領域、A 安定・L 安定とは。陽的な方法はなぜ剛い問題に向かないか | [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md) |
-| 許容誤差（tolerance）を変えると何が変わるか | [L2-2](l2-2-dormand-prince.md)（実験の節）、L1-6（準備中） |
-| DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、L2-4・L2-8（準備中） |
+| 許容誤差（tolerance）を変えると何が変わるか | [L1-6 刻み制御と許容誤差](l1-6-step-control.md)、[L2-2](l2-2-dormand-prince.md)（実験の節） |
+| DASSL・CVODE・RK45 は何が違うか | [L2-2](l2-2-dormand-prince.md)（RK45）、[L2-4 多段法](l2-4-multistep.md)（BDF と Adams、次数）、L2-8（準備中） |
+| 不連続（イベント）や代数ループがあると、ソルバーに何が起きるか | [L1-7 DAE とイベントの入口](l1-7-dae-events.md) |
+| 陰解法は 1 歩の中で何を解いているか。Newton 法・Jacobian とは | [L2-5 陰解法の中身](l2-5-implicit-newton.md) |
 | OpenModelica の `-s` に何を指定できるか | L3-1（準備中） |
 | FMU の中のソルバーは誰が決めるか | L3-5（準備中） |
 
@@ -36,8 +38,8 @@
 | L1-3 | [陽解法と陰解法](l1-3-explicit-implicit.md) | 「いまの値で次を決める」と「次の値を含む式を解く」。刻みを大きくしたときの違い | あり |
 | L1-4 | [次数と精度](l1-4-order-accuracy.md) | n 次とは何か。刻みを半分にして誤差の傾きを測る。丸め誤差の限界 | あり |
 | L1-5 | [剛性（stiff）とは](l1-5-stiffness.md) | 安定性が刻みを縛る。固有値 -1 と -1000 の系。見分け方 | あり |
-| L1-6 | 刻み制御と許容誤差 | 固定刻みと可変刻み。`tolerance` は局所誤差の物差し | 準備中 |
-| L1-7 | DAE とイベントの入口 | 代数ループ、拘束、`when` とゼロ交差 | 準備中 |
+| L1-6 | [刻み制御と許容誤差](l1-6-step-control.md) | 固定刻みと可変刻み。`tolerance` は局所誤差の物差し | あり |
+| L1-7 | [DAE とイベントの入口](l1-7-dae-events.md) | 代数ループ、拘束、`when` とゼロ交差 | あり |
 | L1-8 | ソルバーの選び方（早見） | 剛いか、イベントは、index は、規模は、で選ぶ | 準備中 |
 
 ### L2 アルゴリズムの中身（8 ページ）
@@ -47,8 +49,8 @@
 | L2-1 | [ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md) | 段・重み・次数条件。Euler・Heun・RK4 | あり |
 | L2-2 | [Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md) | 7 段・FSAL・誤差見積もり・刻み制御 | あり |
 | L2-3 | [安定領域と A 安定・L 安定](l2-3-stability-regions.md) | 試験方程式、安定になる `z` の範囲、陽的 RK が A 安定になれない理由 | あり |
-| L2-4 | 多段法（BDF と Adams） | DASSL・IDA・CVODE の次数と刻みの選び方 | 準備中 |
-| L2-5 | 陰解法の中身: Newton・Jacobian・線形ソルバー | 非線形方程式の反復、Jacobian、密・疎・Krylov | 準備中 |
+| L2-4 | [多段法（BDF と Adams）](l2-4-multistep.md) | DASSL・IDA・CVODE の次数と刻みの選び方 | あり |
+| L2-5 | [陰解法の中身: Newton・Jacobian・線形ソルバー](l2-5-implicit-newton.md) | 非線形方程式の反復、Jacobian、密・疎・Krylov | あり |
 | L2-6 | DAE の数学 | index、Pantelides の算法、整合な初期値 | 準備中 |
 | L2-7 | 「推奨されない」の根拠 | 剛い系×陽解法、不連続×高次法、高 index×積分器 | 準備中 |
 | L2-8 | 特性・アルゴリズム・実装の比較表 | 方法を行、性質を列にした 1 枚 | 準備中 |

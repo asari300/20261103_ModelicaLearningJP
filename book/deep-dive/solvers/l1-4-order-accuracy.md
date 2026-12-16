@@ -102,7 +102,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - 次のページ: [L1-5 剛性とは](l1-5-stiffness.md)
 - 教科書: 次数と刻み制御の標準的な教科書として Hairer・Nørsett・Wanner の第 1 巻があります [313]（書誌だけ確認。内容はここでは引いていません）。
 - 段・重み・次数条件: [L2-1 ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md)（Euler・Heun・RK4 の表）。可変刻みの実験: [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)
-- 準備中: L1-6「刻み制御と許容誤差」
+- [L1-6 刻み制御と許容誤差](l1-6-step-control.md)
 
 ## 出典
 

@@ -138,7 +138,8 @@ python3 -m unittest tests/test_solver_experiments.py
 
 - 前のページ: [L2-1 ルンゲ＝クッタ法と Butcher 表](l2-1-runge-kutta-butcher.md)
 - 次のページ: [L2-3 安定領域と A 安定・L 安定](l2-3-stability-regions.md)（刻みの頭打ちの理由）
-- 準備中: L1-6「刻み制御と許容誤差」、L2-7「『推奨されない』の根拠」
+- [L1-6 刻み制御と許容誤差](l1-6-step-control.md)
+- 準備中: L2-7「『推奨されない』の根拠」
 - 他の埋め込み対（Fehlberg、Cash–Karp ほか）と連続拡張（dense output。SciPy の `RK45` は 4 次の補間多項式を使うと書かれています [318]）は、まだ扱っていません。
 
 ## 出典
