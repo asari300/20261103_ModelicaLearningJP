@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MARKER, tryItHtml } from '../lib/try-it.mjs';
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -19,6 +20,7 @@ export function mapUrl(url, fromDir, { base, repoUrl, repoRoot }) {
     const id = m[1] === 'README' ? '' : m[1].replace(/(^|\/)index$/, '');
     return { url: `${base}deep-dive/${id ? `${id}/` : ''}${frag}` };
   }
+  if ((m = rel.match(/^book\/start\/([^/]+)\.md$/))) return { url: `${base}start/${m[1]}/${frag}` };
   if ((m = rel.match(/^book\/(glossary|references)\.md$/))) return { url: `${base}${m[1]}/${frag}` };
   if (rel === 'book/index.md') return { url: `${base}${frag}` };
   if (/^(book\/figures|data)\//.test(rel) && fs.existsSync(target) && fs.statSync(target).isFile()) return { url: `${base}${rel}${frag}` };
@@ -41,6 +43,11 @@ export default function bookLinks(opts) {
       name: 'book-links',
       link: fix,
       image: fix,
+      // <!-- modelica-try-it: RC --> を、ブラウザで動かす島（ビルド時に package.mo から作る。ADR-0009）に置き換える
+      html(node) {
+        const m = node.value.trim().match(MARKER);
+        if (m) return { type: 'html', value: tryItHtml(m[1], opts.repoRoot) };
+      },
       code(node) {
         if (node.lang === 'mermaid') return { type: 'html', value: `<pre class="mermaid">${escapeHtml(node.value)}</pre>` };
       },

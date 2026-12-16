@@ -31,7 +31,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | 場所 | 意味 | 編集 |
 | --- | --- | --- |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/thermal-fmu`、`Modelica/{ModelicaLearningJP,ThermalPlant,external,rumoca}`、`OpenFOAM/{solid-slab,fixtures}`。`{Julia,Zig,Go,Elixir,Gleam}/` の RC オイラー例（S007、`tests/test_lang_examples.py`）と、5 言語から C 製の熱 FMU を呼ぶ例（S023・S024、Elixir・Gleam は `src/C/thermal-fmu-nif` の NIF、`tests/test_lang_fmu.py`）。ロジックは Python・Rust・C に置き、他は薄く呼ぶ | ○ |
-| `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。章の外の掘り下げ資料 `deep-dive/`（ソルバー、S123。最適化、S127。型は `deep-dive/README.md`）。旧 `docs/` と `exercises/` | ○ |
+| `book/` | 教材の本文（`chapters/` 36 章、`exercises/`、用語集、一次情報）。章の外の掘り下げ資料 `deep-dive/`（ソルバー、S123。最適化、S127。型は `deep-dive/README.md`）。章の外の入口 `start/browser.md`（インストール無しで RC を動かす。サイトでは外部の Playground を押したときだけ読み込む島、S126、ADR-0009）。旧 `docs/` と `exercises/` | ○ |
 | `site/` | Astro の静的サイト（S120）。`../book/` の Markdown を直接読んで表示する（正本は `book/`。章の文章を写さない）。依存は `package-lock.json` で固定し `npm ci` で入れる。`dist/` は生成物で `.gitignore`。公開しない（ADR-0008） | ○ |
 | `book/figures/explainers/` | 章の図解。ソース `chNN-<slug>.src.html` → `mise run explainers:build` で `chNN-<slug>.html`（レンダラ生成。HTML を手で直さない）、Excalidraw の `chNN-<slug>.excalidraw` と書き出した `chNN-<slug>-diagram.svg`。外部 URL を読まない（`check_docs.py` が検査、S052・S054）。`data/<topic>/` の生成図とは別 | ○ |
 | `.claude/skills/` | `start-session`・`finish-session`・`session-docs` のほか、図解の外部スキル `frontend-slides`・`visual-explainer`（部分・パッチつき、コミット。Node のレンダラ `kit/render.mjs` を使い、`playwright-core` は固定版の `package.json`）と `excalidraw-diagram`（ライセンスが無く、`.gitignore` 済みでコミットしない）。出どころ・範囲・制限は [.claude/skills/README.md](.claude/skills/README.md)（S052・S054） | ○ |

@@ -9,6 +9,8 @@ export const collections = {
   exercises: book('../book/exercises', '*.md'),
   // 掘り下げ資料（章の外。S123）。_ で始まるファイル（雛形）は出さない
   deepdive: book('../book/deep-dive', ['**/*.md', '!**/_*.md']),
+  // 章の外の入口（インストール無しで動かす。S126）
+  start: book('../book/start', '*.md'),
   // 目次（index.md）、用語集、参考文献
   front: book('../book', '{index,glossary,references}.md'),
 };

@@ -5206,6 +5206,111 @@
         "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。79,860 バイト。main の同名の関数も読んだ（19,544 バイト、`select_auto_integrator_with_observation`）。",
         "checked": "v0.10.4 に `InitialLinearizationUnavailable` とそのログ文があることを確認。CI の Decay がどちらに入ったかのログは無い"
       }
+    },
+    {
+      "id": 354,
+      "title": "playground.openmodelica.org のルート（版ごとのディレクトリの一覧）",
+      "url": "https://playground.openmodelica.org/",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL`。要約を経由していない）。HTML の一覧と README の文を読んだ。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "1.28/ 2026-12-16 07:43、latest/ 2026-12-16 04:45、v1.28.0-dev.beta.1/ 2026-12-04 14:27。「Open latest/ for the build of the master branch」。`v1.28.0-dev.beta.1/` は HTTP 200（Last-Modified 2026-12-04）。固定した版のホームは JavaScript が中身を作るので本文は読んでいない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S126 で取得"
+    },
+    {
+      "id": 355,
+      "title": "OpenModelica User's Guide: OpenModelica in the Web Browser",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/webbrowser.html",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL`、23,723 バイト。要約を経由していない）。接続先と各クライアントの節を読んだ。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "接続先は web サーバ（静的ファイルだけ。モデルも結果も受け取らない）・libraries.openmodelica.org（ライブラリの取得。Simulator は起動時に MSL を入れる）・クラウドストレージ・LLM。開いたファイルはページのメモリにあり再読み込みで消える。新しく、デスクトップの全機能は無い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S126 で取得"
+    },
+    {
+      "id": 356,
+      "title": "Playground の Simulator のソース（v1.28.0-dev.beta.1）",
+      "url": "https://playground.openmodelica.org/v1.28.0-dev.beta.1/simulator/index.html",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL`、74,056 バイト。要約を経由していない）。URL 引数と設定の読み込みの部分、`window.__sim` のデバッグ用の口を読んだ。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "`?config=URL` が ./config.json を置き換える。設定は title・defaultExample・examples（id・label・source か sourceFile か library）。`?id=` で例を選ぶ。`data:` URL が使えることは公式の文書になく、S126 の実行で確かめた。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S126 で取得"
+    },
+    {
+      "id": 357,
+      "title": "Rumoca Playground",
+      "url": "https://cognipilot.github.io/rumoca/",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTTP 200 とタイトル（「Rumoca WASM + Monaco Editor」）だけを取得して確かめた。操作の結果は S121 の記録（Chromium で操作）に拠る。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "公式のブラウザ版。エディタの貼り付けと balanced の表示は動き、Create Scenario からの実行は S121 では進まなかった。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S126 で取得"
+    },
+    {
+      "id": 358,
+      "title": "iframe 要素（MDN）",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "HTML を取得し（`curl -sL`、220,164 バイト）、`sandbox`・`loading`・`referrerpolicy` の記述を読んだ。ほかの節は読んでいない。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "allow-same-origin と allow-scripts を同じオリジンの親と併用するとサンドボックスを外せる。loading=lazy は JavaScript が有効なときだけ遅延する。referrerpolicy=no-referrer は Referer を送らない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S126 で取得"
     }
   ],
   "existing_numbers_rechecked": [

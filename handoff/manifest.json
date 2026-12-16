@@ -1,6 +1,6 @@
 {
-  "git_base": "a0e14173f1e9208e2b0935bc4aa88a31b7bacfdb",
-  "created_utc": "2026-12-16T12:08:49.076845+00:00",
+  "git_base": "f22fee022625141729ad4b37e3619b530b50a4da",
+  "created_utc": "2026-12-16T12:12:36.817332+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 13829,
-      "sha256": "b8e793ef00aecfec35a0a384e8933e64d5e356d2163bbfd963f2050004f386af"
+      "size": 14014,
+      "sha256": "ca0e672e2588f60cfd9ae41086368a89987c9a674b4481b16cd01a0dc519f8ad"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -299,8 +299,8 @@
     },
     {
       "path": "book/chapters/02-environment.md",
-      "size": 9328,
-      "sha256": "7d594fb21ff4e58497e77c9f34541c3fc11403a7b17bdcc3a88bab5dee0ad38f"
+      "size": 9431,
+      "sha256": "fe165df17ce16ac1d9c5df5e40f9f014e24b5180ca2382c3ee1a4ac8476e3706"
     },
     {
       "path": "book/chapters/03-language.md",
@@ -1459,13 +1459,18 @@
     },
     {
       "path": "book/index.md",
-      "size": 4809,
-      "sha256": "5f0b47d30872cbe6f3eed25abf97f1c97587f460112d398743bb904e0812fd38"
+      "size": 4978,
+      "sha256": "faed3d66d15064381ce48515b6c65c945dc35b5711af5499ae084144feb0a40b"
     },
     {
       "path": "book/references.md",
-      "size": 52854,
-      "sha256": "3c76619c1b42f9fc4a7226cd09b98e5592bfb33524feb7cc60ec825ebfdd27f8"
+      "size": 53988,
+      "sha256": "979acad1438bd267bfe91c3237680eb3817548a967966c8c0a90a19a70e06a8e"
+    },
+    {
+      "path": "book/start/browser.md",
+      "size": 10121,
+      "sha256": "f54454f6818568d58aec306f211239f531edc8de2c951883944f5d0e3f5f7951"
     },
     {
       "path": "catalog/compatibility.md",
@@ -2448,6 +2453,11 @@
       "sha256": "04dd6cfda1900d9981671a6739e99055087bdee958cc66c1faf4492dcb4cc110"
     },
     {
+      "path": "doc/adr/0009-browser-entry-island.md",
+      "size": 5880,
+      "sha256": "0c336a9a63629670647bd2f2d96db59199917fcebe5be2f5c9007758e3961cd4"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -2614,8 +2624,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 130929,
-      "sha256": "06f13e9902c42fb61e9df81760ba72143f7918427ef5402042613bb33769436d"
+      "size": 131936,
+      "sha256": "6d24bcfcfd07ab660330cffee3f5a754f7b910a31b9e2ca561a05db6fe099be3"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -2809,8 +2819,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 217275,
-      "sha256": "d58251ec65fe83696ef2c20b85e4d5861e2aff89aee0ffe43eb3495b1db8b809"
+      "size": 221902,
+      "sha256": "2dd6017554283d6d8971e37abbecf372c4507c56bd3cc7d4ec8ae6a6cb45e46a"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -2854,8 +2864,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 92589,
-      "sha256": "e40fcdc74ef7365fce855044ec6a128ff8d25249b33193d4f68b6b16095ba500"
+      "size": 93633,
+      "sha256": "01781c240ad8b7fc1c1d09e29861878c708d921a460a141711f87ce7c0804be7"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -4093,6 +4103,16 @@
       "sha256": "f71f09e79f454689050002bffc42716f622257fecfa50fef22ca009f063254c4"
     },
     {
+      "path": "doc/sessions/S126-browser-entry/slides.html",
+      "size": 5139,
+      "sha256": "1a32c96a8cf85f574779b9f8a861f318a31892cc98225e36a52394f49383d4c0"
+    },
+    {
+      "path": "doc/sessions/S126-browser-entry/\u89e3\u8aac\u66f8.md",
+      "size": 6089,
+      "sha256": "68993a2b6aba804712eeb8f36f44cc16c56b4ca04f92e6529f4be9d4103082d4"
+    },
+    {
       "path": "doc/sessions/S127-optimization-deep-dive-1/slides.html",
       "size": 6777,
       "sha256": "48680d41f675baf30b4fae534c8071222472b5c4f0851e2126c455cc7608990e"
@@ -5008,6 +5028,11 @@
       "sha256": "d42049aa82e7239a4a3189c3638249ffe3c9000ee2df58545b08426670266600"
     },
     {
+      "path": "log/work/2026-12-16-s126-browser-entry.md",
+      "size": 4450,
+      "sha256": "ac59037e5d6078e1370ebe9b29e2a21315ff78967a7ce156e406be664e6660bf"
+    },
+    {
       "path": "log/work/2026-12-16-s127-optimization-deep-dive-1.md",
       "size": 4518,
       "sha256": "0dc71aa095c324ae8c636a3ce645c4b39acce44a98e2bd8092b09a1960d8376d"
@@ -5124,8 +5149,8 @@
     },
     {
       "path": "site/README.md",
-      "size": 1441,
-      "sha256": "924df20004bb26992d8485e050c3b29c273e45a46977a2d7c28e479738597860"
+      "size": 2471,
+      "sha256": "02c1beb16ceac807f342d87d0e0852af877fd4fbd75a07897e10c5d75005c8e1"
     },
     {
       "path": "site/astro.config.mjs",
@@ -5144,13 +5169,18 @@
     },
     {
       "path": "site/src/components/EntryPage.astro",
-      "size": 830,
-      "sha256": "e7d7ac05170b82749863b162224ea09472546fbff49d8bc9c94c6ecdf940ab7c"
+      "size": 945,
+      "sha256": "c3c5e262f0af56eecdd7a0be175e3fe8db3dca3e0c4141dca208f301a2d57770"
+    },
+    {
+      "path": "site/src/components/TryItScript.astro",
+      "size": 184,
+      "sha256": "c0667de7bc1fd03c1c286d8739221bebdcc69d0826376aeef70e4ac77df1c483"
     },
     {
       "path": "site/src/content.config.ts",
-      "size": 705,
-      "sha256": "85a1066af697450cb841e571981bc808d5b8e6b47ad82eb8ce2d012c0d5306a7"
+      "size": 818,
+      "sha256": "c2884ef2e99a78c366329c0c8ac1341e37075e4bfbb24123ce02b291915c43f4"
     },
     {
       "path": "site/src/integrations/book-assets.mjs",
@@ -5166,6 +5196,11 @@
       "path": "site/src/lib/book.ts",
       "size": 481,
       "sha256": "09a94611bd277c54f89d7107100e9e567dd2e5567e984bcfc8e2fd49b78e660e"
+    },
+    {
+      "path": "site/src/lib/try-it.mjs",
+      "size": 3281,
+      "sha256": "3a3a427f357a45870a8f9d2bbabf283e60642999875f1c7c2b73ffb1efca901a"
     },
     {
       "path": "site/src/pages/[doc].astro",
@@ -5193,14 +5228,24 @@
       "sha256": "2f9858b9d5d9ebc0cb19a81421748ef5f3f96b43548a5006cd0cf645183b3fcd"
     },
     {
+      "path": "site/src/pages/start/[id].astro",
+      "size": 374,
+      "sha256": "b4122d14c18db9d3cf1f54478264a8e309b1404b2b0ebd2e5520cd13fb8f5208"
+    },
+    {
       "path": "site/src/plugins/book-links.mjs",
-      "size": 2777,
-      "sha256": "0de85e6af60ea5da3fe102d44d43816cd41306bd80892ff48ac37d38e4d5afe7"
+      "size": 3237,
+      "sha256": "ec1dcc57be82161c4b0b242effc01175f60b147910992387c25e33931689599d"
+    },
+    {
+      "path": "site/src/scripts/try-it.js",
+      "size": 2031,
+      "sha256": "f057df962ab6102436219e51470d43ffc1ea5b0a78894c347b68338b53d83e93"
     },
     {
       "path": "site/src/styles/site.css",
-      "size": 2118,
-      "sha256": "abadec4082594ea5b0d41460cdeac5e5eadb081363f884e7084b3aa78c8ae8fa"
+      "size": 2501,
+      "sha256": "c1635e959ccbfa07386f5137dc8acc9d055859b39d127834ab378621942f9661"
     },
     {
       "path": "site/tsconfig.json",
@@ -5234,8 +5279,8 @@
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 18325,
-      "sha256": "0e47cad58e3b7739c86ad6ba48b1556d543e1a054ed7666359714cf51148bcf2"
+      "size": 18453,
+      "sha256": "90e3e1539cc16b5d3adeccf64ddebd321b4b80b2f3da815d2cd14afaec836067"
     },
     {
       "path": "slides/chapters/03-language.html",
@@ -6498,6 +6543,11 @@
       "sha256": "50a18c6b9edcc9e8bd134fca48bcf20a7b69b552be907f97991003b5b50a6408"
     },
     {
+      "path": "tests/test_browser_entry.py",
+      "size": 2523,
+      "sha256": "5bf828a41e285adfae6b8b7cbf18fb086d0a629ec0b8e1b43f91b3309229334f"
+    },
+    {
       "path": "tests/test_catalog.py",
       "size": 1955,
       "sha256": "f047be1209a6b76520a510a5418a09cbe3212355fac6d05fbb899d36002c0c2b"
@@ -6729,8 +6779,8 @@
     },
     {
       "path": "tests/test_site_build.py",
-      "size": 13491,
-      "sha256": "32e9af223664a9f5366942c925f03919f638e5ef32ded59f023b26c00b9fdb8b"
+      "size": 17785,
+      "sha256": "0e8204ee5773021146716199c0d8e0662c562e3c5bc99ebb9e676832ebaab5ac"
     },
     {
       "path": "tests/test_slides.py",
@@ -6774,8 +6824,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2092,
-      "sha256": "80407c0d57b2042e56879adc966a78298bde2c4b6af7c8fecae432a6cc47bc6b"
+      "size": 2121,
+      "sha256": "f3d2dc2c1d6bc60a954cea0b3623a735422ee68bf2aec300a31d242e814e82bc"
     }
   ]
 }
