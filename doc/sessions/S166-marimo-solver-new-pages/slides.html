@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S166 ソルバーの新しいページの marimo ノート — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S166 ソルバーの新しいページの marimo ノート">
+
+<section class="slide" id="S01">
+  <span class="tag">S166 · 2026-12-17 · marimo</span>
+  <h1>ソルバーの新しいページの marimo ノート</h1>
+  <p class="lead">S156・S159 の新しいページを、値を動かして確かめるノートにした</p>
+  <div class="big">ノート <b>6 本</b>（8 ページ）・部品 <b>30</b>・ブラウザで不具合 <b>0</b>（直した後）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>初期化・クロック・ODE の外・密出力・剛い系の方法・疎行列と並列のノート</li>
+    <li>S150 と同じ型と決まり。計算は <code>src/Python/solvers/</code> を呼ぶだけ</li>
+    <li>ブラウザで全部品を動かして確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>共有の部品</td><td><code>_dd_solver_extra.py</code> を新設</td><td>元の部品と S167 に触れない</td></tr>
+    <tr><td>最安の方法</td><td>候補の細かさを選ぶ。7 % 刻みは CSV</td><td>粗いと最安が入れ替わる（S164）を体験できる</td></tr>
+    <tr><td>乱数</td><td>種を既定に固定し、メニューで変える</td><td>種で値が変わり、傾きは変わらない</td></tr>
+    <tr><td>L1-11 の 1 文</td><td>発散の条件を足した</td><td>滑らかな初期値では <code>m = 10</code> は発散しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>つながり</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Python の実験から部品、ノート、試験へ">
+    <rect class="svg-box" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">solvers/*.py</text>
+    <line class="svg-line" x1="240" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box-accent" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">_dd_solver_extra</text>
+    <line class="svg-line" x1="500" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">ノート 6 本</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>mise run marimo:check
+.venv/bin/python -m unittest tests.test_marimo_dd_solver_extra</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">30</span><span class="l">ブラウザで動かした部品</span></div>
+    <div class="kpi"><span class="n">143</span><span class="l">CSV で照合した行</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の結果は、マージ後に親が作業記録に書く</li>
+    <li>判断待ちは解説書の「次回」に 4 件</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

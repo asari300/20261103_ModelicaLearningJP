@@ -98,6 +98,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_dense_output.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L2-8 比較表](l2-8-comparison.md)
 - 次のページ: [L2-10 疎行列と Krylov 法](l2-10-sparse-krylov.md)
 - [L2-2 Dormand–Prince 5(4) と埋め込み対](l2-2-dormand-prince.md)、[L1-7 DAE とイベントの入口](l1-7-dae-events.md)

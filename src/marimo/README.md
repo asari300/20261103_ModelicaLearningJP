@@ -54,6 +54,13 @@
 | [dd_solver_stability.py](dd_solver_stability.py) | [L2-3](../../book/deep-dive/solvers/l2-3-stability-regions.md) | 方法と z = λ·dt（実部・虚部）。安定領域の図に自分の点、200 歩後の大きさ |
 | [dd_solver_events.py](dd_solver_events.py) | [L1-7](../../book/deep-dive/solvers/l1-7-dae-events.md)・[L3-6](../../book/deep-dive/solvers/l3-6-other-fmu-types.md)・[L3-9](../../book/deep-dive/solvers/l3-9-borrowing-solvers.md) | 暖房・ボール・零点の刻み、サーモスタットの検出の格子（切替の遅れの積み上がり） |
 | [dd_solver_cosim.py](dd_solver_cosim.py) | [L3-7](../../book/deep-dive/solvers/l3-7-master-algorithm.md) | つなぎ方（Jacobi・Gauss–Seidel・保持・外挿・反復）、通信刻み、熱容量の比、λ·H。誤差と発散の境目 |
+| [dd_solver_init.py](dd_solver_init.py) | [L1-9](../../book/deep-dive/solvers/l1-9-initialization.md) | 状態・出力の数、開始値とホモトピーの歩数（素の Newton・減衰つき・ホモトピーの収束と反復）、DAE の整合でない `z0` と刻み（S166） |
+| [dd_solver_clock.py](dd_solver_clock.py) | [L1-10](../../book/deep-dive/solvers/l1-10-clocks.md) | ゲイン Kp・サンプル周期 Ts（スペクトル半径と行き過ぎ量）、固定刻み h がティックを割り切るか、可変刻みの歩数（不安定な設定で少なく見える罠）（S166） |
+| [dd_solver_beyond_ode.py](dd_solver_beyond_ode.py) | [L1-11](../../book/deep-dive/solvers/l1-11-beyond-ode.md) | 熱方程式の格子 m と陽的 Euler の刻みの倍率、Euler–Maruyama の経路の数と種（強収束・弱収束）、遅延の 1 区間の歩数（S166） |
+| [dd_solver_dense_output.py](dd_solver_dense_output.py) | [L2-9](../../book/deep-dive/solvers/l2-9-dense-output.md) | 固定刻み h の補間誤差、出力点の数と rtol（刻みを切る場合と密出力の f 評価）、イベント時刻の rtol（S166） |
+| [dd_solver_stiff_methods.py](dd_solver_stiff_methods.py) | [L2-11](../../book/deep-dive/solvers/l2-11-radau-ros-imex.md) | 剛さ λ と歩数の組（次数低下）、歩数の候補の細かさ（目標の誤差ごとの最安の方法）、IMEX の歩数（S166） |
+| [dd_solver_scale.py](dd_solver_scale.py) | [L2-10](../../book/deep-dive/solvers/l2-10-sparse-krylov.md)・[L3-11](../../book/deep-dive/solvers/l3-11-parallel-gpu.md) | 格子 m と並べ替えの fill-in、GMRES の前処理と尺度 s、ワーカーの数 P・鎖の長さ n・独立な計算の数 M（S166） |
+| [_dd_solver_extra.py](_dd_solver_extra.py) | （部品） | 上の S166 の 6 本が共有する、呼び出しの束ね・表の行・SVG・CSV の読み出し。`_dd_solver.py` の表示の道具を使う。照合は `tests/test_marimo_dd_solver_extra.py` |
 | [_dd_solver.py](_dd_solver.py) | （部品） | 上の 6 本が共有する、呼び出しの束ね・表の行・SVG・CSV の読み出し |
 
 L3 の omc・Rumoca・FMPy が要る実験（L3-1・L3-4・L3-5・L3-6 の ME の FMU の一部）は、実行体が要るのでノートにしない。起動は下の「開き方」と同じ（`.venv-marimo/bin/marimo edit src/marimo/dd_solver_order.py`（先に `mise run marimo:check` で `.venv-marimo` を作る））。
@@ -136,6 +143,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | --- | --- |
 | `tests/test_marimo_notebooks.py`（core、marimo を import しない） | 構文、`marimo.App(` と `app.run()`、参照するパスの実在、外部 URL なし、`/home/` なし、組み直した章に対応するノートブックがある、図解 HTML に `.src.html` があり `.excalidraw` に JSON と SVG がある |
 | `tests/test_marimo_dd_solver.py`（core、marimo を import しない） | `dd_solver_*.py` の静的な検査と、`_dd_solver.py` の計算の CSV との照合（S150） |
+| `tests/test_marimo_dd_solver_extra.py`（core、marimo を import しない） | S166 の `dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py` の部品 `_dd_solver_extra.py` を、既定の値・ページの格子の値・スライダーと選択肢の全域で計算し、CSV と照合する。静的な検査は上の試験が同じ型で見る |
 | `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |

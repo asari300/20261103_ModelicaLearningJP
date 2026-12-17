@@ -89,6 +89,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_scale.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L2-9 連続拡張と密出力](l2-9-dense-output.md)
 - [L2-5 陰解法の中身](l2-5-implicit-newton.md)、[L1-5 剛性（stiff）とは](l1-5-stiffness.md)
 - ツール別: [L3-3 ライブラリのソルバー](l3-3-libraries.md)、[L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)
