@@ -344,6 +344,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S167 | 完了（`feature/s167-marimo-optimization-new-pages`。マージは親） | 最適化の新しいページ 9 ページの marimo ノートを 7 本足した（`src/marimo/dd_optimization_{stop_start,validate,feasible_integer,experiment_design,robust,estimation,events}.py`、部品 `_dd_optimization_extra.py`、試験 `tests/test_marimo_dd_optimization_extra.py`）。実ブラウザで部品 50 個を動かした。L3-9・L3-10・L3-15・L1-14 は見送り。 | 本セッションのスライドと解説書（`doc/sessions/S167-marimo-optimization-new-pages/`） |
 | 2026-12-17 | S166 | 完了（`feature/s166-marimo-solver-new-pages`。マージは親） | ソルバーの新しいページの marimo ノートを 6 本足した（`src/marimo/dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py`、8 ページ、共有の部品 `_dd_solver_extra.py`、試験 `tests/test_marimo_dd_solver_extra.py`）。ブラウザで 30 部品を動かして確かめ、既定値は CSV の 143 行と照合した。L1-11 の発散の条件を足した。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S168 | 完了（`feature/s168-notebook-appendix-audit`。マージは親） | S162 の付録 A「Notebook で学ぶ」を、空の venv と空の Julia の depot から手順をなぞって監査した（`doc/audit/2026-12-17-notebook-appendix.md`）。指摘 26 件（高 2・中 10・低 9・残 5。直したのは 21 件）。`rc_heat.onb` が OMNotebook のパーサの規則に合わず（直下の `GroupCell` を 1 つに、入力セルを `GraphCell` に直した）、IJulia の Conda の記述の誤りを直し、試験を 12 → 22 件にした。出典 [884]・[885] を足した。GUI のセルの評価は未実行。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-17 | S169 | 完了（`feature/s169-core-timeout-headroom`。マージは親） | `core` ジョブの `timeout-minutes` を 10 分から 30 分にした（最大 9.3 分で余裕 1.1 倍だった。ほかのジョブは 5 倍以上で変えない）。試験は変えていない。伸びの 68% は図のモジュール 44 個の再現性の試験で、次に 2 倍を切るのは core が約 1300 件（見積もり）。CI の結果は、マージ後に親が作業記録に書く |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

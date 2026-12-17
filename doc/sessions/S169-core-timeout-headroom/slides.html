@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S169 core の制限時間の余裕 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S169 core の制限時間の余裕">
+
+<section class="slide" id="S01">
+  <span class="tag">S169 · 2026-12-17 · 運用（CI）</span>
+  <h1>core の timeout を 10 分から 30 分へ</h1>
+  <p class="lead">最大 9.3 分で、10 分の制限まで余裕 1.1 倍になっていた</p>
+  <div class="big">変えたのは数字 1 つ。試験は<b>削らない・軽くしない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>今日 1 日で core が 810 件から 1039 件に増え、所要時間が 2.9 分から 6.2 分（最大 9.3 分）に伸びた</li>
+    <li>S148 が基準にした「余裕 2 倍」を切ったので、制限時間だけを見直す</li>
+    <li>所有者の判断: 図の再現性の試験は軽くしない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">計測</span>
+  <h1>2 倍を切ったのは core だけ</h1>
+  <table>
+    <tr><th>ジョブ</th><th>timeout</th><th>最大</th><th>余裕</th></tr>
+    <tr><td>core</td><td>10 分</td><td>9.3 分</td><td>1.1 倍</td></tr>
+    <tr><td>openfoam</td><td>40 分</td><td>7.0 分</td><td>5.7 倍</td></tr>
+    <tr><td>openmodelica</td><td>20 分</td><td>3.6 分</td><td>5.6 倍</td></tr>
+    <tr><td>marimo</td><td>10 分</td><td>2.0 分</td><td>5.0 倍</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>core の timeout</td><td>10 分から 30 分</td><td>最大の約 3 倍。新しい余裕は 3.2 倍</td></tr>
+    <tr><td>ほかのジョブ</td><td>変えない</td><td>どれも 5 倍以上</td></tr>
+    <tr><td>固定している所</td><td>直す所なし</td><td>試験・02 章・CLAUDE.md は core の値を持たない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">原因</span>
+  <h1>伸びの 68% は 1 つの試験</h1>
+  <ul>
+    <li>図のモジュール 44 個を 2 回ずつ組み立てる試験が 547 秒（手元の合計 806 秒）</li>
+    <li>S148 の 38 個・89.7 秒から、44 個・257.2 秒（1 回分）へ約 2.9 倍</li>
+    <li>主因は最適化の新しい図のモジュール（3 個で 147 秒）</li>
+    <li>次に余裕が 2 倍を切るのは、core が約 1300 件のとき（見積もり）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断待ち</h1>
+  <ul>
+    <li>約 1300 件になったときの手当て: 制限時間をさらに上げる、図の再現性の試験を別ジョブに分ける、掘り下げ資料の試験を別の群とジョブに分ける。既定は制限時間の引き上げ</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
