@@ -47,7 +47,7 @@ Linux では apt の `omnotebook` パッケージが 1.27.2-1 で入っていま
 
 GUI の OMNotebook でセルを評価することは、していません。確かめたのは次の 3 つです。
 
-- GUI の起動と読み込み: 画面を出さない設定（`QT_QPA_PLATFORM=offscreen`）で、`OMNotebook rc_heat.onb` が 15 秒間止まらずに動きました（15 秒で自分から止めた）。読み込みの成否は画面を見ていないので、確かめていません。
+- GUI の起動と読み込み: 画面を出さない設定（`QT_QPA_PLATFORM=offscreen`）で、`OMNotebook` に `rc_heat.onb` の絶対パスを渡すと 15 秒間止まらずに動きました（15 秒で自分から止めた）。相対パスでは「File not found」になりました。読み込みの成否は画面を見ていないので、確かめていません。
 - 入力セルの文の評価: omc を `--interactive=zmq` で起動し、入力セルの文を上から順に送りました。OMPython はこの経路を使います [883]。OMNotebook が同じ経路を使うかは【未確認】です。`plot` のセルは窓が要るので送っていません。
 - 数字の照合: 返ってきた値を記録と比べました。
 
