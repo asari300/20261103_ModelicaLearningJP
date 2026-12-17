@@ -36,7 +36,7 @@ S162 の付録 A「Notebook で学ぶ」を、書き手と別の立場から、�
 - 未実行: GUI の OMNotebook でのセルの評価と、直した `.onb` の画面での見え方。ブラウザでの JupyterLab。GitHub の runner での導入時間。
 - 出典: 14 件すべて応答 200、403 は 0 件。追加 2 件も 200。
 - 付録の試験: `tests.test_notebook_appendix` 22 件 OK（S162 は 12 件）。字数（地の文）: index 2749、omnotebook 3914、jupyter 3874、marimo 2606。
-- 締めの検査（`git merge main` で 6c30cb6 を取り込んだあと）: core `validate_all.py` は PASS 1049 / FAIL 0 / SKIP 0（562 秒）。`check_docs.py`: 文書 664・相対リンク 1748・切れ 0 件。`validate_repository.py`: 0 error。`build_figures.py --check`: 44 モジュール・471 ファイル・差分 0。`build_slides.py`: 36 章 489 スライドで差分なし。`mise run site:check`: 15 件 OK（11.8 秒）。`tests.test_notebook_appendix` は 22 件 OK。
+- 締めの検査（`git merge main` を 2 回。最後は main の 1561904、S169 を取り込んだあと）: core `validate_all.py` は PASS 1049 / FAIL 0 / SKIP 0（508 秒。1 回目の 6c30cb6 の時点も同じ 1049 / 0 / 0）。`check_docs.py`: 文書 667・相対リンク 1754・切れ 0 件。`validate_repository.py`: 0 error。`build_figures.py --check`: 44 モジュール・471 ファイル・差分 0。`build_slides.py`: 36 章 489 スライドで差分なし。`mise run site:check`: 15 件 OK（11.8 秒）。`tests.test_notebook_appendix` は 22 件 OK。
 - 一時の環境（`/var/tmp/s168-w` と `.venv-jupyter`）は消した。起動したプロセス（サーバー、OMNotebook、omc、Julia）は残っていない。
 - CI: 【親が記入】
 
