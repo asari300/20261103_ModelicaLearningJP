@@ -28,13 +28,13 @@
 
 - 実行した（GitHub Actions の記録の読み取り）: main の成功 run 13 本（49909928017〜50002566403）の各ジョブの所要時間と、core の件数 810 → 1039。`core` の最大 9.3 分・余裕 1.1 倍、ほかは 5 倍以上。
 - 実行した（手元）: core 1039 件の試験ごとの時間（PASS 1039 FAIL 0 SKIP 0、805.6 秒）。図のモジュール 44 個の 1 回分の組み立て（257.2 秒）。
-- 最終の `scripts/validate_all.py`（core、main を取り込んだ後）: 【結果欄】
-- `check_docs.py`: 【結果欄】
-- `scripts/validate_repository.py`: 【結果欄】
-- `scripts/build_slides.py`・manifest の `verify`: 【結果欄】
+- 最終の `scripts/validate_all.py`（core、main 6c30cb6 を取り込んだ後）: PASS=1039 FAIL=0 SKIP=0（exit 0）
+- `check_docs.py`: 165 件 OK、リンク 1746 件中の切れ 0 件
+- `scripts/validate_repository.py`: 0 validation error(s)
+- `scripts/build_slides.py`: 36 章 / 489 枚（差分なし）。manifest の `verify`: 最後のコミットで実施
 - CI（push 後）: 【親が記入】
 - セッション記録の `--check`: 親が行う。
-- ステージした差分の漏洩検査・作者メール（noreply）: 【結果欄】
+- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 0 件。`git log main..HEAD --format=%ae` は noreply のみ
 
 ## 残したこと
 
