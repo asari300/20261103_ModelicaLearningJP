@@ -82,8 +82,8 @@ python3 -m unittest tests/test_optimization_extra_b.py   # 表の行と出典・
 - 確認日: 2026-12-17。実行はしていません（文書の取得だけ）。
 - [832] [Siemens Simcenter Amesim（製品ページ）](https://www.siemens.com/en-us/products/simcenter/systems-simulation/amesim/)（確認日 2026-12-17。本文を取得。版の表示なし）。
 - [833] [Siemens ブログ Discover the design exploration tools of Simcenter Amesim（2016-10-11）](https://blogs.sw.siemens.com/simcenter/discover-the-design-exploration-tools-of-simcenter-amesim/)（確認日 2026-12-17。本文を取得。2016 年の記事で LMS Imagine.Lab 15 の時点）。
-- [834] [Maplesoft MapleSim How to Analyze & Optimize](https://de.maplesoft.com/products/maplesim/demo/player/ResourceCenter/AnalyzeOptimize.aspx)（確認日 2026-12-17。本文を取得）。
-- [835] [Maplesoft MapleSim Model Fitting（モデルギャラリー）](https://cn.maplesoft.com/products/maplesim/gallery/fitted_model.aspx)（確認日 2026-12-17。本文を取得）。
+- [834] [Maplesoft MapleSim How to Analyze & Optimize](https://de.maplesoft.com/products/maplesim/demo/player/ResourceCenter/AnalyzeOptimize.aspx)（確認日 2026-12-17。本文を取得。Maplesoft の公式ドメイン配下の地域のホスト `de.`。ページ自身の canonical も同じ URL）。
+- [835] [Maplesoft MapleSim Model Fitting（モデルギャラリー）](https://cn.maplesoft.com/products/maplesim/gallery/fitted_model.aspx)（確認日 2026-12-17。本文を取得。同じく地域のホスト `cn.`）。
 - [836] [Maple のヘルプ Optimization パッケージ](https://www.maplesoft.com/support/help/Maple/view.aspx?path=Optimization)（確認日 2026-12-17。本文を取得。Maple の手引きで MapleSim のものではない）。
 - [837] [Dassault Systemes Dymola Latest Release](https://www.3ds.com/products/catia/dymola/latest-release)（確認日 2026-12-17。本文を取得）。
 - [838] [DLR SCIL Optimization（シミュレーションライブラリ）](https://scil.dlr.de/simulationsbibliotheken/kommerziell-verfuegbar/optimization/)（確認日 2026-12-17。本文を取得。開発元のページ）。

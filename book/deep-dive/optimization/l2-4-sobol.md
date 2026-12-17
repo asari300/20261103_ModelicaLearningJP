@@ -84,7 +84,7 @@ L1-2 と同じ 5 つのパラメータ（R 2〜5 K/kW、暖房の上限 4〜8 kW
 
 ## 使い分けと、名前だけの方法
 
-パラメータが多く、実行が重いときは、Morris で効かないものを落とし、残りに Sobol を使うのが現実的です。Sobol の実行数は `N(k + 2)` で、`k` に比例します。この実験の範囲では、入力が独立で一様という仮定、出力の分散を重要度の尺度にしてよいという前提があります。準乱数の Sobol' 列で収束を速める方法や、ブートストラップによる信頼区間は、SALib の `sobol.analyze` が持つ名前です [577]・[578]。この教材では実行していません。
+パラメータが多く、実行が重いときは、Morris で効かないものを落とし、残りに Sobol を使うのが現実的です。Sobol の実行数は `N(k + 2)` で、`k` に比例します。この実験の範囲では、入力が独立で一様という仮定、出力の分散を重要度の尺度にしてよいという前提があります。準乱数の Sobol' 列は、L3-15 が SALib で実行しました（自作との誤差の比は L3-15。標本だけの入れ替えは未実行）。ブートストラップによる信頼区間は、SALib の `sobol.analyze` が持つ名前で [577]・[578]、この教材では実行していません。
 
 ## 数値例（この教材で実行したもの）
 
@@ -122,4 +122,4 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 - [578] [SALib v1.5.2 `sample/sobol.py`](https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/sample/sobol.py)（確認日 2026-12-17。行数が `N(D + 2)`（2 次の指数なし）、Sobol' 列と scramble。本文を取得）。
 - [579] [SALib v1.5.2 `test_functions/Ishigami.py`](https://raw.githubusercontent.com/SALib/SALib/v1.5.2/src/SALib/test_functions/Ishigami.py)（確認日 2026-12-17。関数の式、`A = 7`・`B = 0.1`、1 次指数 0.3139・0.4424・0.0。本文を取得）。
 - [342] [Saltelli ほか『Global Sensitivity Analysis. The Primer』（Wiley）](https://doi.org/10.1002/9780470725184)（確認日 2026-12-16。書誌だけ確認。内容はここでは引いていない）。
-- 【未確認】[574]〜[576]・[342] の本文（分散分解の条件、推定式の導出、収束の速さ）。Ishigami の `V` と `ST` の式は、この教材で導いて SALib の `S1` と照らしたもので、論文の式は未読。N が大きいときの `1/√N` の外の挙動。準乱数の Sobol' 列での収束。
+- 【未確認】[574]〜[576]・[342] の本文（分散分解の条件、推定式の導出、収束の速さ）。Ishigami の `V` と `ST` の式は、この教材で導いて SALib の `S1` と照らしたもので、論文の式は未読。N が大きいときの `1/√N` の外の挙動。準乱数の Sobol' 列で収束が速くなる理由（速さは L3-15 の実行で見ただけ）。

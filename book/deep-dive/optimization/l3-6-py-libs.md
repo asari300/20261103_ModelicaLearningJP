@@ -149,7 +149,7 @@ study.optimize(objective, n_trials=36)
 | `minimize` の Nelder-Mead | `search.py` の `nelder_mead` | 係数 1・2・1/2・1/2 は同じ。停止は、SciPy が `xatol`・`fatol` 1e-4、この教材が `ftol` 1e-12・`xtol` 1e-8 | 同じ初期単体なら評価点が全部一致（107 点と 125 点）。回数の差は停止の判定 | [L1-4](l1-4-search-methods.md) |
 | `minimize` の BFGS | `gradient.py` の `minimize` | 準ニュートン法の BFGS は同じ。直線探索は、SciPy が強 Wolfe 条件、この教材が Armijo の後退探索。差分は、SciPy が前進差分、この教材が中心差分 | 対数座標・閉形式の勾配で 15 回（自作 16 回）、同じ解 | [L1-5](l1-5-gradient-methods.md) |
 | `least_squares`（`trf`・`lm`） | `identify.py` の `gauss_newton`、`gradient.py` の `levenberg_marquardt` | どちらも自作は Gauss–Newton と LM の系統。`trf` の中身と停止基準の対応は読んでいない | `lm` 8 回・`trf` 9 回で同じ解（20 種で相対差 7e-8 以下） | [L1-3](l1-3-identification.md)・[L2-1](l2-1-least-squares-qr-svd.md) |
-| `differential_evolution` | `globalopt.py` の `differential_evolution` | 差分進化の系統は同じ。自作は rand/1/bin、F 0.5、CR 0.9 の固定。SciPy の既定は best1bin、F を (0.5, 1) で振り、recombination 0.7、最後に L-BFGS-B で仕上げる | 同じ設定の成功率は自作に近い（1000 回で 96.0% 対 98.5%） | [L1-6](l1-6-global-methods.md) |
+| `differential_evolution` | `globalopt.py` の `differential_evolution` | 差分進化の系統は同じ。自作は rand/1/bin、F 0.5、CR 0.9 の固定。SciPy の既定は best1bin、F を (0.5, 1) で振り、recombination 0.7、最後に L-BFGS-B で仕上げる | 同じ設定の成功率は自作に近い（1000 回で 96.0% 対 98.5%。200 回では 11.5% 対 5.5%） | [L1-6](l1-6-global-methods.md) |
 | `minimize` の SLSQP | `kkt.py` の `sqp` | 制約があるときの既定が SLSQP。自作は等式の KKT 系へのニュートン法で、SLSQP の中身は読んでいない | 未実行 | [L2-2](l2-2-kkt-sqp-interior-point.md) |
 | Optuna の `GPSampler` | `gpbo.py` の `GP`・`expected_improvement` | 期待改善量を使う点は同じ（Optuna は logEI）。自作は二乗指数の核・固定の長さの尺度・nugget 1e-6、Optuna は Matérn ν=2.5 で尤度を最大化 | 未実行（`torch` が無い） | [L2-6](l2-6-gp-bo.md) |
 | pymoo の `NSGA2`、Optuna の `NSGAIISampler` | `nsga2.py` | SBX の η 15・確率 0.9・突然変異の η 20 は、自作と pymoo が同じ。Optuna の既定は一様交叉。個体数は pymoo 100、Optuna 50、自作 40 | pymoo の面積比は 0.9742、自作 0.9714。Optuna は全評価で 0.9937 | [L2-8](l2-8-nsga2.md) |
@@ -165,7 +165,7 @@ python3 -m unittest tests/test_optimization_libs_run.py        # 実行の CSV �
 
 ## よくある誤り
 
-- 「SciPy の `differential_evolution` は L1-6 の差分進化と同じ」: 同じ設定にすると成功率は近いのですが、既定（best1bin、個体 15×変数、仕上げあり）は別の選択で、評価が約 2 倍かかります [713]。
+- 「SciPy の `differential_evolution` は L1-6 の差分進化と同じ」: 同じ設定にすると成功率は近いのですが、既定（best1bin、個体 15×変数、仕上げあり）は別の選択で、2 変数では評価が約 2 倍かかり、成功率は上がりませんでした（この教材の測定、[L3-15](l3-15-libs-run.md)。既定の中身は [713]）。
 - 「SALib は第 2 次指数なしの N(k+2) で動く」: 既定は第 2 次ありで N(2D+2) です [722]。`calc_second_order=False` を渡したときの行数です。
 - 「`lhs(10, 5)` は 10 点 5 因子」: pyDOE の第 1 引数は因子の数です [728]。
 - 「`pip install pyDOE` なら `import pyDOE`」: 1.8.0 は `import pydoe` です。PyPI には pyDOE・pyDOE2・pyDOE3 があり、日付と archived が違います（上の表）。

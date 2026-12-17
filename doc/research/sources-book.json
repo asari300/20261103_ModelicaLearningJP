@@ -12090,6 +12090,26 @@
       "evidence": "掘り下げ最適化 L3-6 が引く。scipy 1.18.1 の cp314 manylinux wheel の SHA-256 は ac0333bdf383…。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 857,
+      "title": "OpenModelica v1.27.2 `ida_solver.c`（GitHub。イベントの後の再初期化が前進感度を 0 にして IDASensReInit を呼ぶ。掘り下げ最適化 L1-15）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/ida_solver.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`didEventStep`・`setInitialSolution`・`IDASensReInit` の周り（781〜834 行）を読んだ。master の同じ処理（844〜848 行付近）も読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L1-15 が引く。イベントの後の再初期化（781 行 `didEventStep`、825〜833 行）で、感度の `yS`・`ySp` を 0 にして `IDASensReInit` を呼ぶ。（S165）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

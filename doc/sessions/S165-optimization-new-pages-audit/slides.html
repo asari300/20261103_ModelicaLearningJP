@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S165 最適化の新しいページの監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S165 最適化の新しいページの監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S165 · 2026-12-17 · P6</span>
+  <h1>最適化の新しいページの監査</h1>
+  <p class="lead">S157・S160・S163 が足した 13 ページと書き直し 1 ページを、書き手と別の目で読んだ</p>
+  <div class="big"><b>27 件</b>を直した。最大は L1-15 の<b>説明の誤り</b>（切り替えのたびに感度が 0 に戻る）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>数字を CSV・CLAIMS・試験と、説明を実験と、出典を実際の応答と突き合わせる</li>
+    <li>読んで論証しただけの指摘は、標準ライブラリの再計算で再現してから直す</li>
+    <li>初学者向けの 4 ページ（L1-12〜L1-15）の未定義語を補う</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>再現</td><td>新しい試験 23 件（約 12 秒、標準ライブラリだけ）</td><td>読んだだけの指摘を、失敗する試験で固定する</td></tr>
+    <tr><td>数字</td><td>CLAIMS・CSV・libs-run の数字は変えない</td><td>実行の記録を書き換えない。差 0 を保つ</td></tr>
+    <tr><td>omc</td><td>手元の 1.27.2 を一時フォルダで再測定。試験は呼ばない</td><td>CI に omc を足さない</td></tr>
+    <tr><td>上流</td><td>候補 7 を足すだけ。送らない</td><td>所有者の判断待ち</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">見つけたこと</span>
+  <h1>結論を実験と食い違わせた 6 つの話題</h1>
+  <table>
+    <tr><th>ページ</th><th>誤り</th><th>実際</th></tr>
+    <tr><td>L1-15</td><td>差分は h を縮めると増える</td><td>収束する。IDA は切り替えのたびに感度を 0 に戻す</td></tr>
+    <tr><td>L3-15</td><td>既定は成功率が高く評価が 2 倍</td><td>2 変数では成功率は上がらない</td></tr>
+    <tr><td>L1-13</td><td>一様な雑音は正規性の検定で棄却</td><td>37 点では 0 %、200 点で 100 %</td></tr>
+    <tr><td>L2-13</td><td>短い窓は追従が速い</td><td>sd_d を合わせると利点は消える</td></tr>
+    <tr><td>L3-9</td><td>上位 4 点は悪い</td><td>符号検定で p = 0.15</td></tr>
+    <tr><td>L1-12</td><td>許容を 2 桁小さく</td><td>許容は誤差の 2 乗の約 100 倍</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests/test_optimization_new_pages_audit.py
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">27</span><span class="l">指摘（高 7・中 14・低 6）</span></div>
+    <div class="kpi"><span class="n">40</span><span class="l">URL を 1 回ずつ GET</span></div>
+    <div class="kpi"><span class="n">22</span><span class="l">DOI を Crossref と照合</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">CLAIMS・図の差</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>上流の候補 7（IDA の感度の 0 戻し）を送るかは所有者の判断</li>
+    <li>FMU・FMI 3.0 の随伴微分は未実行のまま</li>
+    <li>L3-12〜L3-14 は欠番。詰めるかは所有者の判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
