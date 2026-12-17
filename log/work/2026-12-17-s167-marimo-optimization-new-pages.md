@@ -35,7 +35,7 @@
 - 実行した（手元）: `check_docs` は相対リンク 1740 件中の切れ 0、デッキ OK（S167 を含む）。`validate_repository` はエラー 0。`build_figures --check` は 44 モジュール・471 ファイル・差分 0・エラー 0。`build_slides` は 36 章・489 枚で差分なし。
 - 漏洩検査: 追加行に実パス・ログイン名・メール・トークンは無い。`git log main..HEAD --format=%ae` は noreply のみ。
 - 本数の増え方: `marimo_check.sh` は、新しい 7 本の前は 49 本で 80 秒、新しい 7 本を足して 56 本で 106 秒（CI の marimo ジョブの上限は 10 分）。
-- CI の run: 【親が記入】
+- CI の run: S167 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
