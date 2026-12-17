@@ -32,7 +32,7 @@
 - `check_docs.py`: 165 件 OK、リンク 1746 件中の切れ 0 件
 - `scripts/validate_repository.py`: 0 validation error(s)
 - `scripts/build_slides.py`: 36 章 / 489 枚（差分なし）。manifest の `verify`: 最後のコミットで実施
-- CI（push 後）: 【親が記入】
+- CI（push 後）: S169 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が行う。
 - 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 0 件。`git log main..HEAD --format=%ae` は noreply のみ
 
