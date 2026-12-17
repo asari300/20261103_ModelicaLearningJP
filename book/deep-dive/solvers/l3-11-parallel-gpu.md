@@ -83,6 +83,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # 実測の�
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_scale.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L3-10 固定刻みと実時間](l3-10-fixed-realtime.md)
 - 次のページ: [L3-12 追加のツール](l3-12-more-tools.md)
 - [L2-10 疎行列と Krylov 法](l2-10-sparse-krylov.md)（Krylov 法は行列とベクトルの積で書ける）、[L3-9 自分のモデルの式をほかの積分器へ](l3-9-borrowing-solvers.md)

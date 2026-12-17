@@ -84,6 +84,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_solver_clock.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-9 初期化（整合初期値）](l1-9-initialization.md)
 - [L1-7 DAE とイベントの入口](l1-7-dae-events.md)、[L3-6 他の FMU 形式とソルバー](l3-6-other-fmu-types.md)（FMU 側のイベントと刻み）
 - [L3-10 実時間・HIL と固定刻み](l3-10-fixed-realtime.md)（固定刻みと、クロックつきの積分法）

@@ -27,6 +27,13 @@ PAGE_OF = {
     'dd_solver_stability.py': ('l2-3-stability-regions.md',),
     'dd_solver_events.py': ('l1-7-dae-events.md', 'l3-6-other-fmu-types.md', 'l3-9-borrowing-solvers.md'),
     'dd_solver_cosim.py': ('l3-7-master-algorithm.md',),
+    # S166: 新しい 10 ページのうち 8 ページ（元の 6 本と同じ検査を受ける。計算の照合は test_marimo_dd_solver_extra.py）
+    'dd_solver_init.py': ('l1-9-initialization.md',),
+    'dd_solver_clock.py': ('l1-10-clocks.md',),
+    'dd_solver_beyond_ode.py': ('l1-11-beyond-ode.md',),
+    'dd_solver_dense_output.py': ('l2-9-dense-output.md',),
+    'dd_solver_stiff_methods.py': ('l2-11-radau-ros-imex.md',),
+    'dd_solver_scale.py': ('l2-10-sparse-krylov.md', 'l3-11-parallel-gpu.md'),
 }
 
 
@@ -39,7 +46,7 @@ def csv(rel):
 
 
 class NotebookFiles(unittest.TestCase):
-    def test_the_six_notebooks_exist(self):
+    def test_the_notebooks_exist(self):
         self.assertEqual({p.name for p in NOTEBOOKS}, set(PAGE_OF))
 
     def test_each_is_a_marimo_script_without_algorithms(self):
@@ -55,7 +62,7 @@ class NotebookFiles(unittest.TestCase):
                 self.assertNotIn('run_modelica(', text)
 
     def test_no_external_url_and_no_absolute_home_path(self):
-        for path in NOTEBOOKS + [ROOT / 'src/marimo/_dd_solver.py']:
+        for path in NOTEBOOKS + [ROOT / 'src/marimo/_dd_solver.py', ROOT / 'src/marimo/_dd_solver_extra.py']:
             text = read(path)
             with self.subTest(path.name):
                 self.assertIsNone(EXTERNAL.search(text))
