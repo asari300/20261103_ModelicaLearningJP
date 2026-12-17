@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S157 最適化の掘り下げ資料に欠けていた主題 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S157 最適化の掘り下げ資料に欠けていた主題">
+
+<section class="slide" id="S01">
+  <span class="tag">S157 · 2026-12-17 · 最適化の教材</span>
+  <h1>欠けていた 6 主題をページにした</h1>
+  <p class="lead">制約・停止基準・妥当性確認・並列・実験計画・不確かさのもとの最適化</p>
+  <div class="big">ページは 27 から <b>33</b> に。数字は <b>CSV と試験</b>で守った</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S149 の監査が挙げた欠けている 12 主題のうち、優先度の高い 6 つを書く</li>
+    <li>各ページに標準ライブラリだけの小さな実験を付ける</li>
+    <li>残りの 6 つは S160 に回す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>6 ページ</h1>
+  <table>
+    <tr><th>ページ</th><th>主題</th><th>確かめたこと</th></tr>
+    <tr><td>L2-9</td><td>制約の実務</td><td>有効集合は部屋の 192 個の境界を 12 回で解く</td></tr>
+    <tr><td>L1-12</td><td>停止基準・単位・初期値</td><td>素のガウス・ニュートン法は 49 通りのうち 17 で失敗</td></tr>
+    <tr><td>L1-13</td><td>同定の妥当性確認</td><td>遅れ 600 s で信頼区間の被覆は 0 %</td></tr>
+    <tr><td>L3-9</td><td>並列評価</td><td>池の結果は逐次と同じ。0.3 ms の評価では並列は遅くなる</td></tr>
+    <tr><td>L2-10</td><td>最適実験計画</td><td>同じ熱量でも標準偏差が 0.66 % から 0.25 % に</td></tr>
+    <tr><td>L2-11</td><td>不確かさのもとの最適化</td><td>公称だけの上限は基準を守る率 57 %、標本平均は 79 %</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>既存ページとのつながり</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="既存ページから新しいページへのつながり">
+    <rect class="svg-box" x="40" y="30" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="66" text-anchor="middle">L2-2 KKT</text>
+    <line class="svg-line" x1="240" y1="60" x2="560" y2="60"/>
+    <rect class="svg-box-accent" x="560" y="30" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="660" y="66" text-anchor="middle">L2-9 制約の実務</text>
+    <rect class="svg-box" x="40" y="170" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="206" text-anchor="middle">L1-3 同定</text>
+    <line class="svg-line" x1="240" y1="200" x2="560" y2="200"/>
+    <rect class="svg-box-accent" x="560" y="170" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="660" y="206" text-anchor="middle">L1-13・L2-10</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_optimization_extra_a.py
+.venv/bin/python scripts/build_figures.py --check
+.venv/bin/python -m unittest tests/test_optimization_extra_a.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">6</span><span class="l">新しいページ</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">新しい出典</span></div>
+    <div class="kpi"><span class="n">34</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>S160 が残りの 6 主題を書く（混合整数、状態推定、多忠実度、事象と不連続、商用、自動微分）</li>
+    <li>FMU を複数のプロセスで並列に動かす実験は未実行</li>
+    <li>所有者の判断を待つ事項は解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

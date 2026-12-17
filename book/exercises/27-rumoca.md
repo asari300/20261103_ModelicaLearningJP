@@ -1,6 +1,6 @@
 # 演習27 Rumoca：Rust 製のコンパイラで Decay を解く
 
-特に断らない限り、系は `src/Modelica/rumoca/Decay.mo`（`der(x) = -k*x`、k = 0.1 1/s、x(0) = 1）。数値は CI の記録（v0.10.4、run 42466555449）で、手元の Rumoca の実行は L3-4。数値は `src/Python/figures/fig_recorded_convergence.py` の出力と `data/recorded-convergence/rumoca_decay.csv` に合わせてある。
+特に断らない限り、系は `src/Modelica/rumoca/Decay.mo`（`der(x) = -k*x`、k = 0.1 1/s、x(0) = 1）。数値は CI の記録（v0.10.4、run 42466555449）で、手元の実行は一時的な場所から行った（L3-4）。数値は `src/Python/figures/fig_recorded_convergence.py` の出力と `data/recorded-convergence/rumoca_decay.csv` に合わせてある。
 
 ## 問題1 解析解
 

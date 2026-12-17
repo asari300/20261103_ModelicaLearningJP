@@ -76,3 +76,5 @@
 | [S156-solver-deep-dive-missing-a](2026-12-17-S156-solver-deep-dive-missing-a.md) | `book/deep-dive/solvers/` の新規 5 ページ | 言い回し 2 件と、事実の訂正 4 件（yomiyasu のスキルは起動していない） |
 | [S159-solver-deep-dive-missing-b](2026-12-17-S159-solver-deep-dive-missing-b.md) | `book/deep-dive/solvers/` の新規 5 ページ（L1-11・L2-11・L2-12・L3-11・L3-12） | 読点を外した 30 か所と、用語の事実の訂正 3 件（スキルは起動し、lint のみ。原文との差分の検査は未実行） |
 | [S161-fix-terms-after-merge](2026-12-17-S161-fix-terms-after-merge.md) | `book/deep-dive/solvers/` の 3 ページ | 表記の統一 3 か所（スキルは呼んでいない） |
+| [S162-notebook-appendix](2026-12-17-S162-notebook-appendix.md) | `book/appendix/notebooks/` の 4 ページ | 読点を外した 27 か所（lint のみ。diff の検査は未実行） |
+| [S157-optimization-extra-a](2026-12-17-S157-optimization-extra-a.md) | `book/deep-dive/optimization/` の新しい 6 ページ（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11） | 短い主題のあとの読点 27 か所を外した（意味・数字は同じ） |

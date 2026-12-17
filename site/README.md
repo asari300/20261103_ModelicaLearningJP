@@ -8,6 +8,7 @@ mise run site:check    # 上に加えて、36 章・掘り下げ資料のペー�
 ```
 
 - 掘り下げ資料（`../book/deep-dive/`、章の外の参考書。S123）は `deepdive` のコレクションが読み、`/deep-dive/`（README）、`/deep-dive/solvers/`（入口）、`/deep-dive/solvers/<ページ>/` に出す。`_` で始まるファイル（雛形）は出さない。
+- 付録（`../book/appendix/`、Notebook で学ぶ。S162）は `appendix` のコレクションが読み、`/appendix/notebooks/`（入口）と `/appendix/notebooks/<ページ>/` に出す。
 - 公開しない。`SITE_BASE`（サブパス）と `SITE_REPO_URL`（サイトに無いファイルへのリンク先）は、公開先が決まってから渡す。
 - 外部の CDN・フォント・解析タグを読まない。依存は `package.json` の正確な版と `package-lock.json` で固定し、`npm ci` で入れる。
 - アイランド（ブラウザで動く部品）は `src/components/` と `src/scripts/` に足す。UI フレームワークは入れない（所有者の判断待ち）。必要になったページにだけ読み込む。

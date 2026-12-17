@@ -1,0 +1,5 @@
+problem,variant,evaluations,median,worst,best
+rastrigin,deferred,252,1.2824,3.5138,0.0747
+rastrigin,immediate,252,0.9410,3.2561,0.0119
+room,deferred,252,1168.9407,1172.3978,1168.9377
+room,immediate,252,1168.9389,1176.2431,1168.9377

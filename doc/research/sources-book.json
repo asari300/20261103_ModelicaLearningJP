@@ -11012,6 +11012,526 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": 870,
+      "title": "OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、タグを除いて読んだ。要約を経由していない）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "セルは text・input・latex・group、入力セルは Shift+Enter で omc に評価させる、保存は XML のみで Mathematica と互換でない、DrControl は share/omnotebook/drcontrol。ガイドは v2.0.0-dev の表記。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 871,
+      "title": "GitHub API: OpenModelica/OMNotebook",
+      "url": "https://api.github.com/repos/OpenModelica/OMNotebook",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "archived: true、pushed_at: 2019-03-20、license: null。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 872,
+      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット",
+      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&per_page=3",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "path=OMNotebook の最新のコミットの日付は 2026-12-10 と 2026-12-04、2026-12-03。内容は機能の更新に限らない。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 873,
+      "title": "IJulia.jl の README（master）",
+      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で raw を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Pkg.add(\"IJulia\") は Jupyter が既にあれば kernelspec を入れる。無ければ notebook() が Conda.jl で Jupyter を入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 874,
+      "title": "GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "tag_name v1.34.5、published_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 875,
+      "title": "IJulia のマニュアル: Installation",
+      "url": "https://ijulia.org/stable/manual/installation/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "JUPYTER_DATA_DIR を尊重、ENV[\"JUPYTER\"] で既存の Jupyter を指す（Pkg.add の前に設定）、既定の kernel は --project=@. を渡す。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 876,
+      "title": "nbformat: The Notebook file format",
+      "url": "https://nbformat.readthedocs.io/en/latest/format_description.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "コードセルの execution_count は整数か null、4.5 以降すべてのセルに id がある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 877,
+      "title": "nbclient: Executing notebooks",
+      "url": "https://nbclient.readthedocs.io/en/latest/client.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "一部を取得（目次と見出しだけ確認した。使い方は手元の実行で確かめた）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "ページの題は Executing notebooks。API の細部は読んでいない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 878,
+      "title": "jupyter_client: Kernel specs",
+      "url": "https://jupyter-client.readthedocs.io/en/latest/kernels.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "kernelspec のディレクトリに kernel.json（argv など）、JUPYTER_PATH の場所も探される。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 879,
+      "title": "Pkg.jl: Project.toml and Manifest.toml",
+      "url": "https://pkgdocs.julialang.org/v1/toml-files/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Project.toml + Manifest.toml の組から、同じパッケージ環境を作り直せる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 880,
+      "title": "Pkg.jl: Working with Environments",
+      "url": "https://pkgdocs.julialang.org/v1/environments/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "instantiate は解決済みの Manifest.toml の版のとおりに入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 881,
+      "title": "GitHub API: JuliaLang/IJulia.jl",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "license.spdx_id MIT、archived false、pushed_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 882,
+      "title": "marimo のドキュメント（入口）",
+      "url": "https://docs.marimo.io/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "marimo は reactive な Python のノートで、ノートは純粋な Python として保存され、スクリプトとして実行できる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 883,
+      "title": "OpenModelica User's Guide: OMPython",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "OMPython の OMCSession* はすべて ZeroMQ を使い、omc は --interactive=zmq で起動する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 820,
+      "title": "SciPy v1.18.1 `optimize/_slsqp_py.py`",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_slsqp_py.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存して読んだ（要約を経由していない）。タグ v1.18.1。`_minimize_slsqp` の `ftol` の説明を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L2-9 が引く（S157）。`ftol` は既定 1e-6 で、ラグランジュ関数の勾配と違反の絶対和などの最適性の確認に使われる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 821,
+      "title": "Durbin・Watson（1950）Testing for serial correlation in least squares regression. I（Biometrika 37。書誌のみ。掘り下げ最適化 L1-13）",
+      "url": "https://doi.org/10.1093/biomet/37.3-4.409",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "残差の系列相関の統計量の出どころとして挙げる（L1-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 822,
+      "title": "Ljung・Box（1978）On a measure of lack of fit in time series models（Biometrika 65。書誌のみ。掘り下げ最適化 L1-13）",
+      "url": "https://doi.org/10.1093/biomet/65.2.297",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "複数のラグをまとめて見る残差の検定として、名前だけ挙げる（L1-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 823,
+      "title": "Bergmeir・Benítez（2012）On the use of cross-validation for time series predictor evaluation（Information Sciences 191。書誌のみ。掘り下げ最適化 L1-13）",
+      "url": "https://doi.org/10.1016/j.ins.2011.12.028",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時系列で交差検証を使うときの注意を扱う研究として、題名から挙げる（L1-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 824,
+      "title": "Bergmeir・Hyndman・Koo（2018）A note on the validity of cross-validation for evaluating autoregressive time series prediction（Computational Statistics & Data Analysis 120。書誌のみ。掘り下げ最適化 L1-13）",
+      "url": "https://doi.org/10.1016/j.csda.2017.11.003",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時系列で交差検証を使うときの注意を扱う研究として、題名から挙げる（L1-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 825,
+      "title": "Ginsbourger・Le Riche・Carraro（2010）Kriging Is Well-Suited to Parallelize Optimization（Computational Intelligence in Expensive Optimization Problems、Springer。書誌のみ。掘り下げ最適化 L3-9）",
+      "url": "https://doi.org/10.1007/978-3-642-10701-6_6",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・書名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ベイズ最適化のバッチの選び方（kriging believer）の出どころとして挙げる（L3-9）。式の細部は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 826,
+      "title": "Kiefer・Wolfowitz（1960）The Equivalence of Two Extremum Problems（Canadian Journal of Mathematics 12。書誌のみ。掘り下げ最適化 L2-10）",
+      "url": "https://doi.org/10.4153/CJM-1960-030-4",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "D 最適の理論の出どころとして挙げる（L2-10）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 827,
+      "title": "Franceschini・Macchietto（2008）Model-based design of experiments for parameter precision: State of the art（Chemical Engineering Science 63。書誌のみ。掘り下げ最適化 L2-10）",
+      "url": "https://doi.org/10.1016/j.ces.2007.11.034",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "動的モデルの実験計画の総説として挙げる（L2-10）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 828,
+      "title": "Shapiro・Dentcheva・Ruszczyński（2009）Lectures on Stochastic Programming: Modeling and Theory（SIAM。書誌のみ。掘り下げ最適化 L2-11）",
+      "url": "https://doi.org/10.1137/1.9780898718751",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・年を確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "確率計画法と確率制約の教科書として挙げる（L2-11）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 829,
+      "title": "Ben-Tal・Nemirovski（1998）Robust Convex Optimization（Mathematics of Operations Research 23。書誌のみ。掘り下げ最適化 L2-11）",
+      "url": "https://doi.org/10.1287/moor.23.4.769",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ロバスト最適化の出どころとして挙げる（L2-11）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 830,
+      "title": "Bertsimas・Sim（2004）The Price of Robustness（Operations Research 52。書誌のみ。掘り下げ最適化 L2-11）",
+      "url": "https://doi.org/10.1287/opre.1030.0065",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最悪の場合のロバスト最適化の保守的さを扱う研究として、題名から挙げる（L2-11）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 831,
+      "title": "Kleywegt・Shapiro・Homem-de-Mello（2002）The Sample Average Approximation Method for Stochastic Discrete Optimization（SIAM Journal on Optimization 12。書誌のみ。掘り下げ最適化 L2-11）",
+      "url": "https://doi.org/10.1137/S1052623499363220",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "標本平均近似（SAA）の名前の出どころとして挙げる（L2-11）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": 900,
       "title": "pip documentation: Secure installs",
       "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",

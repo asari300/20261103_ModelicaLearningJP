@@ -6,7 +6,7 @@
 - CI の記録の x(10) を解析解 exp(-1) と比べ、差を数で示せる。
 - 「コンパイルが通った」と「数値が合った」を別の確認として書き分けられる。
 
-前提は [03](03-language.md) の未知数と方程式の数え方、[05](05-numerics.md) の陽 Euler。時間は 45 分。次は [28](28-controls.md)。Rumoca は PATH に無く、手元の実行は L3-4、数値は CI の記録。[23](23-rust.md) の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。
+前提は [03](03-language.md) の未知数と方程式の数え方、[05](05-numerics.md) の陽 Euler。時間は 45 分。次は [28](28-controls.md)。Rumoca は入れてある前提で、数値は CI の記録（手元の実行は L3-4）。[23](23-rust.md) の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。
 
 ## 原理
 
@@ -83,7 +83,7 @@ python3 scripts/build_figures.py --check
 
 ## よくある誤りと切り分け
 
-- `rumoca: command not found`: PATH に無い。成功を推測せず CI の記録で確かめる。
+- `rumoca: command not found`: PATH に通っていない。成功を推測せず CI の記録で確かめる。
 - IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: `verify_decay.py` の基準 2。
 - `--dt 0.1` を積分の刻みと読んだ: 公式 docs では出力の間隔で、陽の経路では固定刻みにもなる [351]。記録は 101 点で、結果は Euler の 0.1 s と合わない（数値例 2）。
 

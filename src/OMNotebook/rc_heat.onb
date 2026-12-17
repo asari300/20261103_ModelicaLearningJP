@@ -1,0 +1,95 @@
+<!DOCTYPE OMNotebook>
+<Notebook>
+ <GroupCell closed="false">
+  <TextCell style="Title">
+   <Text>&lt;p&gt;OMNotebook で RC と熱容量を動かす&lt;/p&gt;</Text>
+  </TextCell>
+  <TextCell style="Author">
+   <Text>&lt;p&gt;ModelicaLearningJP 付録 A（S162）&lt;/p&gt;</Text>
+  </TextCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;このノートは、05 章の RC と 08 章の HeatCapacity を、OMNotebook の入力セルで動かします。モデルは src/Modelica/ModelicaLearningJP/package.mo の model と同じ文です。上のセルから順に、セルの中でシフトキーを押しながらエンターキー（Shift+Enter）を押します。&lt;/p&gt;</Text>
+  </TextCell>
+ </GroupCell>
+ <GroupCell closed="false">
+  <TextCell style="Section">
+   <Text>&lt;p&gt;1. RC 回路: C*der(v) = (V-v)/R&lt;/p&gt;</Text>
+  </TextCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;R = C = V = 1、v(0) = 0 なので dv/dt = 1 - v で、解析解は 1 - exp(-t) です。最初のセルでモデルを読み込み、次のセルで 5 秒を実行します。&lt;/p&gt;</Text>
+  </TextCell>
+  <InputCell style="Input" closed="false">
+   <Input>model RC
+  parameter Real R(unit="Ohm")=1;
+  parameter Real C(unit="F")=1;
+  parameter Real V(unit="V")=1;
+  Real v(unit="V", start=0, fixed=true);
+equation
+  C*der(v)=(V-v)/R;
+  annotation(experiment(StopTime=5));
+end RC;</Input>
+   <Output />
+  </InputCell>
+  <InputCell style="Input" closed="false">
+   <Input>simulate(RC)</Input>
+   <Output />
+  </InputCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;val で 5 秒の値を読みます。omc 1.27.2 で 0.99326209…（data/modelica-results/RC.csv の最後の行）、解析解との差は 4e-8 V ほどです。&lt;/p&gt;</Text>
+  </TextCell>
+  <InputCell style="Input" closed="false">
+   <Input>val(v, 5.0)</Input>
+   <Output />
+  </InputCell>
+  <InputCell style="Input" closed="false">
+   <Input>1 - exp(-5.0)</Input>
+   <Output />
+  </InputCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;グラフは次のセルです（OMPlot の窓が開きます）。0 V から上がり、1 V へ近づく曲線です。&lt;/p&gt;</Text>
+  </TextCell>
+  <InputCell style="Input" closed="false">
+   <Input>plot(v)</Input>
+   <Output />
+  </InputCell>
+ </GroupCell>
+ <GroupCell closed="false">
+  <TextCell style="Section">
+   <Text>&lt;p&gt;2. 熱容量: C*der(T) = G*(TOut-T)&lt;/p&gt;</Text>
+  </TextCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;C = 1000 J/K、G = 10 W/K、TOut = 293.15 K、T(0) = 283.15 K なので時定数は 100 s で、解析解は 293.15 - 10*exp(-t/100) です。600 秒は時定数の 6 倍です。&lt;/p&gt;</Text>
+  </TextCell>
+  <InputCell style="Input" closed="false">
+   <Input>model HeatCapacity
+  parameter Real C(unit="J/K")=1000;
+  parameter Real G(unit="W/K")=10;
+  parameter Real TOut(unit="K")=293.15;
+  Real T(unit="K", start=283.15, fixed=true);
+equation
+  C*der(T)=G*(TOut-T);
+  annotation(experiment(StopTime=600));
+end HeatCapacity;</Input>
+   <Output />
+  </InputCell>
+  <InputCell style="Input" closed="false">
+   <Input>simulate(HeatCapacity)</Input>
+   <Output />
+  </InputCell>
+  <TextCell style="Text">
+   <Text>&lt;p&gt;omc 1.27.2 の 600 秒の値は 293.1253（data/modelica-results/HeatCapacity.csv の最後の行）、解析解は 293.1252 K です。&lt;/p&gt;</Text>
+  </TextCell>
+  <InputCell style="Input" closed="false">
+   <Input>val(T, 600.0)</Input>
+   <Output />
+  </InputCell>
+  <InputCell style="Input" closed="false">
+   <Input>293.15 - 10*exp(-6.0)</Input>
+   <Output />
+  </InputCell>
+  <InputCell style="Input" closed="false">
+   <Input>plot(T)</Input>
+   <Output />
+  </InputCell>
+ </GroupCell>
+</Notebook>

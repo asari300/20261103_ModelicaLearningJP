@@ -95,6 +95,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 次の段: [L2-4 Sobol 指数の分散分解](l2-4-sobol.md)
 - 次の段: [L2-5 ベイズ推定と事後分布](l2-5-bayes.md)
 - 商用の Monte Carlo: [L3-7](l3-7-commercial.md)
+- 不確かさのもとでの設計: [L2-11 不確かさのもとでの最適化](l2-11-uncertain-opt.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
