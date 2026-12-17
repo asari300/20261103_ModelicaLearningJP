@@ -341,6 +341,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S160 | 完了（`feature/s160-optimization-deep-dive-missing-b`。マージは親） | 最適化の掘り下げ資料に、欠けている主題の残り 6 つを足した（34 → 40 ページ）。混合整数（L2-12）、状態推定（L2-13）、多忠実度と強化学習（L1-14）、イベントと階層モデルの感度（L1-15）、商用ツールの補遺（L3-10）、自動微分と FMI 3.0（L3-11）。標準ライブラリだけの実験と、手元の omc 1.27.2 の実行を付け、出典 [832]〜[856] を足した。FMU の実行は未実行、SimulationX は 403 で未取得。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S165 | 完了（`feature/s165-optimization-new-pages-audit`。マージは親） | 最適化の新しい 13 ページと書き直し 1 ページを監査し、27 件（高 7・中 14・低 6）を直した。L1-15 の差分と IDA の感度の説明を実験で正し（IDA は切り替えのたびに感度を 0 に戻す）、L3-15 の既定の差分進化・L1-13 の正規性・L2-13 の短い窓・L3-9 の上位 4 点・L1-12 の許容の経験則の誤りを再現して直した。試験 23 件、出典 [857]、上流の候補 7（送っていない）。FMU は未実行。CI の結果は親が確かめる。 |
 | 2026-12-17 | S164 | 完了（`feature/s164-solver-new-pages-audit`。マージは親） | S156・S159 のソルバーの掘り下げ 10 ページの監査（`doc/audit/2026-12-17-solver-new-pages.md`）。指摘 15 件（高 2・中 6・低 6・残 1。直したのは 11 件）。L1-10 の説明の誤り、L2-11 の最安の方法の表（歩数の候補を倍々から 7 % 刻みに）、L1-9 の omc の理由（ログで確認）、L2-12 の数え方の説明、L3-2 の古い記述を直し、試験 14 件を足した。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-17 | S167 | 完了（`feature/s167-marimo-optimization-new-pages`。マージは親） | 最適化の新しいページ 9 ページの marimo ノートを 7 本足した（`src/marimo/dd_optimization_{stop_start,validate,feasible_integer,experiment_design,robust,estimation,events}.py`、部品 `_dd_optimization_extra.py`、試験 `tests/test_marimo_dd_optimization_extra.py`）。実ブラウザで部品 50 個を動かした。L3-9・L3-10・L3-15・L1-14 は見送り。 | 本セッションのスライドと解説書（`doc/sessions/S167-marimo-optimization-new-pages/`） |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
