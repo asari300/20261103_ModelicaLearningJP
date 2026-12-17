@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 289 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 290 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 22 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 160 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 171 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 477 | 27 |
+| 合計 | | 489 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 475 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 487 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -661,3 +661,20 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [757] https://reference.wolfram.com/language/ref/NMinimize.html — Wolfram: NMinimize（大域的な数値最小化。Method の選択肢（`NelderMead`・`DifferentialEvolution`・`SimulatedAnnealing`・`RandomSearch`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
 [758] https://reference.wolfram.com/language/ref/FindFit.html — Wolfram: FindFit（当てはめ。Method の選択肢（`LevenbergMarquardt`・`Newton`・`QuasiNewton`・`ConjugateGradient`・`PrincipalAxis`・`NMinimize`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
 [759] https://www.mathworks.com/help/sldo/ug/optimization-problem-formulation-for-parameter-estimation.html — MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem（パラメータ推定の最適化法 4 つ（Nonlinear Least Squares の `lsqnonlin`・Gradient Descent の `fmincon`・Simplex Search の `fminsearch`・Pattern Search の `patternsearch`）。R2026b。掘り下げ最適化 L3-7、S146 の宿題を S151 で取得） 〔本文、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L2-9〜L2-11・L1-12・L1-13・L3-9、S157）
+
+`book/deep-dive/optimization/` の L2-9・L1-12・L1-13・L3-9・L2-10・L2-11 が引く（[394]・[531]・[341]・[711]・[713] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。SciPy のソースは v1.18.1 のタグを `curl -sL` で取得して読んだ（`本文`）。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API で解決を確かめた書誌だけで、本文は読んでいない（`要旨`）。
+- 空き番号（欠番。本文では使われていない）: この節に割り当てた範囲 [820]〜[859] のうち [832]〜[859]（S157 は [820]〜[831] を使った。残りは次のセッション S160 が使う予定）。
+[820] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_slsqp_py.py — SciPy v1.18.1 `optimize/_slsqp_py.py`（GitHub）（SLSQP の `ftol`（既定 1e-6）が、ラグランジュ関数の勾配と違反の絶対和などの確認に使われるという記述。掘り下げ最適化 L2-9） 〔本文、2026-12-17〕
+[821] https://doi.org/10.1093/biomet/37.3-4.409 — Durbin・Watson（1950）Testing for serial correlation in least squares regression. I（Biometrika 37。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
+[822] https://doi.org/10.1093/biomet/65.2.297 — Ljung・Box（1978）On a measure of lack of fit in time series models（Biometrika 65。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
+[823] https://doi.org/10.1016/j.ins.2011.12.028 — Bergmeir・Benítez（2012）On the use of cross-validation for time series predictor evaluation（Information Sciences 191。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
+[824] https://doi.org/10.1016/j.csda.2017.11.003 — Bergmeir・Hyndman・Koo（2018）A note on the validity of cross-validation for evaluating autoregressive time series prediction（Computational Statistics & Data Analysis 120。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
+[825] https://doi.org/10.1007/978-3-642-10701-6_6 — Ginsbourger・Le Riche・Carraro（2010）Kriging Is Well-Suited to Parallelize Optimization（Computational Intelligence in Expensive Optimization Problems、Springer。書誌のみ。掘り下げ最適化 L3-9） 〔要旨、2026-12-17〕
+[826] https://doi.org/10.4153/CJM-1960-030-4 — Kiefer・Wolfowitz（1960）The Equivalence of Two Extremum Problems（Canadian Journal of Mathematics 12。書誌のみ。掘り下げ最適化 L2-10） 〔要旨、2026-12-17〕
+[827] https://doi.org/10.1016/j.ces.2007.11.034 — Franceschini・Macchietto（2008）Model-based design of experiments for parameter precision: State of the art（Chemical Engineering Science 63。書誌のみ。掘り下げ最適化 L2-10） 〔要旨、2026-12-17〕
+[828] https://doi.org/10.1137/1.9780898718751 — Shapiro・Dentcheva・Ruszczyński（2009）Lectures on Stochastic Programming: Modeling and Theory（SIAM。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
+[829] https://doi.org/10.1287/moor.23.4.769 — Ben-Tal・Nemirovski（1998）Robust Convex Optimization（Mathematics of Operations Research 23。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
+[830] https://doi.org/10.1287/opre.1030.0065 — Bertsimas・Sim（2004）The Price of Robustness（Operations Research 52。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
+[831] https://doi.org/10.1137/S1052623499363220 — Kleywegt・Shapiro・Homem-de-Mello（2002）The Sample Average Approximation Method for Stochastic Discrete Optimization（SIAM Journal on Optimization 12。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕

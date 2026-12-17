@@ -1,0 +1,4 @@
+lag_s,median_rms_k,median_lag1_autocorr,median_durbin_watson,share_flagged_by_r1,share_flagged_by_dw,median_G,median_C,coverage_G,coverage_C,mean_excess_kurtosis
+0,0.1113,-0.070,2.080,0.043,0.030,100.03,999980,0.940,0.950,-1.053
+300,0.1545,0.341,1.254,0.540,0.847,96.97,1066511,0.077,0.000,-0.037
+600,0.2220,0.635,0.670,1.000,1.000,93.43,1138526,0.000,0.000,0.084
