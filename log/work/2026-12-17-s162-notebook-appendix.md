@@ -35,7 +35,7 @@
 - 未実行: OMNotebook の画面でのセル評価（画面なしの起動は 15 秒生存。評価は未確認）、JupyterLab の画面、GitHub の runner での導入時間。
 - core の静的な試験: `tests.test_notebook_appendix` 12 件 OK、`tests.test_references_status` 7 件 OK、`mise run site:check`（site の試験 15 件 OK）。
 - 締めの検査（手元）: core `validate_all.py` は PASS 868 / FAIL 0 / SKIP 0（初回は 866 / 2 で、`test_book_commands` が付録の `import Pkg` と `ノート.py` を拾った。`using Pkg` と言い換えて通した。直したあとは該当 2 件と付録の 12 件を再実行して OK）。`check_docs.py`: 文書 633・相対リンク 1654・切れ 0 件。`validate_repository.py`: 0 error。`build_figures.py --check`: 差分 0。`build_slides.py`: 36 章 489 スライドで `slides/` に差分なし。`mise run site:check`: 15 件 OK。`notebook_check.py` の再実行: 18/18・7/7・4/4。OMNotebook の画面なしの起動は、絶対パスで 15 秒生存（相対パスは「File not found」）。
-- CI: 【親が記入】
+- CI: S162 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
