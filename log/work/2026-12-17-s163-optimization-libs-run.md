@@ -39,7 +39,7 @@
 - core（`validate_all.py`）: PASS 871 / FAIL 1 / SKIP 0（872 件、327 秒）。落ちた 1 件は `test_book_commands.test_imports_resolve`（L3-6・L3-15 のコメントの「import しない」を import 文と読んだ）。語を直し、該当の 66 件（`test_book_commands`・新旧の最適化の試験）を再実行して OK。core 全体の再実行はしていない
 - main（96463aa、S162・S157 を含む）を取り込んだ後（手元）: core `validate_all.py` PASS 918 / FAIL 0 / SKIP 0（395 秒）。`build_figures.py --check` 43 モジュール 446 ファイル 差 0・誤り 0、`validate_repository.py` 0 error、`check_docs.py` 文書 640・相対リンク 1672・切れ 0 件、`build_slides.py` 36 章 489 スライド、`site:check` 15 件 OK。最適化は 34 ページ（main 33 + L3-15）。27 章は S163 の前の 3424 字より少ない 3419 字（`inventory.py`）。
 - ステージした差分の漏洩検査: 0 件（`/home/`・メール・トークン・ログイン名。作者メールは noreply のみ）
-- CI: 【親が記入】
+- CI: S163 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
