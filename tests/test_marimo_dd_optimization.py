@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/marimo'))
 import _dd_optimization as dd  # noqa: E402
 
-NOTEBOOKS = sorted((ROOT / 'src/marimo').glob('dd_optimization_*.py'))
 PAGES = ROOT / 'book/deep-dive/optimization'
 PATH_REF = re.compile(r'(?:\.\./\.\./)?((?:book|data|src|doc)/[A-Za-z0-9_./-]+\.(?:md|svg|csv|py|json))')
 EXTERNAL = re.compile(r'(?:<(?:script|link|iframe|img)\b[^>]*\b(?:src|href)\s*=\s*["\']?(?:https?:)?//|@import|fonts\.(?:googleapis|gstatic)\.com|https?://)', re.I)
@@ -39,6 +38,9 @@ def read(path):
     return Path(path).read_text(encoding='utf-8')
 
 
+NOTEBOOKS = [ROOT / 'src/marimo' / name for name in PAGE_OF]        # S151 の 7 本。新しいページの本数は tests/test_marimo_dd_optimization_extra.py（S167）
+
+
 def csv(rel):
     return dd.csv_rows(rel)
 
@@ -49,7 +51,9 @@ def sci2(x):
 
 class NotebookFiles(unittest.TestCase):
     def test_the_seven_notebooks_exist(self):
-        self.assertEqual({p.name for p in NOTEBOOKS}, set(PAGE_OF))
+        self.assertEqual(len(PAGE_OF), 7)
+        for path in NOTEBOOKS:
+            self.assertTrue(path.is_file(), path.name)
 
     def test_each_is_a_marimo_script_without_algorithms(self):
         for path in NOTEBOOKS:
@@ -105,8 +109,9 @@ class NotebookFiles(unittest.TestCase):
             for name in re.findall(r'src/marimo/(dd_optimization_\w+\.py)', read(page)):
                 guided += 1
                 with self.subTest(f'{page.name}: {name}'):
-                    self.assertIn(name, PAGE_OF)
-                    self.assertIn(page.name, PAGE_OF[name])
+                    self.assertTrue((ROOT / 'src/marimo' / name).is_file())
+                    if name in PAGE_OF:                  # 新しいノート（S167）の所属は test_marimo_dd_optimization_extra.py が見る
+                        self.assertIn(page.name, PAGE_OF[name])
         self.assertGreater(guided, 0)
 
 

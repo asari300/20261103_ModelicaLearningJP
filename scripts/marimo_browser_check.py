@@ -200,7 +200,7 @@ def try_widget(sess, i, w):
         sel.select_option(index=now)
     elif tag == 'number':
         inp = el.locator('input')
-        now = float(inp.input_value())
+        now = float(inp.input_value().replace(',', ''))        # 157,000 のような桁区切り（S167）
         lo, hi, st = float(data.get('start', 'nan')), float(data.get('stop', 'nan')), float(data.get('step') or 1)
         target = now + st if now + st <= hi else now - st
 

@@ -96,6 +96,7 @@ python3 -m unittest tests/test_optimization_extra_b.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_events.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-5](l1-5-gradient-methods.md)（勾配法）、[L3-3](l3-3-omc-forward-sensitivity.md)（前進感度）、[L2-3](l2-3-adjoint.md)（随伴法）
 - 関連: [L3-11](l3-11-ad-fmi3.md)（自動微分）、[L1-11](l1-11-cost-reproducibility.md)（再現性）
 - ソルバーの資料: [イベントと DAE](../solvers/l1-7-dae-events.md)、[感度方程式を積分器に足す](../solvers/l2-12-sensitivity.md)

@@ -236,6 +236,15 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 | 重み λ・ε 制約・罰則、重みで取れない点、失敗の返し方 | [L1-7](l1-7-pareto-front.md)・[L2-8](l2-8-nsga2.md) | `src/marimo/dd_optimization_pareto.py` |
 | 予測区間 N、全探索との費用、不安定な系の射撃法 | [L1-9](l1-9-multistep-mpc.md)・[L2-7](l2-7-shooting.md) | `src/marimo/dd_optimization_mpc.py` |
 | 罰則・障壁の経路と条件数、乗数と感度の一致 | [L2-2](l2-2-kkt-sqp-interior-point.md) | `src/marimo/dd_optimization_constrained.py` |
+| 停止基準の許容、目的関数の単位、初期値の地図 | [L1-12](l1-12-stop-scale-start.md) | `src/marimo/dd_optimization_stop_start.py` |
+| 構造の誤りの警告と区間の被覆、正規性の検定と点数、時間順の交差検証 | [L1-13](l1-13-validate-fit.md) | `src/marimo/dd_optimization_validate.py` |
+| 実行不能の見分け方、有効な制約と乗数、緩和と分枝限定の節点 | [L2-9](l2-9-constraints.md)・[L2-12](l2-12-mixed-integer.md) | `src/marimo/dd_optimization_feasible_integer.py` |
+| 入力の設計と予測した標準偏差、周期とパルス、予測と当てはめ | [L2-10](l2-10-experiment-design.md) | `src/marimo/dd_optimization_experiment_design.py` |
+| 4 つの決め方の上限、設計用の標本の取り直しで散る守る率 | [L2-11](l2-11-uncertain-opt.md) | `src/marimo/dd_optimization_robust.py` |
+| 過程雑音の調整、移動区間推定とフィルタの一致の条件、EKF の報告 | [L2-13](l2-13-state-estimation.md) | `src/marimo/dd_optimization_estimation.py` |
+| 階段と差分の幅、自動微分が返す経路の微分、差分と自動微分の誤差 | [L1-15](l1-15-noise-events.md)・[L3-11](l3-11-ad-fmi3.md) | `src/marimo/dd_optimization_events.py` |
+
+ノートにしていないページは、L3-9（並列の実測）、L3-10（商用ツールの表）、L3-15（ライブラリの実行。依存が要る）、L1-14（強化学習の学習は 1 万日で重い）、L3-12〜L3-14（欠番）です。
 
 ## この資料の数値
 

@@ -81,6 +81,7 @@ python3 -m unittest tests/test_optimization_extra_b.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_feasible_integer.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-9](l1-9-multistep-mpc.md)（入切の MPC）、[L2-2](l2-2-kkt-sqp-interior-point.md)（緩和の二次計画）、[L3-4](l3-4-omc-optimize.md)（96 区間の部屋）
 - 関連: [L2-9](l2-9-constraints.md)（制約の実務）、[L3-9](l3-9-parallel.md)（節点の並列評価）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)

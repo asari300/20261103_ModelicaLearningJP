@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S167 最適化の新しいページの marimo ノート — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S167 最適化の新しいページの marimo ノート">
+
+<section class="slide" id="S01">
+  <span class="tag">S167 · 2026-12-17 · P6</span>
+  <h1>最適化の新しいページを、動かして学べるようにした</h1>
+  <p class="lead">S157・S160・S163 が足した 13 ページのうち 9 ページを、7 本の marimo ノートにした</p>
+  <div class="big">計算は <b>写さず呼ぶだけ</b>。既定の値は CSV と照合し、実ブラウザで <b>部品 50 個</b>を動かした</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S151 の型（スライド・解説・対話・数字の照合）で、新しいページのノートを足す</li>
+    <li>学習者が能動的に学ぶ形: 種・許容・差分の幅などを動かして、1 回の結果を一般の結論にしない</li>
+    <li>入口（索引・README・ページの「もっと深く」）から全ノートに届くようにする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>本数</td><td>7 本（L2-9 + L2-12、L1-15 + L3-11 は合わせる）</td><td>1 本が長くなりすぎず、CI の時間も増やしすぎない</td></tr>
+    <tr><td>部品</td><td><code>_dd_optimization_extra.py</code>（marimo を import しない）</td><td>core の試験で既定の値を CSV と照合できる</td></tr>
+    <tr><td>乱数</td><td><code>random()</code> だけ。既定の種はページと同じ</td><td>Python の版によらず CSV と一致。種を変えると動くことを見せる</td></tr>
+    <tr><td>重い計算</td><td>24 ブロックの MIP と 30 組の取り直しだけボタン</td><td>他は 1〜2 秒以内</td></tr>
+    <tr><td>見送り</td><td>L3-9・L3-10・L3-15・L1-14</td><td>機械依存・表だけ・依存が要る・重い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>ノートと部品の関係</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="7 本のノートが共有の部品を呼び、部品が既存の最適化モジュールと CSV を使う図">
+    <rect class="svg-box-accent" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">ノート 7 本</text>
+    <line class="svg-line" x1="230" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="136" text-anchor="middle">_dd_optimization_extra</text>
+    <line class="svg-line" x1="500" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">src/Python/optimization</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_marimo_dd_optimization_extra
+mise run marimo:check
+.venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_optimization_robust.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">7</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">50</span><span class="l">動かした部品</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">ブラウザの不具合（直した後）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">CSV と合わない行</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>ノートにしなかった 4 ページ（L3-9・L3-10・L3-15・L1-14）の扱いの判断</li>
+    <li><code>src/marimo/README.md</code> のブラウザ確認の本数の更新（S166 とのマージ後）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
