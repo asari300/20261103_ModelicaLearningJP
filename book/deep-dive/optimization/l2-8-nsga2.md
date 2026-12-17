@@ -88,7 +88,7 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - 動かして学ぶ: `src/marimo/dd_optimization_pareto.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
 - 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)、[L1-6](l1-6-global-methods.md)（差分進化）、[L2-6](l2-6-gp-bo.md)（評価が高いとき）
-- ライブラリの対応: [L3-6](l3-6-py-libs.md)（pymoo・Optuna の NSGA-II）
+- ライブラリの対応: [L3-6](l3-6-py-libs.md)（pymoo・Optuna の NSGA-II）、実行: [L3-15](l3-15-libs-run.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
@@ -99,4 +99,4 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - [641] [Zitzler・Thiele（1999）Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach（IEEE Transactions on Evolutionary Computation 3）](https://doi.org/10.1109/4235.797969)（確認日 2026-12-17。書誌だけ Crossref の API で確認。本文は読んでいない。ハイパーボリュームの出典として挙げた）。
 - [642] [pymoo 0.6.2 documentation: NSGA-II: Non-dominated Sorting Genetic Algorithm](https://pymoo.org/algorithms/moo/nsga2.html)（確認日 2026-12-17。HTML を `curl` で取得して読んだ。前線ごとの生き残り、混雑距離（端は無限大）、二者択一のトーナメント選択（順位、次に混雑距離）の記述を引いた）。
 - [643] [pymoo 0.6.1.3 `pymoo/algorithms/moo/nsga2.py`（GitHub）](https://raw.githubusercontent.com/anyoptimization/pymoo/0.6.1.3/pymoo/algorithms/moo/nsga2.py)（確認日 2026-12-17。ソースを `curl` で取得して読んだ。`SBX(eta=15, prob=0.9)`・`PM(eta=20)` の既定を引いた）。
-- 【未確認】[421]・[641] の本文。ハイパーボリュームの性質（単調性など）の一般的な証明。個体数・世代数を変えたときの面積。3 目的以上、離散・制約つきの問題。pymoo・Optuna の実行。
+- 【未確認】[421]・[641] の本文。ハイパーボリュームの性質（単調性など）の一般的な証明。個体数・世代数を変えたときの面積。3 目的以上、離散・制約つきの問題。3 目的以上でのライブラリの実行（2 目的は L3-15）。

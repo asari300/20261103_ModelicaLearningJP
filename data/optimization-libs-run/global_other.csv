@@ -1,0 +1,4 @@
+solver,dimension,trials,success_percent,se_percent,block_min_percent,block_max_percent,median_evaluations,min_evaluations,max_evaluations,own_success_percent,own_median_evaluations
+dual_annealing defaults,2,40,100.0,0.0,100.0,100.0,4086.5,4055,4160,,
+"shgo defaults, minimum at the centre of the box",2,1,100.0,,,,19,19,19,,
+"shgo defaults, minimum moved to (1.234, -0.777)",2,1,0.0,,,,33,33,33,,

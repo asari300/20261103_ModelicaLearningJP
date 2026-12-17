@@ -114,7 +114,7 @@ python3 src/Python/figures/fig_optimization_l2c.py
 python3 -m unittest tests/test_optimization_experiments_l2c.py
 ```
 
-試験は、更新式の事後分布が教科書どおりの計算と一致すること、EI の式が数値積分と一致すること、部屋が MPC の閉ループと一致すること、探索が予算を守って再現することを確かめます。Optuna の `GPSampler` [640] と、保守が止まった scikit-optimize [336] は、入れておらず実行していません。
+試験は、更新式の事後分布が教科書どおりの計算と一致すること、EI の式が数値積分と一致すること、部屋が MPC の閉ループと一致すること、探索が予算を守って再現することを確かめます。Optuna の `GPSampler` [640] は `torch` が無く未実行、scikit-optimize [336] は 4 種だけ実行しました（L3-15）。
 
 ## よくある誤り
 
@@ -129,7 +129,7 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - 前のページ: [L2-5 ベイズ推定と事後分布](l2-5-bayes.md)
 - 次のページ: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
 - 関連: [L1-10](l1-10-surrogate.md)（応答曲面）、[L1-6](l1-6-global-methods.md)（差分進化）、[L2-8](l2-8-nsga2.md)（多目的）
-- ライブラリの対応: [L3-6](l3-6-py-libs.md)
+- ライブラリの対応: [L3-6](l3-6-py-libs.md)、実行: [L3-15](l3-15-libs-run.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典
@@ -143,4 +143,4 @@ python3 -m unittest tests/test_optimization_experiments_l2c.py
 - [639] [Frazier（2018）A Tutorial on Bayesian Optimization（arXiv 1807.02811）](https://arxiv.org/abs/1807.02811)（確認日 2026-12-17。arXiv の要旨のページだけ取得。要旨が「best-suited for optimization over continuous domains of less than 20 dimensions」と書く。EI の式は本文を読まず、数値積分の試験で確かめた）。
 - [640] [Optuna 5.1.0 documentation: optuna.samplers.NSGAIISampler](https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.NSGAIISampler.html)（確認日 2026-12-17。HTML を `curl` で取得して読んだ。左の目次に `GPSampler` があることだけを、ここでは引いた）。
 - [336] [scikit-optimize（GitHub）](https://github.com/scikit-optimize/scikit-optimize)（確認日 2026-12-16。API の archived と最後の push だけを確認）。
-- 【未確認】[634]〜[639] の本文。ガウス過程回帰が基底関数が無限の線形ガウスと同じという説明の根拠。Optuna・scikit-optimize の実行。本書で選んだ 36 回・16 種より多い予算での順位。
+- 【未確認】[634]〜[639] の本文。ガウス過程回帰が基底関数が無限の線形ガウスと同じという説明の根拠。Optuna の `GPSampler` の実行（`torch` が無い）。本書で選んだ 36 回・16 種より多い予算での順位。

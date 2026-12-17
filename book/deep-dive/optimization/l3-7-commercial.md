@@ -108,7 +108,7 @@ python3 -m unittest tests/test_optimization_tools_tables.py   # 表の行と出�
 
 ## もっと深く
 
-- 関連: [L3-6 SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md)、[L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)、[ソルバーの L3-2](../solvers/l3-2-other-tools.md)（ソルバーの名前）
+- 関連: [L3-6 SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md)、[L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)、[ソルバーの L3-2](../solvers/l3-2-other-tools.md)（ソルバーの名前）、[L3-10](l3-10-commercial-more.md)（Amesim・MapleSim の追加分）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

@@ -1,0 +1,8 @@
+design,designs,strata_hit_of_16_mean,strata_hit_min,centered_discrepancy_mean
+"own latin_hypercube(16, 2, rng)",100,16.00,16,0.0034
+own random_design (plain random numbers),100,10.25,8,0.0244
+scipy qmc.LatinHypercube(d=2),100,16.00,16,0.0033
+"scipy qmc.LatinHypercube(d=2, optimization=""random-cd"")",100,16.00,16,0.0019
+"pydoe lhs(2, samples=16)",100,16.00,16,0.0034
+"pydoe lhs(2, samples=16, criterion=""maximin"")",100,16.00,16,0.0031
+"SALib sample.latin(problem, 16)",100,16.00,16,0.0034
