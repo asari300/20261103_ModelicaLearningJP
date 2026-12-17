@@ -79,3 +79,4 @@
 | [S162-notebook-appendix](2026-12-17-S162-notebook-appendix.md) | `book/appendix/notebooks/` の 4 ページ | 読点を外した 27 か所（lint のみ。diff の検査は未実行） |
 | [S157-optimization-extra-a](2026-12-17-S157-optimization-extra-a.md) | `book/deep-dive/optimization/` の新しい 6 ページ（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11） | 短い主題のあとの読点 27 か所を外した（意味・数字は同じ） |
 | [S160-optimization-extra-b](2026-12-17-S160-optimization-extra-b.md) | `book/deep-dive/optimization/` の新しい 6 ページ（L2-12・L2-13・L1-14・L1-15・L3-10・L3-11） | 短い主題のあとの読点 39 か所を外し、抽象比喩 1 か所を直した（意味・数字は同じ） |
+| [S165-optimization-new-pages-audit](2026-12-17-S165-optimization-new-pages-audit.md) | この監査が足した・書き換えた文（`book/deep-dive/optimization/` の 15 ページと用語集） | この監査が書いた文の短い主題のあとの読点 6 か所を外した（意味・数字は同じ） |

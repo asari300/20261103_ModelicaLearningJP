@@ -57,7 +57,7 @@ OpenModelica 1.27.2 は、手元で、6 通りのパラメータの書き方を 
 | fixed = false (initial equation) | calculatedParameter | fixed |
 | Integer parameter | parameter | fixed |
 
-どれも `fixed` でした。`Evaluate = false` を付けても変わりません。ソース（v1.27.2）では、`SimCodeUtil.mo` が変数の variability を決める所に `// TODO SimCodeVar.TUNABLE()` と書かれ [839]、テンプレート `CodegenFMUCommon.tpl` には `tunable` を出力する分岐があるが [840]、`getVariability2` に `TUNABLE` が渡されない形でした。FMI 3.0 は、`buildModelFMU(version="3.0")` に `Error: Unknown FMU version 3.0. Only version 1.0 & 2.0 are supported.` と返し、書き出せませんでした。したがって、OpenModelica で `tunable` を持つ FMU を作ることも、FMI 3.0 の随伴微分を提供する FMU を作ることも、この版ではできません。パラメータを変えて繰り返し動かすなら、L3-1 の `-override` か、パラメータを入力に出す形になります。
+どれも `fixed` でした。`Evaluate = false` を付けても変わりません。ソース（v1.27.2）では、`SimCodeUtil.mo` が変数の variability を決める所に `// TODO SimCodeVar.TUNABLE()` と書かれ [839]、テンプレート `CodegenFMUCommon.tpl` には `tunable` を出力する分岐があるが [840]、`getVariability2` に `TUNABLE` が渡されない形でした。FMI 3.0 は、`buildModelFMU(version="3.0")` に `Error: Unknown FMU version 3.0. Only version 1.0 & 2.0 are supported.` と返し、書き出せませんでした。したがって、OpenModelica で `tunable` を持つ FMU を作ることも、FMI 3.0 の随伴微分を提供する FMU を作ることも、この版では上の書き方と呼び方の範囲ではできませんでした。パラメータを変えて繰り返し動かすなら、L3-1 の `-override` か、パラメータを入力に出す形になります。
 
 ## まだ扱っていません
 
