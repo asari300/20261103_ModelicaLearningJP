@@ -1,0 +1,9 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "date": "2026-12-17",
+  "command": "python3 src/Modelica/optimization-experiments/refresh_optimization_extra_b.py",
+  "models": "src/Modelica/optimization-experiments/ExtraExperiments.mo (ExtraExperiments.Flat, Passed, Inner, Thermostat, TunableProbe)",
+  "flags": "--calculateSensitivities; -s=ida -idaSensitivity -tolerance=1e-10",
+  "not_run": "no FMU was executed (omc only writes modelDescription.xml here); no FMI 3.0 FMU exists in this run",
+  "timing": "wall times are not stored"
+}

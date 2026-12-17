@@ -11532,6 +11532,506 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": 832,
+      "title": "Siemens Simcenter Amesim 製品ページ（解析と最適化の道具、設計空間の探索。算法の名前はない。掘り下げ最適化 L3-10）",
+      "url": "https://www.siemens.com/en-us/products/simcenter/systems-simulation/amesim/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ。版の表示なし。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。性能の最適化と設計空間の探索を機能に挙げ、算法の名前は書かない。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 833,
+      "title": "Siemens ブログ Discover the design exploration tools of Simcenter Amesim（2016-10-11。実験計画・NLPQL か遺伝的アルゴリズム・Monte Carlo。LMS Imagine.Lab 15 の時点。掘り下げ最適化 L3-10）",
+      "url": "https://blogs.sw.siemens.com/simcenter/discover-the-design-exploration-tools-of-simcenter-amesim/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元の記事を保存して読んだ。2016 年の記事。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。実験計画、NLPQL か遺伝的アルゴリズムによる最適化、Monte Carlo によるロバスト性の評価を挙げる。2016 年の版の記述で、今の機能の一覧ではない。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 834,
+      "title": "Maplesoft MapleSim How to Analyze & Optimize（Maple の数学の道具で同調質量ダンパの最適な値を求める例。掘り下げ最適化 L3-10）",
+      "url": "https://de.maplesoft.com/products/maplesim/demo/player/ResourceCenter/AnalyzeOptimize.aspx",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。同調質量ダンパの最適な値を Maple の数学の道具で求める。MapleSim 自身の最適化の機能名は書かない。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 835,
+      "title": "Maplesoft MapleSim モデルギャラリー Model Fitting（Maple の最適化の道具で当てはめ。掘り下げ最適化 L3-10）",
+      "url": "https://cn.maplesoft.com/products/maplesim/gallery/fitted_model.aspx",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。測定値から Maple の最適化の道具で最良のパラメータを求める例。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 836,
+      "title": "Maple のヘルプ Optimization パッケージ（線形・二次・非線形の計画と最小二乗、`LPSolve` は整数計画を受け付ける。Maple の手引きで MapleSim のものではない。掘り下げ最適化 L3-10）",
+      "url": "https://www.maplesoft.com/support/help/Maple/view.aspx?path=Optimization",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ。`Optimization/Methods` は 410 で取れなかった。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。Maple の Optimization パッケージの手引き。MapleSim のモデルに使えるかは書いていない。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 837,
+      "title": "Dassault Systemes Dymola Latest Release（2025x Refresh 1 の最適化の画面とライセンス、2026x の随伴微分、設定の保存。掘り下げ最適化 L3-10）",
+      "url": "https://www.3ds.com/products/catia/dymola/latest-release",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ（HTML を文字に直した）。最適化専用の URL は 404。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。最適化の画面の改良、標準の版では 3 パラメータまで、2026x で ODE の随伴微分を解析的に作り `fmi3GetAdjointDerivative` を効率よくする、設定の保存。ページの記述で手元の確認ではない。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 838,
+      "title": "DLR SCIL Optimization ライブラリの紹介（連続・離散のパラメータ、複数の運転点、最適制御、並列。販売元は LTX と Dassault Systemes。開発元のページ。掘り下げ最適化 L3-10）",
+      "url": "https://scil.dlr.de/simulationsbibliotheken/kommerziell-verfuegbar/optimization/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のページを保存して読んだ。開発元のページで、Dymola の公式の手引きではない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-10 が引く。DLR Optimization ライブラリの機能の紹介と入手先。（S160）",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 839,
+      "title": "OpenModelica v1.27.2 `SimCodeUtil.mo`（GitHub。variability を決める所の `// TODO SimCodeVar.TUNABLE()`。掘り下げ最適化 L3-11）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/SimCode/SimCodeUtil.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`TUNABLE` と variability を決める関数の周りだけ読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-11 が引く。パラメータの variability を決める所に `// TODO SimCodeVar.TUNABLE()` がある（10266 行目）。（S160）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 840,
+      "title": "OpenModelica v1.27.2 `CodegenFMUCommon.tpl`（GitHub。`variability` を出力する関数に `tunable` の分岐。掘り下げ最適化 L3-11）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMUCommon.tpl",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`variability` を出力する関数の周りだけ読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-11 が引く。`getVariability2` に `tunable` を出力する分岐がある（546 行目）が、`SimCodeUtil.mo` はそれを渡さない形に読めた。（S160）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 841,
+      "title": "Reference FMUs v0.0.42 `Feedthrough/model.c`（GitHub。`Float64_tunable_parameter` の設定の条件。読んだだけで実行していない。掘り下げ最適化 L3-11）",
+      "url": "https://raw.githubusercontent.com/modelica/Reference-FMUs/v0.0.42/Feedthrough/model.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`Float64_tunable_parameter` の周りだけ読んだ。FMU は実行していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-11 が引く。モデル交換では、インスタンス化直後・初期化・イベントモードの外では設定できないというエラーを返す。（S160）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 842,
+      "title": "Reference FMUs v0.0.42 `VanDerPol/model.c`（GitHub。`getPartialDerivative` に偏微分の式。読んだだけで実行していない。掘り下げ最適化 L3-11）",
+      "url": "https://raw.githubusercontent.com/modelica/Reference-FMUs/v0.0.42/VanDerPol/model.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`getPartialDerivative` の周りだけ読んだ。FMU は実行していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-11 が引く。偏微分の式を手で書いた関数がある。（S160）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 843,
+      "title": "Baydin ほか（2018）Automatic differentiation in machine learning: a survey（arXiv 1502.05767 v4。概要ページのみ。掘り下げ最適化 L3-11）",
+      "url": "https://arxiv.org/abs/1502.05767",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "概要ページが 200 を返すことと題名・著者・版の日付だけ確認した。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "自動微分の総説として挙げる（L3-11）。内容は引いていない。（S160）",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 844,
+      "title": "FMI 3.0.2 Co-Simulation API（4_2_co-simulation_api.adoc。`tunable` のパラメータの設定。掘り下げ最適化 L3-11）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`tunable` に触れた行だけ読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-11 が引く。Co-Simulation で `tunable` のパラメータを設定する手順に触れる行。（S160）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 845,
+      "title": "Land・Doig（1960）An Automatic Method of Solving Discrete Programming Problems（Econometrica 28。書誌のみ。掘り下げ最適化 L2-12）",
+      "url": "https://doi.org/10.2307/1910129",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "分枝限定法の出どころとして挙げる（L2-12）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 846,
+      "title": "Belotti ほか（2013）Mixed-integer nonlinear optimization（Acta Numerica 22。書誌のみ。掘り下げ最適化 L2-12）",
+      "url": "https://doi.org/10.1017/S0962492913000032",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "非線形を含む混合整数最適化の総説として挙げる（L2-12）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 847,
+      "title": "Wolsey（2020）Integer Programming、第 2 版（Wiley。書誌のみ。掘り下げ最適化 L2-12）",
+      "url": "https://doi.org/10.1002/9781119606475",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "整数計画の教科書として挙げる（L2-12）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 848,
+      "title": "Kalman（1960）A New Approach to Linear Filtering and Prediction Problems（Journal of Basic Engineering 82。書誌のみ。掘り下げ最適化 L2-13）",
+      "url": "https://doi.org/10.1115/1.3662552",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "カルマンフィルタの出どころとして挙げる（L2-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 849,
+      "title": "Rao・Rawlings・Mayne（2003）Constrained state estimation for nonlinear discrete-time systems: stability and moving horizon approximations（IEEE Transactions on Automatic Control 48。書誌のみ。掘り下げ最適化 L2-13）",
+      "url": "https://doi.org/10.1109/TAC.2002.808470",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "移動区間推定と到着コストの出どころとして挙げる（L2-13）。内容は引いていない。カルマンフィルタとの一致は自作の実験で確かめた。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 850,
+      "title": "Simon（2006）Optimal State Estimation（Wiley。書誌のみ。掘り下げ最適化 L2-13）",
+      "url": "https://doi.org/10.1002/0470045345",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "カルマンフィルタと拡張カルマンフィルタの教科書として挙げる（L2-13）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 851,
+      "title": "Peherstorfer・Willcox・Gunzburger（2018）Survey of Multifidelity Methods in Uncertainty Propagation, Inference, and Optimization（SIAM Review 60。書誌のみ。掘り下げ最適化 L1-14）",
+      "url": "https://doi.org/10.1137/16M1082469",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "多忠実度の総説として挙げる（L1-14）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 852,
+      "title": "Sutton・Barto Reinforcement Learning: An Introduction 第 2 版（著者のページ。ページの存在のみ。掘り下げ最適化 L1-14）",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "著者のページが 200 を返すことだけ確認した。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "強化学習の教科書として挙げる（L1-14）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 853,
+      "title": "Watkins・Dayan（1992）Q-learning（Machine Learning 8。書誌のみ。掘り下げ最適化 L1-14）",
+      "url": "https://doi.org/10.1007/BF00992698",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Q 学習の出どころとして挙げる（L1-14）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 854,
+      "title": "Wang・Hong（2020）Reinforcement learning for building controls: The opportunities and challenges（Applied Energy 269。書誌のみ。掘り下げ最適化 L1-14）",
+      "url": "https://doi.org/10.1016/j.apenergy.2020.115036",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "建物制御への強化学習の総説として挙げる（L1-14）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 855,
+      "title": "Moré・Wild（2011）Estimating Computational Noise（SIAM Journal on Scientific Computing 33。書誌のみ。掘り下げ最適化 L1-15）",
+      "url": "https://doi.org/10.1137/100786125",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "計算の雑音の推定として挙げる（L1-15）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 856,
+      "title": "Wetter・Wright（2004）A comparison of deterministic and probabilistic optimization algorithms for nonsmooth simulation-based optimization（Building and Environment 39。書誌のみ。掘り下げ最適化 L1-15）",
+      "url": "https://doi.org/10.1016/j.buildenv.2004.01.022",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API が解決した）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "建物シミュレーションの滑らかでない最適化の比較として挙げる（L1-15）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": 900,
       "title": "pip documentation: Secure installs",
       "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",

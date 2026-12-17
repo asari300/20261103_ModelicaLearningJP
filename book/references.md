@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 319 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 32 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 189 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 326 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 37 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 546 | 27 |
+| 合計 | | 571 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 544 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 569 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -737,7 +737,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 ### 掘り下げ資料で足した出典（最適化 L2-9〜L2-11・L1-12・L1-13・L3-9、S157）
 
 `book/deep-dive/optimization/` の L2-9・L1-12・L1-13・L3-9・L2-10・L2-11 が引く（[394]・[531]・[341]・[711]・[713] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。SciPy のソースは v1.18.1 のタグを `curl -sL` で取得して読んだ（`本文`）。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API で解決を確かめた書誌だけで、本文は読んでいない（`要旨`）。
-- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [820]〜[859] のうち [832]〜[859]（S157 は [820]〜[831] を使った。残りは次のセッション S160 が使う予定）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [820]〜[859] は、[820]〜[831] を S157 が、[832]〜[856] を S160 が使った（[857]〜[859] は使っていない。S160 の節）。
 [820] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_slsqp_py.py — SciPy v1.18.1 `optimize/_slsqp_py.py`（GitHub）（SLSQP の `ftol`（既定 1e-6）が、ラグランジュ関数の勾配と違反の絶対和などの確認に使われるという記述。掘り下げ最適化 L2-9） 〔本文、2026-12-17〕
 [821] https://doi.org/10.1093/biomet/37.3-4.409 — Durbin・Watson（1950）Testing for serial correlation in least squares regression. I（Biometrika 37。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
 [822] https://doi.org/10.1093/biomet/65.2.297 — Ljung・Box（1978）On a measure of lack of fit in time series models（Biometrika 65。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
@@ -750,6 +750,38 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [829] https://doi.org/10.1287/moor.23.4.769 — Ben-Tal・Nemirovski（1998）Robust Convex Optimization（Mathematics of Operations Research 23。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
 [830] https://doi.org/10.1287/opre.1030.0065 — Bertsimas・Sim（2004）The Price of Robustness（Operations Research 52。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
 [831] https://doi.org/10.1137/S1052623499363220 — Kleywegt・Shapiro・Homem-de-Mello（2002）The Sample Average Approximation Method for Stochastic Discrete Optimization（SIAM Journal on Optimization 12。書誌のみ。掘り下げ最適化 L2-11） 〔要旨、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L2-12・L2-13・L1-14・L1-15・L3-10・L3-11、S160）
+
+`book/deep-dive/optimization/` の L2-12・L2-13・L1-14・L1-15・L3-10・L3-11 が引く（[500]・[572]・[660]・[661] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。商用ツールと OpenModelica・Reference FMUs のソースは `curl -sL` で取得して読んだ（`本文`・`一部`）。論文・教科書は書誌だけ確かめた（`要旨`）。SimulationX の公式ページは 403 で取れず、番号を振っていない。
+
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [832]〜[859] のうち、[857]〜[859] は使わなかった。
+
+[832] https://www.siemens.com/en-us/products/simcenter/systems-simulation/amesim/ — Siemens Simcenter Amesim 製品ページ（解析と最適化の道具、設計空間の探索。算法の名前はない。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[833] https://blogs.sw.siemens.com/simcenter/discover-the-design-exploration-tools-of-simcenter-amesim/ — Siemens ブログ Discover the design exploration tools of Simcenter Amesim（2016-10-11。実験計画・NLPQL か遺伝的アルゴリズム・Monte Carlo。LMS Imagine.Lab 15 の時点。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[834] https://de.maplesoft.com/products/maplesim/demo/player/ResourceCenter/AnalyzeOptimize.aspx — Maplesoft MapleSim How to Analyze & Optimize（Maple の数学の道具で同調質量ダンパの最適な値を求める例。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[835] https://cn.maplesoft.com/products/maplesim/gallery/fitted_model.aspx — Maplesoft MapleSim モデルギャラリー Model Fitting（Maple の最適化の道具で当てはめ。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[836] https://www.maplesoft.com/support/help/Maple/view.aspx?path=Optimization — Maple のヘルプ Optimization パッケージ（線形・二次・非線形の計画と最小二乗、`LPSolve` は整数計画を受け付ける。Maple の手引きで MapleSim のものではない。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[837] https://www.3ds.com/products/catia/dymola/latest-release — Dassault Systemes Dymola Latest Release（2025x Refresh 1 の最適化の画面とライセンス、2026x の随伴微分、設定の保存。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[838] https://scil.dlr.de/simulationsbibliotheken/kommerziell-verfuegbar/optimization/ — DLR SCIL Optimization ライブラリの紹介（連続・離散のパラメータ、複数の運転点、最適制御、並列。販売元は LTX と Dassault Systemes。開発元のページ。掘り下げ最適化 L3-10） 〔本文、2026-12-17〕
+[839] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/SimCode/SimCodeUtil.mo — OpenModelica v1.27.2 `SimCodeUtil.mo`（GitHub。variability を決める所の `// TODO SimCodeVar.TUNABLE()`。掘り下げ最適化 L3-11） 〔一部、2026-12-17〕
+[840] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/Template/CodegenFMUCommon.tpl — OpenModelica v1.27.2 `CodegenFMUCommon.tpl`（GitHub。`variability` を出力する関数に `tunable` の分岐。掘り下げ最適化 L3-11） 〔一部、2026-12-17〕
+[841] https://raw.githubusercontent.com/modelica/Reference-FMUs/v0.0.42/Feedthrough/model.c — Reference FMUs v0.0.42 `Feedthrough/model.c`（GitHub。`Float64_tunable_parameter` の設定の条件。読んだだけで実行していない。掘り下げ最適化 L3-11） 〔一部、2026-12-17〕
+[842] https://raw.githubusercontent.com/modelica/Reference-FMUs/v0.0.42/VanDerPol/model.c — Reference FMUs v0.0.42 `VanDerPol/model.c`（GitHub。`getPartialDerivative` に偏微分の式。読んだだけで実行していない。掘り下げ最適化 L3-11） 〔一部、2026-12-17〕
+[843] https://arxiv.org/abs/1502.05767 — Baydin ほか（2018）Automatic differentiation in machine learning: a survey（arXiv 1502.05767 v4。概要ページのみ。掘り下げ最適化 L3-11） 〔要旨、2026-12-17〕
+[844] https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_2_co-simulation_api.adoc — FMI 3.0.2 Co-Simulation API（4_2_co-simulation_api.adoc。`tunable` のパラメータの設定。掘り下げ最適化 L3-11） 〔一部、2026-12-17〕
+[845] https://doi.org/10.2307/1910129 — Land・Doig（1960）An Automatic Method of Solving Discrete Programming Problems（Econometrica 28。書誌のみ。掘り下げ最適化 L2-12） 〔要旨、2026-12-17〕
+[846] https://doi.org/10.1017/S0962492913000032 — Belotti ほか（2013）Mixed-integer nonlinear optimization（Acta Numerica 22。書誌のみ。掘り下げ最適化 L2-12） 〔要旨、2026-12-17〕
+[847] https://doi.org/10.1002/9781119606475 — Wolsey（2020）Integer Programming、第 2 版（Wiley。書誌のみ。掘り下げ最適化 L2-12） 〔要旨、2026-12-17〕
+[848] https://doi.org/10.1115/1.3662552 — Kalman（1960）A New Approach to Linear Filtering and Prediction Problems（Journal of Basic Engineering 82。書誌のみ。掘り下げ最適化 L2-13） 〔要旨、2026-12-17〕
+[849] https://doi.org/10.1109/TAC.2002.808470 — Rao・Rawlings・Mayne（2003）Constrained state estimation for nonlinear discrete-time systems: stability and moving horizon approximations（IEEE Transactions on Automatic Control 48。書誌のみ。掘り下げ最適化 L2-13） 〔要旨、2026-12-17〕
+[850] https://doi.org/10.1002/0470045345 — Simon（2006）Optimal State Estimation（Wiley。書誌のみ。掘り下げ最適化 L2-13） 〔要旨、2026-12-17〕
+[851] https://doi.org/10.1137/16M1082469 — Peherstorfer・Willcox・Gunzburger（2018）Survey of Multifidelity Methods in Uncertainty Propagation, Inference, and Optimization（SIAM Review 60。書誌のみ。掘り下げ最適化 L1-14） 〔要旨、2026-12-17〕
+[852] http://incompleteideas.net/book/the-book-2nd.html — Sutton・Barto Reinforcement Learning: An Introduction 第 2 版（著者のページ。ページの存在のみ。掘り下げ最適化 L1-14） 〔要旨、2026-12-17〕
+[853] https://doi.org/10.1007/BF00992698 — Watkins・Dayan（1992）Q-learning（Machine Learning 8。書誌のみ。掘り下げ最適化 L1-14） 〔要旨、2026-12-17〕
+[854] https://doi.org/10.1016/j.apenergy.2020.115036 — Wang・Hong（2020）Reinforcement learning for building controls: The opportunities and challenges（Applied Energy 269。書誌のみ。掘り下げ最適化 L1-14） 〔要旨、2026-12-17〕
+[855] https://doi.org/10.1137/100786125 — Moré・Wild（2011）Estimating Computational Noise（SIAM Journal on Scientific Computing 33。書誌のみ。掘り下げ最適化 L1-15） 〔要旨、2026-12-17〕
+[856] https://doi.org/10.1016/j.buildenv.2004.01.022 — Wetter・Wright（2004）A comparison of deterministic and probabilistic optimization algorithms for nonsmooth simulation-based optimization（Building and Environment 39。書誌のみ。掘り下げ最適化 L1-15） 〔要旨、2026-12-17〕
 
 ### 掘り下げ資料で足した出典（最適化 L3-6・L3-15、S163）
 

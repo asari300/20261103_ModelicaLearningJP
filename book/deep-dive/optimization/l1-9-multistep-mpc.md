@@ -99,6 +99,7 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - 関連: [L1-7](l1-7-pareto-front.md)（重み `w` を設計変数にする）、[L1-5](l1-5-gradient-methods.md)
 - 次の段: [L2-2 KKT 条件と逐次二次計画法・内点法](l2-2-kkt-sqp-interior-point.md)（入力の上限の乗数）
 - 次の段: [L2-7 単一射撃・多重射撃・直接選点法](l2-7-shooting.md)
+- 続き: [L2-12](l2-12-mixed-integer.md)（入切を整数にする）、[L1-14](l1-14-multifidelity-rl.md)（強化学習との関係）
 - 実行して確かめた: [L3-4 OpenModelica の動的最適化](l3-4-omc-optimize.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 

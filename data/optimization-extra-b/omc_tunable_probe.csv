@@ -1,0 +1,7 @@
+written as,name,causality,variability
+parameter C = 1000,C,parameter,fixed
+parameter G = 10,G,parameter,fixed
+annotation(Evaluate = false),Gx,parameter,fixed
+G2 = 2*G (depends on a parameter),G2,calculatedParameter,fixed
+fixed = false (initial equation),Gy,calculatedParameter,fixed
+Integer parameter,n,parameter,fixed
