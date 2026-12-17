@@ -85,13 +85,13 @@ OpenModelica 1.27.2 で、1 状態や 2 状態の小さなモデルを build し
 | 30 | 収束せず | 7 回 | 50 回 | 115 回 |
 | 収束した開始値（13 個中） | 1 | 13 | 13 | 13 |
 
-開始値は -30 から 30 まで 5 刻みの 13 個です。素の Newton は、根のすぐ近くの 5 だけで収束しました。減衰つきは、歩を半分にしながら `|残差|` が減る長さまで縮めます。13 個すべてが 10 回以内で収束しました。ホモトピーは、利得 `G` を 0.1 から 50 まで等比で 10 歩・30 歩に分け、前の解から次を解きます。仕様の `homotopy(actual, simplified)` は、解く途中で `λ*actual + (1-λ)*simplified`（`λ` は 0 から 1）を返してよい演算子です [782]。ホモトピーも 13 個すべてで収束しましたが、反復は 48〜115 回で、10 歩のときで減衰つきの 4.9〜12 倍かかりました。ホモトピーが減衰つきより得になる問題は、ここでは作っていません。
+開始値は -30 から 30 まで 5 刻みの 13 個です。素の Newton は、根のすぐ近くの 5 だけで収束しました。減衰つきは、歩を半分にしながら `|残差|` が減る長さまで縮めます。13 個すべてが 10 回以内で収束しました。ホモトピーは、利得 `G` を 0.1 から 50 まで等比で 10 歩・30 歩に分け、前の解から次を解きます。仕様の `homotopy(actual, simplified)` は、解く途中で `λ*actual + (1-λ)*simplified`（`λ` は 0 から 1）を返してよい演算子です [782]。ホモトピーも 13 個すべてで収束しましたが、反復は 48〜115 回で、10 歩のときで減衰つきの 4.9〜12 倍かかりました。減衰つきより得になる問題は作っていません。
 
-OpenModelica では、`-iim`（初期化の方法。既定 `symbolic`）、`-ils`（ホモトピーの歩数。既定 3）、`-nls=homotopy`（減衰 Newton が失敗したら不動点法と Newton のホモトピーを試す）があります [310]。コンパイル時の `--homotopyApproach` の既定は `equidistantGlobal` です [322]。上の `Heater` は、`-nls` を `newton`（試作の実装）にしても、開始値が -30 や 30 でも、12 通りすべて「ホモトピーなしで」初期化できました。理由は調べていません【未確認】。
+OpenModelica では、`-iim`（初期化の方法。既定 `symbolic`）、`-ils`（ホモトピーの歩数。既定 3）、`-nls=homotopy`（減衰 Newton が失敗したら不動点法と Newton のホモトピーを試す）があります [310]。コンパイル時の `--homotopyApproach` の既定は `equidistantGlobal` です [322]。上の `Heater` は、`-nls=newton`（試作の実装）でも、開始値が -30 や 30 でも、12 通りすべて「ホモトピーなしで」初期化できました。ログ（`LOG_NLS`）では、omc の Newton は減衰つき（歩を縮める）です。既定の `mixed` は、開始値 0 で Newton が 101 回で収束せず、Hybrd に切り替えて解きました。-30 と 30 は Newton のままで 11 回と 33 回です。上の素の Newton とは別物で、結果はこの 1 問です（`omc_init_nls.csv`）。
 
 ## 数値例（この教材で実行したもの）
 
-表の 1 つ目から 3 つ目（数え方・DAE の最初の 1 歩・開始値）は、Python の標準ライブラリだけの実験です（手元で実行、Python 3.14.7）。実装は [`init_cons.py`](../../../src/Python/solvers/init_cons.py)、結果は [`init_basin.csv`](../../../data/solver-extra-a/init_basin.csv)、[`init_first_step.csv`](../../../data/solver-extra-a/init_first_step.csv) です。OpenModelica の表は、1.27.2 で実行した結果（手元、CI ではない）で、モデルは [`InitExperiments.mo`](../../../src/Modelica/solver-experiments/InitExperiments.mo)、結果は [`omc_init.csv`](../../../data/solver-extra-a/omc_init.csv)、再実行は `refresh_solver_extra_a.py` です。
+表の 1 つ目から 3 つ目（数え方・DAE の最初の 1 歩・開始値）は、Python の標準ライブラリだけの実験です（手元で実行、Python 3.14.7）。実装は [`init_cons.py`](../../../src/Python/solvers/init_cons.py)、結果は [`init_basin.csv`](../../../data/solver-extra-a/init_basin.csv)、[`init_first_step.csv`](../../../data/solver-extra-a/init_first_step.csv) です。OpenModelica の表は、1.27.2 で実行した結果（手元、CI ではない）で、モデルは [`InitExperiments.mo`](../../../src/Modelica/solver-experiments/InitExperiments.mo)、結果は [`omc_init.csv`](../../../data/solver-extra-a/omc_init.csv)、非線形系のログは [`omc_init_nls.csv`](../../../data/solver-extra-a/omc_init_nls.csv)、再実行は `refresh_solver_extra_a.py` です。
 
 ```bash
 python3 src/Python/figures/fig_solver_extra_a.py
@@ -111,7 +111,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_a.py   # omc が要
 - 前のページ: [L1-8 ソルバーの選び方（早見）](l1-8-choosing.md)
 - [L2-6 DAE の数学](l2-6-dae-math.md)（index と整合な初期値）、[L2-5 陰解法の中身](l2-5-implicit-newton.md)（Newton 法）
 - ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)
-- 実行体が出す初期化のログの読み方（`-lv=LOG_INIT` ほか）と、`-iim=none` の動作は、まだ扱っていません。
+- `-lv=LOG_INIT` ほかのログの詳しい読み方と、`-iim=none` の動作は、まだ扱っていません。
 
 ## 出典
 
@@ -122,4 +122,4 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_a.py   # omc が要
 - [360] [SUNDIALS v7.9.0: IDA Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst)（確認日 2026-12-17。整合な初期条件の計算の対象と方法。本文を取得）。
 - [780] [SUNDIALS v7.9.0: IDA Usage（`Usage/index.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Usage/index.rst)（確認日 2026-12-17。`IDACalcIC` の 2 つの方式。本文を取得）。
 - [782] [Modelica 仕様 3.6: Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-17。`homotopy` 演算子。本文を取得）。
-- 【未確認】omc が素の Newton の失敗する問題を解いた理由（減衰・尺度・初期化の前処理）。`Heater` 以外の非線形の初期化での omc の挙動。Pantelides の算法と整合な初期値の関係（[L2-6](l2-6-dae-math.md) の範囲）。
+- 【未確認】`Heater` 以外の非線形の初期化での omc の挙動。omc の Newton の減衰の細部（ログの `lambda` の更新則。ソースは読んでいない）。Pantelides の算法と整合な初期値の関係（[L2-6](l2-6-dae-math.md)）。
