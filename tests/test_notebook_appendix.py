@@ -22,7 +22,7 @@ APPX = ROOT / 'book/appendix/notebooks'
 PAGES = ('index.md', 'omnotebook.md', 'jupyter.md', 'marimo.md')
 NOTEBOOKS = sorted(nc.JUPYTER_DIR.glob('*.ipynb'))
 FENCE = re.compile(r'^```.*?^```\n?', re.M | re.S)
-LEAK = re.compile(r'/home/|/Users/|/root/|/var/tmp|\\.git-worktree|[A-Z]:\\\\Users')
+LEAK = re.compile(r'/home/|/Users/|/root/|/var/tmp|\.git-worktree|[A-Z]:\\+Users')
 REF_LINE = re.compile(r'^- \[(\d+)\] \[[^\]]+\]\((https?://[^)\s]+)\)', re.M)
 
 
