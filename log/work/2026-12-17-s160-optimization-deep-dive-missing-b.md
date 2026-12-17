@@ -65,4 +65,4 @@ S149 の監査（`doc/audit/2026-12-17-optimization-deep-dive.md`）が挙げた
 - FMI 3.0 の随伴微分・`tunable` の FMU の実行、商用ツールの実行は未実行。SimulationX は 403 で未取得。
 - omc の実行（`refresh_optimization_extra_b.py`）は手元だけで、CI には入れていない。
 - 所有者の判断を待つ事項は解説書の「次回」に 1 件 1 行で書いた。
-- CI（GitHub Actions）の結果: 【親が記入】
+- CI（GitHub Actions）の結果: S160 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
