@@ -133,6 +133,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_feasible_integer.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L2-2](l2-2-kkt-sqp-interior-point.md)（KKT 条件・乗数）、[L1-4](l1-4-search-methods.md)（スケーリング）
 - 関連: [L1-12](l1-12-stop-scale-start.md)（停止基準と単位）、[L2-11](l2-11-uncertain-opt.md)（確率制約）、[L3-4](l3-4-omc-optimize.md)（Ipopt の実行）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)

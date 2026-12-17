@@ -67,11 +67,11 @@ def intervals(ts, g, c, sse):
     return sd_lng, sd_lnc
 
 
-def study(lag, n=N_SEEDS):
-    """n noise realisations: fit, residual diagnostics, interval coverage of the plant's G and C, and the flag of the usual checks."""
+def study(lag, n=N_SEEDS, seed0=SEED0):
+    """n noise realisations (seeds seed0 .. seed0 + n - 1; the default is the page's): fit, residual diagnostics, interval coverage of the plant's G and C, and the flag of the usual checks."""
     rows = []
     for k in range(n):
-        ts, y = measure(lag, SEED0 + k)
+        ts, y = measure(lag, seed0 + k)
         g, c, sse = fit(ts, y)
         diag = diagnostics(residuals(ts, y, g, c))
         sg, sc = intervals(ts, g, c, sse)

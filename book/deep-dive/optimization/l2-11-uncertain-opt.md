@@ -93,6 +93,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_robust.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-8](l1-8-monte-carlo.md)（不確かさの伝播）、[L1-9](l1-9-multistep-mpc.md)（MPC は毎回解き直す）
 - 関連: [L2-9](l2-9-constraints.md)（制約と乗数）、[L1-7](l1-7-pareto-front.md)（重み λ と費用）、[L3-9](l3-9-parallel.md)（重い評価の並列）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)

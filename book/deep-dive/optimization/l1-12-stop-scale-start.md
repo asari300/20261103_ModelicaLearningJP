@@ -94,6 +94,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_stop_start.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-5 勾配を使う最適化](l1-5-gradient-methods.md)（勾配の精度と許容）、[L1-6 大域的な方法](l1-6-global-methods.md)（多スタート）
 - 関連: [L2-9](l2-9-constraints.md)（制約の単位）、[L1-13](l1-13-validate-fit.md)（着いた解の妥当性）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)

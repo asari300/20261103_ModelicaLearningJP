@@ -77,6 +77,23 @@ L3 の omc・Rumoca・FMPy が要る実験（L3-1・L3-4・L3-5・L3-6 の ME �
 
 外した候補は無い（7 本とも、既定の値の実行が 0.9〜2.6 秒）。NSGA-II の再計算（約 25 秒）・Sobol 指数・ベイズ最適化・OpenModelica の実験は、重いか実行体が要るのでノートにしない。起動は下の「開き方」と同じ（`.venv-marimo/bin/marimo edit src/marimo/dd_optimization_search.py`）。
 
+### 新しいページ（L1-12・L1-13・L1-15・L2-9〜L2-13・L3-11）のノート（S167）
+
+S157・S160・S163 が足したページのうち、動かして学ぶ価値が高い 9 ページを 7 本のノートにした。型と決まり（計算は `src/Python/optimization/` を呼ぶだけ、依存を足さない、図は `svgplot`、サイトに載せない、重い計算はボタンの後ろ）は上の 7 本と同じで、共有の部品は `_dd_optimization_extra.py`、既定の値と CSV（`data/optimization-extra-a/`・`-extra-b/`）の照合は `tests/test_marimo_dd_optimization_extra.py`（core）が見る。これらの計算は `random()` だけを使う（`shuffle`・`choice`・`sample`・`randrange` は使わない）ので、Python の版によらず CSV と assert で一致する。種は既定でページと同じにし、ノートの中で種を変えると結果が動くことを見せる。
+
+| ファイル | 対応ページ | 動かすもの |
+| --- | --- | --- |
+| [dd_optimization_stop_start.py](dd_optimization_stop_start.py) | [L1-12](../../book/deep-dive/optimization/l1-12-stop-scale-start.md) | 許容（1e-2〜1e-10）、目的関数の単位 s と勾配の許容、初期値 49 通りの方法と成功の判定 |
+| [dd_optimization_validate.py](dd_optimization_validate.py) | [L1-13](../../book/deep-dive/optimization/l1-13-validate-fit.md) | 暖房の遅れ、雑音の組数と種、1 つの種の残差、正規性の検定の点数、多項式の次数の交差検証 |
+| [dd_optimization_feasible_integer.py](dd_optimization_feasible_integer.py) | [L2-9](../../book/deep-dive/optimization/l2-9-constraints.md)・[L2-12](../../book/deep-dive/optimization/l2-12-mixed-integer.md) | 直線の制約の k、昼の最低温度、cx と余裕の許容、暖房の上限、制約の倍率 s と μ、ブロック数・断熱 R・分枝の規則（24 ブロックはボタン） |
+| [dd_optimization_experiment_design.py](dd_optimization_experiment_design.py) | [L2-10](../../book/deep-dive/optimization/l2-10-experiment-design.md) | 入力の設計、矩形波の周期、仮定した公称の C、パルスの電力と長さ、当てはめの組数と種 |
+| [dd_optimization_robust.py](dd_optimization_robust.py) | [L2-11](../../book/deep-dive/optimization/l2-11-uncertain-opt.md) | 設計用の標本の数と種、既知の R、30 組の取り直し（ボタン） |
+| [dd_optimization_estimation.py](dd_optimization_estimation.py) | [L2-13](../../book/deep-dive/optimization/l2-13-state-estimation.md) | 雑音の種、フィルタの sd_d、窓の長さ・到着コストの有無・窓の中の sd_d、EKF の出発点 |
+| [dd_optimization_events.py](dd_optimization_events.py) | [L1-15](../../book/deep-dive/optimization/l1-15-noise-events.md)・[L3-11](../../book/deep-dive/optimization/l3-11-ad-fmi3.md) | 刻みと判定、閾値 p と差分の幅 h、勾配降下の始点、入力の数 N |
+| [_dd_optimization_extra.py](_dd_optimization_extra.py) | （部品） | 上の 7 本が共有する、呼び出しの束ね・表の行・SVG・CSV の照合 |
+
+ノートにしていないページ: L3-9（並列の実測。壁時計が機械で変わる）、L3-10（商用ツールの表）、L3-15（SciPy・Optuna などの実行。依存が要り、使い捨ての venv で動かした記録）、L1-14（強化学習の 1 万日の学習）。L3-12〜L3-14 は欠番。
+
 ## 開き方
 
 ```bash

@@ -114,6 +114,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_experiment_design.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-3](l1-3-identification.md)（窓の長さと条件数）、[L2-1](l2-1-least-squares-qr-svd.md)（条件数）
 - 関連: [L1-13](l1-13-validate-fit.md)（同定の妥当性確認）、[L2-5](l2-5-bayes.md)（事後分布と同定できない向き）
 - ソルバーの資料: [L2-12 感度方程式を積分器に足すと何が増えるか](../solvers/l2-12-sensitivity.md)（感度を積分器の側で作る費用）

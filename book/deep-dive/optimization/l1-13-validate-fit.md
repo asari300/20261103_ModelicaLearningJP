@@ -77,6 +77,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_validate.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-3](l1-3-identification.md)（不確かさの予測・分割）、[L2-5](l2-5-bayes.md)（ベイズの信用区間と被覆）
 - 関連: [L1-12](l1-12-stop-scale-start.md)（停止基準）、[L2-10](l2-10-experiment-design.md)（同定に使う入力の設計）、[L1-10](l1-10-surrogate.md)（1 点除外の交差検証）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)

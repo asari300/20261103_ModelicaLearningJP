@@ -89,6 +89,7 @@ python3 -m unittest tests/test_optimization_extra_b.py
 
 ## もっと深く
 
+- 動かして学ぶ: `src/marimo/dd_optimization_estimation.py`（[開き方](../../../src/marimo/README.md)）
 - 前のページ: [L1-3](l1-3-identification.md)（バッチの同定）、[L1-9](l1-9-multistep-mpc.md)（MPC）、[L1-13](l1-13-validate-fit.md)（残差の診断）
 - 関連: [L2-1](l2-1-least-squares-qr-svd.md)（最小二乗）、[L2-5](l2-5-bayes.md)（ベイズ推定）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
