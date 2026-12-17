@@ -20,10 +20,10 @@ marimo は、「読む・触る」担当です。本文（`book/chapters/`）が
 | 種類 | 本数 | 置き場 |
 | --- | --- | --- |
 | 章のノート | 36 本（章ごとに 1 本） | `src/marimo/ch01_*.py` から `ch36_*.py` |
-| ソルバーの掘り下げ資料のノート | 6 本 | `src/marimo/dd_solver_*.py` |
-| 最適化の掘り下げ資料のノート | 7 本 | `src/marimo/dd_optimization_*.py` |
+| ソルバーの掘り下げ資料のノート | 12 本 | `src/marimo/dd_solver_*.py` |
+| 最適化の掘り下げ資料のノート | 14 本 | `src/marimo/dd_optimization_*.py` |
 
-合わせて 49 本です。1 本の型（スライド、解説、図、対話、`.mo` の実行）、開き方、検査の一覧は [src/marimo/README.md](../../../src/marimo/README.md) にあります。掘り下げ資料のノートは、[ソルバーの資料](../../deep-dive/solvers/index.md)と[最適化の資料](../../deep-dive/optimization/index.md)の「動かして学ぶ」の節から行けます。
+合わせて 62 本です。1 本の型（スライド、解説、図、対話、`.mo` の実行）、開き方、検査の一覧は [src/marimo/README.md](../../../src/marimo/README.md) にあります。掘り下げ資料のノートは、[ソルバーの資料](../../deep-dive/solvers/index.md)と[最適化の資料](../../deep-dive/optimization/index.md)の「動かして学ぶ」の節から行けます。
 
 ## 動かして見る例
 
@@ -45,7 +45,7 @@ mise run marimo:check                                        # .venv-marimo を�
 .venv-marimo/bin/marimo run src/marimo/ch05_euler_stability.py    # アプリとして開く
 ```
 
-05 章のノートは RC を `.mo` で実行して、CI の記録（2.72e-6 V）と照合します。付録 A の他の 2 つのノートと同じ数字です。
+05 章のノートは、ボタンを押すと RC を `.mo` で実行し、解析解との最大誤差を CI の記録（2.72e-6 V）の隣に並べて、基準 1e-4 V 以内かどうかを判定します。記録の値との一致は見ません。同じ 2.72e-6 V を、Jupyter（Julia）のノートは `RC.csv` から計算して照合します。
 
 ## ブラウザだけで動かせるか
 
@@ -68,7 +68,7 @@ OMNotebook と Jupyter（Julia）の検査が手元中心なのに対し、marim
 | 内容 | 数字 | 記録 |
 | --- | --- | --- |
 | 章のノート | 36 本 | `ls src/marimo/ch*.py` |
-| 掘り下げ資料のノート | 13 本 | `ls src/marimo/dd_*.py` |
+| 掘り下げ資料のノート | 26 本 | `ls src/marimo/dd_*.py` |
 | ブラウザでの部品の操作 | 80 部品を動かして不具合 0 | S154 の記録（手元、Chromium） |
 
 ## よくある誤り

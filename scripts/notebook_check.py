@@ -150,11 +150,12 @@ def run_onb():
                 print('onb: omc の ZeroMQ のポートが現れません', file=sys.stderr)
                 return 1
             sock = zmq.Context().socket(zmq.REQ)
+            sock.setsockopt(zmq.RCVTIMEO, 180_000)   # omc が返さないとき、無限に待たず例外にする（finally で omc を止める）
             sock.connect(Path(found[0]).read_text(encoding='utf-8').strip())
             for path in sorted(ONB_DIR.glob('*.onb')):
                 checked = 0
                 for cell in onb_cells(path):
-                    if 'plot(' in cell:        # GUI の窓（OMPlot）が要るので送らない
+                    if 'plot(' in cell:        # GUI が要るので送らない
                         continue
                     sock.send_string(cell)
                     reply = sock.recv_string().strip()
