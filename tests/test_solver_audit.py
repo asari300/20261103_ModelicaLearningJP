@@ -263,5 +263,127 @@ class Form(unittest.TestCase):
         self.assertGreaterEqual(found, 1)
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S164: 新しい 10 ページ（S156・S159 の L1-9〜L3-12）の監査。読んで論証した指摘は、ここで再現してから直した
+# ---------------------------------------------------------------------------------------------------------------------
+import clocked  # noqa: E402
+import stiff_rri as sr  # noqa: E402
+
+
+class NewPagesClocks(unittest.TestCase):
+    """L1-10: Ts = 1 の歩数が連続より少ない理由は、入力が滑らかだからではない（不安定な応答が大きくなり rtol が刻みを広げる）。"""
+
+    def test_with_a_stable_gain_the_clocked_run_needs_more_steps_than_the_continuous_one(self):
+        self.assertGreater(clocked.radius(1.0, kp=4.0), 1)          # 元の例は Ts = 1 で不安定
+        self.assertLess(clocked.radius(1.0, kp=1.0), 1)             # ゲイン 1 なら安定
+        cont = clocked.adaptive_run(None, kp=1.0)['steps']
+        held = clocked.adaptive_run(1.0, kp=1.0)['steps']
+        self.assertEqual((cont, held), (98, 113))
+        self.assertIn('連続 98 に対し `Ts = 1` s は 113', page('l1-10-clocks.md'))
+
+    def test_without_the_relative_tolerance_the_unstable_case_also_needs_more_steps(self):
+        cont = clocked.adaptive_run(None, rtol=0.0, atol=1e-6)['steps']
+        held = clocked.adaptive_run(1.0, rtol=0.0, atol=1e-6)['steps']
+        self.assertGreater(held, cont)
+        self.assertLess(clocked.adaptive_run(1.0)['steps'], clocked.adaptive_run(None)['steps'])     # 元の条件（rtol あり）では少なく見える
+
+    def test_the_page_no_longer_says_it_is_fewer_because_the_input_is_smooth(self):
+        text = page('l1-10-clocks.md')
+        self.assertNotIn('入力が区分定数で滑らかなので、歩数は連続より少なくなります', text)
+        self.assertIn('入力が滑らかだからではありません', text)
+
+    def test_the_60000_times_comparison_states_its_conditions_and_the_numbers_match_the_csv(self):
+        rows = {float(r['step_s']): float(r['max_error']) for r in read('solver-extra-a/clock_align.csv')}
+        self.assertGreater(rows[0.07] / rows[0.05], 6e4)
+        text = page('l1-10-clocks.md')
+        self.assertIn('割り切る刻み（0.05 s の 1.5e-7）の 6 万倍以上（0.07 s の 0.00924）', text)
+        self.assertIn('種類が違うので、倍率は目安です', text)
+
+    def test_ticks_are_not_events_only_in_the_continuous_partition_of_16_8(self):
+        text = page('l1-10-clocks.md')
+        self.assertEqual(text.count('仕様 16.8'), 2)
+        self.assertIn('ふつうのクロックの領域では、ティックはイベントの時刻です', text)
+
+
+class NewPagesStiff(unittest.TestCase):
+    """L2-11: 最安の方法は探索の粗さで入れ替わる。次数低下の傾きは |hλ| が大きいときだけで、段次数の規則は Radau 型にだけ当てはまる。"""
+
+    def test_cheapest_table_rows_come_from_the_fine_grid_not_the_doubling_grid(self):
+        text = page('l2-11-radau-ros-imex.md')
+        self.assertIn('候補は 3 から 3000 の 91 通り', text)
+        self.assertEqual(len(sr.SEARCH_STEPS), 91)
+        self.assertIn('| 1e-8 | 1986 歩 / 1092350 | 261 歩 / 153990 | 21 歩 / 93460 | 8 歩 / 123130 |', text)
+        self.assertIn('1e-8 では Radau IIA 2 段、1e-10 では 3 段が最安', text)
+
+    def test_the_stiff_error_scales_with_one_over_lambda_for_radau_and_euler_but_not_for_ros2(self):
+        for m in (sr.BE1, sr.RADAU2, sr.RADAU3):
+            e5, e6 = sr.pr_error(m, -1e5, 5), sr.pr_error(m, -1e6, 5)
+            self.assertAlmostEqual(e5 / e6, 10.0, delta=0.2, msg=sr.name(m))
+        r5, r6 = sr.pr_error('ros2', -1e5, 5), sr.pr_error('ros2', -1e6, 5)
+        self.assertAlmostEqual(r5 / r6, 1.0, delta=0.01)
+        self.assertIn('λ を 10 倍にすると誤差が約 10 分の 1', page('l2-11-radau-ros-imex.md'))
+
+    def test_the_slope_goes_back_to_the_classical_order_when_the_stiffness_is_moderate(self):
+        table = {sr.name(m): slope for m, errs, slope in sr.order_table(-100.0, (10, 20, 40, 80, 160))}
+        self.assertGreater(table['Radau IIA 3 段'], 4.5)          # 剛いとき 2.97、λ = -100 では 4.89
+        self.assertGreater(table['Radau IIA 2 段'], 2.7)          # 剛いとき 1.96
+        stiff = {sr.name(m): slope for m, errs, slope in sr.order_table(-1e6, (5, 10, 20, 40))}
+        self.assertAlmostEqual(stiff['ROS2'], 1.90, delta=0.02)    # 段次数 1 の規則には従わない
+        self.assertIn('ROS2 には当てはめません（段次数 1 に対し 1.90）', page('l2-11-radau-ros-imex.md'))
+
+
+class NewPagesInit(unittest.TestCase):
+    """L1-9: omc が素の Newton の失敗する開始値を解く理由は、ログで確かめた（減衰つき Newton と Hybrd への切替）。CSV を読むだけで omc は呼ばない。"""
+
+    def test_default_mixed_solver_falls_back_to_hybrd_only_at_start_zero(self):
+        rows = {(r['flags'], r['override']): r for r in read('solver-extra-a/omc_init_nls.csv')}
+        for t0, back in (('T0=-30', 'no'), ('T0=0', 'yes'), ('T0=30', 'no')):
+            r = rows[('', t0)]
+            self.assertEqual((r['first_solver'], r['fell_back_to_hybrd'], r['initialized']), ('Mixed (Newton/Homotopy)', back, 'yes'))
+        self.assertEqual([rows[('', t)]['iterations'] for t in ('T0=-30', 'T0=0', 'T0=30')], ['11', '101', '33'])
+        self.assertTrue(all(r['initialized'] == 'yes' for r in rows.values()))
+        self.assertEqual(len(rows), 12)
+
+    def test_the_page_states_the_reason_and_keeps_no_unverified_reason_line(self):
+        text = page('l1-9-initialization.md')
+        self.assertNotIn('理由は調べていません【未確認】', text)
+        self.assertIn('omc の Newton は減衰つき', text)
+        self.assertIn('開始値 0 で Newton が 101 回で収束せず、Hybrd に切り替えて解きました', text)
+        self.assertIn('omc_init_nls.csv', text)
+
+
+class NewPagesSensitivity(unittest.TestCase):
+    """L2-12: 実験 2 は分解を別に数える数え方で、CVODES の共有とは違う。表の数字の内訳と、書き方を固定する。"""
+
+    def test_extra_cost_is_20_factorizations_of_18_plus_560_per_parameter(self):
+        rows = {int(r['parameters']): r for r in read('solver-extra-b/sens_cost.csv')}
+        base = int(rows[1]['run_ops'])
+        per = int(rows[2]['sensitivity_ops']) - int(rows[1]['sensitivity_ops'])
+        self.assertEqual(per, 560)
+        self.assertEqual(int(rows[1]['sensitivity_ops']) - base - per, 360)
+        self.assertEqual(int(rows[10]['sensitivity_ops']), base + 360 + 10 * 560)
+        self.assertAlmostEqual(per / base, 0.121, places=3)
+
+    def test_the_page_does_not_call_the_per_step_factorization_shared_and_names_the_difference_from_cvodes(self):
+        text = page('l2-12-sensitivity.md')
+        self.assertNotIn('本体の分解と共用', text)
+        self.assertIn('本体の分解とは別に数える', text)
+        self.assertIn('CVODES の実装とは違います', text)
+        self.assertIn('費用がパラメータの数に比例することは同じです', text)
+
+
+class NewPagesLinks(unittest.TestCase):
+    def test_l32_no_longer_says_simulationx_and_amesim_documents_do_not_exist(self):
+        text = page('l3-2-other-tools.md')
+        self.assertNotIn('公式の公開文書を見つけられませんでした', text)
+        self.assertIn('l3-12-more-tools.md', text)
+
+    def test_l18_symptom_row_for_initialization_links_l19(self):
+        row = [l for l in page('l1-8-choosing.md').splitlines() if l.startswith('| 拘束がずれる、初期化に失敗する')]
+        self.assertEqual(len(row), 1)
+        self.assertIn('l1-9-initialization.md', row[0])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -76,10 +76,18 @@ class RadauRosenbrock(unittest.TestCase):
         best = {tol: min(keys, key=lambda k: ops(k, tol)) for tol in sr.TARGETS}
         self.assertEqual(best[1e-4], 'ros2')
         self.assertEqual(best[1e-6], 'ros2')
-        self.assertEqual(best[1e-8], 'Radau IIA 3')
+        # S164: 倍々の候補では 1e-8 の最安が Radau IIA 3 に見えた。7 % 刻みの候補では 2 段が最安
+        self.assertEqual(best[1e-8], 'Radau IIA 2')
         self.assertEqual(best[1e-10], 'Radau IIA 3')
         self.assertIsNone(c[('Backward Euler', 1e-10)])
-        self.assertIsNone(c[('ros2', 1e-10)])
+        self.assertIsNotNone(c[('ros2', 1e-10)])
+        self.assertEqual(sr.SEARCH_STEPS[0], 3)
+        self.assertEqual(sr.SEARCH_STEPS[-1] <= 3000, True)
+        # 順位が候補の粗さで入れ替わること（倍々の候補で 1e-8 の最安は 3 段、1e-10 は ros2 が届かない）
+        coarse = sr.cheapest(sr.DOUBLING_STEPS)
+        coarse_best = min(keys, key=lambda k: coarse[(k, 1e-8)][1] if coarse[(k, 1e-8)] else math.inf)
+        self.assertEqual(coarse_best, 'Radau IIA 3')
+        self.assertIsNone(coarse[('ros2', 1e-10)])
 
     def test_imex_is_stable_beyond_the_explicit_limit_and_cheaper_than_backward_euler(self):
         rows = {(m, s): r for m, s, r in values()['imex']}

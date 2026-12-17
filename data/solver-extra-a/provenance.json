@@ -3,6 +3,6 @@
   "date": "2026-12-17",
   "command": "python3 src/Modelica/solver-experiments/refresh_solver_extra_a.py",
   "models": "src/Modelica/solver-experiments/InitExperiments.mo",
-  "flags": "-lv=LOG_INIT, and -nls= / -override= as in the csv",
+  "flags": "-lv=LOG_INIT (omc_init_nls.csv: LOG_INIT,LOG_NLS,LOG_NLS_V), and -nls= / -override= as in the csv",
   "timing": "wall times are not stored"
 }

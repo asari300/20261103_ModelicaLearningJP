@@ -77,7 +77,7 @@ flowchart TD
 | 刻みを小さくしても下げ止まる | 丸め誤差 | RK4 の最大誤差が 3.44e-15 から 2.44e-15（刻みを半分に。`solvers/order_slopes.csv`） | [L1-4](l1-4-order-accuracy.md) | 実 |
 | 切替の回数が合わない | イベントを探す側がいない、1 歩に零点が複数、初期化し直さない | FMPy 0.3.26 の CVode は 68 / 127。毎回初期化し直す包みで 127（`solver-borrow/cvode_events.csv`） | [L3-9](l3-9-borrowing-solvers.md)、[L3-6](l3-6-other-fmu-types.md)、[L1-7](l1-7-dae-events.md) | 実 |
 | 道具を変えたら結果が変わった | 許容誤差の既定・意味・実装の違い | 同じ `tolerance` 1e-6 の RoomControl で、dassl は 0.0122 K、gbode は 1.555e-05 K（`solver-om/methods.csv`） | [L3-1](l3-1-openmodelica-solvers.md)、[L3-2](l3-2-other-tools.md)、[L3-4](l3-4-rumoca-solvers.md) | 実・公 |
-| 拘束がずれる、初期化に失敗する | 微分した式だけの積分、整合でない初期値 | 刻み 0.1 s で拘束のずれが 0.01594（0〜10 s）から 0.2816（20〜40 s）（`solvers/constraint_drift.csv`） | [L2-6](l2-6-dae-math.md) | 実 |
+| 拘束がずれる、初期化に失敗する | 微分した式だけの積分、整合でない初期値 | 刻み 0.1 s で拘束のずれが 0.01594（0〜10 s）から 0.2816（20〜40 s）（`solvers/constraint_drift.csv`） | [L2-6](l2-6-dae-math.md)、[L1-9](l1-9-initialization.md) | 実 |
 | 大きな系で遅い | 密な線形ソルバー | n = 1000 の LU 分解は三重対角の約 166833 倍の演算（[L2-5](l2-5-implicit-newton.md) の式の値） | [L2-5](l2-5-implicit-newton.md) | 実（式） |
 | 連成の刻みを大きくすると発散する | 陽的連成の安定の境目 | Jacobi 型、部品は Euler 1 回で `λH` の上限 2.0000（`solver-cosim/stability_limits.csv`） | [L3-7](l3-7-master-algorithm.md) | 実 |
 
