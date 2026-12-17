@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S168 Notebook 付録の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S168 Notebook 付録の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S168 · 2026-12-17 · P6</span>
+  <h1>Notebook 付録の監査</h1>
+  <p class="lead">S162 が足した付録 A を、書き手と別の目で、書いてあるとおりに空の環境からなぞった</p>
+  <div class="big"><b>26 件</b>（高 2・中 10・低 9・残 5）。最大は <b>.onb が読まれない形</b>だったこと</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>手順（入れ方・起動・実行）を空の venv と空の Julia の depot からなぞる</li>
+    <li>ページとノートの数字、OMNotebook の区分の書き分け、3 つの比較、出典 14 件を確かめる</li>
+    <li>試験を壊したコピーで確かめ、穴を塞ぐ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>見つけた重い誤り</h1>
+  <table>
+    <tr><th>項目</th><th>直し</th><th>根拠</th></tr>
+    <tr><td>.onb の直下に GroupCell が 3 つ</td><td>1 つに包み、入力セルを GraphCell に</td><td>OMNotebook のパーサのソース。同梱の 245 本は 1 つ</td></tr>
+    <tr><td>JUPYTER 無しだと Conda に入る、は誤り</td><td>入るのは notebook() を呼んだとき</td><td>IJulia の build.jl と、手元の Pkg.build（Conda 取得なし）</td></tr>
+    <tr><td>Pkg.instantiate は 5 分以内</td><td>4 分 20 秒と 5 分 22 秒を併記</td><td>空の depot での再測定</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>.onb の形（パーサの読み方）</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Notebook の直下の GroupCell は 1 つ">
+    <rect class="svg-box" x="30" y="90" width="150" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">Notebook</text>
+    <line class="svg-line" x1="180" y1="130" x2="260" y2="130"/>
+    <rect class="svg-box-accent" x="260" y="90" width="190" height="80" rx="10"/>
+    <text class="svg-text-b" x="355" y="126" text-anchor="middle">GroupCell（外される）</text>
+    <text class="svg-text" x="355" y="150" text-anchor="middle">この中だけ読まれる</text>
+    <line class="svg-line" x1="450" y1="130" x2="530" y2="130"/>
+    <rect class="svg-box" x="530" y="90" width="240" height="80" rx="10"/>
+    <text class="svg-text-b" x="650" y="126" text-anchor="middle">GroupCell / TextCell</text>
+    <text class="svg-text" x="650" y="150" text-anchor="middle">GraphCell（入力セル）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_notebook_appendix
+.venv-jupyter/bin/python scripts/notebook_check.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">22</span><span class="l">付録の試験（12 → 22）</span></div>
+    <div class="kpi"><span class="n">14/14</span><span class="l">出典の応答 200</span></div>
+    <div class="kpi"><span class="n">5:22</span><span class="l">空の depot の導入</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>ナビに付録を足すか（既定: 足さない）</li>
+    <li>直した .onb を画面で人が開いて確かめるか（既定: 未実行）</li>
+    <li>jupyter ジョブを CI に足すか（既定: 足さない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

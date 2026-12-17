@@ -11053,21 +11053,21 @@
     },
     {
       "id": 872,
-      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット",
-      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&per_page=3",
+      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（過去 1 年）",
+      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&since=2025-12-17T00:00:00Z&per_page=100",
       "chapters": [
         "appendix"
       ],
       "checks": [
         {
           "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ。S168 で過去 1 年に広げて再取得）。",
           "chapters": [
             "appendix"
           ]
         }
       ],
-      "evidence": "path=OMNotebook の最新のコミットの日付は 2026-12-10 と 2026-12-04、2026-12-03。内容は機能の更新に限らない。",
+      "evidence": "2025-12-17 以降に 99 件（取得の上限は 100）。最新は 2026-12-10。題に [OMNotebook] を持つ機能・修正（拡大縮小、セルのコピーと貼り付け、http リンク）が 2026-10 にある。多くはビルドや依存の整理。",
       "read_level": "body",
       "checked_on": "2026-12-17"
     },
@@ -12109,6 +12109,46 @@
       ],
       "evidence": "掘り下げ最適化 L1-15 が引く。イベントの後の再初期化（781 行 `didEventStep`、825〜833 行）で、感度の `yS`・`ySp` を 0 にして `IDASensReInit` を呼ぶ。（S165）",
       "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 884,
+      "title": "OpenModelica v1.27.2 `xmlparser.cpp`（OMNotebook の `.onb` パーサ）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/xmlparser.cpp",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "parseNormal が Notebook の最初の子 GroupCell を外してその中身だけを辿る。`<InputCell` を含むファイルは `<GraphCell` に読み替える。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 885,
+      "title": "IJulia.jl v1.34.5 `deps/build.jl`",
+      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/v1.34.5/deps/build.jl",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "build は kernelspec を入れ、JUPYTER が無ければ Linux では \"jupyter\"（PATH）を使い、見つからなければ警告だけ。Conda からの Jupyter の導入は build では行わない（「必要なら入れる」）。",
+      "read_level": "body",
       "checked_on": "2026-12-17"
     }
   ],

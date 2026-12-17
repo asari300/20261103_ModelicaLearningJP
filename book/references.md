@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 326 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 328 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 38 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 572 | 27 |
+| 合計 | | 574 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 570 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 572 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -716,12 +716,12 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 
 ### 付録 A（Notebook）で足した出典（S162）
 
-`book/appendix/notebooks/` の 4 ページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・API は `curl -sL` で原文を取得して読んだ（`本文`）。nbclient のページは目次と見出しだけ確かめた（`一部`）。
-- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [870]〜[899] のうち、[884]〜[899] は使っていない。
+`book/appendix/notebooks/` の 4 ページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・API・ソースは `curl -sL` で原文を取得して読んだ（`本文`。[884]・[885] は S168 の監査で追加）。nbclient のページは目次と見出しだけ確かめた（`一部`）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [870]〜[899] のうち、[884]・[885] は S168 の監査が足し、[886]〜[899] は使っていない。
 
 [870] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html — OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）（セルの種類、Shift+Enter で omc に送る、`.onb` は XML、Mathematica と非互換、DrControl の置き場。付録 A） 〔本文、2026-12-17〕
 [871] https://api.github.com/repos/OpenModelica/OMNotebook — GitHub API: OpenModelica/OMNotebook（単独のリポジトリは archived、最後の push は 2019-03-20。付録 A） 〔本文、2026-12-17〕
-[872] https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&per_page=3 — GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（最新の日付 2026-12-10（ビルドの変更を含みうる）。付録 A） 〔本文、2026-12-17〕
+[872] https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&since=2025-12-17T00:00:00Z&per_page=100 — GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（過去 1 年に 99 件、最新は 2026-12-10。題に [OMNotebook] を持つ機能・修正が 2026-10 にある。付録 A） 〔本文、2026-12-17〕
 [873] https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md — IJulia.jl の README（master）（kernelspec の導入、Jupyter が無いとき Conda.jl で入れる。付録 A） 〔本文、2026-12-17〕
 [874] https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest — GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）（最新の版 v1.34.5（2026-12-03）。付録 A） 〔本文、2026-12-17〕
 [875] https://ijulia.org/stable/manual/installation/ — IJulia のマニュアル: Installation（`JUPYTER_DATA_DIR`、`ENV["JUPYTER"]`、既定の kernelspec の `--project=@.`、`installkernel`。付録 A） 〔本文、2026-12-17〕
@@ -733,6 +733,8 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [881] https://api.github.com/repos/JuliaLang/IJulia.jl — GitHub API: JuliaLang/IJulia.jl（ライセンス MIT、アーカイブされていない。付録 A） 〔本文、2026-12-17〕
 [882] https://docs.marimo.io/ — marimo のドキュメント（入口）（リアクティブ、`.py` で保存、Git で扱いやすい。付録 A） 〔本文、2026-12-17〕
 [883] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html — OpenModelica User's Guide: OMPython（`omc --interactive=zmq`、ZeroMQ。付録 A） 〔本文、2026-12-17〕
+[884] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/xmlparser.cpp — OpenModelica v1.27.2 `xmlparser.cpp`（GitHub）（`.onb` を読むパーサ。最初の `GroupCell` を外す、`InputCell` を `GraphCell` に読み替える。付録 A） 〔本文、2026-12-17〕
+[885] https://raw.githubusercontent.com/JuliaLang/IJulia.jl/v1.34.5/deps/build.jl — IJulia.jl v1.34.5 `deps/build.jl`（GitHub）（kernelspec の導入と `JUPYTER` の扱い。Conda は build では入れない。付録 A） 〔本文、2026-12-17〕
 
 ### 掘り下げ資料で足した出典（最適化 L2-9〜L2-11・L1-12・L1-13・L3-9、S157）
 

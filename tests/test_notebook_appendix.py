@@ -4,6 +4,7 @@
 ここで見るもの: ページの形と出典、.ipynb の形（出力が空・kernelspec・絶対パスなし）と metadata の照合値が記録と一致すること、
 Julia の環境（Project・Manifest・mise の版）、Python の依存の固定、.onb の形とモデルの文が package.mo と同じこと。
 """
+import csv
 import importlib.util
 import json
 import re
@@ -21,6 +22,7 @@ APPX = ROOT / 'book/appendix/notebooks'
 PAGES = ('index.md', 'omnotebook.md', 'jupyter.md', 'marimo.md')
 NOTEBOOKS = sorted(nc.JUPYTER_DIR.glob('*.ipynb'))
 FENCE = re.compile(r'^```.*?^```\n?', re.M | re.S)
+LEAK = re.compile(r'/home/|/Users/|/root/|/var/tmp|\\.git-worktree|[A-Z]:\\\\Users')
 REF_LINE = re.compile(r'^- \[(\d+)\] \[[^\]]+\]\((https?://[^)\s]+)\)', re.M)
 
 
@@ -44,11 +46,11 @@ class Pages(unittest.TestCase):
                 self.assertTrue(any(h.startswith(prefix) for h in heads), f'{name}: {prefix}')
             self.assertEqual(heads[-1], '出典', name)
             n = prose_chars(text)
-            self.assertTrue(2000 <= n <= 4500, f'{name}: {n} 字（2000〜4500 の外。目安は 2500〜4000）')
+            self.assertTrue(2500 <= n <= 4000, f'{name}: {n} 字（2500〜4000 の外）')
             sources = text.split('\n## 出典\n')[1]
             self.assertRegex(sources, r'(?m)^- 確認日: \d{4}-\d{2}-\d{2}', name)
             self.assertIn('【未確認】', sources, name)
-            self.assertNotIn('/home/', text, name)
+            self.assertIsNone(LEAK.search(text), f'{name}: 実パスらしい文字')
 
     def test_cited_numbers_are_in_the_range_and_in_references_with_the_same_url(self):
         refs = dict(re.findall(r'(?m)^\[(\d+)\] (https?://\S+)', (ROOT / 'book/references.md').read_text(encoding='utf-8')))
@@ -63,7 +65,7 @@ class Pages(unittest.TestCase):
             cited = {n for n, _ in REF_LINE.findall(sources)}
             for num in re.findall(r'\[(8[7-9]\d)\]', text.split('\n## 出典\n')[0]):
                 self.assertIn(num, cited, f'{name}: 本文の [{num}] が出典の節に無い')
-        self.assertEqual(used, {str(n) for n in range(870, 884)})
+        self.assertEqual(used, {str(n) for n in range(870, 886)})
 
     def test_every_relative_link_exists(self):
         for name in PAGES:
@@ -82,7 +84,7 @@ class JupyterNotebooks(unittest.TestCase):
             self.assertEqual((nb['nbformat'], nb['nbformat_minor'] >= 5), (4, True), path.name)
             self.assertEqual(nb['metadata']['kernelspec']['name'], nc.KERNEL, path.name)
             self.assertEqual(nb['metadata']['language_info']['version'], tomllib.loads((ROOT / 'mise.toml').read_text(encoding='utf-8'))['tools']['julia'])
-            self.assertNotIn('/home/', raw, path.name)
+            self.assertIsNone(LEAK.search(raw), f'{path.name}: 実パスらしい文字')
             ids = [c['id'] for c in nb['cells']]
             self.assertEqual(len(ids), len(set(ids)), path.name)
             for c in nb['cells']:
@@ -140,11 +142,13 @@ class OmNotebook(unittest.TestCase):
     def test_form(self):
         raw = self.PATH.read_text(encoding='utf-8')
         self.assertTrue(raw.startswith('<!DOCTYPE OMNotebook>\n<Notebook>'))
-        self.assertNotIn('/home/', raw)
+        self.assertIsNone(LEAK.search(raw))
         root = ET.parse(self.PATH).getroot()
         self.assertEqual(root.tag, 'Notebook')
-        self.assertEqual(len(list(root.iter('InputCell'))), 10)
-        for cell in root.iter('InputCell'):
+        self.assertEqual(len(list(root.iter('GraphCell'))), 10)
+        self.assertEqual(list(root.iter('InputCell')), [], '入力セルは、いまの OMNotebook が保存する GraphCell にする')
+        for cell in root.iter('GraphCell'):
+            self.assertEqual(cell.get('style'), 'Graph')
             self.assertEqual((cell.findtext('Output') or ''), '', '出力は空でコミットする')
         for cell in root.iter('TextCell'):
             self.assertIn(cell.get('style'), {'Title', 'Author', 'Section', 'Text'})
@@ -165,6 +169,142 @@ class OmNotebook(unittest.TestCase):
             if c.startswith(('simulate(', 'plot(', 'model ')):
                 continue
             self.assertIn(c, nc.ONB_EXPECT, f'照合の無い入力セル: {c}')
+
+
+# --- S168 の監査で足した検査 ---
+
+PARSER_TAGS = {'Notebook', 'GroupCell', 'TextCell', 'GraphCell', 'InputCell', 'LatexCell', 'Text', 'Input', 'Output', 'Rule', 'Image'}
+
+
+def page(name):
+    return (APPX / name).read_text(encoding='utf-8')
+
+
+def record_values():
+    """ページに数字を書いてよい記録の値（ノートの照合値と、.onb の照合値）。"""
+    vals = set()
+    for path in NOTEBOOKS:
+        for item in json.loads(path.read_text(encoding='utf-8'))['metadata']['mljp']['expect']:
+            try:
+                vals.add(float(item['value']))
+            except ValueError:
+                pass
+    vals.update(want() for want, _ in nc.ONB_EXPECT.values())
+    return vals
+
+
+class OmNotebookShape(unittest.TestCase):
+    """OMNotebook のパーサ（xmlparser.cpp、v1.27.2。出典 [884]）が読める形か。GUI では確かめていないので、規則を試験にした。"""
+    PATH = nc.ONB_DIR / 'rc_heat.onb'
+
+    def test_one_top_group_only_because_the_parser_drops_the_first_and_reads_only_its_children(self):
+        root = ET.parse(self.PATH).getroot()
+        self.assertEqual([c.tag for c in root], ['GroupCell'], 'Notebook の直下は GroupCell 1 つ（2 つ目以降は読まれない）')
+        self.assertEqual({e.tag for e in root.iter()} - PARSER_TAGS, set())
+
+    def test_the_page_count_of_input_cells_is_the_real_one(self):
+        n = len(list(ET.parse(self.PATH).getroot().iter('GraphCell')))
+        self.assertIn(f'入力セルが {n} 個', page('omnotebook.md'))
+
+
+class PagesMatchRecords(unittest.TestCase):
+    def test_every_long_number_on_the_pages_is_a_recorded_value(self):
+        known = record_values()
+        for name in PAGES:
+            body = page(name).split('\n## 出典\n')[0]
+            for tok in re.findall(r'(?<![\w.])\d\.\d{8,}(?![\w.])', body):
+                self.assertTrue(any(abs(float(tok) - v) <= 1e-12 for v in known), f'{name}: {tok} は記録の値にない')
+
+    def test_stated_short_numbers_equal_the_records(self):
+        by = {i['name']: float(i['value']) for p in NOTEBOOKS for i in json.loads(p.read_text(encoding='utf-8'))['metadata']['mljp']['expect'] if i['value'].replace('.', '', 1).replace('e-', '', 1).isdigit()}
+        facts = [('index.md', '3.67883e-05', by['euler_max_error_dt_0.002']), ('index.md', '3.58e-4', 3.58e-4),
+                 ('jupyter.md', '0.00370976', by['max_error_dt_0.02']), ('jupyter.md', '1.83947e-4', by['euler_max_error_dt_0.01']), ('jupyter.md', '3.67883e-5', by['euler_max_error_dt_0.002']),
+                 ('jupyter.md', '2.72e-6', 2.72e-6), ('jupyter.md', '1.031', by['order_dt_0.05']), ('jupyter.md', '1.001', by['order_dt_0.001'])]
+        for name, lit, want in facts:
+            self.assertIn(lit, page(name), f'{name}: {lit}')
+            self.assertAlmostEqual(float(lit), want, delta=abs(want) * 1e-3, msg=f'{name}: {lit}')
+        self.assertIn('0.0037 V', page('index.md'))
+        self.assertAlmostEqual(0.0037, by['max_error_dt_0.02'], delta=by['max_error_dt_0.02'] * 0.01)     # 丸めた表記は 1% 以内
+        # 05 章・08 章の本文にある数字と同じ
+        self.assertIn('2.72e-6 V', (ROOT / 'book/chapters/05-numerics.md').read_text(encoding='utf-8'))
+        self.assertIn('3.58e-4 K', (ROOT / 'book/chapters/08-basic-models.md').read_text(encoding='utf-8'))
+        # Euler と omc の比（index の約 1400 分の 1、jupyter の 9.7 倍）
+        self.assertAlmostEqual(by['max_error_dt_0.02'] / by['omc_max_error'], 1400, delta=100)
+        self.assertAlmostEqual(3.58e-4 / by['euler_max_error_dt_0.002'], 9.7, delta=0.05)
+
+    def test_marimo_counts_are_the_real_ones(self):
+        files = sorted((ROOT / 'src/marimo').glob('*.py'))
+        n_ch = len([f for f in files if re.match(r'ch\d\d_', f.name)])
+        n_sol = len([f for f in files if f.name.startswith('dd_solver_')])
+        n_opt = len([f for f in files if f.name.startswith('dd_optimization_')])
+        marimo, index = page('marimo.md'), page('index.md')
+        self.assertIn(f'| 章のノート | {n_ch} 本', marimo)
+        self.assertIn(f'| ソルバーの掘り下げ資料のノート | {n_sol} 本', marimo)
+        self.assertIn(f'| 最適化の掘り下げ資料のノート | {n_opt} 本', marimo)
+        self.assertIn(f'合わせて {n_ch + n_sol + n_opt} 本です', marimo)
+        self.assertIn(f'| 掘り下げ資料のノート | {n_sol + n_opt} 本', marimo)
+        self.assertIn(f'合わせて {n_ch + n_sol + n_opt} 本）', index)
+        self.assertIn(f'掘り下げ資料のノート {n_sol + n_opt} 本', index)
+        self.assertIn(f'掘り下げ資料にも {n_sol + n_opt} 本あります', index)
+
+    def test_versions_on_the_pages_are_the_pinned_ones(self):
+        mise = tomllib.loads((ROOT / 'mise.toml').read_text(encoding='utf-8'))['tools']['julia']
+        manifest = tomllib.loads((nc.JUPYTER_DIR / 'Manifest.toml').read_text(encoding='utf-8'))
+        marimo_pin = re.search(r'(?m)^marimo==([\d.]+)', (ROOT / 'requirements-marimo.txt').read_text(encoding='utf-8')).group(1)
+        n_marimo = len(re.findall(r'(?m)^[\w.-]+==', (ROOT / 'requirements-marimo.txt').read_text(encoding='utf-8')))
+        n_jupyter = len(re.findall(r'(?m)^[\w.-]+==', (ROOT / 'requirements-jupyter.txt').read_text(encoding='utf-8')))
+        text = {n: page(n) for n in PAGES}
+        for n, t in text.items():
+            for v in re.findall(r'(?<!I)Julia (\d+\.\d+\.\d+)', t):
+                self.assertEqual(v, mise, f'{n}: Julia {v}')
+            for v in re.findall(r'IJulia (\d+\.\d+\.\d+)', t):
+                self.assertEqual(v, manifest['deps']['IJulia'][0]['version'], f'{n}: IJulia {v}')
+            for v in re.findall(r'marimo (\d+\.\d+\.\d+)', t):
+                self.assertEqual(v, marimo_pin, f'{n}: marimo {v}')
+        self.assertIn(f'{len(manifest["deps"])} 項', text['jupyter.md'])
+        self.assertIn(f'nbclient ほか {n_jupyter} パッケージ', text['jupyter.md'])
+        self.assertIn(f'marimo {marimo_pin} と {n_marimo} パッケージ', text['marimo.md'])
+
+    def test_the_gui_was_not_run_is_kept_on_the_pages(self):
+        omn, index = page('omnotebook.md'), page('index.md')
+        self.assertIn('GUI の OMNotebook でセルを評価することは、していません', omn)
+        self.assertIn('OMNotebook が同じ経路を使うかは【未確認】', omn)
+        self.assertIn('GUI のセルの評価は未実行', index)
+        for name in PAGES:
+            self.assertIsNone(re.search(r'GUI[^。]{0,20}(評価|実行|動か)(し|でき)ました', page(name)), name)
+
+    def test_paths_in_code_blocks_exist(self):
+        for name in PAGES:
+            for block in FENCE.findall(page(name)):
+                for rel in re.findall(r'(?<![\w./-])((?:scripts|src|data|book|doc)/[\w./-]+\.(?:py|txt|toml|md|ipynb|onb|csv))', block):
+                    self.assertTrue((ROOT / rel).exists(), f'{name}: {rel}')
+                for rel in re.findall(r'(?<![\w./-])(requirements-[\w-]+\.txt|mise\.toml)', block):
+                    self.assertTrue((ROOT / rel).exists(), f'{name}: {rel}')
+
+
+class NotebookText(unittest.TestCase):
+    def test_links_in_markdown_cells_resolve_from_the_notebook_directory(self):
+        for path in NOTEBOOKS:
+            for c in json.loads(path.read_text(encoding='utf-8'))['cells']:
+                if c['cell_type'] != 'markdown':
+                    continue
+                for target in re.findall(r'\]\(((?!https?:|#)[^)\s#]+)', ''.join(c['source'])):
+                    self.assertTrue((path.parent / target).resolve().exists(), f'{path.name}: {c["id"]}: {target}')
+
+    def test_numbers_in_markdown_cells_match_the_records(self):
+        md = {p.name: '\n'.join(''.join(c['source']) for c in json.loads(p.read_text(encoding='utf-8'))['cells'] if c['cell_type'] == 'markdown') for p in NOTEBOOKS}
+        with (ROOT / 'data/modelica-results/RC.csv').open(newline='', encoding='utf-8') as f:
+            n_rc = len(list(csv.DictReader(f)))
+        with (ROOT / 'data/numerics/euler_error_vs_dt.csv').open(newline='', encoding='utf-8') as f:
+            n_dt = len(list(csv.DictReader(f)))
+        self.assertIn(f'{n_rc} 点', md['rc_euler.ipynb'])
+        self.assertIn(f'{n_dt} つの刻み', md['rc_euler.ipynb'])
+        self.assertIn('251 点', md['rc_euler.ipynb'])
+        self.assertIn('2.72e-6 V', md['rc_euler.ipynb'])
+        self.assertIn('0.0037 V', md['rc_euler.ipynb'])
+        self.assertIn('3.58e-4 K', md['heat_capacity.ipynb'])
+        self.assertIn('約 9.7 倍', md['heat_capacity.ipynb'])
+        self.assertIn('時定数は C/G = 100 s', md['heat_capacity.ipynb'])
 
 
 if __name__ == '__main__':
