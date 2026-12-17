@@ -53,7 +53,7 @@ S149 の監査（`doc/audit/2026-12-17-optimization-deep-dive.md`）が挙げた
 - 1 回目に見えた `test_book_commands` の 2 件の失敗は、自分の試験の失敗ではなかった。核にした記録ファイル（共有のスクラッチの `core.log`）に、別セッション（S162 の worktree、868 件）の同名の記録が追記されていて、その失敗を読み違えた。自分の実行は 844 件 PASS=844 で、取り込み後の `test_book_commands` も OK。試験が worktree の外を読んでいる事実はない（`ROOT` は `__file__` から決まる）。
 - manifest: 最後のコミットで `scripts/handoff.py build --base "$(git rev-parse HEAD)"` → `verify`。
 - 未実行: FMU・OpenModelica を複数のプロセスで並列に動かす実験（L3-9 に「未実行」と書いた）、SciPy・Ipopt の実行、GPU。
-- CI（GitHub Actions）の結果: 【親が記入】
+- CI（GitHub Actions）の結果: S157 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
