@@ -24,10 +24,10 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 | 場所 | 中身 |
 | --- | --- |
-| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md` |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に `appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由） |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb`）、`marimo/` |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
 | `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
 | `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`、`research/`、`reports/`（検証報告。日付つきは当時の記録）、`setup/` |

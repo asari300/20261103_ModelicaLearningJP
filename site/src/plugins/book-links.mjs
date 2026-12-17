@@ -21,6 +21,10 @@ export function mapUrl(url, fromDir, { base, repoUrl, repoRoot }) {
     return { url: `${base}deep-dive/${id ? `${id}/` : ''}${frag}` };
   }
   if ((m = rel.match(/^book\/start\/([^/]+)\.md$/))) return { url: `${base}start/${m[1]}/${frag}` };
+  if ((m = rel.match(/^book\/appendix\/(.+)\.md$/))) {
+    const id = m[1].replace(/(^|\/)index$/, '');
+    return { url: `${base}appendix/${id ? `${id}/` : ''}${frag}` };
+  }
   if ((m = rel.match(/^book\/(glossary|references)\.md$/))) return { url: `${base}${m[1]}/${frag}` };
   if (rel === 'book/index.md') return { url: `${base}${frag}` };
   if (/^(book\/figures|data)\//.test(rel) && fs.existsSync(target) && fs.statSync(target).isFile()) return { url: `${base}${rel}${frag}` };

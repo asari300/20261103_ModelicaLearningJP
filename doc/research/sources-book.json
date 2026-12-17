@@ -11010,6 +11010,286 @@
       "evidence": "PyFMI の最新の版 2.24.0（2026-11-23）、LGPL-3.0、アーカイブされていないこと。掘り下げ L3-12 が引く。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 870,
+      "title": "OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、タグを除いて読んだ。要約を経由していない）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "セルは text・input・latex・group、入力セルは Shift+Enter で omc に評価させる、保存は XML のみで Mathematica と互換でない、DrControl は share/omnotebook/drcontrol。ガイドは v2.0.0-dev の表記。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 871,
+      "title": "GitHub API: OpenModelica/OMNotebook",
+      "url": "https://api.github.com/repos/OpenModelica/OMNotebook",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "archived: true、pushed_at: 2019-03-20、license: null。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 872,
+      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット",
+      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&per_page=3",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "path=OMNotebook の最新のコミットの日付は 2026-12-10 と 2026-12-04、2026-12-03。内容は機能の更新に限らない。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 873,
+      "title": "IJulia.jl の README（master）",
+      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で raw を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Pkg.add(\"IJulia\") は Jupyter が既にあれば kernelspec を入れる。無ければ notebook() が Conda.jl で Jupyter を入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 874,
+      "title": "GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "tag_name v1.34.5、published_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 875,
+      "title": "IJulia のマニュアル: Installation",
+      "url": "https://ijulia.org/stable/manual/installation/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "JUPYTER_DATA_DIR を尊重、ENV[\"JUPYTER\"] で既存の Jupyter を指す（Pkg.add の前に設定）、既定の kernel は --project=@. を渡す。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 876,
+      "title": "nbformat: The Notebook file format",
+      "url": "https://nbformat.readthedocs.io/en/latest/format_description.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "コードセルの execution_count は整数か null、4.5 以降すべてのセルに id がある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 877,
+      "title": "nbclient: Executing notebooks",
+      "url": "https://nbclient.readthedocs.io/en/latest/client.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "一部を取得（目次と見出しだけ確認した。使い方は手元の実行で確かめた）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "ページの題は Executing notebooks。API の細部は読んでいない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 878,
+      "title": "jupyter_client: Kernel specs",
+      "url": "https://jupyter-client.readthedocs.io/en/latest/kernels.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "kernelspec のディレクトリに kernel.json（argv など）、JUPYTER_PATH の場所も探される。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 879,
+      "title": "Pkg.jl: Project.toml and Manifest.toml",
+      "url": "https://pkgdocs.julialang.org/v1/toml-files/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Project.toml + Manifest.toml の組から、同じパッケージ環境を作り直せる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 880,
+      "title": "Pkg.jl: Working with Environments",
+      "url": "https://pkgdocs.julialang.org/v1/environments/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "instantiate は解決済みの Manifest.toml の版のとおりに入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 881,
+      "title": "GitHub API: JuliaLang/IJulia.jl",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "license.spdx_id MIT、archived false、pushed_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 882,
+      "title": "marimo のドキュメント（入口）",
+      "url": "https://docs.marimo.io/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "marimo は reactive な Python のノートで、ノートは純粋な Python として保存され、スクリプトとして実行できる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 883,
+      "title": "OpenModelica User's Guide: OMPython",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "OMPython の OMCSession* はすべて ZeroMQ を使い、omc は --interactive=zmq で起動する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [

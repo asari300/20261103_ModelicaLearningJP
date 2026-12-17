@@ -335,6 +335,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S156 | 完了（`feature/s156-solver-deep-dive-missing-a`。マージは親） | ソルバーの掘り下げ資料に、欠けていた主題の上位 5 件を 5 ページ足した（L1-9 初期化、L1-10 クロック、L2-9 連続拡張と密出力、L2-10 疎行列と Krylov 法、L3-10 実時間と固定刻み）。25 から 30 ページ。標準ライブラリだけの実験 5 本、OpenModelica 1.27.2 での初期化の実行（手元）、出典 [780]〜[791]（本文 6・要旨 6）、試験 18 件。残り 5 件は S159。CI の結果は、マージ後に親が作業記録へ書く |
 | 2026-12-17 | S159 | 完了（`feature/s159-solver-deep-dive-missing-b`。マージは親） | ソルバーの掘り下げ資料に、欠けていた主題の残り 5 件を 5 ページ足した（L1-11 ODE の外の方程式、L2-11 Radau IIA・Rosenbrock・IMEX、L2-12 感度、L3-11 並列・GPU・大規模系、L3-12 追加のツール）。30 から 35 ページ。標準ライブラリだけの実験 4 本、OpenModelica 1.27.2 の gbode 7 通りと並列の実測 1 回（手元）、出典 [792]〜[819]（本文 7・一部 9・要旨 12）。GPU と商用ツールは未実行。CI の結果は、マージ後に親が作業記録へ書く |
 | 2026-12-17 | S161 | 完了（`feature/s161-fix-terms-after-merge`。マージは親） | S158 と S156 を合わせた main の core の落ち 1 件（Jacobian の表記）を、S156 の 3 ページの 3 行で直した。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-17 | S162 | 完了（`feature/s162-notebook-appendix`。マージは親） | 付録 A「Notebook で学ぶ」（`book/appendix/notebooks/` の 4 ページ。サイトは `/appendix/`、ADR-0010）。Jupyter（Julia）のノート 2 本（`src/Jupyter/`、IJulia 1.34.5 のみ）と OMNotebook のノート 1 本（`src/OMNotebook/`）を、記録の数値と照合した（手元、ヘッドレス。18/18・7/7・4/4）。OMNotebook の画面でのセル評価は未実行。CI のジョブは足さない（判断待ち）。出典 [870]〜[883] |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
