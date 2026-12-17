@@ -39,7 +39,7 @@ S157・S160・S163 が足した最適化の掘り下げ資料の新しい 13 ペ
   - `validate_repository.py`: 0 error。`build_slides.py`: 36 章 489 スライド。
 - 字数（地の文、前 → 後、上限 4000）: L1-15 3514 → 3808、L2-13 2763 → 3102、L1-14 2922 → 3365、L1-13 3026 → 3189、L1-12 3298 → 3313、L2-9 3130 → 3170、L2-10 3117 → 3314、L2-11 2963 → 3163、L3-9 3338 → 3419、L3-11 3924 → 3941、L3-15 3641 → 3939、L3-6 3698 → 3758、L2-4 3797 → 3836。ほかは変えていない。最大は L1-5 の 3999。
 - 出典: 40 URL を `curl -sL` で 1 回ずつ GET（200 が 28、202 が 1、403 が 11）、22 DOI を Crossref と照合し 22 件一致。回避の取得はしていない。
-- core（`validate_all.py`、main 9aa755d と同じ。`git merge main` は Already up to date）: PASS 969 / FAIL 0 / SKIP 0（479 秒）。1 回目は PASS 968 / FAIL 1（`test_references_status` の件数の表。[857] の分を足していなかった）で、表を直して再実行した。`check_docs.py`: 文書 649・切れ 0 件（作業記録を足した後）。
+- core（`validate_all.py`、main 9aa755d と同じ。`git merge main` は Already up to date）: PASS 969 / FAIL 0 / SKIP 0（479 秒）。1 回目は PASS 968 / FAIL 1（`test_references_status` の件数の表。[857] の分を足していなかった）で、表を直して再実行した。`check_docs.py`: 文書 649・切れ 0 件（作業記録を足した後）。 main（7a506ab、S164 を含む）を取り込んだ後（手元）: core PASS 983 / FAIL 0 / SKIP 0、`build_figures.py --check` 44 モジュール 471 ファイル 差 0・誤り 0、`validate_repository.py` 0 error、`check_docs.py` 文書 653・切れ 0 件、`build_slides.py` 36 章 489 スライド、`site:check` 15 件 OK。取り込みで `doc/sessions/README.md`・`doc/plan/rebuild.md` の末尾の行が衝突し、両方残した。
 - `site:check`: 15 件 OK（13 秒）
 - ステージした差分の漏洩検査: 0 件（`/home/`・メール・トークン・ログイン名。作者メールは noreply のみ）
 - CI: 【親が記入】
