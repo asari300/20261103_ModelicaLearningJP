@@ -42,7 +42,7 @@
 - core（`validate_all.py`、main b7f5533 のまま、取り込みは Already up to date。520 秒）: PASS 1010 / FAIL 0 / SKIP 0（新しい試験 `test_marimo_dd_solver_extra.py` を含む）。
 - `build_figures.py --check`: 44 モジュール 471 ファイル、差 0、誤り 0。`build_slides.py`: 36 章 489 スライド（差なし）。`validate_repository.py`: 0 error。`check_docs.py`: 文書 656・相対リンク 1717・切れ 0 件。
 - 未実行: OpenModelica の実行（ノートは omc を動かさない）、GPU、並列の実測の再現（ノートでは使わない）。
-- CI: 【親が記入】
+- CI: S166 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
