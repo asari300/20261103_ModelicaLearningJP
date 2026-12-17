@@ -117,19 +117,19 @@ def dopri(f, t, x, h, k1):
     return new, low, k
 
 
-def adaptive_run(ts, rtol=E3_RTOL, atol=E3_ATOL, h0=E3_H0, t_end=E3_END):
+def adaptive_run(ts, rtol=E3_RTOL, atol=E3_ATOL, h0=E3_H0, t_end=E3_END, kp=KP):
     """E3: ts None is the continuous controller; otherwise the controller is held between ticks and the steps stop at every tick.
     Returns dict: steps (accepted + rejected), evaluations, ticks."""
     count = [0]
-    state = {'u': KP * R}
+    state = {'u': kp * R}
 
     def f(t, x):
         count[0] += 1
-        u = KP * (R - x[0]) if ts is None else state['u']
+        u = kp * (R - x[0]) if ts is None else state['u']
         return [x[1], -x[1] + u]
 
     t, x, h, tick = 0.0, [0.0, 0.0], h0, 0
-    state['u'] = KP * (R - x[0])
+    state['u'] = kp * (R - x[0])
     k1, attempts, rejected = f(t, x), 0, False
     while t < t_end - 1e-12:
         stop = t_end if ts is None else min(t_end, (tick + 1) * ts)
@@ -145,7 +145,7 @@ def adaptive_run(ts, rtol=E3_RTOL, atol=E3_ATOL, h0=E3_H0, t_end=E3_END):
             h = max(use * factor, h) if use < h else use * factor
             if ts is not None and abs(t - (tick + 1) * ts) < 1e-12:
                 tick += 1
-                state['u'] = KP * (R - x[0])
+                state['u'] = kp * (R - x[0])
                 k1 = f(t, x)                       # the input changed at the tick: the last stage of the step is no longer the next first stage
             else:
                 k1 = k[6]

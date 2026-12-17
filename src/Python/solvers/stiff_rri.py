@@ -206,7 +206,9 @@ def stability_values():
 N_CHAIN, C_CHAIN, KAPPA, T_CHAIN = 10, 200.0, 50.0, 0.5
 CHAIN_STEPS = (5, 10, 20, 40)
 TARGETS = (1e-4, 1e-6, 1e-8, 1e-10)
-SEARCH_STEPS = (3, 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560)
+# S164: 7 % ずつ増やした整数の候補（3 から 3000）。倍々の候補（DOUBLING_STEPS）だと、最安の方法が候補の粗さで入れ替わった（1e-8 で Radau IIA 3 段に見えた）
+SEARCH_STEPS = tuple(sorted({n for n in (round(3 * 1.07 ** k) for k in range(120)) if n <= 3000}))
+DOUBLING_STEPS = (3, 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560)
 
 
 def chain_problem(n=N_CHAIN, c=C_CHAIN, kappa=KAPPA):
@@ -238,14 +240,14 @@ def chain_table():
     return out
 
 
-def cheapest():
-    """For each target error and method: (steps, ops) of the first step count in SEARCH_STEPS that reaches the target, or None."""
+def cheapest(search=None):
+    """For each target error and method: (steps, ops) of the first step count in `search` (default SEARCH_STEPS) that reaches the target, or None."""
     f, jac = chain_problem()
     ref = rk4_reference()
     out = {}
     for m in METHODS:
         runs = []
-        for steps in SEARCH_STEPS:
+        for steps in (SEARCH_STEPS if search is None else search):
             y, cost, _ = integrate(m, f, jac, [0.0] * N_CHAIN, T_CHAIN, steps)
             err = max(abs(a - b) for a, b in zip(y, ref))
             runs.append((steps, err, cost['ops']))

@@ -125,7 +125,7 @@ R2026b の表示がある文書です [402][465][466][467]。新しいモデル�
 
 ## 入れられなかったもの
 
-SimulationX（ESI）と Simcenter Amesim は、公式の公開文書を見つけられませんでした（2026-12-17 に検索。取得できたものはなし）。Amesim について二次情報に LSODA・DASSL・DASKR などの名が出ますが、公式で確かめられないので表に入れていません。Dymola は、公式の文書でソルバーの一覧の表を取れませんでした（2026-12-17 に 3ds.com を検索し、上の 2 つを取得。Volume 1 は取得していません）。ログインが要る文書は取りに行きません。
+SimulationX（ESI）と Simcenter Amesim の公式文書は、このページを書いた時点では見つけられず、後の [L3-12](l3-12-more-tools.md) で取得して表にしました（S164 で直した）。Amesim の二次情報に出る LSODA・DASSL・DASKR などの名は、公式で確かめられないので、このページの表には入れていません。Dymola は、公式の文書でソルバーの一覧の表を取れませんでした（2026-12-17 に 3ds.com を検索し、上の 2 つを取得。Volume 1 は取得していません）。ログインが要る文書は取りに行きません。
 
 ## 数値例（この教材で実行したもの）
 
@@ -165,4 +165,4 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - [407] [Simulink: Fixed-Step Solvers in Simulink](https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html)（確認日 2026-12-17。ode1〜ode8、ode14x・ode1be。本文を取得。R2026b の表示）。
 - [323] [OpenModelica 利用者の手引き 1.27: Solving Modelica Models](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-17。`dassl`・`cvode` が `-s` の値であること。本文を取得）。
 - [475] [Assimulo の README](https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md)（確認日 2026-12-17。Hairer の Radau5・Rodas・Dopri5 が使えると書く。本文を取得）。
-- 【未確認】Dymola のソルバーの一覧（次数・剛さ）の公式の記述。Dymosim の表の出どころと版。Wolfram・MapleSim の版。MATLAB・Simulink の許容誤差の既定。SimulationX・Amesim のソルバー。Modelon の Radau5ODE などの種類・次数。商用ツールの実行時の挙動（未実行）。
+- 【未確認】Dymola のソルバーの一覧（次数・剛さ）の公式の記述。Dymosim の表の出どころと版。Wolfram・MapleSim の版。MATLAB・Simulink の許容誤差の既定。SimulationX・Amesim の、L3-12 に載せた以外のソルバーの詳細。Modelon の Radau5ODE などの種類・次数。商用ツールの実行時の挙動（未実行）。
