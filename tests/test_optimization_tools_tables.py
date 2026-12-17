@@ -3,7 +3,7 @@
 見るもの:
 - 出典の列を持つ表のすべての行が、`[番号]（取得状態）` を 1 つ以上持ち、番号が references.md と台帳（sources-book.json）に在り、
   括弧の取得状態が台帳の read_level と一致し、番号がページの出典の節に定義されていること。
-- 冒頭の近くに「未実行」と書いてあること。コードブロックは公式の例の引用で、各ブロックに「未実行」の語があること。
+- 冒頭の近くに「未実行」と書いてあること。L3-6 のコードブロックは、S163 から、この版で実行した呼び出しで、「未実行」の語が無いこと（S146 では公式の例の引用で、各ブロックに「未実行」があった）。
 - このセッションが足した [710]〜[759] が台帳に 50 件あり、すべて本文で、2 つのページがすべて引いていること（[759] は S146 では 404 で外し、S151 で [748] のリンクをそのまま取って足した）。
 - data/optimization-tools-libs/py_packages.csv と commercial.csv が、ページの表・台帳の URL と取得状態に合うこと。
 - 「同じ点」に書いた自作の値が、src/Python/optimization/ のソースの文字列と合うこと。
@@ -23,6 +23,7 @@ REFS = (ROOT / 'book/references.md').read_text(encoding='utf-8')
 CITE = re.compile(r'\[(\d+)\]（([^）]+)）')
 MINE = range(710, 760)
 REUSED = {470, 477, 478, 577, 578, 640, 643}
+RUN = {900, 901, 902}          # S163 が L3-6 に足した出典（pip の文書と PyPI の JSON）
 SRC = ROOT / 'src/Python/optimization'
 
 
@@ -79,7 +80,9 @@ class RowsMatchSources(unittest.TestCase):
             self.assertIn('未実行', '\n'.join(text.splitlines()[:18]), name)
             for block in re.findall(r'^```(\w*)\n(.*?)^```', text, re.M | re.S):
                 if block[0] == 'python':
-                    self.assertEqual(block[1].count('未実行'), 3 if name == 'L3-6' else 0, name)
+                    self.assertEqual(block[1].count('未実行'), 0, name)
+            if name == 'L3-6':
+                self.assertIn('この版で実行したもの', text, name)
 
     def test_no_price_or_ranking_words_are_used_as_claims(self):
         for name in PAGES:
@@ -102,7 +105,8 @@ class LedgerForThisSession(unittest.TestCase):
     def test_the_pages_cite_exactly_these_numbers_and_the_reused_ones(self):
         used = body_numbers(read('L3-6')) | body_numbers(read('L3-7'))
         self.assertEqual(used & set(MINE), set(MINE))
-        self.assertTrue(used - set(MINE) <= REUSED, used - set(MINE) - REUSED)
+        self.assertTrue(used - set(MINE) <= REUSED | RUN, used - set(MINE) - REUSED - RUN)
+        self.assertEqual(body_numbers(read('L3-6')) & RUN, RUN)
 
     def test_official_domains_for_the_commercial_page(self):
         allowed = ('https://www.3ds.com/', 'https://help.modelon.com/', 'https://www.mathworks.com/', 'https://reference.wolfram.com/')

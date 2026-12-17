@@ -337,6 +337,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S161 | 完了（`feature/s161-fix-terms-after-merge`。マージは親） | S158 と S156 を合わせた main の core の落ち 1 件（Jacobian の表記）を、S156 の 3 ページの 3 行で直した。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S162 | 完了（`feature/s162-notebook-appendix`。マージは親） | 付録 A「Notebook で学ぶ」（`book/appendix/notebooks/` の 4 ページ。サイトは `/appendix/`、ADR-0010）。Jupyter（Julia）のノート 2 本（`src/Jupyter/`、IJulia 1.34.5 のみ）と OMNotebook のノート 1 本（`src/OMNotebook/`）を、記録の数値と照合した（手元、ヘッドレス。18/18・7/7・4/4）。OMNotebook の画面でのセル評価は未実行。CI のジョブは足さない（判断待ち）。出典 [870]〜[883] |
 | 2026-12-17 | S157 | 完了（`feature/s157-optimization-deep-dive-missing-a`。マージは親） | 最適化の掘り下げ資料に、S149 の監査が挙げた欠けている主題のうち優先度の高い 6 つを足した（27 → 33 ページ）。制約の実務（L2-9）、停止基準・目的関数の単位・初期値（L1-12）、同定の妥当性確認（L1-13）、最適化器の並列評価（L3-9）、最適実験計画（L2-10）、不確かさのもとでの最適化（L2-11）。各ページに標準ライブラリだけの実験（`data/optimization-extra-a/`、試験 `tests/test_optimization_extra_a.py`）を付け、出典 [820]〜[831] を足した。FMU の並列は未実行。残り 6 主題は S160。 |
+| 2026-12-17 | S163 | 完了（`feature/s163-optimization-libs-run`。マージは親） | L3-6 を、使い捨ての venv に入れたライブラリの実行で書き直し、L3-15 を足した（自作との解・評価回数・種ごとの幅）。既定値 38 項目のうち 9 項目が文書と違い、SALib は出力を標準化する。出典 [900]〜[902]。CI の結果は、マージ後に親が作業記録に書く |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 

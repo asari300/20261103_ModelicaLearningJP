@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-17",
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "versions": {
+    "scipy": "1.18.1",
+    "SALib": "1.6.0",
+    "optuna": "5.1.0",
+    "pydoe": "1.8.0",
+    "pymoo": "0.6.2",
+    "scikit-optimize": "0.10.2"
+  },
+  "wheels_total": 45,
+  "install": {
+    "seconds": 46,
+    "venv_mb_before": 14,
+    "venv_mb_after": 559,
+    "wheels": 45,
+    "measured": "2026-12-17 by hand (pip install --only-binary=:all:, one process)"
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 <venv>/bin/python src/Modelica/optimization-experiments/refresh_optimization_libs.py",
+  "requirements": "requirements-optlibs.txt (pip install --only-binary=:all: --require-hashes, in a throw-away venv outside the repository)",
+  "threads": "one (OMP/OpenBLAS/MKL = 1, workers=1, no n_jobs, no database: Optuna studies live in memory)",
+  "limits": "idle CPU >= 40 % and MemAvailable >= 2000 MB before each experiment; one experiment of tens of seconds",
+  "resources": {
+    "min_available_mb": 3919,
+    "longest_experiment": "global",
+    "longest_seconds": 93,
+    "seconds": {
+      "ident": 1,
+      "global": 93,
+      "sens": 4,
+      "budget": 3,
+      "skopt": 62,
+      "nsga": 32,
+      "defaults": 5
+    }
+  },
+  "own_code": "src/Python/optimization/ (standard library only), unchanged"
+}

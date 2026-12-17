@@ -25,7 +25,7 @@
 - 1 次: `S_i ≈ mean(f(B)(f(AB_i) − f(A))) / V`（Saltelli ほか 2010 [575]）
 - 全効果: `ST_i ≈ mean((f(A) − f(AB_i))²) / (2V)`（Jansen 1999 [576]）
 
-`V` は `f(A)` と `f(B)` を合わせた分散です。SALib 1.5.2 の `sobol.analyze` は、この 2 式で計算しています（ソースを読みました）[577]。この教材の標本は、擬似乱数 `random.Random(種).random()` で、準乱数の Sobol' 列ではありません。SALib は入れていません。
+`V` は `f(A)` と `f(B)` を合わせた分散です。SALib 1.5.2 の `sobol.analyze` は、この 2 式に出力の標準化を足して計算しています（ソースを読みました。実行は L3-15）[577]。この教材の標本は、擬似乱数 `random.Random(種).random()` で、準乱数の Sobol' 列ではありません。
 
 ## Ishigami 関数で確かめる
 
@@ -109,7 +109,7 @@ python3 -m unittest tests/test_optimization_experiments_l2b.py
 - 前のページ: [L1-2 感度解析の入口](l1-2-sensitivity.md)、[L1-8 モンテカルロ法と不確かさ](l1-8-monte-carlo.md)
 - 関連: [L2-3](l2-3-adjoint.md)（局所の感度を微分方程式で得る方法）
 - 次のページ: [L2-5 ベイズ推定と事後分布](l2-5-bayes.md)
-- SALib との対応: [L3-6](l3-6-py-libs.md)
+- SALib との対応と実行: [L3-6](l3-6-py-libs.md)、[L3-15](l3-15-libs-run.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

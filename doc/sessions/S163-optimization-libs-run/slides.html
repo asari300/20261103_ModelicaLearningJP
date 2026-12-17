@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S163 最適化ライブラリの実行 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S163 最適化ライブラリの実行">
+
+<section class="slide" id="S01">
+  <span class="tag">S163 · 2026-12-17 · P6</span>
+  <h1>最適化ライブラリの実行</h1>
+  <p class="lead">L3-6 の「公式の記述」を、この版で動かして確かめた</p>
+  <div class="big">6 ライブラリ・<b>45 個の wheel</b>・<b>38 項目</b>の既定値のうち <b>9 項目</b>が文書と違った</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>SciPy・SALib・Optuna・pydoe・pymoo・scikit-optimize を使い捨ての venv に入れる</li>
+    <li>自作と同じ問題・同じ種の整数で解き、解・評価回数・種ごとの幅を比べる</li>
+    <li>L3-6 を書き直し、L3-15 を足し、27 章の「手元に無い」を直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>入れ方</td><td>リポジトリの外の venv、wheel のみ、ハッシュ固定</td><td>環境・CI を変えない。使い終えたら消す</td></tr>
+    <tr><td>結論</td><td>種ごとの幅と一緒に書き、一般化しない</td><td>1 回の結果を一般則にしない</td></tr>
+    <tr><td>試験</td><td>CSV とページの照合だけ。ライブラリを import しない</td><td>core に SKIP を作らない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つかった食い違い</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="SALib は出力を標準化してから Sobol 指数を計算する">
+    <rect class="svg-box" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">自作の式（生の Y）</text>
+    <line class="svg-line" x1="240" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box-accent" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">S1 が最大 0.0275 違う</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests/test_optimization_libs_run.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">93 s</span><span class="l">最長の実験</span></div>
+    <div class="kpi"><span class="n">3919 MB</span><span class="l">空きメモリの最小</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の結果は、マージ後に親が作業記録に書く</li>
+    <li>オーナー判断待ち 5 件は解説書の「次回」</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

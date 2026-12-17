@@ -1,0 +1,5 @@
+solver,dimension,trials,success_percent,se_percent,block_min_percent,block_max_percent,median_evaluations,min_evaluations,max_evaluations,own_success_percent,own_median_evaluations
+"differential_evolution rand1bin F 0.5 CR 0.9 pop 20, budget 200",2,200,11.5,2.3,6.0,16.0,200.0,200,200,5.5,200.0
+"differential_evolution rand1bin F 0.5 CR 0.9 pop 20, budget 500",2,200,56.0,3.5,48.0,68.0,500.0,500,500,50.5,500.0
+"differential_evolution rand1bin F 0.5 CR 0.9 pop 20, budget 1000",2,200,96.0,1.4,92.0,98.0,1000.0,1000,1000,98.5,1000.0
+differential_evolution defaults,2,200,94.5,1.6,92.0,98.0,1953.0,702,2403,,

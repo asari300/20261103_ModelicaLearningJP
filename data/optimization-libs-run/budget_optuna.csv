@@ -1,0 +1,49 @@
+problem,method,seeds,evaluations,median_gap,min_gap,max_gap
+room,"own random (stored, L2-6)",16,9,30.21,1.85,526.06
+room,"own random (stored, L2-6)",16,16,13.96,1.85,36.38
+room,"own random (stored, L2-6)",16,25,10.52,0.67,34.31
+room,"own random (stored, L2-6)",16,36,7.13,0.67,24.86
+room,"own ei (stored, L2-6)",16,9,15.26,4.36,36.82
+room,"own ei (stored, L2-6)",16,16,8.64,4.36,19.72
+room,"own ei (stored, L2-6)",16,25,7.31,2.30,18.61
+room,"own ei (stored, L2-6)",16,36,2.30,2.24,9.40
+room,Optuna TPESampler (defaults),16,9,19.62,6.27,42.88
+room,Optuna TPESampler (defaults),16,16,8.31,2.87,24.29
+room,Optuna TPESampler (defaults),16,25,6.26,1.45,19.50
+room,Optuna TPESampler (defaults),16,36,4.39,0.78,7.72
+room,Optuna RandomSampler,16,9,19.62,6.27,42.88
+room,Optuna RandomSampler,16,16,12.11,3.66,34.48
+room,Optuna RandomSampler,16,25,10.01,0.76,34.48
+room,Optuna RandomSampler,16,36,8.34,0.76,24.59
+room,Optuna QMCSampler (defaults: scramble=False),16,9,3.76,3.76,3.76
+room,Optuna QMCSampler (defaults: scramble=False),16,16,3.76,3.76,3.76
+room,Optuna QMCSampler (defaults: scramble=False),16,25,3.76,3.76,3.76
+room,Optuna QMCSampler (defaults: scramble=False),16,36,3.76,3.76,3.76
+room,Optuna QMCSampler (scramble=True),16,9,21.71,1.87,37.83
+room,Optuna QMCSampler (scramble=True),16,16,8.24,0.17,27.70
+room,Optuna QMCSampler (scramble=True),16,25,6.07,0.17,12.98
+room,Optuna QMCSampler (scramble=True),16,36,5.71,0.17,12.98
+rastrigin,"own random (stored, L2-6)",16,9,18.61,4.74,28.11
+rastrigin,"own random (stored, L2-6)",16,16,13.06,4.74,25.00
+rastrigin,"own random (stored, L2-6)",16,25,10.91,4.74,18.87
+rastrigin,"own random (stored, L2-6)",16,36,7.97,3.17,16.88
+rastrigin,"own ei (stored, L2-6)",16,9,11.04,1.63,28.43
+rastrigin,"own ei (stored, L2-6)",16,16,9.97,1.63,23.00
+rastrigin,"own ei (stored, L2-6)",16,25,9.97,1.63,23.00
+rastrigin,"own ei (stored, L2-6)",16,36,8.30,1.39,16.91
+rastrigin,Optuna TPESampler (defaults),16,9,11.33,1.17,25.09
+rastrigin,Optuna TPESampler (defaults),16,16,10.09,1.17,22.22
+rastrigin,Optuna TPESampler (defaults),16,25,8.54,1.17,13.47
+rastrigin,Optuna TPESampler (defaults),16,36,8.54,1.17,13.47
+rastrigin,Optuna RandomSampler,16,9,11.33,1.17,25.09
+rastrigin,Optuna RandomSampler,16,16,9.55,1.17,23.55
+rastrigin,Optuna RandomSampler,16,25,9.08,1.17,15.76
+rastrigin,Optuna RandomSampler,16,36,8.42,1.17,13.96
+rastrigin,Optuna QMCSampler (defaults: scramble=False),16,9,0.00,0.00,0.00
+rastrigin,Optuna QMCSampler (defaults: scramble=False),16,16,0.00,0.00,0.00
+rastrigin,Optuna QMCSampler (defaults: scramble=False),16,25,0.00,0.00,0.00
+rastrigin,Optuna QMCSampler (defaults: scramble=False),16,36,0.00,0.00,0.00
+rastrigin,Optuna QMCSampler (scramble=True),16,9,14.33,4.24,24.13
+rastrigin,Optuna QMCSampler (scramble=True),16,16,11.34,2.47,17.95
+rastrigin,Optuna QMCSampler (scramble=True),16,25,9.00,2.47,16.48
+rastrigin,Optuna QMCSampler (scramble=True),16,36,8.92,1.94,12.97

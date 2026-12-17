@@ -37,7 +37,8 @@
 | 設計を 1 つでなく、前線ごと進化計算で求めるには（NSGA-II） | [L2-8 多目的最適化（NSGA-II）](l2-8-nsga2.md) |
 | FMU は感度・随伴・状態の保存に対応しているか。掃引で FMU を使い回せるか | [L3-2 FMI の能力フラグと最適化](l3-2-fmi-flags.md) |
 | OMPython・OMSens・OMSysIdent・OMOptim は、いま使えるか | [L3-5 OMPython・OMSens・OMSysIdent・OMOptim の現状](l3-5-om-tools.md) |
-| SciPy・SALib・pyDOE・Optuna の何が、自作のどれに当たるか | [L3-6 SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md) |
+| SciPy・SALib・pyDOE・Optuna の何が、自作のどれに当たるか | [L3-6 SciPy・SALib・pyDOE・Optuna・pymoo（この版で実行して確かめた）](l3-6-py-libs.md) |
+| 同じ問題を自作とライブラリで解くと、解・評価回数・種ごとの幅はどう違うか | [L3-15 自作とライブラリの比較](l3-15-libs-run.md) |
 | Dymola・Modelon OCT・MATLAB・Wolfram に、同じ機能はあるか（名前だけ） | [L3-7 商用ツールの対応表](l3-7-commercial.md) |
 | 建物の制御の評価（BOPTEST の KPI）と、GenOpt のアルゴリズムは | [L3-8 BOPTEST と GenOpt](l3-8-boptest-genopt.md) |
 | 制約つきの問題に解があるか。どの制約が効いているか。違反の許容と、制約の単位は | [L2-9 制約の実務](l2-9-constraints.md) |
@@ -56,7 +57,7 @@
 | 調べる | 値を変えると結果はどうなるか。何が効くか。結果はどれだけ不確かか | T01 掃引、T02 実験計画、T03 局所感度、T04 大域的感度、T13 不確かさ | 33・36 章 | [L1-1](l1-1-sweep-and-doe.md)、[L1-2](l1-2-sensitivity.md)、[L1-8](l1-8-monte-carlo.md)、[L2-3](l2-3-adjoint.md)、[L2-4](l2-4-sobol.md)、[L3-1](l3-1-omc-override-sweep.md)、[L3-3](l3-3-omc-forward-sensitivity.md)、[L3-2](l3-2-fmi-flags.md) |
 | 合わせる | 測定にモデルを合わせるには。合っているとは何か | T05 同定、T06 ベイズ推定、T15 検証と妥当性確認 | 33 章 | [L1-3](l1-3-identification.md)、[L1-13](l1-13-validate-fit.md)、[L2-1](l2-1-least-squares-qr-svd.md)、[L2-5](l2-5-bayes.md)、[L2-10](l2-10-experiment-design.md)、[L3-5](l3-5-om-tools.md) |
 | 決める | どの値にするのが最良か。時間の関数として決めるには | T07〜T12 最適化・多目的・動的最適化・MPC、T14 サロゲート | 28・36 章 | [L1-4](l1-4-search-methods.md)、[L1-5](l1-5-gradient-methods.md)、[L1-6](l1-6-global-methods.md)、[L1-7](l1-7-pareto-front.md)、[L1-9](l1-9-multistep-mpc.md)、[L1-10](l1-10-surrogate.md)、[L1-12](l1-12-stop-scale-start.md)、[L2-2](l2-2-kkt-sqp-interior-point.md)、[L2-6](l2-6-gp-bo.md)、[L2-7](l2-7-shooting.md)、[L2-8](l2-8-nsga2.md)、[L2-9](l2-9-constraints.md)、[L2-11](l2-11-uncertain-opt.md)、[L3-4](l3-4-omc-optimize.md) |
-| 土台 | 全体の費用と再現性 | T16 計算コスト、T17 再現性 | 16 章 | [L1-1](l1-1-sweep-and-doe.md)、[L1-11](l1-11-cost-reproducibility.md)、[L3-6](l3-6-py-libs.md)、[L3-7](l3-7-commercial.md)、[L3-8](l3-8-boptest-genopt.md)、[L3-9](l3-9-parallel.md) |
+| 土台 | 全体の費用と再現性 | T16 計算コスト、T17 再現性 | 16 章 | [L1-1](l1-1-sweep-and-doe.md)、[L1-11](l1-11-cost-reproducibility.md)、[L3-6](l3-6-py-libs.md)、[L3-7](l3-7-commercial.md)、[L3-8](l3-8-boptest-genopt.md)、[L3-9](l3-9-parallel.md)、[L3-15](l3-15-libs-run.md) |
 
 どの動詞も、モデルを何度も動かします。回数が増えれば総時間が `N_runs × t_run`（16 章）で伸びるので、どの話題でも「何回動かすか」を数えます。
 
@@ -155,10 +156,11 @@ S122 の調査の構成案は、各話題に外観・中身を追う・実装と
 | L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
 | L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |
 | L3-5 | [OMPython・OMSens・OMSysIdent・OMOptim の現状](l3-5-om-tools.md) | 手引きの記述、リポジトリの状態（日付）、手元の配布物にあるか。入れず動かしていない | あり |
-| L3-6 | [SciPy・SALib・pyDOE・Optuna の対応表](l3-6-py-libs.md) | 道具の関数・既定値と保守の状態の表、自作との同じ点・違う点。入れず・実行せず、公式の記述の範囲 | あり |
+| L3-6 | [SciPy・SALib・pyDOE・Optuna・pymoo（この版で実行して確かめた）](l3-6-py-libs.md) | 版・容量・入れ方、公式の記述と実際の既定値の突き合わせ、文書と食い違った点、自作との対応。使い捨ての venv で実行（手元） | あり |
 | L3-7 | [商用ツールの対応表](l3-7-commercial.md) | Dymola・Modelon OCT・MATLAB / Simulink Design Optimization・Wolfram の機能の名前。公式の記述の範囲 | あり |
 | L3-8 | [BOPTEST と GenOpt](l3-8-boptest-genopt.md) | テストケース・KPI・API と 36 章の評価量の対応、GenOpt のアルゴリズムと L1 の方法の対応。未実行 | あり |
 | L3-9 | [最適化器の並列評価](l3-9-parallel.md) | 世代並列の差分進化（池の結果が `map` と一致）、1 回の評価の長さと並列の倍率の手元の実測、バッチのベイズ最適化。FMU の並列は未実行 | あり |
+| L3-15 | [自作とライブラリの比較](l3-15-libs-run.md) | 同定・差分進化・Sobol と Morris・TPE とベイズ最適化・NSGA-II・ラテン超方格を、自作とライブラリで同じ問題・同じ種の整数で解いた数字と、種ごとの幅。手元で実行 | あり |
 
 ## 網羅性の点検
 
@@ -223,7 +225,7 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 ## この資料の数値
 
-数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）、[`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）、[`data/optimization-l2c/`](../../../data/optimization-l2c/README.md)（L2-5・L2-6・L2-8）、[`data/optimization-extra-a/`](../../../data/optimization-extra-a/README.md)（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは入れていません）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
+数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）、[`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）、[`data/optimization-l2c/`](../../../data/optimization-l2c/README.md)（L2-5・L2-6・L2-8）、[`data/optimization-extra-a/`](../../../data/optimization-extra-a/README.md)（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは、L3-6・L3-15 で使い捨ての venv に入れて手元で実行しました。結果は [`data/optimization-libs-run/`](../../../data/optimization-libs-run/README.md)）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。
 
 ## 出典
 

@@ -1,0 +1,17 @@
+problem,method,seeds,evaluations,median_gap,min_gap,max_gap
+room,"own EI (L2-6), same 4 seeds",4,9,10.69,4.36,14.59
+room,"own EI (L2-6), same 4 seeds",4,16,4.36,4.36,14.59
+room,"own EI (L2-6), same 4 seeds",4,25,4.36,4.36,14.59
+room,"own EI (L2-6), same 4 seeds",4,36,4.36,2.30,8.39
+room,scikit-optimize gp_minimize (defaults),4,9,17.67,2.69,38.97
+room,scikit-optimize gp_minimize (defaults),4,16,2.62,0.52,3.72
+room,scikit-optimize gp_minimize (defaults),4,25,2.62,0.00,3.72
+room,scikit-optimize gp_minimize (defaults),4,36,2.33,0.00,3.43
+rastrigin,"own EI (L2-6), same 4 seeds",4,9,10.56,3.62,16.91
+rastrigin,"own EI (L2-6), same 4 seeds",4,16,10.56,3.62,16.91
+rastrigin,"own EI (L2-6), same 4 seeds",4,25,9.02,3.62,16.91
+rastrigin,"own EI (L2-6), same 4 seeds",4,36,9.02,3.62,16.91
+rastrigin,scikit-optimize gp_minimize (defaults),4,9,16.22,11.41,21.97
+rastrigin,scikit-optimize gp_minimize (defaults),4,16,12.93,7.91,16.84
+rastrigin,scikit-optimize gp_minimize (defaults),4,25,8.98,4.42,16.84
+rastrigin,scikit-optimize gp_minimize (defaults),4,36,3.85,1.23,16.83

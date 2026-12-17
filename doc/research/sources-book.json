@@ -11530,6 +11530,66 @@
       "evidence": "標本平均近似（SAA）の名前の出どころとして挙げる（L2-11）。内容は引いていない。",
       "read_level": "summary",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 900,
+      "title": "pip documentation: Secure installs",
+      "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を保存して読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。ハッシュの検査（`--require-hashes`）と、ソース配布物を禁じる `--only-binary :all:` の説明。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 901,
+      "title": "pip documentation: pip install",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で HTML を保存し、`--only-binary` の項を読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。`--only-binary <format_control>` の項の存在。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 902,
+      "title": "PyPI: scipy 1.18.1 の JSON",
+      "url": "https://pypi.org/pypi/scipy/1.18.1/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で JSON を取得。入れた 45 件の wheel の SHA-256 を、同じ形の URL（`/pypi/<名前>/<版>/json`）の `urls[].digests.sha256` と照合し、全件一致。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L3-6 が引く。scipy 1.18.1 の cp314 manylinux wheel の SHA-256 は ac0333bdf383…。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
     }
   ],
   "existing_numbers_rechecked": [
