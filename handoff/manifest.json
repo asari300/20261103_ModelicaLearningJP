@@ -1,6 +1,6 @@
 {
-  "git_base": "6d37606917af2a683b95619bb3e994a7a5d967d9",
-  "created_utc": "2026-12-17T07:46:34.378839+00:00",
+  "git_base": "0741c256f44b2318d5c0f4835aa4d03d02558458",
+  "created_utc": "2026-12-17T08:17:29.139339+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -250,7 +250,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "size": 44865,
-      "sha256": "e6f7ff35681b6927a06aa9fa26bd4faba2a6d3632c37ea36552b8760b1c9308c"
+      "sha256": "42cba50ebc02defa23370199c570a929deb627cb6b2483a7a314a42eb8c050bd"
     },
     {
       "path": ".gitignore",
@@ -4484,8 +4484,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 160927,
-      "sha256": "0db8464ceaa27ba9c8b6e84063eca1aca6adb79eefee4a811cc49a722948a741"
+      "size": 161422,
+      "sha256": "a6f81c558232c9e95b3cb5bffd218d11e45eb23f53045bdb7818e980f6e9e9d8"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4729,8 +4729,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 129496,
-      "sha256": "d32152dfafb3c268af9bd22cf0e25deba101a0533cbc77dfcf6a0fdc2daa5523"
+      "size": 130207,
+      "sha256": "a106fa3971f43c63fde5b064c32727e6d64234ed1fb90264f67afc81514378ca"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6368,6 +6368,16 @@
       "sha256": "9aee8bea72f8fc518af929ca791bf4143cda051e8cbc9b4bcb0b0a8fb6a2d421"
     },
     {
+      "path": "doc/sessions/S169-core-timeout-headroom/slides.html",
+      "size": 3219,
+      "sha256": "d95e733eff09be21b4e9e1539aa4c51d24436e78e1f8067f6edbd2abad2fbe09"
+    },
+    {
+      "path": "doc/sessions/S169-core-timeout-headroom/\u89e3\u8aac\u66f8.md",
+      "size": 8975,
+      "sha256": "61374f546521e222e32ca9cdc6ebfea1273a450fa5ec0edf82e624b36e842adf"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7526,6 +7536,11 @@
       "path": "log/work/2026-12-17-s167-marimo-optimization-new-pages.md",
       "size": 4021,
       "sha256": "69c497537647579c2a443c819ab2746c731bfb307ea0ecbc7fb5469105307635"
+    },
+    {
+      "path": "log/work/2026-12-17-s169-core-timeout-headroom.md",
+      "size": 2794,
+      "sha256": "16148c6f2a92e7c7ec635d590bd02e0de022ae8d57d1a1cca8c3426ddc9a3020"
     },
     {
       "path": "log/work/_TEMPLATE.md",

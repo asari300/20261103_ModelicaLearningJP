@@ -343,6 +343,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S164 | 完了（`feature/s164-solver-new-pages-audit`。マージは親） | S156・S159 のソルバーの掘り下げ 10 ページの監査（`doc/audit/2026-12-17-solver-new-pages.md`）。指摘 15 件（高 2・中 6・低 6・残 1。直したのは 11 件）。L1-10 の説明の誤り、L2-11 の最安の方法の表（歩数の候補を倍々から 7 % 刻みに）、L1-9 の omc の理由（ログで確認）、L2-12 の数え方の説明、L3-2 の古い記述を直し、試験 14 件を足した。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S167 | 完了（`feature/s167-marimo-optimization-new-pages`。マージは親） | 最適化の新しいページ 9 ページの marimo ノートを 7 本足した（`src/marimo/dd_optimization_{stop_start,validate,feasible_integer,experiment_design,robust,estimation,events}.py`、部品 `_dd_optimization_extra.py`、試験 `tests/test_marimo_dd_optimization_extra.py`）。実ブラウザで部品 50 個を動かした。L3-9・L3-10・L3-15・L1-14 は見送り。 | 本セッションのスライドと解説書（`doc/sessions/S167-marimo-optimization-new-pages/`） |
 | 2026-12-17 | S166 | 完了（`feature/s166-marimo-solver-new-pages`。マージは親） | ソルバーの新しいページの marimo ノートを 6 本足した（`src/marimo/dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py`、8 ページ、共有の部品 `_dd_solver_extra.py`、試験 `tests/test_marimo_dd_solver_extra.py`）。ブラウザで 30 部品を動かして確かめ、既定値は CSV の 143 行と照合した。L1-11 の発散の条件を足した。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-17 | S169 | 完了（`feature/s169-core-timeout-headroom`。マージは親） | `core` ジョブの `timeout-minutes` を 10 分から 30 分にした（最大 9.3 分で余裕 1.1 倍だった。ほかのジョブは 5 倍以上で変えない）。試験は変えていない。伸びの 68% は図のモジュール 44 個の再現性の試験で、次に 2 倍を切るのは core が約 1300 件（見積もり）。CI の結果は、マージ後に親が作業記録に書く |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
