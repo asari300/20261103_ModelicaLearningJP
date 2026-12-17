@@ -1,0 +1,5 @@
+rule,cap_kw,mean_cost,p95_cost,worst_cost,share_within_limit
+nominal,5,1893.8,2780.1,3055.9,0.5715
+mean,6,1887.2,2533.5,2721.4,0.7875
+worst,7.25,1969.5,2485.9,2619.5,0.9815
+chance,6.75,1930.0,2482.9,2634.8,0.9120

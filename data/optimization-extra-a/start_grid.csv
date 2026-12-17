@@ -1,0 +1,5 @@
+method,succeeded,failed,median_iterations_of_successes,max_iterations_of_successes
+gn,32,17,7,9
+gn-damped,49,0,7,13
+bfgs,46,3,13.5,300
+nelder-mead,49,0,118,141

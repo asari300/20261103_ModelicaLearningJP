@@ -110,6 +110,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 - 関連: [L1-7 重み付き和とパレート前線](l1-7-pareto-front.md)（失敗を目的関数にどう入れるか）
 - [L3-2](l3-2-fmi-flags.md)（FMU の複数インスタンス）
 - `t_run` の実測: [L3-1 OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md)（0.02 s の桁）
+- 最適化器の並列評価の実測: [L3-9 最適化器の並列評価](l3-9-parallel.md)
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

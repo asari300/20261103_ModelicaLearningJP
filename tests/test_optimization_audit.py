@@ -1,4 +1,4 @@
-"""最適化の掘り下げ資料（book/deep-dive/optimization/、入口 1 + 27 ページ）の通し監査 S149 の試験。標準ライブラリだけ、通信しない、数秒。
+"""最適化の掘り下げ資料（book/deep-dive/optimization/、入口 1 + 33 ページ）の通し監査 S149 の試験。標準ライブラリだけ、通信しない、数秒。
 
 監査で見つけた誤りと、既存の CLAIMS・試験が守っていなかった数字を、CSV に当てて固定する。
 - 古くなった記述（「準備中」「実行していません」「L1-4 で扱う」「L1-2 が引いた」）が戻らないこと。L2・L3 ができたあとの書き方
@@ -305,8 +305,8 @@ class Form(unittest.TestCase):
                     self.assertFalse(prev.strip(), where + ' heading-before')
                     self.assertFalse(nxt.strip(), where + ' heading-after')
 
-    def test_there_are_27_pages_and_no_mermaid(self):
-        self.assertEqual(len(all_pages()), 27)
+    def test_there_are_33_pages_and_no_mermaid(self):
+        self.assertEqual(len(all_pages()), 33)
         for p in all_pages() + [OPT / 'index.md']:
             self.assertNotIn('```mermaid', p.read_text(encoding='utf-8'), p.name)
 
