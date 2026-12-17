@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import EntryPage from '../../components/EntryPage.astro';
+import { deepSlug } from '../../lib/book';
+// 付録（book/appendix/、S162）。Notebook で学ぶ付録の入口は /appendix/notebooks/、各ページは /appendix/notebooks/jupyter/ など
+export async function getStaticPaths() {
+  return (await getCollection('appendix')).map((entry) => ({ params: { slug: deepSlug(entry.id) }, props: { entry } }));
+}
+---
+<EntryPage entry={Astro.props.entry} kind="付録" />

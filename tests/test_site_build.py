@@ -4,6 +4,7 @@ Node が要るので core には入れず、群 `site` に置く。site/dist が
 標準ライブラリだけ。検査:
 - 36 章・全演習・目次・用語集・参考文献のページがあり、章と演習の H1 が book/ の Markdown と一致する。
 - 掘り下げ資料（book/deep-dive/、S123）のページ: README、話題の入口、各ページが出ていて、H1 が Markdown と一致し、入口の一覧が実在のページへだけ張る。目次から入口へ行ける（05 章は字数の上限のため変えていない）。
+- 付録（book/appendix/、S162）: 入口と 3 ページが出ていて、H1 が Markdown と一致し、入口が 3 ページへ張り、目次から入口へ行ける。
 - 内部リンクと画像（href・src・#アンカー）が切れていない。サイトに置いたもの（book/figures と data/ の図）も含めて見る。
 - 外部の読み込み（script・link・img・iframe などの src・href、CSS の @import・url()）が 0。外部へのリンク（<a href>）は読み込みでないので数えない。
 - 絶対パス（/home/ など）がビルド結果に入っていない。
@@ -211,6 +212,19 @@ class BuiltSite(unittest.TestCase):
             self.assertIn(f'{BASE}deep-dive/optimization/{md.stem}/', hrefs, f'入口に {md.name} へのリンクが無い')
             self.assertTrue((DIST / f'deep-dive/optimization/{md.stem}/index.html').is_file(), md.name)
         self.assertIn(f'{BASE}deep-dive/optimization/', {v for _, _, v in self.page('index.html').refs}, '目次から最適化の入口へ行けない')
+
+    def test_notebook_appendix_is_built_from_markdown_and_linked_from_the_toc(self):
+        appx = ROOT / 'book/appendix/notebooks'
+        names = sorted(p.stem for p in appx.glob('*.md'))
+        self.assertEqual(names, ['index', 'jupyter', 'marimo', 'omnotebook'])
+        for stem in names:
+            page = self.page('appendix/notebooks/index.html' if stem == 'index' else f'appendix/notebooks/{stem}/index.html')
+            self.assertEqual(plain(page.h1), plain(md_h1(appx / f'{stem}.md')), stem)
+        hrefs = {v for _, _, v in self.page('appendix/notebooks/index.html').refs}
+        for stem in names[1:]:
+            self.assertIn(f'{BASE}appendix/notebooks/{stem}/', hrefs, f'入口に {stem} へのリンクが無い')
+        self.assertIn(f'{BASE}appendix/notebooks/', {v for _, _, v in self.page('index.html').refs}, '目次から付録の入口へ行けない')
+        self.assertEqual(len(list((DIST / 'appendix').rglob('index.html'))), 4)
 
     def test_no_broken_internal_links_no_external_loads_no_absolute_paths(self):
         self.assertEqual(all_problems(DIST), [])

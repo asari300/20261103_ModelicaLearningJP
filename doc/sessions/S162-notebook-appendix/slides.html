@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S162 付録 A Notebook で学ぶ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S162 付録 A Notebook で学ぶ">
+
+<section class="slide" id="S01">
+  <span class="tag">S162 · 2026-12-17 · 教材（付録）</span>
+  <h1>Notebook で学ぶ付録を、章の外に足した</h1>
+  <p class="lead">OMNotebook と Jupyter（Julia）を、すでにある marimo と並べた</p>
+  <div class="big">同じ RC と熱容量を、<b>3 つの Notebook</b>で記録と照合する</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>所有者の判断（2026-12-17「依存を足す」）を受けて、付録 A を作る</li>
+    <li>4 ページ: 入口、OMNotebook、Jupyter（Julia）、marimo</li>
+    <li>Julia のノート 2 本と OMNotebook のノート 1 本を置き、記録の数値と照合する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>置き場</td><td>book/appendix/notebooks/（章の外）</td><td>36 章の字数・型の検査に巻き込まない</td></tr>
+    <tr><td>Julia の依存</td><td>IJulia だけ。標準ライブラリで書く</td><td>OrdinaryDiffEq は +112 MB と測り、足さなかった</td></tr>
+    <tr><td>出力</td><td>消してコミット</td><td>絶対パスと時刻を公開リポジトリに入れない</td></tr>
+    <tr><td>CI</td><td>ジョブを足さない</td><td>波及が章と図解に及ぶ。判断待ち</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>照合の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="Notebook と記録の照合">
+    <rect class="svg-box-accent" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">package.mo</text>
+    <line class="svg-line" x1="240" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">3 つのノート</text>
+    <line class="svg-line" x1="520" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">CSV と章の数値</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現と検証</span>
+  <h1>実行した（手元・ヘッドレス）</h1>
+  <pre><code>.venv-jupyter/bin/python scripts/notebook_check.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">18/18</span><span class="l">rc_euler</span></div>
+    <div class="kpi"><span class="n">7/7</span><span class="l">heat_capacity</span></div>
+    <div class="kpi"><span class="n">4/4</span><span class="l">.onb（omc）</span></div>
+    <div class="kpi"><span class="n">4m20s</span><span class="l">IJulia の導入</span></div>
+  </div>
+  <p>OMNotebook の画面でのセル評価は未実行</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>CI に notebooks ジョブを足すか（既定: 足さない）</li>
+    <li>OrdinaryDiffEqTsit5 を足すか（既定: 足さない）</li>
+    <li>GUI の OMNotebook の確認を人が行うか（既定: 未実行）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -14,6 +14,8 @@
 
 ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす。章の外の入口）。
 
+章の外の付録: [付録 A Notebook で学ぶ](appendix/notebooks/index.md)（OMNotebook・Jupyter（Julia）・marimo を比べ、同じ RC を動かして記録と照合する）。
+
 ## 基礎とMSL
 
 1. [Modelicaの全体像と学習経路](chapters/01-learning-path.md)
