@@ -1,0 +1,39 @@
+library,item,page_said,observed,status
+SciPy,"minimize Nelder-Mead xatol, fatol","1e-4, 1e-4","0.0001, 0.0001",same
+SciPy,minimize Nelder-Mead adaptive,False,False,same
+SciPy,minimize BFGS gtol,1e-5,1e-05,same
+SciPy,"least_squares method, jac","trf, 2-point","trf, 2-point",same
+SciPy,"least_squares ftol, xtol, gtol","1e-8, 1e-8, 1e-8","1e-08, 1e-08, 1e-08",same
+SciPy,"differential_evolution strategy, popsize, tol","best1bin, 15, 0.01","best1bin, 15, 0.01",same
+SciPy,"differential_evolution mutation, recombination","(0.5, 1), 0.7","(0.5, 1), 0.7",same
+SciPy,"differential_evolution init, polish","latinhypercube, True","latinhypercube, True",same
+SciPy,"dual_annealing maxiter, initial_temp, visit, accept","1000, 5230, 2.62, -5.0","1000, 5230, 2.62, -5.0",same
+SciPy,"shgo n, iters, sampling_method","100, 1, simplicial","100, 1, simplicial",same
+SciPy,"qmc.LatinHypercube scramble, strength, optimization","True, 1, None","True, 1, None",same
+SciPy,qmc.Sobol scramble,True,True,same
+SciPy,qmc.Sobol(scramble=False) first point,not stated,"0, 0",new
+SciPy,qmc.Sobol with a count that is not a power of 2,warns,warns,same
+SciPy,random-number keyword of the solvers,not stated,rng and seed,new
+SALib,"sobol.sample calc_second_order, scramble","True, True","True, True",same
+SALib,"sobol.sample rows for D=3, N=128 (second order on, off)","1024, 640","1024, 640",same
+SALib,sobol.sample with N=1000,not stated,UserWarning (power of 2),new
+SALib,sobol.analyze num_resamples,100,100,same
+SALib,sample.saltelli,deprecated (warns),deprecated (warns),same
+SALib,"morris.sample num_levels, optimal_trajectories","4, None","4, None",same
+SALib,"morris.sample rows for D=3, N=10",40,40,same
+SALib,morris.analyze keywords,not stated,"scaled, seed",new
+pydoe,import name of pyDOE 1.8.0,pyDOE,pydoe,differs
+pydoe,"lhs(10, 5) shape","(5, 10)","(5, 10)",same
+pydoe,lhs keywords,"criterion, iterations, seed","criterion, iterations, random_state, correlation_matrix, seed",extra
+pydoe,"fullfact([2, 3])","6 rows, coded 0..2","6 rows, coded 0..2",same
+Optuna,default sampler,TPESampler,TPESampler,same
+Optuna,"TPESampler n_startup_trials, n_ei_candidates, seed","10, 24, None","10, 24, None",same
+Optuna,GPSampler n_startup_trials,10,10,same
+Optuna,GPSampler runs after pip install optuna,not stated,ModuleNotFoundError: No module named 'torch',new
+Optuna,"QMCSampler qmc_type, scramble","sobol, False","sobol, False",same
+Optuna,"NSGAIISampler population_size, crossover_prob, swapping_prob","50, 0.9, 0.5","50, 0.9, 0.5",same
+pymoo,NSGA2 pop_size,100,100,same
+pymoo,"NSGA2 SBX eta, prob","15, 0.9","15, 0.9",same
+pymoo,NSGA2 PM eta,20,20,same
+pymoo,"NSGA2 PM prob (per individual), prob_var",not stated,"0.9, None",new
+pymoo,NSGA2 eliminate_duplicates,not stated,DefaultDuplicateElimination,new

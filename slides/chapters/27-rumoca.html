@@ -3,7 +3,7 @@
 <li>CI の記録の x(10) を解析解 exp(-1) と比べ、差を数で示せる。</li>
 <li>「コンパイルが通った」と「数値が合った」を別の確認として書き分けられる。</li>
 </ul>
-<p>前提は <a href="03-language.html">03</a> の未知数と方程式の数え方、<a href="05-numerics.html">05</a> の陽 Euler。時間は 45 分。次は <a href="28-controls.html">28</a>。Rumoca は手元に無く（<code>command -v rumoca</code> は何も返さない）、実行は CI の記録。<a href="23-rust.html">23</a> の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。</p>
+<p>前提は <a href="03-language.html">03</a> の未知数と方程式の数え方、<a href="05-numerics.html">05</a> の陽 Euler。時間は 45 分。次は <a href="28-controls.html">28</a>。Rumoca は PATH に無く、手元の実行は L3-4、数値は CI の記録。<a href="23-rust.html">23</a> の Rust（FFI で FMU を動かす）とは別の話で、こちらは Rust で書かれた Modelica のコンパイラ。</p>
 </section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>CogniPilot の Rumoca は Rust 製の Modelica コンパイラで、Modelica のパッケージを記号的な式にして他の道具へ渡すことを目標にする [8]。段は parse、resolve、typecheck、instantiate、flatten、DAE で、DAE から solve IR（JSON）、シミュレーション、テンプレートによるコード生成が出る [8]。README は開発中でバグがあり得ると明記し、ライセンスは Apache-2.0 [8]。</p>
 <p>対象は <a href="../../src/Modelica/rumoca/Decay.mo">Decay.mo</a>。<code>der(x) = -k*x</code>、k = 0.1 1/s、x(0) = 1。</p>
 <table>
@@ -118,7 +118,7 @@ python3 scripts/build_figures.py --check
 </tbody>
 </table>
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
-<li><code>rumoca: command not found</code>: 手元に無い。成功を推測せず CI の記録で確かめる。</li>
+<li><code>rumoca: command not found</code>: PATH に無い。成功を推測せず CI の記録で確かめる。</li>
 <li>IR が出たので合っているとした: IR は構造（状態 1、パラメータ 1）だけで、積分は別。確認: <code>verify_decay.py</code> の基準 2。</li>
 <li><code>--dt 0.1</code> を積分の刻みと読んだ: 公式 docs では出力の間隔で、陽の経路では固定刻みにもなる [351]。記録は 101 点で、結果は Euler の 0.1 s と合わない（数値例 2）。</li>
 </ul>

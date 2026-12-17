@@ -1,0 +1,19 @@
+solver,call,coordinates,start,evaluations,jacobian_evaluations,G_w_per_k,C_j_per_k,sse_k2,scipy_status,own_counterpart,own_evaluations
+minimize,Nelder-Mead (defaults),raw,near,162,,100.9607,986844.2,0.432908,0,"Nelder-Mead, raw 10",125
+minimize,"Nelder-Mead (own simplex, xatol 1e-8, fatol 1e-12)",raw,near,217,,100.9607,986844.2,0.432908,0,"Nelder-Mead, raw 10",125
+minimize,"Nelder-Mead (own simplex, xatol 1e-8, fatol 1e-12)",log,near,117,,100.9607,986844.2,0.432908,0,"Nelder-Mead, log",107
+minimize,BFGS (jac=None),raw,near,240,76,100.9487,987016.3,0.432915,2,bfgs raw near,34
+minimize,Nelder-Mead (defaults),log,near,66,,100.9632,986839.7,0.432909,0,,
+minimize,BFGS (jac=None),log,near,45,15,100.9607,986844.2,0.432908,0,bfgs log near,16
+minimize,BFGS (closed-form gradient),log,near,15,15,100.9607,986844.2,0.432908,0,bfgs log near,16
+least_squares,"lm, jac=2-point",log,near,8,,100.9607,986844.2,0.432908,1,levenberg-marquardt log near,11
+least_squares,"lm, closed-form Jacobian",log,near,8,7,100.9607,986844.2,0.432908,1,levenberg-marquardt log near,11
+least_squares,"trf, jac=2-point",log,near,9,7,100.9607,986844.2,0.432908,2,Gauss-Newton (near),7
+least_squares,"trf, closed-form Jacobian",log,near,9,7,100.9607,986844.2,0.432908,2,Gauss-Newton (near),7
+minimize,Nelder-Mead (defaults),log,far,74,,100.9579,986895.6,0.432909,0,,
+minimize,BFGS (jac=None),log,far,57,19,100.9607,986844.2,0.432908,0,bfgs log far,24
+minimize,BFGS (closed-form gradient),log,far,19,19,100.9607,986844.2,0.432908,0,bfgs log far,24
+least_squares,"lm, jac=2-point",log,far,10,,100.9607,986844.2,0.432908,2,levenberg-marquardt log far,10
+least_squares,"lm, closed-form Jacobian",log,far,10,7,100.9607,986844.2,0.432908,2,levenberg-marquardt log far,10
+least_squares,"trf, jac=2-point",log,far,8,7,100.9607,986844.2,0.432908,4,Gauss-Newton (far),8
+least_squares,"trf, closed-form Jacobian",log,far,8,7,100.9607,986844.2,0.432908,1,Gauss-Newton (far),8

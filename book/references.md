@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 302 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 305 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 31 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 178 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 517 | 27 |
+| 合計 | | 520 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 515 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 518 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -713,3 +713,12 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [817] https://api.github.com/repos/modelon-community/Assimulo/releases/latest — GitHub API: modelon-community/Assimulo の最新の release（Assimulo-3.9.0、2026-11-20）（掘り下げ L3-12） 〔本文、2026-12-17〕
 [818] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Noise.mo — Modelica Standard Library 4.1.0: Modelica/Blocks/Noise.mo（`BandLimitedWhiteNoise` の `when sample(...)`）（掘り下げ L1-11） 〔一部、2026-12-17〕
 [819] https://api.github.com/repos/modelon-community/PyFMI/releases/latest — GitHub API: modelon-community/PyFMI の最新の release（PyFMI-2.24.0、2026-11-23）（掘り下げ L3-12） 〔本文、2026-12-17〕
+
+### 掘り下げ資料で足した出典（最適化 L3-6・L3-15、S163）
+
+`book/deep-dive/optimization/` の L3-6・L3-15 が引く（[470]・[577]・[640]・[643]・[710]〜[743] は既存の番号を再び引く。台帳の確認日は S163 では更新していない）。ライブラリを手元の使い捨ての venv で実行した結果は出典ではなく、`data/optimization-libs-run/` の記録。章ではないので、件数の表の「主軸の章が引く」には数えない。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [900]〜[919] のうち、[903]〜[919] は使わなかった。
+
+[900] https://pip.pypa.io/en/stable/topics/secure-installs/ — pip documentation: Secure installs（ハッシュの検査 `--require-hashes` と `--only-binary :all:`。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[901] https://pip.pypa.io/en/stable/cli/pip_install/ — pip documentation: pip install（`--only-binary` の項。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
+[902] https://pypi.org/pypi/scipy/1.18.1/json — PyPI: scipy 1.18.1 の JSON（wheel の SHA-256。入れた 45 件を同じ形の URL で照合し全件一致。掘り下げ最適化 L3-6） 〔本文、2026-12-17〕
