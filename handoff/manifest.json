@@ -1,6 +1,6 @@
 {
-  "git_base": "711e90852246a5065907cd7e1b8096cb5766e115",
-  "created_utc": "2026-12-16T23:22:04.618666+00:00",
+  "git_base": "1c11b5c8a32d9aba5f7f2d5629658faa94b2330c",
+  "created_utc": "2026-12-17T03:50:15.597593+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 14399,
-      "sha256": "dcabb23aa95adb6fb63cee350ab76ca0a53a1ff114aae9924bfc0a94e5a65a73"
+      "size": 14641,
+      "sha256": "bd2e6308ac9a1f7841f5b5211991f35746a3593e205d76f4d29dba7ecc99a655"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -284,13 +284,33 @@
     },
     {
       "path": "README.md",
-      "size": 35387,
-      "sha256": "9912c36cc8eafc92db6676475313cd7ae96dd624f367dec5156d56b4627e17b4"
+      "size": 35570,
+      "sha256": "9126c8fb00544fdf698cfb6ca11a822a8b70755c043b2a59788d8b4cd4b91cce"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "size": 8358,
       "sha256": "33cf3b556f4896efac3c3fc06452e3238970e18236317128203e7da05c9df039"
+    },
+    {
+      "path": "book/appendix/notebooks/index.md",
+      "size": 9289,
+      "sha256": "03996ecba2c61bec83f503cf237ef5d945241911d48b1b88d6154d42666dd1b6"
+    },
+    {
+      "path": "book/appendix/notebooks/jupyter.md",
+      "size": 11918,
+      "sha256": "a93f8e5574e2c0adefae80b73de76a749c8f767e96462eace12059f9951757f3"
+    },
+    {
+      "path": "book/appendix/notebooks/marimo.md",
+      "size": 7545,
+      "sha256": "5eb62beec815d91e3153abce94c646fce39813a16bad4acaf5c009ea86c2bcdd"
+    },
+    {
+      "path": "book/appendix/notebooks/omnotebook.md",
+      "size": 8819,
+      "sha256": "36d08ed783dc4180243e51054bc452ec3684587afa6f12fb6505505276cd4927"
     },
     {
       "path": "book/chapters/01-learning-path.md",
@@ -1709,13 +1729,13 @@
     },
     {
       "path": "book/index.md",
-      "size": 4978,
-      "sha256": "faed3d66d15064381ce48515b6c65c945dc35b5711af5499ae084144feb0a40b"
+      "size": 5166,
+      "sha256": "d6ecff50acaefacf1026d5ab9c58247e67d825578403e428e8db11ff5629f6d4"
     },
     {
       "path": "book/references.md",
-      "size": 131600,
-      "sha256": "876b082d3dba6f850eb36e09af88177fad39101d9eacae8cbc5ef8fff08f85cb"
+      "size": 135257,
+      "sha256": "c90be818fd546e03f9daf801794e9c4ed15768c285f94614b315e1c69bc745c0"
     },
     {
       "path": "book/start/browser.md",
@@ -3858,6 +3878,11 @@
       "sha256": "0c336a9a63629670647bd2f2d96db59199917fcebe5be2f5c9007758e3961cd4"
     },
     {
+      "path": "doc/adr/0010-notebook-appendix.md",
+      "size": 5938,
+      "sha256": "8dd5aff6ad63a950de4f1596fa03fae737310ec7e6e733afb5311af86dcde3cc"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -4034,8 +4059,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 156132,
-      "sha256": "e943aba2b2298035c35bb142a721b8d1c1140b72df23f65cdf7e9c776a01ea20"
+      "size": 156692,
+      "sha256": "c4b82ed982d63613ec76acf6f2c9ce5af576216d23b788fe5a6a4d9ee91ac3ab"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4234,8 +4259,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 446756,
-      "sha256": "3e9077756bc30feb371621d189709be8827ea6f570579e3584ed79f12416b7a7"
+      "size": 455789,
+      "sha256": "effc9acae459396353f3e94402a7a76b2e78e52ad40ad790771ad73078298381"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -4279,8 +4304,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 123374,
-      "sha256": "42fd301ef1f9d8694e855901b04efc94cf08c399da50777bb1921db7357a99e2"
+      "size": 123907,
+      "sha256": "b4c787c3b6e7499c498f685cda013b98ab86fdf4a148219b7b48a7faaf2b2e30"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -5838,6 +5863,16 @@
       "sha256": "6ddaf2c59439c2d4bd593cb0703388974dc55c93a876a671cbb037fc7c3a4bd3"
     },
     {
+      "path": "doc/sessions/S162-notebook-appendix/slides.html",
+      "size": 3812,
+      "sha256": "e1985c79378cb9a2bcc7d2bd7225989ea568c4d7983fb62bba7b26b997042b2d"
+    },
+    {
+      "path": "doc/sessions/S162-notebook-appendix/\u89e3\u8aac\u66f8.md",
+      "size": 6471,
+      "sha256": "3cc73c5a3afcd1cdf9480e588e8f11f77e96bcd08299759406099d0d8867ce36"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6098,9 +6133,14 @@
       "sha256": "62d563bc505b97c3cfac2d924fade7e299a3191a898572bbe1c9ffaadeaa9839"
     },
     {
+      "path": "doc/yomiyasu/2026-12-17-S162-notebook-appendix.md",
+      "size": 1790,
+      "sha256": "90ca26ea4696538608cadd8fdd3261d05b8e0ecf225f0a58d3b04bafa1b90894"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 10484,
-      "sha256": "38f9f83ad23201f2c0b7cf33cbc1e49ca3c67fee36b9fe5d486984965c106ea2"
+      "size": 10673,
+      "sha256": "38836d5752d6b38376400fa3438c32f018d89de77f92cbf848549a881a8bbaef"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -6938,6 +6978,11 @@
       "sha256": "c13376a7a231941d057ea1f59cac322a7a1e035a20b79d176286542f40c3fd37"
     },
     {
+      "path": "log/work/2026-12-17-s162-notebook-appendix.md",
+      "size": 4331,
+      "sha256": "e851d20d21a9f9e8e0d87b098a03ddf56c1edf061ce5242a65f33afc32365a0f"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -6961,6 +7006,11 @@
       "path": "requirements-fmi.txt",
       "size": 342,
       "sha256": "db4738375121090e19f31cd15cc8a025ba9d38933a76249e4dfb3a2a5b311ed8"
+    },
+    {
+      "path": "requirements-jupyter.txt",
+      "size": 855,
+      "sha256": "7671683f2e6ea5ec2ea808545f78f57b98163e279fec043c54023cf621c4eebd"
     },
     {
       "path": "requirements-marimo.txt",
@@ -7028,6 +7078,11 @@
       "sha256": "0f1ebf4c2ec422847bb3fbddc8e3cf8b87ba632829c7446526867cec7b4a0261"
     },
     {
+      "path": "scripts/notebook_check.py",
+      "size": 9461,
+      "sha256": "7f40413ab8c0d2424a08d48b4540cd843e84fe47f292a9e4928ab36d97ae50d3"
+    },
+    {
       "path": "scripts/render_excalidraw.py",
       "size": 3460,
       "sha256": "775c2dbb8f23ea981b5087afcaeda6ae220e8f7fece32ab9d4a80aa57c5f17d3"
@@ -7059,8 +7114,8 @@
     },
     {
       "path": "site/README.md",
-      "size": 2471,
-      "sha256": "02c1beb16ceac807f342d87d0e0852af877fd4fbd75a07897e10c5d75005c8e1"
+      "size": 2666,
+      "sha256": "5e6644dc09785e150c3557d508c4ffb998c8e7a62d3a8c105bed16edf3cd91cb"
     },
     {
       "path": "site/astro.config.mjs",
@@ -7089,8 +7144,8 @@
     },
     {
       "path": "site/src/content.config.ts",
-      "size": 818,
-      "sha256": "c2884ef2e99a78c366329c0c8ac1341e37075e4bfbb24123ce02b291915c43f4"
+      "size": 993,
+      "sha256": "881e9a38fa09ed54bbf52f5f880373de3e3b767e005d92352862cecc76b12895"
     },
     {
       "path": "site/src/integrations/book-assets.mjs",
@@ -7116,6 +7171,11 @@
       "path": "site/src/pages/[doc].astro",
       "size": 332,
       "sha256": "2483c0608b8eaad7219d4192c5b47baeff0c329586c9d3d6ca99a5875e0bfe92"
+    },
+    {
+      "path": "site/src/pages/appendix/[...slug].astro",
+      "size": 525,
+      "sha256": "5c3ad02a05558b359bc19caf9838aa5a3e92c390bc1e8492dd5f2a9c4ec61097"
     },
     {
       "path": "site/src/pages/chapters/[id].astro",
@@ -7144,8 +7204,8 @@
     },
     {
       "path": "site/src/plugins/book-links.mjs",
-      "size": 3237,
-      "sha256": "ec1dcc57be82161c4b0b242effc01175f60b147910992387c25e33931689599d"
+      "size": 3413,
+      "sha256": "912638022991430195e71d07947e7169708f772f9d3d25048e1d7aeda68c41f6"
     },
     {
       "path": "site/src/scripts/try-it.js",
@@ -7493,6 +7553,26 @@
       "sha256": "d9609874cab0c7ebd9afa628eab3e90f66f7c0afd81e43928f3fb640c1cb393e"
     },
     {
+      "path": "src/Jupyter/Manifest.toml",
+      "size": 8644,
+      "sha256": "22ada7e7a869e54dfe53c6bf8c276e10d9928182916f6b859b1690d7294f7f2e"
+    },
+    {
+      "path": "src/Jupyter/Project.toml",
+      "size": 55,
+      "sha256": "ab41a35710401ddce9ea4269398a197b68713365ab31e65c2537e77b4e9849f2"
+    },
+    {
+      "path": "src/Jupyter/heat_capacity.ipynb",
+      "size": 8079,
+      "sha256": "8a7b2e6428cfb6ba83e1b0501b85f086f92e022f62a481b7857bc75db2bcc69a"
+    },
+    {
+      "path": "src/Jupyter/rc_euler.ipynb",
+      "size": 11441,
+      "sha256": "cc6ea215244929ce02cac1aceef3853e6f1590d0ba8c322dc990a04a6fca8489"
+    },
+    {
       "path": "src/Modelica/ModelicaLearningJP/check.mos",
       "size": 1428,
       "sha256": "71d29c1627cfb4be4232d5df02c8e71ef5f1acd2ff569c99bc244a53bf0d0078"
@@ -7781,6 +7861,11 @@
       "path": "src/Modelica/verify_results.py",
       "size": 11168,
       "sha256": "247fb0df281d67c85a4cf91db92b80cc161544c64b3d5f160be8bd0f39046b83"
+    },
+    {
+      "path": "src/OMNotebook/rc_heat.onb",
+      "size": 3692,
+      "sha256": "83a867a188f61941dd91258f29969cddc06750563a014dede16cac2835062c6e"
     },
     {
       "path": "src/OpenFOAM/fixtures/synthetic-field/5/T",
@@ -9013,6 +9098,11 @@
       "sha256": "2b120212f2d6734f43373a848be1be1c2ff634bd10ac5a157d0321d8e5b27d56"
     },
     {
+      "path": "tests/test_notebook_appendix.py",
+      "size": 9664,
+      "sha256": "509531d564b5e7316dd693be0dd666f7365540178d631919a8d6abfb60f946f0"
+    },
+    {
       "path": "tests/test_openfoam_convergence.py",
       "size": 2884,
       "sha256": "d657515ad96cb45f93a76e57c6ea53ec56b6dfd434ceff0845318ffd6c3f6a0a"
@@ -9134,8 +9224,8 @@
     },
     {
       "path": "tests/test_site_build.py",
-      "size": 17785,
-      "sha256": "0e8204ee5773021146716199c0d8e0662c562e3c5bc99ebb9e676832ebaab5ac"
+      "size": 18925,
+      "sha256": "291bf7031a00e47c79da2b1ffff7527d4b600262bdc01a778638900247684beb"
     },
     {
       "path": "tests/test_slides.py",
@@ -9224,8 +9314,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 2900,
-      "sha256": "a8a1e324bd4560d5f094d497930775cba110ba57265debe5ebfecf7cb9f5e743"
+      "size": 2933,
+      "sha256": "b20e3b4f058f0f6869dfa147e4d5635bbaa29b4187a7e0fd9ad220dcdb19ae8d"
     }
   ]
 }
