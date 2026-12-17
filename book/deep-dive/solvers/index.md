@@ -113,6 +113,12 @@
 | 安定領域と、自分の `λ*dt` の点 | [L2-3](l2-3-stability-regions.md) | `src/marimo/dd_solver_stability.py` |
 | 切替（イベント）の見つけ方と、遅れの積み上がり | [L1-7](l1-7-dae-events.md)・[L3-6](l3-6-other-fmu-types.md)・[L3-9](l3-9-borrowing-solvers.md) | `src/marimo/dd_solver_events.py` |
 | 連成の通信刻み、つなぎ方、発散の境目 | [L3-7](l3-7-master-algorithm.md) | `src/marimo/dd_solver_cosim.py` |
+| 初期化の開始値と、減衰・ホモトピーの収束 | [L1-9](l1-9-initialization.md) | `src/marimo/dd_solver_init.py` |
+| サンプル周期・ゲイン・刻みとティック、歩数の罠 | [L1-10](l1-10-clocks.md) | `src/marimo/dd_solver_clock.py` |
+| 線の方法の格子、Euler–Maruyama の種、遅延 | [L1-11](l1-11-beyond-ode.md) | `src/marimo/dd_solver_beyond_ode.py` |
+| 出力点の数と評価回数、イベント時刻の誤差 | [L2-9](l2-9-dense-output.md) | `src/marimo/dd_solver_dense_output.py` |
+| 剛さと次数低下、目標ごとの最安の方法 | [L2-11](l2-11-radau-ros-imex.md) | `src/marimo/dd_solver_stiff_methods.py` |
+| 疎行列の並べ替え・前処理、並列の上限 | [L2-10](l2-10-sparse-krylov.md)・[L3-11](l3-11-parallel-gpu.md) | `src/marimo/dd_solver_scale.py` |
 
 ## この資料の数値
 
