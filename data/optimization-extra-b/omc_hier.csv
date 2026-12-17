@@ -1,0 +1,5 @@
+case,parameter,sensitivity_variable,ida_G_dT_dG_k,closed_form_k,rel_error,override_wall_g
+flat: G at the top,G,$Sensitivities.G.T,-3.96362,-3.96362,3.32e-09,
+passed down: wall(G = G),G,$Sensitivities.G.wall.T,-3.96362,-3.96362,3.32e-09,
+inside only: wall.G = 100,wall.G,(none),,,,accepted; T(10000) with wall.G=200 differs from the closed form by 6.5e-09 K; warnings: none
+passed down: wall(G = G),wall.G,(see above),,,,not overridable: not_possible:wall.G

@@ -1,0 +1,9 @@
+tool,public_document_says,source,read_level
+Amesim,製品ページは、性能の最適化と設計空間の探索を機能に挙げる。算法の名前はない,832,本文
+Amesim,設計探索の紹介（2016 年）は、実験計画、NLPQL か遺伝的アルゴリズムによる最適化、Monte Carlo によるロバスト性の評価を挙げる,833,本文
+MapleSim,解析と最適化の紹介は、Maple の数学の道具で、同調質量ダンパの最適な値を求める,834,本文
+MapleSim,モデルの当てはめの例は、測定値から Maple の最適化の道具で最良のパラメータを求める,835,本文
+Maple,Optimization パッケージは線形・二次・非線形の計画と最小二乗を解く。`LPSolve` は整数計画を受け付け、`NLPSolve` は限られた場合に大域探索を持つ,836,本文
+Dymola,最新版のページは、較正・掃引・Monte Carlo・最適化の設定の保存と、最適化の画面の改良を挙げる。標準の版で最適化できるパラメータは 3 つまで、それ以上は Optimization の option が要る,837,本文
+Dymola,2026x の記述は、ODE の随伴微分を解析的に作り `fmi3GetAdjointDerivative` を効率よくすると書く,837,本文
+Dymola,DLR の Optimization ライブラリ（開発元の SCIL のページ）は、連続と離散のパラメータ、複数の運転点、最適制御、並列の評価を挙げる。販売元は LTX と Dassault Systemes,838,本文

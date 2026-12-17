@@ -1,0 +1,10 @@
+# data/optimization-extra-b
+
+Results of six pages of the optimization deep dive written to fill gaps found by the S149 audit (L2-12 mixed integer optimization, L2-13 state estimation, L1-14 multi-fidelity models and reinforcement learning, L1-15 noise from events and sensitivities through hierarchy and events, L3-10 more commercial tools, L3-11 automatic differentiation and FMI 3.0), standard library Python only except for the omc files.
+
+- How: `python3 src/Python/figures/fig_optimization_extra_b.py` (about 2 minutes). Code: src/Python/optimization/mixedint.py, estimate.py, multifid.py, eventnoise.py, autodiff.py.
+- omc_*.csv and provenance.json: written by `python3 src/Modelica/optimization-experiments/refresh_optimization_extra_b.py` (OpenModelica 1.27.2, run on 2026-12-17, local, not CI). The figure module copies them and never calls omc. They hold the sensitivities of OpenModelica through a component hierarchy and through events, the variability that omc exports, and the answer of omc to an FMI 3.0 export. No FMU was executed.
+- Random numbers: `random.Random(seed).random()` only (seeds 160000 and up). The Q-learning, the Kalman filter data and the candidate sets use 10 or 30 seeds and the tables give the median and the range. The values were produced with Python 3.14.7; the CSV files keep 2 to 5 digits.
+- No wall clock times: the costs of the multi-fidelity page are counted in time steps and evaluations, the branch and bound in relaxations solved.
+- mi_*.csv: the on / off heater of the room of L3-4 (blocks of the day, 0 or 6 kW). est_*.csv: the 1R1C room of L1-3 with an unmeasured heat gain. mf_*.csv and rl_*.csv: the room of chapter 36 at two time steps, and a table of Q-learning on the 1 h room. ev_*.csv: a thermostat room. ad_*.csv: dual numbers on the room of L2-3. commercial_b.csv: what public documents say (nothing executed).
+- claims.json: the strings that the six pages must contain (CLAIMS of this module); tests/test_optimization_extra_b.py reads it, build_figures.py --check keeps it equal to a fresh build.
