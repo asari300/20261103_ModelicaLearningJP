@@ -104,6 +104,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 
 - 前のページ: [L1-11](l1-11-cost-reproducibility.md)（並列の壁時計と足し算の順）、[L2-6](l2-6-gp-bo.md)（ベイズ最適化）
 - 関連: [L1-6](l1-6-global-methods.md)（差分進化）、[L3-2](l3-2-fmi-flags.md)（FMU の複数インスタンス）、[L3-6](l3-6-py-libs.md)（SciPy の既定）
+- ソルバーの資料: [L3-11 並列・GPU・大規模系](../solvers/l3-11-parallel-gpu.md)（積分の 1 歩の中の並列と、掃引を割る周回の数え方）
 - 入口: [最適化・スイープ・同定の掘り下げ資料](index.md)
 
 ## 出典

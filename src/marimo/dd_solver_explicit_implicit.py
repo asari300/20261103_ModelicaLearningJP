@@ -137,7 +137,7 @@ def _(dd, factor, lam, mo):
 def _(dd, mo):
     two = mo.ui.slider(steps=list(dd.fig_solvers.TWO_MODE_DTS[::-1]), value=0.0025, label="刻み dt（s）", show_value=True, full_width=True)
     mo.vstack([
-        mo.md("## 対話 2: 固有値 -1 と -1000 の 2 つの貯め\n\n5 s まで解く。誤差は t ≥ 0.1 s の x1 の最大差（陽 Euler が途中で発散したら空）。"),
+        mo.md("## 対話 2: 固有値 -1 と -1000 の 2 つの貯め\n\n5 s まで解く。誤差は t ≥ 0.1 s の x1 の最大誤差（陽 Euler が途中で発散したら空）。"),
         two,
     ])
     return (two,)

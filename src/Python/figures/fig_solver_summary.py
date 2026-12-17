@@ -48,7 +48,7 @@ def rows_all():
     for method, col in (('Euler', 'max_error_euler_v'), ('Heun', 'max_error_heun_v'), ('RK4', 'max_error_rk4_v')):
         w = one(work, method=method)
         s = one(slopes, dt_s=w['largest_dt_s'])
-        add('rc', method, PY, f"最大差 1e-3 V 以下で最大の刻み {w['largest_dt_s']} s", 'f 評価', w['evaluations'], g(s[col]), '', 'solvers/work_for_error.csv、order_slopes.csv')
+        add('rc', method, PY, f"最大誤差 1e-3 V 以下で最大の刻み {w['largest_dt_s']} s", 'f 評価', w['evaluations'], g(s[col]), '', 'solvers/work_for_error.csv、order_slopes.csv')
     for r in read('solvers/adaptive_tolerance.csv'):
         add('rc', 'Dormand-Prince 5(4)', PY, f"可変刻み rtol {r['rtol']}、atol {r['atol']}", 'f 評価', r['f_evaluations'], g(r['max_error_v']), '', 'solvers/adaptive_tolerance.csv')
     methods = read('solver-om/methods.csv')
@@ -71,7 +71,7 @@ def rows_all():
     chain = read('solvers/explicit_vs_implicit.csv')
     for name, label in (('RK4', 'RK4（陽）'), ('backward Euler', '後退 Euler（陰）'), ('BDF2', 'BDF2（陰）')):
         r = one(chain, n='100', method=name)
-        add('stiff', label, PY + '、熱伝導の鎖 n=100', f"最大差 1e-3 以下の最小の方法。演算（密）{r['ops_dense']}、（三重対角）{r['ops_tridiagonal']}", 'f 評価', r['f_evaluations'], g(r['max_error']), '', 'solvers/explicit_vs_implicit.csv')
+        add('stiff', label, PY + '、熱伝導の鎖 n=100', f"最大誤差 1e-3 以下の最小の方法。演算（密）{r['ops_dense']}、（三重対角）{r['ops_tridiagonal']}", 'f 評価', r['f_evaluations'], g(r['max_error']), '', 'solvers/explicit_vs_implicit.csv')
     for m in ('dassl', 'ida', 'cvode', 'gbode', 'euler', 'rungekutta'):
         r = one(methods, model='Stiff2', method=m, build='default')
         add('stiff', m, OM + '、Stiff2', 'tolerance 1e-6、500 区間', 'f 評価', r['f_calls'], g(r['max_error']) if r['max_error'] != 'inf' else 'inf', '', 'solver-om/methods.csv')

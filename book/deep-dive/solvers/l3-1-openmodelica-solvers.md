@@ -29,11 +29,11 @@ OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] �
 
 ## 同じモデルを方法だけ替えて動かす
 
-次の 3 モデルを、手元の omc 1.27.2・MSL 4.1.0 で `-s` だけ替えて動かしました（2026-12-16、許容誤差 1e-6、500 区間）。RC は 05 章の回路、Stiff2 は固有値 -1 と -1000 の 2 状態の線形系（L1-5 とは別の系）、RoomControl は 10 章のサーモスタット（86400 s）です。最大差は、出力点での厳密解との差の最大です。
+次の 3 モデルを、手元の omc 1.27.2・MSL 4.1.0 で `-s` だけ替えて動かしました（2026-12-16、許容誤差 1e-6、500 区間）。RC は 05 章の回路、Stiff2 は固有値 -1 と -1000 の 2 状態の線形系（L1-5 とは別の系）、RoomControl は 10 章のサーモスタット（86400 s）です。最大誤差は、出力点での厳密解との差の最大です。
 
-RC（歩数、f の評価回数、最大差 V）:
+RC（歩数、f の評価回数、最大誤差 V）:
 
-| 方法 | 歩数 | f 評価 | 最大差 |
+| 方法 | 歩数 | f 評価 | 最大誤差 |
 | --- | --- | --- | --- |
 | dassl | 72 | 90 | 2.719e-06 |
 | ida | 73 | 90 | 2.719e-06 |
@@ -42,9 +42,9 @@ RC（歩数、f の評価回数、最大差 V）:
 | euler | 500 | 500 | 0.001847 |
 | rungekutta（非推奨） | 500 | 2500 | 3.091e-11 |
 
-Stiff2（最大差は a と b の大きい方）:
+Stiff2（最大誤差は a と b の大きい方）:
 
-| 方法 | 歩数 | f 評価 | 最大差 |
+| 方法 | 歩数 | f 評価 | 最大誤差 |
 | --- | --- | --- | --- |
 | dassl | 160 | 202 | 1.899e-06 |
 | ida | 161 | 202 | 1.899e-06 |
@@ -53,9 +53,9 @@ Stiff2（最大差は a と b の大きい方）:
 | euler | 500 | 500 | inf |
 | rungekutta（非推奨） | 500 | 2500 | inf |
 
-RoomControl（最大差 K、最後の列は切替の回数）:
+RoomControl（最大誤差 K、最後の列は切替の回数）:
 
-| 方法 | 歩数 | f 評価 | 最大差 | 切替 |
+| 方法 | 歩数 | f 評価 | 最大誤差 | 切替 |
 | --- | --- | --- | --- | --- |
 | dassl | 2021 | 2329 | 0.0122 | 127 |
 | ida | 2150 | 2405 | 0.01219 | 127 |
@@ -68,19 +68,19 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 - RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。
 - `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は変わりません。`cvode_solver.c` は区間ごとに `CVodeSetStopTime` で終点を決めて呼ぶので、1 区間に 1 歩以上かかるためと読めます [371]。DDASSL は、`INFO(4)` が 0 なら出力点を越えて積分し補間すると書きます [311]。`dassl.c` はこの設定を足しません（DDASKR は未読）。
-- Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大差は 0.3682 です。
-- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大差が 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
+- Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大誤差は 0.3682 です。
+- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大誤差が 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
 
-出力の区間数を替えたときの歩数と最大差（50・500・5000 区間）:
+出力の区間数を替えたときの歩数と最大誤差（50・500・5000 区間）:
 
 | 項目 | 50 | 500 | 5000 |
 | --- | --- | --- | --- |
 | RC・dassl の歩数 | 72 | 72 | 72 |
 | RC・cvode の歩数 | 89 | 507 | 5004 |
 | RC・euler の歩数 | 50 | 500 | 5000 |
-| Stiff2・euler の最大差 | 6.056e+99 | inf | 0.3682 |
-| Stiff2・rungekutta の最大差 | inf | inf | 0.007128 |
-| Stiff2・dassl の最大差 | 1.899e-06 | 1.899e-06 | 2.962e-06 |
+| Stiff2・euler の最大誤差 | 6.056e+99 | inf | 0.3682 |
+| Stiff2・rungekutta の最大誤差 | inf | inf | 0.007128 |
+| Stiff2・dassl の最大誤差 | 1.899e-06 | 1.899e-06 | 2.962e-06 |
 
 ## 推奨されない方法を動かす
 
@@ -88,12 +88,12 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 | 方法 | RC | Stiff2 | RoomControl |
 | --- | --- | --- | --- |
-| `rungekutta` | 動いた（歩数 500、最大差 3.091e-11） | 「成功」と出たが、値が nan | 動いた（歩数 98237、最大差 0.04945） |
+| `rungekutta` | 動いた（歩数 500、最大誤差 3.091e-11） | 「成功」と出たが、値が nan | 動いた（歩数 98237、最大誤差 0.04945） |
 | `symSolver`（`--symSolver` なし） | 止まった（時刻 0.01 で Integrator failed） | 止まった（時刻 0.01 で Integrator failed） | 止まった（時刻 172.8 で Integrator failed） |
-| `symSolver`（`--symSolver=impEuler`） | 動いた（歩数 500、最大差 0.001832） | 動いた（歩数 500、最大差 0.09091） | （実行していない） |
-| `symSolverSsc`（`--symSolver` なし） | 「成功」と出たが、値が不正（最大差 0.9933） | 「成功」と出たが、値が不正（最大差 0.991） | 「成功」と出たが、値が不正（最大差 293.6） |
-| `symSolverSsc`（`--symSolver=impEuler`） | 動いた（歩数 844、最大差 0.0002911） | 動いた（歩数 2068、最大差 0.0002604） | （実行していない） |
-| `qss` | 動いたが、終了時刻を超えて 5.01 s まで進み、最大差 4.972e-05 | 動いたが、終了時刻を超えて 5.01 s まで進み、最大差 0.0001023 | 動いたが、終了時刻を超えて 86506.85 s まで進み、最大差 15.48 |
+| `symSolver`（`--symSolver=impEuler`） | 動いた（歩数 500、最大誤差 0.001832） | 動いた（歩数 500、最大誤差 0.09091） | （実行していない） |
+| `symSolverSsc`（`--symSolver` なし） | 「成功」と出たが、値が不正（最大誤差 0.9933） | 「成功」と出たが、値が不正（最大誤差 0.991） | 「成功」と出たが、値が不正（最大誤差 293.6） |
+| `symSolverSsc`（`--symSolver=impEuler`） | 動いた（歩数 844、最大誤差 0.0002911） | 動いた（歩数 2068、最大誤差 0.0002604） | （実行していない） |
+| `qss` | 動いたが、終了時刻を超えて 5.01 s まで進み、最大誤差 4.972e-05 | 動いたが、終了時刻を超えて 5.01 s まで進み、最大誤差 0.0001023 | 動いたが、終了時刻を超えて 86506.85 s まで進み、最大誤差 15.48 |
 | `optimization` | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） |
 | `auto`（最新版の既定） | 受理されない（unrecognized option） | 受理されない（unrecognized option） | 受理されない（unrecognized option） |
 
@@ -105,7 +105,7 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 
 `dassl` で `-tolerance` を 1e-3 から 1e-10 まで振った結果です。
 
-| tolerance | RC 歩数 | RC 最大差 | Stiff2 歩数 | Stiff2 最大差 | RoomControl 歩数 | RoomControl 最大差 |
+| tolerance | RC 歩数 | RC 最大誤差 | Stiff2 歩数 | Stiff2 最大誤差 | RoomControl 歩数 | RoomControl 最大誤差 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1e-3 | 33 | 0.001087 | 59 | 0.001401 | 2017 | 0.01092 |
 | 1e-4 | 39 | 9.439e-05 | 82 | 0.0002519 | 1945 | 0.02466 |
@@ -113,7 +113,7 @@ RoomControl（最大差 K、最後の列は切替の回数）:
 | 1e-8 | 122 | 4.069e-08 | 302 | 4.207e-08 | 3352 | 0.0007213 |
 | 1e-10 | 229 | 8.673e-10 | 547 | 1.168e-09 | 5027 | 5.205e-06 |
 
-RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大差が許容誤差に単調に従いません。ソルバーを替えた比較は次のとおりです。
+RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大誤差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大誤差が許容誤差に単調に従いません。ソルバー別の比較です。
 
 | tolerance | dassl | ida | cvode | gbode |
 | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 | 1e-8 | 0.0007213 | 0.0007213 | 6.348e-05 | 5.453e-07 |
 | 1e-10 | 5.205e-06 | 5.205e-06 | 4.053e-06 | 7.459e-08 |
 
-`dassl` と `ida` は同じ BDF 法で、最大差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、表の 4 行とも最小でした。
+`dassl` と `ida` は同じ BDF 法で、最大誤差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、表の 4 行とも最小でした。
 
 ## ソルバーに関わる旗
 
@@ -130,27 +130,27 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 | 実行 | 旗 | 結果 | 注 |
 | --- | --- | --- | --- |
-| Stiff2・dassl | （なし） | 歩数 160、f 評価 202、最大差 1.899e-06 |  |
-| Stiff2・dassl | `-jacobian=coloredNumerical` | 歩数 160、f 評価 202、最大差 1.899e-06 |  |
-| Stiff2・dassl | `-jacobian=internalNumerical` | 歩数 160、f 評価 258、最大差 1.899e-06 |  |
-| Stiff2・dassl | `-jacobian=numerical` | 歩数 160、f 評価 202、最大差 1.899e-06 |  |
-| Stiff2・dassl | `-jacobian=coloredSymbolical` | 歩数 160、f 評価 202、最大差 1.899e-06 | 警告を出して数値 Jacobian に切り替えた |
-| Stiff2・dassl | `-jacobian=symbolical` | 歩数 160、f 評価 202、最大差 1.899e-06 | 警告を出して数値 Jacobian に切り替えた |
+| Stiff2・dassl | （なし） | 歩数 160、f 評価 202、最大誤差 1.899e-06 |  |
+| Stiff2・dassl | `-jacobian=coloredNumerical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 |  |
+| Stiff2・dassl | `-jacobian=internalNumerical` | 歩数 160、f 評価 258、最大誤差 1.899e-06 |  |
+| Stiff2・dassl | `-jacobian=numerical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 |  |
+| Stiff2・dassl | `-jacobian=coloredSymbolical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 | 警告を出して数値ヤコビアンに切り替えた |
+| Stiff2・dassl | `-jacobian=symbolical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 | 警告を出して数値ヤコビアンに切り替えた |
 | Stiff2・dassl | `-jacobian=nonsense` | 受理されない | 値を受理せず、選べる値を列挙して終了 |
-| Stiff2・dassl（symjac） | `-jacobian=coloredSymbolical` | 歩数 160、f 評価 202、最大差 1.899e-06 |  |
-| Stiff2・dassl（symjac） | `-jacobian=symbolical` | 歩数 160、f 評価 202、最大差 1.899e-06 |  |
-| Stiff2・cvode | （なし） | 歩数 581、f 評価 607、最大差 5.523e-07 |  |
-| Stiff2・cvode | `-cvodeLinearMultistepMethod=CV_ADAMS` | 歩数 581、f 評価 607、最大差 5.523e-07 | LOG_SOLVER が印字した方法は CV_BDF |
-| Stiff2・cvode | `-cvodeLinearMultistepMethod=CV_BDF` | 歩数 9419、f 評価 9677、最大差 2.37e-05 | LOG_SOLVER が印字した方法は CV_ADAMS |
-| Stiff2・cvode | `-cvodeNonlinearSolverIteration=CV_ITER_FIXED_POINT` | 歩数 581、f 評価 607、最大差 5.523e-07 | LOG_SOLVER が印字した方法は CV_BDF |
-| Stiff2・cvode | `-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` | 歩数 6760、f 評価 7272、最大差 0.00011 | LOG_SOLVER が印字した方法は CV_BDF、警告（BDF と固定点反復の組は勧めない） |
-| RoomControl・dassl | （なし） | 歩数 2021、f 評価 2329、最大差 0.0122 |  |
-| RoomControl・dassl | `-noRootFinding` | 歩数 3277、f 評価 3642、最大差 0.03754 |  |
-| RoomControl・ida | `-noRootFinding` | 歩数 3533、f 評価 3849、最大差 0.03754 |  |
-| RoomControl・gbode | `-gbm=rungekutta -gbctrl=const` | 歩数 755、f 評価 3775、最大差 1.527e-05 |  |
+| Stiff2・dassl（symjac） | `-jacobian=coloredSymbolical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 |  |
+| Stiff2・dassl（symjac） | `-jacobian=symbolical` | 歩数 160、f 評価 202、最大誤差 1.899e-06 |  |
+| Stiff2・cvode | （なし） | 歩数 581、f 評価 607、最大誤差 5.523e-07 |  |
+| Stiff2・cvode | `-cvodeLinearMultistepMethod=CV_ADAMS` | 歩数 581、f 評価 607、最大誤差 5.523e-07 | LOG_SOLVER が印字した方法は CV_BDF |
+| Stiff2・cvode | `-cvodeLinearMultistepMethod=CV_BDF` | 歩数 9419、f 評価 9677、最大誤差 2.37e-05 | LOG_SOLVER が印字した方法は CV_ADAMS |
+| Stiff2・cvode | `-cvodeNonlinearSolverIteration=CV_ITER_FIXED_POINT` | 歩数 581、f 評価 607、最大誤差 5.523e-07 | LOG_SOLVER が印字した方法は CV_BDF |
+| Stiff2・cvode | `-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` | 歩数 6760、f 評価 7272、最大誤差 0.00011 | LOG_SOLVER が印字した方法は CV_BDF、警告（BDF と固定点反復の組は勧めない） |
+| RoomControl・dassl | （なし） | 歩数 2021、f 評価 2329、最大誤差 0.0122 |  |
+| RoomControl・dassl | `-noRootFinding` | 歩数 3277、f 評価 3642、最大誤差 0.03754 |  |
+| RoomControl・ida | `-noRootFinding` | 歩数 3533、f 評価 3849、最大誤差 0.03754 |  |
+| RoomControl・gbode | `-gbm=rungekutta -gbctrl=const` | 歩数 755、f 評価 3775、最大誤差 1.527e-05 |  |
 
 - `-jacobian` は `dassl` と `ida` だけに効きます。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では f の評価回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回と多くなります。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
-- `-noRootFinding` は、DASSL・IDA の内部の根探索を止めます。RoomControl は、歩数が 2021 から 3277 に増え、最大差が 0.0122 から 0.03754 になりました。
+- `-noRootFinding` は、DASSL・IDA の内部の根探索を止めます。RoomControl は、歩数が 2021 から 3277 に増え、最大誤差が 0.0122 から 0.03754 になりました。
 - この教材の 1.27.2 の実行では、`-cvodeLinearMultistepMethod=CV_ADAMS` で選ばれた方法が BDF、`CV_BDF` で Adams-Moulton でした（`-lv=LOG_SOLVER` の印字で確認）。v1.27.2 の `cvode_solver.c` の 363・367 行の `strcmp` の条件と、読みが合います [371]。`-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` では、警告が BDF と固定点反復の組を挙げ、歩数が 581 から 6760 になりました。手引きは既定を BDF と Newton 反復とします [323]。最新版は未確認です。
 - `-ls` と `-nls` は、手引き [310] の列挙だけを見ました（未実行）。
 
@@ -160,7 +160,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
+表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大誤差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc が要る。FMPy の入った環境で回すと、L3-5 の FMU の部分も更新する
@@ -170,7 +170,7 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![dassl・cvode・gbode の Stiff2 での許容誤差と f 評価回数の関係](../../../data/solver-om/tolerance_work_precision.svg)
 
-縦軸は最大差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。
+縦軸は最大誤差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。
 
 ## よくある誤り
 

@@ -22,7 +22,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 - `--fmiFlags=s:cvode` で書き出すと CVODE です。`CVodeSetStopTime` で通信点に止め、可変刻みで通信点まで積分します。内部の状態は通信点をまたいで持ち越し、イベントの後だけ再初期化します（同梱の `cvode_solver_fmi_step`）。
 - C 製の熱 FMU（`src/C/thermal-fmu/`）は、保持した入力に対する厳密な指数の更新を 1 回行い、積分器を持ちません（`thermal.c` の 23 行）。
 
-3 つの FMU と、許容誤差 1e-10 で書き出した CVODE 版を、FMPy 0.3.26 で 600 s 動かし、通信刻みごとに解析解との最大差（K）を測りました（`output_interval` が通信刻みです [377]）。
+3 つの FMU と、許容誤差 1e-10 で書き出した CVODE 版を、FMPy 0.3.26 で 600 s 動かし、通信刻みごとに解析解との最大誤差（K）を測りました（`output_interval` が通信刻みです [377]）。
 
 | 通信刻み s | Euler（既定） | CVODE | CVODE（許容誤差 1e-10 で書き出し） | C 製（指数の更新） |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 - 同梱の `_init_fmu.c` に `simulationInfo->tolerance = 1e-6;` があり、`cvode_solver.c` は相対許容誤差にこの値を、絶対許容誤差に `tolerance * max(|nominal|, 1e-32)` を渡します（573〜577 行 [371]）。
 - `fmi2SetupExperiment` の `tolerance` 引数は、ゼロ交差の許容誤差（874 行 [372]）にだけ使われ、CVODE に届きません。FMPy の `relative_tolerance` を替えても結果は変わりませんでした。
 
-| FMU | 許容誤差の与え方 | 10 s での最大差 K |
+| FMU | 許容誤差の与え方 | 10 s での最大誤差 K |
 | --- | --- | --- |
 | ThermalPlantCVODE | fmi2SetupExperiment tolerance = 0.001 | 0.0005793 |
 | ThermalPlantCVODE | fmi2SetupExperiment tolerance = 1e-06 | 0.0005793 |
@@ -81,7 +81,7 @@ CVODE の FMU は `resources/ThermalPlantCVODE_flags.json`（`{"s": "cvode"}`）
 
 | FMU | `_flags.json` | 結果 |
 | --- | --- | --- |
-| ThermalPlantCVODE | `{"s":"euler"}` | 動いた、最大差 0.9601 K |
+| ThermalPlantCVODE | `{"s":"euler"}` | 動いた、最大誤差 0.9601 K |
 | ThermalPlant | `{"s":"cvode"}` | 動かなかった（fmi2DoStep が fmi2Fatal） |
 
 CVODE の FMU を `euler` に替えると、Euler の FMU と同じ 0.9601 K になります。Euler の FMU に `cvode` を書くと、CVODE のソースも SUNDIALS も持たないので、`fmi2DoStep` が「FMU not compiled with SUNDIALS but solver CVODE selected」で `fmi2Fatal` を返します（2353 行 [372]）。
@@ -106,14 +106,14 @@ python3 src/Python/figures/fig_solver_om.py                     # CSV から図�
 python3 -m unittest tests/test_solver_om_results.py
 ```
 
-![ThermalPlant の 4 つの FMU の最大差と通信刻み（log10）](../../../data/solver-om/fmu_error_vs_step.svg)
+![ThermalPlant の 4 つの FMU の最大誤差と通信刻み（log10）](../../../data/solver-om/fmu_error_vs_step.svg)
 
-図は、通信刻みと最大差の log10 です。Euler は傾き 1 の直線、CVODE は単調でなく、C 製は丸め誤差の水準です。値は [`data/solver-om/`](../../../data/solver-om/fmu_error.csv) にあります。
+図は、通信刻みと最大誤差の log10 です。Euler は傾き 1 の直線、CVODE は単調でなく、C 製は丸め誤差の水準です。値は [`data/solver-om/`](../../../data/solver-om/fmu_error.csv) にあります。
 
 ## よくある誤り
 
-- 「FMPy の `relative_tolerance` で、FMU の許容誤差が決まる」: この CVODE は無視します。確認: 1e-3 と 1e-10 で最大差が変わるか見ます。
-- 「通信刻みを小さくすれば、CVODE の FMU は必ず正確になる」: 3 s から 1 s で最大差が増えました。確認: 3〜4 通り振って表にします。
+- 「FMPy の `relative_tolerance` で、FMU の許容誤差が決まる」: この CVODE は無視します。確認: 1e-3 と 1e-10 で最大誤差が変わるか見ます。
+- 「通信刻みを小さくすれば、CVODE の FMU は必ず正確になる」: 3 s から 1 s で最大誤差が増えました。確認: 3〜4 通り振って表にします。
 - 「FMU の宣言は、積分法で変わる」: Euler と CVODE の FMU は能力フラグが同じでした。確認: `modelDescription.xml` を比べます。
 
 ## もっと深く

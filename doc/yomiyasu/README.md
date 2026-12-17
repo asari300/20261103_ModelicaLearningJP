@@ -72,4 +72,9 @@
 | [S143-chapters-unknowns](2026-12-17-S143-chapters-unknowns.md) | `book/chapters/21-fmu-export.md`、`27-rumoca.md`、`32-integration.md`（演習 21・27 は解答を合わせた） | 新しい文 6 件（lint 候補 1 件を直した）と、字数のための短縮 20 か所 |
 | [S147-solver-deep-dive-audit](2026-12-17-S147-solver-deep-dive-audit.md) | `book/deep-dive/solvers/` の 20 ページと入口 | 字数のための短縮 16 組（7 ページを 4000 字以下に）、用語の統一 6 語（意味は同じ） |
 | [S149-optimization-deep-dive-audit](2026-12-17-S149-optimization-deep-dive-audit.md) | `book/deep-dive/optimization/` の入口と 27 ページ、`book/glossary.md` | L1-4 の字数のための短縮 12 組（4141→3998）、用語の統一 2 語（意味は同じ）、語句の補い 2 件 |
+| [S158-owner-decisions](2026-12-17-S158-owner-decisions.md) | `book/deep-dive/optimization/l2-5-bayes.md`、`book/deep-dive/solvers/` の 2 ページ、27 章の図解 | 字数のための短縮 8 組、図解の言い回し 4 か所（スキルは呼んでいない。手作業の記録） |
+| [S156-solver-deep-dive-missing-a](2026-12-17-S156-solver-deep-dive-missing-a.md) | `book/deep-dive/solvers/` の新規 5 ページ | 言い回し 2 件と、事実の訂正 4 件（yomiyasu のスキルは起動していない） |
+| [S159-solver-deep-dive-missing-b](2026-12-17-S159-solver-deep-dive-missing-b.md) | `book/deep-dive/solvers/` の新規 5 ページ（L1-11・L2-11・L2-12・L3-11・L3-12） | 読点を外した 30 か所と、用語の事実の訂正 3 件（スキルは起動し、lint のみ。原文との差分の検査は未実行） |
+| [S161-fix-terms-after-merge](2026-12-17-S161-fix-terms-after-merge.md) | `book/deep-dive/solvers/` の 3 ページ | 表記の統一 3 か所（スキルは呼んでいない） |
+| [S162-notebook-appendix](2026-12-17-S162-notebook-appendix.md) | `book/appendix/notebooks/` の 4 ページ | 読点を外した 27 か所（lint のみ。diff の検査は未実行） |
 | [S157-optimization-extra-a](2026-12-17-S157-optimization-extra-a.md) | `book/deep-dive/optimization/` の新しい 6 ページ（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11） | 短い主題のあとの読点 27 か所を外した（意味・数字は同じ） |

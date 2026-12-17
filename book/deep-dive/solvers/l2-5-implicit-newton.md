@@ -5,7 +5,7 @@
 - 読む時間: 約 35 分
 - ここで分かること:
   - 後退 Euler の 1 歩が、非線形の連立方程式を解くことであること。Newton 法と、簡易 Newton 法の違い
-  - Jacobian を式で作る場合と差分で作る場合の違い。三重対角なら、評価が 3 回で足りること
+  - ヤコビアンを式で作る場合と差分で作る場合の違い。三重対角なら、評価が 3 回で足りること
   - 密行列と三重対角で、LU 分解の演算回数がどう違うか（数えた値と閉じた式）
   - 陽解法と陰解法の費用を、剛い系で同じ誤差のところで比べた結果。陰解法がいつも勝つわけではないこと
 
@@ -17,7 +17,7 @@ L1-3 で見たとおり、後退 Euler は `y_{n+1} = y_n + h*f(y_{n+1})` で、
 G(w) = w - y_n - h*f(w) = 0
 ```
 
-の根 `w` を探します。Newton 法は、今の推定 `w_m` で `G` を 1 次近似し、`(I - h*J(w_m)) * Δ = -G(w_m)` を解いて `w_{m+1} = w_m + Δ` とします（`J = ∂f/∂y` が Jacobian）。CVODE の手引きも、剛性の問題の陰的な式を、この形の行列 `M ≈ I - γJ` を持つ Newton 反復で解くと書きます [359]。
+の根 `w` を探します。Newton 法は、今の推定 `w_m` で `G` を 1 次近似し、`(I - h*J(w_m)) * Δ = -G(w_m)` を解いて `w_{m+1} = w_m + Δ` とします（`J = ∂f/∂y` がヤコビアン）。CVODE の手引きも、剛性の問題の陰的な式を、この形の行列 `M ≈ I - γJ` を持つ Newton 反復で解くと書きます [359]。
 
 ## 例の系
 
@@ -27,13 +27,13 @@ G(w) = w - y_n - h*f(w) = 0
 u_i' = c*(u_{i-1} - 2*u_i + u_{i+1}) - κ*u_i^3,  c = 0.1*(n+1)^2
 ```
 
-Jacobian は三重対角（対角と上下の隣だけが 0 でない）です。放熱を除いた線形の部分の固有値は、`n = 20` で -0.985 から -175.4、比 178、`n = 100` で -0.987 から -4079、比 4134 です。区切りを細かくするほど速い成分が現れ、剛くなります。
+ヤコビアンは三重対角（対角と上下の隣だけが 0 でない）です。放熱を除いた線形の部分の固有値は、`n = 20` で -0.985 から -175.4、比 178、`n = 100` で -0.987 から -4079、比 4134 です。区切りを細かくするほど速い成分が現れ、剛くなります。
 
 ## Newton 反復の様子
 
 `n = 20`、`h = 0.05`、`κ = 50` の 1 歩を、3 つの方法で解きました。前の歩の値から始めます。残差は `|G(w)|` の最大値です。
 
-| 反復 | Newton | 簡易 Newton | Newton（差分の Jacobian） |
+| 反復 | Newton | 簡易 Newton | Newton（差分のヤコビアン） |
 | --- | --- | --- | --- |
 | 0 | 2.16e+0 | 2.16e+0 | 2.16e+0 |
 | 1 | 3.80e-1 | 3.80e-1 | 3.80e-1 |
@@ -42,19 +42,19 @@ Jacobian は三重対角（対角と上下の隣だけが 0 でない）です�
 | 4 | 1.86e-8 | 3.21e-2 | 1.86e-8 |
 | 5 | 5.55e-16 | 1.55e-2 | 6.66e-16 |
 
-Newton 法は、残差が 1 回ごとに桁を倍にして縮み（2 次収束）、5 回の反復で 1e-15 台に着きます。簡易 Newton 法は、Jacobian を最初に 1 度だけ作って使い回し、1 回の反復が安い代わりに収束が遅く（1 次収束）、残差が 1e-12 未満になるまでに 37 回かかります。数えた量は次のとおりです。
+Newton 法は、残差が 1 回ごとに桁を倍にして縮み（2 次収束）、5 回の反復で 1e-15 台に着きます。簡易 Newton 法は、ヤコビアンを最初に 1 度だけ作って使い回し、1 回の反復が安い代わりに収束が遅く（1 次収束）、残差が 1e-12 未満になるまでに 37 回かかります。数えた量は次のとおりです。
 
-| 方法 | 反復の回数 | f の評価 | Jacobian の作成 | LU 分解 |
+| 方法 | 反復の回数 | f の評価 | ヤコビアンの作成 | LU 分解 |
 | --- | --- | --- | --- | --- |
 | Newton | 5 | 6 | 5 | 5 |
-| 簡易 Newton（Jacobian は最初の 1 回） | 37 | 38 | 1 | 1 |
-| Newton（差分の Jacobian、3 色） | 5 | 26 | 5 | 5 |
+| 簡易 Newton（ヤコビアンは最初の 1 回） | 37 | 38 | 1 | 1 |
+| Newton（差分のヤコビアン、3 色） | 5 | 26 | 5 | 5 |
 
-簡易 Newton 法は LU 分解が 1 回で済みますが、反復の回数が多くなります。CVODE は行列を使う場合に修正 Newton 法（`M` を何歩も使い回す）を使い、`M` は、歩が 20 を超えた、`γ` が 0.3 以上変わった、失敗した、などのときに作り直します。Jacobian 自体はさらに少ない頻度（50 歩より多く）で作り直す、と手引きにあります [359]。
+簡易 Newton 法は LU 分解が 1 回で済みますが、反復の回数が多くなります。CVODE は行列を使う場合に修正 Newton 法（`M` を何歩も使い回す）を使い、`M` は、歩が 20 を超えた、`γ` が 0.3 以上変わった、失敗した、などのときに作り直します。ヤコビアン自体はさらに少ない頻度（50 歩より多く）で作り直す、と手引きにあります [359]。
 
-## Jacobian を差分で作る
+## ヤコビアンを差分で作る
 
-`J` を式で書くのが面倒なとき、`J` の第 `j` 列を `(f(y + ε*e_j) - f(y))/ε` で近似します。成分の個数と同じ `n` 回の `f` の評価（密行列）が要ります。この例では `n = 20` で、差分の Jacobian と式の Jacobian の相対差は 1.04e-08 で、Newton の反復の回数は変わりませんでした（上の表）。SciPy の `BDF` も、`jac` を与えないと差分で作り、`jac_sparsity` を与えると、同じ列を同時に動かして評価の回数を減らします [365]。
+`J` を式で書くのが面倒なとき、`J` の第 `j` 列を `(f(y + ε*e_j) - f(y))/ε` で近似します。成分の個数と同じ `n` 回の `f` の評価（密行列）が要ります。この例では `n = 20` で、差分のヤコビアンと式のヤコビアンの相対差は 1.04e-08 で、Newton の反復の回数は変わりませんでした（上の表）。SciPy の `BDF` も、`jac` を与えないと差分で作り、`jac_sparsity` を与えると、同じ列を同時に動かして評価の回数を減らします [365]。
 
 三重対角では、列 `j`、`j+3`、`j+6`、… を同時に動かします。互いに影響しない列なので、3 回の `f` の評価で、全部の列が分かります（Curtis・Powell・Reid の考え方）。この例で、評価は 20 回から 3 回に減り、相対差は同じ 1.04e-08 でした。OpenModelica の `-jacobian` の既定が `coloredNumerical`（色分けした数値微分）なのは、この考え方です [310]。
 
@@ -101,8 +101,8 @@ python3 -m unittest tests/test_solver_experiments.py
 ## よくある誤り
 
 - 「陰解法は 1 歩が高いので、剛くなければ損」: そのとおりで、上の `n = 20` がその例です。陰解法が得になるのは、陽解法の刻みが安定性で縛られる場合です（L1-5）。
-- 「Jacobian は正確でなければ Newton 法が収束しない」: 近似でも収束しますが、収束は遅くなります（簡易 Newton 法の表）。そのかわり、LU 分解を何歩も使い回せます。
-- 「疎行列なら必ず速い」: 三重対角は特別に有利な例です。一般の疎行列では、分解の中で非零が増える（fill-in）ので、並べ替えが要ります。この資料は扱っていません。
+- 「ヤコビアンは正確でなければ Newton 法が収束しない」: 近似でも収束しますが、収束は遅くなります（簡易 Newton 法の表）。そのかわり、LU 分解を何歩も使い回せます。
+- 「疎行列なら必ず速い」: 三重対角は特別に有利な例です。一般の疎行列では、分解の中で非零が増える（fill-in）ので、並べ替えが要ります。
 
 ## もっと深く
 
@@ -110,7 +110,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - [L2-6 DAE の数学](l2-6-dae-math.md)、[L2-7 「推奨されない」の根拠](l2-7-not-recommended.md)
 - ツール別: [L3-1 OpenModelica のソルバー](l3-1-openmodelica-solvers.md)（`-jacobian` の実行。`-ls`・`-nls` は手引きの列挙だけ）
 - ツール別: [L3-4 Rumoca のソルバー](l3-4-rumoca-solvers.md)（`bdf` と `rk-like` の実行）
-- Krylov 法（GMRES）の中身と前処理、疎行列の fill-in と並べ替え、Rosenbrock 法（Jacobian を陽的に使う 1 段法）は、まだ扱っていません。
+- Krylov 法・fill-in: [L2-10](l2-10-sparse-krylov.md)。Rosenbrock 法: [L2-11](l2-11-radau-ros-imex.md)。
 - 教科書: Hairer・Wanner の第 2 巻が、この章の話題を詳しく扱います [314]（書誌だけ確認。内容は引いていません）。
 
 ## 出典
@@ -119,7 +119,7 @@ python3 -m unittest tests/test_solver_experiments.py
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-jacobian`（既定 coloredNumerical）、`-ls`。本文を取得）。
 - [314] [Hairer・Wanner『Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems』（Springer、第 2 改訂版）](https://doi.org/10.1007/978-3-642-05221-7)（確認日 2026-12-16。書誌だけ確認。本文は読んでいない）。
 - [323] [OpenModelica 利用者の手引き 1.27: Solving](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-16。`dassl` の説明、密な線形ソルバー。本文を取得）。
-- [359] [SUNDIALS v7.9.0: CVODE Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst)（確認日 2026-12-16。Newton 法の行列 `M ≈ I - γJ`、修正 Newton、`M` と Jacobian の更新条件、`Jv` の差商、Krylov 法。本文を取得）。
+- [359] [SUNDIALS v7.9.0: CVODE Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Mathematics.rst)（確認日 2026-12-16。Newton 法の行列 `M ≈ I - γJ`、修正 Newton、`M` とヤコビアンの更新条件、`Jv` の差商、Krylov 法。本文を取得）。
 - [365] [SciPy: `bdf.py`（`BDF`、main）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/bdf.py)（確認日 2026-12-16。`jac` を与えないと差分、`jac_sparsity`。本文を取得）。
 - [367] [SUNDIALS v7.9.0: CVODE Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst)（確認日 2026-12-16。大きな剛い系では Krylov 法が望ましく、GMRES が総合的に最良、前処理がほぼ必須。本文を取得）。
-- 【未確認】Curtis・Powell・Reid の原論文（色分けの考え方は自分の実装で確かめました）。OpenModelica の `-jacobian` の既定が `coloredNumerical` である記述の動作確認（手引きの記述のみ）。CVODE の `M` と Jacobian の更新条件の閾値（20 歩、0.3、50 歩）の実装での確認。密な線形ソルバーを `dassl` が使う記述の実装での確認。
+- 【未確認】Curtis・Powell・Reid の原論文（色分けの考え方は自分の実装で確かめました）。OpenModelica の `-jacobian` の既定が `coloredNumerical` である記述の動作確認（手引きの記述のみ）。CVODE の `M` とヤコビアンの更新条件の閾値（20 歩、0.3、50 歩）の実装での確認。密な線形ソルバーを `dassl` が使う記述の実装での確認。

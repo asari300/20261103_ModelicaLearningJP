@@ -1,9 +1,9 @@
-"""ソルバーの掘り下げ資料（book/deep-dive/solvers/、25 ページ）の通し監査 S147 の試験。標準ライブラリだけ、通信しない、数秒。
+"""ソルバーの掘り下げ資料（book/deep-dive/solvers/、35 ページ）の通し監査 S147 の試験。標準ライブラリだけ、通信しない、数秒。
 
 監査で見つけた誤りと、既存の CLAIMS・試験が守っていなかった数字を、CSV と実験のコードに当てて固定する。
 - 切替時刻の誤差 137.6 s の原因（刻みの終わりでしか切替を見つけない遅れの積み上がり）。FMU も omc も使わず、同じ現象を解析解で再現する
 - L1-8 の地の文の数字、ほか結論を支える数字を、CSV から読み直して照合する
-- 用語の揺れ（ヤコビアン・硬い・刻み幅・求根・指数低減など）が戻らないこと、dassl の元のコードの書き方がそろうこと
+- 用語の揺れ（硬い・刻み幅・求根・指数低減など）が戻らないこと、地の文の Jacobian が「ヤコビアン」であること（S158）、dassl の元のコードの書き方がそろうこと
 - 出典の URL のホスト（公式のドメインでないものは、公式でないと書いてあること）、字数が 4000 以下、図・表・コードの前後の空行、mermaid の構文
 """
 import csv
@@ -95,9 +95,9 @@ class UnguardedNumbers(unittest.TestCase):
         self.assertIn('`rtol` の 14.6 倍', text)
         om = {(r['model'], r['method']): r for r in read('solver-om/methods.csv') if r['build'] == 'default'}
         self.assertIn(f"RoomControl で {om[('RoomControl', 'euler')]['steps']} 歩", text)
-        self.assertIn(f"最大差は {om[('RoomControl', 'euler')]['max_error']} K", text)
+        self.assertIn(f"最大誤差は {om[('RoomControl', 'euler')]['max_error']} K", text)
         two = {r['dt_s']: r for r in read('solvers/two_mode.csv')}
-        self.assertIn(f"最大差 {g(two['0.02']['implicit_error_after_0.1_s_v'])}", text)
+        self.assertIn(f"最大誤差 {g(two['0.02']['implicit_error_after_0.1_s_v'])}", text)
         cond = [float(r['condition_number_1_norm']) for r in read('solvers/index3_backward_euler.csv')][:4]
         self.assertTrue(all(3.7 < b / a < 4.1 for a, b in zip(cond, cond[1:])), cond)   # 「半分にするごとに約 4 倍」
         self.assertIn('約 4 倍に悪化', text)
@@ -117,7 +117,7 @@ class UnguardedNumbers(unittest.TestCase):
         l25 = page('l2-5-implicit-newton.md')
         for s in ('-0.985 から -175.4、比 178', '-0.987 から -4079、比 4134'):
             self.assertIn(s, l25)
-        # L3-1: 許容誤差を 100 分の 1 にしたときの歩数比 1.7〜2 倍、最大差 35〜130 分の 1（RC・Stiff2。1e-4→1e-6→1e-8→1e-10）
+        # L3-1: 許容誤差を 100 分の 1 にしたときの歩数比 1.7〜2 倍、最大誤差 35〜130 分の 1（RC・Stiff2。1e-4→1e-6→1e-8→1e-10）
         tol = {(r['model'], r['method'], r['tolerance']): r for r in read('solver-om/tolerance.csv')}
         steps, errs = [], []
         for model in ('RC', 'Stiff2'):
@@ -126,7 +126,7 @@ class UnguardedNumbers(unittest.TestCase):
                 errs.append(float(tol[(model, 'dassl', a)]['max_error']) / float(tol[(model, 'dassl', b)]['max_error']))
         self.assertEqual((f'{min(steps):.1f}', f'{max(steps):.0f}'), ('1.7', '2'))
         self.assertEqual((f'{min(errs):.0f}', f'{max(errs):.2g}'), ('35', '1.3e+02'))
-        self.assertIn('歩数が 1.7〜2 倍、最大差が 35〜130 分の 1', page('l3-1-openmodelica-solvers.md'))
+        self.assertIn('歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1', page('l3-1-openmodelica-solvers.md'))
 
     def test_cvode_steps_follow_the_output_intervals_but_dassl_does_not(self):
         rows = {(r['model'], r['method'], r['intervals']): int(r['steps']) for r in read('solver-om/intervals.csv')}
@@ -157,14 +157,28 @@ class Navigation(unittest.TestCase):
 
 
 class Terms(unittest.TestCase):
-    BANNED = {'硬い': '剛い', 'ヤコビアン': 'Jacobian', '指数低減': 'index の低減', '次数低減': 'index の低減', '刻み幅': '刻み', '求根': '根探索', '適応刻み': '可変刻み', 'ステップ': '歩・刻み'}
+    BANNED = {'硬い': '剛い', '指数低減': 'index の低減', '次数低減': 'index の低減', '刻み幅': '刻み', '求根': '根探索', '適応刻み': '可変刻み', 'ステップ': '歩・刻み'}
 
-    def test_no_variant_term_in_the_25_pages(self):
-        self.assertEqual(len(all_pages()), 25)
+    def test_no_variant_term_in_the_35_pages(self):
+        self.assertEqual(len(all_pages()), 35)
         for p in all_pages() + [SOLVERS / 'index.md']:
             text = p.read_text(encoding='utf-8')
             for bad, good in self.BANNED.items():
                 self.assertNotIn(bad, text, f'{p.name}: 「{bad}」は「{good}」にそろえる')
+
+    def test_jacobian_is_written_in_katakana_in_prose(self):
+        # S158（所有者の判断）: 地の文は「ヤコビアン」。コード・フラグ名・リンクの文字・英語の引用・見出し・「もっと深く」は対象外
+        protected = re.compile(r'(`[^`]*`|\[[^\]]*\]\([^)]*\)|https?://\S+|「[^」ぁ-んァ-ヶ一-龥]*」|"[^"ぁ-んァ-ヶ一-龥]*")')
+        for p in all_pages():     # index.md は並行のセッションが触るので、ここでは見ない
+            fence, section = False, ''
+            for line in p.read_text(encoding='utf-8').split('\n'):
+                if line.startswith('```'):
+                    fence = not fence
+                if line.startswith('## '):
+                    section = line
+                if fence or line.startswith(('#', '| ヤコビアン | Jacobian |')) or section.startswith('## もっと深く'):   # 見出し、用語の対応表の行
+                    continue
+                self.assertNotIn('Jacobian', protected.sub('', line), f'{p.name}: 地の文の Jacobian は「ヤコビアン」にそろえる')
 
     def test_dassl_origin_is_written_the_same_way(self):
         # 手引きは DASPK2.0 を f2c で C にしたもの、1.27.2 のソースは DDASKR を呼ぶ。片方だけを書くページを作らない
@@ -180,7 +194,7 @@ class Sources(unittest.TestCase):
     OFFICIAL = {'raw.githubusercontent.com', 'api.github.com', 'doi.org', 'en.wikipedia.org', 'openmodelica.org', 'www.mathworks.com', 'precice.org',
                 'specification.modelica.org', 'reference.wolfram.com', 'doc.cfd.direct', 'www.netlib.org', 'docs.sciml.ai', 'www.3ds.com',
                 'opensees.github.io', 'fmi-standard.org', 'help.modelon.com', 'www.maplesoft.com', 'pypi.org', 'computing.llnl.gov', 'www.unige.ch',
-                'arxiv.org', 'ngspice.sourceforge.io', 'docs.scipy.org'}
+                'arxiv.org', 'ngspice.sourceforge.io', 'docs.scipy.org', 'help.scilab.org', 'doc.simulationx.com', 'cache.industry.siemens.com', 'www.modelon.com'}
     NOT_OFFICIAL = {'catiahelp.azurewebsites.net', 'bigladdersoftware.com'}
 
     def test_hosts_are_known_and_unofficial_copies_are_labelled(self):

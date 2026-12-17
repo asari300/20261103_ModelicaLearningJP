@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 290 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 22 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 171 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 316 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 32 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 189 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 489 | 27 |
+| 合計 | | 543 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 487 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 541 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -568,7 +568,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [625] https://doi.org/10.1201/b16018 — Gelman・Carlin・Stern・Dunson（2013）Bayesian Data Analysis, 3rd ed.（Chapman and Hall/CRC）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [626] https://doi.org/10.1063/1.1699114 — Metropolis ほか（1953）Equation of State Calculations by Fast Computing Machines（J. Chem. Phys. 21）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [627] https://doi.org/10.1093/biomet/57.1.97 — Hastings（1970）Monte Carlo sampling methods using Markov chains and their applications（Biometrika 57）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
-[628] https://doi.org/10.1214/aoap/1034625254 — Roberts・Gelman・Gilks（1997）Weak convergence and optimal scaling of random walk Metropolis algorithms（Ann. Appl. Probab. 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
+[628] https://doi.org/10.1214/aoap/1034625254 — Roberts・Gelman・Gilks（1997）Weak convergence and optimal scaling of random walk Metropolis algorithms（Ann. Appl. Probab. 7）（書誌と要旨（Crossref の API の応答。次元が無限大の極限と最適な受理率 0.234 を述べる）。Project Euclid の本文は、ボット確認の応答で未取得。`2.38/√d` は数値実験で確かめた。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [629] https://doi.org/10.1214/ss/1177011136 — Gelman・Rubin（1992）Inference from Iterative Simulation Using Multiple Sequences（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [630] https://doi.org/10.1214/ss/1177011137 — Geyer（1992）Practical Markov Chain Monte Carlo（Statistical Science 7）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
 [631] https://doi.org/10.18637/jss.v076.i01 — Carpenter ほか（2017）Stan: A Probabilistic Programming Language（J. Stat. Softw. 76）（書誌のみ。掘り下げ最適化 L2-5） 〔要旨、2026-12-17〕
@@ -662,10 +662,82 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [758] https://reference.wolfram.com/language/ref/FindFit.html — Wolfram: FindFit（当てはめ。Method の選択肢（`LevenbergMarquardt`・`Newton`・`QuasiNewton`・`ConjugateGradient`・`PrincipalAxis`・`NMinimize`）。2003 年導入、2007 年更新。掘り下げ最適化 L3-7） 〔本文、2026-12-17〕
 [759] https://www.mathworks.com/help/sldo/ug/optimization-problem-formulation-for-parameter-estimation.html — MathWorks: How the Software Formulates Parameter Estimation as an Optimization Problem（パラメータ推定の最適化法 4 つ（Nonlinear Least Squares の `lsqnonlin`・Gradient Descent の `fmincon`・Simplex Search の `fminsearch`・Pattern Search の `patternsearch`）。R2026b。掘り下げ最適化 L3-7、S146 の宿題を S151 で取得） 〔本文、2026-12-17〕
 
+### 掘り下げ資料で足した出典（ソルバー L1-9・L1-10・L2-9・L2-10・L3-10、S156）
+
+`book/deep-dive/solvers/` の L1-9・L1-10・L2-9・L2-10・L3-10 が引く（[309]・[310]・[313]・[316]・[318]・[322]・[359]〜[361]・[367]・[407] は既存の番号を再び引く。台帳の確認日は S156 では更新していない）。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・ソースは `curl -sL` で原文を取得して読んだ（`本文`）。Wikipedia は二次情報。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめた書誌だけで、本文は読んでいない（`要旨`）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [780]〜[819] のうち、[792]〜[819] は S159 の節で使った。S156 の節の欠番はない。
+
+[780] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Usage/index.rst — IDA Usage（`IDAGetDky` の範囲、`IDACalcIC` の 2 つの方式（`IDA_YA_YDP_INIT`・`IDA_Y_INIT`）。掘り下げ L2-9・L1-9） 〔本文、2026-12-17〕
+[781] https://specification.modelica.org/maint/3.6/synchronous-language-elements.html — Modelica 仕様 3.6: Synchronous Language Elements（`Clock` の構成子、`previous`・`sample`・`hold`、`SolverMethod` の標準名、クロックのティックは積分器が着く刻みでイベントではないこと。掘り下げ L1-10・L3-10） 〔本文、2026-12-17〕
+[782] https://specification.modelica.org/maint/3.6/operators-and-expressions.html — Modelica 仕様 3.6: Operators and Expressions（`sample(start, interval)` が時間イベントを起こすこと、`homotopy(actual, simplified)`。掘り下げ L1-9・L1-10） 〔本文、2026-12-17〕
+[783] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_KLU.rst — SUNLinSol_KLU（KLU の並べ替え（AMD・COLAMD・CHOLAMD・自然・利用者の順）、既定 COLAMD、記号的な分解と数値の分解、ピボットを使い回す再分解。掘り下げ L2-10） 〔本文、2026-12-17〕
+[784] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_SPGMR.rst — SUNLinSol_SPGMR（スケール・前処理つき GMRES、基底の本数 `maxl`、再始動の回数、前処理の左・右・両側。掘り下げ L2-10） 〔本文、2026-12-17〕
+[785] https://en.wikipedia.org/wiki/Hardware-in-the-loop_simulation — Hardware-in-the-loop simulation（Wikipedia）（HIL の定義、環境が決定論的でなければならないこと、OS の遅れ。二次情報。掘り下げ L3-10） 〔本文、2026-12-17〕
+[786] https://doi.org/10.1090/S0025-5718-1986-0815836-3 — Shampine「Some practical Runge-Kutta formulas」（Math. Comp. 46(173)、1986。書誌のみ。掘り下げ L2-9） 〔要旨、2026-12-17〕
+[787] https://doi.org/10.1137/0907058 — Saad・Schultz「GMRES: A Generalized Minimal Residual Algorithm for Solving Nonsymmetric Linear Systems」（SIAM J. Sci. Stat. Comput. 7(3)、1986。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[788] https://doi.org/10.1137/1.9780898718003 — Saad『Iterative Methods for Sparse Linear Systems』（SIAM、2003。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[789] https://doi.org/10.1145/1824801.1824814 — Davis・Palamadai Natarajan「Algorithm 907: KLU, A Direct Sparse Solver for Circuit Simulation Problems」（ACM TOMS 37(3)、2010。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[790] https://doi.org/10.1145/800195.805928 — Cuthill・McKee「Reducing the bandwidth of sparse symmetric matrices」（Proc. 24th National Conference of the ACM、1969。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+[791] https://doi.org/10.1137/1.9780898718881 — Davis『Direct Methods for Sparse Linear Systems』（SIAM、2006。書誌のみ。掘り下げ L2-10） 〔要旨、2026-12-17〕
+
+### 掘り下げ資料で足した出典（ソルバー L1-11・L2-11・L2-12・L3-11・L3-12、S159）
+
+`book/deep-dive/solvers/` の L1-11・L2-11・L2-12・L3-11・L3-12 が引く（[33]・[309]・[310]・[314]・[322]・[323]・[367]・[469]・[475]・[570]・[756]・[782] は既存の番号を再び引く。台帳の確認日は S159 では更新していない）。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・ソースは `curl -sL` で原文を取得して読んだ（`本文`。長い文書で該当の部分だけ読んだものは `一部`）。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめた書誌だけで、本文は読んでいない（`要旨`）。`jmodelica.org` と `www.simulationx.com` の入口は 403 で取得できず、番号を付けていない。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [792]〜[819] は、すべて使った。
+
+[792] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/radau.py — SciPy radau.py（`Radau`。main の版）（Radau IIA の 5 次、3 次の埋め込み式、係数 A の固有分解（実数 1 つと複素 1 つの LU）。掘り下げ L2-11） 〔一部、2026-12-17〕
+[793] https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/sde_solve.md — SciML DiffEqDocs: SDE Solvers（sde_solve.md。master の版）（SDE ソルバーの一覧、`EM` は強い意味で 0.5 次。掘り下げ L1-11） 〔一部、2026-12-17〕
+[794] https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/ode_solve.md — SciML DiffEqDocs: ODE Solvers（ode_solve.md。master の版）（RadauIIA・Rosenbrock・KenCarp の一覧と用途。掘り下げ L2-11） 〔一部、2026-12-17〕
+[795] https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/dde_solve.md — SciML DiffEqDocs: DDE Solvers（dde_solve.md。master の版）（`MethodOfSteps` と内側の ODE 積分器の選び方。掘り下げ L1-11） 〔一部、2026-12-17〕
+[796] https://doi.org/10.1093/comjnl/5.4.329 — Rosenbrock「Some general implicit processes for the numerical solution of differential equations」（The Computer Journal 5(4)、1963。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
+[797] https://doi.org/10.1137/S1064827597326651 — Verwer ほか「A Second-Order Rosenbrock Method Applied to Photochemical Dispersion Problems」（SIAM J. Sci. Comput. 20(4)、1999。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
+[798] https://doi.org/10.1016/S0168-9274%2897%2900056-1 — Ascher・Ruuth・Spiteri「Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations」（Appl. Numer. Math. 25(2-3)、1997。書誌のみ）（掘り下げ L2-11） 〔要旨、2026-12-17〕
+[799] https://doi.org/10.1137/S0036144500378302 — Higham「An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations」（SIAM Review 43(3)、2001。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[800] https://doi.org/10.1007/978-3-662-12616-5 — Kloeden・Platen『Numerical Solution of Stochastic Differential Equations』（Springer、1992。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[801] https://doi.org/10.1093/acprof:oso/9780198506546.001.0001 — Bellen・Zennaro『Numerical Methods for Delay Differential Equations』（Oxford University Press、2003。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[802] https://doi.org/10.1007/978-3-662-09017-6 — Hundsdorfer・Verwer『Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations』（Springer、2003。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[803] https://doi.org/10.1016/S0168-9274%2800%2900055-6 — Shampine・Thompson「Solving DDEs in Matlab」（Appl. Numer. Math. 37(4)、2001。書誌のみ）（掘り下げ L1-11） 〔要旨、2026-12-17〕
+[804] https://doi.org/10.1137/S1064827501380630 — Cao・Li・Petzold・Serban「Adjoint Sensitivity Analysis for Differential-Algebraic Equations: The Adjoint DAE System and Its Numerical Solution」（SIAM J. Sci. Comput. 24(3)、2003。書誌のみ）（掘り下げ L2-12） 〔要旨、2026-12-17〕
+[805] https://doi.org/10.1016/0168-9274%2895%2900117-4 — Maly・Petzold「Numerical methods and software for sensitivity analysis of differential-algebraic systems」（Appl. Numer. Math. 20(1-2)、1996。書誌のみ）（掘り下げ L2-12） 〔要旨、2026-12-17〕
+[806] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/idas/guide/source/Mathematics.rst — SUNDIALS v7.9.0 IDAS Mathematics Considered（Mathematics.rst。前進感度の節の冒頭と、感度の右辺の評価の節）（掘り下げ L2-12） 〔一部、2026-12-17〕
+[807] https://raw.githubusercontent.com/SciML/DiffEqGPU.jl/master/README.md — SciML DiffEqGPU.jl の README（master の版。GPU の 2 つの使い方、対応する GPU）（掘り下げ L3-11） 〔一部、2026-12-17〕
+[808] https://doi.org/10.1145/1465482.1465560 — Amdahl「Validity of the single processor approach to achieving large scale computing capabilities」（AFIPS '67 Spring。書誌のみ）（掘り下げ L3-11） 〔要旨、2026-12-17〕
+[809] https://doi.org/10.1016/S0764-4442%2800%2901793-6 — Lions・Maday・Turinici「Résolution d'EDP par un schéma en temps «pararéel »」（C. R. Acad. Sci. Paris, Sér. I 332(7)、2001。書誌のみ）（掘り下げ L3-11） 〔要旨、2026-12-17〕
+[810] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/nvectors/NVector_CUDA.rst — SUNDIALS v7.9.0: NVECTOR_CUDA（NVector_CUDA.rst。冒頭の説明）（掘り下げ L3-11） 〔一部、2026-12-17〕
+[811] https://help.scilab.org/docs/2027.0.0/en_US/Comparisons.html — Scilab ヘルプ 2027.0.0: Xcos の Comparisons（ソルバーの族の分類と助言）（掘り下げ L3-12） 〔本文、2026-12-17〕
+[812] https://help.scilab.org/docs/6.1.1/en_US/scicos_params.html — Scilab ヘルプ 6.1.1: scicos_params（`tol` ベクトル）（掘り下げ L3-12） 〔本文、2026-12-17〕
+[813] https://doc.simulationx.com/4.3/1033/Content/Simulation/SolverSettings.htm — SimulationX 4.3: Explanation of Solvers Settings（ESI ITI の公式文書）（掘り下げ L3-12） 〔本文、2026-12-17〕
+[814] https://doc.simulationx.com/4.3/1033/Content/Simulation/TransientSimulationInTheTimeDomain.htm — SimulationX 4.3: Time Domain Simulation (Transient Simulation)（ESI ITI の公式文書）（掘り下げ L3-12） 〔本文、2026-12-17〕
+[815] http://doc.simulationx.com/4.0/1033/Content/06_Computations/CVODE.htm — SimulationX 4.0: CVODE（ESI ITI の公式文書。版 4.0）（掘り下げ L3-12・L3-11） 〔本文、2026-12-17〕
+[816] https://cache.industry.siemens.com/dl/files/061/109814061/att_1125959/v1/Manual_Amesim_VC_Example_V100.pdf — Siemens「Virtual Commissioning with Simcenter Amesim Models」（Entry-ID 109814061、V1.0、2023 年 1 月。PDF）（掘り下げ L3-12） 〔一部、2026-12-17〕
+[817] https://api.github.com/repos/modelon-community/Assimulo/releases/latest — GitHub API: modelon-community/Assimulo の最新の release（Assimulo-3.9.0、2026-11-20）（掘り下げ L3-12） 〔本文、2026-12-17〕
+[818] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Noise.mo — Modelica Standard Library 4.1.0: Modelica/Blocks/Noise.mo（`BandLimitedWhiteNoise` の `when sample(...)`）（掘り下げ L1-11） 〔一部、2026-12-17〕
+[819] https://api.github.com/repos/modelon-community/PyFMI/releases/latest — GitHub API: modelon-community/PyFMI の最新の release（PyFMI-2.24.0、2026-11-23）（掘り下げ L3-12） 〔本文、2026-12-17〕
+
+### 付録 A（Notebook）で足した出典（S162）
+
+`book/appendix/notebooks/` の 4 ページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。公式の文書・API は `curl -sL` で原文を取得して読んだ（`本文`）。nbclient のページは目次と見出しだけ確かめた（`一部`）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [870]〜[899] のうち、[884]〜[899] は使っていない。
+
+[870] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html — OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）（セルの種類、Shift+Enter で omc に送る、`.onb` は XML、Mathematica と非互換、DrControl の置き場。付録 A） 〔本文、2026-12-17〕
+[871] https://api.github.com/repos/OpenModelica/OMNotebook — GitHub API: OpenModelica/OMNotebook（単独のリポジトリは archived、最後の push は 2019-03-20。付録 A） 〔本文、2026-12-17〕
+[872] https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&per_page=3 — GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（最新の日付 2026-12-10（ビルドの変更を含みうる）。付録 A） 〔本文、2026-12-17〕
+[873] https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md — IJulia.jl の README（master）（kernelspec の導入、Jupyter が無いとき Conda.jl で入れる。付録 A） 〔本文、2026-12-17〕
+[874] https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest — GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）（最新の版 v1.34.5（2026-12-03）。付録 A） 〔本文、2026-12-17〕
+[875] https://ijulia.org/stable/manual/installation/ — IJulia のマニュアル: Installation（`JUPYTER_DATA_DIR`、`ENV["JUPYTER"]`、既定の kernelspec の `--project=@.`、`installkernel`。付録 A） 〔本文、2026-12-17〕
+[876] https://nbformat.readthedocs.io/en/latest/format_description.html — nbformat: The Notebook file format（`execution_count`（整数か null）、4.5 以降のセルの `id`。付録 A） 〔本文、2026-12-17〕
+[877] https://nbclient.readthedocs.io/en/latest/client.html — nbclient: Executing notebooks（ノートをコードから実行するライブラリ。目次と見出しだけ確認。付録 A） 〔一部、2026-12-17〕
+[878] https://jupyter-client.readthedocs.io/en/latest/kernels.html — jupyter_client: Kernel specs（`kernel.json` と `argv`、`JUPYTER_PATH` からも探される。付録 A） 〔本文、2026-12-17〕
+[879] https://pkgdocs.julialang.org/v1/toml-files/ — Pkg.jl: Project.toml and Manifest.toml（Manifest は同じ環境を作り直せる正確な記録。付録 A） 〔本文、2026-12-17〕
+[880] https://pkgdocs.julialang.org/v1/environments/ — Pkg.jl: Working with Environments（`instantiate` は欠けたパッケージを入れて事前コンパイルする。付録 A） 〔本文、2026-12-17〕
+[881] https://api.github.com/repos/JuliaLang/IJulia.jl — GitHub API: JuliaLang/IJulia.jl（ライセンス MIT、アーカイブされていない。付録 A） 〔本文、2026-12-17〕
+[882] https://docs.marimo.io/ — marimo のドキュメント（入口）（リアクティブ、`.py` で保存、Git で扱いやすい。付録 A） 〔本文、2026-12-17〕
+[883] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html — OpenModelica User's Guide: OMPython（`omc --interactive=zmq`、ZeroMQ。付録 A） 〔本文、2026-12-17〕
+
 ### 掘り下げ資料で足した出典（最適化 L2-9〜L2-11・L1-12・L1-13・L3-9、S157）
 
 `book/deep-dive/optimization/` の L2-9・L1-12・L1-13・L3-9・L2-10・L2-11 が引く（[394]・[531]・[341]・[711]・[713] は既存の番号を再び引く）。章ではないので、件数の表の「主軸の章が引く」には数えない。SciPy のソースは v1.18.1 のタグを `curl -sL` で取得して読んだ（`本文`）。論文・教科書は Crossref の API で題名・著者・誌名・年・ページを確かめ、doi.org のハンドル API で解決を確かめた書誌だけで、本文は読んでいない（`要旨`）。
-- 空き番号（欠番。本文では使われていない）: この節に割り当てた範囲 [820]〜[859] のうち [832]〜[859]（S157 は [820]〜[831] を使った。残りは次のセッション S160 が使う予定）。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [820]〜[859] のうち [832]〜[859]（S157 は [820]〜[831] を使った。残りは次のセッション S160 が使う予定）。
 [820] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_slsqp_py.py — SciPy v1.18.1 `optimize/_slsqp_py.py`（GitHub）（SLSQP の `ftol`（既定 1e-6）が、ラグランジュ関数の勾配と違反の絶対和などの確認に使われるという記述。掘り下げ最適化 L2-9） 〔本文、2026-12-17〕
 [821] https://doi.org/10.1093/biomet/37.3-4.409 — Durbin・Watson（1950）Testing for serial correlation in least squares regression. I（Biometrika 37。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕
 [822] https://doi.org/10.1093/biomet/65.2.297 — Ljung・Box（1978）On a measure of lack of fit in time series models（Biometrika 65。書誌のみ。掘り下げ最適化 L1-13） 〔要旨、2026-12-17〕

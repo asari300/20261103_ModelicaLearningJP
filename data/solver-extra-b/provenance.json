@@ -1,0 +1,8 @@
+{
+  "omc": "OpenModelica 1.27.2",
+  "date": "2026-12-17",
+  "command": "python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py",
+  "models": "src/Modelica/solver-experiments/StiffExperiments.mo",
+  "flags": "-s=<solver> -gbm=<method> -lv=LOG_STATS, tolerance 1e-6",
+  "timing": "omc wall times are not stored; parallel_measured.json is a one-time wall-time record"
+}
