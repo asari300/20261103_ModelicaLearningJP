@@ -65,7 +65,7 @@ buildModel(OptimalControl.BatchReactorMayer, method="optimization", stopTime=1, 
 
 ![部屋の暖房 q。omc の optimize（optimizerNP=1）と、同じ問題を Python で解いた結果が重なる](../../../data/optimization-om/optimize_room_q.svg)
 
-`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違い、評価する点が違うからで、どちらが連続の真の値に近いかは調べていません。反応器は、`u` が最後の区間で上限 5 に届きます。
+`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違うからです。区間を 4 倍にすると、np=1 の部屋は 14.32 から 14.63 へ動き、np=3 は 14.732 のままで、連続の値に近いのは np=3 です。反応器は、`u` が最後の区間で上限 5 に届きます。
 
 ## L1-9 との関係
 
@@ -105,4 +105,4 @@ python3 -m unittest tests/test_optimization_om_results.py
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。注釈の形、Optimica の形、Radau IIA、`optimizerNP`、Ipopt のログ。本文を取得。「v1.27.2 documentation」と題す）。
 - [503] [OpenModelica 利用者の手引き（latest）: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html)（確認日 2026-12-16。v2.0.0-dev の開発版。静的最適化の案内の変更。本文を取得）。
 - [504] [Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Mathematical Programming 106）](https://doi.org/10.1007/s10107-004-0559-y)（確認日 2026-12-16。Ipopt の原論文。Crossref で題名・著者・誌名を確かめた書誌のみ。本文は読んでいない）。
-- 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。`optimizerNP=3` の結果が連続の真の値に近いか。Ipopt の内部（内点法の考え方は L2-2、Ipopt の実装は読んでいない）。他の版の omc での挙動。
+- 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。区間 4 倍で np=3 が動かない理由の理論の裏づけ。実行（omc 1.27.2、2026-12-23、`data/unknowns-2026-12/np_refine.csv`）: 部屋 96・192・384 区間は np=1 が 14.319・14.527・14.630、np=3 が 14.732・14.732・14.732。反応器 16・32・64 区間は np=1 が 0.5578・0.5654・0.5694、np=3 が 0.5735・0.5735・0.5735。連続の真の値は解析で求めていない（収束の向きだけの判断）。Ipopt の内部（内点法の考え方は L2-2、Ipopt の実装は読んでいない）。他の版の omc での挙動。

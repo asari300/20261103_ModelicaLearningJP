@@ -1,0 +1,204 @@
+# 章の外の「未確認」の台帳（S172）
+
+2026-12-23。`book/deep-dive/`（solvers・optimization）・`book/appendix/notebooks/`・`book/start/browser.md` の、【未確認】・未取得・「確かめていません」・「理由は調べていません」・「記憶による」の文を、S172 の開始時点（main 9efa129）で数えた。種類は、(a) 手元の小さな再計算、(b) 手元の omc 1.27.2 の実行、(c) 一次資料（ソース・公式文書）の取得、(d) この環境では確かめられない、(u) 今回は着手していない。分類は文の語句による一次分類を、解消した文だけ手で直した。(d) と (u) の理由は 1 行の目安で、個々の文の事情までは書いていない。
+
+| 種類 | 文の数 | うち解消（一部を含む） |
+| --- | --- | --- |
+| (a) 再計算 | 4 | 4 |
+| (b) omc の実行 | 5 | 5 |
+| (c) 一次資料 | 14 | 14 |
+| (d) 確かめられない | 103 | 0 |
+| (u) 未着手 | 54 | 0 |
+| 合計 | 180 | 23 |
+
+解消後の同じ語句を含む文は 165 文（解消した項目の注記に語句が残るものを含む）。
+
+## 解消した文（一部だけ解消したものを含む。残りは「確かめ方と結果」に書いた）
+
+| path:line | 何が未確認だったか | 種類 | 確かめ方と結果 |
+| --- | --- | --- | --- |
+| book/appendix/notebooks/omnotebook.md:22 | 1.27.2 の GUI でどの描画部品が出るかは、GUI を動かしていないので【未確認】です。 | c | `graphcell.cpp` が OMPlot の `PlotWindow` を使うと確認。画面は (d)。 |
+| book/appendix/notebooks/omnotebook.md:51 | OMNotebook が同じ経路を使うかは【未確認】です。 | c | `omcinteractiveenvironment.cpp` が omc を同じプロセスに組み込むと確認。 |
+| book/appendix/notebooks/omnotebook.md:95 | 【未確認】GUI の OMNotebook でのセルの評価とプロット。 | c | `graphcell.cpp` が OMPlot の `PlotWindow` を使うと確認。画面は (d)。 |
+| book/deep-dive/optimization/l2-2-kkt-sqp-interior-point.md:116 | 文書に設定はありますが [531]、切って確かめてはいません【未確認】。 | b | `ipopt.opt` で 0 にして解き直し、上限超えが 1e-11 未満になった。 |
+| book/deep-dive/optimization/l2-3-adjoint.md:38 | IDA の `C` の感度の誤差が許容誤差と単調でない原因は、L3-3 でも切り分けていません【未確認】。 | c | `ida_solver.c` で感度が誤差の判定に入ると確認。単調でない原因は残る。 |
+| book/deep-dive/optimization/l2-7-shooting.md:42 | L3-4 が omc の `q` を同じ離散化で評価し直した `J` は 14.319121 で、`q` の最大差 9.6e-07 kW は、Ipopt が境界をわずかに広げた分（ | b | L2-2 の `bound_relax_factor` 0 の実行で確認。 |
+| book/deep-dive/optimization/l3-15-libs-run.md:76 | 原因は確かめていません。 | a | 範囲外の扱いは原因でないと判明。200 評価の差の原因は残る。 |
+| book/deep-dive/optimization/l3-15-libs-run.md:79 | 中心を調べる設計かどうかは確かめていません。 | c | SciPy v1.18.1 `_complex.py` で重心を足すと確認。shgo の失敗の原因は SciPy が要る。 |
+| book/deep-dive/optimization/l3-3-omc-forward-sensitivity.md:31 | 原因は切り分けていません。 | c | `ida_solver.c` で感度が誤差の判定に入ると確認。単調でない原因は残る。 |
+| book/deep-dive/optimization/l3-3-omc-forward-sensitivity.md:113 | 【未確認】IDA が感度の誤差を制御する条件、`C` の感度の誤差が許容誤差と単調でない原因。 | c | `ida_solver.c` 564〜576 行で `IDASetSensErrCon` TRUE を確認。 |
+| book/deep-dive/optimization/l3-4-omc-optimize.md:68 | 離散化の次数が違い、評価する点が違うからで、どちらが連続の真の値に近いかは調べていません。 | b | 区間を 4 倍にして np=1・3 を実行。np=3 は動かず、np=1 は動いた。 |
+| book/deep-dive/solvers/l2-11-radau-ros-imex.md:17 | この教材の ROS2 は `γ = 1 + 1/√2` として（式は記憶による。 | c | OrdinaryDiffEq.jl の ROS2 の係数と照合し、1 歩の差 2.1e-16 以内。 |
+| book/deep-dive/solvers/l2-8-comparison.md:27 | Rosenbrock の類  の表のセル | a | L2-11 の自作の実行で埋めた。 |
+| book/deep-dive/solvers/l2-8-comparison.md:43 | Radau IIA  の表のセル | a | L2-11 の自作の実行で埋めた。 |
+| book/deep-dive/solvers/l2-8-comparison.md:44 | Rosenbrock の類  の表のセル | a | L2-11 の自作の実行で埋めた。 |
+| book/deep-dive/solvers/l2-8-comparison.md:211 | 【未確認】Radau IIA・Rosenbrock の類の 1 刻みの費用と DAE の扱い、`gbode` と個別の RK の名前の対応、`dassl` の元のコード（DASPK | b | gbode の名前一覧（ソース）と 9 方法の実行で対応を埋めた。 |
+| book/deep-dive/solvers/l3-3-libraries.md:79 | DASPK2.0 を C に変換したもの  の表のセル | c | `dassl.c` が DDASKR を呼ぶことを確認。DASPK2.0 との関係は残る。 |
+| book/deep-dive/solvers/l3-3-libraries.md:85 | OpenModelica の `cvode` と `ida` が組み込む SUNDIALS の版は、確かめていません。 | b | `libomcsimulation` の共有ライブラリの版（CVODE・IDA 5.4.0）を一覧にした。 |
+| book/deep-dive/solvers/l3-7-master-algorithm.md:36 | 微分が効くかは【未確認】です。 | c | `fmu2_model_interface.c` で `fmi2DoStep` が入力を 1 階微分で外挿すると確認（FMU は未実行）。 |
+| book/start/browser.md:18 | 利用条件や、止まったときの約束は見つけられませんでした【未確認】。 | c | Playground の README と手引きに利用条件の記述がないことを確認。 |
+| book/start/browser.md:78 | それでも、古い版のディレクトリがいつまで残るかは分かりません【未確認】。 | c | Playground の README に保存期間の記述がないことと、自己ホスト用の zip を確認。 |
+| book/start/browser.md:92 | 将来も使えるかは【未確認】）。 | c | 最新ビルドのソースのコメントにも `?config=` があると確認（将来の約束ではない）。 |
+| book/start/browser.md:97 | 【未確認】: Playground の利用条件・負荷の上限・継続の約束、`?config=` の `data:` が将来も通るか、古い版のディレクトリの保存期間、Safari・Fi | c | Playground の README に保存期間の記述がないことを確認。 |
+
+## 残した文
+
+| path:line | 何が未確認か | 種類 | 理由と、解消に要るもの |
+| --- | --- | --- | --- |
+| book/appendix/notebooks/jupyter.md:108 | 【未確認】ブラウザの画面（Jupyter Notebook・JupyterLab）でノートを開いて操作したときの見え方。 | d | GUI を実行していない。画面を操作できる環境で解消 |
+| book/appendix/notebooks/marimo.md:91 | 【未確認】marimo の最新の版（固定は 0.26.0）。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/appendix/notebooks/omnotebook.md:26 | Windows と macOS の配布に何が入るかは【未確認】です。 | d | この機械（Linux）で試せない。該当の OS で実行すれば解消 |
+| book/appendix/notebooks/omnotebook.md:50 | 画面でどう見えるかは未確認です。 | d | GUI を実行していない。画面を操作できる環境で解消 |
+| book/deep-dive/optimization/l1-1-sweep-and-doe.md:124 | 【未確認】ラテン超方格の原論文の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-10-surrogate.md:104 | 【未確認】[426]・[427] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-11-cost-reproducibility.md:46 | 理想の 4 倍・8 倍に届かないのは、起動と、ほかのプロセスとの CPU の取り合いのためと考えられます（切り分けていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-11-cost-reproducibility.md:124 | 【未確認】[395] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-12-stop-scale-start.md:41 | 解には着いていても、勾配の丸め誤差が、スケールした 1e-6 より大きくなったためと考えられます（切り分けていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-12-stop-scale-start.md:107 | 【未確認】Ipopt が `acceptable_tol` を使うときの反復の数（`acceptable_iter`）の既定。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-13-validate-fit.md:35 | 残差が自己相関を持つと、区間の式が前提にする「独立」が崩れ、かつ推定値が偏るためです（偏りと狭さの寄与は切り分けていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-13-validate-fit.md:92 | 【未確認】[821]〜[824] の本文（`d` の分布と判定の表、交差検証の有効性の条件）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-14-multifidelity-rl.md:100 | 【未確認】[851]〜[854] の本文（多忠実度の補正の理論、Q 学習の収束の条件、建物への適用の実績）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-15-noise-events.md:111 | 階層・イベントの記述の有無は確かめていないので、上の結果は手元の実行で、手引きの記述ではない）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-15-noise-events.md:112 | 【未確認】[855]・[856] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-2-sensitivity.md:121 | 本文の `μ*` は後の文献の定義で、原論文の記述ではない【未確認】）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-2-sensitivity.md:123 | 【未確認】Morris の `μ*` の定義の出どころ、刻みの目安 `√ε`・`ε^(1/3)` の教科書の記述（一般論として書いた）、OpenModelica の感度が階層モデル | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-3-identification.md:123 | 【未確認】教科書の本文（上の [341]）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-4-search-methods.md:90 | 事象（切り替え）や不連続を含むモデルでは、もっと大きくなりえますが、測っていません【未確認】。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-4-search-methods.md:131 | 【未確認】教科書・原論文の本文（[340]・[341]）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-5-gradient-methods.md:117 | 【未確認】[380]〜[386]・[341] の本文（更新式の導出・収束の理論）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-6-global-methods.md:50 | 保証のある方法（分枝限定など）は、ここでは扱いません【未確認】。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-6-global-methods.md:97 | 【未確認】[387]・[388] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-7-pareto-front.md:54 | この違いが出る理由（2 乗にすると前線が凸になりやすいのか）は、調べていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-7-pareto-front.md:127 | 【未確認】教科書・原論文の本文（[420]・[421]）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-8-monte-carlo.md:69 | ラテン超方格（L1-1）は、同じ点数で平均の誤差を無作為より下げうる配置ですが、分位点の精度への効きはこの教材では測っていません【未確認】。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-8-monte-carlo.md:107 | 【未確認】[391] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l1-9-multistep-mpc.md:51 | 16 刻みで戻る原因は切り分けていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l1-9-multistep-mpc.md:114 | 【未確認】[422]〜[424] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-1-least-squares-qr-svd.md:147 | 【未確認】[520]・[521]・[525] の本文（誤差の目安 `ε κ` と `ε κ²`、正則化の理論）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-10-experiment-design.md:33 | 最初の立ち上がりは `C` に、そのあとの冷える区間は `G` に効き、2 つが別々の時間に現れるため、分けて決まると考えられます（切り分けていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-10-experiment-design.md:75 | 切ったあとの冷える区間が短くなり、`G` を決める情報が減るためと考えられます（切り分けていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-10-experiment-design.md:94 | この 2 つの族では公称値に鈍感で、ほかの族は確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-10-experiment-design.md:128 | 【未確認】[826]・[827] の本文（D 最適の定義の細部、動的モデルの設計の標準の方法）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-11-uncertain-opt.md:108 | 【未確認】[828]〜[831] の本文（SAA の収束の条件、確率制約の標本近似の保証、「最悪の場合」の集合の作り方）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-12-mixed-integer.md:95 | 【未確認】[845]〜[847] の本文（分枝限定法の収束の条件、切除平面との組合せ、計算の複雑さの結果）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-13-state-estimation.md:103 | 【未確認】[848]〜[850] の本文（フィルタの最適性の条件、MHE の安定性の結果）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-2-kkt-sqp-interior-point.md:116 | Ipopt の実装は読んでおらず（[504] は書誌のみ）、差の理由は調べていません。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-2-kkt-sqp-interior-point.md:160 | 【未確認】[341]・[526]〜[530] の本文（KKT の前提条件、感度、`m μ` の式）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-3-adjoint.md:80 | これは一般論で、ここでは試していません【未確認】。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/optimization/l2-3-adjoint.md:120 | 【未確認】[571]〜[573] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-4-sobol.md:125 | 【未確認】[574]〜[576]・[342] の本文（分散分解の条件、推定式の導出、収束の速さ）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-5-bayes.md:60 | `2.38/√d` は本文の式として知られますが、本文は未取得なので、数値で確かめました。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-5-bayes.md:70 | ガウス分布の目標だけの結果で、尾根のある事後分布は確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-5-bayes.md:116 | 原因は切り分けていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-5-bayes.md:162 | Project Euclid の本文は、ボット確認の応答が返り、取得できなかった（【未取得】）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-5-bayes.md:168 | 【未確認】[625]〜[633] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-6-gp-bo.md:66 | Nelder–Mead 法は 16 回のうち 2 回、最大が 2117.5 のまま動きませんでした（出発点が `J` の平らな領域に入ったためと考えられますが、切り分けていません） | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l2-6-gp-bo.md:146 | 【未確認】[634]〜[639] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-7-shooting.md:32 | 大きな問題ほど疎な形が有利になるという一般論は、教科書にあります [580]・[581]（未読【未確認】）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-7-shooting.md:63 | 区間ごとの計算を並列にできる利点も言われます【未確認】。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/optimization/l2-7-shooting.md:101 | 【未確認】[422]・[580]〜[584] の本文（多重射撃が不安定な系に強い理由、並列の利点、疎な形の有利さ）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-8-nsga2.md:102 | 【未確認】[421]・[641] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l2-9-constraints.md:147 | 【未確認】[341] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l3-1-omc-override-sweep.md:56 | 従属していても、束縛が定数に畳まれる（`e` が評価済みで、`g` の式が定数になる）ときは変えられる、と読めますが、原因は切り分けていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-1-omc-override-sweep.md:111 | 【未確認】変えられない理由の内部（`isValueChangeable` が偽になる条件の網羅）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-10-commercial-more.md:48 | 取得できなかったので、SimulationX については何も書きません（未取得）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/optimization/l3-10-commercial-more.md:72 | 取れなかったことを、機能が無いことと読む: SimulationX は 403 で未取得。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/optimization/l3-10-commercial-more.md:90 | 【未確認】SimulationX の最適化機能（403 で未取得）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/optimization/l3-11-ad-fmi3.md:104 | 【未確認】[843] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/optimization/l3-15-libs-run.md:217 | 【未確認】SciPy の差分進化が自作より 200 評価で成功率が高い原因。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/optimization/l3-2-fmi-flags.md:89 | 別のモデルで返るかは【未確認】）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-2-fmi-flags.md:139 | 【未確認】`tunable` のパラメータの実際の挙動。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-4-omc-optimize.md:48 | 原因は切り分けていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-4-omc-optimize.md:108 | 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-5-om-tools.md:12 | ## 確かめたこと、確かめていないこと | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-5-om-tools.md:59 | それが GitHub の OMSens（Python）の全体を含むかは【未確認】です。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/optimization/l3-5-om-tools.md:113 | 【未確認】`libomsensplugin.so` と GitHub の OMSens（Python）の関係の範囲。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/optimization/l3-6-py-libs.md:224 | 【未確認】SciPy の `trf` の中身と SLSQP・`shgo` の内部。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/optimization/l3-7-commercial.md:19 | その手引きは取得していないので、最適化の算法の名前は【未確認】です。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-7-commercial.md:71 | 同じ入力から同じ数字が出るかは確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-7-commercial.md:91 | SimulationX は 403 で未取得のままです。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/optimization/l3-7-commercial.md:104 | 算法の名前は確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-7-commercial.md:135 | 【未確認】商用ツールの実行結果（未実行）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/optimization/l3-8-boptest-genopt.md:69 | BOPTEST の license は【未確認】で、条件の詳細は各リポジトリの文面を読んでください。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/optimization/l3-8-boptest-genopt.md:87 | 「古いから動かない」: 最後の push が 2016 年であることは事実ですが、動くかは確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/optimization/l3-8-boptest-genopt.md:105 | 【未確認】BOPTEST と GenOpt の実際の動作（Docker・Java を使わず未実行）。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/optimization/l3-9-parallel.md:62 | 評価が 19 ms でも 4 並列で 2.6 倍止まりなのは、世代内の個体数 12 が 4 で割り切れて 3 回待つ（理想は 4 倍）ことと、受け渡しと立ち上げのためと考えられます | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/optimization/l3-9-parallel.md:117 | 【未確認】[825] の本文（「信じる値で埋める」の名前と式の細部）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l1-1-glossary-map.md:107 | 【未確認】「どの層の問題かの切り分けの順序」は筆者の整理で、一次情報では確かめていません。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l1-10-clocks.md:100 | 【未確認】OpenModelica でクロックつきモデルがどう実行されるか（旗の説明だけを読んだ）。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l1-11-beyond-ode.md:114 | 【未確認】[799]〜[803] の本文（収束次数の定義、不連続の扱い、線の方法の安定の議論は、実験の傾きと SciML の文書で確かめた範囲の記述で、教科書の本文とは照合していな | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l1-2-model-to-solver.md:84 | 他のツールの内部の手順は確かめていません。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l1-2-model-to-solver.md:115 | 【未確認】Pantelides の算法の手順と、BLT・tearing・状態選択の実装（教科書・論文は未読）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l1-3-explicit-implicit.md:108 | 【未確認】DASSL の原版と OpenModelica が呼ぶ DDASKR（根探索つきの後継）の違いの詳細。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l1-4-order-accuracy.md:95 | 非常に細かい刻みの結果を基準にするなどの方法があります（方法の詳細は L2-2 以降にあり、【未確認】の部分があります）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l1-4-order-accuracy.md:111 | 要約経由で読んだ二次情報で、原文の確認は【未確認】）。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l1-4-order-accuracy.md:114 | 【未確認】教科書・原論文の本文（上の [313] を含む）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l1-5-stiffness.md:73 | ただし Wikipedia の説明は、この比は剛性の必要条件でも十分条件でもなく、剛性の定義は 1 つに決まらないと書いています [45]（調査では要約経由で読んだ記述で、原文の確 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l1-5-stiffness.md:99 | 【未確認】剛性の定義の諸説（Wikipedia が引く文献の本文を読んでいない）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l1-6-step-control.md:114 | 【未確認】MATLAB・Simulink の許容誤差の既定の記述（この資料では引いていません）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l1-7-dae-events.md:131 | 【未確認】DDASKR の根探索の機能の一次情報（netlib の目録の説明だけ読みました。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l1-8-choosing.md:100 | 公式が `gbode` を勧めているわけではなく、ほかのモデルは調べていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l1-8-choosing.md:142 | 【未確認】商用ツールの選び方の助言（L3-2 は文書の記述だけ）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l1-9-initialization.md:125 | 【未確認】`Heater` 以外の非線形の初期化での omc の挙動。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-1-runge-kutta-butcher.md:105 | RK4 が長く標準の方法であり続けた理由の 1 つは、段数と次数がちょうど釣り合う最後の次数だからです（この理由づけは筆者の整理で、一次情報では確かめていません）。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l2-1-runge-kutta-butcher.md:141 | 【未確認】根つき木と次数条件の対応の導出、Butcher の段数の障壁の原論文（Wikipedia の記述を引いた二次情報）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-10-sparse-krylov.md:68 | この教材では確かめていません [788]）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-10-sparse-krylov.md:70 | これらがモデルの代数方程式の線形系を指すのか、`dassl` の Newton 行列も含むのかは、確かめていません【未確認】。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-10-sparse-krylov.md:111 | 【未確認】GMRES の原論文の本文（「残差が最小」の定義の厳密な形）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-11-radau-ros-imex.md:44 | 理由の議論は教科書にあります [314] が、本文を読んでいません【未確認】。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-11-radau-ros-imex.md:121 | 別の問題では確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-11-radau-ros-imex.md:144 | 【未確認】次数低下の理論（段次数との関係の証明）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-12-sensitivity.md:95 | 【未確認】[756] の現在の記述（台帳の記録は S128 の時点）。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l2-2-dormand-prince.md:41 | 1980 年の原論文 [324] は書誌しか確認しておらず、原論文との照合は【未確認】です。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-2-dormand-prince.md:104 | この結果はこの問題の 1 つの実行に限り、見積もりが保守的になる傾向が一般に成り立つかは確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-2-dormand-prince.md:152 | 【未確認】1980 年の原論文の係数との照合。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-3-stability-regions.md:117 | 【未確認】Dahlquist の定理の原論文と証明（Wikipedia の記述を引いた二次情報）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-4-multistep.md:154 | 【未確認】Dahlquist の壁の原論文と証明。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-5-implicit-newton.md:125 | 【未確認】Curtis・Powell・Reid の原論文（色分けの考え方は自分の実装で確かめました）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-6-dae-math.md:138 | 【未確認】Pantelides の算法の原論文の手順（この教材の実装との異同）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-7-not-recommended.md:27 | これは Simulink の記述で、Modelica のツールに当てはまるかは確かめていません。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l2-7-not-recommended.md:31 | 高 index の DAE に多段法を使ったときの収束の理論は、教科書の話題とされますが、内容は【未確認】です。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-7-not-recommended.md:118 | 【未確認】教科書の本文（上記 2 冊）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-8-comparison.md:13 | 確かめていないことは【未確認】、動かしていない項目は「測定なし」「未扱い」と書きます。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-8-comparison.md:41 | BDF 1〜6  の表のセル | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-8-comparison.md:66 | 両者の関係は【未確認】です。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-8-comparison.md:72 | Dormand–Prince 5(4)  の表のセル | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l2-9-dense-output.md:26 | 論文の本文との照合は【未確認】で、かわりに 2 つを分数のまま検算しました。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l2-9-dense-output.md:119 | 【未確認】Shampine の論文の本文と `P` の照合。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l3-1-openmodelica-solvers.md:72 | `euler` の歩数が多い（99212）理由は未確認です。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-1-openmodelica-solvers.md:154 | 最新版は未確認です。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l3-1-openmodelica-solvers.md:199 | 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l3-10-fixed-realtime.md:72 | ただし、強い非線形や大きな刻みでは確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-10-fixed-realtime.md:89 | 【未確認】`-rt` の実際の動作。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l3-11-parallel-gpu.md:53 | 差の理由（プロセスの起動、メモリ、CPU の共有）は調べていません【未確認】。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-11-parallel-gpu.md:59 | この教材では、これらのフラグで速くなるかを確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-11-parallel-gpu.md:104 | 【未確認】[808][809] の本文。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l3-12-more-tools.md:13 | 取得できなかったページ（`jmodelica.org` と `www.simulationx.com` の入口は、取得時に 403 でした）は、回避せず未取得として扱います。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l3-12-more-tools.md:61 | JModelica 本体（コンパイラ）の公開版の番号と、最後の公開日は、公式の文書で確かめられませんでした【未確認】。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l3-12-more-tools.md:97 | 【未確認】`jmodelica.org` と `www.simulationx.com` の入口（403、未取得）。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l3-2-other-tools.md:88 | 許容誤差の既定は、この文書群では確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-2-other-tools.md:105 | Modelon の Radau5ODE・RodasODE・Dopri5 が、Modelon の公開ライブラリ Assimulo の同名の解法 [475] と同じ実装かは【未確認】で | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l3-2-other-tools.md:168 | 【未確認】Dymola のソルバーの一覧（次数・剛さ）の公式の記述。 | d | 商用ツール・403 のサイト。ライセンスまたは取得許可があれば解消 |
+| book/deep-dive/solvers/l3-3-libraries.md:69 | RADAU5・DOPRI5・DOP853・RODAS・SEULEX  の表のセル | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-3-libraries.md:71 | 次数や刻み制御の細部は【未確認】です。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-3-libraries.md:111 | 対応は名前と方法の系統までで、同じ入力から同じ数字が出るかは確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-3-libraries.md:156 | 【未確認】RADAU5・DOPRI5・RODAS・SEULEX の原本の記述。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-4-rumoca-solvers.md:28 | 27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-4-rumoca-solvers.md:55 | Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-4-rumoca-solvers.md:109 | 上の実行結果が v0.11.x でも同じかは【未確認】です。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-4-rumoca-solvers.md:154 | 【未確認】v0.11.x の実行体での結果。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:8 | 1.27.2 の FMU の積分法（Euler、CVODE）を、通信刻みを振って比べた結果と、21 章の【未確認】（CVODE の許容誤差）の答え | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:40 | ## CVODE の許容誤差（21 章の【未確認】） | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:42 | 21 章は、CVODE 版の許容誤差を【未確認】としていました。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:97 | OpenModelica 本体のライセンスが FMU の再配布にどう及ぶかは、調べていません（法的な判断ではありません）。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:141 | 【未確認】FMI 2.0.5 の節番号（4.1.1・4.1.2・4.2.2・4.3.1）は、原文の見出しの並びから数えました。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md:141 | 公式 HTML の目次では確かめていません。 | d | 最新版・公式 HTML・外部の記述の現状は、取得の許可または別の版の実行体が要る |
+| book/deep-dive/solvers/l3-6-other-fmu-types.md:153 | 【未確認】FMI 3.0.2 の ME のスキーマ（`3_3_model_exchange_schema.adoc`）は 404 で、`needsCompletedIntegrat | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-7-master-algorithm.md:137 | 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。 | d | 書籍・論文・規格の本文は取得できない（有償・著作物）。読める版の入手で解消 |
+| book/deep-dive/solvers/l3-8-solver-in-other-cae.md:26 | 回路（ngspice）  の表のセル | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l3-8-solver-in-other-cae.md:63 | 他の分野は公式文書の記述で、動かして確かめていません。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-8-solver-in-other-cae.md:97 | 【未確認】ngspice の線形ソルバー（行列の解き方）。 | d | 一次情報が無い、またはツール・環境（Docker・Java・実時間）が手元にない |
+| book/deep-dive/solvers/l3-9-borrowing-solvers.md:59 | MpCCI など他の連成ソフトは【未確認】です。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/deep-dive/solvers/l3-9-borrowing-solvers.md:89 | 履歴が残るとなぜ根を見落とすのかは【未確認】です。 | u | 原因・範囲の切り分けに追加の実験が要る。今回は影響の大きい項目を先にし、着手していない |
+| book/deep-dive/solvers/l3-9-borrowing-solvers.md:151 | 【未確認】MpCCI・MUSCLE3・DACCOSIM など、preCICE 以外の連成ソフトの公式の記述。 | d | 該当のライブラリ・実行体・環境が手元にない、または追加依存が要る |
+| book/start/browser.md:88 | 自動化したブラウザの制約か操作の誤りかは【未確認】）。 | d | GUI を実行していない。画面を操作できる環境で解消 |

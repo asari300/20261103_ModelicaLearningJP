@@ -30,9 +30,17 @@ class BrowserEntry(unittest.TestCase):
     def test_every_playground_url_is_pinned_to_the_version(self):
         urls = re.findall(r'https://playground\.openmodelica\.org/[^\s)\]>`]*', self.text)
         self.assertGreaterEqual(len(urls), 3)
+        sources = self.text.split('\n## 制約と出典')[1]
         for u in urls:
-            self.assertTrue(u.startswith(PINNED) or u == 'https://playground.openmodelica.org/', u)   # ルートは版の一覧（出典 [354]）
-        self.assertNotRegex(self.text, r'playground\.openmodelica\.org/(?:1\.28|latest)/')
+            # ルートは版の一覧（出典 [354]）、README は出典 [929]、latest の Simulator は出典 [930]（S172。確認の根拠で、リンク先にはしない）
+            self.assertTrue(u.startswith(PINNED) or u in ('https://playground.openmodelica.org/', 'https://playground.openmodelica.org/README.html')
+                            or (u == 'https://playground.openmodelica.org/latest/simulator/index.html' and u in sources), u)
+        self.assertNotRegex(self.text.replace('https://playground.openmodelica.org/latest/simulator/index.html', ''), r'playground\.openmodelica\.org/(?:1\.28|latest)/')
+
+    def test_markdown_links_to_the_playground_are_only_the_root_or_the_pinned_version(self):
+        # README・latest は確認の根拠で、押せるリンクにしない（サイトは固定した版にだけ送る。S177、ADR-0009）
+        for u in re.findall(r'\]\((https://playground\.openmodelica\.org/[^)\s]*)\)', self.text):
+            self.assertTrue(u.startswith(PINNED) or u == 'https://playground.openmodelica.org/', u)
 
     def test_it_separates_this_run_from_the_evidence_of_the_book(self):
         for needle in ('別の実装', 'OpenModelica 1.27.2', '1.28', 'ブラウザ版で実行した', '押すまで', '【未確認】', '02 実行環境'):

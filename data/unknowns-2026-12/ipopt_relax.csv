@@ -1,0 +1,4 @@
+case,rc,iterations,objective,active_intervals,q_max_minus_6,q_active_max_abs_diff_python,q_free_max_abs_diff_python,q_max_abs_diff_python,J_reevaluated
+default,0,12,1.431912e+01,32,5.9991e-08,5.9991e-08,1.0073e-06,1.0073e-06,14.31912068
+bound_relax_factor 0,0,12,1.431912e+01,32,-9.1731e-12,4.6567e-09,8.2248e-08,8.2248e-08,14.31912159
+bound_relax_factor 1e-6,0,12,1.431903e+01,32,6.0000e-06,6.0000e-06,1.0112e-04,1.0112e-04,14.31903023

@@ -1,0 +1,25 @@
+model,gbm,accepted,completed,steps,f_calls,jac_calls,max_error,note
+RC,dopri45,yes,yes,44,264,0,5.829e-09,
+RC,tsit5,yes,yes,40,240,0,4.032e-09,
+RC,heun,yes,yes,3031,6062,0,5.909e-08,
+RC,rungekutta,yes,yes,86,430,0,1.43e-08,
+RC,esdirk4,yes,yes,33,198,1,2.074e-07,
+RC,sdirk2,yes,yes,313,692,1,1.717e-06,
+RC,radauIIA2,yes,yes,244,543,1,1.409e-07,
+RC,radauIIA3,yes,yes,40,140,1,1.276e-07,
+RC,radauIIA5,yes,yes,18,107,1,2.202e-08,
+RC,rosenbrock,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""rosenbrock"" for flag gbm."
+RC,ros2,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""ros2"" for flag gbm."
+RC,imex,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""imex"" for flag gbm."
+Stiff2,dopri45,yes,yes,1557,10044,0,2.145e-06,
+Stiff2,tsit5,yes,yes,1475,9756,0,3.621e-06,
+Stiff2,heun,yes,yes,6644,13355,0,7.375e-07,
+Stiff2,rungekutta,yes,yes,1886,9830,0,1.229e-06,
+Stiff2,esdirk4,yes,yes,73,414,1,1.607e-07,
+Stiff2,sdirk2,yes,yes,620,1356,1,1.618e-06,
+Stiff2,radauIIA2,yes,yes,483,1063,1,1.61e-07,
+Stiff2,radauIIA3,yes,yes,89,299,1,1.532e-07,
+Stiff2,radauIIA5,yes,yes,40,227,1,1.966e-08,
+Stiff2,rosenbrock,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""rosenbrock"" for flag gbm."
+Stiff2,ros2,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""ros2"" for flag gbm."
+Stiff2,imex,no,no,,,,,"LOG_STDOUT        | error   | Unknown flag value ""imex"" for flag gbm."

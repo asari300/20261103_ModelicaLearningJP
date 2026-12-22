@@ -19,7 +19,7 @@ OMNotebook の上に作られた教材が 2 つあります。Modelica を教え
 
 OMNotebook の単独のリポジトリ（`OpenModelica/OMNotebook`）は、最後の push が 2019-03-20 で、アーカイブされています [871]。いまのソースは OpenModelica の本体のリポジトリの `OMNotebook/` にあり、2025-12-17 から 2026-12-17 の 1 年に、そのディレクトリに触れるコミットが 99 件あります（最新は 2026-12-10。取得の上限は 100 件）[872]。多くはビルドや依存の整理ですが、題に `[OMNotebook]` を持つものに、拡大縮小、セルのコピーと貼り付けの修正、http・https リンクの対応（いずれも 2026-10）があります [872]。単独のリポジトリは止まり、本体の中で続いている、というのが確かめた範囲です。
 
-ガイドのこの章は v2.0.0-dev の表記で、プロットを Ptplot で描くなど、古い記述が残る可能性があります [870]。1.27.2 の GUI でどの描画部品が出るかは、GUI を動かしていないので【未確認】です。
+ガイドのこの章は v2.0.0-dev の表記で、プロットを Ptplot で描くなど、古い記述が残る可能性があります [870]。1.27.2 のソースでは、グラフのセルは Qt の OMPlot の `PlotWindow` を使います [925]。見え方は GUI 未実行で【未確認】です。
 
 ## 入れ方
 
@@ -48,7 +48,7 @@ Linux（Debian・Ubuntu 系）では、apt の `openmodelica` が `omnotebook`�
 GUI の OMNotebook でセルを評価することは、していません。確かめたのは次の 3 つです。
 
 - GUI の起動と読み込み: 画面を出さない設定（`QT_QPA_PLATFORM=offscreen`）で、`OMNotebook` に `rc_heat.onb` の絶対パスを渡すと 15 秒間止まらずに動きました（15 秒で自分から止めた）。相対パスでは「File not found」になりました。ただし、中身が `<Foo>` だけの壊れたファイルを渡しても同じ 15 秒の生存になるので、これは読み込みの成功の証拠にはなりません。形の正しさは、パーサのソース [884] と同梱の `.onb` との照合（core の試験）で確かめています。画面でどう見えるかは未確認です。
-- 入力セルの文の評価: omc を `--interactive=zmq` で起動し、入力セルの文を上から順に送りました。OMPython はこの経路を使います [883]。OMNotebook が同じ経路を使うかは【未確認】です。`plot` のセルは窓が要るので送っていません。
+- 入力セルの文の評価: omc を `--interactive=zmq` で起動し、入力セルの文を上から順に送りました。OMPython はこの経路を使います [883]。OMNotebook は ZeroMQ を使わず、omc を同じプロセスに組み込んで `omc_Main_handleCommand` を呼びます [924]。`plot` のセルは窓が要るので送っていません。
 - 数字の照合: 返ってきた値を記録と比べました。
 
 これは「同じ式の文を omc が評価した」であって、「OMNotebook のセルが動いた」ではありません。この 2 つを混ぜないでください。
@@ -90,6 +90,8 @@ GUI の OMNotebook でセルを評価することは、していません。確�
 - [871] [GitHub API: OpenModelica/OMNotebook](https://api.github.com/repos/OpenModelica/OMNotebook)（確認日 2026-12-17。`archived: true`、`pushed_at: 2019-03-20`。本文を取得）
 - [872] [GitHub API: OpenModelica の OMNotebook ディレクトリのコミット（過去 1 年）](https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&since=2025-12-17T00:00:00Z&per_page=100)（確認日 2026-12-17。99 件、最新は 2026-12-10。題の `[OMNotebook]` の例は 2026-10。本文を取得）
 - [884] [OpenModelica v1.27.2 の `xmlparser.cpp`（OMNotebook の `.onb` を読むソース）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/xmlparser.cpp)（確認日 2026-12-17。最初の `GroupCell` を外す、`InputCell` を `GraphCell` に読み替える。本文を取得）
+- [924] [OpenModelica v1.27.2 の `omcinteractiveenvironment.cpp`（OMNotebook が omc を呼ぶソース）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/omcinteractiveenvironment.cpp)（確認日 2026-12-23。`omc_Main_init`（89 行）で omc を組み込み、`omc_Main_handleCommand`（158 行）で文を評価し、続けて `getErrorString()`（165 行）を呼ぶ。起動時に `setCommandLineOptions("+d=initialization")` を送る（94 行）。ZeroMQ・CORBA は出てこない。本文を取得）
+- [925] [OpenModelica v1.27.2 の `graphcell.cpp`（OMNotebook のグラフのセル）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/graphcell.cpp)（確認日 2026-12-23。`OMPlot.h` を読み込み（61 行）、`PlotWindow` を作り（846 行）、`plotCB` に `GraphCell::PlotCallbackFunction` を渡す（1589 行）。本文を取得）
 - [883] [OMPython（OpenModelica User's Guide）](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html)（確認日 2026-12-17。`omc --interactive=zmq`、ZeroMQ。本文を取得）
 - 手元の観測: `dpkg -L omnotebook`（22 ファイル）、`dpkg -L drmodelica drcontrol`（`.onb` 227 本と 19 本）、`apt-cache depends openmodelica`、`omc --help`、`scripts/notebook_check.py onb`。
-- 【未確認】GUI の OMNotebook でのセルの評価とプロット。Windows・macOS の配布に含まれるもの。OMNotebook の評価が omc の ZeroMQ を使うか。
+- 【未確認】GUI の OMNotebook でのセルの評価とプロット。Windows・macOS の配布に含まれるもの。OMNotebook の評価結果が OMPython の経路と一致するか（ソースでは別の経路）。

@@ -82,7 +82,8 @@
     "test_solver_summary.py",
     "test_solver_tools_libraries.py",
     "test_ssp_offline.py",
-    "test_tooling.py"
+    "test_tooling.py",
+    "test_unknowns_2026_12.py"
   ],
   "fmi": [
     "test_controls_fmu_bridge.py",
