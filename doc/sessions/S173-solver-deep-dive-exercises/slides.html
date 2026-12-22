@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S173 ソルバーの確かめる問い — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S173 ソルバーの確かめる問い">
+
+<section class="slide" id="S01">
+  <span class="tag">S173 · 2026-12-23 · 掘り下げ資料</span>
+  <h1>ソルバー L1・L2 に確かめる問いを 60 問</h1>
+  <p class="lead">章には演習があるのに、掘り下げ資料には無かった</p>
+  <div class="big">解答の数字は、試験が<b>計算し直して照合</b>する</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ソルバーの L1（11 ページ）と L2（12 ページ）に、1 ページ 2〜3 問の問いと解答を足す</li>
+    <li>最適化と L3 でも使える型を、<code>book/deep-dive/README.md</code> に 1 節で書く</li>
+    <li>ページの本文は変えない（S172 が並行して直している）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>置き場</td><td><code>solvers/exercises/l1.md</code>・<code>l2.md</code></td><td>ページが 4000 字の上限に近い。ページの試験は <code>l[123]-N-名前.md</code> だけを数えるので巻き込まない</td></tr>
+    <tr><td>数</td><td>L1 31 問、L2 29 問</td><td>1 ページ 2〜3 問、全体で 50〜65 問</td></tr>
+    <tr><td>種類</td><td>手計算・実行・解釈・誤り・段</td><td>監査が見つけた誤解を問いの種にする</td></tr>
+    <tr><td>数字の根拠</td><td>CSV・既存の関数・手計算の式</td><td>試験が解答の数字を計算し直し、逆向きも見る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>試験が見るもの</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="解答の数字と計算の照合">
+    <rect class="svg-box-accent" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">解答の数字</text>
+    <line class="svg-line" x1="240" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">関数・式・CSV</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 tests/test_solver_exercises.py
+python3 tests/test_solver_exercises.py --dump</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">60</span><span class="l">問（L1 31、L2 29）</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">試験（約 4 秒）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L3 と最適化に、同じ型で問いを足す</li>
+    <li>入口の表と目次の 1 行は S171 が持つ</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -120,6 +120,15 @@
 | 剛さと次数低下、目標ごとの最安の方法 | [L2-11](l2-11-radau-ros-imex.md) | `src/marimo/dd_solver_stiff_methods.py` |
 | 疎行列の並べ替え・前処理、並列の上限 | [L2-10](l2-10-sparse-krylov.md)・[L3-11](l3-11-parallel-gpu.md) | `src/marimo/dd_solver_scale.py` |
 
+## 確かめる問い
+
+読んだあとに、手を動かして確かめる問いです。1 ページに 2〜3 問、解答つきで、解答の数字は試験が計算し直して照合します。型は [掘り下げ資料とは](../README.md) にあります。
+
+| 段 | ファイル | 種類 | 問いの数 |
+| --- | --- | --- | --- |
+| L1（11 ページ） | [exercises/l1.md](exercises/l1.md) | 手計算・実行・解釈・誤り・段 | 31 |
+| L2（12 ページ） | [exercises/l2.md](exercises/l2.md) | 手計算・実行・解釈・誤り・段 | 29 |
+
 ## この資料の数値
 
 数値例は、この教材で実行した実験の出力です。コードは [`src/Python/solvers/`](../../../src/Python/solvers/rk.py)、結果は [`data/solvers/`](../../../data/solvers/order_slopes.csv) にあり、標準ライブラリだけの Python で動きます。公式の記述（手引き・ソース・文書）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。確かめていないことは【未確認】と書きます。
