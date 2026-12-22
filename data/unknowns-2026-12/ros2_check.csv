@@ -1,0 +1,21 @@
+item,value,other
+"gamma (Julia, Verwer form)",1.7071067811865475,1.7071067811865475
+"A21 (Julia, Verwer form)",0.585786437626905,0.585786437626905
+"C21 (Julia, Verwer form)",-1.17157287525381,-1.17157287525381
+"b1 (Julia, Verwer form)",0.8786796564403574,0.8786796564403575
+"b2 (Julia, Verwer form)",0.2928932188134525,0.2928932188134525
+"one-step max difference: Van der Pol mu 5, h 0.01",0.0e+00,
+"one-step max difference: Van der Pol mu 5, h 0.5",1.4e-17,
+"one-step max difference: decay -1e3, h 0.1",2.1e-16,
+y=-y^2 error at t=2 with 20 steps,3.0672e-03,
+y=-y^2 error at t=2 with 40 steps,8.5963e-04,
+y=-y^2 error at t=2 with 80 steps,2.2942e-04,
+y=-y^2 error at t=2 with 160 steps,5.9415e-05,
+observed order 20 to 40 steps,1.835,
+observed order 40 to 80 steps,1.906,
+observed order 80 to 160 steps,1.949,
+R(-1e6),8.284e-07,
+(R(z)-exp(z))/z^3 at z=-0.02,-1.2673,
+(R(z)-exp(z))/z^3 at z=-0.01,-1.3191,
+(R(z)-exp(z))/z^3 at z=-0.005,-1.3461,
+max |R(iy)| for y in 0.1..1e4,0.999599,

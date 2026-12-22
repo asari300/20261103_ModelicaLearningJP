@@ -128,6 +128,7 @@
 | --- | --- | --- | --- |
 | L1（11 ページ） | [exercises/l1.md](exercises/l1.md) | 手計算・実行・解釈・誤り・段 | 31 |
 | L2（12 ページ） | [exercises/l2.md](exercises/l2.md) | 手計算・実行・解釈・誤り・段 | 29 |
+| L3（12 ページ） | [exercises/l3.md](exercises/l3.md) | 手計算・実行・解釈・選ぶ・誤り・段 | 31 |
 
 ## この資料の数値
 

@@ -15,7 +15,7 @@ OpenModelica の公式サイト（`playground.openmodelica.org`、以下 Playgro
 | `playground.openmodelica.org` | 開いたとき | ページと WebAssembly（約 80 MB、転送で約 23 MB）を受け取る |
 | `libraries.openmodelica.org` | シミュレータの起動時 | Modelica Standard Library（MSL）を受け取る |
 
-どちらも読み手の機械の外のサービスです。利用条件や、止まったときの約束は見つけられませんでした【未確認】。このサイト（Astro）の版では、下のボタンを押すまで、どこへも接続しません。
+どちらも読み手の機械の外のサービスです。利用条件や、止まったときの約束は、手引き [355] と公式の README [929] に書かれていません。このサイト（Astro）の版では、下のボタンを押すまで、どこへも接続しません。
 
 ## 手順: RC を動かす
 
@@ -50,8 +50,7 @@ end RC;
 | 差 | 約 4.0e-8 V | 同上と計算の差 |
 | グラフの形 | 0 V から上がり、1 V に近づく。上に凸 | 同上 |
 
-画面のグラフから読めるのは、おもに形です。上の `v(5)` は、結果を CSV にして読んだ値です（手元のブラウザでの 1 回の実行）。本編の `RC` の記録（OpenModelica 1.27.2、CI）は [05](../chapters/05-numerics.md) の数値例にあり、Python の陽 Euler と解析解の比較は [01](../chapters/01-learning-path.md) にあります。3 つは実装が違うので、一致を前提にせず、差を見て比べます。上の差は解析解との差で、版の違いを示すものではありません。
-
+画面のグラフから読めるのは、おもに形です。上の `v(5)` は、結果を CSV にして読んだ値です（手元で 1 回の実行）。本編の `RC` の記録（OpenModelica 1.27.2、CI）は [05](../chapters/05-numerics.md) の数値例にあり、Python の陽 Euler と解析解の比較は [01](../chapters/01-learning-path.md) にあります。3 つは実装が違うので、一致を前提にせず、差を見て比べます。上の差は解析解との差で、版の違いを示すものではありません。
 ## ブラウザ版でできること・できないこと
 
 | できる | できない、または向かない |
@@ -71,11 +70,11 @@ end RC;
 - FMU を書き出して、Python や Rust から動かす（[20](../chapters/20-fmi.md) 以降）。
 - 試験や CI と同じ手順で確かめる。
 
-そうでなければ、ブラウザ版で [03 Modelica の文法と方程式](../chapters/03-language.md)、[05 ODE・DAE と数値計算](../chapters/05-numerics.md) まで進めます（`Run` の隣の method で `dassl` と `euler` を替える設定がありますが、このページでは試していません）。
+そうでなければ、ブラウザ版で [03 Modelica の文法と方程式](../chapters/03-language.md)、[05 ODE・DAE と数値計算](../chapters/05-numerics.md) まで進めます（`Run` の隣の method で `dassl` と `euler` を替えられますが、試していません）。
 
 ## 外部のサイトが変わる・止まったとき
 
-Playground は教材の外のサービスです。版をパスに入れて固定しています（`v1.28.0-dev.beta.1/`。`1.28/` は 2026-12-16 にも更新されていて、`latest/` は master のビルドです [354]）。それでも、古い版のディレクトリがいつまで残るかは分かりません【未確認】。1.28 は正式リリースの前で、リリースされたら版を替えます。
+Playground は教材の外のサービスです。版をパスに入れて固定しています（`v1.28.0-dev.beta.1/`。`1.28/` は 2026-12-16 にも更新されていて、`latest/` は master のビルドです [354]）。古い版のディレクトリの保存期間は書かれていません。公式の README は、各ディレクトリが 1 版で、zip を落とせば自分の機械に置けると書きます [929]。1.28 は正式リリースの前で、リリースされたら版を替えます。
 
 動かなくなったときの代わりは次のとおりです。
 
@@ -85,18 +84,20 @@ Playground は教材の外のサービスです。版をパスに入れて固定
 
 ## Rumoca のブラウザ版
 
-Rust 製のコンパイラ Rumoca にも、公式のブラウザ版があります（[Rumoca Playground](https://cognipilot.github.io/rumoca/) [357]）。使い方は [27 Rumoca](../chapters/27-rumoca.md) の続きとして読んでください。2026-12-16 の確認では、エディタにモデルを貼ると「方程式 1 本・未知数 1 個で balanced」と表示されるところまでは動きましたが、エディタからのシミュレーション（Create Scenario）は、80 秒待っても進みませんでした（原因不明。自動化したブラウザの制約か操作の誤りかは【未確認】）。公式ガイドの実行ブロックでは、`Decay` と `RC` が動きました。このページの入口にはしていません。
+Rust 製のコンパイラ Rumoca にも、公式のブラウザ版があります（[Rumoca Playground](https://cognipilot.github.io/rumoca/) [357]）。使い方は [27 Rumoca](../chapters/27-rumoca.md) の続きとして読んでください。2026-12-16 の確認では、エディタにモデルを貼ると「方程式 1 本・未知数 1 個で balanced」と表示されるところまでは動きましたが、エディタからのシミュレーション（Create Scenario）は、80 秒待っても進みませんでした（原因は【未確認】）。公式ガイドの実行ブロックでは、`Decay` と `RC` が動きました。このページの入口にはしていません。
 
 ## この部品のしくみ（サイト版）
 
-サイトのボタンは、押したときにだけ、版を固定した Playground の Simulator を iframe として読み込みます。モデルは URL の `?config=` に入れて渡します（`data:` URL。公式の Simulator が読む設定で、文書にはなく、ソースにある使い方です [356]。将来も使えるかは【未確認】）。URL は `src/Modelica/ModelicaLearningJP/package.mo` からビルド時に作ります。iframe は `sandbox="allow-scripts allow-same-origin"` と `referrerpolicy="no-referrer"` だけで動かしています [358]。経緯と代わりの手段は [ADR-0009](../../doc/adr/0009-browser-entry-island.md) にあります。
+サイトのボタンは、押したときにだけ、版を固定した Playground の Simulator を iframe として読み込みます。モデルは URL の `?config=` に入れて渡します（`data:` URL。手引きにはなく、Simulator のソースのコメントにある仕組みです [356]。最新のビルドにも同じ記述があります [930]。将来の約束ではありません）。URL は `src/Modelica/ModelicaLearningJP/package.mo` からビルド時に作ります。iframe は `sandbox="allow-scripts allow-same-origin"` と `referrerpolicy="no-referrer"` だけで動かしています [358]。経緯と代わりの手段は [ADR-0009](../../doc/adr/0009-browser-entry-island.md) にあります。
 
 ## 制約と出典
 
 - 確認日: 2026-12-16。数値は手元のブラウザ（Chromium、ヘッドレス）で Playground を操作した 1 回の結果で、CI の記録ではありません。
-- 【未確認】: Playground の利用条件・負荷の上限・継続の約束、`?config=` の `data:` が将来も通るか、古い版のディレクトリの保存期間、Safari・Firefox での動作（試していません）。
+- 【未確認】: 負荷の上限（手引き [355] と README [929] に数字はない）、Create Scenario が進まない原因（GUI の操作が要り、外部のサイトを自動で操作しない方針で調べていない）、Safari・Firefox での動作（試していません）。解決: 利用条件と保存期間は、公式の記述が無いことを 2026-12-23 に README で確かめた。`?config=` は最新のビルドのソースにもある（約束ではない）。
 - [354] [playground.openmodelica.org のルート（版ごとのディレクトリの一覧）](https://playground.openmodelica.org/)（確認日 2026-12-16。`1.28/`・`latest/`・`v1.28.0-dev.beta.1/`（2026-12-04 のビルド）の一覧と、`latest/` が master のビルドであること。固定した版のページ自体は HTTP 200 を確認しただけで、中身は JavaScript が作るので本文は読んでいない。原文を取得して読んだ）。
 - [355] [OpenModelica in the Web Browser（User's Guide）](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/webbrowser.html)（確認日 2026-12-16。接続先、ファイルの扱い、機能の制限。原文を取得して読んだ）。
 - [356] [Playground の Simulator のソース](https://playground.openmodelica.org/v1.28.0-dev.beta.1/simulator/index.html)（確認日 2026-12-16。`?config=`・`?id=` と設定の形。原文を取得して読んだ）。
+- [929] playground.openmodelica.org の README.html（ルートの一覧に添えられる断片）`https://playground.openmodelica.org/README.html`（確認日 2026-12-23。「各ディレクトリが Web ビルドの 1 版」「`latest/` は master のビルド」「`OpenModelicaCompiler-web-<version>.zip` を落とせば自分で置ける」。利用条件・保存期間・負荷の記述はない。ルートの一覧は 3 版（`1.28/`・`latest/`・`v1.28.0-dev.beta.1/`）と zip 3 つ。原文を取得して読んだ）。
+- [930] Playground の Simulator のソース（latest）`https://playground.openmodelica.org/latest/simulator/index.html`（確認日 2026-12-23。`?config=URL` が `./config.json` を置き換える記述（427〜430 行）。固定した版（[356]）の 422〜425 行と同じ。`1.28/` の中身は固定した版と一致した。原文を取得して読んだ）。
 - [357] [Rumoca Playground](https://cognipilot.github.io/rumoca/)（確認日 2026-12-16。タイトル「Rumoca WASM + Monaco Editor」。操作は S121 の記録）。
 - [358] [iframe 要素（MDN）](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)（確認日 2026-12-16。`sandbox`・`loading`・`referrerpolicy` の記述。原文を取得して読んだ）。

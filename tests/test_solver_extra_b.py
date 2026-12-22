@@ -220,7 +220,7 @@ class Pages(unittest.TestCase):
         for rel in fig.CHAPTERS:
             sources = (ROOT / rel).read_text(encoding='utf-8').split('\n## 出典\n')[1]
             used |= {int(n) for n in re.findall(r'^- \[(\d+)\] \[', sources, re.M)}
-        self.assertEqual({n for n in used if n >= 792}, set(range(792, 820)))
+        self.assertEqual({n for n in used if 792 <= n < 920}, set(range(792, 820)))
 
     def test_what_was_not_run_is_said_so(self):
         gpu = (DEEP / 'l3-11-parallel-gpu.md').read_text(encoding='utf-8')

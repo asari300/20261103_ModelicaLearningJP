@@ -350,7 +350,10 @@ log/work/ log/sessions/ log/review/
 | 2026-12-23 | S173 | 完了（`feature/s173-solver-deep-dive-exercises`。マージは親） | ソルバーの L1・L2 に確かめる問いを 60 問（L1 31、L2 29）足した（`book/deep-dive/solvers/exercises/{l1,l2}.md`）。型は `book/deep-dive/README.md` の 1 節で、最適化と L3 も同じ型で書く。解答の数字は `tests/test_solver_exercises.py`（core、6 件）が計算し直して照合する。CI の結果は、マージ後に親が作業記録に書く。 |
 | 2026-12-23 | S174 | 完了（`feature/s174-optimization-exercises`。マージは親） | 最適化の L1・L2 に確かめる問いを 70 問（L1 39、L2 31）足した（`book/deep-dive/optimization/exercises/{l1,l2}.md`）。型は S173 と同じ。解答の数字は `tests/test_optimization_exercises.py`（core、6 件）が計算し直して照合する。CI の結果は、マージ後に親が作業記録に書く。 |
 | 2026-12-23 | S175 | 完了（`feature/s175-solver-exercises-audit`。マージは親） | ソルバーの確かめる問い 60 問を独立に解き直す監査（`doc/audit/2026-12-23-solver-exercises.md`）。数字の誤り 0 件、理由・問いの文の誤り 15 件（中 3、低 11、未再現 1）、12 件を直した。試験に FACT を足し、型の README に確かめる点を 5 項目足した。 |
+| 2026-12-23 | S176 | 完了（`feature/s176-solver-exercises-l3`。マージは親） | ソルバー L3（12 ページ）に確かめる問いを 31 問足した（`book/deep-dive/solvers/exercises/l3.md`。手計算 13・実行 5・解釈 4・選ぶ 8・誤り 13・段 16）。新しい種類「選ぶ」を型の README に足した。解答の数字は `tests/test_solver_exercises_l3.py`（core、6 件、約 3 秒）が関数・式・記録の CSV から照合する（omc・Rumoca・FMPy は呼ばない）。CI の結果は、マージ後に親が作業記録に書く。 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
 - ローカルブランチ `origin/main`、prunable な worktree `asari300/flatworm` は削除済み。主 checkout の未コミット `README.md` 差分は破棄済み（いずれもユーザー判断）。
+| 2026-12-23 | S172 | 完了（`feature/s172-resolve-unknowns-outside-chapters`。マージは親） | 章の外の【未確認】180 文を台帳にし（`doc/audit/2026-12-23-s172-unknowns-ledger.md`）、23 文を解消した。差分進化の範囲外の扱い・Ipopt の `bound_relax_factor`・optimizerNP の収束・gbode の名前・ROS2 の係数・OMNotebook の経路・Playground の README を、計算・手元の omc・ソースの読みで確かめた。`data/unknowns-2026-12/`、試験 15 件、出典 9 件（[920]〜[931] のうち）。上流の候補 8 を足した（送っていない）。 |
+| 2026-12-23 | S177 | 完了（`feature/s177-fix-site-browser-links`。マージは親） | main の CI の `site` ジョブ失敗を直した。`browser.md` の出典 [929]・[930] をリンクから URL の文字に変更。core に Markdown のリンクの試験を足した。 |

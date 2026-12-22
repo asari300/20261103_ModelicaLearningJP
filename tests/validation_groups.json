@@ -74,6 +74,7 @@
     "test_solver_cosim.py",
     "test_solver_experiments.py",
     "test_solver_exercises.py",
+    "test_solver_exercises_l3.py",
     "test_solver_extra_a.py",
     "test_solver_extra_b.py",
     "test_solver_om_results.py",
@@ -82,7 +83,8 @@
     "test_solver_summary.py",
     "test_solver_tools_libraries.py",
     "test_ssp_offline.py",
-    "test_tooling.py"
+    "test_tooling.py",
+    "test_unknowns_2026_12.py"
   ],
   "fmi": [
     "test_controls_fmu_bridge.py",
