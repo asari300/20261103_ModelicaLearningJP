@@ -23,9 +23,9 @@ FMI 3.0.2 は、混在系の ODE ソルバーに、不連続を厳密に見つ�
 
 ## FMPy で ME を動かす（この教材の実行）
 
-OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました（2026-12-16、手元）。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」になります [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、イベントでの再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
+OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」です [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、イベントでの再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
 
-ThermalPlant の ME で、Euler の最大誤差は S131 の CS の Euler と同じ値でした（同じ前進 Euler）。
+ThermalPlant の ME で、Euler の最大誤差は S131 の CS の Euler と同じ値でした。
 
 | 刻み・出力間隔 s | ME + FMPy の Euler | CS の Euler の FMU |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ CVode は、ME では `relative_tolerance` に従います。L3-5 の CS の CVO
 | Euler | 0.01 | （既定） | 0.006586 | 0.05169 |
 | Euler | 0.001 | （既定） | 0.000586 | 0.004599 |
 
-10 章のサーモスタット（RoomControl、86400 s、切替は厳密に 127 回）では、うまくいきませんでした。CVode は 68 回で、許容誤差を 1e-8 にすると 106 回でした。Euler は出力間隔 10 s で 124 回、1 s で 127 回でしたが、切替時刻の最大の誤差は 137.6 s でした。Euler は切替を刻みの終わりでしか見つけず、遅れが切替ごとに約 1.09 s 積み上がり、127 回目で 137.6 s になるためです。CVode の 68 回と 106 回は、FMPy 0.3.26 の再初期化の欠如が原因です（[L3-9](l3-9-borrowing-solvers.md)）。
+10 章のサーモスタット（RoomControl、86400 s、切替は厳密に 127 回）では、うまくいきませんでした。出力間隔 60 s の CVode は 68 回で、許容誤差を 1e-8 にすると 106 回でした。Euler は出力間隔 10 s で 124 回、1 s で 127 回でしたが、切替時刻の最大の誤差は 137.6 s でした。Euler は切替を刻みの終わりでしか見つけず、遅れは最初の切替で約 0.77 s、以後は切替 1 回ごとに約 1.09 s ずつ増え（126 回）、127 回目で 137.6 s になるためです。68 回は、FMPy 0.3.26 の再初期化の欠如が原因です（[L3-9](l3-9-borrowing-solvers.md)）。1e-8 の 106 回は、再初期化を足して解き直しておらず、原因は未確認です。L3-9 の最大刻み 100 s の 106 回とは別の行です。
 
 | 方法 | 出力間隔 s | relative_tolerance | 見つけた切替 / 厳密 | 切替時刻の誤差の最大 s |
 | --- | --- | --- | --- | --- |
@@ -100,13 +100,13 @@ FMI 3.0.2 の CS が足したものです [369]、[370]。
 - イベントモード。`eventHandlingNeeded` が真なら、取り込み側がイベントモードに入ります。クロックを持つ FMU は `hasEventMode` が真でなければなりません。
 - 途中の更新。`fmi3IntermediateUpdateCallback` を、`providesIntermediateUpdate` の FMU が呼びます。能力フラグは `providesIntermediateUpdate` と `mightReturnEarlyFromDoStep` などです。
 
-FMI 2.0.5 の `fmi2DoStep` は、通信点までちょうど積分する関数で、途中で戻る仕組みを持ちません [368]。OpenModelica 1.27.2 は FMI 3.0 を書き出せず、「Unknown FMU version 3.0. Only version 1.0 & 2.0 are supported.」で止まりました。だから、これらの動作は動かしていません（未実行）。
+FMI 2.0.5 の `fmi2DoStep` は、通信点までちょうど積分する関数で、途中で戻る仕組みを持ちません [368]。OpenModelica 1.27.2 は FMI 3.0 を書き出せず、「Unknown FMU version 3.0. Only version 1.0 & 2.0 are supported.」で止まりました。これらは未実行です。
 
 ## Scheduled Execution はスケジューラが主役
 
 概要は、SE が外へ出すのは ODE ソルバーでなく、制御器にあるスケジューリングのアルゴリズムだと書きます [452]。機能表では、SE の「Solver Included」が Possibly、「Scheduler included」が ✗、事象指標が ✗、早い戻りが ✗ です。
 
-時間を進めるのは取り込み側のスケジューラで、`fmi3ActivateModelPartition` に `activationTime` を渡して区画を動かします。呼び出しの時刻は、同じクロックで単調増加でなければなりません [455]。同じ時刻に複数のクロックが刻むときの順は、クロックの `priority` で決まり、先取り（preemption）をスケジューラが支える場合のロックの手順があります [454]。スキーマの `ScheduledExecution` 要素は、共通の能力フラグのほかに属性を持ちません [456]。SE の FMU は作っておらず、動かしていません（未実行）。
+時間を進めるのは取り込み側のスケジューラで、`fmi3ActivateModelPartition` に `activationTime` を渡して区画を動かします。呼び出しの時刻は、同じクロックで単調増加でなければなりません [455]。同じ時刻に複数のクロックが刻むときの順は、クロックの `priority` で決まり、先取り（preemption）をスケジューラが支える場合のロックの手順があります [454]。スキーマの `ScheduledExecution` 要素は、共通の能力フラグのほかに属性を持ちません [456]。SE の FMU は作っておらず未実行です。
 
 ## 数値例（この教材で実行したもの）
 
@@ -120,7 +120,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 ![ME と CS の CVode の許容誤差と最大誤差（log10）](../../../data/solver-fmu-types/tolerance_me_vs_cs.svg)
 
-図は、許容誤差と最大誤差の log10 で、ME の線は下がり、CS の線は水平です。値は [`data/solver-fmu-types/`](../../../data/solver-fmu-types/me_error.csv) にあります。
+ME の線は下がり、CS の線は水平です。値は [`data/solver-fmu-types/`](../../../data/solver-fmu-types/me_error.csv) にあります。
 
 ## よくある誤り
 
