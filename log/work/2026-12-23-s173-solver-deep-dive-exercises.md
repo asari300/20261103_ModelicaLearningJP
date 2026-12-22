@@ -30,14 +30,14 @@
 - 実行した（手元）: `python3 tests/test_solver_exercises.py` 6 件 OK（約 4 秒）。問い 60 問（L1 31、L2 29）。解答に書いた数字（小数点・指数つき、または 10 以上の整数）のうち、問題の文で与えた数字を除いた 305 個を、試験が関数・式・CSV から計算し直して、書いた桁まで照合する。与えた数字は 136 個で、試験の外。
 - 実行した（手元）: `tests/test_deep_dive_shape.py` 11 件 OK。`tests/test_site_build.py` 15 件 OK（`npm ci` と Astro のビルド 160 ページのあと）。
 - 実行した（手元）: yomiyasu のスキル（run と verify、種類 manual）。意味が変わる恐れ 0 件。
-- 最終の `scripts/validate_all.py`（core）: 【記入】
-- `check_docs.py`: 【記入】
-- `scripts/validate_repository.py`: 【記入】
-- `scripts/build_figures.py --check`: 【記入】
+- 最終の `scripts/validate_all.py`（core、main の S171 を取り込んだ後）: PASS=1058 FAIL=0 SKIP=0（945.7 秒）。1 回目は PASS=1057 FAIL=1 で、`tests/test_book_commands.py` が、解答ファイルの冒頭の実行例（`cd` と `import` が別のコードの囲み）を解決できなかった。1 つの囲みにまとめて直し、全体をやり直した。
+- `check_docs.py`: 文書 674 件、リンク 1779 件中の切れ 0 件
+- `scripts/validate_repository.py`: 0 validation error(s)
+- `scripts/build_figures.py --check`: 44 modules, 471 files, 0 differences, 0 errors（main を取り込む前に実行。取り込んだ S171 は図に触れていない）
 - manifest の `verify`: 最後のコミットで実施
 - CI（push 後）: 【親が記入】
 - セッション記録の `--check`: 親が行う。
-- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 【記入】
+- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 追加行 0 件（`git log main..HEAD --format=%ae` は noreply のみ）
 
 ## 残したこと
 
