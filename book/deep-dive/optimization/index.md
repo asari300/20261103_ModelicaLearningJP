@@ -246,6 +246,15 @@ S122 は、話題の地図の 17 件に無いが、スペシャリストに要�
 
 ノートにしていないページは、L3-9（並列の実測）、L3-10（商用ツールの表）、L3-15（ライブラリの実行。依存が要る）、L1-14（強化学習の学習は 1 万日で重い）、L3-12〜L3-14（欠番）です。
 
+## 確かめる問い
+
+読んだあとに、手を動かして確かめる問いです。1 ページに 2〜3 問、解答つきで、解答の数字は試験が計算し直して照合します。型は [掘り下げ資料とは](../README.md) にあります。
+
+| 段 | ファイル | 種類 | 問いの数 |
+| --- | --- | --- | --- |
+| L1（15 ページ） | [exercises/l1.md](exercises/l1.md) | 手計算・実行・解釈・誤り・段 | 39 |
+| L2（13 ページ） | [exercises/l2.md](exercises/l2.md) | 手計算・実行・解釈・誤り・段 | 31 |
+
 ## この資料の数値
 
 数値例は、この教材で実行した実験の出力です。コードは [`src/Python/optimization/`](../../../src/Python/optimization/doe.py)、結果は [`data/optimization/`](../../../data/optimization/grid_sweep.csv) 、L2 の [`data/optimization-l2/`](../../../data/optimization-l2/README.md)（L2-1・L2-2）、[`data/optimization-l2b/`](../../../data/optimization-l2b/README.md)（L2-3・L2-4・L2-7）、[`data/optimization-l2c/`](../../../data/optimization-l2c/README.md)（L2-5・L2-6・L2-8）、[`data/optimization-extra-a/`](../../../data/optimization-extra-a/README.md)（L2-9・L1-12・L1-13・L3-9・L2-10・L2-11）、[`data/optimization-extra-b/`](../../../data/optimization-extra-b/README.md)（L2-12・L2-13・L1-14・L1-15・L3-10・L3-11）にあり、標準ライブラリだけの Python で動きます（SciPy・SALib・Optuna などは、L3-6・L3-15 で使い捨ての venv に入れて手元で実行しました。結果は [`data/optimization-libs-run/`](../../../data/optimization-libs-run/README.md)）。部屋と制御は 36 章、1R1C と合成データは 33 章のコードをそのまま呼びます。公式の記述（手引き・ソース）は、出典の番号と確認日をつけて、実行した結果と分けて書きます。OpenModelica の `-override`・前進感度・`optimize` は、L3-1・L3-3・L3-4 で手元の omc 1.27.2 で実行しました（コードは [`src/Modelica/optimization-experiments/`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py)、結果は [`data/optimization-om/`](../../../data/optimization-om/provenance.json)）。FMU の能力フラグの実行は [`data/optimization-fmi/`](../../../data/optimization-fmi/README.md)（L3-2）、道具のリポジトリの状態は [`data/optimization-tools/`](../../../data/optimization-tools/README.md)（L3-5・L3-8）にあります。L1-15 と L3-11 の OpenModelica の実行（階層・イベントの感度、variability）は [`src/Modelica/optimization-experiments/refresh_optimization_extra_b.py`](../../../src/Modelica/optimization-experiments/refresh_optimization_extra_b.py) で手元の omc 1.27.2 から書いた結果です（FMU は実行していません）。商用ツールは実行せず、名前と、公式の記述の範囲だけを書き、優劣は書きません。確かめていないことは【未確認】と書きます。

@@ -83,5 +83,6 @@
 | [S168-notebook-appendix-audit](2026-12-17-S168-notebook-appendix-audit.md) | この監査が足した・書き換えた文（`book/appendix/notebooks/` の 4 ページ） | lint の info 9 件はすべて残した（読点は条件の区切り。差し替え 0 件） |
 | [S172-resolve-unknowns-outside-chapters](2026-12-23-S172-resolve-unknowns-outside-chapters.md) | この作業が足した・書き換えた文（`book/deep-dive/` の 13 ページと付録 A・入口の 2 ページ） | lint は error 0・warn 3（「版」）で、差し替え 0 件 |
 | [S173-solver-exercises](2026-12-23-S173-solver-exercises.md) | `book/deep-dive/solvers/exercises/` の 2 ファイル（確かめる問い 60 問） | 短い主題のあとの読点 26 か所を外した（意味・数字は同じ。スキルの run と verify を実行） |
+| [S174-optimization-exercises](2026-12-23-S174-optimization-exercises.md) | `book/deep-dive/optimization/exercises/` の 2 ファイル（確かめる問い 70 問） | 短い主題のあとの読点 26 か所を外した（意味・数字は同じ。スキルの run と verify を実行） |
 | [S175-solver-exercises-audit](2026-12-23-S175-solver-exercises-audit.md) | S175 で直した問いと解答の文、`book/deep-dive/README.md` の 1 項目 | 読点 1 か所と連用形の名詞 1 か所を直した（意味・数字は同じ。run を実行、verify は記録なしの指定で未実行） |
 | [S176-solver-exercises-l3](2026-12-23-S176-solver-exercises-l3.md) | `book/deep-dive/solvers/exercises/l3.md`（確かめる問い 31 問）と、S176 で足した文 | 直訳語「版」6 か所、読点 2 か所、同じ文末の連続 2 か所を直した（意味・数字は同じ。run を実行、意味が変わる恐れ 0 件。verify は記録なしの指定で未実行） |
