@@ -82,3 +82,4 @@
 | [S165-optimization-new-pages-audit](2026-12-17-S165-optimization-new-pages-audit.md) | この監査が足した・書き換えた文（`book/deep-dive/optimization/` の 15 ページと用語集） | この監査が書いた文の短い主題のあとの読点 6 か所を外した（意味・数字は同じ） |
 | [S168-notebook-appendix-audit](2026-12-17-S168-notebook-appendix-audit.md) | この監査が足した・書き換えた文（`book/appendix/notebooks/` の 4 ページ） | lint の info 9 件はすべて残した（読点は条件の区切り。差し替え 0 件） |
 | [S173-solver-exercises](2026-12-23-S173-solver-exercises.md) | `book/deep-dive/solvers/exercises/` の 2 ファイル（確かめる問い 60 問） | 短い主題のあとの読点 26 か所を外した（意味・数字は同じ。スキルの run と verify を実行） |
+| [S175-solver-exercises-audit](2026-12-23-S175-solver-exercises-audit.md) | S175 で直した問いと解答の文、`book/deep-dive/README.md` の 1 項目 | 読点 1 か所と連用形の名詞 1 か所を直した（意味・数字は同じ。run を実行、verify は記録なしの指定で未実行） |
