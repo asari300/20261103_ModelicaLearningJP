@@ -35,14 +35,15 @@
 - 未実行: GUI の OMNotebook、ブラウザ版 Rumoca、FMU の実行（FMPy 無し）、SciPy・Julia・Rumoca の実行体、有償の文献・商用ツールの文書。
 - 台帳: 180 文。(a) 4・(b) 5・(c) 14 を解消（一部を含む、計 23）、(d) 103、(u) 54。
 - 新しい試験 `tests/test_unknowns_2026_12.py`: 15 件、約 4 秒。core に登録。
-- `scripts/validate_all.py`（main 3c1761d を取り込んだ後）: 【親が記入せず、締めで書く: VALIDATE】
+- `scripts/validate_all.py`（main ceada0e を取り込んだ後）: CORE PASS=1073 FAIL=0 SKIP=0（exit 0）。`test_solver_exercises`・`test_entry_docs_counts`・`test_unknowns_2026_12` を含む。1 回目（3c1761d の状態）は 1064 件通過・3 件失敗で、期待のずれを直して再確認した
 - `build_figures.py --check`: 45 モジュール、482 ファイル、差分 0、エラー 0
 - `check_docs.py`: リンク 1777 件中の切れ 0 件
 - `scripts/validate_repository.py`: 0 validation error(s)
 - 未実行: `build_slides.py`（章は変えていない）、`mise run site:check`（`site/` とページ数は変えていない）
 - CI（push 後）: 【親が記入】
+- S173 の問い（`solvers/exercises/l1.md`・`l2.md`）と、文を変えたページの食い違い: grep で 0 件（問いは直していない）
 - セッション記録の `--check`: 親が行う。
-- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 【LEAK】
+- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 0 件（`/home/`・ログイン名・メール・トークンの grep。残った 2 件は未記入の欄の文字と既存の正規表現）。`git log main..HEAD --format=%ae` は noreply のみ
 
 ## 残したこと
 
