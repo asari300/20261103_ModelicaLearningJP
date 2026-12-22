@@ -348,6 +348,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S169 | 完了（`feature/s169-core-timeout-headroom`。マージは親） | `core` ジョブの `timeout-minutes` を 10 分から 30 分にした（最大 9.3 分で余裕 1.1 倍だった。ほかのジョブは 5 倍以上で変えない）。試験は変えていない。伸びの 68% は図のモジュール 44 個の再現性の試験で、次に 2 倍を切るのは core が約 1300 件（見積もり）。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-23 | S171 | 完了（`feature/s171-entry-docs-stale-sweep`。マージは親） | 入口・全体像の文書の古い数字と抜けを実物に合わせた（README・FILES・HANDOFF・STATUS・計画・marimo の README・サイトの README とナビ・スライドの入口。CI 12・13 → 15 ジョブ、ブラウザの試験 7 → 8 件ほか 37 か所。数えた数は [解説書](../sessions/S171-entry-docs-stale-sweep/解説書.md) の 3 節）。`book/index.md` に道筋ごとに章の外へ降りる段の表を足し、`tests/test_entry_docs_counts.py`（core）で文書の数字を実物と照合する。サイトは 158 ページ（`site:check` 15 件 OK）。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-23 | S173 | 完了（`feature/s173-solver-deep-dive-exercises`。マージは親） | ソルバーの L1・L2 に確かめる問いを 60 問（L1 31、L2 29）足した（`book/deep-dive/solvers/exercises/{l1,l2}.md`）。型は `book/deep-dive/README.md` の 1 節で、最適化と L3 も同じ型で書く。解答の数字は `tests/test_solver_exercises.py`（core、6 件）が計算し直して照合する。CI の結果は、マージ後に親が作業記録に書く。 |
+| 2026-12-23 | S175 | 完了（`feature/s175-solver-exercises-audit`。マージは親） | ソルバーの確かめる問い 60 問を独立に解き直す監査（`doc/audit/2026-12-23-solver-exercises.md`）。数字の誤り 0 件、理由・問いの文の誤り 15 件（中 3、低 11、未再現 1）、12 件を直した。試験に FACT を足し、型の README に確かめる点を 5 項目足した。 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
