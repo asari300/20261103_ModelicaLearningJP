@@ -30,7 +30,7 @@
 - 実行した（手元）: `tests/test_entry_docs_counts.py` 3 件 OK。直す前の main の文書に当てると、57 件の照合のうち 41 件が落ちる（数字の違い 3、文の欠け 38）。
 - 実行した（手元）: `mise run site:check` 15 件 OK（`158 page(s) built`）。
 - core・`check_docs.py`・`validate_repository.py`・`build_figures.py --check`・manifest: 下の「最終の検査」に書く。
-- CI: 【親が記入】
+- CI: S171 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 最終の検査
 
