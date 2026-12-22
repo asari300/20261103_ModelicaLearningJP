@@ -36,7 +36,7 @@ S173 が書いたソルバー L1・L2 の確かめる問い 60 問を、書き�
 - manifest の `verify`: 最後のコミットで実施
 - 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 追加行 0 件（`git log main..HEAD --format=%ae` は noreply のみ）
 - `build_figures.py --check`・`build_slides.py`: 未実行（図・章に触れていない）
-- CI（push 後）: 【親が記入】
+- CI（push 後）: S175 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が行う。
 
 ## 残したこと
