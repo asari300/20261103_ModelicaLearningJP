@@ -38,7 +38,7 @@
 - 実行した（手元）: `scripts/build_figures.py --check`: 45 モジュール、482 ファイル、差分 0、誤り 0。
 - 実行した（手元）: `mise run site:check`（`npm ci` とビルド、`tests/test_site_build.py`）: 15 件 OK。`book/` を変えたので必須の検査。
 - 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）と、manifest の `verify`: 最後のコミットで実施（結果は最終報告に書く）。
-- CI（push 後）: 【親が記入】
+- CI（push 後）: S176 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
