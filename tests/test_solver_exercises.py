@@ -193,7 +193,7 @@ def _():
 
 @check('L1-7-3')
 def _():
-    return [1.12 - 1.03]
+    return [1.12 - 1.03, 0.07]                               # 0.07: 格子点が零点 1.03 に載る刻み（FACT で 1 個しか数えないことを確かめる）
 
 
 @check('L1-8-2')
@@ -204,7 +204,8 @@ def _():
 @fact('L1-7-3')
 def _():
     seen = {h: ev.crossings_seen(h) for h in (0.1, 0.125, 0.15, 0.2, 0.25, 0.3)}
-    return seen == {0.1: 2, 0.125: 0, 0.15: 2, 0.2: 0, 0.25: 0, 0.3: 2} and ev.crossings_seen(0.0625) == 2
+    on_zero = abs(0.75 + 4 * 0.07 - 1.03) < 1e-12 and ev.crossings_seen(0.07) == 1       # S175: 0.09 より小さくても、格子点が零点に載ると 1 個
+    return seen == {0.1: 2, 0.125: 0, 0.15: 2, 0.2: 0, 0.25: 0, 0.3: 2} and ev.crossings_seen(0.0625) == 2 and on_zero
 
 
 @check('L1-9-1')
@@ -341,7 +342,9 @@ def _():
     loc = ad.local_errors()
     ratios = [e5 / est for a, est, e4, e5 in loc if a['accepted']]
     h, n = ad.late_step(200.0)
-    return [max(ratios), 200 * h, h]
+    r4 = [e4 / est for a, est, e4, e5 in loc if a['accepted']]
+    tight = [(e4 / est, e5 / est) for a, est, e4, e5 in ad.local_errors(rtol=1e-9, atol=1e-12) if a['accepted']]
+    return [max(ratios), 200 * h, h, min(r4), max(r4), min(t[0] for t in tight), max(t[0] for t in tight), max(t[1] for t in tight)]
 
 
 @check('L2-3-1')
@@ -359,7 +362,7 @@ def _():
 @check('L2-3-3')
 def _():
     t, b = st.amplification(rk.TRAPEZOID, -1000), st.amplification(rk.BACKWARD_EULER, -1000)
-    return [t, b, math.log(1e-6) / math.log(abs(t)), math.log(1e-6) / math.log(abs(b)), st.amplification(rk.TRAPEZOID, -1e6)]
+    return [t, b, abs(t), math.log(1e-6) / math.log(abs(t)), math.log(1e-6) / math.log(abs(b)), st.amplification(rk.TRAPEZOID, -1e6)]
 
 
 @check('L2-4-1')
@@ -392,12 +395,14 @@ def _():
 def _():
     h, x = 0.5, 1.0
     w = x
-    out = []
+    out, gs = [], []
     for _ in range(2):
         g = w + h * w ** 3 - x
+        gs.append(g)
         w = w - g / (1 + 3 * h * w * w)
         out += [g, w]
-    out += [1 + 3 * h, 0.8 ** 3, 1 + 3 * h * 0.8 ** 2]
+    g3 = w + h * w ** 3 - x                                  # S175: 次の 1 歩の残差と、残差 / 前の残差の 2 乗（2 次収束なら一定に近い）
+    out += [1 + 3 * h, 0.8 ** 3, 1 + 3 * h * 0.8 ** 2, g3, gs[1] / gs[0] ** 2, g3 / gs[1] ** 2]
     root = w
     for _ in range(30):
         root -= (root + h * root ** 3 - x) / (1 + 3 * h * root * root)
@@ -495,7 +500,8 @@ def _():
     f = [sk.fill(rows, o(rows)) for o in (sk.natural, sk.rcm, sk.min_degree)]
     sc = sk.scale_table(m=15, scales=(1.0, 30.0))
     sz = sk.size_table(sizes=(10, 20, 40), s=1.0)
-    return [f[0][0], f[2][0], f[0][0] / f[2][0], f[0][1], f[2][1], f[0][1] / f[2][1], sc[0][1], sc[0][3], sc[1][1], sc[1][3], sz[0][2], sz[0][3], sz[2][2], sz[2][3]]
+    return [f[0][0], f[2][0], f[0][0] / f[2][0], f[0][1], f[2][1], f[0][1] / f[2][1], sc[0][1], sc[0][3], sc[1][1], sc[1][3], sz[0][2], sz[0][3], sz[2][2], sz[2][3],
+            sc[0][1] / sc[0][3], sc[1][1] / sc[1][3]]
 
 
 @check('L2-11-1')
@@ -508,11 +514,60 @@ def _():
     return out
 
 
+_COARSE = []
+
+
+def coarse_cheapest():
+    """粗い候補（2 倍ずつ）の最安。遅いので 1 回だけ回す。"""
+    if not _COARSE:
+        _COARSE.append(sr.cheapest(search=[3, 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560]))
+    return _COARSE[0]
+
+
 @check('L2-11-2')
 def _():
     refined = {m: csv_value('solver-extra-b/rri_cheapest.csv', {'target': '1e-8', 'method': m}, 'ops') for m in ('Radau IIA 2 段', 'Radau IIA 3 段')}
-    coarse = sr.cheapest(search=[3, 5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560])
-    return [refined['Radau IIA 2 段'], refined['Radau IIA 3 段'], coarse[('Radau IIA 2', 1e-8)][1], coarse[('Radau IIA 3', 1e-8)][1]]
+    coarse = coarse_cheapest()
+    return [refined['Radau IIA 2 段'], refined['Radau IIA 3 段'], coarse[('Radau IIA 2', 1e-8)][1], coarse[('Radau IIA 3', 1e-8)][1],
+            *(csv_value('solver-extra-b/rri_cheapest.csv', {'target': '1e-10', 'method': m}, 'ops') for m in ('Radau IIA 2 段', 'Radau IIA 3 段')),
+            coarse[('Radau IIA 2', 1e-10)][1], coarse[('Radau IIA 3', 1e-10)][1]]
+
+
+@fact('L2-11-2')
+def _():
+    """S175: 3 段が安いかは、目標と候補の両方で決まる。1e-8 は候補しだいで入れ替わり、1e-10 は両方の候補で 3 段が安い。"""
+    coarse = coarse_cheapest()
+    ops = lambda target, m: csv_value('solver-extra-b/rri_cheapest.csv', {'target': target, 'method': m}, 'ops')       # 7 % ずつの候補（本文の表）
+    flips = ops('1e-8', 'Radau IIA 2 段') < ops('1e-8', 'Radau IIA 3 段') and coarse[('Radau IIA 2', 1e-8)][1] > coarse[('Radau IIA 3', 1e-8)][1]
+    return flips and ops('1e-10', 'Radau IIA 3 段') < ops('1e-10', 'Radau IIA 2 段') and coarse[('Radau IIA 3', 1e-10)][1] < coarse[('Radau IIA 2', 1e-10)][1]
+
+
+@fact('L2-2-3')
+def _():
+    """S175: 見積もりが y4 の真の誤差に近いのは許容誤差が厳しいときだけ。rtol = 1e-3 では y4 の誤差も見積もりの 0.8 倍以下。"""
+    def ratios(rtol, atol):
+        loc = [x for x in ad.local_errors(rtol=rtol, atol=atol) if x[0]['accepted']]
+        return [e4 / est for _, est, e4, _ in loc], [e5 / est for _, est, _, e5 in loc], [e4 / est + e5 / est for _, est, e4, e5 in loc]
+    r4, r5, total = ratios(1e-3, 1e-6)
+    t4, t5, _ = ratios(1e-9, 1e-12)
+    return max(r4) < 0.8 and max(r5) > 0.6 and all(abs(s - 1) < 1e-6 for s in total) and min(t4) > 0.93 and max(t5) < 0.07
+
+
+@fact('L1-2-2')
+def _():
+    """S175: 並列コンデンサの index。拘束を 1 回微分した 4 本の式は、i1・i2 を代数的に決めるだけで、i1'・i2' を含まない（もう 1 回微分が要る）。"""
+    c1, c2 = F(2), F(3)
+    # 未知数 (v1', v2', i1, i2)。式: c1 v1' - i1 = 0、c2 v2' - i2 = 0、v1' - v2' = 0、i1 + i2 = 12
+    m = [[c1, F(0), F(-1), F(0), F(0)], [F(0), c2, F(0), F(-1), F(0)], [F(1), F(-1), F(0), F(0), F(0)], [F(0), F(0), F(1), F(1), F(12)]]
+    for k in range(4):                                       # 掃き出し（ピボットは非零）
+        p = next(r for r in range(k, 4) if m[r][k] != 0)
+        m[k], m[p] = m[p], m[k]
+        m[k] = [v / m[k][k] for v in m[k]]
+        for r in range(4):
+            if r != k:
+                m[r] = [a - m[r][k] * b for a, b in zip(m[r], m[k])]
+    sol = [row[4] for row in m]
+    return sol == [F(12, 5), F(12, 5), F(24, 5), F(36, 5)]
 
 
 @check('L2-12-1')
