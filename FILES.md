@@ -8,7 +8,11 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |---|---|
 |[README.md](README.md)|構成、始め方（mise）、CI、検証済みの範囲、未完了の作業、安全条件|
 |[CLAUDE.md](CLAUDE.md)|作業ルール（worktree、検証の約束、文書の書き方）。手順は `.claude/skills/` の3スキル|
-|[book/index.md](book/index.md)|36章の本文への全リンクと学習経路|
+|[book/index.md](book/index.md)|36章の本文への全リンク、学習経路、章の外（掘り下げ資料・入口・付録）へ降りる段|
+|[book/deep-dive/](book/deep-dive/README.md)|章の外の掘り下げ資料。[ソルバー](book/deep-dive/solvers/index.md)（35ページ）と[最適化・スイープ・同定](book/deep-dive/optimization/index.md)（40ページ）|
+|[book/start/browser.md](book/start/browser.md)|インストール無しでブラウザで RC を動かす入口（章の外、ADR-0009）|
+|[book/appendix/notebooks/](book/appendix/notebooks/index.md)|付録 A: Notebook で学ぶ（OMNotebook・Jupyter（Julia）・marimo、4ページ、ADR-0010）|
+|[src/marimo/](src/marimo/README.md)|章ごとのノート36本と掘り下げ資料のノート26本（合わせて62本）|
 |[book/chapters/](book/chapters/)|日本語Markdownの章別本文|
 |[slides/index.html](slides/index.html)|生成済みスライドの入口|
 |[slides/chapters/](slides/chapters/)|章ごとのHTML、ページURL直リンク|
@@ -59,8 +63,8 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 
 ## 再現・検証・引き継ぎ
 
-- [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`docs:check`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
-- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の12ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser）。
+- [mise.toml](mise.toml) / [mise.lock](mise.lock): 道具の版とタスク（`setup`・`check`・`lang:test`・`rust:test`・`fmi:test`・`browser:test`・`docs:check`・`marimo:check`・`explainers:{build,check,excalidraw}`・`site:{build,check}`）。[ADR-0003](doc/adr/0003-toolchain-and-ci.md)。
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions の15ジョブ（core・lang・rust・fmi・protocols・precice・precice-openfoam・openfoam・buildings・rumoca・openmodelica・browser・marimo・ibpsa-aixlib・site）。
 
 - [site/](site/): `book/` の Markdown を直接読む Astro の静的サイト（S120、[ADR-0008](doc/adr/0008-astro-site.md)）。検査は [tests/test_site_build.py](tests/test_site_build.py)。
 - [scripts/setup.sh](scripts/setup.sh): 固定依存のコアセットアップ。
@@ -88,9 +92,9 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 
 ## 開発文書と記録
 
-- [doc/plan/rebuild.md](doc/plan/rebuild.md): 再構築の計画と進捗（正本）。[doc/adr/](doc/adr/): 設計判断（0001構成、0002外部ツール、0003道具とCI、0004preCICEとOpenFOAM（ESI系）、0005ライセンス、0006サブエージェントの既定・作者メール・Python の許可）。
+- [doc/plan/rebuild.md](doc/plan/rebuild.md): 再構築の計画と進捗（正本）。[doc/adr/](doc/adr/): 設計判断（0001構成、0002外部ツール、0003道具とCI、0004preCICEとOpenFOAM（ESI系）、0005ライセンス、0006サブエージェントの既定・作者メール・Python の許可、0007 MSL 4.1.0、0008 Astro のサイト、0009 ブラウザの入口、0010 Notebook の付録）。
 - [doc/sessions/](doc/sessions/README.md): セッションごとのスライド（`slides.html`）と解説書。[doc/assets/](doc/assets/): そのスライドの共通CSS/JS。
-- [doc/audit/](doc/audit/2026-11-08-ponytail-audit.md): 全体監査。[doc/research/](doc/research/integrations-2026-11-08.md): 調査と出典台帳。[doc/reports/](doc/reports/STATUS.md): 検証報告（日付つきは当時の記録）。
+- [doc/audit/](doc/audit/2026-11-08-ponytail-audit.md): 全体監査と、2026-12-17 の掘り下げ資料・付録の監査（5本）。上流へ知らせる候補は [doc/reports/2026-12-17-upstream-candidates.md](doc/reports/2026-12-17-upstream-candidates.md)。[doc/research/](doc/research/integrations-2026-11-08.md): 調査と出典台帳。[doc/reports/](doc/reports/STATUS.md): 検証報告（日付つきは当時の記録）。
 - [log/work/](log/work/_TEMPLATE.md): 作業記録（1セッション1枚）。[.claude/skills/](.claude/skills/start-session/SKILL.md): `/start-session`・`/finish-session`・`/session-docs`。
 
 ## Gitに含めないもの

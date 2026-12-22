@@ -19,5 +19,6 @@
 ## 結果
 
 - `mise run site:build` で `site/dist` に 75 ページ（36 章・36 演習・目次・用語集・参考文献）ができる。章の中の他章・演習・図解・`data/` の図へのリンクは、サイトの URL に直る。サイトに無いファイル（`src/`・`doc/`・`catalog/` など）へのリンクは、`SITE_REPO_URL` を渡さなければ文字だけになる。
+- 2026-12-23 時点の追記（S171）: 上の 75 ページは S120 の時点の数で、その後に章の外のページが加わった。`mise run site:build` の出力は 158 ページ（75 に、掘り下げ資料 78 = README 1・入口 2・ソルバー 35・最適化 40、付録 4、入口 `/start/browser/` 1 を足した数）。決定は変えていない。
 - Astro 7 の Markdown の既定は Sätteri（Rust 製）で、`remarkPlugins` は動かない。リンクの書き換えと mermaid の変換は、Sätteri の mdast プラグインで書いた（`@astrojs/markdown-satteri` を直接の依存にした）。remark に戻すなら `@astrojs/markdown-remark` を足す。
 - 残ること: ブラウザで Modelica を試す部品、公開先、デザイン、検索・多言語は未着手。

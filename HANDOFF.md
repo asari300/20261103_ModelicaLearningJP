@@ -2,15 +2,15 @@
 
 ## 1. 目的と現在地
 
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、489枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、489枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。章の外に、掘り下げ資料2つ（ソルバー35ページ、最適化40ページ。`book/deep-dive/`）、入口 `book/start/browser.md`、付録 A（`book/appendix/notebooks/` 4ページ）、marimo のノート62本（`src/marimo/`）、Astro のサイト（`site/`、公開しない）がある。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
 
 - 現状: [README](README.md)（構成、始め方、CI、検証済みの範囲）、[STATUS](doc/reports/STATUS.md)（2026-11-08 再構築後の節が先頭）、[ファイル案内](FILES.md)。
-- 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字）、設計判断は [ADR-0001 構成](doc/adr/0001-directory-layout.md)・[ADR-0002 外部ツール](doc/adr/0002-external-integrations.md)・[ADR-0003 道具とCI](doc/adr/0003-toolchain-and-ci.md)。
+- 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字から、2026-12-17 の S169 までの進捗表）、設計判断は [doc/adr/](doc/adr/)（0001 構成、0002 外部ツール、0003 道具とCI、0004 preCICE と OpenFOAM、0005 ライセンス、0006 サブエージェントの既定、0007 MSL 4.1.0、0008 Astro のサイト、0009 ブラウザの入口、0010 Notebook の付録）。
 - 実行結果: [validation](doc/reports/validation.md)（日付つきの報告は当時の記録）。作業ごとの記録は `log/work/`、セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。
 
 ## 2. 採用構成・版
 
-道具の版は `mise.toml` と `mise.lock`（uv・Rust・Julia・Zig・Go・Erlang・Elixir・Gleam）。コアのPythonは `scripts/setup.sh` が作る `.venv`（`scripts/requirements-slides.txt` の固定依存）、任意のFMIは `requirements-fmi.txt`（FMPy 0.3.26 など）、通信の例は Python 3.12 の `.venv-protocols`。章別Markdown→markdown-it-py 3.0.0→共通CSS/JSのHTML。Mermaid 10.9.3 をローカル同梱しオフライン閲覧可能。
+道具の版は `mise.toml` と `mise.lock`（uv・Rust・Julia・Zig・Go・Erlang・Elixir・Gleam・Node）。コアのPythonは `scripts/setup.sh` が作る `.venv`（`scripts/requirements-slides.txt` の固定依存）、任意のFMIは `requirements-fmi.txt`（FMPy 0.3.26 など）、通信の例は Python 3.12 の `.venv-protocols`。ほかの任意の依存は `requirements-{browser,marimo,jupyter,optlibs}.txt`（用途は [README](README.md) の構成の表）。章別Markdown→markdown-it-py 3.0.0→共通CSS/JSのHTML。Mermaid 10.9.3 をローカル同梱しオフライン閲覧可能。
 
 過去（2026-11-08 以前）の実装はユーザー許可の別モデル（gpt-6.1-terra）で、Effort実値は未確認。2026-11-08 の再構築（S001〜S011）は Claude Code のセッションで行った（各セッションの記録は `log/work/`）。
 
@@ -18,7 +18,7 @@
 
 - 正本は `main`。remote（`origin`、GitHub の `asari300/20261103_ModelicaLearningJP`、public）のブランチも `main` だけ（2026-11-08 の夜に、不要だった `origin/main` と `asari300/sailfish` のブランチをユーザーの判断で消した。`git ls-remote --heads origin` で確かめる）。
 - 作業は worktree の `feature/sNNN-<topic>`（`.git-worktree/sNNN-<topic>`）で行い、`main` へは `--no-ff` でマージして push する。手順は [CLAUDE.md](CLAUDE.md) の 1 節、`/start-session`（[SKILL](.claude/skills/start-session/SKILL.md)）と `/finish-session`（[SKILL](.claude/skills/finish-session/SKILL.md)）。ここには重ねて書かない。
-- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、12ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
+- `main` への push で GitHub Actions（[ci.yml](.github/workflows/ci.yml)、15ジョブ）が回る。結果の確かめ方は CLAUDE.md の 3 節。
 - 過去: 2026-11-08 以前の開発は `rebuild/terra` ブランチ（worktree `.git-worktree/rebuild-terra`）で行い、同じ成果を 2026-11-08 に `main` へ送った。`rebuild/terra` は作業履歴で、新しい作業には使わない。
 - 最新の保存コミットは `git rev-parse HEAD`、移行の正確なGit基準は `handoff/manifest.json` の `git_base`。文書自身に自身の最終SHAを埋め込む循環を避ける。
 

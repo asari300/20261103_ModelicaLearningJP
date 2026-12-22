@@ -4,11 +4,11 @@
 - 参照する手本: `~/monorepo/Chaos/20261018_GlobeMode`（CLAUDE.md、`.claude/skills/{start,finish}-session`、`session-docs`、`doc/`・`log/` の構成）
 - この文書は**計画と進捗の正本**。セッションごとに「進捗」の表を更新する。計画を変えたら同じコミットで ADR を足す。
 
-## 0. 到達点（2026-11-08 の S001〜S026、2026-11-19 の S027〜S046、2026-11-26〜12-02 の S047〜S086）
+## 0. 到達点（2026-11-08 の S001〜S026、2026-11-19 の S027〜S046、2026-11-26〜12-02 の S047〜S086、2026-12-02〜17 の S087〜S169）
 
 1 日で、構成の作り直しと、それまで「未実行」だった外部ツールの実行を CI に載せるところまで進んだ。数字と run の ID は「5. 進捗」の表。
 
-- **構成と運用**: `src/<言語>/`・`book/`・`doc/`・`log/`（ADR-0001）、worktree とセッション文書・作業記録（GlobeMode の 3 スキル）、道具は mise（ADR-0003）、CI は GitHub Actions の 13 ジョブ。
+- **構成と運用**: `src/<言語>/`・`book/`・`doc/`・`log/`（ADR-0001）、worktree とセッション文書・作業記録（GlobeMode の 3 スキル）、道具は mise（ADR-0003）、CI は GitHub Actions の 15 ジョブ（2026-12-23 時点。2026-12-02 の時点は 13 ジョブで、S107 が `ibpsa-aixlib`、S120 が `site` を足した）。
 - **CI で実際に動かしているもの**: OpenModelica 1.27.2（8 モデル・Modelica 由来の FMU・Buildings の SimpleHouse）、OpenFOAM Foundation 12（solid-slab・0D との連成・収束）、ESI v2606 と preCICE の OpenFOAM adapter、preCICE と fmiprecice（C 製・Modelica 由来の FMU）、Rumoca、Rust（ESP32 の no_std・FMI）、5 言語（Julia・Zig・Go・Elixir・Gleam）から熱 FMU の呼び出し、スライドの UI。
 - **手元の機械**: OpenFOAM・preCICE は入れていない（ADR-0002・0004）。OpenModelica は `omc` 1.27.2-1 が入っている（2026-11-19 に `dpkg -l` で確認。いつ入ったかは【未確認】）。ライブラリの版が CI と同じとは限らないので、教材の数値と図の根拠には CI の結果だけを使う（[book.md](book.md) の 8 節の判断待ち 1）。
 - **まだ実行していないもの**: 実機・実設備（ESP32、BACnet・KNX の実機）、BOPTEST・Spawn・HIL、OMPython の例、Buildings の年間や他のクラス、preCICE の OpenFOAM adapter の Foundation 系。
@@ -44,6 +44,7 @@
 - **GitHub Actions の障害（2026-12-02T18 時台 UTC）**: run 46936997489・46937736091・46938193666 が遅れた。3 つとも最終的に 13 ジョブすべて成功（S093 が `gh run view` で確認）。
 - **MSL は 4.1.0 に統一（S079・S082・S104）**: CI の `openmodelica`・`buildings` ジョブも手元の omc 1.27.2 も、MSL 4.0.0 の要求に 4.1.0 を読み込んでいた（run 46892562086 のログ）。2026-12-03 の所有者の判断「MSL は 4.1.0 に統一」を受け、S104 が教材の要求（`uses`・`loadModel`・CI のコメント・本文）を 4.1.0 にそろえた。Buildings v12.1.0 の `uses`（4.0.0）と、第三者の宣言・過去の記録は変えない（[ADR-0007](../adr/0007-msl-4-1-0.md)）。言語仕様 3.7 ほかの追随は未決。
 - **数字**: スライドは 36 章 486 枚（S093）、本編の試験（`test_book*.py` 27 件、marimo・文書・リポジトリ・第 2 波・18 章の 9 モジュール 88 件。S093 手元）。run の ID は「5. 進捗」の表を見よ。次は第 4 波（全体の読み直し。S094 が読み取りレビュー）。
+- **2026-12-16〜17 の S119〜S169（章の外の資料。2026-12-23 時点の数、S171 が数え直した）**: 章（36 章）は動かさず、章の外に次を足した。ソルバーの掘り下げ資料（`book/deep-dive/solvers/`、35 ページ）、最適化・スイープ・同定の掘り下げ資料（`book/deep-dive/optimization/`、40 ページ）、インストール無しの入口（`book/start/browser.md`、ADR-0009）、付録 A「Notebook で学ぶ」（`book/appendix/notebooks/`、4 ページ、ADR-0010）。marimo のノートは章 36 本と掘り下げ資料 26 本の 62 本。Astro のサイト（`site/`、ADR-0008。公開しない）。監査報告は `doc/audit/2026-12-17-*.md` の 5 本。`requirements-jupyter.txt`・`requirements-optlibs.txt` を足した。`core` ジョブの `timeout-minutes` は 30（S169）。上の「数字」の行（486 枚・試験の件数）は S093 の時点の記録で、今のスライドは 36 章 489 枚。
 
 ## 1. 現状（S001 で確認）
 
@@ -345,6 +346,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S166 | 完了（`feature/s166-marimo-solver-new-pages`。マージは親） | ソルバーの新しいページの marimo ノートを 6 本足した（`src/marimo/dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py`、8 ページ、共有の部品 `_dd_solver_extra.py`、試験 `tests/test_marimo_dd_solver_extra.py`）。ブラウザで 30 部品を動かして確かめ、既定値は CSV の 143 行と照合した。L1-11 の発散の条件を足した。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S168 | 完了（`feature/s168-notebook-appendix-audit`。マージは親） | S162 の付録 A「Notebook で学ぶ」を、空の venv と空の Julia の depot から手順をなぞって監査した（`doc/audit/2026-12-17-notebook-appendix.md`）。指摘 26 件（高 2・中 10・低 9・残 5。直したのは 21 件）。`rc_heat.onb` が OMNotebook のパーサの規則に合わず（直下の `GroupCell` を 1 つに、入力セルを `GraphCell` に直した）、IJulia の Conda の記述の誤りを直し、試験を 12 → 22 件にした。出典 [884]・[885] を足した。GUI のセルの評価は未実行。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S169 | 完了（`feature/s169-core-timeout-headroom`。マージは親） | `core` ジョブの `timeout-minutes` を 10 分から 30 分にした（最大 9.3 分で余裕 1.1 倍だった。ほかのジョブは 5 倍以上で変えない）。試験は変えていない。伸びの 68% は図のモジュール 44 個の再現性の試験で、次に 2 倍を切るのは core が約 1300 件（見積もり）。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-23 | S171 | 完了（`feature/s171-entry-docs-stale-sweep`。マージは親） | 入口・全体像の文書の古い数字と抜けを実物に合わせた（README・FILES・HANDOFF・STATUS・計画・marimo の README・サイトの README とナビ・スライドの入口。CI 12・13 → 15 ジョブ、ブラウザの試験 7 → 8 件ほか 37 か所。数えた数は [解説書](../sessions/S171-entry-docs-stale-sweep/解説書.md) の 3 節）。`book/index.md` に道筋ごとに章の外へ降りる段の表を足し、`tests/test_entry_docs_counts.py`（core）で文書の数字を実物と照合する。サイトは 158 ページ（`site:check` 15 件 OK）。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-23 | S173 | 完了（`feature/s173-solver-deep-dive-exercises`。マージは親） | ソルバーの L1・L2 に確かめる問いを 60 問（L1 31、L2 29）足した（`book/deep-dive/solvers/exercises/{l1,l2}.md`）。型は `book/deep-dive/README.md` の 1 節で、最適化と L3 も同じ型で書く。解答の数字は `tests/test_solver_exercises.py`（core、6 件）が計算し直して照合する。CI の結果は、マージ後に親が作業記録に書く。 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
