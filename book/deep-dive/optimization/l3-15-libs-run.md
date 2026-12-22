@@ -73,10 +73,10 @@ L1-6 と同じ関数と成功の基準（最良値 0.5 未満）、種 129 + k �
 
 ![Rastrigin 2 変数の成功率と評価の予算。自作と SciPy は近い](../../../data/optimization-libs-run/de_success.svg)
 
-- 差分進化の同じ設定（rand1bin、F 0.5、CR 0.9、個体 20、仕上げなし）は、自作と近い成功率です。予算 200 では 11.5% 対 5.5% で、差 6.0 点は両側の標準誤差を合わせた 2.8 の約 2.2 倍です。予算 500 では +5.5 点、1000 では -2.5 点と向きが逆で、一貫した差とは言えません。原因は確かめていません。候補は、範囲外の扱い（自作は端に切り、SciPy は一様に引き直す [713]）と乱数です。
+- 差分進化の同じ設定（rand1bin、F 0.5、CR 0.9、個体 20、仕上げなし）は、自作と近い成功率です。200 では 11.5% 対 5.5% で、差 6.0 点は標準誤差の約 2.2 倍です。500 と 1000 では +5.5 点・-2.5 点と向きが逆です。範囲外の扱い（自作は端に切り、SciPy は引き直す [713]）は原因ではありません。引き直す変種を足した 1000 試行では、200・500・1000 回で、切る 5.9・54.4・97.2%、引き直す 6.6・55.9・96.7%、差は約 1 標準誤差。200 の差は約 2 標準誤差で残ります。
 - SciPy の既定（best1bin、個体 15×変数、仕上げあり）は、2 変数で 94.5%（約 1950 回）です。同じ設定の予算 1000 の 96.0% より評価が約 2 倍かかり、成功率は上がりません。5 変数では 95%（約 14400 回）で、設定を合わせた 52.5%（約 8500 回）より成功率が高く、評価は約 1.7 倍です。自作の個体 20 は 5 変数で 45% でした。
 - `dual_annealing` は 40 回中 40 回成功で、標準誤差は 0.0 ですが、成功率の 95% 区間の下限は約 91% です（標準誤差は 0 % や 100 % の近くでは幅を過小に示す）。
-- Rastrigin の最小は箱の中心にあります。`shgo` は 19 回で見つけましたが、最小を動かすと 33 回で失敗しました。中心を調べる設計かどうかは確かめていません。この関数だけで算法の良し悪しは言えません。
+- Rastrigin の最小は箱の中心にあります。`shgo` は 19 回で見つけましたが、最小を動かすと 33 回で失敗しました。SciPy は箱の中心を最初の分割に足します [920]。この関数だけで算法の良し悪しは言えません。
 
 ## 感度（Sobol と Morris）
 
@@ -209,9 +209,10 @@ python3 -m unittest tests/test_optimization_libs_run.py   # CSV とページの�
 
 - 確認日: 2026-12-17。結果はこの教材の手元の実行（CSV は `data/optimization-libs-run/`）。
 - [711] [SciPy v1.18.1 `optimize/_optimize.py`](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_optimize.py)（確認日 2026-12-17。Nelder–Mead の初期単体 5%、`xatol`・`fatol` の絶対値。本文を取得）。
-- [713] [SciPy v1.18.1 `optimize/_differentialevolution.py`](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_differentialevolution.py)（確認日 2026-12-17。範囲外の成分を引き直す `_ensure_constraint`。本文を取得）。
+- [713] [SciPy v1.18.1 `optimize/_differentialevolution.py`](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_differentialevolution.py)（確認日 2026-12-23。範囲外の成分を箱全体から引き直す `_ensure_constraint`（1740〜1744 行）。受け入れは「以下」（1556〜1566 行）。本文を取得）。
 - [720] [SALib v1.6.0 `analyze/morris.py`](https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/morris.py)（確認日 2026-12-17。`scaled` の既定。本文を取得）。
+- [920] [SciPy v1.18.1 `optimize/_shgo_lib/_complex.py`](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_shgo_lib/_complex.py)（確認日 2026-12-23。`triangulate` の既定 `centroid=True` と、箱の中心点を足す処理。344〜355 行。本文を取得）。
 - [723] [SALib v1.6.0 `analyze/sobol.py`](https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/sobol.py)（確認日 2026-12-17。`Y = (Y - Y.mean()) / Y.std()`。本文を取得）。
 - [738] [Optuna v5.1.0 `samplers/_gp/sampler.py`](https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_gp/sampler.py)（確認日 2026-12-17。`torch` が要る。本文を取得）。
 - [739] [Optuna v5.1.0 `samplers/_qmc.py`](https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_qmc.py)（確認日 2026-12-17。`scramble` の既定と、種が使われる条件。本文を取得）。
-- 【未確認】SciPy の差分進化が自作より 200 評価で成功率が高い原因。`shgo` が中心を先に調べるか。ライブラリの版が変わったときの結果。Python・numpy の版が変わったときの乱数の列（種ごとの値は、この版の記録）。GPU・並列・Windows・macOS。
+- 【未確認】SciPy の差分進化が 200 評価で自作より成功率が高い残りの原因（範囲外の扱いは違った。`data/unknowns-2026-12/de_resample.csv`）。`shgo` が最小を動かすと失敗した原因（SciPy は入れていない。ソースを読んだだけ）。ライブラリの版が変わったときの結果。Python・numpy の版が変わったときの乱数の列（種ごとの値は、この版の記録）。GPU・並列・Windows・macOS。

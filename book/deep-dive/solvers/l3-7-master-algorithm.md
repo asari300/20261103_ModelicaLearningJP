@@ -33,7 +33,7 @@ FMI 2.0.5 の 4.1 は、マスター（FMU をつなぐ側）が通信点で出�
 | 250 | 64 | 0.01887 | 0.02586 | 0.0009259 | 0.0009201 | 9.798e-5 |
 | 傾き（500 s と 250 s） | | 1.00 | 1.00 | 1.98 | 1.97 | 2.00 |
 
-保持は 1 次、外挿と補間は 2 次です。FMI は入力の微分を渡す `fmi2SetRealInputDerivatives` と、出力の微分を読む `fmi2GetRealOutputDerivatives` を用意し、能力は `canInterpolateInputs`・`maxOutputDerivativeOrder` が示します [368]、[132]。L3-5 の表では、書き出した FMU は `true` と 1、C 製は false と 0 です。微分が効くかは【未確認】です。preCICE の時間補間は、serial-explicit では 2 番目の参加者だけ（表の「外挿と補間」の形）、parallel-explicit では使えません [544]。
+保持は 1 次、外挿と補間は 2 次です。FMI は入力の微分を渡す `fmi2SetRealInputDerivatives` と、出力の微分を読む `fmi2GetRealOutputDerivatives` を用意し、能力は `canInterpolateInputs`・`maxOutputDerivativeOrder` が示します [368]、[132]。L3-5 の表で、書き出した FMU は `true` と 1、C 製は false と 0 です。ソースでは `fmi2DoStep` が入力を 1 階微分で外挿します [927]。preCICE の時間補間は、serial-explicit では 2 番目の参加者だけ（表の「外挿と補間」の形）、parallel-explicit では使えません [544]。
 
 ## 陽的連成が発散する境目
 
@@ -134,4 +134,5 @@ python3 -m unittest tests/test_solver_cosim.py
 - [545] [FMPy v0.3.26 src/fmpy/ssp/simulation.py](https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/ssp/simulation.py)（確認日 2026-12-17。`simulate_ssp` の固定刻みの手順（全部品に doStep、そのあとで接続の値を移す）。本文を取得）。
 - [546] [OMSimulator 文書（master）: OMSimulator（コマンドラインのフラグ）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulator.html)（確認日 2026-12-17。`--algLoopSolver`（fixedpoint・kinsol、既定 kinsol）、`--master`、`--maxLoopIteration`。版は v3.0.0.post258-g26336ef の開発版。本文を取得）。
 - [547] [OMSimulator 文書（master）: OMSimulatorLib（API）](https://openmodelica.org/doc/OMSimulator/master/OMSimulator/UsersGuide/html/OMSimulatorLib.html)（確認日 2026-12-17。`oms_system_wc` と `oms_system_sc` の許容誤差の使い方（弱結合は可変刻みのマスター、強結合は CVODE）。本文を取得）。
-- 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。FMI 2.0.5 の節番号は原文の見出しの並びから数えた。書き出した FMU が入力の微分を使うか。FMPy の `simulate_ssp` と OMSimulator の弱結合のマスターの実行結果。
+- [927] [OpenModelica v1.27.2 `fmu2_model_interface.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c)（確認日 2026-12-23。`fmi2SetRealInputDerivatives`（2149〜2183 行）が 1 階の微分を `input_real_derivative` に保存し（2 階以上は `fmi2Error`）、`fmi2DoStep` の 2300 行・2376 行が `入力 + 微分 × dt` を入力に設定する。本文を取得）。
+- 【未確認】総説の ACM 版（51(3)、2018）の本文（読んだのは arXiv 版の PDF）。FMI 2.0.5 の節番号は原文の見出しの並びから数えた。書き出した FMU に入力の微分を渡して動かした結果（ソースの読みだけ。FMU は未実行）。FMPy の `simulate_ssp` と OMSimulator の弱結合のマスターの実行結果。

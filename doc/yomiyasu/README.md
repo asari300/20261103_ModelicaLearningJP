@@ -81,3 +81,4 @@
 | [S160-optimization-extra-b](2026-12-17-S160-optimization-extra-b.md) | `book/deep-dive/optimization/` の新しい 6 ページ（L2-12・L2-13・L1-14・L1-15・L3-10・L3-11） | 短い主題のあとの読点 39 か所を外し、抽象比喩 1 か所を直した（意味・数字は同じ） |
 | [S165-optimization-new-pages-audit](2026-12-17-S165-optimization-new-pages-audit.md) | この監査が足した・書き換えた文（`book/deep-dive/optimization/` の 15 ページと用語集） | この監査が書いた文の短い主題のあとの読点 6 か所を外した（意味・数字は同じ） |
 | [S168-notebook-appendix-audit](2026-12-17-S168-notebook-appendix-audit.md) | この監査が足した・書き換えた文（`book/appendix/notebooks/` の 4 ページ） | lint の info 9 件はすべて残した（読点は条件の区切り。差し替え 0 件） |
+| [S172-resolve-unknowns-outside-chapters](2026-12-23-S172-resolve-unknowns-outside-chapters.md) | この作業が足した・書き換えた文（`book/deep-dive/` の 13 ページと付録 A・入口の 2 ページ） | lint は error 0・warn 3（「版」）で、差し替え 0 件 |

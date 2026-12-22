@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 328 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 337 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 38 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 574 | 27 |
+| 合計 | | 583 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 572 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 581 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -800,3 +800,18 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 - 空き番号（欠番。本文では使われていない）: この節に振った範囲 [857]〜[859] と [903]〜[919] のうち、[857] だけを使った。
 
 [857] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/ida_solver.c — OpenModelica v1.27.2 `ida_solver.c`（GitHub。イベントの後の再初期化が前進感度を 0 にして IDASensReInit を呼ぶ。掘り下げ最適化 L1-15） 〔一部、2026-12-17〕
+
+### 掘り下げ資料で足した出典（章の外の【未確認】の解消、S172）
+
+`book/deep-dive/solvers/`・`book/deep-dive/optimization/`・`book/appendix/notebooks/`・`book/start/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。すべて `curl -sL` で原文を取得して読んだ（`本文`）。2026-12-23 の確認。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [920]〜[949] のうち、[922]・[923]・[928]・[932]〜[949]。
+
+[920] https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_shgo_lib/_complex.py — SciPy v1.18.1 `_shgo_lib/_complex.py`（shgo の単体複体。344〜355 行で重心を足す。掘り下げ最適化 L3-15） 〔本文、2026-12-23〕
+[921] https://raw.githubusercontent.com/SciML/OrdinaryDiffEq.jl/325eb20e932902b0e9e88e719704d1fcd0feb303/lib/OrdinaryDiffEqRosenbrockTableaus/src/rosenbrock_tableaus.jl — OrdinaryDiffEq.jl の `rosenbrock_tableaus.jl`（コミット 325eb20e。ROS2 の係数、621〜633 行。掘り下げ L2-8・L2-11） 〔本文、2026-12-23〕
+[924] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/omcinteractiveenvironment.cpp — OpenModelica v1.27.2 `omcinteractiveenvironment.cpp`（OMNotebook が omc を同じプロセスに組み込んで呼ぶ。付録 A の OMNotebook） 〔本文、2026-12-23〕
+[925] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/graphcell.cpp — OpenModelica v1.27.2 `graphcell.cpp`（グラフのセルが OMPlot の `PlotWindow` を使う。付録 A の OMNotebook） 〔本文、2026-12-23〕
+[926] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c — OpenModelica v1.27.2 `simulation_options.c`（`gbode` の方法の名前 `GB_METHOD_NAME`。掘り下げ L2-8・L2-11） 〔本文、2026-12-23〕
+[927] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c — OpenModelica v1.27.2 `fmu2_model_interface.c`（`fmi2SetRealInputDerivatives`・`fmi2DoStep` の入力の外挿。掘り下げ L3-7） 〔本文、2026-12-23〕
+[929] https://playground.openmodelica.org/README.html — Playground のルートの README（版ごとのディレクトリ、zip の自己ホスト。利用条件・保存期間の記述なし。入口 browser） 〔本文、2026-12-23〕
+[930] https://playground.openmodelica.org/latest/simulator/index.html — Playground の Simulator のソース（latest。`?config=` のコメント。入口 browser） 〔本文、2026-12-23〕
+[931] https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca/src/cli.rs — Rumoca v0.10.4 `cli.rs`（`--dt` は出力間隔、484 行。掘り下げ L3-4 Rumoca） 〔本文、2026-12-23〕

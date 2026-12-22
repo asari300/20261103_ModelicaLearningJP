@@ -10,7 +10,7 @@
 
 ## このページの使い方
 
-このページは、L2-1〜L2-7 と L3-1〜L3-5 の記述と数字を、方法を行にして並べ直したものです。新しい実験も、新しい主張もありません。表の最後の列に、根拠の区分を書きました。「実」はこの教材で動かした実験・計算（手元）、「公」は公式の文書の記述、「未」はこの教材で実装も実行もしていない方法で、出典の記述だけを引いたものです。「未」の行は、動かして確かめたものではありません。確かめていないことは【未確認】、動かしていない項目は「測定なし」「未扱い」と書きます。優劣は断定しません。
+このページは、L2-1〜L2-7 と L3-1〜L3-5 の記述と数字を、方法を行にして並べ直したものです。新しい主張はありません。Radau IIA・Rosenbrock の行は L2-11 の実行で、`gbode` の名前は 1.27.2 のソースと手元の実行 [926] で埋めました。表の最後の列に、根拠の区分を書きました。「実」はこの教材で動かした実験・計算（手元）、「公」は公式の文書の記述、「未」はこの教材で実装も実行もしていない方法で、出典の記述だけを引いたものです。「未」の行は、動かして確かめたものではありません。確かめていないことは【未確認】、動かしていない項目は「測定なし」「未扱い」と書きます。優劣は断定しません。
 
 ## 特性表 1: 形と安定領域
 
@@ -23,8 +23,8 @@
 | 台形則 | 陰 | 2 段 | 2 | 固定（自作） | 限界なし | A 安定、L 安定でない | 実 |
 | BDF 1〜6 | 陰 | 多段 | k | 可変次数・可変刻み（DASSL・CVODE）。自作は固定 | 限界なし（k = 1、2） | 1・2 次は A 安定。3〜6 次は A(α) で、角は 86.03 度から 17.84 度。7 次は零安定でない [363] | 実・公 |
 | Adams（AB・AM） | AB は陽、AM は陰 | 多段 | 1〜4（CVODE は 1〜12） | CVODE は可変 | AB1〜4 は -2.0000、-1.0000、-0.5455、-0.3000。AM3 は -6.0000、AM4 は -3.0000 | AM1・AM2 は後退 Euler・台形則と同じ | 実・公 |
-| Radau IIA | 陰 | 陰的 RK | 5（SciPy）[309] | 可変（SciPy） | 未確認 | A・B・L 安定（Julia の文書）[471] | 未 |
-| Rosenbrock の類 | 文書に分類なし。【未確認】 | 未確認 | 2/3 次、5 次（Julia の Rosenbrock23・Rodas5P） | 可変（MapleSim [464]・Simulink [466]） | 未確認 | L 安定（Rosenbrock23）、A 安定（Rodas5P）。Julia の文書 [471] | 未 |
+| Radau IIA | 陰 | 陰的 RK（自作は 2・3 段、L2-11） | 3・5（SciPy は 5 [309]） | 固定（自作）、可変（SciPy） | 限界なし | A・B・L 安定（Julia の文書）[471]。自作は R(-1e6) がほぼ 0（L2-11） | 実・公 |
+| Rosenbrock の類 | 線形陰的（Newton 反復なし。L2-11） | 自作は ROS2 の 2 段 | 2（ROS2）。Julia は 2/3 次、5 次（Rosenbrock23・Rodas5P） | 固定（自作）、可変（MapleSim [464]・Simulink [466]） | 限界なし（ROS2 は虚軸でも R の絶対値が 1 以下） | ROS2 は L 安定（R(-1e6) = 8.3e-7、L2-11）。Julia は Rosenbrock23 を L 安定、Rodas5P を A 安定と書く [471] | 実・公 |
 | DASSL・IDA | 陰 | 多段 | 1〜5 | 可変次数・可変刻み | BDF に同じ | BDF に同じ | 実・公 |
 
 陽的な Euler・RK4・Dormand–Prince は、次数を上げても、負の実軸の限界が 2.0000、2.7853、3.3066 としか伸びません。陽的 RK の安定関数は多項式で、A 安定にはなれないからです [328]。陰的な後退 Euler と台形則は、倍率が左半平面の全体で 1 以下の A 安定です。`z` が -1000 のときの倍率は、後退 Euler が 0.000999 で L 安定、台形則が 0.996 で、速い成分がほとんど消えません。BDF は 1・2 次が A 安定で、3〜6 次は A(α) 安定です [363]。AB 法の実軸の限界は、次数を上げると 2.0000 から 0.3000 に縮みます [364]。
@@ -40,8 +40,8 @@
 | 台形則 | 後退 Euler と同じく 1 歩ごとに方程式を解く | 倍率 0.996 で、速い成分が消えにくい | Simulink の ode23t は index 1 の DAE [403] | 測定なし | 未扱い | 実・公 |
 | BDF 1〜6 | Newton 反復（ヤコビアンと LU）。n = 100 の BDF2 は f 24 回、LU 2 回 | CVODE は BDF を剛性向きと書く [361] | 高 index への収束は【未確認】 | 測定なし（自作の BDF） | 未扱い | 実・公 |
 | Adams（AB・AM） | AM は陰、AB は陽 | CVODE は Adams を非剛性向きと書く [361] | 測定なし | 測定なし | 未扱い | 公 |
-| Radau IIA | 【未確認】 | SciPy は剛い問題に挙げる [309] | 【未確認】 | 未実行 | 未扱い | 未 |
-| Rosenbrock の類 | 【未確認】 | MapleSim は stiff の DAE ソルバーと書く [464] | Julia は Rodas5P が DAE を扱えると書く [471] | 未実行 | 未扱い | 未 |
+| Radau IIA | Newton 反復は最悪 26・23 回（2・3 段）、ヤコビアンと LU は 1 歩に 1 回（L2-11） | 自作は 1e-8 で 2 段、1e-10 で 3 段が最安（L2-11）。SciPy は剛い問題に挙げる [309] | 【未確認】（L2-11 は ODE だけ） | 測定なし | 未扱い | 実・公 |
+| Rosenbrock の類 | ヤコビアン 1・LU 1・解 2・f 2。反復なし（L2-11） | 自作の ROS2 は緩い目標（1e-4・1e-6）で最安（L2-11）。MapleSim は stiff の DAE ソルバーと書く [464] | Julia は Rodas5P が DAE を扱えると書く [471] | 測定なし | 未扱い | 実・公 |
 | DASSL・IDA | omc の dassl は f 90 回（RC）、202 回（Stiff2）、2329 回（RoomControl）。線形ソルバーは dassl が密、IDA は既定が疎 | omc の dassl は Stiff2 で 160 歩、最大誤差 1.899e-06 | 残差形 F(t, y, y') = 0。IDA の整合な初期値は index 1 の系が対象 [360] | omc の dassl は切替 127 回で最大誤差 0.0122 K。`-noRootFinding` で 0.03754 K | 未扱い | 実・公 |
 
 1 刻みの費用は、陽的な方法では `f` の評価回数で数えます。陰的な方法は、そこに Newton 法の反復ごとのヤコビアンと LU 分解が加わります。ただし、陰的だから高い、陽的だから安い、とは言えません。n = 100 の熱伝導の鎖（L2-5）では、演算の合計が RK4 で 1040400、後退 Euler は密行列で 1880900、三重対角で 131306 でした。剛い系で陽的な方法の刻みを縛るのは安定性で、陰的な方法は安定性では縛られませんでした（L1-5）。イベントでは、固定刻みの RK4 は、切替が歩の中にあると 4 次の利点が消え、歩を切ると戻ります（L1-7）。BDF の `dassl` は、根探索を止めると歩数が 2021 から 3277 に増え、最大誤差が 0.0122 K から 0.03754 K になりました（L3-1）。DAE と BDF 以外の陰的な方法の相性、密出力は、この教材ではほとんど測っていません。表の「測定なし」「未扱い」がその箇所です。
@@ -57,8 +57,8 @@
 | 台形則 | L2-1、L2-3 | [328]、[403] | 可変刻みは未実装 |
 | BDF 1〜6 | L2-4、L2-5 | [363]、[359]、[361] | 次数と刻みの自動選択は未実装 |
 | Adams | L2-4 | [364]、[359]、[361] | 自作の積分器はなし |
-| Radau IIA | L3-2、L3-3 | [309]、[471] | 未実装・未実行 |
-| Rosenbrock の類 | L3-2、L3-3 | [464]、[466]、[471] | 未実装・未実行 |
+| Radau IIA | L2-11、L3-2、L3-3 | [309]、[471]、[926] | SciPy・Julia は未実行 |
+| Rosenbrock の類 | L2-11、L3-2、L3-3 | [464]、[466]、[471]、[921] | 自作は ROS2 だけ。可変刻みは未実装。Julia は未実行 |
 | DASSL・IDA | L2-4、L3-1、L3-3 | [311]、[360]、[323]、[359] | 実行は omc の dassl・ida だけ |
 
 ## 同じ方法の名前
@@ -68,14 +68,14 @@ OpenModelica の `-s` は、BDF の `dassl`・`ida`・`cvode`、汎用の RK の
 | 方法 | OpenModelica の `-s` | Rumoca | FMU の中・取り込み側 | ほかのツール | ライブラリ |
 | --- | --- | --- | --- | --- | --- |
 | 前進 Euler | `euler` [323] | v0.10.4 では選べない | OpenModelica の CS の既定 [372]、FMPy の `Euler` [377] | Wolfram の Explicit Euler [461]、MapleSim の Euler [464]、Simulink の ode1 [407] | なし |
-| RK4 | `rungekutta`（非推奨）[323] | v0.11.x の `fixedstep` が古典的 4 次（未実行）[448] | なし | Wolfram の RK4 [461]、MapleSim の RK4 [464]、Simulink の ode4 [407] | なし |
-| Dormand–Prince 5(4) | `gbode` との対応は【未確認】 | `rk-like` [446] | なし | Simulink の ode45 [466]、ode5 [407] | SciPy の `RK45` [309] |
+| RK4 | `rungekutta`（非推奨）[323]。`gbode` にも `rungekutta`・`heun` がある [926] | v0.11.x の `fixedstep` が古典的 4 次（未実行）[448] | なし | Wolfram の RK4 [461]、MapleSim の RK4 [464]、Simulink の ode4 [407] | なし |
+| Dormand–Prince 5(4) | `gbode` の `dopri45`（実行: Stiff2 で 1557 歩、最大誤差 2.145e-06）[926] | `rk-like` [446] | なし | Simulink の ode45 [466]、ode5 [407] | SciPy の `RK45` [309] |
 | 後退 Euler | `symSolver`（`--symSolver=impEuler`、非推奨）[323] | `velimplicit`（線形陰的 Euler）[352] | なし | MapleSim の Implicit Euler [464]、Simulink の ode1be [407] | なし |
-| 台形則 | 1.22 の手引きに `trapezoid`。1.27.2 にはない [376] | なし | なし | Simulink の ode23t [466]、ngspice（既定）[553] | なし |
+| 台形則 | `-s=trapezoid` は 1.27.2 にない [376]。`gbode` の `trapezoid` はある [926] | なし | なし | Simulink の ode23t [466]、ngspice（既定）[553] | なし |
 | BDF | `dassl`・`ida`・`cvode` [323] | `bdf`（diffsol）[442] | OpenModelica の CVODE の FMU、FMPy の `CVode` [377] | Wolfram の DASSL・CVODES [461]、Modelon の CVode [463]、Simulink の ode15s [466] | SciPy の `BDF` [309]、SUNDIALS の CVODE [359] |
 | Adams | `cvode`（旗と逆に選ばれた。L3-1） | なし | なし | Simulink の ode113 [466] | CVODE の Adams–Moulton [359]、SciPy の `LSODA` [309]、ODEPACK [473] |
-| Radau IIA | なし | なし | なし | Modelon の Radau5ODE（名前のみ）[463] | SciPy の `Radau` [309]、Julia の `radau` [471] |
-| Rosenbrock の類 | なし | なし | なし | MapleSim の Rosenbrock [464]、Simulink の ode23s [466]、Modelon の RodasODE（名前のみ）[463] | Julia の Rosenbrock23・Rodas5P [471] |
+| Radau IIA | `gbode` の `radauIIA2`〜`7`（L2-11）[926] | なし | なし | Modelon の Radau5ODE（名前のみ）[463] | SciPy の `Radau` [309]、Julia の `radau` [471] |
+| Rosenbrock の類 | なし（`-gbm` に名前がない）[926] | なし | なし | MapleSim の Rosenbrock [464]、Simulink の ode23s [466]、Modelon の RodasODE（名前のみ）[463] | Julia の Rosenbrock23・Rodas5P [471] |
 | DASSL・IDA | `dassl`（既定）・`ida` [323] | なし | なし | Dymola の DASSL（公式の例で既定）[477]、Wolfram の DASSL [461] | netlib の DDASSL [311]・DASKR [474]、SUNDIALS の IDA [360] |
 
 ## 同じ問題を方法ごとに解いた数字
@@ -165,7 +165,7 @@ python3 -m unittest tests/test_solver_summary.py
 
 - 「横並びの表の最大誤差の列を縦に比べれば、方法の優劣が分かる」: 条件の列が違います。確認: 許容誤差・刻み・出力点を揃えて、同じ道具で測り直します。
 - 「名前が同じなら同じ実装」: 許容誤差の既定も実装も文書ごとに違います（L3-2）。確認: 手元の版の手引きを読みます。
-- 「区分が『未』の行も、この教材で確かめた」: Radau IIA と Rosenbrock の類は、出典の記述を並べただけで、未実装・未実行です。
+- 「Radau IIA・Rosenbrock の行は、SciPy や Julia を動かして確かめた」: 自作（L2-11）と omc の `gbode` の実行です。SciPy・Julia は未実行です。
 - 「A 安定なら、剛い系の速い成分が消える」: 台形則は A 安定でも、`z = -1000` の倍率が 0.996 で消えません。L 安定が要ります。
 
 ## もっと深く
@@ -202,10 +202,12 @@ python3 -m unittest tests/test_solver_summary.py
 - [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-17。Wolfram の方法の一覧）
 - [463] [Modelon Impact: Dynamic settings](https://help.modelon.com/latest/articles/how_to_dynamic_settings/)（確認日 2026-12-17。Modelon の方法の一覧（名前のみ））
 - [464] [MapleSim: Simulation Settings](https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings)（確認日 2026-12-17。MapleSim の方法の一覧）
+- [926] [OpenModelica v1.27.2 `simulation_options.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c)（確認日 2026-12-23。`GB_METHOD_NAME`（1062〜1113 行）の名前。`dopri45`・`heun`・`rungekutta`・`trapezoid`・`radauIIA2〜7`・`esdirk*` があり、Rosenbrock・IMEX はない。実行は `data/unknowns-2026-12/gbode_methods.csv`。本文を取得）。
+- [921] [OrdinaryDiffEq.jl `rosenbrock_tableaus.jl`（コミット 325eb20e）](https://raw.githubusercontent.com/SciML/OrdinaryDiffEq.jl/325eb20e932902b0e9e88e719704d1fcd0feb303/lib/OrdinaryDiffEqRosenbrockTableaus/src/rosenbrock_tableaus.jl)（確認日 2026-12-23。ROS2 の係数が自作と一致。L2-11 の出典と同じ。本文を取得）。
 - [466] [Simulink: Solver Pane](https://www.mathworks.com/help/simulink/gui/solver.html)（確認日 2026-12-17。Simulink の Solver Pane（ode23s・ode23t・ode15s・ode113・ode45））
 - [471] [DifferentialEquations.jl: ODE Solvers](https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/)（確認日 2026-12-17。Julia の方法の一覧（Radau・Rosenbrock の安定性の語））
 - [473] [LLNL: ODEPACK](https://computing.llnl.gov/projects/odepack)（確認日 2026-12-17。ODEPACK の Adams と BDF）
 - [474] [netlib: ode/ の目録](https://www.netlib.org/ode/)（確認日 2026-12-17。netlib の目録（DASKR））
 - [477] [Dymola: Analyzing numeric integration](https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-analyzing-numeric-integration.pdf)（確認日 2026-12-17。Dymola の例で DASSL が既定（一部））
 - [553] [Ngspice User’s Manual](https://ngspice.sourceforge.io/docs/ngspice-manual.pdf)（確認日 2026-12-17。ngspice の台形則（一部））
-- 【未確認】Radau IIA・Rosenbrock の類の 1 刻みの費用と DAE の扱い、`gbode` と個別の RK の名前の対応、`dassl` の元のコード（DASPK2.0 と DDASKR の関係）、BDF の高 index への収束。商用ツールは未実行。
+- 【未確認】Radau IIA の DAE の扱い、Rosenbrock の類の ROS2 以外（自作なし）、`dassl` の元のコード（DASPK2.0 と DDASKR の関係）、BDF の高 index への収束。商用ツールは未実行。

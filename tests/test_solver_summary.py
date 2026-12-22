@@ -204,7 +204,7 @@ class Links(unittest.TestCase):
             for n, url in re.findall(r'^- \[(\d+)\] \[[^\]]+\]\((\S+?)\)（確認日', sources, re.M):
                 self.assertEqual(refs[int(n)], url)
             self.assertEqual({int(n) for n in re.findall(r'^- \[(\d+)\]', sources, re.M)}, used)
-            self.assertTrue(all(n < 700 for n in used), 'この 2 ページは新しい出典を足さない')
+            self.assertTrue(all(n < 700 or 920 <= n <= 949 for n in used), 'この 2 ページは、S172 の 920〜949 のほかは新しい出典を足さない')
 
     def test_index_lists_both_pages_and_no_page_is_left_in_preparation(self):
         self.assertIn('| L1-8 | [ソルバーの選び方（早見）](l1-8-choosing.md)', INDEX)
