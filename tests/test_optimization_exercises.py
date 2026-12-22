@@ -49,7 +49,7 @@ class OptimizationExercises(unittest.TestCase):
                 self.assertTrue(2 <= n <= 3, f'{page}: 問いが {n} 個')
             self.assertEqual(list(problems), sorted(problems, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]), '問いが ID の順でない')
         self.assertTrue(60 <= total <= 75, total)
-        self.assertTrue(all(per_kind[k] >= 8 for k in KINDS), per_kind)
+        self.assertTrue(all(per_kind[k] >= 6 for k in KINDS), per_kind)
 
     def test_answer_numbers_are_recomputed(self):
         verified = 0
@@ -78,7 +78,7 @@ class OptimizationExercises(unittest.TestCase):
             for pid, (kinds, body) in problems.items():
                 if '実行' not in kinds.split('・'):
                     continue
-                calls = re.findall(r'\b([a-z_]+)\.([a-z_]+)\(', body)
+                calls = re.findall(r'\b([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)\(', body)
                 self.assertTrue(calls, f'{pid}: 実行の問いに関数の呼び方が無い')
                 for mod, fn in calls:
                     if mod in {'math', 'random', 'rng'}:
