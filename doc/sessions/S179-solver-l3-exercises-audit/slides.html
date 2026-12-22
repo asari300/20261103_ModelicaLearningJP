@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S179 L3 の確かめる問いの監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S179 L3 の確かめる問いの監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S179 · 2026-12-23 · 監査</span>
+  <h1>ソルバー L3 の確かめる問い 31 問を、書き手とは別の読み手が解き直した</h1>
+  <p class="lead">解答の数字は全部合っていた。誤りは「誤り」の問いの条件と、答が 1 つに決まらない問いにあった</p>
+  <div class="big">数字の誤りは <b>0 件</b>、中の指摘が <b>4 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>解答を見る前に 31 問を解き、理由の説明に反例を探した</li>
+    <li>omc 1.27.2 で任意の実行 2 件を回し、記録の CSV と全桁一致を確かめた</li>
+    <li>試験が弱められていないかを読み、「各種類 5 問以上」を戻した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>中の 4 件</h1>
+  <table>
+    <tr><th>問い</th><th>誤り</th><th>再現</th></tr>
+    <tr><td>L3-4-3</td><td>「切替の多い問題で必ず最も正確」を、切替のないモデルで反証した</td><td>切替の多い RoomControl では velimplicit が最小</td></tr>
+    <tr><td>L3-5-2</td><td>ME か CS かが無く、答が一意でない</td><td>ME なら 1e-10 で 1.676e-07 K</td></tr>
+    <tr><td>L3-9-1</td><td>「刻みを縮めれば合う」を誤りとしたが一部は当たる</td><td>RK4 は 124 回から 127 回</td></tr>
+    <tr><td>L3-7-3</td><td>外挿に必要な FMU の能力を書かない</td><td>C 製は <code>canInterpolateInputs</code> が false</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>誤りの在りか</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="数字は試験が守り、問いの条件と言い切りは監査が確かめる">
+    <rect class="svg-box" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">解答の数字</text>
+    <line class="svg-line" x1="240" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box-accent" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">条件と言い切り</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 tests/test_solver_exercises_l3.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">指摘（中 4、低 8、未再現 1）</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">試験 OK（約 1 秒）</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
