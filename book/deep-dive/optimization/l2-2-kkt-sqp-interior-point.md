@@ -113,7 +113,7 @@ L3-4 の 1 状態の部屋（96 区間、各区間の暖房 `q` を 0〜6 kW）�
 
 ### Ipopt の実行と合わせる
 
-L3-4 の omc の実行（Ipopt、`optimizerNP=1`）は、反復 12 回、目的関数 14.3191 でした。自作の `J` と小数 4 桁まで同じです。omc の `q` は 0〜8.00 h の 32 区間が 6.0000001 で、有効な制約 32 とも合います。6 を超えているのは、Ipopt が実行前に境界をわずかに広げる設定（`bound_relax_factor`、既定 1e-8）のためと見られます。文書に設定はありますが [531]、切って確かめてはいません【未確認】。反復は 12 回と 69 回で違いますが、数え方が違います。自作は `μ` を 1/10 ずつ下げて各段で中心に戻す素朴な形で、Ipopt の `μ` の更新は既定が monotone（Fiacco–McCormick の方式）と文書にあります [531]。Ipopt の実装は読んでおらず（[504] は書誌のみ）、差の理由は調べていません。
+L3-4 の omc の実行（Ipopt、`optimizerNP=1`）は、反復 12 回、目的関数 14.3191 でした。自作の `J` と小数 4 桁まで同じです。omc の `q` は 0〜8.00 h の 32 区間が 6.0000001 で、有効な制約 32 とも合います。6 を超えているのは、Ipopt が実行前に境界をわずかに広げる設定（`bound_relax_factor`、既定 1e-8）のためです [531]。`ipopt.opt` で 0 にして解き直すと、超えは 1e-11 未満でした（手元の omc）。反復は 12 回と 69 回で、数え方が違います。自作は `μ` を 1/10 ずつ下げて各段で中心に戻す素朴な形で、Ipopt の `μ` の更新は既定が monotone（Fiacco–McCormick の方式）と文書にあります [531]。Ipopt の実装は読んでおらず（[504] は書誌のみ）、差の理由は調べていません。
 
 ## 使い分けと、名前だけの方法
 
@@ -154,7 +154,7 @@ python3 -m unittest tests/test_optimization_experiments_l2.py
 - [528] [Fiacco・McCormick（1968; SIAM 版 1990）Nonlinear Programming: Sequential Unconstrained Minimization Techniques](https://doi.org/10.1137/1.9781611971316)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。障壁法の出どころ）。
 - [529] [Hestenes（1969）Multiplier and gradient methods（Journal of Optimization Theory and Applications 4）](https://doi.org/10.1007/BF00927673)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。乗数法（拡大ラグランジュ法）の出どころの 1 つ）。
 - [530] [Boggs・Tolle（1995）Sequential Quadratic Programming（Acta Numerica 4）](https://doi.org/10.1017/S0962492900002518)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。SQP の概説）。
-- [531] [Ipopt 文書: Ipopt Options](https://coin-or.github.io/Ipopt/OPTIONS.html)（確認日 2026-12-16。`bound_relax_factor`（既定 1e-8、実行前に境界を緩める）、`mu_strategy`（既定 monotone、Fiacco–McCormick）。文書は 3.14.20、L3-4 の omc の同梱は 3.14.19。本文を取得）。
+- [531] [Ipopt 文書: Ipopt Options](https://coin-or.github.io/Ipopt/OPTIONS.html)（確認日 2026-12-16。`bound_relax_factor`（既定 1e-8、実行前に境界を緩める）、`mu_strategy`（既定 monotone、Fiacco–McCormick）。文書は 3.14.20、L3-4 の omc の同梱は 3.14.19。本文を取得。2026-12-23 に omc 1.27.2 で `bound_relax_factor 0` を `ipopt.opt` に書いて実行: `q` の上限超え 5.9991e-08 → -9.2e-12、自由区間の自作との差 1.0e-06 → 8.2e-08。`data/unknowns-2026-12/ipopt_relax.csv`）。
 - [532] [Fletcher・Leyffer（2002）Nonlinear programming without a penalty function（Mathematical Programming 91）](https://doi.org/10.1007/s101070100244)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。フィルタ法の名前の出どころ）。
 - [533] [Gill・Murray・Saunders（2005）SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization（SIAM Review 47）](https://doi.org/10.1137/S0036144504446096)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。名前だけ）。
-- 【未確認】[341]・[526]〜[530] の本文（KKT の前提条件、感度、`m μ` の式）。`bound_relax_factor` で 6.0000001 になること（設定を切った実行はしていない）。Ipopt の `μ` の更新と反復の数え方（実装は読んでいない）。非凸の問題での振る舞い。
+- 【未確認】[341]・[526]〜[530] の本文（KKT の前提条件、感度、`m μ` の式）。Ipopt の `μ` の更新と反復の数え方（実装は読んでいない）。非凸の問題での振る舞い。

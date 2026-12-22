@@ -52,7 +52,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 
 注釈の効き方は手引きと合いました。`experiment(Tolerance=1e-8)` は、直接の CLI の実行で出力を変えませんでした。手引きは `Tolerance` と `Interval` を scenario とブラウザの実行用と書きます [351]。`experiment(Solver="rk-like")` と `StopTime` は効きました（`--solver rk-like` と同じ出力、`--t-end` なしで t = 5 まで）。`support-status.md` の「直接の CLI は StopTime を無視する」は、この版の実行と合いません。同じ手引きの `cli.md` が「`StopTime` が既定」と書いており、文書の中で食い違っています [441]。
 
-`--dt` は出力間隔でした。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大誤差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。
+`--dt` は出力間隔でした（ソース [931]）。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大誤差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。
 
 | 出力間隔 `--dt` | 0.1 | 0.01 | 0.001 | 指定なし |
 | --- | --- | --- | --- | --- |
@@ -138,6 +138,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 - 確認日: 2026-12-16。Rumoca v0.10.4 の実行体は手元で実行（2026-12-16）。
 - [351] [Rumoca docs: Solvers and Accuracy（`solvers.md`）](https://raw.githubusercontent.com/CogniPilot/rumoca/main/docs/user-guide/src/simulation/solvers.md)（確認日 2026-12-16。選べる名前、許容誤差と注釈、`--dt`。v0.10.4・v0.11.0・v0.11.1 のタグと同じ本文）。
+- [931] [Rumoca v0.10.4: `cli.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca/src/cli.rs)（確認日 2026-12-23。484 行「Optional fixed output interval (dt). If omitted, runtime chooses automatically.」。本文を取得）。
 - [352] [Rumoca v0.10.4: `solver.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver/src/solver.rs)（確認日 2026-12-16。`SimOptions` の既定、`SimSolverMode`。本文を取得）。
 - [353] [Rumoca v0.10.4: `diffsol.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-sim/src/diffsol.rs)（確認日 2026-12-16。`select_auto_integrator`。本文を取得）。
 - [440] [Rumoca v0.10.4: `cli.md`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/tools/cli.md)（確認日 2026-12-16。`--solver`、`--dt`、`--t-end`。本文を取得）。
@@ -151,4 +152,4 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 - [448] [Rumoca v0.11.1: `solver.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-solver/src/solver.rs)（確認日 2026-12-16。`FixedStep`。本文を取得）。
 - [449] [Rumoca v0.11.1: `diffsol.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-sim/src/diffsol.rs)（確認日 2026-12-16。`auto` の選択。本文を取得）。
 - [459] [Rumoca v0.10.4: `troubleshooting.md`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/troubleshooting.md)（確認日 2026-12-16。「Step size is too small」。本文を取得）。
-- 【未確認】v0.11.x の実行体での結果。Windows・macOS の実行体。`--dt` が rk-like の刻みにどう効くか（ソースの該当箇所は読んでいない）。Stiff2 の velimplicit で `--dt` 0.001 が大きくなった原因。CI の Decay が BDF だったこと（推定）。
+- 【未確認】v0.11.x の実行体での結果。Windows・macOS の実行体。`--dt` が rk-like の内部の刻みにどう効くか（`cli.rs` は読んだが、積分器は未読）。Stiff2 の velimplicit で `--dt` 0.001 が大きくなった原因。CI の Decay が BDF だったこと（推定）。

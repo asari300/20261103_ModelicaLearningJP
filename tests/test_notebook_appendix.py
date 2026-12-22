@@ -59,13 +59,13 @@ class Pages(unittest.TestCase):
             text = (APPX / name).read_text(encoding='utf-8')
             sources = text.split('\n## 出典\n')[1]
             for num, url in REF_LINE.findall(sources):
-                self.assertTrue(870 <= int(num) <= 899, f'{name}: [{num}] は割り当ての外')
+                self.assertTrue(870 <= int(num) <= 899 or int(num) in (924, 925), f'{name}: [{num}] は割り当ての外')   # 924・925 は S172（OMNotebook のソースの読み）
                 self.assertEqual(refs[num], url, f'{name}: [{num}] の URL が references.md と違う')
                 used.add(num)
             cited = {n for n, _ in REF_LINE.findall(sources)}
             for num in re.findall(r'\[(8[7-9]\d)\]', text.split('\n## 出典\n')[0]):
                 self.assertIn(num, cited, f'{name}: 本文の [{num}] が出典の節に無い')
-        self.assertEqual(used, {str(n) for n in range(870, 886)})
+        self.assertEqual(used, {str(n) for n in range(870, 886)} | {'924', '925'})
 
     def test_every_relative_link_exists(self):
         for name in PAGES:
@@ -268,7 +268,7 @@ class PagesMatchRecords(unittest.TestCase):
     def test_the_gui_was_not_run_is_kept_on_the_pages(self):
         omn, index = page('omnotebook.md'), page('index.md')
         self.assertIn('GUI の OMNotebook でセルを評価することは、していません', omn)
-        self.assertIn('OMNotebook が同じ経路を使うかは【未確認】', omn)
+        self.assertIn('OMNotebook は ZeroMQ を使わず', omn)   # S172: 【未確認】だった経路を、ソースの読みで確かめた
         self.assertIn('GUI のセルの評価は未実行', index)
         for name in PAGES:
             self.assertIsNone(re.search(r'GUI[^。]{0,20}(評価|実行|動か)(し|でき)ました', page(name)), name)

@@ -76,13 +76,13 @@ RADAU5 などの原本は読めていないので、二次の記述だけを引�
 | --- | --- | --- |
 | VODE・VODPK | SUNDIALS の CVODE | [367]（本文） |
 | DASPK | SUNDIALS の IDA | [468]（本文） |
-| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述。1.27.2 のソースは DDASKR を呼び [362]、両者の関係は【未確認】） | [323]（本文）・[362]（本文） |
+| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述。1.27.2 のソースは DDASKR を呼ぶ [362]。`dassl.c` の 125 行で宣言、647 行ごろで呼ぶ。DASPK2.0 との関係は【未確認】） | [323]（本文）・[362]（本文） |
 | ODEPACK の LSODA | SciPy の `LSODA`。Julia では `lsoda`（LSODA.jl の拡張） | [309]（本文）・[471]（本文） |
 | Hairer の DOP853 | SciPy の `DOP853`（Python 実装） | [309]（本文） |
 | Hairer の Radau5・Rodas・Dopri5 | Assimulo が「使える」と書く | [475]（本文） |
 | SUNDIALS の CVODES | Wolfram System Modeler の `CVODES`（SUNDIALS へのリンクあり、[L3-2](l3-2-other-tools.md)） | [461]（本文） |
 
-OpenModelica の `cvode` と `ida` が組み込む SUNDIALS の版は、確かめていません。FMU の中の版は L3-5 にあります。
+手元の omc 1.27.2（apt の `libomcsimulation`）が読み込む SUNDIALS は、共有ライブラリの版が CVODE・IDA・KINSOL 5.4.0、ARKODE・IDAS 4.4.0 で、SUNDIALS 5.4.0 の組です（`data/unknowns-2026-12/omc_libs.csv`、2026-12-23）。上の引用の文書は v7.9.0 なので、細部は版の差に注意します。FMU の中の版は L3-5 にあります。
 
 ## 手元の SUNDIALS（既存の実行結果）
 
@@ -153,4 +153,4 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - [476] [Hairer のソフトのページ（unige.ch）](https://www.unige.ch/~hairer/software.html)（確認日 2026-12-17。HTTP 403 で取得できず。回避しない）。
 - [323] [OpenModelica 利用者の手引き 1.27: Solving Modelica Models](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-17。DASSL の説明。本文を取得）。
 - [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-17。CVODES から SUNDIALS へのリンク。本文を取得。版は不明）。
-- 【未確認】RADAU5・DOPRI5・RODAS・SEULEX の原本の記述。SciPy の特定の版（main のソースを読んだ）。Julia のコードの実行結果（未実行）。OpenModelica 1.27.2 が組み込む SUNDIALS の版。LSODA・LSODAR の ODEPACK の原文の説明（目録の名前だけ）。
+- 【未確認】RADAU5・DOPRI5・RODAS・SEULEX の原本の記述。SciPy の特定の版（main のソースを読んだ）。Julia のコードの実行結果（未実行）。LSODA・LSODAR の ODEPACK の原文の説明（目録の名前だけ）。

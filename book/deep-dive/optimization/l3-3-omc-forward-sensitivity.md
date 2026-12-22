@@ -28,7 +28,7 @@ IDA の感度と閉形式の相対誤差を、積分の許容誤差ごとに並�
 | 1e-8 | -3.963618 | 2.47e-07 | -5.518194 | 5.03e-07 |
 | 1e-10 | -3.963617 | 3.32e-09 | -5.518175 | 2.95e-06 |
 
-既定の 1e-6 では、相対誤差は 2e-5 の桁です。許容誤差を 1e-10 にすると、`G` は 3.3e-9 まで下がります。`C` は 1e-8 の 5.0e-7 のほうが、1e-10 の 2.95e-6 より小さく、許容誤差を厳しくしても単調には良くなりませんでした。原因は切り分けていません。感度の誤差が、状態の許容誤差と同じ桁で決まるとは限らない、という結果です。
+既定の 1e-6 では、相対誤差は 2e-5 の桁です。許容誤差を 1e-10 にすると、`G` は 3.3e-9 まで下がります。`C` は 1e-8 の 5.0e-7 のほうが、1e-10 の 2.95e-6 より小さく、許容誤差を厳しくしても単調には良くなりませんでした。原因は切り分けていません。1.27.2 の `ida_solver.c` は、感度を誤差の判定に入れ（`IDASetSensErrCon` を TRUE、許容誤差は状態と同じ値）、感度の残差を差分商で作ります（564〜576 行 [857]）。判定に入る条件は読めましたが、単調でない原因はこの読みだけでは決まりません。感度の誤差が、状態の許容誤差と同じ桁で決まるとは限らない、という結果です。
 
 ## 差分による感度（`-override` を 2 回）
 
@@ -107,7 +107,8 @@ python3 -m unittest tests/test_optimization_om_results.py
 - 確認日: 2026-12-16。omc 1.27.2、MSL 4.1.0、Python 3.14.7 で実行（手元）。
 - [500] [OpenModelica 利用者の手引き 1.27: Parameter Sensitivities](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html)（確認日 2026-12-16。`--calculateSensitivities`、`-idaSensitivity`、`$Sensitivities`、最上位の Real 型パラメータ。「v1.27.2 documentation」と題す。本文を取得）。
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica の節の「very short preliminary」の注記。本文を取得）。
+- [857] [OpenModelica v1.27.2 `ida_solver.c`（GitHub）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/ida_solver.c)（確認日 2026-12-23。564〜576 行: `IDASensInit`（同時）、`IDASetSensDQMethod`（中心でなく前進の差分商）、`IDASensEEtolerances`、`IDASetSensErrCon(TRUE)`。関係する部分だけ読んだ）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-idaSensitivity` の説明。本文を取得）。
 - [505] [OpenModelica 利用者の手引き（latest）: Parameter Sensitivities](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html)（確認日 2026-12-16。v2.0.0-dev の開発版。1.27 との差は、例の最後に図を描く命令が足してあるだけ。本文を取得して diff）。
 - [331] [OpenModelica User's Guide: Parameter Sensitivities（`parametersensitivity.rst`、OpenModelica-doc）](https://raw.githubusercontent.com/OpenModelica/OpenModelica-doc/master/UsersGuide/source/parametersensitivity.rst)（確認日 2026-12-16。旧い文書。リポジトリは archive 済みで最後の push は 2019-06-17。API で確認）。
-- 【未確認】IDA が感度の誤差を制御する条件、`C` の感度の誤差が許容誤差と単調でない原因。階層のあるモデル・イベントのあるモデルでの感度。随伴法の有無。
+- 【未確認】`C` の感度の誤差が許容誤差と単調でない原因（誤差の判定に感度が入ることは `ida_solver.c` で確かめた、2026-12-23）。階層のあるモデル・イベントのあるモデルでの感度。随伴法の有無。

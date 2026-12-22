@@ -12150,6 +12150,186 @@
       "evidence": "build は kernelspec を入れ、JUPYTER が無ければ Linux では \"jupyter\"（PATH）を使い、見つからなければ警告だけ。Conda からの Jupyter の導入は build では行わない（「必要なら入れる」）。",
       "read_level": "body",
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": 920,
+      "title": "SciPy v1.18.1 `_shgo_lib/_complex.py`（掘り下げ最適化 L3-15）",
+      "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_shgo_lib/_complex.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`triangulate` の `centroid=True` の既定と、344〜355 行で重心を単体複体に足す処理。shgo が箱の中心を先に評価する根拠。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 921,
+      "title": "OrdinaryDiffEq.jl `rosenbrock_tableaus.jl`（コミット 325eb20e。掘り下げ L2-8・L2-11）",
+      "url": "https://raw.githubusercontent.com/SciML/OrdinaryDiffEq.jl/325eb20e932902b0e9e88e719704d1fcd0feb303/lib/OrdinaryDiffEqRosenbrockTableaus/src/rosenbrock_tableaus.jl",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`ROS2RodasTableau`（621〜633 行）の係数が、Verwer の形の 1/γ・-2/γ・3/(2γ)・1/(2γ) と一致。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 924,
+      "title": "OpenModelica v1.27.2 `omcinteractiveenvironment.cpp`（付録 A の OMNotebook）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/omcinteractiveenvironment.cpp",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "`omc_Main_init`（89 行）・`omc_Main_handleCommand`（158 行）で omc を同じプロセスに組み込む。ZeroMQ は出てこない。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 925,
+      "title": "OpenModelica v1.27.2 `graphcell.cpp`（付録 A の OMNotebook）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/graphcell.cpp",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "グラフのセルが OMPlot の `PlotWindow` を作る（61・846・1589 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 926,
+      "title": "OpenModelica v1.27.2 `simulation_options.c`（`gbode` の方法の名前。掘り下げ L2-8・L2-11）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`GB_METHOD_NAME`（1062〜1113 行）に Rosenbrock・IMEX の名前がない。手元の実行で `-gbm=rosenbrock|ros2|imex` は「Unknown flag value」。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 927,
+      "title": "OpenModelica v1.27.2 `fmu2_model_interface.c`（掘り下げ L3-7）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`fmi2SetRealInputDerivatives`（2149〜2183 行）が 1 階の微分を保存し、`fmi2DoStep` が入力 + 微分 × dt を使う。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 929,
+      "title": "playground.openmodelica.org の README.html（入口 browser）",
+      "url": "https://playground.openmodelica.org/README.html",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` で取得して読んだ（S172。GET だけ）。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "各ディレクトリが 1 版、zip を落とせば自己ホストできる。利用条件・保存期間・負荷の記述はない。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 930,
+      "title": "Playground の Simulator のソース（latest。入口 browser）",
+      "url": "https://playground.openmodelica.org/latest/simulator/index.html",
+      "chapters": [
+        "start"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` で取得して読んだ（S172。GET だけ）。",
+          "chapters": [
+            "start"
+          ]
+        }
+      ],
+      "evidence": "`?config=URL` が `./config.json` を置き換える記述（427〜430 行）。固定した版（[356]）と同じ。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 931,
+      "title": "Rumoca v0.10.4 `cli.rs`（掘り下げ L3-4 Rumoca）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca/src/cli.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを保存して読んだ（S172）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--dt` は「Optional fixed output interval」（484 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
     }
   ],
   "existing_numbers_rechecked": [
