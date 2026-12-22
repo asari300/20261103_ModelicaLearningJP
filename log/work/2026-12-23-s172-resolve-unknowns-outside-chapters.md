@@ -40,7 +40,7 @@
 - `check_docs.py`: リンク 1777 件中の切れ 0 件
 - `scripts/validate_repository.py`: 0 validation error(s)
 - 未実行: `build_slides.py`（章は変えていない）、`mise run site:check`（`site/` とページ数は変えていない）
-- CI（push 後）: 【親が記入】
+- CI（push 後）: S172 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - S173 の問い（`solvers/exercises/l1.md`・`l2.md`）と、文を変えたページの食い違い: grep で 0 件（問いは直していない）
 - セッション記録の `--check`: 親が行う。
 - 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 0 件（`/home/`・ログイン名・メール・トークンの grep。残った 2 件は未記入の欄の文字と既存の正規表現）。`git log main..HEAD --format=%ae` は noreply のみ
