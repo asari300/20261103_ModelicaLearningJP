@@ -215,6 +215,10 @@ class BuiltSite(unittest.TestCase):
         for md in found:
             self.assertIn(f'{BASE}deep-dive/optimization/{md.stem}/', hrefs, f'入口に {md.name} へのリンクが無い')
             self.assertTrue((DIST / f'deep-dive/optimization/{md.stem}/index.html').is_file(), md.name)
+        for md in sorted((deep / 'exercises').glob('l[12].md')):               # 確かめる問い（S174）。入口の「確かめる問い」の表から行く
+            self.assertIn(f'{BASE}deep-dive/optimization/exercises/{md.stem}/', hrefs, f'入口に確かめる問い {md.name} へのリンクが無い')
+            self.assertEqual(plain(self.page(f'deep-dive/optimization/exercises/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
+        self.assertEqual(len(list((deep / 'exercises').glob('*.md'))), 2, '確かめる問いは L1・L2 の 2 枚')
         self.assertIn(f'{BASE}deep-dive/optimization/', {v for _, _, v in self.page('index.html').refs}, '目次から最適化の入口へ行けない')
 
     def test_notebook_appendix_is_built_from_markdown_and_linked_from_the_toc(self):
