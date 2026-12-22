@@ -191,11 +191,15 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(plain(self.page(f'deep-dive/solvers/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         built = sorted(p.relative_to(DIST).as_posix() for p in (DIST / 'deep-dive').rglob('index.html'))
         solvers_built = [b for b in built if '/optimization/' not in b]
-        self.assertEqual(len(solvers_built), 2 + len(found), built)          # README、入口、各ページ。雛形（_TEMPLATE.md）は出さない
+        exercises = sorted((deep / 'solvers/exercises').glob('*.md'))         # 確かめる問い（S173）。入口の「確かめる問い」の表から行く
+        self.assertEqual(len(solvers_built), 2 + len(found) + len(exercises), built)          # README、入口、各ページ、確かめる問い。雛形（_TEMPLATE.md）は出さない
         index_hrefs = {v for _, _, v in self.page('deep-dive/solvers/index.html').refs}
         for md in found:
             self.assertIn(f'{BASE}deep-dive/solvers/{md.stem}/', index_hrefs, f'入口に {md.name} へのリンクが無い')
         self.assertEqual(len([h for h in index_hrefs if h.startswith(f'{BASE}deep-dive/solvers/l')]), len(found), '入口が書いていないページへ張っている')
+        for md in exercises:
+            self.assertIn(f'{BASE}deep-dive/solvers/exercises/{md.stem}/', index_hrefs, f'入口に確かめる問い {md.name} へのリンクが無い')
+            self.assertEqual(plain(self.page(f'deep-dive/solvers/exercises/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         self.assertIn(f'{BASE}deep-dive/solvers/', {v for _, _, v in self.page('index.html').refs}, '目次から入口へ行けない')
         self.assertTrue((DIST / 'data/solvers/order_slopes.svg').is_file())
         # 出典のリンクと図は、章と同じ書き換えで効く（画像はサイトのパス、src/ は文字だけ）
