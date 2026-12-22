@@ -4,13 +4,14 @@
 
 建築設備・熱流体・冷凍空調を主軸に、ModelicaからFMI/SSP、Python/Rust、連成計算と制御まで学ぶ日本語教材。**新規再作成であり、過去のファイル・コミットを復元したものではない。** 論理名はModelicaLearningJP、GitHub名は `20261103_ModelicaLearningJP`。
 
-**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 489 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Checks run in GitHub Actions (13 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
+**English summary.** A Japanese-language course on Modelica, FMI/SSP, co-simulation and control for building services, thermo-fluids and refrigeration/air-conditioning. The repository holds 36 chapters (`book/`), 489 generated HTML slides (`slides/`), exercises, and small runnable examples in Python, Rust, C, Modelica, OpenFOAM and five more languages under `src/<language>/`. Outside the chapters it also holds two deep-dive reference sets (35 pages on ODE/DAE solvers, 40 on optimization, sweeps and identification), a browser entry page, an appendix on notebooks (OMNotebook, Jupyter with Julia, marimo), 62 marimo notebooks, and a static Astro site built from the Markdown (not published). Checks run in GitHub Actions (15 jobs). Real tools were run only where this README says so: the FMI 2 reference FMU, an OpenFOAM Foundation 12 solid slab, a preCICE coupling (also an OpenFOAM v2606 slab coupled to a thermal FMU through the preCICE OpenFOAM adapter, built from source) OpenModelica 1.27.2 (the 8 Modelica models, a Modelica-generated FMU, and the Modelica Buildings library example SimpleHouse, v12.1.0) and the Rumoca compiler CLI (v0.10.4, a small model checked against its analytic solution) run in CI; no real equipment, real ESP32 board or real BACnet/KNX/Modbus device is involved, and communication examples are loopback only. It is **not** a system that can be connected to real building equipment. The repository is licensed under Apache-2.0 (see `LICENSE`; the owner decided this on 2026-11-08); third-party files keep their own licenses (see `THIRD_PARTY_NOTICES.md`, ADR-0005).
 
 > 日本語36章・生成済みHTML・演習・実装例を直接閲覧できます。ローカルで検証した範囲と、依存不足・未実装の範囲は下の「検証済みの範囲」と [STATUS](doc/reports/STATUS.md) / [検証報告](doc/reports/validation.md) に分けて記載しています。**実設備に接続できる完成システムではありません。** Modelica/CFDの実行結果をPythonやモックの成功で代用しません。
 
 ## 直接読む
 
-- [日本語36章の目次](book/index.md)
+- [日本語36章の目次](book/index.md)（章の外の入口も、ここから読める）
+- 章の外: [ソルバーの掘り下げ資料](book/deep-dive/solvers/index.md)（35ページ）・[最適化・スイープ・同定の掘り下げ資料](book/deep-dive/optimization/index.md)（40ページ）・[インストール無しで動かす入口](book/start/browser.md)・[付録 A Notebook で学ぶ](book/appendix/notebooks/index.md)（4ページ）。型は [掘り下げ資料とは](book/deep-dive/README.md)
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
 - [用語集](book/glossary.md) / [一次情報](book/references.md)
@@ -24,13 +25,14 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 | 場所 | 中身 |
 | --- | --- |
-| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に `appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、S162） |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
-| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb`）、`marimo/` |
+| `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb` 1 本）、`marimo/`（章のノート 36 本と掘り下げ資料のノート 26 本、合わせて 62 本） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |
-| `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest |
-| `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`、`research/`、`reports/`（検証報告。日付つきは当時の記録）、`setup/` |
+| `scripts/` `handoff/` | 生成・検証・引き継ぎのスクリプトと、移行用のmanifest。`marimo_browser_check.py`（marimo のノートをブラウザで動かす）と `notebook_check.py`（Jupyter・OMNotebook の検査）は手元だけで、CI では回さない |
+| `requirements-*.txt` | 任意の群の固定依存。`-fmi`（FMI・SSP）、`-browser`（スライドの UI）、`-marimo`、`-jupyter`（付録 A、Python 3.12 の `.venv-jupyter`）、`-optlibs`（最適化の L3-6 の Python ライブラリ。使い捨ての venv に入れる。mise・CI・試験は使わない）。core は `scripts/requirements-slides.txt`、通信は `src/Python/controls/requirements-protocols.txt` |
+| `doc/` | 開発文書。`plan/`（計画と進捗）、`adr/`（設計判断）、`sessions/`（セッションごとのスライドと解説書）、`audit/`（監査報告。2026-12-17 の掘り下げ資料・付録の 5 本を含む）、`research/`、`reports/`（検証報告。日付つきは当時の記録。上流へ知らせる候補は `2026-12-17-upstream-candidates.md`）、`setup/` |
 | `log/` | `work/`（作業記録、1セッション1枚）、`sessions/`、`review/` |
 | `.claude/` `.github/` `mise.toml` | エージェント用のスキルとフック、CI、道具の版（`mise.lock`） |
 
@@ -53,7 +55,7 @@ mise run check                        # core の試験・リポジトリの静�
 | `mise run docs:check` | セッションのスライドとリンクの検査、Playwrightでの表示 |
 | `mise run browser:test` | スライドの UI の試験（Chromium、Python 3.12 の `.venv-browser`。CI の `browser` ジョブと同じ） |
 | `mise run marimo:check` | `src/marimo` のノートブックを `marimo check` にかけ、スクリプトとして実行する（Python 3.12 の `.venv-marimo`。CI の `marimo` ジョブと同じ。omc は動かさない） |
-| `mise run site:build` / `site:check` | `site/`（Astro の静的サイト）を `npm ci` で入れて `site/dist` に作り（`site:build`）、36章・H1・内部リンク・外部の読み込み 0 を検査する（`site:check`。CI の `site` ジョブと同じ。公開はしない。S120） |
+| `mise run site:build` / `site:check` | `site/`（Astro の静的サイト）を `npm ci` で入れて `site/dist` に作り（`site:build`）、36章・掘り下げ資料・付録・入口のページ・H1・内部リンク・外部の読み込み 0 を検査する（`site:check`。CI の `site` ジョブと同じ。公開はしない。S120） |
 | `mise run explainers:build` | `book/figures/explainers/*.src.html` を Node のレンダラで `*.html` に作り直す。外部への通信なし |
 | `mise run explainers:check` | 図解を作り直して描画を検査し（Chromium、playwright-core）、コミット済みの HTML とバイト照合する。手元だけで CI には無い |
 | `mise run explainers:excalidraw` | `*.excalidraw` を SVG に書き出す（`.venv-browser` の Playwright。手元の作業時だけ esm.sh へ通信する） |
@@ -77,7 +79,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 
 | ジョブ | 内容 |
 | --- | --- |
-| `core` | `scripts/setup.sh`、伏せ字の規則、core の試験、`validate_repository.py`、セッションのスライドとリンク |
+| `core` | `scripts/setup.sh`、伏せ字の規則、core の試験、`validate_repository.py`、セッションのスライドとリンク。`timeout-minutes` は 30（S169。実行時間が 2.9 分から 9.3 分に伸びたため） |
 | `lang` | Julia・Zig・Go・Elixir・Gleam の例を `basics.csv` と照合し、5言語から C 製の熱FMUを呼ぶ（Elixir・Gleam は C の NIF、BEAM は `erlef/setup-beam`） |
 | `rust` | `esp32-modbus` の試験と no_std ビルド、`fmi-feedthrough` のモック試験と実FMUの試験（参照FMUは版とSHA-256を固定して取得） |
 | `fmi` | FMI群（公式Feedthrough FMU、`cc` で作る熱FMU、PID閉ループ）とSSP群（参照FMU、公式XSD） |
@@ -90,10 +92,10 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | `ibpsa-aixlib` | IBPSA（commit 7d578c0）の `Fluid.FixedResistances.Examples.PlugFlowPipe`（1000 s、輸送遅れが rho A L / m_flow と 2 s 以内で一致）と AixLib v3.0.1 の `ThermalZones.ReducedOrder.Examples.SimpleRoomOneElement`（1 年、部屋のエネルギー収支）を OpenModelica 1.27.2 で検査・実行し、物理として言えることを確かめる（S107、`src/Modelica/external/`）。同じジョブが Chemical v2.0.0 の `Examples.HeatingOfWater`、PowerSystems v2.0.0 の `Examples.Introductory.Units`（S111）、OMChemSim（`master` の commit 2645129）の `Simulator.Examples.Heater.HeaterSimulation`、VirtualFCS v3.0.1 の `Examples.ElectrochemicalComponents.CycleBatteryCell`（S117）も回す。IBPSA・AixLib は run 47007480352、Chemical・PowerSystems は run 48304977822（どちらも 14/14 成功）、6 例とも run 48416949005 のジョブで成功。ClaRa は手元だけで CI には無い（TILMedia のバイナリの扱いが所有者の判断待ち） |
 | `rumoca` | Rumoca v0.10.4 の CLI（Linux x86_64、SHA-256 固定）で `Decay.mo` を solve IR にして解き、解析解と比べる（S025、`src/Modelica/rumoca/`） |
 | `browser` | スライドの UI（`tests/browser_ui.py`、Playwright 1.64.1 の Chromium、Noto CJK）。移動・目次・コピー代替・印刷・図の寸法・Mermaid の構文 |
-| `marimo` | `src/marimo/` の章ごとのノートブックを `marimo check` にかけ、スクリプトとして実行する（S053。omc は動かさない）。`openmodelica` ジョブの最後の step が、同じノートブックの omc のセルを動かして記録した値と照合する |
-| `site` | `site/`（Astro）を `npm ci` で入れて `book/` の Markdown から静的サイトを作り、36章のページ・H1・内部リンク切れ 0・外部の読み込み 0・絶対パスなしを検査する（S120。Node は `mise.toml` の版。公開・deploy・artifact はしない） |
+| `marimo` | `src/marimo/` の章のノート 36 本と掘り下げ資料のノート 26 本（合わせて 62 本）を `marimo check` にかけ、スクリプトとして実行する（S053。omc は動かさない。ブラウザで部品を動かす確認は手元だけ）。`openmodelica` ジョブの最後の step が、同じノートブックの omc のセルを動かして記録した値と照合する |
+| `site` | `site/`（Astro）を `npm ci` で入れて `book/` の Markdown から静的サイトを作り、36章・掘り下げ資料・付録・入口のページ・H1・内部リンク切れ 0・外部の読み込み 0・絶対パスなしを検査する（S120。Node は `mise.toml` の版。公開・deploy・artifact はしない） |
 
-ブラウザの試験（Playwright、7件）は `browser` ジョブ（S021）。
+ブラウザの試験（Playwright、8件。`tests/browser_ui.py` の `def test_` を 2026-12-23 に数えた。S021 は 7件）は `browser` ジョブ（S021）。
 
 ## 検証済みの範囲
 
@@ -116,6 +118,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 | 実行した | ESP32 の Modbus RTU 読み取り専用スレーブの中核（Rust、no_std） | ホストで単体試験 7件、ESP32-C3 の target でビルド（S008。CI の `rust`）。**実機（基板・RS-485）では未実行** |
 | 実行した（CI） | ブラウザ表示（Playwright 1.64.1 / Chromium） | 7件合格（S005 は手元、S021 から CI の `browser` ジョブ、run 42462334376）。36図の寸法・印刷・移動。実プリンタ・実モバイル・OS clipboard は未確認 |
 | loopback | Modbus TCP FC03、BACnet ReadProperty（BACpypes3 0.0.110）、KNX tunnelling（XKNX 3.15.0） | 127.0.0.1 限定。BACnet は空きポートをOSに選ばせる（S005）。WriteProperty のwire検証・完全なXKNX clientは未検証 |
+| 実行した（手元） | marimo のノートのブラウザでの確認、付録 A の Jupyter・OMNotebook の検査 | `scripts/marimo_browser_check.py` で章のノート 36 本（omc を動かすボタン 4 つを除く部品 80、S154）と掘り下げ資料のノートを実ブラウザで動かした（S153・S166・S167）。`scripts/notebook_check.py` は Jupyter の 2 本の全セルを実行し、OMNotebook は同じ文を omc に送って照合した（S162・S168）。CI では回していない。**OMNotebook の GUI でのセルの評価は未実行** |
 | 合成fixture | OpenFOAM の ASCII field adapter の単体試験 | CFD内向き正・時刻は終了時刻の規約（S005）。合成fieldで符号・保存則・不正入力を検査（実CFDの出力での連成は上の行） |
 | 合成fixture | 総合例（1R1C室＋固定COP、3制御方式）、パラメータ掃引、SSPの構造 | 合成入力。実機の性能や冷媒サイクルの計算ではない。SSPは構造/XSD検証で、SSP実行器は未実行 |
 | 実行した（CI） | OpenModelica / MSL 4.1.0 | OpenModelica 1.27.2 で `checkModel` 8件成功。RC・減衰ばね・熱容量と解析解の差は 2.7e-6 / 1.2e-5 / 3.6e-4、MSL部品版と方程式版の差は 0 / 6e-16 / 4e-4、RoomControl は 292.650〜293.650 K で切替127回、FluidCircuit は 14.6 kg/s。Modelica生成の CS FMU は通信刻みの陽的オイラー法で進み（漸化式と 5.68e-14 K で一致）、刻み 10 s で解析解と 0.96 K、1 s で 0.0924 K（run 42459071712）。`--fmiFlags=s:cvode` で作ると刻み 10 s でも 5.79e-4 K（S014、run 42459651986）。Modelica 由来の FMU でも同じ PID 閉ループを CI で回した（S016、run 42460560782）。既定（陽的オイラー）版は手元のオイラー法の閉ループと一致（差 0 K、C 製との差 0.0239 K）、CVODE 版は C 製と 0.0127 K（入力を切り替えた刻みで一度だけ −0.042 K の差が入り、その後は植物の応答（1 刻みで 0.903 倍）で減る。切り替える前は 3e-4 K 以下（S017、run 42460846215）。入力の変化で積分器を初期化し直していないためと推定【未確認】） |
@@ -150,6 +153,8 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000/slides/in
 - 2026-11-26: S048。全体監査。`validate_repository.py` がコミットしない `log/local/` を読んで手元の `mise run check` が 13 件で落ちていたのを直し、セッションの 3 点セット（スライド・解説書・索引）を検査に足した（core 122→124 件）。47 セッションの保存を確認。[解説書](doc/sessions/S048-audit-pass/解説書.md)。
 - 2026-11-26: S049。本編の骨格（P0）。SVG を標準ライブラリで作る `svgplot.py`、図を生成して `data/` とバイト比較する `build_figures.py`、本文の数値とコードを結ぶ `CLAIMS`・`RECORDED` の試験、章の型をマーカー式で見る試験を足した（core 124→137 件）。[解説書](doc/sessions/S049-book-p0/解説書.md)。
 - 2026-11-26: S050。本編 P1。10 章を章の型（11 の H2）に組み直し、イベント間を解析解で解く `fig_room_control.py` と図 3 枚・CSV を足した。CI の 127 回・292.650〜293.650 K と一致し、演習 10 を 5 問にした（core は 137 件のまま）。[解説書](doc/sessions/S050-book-p1/解説書.md)。
+- 2026-11-26〜12-17: S051〜S169。本編の 36 章の組み直し（S055〜S093）、章の外の資料（ソルバーの掘り下げ 35 ページ、最適化の掘り下げ 40 ページ、インストール無しの入口、付録 A）、marimo のノート 62 本、Astro のサイト（S120）、`core` ジョブの制限時間 30 分（S169）。経過は [計画と進捗](doc/plan/rebuild.md) の進捗表と [doc/sessions/](doc/sessions/README.md)、監査は [doc/audit/](doc/audit/)。
+- 2026-12-23: S171。この README・FILES・HANDOFF・計画・STATUS の数字と抜けを実物に合わせた（古い数字の洗い出しと照合の試験、[解説書](doc/sessions/S171-entry-docs-stale-sweep/解説書.md)）。
 - リポジトリは 2026-11-08 から public。正本のブランチは `main`。
 
 ## 再生成と任意の検証

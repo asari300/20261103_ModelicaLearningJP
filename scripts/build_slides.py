@@ -45,7 +45,12 @@ def build(source, output):
         section_hashes[chapter_path.resolve()] = mapping
     all_links = ''.join(f'<li><a href="{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
     index_links = ''.join(f'<li><a href="chapters/{html.escape(p.stem)}.html">{html.escape(t)}</a></li>' for p,t,_ in chapters)
-    (output / 'index.html').write_text(f'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica 学習</title><link rel="stylesheet" href="assets/slides.css"><main><h1>Modelica 学習</h1><ol>{index_links}</ol></main></html>', encoding='utf-8')
+    # 章の外の資料はスライドを持たない。入口の Markdown だけへ案内する（S171）
+    outside_links = ''.join(f'<li><a href="../book/{href}">{label}</a></li>' for href, label in (
+        ('index.md', '学習目次（道筋ごとに、どこで章の外へ降りるか）'), ('deep-dive/solvers/index.md', 'ソルバーの掘り下げ資料'),
+        ('deep-dive/optimization/index.md', '最適化・スイープ・同定の掘り下げ資料'), ('start/browser.md', 'インストール無しで最初のモデルを動かす'),
+        ('appendix/notebooks/index.md', '付録 A Notebook で学ぶ')))
+    (output / 'index.html').write_text(f'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica 学習</title><link rel="stylesheet" href="assets/slides.css"><main><h1>Modelica 学習</h1><ol>{index_links}</ol><h2>章の外（Markdown）</h2><ul>{outside_links}</ul></main></html>', encoding='utf-8')
     for index, (path, title, sections) in enumerate(chapters):
         links = ''.join(f'<li><a href="#slide-{i}">{html.escape(name)}</a></li>' for i,(name,_) in enumerate(sections, 1))
         rendered = []

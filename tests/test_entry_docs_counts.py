@@ -1,0 +1,143 @@
+"""入口・全体像の文書に書いた数字を、実物から数えて照合する（S171）。
+
+章の外が 2 日で増えたとき（掘り下げ資料 25→35・27→40 ページ、ノート 36→62 本、CI 13→15 ジョブ）、各セッションは自分の持ち分だけを直し、
+README・FILES・HANDOFF・計画の数字が古いまま残った。この試験は、文書の文に書いた数字を、ファイルを数えた値と突き合わせる。
+日付つきの記録（当時の数字）は対象にしない。数字を含む文を言い換えたら、ここの正規表現も直す（見つからなければ落ちる）。
+外部のツール・ネットワークは使わない。
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding='utf-8')
+
+
+def count(pattern):
+    return len(list(ROOT.glob(pattern)))
+
+
+def actual():
+    jobs = re.findall(r'^  ([a-z][a-z0-9-]*):\n', read('.github/workflows/ci.yml').split('\njobs:\n', 1)[1], re.M)
+    dd_sol, dd_opt = count('src/marimo/dd_solver_*.py'), count('src/marimo/dd_optimization_*.py')
+    sol, opt = 'book/deep-dive/solvers', 'book/deep-dive/optimization'
+    slides = sum(len(re.findall(r'<section class="slide"', p.read_text(encoding='utf-8'))) for p in (ROOT / 'slides/chapters').glob('*.html'))
+    return {
+        'jobs': len(jobs), 'slides': slides,
+        'sol': count(f'{sol}/l[123]-*.md'), 'opt': count(f'{opt}/l[123]-*.md'), 'appx': count('book/appendix/notebooks/*.md'),
+        'sol1': count(f'{sol}/l1-*.md'), 'sol2': count(f'{sol}/l2-*.md'), 'sol3': count(f'{sol}/l3-*.md'),
+        'opt1': count(f'{opt}/l1-*.md'), 'opt2': count(f'{opt}/l2-*.md'), 'opt3': count(f'{opt}/l3-*.md'),
+        'ch_nb': count('src/marimo/ch[0-9][0-9]_*.py'), 'dd': dd_sol + dd_opt, 'dd_sol': dd_sol, 'dd_opt': dd_opt,
+        'nb': count('src/marimo/ch[0-9][0-9]_*.py') + dd_sol + dd_opt, 'helpers': count('src/marimo/_*.py'),
+        'chapters': count('book/chapters/*.md'),
+        'ipynb': count('src/Jupyter/*.ipynb'), 'onb': count('src/OMNotebook/*.onb'),
+        'browser_tests': len(re.findall(r'^    def test_', read('tests/browser_ui.py'), re.M)),
+    }
+
+
+# (ファイル, 正規表現, 数字の順に対応する実物の名前)。正規表現の group は数字だけ。見つからなければ落ちる。
+CHECKS = [
+    ('README.md', r'GitHub Actions \((\d+) jobs\)', ['jobs']),
+    ('README.md', r'\((\d+) pages on ODE/DAE solvers, (\d+) on optimization', ['sol', 'opt']),
+    ('README.md', r'(\d+) generated HTML slides', ['slides']),
+    ('README.md', r'(\d+) marimo notebooks', ['nb']),
+    ('README.md', r'章別HTML（(\d+)枚）', ['slides']),
+    ('README.md', r'36章(\d+)枚。slides/chapters/', ['slides']),
+    ('README.md', r'(\d+)ジョブ（S053 で', ['jobs']),
+    ('README.md', r'solvers/index\.md\)（(\d+)ページ）・', ['sol']),
+    ('README.md', r'optimization/index\.md\)（(\d+)ページ）・', ['opt']),
+    ('README.md', r'appendix/notebooks/index\.md\)（(\d+)ページ）', ['appx']),
+    ('README.md', r'(\d+) ページと (\d+) ページ、型は', ['sol', 'opt']),
+    ('README.md', r'marimo、(\d+) ページ、S162', ['appx']),
+    ('README.md', r'`\.ipynb` (\d+) 本', ['ipynb']),
+    ('README.md', r'`\.onb` (\d+) 本', ['onb']),
+    ('README.md', r'章のノート (\d+) 本と掘り下げ資料のノート (\d+) 本、合わせて (\d+) 本', ['ch_nb', 'dd', 'nb']),
+    ('README.md', r'章のノート (\d+) 本と掘り下げ資料のノート (\d+) 本（合わせて (\d+) 本）', ['ch_nb', 'dd', 'nb']),
+    ('README.md', r'Playwright、(\d+)件。`tests/browser_ui\.py`', ['browser_tests']),
+    ('HANDOFF.md', r'ci\.yml\)、(\d+)ジョブ', ['jobs']),
+    ('HANDOFF.md', r'36章、(\d+)枚HTML', ['slides']),
+    ('HANDOFF.md', r'ソルバー(\d+)ページ、最適化(\d+)ページ', ['sol', 'opt']),
+    ('HANDOFF.md', r'book/appendix/notebooks/` (\d+)ページ', ['appx']),
+    ('HANDOFF.md', r'marimo のノート(\d+)本', ['nb']),
+    ('FILES.md', r'GitHub Actions の(\d+)ジョブ', ['jobs']),
+    ('FILES.md', r'solvers/index\.md\)（(\d+)ページ）と.*?optimization/index\.md\)（(\d+)ページ）', ['sol', 'opt']),
+    ('FILES.md', r'marimo、(\d+)ページ、ADR-0010', ['appx']),
+    ('FILES.md', r'章ごとのノート(\d+)本と掘り下げ資料のノート(\d+)本（合わせて(\d+)本）', ['ch_nb', 'dd', 'nb']),
+    ('doc/reports/STATUS.md', r'GitHub Actions の(\d+)ジョブ', ['jobs']),
+    ('doc/reports/STATUS.md', r'章 (\d+)（スライド (\d+) 枚）', ['chapters', 'slides']),
+    ('doc/reports/STATUS.md', r'ソルバーの掘り下げ資料 (\d+) ページ・最適化の掘り下げ資料 (\d+) ページ・付録 A (\d+) ページ', ['sol', 'opt', 'appx']),
+    ('doc/reports/STATUS.md', r'marimo のノート (\d+) 本（章 (\d+)・掘り下げ (\d+)）', ['nb', 'ch_nb', 'dd']),
+    ('doc/reports/STATUS.md', r'、CI (\d+) ジョブ', ['jobs']),
+    ('doc/plan/rebuild.md', r'GitHub Actions の (\d+) ジョブ（2026-12-23 時点', ['jobs']),
+    ('doc/plan/rebuild.md', r'solvers/`、(\d+) ページ）', ['sol']),
+    ('doc/plan/rebuild.md', r'optimization/`、(\d+) ページ）', ['opt']),
+    ('doc/plan/rebuild.md', r'appendix/notebooks/`、(\d+) ページ、ADR-0010', ['appx']),
+    ('doc/plan/rebuild.md', r'marimo のノートは章 (\d+) 本と掘り下げ資料 (\d+) 本の (\d+) 本', ['ch_nb', 'dd', 'nb']),
+    ('doc/plan/rebuild.md', r'今のスライドは 36 章 (\d+) 枚', ['slides']),
+    ('src/marimo/README.md', r'ノートブックは (\d+) 本ある', ['nb']),
+    ('src/marimo/README.md', r'章のノート (\d+) 本（`chNN', ['ch_nb']),
+    ('src/marimo/README.md', r'ソルバー (\d+) 本の `dd_solver_\*\.py`、最適化 (\d+) 本', ['dd_sol', 'dd_opt']),
+    ('src/marimo/README.md', r'`_` で始まる (\d+) 本', ['helpers']),
+    ('src/marimo/README.md', r'既定は `dd_\*\.py` の (\d+) 本', ['dd']),
+    ('src/marimo/README.md', r'`src/marimo/ch\*\.py --skip-label omc`（(\d+) 本', ['ch_nb']),
+    ('book/index.md', r'solvers/index\.md\)（(\d+) ページ', ['sol']),
+    ('book/index.md', r'optimization/index\.md\)（(\d+) ページ', ['opt']),
+    ('book/index.md', r'appendix/notebooks/index\.md\)（(\d+) ページ', ['appx']),
+    ('book/index.md', r'章ごとのノート (\d+) 本', ['ch_nb']),
+    ('book/index.md', r'掘り下げ資料のノートは (\d+) 本', ['dd']),
+    ('book/deep-dive/README.md', r'ソルバー (\d+)、最適化 (\d+) です', ['sol', 'opt']),
+    ('site/README.md', r'ソルバー (\d+) ページ、最適化 (\d+) ページ', ['sol', 'opt']),
+    ('book/deep-dive/solvers/index.md', r'(\d+) ページがそろっています', ['sol']),
+    ('book/deep-dive/solvers/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['sol1']),
+    ('book/deep-dive/solvers/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['sol2']),
+    ('book/deep-dive/solvers/index.md', r'### L3 [^（\n]*（(\d+) ページ', ['sol3']),
+    ('book/deep-dive/optimization/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['opt1']),
+    ('book/deep-dive/optimization/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['opt2']),
+    ('book/deep-dive/optimization/index.md', r'### L3 [^（\n]*（(\d+) ページ', ['opt3']),
+]
+
+
+def problems(rel, text, pattern, names, real):
+    found = re.findall(pattern, text, re.M | re.S)
+    if not found:
+        return [f'{rel}: 数字の文が見つからない: {pattern}']
+    out = []
+    for hit in found:
+        hit = (hit,) if isinstance(hit, str) else hit
+        for number, name in zip(hit, names):
+            if int(number) != real[name]:
+                out.append(f'{rel}: {name} は文書に {number}、実物は {real[name]}（{pattern}）')
+    return out
+
+
+class EntryDocsCountsTest(unittest.TestCase):
+    def test_numbers_in_entry_docs_match_what_is_counted(self):
+        real = actual()
+        bad = []
+        for rel, pattern, names in CHECKS:
+            bad += problems(rel, read(rel), pattern, names, real)
+        self.assertEqual(bad, [], '\n' + '\n'.join(bad))
+
+    def test_counted_values_are_what_the_docs_were_written_for(self):
+        # 数え方そのものの壊れ（glob の取りこぼしで 0 になる）で、文書との照合が通ってしまうのを防ぐ。下限だけ
+        real = actual()
+        for name, floor in (('jobs', 15), ('slides', 489), ('sol', 35), ('opt', 40), ('appx', 4), ('ch_nb', 36), ('dd', 26), ('chapters', 36), ('browser_tests', 8)):
+            self.assertGreaterEqual(real[name], floor, name)
+        self.assertEqual(real['nb'], real['ch_nb'] + real['dd'])
+        self.assertEqual(real['sol'], real['sol1'] + real['sol2'] + real['sol3'])
+        self.assertEqual(real['opt'], real['opt1'] + real['opt2'] + real['opt3'])
+
+    def test_the_check_fails_on_the_stale_numbers_it_was_written_for(self):
+        real = {'jobs': 15, 'sol': 35, 'opt': 40, 'nb': 62}
+        stale = 'Checks run in GitHub Actions (13 jobs). ( 25 pages on ODE/DAE solvers, 27 on optimization'
+        self.assertEqual(len(problems('x.md', stale, r'GitHub Actions \((\d+) jobs\)', ['jobs'], real)), 1)
+        self.assertEqual(len(problems('x.md', stale, r'\( ?(\d+) pages on ODE/DAE solvers, (\d+) on optimization', ['sol', 'opt'], real)), 2)
+        self.assertEqual(len(problems('x.md', 'no number sentence here', r'(\d+) marimo notebooks', ['nb'], real)), 1)
+        self.assertEqual(problems('x.md', 'Checks run in GitHub Actions (15 jobs).', r'GitHub Actions \((\d+) jobs\)', ['jobs'], real), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

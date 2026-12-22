@@ -7,7 +7,7 @@ mise run site:build    # npm ci（版は package-lock.json）→ astro build →
 mise run site:check    # 上に加えて、36 章・掘り下げ資料のページ・入口のページ（押すまで外部へ接続しない・固定の版・設定が `.mo` と一致）・H1・内部リンク・外部の読み込み 0・絶対パスなしを検査
 ```
 
-- 掘り下げ資料（`../book/deep-dive/`、章の外の参考書。S123）は `deepdive` のコレクションが読み、`/deep-dive/`（README）、`/deep-dive/solvers/`（入口）、`/deep-dive/solvers/<ページ>/` に出す。`_` で始まるファイル（雛形）は出さない。
+- 掘り下げ資料（`../book/deep-dive/`、章の外の参考書。S123）は `deepdive` のコレクションが読み、`/deep-dive/`（README）、`/deep-dive/solvers/`（入口）、`/deep-dive/solvers/<ページ>/` に出す。最適化の資料（S127）も同じで、`/deep-dive/optimization/`（入口）と `/deep-dive/optimization/<ページ>/` に出す（ソルバー 35 ページ、最適化 40 ページ）。`_` で始まるファイル（雛形）は出さない。
 - 付録（`../book/appendix/`、Notebook で学ぶ。S162）は `appendix` のコレクションが読み、`/appendix/notebooks/`（入口）と `/appendix/notebooks/<ページ>/` に出す。
 - 公開しない。`SITE_BASE`（サブパス）と `SITE_REPO_URL`（サイトに無いファイルへのリンク先）は、公開先が決まってから渡す。
 - 外部の CDN・フォント・解析タグを読まない。依存は `package.json` の正確な版と `package-lock.json` で固定し、`npm ci` で入れる。
