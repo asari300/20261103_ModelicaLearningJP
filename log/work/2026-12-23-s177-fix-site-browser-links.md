@@ -30,7 +30,7 @@ main f6b54ee の CI run 51183929266 で `site` ジョブが落ちた（`test_bro
 - `tests/test_site_build.py`（`site:check` の試験部分。ビルドは手元で `npm run build`）: 15 件 OK、直す前は 1 件失敗。
 - `tests.test_browser_entry` + `tests.test_unknowns_2026_12` + `tests.test_entry_docs_counts`: OK（件数は報告）。
 - core の全体: 未実行（変えたのは browser.md と試験 2 つだけ。CI が回す）。
-- CI: 【親が記入】
+- CI: S177 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
