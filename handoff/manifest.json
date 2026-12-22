@@ -1,6 +1,6 @@
 {
-  "git_base": "db55dabae9a1d10aa5b4c5a2ff53f68ffc12ba00",
-  "created_utc": "2026-12-17T08:35:50.947419+00:00",
+  "git_base": "798e2ef981da388c75243e9b828a80112b4b2cc3",
+  "created_utc": "2026-12-22T20:39:21.581299+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -269,13 +269,13 @@
     },
     {
       "path": "FILES.md",
-      "size": 12097,
-      "sha256": "9285250fa40dc3dde016491edd52b0a57788f042f8888b26984be8e395362184"
+      "size": 13251,
+      "sha256": "4d2d09184aee87ab2c1f54ccdbe66906a1cd2a2350ba135668eaee544ab75e99"
     },
     {
       "path": "HANDOFF.md",
-      "size": 9671,
-      "sha256": "fa15dbfff12098f32db9110b0f638bdab2b337c7f1a2671ee5f4cb25ab5a14e4"
+      "size": 10255,
+      "sha256": "2d7e5f754c724e9a4d8c42787d796fe03f215c1df0008fe521f16e4f7ae819b2"
     },
     {
       "path": "LICENSE",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 35570,
-      "sha256": "9126c8fb00544fdf698cfb6ca11a822a8b70755c043b2a59788d8b4cd4b91cce"
+      "size": 39153,
+      "sha256": "ca0f2d986b3950879ec0dcf194b26514949c505d228200820435da9b6b62498d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -494,8 +494,8 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 6396,
-      "sha256": "e5e171b99f71531d720c75cfd2cdee45ebb109a7421e90d1e6434b46fab83399"
+      "size": 6856,
+      "sha256": "e5a03f9d2b1c61cd02f0554352fd424b42a0525cbcc3b7411fe16558ec79d813"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
@@ -1794,8 +1794,8 @@
     },
     {
       "path": "book/index.md",
-      "size": 5166,
-      "sha256": "d6ecff50acaefacf1026d5ab9c58247e67d825578403e428e8db11ff5629f6d4"
+      "size": 8261,
+      "sha256": "4791bc203c1b4ec54e53cb416e1ab264415e100e1791206cfaa64ea5d85d64bb"
     },
     {
       "path": "book/references.md",
@@ -4284,8 +4284,8 @@
     },
     {
       "path": "doc/adr/0008-astro-site.md",
-      "size": 3898,
-      "sha256": "04dd6cfda1900d9981671a6739e99055087bdee958cc66c1faf4492dcb4cc110"
+      "size": 4267,
+      "sha256": "ebdd167df108b904a7d65442bb9a6eb5980bc581bf3c9377002d0aeb5d57e483"
     },
     {
       "path": "doc/adr/0009-browser-entry-island.md",
@@ -4489,8 +4489,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 162133,
-      "sha256": "5ca602ba7cfd978650ad9d832f9d1dd3b62e14c2a336e89901b0149e738c0494"
+      "size": 164027,
+      "sha256": "4e168030f9aeed91826aba2a2d9da357f4c471f805dc7ad0291be40708e45710"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4504,8 +4504,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 17527,
-      "sha256": "ffe20722d27b8d4a73c34757e8eeb6a7b1eb8596aee1795a33ae3f578a22feac"
+      "size": 18157,
+      "sha256": "b15690610d415af10c53499fc773e307de513ab44cf84bbc1f0747cdbc5a638b"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -4734,8 +4734,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 131046,
-      "sha256": "4fefcde8621615ce2a48074865cfa4782474f6356371df54a70e05248b390915"
+      "size": 132000,
+      "sha256": "13dfe49bd1f455dcddfbc2700049203134c273232014ab99fce41a9da015bf2d"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6393,6 +6393,16 @@
       "sha256": "61374f546521e222e32ca9cdc6ebfea1273a450fa5ec0edf82e624b36e842adf"
     },
     {
+      "path": "doc/sessions/S171-entry-docs-stale-sweep/slides.html",
+      "size": 3338,
+      "sha256": "cdf52863d13695875e86126781ead1c9c9f6dc4d68913a1e0f6a1e16d81f1b0d"
+    },
+    {
+      "path": "doc/sessions/S171-entry-docs-stale-sweep/\u89e3\u8aac\u66f8.md",
+      "size": 9873,
+      "sha256": "48f6c3a9cebdaec6651af1be06b5b465cb3a5c95a59ddc6535833dcb0d4adb05"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7568,6 +7578,11 @@
       "sha256": "16148c6f2a92e7c7ec635d590bd02e0de022ae8d57d1a1cca8c3426ddc9a3020"
     },
     {
+      "path": "log/work/2026-12-23-s171-entry-docs-stale-sweep.md",
+      "size": 4397,
+      "sha256": "fc8f413c1a74c93a05ada749708db98f84dc31ac819777a6b0641ac17ef31858"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -7624,8 +7639,8 @@
     },
     {
       "path": "scripts/build_slides.py",
-      "size": 5846,
-      "sha256": "d2cbe8371bfdb0ece5184ddbe3570fff99f7bb54813147fa6398baddb39b565e"
+      "size": 6531,
+      "sha256": "582a9e72d42f807388d5232721038954a52f2e563a07d9249c7789c64fd8b8ad"
     },
     {
       "path": "scripts/environment.py",
@@ -7704,8 +7719,8 @@
     },
     {
       "path": "site/README.md",
-      "size": 2666,
-      "sha256": "5e6644dc09785e150c3557d508c4ffb998c8e7a62d3a8c105bed16edf3cd91cb"
+      "size": 2858,
+      "sha256": "87b4e2e90b9966e36cff9a249a5fc5d728059ac62ce3d6c6cf330107c7dac900"
     },
     {
       "path": "site/astro.config.mjs",
@@ -7744,8 +7759,8 @@
     },
     {
       "path": "site/src/layouts/Base.astro",
-      "size": 1386,
-      "sha256": "b834c4776186e1443414b0c3f1380353e132941629108a009690f7c61caab046"
+      "size": 1517,
+      "sha256": "d5b0442cc78a050eafd3a5bc45f4e8db31bf82e5d145e559363e34ca92e3b8ba"
     },
     {
       "path": "site/src/lib/book.ts",
@@ -8014,8 +8029,8 @@
     },
     {
       "path": "slides/index.html",
-      "size": 4331,
-      "sha256": "37538a54f98495815759e1fdbabaf38b662b16c79617c39d791ace66e5d7f577"
+      "size": 4880,
+      "sha256": "9e9eac8ffaed769be202627e58b4b431657ec589fe27a26c56eb69f14113dfda"
     },
     {
       "path": "src/C/thermal-fmu-nif/thermal_fmu_nif.c",
@@ -9294,8 +9309,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 34756,
-      "sha256": "1ce1d65e5eb91c3c162d88868ec46d3879e6d89426b8f1afb78d7a079f57d172"
+      "size": 35728,
+      "sha256": "e5548329171f0a5e559967341f623da8c2ff483a73687473e778fd78487a1aa2"
     },
     {
       "path": "src/marimo/_common.py",
@@ -9743,6 +9758,11 @@
       "sha256": "a5a94f69fd4957e5a085c21e54730571ef7d4f6f04eff1de2e80017506a480b0"
     },
     {
+      "path": "tests/test_entry_docs_counts.py",
+      "size": 9687,
+      "sha256": "8af52d4095dc866cc0a71c7c3b79db5ede729686dc4c356d535c23849a65bfff"
+    },
+    {
       "path": "tests/test_existing_code_fixes.py",
       "size": 9144,
       "sha256": "087f5dad5d31cfc89da01d5a433a8a1d29d7ff72922d1edc9cc36cd6ccd461c4"
@@ -10094,8 +10114,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3168,
-      "sha256": "f91a0a0e168b41f5f503c3f15063d47445eb151716e8406e70bb4c497f0f7869"
+      "size": 3201,
+      "sha256": "6f56a43f9932bdf3adcde9f6418c7262e8470f3bb6952548fa87608a98287c18"
     }
   ]
 }
