@@ -290,7 +290,7 @@ def _():
 @check('L2-10-2')
 def _():
     scan = {r['period']: 100 * r['sd_g'] for r in oed.period_scan()[0]}
-    return [scan[p] for p in (7200, 8400, 9600, 10800, 12000, 21600)]
+    return [scan[p] for p in (7200, 8400, 9600, 10800, 12000, 21600, 1200, 6000)] + [1200, 6000]
 
 
 @fact('L2-10-2')

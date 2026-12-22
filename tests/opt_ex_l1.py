@@ -160,20 +160,22 @@ def _():
         r = gr.fd_bfgs(ts, y, None, h)
         out += [r['iterations'], r['evals'], r['trace'][-1]]
     r = gr.fd_bfgs(ts, y, None, 1e-10)
-    return out + [math.exp(r['x'][0]), math.exp(r['x'][1]), r['trace'][-1] / 1e-6]
+    return out + [math.exp(r['x'][0]), math.exp(r['x'][1]), r['trace'][-1] / 1e-6, 1e-4]
 
 
 @fact('L1-5-3')
 def _():
     ts, y = gr.data()
-    return gr.fd_bfgs(ts, y, None, 1e-10)['stopped'] == 'max_iter' and gr.fd_bfgs(ts, y, None, 1e-8)['stopped'] == 'converged'
+    base = gr.fd_bfgs(ts, y, None, 1e-10)['stopped'] == 'max_iter' and gr.fd_bfgs(ts, y, None, 1e-8)['stopped'] == 'converged'
+    same = all(gr.fd_bfgs(ts, y, None, h)['iterations'] == 12 for h in (1e-4, 1e-6, 1e-8))   # 刻みを 1e-4 から 1e-8 に小さくしても反復は同じ
+    return base and same
 
 
 # --- L1-6 -------------------------------------------------------------------------------------------------------------
 
 @check('L1-6-1')
 def _():
-    return [1000 // 20, 1000 / 115, 10000 // 20, 10000 // 50, 10000 // 20 - 1, 10000 // 50 - 1, 1000 // 20 - 1]
+    return [1000 // 20, 1000 / 115, 10000 // 20, 10000 // 50, 10000 // 20 - 1, 10000 // 50 - 1, 1000 // 20 - 1, (10000 // 20) / (10000 // 50)]
 
 
 @fact('L1-6-1')
@@ -303,7 +305,7 @@ def _():
     out = []
     for r in rows:
         out += [r['train'], r['valid'], r['valid'] / r['train'], r['loo']]
-    return out + [15]
+    return out + [len(su.samples(16)[0]) - 1, len(su.samples(16)[0])]
 
 
 @check('L1-10-3')
