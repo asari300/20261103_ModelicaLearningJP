@@ -35,3 +35,18 @@
 - 実行した（手元）: yomiyasu のスキル（run と verify、種類 manual）。意味が変わる恐れ 0 件。
 - 実行した（手元）: S175 の監査の申し送り（8 点）を 70 問に 1 問ずつ当てた。数字の誤りは 0 件、理由の説明と問いの文を 20 か所直した（内訳は解説書の「決定と理由」）。L1 の実行の問い 11 問は書いたとおり実行して、解答と一致した。試験は 6 件 OK（約 6 秒）。
 - ページの本文の誤り（直していない）: `book/deep-dive/optimization/l1-12-stop-scale-start.md` 41 行目「初期勾配との比にすると、どの `s` でも 11〜12 反復で、誤差はそろいます」。`startstop.unit_study(ts, y)` では、相対の誤差が `s = 0.0001` で 5.16e-9、`s` が 0.01 以上で 6.48e-7 と、2 桁違う（反復の数は 11〜12 でそろう）。同ページ L1-5 の丸め誤差の見積もり 5e-7 K² は、実測の停滞（`gradient.fd_bfgs(ts, y, None, 1e-10)` の最後の勾配 1.86e-5）の約 37 分の 1（本文は見積もりと断っている）。
+- 最終の `scripts/validate_all.py`（core、main の S175 を取り込んだ後）: PASS=1064 FAIL=0 SKIP=0（796 秒）。`tests/test_optimization_exercises.py` 6 件と `tests/test_solver_exercises.py`（S175 で拡張）を含む。
+- `check_docs.py`: 文書 683 件、リンク 1793 件中の切れ 0 件
+- `scripts/validate_repository.py`: 0 validation error(s)（`.yomiyasu/` の作業ファイルを残したままだと 17 件出たので、消してから実行した）
+- `scripts/build_figures.py --check`: 44 modules, 471 files, 0 differences, 0 errors
+- manifest の `verify`: 最後のコミットで実施
+- CI（push 後）: 【親が記入】
+- セッション記録の `--check`: 親が行う。
+- 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 追加行 0 件（`git log main..HEAD --format=%ae` は noreply のみ）
+
+## 残したこと
+
+- 試験の外の数字: 問題の文で与えた 496 個と、解答に書いた 10 未満の整数・式の途中の数字（目で確かめた）。
+- `mise install --locked` は、全体の pnpm・bun の固定で失敗した。`sh scripts/setup.sh` で `.venv` を作った。
+- 問いが引用する本文の数字は S172 が本文を直す前のもの。S172 のマージ後に、問いの数字と本文を突き合わせ直す（引用した値の一覧は解説書の「次回」に書いた）。
+- L3 の問いは別のセッション。
