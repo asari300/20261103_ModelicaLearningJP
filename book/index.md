@@ -15,6 +15,8 @@
 - ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす入口）
 - [付録 A Notebook で学ぶ](appendix/notebooks/index.md)（4 ページ。OMNotebook・Jupyter（Julia）・marimo を比べ、同じ RC を動かして記録と照合する）
 
+ソルバーの掘り下げ資料には、読んだあとに手を動かして確かめる問い（解答つき）があります: [L1](deep-dive/solvers/exercises/l1.md)・[L2](deep-dive/solvers/exercises/l2.md)・[L3](deep-dive/solvers/exercises/l3.md)。
+
 ## 道筋のどこで章の外へ降りるか
 
 各資料の入口が「どの章の続きか」を書いている所を、道筋ごとに集めた表です。資料は上から順に読むものではなく、必要になったページだけ降ります。L1 は微積分の初歩、L2 は線形代数と微積分、L3 はツールの経験が前提です。ノートは `src/marimo/` の marimo で、手元で動かします（サイトには載りません）。

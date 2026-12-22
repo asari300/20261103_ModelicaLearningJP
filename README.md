@@ -12,6 +12,7 @@
 
 - [日本語36章の目次](book/index.md)（章の外の入口も、ここから読める）
 - 章の外: [ソルバーの掘り下げ資料](book/deep-dive/solvers/index.md)（35ページ）・[最適化・スイープ・同定の掘り下げ資料](book/deep-dive/optimization/index.md)（40ページ）・[インストール無しで動かす入口](book/start/browser.md)・[付録 A Notebook で学ぶ](book/appendix/notebooks/index.md)（4ページ）。型は [掘り下げ資料とは](book/deep-dive/README.md)
+- 確かめる問い（解答つき）: ソルバーの掘り下げ資料の [L1](book/deep-dive/solvers/exercises/l1.md)・[L2](book/deep-dive/solvers/exercises/l2.md)・[L3](book/deep-dive/solvers/exercises/l3.md)
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
 - [用語集](book/glossary.md) / [一次情報](book/references.md)
