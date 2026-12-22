@@ -1,4 +1,6 @@
-# `src/marimo/`: 章ごとのノートブック
+# `src/marimo/`: 章と掘り下げ資料のノートブック
+
+ノートブックは 62 本ある（2026-12-23 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 26 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、下の 2 つの節）。`_` で始まる 5 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
 
 小さな章ごとに、スライド・解説へのリンク・図・対話・`.mo` の実行を 1 本の marimo ノートブック（`chNN_<slug>.py`）にまとめる（S053）。本文（`book/chapters/`）が正本で、ノートブックは本文を写さない。
 
@@ -145,6 +147,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | `tests/test_marimo_dd_solver.py`（core、marimo を import しない） | `dd_solver_*.py` の静的な検査と、`_dd_solver.py` の計算の CSV との照合（S150） |
 | `tests/test_marimo_dd_solver_extra.py`（core、marimo を import しない） | S166 の `dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py` の部品 `_dd_solver_extra.py` を、既定の値・ページの格子の値・スライダーと選択肢の全域で計算し、CSV と照合する。静的な検査は上の試験が同じ型で見る |
 | `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
+| `tests/test_marimo_dd_optimization_extra.py`（core、marimo を import しない） | S167 の 7 本の部品 `_dd_optimization_extra.py` を既定の値で計算し、`data/optimization-extra-a/`・`-extra-b/` の CSV と照合する |
+| `tests/test_entry_docs_counts.py`（core） | 入口の文書（この README を含む）に書いたノートの本数が、`ls` で数えた本数と合う（S171） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
 
