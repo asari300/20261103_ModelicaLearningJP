@@ -35,7 +35,7 @@
 - `scripts/validate_repository.py`: 0 validation error(s)
 - `scripts/build_figures.py --check`: 44 modules, 471 files, 0 differences, 0 errors（main を取り込む前に実行。取り込んだ S171 は図に触れていない）
 - manifest の `verify`: 最後のコミットで実施
-- CI（push 後）: 【親が記入】
+- CI（push 後）: S173 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が行う。
 - 差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 追加行 0 件（`git log main..HEAD --format=%ae` は noreply のみ）
 
