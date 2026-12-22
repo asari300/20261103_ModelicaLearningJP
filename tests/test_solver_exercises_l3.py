@@ -240,7 +240,7 @@ def _():
     dec = [float(_dt('Decay', 'bdf', d)['max_error']) for d in ('0.1', '0.01', '0.001')]
     st2 = [float(_dt('Stiff2', 'bdf', d)['max_error']) for d in ('0.1', '0.01', '0.001')]
     given = (_dt('Stiff2', 'bdf', '0.1')['max_error'], _dt('Stiff2', 'bdf', '0.01')['max_error'], _dt('Stiff2', 'bdf', '0.001')['max_error'])
-    return same and given == ('1.278e-06', '1.283e-06', '2.866e-06') and dec[0] <= dec[1] <= dec[2] and st2[0] < st2[1] < st2[2] \
+    return same and page_has('l3-4', 'Optional fixed output interval') and given == ('1.278e-06', '1.283e-06', '2.866e-06') and dec[0] <= dec[1] <= dec[2] and st2[0] < st2[1] < st2[2] \
         and (_rtol('Stiff2', 'bdf', '1e-6'), _rtol('Stiff2', 'bdf', '1e-8'), _rtol('Stiff2', 'bdf', '1e-10')) == (1.283e-06, 6.772e-08, 1.128e-09)
 
 
