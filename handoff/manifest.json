@@ -1,6 +1,6 @@
 {
-  "git_base": "7f9770a0a4167176f3f0e5688dbaeb7fd493e386",
-  "created_utc": "2026-12-22T22:15:02.330518+00:00",
+  "git_base": "b537b8c23cc9b7c2b52990353097d1d89e30c9e7",
+  "created_utc": "2026-12-22T22:36:03.018051+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -1814,8 +1814,8 @@
     },
     {
       "path": "book/start/browser.md",
-      "size": 11338,
-      "sha256": "6ddcef082510c8c0ec8ff3da6544eacf804379b4fce216773ae8093febf4fda9"
+      "size": 11334,
+      "sha256": "89b5aeedf574a78ebfda18ea7403ec74697bf6eb8487d3954f2e0497366a9bf7"
     },
     {
       "path": "catalog/compatibility.md",
@@ -4564,8 +4564,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 165556,
-      "sha256": "2c20c196ebafcc593f907ee3b6c92638f7fbc9e6bec39a68e4f37e70dffdeb9b"
+      "size": 165839,
+      "sha256": "d9ec958b77beec6d45ed2b9b63db027c6711ec6e1421ea484a319c1926c0ec54"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4809,8 +4809,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 134200,
-      "sha256": "090d429033a33f0c5c3283701a7ee21b641ec2378b9bc40905b47aa593d95413"
+      "size": 134571,
+      "sha256": "d0d596dabe119f05e4f45ec6c12239f035364f1c6f1c1f603675240cf3a2ad3f"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6508,6 +6508,16 @@
       "sha256": "a95795b9523063c94dd0c7e188fe2ec5ec21b796a481c2bde6369bd6abb62317"
     },
     {
+      "path": "doc/sessions/S177-fix-site-browser-links/slides.html",
+      "size": 2260,
+      "sha256": "00578facf655f3581c6305cfa5e97ea8adeca18ccf75e2b422ef44d667298dee"
+    },
+    {
+      "path": "doc/sessions/S177-fix-site-browser-links/\u89e3\u8aac\u66f8.md",
+      "size": 2094,
+      "sha256": "47a4d21f9c5267ddb70d1036a2e1aad5ec503b089042fbbd5838d24b6635e9f8"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7716,6 +7726,11 @@
       "path": "log/work/2026-12-23-s175-solver-exercises-audit.md",
       "size": 3159,
       "sha256": "5ec624fb617f7efe9a09e6d3a762c3c2ab004ef22ced1c3bb314bf62c9b966e3"
+    },
+    {
+      "path": "log/work/2026-12-23-s177-fix-site-browser-links.md",
+      "size": 2183,
+      "sha256": "bb6583e24e54230a7c1ec0ddb169980c26760bcb3410ad380e12164e2c3a6f00"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -9844,8 +9859,8 @@
     },
     {
       "path": "tests/test_browser_entry.py",
-      "size": 2972,
-      "sha256": "5493ce67e999bc1870f0631af8b9cb0e43844a2cf0b09a957b6c481b467a897b"
+      "size": 3411,
+      "sha256": "e7c4e146def047849a3be44d722564076beae27dffeb14c3688c86a2fd2745f4"
     },
     {
       "path": "tests/test_catalog.py",
@@ -10274,8 +10289,8 @@
     },
     {
       "path": "tests/test_unknowns_2026_12.py",
-      "size": 8316,
-      "sha256": "5e9c8ba61ef20437c7ab81ba4b7eb3b040df606be100a10e48aace51ee2d404a"
+      "size": 8425,
+      "sha256": "bc4865a0fb65aef3cc22758ddfdbff7f6ce197f9b0dcb545a9a9da870123557b"
     },
     {
       "path": "tests/validation_groups.json",
