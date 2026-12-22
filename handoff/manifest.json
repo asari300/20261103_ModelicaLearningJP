@@ -1,6 +1,6 @@
 {
-  "git_base": "7f71e732a7c128177272f6584dadf407f5d282c4",
-  "created_utc": "2026-12-22T21:22:44.312037+00:00",
+  "git_base": "0d957cb894f7592fba2e32e5d86dd6a02839adb8",
+  "created_utc": "2026-12-22T22:11:24.415320+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -494,8 +494,8 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 9990,
-      "sha256": "749c6bdcc29e93e9fb9c24a169b51e3b17dbf8b20145a728eb0ac235a3530605"
+      "size": 10837,
+      "sha256": "414ed177d16bdabe1931565ae6f1f10e74186ea53e38cd528cf7a9404c5d3eb7"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
@@ -709,13 +709,13 @@
     },
     {
       "path": "book/deep-dive/solvers/exercises/l1.md",
-      "size": 31447,
-      "sha256": "b0ecbd99ec626faf67d49973ea5249a4227d3c43cd86b38b00a7a70f52ec87bb"
+      "size": 32158,
+      "sha256": "0b1221c6514ec3d8ec6557372a739d876ad167ed4e2437f54cafba30516fac4a"
     },
     {
       "path": "book/deep-dive/solvers/exercises/l2.md",
-      "size": 30718,
-      "sha256": "22c4eb99d00a6cca85c959ed99cd744e8a6b50e601e6d0cbdb129e22fd19d1f8"
+      "size": 31760,
+      "sha256": "4c9ad910a3941c7693ea24e8be22add250d70f06127aeca560cbd48c674c7325"
     },
     {
       "path": "book/deep-dive/solvers/index.md",
@@ -4358,6 +4358,11 @@
       "sha256": "f4f8ced00cb162e410531847140240abf4f9aa2bc252d7d79a7bf8cfb11df7ca"
     },
     {
+      "path": "doc/audit/2026-12-23-solver-exercises.md",
+      "size": 7911,
+      "sha256": "a16d0a243de5d811e0057af4dbbcaa5af9940118de7e63c063b6c8efd1cecd97"
+    },
+    {
       "path": "doc/plan/book-chapter-template.md",
       "size": 8012,
       "sha256": "7364a0f8891add4f201815575659d995dadbc01fa66604e42bd8c726e7e7ac01"
@@ -4499,8 +4504,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 164520,
-      "sha256": "5d1562342a848e4ff42990303e57296959a197b86658d5f4d22575037385af0d"
+      "size": 164938,
+      "sha256": "ff413814b515ee250974a941f417d2238a8b4c52864c4dda16e1a127b6e278de"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4744,8 +4749,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 132886,
-      "sha256": "5333a41385bf837e5f4957512b3fe48c56670315be4b1dccb8bca91269b89dc0"
+      "size": 133583,
+      "sha256": "eb0afee90323f1984deb5d103ee94c95d7067839226a1c7653d1e902394a81f3"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6423,6 +6428,16 @@
       "sha256": "adbd81bd22ba8b568a63c915dbb8014bc73ea5c2e4249c30cd36fd58def255a5"
     },
     {
+      "path": "doc/sessions/S175-solver-exercises-audit/slides.html",
+      "size": 3112,
+      "sha256": "12cd276a35ce43c71049bde61aec7f7efa3f8e9aff4e7e12b26afe74c0f51b66"
+    },
+    {
+      "path": "doc/sessions/S175-solver-exercises-audit/\u89e3\u8aac\u66f8.md",
+      "size": 2508,
+      "sha256": "a95795b9523063c94dd0c7e188fe2ec5ec21b796a481c2bde6369bd6abb62317"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6713,9 +6728,14 @@
       "sha256": "521dd5921c1514005e66c3aa1c9f1ef857e8c9efcdd20c12ebcd74219027e81d"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S175-solver-exercises-audit.md",
+      "size": 1284,
+      "sha256": "b4d9763336b6820dede009c0e798c625c51fe91bc0b5265c027afd30832cc226"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 12104,
-      "sha256": "437199c0494a94b51bdebeaf36580d346c9316a7c8889ab17167aaeb89ae1cff"
+      "size": 12416,
+      "sha256": "753e734a679d2de951514376bd2f65bbf3f5ab69dc18cfc5448253c6adeeafde"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -7611,6 +7631,11 @@
       "path": "log/work/2026-12-23-s173-solver-deep-dive-exercises.md",
       "size": 4186,
       "sha256": "dc97b154ca31d1849ea1c32318b418036f904c63c4284714d31ec6f96d5217f2"
+    },
+    {
+      "path": "log/work/2026-12-23-s175-solver-exercises-audit.md",
+      "size": 3159,
+      "sha256": "5ec624fb617f7efe9a09e6d3a762c3c2ab004ef22ced1c3bb314bf62c9b966e3"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10079,8 +10104,8 @@
     },
     {
       "path": "tests/test_solver_exercises.py",
-      "size": 23135,
-      "sha256": "0b3c695e66914d0afee5840e7e673c7cd56e2970e3f2a8229b0c96273663e710"
+      "size": 26744,
+      "sha256": "6efac31999b6c0ac72bd3c1dd36cb0858b12684bc68b26dee0fc50eeb0cbe9a4"
     },
     {
       "path": "tests/test_solver_experiments.py",
