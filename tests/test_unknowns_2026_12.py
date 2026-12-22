@@ -133,7 +133,7 @@ class PagesQuoteTheData(unittest.TestCase):
         for n in (920, 921, 924, 925, 926, 927, 929, 930, 931):
             line = next(l for l in refs.splitlines() if l.startswith(f'[{n}] '))
             url = line.split()[1]
-            self.assertTrue(any(f'({url})' in t for t in pages.values()), n)
+            self.assertTrue(any(f'({url})' in t or f'`{url}`' in t for t in pages.values()), n)   # 929・930 は確認の根拠で、リンクにせず URL を文字で書く（S177）
             found += 1
         self.assertEqual(found, 9)
         for n in range(920, 950):

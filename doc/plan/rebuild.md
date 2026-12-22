@@ -354,3 +354,4 @@ log/work/ log/sessions/ log/review/
 
 - ローカルブランチ `origin/main`、prunable な worktree `asari300/flatworm` は削除済み。主 checkout の未コミット `README.md` 差分は破棄済み（いずれもユーザー判断）。
 | 2026-12-23 | S172 | 完了（`feature/s172-resolve-unknowns-outside-chapters`。マージは親） | 章の外の【未確認】180 文を台帳にし（`doc/audit/2026-12-23-s172-unknowns-ledger.md`）、23 文を解消した。差分進化の範囲外の扱い・Ipopt の `bound_relax_factor`・optimizerNP の収束・gbode の名前・ROS2 の係数・OMNotebook の経路・Playground の README を、計算・手元の omc・ソースの読みで確かめた。`data/unknowns-2026-12/`、試験 15 件、出典 9 件（[920]〜[931] のうち）。上流の候補 8 を足した（送っていない）。 |
+| 2026-12-23 | S177 | 完了（`feature/s177-fix-site-browser-links`。マージは親） | main の CI の `site` ジョブ失敗を直した。`browser.md` の出典 [929]・[930] をリンクから URL の文字に変更。core に Markdown のリンクの試験を足した。 |
