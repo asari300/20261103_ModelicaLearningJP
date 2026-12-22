@@ -347,6 +347,7 @@ log/work/ log/sessions/ log/review/
 | 2026-12-17 | S168 | 完了（`feature/s168-notebook-appendix-audit`。マージは親） | S162 の付録 A「Notebook で学ぶ」を、空の venv と空の Julia の depot から手順をなぞって監査した（`doc/audit/2026-12-17-notebook-appendix.md`）。指摘 26 件（高 2・中 10・低 9・残 5。直したのは 21 件）。`rc_heat.onb` が OMNotebook のパーサの規則に合わず（直下の `GroupCell` を 1 つに、入力セルを `GraphCell` に直した）、IJulia の Conda の記述の誤りを直し、試験を 12 → 22 件にした。出典 [884]・[885] を足した。GUI のセルの評価は未実行。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-17 | S169 | 完了（`feature/s169-core-timeout-headroom`。マージは親） | `core` ジョブの `timeout-minutes` を 10 分から 30 分にした（最大 9.3 分で余裕 1.1 倍だった。ほかのジョブは 5 倍以上で変えない）。試験は変えていない。伸びの 68% は図のモジュール 44 個の再現性の試験で、次に 2 倍を切るのは core が約 1300 件（見積もり）。CI の結果は、マージ後に親が作業記録に書く |
 | 2026-12-23 | S171 | 完了（`feature/s171-entry-docs-stale-sweep`。マージは親） | 入口・全体像の文書の古い数字と抜けを実物に合わせた（README・FILES・HANDOFF・STATUS・計画・marimo の README・サイトの README とナビ・スライドの入口。CI 12・13 → 15 ジョブ、ブラウザの試験 7 → 8 件ほか 37 か所。数えた数は [解説書](../sessions/S171-entry-docs-stale-sweep/解説書.md) の 3 節）。`book/index.md` に道筋ごとに章の外へ降りる段の表を足し、`tests/test_entry_docs_counts.py`（core）で文書の数字を実物と照合する。サイトは 158 ページ（`site:check` 15 件 OK）。CI の結果は、マージ後に親が作業記録に書く |
+| 2026-12-23 | S173 | 完了（`feature/s173-solver-deep-dive-exercises`。マージは親） | ソルバーの L1・L2 に確かめる問いを 60 問（L1 31、L2 29）足した（`book/deep-dive/solvers/exercises/{l1,l2}.md`）。型は `book/deep-dive/README.md` の 1 節で、最適化と L3 も同じ型で書く。解答の数字は `tests/test_solver_exercises.py`（core、6 件）が計算し直して照合する。CI の結果は、マージ後に親が作業記録に書く。 |
 
 ## 6. 主 checkout 側の片付け（S002 時点で解決済み）
 
