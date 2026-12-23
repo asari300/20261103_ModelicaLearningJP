@@ -73,7 +73,7 @@ python3 src/Modelica/external/verify_aixlib.py /tmp/aixlib.log /tmp/aixlib-out
 
 ## 制限
 
-- 手元で通った 1 回に加え、CI の `ibpsa-aixlib` ジョブでも通った。IBPSA・AixLib は run 47007480352（main f9d8fc2、2026-12-03。14/14 成功）が最初で、run 48416949005（main 69c378a、2026-12-09 22:08 UTC 開始）でも IBPSA 343 式・AixLib 816 式の検査と物理の照合が通った。この run 全体は `precice` ジョブが GitHub の課金側の理由で開始されず failure（ほかの 13 ジョブは成功）。
+- 手元で通った 1 回に加え、CI の `ibpsa-aixlib` ジョブでも通った。IBPSA・AixLib は run 47007480352（main f9d8fc2、2026-12-03。14/14 成功）が最初で、run 48416949005（main 69c378a、2026-12-09 22:08 UTC 開始）でも IBPSA 343 式・AixLib 816 式の検査と物理の照合が通った。この run 全体は `precice` ジョブが開始されず failure（ほかの 13 ジョブは成功）。
 - IBPSA は master の commit。タグ付きのリリース（v3.0.0、2018）は MSL 3.2 系で、この教材の MSL 4.1.0 とは別の版。
 - 2 つとも 1 つの `Examples` だけ。他のクラス、ライブラリ付属の参照結果（`Resources/ReferenceResults`）との比較はしていない。
 - 検査の閾値は、手元の試し運転を見てから、式で説明できる幅に置いた（`verify_ibpsa.py`・`verify_aixlib.py` の冒頭）。

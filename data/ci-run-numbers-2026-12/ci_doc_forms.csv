@@ -1,0 +1,84 @@
+quantity_ids,doc_value,doc_regex
+fmi_pass,9,FMI(?: 群 | )9 ?件|FMI: PASS=9|FMI 9(?!・)
+ssp_pass,5,SSP(?: の構造の検査 | 群 )?5 ?件|SSP: PASS=5|`--ssp` の 5 件
+precice_rows,362,362 ?行
+precice_T_end;precice_modelica_TEnv_set_T_end,297.316666667,297\.316666667
+precice_T_end;precice_modelica_TEnv_set_T_end,297.316667,297\.316667
+precice_error;om_fmu_euler_diff;precice_modelica_TEnv_set_error;precice_cvode_error,5.68e-14,5\.68e-14
+precice_modelica_TEnv_unset_T_end,248.458,248\.458
+precice_modelica_TEnv_unset_error,48.9,48\.9 K
+slab100_analytic,0.1124,0\.1124
+slab100_fv1d,4.9e-4,4\.9e-4
+slab_steady,0.001,定常で 0\.001 K|0\.001 K（
+conv_space_20,0.098342,0\.098342
+conv_space_40,0.024771,0\.024771
+conv_space_80,0.0063351,0\.0063351
+conv_space_ratio_1,3.970,3\.970
+conv_space_ratio_2,3.910,3\.910
+conv_time_1,0.0069695,0\.0069695
+conv_time_2,0.0034818,0\.0034818
+conv_time_3,0.0017403,0\.0017403
+conv_time_ratio_1,2.002,2\.002
+conv_time_ratio_2,2.001,2\.001
+coupling_T0D_end,302.793333,302\.793333
+coupling_hot_wall_J,1.35799e7,1\.35799e7
+coupling_stored_J,1.35798e7,1\.35798e7
+coupling_drift_rel,9.7e-6,9\.7e-6
+coupling_indep_slab,7.5e-5,7\.5e-5
+coupling_indep_0d,1.9e-5,(?<![\d.])1\.9e-5
+om_rc_err,2.72e-6,2\.72e-6
+om_rc_err,2.7e-6,(?<![\d.])2\.7e-6
+om_spring_err,1.19e-5,1\.19e-5
+om_spring_err,1.2e-5,(?<![\d.])1\.2e-5
+om_heat_err,3.58e-4,3\.58e-4
+om_heat_err,3.6e-4,(?<![\d.])3\.6e-4
+om_spring_parts_diff,6.11e-16,6\.11e-16
+om_spring_parts_diff,6e-16,(?<![\d.])6e-16
+om_heat_parts_diff,3.99e-4,3\.99e-4
+om_heat_parts_diff,4e-4,(?<![\d.])4e-4
+om_room_switches,127,切替 ?127 ?回|127 回
+om_room_band_lo,292.650,292\.650
+om_room_band_hi,293.650,293\.650
+om_fluid_flow,14.62,14\.62(?!\d)
+om_fluid_flow,14.6,(?<![\d.])14\.6(?![\d])
+om_fmu10_err,0.96,(?<![\d.])0\.96 ?K
+om_fmu1_err,0.0924,(?<![\d.])0\.0924
+om_cvode10_err,5.79e-4,5\.79e-4
+om_closed_euler_vs_C,0.0239,0\.0239
+om_closed_cvode_vs_C,0.0127,0\.0127
+s017_cvode_first_jump,-0.042,[−-]0\.042 K
+s017_cvode_decay_ratio,0.903,0\.903 倍
+cm_RCComponents;cm_SpringMassComponents,23,23 と 23|23 の式と 23 の変数|23/23
+cm_HeatCapacityComponents,12,12 と 12|12/12
+cm_FluidCircuit,72,72 と 72
+rumoca_points,101,101 点
+rumoca_x10,0.36787963,0\.36787963
+rumoca_max_error,1.94e-7,1\.94e-7
+bld_checkmodel_eq,1247,1247 式
+bld_zone_min,19.84,19\.84
+bld_zone_max,22.00,22\.00 ?℃|〜22\.00
+bld_outdoor_min,-12.3,[−-]12\.3
+bld_outdoor_max,-1.1,[−-]1\.1 ?℃|〜[−-]1\.1
+bld_heater_on_fraction,0.85,暖房のオン時間 85 ?%|オン時間 85 ?%
+bld_wall_stored_J,1.403e7,1\.403e7
+bld_wall_port_J,1.405e7,1\.405e7
+bld_radiator_J,5.10e7,5\.10e7
+bld_heater_J,5.17e7,5\.17e7
+pof_windows,2000,2000 ?窓
+pof_room_end,308.944657,308\.944657
+pof_steady,309.197619,309\.197619
+pof_drift_rel,4.8e-11,4\.8e-11
+pof_indep_room,9.9e-12,9\.9e-12
+pof_indep_slab,5.1e-10,(?<![\d.])5\.1e-10
+ib_plugflowpipe_eq,343,343 式
+ib_aixlib_eq,816,816 式|AixLib 816
+ib_chemical_eq,264,264 式|Chemical 264
+ib_powersystems_eq,208,208 式|PowerSystems 208
+ib_omchemsim_eq,347,347 式|OMChemSim 347
+ib_virtualfcs_eq,253,253 式|VirtualFCS 253
+rust_esp32_passed,7,S008 の 7 件|手元で 7 件成功
+protocols_pass,8,protocols 8(?!\d)|PROTOCOLS: PASS=8
+browser_tests,7,7/7|7 件合格|7件合格
+rumoca_max_error,1.9e-7,(?<![\d.])1\.9e-7
+fmi_missing_input_warnings,5,5 つの入力に出た
+openfoam_apt_timeout_retries,3,3 ?回とも
