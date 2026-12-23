@@ -45,7 +45,7 @@
 <li>丸めの誤差は最大 0.05 ℃。丸めは実装で違う。Rust の <code>encode_temperature</code> は 0 から遠ざける四捨五入で、-0.25 ℃ は -2.5 から -3 になる。Python の <code>round(-2.5)</code> は偶数への丸めで -2 になる。両方の実装を比べるときは 0.1 ℃ の差が出る。</li>
 <li>float32 は IEEE 754 の 32 ビット（符号 1・指数 8・仮数 23、指数の偏り 127）である [67]。21.5 は <code>2^4 × 1.34375</code> で、ビット列は 0x41AC0000。上位 16 ビット 0x41AC と下位 16 ビット 0x0000 が 2 語になる。</li>
 </ol>
-</section><section class="slide" id="slide-4" aria-label="数値例 1: 温度をレジスタ語に"><h2>数値例 1: 温度をレジスタ語に</h2><p>値はコードの出力（<code>int16_encoding.csv</code>）。語は 0 番地の 1 語で、応答のデータ部の 2 バイトは上位が先である。最後の列は本物のクライアントと本物のサーバの処理（メモリ上の接続）で復号した値である。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例 1: 温度をレジスタ語に"><h2>数値例 1: 温度をレジスタ語に</h2><p>値はコードの出力（<code>int16_encoding.csv</code>）。語は 0 番地の 1 語で、応答のデータ部の 2 バイトは上位が先である。最後の列は自作のクライアントと自作のサーバの処理（メモリ上の接続）で復号した値である。</p>
 <table>
 <thead>
 <tr>
@@ -311,7 +311,7 @@ python3 src/Python/controls/modbus_loopback.py
 python3 -m unittest tests.test_modbus_loopback -v
 cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
 </code></pre>
-<p>1 本目は <code>data/register-encoding/</code> に CSV 4 本と図 2 枚を作る。TCP と RTU の枠は Python の本物のサーバ処理とクライアントをメモリ上でつなぎ、ソケットを開かずに作る。RTU の枠は独立に書いた CRC の計算で作り、<code>src/Rust/esp32-modbus/src/lib.rs</code> の試験の値と同じバイト列であることを、作るたびに確かめる。2 本目は 127.0.0.1 の実ソケットで 21.5 ℃ を読む。3 本目はその試験、4 本目は Rust の単体試験（7 件）である。</p>
+<p>1 本目は <code>data/register-encoding/</code> に CSV 4 本と図 2 枚を作る。TCP と RTU の枠は Python の自作のサーバ処理とクライアントをメモリ上でつなぎ、ソケットを開かずに作る。RTU の枠は独立に書いた CRC の計算で作り、<code>src/Rust/esp32-modbus/src/lib.rs</code> の試験の値と同じバイト列であることを、作るたびに確かめる。2 本目は 127.0.0.1 の実ソケットで 21.5 ℃ を読む。3 本目はその試験、4 本目は Rust の単体試験（7 件）である。</p>
 </section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/register-encoding/int16_wrap.svg" alt="温度のレジスタ語。-30〜30 ℃ で、0 以上は 0〜300、負は 65236〜65535 に分かれ、破線は符号ビット 32768" /></p>
 <p>横軸は温度（℃）、縦軸はレジスタ語（符号なし）である。青は 0 ℃ 以上で語は 0〜300、赤の破線は負の温度で語は 65236〜65535 に出る。-0.5 ℃ が 65531、0 ℃ が 0 で、連続した温度なのに語は 65536 の壁をまたいで不連続になる。符号なしとして読む取り違えはこの壁で 6552.6 ℃ のような値を作る。</p>
 <p><img src="../../data/register-encoding/float32_orders.svg" alt="float32 の読み順の取り違え。縦軸は復号した値の絶対値の常用対数で、ABCD が 1.33、他の 3 つは -41 から -12" /></p>
@@ -328,7 +328,7 @@ cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
 <tbody>
 <tr>
 <td>符号化の表、フレームの表、取り違えの表</td>
-<td>実行した（手元、Python。ソケットなしの本物のサーバ処理とクライアント）</td>
+<td>実行した（手元、Python。ソケットなしの自作のサーバ処理とクライアント）</td>
 <td>図のモジュール（2026-12-02、S065）</td>
 </tr>
 <tr>
