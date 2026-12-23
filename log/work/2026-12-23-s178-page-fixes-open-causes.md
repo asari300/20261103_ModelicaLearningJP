@@ -21,7 +21,8 @@
 - L3-9 の「履歴が残ると根を見落とす理由」は未解明。FMPy・SUNDIALS は動かさない決まりで、確かめられなかった。
 - 追加（S179 の再現）: F（L3-11 の `S = W`。表の W = 7996、S = 4999 に対し、S = W は分解と解の部品だけ）と G（L3-5 の「通信刻みに依らず」。C 製の誤差は刻みを小さくすると増える）をページの文で直した（試験が先、4000 字以下: L3-11 3275、L3-5 4000）。問い L3-5-1・L3-6-1・L3-6-2・L3-9-1・L3-11-1 は、すでに合っており変更なし。
 - 最適化のページの数字は変えていない（L1-9・L1-12・L2-6・L2-10 は文だけ。L1-12 の「誤差はそろう」は文の直しで、表は元から正しい）。
-- 親が見るべき点: 最適化の問い `book/deep-dive/optimization/exercises/l1.md` の 521 行（L1-12-2 の解答）の 1 か所を、本文の説明に合わせて最小に直した。
+- 試験が固定する語（L1-8 の「RoomControl で 99212 歩」）に合わせ、L1-8 は「99212 歩（統計の値。実際の積分は 757 回）」と書いた。`doc/research/sources-book.json` に [932]〜[936] を足し、`book/references.md` の件数表を更新した。
+- 親が見るべき点: 最適化の問い `book/deep-dive/optimization/exercises/l1.md` の 521 行（L1-12-2 の解答）の 1 か所を、数字を入れない言い方（「ごく小さい値までしか下がらず、s が大きいと 1e-6 に届かない」）に最小に直した。S180 もこのファイルを触る可能性がある。
 
 ## やったこと
 
@@ -42,7 +43,8 @@
 - ページの長さ（prose 字数。上限 4000）: L3-6 3988 → 3998、L2-7 3743（同）、L1-12 3476 → 3680、L3-1 → 3991、L3-3 3175、L3-4 4000、L1-9 3843 → 3966、L2-6 3993 → 4000、L2-10 3409 → 3522。
 - `build_figures.py --check`: 46 モジュール、491 ファイル、差分 0、エラー 1（直す前に `fig_solver_om.py` の表のセルの照合が落ちた。セルを元に戻して直した。再確認は下）。
 - marimo（手元、3 ノートだけ。全体は CI）: `marimo check` 問題なし、スクリプト実行 3 本 OK、`marimo_browser_check.py` は 3 本・部品 16・不具合 0、`tests.test_marimo_dd_solver`＋`test_marimo_dd_optimization` 49 件 OK。
-- core の全体 `validate_all.py`: 結果は下に書く。
+- core の全体 `validate_all.py`（main c5c64b7 を取り込んだ状態）: 1 回目は PASS 1126 / FAIL 6（出典 932〜936 が台帳 `sources-book.json` に無い 4 件、L1-8 の「RoomControl で 99212 歩」を固定する試験、L1-12-2 の解答の数字 8.5e-9 に計算が無い）。直して 2 回目は **PASS 1132 / FAIL 0 / SKIP 0**。
+- `check_docs.py`（`.claude/skills/session-docs/`）: 切れ 0 件（相対リンク 1822 件）。`validate_repository.py`: 0 件。`build_figures.py --check`: 46 モジュール・491 ファイル・差分 0・エラー 0。`site:check` 相当（`npm ci`＋`npm run build` 163 ページ、`tests/test_site_build.py` 15 件 OK）。
 - omc: 実行した（1.27.2、手元。CI ではない）。Rumoca・FMPy・SUNDIALS は未実行（Rumoca は再計算が記録の値に一致したまで）。
 - CI: 【親が記入】
 
