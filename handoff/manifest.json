@@ -1,6 +1,6 @@
 {
-  "git_base": "dad3afc2977c7e4d76d64a1b6af7397572911bf5",
-  "created_utc": "2026-12-22T23:06:00.918603+00:00",
+  "git_base": "6ff81f126e20215dc21759cdbba7c8727131654c",
+  "created_utc": "2026-12-23T01:13:30.879676+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -729,8 +729,8 @@
     },
     {
       "path": "book/deep-dive/solvers/exercises/l3.md",
-      "size": 54398,
-      "sha256": "681b348444deab4409ddf73638ae93c0c4b3a05aec7a1e82e8f109666f0bcae2"
+      "size": 55999,
+      "sha256": "3e4c300eab0162e7dae96995275e7207b83d3685e652d5522db11fe75b7f6af7"
     },
     {
       "path": "book/deep-dive/solvers/index.md",
@@ -4433,6 +4433,11 @@
       "sha256": "38f318e4403ccdc5279c1c8e3fca52a280033b6c46c3f90047d811d78604fa02"
     },
     {
+      "path": "doc/audit/2026-12-23-solver-exercises-l3.md",
+      "size": 11760,
+      "sha256": "17b7703a239602f68ec45efb5cb386853effc0b8f60ca65f1d33938d3deb15b2"
+    },
+    {
       "path": "doc/audit/2026-12-23-solver-exercises.md",
       "size": 7911,
       "sha256": "a16d0a243de5d811e0057af4dbbcaa5af9940118de7e63c063b6c8efd1cecd97"
@@ -4579,8 +4584,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 166854,
-      "sha256": "87f9cd0f62174b2805ff47b700f94fa4a7a5d5376a3189fe8eb5e0c3691ffe7a"
+      "size": 167328,
+      "sha256": "c73a758d9d85e64e7ee389e007d68be947d30dcb7379d184a3fb5b4be8db4d8f"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4824,8 +4829,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 136083,
-      "sha256": "d5cd3324b2e021718a8107d790fe971500e3e5f96e2d00fc5e8115cc4a816439"
+      "size": 136881,
+      "sha256": "a3c0b1c6041512c71f5a4d42d85301fc3393d8430d3348409aa21514adb4d093"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6553,6 +6558,16 @@
       "sha256": "47a4d21f9c5267ddb70d1036a2e1aad5ec503b089042fbbd5838d24b6635e9f8"
     },
     {
+      "path": "doc/sessions/S179-solver-l3-exercises-audit/slides.html",
+      "size": 3185,
+      "sha256": "73321c986d553913174c8782209a93887e8ef387381e3557e6dcf7ffddb30e4c"
+    },
+    {
+      "path": "doc/sessions/S179-solver-l3-exercises-audit/\u89e3\u8aac\u66f8.md",
+      "size": 2857,
+      "sha256": "e5d6016ffdcca8a45aa47886f2b7d06f2de5c3cfdf0d166d1873c625fa426aff"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -6863,9 +6878,14 @@
       "sha256": "1081ae92b8a5ce1147266d83bb170462b07d043f8894608350d9064ce6094154"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S179-solver-l3-exercises-audit.md",
+      "size": 1480,
+      "sha256": "d9c665c31909c1a21c224d935bd90f7d45fbe2baf13c472cd9b53ab82156fa75"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 13388,
-      "sha256": "46e8c635ed1fd2b2a707cc778eea31b30339d303231597662ac4bfa31ceebe89"
+      "size": 13755,
+      "sha256": "f859488c1cf046cfb2701771da83c5f8cde56976193af3de00e01be849503383"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -7786,6 +7806,11 @@
       "path": "log/work/2026-12-23-s177-fix-site-browser-links.md",
       "size": 2276,
       "sha256": "aa723b63a7613de7fa2f9ba8dc3e1f641b3dd18b6c764823d0961ba7c0be9d01"
+    },
+    {
+      "path": "log/work/2026-12-23-s179-solver-l3-exercises-audit.md",
+      "size": 3912,
+      "sha256": "1df79abd9be94c960f860713800363a31e9e688221ee0c8f7900045214a4146c"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10299,8 +10324,8 @@
     },
     {
       "path": "tests/test_solver_exercises_l3.py",
-      "size": 36805,
-      "sha256": "1357add8b2741ef479b420bc8189a2fae839cc968a567190a244ba5a1295f663"
+      "size": 39506,
+      "sha256": "b26a70bbc61d5b0612e26c6e489b18ce844435c077511f43d7633efe7ce806bc"
     },
     {
       "path": "tests/test_solver_experiments.py",
