@@ -216,7 +216,8 @@ def _():
     given = {m: (_rum(m, 'bdf')['max_error'], _rum(m, 'rk-like')['max_error'], _rum(m, 'velimplicit')['max_error']) for m in ms}
     shown = {'Decay': ('1.94e-07', '5.015e-07', '1.839e-05'), 'RC': ('2.52e-06', '3.537e-07', '0.0001839'), 'Stiff2': ('1.283e-06', '1.855e-06', '0.0009271'),
              'RoomControl': ('0.0002786', '2.169e-05', '6.64e-06')}
-    return same and bdf_wins == ['Decay', 'Stiff2'] and all(matches(a, float(b)) for m in ms for a, b in zip(shown[m], given[m])) \
+    intervals = {m: _rum(m, 'bdf')['dt'] for m in ms}                       # S179: 問題文の出力間隔を記録の列から確かめる
+    return intervals == {'Decay': '0.1', 'RC': '0.01', 'Stiff2': '0.01', 'RoomControl': '60'} and same and bdf_wins == ['Decay', 'Stiff2'] and all(matches(a, float(b)) for m in ms for a, b in zip(shown[m], given[m])) \
         and (_rum('RoomControl', 'bdf')['switch_time_error_s'], _rum('RoomControl', 'rk-like')['switch_time_error_s']) == ('0.1787', '0.01402')
 
 
@@ -259,7 +260,11 @@ def _():
     ok005 = sorted(s for s in e if e[s] <= 0.005)
     best = min((s for s in ok05), key=lambda s: wall[s])
     vdp = {r['solver']: r for r in rows('solver-rumoca/vdp.csv')}
-    return ok05 == ['rk-like', 'velimplicit'] and ok005 == ['velimplicit'] and best == 'rk-like' and e == {'auto': 0.1787, 'bdf': 0.1787, 'rk-like': 0.01402, 'velimplicit': 0.004284} \
+    # S179: 切替の多い RoomControl の記録は 1 つだけで、そこでは velimplicit が最大誤差・切替時刻とも最小。切替のない 3 モデルでは最大
+    sw = {m: _rum(m, 'velimplicit')['switches'] for m in ('Decay', 'RC', 'Stiff2', 'RoomControl')}
+    return sw == {'Decay': '', 'RC': '', 'Stiff2': '', 'RoomControl': '127'} and min(e, key=e.get) == 'velimplicit' \
+        and wall['velimplicit'] / wall['rk-like'] > 3000 and _rum('RoomControl', 'velimplicit')['wall_s'] == '1.8e+02' \
+        and ok05 == ['rk-like', 'velimplicit'] and ok005 == ['velimplicit'] and best == 'rk-like' and e == {'auto': 0.1787, 'bdf': 0.1787, 'rk-like': 0.01402, 'velimplicit': 0.004284} \
         and wall['rk-like'] == 0.047 and wall['velimplicit'] == 180.0 and vdp['velimplicit']['completed'] == 'no' and float(vdp['bdf']['wall_s']) < 0.1 and float(vdp['rk-like']['wall_s']) >= 4 \
         and all(_rum(m, 'velimplicit')['max_error'] != '' for m in ('Decay', 'RC', 'Stiff2', 'RoomControl')) \
         and float(_rum('RoomControl', 'velimplicit')['max_error']) < min(float(_rum('RoomControl', s)['max_error']) for s in ('bdf', 'rk-like')) \
@@ -418,6 +423,9 @@ def _():
     """条件（状態を戻せない、最大誤差 0.02 K 以下）を満たす最小の刻み数は、保持が 64、外挿が 16（Jacobi 型・Gauss–Seidel 型とも）。反復連成の H = 4000 は 0.02 K を超える。"""
     ok = lambda s: min(n for n in (4, 8, 16, 32, 64) if cosim.run_explicit(s, n) <= 0.02)
     imp = cosim.run_implicit('jacobi', 4000.0)[0]
+    # S179: 外挿は入力の微分を渡して使うので、canInterpolateInputs が true の FMU に限る（OpenModelica の FMU は true、C 製は false）
+    if not (page_has('l3-5', '| `canInterpolateInputs` | true | true | （なし。既定 false） |') and page_has('l3-7', 'canInterpolateInputs')):
+        return False
     shown = {'jacobi-hold': ('0.07626', '0.03788', '0.01887'), 'gs-hold': ('0.1024', '0.05155', '0.02586'),
              'jacobi-linear': ('0.01427', '0.003658', '0.0009259'), 'gs-linear': ('0.01392', '0.003612', '0.0009201')}
     if not all(matches(s, cosim.run_explicit(k, n)) for k, v in shown.items() for s, n in zip(v, (16, 32, 64))):
@@ -514,7 +522,9 @@ def _():
 def _():
     ref = fr_ref()
     st_ = lambda m, s: fixed_rt.run(m, s, ref)['stable']
-    return [st_('euler', 80), st_('euler', 160), st_('rk4', 40), st_('rk4', 80), st_('be1', 20)] == [False, True, False, True, True] \
+    # S179: 問題に与えた「最大の固有値 -175.4」（u = 0 のまわりの線形部分: 三重対角 Toeplitz の c*(2 + 2 cos(pi/(n+1))) の大きさ）を式から確かめる
+    lam_max = fixed_rt.C * (2 + 2 * math.cos(math.pi / (fixed_rt.N + 1)))
+    return abs(lam_max - 175.4) < 0.05 and [st_('euler', 80), st_('euler', 160), st_('rk4', 40), st_('rk4', 80), st_('be1', 20)] == [False, True, False, True, True] \
         and 1 / 80 > 2 / 175.4 > 1 / 160 and 1 / 40 > 2.7853 / 175.4 > 1 / 80 and abs(st.real_limit(rk.RK4) - 2.7853) < 1e-4
 
 
@@ -656,7 +666,7 @@ class SolverExercisesL3(unittest.TestCase):
             self.assertTrue(any('段' in self.problems[p][0].split('・') for p in self.problems if p.startswith(page + '-')), f'{page}: 「段」の問いが無い')
         self.assertEqual(list(self.problems), sorted(self.problems, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]), '問いが ID の順でない')
         self.assertTrue(26 <= len(self.problems) <= 34, len(self.problems))
-        self.assertTrue(all(per_kind[k] >= 4 for k in KINDS), per_kind)
+        self.assertTrue(all(per_kind[k] >= 5 for k in KINDS), per_kind)   # S176 は 4 に下げていた（解釈が 4 問）。S179 で 5 に戻した
         self.assertEqual(len(re.findall(r'^### 問 L3-', self.text, re.M)), len(self.problems), '見出しの数と解析した問いの数が違う')
 
     def test_answer_numbers_are_recomputed(self):
@@ -677,6 +687,25 @@ class SolverExercisesL3(unittest.TestCase):
                 bad.append(f'{pid}: FACT が成り立たない')
         self.assertEqual('\n'.join(bad), '')
         self.assertGreater(verified, 100)
+
+    def test_audit_wording(self):
+        """S179 の監査で直した問いと解答の言い回しが残っていること（直す前は、どれも失敗する）。"""
+        must = {
+            'L3-4-3': ['どのモデルでも最も正確', '切替の多いモデルの記録は RoomControl の 1 つだけ', '約 3800 倍'],
+            'L3-5-1': ['通信刻みを小さくすると減るか', 'むしろ増える'],
+            'L3-5-2': ['CS の CVODE の FMU を使い続け'],
+            'L3-6-2': ['ほとんど上がらない'],
+            'L3-7-3': ['`canInterpolateInputs` が true', '保持の Jacobi 型の 64'],
+            'L3-9-1': ['一部の記録でだけ当たる', '1 s で 127 回と、刻みを縮めると数は合う'],
+            'L3-9-3': ['経路 4 ではない'],
+        }
+        text = self.text
+        for pid, phrases in must.items():
+            chunk = '\n'.join([self.problems[pid][1], self.answers[pid]])
+            for p in phrases:
+                self.assertIn(p, chunk, f'{pid}: 「{p}」が無い')
+        for bad in ('切替の多い問題では必ず最も正確', '刺激の強い', '3830 倍', '通信刻みによらず、どの水準か'):
+            self.assertNotIn(bad, text)
 
     def test_every_check_has_a_problem(self):
         self.assertTrue(set(CHECKS) <= set(self.problems) and set(FACTS) <= set(self.problems), sorted((set(CHECKS) | set(FACTS)) - set(self.problems)))
