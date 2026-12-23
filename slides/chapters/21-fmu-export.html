@@ -124,7 +124,7 @@
   M[&quot;使う側（FMPy など）: 時計を持つ&quot;] --&gt;|&quot;setReal TEnv, Q と doStep(t, h)&quot;| FMU
   FMU --&gt;|&quot;getReal T&quot;| M
 </code></pre>
-<p>時間を進めるのは使う側の <code>doStep(t, h)</code> だけで、刻み h の中の積分は FMU の中の Euler の 1 刻みで、誤差は h に比例する。</p>
+<p>時間を進めるのは使う側の <code>doStep(t, h)</code> だけで、刻み h の中の積分は FMU の中の Euler の 1 刻みである。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_thermal_plant_euler.py
 D=$(mktemp -d) &amp;&amp; cp src/Modelica/ThermalPlant/* &quot;$D&quot; &amp;&amp; cd &quot;$D&quot; &amp;&amp; omc export.mos
 </code></pre>
@@ -175,7 +175,7 @@ D=$(mktemp -d) &amp;&amp; cp src/Modelica/ThermalPlant/* &quot;$D&quot; &amp;&am
 <li>0.96 K の差を FMU の故障と見る: 刻み 10 s の Euler の誤差。確認: 刻み 1 s で 0.0924 K に下がるか。</li>
 <li>入力を与えずに室温が合わない: <code>TEnv</code>・<code>Q</code> の <code>start</code> は 0.0 で、<code>.mo</code> の既定 293.15 K は入らない（手元の xml）。確認: 毎刻み前に <code>setReal</code>。</li>
 <li>初期温度が合わない: 状態 <code>T</code> の start は設定できず <code>T0</code> を使う（S016）。確認: <a href="../../src/Modelica/ThermalPlant/ThermalPlant.mo">ThermalPlant</a>。</li>
-<li>C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、100 s 後は 300.64 K（記録 300.6406286221184 K、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>）。ThermalPlant は Euler。<a href="../../src/C/thermal-fmu/README.md">手順</a>。</li>
+<li>C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、T_eq = 305 K の 100 s 後は 300.64 K（記録 300.6406286221184 K、<a href="../../doc/reports/thermal-closed-loop-validation.md">検証記録</a>）。ThermalPlant は Euler。<a href="../../src/C/thermal-fmu/README.md">手順</a>。</li>
 </ul>
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/21-fmu-export.md">演習 21</a> の 6 問と発展 1 問。図解は <a href="../../book/figures/explainers/ch21-fmu-export-solver.html">ch21-fmu-export-solver.html</a>。スライド・対話のノートは <code>src/marimo/ch21_fmu_export_solver.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>

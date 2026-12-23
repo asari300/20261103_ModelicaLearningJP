@@ -102,7 +102,7 @@
 </tr>
 </tbody>
 </table>
-<p>eta_II を 0.4 と仮定すると（演習用の値で、測定値ではない）、10 K の行の COP は <code>0.4*8.45 = 3.38</code>。リフトが 36 K 程度なら、固定の 3 は桁として不自然でない。ただし 3 が実機の代表値かどうかは、この章は確かめていない【未確認】。</p>
+<p>eta_II を 0.4 と仮定すると、10 K の行の COP は <code>0.4*8.45 = 3.38</code>。リフトが 36 K 程度なら、固定の 3 は桁として不自然でない。ただし 3 が実機の代表値かどうかは、この章は確かめていない【未確認】。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 3: 固定 COP=3 の位置づけ"><h2>数値例 3: 固定 COP=3 の位置づけ</h2><p><a href="../../src/Python/examples/hvac_capstone.py">総合例</a> は電力を <code>熱/COP</code> で出す。COP は定数 3 で、冷媒の物性、外気温、供給温度、部分負荷、霜は入っていない。</p>
 <p>6 kW の暖房なら電力は <code>6/3 = 2.0 kW</code>。COP が外気の低い時間に 2.0 まで下がっていれば <code>6/2 = 3.0 kW</code> で、固定値の見積もりより 50% 多い。逆に COP を暖房の値でなく冷房の値（2）と取り違えても同じ 3.0 kW になる。</p>
 <p>3 つの制御方式の電力量はどれも熱を同じ定数で割るので、方式の間の大小は変わらない。固定 COP=3 は方式の比較には使える簡略で、絶対の電力量を実機に当てはめる根拠にはならない。</p>
@@ -148,7 +148,7 @@
 </tr>
 </tbody>
 </table>
-<p>VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、冷媒の物性値は載せず、どちらのライブラリも実行していない。</p>
+<p>VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、冷媒の物性値は載せない。VCLibPy は実行しておらず、VCLib（版 1.0.4）は OpenModelica 1.27.2 で <code>Components</code> に <code>package.mo</code> が無く、読み込みに失敗した（S111）。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_heat_pump_cop.py
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
@@ -158,7 +158,7 @@ python3 -m unittest tests.test_book_figures -v
 <p>横軸は温度リフト T_h - T_c（K）、縦軸は暖房 COP（無次元）。T_h は 294.15 K で固定した。カルノー COP はリフト 10 K で約 29、60 K で約 5 まで下がる。0.4 倍の線はリフト 39.2 K で固定の COP=3 と交わる。縦線は数値例 2 のリフト 16 K。リフトが大きい日ほど COP は下がり、固定値との差が開く。</p>
 <p><img src="../../data/heat-pump-cop/heat_balance.svg" alt="高温側へ渡す熱、低温側から取る熱、圧縮機の電力、補機の電力、全体の電力を kW で並べた棒グラフ" /></p>
 <p>縦軸は kW。6 kW の熱が 4 kW の低温側の熱と 2 kW の圧縮機の電力の和に等しい。補機 0.5 kW を足した全体の電力は 2.5 kW。棒の高さは <code>heat_balance.csv</code> の値と一致し、残差は 0.0。</p>
-<p>どちらも与えた温度と電力から Python が計算したもので、実機の測定ではない。結果の区分は「Python の計算（手元で実行）」で、Modelica・VCLib・VCLibPy の実行結果ではない。</p>
+<p>どちらも与えた温度と電力から Python が計算したもので、実機の測定ではない。結果の区分は「Python の計算（手元で実行）」。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>温度を °C のまま式に入れる: <code>21/(21-5) = 1.31</code> になり、18.38 と大きくずれる。確認: T_h と T_c に 273.15 を足したか。</li>
 <li>補機の範囲がそろっていない: COP が 3 と 2.4 で食い違う。確認: 分母の電力に何が入っているかを両方の資料で見る。</li>
@@ -167,18 +167,18 @@ python3 -m unittest tests.test_book_figures -v
 <li>物性呼出のエラー: 冷媒名、適用範囲、物性バックエンドとライセンスを確認する。VCLibPy は Python のライブラリで、Modelica の <code>package.mo</code> として開いても動かない。</li>
 </ul>
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/15-vclib.md">演習 15</a> の「定義と換算」「補機を含める」「カルノー COP」「単位の誤り」「VCLib と VCLibPy の読み分け」と、発展問題「リフトと固定 COP」の 6 問。</p>
-<p>仕組みの図解は <a href="../../book/figures/explainers/ch15-heat-pump-cop.html">ch15-heat-pump-cop.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch15_heat_pump_cop.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。この章に実行できる Modelica のモデルは無いので、ノートの <code>.mo</code> の節は未実行の理由を書いている。</p>
+<p>仕組みの図解は <a href="../../book/figures/explainers/ch15-heat-pump-cop.html">ch15-heat-pump-cop.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch15_heat_pump_cop.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。ノートの <code>.mo</code> の節は未実行の理由を書いている。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>COP は熱と仕事の比で、<code>COP_h = COP_c + 1</code>。補機を分母に入れると 3 が 2.4 になるので、範囲を書く。</li>
 <li>カルノー COP は 294.15 K と 278.15 K で 18.38。固定 COP=3 はその 16.32% で、熱交換器の温度差を足すと 26〜36% になる。</li>
-<li>固定 COP=3 は制御方式の比較用の簡略で、絶対の電力の根拠ではない。VCLib と VCLibPy は実行していない。</li>
+<li>固定 COP=3 は制御方式の比較用の簡略で、絶対の電力の根拠ではない。VCLib と VCLibPy は実行していない（VCLib は読み込みで失敗した）。</li>
 </ul>
 <p>次は <a href="16-library-comparison.html">16 建築設備ライブラリ比較</a> で、ライブラリを同じ条件で比べる手順を扱う。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。</li>
 <li>理想化: 定常、補機は W_aux だけ、凝縮器と蒸発器の温度は 2 つの熱源の温度に温度差を足しただけ。eta_II=0.4 は仮定。冷媒の物性は使っていない。実機の COP の見積もりには使えない。</li>
-<li>Modelica・VCLib・VCLibPy の実行は無く、数値はすべて <code>src/Python/figures/fig_heat_pump_cop.py</code> の計算（手元で実行）。</li>
-<li>【未確認】: VCLib の版、OpenModelica での動作、VCLib のディレクトリへの BSD-3-Clause の適用範囲、固定 COP=3 が実機の代表値かどうか。</li>
+<li>VCLib・VCLibPy の実行結果は無く、数値はすべて <code>src/Python/figures/fig_heat_pump_cop.py</code> の計算（手元で実行）。</li>
+<li>【未確認】: VCLib のディレクトリへの BSD-3-Clause の適用範囲、固定 COP=3 が実機の代表値かどうか。</li>
 <li>[5] <a href="https://raw.githubusercontent.com/RWTH-EBC/vclibpy/main/README.md">VCLibPy の README</a>（確認日 2026-12-02 UTC。取得し、定常のプロセス設計、RefProp と CoolProp、BSD 3-Clause のバッジ、<code>pip install vclibpy</code> を確認。要約モデル経由）。</li>
 <li>[14] <a href="https://api.crossref.org/works/10.1002/cae.22540">VCLib の論文のメタデータ（Crossref）</a>（確認日 2026-12-02 UTC。Computer Applications in Engineering Education 30(5)、2022、論文の条件は CC BY-NC 4.0、コードは GitHub で公開との記述を確認。要約モデル経由）。</li>
 <li>[22] <a href="https://raw.githubusercontent.com/RWTH-EBC/X-HD/main/README.md">X-HD の README</a>（確認日 2026-12-02 UTC。取得し、動的モデル、開発中、AixLib への統合予定を確認。ライセンス・版・対応ツールの記載は無かった。要約モデル経由）。</li>

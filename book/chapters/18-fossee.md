@@ -38,7 +38,7 @@ OMChemSim は活動ではなくライブラリで、README は FOSSEE の研究�
 | chemical | 14 | 17 |
 | control | 1 | 28 |
 
-heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。
+heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、ほかの組に重なりは無い。上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。
 
 ## 構成図
 
@@ -49,7 +49,7 @@ flowchart LR
   F --> C["Flowsheeting: 化学フローシート"]
   F --> D["OMChemSim: ライブラリ"]
   A --> E["題の語から 08・09・10・14・15・17・28 章へ"]
-  B --> G["03・04・19 章の前提"]
+  B --> G["03・04 章の前提"]
   D --> H["License 頁: BSD 3-Clause"]
 ```
 
@@ -103,7 +103,7 @@ Flowsheeting の頁が案内する OpenModelica は v1.14.1、ライブラリは
 - 数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。
 - FOSSEE の資料は取得も実行もしていない。OMChemSim の 1 例だけ実行した（S117）。
 
-次は [19](19-ide-history.md) で、OpenModelica の IDE の歴史を読む。
+次は [19](19-ide-history.md) で、Modelica とその周りの版の年表を読む。
 
 ## 制約と出典
 
