@@ -60,7 +60,6 @@
   P --&gt; R
   N[雑音を変えた 1000 回] --&gt; F
 </code></pre>
-<p>測定から g、G、C を求め、求めたパラメータで感度と残差を調べる。雑音を変えた繰り返しが不確かさを与える。</p>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><ol>
 <li>熱収支は <code>C*dT/dt = G*(Tout - T) + Q</code>（各項 W）。T(0) = Tout なら <code>T(t) = Tout + (Q/G)*(1 - exp(-t/tau))</code>、<code>tau = C/G = 10000 s</code>、定常は <code>Tout + Q/G = 20 °C</code>。</li>
 <li>損失を無視する（G = 0）と <code>dT/dt = Q/C</code> で、<code>g = ΔT/(P*Δt) = 1/C</code>（K/(W s)）。窓の長さ w で測ると、<code>s = w/tau</code> として <code>g_est*C = (1 - exp(-s))/s</code>。偏りは <code>(1 - exp(-s))/s - 1</code>、s が小さいと約 <code>-s/2</code>。</li>
@@ -286,7 +285,7 @@
 </tr>
 </tbody>
 </table>
-<p>雑音だけによる残差の標準偏差（1000 回）は 171 kJ。G が 1 % ずれた残差は雑音の 0.6 倍で<strong>見つからず</strong>、10 % ずれると 11 倍で見つかる。残差が小さいことは、保存則に矛盾が無いことしか意味せず、モデルが実測と一致する証拠ではない。区分は Python の計算（合成データ）。別の保存の試験として、2 つの集中容量の熱交換が <code>100*a + 200*b = 88000</code> を小数 7 桁で守ることを <code>tests/test_cfd_coupling.py</code> が見る（CFD の検証ではない）。</p>
+<p>雑音だけによる残差の標準偏差（1000 回）は 171 kJ。G が 1 % ずれると残差は 192 kJ 動くが、雑音の 1.1 倍で見分けにくく、10 % ずれると 11 倍で見つかる。残差が小さいことは、保存則に矛盾が無いことしか意味せず、モデルが実測と一致する証拠ではない。区分は Python の計算（合成データ）。別の保存の試験として、2 つの集中容量の熱交換が <code>100*a + 200*b = 88000</code> を小数 7 桁で守ることを <code>tests/test_cfd_coupling.py</code> が見る（CFD の検証ではない）。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_identification.py
 python3 scripts/build_figures.py --check
 python3 -m unittest discover -s tests -p test_controls_learning.py -v
@@ -302,7 +301,7 @@ python3 -m unittest discover -s tests -p test_controls_learning.py -v
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>1 回の同定の差を不確かさと呼ぶ: 差は 1 組の雑音の結果。確認: 種を変えた 1000 回の標準偏差（<code>fit_monte_carlo.csv</code>）。</li>
 <li>損失を無視した <code>estimate_gain</code> を長い窓で使う: 偏りが窓とともに増す。確認: <code>gain_window.csv</code> の偏りの列と、<code>s = w/tau</code>。</li>
-<li>残差が小さいから正しいとする: 雑音以下の誤りは見えない。確認: <code>balance.csv</code> の「G を 1.01 倍」の行（雑音の 0.6 倍）。</li>
+<li>残差が小さいから正しいとする: 雑音と同じ大きさの誤りは見えない。確認: <code>balance.csv</code> の「G を 1.01 倍」の行（残差 99 kJ = 雑音の分 -93 kJ + ずれの 192 kJ。雑音の 1.1 倍）。</li>
 <li>有限差分の刻みが小さすぎる、または大きすぎる: 丸めか打ち切りが勝つ。確認: <code>fd_step.csv</code>。</li>
 <li>乱数の種を保存しない: 結果が再現できない。確認: 種 33 と 34〜37 が図のモジュールの定数にあること。</li>
 </ul>
@@ -311,7 +310,7 @@ python3 -m unittest discover -s tests -p test_controls_learning.py -v
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>利得の誤差は最悪の和（10〜12 %）と二乗和（5.89 %）で別の値になり、どちらを言うかを書く。損失を無視した推定は窓の長さで偏る。</li>
 <li>同定の「真値との差」と「ばらつき」は別。1000 回で G は 0.77 %、C は 1.18 %。感度が、どのデータがどのパラメータを決めるかを教える。</li>
-<li>保存則の残差は大きな矛盾（損失の無視、G の 10 %）は見つけるが、雑音以下の誤りは見つけない。</li>
+<li>保存則の残差は大きな矛盾（損失の無視、G の 10 %）は見つけるが、雑音と同じ大きさの誤りは見つけない。</li>
 </ul>
 <p>次は <a href="34-ip-cases.html">34 国内外の知財と公開事例：このリポジトリが第三者の資産をどう扱うか</a> で、調べた事実の扱い方を見る。</p>
 </section><section class="slide" id="slide-14" aria-label="制約と出典"><h2>制約と出典</h2><ul>

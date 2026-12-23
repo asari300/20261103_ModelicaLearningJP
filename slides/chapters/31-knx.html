@@ -260,7 +260,7 @@ python3 -m unittest tests.test_adapter_acceptance -v
 <li>21 ℃ 台で 0.01 K ずれる: 20.48 ℃ 以上は刻みが 0.02 K。確認: <code>dpt9_codes.csv</code> の E と誤差。</li>
 <li>同じ温度で 2 バイトが違う（<code>0x07D0</code> と <code>0x0BE8</code>）: 指数が違う。確認: E と M から v を計算して比べる。</li>
 <li>負の温度が大きな正の値になる: 仮数を符号なしで読んだ。-5 ℃ の <code>0x860C</code> は 15.48 ℃ になる。確認: 符号ビットが立つとき 2048 を引く。</li>
-<li><code>7F FF</code> を温度にする: 無効データ。確認: 受信側で先に弾く（<code>decode_dpt9</code> は弾かない）。</li>
+<li><code>7F FF</code> を温度にする: 無効データ。確認: <code>decode_dpt9</code> を通して受信側で先に弾く。</li>
 </ul>
 </section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/31-knx.md">演習 31</a> の 7 問と発展問題。</p>
 <p>図解は <a href="../../book/figures/explainers/ch31-dpt9-quantization.html">ch31-dpt9-quantization.html</a>。スライド・対話（温度を動かして符号と誤差を見る）のノートは <code>src/marimo/ch31_dpt9_quantization.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>

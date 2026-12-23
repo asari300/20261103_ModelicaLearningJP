@@ -49,7 +49,7 @@ FMI 3.0 は ME・CS に Scheduled Execution（SE、外部のスケジューラ�
 
 `ModelStructure` の出力は `T` だけで、`dependencies=""`。仕様は空のリストを「どの既知の変数にも依存しない」と定める [172]。`T` は状態なので、同じ通信点の入力には直接依存しない。25 章の代数ループが起きない形である。
 
-`CoSimulation` 要素の任意の属性は 10 個。宣言があるのは `canHandleVariableCommunicationStepSize="true"` の 1 つで、残る 9 個は既定の false [173]。その中に `canGetAndSetFMUstate` がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。
+`CoSimulation` 要素の任意の属性は 10 個。宣言があるのは `canHandleVariableCommunicationStepSize="true"` の 1 つで、残る 9 個は既定のまま（`maxOutputDerivativeOrder` は整数で 0、ほか 8 個は false）[173]。その中に `canGetAndSetFMUstate` がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。
 
 ## 数値例 2: 1 刻みの呼び出し数
 
@@ -76,7 +76,7 @@ python3 src/Python/figures/fig_fmu_anatomy.py
 python3 -m unittest tests.test_book_figures -v
 ```
 
-1 本目は `data/fmu-anatomy/` に CSV 1 本と図 2 枚を作る。ソースの XML と `build.py` を読むだけで、FMU は作らず動かさない。
+1 本目は `data/fmu-anatomy/` に CSV 1 本と図 2 枚を作る。
 
 ## 期待結果と図の読み方
 
@@ -113,7 +113,7 @@ python3 -m unittest tests.test_book_figures -v
 
 ## まとめと次の章
 
-- FMU は ZIP で、`modelDescription.xml` が変数・単位・能力を宣言する。熱 FMU は変数 5 個、能力の宣言は 1 つで、残りは既定の false。
+- FMU は ZIP で、`modelDescription.xml` が変数・単位・能力を宣言する。熱 FMU は変数 5 個、能力の宣言は 1 つで、残りは既定のまま。
 - ME は使う側が積分し、CS は FMU が積分する。1 刻みの呼び出しは例で 7 回と 3 回。
 - FMI 3 は `instantiationToken`・`x86_64-linux`・SE を足した。
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S189 章の本文の誤り 8 件の直し — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S189 章の本文の誤り 8 件の直し">
+
+<section class="slide" id="S01">
+  <span class="tag">S189 · 2026-12-23 · 保守</span>
+  <h1>章の本文の誤り 8 件の直し</h1>
+  <p class="lead">演習の監査が見つけた候補を、失敗する試験で再現してから直した</p>
+  <div class="big">8 件すべて再現、字数は <b>増えた章 0</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>08・09・11・16・20・23・31・33 章の誤りを 1 件ずつ再計算で確かめる</li>
+    <li>最小の変更で直し、字数の上限を超える章は増やさない</li>
+    <li>図解・ノート・スライド・図の値の写しも直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>章</th><th>内容</th></tr>
+    <tr><td>09</td><td>1.75 乗は f の変化を含む。この管では局所の指数が約 1.95</td></tr>
+    <tr><td>16</td><td>t_run の記録は 3 件（12 s、2.9 s、10.2 s）で条件が違う</td></tr>
+    <tr><td>20</td><td>既定が 0 なのは maxOutputDerivativeOrder だけ（ほか 8 個は false）</td></tr>
+    <tr><td>33</td><td>1 % のずれの動き 192 kJ は雑音の 1.1 倍（0.6 倍は取り違え）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="再現、直し、写しの直し、字数の試験の流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="105" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="190" y1="95" x2="230" y2="95"/>
+    <rect class="svg-box" x="230" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="315" y="102" text-anchor="middle">章を直す</text>
+    <line class="svg-line" x1="400" y1="95" x2="440" y2="95"/>
+    <rect class="svg-box" x="440" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="515" y="102" text-anchor="middle">写しを直す</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">字数を見張る</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_chapter_fixes_2026_12</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">8</span><span class="l">直した本文の誤り</span></div>
+    <div class="kpi"><span class="n">18</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">増えた章</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>IBPSA・AixLib の t_run を図の T_RUN に入れるかを決める（既定は入れない）</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

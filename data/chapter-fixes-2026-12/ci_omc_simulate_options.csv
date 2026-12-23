@@ -1,0 +1,4 @@
+model,start_time_s,stop_time_s,number_of_intervals,tolerance,method,run,job
+RC,0.0,5.0,500,1e-6,dassl,48304977822,openmodelica
+SpringMass,0.0,20.0,500,1e-6,dassl,48304977822,openmodelica
+HeatCapacity,0.0,600.0,500,1e-6,dassl,48304977822,openmodelica

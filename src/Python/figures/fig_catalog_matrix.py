@@ -41,7 +41,7 @@ RECORDED = (('12 秒', 'doc/reports/STATUS.md', RUN),                           
 # Modelica Standard Library: the CI models load MSL 4.1.0 (src/Modelica/verify.mos:4), no MSL-specific test.
 CI_RUN = {'buildings': 'CI 実行（v12.1.0 の SimpleHouse）', 'msl': 'CI 実行（4.1.0 を読む教材のモデル）'}
 NOT_RUN = '未実行'
-# t_run recorded in this repository (s): Buildings SimpleHouse, one day, whole run (compile 3.4 s + integration 0.12 s + the rest)
+# t_run used for the budget (s): Buildings SimpleHouse, one day, whole run (compile 3.4 s + integration 0.12 s + the rest). IBPSA PlugFlowPipe (2.9 s, 1000 s) and AixLib SimpleRoomOneElement (10.2 s, 1 year) are also recorded (src/Modelica/external/README.md, S107) but are other models, periods and a local machine, so they are not mixed in (S189)
 T_RUN = {'buildings': 12.0}
 T_COMPILE, T_INTEGRATE = 3.4, 0.12
 N_EXAMPLE = 50

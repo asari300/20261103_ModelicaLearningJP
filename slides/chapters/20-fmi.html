@@ -89,7 +89,7 @@
 </table>
 </section><section class="slide" id="slide-5" aria-label="数値例 1: 熱 FMU の modelDescription.xml を数える"><h2>数値例 1: 熱 FMU の modelDescription.xml を数える</h2><p><a href="../../src/C/thermal-fmu/modelDescription.xml"><code>src/C/thermal-fmu/modelDescription.xml</code></a> は FMI 2.0 の CS。変数は 5 個で、入力 2（<code>TEnv</code> 293.15 K、<code>Q</code> 0 W）、出力 1（<code>T</code>、start 293.15 K、<code>initial=&quot;exact&quot;</code>）、パラメータ 2（<code>C</code> 1000 J/K、<code>G</code> 10 W/K、<code>variability=&quot;fixed&quot;</code>）。<code>valueReference</code> は 0 から 4、単位は 4 つ、<code>numberOfEventIndicators</code> は 0。start は min と max の間（<code>Q</code> は min と同じ 0）。</p>
 <p><code>ModelStructure</code> の出力は <code>T</code> だけで、<code>dependencies=&quot;&quot;</code>。仕様は空のリストを「どの既知の変数にも依存しない」と定める [172]。<code>T</code> は状態なので、同じ通信点の入力には直接依存しない。25 章の代数ループが起きない形である。</p>
-<p><code>CoSimulation</code> 要素の任意の属性は 10 個。宣言があるのは <code>canHandleVariableCommunicationStepSize=&quot;true&quot;</code> の 1 つで、残る 9 個は既定の false [173]。その中に <code>canGetAndSetFMUstate</code> がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。</p>
+<p><code>CoSimulation</code> 要素の任意の属性は 10 個。宣言があるのは <code>canHandleVariableCommunicationStepSize=&quot;true&quot;</code> の 1 つで、残る 9 個は既定のまま（<code>maxOutputDerivativeOrder</code> は整数で 0、ほか 8 個は false）[173]。その中に <code>canGetAndSetFMUstate</code> がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 2: 1 刻みの呼び出し数"><h2>数値例 2: 1 刻みの呼び出し数</h2><p>FMI 2.0.5 の疑似コードの 1 刻みを数える。ME（陽 Euler、イベント無し）は 7 回。<code>fmi2GetDerivatives</code>、<code>fmi2SetTime</code>、<code>fmi2SetReal</code>、<code>fmi2SetContinuousStates</code>、<code>fmi2GetEventIndicators</code>、<code>fmi2CompletedIntegratorStep</code>、<code>fmi2GetReal</code> で、<code>x = x + h*der</code> は使う側が計算する [174]。CS は 1 つの FMU に 3 回。<code>fmi2GetReal</code>、<code>fmi2SetReal</code>、<code>fmi2DoStep</code> である [62]。</p>
 <p>7 は陽 Euler の例の値で、導関数を何度も評価するソルバなら増える【筆者の整理】。CS では通信刻みの間に FMU が何度刻むかは、使う側から見えない。</p>
 </section><section class="slide" id="slide-7" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
@@ -102,7 +102,7 @@
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_fmu_anatomy.py
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>1 本目は <code>data/fmu-anatomy/</code> に CSV 1 本と図 2 枚を作る。ソースの XML と <code>build.py</code> を読むだけで、FMU は作らず動かさない。</p>
+<p>1 本目は <code>data/fmu-anatomy/</code> に CSV 1 本と図 2 枚を作る。</p>
 </section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/fmu-anatomy/fmu_zip_tree.svg" alt="ThermalNative.fmu の ZIP の中身。FMI 2.0.5 の 8 つの最上位の項目のうち、modelDescription.xml・binaries・documentation の 3 つを置く" /></p>
 <p><code>build.py</code> が書く 3 ファイルと、仕様の 8 項目を並べた図。必須は <code>modelDescription.xml</code> の 1 つで、<code>binaries/linux64/</code> は Linux x86_64 だけ。<code>documentation/</code> には上流のライセンス本文を含むヘッダを置く。</p>
 <p><img src="../../data/fmu-anatomy/call_order.svg" alt="1 刻みの呼び出し。ME は 7 回、CS は 1 つの FMU に 3 回。破線は呼び出しの無い計算" /></p>
@@ -156,7 +156,7 @@ python3 -m unittest tests.test_book_figures -v
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/20-fmi.md">演習 20</a> の 6 問（変数の内訳、単位と時定数、能力の宣言、1 刻みの呼び出し、結果の区分、誤り探し）と発展 1 問（直接の依存）。</p>
 <p>図解は <a href="../../book/figures/explainers/ch20-fmu-anatomy.html">ch20-fmu-anatomy.html</a>。対話のノートは <code>src/marimo/ch20_fmu_anatomy.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>FMU は ZIP で、<code>modelDescription.xml</code> が変数・単位・能力を宣言する。熱 FMU は変数 5 個、能力の宣言は 1 つで、残りは既定の false。</li>
+<li>FMU は ZIP で、<code>modelDescription.xml</code> が変数・単位・能力を宣言する。熱 FMU は変数 5 個、能力の宣言は 1 つで、残りは既定のまま。</li>
 <li>ME は使う側が積分し、CS は FMU が積分する。1 刻みの呼び出しは例で 7 回と 3 回。</li>
 <li>FMI 3 は <code>instantiationToken</code>・<code>x86_64-linux</code>・SE を足した。</li>
 </ul>

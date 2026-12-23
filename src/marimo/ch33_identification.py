@@ -111,7 +111,7 @@ def _(base, mo):
 
     発熱 {base['gen_mj']} MJ のうち {base['stored_mj']} MJ が蓄熱、{base['loss_mj']} MJ（{base['loss_pct']} %）が損失。
 
-    雑音だけの残差の標準偏差は {base['sigma_r_kj']} kJ。G が 10 % ずれると雑音の {base['bal_g110_sigma']} 倍で**見つかり**、1 % ずれると {base['bal_g101_sigma']} 倍で**見つからない**。
+    雑音だけの残差の標準偏差は {base['sigma_r_kj']} kJ。G が 10 % ずれると、残差の動きは雑音の {base['bal_g110_sigma']} 倍で**見つかり**、1 % ずれると {base['bal_g101_sigma']} 倍で**見分けにくい**。
     """)
     return
 
