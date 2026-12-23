@@ -46,7 +46,7 @@
 - core の全体 `validate_all.py`（main c5c64b7 を取り込んだ状態）: 1 回目は PASS 1126 / FAIL 6（出典 932〜936 が台帳 `sources-book.json` に無い 4 件、L1-8 の「RoomControl で 99212 歩」を固定する試験、L1-12-2 の解答の数字 8.5e-9 に計算が無い）。直して 2 回目は **PASS 1132 / FAIL 0 / SKIP 0**。
 - `check_docs.py`（`.claude/skills/session-docs/`）: 切れ 0 件（相対リンク 1822 件）。`validate_repository.py`: 0 件。`build_figures.py --check`: 46 モジュール・491 ファイル・差分 0・エラー 0。`site:check` 相当（`npm ci`＋`npm run build` 163 ページ、`tests/test_site_build.py` 15 件 OK）。
 - omc: 実行した（1.27.2、手元。CI ではない）。Rumoca・FMPy・SUNDIALS は未実行（Rumoca は再計算が記録の値に一致したまで）。
-- CI: 【親が記入】
+- CI: S178 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
