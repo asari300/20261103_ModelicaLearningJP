@@ -37,7 +37,7 @@
 <tr>
 <td>function</td>
 <td><code>algorithm</code> で値を返す</td>
-<td>下の <code>twice</code>（未実行）</td>
+<td>下の <code>twice</code>（手元の omc で実行。<code>twice(3.0)</code> は 6.0）</td>
 </tr>
 <tr>
 <td>record</td>
@@ -100,7 +100,7 @@
 <li>単位は <code>unit=&quot;V&quot;</code> の属性か、<code>SI.HeatCapacity</code>（J/K）のような型で書きます。手元の MSL の <code>Units.mo</code> では、<code>Temperature</code> は単位 K・下限 0 の <code>Real</code> の型です。</li>
 <li><code>annotation(...)</code> は停止時刻（<code>experiment(StopTime=5)</code>）や使う MSL の版（<code>uses</code>）をツールに伝える欄で、式ではありません [307]。</li>
 </ol>
-</section><section class="slide" id="slide-4" aria-label="equation と algorithm"><h2>equation と algorithm</h2><p><code>equation</code> 節の式は順序のない同時に成り立つ関係です [181]。<code>algorithm</code> 節は <code>:=</code> の代入を書いた順に実行します [183]。次は説明用で、<code>package.mo</code> に無く、このスニペットは実行していません。</p>
+</section><section class="slide" id="slide-4" aria-label="equation と algorithm"><h2>equation と algorithm</h2><p><code>equation</code> 節の式は順序のない同時に成り立つ関係です [181]。<code>algorithm</code> 節は <code>:=</code> の代入を書いた順に実行します [183]。次は説明用で、<code>package.mo</code> に無く、手元の omc で実行しました。</p>
 <pre><code class="language-modelica">function twice
   input Real x;
   output Real y;

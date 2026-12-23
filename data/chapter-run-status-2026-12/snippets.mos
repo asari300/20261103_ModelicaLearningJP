@@ -1,0 +1,15 @@
+// S190: 03・04・06 章の説明用スニペットを omc 1.27.2・MSL 4.1.0 で 1 回ずつ動かした（2026-12-23、一時フォルダ）。
+// 使い方: このフォルダで `omc snippets.mos`。結果は omc_snippets.csv に手で写した。
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("snippets.mo"); getErrorString();
+twice(3.0);
+checkModel(UseTwice); getErrorString();
+checkModel(Variant); getErrorString();
+instantiateModel(Variant); getErrorString();
+checkModel(Consumer); getErrorString();
+instantiateModel(Consumer); getErrorString();
+checkModel(RCNoGround); getErrorString();
+instantiateModel(ThreePins); getErrorString();
+res := simulate(RCNoGround, stopTime=5, numberOfIntervals=50, tolerance=1e-6, method="dassl", outputFormat="csv");
+res.messages;
+getErrorString();

@@ -1,0 +1,10 @@
+id,chapter,what,result
+twice_value,03,twice(3.0),6.0
+twice_check,03,checkModel(UseTwice),2 equation(s) and 2 variable(s)
+three_pins,04,instantiateModel(ThreePins),b.v = c.v; b.v = a.v; -(b.i + c.i + a.i) = 0.0 (a.i = b.i = c.i = 0 are the outer-connector flows of the wrapper)
+no_ground_check,04,checkModel(RCNoGround),21 equation(s) and 21 variable(s)
+no_ground_simulate,04,simulate(RCNoGround),Failed to build model: Circular Equalities Detected; Pantelides index reduction failed
+variant_check,06,checkModel(Variant),1 equation(s) and 1 variable(s)
+variant_power,06,instantiateModel(Variant),heater.power = 200.0
+consumer_power,06,instantiateModel(Consumer),heater.power = 100.0
+thermal_plant_export,32,omc export.mos in a scratch copy of src/Modelica/ThermalPlant,ThermalPlant.fmu built in 7.4 s (1061038 bytes; binaries/linux64/ThermalPlant.so and modelDescription.xml inside); the FMU was not run (no FMPy)

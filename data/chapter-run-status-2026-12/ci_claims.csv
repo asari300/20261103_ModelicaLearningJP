@@ -1,0 +1,50 @@
+id,kind,chapter,quote,job,ci_yml_patterns,test_group,result_key,chapter_number
+c01,ci,5,CI の openmodelica ジョブが OpenModelica 1.27.2 で 5 s 実行し,openmodelica,omc src/Modelica/verify.mos,,om.verify.RC,2.72e-6
+c02,ci,8,CI の openmodelica ジョブは `package.mo` の `SpringMass`（20 s）と `HeatCapacity`（600 s）を OpenModelica 1.27.2 で実行し,openmodelica,omc src/Modelica/verify.mos,,om.verify.SpringMass,1.19e-5
+c03,ci,8,CI の openmodelica ジョブは `package.mo` の `SpringMass`（20 s）と `HeatCapacity`（600 s）を OpenModelica 1.27.2 で実行し,openmodelica,omc src/Modelica/verify.mos,,om.verify.HeatCapacity,3.58e-4
+c04,ci,9,Modelica の `FluidCircuit` は CI の `openmodelica` ジョブが 10 秒実行しました,openmodelica,omc src/Modelica/verify.mos,,om.verify.FluidCircuit,14.62
+c05,ci,10,CI のログ（run 48304977822）も、同じ 86400 秒の実行で,openmodelica,omc src/Modelica/verify.mos,,om.verify.RoomControl.switches,127
+c06,ci,21,| FMU と解析解の最大差 | 0.96 K | 0.0924 K | CI で実行,openmodelica,verify_results.py,,om.verify.fmu.euler10,0.96
+c07,ci,21,| FMU と解析解の最大差 | 0.96 K | 0.0924 K | CI で実行,openmodelica,verify_results.py,,om.verify.fmu.euler1,0.0924
+c08,ci,21,CI で実行）。許容誤差は書き出し時の 1e-6,openmodelica,verify_results.py,,om.verify.fmu.cvode10,5.79e-4
+c09,ci,32,| OpenModelica 生成の FMU（`ThermalPlant`）の閉ループ | CI で実行,openmodelica,verify_results.py,,om.verify.loop.euler,0.0239
+c10,ci,32,| OpenModelica 生成の FMU（`ThermalPlant`）の閉ループ | CI で実行,openmodelica,verify_results.py,,om.verify.loop.cvode,0.0127
+c11,ci,36,CI で実行済み（S016、run 42460560782。,openmodelica,verify_results.py,,om.verify.loop.euler,0.0239
+c12,ci,36,CI で実行済み（S016、run 42460560782。,openmodelica,verify_results.py,,om.verify.loop.cvode,0.0127
+c13,ci,7,| `Examples` 3 つの checkModel と物理 | 20 と 20、50 と 50、28 と 28,openmodelica,msl-examples.mos;verify_msl_examples.py,,om.msl.TwoMasses,20
+c14,ci,7,| `Examples` 3 つの checkModel と物理 | 20 と 20、50 と 50、28 と 28,openmodelica,msl-examples.mos;verify_msl_examples.py,,om.msl.Oscillator,50
+c15,ci,7,| `Examples` 3 つの checkModel と物理 | 20 と 20、50 と 50、28 と 28,openmodelica,msl-examples.mos;verify_msl_examples.py,,om.msl.Resistor,28
+c16,ci,4,| checkModel の印字 | 23 と 23、12 と 12 | CI の既存の記録,openmodelica,omc src/Modelica/verify.mos,,om.check.RCComponents,23
+c17,ci,4,| checkModel の印字 | 23 と 23、12 と 12 | CI の既存の記録,openmodelica,omc src/Modelica/verify.mos,,om.check.HeatCapacityComponents,12
+c18,ci,7,| checkModel の印字 | 23・23・12・72 | CI の既存の記録,openmodelica,omc src/Modelica/verify.mos,,om.check.FluidCircuit,72
+c19,ci,12,1000 s を全体 2.9 秒で実行。手元の 1 回で、CI の `ibpsa-aixlib` ジョブが同じ検査を回す,ibpsa-aixlib,verify-ibpsa.mos;verify_ibpsa.py,,ibpsa.equations,343
+c20,ci,13,手元の 1 回で、CI の `ibpsa-aixlib` ジョブが同じ検査を回す。手順は `src/Modelica/external/README.md`、基準は,ibpsa-aixlib,verify-aixlib.mos;verify_aixlib.py,,aixlib.equations,816
+c21,ci,16,表の「未実行」の IBPSA と AixLib は、CI の `ibpsa-aixlib` ジョブが実行して成功した,ibpsa-aixlib,verify-ibpsa.mos;verify-aixlib.mos,,ibpsa.equations,
+c22,ci,16,表で「未実行」の Chemical・PowerSystems・OMChemSim・VirtualFCS も、同じジョブが実行して成功した,ibpsa-aixlib,verify-chemical.mos;verify-powersystems.mos;verify-omchemsim.mos;verify-virtualfcs.mos,,chemical.equations,
+c23,ci,17,Chemical・PowerSystems・OMChemSim・VirtualFCS の例は `ibpsa-aixlib` ジョブが実行して成功した,ibpsa-aixlib,verify-chemical.mos;verify-powersystems.mos;verify-omchemsim.mos;verify-virtualfcs.mos,,powersystems.equations,
+c24,ci,18,| OMChemSim の `Heater` の例 1 つ | 実行した（手元と、CI の `ibpsa-aixlib` ジョブ,ibpsa-aixlib,verify-omchemsim.mos,,omchemsim.equations,
+c25,ci,11,CI の `buildings` ジョブが回す,buildings,verify-buildings.mos,,buildings.equations,
+c26,ci,25,| preCICE（熱 FMU と比例制御のヒーター、serial-explicit、窓 10 s、3600 s） | CI で実行,precice,src/Python/precice/run.py,,precice.error,5.68e-14
+c27,ci,25,| preCICE と OpenFOAM の adapter（固体スラブと熱 FMU、2000 窓） | CI で実行,precice-openfoam,src/OpenFOAM/precice-slab/run.py;precice-slab/check.py,,poF.room_end,308.944657
+c28,ci,26,| 100 s と定常（0.1124 K、0.001 K） | CI で実行,openfoam,foamRun > log.foamRun;solid-slab/check.py,,openfoam.t100,0.1124
+c29,ci,26,| 100 s と定常（0.1124 K、0.001 K） | CI で実行,openfoam,foamRun > log.foamRun;solid-slab/check.py,,openfoam.steady,0.001
+c30,ci,26,`run_field.py` が `foamRun` を 10 s ごとに区切り,openfoam,run_field.py,,openfoam.coupled_T0D_end,302.793333
+c31,ci,26,| 格子と刻みの収束、0D との連成 | CI で実行,openfoam,convergence.py;check_coupling.py,,openfoam.coupled_T0D_end,
+c32,ci,27,CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`,rumoca,--t-end 10 --dt 0.1;verify_decay.py,,rumoca.points,101
+c33,ci,27,CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`,rumoca,--t-end 10 --dt 0.1;verify_decay.py,,rumoca.max_error,1.94e-7
+c34,ci,27,CI の `rumoca` ジョブ（run 42466555449）は `--t-end 10 --dt 0.1`,rumoca,--t-end 10 --dt 0.1;verify_decay.py,,rumoca.x10,0.36787963
+c35,ci,22,| Feedthrough（実 FMU）を FMPy で 500 刻み | CI で実行（`fmi` ジョブ、FMI 群 9 件合格）,fmi,validate_all.py --no-core --fmi --ssp,fmi,fmi.FMI.pass,9
+c36,ci,20,| C 製の熱 FMU（`cc` でビルド）の開ループ・閉ループの試験 | CI で実行（既存の記録） | fmi ジョブの FMI 9 件,fmi,validate_all.py --no-core --fmi --ssp,fmi,fmi.FMI.pass,9
+c37,ci,24,CI の `fmi` ジョブは `--ssp` の 5 件を実行して合格した,fmi,validate_all.py --no-core --fmi --ssp,ssp,fmi.SSP.pass,5
+c38,ci,24,| SSP の構造の検査 5 件 | CI で実行 | run 46887221268 の `fmi` ジョブ,fmi,validate_all.py --no-core --fmi --ssp,ssp,fmi.SSP.pass,5
+c39,ci,35,| 参照 FMU・SSP の取得と照合 | CI で実行（既存の記録） | run 46887221268 の `fmi` ジョブ,fmi,fetch_reference_fmu.py,,fmi.FMI.pass,
+c40,ci,32,CI の `fmi` ジョブが同じ試験を回す,fmi,validate_all.py --no-core --fmi --ssp,fmi,fmi.FMI.pass,
+c41,ci,29,Rust の試験は CI の `rust` ジョブ（run 44459563568）,rust,cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml,,rust.esp32.passed,
+c42,ci,30,CI の `protocols` ジョブ（この章が根拠にする記録は run 44459563568,protocols,validate_all.py --no-core --protocols,protocols,protocols.pass,
+c43,ci,31,CI の `protocols` ジョブ（この章が根拠にする記録は run 44459563568,protocols,validate_all.py --no-core --protocols,protocols,protocols.pass,
+n01,not_in_ci,24,XSD つきの検査 | 実行した（手元、`SSP 2.0 XSD valid`）。CI は未実行,fmi,--xsd,,fmi.SSP.xsd,
+n02,not_in_ci,14,手元の 1 例は S117、CI は未実行,,clara,,,
+n03,not_in_ci,17,CI では未実行（判断待ち）,,clara,,,
+n04,not_in_ci,27,| MSL、FMU、v0.11.1 | 未実行 | CI は v0.10.4 の Decay だけ,,v0.11,,,
+n05,not_in_ci,22,CI に OMPython は無く、未実行,,ompython,,,
+n06,not_in_ci,15,VCLib と VCLibPy は実行していない,,vclib,,,

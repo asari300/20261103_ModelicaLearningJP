@@ -129,7 +129,7 @@ SVG は幅 600 px。横軸は 40 px（0 s）から 560 px（3600 s）で、1 刻
 | FC03 の読み値から FMU の変数へ（`adapters.py`） | loopback とモック。Feedthrough は単位属性が未指定で、℃は試験上の仮定 | `tests/test_modbus_fmu_integration.py` |
 | 実機の BACnet・KNX・Modbus、HIL、実時間の保証 | 未実行 | |
 
-`omc` は FMU を作る側（`cd src/Modelica/ThermalPlant && omc export.mos`）で、手元で動かしていない。`omc: command not found` は未導入を示すだけで、モデルの誤りではない。
+`omc` は FMU を作る側（`cd src/Modelica/ThermalPlant && omc export.mos`）で、手元でも書き出せた。`omc: command not found` は未導入を示すだけで、モデルの誤りではない。
 
 ## 演習
 

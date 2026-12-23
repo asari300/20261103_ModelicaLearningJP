@@ -145,7 +145,7 @@ cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
 | --- | --- | --- |
 | 符号化の表、フレームの表、取り違えの表 | 実行した（手元、Python。ソケットなしの本物のサーバ処理とクライアント） | 図のモジュール（2026-12-02、S065） |
 | TCP で 21.5 ℃ を読む | loopback（127.0.0.1 の実ソケット、両端とも自作） | `tests/test_modbus_loopback.py`（core の試験） |
-| RTU の枠と CRC | 実行した（Python の CRC を、Rust の試験の値と照合）。Rust 自体は手元で未実行 | `lib.rs` の試験の値。Rust の試験は CI の `rust` ジョブ（run 44459563568）と S008 の 7 件 |
+| RTU の枠と CRC | 実行した（Python の CRC を、Rust の試験の値と照合）。Rust 自体は手元で 7 件成功（cargo 1.99.1、2026-12-23） | `lib.rs` の試験の値。Rust の試験は CI の `rust` ジョブ（run 44459563568）と S008 の 7 件 |
 | 実機（ESP32、RS-485）、他社の Modbus 機器 | 未実行 | 基板が無い。`src/Rust/esp32-modbus/README.md` |
 
 ## よくある誤りと切り分け
@@ -171,7 +171,7 @@ cargo test --manifest-path src/Rust/esp32-modbus/Cargo.toml
 
 ## 制約と出典
 
-- 確認日: 2026-12-02。Python は手元で実行（図のモジュールと既存の試験）。Rust は手元で未実行で、CI の記録（S008、run 44459563568）による。
+- 確認日: 2026-12-02。Python は手元で実行（図のモジュールと既存の試験）。Rust は手元で 7 件成功、CI は S008 の run 44459563568。
 - 範囲: 読み取りの FC03 の 0 番地 1 語だけで、書き込みの機能は作っていない。TCP は 127.0.0.1 だけ。float32 の 2 語の読み出しは図のモジュールの計算で、この教材のサーバには実装していない。他社の機器との相互運用、再接続・タイムアウト、RTU の 3.5 文字の無音による枠の区切りは扱わない。
 - 【未確認】: 機器ごとの float32 の語順の呼び名と既定。仕様書の PDF は文字を抽出して読み、図表（枠の図）は見ていない。Rust の丸めと Python の丸めの違いが現れる範囲の全域は調べていない。
 - [64] Modbus Application Protocol Specification V1.1b3（2012-04-26）。<https://www.modbus.org/file/secure/modbusprotocolspecification.pdf>（確認日 2026-12-02 UTC。PDF を取得し文字を抽出して確認。4 つの表、上位バイト先、0 起点の番地、FC03 の PDU と 1〜125 個、例外の機能コード + 0x80 と例外コード 01・02）。

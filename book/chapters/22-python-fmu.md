@@ -75,7 +75,7 @@ REFERENCE_FMU="$PWD/data/cache/fmi-ssp/Feedthrough.fmu" .venv/bin/python -m unit
 | C 製の熱 FMU（開ループ、不正値の拒否、PID 閉ループ） | CI で実行（同じ `fmi` ジョブ） | 同上。閉ループ 293.051902 K |
 | OpenModelica 由来の FMU を FMPy で | CI で実行（`openmodelica` ジョブ。刻み 10 s で解析解と 0.96 K） | run 46887221268（S012 の run 42459071712 と同じ値） |
 | 入力を書かない Modelica 由来の FMU（preCICE） | CI で実行（`precice` ジョブ） | run 42461476413、42461793763 |
-| 手元での FMU の実行、信頼できない FMU、実機 | 未実行 | FMPy を手元の環境に入れていない |
+| この章の手元での FMU の実行、信頼できない FMU、実機 | 未実行 | この章の環境に FMPy を入れていない（21 章の書き出し FMU は手元で FMPy 照合済み） |
 
 ## simulate_fmu と FMU2Slave
 
@@ -110,7 +110,7 @@ python3 src/Python/examples/parameter_sweep.py /var/tmp/sweep.csv
 
 - 手順は XML を読む、作る、初期化する、`doStep` を刻みごとに呼ぶ、終了する。書かない入力は `start` が使われる。
 - Feedthrough の出力は 1 刻み（0.004 s）遅れる。TEnv を書かないと室温は 248.458 K で止まり、48.9 K ずれた。
-- FMU の実行は CI の記録で、手元では動かしていない。
+- FMU の実行は CI の記録で、この章では手元で動かしていない。
 
 次は [23 RustとFMUライフサイクル](23-rust.md)。
 

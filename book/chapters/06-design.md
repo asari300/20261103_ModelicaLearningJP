@@ -48,7 +48,7 @@ flowchart LR
   TP -->|replaceable package| PM[PartialMedium が拘束型]
 ```
 
-次は説明用で、実行していません。
+次は説明用で、手元の omc で実行しました。
 
 ```modelica
 partial model Source
@@ -75,7 +75,7 @@ model Variant
 end Variant;
 ```
 
-`Consumer` は 100 W、`Variant` は 200 W の意図です。
+`Consumer` は 100 W、`Variant` は 200 W になります。
 
 ## 因果のあるブロック: block・input・output
 
@@ -139,7 +139,7 @@ python3 -m unittest tests.test_ch06_package_structure -v
 | `grep` の出力 | 4 行 | 手元で実行 |
 | 数値例 1 の表 | 試験が一致を見る | 手元で実行（Python） |
 | `extends` の連なり | 2 段と 2 段 | 読んだだけ（MSL のソース） |
-| `Source`・`Consumer` のスニペット | 動くか不明 | 未実行 |
+| `Source`・`Consumer` のスニペット | `Consumer` は 100 W、`Variant` は 200 W | 手元で実行（omc 1.27.2、2026-12-23） |
 
 ## よくある誤りと切り分け
 

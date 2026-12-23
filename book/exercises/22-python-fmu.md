@@ -71,6 +71,6 @@ C 製の熱 FMU の T は K、Feedthrough は単位が未指定である。あ�
 4. `instantiate`、`setupExperiment`、`enterInitializationMode`、`exitInitializationMode`、`doStep`（刻みごとに繰り返す）、`terminate`、`freeInstance`。C と G の `setReal` は `instantiate` の後、`enterInitializationMode` の前（この教材の `thermal_closed_loop.py` では `setupExperiment` の前）。入力の `setReal` は初期化の後、`doStep` の前。評価基準: `setupExperiment` の位置と、パラメータを初期化前に設定することを述べている。
 5. 呼び出しの前に `ValueError` で拒否し、FMU は動かさず、結果も作らない（時刻が 2 点未満、有限でない、単調増加でない場合も同じ）。評価基準: 入力の検査が `simulate_fmu` の前にあることを答えている。
 6. (a) `simulate_fmu`（一定入力の表）。(b) `FMU2Slave`（入力が出力に依存し、表を先に作れない）。(c) `simulate_fmu`（時系列の表と `output_interval` を変える）。評価基準: 閉ループは自分でループを書くと答えている。
-7. (a) CI で実行（既存の記録。run 46887221268 の `fmi` ジョブと `data/fmi/`）。(b) CI で実行（既存の記録、run 42461476413）。(c) 実行した（手元、Python の標準ライブラリ。FMU は動かさない）。(d) 未実行（FMPy を手元の環境に入れていない。CI の `openmodelica` ジョブの記録は刻み 10 s で 0.96 K）。評価基準: 手元と CI の値を混ぜず、run の ID を添えている。
+7. (a) CI で実行（既存の記録。run 46887221268 の `fmi` ジョブと `data/fmi/`）。(b) CI で実行（既存の記録、run 42461476413）。(c) 実行した（手元、Python の標準ライブラリ。FMU は動かさない）。(d) 未実行（この章の環境に FMPy を入れていない。CI の `openmodelica` ジョブの記録は刻み 10 s で 0.96 K）。評価基準: 手元と CI の値を混ぜず、run の ID を添えている。
 
 発展の解答。PID は ℃ を期待するので、K の値を渡すと範囲（-50〜100 ℃）の外になり、0 W を返す（32 章）。熱 FMU は XML の `unit` が K なので、呼び出し側が `unit` を読めば取り違えに気づける。Feedthrough は `unit` が無く、機械は気づけない。評価基準: 単位を XML で確かめ、境界で変換すると述べている。
