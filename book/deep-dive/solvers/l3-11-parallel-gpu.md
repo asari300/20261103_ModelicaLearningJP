@@ -50,13 +50,13 @@
 | 2 | 0.803 | 1.66 |
 | 4 | 0.503 | 2.65 |
 
-理想は 2 倍と 4 倍で、実測は 1.66 倍と 2.65 倍でした。差の理由（プロセスの起動、メモリ、CPU の共有）は調べていません【未確認】。
+理想は 2 倍と 4 倍で、実測は 1.66 倍と 2.65 倍でした。差の理由を別の測定で調べました（手元の一例）。プロセスの起動は 0.01〜0.10 s で、1.5〜2.5 s の中では小さく、ほかのプロセスは動かず、16 本の仕事は 4 で割り切れます。1 つの仕事の時間が 4 並列で直列の 1.36 倍に伸びていました。論理 CPU を 1 コアに 1 つ・2 つにしても差は 4.5 % で、伸びの原因は未解明です。
 
 ## 道具での現れ方
 
 **SUNDIALS。** ベクトルの演算を、`N_Vector` という抽象にまとめています。実装は、逐次・MPI・OpenMP・Pthreads・Hypre・PETSc・GPU などです [367]。ソルバーの側は変えずに、ベクトルの実装を差し替えられます。`NVECTOR_CUDA` は、ベクトルの演算を NVIDIA の GPU で動かし、CUDA に慣れた利用者向けで、CUDA のコンパイラが要ります [810]。
 
-**OpenModelica。** `-jacobianThreads` は、`dassl` または `ida` のヤコビアン評価のスレッド数です（既定 1）[310]。`--parmodauto` は、独立な方程式の系を並列にする実験的な機能で、Linux だけです [322]。実行時の `-parmodNumThreads` は、その機能でコンパイルしたときだけ効きます [310]。この教材では、これらのフラグで速くなるかを確かめていません。
+**OpenModelica。** `-jacobianThreads` は、`dassl` または `ida` のヤコビアン評価のスレッド数です（既定 1）[310]。`--parmodauto` は、独立な方程式の系を並列にする実験的な機能で、Linux だけです [322]。実行時の `-parmodNumThreads` は、その機能でコンパイルしたときだけ効きます [310]。手元の omc 1.28.0-dev.beta.2 の実行体は `-jacobianThreads` を「invalid command line option」で受け付けず、速さは確かめられませんでした（`--parmodauto` は未実行）。
 
 **Julia（SciML）。** GPU の使い方を 2 つに分けて書いています。大きな ODE で `f` の費用が高く構造が決まっている場合は `CuArray` を `u0` にします。小さい ODE を多数の `u0`・`p` で解く場合は、`EnsembleGPUArray` と `EnsembleGPUKernel` を使います [807]。前者がこのページの「1 歩の中」、後者が「計算全体」に当たります。
 
@@ -93,6 +93,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # 実測の�
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-jacobianThreads`・`-parmodNumThreads`。本文を取得）。
 - [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-17。`--parmodauto`。本文を取得）。
 - [367] [SUNDIALS v7.9.0 CVODE Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst)（確認日 2026-12-17。`N_Vector` の実装の一覧。本文を取得）。

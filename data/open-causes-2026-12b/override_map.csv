@@ -1,0 +1,18 @@
+name,binding,default_value,value_after_override,changed,followers,warning
+a,plain,2,11,yes,p4 p5,
+e,Evaluate,7,7,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: e
+c,constant,7,7,no,,LOG_STDOUT | warning | simulation_input_xml.c: override variable name not found in model: c
+f,final,5,5,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: f
+p1,2*e (e Evaluate),14,11,yes,p8,
+p2,2*7,14,11,yes,p12,
+p3,2*c (constant),14,11,yes,,
+p4,2*a (a plain),4,4,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: p4
+p5,a+e,9,9,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: p5
+p6,e,7,11,yes,,
+p7,"2*e, Evaluate on itself",14,14,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: p7
+p8,3*p1,42,42,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: p8
+p9,sin(e),0.656987,11,yes,,
+p10,2*f (final),10,11,yes,,
+p11,if e>5 then 1 else 0,1,11,yes,,
+p12,2*p2,28,28,no,,LOG_STDOUT | warning | It is not possible to override the following quantity: p12
+p13,"literal 5, unbound",5,11,yes,,

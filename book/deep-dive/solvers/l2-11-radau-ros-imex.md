@@ -118,7 +118,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # omc が要
 - 「陰的 RK なら、剛い問題でも設計どおりの次数が出る」: 次数低下で下がります。確認: 剛い設定で刻みを半分にして、誤差の傾きを見る。
 - 「Rosenbrock 法は、Newton 反復がないので常に速い」: 精度を上げると歩数が増えます（実験 2、1e-8 以降）。確認: 目標の誤差ごとに費用を比べる。
 - 「IMEX は、陽的な部分も安定になる」: 陽的に扱った部分には、陽的 Euler の限界が残ります。確認: `f_E` だけの固有値で `h` を見積もる。
-- 「`radauIIA3` は、いつも `esdirk4` より速い」: この鎖では歩数は近く、`f` の回数は少なく済みました。別の問題では確かめていません。
+- 「`radauIIA3` は、いつも `esdirk4` より速い」: この鎖では歩数は近く、`f` の回数は少なく済みました。ほか 4 問題も同じ向きです。
 
 ## もっと深く
 
@@ -130,6 +130,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # omc が要
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 と OpenModelica 1.27.2 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [309] [SciPy `solve_ivp` の実装（`ivp.py`）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py)（確認日 2026-12-17。`Radau` の説明。本文を取得）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-gbm` の一覧。本文を取得）。
 - [314] [Hairer・Wanner『Solving Ordinary Differential Equations II』（Springer、1996）](https://doi.org/10.1007/978-3-642-05221-7)（確認日 2026-12-17。Crossref の API で題名・著者・出版社・年を確かめた書誌だけ。本文は読んでいない）。

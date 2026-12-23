@@ -101,7 +101,7 @@ b^   | 5179/57600  0            7571/16695  393/640  -92097/339200 187/2100 1/40
 - 序盤は 5 次の答えの誤差が 4 次より小さく、刻みが伸びる中盤からは同程度か大きくなります（試行 6〜9）。
 - 棄却された試行では、見積もりが真の誤差に近い大きさを示しています（試行 1 は 0.191 に対して 0.166、試行 10 は 0.00186 に対して 0.0016）。
 
-この結果はこの問題の 1 つの実行に限り、見積もりが保守的になる傾向が一般に成り立つかは確かめていません。
+見積もりが保守的になる傾向は一般には成り立ちません。刻みが大きい（`λh = 5`）減衰などでは、真の誤差を下回ります。
 
 ## 刻みを縛るもの
 
@@ -145,6 +145,7 @@ python3 -m unittest tests/test_solver_experiments.py
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [317] [Dormand–Prince method（Wikipedia）](https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method)（確認日 2026-12-16。7 段で評価 6 回（FSAL）、5 次の誤差を最小にする係数選び、局所外挿、Butcher 表。本文を取得。二次情報）。
 - [318] [SciPy: `rk.py`（`RK45`、main）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/rk.py)（確認日 2026-12-16。係数 `C`・`A`・`B`・`E`、安全率 0.9・伸縮の上下限 10 と 0.2、誤差ノルムの形、採用・棄却の規則、「局所外挿」と 4 次の補間多項式の記述。本文を取得）。
 - [319] [SciPy: `common.py`（main）](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/common.py)（確認日 2026-12-16。RMS ノルム、最初の刻みの選び方の関数。本文を取得）。

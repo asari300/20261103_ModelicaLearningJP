@@ -45,7 +45,7 @@ buildModel(OptimalControl.BatchReactorMayer, method="optimization", stopTime=1, 
 
 手引きの Optimica の形（`objective=-x2`）は、動きました。Ipopt は「Optimal Solution Found」で終わります。ただし、目的関数の値は 0 のままで、`x2(1)` は 0.4835（`optimizerNP=1`）でした。同じ離散化で、`u = 1` を一定にした `x2(1)` は 0.5077（連続の閉形式では 0.5179）なので、動いた結果は、単純な一定値にも負けています。目的の符号を逆にした `objective=x2` も、結果は同じです。部屋の `objective=J` も、`q` が範囲の中点 3 kW のままでした。
 
-この版・この手順では、`objective=` の式が最適化の問題に入っていないように見えます。原因は切り分けていません。手順の誤りの可能性があります。不具合とは断定しません。Optimica の形の結果を、最適解として使わないでください。
+1.27.2 では `objective=` の式が問題に入っていないように見えました。1.28.0-dev.beta.2 では -0.5578 で、`isMayer` の形と同じです（版の違いと読めます）。使う版で確かめてください。
 
 ## 結果: 注釈の形は、自作の解と一致した
 
@@ -102,7 +102,8 @@ python3 -m unittest tests/test_optimization_om_results.py
 ## 出典
 
 - 確認日: 2026-12-16。omc 1.27.2、MSL 4.1.0、Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。注釈の形、Optimica の形、Radau IIA、`optimizerNP`、Ipopt のログ。本文を取得。「v1.27.2 documentation」と題す）。
 - [503] [OpenModelica 利用者の手引き（latest）: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html)（確認日 2026-12-16。v2.0.0-dev の開発版。静的最適化の案内の変更。本文を取得）。
 - [504] [Wächter・Biegler（2006）On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming（Mathematical Programming 106）](https://doi.org/10.1007/s10107-004-0559-y)（確認日 2026-12-16。Ipopt の原論文。Crossref で題名・著者・誌名を確かめた書誌のみ。本文は読んでいない）。
-- 【未確認】`objective=` が効かない原因（手順の誤りか、この版の挙動か）。区間 4 倍で np=3 が動かない理由の理論の裏づけ。実行（omc 1.27.2、2026-12-23、`data/unknowns-2026-12/np_refine.csv`）: 部屋 96・192・384 区間は np=1 が 14.319・14.527・14.630、np=3 が 14.732・14.732・14.732。反応器 16・32・64 区間は np=1 が 0.5578・0.5654・0.5694、np=3 が 0.5735・0.5735・0.5735。連続の真の値は解析で求めていない（収束の向きだけの判断）。Ipopt の内部（内点法の考え方は L2-2、Ipopt の実装は読んでいない）。他の版の omc での挙動。
+- 【未確認】`objective=` が 1.27.2 で効かなかった原因（版の違いと読めるが、1.27.2 での再実行は未）。`objective=-x2(finalTime)` の形は 1.28.0-dev.beta.2 でも「Expected x2 to be a function」で読めない。区間 4 倍で np=3 が動かない理由の理論の裏づけ。実行（omc 1.27.2、2026-12-23、`data/unknowns-2026-12/np_refine.csv`）: 部屋 96・192・384 区間は np=1 が 14.319・14.527・14.630、np=3 が 14.732・14.732・14.732。反応器 16・32・64 区間は np=1 が 0.5578・0.5654・0.5694、np=3 が 0.5735・0.5735・0.5735。連続の真の値は解析で求めていない（収束の向きだけの判断）。Ipopt の内部（内点法の考え方は L2-2、Ipopt の実装は読んでいない）。他の版の omc での挙動。

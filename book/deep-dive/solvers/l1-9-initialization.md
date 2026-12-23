@@ -116,10 +116,11 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_a.py   # omc が要
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 と OpenModelica 1.27.2 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-iim`・`-ils`・`-nls` の説明。本文を取得）。
 - [316] [Modelica 仕様 3.6: Chapter 8 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-17。8.6 の初期化、`fixed` の既定、8.6.1 の式の数。本文を取得）。
 - [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-17。`--homotopyApproach` の既定。本文を取得）。
 - [360] [SUNDIALS v7.9.0: IDA Mathematics Considered（`Mathematics.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Mathematics.rst)（確認日 2026-12-17。整合な初期条件の計算の対象と方法。本文を取得）。
 - [780] [SUNDIALS v7.9.0: IDA Usage（`Usage/index.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Usage/index.rst)（確認日 2026-12-17。`IDACalcIC` の 2 つの方式。本文を取得）。
 - [782] [Modelica 仕様 3.6: Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-17。`homotopy` 演算子。本文を取得）。
-- 【未確認】`Heater` 以外の非線形の初期化での omc の挙動。omc の Newton の減衰の細部（ログの `lambda` の更新則。ソースは読んでいない）。Pantelides の算法と整合な初期値の関係（[L2-6](l2-6-dae-math.md)）。
+- 【未確認】omc 1.27.2 での `Heater` 以外の非線形の初期化。1.28.0-dev.beta.2 では 3 モデル・8 開始値・5 つの `-nls` の 120 通りで 119 通りが成功（`-nls=newton` が `Jacobian` の零の開始値だけ失敗。omc 1.28.0-dev.beta.2）。omc の Newton の減衰の細部（ログの `lambda` の更新則。ソースは読んでいない）。Pantelides の算法と整合な初期値の関係（[L2-6](l2-6-dae-math.md)）。
