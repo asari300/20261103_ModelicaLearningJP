@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S192 CI の run の番号を引く数字の台帳 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S192 CI の run の番号を引く数字の台帳">
+
+<section class="slide" id="S01">
+  <span class="tag">S192 · 2026-12-23 · 保守</span>
+  <h1>CI の run の番号を引く数字の台帳</h1>
+  <p class="lead">教材が引く 39 種類の run を、ログに当てて写した</p>
+  <div class="big">章の数字はログと合った。直したのは <b>5 か所</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S191 の誤り（値は合うが run が違う）が、ほかにないかを調べる</li>
+    <li>引いている run を全部拾い、1 ジョブずつログに当てる</li>
+    <li>ログは 90 日で消えるので、証拠の行を CSV に写す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>範囲</td><td>386 行、39 種類の run</td><td>章だけでなく README・STATUS・ノート・図のコードも引く</td></tr>
+    <tr><td>写し方</td><td>253 行、106 量、36 ジョブ</td><td>ログが消えても試験が回る</td></tr>
+    <tr><td>試験</td><td>値と run を文単位で照合</td><td>run の取り違えを見つける</td></tr>
+    <tr><td>保持期間</td><td>設定は変えない</td><td>90 日が上限。消える時期を書く</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="run の番号から CSV と試験まで">
+    <rect class="svg-box" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">run の番号</text>
+    <line class="svg-line" x1="190" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="385" y="136" text-anchor="middle">ログ 36 ジョブ</text>
+    <line class="svg-line" x1="470" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">CSV と試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_ci_run_numbers</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">194</span><span class="l">台帳の行</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">直した場所</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>保持期間を延ばすか（上限は 90 日）</li>
+    <li>t_run は 12 s のまま（判断待ち）</li>
+    <li>omc の外の 6.98 s の内訳は step の計時が要る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
