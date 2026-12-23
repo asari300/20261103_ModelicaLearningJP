@@ -38,7 +38,9 @@ S180 が書いた最適化 L3 の確かめる問い 32 問を、書き手とは�
 
 ## 締めの検査
 
-【締めに記入】
+- 実行した（手元、main 45defe2 を取り込んだ状態）: `scripts/validate_all.py` core 1138 件 PASS 1138・FAIL 0・SKIP 0（約 610 秒）。`check_docs.py` OK（文書 713 件・相対リンク 1839 件・切れ 0 件）、`validate_repository.py` 0 エラー、`build_figures.py --check` 46 モジュール・491 ファイル・差分 0・エラー 0、`mise run site:check` 15 件 OK。
+- 実行した（手元、S181 が入った main 19162c6 を取り込んだあと）: `tests/test_optimization_exercises.py` 12 件 OK（約 6 秒）。索引 3 つの衝突は両方の行を残して解いた。マージ後の core は回していない（S181 は L1・L2 とその試験のみ。L3 の試験は上のとおり通る）。
+- 漏洩検査: 追加行に `/home/`・ログイン名・メール・トークンなし、`git log main..HEAD --format=%ae` は noreply のみ。
 
 ## 残したこと
 
