@@ -10,7 +10,7 @@
 
 ## 手引きが挙げる 10 個の値
 
-OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] と、実行体のソースの配列 `SOLVER_METHOD_NAME` [330] が一致します。性質は手引きの「解く」の章 [323] から抜きました。
+OpenModelica 1.27.2 の `-s` の値は 10 個です。手引きの一覧 [310] と、実行体のソースの配列 `SOLVER_METHOD_NAME` [330] が一致します。性質は手引き [323] から抜きました。
 
 | 値 | 手引きの説明（1.27） | 手引きの扱い |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 - RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。
 - `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は不変です。`cvode_solver.c` は区間ごとに `CVodeSetStopTime` で終点を決めて呼ぶので、1 区間に 1 歩以上かかると読めます [371]。DDASSL は `INFO(4)` が 0 なら出力点を越えて積分し補間すると書きます [311]。`dassl.c` は INFO(3) を 1 にして 1 歩ごとに戻します[362]。
 - Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大誤差は 0.3682 です。
-- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大誤差が 0.9992 K です。`euler` の歩数が多い（99212）理由は未確認です。
+- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大誤差が 0.9992 K です。`euler` の 99212 歩は数え方の重複です。実際の積分は 757 回（500 区間と状態イベント 257 回）で、統計が状態イベントのたびに累計をもう一度足していました（表、[932]、[933]）。
 
 出力の区間数を替えたときの歩数と最大誤差（50・500・5000 区間）:
 
@@ -81,6 +81,15 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 | Stiff2・euler の最大誤差 | 6.056e+99 | inf | 0.3682 |
 | Stiff2・rungekutta の最大誤差 | inf | inf | 0.007128 |
 | Stiff2・dassl の最大誤差 | 1.899e-06 | 1.899e-06 | 2.962e-06 |
+
+| RoomControl の方法 | 区間数 | 積分の回数（「call solver from」の行） | 状態イベント | 統計の歩数 | 状態イベントの時点までの回数の合計 + 積分の回数 |
+| --- | --- | --- | --- | --- | --- |
+| euler | 50 | 313 | 263 | 41595 | 41595 |
+| euler | 500 | 757 | 257 | 99212 | 99212 |
+| euler | 5000 | 5255 | 255 | 686671 | 686671 |
+| rungekutta | 50 | 297 | 247 | 37073 | 37073 |
+| rungekutta | 500 | 755 | 255 | 98237 | 98237 |
+| rungekutta | 5000 | 5255 | 255 | 687231 | 687231 |
 
 ## 推奨されない方法を動かす
 
@@ -113,7 +122,7 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 | 1e-8 | 122 | 4.069e-08 | 302 | 4.207e-08 | 3352 | 0.0007213 |
 | 1e-10 | 229 | 8.673e-10 | 547 | 1.168e-09 | 5027 | 5.205e-06 |
 
-RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大誤差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大誤差が許容誤差に単調に従いません。ソルバー別の比較です。
+RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大誤差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大誤差が許容誤差に単調に従いません。
 
 | tolerance | dassl | ida | cvode | gbode |
 | --- | --- | --- | --- | --- |
@@ -156,11 +165,11 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 ## 最新版（v2.0.0-dev）と、古い版
 
-最新の手引き（v2.0.0-dev）では、`-s` の既定が `auto` で、状態のないモデルは陽 Euler、`--daeMode` なら IDA、それ以外は CVODE を選びます。DASSL は非推奨で、2.0.0 で削除され、IDA を使うよう書かれています [47]。1.22 の手引きの `-s` には `heun`・`impeuler`・`trapezoid` などがあり [376]、1.27.2 にはありません。版で既定も一覧も変わるので、手引きの版を確かめてから読みます。
+最新の手引き（v2.0.0-dev）では、`-s` の既定が `auto` で、状態のないモデルは陽 Euler、`--daeMode` なら IDA、それ以外は CVODE を選びます。DASSL は非推奨で、2.0.0 で削除され、IDA を使うよう書かれています [47]。1.22 の手引きの `-s` には `heun`・`impeuler`・`trapezoid` などがあり [376]、1.27.2 にはありません。
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2・MSL 4.1.0（2026-12-16）で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大誤差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。CI には、まだ足していません。
+表は、手元の omc 1.27.2・MSL 4.1.0 で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大誤差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc が要る。FMPy の入った環境で回すと、L3-5 の FMU の部分も更新する
@@ -196,4 +205,6 @@ python3 -m unittest tests/test_solver_om_results.py
 - [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-16。`rtol`・`atol`。2026-12-23 に再読: `info[2] = 1`（236〜238 行、コメントは「1 歩ごとに戻る」）、DDASKR の呼び出し（648 行）。本文を取得）。
 - [371] [OpenModelica v1.27.2: `cvode_solver.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c)（確認日 2026-12-16。`-cvodeLinearMultistepMethod` の条件の 363・367 行、許容誤差の 573・577 行、区間ごとの `CVodeSetStopTime` の 920〜922 行。本文を取得）。
 - [376] [OpenModelica 利用者の手引き 1.22: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html)（確認日 2026-12-16。`-s` の値に `heun`・`impeuler`・`trapezoid` があること。本文を取得）。
-- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。Euler・RK4 の歩数が出力区間より多い理由。DDASKR が出力点を越えて積分するか（DDASKR の文書は 404 で未取得）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
+- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。DDASKR が出力点を越えて積分するか（DDASKR の文書は 404 で未取得）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
+- [932] [OpenModelica v1.27.2: `perform_simulation.c.inc`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/perform_simulation.c.inc)（確認日 2026-12-23。`saveIntegratorStats`（368〜374 行）は、状態イベントの直後に `solverStatsTmp` を `solverStats` へ足す。主ループの「call solver from」が積分 1 回。本文を取得）。
+- [933] [OpenModelica v1.27.2: `solver_main.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/solver_main.c)（確認日 2026-12-23。表の数字は `data/open-causes-2026-12/euler_steps.csv`。`euler_ex_step`（772〜795 行）は `solverStatsTmp.nStepsTaken` を 1 ずつ増やす。`solverStatsTmp` を 0 に戻すのは `resetSolverStats` の 193 行（初期化）だけ。本文を取得）。

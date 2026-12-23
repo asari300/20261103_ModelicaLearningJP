@@ -12330,6 +12330,106 @@
       "evidence": "`--dt` は「Optional fixed output interval」（484 行）。",
       "read_level": "body",
       "checked_on": "2026-12-23"
+    },
+    {
+      "id": 932,
+      "title": "OpenModelica v1.27.2 `perform_simulation.c.inc`（掘り下げ L3-1）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/perform_simulation.c.inc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを取得して読んだ（S178）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`saveIntegratorStats`（368〜374 行）が状態イベントのたびに `solverStatsTmp` を `solverStats` に足す。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 933,
+      "title": "OpenModelica v1.27.2 `solver_main.c`（掘り下げ L3-1）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/solver_main.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを取得して読んだ（S178）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`euler_ex_step`（772〜795 行）は `solverStatsTmp` を増やすだけで、`resetSolverStats` は初期化（192・193 行）でしか呼ばれない。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 934,
+      "title": "OMCompiler-3rdParty `Cdaskr/README`（掘り下げ L3-3）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` で取得して読んだ（S178）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "DASKR は DASPK の変種で、DASPK の機能に根探索を足す。DASSL との違いは Krylov 法の選択、整合な初期値、代数成分を誤差制御から外す選択。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 935,
+      "title": "OMCompiler-3rdParty `Cdaskr/README.md`（掘り下げ L3-3）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` で取得して読んだ（S178）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「Translation of the DASKR Package to ANSI C」。最初は f2c による翻訳。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": 936,
+      "title": "Rumoca v0.10.4 `me_integrator.rs`（掘り下げ L3-4）",
+      "url": "https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-velimplicit/src/me_integrator.rs",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-23",
+          "how": "`curl -sL` でソースを取得して読んだ（S178）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "velimplicit は固定刻みの線形陰的 Euler。既定は `step: 1.0e-3`、`jacobian_reuse: 200`（52・53 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-23"
     }
   ],
   "existing_numbers_rechecked": [
