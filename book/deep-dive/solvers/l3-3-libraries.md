@@ -76,11 +76,13 @@ RADAU5 などの原本は読めていないので、二次の記述だけを引�
 | --- | --- | --- |
 | VODE・VODPK | SUNDIALS の CVODE | [367]（本文） |
 | DASPK | SUNDIALS の IDA | [468]（本文） |
-| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述。1.27.2 のソースは DDASKR を呼ぶ [362]。`dassl.c` の 125 行で宣言、647 行ごろで呼ぶ。DASPK2.0 との関係は【未確認】） | [323]（本文）・[362]（本文） |
+| DASPK2.0 を C に変換したもの | OpenModelica の `dassl`（手引きの記述。1.27.2 のソースは DDASKR を呼ぶ [362]。`dassl.c` の 125 行で宣言、647 行ごろで呼ぶ。実体は DASKR を C にした `Cdaskr` [934]） | [323]（本文）・[362]（本文）・[934]（本文） |
 | ODEPACK の LSODA | SciPy の `LSODA`。Julia では `lsoda`（LSODA.jl の拡張） | [309]（本文）・[471]（本文） |
 | Hairer の DOP853 | SciPy の `DOP853`（Python 実装） | [309]（本文） |
 | Hairer の Radau5・Rodas・Dopri5 | Assimulo が「使える」と書く | [475]（本文） |
 | SUNDIALS の CVODES | Wolfram System Modeler の `CVODES`（SUNDIALS へのリンクあり、[L3-2](l3-2-other-tools.md)） | [461]（本文） |
+
+OpenModelica の `dassl` が呼ぶ DDASKR は、3rdParty の `Cdaskr`（DASKR の 2011 年 6 月 8 日版を、最初は f2c で C にし、f2c への依存を除いたもの）です [934]、[935]。DASKR の README は DASKR を DASPK の変種で、DASPK の機能に根探索を足したものと書き、DASSL との違いに、Krylov 法の選択、整合な初期値の計算、代数成分を誤差制御から外す選択を挙げます [934]。`ddaskr.c` は、引数の説明を「DDASPK の前置き」に回しています（3833・3868 行ほか）。手引きの「DASPK2.0」がこの DASKR の元の版を指すかは、これらの文書に書かれておらず【未確認】です。
 
 手元の omc 1.27.2（apt の `libomcsimulation`）が読み込む SUNDIALS は、共有ライブラリの版が CVODE・IDA・KINSOL 5.4.0、ARKODE・IDAS 4.4.0 で、SUNDIALS 5.4.0 の組です（`data/unknowns-2026-12/omc_libs.csv`、2026-12-23）。上の引用の文書は v7.9.0 なので、細部は版の差に注意します。FMU の中の版は L3-5 にあります。
 
@@ -154,3 +156,5 @@ python3 -m unittest tests/test_solver_tools_libraries.py   # 表の行と出典�
 - [323] [OpenModelica 利用者の手引き 1.27: Solving Modelica Models](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html)（確認日 2026-12-17。DASSL の説明。本文を取得）。
 - [461] [Wolfram System Modeler: Experiment Settings](https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html)（確認日 2026-12-17。CVODES から SUNDIALS へのリンク。本文を取得。版は不明）。
 - 【未確認】RADAU5・DOPRI5・RODAS・SEULEX の原本の記述。SciPy の特定の版（main のソースを読んだ）。Julia のコードの実行結果（未実行）。LSODA・LSODAR の ODEPACK の原文の説明（目録の名前だけ）。
+- [934] [OMCompiler-3rdParty: `Cdaskr/README`（DASKR のもとの README）](https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README)（確認日 2026-12-23。OpenModelica v1.27.2 が固定する 3rdParty のコミット。「DASKR is a variant of the DASPK package」「In addition to all the capabilities of DASPK, DASKR includes the ability to find the roots」、DASSL との違い。`solver/ddaskr.c` の「REFER TO DDASPK」の行。本文を取得）。
+- [935] [OMCompiler-3rdParty: `Cdaskr/README.md`](https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README.md)（確認日 2026-12-23。「Translation of the DASKR Package to ANSI C」「Initially started with a translation by f2c」。本文を取得）。

@@ -105,4 +105,4 @@ python3 -m unittest tests/test_solver_experiments.py
 - [311] [netlib: `ddassl.f`](https://www.netlib.org/ode/ddassl.f)（確認日 2026-12-16。冒頭の説明「DDASSL uses the backward differentiation formulas of orders one through five」。ファイルを取得して該当行を読んだ）。
 - [47] [Simulation（OpenModelica 利用者の手引き、latest）](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html)（05 章の出典。確認日 2026-12-03。latest の既定が `auto`、DASSL が非推奨であること。05 章は本文を取得と記録）。
 - 手元の omc 1.27.2 の既定（dassl、許容誤差 1e-6）は [`doc/research/omc-behaviour-2026-12-10.md`](../../../doc/research/omc-behaviour-2026-12-10.md) と 05 章の制約の記録（2026-12-10）。
-- 【未確認】DASSL の原版と OpenModelica が呼ぶ DDASKR（根探索つきの後継）の違いの詳細。ライセンス。教科書（Hairer・Wanner ほか）の本文は読んでいない。
+- 【未確認】DASSL の原版と OpenModelica が呼ぶ DDASKR（根探索つきの後継）の違いのうち、README に書かれていない詳細（書かれた範囲は L3-3）。ライセンス。教科書（Hairer・Wanner ほか）の本文は読んでいない。

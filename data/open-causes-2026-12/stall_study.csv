@@ -1,0 +1,15 @@
+item,iterations,stopped,value
+scale 1,12,converged,2.26074e-08
+scale 100,14,converged,8.47988e-07
+scale 10000,1000,max_iter,8.47988e-05
+raw gradient at the stall point (s = 1),,,8.47988e-09
+Newton step (largest component),,,3.01928e-12
+gradient after the Newton step (s = 1),,,1.12208e-13
+f at the stall point,,,0.432908
+f(x + Newton step) - f(x) in floating point,,,3.16414e-15
+decrease that the step should give,,,1.62653e-20
+spacing of floating point numbers at f,,,5.55112e-17
+Armijo step accepted at the stall point (s = 10000),,,0.00012207
+x unchanged by that step,,,True
+stall point equals the reference minimum of startstop.reference,,,True
+scale above which 1e-6 cannot be reached,,,117.9
