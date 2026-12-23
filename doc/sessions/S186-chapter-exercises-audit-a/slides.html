@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S186 章 01〜12 の演習の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S186 章 01〜12 の演習の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S186 · 2026-12-23</span>
+  <h1>章 01〜12 の演習 77 問を解き直した</h1>
+  <p class="lead">解答の数字の誤りは 0 件。条件と理由の食い違いを 16 件直した。</p>
+  <div class="big">数字は合っていて、<b>説明の向き</b>が逆だった</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">方法</span>
+  <h1>解答を見る前に解く</h1>
+  <ul>
+    <li>77 問（問題 65、発展 12）を自分で計算し、関数と omc で確かめる</li>
+    <li>答の理由に反例と別の読みを探す</li>
+    <li>再計算か試験で再現できたものだけ直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">主な指摘</span>
+  <h1>中の 5 件</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>09 問 2</td><td>14.62 kg/s で Re = 372354</td><td>Re = 372295。372354 は解 14.6223 の値</td></tr>
+    <tr><td>09 問 5</td><td>f が上がるので 1.75 乗の見積もり 0.28 より少ない</td><td>実際は 0.342 で多い。2 乗の見積もり 0.46 より少ない</td></tr>
+    <tr><td>10 発展</td><td>帯を保つ最小の暖房能力（2450 か 2550 か）</td><td>暖房が切れる下限 Q &gt; 2550 W に決めた</td></tr>
+    <tr><td>11 発展</td><td>分布が広いので 0.632</td><td>右に裾が長い分布のため（左右対称なら幅によらず 0.5）</td></tr>
+    <tr><td>08 問 6(c)</td><td>ソルバ名と許容誤差は【未確認】</td><td>CI のログは dassl・1e-6・500 区間</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">試験</span>
+  <h1>解答の数字を計算し直す試験</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">77</span><span class="l">解答</span></div>
+    <div class="kpi"><span class="n">162</span><span class="l">照合した数字</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">FACT</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>章の本文と未実行</h1>
+  <ul>
+    <li>08 章の【未確認】、09 章の 1.75 乗の文、11 章の表の見出し</li>
+    <li>11・12 章は固定した版の Buildings・IBPSA で SimpleHouse を実行（未実行）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
