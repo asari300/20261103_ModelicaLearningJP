@@ -90,3 +90,4 @@
 | [S180-optimization-exercises-l3](2026-12-23-S180-optimization-exercises-l3.md) | `book/deep-dive/optimization/exercises/l3.md`（確かめる問い 32 問） | 直訳語「版」12 か所と読点 2 か所を直した（意味・数字は同じ。run を実行、意味が変わる恐れ 3 件は自分で書いたかぎ括弧の中で意味は同じ。verify は記録なしの指定で未実行） |
 | [S179-solver-l3-exercises-audit](2026-12-23-S179-solver-l3-exercises-audit.md) | S179 で直した `book/deep-dive/solvers/exercises/l3.md` の文（17 か所） | 意味・数字・条件の修正だけで、言い回しは直さなかった（run を実行、意味が変わる恐れ 18 件は意図した修正。verify は記録なしの指定で未実行） |
 | [S181-optimization-exercises-audit](2026-12-23-S181-optimization-exercises-audit.md) | S181 で直した `book/deep-dive/optimization/exercises/{l1,l2}.md` の文（22 か所） | 意味・数字・条件の修正だけで、言い回しは直さなかった（run を実行、意味が変わる恐れは意図した修正。verify は記録なしの指定で未実行） |
+| [S183-notebook-prose-guard](2026-12-23-S183-notebook-prose-guard.md) | `doc/audit/2026-12-23-notebook-prose.md`（ノートの文の監査報告） | 短い主題のあとの読点 11 か所と、実行の指定の書き方 1 文を直した（意味・数字は同じ。run を実行し verify も合った。直訳語「版」1 か所は指定により直さず） |
