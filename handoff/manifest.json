@@ -1,6 +1,6 @@
 {
-  "git_base": "4f9d429952d830d3d5261ec43732f94934f5965b",
-  "created_utc": "2026-12-23T09:24:50.951414+00:00",
+  "git_base": "cb58d4e2baa2b40f5ebd263354163e63d639626c",
+  "created_utc": "2026-12-23T09:55:47.379187+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -514,8 +514,8 @@
     },
     {
       "path": "book/deep-dive/optimization/exercises/l3.md",
-      "size": 66153,
-      "sha256": "754ebdf76bf25e0d65fcddf65cf0a6402b6ab5a9a7f33e810191493614fd7497"
+      "size": 66301,
+      "sha256": "9604996a4fae8aaba43de22bb3944de0488a6687b6c9b06981735e0fc9bb9a36"
     },
     {
       "path": "book/deep-dive/optimization/index.md",
@@ -664,8 +664,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-1-omc-override-sweep.md",
-      "size": 12930,
-      "sha256": "ff97e61c71559fde01386333d86350b2a1f9c4d8406629d81c1a6bc900b314b0"
+      "size": 12938,
+      "sha256": "d3df01d5ae590f19e2f6f9798c7a6b12ce8c2c5ad28eee7ecf7fbb48ae5f929d"
     },
     {
       "path": "book/deep-dive/optimization/l3-10-commercial-more.md",
@@ -684,8 +684,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-2-fmi-flags.md",
-      "size": 15476,
-      "sha256": "2b29e5dcf88887342211caf5aed1aef98c53547e5213821d8f58eddb40b1abf7"
+      "size": 15502,
+      "sha256": "32a5f857b0b9067e8ea3c6be0c1d52e5ed682ffb479e657c593ce24dc5250ae0"
     },
     {
       "path": "book/deep-dive/optimization/l3-3-omc-forward-sensitivity.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-4-omc-optimize.md",
-      "size": 12646,
-      "sha256": "7fdcdf4d748e973078cd232212edc836a6cfa12d84bd9fa93f362f108ff8bd41"
+      "size": 12667,
+      "sha256": "6f37657254ad32941d48bc24d00553aa21717b9c12962d1a0496d440b1c45581"
     },
     {
       "path": "book/deep-dive/optimization/l3-5-om-tools.md",
@@ -789,8 +789,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-8-choosing.md",
-      "size": 17083,
-      "sha256": "9ed102caaed711c8ca4d60cf246f10f145ad4852a16ebf2a553ce3db0d2b494b"
+      "size": 17048,
+      "sha256": "2185e04742c2d2edcf8859aed323cff99e5686b146bda0086157ab23f0ca33fd"
     },
     {
       "path": "book/deep-dive/solvers/l1-9-initialization.md",
@@ -804,13 +804,13 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-10-sparse-krylov.md",
-      "size": 13481,
-      "sha256": "ab7b94692e6e52296c0c79b51fd4657962e50a5ca7093700a1068f6d77ce3849"
+      "size": 13462,
+      "sha256": "5ad4c7c5f05d691a364d09d41efec396fcb0f0a6198e990b6e0ded01857bc78d"
     },
     {
       "path": "book/deep-dive/solvers/l2-11-radau-ros-imex.md",
-      "size": 16064,
-      "sha256": "c51af5059f6f8b63da4ab1f4c64aa6af84781b640deee84c7ca9934e77b34a6f"
+      "size": 16046,
+      "sha256": "fb616689927ecb7272cd57c4198500e187c820e0d0acdeffa67e7f9a65589881"
     },
     {
       "path": "book/deep-dive/solvers/l2-12-sensitivity.md",
@@ -2449,8 +2449,8 @@
     },
     {
       "path": "data/open-causes-2026-12b/README.md",
-      "size": 4209,
-      "sha256": "069985ca6c4874b5e08e6c3708412208d2af496ac9ef6aae106d92a1c307b8f2"
+      "size": 4406,
+      "sha256": "b68c53b2829bc329ff366be3f5535b9bd40275e740b58cb246eb265337570a45"
     },
     {
       "path": "data/open-causes-2026-12b/acceptable_iter.csv",
@@ -5155,7 +5155,7 @@
     {
       "path": "doc/sessions/README.md",
       "size": 147298,
-      "sha256": "2e9e31d36f02d523f618421a19e7cbb76e9a383542361edff4e714a9e06be0cc"
+      "sha256": "0cf857c2c1c5778ee6d29c4bbf95044b35f256bcbc477d5344a5ef644ed1b014"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8414,8 +8414,8 @@
     },
     {
       "path": "log/work/2026-12-23-s194-open-causes-round2.md",
-      "size": 5646,
-      "sha256": "81464ef24b601e6f0a6a29e77439c47d6f74a7a4fc9c87a6cf0a85493e0de8bc"
+      "size": 8499,
+      "sha256": "27602389d203b4bbde30b44b334d916801297287c69be843e55eb449db6bee7d"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10579,8 +10579,8 @@
     },
     {
       "path": "tests/opt_ex_l3.py",
-      "size": 38044,
-      "sha256": "1eb029956bb4291d9a1015e0c73575a3fe98b393cfe40107852a5d6d9b4f9534"
+      "size": 38138,
+      "sha256": "15b8b44346cb258766ad9e997c5687bfac7d94309f8aa09c82d91e65ccd81cad"
     },
     {
       "path": "tests/test_adapter_acceptance.py",
@@ -10849,8 +10849,8 @@
     },
     {
       "path": "tests/test_open_causes_2026_12b.py",
-      "size": 32340,
-      "sha256": "dd20fec231ac8147353ff1819549d2ea379debaa83b2bc59fa7b5c067960710a"
+      "size": 33748,
+      "sha256": "9d0bcd3216c9d99a8668c88cf53986332f0a5dba6a1140e1af1313ded5b4f983"
     },
     {
       "path": "tests/test_openfoam_convergence.py",
