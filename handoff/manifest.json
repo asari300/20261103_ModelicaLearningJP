@@ -1,6 +1,6 @@
 {
-  "git_base": "729cdfa8a73d2a4def634f90044c79ba1f04b397",
-  "created_utc": "2026-12-23T05:09:10.047440+00:00",
+  "git_base": "47bad2ae537c5de04e4bd4520f7b460356422cfd",
+  "created_utc": "2026-12-23T06:01:18.941295+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -319,18 +319,18 @@
     },
     {
       "path": "book/chapters/02-environment.md",
-      "size": 9431,
-      "sha256": "fe165df17ce16ac1d9c5df5e40f9f014e24b5180ca2382c3ee1a4ac8476e3706"
+      "size": 9437,
+      "sha256": "1b6fce90bd9b0f6664c0bec7532bfdc3b023722e73fddaa4fde2e0729932e234"
     },
     {
       "path": "book/chapters/03-language.md",
-      "size": 11117,
-      "sha256": "fb03e642a1e46288921181bbbb3ff5da7eb71ba663c692c4f857983f8fbacdff"
+      "size": 11141,
+      "sha256": "0e7fa2bb01079310705fbd867eb2d023266d70b2ff787aa80d3ac6b422ecb1ad"
     },
     {
       "path": "book/chapters/04-acausal.md",
-      "size": 11250,
-      "sha256": "f99b5bb48061643169dbcf201c6da67647c8ea40924177791ada9046edebea88"
+      "size": 11378,
+      "sha256": "1abc1983ba2f68bf267e942275d1a406e9825fbba7625ba69018b750ffb19746"
     },
     {
       "path": "book/chapters/05-numerics.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "book/chapters/06-design.md",
-      "size": 9188,
-      "sha256": "854801bc4d1683601876bc035a614ef3eb6409eddc9e41601d0d2c98cccb311a"
+      "size": 9261,
+      "sha256": "c99df00d5c20378e1d3defc1f4d2e3a8b5caf2efd89ae769ce2d1b1827c905f8"
     },
     {
       "path": "book/chapters/07-msl.md",
@@ -419,8 +419,8 @@
     },
     {
       "path": "book/chapters/22-python-fmu.md",
-      "size": 9867,
-      "sha256": "11494b8a575de70cd5f2fa90fe27c1437fca9e74df87c9c22b4ff43d1d1b8f5a"
+      "size": 9957,
+      "sha256": "1aa248e8103df1752f74fbf45f0d46c941f7ee237d42fe4169aa4790eeb53beb"
     },
     {
       "path": "book/chapters/23-rust.md",
@@ -454,8 +454,8 @@
     },
     {
       "path": "book/chapters/29-modbus.md",
-      "size": 16047,
-      "sha256": "4cc1547b3f02de48c226fb1e2d9115b38da02907a3f291e0ae294d1e9acd3b34"
+      "size": 16063,
+      "sha256": "36243adbebf4286f80309a18b859e90ec3831be89d10f9253d32de738f25c955"
     },
     {
       "path": "book/chapters/30-bacnet.md",
@@ -469,8 +469,8 @@
     },
     {
       "path": "book/chapters/32-integration.md",
-      "size": 15770,
-      "sha256": "a41e4460869c0d95eedfb5f9fc921a270b917b9d7678259019d978bcf7500e27"
+      "size": 15767,
+      "sha256": "e78c86b2070e4a9c6e1ac920a25bff5f8b89a563c90c6c8f5e623ddbfc5d207c"
     },
     {
       "path": "book/chapters/33-validation.md",
@@ -1024,8 +1024,8 @@
     },
     {
       "path": "book/exercises/22-python-fmu.md",
-      "size": 6807,
-      "sha256": "34c1cdd4aeb55c6a28d73b5dd074ebd241fc62aa2348c9a4c89aa3e52cc8fd6f"
+      "size": 6811,
+      "sha256": "406c5f439963397bfc20ce52085ed4a1718bae5ff10c5b51af17c35bb5723f0d"
     },
     {
       "path": "book/exercises/23-rust.md",
@@ -1149,13 +1149,13 @@
     },
     {
       "path": "book/figures/explainers/ch03-declaration-equation-count.html",
-      "size": 60918,
-      "sha256": "f114fac0f2984441635c55450b53234786b3409751c48ddc799fd946c91e1ba1"
+      "size": 60951,
+      "sha256": "2b9e45d6d30bdd78cae3cf6b52108876455639f6e58ac27bcdc79d6ac6ce6262"
     },
     {
       "path": "book/figures/explainers/ch03-declaration-equation-count.src.html",
-      "size": 7203,
-      "sha256": "c3b720f85a85b83cb78cdb9d81e693fde6d55f98bf551e264fc70c0e506eadf0"
+      "size": 7236,
+      "sha256": "807550d5c5c93c1dec52ca8308d0992640f322a44557eb6ea4371ae31ae23925"
     },
     {
       "path": "book/figures/explainers/ch04-connection-equations-diagram.svg",
@@ -1169,13 +1169,13 @@
     },
     {
       "path": "book/figures/explainers/ch04-connection-equations.html",
-      "size": 62532,
-      "sha256": "3ccea53991c5dd2b87220d8d56b9641e252b550e65eb4e4efbdfd7c28a9c92de"
+      "size": 62614,
+      "sha256": "249d3398a453cf4e4805399a8672529a1cbdbbf5af211a858ce61f98058786c7"
     },
     {
       "path": "book/figures/explainers/ch04-connection-equations.src.html",
-      "size": 9106,
-      "sha256": "c09208c905886700ce0b473e8129710070c8edc80f175db6f729b1e5e8cde2ce"
+      "size": 9188,
+      "sha256": "66d958f7de219c97fdc6daa1f30d3cf29d22a4e605fd95a4822b4dca7ee12901"
     },
     {
       "path": "book/figures/explainers/ch05-euler-stability-diagram.svg",
@@ -1529,13 +1529,13 @@
     },
     {
       "path": "book/figures/explainers/ch22-fmu-call-flow.html",
-      "size": 62599,
-      "sha256": "5adb0a3efe94646a5f1d8131735c557fed85657342e99bd7dd1d95d7c21bf455"
+      "size": 62611,
+      "sha256": "59680cfe024c20ad82faff25e27bbf8dfeea8f766492d6ff842eb54f8023e361"
     },
     {
       "path": "book/figures/explainers/ch22-fmu-call-flow.src.html",
-      "size": 9190,
-      "sha256": "608558ec5ad0689182e294f42cefed8ea61b5407cbea8ddd6276bef874b1fc51"
+      "size": 9202,
+      "sha256": "1071873b954ea745f420a8c3f7ef96a1956f21c3907d9fd3a9c9c247a64486a5"
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order-diagram.svg",
@@ -1549,13 +1549,13 @@
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.html",
-      "size": 63531,
-      "sha256": "c22714d9fcaa181f0ddd03dd167a47c650db074f31ce67b722251ec717047998"
+      "size": 63542,
+      "sha256": "3871da39523797705f5b8119a591e987c9319c7c9776d753331b34699d4df47c"
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.src.html",
-      "size": 10105,
-      "sha256": "3334ef97a2d15d20b3f73dd77102147589fe5a9368282589bb7a24b298e9511f"
+      "size": 10116,
+      "sha256": "3b081e20b6f3342fceda22dacc7f219df790e6c021c7cad6fc77cba81fb203aa"
     },
     {
       "path": "book/figures/explainers/ch24-ssp-zip-structure-diagram.svg",
@@ -1941,6 +1941,46 @@
       "path": "data/chapter-fixes-2026-12/provenance.json",
       "size": 923,
       "sha256": "471b4c33ac01b4ebbb02a735e458a81bb9a92373bef322d140787a4163c88aa6"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/ci_buildings_times.csv",
+      "size": 406,
+      "sha256": "4ad36622b9587c19537aef080c12dbcd4254f4f49310106384a15516ca4e93ee"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/ci_claims.csv",
+      "size": 7530,
+      "sha256": "74a481d0db1577a612d3347a1ec772fa55292d512d845462c146c20e8a06bc9c"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/ci_jobs.csv",
+      "size": 772,
+      "sha256": "37e6fe268ed71a94a09e508ac3644698bde3105d1f7e251921af51b9da8e1138"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/ci_results.csv",
+      "size": 3255,
+      "sha256": "a273c87f746dc81f3cadc0ee4dbbf71ba70989a39ec5d63c271549a135c89ce5"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/local_cargo.csv",
+      "size": 349,
+      "sha256": "a8a4fb5e31eb23756812ef074cfeea45b12190913337f52ad62b7f35e2a5a1fb"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/omc_snippets.csv",
+      "size": 913,
+      "sha256": "3b4b80558d2cfe208df0d5952d6ef91e82fd024ff4c93a9c2bfd308aa698e75f"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/snippets.mo",
+      "size": 1246,
+      "sha256": "68ca30b078e765ed31e8774227cd7f150cc4def407ea944d783c92fd6ae34223"
+    },
+    {
+      "path": "data/chapter-run-status-2026-12/snippets.mos",
+      "size": 804,
+      "sha256": "21bc5f9d781f241ad08da788220c2477965a1c0510c2bfd39b41737a919bf168"
     },
     {
       "path": "data/controls-step/comparison.csv",
@@ -4548,6 +4588,11 @@
       "sha256": "37ab84a1483c7c4f6dec38f40c9200b97e6702e831cbd34b9543f7d37d940758"
     },
     {
+      "path": "doc/audit/2026-12-23-s190-chapter-run-status-ledger.md",
+      "size": 80117,
+      "sha256": "8dea967c285fed2205ea8d7a236c690e3a73d86e94d53fbc438f65a001e6d030"
+    },
+    {
       "path": "doc/audit/2026-12-23-solver-exercises-l3.md",
       "size": 11760,
       "sha256": "17b7703a239602f68ec45efb5cb386853effc0b8f60ca65f1d33938d3deb15b2"
@@ -4699,8 +4744,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 171932,
-      "sha256": "9b0cdea47a213bff6062321e0526dfad696bf521e490446f453d27bc64f6472a"
+      "size": 172340,
+      "sha256": "e96e14b37a98cb054804461a7072c9818816e3829b465c6674b18f2161a0c68b"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4944,8 +4989,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 144638,
-      "sha256": "36b2d4c19d6da6be2a755458ba0a6bb5af7e3658a55a1f64af27317264f5d7d1"
+      "size": 145299,
+      "sha256": "74e7120d8387b9af126d2d9fc3084ebe81a6d5aec11d8756e8e3ad8e9c350510"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6783,6 +6828,16 @@
       "sha256": "b0295cb97999399b24a2440fabda112d4b2194498b1e8cbccd1f3a2a2cb9cf05"
     },
     {
+      "path": "doc/sessions/S190-chapter-not-run-ledger/slides.html",
+      "size": 3233,
+      "sha256": "b499144f5973d3c006015d8d00e0182f85de6624bc8825879ecad00b2967372e"
+    },
+    {
+      "path": "doc/sessions/S190-chapter-not-run-ledger/\u89e3\u8aac\u66f8.md",
+      "size": 3822,
+      "sha256": "fd0b57c82456495f2e2282b43337c33ab95939d304d44b4f5fc544cb2645d683"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7148,9 +7203,14 @@
       "sha256": "fb3ac363b8d6c103cbcc51abf80c12a62ca07392cf57e77abbce0c87cb121531"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S190-chapter-not-run-ledger.md",
+      "size": 766,
+      "sha256": "113f8b5bf990fd832227e2e35a708fba14c978bdbf5f7164d581c38fda6dc7dc"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 17486,
-      "sha256": "0aa944306d58efd303c2fac784ca0508f553b4549cb5c91c2a11a4f917eb37b0"
+      "size": 17845,
+      "sha256": "42da4e76ea742d780a26f323d55cc27b95d17c99a900f83e10ccb7897562ca6c"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -8128,6 +8188,11 @@
       "sha256": "aa94e9769681311b5cf2d8ce9132c65b44a63b48d594b446590885f966e5c595"
     },
     {
+      "path": "log/work/2026-12-23-s190-chapter-not-run-ledger.md",
+      "size": 7731,
+      "sha256": "95c0490af26e33eecb1b1d4715f5bcaf230c6a03ce6279edde0d57055e0570ae"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -8399,18 +8464,18 @@
     },
     {
       "path": "slides/chapters/02-environment.html",
-      "size": 18453,
-      "sha256": "90e3e1539cc16b5d3adeccf64ddebd321b4b80b2f3da815d2cd14afaec836067"
+      "size": 18459,
+      "sha256": "39e75508fa1f06d5bf5c735d660a904ef923fec11360f7d275c0ef62495afe92"
     },
     {
       "path": "slides/chapters/03-language.html",
-      "size": 20864,
-      "sha256": "4b9619ffe4d573764ba889ae78322b62d79094ab071bb7cb7f374af11c227a8d"
+      "size": 20899,
+      "sha256": "796c2beeea8a80123e7113a08c6a7c3b32934f5fc1aeee757076759a1798f08f"
     },
     {
       "path": "slides/chapters/04-acausal.html",
-      "size": 20753,
-      "sha256": "e10a2ad07c883eeb7edbbe20f97eb24204ddc48c83c3590918adfed33e21707b"
+      "size": 20881,
+      "sha256": "4f80e0bf559c977204a23ef940a2dc34b8a2230dc28b08ab676525a819eda4e6"
     },
     {
       "path": "slides/chapters/05-numerics.html",
@@ -8419,8 +8484,8 @@
     },
     {
       "path": "slides/chapters/06-design.html",
-      "size": 18663,
-      "sha256": "9eca7caf78d1afe5b6a99e653fef040b496483aabf75120844dcc41e1637bf13"
+      "size": 18758,
+      "sha256": "4f65d2a1e2267ffec01c6021a335743cfeaf455da8112e361e9ea2b609bea125"
     },
     {
       "path": "slides/chapters/07-msl.html",
@@ -8499,8 +8564,8 @@
     },
     {
       "path": "slides/chapters/22-python-fmu.html",
-      "size": 18777,
-      "sha256": "f54115cc496104d66b1acc7ce804aa175c62247bc537ff7aa9c09123712c7327"
+      "size": 18867,
+      "sha256": "a373e9ada88a0e080fcd3bcb3178d19fcae6009948ed228c63085df4aee2e144"
     },
     {
       "path": "slides/chapters/23-rust.html",
@@ -8534,8 +8599,8 @@
     },
     {
       "path": "slides/chapters/29-modbus.html",
-      "size": 26090,
-      "sha256": "adef60c59db420cb6b98cc20e4e247e3d760dd73067613c6e620a9ef850b95e0"
+      "size": 26106,
+      "sha256": "46f4265ab56b53a56e00db00b57e29224914944f2fa3a9ef0a2d7542e137718d"
     },
     {
       "path": "slides/chapters/30-bacnet.html",
@@ -8549,8 +8614,8 @@
     },
     {
       "path": "slides/chapters/32-integration.html",
-      "size": 24860,
-      "sha256": "0aba30e8c3243952a1af1aa986459f20599f6a8f17601ac16616ad90202d6b19"
+      "size": 24857,
+      "sha256": "e59acbc9fa158b4f94235554cf080ebad2cadb234282696d25f3923456d17546"
     },
     {
       "path": "slides/chapters/33-validation.html",
@@ -9949,8 +10014,8 @@
     },
     {
       "path": "src/marimo/ch06_package_design.py",
-      "size": 8066,
-      "sha256": "fa503c176e9600432afcb1dac0f1f2d1e82d01edc77d7edf9fcd9928d0410600"
+      "size": 8154,
+      "sha256": "87c3853497755263ac19c8f4d76bbeceb9e8ae71d035a45aa0ab90807a07ebab"
     },
     {
       "path": "src/marimo/ch07_msl_usage_map.py",
@@ -10324,8 +10389,8 @@
     },
     {
       "path": "tests/test_ch06_package_structure.py",
-      "size": 4446,
-      "sha256": "27d909f6d5938f10ddde3d4606c2b55106211f8c75f3db164c4c10cfd480016c"
+      "size": 4833,
+      "sha256": "5fa881f2f919808de95b9b84a491b132c1cef47b68e10f1b8023e97f7693b7ee"
     },
     {
       "path": "tests/test_ch07_msl_usage.py",
@@ -10356,6 +10421,11 @@
       "path": "tests/test_chapter_fixes_2026_12.py",
       "size": 18588,
       "sha256": "7783dd6cee740bd0fcbc1a59dc2d1b44af05be624d2797c1cae8decf68649651"
+    },
+    {
+      "path": "tests/test_chapter_run_status.py",
+      "size": 14591,
+      "sha256": "05e069c9866b2977700b9625e3962a97aa80766086680996e50dd17009538ce7"
     },
     {
       "path": "tests/test_check_docs.py",
@@ -10454,8 +10524,8 @@
     },
     {
       "path": "tests/test_marimo_prose_numbers.py",
-      "size": 20223,
-      "sha256": "75fcb36ee046a472211bcebf76431825142ab3f0cdb9bd7b23d4365e7607d9da"
+      "size": 20332,
+      "sha256": "77279ecdbeedb835a43dc6399bf3ccd6304577d0ad5a2f518e82bbf1f835b1e9"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",
@@ -10784,8 +10854,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3620,
-      "sha256": "66a4bfb1306b5d18929942b56b4dd497e90eb6ec566cdf41221c82c3e5596bec"
+      "size": 3654,
+      "sha256": "3837534e713ed7bcc7027d6dbc860dd6d2df7bf7e7be4e1476125d57238cdce4"
     }
   ]
 }
