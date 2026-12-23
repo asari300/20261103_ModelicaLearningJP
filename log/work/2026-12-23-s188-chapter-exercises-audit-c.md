@@ -29,7 +29,7 @@
 
 - `tests/test_chapter_exercises_c.py`: 5 件 OK、約 0.6 秒（実行した、手元）。照合した解答の数字 280 種類、照合されないもの 0。修正前の演習に戻すと 4 件落ちることを確認した。
 - 実行した（手元）: 手計算、CRC16・DPT 9.001・優先度配列・SHA-256 の再計算、`extended.PID`・`adapters.py`・図のモジュール、solid-slab の 1 次元モデル。未実行: preCICE・OpenFOAM・Rumoca・FMPy・実機（CI の run を `gh run view` で読んだだけ）。omc は使っていない。
-- CI の run ID（マージ後）: 【親が記入】
+- CI の run ID（マージ後）: S188 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 閉じの検査（`validate_all.py` ほか）の件数は、最終報告に書く。
 
 ## 残したこと
