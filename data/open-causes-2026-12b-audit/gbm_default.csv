@@ -1,0 +1,5 @@
+omc,flags,completed,method_names_in_solver_log,steps,f_calls
+v1.28.0-dev.beta.2+cmake,-s=gbode,yes,esdirk4,266,2704
+v1.28.0-dev.beta.2+cmake,-s=gbode -gbm=esdirk4,yes,esdirk4,266,2704
+v1.28.0-dev.beta.2+cmake,-s=gbode -gbm=radauIIA3,yes,radauIIA3,248,1518
+v1.28.0-dev.beta.2+cmake,-help (is -jacobianThreads listed?),yes,not listed,,

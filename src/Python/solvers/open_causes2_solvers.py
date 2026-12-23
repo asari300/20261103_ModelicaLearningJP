@@ -414,8 +414,8 @@ def direct_vs_cg_rows(sizes=((1, (50, 200, 800)), (2, (8, 16, 32, 64)), (3, (4, 
             n = ns ** d
             nnz = (2 * d + 1) * n
             it = cg_iterations(ns, d)
-            cg = it * (2 * nnz + 10 * n) if it else None
-            rows.append({'d': d, 'n_side': ns, 'n': n, 'direct_flops': banded_cholesky_flops(ns, d), 'cg_iterations': it, 'cg_flops': cg,
+            cg = it * (nnz + 5 * n) if it else None       # S195: one multiply-add per nonzero of the product and per entry of 5 vector operations (2 dots, 3 axpys)
+            rows.append({'d': d, 'n_side': ns, 'n': n, 'direct_madds': banded_cholesky_flops(ns, d), 'cg_iterations': it, 'cg_madds': cg,
                          'direct_storage': n * (ns ** (d - 1) + 1), 'cg_storage': 4 * n})
     return rows
 
@@ -455,7 +455,7 @@ def write_parallel():
 
 
 def write_direct():
-    _write('direct_vs_cg.csv', ('d', 'n_side', 'n', 'direct_flops', 'cg_iterations', 'cg_flops', 'direct_storage', 'cg_storage'), direct_vs_cg_rows())
+    _write('direct_vs_cg.csv', ('d', 'n_side', 'n', 'direct_madds', 'cg_iterations', 'cg_madds', 'direct_storage', 'cg_storage'), direct_vs_cg_rows())
 
 
 def write_bdf():

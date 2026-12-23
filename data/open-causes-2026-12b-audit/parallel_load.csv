@@ -1,0 +1,5 @@
+condition,loadavg_before,loadavg_after,task_inside_1_s,task_inside_4_s,slowdown,wall_serial_s,wall_4_s,cpu_count
+as found 1,18.0967,13.6621,0.566153,0.631575,1.11556,9.05882,2.5628,16
+as found 2,13.6621,11.3701,0.552799,0.698027,1.26271,8.84485,2.82483,16
+with 8 busy processes,10.9399,15.6704,0.985158,1.17019,1.18782,15.7626,5.07123,16
+after stopping them,15.6704,12.0122,0.549076,0.750402,1.36666,8.78527,3.03763,16

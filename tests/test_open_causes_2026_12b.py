@@ -176,7 +176,7 @@ class RidgeScale(unittest.TestCase):
     def test_page(self):
         t = page('optimization/l2-5-bayes.md')
         self.assertNotIn('尾根のある事後分布は確かめていません', t)
-        self.assertIn('尾根のある事後分布の最適な l は約 3', t)
+        self.assertIn('この窓の尾根では、最適な l は約 3', t)       # S195: 範囲を「尾根のある事後分布」一般から、試した 1 つの窓の尾根に弱めた
 
 
 class SwitchNoise(unittest.TestCase):
@@ -390,7 +390,10 @@ class LsScope(unittest.TestCase):
 
 
 class DirectVsCg(unittest.TestCase):
-    """solvers L2-10:68: 帯の直接法と前処理なしの CG の演算数。1 次元は直接法、3 次元は小さい n から CG。"""
+    """solvers L2-10:68: 帯の直接法と前処理なしの CG の演算数。1 次元は直接法、3 次元は小さい n から CG。
+
+    S195: S194 は直接法を乗加算で、CG を flop（乗加算の 2 倍）で数え、比が 2 倍ずれていた。どちらも乗加算にそろえ、列名を *_madds にした（並ぶのは n = 4096 でなく n = 1024）。
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -400,15 +403,15 @@ class DirectVsCg(unittest.TestCase):
         for d, ns in ((3, 6), (1, 50)):
             r = osv.direct_vs_cg_rows(((d, (ns,)),))[0]
             c = first(self.rows, d=d, n_side=ns)
-            self.assertEqual((int(c['direct_flops']), int(c['cg_iterations']), int(c['cg_flops'])), (r['direct_flops'], r['cg_iterations'], r['cg_flops']))
+            self.assertEqual((int(c['direct_madds']), int(c['cg_iterations']), int(c['cg_madds'])), (r['direct_madds'], r['cg_iterations'], r['cg_madds']))
 
     def test_crossovers(self):
         d1 = first(self.rows, d=1, n_side=800)
-        self.assertGreater(int(d1['cg_flops']), 1000 * int(d1['direct_flops']))
-        d2 = first(self.rows, d=2, n_side=64)
-        self.assertLess(abs(math.log(int(d2['cg_flops']) / int(d2['direct_flops']))), 0.2)
+        self.assertGreater(int(d1['cg_madds']), 1000 * int(d1['direct_madds']))
+        d2 = first(self.rows, d=2, n_side=32)            # S195: 並ぶのは n = 1024（S194 は n = 4096 としていた）
+        self.assertLess(abs(math.log(int(d2['cg_madds']) / int(d2['direct_madds']))), 0.2)
         d3 = first(self.rows, d=3, n_side=6)
-        self.assertGreater(int(d3['direct_flops']), 2 * int(d3['cg_flops']))
+        self.assertGreater(int(d3['direct_madds']), 2 * int(d3['cg_madds']))
 
     def test_page(self):
         t = page('solvers/l2-10-sparse-krylov.md')
@@ -516,7 +519,7 @@ class BdfOnDae(unittest.TestCase):
     def test_page(self):
         t = page('solvers/l2-8-comparison.md')
         self.assertNotIn('高 index への収束は【未確認】', t)
-        self.assertIn('BDF2 の y3 は 1 次', t)
+        self.assertIn('BDF2 の y3 は始動の歩を含めると 1 次', t)       # S195: 始動の後は 2 次（test_open_causes_2026_12b_audit.py）
 
 
 class ParallelRecord(unittest.TestCase):
