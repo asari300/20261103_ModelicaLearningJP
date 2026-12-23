@@ -1,6 +1,6 @@
 {
-  "git_base": "71922af1e4b1f6d39c1c021f4eedf6c7db698f2e",
-  "created_utc": "2026-12-23T04:49:25.577168+00:00",
+  "git_base": "f1eac00af630c8f50295bf1b3f3e2a57bdd54f6c",
+  "created_utc": "2026-12-23T05:08:27.619281+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -389,8 +389,8 @@
     },
     {
       "path": "book/chapters/16-library-comparison.md",
-      "size": 13967,
-      "sha256": "e5dad927132c8a5e8dd5797e63e8f630c956c979ecbd6deaf88ec2687616ab70"
+      "size": 13978,
+      "sha256": "63fd82a3848756afe6a720b15d5e8f3049a3ae493794ffd6cedfbc727384cc2b"
     },
     {
       "path": "book/chapters/17-other-domains.md",
@@ -424,8 +424,8 @@
     },
     {
       "path": "book/chapters/23-rust.md",
-      "size": 8471,
-      "sha256": "8d957d5290239f12c59580db421b5eb3edc8cc17499ead98cc1b648f5de33f76"
+      "size": 8459,
+      "sha256": "a2691a292362953b467b49888fa57f954101ebef038206f84c7143f540e1276e"
     },
     {
       "path": "book/chapters/24-ssp.md",
@@ -1029,8 +1029,8 @@
     },
     {
       "path": "book/exercises/23-rust.md",
-      "size": 6390,
-      "sha256": "aae37b0b8129bbb4c789961b3000bf105ebf6a9c0c29c52c9ff295cbe32f561a"
+      "size": 6473,
+      "sha256": "45746861d3aa668293d48d98e375bace771085c87d9b92c04ddd75a226c85afc"
     },
     {
       "path": "book/exercises/24-ssp.md",
@@ -1549,13 +1549,13 @@
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.html",
-      "size": 63505,
-      "sha256": "574bb487ed825bd5e7dd02e92c77be7a5425cb8603a4a8d80c158a143d3fcb0e"
+      "size": 63531,
+      "sha256": "c22714d9fcaa181f0ddd03dd167a47c650db074f31ce67b722251ec717047998"
     },
     {
       "path": "book/figures/explainers/ch23-rust-ownership-order.src.html",
-      "size": 10079,
-      "sha256": "3c1d64ffff8e65ca0a77a094b377ff0fefb782575ea83e6ce4d5d522104aca6e"
+      "size": 10105,
+      "sha256": "3334ef97a2d15d20b3f73dd77102147589fe5a9368282589bb7a24b298e9511f"
     },
     {
       "path": "book/figures/explainers/ch24-ssp-zip-structure-diagram.svg",
@@ -1924,8 +1924,8 @@
     },
     {
       "path": "data/chapter-fixes-2026-12/README.md",
-      "size": 708,
-      "sha256": "4f1599e15c8f020399ae9deb7551fcffc3ace2eca6365c739a15989330cff98b"
+      "size": 1145,
+      "sha256": "7f7c08f3dda12049f74c2ac7780ab73fb445e6e61080e618524a8e253746d494"
     },
     {
       "path": "data/chapter-fixes-2026-12/ci_omc_simulate_options.csv",
@@ -1933,9 +1933,14 @@
       "sha256": "97b4517f5be58ef37cd85bd02576577fcea1ae828eed4eca086a42e330464b6d"
     },
     {
+      "path": "data/chapter-fixes-2026-12/ci_rust_job_tests.csv",
+      "size": 416,
+      "sha256": "3c283a0f4e99af58addf08cf300eb3e0d4a7cd18e0ac72d3ccc7fbaa0020c0e5"
+    },
+    {
       "path": "data/chapter-fixes-2026-12/provenance.json",
-      "size": 541,
-      "sha256": "1d00ab174098590b0fd7964b8701aa55ac03d6fa17f09fd9213cb49bf03d657d"
+      "size": 923,
+      "sha256": "471b4c33ac01b4ebbb02a735e458a81bb9a92373bef322d140787a4163c88aa6"
     },
     {
       "path": "data/controls-step/comparison.csv",
@@ -6774,8 +6779,8 @@
     },
     {
       "path": "doc/sessions/S189-chapter-body-fixes/\u89e3\u8aac\u66f8.md",
-      "size": 4585,
-      "sha256": "ce183b35c7791efcc2352fcf5745d5d9390dbc79cf0e6b88a8be56e6213d88b1"
+      "size": 4913,
+      "sha256": "b0295cb97999399b24a2440fabda112d4b2194498b1e8cbccd1f3a2a2cb9cf05"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -7139,8 +7144,8 @@
     },
     {
       "path": "doc/yomiyasu/2026-12-23-S189-chapter-body-fixes.md",
-      "size": 2125,
-      "sha256": "487bf23620997a8e8f41cefa069810ab60006454f85418ce7e8107ed5f3a523f"
+      "size": 2175,
+      "sha256": "fb3ac363b8d6c103cbcc51abf80c12a62ca07392cf57e77abbce0c87cb121531"
     },
     {
       "path": "doc/yomiyasu/README.md",
@@ -8119,8 +8124,8 @@
     },
     {
       "path": "log/work/2026-12-23-s189-chapter-body-fixes.md",
-      "size": 9398,
-      "sha256": "91ccc5d03e040bd5a1430ed3145506d26ec9093cdede6270c72b79659f5260cb"
+      "size": 10948,
+      "sha256": "f4f071b2ae08c1f733b5d8ddbf6dbc7c25f5d836dd3421f19358700e4fce8bd4"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -8429,8 +8434,8 @@
     },
     {
       "path": "slides/chapters/09-fluid-media.html",
-      "size": 18901,
-      "sha256": "0e36595e7ed9378257e5d7460eb22573646b411ac72cdf5c5b80baac60b3b705"
+      "size": 18895,
+      "sha256": "b7680d41dc7c1f34a95980550dc371166d94f62a4f6766882d9aff7d4fd90d26"
     },
     {
       "path": "slides/chapters/10-building-thermal.html",
@@ -8464,8 +8469,8 @@
     },
     {
       "path": "slides/chapters/16-library-comparison.html",
-      "size": 23528,
-      "sha256": "487cda28d120dad8e2c0e45035ea6e775f3cad956fdffe966016e181af22d307"
+      "size": 23539,
+      "sha256": "6d9e97d2468fea3cbc003acefe392d8bdbeb798aa4eab7a5c47f8b7a9ee71b43"
     },
     {
       "path": "slides/chapters/17-other-domains.html",
@@ -8499,8 +8504,8 @@
     },
     {
       "path": "slides/chapters/23-rust.html",
-      "size": 17679,
-      "sha256": "e5ab0ed2753644b11e2a7fbb26b86577eebcf5db610cc0c05acd1528f5b0cbdc"
+      "size": 17656,
+      "sha256": "18b5dea3b99b2a75e5a863471da127cde23518060fa198304ee22969740fbef6"
     },
     {
       "path": "slides/chapters/24-ssp.html",
@@ -10029,8 +10034,8 @@
     },
     {
       "path": "src/marimo/ch23_rust_fmi_order.py",
-      "size": 8307,
-      "sha256": "783194d4faa38e9c4cead0f2ce43b9488445c66e4ac8f6d830890456cf03cf9e"
+      "size": 8367,
+      "sha256": "8b39a32e4335f0970c6ab07d5420e1336453338f85dc9216626f7e606c0abe35"
     },
     {
       "path": "src/marimo/ch24_ssp_tree.py",
@@ -10349,8 +10354,8 @@
     },
     {
       "path": "tests/test_chapter_fixes_2026_12.py",
-      "size": 16588,
-      "sha256": "00e22156c490ba38d987730e9f7ab1e8dc56cdf5bc5d0cca54919c22fd07d6d6"
+      "size": 18588,
+      "sha256": "7783dd6cee740bd0fcbc1a59dc2d1b44af05be624d2797c1cae8decf68649651"
     },
     {
       "path": "tests/test_check_docs.py",
@@ -10449,8 +10454,8 @@
     },
     {
       "path": "tests/test_marimo_prose_numbers.py",
-      "size": 20097,
-      "sha256": "989ad48387b991648f9fbfa3242e339f5f2950f95977283193a2f63d1d2d7bcd"
+      "size": 20223,
+      "sha256": "75fcb36ee046a472211bcebf76431825142ab3f0cdb9bd7b23d4365e7607d9da"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",
