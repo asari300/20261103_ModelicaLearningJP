@@ -16,6 +16,7 @@ import horizon as hz
 import identify as idf
 import montecarlo as mc
 import multifid as mf
+import open_causes_opt as oc
 import pareto as pa
 import search as sr
 import sensitivity as se
@@ -387,7 +388,16 @@ def _():
     out = []
     for r in ss.unit_study(ts, y, scales=(1e-4, 1.0)):
         out += [r['abs_iter'], r['abs_err'], r['rel_iter'], r['rel_err']]
-    return out
+    st = oc.stall_study()
+    return out + [st['raw_gradient'], st['cutoff_scale']]
+
+
+@fact('L1-12-2')
+def _():
+    r = oc.stall_study()
+    runs = {x['scale']: x for x in r['runs']}
+    return (runs[1e4]['stopped'] == 'max_iter' and runs[100.0]['stopped'] == 'converged' and 5e-9 < r['raw_gradient'] < 2e-8
+            and r['armijo_x_unchanged'] and r['f_change_float'] > r['f_change_predicted'] and 50 < r['cutoff_scale'] < 200)
 
 
 # --- L1-13 ------------------------------------------------------------------------------------------------------------

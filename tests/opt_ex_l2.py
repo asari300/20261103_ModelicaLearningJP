@@ -21,6 +21,7 @@ import lsq
 import mixedint
 import nsga2
 import oed
+import open_causes_opt
 import robust
 import shooting
 import sobol
@@ -327,13 +328,22 @@ def _():
 @check('L2-10-1')
 def _():
     rows = [oed.criteria(q) for q in (oed.constant(1500.0), oed.constant(3000.0), oed.square(21600))]
-    return [100 * r['sd_g'] for r in rows] + [r['cond'] for r in rows] + [r['corr'] for r in rows]
+    ph = open_causes_opt.phase_rows(hours=(3,))[0]
+    return ([100 * r['sd_g'] for r in rows] + [r['cond'] for r in rows] + [r['corr'] for r in rows]
+            + [100 * (1 - ph['cool_share_cc']), 100 * ph['cool_share_gg'], ph['cool_share_cc'], ph['cool_share_gg']])
+
+
+def _phase_ok():
+    ph = open_causes_opt.phase_rows(hours=(3,))[0]
+    sq = oed.criteria(oed.square(21600))
+    return (abs(sq['cond'] - oed.criteria(oed.pulse(oed.QMAX, 3))['cond']) < 1e-9
+            and 0.82 < 1 - ph['cool_share_cc'] < 0.84 and 0.83 < ph['cool_share_gg'] < 0.85)
 
 
 @fact('L2-10-1')
 def _():
     a, b = oed.criteria(oed.constant(1500.0)), oed.criteria(oed.constant(3000.0))
-    return abs(a['sd_g'] / b['sd_g'] - 2) < 1e-4 and abs(a['cond'] - b['cond']) < 1e-6 and abs(a['corr'] - b['corr']) < 1e-6
+    return abs(a['sd_g'] / b['sd_g'] - 2) < 1e-4 and abs(a['cond'] - b['cond']) < 1e-6 and abs(a['corr'] - b['corr']) < 1e-6 and _phase_ok()
 
 
 @check('L2-10-2')
