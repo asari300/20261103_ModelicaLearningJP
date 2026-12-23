@@ -28,6 +28,6 @@ Causes of the "reason not investigated" sentences of the deep dives that S172 li
 - estimator_ratio.csv (solvers L2-2): |y5 - y4| divided by the true error of y5 on seven problems and four steps.
 - reference_order.csv (L1-4): observed order against the exact solution, against a finer run of the same method, of RK4, and with three grids.
 - newton_cut.csv (L3-10): Newton cut at 1 or 2 iterations on five problems; stability and the largest error.
-- direct_vs_cg.csv (L2-10): multiply-adds of a banded Cholesky (natural ordering) against unpreconditioned conjugate gradients on the Poisson matrix in 1, 2 and 3 dimensions.
-- bdf_index.csv (L2-8): observed order of constant-step BDF 1 to 4 on a linear DAE of index 1, 2 and 3 started from exact values.
+- direct_vs_cg.csv (L2-10): multiply-adds of a banded Cholesky (natural ordering) against unpreconditioned conjugate gradients (nnz + 5n multiply-adds per iteration) on the Poisson matrix in 1, 2 and 3 dimensions. S195 corrected the CG count: S194 counted it in flops (2 per multiply-add) against the Cholesky in multiply-adds, so every ratio was 2 times too large for the Cholesky.
+- bdf_index.csv (L2-8): observed order of constant-step BDF 1 to 4 on a linear DAE of index 1, 2 and 3 started from exact values, from the largest error over ALL steps (S195: for the index 3 variable y3 this includes the start-up steps; after the start-up BDF2 gives order 2, see data/open-causes-2026-12b-audit/bdf_startup.csv).
 - parallel_record.csv, parallel_pinned.csv, cpu_speed.csv (L3-11, optimization L1-11): 16 tasks of about 0.25 s on 1, 2 and 4 workers (fork, forkserver, spawn), the time inside a task, and two pinned CPU layouts.

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S195 S194 が解いた 22 文を独立に監査する — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S195 S194 が解いた 22 文を独立に監査する">
+
+<section class="slide" id="S01">
+  <span class="tag">S195 · 2026-12-23 · 保守</span>
+  <h1>S194 が解いた 22 文を、別の書き方で確かめる</h1>
+  <p class="lead">同じ数字が出ても、結論が正しい証拠にならない</p>
+  <div class="big">誤り <b>1</b> ・ 見分けていない <b>5</b> ・ 範囲の言い過ぎ <b>3</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>見たこと</h1>
+  <ul>
+    <li>実験は、競う説明を見分けているか</li>
+    <li>ページの文は、試した範囲を超えていないか</li>
+    <li>原因と結果の向きは合っているか</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">誤り</span>
+  <h1>帯 Cholesky と CG の演算数</h1>
+  <table>
+    <tr><th>場所</th><th>S194</th><th>乗加算にそろえた値</th></tr>
+    <tr><td>1 次元</td><td>1/3000</td><td>1/1600</td></tr>
+    <tr><td>2 次元で並ぶ点</td><td>n = 4096</td><td>n = 1024</td></tr>
+    <tr><td>3 次元 n = 216</td><td>CG が 1/2.6</td><td>CG が 1/5.2</td></tr>
+  </table>
+  <p>直接法は乗加算、CG は flop で数えていた</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">見分けていない</span>
+  <h1>実験が結論を見分けていなかった 5 件</h1>
+  <table>
+    <tr><th>文</th><th>残っていた別の説明</th></tr>
+    <tr><td>BDF2 の y3 は 1 次</td><td>始動の歩の誤差（始動の後は 2 次）</td></tr>
+    <tr><td>見積もりは保守的でない</td><td>例が安定の外で、採用されない</td></tr>
+    <tr><td>最良の周期が動かない</td><td>探した範囲の端</td></tr>
+    <tr><td>1 回の打ち切りは安定</td><td>歩ごとにヤコビアンを作り直した場合だけ</td></tr>
+    <tr><td>1.36 倍遅い</td><td>測定中の負荷が未記録</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="22 文から試験とページまで">
+    <rect class="svg-box" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">22 文を読む</text>
+    <line class="svg-line" x1="190" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="385" y="136" text-anchor="middle">別の書き方で再現</text>
+    <line class="svg-line" x1="470" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">試験とページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_open_causes_2026_12b_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">22</span><span class="l">監査した文</span></div>
+    <div class="kpi"><span class="n">36</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">直したページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>omc 1.27.2 を入れ直して再実行するか</li>
+    <li>事前分布から引く被覆を、tau 3・10 でも測るか</li>
+    <li>並列の遅れの原因は物理機が要る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

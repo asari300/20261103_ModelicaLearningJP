@@ -1,0 +1,55 @@
+kappa,steps,iterations,jacobian,stable,peak
+50,4,1,every step,True,0.740785
+50,4,1,every 5 steps,True,0.740785
+50,4,1,never (from y0),True,0.740785
+50,4,2,every step,True,0.586323
+50,4,2,every 5 steps,True,0.29437
+50,4,2,never (from y0),True,0.29437
+50,10,1,every step,True,0.623877
+50,10,1,every 5 steps,True,0.623877
+50,10,1,never (from y0),True,0.623877
+50,10,2,every step,True,0.589913
+50,10,2,every 5 steps,True,0.589461
+50,10,2,never (from y0),True,0.510874
+50,40,1,every step,True,0.589981
+50,40,1,every 5 steps,True,0.589985
+50,40,1,never (from y0),True,0.590012
+50,40,2,every step,True,0.589979
+50,40,2,every 5 steps,True,0.589977
+50,40,2,never (from y0),True,0.589948
+5000,4,1,every step,True,0.740785
+5000,4,1,every 5 steps,False,5.04067e+07
+5000,4,1,never (from y0),False,5.04067e+07
+5000,4,2,every step,True,55.5015
+5000,4,2,every 5 steps,False,4.97397e+25
+5000,4,2,never (from y0),False,4.97397e+25
+5000,10,1,every step,True,0.623877
+5000,10,1,every 5 steps,False,1.27112e+20
+5000,10,1,never (from y0),False,1.27112e+20
+5000,10,2,every step,True,19.619
+5000,10,2,every 5 steps,False,1.39161e+20
+5000,10,2,never (from y0),False,1.39161e+20
+5000,40,1,every step,True,0.398666
+5000,40,1,every 5 steps,False,1.13769e+10
+5000,40,1,never (from y0),False,1.13769e+10
+5000,40,2,every step,True,2.53953
+5000,40,2,every 5 steps,False,2.18276e+10
+5000,40,2,never (from y0),False,2.18276e+10
+500000,4,1,every step,True,0.740785
+500000,4,1,every 5 steps,False,5.23724e+15
+500000,4,1,never (from y0),False,5.23724e+15
+500000,4,2,every step,True,5604.48
+500000,4,2,every 5 steps,False,5.39918e+51
+500000,4,2,never (from y0),False,5.39918e+51
+500000,10,1,every step,True,0.623877
+500000,10,1,every 5 steps,False,1.0274e+14
+500000,10,1,never (from y0),False,1.0274e+14
+500000,10,2,every step,True,2023.66
+500000,10,2,every 5 steps,False,1.747e+46
+500000,10,2,never (from y0),False,1.747e+46
+500000,40,1,every step,True,0.398666
+500000,40,1,every 5 steps,False,1.18589e+11
+500000,40,1,never (from y0),False,1.18589e+11
+500000,40,2,every step,True,293.421
+500000,40,2,every 5 steps,False,7.95882e+36
+500000,40,2,never (from y0),False,7.95882e+36

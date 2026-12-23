@@ -1,0 +1,10 @@
+{
+  "session": "S195",
+  "date": "2026-12-23",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "omc_note": "The installed omc was 1.28.0-dev.beta.2; the pages and CI pin 1.27.2, which was not installed and was not re-run. Only ls_other_solvers.csv and gbm_default.csv come from omc; the S194 omc tables (ls, override, gbode, init, accept) were re-run once on 1.28.0-dev.beta.2 into a temporary folder and were identical to S194's CSV (not stored again).",
+  "msl": "4.1.0",
+  "command": "python3 src/Modelica/open-causes-2026-12b/audit_omc_s195.py; python3 src/Python/solvers/audit2_solvers.py [accepted bdf newton parallel]; python3 src/Python/optimization/audit2_opt.py [interval nominal switch bayes]",
+  "python_experiments": "2026-12-23, standard library only",
+  "timing": "parallel_load.csv is a wall-time record of one machine (WSL, 16 logical CPUs, shared with other work); no test compares it with a constant"
+}
