@@ -35,7 +35,7 @@ S194 が実験で解いてページに書いた 22 文を、別の書き方（Py
 - `validate_all.py`（core 全体。main の 5d67f3c を含む状態（main は切った後に進んでおらず、merge は不要））: PASS=1369 FAIL=0 SKIP=0（1367 s）。
 - ページの字数（`prose_chars`、上限 4000）: `solvers/l2-10` 3991→3987、`l2-8` →3563、`l2-2` 3984→3999、`l3-10` →3256、`l3-11` →3558、`optimization/l2-10` →3697、`l1-13` →3481、`l2-5` →3998、`l1-11` →3929。
 - `check_docs.py`: スライド OK、リンク 文書 769 件・相対リンク 1904 件・切れ 0 件。`validate_repository.py`: 0 エラー。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚（差なし）。`build_catalog.py build`: 差なし。サイト: `npm ci` と `npm run build` が成功、`tests.test_site_build` 15 件 OK。manifest と漏洩検査は下に書く。
-- CI: 【親が記入】
+- CI: S195 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
