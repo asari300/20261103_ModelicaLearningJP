@@ -97,7 +97,7 @@ flowchart TD
 | `-s=dassl -tolerance=1e-8` | 142、4.069e-08 | 364、4.207e-08 | 3998、0.0007213 |
 | `-s=gbode -tolerance=1e-6` | 198、2.074e-07 | 414、1.607e-07 | 5107、1.555e-05 |
 
-3 つの結果が近ければ、この 3 モデルでは結果が積分法に左右されにくいと読めます。離れたら、上の流れの切替と剛さを疑います。同じ `tolerance` 1e-6 では、`dassl`・`ida`・`cvode`・`gbode` のうち `gbode` の最大誤差が 3 モデルとも最小で、評価回数は `dassl` の約 2 倍でした。許容誤差の意味が方法ごとに違うので、`dassl` を 1e-8 にすると、RC と Stiff2 は評価が少なく最大誤差も小さくなり、RoomControl は `gbode` のほうが最大誤差が小さいままです。順位は問題と許容誤差で入れ替わります（RoomControl の 1e-3 では `dassl` の 0.01092 が `gbode` の 0.01541 より小さい）。公式が `gbode` を勧めているわけではなく、ほかのモデルは調べていません。結果の最後の行が有限かも見ます。Stiff2 の `euler` は「成功」と表示して inf を返しました（L3-1）。
+3 つの結果が近ければ、この 3 モデルでは結果が積分法に左右されにくいと読めます。離れたら、上の流れの切替と剛さを疑います。同じ `tolerance` 1e-6 では、`dassl`・`ida`・`cvode`・`gbode` のうち `gbode` の最大誤差が 3 モデルとも最小で、評価回数は `dassl` の約 2 倍でした。許容誤差の意味が方法ごとに違うので、`dassl` を 1e-8 にすると、RC と Stiff2 は評価が少なく最大誤差も小さくなり、RoomControl は `gbode` のほうが最大誤差が小さいままです。順位は問題と許容誤差で入れ替わります（RoomControl の 1e-3 では `dassl` の 0.01092 が `gbode` の 0.01541 より小さい）。公式が `gbode` を勧めているわけではありません。omc 1.28.0-dev.beta.2 では、ほかの 5 モデルでも `gbode` の最大差は `dassl` より小さく、`f` は 2.2〜4.3 倍でした。
 
 ## 数値例（この教材で実行したもの）
 
@@ -129,6 +129,7 @@ python3 -m unittest tests/test_solver_summary.py
 ## 出典
 
 - 確認日: 2026-12-17。このページは原文を取り直していません。各行の確認日は、引いた先のページが原文を読んだ日です。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [47] [Simulation](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/solving.html)（確認日 2026-12-16。latest（v2.0.0-dev）の既定 `auto` と DASSL の非推奨）
 - [309] [SciPy `solve_ivp` の実装](https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py)（確認日 2026-12-17。RK45 を最初に試し、剛ければ Radau か BDF）
 - [315] [Modelica 仕様 3.6: Appendix B Modelica DAE Representation](https://specification.modelica.org/maint/3.6/modelica-dae-representation.html)（確認日 2026-12-16。index 低減後は陽的な RK も使えること）
@@ -139,4 +140,4 @@ python3 -m unittest tests/test_solver_summary.py
 - [402] [Simulink: Choose a Solver](https://www.mathworks.com/help/simulink/ug/choose-a-solver.html)（確認日 2026-12-17。Simulink の固定刻み・生成コードの助言）
 - [403] [MATLAB: Choose an ODE Solver](https://www.mathworks.com/help/matlab/math/choose-an-ode-solver.html)（確認日 2026-12-17。ode45 を最初に試すこと）
 - [407] [Simulink: Fixed-Step Solvers in Simulink](https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html)（確認日 2026-12-17。固定刻みソルバーには誤差制御がないこと）
-- 【未確認】商用ツールの選び方の助言（L3-2 は文書の記述だけ）。ここで挙げた 3 モデル以外での `gbode` と `dassl` の優劣。最新版（v2.0.0-dev）の `auto` が選ぶ方法の実行。
+- 【未確認】商用ツールの選び方の助言（L3-2 は文書の記述だけ）。omc 1.27.2 での、ここで挙げた 3 モデル以外の `gbode` と `dassl` の優劣（1.28.0-dev では 5 モデルで確かめた）。最新版（v2.0.0-dev）の `auto` が選ぶ方法の実行。

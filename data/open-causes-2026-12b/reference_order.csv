@@ -1,0 +1,31 @@
+method,reference,ref_div,order
+Euler,exact,0,1.01301
+Euler,same method,2,1.59795
+Euler,RK4,2,1.01301
+Euler,same method,4,1.23539
+Euler,RK4,4,1.01301
+Euler,same method,16,1.06031
+Euler,RK4,16,1.01301
+Euler,same method,64,1.02441
+Euler,RK4,64,1.01301
+Euler,three grids,0,1.03892
+Heun,exact,0,1.99827
+Heun,same method,2,2.32032
+Heun,RK4,2,1.99827
+Heun,same method,4,2.0687
+Heun,RK4,4,1.99827
+Heun,same method,16,2.00251
+Heun,RK4,16,1.99827
+Heun,same method,64,1.99854
+Heun,RK4,64,1.99827
+Heun,three grids,0,1.9963
+RK4,exact,0,3.99759
+RK4,same method,2,4.08514
+RK4,RK4,2,4.08514
+RK4,same method,4,4.00286
+RK4,RK4,4,4.00286
+RK4,same method,16,3.99769
+RK4,RK4,16,3.99769
+RK4,same method,64,3.99774
+RK4,RK4,64,3.99774
+RK4,three grids,0,3.99511

@@ -1,0 +1,9 @@
+model,options,built,provides_directional_derivative,stub_text_in_binary,has_get_directional_derivative
+OpenCauses.Linear2,(default),yes,false,yes,yes
+OpenCauses.VanDerPol,(default),yes,false,yes,yes
+OpenCauses.LinLoop,(default),yes,false,yes,yes
+OpenCauses.Robertson,(default),yes,false,yes,yes
+OpenCauses.Linear2,--generateDynamicJacobian=symbolic,yes,false,yes,yes
+OpenCauses.VanDerPol,--generateDynamicJacobian=symbolic,yes,false,yes,yes
+OpenCauses.LinLoop,--generateDynamicJacobian=symbolic,yes,false,yes,yes
+OpenCauses.Robertson,--generateDynamicJacobian=symbolic,yes,false,yes,yes

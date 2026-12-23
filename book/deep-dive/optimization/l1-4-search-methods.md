@@ -87,7 +87,7 @@ SSE は、Heun 法と Euler 法の差を誤差の見積もりとし、許容誤�
 - `tol = 1e-7`、`1e-9`: 刻みが 1e-4 のときは良いのに、1e-10 では 1.4e-05、2.9e-05 に悪化します。目的関数の小さな不揃い（表の最右列）を、刻みの小さな差分が `1/h` 倍に拡大するためです。閉形式の行の悪化（丸め誤差）より大きく、積分の不揃いが勝ちます。
 - したがって、差分の勾配を使う最適化では、`h` を積分の許容誤差と釣り合うように選ぶ必要があります。これより小さな `h` は役に立ちません。
 
-この積分器の不揃いは小さいほうです。事象（切り替え）や不連続を含むモデルでは、もっと大きくなりえますが、測っていません【未確認】。勾配が信頼できない目的関数に、導関数を使わない方法を選ぶ理由の 1 つです。
+この積分器の不揃いは小さいほうです。切り替えが標本の間にあると、刻み 1e-8 の勾配の誤差は 1.5e-01 でした（例は 1 つ）。勾配が信頼できない目的関数に、導関数を使わない方法を選ぶ理由の 1 つです。
 
 ## 制約と、複数の目的
 
@@ -125,6 +125,7 @@ python3 -m unittest tests/test_optimization_experiments.py
 ## 出典
 
 - 確認日: 2026-12-16。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [501] [OpenModelica 利用者の手引き 1.27: Optimization](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html)（確認日 2026-12-16。Optimica、選点法、Ipopt、`optimize` の呼び方、節冒頭の「very short preliminary」。「v1.27.2 documentation」と題す。本文を取得）。S137 までここが引いていた旧い文書 [332]（OpenModelica-doc の `optimization.rst`）は、リポジトリが archive 済みで最後の push は 2019-06-17（GitHub の API で確認、確認日 2026-12-16）。
 - [340] [Nelder・Mead（1965）A Simplex Method for Function Minimization（The Computer Journal）](https://doi.org/10.1093/comjnl/7.4.308)（確認日 2026-12-16。Nelder–Mead 法の原論文。書誌だけ確認し、本文は読んでいない）。
 - [341] [Nocedal・Wright『Numerical Optimization』（Springer、第 2 版）](https://doi.org/10.1007/978-0-387-40065-5)（確認日 2026-12-16。書誌だけ確認。内容はここでは引いていない）。方法の分類は教科書の一般論として書いた。

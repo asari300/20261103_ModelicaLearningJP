@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S194 理由は調べていません 46 文を実験で切り分ける — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S194 理由は調べていません 46 文を実験で切り分ける">
+
+<section class="slide" id="S01">
+  <span class="tag">S194 · 2026-12-23 · 保守</span>
+  <h1>「理由は調べていません」46 文を実験で切り分ける</h1>
+  <p class="lead">仮説を 2 つ以上立て、1 変数だけ変えて確かめた</p>
+  <div class="big">解いた <b>22</b> ・ 未解明 <b>5</b> ・ 手元では不可 <b>19</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>S172 の台帳の (u) 46 文を、追加の実験で切り分ける</li>
+    <li>乱数は 10 種以上。2 点や 1 回の実行で原因を書かない</li>
+    <li>外れた仮説も結果として残す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">ページの説明が外れた</span>
+  <h1>先に直した 2 件</h1>
+  <table>
+    <tr><th>ページ</th><th>前の説明</th><th>実験</th></tr>
+    <tr><td>最適化 L1-13</td><td>区間が狭くなり、偏る</td><td>区間は狭くない（1.35〜2 倍）。原因は偏り</td></tr>
+    <tr><td>最適化 L3-4</td><td>手順の誤りか版の挙動か</td><td>1.28.0-dev では効く。版の挙動と読める</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="仮説から試験とページまで">
+    <rect class="svg-box" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">仮説 2 つ以上</text>
+    <line class="svg-line" x1="190" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="385" y="136" text-anchor="middle">実験と CSV</text>
+    <line class="svg-line" x1="470" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">試験とページ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_open_causes_2026_12b</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">46</span><span class="l">取り組んだ文</span></div>
+    <div class="kpi"><span class="n">72</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">直したページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>omc 1.27.2 を入れ直して版の違いを確かめるか</li>
+    <li>上流の候補 10〜12 を最新版で確かめてから送るか</li>
+    <li>並列の遅れの原因は物理機が要る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

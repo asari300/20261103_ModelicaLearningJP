@@ -86,7 +86,7 @@ MPC の予測を、600 s までの履歴（60 刻み）から、5 つの入力�
 | omc の ME（`-d=fmuExperimental`） | fmi2Error（「Function not implemented」） | fmi2OK | 戻した直後に C と G が 1e-300 未満になった |
 | C 製の熱 FMU（CS） | fmi2Error | fmi2Error | （保存できないので試せない） |
 
-宣言が `false` の omc の FMU でも `fmi2GetFMUstate` は `fmi2OK` を返しました。仕様は `true` のときだけサポートと言うので、返ったことは使ってよい根拠になりません。方向微分は、宣言が `true` の CS でも、書き出した FMU にヤコビアンが無く、実行体が「Function not implemented」と答えて `fmi2Error` でした [372]（`--generateDynamicJacobian=symbolic` を足しても同じ。別のモデルで返るかは【未確認】）。随伴微分は FMI 3.0 の機能で、omc 1.27.2 は FMI 3.0 を書き出せず（[ソルバーの L3-6](../solvers/l3-6-other-fmu-types.md) の記録）、未実行です。
+宣言が `false` の omc の FMU でも `fmi2GetFMUstate` は `fmi2OK` を返しました。仕様は `true` のときだけサポートと言うので、返ったことは使ってよい根拠になりません。方向微分は、宣言が `true` の CS でも、書き出した FMU にヤコビアンが無く、実行体が「Function not implemented」と答えて `fmi2Error` でした [372]（`--generateDynamicJacobian=symbolic` を足しても同じ。omc 1.28.0-dev.beta.2 の 4 モデルの FMU 8 本も宣言は false で、同じ未実装の文言を持つ。呼んではいません）。随伴微分は FMI 3.0 の機能で、omc 1.27.2 は FMI 3.0 を書き出せず（[ソルバーの L3-6](../solvers/l3-6-other-fmu-types.md) の記録）、未実行です。
 
 残る道は、L1-2 の差分です。C 製の熱 FMU に、`G` の中心差分を 2 回の実行で行いました。100 s の温度の `dT/dG` の閉形式 -1.3212056 との相対誤差です。
 

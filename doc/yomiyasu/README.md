@@ -100,3 +100,4 @@
 | [S190-chapter-not-run-ledger](2026-12-23-S190-chapter-not-run-ledger.md) | `book/chapters/` の 03・04・06・22・29・32 章で S190 に直した実行の区分の文 | 言い回しは直さなかった（lint の候補は 0 件。意味・数字は S190 の事実の修正）。「版」を「バージョン」に替える提案は採っていない |
 | [S191-simplehouse-run-time](2026-12-23-S191-simplehouse-run-time.md) | `book/chapters/16-library-comparison.md` の 43・49 行目（S191 で書き直した文） | 「他」を「ほか」にし、落ちた主語「この見積もりは」を戻した（意味・数字は同じ。run を実行し verify も合った。「版」を「バージョン」に替える提案は採っていない） |
 | [S192-ci-run-numbers](2026-12-23-S192-ci-run-numbers.md) | `README.md` の 79・150 行目で S192 に足した・直した 2 文（48416949005 の 7 回目の試行、44457222808 の HTTP の状態） | 言い回しは直さなかった（足した事実の文。lint は元の文の読点 1 件のみで、元のまま残した）。「版」を「バージョン」に替える提案は採っていない |
+| [S194-open-causes-round2](2026-12-23-S194-open-causes-round2.md) | `book/deep-dive/{optimization,solvers}` の 19 ページで S194 に書き直した文（46 文の切り分けの結果） | 文末の連続と読点の 4 か所だけ直した（意味・数字は実験の結果）。「版」を「バージョン」に替える提案は採っていない |

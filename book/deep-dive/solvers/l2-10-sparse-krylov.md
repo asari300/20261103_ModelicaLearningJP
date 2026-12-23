@@ -65,9 +65,9 @@ Krylov 法は、行列を分解せず、`A*v` の積だけで解きます。GMRE
 
 ## 直接法と反復法の使い分け
 
-直接法は、構造が同じ間は記号的な分解を 1 回で済ませ、数値だけを何度も再分解できます [783]。解の精度は予測しやすい反面、fill-in の量が格子の次元と並べ替えに左右されます。反復法は、行列を持たず、前処理の質に回数が左右されます。一般には、1・2 次元の中規模までは直接法、3 次元の大規模では反復法が選ばれやすいとされます（教科書の一般論です。この教材では確かめていません [788]）。
+直接法は、構造が同じ間は記号的な分解を 1 回で済ませ、数値だけを何度も再分解できます [783]。解の精度は予測しやすい反面、fill-in の量が格子の次元と並べ替えに左右されます。反復法は、行列を持たず、前処理の質に回数が左右されます。一般には、1・2 次元の中規模までは直接法、3 次元の大規模では反復法が選ばれやすいとされます（一般論 [788]。自然順の帯 Cholesky と CG の演算数は、1 次元で 1/3000（Cholesky）、2 次元の n = 4096 で並び、3 次元の n = 216 で CG が 1/2.6）。
 
-OpenModelica の実行体には、線形ソルバーの旗があります。`-ls` は `default`（LAPACK で、うまくいかなければ全ピボット選択の LU）・`lapack`・`klu`・`umfpack`・`lis`（反復法）・`totalpivot` で、疎なソルバーを使う最小の大きさ `-lssMinSize` の既定が 1000、最大の密度 `-lssMaxDensity` の既定が 0.2 です [310]。これらがモデルの代数方程式の線形系を指すのか、`dassl` の Newton 行列も含むのかは、確かめていません【未確認】。
+OpenModelica の実行体には、線形ソルバーの旗があります。`-ls` は `default`（LAPACK で、うまくいかなければ全ピボット選択の LU）・`lapack`・`klu`・`umfpack`・`lis`（反復法）・`totalpivot` で、疎なソルバーを使う最小の大きさ `-lssMinSize` の既定が 1000、最大の密度 `-lssMaxDensity` の既定が 0.2 です [310]。omc 1.28.0-dev.beta.2 では、これらはモデルの代数方程式の線形系にだけ働きました。200 状態の ODE（代数方程式なし）は、`-ls` を `lapack`・`klu`・`totalpivot`・`lis` に替えても歩数 252・`f` 302 回・ヤコビアン 40 回のままで、40 未知数の線形系は既定で Klu が選ばれ、手引きの「LAPACK」と違いました。`-ls=umfpack` は実行できませんでした。
 
 ## 数値例（この教材で実行したもの）
 
@@ -99,6 +99,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-ls`・`-lssMinSize`・`-lssMaxDensity` の説明。本文を取得）。
 - [367] [SUNDIALS v7.9.0: CVODE Introduction（`Introduction.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst)（確認日 2026-12-16。大きな剛い系では Krylov 法が望ましく、前処理がほぼ必須。本文を取得）。
 - [783] [SUNDIALS v7.9.0: SUNLinSol_KLU（`SUNLinSol_KLU.rst`）](https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/shared/sunlinsol/SUNLinSol_KLU.rst)（確認日 2026-12-17。KLU の並べ替え、既定の COLAMD、記号的な分解と数値の分解、再分解。本文を取得）。

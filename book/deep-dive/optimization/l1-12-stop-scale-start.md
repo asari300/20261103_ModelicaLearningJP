@@ -102,6 +102,7 @@ python3 -m unittest tests/test_optimization_extra_a.py
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [531] [Ipopt 文書: Ipopt Options](https://coin-or.github.io/Ipopt/OPTIONS.html)（確認日 2026-12-17。`tol`（既定 1e-8、スケール後の相対の誤差）・`acceptable_tol`（既定 1e-6）・`nlp_scaling_method`（既定 `gradient-based`）・`nlp_scaling_max_gradient`（既定 100）。文書は 3.14.20。本文を取得）。
 - [711] [SciPy v1.18.1 `optimize/_optimize.py`](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_optimize.py)（確認日 2026-12-17。Nelder–Mead の `xatol`・`fatol`（1e-4、両方を満たすまで）と BFGS の `gtol`（1e-5、無限大ノルム）。本文を取得）。
-- 【未確認】Ipopt が `acceptable_tol` を使うときの反復の数（`acceptable_iter`）の既定。「勾配の基準の誤差はヘッセ行列の最小固有値で抑えられる」という式の出典（教科書の一般論で、ここでは実験の数字だけを使った）。
+- 【未確認】Ipopt の文書の `acceptable_iter` の既定の値。同梱の Ipopt（omc 1.28.0-dev.beta.2）の実行では 15 と読めた（`ipopt.opt` に書かないときの終了が 15 反復で、15 と書いても同じ、3 と 8 は 3・8 反復。文書との照合は未）。「勾配の基準の誤差はヘッセ行列の最小固有値で抑えられる」という式の出典（教科書の一般論で、ここでは実験の数字だけを使った）。

@@ -69,7 +69,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 
 - 「刻みが固定なら、1 歩の費用も固定」: 陰解法は、Newton 反復の回数が歩ごとに変わります。確認: 反復の上限を決めて、最悪の 1 歩を見る。
 - 「陰解法なら、刻みをいくら大きくしてもよい」: 安定でも、精度は刻みで決まります。確認: 刻みを半分にして誤差を見る。
-- 「Newton を 1 回で打ち切ると不安定になる」: この実験では、全部の刻みで安定でした。ただし、強い非線形や大きな刻みでは確かめていません。
+- 「Newton を 1 回で打ち切ると不安定になる」: この実験では、全部の刻みで安定でした。強い非線形（κ = 5e5 まで）、1 歩だけの大きな刻み、`-y^3`、Robertson でも安定でした。ただし精度は落ちます（κ = 5e5、4 歩で最大誤差 0.176、収束まで回すと 6.6e-05）。
 - 「実時間の可否は、演算の数でわかる」: この実験は演算を数えただけです。実機での時間、OS の遅れ、通信は別です。
 
 ## もっと深く
@@ -82,6 +82,7 @@ python3 -m unittest tests/test_solver_extra_a.py
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-17。`-s`・`-rt`・`-clock` の説明。本文を取得）。
 - [407] [Simulink: Fixed-Step Solvers in Simulink](https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html)（確認日 2026-12-17。固定刻みの説明と、自動の刻み、陰的ソルバーの安定。ページに R2026b の表示。本文を取得）。
 - [781] [Modelica 仕様 3.6: Synchronous Language Elements](https://specification.modelica.org/maint/3.6/synchronous-language-elements.html)（確認日 2026-12-17。`SolverMethod` の名前、固定刻み、クロックの刻みの扱い。本文を取得）。

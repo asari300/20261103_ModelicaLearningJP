@@ -53,7 +53,7 @@ L1-1 の格子（R が 7 点、上限が 6 点）を動かした結果は、成�
 
 - `a` を変えると、従属する `b` は追従します（`b = 15`）。`b` を直接指定すると、変更できないと警告が出て、既定値で走ります。
 - `f`（`final`）、`e`（`Evaluate`）、`n`（配列の大きさ）、`useA`（条件）も、警告が出て既定値のままです。警告の文面は「構造に関わる、`final`、保護、評価済み、または定数でない束縛をもつようだ」と言い、実行体のソースの判定は `isValueChangeable` が `true` かどうかです [502]。
-- `g = 2e` は変更できました。従属していても、束縛が定数に畳まれる（`e` が評価済みで、`g` の式が定数になる）ときは変えられる、と読めますが、原因は切り分けていません。
+- `g = 2e` は変更できました。omc 1.28.0-dev.beta.2 の 17 通りでは、従属していても、束縛が変えられるパラメータを含まなければ変えられました。`2*e`・`2*7`・`sin(e)`・`2*f`（`final`）・`if` 式は変えられ、`2*a`・`a+e`・`3*g`（`g = 2*e`）のように変えられるパラメータを含む束縛は変えられませんでした。
 - **警告が出ても、終了コードは 0 で、結果ファイルも出ます。** 値が効いていないことに、結果だけを見ても気づけません。掃引のスクリプトは、実行体のログに「not possible to override」や「not found in model」が出ていないかを必ず見てください。
 - 名前の綴りを間違えても、同じ形の警告だけで走ります。数値でない `a=abc` は 0 になり、小さい値の警告だけが出ます。終了時刻のような実験の設定（`stopTime`）は変数ではないので、名前が無いと警告されます。終了時刻などは `-stopTime` など別の旗で与えます [310]。
 
@@ -105,7 +105,8 @@ python3 -m unittest tests/test_optimization_om_results.py                  # CSV
 ## 出典
 
 - 確認日: 2026-12-16。omc 1.27.2、MSL 4.1.0、Python 3.14.7 で実行（手元）。
+- 原因の切り分け（S194、2026-12-23）: 手元の再計算と omc 1.28.0-dev.beta.2 の実行。結果の表・条件・棄却した説明は `data/open-causes-2026-12b/`（README.md）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-16。`-override`・`-overrideFile`・`-stopTime`・`-tolerance`。本文を取得）。
 - [330] [OpenModelica v1.27.2 `simulation_options.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/util/simulation_options.c)（確認日 2026-12-16。`-overrideFile` の「併用できない」の説明文。本文を取得）。
 - [502] [OpenModelica v1.27.2 `simulation_input_xml.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/simulation_input_xml.c)（確認日 2026-12-16。上書きの実装、`isValueChangeable`、警告の文面、2 つの旗を 1 つの表に読む処理。`curl` で原文を取得）。
-- 【未確認】変えられない理由の内部（`isValueChangeable` が偽になる条件の網羅）。並列実行の結果。OMPython の `ModelicaSystemDoE`。100 点を超える掃引と、`mat` 形式の結果ファイルでの時間。
+- 【未確認】`isValueChangeable` のソースでの条件の網羅は未（17 通りの束縛の実験の範囲だけ）。並列実行の結果。OMPython の `ModelicaSystemDoE`。100 点を超える掃引と、`mat` 形式の結果ファイルでの時間。

@@ -1,0 +1,41 @@
+family,nominal,scale,chosen,efficiency,best_at_true
+"square wave, period",C,0.25,21600,1,21600
+"square wave, period",C,0.5,21600,1,21600
+"square wave, period",C,1,21600,1,21600
+"square wave, period",C,2,21600,1,21600
+"square wave, period",C,4,21600,1,21600
+"square wave, period",G,0.25,21600,1,21600
+"square wave, period",G,0.5,21600,1,21600
+"square wave, period",G,1,21600,1,21600
+"square wave, period",G,2,21600,1,21600
+"square wave, period",G,4,21600,1,21600
+"pulse, length (h)",C,0.25,4.5,1,4.5
+"pulse, length (h)",C,0.5,4.5,1,4.5
+"pulse, length (h)",C,1,4.5,1,4.5
+"pulse, length (h)",C,2,4.5,1,4.5
+"pulse, length (h)",C,4,4.5,1,4.5
+"pulse, length (h)",G,0.25,4.5,1,4.5
+"pulse, length (h)",G,0.5,4.5,1,4.5
+"pulse, length (h)",G,1,4.5,1,4.5
+"pulse, length (h)",G,2,4.5,1,4.5
+"pulse, length (h)",G,4,4.5,1,4.5
+"square wave, duty (period 6 h)",C,0.25,0.8,0.939181,0.7
+"square wave, duty (period 6 h)",C,0.5,0.7,1,0.7
+"square wave, duty (period 6 h)",C,1,0.7,1,0.7
+"square wave, duty (period 6 h)",C,2,0.7,1,0.7
+"square wave, duty (period 6 h)",C,4,0.7,1,0.7
+"square wave, duty (period 6 h)",G,0.25,0.7,1,0.7
+"square wave, duty (period 6 h)",G,0.5,0.7,1,0.7
+"square wave, duty (period 6 h)",G,1,0.7,1,0.7
+"square wave, duty (period 6 h)",G,2,0.7,1,0.7
+"square wave, duty (period 6 h)",G,4,0.8,0.939181,0.7
+"random 0 / 3000 W, seed",C,0.25,200,0.963847,123
+"random 0 / 3000 W, seed",C,0.5,123,1,123
+"random 0 / 3000 W, seed",C,1,123,1,123
+"random 0 / 3000 W, seed",C,2,123,1,123
+"random 0 / 3000 W, seed",C,4,123,1,123
+"random 0 / 3000 W, seed",G,0.25,123,1,123
+"random 0 / 3000 W, seed",G,0.5,123,1,123
+"random 0 / 3000 W, seed",G,1,123,1,123
+"random 0 / 3000 W, seed",G,2,123,1,123
+"random 0 / 3000 W, seed",G,4,200,0.963847,123

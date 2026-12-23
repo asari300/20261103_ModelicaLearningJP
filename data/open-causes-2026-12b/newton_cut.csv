@@ -1,0 +1,73 @@
+problem,steps,h,method,stable,max_error
+chain n=20 kappa=50,1,1,1 iteration,True,0.326228
+chain n=20 kappa=50,1,1,2 iterations,True,0.115257
+chain n=20 kappa=50,1,1,to residual 1e-12,True,0.0254141
+chain n=20 kappa=50,2,0.5,1 iteration,True,0.0715712
+chain n=20 kappa=50,2,0.5,2 iterations,True,0.00428728
+chain n=20 kappa=50,2,0.5,to residual 1e-12,True,0.0127817
+chain n=20 kappa=50,4,0.25,1 iteration,True,0.0023166
+chain n=20 kappa=50,4,0.25,2 iterations,True,0.00416586
+chain n=20 kappa=50,4,0.25,to residual 1e-12,True,0.00628659
+chain n=20 kappa=50,10,0.1,1 iteration,True,0.000924783
+chain n=20 kappa=50,10,0.1,2 iterations,True,0.00224848
+chain n=20 kappa=50,10,0.1,to residual 1e-12,True,0.00239272
+chain n=20 kappa=50,40,0.025,1 iteration,True,0.000412258
+chain n=20 kappa=50,40,0.025,2 iterations,True,0.000546068
+chain n=20 kappa=50,40,0.025,to residual 1e-12,True,0.000546912
+chain n=20 kappa=5000,1,1,1 iteration,True,0.675024
+chain n=20 kappa=5000,1,1,2 iterations,True,0.408148
+chain n=20 kappa=5000,1,1,to residual 1e-12,True,0.0025785
+chain n=20 kappa=5000,2,0.5,1 iteration,True,0.355864
+chain n=20 kappa=5000,2,0.5,2 iterations,True,0.110656
+chain n=20 kappa=5000,2,0.5,to residual 1e-12,True,0.00130631
+chain n=20 kappa=5000,4,0.25,1 iteration,True,0.0809042
+chain n=20 kappa=5000,4,0.25,2 iterations,True,0.0036422
+chain n=20 kappa=5000,4,0.25,to residual 1e-12,True,0.00064819
+chain n=20 kappa=5000,10,0.1,1 iteration,True,0.00120256
+chain n=20 kappa=5000,10,0.1,2 iterations,True,0.00053257
+chain n=20 kappa=5000,10,0.1,to residual 1e-12,True,0.000244691
+chain n=20 kappa=5000,40,0.025,1 iteration,True,7.72825e-05
+chain n=20 kappa=5000,40,0.025,2 iterations,True,8.58736e-06
+chain n=20 kappa=5000,40,0.025,to residual 1e-12,True,5.17516e-05
+chain n=20 kappa=500000,1,1,1 iteration,True,0.816392
+chain n=20 kappa=500000,1,1,2 iterations,True,0.529812
+chain n=20 kappa=500000,1,1,to residual 1e-12,True,0.00025816
+chain n=20 kappa=500000,2,0.5,1 iteration,True,0.495598
+chain n=20 kappa=500000,2,0.5,2 iterations,True,0.196365
+chain n=20 kappa=500000,2,0.5,to residual 1e-12,True,0.000131439
+chain n=20 kappa=500000,4,0.25,1 iteration,True,0.176359
+chain n=20 kappa=500000,4,0.25,2 iterations,True,0.0194474
+chain n=20 kappa=500000,4,0.25,to residual 1e-12,True,6.56877e-05
+chain n=20 kappa=500000,10,0.1,1 iteration,True,0.0010916
+chain n=20 kappa=500000,10,0.1,2 iterations,True,0.000232052
+chain n=20 kappa=500000,10,0.1,to residual 1e-12,True,2.50261e-05
+chain n=20 kappa=500000,40,0.025,1 iteration,True,4.72566e-05
+chain n=20 kappa=500000,40,0.025,2 iterations,True,2.89078e-05
+chain n=20 kappa=500000,40,0.025,to residual 1e-12,True,5.40489e-06
+"cubic y'=-y^3, y0=10",1,1,1 iteration,True,5.9724
+"cubic y'=-y^3, y0=10",1,1,2 iterations,True,3.78765
+"cubic y'=-y^3, y0=10",1,1,to residual 1e-12,True,1.29465
+"cubic y'=-y^3, y0=10",2,0.5,1 iteration,True,3.78655
+"cubic y'=-y^3, y0=10",2,0.5,2 iterations,True,1.50838
+"cubic y'=-y^3, y0=10",2,0.5,to residual 1e-12,True,0.614533
+"cubic y'=-y^3, y0=10",4,0.25,1 iteration,True,1.49824
+"cubic y'=-y^3, y0=10",4,0.25,2 iterations,True,0.453835
+"cubic y'=-y^3, y0=10",4,0.25,to residual 1e-12,True,0.293083
+"cubic y'=-y^3, y0=10",10,0.1,1 iteration,True,0.281968
+"cubic y'=-y^3, y0=10",10,0.1,2 iterations,True,0.138095
+"cubic y'=-y^3, y0=10",10,0.1,to residual 1e-12,True,0.11656
+"cubic y'=-y^3, y0=10",40,0.025,1 iteration,True,0.0460721
+"cubic y'=-y^3, y0=10",40,0.025,2 iterations,True,0.0320147
+"cubic y'=-y^3, y0=10",40,0.025,to residual 1e-12,True,0.0309963
+Robertson,4,10,1 iteration,True,0.284085
+Robertson,4,10,2 iterations,True,0.282954
+Robertson,4,10,to residual 1e-12,True,0.0277636
+Robertson,10,4,1 iteration,True,0.274576
+Robertson,10,4,2 iterations,True,0.0997699
+Robertson,10,4,to residual 1e-12,True,0.0124106
+Robertson,40,1,1 iteration,True,0.0315992
+Robertson,40,1,2 iterations,True,0.0149658
+Robertson,40,1,to residual 1e-12,True,0.00336545
+Robertson,160,0.25,1 iteration,True,0.00497797
+Robertson,160,0.25,2 iterations,True,0.00247283
+Robertson,160,0.25,to residual 1e-12,True,0.000864523
