@@ -16,6 +16,7 @@ import horizon as hz
 import identify as idf
 import montecarlo as mc
 import multifid as mf
+import open_causes_opt as oc
 import pareto as pa
 import search as sr
 import sensitivity as se
@@ -77,7 +78,16 @@ def _():
     mu = {n: csv_value('optimization/morris.csv', {'parameter': n}, 'mu_star_energy_kwh') for n in names}
     sg = {n: csv_value('optimization/morris.csv', {'parameter': n}, 'sigma_energy_kwh') for n in names}
     return [csv_value('optimization/morris.csv', {'parameter': 'cop'}, 'mu_star_deviation_kh'), mu['cop'], 12 * 6, 4 ** 5, 4 ** 5 / 72, 12 * 11, 4 ** 10,
-            sg['cap'] / mu['cap'], sg['R'] / mu['R'], sg['cop'] / mu['cop'], 11]
+            sg['cap'] / mu['cap'], sg['R'] / mu['R'], sg['cop'] / mu['cop'], 11, sg['capacity'] / mu['capacity'], sg['setpoint'] / mu['setpoint'], mu['capacity']]
+
+
+@fact('L1-2-2')
+def _():
+    """問いが言う 5 つの変数のうち、電力量の σ/μ* が最大なのは上限（容量は 1.00 で次点、設定温度・R・COP の順）。"""
+    names = ('R', 'cap', 'setpoint', 'cop', 'capacity')
+    ratio = {n: csv_value('optimization/morris.csv', {'parameter': n}, 'sigma_energy_kwh') / csv_value('optimization/morris.csv', {'parameter': n}, 'mu_star_energy_kwh')
+             for n in names}
+    return sorted(ratio, key=ratio.get, reverse=True) == ['cap', 'capacity', 'setpoint', 'R', 'cop']
 
 
 # --- L1-3 -------------------------------------------------------------------------------------------------------------
@@ -129,6 +139,14 @@ def _():
         x, fx, n = sr.golden_section(sr.bimodal, a, b, 1e-4)
         out += [x, fx]
     return out + [4 * (-1) ** 3 - 6 * (-1) + 1, 4 - 6 + 1, sr.bimodal(-1.0), sr.bimodal(1.0)]
+
+
+@fact('L1-4-2')
+def _():
+    """[-1, 1] の結果は区間の中では最小（端の x = -1）だが、f'(-1) = 3 ≠ 0 で、関数の谷の底ではない（区間の外 -1.30 の方が低い）。"""
+    x, fx, _ = sr.golden_section(sr.bimodal, -1.0, 1.0, 1e-4)
+    grid = [-1.0 + 2.0 * i / 2000 for i in range(2001)]
+    return fx <= min(sr.bimodal(g) for g in grid) + 1e-3 and abs(x + 1.0) < 1e-3 and 4 * x ** 3 - 6 * x + 1 > 2.9 and sr.bimodal(-1.30) < fx - 0.5
 
 
 # --- L1-5 -------------------------------------------------------------------------------------------------------------
@@ -201,6 +219,13 @@ def _():
     for x0 in ([1.2, 0.1], [2.1, 0.1]):
         out.append(go.local_search(go.rastrigin, x0)[1])
     return out
+
+
+@fact('L1-6-3')
+def _():
+    """局所探索の行き先は、答が比べる整数点 (1, 0) と (2, 0)（f = 1 と 4）。"""
+    return ([round(v) for v in go.local_search(go.rastrigin, [1.2, 0.1])[0]] == [1, 0]
+            and [round(v) for v in go.local_search(go.rastrigin, [2.1, 0.1])[0]] == [2, 0] and abs(go.rastrigin(2, 0) - 4) < 1e-9)
 
 
 # --- L1-7 -------------------------------------------------------------------------------------------------------------
@@ -283,7 +308,14 @@ def _():
     a, b = hz.run_gradient(1, 3.0), hz.run_gradient(4, 3.0)
     c = hz.run_binary(2, 3.0)
     return [a['energy'], a['dev'], a['per_solve'], b['energy'], b['dev'], b['per_solve'], b['evals'], c['energy'], c['dev'], c['evals'],
-            a['evals'], b['evals'] / a['evals'], 100 * (1 - b['dev'] / a['dev']), b['energy'] - a['energy']]
+            a['evals'], b['evals'] / a['evals'], 100 * (1 - b['dev'] / a['dev']), b['energy'] - a['energy'], hz.run_gradient(2, 3.0)['dev']]
+
+
+@fact('L1-9-2')
+def _():
+    """同じ N = 2 で、連続（12.94）は 2 値の全探索（14.34）より逸脱が小さい。2 値の N = 2 は連続の N = 1（14.10）より悪い。"""
+    c2, b2, c1 = hz.run_gradient(2, 3.0)['dev'], hz.run_binary(2, 3.0)['dev'], hz.run_gradient(1, 3.0)['dev']
+    return c2 < c1 < b2 and abs(c2 - 12.94) < 5e-3 and abs(b2 - 14.34) < 5e-3
 
 
 @check('L1-9-3')
@@ -356,7 +388,16 @@ def _():
     out = []
     for r in ss.unit_study(ts, y, scales=(1e-4, 1.0)):
         out += [r['abs_iter'], r['abs_err'], r['rel_iter'], r['rel_err']]
-    return out
+    st = oc.stall_study()
+    return out + [st['raw_gradient'], st['cutoff_scale']]
+
+
+@fact('L1-12-2')
+def _():
+    r = oc.stall_study()
+    runs = {x['scale']: x for x in r['runs']}
+    return (runs[1e4]['stopped'] == 'max_iter' and runs[100.0]['stopped'] == 'converged' and 5e-9 < r['raw_gradient'] < 2e-8
+            and r['armijo_x_unchanged'] and r['f_change_float'] > r['f_change_predicted'] and 50 < r['cutoff_scale'] < 200)
 
 
 # --- L1-13 ------------------------------------------------------------------------------------------------------------
