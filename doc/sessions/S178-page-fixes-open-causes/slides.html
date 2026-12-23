@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S178 ページの食い違いと未確認の原因を直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S178 ページの食い違いと未確認の原因を直す">
+
+<section class="slide" id="S01">
+  <span class="tag">S178 · 2026-12-23</span>
+  <h1>数字の食い違いを直し、原因を調べた</h1>
+  <p class="lead">ページの食い違い 5 件を直し、「原因は切り分けていない」の 7 件を解消した。</p>
+  <div class="big">未解明の 1 件は、<b>試したことをそのまま</b>書いた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">食い違い</span>
+  <h1>再現してから直した</h1>
+  <table>
+    <tr><th>ページ</th><th>前</th><th>後</th></tr>
+    <tr><td>L3-6</td><td>遅れが切替ごとに約 1.09 s 積み上がる</td><td>初回 0.77 s、以後 126 回で 1.09 s ずつ増え 137.6 s</td></tr>
+    <tr><td>L3-6</td><td>CVode 1e-8 で 106 回（L3-9 と同じ）</td><td>別の条件の行。68 回の原因は確かめ済み、106 回は未確認</td></tr>
+    <tr><td>L2-7</td><td>lam が刻みに反比例</td><td>速度の破れで 1/h、位置の破れで 1/h²</td></tr>
+    <tr><td>L1-12</td><td>誤差はそろう</td><td>反復は 11〜12 でそろい、誤差は 5.2e-9 と 6.5e-7</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">原因</span>
+  <h1>解消した 7 件</h1>
+  <ul>
+    <li>euler の歩数 99212: 統計がイベントごとに累積を足し直す。実際は 757（6 本で式が一致）</li>
+    <li>BFGS が止まらない: 勾配の丸めではなく、目的関数の丸めで直線探索が動かない</li>
+    <li>MPC の 16 刻み: 1 日の終わりを越えて予報を繰り返す先読み</li>
+    <li>Nelder–Mead: 最初の辺が立方体の外へ出て、縁に寄せた評価が重なる</li>
+    <li>パルス設計: G の情報は減らず、G と C の相関が強まる</li>
+    <li>velimplicit: 内部の刻みは 1 ms 固定。再計算が記録に一致（Rumoca は未実行）</li>
+    <li>DDASKR: DASPK の変種（ソースの README）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">未解明</span>
+  <h1>L3-9 の履歴と根の見落とし</h1>
+  <ul>
+    <li>FMPy 0.3.26 の側（状態が変わったときだけ再初期化）はソースで確認した</li>
+    <li>CVODE の内部の理由は、FMPy・SUNDIALS を動かせず未確認のまま</li>
+    <li>OpenModelica の統計の重複は、上流への報告の候補 9 に追記（送らない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

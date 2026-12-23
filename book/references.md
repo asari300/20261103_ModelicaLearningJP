@@ -815,3 +815,8 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [929] https://playground.openmodelica.org/README.html — Playground のルートの README（版ごとのディレクトリ、zip の自己ホスト。利用条件・保存期間の記述なし。入口 browser） 〔本文、2026-12-23〕
 [930] https://playground.openmodelica.org/latest/simulator/index.html — Playground の Simulator のソース（latest。`?config=` のコメント。入口 browser） 〔本文、2026-12-23〕
 [931] https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca/src/cli.rs — Rumoca v0.10.4 `cli.rs`（`--dt` は出力間隔、484 行。掘り下げ L3-4 Rumoca） 〔本文、2026-12-23〕
+[932] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/perform_simulation.c.inc — OpenModelica v1.27.2 `perform_simulation.c.inc`（`saveIntegratorStats` が状態イベントのたびに累計の統計を足す。掘り下げ L3-1） 〔本文、2026-12-23〕
+[933] https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/solver_main.c — OpenModelica v1.27.2 `solver_main.c`（`euler_ex_step` の歩数の数え方。掘り下げ L3-1） 〔本文、2026-12-23〕
+[934] https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README — OMCompiler-3rdParty `Cdaskr/README`（DASKR は DASPK の変種で根探索を足す。DASSL との違い。掘り下げ L3-3） 〔本文、2026-12-23〕
+[935] https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README.md — OMCompiler-3rdParty `Cdaskr/README.md`（DASKR を ANSI C に翻訳、最初は f2c。掘り下げ L3-3） 〔本文、2026-12-23〕
+[936] https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-velimplicit/src/me_integrator.rs — Rumoca v0.10.4 `me_integrator.rs`（velimplicit は固定刻みの線形陰的 Euler、既定の刻み 1.0e-3。掘り下げ L3-4） 〔本文、2026-12-23〕
