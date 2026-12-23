@@ -65,7 +65,7 @@ buildModel(OptimalControl.BatchReactorMayer, method="optimization", stopTime=1, 
 
 ![部屋の暖房 q。omc の optimize（optimizerNP=1）と、同じ問題を Python で解いた結果が重なる](../../../data/optimization-om/optimize_room_q.svg)
 
-`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違うからです。区間を 4 倍にすると、np=1 の部屋は 14.32 から 14.63 へ動き、np=3 は 14.732 のままで、連続の値に近いのは np=3 です。反応器は、`u` が最後の区間で上限 5 に届きます。
+`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違うからです。区間を 4 倍にすると、np=1 の部屋は 14.32 から 14.63 へ動き、np=3 は 14.732 のままです。np=1 は np=3 の値へ近づく向きで、連続の真の値は解析で求めていません（収束の向きの判断です）。反応器は、`u` が最後の区間で上限 5 に届きます。
 
 ## L1-9 との関係
 
