@@ -87,4 +87,5 @@
 | [S175-solver-exercises-audit](2026-12-23-S175-solver-exercises-audit.md) | S175 で直した問いと解答の文、`book/deep-dive/README.md` の 1 項目 | 読点 1 か所と連用形の名詞 1 か所を直した（意味・数字は同じ。run を実行、verify は記録なしの指定で未実行） |
 | [S176-solver-exercises-l3](2026-12-23-S176-solver-exercises-l3.md) | `book/deep-dive/solvers/exercises/l3.md`（確かめる問い 31 問）と、S176 で足した文 | 直訳語「版」6 か所、読点 2 か所、同じ文末の連続 2 か所を直した（意味・数字は同じ。run を実行、意味が変わる恐れ 0 件。verify は記録なしの指定で未実行） |
 | [S178-open-causes](2026-12-23-S178-open-causes.md) | S178 で足した・直した文（ソルバー・最適化のページ 10 本とノート 3 本） | 読点 3 か所を外した（意味・数字は同じ。lint を実行。run の全工程は未実行） |
+| [S180-optimization-exercises-l3](2026-12-23-S180-optimization-exercises-l3.md) | `book/deep-dive/optimization/exercises/l3.md`（確かめる問い 32 問） | 直訳語「版」12 か所と読点 2 か所を直した（意味・数字は同じ。run を実行、意味が変わる恐れ 3 件は自分で書いたかぎ括弧の中で意味は同じ。verify は記録なしの指定で未実行） |
 | [S179-solver-l3-exercises-audit](2026-12-23-S179-solver-l3-exercises-audit.md) | S179 で直した `book/deep-dive/solvers/exercises/l3.md` の文（17 か所） | 意味・数字・条件の修正だけで、言い回しは直さなかった（run を実行、意味が変わる恐れ 18 件は意図した修正。verify は記録なしの指定で未実行） |

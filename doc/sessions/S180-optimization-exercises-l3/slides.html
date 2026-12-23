@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S180 最適化 L3 の確かめる問い — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S180 最適化 L3 の確かめる問い">
+
+<section class="slide" id="S01">
+  <span class="tag">S180 · 2026-12-23 · 掘り下げ資料</span>
+  <h1>最適化 L3 の 12 ページに、確かめる問いを 32 問足した</h1>
+  <p class="lead">L1・L2 の 70 問に続く、道具の現象を説明する段</p>
+  <div class="big">32 問・解答の数字 126 個を試験が照合・試験の追加は 1 秒未満</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L3-1〜L3-11 と L3-15 の 12 ページに 2〜3 問ずつ、解答つきで書いた（`book/deep-dive/optimization/exercises/l3.md`）</li>
+    <li>omc・SciPy・SALib・Optuna は呼ばない。記録の CSV の値を問題の文に与え、標準ライブラリの関数だけを実行させる</li>
+    <li>S175 の監査の教訓を、書いたあとに 1 問ずつ当てた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>問いの内訳</h1>
+  <table>
+    <tr><th>種類</th><th>問い</th><th>L3 での使い方</th></tr>
+    <tr><td>手計算</td><td>9</td><td>回数の式、比、規格化、標準誤差</td></tr>
+    <tr><td>実行</td><td>4</td><td>cost・parallel・autodiff・adjoint・doe の既存関数</td></tr>
+    <tr><td>解釈</td><td>5</td><td>記録の表を読む</td></tr>
+    <tr><td>選ぶ</td><td>10</td><td>旗・方法・ツールの選択</td></tr>
+    <tr><td>誤り</td><td>11</td><td>もっともらしい記述を直す</td></tr>
+    <tr><td>段</td><td>17</td><td>L1・L2 の道具でツールの現象を説明する</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>解答の数字の出どころ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="解答の数字は、記録の CSV、既存の関数、式の値のどれかで、試験が計算し直す">
+    <rect class="svg-box" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">記録の CSV・関数・式</text>
+    <line class="svg-line" x1="230" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">試験が計算し直す</text>
+    <line class="svg-line" x1="520" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">解答の数字と照合</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest discover -s tests -p 'test_optimization_exercises.py'</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">32</span><span class="l">問い（12 ページ）</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">試験 OK（L1・L2 の 6 件を含む。約 3 秒）</span></div>
+  </div>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
