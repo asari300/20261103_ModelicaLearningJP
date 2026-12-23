@@ -1,6 +1,6 @@
 {
-  "git_base": "70878ea5f5c3ae4a6b6aaea94cfa0cd4314f7a02",
-  "created_utc": "2026-12-23T06:02:28.540994+00:00",
+  "git_base": "4072fb25576f3b5883bb1f49883ee428f36a9562",
+  "created_utc": "2026-12-23T06:42:11.343240+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 39593,
-      "sha256": "8fd5b1e3d54df6693ef6c778048beb9bbe16b538ac4276482b32cce9faf2ed27"
+      "size": 39846,
+      "sha256": "658aa6498024e63c9c343980e7e2fcef132b648a264dea15752ddd5099096105"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -389,8 +389,8 @@
     },
     {
       "path": "book/chapters/16-library-comparison.md",
-      "size": 13978,
-      "sha256": "63fd82a3848756afe6a720b15d5e8f3049a3ae493794ffd6cedfbc727384cc2b"
+      "size": 13905,
+      "sha256": "a0d86e059cc8edd58fb585be936c70ed776c55c5111cb85211686469ee455054"
     },
     {
       "path": "book/chapters/17-other-domains.md",
@@ -994,8 +994,8 @@
     },
     {
       "path": "book/exercises/16-library-comparison.md",
-      "size": 6910,
-      "sha256": "4a2f2a0ceee65d00f8b56bed3f75b1ee63ca214d176caee3c5da92f3c2a9d14b"
+      "size": 7149,
+      "sha256": "6c0b9326f3bebc96b7a4b43196f16398fb32fe91f2252af08c9985f1e77069b7"
     },
     {
       "path": "book/exercises/17-other-domains.md",
@@ -1409,13 +1409,13 @@
     },
     {
       "path": "book/figures/explainers/ch16-library-selection-matrix.html",
-      "size": 61473,
-      "sha256": "d3bae3d74442e0bba045861446554cdba3846696dae4f56ecb4d0fcdcb8c9486"
+      "size": 61654,
+      "sha256": "b3cbbecb409d22c379e32ab58c047c3ce8e9a0cb4007d10d3ef984b72236a3b0"
     },
     {
       "path": "book/figures/explainers/ch16-library-selection-matrix.src.html",
-      "size": 8064,
-      "sha256": "cdaacba1e4314b2edca5134f4dc41643a47e3caa570ec3b140e030d2c75c8bdc"
+      "size": 8245,
+      "sha256": "b29f745e6f061d8039e3a7ae5dbffc570fabf47bf25433dff480276d78b0250f"
     },
     {
       "path": "book/figures/explainers/ch17-domain-map-diagram.svg",
@@ -3668,6 +3668,16 @@
       "sha256": "d3f796af177ecbaa1b3084162a3e89e80aa56d2728ac87bb08ae8e2da5315594"
     },
     {
+      "path": "data/simplehouse-run-time-2026-12/ci_simplehouse_times.csv",
+      "size": 1500,
+      "sha256": "62338c0999988c5584e12ad7b7e2484ef5d4719a16375c8830f62923bd338b81"
+    },
+    {
+      "path": "data/simplehouse-run-time-2026-12/provenance.md",
+      "size": 2407,
+      "sha256": "8a33ed38a59c41d2633713fbd87dd304153b9cf436ec575eecf246643dfe7580"
+    },
+    {
       "path": "data/solver-borrow/README.md",
       "size": 1743,
       "sha256": "dcee3037b9035d00c0ec91ae876bd5a26b298c05e0ad2fd7d6ef014c1a12087a"
@@ -4744,8 +4754,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 172340,
-      "sha256": "e96e14b37a98cb054804461a7072c9818816e3829b465c6674b18f2161a0c68b"
+      "size": 172922,
+      "sha256": "548506490d6dea2e718118aa840aeaa6b547cc8ba962a26b79264bab76b9e298"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4759,8 +4769,8 @@
     },
     {
       "path": "doc/reports/STATUS.md",
-      "size": 18157,
-      "sha256": "b15690610d415af10c53499fc773e307de513ab44cf84bbc1f0747cdbc5a638b"
+      "size": 18410,
+      "sha256": "c54aa9524af90a00e99ca94b4779048311d534e3aef88c101c2f62c9d75f9283"
     },
     {
       "path": "doc/reports/acceptance-fixes.md",
@@ -4989,8 +4999,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 145299,
-      "sha256": "74e7120d8387b9af126d2d9fc3084ebe81a6d5aec11d8756e8e3ad8e9c350510"
+      "size": 146109,
+      "sha256": "d61ea179515dcde2c6a33fe4ca59604c7bd0e4111e5db2077c56f93c1de8090d"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6838,6 +6848,16 @@
       "sha256": "fd0b57c82456495f2e2282b43337c33ab95939d304d44b4f5fc544cb2645d683"
     },
     {
+      "path": "doc/sessions/S191-simplehouse-run-time/slides.html",
+      "size": 3112,
+      "sha256": "92f5e665448642d7b0b88bab6278fad76ff7653e8505548a6e4843e4340bb04d"
+    },
+    {
+      "path": "doc/sessions/S191-simplehouse-run-time/\u89e3\u8aac\u66f8.md",
+      "size": 3964,
+      "sha256": "9e88e6f74a56710016614c7f279488e6276dad5c8a0559b1f56137abd35bda7d"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7208,9 +7228,14 @@
       "sha256": "113f8b5bf990fd832227e2e35a708fba14c978bdbf5f7164d581c38fda6dc7dc"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S191-simplehouse-run-time.md",
+      "size": 1624,
+      "sha256": "554cba4c07af80ae02ed3b9733340976661c20835292c3ddae7e21630fb04a26"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 17845,
-      "sha256": "42da4e76ea742d780a26f323d55cc27b95d17c99a900f83e10ccb7897562ca6c"
+      "size": 18246,
+      "sha256": "20ceb94f7be962884774094db121a1c3ae62c303293ec458f7970e75358de7dd"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -8193,6 +8218,11 @@
       "sha256": "c46073def128e071c211b8f9529b093d8494cd3eb1eada957a33eb07de361bc6"
     },
     {
+      "path": "log/work/2026-12-23-s191-simplehouse-run-time.md",
+      "size": 6389,
+      "sha256": "a8d485c227f733b4b7377402cafcf64eaeec5b98e4038e3951142e720cc7015b"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -8534,8 +8564,8 @@
     },
     {
       "path": "slides/chapters/16-library-comparison.html",
-      "size": 23539,
-      "sha256": "6d9e97d2468fea3cbc003acefe392d8bdbeb798aa4eab7a5c47f8b7a9ee71b43"
+      "size": 23426,
+      "sha256": "6a124fcb7d8498a0f2d6fd7aa439321e95b84195d2f16d0bb5c52921373f7b02"
     },
     {
       "path": "slides/chapters/17-other-domains.html",
@@ -8814,8 +8844,8 @@
     },
     {
       "path": "src/Modelica/external/README.md",
-      "size": 16899,
-      "sha256": "41de773592d31d1e00dafe39c0ddc6c6bb2d0e94d023cfbc84cad054c9b69b06"
+      "size": 17325,
+      "sha256": "15815a04301d05df1726422d097b2438de40bbf48a6868618c841039a1e49ebd"
     },
     {
       "path": "src/Modelica/external/buildings-simplehouse.mos",
@@ -9314,8 +9344,8 @@
     },
     {
       "path": "src/Python/figures/fig_catalog_matrix.py",
-      "size": 22406,
-      "sha256": "91117f7de2a82178d461c8da00de6356ac76b3325e919114d438f036b3a0d004"
+      "size": 23860,
+      "sha256": "98bd15aacb9d7ffd7b9afbdd95814562ac2de2ec32a1cb024f7fc7a04c1ec0e0"
     },
     {
       "path": "src/Python/figures/fig_controls_step.py",
@@ -10064,8 +10094,8 @@
     },
     {
       "path": "src/marimo/ch16_library_selection_matrix.py",
-      "size": 10039,
-      "sha256": "dc00213dda8da36971e34b848c5b1fc6067d6c22ba91b815c65413719179dfff"
+      "size": 10238,
+      "sha256": "7b2f67f8a19947f5f6942688e251843d93d746c7c7f30d7046ca9897c3fc0a02"
     },
     {
       "path": "src/marimo/ch17_domain_map.py",
@@ -10409,8 +10439,8 @@
     },
     {
       "path": "tests/test_chapter_exercises_b.py",
-      "size": 29805,
-      "sha256": "a6db5835f99ae9320a4f31dc8cbb1468d166836a99f044a8a2ffba5960f4645a"
+      "size": 29993,
+      "sha256": "01a7f7809d1331a98a4869a4456f55680856ff6c7424b22b878e0d0c6495d37b"
     },
     {
       "path": "tests/test_chapter_exercises_c.py",
@@ -10748,6 +10778,11 @@
       "sha256": "82628fd358515f901ff2f301b3d066bd030cc57458c9819de976a196959ba042"
     },
     {
+      "path": "tests/test_simplehouse_run_time.py",
+      "size": 8029,
+      "sha256": "26d3404cfe3a1af71ffe18d15feff4827d941ff0d08c0f069b6f4b646dea6d62"
+    },
+    {
       "path": "tests/test_site_build.py",
       "size": 20028,
       "sha256": "c4dc445eb1cd58acb8a4a4a88cb263688f40864847d204ffd646d3add5487cc7"
@@ -10854,8 +10889,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3654,
-      "sha256": "3837534e713ed7bcc7027d6dbc860dd6d2df7bf7e7be4e1476125d57238cdce4"
+      "size": 3690,
+      "sha256": "5d1dd6af72ef4d4c4a8c266350e12f9289ea06293d0e56c4946e1c61acc70e8b"
     }
   ]
 }
