@@ -1,9 +1,16 @@
 {
   "date": "2026-12-23",
   "session": "S189",
-  "file": "ci_omc_simulate_options.csv",
-  "source": "GitHub Actions run 48304977822, job openmodelica, the simulationOptions lines of RC, SpringMass and HeatCapacity",
-  "command": "gh run view 48304977822 --log (read once; the three lines were copied by hand, not parsed)",
-  "check": "tests/test_chapter_fixes_2026_12.py compares the file with the chapter text and with src/Modelica/verify.mos (no override of method, tolerance or intervals)",
-  "not_run": "omc was not run for this file"
+  "files": {
+    "ci_omc_simulate_options.csv": {
+      "source": "GitHub Actions run 48304977822, job openmodelica, the simulationOptions lines of RC, SpringMass and HeatCapacity",
+      "command": "gh run view 48304977822 --log (read once; the three lines were copied by hand, not parsed)"
+    },
+    "ci_rust_job_tests.csv": {
+      "source": "GitHub Actions run 51244138043 (main 0e1cb67), job rust (id 158287463918), the `test result` lines of the two fmi-feedthrough steps",
+      "command": "gh run view 51244138043 --job 158287463918 --log (read once; the four result lines were copied by hand, not parsed)"
+    }
+  },
+  "check": "tests/test_chapter_fixes_2026_12.py compares the files with the chapter texts, with src/Modelica/verify.mos and with the #[test] / #[ignore] in src/Rust/fmi-feedthrough/tests",
+  "not_run": "omc and cargo were not run for these files"
 }

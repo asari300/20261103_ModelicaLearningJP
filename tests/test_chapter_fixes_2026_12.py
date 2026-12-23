@@ -7,7 +7,7 @@
 - 3: 11 章の表の「14.62（09 章）」の行は 14.6223 kg/s の値（Re 372354、611.8 kW）。14.62 なら Re 372295、611.7 kW
 - 4: 16 章 `STATUS.md:14` は 16 行、「記録のある t_run は 12 s だけ」は README に 2.9 s・10.2 s の記録がある（条件が違うので並べない）
 - 5: 20 章「残る 9 個は既定の false」。maxOutputDerivativeOrder は整数で既定 0、false は 8 個
-- 6: 23 章「手元の cargo は未実行」。手元で 7 件成功・1 件 ignore（実 FMU の試験は未実行のまま）
+- 6: 23 章「手元の cargo は未実行」「後始末の 4 件は CI の記録が無い」。手元で 7 件成功・1 件 ignore（実 FMU の試験は手元では未実行）。CI の rust ジョブ run 51244138043 のログに fmi_shutdown.rs の 4 件成功がある
 - 7: 31 章「decode_dpt9 は弾かない」。同じ章の 38 行もコードも弾く
 - 8: 33 章「G が 1 % ずれた残差は雑音の 0.6 倍」。残差 99 kJ = 雑音の実現値 -93 kJ + ずれの動き 192 kJ（雑音の 1.1 倍）
 - 9: 演習 20 のヒントの「原理の節」は、実際は節「FMI 2 と FMI 3 の違い」
@@ -223,6 +223,31 @@ class CargoRunOnThisMachine(T):
                     'book/figures/explainers/ch23-rust-ownership-order.html'):
             self.assertNotIn('手元ではコンパイルもしていない', text(ROOT / rel), rel)
         self.assertNotIn('手元では cargo を動かしていない', text(ROOT / 'book/exercises/23-rust.md'))
+
+    def test_ci_runs_fmi_shutdown_and_the_copied_log_lines_match_the_sources_and_the_chapter(self):
+        rows = list(csv.DictReader(text(DATA / 'ci_rust_job_tests.csv').splitlines()))
+        mock = {r['test_binary']: (int(r['passed']), int(r['ignored'])) for r in rows if 'モック' in r['ci_step']}
+        self.assertEqual(mock, {'tests/fmi_reference.rs': (2, 1), 'tests/fmi_shutdown.rs': (4, 0), 'tests/nan_output.rs': (1, 0)})
+        for name, (passed, ignored) in mock.items():   # CI のログの件数 = ソースの #[test] の数
+            src = text(ROOT / 'src/Rust/fmi-feedthrough' / name)
+            self.assertEqual(len(re.findall(r'#\[test\]', src)), passed + ignored, name)
+        self.assertEqual(sum(p for p, _ in mock.values()), 7)
+        self.assertTrue(all(r['run'] == '51244138043' for r in rows))
+        ch = chapter(23)
+        self.assertIn('51244138043', ch)
+        row = next(l for l in ch.splitlines() if 'fmi_shutdown.rs' in l and l.startswith('|'))
+        self.assertIn('CI', row)
+        self.assertIn('51244138043', row)
+        mock3 = next(l for l in ch.splitlines() if l.startswith('| モック FMU の試験 3 件'))   # fmi_reference 2 + nan_output 1
+        self.assertEqual(mock['tests/fmi_reference.rs'][0] + mock['tests/nan_output.rs'][0], 3)
+        self.assertIn('51244138043', mock3)
+
+    def test_no_copy_says_that_ci_has_no_record_of_the_shutdown_tests(self):
+        for rel in ('book/chapters/23-rust.md', 'book/exercises/23-rust.md', 'src/marimo/ch23_rust_fmi_order.py',
+                    'book/figures/explainers/ch23-rust-ownership-order.src.html',
+                    'book/figures/explainers/ch23-rust-ownership-order.html'):
+            self.assertNotIn('CI の記録は無い', text(ROOT / rel), rel)
+            self.assertNotIn('試験は CI で未実行', text(ROOT / rel), rel)
 
 
 class DecodeDpt9(T):

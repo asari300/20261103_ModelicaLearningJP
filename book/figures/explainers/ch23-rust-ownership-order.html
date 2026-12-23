@@ -461,7 +461,7 @@ h2 { letter-spacing: 0; }
       <thead><tr><th>内容</th><th>区分</th></tr></thead>
       <tbody>
         <tr><td>行と数の読み取り、図</td><td>実行した（手元、Python の標準ライブラリ）</td></tr>
-        <tr><td>後始末のモック試験 4 件（<code>fmi_shutdown.rs</code>）</td><td>実行した（手元、2026-12-23）。CI の記録は無い</td></tr>
+        <tr><td>後始末のモック試験 4 件（<code>fmi_shutdown.rs</code>）</td><td>CI（<code>rust</code> ジョブ、run 51244138043）と手元（2026-12-23）で実行</td></tr>
         <tr><td>モック FMU の試験 3 件、実 FMU の試験 1 件（<code>t=1 output=2</code>）</td><td>CI で実行（<code>rust</code> ジョブ、run 46887221268。値は S009 の手元の記録）</td></tr>
         <tr><td>手元の実 FMU の試験、実行時の順序の試験、他 ABI、実機</td><td>未実行</td></tr>
       </tbody>

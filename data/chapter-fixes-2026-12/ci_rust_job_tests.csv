@@ -1,0 +1,5 @@
+test_binary,passed,failed,ignored,ci_step,run,job
+tests/fmi_reference.rs,2,0,1,"fmi-feedthrough の試験（モック）",51244138043,rust
+tests/fmi_shutdown.rs,4,0,0,"fmi-feedthrough の試験（モック）",51244138043,rust
+tests/nan_output.rs,1,0,0,"fmi-feedthrough の試験（モック）",51244138043,rust
+tests/fmi_reference.rs,1,0,0,"fmi-feedthrough の実 FMU の試験（t=1 output=2）",51244138043,rust

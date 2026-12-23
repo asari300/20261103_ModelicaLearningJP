@@ -86,10 +86,10 @@
 </tr>
 </tbody>
 </table>
-</section><section class="slide" id="slide-4" aria-label="数値例"><h2>数値例</h2><p>記録のある <code>t_run</code> は 3 件で、モデル・期間・機械が違うので混ぜない。この節は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s（CI、run 42466555449、S025。<code>doc/reports/STATUS.md:16</code>）を使う。内訳はコンパイル 3.4 s、積分 0.12 s（<code>src/Modelica/external/README.md:30</code>）。ほかは同 README の IBPSA（配管、1000 s）が 2.9 s、AixLib（1 部屋、1 年）が 10.2 s（手元）。</p>
+</section><section class="slide" id="slide-4" aria-label="数値例"><h2>数値例</h2><p><code>t_run</code> の記録は 3 件で、条件が違うので混ぜない。この節は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s（CI、run 42466555449、<code>doc/reports/STATUS.md:16</code>）を使う。内訳はコンパイル 3.4 s、積分 0.12 s（<code>src/Modelica/external/README.md:30</code>）。ほかは同 README の IBPSA（配管 1000 s）が 2.9 s、AixLib（1 部屋、1 年）が 10.2 s（手元）。</p>
 <p><strong>前向き。</strong> パラメータを 50 通り振る。<code>50 × 12 s = 600 s</code>、10 分である。</p>
 <p><strong>逆算。</strong> 予算を 1 時間（3600 s）とする。<code>floor(3600 / 12) = 300</code> で、300 回まで回せる。</p>
-<p><strong>妥当性。</strong> 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。CI の <code>buildings</code> ジョブ全体は 58 秒（run 44458511976、<code>doc/plan/rebuild.md:28</code>）で、<code>t_run</code> と別の量なので混ぜない。<code>t_run</code> を使える候補は 15 件中 1 件だけで、残りは試しに 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、<code>t_run</code> は CI の記録からの転記である。</p>
+<p><strong>妥当性。</strong> 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。この見積もりは毎回全体をやり直す場合の目安である。CI の <code>buildings</code> ジョブ全体は 58 秒（run 44458511976、<code>doc/plan/rebuild.md:28</code>）で、<code>t_run</code> に使わない。<code>t_run</code> を使える候補は 15 件中 1 件だけで、残りは 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、<code>t_run</code> は CI の記録からの転記である。</p>
 </section><section class="slide" id="slide-5" aria-label="比較表 1: 建物・プラント・冷凍の 6 件"><h2>比較表 1: 建物・プラント・冷凍の 6 件</h2><p>次の表は <code>src/Python/figures/fig_catalog_matrix.py</code> が <code>catalog/libraries.json</code> から作り、<code>scripts/build_catalog.py</code> の出力（<code>catalog/libraries.md</code>・<code>catalog/compatibility.md</code>）と名前・件数・各欄が一致することを確かめている。</p>
 <table>
 <thead>

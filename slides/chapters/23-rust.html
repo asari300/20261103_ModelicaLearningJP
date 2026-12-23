@@ -73,7 +73,7 @@
 cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 </code></pre>
-<p>1 本目は <code>data/rust-fmi-order/</code> に CSV と図を作り、cargo は呼ばない。2 本目はモック試験で、手元で実行した（cargo 1.99.1、2026-12-23、7 件成功・1 件 ignore）。3 本目は <code>python3 scripts/fetch_reference_fmu.py</code> で参照 FMU を取得してから動かす実 FMU の試験で、未実行。</p>
+<p>1 本目は <code>data/rust-fmi-order/</code> に CSV と図を作り、cargo は呼ばない。2 本目はモック試験で、手元で実行した（cargo 1.99.1、2026-12-23、7 件成功・1 件 ignore）。3 本目は <code>python3 scripts/fetch_reference_fmu.py</code> で参照 FMU を取得して動かす実 FMU の試験で、手元では未実行（CI では実行）。</p>
 </section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/rust-fmi-order/ownership_order.svg" alt="fmi2-feedthrough.rs の 14 の出来事と、Library と Instance の寿命の棒" /></p>
 <p>縦はソースの順、右の 2 本の棒が <code>Library</code> と <code>Instance</code> の寿命である。内側の <code>Instance</code> が先（1）、<code>Library</code> が後（2）に閉じる。</p>
 <table>
@@ -92,13 +92,13 @@ REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --m
 </tr>
 <tr>
 <td>モック FMU の試験 3 件</td>
-<td>CI と手元（2026-12-23）で実行</td>
-<td>run 46887221268 の <code>rust</code> ジョブ</td>
+<td>CI と手元で実行</td>
+<td>run 46887221268・51244138043</td>
 </tr>
 <tr>
 <td>後始末のモック試験 4 件（<code>fmi_shutdown.rs</code>）</td>
-<td>実行した（手元、2026-12-23）</td>
-<td>4 件成功。CI の記録は無い</td>
+<td>CI と手元で実行</td>
+<td>run 51244138043、手元 2026-12-23</td>
 </tr>
 <tr>
 <td>公式 Feedthrough の実 FMU の試験 1 件</td>
@@ -122,7 +122,7 @@ REFERENCE_FMU_DIR=&quot;$PWD/data/cache/fmi-ssp/feedthrough&quot; cargo test --m
 </section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>壊す順は作る順の逆で、Rust は宣言の逆順に <code>Drop</code> を呼ぶ。</li>
 <li>FMI の関数 9 個と <code>unsafe</code> ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。</li>
-<li>Rust は CI の記録と手元のモック試験 7 件（実 FMU は未実行）。</li>
+<li>Rust の試験は CI と手元で 7 件成功（実 FMU は手元で未実行）。</li>
 </ul>
 <p>次は <a href="24-ssp.html">24 SSPの構造</a>。組込みは <a href="29-modbus.html">29 Modbus のレジスタ</a>。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>

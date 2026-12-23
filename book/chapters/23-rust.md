@@ -70,7 +70,7 @@ cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 ```
 
-1 本目は `data/rust-fmi-order/` に CSV と図を作り、cargo は呼ばない。2 本目はモック試験で、手元で実行した（cargo 1.99.1、2026-12-23、7 件成功・1 件 ignore）。3 本目は `python3 scripts/fetch_reference_fmu.py` で参照 FMU を取得してから動かす実 FMU の試験で、未実行。
+1 本目は `data/rust-fmi-order/` に CSV と図を作り、cargo は呼ばない。2 本目はモック試験で、手元で実行した（cargo 1.99.1、2026-12-23、7 件成功・1 件 ignore）。3 本目は `python3 scripts/fetch_reference_fmu.py` で参照 FMU を取得して動かす実 FMU の試験で、手元では未実行（CI では実行）。
 
 ## 期待結果と図の読み方
 
@@ -81,8 +81,8 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 | 内容 | 区分 | 根拠 |
 | --- | --- | --- |
 | 図と、行・数の読み取り | 実行した（手元、Python の標準ライブラリ） | 図のモジュール（S085） |
-| モック FMU の試験 3 件 | CI と手元（2026-12-23）で実行 | run 46887221268 の `rust` ジョブ |
-| 後始末のモック試験 4 件（`fmi_shutdown.rs`） | 実行した（手元、2026-12-23） | 4 件成功。CI の記録は無い |
+| モック FMU の試験 3 件 | CI と手元で実行 | run 46887221268・51244138043 |
+| 後始末のモック試験 4 件（`fmi_shutdown.rs`） | CI と手元で実行 | run 51244138043、手元 2026-12-23 |
 | 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は S009 の手元の記録で、ログには出ない |
 | 手元の実 FMU の試験、実行時の順序の試験、他 ABI、実機 | 未実行 | 動かしていない |
 
@@ -102,7 +102,7 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 
 - 壊す順は作る順の逆で、Rust は宣言の逆順に `Drop` を呼ぶ。
 - FMI の関数 9 個と `unsafe` ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。
-- Rust は CI の記録と手元のモック試験 7 件（実 FMU は未実行）。
+- Rust の試験は CI と手元で 7 件成功（実 FMU は手元で未実行）。
 
 次は [24 SSPの構造](24-ssp.md)。組込みは [29 Modbus のレジスタ](29-modbus.md)。
 

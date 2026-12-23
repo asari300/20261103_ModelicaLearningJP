@@ -137,6 +137,7 @@ STALE = {
     'は 12 s の 1 件だけで': 'chapters/16（記録のある t_run は 3 件）',
     '16 章の SimpleHouse の 12 s だけ': 'chapters/16（記録のある t_run は 3 件）',
     '手元ではコンパイルもしていない': 'chapters/23（手元の cargo でモック試験 7 件が通った）',
+    'CI の記録は無い': 'chapters/23（fmi_shutdown.rs の 4 件は CI の rust ジョブ run 51244138043 で成功）',
     '倍で**見つからない**': 'chapters/33（1 % のずれの動きは雑音の 1.1 倍）',
 }
 
