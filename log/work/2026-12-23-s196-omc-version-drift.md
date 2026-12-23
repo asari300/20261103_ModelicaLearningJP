@@ -42,7 +42,7 @@
 - 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金などの語）: 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 - 既存の `book/`・`src/marimo/`・既存の `data/`・`catalog/`・`.github/`・`.claude/` は変えていない（`git diff main --stat` の変更は索引・上流の候補・`validation_groups.json` だけ）。
 - 1.27.2 の記録そのものの誤り: 見つからなかった。
-- CI: 【親が記入】
+- CI: S196 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
