@@ -1,0 +1,9 @@
+{
+  "python": "3.14.7",
+  "date": "2026-12-23",
+  "session": "S184",
+  "file": "mh_ess_seeds.csv",
+  "command": "for seed in 142..151: bayes.SEED = seed; bayes.proposal_study()  (src/Python/optimization/bayes.py, 10000 steps, burn 1000, isotropic 0.02 / 0.1 / 0.4 / 1.5 and the tuned proposal, window 3600 s)",
+  "check": "tests/test_page_fixes_2026_12b.py recomputes seeds 142 and 146 and reads the summary from the CSV",
+  "timing": "about 1.6 s per seed; wall times are not stored"
+}

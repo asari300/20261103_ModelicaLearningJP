@@ -17,7 +17,7 @@
 
 ## この教材の実行
 
-別に何も入れず、手元の omc 1.27.2 に同梱の Ipopt で動かしました（実行した、2026-12-16）。ログに出る版は Ipopt 3.14.19、線形ソルバーは MUMPS 5.8.1 です。手順は 3 つです。
+別に何も入れず、手元の omc 1.27.2 に同梱の Ipopt で動かしました。ログに出る版は Ipopt 3.14.19、線形ソルバーは MUMPS 5.8.1 です。手順は 3 つです。
 
 ```text
 setCommandLineOptions("-g=Optimica");        // loadFile の前。旗なしでは optimization クラスを読めない
@@ -49,7 +49,7 @@ buildModel(OptimalControl.BatchReactorMayer, method="optimization", stopTime=1, 
 
 ## 結果: 注釈の形は、自作の解と一致した
 
-注釈の形（`isMayer`・`isLagrange`）は、目的関数の値が入り、`q` や `u` が動きました。確かめるために、同じ離散化（暗黙 Euler、区間の右端の入力）の問題を、標準ライブラリだけの Python で解きました。反応器は射影勾配法、部屋は加速つき射影勾配法（FISTA の流儀）です。
+注釈の形（`isMayer`・`isLagrange`）は、目的関数の値が入り、`q` や `u` が動きました。同じ離散化（暗黙 Euler、区間の右端の入力）の問題を、標準ライブラリだけの Python で解きました。反応器は射影勾配法、部屋は加速つき射影勾配法（FISTA の流儀）です。
 
 | 比較の対象 | 値 |
 | --- | --- |
@@ -65,7 +65,7 @@ buildModel(OptimalControl.BatchReactorMayer, method="optimization", stopTime=1, 
 
 ![部屋の暖房 q。omc の optimize（optimizerNP=1）と、同じ問題を Python で解いた結果が重なる](../../../data/optimization-om/optimize_room_q.svg)
 
-`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違うからです。区間を 4 倍にすると、np=1 の部屋は 14.32 から 14.63 へ動き、np=3 は 14.732 のままで、連続の値に近いのは np=3 です。反応器は、`u` が最後の区間で上限 5 に届きます。
+`optimizerNP=3` にすると、値が変わります（反応器 0.5735、部屋 14.7323）。離散化の次数が違うからです。区間を 4 倍にすると、np=1 の部屋は 14.32 から 14.63 へ動き、np=3 は 14.732 のままです。np=1 は np=3 の値へ近づく向きで、連続の真の値は解析で求めていません。反応器は、`u` が最後の区間で上限 5 に届きます。
 
 ## L1-9 との関係
 

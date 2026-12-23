@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S184 ページの食い違いの 2 回目のまとめ直し — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S184 ページの食い違いの 2 回目のまとめ直し">
+
+<section class="slide" id="S01">
+  <span class="tag">S184 · 2026-12-23</span>
+  <h1>問いの監査が見つけたページの食い違いを直した</h1>
+  <p class="lead">9 件を、先に失敗する試験で再現してから直した。</p>
+  <div class="big">再現できなかった数字は、<b>条件を書いた</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">数字</span>
+  <h1>丸めと条件の抜け</h1>
+  <table>
+    <tr><th>ページ</th><th>前</th><th>後</th></tr>
+    <tr><td>L2-13</td><td>d の差は 252 W</td><td>窓 6 点の 24 点目の 30 通りの最大で 254 W。窓 12 点は 223 W と 108 W</td></tr>
+    <tr><td>L1-3・L2-1・L2-5</td><td>σ = 0.115</td><td>σ = 0.1155（0.2/√3）。0.115 だと 187.0 % と 88.0 %</td></tr>
+    <tr><td>L1-5</td><td>丸め誤差の見積もり 5e-7 K²</td><td>揺れ 3e-15 を 2h で割った 1.6e-5 K²。実測 1.9e-5 K²</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">言い切り</span>
+  <h1>1 回の結果を一般にしていた所</h1>
+  <ul>
+    <li>L2-5: 有効標本数の表は種 142 の 1 本。10 本では ln G が 82〜397</li>
+    <li>L3-9: 世代ごとの置き換えは、評価 60 回では種の数で順が入れ替わる</li>
+    <li>L3-4: 連続の値に近いのは np=3 とは言い切れない（真の値は解析で未確認）</li>
+    <li>L3-10: LPSolve の範囲に L2-12 の二次計画は入るとは書かれていない</li>
+    <li>L1-12: SciPy の許容は L3-15 が実行している</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">波及</span>
+  <h1>問い・試験・ノート</h1>
+  <ul>
+    <li>L2-13-3 と L3-9 の答を新しい本文に合わせた。FACT は落ちなかった</li>
+    <li>ノートに写っていた言い方は無く、STALE の表に 6 件を足した</li>
+    <li>ソルバーの問いの「バージョン」3 か所を「版」に戻した</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

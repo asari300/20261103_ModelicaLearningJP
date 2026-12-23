@@ -668,6 +668,7 @@ class SolverExercisesL3(unittest.TestCase):
         self.assertTrue(26 <= len(self.problems) <= 34, len(self.problems))
         self.assertTrue(all(per_kind[k] >= 5 for k in KINDS), per_kind)   # S176 は 4 に下げていた（解釈が 4 問）。S179 で 5 に戻した
         self.assertEqual(len(re.findall(r'^### 問 L3-', self.text, re.M)), len(self.problems), '見出しの数と解析した問いの数が違う')
+        self.assertNotIn('バージョン', self.text)                          # 表記: このリポジトリのページ・用語集は「版」（S184。最適化の L3 の試験と同じ）
 
     def test_answer_numbers_are_recomputed(self):
         verified, bad = 0, []
