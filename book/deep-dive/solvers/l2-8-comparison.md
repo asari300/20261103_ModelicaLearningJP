@@ -63,7 +63,7 @@
 
 ## 同じ方法の名前
 
-OpenModelica の `-s` は、BDF の `dassl`・`ida`・`cvode`、汎用の RK の `gbode`、`euler`、`rungekutta` などを選びます [323]。ツールをまたぐと、同じ BDF が DASSL・CVODE・`ode15s`・`BDF` の名前で現れます。名前が同じでも、実装が同じとは文書から言えません。許容誤差の既定も、OpenModelica が 1e-6、Modelon が 1e-4、MapleSim が 1e-5 と違います（L3-2）。`dassl` について、手引きは DASPK2.0 を C に変換したものと書き [323]、1.27.2 のソースは DDASKR を呼びます [362]。両者の関係は【未確認】です。FMU の中の方法は、OpenModelica の CS の FMU が Euler か CVODE で、ME の FMU は取り込む側（FMPy の `CVode` と `Euler`）が決めます（L3-5、L3-6）。
+OpenModelica の `-s` は、BDF の `dassl`・`ida`・`cvode`、汎用の RK の `gbode`、`euler`、`rungekutta` などを選びます [323]。ツールをまたぐと、同じ BDF が DASSL・CVODE・`ode15s`・`BDF` の名前で現れます。名前が同じでも、実装が同じとは文書から言えません。許容誤差の既定も、OpenModelica が 1e-6、Modelon が 1e-4、MapleSim が 1e-5 と違います（L3-2）。`dassl` について、手引きは DASPK2.0 を C に変換したものと書き [323]、1.27.2 のソースは DDASKR を呼びます [362]。両者の関係は L3-3 にあります（DDASKR は DASPK の変種で、版の対応は【未確認】）。FMU の中の方法は、OpenModelica の CS の FMU が Euler か CVODE で、ME の FMU は取り込む側（FMPy の `CVode` と `Euler`）が決めます（L3-5、L3-6）。
 
 | 方法 | OpenModelica の `-s` | Rumoca | FMU の中・取り込み側 | ほかのツール | ライブラリ |
 | --- | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ RC、固有値が -1 と -1000 の剛い系、切替のあるモデルを、方�
 | 自作の RK4、イベントの処理なし | 自作の積分器（Python）＋ ME の FMU | 刻み 10 s | — | — | 0 / 127 | solver-borrow/events_borrow.csv |
 | 自作の RK4、刻みの終わりで事象指標を見る | 自作の積分器（Python）＋ ME の FMU | 刻み 1 s | — | — | 127 / 127 | solver-borrow/events_borrow.csv |
 
-読み取れることを、順位をつけずに書きます。RC では、同じ `tolerance` 1e-6 の指定でも、最大誤差が 2.719e-06（dassl）から 2.074e-07（gbode）まで、評価回数が 90 から 198 まで開きました。許容誤差を揃えても、結果と費用は揃いません。剛い系では、omc の固定刻みの euler と rungekutta が inf になり、自作の前進 Euler も刻み 0.0025 s で発散しました。刻みが安定の限界 2/1000 s を超えるためです。RoomControl では、切替の回数が合うものと合わないものがあります。omc の euler は 128 回、FMPy 0.3.26 の `CVode` は 68 回でした。後者は L3-9 が、イベントのあとに積分器を初期化し直すかどうかの違いと切り分けています。
+読み取れることを、順位をつけずに書きます。RC では、同じ `tolerance` 1e-6 の指定でも、最大誤差が 2.719e-06（dassl）から 2.074e-07（gbode）まで、評価回数が 90 から 198 まで開きました。許容誤差を揃えても、結果と費用は揃いません。剛い系では、omc の固定刻みの euler と rungekutta が inf になり、自作の前進 Euler も刻み 0.0025 s で発散しました。刻みが安定の限界 2/1000 s を超えるためです。RoomControl では、切替の回数が合うものと合わないものがあります。omc の euler は 128 回、FMPy 0.3.26 の `CVode` は 68 回でした。後者は L3-9 が、イベントのあとに積分器を初期化し直すかどうかの違いと切り分けています。omc の euler と rungekutta の評価回数（99212・491185）は、統計が状態イベントのたびに累計を足した値で、実際の積分は 757 回と 755 回です（L3-1）。
 
 ## 数値例（この教材で実行したもの）
 
@@ -210,4 +210,4 @@ python3 -m unittest tests/test_solver_summary.py
 - [474] [netlib: ode/ の目録](https://www.netlib.org/ode/)（確認日 2026-12-17。netlib の目録（DASKR））
 - [477] [Dymola: Analyzing numeric integration](https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-analyzing-numeric-integration.pdf)（確認日 2026-12-17。Dymola の例で DASSL が既定（一部））
 - [553] [Ngspice User’s Manual](https://ngspice.sourceforge.io/docs/ngspice-manual.pdf)（確認日 2026-12-17。ngspice の台形則（一部））
-- 【未確認】Radau IIA の DAE の扱い、Rosenbrock の類の ROS2 以外（自作なし）、`dassl` の元のコード（DASPK2.0 と DDASKR の関係）、BDF の高 index への収束。商用ツールは未実行。
+- 【未確認】Radau IIA の DAE の扱い、Rosenbrock の類の ROS2 以外（自作なし）、BDF の高 index への収束。商用ツールは未実行。

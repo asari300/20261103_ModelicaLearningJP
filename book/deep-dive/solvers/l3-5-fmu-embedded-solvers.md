@@ -16,13 +16,13 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 
 ## OpenModelica 1.27.2 が書き出す FMU
 
-教材の `ThermalPlant`（`C*der(T) = G*(TEnv - T) + Q`、C = 1000 J/K、G = 10 W/K、Q = 500 W、T0 = TEnv = 293.15 K。解析解あり）を、手元の omc で `buildModelFMU(..., fmuType="cs")` で書き出しました。
+教材の `ThermalPlant`（`C*der(T) = G*(TEnv - T) + Q`、C = 1000 J/K、G = 10 W/K、Q = 500 W、T0 = TEnv = 293.15 K。解析解あり）を、手元の omc の `buildModelFMU(..., fmuType="cs")` で書き出しました。
 
 - 既定は Forward Euler で、同梱の `fmi2DoStep` は `tNext` までを通信刻みの Euler 1 回で進めます（`fmu2_model_interface.c` の 2337〜2341 行 [372]）。
-- `--fmiFlags=s:cvode` で書き出すと CVODE です。`CVodeSetStopTime` で通信点に止め、可変刻みで通信点まで積分します。内部の状態は通信点をまたいで持ち越し、イベントの後だけ再初期化します（同梱の `cvode_solver_fmi_step`）。
+- `--fmiFlags=s:cvode` で書き出すと CVODE です。`CVodeSetStopTime` で通信点に止め、可変刻みで通信点まで積分します。内部の状態は通信点をまたいで持ち越し、再初期化はイベントの後だけです（同梱の `cvode_solver_fmi_step`）。
 - C 製の熱 FMU（`src/C/thermal-fmu/`）は、保持した入力に対する厳密な指数の更新を 1 回行い、積分器を持ちません（`thermal.c` の 23 行）。
 
-3 つの FMU と、許容誤差 1e-10 で書き出した CVODE 版を、FMPy 0.3.26 で 600 s 動かし、通信刻みごとに解析解との最大誤差（K）を測りました（`output_interval` が通信刻みです [377]）。
+3 つの FMU と許容誤差 1e-10 の CVODE 版を、FMPy 0.3.26 で 600 s 動かし、通信刻みごとに解析解との最大誤差（K）を測りました（`output_interval` が通信刻みです [377]）。
 
 | 通信刻み s | Euler（既定） | CVODE | CVODE（許容誤差 1e-10 で書き出し） | C 製（指数の更新） |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 
 - Euler は通信刻みに比例します（10 s で 0.9601 K、1 s で 0.09235 K）。この 2 点は CI の記録（0.96 K、0.0924 K、run 42459071712）と一致します。
 - CVODE は単調に下がりません。10 s の 5.793e-4 K は CI の記録（5.79e-4 K、run 42459651986）と一致しますが、3 s の 2.734e-4 K より 1 s の 5.306e-4 K が大きくなります。内部の刻みは許容誤差で決まり、通信刻みは止まる点を決めるだけだからと見られます（推定。内部の刻みの数は測っていません）。
-- C 製は、通信刻みに依らず最大 6.821e-13 K（丸め誤差）です。入力が一定の間は指数の更新が厳密だからで、入力が変わると保持による 1 次の誤差が入ります（[32 章](../../chapters/32-integration.md)）。
+- C 製は、この表のどの通信刻みでも最大 6.821e-13 K 以下で、刻みを小さくすると増えます（丸め誤差。推定）。入力が一定の間は更新が厳密だからで、入力が変わると保持による 1 次の誤差が入ります（[32 章](../../chapters/32-integration.md)）。
 
 ## CVODE の許容誤差（21 章の【未確認】）
 
@@ -56,7 +56,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 
 ## 能力フラグを読む
 
-`CoSimulation` 要素の属性を、FMI 2.0.5 の 4.3.1 の 9 個の能力フラグ [132] に沿って並べました。書かれない属性は、仕様の既定（boolean は false、unsignedInt は 0）です。
+`CoSimulation` 要素の属性を、FMI 2.0.5 の 4.3.1 の 9 個の能力フラグ [132] に沿って並べます。書かれない属性は仕様の既定（boolean は false、unsignedInt は 0）です。
 
 | 能力フラグ | Euler（既定） | CVODE | C 製 |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ CVODE の FMU を `euler` に替えると、Euler の FMU と同じ 0.9601 K に
 | `sundials_config.h` の `SUNDIALS_VERSION` | なし | 5.4.0 |
 | `binaries/linux64/` | `ThermalPlant.so` | `ThermalPlantCVODE.so`、`libsundials_cvode.so.5.4.0`、`libsundials_nvecserial.so.5.4.0`（と `.so.5`） |
 
-SUNDIALS のライセンスは BSD-3-Clause です（v7.9.0 と v5.4.0 の `LICENSE` の冒頭 [374]・[375]）。書き出した FMU の中に `LICENSE` や NOTICE のファイルは見つかりませんでした。OpenModelica 本体のライセンスが FMU の再配布にどう及ぶかは、調べていません（法的な判断ではありません）。
+SUNDIALS のライセンスは BSD-3-Clause です（v7.9.0 と v5.4.0 の `LICENSE` の冒頭 [374]・[375]）。書き出した FMU に `LICENSE` や NOTICE のファイルは見つかりませんでした。OpenModelica 本体のライセンスが FMU の再配布にどう及ぶかは、調べていません（法的判断ではない）。
 
 ## 数値例（この教材で実行したもの）
 

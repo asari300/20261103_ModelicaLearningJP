@@ -22,11 +22,10 @@ CI が使う v0.10.4（`rumoca` ジョブ）の `--solver` の値は、`auto`・
 
 ## 手元の実行で分かったこと
 
-v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 4 つの方法で解きました（2026-12-16、手元。CI ではありません）。表は解析解との最大誤差です（Decay・Stiff2 は無次元、RC は V、RoomControl は K）。出力間隔は Decay 0.1 s、RC・Stiff2 0.01 s、RoomControl 60 s で、L3-1 の omc（500 区間）と測る点が違います。
+v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 4 つの方法で解きました（2026-12-16、手元。CI ではない）。表は解析解との最大誤差です（Decay・Stiff2 は無次元、RC は V、RoomControl は K）。出力間隔は Decay 0.1 s、RC・Stiff2 0.01 s、RoomControl 60 s で、L3-1 の omc（500 区間）と測る点が違います。
 
-- `auto` は、4 モデルすべてで `bdf` とバイト単位で同じ出力でした。`rk-like` を選んだものはありません。
+- `auto` は、4 モデルすべてで `bdf` とバイト単位で同じ出力でした。
 - CI の Decay の最大誤差 1.94e-7 は、手元の `auto` と `bdf` の値と一致し、`rk-like` の 5.015e-07 とは違います。27 章の【未確認】（CI の Decay がどの方法だったか）は、BDF らしいと推定できます。
-- どちらが小さいかはモデル次第です。Decay は bdf、RC は rk-like が小さくなりました。
 
 | モデル | auto | bdf | rk-like | velimplicit |
 | --- | --- | --- | --- | --- |
@@ -52,7 +51,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 
 注釈の効き方は手引きと合いました。`experiment(Tolerance=1e-8)` は、直接の CLI の実行で出力を変えませんでした。手引きは `Tolerance` と `Interval` を scenario とブラウザの実行用と書きます [351]。`experiment(Solver="rk-like")` と `StopTime` は効きました（`--solver rk-like` と同じ出力、`--t-end` なしで t = 5 まで）。`support-status.md` の「直接の CLI は StopTime を無視する」は、この版の実行と合いません。同じ手引きの `cli.md` が「`StopTime` が既定」と書いており、文書の中で食い違っています [441]。
 
-`--dt` は出力間隔でした（ソース [931]）。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大誤差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました（原因は調べていません）。
+`--dt` は出力間隔でした（ソース [931]）。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大誤差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました。内部の刻みは 1 ms 固定で（既定 `step` 1.0e-3 [936]）、`--dt` は出力の時刻だけを選ぶので、0.001 では t = 0.001 が出力に入ります。後退 Euler の再計算は、最大誤差が `--dt` 0.1・0.01・0.001 で 0.000184・0.0009271・0.1323 となり、記録に一致しました（Rumoca は未実行）。
 
 | 出力間隔 `--dt` | 0.1 | 0.01 | 0.001 | 指定なし |
 | --- | --- | --- | --- | --- |
@@ -104,13 +103,10 @@ v0.11.0（2026-11-30）と v0.11.1（2026-12-09）は、ソースと文書を読
 - `SimSolverMode::FixedStep`（名前は `fixedstep`、1 ms の刻み、古典的な 4 次）が加わり、`DiffsolMethod` の列挙が消えました [448]。
 - `auto` が、BDF の初期の線形化ができないときに rk-like を選ぶ作りは、v0.11.1 にも残っています [449]。
 - v0.11.0 のノートには、NDF の誤差の次数の修正と、疎な LU 分解の再利用があります [447]。
-- `solvers.md` の本文は、v0.10.4 と v0.11.0・v0.11.1 で同じでした。
 
 この教材は、v0.10.4 に固定したままです。上の実行結果が v0.11.x でも同じかは【未確認】です。
 
 ## 数値例（この教材で実行したもの）
-
-表は、すべて手元の v0.10.4（2026-12-16）の実行です。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_rumoca.py --rumoca <v0.10.4 の実行体>   # SHA-256 を照合して実行
@@ -139,6 +135,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 - 確認日: 2026-12-16。Rumoca v0.10.4 の実行体は手元で実行（2026-12-16）。
 - [351] [Rumoca docs: Solvers and Accuracy（`solvers.md`）](https://raw.githubusercontent.com/CogniPilot/rumoca/main/docs/user-guide/src/simulation/solvers.md)（確認日 2026-12-16。選べる名前、許容誤差と注釈、`--dt`。v0.10.4・v0.11.0・v0.11.1 のタグと同じ本文）。
 - [931] [Rumoca v0.10.4: `cli.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca/src/cli.rs)（確認日 2026-12-23。484 行「Optional fixed output interval (dt). If omitted, runtime chooses automatically.」。本文を取得）。
+- [936] [Rumoca v0.10.4: `rumoca-solver-velimplicit/src/me_integrator.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-velimplicit/src/me_integrator.rs)（確認日 2026-12-23。「Fixed-step linearly implicit Euler」、`VelImplicitConfig` の既定は `step: 1.0e-3`・`jacobian_reuse: 200`（52・53 行）。本文を取得）。
 - [352] [Rumoca v0.10.4: `solver.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver/src/solver.rs)（確認日 2026-12-16。`SimOptions` の既定、`SimSolverMode`。本文を取得）。
 - [353] [Rumoca v0.10.4: `diffsol.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-sim/src/diffsol.rs)（確認日 2026-12-16。`select_auto_integrator`。本文を取得）。
 - [440] [Rumoca v0.10.4: `cli.md`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/tools/cli.md)（確認日 2026-12-16。`--solver`、`--dt`、`--t-end`。本文を取得）。

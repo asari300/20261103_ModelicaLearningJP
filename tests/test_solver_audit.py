@@ -69,9 +69,9 @@ class SwitchTimeDrift(unittest.TestCase):
 
     def test_the_pages_say_it_and_do_not_blame_the_reinitialisation(self):
         l36, l39 = page('l3-6-other-fmu-types.md'), page('l3-9-borrowing-solvers.md')
-        self.assertIn('遅れが切替ごとに約 1.09 s 積み上がり、127 回目で 137.6 s', l36)
+        self.assertIn('以後は切替 1 回ごとに約 1.09 s ずつ増え（126 回）、127 回目で 137.6 s', l36)   # S178: 言い方を直した（test_page_fixes_2026_12）
         self.assertNotIn('137.6 s でした。原因は FMPy', l36)
-        self.assertIn('CVode の 68 回と 106 回は、FMPy 0.3.26 の再初期化の欠如が原因です', l36)
+        self.assertIn('68 回は、FMPy 0.3.26 の再初期化の欠如が原因です', l36)
         self.assertIn('切替の遅れが積み上がり、最大の誤差は 137.6 s', l39)
 
 
