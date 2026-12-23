@@ -13,6 +13,7 @@ import unittest
 from opt_ex_common import ROOT, matches, parse, significant, tokens
 import opt_ex_l1
 import opt_ex_l2
+import opt_ex_l3
 
 EXDIR = ROOT / 'book/deep-dive/optimization/exercises'
 KINDS = {'手計算', '実行', '解釈', '誤り', '段'}
@@ -99,11 +100,93 @@ class OptimizationExercises(unittest.TestCase):
             self.assertEqual(int(row.group(1)), len(problems), name)
 
 
+L3_KINDS = {'手計算', '実行', '解釈', '選ぶ', '誤り', '段'}
+L3_PAGES = [f'L3-{n}' for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15)]
+
+
+class OptimizationExercisesL3(unittest.TestCase):
+    maxDiff = None
+
+    """L3（S180）。L1・L2 と同じ照合の関数（tokens・matches・parse）を使い、L1・L2 の検査は変えない。omc・外部のライブラリは呼ばない。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text, cls.problems, cls.answers = parse(EXDIR / 'l3.md')
+
+    def test_shape_and_counts(self):
+        self.assertTrue(self.text.startswith('# 確かめる問い L3（最適化・スイープ・同定の掘り下げ資料）'))
+        self.assertEqual(set(self.problems), set(self.answers), '問いと答えの ID が合わない')
+        per_kind = {k: 0 for k in L3_KINDS}
+        for pid, (kinds, body) in self.problems.items():
+            ks = set(kinds.split('・'))
+            self.assertTrue(ks and ks <= L3_KINDS, f'{pid}: 種類 {kinds}')
+            for k in ks:
+                per_kind[k] += 1
+            self.assertGreater(len(body.strip()), 40, pid)
+        for page in L3_PAGES:
+            ids = [p for p in self.problems if p.startswith(page + '-')]
+            self.assertTrue(2 <= len(ids) <= 3, f'{page}: 問いが {len(ids)} 個')
+            self.assertTrue(any('段' in self.problems[p][0].split('・') for p in ids), f'{page}: 「段」の問いが無い')
+        self.assertEqual(list(self.problems), sorted(self.problems, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]), '問いが ID の順でない')
+        self.assertTrue(26 <= len(self.problems) <= 34, len(self.problems))
+        self.assertTrue(all(per_kind[k] >= 4 for k in L3_KINDS), per_kind)
+        self.assertEqual(len(re.findall(r'^### 問 L3-', self.text, re.M)), len(self.problems))
+
+    def test_answer_numbers_are_recomputed(self):
+        bad, verified = [], 0
+        for pid, (kinds, body) in self.problems.items():
+            given = {t.lstrip('-') for t in tokens(body)}
+            ans = self.answers[pid]
+            got = [t for t in tokens(ans) if significant(t) and t.lstrip('-') not in given]
+            try:
+                values = opt_ex_l3.CHECKS[pid]() if pid in opt_ex_l3.CHECKS else []
+            except Exception as e:  # noqa: BLE001
+                bad.append(f'{pid}: CHECKS が落ちた {e!r}')
+                continue
+            for t in got:
+                if not any(matches(t, v) for v in values):
+                    bad.append(f'{pid}: 解答の数字 {t} に対応する計算が無い（CHECKS に足すか、問題文に書いて与える）')
+            for v in values:
+                if not any(matches(t, v) for t in tokens(ans)):
+                    bad.append(f'{pid}: 計算した値 {v!r} が解答に書かれていない')
+            verified += len(set(got))
+            if pid in opt_ex_l3.FACTS and not opt_ex_l3.FACTS[pid]():
+                bad.append(f'{pid}: FACT が成り立たない')
+        self.assertEqual('\n'.join(bad), '')
+        self.assertGreater(verified, 100)
+
+    def test_every_check_has_a_problem(self):
+        ids = set(self.problems)
+        self.assertTrue(set(opt_ex_l3.CHECKS) <= ids and set(opt_ex_l3.FACTS) <= ids, sorted((set(opt_ex_l3.CHECKS) | set(opt_ex_l3.FACTS)) - ids))
+
+    def test_run_problems_name_the_call_and_optional_ones_say_so(self):
+        self.assertIn('数値の出どころ', self.text)
+        for pid, (kinds, body) in self.problems.items():
+            if '実行' in kinds.split('・'):
+                calls = re.findall(r'\b([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)\(', body)
+                self.assertTrue(calls, f'{pid}: 実行の問いに関数の呼び方が無い')
+                for mod, fn in calls:
+                    if mod not in {'math', 'random', 'rng'}:
+                        self.assertTrue(hasattr(importlib.import_module(mod), fn), f'{pid}: {mod}.{fn} が無い')
+            if re.search(r'omc 1\.27\.2|FMPy 0\.3\.26|SALib 1\.6\.0', body) and '（任意）' in body:
+                self.assertNotIn('実行', kinds.split('・'), f'{pid}: ツールが要る問いを必須の実行にしない')
+
+    def test_listed_page_links_exist(self):
+        for target in re.findall(r'\]\((\.\./l[123]-[^)#]+\.md)', self.text):
+            self.assertTrue((EXDIR / target).resolve().is_file(), target)
+
+    def test_entry_lists_the_file_with_the_count(self):
+        index = (ROOT / 'book/deep-dive/optimization/index.md').read_text(encoding='utf-8')
+        row = re.search(r'\[(?:[^\]]*)\]\(exercises/l3\.md\)[^|]*\|[^|]*\| (\d+) \|', index)
+        self.assertTrue(row, '入口に l3.md の行が無い')
+        self.assertEqual(int(row.group(1)), len(self.problems))
+
+
 if __name__ == '__main__':
     if '--dump' in sys.argv:
-        for pid in sorted(CHECKS, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]):
+        for pid in sorted({**CHECKS, **opt_ex_l3.CHECKS}, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]):
             try:
-                print(pid, [float(f'{v:.5g}') for v in CHECKS[pid]()])
+                print(pid, [float(f'{v:.5g}') for v in {**CHECKS, **opt_ex_l3.CHECKS}[pid]()])
             except Exception as e:  # noqa: BLE001
                 print(pid, 'ERROR', repr(e))
     else:
