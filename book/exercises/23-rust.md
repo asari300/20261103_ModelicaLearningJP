@@ -53,7 +53,7 @@
 
 ### 解答と評価基準
 
-1. `dlopen`、`fmi2Instantiate`、`fmi2SetupExperiment`、`fmi2DoStep`、`fmi2Terminate`、`fmi2FreeInstance`、`dlclose`。`dlclose` 以外はどれも `Library` の寿命の内側で、`fmi2FreeInstance` は `Library` が閉じる前に呼ぶ。評価基準: FMU の関数は共有ライブラリの中にあるので、`dlclose` が最後だと述べている。
+1. `dlopen`、`fmi2Instantiate`、`fmi2SetupExperiment`、`fmi2DoStep`、`fmi2Terminate`、`fmi2FreeInstance`、`dlclose`。`Library` の寿命の内側にあるのは、間の 5 つ（`fmi2Instantiate` から `fmi2FreeInstance` まで）。`dlopen` は `Library` を作る前（24 行）、`dlclose` は `Library` を破棄する `Drop` の中で、`fmi2FreeInstance` は `Library` が閉じる前に呼ぶ。評価基準: FMU の関数は共有ライブラリの中にあるので、`dlclose` が最後だと述べている。
 2. (a) `Instance` の `Drop`（19 行）。明示の `drop(instance)` は 53 行。(b) GUID は 41 行、値の参照は 47 行（入力 7）と 49 行（出力 8）に直書き。別の FMU では `fmi2Instantiate failed` で戻るか、読む変数が違う。評価基準: Python は XML から読み、Rust は読まないので汎用の読み込みではないと述べている。
 3. (a) どれも呼ばれない。`Library` を作る前に戻る。(b) `fmi2Terminate` は呼ばれず、`fmi2FreeInstance`、`dlclose` の順に呼ばれる（試験は free の印のファイルで確かめ、メッセージは `setup: FMI status 3`）。(c) `fmi2Terminate`（50 行）、`fmi2FreeInstance`、`dlclose` の順（status は成功なので、戻る前に terminate を呼ぶ。試験は CI で未実行）。(d) `fmi2Terminate`、`fmi2FreeInstance`、`dlclose` の順（`fmi2-feedthrough.rs:51` と 53 行）。評価基準: 8 か所の戻る場所で片付けが同じ順であることと、`terminate` は status が成功のときだけ（`fmi2Fatal` の後は free も飛ばす）であることを述べている。
 4. (a) 9 個。実験のブロックの中は 7 個（`fmi2SetupExperiment`、`fmi2EnterInitializationMode`、`fmi2ExitInitializationMode`、`fmi2SetReal`、`fmi2DoStep`、`fmi2GetReal`、`fmi2Terminate`）。残る 2 個のうち `fmi2Instantiate` は 41 行の別のブロック、`fmi2FreeInstance` は `Drop` の中。(b) 7 個。libdl は 4 個（`dlopen`・`dlsym`・`dlclose`・`dlerror`）。(c) 8 か所。`Drop` の中は 2 か所。評価基準: 数を図のモジュールの出力と同じ値で答えている。

@@ -64,6 +64,6 @@ python3 src/Python/figures/fig_heat_pump_cop.py --output /var/tmp/heat-pump-cold
 2. `COP_sys = 6/(2 + 0.5) = 2.4`、全体の電力は 2.5 kW。補機を含めない 3 より 20% 下がる。
 3. 室内 294.15 K、外気 278.15 K、リフト 16 K。暖房のカルノー COP は `294.15/16 = 18.38`、冷房は 17.38。3 はその 16.32%。外気 -5 °C ではリフトが 26 K に広がり、カルノー COP は 11.31、3 はその 26.52%。`cop_cases.csv` の最初の行（温度差 0 K）が 26 K、11.31、26.52 になる。評価基準: 温度を K で書き、リフトが大きいほど COP が下がる向きを述べている。
 4. (a) T_h に °C を入れている。正しくは `294.15/16 = 18.38`。(b) 暖房は冷房より 1 大きく、3 になる。
-5. (a) 動的なモデルの VCLib、(b) 定常の VCLibPy。根拠は、README が VCLib を動的モデル、VCLibPy を定常のプロセス設計と書くこと。確かめていないのは、VCLib の版と OpenModelica での動作、VCLib のディレクトリへのライセンスの適用範囲で、どちらのライブラリも本教材では実行していない。
+5. (a) 動的なモデルの VCLib、(b) 定常の VCLibPy。根拠は、README が VCLib を動的モデル、VCLibPy を定常のプロセス設計と書くこと。(b) を選ぶ根拠のうち物性は VCLibPy の物性の行（CoolProp と REFPROP）。VCLib の物性は README に記載がなく、冷媒を替えられないとは言えない。確かめていないのは、VCLib の版と OpenModelica での動作、VCLib のディレクトリへのライセンスの適用範囲で、どちらのライブラリも本教材では実行していない。
 
 [本文に戻る](../chapters/15-vclib.md)

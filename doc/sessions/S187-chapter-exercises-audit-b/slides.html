@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S187 13〜24 章の演習の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S187 13〜24 章の演習の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S187 · 2026-12-23 · P2</span>
+  <h1>13〜24 章の演習 79 問の監査</h1>
+  <p class="lead">解答の数字は全部合っていた。誤りは数字の外にあった。</p>
+  <div class="big">演習の指摘 <b>10 件</b>を直し、章の本文の指摘 <b>5 件</b>を報告した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>演習 12 本（問題 67 問と発展 12 問）を、解答を見る前に解き直す</li>
+    <li>章の本文・CSV・コード・XML・仕様と突き合わせ、確認できた誤りだけを最小限に直す</li>
+    <li>数字と理由の回帰試験を足す。章の本文は直さない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数字</td><td>164 個を再計算に当て、逆向きに 198 個の値も見る</td><td>S173・S174 の型</td></tr>
+    <tr><td>理由</td><td>21 件の FACT で根拠を確かめる</td><td>数字のない解答を読むだけにしない</td></tr>
+    <tr><td>SSP</td><td>模造 FMU の合成 fixture で拒否を再現</td><td>実 FMU の成功の代用にしない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">指摘</span>
+  <h1>直した指摘</h1>
+  <table>
+    <tr><th>重さ</th><th>場所</th><th>内容</th></tr>
+    <tr><td>中</td><td>23 章 問 1</td><td><code>dlopen</code> は <code>Library</code> の前にある</td></tr>
+    <tr><td>中</td><td>16・17 章 冒頭</td><td>「実行は手元でしていない」が古い</td></tr>
+    <tr><td>低</td><td>15・16・18・19・20・21・24 章</td><td>空欄の漏れ、問いの条件、数え方、行番号の 58 と 62</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest discover -s tests -p test_chapter_exercises_b.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">0</span><span class="l">数字の誤り</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">試験（0.06 秒）</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">cargo test 成功</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>章の本文の指摘 C1〜C4 を直す</li>
+    <li><code>T_RUN</code> を広げるかを決める（既定: 広げない）</li>
+    <li>実 FMU の Rust 試験と FMPy の実行を CI で確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 演習17 他分野のライブラリ：カタログの分野の語で地図を作り、空白を数える
 
-本章のカタログの欄の確認日は 2026-11-05、MSL のコネクタのソースの確認日は 2026-12-02。数の答えは `python3 src/Python/figures/fig_catalog_matrix.py` の出力（`data/catalog-matrix/domain_map.csv`）と同じである。ライブラリの取得と実行は手元でしていない。
+本章のカタログの欄の確認日は 2026-11-05、MSL のコネクタのソースの確認日は 2026-12-02。数の答えは `python3 src/Python/figures/fig_catalog_matrix.py` の出力（`data/catalog-matrix/domain_map.csv`）と同じである。この演習の計算は Python だけで、ライブラリは動かさない（外部ライブラリの例の実行は、本章の「分野ごとの候補」の表）。
 
 ## 問題1 語の数え方
 
