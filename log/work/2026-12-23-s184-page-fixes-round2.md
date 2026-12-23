@@ -42,7 +42,7 @@
 - `.claude/skills/session-docs/check_docs.py`: 文書 727 件、相対リンク 1860 件中の切れ 0 件。
 - 未実行: `mise run marimo:check` と `scripts/marimo_browser_check.py`（ノートを 1 本も変えていないので不要）、`mise run site:check` の mise 経由（同じ中身を npm で手動実行した）、CI。
 - 差分の漏洩検査と manifest の `verify`: 最後のコミットで実施（結果は最終報告に書く）。
-- 【親が記入】CI の run ID（マージ後）。
+- S184 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）CI の run ID（マージ後）。
 
 ## 残したこと
 
