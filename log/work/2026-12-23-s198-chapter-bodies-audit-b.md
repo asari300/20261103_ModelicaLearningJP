@@ -36,7 +36,15 @@
 - Rust の入れ替えの実験（手元、cargo 1.99.1、作業用のコピー）: 書き換えなし 7 件成功・1 件 ignore、M1 で 1 件落ち、M2 で 4 件落ち。
 - `parameter_sweep.py` を手元で実行し 4 行（3 ok、1 error）を確認。
 - 未実行: omc・FMPy・実 FMU・AixLib・ClaRa・VCLib・Rumoca、仕様・出典の新しい取得。
-- 締めの検査（`validate_all.py`、`check_docs.py`、`validate_repository.py`、`build_figures.py --check`、サイト、marimo、漏洩検査、manifest）は、このあとの節に結果を書く。
+- 締めの検査（章の変更をコミットした 3767cd7 に main を合わせた状態。main は b59bf9b のままで、`git merge main` は Already up to date）:
+  - `validate_all.py` の core 全体を 1 回: PASS 1415・FAIL 0・SKIP 0・EXPECTED_FAIL 0（1303.7 s）。
+  - `check_docs.py`: スライド OK、リンク 文書 779 件・相対リンク 1913 件・切れ 0 件。`validate_repository.py`: 0 エラー。
+  - `build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚（再生成した章 8 本をコミット済み）。`build_catalog.py build`: `catalog/` の差 0。
+  - `mise run site:check`（`ASTRO_TELEMETRY_DISABLED=1`）: `tests/test_site_build.py` 15 件 OK。
+  - marimo: `.venv-marimo` が無いので、ほかの worktree の `.venv-marimo` を使い（新しくは入れていない）、`marimo check src/marimo/ch*.py src/marimo/dd_*.py` は指摘なし。変えた ch13・ch15・ch23 をスクリプトとして実行して終了コード 0（STRICT の omc は使っていない）。
+  - 差分の漏洩検査（ログイン名・メール・トークン・`/home/`・ホスト名・課金などの語）: 0 件。`git log main..HEAD --format=%ae` は noreply のみ。
+  - `handoff.py build --base <HEAD>` → `verify`: 2338 ファイル OK（最後のコミットに入れた）。
+  - 昨夜（2026-12-23）の認証の期限切れで中断し、2026-12-24 朝に再開した。終わった検査は上のログで確認し、やり直していない。
 - CI の run: 【親が記入】
 
 ## 残したこと
