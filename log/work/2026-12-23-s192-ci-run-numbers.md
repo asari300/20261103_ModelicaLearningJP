@@ -39,7 +39,7 @@
 - 失敗・取り消しの run を引く文は 10 run（42460129162・42460275835・42461476413・42465933711・42466173046・44449999172・44451724135・44454478529・44457222808・48416949005）。どれも文は失敗を失敗と書いている。
 - 手元の検査: core `validate_all.py` PASS 1255 / FAIL 0 / SKIP 0（`test_ci_run_numbers` 15 件を含む。main は S191 のまま動いておらず、マージ済みの状態と同じ）。`check_docs.py`: リンク 1896 件中の切れ 0 件、デッキ OK。`validate_repository.py`: 0 errors。`build_figures.py --check`: 46 モジュール 491 ファイル、差 0、エラー 0。`build_slides.py`: 36 章 489 枚（29 章だけ変わった）。`build_catalog.py build`: `catalog/` に差なし。site（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` → `npm run build` → `tests.test_site_build`）: 164 ページ、15 件成功。marimo・ブラウザの検査は、ノートを変えていないので未実行。
 - ステージした差分の漏洩検査（`/home/`・ログイン名・ホスト名・メール・トークン。写したログの行を含む 1822 行）: 0 件（試験の正規表現の文字列 1 行を除く）。
-- CI: 【親が記入】
+- CI: S192 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
