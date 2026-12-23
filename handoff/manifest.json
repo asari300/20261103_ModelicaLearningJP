@@ -1,6 +1,6 @@
 {
-  "git_base": "aba32dde56a3dd97ba45dc26a252a4533d301477",
-  "created_utc": "2026-12-23T09:56:28.085679+00:00",
+  "git_base": "a448539d4e6a063fc327fb5ad7ebe5e3bf078865",
+  "created_utc": "2026-12-23T11:12:40.319699+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -534,8 +534,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l1-11-cost-reproducibility.md",
-      "size": 12743,
-      "sha256": "60ed7b8efcc6f7fa03c4bf1be120cd565d9d6107dec418e319daef958795cc04"
+      "size": 12767,
+      "sha256": "178f2a0e51a48dd2d64597dd987152474432af0035b05e8a0e6167e7df15ad6b"
     },
     {
       "path": "book/deep-dive/optimization/l1-12-stop-scale-start.md",
@@ -544,8 +544,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l1-13-validate-fit.md",
-      "size": 11466,
-      "sha256": "ca016a1dcbdf367b9323ac800c63e35cc22268f49b704a75dd249e3e66cc37e9"
+      "size": 11579,
+      "sha256": "bcba319d18ead99df6f30b3944c12d583e6c2bcb7ef27acbbcd667c11a3e88d9"
     },
     {
       "path": "book/deep-dive/optimization/l1-14-multifidelity-rl.md",
@@ -604,8 +604,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l2-10-experiment-design.md",
-      "size": 12217,
-      "sha256": "a078df44af9f910050a7abdeaf5ed8a78e77449c137b6457e6999e7bc76f0979"
+      "size": 12458,
+      "sha256": "d097c248e002c9b7c5f073baa015312098761662d81a992a022b2946a5b48c8a"
     },
     {
       "path": "book/deep-dive/optimization/l2-11-uncertain-opt.md",
@@ -639,8 +639,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l2-5-bayes.md",
-      "size": 16245,
-      "sha256": "ad0927c40926cfade1ab89c25eb483e8ad5d6bc339454a966ffcf70a95a7c0fb"
+      "size": 16242,
+      "sha256": "90828aeae7fd44fb0681ae60c603edb7b0bd66f0e2853afa5411c642b34edb65"
     },
     {
       "path": "book/deep-dive/optimization/l2-6-gp-bo.md",
@@ -804,8 +804,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-10-sparse-krylov.md",
-      "size": 13462,
-      "sha256": "5ad4c7c5f05d691a364d09d41efec396fcb0f0a6198e990b6e0ded01857bc78d"
+      "size": 13330,
+      "sha256": "80af166795116b62a98d256ea35c4bc9194387d03e1423ff3df1fac52c7bf6d0"
     },
     {
       "path": "book/deep-dive/solvers/l2-11-radau-ros-imex.md",
@@ -819,8 +819,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-2-dormand-prince.md",
-      "size": 14013,
-      "sha256": "29463429bdf0676fede62ce7fc0951517631cec5478d628b39d4de31ee428e07"
+      "size": 14024,
+      "sha256": "8ad845d696b24dcbc596c3a171ad84fb7f7faf181d9016141fb9b54fe8926474"
     },
     {
       "path": "book/deep-dive/solvers/l2-3-stability-regions.md",
@@ -849,8 +849,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-8-comparison.md",
-      "size": 31967,
-      "sha256": "608970a41c5a180ad3cc1add8244e6e95b5d22b872a200b73e5309074abd5a96"
+      "size": 32018,
+      "sha256": "cbaa480bb62a558a7872ec31d6fd507ec32ee0f90c667353a9fa5b88afaea80f"
     },
     {
       "path": "book/deep-dive/solvers/l2-9-dense-output.md",
@@ -864,13 +864,13 @@
     },
     {
       "path": "book/deep-dive/solvers/l3-10-fixed-realtime.md",
-      "size": 10356,
-      "sha256": "f7abdfcc80118de51862be3fdbdf98e3b1a0ace335f11ed6b57b15ee32bf2be8"
+      "size": 10569,
+      "sha256": "376afa738e32c898acae25f58f75c647406164a824aa9ae654e465e706ca9752"
     },
     {
       "path": "book/deep-dive/solvers/l3-11-parallel-gpu.md",
-      "size": 11648,
-      "sha256": "c0eca0d61c8905280cbf6fe60b1e29fd037ae1829e463cbe393db1c3ffde2e84"
+      "size": 11878,
+      "sha256": "bcd317444378c4d32f8fb4ba59ee4ddb132d1153785d01f96b123c5097b0f6ac"
     },
     {
       "path": "book/deep-dive/solvers/l3-12-more-tools.md",
@@ -2448,9 +2448,69 @@
       "sha256": "ce2cf4da5cd98f9a3ba15c6bb3322b46c8e263a6a0f03626a5338f70f90f6ba1"
     },
     {
+      "path": "data/open-causes-2026-12b-audit/README.md",
+      "size": 3319,
+      "sha256": "bb470b101703dd71369846453a2ecb057e9fa4ce977c1a39bb10734ee9d5ed28"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/bayes_reseed.csv",
+      "size": 266,
+      "sha256": "cf99791510489f4eb341bc73d38d48c715f80796e2645e4743f87fbc29af25da"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/bdf_startup.csv",
+      "size": 2279,
+      "sha256": "2e1b0368531ae6940d2d0ccd9c9c4523b6593684c1c09f3d0b2717d565efa530"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/estimator_accepted.csv",
+      "size": 1138,
+      "sha256": "635c8f9377c1a3bc9eb0d5a7ab15d6f7b1409fd3ca825e9388587ec5eb0009c6"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/gbm_default.csv",
+      "size": 334,
+      "sha256": "d920397c1d2b3f2b3f85f1a098a51d85be4607e47899df205ae7da90d55e9858"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/interval_reseed.csv",
+      "size": 466,
+      "sha256": "d8433539687913c56569695e9eb9a34d5fac4dab29233d44194bad8660d815a4"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/ls_other_solvers.csv",
+      "size": 2175,
+      "sha256": "a1000b3e6488c8a9d5a832f21b770198fb2e1de9a00329c3402912c6956eb1ef"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/newton_stale.csv",
+      "size": 2141,
+      "sha256": "a25398a4b74bc7730f03a45f085bb674dcdb6deedddfc171f7e070c6df8f3a07"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/nominal_edge.csv",
+      "size": 675,
+      "sha256": "9f7ae5277ca2b8bf3fe7f3300bed52d0e204cb320a659eafae4e1b852879d4cf"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/parallel_load.csv",
+      "size": 419,
+      "sha256": "c6419db779022b3e19e375a910dd7cc13ae37d616b880c238c7fc8e59ab73db8"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/provenance.json",
+      "size": 913,
+      "sha256": "88dc6d08d1102683a62fd1b5761e7f827b5817bef3da9b0b61c5134233096b73"
+    },
+    {
+      "path": "data/open-causes-2026-12b-audit/switch_other.csv",
+      "size": 1008,
+      "sha256": "9608e3f72169dc809a7255856b3a95a7e9879c1b5aa5ae2d604de14e410b12a9"
+    },
+    {
       "path": "data/open-causes-2026-12b/README.md",
-      "size": 4406,
-      "sha256": "b68c53b2829bc329ff366be3f5535b9bd40275e740b58cb246eb265337570a45"
+      "size": 4814,
+      "sha256": "0d044aac678c25f712a932996267f5263f1730b6b633e4d1dedd7384feed873c"
     },
     {
       "path": "data/open-causes-2026-12b/acceptable_iter.csv",
@@ -2474,8 +2534,8 @@
     },
     {
       "path": "data/open-causes-2026-12b/direct_vs_cg.csv",
-      "size": 498,
-      "sha256": "d76de8f9bdc5565b0a1af50536a7707696c80026808804a74f8ff43920d188c2"
+      "size": 495,
+      "sha256": "ce391242290f968237433532a019ed12ee110ffee9f0c9f6c732bc95644bf1dc"
     },
     {
       "path": "data/open-causes-2026-12b/estimator_ratio.csv",
@@ -4733,6 +4793,11 @@
       "sha256": "bbd2b4b3455638f78380a50813bfba48cca60b6aaf94b59ee4caa8cb82d03de9"
     },
     {
+      "path": "doc/audit/2026-12-23-open-causes-round2.md",
+      "size": 16857,
+      "sha256": "c7ea7f36a878c541953c5a078a6aadaca5a3cc287e9a4cade54c0b30ea971028"
+    },
+    {
       "path": "doc/audit/2026-12-23-optimization-exercises-l3.md",
       "size": 15657,
       "sha256": "15e7f9cde48f5bdad95104a16cc63a516ec64798756d7ca590a7e3f3c4c1f9c5"
@@ -4744,8 +4809,8 @@
     },
     {
       "path": "doc/audit/2026-12-23-s172-unknowns-ledger.md",
-      "size": 54947,
-      "sha256": "ca525d0fa85104db6ae86a664a7042e0d2d0b44450b97dbaad87951350ecfc63"
+      "size": 57319,
+      "sha256": "40a00b410908981d36e6a9de5ffeb7cf968cdb2c01679d7b2ae8907f90f421ea"
     },
     {
       "path": "doc/audit/2026-12-23-s190-chapter-run-status-ledger.md",
@@ -4909,8 +4974,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 173729,
-      "sha256": "3655b81c395fb2cb9bddd6884f3369c512eaaf331ebc87704eec969d58afabb7"
+      "size": 174257,
+      "sha256": "a6d37ff16decbfce5c2435b33287102febea2d80c78e03ee3a99cb6421fd59d1"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -5154,8 +5219,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 147298,
-      "sha256": "0cf857c2c1c5778ee6d29c4bbf95044b35f256bcbc477d5344a5ef644ed1b014"
+      "size": 148128,
+      "sha256": "1876bcc9164b1ad4871a5e75a201d6b289347ee0785dca8162ccf803dd3a1766"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -7033,6 +7098,16 @@
       "sha256": "7b7ca00bd6dc4f6a3d58f13e78678add40827af5664156a912d4b3fb7e2c5255"
     },
     {
+      "path": "doc/sessions/S195-open-causes-round2-audit/slides.html",
+      "size": 4038,
+      "sha256": "df959750d3d5b29c0b81b98ce56102e491e845f479470e1fd898771611faeb47"
+    },
+    {
+      "path": "doc/sessions/S195-open-causes-round2-audit/\u89e3\u8aac\u66f8.md",
+      "size": 4613,
+      "sha256": "aa257ababfa9a28556289ac91a01e4d06772eeb6c545b51ea307702e4e2e66bb"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7418,9 +7493,14 @@
       "sha256": "96712457494138dab4747612b98e612d61601fc0371241dd49a804c56ec698c3"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S195-open-causes-round2-audit.md",
+      "size": 2047,
+      "sha256": "03fd108a1e9739b0bad4559f97cc09b2f749cdf98dfd366465d4b46d9192895e"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 19020,
-      "sha256": "c2027455deb33de3bd95eba4be2e59f80c17e10599b589fa42c8b9905ccb37cf"
+      "size": 19393,
+      "sha256": "a63243b40740c30732c9671c9a15e14903b8f29d7bb316b084460267928cdc5d"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -8418,6 +8498,11 @@
       "sha256": "f82a4553989bdf15483a501fb371269a40f42fe38f13f257038c8093a62086b0"
     },
     {
+      "path": "log/work/2026-12-23-s195-open-causes-round2-audit.md",
+      "size": 4919,
+      "sha256": "425a1511f05dec319868b6a67c4b5dad7e2b914bbe11efd1ba0fbcc9426335ad"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -9203,6 +9288,11 @@
       "sha256": "a06f100b70faf6b5b379a50e44d3916d99e8f1c8a0dfb38a03c6ac2a384015f9"
     },
     {
+      "path": "src/Modelica/open-causes-2026-12b/audit_omc_s195.py",
+      "size": 4117,
+      "sha256": "79b8fd60d4e0a9d60a13920aef30e0eec841f3b346c0551d92a71372818dfd83"
+    },
+    {
       "path": "src/Modelica/open-causes-2026-12b/refresh_open_causes_2026_12b.py",
       "size": 21313,
       "sha256": "1d62799b0e686d1503f0dc9d7e0847ec262596082f2882ee66a10f596b465d78"
@@ -9803,6 +9893,11 @@
       "sha256": "fddb7d45b28f33e353e0fe6d62727c1ec042dd6dfcee3ff32e75b4365659465c"
     },
     {
+      "path": "src/Python/optimization/audit2_opt.py",
+      "size": 6771,
+      "sha256": "070408247a7aedf29a4b2bb624b3edef93cf62da4c581ee5ef992cb2eb910396"
+    },
+    {
       "path": "src/Python/optimization/autodiff.py",
       "size": 3692,
       "sha256": "46c7aa820a1704d15c19942728364cd9feab5719f36292c20c85bbf2aef7edd2"
@@ -10008,6 +10103,16 @@
       "sha256": "8abaee156990911b3f9a753ef902709573ddd241f531b817ce36fc219987742b"
     },
     {
+      "path": "src/Python/solvers/audit2_busy.py",
+      "size": 125,
+      "sha256": "ba5b7bc7381986ee9bdef0ab749fba2577dfc288c4abf4c6c6cb48396eb5761b"
+    },
+    {
+      "path": "src/Python/solvers/audit2_solvers.py",
+      "size": 9108,
+      "sha256": "866451913ed7ce1714bb8b96f3fc01c923b5ae57c7fee1fd875f8767d17f112e"
+    },
+    {
       "path": "src/Python/solvers/beyond_ode.py",
       "size": 7531,
       "sha256": "a0c350fafb2b93ddd2ef7ad031e541b396ba7d21c080df85869b03c0ff17c90b"
@@ -10069,8 +10174,8 @@
     },
     {
       "path": "src/Python/solvers/open_causes2_solvers.py",
-      "size": 20935,
-      "sha256": "3a6814bdcdb535d3b1cbc4866f3bd08d4fc6e18940122d864bf29169cf614133"
+      "size": 21043,
+      "sha256": "5a6c09776eabdb0e365026947e959ae28fcc74c5024d8880b56bcb0c20511790"
     },
     {
       "path": "src/Python/solvers/open_causes_solvers.py",
@@ -10849,8 +10954,13 @@
     },
     {
       "path": "tests/test_open_causes_2026_12b.py",
-      "size": 33748,
-      "sha256": "9d0bcd3216c9d99a8668c88cf53986332f0a5dba6a1140e1af1313ded5b4f983"
+      "size": 34283,
+      "sha256": "060448b95c750c2bb3867557fe17ad96c0a82c878704009b0a56d08df0dc9583"
+    },
+    {
+      "path": "tests/test_open_causes_2026_12b_audit.py",
+      "size": 19052,
+      "sha256": "2a645d843794a83727d0093b79dac0f2051490a35ebb36b23c6dc8f8a4aea7ef"
     },
     {
       "path": "tests/test_openfoam_convergence.py",
@@ -11119,8 +11229,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3756,
-      "sha256": "296bbb2017223d341a79848904758cd5cd515a86131101e610e4b6990e7c672e"
+      "size": 3798,
+      "sha256": "5fd7173781346bc4e8e0dea510e85cfae02df53a47c4bba57ca1da30a10a8f3e"
     }
   ]
 }
