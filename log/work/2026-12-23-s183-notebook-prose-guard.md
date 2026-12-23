@@ -39,7 +39,7 @@
 - `.claude/skills/session-docs/check_docs.py`: （実行した、手元）文書 718 件、相対リンク 1846 件中の切れ 0 件。
 - yomiyasu のスキル（run、種類 incident、監査報告 1 本。verify も実行しハッシュが合った）: lint の候補 12 件 → 4 件。
 - 差分の漏洩検査と manifest の `verify`: 最後のコミットで実施（結果は最終報告に書く）。
-- CI: 【親が記入】
+- CI: S183 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
