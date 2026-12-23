@@ -37,7 +37,10 @@
 - 教材で 1.27.2 の数字・ふるまいを書いた行の候補: 145 行・37 ファイル・19 の家族（`impact.csv`）。直していない。
 - 新しい試験 16 件（`tests.test_omc_version_drift`）、約 0.3 s。omc・ネットワークは呼ばない。
 - `check_docs.py`: スライド OK、リンク 文書 773 件・相対リンク 1909 件・切れ 0 件。`validate_repository.py`: 0 エラー。
-- `build_figures.py --check`・`validate_all.py`（core 全体）・manifest・漏洩検査: 【下で記入】
+- `build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0（約 456 s）。
+- `validate_all.py`（core 全体。main は b851c7a のままで merge は不要）: PASS=1385 FAIL=0 SKIP=0（1291 s）。
+- 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金などの語）: 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
+- 既存の `book/`・`src/marimo/`・既存の `data/`・`catalog/`・`.github/`・`.claude/` は変えていない（`git diff main --stat` の変更は索引・上流の候補・`validation_groups.json` だけ）。
 - 1.27.2 の記録そのものの誤り: 見つからなかった。
 - CI: 【親が記入】
 
