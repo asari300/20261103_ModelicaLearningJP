@@ -12,7 +12,7 @@ import math
 import random
 import statistics
 
-from opt_ex_common import ROOT, matches, registry
+from opt_ex_common import ROOT, matches, parse, registry
 
 import adjoint
 import autodiff
@@ -43,6 +43,19 @@ def num(rel, column, **where):
 def page_has(name, *snippets):
     text = next(PAGES.glob(f'{name}-*.md')).read_text(encoding='utf-8')
     return all(s in text for s in snippets)
+
+
+def _l3():
+    return parse(ROOT / 'book/deep-dive/optimization/exercises/l3.md')
+
+
+def problem(pid):
+    """l3.md の問いの本文（問題文が条件を書いているか、解答が言い過ぎていないかの見張りに使う。S182）。"""
+    return _l3()[1][pid][1]
+
+
+def answer(pid):
+    return _l3()[2][pid]
 
 
 def given(pairs):
@@ -99,7 +112,9 @@ def _():
     c, h, p = 5, 60, 6
     replay, restore = c * (h + p), h + c * p
     c20 = 20
-    return [h + p, replay / restore, c20 * (h + p), h + c20 * p, c20 * (h + p) / (h + c20 * p), (h + p) / p]
+    long_h = 600  # 比が約 n になるのは、履歴が 候補 × 予測区間 より十分長いとき（S182: 解答の条件が逆だった）
+    return [h + p, replay / restore, c20 * (h + p), h + c20 * p, c20 * (h + p) / (h + c20 * p), (h + p) / p,
+            long_h + p, long_h + c * p, c * (long_h + p) / (long_h + c * p), c * p]
 
 
 @fact('L3-2-1')
@@ -107,7 +122,12 @@ def _():
     a = pick('optimization-fmi/mpc_replay.csv', strategy='replay the history for every candidate', fmu='omc CS')
     b = pick('optimization-fmi/mpc_replay.csv', strategy='restore the state once, set it for every candidate and set C, G, T0 again')
     ok = all(r['candidates'] == '5' and r['history_steps'] == '60' and r['horizon_steps'] == '6' for r in (a, b))
-    return (ok and a['dostep_calls'] == '330' and b['dostep_calls'] == '90' and 5 * (60 + 6) == 330 and 60 + 5 * 6 == 90
+    ratio = lambda n, h, p=6: n * (h + p) / (h + n * p)
+    # 比が候補数 n に近い（5% 以内）のは履歴が長いとき。候補を増やしても n に近づかない（上限 (h+p)/p）
+    cond = abs(ratio(5, 600) - 5) < 0.25 and ratio(1000, 60) < 11 and ratio(20, 60) < 20 / 2
+    # 90 回は状態を戻せる書き出し（-d=fmuExperimental）の記録。既定の omc の CS は canGetAndSetFMUstate が false（L3-2-2）
+    flag = 'fmuExperimental' in b['fmu'] and 'fmuExperimental' in problem('L3-2-1') and '十分多い' not in answer('L3-2-1')
+    return (ok and cond and flag and a['dostep_calls'] == '330' and b['dostep_calls'] == '90' and 5 * (60 + 6) == 330 and 60 + 5 * 6 == 90
             and page_has('l3-2', '「候補数 × (履歴 + 予測区間)」', '「履歴 + 候補数 × 予測区間」'))
 
 
@@ -279,6 +299,9 @@ def _():
             and (r('OMPython')['archived'], r('OMPython')['pushed'], r('OMPython')['latest_release_tag'], r('OMPython')['latest_release_date']) == ('false', '2026-11-18', 'v4.1.0', '2026-09-01')
             and d('OMSysIdent (any file named OMSysIdent*)') == 'no' and d('OMOptim (command)') == 'no' and d('Python module OMPython (system python3)') == 'no'
             and d('libomsensplugin.so (the OMSens_Qt plugin for OMEdit)') == 'yes'
+            # ページは OMSysIdent を「FMU のパラメータ推定」と書かず、libomsensplugin.so は OMSens_Qt の部品で OMSens 全体かは【未確認】（S182）
+            and 'OMSens_Qt' in problem('L3-5-1') and 'FMU のパラメータ推定' not in problem('L3-5-1') + answer('L3-5-1')
+            and not page_has('l3-5', 'FMU のパラメータ推定') and page_has('l3-5', '全体を含むかは【未確認】')
             and page_has('l3-5', '確認は 2026-12-17 です', 'Ceres ソルバーを使うこと', '4 を実行するのは、依存を入れてよいと決めたときです', '1 点ずつの掃引には足りています'))
 
 
@@ -447,9 +470,11 @@ def _():
 
 @fact('L3-10-1')
 def _():
-    return page_has('l3-10', '2016 年のブログ', 'NLPQL は逐次二次計画法の一種の名前です（L2-2 の SQP に当たる）', '今の版の機能の一覧ではありません',
+    # L2-12 の混合整数は、緩和が凸な二次計画（目的に 0.002 q² の項）。LPSolve は線形計画なので、「受ける範囲」と言い切らない（S182）
+    return (page_has('l2-12', '凸な二次計画', '0.002 q²') and 'は、この `LPSolve` が受ける範囲' not in answer('L3-10-1')
+            and page_has('l3-10', '2016 年のブログ', 'NLPQL は逐次二次計画法の一種の名前です（L2-2 の SQP に当たる）', '今の版の機能の一覧ではありません',
                     '`LPSolve` が整数計画を受け付ける', 'MapleSim のモデルにそのまま使えるかは書いていません', '自動取得に 403 を返しました',
-                    '取れなかったことを、機能が無いことと読む')
+                    '取れなかったことを、機能が無いことと読む'))
 
 
 @check('L3-10-2')
@@ -623,15 +648,26 @@ def _id(call, start, coordinates='log', solver=None):
     return hit[0]
 
 
+@check('L3-15-3')
+def _():
+    b = int(_id('BFGS (closed-form gradient)', 'near', solver='minimize')['evaluations'])
+    return [b, int(_id('BFGS (jac=None)', 'near', solver='minimize')['evaluations']) / b]
+
+
 @fact('L3-15-3')
 def _():
-    near = [('lm, jac=2-point', 'least_squares', 8), ('trf, jac=2-point', 'least_squares', 9), ('BFGS (jac=None)', 'minimize', 45)]
+    # 数え方が揃っていない（S182）: BFGS の jac=None は閉形式の (1 + 2 変数) 倍、least_squares は差分でも閉形式でも同じ回数
+    cnt = lambda call, st, s: int(_id(call, st, solver=s)['evaluations'])
+    same_count = all(cnt(f'{m}, jac=2-point', st, 'least_squares') == cnt(f'{m}, closed-form Jacobian', st, 'least_squares') for m in ('lm', 'trf') for st in ('near', 'far'))
+    triple = all(cnt('BFGS (jac=None)', st, 'minimize') == 3 * cnt('BFGS (closed-form gradient)', st, 'minimize') for st in ('near', 'far'))
+    order = cnt('BFGS (closed-form gradient)', 'near', 'minimize') > cnt('trf, jac=2-point', 'near', 'least_squares') > cnt('lm, jac=2-point', 'near', 'least_squares')
+    near =[('lm, jac=2-point', 'least_squares', 8), ('trf, jac=2-point', 'least_squares', 9), ('BFGS (jac=None)', 'minimize', 45)]
     far = [('trf, jac=2-point', 'least_squares', 8), ('lm, jac=2-point', 'least_squares', 10), ('BFGS (jac=None)', 'minimize', 57)]
     ok = all(int(_id(c, 'near', solver=s)['evaluations']) == n for c, s, n in near) and all(int(_id(c, 'far', solver=s)['evaluations']) == n for c, s, n in far)
     same = lambda r: (r['G_w_per_k'], r['C_j_per_k']) == ('100.9607', '986844.2')
     nm = _id('Nelder-Mead (defaults)', 'near')
     raw = _id('BFGS (jac=None)', 'near', coordinates='raw')
-    return (ok and all(same(_id(c, st, solver=s)) for c, s, _ in near for st in ('near',)) and all(same(_id(c, 'far', solver=s)) for c, s, _ in far)
+    return (ok and same_count and triple and order and all(same(_id(c, st, solver=s)) for c, s, _ in near for st in ('near',)) and all(same(_id(c, 'far', solver=s)) for c, s, _ in far)
             and (nm['evaluations'], nm['G_w_per_k'], nm['C_j_per_k']) == ('66', '100.9632', '986839.7')
             and (raw['evaluations'], raw['G_w_per_k'], raw['C_j_per_k'], raw['scipy_status']) == ('240', '100.9487', '987016.3', '2')
             and page_has('l3-15', '評価は目的関数（または残差）を呼んだ回数です', '座標の尺度を合わせる効果は、ライブラリでも同じです'))

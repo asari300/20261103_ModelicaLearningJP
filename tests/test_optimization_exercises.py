@@ -131,6 +131,8 @@ class OptimizationExercisesL3(unittest.TestCase):
         self.assertTrue(26 <= len(self.problems) <= 34, len(self.problems))
         self.assertTrue(all(per_kind[k] >= 4 for k in L3_KINDS), per_kind)
         self.assertEqual(len(re.findall(r'^### 問 L3-', self.text, re.M)), len(self.problems))
+        # 表記: このリポジトリのページ・用語集は「版」（S182。推敲で「バージョン」に替わっていた）
+        self.assertNotIn('バージョン', self.text)
 
     def test_answer_numbers_are_recomputed(self):
         bad, verified = [], 0
