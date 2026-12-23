@@ -3,9 +3,9 @@
 <li>レイノルズ数から層流・乱流を判定し、摩擦係数の違いを数値で示せる。</li>
 <li>図の運転点を読み、CI の 14.6 kg/s、手元の OpenModelica の 14.6235 kg/s、Python の 14.6223 kg/s を、仮定と物性の範囲で説明できる。</li>
 </ul>
-<p>前提は <a href="04-acausal.html">04 非因果モデリングと接続</a> の flow 変数と、<a href="05-numerics.html">05 数値解法</a> の反復解法です。時間は 90 分。次は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> です。</p>
+<p>前提は <a href="04-acausal.html">04 非因果モデリングと接続</a> の flow 変数です。時間は 90 分。次は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> です。</p>
 </section><section class="slide" id="slide-2" aria-label="配管の流れと圧力損失とは"><h2>配管の流れと圧力損失とは</h2><p>両端を 200000 Pa と 100000 Pa の圧力境界につないだ 1 本の直管を考えます。水は高い圧力から低い圧力へ流れ、流量は「圧力差と摩擦損失が釣り合う値」に落ち着きます。配管の長さは 10 m、内径は 0.05 m です。</p>
-<p>摩擦損失は、流速の二乗と管の長さに比例し、直径に反比例します。比例係数の摩擦係数 f は、流れが層流か乱流かで決まります。その判定にはレイノルズ数 Re を使います。Re が 2300 未満なら層流、それ以上なら乱流として Colebrook の式で f を求めます。</p>
+<p>摩擦損失は、流速の二乗と管の長さに比例し、直径に反比例します。比例係数の摩擦係数 f は、層流では Re だけ、乱流では Re と粗さで決まります。流れの判定にはレイノルズ数 Re を使い、2300 未満なら層流、それ以上なら乱流として Colebrook の式で f を求めます。</p>
 <table>
 <thead>
 <tr>
@@ -82,7 +82,7 @@
   S[source 200000 Pa] --&gt; P[StaticPipe L=10 m, D=0.05 m]
   P --&gt; K[sink 100000 Pa]
 </code></pre>
-<p>配管は 1 本の StaticPipe で、曲がり・継手・高さ差・入口損失は入れていません。境界の圧力が一定なので、流量は過渡を経て上の運転点に近づきます。両端の圧力を入れ替えると流向は逆になりますが、定常の流量の大きさは同じです。</p>
+<p>配管は 1 本の StaticPipe で、曲がり・継手・高さ差・入口損失は入れていません。<code>StaticPipe</code> は質量とエネルギーの貯めを持たないので、流量は 0 秒から上の運転点の値です。両端の圧力を入れ替えると流向は逆になりますが、定常の流量の大きさは同じです。</p>
 </section><section class="slide" id="slide-7" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_pipe_flow.py
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
@@ -101,14 +101,14 @@ python3 -m unittest tests.test_book_figures -v
 <li>粗さを無視する: eps=0 とすると f が小さくなり、この条件では流量が約 15% 増える。</li>
 <li>媒体と System を合わせない: 部品ごとに <code>Medium</code> が違う、<code>inner system</code> が無い。<code>redeclare package Medium=Medium</code> を全部品でそろえる。</li>
 <li>流向の符号を読み違える: 境界を入れ替えたときに <code>m_flow</code> が負になることを、上流側の <code>stream</code> と一緒に確かめる。</li>
-<li>定常の値と過渡の値を混同する: 図と本文の 14.62 kg/s は定常の運転点。起動直後の流量はこれとは別の量。</li>
+<li>定常の値と過渡の値を混同する: 14.62 kg/s は定常の運転点。貯めを持たない <code>StaticPipe</code> は 0 秒から同じ値だが、貯めや慣性のある配管の起動直後は別の量になりうる。</li>
 </ul>
 </section><section class="slide" id="slide-10" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/09.md">演習 09</a> の「圧力差と流向」「レイノルズ数」「運転点」「直径の感度」「単位と基準の誤り」の 5 問。</p>
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch09-pipe-flow.html">ch09-pipe-flow.html</a>。スライド・スライダー・<code>omc</code> の実行をまとめたノートは <code>src/marimo/ch09_pipe_flow.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-11" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>圧力差が決まると、摩擦損失との釣り合いから流量が決まる。</li>
-<li>乱流では f が Re と粗さの関数になり、この条件では流量が 2 倍になると損失は約 3.87 倍（2 乗より少し小さい）。</li>
-<li>手計算の 14.62 kg/s は、手元の OpenModelica 14.6235 kg/s と 0.01% 未満で対応し、CI の 14.6 kg/s は丸め。層流の式では説明できない。</li>
+<li>乱流では f が Re と粗さの関数になり、この条件では流量が 2 倍になると損失は約 3.87 倍。</li>
+<li>手計算の 14.62 kg/s は、手元の OpenModelica 14.6235 kg/s と 0.01% 未満で対応し、CI の 14.6 kg/s は丸め。</li>
 </ul>
 <p>次は <a href="10-building-thermal.html">10 建物の熱と室温制御</a> で、熱の一次遅れとオンオフ制御を扱います。</p>
 </section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>

@@ -91,7 +91,7 @@ def _(mo):
 
     `Real v(unit="V", start=0, fixed=true)` は、`fixed=true` で `start` が初期条件になる。
 
-    `der` を付けた変数（状態）の数だけ初期条件が要る。`RC` は 1、`SpringMass` は 2。足りないと初期値が決まらず、多いと矛盾する。
+    `der` を付けた変数（状態）の数だけ初期条件が要る。`RC` は 1、`SpringMass` は 2。足りないと OpenModelica は警告を出して `start` の値を使い、多すぎて食い違うと初期化が失敗する。
     """)
     return
 

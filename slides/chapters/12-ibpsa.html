@@ -79,7 +79,7 @@
 </section><section class="slide" id="slide-5" aria-label="数値例"><h2>数値例</h2><p><strong>熱流の検査。</strong> 09 章の運転点 14.62 kg/s、dT = 10 K、cp = 4184 J/(kg K) で、熱流は 612 kW（11 章）。両ライブラリが同じ媒体なら、<code>Qa</code> と <code>Qb</code> は一致するはずである。片方が別の cp を使う場合の大きさは、11 章の SimpleHouse が示す。流量を決める式の cp = 4200 と媒体の cp = 4184 では、熱が 700 W から 697.3 W に変わり、差は 0.38 % である。許容差が 1 % なら、この違いを見逃す。0.1 % なら、検出できる。</p>
 <p><strong>波形の検査。</strong> 同じ配管（遅れ tau = 1.337 s）に入口の階段を入れる。出口の上昇の割合は t = tau で完全混合 1 個が 0.632、5 個が 0.560 である。2 つの部品が違う分割数を持つなら、この時刻で割合が 0.632 と 0.560 に分かれる。許容差をこの差より小さくしておけば検出できる。</p>
 <p><strong>結果の区分。</strong> 上の値は 11 章と同じ式の Python の計算（手元で実行）である。IBPSA の例 1 つは次の節のとおり手元で実行したが、派生の同じ部品は未実行である。検査の立て方を決めただけで、「一致した」とは書けない。</p>
-<p>妥当性は許容差を動かしたとき、検出できる違いが単調に増えることで確かめる。</p>
+<p>妥当性は許容差を下げたとき、検出できる違いが単調に増えることで確かめる。</p>
 </section><section class="slide" id="slide-6" aria-label="IBPSA の PlugFlowPipe を実行した結果"><h2>IBPSA の PlugFlowPipe を実行した結果</h2><p>IBPSA 自身の例を、手元の OpenModelica 1.27.2 で実行した（2026-12-03）。</p>
 <table>
 <thead>
@@ -122,7 +122,7 @@
 </section><section class="slide" id="slide-7" aria-label="依存を読む: IBPSA と派生の uses"><h2>依存を読む: IBPSA と派生の uses</h2><p>11 章の手順を、IBPSA と派生に当てはめる。</p>
 <ol>
 <li>使う派生の取得版の <code>package.mo</code> を開き、<code>version</code> と <code>uses</code> を読む。</li>
-<li><code>uses</code> に IBPSA があるかを見る。下の表ではどの派生にも無かった。派生のクラスは自分のパッケージ名の下で完結している。</li>
+<li><code>uses</code> に IBPSA があるかを見る。下の表ではどの派生にも無かった。表の範囲では派生は自分の名前の下で完結している。</li>
 <li><code>uses</code> の Modelica の版と、実行環境で読み込む MSL の版を照合する（11 章）。</li>
 <li>IBPSA を直接読むときは、IBPSA の取得版の <code>uses</code> を別に読む。派生と IBPSA の版の番号は別の体系で、番号から対応は決まらない。</li>
 </ol>
@@ -191,7 +191,7 @@
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>1 本目は 11 章の CSV と SVG を作り直す。この章の数値はすべて 11 章のモジュールの出力と同じである。派生ライブラリの <code>package.mo</code> を読む手順は取得先のファイルを開いて <code>grep -n 'uses(' package.mo</code> を見るだけである。</p>
+<p>1 本目は 11 章の CSV と SVG を作り直す。この章の検査の数値は 11 章のモジュールの出力と同じである。派生ライブラリの <code>package.mo</code> を読む手順は取得先のファイルを開いて <code>grep -n 'uses(' package.mo</code> を見るだけである。</p>
 </section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/pipe-heat-transport/outlet_step.svg" alt="入口を 20 ℃ から 30 ℃ に変えたときの出口の水温。階段、完全混合 1 個、5 個の比較" /></p>
 <p>11 章の図の再掲である。横軸は時間 s、縦軸は出口の水温 ℃。同じ部品を 2 つのライブラリで動かしたとき、この 3 本の曲線のどれかに、両方の出力が重なるかを見るのが、波形の検査である。青の階段（plug flow）と赤の破線（完全混合 1 個）は t = tau で大きく離れる。緑の点線（5 個）は、t = tau では赤との差が小さく、許容差を大きく取ると見分けられない。</p>
 <p>結果の区分: 配布元の文書の読み取り（要旨のみ）、Python の計算（手元で実行）、IBPSA の例（手元で実行）、派生の <code>PlugFlowPipe</code>（未実行）。合格の目安は、両方を実行して初めて立てられる。</p>

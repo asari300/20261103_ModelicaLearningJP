@@ -174,7 +174,7 @@ python3 -m unittest tests.test_ch06_package_structure -v
 </tbody>
 </table>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
-<li>症状: <code>redeclare</code> が効かない。原因: 宣言に <code>replaceable</code> が無い。確認: <code>grep -n replaceable</code> です。</li>
+<li>症状: <code>redeclare</code> がエラーになる。原因: 宣言に <code>replaceable</code> が無い。確認: <code>grep -n replaceable</code>。</li>
 <li>症状: <code>redeclare</code> が拒否される。原因: 替え先が拘束型の部分型でない。確認: 拘束型と替え先の <code>extends</code> の連なりを比べます。</li>
 <li>症状: 派生側で値を変えられない。原因: 基底の <code>final</code>。確認: <code>extends</code> の修飾を見ます。</li>
 </ul>

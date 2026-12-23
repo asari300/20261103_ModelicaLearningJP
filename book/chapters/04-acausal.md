@@ -14,7 +14,7 @@
 
 部品はコネクタ（端子）でつなぎ、その変数は 2 種類です [190]。
 
-- potential 変数（`flow` の無い変数）: つなぐと等しくなります。電位、温度、圧力です。
+- potential 変数（`flow`・`stream` の無い変数）: つなぐと等しくなります。電位、温度、圧力です。
 - `flow` 変数: つなぐと和が 0 です。電流、熱流量、質量流量で、部品に流れ込む向きを正とします。
 
 | コネクタ | potential | flow | 出典 |
@@ -49,7 +49,7 @@ C*der(T) = G*(TOut - T)                        HeatCapacitor の式。03 章の 
 
 ## stream と因果のブロック
 
-流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を `stream` 変数（`FluidPort` の `h_outflow`）で表します [191]。読み方は [09](09-fluid-media.md) で、ここは名前だけです。`input`・`output` の `block` は [06](06-design.md) です。
+流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を `stream` 変数（`FluidPort` の `h_outflow`）で表します [191]。`stream` 変数は等号の式も和の式も足しません（omc で確認）。読み方は [09](09-fluid-media.md) で、ここは名前だけです。`input`・`output` の `block` は [06](06-design.md) です。
 
 ## 数値例 1: RCComponents の 23 本の内訳
 
@@ -168,7 +168,6 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 - 確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは `Fluid/Interfaces.mo` だけ 1 行違います（03 章）。
 - 範囲: 印字は合計だけです。階層をまたぐ接続と `stream` の式は扱いません。
-- 手元で実行（omc 1.27.2、2026-12-10）: 式の中身は表と 1 本ずつ対応。
 - 【未確認】: 階層をまたぐ接続の符号の実例。
 - [51] [Modelica Language Specification 3.6](https://specification.modelica.org/maint/3.6/)（要旨、2026-12-02）。
 - [195] 仕様 1.1（2026-12-09。本文）。

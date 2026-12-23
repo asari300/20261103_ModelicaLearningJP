@@ -113,7 +113,7 @@
 - **CI での実行**：本リポジトリの CI がそのライブラリのモデルを実際に動かしたか。カタログに欄は無く、`fig_catalog_matrix.py` の固定の表で足した（Buildings の SimpleHouse と MSL の 2 件）（16 章）。
 - **分野の語**：`catalog/libraries.json` の `category` 欄を空白で分けた 1 語（熱・流体・制御・電気・水素など）。カタログを作った側のラベルで、ライブラリが計算できることの保証ではない（17 章）。
 - **主軸の語**：この教材の主軸に当たる分野の語。熱・流体・制御の 3 語（17 章）。
-- **potential 変数**：コネクタの `flow` の付かない変数。つなぐと等しくなる（電位、温度、圧力）。MSL の `RealInput` は信号だけで `flow` を持たない（04・17 章）。
+- **potential 変数**：コネクタの `flow`・`stream` の付かない変数。つなぐと等しくなる（電位、温度、圧力）。MSL の `RealInput` は信号だけで `flow` を持たない（04・17 章）。
 - **`flow` 変数**：コネクタの変数のうち、つなぐと符号つきの和が 0 になるもの（電流、熱流量、質量流量）。符号は部品に入る向きが正（04・17 章）。
 - **modelDescription.xml**：FMU（zip）のルートに置く FMI の記述ファイル。変数の名前・単位・役割（`parameter`・`input`・`output`）と、`CoSimulation` 要素の `modelIdentifier` などの能力を宣言する（21 章）。
 - **陽 Euler の大域誤差（ThermalPlant）**：刻み dt の陽 Euler の誤差は 1 次で、`|T_eq - T0| dt / (2 e tau)` が最大差の主要項（t = tau で最大）。ThermalPlant の FMU（OpenModelica 1.27.2 の既定）では、刻み 10 s で 0.96 K、1 s で 0.0924 K（21 章）。
