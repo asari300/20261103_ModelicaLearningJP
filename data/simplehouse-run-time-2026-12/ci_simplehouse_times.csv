@@ -1,0 +1,7 @@
+run,job_id,attempt,date,ref,job_conclusion,real_s,timeFrontend_s,timeBackend_s,timeSimCode_s,timeTemplates_s,timeCompile_s,timeSimulation_s,timeTotal_s,step_s,source
+42465933711,128685344060,1,2026-11-08,feature/s025-buildings-rumoca (3da91ea),failure (verify_buildings.py step; omc step succeeded),12.122,0.898263324,0.470458894,0.109019568,0.162182035,3.377955074,0.123761542,5.141784161,12,read from the job log by S191 (gh run view --log)
+42466173046,128686099167,1,2026-11-08,feature/s025-buildings-rumoca (c7d86f5),success,18.041,0.925419132,0.442766531,0.093063584,0.16505943,9.049900067,0.135673661,10.81202749,18,read from the job log by S191
+42466555449,128688494326,2,2026-11-08,feature/s025-buildings-rumoca (dd39f58),success,16.301,,,,,7.622733321,0.152543895,9.7563535,16,real_s and omc fields copied from data/chapter-run-status-2026-12/ci_buildings_times.csv (S190)
+42473292270,128708885953,1,2026-11-08,feature/s028-pid-unify (5c74f74),success,16.792,0.961562883,0.50131447,0.098715005,0.215093694,7.576076868,0.174090737,9.526991354,16,read from the job log by S191
+44458511976,135339333328,1,2026-11-19,main (222c1d4),success,21.636,,,,,10.389778953,0.126448728,12.570380311,21,real_s and omc fields copied from data/chapter-run-status-2026-12/ci_buildings_times.csv (S190)
+51244138043,158287463502,1,2026-12-23,main (0e1cb67),success,11.727,,,,,2.727961157,0.117423069,4.455700423,12,real_s and omc fields copied from data/chapter-run-status-2026-12/ci_buildings_times.csv (S190)
