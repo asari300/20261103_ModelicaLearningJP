@@ -20,7 +20,7 @@
 | 対応ツール | `supported_tools` | 動かせると書かれた処理系 | 動く処理系が分からない |
 | 実行状況 | カタログに無い | 本リポジトリの CI で動かしたか | 「未実行」と書く |
 
-最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.1.0 を読む教材のモデルである。欄は S118 時点で未更新（下の注）。実行していないライブラリは「動く」と書かず、配布元の記述として書く。
+最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ [11](11-buildings.md)）と、MSL 4.1.0 を読む教材の 8 モデル（`verify.mos`）である。欄は S118 時点で未更新（下の注）。実行していないライブラリは「動く」と書かず、配布元の記述として書く。
 
 ## 式の導出と単位の確認
 
@@ -40,13 +40,13 @@
 
 ## 数値例
 
-`t_run` の記録は 3 件で、条件が違うので混ぜない。この節は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s（CI、run 42466555449、`doc/reports/STATUS.md:16`）を使う。内訳はコンパイル 3.4 s、積分 0.12 s（`src/Modelica/external/README.md:30`）。ほかは同 README の IBPSA（配管 1000 s）が 2.9 s、AixLib（1 部屋、1 年）が 10.2 s（手元）。
+`t_run` の記録は 3 件で、条件が違うので混ぜない。この節は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s を使う（CI、run 42465933711 の real 12.12 s、内訳は omc の欄でコンパイル 3.4 s、積分 0.12 s、`doc/reports/STATUS.md:16`、`src/Modelica/external/README.md:30`）。ほかは同 README の IBPSA（配管 1000 s）が 2.9 s、AixLib（1 部屋、1 年）が 10.2 s（手元）。
 
 **前向き。** パラメータを 50 通り振る。`50 × 12 s = 600 s`、10 分である。
 
 **逆算。** 予算を 1 時間（3600 s）とする。`floor(3600 / 12) = 300` で、300 回まで回せる。
 
-**妥当性。** 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。この見積もりは毎回全体をやり直す場合の目安である。CI の `buildings` ジョブ全体は 58 秒（run 44458511976、`doc/plan/rebuild.md:28`）で、`t_run` に使わない。`t_run` を使える候補は 15 件中 1 件だけで、残りは 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、`t_run` は CI の記録からの転記である。
+**妥当性。** omc の欄は 3.4 + 0.12 = 3.52 s とほかの 1.64 s で、合計 5.14 s である。real 12.12 s の残り 6.98 s は omc の外（読み込みと checkModel など）で、内訳は記録に無い【未確認】。6 つの run の real は 11.7〜21.6 s で、12 s は下端に近い。50 通りは 10〜18 分、1 時間は 166〜306 回。この見積もりは毎回全体をやり直す場合の目安である。CI の `buildings` ジョブ全体は 58 秒（run 44458511976、`doc/plan/rebuild.md:28`）。`t_run` を使える候補は 15 件中 1 件だけである。
 
 ## 比較表 1: 建物・プラント・冷凍の 6 件
 
@@ -123,7 +123,7 @@ python3 scripts/build_catalog.py search VCLibPy
 
 ![15 件のライブラリの、カタログに値がある欄と CI での実行の行列](../../data/catalog-matrix/matrix.svg)
 
-行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15（欄は未更新）になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。結果の区分はカタログの集計（手元で実行）。
+行がライブラリ、列が欄である。塗りの四角はカタログに値がある欄、破線の空の四角は null（未確認）。右端の列は丸で、塗りが CI 実行、空が未実行を表す。一番下の数は埋まっている件数で、ライセンス 9/15、MSL 6/15、ツール 2/15、依存 4/15、FMI の根拠 1/15、CI 2/15 になる。行を縦に見るとライセンスだけ多く、ツールと FMI の根拠は空欄が目立つ。結果の区分はカタログの集計（手元で実行）。
 
 ## よくある誤りと切り分け
 
@@ -150,8 +150,7 @@ python3 scripts/build_catalog.py search VCLibPy
 
 - 確認日: 2026-12-02 UTC。[120]〜[123] は配布元のページを取得し、要約モデルを経由して読んだ（要旨のみ）。カタログの欄の確認日は 2026-11-05。
 - カタログに BuildingSystems と IDEAS の項が無い（[12](12-ibpsa.md) が扱う）。
-- 【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、`t_run` の内訳の残り 8.48 s、コンパイル結果の使い回しの効果。
-- 表の CI 欄が数えるのは Buildings v12.1.0 の SimpleHouse（1 日）と、MSL 4.1.0 を読む教材の 8 モデル（`verify.mos`）だけ。
+- 【未確認】: ClaRa・VCLib のカタログの空欄と配布元の記述の差の扱い、MSL・HTSE・ModelicaGym の欄を埋めるかどうか、omc の外の 6.98 s の内訳、コンパイル結果の使い回しの効果。
 - [120] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md
 - [121] https://raw.githubusercontent.com/FOSSEE/OMChemSim/master/README.md
 - [122] https://raw.githubusercontent.com/ucuapps/modelicagym/master/README.md

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S191 SimpleHouse の 12 秒の出どころ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S191 SimpleHouse の 12 秒の出どころ">
+
+<section class="slide" id="S01">
+  <span class="tag">S191 · 2026-12-23 · 保守</span>
+  <h1>SimpleHouse の 12 秒の出どころ</h1>
+  <p class="lead">数字は合っていた。引く run の番号が違っていた</p>
+  <div class="big">12 s・3.4 s・0.12 s は run <b>42465933711</b> のログにある</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>16 章の `t_run` の土台の 12 s が、引いている run のログと合わない理由を調べる</li>
+    <li>数字か run の番号を、写っている場所すべてで直す</li>
+    <li>先に失敗する試験で再現してから直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>出どころ</td><td>数字はそのまま、run を 42465933711 に直す</td><td>そのログが real 12.122 s、timeCompile 3.378 s、timeSimulation 0.124 s</td></tr>
+    <tr><td>内訳</td><td>8.48 s を解いた</td><td>omc の合計 5.14 s、残り 6.98 s は omc の外</td></tr>
+    <tr><td>揺れ</td><td>6 つの run の real は 11.7〜21.6 s</td><td>12 s は下端。16 章に 1 行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>run ごとの real</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="12.1 秒の run と 16.3 秒の run">
+    <rect class="svg-box-accent" x="40" y="90" width="240" height="80" rx="10"/>
+    <text class="svg-text-b" x="160" y="136" text-anchor="middle">42465933711: 12.1 s</text>
+    <line class="svg-line" x1="280" y1="130" x2="520" y2="130"/>
+    <rect class="svg-box" x="520" y="90" width="240" height="80" rx="10"/>
+    <text class="svg-text-b" x="640" y="136" text-anchor="middle">42466555449: 16.3 s</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests/test_simplehouse_run_time.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">12</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">読んだ run</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>`t_run` を中央値 16.5 s に替えるかを決める（既定は 12 s のまま）</li>
+    <li>omc の外の 6.98 s の内訳を測る（CI に計時が要る）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

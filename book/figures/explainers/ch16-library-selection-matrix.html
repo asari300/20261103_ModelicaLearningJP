@@ -431,10 +431,10 @@ h2 { letter-spacing: 0; }
       <tbody>
         <tr><td>50 通りの掃引</td><td>50 × 12 s = 600 s（10 分）</td></tr>
         <tr><td>予算 1 時間</td><td>floor(3600 / 12) = 300 回</td></tr>
-        <tr><td>12 s の内訳</td><td>コンパイル 3.4 s と積分 0.12 s で 3.52 s。残り 8.48 s は【未確認】</td></tr>
+        <tr><td>12 s の内訳（run 42465933711）</td><td>omc の欄はコンパイル 3.4 s と積分 0.12 s で 3.52 s、他 1.64 s、合計 5.14 s。real の残り 6.98 s は【未確認】</td></tr>
       </tbody>
     </table></div>
-    <p>CI の記録（run 42466555449）の転記と算術。毎回全体をやり直す場合の目安で、精度の保証ではない。</p>
+    <p>CI の記録（run 42465933711 の real 12.12 s）の転記と算術。6 つの run の real は 11.7〜21.6 s で、12 s は下端に近い。毎回全体をやり直す場合の目安で、精度の保証ではない。</p>
   </section>
 
   <section>
@@ -444,7 +444,7 @@ h2 { letter-spacing: 0; }
       <thead><tr><th>内容</th><th>区分</th></tr></thead>
       <tbody>
         <tr><td>比較表と件数</td><td>カタログの集計（手元で実行）</td></tr>
-        <tr><td>12 s、3.4 s、0.12 s</td><td>CI の記録の転記</td></tr>
+        <tr><td>12 s、3.4 s、0.12 s</td><td>CI の記録（run 42465933711）の転記</td></tr>
         <tr><td>MSL・HTSE などの取り直し</td><td>配布元を取得して要約を経由（要旨のみ）</td></tr>
         <tr><td>13 件のライブラリの動作</td><td>欄の上では未実行（6 件の例は CI で成功。上の注）</td></tr>
       </tbody>
