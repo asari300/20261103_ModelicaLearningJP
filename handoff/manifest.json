@@ -1,6 +1,6 @@
 {
-  "git_base": "4507da507d77eb2de5f5f9c5755849b8f8d17831",
-  "created_utc": "2026-12-23T11:14:05.839389+00:00",
+  "git_base": "22636c2afe988e31234e7efb8d4bc6b6a0a90fde",
+  "created_utc": "2026-12-23T12:22:05.636181+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2401,6 +2401,351 @@
       "path": "data/numerics/stiff_stability.svg",
       "size": 5356,
       "sha256": "330965b4fe8cca92a8d43d235941a1c733f5258605dc808b6999c891624a4d8f"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/behaviour.csv",
+      "size": 7560,
+      "sha256": "25b4e0a40ecc590479f596c032f6cb8c9a2bbc3ae85c49bc5f0e6c40043165df"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/cells.csv",
+      "size": 46894,
+      "sha256": "202c61e4a2bfddeecd13e1f8672acd66fd05d90a6f8466be8c8102d3ca596e85"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/ci_steps.csv",
+      "size": 3065,
+      "sha256": "e133e3f9102a3228fc598def247d5418841a10825723eaf1f3e4099b11ea3ef6"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/impact.csv",
+      "size": 17299,
+      "sha256": "d60bd6bd3f42534ff359fb336425e2093ea0794b7c8ffb79b152a3ceb4e5485d"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/inventory.csv",
+      "size": 5465,
+      "sha256": "42004dcab42b2f52057c2c4902b2632c20725cf5a9efebb363fcd5bd452f0003"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/checkmodel_head.txt",
+      "size": 523,
+      "sha256": "97c9d99a2683765f6bfcc11891880a8c722d35025793654ce4e66e65c823ba4e"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_RC_s-auto.txt",
+      "size": 840,
+      "sha256": "84035dd0229a499f5eac24070668af0e422fec63edbe40b8847b598026b192e1"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_RC_s-dassl.txt",
+      "size": 903,
+      "sha256": "978d12b19d5d2693d70a917f6f70c8d2ea8c8a9f3f000103fdfbcd596801874b"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_RC_s-optimization.txt",
+      "size": 1029,
+      "sha256": "24032722c328d001c749b1e4e29b50f784616bea62cd7163f38c6e9a719345b5"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_RC_s-rungekutta.txt",
+      "size": 848,
+      "sha256": "1012ba236769c204c5fbd339cd22380dda8da00dba2d1fba517507acd58de9d0"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_RC_s-symSolver.txt",
+      "size": 1730,
+      "sha256": "72620598835ab6002bc7c1f8f55a4927c38b02bd2f38bc20623c95bf0edc7ea1"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/probe_Stiff2_s-dassl_jacobian-nonsense.txt",
+      "size": 600,
+      "sha256": "f272253be9d2b1f834ded7b1c9f02d668e0e0f3cd73aae69167b661c39a72021"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/logs/solver_defaults_head.txt",
+      "size": 2065,
+      "sha256": "381003c989515bce3728e9f696b29bf109c90754166062bd92521c012573b208"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/FluidCircuit.csv",
+      "size": 12002,
+      "sha256": "012c1ff5d9a41c52447357e9ca96ab2f79d249b10148ccea3c533776cc031fc8"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/HeatCapacity.csv",
+      "size": 11845,
+      "sha256": "4e5583c51c46e99969b77aa0f2ab5b44b8d5ad0df8a464b6b042df98e2b51a4e"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/HeatCapacityComponents.csv",
+      "size": 11848,
+      "sha256": "f6c52eabdf13541e0e243c81932876249fc5c957972a2e873767de42f2b0ae27"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/RC.csv",
+      "size": 12002,
+      "sha256": "9da1d4ad202542349d3b78672e74f7bce5e04033e1a683c1b99b51db9a6ba508"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/RCComponents.csv",
+      "size": 12012,
+      "sha256": "166e52decfe3d8c656d7553b2e6c33ce3a6ad347f6bdb38b1dbf1c24d39ceb6b"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/RoomControl.csv",
+      "size": 33502,
+      "sha256": "cb14304050493ff8b56589d71a09db233ae54bd2736fd27f796c04240d3a9758"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/SpringMass.csv",
+      "size": 22446,
+      "sha256": "7821e1e481de56ff320725c8f729562a7ca2ed66dd2c2469f5e996e1190deef4"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/SpringMassComponents.csv",
+      "size": 12667,
+      "sha256": "b43c252707bd9a8def986fd09aaa43cf4862d43b2681db4c7f9f60522620a024"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/counts.csv",
+      "size": 175,
+      "sha256": "7ba4a4be3c07629fcee42ac3ab31268c2dc321dac23cd14dd279bcce18918957"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/modelica-results/provenance.json",
+      "size": 82,
+      "sha256": "d0eacb73c106d09cd6fc08c83fa634f0873f8106b6df8a11c06be3ab90440433"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12/euler_steps.csv",
+      "size": 377,
+      "sha256": "2a949fda53d09943584be5ff45b05f056de6b4f5c6877ed1ed27819a7ec04cb9"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12/provenance.json",
+      "size": 241,
+      "sha256": "4b0523e375de6e2125a37b7e498dd2ad03e785778c1b773c5c71840412367d61"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/acceptable_iter.csv",
+      "size": 353,
+      "sha256": "c93119cecb2f72d3b97fcfac390c6baaf2a69a92f5e3544d04d5d253ffd17332"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/fmu_directional.csv",
+      "size": 587,
+      "sha256": "d4d9fc2799a14a8b03e82fa06d72bf2d4c0033095b48fbd6060c7195cd87604d"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/gbode_other_models.csv",
+      "size": 4612,
+      "sha256": "7b6fd719054822c37e03f6fe39aaf3efd8bd896e54b0556a3d20d9ae30fdf6fc"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/init_other_models.csv",
+      "size": 5921,
+      "sha256": "01a2914030264cd925bab02a4053dbd8a5a76297ca092748c8128e213d10e344"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/jacobian_threads.csv",
+      "size": 1125,
+      "sha256": "e5391fd6a2b76bc168de4606e47692e769bc9634b5c8bd143f35c2ba3cf075a2"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/ls_scope.csv",
+      "size": 1524,
+      "sha256": "4d5b0a17da6824c85dcb865a0eed7e4a0060978fac75ce08dcbc7191dc565a6c"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/objective_forms.csv",
+      "size": 1001,
+      "sha256": "408644fd95dfe9ad60ade6c9351f56c3df6f449914e53ad1e1652f71f08f9a53"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/override_map.csv",
+      "size": 1156,
+      "sha256": "4c629935fd805d6ca0fc9640748ea910e39715c991ddcc577b7bc15d16c9081d"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/open-causes-2026-12b/provenance.json",
+      "size": 736,
+      "sha256": "d1e53ed4e97feffe5575bee48e88a2922e6a1bcddd30b2b54cd469d9ab9d09a4"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-extra-b/omc_event_sens.csv",
+      "size": 739,
+      "sha256": "215cd6a9b50ff502cd05304f55f820a63758e121a9126590df08760d33ca6161"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-extra-b/omc_fmi3_export.csv",
+      "size": 158,
+      "sha256": "0e4571565fe51c05813de239e6b57556045a3ccbf49d6808d990f0deccc30b1b"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-extra-b/omc_hier.csv",
+      "size": 457,
+      "sha256": "5ac798202e2cf1c543a5a65e5e9c7014daf76a6705bae3c6e2bd8ffa51622789"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-extra-b/omc_tunable_probe.csv",
+      "size": 325,
+      "sha256": "05be8a874a62b55b4955199fbd4de6a3f79fa4f399a97b83ce666baeb97606e4"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/opt_batch_u.csv",
+      "size": 370,
+      "sha256": "fb853b47b23b493688e9d76ed30bc39ad79eb3a3a6802083eca24d5220470322"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/opt_no_optimica.csv",
+      "size": 211,
+      "sha256": "6c6d216a687d3b142ffc9d61ab34faf6153701a737b5d8a7e25b4f34264c4e95"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/opt_reference.csv",
+      "size": 447,
+      "sha256": "4855a25d6939e745484bd619c966e4b98f20aa74e1e8ee1b764fffcf88de8651"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/opt_room_q.csv",
+      "size": 2994,
+      "sha256": "fb313a21b4aed0e593e0647695b5be58a4aa3173b994bb486335ee7f7248d5c4"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/opt_runs.csv",
+      "size": 1136,
+      "sha256": "b220ed07aef4dcfd5409e4a5bd5986bc3ffb81fd6b39b649440d84496ac1f3b5"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/override_probe.csv",
+      "size": 884,
+      "sha256": "95e879dd7df62563fd34f95f1cbbfa4762db28f8eb99457c97d40afd35aaccdf"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/provenance.json",
+      "size": 558,
+      "sha256": "ef4299b7e4492427279aa55a478430865708ec447a3f658f2bd11dac12d94ed3"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/sens_fd.csv",
+      "size": 1571,
+      "sha256": "f5572c1edca39b6d349c91c59196feeff326456bf76057efdaeda29a4f605b7a"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/sens_ida.csv",
+      "size": 623,
+      "sha256": "f185e7a2a64eed84c4aa7aaff4d398eee7c616a5a15b03225449420bc03962df"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/sens_traps.csv",
+      "size": 582,
+      "sha256": "84953aba7ac018d0a25126aef6f826bf440b10f19b882c15adead50163728e43"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/optimization-om/sweep_grid.csv",
+      "size": 1624,
+      "sha256": "e896ea2f2090a7394169e01cb60ad29f5209b198c06dee67fcaad92bf890a359"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/provenance.json",
+      "size": 2250,
+      "sha256": "e5d9b56befa494b2a9d11e2a21e35755408a9623aa9d774de5fa602ad59cc3f4"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-extra-a/omc_init.csv",
+      "size": 1246,
+      "sha256": "ffb694ca76cc4ddfc72160ad640e1c0698eca30777d34f314c3df2f589d9b652"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-extra-a/omc_init_nls.csv",
+      "size": 634,
+      "sha256": "870f60069cfd54d2a9a1a1f666590057f0a5e7b6ddf1a066086d357b46f11fb7"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-extra-a/provenance.json",
+      "size": 365,
+      "sha256": "e2716305acf803270c67943ff0cb2b7cedef6a2ae32829b334e45f938e77928d"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-extra-b/omc_stiff.csv",
+      "size": 325,
+      "sha256": "c1da5604613900eb9cbf5fdfd9e2696fd359c8a53dd24bfc85d419298dc8bccc"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-fmu-types/me_description.csv",
+      "size": 2356,
+      "sha256": "1ff479c5531d9e27882a93d68a14396daca3df3b4b34529b4eb2d19e1d2ce17d"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-fmu-types/omc_export.csv",
+      "size": 181,
+      "sha256": "2c7759db23a3a9cb6bddf863cc5148dec7bf6ddec2a38c18aa4754258b54df96"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/flags.csv",
+      "size": 1650,
+      "sha256": "bab7c47395505c4ea87971af789a4a5002c10509520e2c9a674427ac25f534ec"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/fmu_description.csv",
+      "size": 4005,
+      "sha256": "20c8d31a649183815bae3384865f2ac192c94ea152d7d5d4c221e8335a43d29b"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/intervals.csv",
+      "size": 1218,
+      "sha256": "9ad9e53262df8f5885820cce9e8dc17987703901ca8694304146c20fff70bacb"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/methods.csv",
+      "size": 2568,
+      "sha256": "76365b4306f6dce803aee4adfc5c27db650afa58ea48ec63eb30dc4a76e58515"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/provenance.json",
+      "size": 616,
+      "sha256": "f61432545bcd6bfd405caee632ab58d5338cf213c79e93f49da16053d55bf546"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/solver-om/tolerance.csv",
+      "size": 3770,
+      "sha256": "55274d34c5848fe89b2320d597b359fac10be1d8b9d3ff1a1af3b646e30ca3cb"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/summary.csv",
+      "size": 14718,
+      "sha256": "5032d77a687b98f8b801a31c085ca53d5730cdb6f1e3a79d5b1bc0ec2e1f2971"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/gbode_methods.csv",
+      "size": 1420,
+      "sha256": "778a6887790d8012b8a5106b89b8c43c52f3505fb7061fcb50084266070e1376"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/ipopt_relax.csv",
+      "size": 437,
+      "sha256": "06147e8fbd9815b2e35d68da09cdf131f3ca8c5545e9c11b6167946f25c77e09"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/nominal_atol.csv",
+      "size": 58,
+      "sha256": "43302e60edc00a5ecbc054b5748ec5f55364fa8cdbbadab27d8801744503b797"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/np_refine.csv",
+      "size": 695,
+      "sha256": "70b11d43da8fc42c2fa74ce8f8dc962e7d5aea4a1210df7e79a7f2bb2222b328"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/omc_libs.csv",
+      "size": 5,
+      "sha256": "8b911a8716b94442f9ca3dff20584048536e4c2f47b8b5bb9096cbd43c3432d5"
+    },
+    {
+      "path": "data/omc-version-drift-2026-12/unknowns-2026-12/provenance.json",
+      "size": 235,
+      "sha256": "ac9d9efddb3a38b6ebfdf4a907a8e0fc099fa6c0c2aa0f1752ed81d32995e03a"
     },
     {
       "path": "data/open-causes-2026-12/README.md",
@@ -4974,13 +5319,18 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 174257,
-      "sha256": "a6d37ff16decbfce5c2435b33287102febea2d80c78e03ee3a99cb6421fd59d1"
+      "size": 174723,
+      "sha256": "874a09301b50cc3af37f8b0887aa58ab05d106a2310b866957e07d5e15f3d620"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
-      "size": 34452,
-      "sha256": "6c8beb8da9ed06602dc6a4095ed87b660b7a106b086ef54ea33ec79c7c7b9da1"
+      "size": 36013,
+      "sha256": "4758d880b60503890b9ec8eec7e8c53259b274a094bb80335bd21ff0e4aecc93"
+    },
+    {
+      "path": "doc/reports/2026-12-23-omc-1.28-drift.md",
+      "size": 20998,
+      "sha256": "fedf7ab7d9ddb7b73cbcbec9e6d068e44e0149452c7b117a20a6ade09f09b427"
     },
     {
       "path": "doc/reports/REQUIREMENTS.md",
@@ -5219,8 +5569,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 148128,
-      "sha256": "1876bcc9164b1ad4871a5e75a201d6b289347ee0785dca8162ccf803dd3a1766"
+      "size": 148957,
+      "sha256": "42bba6921b3f2c5e2d82d922726dbc937f4497dd5969f05b6fc982332a9bbe7b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -7108,6 +7458,16 @@
       "sha256": "aa257ababfa9a28556289ac91a01e4d06772eeb6c545b51ea307702e4e2e66bb"
     },
     {
+      "path": "doc/sessions/S196-omc-version-drift/slides.html",
+      "size": 4175,
+      "sha256": "f3a2b3cf719b8c94a7393c56bbf72bc8e1df11c2b7d3970bde37579a1de70f7d"
+    },
+    {
+      "path": "doc/sessions/S196-omc-version-drift/\u89e3\u8aac\u66f8.md",
+      "size": 3723,
+      "sha256": "73a6e25117fe7f35c0ca9f1f04c923ae54d7abd1fa118dd609a4862535f80ec2"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7498,9 +7858,14 @@
       "sha256": "03fd108a1e9739b0bad4559f97cc09b2f749cdf98dfd366465d4b46d9192895e"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S196-omc-version-drift.md",
+      "size": 2104,
+      "sha256": "545cc99741646eb95521ef03e669d0dfc1f2f502961cb5fd48e4f8406c5963d4"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 19393,
-      "sha256": "a63243b40740c30732c9671c9a15e14903b8f29d7bb316b084460267928cdc5d"
+      "size": 19772,
+      "sha256": "2b0ecd687e29bc2d496dc82fda8f0b122ae3f608d8831992442caf55a3c39ea9"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -8503,6 +8868,11 @@
       "sha256": "7aeaecf292e61e4b4b8979bf75302b131ad303d6aa136fdff778a730fc5d9589"
     },
     {
+      "path": "log/work/2026-12-23-s196-omc-version-drift.md",
+      "size": 5401,
+      "sha256": "5f02aba186e5cd7510c7743b034df3b612a1ce65703f9840b2276347f60e537c"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -9271,6 +9641,51 @@
       "path": "src/Modelica/omc-behaviour/solver_defaults.mos",
       "size": 1290,
       "sha256": "25f1823fdb691c0b17d821390375e798fd6832145198494f232c7cc2353583c8"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/README.md",
+      "size": 1784,
+      "sha256": "dcdec3c7d05ebca9b8b8bce12e6f796b74b53f659285d82bf9052f9e1134e04d"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/compare_records.py",
+      "size": 7405,
+      "sha256": "6d3a9672ab50cc79b375901a03c6cef4c48ccda52356c7c9342e3d5ef6f24a7e"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_extra_b_fmu.py",
+      "size": 3126,
+      "sha256": "c2acd8a7936e874fa92a104c6c05a623b4ebec70da72e356d95bb41c5065cb8f"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_fmu_desc.py",
+      "size": 2018,
+      "sha256": "d0d9edc6c6d35f179dafe3f6235df81deec10d40bbd3e53908ee709eecda4ce2"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_fmu_types.py",
+      "size": 1096,
+      "sha256": "8e1ab60bc46f559d10090e9d983d878fba7a454e112be02b374d7230729bbef6"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_modelica_results.py",
+      "size": 2329,
+      "sha256": "4c794935c490c4d2ee98ab3448ebe4fca358f80c4281cb49977d417b17f99cc4"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_probe_flags.py",
+      "size": 1444,
+      "sha256": "24edeba709144fe6c99096b5a3c9a4e899c2e32de3e678faf87ab15c9aa74c4d"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/drv_solver_extra_b.py",
+      "size": 772,
+      "sha256": "d6bfba7c24f012aaaa7f79f7eb01bb4f2348f951ada2664f7909c2c7b9bd48bb"
+    },
+    {
+      "path": "src/Modelica/omc-version-drift/find_impact.py",
+      "size": 4758,
+      "sha256": "cdcfe10b5121d37d0cc4614dc25534a5f13e9c25f64bbfebe236e6faa85bc90a"
     },
     {
       "path": "src/Modelica/open-causes-2026-12/refresh_open_causes_2026_12.py",
@@ -10948,6 +11363,11 @@
       "sha256": "70a444a9536128d9b37c566fe4d8e00930f8e08233ff434156f6186de3e87531"
     },
     {
+      "path": "tests/test_omc_version_drift.py",
+      "size": 8699,
+      "sha256": "782874e148234094b881e7b163acaaaf5bc320bf4d91393689cc9e10a0a03ff6"
+    },
+    {
       "path": "tests/test_open_causes_2026_12.py",
       "size": 11807,
       "sha256": "f01d056865c05a0ad0b50d2db6d11d6f0f74b42301c6e0ec6506f04c9b9ab1dd"
@@ -11229,8 +11649,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3798,
-      "sha256": "5fd7173781346bc4e8e0dea510e85cfae02df53a47c4bba57ca1da30a10a8f3e"
+      "size": 3831,
+      "sha256": "cc1efe9fdc1e201604a47b4152b9bea199db03ded74b8d9f2248231ebb83b6ce"
     }
   ]
 }
