@@ -1,0 +1,8 @@
+case,rc,result
+dassl_with_idaSensitivity,0,ran; $Sensitivities values: C=0 G=0 Q=0 TOut=0
+ida_without_idaSensitivity,0,ran; sensitivity variables in the result: 0
+csv_output_with_sensitivities,0,ran; columns in the csv: 7; sensitivity columns: 4
+built_without_calculateSensitivities,255,failed: ##IDA## In function IDASensInit: One of the function inputs is illegal.; result file: missing
+probe_parameters_with_sensitivities,0,parameters: a g
+probe_dependent_follows,0,d y_b / d a at 1 s = 3; d y_a / d a = 1
+manual_lotkavolterra,0,sensitivity variables: 8; with a nonzero value: 8

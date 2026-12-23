@@ -1,0 +1,13 @@
+{
+  "omc": "OpenModelica v1.28.0-dev.beta.2+cmake (dpkg: omc 1.28.0~dev.beta.2-1)",
+  "omc_note": "A development version. The course and CI pin 1.27.2 (omc=1.27.2-1); 1.27.2 was not installed and was not re-run: the 1.27.2 side of every comparison is the committed record under data/<dir>/.",
+  "msl": "4.1.0 (Modelica 4.0.0+maint.om was loaded on purpose only by src/Modelica/omc-behaviour/msl_400.mos)",
+  "sundials_header": "7.8.0 (/usr/include/omc/sundials/sundials/sundials_config.h); the 1.27.2 FMUs carry SUNDIALS 5.4.0 (data/solver-om/fmu_description.csv)",
+  "date": "2026-12-23",
+  "machine": "WSL2, 8 GB RAM; omc run one at a time",
+  "method": "A scratch copy of src/ and data/ (outside the repository) was made; the unchanged refresh scripts ran there and wrote into the copy's data/. Files written after the copy are under this folder, one sub-folder per original data/<dir>. Existing data/ and src/ were not written.",
+  "drivers": "Where a script could not run unchanged on 1.28.0-dev, a driver in src/Modelica/omc-version-drift/ runs the same functions: the CI check was made non-fatal and the checkModel counts read from the 1.28 message (refresh_modelica_results), the FMU part split by FMI version (refresh_optimization_extra_b), the omc part only (refresh_solver_extra_b, refresh_solver_fmu_types, the FMU description of refresh_solver_om).",
+  "not_run": "FMPy is not installed in any environment on the machine and was not added: solver-om fmu_error/fmu_tolerance/fmu_flags_swap, solver-fmu-types me_error/me_events/fmpy_solvers, solver-borrow, optimization-fmi, the FMU checks of verify_results.py. Buildings (installed 12.1.2 and others, CI v12.1.0) and the pinned-commit libraries of the ibpsa-aixlib job were not run. optimization-tools calls the GitHub API (not fetched).",
+  "classes": "same = identical strings; round = numeric cells within a relative difference of 1e-3 (the pages quote 3 digits); number = an integer cell differs or a relative difference above 1e-3; behave = a text cell differs, a row exists on one side only, or the columns differ. Wall times and /tmp/tmp* names are ignored.",
+  "timing": "omc was run 31 times for about 640 s in total (one at a time); the wall times are not stored in the CSVs"
+}

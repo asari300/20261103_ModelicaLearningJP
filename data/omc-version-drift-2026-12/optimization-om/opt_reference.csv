@@ -1,0 +1,8 @@
+item,value
+"batch const u=1 (implicit Euler, 16 intervals)",0.5077316161
+"batch const u=1 (continuous, closed form)",0.5179132266
+"batch optimum (implicit Euler, 16 intervals)",0.5578488381
+"room J, q = 1 kW for 24 h (implicit Euler, 96 intervals)",1626.487641
+"room J, q = 6 kW for 24 h (implicit Euler, 96 intervals)",208.7790849
+"room J optimum (implicit Euler, 96 intervals)",14.31912159
+"room J of the omc q (np=1), re-evaluated",14.31912068

@@ -1,0 +1,12 @@
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_ASSERT        | debug   | The model was not compiled with -g=Optimica and the corresponding goal function. The optimization solver cannot be used.
+LOG_STDOUT        | warning | Integrator attempt to handle a problem with a called assert.
+LOG_ASSERT        | debug   | The model was not compiled with -g=Optimica and the corresponding goal function. The optimization solver cannot be used.
+LOG_STDOUT        | info    | model terminate | Simulation terminated by an assert at time: 0
+LOG_STATS         | info    | ### STATISTICS ###
+|                 | |       | | timer
+|                 | |       | | |  0.000844457s          reading init.xml
+|                 | |       | | |  0.000105431s          reading info.xml
+|                 | |       | | |  0.000182377s [ 12.7%] pre-initialization
+|                 | |       | | |  0.000944897s [ 65.6%] initialization
+|                 | |       | | |            0s [  0.0%] steps

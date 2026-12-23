@@ -1,0 +1,147 @@
+dir,file,class,rows_old,rows_new,cells_round,cells_number,cells_behave,max_rel_diff,note,old_omc
+modelica-results,FluidCircuit.csv,same,502,502,0,0,0,0,,OpenModelica 1.27.2
+modelica-results,HeatCapacity.csv,round,502,502,501,0,0,2.44e-06,,OpenModelica 1.27.2
+modelica-results,HeatCapacityComponents.csv,round,502,502,501,0,0,4.26e-06,,OpenModelica 1.27.2
+modelica-results,RC.csv,round,502,502,501,0,0,4.23e-05,,OpenModelica 1.27.2
+modelica-results,RCComponents.csv,round,502,502,501,0,0,4.23e-05,,OpenModelica 1.27.2
+modelica-results,RoomControl.csv,number,1012,1012,1436,9,0,1,,OpenModelica 1.27.2
+modelica-results,SpringMass.csv,number,502,502,988,14,0,0.00545,,OpenModelica 1.27.2
+modelica-results,SpringMassComponents.csv,number,502,502,499,2,0,0.00303,,OpenModelica 1.27.2
+modelica-results,comparison.csv,not_rerun,,,,,,,derived (the figure module builds it from the CSVs),OpenModelica 1.27.2
+modelica-results,counts.csv,same,8,8,0,0,0,0,,OpenModelica 1.27.2
+solver-om,comparison.csv,not_rerun,,,,,,,derived (the figure module builds it from the CSVs),OpenModelica 1.27.2
+solver-om,flags.csv,behave,18,18,0,20,15,1,,OpenModelica 1.27.2
+solver-om,fmu_description.csv,behave,76,70,0,3,24,1,row count differs,OpenModelica 1.27.2
+solver-om,fmu_error.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-om,fmu_flags_swap.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-om,fmu_tolerance.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-om,intervals.csv,behave,36,36,0,36,2,1,,OpenModelica 1.27.2
+solver-om,methods.csv,behave,39,39,0,47,166,1,,OpenModelica 1.27.2
+solver-om,tolerance.csv,number,96,96,0,120,0,0.993,,OpenModelica 1.27.2
+solver-extra-a,clock_align.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,clock_loop.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,clock_steps.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,dense_events.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,dense_interp.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,dense_outputs.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,fixed_steps.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,init_basin.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,init_first_step.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,omc_init.csv,same,17,17,0,0,0,0,,OpenModelica 1.27.2
+solver-extra-a,omc_init_nls.csv,same,12,12,0,0,0,0,,OpenModelica 1.27.2
+solver-extra-a,sparse_fill.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-a,sparse_gmres.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,dde.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,heat_mol.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,imex.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,omc_stiff.csv,number,7,7,2,6,0,0.507,,OpenModelica 1.27.2
+solver-extra-b,parallel_counts.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,rri_chain.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,rri_cheapest.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,rri_order.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,sde_errors.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,sens_cost.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-extra-b,sens_error.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+solver-fmu-types,comparison.csv,not_rerun,,,,,,,derived (the figure module builds it from the CSVs),OpenModelica 1.27.2
+solver-fmu-types,fmpy_solvers.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-fmu-types,me_description.csv,behave,45,45,0,0,9,0,,OpenModelica 1.27.2
+solver-fmu-types,me_error.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-fmu-types,me_events.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-fmu-types,omc_export.csv,behave,4,4,0,0,2,0,,OpenModelica 1.27.2
+solver-borrow,comparison.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-borrow,cs_reinit.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-borrow,cvode_events.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-borrow,events_borrow.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+solver-borrow,rhs_borrow.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+unknowns-2026-12,de_resample.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+unknowns-2026-12,gbode_methods.csv,number,24,24,1,37,0,0.975,,OpenModelica 1.27.2
+unknowns-2026-12,ipopt_relax.csv,same,3,3,0,0,0,0,,OpenModelica 1.27.2
+unknowns-2026-12,lhs_quantile.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+unknowns-2026-12,nominal_atol.csv,behave,1,2,0,0,1,0,row count differs,OpenModelica 1.27.2
+unknowns-2026-12,np_refine.csv,same,12,12,0,0,0,0,,OpenModelica 1.27.2
+unknowns-2026-12,omc_libs.csv,behave,23,0,0,0,23,0,row count differs,OpenModelica 1.27.2
+unknowns-2026-12,ros2_check.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,euler_steps.csv,number,6,6,0,22,0,0.999,,OpenModelica 1.27.2
+open-causes-2026-12,horizon_cut.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,horizon_tolerance.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,nm_clip.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,phase_info.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,stall_study.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12,velimplicit_dt.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+open-causes-2026-12b,acceptable_iter.csv,same,5,5,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,bayes_coverage_runs.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,bdf_index.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,cpu_speed.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,direct_vs_cg.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,estimator_ratio.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,fmu_directional.csv,same,8,8,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,gbode_other_models.csv,same,65,65,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,init_other_models.csv,same,120,120,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,interval_decomposition.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,jacobian_threads.csv,same,4,4,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,ls_scope.csv,same,14,14,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,newton_cut.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,nominal_design.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,objective_forms.csv,same,12,12,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,override_map.csv,same,17,17,0,0,0,0,,v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,parallel_pinned.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,parallel_record.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,pareto_chords.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,pareto_power.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,reference_order.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,ridge_scale.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b,switch_noise.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,bayes_reseed.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,bdf_startup.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,estimator_accepted.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,gbm_default.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,interval_reseed.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,ls_other_solvers.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,newton_stale.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,nominal_edge.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,parallel_load.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+open-causes-2026-12b-audit,switch_other.csv,not_rerun,,,,,,,not an omc record (Python experiment),v1.28.0-dev.beta.2+cmake
+optimization-om,comparison.csv,not_rerun,,,,,,,derived (the figure module builds it from the CSVs),OpenModelica 1.27.2
+optimization-om,opt_batch_u.csv,same,16,16,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,opt_no_optimica.csv,same,2,2,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,opt_reference.csv,same,7,7,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,opt_room_q.csv,same,96,96,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,opt_runs.csv,number,9,9,0,25,0,1,,OpenModelica 1.27.2
+optimization-om,override_probe.csv,same,15,15,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,sens_fd.csv,same,28,28,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,sens_ida.csv,same,12,12,0,0,0,0,,OpenModelica 1.27.2
+optimization-om,sens_traps.csv,behave,7,7,0,0,2,0,,OpenModelica 1.27.2
+optimization-om,sweep_grid.csv,same,42,42,0,0,0,0,,OpenModelica 1.27.2
+optimization-extra-b,ad_fd_error.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,ad_summary.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,commercial_b.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,est_ekf.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,est_kf.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,est_mhe.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,ev_ad.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,ev_fd.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,ev_staircase.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mf_screen.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mf_twolevel.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mi_pattern.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mi_resistance.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mi_rules.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,mi_scale.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,omc_event_sens.csv,same,15,15,0,0,0,0,,OpenModelica 1.27.2
+optimization-extra-b,omc_fmi3_export.csv,behave,1,1,0,0,1,0,,OpenModelica 1.27.2
+optimization-extra-b,omc_hier.csv,same,4,4,0,0,0,0,,OpenModelica 1.27.2
+optimization-extra-b,omc_tunable_probe.csv,behave,6,6,0,0,3,0,,OpenModelica 1.27.2
+optimization-extra-b,rl_curve.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-extra-b,rl_reference.csv,not_rerun,,,,,,,not an omc record (Python experiment),OpenModelica 1.27.2
+optimization-fmi,capability_flags.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,comparison.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,fmi_calls.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,mpc_replay.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,parameter_timing.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,parameters.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,sensitivity_fd.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,sweep_check.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-fmi,sweep_results.csv,not_rerun,,,,,,,needs FMPy (not installed; not added),OpenModelica 1.27.2
+optimization-tools,boptest_testcases.csv,not_rerun,,,,,,,calls the GitHub API (not fetched),OpenModelica 1.27.2
+optimization-tools,omc_distribution.csv,not_rerun,,,,,,,calls the GitHub API (not fetched),OpenModelica 1.27.2
+optimization-tools,repos.csv,not_rerun,,,,,,,calls the GitHub API (not fetched),OpenModelica 1.27.2

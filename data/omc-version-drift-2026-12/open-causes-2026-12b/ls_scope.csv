@@ -1,0 +1,15 @@
+model,what,flags,completed,steps,f_calls,jac_calls,max_diff_from_default,log_ls_lines,solver_words_in_log_ls,note
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,(default),yes,79,93,21,0.000e+00,168,klu,
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=lapack,yes,79,93,21,2.220e-15,168,lapack,
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=klu,yes,79,93,21,0.000e+00,168,klu,
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=umfpack,no,,,,,0,,Execution failed!
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=totalpivot,yes,79,93,21,2.220e-15,168,,
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=klu -lssMinSize=10,yes,79,93,21,0.000e+00,168,klu,
+OpenCauses.LinLoop,algebraic loop of 40 unknowns,-ls=lis -lssMinSize=10,yes,79,93,21,2.220e-15,168,lis,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",(default),yes,252,302,40,0.000e+00,1,,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=lapack,yes,252,302,40,0.000e+00,1,,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=klu,yes,252,302,40,0.000e+00,1,,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=umfpack,no,,,,,0,,Execution failed!
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=totalpivot,yes,252,302,40,0.000e+00,1,,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=klu -lssMinSize=10,yes,252,302,40,0.000e+00,1,,
+OpenCauses.ChainOde,"ODE with 200 states, no algebraic system",-ls=lis -lssMinSize=10,yes,252,302,40,0.000e+00,1,,

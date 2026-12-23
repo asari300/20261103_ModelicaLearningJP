@@ -1,0 +1,66 @@
+model,solver,gbm,tolerance,completed,steps,f_calls,jac_calls,error_test_failures,max_diff_from_reference
+OpenCauses.Robertson,reference check,dassl 1e-12 vs cvode 1e-12,1e-12,yes,,,,,4.040e-11
+OpenCauses.Robertson,dassl,,1e-06,yes,92,137,23,6,2.564e-06
+OpenCauses.Robertson,dassl,,1e-08,yes,218,306,29,9,9.166e-08
+OpenCauses.Robertson,cvode,,1e-06,yes,188,357,5,17,3.705e-05
+OpenCauses.Robertson,cvode,,1e-08,yes,220,354,5,13,1.985e-07
+OpenCauses.Robertson,gbode,esdirk4,1e-06,yes,61,438,16,0,3.409e-07
+OpenCauses.Robertson,gbode,esdirk4,1e-08,yes,86,777,17,0,2.958e-08
+OpenCauses.Robertson,gbode,radauIIA3,1e-06,yes,49,262,24,0,1.840e-07
+OpenCauses.Robertson,gbode,radauIIA3,1e-08,yes,86,503,58,0,4.404e-09
+OpenCauses.Robertson,gbode,radauIIA2,1e-06,yes,76,288,44,0,8.796e-07
+OpenCauses.Robertson,gbode,radauIIA2,1e-08,yes,205,735,41,0,2.052e-08
+OpenCauses.Robertson,gbode,dopri45,1e-06,yes,36427,267024,0,8077,3.860e-04
+OpenCauses.Robertson,gbode,dopri45,1e-08,yes,34314,219336,0,2242,1.985e-07
+OpenCauses.VanDerPol,reference check,dassl 1e-12 vs cvode 1e-12,1e-12,yes,,,,,6.147e-08
+OpenCauses.VanDerPol,dassl,,1e-06,yes,720,1123,76,17,2.482e-02
+OpenCauses.VanDerPol,dassl,,1e-08,yes,1408,2068,87,19,1.528e-04
+OpenCauses.VanDerPol,cvode,,1e-06,yes,626,949,13,55,7.726e-03
+OpenCauses.VanDerPol,cvode,,1e-08,yes,1326,1797,23,78,5.012e-04
+OpenCauses.VanDerPol,gbode,esdirk4,1e-06,yes,314,3261,205,10,3.402e-04
+OpenCauses.VanDerPol,gbode,esdirk4,1e-08,yes,725,7334,327,4,1.068e-05
+OpenCauses.VanDerPol,gbode,radauIIA3,1e-06,yes,315,2257,186,15,1.146e-05
+OpenCauses.VanDerPol,gbode,radauIIA3,1e-08,yes,641,4216,276,10,3.983e-07
+OpenCauses.VanDerPol,gbode,radauIIA2,1e-06,yes,694,3041,323,12,2.818e-03
+OpenCauses.VanDerPol,gbode,radauIIA2,1e-08,yes,2167,8768,372,0,8.802e-05
+OpenCauses.VanDerPol,gbode,dopri45,1e-06,yes,3428,21936,0,228,1.611e-04
+OpenCauses.VanDerPol,gbode,dopri45,1e-08,yes,4897,29532,0,25,2.388e-07
+OpenCauses.LotkaVolterra,reference check,dassl 1e-12 vs cvode 1e-12,1e-12,yes,,,,,5.959e-10
+OpenCauses.LotkaVolterra,dassl,,1e-06,yes,243,296,16,0,2.446e-05
+OpenCauses.LotkaVolterra,dassl,,1e-08,yes,517,627,23,0,9.255e-07
+OpenCauses.LotkaVolterra,cvode,,1e-06,yes,206,241,4,4,6.441e-05
+OpenCauses.LotkaVolterra,cvode,,1e-08,yes,451,503,8,6,2.033e-06
+OpenCauses.LotkaVolterra,gbode,esdirk4,1e-06,yes,116,1112,77,0,1.294e-05
+OpenCauses.LotkaVolterra,gbode,esdirk4,1e-08,yes,266,2704,110,0,3.106e-07
+OpenCauses.LotkaVolterra,gbode,radauIIA3,1e-06,yes,119,708,80,0,6.948e-06
+OpenCauses.LotkaVolterra,gbode,radauIIA3,1e-08,yes,248,1518,119,0,1.923e-07
+OpenCauses.LotkaVolterra,gbode,radauIIA2,1e-06,yes,252,1053,141,0,1.443e-04
+OpenCauses.LotkaVolterra,gbode,radauIIA2,1e-08,yes,783,3062,74,0,3.102e-06
+OpenCauses.LotkaVolterra,gbode,dopri45,1e-06,yes,133,798,0,0,2.844e-07
+OpenCauses.LotkaVolterra,gbode,dopri45,1e-08,yes,263,1578,0,0,8.004e-09
+OpenCauses.Linear2,reference check,dassl 1e-12 vs cvode 1e-12,1e-12,yes,,,,,1.670e-11
+OpenCauses.Linear2,dassl,,1e-06,yes,154,185,28,3,3.450e-06
+OpenCauses.Linear2,dassl,,1e-08,yes,341,406,35,6,7.121e-08
+OpenCauses.Linear2,cvode,,1e-06,yes,134,184,3,8,8.335e-06
+OpenCauses.Linear2,cvode,,1e-08,yes,251,300,5,7,1.314e-07
+OpenCauses.Linear2,gbode,esdirk4,1e-06,yes,71,402,1,0,2.954e-07
+OpenCauses.Linear2,gbode,esdirk4,1e-08,yes,162,953,2,0,5.723e-09
+OpenCauses.Linear2,gbode,radauIIA3,1e-06,yes,87,293,1,0,2.444e-07
+OpenCauses.Linear2,gbode,radauIIA3,1e-08,yes,177,605,1,0,9.408e-09
+OpenCauses.Linear2,gbode,radauIIA2,1e-06,yes,188,421,1,0,1.357e-06
+OpenCauses.Linear2,gbode,radauIIA2,1e-08,yes,554,1259,1,0,4.157e-08
+OpenCauses.Linear2,gbode,dopri45,1e-06,yes,1547,9978,0,116,2.226e-06
+OpenCauses.Linear2,gbode,dopri45,1e-08,yes,1613,10164,0,81,5.372e-08
+StiffExperiments.Chain,reference check,dassl 1e-12 vs cvode 1e-12,1e-12,yes,,,,,1.282e-11
+StiffExperiments.Chain,dassl,,1e-06,yes,147,178,20,3,2.782e-06
+StiffExperiments.Chain,dassl,,1e-08,yes,286,320,27,3,2.595e-08
+StiffExperiments.Chain,cvode,,1e-06,yes,122,149,3,2,1.042e-05
+StiffExperiments.Chain,cvode,,1e-08,yes,229,268,5,5,4.547e-08
+StiffExperiments.Chain,gbode,esdirk4,1e-06,yes,64,527,5,0,2.808e-07
+StiffExperiments.Chain,gbode,esdirk4,1e-08,yes,144,1346,3,0,1.151e-08
+StiffExperiments.Chain,gbode,radauIIA3,1e-06,yes,74,339,5,0,1.187e-07
+StiffExperiments.Chain,gbode,radauIIA3,1e-08,yes,148,800,4,0,5.590e-09
+StiffExperiments.Chain,gbode,radauIIA2,1e-06,yes,141,488,4,0,7.295e-07
+StiffExperiments.Chain,gbode,radauIIA2,1e-08,yes,428,1560,2,0,1.585e-08
+StiffExperiments.Chain,gbode,dopri45,1e-06,yes,164,1032,0,8,1.056e-06
+StiffExperiments.Chain,gbode,dopri45,1e-08,yes,233,1428,0,5,4.912e-08

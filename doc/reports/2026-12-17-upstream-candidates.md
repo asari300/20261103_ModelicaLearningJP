@@ -201,3 +201,17 @@
 - 最新版の実行体（OpenModelica の nightly か v1.28.0-dev.beta.1、Rumoca v0.11.1）を手元に入れて、候補 2・4・5・6 を確かめ直すと、報告するかどうかを決められる。入れるかは所有者の判断。
 - 検索は GitHub の issue 検索の API（2026-12-17 に実行。結果の件数は日々変わる）。「見つからなかった」は、その検索語の範囲でのこと。
 - 出典（確認日 2026-12-17）: OpenModelica v1.27.2 と master の `cvode_solver.c`・`fmu2_model_interface.c`・`fmu_model_interface.c`・`simulation_options.c`・`simulation_input_xml.c`（raw.githubusercontent.com）。OpenModelica の PR #16425・#17800・#15915・#16027 と issue #5696・#7371・#17749・#18177・#18896（GitHub の API）。Rumoca の v0.10.4 と main の `support-status.md`・`cli.md`・`solvers.md`。FMPy v0.3.26 と v0.3.32 の `simulation.py`、v0.3.30 のリリースと issue #882。
+
+## 付 2. OpenModelica 1.28.0-dev.beta.2: LOG_SOLVER の CVODE の設定の行で、次数の欄に反復の名前が出る（S196）
+
+- 何が起きるか: `-lv=LOG_SOLVER` で `-s=cvode`（`-s=auto` でも同じ）を動かすと、「CVODE maximum integration order CV_ITER_NEWTON」という行が出て、少し後に「CVODE maximum integration order 5」が出る。前者は次数でなく、非線形反復の名前を印字している（`data/omc-version-drift-2026-12/logs/solver_defaults_head.txt` の 23 行と 31 行）。
+- 版と環境: 1.28.0-dev.beta.2+cmake、MSL 4.1.0、`ModelicaLearningJP.RC`。2026-12-23、手元の omc。
+- 注意: 1.27.2 の実行体で同じ行が出るかは確かめていない【未確認】。表示だけの食い違いで、結果の数字には影響しない見込み。
+- 上流の既存の報告: 検索していない【未確認】。
+- 報告: 表示の小さな食い違い。まだ送らない。
+
+## S196 の追記（2026-12-23）
+
+- 1.28.0-dev.beta.2 の実行（`doc/reports/2026-12-23-omc-1.28-drift.md`）で、候補 1（CVODE の旗の値）は実行で直っていた。候補 9 は euler の歩数の統計が直っていて、rungekutta は gbode の別名に替わっていた。候補 3 の `-override` の挙動（`override_probe.csv`）は 1.28.0-dev でも全桁同じ。候補 10 は S194 の確認のとおり。
+- 候補 2・4・5（FMU）は FMPy が無く未実行。FMU の宣言（`canGetAndSetFMUstate` など）は 1.28.0-dev で変わっている。
+- 送っていない。

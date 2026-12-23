@@ -1,0 +1,12 @@
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_STATS         | info    | ### STATISTICS ###
+|                 | |       | | timer
+|                 | |       | | |  0.000779794s          reading init.xml
+|                 | |       | | |  0.000107465s          reading info.xml
+|                 | |       | | |  0.000478069s [  7.4%] pre-initialization
+|                 | |       | | |  0.000851159s [ 13.1%] initialization
+|                 | |       | | |    1.452e-06s [  0.0%] steps
+|                 | |       | | |   0.00116016s [ 17.9%] solver (excl. callbacks)
+|                 | |       | | |   0.00130457s [ 20.1%] creating output-file
+|                 | |       | | |   2.6254e-05s [  0.4%] event-handling
+|                 | |       | | |  0.000203158s [  3.1%] overhead

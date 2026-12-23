@@ -1,0 +1,13 @@
+class,np,build,build_error,completed,ipopt_exit,iterations,ipopt_objective,final_state,control_min,control_max
+V0,1,ok,,yes,Optimal Solution Found.,11,-5.578488e-01,0.557849,0.7926,5
+V0,3,ok,,yes,Optimal Solution Found.,14,-5.735303e-01,0.57353,0.748293,5
+V1,,failed,"Expected x2 to be a function, but found component instead.",,,,,,,
+V2,,failed,"Expected x2 to be a function, but found component instead.",,,,,,,
+V3,1,ok,,yes,Optimal Solution Found.,11,-5.578488e-01,0.557849,0.7926,5
+V3,3,ok,,yes,Optimal Solution Found.,14,-5.735303e-01,0.57353,0.748293,5
+V4,,failed,"Expected x2 to be a function, but found component instead.",,,,,,,
+R0,1,ok,,yes,Optimal Solution Found.,13,1.431912e+01,14.3191,3.40093,6
+R0,3,ok,,yes,Optimal Solution Found.,15,1.473234e+01,14.7323,0.308692,6
+R1,,failed,"Expected J to be a function, but found component instead.",,,,,,,
+R2,1,ok,,yes,Optimal Solution Found.,12,1.431912e+01,20.883,3.40093,6
+R2,3,ok,,yes,Optimal Solution Found.,13,1.473234e+01,20.7384,0.308736,6

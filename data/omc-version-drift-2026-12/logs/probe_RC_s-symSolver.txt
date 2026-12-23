@@ -1,0 +1,12 @@
+LOG_STDOUT        | warning | unrecognized option -s symSolver
+LOG_STDOUT        | warning | current options are:
+LOG_STDOUT        | warning | auto               [auto (default) - chooses the method from the model: euler for a model without states, ida for a model compiled with --daeMode, otherwise cvode]
+LOG_STDOUT        | warning | dassl              [dassl - deprecated, use ida - BDF method - implicit (dense solver), variable step size control, adaptive order 1-5, event location]
+LOG_STDOUT        | warning | ida                [ida - SUNDIALS IDA solver - BDF method - implicit (sparse/dense solver, default sparse) variable step size control, adaptive order 1-5, event location - additional simulation flags
+LOG_STDOUT        | warning | cvode              [cvode - SUNDIALS CVODE solver - BDF or Adams-Moulton solver - implicit (sparse/dense solver, default sparse), variable step-size control, adaptive order 1-12, event location - addi
+LOG_STDOUT        | warning | gbode              [gbode - generic Runge-Kutta ODE solver - implicit (sparse solver)/explicit, fixed/variable step size control, order 1-14, event location, optional bi-rate integration - additional 
+LOG_STDOUT        | warning | euler              [euler - explicit Euler, fixed step size, order 1]
+LOG_STDOUT        | warning | rungekutta         [rungekutta - classical Runge-Kutta, shorthand for gbode with -gbm=rungekutta - explicit, order 4]
+LOG_STDOUT        | warning | heun               [heun - shorthand for gbode with -gbm=heun]
+LOG_STDOUT        | warning | impeuler           [impeuler - shorthand for gbode with -gbm=impl_euler]
+LOG_STDOUT        | warning | trapezoid          [trapezoid - shorthand for gbode with -gbm=trapezoid]

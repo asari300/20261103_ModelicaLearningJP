@@ -1,0 +1,16 @@
+case,flags,rc,warnings,y_a,y_b,y_e,y_f,y_g,y_n,y_size,y_if,y_expr
+none,,0,,2,6,7,5,14,2,2,1,10
+a,-override=a=5,0,,5,15,7,5,14,2,2,1,10
+b,-override=b=9,0,not_possible:b,2,6,7,5,14,2,2,1,10
+g,-override=g=1,0,,2,6,7,5,1,2,2,1,10
+f,-override=f=6,0,not_possible:f,2,6,7,5,14,2,2,1,10
+e,-override=e=8,0,not_possible:e,2,6,7,5,14,2,2,1,10
+n,-override=n=3,0,not_possible:n,2,6,7,5,14,2,2,1,10
+useA,-override=useA=false,0,not_possible:useA,2,6,7,5,14,2,2,1,10
+unknown,-override=nonsense=1,0,not_found:nonsense,2,6,7,5,14,2,2,1,10
+stoptime,-override=stopTime=0.5,0,not_found:stopTime,2,6,7,5,14,2,2,1,10
+text,-override=a=abc,0,small:a,0,0,7,5,14,2,2,1,10
+twice,"-override=a=5,a=6",0,again:a,6,18,7,5,14,2,2,1,10
+file,-overrideFile=ov.txt,0,,4,12,7,5,3,2,2,1,10
+both,-override=a=5 -overrideFile=ov.txt,0,again:a,4,12,7,5,3,2,2,1,10
+missing_file,-overrideFile=missing.txt,1,file_missing,,,,,,,,,

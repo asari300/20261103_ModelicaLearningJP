@@ -1,0 +1,10 @@
+LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.
+LOG_STDOUT        | error   | Unknown value `nonsense` for flag `-jacobian`
+LOG_STDOUT        | info    | Available options are
+|                 | |       | | coloredNumerical
+|                 | |       | | internalNumerical
+|                 | |       | | coloredSymbolical
+|                 | |       | | coloredSymbolicalAdjoint
+|                 | |       | | numerical
+|                 | |       | | symbolical
+|                 | |       | | bicoloredSymbolical

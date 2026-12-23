@@ -1,0 +1,28 @@
+record,recorded_with,script,seconds_1_28,external_libs,status,note
+data/modelica-results/,1.27.2 (2026-12-09),src/Modelica/refresh_modelica_results.py,15,MSL 4.1.0,ran (driver: CI check made non-fatal; counts regex for the 1.28 message),CI の check が 1 件 FAIL するので元のスクリプトは何も書かずに止まる
+data/solver-om/ (methods・tolerance・intervals・flags),1.27.2 (2026-12-16),src/Modelica/solver-experiments/refresh_solver_om.py,26,MSL 4.1.0,ran (script unchanged),
+data/solver-om/ (fmu_description),1.27.2 (2026-12-16),src/Modelica/solver-experiments/refresh_solver_om.py (fmu_build と describe),30,MSL なし。C コンパイラ,ran (driver),
+data/solver-om/ (fmu_error・fmu_tolerance・fmu_flags_swap),1.27.2 (2026-12-16),src/Modelica/solver-experiments/refresh_solver_om.py (fmu_part),—,FMPy 0.3.26,not run (FMPy is not installed; not added),
+data/solver-extra-a/ (omc_init・omc_init_nls),1.27.2 (2026-12-17),src/Modelica/solver-experiments/refresh_solver_extra_a.py,8,なし,ran (script unchanged),
+data/solver-extra-b/ (omc_stiff),1.27.2 (2026-12-17),src/Modelica/solver-experiments/refresh_solver_extra_b.py (omc_runs だけ),3,なし,ran (driver: omc part only),parallel_measured.json は壁時計の記録で omc の結果ではないので回していない
+data/solver-fmu-types/ (omc_export・me_description),1.27.2 (2026-12-16),src/Modelica/solver-experiments/refresh_solver_fmu_types.py (export と describe),56,C コンパイラ,ran (driver),
+data/solver-fmu-types/ (me_error・me_events・fmpy_solvers),1.27.2 (2026-12-16),src/Modelica/solver-experiments/refresh_solver_fmu_types.py,—,FMPy 0.3.26,not run (FMPy is not installed; not added),
+data/solver-borrow/,1.27.2 (2026-12-17),src/Modelica/solver-experiments/refresh_solver_borrow.py,—,FMPy 0.3.26・NumPy,not run (FMPy is not installed; not added),
+data/unknowns-2026-12/ (omc の 5 本),1.27.2 (2026-12-23),src/Modelica/unknowns-2026-12/refresh_unknowns_2026_12.py,36,Ipopt（omc 同梱）,ran (script unchanged),
+data/open-causes-2026-12/ (euler_steps),1.27.2 (2026-12-23),src/Modelica/open-causes-2026-12/refresh_open_causes_2026_12.py,7,なし,ran (script unchanged),
+data/open-causes-2026-12b/ (omc の 9 本),1.28.0-dev.beta.2 (2026-12-23),src/Modelica/open-causes-2026-12b/refresh_open_causes_2026_12b.py,133,なし,ran (script unchanged; 1.28 の記録の再現の確認),1.27.2 の記録ではない。jacobian_threads の壁時計の欄は比べない
+data/open-causes-2026-12b-audit/,1.28.0-dev.beta.2 (2026-12-23),src/Modelica/open-causes-2026-12b/audit_omc_s195.py,—,なし,not run (1.28 の記録で、1.27.2 との比較に使えない),
+data/optimization-om/,1.27.2 (2026-12-16),src/Modelica/optimization-experiments/refresh_optimization_om.py,38,Ipopt 3.14.19 MUMPS 5.8.1（omc 同梱）,ran (script unchanged),
+data/optimization-extra-b/ (omc_* の 5 本),1.27.2 (2026-12-17),src/Modelica/optimization-experiments/refresh_optimization_extra_b.py,51,なし,ran (script stopped at its FMU part; driver for the FMU part),元のスクリプトは 1.28 で FMI 3.0 の書き出しが成功し 2.0 の FMU を上書きするので止まる
+data/optimization-fmi/,1.27.2 (2026-12-17),src/Modelica/optimization-experiments/refresh_optimization_fmi.py,—,FMPy 0.3.26・NumPy,not run (FMPy is not installed; not added),
+data/optimization-tools/,1.27.2 (2026-12-17),src/Modelica/optimization-experiments/refresh_optimization_tools.py,—,GitHub の API,not run (network; omc distribution listing is the omc_libs record above),
+data/optimization-libs-run/・data/solver-rumoca/,—,—,—,SciPy 他・Rumoca,not an omc record,
+data/chapter-run-status-2026-12/omc_snippets.csv,1.27.2 (2026-12-23),data/chapter-run-status-2026-12/snippets.mos,4,MSL 4.1.0,ran (checkModel の数・instantiateModel の式・simulate の失敗を目視で比べた。CSV は手で写した記録なので機械比較なし),
+data/chapter-fixes-2026-12/ci_omc_simulate_options.csv,1.27.2 (CI run 48304977822),CI のログ,—,—,CI の記録。手元では simulate の simulationOptions の method を B01 として比べた,
+src/Modelica/omc-behaviour/*.mos (S116),1.27.2 (2026-12-10),src/Modelica/omc-behaviour/*.mos と room_diff.py,57,MSL 4.0.0・4.1.0,ran (script unchanged),数字は doc/research/omc-behaviour-2026-12-10.md と book の本文にある
+src/Modelica/verify.mos・verify_results.py,1.27.2 (CI),src/Modelica/verify.mos,44,MSL 4.1.0。FMU の検査は FMPy,ran (FMU の検査は FMPy が無く未実行),ci_steps.csv
+src/Modelica/msl-examples.mos・verify_msl_examples.py,1.27.2 (CI),src/Modelica/msl-examples.mos,9,MSL 4.1.0,ran,ci_steps.csv
+src/marimo/ch05・ch08・ch09・ch10・ch21 (STRICT),1.27.2 (CI),scripts/marimo_check.sh のうち omc を呼ぶ 5 本,38,marimo 0.26.0（S183 の worktree の .venv-marimo を借りた）,ran,ci_steps.csv
+src/Modelica/external/verify-buildings.mos,1.27.2 (CI buildings),src/Modelica/external/verify-buildings.mos,—,Buildings v12.1.0,not run (the installed Buildings is 12.1.2 and others; the CI pin is v12.1.0),
+src/Modelica/external/verify-{ibpsa・aixlib・chemical・powersystems・omchemsim・virtualfcs}.mos,1.27.2 (CI ibpsa-aixlib),src/Modelica/external/verify-*.mos,—,固定コミットのライブラリ 6 つ,not run (installed versions cannot be shown to be the CI commits),
+data/simplehouse-run-time-2026-12/,1.27.2 (CI),—,—,Buildings v12.1.0,not run (CI の実行時間の記録),
