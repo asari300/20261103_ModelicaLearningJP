@@ -127,6 +127,7 @@ end twice;
   Q --&gt;|はい| OK[checkModel が通る]
   Q --&gt;|いいえ| NG[式が足りない、または余る]
 </code></pre>
+<p>接続の式の中身は 04 章です。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 1: 4 つのモデルを数える"><h2>数値例 1: 4 つのモデルを数える</h2><p><code>SpringMass</code> を数えます。m・k・d は <code>parameter</code> で数えません。未知数は x と v の 2 つ、方程式は <code>der(x)=v;</code> と <code>m*der(v)=-k*x-d*v;</code> の 2 本で、どちらも <code>fixed=true</code> です。<code>RoomControl</code> は、未知数が T と <code>heater</code>、方程式が <code>when</code> の中の <code>heater=...</code> と <code>C*der(T)=...</code> の 2 本です。</p>
 <table>
 <thead>

@@ -94,6 +94,8 @@ flowchart LR
   Q -->|いいえ| NG[式が足りない、または余る]
 ```
 
+接続の式の中身は 04 章です。
+
 ## 数値例 1: 4 つのモデルを数える
 
 `SpringMass` を数えます。m・k・d は `parameter` で数えません。未知数は x と v の 2 つ、方程式は `der(x)=v;` と `m*der(v)=-k*x-d*v;` の 2 本で、どちらも `fixed=true` です。`RoomControl` は、未知数が T と `heater`、方程式が `when` の中の `heater=...` と `C*der(T)=...` の 2 本です。
