@@ -30,10 +30,12 @@ CHAPTERS = ('book/chapters/16-library-comparison.md', 'book/exercises/16-library
             'book/chapters/17-other-domains.md', 'book/exercises/17-other-domains.md')
 
 # CI evidence (the strings must be in the file): the `buildings` job (S025) and the `openmodelica` job's loadModel line.
-RUN = '42466555449'
-RECORDED = (('12 秒', 'doc/reports/STATUS.md', RUN),                           # whole SimpleHouse run, one day
-            ('3.4 s', 'src/Modelica/external/README.md', RUN),                  # compile
-            ('0.12 s', 'src/Modelica/external/README.md', RUN),                 # integration
+# RUN is the run whose log has real 12.122 s, timeCompile 3.378 s and timeSimulation 0.124 s (S191; the documents used to cite 42466555449, whose log has 16.301 s, 7.62 s and 0.153 s).
+RUN = '42465933711'
+TIMES = ROOT / 'data/simplehouse-run-time-2026-12/ci_simplehouse_times.csv'
+RECORDED = (('12 秒', 'doc/reports/STATUS.md', RUN),                           # whole SimpleHouse run (`time` real), one day
+            ('3.4 s', 'src/Modelica/external/README.md', RUN),                  # compile (timeCompile)
+            ('0.12 s', 'src/Modelica/external/README.md', RUN),                 # integration (timeSimulation)
             ('58 秒', 'doc/plan/rebuild.md', '44458511976'),                   # whole `buildings` job, not a t_run
             ('BUILDINGS_TAG: v12.1.0', '.github/workflows/ci.yml', 'S025'),
             ('loadModel(Modelica, {"4.1.0"})', 'src/Modelica/verify.mos', 'S104'))
@@ -41,7 +43,7 @@ RECORDED = (('12 秒', 'doc/reports/STATUS.md', RUN),                           
 # Modelica Standard Library: the CI models load MSL 4.1.0 (src/Modelica/verify.mos:4), no MSL-specific test.
 CI_RUN = {'buildings': 'CI 実行（v12.1.0 の SimpleHouse）', 'msl': 'CI 実行（4.1.0 を読む教材のモデル）'}
 NOT_RUN = '未実行'
-# t_run used for the budget (s): Buildings SimpleHouse, one day, whole run (compile 3.4 s + integration 0.12 s + the rest). IBPSA PlugFlowPipe (2.9 s, 1000 s) and AixLib SimpleRoomOneElement (10.2 s, 1 year) are also recorded (src/Modelica/external/README.md, S107) but are other models, periods and a local machine, so they are not mixed in (S189)
+# t_run used for the budget (s): Buildings SimpleHouse, one day, the whole `time omc ...` real of run 42465933711 (12.122 s: compile 3.4 s + integration 0.12 s + the rest of omc + library loading and checkModel). IBPSA PlugFlowPipe (2.9 s, 1000 s) and AixLib SimpleRoomOneElement (10.2 s, 1 year) are also recorded (src/Modelica/external/README.md, S107) but are other models, periods and a local machine, so they are not mixed in (S189)
 T_RUN = {'buildings': 12.0}
 T_COMPILE, T_INTEGRATE = 3.4, 0.12
 N_EXAMPLE = 50
@@ -345,9 +347,19 @@ def n_max(budget_s, t_run):
     return math.floor(budget_s / t_run)
 
 
+def time_records():
+    """The rows of ci_simplehouse_times.csv (the `buildings` job logs of S191), by run id."""
+    with TIMES.open(encoding='utf-8', newline='') as f:
+        return {r['run']: r for r in csv.DictReader(f)}
+
+
 def budget_values():
     """N_runs * t_run [s] for the one candidate with a recorded t_run, and the same bound solved for N_runs."""
     t = T_RUN['buildings']
+    recs = time_records()
+    real, omc = float(recs[RUN]['real_s']), float(recs[RUN]['timeTotal_s'])
+    reals = [float(r['real_s']) for r in recs.values()]
+    lo, hi = min(reals), max(reals)
     total = total_s(N_EXAMPLE, t)
     itemized = T_COMPILE + T_INTEGRATE
     return {
@@ -358,8 +370,13 @@ def budget_values():
         'ex_min': f'{total_s(EX_N, t) / 60:.0f} 分',
         'ex_nmax': f'floor({EX_BUDGET} / {t:.0f}) = {n_max(EX_BUDGET, t)}',
         'itemized': f'{itemized:.2f}',
-        'rest': f'{t - itemized:.2f}',
-        'rest_share': f'{(t - itemized) / t * 100:.0f} %',
+        'omc_total': f'{omc:.2f}',                              # omc's own timeTotal
+        'omc_other': f'{omc - float(recs[RUN]["timeCompile_s"]) - float(recs[RUN]["timeSimulation_s"]):.2f}',   # frontend, backend, code generation
+        'outside': f'{real - omc:.2f}',                         # real minus timeTotal: start-up, library loading, checkModel
+        'n_runs_read': f'{len(recs)} つの run',
+        'spread': f'{lo:.1f}〜{hi:.1f} s',
+        'spread_min': f'{N_EXAMPLE * lo / 60:.0f}〜{N_EXAMPLE * hi / 60:.0f} 分',
+        'spread_n': f'{math.floor(BUDGET_S / hi)}〜{math.floor(BUDGET_S / lo)} 回',
         'with_trun': f'{len(T_RUN)} 件',
     }
 
@@ -386,7 +403,8 @@ def build(out):
 def CLAIMS(values):
     v = values
     return [v['table_a'], v['table_b'], v['n'], v['n_a'], v['n_b'], v['not_run'], v['ci_run'],
-            *v['filled'].values(), v['expr_total'], v['total_min'], v['expr_nmax'], v['ex_total'], v['ex_min'], v['ex_nmax'], v['itemized'], v['rest'],
+            *v['filled'].values(), v['expr_total'], v['total_min'], v['expr_nmax'], v['ex_total'], v['ex_min'], v['ex_nmax'], v['itemized'], v['omc_total'], v['omc_other'], v['outside'],
+            v['n_runs_read'], v['spread'], v['spread_min'], v['spread_n'],
             v['coverage'], *domain_claims(v['domain'])]
 
 

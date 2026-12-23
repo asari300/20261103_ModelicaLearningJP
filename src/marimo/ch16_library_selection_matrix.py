@@ -112,11 +112,11 @@ def _(fig, mo):
     mo.md(f"""
     ## スライド 5: N_runs × t_run
 
-    計算に使う `t_run` は、SimpleHouse の 1 日分の {fig.T_RUN['buildings']:.0f} s（CI、run 42466555449）。記録は 3 件あるが条件が違う（16 章）。
+    計算に使う `t_run` は、SimpleHouse の 1 日分の {fig.T_RUN['buildings']:.0f} s（CI、run 42465933711 の real 12.12 s）。{_v['n_runs_read']}の real は {_v['spread']} で、12 s は下端に近い。記録は 3 件あるが条件が違う（16 章）。
 
     - 50 通りの掃引: `{_v['expr_total']}`（{_v['total_min']}）
     - 予算 1 時間: `{_v['expr_nmax']}` 回
-    - 内訳: コンパイル {fig.T_COMPILE} s と積分 {fig.T_INTEGRATE} s で {_v['itemized']} s。残り {_v['rest']} s は【未確認】
+    - 内訳（omc の欄）: コンパイル {fig.T_COMPILE} s と積分 {fig.T_INTEGRATE} s で {_v['itemized']} s、他 {_v['omc_other']} s、合計 {_v['omc_total']} s。real の残り {_v['outside']} s は【未確認】
     """)
     return
 
@@ -127,7 +127,7 @@ def _(mo):
     ## スライド 6: 結果の区分
 
     - 比較表と件数: カタログの集計（手元で実行）。
-    - 12 s・3.4 s・0.12 s: CI の記録の転記。
+    - 12 s・3.4 s・0.12 s: CI の記録（run 42465933711）の転記。
     - MSL・HTSE などの取り直し: 配布元を取得して要約を経由（要旨のみ）。
     - 13 件のライブラリの動作: 欄の上では**未実行**（6 件の例は CI で成功。スライド 4）。
     """)

@@ -282,7 +282,8 @@ def _():
 @check('16-3')
 def _():
     t = cm.T_RUN['buildings']
-    return [cm.total_s(cm.EX_N, t), cm.total_s(cm.EX_N, t) / 60, cm.n_max(cm.EX_BUDGET, t), cm.T_COMPILE + cm.T_INTEGRATE, t - cm.T_COMPILE - cm.T_INTEGRATE]
+    v = cm.budget_values()   # S191: 12.12 s・5.14 s は CI のログ（data/simplehouse-run-time-2026-12/）。残りは、そのログの real と omc の欄からの引き算
+    return [cm.total_s(cm.EX_N, t), cm.total_s(cm.EX_N, t) / 60, cm.n_max(cm.EX_BUDGET, t), cm.T_COMPILE + cm.T_INTEGRATE, float(v['omc_other']), float(v['outside'])]
 
 
 @fact('16-2')
