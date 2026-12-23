@@ -10,7 +10,7 @@
 
 ## 問題2 数える
 
-`SystemStructure.ssd` の Component、Connector、Connection、ParameterBinding の数を答えよ。ParameterBinding はどの部品にあるか。その部品の行は何行か。
+`SystemStructure.ssd` の Component、Connector、Connection、ParameterBinding の数を答えよ。ParameterBinding はどの部品にあるか。その部品の開始の行と、ParameterBinding の行は何行目か。
 
 ## 問題3 パラメータ
 
@@ -36,7 +36,7 @@
 
 ## 発展問題 向きを仕様どおりにする
 
-SSP の仕様では、Connection の `start`・`end` は向きを表さない。`build_ssp.py:62` は start を output、end を input に固定している。固定を外すと、検査は何を決めなければならないか。
+SSP の仕様では、Connection の `start`・`end` は向きを表さない。`build_ssp.py:58` は start を output、end を input に固定している。固定を外すと、検査は何を決めなければならないか。
 
 ### ヒント
 

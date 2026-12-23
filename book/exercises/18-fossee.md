@@ -12,7 +12,7 @@ Completed Books の一覧から、年ごとの冊数を述べよ。2019 年の�
 
 ## 問題3 題の語の数え方
 
-題に heat transfer を含む冊は 9、fluid を含む冊は 11、thermodynamics を含む冊は 8 である。3 語の和を求め、heat transfer と fluid の両方を含む冊が 1 であることから、和集合の冊数を求めよ。Sl No 18 の題 "Fundamentals of Engineering Heat and Mass Transfer (SI Units)" が heat transfer に数えられない理由を述べよ。
+題に heat transfer を含む冊は 9、fluid を含む冊は 11、thermodynamics を含む冊は 8 である。3 語の和を求め、heat transfer と fluid の両方を含む冊が 1 で、thermodynamics を含む冊はほかの 2 語の冊と重ならないことから、和集合の冊数を求めよ。Sl No 18 の題 "Fundamentals of Engineering Heat and Mass Transfer (SI Units)" が heat transfer に数えられない理由を述べよ。
 
 ## 問題4 混合器の収支
 
