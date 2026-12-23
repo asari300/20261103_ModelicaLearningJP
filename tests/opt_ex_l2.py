@@ -3,6 +3,7 @@
 (a) data/optimization* の CSV の値、(b) src/Python/optimization/ の関数を既定以外の引数で呼んだ結果、(c) 手計算の式の値、のどれか。
 問題文に書いて与えた数字は、ここに書かなくてよい（試験が除く）。
 """
+import inspect
 import math
 import random
 import statistics
@@ -20,6 +21,7 @@ import lsq
 import mixedint
 import nsga2
 import oed
+import open_causes_opt
 import robust
 import shooting
 import sobol
@@ -69,8 +71,10 @@ def _():
 def _():
     p = kkt.penalty_path((1000.0, 10000.0))
     b = kkt.barrier_path((0.1, 0.001))
+    xr = kkt.reference(1.0)[0]
+    gap = lambda r: max(abs(a - b) for a, b in zip(r['x'], xr))                  # 解 x の厳密解との差（大きい方の成分）
     return [p[0]['violation'], p[1]['violation'], p[0]['cond'], p[1]['cond'], p[0]['lam_est'], p[1]['lam_est'],
-            b[0]['g'], b[0]['lam_est'], b[1]['g'], b[1]['lam_est'], p[1]['cond'] / p[0]['cond'], kkt.reference(1.0)[1]]
+            b[0]['g'], b[0]['lam_est'], b[1]['g'], b[1]['lam_est'], p[1]['cond'] / p[0]['cond'], kkt.reference(1.0)[1], gap(p[0]), gap(p[1])]
 
 
 @fact('L2-2-2')
@@ -79,8 +83,11 @@ def _():
     p = kkt.penalty_path((1000.0, 10000.0))
     b = kkt.barrier_path((0.1, 0.001))
     lam = kkt.reference(1.0)[1]
+    xr = kkt.reference(1.0)[0]
+    gap = [max(abs(a - c) for a, c in zip(r['x'], xr)) for r in p]
     return (all(r['violation'] > 0 for r in p) and all(r['g'] < 0 for r in b)
-            and p[0]['lam_est'] < p[1]['lam_est'] < lam < b[1]['lam_est'] < b[0]['lam_est'])
+            and p[0]['lam_est'] < p[1]['lam_est'] < lam < b[1]['lam_est'] < b[0]['lam_est']
+            and abs(gap[0] / gap[1] - 10) < 0.5 and abs(p[0]['violation'] / p[1]['violation'] - 10) < 0.5)   # μ を 10 倍にすると解も 10 倍正確
 
 
 # --- L2-3 -----------------------------------------------------------------------------------------------------------
@@ -139,7 +146,29 @@ def _():
     row = bayes.linear_study(windows=(1800,))[0]
     post = 1 / math.sqrt((s2 / sigma) ** 2 + 1.0)
     w = lsq.window_study(windows=(1800,))[0]
-    return [w['weak_g'], w['weak_c'], s2, sigma / s2, 100 * sigma / s2, post, 100 * post, row['flat_sd_g'], row['post_sd_g']]
+    return [w['weak_g'], w['weak_c'], s2, sigma / s2, 100 * sigma / s2, post, 100 * post, row['flat_sd_g'], row['post_sd_g'],
+            bayes.SIGMA, 0.2, 100 * (bayes.SIGMA / sigma - 1), 100 * (1 - w['weak_g']), bayes.SIGMA * w['weak_g'] / s2]
+
+
+@fact('L2-5-1')
+def _():
+    """コードの σ は ±0.2 K の一様雑音の標準偏差 0.2/√3（0.115 でない）。flat_sd_g は σ·(弱い向きの ln G 成分)/s2 に一致する。"""
+    w = lsq.window_study(windows=(1800,))[0]
+    row = bayes.linear_study(windows=(1800,))[0]
+    return abs(bayes.SIGMA - 0.2 / math.sqrt(3)) < 1e-12 and abs(bayes.SIGMA * w['weak_g'] / w['s2'] - row['flat_sd_g']) < 1e-4
+
+
+def _seed_sweep(first=142, n=10):
+    """proposal_study を種 first から n 通りで回す（bayes.SEED を一時的に替える）。(種, 受理率の dict, ln G の有効標本数の dict) の列。"""
+    saved, out = bayes.SEED, []
+    try:
+        for seed in range(first, first + n):
+            bayes.SEED = seed
+            rows = {r['proposal']: r for r in bayes.proposal_study(steps=2000, burn=200, isotropic=(0.02, 0.4))}
+            out.append((seed, {k: v['acceptance'] for k, v in rows.items()}, {k: v['ess_g'] for k, v in rows.items()}))
+    finally:
+        bayes.SEED = saved
+    return out
 
 
 @check('L2-5-2')
@@ -148,16 +177,24 @@ def _():
     out = []
     for key in ('iso0.02', 'iso0.4', 'tuned'):
         out += [rows[key]['acceptance'], rows[key]['ess_g'], rows[key]['ess_c']]
-    return out + [rows['tuned']['ess_g'] / 1800, 222 / 9000, 1800, 9000]
+    sweep = _seed_sweep()
+    tuned = [e['tuned'] for _, _, e in sweep]
+    odd = [s for s, _, e in sweep if max(e, key=e.get) != 'tuned']
+    return out + [rows['tuned']['ess_g'] / 1800, 222 / 9000, 1800, 9000, len(sweep), odd[0], min(tuned), max(tuned), min(tuned) / 1800, max(tuned) / 1800]
 
 
 @fact('L2-5-2')
 def _():
-    """受理率は等方 0.02 が最大、有効標本数は線形近似の形の提案が最大。"""
+    """この種（142）では、受理率は等方 0.02 が最大、有効標本数は線形近似の形の提案が最大で等方 0.02 が最小。
+    種 142 から 10 通りでは、受理率の最大は 10 通りとも等方 0.02、有効標本数が最大の等方 0.02 は 0 通り、線形近似の形が最大は 9 通り（残る 1 通りは種 145 の等方 0.4）。"""
     rows = {r['proposal']: r for r in bayes.proposal_study(steps=2000, burn=200, isotropic=(0.02, 0.4))}
     acc = {k: v['acceptance'] for k, v in rows.items()}
     ess = {k: v['ess_g'] for k, v in rows.items()}
-    return max(acc, key=acc.get) == 'iso0.02' and max(ess, key=ess.get) == 'tuned' and min(ess, key=ess.get) == 'iso0.02'
+    here = max(acc, key=acc.get) == 'iso0.02' and max(ess, key=ess.get) == 'tuned' and min(ess, key=ess.get) == 'iso0.02'
+    sweep = _seed_sweep()
+    best = {s: max(e, key=e.get) for s, _, e in sweep}
+    return (here and all(max(a, key=a.get) == 'iso0.02' for _, a, _ in sweep) and list(best.values()).count('iso0.02') == 0
+            and [s for s, b in best.items() if b != 'tuned'] == [145] and best[145] == 'iso0.4')
 
 
 @check('L2-5-3')
@@ -270,7 +307,20 @@ def _():
     out = [lam / (100.0 * s * s) for s in (0.1, 1.0, 10.0, 1000.0)]
     v01 = constraints.penalty_solution(['circle'], 100.0, scale=0.1)[1]['circle']
     v10 = constraints.penalty_solution(['circle'], 100.0, scale=10.0)[1]['circle']
-    return out + [v01, v10, math.sqrt(lam / (100.0 * 1e-4))]
+    scales = (0.1, 0.2, 0.5, 1.0)                                   # 答が実測 / 予測を並べる s
+    return out + [v01, v10, math.sqrt(lam / (100.0 * 1e-4))] + _scale_ratios(scales) + list(scales[1:3])
+
+
+def _scale_ratios(scales):
+    """実測の違反 / 予測 λ/(μ s²)。"""
+    return [constraints.penalty_solution(['circle'], 100.0, scale=s)[1]['circle'] / (1.4533 / (100.0 * s * s)) for s in scales]
+
+
+@fact('L2-9-2')
+def _():
+    """違反が小さくなる（s が大きい）ほど、実測 / 予測は 1 に近づく（0.1 で 0.5 台、10 で 1.00）。"""
+    r = _scale_ratios((0.05, 0.1, 0.2, 0.5, 1.0, 3.0, 10.0))
+    return all(a < b for a, b in zip(r, r[1:])) and r[1] < 0.6 and abs(r[-1] - 1) < 1e-3
 
 
 # --- L2-10 ----------------------------------------------------------------------------------------------------------
@@ -278,13 +328,22 @@ def _():
 @check('L2-10-1')
 def _():
     rows = [oed.criteria(q) for q in (oed.constant(1500.0), oed.constant(3000.0), oed.square(21600))]
-    return [100 * r['sd_g'] for r in rows] + [r['cond'] for r in rows] + [r['corr'] for r in rows]
+    ph = open_causes_opt.phase_rows(hours=(3,))[0]
+    return ([100 * r['sd_g'] for r in rows] + [r['cond'] for r in rows] + [r['corr'] for r in rows]
+            + [100 * (1 - ph['cool_share_cc']), 100 * ph['cool_share_gg'], ph['cool_share_cc'], ph['cool_share_gg']])
+
+
+def _phase_ok():
+    ph = open_causes_opt.phase_rows(hours=(3,))[0]
+    sq = oed.criteria(oed.square(21600))
+    return (abs(sq['cond'] - oed.criteria(oed.pulse(oed.QMAX, 3))['cond']) < 1e-9
+            and 0.82 < 1 - ph['cool_share_cc'] < 0.84 and 0.83 < ph['cool_share_gg'] < 0.85)
 
 
 @fact('L2-10-1')
 def _():
     a, b = oed.criteria(oed.constant(1500.0)), oed.criteria(oed.constant(3000.0))
-    return abs(a['sd_g'] / b['sd_g'] - 2) < 1e-4 and abs(a['cond'] - b['cond']) < 1e-6 and abs(a['corr'] - b['corr']) < 1e-6
+    return abs(a['sd_g'] / b['sd_g'] - 2) < 1e-4 and abs(a['cond'] - b['cond']) < 1e-6 and abs(a['corr'] - b['corr']) < 1e-6 and _phase_ok()
 
 
 @check('L2-10-2')
@@ -311,8 +370,12 @@ def _():
 
 @check('L2-11-2')
 def _():
+    test = robust.scenarios(2000, robust.SEED + 1)                       # 本文の試験の標本 2000 通り
+    edge, best = robust.evaluate(4.5, test)['mean'], robust.evaluate(5.5, test)['mean']
+    cap55 = min((5.25, 5.5, 5.75), key=lambda c: statistics.fmean(robust.day(c, r)[0] for r in test))     # 谷の底（本文の N = 100 の中央値の上限）
     return [1970 - 1887, 100 * (1970 - 1887) / 1887, 2534 - 2486, 100 * (2534 - 2486) / 2534, 2721 - 2619, 100 * (2721 - 2619) / 2721,
-            1887 - 1829, 1881 - 1877]
+            1887 - 1829, 1881 - 1877, edge, edge - best, 100 * (edge - best) / best, cap55,
+            inspect.signature(robust.sample_size_study).parameters['reps'].default]
 
 
 # --- L2-12 ----------------------------------------------------------------------------------------------------------
@@ -359,7 +422,7 @@ def _():
         ys, temps, _ = estimate.truth(seed)
         f, _ = estimate.kalman(ys, 75.0)
         better += estimate.rms([x[0] - t for (x, _), t in zip(f, temps)]) < estimate.rms([y - t for y, t in zip(ys, temps)])
-    return out + [better]
+    return out + [better, 161000, 162000, 163000]                  # 後ろの 3 つは、FACT が 9・10・10 通りを数える種の先頭
 
 
 @check('L2-13-3')
@@ -369,7 +432,8 @@ def _():
     ref = kf[0][36][0]
     same = estimate.mhe(ys, 36, 12, kf=kf, arrival=True, sd_d=15.0)
     other = estimate.mhe(ys, 36, 12, kf=kf, arrival=True, sd_d=75.0)
-    return [ref[1], abs(same[1] - ref[1]), abs(other[0] - ref[0]), abs(other[1] - ref[1])]
+    k24 = abs(estimate.mhe(ys, 24, 12, kf=kf, arrival=True, sd_d=75.0)[1] - kf[0][24][0][1])        # 同じ種の 24 点目
+    return [ref[1], abs(same[1] - ref[1]), abs(other[0] - ref[0]), abs(other[1] - ref[1]), k24]
 
 
 @fact('L2-13-3')
@@ -382,15 +446,23 @@ def _():
     return abs(same[1] - ref[1]) < 1e-6 and abs(same[0] - ref[0]) < 1e-9 and abs(other[1] - ref[1]) > 1.0
 
 
-@fact('L2-13-2')
-def _():
-    """試した 5 つの `sd_d` のうち、10 通りの種（160000 から）で温度の誤差が最小になるのは、75 が 9 通り、300 が 1 通り。"""
+def _best_sd(first, n=10):
+    """試した 5 つの `sd_d` のうち、n 通りの種（first から）で温度の誤差が最小になる値の列。"""
     best = []
-    for seed in range(160000, 160010):
+    for seed in range(first, first + n):
         ys, temps, _ = estimate.truth(seed)
         err = {}
         for sd in (0.001, 3.0, 15.0, 75.0, 300.0):
             f, _ = estimate.kalman(ys, sd)
             err[sd] = estimate.rms([x[0] - t for (x, _), t in zip(f, temps)])
         best.append(min(err, key=err.get))
-    return best.count(75.0) == 9 and best.count(300.0) == 1
+    return best
+
+
+@fact('L2-13-2')
+def _():
+    """試した 5 つの `sd_d` のうち、10 通りの種（160000 から）で温度の誤差が最小になるのは、75 が 9 通り、300 が 1 通り。
+    種 161000・162000・163000 からの 10 通りずつでは、75 が 9・10・10 通り（数も種で動く）。"""
+    best = _best_sd(160000)
+    return (best.count(75.0) == 9 and best.count(300.0) == 1
+            and [_best_sd(s).count(75.0) for s in (161000, 162000, 163000)] == [9, 10, 10])

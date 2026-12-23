@@ -50,7 +50,7 @@ class OptimizationExercises(unittest.TestCase):
                 self.assertTrue(2 <= n <= 3, f'{page}: 問いが {n} 個')
             self.assertEqual(list(problems), sorted(problems, key=lambda p: [int(x) for x in re.findall(r'\d+', p)]), '問いが ID の順でない')
         self.assertTrue(60 <= total <= 75, total)
-        self.assertTrue(all(per_kind[k] >= 6 for k in KINDS), per_kind)
+        self.assertTrue(all(per_kind[k] >= 8 for k in KINDS), per_kind)
 
     def test_answer_numbers_are_recomputed(self):
         verified = 0
