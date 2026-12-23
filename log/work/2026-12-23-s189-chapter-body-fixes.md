@@ -62,13 +62,14 @@
 ## 検証
 
 - `tests/test_chapter_fixes_2026_12.py`: 28 件 OK（実行した、手元）。初稿の直す前は 26 件中 18 件が落ちた。差し戻しで足した 2 件は、章を直した後に書いた（落ちるところは見ていない）。
-- `validate_all.py`（core）: PASS=1204 FAIL=0 SKIP=0（実行した、手元、約 570 秒。マージ前の main は 0e1cb67 のまま）
+- `validate_all.py`（core）: PASS=1206 FAIL=0 SKIP=0（実行した、手元、差し戻し後の再実行、約 10 分。マージ前の main は 0e1cb67 のまま）
 - `build_figures.py --check`: 46 モジュール、491 ファイル、差 0、エラー 0。
 - `build_slides.py`: 36 章 489 枚。差は 8 章分だけ。`build_catalog.py build`: `catalog/` に差なし。`validate_repository.py`: 0 error。
 - site: `ASTRO_TELEMETRY_DISABLED=1` で `npm ci` と `npm run build`（164 ページ）、`tests/test_site_build.py` 15 件 OK。
 - marimo: `marimo_check.sh` 相当（`.venv-marimo`、Python 3.12）で 62 本を `marimo check` とスクリプト実行、`tests.marimo_strict` 7 件 OK。`marimo_browser_check.py`（5 本、`--skip-label omc`）: 部品 12、変化を確かめた 11、押さなかった 1（omc のボタン）、不具合 0。
 - cargo（手元）: `cargo test --locked --offline -j 2`、7 件成功・1 件 ignore。実 FMU の試験（`REFERENCE_FMU_DIR` が要る）は未実行。
-- CI のログ: `gh run view 48304977822 --log` を 1 回読んだ（omc は動かしていない）。
+- CI のログ: `gh run view 48304977822 --log` と、差し戻しで `gh run view 51244138043 --job 158287463918 --log` を各 1 回読んだ（omc も cargo も、このためには動かしていない）。
+- 差し戻し後の再検査: `build_figures.py --check` 46 モジュール・491 ファイル・差 0・エラー 0、`build_slides.py` 36 章 489 枚（差は 09・16・23 章の 3 枚）、`validate_repository.py` 0 error、`check_docs.py` 746 文書・リンク 1882・切れ 0、site 164 ページと `test_site_build.py` 15 件 OK、`marimo check` と ch23 のスクリプト実行と `marimo_browser_check.py`（ch23、部品 1、不具合 0）。
 - 未実行: omc・FMPy・OpenFOAM・実機。29 章の図解の「手元の cargo は未実行」は `esp32-modbus` の話で、動かしていない。
 - 規則に反して 1 回だけ、`python3 -` を引数なしで起動した（標準入力を待って止まり、タスクを止めた。何も実行されず、変更もない）。以降は使っていない。
 - `check_docs.py`: 文書 746 件、相対リンク 1882 件中の切れ 0 件
