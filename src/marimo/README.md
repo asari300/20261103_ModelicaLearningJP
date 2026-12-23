@@ -148,6 +148,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | `tests/test_marimo_dd_solver_extra.py`（core、marimo を import しない） | S166 の `dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py` の部品 `_dd_solver_extra.py` を、既定の値・ページの格子の値・スライダーと選択肢の全域で計算し、CSV と照合する。静的な検査は上の試験が同じ型で見る |
 | `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
 | `tests/test_marimo_dd_optimization_extra.py`（core、marimo を import しない） | S167 の 7 本の部品 `_dd_optimization_extra.py` を既定の値で計算し、`data/optimization-extra-a/`・`-extra-b/` の CSV と照合する |
+| `tests/test_marimo_prose_numbers.py`（core、標準ライブラリだけ） | 62 本のノートと部品の文に直に書いた数字（有効数字 3 桁以上・指数・単位つき）が、ノートが挙げたページ・`data/` の CSV・コードの定数・試験の ALLOW の表（数字 → 根拠の計算）のどれかにあること。ページが消した古い言い方がノートに戻らないこと（STALE の表）。理由の文は機械では守れない（S183） |
 | `tests/test_entry_docs_counts.py`（core） | 入口の文書（この README を含む）に書いたノートの本数が、`ls` で数えた本数と合う（S171） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |
