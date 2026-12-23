@@ -59,5 +59,15 @@
 - CI のログ: run 51244138043 の rust・fmi・protocols・rumoca・buildings・ibpsa-aixlib・openmodelica・precice・openfoam・precice-openfoam を読んだ。旧 run（42466555449 と 44458511976 の buildings）のログを読んだ。そのほかの旧 run は存在と、ジョブ・step の成否だけを確かめた。
 - marimo: ch06 を `marimo check` とスクリプト実行（成功）、`marimo_browser_check.py`（ch06、部品 1、不具合 0）。ほかのノートは変えていない。
 - 規則に反して 1 回、標準入力で Python を渡す形の呼び出しを書いた（自動モードが止め、実行されていない。以降使っていない）。
-- core / check_docs / validate_repository / build_figures / site: 下に書く。
+- `validate_all.py`（core）: PASS=1228 FAIL=0 SKIP=0（実行した、手元、約 10 分）。1 回目は 3 件が落ちた（`test_ch06_package_structure` の古い言い方を守る試験 1 件と、03・06 章の「説明用」の目印を外した直しによる `test_book_excerpts` 2 件）。目印を戻し、06 章の試験を事実に合わせて直したあとの再実行で通った。
+- `check_docs.py`: 文書 751 件、相対リンク 1886 件中の切れ 0 件。`validate_repository.py`: 0 error。`build_figures.py --check`: 46 モジュール、491 ファイル、差 0、エラー 0。`build_slides.py`: 36 章 489 枚。`build_catalog.py build`: `catalog/` に差なし。
+- site: `ASTRO_TELEMETRY_DISABLED=1` で `npm ci` と `npm run build`（164 ページ）、`tests/test_site_build.py` 15 件 OK。
+- ステージした差分の漏洩検査: 0 件（`git log main..HEAD --format=%ae` は noreply のみ）。
 - CI の run ID（マージ後）: 【親が記入】
+
+## 残したこと
+
+- 判断待ち: 16 章・`doc/reports/STATUS.md:16`・`src/Modelica/external/README.md:30` の「12 s（compile 3.4 s、積分 0.12 s）」は run 42466555449 のログ（real 16.301 s、timeCompile 7.62 s、timeSimulation 0.153 s）に無い（既定は直さない）。16 章の「残りの 8.48 s の内訳」はログから確かめられない（【未確認】のまま）。
+- 22・29 章のノート（`src/marimo/ch22_fmu_io.py`、`ch29_register_encoding.py`）の「手元での FMPy の実行は未実行」は「この章では」の意味なので直さない。
+- 台帳は区分の語を正規表現で拾った 388 行。語を使わない言い回しは入っていない。
+- CI が回さない試験は見つからなかった（章が「CI で実行」と書く試験は、すべて ci.yml の step から呼ばれる）。
