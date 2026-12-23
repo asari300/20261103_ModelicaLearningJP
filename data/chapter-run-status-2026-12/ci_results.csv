@@ -1,0 +1,38 @@
+key,job,value,log_line
+rust.esp32.passed,rust,7,test result: ok. 7 passed; 0 failed; 0 ignored
+fmi.FMI.pass,fmi,9,FMI: PASS=9 FAIL=0 SKIP=0 EXPECTED_FAIL=0
+fmi.SSP.pass,fmi,5,SSP: PASS=5 FAIL=0 SKIP=0 EXPECTED_FAIL=0
+fmi.SSP.xsd,fmi,XSD not checked,SSP references verified; XSD not checked (3 times)
+protocols.pass,protocols,8,PROTOCOLS: PASS=8 FAIL=0 SKIP=0 EXPECTED_FAIL=0
+rumoca.points,rumoca,101,Simulation complete: 101 time points
+rumoca.max_error,rumoca,1.9403256468208951e-07,max_error: 1.9403256468208951e-07
+rumoca.x10,rumoca,0.36787962728322426,"10,0.36787962728322426"
+buildings.equations,buildings,1247,Class Buildings.Examples.SimpleHouse has 1247 equation(s) and 1247 variable(s)
+ibpsa.equations,ibpsa-aixlib,343,"equations_variables: (343, 343)"
+aixlib.equations,ibpsa-aixlib,816,"equations_variables: (816, 816)"
+chemical.equations,ibpsa-aixlib,264,"equations_variables: (264, 264)"
+powersystems.equations,ibpsa-aixlib,208,"equations_variables: (208, 208)"
+omchemsim.equations,ibpsa-aixlib,347,"equations_variables: (347, 347)"
+virtualfcs.equations,ibpsa-aixlib,253,"equations_variables: (253, 253)"
+om.check.RC,openmodelica,1,Class ModelicaLearningJP.RC has 1 equation(s) and 1 variable(s)
+om.check.RCComponents,openmodelica,23,Class ModelicaLearningJP.RCComponents has 23 equation(s) and 23 variable(s)
+om.check.HeatCapacityComponents,openmodelica,12,Class ModelicaLearningJP.HeatCapacityComponents has 12 equation(s) and 12 variable(s)
+om.check.FluidCircuit,openmodelica,72,Class ModelicaLearningJP.FluidCircuit has 72 equation(s) and 72 variable(s)
+om.verify.RC,openmodelica,2.72e-06,RC.v: max|analytic diff| = 2.72e-06
+om.verify.SpringMass,openmodelica,1.19e-05,SpringMass.x: max|analytic diff| = 1.19e-05
+om.verify.HeatCapacity,openmodelica,0.000358,HeatCapacity.T: max|analytic diff| = 0.000358
+om.verify.RoomControl.switches,openmodelica,127,heater switches 127
+om.verify.FluidCircuit,openmodelica,14.62,min pipe.port_a.m_flow = 14.62 kg/s
+om.verify.fmu.euler10,openmodelica,0.96,ThermalPlant.fmu step 10 s: max|analytic diff| = 0.96 K
+om.verify.fmu.euler1,openmodelica,0.0924,ThermalPlant.fmu step 1 s: max|analytic diff| = 0.0924 K
+om.verify.fmu.cvode10,openmodelica,0.000579,ThermalPlantCVODE.fmu step 10 s: max|analytic diff| = 0.000579 K
+om.verify.loop.euler,openmodelica,0.0239,closed loop ThermalPlant.fmu: max|diff vs C FMU| = 0.0239 K
+om.verify.loop.cvode,openmodelica,0.0127,closed loop ThermalPlantCVODE.fmu: max|diff vs C FMU| = 0.0127 K
+om.msl.TwoMasses,openmodelica,20,Class Modelica.Thermal.HeatTransfer.Examples.TwoMasses has 20 equation(s) and 20 variable(s)
+om.msl.Oscillator,openmodelica,50,Class Modelica.Mechanics.Translational.Examples.Oscillator has 50 equation(s) and 50 variable(s)
+om.msl.Resistor,openmodelica,28,Class Modelica.Electrical.Analog.Examples.Resistor has 28 equation(s) and 28 variable(s)
+openfoam.t100,openfoam,0.1124,t=100 s max|T-analytic|=0.1124 K
+openfoam.steady,openfoam,0.001,t=20000 s max|T-(310-10x)|=0.001 K
+openfoam.coupled_T0D_end,openfoam,302.793333,steps=300 T0D_end=302.793333 K
+poF.room_end,precice-openfoam,308.944657,windows=2000 T_room_end=308.944657 K
+precice.error,precice,5.68e-14,ThermalNative.fmu / ThermalPlant.fmu / ThermalPlantCVODE.fmu: rows=362 error=5.68e-14 K

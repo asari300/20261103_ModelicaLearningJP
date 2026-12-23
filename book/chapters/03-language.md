@@ -18,7 +18,7 @@ Modelica の定義はすべてクラスで、用途を絞った 7 つの種類�
 | block | 入力と出力の向きを決めた model | `Modelica.Blocks`（06・07 章） |
 | connector | 接続の端子。式を持たず変数だけ | `Modelica.Electrical.Analog.Interfaces.Pin` |
 | package | 名前の入れ物 | `ModelicaLearningJP` |
-| function | `algorithm` で値を返す | 下の `twice`（未実行） |
+| function | `algorithm` で値を返す | 下の `twice`（手元の omc で実行。`twice(3.0)` は 6.0） |
 | record | 値の束 | この章では使わない |
 | type | 型の別名。単位や範囲をまとめる | `Modelica.Units.SI.Temperature` |
 
@@ -54,7 +54,7 @@ Modelica の定義はすべてクラスで、用途を絞った 7 つの種類�
 
 ## equation と algorithm
 
-`equation` 節の式は順序のない同時に成り立つ関係です [181]。`algorithm` 節は `:=` の代入を書いた順に実行します [183]。次は説明用で、`package.mo` に無く、このスニペットは実行していません。
+`equation` 節の式は順序のない同時に成り立つ関係です [181]。`algorithm` 節は `:=` の代入を書いた順に実行します [183]。次は説明用で、`package.mo` に無く、手元の omc で実行しました。
 
 ```modelica
 function twice

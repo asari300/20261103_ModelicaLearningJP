@@ -1,0 +1,3 @@
+crate,command,date,cargo,passed,failed,ignored,note
+esp32-modbus,cargo test --offline --manifest-path src/Rust/esp32-modbus/Cargo.toml,2026-12-23,1.99.1,7,0,0,doc-tests 0
+esp32-modbus,cargo build --offline --release --manifest-path src/Rust/esp32-modbus/Cargo.toml --target riscv32imc-unknown-none-elf,2026-12-23,1.99.1,,,,Finished release (no_std)

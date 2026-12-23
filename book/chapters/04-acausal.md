@@ -31,7 +31,7 @@
 
 1. potential 変数は a1 = a2 = … = ak の等号 k-1 本です。
 2. `flow` 変数は z1 + z2 + … + zk = 0 の 1 本です。符号は、同じ階層の端子が +1、外側の端子が -1 です。
-3. 端子 a・b・c なら、`a.v=b.v`、`b.v=c.v`、`a.i+b.i+c.i=0` の 3 本です（説明用で未実行）。
+3. 端子 a・b・c なら、`a.v=b.v`、`b.v=c.v`、`a.i+b.i+c.i=0` の 3 本です（omc で確認）。
 
 単位は、和や等号で結ぶ項どうしが同じです。`Pin` は A、`HeatPort` は W、`FluidPort` は kg/s どうしの和です。
 
@@ -141,7 +141,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 | `model_counts.py` の接続の式 | `RCComponents` は `[2, 2, 3]` と 7、`HeatCapacityComponents` は `[2, 2]` と 4 | 手元で実行（Python、正規表現） |
 | 部品の式の内訳 | `RCComponents` は 16 本、`HeatCapacityComponents` は 8 本 | MSL のソースを読んで数え、`instantiateModel` の式と 1 本ずつ対応（手元で実行、omc 1.27.2・MSL 4.1.0、2026-12-10）。試験は表の足し算だけを見る |
 | checkModel の印字 | 23 と 23、12 と 12 | CI の既存の記録（run 46891730483） |
-| 3 端子の式、基準電位の無い model | 本文と演習の説明用 | 未実行 |
+| 3 端子の式、基準電位の無い model | 本文と演習の説明用 | 手元で実行（omc 1.27.2、2026-12-23）。3 端子は等価な 3 本。基準なしは checkModel が 21 と 21 で通り、simulate は失敗 |
 
 ただし checkModel の印字は合計だけで、誤りが打ち消し合えば見つかりません。
 
@@ -149,7 +149,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 
 - 症状: 熱が逆向きに流れる。原因: `Q_flow` を「出る向きが正」と読んだ。確認: `HeatPort` の `Q_flow` は部品に入る向きが正で、`port_b.Q_flow = -Q_flow` は負です [193]。
 - 症状: 式の数が合わない。原因: `connect` の本数で数えた。確認: 端子を集合にまとめ、大きさ k ごとに k 本で数える（`model_counts.py`）。
-- 症状: 数は合うのに解けない。原因: `ground` のような基準が無く、電位が決まらない。`RCComponents` から外すと 21 変数と 21 本で合います（説明用で未実行）。確認: `p.v = 0` のような基準の式があるか。
+- 症状: 数は合うのに解けない。原因: `ground` のような基準が無く、電位が決まらない。`RCComponents` から外すと 21 変数と 21 本で合うが simulate は失敗（omc）。確認: `p.v = 0` のような基準の式があるか。
 
 ## 演習
 

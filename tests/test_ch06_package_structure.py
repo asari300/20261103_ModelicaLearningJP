@@ -64,9 +64,11 @@ class ChapterAndExercise(unittest.TestCase):
         self.assertEqual(len(lines), 4)
         self.assertIn('4 行', CHAPTER)
 
-    def test_the_chapter_marks_unrun_snippets(self):
-        self.assertIn('実行していません', CHAPTER)
-        self.assertIn('未実行', CHAPTER)
+    def test_the_chapter_marks_how_the_snippets_were_run(self):
+        # S190: 説明用のスニペットは 2026-12-23 に手元の omc 1.27.2 で実行した（data/chapter-run-status-2026-12/）。以前は「実行していません」「未実行」と書き、この試験もそれを守っていた。
+        self.assertNotIn('実行していません', CHAPTER)
+        self.assertIn('次は説明用で、手元の omc で実行しました', CHAPTER)
+        self.assertIn('手元で実行（omc 1.27.2、2026-12-23）', CHAPTER)
 
     def test_exercise_one_uses_the_package_defaults(self):
         rc = MODELS['RC']

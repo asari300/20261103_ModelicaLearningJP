@@ -105,9 +105,9 @@ REFERENCE_FMU=&quot;$PWD/data/cache/fmi-ssp/Feedthrough.fmu&quot; .venv/bin/pyth
 <td>run 42461476413、42461793763</td>
 </tr>
 <tr>
-<td>手元での FMU の実行、信頼できない FMU、実機</td>
+<td>この章の手元での FMU の実行、信頼できない FMU、実機</td>
 <td>未実行</td>
-<td>FMPy を手元の環境に入れていない</td>
+<td>この章の環境に FMPy を入れていない（21 章の書き出し FMU は手元で FMPy 照合済み）</td>
 </tr>
 </tbody>
 </table>
@@ -128,7 +128,7 @@ REFERENCE_FMU=&quot;$PWD/data/cache/fmi-ssp/Feedthrough.fmu&quot; .venv/bin/pyth
 </section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>手順は XML を読む、作る、初期化する、<code>doStep</code> を刻みごとに呼ぶ、終了する。書かない入力は <code>start</code> が使われる。</li>
 <li>Feedthrough の出力は 1 刻み（0.004 s）遅れる。TEnv を書かないと室温は 248.458 K で止まり、48.9 K ずれた。</li>
-<li>FMU の実行は CI の記録で、手元では動かしていない。</li>
+<li>FMU の実行は CI の記録で、この章では手元で動かしていない。</li>
 </ul>
 <p>次は <a href="23-rust.html">23 RustとFMUライフサイクル</a>。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>

@@ -48,7 +48,7 @@
   PS --&gt;|extends| TP[PartialTwoPort]
   TP --&gt;|replaceable package| PM[PartialMedium が拘束型]
 </code></pre>
-<p>次は説明用で、実行していません。</p>
+<p>次は説明用で、手元の omc で実行しました。</p>
 <pre><code class="language-modelica">partial model Source
   Real q(unit=&quot;W&quot;);
 end Source;
@@ -72,7 +72,7 @@ model Variant
   Consumer c(redeclare model Heat = LargeSource);
 end Variant;
 </code></pre>
-<p><code>Consumer</code> は 100 W、<code>Variant</code> は 200 W の意図です。</p>
+<p><code>Consumer</code> は 100 W、<code>Variant</code> は 200 W になります。</p>
 </section><section class="slide" id="slide-5" aria-label="因果のあるブロック: block・input・output"><h2>因果のあるブロック: block・input・output</h2><p><code>block</code> は model と同じですが、公開のコネクタの変数すべてに <code>input</code> か <code>output</code> を付けます [201]。向きが決まるので制御器に向きます。熱や流体の部品は非因果です（<a href="04-acausal.html">04</a>）。</p>
 <p>MSL の <code>Modelica.Blocks.Continuous.PI</code> は <code>extends Interfaces.SISO;</code> と書き、<code>SISO</code> は <code>RealInput u</code> と <code>RealOutput y</code> を持つ partial block です。<code>RealInput</code> は <code>input Real</code> のコネクタです [203]。</p>
 <p>教材の <code>ThermalPlant</code> は block でなく、model の次の宣言が FMU の入出力です（<a href="21-fmu-export.html">21</a>）。</p>
@@ -168,8 +168,8 @@ python3 -m unittest tests.test_ch06_package_structure -v
 </tr>
 <tr>
 <td><code>Source</code>・<code>Consumer</code> のスニペット</td>
-<td>動くか不明</td>
-<td>未実行</td>
+<td><code>Consumer</code> は 100 W、<code>Variant</code> は 200 W</td>
+<td>手元で実行（omc 1.27.2、2026-12-23）</td>
 </tr>
 </tbody>
 </table>

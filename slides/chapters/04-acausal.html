@@ -45,7 +45,7 @@
 <ol>
 <li>potential 変数は a1 = a2 = … = ak の等号 k-1 本です。</li>
 <li><code>flow</code> 変数は z1 + z2 + … + zk = 0 の 1 本です。符号は、同じ階層の端子が +1、外側の端子が -1 です。</li>
-<li>端子 a・b・c なら、<code>a.v=b.v</code>、<code>b.v=c.v</code>、<code>a.i+b.i+c.i=0</code> の 3 本です（説明用で未実行）。</li>
+<li>端子 a・b・c なら、<code>a.v=b.v</code>、<code>b.v=c.v</code>、<code>a.i+b.i+c.i=0</code> の 3 本です（omc で確認）。</li>
 </ol>
 <p>単位は、和や等号で結ぶ項どうしが同じです。<code>Pin</code> は A、<code>HeatPort</code> は W、<code>FluidPort</code> は kg/s どうしの和です。</p>
 <p>熱の部品版 <code>HeatCapacityComponents</code> の式をたどると、03 章の <code>HeatCapacity</code> の 1 本に戻ります。使う式は <code>Q_flow = G*dT</code>、<code>port_b.Q_flow = -Q_flow</code>、<code>C*der(T) = port.Q_flow</code> です [193]。</p>
@@ -225,7 +225,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 <tr>
 <td>3 端子の式、基準電位の無い model</td>
 <td>本文と演習の説明用</td>
-<td>未実行</td>
+<td>手元で実行（omc 1.27.2、2026-12-23）。3 端子は等価な 3 本。基準なしは checkModel が 21 と 21 で通り、simulate は失敗</td>
 </tr>
 </tbody>
 </table>
@@ -233,7 +233,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 熱が逆向きに流れる。原因: <code>Q_flow</code> を「出る向きが正」と読んだ。確認: <code>HeatPort</code> の <code>Q_flow</code> は部品に入る向きが正で、<code>port_b.Q_flow = -Q_flow</code> は負です [193]。</li>
 <li>症状: 式の数が合わない。原因: <code>connect</code> の本数で数えた。確認: 端子を集合にまとめ、大きさ k ごとに k 本で数える（<code>model_counts.py</code>）。</li>
-<li>症状: 数は合うのに解けない。原因: <code>ground</code> のような基準が無く、電位が決まらない。<code>RCComponents</code> から外すと 21 変数と 21 本で合います（説明用で未実行）。確認: <code>p.v = 0</code> のような基準の式があるか。</li>
+<li>症状: 数は合うのに解けない。原因: <code>ground</code> のような基準が無く、電位が決まらない。<code>RCComponents</code> から外すと 21 変数と 21 本で合うが simulate は失敗（omc）。確認: <code>p.v = 0</code> のような基準の式があるか。</li>
 </ul>
 </section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/04.md">演習 04</a> の「接続集合」「符号と数」「基準電位」「誤りの指摘」と発展問題。</p>
 <p>図解は <a href="../../book/figures/explainers/ch04-connection-equations.html">ch04-connection-equations.html</a>、ノートは <code>src/marimo/ch04_connection_equations.py</code>。</p>

@@ -97,3 +97,4 @@
 | [S186-chapter-exercises-a](2026-12-23-S186-chapter-exercises-a.md) | S186 で直した `book/exercises/` の 01〜12 章の演習の文 | 言い回しを直したのは 4 か所（述語の補い、主語と述語の距離など）。意味・数字は同じ。run を 1 回実行、verify は記録なしの指定で未実行。「版」を「バージョン」に替える提案は採っていない |
 | [S188-chapter-exercises-audit-c](2026-12-23-S188-chapter-exercises-audit-c.md) | `book/exercises/` の 25〜36 章の演習に足した 9 か所の文 | 短い主題のあとの読点 3 か所を外した（意味・数字は同じ。run を実行し verify も合った。「版」を「バージョン」に替える提案は採っていない） |
 | [S189-chapter-body-fixes](2026-12-23-S189-chapter-body-fixes.md) | `book/chapters/` の 08・09・16・20・23・31・33 章で S189 に直した 8 か所の文 | 09 章の「ですが」を 1 か所「で」にした（意味は同じ。run を 2 回実行し verify も合った。「版」を「バージョン」に替える提案は採っていない） |
+| [S190-chapter-not-run-ledger](2026-12-23-S190-chapter-not-run-ledger.md) | `book/chapters/` の 03・04・06・22・29・32 章で S190 に直した実行の区分の文 | 言い回しは直さなかった（lint の候補は 0 件。意味・数字は S190 の事実の修正）。「版」を「バージョン」に替える提案は採っていない |
