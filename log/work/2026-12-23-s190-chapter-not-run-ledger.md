@@ -63,7 +63,7 @@
 - `check_docs.py`: 文書 751 件、相対リンク 1886 件中の切れ 0 件。`validate_repository.py`: 0 error。`build_figures.py --check`: 46 モジュール、491 ファイル、差 0、エラー 0。`build_slides.py`: 36 章 489 枚。`build_catalog.py build`: `catalog/` に差なし。
 - site: `ASTRO_TELEMETRY_DISABLED=1` で `npm ci` と `npm run build`（164 ページ）、`tests/test_site_build.py` 15 件 OK。
 - ステージした差分の漏洩検査: 0 件（`git log main..HEAD --format=%ae` は noreply のみ）。
-- CI の run ID（マージ後）: 【親が記入】
+- CI の run ID（マージ後）: S190 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
