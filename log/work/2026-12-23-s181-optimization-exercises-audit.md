@@ -35,7 +35,7 @@ S174 が書いた最適化の確かめる問い（L1 の 39 問、L2 の 31 問�
 - 実行した（手元）: `tests/test_optimization_exercises.py` 6 件 OK（約 6 秒）。Python 3.12.14・3.13.15・3.14.7・3.14.10 の差による違いなし（直す前の版で確認）。
 - 実行した（手元）: yomiyasu のスキル（run、`--no-record`、L1・L2 の直す前と直したあとで 1 回ずつ。verify は未実行）。
 - 閉じの検査（`validate_all.py` core、`check_docs.py`、`validate_repository.py`、`build_figures.py --check`、`mise run site:check`、handoff）の件数は、最終報告に書く。
-- CI: 【親が記入】
+- CI: S181 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
