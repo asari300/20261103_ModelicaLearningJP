@@ -148,7 +148,7 @@ class MetropolisEssAcrossSeeds(T):
     def test_page(self):
         p = text(OPT / 'l2-5-bayes.md')
         self.assertNotIn('は、有効標本数が 6〜10 倍になります', p)
-        self.assertIn('は、この種では有効標本数が 6〜10 倍になります。表は種 142 の 1 本で、種 142〜151 の 10 本では、`ln G` の有効標本数は線形近似の形が 82〜397 で、等方の最大の 1.4〜10 倍（`ln C` は 4.3〜17 倍）でした。等方どうしの最大は、刻み 0.4 と 1.5 で種により入れ替わります', p)
+        self.assertIn('は、表の種 142 では有効標本数が 6〜10 倍です。種 142〜151 の 10 本では、`ln G` は線形近似の形が 82〜397 で、等方の最大の 1.4〜10 倍でした。', p)
 
 
 class LpSolveRange(T):
@@ -159,7 +159,7 @@ class LpSolveRange(T):
         self.assertIn('0.002 q', text(OPT / 'l2-12-mixed-integer.md'))
         p = text(OPT / 'l3-10-commercial-more.md')
         self.assertNotIn('この `LPSolve` が受ける範囲です', p)
-        self.assertIn('L2-12 の混合整数は、整数の変数を持つ最適化という点では `LPSolve` の整数計画に当たります。ただし L2-12 の緩和は `0.002 q²` の項を持つ凸な二次計画で、手引きが `LPSolve` について書くのは整数計画を受け付けることまでです（二次の目的で受けるかは書いていません）', p)
+        self.assertIn('L2-12 の混合整数は整数の変数を持つ最適化という点では `LPSolve` の整数計画に当たります。ただし L2-12 の緩和は `0.002 q²` の項を持つ凸な二次計画で、手引きが `LPSolve` について書くのは整数計画を受け付けることまでです（二次の目的で受けるかは書いていません）', p)
 
 
 class SynchronousReplacementIsNotGeneral(T):
@@ -179,7 +179,7 @@ class SynchronousReplacementIsNotGeneral(T):
     def test_page_says_the_condition(self):
         p = text(OPT / 'l3-9-parallel.md')
         self.assertNotIn('世代ごとの置き換えは、即時の置き換えより、少し性能を落とします。', p)
-        self.assertIn('この条件では、世代ごとの置き換えは、即時の置き換えより少し性能が落ちました。', p)
+        self.assertIn('次の条件では、世代ごとの置き換えは、即時の置き換えより少し性能が落ちました。', p)
         self.assertIn('1 問・1 つの予算の結果で、一般則ではありません。評価 60 回（4 世代）の Rastrigin では、種 10 通りの中央値が世代ごと 5.77、即時 5.21 で、50 通りでは 4.90 と 5.14 と、順が入れ替わります', p)
 
     def test_the_ratio_range_is_not_the_ratio_of_the_ends(self):
@@ -206,7 +206,7 @@ class OmcContinuousValue(T):
     def test_page(self):
         p = text(OPT / 'l3-4-omc-optimize.md')
         self.assertNotIn('連続の値に近いのは np=3 です', p)
-        self.assertIn('np=3 は 14.732 のままです。np=1 は np=3 の値へ近づく向きで、連続の真の値は解析で求めていません（収束の向きの判断です）', p)
+        self.assertIn('np=3 は 14.732 のままです。np=1 は np=3 の値へ近づく向きで、連続の真の値は解析で求めていません。', p)
         self.assertIn('連続の真の値は解析で求めていない', p)                 # 【未確認】の行と矛盾しない
 
 
@@ -230,8 +230,23 @@ class FiniteDifferenceRoundingEstimate(T):
     def test_page(self):
         p = text(OPT / 'l1-5-gradient-methods.md')
         self.assertNotIn('見積もりで 5e-7 K²', p)
-        self.assertIn('差分の丸め誤差は、目的関数の丸めの揺れ（約 3e-15 K²、L1-12 と同じ）を `2h` で割った約 1.6e-5 K² で、実測の最後の勾配 1.9e-5 K² と同じ桁です。停止の基準 1e-6 K² を超えるので止まりません', p)
+        self.assertIn('差分の丸め誤差は目的関数の丸めの揺れ（約 3e-15 K²、L1-12）を `2h` で割った約 1.6e-5 K² で、実測の最後の勾配 1.9e-5 K² と同じ桁です。基準 1e-6 K² を超えるので止まりません', p)
         self.assertIn('3e-15', text(OPT / 'l1-12-stop-scale-start.md'))       # L1-12 の説明（目的関数の丸め）と同じ原因
+
+
+class ScipyToleranceIsRunInL315(T):
+    """9: L1-12 は「SciPy など他の道具の許容の挙動は実行していません」と書いたが、L3-15 が SciPy の既定の許容で同じ当てはめを実行している。"""
+
+    def test_l3_15_records_the_scipy_runs(self):
+        p = text(OPT / 'l3-15-libs-run.md')
+        self.assertIn('minimize の Nelder-Mead (defaults)', p)
+        self.assertIn('minimize の BFGS (jac=None)', p)
+        self.assertIn('既定の許容誤差（`xatol`・`fatol` が 1e-4 の絶対値）', p)
+
+    def test_page(self):
+        p = text(OPT / 'l1-12-stop-scale-start.md')
+        self.assertNotIn('ほかの道具（SciPy など）の許容の挙動は実行していません', p)
+        self.assertIn('SciPy の Nelder–Mead 法・BFGS 法の既定の許容での止まり方は、[L3-15](l3-15-libs-run.md) が同じ 33 章の当てはめで実行しています（このページの 3 つの基準の比較ではありません）。Ipopt など、ほかの道具の許容の挙動は実行していません（未実行）。', p)
 
 
 class SolverExercisesWording(T):
@@ -243,7 +258,7 @@ class SolverExercisesWording(T):
 
 class PageLength(T):
     def test_pages_stay_within_4000_characters(self):
-        for n in ('l2-13-state-estimation', 'l1-3-identification', 'l2-1-least-squares-qr-svd', 'l2-5-bayes', 'l3-10-commercial-more', 'l3-9-parallel', 'l3-4-omc-optimize', 'l1-5-gradient-methods'):
+        for n in ('l2-13-state-estimation', 'l1-3-identification', 'l2-1-least-squares-qr-svd', 'l2-5-bayes', 'l3-10-commercial-more', 'l3-9-parallel', 'l3-4-omc-optimize', 'l1-5-gradient-methods', 'l1-12-stop-scale-start'):
             self.assertLessEqual(prose_chars(text(OPT / f'{n}.md')), 4000, n)
 
 

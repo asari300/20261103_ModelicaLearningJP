@@ -136,13 +136,13 @@ class L213StateEstimation(unittest.TestCase):
         kf = E.kalman(ys)
         same = E.mhe(ys, 24, 6, kf, True)
         self.assertAlmostEqual(same[1], kf[0][24][0][1], delta=1e-6)
-        # 窓の中の sd_d だけ 75 にすると、252 W ずれる（ページの文）
+        # 窓の中の sd_d だけ 75 にすると、窓 6 点の 24 点目の 30 通りの最大で 254 W ずれる（ページの文。S184 で 252 W から条件つきの 254 W に直した）
         worst = 0.0
         for ys, _, _ in self.data:
             kf = E.kalman(ys, 15.0)
             worst = max(worst, abs(E.mhe(ys, 24, 6, kf, True, 75.0)[1] - kf[0][24][0][1]))
         self.assertGreater(worst, 100.0)
-        self.assertIn('252 W', page('l2-13-state-estimation.md'))
+        self.assertIn('窓 6 点の 24 点目が 254 W', page('l2-13-state-estimation.md'))
 
     def test_the_short_window_advantage_is_a_tuning_artefact(self):
         import statistics
