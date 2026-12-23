@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S183 ノートの文の数字と理由の守り — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S183 ノートの文の数字と理由の守り">
+
+<section class="slide" id="S01">
+  <span class="tag">S183 · 2026-12-23 · 掘り下げ資料</span>
+  <h1>ノートの文の数字と理由の守り</h1>
+  <p class="lead">文に直に書いた数字は、ページ・CSV・コードのどこかに着地すること</p>
+  <div class="big">食い違い<b>4 件</b>を直し、数字の食い違いが戻らない試験を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>ノート 62 本の文に直に書いた数字と理由を洗い出す</li>
+    <li>ページ・CSV・関数と読み比べて、食い違いを直す</li>
+    <li>数字の食い違いが戻らない試験を足す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>見つけたこと</h1>
+  <table>
+    <tr><th>ノート</th><th>食い違い</th></tr>
+    <tr><td>ch13</td><td>0.01 % 以内、ページは 0.1 % 以内</td></tr>
+    <tr><td>同定</td><td>条件数 1e6〜1e7、表は 3.7e6〜4.9e7</td></tr>
+    <tr><td>停止基準</td><td>SciPy は未実行と書いたが L3-15 が実行</td></tr>
+    <tr><td>MPC</td><td>N = 16 で逸脱が戻る理由が無かった</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>試験の照合先</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="文の数字は、ページ・CSV・コードの定数・ALLOW の表のどれかに着地する">
+    <rect class="svg-box" x="30" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">文の数字</text>
+    <line class="svg-line" x1="230" y1="130" x2="320" y2="130"/>
+    <rect class="svg-box-accent" x="320" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="420" y="136" text-anchor="middle">試験が照合</text>
+    <line class="svg-line" x1="520" y1="130" x2="570" y2="130"/>
+    <rect class="svg-box" x="570" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">ページ・CSV・コード</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests/test_marimo_prose_numbers.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">6</span><span class="l">試験 OK（約 3.3 秒）</span></div>
+    <div class="kpi"><span class="n">23</span><span class="l">ALLOW の行</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L1-12 の 86 行目に L3-15 への一言を足すか判断する</li>
+    <li>ページを直すたびに STALE の表へ断片を足す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

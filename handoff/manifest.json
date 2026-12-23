@@ -1,6 +1,6 @@
 {
-  "git_base": "dfdd2e8398c6b3d02729b70e42508eb8dfac63d2",
-  "created_utc": "2026-12-23T02:23:07.841756+00:00",
+  "git_base": "351813b346cfcaecadacab3522b7142b5d3b64bf",
+  "created_utc": "2026-12-23T02:32:21.780871+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -4478,6 +4478,11 @@
       "sha256": "f4f8ced00cb162e410531847140240abf4f9aa2bc252d7d79a7bf8cfb11df7ca"
     },
     {
+      "path": "doc/audit/2026-12-23-notebook-prose.md",
+      "size": 14011,
+      "sha256": "bbd2b4b3455638f78380a50813bfba48cca60b6aaf94b59ee4caa8cb82d03de9"
+    },
+    {
       "path": "doc/audit/2026-12-23-optimization-exercises-l3.md",
       "size": 15657,
       "sha256": "15e7f9cde48f5bdad95104a16cc63a516ec64798756d7ca590a7e3f3c4c1f9c5"
@@ -4644,8 +4649,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 169178,
-      "sha256": "f467ca2b1c7835cff62ea44a54cdae1453ecf68467fd473595fb3c1a56e69bb2"
+      "size": 169640,
+      "sha256": "ff85f556dbd3ccda80d5ee4f526906110940fe5fe86da4bd049567125771adfc"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -4889,8 +4894,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 140148,
-      "sha256": "5401ecd617cbdcd7dea118db9dbf66de11597ef5d1bfc405c25039464658a695"
+      "size": 141001,
+      "sha256": "1779a6d2bef89b299058b73694a217fd71677c720c9a1fee9abd4212f8e6859b"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -6668,6 +6673,16 @@
       "sha256": "64fcd172446f0a082a07c731921d816d0c3e109e6214a3d070fcb9d59cdbdfc7"
     },
     {
+      "path": "doc/sessions/S183-notebook-prose-guard/slides.html",
+      "size": 3338,
+      "sha256": "b498fc2e9a7fa5be95b879f1a47a6671217bbc1e398371775174a24aa3f73210"
+    },
+    {
+      "path": "doc/sessions/S183-notebook-prose-guard/\u89e3\u8aac\u66f8.md",
+      "size": 3525,
+      "sha256": "f9158efcdf63790e1e80b799f8fca8e20f759362dfffd5c5f278ca930d0531fb"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -7003,9 +7018,14 @@
       "sha256": "b53cd7d630425b196d33a5e1ff925d60b331c88a4b61b0780ca95798ecc53033"
     },
     {
+      "path": "doc/yomiyasu/2026-12-23-S183-notebook-prose-guard.md",
+      "size": 2816,
+      "sha256": "4e4146b7def0780bd5e1d7ca507a58990d8c783347b477b34220fde50646b69d"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 15214,
-      "sha256": "9a9566af3c20f02d04b88a4526b0053c27879ca4e081d2bbc86d1b0b3dc4b6e4"
+      "size": 15585,
+      "sha256": "9c15f613ebaa2f9a374f28215083cc00048f9e0b20507e8fab5aac0c6c94f6f5"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -7951,6 +7971,11 @@
       "path": "log/work/2026-12-23-s182-optimization-l3-exercises-audit.md",
       "size": 4582,
       "sha256": "f59906b75e94678f49ba424e4f21366d6aa78c26e69379357d4b27902249fcb4"
+    },
+    {
+      "path": "log/work/2026-12-23-s183-notebook-prose-guard.md",
+      "size": 5274,
+      "sha256": "5391d13417ea94cc83d2c200d1f6113aa65bed013c48fc538c4fb8ba19db993e"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -9719,8 +9744,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 35728,
-      "sha256": "e5548329171f0a5e559967341f623da8c2ff483a73687473e778fd78487a1aa2"
+      "size": 36224,
+      "sha256": "9086bcf0802960f3d484325a3740272f9704dbe472b719cd1837eb3371d327d5"
     },
     {
       "path": "src/marimo/_common.py",
@@ -9809,8 +9834,8 @@
     },
     {
       "path": "src/marimo/ch13_aixlib_order_and_uses.py",
-      "size": 10252,
-      "sha256": "f78e84d99a9915f274c5325ccfb451080a0ebb14333d9fec356513d1d53ad2c4"
+      "size": 10271,
+      "sha256": "43ef3a53831fef5ff67f3eaadd657b1ef6f8ddef5e1d21f81da2d130a710cf5c"
     },
     {
       "path": "src/marimo/ch14_rankine_balance.py",
@@ -9954,13 +9979,13 @@
     },
     {
       "path": "src/marimo/dd_optimization_identify.py",
-      "size": 13035,
-      "sha256": "644b960cb93dfb7d0dd8931f7ea420d46e634c31f4414412f8766fc5cb32b8cb"
+      "size": 13066,
+      "sha256": "5f7875175e3ded2556794d5df2c82b77aaa97d1671b63019f506ff7b356dc6b4"
     },
     {
       "path": "src/marimo/dd_optimization_mpc.py",
-      "size": 11102,
-      "sha256": "2620f47df8b1d6e87ffef71174937160bfe1cf2d3885a7d8cfb3d1d89a83d982"
+      "size": 11407,
+      "sha256": "7d6373507693b2a552a8388ecf068ac3a675c0e465b6bca83611d2782ef67ce2"
     },
     {
       "path": "src/marimo/dd_optimization_pareto.py",
@@ -9984,8 +10009,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_stop_start.py",
-      "size": 10914,
-      "sha256": "bbdf04407cfa7bf01c61b12f24d83ab970668248e891be8968656ce63c641ced"
+      "size": 11107,
+      "sha256": "8345b065c218c56cf799d00606609c024b34eebb82b1664e5eafbb43c0b21d40"
     },
     {
       "path": "src/marimo/dd_optimization_sweep.py",
@@ -10251,6 +10276,11 @@
       "path": "tests/test_marimo_notebooks.py",
       "size": 9231,
       "sha256": "f1b7becf1a6b54eca75ca13f462b57c6edadd687803c087083f6e2bae24a324e"
+    },
+    {
+      "path": "tests/test_marimo_prose_numbers.py",
+      "size": 18404,
+      "sha256": "bf4182df15e15b0fe1d22fa941f6086823a0c717ad7b6a3cb546dee65d469232"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",
@@ -10574,8 +10604,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 3407,
-      "sha256": "bc5e70305c5c9afd79e267b571bb981052f5d2ea0d92f12cf5cb734784973b6d"
+      "size": 3443,
+      "sha256": "759aca7d6b202c43d5929ef690d9e03812d132c1eae643c422f40a7efbc6cacc"
     }
   ]
 }
