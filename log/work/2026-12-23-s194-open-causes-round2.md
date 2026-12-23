@@ -35,14 +35,14 @@ S172 の台帳が (u) とした 46 文（`book/deep-dive/{solvers,optimization}`
 
 - 新しい試験: 72 件成功（約 4 秒）。直す前の `main` のページに当てると 20 件が落ちる。
 - 関連する既存の試験 592 件のうち、直す前に落ちたのは 3 件（出典の【未確認】の行の消去 2 ページ、演習 L3-4-1 の FACT と数字）。直して全件成功。
-- core `validate_all.py`: VAL_CORE
-- `check_docs.py`: VAL_DOCS
-- `validate_repository.py`: VAL_REPO
-- `build_figures.py --check`: VAL_FIG
-- `build_slides.py` / `build_catalog.py build`: VAL_BUILD
-- site: VAL_SITE
+- core `validate_all.py`: PASS 1329 / FAIL 0 / SKIP 0（約 15 分 40 秒。新しい試験 72 件を含む）
+- `check_docs.py`: デッキ OK（S194 を含む）、リンク 1900 件中の切れ 0 件
+- `validate_repository.py`: 0 error
+- `build_figures.py --check`: 46 モジュール、491 ファイル、差 0、エラー 0
+- `build_slides.py`（36 章 489 枚）/ `build_catalog.py build`: `slides/`・`catalog/` に差なし
+- site（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`）: 164 ページ、`tests/test_site_build.py` 15 件成功
 - marimo: 未実行（手元に Python 3.12 の `.venv-marimo` が無く、ノートの変更は 2 文だけ。CI の marimo ジョブに回す）。
-- ステージした差分の漏洩検査: VAL_LEAK
+- ステージした差分の漏洩検査: 0 件（ログイン名・メール・トークン・`/home/`・ホスト名・課金に関する語）。`git log main..HEAD --format=%ae` は noreply のみ
 
 ## 残したこと
 
