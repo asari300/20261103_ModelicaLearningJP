@@ -4,6 +4,8 @@
 - B: L3-6 の CVode 106 回は出力間隔 60 s・許容誤差 1e-8 の行（me_events.csv）。L3-9 の 106 回は最大刻み 100 s の行（cvode_events.csv）で、別の条件
 - C: L2-7 の「lam が刻みに反比例」。速度の破れは 1/h、位置の破れは 1/h^2（整合な値 8.496 との差）
 - D: L1-12 の「誤差はそろいます」。反復は 11〜12 でそろうが、相対許容の誤差は s = 0.0001 と、ほかの s で 2 桁違う
+- F: L3-11 の「S = W」。全体は W = 7996、S = 4999。S = W は分解と解の部品だけ
+- G: L3-5 の「通信刻みに依らず」。C 製の誤差は刻みを小さくすると 0 から 6.821e-13 K へ増える
 - E: L2-2 の罰則法 μ = 10 の κ 9。ヘッセ行列の条件数 8.528 を整数に丸めた値で、誤りではない（見張りの試験）
 """
 import csv
@@ -17,6 +19,7 @@ for sub in ('src/Python/figures', 'src/Python/solvers', 'src/Python/optimization
     sys.path.insert(0, str(ROOT / sub))
 import dae  # noqa: E402
 import events as evt  # noqa: E402
+import parallel_cost as pc  # noqa: E402
 import fig_room_control as room  # noqa: E402
 import kkt  # noqa: E402
 import search  # noqa: E402
@@ -135,9 +138,41 @@ class PenaltyConditionNumber(unittest.TestCase):
             self.assertRegex(page, rf'\| {mu} \| [^|]+\| [^|]+\| [^|]+\| {k} \| ')
 
 
+class SpanEqualsWorkOnlyForTheChain(unittest.TestCase):
+    """F: L3-11 の「`S = W`」。全体は W = 7996、S = 4999 で等しくない。S = W が成り立つのは分解と解の部品だけ。"""
+
+    def test_the_total_span_is_smaller_than_the_total_work(self):
+        w, s = pc.total(pc.parts(1000)['implicit'])
+        self.assertEqual((w, s), (7996, 4999))
+        f, fac, sol = pc.parts(1000)['implicit']
+        self.assertNotEqual(f[0], f[1])
+        self.assertEqual(fac[0], fac[1])
+        self.assertEqual(sol[0], sol[1])
+
+    def test_the_page_says_the_parts_not_the_whole(self):
+        t = text(SOLVERS / 'l3-11-parallel-gpu.md')
+        self.assertNotIn('分解と解は鎖で、`S = W`', t)
+        self.assertIn('分解と解の部品は鎖で、その `S` は `W` に等しい', t)
+
+
+class NativeFmuErrorGrowsWithSmallerStep(unittest.TestCase):
+    """G: L3-5 の「通信刻みに依らず最大 6.821e-13 K」。記録では刻みを小さくすると 0 から 6.821e-13 へ増える。"""
+
+    def test_the_recorded_errors_grow_as_the_step_shrinks(self):
+        rows = [r for r in read('solver-om/fmu_error.csv') if r['fmu'] == 'ThermalNative']
+        errs = [float(r['max_error_K']) for r in rows]
+        self.assertEqual(errs, sorted(errs))
+        self.assertEqual((errs[0], errs[-1]), (0.0, 6.821e-13))
+
+    def test_the_page_does_not_say_independent(self):
+        t = text(SOLVERS / 'l3-5-fmu-embedded-solvers.md')
+        self.assertNotIn('通信刻みに依らず', t)
+        self.assertIn('この表のどの通信刻みでも最大 6.821e-13 K 以下で、刻みを小さくすると増えます', t)
+
+
 class PageLength(unittest.TestCase):
     def test_pages_stay_within_4000_characters(self):
-        for p in (SOLVERS / 'l3-6-other-fmu-types.md', SOLVERS / 'l2-7-not-recommended.md', OPT / 'l1-12-stop-scale-start.md'):
+        for p in (SOLVERS / 'l3-6-other-fmu-types.md', SOLVERS / 'l2-7-not-recommended.md', OPT / 'l1-12-stop-scale-start.md', SOLVERS / 'l3-11-parallel-gpu.md', SOLVERS / 'l3-5-fmu-embedded-solvers.md'):
             self.assertLessEqual(prose_chars(text(p)), 4000, p.name)
 
 

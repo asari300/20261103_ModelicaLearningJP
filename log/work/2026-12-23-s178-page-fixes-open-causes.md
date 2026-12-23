@@ -19,12 +19,13 @@
 - L1-5 の「丸め誤差の見積もり 5e-7 K²」は直していない（単位の対応を確かめていない。ページは見積もりと書き、【未確認】にも「測っていない」とある）。
 - 試験が先（Task 1）: 5 件の失敗を確認してからページを直した。Task 2 の試験は、実験の結果を CSV に出してから、ページと試験を書いた（「古い文が消えた」試験は直した後に足した。再計算の試験は直す前でも通る性質）。
 - L3-9 の「履歴が残ると根を見落とす理由」は未解明。FMPy・SUNDIALS は動かさない決まりで、確かめられなかった。
+- 追加（S179 の再現）: F（L3-11 の `S = W`。表の W = 7996、S = 4999 に対し、S = W は分解と解の部品だけ）と G（L3-5 の「通信刻みに依らず」。C 製の誤差は刻みを小さくすると増える）をページの文で直した（試験が先、4000 字以下: L3-11 3275、L3-5 4000）。問い L3-5-1・L3-6-1・L3-6-2・L3-9-1・L3-11-1 は、すでに合っており変更なし。
 - 最適化のページの数字は変えていない（L1-9・L1-12・L2-6・L2-10 は文だけ。L1-12 の「誤差はそろう」は文の直しで、表は元から正しい）。
 - 親が見るべき点: 最適化の問い `book/deep-dive/optimization/exercises/l1.md` の 521 行（L1-12-2 の解答）の 1 か所を、本文の説明に合わせて最小に直した。
 
 ## やったこと
 
-- 試験: `tests/test_page_fixes_2026_12.py`（Task 1、core、12 件）、`tests/test_open_causes_2026_12.py`（Task 2、core、29 件）。どちらも `tests/validation_groups.json` に登録。`tests/test_solver_audit.py` の 2 つの文字列を新しい文に合わせた。
+- 試験: `tests/test_page_fixes_2026_12.py`（Task 1・F・G、core、16 件）、`tests/test_open_causes_2026_12.py`（Task 2、core、29 件）。どちらも `tests/validation_groups.json` に登録。`tests/test_solver_audit.py` の 2 つの文字列を新しい文に合わせた。
 - ページ: L3-6、L2-7、L1-12（Task 1）。L3-1・L3-3・L3-4・L1-3・L1-8・L2-8（ソルバー）、L1-9・L1-12・L2-6・L2-10（最適化）に原因の文を足した。出典 [932]〜[936]（`book/references.md` にも）。
 - ノート: `src/marimo/dd_solver_events.py`（106 回の記述）、`dd_optimization_stop_start.py`、`dd_optimization_experiment_design.py`（「切り分けていない」の文）。
 - 実験: `data/open-causes-2026-12/`（`euler_steps.csv` は omc 1.27.2、手元で 2 回実行して同じ値。他の CSV は Python の再計算。README・provenance つき）、`src/Python/figures/fig_open_causes_2026_12.py`（CLAIMS 14 個）、`src/Python/optimization/open_causes_opt.py`、`src/Python/solvers/open_causes_solvers.py`、`src/Modelica/open-causes-2026-12/refresh_open_causes_2026_12.py`。
@@ -35,7 +36,7 @@
 
 ## 検証
 
-- 失敗の再現（直す前）: `tests.test_page_fixes_2026_12` 5 件（marimo の 106 回、L3-6 の 106 回、L2-7 の lam、L3-6 の 1.09、L1-12 の誤差）。数値の試験と長さの試験は直す前も通る（想定どおり）。
+- 失敗の再現（直す前）: `tests.test_page_fixes_2026_12` 5 件、F・G の追加で 2 件（marimo の 106 回、L3-6 の 106 回、L2-7 の lam、L3-6 の 1.09、L1-12 の誤差）。数値の試験と長さの試験は直す前も通る（想定どおり）。
 - Task 1 の試験（`test_page_fixes_2026_12` + `test_solver_audit` + `test_marimo_dd_solver` + `test_deep_dive_shape`）: 69 件 OK、SKIP 0。
 - Task 2 の試験（`test_open_causes_2026_12` + `test_page_fixes_2026_12`）: 41 件 OK。
 - ページの長さ（prose 字数。上限 4000）: L3-6 3988 → 3998、L2-7 3743（同）、L1-12 3476 → 3680、L3-1 → 3991、L3-3 3175、L3-4 4000、L1-9 3843 → 3966、L2-6 3993 → 4000、L2-10 3409 → 3522。
