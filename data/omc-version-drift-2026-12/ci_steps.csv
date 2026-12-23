@@ -1,0 +1,14 @@
+step,what_was_run,result_1_28_0_dev,status
+openmodelica: verify.mos,omc src/Modelica/verify.mos（checkModel 8 本・simulate 8 本・FMU 2 本。作業用のコピーで実行）,checkModel 8 本とも completed successfully・simulate 8 本とも終了・FMU 2 本（ThermalPlant・ThermalPlantCVODE）を書き出した,ran
+openmodelica: verify_results.check,src/Modelica/verify_results.py の check()（解析解・部品版と式版・切替・流量）,"FAIL 1 件: HeatCapacityComponents differs from HeatCapacity by 0.00126（許容 1e-3）。RC 8.1e-06（許容 1e-4）・SpringMass 3.65e-05（許容 1e-3）・HeatCapacity 0.00085（許容 1e-3）・RoomControl 127 回で窓の中・FluidCircuit 14.62 kg/s は合格",ran (FAIL)
+openmodelica: verify_results の FMU 3 つの検査,check_fmu・check_fmu_cvode・check_closed_loop（FMPy で FMU を動かす）,FMPy が無いので未実行,not_run (FMPy)
+openmodelica: msl-examples.mos,omc src/Modelica/msl-examples.mos（MSL 4.1.0 の Examples 3 本）,checkModel・simulate とも成功。式と変数の数は 20・50・28 で期待と同じ,ran
+openmodelica: verify_msl_examples.py,verify_msl_examples.py（件数と物理の照合）,"FAIL 3 件: 式と変数の数を checkModel の旧い印字（Class X has N equation(s) ...）から読むので None になる。物理の項目（エネルギー保存・解析解との差・単調性・損失電力ほか 12 行）は全部合格",ran (FAIL)
+openmodelica: marimo STRICT ch05,MODELICALEARNING_STRICT_OMC=1 で src/marimo/ch05_euler_stability.py をスクリプトとして実行,終了コード 0（RC の解析解との差が基準 1e-4 V 以内）,ran
+openmodelica: marimo STRICT ch08,同 ch08_spring_heat_balance.py,終了コード 0（ばね・熱の解析解との差が基準 1e-3 以内。熱は 0.00085 で基準の 85%）,ran
+openmodelica: marimo STRICT ch09,同 ch09_pipe_flow.py,終了コード 0（流量が Python と 0.1% 以内）,ran
+openmodelica: marimo STRICT ch10,同 ch10_room_control.py,終了コード 0（切替 127 回・窓の中）,ran
+openmodelica: marimo STRICT ch21,同 ch21_fmu_export_solver.py,終了コード 0（この章のノートは omc を呼ばない設計。STRICT の照合の対象外）,ran (omc は呼ばれない)
+openmodelica: scripts/marimo_check.sh の残り,marimo check と、omc を呼ばないノートのスクリプト実行・tests.marimo_strict,未実行（omc の版に依らない。回したのは omc を呼ぶ 5 本だけ）,not_run
+buildings: verify-buildings.mos,Buildings v12.1.0 を git clone して checkModel・simulate,手元の Buildings は 12.1.2 などで CI の v12.1.0 と違う。新しく取得しない,not_run (library version differs)
+ibpsa-aixlib: verify-*.mos,IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の固定コミット,手元のライブラリが CI の固定コミットと同じと確かめられない（IBPSA 3.0.0・AixLib 3.0.1 などがあるが取得元が違う）。新しく取得しない,not_run (library version differs)

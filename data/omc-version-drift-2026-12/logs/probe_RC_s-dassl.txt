@@ -1,0 +1,12 @@
+LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_STATS         | info    | ### STATISTICS ###
+|                 | |       | | timer
+|                 | |       | | |   0.00112877s          reading init.xml
+|                 | |       | | |   0.00019449s          reading info.xml
+|                 | |       | | |  0.000479161s [  7.1%] pre-initialization
+|                 | |       | | |    0.0048321s [ 71.6%] initialization
+|                 | |       | | |    1.363e-06s [  0.0%] steps
+|                 | |       | | |  0.000255402s [  3.8%] solver (excl. callbacks)
+|                 | |       | | |   0.00497897s [ 73.7%] creating output-file
+|                 | |       | | |    4.962e-06s [  0.1%] event-handling

@@ -1,0 +1,12 @@
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_STATS         | info    | gbode (single-rate integration): rungekutta
+LOG_STATS         | info    | ### STATISTICS ###
+|                 | |       | | timer
+|                 | |       | | |  0.000506894s          reading init.xml
+|                 | |       | | |   8.0253e-05s          reading info.xml
+|                 | |       | | |  0.000141208s [  6.6%] pre-initialization
+|                 | |       | | |  0.000690343s [ 32.4%] initialization
+|                 | |       | | |   9.1284e-05s [  4.3%] steps
+|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)
+|                 | |       | | |  0.000810139s [ 38.0%] creating output-file
+|                 | |       | | |            0s [  0.0%] event-handling

@@ -1,0 +1,18 @@
+{
+  "parts": {
+    "gbode": "2026-12-23",
+    "init": "2026-12-23",
+    "override": "2026-12-23",
+    "optimize": "2026-12-23",
+    "ls": "2026-12-23",
+    "accept": "2026-12-23",
+    "threads": "2026-12-23",
+    "fmu": "2026-12-23"
+  },
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "command": "python3 src/Modelica/open-causes-2026-12b/refresh_open_causes_2026_12b.py [part ...]",
+  "omc_note": "1.28.0-dev.beta.2 was the installed version; 1.27.2 (used by the pages and earlier data) was not installed and was not re-run. The Chain rows of the page were reproduced on 1.28.0-dev.beta.2.",
+  "python_experiments": "2026-12-23, standard library only",
+  "timing": "wall times are not stored (they change from run to run)"
+}

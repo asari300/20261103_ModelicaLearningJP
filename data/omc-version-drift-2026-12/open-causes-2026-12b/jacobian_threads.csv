@@ -1,0 +1,5 @@
+flags,completed,steps,f_calls,jac_calls,max_diff_from_default,best_wall_s_of_5,note
+(default),yes,211,241,30,0.000e+00,1.355,
+-jacobianThreads=2,no,,,,,0.009,LOG_STDOUT        | warning | invalid command line option: -jacobianThreads=2 | LOG_STDOUT        | info    | usage: /tmp/tmpggqk_7eu/threads/OpenCauses.ChainBig | |                 | |       | | <-abortSlowSimulation> | |                 | |       | |   aborts if the simulation chatters | |        
+-jacobianThreads=4,no,,,,,0.009,LOG_STDOUT        | warning | invalid command line option: -jacobianThreads=4 | LOG_STDOUT        | info    | usage: /tmp/tmpggqk_7eu/threads/OpenCauses.ChainBig | |                 | |       | | <-abortSlowSimulation> | |                 | |       | |   aborts if the simulation chatters | |        
+-jacobianThreads=8,no,,,,,0.009,LOG_STDOUT        | warning | invalid command line option: -jacobianThreads=8 | LOG_STDOUT        | info    | usage: /tmp/tmpggqk_7eu/threads/OpenCauses.ChainBig | |                 | |       | | <-abortSlowSimulation> | |                 | |       | |   aborts if the simulation chatters | |        

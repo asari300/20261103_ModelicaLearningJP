@@ -1,0 +1,7 @@
+method,intervals,main_loop_calls,state_events,reported_steps,reported_f_calls,sum_of_calls_at_events,predicted_steps
+euler,50,313,263,313,313,41282,41595
+euler,500,757,257,757,757,98455,99212
+euler,5000,5255,255,5255,5255,681416,686671
+rungekutta,50,305,765,777,3885,117008,117313
+rungekutta,500,755,765,777,3885,292215,292970
+rungekutta,5000,5255,765,777,3885,2044336,2049591

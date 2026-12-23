@@ -1,0 +1,146 @@
+family,record,path,line,match
+ci-record-values,modelica-results/comparison.csv,book/appendix/notebooks/index.md,55,2.72e-6
+ci-record-values,modelica-results/comparison.csv,book/appendix/notebooks/index.md,69,3.58e-4
+ci-record-values,modelica-results/comparison.csv,book/appendix/notebooks/jupyter.md,63,2.72e-6
+ci-record-values,modelica-results/comparison.csv,book/appendix/notebooks/jupyter.md,65,3.58e-4
+ci-record-values,modelica-results/comparison.csv,book/appendix/notebooks/marimo.md,48,2.72e-6
+checkmodel-message,modelica-results/counts.csv (件数は同じ。印字の形が違う),book/chapters/03-language.md,110,has 1 equation(s) and
+checkmodel-message,modelica-results/counts.csv (件数は同じ。印字の形が違う),book/chapters/03-language.md,133,has N equation(s) and
+ci-record-values,modelica-results/comparison.csv,book/chapters/03-language.md,149,2.72e-6
+checkmodel-message,modelica-results/counts.csv (件数は同じ。印字の形が違う),book/chapters/04-acausal.md,133,has N equation(s) and
+ci-record-values,modelica-results/comparison.csv,book/chapters/05-numerics.md,91,2.72e-6
+ci-record-values,modelica-results/comparison.csv,book/chapters/05-numerics.md,136,2.72e-6
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/chapters/05-numerics.md,144,既定は dassl
+auto-not-accepted,solver-om/methods.csv,book/chapters/05-numerics.md,144,受け付け
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,104,1.19e-5
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,105,3.99e-4
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,107,3.58e-4
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/chapters/08-basic-models.md,109,ソルバ dassl
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,109,3.99e-4
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,141,1.19e-5
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,160,1.19e-5
+ci-record-values,modelica-results/comparison.csv,book/chapters/08-basic-models.md,168,3.99e-4
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/chapters/10-building-thermal.md,88,0.0122
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/chapters/20-fmi.md,52,false
+ci-record-values,modelica-results/comparison.csv,book/chapters/27-rumoca.md,60,2.72e-6
+sens-csv-columns,optimization-om/sens_traps.csv,book/deep-dive/optimization/exercises/l3.md,88,列
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/exercises/l3.md,100,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/exercises/l3.md,101,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/exercises/l3.md,105,入っていない
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/exercises/l3.md,120,1.27.2
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/exercises/l3.md,235,Unknown FMU version
+sens-csv-columns,optimization-om/sens_traps.csv,book/deep-dive/optimization/exercises/l3.md,308,列
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/exercises/l3.md,312,0.0000
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/exercises/l3.md,388,FMI 3.0 を書き出せ
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/index.md,176,FMI 3.0 の拒否
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/l3-11-ad-fmi3.md,9,FMI 3.0 を書き出せ
+fmu-variability-fixed,optimization-extra-b/omc_tunable_probe.csv,book/deep-dive/optimization/l3-11-ad-fmi3.md,9,全部 `fixed`
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/l3-11-ad-fmi3.md,60,Unknown FMU version
+fmu-variability-fixed,optimization-extra-b/omc_tunable_probe.csv,book/deep-dive/optimization/l3-11-ad-fmi3.md,60,どれも `fixed`
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/optimization/l3-2-fmi-flags.md,33,false
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/optimization/l3-2-fmi-flags.md,89,FMI 3.0 を書き出せ
+sens-csv-columns,optimization-om/sens_traps.csv,book/deep-dive/optimization/l3-3-omc-forward-sensitivity.md,65,列
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,36,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,37,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,38,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,39,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,42,0.0000
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,48,1.27.2
+objective-equals,optimization-om/opt_runs.csv,book/deep-dive/optimization/l3-4-omc-optimize.md,109,1.27.2
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/exercises/l1.md,101,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/exercises/l1.md,127,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/exercises/l3.md,17,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/exercises/l3.md,33,0.0122
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/exercises/l3.md,46,581
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/exercises/l3.md,47,9419
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/exercises/l3.md,196,false
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/deep-dive/solvers/exercises/l3.md,318,既定は dassl
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/exercises/l3.md,318,5.4.0
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/exercises/l3.md,362,false
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-3-explicit-implicit.md,70,既定を dassl
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-3-explicit-implicit.md,107,既定（dassl
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-6-step-control.md,73,0.0122
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-8-choosing.md,61,99212
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-8-choosing.md,79,0.0122
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-8-choosing.md,86,既定を `dassl`
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l1-8-choosing.md,96,0.0122
+chain-radauIIA2-cvode,solver-extra-b/omc_stiff.csv,book/deep-dive/solvers/l2-11-radau-ros-imex.md,99,286
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-5-implicit-newton.md,75,既定の `dassl`
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l2-7-not-recommended.md,18,非推奨
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-8-comparison.md,45,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-8-comparison.md,47,0.0122
+gbode-method-numbers,unknowns-2026-12/gbode_methods.csv,book/deep-dive/solvers/l2-8-comparison.md,72,2.145e-06
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l2-8-comparison.md,73,非推奨
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l2-8-comparison.md,97,8.957e-07
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l2-8-comparison.md,100,2500
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l2-8-comparison.md,118,607
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l2-8-comparison.md,121,2500
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-8-comparison.md,134,0.0122
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l2-8-comparison.md,136,3075
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-8-comparison.md,138,99212
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l2-8-comparison.md,139,491185
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l2-8-comparison.md,151,491185
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l2-8-comparison.md,151,99212
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,23,非推奨
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,24,非推奨
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,25,非推奨
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,40,8.957e-07
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,43,2500
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,51,581
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,54,2500
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,60,0.0122
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,62,1552
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,64,99212
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,65,98237
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,72,0.0122
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,72,99212
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,87,41595
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,88,99212
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,89,686671
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,90,37073
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,91,98237
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,92,687231
+euler-step-count,"open-causes-2026-12/euler_steps.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,92,687231
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,96,将来の版で削除
+rungekutta-fixed,"solver-om/methods.csv, intervals.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,100,3.091e-11
+auto-not-accepted,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,107,unrecognized
+removed-solver-options,solver-om/methods.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,111,非推奨
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,121,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,130,0.0122
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,151,581
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,152,581
+cvode-flag-swap,solver-om/flags.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,152,LOG_SOLVER が印字した方法は CV_
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,153,9419
+cvode-flag-swap,solver-om/flags.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,153,LOG_SOLVER が印字した方法は CV_
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,154,581
+cvode-flag-swap,solver-om/flags.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,154,LOG_SOLVER が印字した方法は CV_
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,155,6760
+cvode-flag-swap,solver-om/flags.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,155,LOG_SOLVER が印字した方法は CV_
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,156,0.0122
+roomcontrol-0.0122,"modelica-results/RoomControl.csv, solver-om/methods.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,162,0.0122
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-1-openmodelica-solvers.md,163,581
+cvode-flag-swap,solver-om/flags.csv,book/deep-dive/solvers/l3-1-openmodelica-solvers.md,163,で選ばれた方法が BDF
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-3-libraries.md,87,5.4.0
+sundials-version,unknowns-2026-12/omc_libs.csv,book/deep-dive/solvers/l3-3-libraries.md,87,共有ライブラリの版
+cvode-numbers,"solver-om/methods.csv, flags.csv, tolerance.csv",book/deep-dive/solvers/l3-3-libraries.md,97,581
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,69,false
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,70,false
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,74,false
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,93,`SourceFiles`
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,94,sundials_config.h
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,95,libsundials_cvode.so.5.4.0
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,97,5.4.0
+fmu-bundled-sources,solver-om/fmu_description.csv,book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md,139,5.4.0
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/l3-6-other-fmu-types.md,86,false
+fmi3-export-refused,"optimization-extra-b/omc_fmi3_export.csv, solver-fmu-types/omc_export.csv",book/deep-dive/solvers/l3-6-other-fmu-types.md,103,FMI 3.0 を書き出せ
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/deep-dive/solvers/l3-7-master-algorithm.md,15,false
+ci-record-values,modelica-results/comparison.csv,book/exercises/05.md,31,2.72e-6
+ci-record-values,modelica-results/comparison.csv,book/exercises/05.md,54,2.72e-6
+ci-record-values,modelica-results/comparison.csv,book/exercises/08.md,31,3.58e-4
+ci-record-values,modelica-results/comparison.csv,book/exercises/08.md,54,3.58e-4
+fmu-state-flags-false,"solver-om/fmu_description.csv, solver-fmu-types/me_description.csv",book/exercises/20-fmi.md,15,false
+fmu-variability-fixed,optimization-extra-b/omc_tunable_probe.csv,book/glossary.md,373,すべて `fixed`
+fmu-bundled-sources,solver-om/fmu_description.csv,book/references.md,351,5.4.0
+ci-record-values,modelica-results/comparison.csv,src/marimo/README.md,15,2.72e-6
+ci-record-values,modelica-results/comparison.csv,src/marimo/README.md,16,1.19e-5
+default-solver,"modelica-results/*.csv, solver-om/methods.csv",src/marimo/ch08_spring_heat_balance.py,208,ソルバ dassl

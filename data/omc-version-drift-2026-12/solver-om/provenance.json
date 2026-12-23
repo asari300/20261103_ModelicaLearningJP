@@ -1,0 +1,26 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-23",
+  "command": "python3 src/Modelica/solver-experiments/refresh_solver_om.py",
+  "models": {
+    "RC": {
+      "class": "ModelicaLearningJP.RC",
+      "stop_time_s": 5.0
+    },
+    "Stiff2": {
+      "class": "SolverExperiments.Stiff2",
+      "stop_time_s": 5.0
+    },
+    "RoomControl": {
+      "class": "ModelicaLearningJP.RoomControl",
+      "stop_time_s": 86400.0
+    }
+  },
+  "defaults": {
+    "tolerance": "1e-6",
+    "intervals": 500
+  },
+  "fmpy": "0.3.26",
+  "timing": "wall times are not stored (they change from run to run)"
+}

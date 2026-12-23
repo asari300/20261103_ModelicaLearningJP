@@ -1,0 +1,71 @@
+fmu,key,value
+ThermalPlant,fmiVersion,2.0
+ThermalPlant,generationTool,OpenModelica Compiler v1.28.0-dev.beta.2+cmake
+ThermalPlant,CoSimulation.modelIdentifier,ThermalPlant
+ThermalPlant,CoSimulation.needsExecutionTool,false
+ThermalPlant,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlant,CoSimulation.canInterpolateInputs,true
+ThermalPlant,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlant,CoSimulation.canRunAsynchronuously,false
+ThermalPlant,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlant,CoSimulation.canNotUseMemoryManagementFunctions,true
+ThermalPlant,CoSimulation.canGetAndSetFMUstate,true
+ThermalPlant,CoSimulation.canSerializeFMUstate,true
+ThermalPlant,CoSimulation.providesDirectionalDerivative,false
+ThermalPlant,DefaultExperiment.startTime,0.0
+ThermalPlant,DefaultExperiment.stopTime,1.0
+ThermalPlant,DefaultExperiment.tolerance,1e-6
+ThermalPlant,DefaultExperiment.stepSize,0.002
+ThermalPlant,SourceFiles.count,0
+ThermalPlant,binaries,linux64/ThermalPlant.so
+ThermalPlant,resources.flags_json,(none)
+ThermalPlant,sources.sundials_version,(none)
+ThermalPlant,sources.cvode_solver_c,no
+ThermalPlantCVODE,fmiVersion,2.0
+ThermalPlantCVODE,generationTool,OpenModelica Compiler v1.28.0-dev.beta.2+cmake
+ThermalPlantCVODE,CoSimulation.modelIdentifier,ThermalPlantCVODE
+ThermalPlantCVODE,CoSimulation.needsExecutionTool,false
+ThermalPlantCVODE,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlantCVODE,CoSimulation.canInterpolateInputs,true
+ThermalPlantCVODE,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlantCVODE,CoSimulation.canRunAsynchronuously,false
+ThermalPlantCVODE,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantCVODE,CoSimulation.canNotUseMemoryManagementFunctions,true
+ThermalPlantCVODE,CoSimulation.canGetAndSetFMUstate,true
+ThermalPlantCVODE,CoSimulation.canSerializeFMUstate,true
+ThermalPlantCVODE,CoSimulation.providesDirectionalDerivative,false
+ThermalPlantCVODE,DefaultExperiment.startTime,0.0
+ThermalPlantCVODE,DefaultExperiment.stopTime,1.0
+ThermalPlantCVODE,DefaultExperiment.tolerance,1e-6
+ThermalPlantCVODE,DefaultExperiment.stepSize,0.002
+ThermalPlantCVODE,SourceFiles.count,0
+ThermalPlantCVODE,binaries,linux64/ThermalPlantCVODE.so
+ThermalPlantCVODE,resources.flags_json,"{ ""s"" : ""cvode"" }"
+ThermalPlantCVODE,sources.sundials_version,(none)
+ThermalPlantCVODE,sources.cvode_solver_c,no
+ThermalPlantTightCVODE,fmiVersion,2.0
+ThermalPlantTightCVODE,generationTool,OpenModelica Compiler v1.28.0-dev.beta.2+cmake
+ThermalPlantTightCVODE,CoSimulation.modelIdentifier,ThermalPlantTightCVODE
+ThermalPlantTightCVODE,CoSimulation.needsExecutionTool,false
+ThermalPlantTightCVODE,CoSimulation.canHandleVariableCommunicationStepSize,true
+ThermalPlantTightCVODE,CoSimulation.canInterpolateInputs,true
+ThermalPlantTightCVODE,CoSimulation.maxOutputDerivativeOrder,1
+ThermalPlantTightCVODE,CoSimulation.canRunAsynchronuously,false
+ThermalPlantTightCVODE,CoSimulation.canBeInstantiatedOnlyOncePerProcess,false
+ThermalPlantTightCVODE,CoSimulation.canNotUseMemoryManagementFunctions,true
+ThermalPlantTightCVODE,CoSimulation.canGetAndSetFMUstate,true
+ThermalPlantTightCVODE,CoSimulation.canSerializeFMUstate,true
+ThermalPlantTightCVODE,CoSimulation.providesDirectionalDerivative,false
+ThermalPlantTightCVODE,DefaultExperiment.startTime,0.0
+ThermalPlantTightCVODE,DefaultExperiment.stopTime,600.0
+ThermalPlantTightCVODE,DefaultExperiment.tolerance,1e-10
+ThermalPlantTightCVODE,DefaultExperiment.stepSize,1.2
+ThermalPlantTightCVODE,SourceFiles.count,0
+ThermalPlantTightCVODE,binaries,linux64/ThermalPlantTightCVODE.so
+ThermalPlantTightCVODE,resources.flags_json,"{ ""s"" : ""cvode"" }"
+ThermalPlantTightCVODE,sources.sundials_version,(none)
+ThermalPlantTightCVODE,sources.cvode_solver_c,no
+ThermalNative,fmiVersion,2.0
+ThermalNative,generationTool,independent C educational implementation
+ThermalNative,CoSimulation.modelIdentifier,ThermalNative
+ThermalNative,CoSimulation.canHandleVariableCommunicationStepSize,true

@@ -1,0 +1,8 @@
+solver,gbm,steps,f_calls,jacobian_evals,error_test_failures,u5_end
+dassl,,147,178,20,3,0.322149563
+cvode,,122,149,3,2,0.32214925
+gbode,impl_euler,3701,4506,2,0,0.322149402
+gbode,sdirk2,366,911,2,0,0.322149656
+gbode,esdirk4,64,527,5,0,0.322149563
+gbode,radauIIA2,141,488,4,0,0.322149595
+gbode,radauIIA3,74,339,5,0,0.322149574

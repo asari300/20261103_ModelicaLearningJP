@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S196 omc 1.27.2 の記録を 1.28.0-dev で回し直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S196 omc の版の差">
+
+<section class="slide" id="S01">
+  <span class="tag">S196 · 2026-12-23 · 保守</span>
+  <h1>omc 1.27.2 の記録を、1.28.0-dev で回し直す</h1>
+  <p class="lead">1.28.0-dev は開発版。差は「不具合」「改善」と決めつけない</p>
+  <div class="big">同じ <b>16</b> ・ 丸め <b>4</b> ・ 数字 <b>8</b> ・ ふるまい <b>11</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>手元の omc が 1.28.0-dev.beta.2 に上がった（教材と CI は 1.27.2）</li>
+    <li>1.27.2 の記録 39 ファイルを、作業用のコピーで回し直して分類した</li>
+    <li>教材のどの行が 1.27.2 の数字を書いているかを 145 行拾った</li>
+    <li>教材・既存の記録は直していない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">原因</span>
+  <h1>数字が動いた主な理由</h1>
+  <table>
+    <tr><th>変わったこと</th><th>見える差</th></tr>
+    <tr><td>simulate の既定が dassl から auto（cvode）</td><td>RC・SpringMass・HeatCapacity の解析解との差が 2.4〜3.1 倍</td></tr>
+    <tr><td>CVODE の旗が指定どおりに働く</td><td>CV_ADAMS と CV_BDF の歩数が入れ替わる</td></tr>
+    <tr><td>rungekutta が gbode の別名</td><td>RC は 500 歩から 68 歩</td></tr>
+    <tr><td>歩数の統計の累積が直った</td><td>RoomControl の euler は 99212 から 757</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">CI</span>
+  <h1>1.28.0-dev で CI の照合が落ちるところ</h1>
+  <table>
+    <tr><th>step</th><th>結果</th></tr>
+    <tr><td>verify_results の照合</td><td>HeatCapacityComponents の差 0.00126（許容 1e-3）</td></tr>
+    <tr><td>verify_msl_examples の件数</td><td>checkModel の印字の形が変わり 3 件が読めない</td></tr>
+    <tr><td>marimo の STRICT（4 本）</td><td>通る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="コピーで回し直して分類し、報告にする">
+    <rect class="svg-box" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">作業用のコピー</text>
+    <line class="svg-line" x1="190" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="385" y="136" text-anchor="middle">回して分類</text>
+    <line class="svg-line" x1="470" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">報告と試験</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_omc_version_drift</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">31</span><span class="l">omc の実行</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">FMPy が無く未実行の CSV</span></div>
+    <div class="kpi"><span class="n">16</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>CI を 1.28 に上げるか（既定は上げない）</li>
+    <li>ページの数字に「1.28.0-dev では」を足すか（既定は足さない）</li>
+    <li>FMPy を入れて残りの 20 CSV を回すか（既定は入れない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

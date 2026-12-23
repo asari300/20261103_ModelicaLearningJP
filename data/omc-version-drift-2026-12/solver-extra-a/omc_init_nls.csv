@@ -1,0 +1,13 @@
+flags,override,first_solver,iterations,function_evaluations,fell_back_to_hybrd,initialized
+,T0=-30,Mixed (Newton/Homotopy),11,29,no,yes
+,T0=0,Mixed (Newton/Homotopy),101,405,yes,yes
+,T0=30,Mixed (Newton/Homotopy),33,117,no,yes
+-nls=newton,T0=-30,Newton,108,3759,no,yes
+-nls=newton,T0=0,Newton,19,567,no,yes
+-nls=newton,T0=30,Newton,106,3786,no,yes
+-nls=hybrid,T0=-30,Hybrd,29,35,no,yes
+-nls=hybrid,T0=0,Hybrd,15,19,no,yes
+-nls=hybrid,T0=30,Hybrd,13,17,no,yes
+-nls=homotopy,T0=-30,Mixed (Newton/Homotopy),11,29,no,yes
+-nls=homotopy,T0=0,Mixed (Newton/Homotopy),101,405,yes,yes
+-nls=homotopy,T0=30,Mixed (Newton/Homotopy),33,117,no,yes

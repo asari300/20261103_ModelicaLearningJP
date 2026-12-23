@@ -1,0 +1,30 @@
+id,item,v1_27_2,v1_28_0_dev,class,evidence
+B01,simulate() の method の既定,"dassl（CI の simulationOptions に method = 'dassl'）","auto。実行体は ""-s=auto chooses solver method cvode, the default ODE solver."" と印字して cvode を選ぶ",behave,logs/solver_defaults_head.txt; data/chapter-fixes-2026-12/ci_omc_simulate_options.csv
+B02,-s=dassl の警告,出ない,"""Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead."" と出る（結果の数字は同じ）",behave,logs/probe_RC_s-dassl.txt; solver-om/methods.csv の note
+B03,-s=auto,実行体が受け付けない（unrecognized option）,受け付ける。RC は 55 歩・f 77 回で -s=cvode と同じ,behave,logs/probe_RC_s-auto.txt; solver-om/methods.csv
+B04,-s=rungekutta,"固定刻みの古典 RK4（RC で 500 歩・f 2500 回・最大誤差 3.091e-11。deprecated の警告）","gbode の別名（-gbm=rungekutta）。可変刻みで RC は 68 歩・f 340 回・最大誤差 4.264e-08",number,logs/probe_RC_s-rungekutta.txt; solver-om/methods.csv; unknowns-2026-12/gbode_methods.csv
+B05,-s=symSolver・-s=symSolverSsc・-s=qss,動く（deprecated の警告つき。symSolver は RC で積分が失敗）,"unrecognized option -s ...（選べる名前の一覧を印字して失敗）",behave,logs/probe_RC_s-symSolver.txt; solver-om/methods.csv
+B06,-s=optimization（Optimica の目的関数なしでビルド）,assert で中断,assert で中断（同じ）,same,logs/probe_RC_s-optimization.txt
+B07,-s の選べる名前,"教材が試した 10 個（dassl・ida・cvode・gbode・euler・rungekutta・symSolver・symSolverSsc・qss・optimization）は受け付けられ、auto は受け付けられない","auto・dassl・ida・cvode・gbode・euler・rungekutta・heun・impeuler・trapezoid・imprungekutta・irksco・rungekuttassc・optimization（実行体が印字した 14 個。heun 以下の 5 つは gbode の別名）",behave,logs/probe_RC_s-symSolver.txt
+B08,-cvodeLinearMultistepMethod の値,"逆に効く（CV_ADAMS を渡すと BDF、CV_BDF を渡すと Adams-Moulton が選ばれる）",指定どおり（CV_ADAMS は Adams-Moulton、CV_BDF は BDF）,behave,solver-om/flags.csv の note（cvode_lmm）; 上流の候補 1
+B09,CVODE の既定（BDF）の歩数と誤差,"Stiff2 は 581 歩・f 607 回・最大誤差 5.523e-07","Stiff2 は 133 歩・f 185 回・最大誤差 6.889e-06（同梱の SUNDIALS は 5.4.0 から 7.8.0）",number,solver-om/methods.csv; tolerance.csv; flags.csv
+B10,-s=euler・-s=rungekutta の「steps taken」の統計,"state event のたびに累積を足し直す（RoomControl の euler は 99212）","足し直さない（RoomControl の euler は 757。主ループの回数と同じ桁）",number,open-causes-2026-12/euler_steps.csv; 上流の候補 9
+B11,checkModel の印字,"Class X has N equation(s) and M variable(s).","Check of X completed successfully. The model is globally balanced with N equation(s) and variable(s). K of these are trivial equation(s).（式と変数の数は 1.27.2 の記録と全モデルで同じ）",behave,logs/checkmodel_head.txt; modelica-results/counts.csv
+B12,buildModelFMU(version=3.0),"失敗（Error: Unknown FMU version 3.0. Only version 1.0 & 2.0 are supported.）",成功（FMU が書き出され fmiVersion=3.0）,behave,optimization-extra-b/omc_fmi3_export.csv; solver-fmu-types/omc_export.csv
+B13,FMI 2.0 の FMU のパラメータの variability,"C・G・Gx・G2・Gy・n のすべて fixed","C・Gx・n は tunable（G・G2・Gy は fixed のまま）",behave,optimization-extra-b/omc_tunable_probe.csv
+B14,FMU の能力フラグ canGetAndSetFMUstate・canSerializeFMUstate・canNotUseMemoryManagementFunctions,false・false・false,true・true・true（CS と ME の FMU で同じ。実行して確かめていない）,behave,solver-om/fmu_description.csv; solver-fmu-types/me_description.csv
+B15,CS の FMU の同梱物,"C ソース 113 本（CVODE 版は 115 本）、共有の SUNDIALS（libsundials_cvode.so.5.4.0 ほか）","ソース 0 本。binaries/linux64/ は <名前>.so だけ（SUNDIALS は静的リンク）",behave,solver-om/fmu_description.csv
+B16,omc が同梱する SUNDIALS,"共有ライブラリ 23 本（CVODE・IDA・KINSOL は 5.4.0）","共有ライブラリなし。静的ライブラリ（libsundials_*.a）で、ヘッダの SUNDIALS_VERSION は 7.8.0",behave,unknowns-2026-12/omc_libs.csv; /usr/include/omc/sundials/sundials/sundials_config.h
+B17,"--calculateSensitivities の csv 出力",3 列（感度の列は 0）,7 列（感度の列は 4）,behave,optimization-om/sens_traps.csv
+B18,--calculateSensitivities なしでビルドして -idaSensitivity,"失敗（IDASensInit: One of the function inputs is illegal。結果ファイルは不完全）","失敗（同じメッセージ。結果ファイルは出ない）",behave,optimization-om/sens_traps.csv
+B19,optimization クラスの objective=,Ipopt の目的関数が 0.0000 のまま（式が入らない）,効く（反応器 -0.5578、部屋 14.3191）,behave,optimization-om/opt_runs.csv; open-causes-2026-12b/objective_forms.csv
+B20,"dassl・ida・gbode（既定の esdirk4）の RC と RoomControl、dassl・ida の Stiff2（許容誤差 1e-6）",—,歩数・f の回数・最大誤差は 1.27.2 の記録と全桁同じ（dassl の警告の有無だけが違う）。許容誤差 1e-7 以下では gbode に小さな差が出る,same,solver-om/methods.csv; tolerance.csv
+B21,gbode（既定の esdirk4）の Stiff2,"1e-6 で最大誤差 1.607e-07","1.638e-07（許容誤差ごとに最大誤差が 1〜14% 違い、歩数が数歩ずれる）",number,solver-om/tolerance.csv; intervals.csv
+B22,Chain（StiffExperiments）の cvode,150 歩・f 171 回,122 歩・f 149 回,number,solver-extra-b/omc_stiff.csv
+B23,Chain の gbode radauIIA2,286 歩・f 793 回,141 歩・f 488 回（esdirk4 の 64 歩・527 回と radauIIA3 の 74 歩・339 回は同じ）,number,solver-extra-b/omc_stiff.csv
+B24,LOG_SOLVER の CVODE の行,—,"""CVODE maximum integration order CV_ITER_NEWTON"" と、次数の欄に反復の名前を印字する行がある（次の行の ""maximum integration order 5"" と矛盾する）。1.27.2 では確かめていない",behave,logs/solver_defaults_head.txt
+B25,instantiateModel の出力（04 章の 2 モデル）,"式の数 23 と 12","同じ（23 と 12）。式の文面の機械的な比較はしていない",same,src/Modelica/omc-behaviour/flatten.mos の実行
+B26,初期条件が足りないときの警告（03 章の演習）,"警告を出し start を fixed とみなして進む","同じ警告文で進む（method = 'auto' の実行）",same,src/Modelica/omc-behaviour/initial_condition.mos の実行
+B27,MSL 4.0.0 を要求した loadModel,4.1.0 が読まれる。loadFile で 4.0.0 を読んだ後に 4.1.0 を要求すると警告だけで 4.0.0 のまま,同じ,same,src/Modelica/omc-behaviour/msl_400.mos の実行
+B28,RCNoGround の simulate,"Failed to build model: Circular Equalities Detected; Pantelides index reduction failed","同じく Failed to build model。メッセージは ""Internal error Circular Equalities Detected for Variables"" と ""Found empty set of continuous equations"" に変わった",behave,data/chapter-run-status-2026-12/snippets.mos の実行
+B29,ThermalPlant の dassl の絶対許容誤差の印字（LOG_SOLVER_V）,1 行,同じ行が 2 回出る（nominal_atol.csv が 1 行から 2 行に。原因は未確認）,behave,unknowns-2026-12/nominal_atol.csv
