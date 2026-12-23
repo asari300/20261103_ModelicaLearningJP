@@ -37,7 +37,7 @@
 - core 全体（`scripts/validate_all.py`）: PASS 1240 / FAIL 0 / SKIP 0。`check_docs.py`: リンク 1892 件中の切れ 0 件。`validate_repository.py`: 0 errors。`build_catalog.py build`: `catalog/` に差なし。`build_figures.py --check`: 差 0、エラー 0。`build_slides.py`: 36 章 489 枚。
 - ステージした差分の漏洩検査（`/home/`・ログイン名・メール・トークン）: 0 件。
 - 未実行: 手元の omc（CI の値の代わりにならないため）、`explainers:check`（描画の検査。図解は `render.mjs --no-check` で作り直し）、fmi・ssp・protocols・lang・browser 群（今回の範囲外）。
-- CI: 【親が記入】
+- CI: S191 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
