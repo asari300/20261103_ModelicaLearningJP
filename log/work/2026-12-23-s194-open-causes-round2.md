@@ -45,9 +45,9 @@ S172 の台帳が (u) とした 46 文（`book/deep-dive/{solvers,optimization}`
 
 ## 検証
 
-- 新しい試験: 72 件成功（約 4 秒）。直す前の `main` のページに当てると 20 件が落ちる。
+- 新しい試験: 73 件成功（約 4 秒）。直す前の `main` のページに当てると 20 件が落ちる。
 - 関連する既存の試験 592 件のうち、直す前に落ちたのは 3 件（出典の【未確認】の行の消去 2 ページ、演習 L3-4-1 の FACT と数字）。直して全件成功。
-- core `validate_all.py`: PASS 1329 / FAIL 0 / SKIP 0（約 15 分 40 秒。新しい試験 72 件を含む）
+- core `validate_all.py`: PASS 1330 / FAIL 0 / SKIP 0（差し戻しのあとの再実行。新しい試験 73 件を含む。最初の実行は 1329）
 - `check_docs.py`: デッキ OK（S194 を含む）、リンク 1900 件中の切れ 0 件
 - `validate_repository.py`: 0 error
 - `build_figures.py --check`: 46 モジュール、491 ファイル、差 0、エラー 0
