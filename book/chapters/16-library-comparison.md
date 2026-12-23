@@ -40,13 +40,13 @@
 
 ## 数値例
 
-記録のある `t_run` は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s だけである（CI、run 42466555449、S025。`doc/reports/STATUS.md:14`）。内訳はコンパイル 3.4 s、積分 0.12 s（`src/Modelica/external/README.md:30`）。
+記録のある `t_run` は 3 件で、モデル・期間・機械が違うので混ぜない。この節は Buildings v12.1.0 の SimpleHouse を OpenModelica 1.27.2 で 1 日分動かした 12 s（CI、run 42466555449、S025。`doc/reports/STATUS.md:16`）を使う。内訳はコンパイル 3.4 s、積分 0.12 s（`src/Modelica/external/README.md:30`）。ほかは同 README の IBPSA（配管、1000 s）が 2.9 s、AixLib（1 部屋、1 年）が 10.2 s（手元）。
 
-**前向き。** パラメータを 50 通り振る。`50 × 12 s = 600 s`、つまり 10 分である。
+**前向き。** パラメータを 50 通り振る。`50 × 12 s = 600 s`、10 分である。
 
 **逆算。** 予算を 1 時間（3600 s）とする。`floor(3600 / 12) = 300` で、300 回まで回せる。
 
-**妥当性。** 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。この見積もりは毎回全体をやり直す場合の目安である。CI の `buildings` ジョブ全体は 58 秒（run 44458511976、`doc/plan/rebuild.md:28`）で、`t_run` と別の量なので混ぜない。`t_run` の記録がある候補は 15 件中 1 件だけで、残りは試しに 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、`t_run` は CI の記録からの転記である。
+**妥当性。** 内訳は 3.4 + 0.12 = 3.52 s で、残りの 8.48 s（71 %）の内訳は記録に無い【未確認】。CI の `buildings` ジョブ全体は 58 秒（run 44458511976、`doc/plan/rebuild.md:28`）で、`t_run` と別の量なので混ぜない。`t_run` を使える候補は 15 件中 1 件だけで、残りは試しに 1 回測ってからでないと見積もれない。結果の区分は、算術は手元で実行、`t_run` は CI の記録からの転記である。
 
 ## 比較表 1: 建物・プラント・冷凍の 6 件
 
@@ -61,7 +61,7 @@
 | VCLib（X-HD） | 冷凍 ヒートポンプ | 未確認 | 未確認 | 未確認 | 未実行 |
 | VCLibPy | 冷凍 ヒートポンプ 物性 | BSD-3-Clause（README記載） | 未確認 | 未確認 | 未実行 |
 
-Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。表の版と CI の版は別である。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。
+Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。[11](11-buildings.md)）。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。
 
 ## 比較表 2: 周辺分野の 9 件
 
@@ -79,7 +79,7 @@ Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.
 | ModelicaGym | 制御 最適化 強化学習 FMI | 未確認 | 未確認 | 未確認 | 未実行 |
 | CEA HTSE | 水素 電解 熱 電気 | 未確認 | 未確認 | 未確認 | 未実行 |
 
-この表の欄で CI 実行は Buildings と MSL の 2 件、13 件は未実行である。Chemical・PowerSystems・OMChemSim・VirtualFCS も同じジョブが実行して成功した。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。
+表で「未実行」の Chemical・PowerSystems・OMChemSim・VirtualFCS も、同じジョブが実行して成功した。ライセンスの表記は配布元の記述の写しで、法務上の判断ではない。
 
 ## 空欄の読み方: 配布元に記述が無いのか、確かめていないのか
 
@@ -142,7 +142,7 @@ python3 scripts/build_catalog.py search VCLibPy
 
 - 15 件を分野・ライセンス・MSL・ツール・CI での実行で比べた。表の CI 欄は Buildings の SimpleHouse と MSL の 2 件で未更新。
 - 空欄は空欄のまま読む。理由は、配布元に記述が無い場合と、まだ確かめていない場合がある。
-- 計算の手間は `N_runs × t_run`。記録のある `t_run` は SimpleHouse の 12 s だけで、残りは 1 回測ってから見積もる。
+- 計算の手間は `N_runs × t_run`。記録のある `t_run` は 3 件だが条件が違い、残りは 1 回測ってから見積もる。
 
 次は [17](17-other-domains.md) で、周辺分野のライブラリの地図を読む。
 

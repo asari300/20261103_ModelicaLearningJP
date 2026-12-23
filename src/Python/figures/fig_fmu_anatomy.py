@@ -215,8 +215,8 @@ def CLAIMS(values):
         values['n_units'], values['tau_s'], values['flags_declared'], values['flags_default'],
         values['zip_present'], values['zip_total'], values['me_calls'], values['cs_calls'],
         values['t_start'], values['c_start'], values['g_start'],
-        # S099: 文ごとに守る。宣言は 1 つ、残りは既定の false
-        f"宣言があるのは `canHandleVariableCommunicationStepSize=\"true\"` の {values['flags_declared']} つで、残る {values['flags_default']} 個は既定の false",
+        # S099: 文ごとに守る。宣言は 1 つ、残りは既定のまま（`maxOutputDerivativeOrder` は 0、ほかは false）
+        f"宣言があるのは `canHandleVariableCommunicationStepSize=\"true\"` の {values['flags_declared']} つで、残る {values['flags_default']} 個は既定のまま（`maxOutputDerivativeOrder` は整数で 0、ほか 8 個は false）",
         'start は min と max の間（`Q` は min と同じ 0）',
     ]
 

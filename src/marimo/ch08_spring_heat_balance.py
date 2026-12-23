@@ -205,7 +205,7 @@ def _(base, fig, mo):
     | Python の陽 Euler（dt = 0.002 s） | {base['sh_err']['0.002']['spring']} | {base['sh_err']['0.002']['heat']} | `fig_numerics.spring_heat_figure`（いま計算） |
     | CI の OpenModelica 1.27.2 | {fig.RECORDED[1][0]} | {fig.RECORDED[2][0]} | `{fig.RECORDED[1][1]}`（run {fig.RECORDED[1][2]}） |
 
-    ソルバ名と許容誤差は記録に無い【未確認】。判定は CI の `src/Modelica/verify_results.py` と同じ、どちらも 1e-3 以内。
+    CI のログ（run 48304977822）はソルバ dassl、許容誤差 1e-6、500 区間を印字した。判定は CI の `src/Modelica/verify_results.py` と同じ、どちらも 1e-3 以内。
     """)
     return
 

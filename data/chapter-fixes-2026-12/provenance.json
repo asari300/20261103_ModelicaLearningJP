@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-23",
+  "session": "S189",
+  "file": "ci_omc_simulate_options.csv",
+  "source": "GitHub Actions run 48304977822, job openmodelica, the simulationOptions lines of RC, SpringMass and HeatCapacity",
+  "command": "gh run view 48304977822 --log (read once; the three lines were copied by hand, not parsed)",
+  "check": "tests/test_chapter_fixes_2026_12.py compares the file with the chapter text and with src/Modelica/verify.mos (no override of method, tolerance or intervals)",
+  "not_run": "omc was not run for this file"
+}

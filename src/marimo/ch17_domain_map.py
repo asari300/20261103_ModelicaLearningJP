@@ -108,7 +108,7 @@ def _(VALUES, mo):
     mo.md(f"""
     ## スライド 5: 周辺分野の t_run
 
-    記録のある `t_run` は、16 章の SimpleHouse の 12 s だけで、周辺分野のどれでもない。周辺分野は {VALUES['t_known_b']}。
+    16 章の `t_run` の記録は 3 件（SimpleHouse の 12 s ほか）で、周辺分野のものはない。周辺分野は {VALUES['t_known_b']}。
 
     `50 × t_run` は、1 回測るまで計算できない。12 s は借りない。
     """)

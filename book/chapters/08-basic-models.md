@@ -106,7 +106,7 @@ CI の openmodelica ジョブは `package.mo` の `SpringMass`（20 s）と `Hea
 
 ばねは OpenModelica の差が Euler の約 620 分の 1 です。熱は逆で、OpenModelica の 3.58e-4 K が Euler の約 9.7 倍大きく、固定の小さい刻みの Euler の方が小さい差です。誤差の大きさは方程式ではなく、積分の方法・刻み・許容誤差で決まります。CI の判定の基準はばね 1e-3 m、熱 1e-3 K です。
 
-ソルバ名・許容誤差・出力間隔は記録に無く【未確認】です。部品版と式版で熱の差が 3.99e-4 K 残るのは、式は同じでも変数の消去の仕方が違い、数値の道筋が変わるためと推測しますが【未確認】です。RC は部品版と式版が一致しました（差 0）。この章の Python は OpenModelica の実行の代わりではありません。
+CI のログ（run 48304977822。表と同じ値の run）は、ソルバ dassl、許容誤差 1e-6、500 区間と印字しました。部品版と式版で熱の差が 3.99e-4 K 残るのは、式は同じでも変数の消去の仕方が違い、数値の道筋が変わるためと推測しますが【未確認】です。RC は部品版と式版が一致しました（差 0）。この章の Python は OpenModelica の実行の代わりではありません。
 
 ## 実行
 
@@ -165,7 +165,7 @@ Modelica 側は `omc src/Modelica/ModelicaLearningJP/check.mos` で `SpringMass`
 
 - 確認日: 2026-12-02。Python 3.12.3 で実行（手元）。Modelica は CI の記録（OpenModelica 1.27.2、S012、run 42459071712）。
 - 理想化: ばねは m = k = 1、d = 0.1 の線形で、摩擦や非線形は扱いません。熱は温度が一様な 1 つの集中熱容量と一定の外気で、内部の温度分布や放射は扱いません（集中とみなせる条件は [49]）。数値はこの設定の値で、他のモデルへの精度保証ではありません。
-- 【未確認】: CI の `SpringMass`・`HeatCapacity` を出した積分法・許容誤差・出力間隔。部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia の本文を取得して読んだもので、教科書への差し替えは未定。
+- 【未確認】: 部品版と式版の熱の差 3.99e-4 K の原因。[44]・[48]〜[50] は Wikipedia の本文を取得して読んだもので、教科書への差し替えは未定。
 - [181] [Equations](https://specification.modelica.org/maint/3.6/equations.html)（2026-12-09。8 章冒頭の式の定義。本文を取得）。
 - [44] [Euler method（Wikipedia）](https://en.wikipedia.org/wiki/Euler_method)（確認日 2026-12-03。大域誤差が h に比例し 1 次の方法であること。本文を取得）。
 - [48] [Harmonic oscillator（Wikipedia）](https://en.wikipedia.org/wiki/Harmonic_oscillator)（確認日 2026-12-03。減衰比 ζ = c/(2√(mk))、ζ < 1 の不足減衰、減衰角振動数 ω₀√(1-ζ²)、包絡線 exp(-ζω₀t)。減衰したときのエネルギーの変化率の式は載っていなかった。本文を取得）。

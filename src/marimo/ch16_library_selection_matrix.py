@@ -112,7 +112,7 @@ def _(fig, mo):
     mo.md(f"""
     ## スライド 5: N_runs × t_run
 
-    記録のある `t_run` は、SimpleHouse の 1 日分の {fig.T_RUN['buildings']:.0f} s だけ（CI、run 42466555449）。
+    計算に使う `t_run` は、SimpleHouse の 1 日分の {fig.T_RUN['buildings']:.0f} s（CI、run 42466555449）。記録は 3 件あるが条件が違う（16 章）。
 
     - 50 通りの掃引: `{_v['expr_total']}`（{_v['total_min']}）
     - 予算 1 時間: `{_v['expr_nmax']}` 回
@@ -203,7 +203,7 @@ def _(budget, fig, mo, n_runs, t_run):
     | `N_runs × t_run` | {n_runs.value} × {t_run.value} s = {_t:.0f} s（{_t / 60:.1f} 分） |
     | `floor(T_budget / t_run)` | floor({budget.value} / {t_run.value}) = {_n} 回 |
 
-    結果の区分: Python の算術（実行した）。`t_run` が記録にあるのは 12 s の 1 件だけで、それ以外の値は試算である。毎回全体をやり直す場合の目安で、精度の保証ではない。
+    結果の区分: Python の算術（実行した）。計算に使う `t_run` の記録は 12 s の 1 件で（ほかの 2 件は条件が違う）、それ以外の値は試算である。毎回全体をやり直す場合の目安で、精度の保証ではない。
     """)
     return
 

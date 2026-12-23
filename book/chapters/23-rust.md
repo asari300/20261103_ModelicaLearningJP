@@ -26,7 +26,7 @@ FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は�
 
 公式 Feedthrough FMU に入力 2.0 を設定し、`doStep(0.0, 1.0)` で t = 1 に進めて読むと 2.0 になる。許容は 1e-12（`fmi2-feedthrough.rs:50`）。
 
-22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。`rust` ジョブは run 46887221268 で合格した。`t=1 output=2` は S009 の手元の記録で、ログに無い。
+22 章の u(t) = t は 1 刻み遅れたが、ここは入力が一定で、y(t + h) = u(t) = 2 になる。`rust` ジョブは run 46887221268 で合格した。
 
 ## 数値例 2: ソースから数える
 
@@ -45,9 +45,6 @@ FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は�
 | 初期化 | 23〜25 | 45 |
 | 刻み | 27〜29 | 47〜49 |
 | 終了 | `terminate`（30）、`finally` の `freeInstance`（34〜37） | `terminate`（51）、`Drop`（53） |
-
-Python は `finally`、Rust は `Drop` で片付ける。
-
 ## 構成図
 
 ```mermaid
@@ -73,7 +70,7 @@ cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked
 REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked -- --ignored --nocapture
 ```
 
-1 本目は `data/rust-fmi-order/` に CSV と図を作り、cargo は呼ばない。2 本目はモック試験、3 本目は `python3 scripts/fetch_reference_fmu.py` で参照 FMU を取得してから動かす実 FMU の試験。2・3 本目は未実行。
+1 本目は `data/rust-fmi-order/` に CSV と図を作り、cargo は呼ばない。2 本目はモック試験で、手元で実行した（cargo 1.99.1、2026-12-23、7 件成功・1 件 ignore）。3 本目は `python3 scripts/fetch_reference_fmu.py` で参照 FMU を取得してから動かす実 FMU の試験で、未実行。
 
 ## 期待結果と図の読み方
 
@@ -84,10 +81,10 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 | 内容 | 区分 | 根拠 |
 | --- | --- | --- |
 | 図と、行・数の読み取り | 実行した（手元、Python の標準ライブラリ） | 図のモジュール（S085） |
-| モック FMU の試験 3 件 | CI で実行 | run 46887221268 の `rust` ジョブ |
-| 後始末のモック試験 4 件（`fmi_shutdown.rs`） | 未実行（手元ではコンパイルもしていない） | CI の `rust` ジョブで確かめる |
+| モック FMU の試験 3 件 | CI と手元（2026-12-23）で実行 | run 46887221268 の `rust` ジョブ |
+| 後始末のモック試験 4 件（`fmi_shutdown.rs`） | 実行した（手元、2026-12-23） | 4 件成功。CI の記録は無い |
 | 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は S009 の手元の記録で、ログには出ない |
-| 手元の `cargo`、実行時の順序の試験、他 ABI、実機 | 未実行 | 動かしていない |
+| 手元の実 FMU の試験、実行時の順序の試験、他 ABI、実機 | 未実行 | 動かしていない |
 
 ## よくある誤りと切り分け
 
@@ -105,7 +102,7 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 
 - 壊す順は作る順の逆で、Rust は宣言の逆順に `Drop` を呼ぶ。
 - FMI の関数 9 個と `unsafe` ブロック 8 か所を数えた。順序は型でなく宣言の並びが守る。
-- Rust の実行は CI の記録（手元は未実行）。
+- Rust は CI の記録と手元のモック試験 7 件（実 FMU は未実行）。
 
 次は [24 SSPの構造](24-ssp.md)。組込みは [29 Modbus のレジスタ](29-modbus.md)。
 

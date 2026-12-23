@@ -352,7 +352,7 @@ def build(out):
         'bal_trap': {str(w): (f'{abs(r) / 1e3:.1f}', f'{abs(r) / stored * 100:.2f}') for w, (_, r) in zip(BALANCE_STEPS, bal_rows)},
         'sigma_r_kj': f'{sigma_r / 1e3:.0f}',
         'bal_cases': {n: (f'{r / 1e3:.0f}', f'{r / stored * 100:.1f}') for n, r in cases},
-        'bal_g101_sigma': f'{abs(cases[2][1]) / sigma_r:.1f}', 'bal_g110_sigma': f'{abs(cases[3][1]) / sigma_r:.0f}',
+        'bal_g101_sigma': f'{abs(cases[2][1] - cases[0][1]) / sigma_r:.1f}', 'bal_g110_sigma': f'{abs(cases[3][1] - cases[0][1]) / sigma_r:.0f}',   # the shift from the residual at the true G; the residual itself holds the noise
     })
     return values
 

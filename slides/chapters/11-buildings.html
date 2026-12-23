@@ -115,7 +115,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
 <p>1 本目は <code>data/pipe-heat-transport/</code> の CSV と SVG を作り直す。手元で実行できるのは Python の計算だけである。SimpleHouse の実行の手順と基準は <a href="../../src/Modelica/external/README.md">外部ライブラリの README</a> にあり、CI の <code>buildings</code> ジョブが回す。</p>
-</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>流量を変えたときの配管（L = 10 m、D = 0.05 m）の値（Python の計算、手元で実行）。熱は dT = 10 K、cp = 4184 の場合。</p>
+</section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>流量を変えたときの配管（L = 10 m、D = 0.05 m）の値。熱は dT = 10 K、cp = 4184 の場合。</p>
 <table>
 <thead>
 <tr>
@@ -128,7 +128,7 @@ python3 -m unittest tests.test_book_figures -v
 </thead>
 <tbody>
 <tr>
-<td>14.62（09 章）</td>
+<td>14.6223（09 章の解）</td>
 <td>7.48</td>
 <td>372354</td>
 <td>1.337</td>

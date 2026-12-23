@@ -78,7 +78,7 @@ S122 の調査（`doc/research/optimization-sweep-2026-12-16.md`）が、章と�
 | [28 制御](../../chapters/28-controls.md) | PID・オンオフ・1 ステップ MPC | `mpc` は候補 0 と 1 の全探索で、コードの説明文が「制約つき最適化器ではない」と書く | [L1-9](l1-9-multistep-mpc.md)（多ステップ） |
 | [22 Python と FMU](../../chapters/22-python-fmu.md) | R = 1・2・3 と不正値 -1 の `parameter_sweep.py` | 失敗を CSV の行に残す 1 変数の掃引 | [L1-1](l1-1-sweep-and-doe.md)（格子へ） |
 | [05 数値計算](../../chapters/05-numerics.md) | 刻み `dt` の掃引で誤差と次数を表にする | 刻みの掃引。許容誤差の掃引はない | [ソルバーの資料](../solvers/index.md) |
-| [16 ライブラリ比較](../../chapters/16-library-comparison.md) | `N_runs × t_run`。`t_run` の記録は SimpleHouse の 12 s だけ | 式だけ | [L1-1](l1-1-sweep-and-doe.md)（回数の見積もり）、[L1-11](l1-11-cost-reproducibility.md) |
+| [16 ライブラリ比較](../../chapters/16-library-comparison.md) | `N_runs × t_run`。`t_run` の記録は 3 件（条件が違う。ここでは SimpleHouse の 12 s） | 式だけ | [L1-1](l1-1-sweep-and-doe.md)（回数の見積もり）、[L1-11](l1-11-cost-reproducibility.md) |
 
 「最適」の語は 16・17・19 章にもありますが、最適化の方法を教えてはいません。
 
