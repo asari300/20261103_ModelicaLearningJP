@@ -243,7 +243,7 @@ def _():
                        ('208.78', _ref('room J, q = 6 kW for 24 h (implicit Euler, 96 intervals)')), ('14.3191', float(_opt('room_mayer', '1', 'ipopt_objective')))])
             and float(_opt('batch_class', '1', 'ipopt_objective')) == 0.0 and float(_opt('batch_class_min', '1', 'ipopt_objective')) == 0.0
             and _opt('room_class', '1', 'control_min') == _opt('room_class', '1', 'control_max') == '3'
-            and page_has('l3-4', '1.28.0-dev.beta.2'))
+            and page_has('l3-4', '1.28.0-dev.beta.2', 'この教材が固定する 1.27.2 では', '最適解として使わないでください'))
 
 
 def _np(problem, np, intervals):

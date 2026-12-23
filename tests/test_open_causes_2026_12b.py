@@ -255,6 +255,9 @@ class OmcOptimica(unittest.TestCase):
         self.assertNotIn('原因は切り分けていません', t)
         self.assertIn('1.28.0-dev.beta.2', t)
         self.assertIn('-0.5578', t)
+        # 固定している版（1.27.2）についての警告は弱めない
+        self.assertIn('この教材が固定する 1.27.2 では', t)
+        self.assertIn('Optimica の形の結果を、最適解として使わないでください', t)
 
 
 class OverrideRule(unittest.TestCase):
@@ -280,7 +283,7 @@ class OverrideRule(unittest.TestCase):
     def test_page(self):
         t = page('optimization/l3-1-omc-override-sweep.md')
         self.assertNotIn('原因は切り分けていません', t)
-        self.assertIn('変えられるパラメータを含まなければ変えられます', t)
+        self.assertIn('変えられるパラメータを含まなければ変えられました', t)
 
 
 class AcceptableIter(unittest.TestCase):
@@ -341,7 +344,7 @@ class Gbode(unittest.TestCase):
         self.assertNotIn('ほかのモデルは調べていません', page('solvers/l1-8-choosing.md'))
         self.assertIn('2.2〜4.3 倍', page('solvers/l1-8-choosing.md'))
         self.assertNotIn('別の問題では確かめていません', page('solvers/l2-11-radau-ros-imex.md'))
-        self.assertIn('ほか 4 問題も同じ向きです', page('solvers/l2-11-radau-ros-imex.md'))
+        self.assertIn('ほか 4 問題も 1.28.0-dev で同じ向き', page('solvers/l2-11-radau-ros-imex.md'))
 
 
 class NonlinearInit(unittest.TestCase):
@@ -383,7 +386,7 @@ class LsScope(unittest.TestCase):
     def test_page(self):
         t = page('solvers/l2-10-sparse-krylov.md')
         self.assertNotIn('確かめていません【未確認】', t)
-        self.assertIn('モデルの代数方程式の線形系にだけ働きます', t)
+        self.assertIn('これらはモデルの代数方程式の線形系にだけ働きました', t)
 
 
 class DirectVsCg(unittest.TestCase):
@@ -568,6 +571,23 @@ class FmuDirectional(unittest.TestCase):
     def test_page(self):
         t = page('optimization/l3-2-fmi-flags.md')
         self.assertNotIn('別のモデルで返るかは【未確認】', t)
+
+
+class OmcSentencesNameTheirVersion(unittest.TestCase):
+    """omc の結果のうち 1.28.0-dev.beta.2 でだけ確かめた文は、版を主語に書く（教材と CI が固定する版は 1.27.2）。"""
+
+    def test_each_sentence_names_the_dev_version_next_to_the_claim(self):
+        want = {
+            'solvers/l2-10-sparse-krylov.md': 'omc 1.28.0-dev.beta.2 では、これらはモデルの代数方程式の線形系にだけ',
+            'optimization/l3-1-omc-override-sweep.md': 'omc 1.28.0-dev.beta.2 の 17 通りでは、',
+            'solvers/l1-8-choosing.md': 'omc 1.28.0-dev.beta.2 では、ほかの 5 モデルでも',
+            'solvers/l2-11-radau-ros-imex.md': 'ほか 4 問題も 1.28.0-dev で',
+            'optimization/l3-2-fmi-flags.md': 'omc 1.28.0-dev.beta.2 の 4 モデルの FMU 8 本',
+            'solvers/l3-11-parallel-gpu.md': '手元の omc 1.28.0-dev.beta.2 の実行体は `-jacobianThreads`',
+            'optimization/l3-4-omc-optimize.md': '1.28.0-dev.beta.2 では -0.5578',
+        }
+        for rel, s in want.items():
+            self.assertIn(s, page(rel), msg=rel)
 
 
 class PageLimits(unittest.TestCase):
