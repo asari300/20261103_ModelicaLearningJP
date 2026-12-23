@@ -31,7 +31,7 @@
 - `cargo test --manifest-path src/Rust/fmi-feedthrough/Cargo.toml --locked --offline -j 2`: 7 件成功、1 件 ignore（実 FMU）、3.7 秒。
 - 照合: 解答の有効な数字 164 個（外に 5 個）、再計算した値 198 個、FACT 21 件、CHECKS 48 問。数字の誤り 0 件。
 - 全体の検査（`validate_all.py`・`check_docs.py`・`validate_repository.py`・`build_figures.py --check`・`build_slides.py`・`build_catalog.py build`・site）は、締めの節に結果を記す。
-- CI: 【親が記入】
+- CI: S187 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
