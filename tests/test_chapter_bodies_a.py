@@ -1,7 +1,7 @@
 """章 01〜12 の本文の説明を、書き手と別に確かめた監査（S197）が再現した誤りの直し。標準ライブラリだけ、通信しない、omc・cargo を呼ばない。
 
 どの項目も、先に再計算・記録のファイル・コードの挙動で事実を決め、章の文がそれに合うことを見る（直す前はここが落ちた）。
-omc の実行は一度だけ手元で行い、その出力を data/chapter-bodies-2026-12-a/principles.log に残した（この試験はそれを読むだけ）。
+omc の実行は一度だけ手元で行い、その出力を data/chapter-bodies-2026-12-a/principles.txt に残した（この試験はそれを読むだけ）。
 
 - 1: 03 章「条件が足りないと初期値が決まらず、多いと矛盾します」。足りなくても警告つきで start が使われ、多くても食い違わなければ動く
 - 2: 03 章「手元の omc でも 7 つの model で同じ」。counts.csv も CI の検査（verify_results.py）も 8 つ
@@ -60,11 +60,11 @@ class T(unittest.TestCase):
 
 
 class OmcRecord(T):
-    """記録（principles.log）自体が、章の直しの根拠になる事実を含んでいる。"""
+    """記録（principles.txt）自体が、章の直しの根拠になる事実を含んでいる。"""
 
     @classmethod
     def setUpClass(cls):
-        cls.log = text(DATA / 'principles.log')
+        cls.log = text(DATA / 'principles.txt')
 
     def test_omc_version_is_recorded(self):
         self.assertIn('v1.28.0-dev.beta.2', self.log)

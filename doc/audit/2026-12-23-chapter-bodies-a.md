@@ -90,4 +90,4 @@
 
 ## 7. 試験
 
-`tests/test_chapter_bodies_a.py`（core、標準ライブラリだけ、0.1 s、SKIP 0）。記録（`principles.log`、`data/modelica-results/*.csv`、`src/Modelica/external/README.md`）と再計算（Euler の |g| = 1、`Q = m·cp·dT`、サーモスタットの on/off の時間、Re の範囲、2 通りの電気の類推）で事実を決め、章・用語集・ノートの文が合うことを見る。直す前の章に当てると 30 件中 20 件が落ち、直した後は 30 件とも通る。omc の実行は 1 回だけ行い、その出力を記録として置いた（試験は omc を呼ばない）。
+`tests/test_chapter_bodies_a.py`（core、標準ライブラリだけ、0.1 s、SKIP 0）。記録（`principles.txt`、`data/modelica-results/*.csv`、`src/Modelica/external/README.md`）と再計算（Euler の |g| = 1、`Q = m·cp·dT`、サーモスタットの on/off の時間、Re の範囲、2 通りの電気の類推）で事実を決め、章・用語集・ノートの文が合うことを見る。直す前の章に当てると 30 件中 20 件が落ち、直した後は 30 件とも通る。omc の実行は 1 回だけ行い、その出力を記録として置いた（試験は omc を呼ばない）。

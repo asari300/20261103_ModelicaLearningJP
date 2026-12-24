@@ -1,0 +1,48 @@
+true
+""
+"v1.28.0-dev.beta.2+cmake"
+record SimulationResult
+    simulationOptions = "startTime = 0.0, stopTime = 1.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'NoFixed', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    
+end SimulationResult;
+"Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+"
+1.0
+record SimulationResult
+    simulationOptions = "startTime = 0.0, stopTime = 1.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'OverConsistent', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    
+end SimulationResult;
+"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: x = 1.0 ($START.x = 1.0)
+Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+"
+0.36788056199872476
+record SimulationResult
+    simulationOptions = "startTime = 0.0, stopTime = 1.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'OverInconsistent', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "Simulation execution failed for model: OverInconsistent
+LOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != 1 = 2.0 - x
+LOG_STDOUT        | warning | Error in initialization. Storing results and exiting.
+|                 | |       | Use -lv=LOG_INIT -w for more information.
+",
+    
+end SimulationResult;
+"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: x = 2.0 ($START.x = 2.0)
+Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+"
+"Check of RedeclareNotReplaceable failed with 1 error(s)."
+"[<work>/principles.mo:39:3-39:27:writable] Notification: From here:
+[<work>/principles.mo:43:33-43:57:writable] Error: Redeclaration with a new type requires 'Heat' to be replaceable.
+"
+"Check of NetWithoutStream completed successfully.
+The model is globally balanced with 4 equation(s) and variable(s).
+4 of these are trivial equation(s)."
+""
+"Check of NetWithStream completed successfully.
+The model is globally balanced with 6 equation(s) and variable(s).
+6 of these are trivial equation(s)."
+""
