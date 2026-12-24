@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S200 章の本文の直しの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S200 章の本文の直しの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S200 · 2026-12-24 · 保守</span>
+  <h1>章の本文の直し 36 件の独立の監査</h1>
+  <p class="lead">直した後の文を、別の関数・種・条件で確かめ直した</p>
+  <div class="big">誤り <b>1 件</b>、書き方の足りない <b>5 件</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S197・S198・S199 の直し 13・11・12 件を、書き手とは別の書き方で再確認</li>
+    <li>書き手のスクリプトの再実行は根拠にしない</li>
+    <li>見送りの点（演習 13、図のモジュール、04 章の参照先など）も確かめた</li>
+    <li>字数が上限以上の章は 1 字も増やさない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>章</th><th>内容</th></tr>
+    <tr><td>36</td><td>2〜6 K/kW でもヒステリシスの逸脱は R = 5 → 6 で増える（9.04 → 9.13）。電力量は 3 方式とも下がる</td></tr>
+    <tr><td>04</td><td>stream の「式を足さない」に版（1.28.0-dev、3 端子）を書いた。「03 章」は 17 章</td></tr>
+    <tr><td>28</td><td>「この外気温」を「外気 5 °C」に。0.0075 K はこの 1 点の値</td></tr>
+    <tr><td>33</td><td>手計算の式 9861 × 100.67 は 992707。「C = 9861 * G = 992718」に</td></tr>
+    <tr><td>13・18</td><td>演習 13 と図解の古い前提、図のモジュールの参照を直した</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="直した文を読む、別の方法で確かめる、試験で再現、直す、写しと字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">直した文</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の方法</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・写す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_chapter_bodies_fix_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36</span><span class="l">確かめた直し</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">直す前に落ちた試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>04 章の stream を 1.27.2 でも確かめるか</li>
+    <li>05 章の「5/dt 回積み上がる」を弱めるか（既定は変えない）</li>
+    <li>13 章の OneElement の内壁の容量は未取得</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
