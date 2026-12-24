@@ -39,7 +39,7 @@
 - `git status --porcelain --ignored` の `!!` に、試験が読むデータ（`.txt`・`.csv`・`.md`・`.json`）は無い（`.venv/`・`.yomiyasu/`・`site/.astro/`・`site/dist/`・`__pycache__` だけ）。
 - 検証の区分: 実行した（手元、Python の標準ライブラリだけ。omc は 1.28.0-dev で `--help` を 1 回）。FMU・実機・CI は動かしていない。
 - 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金・支払・支出上限・payment・spending limit・billing）: 0 件（検索語を書いたこの行そのものを除く）。`git log main..HEAD --format=%ae` は noreply だけ。
-- CI: 【親が記入】
+- CI: S210 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
