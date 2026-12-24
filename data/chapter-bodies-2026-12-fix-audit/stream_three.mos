@@ -1,0 +1,4 @@
+loadFile("stream_three.mo"); getErrorString();
+checkModel(Three1); getErrorString();
+checkModel(Three2); getErrorString();
+checkModel(Three2In); getErrorString();

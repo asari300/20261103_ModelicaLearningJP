@@ -56,7 +56,7 @@ capacity.port.Q_flow = G*(TOut - T)            接続（flow の和が 0）
 C*der(T) = G*(TOut - T)                        HeatCapacitor の式。03 章の HeatCapacity と同じ
 </code></pre>
 <p>右辺の G×(TOut-T) は W/K×K、左辺の C×der(T) は J/K×K/s で、どちらも W です。</p>
-</section><section class="slide" id="slide-4" aria-label="stream と因果のブロック"><h2>stream と因果のブロック</h2><p>流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を <code>stream</code> 変数（<code>FluidPort</code> の <code>h_outflow</code>）で表します [191]。<code>stream</code> 変数は等号の式も和の式も足しません（omc で確認）。読み方は <a href="09-fluid-media.html">09</a> で、ここは名前だけです。<code>input</code>・<code>output</code> の <code>block</code> は <a href="06-design.html">06</a> です。</p>
+</section><section class="slide" id="slide-4" aria-label="stream と因果のブロック"><h2>stream と因果のブロック</h2><p>流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を <code>stream</code> 変数（<code>FluidPort</code> の <code>h_outflow</code>）で表します [191]。<code>stream</code> 変数は等号の式も和の式も足しません（omc 1.28.0-dev で確認）。読み方は <a href="09-fluid-media.html">09</a> です。<code>input</code>・<code>output</code> の <code>block</code> は <a href="06-design.html">06</a> です。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 1: RCComponents の 23 本の内訳"><h2>数値例 1: RCComponents の 23 本の内訳</h2><p><code>RCComponents</code>（<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a>）は、MSL の部品を <code>connect</code> でつないだ model です。</p>
 <pre><code class="language-modelica">  model RCComponents &quot;MSL electrical components; compare with RC&quot;
     Modelica.Electrical.Analog.Sources.ConstantVoltage source(V=1);
@@ -243,7 +243,7 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </ul>
 <p>次は <a href="05-numerics.html">05</a> です。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
-<li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは <code>Fluid/Interfaces.mo</code> だけ 1 行違います（03 章）。</li>
+<li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは <code>Fluid/Interfaces.mo</code> だけ 1 行違います（17 章）。</li>
 <li>範囲: 印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
 <li>【未確認】: 階層をまたぐ接続の符号の実例。</li>
 <li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02）。</li>
