@@ -1,0 +1,22 @@
+{
+  "session": "S204",
+  "date": "2026-12-24",
+  "purpose": "Records for the independent audit of the bodies of book/deep-dive/optimization/l2-*.md (doc/audit/2026-12-24-optimization-l2-bodies.md). Each CSV recomputes one claim of a page with another seed, grid, control or a finite change.",
+  "command": "python3 src/Python/optimization/bodies_o2.py ridge marginal nodes sobol rosen shoot nsgapop activeset pulse robust mhe",
+  "python": "3.14.7, standard library only; no omc, no network",
+  "omc": "not used (the pages' omc numbers were not re-run; the local omc is 1.28.0-dev.beta.2 while the pages and CI pin 1.27.2)",
+  "tests": "tests/test_deep_dive_bodies_o2.py reads these files and the pages",
+  "files": {
+    "l2_1_ridge_seeds.csv": "L2-1: best ridge lambda and validation RMS of degree 3 and 4 for 30 Latin hypercube seeds (300..329); the page's 127 is one seed",
+    "l2_2_finite_relaxation.csv": "L2-2 and L2-9: the actual drop of the optimum over a finite relaxation (circle epsilon 0.1 and 1, room cap 6 to 7 kW) against multiplier times relaxation",
+    "l2_3_adjoint_nodes.csv": "L2-3: relative difference of the 'continuous' adjoint gradient to the discrete one for the four node choices (T left or right in the recursion, lambda left or right in the gradient)",
+    "l2_4_sobol_energy.csv": "L2-4: Sobol S1 and ST of the room's energy for R and COP: one estimate at N = 8192 and ten at N = 1024 (seeds 200..209)",
+    "l2_6_rosenbrock_seeds.csv": "L2-6: best value after 36 evaluations of random, differential evolution and EI on Rosenbrock in 2, 4 and 8 variables, 64 seeds (the page's 16 are the first 16)",
+    "l2_7_multiple_limit.csv": "L2-7: relative difference of 8-segment multiple shooting to collocation for lambda T = 40, 80, 120, 160",
+    "l2_8_nsga_population.csv": "L2-8: hypervolume share of NSGA-II for population 20, 40, 80, 160 at about 1200 evaluations and for 40 and 80 at about 4000 (8 seeds, 142..149)",
+    "l2_9_active_set.csv": "L2-9: rounds of the guess-check-fix procedure on the room for caps 4..10 kW, all violated bounds at once against one bound at a time",
+    "l2_10_pulse_grid.csv": "L2-10: sd of G and C, det F and correlation of the pulse of length 1..6 h on a 0.25 h grid",
+    "l2_11_cap_loss.csv": "L2-11: test mean, p95, worst cost and the share within the limit for the caps the sample average picks (4.5..7.25 kW)",
+    "l2_13_mhe_matched.csv": "L2-13: median and worst error of the moving horizon estimate of d for windows 3, 6, 12, 36 with the window's sd_d 15 and 75 (matched to the filter)"
+  }
+}

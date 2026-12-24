@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S204 最適化 L2 の本文の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S204 最適化 L2 の本文の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S204 · 2026-12-24 · 保守</span>
+  <h1>最適化 L2（13 ページ）の本文の独立の監査</h1>
+  <p class="lead">理由・条件・一般化を、別の種・格子・有限の変化で確かめた</p>
+  <div class="big">数字の誤り <b>0 件</b>、理由・条件・一般化の誤り <b>23 件</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>13 ページを頭から読み、「A だから B」「いつも」「必ず」を抜く</li>
+    <li>書き手と別の設定（別の種、細かい格子、有限の変化）で再計算する</li>
+    <li>先に落ちる試験で再現し、最小の変更で直す</li>
+    <li>ページは 4000 字以内に収める</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L2-2・L2-9</td><td>乗数は変化の割合。上限を 1 kW 上げた実際の下がりは 8.09（15.2 ではない）</td></tr>
+    <tr><td>L2-1</td><td>「4 次で正則化は効かない」は 1 つの種。30 種では 29 種で効く</td></tr>
+    <tr><td>L2-3</td><td>連続の随伴は、節点の取り方で離散の随伴と同じ式になる（差 0）</td></tr>
+    <tr><td>L2-6</td><td>「8 変数で EI の優位が消える」は 16 種の見え方。64 種では 0.57</td></tr>
+    <tr><td>L2-7</td><td>多重射撃も 8 区間では λT = 80 から精度を失う</td></tr>
+    <tr><td>L2-9</td><td>表の 12 回は全部まとめて足す版。1 つずつなら 33 回</td></tr>
+    <tr><td>L2-13</td><td>窓が短いと最悪が増える根拠の表が逆だった。sd_d を合わせて 179 W</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="読む、別の設定で再計算、試験で再現、直す、字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">ページを読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の設定で再計算</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・字数</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_bodies_o2</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">23</span><span class="l">直した指摘</span></div>
+    <div class="kpi"><span class="n">18</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字を超えたページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L2-7 の最大差 9.6e-07 と 1.0e-06 の数字をそろえるか</li>
+    <li>L2-6 の ℓ の機構の説明を確かめるか</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
