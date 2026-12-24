@@ -38,9 +38,11 @@ S201（solvers L1、18 件）と S202（optimization L1、20 件）が書いた�
 - omc: 手元は `v1.28.0-dev.beta.2+cmake`（教材と CI は 1.27.2）。7 モデルを build と実行 1 回ずつ（`data/deep-dive-l1-fix-audit-2026-12/omc_over_variants.csv`）。1.27.2 の結果としては書いていない。
 - marimo（ノート 2 本を変更。`.venv-marimo`・`.venv-browser` はこの worktree に作った）: `marimo check` 終了コード 0、スクリプト実行 2 本とも 0、`scripts/marimo_browser_check.py` はノート 2 本・部品 6・変化を確かめた 6・押さなかった 0・不具合 0。
 - `build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_catalog.py build`: `catalog/` の差 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S207 を含む）、リンク 文書 817 件・相対リンク 1945 件・切れ 0 件。
-- サイト・core 全体・manifest は下の「最後の検査」に書く。
+- 最後の検査（HEAD `e25c2ac`、main d1cc1a8 を含めた状態）: `validate_all.py`（core 全体）PASS=1637 FAIL=0 SKIP=0（790.6 s）。1 回目（main 98506f7 まで）は PASS=1620 FAIL=1 だった: 演習の答に足した数字 2e-15・87・20 に対応する計算が無いと `test_solver_exercises` が落ちた。2e-15 と 87 は答から外し、L1-10-2 の 20・1e-6・40・232・284 は `CHECKS` に足して直した（その後 main を取り込み直し、全体をもう一度回した）。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --ignore-scripts` と `npm run build`、164 ページ）: `tests/test_site_build.py` 15 件 OK。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_catalog.py build`: `catalog/` の差 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK、リンク 文書 829 件・相対リンク 1954 件・切れ 0 件（最後の merge のあと）。
+- `git status --porcelain --ignored` の `!!` に、試験が読むデータ（`.txt`・`.csv`・`.md`・`.json`）は無い。
 - 検証の区分: 実行した（手元、Python の標準ライブラリだけ。omc は 1.28.0-dev で 7 モデル）。FMU・実機・外部ライブラリ・CI は動かしていない。
-- 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金・支払・支出上限・payment・spending limit・billing）: 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
+- 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金・支払・支出上限・payment・spending limit・billing）: 0 件（検索語を書いたこの行そのものを除く）。`git log main..HEAD --format=%ae` は noreply だけ。
 - CI: S207 自身の CI は、マージ後に親が確かめる（【親が記入】）。
 
 ## 残したこと
