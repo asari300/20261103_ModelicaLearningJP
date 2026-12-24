@@ -18,9 +18,12 @@
 - dd_solver_init: 整合でない z0 の誤差は h·(z0 - z) で、刻みには 1 次でしか縮まない（ずれが「そのまま残る」のではない）
 - dd_solver_order: 高次が総費用で得なのは目標が厳しいとき（0.1 V・刻みの上限 0.5 s では RK4 40 回、Euler 20 回）
 - dd_solver_clock: ティックを積分器が着く点とする仕様は、連続時間の方程式をクロックの領域で解くとき
+- src/marimo/README.md: 「ノートにしていないページ」が 4 ページだけを挙げていた（表の「対応ページ」に無い実在のページは 17。入口 book/deep-dive/optimization/index.md が先に直った）。
+  ch29 の「Python の本物のサーバ処理」は「自作」（章 29 の直し）
 """
 import csv
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -46,6 +49,9 @@ CASES = {
     NB / 'ch36_capstone_sweep.py': (
         ('差が消える条件',),
         ('差がほぼ消える条件',)),
+    NB / 'README.md': (
+        ('ノートにしていないページ: L3-9', 'Python の本物のサーバ処理'),
+        ('L1-8・L1-10・L1-11・L2-4・L2-6・L3-1〜L3-8', 'Python の自作のサーバ処理')),
     NB / 'dd_solver_clock.py': (
         ('ティックを積分器が着く点として扱う仕様',),
         ('クロックの領域で解くとき',)),
@@ -110,6 +116,30 @@ class StaleCopies(unittest.TestCase):
         self.assertEqual(text['text'].count('\n'), 2)
         self.assertGreaterEqual(text['y'], box['y'])
         self.assertLessEqual(text['y'] + text['height'], box['y'] + box['height'])
+
+
+class MarimoReadmeList(unittest.TestCase):
+    """src/marimo/README.md が「ノートにしていないページ」として挙げる最適化のページが、表の「対応ページ」に無い実在のページと過不足なく一致する。"""
+
+    def test_pages_without_a_notebook_are_all_listed(self):
+        readme = (NB / 'README.md').read_text(encoding='utf-8')
+        pages = {m.group(1).upper() for p in (ROOT / 'book/deep-dive/optimization').glob('l[123]-*.md')
+                 for m in [re.match(r'(l[123]-\d+)-', p.name)] if m}
+        rows = [line for line in readme.splitlines() if line.startswith('| [dd_optimization_')]
+        linked = {m.upper() for line in rows for m in re.findall(r'/(l[123]-\d+)-', line)}
+        paragraph = next(line for line in readme.splitlines() if line.startswith('ノートにしていないページ'))
+        listed = set(re.findall(r'L[123]-\d+', paragraph.split('欠番')[0]))
+        for lo, hi in re.findall(r'(L3-\d+)〜(L3-\d+)', paragraph):
+            listed |= {f'L3-{n}' for n in range(int(lo[3:]), int(hi[3:]) + 1)}
+        listed &= pages
+        self.assertEqual(pages - linked, listed, '表に無い実在のページと、README が「ノートにしていない」と挙げたページが合わない')
+
+    def test_notebook_counts_in_readme(self):
+        readme = (NB / 'README.md').read_text(encoding='utf-8')
+        names = [p.name for p in NB.glob('*.py')]
+        notebooks = [n for n in names if not n.startswith('_')]
+        self.assertEqual(len(notebooks), 62)
+        self.assertIn('ノートブックは 62 本ある', readme)
 
 
 class RecordedReproductions(unittest.TestCase):
