@@ -32,10 +32,10 @@
 - 実行した確認（手元、omc 1.28.0-dev.beta.2。教材と CI は 1.27.2 で未実行）: 12 件成功（F01〜F12）、試し方の誤り 1 件（F13）。値は表と照合していない。
 - 取得: 200 が 6 件（G01〜G06）、403 が 1 件、接続不可 1 件。ほかに手元のライブラリの一覧（G09）。
 - 試験 `test_curriculum_gaps`: 18 件 OK（約 0.4 秒、SKIP 0）。
-- `check_docs.py`: 【最後に記入】
-- core 全体（`scripts/validate_all.py`）: 【最後に記入】
-- ステージした差分の漏洩検査: 【最後に記入】
-- yomiyasu（3.4.1）: 【最後に記入】
+- `check_docs.py`: スライド OK（S213 を含む）、リンク 文書 859 件・相対リンク 1978 件・切れ 0 件。`validate_repository.py` 0 エラー、`build_catalog.py build` で `catalog/` の差 0。
+- core 全体（`scripts/validate_all.py`）: main f6c38db の上（main は動いておらず取り込みは Already up to date）で、最後の直しのあとに 1 回実行して PASS=1715 FAIL=0 SKIP=0 EXPECTED_FAIL=0。ほかの `validate_all.py` が走っていないことを確かめてから回した。この後の変更は作業記録のこの欄と `handoff/manifest.json` だけ。
+- 差分（main...HEAD、1235 行）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払いの語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ。`data/curriculum-gaps-2026-12/` の 3 ファイルは追跡され、無視されていない。
+- yomiyasu（3.4.1）: 報告に run `20261224T222902Z-0f12c4f7`、verify 合致。lint ERROR 2 件と文末のコロン 1 件だけ直した。「版」を「バージョン」に替えていない。
 - CI: 【親が記入】
 
 ## 残したこと
