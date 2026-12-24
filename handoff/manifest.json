@@ -1,6 +1,6 @@
 {
-  "git_base": "321d8bc6f4f499227078551673ff94f4c8538867",
-  "created_utc": "2026-12-24T01:40:19.235300+00:00",
+  "git_base": "455f53e271ab0bca1c716748f0c0043b721c5445",
+  "created_utc": "2026-12-24T01:58:49.669452+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -5519,8 +5519,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 176865,
-      "sha256": "1a1042595b094e7993b90c7c3c7d314ddb873964014295a389326dff7afc2da2"
+      "size": 176831,
+      "sha256": "97cd26b1c9bcb1d03467c120676ddbf46c14406b62b23c6abe0f00ac9880f6cc"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -5769,8 +5769,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 153019,
-      "sha256": "1ce09bceae18600da8192b706d807fa385cf11dde388754053c7dd9d6752f286"
+      "size": 152985,
+      "sha256": "090a154185e7b5c3f1dcf23b9135e5058c6c97a245cbb5464de3efe2f3174ae4"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8139,8 +8139,8 @@
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 21681,
-      "sha256": "8c9e0634420d85d45205cf3e12a05b72c570e74431116e970a2fc33b9a840985"
+      "size": 21647,
+      "sha256": "d783ce2106d29a9289cc2c953d2304728b8504435cf959bc47f6c4025d76fe01"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9169,8 +9169,8 @@
     },
     {
       "path": "log/work/2026-12-24-s202-optimization-l1-bodies-audit.md",
-      "size": 6505,
-      "sha256": "ebb6bab117f99ff0e75ef206c21226867b637ef9267764cdd3b2c2a19f8adfc2"
+      "size": 6608,
+      "sha256": "1a432db9d4c2eefdbe562fc1e209a76c3a6944b895a93ea19e358deabd578760"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -11989,8 +11989,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4036,
-      "sha256": "e9e0637087ccd41ab5a8f269aa79c4bd237336a916862a478786c7caec8d24ee"
+      "size": 4002,
+      "sha256": "bb736f77e2f13e7530667dc2dc8fbfff68068c95cfed8446d331bc0395335402"
     }
   ]
 }
