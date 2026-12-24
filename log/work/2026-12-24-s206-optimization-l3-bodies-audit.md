@@ -42,7 +42,9 @@
 
 ## 最終検査
 
-（core 全体・サイト・manifest・漏洩検査の結果は、最後のコミットの前に書き足す）
+- main 98506f7（S205 のマージ）を含めた状態で、`validate_all.py`（core 全体）を 1 回: PASS=1618 FAIL=0 SKIP=0（約 25 分、手元が混んでいて待った）。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`、164 ページ）: `tests/test_site_build.py` OK。
+- manifest・漏洩検査: 最後のコミットで実行（下の行）。
 
 ## 残したこと
 
