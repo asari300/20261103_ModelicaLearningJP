@@ -1,6 +1,6 @@
 {
-  "git_base": "cb060f32a83c7187460fb891dfbc3f0c0126eb52",
-  "created_utc": "2026-12-24T00:35:59.522751+00:00",
+  "git_base": "d453e63ec5dd05a43c1d7920562dce60a91a09f0",
+  "created_utc": "2026-12-24T00:53:12.333708+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -1933,9 +1933,14 @@
       "sha256": "1de98ee48f42b161c1e157a3f7befa1a116319d67e26f4abf835688f9c5f685e"
     },
     {
+      "path": "data/chapter-bodies-2026-12-a/principles.txt",
+      "size": 3365,
+      "sha256": "7996216790fdadecd997cb7c76ebe413904d825e15b3f6a407c8700cae944388"
+    },
+    {
       "path": "data/chapter-bodies-2026-12-a/provenance.md",
       "size": 1943,
-      "sha256": "a7e8ea0135c175eaf85d62b7e5ac258cfe8c30de726cdb5706254d25c334c8c6"
+      "sha256": "5a2039c2e08fe914a98eae252b38fcfd0f7303ff18a3aa6e4b134e1c87474a5b"
     },
     {
       "path": "data/chapter-bodies-2026-12-b/provenance.md",
@@ -5170,7 +5175,7 @@
     {
       "path": "doc/audit/2026-12-23-chapter-bodies-a.md",
       "size": 14779,
-      "sha256": "0018e2ac53016fcee2730d35ed5df524031b512a3e68005bbb39585ba389b4f3"
+      "sha256": "4ca9d5876b66e12754c8232fc83735d5022380111a54f22b8ed619575868edd4"
     },
     {
       "path": "doc/audit/2026-12-23-chapter-bodies-b.md",
@@ -8985,7 +8990,7 @@
     {
       "path": "log/work/2026-12-23-s197-chapter-bodies-audit-a.md",
       "size": 5755,
-      "sha256": "2afdcfe841433aa62d583eb5391d5aad61b085fcdaa10fea8cb7e2c24708ca3c"
+      "sha256": "8c552dd4ed0bf27ec16c0acfa52e41a09276bccc6379ff1badcb51ccefc25811"
     },
     {
       "path": "log/work/2026-12-23-s198-chapter-bodies-audit-b.md",
@@ -11305,7 +11310,7 @@
     {
       "path": "tests/test_chapter_bodies_a.py",
       "size": 17048,
-      "sha256": "dc109f79ba64cf5d010470d0e8b34c3cc8ed3c5880f4529773aa75dbb5a43c2f"
+      "sha256": "0aee14828c489a88d040801882fd5fce3ac53621f60b6a6a104a386180da23cc"
     },
     {
       "path": "tests/test_chapter_bodies_b.py",
