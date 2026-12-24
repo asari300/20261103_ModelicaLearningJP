@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S203 ソルバー L2 の本文の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S203 ソルバー L2 の本文の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S203 · 2026-12-24 · 保守</span>
+  <h1>ソルバー L2（12 ページ）の本文の監査</h1>
+  <p class="lead">説明の理由・条件・「ほど」を、別の問題・別の許容誤差・間の点で確かめた</p>
+  <div class="big">直した指摘 <b>25 件</b>（中 3、低 20、数字 2）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>12 ページを頭から読み、「なぜ・いつ・いつも・ほど」を言う文を再計算で確かめた</li>
+    <li>端の 2 点でなく、間の点まで調べた</li>
+    <li>読んだだけの指摘は、再計算か失敗する試験で再現してから直した</li>
+    <li>4000 字を超えないよう、重複だけを削って相殺した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L2-5</td><td>n = 20 の RK4 の刻みは精度でなく安定性で決まる（31 歩は限界の外）。順位は目標 1e-3 のときだけ</td></tr>
+    <tr><td>L2-2</td><td>試行 10 の棄却は、誤差の係数が位置で 4.0 倍になったため。頭打ちは rtol 1e-3 のとき</td></tr>
+    <tr><td>L2-1</td><td>最大 1.9 倍は 0.5 s で 7.0 倍。第 7 段の係数は 5 次のまま</td></tr>
+    <tr><td>L2-9・10</td><td>出力点の数・格子の細かさに単調ではない</td></tr>
+    <tr><td>L2-12</td><td>感度を判定に入れる効果は rtol 1e-2 では出ない（0.85 倍）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="ページを読む、別の方法で確かめる、試験で再現、直す、字数の相殺の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">12 ページを読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の方法で再計算</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・字数</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_bodies_s2</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">12</span><span class="l">確かめたページ</span></div>
+    <div class="kpi"><span class="n">21</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">直す前に落ちた試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L2-6 の index の数え方を教科書で確かめる（既定は本文の数え方のまま）</li>
+    <li>L2-9 の止める側の費用が単調でない原因を切り分けるか（既定は切り分けない）</li>
+    <li>marimo の step_control の「張りつく」に rtol を書くか（L1-6 の持ち分）</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
