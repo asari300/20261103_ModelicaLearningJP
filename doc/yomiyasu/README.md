@@ -106,8 +106,5 @@
 | [S197-chapter-bodies-audit-a](2026-12-23-S197-chapter-bodies-audit-a.md) | `doc/audit/2026-12-23-chapter-bodies-a.md`（監査報告の本文） | 短い主題のあとの読点 4 か所だけ外した（意味・数字は同じ。章の本文は事実の直しだけで、言い回しは直していない。「版」を「バージョン」に替える提案は採っていない） |
 | [S198-chapter-bodies-audit-b](2026-12-23-S198-chapter-bodies-audit-b.md) | S198 が 13〜24 章で書き換えた 12 文 | 短い主題のあとの読点 1 か所だけ外した（読点のみ）。「版」を「バージョン」に替える提案は採っていない |
 | [S199-chapter-bodies-c](2026-12-23-S199-chapter-bodies-c.md) | `book/chapters/` の 25・26・28・29・32・33・36 章で S199 に直した 23 か所の文（と写し） | 言い回しは直さなかった（lint の候補は 0 件。意味が変わる恐れ 16 件はすべて意図した事実の訂正と重複文の削除）。run と verify は合った。「版」を「バージョン」に替える提案は採っていない |
-<<<<<<< HEAD
-| [S202-optimization-l1-bodies-audit](2026-12-24-S202-optimization-l1-bodies-audit.md) | `book/deep-dive/optimization/` の L1-1〜L1-14 で S202 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
-=======
 | [S200-chapter-bodies-fix-audit](2026-12-24-S200-chapter-bodies-fix-audit.md) | 36・04・28 章で S200 に直した 4 文 | 短い主題のあとの読点 1 か所だけ外した（読点のみ）。意味が変わる恐れ 6 件はすべて意図した事実の訂正の数値。「版」を「バージョン」に替える提案は採っていない |
->>>>>>> main
+| [S202-optimization-l1-bodies-audit](2026-12-24-S202-optimization-l1-bodies-audit.md) | `book/deep-dive/optimization/` の L1-1〜L1-14 で S202 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
