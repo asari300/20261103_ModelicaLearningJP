@@ -1,6 +1,6 @@
 {
-  "git_base": "e836c66508f95407beb3be68312793a4f9da69ee",
-  "created_utc": "2026-12-24T22:46:05.313012+00:00",
+  "git_base": "e24240a906a60a313ec1ba742a51a052930d27d3",
+  "created_utc": "2026-12-24T23:50:38.287293+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 40039,
-      "sha256": "eedaefb363d1cf6364a6b4436cb795ec9f5cf336aac570f5cab47098452d9497"
+      "size": 40393,
+      "sha256": "d073807c1ee292c1502305452c404889bc87b52b0fffdc5d1828398db3b7789f"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -494,13 +494,18 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 11456,
-      "sha256": "e52793b591160ae5493381bafbd51fd06107bd46da6c6572a7c5f7f8c2096d1c"
+      "size": 13777,
+      "sha256": "a959f72c28adcd4bfd2e9ec78d7f7d07c9f5e224f33f8603c89f18f3a62fdcb9"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
       "size": 757,
       "sha256": "f2192110db4b4dfc5138ef4819248a98b4a4a333ed292e4e4f3879d5dea433c0"
+    },
+    {
+      "path": "book/deep-dive/hvac/index.md",
+      "size": 20508,
+      "sha256": "cb7ce6d6024c4d482423769780e7560e0e947c57070825889c64ce12ea09f33c"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -1824,8 +1829,8 @@
     },
     {
       "path": "book/index.md",
-      "size": 8745,
-      "sha256": "ca78fa1fe50b58cda01c3cebb9d271b6c82ef1905d8f34764cbf569d6e4e71a5"
+      "size": 8995,
+      "sha256": "c9010c69c30822becb80d20691c68eec7355885ed7e1f12cc933e420b42581be"
     },
     {
       "path": "book/references.md",
@@ -2209,8 +2214,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 21131,
-      "sha256": "6975cee7723bb2c3fa1de742e5cffe7de175df0a0a27e265790aa68913557f0d"
+      "size": 21932,
+      "sha256": "964bd1c6ab2e9a9e33a5f4f3593124056f4b5654790e90eafcde1f89b43d7a97"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -5718,6 +5723,11 @@
       "sha256": "049bb8129587d065ff404e06e2956036cd9feb1403825b266eabdde393a11607"
     },
     {
+      "path": "doc/adr/0011-hvac-deep-dive-series.md",
+      "size": 5449,
+      "sha256": "766406cb1f74acbd9260f15dbacd8ec7b5b9fd0f2a3dfd80b8d41f2e203422d7"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -6053,9 +6063,14 @@
       "sha256": "07319ab2bd5ac49b94f6fa13082b9e9662eb074df6c27d38f15da3bc6a9c9124"
     },
     {
+      "path": "doc/plan/hvac-deep-dive.csv",
+      "size": 5701,
+      "sha256": "5308cea5764ed4a1be0976a27a29af1e5ad2d734975991a6e03de4e5a6bea2f2"
+    },
+    {
       "path": "doc/plan/rebuild.md",
-      "size": 182681,
-      "sha256": "5185c4f3ce5bd6d3d3226c5191a5eac6a3ac6f3392850879072dc3d06e7a487a"
+      "size": 183922,
+      "sha256": "adfd5eb5af0f9e0ef2da5f430242f4aed0ba6bb5a8e97a83feafe8606eb2ae21"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -6309,8 +6324,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 163537,
-      "sha256": "026b976116d8ffc25b21fca86e19e7694223f5e5c542d46d39bfc878106628c3"
+      "size": 164059,
+      "sha256": "6aefdff54637870aca5d1cca54d5cc29b36b067f3697868a315df3fb3aeec7af"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8378,6 +8393,16 @@
       "sha256": "ca66f5ed642939f8c7c281f45a259a6e9b9dc6d806d1e0e27e927676e45eb439"
     },
     {
+      "path": "doc/sessions/S215-hvac-deep-dive-skeleton/slides.html",
+      "size": 4517,
+      "sha256": "f92d159a57f13ae66e1f6d36684b4f5b1744963d85311cf4c9b32b941380d3e0"
+    },
+    {
+      "path": "doc/sessions/S215-hvac-deep-dive-skeleton/\u89e3\u8aac\u66f8.md",
+      "size": 17760,
+      "sha256": "396f8a7da5c05cc114c4c570f0ec8f658a75558f832a34afc40697625d626840"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -8858,9 +8883,14 @@
       "sha256": "194c48c08c44274ab4b678385c13af7733fd8c67b8f029f98850d427f42fda63"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S215-hvac-deep-dive-skeleton.md",
+      "size": 3632,
+      "sha256": "d592e9cf22043b73576601439d9568739c6ed9fac9c64866da946f476a0d770e"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 26383,
-      "sha256": "e0748857632119b8512c487ac5457016cf37393a326a9c89175998a78d27dfa4"
+      "size": 26855,
+      "sha256": "10e0cefe6b6d3086c169d3fca43f1b17569bff3fcdaacc8f15121668c2d800de"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9953,6 +9983,11 @@
       "sha256": "8826e2a28c81ec563215a3cc23a9891dc5219ecf37801fd8ad479de95f362140"
     },
     {
+      "path": "log/work/2026-12-25-s215-hvac-deep-dive-skeleton.md",
+      "size": 7156,
+      "sha256": "80eb88e0519591ddd63019547108ac2fa8d6633a7701f1d97675b39dab3e146e"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -10009,8 +10044,8 @@
     },
     {
       "path": "scripts/build_slides.py",
-      "size": 6531,
-      "sha256": "582a9e72d42f807388d5232721038954a52f2e563a07d9249c7789c64fd8b8ad"
+      "size": 6612,
+      "sha256": "02f930e5dfe2685f6469143c01b696ef6d688f71813164f8c12a2adcf2f0f5cc"
     },
     {
       "path": "scripts/environment.py",
@@ -10089,8 +10124,8 @@
     },
     {
       "path": "site/README.md",
-      "size": 2858,
-      "sha256": "87b4e2e90b9966e36cff9a249a5fc5d728059ac62ce3d6c6cf330107c7dac900"
+      "size": 3066,
+      "sha256": "8675d1dba7e08626896b694dc53cde9a40e54038e3978db3597dc28d09a13e74"
     },
     {
       "path": "site/astro.config.mjs",
@@ -10399,8 +10434,8 @@
     },
     {
       "path": "slides/index.html",
-      "size": 4880,
-      "sha256": "9e9eac8ffaed769be202627e58b4b431657ec589fe27a26c56eb69f14113dfda"
+      "size": 4983,
+      "sha256": "a901342e2fd167c944bb35add39b2fffc9f57e1400d8c3fe04c0d51f24be8424"
     },
     {
       "path": "src/C/thermal-fmu-nif/thermal_fmu_nif.c",
@@ -12404,8 +12439,8 @@
     },
     {
       "path": "tests/test_curriculum_gaps.py",
-      "size": 12598,
-      "sha256": "7edbdaeeb042e8faeb1071c64e2069f131d099daca5d265bc5b9563c378794ee"
+      "size": 17051,
+      "sha256": "7f8cf0bace59282ae453451e06dad192b3068d4684e0ae8b1601970069e49ddc"
     },
     {
       "path": "tests/test_deep_dive_bodies_o1.py",
@@ -12454,13 +12489,13 @@
     },
     {
       "path": "tests/test_deep_dive_shape.py",
-      "size": 14237,
-      "sha256": "a5a94f69fd4957e5a085c21e54730571ef7d4f6f04eff1de2e80017506a480b0"
+      "size": 18608,
+      "sha256": "9d2b7e96f6f7aa53c7c95e2c455217ee001dd6ba71d15581baf87a14c43362f7"
     },
     {
       "path": "tests/test_entry_docs_counts.py",
-      "size": 9687,
-      "sha256": "8af52d4095dc866cc0a71c7c3b79db5ede729686dc4c356d535c23849a65bfff"
+      "size": 10827,
+      "sha256": "d9208d3feda8464316bbb34cbb9e288c2e8c4e81d6080a8806a0ff58367409fd"
     },
     {
       "path": "tests/test_entry_pages_audit.py",
@@ -12784,8 +12819,8 @@
     },
     {
       "path": "tests/test_site_build.py",
-      "size": 20028,
-      "sha256": "c4dc445eb1cd58acb8a4a4a88cb263688f40864847d204ffd646d3add5487cc7"
+      "size": 21543,
+      "sha256": "5d5c6dad30968c9723239615245eaac266fa0d09b35f63e4c05455090222474f"
     },
     {
       "path": "tests/test_slides.py",
