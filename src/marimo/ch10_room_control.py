@@ -81,7 +81,7 @@ def _(base, mo):
     ## スライド 4: 数値
 
     - 最初の停止まで {base['first_off_s']} s
-    - その後は {base['half_period_s']} s ごとに上下（オンもオフも同じ長さ）
+    - その後は {base['half_period_s']} s ごとに上下（この条件では、暖房と停止の定常点が帯の中心から等距離なので、オンもオフも同じ長さ）
     - 1 日の切替 {base['switches']} 回、暖房の電力量 {base['energy_kwh']} kWh
     """)
     return
@@ -155,7 +155,7 @@ def _(base, common, fig, mo, qmax, tout):
         mo.stop(True, mo.md(f"この条件では暖房が帯に届かない（{_err}）。外気温を上げるか、出力を上げる。"))
     mo.vstack([
         mo.md(f"""
-        | | 半周期 s | 切替 回/日 | 電力量 kWh | オンの定常点 K |
+        | | 停止の長さ s（対称なら半周期） | 切替 回/日 | 電力量 kWh | オンの定常点 K |
         | --- | --- | --- | --- | --- |
         | 本文の条件 | {base['half_period_s']} | {base['switches']} | {base['energy_kwh']} | {base['steady_on_k']} |
         | いまの設定 | {_out['half_period_s']} | {_out['switches']} | {_out['energy_kwh']} | {_out['steady_on_k']} |

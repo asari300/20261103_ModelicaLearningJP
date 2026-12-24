@@ -85,7 +85,7 @@ def _(mo):
     mo.md("""
     ## 解説
 
-    離散化の式・Modelica の `sample` と `Clock` の書き方・ティックを積分器が着く点として扱う仕様の記述はページにある。ここでは繰り返さない。
+    離散化の式・Modelica の `sample` と `Clock` の書き方・連続時間の方程式をクロックの領域で解くとき、仕様がティックを「イベントでなく積分器が着く点」とする記述はページにある。ここでは繰り返さない。
 
     - ページ: [L1-10](../../book/deep-dive/solvers/l1-10-clocks.md)
     - 計算: `src/Python/solvers/clocked.py`（`radius`、`critical_ts`、`sampled_response`、`hybrid_run`、`adaptive_run`）

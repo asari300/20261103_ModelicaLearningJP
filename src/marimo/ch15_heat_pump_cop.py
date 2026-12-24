@@ -177,7 +177,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    VCLib は、この教材の CI（OpenModelica 1.27.2）に入っていない。`catalog/libraries.json` の VCLib は「動作未検証」で、版・対応ツールも未確認。固定 COP=3 は `src/Python/examples/hvac_capstone.py`（Python）だけにあり、`src/Modelica/ModelicaLearningJP/package.mo` に COP を使うモデルは無い。VCLib や VCLibPy を実行した記録は、手元にも CI にも無い。
+    VCLib は、この教材の CI（OpenModelica 1.27.2）に入っていない。`catalog/libraries.json` の VCLib は「動作未検証」のまま（カタログは直していない）。ただし S111 で VCLib（版 1.0.4）を OpenModelica 1.27.2 に読み込ませ、`Components` に `package.mo` が無く失敗した記録がある。固定 COP=3 は `src/Python/examples/hvac_capstone.py`（Python）だけにあり、`src/Modelica/ModelicaLearningJP/package.mo` に COP を使うモデルは無い。VCLib を動かせた記録も、VCLibPy を実行した記録も、手元にも CI にも無い。
 
     したがって、ここにはボタンも記録済みの Modelica の値も置かない。本文の数値は、図のモジュールの計算（上の対話と同じ式）だけ。
     """)
