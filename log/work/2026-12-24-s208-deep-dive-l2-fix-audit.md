@@ -34,7 +34,7 @@ S203（ソルバー L2、12 ページ、25 件）と S204（最適化 L2、13 �
 
 - 新しい試験 17 件（`tests.test_deep_dive_l2_fix_audit`、約 8 秒）。ページを直す前は 16 件中 9 件が落ち、直した後は 17 件とも通る。cosim の 3 件はコードの直しの前に落ちた。
 - 隣接の試験 84 件（上の 17 件、`test_deep_dive_bodies_s2`・`o2`・`shape`、`test_omc_version_drift`）OK。`test_solver_cosim`・`test_solver_exercises_l3`・`test_marimo_dd_solver`・`test_solver_summary`・`test_deep_dive_bodies_s3` も通った（cosim の直しのあと）。
-- `validate_all.py`（core 全体）: PASS=1635 FAIL=0 SKIP=0（1139 s。main の d1cc1a8 をマージした後、L2-4 の最後の直しをコミットした 869f7ac の状態。ほかの `validate_all` が回っていないことを確かめてから 1 つだけ回した）
+- `validate_all.py`（core 全体）: PASS=1654 FAIL=0 SKIP=0（1797 s。main の 2870257（S207 を含む）をマージした 11b79d9 の状態で、最後の直しとマージのあとに 1 つだけ回した。1 回目は main の d1cc1a8 をマージした状態で PASS=1635 FAIL=0 SKIP=0。ほかの `validate_all` が回っていないことを cwd まで見て確かめた）
 - 字数（`prose_chars`、前→後）: ソルバー L2-4 3991→3992、L2-5 3999→4000、L2-8 3738→3817、L2-9 3679→3775、L2-10 3962→3991、L2-12 3995→3993、最適化 L2-7 3686→3764、L2-13 3339→3387。
 - `check_docs.py`（`.claude/skills/session-docs/`）: スライド OK、リンク 文書 828 件・相対リンク 1954 件・切れ 0 件。`validate_repository.py`: 0 エラー。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0（直す途中でエラー 2 を見つけて直した）。`build_catalog.py build`: `catalog/` に差なし。`build_slides.py` は章を変えていないので回していない。
 - サイト: `mise run site:check`（`ASTRO_TELEMETRY_DISABLED=1`）が成功、`tests.test_site_build` 15 件 OK。
