@@ -1,0 +1,13 @@
+problem,relaxation,actual_drop,rate_times_relaxation,actual_drop_per_unit
+P: g <= eps,0.01,0.0144657,0.0145333,1.44657
+P: g <= eps,0.1,0.138867,0.145333,1.38867
+P: g <= eps,0.5,0.590097,0.726663,1.18019
+P: g <= eps,1,0.991263,1.45333,0.991263
+P: g <= eps,2,1.47219,2.90665,0.736094
+room: upper limit kW,0.01,0.151202,0.152266,15.1202
+room: upper limit kW,0.1,1.42047,1.52266,14.2047
+room: upper limit kW,0.25,3.20644,3.80664,12.8258
+room: upper limit kW,0.5,5.44178,7.61329,10.8836
+room: upper limit kW,1,8.09412,15.2266,8.09412
+room: upper limit kW,2,10.302,30.4532,5.15099
+room: upper limit kW,4,11.7078,60.9063,2.92696

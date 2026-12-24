@@ -1,6 +1,6 @@
 {
-  "git_base": "8c31fc2dddc4756dd0e85572325ba11304a9ed27",
-  "created_utc": "2026-12-24T02:51:33.004928+00:00",
+  "git_base": "8a864fcbfc7fff2a85af4c4f50beb95cd3c163ee",
+  "created_utc": "2026-12-24T03:15:24.000109+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -509,8 +509,8 @@
     },
     {
       "path": "book/deep-dive/optimization/exercises/l2.md",
-      "size": 46727,
-      "sha256": "be827494591d9091d72c20a52373e510ff22e5907f5b2cf77e996515c44d7989"
+      "size": 46861,
+      "sha256": "2c23a148787d6a81d8df76e9e6fb29286a27af239af8c7e6d41ff3d0b87240f7"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l3.md",
@@ -599,68 +599,68 @@
     },
     {
       "path": "book/deep-dive/optimization/l2-1-least-squares-qr-svd.md",
-      "size": 14917,
-      "sha256": "c2d8a1e3f4a47dd10255bf639878ddbcd83a09b622e872f189782c507469a165"
+      "size": 14891,
+      "sha256": "74049828e0584e2a8abe2635c90713e2b776dad1432af6e2799420f7af37dc56"
     },
     {
       "path": "book/deep-dive/optimization/l2-10-experiment-design.md",
-      "size": 12458,
-      "sha256": "d097c248e002c9b7c5f073baa015312098761662d81a992a022b2946a5b48c8a"
+      "size": 12599,
+      "sha256": "97f92f5bada611383bc321f14638c0344caeffc2a10e2c348df5b179192b439d"
     },
     {
       "path": "book/deep-dive/optimization/l2-11-uncertain-opt.md",
-      "size": 10927,
-      "sha256": "447a71537a59e104ddd0a7e8665bfb143d85661794b8ab8b5293ecd73e163963"
+      "size": 11104,
+      "sha256": "1348beadde759bc53b972f44baf1e50a1182149d8490deba7502aa5dceb575b8"
     },
     {
       "path": "book/deep-dive/optimization/l2-12-mixed-integer.md",
-      "size": 9058,
-      "sha256": "1a5cfe2c96130321e9d1aaaf55a99b7cb2f22381a18474d0d4dd1d218c9c90cb"
+      "size": 9182,
+      "sha256": "0281f2d64a472b8dd971058caaacea0bb56d1f193b0e8491f3a8a4665e254767"
     },
     {
       "path": "book/deep-dive/optimization/l2-13-state-estimation.md",
-      "size": 10633,
-      "sha256": "42d7cca741972ca1eb1ddd9e3aa2e1e121d96e9f3323888666714b405cad9d74"
+      "size": 10841,
+      "sha256": "efd7449a9268f471668492eb874fadfa239cdc2444a132777630bea19265b55a"
     },
     {
       "path": "book/deep-dive/optimization/l2-2-kkt-sqp-interior-point.md",
-      "size": 15388,
-      "sha256": "b379b80c5e61ebfe6f30a41b0ce35ad53b78fe17696c19d5de906888c91ec9e1"
+      "size": 15421,
+      "sha256": "8817973f0e4bbfdbe15eaaabd9b4e0096a8820067ea1a3c7606286bd4583b2a1"
     },
     {
       "path": "book/deep-dive/optimization/l2-3-adjoint.md",
-      "size": 12440,
-      "sha256": "6d173db25ef633c7473c600a8fd44bcf7384bf2c4fe944084fecfc0c881d83b2"
+      "size": 12745,
+      "sha256": "7e5f0b39a10613642f0ef387df392825016e9edf9b623108b1f1aeaefc387984"
     },
     {
       "path": "book/deep-dive/optimization/l2-4-sobol.md",
-      "size": 12968,
-      "sha256": "876367d366cd976391a3840829d68c97273d3967cdd57575c64549b850bcd720"
+      "size": 13338,
+      "sha256": "a044ca3075e8713479832c879eb48d033aeb2770db3891b7844c3cf6b5c47a3f"
     },
     {
       "path": "book/deep-dive/optimization/l2-5-bayes.md",
-      "size": 16242,
-      "sha256": "90828aeae7fd44fb0681ae60c603edb7b0bd66f0e2853afa5411c642b34edb65"
+      "size": 16208,
+      "sha256": "95740a8933d547cd2ad66acbc6bae1c6e96ef968303ac6657fbeb2709b4e97d2"
     },
     {
       "path": "book/deep-dive/optimization/l2-6-gp-bo.md",
-      "size": 15132,
-      "sha256": "89df392da8f02884b50ad67e20d1420580f31489af8e6fe5204a9e9a19ed2208"
+      "size": 15103,
+      "sha256": "c9cc530c488e7b3f6e8a69f800fd43c5c9b02444a17b015f39c47ad003d0b49f"
     },
     {
       "path": "book/deep-dive/optimization/l2-7-shooting.md",
-      "size": 12607,
-      "sha256": "206895648bcac9273f9bc2f22beab36237b81d0acffbc7d989684bf353aa8fa0"
+      "size": 12934,
+      "sha256": "231c48ffb2d80dfbda07a5045d8332fd0e8542b6f92693360d8b03cd2b41786a"
     },
     {
       "path": "book/deep-dive/optimization/l2-8-nsga2.md",
-      "size": 12446,
-      "sha256": "9162065f8e000093595aafadef5b7bb28768748e39ebeab6b7bcba274c371ff7"
+      "size": 12633,
+      "sha256": "6acb0790f77fb1fbf84d32c39c3e9e7cf42bb8284d6e7e78b3e53785077df0ce"
     },
     {
       "path": "book/deep-dive/optimization/l2-9-constraints.md",
-      "size": 11934,
-      "sha256": "4cf5f3cb7785cf0acd74be018cc95aebddcb8bf23582e84cb6285e0f26e663bd"
+      "size": 12360,
+      "sha256": "82d0109f56f03ac9a43bb08647a3c844fbcd775e8065b65a8357bccbde755435"
     },
     {
       "path": "book/deep-dive/optimization/l3-1-omc-override-sweep.md",
@@ -1819,8 +1819,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 70190,
-      "sha256": "9955342f5f3c9ec8bb23b4ec52dc23a0c41f83a39c3fd26dcb32c63d5de35726"
+      "size": 70202,
+      "sha256": "75538bfae917d45a1e0483bdd1e4d74f703440607b156fb9489cbebf5a28d156"
     },
     {
       "path": "book/index.md",
@@ -2261,6 +2261,66 @@
       "path": "data/deep-dive-bodies-2026-12-o1/provenance.json",
       "size": 1974,
       "sha256": "22eba713bf97f5e8b2d36a25615d1998c63d42faf6309159bfacf290e48e80d5"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_10_pulse_grid.csv",
+      "size": 954,
+      "sha256": "1e7568732499344410c5d1078534e25b259859c9af3f4ba4418ba67fb1aeaeb7"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_11_cap_loss.csv",
+      "size": 312,
+      "sha256": "499570a7813b8fbc913ad59ac6675ee60a12808cc32b2a876ceb502fc790541a"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_13_mhe_matched.csv",
+      "size": 439,
+      "sha256": "0b45aabff32eadf2eda013fa63ac9a9cf1a4ce82516ef3ed6471c410d56cf7fa"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_1_ridge_seeds.csv",
+      "size": 1794,
+      "sha256": "66624995a1644c3ebb755d3253300f26d8d4d5d783aa07da08458c49ddad1f97"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_2_finite_relaxation.csv",
+      "size": 622,
+      "sha256": "488ce529e3f6fc6d70b1832a0dab8c66f8c77965c17689f54624e1e3da7ef85e"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_3_adjoint_nodes.csv",
+      "size": 584,
+      "sha256": "5918dfaa95160ebefbae301bd6bef457b6a5bb9e96037befd32e14f3285888e0"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_4_sobol_energy.csv",
+      "size": 600,
+      "sha256": "8f6d8c840640350967513b81acfbaa4d43931333eef2df30c41ab5324f105fa4"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_6_rosenbrock_seeds.csv",
+      "size": 9684,
+      "sha256": "790a58d037254deefbdf925f459c01c3ff67df4f3b35fcc2630ec563fa3402d2"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_7_multiple_limit.csv",
+      "size": 168,
+      "sha256": "90352af722bf0bc2c67f24000fed054a5ba19b3772a82586222aa93a191384be"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_8_nsga_population.csv",
+      "size": 1234,
+      "sha256": "ac9c1e20cdd55d80c19e556a3fe34847237570ad704cc19d109ca53f728b04db"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/l2_9_active_set.csv",
+      "size": 282,
+      "sha256": "cb3bf06a307dc801600d5078df12aedf5e24f5bb51102f0af9fb412584d6c436"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-o2/provenance.json",
+      "size": 2566,
+      "sha256": "38436e44010ae386e0c45ef69cfc72583068184cf85d360498ddd59075a98614"
     },
     {
       "path": "data/deep-dive-bodies-2026-12-s1/OverCheck.mo",
@@ -5493,6 +5553,11 @@
       "sha256": "d7d3c705154c66178ec0f471d60a4625c4c15111d5764eb7ddcdca020f4a6356"
     },
     {
+      "path": "doc/audit/2026-12-24-optimization-l2-bodies.md",
+      "size": 19773,
+      "sha256": "9f244b30ebf566798596ff8005a7d4c4dfbf035f7ad330aa32b7e520b33ee3a8"
+    },
+    {
       "path": "doc/audit/2026-12-24-solver-l1-bodies.md",
       "size": 15119,
       "sha256": "59adef0215c7c059fde3db814afd60a0ae5d5639cb3b74c0b89d35b4e0a50a5a"
@@ -5644,8 +5709,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 177717,
-      "sha256": "36ba5c590bef588a01353b75f5c763392d6321bf3c8afa8348d67b5796180e08"
+      "size": 178165,
+      "sha256": "7723600ca2b3bd715b284e0fb96bfdd1ec24f846f5540542bcf1cc891eb99e48"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -5894,8 +5959,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 154663,
-      "sha256": "aaa6bd0ce3d93e10c297302b50813a6717e875ac4dd781bf33c1e08daa726f19"
+      "size": 155772,
+      "sha256": "fb90d2e38ef54f447b3502f49a2fa2e61aa89963339a9a7c35ffecc4228f627a"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -7863,6 +7928,16 @@
       "sha256": "cdca13c0ac7d7faf37615cd1a62a6c5e8688d6850a0953278574a522159a6371"
     },
     {
+      "path": "doc/sessions/S204-optimization-l2-bodies-audit/slides.html",
+      "size": 4264,
+      "sha256": "c3fc194653e4e6857db02cb01eec498f322d479a2829e827c90d25fcdb531b3d"
+    },
+    {
+      "path": "doc/sessions/S204-optimization-l2-bodies-audit/\u89e3\u8aac\u66f8.md",
+      "size": 4661,
+      "sha256": "0d9b8d1ac0ec23aa660e9a2b328a72244f2e4fc6ce253f24baa7460dd5b3a025"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -8293,9 +8368,14 @@
       "sha256": "c75e6bef22942157532fc434dcda55703523955a7ae30ba91077a7f83165cb3a"
     },
     {
+      "path": "doc/yomiyasu/2026-12-24-S204-optimization-l2-bodies-audit.md",
+      "size": 3994,
+      "sha256": "048da4eaab99e28c1de59f3e95d89561b5ec293a3b72b41d68c3166842570690"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 22323,
-      "sha256": "08ae8bbb942a8ff14c4bbed4c0a2db6bfa924aafc694e20e0ef9bbcb8f1e6ef8"
+      "size": 22735,
+      "sha256": "1706b9b1c60a65b75defcbd882593f97cf38e12291ba4016b6cd6a4a89059e55"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9336,6 +9416,11 @@
       "path": "log/work/2026-12-24-s203-solver-l2-bodies-audit.md",
       "size": 5168,
       "sha256": "4fe2f5c5389995d21008739a0f2af99251abb0ad476b4a8337b2ea57413d8478"
+    },
+    {
+      "path": "log/work/2026-12-24-s204-optimization-l2-bodies-audit.md",
+      "size": 7252,
+      "sha256": "7433dbbf9582ff463d681b70de143d2406896ad9d6f672e3b00a764135155b5d"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10813,6 +10898,11 @@
       "sha256": "a5e9ad3d9cea7f6e90b7bfedffa5d56b6abd6e7442453571c7ffd110a0fd0d5e"
     },
     {
+      "path": "src/Python/optimization/bodies_o2.py",
+      "size": 10354,
+      "sha256": "9e253f87190101359933ad27c5bf9400cb61c5031b854b53878aff5ca6afd389"
+    },
+    {
       "path": "src/Python/optimization/constraints.py",
       "size": 7479,
       "sha256": "041baf5f4d8ef6b488968530e6c8c5191f54ff494cbd927d051c0da3e84223da"
@@ -11434,8 +11524,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_constrained.py",
-      "size": 13275,
-      "sha256": "727b8f1f246b7de23b5f351af829cb89433c0586a50c031c4e144889ed4715cc"
+      "size": 13365,
+      "sha256": "46e8f208071ea17466f66d50bd024ffb2d0dfb8ce635e614d82c8293164ac8cc"
     },
     {
       "path": "src/marimo/dd_optimization_estimation.py",
@@ -11454,8 +11544,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_feasible_integer.py",
-      "size": 17653,
-      "sha256": "57a43cea38880311c8f0d5cbfaf47f97b20f9a436d41218458cab11184c52590"
+      "size": 17662,
+      "sha256": "2e8d0b1aa897b637878e9b971140210f089b61651346c36933d29e6c152d5fec"
     },
     {
       "path": "src/marimo/dd_optimization_identify.py",
@@ -11746,6 +11836,11 @@
       "path": "tests/test_deep_dive_bodies_o1.py",
       "size": 20384,
       "sha256": "013cd6a5b5f93f8fffdbdce7e9d1d1e47a0b2e55b88b338926b49e64ff08b365"
+    },
+    {
+      "path": "tests/test_deep_dive_bodies_o2.py",
+      "size": 18185,
+      "sha256": "c56f19a662cf1216bfc682df959ec9739a7a0fbbb532122327d9e320098ab007"
     },
     {
       "path": "tests/test_deep_dive_bodies_s1.py",
@@ -12179,8 +12274,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4072,
-      "sha256": "e7adb9f5c6d4a8c76fb49954c0ae550c6792b762a95df76b1c53a07da47d212b"
+      "size": 4107,
+      "sha256": "88fd81331c730f7c29dab3f9e7c1a307b840ee912210c2edab9ac36c018e15af"
     }
   ]
 }
