@@ -1,6 +1,6 @@
 {
-  "git_base": "9415d8ba5ba0fb629e86d70dca77512643877a18",
-  "created_utc": "2026-12-24T01:59:59.279727+00:00",
+  "git_base": "88c99b403896390fa79f028e220ab6304b3d54db",
+  "created_utc": "2026-12-24T02:11:41.081362+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -724,8 +724,8 @@
     },
     {
       "path": "book/deep-dive/solvers/exercises/l1.md",
-      "size": 32158,
-      "sha256": "0b1221c6514ec3d8ec6557372a739d876ad167ed4e2437f54cafba30516fac4a"
+      "size": 32551,
+      "sha256": "822c6a35ad82f003d23ad6c4923db20902ee29b717c0863070fcac975724ee37"
     },
     {
       "path": "book/deep-dive/solvers/exercises/l2.md",
@@ -744,18 +744,18 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-1-glossary-map.md",
-      "size": 12009,
-      "sha256": "d814686efcc0ecd1c80b868f020baee525667ff1ba8b5866d9c6b2d41ee65be7"
+      "size": 12136,
+      "sha256": "097f49cdabba0fab72ec7097d976932fb705472f4d0819df3840343cf1b0935d"
     },
     {
       "path": "book/deep-dive/solvers/l1-10-clocks.md",
-      "size": 10970,
-      "sha256": "6375d139c5bc45e8fc191a93c52b88c66bfe91478b58dedadf87d1f249ba11be"
+      "size": 11578,
+      "sha256": "d6ad32aecbb0d989b3e97fb649959143f4f8683aaa3a7d06ca2d510892bfbfde"
     },
     {
       "path": "book/deep-dive/solvers/l1-11-beyond-ode.md",
-      "size": 11913,
-      "sha256": "fd795f930028a465187dba621010a5464e5e6c199d576ca1a712faee21b9c599"
+      "size": 12912,
+      "sha256": "21ba317379e10d6a78fa9cbbb60a8d287e6be88fa82019ef17281cb836669761"
     },
     {
       "path": "book/deep-dive/solvers/l1-2-model-to-solver.md",
@@ -769,33 +769,33 @@
     },
     {
       "path": "book/deep-dive/solvers/l1-4-order-accuracy.md",
-      "size": 11339,
-      "sha256": "ace9e5a184c7f1f0b8f37bce850795e30d9cf91ec3f5e9bfb9109b06de9d098b"
+      "size": 11711,
+      "sha256": "df28374ceddac06722652a738abddcf3ccf29a8536045b8323d8ad68c0a7beaa"
     },
     {
       "path": "book/deep-dive/solvers/l1-5-stiffness.md",
-      "size": 10480,
-      "sha256": "82057cc06c481662ec0781f0c3d7d889dffecdead7fd1b67e86912cc4792678c"
+      "size": 10578,
+      "sha256": "6f46d9fba816231620e2c538b5fc28d8530c7e5b48055ad541242e6c6ab40f96"
     },
     {
       "path": "book/deep-dive/solvers/l1-6-step-control.md",
-      "size": 12175,
-      "sha256": "b48b5d0f79a043b827c2253d16f8cc01e0363fea78fde997414156d43b399e0f"
+      "size": 12263,
+      "sha256": "ece1ef69308eb5a4dd20caf63443375970f4f77be0ae98649e5a3ba4aef0046e"
     },
     {
       "path": "book/deep-dive/solvers/l1-7-dae-events.md",
-      "size": 13997,
-      "sha256": "4ed91698fb2cc045c98050e96a404b78173958cfe113f183002ccf50ba32143e"
+      "size": 14101,
+      "sha256": "53ac5b2ccaae4df8ca589b5adb22757d98f1821245328135b24ddd4131752f85"
     },
     {
       "path": "book/deep-dive/solvers/l1-8-choosing.md",
-      "size": 17048,
-      "sha256": "2185e04742c2d2edcf8859aed323cff99e5686b146bda0086157ab23f0ca33fd"
+      "size": 17315,
+      "sha256": "bd9b531e4a1484da696cabaddbe76b1d45ace278481a61df78e3938a4dd188a7"
     },
     {
       "path": "book/deep-dive/solvers/l1-9-initialization.md",
-      "size": 13274,
-      "sha256": "8c4e8653ab281892bc2ca85a23b237de6054ed0da1ca08e2f79c2da8e7f5e78c"
+      "size": 13699,
+      "sha256": "efb497f545dcede143c1523d5fb99ad65b93db733b321b233a6717ade02d6050"
     },
     {
       "path": "book/deep-dive/solvers/l2-1-runge-kutta-butcher.md",
@@ -1819,8 +1819,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 70121,
-      "sha256": "36f0f81c30280549922058860674eec23709fbc68f30d974dcf9f7b4a15a8798"
+      "size": 70190,
+      "sha256": "9955342f5f3c9ec8bb23b4ec52dc23a0c41f83a39c3fd26dcb32c63d5de35726"
     },
     {
       "path": "book/index.md",
@@ -2261,6 +2261,56 @@
       "path": "data/deep-dive-bodies-2026-12-o1/provenance.json",
       "size": 1974,
       "sha256": "22eba713bf97f5e8b2d36a25615d1998c63d42faf6309159bfacf290e48e80d5"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/OverCheck.mo",
+      "size": 919,
+      "sha256": "b06e7e2a0b30878bc74e238a2f05bcae2ff831f21cd6a834f67bdbf8af054209"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/README.md",
+      "size": 2703,
+      "sha256": "95b1ca59072215671668e4ca7ceb68ddc758cc26edbd54bdff5e7563c5e415c4"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/atol_scan.csv",
+      "size": 302,
+      "sha256": "8bba48099085bb4098905b46679270c8760beb38ee1c11f38e79b91cf5c6104f"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/be_time_steps.csv",
+      "size": 139,
+      "sha256": "b1c35cf396d34d3a5a237819a4c3c9f940670e4cd9b42742905bd404625feeeb"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/clock_steps.csv",
+      "size": 437,
+      "sha256": "d84fec7c87c617bbe3fab88b6fa512802ee085646d7346c6c9b28008d2d43af9"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/decay_growth.csv",
+      "size": 199,
+      "sha256": "cba1fa9e5c6924fc638a40ba22ba9709d8aef91d9fbd6949cd423bdc4e0e6937"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/em_additive.csv",
+      "size": 459,
+      "sha256": "da03b95d746c109a78554d88a075a42184eba3cbd0bde1136f4792c0b9294497"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/omc_over.csv",
+      "size": 220,
+      "sha256": "b6423e05775240d7237296c877b33e0e2205e28ff00931f8e458599f3530048d"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/provenance.json",
+      "size": 600,
+      "sha256": "15211ffa133817eb2920b260a9325842939c0c8ba72d9429667041b2b6598937"
+    },
+    {
+      "path": "data/deep-dive-bodies-2026-12-s1/work_by_target.csv",
+      "size": 261,
+      "sha256": "ceb8138633f2031c8fc66a97bfceefcf28f9cdb3f141b660b011d45b8044c14d"
     },
     {
       "path": "data/fmi/feedthrough_input.csv",
@@ -5378,6 +5428,11 @@
       "sha256": "d7d3c705154c66178ec0f471d60a4625c4c15111d5764eb7ddcdca020f4a6356"
     },
     {
+      "path": "doc/audit/2026-12-24-solver-l1-bodies.md",
+      "size": 15119,
+      "sha256": "59adef0215c7c059fde3db814afd60a0ae5d5639cb3b74c0b89d35b4e0a50a5a"
+    },
+    {
       "path": "doc/plan/book-chapter-template.md",
       "size": 8012,
       "sha256": "7364a0f8891add4f201815575659d995dadbc01fa66604e42bd8c726e7e7ac01"
@@ -5519,8 +5574,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 176831,
-      "sha256": "97cd26b1c9bcb1d03467c120676ddbf46c14406b62b23c6abe0f00ac9880f6cc"
+      "size": 177345,
+      "sha256": "4fef40c7d2cd8bd86dbb00e4f2f46a577abede7c19a5ff46d23af29a617402a7"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -5769,8 +5824,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 152985,
-      "sha256": "090a154185e7b5c3f1dcf23b9135e5058c6c97a245cbb5464de3efe2f3174ae4"
+      "size": 154044,
+      "sha256": "f092c35b7f835813cc3034ffd65aba7baa8630f569cc374aa6451ef5462867b3"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -7708,6 +7763,16 @@
       "sha256": "afc212bc9fd67464079bb6d46f5bbf4c122e4994b2bdf36e15a982e45624d7ec"
     },
     {
+      "path": "doc/sessions/S201-solver-l1-bodies-audit/slides.html",
+      "size": 4122,
+      "sha256": "80f1cef6af88eb6feba2f31c84f0e3420f1438536bbed2c9b722744e14c0f27f"
+    },
+    {
+      "path": "doc/sessions/S201-solver-l1-bodies-audit/\u89e3\u8aac\u66f8.md",
+      "size": 2700,
+      "sha256": "29db834b0eedbdb828e4e76f53dfe0175d21962b3c86e266f8064096bc3303e4"
+    },
+    {
       "path": "doc/sessions/S202-optimization-l1-bodies-audit/slides.html",
       "size": 4231,
       "sha256": "6ac511e3e9caec40baf7bd6feccae94425d77823b3e97470866227f193d0bd50"
@@ -8133,14 +8198,19 @@
       "sha256": "0eea0a550253ceccfb13f2f4d46b15992acf7acf5d3a35c5486ffb2c0f17f4b7"
     },
     {
+      "path": "doc/yomiyasu/2026-12-24-S201-solver-l1-bodies-audit.md",
+      "size": 4947,
+      "sha256": "d035f17bded5b5d10901a45327661589d8193c473f10aa28fe18b4d8749940e5"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-24-S202-optimization-l1-bodies-audit.md",
       "size": 3276,
       "sha256": "c4872d713ac49aa5d2d62725d0bb249f8127e42aeec3c4e471c27a6cd3013d26"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 21647,
-      "sha256": "d783ce2106d29a9289cc2c953d2304728b8504435cf959bc47f6c4025d76fe01"
+      "size": 22053,
+      "sha256": "79ebc51ce2ed5f953071ca2ab9908d2f4ec8f29503851a090fe8e18e4dd30be7"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9168,6 +9238,11 @@
       "sha256": "06852bf67c10efd636d3eaca59ba5c28f5eec1b2e7c035a3f9487c60772f0395"
     },
     {
+      "path": "log/work/2026-12-24-s201-solver-l1-bodies-audit.md",
+      "size": 6008,
+      "sha256": "0a30bbf8e10a03bc14e848069443743d404bd012d357f21a5ae94e242ef601d0"
+    },
+    {
       "path": "log/work/2026-12-24-s202-optimization-l1-bodies-audit.md",
       "size": 6701,
       "sha256": "9baea65ddd10c7ef902ec917884e4afebec0e1e7dfa1e5ce3f051d82da9de187"
@@ -10098,6 +10173,11 @@
       "sha256": "3be0184bc6b60efd05ed363ecf28331a93e7dbec78a94ec088a73d99afef5764"
     },
     {
+      "path": "src/Modelica/solver-experiments/refresh_bodies_s1.py",
+      "size": 2987,
+      "sha256": "668c2b367c32571f6ab53db74a23888fbb8efa387c9330384305ed8aaf182464"
+    },
+    {
       "path": "src/Modelica/solver-experiments/refresh_solver_borrow.py",
       "size": 20664,
       "sha256": "6f55a3453e7baf000b03d06d0d89e3b90edb6eb420f078371f98a6731450f292"
@@ -10848,6 +10928,11 @@
       "sha256": "a0c350fafb2b93ddd2ef7ad031e541b396ba7d21c080df85869b03c0ff17c90b"
     },
     {
+      "path": "src/Python/solvers/bodies_s1.py",
+      "size": 6354,
+      "sha256": "1e76adf193df1d30f9601b59239a8c6c1abaaba881608ea5cc569d4a8cfffd67"
+    },
+    {
       "path": "src/Python/solvers/clocked.py",
       "size": 6477,
       "sha256": "aa17a22df8d5db04e7056204953fac40b56a7d14ea5796e27047cbc886277e33"
@@ -11324,13 +11409,13 @@
     },
     {
       "path": "src/marimo/dd_solver_beyond_ode.py",
-      "size": 11298,
-      "sha256": "01eda9feb7ace53f10ca01f1db3f43d63c66d0af84dedbc515882c968bd42095"
+      "size": 11373,
+      "sha256": "b39027635a72c7e9191d0eb798c26eef4522bd9af87025e12393fefd568d643a"
     },
     {
       "path": "src/marimo/dd_solver_clock.py",
-      "size": 10587,
-      "sha256": "58eb0aa66321d587eee3305820ab14f1959781c0eeca0d21b55f06a5dca3d31d"
+      "size": 10732,
+      "sha256": "6003185fb86440277a46568f5e1a9fc4f03f8b59023a633620f3618464ee74c2"
     },
     {
       "path": "src/marimo/dd_solver_cosim.py",
@@ -11568,6 +11653,11 @@
       "sha256": "013cd6a5b5f93f8fffdbdce7e9d1d1e47a0b2e55b88b338926b49e64ff08b365"
     },
     {
+      "path": "tests/test_deep_dive_bodies_s1.py",
+      "size": 20995,
+      "sha256": "4aabb013e64e3fd6fbb28846c6eac17e9c19e3a6d15689f1a2d3668a86426d05"
+    },
+    {
       "path": "tests/test_deep_dive_shape.py",
       "size": 14237,
       "sha256": "a5a94f69fd4957e5a085c21e54730571ef7d4f6f04eff1de2e80017506a480b0"
@@ -11639,8 +11729,8 @@
     },
     {
       "path": "tests/test_marimo_prose_numbers.py",
-      "size": 20332,
-      "sha256": "77279ecdbeedb835a43dc6399bf3ccd6304577d0ad5a2f518e82bbf1f835b1e9"
+      "size": 20567,
+      "sha256": "a3b21bb55fde5163679e26a131a31207021d368cfbd6ed65fb508cd776bcf425"
     },
     {
       "path": "tests/test_modbus_fmu_integration.py",
@@ -11989,8 +12079,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4002,
-      "sha256": "bb736f77e2f13e7530667dc2dc8fbfff68068c95cfed8446d331bc0395335402"
+      "size": 4037,
+      "sha256": "98b922e3fec31ba2dc73ed529147bae2452fd5aeca6d2341f3047d71346d2e01"
     }
   ]
 }
