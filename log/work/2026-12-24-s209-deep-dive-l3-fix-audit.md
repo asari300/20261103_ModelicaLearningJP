@@ -43,6 +43,7 @@ S205（ソルバー L3 の 23 件）と S206（最適化 L3 の 15 件）の「�
 - 直しのあと（main d1cc1a8 の上）に実行した検査: `check_docs.py`（スライド OK、リンク 文書 829 件・相対リンク 1954 件・切れ 0 件）、`validate_repository.py` 0 エラー、`build_figures.py --check` 46 モジュール・491 ファイル・差 0・エラー 0、`build_catalog.py build`（`catalog/` の差 0）、サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`、164 ページ）と `tests/test_site_build.py` 15 件 OK。関連の試験は 75 件・64 件 OK（上の「検証」）。ノートは変えていないので marimo の検査は対象外。
 - main への 3 回のマージ（最後は fff57f2）の競合は、索引 3 ファイルの末尾の行どうしだけ（どちらも残した）。`handoff/manifest.json` は main の側のまま。
 - 未実行（CPU）: core 全体（`validate_all.py`）、マージ後の関連試験、manifest の作り直し（`handoff.py build` と `verify`）。ほかのワーカーの core の実行が約 2 時間続き、終わった後も手元の別の作業で idle が 40% に届かず（0.6〜42.6%）、60 秒おきの 15 回の確認でも条件を満たさなかった。親が CPU の空いたときに、core 全体 1 回と `handoff.py build --base "$(git rev-parse HEAD)"` → `verify` を実行する。
+- 親が実行した（2026-12-25 05 時台 JST、main fff57f2 を取り込んだ efe7d8d）: core 全体 PASS=1665 FAIL=0 SKIP=0。その前に親が `tests/test_deep_dive_bodies_s3.py` の `BEFORE` を直した（S209 の注が辞書の行の途中に入り、L3-2・L3-3・L3-4 の 3 件がコメントになって字数の検査から外れていた。注を別の行に移した）。manifest は親が統合のときに作り直す。
 - 漏洩検査（直しのあと、マージ前）: 作者メールは noreply だけ（`git log main..HEAD --format=%ae`）、差分にログイン名・メール・トークン・料金や支払いの語は 0 件。`data/deep-dive-l3-fix-audit-2026-12/` の 9 ファイルは追跡済みで、試験が読むファイルに無視されたものは無い。
 
 ## 残したこと
