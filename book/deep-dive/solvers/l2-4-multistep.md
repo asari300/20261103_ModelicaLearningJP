@@ -56,7 +56,7 @@ sum_{j=1..k} (1/j) * ∇^j y_{n+1} = h * f(t_{n+1}, y_{n+1})
 
 ![BDF3 から BDF6 の境目のうち、左半平面に入った部分の拡大](../../../data/solvers/bdf_regions_left.svg)
 
-BDF1・2 の曲線は左半平面に入らないので、A 安定です。BDF3〜6 の曲線は左半平面に食い込み、その内側は `Re z` が負でも不安定です。食い込みの深さは、BDF3 で -0.083、BDF6 で -6.075 まで増えます。A(α) の α は、BDF3 で 86.03 度、BDF4 で 73.35 度、BDF5 で 51.84 度、BDF6 で 17.84 度です。
+BDF1・2 の曲線は左半平面に入らないので、A 安定です。BDF3〜6 の曲線は左半平面に食い込み、その内側は `Re z` が負でも不安定です。食い込みの深さは、BDF3 で -0.083、BDF6 で -6.075 まで増えます。
 
 この結果は SUNDIALS の説明と合います。CVODE の手引きは、BDF の 1・2 次が A 安定、3〜5 次は A 安定でなく、不安定な領域は虚軸の近くにあり次数とともに大きくなると書きます [359]。
 
@@ -86,7 +86,7 @@ BDF1・2 の曲線は左半平面に入らないので、A 安定です。BDF3�
 | 5 | 1.7e-9 | 4.89 | 0.000599 | 1.88 |
 | 6 | 4.47e-11 | 5.88 | 0.000599 | 1.88 |
 
-正確な起動なら、観測した次数（刻みを半分にした最後の 2 回の比）は `k` に近づきます。次数を上げながら起動すると、第 1 歩の BDF1 の誤差が全体に残り、この問題（`y''(0) = -1`）では `k` によらず約 2 次です。`y' = cos t` のように `y''(0) = 0` なら、約 3 次まで戻ります。DASSL・IDA・CVODE は、次数 1 から始めて、最初の歩で刻みを倍にしながら次数を上げます [360]、[311]、[359]。刻みを変えると係数が変わるので、先頭の係数を固定する形（fixed-leading-coefficient 形）を使います [359]、[360]。この実験は固定刻みです。
+正確な起動なら、観測した次数（刻みを半分にした最後の 2 回の比）は `k` に近づきます。次数を上げながら起動すると、第 1 歩の BDF1 の誤差が全体に残り、この問題（`y''(0) = -1`）では `k` によらず約 2 次です。`y''(0) = 0` なら、第 1 歩の誤差は `y'''(0)` に移り、約 3 次に戻ります（`y' = cos t`。`k` が許す範囲で、`y'''(0)` も 0 の `y' = -y + t^3` は約 4 次）。DASSL・IDA・CVODE は、次数 1 から始めて、最初の歩で刻みを倍にしながら次数を上げます [360]、[311]、[359]。刻みを変えると係数が変わるので、先頭の係数を固定する形（fixed-leading-coefficient 形）を使います [359]、[360]。この実験は固定刻みです。
 
 ## Adams 法
 
@@ -115,7 +115,7 @@ Adams 法の安定領域は有限で、次数が上がると実軸の限界が�
 
 ## 数値例（この教材で実行したもの）
 
-表と図は、Python の標準ライブラリだけの実験の出力です（手元で実行、Python 3.14.7）。実装は [`multistep.py`](../../../src/Python/solvers/multistep.py)（係数は分数、根は Durand–Kerner 法）、結果は [`bdf_coefficients.csv`](../../../data/solvers/bdf_coefficients.csv)、[`bdf_stability.csv`](../../../data/solvers/bdf_stability.csv)、[`bdf_probe.csv`](../../../data/solvers/bdf_probe.csv)、[`bdf_orders.csv`](../../../data/solvers/bdf_orders.csv)、[`adams.csv`](../../../data/solvers/adams.csv) です。
+表と図は、Python の標準ライブラリだけの実験の出力です。実装は [`multistep.py`](../../../src/Python/solvers/multistep.py)（係数は分数、根は Durand–Kerner 法）、結果は [`bdf_coefficients.csv`](../../../data/solvers/bdf_coefficients.csv)、[`bdf_stability.csv`](../../../data/solvers/bdf_stability.csv)、[`bdf_probe.csv`](../../../data/solvers/bdf_probe.csv)、[`bdf_orders.csv`](../../../data/solvers/bdf_orders.csv)、[`adams.csv`](../../../data/solvers/adams.csv) です。
 
 ```bash
 python3 src/Python/figures/fig_solvers.py
@@ -128,7 +128,7 @@ OpenModelica・DASSL・SUNDIALS は実行していません。
 
 - 「高次の BDF ほど安定」: 次数が上がると精度は上がりますが、α は小さくなり、虚軸に近い固有値（振動する成分）は大きな刻みで不安定になりえます。
 - 「BDF は何次でも作れる」: 7 次の式は書けますが使えません（零安定でない）。
-- 「多段法は最初から次数 `k` で動く」: 最初は次数 1 から始めます。上の実験では、起動の誤差が全体の次数を約 2 に落としました。
+- 「多段法は最初から次数 `k` で動く」: 最初は次数 1 から始めます。上の実験では約 2 次に落ちました。
 
 ## もっと深く
 

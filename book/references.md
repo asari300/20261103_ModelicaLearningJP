@@ -335,7 +335,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [364] https://en.wikipedia.org/wiki/Linear_multistep_method — Linear multistep method（Wikipedia）（掘り下げ L2-4。二次情報） 〔本文、2026-12-16；S128 で取得〕
 [365] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/bdf.py — SciPy bdf.py（BDF）（掘り下げ L2-4・L2-5） 〔本文、2026-12-16；S128 で取得〕
 [366] https://reference.wolfram.com/language/tutorial/NDSolveWhenEvents.html — Wolfram: Events and Discontinuities in Differential Equations（NDSolveWhenEvents）（掘り下げ L1-7） 〔本文、2026-12-16；S128 で取得〕
-[367] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst — SUNDIALS v7.9.0 CVODE Introduction（Introduction.rst）（掘り下げ L2-5） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
+[367] https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/cvode/guide/source/Introduction.rst — SUNDIALS v7.9.0 CVODE Introduction（Introduction.rst）（掘り下げ L2-10） 〔本文、2026-12-17；S128 で取得、S136 で再取得〕
 
 ### 掘り下げ資料で足した出典（ソルバー L3-1・L3-5、S131）
 
