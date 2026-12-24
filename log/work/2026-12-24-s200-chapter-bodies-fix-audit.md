@@ -40,7 +40,7 @@ S197・S198・S199 が直した 36 件の「直した後の文」を、別の関
 - 追跡の確認: `git status --porcelain --ignored` に試験が読む無視ファイルは無い。`data/chapter-bodies-2026-12-fix-audit/` の 12 ファイルはすべて追跡済み。
 - 漏洩検査（`git diff main` の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金などの語）: 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 - yomiyasu: lint の候補 1 件（読点 1 か所を外した）、diff の意味が変わる恐れ 6 件はすべて意図した事実の訂正（run 1 回、記録を残さない指定で verify なし）。
-- CI: 【親が記入】
+- CI: S200 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
