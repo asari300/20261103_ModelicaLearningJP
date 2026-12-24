@@ -36,8 +36,8 @@
 - omc・FMU・ライブラリは動かしていない（手元の omc は 1.28.0-dev.beta.2、教材と CI は 1.27.2）。
 - yomiyasu（3.4.1）: run `20261224T203359Z-2281eb45`、verify 合致。言い回しは直していない（直した行はすべて条件・理由・版の書き方を写す訂正）。「版」を「バージョン」に替えていない。
 - 字数: 章と掘り下げのページは変えていない（演習だけ）。`test_book_shape`・`test_deep_dive_shape` は OK。
-- 最終検査（直しのあと、main は 4497c1d のまま `git merge main` は Already up to date）: `check_docs.py`（スライド OK、リンク 文書 842 件・相対リンク 1965 件・切れ 0 件）、`scripts/build_slides.py`（36 章・489 枚、`slides/` の差 0）、`scripts/build_catalog.py build`（`catalog/` の差 0）、`scripts/validate_repository.py` 0 エラー、`scripts/build_figures.py --check` 46 モジュール・491 ファイル・差 0・エラー 0、サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`、164 ページ）と `tests/test_site_build.py` 15 件 OK。ノート・図は変えていないので marimo・図の検査は対象外。
-- core 全体（`scripts/validate_all.py`、最後の直しとマージのあとに 1 回、約 21 分）: PASS=1667 FAIL=0 SKIP=0 EXPECTED_FAIL=0（新しい試験 2 件を含む）。ほかのワーカーの `validate_all.py` が終わるのを待ってから、idle 40% 以上・available 2000 MB 以上で実行した。
+- 最終検査（直しのあと、main 4497c1d の上。取り込みの後は下の core 全体）: `check_docs.py`（スライド OK、リンク 文書 842 件・相対リンク 1965 件・切れ 0 件）、`scripts/build_slides.py`（36 章・489 枚、`slides/` の差 0）、`scripts/build_catalog.py build`（`catalog/` の差 0）、`scripts/validate_repository.py` 0 エラー、`scripts/build_figures.py --check` 46 モジュール・491 ファイル・差 0・エラー 0、サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`、164 ページ）と `tests/test_site_build.py` 15 件 OK。ノート・図は変えていないので marimo・図の検査は対象外。
+- core 全体（`scripts/validate_all.py`）: main の取り込みの後（main 9e9d18f を `git merge main` で取り込んだ b378530 の上）に実行して PASS=1684 FAIL=0 SKIP=0 EXPECTED_FAIL=0、約 17 分（新しい試験 2 件を含む）。取り込みの前にも 1 回（PASS=1667 FAIL=0 SKIP=0、約 21 分）。ほかのワーカーの `validate_all.py` が終わるのを待ってから、idle 40% 以上・available 2000 MB 以上で実行した。取り込みの競合は索引 3 ファイルの末尾の行どうし（どちらも残した）と `handoff/`（main の側を取り、作り直した）。
 - CI: 【親が記入】
 
 ## 残したこと
