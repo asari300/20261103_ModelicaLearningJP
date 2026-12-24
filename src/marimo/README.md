@@ -36,7 +36,7 @@
 | [ch21_fmu_export_solver.py](ch21_fmu_export_solver.py) | [21 ModelicaからFMUを書き出す：ThermalPlantの陽Eulerと刻みの誤差](../../book/chapters/21-fmu-export.md)（ThermalPlant は FMU として CI が動かすので、ノートに `.mo` のセルは置かない（`# no-mo:`）。刻みのスライダーで陽 Euler の最大差を再計算） |
 | [ch28_controls_step.py](ch28_controls_step.py) | [28 PID・オンオフ・1 ステップ MPC：同一プラントでの比較](../../book/chapters/28-controls.md)（実行できる `.mo` が無い章。室モデルの `.mo` は 10 章） |
 | [ch32_integration_clock.py](ch32_integration_clock.py) | [32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度](../../book/chapters/32-integration.md)（実行できる `.mo` が無い章。記録した C 製熱 FMU の閉ループの再読みと PID・待ち関数の計算） |
-| [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の本物のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
+| [ch29_register_encoding.py](ch29_register_encoding.py) | [29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム](../../book/chapters/29-modbus.md)（実行できる `.mo` が無い章。Python の自作のサーバ処理をメモリ上で動かす計算で、ソケットは開かない） |
 | [ch30_priority_array.py](ch30_priority_array.py) | [30 BACnet の優先度配列：書込み・解除の順と Present_Value](../../book/chapters/30-bacnet.md)（実行できる `.mo` が無い章。`MockAnalogOutput` のメモリ上の計算で、ソケットは開かない） |
 | [ch31_dpt9_quantization.py](ch31_dpt9_quantization.py) | [31 KNX の DPT 9.001：2 バイト浮動小数の符号化と量子化誤差](../../book/chapters/31-knx.md)（実行できる `.mo` が無い章。`encode_dpt9`・`decode_dpt9` のメモリ上の計算で、ソケットは開かない） |
 | [ch33_identification.py](ch33_identification.py) | [33 検証・推定・感度・不確かさ：一室の利得と 1R1C の同定](../../book/chapters/33-validation.md)（実行できる `.mo` が無い章。合成データの推定） |
@@ -101,7 +101,7 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 | [dd_optimization_events.py](dd_optimization_events.py) | [L1-15](../../book/deep-dive/optimization/l1-15-noise-events.md)・[L3-11](../../book/deep-dive/optimization/l3-11-ad-fmi3.md) | 刻みと判定、閾値 p と差分の幅 h、勾配降下の始点、入力の数 N |
 | [_dd_optimization_extra.py](_dd_optimization_extra.py) | （部品） | 上の 7 本が共有する、呼び出しの束ね・表の行・SVG・CSV の照合 |
 
-ノートにしていないページ: L3-9（並列の実測。壁時計が機械で変わる）、L3-10（商用ツールの表）、L3-15（SciPy・Optuna などの実行。依存が要り、使い捨ての venv で動かした記録）、L1-14（強化学習の 1 万日の学習）。L3-12〜L3-14 は欠番。
+ノートにしていないページは、上の表の「対応ページ」に無い L1-8・L1-10・L1-11・L2-4・L2-6・L3-1〜L3-8（専用のノートが無い。ほかのノートが文中で触れるページはある）と、L3-9（並列の実測。壁時計が機械で変わる）、L3-10（商用ツールの表）、L3-15（SciPy・Optuna などの実行。依存が要り、使い捨ての venv で動かした記録）、L1-14（強化学習の 1 万日の学習）です。L3-12〜L3-14 は欠番。
 
 ## 開き方
 
