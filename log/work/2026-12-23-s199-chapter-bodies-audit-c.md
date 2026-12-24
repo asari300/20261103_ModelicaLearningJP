@@ -44,7 +44,7 @@
 - marimo: `src/marimo/ch25・28・29・36` の説明文だけを直した。`py_compile` は通り、`test_marimo_prose_numbers` 6 件は OK。`marimo:check`（`.venv-marimo` の marimo の実行）は手元で未実行（環境が無く、追加の依存を入れない。CI の `marimo` ジョブに回す）。
 - 漏洩検査（`git diff main` の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金などの語）: 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 - yomiyasu: lint の候補 0 件、diff の意味が変わる恐れ 16 件はすべて意図した事実の訂正と重複の削除（run 1 回、verify 合う）。
-- CI: 【親が記入】
+- CI: S199 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
