@@ -71,7 +71,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 | `providesDirectionalDerivative` | false | false | （なし。既定 false） |
 
 - Euler と CVODE の FMU は、宣言が同じです。
-- `canGetAndSetFMUstate="false"` なので、`fmi2Discard` の後に状態を戻して刻みを縮めるやり直し（4.2.2 [368]）は、この FMU ではできません。陰的な連成や可変刻みのマスターは使えません（[L3-7](l3-7-master-algorithm.md)）。C 製の FMU も `fmi2GetFMUstate`・`fmi2SetFMUstate` が `fmi2Error` を返します（`thermal.c` の 37・38 行）。
+- `canGetAndSetFMUstate="false"` なので、`fmi2Discard` の後に状態を戻して刻みを縮めるやり直し（4.2.2 [368]）は、この FMU ではできません。巻き戻す陰的な連成や可変刻みは使えません（[L3-7](l3-7-master-algorithm.md)）。C 製の FMU も `fmi2GetFMUstate`・`fmi2SetFMUstate` が `fmi2Error` を返します（`thermal.c` の 37・38 行）。
 
 FMI 3.0.2 の 4.4 は、`fixedInternalStepSize`・`providesIntermediateUpdate`・`hasEventMode` などを足し、`canInterpolateInputs` と `canRunAsynchronuously` を持ちません [370]。状態の保存は、共通の能力フラグ（2.4.2）の `canGetAndSetFMUState` です（綴りが変わりました）[176]。
 

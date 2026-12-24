@@ -1,0 +1,6 @@
+method,steps,dt_s,ops,max_error,stable_for_larger_counts
+euler,91,0.01099,5460,0.4373,yes
+rk4,67,0.01493,16080,0.1386,yes
+rk4,80,0.0125,19200,4.708e-06,
+euler,160,0.00625,9600,0.000124,
+be1,20,0.05,3120,0.0006922,

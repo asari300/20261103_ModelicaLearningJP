@@ -85,7 +85,7 @@ R2026b の表示がある文書です [402][465][466][467]。新しいモデル�
 | ode5・ode8 | 固定 | Dormand–Prince（RK5）、Dormand–Prince RK8(7)（次数は 5・8） | [407]（本文） |
 | ode14x・ode1be | 固定・陰的 | Newton 法と外挿の組。次数の記述なし | [407]（本文） |
 
-固定刻みの 6 つに誤差制御の仕組みはなく、精度は刻みで決まります [407]。Simscape の文書は、Simscape のブロックと DAE を含み R2021a 以降に作ったモデルで auto が daessc を選び、それ以前は ode23t と書きます [467]。MATLAB 本体は、ode45 を最初に試し、剛ければ ode15s を試すと助言し、ode15i を完全陰の形 f(t, y, y') = 0 用とします [403]。許容誤差の既定は、この文書群では確かめていません。
+固定刻みのソルバーに誤差制御の仕組みはなく、精度は刻みで決まります [407]。Simscape の文書は、Simscape のブロックと DAE を含み R2021a 以降に作ったモデルで auto が daessc を選び、それ以前は ode23t と書きます [467]。MATLAB 本体は、ode45 を最初に試し、剛ければ ode15s を試すと助言し、ode15i を完全陰の形 f(t, y, y') = 0 用とします [403]。許容誤差の既定は、この文書群では確かめていません。
 
 ## 公式の助言の書き方
 
@@ -102,7 +102,7 @@ R2026b の表示がある文書です [402][465][466][467]。新しいモデル�
 | 陰 Euler | MapleSim の Implicit Euler、Simulink の ode1be | [L1-3](l1-3-explicit-implicit.md)、[L2-5](l2-5-implicit-newton.md) | [464]（本文）・[407]（本文） |
 | Radau IIa | 公式と未確認の写し [460]。Modelon の Radau5ODE は名前のみ | [L2-3](l2-3-stability-regions.md)（A 安定・L 安定） | [460]（本文）・[463]（本文） |
 
-名前が同じでも、実装が同じとは文書から言えません。同じ名前のソルバーでも、許容誤差の既定は Wolfram が 10^-6、Modelon が 1e-4、MapleSim が 1e-5 と違います（OpenModelica は 1e-6、L3-1）。絶対許容誤差も、Modelon は `rtol` の 0.01 倍に公称値を掛け [463]、MapleSim は固定の 1e-5 [464] と違います。同じモデルを別のツールで比べるときは、許容誤差を明示して揃えます（この教材の助言）。Modelon の Radau5ODE・RodasODE・Dopri5 が、Modelon の公開ライブラリ Assimulo の同名の解法 [475] と同じ実装かは【未確認】です。
+名前が同じでも、実装が同じとは文書から言えません。同じ名前のソルバーでも、許容誤差の既定は Wolfram が 10^-6、Modelon が 1e-4 と違います（OpenModelica は 1e-6、L3-1。MapleSim が 1e-5 ですが、可変刻みの CK45・RKF45・Rosenbrock はこの表に出る名前ではありません）。絶対許容誤差も、Modelon は `rtol` の 0.01 倍に公称値を掛け [463]、MapleSim は固定の 1e-5 [464] と違います。同じモデルを別のツールで比べるときは、許容誤差を明示して揃えます（この教材の助言）。Modelon の Radau5ODE・RodasODE・Dopri5 が、Modelon の公開ライブラリ Assimulo の同名の解法 [475] と同じ実装かは【未確認】です。
 
 ## 公式と確かめられなかった文書（Dymosim の一覧）
 
