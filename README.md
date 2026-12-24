@@ -27,7 +27,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 | 場所 | 中身 |
 | --- | --- |
-| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization,hvac}/`（掘り下げ資料。ソルバー 35 ページと最適化 40 ページ、3 つ目の `hvac/` は計画 39 ページ、型は `deep-dive/README.md`、S123・S127・S215）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）と、3 つ目の `deep-dive/hvac/`（熱流体・設備の物理。計画 39 ページ、S215）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb` 1 本）、`marimo/`（章のノート 36 本と掘り下げ資料のノート 26 本、合わせて 62 本） |

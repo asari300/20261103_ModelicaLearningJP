@@ -238,6 +238,13 @@ class HvacPlan(unittest.TestCase):
                 self.assertEqual(r['計画'], '', r['id'])
         self.assertEqual(used, set(states), '一覧のどのページも、どの行にも引かれていない')
 
+    def test_written_helper_tells_partly_and_fully_written_rows(self):
+        states = {'L1-1': 'あり', 'L2-1': '準備中'}
+        self.assertEqual(written({'計画': 'L1-1;L2-1'}, states), (True, False))
+        self.assertEqual(written({'計画': 'L1-1'}, states), (True, True))
+        self.assertEqual(written({'計画': 'L2-1'}, states), (False, False))
+        self.assertEqual(written({'計画': ''}, states), (False, False))
+
 
 class Ledger(unittest.TestCase):
     def test_shape(self):

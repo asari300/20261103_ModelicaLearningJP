@@ -120,3 +120,4 @@
 | [S212-fix-propagation-exercises](2026-12-25-S212-fix-propagation-exercises.md) | 演習（13・25・26・28・36 章と、ソルバー・最適化の L1〜L3 の答）で S212 に直した変更行 | 言い回しは直さなかった（直した行はすべて本文の条件・理由・版の書き方を写す訂正）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S211-fix-propagation-notebooks](2026-12-25-S211-fix-propagation-notebooks.md) | S211 に直したノート 9 本・README 1 本・図解 5 本（`.src.html`）の変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正と条件の追加）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S213-curriculum-gap-audit](2026-12-25-S213-curriculum-gap-audit.md) | S213 の報告 `doc/audit/2026-12-25-curriculum-gaps.md`（新規。太字の描画 2 件と文末のコロン 1 件を直した） | 言い回しは直さなかった（候補の表は事実の列挙）。「版」を「バージョン」に替える提案は採っていない |
+| [S215-hvac-deep-dive-skeleton](2026-12-25-S215-hvac-deep-dive-skeleton.md) | S215 の入口 `book/deep-dive/hvac/index.md`（新規）と `doc/adr/0011-hvac-deep-dive-series.md`（新規）。短い主題の直後の読点と、値の太字と、続く文末を直した | 言い回しは直さなかった（表は計画の列挙）。「入口」「版」「正本」はこの教材の語として残した。run 2 回（入口・ADR 各 1）と verify は合った |
