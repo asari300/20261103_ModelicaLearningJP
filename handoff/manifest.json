@@ -1,6 +1,6 @@
 {
-  "git_base": "e836c66508f95407beb3be68312793a4f9da69ee",
-  "created_utc": "2026-12-24T22:46:05.313012+00:00",
+  "git_base": "005fe2f777f5b5b232f75a0c5644032a4bb7c00a",
+  "created_utc": "2026-12-24T23:36:58.915296+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -334,8 +334,8 @@
     },
     {
       "path": "book/chapters/05-numerics.md",
-      "size": 14738,
-      "sha256": "ec91c6adb5fa7e97e1a663715d02b62045c4c5f78c64f410e15ad76eec9441e4"
+      "size": 14703,
+      "sha256": "f124e7dd6564d6bdc03b516bb6c2fd9e0a8f644dd0d2c2d59391bc5531ab9e53"
     },
     {
       "path": "book/chapters/06-design.md",
@@ -389,8 +389,8 @@
     },
     {
       "path": "book/chapters/16-library-comparison.md",
-      "size": 13905,
-      "sha256": "a0d86e059cc8edd58fb585be936c70ed776c55c5111cb85211686469ee455054"
+      "size": 13874,
+      "sha256": "5742cf53d547285adf004cde2e823471e1e96d77db1fa8ef964019497bdb47ff"
     },
     {
       "path": "book/chapters/17-other-domains.md",
@@ -504,13 +504,13 @@
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
-      "size": 58933,
-      "sha256": "891a5bbf1a445cf05c627718bcd3303f2324963a407c73b3dcc356f671114a18"
+      "size": 59099,
+      "sha256": "242552d005fe5c7890dad251ff1f4d2c2b09d346ca91608c1905b8f45d211972"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l2.md",
-      "size": 47168,
-      "sha256": "d73d6791761566e58a452960a967b09ebded39f991c777071fbd3a20465d0f12"
+      "size": 47197,
+      "sha256": "95c0655dc6a1ad5dae6978a83937fee366da695a0c296004523acdecc69771b4"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l3.md",
@@ -609,8 +609,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l2-11-uncertain-opt.md",
-      "size": 11104,
-      "sha256": "1348beadde759bc53b972f44baf1e50a1182149d8490deba7502aa5dceb575b8"
+      "size": 11192,
+      "sha256": "055112b86461432b57da483f543c506df0bd32c0baf2bdb9a14b1eeacb4fe11f"
     },
     {
       "path": "book/deep-dive/optimization/l2-12-mixed-integer.md",
@@ -664,8 +664,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-1-omc-override-sweep.md",
-      "size": 12929,
-      "sha256": "de267b2679c7edf8d065449987a5e5ad07e54f9f2408d41e8e4469b032949083"
+      "size": 12878,
+      "sha256": "fc3b51d0a3496b82d86248480073642e649c82fafe7aed82dead502660cab8f7"
     },
     {
       "path": "book/deep-dive/optimization/l3-10-commercial-more.md",
@@ -689,8 +689,8 @@
     },
     {
       "path": "book/deep-dive/optimization/l3-3-omc-forward-sensitivity.md",
-      "size": 12651,
-      "sha256": "159f7e4b0386acd9f49481949766f5453d533d0adc3784b0050885863d80b73e"
+      "size": 12659,
+      "sha256": "1762d1225f96389e68b28a3a05a5adef5b7ccb988428da2b6db88043b49053f0"
     },
     {
       "path": "book/deep-dive/optimization/l3-4-omc-optimize.md",
@@ -819,8 +819,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l2-2-dormand-prince.md",
-      "size": 13958,
-      "sha256": "1d05ee3a95aa1c5ffb7614a5980e6940e346c10ef4bf4e60bdaa0e4ba016204c"
+      "size": 13965,
+      "sha256": "e07b73ca4a33cacaa458f991dd809d2729026f29e0c9c32d135b263ec9b913a0"
     },
     {
       "path": "book/deep-dive/solvers/l2-3-stability-regions.md",
@@ -894,8 +894,8 @@
     },
     {
       "path": "book/deep-dive/solvers/l3-5-fmu-embedded-solvers.md",
-      "size": 14517,
-      "sha256": "1da0982c1a0a1b31c1066e29587024ceab9f7d5e7b701c3179e91445d8d56419"
+      "size": 14511,
+      "sha256": "9006733712344863f0a0604a5330a9c34ed71918038d67a2f748ded5e039e2e1"
     },
     {
       "path": "book/deep-dive/solvers/l3-6-other-fmu-types.md",
@@ -939,8 +939,8 @@
     },
     {
       "path": "book/exercises/05.md",
-      "size": 6008,
-      "sha256": "e44325eba85b072878f49dbc79466397fbba497a97ea2dc7a43e280fb3c21a1f"
+      "size": 6116,
+      "sha256": "bc1593807f61670dd5fa39c14e8edb7e861533b75b37cc39c05823e17d64f2c9"
     },
     {
       "path": "book/exercises/06.md",
@@ -1309,13 +1309,13 @@
     },
     {
       "path": "book/figures/explainers/ch11-pipe-heat-transport.html",
-      "size": 60974,
-      "sha256": "941a97a562ded5213675a007b4e731e22ae40ce118fd2831c97e792f09016c3c"
+      "size": 60993,
+      "sha256": "0ed73ec50b993b9bc7d3f57caa9e0aa54d2ec2b971dc9352e60cef97ceb1c4ec"
     },
     {
       "path": "book/figures/explainers/ch11-pipe-heat-transport.src.html",
-      "size": 7292,
-      "sha256": "354e962989f23de6a761b5e217636f187e0c37bc7d536632ef701855be069bff"
+      "size": 7311,
+      "sha256": "def73a18a97f09158d98bb870b9de771c874423a6c22c249373441e8634baad1"
     },
     {
       "path": "book/figures/explainers/ch12-ibpsa-core-and-derivatives-diagram.svg",
@@ -1749,13 +1749,13 @@
     },
     {
       "path": "book/figures/explainers/ch33-identification.html",
-      "size": 62473,
-      "sha256": "7b5f73217ce104e588d22594ca4d1a604559a47141444bd78e60650c0208a3eb"
+      "size": 62507,
+      "sha256": "dfc132b2e19fa869a6981f03d73b8a6bd728d1c6cd4b283b2a2c3a5acc0fa382"
     },
     {
       "path": "book/figures/explainers/ch33-identification.src.html",
-      "size": 8018,
-      "sha256": "ff3f1bcebd8f9a2e6d79a742209c19de9a491cf90865d4b4b82194643111220a"
+      "size": 8052,
+      "sha256": "fa024ddc69ed840d15a7eea858b08bcd64209968a31cecae6c5223ae68a767f5"
     },
     {
       "path": "book/figures/explainers/ch34-ip-handling-diagram.svg",
@@ -1851,6 +1851,11 @@
       "path": "catalog/libraries.md",
       "size": 2359,
       "sha256": "d4d082e3c9dec4810978d0d1416dd04f75c3c13fbdc7ebf41cae7ae305f12839"
+    },
+    {
+      "path": "data/audit-leftovers-2026-12/mpc_j_matched.csv",
+      "size": 221,
+      "sha256": "5fe2ad72eaeebf47440f9893628c288dbbcc60189f2c031d3295dcb454fda6e5"
     },
     {
       "path": "data/basics/basics.csv",
@@ -5898,6 +5903,11 @@
       "sha256": "b6c3794778e5bc6c4b255f665fcb91763c078401574d475420fe58218b95e957"
     },
     {
+      "path": "doc/audit/2026-12-25-audit-leftovers.md",
+      "size": 14227,
+      "sha256": "51d0a7dfd79224760e94638574f40124c4ed806e88b8fd44b8033aef6e881ee7"
+    },
+    {
       "path": "doc/audit/2026-12-25-curriculum-gaps.md",
       "size": 56992,
       "sha256": "3132eb9121d91dc63bac94abb4cd72dd07e0784b4c1a09581b7e302221363493"
@@ -6054,8 +6064,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 182681,
-      "sha256": "5185c4f3ce5bd6d3d3226c5191a5eac6a3ac6f3392850879072dc3d06e7a487a"
+      "size": 183864,
+      "sha256": "1945fbfee4ae368016c31343bef793c04425bf745f26086bb01431b2ad09128d"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -6309,8 +6319,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 163537,
-      "sha256": "026b976116d8ffc25b21fca86e19e7694223f5e5c542d46d39bfc878106628c3"
+      "size": 164677,
+      "sha256": "d88002b1a81473ef4118f6eea17a87e1d926a2f21aaeb35b8e0d622590652fc1"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8378,6 +8388,16 @@
       "sha256": "ca66f5ed642939f8c7c281f45a259a6e9b9dc6d806d1e0e27e927676e45eb439"
     },
     {
+      "path": "doc/sessions/S214-audit-leftovers/slides.html",
+      "size": 3839,
+      "sha256": "ba73d936fe3f1e3a9898ec96294a1512069d316bd80ee606d56f047b03ddeb72"
+    },
+    {
+      "path": "doc/sessions/S214-audit-leftovers/\u89e3\u8aac\u66f8.md",
+      "size": 3184,
+      "sha256": "377364b861cae6694cce84301ce888f6a7966eee7eb895d01959887509e2cb87"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -8858,9 +8878,14 @@
       "sha256": "194c48c08c44274ab4b678385c13af7733fd8c67b8f029f98850d427f42fda63"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S214-audit-leftovers.md",
+      "size": 3417,
+      "sha256": "f3df95f45ff9943824e9db1fe968b7fe67529497fc5fc245b37e91b07523ffa5"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 26383,
-      "sha256": "e0748857632119b8512c487ac5457016cf37393a326a9c89175998a78d27dfa4"
+      "size": 26842,
+      "sha256": "182f8a4de77a3536acdad71e1cb0fc1d814a7c5f32089f593b05d39060e1692f"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9953,6 +9978,11 @@
       "sha256": "8826e2a28c81ec563215a3cc23a9891dc5219ecf37801fd8ad479de95f362140"
     },
     {
+      "path": "log/work/2026-12-25-s214-audit-leftovers.md",
+      "size": 6173,
+      "sha256": "685365963cebcb83d7d43f39e7bea50ad8cde0a2cb679208c53a15a6ead9965f"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -10239,8 +10269,8 @@
     },
     {
       "path": "slides/chapters/05-numerics.html",
-      "size": 23778,
-      "sha256": "004bc096e1093b9a5ee8a0b5f1acb064c71d9d81f8c6c0f5b7db44b5f2282ee2"
+      "size": 23754,
+      "sha256": "639b037092742a942fc9535194711a27a02c48dbe21d2563549982f10e1c6b6c"
     },
     {
       "path": "slides/chapters/06-design.html",
@@ -10294,8 +10324,8 @@
     },
     {
       "path": "slides/chapters/16-library-comparison.html",
-      "size": 23426,
-      "sha256": "6a124fcb7d8498a0f2d6fd7aa439321e95b84195d2f16d0bb5c52921373f7b02"
+      "size": 23395,
+      "sha256": "22188d1c294f7a7b12bff613b953cf9e1219efd12300cc9cc72fa9dffec681c9"
     },
     {
       "path": "slides/chapters/17-other-domains.html",
@@ -11138,6 +11168,11 @@
       "sha256": "0e4d0cd56064ed8b7e1846aafe42dd387645ce90e3623cc7d12f8ec66d2eb7c9"
     },
     {
+      "path": "src/Python/figures/audit_leftovers_records.py",
+      "size": 4076,
+      "sha256": "99e410582bb97c0da66d24380128a6213eb23502701a8487251b6ce6a5fa0d40"
+    },
+    {
       "path": "src/Python/figures/chapter_bodies_c_records.py",
       "size": 3769,
       "sha256": "89110fb8506462f815d351e3689bc7f89cb3e08f103fc391e4b283b5c2739dcb"
@@ -11964,8 +11999,8 @@
     },
     {
       "path": "src/marimo/ch11_pipe_heat_transport.py",
-      "size": 10545,
-      "sha256": "5af50854fb104652418b2d9866ce2530599fcf3ea4c3389ef7cf4858b4d52a1e"
+      "size": 10620,
+      "sha256": "e39cdf9a4cf97c9cfa64aea76279b1073cfffc66fbff78f2512b5b4945996eeb"
     },
     {
       "path": "src/marimo/ch12_ibpsa_core_and_derivatives.py",
@@ -11989,8 +12024,8 @@
     },
     {
       "path": "src/marimo/ch16_library_selection_matrix.py",
-      "size": 10238,
-      "sha256": "7b2f67f8a19947f5f6942688e251843d93d746c7c7f30d7046ca9897c3fc0a02"
+      "size": 10324,
+      "sha256": "420eca6177d40d2fdcc8687dcb72eb983ee0556d797704b0fc4264ab5757f412"
     },
     {
       "path": "src/marimo/ch17_domain_map.py",
@@ -12114,8 +12149,8 @@
     },
     {
       "path": "src/marimo/dd_optimization_feasible_integer.py",
-      "size": 17662,
-      "sha256": "2e8d0b1aa897b637878e9b971140210f089b61651346c36933d29e6c152d5fec"
+      "size": 17814,
+      "sha256": "2c9611b05e51aeb60805fd40318c7c0881fbab73b3641557c789f35c26421879"
     },
     {
       "path": "src/marimo/dd_optimization_identify.py",
@@ -12261,6 +12296,11 @@
       "path": "tests/test_adapter_acceptance.py",
       "size": 1910,
       "sha256": "084eea22db9dabcc083786547f917061b2d21ffdce486eb71c2c74c50eb23b68"
+    },
+    {
+      "path": "tests/test_audit_leftovers.py",
+      "size": 11953,
+      "sha256": "1502193e41023d614036ec22f7aec4568acb5cf8dc7508e84ea3c288e9d415bc"
     },
     {
       "path": "tests/test_basics.py",
@@ -12889,8 +12929,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4437,
-      "sha256": "c71878d2b95acb405d0c5ed08f059b29d96e8d308de81bfa646153a9eae5a922"
+      "size": 4468,
+      "sha256": "1d168627c9c88ccc0c57536e06f851a13a9b6a055ff06cde20cab455b2670e78"
     }
   ]
 }
