@@ -36,7 +36,7 @@
 - core 全体（`scripts/validate_all.py`）: main f6c38db の上（main は動いておらず取り込みは Already up to date）で、最後の直しのあとに 1 回実行して PASS=1715 FAIL=0 SKIP=0 EXPECTED_FAIL=0。ほかの `validate_all.py` が走っていないことを確かめてから回した。この後の変更は作業記録のこの欄と `handoff/manifest.json` だけ。
 - 差分（main...HEAD、1235 行）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払いの語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ。`data/curriculum-gaps-2026-12/` の 3 ファイルは追跡され、無視されていない。
 - yomiyasu（3.4.1）: 報告に run `20261224T222902Z-0f12c4f7`、verify 合致。lint ERROR 2 件と文末のコロン 1 件だけ直した。「版」を「バージョン」に替えていない。
-- CI: 【親が記入】
+- CI: S213 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
