@@ -8,10 +8,11 @@
 
 [HTMLスライド入口](../slides/index.html) / [過去のHostinger移行手順](../doc/setup/hostinger.md) / [用語集](glossary.md) / [参考文献](references.md)
 
-章の外にある 4 つ（章の番号・字数・スライドには入らない）:
+章の外にある 5 つ（章の番号・字数・スライドには入らない）:
 
 - [ソルバーの掘り下げ資料](deep-dive/solvers/index.md)（35 ページ。05 章の続きを、必要なページだけ降りて読む）
 - [最適化・スイープ・同定の掘り下げ資料](deep-dive/optimization/index.md)（40 ページ。28・33・36 章の続きを、調べる・合わせる・決めるの順に、必要なページだけ降りて読む）
+- [熱流体・設備の物理の掘り下げ資料](deep-dive/hvac/index.md)（計画 39 ページ。09・10・15・36 章が簡略化している所の中身を、書いたページから降りて読む。準備中のページはリンクなし）
 - ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす入口）
 - [付録 A Notebook で学ぶ](appendix/notebooks/index.md)（4 ページ。OMNotebook・Jupyter（Julia）・marimo を比べ、同じ RC を動かして記録と照合する）
 

@@ -190,7 +190,7 @@ class BuiltSite(unittest.TestCase):
         for md in found:
             self.assertEqual(plain(self.page(f'deep-dive/solvers/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         built = sorted(p.relative_to(DIST).as_posix() for p in (DIST / 'deep-dive').rglob('index.html'))
-        solvers_built = [b for b in built if '/optimization/' not in b]
+        solvers_built = [b for b in built if '/optimization/' not in b and '/hvac/' not in b]      # 最適化・熱流体の系列（S127・S215）は別に数える
         exercises = sorted((deep / 'solvers/exercises').glob('*.md'))         # 確かめる問い（S173）。入口の「確かめる問い」の表から行く
         self.assertEqual(len(solvers_built), 2 + len(found) + len(exercises), built)          # README、入口、各ページ、確かめる問い。雛形（_TEMPLATE.md）は出さない
         index_hrefs = {v for _, _, v in self.page('deep-dive/solvers/index.html').refs}
@@ -220,6 +220,21 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(plain(self.page(f'deep-dive/optimization/exercises/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         self.assertEqual(len(list((deep / 'exercises').glob('*.md'))), 3, '確かめる問いは L1・L2・L3 の 3 枚')
         self.assertIn(f'{BASE}deep-dive/optimization/', {v for _, _, v in self.page('index.html').refs}, '目次から最適化の入口へ行けない')
+
+    def test_hvac_deep_dive_entry_is_built_and_lists_only_existing_pages(self):
+        # 第 3 の系列（S215）。書いたページが 0 のうちは、入口と一覧だけ。ページが増えても同じ形で通る
+        deep = ROOT / 'book/deep-dive/hvac'
+        self.assertEqual(plain(self.page('deep-dive/hvac/index.html').h1), plain(md_h1(deep / 'index.md')))
+        found = sorted(deep.glob('l[123]-*.md'))
+        hrefs = {v for _, _, v in self.page('deep-dive/hvac/index.html').refs}
+        for md in found:
+            self.assertIn(f'{BASE}deep-dive/hvac/{md.stem}/', hrefs, f'入口に {md.name} へのリンクが無い')
+            self.assertEqual(plain(self.page(f'deep-dive/hvac/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
+        self.assertEqual(len([h for h in hrefs if h.startswith(f'{BASE}deep-dive/hvac/l')]), len(found), '入口が書いていないページへ張っている')
+        exercises = list((deep / 'exercises').glob('*.md'))
+        self.assertEqual(len(list((DIST / 'deep-dive/hvac').rglob('index.html'))), 1 + len(found) + len(exercises))
+        self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('index.html').refs}, '目次から熱流体・設備の入口へ行けない')
+        self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('deep-dive/index.html').refs}, '掘り下げの README から入口へ行けない')
 
     def test_notebook_appendix_is_built_from_markdown_and_linked_from_the_toc(self):
         appx = ROOT / 'book/appendix/notebooks'

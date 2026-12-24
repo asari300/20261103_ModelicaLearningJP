@@ -4,6 +4,8 @@
 README.md に書いたページの型: 冒頭の欄、節の並び、出典の URL と確認日、字数、出典の番号が book/references.md にあること、入口の一覧とファイルの一致。
 リンク切れは scripts/validate_repository.py が book/ 全体で見るので、ここでは入口の「準備中」にリンクが無いことだけ見る。
 """
+import csv
+import json
 import re
 import tempfile
 import unittest
@@ -173,6 +175,79 @@ class DeepDiveShape(unittest.TestCase):
         toc = (ROOT / 'book/index.md').read_text(encoding='utf-8')
         self.assertTrue('deep-dive/solvers/index.md' in toc, '目次に入口が無い')
         self.assertTrue('deep-dive/optimization/index.md' in toc, '目次に最適化の入口が無い')
+        self.assertTrue('deep-dive/hvac/index.md' in toc, '目次に熱流体・設備の物理の入口が無い')
+
+
+PLAN = ROOT / 'doc/plan/hvac-deep-dive.csv'
+HOW = {'Python', 'omc', '読むだけ'}
+
+
+def plan_rows():
+    with PLAN.open(encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+class HvacSeries(unittest.TestCase):
+    """第 3 の系列 hvac/（S215）。ページの計画（doc/plan/hvac-deep-dive.csv）が正本で、入口の一覧・書いたページのファイルと照合する。
+    書いたページが 0 のうちも、増えていく途中も、同じ試験が通る（「あり」の数と実ファイルが合えばよい）。"""
+
+    def test_the_plan_is_well_formed(self):
+        rows = plan_rows()
+        labels = [r['ページ'] for r in rows]
+        self.assertEqual(len(rows), 39)
+        self.assertEqual(len(labels), len(set(labels)))
+        for level, count in ((1, 9), (2, 18), (3, 12)):
+            self.assertEqual([l for l in labels if l.startswith(f'L{level}-')], [f'L{level}-{n}' for n in range(1, count + 1)])
+        for r in rows:
+            self.assertTrue(r['題'] and r['内容'] and r['前提'], r['ページ'])
+            self.assertTrue(set(r['確かめ方'].split('・')) <= HOW, r['ページ'])
+            if r['ファイル']:
+                m = PAGE.match(r['ファイル'])
+                self.assertTrue(m, r['ページ'])
+                self.assertEqual(f'L{m.group(1)}-{m.group(2)}', r['ページ'])
+                self.assertTrue(r['持ち分'], f'{r["ページ"]}: ファイル名を固定したページは持ち分がある')
+            else:
+                self.assertEqual(r['持ち分'], '', r['ページ'])
+
+    def test_the_plan_pages_add_up_to_the_audit_candidates(self):
+        # 監査の候補 A01〜A17 のページ数と合う。A01 だけ +1（B04 の、湿り空気に要る部分を L3 の 1 ページにした。ADR-0011）
+        want = {}
+        with (ROOT / 'data/curriculum-gaps-2026-12/candidates.csv').open(encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if r['系列'] == 'A':
+                    want[r['id']] = int(r['ページ数'])
+        want['A01'] += 1
+        got = {}
+        for r in plan_rows():
+            got[r['候補']] = got.get(r['候補'], 0) + 1
+        self.assertEqual(got, want)
+
+    def test_the_first_batch_has_three_disjoint_shares(self):
+        shares = {}
+        for r in plan_rows():
+            if r['持ち分']:
+                shares.setdefault(r['持ち分'], []).append(r['ページ'])
+        self.assertEqual(shares, {'psychro': ['L1-1', 'L1-2', 'L2-1', 'L3-1'], 'hx': ['L1-3', 'L2-2'], 'pumpfan': ['L1-4', 'L2-3', 'L3-2']})
+
+    def test_index_matches_the_plan_and_the_files(self):
+        self.assertEqual(index_errors(topic='hvac', expected=39), [])
+        text = (DEEP / 'hvac/index.md').read_text(encoding='utf-8')
+        rows = re.findall(r'^\| (L[123]-\d+) \| (.*?) \|.*\|\s*(あり|準備中)\s*\|$', text, re.M)
+        self.assertEqual([r[0] for r in rows], [r['ページ'] for r in plan_rows()], '入口の一覧の順序が計画と違う')
+        for (label, cell, _), plan in zip(rows, plan_rows()):
+            self.assertEqual(re.sub(r'^\[(.*)\]\(.*\)$', r'\1', cell), plan['題'], label)
+        written = {p.name for p in pages(topic='hvac')}
+        self.assertEqual(sum(r[2] == 'あり' for r in rows), len(written))
+
+    def test_written_pages_are_named_in_the_plan_and_have_their_experiment_test(self):
+        by_name = {r['ファイル']: r for r in plan_rows() if r['ファイル']}
+        groups = json.loads((ROOT / 'tests/validation_groups.json').read_text(encoding='utf-8'))['core']
+        for path in pages(topic='hvac'):
+            self.assertIn(path.name, by_name, f'{path.name}: doc/plan/hvac-deep-dive.csv の「ファイル」の列に名前を書く')
+            share = by_name[path.name]['持ち分']
+            self.assertTrue((ROOT / f'src/Python/hvac/{share}.py').is_file(), f'{path.name}: src/Python/hvac/{share}.py が無い')
+            self.assertTrue((ROOT / f'tests/test_hvac_{share}.py').is_file(), f'{path.name}: tests/test_hvac_{share}.py が無い')
+            self.assertIn(f'test_hvac_{share}.py', groups, f'{path.name}: tests/validation_groups.json に登録する')
 
 
 class Detection(unittest.TestCase):

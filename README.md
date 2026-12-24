@@ -12,6 +12,7 @@
 
 - [日本語36章の目次](book/index.md)（章の外の入口も、ここから読める）
 - 章の外: [ソルバーの掘り下げ資料](book/deep-dive/solvers/index.md)（35ページ）・[最適化・スイープ・同定の掘り下げ資料](book/deep-dive/optimization/index.md)（40ページ）・[インストール無しで動かす入口](book/start/browser.md)・[付録 A Notebook で学ぶ](book/appendix/notebooks/index.md)（4ページ）。型は [掘り下げ資料とは](book/deep-dive/README.md)
+- 掘り下げ資料の 3 つ目: [熱流体・設備の物理の掘り下げ資料](book/deep-dive/hvac/index.md)（計画 39 ページ。書いた分は入口の一覧の「状態」。S215 の骨格、[ADR-0011](doc/adr/0011-hvac-deep-dive-series.md)）
 - 確かめる問い（解答つき）: ソルバーの掘り下げ資料の [L1](book/deep-dive/solvers/exercises/l1.md)・[L2](book/deep-dive/solvers/exercises/l2.md)・[L3](book/deep-dive/solvers/exercises/l3.md)。最適化・スイープ・同定の資料にも同じ形の問い: [L1](book/deep-dive/optimization/exercises/l1.md)・[L2](book/deep-dive/optimization/exercises/l2.md)・[L3](book/deep-dive/optimization/exercises/l3.md)
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
@@ -26,7 +27,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 | 場所 | 中身 |
 | --- | --- |
-| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization,hvac}/`（掘り下げ資料。ソルバー 35 ページと最適化 40 ページ、3 つ目の `hvac/` は計画 39 ページ、型は `deep-dive/README.md`、S123・S127・S215）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb` 1 本）、`marimo/`（章のノート 36 本と掘り下げ資料のノート 26 本、合わせて 62 本） |

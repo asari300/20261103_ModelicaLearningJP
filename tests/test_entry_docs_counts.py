@@ -24,6 +24,7 @@ def actual():
     jobs = re.findall(r'^  ([a-z][a-z0-9-]*):\n', read('.github/workflows/ci.yml').split('\njobs:\n', 1)[1], re.M)
     dd_sol, dd_opt = count('src/marimo/dd_solver_*.py'), count('src/marimo/dd_optimization_*.py')
     sol, opt = 'book/deep-dive/solvers', 'book/deep-dive/optimization'
+    plan = [l.split(',')[0] for l in read('doc/plan/hvac-deep-dive.csv').splitlines()[1:] if l]    # 熱流体・設備の物理の資料の計画（S215）。書いたページの数ではなく、計画の行数
     slides = sum(len(re.findall(r'<section class="slide"', p.read_text(encoding='utf-8'))) for p in (ROOT / 'slides/chapters').glob('*.html'))
     return {
         'jobs': len(jobs), 'slides': slides,
@@ -33,6 +34,7 @@ def actual():
         'ch_nb': count('src/marimo/ch[0-9][0-9]_*.py'), 'dd': dd_sol + dd_opt, 'dd_sol': dd_sol, 'dd_opt': dd_opt,
         'nb': count('src/marimo/ch[0-9][0-9]_*.py') + dd_sol + dd_opt, 'helpers': count('src/marimo/_*.py'),
         'chapters': count('book/chapters/*.md'),
+        'hvac_plan': len(plan), 'hvac1': sum(x.startswith('L1-') for x in plan), 'hvac2': sum(x.startswith('L2-') for x in plan), 'hvac3': sum(x.startswith('L3-') for x in plan),
         'ipynb': count('src/Jupyter/*.ipynb'), 'onb': count('src/OMNotebook/*.onb'),
         'browser_tests': len(re.findall(r'^    def test_', read('tests/browser_ui.py'), re.M)),
     }
@@ -90,6 +92,13 @@ CHECKS = [
     ('book/index.md', r'掘り下げ資料のノートは (\d+) 本', ['dd']),
     ('book/deep-dive/README.md', r'ソルバー (\d+)、最適化 (\d+) です', ['sol', 'opt']),
     ('site/README.md', r'ソルバー (\d+) ページ、最適化 (\d+) ページ', ['sol', 'opt']),
+    ('README.md', r'hvac/index\.md\)（計画 (\d+) ページ', ['hvac_plan']),
+    ('book/index.md', r'hvac/index\.md\)（計画 (\d+) ページ', ['hvac_plan']),
+    ('book/deep-dive/README.md', r'(\d+) ページを計画し', ['hvac_plan']),
+    ('book/deep-dive/hvac/index.md', r'全部で (\d+) ページを計画', ['hvac_plan']),
+    ('book/deep-dive/hvac/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['hvac1']),
+    ('book/deep-dive/hvac/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['hvac2']),
+    ('book/deep-dive/hvac/index.md', r'### L3 [^（\n]*（(\d+) ページ', ['hvac3']),
     ('book/deep-dive/solvers/index.md', r'(\d+) ページがそろっています', ['sol']),
     ('book/deep-dive/solvers/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['sol1']),
     ('book/deep-dive/solvers/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['sol2']),
@@ -129,6 +138,8 @@ class EntryDocsCountsTest(unittest.TestCase):
         self.assertEqual(real['nb'], real['ch_nb'] + real['dd'])
         self.assertEqual(real['sol'], real['sol1'] + real['sol2'] + real['sol3'])
         self.assertEqual(real['opt'], real['opt1'] + real['opt2'] + real['opt3'])
+        self.assertEqual(real['hvac_plan'], real['hvac1'] + real['hvac2'] + real['hvac3'])
+        self.assertGreaterEqual(real['hvac_plan'], 39)
 
     def test_the_check_fails_on_the_stale_numbers_it_was_written_for(self):
         real = {'jobs': 15, 'sol': 35, 'opt': 40, 'nb': 62}
