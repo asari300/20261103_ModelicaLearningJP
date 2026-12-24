@@ -163,7 +163,7 @@ L3-12〜L3-14 は欠番です。並行して書いた 2 つの作業が番号を
 
 | ページ | 題 | 内容 | 状態 |
 | --- | --- | --- | --- |
-| L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（従属・`final`・`Evaluate`・配列の大きさ）、[L1-1](l1-1-sweep-and-doe.md) の格子の再現、1 回の時間 | あり |
+| L3-1 | [OpenModelica の `-override` 掃引](l3-1-omc-override-sweep.md) | `-override` と `-overrideFile`、変えられない指定（変えられるパラメータに従属するもの・`final`・`Evaluate`・配列の大きさ）、[L1-1](l1-1-sweep-and-doe.md) の格子の再現、1 回の時間 | あり |
 | L3-2 | [FMI の能力フラグと最適化](l3-2-fmi-flags.md) | 方向微分・随伴微分・FMU 状態・`fixed` と `tunable`・1 プロセス 1 回、omc と C 製 FMU の宣言と呼び出しの結果、動かなかった呼び出し | あり |
 | L3-3 | [OpenModelica の前進感度](l3-3-omc-forward-sensitivity.md) | `--calculateSensitivities`・IDA・`$Sensitivities`、33 章の閉形式と差分との比較、動かなかった組み合わせ | あり |
 | L3-4 | [OpenModelica の動的最適化](l3-4-omc-optimize.md) | `-g=Optimica`・`optimize`・同梱の Ipopt、手引きの形で目的が効かなかった結果と、注釈の形の自作の解との一致 | あり |

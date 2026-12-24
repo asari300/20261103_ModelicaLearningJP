@@ -38,7 +38,7 @@ GitHub の API（読み取りだけ）で、各リポジトリの状態を取り
 | OMOptim | archive 済み | 2026-12-07 | なし |
 | OpenModelica-doc | archive 済み | 2019-06-17 | なし |
 
-最後の push の日付と release の有無は、事実の列挙です。OMOptim は、archive 済みで、最後の push が 2026-12-07 です。OMSysIdent は archive ではなく、最後の push が 2021-10-14 で、release がありません。OpenModelica-doc（旧い手引きの元）は archive 済みで、最後の push が 2019-06-17 です。このため、旧い手引きの URL（OpenModelica-doc の元）は出典に使いませんでした。
+最後の push の日付と release の有無は、事実の列挙です。OMOptim は、archive 済みで、最後の push が 2026-12-07 です。OMSysIdent は archive ではなく、最後の push が 2021-10-14 で、release がありません。OpenModelica-doc（旧い手引きの元）は archive 済みで、最後の push が 2019-06-17 です。このため、このページの出典には、旧い手引きの URL（OpenModelica-doc の元）を使いませんでした（[L3-3](l3-3-omc-forward-sensitivity.md) は、注記の有無を比べるために引いています）。
 
 ## 手元の omc 1.27.2 の配布物
 

@@ -74,7 +74,7 @@ Wolfram 言語の関数で、System Modeler のモデルを扱います。専用
 | --- | --- | --- |
 | [L1-1](l1-1-sweep-and-doe.md) 格子の掃引 | Dymola の `sweepParameter` 系、Modelon Impact のパラメータ掃引、`sdo.sample` の exhaustive、`SystemModelParametricSimulate` | どれも全組合せで、点の数は積で増える |
 | [L1-1](l1-1-sweep-and-doe.md) ラテン超方格 | `sdo.sample` の `lhs` | ほかの 3 つの文書に記述なし |
-| [L1-2](l1-2-sensitivity.md)・[L2-3](l2-3-adjoint.md) 感度 | `perturbParameters`、`SystemModelSimulateSensitivity`（CVODES）、Sensitivity Analyzer | 摂動は差分、CVODES は前進感度。Morris・Sobol に当たる名前は読んだ文書にない |
+| [L1-2](l1-2-sensitivity.md)・[L2-3](l2-3-adjoint.md) 感度 | `perturbParameters`、`SystemModelSimulateSensitivity`（CVODES）、Sensitivity Analyzer | `perturbParameters` が差分かは読んだ文書にない。CVODES は前進感度。Morris・Sobol に当たる名前は読んだ文書にない |
 | [L1-3](l1-3-identification.md)・[L2-1](l2-1-least-squares-qr-svd.md) 同定 | `calibrate`（正則化つき最小二乗）、`lsqnonlin`、`FindFit`、Modelon の Calibration | `calibrate` の脚注は [L2-1](l2-1-least-squares-qr-svd.md) のティホノフ正則化と同じ系統。Modelon は Nelder–Mead 法 |
 | [L1-4](l1-4-search-methods.md) Nelder–Mead 法 | `fminsearch`、導関数を使わない較正、`NMinimize` の `NelderMead` | 停止基準は読んでいない |
 | [L1-5](l1-5-gradient-methods.md) 差分の勾配 | `fmincon` の数値の摂動 | 刻みが eps の 3 乗根という型は、[L1-2](l1-2-sensitivity.md) の中心差分の目安と同じ |
