@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S208 掘り下げ L2 の直し 48 件の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S208 掘り下げ L2 の直し 48 件の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S208 · 2026-12-24 · 保守</span>
+  <h1>掘り下げ L2 の直し 48 件の独立の監査</h1>
+  <p class="lead">S203 と S204 の直しを、別の種・別の格子・別の右辺で確かめた</p>
+  <div class="big">直しの誤り <b>0 件</b>、条件の書き方 <b>8 件</b>、コードの直し <b>1 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>48 件の直しを 5 つに分類（支えられている 30、書き方が足りない 8、確かめられなかった 10）</li>
+    <li>別の 10 種以上、1 歩ずつの探索、別の右辺、別の許容誤差で再計算</li>
+    <li>S205 が報告だけにした <code>cosim.stability_limit</code> の取りこぼしを、先に落ちる試験で直した</li>
+    <li>字数 4000 以内。削ったのは同じページに残る重複だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>場所</th><th>内容</th></tr>
+    <tr><td>cosim</td><td>幅の狭い不安定域を飛ばした（比 5.9 で 8.07 でなく 3.66、比 50 で限界あり 17.37）</td></tr>
+    <tr><td>L2-5</td><td>5 桁小さいのは歩数の候補が 1.25 倍刻みのため。1 歩ずつなら 4.5e-4</td></tr>
+    <tr><td>L2-10</td><td>一直線でないのはこの右辺の性質。右辺を 1 にすると単調</td></tr>
+    <tr><td>L2-12</td><td>効果の範囲は atol = rtol × 1e-3 のとき。緩めると 158 倍</td></tr>
+    <tr><td>最適化 L2-7</td><td>9.6e-07 と 17 倍の元は別の実行</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="直しを読む、別の方法で再計算、試験で再現、直す、写しを照合する流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">直しを読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の方法で再計算</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・写す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_l2_fix_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">48</span><span class="l">確かめた直し</span></div>
+    <div class="kpi"><span class="n">10</span><span class="l">直した指摘</span></div>
+    <div class="kpi"><span class="n">17</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>確かめられなかった 10 件は記録を読んだだけ（再計算は未実施）</li>
+    <li>L2-2 の位置の効果に尺度の変化が混じること（字数に空きがなく未記載）</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
