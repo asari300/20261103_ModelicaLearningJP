@@ -39,8 +39,9 @@
 - 字数: 05 章 5932 → 5931、16 章 4518 → 4514、L2-11 3312 → 3345、L3-1 4000 → 3997、L3-3 3998 → 3989、L3-5 3999 → 3997、L2-2 3998 → 3990。
 - omc・FMU・ライブラリは動かしていない（手元の omc は 1.28.0-dev.beta.2、教材と CI は 1.27.2）。
 - yomiyasu（3.4.1）: run `20261224T223221Z-ffc5ad04`、verify 合致。読点 3 件を外した。「版」を「バージョン」に替えていない。
-- core 全体（`scripts/validate_all.py`）: PASS=1726 FAIL=0 SKIP=0 EXPECTED_FAIL=0、約 12.5 分（Ran 1726 tests in 751.9s）。main の取り込みは「Already up to date」（main は f6c38db のまま）。ほかのワーカーの `validate_all.py` が終わるのを待ってから、idle 40% 以上・available 2000 MB 以上を確かめて 1 回だけ回した。
-- 漏洩検査（`git diff main..HEAD` の追加行 667 行）: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払いの語、すべて 0 件。`git log main..HEAD --format=%ae` は noreply だけ。`git status --porcelain --ignored` の無視されたものは `__pycache__`・`.venv`・`node_modules`・`site/dist`・`.yomiyasu/` だけ。
+- core 全体（`scripts/validate_all.py`）: main に S213 が入ったので、`git merge main`（87c5f35。衝突 5 か所、5 つのうち 4 つは両側を残し、manifest は main のものを取って作り直した）のあとに回し直した。マージ後の 1 回: PASS=1744 FAIL=0 SKIP=0 EXPECTED_FAIL=0（Ran 1744 tests in 1733.7s、約 29 分）。マージ前に 1 回: PASS=1726 FAIL=0 SKIP=0（約 12.5 分）。どちらもほかのワーカーの `validate_all.py` が終わるのを待ち、idle 40% 以上・available 2000 MB 以上を確かめて 1 回ずつ回した。
+- マージ後の再生成: `build_slides.py`（36 章・489 枚、差分 0）、`build_catalog.py build`（差分 0）、`validate_repository.py`（0 件）、`build_figures.py --check`（差分 0）、`check_docs.py`（リンク 文書 883 件 / 相対リンク 2001 件 / 切れ 0 件）。
+- 漏洩検査（マージ後の `git diff main..HEAD` の追加行 717 行）: ログイン名・ホスト名・ホームの絶対パス・メール・トークン・料金や支払いに当たる語は、すべて 0 件。`git log main..HEAD --format=%ae` は noreply だけ。`git status --porcelain --ignored` の無視されたものは `__pycache__`・`.venv`・`node_modules`・`site/dist`・`.yomiyasu/` だけ。
 - manifest: `scripts/handoff.py build --base "$(git rev-parse HEAD)"` と `verify`（最後のコミット）。
 - CI: 【親が記入】
 
