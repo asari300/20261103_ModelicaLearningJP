@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S214 監査が残した不一致の再確認 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S214 監査が残した不一致の再確認">
+
+<section class="slide" id="S01">
+  <span class="tag">S214 · 2026-12-25 · 保守</span>
+  <h1>監査が残した不一致を、もう一度読む</h1>
+  <p class="lead">担当の外・字数・判断待ちで残った 11 項目を、1 件ずつ現在の本文で確かめた</p>
+  <div class="big">直した <b>8 項目</b>、記録だけ <b>1 項目</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やり方</h1>
+  <ul>
+    <li>現在の文を読み、記録で正しい側を決める</li>
+    <li>先に落ちる試験を書く</li>
+    <li>最小の直しを入れる。新しい主題は足さない</li>
+    <li>上限の章・ページは 1 字も増やさない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>場所</th><th>内容</th></tr>
+    <tr><td>05 章</td><td>単純な和は上限の見積もり。実際の最大は dt/(2e)</td></tr>
+    <tr><td>16 章</td><td>VCLib は CI に無く、手元の読み込みは失敗した</td></tr>
+    <tr><td>L2-11</td><td>N ごとの中央値は表の列に無い</td></tr>
+    <tr><td>L3-5</td><td>可変刻みが使えないのは巻き戻しを要する場合</td></tr>
+    <tr><td>L2-2</td><td>試行 10 は見積もり 8.1 倍、尺度 2.0 倍</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="現在の本文を読む、記録で決める、先に落ちる試験、最小の直しの流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">現在の本文を読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">記録で決める</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">先に落ちる試験</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">最小の直し</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>cd tests; ../.venv/bin/python -m unittest test_audit_leftovers</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">29</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">直す前に落ちた件数</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">上限の章で増やした字数</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L1-14 の本文に J をそろえた MPC の数値を入れるか（既定: 入れない）</li>
+    <li>1.27.2 の omc での再現は【未確認】のまま</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

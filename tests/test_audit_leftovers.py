@@ -100,7 +100,7 @@ class Item3L211(T):
     def test_parenthesis_points_to_what_is_not_measured(self):
         line = line_with(read(self.PAGE), '基準を守る率や最悪の費用は')
         self.gone(line, '（この表では測っていません）')
-        self.need(line, 'N ごとの中央値は、この表の列に無く測っていません', '43 % は上限 4.5 kW の 1 点の値')
+        self.need(line, 'N ごとの中央値はこの表の列に無く測っていません', '43 % は上限 4.5 kW の 1 点の値')
 
     def test_exercise_answer_follows(self):
         text = read(DD / 'optimization/exercises/l2.md')
@@ -121,7 +121,7 @@ class Item4L113(T):
         q = text.split('### 問 L1-13-1（手計算）')[1].split('### 問 L1-13-2')[0]
         a = text.split('### 答 L1-13-1')[1].split('### 答 L1-13-2')[0]
         self.need(q, '近似式 `d ≈ 2(1 - r1)` で')
-        self.need(a, '近似式では', '37 点の実際の `d` は、本文のとおり近似式の値より小さく')
+        self.need(a, '近似式では', '37 点の実際の `d` は本文のとおり近似式の値より小さく')
 
 
 class Item5S211(T):
