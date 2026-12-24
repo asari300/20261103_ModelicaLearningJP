@@ -84,7 +84,9 @@ class WorkByTarget(T):
 
     def test_page_states_the_condition(self):
         body = page('l1-4-order-accuracy')
-        self.need('目標を 0.1 V に緩めると、評価回数は Euler 20・Heun 20・RK4 40', body)
+        # S207: 20・20・40 は刻みの上限 0.5 s の影響。歩数を自由に選ぶと 0.1 V は 12・12・12、逆転は 0.3 V（6・8・12）から
+        self.need('評価回数は Euler 6・Heun 8・RK4 12', body)
+        self.need('表の 0.1 V の 20・20・40 は、刻みの上限が 0.5 s のためです', body)
         self.gone('滑らかな解を、決まった精度で求める問題では、段数が増えても', body)
 
 
@@ -124,7 +126,8 @@ class Tolerance(T):
         self.assertTrue(float(scan[1e-12]['rel_over_rtol']) > 50)
         self.assertTrue(4 < float(scan[1e-15]['rel_over_rtol']) < 7)
         body = page('l1-6-step-control')
-        self.need('1e-9 は 0.0278、1e-15 は `rtol` の 5.4 倍', body)
+        # S207: 「終わりの y より小さければ rtol に近づく」は不十分（1e-12 は 89 倍）。ページは rtol × 終わりの y 以下と直した
+        self.need('1e-9 は 0.0278、1e-12 は 89 倍、1e-15 は 5.4 倍', body)
         self.gone('`atol` を `y` の大きさより小さくすると誤差は `rtol` の程度に戻り', body)
 
     def test_rtol_only_does_not_ask_for_unboundedly_small_steps_for_a_decaying_exponential(self):
@@ -340,7 +343,8 @@ class BeyondOde(T):
 
     def test_delay_max_does_not_set_the_step_limit(self):
         body = page('l1-11-beyond-ode')
-        self.need('刻みの上限を決めるのは最小の遅延で、`delayMax` ではありません', body)
+        # S207: 仕様の原文を読んでいない主張だったので、【未確認】に弱めた（本文 77 行の [782] の記述は残る）
+        self.need('刻みの上限と `delayMax` の関係は【未確認】', body)
         self.gone('履歴の保存量と刻みの上限に効きます', body)
 
     def test_backward_euler_error_is_set_by_the_ten_time_steps(self):
