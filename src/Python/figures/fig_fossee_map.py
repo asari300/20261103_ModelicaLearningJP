@@ -116,7 +116,7 @@ RESOURCES = (
     ('journal', 'Journal Publications', '37', 2, '件', '本文を取得', '17'),
     ('conference', 'Conference Proceedings', '37', 5, '件', '本文を取得', '-'),
     ('fellowship', 'Fellowship/Internship Report', '37', 14, '件', '本文を取得', '-'),
-    ('spoken', 'Spoken Tutorial (OpenModelica)', '303', 14, '本', '要旨のみ', '03・04・19'),
+    ('spoken', 'Spoken Tutorial (OpenModelica)', '303', 14, '本', '要旨のみ', '03・04'),
 )
 YEARS = (2017, 2018, 2019, 2020, 2021)
 MIX_M1, MIX_M2, MIX_W1, MIX_W2 = 1.0, 3.0, 0.2, 0.4   # kg/s, kg/s, -, -
