@@ -1,0 +1,8 @@
+model,omc,start_minus_0_5,states,initialized,y_at_0,message
+O0,v1.28.0-dev.beta.2+cmake,0,1,yes,0.5,
+O9,v1.28.0-dev.beta.2+cmake,1e-9,1,yes,0.5,
+O6,v1.28.0-dev.beta.2+cmake,1e-6,1,yes,0.5,start mismatch of 1e-6 tolerated silently
+O4,v1.28.0-dev.beta.2+cmake,1e-4,1,no,,The initialization problem is inconsistent due to the following equation: 0 != 0.0001 = $START.y - y
+O2,v1.28.0-dev.beta.2+cmake,1e-2,1,no,,The initialization problem is inconsistent due to the following equation: 0 != 0.01 = $START.y - y
+T2,v1.28.0-dev.beta.2+cmake,consistent,2,yes,0,
+T2bad,v1.28.0-dev.beta.2+cmake,contradicting,2,no,,The initialization problem is inconsistent due to the following equation: 0 != -1 = $START.x1 - x1

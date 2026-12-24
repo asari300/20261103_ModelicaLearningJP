@@ -175,7 +175,7 @@ class L1_4(T):
             self.assertGreater(implied, 100 * grad)
         para = line_with(page('l1-4-search-methods'), '拡大するため')
         self.assertNotIn('（表の最右列）', para)
-        self.assertIn('2 桁以上小さい', para)
+        self.assertIn('約 2 桁小さい', para)                                         # S207: tol 1e-9 の行では 87 倍で、「2 桁以上」は言い過ぎ
 
     def test_switch_is_named(self):
         self.assertIn('暖房の切り替え', page('l1-4-search-methods'))
@@ -330,11 +330,11 @@ class L1_13(T):
         r = {x['lag_s']: x for x in rows('l1_13_flag_boundaries.csv')}['300']
         self.assertAlmostEqual(float(r['r1_gt_0.33']), 0.533, places=2)
         self.assertAlmostEqual(float(r['dw_lt_1.5']), 0.847, places=2)
-        self.assertAlmostEqual(float(r['r1_gt_0.25']), 0.743, places=2)             # d < 1.5 is r1 > 0.25 (d = 2 (1 - r1))
+        self.assertAlmostEqual(float(r['r1_gt_0.25']), 0.743, places=2)             # 0.743 は r1 > 0.25 の割合（事実）。S207: ただし d < 1.5 に当たる境界は r1 > 0.21（d は 2(1 - r1) より約 0.07 小さい）で、0.25 ではない
         self.assertAlmostEqual(float(r['dw_lt_1.34']), 0.637, places=2)
         para = line_with(page('l1-13-validate-fit'), '85 %')
         self.assertIn('境界', para)
-        self.assertIn('74 %', para)
+        self.assertIn('0.21', para)                                                  # S207: d < 1.5 にあたる r1 の境界は 0.25 でなく 0.21（d は 2(1 - r1) より約 0.07 小さい）。74 % は境界が合っていない値
 
 
 class L1_14(T):
