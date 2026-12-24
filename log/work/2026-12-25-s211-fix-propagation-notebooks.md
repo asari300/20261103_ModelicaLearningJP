@@ -30,7 +30,7 @@
 
 ## 検証
 
-- `tests/test_fix_propagation_notebooks.py`: 13 項目。直す前に 3 項目、README の追加分で 2 項目が失敗し、直したあと OK。`tests.test_entry_docs_counts` も OK（16 項目の併走で 0.1 秒）。
+- `tests/test_fix_propagation_notebooks.py`: 13 項目。直す前に 3 項目、README の追加分で 2 項目が失敗し、直したあと OK。`tests.test_entry_docs_counts` も OK。
 - `marimo check` 9 本: 0 件。スクリプト実行 9 本: 終了コード 0（`.venv-marimo` は S207 の worktree のものを借りた。新しくは作っていない）。
 - `scripts/marimo_browser_check.py --skip-label omc`（9 本）: 部品 28、変化を確かめた 26、押さなかった 2、不具合 0。
 - `sh scripts/explainers.sh build`: 36 本を作り直し、変わったのは 5 本。`explainers:check`: 終了コード 0（変えた 5 本は描画の検査も問題なし。変えていない 6 本は負荷で screenshot が 30 秒を超え、描画の検査だけが skipped）。
@@ -38,7 +38,7 @@
 - `build_slides.py`: 36 章・489 枚、差分なし。`build_catalog.py build`: カタログの差分なし。`validate_repository.py`: 0 件。`build_figures.py --check`: 46 モジュール・491 ファイル、差 0。
 - `check_docs.py`: スライド OK、リンク 文書 843 件 / 相対リンク 1965 件 / 切れ 0 件（親の連絡の前の数。最後に取り直す）。
 - 手元の omc は 1.28.0-dev.beta.2（教材と CI は 1.27.2）。この監査では omc を呼んでいない。
-- core 全体: 【後で書く】
+- core 全体（`validate_all.py`）: 1 回目（main の 9e9d18f を入れたあと）は PASS 1694・FAIL 1・SKIP 0（1160 秒）。失敗は `test_marimo_prose_numbers` が `dd_solver_order.py` の「20 回」をページ・CSV・ALLOW のどれにも見つけられなかったもの。文を「RK4 は Euler の 2 倍の評価回数で逆になる」に直し、`marimo check`・スクリプト実行・ブラウザの検査を `dd_solver_order.py` だけ取り直した（不具合 0）。2 回目: 【下に書く】
 - CI: 【親が記入】
 
 ## 残したこと

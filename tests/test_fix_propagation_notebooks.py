@@ -16,7 +16,7 @@
 - ch25 図解（Excalidraw）: H < 2/lam は Jacobi 型で部分が陽 Euler のときの限界（Gauss-Seidel 型は比で動く）
 - dd_solver_cosim: 部品が Euler の連成の限界 2 は Jacobi 型（Gauss-Seidel 型は比 1 で 4、比 4 で 6.25、比 10 で約 2.5）
 - dd_solver_init: 整合でない z0 の誤差は h·(z0 - z) で、刻みには 1 次でしか縮まない（ずれが「そのまま残る」のではない）
-- dd_solver_order: 高次が総費用で得なのは目標が厳しいとき（0.1 V・刻みの上限 0.5 s では RK4 40 回、Euler 20 回）
+- dd_solver_order: 高次が総費用で得なのは目標が厳しいとき（0.1 V・刻みの上限 0.5 s では RK4 は Euler の 2 倍（40 回対 20 回））
 - dd_solver_clock: ティックを積分器が着く点とする仕様は、連続時間の方程式をクロックの領域で解くとき
 - src/marimo/README.md: 「ノートにしていないページ」が 4 ページだけを挙げていた（表の「対応ページ」に無い実在のページは 17。入口 book/deep-dive/optimization/index.md が先に直った）。
   ch29 の「Python の本物のサーバ処理」は「自作」（章 29 の直し）
