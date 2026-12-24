@@ -46,7 +46,7 @@ h2 { letter-spacing: 0; }
       <thead><tr><th>モデル</th><th>C と R の数</th></tr></thead>
       <tbody>
         <tr><td>10 章の 1R1C（C = 1e6 J/K、G = 100 W/K）</td><td>C 1、R 1（R = 0.01 K/W）。tau = R*C = 10000 s</td></tr>
-        <tr><td><code>OneElement</code>（nExt = 3）</td><td>外壁の C 3、R 4（<code>RExt</code> 3 と <code>RExtRem</code>）、窓の R 1。状態は壁の蓄熱だけで 3、時定数は最大 3</td></tr>
+        <tr><td><code>OneElement</code>（nExt = 3）</td><td>外壁の C 3、R 4（<code>RExt</code> 3 と <code>RExtRem</code>）、窓の R 1。状態は壁の蓄熱で 3、空気の容量を足すと 4 で、時定数は最大 4</td></tr>
       </tbody>
     </table></div>
     <p>室内空気の容量が状態に入るかは、宣言からは確かめていない【未確認】。1 年の実行では空気の収支も成り立ち、容量は効いていた。AixLib のパラメータの値で決めた計算は、していない。</p>

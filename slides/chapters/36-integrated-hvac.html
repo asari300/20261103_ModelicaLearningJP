@@ -171,8 +171,8 @@
 <li>R = 3.0 では MPC が 38.21 kWh・14.10 K h で、ヒステリシス（39.00・17.50）を両方で下回る。PID は電力量が最小（37.32）で逸脱が最大。</li>
 <li><code>parameter_sweep.py</code> は MPC だけを R = 1、2、3 で動かし、48.000・47.855・38.212 kWh を出す（上の表と同じ値）。R が負なら <code>ValueError</code> で、失敗の行を CSV に残す。</li>
 </ul>
-<p><img src="../../data/capstone-sweep/tradeoff.svg" alt="R = 2 から 6 K/kW までの電力量と逸脱。R を大きくすると 3 方式とも左下へ動き、R が 2.5 以上では MPC の逸脱が最小になる" /></p>
-<p>横軸は 24 h の電力量（kWh）、縦軸は逸脱（K h）。各曲線は 1 方式の R = 2、2.5、3、4、5、6 の 6 点を結ぶ。R を大きくする（断熱を良くする）と電力量も逸脱も下がり、トレードオフは同じ R の 3 方式の間にある。区分は Python の計算（手元で実行）。</p>
+<p><img src="../../data/capstone-sweep/tradeoff.svg" alt="R = 2 から 6 K/kW までの電力量と逸脱。R を大きくすると電力量は 3 方式とも下がり、R が 2.5 以上では MPC の逸脱が最小になる" /></p>
+<p>横軸は 24 h の電力量（kWh）、縦軸は逸脱（K h）。各曲線は 1 方式の R = 2、2.5、3、4、5、6 の 6 点を結ぶ。R を大きくする（断熱を良くする）と電力量は 3 方式とも下がる。逸脱もヒステリシスの R = 5 から 6（9.04 → 9.13）を除いて下がる。区分は Python の計算（手元で実行）。</p>
 </section><section class="slide" id="slide-8" aria-label="数値例 5: 目的関数 J に数値を入れる"><h2>数値例 5: 目的関数 J に数値を入れる</h2><p><code>J = p×E + λ×S2</code>。p は価格（円/kWh）、λ は 2 乗の逸脱の重み（円/(K² h)）。刻みごとの和に dt を掛け、時間の次元（h）を入れた。p = 30 円/kWh は例として与えた値で、料金ではない。R = 2 の値（円）。</p>
 <table>
 <thead>
@@ -243,7 +243,7 @@ python3 src/Python/figures/fig_capstone_sweep.py
 </section><section class="slide" id="slide-12" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/hvac/hvac_temperature.svg" alt="3 方式の 24 時間の室温。赤が PID、青がヒステリシス、緑が 1 ステップ MPC" /></p>
 <p>横軸は 0〜24 h、縦軸は 15〜35 °C（1 K が 10 px）。3 本とも 19 °C から 6.5 h まで下がる（最低 15.84〜15.92 °C）。これは数値例 2 の容量不足で、制御の差ではない。内部発熱が増え外気が上がる昼に回復し、17〜18 h に最高（PID 20.21、MPC 20.87、ヒステリシス 20.99 °C）になる。ヒステリシスは 21.5 °C に届かず、止まらない。夕方からまた下がり、24 h には 17.7〜18.0 °C。縦軸の範囲が広く、3 本の差は小さく見える。</p>
 <p><img src="../../data/thermal-native/thermal_closed_loop.svg" alt="熱 FMU と PID の 3600 s の室温。291.15 K から上がり、293.05 K 付近で平らになる" /></p>
-<p>横軸は 0〜3600 s、縦軸は K（目盛りは無く、1 K が 5 px）。始点 291.15 K から指数的に上がり、終点 293.051902 K で平らになる。平らになるのは、100 W の上限で目標 295.15 K に届かないため。区分は 2 枚とも記録した結果の表示で、今回の FMU の実行ではない。</p>
+<p>横軸は 0〜3600 s、縦軸は K（目盛りは無く、1 K が 5 px）。始点 291.15 K から指数的に上がって平らになる（終点は数値例 6）。区分は 2 枚とも記録した結果の表示で、今回の FMU の実行ではない。</p>
 </section><section class="slide" id="slide-13" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>残差が 0 なので、モデルは正しいとする: 残差は離散式の内部の整合だけを見る。確認: 暖房を 0 にして、室温が外気と内部発熱の釣り合い（<code>Tout + R*Qint</code>）へ向かうかを見る。</li>
 <li>電力量だけで方式を選ぶ: PID は 46.57 kWh で最小だが、逸脱が最大。確認: <code>hvac_summary.csv</code> の 2 列。</li>
@@ -258,7 +258,7 @@ python3 src/Python/figures/fig_capstone_sweep.py
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch36-capstone-sweep.html">ch36-capstone-sweep.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch36_capstone_sweep.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-17" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>室の離散熱収支は 3 項（損失・内部発熱・暖房）の和で、残差は式の内部の整合を見るだけ。PID は 46.57 kWh・68.30 K h、最大残差は約 5.3e-15 kWh。</li>
-<li>R を 2〜6 K/kW で大きくすると電力量も逸脱も下がる。R が小さく容量が足りない条件では、方式の差がほぼ消える。方式の順位は λ で変わる。</li>
+<li>R を 2〜6 K/kW で大きくすると電力量は下がり、逸脱もヒステリシスの 5〜6 を除いて下がる。R が小さく容量が足りない条件では、方式の差がほぼ消える。方式の順位は λ で変わる。</li>
 <li>熱 FMU の閉ループは 100 W の上限で目標に届かない。この章の結果は合成と記録の再読みで、外部の試験の成功ではない。</li>
 </ul>
 <p>本編はここまで。次は <a href="32-integration.html">32 FMU・制御・通信の分離：シミュレーション時刻と壁時計、信号の鮮度</a> で、同じ閉ループを FMU・制御・通信の側から読み直す。</p>
