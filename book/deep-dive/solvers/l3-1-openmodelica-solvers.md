@@ -69,7 +69,7 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 - RC の `dassl` の 2.719e-06 は、CI の記録（2.7e-6、S012）と一致します。
 - `cvode` の歩数は出力の区間数に追随し（下の表）、`dassl` は不変です。`cvode_solver.c` は区間ごとに `CVodeSetStopTime` で終点を決めて呼ぶので、1 区間に 1 歩以上かかると読めます [371]。DDASSL は `INFO(4)` が 0 なら出力点を越えて積分し補間すると書きます [311]。`dassl.c` は INFO(3) を 1 にして 1 歩ごとに戻します[362]。
 - Stiff2 の `euler` は、刻み 0.01 s が安定の限界 2/1000 s を超えて、`b` が nan になりました。実行体は、それでも「The simulation finished successfully」と表示します。5000 区間（刻み 0.001 s）では安定ですが、最大誤差は 0.3682 です。
-- RoomControl は、差の主因が切替の位置です。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大誤差が 0.9992 K です。`euler` の 99212 歩は数え方の重複です。実際の積分は 757 回（500 区間と状態イベント 257 回）で、統計が状態イベントのたびに累計をもう一度足していました（表、[932]、[933]）。
+- RoomControl は、差の主因が切替の位置と読めます。`gbode` の 1.555e-05 は `dassl` の 0.0122 より約 3 桁小さく、`euler` は切替が 128 回で最大誤差が 0.9992 K です。`euler` の 99212 歩は数え方の重複です。実際の積分は 757 回（500 区間と状態イベント 257 回）で、統計が状態イベントのたびに累計をもう一度足していました（表、[932]、[933]）。
 
 出力の区間数を替えたときの歩数と最大誤差（50・500・5000 区間）:
 
@@ -158,7 +158,7 @@ RC と Stiff2 は、表の許容誤差を 100 分の 1 ずつ下げると、歩�
 | RoomControl・ida | `-noRootFinding` | 歩数 3533、f 評価 3849、最大誤差 0.03754 |  |
 | RoomControl・gbode | `-gbm=rungekutta -gbctrl=const` | 歩数 755、f 評価 3775、最大誤差 1.527e-05 |  |
 
-- `-jacobian` は `dassl` と `ida` だけに効きます。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では数えた f の回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回です（差の 56 は 28 回 × 2 状態で、数え方の違い）。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
+- `-jacobian` を渡したのは `dassl` だけです。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では数えた f の回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回です（差の 56 は 28 回 × 2 状態、数え方の違いと読めます）。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
 - `-noRootFinding` は、DASSL・IDA の内部の根探索を止めます。RoomControl は、歩数が 2021 から 3277 に増え、最大誤差が 0.0122 から 0.03754 になりました。
 - この教材の 1.27.2 の実行では、`-cvodeLinearMultistepMethod=CV_ADAMS` で選ばれた方法が BDF、`CV_BDF` で Adams-Moulton でした（`-lv=LOG_SOLVER` の印字で確認）。v1.27.2 の `cvode_solver.c` の 363・367 行の `strcmp` の条件と、読みが合います [371]。`-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` では、警告が BDF と固定点反復の組を挙げ、歩数が 581 から 6760 になりました。手引きは既定を BDF と Newton 反復とします [323]。1.28.0-dev.beta.2 では旗が指定どおりでした。
 - `-ls` と `-nls` は、手引き [310] の列挙だけを見ました（未実行）。
@@ -179,7 +179,7 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![dassl・cvode・gbode の Stiff2 での許容誤差と f 評価回数の関係](../../../data/solver-om/tolerance_work_precision.svg)
 
-縦軸は最大誤差、横軸は f の評価回数（log10）です。図で同じ誤差を比べると、評価回数は `dassl` が最少、`gbode` が 1.1〜2.1 倍、`cvode` が 1.8〜3.4 倍です。
+縦軸は最大誤差、横軸は f の評価回数（log10）です。図で誤差 1e-5〜1e-8 を比べると評価回数は `dassl` が最少、`gbode` が 1.1〜2.1 倍、`cvode` が 1.8〜3.4 倍です。
 
 ## よくある誤り
 

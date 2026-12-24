@@ -1,0 +1,9 @@
+scheme,communication_steps,max_error_small_part_first,max_error_large_part_first,ratio_large_over_small
+gs-hold,4,0.39304,0.43429,1.105
+gs-hold,8,0.20217,0.21253,1.051
+gs-hold,16,0.10244,0.10503,1.025
+gs-hold,32,0.051553,0.052201,1.013
+gs-linear,4,0.17885,0.19762,1.105
+gs-linear,8,0.051718,0.054369,1.051
+gs-linear,16,0.013921,0.014274,1.025
+gs-linear,32,0.0036123,0.0036577,1.013
