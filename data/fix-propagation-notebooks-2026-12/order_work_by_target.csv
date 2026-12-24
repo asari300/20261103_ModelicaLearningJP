@@ -1,0 +1,5 @@
+target_V,euler,heun,rk4,rk4_cheapest
+0.1,20,20,40,no
+0.03,40,20,40,no
+0.01,160,40,40,yes
+0.001,1280,160,40,yes

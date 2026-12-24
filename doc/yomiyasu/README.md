@@ -118,3 +118,4 @@
 | [S209-deep-dive-l3-fix-audit](2026-12-24-S209-deep-dive-l3-fix-audit.md) | `book/deep-dive/` の solvers L3-1・L3-4・L3-7・L3-10 と optimization L3-9 で S209 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・範囲の追加・断定の弱め）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S210-entry-pages-audit](2026-12-24-S210-entry-pages-audit.md) | 用語集・目次・掘り下げの入口・付録 A で S210 に直した変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正・条件の追加・版の日付つきの書き直し）。run 1 回、verify 合う。「版」を「バージョン」に替える提案は採っていない |
 | [S212-fix-propagation-exercises](2026-12-25-S212-fix-propagation-exercises.md) | 演習（13・25・26・28・36 章と、ソルバー・最適化の L1〜L3 の答）で S212 に直した変更行 | 言い回しは直さなかった（直した行はすべて本文の条件・理由・版の書き方を写す訂正）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S211-fix-propagation-notebooks](2026-12-25-S211-fix-propagation-notebooks.md) | S211 に直したノート 9 本・README 1 本・図解 5 本（`.src.html`）の変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正と条件の追加）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
