@@ -1,6 +1,6 @@
 {
-  "git_base": "65a9f3fd01e0b8aee0a2db9ad5a749b76d454aa8",
-  "created_utc": "2026-12-24T21:58:13.654813+00:00",
+  "git_base": "e836c66508f95407beb3be68312793a4f9da69ee",
+  "created_utc": "2026-12-24T22:46:05.313012+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -2201,6 +2201,21 @@
       "path": "data/cosim-step/cosim_factor.svg",
       "size": 7035,
       "sha256": "dedfa75738d748e3aec8a0ce01946f413ae0fe160df287e495f4fc459504b67d"
+    },
+    {
+      "path": "data/curriculum-gaps-2026-12/candidates.csv",
+      "size": 4899,
+      "sha256": "96d590dac54715233558c7884dd1796012d3e6d2457601bda1d5f0a11425c19f"
+    },
+    {
+      "path": "data/curriculum-gaps-2026-12/coverage.csv",
+      "size": 21131,
+      "sha256": "6975cee7723bb2c3fa1de742e5cffe7de175df0a0a27e265790aa68913557f0d"
+    },
+    {
+      "path": "data/curriculum-gaps-2026-12/feasibility.csv",
+      "size": 2872,
+      "sha256": "c7713ae9f99ff35d8d0bc8b2ae47ce2fcf6d4afe1448cae90d27b96480817416"
     },
     {
       "path": "data/deep-dive-bodies-2026-12-o1/l1_10_degree_seeds.csv",
@@ -5883,6 +5898,11 @@
       "sha256": "b6c3794778e5bc6c4b255f665fcb91763c078401574d475420fe58218b95e957"
     },
     {
+      "path": "doc/audit/2026-12-25-curriculum-gaps.md",
+      "size": 56992,
+      "sha256": "3132eb9121d91dc63bac94abb4cd72dd07e0784b4c1a09581b7e302221363493"
+    },
+    {
       "path": "doc/audit/2026-12-25-fix-propagation-exercises.md",
       "size": 15258,
       "sha256": "817da64f777dd7be787512608f187fdb3c0270260c7b55f2ee2e35b327c1df65"
@@ -6034,8 +6054,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 182253,
-      "sha256": "57d8d98dc88c12c68e127d09f034848c3bdeb2c2e2327887c4f98863dc7117f9"
+      "size": 182681,
+      "sha256": "5185c4f3ce5bd6d3d3226c5191a5eac6a3ac6f3392850879072dc3d06e7a487a"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -6253,6 +6273,11 @@
       "sha256": "334733821af0b24f5289d6c89f357f8b631d900b6c7192da5d6cbcaee270e043"
     },
     {
+      "path": "doc/research/sources-curriculum-gaps-2026-12-25.json",
+      "size": 7750,
+      "sha256": "eda47a75bc9083571cc37babb1f8bd5765534ac2ed5063390ff2151906ac9af6"
+    },
+    {
       "path": "doc/research/sources-integration.json",
       "size": 5865,
       "sha256": "a6af4dc404bc3af28ba18269127bae3debdf534a7f47f46a5975cc2d7301faf3"
@@ -6284,8 +6309,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 162666,
-      "sha256": "a0fb5215ac1d93f8913b5e92cbf9762d47257849d7e2c5c83e6f267ae065a5d4"
+      "size": 163537,
+      "sha256": "026b976116d8ffc25b21fca86e19e7694223f5e5c542d46d39bfc878106628c3"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8343,6 +8368,16 @@
       "sha256": "5c084bb327b057e22bf651f6319ba22d428149fe61d92798b548f69fe49a6e9b"
     },
     {
+      "path": "doc/sessions/S213-curriculum-gap-audit/slides.html",
+      "size": 4137,
+      "sha256": "3bfbe5297e160e1cbff83c747fbbe4dee8faacbdfcf29b62ddbc49d79adf3d1d"
+    },
+    {
+      "path": "doc/sessions/S213-curriculum-gap-audit/\u89e3\u8aac\u66f8.md",
+      "size": 3405,
+      "sha256": "ca66f5ed642939f8c7c281f45a259a6e9b9dc6d806d1e0e27e927676e45eb439"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -8818,9 +8853,14 @@
       "sha256": "02d2f512576eea11f4e2e666879a07eb15a501ea6e6b4fb92e2b630422890236"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S213-curriculum-gap-audit.md",
+      "size": 2418,
+      "sha256": "194c48c08c44274ab4b678385c13af7733fd8c67b8f029f98850d427f42fda63"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 26029,
-      "sha256": "9e9cce411a37039851a710e7bda7de498e779e5714f6aea8753528eb2af20996"
+      "size": 26383,
+      "sha256": "e0748857632119b8512c487ac5457016cf37393a326a9c89175998a78d27dfa4"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -9906,6 +9946,11 @@
       "path": "log/work/2026-12-25-s212-fix-propagation-exercises.md",
       "size": 6332,
       "sha256": "7464fdfbb1d3eb276a63848feefe2f150aae2b4857a70ef2995e96cbaa1dc349"
+    },
+    {
+      "path": "log/work/2026-12-25-s213-curriculum-gap-audit.md",
+      "size": 4096,
+      "sha256": "8826e2a28c81ec563215a3cc23a9891dc5219ecf37801fd8ad479de95f362140"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -12358,6 +12403,11 @@
       "sha256": "9c87b3a12c0be0e07dba0a5cc5ea774cfe7a725e9d5226039c12ab66967c206a"
     },
     {
+      "path": "tests/test_curriculum_gaps.py",
+      "size": 12598,
+      "sha256": "7edbdaeeb042e8faeb1071c64e2069f131d099daca5d265bc5b9563c378794ee"
+    },
+    {
       "path": "tests/test_deep_dive_bodies_o1.py",
       "size": 20829,
       "sha256": "40341a9d9701d1ba54784f34c89c1289bc6a073159e3eaae0972dee4394a4963"
@@ -12839,8 +12889,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4406,
-      "sha256": "d52de6eb0bfb82da8b3526d2f5f5a50c03aeab897238a9312596b5e725027416"
+      "size": 4437,
+      "sha256": "c71878d2b95acb405d0c5ed08f059b29d96e8d308de81bfa646153a9eae5a922"
     }
   ]
 }

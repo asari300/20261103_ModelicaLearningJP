@@ -119,3 +119,4 @@
 | [S210-entry-pages-audit](2026-12-24-S210-entry-pages-audit.md) | 用語集・目次・掘り下げの入口・付録 A で S210 に直した変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正・条件の追加・版の日付つきの書き直し）。run 1 回、verify 合う。「版」を「バージョン」に替える提案は採っていない |
 | [S212-fix-propagation-exercises](2026-12-25-S212-fix-propagation-exercises.md) | 演習（13・25・26・28・36 章と、ソルバー・最適化の L1〜L3 の答）で S212 に直した変更行 | 言い回しは直さなかった（直した行はすべて本文の条件・理由・版の書き方を写す訂正）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S211-fix-propagation-notebooks](2026-12-25-S211-fix-propagation-notebooks.md) | S211 に直したノート 9 本・README 1 本・図解 5 本（`.src.html`）の変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正と条件の追加）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S213-curriculum-gap-audit](2026-12-25-S213-curriculum-gap-audit.md) | S213 の報告 `doc/audit/2026-12-25-curriculum-gaps.md`（新規。太字の描画 2 件と文末のコロン 1 件を直した） | 言い回しは直さなかった（候補の表は事実の列挙）。「版」を「バージョン」に替える提案は採っていない |
