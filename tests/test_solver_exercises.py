@@ -241,7 +241,9 @@ def _():
 
 @check('L1-10-2')
 def _():
-    return [ck.adaptive_run(None, kp=1.0)['steps'], ck.adaptive_run(1.0, kp=1.0)['steps'], ck.radius(1.0, kp=1.0)]
+    # S207: 答に、20 s・rtol 1e-6 の条件と、40 s で逆転する数（連続 232、Ts = 1 s は 284）を足した
+    return [ck.adaptive_run(None, kp=1.0)['steps'], ck.adaptive_run(1.0, kp=1.0)['steps'], ck.radius(1.0, kp=1.0),
+            ck.E3_END, ck.E3_RTOL, 40.0, ck.adaptive_run(None, t_end=40.0)['steps'], ck.adaptive_run(1.0, t_end=40.0)['steps']]
 
 
 _REF = []
