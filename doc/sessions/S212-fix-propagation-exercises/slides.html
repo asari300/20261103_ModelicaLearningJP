@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S212 本文の直しの演習への写し漏れの監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S212 本文の直しの演習への写し漏れの監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S212 · 2026-12-25 · 保守</span>
+  <h1>本文の直しは、演習に写っていたか</h1>
+  <p class="lead">2026-12-23・24 の約 190 件の直しを、演習 42 ファイルの問い・ヒント・解答に当てた</p>
+  <div class="big">写し漏れ <b>13 件</b>を試験で再現して直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>見た 4 つの型</h1>
+  <ul>
+    <li>(a) 直す前の言い方・条件の無い一般化・古い版の書き方が残る</li>
+    <li>(b) 問いの前提が、直した本文と食い違う</li>
+    <li>(c) 解答の理由が、本文の今の理由と合わない</li>
+    <li>(d) 節・表への参照が別の内容を指す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な指摘</h1>
+  <table>
+    <tr><th>演習</th><th>内容</th></tr>
+    <tr><td>13 章</td><td>壁だけで時定数は最大 3 → 空気の容量を足すと 4（13 章）</td></tr>
+    <tr><td>25 章</td><td>陽 Euler の限界 2/lam は Jacobi 型だけ</td></tr>
+    <tr><td>28 章</td><td>半幅 0.015 K は上限。実測は外気 5 °C で半分</td></tr>
+    <tr><td>36 章</td><td>0.098 K 低い原因は、条件つき積分が出力を止めたこと</td></tr>
+    <tr><td>最適化 L2-3</td><td>連続の随伴のずれは、節点の組で 1 乗にも 0 にもなる</td></tr>
+    <tr><td>最適化 L3-2</td><td>方向微分が失敗するのは関数が未実装のため。ヤコビアンの有無は言えない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="本文の差、演習を読む、先に落ちる試験、最小の直しの流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">本文の差を読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">演習 42 本に当てる</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">先に落ちる試験</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">最小の直し</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>cd tests; ../.venv/bin/python -m unittest test_fix_propagation_exercises</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">直した写し漏れ</span></div>
+    <div class="kpi"><span class="n">33</span><span class="l">直す前に落ちたサブテスト</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">再現できなかった項目</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>最適化 L2-11 の本文の括弧「この表では測っていません」の指す先は持ち主が決める</li>
+    <li>最適化 L1-13-1 の <code>d ≈ 2(1 − r1)</code> は問いの前提のまま。本文は約 0.07 の差を書く</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
