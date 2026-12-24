@@ -39,7 +39,7 @@
 - `check_docs.py`: スライド OK、リンク 文書 843 件 / 相対リンク 1965 件 / 切れ 0 件（親の連絡の前の数。最後に取り直す）。
 - 手元の omc は 1.28.0-dev.beta.2（教材と CI は 1.27.2）。この監査では omc を呼んでいない。
 - core 全体（`validate_all.py`）: 1 回目（main の 9e9d18f を入れたあと）は PASS 1694・FAIL 1・SKIP 0（1160 秒）。失敗は `test_marimo_prose_numbers` が `dd_solver_order.py` の「20 回」をページ・CSV・ALLOW のどれにも見つけられなかったもの。文を「RK4 は Euler の 2 倍の評価回数で逆になる」に直し、`marimo check`・スクリプト実行・ブラウザの検査を `dd_solver_order.py` だけ取り直した（不具合 0）。2 回目（直した後、最後のコミットの前）: PASS 1695・FAIL 0・SKIP 0（1028 秒）。site:build と test_site_build は OK（rc 0）
-- CI: 【親が記入】
+- CI: S211 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
