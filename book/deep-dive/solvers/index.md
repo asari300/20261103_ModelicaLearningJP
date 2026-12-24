@@ -32,7 +32,7 @@
 | Dymola・Wolfram・Modelon・MapleSim・Simulink は、どんなソルバーを挙げているか（公式の公開文書だけ。未実行） | [L3-2](l3-2-other-tools.md) |
 | SUNDIALS・SciPy・Julia・Fortran のコードは、いまのツールのどこにあるか | [L3-3](l3-3-libraries.md) |
 | ME の FMU では誰が積分し、イベントを探すか。SE とは | [L3-6](l3-6-other-fmu-types.md) |
-| FMU をつなぐ側は何をするか。連成の刻みを大きくすると、なぜ発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
+| FMU をつなぐ側は何をするか。連成の刻みを大きくすると、どんな条件で発散するか。状態を戻せない FMU でできないこと | [L3-7](l3-7-master-algorithm.md) |
 | CFD・構造・回路・建物のエネルギー計算で、「ソルバー」は何を指すか。OpenFOAM の `ddtSchemes` と `solvers` | [L3-8](l3-8-solver-in-other-cae.md) |
 | ソルバーの許容誤差や刻みは、最適化の勾配に何をするか。感度（前進・随伴）はソルバーのどこで出るか。FMU の能力フラグは最適化に何を許すか | [最適化の資料](../optimization/index.md)（[L1-4 数値雑音](../optimization/l1-4-search-methods.md)、[L2-3 前進感度と随伴法](../optimization/l2-3-adjoint.md)、[L3-3 OpenModelica の前進感度](../optimization/l3-3-omc-forward-sensitivity.md)、[L3-2 FMI の能力フラグ](../optimization/l3-2-fmi-flags.md)） |
 | 自分のモデルの式を、ほかの道具の積分器に解かせるには。preCICE はソルバーを貸すか。借りた積分器でイベントを見落とすのはなぜか | [L3-9](l3-9-borrowing-solvers.md) |
