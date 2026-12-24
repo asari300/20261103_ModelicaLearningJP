@@ -24,7 +24,7 @@
 ## やったこと
 
 - 監査報告 `doc/audit/2026-12-23-chapter-bodies-a.md`。
-- 記録 `data/chapter-bodies-2026-12-a/`（omc の 1 回の実行: `principles.mo`・`principles.mos`・`principles.log`、来歴 `provenance.md`）。
+- 記録 `data/chapter-bodies-2026-12-a/`（omc の 1 回の実行: `principles.mo`・`principles.mos`・`principles.txt`、来歴 `provenance.md`）。
 - 試験 `tests/test_chapter_bodies_a.py`（30 件。`tests/validation_groups.json` の core に登録）。
 - 章 10 本（01・03・04・05・06・08・09・10・11・12）、`book/glossary.md`、`src/marimo/ch03_declaration_equation_count.py`、`slides/chapters/` の対応する 10 枚。
 - セッション文書、本記録、索引の行（`doc/sessions/README.md`、`doc/plan/rebuild.md`、`doc/yomiyasu/README.md`）、yomiyasu の記録。
