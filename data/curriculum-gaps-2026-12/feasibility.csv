@@ -1,0 +1,14 @@
+id,内容,対象の候補,ライブラリと版,omc の版,区分,結果と備考
+F01,配列・for 方程式・record の配列・enumeration・関数の呼び出しを 1 つにまとめた自作の 3 室モデル（Lang.Rooms）,B01,Modelica 4.1.0（自作モデルのみ）,1.28.0-dev.beta.2,実行した,y = twice(T) が 2×T と一致（T3 = 275.79 K、y3 = 551.58）。CI の 1.27.2 では未実行
+F02,Modelica.Media.Examples.MoistAir（湿り空気の物性の例）,A01・B04,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,初期化・積分とも成功。値は照合していない
+F03,Modelica.Fluid.Examples.PumpingSystem,A03,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,成功（初期化で警告 1 件）。値は照合していない
+F04,Modelica.Fluid.Examples.HeatingSystem,A04,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,初期化はホモトピー 3 歩で成功。値は照合していない
+F05,Modelica.Fluid.Examples.IncompressibleFluidNetwork,A04,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,成功。値は照合していない
+F06,Modelica.StateGraph.Examples.FirstExample,B05,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,成功。値は照合していない
+F07,MSL の R134a（R134a_ph）で理想サイクル。蒸発 0 ℃・凝縮 40 ℃、圧縮は等エントロピー（自作 Cyc）,A06・B04,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,h1 = 398.60 kJ/kg、h2s = 422.55、h3 = 256.41。暖房 COP 6.94、冷房 COP 5.94（カルノー暖房 313.15/40 = 7.83 より小さい）。表の値との照合はしていない
+F08,linearize(Modelica.Blocks.Examples.PID_Controller),B08,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,実行した,線形化モデルを書き出して成功（初期化はホモトピー 3 歩）。行列の値は照合していない
+F09,Buildings.Fluid.HeatExchangers.Examples.DryCoilEffectivenessNTUMassFlow,A02,Buildings 12.1.2,1.28.0-dev.beta.2,実行した,成功。CI の buildings ジョブは別の版（v12.1.0）を使う。値は照合していない
+F10,Buildings.Fluid.Movers.Examples.PumpsParallel,A03,Buildings 12.1.2,1.28.0-dev.beta.2,実行した,成功。値は照合していない
+F11,Buildings.Fluid.Storage.Examples.Stratified,A08,Buildings 12.1.2,1.28.0-dev.beta.2,実行した,成功。値は照合していない
+F12,Buildings.BoundaryConditions.WeatherData.Examples.ReaderTMY3（1 日）,A12,Buildings 12.1.2,1.28.0-dev.beta.2,実行した,成功（ライブラリ同梱の気象ファイル）。値は照合していない
+F13,Modelica.Fluid.Examples.HeatExchanger を simulate,A02,Modelica 4.1.0+maint.om,1.28.0-dev.beta.2,試し方の誤り,これはモデルでなくパッケージで、ビルドが失敗した（Cannot instantiate ... due to class specialization package）。中のモデル名で試し直していない

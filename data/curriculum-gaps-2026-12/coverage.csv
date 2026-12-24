@@ -1,0 +1,112 @@
+id,分野,主題,状態,深さ,場所,錨の語,探した語,本文に無い語,候補
+L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;Real T[;各要素,配列式;多次元配列;size(,B01
+L02,言語,for 方程式・for ループ（繰り返しの式）,無,,,,for 方程式;for ループ;繰り返し方程式,for 方程式;for ループ;繰り返し方程式,B01
+L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01
+L04,言語,record（値の束・パラメータの束ね・データ用の record）,浅,名前だけ,book/chapters/03-language.md:22,この章では使わない,,,B01
+L05,言語,enumeration（列挙型）と型 type の定義,無,,,,enumeration;列挙型;型の別名の定義,enumeration;列挙型;型の別名の定義,B01
+L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,浅,when だけ実行した例,book/chapters/03-language.md:74,`when`,,,B05
+L07,言語,noEvent・smooth・不連続の滑らかな置き換え,浅,名前と 1 段落,book/deep-dive/solvers/l1-7-dae-events.md:116,noEvent,,,B05
+L08,言語,条件付き宣言・if 方程式,浅,名前だけ,book/deep-dive/optimization/l3-1-omc-override-sweep.md:32,if 方程式,,,B01
+L09,言語,inner / outer（環境の共有）,浅,使い方の 1 行,book/chapters/09-fluid-media.md:47,inner Modelica.Fluid.System,,,B02
+L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05
+L11,言語,annotation（experiment・Icon・Dialog・choices）,浅,experiment と uses の説明だけ,book/chapters/03-language.md:53,annotation(...),,,B03
+L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03
+L13,言語,単位 unit と SI 型（式の単位の確認）,有,説明と実行（各章の単位の確認）,book/chapters/03-language.md:52,SI.HeatCapacity,,,-
+L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=;単位の検査,displayUnit;quantity=;単位の検査,B03
+L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09
+L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02
+L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,説明と実行（06 章）,book/chapters/06-design.md:31,constrainedby,,,-
+L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,浅,一定物性の水 1 種だけ,book/chapters/09-fluid-media.md:47,ConstantPropertyLiquidWater,,,B04
+L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,浅,StaticPipe と境界だけ,book/chapters/09-fluid-media.md:51,StaticPipe,,,A03
+L20,言語,CombiTimeTable・CSV と外部データの読み込み,無,,,,CombiTimeTable;CombiTable;readRealMatrix;ExternData,CombiTimeTable;CombiTable;readRealMatrix,B09
+L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-
+L22,言語,未知数と方程式の数え方（checkModel・釣り合った model）,有,説明・実行・演習（03 章）,book/chapters/03-language.md:93,checkModel,,,-
+L23,言語,構造的特異・過剰決定・不足決定の診断と直し方,浅,Rumoca の文脈で 1 回,book/deep-dive/solvers/l3-4-rumoca-solvers.md:90,構造的に特異,,,B06
+L24,言語,診断のフラグ（-d=・-lv=・警告の読み方）,浅,FMI・初期化の文脈の限定,book/deep-dive/optimization/l3-2-fmi-flags.md:29,-d=,,,B06
+L25,言語,Modelica モデルの回帰試験（ModelicaTest・参照結果との比較）,無,,,,ModelicaTest;compareVars;回帰試験;BuildingsPy,ModelicaTest;compareVars;回帰試験,B07
+L26,言語,linearize・状態空間・伝達関数（omc の線形化）,無,,,,linearize;状態空間;TransferFunction;ModelicaLinearSystems,linearize;状態空間;TransferFunction,B08
+L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,浅,入手先の 1 文だけ,book/chapters/02-environment.md:102,OMEdit,,,B10
+L28,言語,OMPython・.mos による自動化,有,実行した例（最適化の資料・付録）,book/deep-dive/optimization/l3-1-omc-override-sweep.md:68,OMPython,,,-
+L29,言語,uses・ライブラリの版の読み方,有,説明と実行（11・12 章）,book/chapters/11-buildings.md:52,package.mo の uses,,,-
+L30,言語,conversion・package.order・命名規則・Style Guide（ライブラリを書く側の規約）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10
+L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-
+L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-
+L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10
+P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,無,,,,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,湿り空気;絶対湿度;相対湿度,A01
+P02,物理,顕熱と潜熱・除湿・加湿・結露,浅,「顕熱」を 1 語,book/chapters/36-integrated-hvac.md:13,顕熱,潜熱;除湿;加湿;結露,潜熱;除湿;加湿,A01
+P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,浅,「熱交換器」を名前で,book/chapters/14-clara.md:7,熱交換器,LMTD;対数平均温度差;有効度;heat exchanger,LMTD;対数平均温度差;有効度,A02
+P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,浅,「空調機」を名前で,book/chapters/11-buildings.md:13,空調機,AHU;全熱交換;外気導入;VAV,全熱交換;外気導入;VAV,A15
+P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,浅,配管の抵抗曲線と圧力境界の運転点だけ,book/chapters/09-fluid-media.md:7,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,ポンプ曲線;ファン曲線;揚程,A03
+P06,物理,配管網の流量配分・分岐・バランス・差圧制御,無,,,,管網;Hardy Cross;流量配分;バランシング;差圧,管網;Hardy Cross;流量配分,A04
+P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,無,,,,等比率;弁権限;制御弁;電動弁;イコールパーセント,等比率;弁権限;制御弁,A04
+P08,物理,管の摩擦と圧力損失（Reynolds・Darcy・Colebrook・Haaland）,有,説明・実行・演習（09 章）,book/chapters/09-fluid-media.md:15,Colebrook,,,-
+P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発・過熱度・過冷却）,浅,構成図の部品名と過熱度の 1 語,book/chapters/15-vclib.md:79,膨張弁,過冷却;モリエ線図,過冷却;モリエ線図,A06
+P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,浅,名前だけ、物性値は載せない方針,book/chapters/15-vclib.md:96,冷媒の物性値は載せない,R134a;R410A;R32;Refrigerants,R134a;R410A;R32,A06
+P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,浅,名前だけ（体積効率は無い）,book/chapters/15-vclib.md:13,圧縮機,体積効率;圧縮機効率;容量制御;スクロール,体積効率;圧縮機効率;容量制御,A07
+P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,浅,カルノー COP と固定 COP の比較だけ,book/chapters/15-vclib.md:6,固定 COP=3,APF;SCOP;霜取り;デフロスト;定格能力,APF;SCOP;霜取り,A07
+P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,ライブラリのパッケージ名だけ,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,成層;氷蓄熱;貯湯,A08
+P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,浅,名前 1 回（合成の外気温だけ使う）,book/chapters/36-integrated-hvac.md:153,気象データ,TMY;EPW;アメダス;標準年;WeatherData,EPW;アメダス;標準年,A12
+P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,浅,「日射」を簡略化の例に 1 回,book/chapters/10-building-thermal.md:15,日射,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,太陽位置;SHGC;全天日射,A10
+P16,物理,壁体の熱貫流・多層壁・非定常熱伝導・熱橋,浅,VDI 6007 の RC の壁要素を 1 段落,book/chapters/13-aixlib.md:32,VDI 6007,熱貫流;多層壁;熱橋;U値;応答係数,熱貫流;多層壁;熱橋,A09
+P17,物理,対流・放射の熱伝達（熱伝達率・Nusselt・長波放射・形態係数）,無,,,,対流熱伝達;放射熱伝達;ヌセルト;Nusselt;長波放射;形態係数,対流熱伝達;放射熱伝達;ヌセルト,A09
+P18,物理,多室・多ゾーン・室間の熱と空気の移動,浅,ライブラリの説明の 1 語,book/chapters/11-buildings.md:13,多ゾーン,多室;室間;ゾーン分割,多室;室間;ゾーン分割,A11
+P19,物理,換気・隙間風・換気回数・CO2,浅,「換気」を簡略化の例に 1 回,book/chapters/10-building-thermal.md:15,換気,隙間風;換気回数;漏気;外気量,隙間風;換気回数;漏気,A11
+P20,物理,熱負荷計算（設計負荷・最大負荷・内部発熱・人体発熱・在室スケジュール）,無,,,,熱負荷;負荷計算;人体発熱;在室;設計負荷,熱負荷;負荷計算;人体発熱,A13
+P21,物理,熱源機器（ボイラ・チラー・冷却塔・地中熱・太陽熱・CHP）,浅,蒸気サイクルのボイラだけ,book/chapters/14-clara.md:5,ボイラ,チラー;冷却塔;地中熱;太陽熱;コージェネ,チラー;冷却塔;地中熱,A16
+P22,物理,熱輸送の遅れ・地区配管（PlugFlowPipe）,有,説明・実行・演習（11・12 章）,book/chapters/11-buildings.md:6,輸送遅れ,,,-
+P23,物理,熱的快適（PMV・PPD・作用温度）,無,,,,PMV;PPD;作用温度;温冷感,PMV;PPD;作用温度,A14
+P24,物理,端末（放熱器・ファンコイル・床暖房・放射パネル）,浅,放熱器 1 種を SimpleHouse の実行で,book/chapters/11-buildings.md:48,放熱器,床暖房;ファンコイル;放射暖房;放射パネル,床暖房;ファンコイル;放射暖房,A16
+P25,物理,太陽光発電・蓄電池・電力系統（Buildings.Electrical）,浅,カタログの欄の名前だけ,book/chapters/16-library-comparison.md:72,蓄電池,太陽光発電;電力系統;系統連系,太陽光発電;電力系統;系統連系,A16
+P26,物理,水・空気の物性の温度依存・自然対流・熱膨張,浅,「温度依存の物性は表さない」と書くだけ,book/chapters/09-fluid-media.md:47,温度依存,熱膨張;自然循環;密度の温度;粘度,熱膨張;自然循環;密度の温度,A04
+P27,物理,圧力の基準・膨張タンク・閉鎖系の圧力の決まり方,無,,,,膨張タンク;ExpansionVessel;開放系;閉鎖系;基準圧,膨張タンク;ExpansionVessel;開放系,A04
+P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,浅,暖房の電力量を 1 日分だけ,book/chapters/10-building-thermal.md:47,電力量,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,ポンプ動力;消費電力;一次エネルギー,A03
+P29,物理,ダクト・風量・静圧（空気側の配管網）,無,,,,ダクト;風量;静圧;全圧;送風機,ダクト;風量;静圧,A03
+P30,物理,RC 回路・ばね質点・集中熱容量（一室の熱）,有,説明・実行・演習（08・10 章）,book/chapters/10-building-thermal.md:6,時定数,,,-
+P31,物理,蒸気サイクル（ランキン）の収支,有,説明・実行・演習（14 章）,book/chapters/14-clara.md:28,w_t,,,-
+P32,物理,ヒートポンプの COP（カルノー・固定・システム COP）,有,説明・実行・演習（15 章）,book/chapters/15-vclib.md:6,カルノー,,,-
+K01,制御,PID の式・定常偏差・ステップ応答・オンオフ・1 ステップ MPC,有,説明・実行・演習（28 章）,book/chapters/28-controls.md:5,定常偏差,,,-
+K02,制御,PID の調整則（Ziegler–Nichols・IMC・ステップ応答法・限界感度）,無,,,,Ziegler;限界感度;IMC;調整則;チューニング法,Ziegler;限界感度;IMC,C01
+K03,制御,積分の溜まり・条件つき積分（アンチワインドアップ）,有,説明・実行（28 章）,book/chapters/28-controls.md:28,条件つき積分,,,-
+K04,制御,バンプレス切替・手動自動の切替,無,,,,バンプレス;bumpless;手動自動,バンプレス;bumpless;手動自動,C04
+K05,制御,カスケード・フィードフォワード・外気補償・ゲインスケジュール,無,,,,カスケード;フィードフォワード;外気補償;ゲインスケジュール;リセット制御,カスケード;フィードフォワード;外気補償,C02
+K06,制御,周波数応答・ボード線図・安定余裕・根軌跡,無,,,,周波数応答;ボード線図;安定余裕;位相余裕;根軌跡;ナイキスト,周波数応答;ボード線図;安定余裕,C03
+K07,制御,むだ時間・Smith 予測,無,,,,むだ時間;無駄時間;Smith;スミス予測,むだ時間;無駄時間;Smith,C03
+K08,制御,ヒステリシス・ハンチング・最小オン時間・発停の保護,浅,ヒステリシスだけ実行した例（10 章）,book/chapters/10-building-thermal.md:58,ヒステリシス,ハンチング;発停;短周期,ハンチング;発停;短周期,C04
+K09,制御,運転シーケンス・最適起動・ASHRAE Guideline 36・CDL,無,,,,最適起動;Guideline 36;G36;CDL;Control Description Language,最適起動;Guideline 36;G36,C02
+K10,制御,デマンド制御・ピークカット・需要応答,無,,,,デマンド;ピークカット;需要応答;契約電力,デマンド;ピークカット;需要応答,C04
+K11,制御,MPC（多ステップ・制約・状態推定・カルマン）,有,掘り下げ（最適化 L1-9・L2-13）,book/deep-dive/optimization/l2-13-state-estimation.md:1,カルマン,,,-
+K12,制御,離散化・サンプル周期・ゼロ次ホールド,有,説明・実行（ソルバー L1-10）,book/deep-dive/solvers/l1-10-clocks.md:13,ゼロ次ホールド,,,-
+K13,制御,強化学習・機械学習による制御,有,名前と 1 例（最適化 L1-14）,book/deep-dive/optimization/l1-14-multifidelity-rl.md:9,Q 学習,,,-
+V01,検証,解析解との比較・保存則の残差・誤差の伝播,有,説明・実行・演習（33 章）,book/chapters/33-validation.md:7,保存則,,,-
+V02,検証,検証の体系（BESTEST・ASHRAE Standard 140・相互比較）,無,,,,BESTEST;ASHRAE Standard 140;ASHRAE 140;相互比較,BESTEST;ASHRAE Standard 140;ASHRAE 140,D01
+V03,検証,校正の指標（CV(RMSE)・NMBE・ASHRAE Guideline 14）,無,,,,CV(RMSE);CVRMSE;NMBE;Guideline 14,CV(RMSE);CVRMSE;NMBE,D02
+V04,検証,モデルの校正の手順（パラメータの選び方・校正期間と検証期間）,浅,校正期間と検証期間を分ける 1 文,book/chapters/36-integrated-hvac.md:161,校正した期間,モデルの校正;モデル校正,モデルの校正;モデル校正,D02
+V05,検証,測定の不確かさ（GUM）・合成標準不確かさ,有,説明・実行（33 章）,book/chapters/33-validation.md:177,GUM,,,-
+V06,検証,センサ誤差・計器の精度・校正証明,無,,,,校正証明;センサの精度;計器の精度,校正証明;センサの精度;計器の精度,D03
+V07,検証,測定データの前処理（欠損・外れ値・時刻合わせ・平滑）,無,,,,欠損;外れ値;ローパス;移動平均;リサンプル,欠損;外れ値;ローパス,D03
+V08,検証,故障検知・診断（FDD）・劣化・異常検知,無,,,,故障検知;FDD;異常検知;劣化,故障検知;FDD;異常検知,D04
+V09,検証,試運転（コミッショニング）・M&V（IPMVP）,無,,,,IPMVP;M&V;効果検証;コミッショニング,IPMVP;M&V;効果検証,D05
+V10,検証,モデルの粒度の選び方（低次と高次・多忠実度）,有,説明（13 章・最適化 L1-14）,book/chapters/13-aixlib.md:1,低次,,,-
+V11,検証,国内の省エネ計算の規準（建築物省エネ法・BEST・HASP・SHASE・ZEB）,無,,,,省エネ法;建築物省エネ;HASP;SHASE;ZEB;モデル建物,省エネ法;建築物省エネ;HASP,A17
+V12,検証,費用・CO2 排出・ライフサイクル評価,無,,,,CO2排出;排出係数;ライフサイクルコスト;経済性,CO2排出;排出係数;ライフサイクルコスト,D05
+V13,検証,再現性（種・版・環境の固定）,有,説明・実行（2・33 章・最適化 L1-11）,book/chapters/02-environment.md:13,固定,,,-
+I01,連携,FMU の検査と互換性（FMU Compliance Checker・cross-check）,無,,,,fmuCheck;FMUChecker;FMU Compliance;cross-check;crosscheck,fmuCheck;FMUChecker;FMU Compliance,E01
+I02,連携,OMSimulator の実際（FMU の組立・Python API・SSP の実行）,浅,表の 1 行と名前,book/deep-dive/optimization/l3-5-om-tools.md:24,OMSimulator,oms.;omsimulator,oms.;omsimulator,E02
+I03,連携,FMI 2 と 3 の違い・Scheduled Execution・状態の保存,有,説明（20 章・ソルバー L3-6）,book/chapters/20-fmi.md:7,FMI 3,,,-
+I04,連携,EnergyPlus・Spawn・BOPTEST との結合,浅,区別を書くが未実施,book/chapters/36-integrated-hvac.md:155,BOPTEST と EnergyPlus を区別する,,,D01
+I05,連携,BIM・IFC・gbXML・モデルの自動生成（TEASER・modelica-json）,無,,,,BIM;IFC;gbXML;TEASER;modelica-json,BIM;IFC;gbXML,E03
+I06,連携,BACnet・Modbus・KNX 以外の通信（OPC UA・MQTT・Haystack・Brick）,無,,,,OPC UA;MQTT;LonWorks;Haystack;Brick Schema,OPC UA;MQTT;LonWorks,E03
+I07,連携,セキュリティ（OT のネットワーク分離・認証・書込み権限）,無,,,,セキュリティ;認証;ファイアウォール;ネットワーク分離,セキュリティ;認証;ファイアウォール,E03
+I08,連携,実時間・HIL・SIL,有,説明（32 章・ソルバー L3-10）,book/chapters/32-integration.md:130,HIL,,,-
+I09,連携,CFD と 0D の連成（OpenFOAM・preCICE）,有,説明・実行・演習（26 章）,book/chapters/26-openfoam.md:105,preCICE,,,-
+I10,連携,協調シミュレーションの master（通信刻み・代数ループ）,有,説明・実行・演習（25 章）,book/chapters/25-cosimulation.md:1,代数ループ,,,-
+D01,実務,モデル化の手順（要求・仮定・粒度・検証の順の一般論）,浅,各章の「理想化」の記述だけ,book/chapters/10-building-thermal.md:15,簡略化,モデル化の手順;モデリングの手順;概念モデル;仮定の一覧,モデル化の手順;モデリングの手順;概念モデル,B10
+D02,実務,デバッグの手順（最小例への縮小・段階的に足す・エラーの読み方）,無,,,,最小例;エラーメッセージの読み方;警告の読み方;デバッグの手順,最小例;エラーメッセージの読み方;警告の読み方,B06
+D03,実務,流向の反転・ゼロ流量・逆流の扱い,浅,流向反転の注意を 1 文,book/chapters/09-fluid-media.md:49,流向が反転,逆流;ゼロ流量;flow reversal;m_flow_small,逆流;ゼロ流量;flow reversal,A05
+D04,実務,正則化（regularization）・滑らかな置換（流量のゼロ付近）,無,,,,regularization;regularize;正則化の関数;m_flow_small,regularization;regularize;正則化の関数,A05
+D05,実務,公称値（nominal）・スケーリング・流量の基準（m_flow_nominal）,浅,SimpleHouse の公称 1 例,book/chapters/11-buildings.md:48,mWat_flow_nominal,m_flow_nominal;Q_flow_nominal,m_flow_nominal;Q_flow_nominal,A05
+D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,無,,,,コンパイル時間;翻訳時間;プロファイラ;profiling,コンパイル時間;翻訳時間;プロファイラ,B10
+D07,実務,ライセンス・再配布・知財,有,説明（34・35 章）,book/chapters/34-ip-cases.md:5,ライセンス,,,-
+M01,数値,数値積分（Euler から BDF まで・剛性・刻み制御・DAE・イベント）,有,掘り下げ 35 ページと演習（ソルバー）,book/deep-dive/solvers/index.md:11,L1,,,-
+M02,数値,掃引・感度・同定・最適化・多目的・MPC・不確かさ,有,掘り下げ 40 ページと演習（最適化）,book/deep-dive/optimization/index.md:11,L1,,,-
+M03,数値,Notebook（OMNotebook・Jupyter・marimo）,有,付録 A の 4 ページ,book/appendix/notebooks/index.md:6,marimo,,,-
