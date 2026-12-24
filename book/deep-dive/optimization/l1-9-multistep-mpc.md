@@ -111,4 +111,4 @@ python3 -m unittest tests/test_optimization_experiments_2.py
 - [423] [Mayne（2014）Model predictive control: Recent developments and future promise（Automatica 50）](https://doi.org/10.1016/j.automatica.2014.10.128)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。MPC の概観として挙げた）。
 - [424] [Beck・Teboulle（2009）A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems（SIAM Journal on Imaging Sciences 2）](https://doi.org/10.1137/080716542)（確認日 2026-12-16。書誌だけ Crossref の API で確認。本文は読んでいない。慣性の項つきの勾配法の名前の出どころで、ここの実装は自作）。
 - [425] [OpenModelica v1.27.2 `ModelicaBuiltin.mo`（`optimize` の定義）](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/Compiler/FrontEnd/ModelicaBuiltin.mo)（確認日 2026-12-16。`optimize` の引数と既定値（`numberOfIntervals = 500`、`method = "optimization"`）。`curl` で原文を取得）。
-- 【未確認】[422]〜[424] の本文。予報に誤差があるときの結果。16 刻みで結果が戻る原因。
+- 【未確認】[422]〜[424] の本文。予報に誤差があるときの結果。
