@@ -36,7 +36,7 @@ L3-2 と同じ形で、各ツールの公式の公開文書が書いているこ
 | Adams–Bashforth 法 | 2〜4 次の固定刻み。Euler と同じ傾向 | [816] |
 | 可変刻みの標準ソルバー | 例のモデルを、許容誤差 1e-4 の可変刻みの標準ソルバーで解いた結果を、固定刻みと比べている。名前と方法の一覧は、この文書にない | [816] |
 
-固定刻みでは、モデルに陰的な状態（implicit states）があってはならないと書かれ、刻みの実用的な範囲は、Runge–Kutta で 0.05〜10 ms 程度です。モデルの固有値が、選んだ方法の安定領域に入ることを確認する手順があり、2 次の Runge–Kutta・刻み 1 ms で、約 300 Hz の固有振動数まで安定と書きます [816]。可変刻みの方法の一覧は、公開の文書では確かめられなかった。
+固定刻みでは、モデルに陰的な状態（implicit states）があってはならないと書かれ、刻みの実用的な範囲は、Runge–Kutta で 0.05〜10 ms 程度です。モデルの固有値が、選んだ方法の安定領域に入ることを確認する手順があり、2 次の Runge–Kutta・刻み 1 ms で、約 300 Hz の固有振動数まで安定と書きます [816]。ただし 2 次の Runge–Kutta の虚軸の限界は 0 なので（L2-3）、減衰のない振動には当てはまりません。可変刻みの方法の一覧は、公開の文書では確かめられなかった。
 
 ## Scilab/Xcos
 
@@ -62,7 +62,7 @@ JModelica.org は、運営元の Modelon の公式ページ [33] で次のよう
 
 ## ツールをまたぐ共通点
 
-CVODE（SimulationX・Scilab）、DASSL 系の BDF（SimulationX）、固定刻みの Runge–Kutta（Amesim・Scilab・SimulationX の固定刻み）が、名前を変えて現れます。実時間には固定刻みを勧める点も、3 つの文書で一致します（SimulationX の助言、Amesim の VC 文書、Scilab のヘルプ）。中身は L2 のページ（[L2-4](l2-4-multistep.md)・[L2-1](l2-1-runge-kutta-butcher.md)）、固定刻みの注意は [L3-10](l3-10-fixed-realtime.md) です。
+CVODE（SimulationX・Scilab）、DASSL 系の BDF（SimulationX）、固定刻みの Runge–Kutta（Amesim・Scilab・SimulationX の固定刻み）が、名前を変えて現れます。実時間には固定刻みを勧める点は、SimulationX の助言と Scilab のヘルプで一致します（Amesim の VC 文書は固定刻みだけを扱い、勧める記述は確かめていません）。中身は L2 のページ（[L2-4](l2-4-multistep.md)・[L2-1](l2-1-runge-kutta-butcher.md)）、固定刻みの注意は [L3-10](l3-10-fixed-realtime.md) です。
 
 ## 数値例（この教材で実行したもの）
 

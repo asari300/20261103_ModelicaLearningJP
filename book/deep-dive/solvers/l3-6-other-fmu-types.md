@@ -23,7 +23,7 @@ FMI 3.0.2 は、混在系の ODE ソルバーに、不連続を厳密に見つ�
 
 ## FMPy で ME を動かす（この教材の実行）
 
-OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」です [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、イベントでの再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
+OpenModelica 1.27.2 が書き出した ME の FMU を、FMPy 0.3.26 で動かしました。FMPy の ME のソルバーは `CVode` と `Euler` の 2 つで、ほかの名前は「Unknown solver」です [377]。`CVode` は SUNDIALS の CVODE（BDF、密行列）で、公称値に応じた絶対許容誤差、最大刻みを区間の 1/50、事象指標の根の探索、状態か公称値が変わるイベント後の再初期化を持ちます [377]、[457]。同梱の SUNDIALS は 5.3.0 でした。`Euler` は、次の通信点（出力点か入力の変化点）まで前進 Euler を 1 回行うだけで、`step_size` は `output_interval` の整除の検査にだけ効きます。
 
 ThermalPlant の ME で、Euler の最大誤差は S131 の CS の Euler と同じ値でした。
 
@@ -64,7 +64,7 @@ CVode は、ME では `relative_tolerance` に従います。L3-5 の CS の CVO
 
 ## イベントは誰が探すか
 
-跳ね返るボール（反発係数 0.8、最初の衝突は t = 1.5334140413 s）を、ME の FMU として動かしました。衝突の直後の行の時刻の誤差と、速度の誤差を表にします。Euler は、イベントを刻みの終わりでしか気づけません。誤差は刻みに比例して下がります。CVode は根を探すので、許容誤差で誤差が下がります。
+跳ね返るボール（反発係数 0.8、最初の衝突は t = 1.5334140413 s）を、ME の FMU として動かしました。衝突の直後の行の時刻の誤差と、速度の誤差を表にします。Euler は、イベントを刻みの終わりでしか気づけません。誤差は刻みに比例して下がります。CVode は根を探し、許容誤差を 1e-8 にすると誤差が下がりました（2 点だけ）。
 
 | 方法 | 出力間隔 s | relative_tolerance | 時刻の誤差 s | 速度の誤差 |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ FMI 2.0.5 の `fmi2DoStep` は、通信点までちょうど積分する関数�
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の OpenModelica 1.27.2 と FMPy 0.3.26（2026-12-16）で、FMU を一時フォルダに書き出して動かした結果です。CS の列は S131 の記録（`data/solver-om/`）です。
+表は、手元（2026-12-16）で、FMU を一時フォルダに書き出して動かした結果です。CS の列は S131 の記録（`data/solver-om/`）です。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_fmu_types.py   # omc と FMPy が要る（requirements-fmi.txt）

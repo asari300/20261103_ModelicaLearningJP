@@ -34,7 +34,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 | Stiff2 | 1.283e-06（bdf と同じ出力） | 1.283e-06 | 1.855e-06 | 0.0009271 |
 | RoomControl | 0.0002786（bdf と同じ出力） | 0.0002786 | 2.169e-05 | 6.64e-06 |
 
-許容誤差を `--rtol` と `--atol` の両方に同じ値で与えると、最大誤差は許容誤差に従って下がりました。1e-8 から 1e-10 では、Stiff2 の bdf が約 60 倍、rk-like が約 99 倍下がっています。片方だけ 1e-8 にしたときは、下がり方が小さくなりました。
+許容誤差を `--rtol` と `--atol` の両方に同じ値で与えると、最大誤差は許容誤差に従って下がりました。1e-8 から 1e-10 では、Stiff2 の bdf が約 60 倍、rk-like が約 99 倍下がっています。片方だけ 1e-8 にすると、`--rtol` だけでは 1.283e-06 から 1.424e-06 と下がらず、`--atol` だけでは 5.409e-07 でした（Stiff2 の bdf）。
 
 | 許容誤差 | RC・bdf | RC・rk-like | Stiff2・bdf | Stiff2・rk-like |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 
 注釈の効き方は手引きと合いました。`experiment(Tolerance=1e-8)` は、直接の CLI の実行で出力を変えませんでした。手引きは `Tolerance` と `Interval` を scenario とブラウザの実行用と書きます [351]。`experiment(Solver="rk-like")` と `StopTime` は効きました（`--solver rk-like` と同じ出力、`--t-end` なしで t = 5 まで）。`support-status.md` の「直接の CLI は StopTime を無視する」は、この版の実行と合いません。同じ手引きの `cli.md` が「`StopTime` が既定」と書いており、文書の中で食い違っています [441]。
 
-`--dt` は出力間隔でした（ソース [931]）。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。最大誤差が変わるのは、出力点が変わるからです。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました。内部の刻みは 1 ms 固定で（既定 `step` 1.0e-3 [936]）、`--dt` は出力の時刻だけを選ぶので、0.001 では t = 0.001 が出力に入ります。後退 Euler の再計算は、最大誤差が `--dt` 0.1・0.01・0.001 で 0.000184・0.0009271・0.1323 となり、記録に一致しました（Rumoca は未実行）。
+`--dt` は出力間隔でした（ソース [931]）。bdf の t = 1 の値は `--dt` が 0.1 でも 0.001 でも同じ 0.36787965074964857 で、rk-like も有効数字 10 桁までは同じでした。手引きは陽解法の固定刻みでもあると書きますが、この実行で効果は小さいものでした。Stiff2 の velimplicit は、`--dt` 0.001 だけ 0.1323 と大きくなりました。内部の刻みは 1 ms 固定で（既定 `step` 1.0e-3 [936]）、`--dt` は出力の時刻だけを選ぶので、0.001 では t = 0.001 が出力に入ります。後退 Euler の再計算は、上の表の記録に一致しました（Rumoca は未実行）。
 
 | 出力間隔 `--dt` | 0.1 | 0.01 | 0.001 | 指定なし |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 | Thermostat | bdf | 87（厳密 87） | 0.000489 |
 | Thermostat | rk-like | 87（厳密 87） | 0.02048 |
 
-一方、切替の多い RoomControl（86400 s、127 回）では、切替時刻の誤差は rk-like と velimplicit のほうが小さくなりました（下の表）。
+一方、切替の多い RoomControl（86400 s、127 回）では、切替時刻の誤差は rk-like と velimplicit のほうが小さくなりました（下の表）。ただし velimplicit は約 180 秒、bdf は約 0.05 秒かかりました。
 
 | 方法 | 切替の数 | 切替時刻の誤差の最大（s） |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ v0.10.4 の実行体（SHA-256 は CI のピンと一致）で、4 モデルを 
 | rk-like | 127 | 0.01402 |
 | velimplicit | 127 | 0.004284 |
 
-剛い系（Van der Pol、mu = 1000、t = 3000）では、bdf が 0.1 秒未満で終わり、rk-like は 4〜7 秒かかりました。velimplicit は完了しませんでした。手引きと合います。
+剛い系（Van der Pol、mu = 1000、t = 3000）では、bdf が 0.1 秒未満で終わり、rk-like は 7 秒ほどかかりました。velimplicit は完了しませんでした。手引きと合います。
 
 | 方法 | 結果 | x(3000) |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 
 ## よくある誤り
 
-- 「`auto` は、状況を見て rk-like に切り替える」: ソースでは、選択は 1 回の実行の最初に決まります。この実行の 4 モデルでは、いつも bdf と同じでした。確認: 出力を `--solver bdf` と比べます。
+- 「`auto` は、状況を見て rk-like に切り替える」: ソースでは、選択は 1 回の実行の最初に決まります。確認: 出力を `--solver bdf` と比べます。
 - 「`experiment(Tolerance=...)` で、直接の CLI の許容誤差が決まる」: この版の実行では変わりませんでした。確認: `--rtol --atol` と比べます。
 - 「`--dt` を小さくすれば、bdf の精度が上がる」: t = 1 の値は同じで、出力点が増えるだけでした。確認: 2 通りの `--dt` で同じ時刻の値を比べます。
 
@@ -149,4 +149,4 @@ python3 -m unittest tests/test_solver_rumoca_fmu_types_results.py
 - [448] [Rumoca v0.11.1: `solver.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-solver/src/solver.rs)（確認日 2026-12-16。`FixedStep`。本文を取得）。
 - [449] [Rumoca v0.11.1: `diffsol.rs`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.11.1/crates/rumoca-sim/src/diffsol.rs)（確認日 2026-12-16。`auto` の選択。本文を取得）。
 - [459] [Rumoca v0.10.4: `troubleshooting.md`](https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/docs/user-guide/src/troubleshooting.md)（確認日 2026-12-16。「Step size is too small」。本文を取得）。
-- 【未確認】v0.11.x の実行体での結果。Windows・macOS の実行体。`--dt` が rk-like の内部の刻みにどう効くか（`cli.rs` は読んだが、積分器は未読）。Stiff2 の velimplicit で `--dt` 0.001 が大きくなった原因。CI の Decay が BDF だったこと（推定）。
+- 【未確認】v0.11.x の実行体での結果。Windows・macOS の実行体。`--dt` が rk-like の内部の刻みにどう効くか（`cli.rs` は読んだが、積分器は未読）。Stiff2 の velimplicit の 0.1323 を、Rumoca 自体で内部の刻みから確かめること（後退 Euler の再計算とは一致）。CI の Decay が BDF だったこと（推定）。

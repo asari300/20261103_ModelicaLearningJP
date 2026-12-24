@@ -514,8 +514,9 @@ def _():
 def _():
     ref = fr_ref()
     r = {(m, s): fixed_rt.run(m, s, ref) for m, s in (('euler', 80), ('euler', 160), ('rk4', 40), ('rk4', 80), ('be1', 20), ('be1', 160))}
+    edge = {m: next(k for k in range(20, 401) if fixed_rt.run(m, k, ref)['stable']) for m in ('euler', 'rk4')}      # 安定になる最小の歩数（S205）
     return [r[('euler', 160)]['max_error'], r[('rk4', 80)]['max_error'], 2 / 175.4, 2.7853 / 175.4, r[('be1', 20)]['max_error'], r[('be1', 160)]['max_error'],
-            r[('be1', 20)]['max_error'] / r[('be1', 160)]['max_error'], 1 / 80, 1 / 160, 1 / 40, 1 / 20]
+            r[('be1', 20)]['max_error'] / r[('be1', 160)]['max_error'], 1 / 80, 1 / 160, 1 / 40, 1 / 20, edge['euler'], edge['rk4'], 1 / edge['euler'], 1 / edge['rk4']]
 
 
 @fact('L3-10-1')

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
 <title>OpenModelica Stiff2: error against function evaluations as tolerance goes from 1e-3 to 1e-10 (log10 scale)</title>
-<desc>Stiff2 (eigenvalues -1 and -1000, 5 s) run with the OpenModelica 1.27.2 executable. log10 of the largest error against log10 of the number of right-hand-side evaluations, for dassl, cvode and gbode, with tolerance 1e-3, 1e-4, ..., 1e-10. All three curves fall as the tolerance tightens; gbode reaches a given error with the fewest evaluations here.</desc>
+<desc>Stiff2 (eigenvalues -1 and -1000, 5 s) run with the OpenModelica 1.27.2 executable. log10 of the largest error against log10 of the number of right-hand-side evaluations, for dassl, cvode and gbode, with tolerance 1e-3, 1e-4, ..., 1e-10. All three curves fall as the tolerance tightens; Read at the same error, dassl needs the fewest evaluations here, gbode 1.1 to 2.1 times as many and cvode 1.8 to 3.4 times (log-log interpolation).</desc>
 <rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
 <line x1="78" y1="352.27" x2="698" y2="352.27" stroke="#e3e9f0" stroke-width="1"/>
 <text x="70" y="356.27" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-10</text>
