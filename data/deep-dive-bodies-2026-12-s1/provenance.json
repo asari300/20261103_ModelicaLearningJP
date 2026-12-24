@@ -1,0 +1,13 @@
+{
+  "session": "S201",
+  "date": "2026-12-24",
+  "python": "3.14.7",
+  "omc": "v1.28.0-dev.beta.2+cmake (installed on the machine; the taught and CI-pinned version is 1.27.2; only a version-independent principle is used)",
+  "commands": [
+    "python3 src/Python/solvers/bodies_s1.py",
+    "python3 src/Modelica/solver-experiments/refresh_bodies_s1.py"
+  ],
+  "models": "data/deep-dive-bodies-2026-12-s1/OverCheck.mo",
+  "seeds": "em_additive.csv: 10 seeds (20261300..20261309), 200 paths, fine grid 1024; the tests recompute 3 seeds with 150 paths on 512",
+  "timing": "wall times are not stored"
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S201 掘り下げ solvers L1 の本文の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S201 掘り下げ solvers L1 の本文の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S201 · 2026-12-24 · 保守</span>
+  <h1>掘り下げ solvers L1 の本文の独立の監査</h1>
+  <p class="lead">11 ページの説明の主張を、再計算・実行・記録で確かめた</p>
+  <div class="big">数字の誤り <b>1 件</b>、理由・条件・一般化の誤り <b>17 件</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L1-1 から L1-11 を頭から読み、「A だから B」「いつも」「必ず」を確かめる</li>
+    <li>L1-9 の「初期条件は多いほど安全」の誤りを、omc の実行で確かめる</li>
+    <li>先に落ちる試験で再現し、最小の変更で直す</li>
+    <li>字数が 3990 以上のページは、直す前を超えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L1-4</td><td>次数の高い方法が得なのは誤差の目標が厳しいとき。0.1 V では RK4 が最も多い</td></tr>
+    <tr><td>L1-6</td><td><code>atol</code> を小さくしても誤差は rtol に戻らない。減衰解も積み上がる</td></tr>
+    <tr><td>L1-9</td><td>初期条件は多くても食い違わなければ実行される</td></tr>
+    <tr><td>L1-10</td><td>Ts = 1 s の試行が少ない理由は発散ではなく、ティックの間の系の固有値</td></tr>
+    <tr><td>L1-11</td><td>強収束 0.5 次は雑音が状態に比例するとき。一定なら約 1 次</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="読む、確かめる、試験で再現、直す、写しと字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">ページを読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">再計算で確認</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・写す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_bodies_s1</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">18</span><span class="l">直した指摘</span></div>
+    <div class="kpi"><span class="n">16</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">25</span><span class="l">新しい試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>omc 1.27.2 での L1-9 の再実行（今は 1.28.0-dev.beta.2 の原則だけ）</li>
+    <li>一次資料が要る 4 件（仕様 8.4・16.8、SUNDIALS、delay、Simulink）</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
