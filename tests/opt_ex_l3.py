@@ -192,6 +192,7 @@ def _():
 
 @fact('L3-3-2')
 def _():
+    # S206: ページの指針を「許容誤差より小さな h を使わない」から「床は積分の許容誤差で決まる」に直したので、見張る文も同じ強さで差し替えた（緩めていない）
     t6 = {'0.1': '7.26e-04', '0.001': '1.08e-05', '1e-05': '1.09e-05', '1e-08': '1.07e-05'}
     t10 = {'0.1': '7.19e-04', '0.001': '1.01e-07', '1e-05': '5.35e-10', '1e-08': '5.52e-08'}
     ida = [('2.02e-05', _ida('G', 'rel_error', '1e-6')), ('2.47e-07', _ida('G', 'rel_error', '1e-8')), ('3.32e-09', _ida('G', 'rel_error')),
@@ -202,7 +203,7 @@ def _():
     c = [_ida('C', 'rel_error', t) for t in ('1e-6', '1e-8', '1e-10')]
     return (given([(s, _fdv('1e-6', h)) for h, s in t6.items()]) and given([(s, _fdv('1e-10', h)) for h, s in t10.items()]) and given(ida)
             and max(flat) < 1.1e-5 and min(flat) > 1.05e-5 and min(g10, key=g10.get) == '1e-05'
-            and g[0] > g[1] > g[2] and c[2] > c[1] and page_has('l3-3', '原因は切り分けていません', '積分の許容誤差より小さな `h` を使わない'))
+            and g[0] > g[1] > g[2] and c[2] > c[1] and page_has('l3-3', '原因は切り分けていません', '下げ止まりの床は積分の許容誤差で決まる'))
 
 
 @fact('L3-3-3')
@@ -441,7 +442,9 @@ def _():
         out += [r['deferred']['median'], r['immediate']['median'], r['deferred']['evals']]
         if seeds == 50:
             out += [r['deferred']['worst'], r['immediate']['worst']]
-    return out
+    # S206: 1000 通りの種の記録（data/deep-dive-bodies-2026-12-o3/de_deferred_1000seeds.csv）の、評価 60 回の中央値
+    big = next(r for r in rows('deep-dive-bodies-2026-12-o3/de_deferred_1000seeds.csv') if r['evals'] == '60')
+    return out + [float(big['seeds']), float(big['median_deferred']), float(big['median_immediate'])]
 
 
 @fact('L3-9-2')

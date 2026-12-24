@@ -1,0 +1,15 @@
+{
+  "session": "S206",
+  "date": "2026-12-24",
+  "purpose": "Records for the independent audit of the bodies of book/deep-dive/optimization/l3-*.md (doc/audit/2026-12-24-optimization-l3-bodies.md). Each CSV recomputes one claim of a page with another setup.",
+  "command": "python3 src/Python/optimization/bodies_o3.py fdfloor desync pooltime sens128",
+  "python": "3.14.7, standard library only for fdfloor, desync and pooltime; no network",
+  "omc": "sens128 only: omc v1.28.0-dev.beta.2 (local). The pages and CI pin 1.27.2, so sens_overrideprobe_omc128.csv is not a 1.27.2 record and no page number is judged by it",
+  "tests": "tests/test_deep_dive_bodies_o3.py reads these files and the pages",
+  "files": {
+    "fd_floor.csv": "L3-3: the page's central difference errors (data/optimization-om/sens_fd.csv) next to the round-off estimate eps |T| / (h |S|), T the closed-form temperature at t = 1e4 s",
+    "de_deferred_1000seeds.csv": "L3-9: Rastrigin 2 variables, population 12, deferred against immediate replacement, 1000 paired seeds from 400000, five budgets; two-sided sign test over the pairs that differ",
+    "pool_first_start.csv": "L3-9: parallel.wall_times in the order of the run (a pool of 2 first, forkserver); pool_start_ms is the time to create the pool. Machine dependent, taken on a loaded machine; only the first pool against the later ones is used",
+    "sens_overrideprobe_omc128.csv": "L3-3: OverrideProbe built with --calculateSensitivities, run -s=ida -idaSensitivity, final value of every $Sensitivities.<parameter>.<output> (omc 1.28.0-dev.beta.2)"
+  }
+}

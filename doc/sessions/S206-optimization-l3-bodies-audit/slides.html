@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S206 最適化 L3 の本文の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S206 最適化 L3 の本文の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S206 · 2026-12-24 · 保守</span>
+  <h1>最適化 L3（12 ページ）の本文の独立の監査</h1>
+  <p class="lead">理由・条件・一般化を、別の種・別の刻み・別の束縛で確かめた</p>
+  <div class="big">数字の誤り <b>0 件</b>、理由・条件・一般化の誤り <b>15 件</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>12 ページを頭から読み、「A だから B」「いつも」「必ず」を抜く</li>
+    <li>書き手と別の設定（1000 通りの種、別の刻み、17 通りの束縛）で再計算する</li>
+    <li>先に落ちる試験で再現し、最小の変更で直す</li>
+    <li>手元の omc は 1.28.0-dev.beta.2。1.27.2 の数字の判定には使わない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L3-1</td><td>従属するパラメータは、束縛に変えられるパラメータを含むときだけ変えられない（<code>g = 2e</code> は変わる）</td></tr>
+    <tr><td>L3-2</td><td>方向微分が未実装なのは、ヤコビアンを書き出しても同じ。原因はヤコビアンの有無ではない</td></tr>
+    <tr><td>L3-3</td><td>差分の誤差の床は積分の許容誤差が決める。小さすぎる h は丸めで悪化する。1.28 では g の感度の値が 0</td></tr>
+    <tr><td>L3-9</td><td>世代ごとの置き換えの損は、1000 通りの種で約 1 割（50 通りの 3 割は大きく出た）。個体数 12 が 4 で割り切れることは 2.6 倍止まりの原因ではない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="読む、別の設定で再計算、試験で再現、直す、字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">ページを読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の設定で再計算</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・字数</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_bodies_o3</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">15</span><span class="l">直した指摘</span></div>
+    <div class="kpi"><span class="n">14</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字を超えたページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>1.27.2 の g の感度の値は未確認のまま（1.28 では 0）</li>
+    <li>L3-8 の「識別子なし」と、L3-15 の「近い成功率」の言い方は直していない</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

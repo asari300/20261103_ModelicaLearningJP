@@ -264,7 +264,7 @@
 
 括弧は初出のページ（`book/deep-dive/optimization/`）。意味と数値は各ページが正で、ここは索引。
 
-- **`-override`・`-overrideFile`**：omc が作った実行体の、パラメータの値を再コンパイルなしで変える旗。従属するパラメータ・`final`・`Evaluate`・Integer や Boolean は変えられず、警告だけで実行は成功する（L3-1）。
+- **`-override`・`-overrideFile`**：omc が作った実行体の、パラメータの値を再コンパイルなしで変える旗。変えられるパラメータに従属するもの・`final`・`Evaluate`・Integer や Boolean は変えられず、警告だけで実行は成功する（L3-1）。
 - **`--calculateSensitivities`・`-idaSensitivity`**：前者は感度つきでビルドするコンパイラの旗、後者は実行時に IDA で感度を出す旗。結果は mat 形式の `$Sensitivities.<パラメータ>.<状態>`（L3-3）。
 - **`-g=Optimica`**：Optimica の構文と動的最適化の目的関数を有効にする旗。読み込みの前に要る。Ipopt は omc に同梱（L3-4）。
 - **`optimizerNP`**：最適化の 1 区間に置く点の数。1 は暗黙 Euler と同じ 1 次、既定の 3 は Radau IIA の 5 次（L3-4）。
