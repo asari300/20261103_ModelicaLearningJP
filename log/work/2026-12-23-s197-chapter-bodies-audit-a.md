@@ -35,7 +35,7 @@
 - 同じ範囲の既存の試験（`test_book_shape`・`test_ch02`・`test_ch04`・`test_ch06`・`test_ch07`・`test_chapter_exercises_a`〜`c`・`test_chapter_fixes_2026_12`・`test_chapter_run_status`・`test_marimo_prose_numbers`・`test_entry_docs_counts`・`test_book_commands`・`test_book_excerpts`・`test_modelica_model_counts`）は通る。直す途中で `test_chapter_fixes_2026_12`（09 章の字数 4950）と `test_omc_version_drift`（03 章の行番号）が落ち、字数の削りと 1 文の戻しで直した。
 - 字数（`inventory.py`）: 01 4264→4262、03 3995→3998、04 3997→3997、05 5933→5932、06 3500→3500、08 6511→6503、09 4948→4949、10 3490→3506、11 6102→6083、12 6656→6653（02・07 は変えていない）。
 - marimo: `marimo check` と スクリプト実行（`ch03_declaration_equation_count.py`）rc=0。ブラウザの検査（`marimo_browser_check.py`、omc のボタンは押さない）: ノート 1 本、部品 1、不具合 0。
-- `validate_all.py`（core 全体）: CORE_RESULT_PLACEHOLDER
+- `validate_all.py`（core 全体）: PASS=1415 FAIL=0 SKIP=0（2151 s。main の b59bf9b は切った後に進んでおらず、merge は不要。最後のコミット 7392875 の状態。最初の回は 1414 通り・1 落ち（S196 の行番号の試験）で、直して回し直した）
 - `check_docs.py`: スライド OK、リンク 文書 778 件・相対リンク 1913 件・切れ 0 件。`validate_repository.py`: 0 エラー。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚（変えた章の分を再生成）。`build_catalog.py build`: `catalog/` に差なし。
 - サイト: `npm ci --prefer-offline` と `npm run build`（`ASTRO_TELEMETRY_DISABLED=1`）が成功（164 ページ）、`tests.test_site_build` 15 件 OK。
 - 手元の CPU は実行の前に idle 40 % 以上・使える RAM 2000 MB 以上を確かめた。ほかのワーカーの `validate_all` が回っていないことも確かめてから core を回した。
