@@ -5,7 +5,7 @@ Each function answers one question the page text raised; tests/test_deep_dive_bo
 CSV files in data/deep-dive-bodies-2026-12-s3/ (written by `python3 src/Python/solvers/bodies_s3.py`).  No omc, FMPy or Rumoca runs here.
 
 - jacobi_linear_limits: L3-7, the stability limit of the Jacobi coupling with exact parts and linear extrapolation, against C2/C1 (fine scan)
-- gs_euler_limits / gs_euler_order: L3-7, the Gauss-Seidel limit with Euler parts (closed form, fine scan of the step map, and the coarse scan of cosim.py),
+- gs_euler_limits / gs_euler_order: L3-7, the Gauss-Seidel limit with Euler parts (closed form, fine scan of the step map, and cosim.stability_limit; its geometric scan missed the window at ratios 5.9 and 6 until S208),
   and the same limit with the two parts swapped
 - stable_edge: L3-10, the fewest steps for which fixed-step Euler and RK4 stay stable on the page's chain, with the cost in ops
 - work_at_error: L3-1, f evaluations of dassl, gbode and cvode on Stiff2 at the same largest error (log-log interpolation of data/solver-om/tolerance.csv)
@@ -61,7 +61,7 @@ def gs_euler_closed(ratio):
 
 
 def gs_euler_limits():
-    """[(ratio, closed form, fine scan of the step map (dx 0.005), coarse scan of cosim.stability_limit)]."""
+    """[(ratio, closed form, fine scan of the step map (dx 0.005), cosim.stability_limit)]."""
     return [(r, gs_euler_closed(r), fine_limit('gs-euler', r, dx=0.005), cosim.stability_limit('gs-euler', r)) for r in GS_RATIOS]
 
 
@@ -127,7 +127,7 @@ def write_all(out=OUT):
             w.writerow(header)
             w.writerows(rows)
     write('cosim_jacobi_linear_limits.csv', ('C2_over_C1', 'lam_H_limit_or_none_up_to_20'), [(r, _fmt(x)) for r, x in jacobi_linear_limits()])
-    write('cosim_gs_euler_limits.csv', ('C2_over_C1', 'closed_form', 'fine_scan_dx0.005', 'cosim_stability_limit_coarse'),
+    write('cosim_gs_euler_limits.csv', ('C2_over_C1', 'closed_form', 'fine_scan_dx0.005', 'cosim_stability_limit'),
           [(r, _fmt(c), _fmt(s), _fmt(k)) for r, c, s, k in gs_euler_limits()])
     write('cosim_gs_euler_order.csv', ('ratio', 'limit_C1_first', 'limit_ratio_part_first'), [(r, _fmt(a), _fmt(b)) for r, a, b in gs_euler_order()])
     write('fixed_stable_edge.csv', ('method', 'steps', 'dt_s', 'ops', 'max_error', 'stable_for_larger_counts'),
