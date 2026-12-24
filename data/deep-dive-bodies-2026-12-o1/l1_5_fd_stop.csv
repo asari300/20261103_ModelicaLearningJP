@@ -1,0 +1,16 @@
+tolerance,h,iterations,objective_evals,stopped
+closed form,0.0001,12,68,converged
+closed form,1e-06,12,68,converged
+closed form,1e-08,12,68,converged
+0.001,0.0001,12,68,converged
+0.001,1e-06,12,68,converged
+0.001,1e-08,12,68,converged
+1e-05,0.0001,12,68,converged
+1e-05,1e-06,12,68,converged
+1e-05,1e-08,14,94,converged
+1e-07,0.0001,12,68,converged
+1e-07,1e-06,12,68,converged
+1e-07,1e-08,13,73,converged
+1e-09,0.0001,12,68,converged
+1e-09,1e-06,12,68,converged
+1e-09,1e-08,60,1407,max_iter

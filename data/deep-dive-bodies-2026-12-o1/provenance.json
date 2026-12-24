@@ -1,0 +1,22 @@
+{
+  "session": "S202",
+  "date": "2026-12-24",
+  "purpose": "Records for the independent audit of the bodies of book/deep-dive/optimization/l1-*.md (doc/audit/2026-12-24-optimization-l1-bodies.md). Each CSV recomputes one claim of a page with another seed, interval, grid or control.",
+  "command": "python3 src/Python/optimization/bodies_o1.py periodic morris lm golden jitter steepest fdstop penalty degrees flags horizon",
+  "python": "3.14.7, standard library only; no omc, no network",
+  "omc": "not used (the pages' omc numbers were not re-run; the local omc is 1.28.0-dev.beta.2 while the pages and CI pin 1.27.2)",
+  "tests": "tests/test_deep_dive_bodies_o1.py reads these files and the pages",
+  "files": {
+    "l1_1_periodic_grid.csv": "L1-1: mean error of f = cos(2 pi 4 u0): midpoint grid 4x4 vs random vs Latin hypercube (200 seeds)",
+    "l1_2_morris_seeds.csv": "L1-2: Morris mu* of the 36 chapter room, 30 other seeds (1000..1029)",
+    "l1_3_lm_direction.csv": "L1-3: cosine between the Gauss-Newton step and the Levenberg-Marquardt step for lambda 1e-3..10",
+    "l1_4_golden_intervals.csv": "L1-4: golden section on x^4 - 3x^2 + x for 8 intervals",
+    "l1_4_jitter.csv": "L1-4: size of the integrator's jitter against the 'largest SSE error' column",
+    "l1_5_raw_steepest.csv": "L1-5: end point of steepest descent on raw G and C vs the minimum over G at C = 1.6e6",
+    "l1_5_fd_stop.csv": "L1-5: BFGS with a central difference gradient, tolerance x h (iterations, evaluations, stop)",
+    "l1_7_penalty_fine.csv": "L1-7: quadratic penalty with 61 geometric weights w in 0.05..0.2",
+    "l1_10_degree_seeds.csv": "L1-10: validation RMS of degree 1..4 for 30 Latin hypercube seeds (300..329)",
+    "l1_13_flag_boundaries.csv": "L1-13: the share of experiments flagged by |r1| > 0.33, d < 1.5, |r1| > 0.25, d < 1.34",
+    "l1_14_mpc_horizon_j.csv": "L1-14: day J of the N hour look ahead MPC on the page's 1 h room over log10 w (J = 30 E + 3 S2)"
+  }
+}

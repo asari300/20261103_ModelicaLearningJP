@@ -395,18 +395,22 @@ def cost_part(out):
     bfgs_fd = gd.fd_bfgs(ts, y, None, 1e-6)
     de_n = 20 * 50
     grid_n = len(doe.GRID_R) * len(doe.GRID_CAP)
-    counts = [('格子', '各変数の値の数の積', f'{len(doe.GRID_R)} × {len(doe.GRID_CAP)}', grid_n),
-              ('ラテン超方格・無作為', '点の数 N（自由）', '16 点', 16),
-              ('Morris の要素効果', 'r (k + 1)', f'r = 12、k = 5', morris_runs),
-              ('黄金分割（1 変数）', 'log(幅 / 許容) / log(1.618) + 2', '区間 4.8e6 を 1 まで', golden_n),
-              ('Nelder–Mead 法', '変数の数 k とともに増える（この教材は k = 2 だけ）', 'G と C（対数）', nm_n),
-              ('BFGS と中心差分の勾配', '反復 × (2 k + 線探索)', 'G と C、h = 1e-6', bfgs_fd['evals']),
-              ('差分進化', '個体数 × 世代', '20 × 50', de_n),
-              ('モンテカルロ法', '標本数 N', '33 章の 1000 回', 1000)]
+    # rounds: the runs one worker of 4 does one after the other.  Golden section and Nelder-Mead choose the next point from the
+    # previous result (S202: all n in a row); BFGS can put the 4 evaluations of one central difference gradient side by side.
+    bfgs_rounds = bfgs_fd['evals'] - 3 * bfgs_fd['g_evals']
+    counts = [('格子', '各変数の値の数の積', f'{len(doe.GRID_R)} × {len(doe.GRID_CAP)}', grid_n, math.ceil(grid_n / 4), ''),
+              ('ラテン超方格・無作為', '点の数 N（自由）', '16 点', 16, 4, ''),
+              ('Morris の要素効果', 'r (k + 1)', f'r = 12、k = 5', morris_runs, math.ceil(morris_runs / 4), ''),
+              ('黄金分割（1 変数）', 'log(幅 / 許容) / log(1.618) + 2', '区間 4.8e6 を 1 まで', golden_n, golden_n, '、並列にできない'),
+              ('Nelder–Mead 法', '変数の数 k とともに増える（この教材は k = 2 だけ）', 'G と C（対数）', nm_n, nm_n, '、並列にできない'),
+              ('BFGS と中心差分の勾配', '反復 × (2 k + 線探索)', 'G と C、h = 1e-6', bfgs_fd['evals'], bfgs_rounds, '、勾配の 4 回だけ並列'),
+              ('差分進化', '個体数 × 世代', '20 × 50', de_n, de_n // 4, ''),
+              ('モンテカルロ法', '標本数 N', '33 章の 1000 回', 1000, 250, '')]
     write_csv(out / 'cost_counts.csv', ('method', 'rule', 'example', 'runs', 'total_seconds_at_12_s', 'wall_seconds_4_workers'),
-              [(m, r, e, n, f'{cost.cpu_time(n, T_RUN):.0f}', f'{cost.wall_time(n, T_RUN, 4):.0f}') for m, r, e, n in counts])
-    count_rows = [f'| {m} | {r} | {e} | {n} | {cost.cpu_time(n, T_RUN):.0f} s（{span(cost.cpu_time(n, T_RUN))}） | {cost.wall_time(n, T_RUN, 4):.0f} s（{span(cost.wall_time(n, T_RUN, 4))}） |'
-                  for m, r, e, n in counts]
+              [(m, r, e, n, f'{cost.cpu_time(n, T_RUN):.0f}', f'{cost.wall_time(rounds, T_RUN, 1):.0f}') for m, r, e, n, rounds, _ in counts])
+    count_rows = [f'| {m} | {r} | {e} | {n} | {cost.cpu_time(n, T_RUN):.0f} s（{span(cost.cpu_time(n, T_RUN))}） | '
+                  f'{cost.wall_time(rounds, T_RUN, 1):.0f} s（{span(cost.wall_time(rounds, T_RUN, 1))}{note}） |'
+                  for m, r, e, n, rounds, note in counts]
     wall_rows = []
     write_rows = []
     for w in WORKERS:
