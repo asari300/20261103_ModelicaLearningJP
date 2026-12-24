@@ -18,6 +18,7 @@ E4  an algebraic loop (chapter 25): plain fixed point, constant relaxation and a
 E5  a variable communication step by step doubling (a saved state, one step of H against two of H/2), against fixed steps at the same cost.
 Page numbers come from fig_solver_cosim.py, which writes these results to data/solver-cosim/.  tests/test_solver_cosim.py checks them.
 """
+import functools
 import math
 
 C1, C2, G = 1.0e6, 4.0e6, 100.0        # J/K, J/K, W/K: the values of chapter 25 (tests/test_solver_cosim.py compares them with fig_cosim_step.py)
@@ -145,19 +146,27 @@ def step_matrix(scheme, h, c1, c2):
     return [[cols[j][i] for j in range(3)] for i in range(3)]
 
 
+@functools.lru_cache(maxsize=None)
 def stability_limit(scheme, ratio):
-    """Largest lam*H with spectral radius below 1 (None when it is still stable at H_CAP)."""
+    """Smallest lam*H at which the spectral radius reaches 1 (None when it is still below 1 up to H_CAP).
+    The scan also finds a narrow unstable window that closes again (Gauss-Seidel with Euler parts, ratio 5.9: 3.66 to 4.41, stable again up to 8.07)."""
     c1, c2 = C1, ratio * C1
     unit = lam(c1, c2)
     return _limit(lambda x: spectral_radius(step_matrix(scheme, x / unit, c1, c2)) < 1.0 - 1e-9)
 
 
+SCAN_GROWTH = 1.03       # shortcut: an unstable window narrower than about 3 % of its position is missed; make it smaller when a limit looks too large
+SCAN_START = 0.05        # below this lam*H every scheme here is stable (checked at 1e-3 only): the limits found are 2 and more
+
+
 def _limit(stable):
     lo, hi = 1e-3, 1e-3
+    if stable(hi):
+        hi = SCAN_START
     while stable(hi):
-        lo, hi = hi, hi * 1.5
-        if hi > H_CAP:
+        if hi >= H_CAP:
             return None
+        lo, hi = hi, min(hi * SCAN_GROWTH, H_CAP)
     for _ in range(50):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if stable(mid) else (lo, mid)

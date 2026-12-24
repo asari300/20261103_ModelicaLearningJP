@@ -9,7 +9,7 @@
 | ファイル | 内容 | 確かめた本文 |
 | --- | --- | --- |
 | `cosim_jacobi_linear_limits.csv` | 部品が厳密で入力が 1 次外挿の Jacobi 型の安定の限界 `λH`（C2/C1 を振る。幅 0.01 の細かい走査。20 まで無ければ空） | L3-7 |
-| `cosim_gs_euler_limits.csv` | 部品が Euler の Gauss–Seidel 型の限界。閉じた式、写像の細かい走査（幅 0.005）、`cosim.stability_limit` の粗い走査。比 5.9 と 6 で粗い走査は幅の狭い不安定域を飛ばす | L3-7 |
+| `cosim_gs_euler_limits.csv` | 部品が Euler の Gauss–Seidel 型の限界。閉じた式、写像の細かい走査（幅 0.005）、`cosim.stability_limit`（S205 の時点では、比 5.9 と 6 で粗い走査が幅の狭い不安定域を飛ばして 8.07・8.17 を返していた。S208 で走査を細かくして直し、今は閉じた式と合う） | L3-7 |
 | `cosim_gs_euler_order.csv` | 部品の順序を替える（比 r と 1/r）と限界は同じ | L3-7 |
 | `fixed_stable_edge.csv` | 固定刻みの Euler・RK4 が安定になる最小の歩数（20〜400 を調べた）と、そのときの刻み・演算・最大誤差。表の刻みの点も | L3-10 |
 | `tolerance_pairs.csv` | 許容誤差を 100 分の 1 にしたときの歩数比と最大誤差比（dassl、RC と Stiff2 の 6 組ずつ） | L3-1 |

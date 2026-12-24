@@ -63,7 +63,7 @@
 
 ## 同じ方法の名前
 
-OpenModelica の `-s` は、BDF の `dassl`・`ida`・`cvode`、汎用の RK の `gbode`、`euler`、`rungekutta` などを選びます [323]。ツールをまたぐと、同じ BDF が DASSL・CVODE・`ode15s`・`BDF` の名前で現れます。名前が同じでも、実装が同じとは文書から言えません。許容誤差の既定も、OpenModelica が 1e-6、Modelon が 1e-4、MapleSim が 1e-5 と違います（L3-2）。`dassl` について、手引きは DASPK2.0 を C に変換したものと書き [323]、1.27.2 のソースは DDASKR を呼びます [362]。両者の関係は L3-3 にあります（DDASKR は DASPK の変種で、版の対応は【未確認】）。FMU の中の方法は、OpenModelica の CS の FMU が Euler か CVODE で、ME の FMU は取り込む側（FMPy の `CVode` と `Euler`）が決めます（L3-5、L3-6）。
+OpenModelica の `-s` は、BDF の `dassl`・`ida`・`cvode`、汎用の RK の `gbode`、`euler`、`rungekutta` などを選びます [323]。ツールをまたぐと、同じ BDF が DASSL・CVODE・`ode15s`・`BDF` の名前で現れます。名前が同じでも、実装が同じとは文書から言えません。許容誤差の既定も、OpenModelica が 1e-6、Modelon が 1e-4、MapleSim が 1e-5 と違います（L3-2）。ただし MapleSim の 1e-5 は相対と絶対の両方で、可変刻みの CK45・RKF45・Rosenbrock だけに効き、この節の表に出る名前の値ではありません。`dassl` について、手引きは DASPK2.0 を C に変換したものと書き [323]、1.27.2 のソースは DDASKR を呼びます [362]。両者の関係は L3-3 にあります（DDASKR は DASPK の変種で、版の対応は【未確認】）。FMU の中の方法は、OpenModelica の CS の FMU が Euler か CVODE で、ME の FMU は取り込む側（FMPy の `CVode` と `Euler`）が決めます（L3-5、L3-6）。
 
 | 方法 | OpenModelica の `-s` | Rumoca | FMU の中・取り込み側 | ほかのツール | ライブラリ |
 | --- | --- | --- | --- | --- | --- |
