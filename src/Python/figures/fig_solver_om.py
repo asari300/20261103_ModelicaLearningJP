@@ -273,7 +273,7 @@ def build(out):
     svgplot.line_chart(
         out / 'tolerance_work_precision.svg', series,
         title='OpenModelica Stiff2: error against function evaluations as tolerance goes from 1e-3 to 1e-10 (log10 scale)',
-        desc='Stiff2 (eigenvalues -1 and -1000, 5 s) run with the OpenModelica 1.27.2 executable. log10 of the largest error against log10 of the number of right-hand-side evaluations, for dassl, cvode and gbode, with tolerance 1e-3, 1e-4, ..., 1e-10. All three curves fall as the tolerance tightens; gbode reaches a given error with the fewest evaluations here.',
+        desc='Stiff2 (eigenvalues -1 and -1000, 5 s) run with the OpenModelica 1.27.2 executable. log10 of the largest error against log10 of the number of right-hand-side evaluations, for dassl, cvode and gbode, with tolerance 1e-3, 1e-4, ..., 1e-10. All three curves fall as the tolerance tightens; Read at the same error, dassl needs the fewest evaluations here, gbode 1.1 to 2.1 times as many and cvode 1.8 to 3.4 times (log-log interpolation).',
         x_label='log10 of f evaluations', y_label='log10 of largest error')
     series = []
     for fmu, color, dash in zip(FMU_ORDER, ('#c1121f', '#1f6fb2', '#8a5a44', '#2a9d8f'), ('', '7 4', '9 3 2 3', '2 3')):

@@ -1,0 +1,5 @@
+model,max_error,f_dassl,f_gbode,f_cvode
+Stiff2,1e-05,175.4,192,594.1
+Stiff2,1e-06,238.6,279.7,604.3
+Stiff2,1e-07,336.3,488.1,1129
+Stiff2,1e-08,410,857.3,732

@@ -73,7 +73,7 @@ def _(dd, mo):
     | Jacobi 型、部品は厳密、1 次外挿 | {_show(_lim["jacobi-linear"])} |
     | Jacobi 型、部品は厳密、保持 | {_show(_lim["jacobi-hold"])} |
 
-    部品が Euler なら、05 章の陽 Euler の限界 `λ·H < 2` が連成にも現れる。精度を上げる外挿は、安定の余裕を減らす。
+    部品が Euler なら、05 章の陽 Euler の限界 `λ·H < 2` が連成にも現れる。Jacobi 型の 1 次外挿は、保持より安定の余裕が減る（限界は C2/C1 が大きいほど広がる）。
     """)
     return
 
