@@ -106,7 +106,7 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 | `optimization` | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） | 止まった（assert。最適化の目的関数がない） |
 | `auto`（最新版の既定） | 受理されない（unrecognized option） | 受理されない（unrecognized option） | 受理されない（unrecognized option） |
 
-`optimization` と `auto` は非推奨の一覧にありませんが、比べるために入れました。1.27.2 の実行体は `auto` を受理しません。
+`optimization` と `auto` は非推奨の一覧にありませんが、比べるために入れました。
 
 根拠は分けて読みます。公式の助言は、非推奨の一覧と置き換えの案までです。Stiff2 の `rungekutta` が nan になるのは、誤差制御のない固定刻みの陽的な方法を剛い系に使った一般論どおりで、公式の記述ではありません。`--symSolver` なしの `symSolverSsc` が「成功」と表示して不正な値を返すのは、手引きに書かれていない挙動です。
 
@@ -122,7 +122,7 @@ RoomControl（最大誤差 K、最後の列は切替の回数）:
 | 1e-8 | 122 | 4.069e-08 | 302 | 4.207e-08 | 3352 | 0.0007213 |
 | 1e-10 | 229 | 8.673e-10 | 547 | 1.168e-09 | 5027 | 5.205e-06 |
 
-RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1 になります。RoomControl の 1e-4・1e-6・1e-8・1e-10 の最大誤差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大誤差が許容誤差に単調に従いません。
+RC と Stiff2 は、表の許容誤差を 100 分の 1 ずつ下げると、歩数が 1.7〜2 倍、最大誤差が 35〜130 分の 1 になります。RoomControl の表の最大誤差は、S112 の記録（10 章）と全桁で一致しました。1e-3 の 0.01092 は 1e-4 の 0.02466 より小さく、切替のずれが積み上がる問題では、最大誤差が許容誤差に単調に従いません。
 
 | tolerance | dassl | ida | cvode | gbode |
 | --- | --- | --- | --- | --- |
@@ -131,11 +131,11 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 | 1e-8 | 0.0007213 | 0.0007213 | 6.348e-05 | 5.453e-07 |
 | 1e-10 | 5.205e-06 | 5.205e-06 | 4.053e-06 | 7.459e-08 |
 
-`dassl` と `ida` は同じ BDF 法で、最大誤差もほぼ同じです。`cvode` は 1e-4 で大きく、1e-8 では `dassl` より小さくなります。`gbode` は、表の 4 行とも最小でした。
+`dassl` と `ida` は同じ BDF 法で、最大誤差もほぼ同じです。`cvode` は表の 1e-4・1e-6 で大きく、1e-8・1e-10 で `dassl` より小さくなります。`gbode` は、表の 4 行とも最小でした。
 
 ## ソルバーに関わる旗
 
-実行体に旗を足した実行です。`-jacobian` の値は 6 つで、選べない値を渡すと、実行体は値の一覧を出して止まります。
+`-jacobian` の値は 6 つで、選べない値を渡すと、実行体は値の一覧を出して止まります。
 
 | 実行 | 旗 | 結果 | 注 |
 | --- | --- | --- | --- |
@@ -158,9 +158,9 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 | RoomControl・ida | `-noRootFinding` | 歩数 3533、f 評価 3849、最大誤差 0.03754 |  |
 | RoomControl・gbode | `-gbm=rungekutta -gbctrl=const` | 歩数 755、f 評価 3775、最大誤差 1.527e-05 |  |
 
-- `-jacobian` は `dassl` と `ida` だけに効きます。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では f の評価回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回と多くなります。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
+- `-jacobian` は `dassl` と `ida` だけに効きます。既定の `coloredNumerical`（L2-5）と `numerical` は、Stiff2 では数えた f の回数が同じで、`internalNumerical`（DASSL 内部の差分）は 258 回です（差の 56 は 28 回 × 2 状態で、数え方の違い）。`coloredSymbolical` と `symbolical` は、`--generateDynamicJacobian=symbolic` なしのコンパイルでは警告を出して数値に切り替わります。
 - `-noRootFinding` は、DASSL・IDA の内部の根探索を止めます。RoomControl は、歩数が 2021 から 3277 に増え、最大誤差が 0.0122 から 0.03754 になりました。
-- この教材の 1.27.2 の実行では、`-cvodeLinearMultistepMethod=CV_ADAMS` で選ばれた方法が BDF、`CV_BDF` で Adams-Moulton でした（`-lv=LOG_SOLVER` の印字で確認）。v1.27.2 の `cvode_solver.c` の 363・367 行の `strcmp` の条件と、読みが合います [371]。`-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` では、警告が BDF と固定点反復の組を挙げ、歩数が 581 から 6760 になりました。手引きは既定を BDF と Newton 反復とします [323]。最新版は未確認です。
+- この教材の 1.27.2 の実行では、`-cvodeLinearMultistepMethod=CV_ADAMS` で選ばれた方法が BDF、`CV_BDF` で Adams-Moulton でした（`-lv=LOG_SOLVER` の印字で確認）。v1.27.2 の `cvode_solver.c` の 363・367 行の `strcmp` の条件と、読みが合います [371]。`-cvodeNonlinearSolverIteration=CV_ITER_NEWTON` では、警告が BDF と固定点反復の組を挙げ、歩数が 581 から 6760 になりました。手引きは既定を BDF と Newton 反復とします [323]。1.28.0-dev.beta.2 では旗が指定どおりでした。
 - `-ls` と `-nls` は、手引き [310] の列挙だけを見ました（未実行）。
 
 ## 最新版（v2.0.0-dev）と、古い版
@@ -169,7 +169,7 @@ RC と Stiff2 は、許容誤差を 100 分の 1 にすると、歩数が 1.7〜
 
 ## 数値例（この教材で実行したもの）
 
-表は、手元の omc 1.27.2・MSL 4.1.0 で、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大誤差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。
+表は、モデルを `buildModel` し、実行体を旗を替えて動かした結果です。統計と最大誤差を [`data/solver-om/`](../../../data/solver-om/methods.csv) に置きました。
 
 ```bash
 python3 src/Modelica/solver-experiments/refresh_solver_om.py   # omc が要る。FMPy の入った環境で回すと、L3-5 の FMU の部分も更新する
@@ -179,7 +179,7 @@ python3 -m unittest tests/test_solver_om_results.py
 
 ![dassl・cvode・gbode の Stiff2 での許容誤差と f 評価回数の関係](../../../data/solver-om/tolerance_work_precision.svg)
 
-縦軸は最大誤差、横軸は f の評価回数（log10）です。この問題の評価回数は `dassl` と `gbode` で近く、他は未調査です。
+縦軸は最大誤差、横軸は f の評価回数（log10）です。図で同じ誤差を比べると、評価回数は `dassl` が最少、`gbode` が 1.1〜2.1 倍、`cvode` が 1.8〜3.4 倍です。
 
 ## よくある誤り
 
@@ -205,6 +205,6 @@ python3 -m unittest tests/test_solver_om_results.py
 - [362] [OpenModelica v1.27.2: `dassl.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/dassl.c)（確認日 2026-12-16。`rtol`・`atol`。2026-12-23 に再読: `info[2] = 1`（236〜238 行、コメントは「1 歩ごとに戻る」）、DDASKR の呼び出し（648 行）。本文を取得）。
 - [371] [OpenModelica v1.27.2: `cvode_solver.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c)（確認日 2026-12-16。`-cvodeLinearMultistepMethod` の条件の 363・367 行、許容誤差の 573・577 行、区間ごとの `CVodeSetStopTime` の 920〜922 行。本文を取得）。
 - [376] [OpenModelica 利用者の手引き 1.22: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html)（確認日 2026-12-16。`-s` の値に `heun`・`impeuler`・`trapezoid` があること。本文を取得）。
-- 【未確認】`-cvode*` の挙動（指定と逆の方法が選ばれる）が最新版で同じか。`-ls`・`-nls` の実行時の効果。DDASKR が出力点を越えて積分するか（DDASKR の文書は 404 で未取得）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
+- 【未確認】`-cvode*` の挙動（1.27.2 は指定と逆の方法が選ばれる）の、1.28 の正式版での確認（1.28.0-dev.beta.2 では指定どおり）。`-ls`・`-nls` の実行時の効果。DDASKR が出力点を越えて積分するか（DDASKR の文書は 404 で未取得）。手元の omc の結果の、CI での再現（CI にまだ足していない）。
 - [932] [OpenModelica v1.27.2: `perform_simulation.c.inc`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/perform_simulation.c.inc)（確認日 2026-12-23。`saveIntegratorStats`（368〜374 行）は、状態イベントの直後に `solverStatsTmp` を `solverStats` へ足す。主ループの「call solver from」が積分 1 回。本文を取得）。
 - [933] [OpenModelica v1.27.2: `solver_main.c`](https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/solver_main.c)（確認日 2026-12-23。表の数字は `data/open-causes-2026-12/euler_steps.csv`。`euler_ex_step`（772〜795 行）は `solverStatsTmp.nStepsTaken` を 1 ずつ増やす。`solverStatsTmp` を 0 に戻すのは `resetSolverStats` の 193 行（初期化）だけ。本文を取得）。

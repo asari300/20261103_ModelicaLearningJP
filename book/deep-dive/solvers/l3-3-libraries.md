@@ -104,11 +104,11 @@ SciPy・Julia・SUNDIALS を動かさずに、同じ名前の方法をこの教�
 
 | ライブラリの名前 | この教材の実装 | 同じ点・違う点 | 実験のページ |
 | --- | --- | --- | --- |
-| `RK45`（SciPy）、Dopri5 | `adaptive.py` の `integrate`、`rk.py` の `DOPRI5` | 係数と刻みの規則を SciPy に合わせた。許容誤差 1e-3・1e-6・1e-9 で `f` の評価は 121・397・1477 回。SciPy 自体は未実行 | [L2-2](l2-2-dormand-prince.md) |
+| `RK45`（SciPy）、Dopri5 | `adaptive.py` の `integrate`、`rk.py` の `DOPRI5` | 係数と刻みの規則を SciPy に合わせた（最初の刻み `h0` は呼び出し側が与える。L2-2）。許容誤差 1e-3・1e-6・1e-9 で `f` の評価は 121・397・1477 回。SciPy 自体は未実行 | [L2-2](l2-2-dormand-prince.md) |
 | `BDF`（SciPy）、CVODE・IDA・DASSL の BDF | `multistep.py` の `bdf_run` | 固定刻み・固定次数の BDF1〜6。A(α) は BDF3 で 86.03 度、BDF6 で 17.84 度。次数と刻みの自動選択はなし | [L2-4](l2-4-multistep.md) |
 | Adams（CVODE・LSODA の非剛性側） | `multistep.py` の `adams` | Adams–Bashforth と Adams–Moulton の重み。実軸の安定限界を計算した | [L2-4](l2-4-multistep.md) |
 | 陰的な方法（`Radau`、`BDF` の Newton 反復） | `implicit.py` の `implicit_run` | 後退 Euler と BDF2 の固定刻み、Newton 法と差分のヤコビアン。Radau IIA は未実装 | [L2-5](l2-5-implicit-newton.md) |
-| 陽的な RK（`RK23`・Simulink の ode2〜ode4 など） | `rk.py` の `EULER`・`HEUN`・`RK4` | Butcher 表と次数の検算。可変刻みは Dormand–Prince だけ | [L2-1](l2-1-runge-kutta-butcher.md) |
+| 陽的な RK（`RK23`・Simulink の ode2〜ode4 など） | `rk.py` の `EULER`・`HEUN`・`RK4`（ode1・ode2・ode4 に当たる。`RK23` と ode3 の Bogacki–Shampine は未実装） | Butcher 表と次数の検算。可変刻みは Dormand–Prince だけ | [L2-1](l2-1-runge-kutta-butcher.md) |
 
 対応は名前と方法の系統までで、同じ入力から同じ数字が出るかは確かめていません。
 
