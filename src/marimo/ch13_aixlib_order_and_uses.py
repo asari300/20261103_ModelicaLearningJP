@@ -58,7 +58,7 @@ def _(mo):
     | 説明 | 建物の性能シミュレーションのための Modelica モデルライブラリ。HVAC 系と、高次・低次の建物モデル |
     | 版 | 3.0.1（main の package.mo、最新のリリース v3.0.1 は 2026-06-23） |
     | ライセンス | 3-clause BSD（README）。一部の C 関数は別の BSD 系ライセンス |
-    | IBPSA | README に記述は無い。派生の関係は 12 章 |
+    | IBPSA | README に記述は見つからなかった。派生の関係は 12 章 |
     """)
     return
 

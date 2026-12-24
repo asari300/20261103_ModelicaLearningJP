@@ -122,7 +122,7 @@
 - **Jacobi 型・Gauss-Seidel 型**：前者は両方が刻みの始めの値を使い、後者は先に進んだ側の新しい値を後の側が使う。名前はこの章の整理で、preCICE の parallel・serial に近い（25 章）。
 - **代数ループ**：2 つの部分の出力が、同じ時刻の相手の入力に直接依存すること。交換だけでは解けず、反復（と緩和）か刻みのやり直しが要る（25 章）。
 - **緩和（under-relaxation）**：反復で新しい値と前の値を `ω : 1 - ω` で混ぜ、発散する反復を収束させる方法。線形の例では `0 < ω < 2/(1 + G Rs)`（25 章）。
-- **causality・variability・initial**：FMU の変数の属性。`causality` は役割（`parameter`・`input`・`output` など）で、`input` は呼び出し側が書き、`output` は読み、`parameter` は初期化の前に設定して以後は固定する。`variability` は値が変わる時点、`initial` は初期化の仕方（`exact`・`approx`・`calculated`）。入力に `initial` は書けず、`start` が要る（20・22 章）。
+- **causality・variability・initial**：FMU の変数の属性。`causality` は役割（`parameter`・`input`・`output` など）で、`input` は呼び出し側が書き、`output` は読み、`parameter` は初期化の前に設定し、`fixed` なら以後は固定、`tunable` なら通信点で変えられる。`variability` は値が変わる時点、`initial` は初期化の仕方（`exact`・`approx`・`calculated`）。入力に `initial` は書けず、`start` が要る（20・22 章）。
 - **start 値**：変数の初期値。`input` に `fmi2SetXXX` を呼ばなければ、FMU は `start` を使う。Modelica 由来の FMU では `TEnv`・`Q` の start が 0.0 で、`.mo` の既定値は入らない（22 章。21 章に依る）。
 - **出力の 1 刻みの遅れ**：入力を刻みの始めの値で保持し、次の通信点で出力を記録すると、入力を直接返す FMU の出力が前の通信点の入力になること。FMPy の順序に依存し、すべての master に一般化しない（22 章）。
 - **高水準と低水準（`simulate_fmu` と `FMU2Slave`）**：前者は入力表を渡すと補間・刻み・記録を FMPy が行う。後者は呼び出し順とループを自分で書く。入力が出力に依存する閉ループは後者（22 章）。

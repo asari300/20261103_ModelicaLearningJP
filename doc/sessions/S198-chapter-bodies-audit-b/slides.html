@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S198 13〜24 章の本文の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S198 章の本文の監査 b">
+
+<section class="slide" id="S01">
+  <span class="tag">S198 · 2026-12-23 · 監査</span>
+  <h1>13〜24 章の本文を、説明まで独立に読む</h1>
+  <p class="lead">数字の誤りは 0 件。誤りは理由・条件・記録の古さにあった</p>
+  <div class="big">確認済み <b>11</b> ・ 直した <b>11</b> ・ 未再現 <b>4</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>何を確かめたか</h1>
+  <ul>
+    <li>12 章を最初から最後まで読み、「A だから B」「A のとき B」の主張を拾った（258 件）</li>
+    <li>計算は再計算、コードの挙動は C と Rust と Python の実物、記録は data と台帳に当てた</li>
+    <li>新しい取得はしない。一次資料が要る疑いは「未再現」に分けた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">誤りの型</span>
+  <h1>見つかった誤り</h1>
+  <table>
+    <tr><th>型</th><th>例</th></tr>
+    <tr><td>数えていない要素</td><td>13 章 時定数は最大 3 つ、空気の容量を足すと 4 つ</td></tr>
+    <tr><td>古い「実行していない」</td><td>15 章 VCLib は 2026-12-09 に読み込みを試みて失敗している</td></tr>
+    <tr><td>章の中身が替わった後の矢印</td><td>18 章 次の 19 章は IDE の歴史ではなく版の年表</td></tr>
+    <tr><td>条件を書かない言い切り</td><td>21 章 300.64 K は T_eq = 305 K の値、22 章 parameter は fixed の話</td></tr>
+    <tr><td>確かめずに「無い」</td><td>23 章 順序を見る試験は無い、は入れ替えると落ちる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現</span>
+  <h1>23 章の「順序の試験は無い」を作業用のコピーで確かめた</h1>
+  <table>
+    <tr><th>書き換え</th><th>落ちた試験</th></tr>
+    <tr><td>なし</td><td>0（7 件成功・1 件 ignore）</td></tr>
+    <tr><td>成功の経路で dlclose を先に</td><td>1</td></tr>
+    <tr><td>戻る経路の破棄の順を逆に</td><td>4</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="章を読み、主張を拾い、再計算か実物で確かめ、失敗する試験で守って直す">
+    <rect class="svg-box" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">12 章を読む</text>
+    <line class="svg-line" x1="190" y1="130" x2="300" y2="130"/>
+    <rect class="svg-box" x="300" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="385" y="136" text-anchor="middle">再計算・実物</text>
+    <line class="svg-line" x1="470" y1="130" x2="580" y2="130"/>
+    <rect class="svg-box-accent" x="580" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="680" y="136" text-anchor="middle">試験で守って直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_chapter_bodies_b</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">30</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">数字の誤り</span></div>
+    <div class="kpi"><span class="n">11</span><span class="l">直した指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>fig_fossee_map の古い章番号（03・04・19）と CSV を直すか（既定は直さない）</li>
+    <li>演習 13 の問いの前提「記述が無い」を「見つからなかった」に揃えるか（既定は直さない）</li>
+    <li>カタログの VCLib の欄を「読み込みに失敗」に書き換えるか（既定は触らない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -103,4 +103,5 @@
 | [S194-open-causes-round2](2026-12-23-S194-open-causes-round2.md) | `book/deep-dive/{optimization,solvers}` の 19 ページで S194 に書き直した文（46 文の切り分けの結果） | 文末の連続と読点の 4 か所だけ直した（意味・数字は実験の結果）。「版」を「バージョン」に替える提案は採っていない |
 | [S195-open-causes-round2-audit](2026-12-23-S195-open-causes-round2-audit.md) | `book/deep-dive/{optimization,solvers}` の 9 ページで S195 に直した文（監査の結果の置き換え） | 言い回しは直さなかった（事実の置き換えだけ。run と verify は合った）。「版」を「バージョン」に替える提案は採っていない |
 | [S196-omc-version-drift](2026-12-23-S196-omc-version-drift.md) | `doc/reports/2026-12-23-omc-1.28-drift.md`（報告書の本文） | 短い主題のあとの読点 4 か所を外し、確かめていない「乱数を使わない決定的な記録」の語を外した（意味・数字は同じ。「版」を「バージョン」に替える提案は採っていない） |
+| [S198-chapter-bodies-audit-b](2026-12-23-S198-chapter-bodies-audit-b.md) | S198 が 13〜24 章で書き換えた 12 文 | 短い主題のあとの読点 1 か所だけ外した（読点のみ）。「版」を「バージョン」に替える提案は採っていない |
 | [S199-chapter-bodies-c](2026-12-23-S199-chapter-bodies-c.md) | `book/chapters/` の 25・26・28・29・32・33・36 章で S199 に直した 23 か所の文（と写し） | 言い回しは直さなかった（lint の候補は 0 件。意味が変わる恐れ 16 件はすべて意図した事実の訂正と重複文の削除）。run と verify は合った。「版」を「バージョン」に替える提案は採っていない |

@@ -11,7 +11,7 @@
 
 ## 対象と位置づけ
 
-AixLib は RWTH Aachen University の E.ON Energy Research Center で開発されている。README は「建物の性能シミュレーションのための Modelica モデルライブラリ」と述べ、HVAC 系のモデルと、高次・低次の建物モデルを含むと書く [110]。[12](12-ibpsa.md) の表のとおり、IBPSA を核とする 4 つの派生の 1 つである。ただし AixLib の README に IBPSA の記述は無い。
+AixLib は RWTH Aachen University の E.ON Energy Research Center で開発されている。README は「建物の性能シミュレーションのための Modelica モデルライブラリ」と述べ、HVAC 系のモデルと、高次・低次の建物モデルを含むと書く [110]。[12](12-ibpsa.md) の表のとおり、IBPSA を核とする 4 つの派生の 1 つである。ただし AixLib の README に IBPSA の記述は見つからなかった。
 
 最新のリリースは v3.0.1（2026-06-23 公開）で、main の `package.mo` も 3.0.1 を宣言する [111][113]。ライセンスは README が 3-clause BSD と書き [110]、`UsersGuide` の License は「修正した 3-clause BSD」で、著作権者を RWTH Aachen University と表記する [112]。気象ファイルを読む C 関数（`getTimeSpan.c`）だけは NetBSD 財団の別の BSD 系ライセンスが付く [112]。GitHub の API は license を `null` と返す [113]。再配布するときは License の全文を読む。
 
@@ -47,7 +47,7 @@ AixLib は RWTH Aachen University の E.ON Energy Research Center で開発さ�
 
 **1. 配管の部分負荷。** 11 章の表（09 章の配管、L = 10 m、D = 0.05 m、cp = 4184）の 2 行を使う。流量 1 kg/s、dT = 10 K で熱は 41.84 kW、遅れは 19.55 s。流量を 0.1 kg/s に下げると、熱は 4.184 kW に減り、遅れは 195.5 s に伸びる。流量が 1/10 になると、熱は 1/10、遅れは 10 倍である。旧版の演習が 42 kW と書いたのは cp = 4200 を使った値で、4184 との差は 0.38 % である。遅れは配管の長さに比例し、10 m の配管の値を地区の配管の長さに読み替えてはならない。
 
-**2. 次数と時定数。** 10 章の C = 1e6 J/K、G = 100 W/K では `R = 1/100 = 0.01 K/W`、`tau = R*C = 10000 s`。時定数は 1 つで、C が 1 つ、R が 1 つである。`OneElement` を nExt = 3 にすると、外壁の C は 3 つ、R は 4 つ、窓の R が別に 1 つになる。壁の蓄熱だけで状態が 3 つあるので、時定数は最大 3 つで、1R1C の 1 つの値 10000 s には畳めない。R と C の値を AixLib の実際のパラメータで決めた計算は、していない。
+**2. 次数と時定数。** 10 章の C = 1e6 J/K、G = 100 W/K では `R = 1/100 = 0.01 K/W`、`tau = R*C = 10000 s`。時定数は 1 つで、C が 1 つ、R が 1 つである。`OneElement` を nExt = 3 にすると、外壁の C は 3 つ、R は 4 つ、窓の R が別に 1 つになる。壁の蓄熱で状態が 3 つ、空気の容量を足すと 4 つなので、時定数は最大 4 つで、1R1C の 1 つの値 10000 s には畳めない。R と C の値を AixLib の実際のパラメータで決めた計算は、していない。
 
 **結果の区分。** 配管の値と 10 章の値は 11 章・10 章と同じ Python の計算（手元で実行）。`OneElement` の応答が 1R1C とどれだけ違うかは、パラメータを揃えた比較をしていないので書けない。
 
@@ -109,7 +109,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 ```
 
-1 本目は 11 章の CSV と SVG を作り直す。この章の配管の数値は 11 章のモジュールの出力と同じである。
+1 本目は 11 章の CSV と SVG を作り直す。
 
 ## 期待結果と図の読み方
 
@@ -117,7 +117,7 @@ python3 -m unittest tests.test_book_figures -v
 
 11 章の図の再掲である。横軸は質量流量 kg/s、縦軸は遅れ s。1 kg/s の点が 19.55 s、流量が小さいほど遅れは急に長くなる。数値例 1 の「流量が 1/10 になると遅れが 10 倍」を、この曲線の上で確かめる。
 
-結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（ページを取得して表を読んだ。第三者の結果で、未再現）、Python の計算（手元で実行）、AixLib の例の実行（手元で実行）。
+結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（表を読んだ。第三者の結果で未再現）、Python の計算（手元で実行）、AixLib の例の実行（手元で実行）。
 
 ## よくある誤りと切り分け
 
@@ -143,7 +143,7 @@ python3 -m unittest tests.test_book_figures -v
 ## 制約と出典
 
 - 確認日: 2026-12-02 UTC。[116] は表を直接取得して読んだ。そのほかは取得して要約モデルを経由して読んだ（要旨のみ）。全文は読んでいない。
-- 取得・実行したのは AixLib v3.0.1 の `SimpleRoomOneElement` だけ（手元。CI の `ibpsa-aixlib` ジョブが同じ検査を回す）。SDF・Modelica_DeviceDrivers は入れていない。
+- 取得・実行したのは AixLib v3.0.1 の `SimpleRoomOneElement` だけ（手元）。SDF・Modelica_DeviceDrivers は入れていない。
 - 【未確認】: IBPSA と AixLib の部品の差、SDF と Modelica_DeviceDrivers の中身、`DistrictHeatingCooling` の中身、試験ページで検証が 0 の理由、README が案内する submodule の扱い（main のルートの一覧に `.gitmodules` は見えなかった）。
 - 版: AixLib 3.0.1（main、リリース v3.0.1）。MSL 4.0.0。
 - [110] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md
