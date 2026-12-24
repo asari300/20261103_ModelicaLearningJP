@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S210 入口と参照のページの監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S210 入口と参照のページの監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S210 · 2026-12-24 · 保守</span>
+  <h1>用語集と入口は、直した本文の写しが古くなる</h1>
+  <p class="lead">章・資料に 160 件の直しが入った後、写しの条件が落ちていないかを頭から読んだ</p>
+  <div class="big">確認して直した指摘 <b>16 件</b>（中 7・低 9）、未再現 <b>2 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>用語集 295 項目、目次、掘り下げの入口 3 本、ブラウザの入口、付録 A の 4 ページを読む</li>
+    <li>引いたページの現行の文と突き合わせ、数字は再計算する</li>
+    <li>再現したものは、先に落ちる試験を書いてから直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>箇所</th><th>内容</th></tr>
+    <tr><td>識別可能性</td><td>σ²(JᵀJ)⁻¹ は標準偏差でなく共分散（0.01 と 0.1）</td></tr>
+    <tr><td>離散の随伴</td><td>連続の随伴のずれは節点の取り方しだい。同じ節点なら差は 0</td></tr>
+    <tr><td>到着コスト</td><td>窓の中の雑音をフィルタと同じにしたときだけ一致</td></tr>
+    <tr><td>方向微分</td><td>宣言は既定で false。fmuExperimental の CS だけ true</td></tr>
+    <tr><td>陰 Euler</td><td>1 未満は λ&lt;0 のとき</td></tr>
+    <tr><td>最適化の入口</td><td>ノートの無いページは 17 あり、一部は 1.28.0-dev の結果</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>古い写しの出どころ</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="直した本文から用語集と入口へ条件が写らない図">
+    <rect class="svg-box-accent" x="40" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="150" y="136" text-anchor="middle">章・資料を直す</text>
+    <line class="svg-line" x1="260" y1="130" x2="540" y2="130"/>
+    <rect class="svg-box" x="540" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="650" y="136" text-anchor="middle">用語集・入口が古い</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_entry_pages_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">15 / 17</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">直した後の失敗</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>src/marimo/README.md の同じ言い切りの直し（親の判断）</li>
+    <li>optimizerNP の既定値は一次資料待ち</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

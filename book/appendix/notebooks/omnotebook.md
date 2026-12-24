@@ -23,7 +23,7 @@ OMNotebook の単独のリポジトリ（`OpenModelica/OMNotebook`）は、最�
 
 ## 入れ方
 
-Linux（Debian・Ubuntu 系）では、apt の `openmodelica` が `omnotebook`・`drmodelica`・`drcontrol` に依存し、手元はどれも 1.27.2-1 で入っています（`apt-cache depends` と `dpkg -s`、手元で確認）。`omnotebook` の中身は 22 ファイルで、実行ファイル `/usr/bin/OMNotebook`、ヘルプの `OMNotebookHelp.onb`、`commands.xml`、`stylesheet.xml` などです。DrModelica の `.onb`（227 本）と DrControl の `.onb`（19 本）は、別の `drmodelica`・`drcontrol` パッケージが `/usr/share/omnotebook/` に置きます（手元で `dpkg -L`）。ガイドは DrControl が `share/omnotebook/drcontrol` にあると書きます [870]。Windows と macOS の配布に何が入るかは【未確認】です。
+Linux（Debian・Ubuntu 系）では、apt の `openmodelica` が `omnotebook`・`drmodelica`・`drcontrol` に依存し、2026-12-17 の手元はどれも 1.27.2-1 でした（`apt-cache depends` と `dpkg -s` で確認）。`omnotebook` の中身は 22 ファイルで、実行ファイル `/usr/bin/OMNotebook`、ヘルプの `OMNotebookHelp.onb`、`commands.xml`、`stylesheet.xml` などです。DrModelica の `.onb`（227 本）と DrControl の `.onb`（19 本）は、別の `drmodelica`・`drcontrol` パッケージが `/usr/share/omnotebook/` に置きます（手元で `dpkg -L`）。ガイドは DrControl が `share/omnotebook/drcontrol` にあると書きます [870]。Windows と macOS の配布に何が入るかは【未確認】です。
 
 入れるのに管理者権限（sudo）が要る操作は、この付録では実行していません。手元はすでに OpenModelica が入っていました。入れ方は [02 実行環境](../../chapters/02-environment.md) の OpenModelica の項にあります。
 
