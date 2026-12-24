@@ -103,7 +103,7 @@
 </ul>
 <p>同じ離散化の Python の 1 次元モデル（<code>fv_1d</code>）は、記録と最大 1.0e-6 K で一致した。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 2: CFD と 0D の連成"><h2>数値例 2: CFD と 0D の連成</h2><p><code>run_field.py</code> が <code>foamRun</code> を 10 s ごとに区切り、cold 面の熱流束を熱容量 1e5 J/K の 0D と 3000 s 交換した（run 42460522590）。0D は 300 K から 302.793333 K まで単調に上がった。</p>
-<p>hot 壁から入った 1.35799e7 J に対し、蓄熱（固体と 0D）の合計は 1.35798e7 J、ずれは 9.7e-6。0D が受けたのは (302.793333 - 300) × 1e5 = 279333 J で、入熱の 2.1%（計算）。独立した 1 次元モデルとの差は固体 7.5e-5 K、0D 1.9e-5 K。</p>
+<p>hot 壁から入った 1.35799e7 J に対し、蓄熱（固体と 0D）の合計は 1.35798e7 J、累積ずれは最大 9.7e-6。0D が受けたのは (302.793333 - 300) × 1e5 = 279333 J で、入熱の 2.1%（計算）。独立の 1 次元モデルとの差は固体 7.5e-5 K、0D 1.9e-5 K。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_recorded_convergence.py
 python3 -m unittest tests.test_openfoam_field -v
 </code></pre>

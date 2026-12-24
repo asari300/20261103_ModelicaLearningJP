@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
 <title>Per-step factor of T1 - T2 against H (toy)</title>
-<desc>Factor by which the temperature difference is multiplied in one communication step, 0 to 24000 s. The true factor and the Gauss-Seidel factor are the same curve. Jacobi with exact parts stays between 0 and minus 0.13. Jacobi with one explicit Euler step per part falls below minus 1 beyond 16000 s, where the difference grows at every step. Dashed lines mark 1 and minus 1.</desc>
+<desc>Factor by which the temperature difference is multiplied in one communication step, 0 to 24000 s. The true factor and the Gauss-Seidel factor are the same curve. Jacobi with exact parts keeps falling, to minus 0.13 at 16000 s and minus 0.36 at 24000 s, and never reaches minus 1. Jacobi with one explicit Euler step per part falls below minus 1 beyond 16000 s, where the difference grows at every step. Dashed lines mark 1 and minus 1.</desc>
 <rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
 <line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
 <text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2.0</text>

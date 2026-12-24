@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S199 25〜36 章の本文の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S199 25〜36 章の本文の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S199 · 2026-12-23 · 保守</span>
+  <h1>25〜36 章の本文の独立の監査</h1>
+  <p class="lead">説明の主張を頭から読み、再計算と記録で確かめた</p>
+  <div class="big">数値の誤り <b>0 件</b>、理由・条件・一般化の誤り <b>12 件</b>を直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>演習の監査は数値の誤り 0 件で、誤りは理由・条件・一般化にあった</li>
+    <li>章の本文を頭から読み、「A だから B」「一般に」「必ず」を確かめる</li>
+    <li>先に落ちる試験で再現し、最小の変更で直す</li>
+    <li>字数が上限以上の章は 1 字も増やさない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>章</th><th>内容</th></tr>
+    <tr><td>25</td><td>Jacobi 型の係数は -0.13 で止まらず 24000 s で -0.36。陽 Euler の限界は Jacobi 型だけ</td></tr>
+    <tr><td>28</td><td>標本間隔が短いと切替が多い（逆だった）。実効の半幅は上限で実測は半分</td></tr>
+    <tr><td>33</td><td>10 % の限界は雑音 0.2 K のとき。最悪の和は ±0.12</td></tr>
+    <tr><td>36</td><td>MPC の逸脱が最小になるのは R = 2.5 から。R の増加が良いのは 2〜6 K/kW</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="読む、確かめる、試験で再現、直す、写しと字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">章を読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">再計算で確認</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">試験で再現</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・写す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_chapter_bodies_c</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">12</span><span class="l">直した指摘</span></div>
+    <div class="kpi"><span class="n">14</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">増えた字数の章</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>「実効の半幅」を上限を指す語として残してよいか</li>
+    <li>30 章の解除の過ぎ振れを計算するか、文を弱めるか</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
