@@ -33,9 +33,9 @@
 - 関連する既存の試験（`test_omc_version_drift` 16・`test_notebook_appendix` 22・`test_entry_docs_counts` 3・`test_deep_dive_shape` 11・`test_chapter_bodies_a` 30・`_b` 30・`_c` 17・`test_deep_dive_bodies_o2` 19・`_s1` 25・`test_optimization_new_pages_audit` 23・`test_browser_entry` 5・`test_book_shape` 9）: 通った（計 210 件）。
 - 字数（`prose_chars`、前 → 後）: `omnotebook.md` 3987 → 3991（上限 4000）。ほかの付録 3 ページは触っていない（index 2749、jupyter 3874、marimo 2606）。
 - omc: 手元は `v1.28.0-dev.beta.2+cmake`（教材と CI は 1.27.2）。`omc --help=optimizerNP` を 1 回呼び、説明が出ないことだけを見た。結論には使っていない。
-- 最後の検査（HEAD `da000d3`、main 2870257 に追いついた状態）: `validate_all.py`（core 全体）PASS=1654 FAIL=0 SKIP=0（1524.3 s の試験、全体 25 分 30 秒。ほかの作業者の core が終わるのを待ってから 1 回だけ回した）。
-- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --ignore-scripts` と `npm run build`、164 ページ）と `tests/test_site_build.py`・`test_omc_version_drift.py`・`test_entry_pages_audit.py` を合わせて 48 件 OK。
-- `build_slides.py`: 36 章・489 枚、差 0。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_catalog.py build`: `catalog/` の差 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S210 を含む）、リンク 文書 834 件・相対リンク 1958 件・切れ 0 件。
+- 最後の検査（HEAD `f88a15e`、main 4497c1d を含めた状態）: `validate_all.py`（core 全体）PASS=1682 FAIL=0 SKIP=0（1531.9 s の試験、全体 25 分 35 秒）。途中の回（S208 まで取り込んだ状態）は PASS=1671 FAIL=0 SKIP=0、その前の回（S210 の直しの直後）は PASS=1654 FAIL=0 SKIP=0。最後の 1 回は、ほかの作業者の core が動いていないことを確かめてから回した。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --ignore-scripts` と `npm run build`、164 ページ。最後の merge のあとも再ビルド）と `tests/test_site_build.py`・`test_omc_version_drift.py`・`test_entry_pages_audit.py` を合わせて 48 件 OK。
+- `build_slides.py`: 36 章・489 枚、差 0。`build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。`build_catalog.py build`: `catalog/` の差 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S210 を含む）、リンク 文書 844 件・相対リンク 1966 件・切れ 0 件（最後の merge のあと）。
 - `git status --porcelain --ignored` の `!!` に、試験が読むデータ（`.txt`・`.csv`・`.md`・`.json`）は無い（`.venv/`・`.yomiyasu/`・`site/.astro/`・`site/dist/`・`__pycache__` だけ）。
 - 検証の区分: 実行した（手元、Python の標準ライブラリだけ。omc は 1.28.0-dev で `--help` を 1 回）。FMU・実機・CI は動かしていない。
 - 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金・支払・支出上限・payment・spending limit・billing）: 0 件（検索語を書いたこの行そのものを除く）。`git log main..HEAD --format=%ae` は noreply だけ。
@@ -46,4 +46,5 @@
 - `src/marimo/README.md:104` の「ノートにしていないページ」の言い切り（`src/` は範囲の外。`book/deep-dive/optimization/index.md:247` と同じ直しが要る。既定: 親が直す）。
 - `optimizerNP` の「既定の 3」（一次資料が要る。既定: 今のまま）。
 - OMNotebook の `.onb` の本数（245 本、空白 2 本）は 1.27.2 の配布でしか再現できない（既定: 今のまま）。
-- 作業中の規則違反: なし。拒否された呼び出し: なし。
+- S208・S209 が直した文（L2-5 の 76 %・93 分の 1 の括弧、L2-9 の山の原因、L3-10 の発散しない最小の歩数と落ち着く限界、L3-9 の 492 回、L3-1 の誤差 1e-5〜1e-8 と `-jacobian`）の写しを、用語集・目次・入口 3 ページ・付録・ブラウザの入口で grep した。古い形の写しは 0 件（直さなかった）。
+- 作業中の規則違反: なし。拒否された呼び出し: なし。利用上限で作業が一度止まり、親の連絡で再開した（終わった作業はやり直していない）。
