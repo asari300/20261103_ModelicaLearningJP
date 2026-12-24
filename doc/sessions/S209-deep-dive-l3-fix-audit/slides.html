@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S209 掘り下げ L3 の直し 38 件の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S209 掘り下げ L3 の直し 38 件の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S209 · 2026-12-24 · 保守</span>
+  <h1>L3 の「直した後の文」38 件を別の書き方で確かめた</h1>
+  <p class="lead">S205（ソルバー 23 件）と S206（最適化 15 件）を、別の関数・別の種・別の条件で</p>
+  <div class="big">誤り <b>1 件</b>、範囲・条件・版の不足 <b>5 件</b>、支持 <b>31 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>直した文ごとに、書き手と別の形で再計算する</li>
+    <li>消した文が同じページに残るか、写しの演習・用語集が合うかを見る</li>
+    <li>手元の omc は 1.28.0-dev.beta.2。1.27.2 の数字の判定には使わない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な指摘</h1>
+  <table>
+    <tr><th>ページ</th><th>内容</th></tr>
+    <tr><td>L3-10</td><td>「実際の限界は Euler 91 歩、RK4 67 歩」の「安定」は発散しないだけ。落ち着くのは 95 歩と 68 歩</td></tr>
+    <tr><td>L3-1</td><td>「<code>dassl</code> が最少」は誤差 1e-5〜1e-8 の範囲の話</td></tr>
+    <tr><td>L3-9</td><td>世代ごとの置き換えの損は 60〜252 回で約 1 割、492 回は 4 割</td></tr>
+    <tr><td>L3-7</td><td>総説の順序の助言は、この系では逆（小さい部品を先が 1〜10% 小さい）</td></tr>
+    <tr><td>L3-4</td><td>「上の表」は「下の表」</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="直した文を抜く、別の書き方で再現、分類、直す、字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">直した文を抜く</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の書き方で再現</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">5 つに分類</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・字数</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_l3_fix_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">38</span><span class="l">確かめた直し</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">omc を動かした回数（1.28）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字を超えたページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>1.28 では最初でないパラメータの感度が別の変数に出る。上流への報告の候補にまとめるだけ</li>
+    <li>L3-1 の「よくある誤り」の版の書き方は、ページが 4000 字で直せない</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
