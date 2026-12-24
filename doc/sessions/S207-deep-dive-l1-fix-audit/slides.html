@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S207 掘り下げ L1 の直した文 38 件の独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S207 掘り下げ L1 の直した文 38 件の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S207 · 2026-12-24 · 保守</span>
+  <h1>S201・S202 が直した文 38 件の独立の監査</h1>
+  <p class="lead">書き手の試験が通っても、一部の点だけで確かめた主張は誤りうる</p>
+  <div class="big">誤り <b>3 件</b>、書き方が足りない <b>8 件</b>、確かめられなかった <b>2 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>直した後の 38 文を、別の実装・別の種・別の条件で再計算する</li>
+    <li>範囲・条件・版の書き方、逆向きの直しすぎ、写し漏れ、試験が文を守るかを見る</li>
+    <li>再現したものは、先に落ちる試験を書いてから直す</li>
+    <li>ページは 4000 字以内。削るのは同じページに残る重複だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>箇所</th><th>内容</th></tr>
+    <tr><td>solvers L1-10</td><td>Ts = 1 s が少ないのは 20 s・rtol 1e-6 だけ。40 s は連続 232 に対し 284</td></tr>
+    <tr><td>solvers L1-4</td><td>0.1 V の逆転は刻みの上限の影響。歩数を選ぶと 12・12・12、逆転は 0.3 V から</td></tr>
+    <tr><td>solvers L1-6</td><td>atol は rtol × 終わりの y 以下で効く。y の 1/1000 でも rtol の 162 倍</td></tr>
+    <tr><td>solvers L1-9</td><td>「多くても実行される」は 1.28.0-dev の結果。1.27.2 は未確認</td></tr>
+    <tr><td>optimization L1-5</td><td>12 反復は h = 1e-4 と 1e-6 の 2 点だけ。許容誤差 1e-3 の h = 1e-5 は 60 反復で止まらない</td></tr>
+    <tr><td>optimization L1-7</td><td>w を連続に取ると超過は 0 にならず μ に反比例。0 は格子の産物</td></tr>
+    <tr><td>optimization L1-13</td><td>d &lt; 1.5 は r1 &gt; 0.25 でなく 0.21 にあたる（74 % は境界が合っていない）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="直した文を読む、別の条件で再計算、先に落ちる試験、直す、字数の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">直した文を読む</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">別の条件で再計算</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">先に落ちる試験</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">直す・字数</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_l1_fix_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">38</span><span class="l">確かめた文</span></div>
+    <div class="kpi"><span class="n">17</span><span class="l">直す前に落ちた試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">4000 字を超えたページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>05 章の「5/dt 回積み上がり」を上限の見積もりと直すか</li>
+    <li>1.27.2 で「食い違わなければ実行される」を確かめるか</li>
+    <li>delayMax と刻みの上限は仕様の原文で確かめるか</li>
+    <li>CI の結果は親がマージ後に確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

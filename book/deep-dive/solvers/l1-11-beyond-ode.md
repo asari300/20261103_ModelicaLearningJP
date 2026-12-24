@@ -90,7 +90,7 @@ python3 -m unittest tests/test_solver_extra_b.py
 - 「SDE も、刻みを細かくすれば ODE と同じ次数で収束する」: Euler–Maruyama の強収束は、雑音が状態に比例する例では 0.5 次です（雑音が一定なら 1 次）。確認: 刻みを 4 分の 1 にして、誤差が半分になるかを見る。
 - 「遅延は、無視しても近似になる」: この例では無視すると 6e-6 に減るだけですが、遅延ありの解は符号を変えながら大きくなります（t = 5・7・9・11 で -2.6・3.86・-5.5・7.49）。確認: 遅延を 0 にした解と比べる。
 - 「PDE の剛さは、物理の時定数だけで決まる」: 格子の細かさでも増えます。確認: 格子を 2 倍にして、最大の固有値の大きさを見る。
-- 「`delay` の `delayMax` は、あとで足せばよい」: 履歴の保存量に効きます（刻みの上限を決めるのは最小の遅延で、`delayMax` ではありません）。確認: 仕様の演算子の項を読む。
+- 「`delay` の `delayMax` は、あとで足せばよい」: 履歴の保存量に効きます（刻みの上限と `delayMax` の関係は【未確認】）。確認: 仕様の演算子の項を読む。
 
 ## もっと深く
 
@@ -102,7 +102,7 @@ python3 -m unittest tests/test_solver_extra_b.py
 ## 出典
 
 - 確認日: 2026-12-17。Python 3.14.7 で実行（手元）。
-- 本文の監査（S201、2026-12-24）: 加法雑音の傾きは `data/deep-dive-bodies-2026-12-s1/` の `em_additive.csv`（10 種）、後退 Euler の時間の歩数は `be_time_steps.csv`、遅延ありの解は `beyond_ode.dde_exact`。`delayMax` の文は本文 77 行の記述（[782]）に合わせた（仕様の原文は取り直していない）。
+- 本文の監査（S201、2026-12-24）: 加法雑音の傾きは `data/deep-dive-bodies-2026-12-s1/` の `em_additive.csv`（10 種）、後退 Euler の時間の歩数は `be_time_steps.csv`、遅延ありの解は `beyond_ode.dde_exact`。`delayMax` の文は本文 77 行の記述（[782]）に合わせた。`delayMax` と刻みの上限の関係は、仕様の原文を取り直していないので【未確認】（S207）。
 - [782] [Modelica 仕様 3.6: Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-17。`delay` の項（3.7.4.1）。本文を取得）。
 - [793] [SciML DiffEqDocs: SDE Solvers（`sde_solve.md`）](https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/sde_solve.md)（確認日 2026-12-17。`EM` は強い意味で 0.5 次。解法の一覧を読んだ。master の版）。
 - [795] [SciML DiffEqDocs: DDE Solvers（`dde_solve.md`）](https://raw.githubusercontent.com/SciML/DiffEqDocs.jl/master/docs/src/solvers/dde_solve.md)（確認日 2026-12-17。`MethodOfSteps` の説明。冒頭の表と推奨の節を読んだ。master の版）。

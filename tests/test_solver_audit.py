@@ -272,7 +272,8 @@ import stiff_rri as sr  # noqa: E402
 
 
 class NewPagesClocks(unittest.TestCase):
-    """L1-10: Ts = 1 の歩数が連続より少ない理由は、入力が滑らかだからではない（不安定な応答が大きくなり rtol が刻みを広げる）。"""
+    """L1-10: Ts = 1 の歩数が連続より少ない理由は、入力が滑らかだからではない（理由はティックの間の系の固有値。S207: これが成り立つのは 20 s・rtol 1e-6 の条件で、40 s や rtol 1e-8 では逆転する）。
+    以前の説明（応答の発散で刻みが広がる）は S201 で誤りと分かった。この試験の主張は事実の数（試行の数）で、直した理由とは食い違わない。"""
 
     def test_with_a_stable_gain_the_clocked_run_needs_more_steps_than_the_continuous_one(self):
         self.assertGreater(clocked.radius(1.0, kp=4.0), 1)          # 元の例は Ts = 1 で不安定
