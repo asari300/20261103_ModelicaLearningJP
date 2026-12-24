@@ -37,8 +37,8 @@ L1-3〜L1-5 と同じデータ（種 33）です。G は W/K、C は J/K の推�
 | least_squares の trf, jac=2-point | log | far | 8 | 7 | 100.9607 | 986844.2 | 8（Gauss-Newton (far)） |
 | least_squares の trf, closed-form Jacobian | log | far | 8 | 7 | 100.9607 | 986844.2 | 8（Gauss-Newton (far)） |
 
-- 収束した行は、どれも G = 100.9607、C = 986844.2 に着きます。例外は 2 つで、既定の許容誤差（`xatol`・`fatol` が 1e-4 の絶対値）で止めた対数座標の Nelder–Mead 法（100.9632、986839.7）と、生の座標の BFGS（100.9487、987016.3。状態は「精度の損失」）です [711]。
-- Nelder–Mead 法は、同じ初期単体を渡すと、自作が止まるまでの評価点がすべて一致します。下の表のとおりで、評価回数の差は停止の判定だけです。自作は相対許容誤差（`xtol` 1e-8）、SciPy は絶対値です。SciPy の既定の初期単体は各成分の 5% です [711]。
+- 収束した行は、どれも G = 100.9607、C = 986844.2 に着きます。例外は 2 つで、既定の許容誤差（`xatol`・`fatol` が 1e-4 の絶対値）で止めた対数座標の Nelder–Mead 法（near は 100.9632、986839.7。far は 100.9579、986895.6）と、生の座標の BFGS（100.9487、987016.3。状態は「精度の損失」）です [711]。
+- Nelder–Mead 法は、同じ初期単体を渡すと、自作が止まるまでの評価点がすべて一致します。評価回数の差は停止の判定だけです。自作は相対許容誤差（`xtol` 1e-8）、SciPy は絶対値です。SciPy の既定の初期単体は各成分の 5% です [711]。
 
 | 座標 | 自作の評価 | SciPy の評価 | 一致した評価 | 最初の食い違い |
 | --- | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ L2-8 の部屋で、40 個体・評価 1200 回、16 種です。面積は、121
 
 ## 数値例（再現）
 
-使い捨ての venv は、リポジトリの外に作ります。入れたライブラリの版と容量は L3-6 にあります。
+入れたライブラリの版と容量は L3-6 にあります。
 
 ```bash
 python3 -m venv /var/tmp/optlibs && /var/tmp/optlibs/bin/pip install --only-binary=:all: --require-hashes -r requirements-optlibs.txt
@@ -215,4 +215,4 @@ python3 -m unittest tests/test_optimization_libs_run.py   # CSV とページの�
 - [723] [SALib v1.6.0 `analyze/sobol.py`](https://raw.githubusercontent.com/SALib/SALib/v1.6.0/src/SALib/analyze/sobol.py)（確認日 2026-12-17。`Y = (Y - Y.mean()) / Y.std()`。本文を取得）。
 - [738] [Optuna v5.1.0 `samplers/_gp/sampler.py`](https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_gp/sampler.py)（確認日 2026-12-17。`torch` が要る。本文を取得）。
 - [739] [Optuna v5.1.0 `samplers/_qmc.py`](https://raw.githubusercontent.com/optuna/optuna/v5.1.0/optuna/samplers/_qmc.py)（確認日 2026-12-17。`scramble` の既定と、種が使われる条件。本文を取得）。
-- 【未確認】SciPy の差分進化が 200 評価で自作より成功率が高い残りの原因（範囲外の扱いは違った。`data/unknowns-2026-12/de_resample.csv`）。`shgo` が最小を動かすと失敗した原因（SciPy は入れていない。ソースを読んだだけ）。ライブラリの版が変わったときの結果。Python・numpy の版が変わったときの乱数の列（種ごとの値は、この版の記録）。GPU・並列・Windows・macOS。
+- 【未確認】SciPy の差分進化が 200 評価で自作より成功率が高い残りの原因（範囲外の扱いは違った。`data/unknowns-2026-12/de_resample.csv`）。`shgo` が最小を動かすと失敗した原因（ソースを読んだだけ）。ライブラリの版が変わったときの結果。Python・numpy の版が変わったときの乱数の列（種ごとの値は、この版の記録）。GPU・並列・Windows・macOS。
