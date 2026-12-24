@@ -37,7 +37,8 @@ from test_deep_dive_shape import prose_chars  # noqa: E402
 DEEP = ROOT / 'book/deep-dive/solvers'
 DATA = ROOT / 'data/deep-dive-bodies-2026-12-s3'
 # 直す前の字数（prose_chars）と行数
-BEFORE = {'l3-1-openmodelica-solvers': 4000,      # S209: 3991 だったが、誤差の範囲・「と読めます」の条件を足して 4000（上限の内側）。ここから先は増やさない 'l3-2-other-tools': 3619, 'l3-3-libraries': 3173, 'l3-4-rumoca-solvers': 4000,
+# S209: l3-1 は 3991 だったが、誤差の範囲・「と読めます」の条件を足して 4000（上限の内側）。ここから先は増やさない
+BEFORE = {'l3-1-openmodelica-solvers': 4000, 'l3-2-other-tools': 3619, 'l3-3-libraries': 3173, 'l3-4-rumoca-solvers': 4000,
           'l3-5-fmu-embedded-solvers': 4000, 'l3-6-other-fmu-types': 3998, 'l3-7-master-algorithm': 4000, 'l3-8-solver-in-other-cae': 2819,
           'l3-9-borrowing-solvers': 3982, 'l3-10-fixed-realtime': 3256, 'l3-11-parallel-gpu': 3558, 'l3-12-more-tools': 3117}
 LINES = {'l3-1-openmodelica-solvers': 210, 'l3-2-other-tools': 168, 'l3-3-libraries': 160, 'l3-4-rumoca-solvers': 152, 'l3-5-fmu-embedded-solvers': 141,
