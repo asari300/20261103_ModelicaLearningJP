@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "note": "S213（教材全体の欠けている主題の監査、2026-12-25）の出典台帳。キーは sources-optimization-sweep-2026-12-16.json に合わせた（id・title・url・accessed・read_level・how・evidence）。read_level は body（本文を直読）・partial（一部。ここでは目次・トップページ）・summary（要旨）・not_fetched（取得できず）。取得は既定の curl だけ（User-Agent・Cookie・Referer なし、1 URL につき 1 回）。目次・トップページだけを読んだものから、章の中身の主張は引いていない。",
+  "sources": [
+    {
+      "id": "G01",
+      "title": "Modelica Language Specification version 3.6（トップページの目次）",
+      "url": "https://specification.modelica.org/maint/3.6/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、目次の項目を取り出した（章の本文は読んでいない）",
+      "evidence": "章立ては 1 Introduction、2 Lexical Structure、3 Operators and Expressions、4 Classes, Predefined Types, and Declarations、5 Scoping, Name Lookup, and Flattening、6 Interface or Type Relationships、7 Inheritance, Modification, and Redeclaration、8 Equations、9 Connectors and Connections、10 Arrays、11 Statements and Algorithm Sections、12 Functions、13 Packages、14 Overloaded Operators、15 Stream Connectors、16 Synchronous Language Elements、17 State Machines、18 Annotations、19 Unit Expressions、20 The Modelica Standard Library、付録 A〜D（Concrete Syntax・DAE Representation・Derivation of Stream Equations・Revision History）。言語の物差しとして使った"
+    },
+    {
+      "id": "G02",
+      "title": "Modelica by Example（トップページの目次）",
+      "url": "https://mbe.modelica.university/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、目次の項目を取り出した（章の本文は読んでいない）",
+      "evidence": "本編の章立ては Basic Equations、Discrete Behavior、Vectors and Arrays、Functions、Packages、Connectors、Components、Subsystems、Architectures。言語の入門書の物差しとして使った。内容の記述は引いていない"
+    },
+    {
+      "id": "G03",
+      "title": "OpenModelica User's Guide（トップページの目次、v2.0.0-dev の表示）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、目次の項目を取り出した（各章の本文は読んでいない）",
+      "evidence": "章に OMEdit、Solving Modelica Models、Debugging、Modelica Performance Analyzer、System Identification、Optimization with OpenModelica、Parameter Sensitivities、OMPython、Scripting API、OpenModelica Compiler Flags、Simulation Runtime Flags、Data Reconciliation、OMSimulator がある。道具と診断の物差しとして使った。教材が固定する版は 1.27.2 で、このページは latest（開発版の表示）なので、版による差がありうる"
+    },
+    {
+      "id": "G04",
+      "title": "Modelica Buildings Library（LBNL のトップページ）",
+      "url": "https://simulationresearch.lbl.gov/modelica/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、本文を読んだ",
+      "evidence": "最新版は v14.0.0（2026-10-05）、ライセンスは 3-Clause BSD。「3,000+ models and functions」を OpenModelica・Dymola・OPTIMICA・Impact で試験している。分野は HVAC とシステムのテンプレート、熱と電気の蓄え、制御と ANSI/ASHRAE 231（CDL）、外皮と EnergyPlus 結合、空気の流れと CFD 結合、電気と負荷予測。設備側の物差しの 1 つとして使った"
+    },
+    {
+      "id": "G05",
+      "title": "建築物のエネルギー消費性能に関する技術情報（建築研究所）",
+      "url": "https://www.kenken.go.jp/becc/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、目次と更新履歴を読んだ（算定方法の本文は読んでいない）",
+      "evidence": "国立研究開発法人建築研究所（協力: 国土技術政策総合研究所）が、改正建築物省エネ法などの告示に準拠した技術情報を公開し、住宅と非住宅のプログラム・技術情報の区分を持つ。国内の規準の物差しとして存在だけ確かめた。算定方法・気象データの内容は【未確認】"
+    },
+    {
+      "id": "G06",
+      "title": "IBPSA Project 1（トップページ）",
+      "url": "https://ibpsa.github.io/project1/",
+      "accessed": "2026-12-25",
+      "read_level": "partial",
+      "how": "curl でトップページを保存し、冒頭と作業項目を読んだ",
+      "evidence": "IFC（建物の情報モデル）、CityGML（地区の情報モデル）、Modelica（性能の計算）の 3 標準の上に作ると書く。IBPSA ライブラリは AixLib・Buildings・BuildingSystems・IDEAS の核で、BOPTEST は参照建物のエミュレータ、KPI、基盤から成る"
+    },
+    {
+      "id": "G07",
+      "title": "ASHRAE Handbook のページ",
+      "url": "https://www.ashrae.org/technical-resources/ashrae-handbook",
+      "accessed": "2026-12-25",
+      "read_level": "not_fetched",
+      "how": "curl で HTTP 403。回避しない",
+      "evidence": "取得できなかった。ASHRAE の便覧・Guideline 14・Standard 140・Standard 55 の中身は【未確認】で、候補 D01・D02・A14 の一次資料は未取得のまま"
+    },
+    {
+      "id": "G08",
+      "title": "空気調和・衛生工学会（SHASE）のトップページ",
+      "url": "https://www.shase.or.jp/",
+      "accessed": "2026-12-25",
+      "read_level": "not_fetched",
+      "how": "curl が接続できなかった（HTTP 000）。再試行も別の URL も試していない",
+      "evidence": "取得できなかった。国内の便覧の章立ては【未確認】"
+    },
+    {
+      "id": "G09",
+      "title": "手元に取得済みのライブラリの構成（Buildings 12.1.2、AixLib 3.0.1、Modelica 4.1.0+maint.om、Buildings の UsersGuide/Conventions.mo）",
+      "url": "local:omc-library-cache",
+      "accessed": "2026-12-25",
+      "read_level": "body",
+      "how": "OpenModelica のパッケージ管理が手元に取得したライブラリの package.order と、ディレクトリの一覧（ネットワークは使っていない）。Buildings は 12.1.2 で、CI の buildings ジョブの版（v12.1.0）とは違う",
+      "evidence": "Buildings.Fluid は Actuators・Boilers・CHPs・Chillers・DXSystems・Geothermal・HeatExchangers・HeatPumps・Humidifiers・HydronicConfigurations・MassExchangers・MixingVolumes・Movers・Sensors・SolarCollectors・Storage ほか。ほかに ThermalZones・Controls・BoundaryConditions・Airflow・Occupants・Electrical・Media。AixLib.Fluid は Actuators・BoilerCHP・CHPs・Chillers・DistrictHeatingCooling・Geothermal・HeatExchangers・HeatPumps・Humidifiers・MassExchangers・MixingVolumes・Movers・Pools・Solar・SolarCollectors・Storage ほか。MSL 4.1.0 に Media（Air・Water・R134a・IdealGases・Incompressible）、Fluid（Machines・Valves・Vessels・Examples）、Thermal.HeatTransfer、StateGraph、Blocks.Continuous.LimPID。Buildings の Conventions は `m_flow_nominal` を設計の質量流量と定める"
+    }
+  ]
+}
