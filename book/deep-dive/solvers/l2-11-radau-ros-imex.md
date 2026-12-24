@@ -99,7 +99,7 @@ OpenModelica の `gbode` は、`-gbm` に `radauIIA2`〜`radauIIA7`（次数 3�
 | gbode・radauIIA2 | 286 | 793 | 3 | 4e-8 |
 | gbode・radauIIA3 | 74 | 339 | 5 | 1.9e-9 |
 
-次数 1・4・5 の `impl_euler`・`esdirk4`・`radauIIA3` の歩数は 3701・64・74 です。`f` の回数は、ここでは dassl・cvode の 178・171 が最少です。
+次数 1・4・5 の `impl_euler`・`esdirk4`・`radauIIA3` の歩数は 3701・64・74 です。`f` の回数は dassl・cvode の 178・171 が最少です。
 
 ## 数値例（この教材で実行したもの）
 
@@ -118,7 +118,7 @@ python3 src/Modelica/solver-experiments/refresh_solver_extra_b.py   # omc が要
 - 「陰的 RK なら、剛い問題でも設計どおりの次数が出る」: 次数低下で下がります。確認: 剛い設定で刻みを半分にして、誤差の傾きを見る。
 - 「Rosenbrock 法は、Newton 反復がないので常に速い」: 精度を上げると歩数が増えます（実験 2、1e-8 以降）。確認: 目標の誤差ごとに費用を比べる。
 - 「IMEX は、陽的な部分も安定になる」: 陽的に扱った部分には、陽的 Euler の限界が残ります。確認: `f_E` だけの固有値で `h` を見積もる。
-- 「`radauIIA3` は、いつも `esdirk4` より速い」: この鎖では歩数は近く、`f` の回数は少なく済みました。5 問題すべて 1.28.0-dev で同じ向き。歩数が多い問題（Linear2、87 対 71）やヤコビアンの評価が多い問題（Robertson、24 対 16）があり、時間は測っていません。
+- 「`radauIIA3` は、いつも `esdirk4` より速い」: この鎖では歩数は近く、`f` の回数は少なく済みました。ほか 4 問題も 1.28.0-dev で同じ向き。歩数が多い問題（Linear2、87 対 71）やヤコビアンの評価が多い問題（Robertson、24 対 16）があり、時間は測っていません。
 
 ## もっと深く
 

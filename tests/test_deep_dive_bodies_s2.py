@@ -283,7 +283,9 @@ class L211(T):
         self.assertGreater(int(by[('OpenCauses.Linear2', 'radauIIA3', '1e-06')]['steps']), int(by[('OpenCauses.Linear2', 'esdirk4', '1e-06')]['steps']))
         self.assertGreater(int(by[('OpenCauses.Robertson', 'radauIIA3', '1e-06')]['jac_calls']), int(by[('OpenCauses.Robertson', 'esdirk4', '1e-06')]['jac_calls']))
         p = page(11)
-        self.assertNotIn('ほか 4 問題も 1.28.0-dev で同じ向き', p)
+        self.assertNotIn('同じ向き。\n', p)
+        self.assertIn('時間は測っていません', p)
+        self.assertIn('Linear2', p)
         self.assertIn('Robertson', p)
 
 
