@@ -110,3 +110,4 @@
 | [S203-solver-l2-bodies](2026-12-24-S203-solver-l2-bodies.md) | ソルバー L2 のページで S203 に直した文 | 短い主題のあとの読点 6 か所だけ外した（読点のみ）。「版」を「バージョン」に替える提案は採っていない |
 | [S201-solver-l1-bodies-audit](2026-12-24-S201-solver-l1-bodies-audit.md) | 掘り下げ solvers L1（11 ページ）と用語集で S201 が直した文 | 言い回しは直さなかった（lint の候補は既存の読点と文末だけ。意味が変わる恐れ 20 件は意図した事実の訂正と重複文の削除）。「版」を「バージョン」に替える提案は採っていない |
 | [S202-optimization-l1-bodies-audit](2026-12-24-S202-optimization-l1-bodies-audit.md) | `book/deep-dive/optimization/` の L1-1〜L1-14 で S202 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S204-optimization-l2-bodies-audit](2026-12-24-S204-optimization-l2-bodies-audit.md) | `book/deep-dive/optimization/` の L2-1〜L2-13 で S204 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
