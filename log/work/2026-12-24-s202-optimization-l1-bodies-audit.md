@@ -37,7 +37,7 @@
 - `build_figures.py --check`: 46 モジュール・491 ファイル・差 0・エラー 0。
 - `build_catalog.py build`: `catalog/` の差 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S202 を含む）、リンク 文書 793 件・相対リンク 1926 件・切れ 0 件。
 - サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と `npm run build`、164 ページ）: `tests/test_site_build.py` 15 件 OK。
-- `validate_all.py`（core 全体、main 674ab0a を含めた状態。`.venv/bin/python scripts/validate_all.py`）: PASS=1491 FAIL=0 SKIP=0（994 s）。
+- `validate_all.py`（core 全体、main c6922a2（S200 のマージ）を含めた状態。`.venv/bin/python scripts/validate_all.py`）: PASS=1511 FAIL=0 SKIP=0（1012 s）。main 674ab0a の状態でも 1 回回し、PASS=1491 FAIL=0 SKIP=0（994 s）。
 - marimo: 変更なし（ノートに写しは無かった）。`marimo:check` は走らせていない。
 - 検証の区分: 実行した（手元、Python の標準ライブラリだけ）。omc・FMU・実機・外部ライブラリは動かしていない。手元の omc は 1.28.0-dev.beta.2 で、ページの omc の数値（1.27.2）は手元の実行で判定していない。
 - yomiyasu: lint の候補 18 件（原文 17 件）、意味が変わる恐れ 36 件はすべて意図した事実の訂正と重複文の削除（run 2 回、verify 合う）。
