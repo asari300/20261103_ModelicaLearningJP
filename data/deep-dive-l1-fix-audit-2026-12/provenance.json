@@ -1,0 +1,15 @@
+{
+  "session": "S207",
+  "date": "2026-12-24",
+  "python": "3.14.7",
+  "omc": "v1.28.0-dev.beta.2+cmake (installed on the machine; the taught and CI-pinned version is 1.27.2; omc_over_variants.csv is a 1.28.0-dev result and is not evidence for 1.27.2)",
+  "commands": [
+    "python3 src/Python/solvers/l1_fix_audit_s.py",
+    "python3 src/Python/optimization/l1_fix_audit_o.py",
+    "omc: loadFile(OverVariants.mo); buildModel(Ov.<model>, stopTime=1, numberOfIntervals=10, outputFormat=\"csv\"); one build and one run per model (7 models)"
+  ],
+  "models": "data/deep-dive-l1-fix-audit-2026-12/OverVariants.mo",
+  "seeds": "dw_vs_r1.csv: validate.study seed0 = validate.SEED0 and 90000; periodic_grid.csv: random.Random(5000..5199); other experiments are deterministic",
+  "independence": "the solver records use a scalar Dormand-Prince written separately from rk.py (l1_fix_audit_s.dp45) and a minimum-evaluation search over any step count; clock_reversal.csv reruns the writer's clocked.adaptive_run at other lengths and tolerances",
+  "timing": "wall times are not stored"
+}

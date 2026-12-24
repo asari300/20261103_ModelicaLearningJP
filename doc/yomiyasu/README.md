@@ -113,3 +113,4 @@
 | [S206-optimization-l3-bodies-audit](2026-12-24-S206-optimization-l3-bodies-audit.md) | `book/deep-dive/optimization/` の L3-1・2・3・5・9・15 で S206 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S204-optimization-l2-bodies-audit](2026-12-24-S204-optimization-l2-bodies-audit.md) | `book/deep-dive/optimization/` の L2-1〜L2-13 で S204 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S205-solver-l3-bodies-audit](2026-12-24-S205-solver-l3-bodies-audit.md) | `book/deep-dive/solvers/` の L3-1〜L3-12 と演習 L3 で S205 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・古い未確認の更新・重複文の削除）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S207-deep-dive-l1-fix-audit](2026-12-24-S207-deep-dive-l1-fix-audit.md) | `book/deep-dive/` の L1 ページと演習で S207 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 1 回、verify 合う。「版」を「バージョン」に替える提案は採っていない |
