@@ -209,7 +209,7 @@ python3 scripts/build_figures.py --check
 <p><img src="../../data/numerics/stiff_stability.svg" alt="1 ステップの増幅率と刻み。赤の陽 Euler は dt = 0.002 s で 1 を横切って増え、青の陰 Euler は常に 1 未満" /></p>
 <p>横軸は dt（s）、縦軸は <code>der(x)=-1000*x</code> の 1 ステップの増幅率の大きさです。赤（陽 Euler）は dt = 0.002 s で 1 になり、それより大きい刻みで増えます。青の破線（陰 Euler）は 1 を超えません。どれも Python の計算（手元で実行）で、OpenModelica の結果ではありません。</p>
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
-<li>刻みを大きくすると値が符号を変えながら増える: 増幅率の絶対値が 1 以上です。確認: <code>data/numerics/stiff_stability.csv</code> の増幅率の列と、<code>dt&lt;2/|λ|</code>。</li>
+<li>刻みを大きくすると値が符号を変えて増える: 増幅率の絶対値が 1 を超えます。確認: <code>data/numerics/stiff_stability.csv</code> の増幅率の列と、<code>dt&lt;2/|λ|</code>。</li>
 <li>刻みを半分にしても誤差が半分にならない: 1 次の領域に入っていない（刻みが大きい）か、比べる時刻がずれています。確認: <code>data/numerics/euler_error_vs_dt.csv</code> の次数の列が 1 に近いか。</li>
 <li>初期値が拘束に合わない: DAE の <code>x=0</code> から始めたのに z を別の値に固定しています。確認: 拘束 <code>0=x+z-1</code> に開始時の値を入れて 0 になるか。</li>
 <li>許容誤差を厳しくしたのに誤差が残る: 許容誤差は局所誤差の尺度で、全体誤差の保証値ではありません。確認: ソルバ名、許容誤差、出力間隔を別々に記録し、許容誤差を厳しくして同じ時刻の差が十分小さくなるか見ます。</li>

@@ -86,10 +86,10 @@ python3 -m unittest tests.test_book_figures -v
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch10-room-control.html">ch10-room-control.html</a>。スライド・スライダー・<code>omc</code> の実行をまとめたノートは <code>src/marimo/ch10_room_control.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-10" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>一室モデルは <code>C*dT/dt=G*(Tout-T)+Q</code>。時定数は C/G、定常点は Tout+Q/G。</li>
-<li>オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯から等距離なら周期は対称になる。</li>
+<li>オンオフ制御は帯の上下で切り替わり、暖房と停止の定常点が帯の中心から等距離なら周期は対称になる。</li>
 <li>数値は図のモジュールと CI の記録に結び、仮定の外側（気象・換気・日射）は別に扱う。</li>
 </ul>
-<p>次は <a href="11-buildings.html">11 建物のモデル</a> で、壁の層や複数室への拡張を扱います。</p>
+<p>次は <a href="11-buildings.html">11 建物のモデル</a> で、配管の熱輸送と遅れ、外部ライブラリの依存の読み方を扱います。</p>
 </section><section class="slide" id="slide-11" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-11-26。</li>
 <li>室温一様、外気一定、日射・内部発熱・換気・湿度・壁の層構造なし。実建物の設計値や省エネ効果の保証には使えない。</li>

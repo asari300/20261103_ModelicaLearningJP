@@ -71,7 +71,7 @@ model の `equation` に `y=twice(x);` と書けば 1 本の方程式で、`twic
 
 `Real v(unit="V", start=0, fixed=true)` は、`fixed=true` で `start` の値が初期条件になります。付かない `start` は初期化の計算の目安で、`fixed` の既定は parameter が true、ほかは false です [181]。
 
-`der` を付けた変数（状態）の数だけ初期条件が要り、`RC` は 1、`SpringMass` は 2 です。離散変数 `heater` には、`RoomControl` が `when` の `initial()` で最初の値を与えます。`initial equation` 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。
+`der` を付けた変数（状態）の数だけ初期条件が要り、`RC` は 1、`SpringMass` は 2 です。離散変数 `heater` には、`RoomControl` が `when` の `initial()` で最初の値を与えます。`initial equation` 節に式で書く方法もあり、この教材では使わず名前だけです。足りないと OpenModelica は警告を出して `start` の値を使い、多すぎて食い違うと初期化が失敗します。
 
 ## 未知数と方程式の数え方
 
@@ -140,9 +140,9 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 | --- | --- | --- |
 | `model_counts.py` の 4 つの model | 未知数と方程式が 1/1、2/2、1/1、2/2 | 手元で実行（Python、正規表現） |
 | `RCComponents` の接続集合と式 | `[2, 2, 3]` と 7 | 手元で実行（同上） |
-| checkModel の印字 | 4 つとも同数、`RCComponents` は 23 と 23 | CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも 7 つの model で同じ（`data/modelica-results/counts.csv`） |
+| checkModel の印字 | 4 つとも同数、`RCComponents` は 23 と 23 | CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも 8 つの model で同じ（`data/modelica-results/counts.csv`） |
 
-式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。
+Python の一致は OpenModelica が通した証拠ではありません。
 
 | `RC` と `RCComponents` の実行結果（手元の omc 1.27.2・MSL 4.1.0、2026-12-09） | 読み方 |
 | --- | --- |

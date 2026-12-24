@@ -20,7 +20,7 @@ Modelica Buildings Library は、建物のエネルギーと制御系の動的�
 
 水が配管を流れると、熱は 2 つの形で運ばれる。1 つは流れが持つ熱の量である。入口と出口の温度差 dT と質量流量 m_dot から `Q = m_dot*cp*dT` が決まる。もう 1 つは輸送遅れで、入口の温度の変化は、水の塊が入口から出口まで動く時間 tau だけ遅れて出口に届く。
 
-どちらも質量流量 m_dot で決まる。流量が大きいほど運ぶ熱は増え、遅れは短くなる。
+どちらも質量流量 m_dot で決まる。同じ dT なら流量が大きいほど運ぶ熱は増え、遅れは短くなる。
 
 | 記号 | 意味 | 単位 |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 ```
 
-1 本目は `data/pipe-heat-transport/` の CSV と SVG を作り直す。手元で実行できるのは Python の計算だけである。SimpleHouse の実行の手順と基準は [外部ライブラリの README](../../src/Modelica/external/README.md) にあり、CI の `buildings` ジョブが回す。
+1 本目は `data/pipe-heat-transport/` の CSV と SVG を作り直す。SimpleHouse の実行の手順と基準は [外部ライブラリの README](../../src/Modelica/external/README.md) にあり、CI の `buildings` ジョブが回す。
 
 ## 期待結果と図の読み方
 
@@ -104,7 +104,7 @@ python3 -m unittest tests.test_book_figures -v
 
 ![配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点](../../data/pipe-heat-transport/delay_vs_flow.svg)
 
-横軸は質量流量 kg/s、縦軸は遅れ s。流量が小さいと遅れは急に長くなる。表の Re が 424 の行は層流で、2546 は 09 章の遷移域に近いが、遅れは質量の収支だけで決まり、摩擦の式には依らない。
+横軸は質量流量 kg/s、縦軸は遅れ s。流量が小さいと遅れは急に長くなる。表の Re が 424 の行は層流で、2546 は 09 章の遷移域の中だが、遅れは質量の収支だけで決まり、摩擦の式には依らない。
 
 ## SimpleHouse の CI の記録を読む
 
@@ -113,7 +113,7 @@ python3 -m unittest tests.test_book_figures -v
 | 記録 | 値 | 読み方 |
 | --- | --- | --- |
 | checkModel | 1247 式・1247 変数 | 式と変数の数が等しい |
-| 室温 | 19.84〜22.00 ℃ | 暖房の 20〜22 ℃ のヒステリシスの範囲 |
+| 室温 | 19.84〜22.00 ℃ | 暖房の 20〜22 ℃ のヒステリシス。下端を 0.16 K 下回る |
 | 暖房のオン時間 | 85 % | 公称 700 W なら平均 595 W |
 | 壁 C ΔT | 1.403e7 J（ポートの積分 1.405e7 J） | C = 5e7 J/K なら壁の温度の上昇は 0.281 K |
 | 放熱器 5.10e7 J、加熱器 5.17e7 J | 86400 s で割る | 平均 590 W と 598 W |

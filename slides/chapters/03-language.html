@@ -110,7 +110,7 @@ end twice;
 </code></pre>
 <p>model の <code>equation</code> に <code>y=twice(x);</code> と書けば 1 本の方程式で、<code>twice</code> の中の代入は数えません。両者を混ぜて因果の向きを勝手に決めないことが大切です。</p>
 </section><section class="slide" id="slide-5" aria-label="初期値: start・fixed・initial equation"><h2>初期値: start・fixed・initial equation</h2><p><code>Real v(unit=&quot;V&quot;, start=0, fixed=true)</code> は、<code>fixed=true</code> で <code>start</code> の値が初期条件になります。付かない <code>start</code> は初期化の計算の目安で、<code>fixed</code> の既定は parameter が true、ほかは false です [181]。</p>
-<p><code>der</code> を付けた変数（状態）の数だけ初期条件が要り、<code>RC</code> は 1、<code>SpringMass</code> は 2 です。離散変数 <code>heater</code> には、<code>RoomControl</code> が <code>when</code> の <code>initial()</code> で最初の値を与えます。<code>initial equation</code> 節に式で書く方法もあり、この教材では使わず名前だけです。条件が足りないと初期値が決まらず、多いと矛盾します。</p>
+<p><code>der</code> を付けた変数（状態）の数だけ初期条件が要り、<code>RC</code> は 1、<code>SpringMass</code> は 2 です。離散変数 <code>heater</code> には、<code>RoomControl</code> が <code>when</code> の <code>initial()</code> で最初の値を与えます。<code>initial equation</code> 節に式で書く方法もあり、この教材では使わず名前だけです。足りないと OpenModelica は警告を出して <code>start</code> の値を使い、多すぎて食い違うと初期化が失敗します。</p>
 </section><section class="slide" id="slide-6" aria-label="未知数と方程式の数え方"><h2>未知数と方程式の数え方</h2><p>次の 3 つで数えます。</p>
 <ol>
 <li>未知数は <code>parameter</code>・<code>constant</code>・<code>input</code> の付かない変数です。<code>der(v)</code> は v と別に数えません。</li>
@@ -206,11 +206,11 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 <tr>
 <td>checkModel の印字</td>
 <td>4 つとも同数、<code>RCComponents</code> は 23 と 23</td>
-<td>CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも 7 つの model で同じ（<code>data/modelica-results/counts.csv</code>）</td>
+<td>CI の既存の記録（run 46891730483）。手元の omc 1.27.2 でも 8 つの model で同じ（<code>data/modelica-results/counts.csv</code>）</td>
 </tr>
 </tbody>
 </table>
-<p>式の数と変数の数が違えば、式が足りないか余っています。Python の一致は OpenModelica が通した証拠ではありません。</p>
+<p>Python の一致は OpenModelica が通した証拠ではありません。</p>
 <table>
 <thead>
 <tr>

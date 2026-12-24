@@ -1,0 +1,10 @@
+loadFile("principles.mo"); getErrorString();
+getVersion();
+simulate(NoFixed, stopTime=1); getErrorString();
+val(x, 0.0);
+simulate(OverConsistent, stopTime=1); getErrorString();
+val(x, 1.0);
+simulate(OverInconsistent, stopTime=1); getErrorString();
+checkModel(RedeclareNotReplaceable); getErrorString();
+checkModel(NetWithoutStream); getErrorString();
+checkModel(NetWithStream); getErrorString();

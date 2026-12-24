@@ -8,7 +8,7 @@
 <p>本章が扱う版は、CI が commit まで固定している v12.1.0（2025-05-29 のリリース）[82]。2026-12-02 に取得した README の現行の案内は 14.0.0（2026-10-05）、開発ブランチの <code>package.mo</code> は 15.0.0 で、どちらも別の版である [1][18]。IBPSA ライブラリとの関係は <a href="12-ibpsa.html">12</a> で扱う。</p>
 <p>手元では Buildings を取得も実行もしない。SimpleHouse の結果は CI の記録だけを読む。</p>
 </section><section class="slide" id="slide-3" aria-label="原理: 熱輸送と輸送遅れ"><h2>原理: 熱輸送と輸送遅れ</h2><p>水が配管を流れると、熱は 2 つの形で運ばれる。1 つは流れが持つ熱の量である。入口と出口の温度差 dT と質量流量 m_dot から <code>Q = m_dot*cp*dT</code> が決まる。もう 1 つは輸送遅れで、入口の温度の変化は、水の塊が入口から出口まで動く時間 tau だけ遅れて出口に届く。</p>
-<p>どちらも質量流量 m_dot で決まる。流量が大きいほど運ぶ熱は増え、遅れは短くなる。</p>
+<p>どちらも質量流量 m_dot で決まる。同じ dT なら流量が大きいほど運ぶ熱は増え、遅れは短くなる。</p>
 <table>
 <thead>
 <tr>
@@ -114,7 +114,7 @@
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>1 本目は <code>data/pipe-heat-transport/</code> の CSV と SVG を作り直す。手元で実行できるのは Python の計算だけである。SimpleHouse の実行の手順と基準は <a href="../../src/Modelica/external/README.md">外部ライブラリの README</a> にあり、CI の <code>buildings</code> ジョブが回す。</p>
+<p>1 本目は <code>data/pipe-heat-transport/</code> の CSV と SVG を作り直す。SimpleHouse の実行の手順と基準は <a href="../../src/Modelica/external/README.md">外部ライブラリの README</a> にあり、CI の <code>buildings</code> ジョブが回す。</p>
 </section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p>流量を変えたときの配管（L = 10 m、D = 0.05 m）の値。熱は dT = 10 K、cp = 4184 の場合。</p>
 <table>
 <thead>
@@ -160,7 +160,7 @@ python3 -m unittest tests.test_book_figures -v
 <p><img src="../../data/pipe-heat-transport/outlet_step.svg" alt="入口を 20 ℃ から 30 ℃ に変えたときの出口の水温。階段、完全混合 1 個、5 個の比較" /></p>
 <p>横軸は時間 s、縦軸は出口の水温 ℃。青の階段（plug flow）は 1.337 s で立ち上がる。赤の破線（完全混合 1 個）は t = tau で上昇の 0.632 に届き、90 % には 3.08 s かかる。緑の点線（5 個）は t = tau で 0.560。n = 20 では 0.530 で、n を増やすと階段の途中の 0.5 に近づく。</p>
 <p><img src="../../data/pipe-heat-transport/delay_vs_flow.svg" alt="配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点" /></p>
-<p>横軸は質量流量 kg/s、縦軸は遅れ s。流量が小さいと遅れは急に長くなる。表の Re が 424 の行は層流で、2546 は 09 章の遷移域に近いが、遅れは質量の収支だけで決まり、摩擦の式には依らない。</p>
+<p>横軸は質量流量 kg/s、縦軸は遅れ s。流量が小さいと遅れは急に長くなる。表の Re が 424 の行は層流で、2546 は 09 章の遷移域の中だが、遅れは質量の収支だけで決まり、摩擦の式には依らない。</p>
 </section><section class="slide" id="slide-10" aria-label="SimpleHouse の CI の記録を読む"><h2>SimpleHouse の CI の記録を読む</h2><p>実行した（CI、run 42466555449、2026-11-08、Buildings v12.1.0、OpenModelica 1.27.2）。手元では未実行。右の列の割り算は Python の算術で、Modelica の新しい結果ではない。</p>
 <table>
 <thead>
@@ -179,7 +179,7 @@ python3 -m unittest tests.test_book_figures -v
 <tr>
 <td>室温</td>
 <td>19.84〜22.00 ℃</td>
-<td>暖房の 20〜22 ℃ のヒステリシスの範囲</td>
+<td>暖房の 20〜22 ℃ のヒステリシス。下端を 0.16 K 下回る</td>
 </tr>
 <tr>
 <td>暖房のオン時間</td>

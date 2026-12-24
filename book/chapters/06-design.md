@@ -143,7 +143,7 @@ python3 -m unittest tests.test_ch06_package_structure -v
 
 ## よくある誤りと切り分け
 
-- 症状: `redeclare` が効かない。原因: 宣言に `replaceable` が無い。確認: `grep -n replaceable` です。
+- 症状: `redeclare` がエラーになる。原因: 宣言に `replaceable` が無い。確認: `grep -n replaceable`。
 - 症状: `redeclare` が拒否される。原因: 替え先が拘束型の部分型でない。確認: 拘束型と替え先の `extends` の連なりを比べます。
 - 症状: 派生側で値を変えられない。原因: 基底の `final`。確認: `extends` の修飾を見ます。
 

@@ -7,7 +7,7 @@
 </section><section class="slide" id="slide-2" aria-label="原理: 因果と非因果、potential と flow"><h2>原理: 因果と非因果、potential と flow</h2><p>03 章の <code>C*der(v)=(V-v)/R</code> は解く向きを書かない関係です。式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。仕様は特徴に挙げるだけで定義は無い [195]。向きを先に決めるブロック線図（因果）は <a href="06-design.html">06</a> です。</p>
 <p>部品はコネクタ（端子）でつなぎ、その変数は 2 種類です [190]。</p>
 <ul>
-<li>potential 変数（<code>flow</code> の無い変数）: つなぐと等しくなります。電位、温度、圧力です。</li>
+<li>potential 変数（<code>flow</code>・<code>stream</code> の無い変数）: つなぐと等しくなります。電位、温度、圧力です。</li>
 <li><code>flow</code> 変数: つなぐと和が 0 です。電流、熱流量、質量流量で、部品に流れ込む向きを正とします。</li>
 </ul>
 <table>
@@ -56,7 +56,7 @@ capacity.port.Q_flow = G*(TOut - T)            接続（flow の和が 0）
 C*der(T) = G*(TOut - T)                        HeatCapacitor の式。03 章の HeatCapacity と同じ
 </code></pre>
 <p>右辺の G×(TOut-T) は W/K×K、左辺の C×der(T) は J/K×K/s で、どちらも W です。</p>
-</section><section class="slide" id="slide-4" aria-label="stream と因果のブロック"><h2>stream と因果のブロック</h2><p>流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を <code>stream</code> 変数（<code>FluidPort</code> の <code>h_outflow</code>）で表します [191]。読み方は <a href="09-fluid-media.html">09</a> で、ここは名前だけです。<code>input</code>・<code>output</code> の <code>block</code> は <a href="06-design.html">06</a> です。</p>
+</section><section class="slide" id="slide-4" aria-label="stream と因果のブロック"><h2>stream と因果のブロック</h2><p>流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。この量を <code>stream</code> 変数（<code>FluidPort</code> の <code>h_outflow</code>）で表します [191]。<code>stream</code> 変数は等号の式も和の式も足しません（omc で確認）。読み方は <a href="09-fluid-media.html">09</a> で、ここは名前だけです。<code>input</code>・<code>output</code> の <code>block</code> は <a href="06-design.html">06</a> です。</p>
 </section><section class="slide" id="slide-5" aria-label="数値例 1: RCComponents の 23 本の内訳"><h2>数値例 1: RCComponents の 23 本の内訳</h2><p><code>RCComponents</code>（<a href="../../src/Modelica/ModelicaLearningJP/package.mo">package.mo</a>）は、MSL の部品を <code>connect</code> でつないだ model です。</p>
 <pre><code class="language-modelica">  model RCComponents &quot;MSL electrical components; compare with RC&quot;
     Modelica.Electrical.Analog.Sources.ConstantVoltage source(V=1);
@@ -245,7 +245,6 @@ omc src/Modelica/ModelicaLearningJP/check.mos
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02。Python 3.12 で数えた（手元）。CI は OpenModelica 1.27.2。MSL v4.0.0 の 14 ファイルは手元の 4.0.0+maint.om と同じで、この教材が使う 4.1.0 とは <code>Fluid/Interfaces.mo</code> だけ 1 行違います（03 章）。</li>
 <li>範囲: 印字は合計だけです。階層をまたぐ接続と <code>stream</code> の式は扱いません。</li>
-<li>手元で実行（omc 1.27.2、2026-12-10）: 式の中身は表と 1 本ずつ対応。</li>
 <li>【未確認】: 階層をまたぐ接続の符号の実例。</li>
 <li>[51] <a href="https://specification.modelica.org/maint/3.6/">Modelica Language Specification 3.6</a>（要旨、2026-12-02）。</li>
 <li>[195] 仕様 1.1（2026-12-09。本文）。</li>
