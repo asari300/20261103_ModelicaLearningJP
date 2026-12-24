@@ -13,6 +13,7 @@
     "settle_edge.csv": "L3-10: fixed-step Euler and RK4 on the chain of fixed_rt.py run to t = 30; blown_up = exceeds 1e6 (what fixed_rt.run calls unstable); settled = within 1e-3 of the steady state at t = 30",
     "steady_rho.csv": "L3-10: largest |eigenvalue| of the Jacobian at the steady state and the limits 2/rho (Euler) and 2.7853/rho (RK4)",
     "jacobi_linear_limits.csv": "L3-7: first lam H (grid 0.02, up to 40) at which the Jacobi coupling with exact parts and linear extrapolation has a root of the characteristic polynomial of its one-step map outside the unit circle (the root nearest 1, the constant mode, left out)",
+    "gs_order_accuracy.csv": "L3-7: max error of the Gauss-Seidel coupling (hold, linear) with the part of the larger heat capacity first against the page's order (smaller first), cosim.explicit_step with swapped parts",
     "work_staircase.csv": "L3-1: fewest f evaluations among the runs of data/solver-om/tolerance.csv (Stiff2) whose largest error is at most the target",
     "fd_floor_dopri.csv": "L3-3 mechanism only (no omc): relative error of G dT/dG from a central difference of adaptive.py's DOPRI5 run, five tolerances, seven relative steps h",
     "de_independent_1000seeds.csv": "L3-9: own DE/rand/1/bin, Rastrigin 2 variables, population 12, 1000 paired seeds from 900000 (S206 used 400000), five budgets, and 50-seed subsets",

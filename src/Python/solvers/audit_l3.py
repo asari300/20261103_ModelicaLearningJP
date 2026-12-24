@@ -167,6 +167,28 @@ def jacobi_linear_edge(ratio, xmax=40.0, dx=0.02):
     return None
 
 
+def order_rows(schemes=('gs-hold', 'gs-linear'), counts=(4, 8, 16, 32)):
+    """L3-7: the Gauss-Seidel coupling with the part of the larger capacity first against the page's order (smaller first), max error over the communication points."""
+    import cosim
+
+    def run(scheme, n, big_first):
+        h = cosim.T_END / n
+        c1, c2, a0, b0 = (cosim.C2, cosim.C1, cosim.T2_0, cosim.T1_0) if big_first else (cosim.C1, cosim.C2, cosim.T1_0, cosim.T2_0)
+        state, worst = (a0, b0, a0, b0), 0.0
+        for k in range(1, n + 1):
+            state = cosim.explicit_step(scheme, state, h, c1=c1, c2=c2, first=(k == 1))
+            e1, e2 = cosim.exact(k * h)
+            ea, eb = (e2, e1) if big_first else (e1, e2)
+            worst = max(worst, abs(state[0] - ea), abs(state[1] - eb))
+        return worst
+    out = []
+    for scheme in schemes:
+        for n in counts:
+            small, big = run(scheme, n, False), run(scheme, n, True)
+            out.append((scheme, n, f'{small:.5g}', f'{big:.5g}', f'{big / small:.3f}'))
+    return out
+
+
 # --- L3-1: work at the same largest error, staircase reading -----------------------------------------------------------------------
 
 def staircase_rows(model='Stiff2', targets=(1e-4, 1e-5, 1e-6, 1e-7, 1e-8)):
@@ -212,7 +234,12 @@ def _write(name, header, rows):
         w.writerows(rows)
 
 
+def write_order():
+    _write('gs_order_accuracy.csv', ('scheme', 'communication_steps', 'max_error_small_part_first', 'max_error_large_part_first', 'ratio_large_over_small'), order_rows())
+
+
 def write_all():
+    write_order()
     star = steady()
     rho = steady_rho(star)
     _write('steady_rho.csv', ('quantity', 'value'),
@@ -228,4 +255,4 @@ def write_all():
 
 
 if __name__ == '__main__':
-    write_all()
+    write_order() if sys.argv[1:] == ['order'] else write_all()

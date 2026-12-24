@@ -99,6 +99,16 @@ class Cosim(T):
             self.assertLess(al3.jacobi_linear_rho(edge - 0.04, ratio), 1 + 1e-7, ratio)               # 限界の手前は安定
             self.assertGreaterEqual(al3.jacobi_linear_rho(edge, ratio), 1 + 1e-7, ratio)
 
+    def test_the_cited_order_advice_is_not_what_this_system_shows(self):
+        rec = rows('gs_order_accuracy.csv')
+        self.assertEqual([tuple(r[k] for k in ('scheme', 'communication_steps', 'max_error_small_part_first', 'max_error_large_part_first', 'ratio_large_over_small'))
+                          for r in rec], [tuple(str(v) for v in r) for r in al3.order_rows()])
+        ratios = [float(r['ratio_large_over_small']) for r in rec]
+        self.assertTrue(all(1.0 < x < 1.11 for x in ratios))                                          # 大きい部品を先にすると 1〜10% 大きい誤差（H が小さいほど差は消える）
+        body = text(SOLV / 'l3-7-master-algorithm.md')
+        self.need('質量の大きい部品を先。この系の誤差は小さい部品が先で 1〜10% 小さい', body)
+        self.need('（標準ライブラリの Python）', body)
+
     def test_page_range_of_the_table_is_ratio_up_to_100_with_no_limit_below_20(self):
         by = {float(r['C2_over_C1']): r['lam_H_limit_or_none_up_to_40'] for r in rows('jacobi_linear_limits.csv')}
         self.assertGreater(float(by[100.0]), 20)                                                      # 表の「20 まで限界なし」と矛盾しない
@@ -182,7 +192,7 @@ class Sens(T):
 
 class Shape(T):
     def test_char_limits_line_counts_and_tracked_records(self):
-        for page, lines in ((SOLV / 'l3-1-openmodelica-solvers.md', 210), (SOLV / 'l3-4-rumoca-solvers.md', 152), (SOLV / 'l3-10-fixed-realtime.md', 90),
+        for page, lines in ((SOLV / 'l3-7-master-algorithm.md', 138), (SOLV / 'l3-1-openmodelica-solvers.md', 210), (SOLV / 'l3-4-rumoca-solvers.md', 152), (SOLV / 'l3-10-fixed-realtime.md', 90),
                             (OPT / 'l3-9-parallel.md', 117)):
             self.assertLessEqual(prose_chars(text(page)), 4000, page.name)
             self.assertEqual(text(page).count('\n'), lines, page.name)                                 # impact.csv が行番号を指す
