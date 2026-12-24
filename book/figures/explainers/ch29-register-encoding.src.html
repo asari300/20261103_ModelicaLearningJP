@@ -141,7 +141,7 @@ h2 { letter-spacing: 0; }
     <div class="ve-table"><table>
       <thead><tr><th>内容</th><th>区分</th></tr></thead>
       <tbody>
-        <tr><td>符号化・フレーム・取り違えの表</td><td>実行した（手元、Python。本物の Handler とクライアントをメモリ上でつなぐ。ソケットなし）</td></tr>
+        <tr><td>符号化・フレーム・取り違えの表</td><td>実行した（手元、Python。自作の Handler とクライアントをメモリ上でつなぐ。ソケットなし）</td></tr>
         <tr><td>TCP で 21.5 ℃ を読む</td><td>loopback（127.0.0.1 の実ソケット、両端とも自作）。<code>tests/test_modbus_loopback.py</code></td></tr>
         <tr><td>RTU の枠と CRC</td><td>Python の CRC を Rust の試験の値と照合。Rust は CI の <code>rust</code> ジョブ（run 44459563568）。手元の cargo は未実行</td></tr>
         <tr><td>実機（ESP32、RS-485）、他社の Modbus 機器</td><td>未実行</td></tr>

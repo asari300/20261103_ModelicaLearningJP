@@ -216,7 +216,7 @@ def build(out):
          {'name': 'Jacobi, exact parts', 'x': grid, 'y': [x['jacobi'] for x in fac]},
          {'name': 'Jacobi, Euler parts', 'x': grid, 'y': [x['euler'] for x in fac]}],
         title='Per-step factor of T1 - T2 against H (toy)',
-        desc='Factor by which the temperature difference is multiplied in one communication step, 0 to 24000 s. The true factor and the Gauss-Seidel factor are the same curve. Jacobi with exact parts stays between 0 and minus 0.13. Jacobi with one explicit Euler step per part falls below minus 1 beyond 16000 s, where the difference grows at every step. Dashed lines mark 1 and minus 1.',
+        desc='Factor by which the temperature difference is multiplied in one communication step, 0 to 24000 s. The true factor and the Gauss-Seidel factor are the same curve. Jacobi with exact parts keeps falling, to minus 0.13 at 16000 s and minus 0.36 at 24000 s, and never reaches minus 1. Jacobi with one explicit Euler step per part falls below minus 1 beyond 16000 s, where the difference grows at every step. Dashed lines mark 1 and minus 1.',
         x_label='communication step H (s)', y_label='factor per step', x_min=0.0, x_max=24000.0, y_min=-2.0, y_max=1.0,
         hlines=((1.0, 'factor 1', '4 3', 12), (-1.0, 'factor -1', '4 3', -4)))
 

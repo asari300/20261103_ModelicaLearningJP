@@ -166,7 +166,7 @@
 </tbody>
 </table>
 <p>標本間隔が 1 s なら 10 章の 127 回に一致する。間隔を広げると、帯の外へ出てから判定するまでの超過で周期が延び、回数が減る。半幅を半分にすると、回数はほぼ 2 倍になる。</p>
-<p><code>extended.mpc</code> は、室温 T で <code>T + dt*(gain*u - loss)</code> を u = 0, 1 について出し、目標との 2 乗誤差が小さい方を選ぶ。<code>gain = Qmax/C</code>、<code>loss = G*(T - Tout)/C</code>。T = 19.99 °C は次の温度が 19.975（オフ）と 20.005（オン）でオン、T = 20.00 °C は 19.985 と 20.015 の同点で 0 を選ぶ。切替への罰則が無いので、実効の半幅は <code>dt*Qmax/(2*C) = 0.015 K</code>。24 時間で 8457 回切り替わる。dt を 60 s にすると半幅は 0.090 K、切替は 1409 回。</p>
+<p><code>extended.mpc</code> は、室温 T で <code>T + dt*(gain*u - loss)</code> を u = 0, 1 について出し、目標との 2 乗誤差が小さい方を選ぶ。<code>gain = Qmax/C</code>、<code>loss = G*(T - Tout)/C</code>。T = 19.99 °C は次の温度が 19.975（オフ）と 20.005（オン）でオン、T = 20.00 °C は 19.985 と 20.015 の同点で 0 を選ぶ。切替への罰則が無いので、振れの半幅の上限（実効の半幅）は <code>dt*Qmax/(2*C) = 0.015 K</code> で、この外気温の実測は半分の 0.0075 K（表の 0.008）。24 時間で 8457 回切り替わる。dt を 60 s にすると上限は 0.090 K、実測は 0.045 K、切替は 1409 回。</p>
 </section><section class="slide" id="slide-7" aria-label="数値例 4: 同一プラントでの比較"><h2>数値例 4: 同一プラントでの比較</h2><p>同じ一室、同じ初期 17 °C、目標 20 °C、dt = 10 s、24 時間で 4 方式を比べる（P は Kp = 0.2、PI は Kp = 0.2・Ki = 2e-4、オンオフは半幅 0.5 K）。</p>
 <table>
 <thead>
@@ -232,28 +232,28 @@
   U --&gt; P[一室 C と G]
   P --&gt; T
 </code></pre>
-<p>3 方式は同じ室温を読み、同じ一室へ u を返す。PID は偏差を使い、サーモスタットは室温だけ、MPC は室温と一室の係数（gain と loss）を使う。一室は 10 章の RoomControl と同じ式の Python 版。</p>
+<p>3 方式は同じ室温を読み、同じ一室へ u を返す。PID は偏差を使い、サーモスタットは室温だけ、MPC は室温と一室の係数（gain と loss）を使う。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_controls_step.py
 python3 scripts/build_figures.py --check
 python3 -m unittest discover -s tests -p test_controls_extended.py -v
 </code></pre>
 <p>1 本目が <code>data/controls-step/</code> に CSV 8 本と SVG 2 本を作る。2 本目は作り直した結果を <code>data/</code> とバイト比較する。3 本目は PID・サーモスタット・MPC の既存の試験で、飽和・手動・古い測定・状態と MPC を含む 5 件が通る（手元で実行）。本文の数値と図の一致は <code>tests/test_book_figures.py</code> が見る。</p>
 </section><section class="slide" id="slide-10" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/controls-step/step_response.svg" alt="4 方式のステップ応答。17 °C から 20 °C への室温。P は 17.86 °C で止まり、PI は 20.63 °C まで行き過ぎ、サーモスタットは帯の中で往復し、MPC は 20 °C を保つ" /></p>
-<p>横軸は時間（s）、縦軸は室温（°C）。破線の水平線が目標 20 °C。P は 17.86 °C で水平になり、PI は 20.63 °C で山をつくって 20 °C へ戻る。サーモスタットは 19.5〜20.5 °C を往復し、MPC は 1830 s で 20 °C に着き、細かく切り替えて保つ。</p>
+<p>横軸は時間（s）、縦軸は室温（°C）。破線の水平線が目標 20 °C。サーモスタットは 19.5〜20.5 °C を往復し、MPC は 1830 s で 20 °C に着き、細かく切り替えて保つ。</p>
 <p><img src="../../data/controls-step/windup.svg" alt="冷えた部屋からの立ち上がり。積分を止める PID は 20.77 °C まで、止めない PID は 27.95 °C まで行き過ぎる" /></p>
 <p>横軸は時間（s）、縦軸は室温（°C）。実線が積分を止める <code>extended.PID</code>、破線が止めない <code>PlainPID</code>。同じゲインで、積分が溜まったかどうかだけが違う。</p>
 <p>どちらも与えたプラントの模擬で、実機の測定ではない。結果の区分は「Python の計算（手元で実行）」。切替 127 回は 10 章の記録の転記（STATUS.md、S012）で、この章の実行ではない。</p>
 </section><section class="slide" id="slide-11" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>P 制御だけで目標に届かない: 故障でなく定常偏差。確認: <code>(r - Tout)/(1 + Kp*Qmax/G)</code> と実際の偏差を比べる。Kp を上げると減るが、0 にはならない。</li>
 <li>冷えた状態からの立ち上がりで大きく行き過ぎる: 積分の溜まりすぎ。確認: 出力が上限に張り付いた時間と <code>Ki*I</code> の大きさ。<code>extended.PID</code> の <code>out_max</code> を使う。</li>
-<li>切替が多すぎる: 半幅が狭い、標本間隔が長い、MPC に切替の罰則が無い。確認: <code>thermostat_band.csv</code>、<code>thermostat_dt.csv</code>、<code>mpc_dt.csv</code>。</li>
+<li>切替が多すぎる: 半幅が狭い、標本間隔が短い、MPC に切替の罰則が無い。確認: <code>thermostat_band.csv</code>、<code>thermostat_dt.csv</code>、<code>mpc_dt.csv</code>。</li>
 <li>PID の出力が 0 になる: 測定値が NaN、age が 10 s 超、未知の mode、温度が -50〜100 の外。0 は実設備で安全とは限らないので、このコードを流用しない。</li>
 </ul>
 </section><section class="slide" id="slide-12" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/28-controls.md">演習 28</a> の「P 制御の偏差」「離散 PID の 1 刻み」「標本間隔と切替」「誤りの指摘」「飽和の読解」と、発展問題「MPC の刻み」の 6 問。</p>
 <p>仕組みの図解は <a href="../../book/figures/explainers/ch28-controls-step.html">ch28-controls-step.html</a>。スライド・スライダーをまとめたノートは <code>src/marimo/ch28_controls_step.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。この章の制御則は Python で、室モデルの Modelica 版（RoomControl）の実行は 10 章のノートにあるので、ここには置かない。</p>
 </section><section class="slide" id="slide-13" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
 <li>P 制御の偏差は <code>(r - Tout)/(1 + Kp*Qmax/G)</code>。積分が定常偏差を 0 にし、出力の上限を超える積分は止めないと大きく行き過ぎる。</li>
-<li>サーモスタットの切替は半幅にほぼ反比例し、標本間隔でも変わる。1 ステップ MPC は切替の罰則が無いと、1 刻みごとに切り替える。</li>
+<li>サーモスタットの切替は半幅にほぼ反比例し、標本間隔でも変わる。1 ステップ MPC は切替の罰則が無いと、この外気温ではほぼ毎刻み切り替える。</li>
 <li>同一プラントでは熱量の差は小さく、違いは偏差と切替に出る。総合例（<a href="36-integrated-hvac.html">36</a>）の MPC は、電力の罰則を持つ連続値の 1 ステップ二次最小化で、この章の 0/1 の <code>mpc</code> とは別物。</li>
 </ul>
 <p>次は <a href="29-modbus.html">29 Modbus のレジスタ：温度の符号化、float32 のバイト順、FC03 のフレーム</a> で、レジスタ越しの読み書きを扱う。</p>
