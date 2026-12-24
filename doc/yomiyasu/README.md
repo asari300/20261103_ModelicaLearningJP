@@ -115,4 +115,5 @@
 | [S205-solver-l3-bodies-audit](2026-12-24-S205-solver-l3-bodies-audit.md) | `book/deep-dive/solvers/` の L3-1〜L3-12 と演習 L3 で S205 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・古い未確認の更新・重複文の削除）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S207-deep-dive-l1-fix-audit](2026-12-24-S207-deep-dive-l1-fix-audit.md) | `book/deep-dive/` の L1 ページと演習で S207 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・条件の追加・重複文の削除）。run 1 回、verify 合う。「版」を「バージョン」に替える提案は採っていない |
 | [S208-deep-dive-l2-fix-audit](2026-12-24-S208-deep-dive-l2-fix-audit.md) | `book/deep-dive/` の L2 ページと演習 L2 で S208 に直した変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正・条件の追加・重複文の削除・原因の追記）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S209-deep-dive-l3-fix-audit](2026-12-24-S209-deep-dive-l3-fix-audit.md) | `book/deep-dive/` の solvers L3-1・L3-4・L3-7・L3-10 と optimization L3-9 で S209 に直した変更行 | 言い回しは直さなかった（直した行はすべて意図した事実の訂正・範囲の追加・断定の弱め）。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S210-entry-pages-audit](2026-12-24-S210-entry-pages-audit.md) | 用語集・目次・掘り下げの入口・付録 A で S210 に直した変更行 | 言い回しは直さなかった（直した行はすべて事実の訂正・条件の追加・版の日付つきの書き直し）。run 1 回、verify 合う。「版」を「バージョン」に替える提案は採っていない |

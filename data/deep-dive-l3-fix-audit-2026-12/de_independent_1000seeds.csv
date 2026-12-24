@@ -1,0 +1,6 @@
+evals,seeds,seed0,median_deferred,median_immediate,median_ratio,mean_deferred,mean_immediate,deferred_wins,deferred_losses,ties,sign_test_p,median_deferred_first100,median_immediate_first100,share_of_50seed_subsets_deferred_better,share_of_50seed_subsets_ratio_at_least_1.28
+60,1000,900000,5.5966,5.0613,1.106,6.110,5.601,371,478,151,0.00027,5.6206,5.2718,0.236,0.144
+108,1000,900000,3.1457,2.7558,1.141,3.600,3.248,420,539,41,0.000136,3.3644,2.5742,,
+156,1000,900000,2.1568,1.9101,1.129,2.493,2.217,417,568,15,1.68e-06,2.5255,1.6311,,
+252,1000,900000,1.2291,1.0768,1.141,1.412,1.219,431,566,3,2.14e-05,1.2680,1.0394,0.136,0.154
+492,1000,900000,0.0453,0.0346,1.308,0.332,0.394,451,549,0,0.00214,0.0508,0.0421,,
