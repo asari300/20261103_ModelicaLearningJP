@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S213 教材全体の欠けている主題の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S213 教材全体の欠けている主題の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S213 · 2026-12-25 · 監査</span>
+  <h1>教材に無い主題は何か</h1>
+  <p class="lead">36 章・掘り下げ 77 ページ・付録・演習を、外の物差しと突き合わせた</p>
+  <div class="big">候補 <b>39 件</b>、見積もり <b>86 ページ</b>。本文は 1 字も変えていない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>物差し（言語仕様・Modelica by Example・OpenModelica の手引き・Buildings・建築研究所）から主題を 111 行に立てた</li>
+    <li>各主題を <code>book/</code> で別の語 3 つ以上で数え、有・浅・無に分けた</li>
+    <li>候補ごとに、手元の omc で動かせるかを確かめた（12 件を実行）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>わかったこと</h1>
+  <table>
+    <tr><th>項目</th><th>結果</th></tr>
+    <tr><td>地図 111 行</td><td>有 28・浅 42・無 41</td></tr>
+    <tr><td>薄い所</td><td>設備・熱流体の物理と Modelica 言語そのもの</td></tr>
+    <tr><td>章に足せるか</td><td>上限超え 16 章、余裕 100 字以上は 10 章と 34 章だけ</td></tr>
+    <tr><td>置き場所</td><td>新しい系列（熱流体・設備、Modelica 言語）</td></tr>
+    <tr><td>先頭の候補</td><td>湿り空気、ポンプの運転点、熱交換器、冷凍サイクル、壁体の熱伝導、言語の部品</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="物差し、地図、候補、動かせるかの確認の流れ">
+    <rect class="svg-box" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">物差し 9 件</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">地図 111 行</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="505" y="102" text-anchor="middle">候補 39 件</text>
+    <line class="svg-line" x1="590" y1="95" x2="620" y2="95"/>
+    <rect class="svg-box" x="620" y="60" width="160" height="70" rx="10"/>
+    <text class="svg-text-b" x="700" y="102" text-anchor="middle">omc で確認</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>cd tests; ../.venv/bin/python -m unittest test_curriculum_gaps</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">39</span><span class="l">候補（高 13・中 17・低 9）</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">omc で実行した確認</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">取れなかった資料</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>所有者が決めること</h1>
+  <ul>
+    <li>新しい系列を作るか。作るなら、まず B04・A01・A02・A03 の 10 ページ</li>
+    <li>新しい章は足さない（既定）。L0 は系列の入口で担う</li>
+    <li>冷媒の物性は MSL の R134a で足りる（CoolProp は入れない）</li>
+    <li>ページにするときは、CI の 1.27.2 で回し直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

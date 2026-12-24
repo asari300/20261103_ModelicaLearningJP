@@ -1,5 +1,5 @@
 id,分野,主題,状態,深さ,場所,錨の語,探した語,本文に無い語,候補
-L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;Real T[;各要素,配列式;多次元配列;size(,B01
+L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;各要素,配列式;多次元配列;size(,B01
 L02,言語,for 方程式・for ループ（繰り返しの式）,無,,,,for 方程式;for ループ;繰り返し方程式,for 方程式;for ループ;繰り返し方程式,B01
 L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01
 L04,言語,record（値の束・パラメータの束ね・データ用の record）,浅,名前だけ,book/chapters/03-language.md:22,この章では使わない,,,B01
@@ -28,7 +28,7 @@ L26,言語,linearize・状態空間・伝達関数（omc の線形化）,無,,,,
 L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,浅,入手先の 1 文だけ,book/chapters/02-environment.md:102,OMEdit,,,B10
 L28,言語,OMPython・.mos による自動化,有,実行した例（最適化の資料・付録）,book/deep-dive/optimization/l3-1-omc-override-sweep.md:68,OMPython,,,-
 L29,言語,uses・ライブラリの版の読み方,有,説明と実行（11・12 章）,book/chapters/11-buildings.md:52,package.mo の uses,,,-
-L30,言語,conversion・package.order・命名規則・Style Guide（ライブラリを書く側の規約）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10
+L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10
 L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10

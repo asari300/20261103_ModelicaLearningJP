@@ -37,7 +37,7 @@
 
 ## 教材の地図（要約）
 
-分野ごとの行数と状態（`coverage.csv`）:
+分野ごとの行数と状態（`coverage.csv`）は次のとおり。
 
 | 分野 | 行数 | 有 | 浅 | 無 |
 | --- | --- | --- | --- | --- |
@@ -52,13 +52,13 @@
 
 **手厚い所（有）**: 数値積分と DAE・イベント・初期化（ソルバーの掘り下げ 35 ページと演習）、掃引・感度・同定・最適化・MPC・不確かさ（最適化の掘り下げ 40 ページと演習）、FMI・FMU の実行（Python・Rust）・SSP・協調 master・OpenFOAM 連成・Rumoca、Modbus・BACnet・KNX、知財と配布、RC と一室の熱、管の摩擦、蒸気サイクルの収支、ヒートポンプの COP の定義、PID と積分の溜まり、Notebook の付録。
 
-**浅い所（浅）**は、次のどれか。(1) 名前だけで説明が無い（`record` は「この章では使わない」: `03-language.md:22`、`StateGraph` は表の 1 行: `07-msl.md:23`、`Storage` は部品名: `13-aixlib.md:24`）。(2) 1 例だけで一般化が無い（関数は `twice` 1 つ: `03-language.md:60`、Media は一定物性の水 1 種: `09-fluid-media.md:47`）。(3) 本文が「まだ扱っていません」と自分で書く（`smooth`・`noEvent` の使い分け: `solvers/l1-7-dae-events.md:116`、`-lv=LOG_INIT` ほかのログの読み方: `solvers/l1-9-initialization.md:115`）。(4) 方針で載せない（冷媒の物性値: `15-vclib.md:96`）。
+**浅い所**（浅）は、次のどれか。(1) 名前だけで説明が無い（`record` は「この章では使わない」: `03-language.md:22`、`StateGraph` は表の 1 行: `07-msl.md:23`、`Storage` は部品名: `13-aixlib.md:24`）。(2) 1 例だけで一般化が無い（関数は `twice` 1 つ: `03-language.md:60`、Media は一定物性の水 1 種: `09-fluid-media.md:47`）。(3) 本文が「まだ扱っていません」と自分で書く（`smooth`・`noEvent` の使い分け: `solvers/l1-7-dae-events.md:116`、`-lv=LOG_INIT` ほかのログの読み方: `solvers/l1-9-initialization.md:115`）。(4) 方針で載せない（冷媒の物性値: `15-vclib.md:96`）。
 
-**無い所（無）**は 41 行（`coverage.csv` の状態が「無」の行。探した語は `探した語` の列）:
+**無い所**（無）は 41 行（`coverage.csv` の状態が「無」の行。探した語は `探した語` の列）:
 
 | id | 主題 | 探した語（本文に 0 件） | 候補 |
 | --- | --- | --- | --- |
-| L01 | 配列と配列式（size・fill・sum・多次元） | 配列式・多次元配列・size(・Real x[・Real T[・各要素 | B01 |
+| L01 | 配列と配列式（size・fill・sum・多次元） | 配列式・多次元配列・size(・Real x[・各要素 | B01 |
 | L02 | for 方程式・for ループ（繰り返しの式） | for 方程式・for ループ・繰り返し方程式 | B01 |
 | L05 | enumeration（列挙型）と型 type の定義 | enumeration・列挙型・型の別名の定義 | B01 |
 | L12 | Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書） | Documentation(・Documentation 注釈・info=" | B03 |
@@ -67,7 +67,7 @@
 | L20 | CombiTimeTable・CSV と外部データの読み込み | CombiTimeTable・CombiTable・readRealMatrix・ExternData | B09 |
 | L25 | Modelica モデルの回帰試験（ModelicaTest・参照結果との比較） | ModelicaTest・compareVars・回帰試験・BuildingsPy | B07 |
 | L26 | linearize・状態空間・伝達関数（omc の線形化） | linearize・状態空間・TransferFunction・ModelicaLinearSystems | B08 |
-| L30 | conversion・package.order・命名規則・Style Guide（ライブラリを書く側の規約） | conversion(・命名規則・スタイルガイド・Style Guide | B10 |
+| L30 | conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ） | conversion(・命名規則・スタイルガイド・Style Guide | B10 |
 | L33 | 結果ファイル .mat の読み方と作図 | .mat の・scipy.io・DyMat・_res.mat | B10 |
 | P01 | 湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー） | 湿り空気・絶対湿度・相対湿度・露点・湿球・psychrometric・乾球 | A01 |
 | P06 | 配管網の流量配分・分岐・バランス・差圧制御 | 管網・Hardy Cross・流量配分・バランシング・差圧 | A04 |
@@ -153,7 +153,7 @@
 | B07 | モデルの回帰試験（参照結果・許容差・CI で回す） | 中 | ライブラリの更新でモデルの結果が変わったと気づく手段。35 章の再現性の続き | ruler: Buildings の試験の仕組み（BuildingsPy、手元に無く未取得）。教材: 「ModelicaTest」「回帰試験」「BuildingsPy」は 0 件。この教材自身の試験は Python 側 | 新系列 L3×1・演習（2 ページ） | omc の結果 CSV を参照 CSV と比べる Python は可（未実行） |
 | B08 | 線形化と状態空間・伝達関数・固有値（制御系解析への橋） | 中 | PID を調整・評価するには、モデルを線形化して極と応答を見る必要がある | ruler: OpenModelica の `linearize`（User's Guide の Scripting API）、MSL `Modelica.Blocks.Continuous.StateSpace`。教材: 「linearize」「状態空間」「TransferFunction」は 0 件 | 新系列 L2×2（2 ページ） | `linearize(Modelica.Blocks.Examples.PID_Controller)` は手元 omc 1.28.0-dev で実行済（F08）。固有値は Python（numpy は core に無い）の自前計算か最適化ライブラリ群の環境 |
 | B09 | 外部データと外部関数（CombiTimeTable・CSV・スケジュール・external C） | 中 | 気象・在室・料金を時系列で与える唯一の標準的な方法 | ruler: MSL `Blocks.Sources.CombiTimeTable`、仕様 3.6 の 12 章（external）。教材: 「CombiTimeTable」「ExternData」「readRealMatrix」は 0 件、`external` はソルバーの借用の文脈（solvers/l3-9-borrowing-solvers.md:63） | 新系列 L2×1・L3×1（A12 と共通）（2 ページ） | 手元 omc で可（未実行） |
-| B10 | 道具と設計の実務（OMEdit・.mos・結果の .mat・ライブラリの規約・性能の測り方） | 低 | 手順の周辺。書かれていなくても学べるが、初学者の入口の摩擦 | ruler: OpenModelica User's Guide（OMEdit・Performance Analyzer・Scripting）、Buildings の Conventions。教材: OMEdit は入手先の 1 文だけ（02-environment.md:102）、「.mat の」「package.order」「プロファイラ」は 0 件 | 新系列 L3×3 または付録（3 ページ） | OMEdit は GUI で手元では確かめない。.mos・.mat・性能は手元で可（未実行） |
+| B10 | 道具と設計の実務（OMEdit・.mos・結果の .mat・ライブラリの規約・性能の測り方） | 低 | 手順の周辺。書かれていなくても学べるが、初学者の入口の摩擦 | ruler: OpenModelica User's Guide（OMEdit・Performance Analyzer・Scripting）、Buildings の Conventions。教材: OMEdit は入手先の 1 文だけ（02-environment.md:102）、「.mat の」「プロファイラ」「conversion(」は 0 件 | 新系列 L3×3 または付録（3 ページ） | OMEdit は GUI で手元では確かめない。.mos・.mat・性能は手元で可（未実行） |
 
 ### C. 制御（第 5 の系列の案。4 件・10 ページ）
 
