@@ -35,7 +35,7 @@
 - 字数（`prose_chars`、前 → 後）: L2-1 3996 → 3983、L2-2 3999 → 3998、L2-3 3996 → 3998、L2-4 3980 → 3991、L2-5 3940 → 3999、L2-6 3994 → 4000、L2-7 3804 → 3842、L2-8 3563 → 3738、L2-9 3583 → 3679、L2-10 3987 → 3962、L2-11 4000 → 3994、L2-12 3915 → 3995。すべて 4000 以内。
 - 検証の区分: 実行した（手元、標準ライブラリの Python と `src/Python/solvers/`）。omc・実 FMU・実機は動かしていない。
 - 閉じの検査: `validate_all.py`（core 全体、マージ後）1 回目 PASS=1529 FAIL=3 SKIP=0。落ちた 3 件は既存の試験が直す前の文字列を固定していた分（`test_solver_audit` の L2-8 の表の文、`test_open_causes_2026_12b` の L2-11 の「ほか 4 問題も 1.28.0-dev で同じ向き」2 件）で、ページ側を合わせて（試験は弱めず）個別に再実行して OK。核全体の 2 回目は回していない。`check_docs.py` スライド OK・リンク 文書 804 件・相対リンク 1934 件・切れ 0。`validate_repository.py` 0 エラー。`build_figures.py --check` 46 モジュール・491 ファイル・差 0・エラー 0。`build_catalog.py build` 差 0（`catalog/`）。`build_slides.py` は章を変えていないので未実行。site: `npm ci` と `ASTRO_TELEMETRY_DISABLED=1 npm run build`（164 ページ）、`tests/test_site_build.py` 15 件 OK（`mise run site:check` は `mise install --locked` が失敗する環境のため使っていない）。marimo: ノートは変えていない（`marimo:check` は不要）。漏洩検査: 差分にログイン名・メール・トークン・`/home/`・ホスト名・課金語は 0 件、`git log main..HEAD --format=%ae` は noreply だけ。追跡の確認: `git status --porcelain --ignored` に試験が読む無視ファイルは無い。`data/deep-dive-bodies-2026-12-s2/` の 13 ファイルはすべて追跡済み。
-- CI の run: 【親が記入】
+- CI の run: S203 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
