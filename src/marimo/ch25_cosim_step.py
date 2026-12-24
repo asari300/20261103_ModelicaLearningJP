@@ -93,7 +93,7 @@ def _(base, mo):
     mo.md(f"""
     ## スライド 5: 発散の限界
 
-    部分が刻みごとに陽 Euler を 1 回だけ使うと、差は 1 刻みで `1 - lam H` 倍。`|1 - lam H| < 1` から H < 2/lam = {base["h_limit"]} s（05 章と同じ形）。H = {base["h_unstable"]} s では {base["f_unstable"]} 倍で、10 刻みで {base["amp10"]} 倍になる。
+    Jacobi 型で部分が刻みごとに陽 Euler を 1 回だけ使うと、差は 1 刻みで `1 - lam H` 倍。`|1 - lam H| < 1` から H < 2/lam = {base["h_limit"]} s（05 章と同じ形）。H = {base["h_unstable"]} s では {base["f_unstable"]} 倍で、10 刻みで {base["amp10"]} 倍になる。
 
     部分が厳密なら、Jacobi 型の係数は -1 と 1 の間で、H が大きくても発散しない。誤差だけが増える。
     """)

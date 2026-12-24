@@ -67,7 +67,7 @@ flowchart LR
   FMU -->|"getReal T"| M
 ```
 
-時間を進めるのは使う側の `doStep(t, h)` だけで、刻み h の中の積分は FMU の中の Euler の 1 刻みで、誤差は h に比例する。
+時間を進めるのは使う側の `doStep(t, h)` だけで、刻み h の中の積分は FMU の中の Euler の 1 刻みである。
 
 ## 実行
 
@@ -106,7 +106,7 @@ CI の印字（3 桁）では Python の値との差は 0。0.96 と 0.96005 の
 - 0.96 K の差を FMU の故障と見る: 刻み 10 s の Euler の誤差。確認: 刻み 1 s で 0.0924 K に下がるか。
 - 入力を与えずに室温が合わない: `TEnv`・`Q` の `start` は 0.0 で、`.mo` の既定 293.15 K は入らない（手元の xml）。確認: 毎刻み前に `setReal`。
 - 初期温度が合わない: 状態 `T` の start は設定できず `T0` を使う（S016）。確認: [ThermalPlant](../../src/Modelica/ThermalPlant/ThermalPlant.mo)。
-- C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、100 s 後は 300.64 K（記録 300.6406286221184 K、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)）。ThermalPlant は Euler。[手順](../../src/C/thermal-fmu/README.md)。
+- C 製の熱 FMU と取り違える: C 製は保持入力に厳密な指数の更新で、T_eq = 305 K の 100 s 後は 300.64 K（記録 300.6406286221184 K、[検証記録](../../doc/reports/thermal-closed-loop-validation.md)）。ThermalPlant は Euler。[手順](../../src/C/thermal-fmu/README.md)。
 
 ## 演習
 

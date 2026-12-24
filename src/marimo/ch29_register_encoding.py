@@ -3,7 +3,7 @@ import marimo
 __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
-# no-mo: この章の対象は、Modbus のレジスタの符号化とフレームのバイト列（Python の本物のサーバ処理とクライアントをメモリ上で呼ぶ計算、Rust の試験の値との照合）で、実行できる Modelica のモデルは無い。温度を扱う Modelica のモデルは 10 章（RoomControl）。このノートはソケットを開かず、通信もしない
+# no-mo: この章の対象は、Modbus のレジスタの符号化とフレームのバイト列（Python の自作のサーバ処理とクライアントをメモリ上で呼ぶ計算、Rust の試験の値との照合）で、実行できる Modelica のモデルは無い。温度を扱う Modelica のモデルは 10 章（RoomControl）。このノートはソケットを開かず、通信もしない
 
 
 @app.cell(hide_code=True)
@@ -219,7 +219,7 @@ def _(mo):
     mo.md("""
     ## `.mo` の実行: この章に実行できるモデルは無い
 
-    この章の対象は、Modbus のレジスタの符号化と、FC03 のフレームのバイト列。Python の本物のサーバ処理とクライアントをメモリ上でつないで作る計算と、Rust の試験の値との照合で、実行できる Modelica のモデルは無い。温度を扱う Modelica のモデル（`RoomControl`）は 10 章のノートで、ボタンを押したときだけ `omc` が動く。
+    この章の対象は、Modbus のレジスタの符号化と、FC03 のフレームのバイト列。Python の自作のサーバ処理とクライアントをメモリ上でつないで作る計算と、Rust の試験の値との照合で、実行できる Modelica のモデルは無い。温度を扱う Modelica のモデル（`RoomControl`）は 10 章のノートで、ボタンを押したときだけ `omc` が動く。
 
     したがって、ここにはボタンも記録済みの Modelica の値も置かない。実機（ESP32、RS-485）と他社の Modbus 機器との通信は未実行。TCP の実ソケットの loopback は `tests/test_modbus_loopback.py`（core）、Rust の試験は CI の `rust` ジョブが確かめる。
     """)

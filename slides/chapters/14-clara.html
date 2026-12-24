@@ -157,7 +157,7 @@
 </code></pre>
 <p>実線の輪が蒸気サイクルで、ポンプ・ボイラ・タービン・復水器が輪になる。タービンの途中の抽気が熱交換器で水に戻り、ボイラの給水へ合流する。破線の「熱」が建物側へ渡る量で、軸の仕事とは別の流れ。ボイラと建物側の水は、それぞれ質量保存とエネルギー保存を別に書く。</p>
 </section><section class="slide" id="slide-7" aria-label="ClaRa で動かすときの境界"><h2>ClaRa で動かすときの境界</h2><p>公開情報で確かめたのは次の 3 点。リポジトリは Clausius-Rankine サイクルの Modelica ライブラリで、コミットは 19 件 [57]。配布元のサイトは、無料の縮小版 ClaRa と、機能を足した商用の ClaRa+ があり、どちらも Modelica License 2.0 で提供されると書く [58]。開発環境の主は Dymola だと書く [58]。</p>
-<p>確かめられなかった点は【未確認】とする。リポジトリの最新の版と更新日。ClaRa は MSL だけでは動かず、物性の共有ライブラリ TILMedia が要る。手元では OpenModelica で 1 例が動いた（S117）が、CI に ClaRa は入っていない。この章の数値はすべて Python の計算で、ClaRa や Modelica の実行結果ではない。蒸気の実際の h は ClaRa のようなライブラリか蒸気表から引く値で、この教材は物性ライブラリを入れていない（導入しない方針）。</p>
+<p>ClaRa は MSL だけでは動かず、物性の共有ライブラリ TILMedia が要る。手元では OpenModelica で 1 例が動き（版 1.9.0、S117）、ソースの頭書きは BSD 3-Clause で、サイトの Modelica License 2.0 と食い違う。CI に ClaRa は入っていない。蒸気の実際の h は ClaRa のようなライブラリか蒸気表から引く値で、この教材は物性ライブラリを入れていない（導入しない方針）。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_rankine_balance.py
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
@@ -166,7 +166,7 @@ python3 -m unittest tests.test_book_figures -v
 </section><section class="slide" id="slide-9" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/rankine-balance/energy_balance.svg" alt="ボイラの熱、タービン、ポンプ、復水器の熱、正味の出力を kW で並べた棒グラフ" /></p>
 <p>縦軸は kW。左端のボイラの熱 6180 kW が正味の出力 1980 kW と復水器の熱 4200 kW に分かれる。タービン 2000 kW からポンプ 20 kW を引いたものが正味。棒の高さは <code>energy_balance.csv</code> の値と一致し、残差の行は 0.0。</p>
 <p><img src="../../data/rankine-balance/extraction.svg" alt="抽気の流量に対する、タービンの出力、建物へ渡す熱、ボイラの熱の曲線" /></p>
-<p>横軸は抽気の流量 kg/s（0〜2）、縦軸は kW。抽気を増やすと、タービンの出力は 2000 kW から 1200 kW へ直線的に減り、建物へ渡す熱は 0 から 4800 kW へ増える。縦の線が数値例 2 の 0.5 kg/s で、出力 1800 kW と熱 1200 kW の点を通る。ボイラの熱は 6180 kW から 6000 kW へ少ししか変わらない。つまり抽気は、同じ燃料で電力を熱に置き換える操作として読める。</p>
+<p>横軸は抽気の流量 kg/s（0〜2）、縦軸は kW。抽気を増やすと、タービンの出力は 2000 kW から 1200 kW へ直線的に減り、建物へ渡す熱は 0 から 4800 kW へ増える。縦の線が数値例 2 の 0.5 kg/s で、出力 1800 kW と熱 1200 kW の点を通る。ボイラの熱は 6180 kW から 6000 kW へ少ししか変わらない。つまり抽気はほぼ同じ燃料で電力を熱に置き換える操作として読める。</p>
 <p>どちらの図も、与えた h から Python が計算したもので、実在のプラントの特性ではない。結果の区分は「Python の計算（手元で実行）」。</p>
 </section><section class="slide" id="slide-10" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>単位を混ぜる: h を kJ/kg で与え、m_dot を掛けた結果を W と読む。1000 倍ずれる。確認: 結果の単位を <code>kg/s * kJ/kg = kW</code> と書き下す。2 kg/s に 100 kJ/kg を掛けて 200 W と書いたら誤り。</li>
@@ -187,7 +187,7 @@ python3 -m unittest tests.test_book_figures -v
 <li>確認日: 2026-12-02。</li>
 <li>理想化: 定常、運動・位置エネルギーの変化なし、機器は断熱、配管の圧力損失なし、熱交換器の損失なし。h は与えた値で、物性表の値ではない。実プラントの設計や効率の見積もりには使えない。</li>
 <li>Modelica・ClaRa の実行は使わず、数値はすべて <code>src/Python/figures/fig_rankine_balance.py</code> の計算（手元で実行）。</li>
-<li>【未確認】: ClaRa の最新の版と更新日。手元の 1 例は S117、CI は未実行。</li>
+<li>【未確認】: 1.9.0 に当たるのがサイトとソースのどちらのライセンスか。手元の 1 例は S117、CI は未実行。</li>
 <li>[57] <a href="https://github.com/ClaRaLibrary/ClaRa">ClaRaLibrary/ClaRa（GitHub）</a>（確認日 2026-12-02 UTC。要約経由で、説明文と 19 コミットを確認。ライセンスの記載はページに無かった）。</li>
 <li>[58] <a href="https://www.claralib.com">ClaRa の配布元</a>（確認日 2026-12-02 UTC。要約経由で、ClaRa と ClaRa+、Modelica License 2.0、主な開発環境が Dymola との記述を確認）。</li>
 <li>[59] <a href="https://en.wikipedia.org/wiki/Rankine_cycle">Rankine cycle（Wikipedia）</a>（確認日 2026-12-02 UTC。要約経由で、4 過程と、タービン・ポンプ・ボイラ・復水器の比エンタルピーの式、効率の式を確認。一般的な定義の確認で、一次の教科書ではない）。</li>

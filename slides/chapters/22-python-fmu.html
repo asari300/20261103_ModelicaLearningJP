@@ -5,7 +5,7 @@
 </ul>
 <p>前提は <a href="20-fmi.html">20 FMIとFMUの境界</a> と <a href="21-fmu-export.html">21 ModelicaからFMUを生成する</a>。時間は 50 分。次は <a href="23-rust.html">23 RustとFMUライフサイクル</a>。信頼できない FMU は読み込まず、実設備には接続しない。</p>
 </section><section class="slide" id="slide-2" aria-label="原理"><h2>原理</h2><p>手順は 5 段。(1) <code>modelDescription.xml</code> を読む。(2) インスタンスを作る。(3) 初期化する。(4) <code>fmi2DoStep</code> を通信刻みごとに呼び、入力を書いて出力を読む。(5) 終了して解放する [62][161]。時間を進めるのは呼び出し側で、刻みの中の積分は FMU が行う。</p>
-<p>変数は役割（<code>causality</code>）で分かれる。<code>input</code> は呼び出し側が書き、<code>output</code> は読み、<code>parameter</code> は初期化の前に設定して以後は固定する。<code>input</code> に書かなければ FMU は <code>start</code> を使う [160]。C 製の熱 FMU の XML を標準ライブラリで読むと次のとおり。</p>
+<p>変数は役割（<code>causality</code>）で分かれる。<code>input</code> は呼び出し側が書き、<code>output</code> は読み、<code>fixed</code> の <code>parameter</code> は初期化の前に設定し以後は固定する。<code>input</code> に書かなければ FMU は <code>start</code> を使う [160]。C 製の熱 FMU の XML を標準ライブラリで読むと次のとおり。</p>
 <table>
 <thead>
 <tr>

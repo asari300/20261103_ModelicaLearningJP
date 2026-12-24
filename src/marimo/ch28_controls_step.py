@@ -98,7 +98,7 @@ def _(base, mo):
 
     サーモスタット（半幅 0.5 K）は 24 時間で {base['bands']['0.50'][0]} 回（刻み 10 s）。刻み 1 s なら {base['dts']['1']} 回で、10 章の連続の解 {base['exact_switches']} 回と一致する。
 
-    1 ステップ MPC は切替の罰則が無く、実効の半幅 {base['mpc_half']} K。**{base['mpc_dts']['10'][1]} 回**切り替える。
+    1 ステップ MPC は切替の罰則が無く、実効の半幅の上限 {base['mpc_half']} K（外気 5 °C の実測は半分）。**{base['mpc_dts']['10'][1]} 回**切り替える。
     """)
     return
 

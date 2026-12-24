@@ -100,7 +100,7 @@ h2 { letter-spacing: 0; }
         <tr><td><code>unsafe</code> の外の検査と <code>Result</code></td><td>C の署名との一致、<code>fmi2Fatal</code> の後の <code>fmi2Terminate</code></td></tr>
       </tbody>
     </table></div>
-    <p>実行時の順序を見る試験は無い（ソースの並びは図のモジュールが見る）。<code>Instance</code> に <code>Library</code> への参照を持たせる変更は、演習 23 の発展問題で考える。コードには入れていない。</p>
+    <p>順序を直接見る試験は無いが、入れ替えるとモックの試験が落ちる（手元で実行。ソースの並びは図のモジュールも見る）。<code>Instance</code> に <code>Library</code> への参照を持たせる変更は、演習 23 の発展問題で考える。コードには入れていない。</p>
   </section>
 
   <section>
@@ -112,7 +112,7 @@ h2 { letter-spacing: 0; }
         <tr><td>行と数の読み取り、図</td><td>実行した（手元、Python の標準ライブラリ）</td></tr>
         <tr><td>後始末のモック試験 4 件（<code>fmi_shutdown.rs</code>）</td><td>CI（<code>rust</code> ジョブ、run 51244138043）と手元（2026-12-23）で実行</td></tr>
         <tr><td>モック FMU の試験 3 件、実 FMU の試験 1 件（<code>t=1 output=2</code>）</td><td>CI で実行（<code>rust</code> ジョブ、run 46887221268。値は S009 の手元の記録）</td></tr>
-        <tr><td>手元の実 FMU の試験、実行時の順序の試験、他 ABI、実機</td><td>未実行</td></tr>
+        <tr><td>手元の実 FMU の試験、他 ABI、実機</td><td>未実行</td></tr>
       </tbody>
     </table></div>
   </section>

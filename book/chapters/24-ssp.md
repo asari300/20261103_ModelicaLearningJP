@@ -66,7 +66,7 @@ CI の `fmi` ジョブは `--ssp` の 5 件を実行して合格した（run 468
 確かめないこと。
 
 - SSP をつないで実行すること。SSP を読み込んで連成を動かす道具は、このリポジトリで使っておらず未実行。
-- 一般の SSP。部品は 2 つ、FMU は 1 つ（`build_ssp.py:40`）で、start を output、end を input に固定する（`build_ssp.py:62`）。仕様より厳しい。
+- 一般の SSP。部品は 2 つ、FMU は 1 つ（`build_ssp.py:40`）で、start を output、end を input に固定する（`build_ssp.py:58`）。仕様より厳しい。
 - 単位の次元の等価と換算。文字列の一致だけ（`build_ssp.py:52`、`build_ssp.py:65`）。
 - XSD。`--xsd` を付けたときだけ動く（`build_ssp.py:80`）。CI は付けない。
 

@@ -19,7 +19,7 @@ FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は�
 1. 作る: `dlopen` で開き（`fmi2-feedthrough.rs:24`）、すぐ `Library` に包む（`fmi2-feedthrough.rs:26`）。`fmi2Instantiate` の結果を `Instance` に包む（`fmi2-feedthrough.rs:43`）。包む前の失敗には、閉じる物が無い。
 2. 使う: 初期化、`fmi2SetReal`、`fmi2DoStep`[62]、`fmi2GetReal`、`fmi2Terminate`。
 3. 壊す: `Library` と `Instance` に `Drop` がある（`fmi2-feedthrough.rs:10`、`fmi2-feedthrough.rs:19`）。所有者がスコープを出ると値は破棄され [230]、ローカル変数は宣言の逆順に破棄される [231][233]。`lib` を先に宣言したので、`fmi2FreeInstance`、次に `dlclose` の順になる。FMU の関数は共有ライブラリの中にあるので、先に `dlclose` すると free を呼べない [235]。成功の経路は `drop(instance); drop(lib);` と明示し（`fmi2-feedthrough.rs:53`）、戻る経路も同じ規則で同じ順になる。
-4. 型が守らないこと: `Instance` は `Library` を借用しない。順序は宣言の並びと明示の `drop` が守り、入れ替えても通る。実行時の順序の試験は無い（並びは図が見る）。
+4. 型が守らない点: `Instance` は `Library` を借用しない。順序は宣言の並びと明示の `drop` が守り、入れ替えても通る。順序を直接見る試験は無いが、入れ替えるとモックの試験が落ちる（手元で実行）。
 5. `terminate` は status が成功のときだけ（`:51`、出力不一致は `:50`）。FMI は `fmi2Error`・`fmi2Fatal` の後の `fmi2Terminate`、`fmi2Fatal` の後の `fmi2FreeInstance` を認めない [234][62]。`status()` が 0・1 以外を `Err` にして `?` で戻し、4 なら `Drop` が free を飛ばす（`:20`）。
 
 ## 数値例 1: 実 FMU の記録 t=1 output=2
@@ -30,7 +30,7 @@ FMU は C の関数を並べた共有ライブラリで、呼ぶ順と解放は�
 
 ## 数値例 2: ソースから数える
 
-`fmi2-feedthrough.rs` は 55 行で、図のモジュールが正規表現で数えた（ソースを読んだだけ）。
+`fmi2-feedthrough.rs` は 55 行で、図のモジュールが正規表現で数えた。
 
 - `dlsym` で探す FMI の関数は 9 個で、試験のモック FMU の 9 個と同じ。
 - `extern` の関数は 7 個。`unsafe` ブロックは 8（`Drop` の中 2、`dlopen` と `dlerror` 2、記号の探索 2、`fmi2Instantiate` 1、実験 1）。
@@ -84,7 +84,7 @@ REFERENCE_FMU_DIR="$PWD/data/cache/fmi-ssp/feedthrough" cargo test --manifest-pa
 | モック FMU の試験 3 件 | CI と手元で実行 | run 46887221268・51244138043 |
 | 後始末のモック試験 4 件（`fmi_shutdown.rs`） | CI と手元で実行 | run 51244138043、手元 2026-12-23 |
 | 公式 Feedthrough の実 FMU の試験 1 件 | CI で実行 | 同上。`t=1 output=2` は S009 の手元の記録で、ログには出ない |
-| 手元の実 FMU の試験、実行時の順序の試験、他 ABI、実機 | 未実行 | 動かしていない |
+| 手元の実 FMU の試験、他 ABI、実機 | 未実行 | 動かしていない |
 
 ## よくある誤りと切り分け
 

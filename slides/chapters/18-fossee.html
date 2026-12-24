@@ -51,14 +51,14 @@
 </tr>
 </tbody>
 </table>
-<p>heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。</p>
+<p>heat transfer と fluid の両方を含むのは 1 冊（Sl No 10）で、ほかの組に重なりは無い。上の 3 語の和 28 から引くと、重なり 1 冊、和集合 27 冊である。語の並びが違う題（Sl No 18 の Heat and Mass Transfer）は数えない。候補は Heat Transfer 10th Edition（Sl No 6、08・10 章）、Fluid Mechanics（Sl No 32、09 章）、Fundamentals Of Engineering Thermodynamics（Sl No 68、14・15 章）。</p>
 </section><section class="slide" id="slide-5" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   F[&quot;FOSSEE（IIT Bombay）&quot;] --&gt; A[&quot;Textbook Companion: 解答コード&quot;]
   F --&gt; B[&quot;Spoken Tutorial: 動画&quot;]
   F --&gt; C[&quot;Flowsheeting: 化学フローシート&quot;]
   F --&gt; D[&quot;OMChemSim: ライブラリ&quot;]
   A --&gt; E[&quot;題の語から 08・09・10・14・15・17・28 章へ&quot;]
-  B --&gt; G[&quot;03・04・19 章の前提&quot;]
+  B --&gt; G[&quot;03・04 章の前提&quot;]
   D --&gt; H[&quot;License 頁: BSD 3-Clause&quot;]
 </code></pre>
 <p>上の 3 つは活動、OMChemSim はライブラリで、条件の頁も別。矢印は章への読み方の候補で、内容の一致ではない。</p>
@@ -113,7 +113,7 @@ python3 -m unittest tests.test_ch18_fossee -v
 <li>数は確認日つきの値で、完了年は出版年ではない。題の語の一致は内容の一致ではない。</li>
 <li>FOSSEE の資料は取得も実行もしていない。OMChemSim の 1 例だけ実行した（S117）。</li>
 </ul>
-<p>次は <a href="19-ide-history.html">19</a> で、OpenModelica の IDE の歴史を読む。</p>
+<p>次は <a href="19-ide-history.html">19</a> で、Modelica とその周りの版の年表を読む。</p>
 </section><section class="slide" id="slide-12" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-03（JST。UTC では 2026-12-02）。[303] 以外は頁を取得して読んだ。[303] は要約経由（要旨のみ。通常の取得は 403）。</li>
 <li>【未確認】: Spoken Tutorial の全題と動画の中身、解答コードの中身・版・個別のライセンス、docs の Requirements &amp; Installation の本文（取得した HTML は見出しだけ）、完了年の公式な定義。</li>

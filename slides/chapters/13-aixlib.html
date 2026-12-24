@@ -5,7 +5,7 @@
 <li>配管の流量が下がると遅れが長くなり熱が減ることを、11 章の式で計算できる。</li>
 </ul>
 <p>前提は <a href="12-ibpsa.html">12</a> の IBPSA と派生、<a href="11-buildings.html">11</a> の熱輸送と <code>uses</code>、<a href="10-building-thermal.html">10</a> の 1R1C。時間は 75 分。次は <a href="14-clara.html">14</a>。</p>
-</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>AixLib は RWTH Aachen University の E.ON Energy Research Center で開発されている。README は「建物の性能シミュレーションのための Modelica モデルライブラリ」と述べ、HVAC 系のモデルと、高次・低次の建物モデルを含むと書く [110]。<a href="12-ibpsa.html">12</a> の表のとおり、IBPSA を核とする 4 つの派生の 1 つである。ただし AixLib の README に IBPSA の記述は無い。</p>
+</section><section class="slide" id="slide-2" aria-label="対象と位置づけ"><h2>対象と位置づけ</h2><p>AixLib は RWTH Aachen University の E.ON Energy Research Center で開発されている。README は「建物の性能シミュレーションのための Modelica モデルライブラリ」と述べ、HVAC 系のモデルと、高次・低次の建物モデルを含むと書く [110]。<a href="12-ibpsa.html">12</a> の表のとおり、IBPSA を核とする 4 つの派生の 1 つである。ただし AixLib の README に IBPSA の記述は見つからなかった。</p>
 <p>最新のリリースは v3.0.1（2026-06-23 公開）で、main の <code>package.mo</code> も 3.0.1 を宣言する [111][113]。ライセンスは README が 3-clause BSD と書き [110]、<code>UsersGuide</code> の License は「修正した 3-clause BSD」で、著作権者を RWTH Aachen University と表記する [112]。気象ファイルを読む C 関数（<code>getTimeSpan.c</code>）だけは NetBSD 財団の別の BSD 系ライセンスが付く [112]。GitHub の API は license を <code>null</code> と返す [113]。再配布するときは License の全文を読む。</p>
 </section><section class="slide" id="slide-3" aria-label="原理: AixLib の中身と、低次・高次の選び方"><h2>原理: AixLib の中身と、低次・高次の選び方</h2><p>トップのパッケージは次のとおり [114]。</p>
 <table>
@@ -52,7 +52,7 @@
 <li>配管は 11 章の式をそのまま使う。熱流は <code>Q = m_dot*cp*dT</code>（単位は <code>kg/s * J/(kg K) * K = W</code>）、遅れは <code>tau = rho*A*L/m_dot</code>（<code>(kg/m3)*m2*m/(kg/s) = s</code>）。</li>
 </ol>
 </section><section class="slide" id="slide-5" aria-label="数値例"><h2>数値例</h2><p><strong>1. 配管の部分負荷。</strong> 11 章の表（09 章の配管、L = 10 m、D = 0.05 m、cp = 4184）の 2 行を使う。流量 1 kg/s、dT = 10 K で熱は 41.84 kW、遅れは 19.55 s。流量を 0.1 kg/s に下げると、熱は 4.184 kW に減り、遅れは 195.5 s に伸びる。流量が 1/10 になると、熱は 1/10、遅れは 10 倍である。旧版の演習が 42 kW と書いたのは cp = 4200 を使った値で、4184 との差は 0.38 % である。遅れは配管の長さに比例し、10 m の配管の値を地区の配管の長さに読み替えてはならない。</p>
-<p><strong>2. 次数と時定数。</strong> 10 章の C = 1e6 J/K、G = 100 W/K では <code>R = 1/100 = 0.01 K/W</code>、<code>tau = R*C = 10000 s</code>。時定数は 1 つで、C が 1 つ、R が 1 つである。<code>OneElement</code> を nExt = 3 にすると、外壁の C は 3 つ、R は 4 つ、窓の R が別に 1 つになる。壁の蓄熱だけで状態が 3 つあるので、時定数は最大 3 つで、1R1C の 1 つの値 10000 s には畳めない。R と C の値を AixLib の実際のパラメータで決めた計算は、していない。</p>
+<p><strong>2. 次数と時定数。</strong> 10 章の C = 1e6 J/K、G = 100 W/K では <code>R = 1/100 = 0.01 K/W</code>、<code>tau = R*C = 10000 s</code>。時定数は 1 つで、C が 1 つ、R が 1 つである。<code>OneElement</code> を nExt = 3 にすると、外壁の C は 3 つ、R は 4 つ、窓の R が別に 1 つになる。壁の蓄熱で状態が 3 つ、空気の容量を足すと 4 つなので、時定数は最大 4 つで、1R1C の 1 つの値 10000 s には畳めない。R と C の値を AixLib の実際のパラメータで決めた計算は、していない。</p>
 <p><strong>結果の区分。</strong> 配管の値と 10 章の値は 11 章・10 章と同じ Python の計算（手元で実行）。<code>OneElement</code> の応答が 1R1C とどれだけ違うかは、パラメータを揃えた比較をしていないので書けない。</p>
 </section><section class="slide" id="slide-6" aria-label="依存を読む: uses と OpenModelica"><h2>依存を読む: uses と OpenModelica</h2><p>AixLib 3.0.1 の <code>uses</code> は Modelica 4.0.0、SDF 0.4.4、Modelica_DeviceDrivers 2.1.1 である [111]。Modelica 4.0.0 は 11 章・12 章と同じ読み方で MSL の版を合わせる。SDF と Modelica_DeviceDrivers は MSL ではない追加の依存で、中身は確かめていない【未確認】。</p>
 <p>「OpenModelica で使えるか」は、次の三つに分けて書く。</p>
@@ -141,10 +141,10 @@
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
 </code></pre>
-<p>1 本目は 11 章の CSV と SVG を作り直す。この章の配管の数値は 11 章のモジュールの出力と同じである。</p>
+<p>1 本目は 11 章の CSV と SVG を作り直す。</p>
 </section><section class="slide" id="slide-11" aria-label="期待結果と図の読み方"><h2>期待結果と図の読み方</h2><p><img src="../../data/pipe-heat-transport/delay_vs_flow.svg" alt="配管の輸送遅れと質量流量の関係。双曲線で、14.62 kg/s と 1 kg/s の点" /></p>
 <p>11 章の図の再掲である。横軸は質量流量 kg/s、縦軸は遅れ s。1 kg/s の点が 19.55 s、流量が小さいほど遅れは急に長くなる。数値例 1 の「流量が 1/10 になると遅れが 10 倍」を、この曲線の上で確かめる。</p>
-<p>結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（ページを取得して表を読んだ。第三者の結果で、未再現）、Python の計算（手元で実行）、AixLib の例の実行（手元で実行）。</p>
+<p>結果の区分: 配布元の読み取り（取得して要約を経由して読んだ。要旨のみ）、OpenModelica の試験ページ（表を読んだ。第三者の結果で未再現）、Python の計算（手元で実行）、AixLib の例の実行（手元で実行）。</p>
 </section><section class="slide" id="slide-12" aria-label="よくある誤りと切り分け"><h2>よくある誤りと切り分け</h2><ul>
 <li>症状: 「試験ページで 1025 モデルがシミュレーションまで進んだので、AixLib の結果は正しい」と書く。原因: 段階の通過と、結果の検証を混ぜた。確認: 同じ行の Verification の列（0）。</li>
 <li>症状: 「配布元が Dymola だけと書くので、OpenModelica では動かない」と書く。原因: 試験した範囲の記述を、動かない保証と読んだ。確認: 配布元の文は「試験した」と述べるだけで、動かないとは述べない。</li>
@@ -161,7 +161,7 @@ python3 -m unittest tests.test_book_figures -v
 <p>次は <a href="14-clara.html">14</a> で、蒸気サイクルの ClaRa を扱う。</p>
 </section><section class="slide" id="slide-15" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC。[116] は表を直接取得して読んだ。そのほかは取得して要約モデルを経由して読んだ（要旨のみ）。全文は読んでいない。</li>
-<li>取得・実行したのは AixLib v3.0.1 の <code>SimpleRoomOneElement</code> だけ（手元。CI の <code>ibpsa-aixlib</code> ジョブが同じ検査を回す）。SDF・Modelica_DeviceDrivers は入れていない。</li>
+<li>取得・実行したのは AixLib v3.0.1 の <code>SimpleRoomOneElement</code> だけ（手元）。SDF・Modelica_DeviceDrivers は入れていない。</li>
 <li>【未確認】: IBPSA と AixLib の部品の差、SDF と Modelica_DeviceDrivers の中身、<code>DistrictHeatingCooling</code> の中身、試験ページで検証が 0 の理由、README が案内する submodule の扱い（main のルートの一覧に <code>.gitmodules</code> は見えなかった）。</li>
 <li>版: AixLib 3.0.1（main、リリース v3.0.1）。MSL 4.0.0。</li>
 <li>[110] https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/README.md</li>
