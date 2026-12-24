@@ -4,7 +4,7 @@
 <li>計算の手間を <code>N_runs × t_run</code> で見積もり、記録のある実測値だけを使って、予算から回せる回数を逆算できる。</li>
 </ul>
 <p>前提は <a href="11-buildings.html">11</a> の <code>uses</code> の読み方と <a href="15-vclib.html">15</a> までの個別のライブラリ。時間は 60 分。次は <a href="17-other-domains.html">17</a>。</p>
-</section><section class="slide" id="slide-2" aria-label="原理: 比べる軸と、空欄の読み方"><h2>原理: 比べる軸と、空欄の読み方</h2><p>カタログは一次資料の調査地図で、網羅した一覧でも動作の保証でもない。各ライブラリの README やパッケージの宣言を読んで欄を埋めており、読んで見つからなかった欄は null のまま残る。表の「未確認」は null の表示である。したがって「未確認」は不支持ではなく、「確かめられていない」か「記述が無い」のどちらかで、カタログからは区別できない。</p>
+</section><section class="slide" id="slide-2" aria-label="原理: 比べる軸と、空欄の読み方"><h2>原理: 比べる軸と、空欄の読み方</h2><p>カタログは一次資料の調査地図で、網羅した一覧でも動作の保証でもない。各ライブラリの README やパッケージの宣言を読んで欄を埋めており、見つからなかった欄は null のまま残る。表の「未確認」は null の表示である。「未確認」は不支持ではなく、「確かめられていない」か「記述が無い」のどちらかで、カタログからは区別できない。</p>
 <table>
 <thead>
 <tr>
@@ -47,7 +47,7 @@
 </tr>
 </tbody>
 </table>
-<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.1.0 を読む教材の 8 モデル（<code>verify.mos</code>）である。欄は S118 時点で未更新（下の注）。実行していないライブラリは「動く」と書かず、配布元の記述として書く。</p>
+<p>最後の軸は、カタログに欄が無いので、本リポジトリの記録から足した。この欄の CI 実行は 15 件中 2 件で、Buildings（v12.1.0 の SimpleHouse だけ <a href="11-buildings.html">11</a>）と、MSL 4.1.0 を読む教材の 8 モデル（<code>verify.mos</code>）である。欄は S118 時点で未更新。実行していないライブラリは「動く」と書かず、配布元の記述として書く。</p>
 </section><section class="slide" id="slide-3" aria-label="式の導出と単位の確認"><h2>式の導出と単位の確認</h2><p>候補を絞ったあと、計算の手間を見積もる。</p>
 <ol>
 <li>総時間は <code>T = N_runs × t_run</code>。<code>N_runs</code> は実行の回数（無次元）、<code>t_run</code> は 1 回の実測の時間（s）で、T の単位は s になる。</li>
@@ -153,7 +153,7 @@
 </tr>
 </tbody>
 </table>
-<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。<a href="11-buildings.html">11</a>）。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の <code>ibpsa-aixlib</code> ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。</p>
+<p>Buildings の MSL は開発版（15.0.0）の宣言で、CI が動かした v12.1.0 は MSL 4.0.0 を要求する（読み込まれるのは 4.1.0。<a href="11-buildings.html">11</a>）。依存の欄が埋まっているのは AixLib（SDF 0.4.4、Modelica_DeviceDrivers 2.1.1）と VCLibPy（CoolProp または REFPROP、任意）など 4 件だけで、表には載せていない（CSV にある）。表の「未実行」の IBPSA と AixLib は、CI の <code>ibpsa-aixlib</code> ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行である。VCLib は CI に無く、手元の読み込みは失敗した（S111）。</p>
 </section><section class="slide" id="slide-6" aria-label="比較表 2: 周辺分野の 9 件"><h2>比較表 2: 周辺分野の 9 件</h2><p>分野ごとの読み方は <a href="17-other-domains.html">17</a> で扱う。ここでは同じ列で並べる。</p>
 <table>
 <thead>
@@ -274,7 +274,7 @@
 </tr>
 </tbody>
 </table>
-<p>ClaRa と VCLib は <a href="14-clara.html">14</a> と <a href="15-vclib.html">15</a> が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のまま（カタログは変えていない）。表を使うときは、空欄の件を配布元で確かめる。</p>
+<p>ClaRa と VCLib は <a href="14-clara.html">14</a> と <a href="15-vclib.html">15</a> が扱った。ClaRa は配布元のサイトが Modelica License 2.0 と書き、GitHub のページには記載が無い。VCLib はリポジトリのページが BSD-3-Clause を表示する。どちらも表では空欄のまま（カタログは変えていない）。</p>
 </section><section class="slide" id="slide-8" aria-label="構成図"><h2>構成図</h2><pre><code class="language-mermaid">flowchart LR
   Req[&quot;要件&quot;] --&gt; Axes[&quot;軸で絞る（表）&quot;]
   Axes --&gt; Blank[&quot;空欄を配布元で確かめる&quot;]
