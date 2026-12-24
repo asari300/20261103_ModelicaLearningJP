@@ -101,7 +101,7 @@ def _(fig, mo):
     - Buildings: v12.1.0 の `Buildings.Examples.SimpleHouse` を 1 日分（OpenModelica 1.27.2）。カタログの確認版 14.0.0 とは別の版。
     - Modelica Standard Library: 4.1.0 を読む教材のモデル（CI の `openmodelica` ジョブの `verify.mos`）。
 
-    ほかの {_n_not} 件は欄では未実行。欄は S118 時点で未更新で、IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の例は CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行。「動く」とは書かず、配布元の記述として書く。
+    ほかの {_n_not} 件は欄では未実行。欄は S118 時点で未更新で、IBPSA・AixLib・Chemical・PowerSystems・OMChemSim・VirtualFCS の例は CI の `ibpsa-aixlib` ジョブが実行して成功した（run 48416949005）。ClaRa は手元だけで、CI では未実行。VCLib も CI に足しておらず、手元の読み込みは失敗した（S111）。「動く」とは書かず、配布元の記述として書く。
     """)
     return
 

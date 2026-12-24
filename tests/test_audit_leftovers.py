@@ -65,7 +65,7 @@ class Item1Euler(T):
     def test_chapter_05_says_the_plain_sum_is_an_upper_estimate(self):
         line = line_with(read(BOOK / 'chapters/05-numerics.md'), '大域誤差**）は')
         self.gone(line, '5 s の間に 5/dt 回積み上がるため、全体では dt^1 になります')
-        self.need(line, '単純な和の約 5dt/2 は上限の見積もり', '約 1/14', '大域誤差が dt^1 になる点は同じです')
+        self.need(line, '単純な和は約 5dt/2 の上限の見積もり', '約 1/14', '全体では dt^1 です')
 
     def test_chapter_05_does_not_grow(self):
         self.assertLessEqual(chapter_chars(5), 5932)    # 上限 4000 を超えている章。直す前の値
@@ -84,8 +84,7 @@ class Item2Vclib(T):
     def test_chapter_16_note_says_vclib_was_not_added_and_failed_to_load(self):
         text = read(BOOK / 'chapters/16-library-comparison.md')
         line = line_with(text, '表の「未実行」の IBPSA と AixLib')
-        self.need(line, 'VCLib', 'S111', '15-vclib.md')
-        self.need(line, '手元の読み込みは失敗')
+        self.need(line, 'VCLib は CI に無く、手元の読み込みは失敗した（S111）')
         self.need(line_with(text, '| VCLib（X-HD） |'), '未実行')
 
     def test_chapter_16_does_not_grow(self):
@@ -134,7 +133,7 @@ class Item5S211(T):
     def test_ch11_explainer_conditions_q_on_dt(self):
         for name in ('ch11-pipe-heat-transport.src.html', 'ch11-pipe-heat-transport.html'):
             text = read(EX / name)
-            self.gone(text, '<figcaption><span class="fig-n"></span>Q は m_dot に比例し')
+            self.gone(text, '</span>Q は m_dot に比例し')
             self.need(text, 'dT が同じなら Q は m_dot に比例し')
 
     def test_l29_notebook_round_count_has_its_condition(self):
@@ -144,7 +143,7 @@ class Item5S211(T):
     def test_ch33_explainer_names_the_noise(self):
         for name in ('ch33-identification.src.html', 'ch33-identification.html'):
             text = read(EX / name)
-            self.gone(text, '<figcaption><span class="fig-n"></span>窓が短いと雑音が、長いと損失の無視による偏りが効く。合計が最小なのは 1500 s の 10.2 %。')
+            self.gone(text, '</span>窓が短いと雑音が、長いと損失の無視による偏りが効く。合計が最小なのは')
             self.need(text, 'この雑音（±0.2 K）では、合計が最小なのは 1500 s の 10.2 %')
 
 
@@ -163,7 +162,7 @@ class Item6L3Pages(T):
         text = read(self.L33)
         line = line_with(text, '感度が付くパラメータは、`a` と `g` だけでした')
         self.gone(line, '`g` の感度の値はすべて 0 で、1.27.2 は【未確認】です')
-        self.need(line, '最初のパラメータ `a` より後のパラメータの感度は、0 になるか別の変数に出ました', '`g` の値はすべて 0', '1.27.2 は【未確認】')
+        self.need(line, '最初のパラメータ `a` より後のパラメータは、感度が 0 になるか別の変数に出ました', '`g` の感度の値はすべて 0', '1.27.2 は【未確認】')
 
     def test_l3_3_record_shows_it(self):
         rows = list(csv.DictReader((ROOT / 'data/deep-dive-l3-fix-audit-2026-12/sens_variants_omc128.csv').open(encoding='utf-8')))
@@ -182,7 +181,7 @@ class Item7and8Solvers(T):
 
     def test_l3_5_rollback_reads_one_way(self):
         line = line_with(read(self.L35), '`canGetAndSetFMUstate="false"` なので')
-        self.need(line, '巻き戻す陰的な連成や可変刻みは使えません（どちらも巻き戻しを要する場合）')
+        self.need(line, '巻き戻す陰的な連成や可変刻みは使えません（どちらも巻き戻しを要する場合。')
 
     def test_l3_5_does_not_grow(self):
         self.assertLessEqual(prose_chars(read(self.L35)), 3999)
