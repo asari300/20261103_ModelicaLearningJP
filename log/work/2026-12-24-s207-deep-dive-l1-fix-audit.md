@@ -43,7 +43,7 @@ S201（solvers L1、18 件）と S202（optimization L1、20 件）が書いた�
 - `git status --porcelain --ignored` の `!!` に、試験が読むデータ（`.txt`・`.csv`・`.md`・`.json`）は無い。
 - 検証の区分: 実行した（手元、Python の標準ライブラリだけ。omc は 1.28.0-dev で 7 モデル）。FMU・実機・外部ライブラリ・CI は動かしていない。
 - 漏洩検査（ステージした差分の追加行。ログイン名・ホスト名・`/home/`・メール・トークン・課金・支払・支出上限・payment・spending limit・billing）: 0 件（検索語を書いたこの行そのものを除く）。`git log main..HEAD --format=%ae` は noreply だけ。
-- CI: S207 自身の CI は、マージ後に親が確かめる（【親が記入】）。
+- CI: S207 自身の CI は、マージ後に親が確かめる（S207 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く））。
 
 ## 残したこと
 
