@@ -40,7 +40,7 @@
 - サイト: `npm ci --prefer-offline` と `npm run build`（`ASTRO_TELEMETRY_DISABLED=1`）が成功（164 ページ）、`tests.test_site_build` 15 件 OK。
 - 手元の CPU は実行の前に idle 40 % 以上・使える RAM 2000 MB 以上を確かめた。ほかのワーカーの `validate_all` が回っていないことも確かめてから core を回した。
 - 漏洩検査（ログイン名・メール・トークン・`/home/`・ホスト名・課金語）: ステージした差分で 0 件。作者のメールは noreply だけ。
-- CI: 【親が記入】
+- CI: S197 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
