@@ -140,7 +140,7 @@ class Controls28(T):
         self.assertGreater(self.switches(r5) / len(r5), 0.97)
         self.assertLess(self.switches(r0) / len(r0), 0.70)
         t = chapter(28)
-        self.assertIn('罰則が無いと、この外気温ではほぼ毎刻み切り替える', t)
+        self.assertIn('罰則が無いと、外気 5 °C ではほぼ毎刻み切り替える', t)    # S200: 「この外気温」の指す先が離れていたので 5 °C と書いた
         self.assertNotIn('罰則が無いと、1 刻みごとに切り替える', t)
 
     def test_28_dropped_duplicates_are_still_stated_elsewhere(self):
@@ -234,12 +234,16 @@ class Hvac36(T):
     def test_36_2_more_insulation_does_not_always_lower_the_deviation(self):
         d8, d12 = self.totals(8.0)['hysteresis'][1], self.totals(12.0)['hysteresis'][1]
         self.assertGreater(d12, d8)                                      # ヒステリシスの逸脱は R = 12 で増える
-        for a, b in ((2.0, 3.0), (3.0, 4.0), (4.0, 6.0)):                # 2〜6 の範囲では 3 方式とも下がる
+        # S200: 5 を足した。ヒステリシスの逸脱は R = 5 から 6 で増える（9.04 -> 9.13）。3 体の確認は 4 から 6 へ飛んでいて見落とした
+        for a, b in ((2.0, 3.0), (3.0, 4.0), (4.0, 5.0), (5.0, 6.0)):
             ta, tb = self.totals(a), self.totals(b)
             for c in ta:
-                self.assertTrue(tb[c][0] < ta[c][0] and tb[c][1] < ta[c][1], (a, b, c))
+                self.assertLess(tb[c][0], ta[c][0], (a, b, c))
+                if (c, a) != ('hysteresis', 5.0):
+                    self.assertLess(tb[c][1], ta[c][1], (a, b, c))
+        self.assertGreater(self.totals(6.0)['hysteresis'][1], self.totals(5.0)['hysteresis'][1])
         t = chapter(36)
-        self.assertIn('R を 2〜6 K/kW で大きくすると電力量も逸脱も下がる', t)
+        self.assertIn('R を 2〜6 K/kW で大きくすると電力量は下がり、逸脱もヒステリシスの 5〜6 を除いて下がる', t)
 
     def test_36_3_saturated_r_values_are_nearly_not_exactly_equal(self):
         sweep = [r for r in csv.DictReader((ROOT / 'data/capstone-sweep/r_sweep.csv').open()) if r['resistance_k_per_kw'] in ('1.0', '1.5')]
