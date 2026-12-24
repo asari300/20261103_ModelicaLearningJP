@@ -1,0 +1,5 @@
+jacobian,h,status,iterations,last_residual
+J at the start (page),0.05,converged,37,9.48852e-13
+J without the cubic term,0.05,diverged,7,7.82797e+24
+J at the start (page),0.2,converged,77,9.61065e-13
+J without the cubic term,0.2,diverged,3,1.64177e+20
