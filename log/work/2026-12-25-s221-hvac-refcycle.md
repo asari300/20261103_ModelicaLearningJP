@@ -43,9 +43,15 @@
 - 実行した範囲: Python（標準ライブラリ）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0）。**1.27.2 では未実行**。実機・実 CFD は無し。
 - 【親が記入】CI の run ID:
 
+## 検証の追記（main a7a4a2d・325554e を取り込んだあと）
+
+- core 全体（`scripts/validate_all.py`、手元、取り込み前の 60ca3c44）: **PASS=1877 FAIL=0 SKIP=0**。そのあとの変更は、ページの文の直し（範囲・出典・比の向きの読み直し）と main の取り込みだけで、core の全体は回し直していない。関連の試験は取り込み後に回し直した: `test_hvac_refcycle` 21、`test_deep_dive_shape` 16、`test_curriculum_gaps` 21、`test_entry_docs_counts` 3、`test_references_status` 7（本文 359・一部 55・要旨 203・合計 623）、`test_hvac_bodies_h1`、`test_hvac_psychro_exercises` がすべて OK。
+- 取り込み後: `build_figures.py --check` 51 モジュール・568 ファイル・差 0・エラー 0。`validate_repository.py` 0 エラー。`check_docs` 894 文書・切れ 0。サイト（`npm ci --ignore-scripts` → `npm run build`）185 ページ、`tests/test_site_build.py` 16 件 OK。
+- 読み直し（親の指示の 6 つの型）: 「この範囲」を 2 本の掃引と書き直し（L1-5）、過冷却の凝縮器の面積の主張を削除（L2-8、出典なし）、`setState_pTX` の assert の条件を `phaseBoundaryAssert` の式どおりに直し、基礎式の出典を [991]（MSL の説明）と [996]（要旨のみ）に分けた（L3-4）、`isentropicEnthalpy` のずれの帯を 2.5 K 刻みの点として書き直し、COP の比の向きを明記した。
+
 ## 残したこと
 
-- 手元の混雑（idle が 40 % 未満のまま）のため、core の全体・サイト・`validate_repository.py` の実行結果は、末尾の「検証の追記」に書いたものだけが実行済み。書いていないものは未実行（CPU）。
+- 手元の混雑で、各検査は idle 40 % 以上になるまで（15 回待ちの形で）待って回した。
 - omc 1.27.2 での再実行、R134a 以外の冷媒での過熱度・過冷却の向き、体積効率・容量制御（L2-9）、実機の COP との比較。
 - 15 章の「冷媒の物性値は載せない」の一文を、章の側で書き直すかの判断（既定: 直さない）。
 - MSL の `isentropicEnthalpy` のずれを上流へ報告するかの判断（既定: 送らない）。
