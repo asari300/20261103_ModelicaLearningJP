@@ -28,8 +28,9 @@ SWEEPS = {   # model -> (time が整数の行だけ残す列)
               'c.h2s', 'c.T2s', 'c.ds_bis', 'c.h2s_msl', 'c.ds_msl', 'c.h2s_tight', 'c.ds_tight', 'c.h2', 'c.T2', 'c.h3', 'c.T3', 'c.h4', 'c.x4',
               'q_evap', 'w_comp', 'q_cond', 'cop_cool', 'cop_heat'],
     'Edges': ['time', 'e.kind', 'e.a', 'e.b', 'value'],
+    'NistRows': ['time', 'p', 'Tsat', 'h_l', 'h_v', 's_l', 's_v'],
 }
-FILES = {'Sat': 'saturation.csv', 'Cases': 'cases.csv', 'Edges': 'edges.csv'}
+FILES = {'Sat': 'saturation.csv', 'Cases': 'cases.csv', 'Edges': 'edges.csv', 'NistRows': 'nist_check.csv'}
 
 
 def idle_and_memory():
@@ -85,7 +86,7 @@ def main():
     try:
         lines = ['loadModel(Modelica, {"4.1.0"}); getErrorString();', f'loadFile("{SRC}"); getErrorString();', f'cd("{tmp}");',
                  'print("OMC_VERSION " + getVersion() + "\\n");', 'print("MSL_VERSION " + getVersion(Modelica) + "\\n");']
-        for m in ('Sat', 'Cases', 'Edges', 'NearSat', 'TwoPhase'):
+        for m in ('Sat', 'Cases', 'Edges', 'NistRows', 'NearSat', 'TwoPhase'):
             lines.append(f'print("--- {m}\\n"); res := simulate(RefCycleProbe.{m}, outputFormat="csv", fileNamePrefix="{m}"); print(res.messages); print(getErrorString());')
         # スクリプトから関数を直接呼ぶ（omc のインタプリタ）。コンパイルした模型の中では通る呼び出し
         lines.append('print("--- ScriptCall: specificEnthalpy(setState_pTX(1e5 Pa, 300 K)) called from the omc script\\n");')
@@ -107,7 +108,7 @@ def main():
                 w.writerows(rows)
         (OUT / 'messages.txt').write_text(clean(log, tmp), encoding='utf-8')
         prov = {'omc': version, 'msl': msl, 'date': datetime.date.today().isoformat(), 'command': '.venv/bin/python src/Modelica/hvac-experiments/refcycle/refresh_hvac_refcycle.py',
-                'models': {m: f'RefCycleProbe.{m}' for m in ('Sat', 'Cases', 'Edges', 'NearSat', 'TwoPhase')}, 'medium': 'Modelica.Media.R134a.R134a_ph',
+                'models': {m: f'RefCycleProbe.{m}' for m in ('Sat', 'Cases', 'Edges', 'NistRows', 'NearSat', 'TwoPhase')}, 'medium': 'Modelica.Media.R134a.R134a_ph',
                 'ci_version_not_run': '1.27.2 (not run)', 'note': 'local run, not CI'}
         (OUT / 'provenance.json').write_text(json.dumps(prov, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         print(json.dumps(prov, indent=2, ensure_ascii=False))

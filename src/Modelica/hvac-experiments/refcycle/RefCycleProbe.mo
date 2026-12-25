@@ -258,6 +258,20 @@ package RefCycleProbe
     annotation (experiment(StartTime=0, StopTime=24, Interval=1));
   end Edges;
 
+  // 外の表との照合用。NIST の飽和表（data/hvac-refcycle-omc/nist_rows.csv の 8 行）の圧力を入れて、MSL の飽和温度・エンタルピー・エントロピーを出す
+  model NistRows
+    constant Real pn[8] = {54508, 291280, 298040, 1015100, 1684800, 2631900, 3491000, 4045800};
+    Integer k = integer(time + 0.5);
+    Real p = pn[min(k, 7) + 1];
+    Medium.SaturationProperties sat = Medium.setSat_p(p);
+    Real Tsat = sat.Tsat;
+    Real h_l = Medium.bubbleEnthalpy(sat);
+    Real h_v = Medium.dewEnthalpy(sat);
+    Real s_l = Medium.bubbleEntropy(sat);
+    Real s_v = Medium.dewEntropy(sat);
+    annotation (experiment(StartTime=0, StopTime=7, Interval=1));
+  end NistRows;
+
   // setState_pTX が assert で止まる 2 つの状態（飽和線から 1 K 以内。二相域）。1 つずつ simulate して、omc のメッセージを残す
   model NearSat
     Real h = Medium.specificEnthalpy(Medium.setState_pTX(1.0e5, 247.5, fill(0, 0)));
