@@ -3,7 +3,7 @@
   "omc": "v1.28.0-dev.beta.2+cmake",
   "buildings": "12.1.2",
   "modelica": "4.1.0",
-  "model": "src/Modelica/hvac-experiments/hx/HxPartLoad.mo (HxPartLoad.Hx)",
+  "model": "src/Modelica/hvac-experiments/hx/HxPartLoad.mo.txt (HxPartLoad.Hx)",
   "command": ".venv/bin/python src/Modelica/hvac-experiments/hx/refresh_hvac_hx.py",
   "settings": "stopTime=900, numberOfIntervals=18, tolerance=1e-6, default solver, one omc process",
   "rows": 19,
