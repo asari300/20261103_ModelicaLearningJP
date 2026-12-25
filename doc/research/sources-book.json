@@ -13010,6 +13010,186 @@
       "evidence": "`Q_flow = Gc*dT`、`Gc = A*h`（A は対流の面積、h は熱伝達率）。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1015,
+      "title": "Stack effect（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Stack_effect",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、原因の節の式を読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "圧力差 `ΔP = C a h (1/T_o - 1/T_i)` と `C = 0.0342 K/m`。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1016,
+      "title": "Air changes per hour（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Air_changes_per_hour",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、式と注意の節を読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "換気回数の定義、減衰の式、人数を見ないこと。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1017,
+      "title": "建築物における衛生的環境の確保に関する法律施行令（掘り下げ hvac）",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/345CO0000000304?response_format=json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "API の応答の全文を取得し、基準の表の該当の行を読んだ（S223）。条の番号は確かめていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "二酸化炭素の含有率が百万分の千以下。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1018,
+      "title": "Carbon dioxide（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、該当の文だけ読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "人体の CO2 は 1 日に約 1.0 kg、大気は 428 ppm（2025 年 7 月）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1019,
+      "title": "Infiltration (HVAC)（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Infiltration_%28HVAC%29",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、冒頭の節だけ読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "隙間風が風・負圧・煙突効果で生じること。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1020,
+      "title": "NIST CONTAM（掘り下げ hvac）",
+      "url": "https://www.nist.gov/services-resources/software/contam",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、説明の文を読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "機械・風・浮力による室間の流れと汚染物質の濃度を扱う。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1021,
+      "title": "Blower door（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Blower_door",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "HTML を取得し、「Power law model of airflow」の節を読んだ（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Q = C ΔP^n`、指数は 0.5〜1。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1022,
+      "title": "Buildings v12.1.2 `Airflow/Multizone/Coefficient_V_flow.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Coefficient_V_flow.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の 12.1.2 とバイト一致（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`V̇ = C Δp^m`。Dols と Walton は、試験結果が無いとき m = 0.6〜0.7 を勧める。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1023,
+      "title": "Buildings v12.1.2 `Airflow/Multizone/Examples/CO2TransportStep.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Examples/CO2TransportStep.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の 12.1.2 とバイト一致。omc では回していない（S223）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "3 室のモデルに CO2 の発生源を足し、室間の輸送を見る例。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
