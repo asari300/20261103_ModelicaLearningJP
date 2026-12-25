@@ -94,7 +94,7 @@ def _(dd, mo):
     | --- | --- | --- | --- | --- | --- |
     {_rows}
 
-    5 つの中の最良は 3 つの範囲とも Buck のままで、順位が入れ替わる。Magnus 型の 3 式（Tetens・Sonntag・Bolton）の中の最良は範囲で入れ替わる（0〜40 ℃ は Bolton、0〜60 ℃ は Sonntag、60〜100 ℃ は Tetens）。基準の式そのものの精度はページも確かめていない。
+    5 つの中の最良は 3 つの範囲とも Buck のままで、2 位以下の順位が入れ替わる。Magnus 型の 3 式（Tetens・Sonntag・Bolton）の中の最良は範囲で入れ替わる（0〜40 ℃ は Bolton、0〜60 ℃ は Sonntag、60〜100 ℃ は Tetens）。基準の式そのものの精度はページも確かめていない。
     """)
     return
 
