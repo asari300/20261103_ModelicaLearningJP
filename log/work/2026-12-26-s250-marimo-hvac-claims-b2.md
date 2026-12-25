@@ -34,9 +34,10 @@
 - `tests/test_marimo_dd_hvac.py`・`tests/test_marimo_dd_hvac_claims.py`: 142 件 OK。`tests/test_marimo_prose_numbers.py`: 6 件 OK。
 - `marimo check`（78 本）: 0 件。78 本のスクリプト実行: すべて exit 0。`tests.marimo_strict`: OK（`.venv-marimo`、Python 3.12）。
 - 実ブラウザ（`scripts/marimo_browser_check.py`、ノート 1 本ずつ）: 部品 69 個（ヒートポンプ 13・配管網 10・公称値 8・蓄熱槽 10・熱負荷 16・温熱快適 12）、変化を確かめた 69、押さなかった 0、不具合 0。配管網は読点を 1 か所外したあとにもう 1 回（10 個、不具合 0）。ほかの worker の marimo・Chromium が走っていないことを確かめてから回し、終了後に自分のプロセスが残っていないことを `pgrep` で確かめた。
-- CORE_PLACEHOLDER
+- core の `validate_all.py`（1 回。main の f42bebf の上で、ほかの worker の `validate_all.py` が回っていないことを `pgrep` で確かめてから、約 29 分）: PASS=2662・FAIL=0・SKIP=0。そのあと main の S249 と S252 を取り込んだ。取り込んだ後は core の全体を再実行せず（別の worker の `validate_all.py` が走っていたため）、関連の試験を回した。1 回目の取り込み後: 103 件 OK（`tests.test_marimo_dd_hvac_claims_b2`・`test_marimo_prose_numbers`・`test_entry_docs_counts`・`test_fix_propagation_notebooks`・`test_marimo_dd_language`・`test_marimo_notebooks`）、`marimo check` と 79 本のスクリプト実行・`tests.marimo_strict` OK、`build_figures.py --check` 63 モジュール・704 ファイル・差 0、`build_slides.py` 36 章・489 枚（差 0）。2 回目の取り込み後: `tests.test_marimo_dd_hvac_claims_b2`・`test_marimo_prose_numbers`・`test_marimo_dd_language` OK。
+- `check_docs.py`: 文書 1027 件・相対リンク 2232 件・切れ 0 件、S250 のデッキ OK。`validate_repository.py`: 0 件のエラー。
 - 手元の実行の関門: `top` の idle は 77〜87 %、`free` の available は 3.0〜3.6 GB。
-- ステージした差分の漏洩検査: LEAK_PLACEHOLDER
+- ステージした差分の漏洩検査: コミットごとの、ステージした差分への絶対パス（ホームの下）の検索は 0 件。`git diff main...HEAD` の追加行に、ログイン名・メール・トークン・ホスト名・課金や支払の語は 0 件。`git log main..HEAD --format=%ae` は noreply の 1 種類だけ（4 コミット）。manifest: `scripts/handoff.py build`（base は最後の取り込み後の HEAD）と `verify` を最後のコミットで回した（結果は報告）。`.venv-marimo`・`.venv-browser`・`.venv/tmp-s250` は `.gitignore` 済みで追跡されない。
 - CI の run ID: 【親が記入】
 
 ## 残したこと
