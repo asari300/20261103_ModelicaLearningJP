@@ -193,6 +193,21 @@ def lag_hours(q, omega):
     return ((-cmath.phase(q)) % (2 * math.pi)) / omega / 3600.0
 
 
+def lag_hours_continued(response, period, longest=2000 * 3600.0, ratio=1.02):
+    """-arg(q)/omega in hours with the phase not folded into one period: the period is shortened from `longest` to `period` in steps of
+    `ratio` and the phase is kept within pi of the previous one (the phase is only defined up to 2 pi, which at a period of 1 h is a whole hour).
+    response(omega) -> complex q.  Equals lag_hours when the lag is shorter than the period (24 h, 168 h)."""
+    periods = [period]
+    while periods[-1] < longest:
+        periods.append(periods[-1] * ratio)
+    prev = None
+    for p in reversed(periods):
+        ph = -cmath.phase(response(2 * math.pi / p))
+        ph = ph % (2 * math.pi) if prev is None else ph + 2 * math.pi * round((prev - ph) / (2 * math.pi))
+        prev = ph
+    return prev * period / (2 * math.pi) / 3600.0
+
+
 def time_domain_response(layers, m, period, days, dt, rsi=RSI, rse=RSE):
     """Crank-Nicolson time stepping of the same RC network from T = 0, outdoor air cos(wt).  Projects the last period of the
     heat flux into the room on cos and sin; returns the complex amplitude (same convention as rc_response)."""
