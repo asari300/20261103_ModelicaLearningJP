@@ -119,4 +119,4 @@ MSL の飽和液は 0 ℃で `h` = 200.00 kJ/kg、`s` = 1000.0 J/(kg K) でし�
 - [992] [NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: R134a の飽和表](https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C811972&Type=SatT&Digits=5&THigh=313.15&TLow=273.15&TInc=40&RefState=IIR&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm)（確認日 2026-12-25。温度・圧力・飽和液と蒸気のエンタルピーとエントロピーの 8 行を読んだ。温度の指定は効かず、圧力刻みの既定の表が返った。基準は表の値から 0 ℃の飽和液が約 200 kJ/kg と読めたが、表の本文に基準の記述は見つからなかった）。
 - [993] [CoolProp: High-Level API（Reference States の節）](http://www.coolprop.org/coolprop/HighLevelAPI.html)（確認日 2026-12-25。IIR・ASHRAE・NBP の基準状態の定義を読んだ）。
 - [996] [Tillner-Roth and Baehr (1994), J. Phys. Chem. Ref. Data 23, 657–729](https://doi.org/10.1063/1.555958)（確認日 2026-12-25。書誌と要旨を Crossref の記録で確かめた。170〜455 K、70 MPa までの基礎式。本文は未取得）。
-- 【未確認】MSL の基礎式と NIST の表が同じ式から作られたか。ASHRAE 基準の表との照合。MSL の別バージョン・omc 1.27.2 での `isentropicEnthalpy` のずれ。ずれる条件。
+- 【未確認】MSL の基礎式と NIST の表が同じ式から作られたか。ASHRAE 基準の表との照合。MSL の別バージョン・omc 1.27.2 での `isentropicEnthalpy` のずれ。ずれる帯が現れる理由。
