@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 353 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 44 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 358 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 51 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 605 | 27 |
+| 合計 | | 617 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 603 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 615 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -843,3 +843,20 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [970] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/BaseClasses/Characteristics/pressure.mo — Buildings v12.1.2 `Fluid/Movers/BaseClasses/Characteristics/pressure.mo`（昇圧は `r_N^2*` 曲線、`r_N -> 0` で 2 次で 0 になる記述。掘り下げ hvac L3-2） 〔本文、2026-12-25〕
 [971] https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf — Improving Pumping System Performance: A Sourcebook for Industry, Second Edition（米国エネルギー省、Hydraulic Institute と共同、2006 年 5 月）（複数台の運転の効率の利点は曲線と需要に依存する。静圧の大きい系で回転数を下げすぎると不具合が出ることがある。掘り下げ hvac L2-3） 〔一部、2026-12-25〕
 [972] https://www.energy.gov/sites/prod/files/2014/05/f16/fan_sourcebook.pdf — Improving Fan System Performance: A Sourcebook for Industry（米国エネルギー省、AMCA と共同）（ファンの法則、空気密度 0.075 lb/ft³ を仮定した性能曲線の密度補正。掘り下げ hvac L1-4・L2-3） 〔一部、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L1-6・L2-12・L2-13、S220）
+
+`book/deep-dive/hvac/` の壁体と熱伝達のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。
+
+[979] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/ThermalConductor.mo — Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/ThermalConductor.mo`（`Q_flow = G*dT` と、箱の形の `G = k*A/L`。掘り下げ hvac L1-6） 〔一部、2026-12-25〕
+[980] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Data/Solids.mo — Buildings v12.1.2 `HeatTransfer/Data/Solids.mo`（コンクリート・断熱ボード・石膏ボード・ガラスの k・密度・比熱と、拡散率からセル数を決める式。石膏ボードの題文字列は k=0.58 だが値は 0.16。掘り下げ hvac L1-6・L2-12） 〔本文、2026-12-25〕
+[981] https://en.wikipedia.org/wiki/Thermal_transmittance — Thermal transmittance（Wikipedia。二次資料。`U` の定義、表面 0.04 と 0.13 の計算例、熱橋では別の計算が要ること。掘り下げ hvac L1-6） 〔一部（定義・例・熱橋の節）、2026-12-25〕
+[982] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Conduction/SingleLayer.mo — Buildings v12.1.2 `HeatTransfer/Conduction/SingleLayer.mo`（`stateAtSurface_a`・`_b` の既定が真、両方が偽のときの抵抗と質量の配置。掘り下げ hvac L2-12） 〔一部（パラメータと配置の式）、2026-12-25〕
+[983] https://en.wikipedia.org/wiki/Von_Neumann_stability_analysis — Von Neumann stability analysis（Wikipedia。二次資料。1 次元の熱方程式の陽解法の倍率と `r ≤ 1/2`。掘り下げ hvac L2-12） 〔一部（熱方程式の例の節）、2026-12-25〕
+[984] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/BodyRadiation.mo — Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/BodyRadiation.mo`（`Q_flow = Gr*sigma*(T_a^4 - T_b^4)`、放射率の例、小さな物体と 2 枚の平行な板の `Gr`。掘り下げ hvac L2-13） 〔本文、2026-12-25〕
+[985] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Constants.mo — Modelica Standard Library v4.1.0 `Constants.mo`（`sigma = 2*pi^5*k^4/(15*h^3*c^2)` と、`k`・`h`・`c` が定義値であること。掘り下げ hvac L2-13） 〔一部（定数の部分）、2026-12-25〕
+[986] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Interior.mo — Buildings v12.1.2 `HeatTransfer/Convection/Interior.mo`（`hFixed` の既定 3 W/(m²·K)、温度に依存する選択肢が壁・床・天井の関数を使うこと。掘り下げ hvac L2-13） 〔本文、2026-12-25〕
+[987] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Functions/HeatFlux/wall.mo — Buildings v12.1.2 `HeatTransfer/Convection/Functions/HeatFlux/wall.mo`（壁の自然対流 `h = 1.3 |ΔT|^0.3333`。掘り下げ hvac L2-13） 〔本文、2026-12-25〕
+[988] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Exterior.mo — Buildings v12.1.2 `HeatTransfer/Convection/Exterior.mo`（強制対流 `h_f = 2.537 W R √(4v/√A)` と粗さの係数、Sparrow らと EnergyPlus 6.0 に基づくという記述。原典は読んでいない。掘り下げ hvac L2-13） 〔本文、2026-12-25〕
+[989] https://en.wikipedia.org/wiki/Operative_temperature — Operative temperature（Wikipedia。二次資料。作用温度の定義と、対流・放射の熱伝達率で重み付けした式。掘り下げ hvac L2-13） 〔一部（定義と式の節）、2026-12-25〕
+[990] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/Convection.mo — Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/Convection.mo`（`Q_flow = Gc*dT`、`Gc = A*h`。掘り下げ hvac L2-13） 〔一部（説明の前半）、2026-12-25〕

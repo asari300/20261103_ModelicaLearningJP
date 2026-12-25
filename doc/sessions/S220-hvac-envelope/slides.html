@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S220 熱流体・設備の物理 壁体と熱伝達 3 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S220 熱流体・設備の物理 壁体と熱伝達 3 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S220 · 2026-12-25 · hvac</span>
+  <h1>壁体と熱伝達の 3 ページ（L1-6・L2-12・L2-13）</h1>
+  <p class="lead">U は層の抵抗の和で決まり、壁の動きは周期で変わり、表面の係数は対流と放射の和</p>
+  <div class="big">同じ <b>U</b> でも、24 h の減衰率は内断熱 0.5327、外断熱 0.2152</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-6: 層の熱抵抗と U、10 章の G との対応、断熱の位置と結露の目安</li>
+    <li>L2-12: 1 次元差分の安定条件、壁の RC への分割、周期応答の厳密解との比較</li>
+    <li>L2-13: 放射の線形化、有効放射率、表面の総合の熱伝達率、作用温度</li>
+    <li>確かめる問い 9 問、試験 1 本、出典 12 件、用語 7 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>陽解法の Fo ≤ 1/2</td><td>表面に熱伝達があると発散（Bi = 2、Fo = 0.4 で 1.17e+60）</td><td>限界は Bi で下がる</td></tr>
+    <tr><td>RC の収束</td><td>24 h は 2 次、1 h は m = 32 から</td><td>この壁と周期</td></tr>
+    <tr><td>遅れ時間の大小</td><td>24 h と 168 h で外断熱が長く、1 h で短い</td><td>この壁の 2 つの並び</td></tr>
+    <tr><td>低放射のガラス</td><td>U は 42 % 下がるが、室内側の表面は 3.019 ℃</td><td>ε = 0.1 は仮定</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>3 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L1-6 の U から L2-12 の差分と RC、L2-13 の対流と放射への流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">L1-6 U と G</text>
+    <line class="svg-line" x1="220" y1="95" x2="290" y2="95"/>
+    <rect class="svg-box-accent" x="290" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">L2-12 差分と RC</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">L2-13 対流と放射</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_envelope tests.test_deep_dive_shape
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">27</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">出典（979〜990）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>熱橋と応答係数（L3-12）、Nusselt の相関式（L2-18）</li>
+    <li>Buildings の対流の式の原典の確認</li>
+    <li>手元の omc で同じ壁を動かす突き合わせ（今回は未実行）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -12770,6 +12770,246 @@
       "evidence": "ファンの法則（流量・圧力・動力が回転数の 1・2・3 乗）。多くの性能曲線が空気密度 0.075 lb/ft³ を仮定し、静圧の読みを密度で補正すること。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 979,
+      "title": "Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/ThermalConductor.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/ThermalConductor.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、説明の前半（箱と円筒の G）まで読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Q_flow = G*dT`、箱の形で熱が長さ方向に流れるときの `G = k*A/L`。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 980,
+      "title": "Buildings v12.1.2 `HeatTransfer/Data/Solids.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Data/Solids.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、全体を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "コンクリート（k=1.4、密度 2240、比熱 840）、断熱ボード（0.03、40、1200）、石膏ボード（0.16、800、1090。題文字列は k=0.58）、ガラス（1.0、2500、700）。拡散率からセル数を決める式（`Fo = αt/L²`、基準はコンクリート 0.20 m）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 981,
+      "title": "Thermal transmittance（Wikipedia、英語。掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Thermal_transmittance",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、定義・計算例・熱橋の節を読んだ（S220）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`U` の定義、層の抵抗の足し算の計算例（表面 0.04 と 0.13、総抵抗 1.64、`U` 0.61）、金属の熱橋があると別の規格の計算になること。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 982,
+      "title": "Buildings v12.1.2 `HeatTransfer/Conduction/SingleLayer.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Conduction/SingleLayer.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、パラメータと抵抗・質量の配置の式の部分を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`stateAtSurface_a`・`_b` の既定が真であること。両方が偽のとき、端の抵抗が `R/(2nSta)`、間が `R/nSta`、質量が `m/nSta` の均等な配置。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 983,
+      "title": "Von Neumann stability analysis（Wikipedia、英語。掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Von_Neumann_stability_analysis",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、1 次元の熱方程式の例の節を読んだ（S220）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "陽解法の倍率 `|1 - 4r sin²(θ/2)| ≤ 1`、条件 `r = αΔt/Δx² ≤ 1/2`。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 984,
+      "title": "Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/BodyRadiation.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/BodyRadiation.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、説明を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Q_flow = Gr*sigma*(port_a.T^4 - port_b.T^4)`。放射率の例（研磨アルミ 0.04、紙 0.09、木材 0.85〜0.9、ゴム 0.95）。小さな凸の物体 `Gr = e*A`、2 枚の平行な板 `Gr = A/(1/e1 + 1/e2 - 1)`。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 985,
+      "title": "Modelica Standard Library v4.1.0 `Constants.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Constants.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、定数の部分を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`sigma = 2*pi^5*k^4/(15*h^3*c^2)`、`k = 1.380649e-23`、`h = 6.62607015e-34`、`c = 299792458`（定義値）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 986,
+      "title": "Buildings v12.1.2 `HeatTransfer/Convection/Interior.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Interior.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`conMod` の既定が `Fixed`、`hFixed` の既定 3 W/(m²·K)。温度に依存する選択肢は、壁・床・天井の `HeatFlux` の関数を使う。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 987,
+      "title": "Buildings v12.1.2 `HeatTransfer/Convection/Functions/HeatFlux/wall.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Functions/HeatFlux/wall.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、全体を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "壁の自然対流の熱流束 `q = 1.3*dT^1.3333`（dT > 0）、説明の式は `h = 1.3 |ΔT|^0.3333`。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 988,
+      "title": "Buildings v12.1.2 `HeatTransfer/Convection/Exterior.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Exterior.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S220）。原典（Sparrow ら 1979、Walton 1981）は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "全対流係数 = 自然対流 + 強制対流。強制対流 `h_f = 2.537 W R √(4v/√A)`（コードは `2.537*W*R*2/A^0.25*√v`）、粗さ R（Medium 1.52 ほか）、風上 W = 1。EnergyPlus 6.0 と同じ式という記述。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 989,
+      "title": "Operative temperature（Wikipedia、英語。掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Operative_temperature",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、定義と式の節を読んだ（S220）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "作用温度は、平均放射温度と空気温度を、放射と対流の熱伝達率で重み付けした平均 `t_o = (h_r t_mr + h_c t_a)/(h_r + h_c)`。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 990,
+      "title": "Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/Convection.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/Convection.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、説明の前半を読んだ（S220）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Q_flow = Gc*dT`、`Gc = A*h`（A は対流の面積、h は熱伝達率）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
