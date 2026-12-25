@@ -50,7 +50,7 @@
 - 取り込み: main（e05b519、S229 の監査が入った）を `git merge main` で取り込んだ。衝突は `doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md` の末尾の 1 行ずつで、両方残した。L3-12 は L2-10 の APF・SCOP に触れていない。
 - core の全群（`validate_all.py`、取り込み後の本文・試験で 1 回。ほかの worktree の実行が終わるのを待って回した）: PASS 2153・FAIL 0・SKIP 0。
 - サイト（`npm ci --ignore-scripts`、取り込み後に `npm run build` 205 ページ、telemetry 無効）: ビルド OK。`tests/test_site_build.py` 16 件 OK。
-- CI の run ID: 【親が記入】
+- CI の run ID: S231 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
