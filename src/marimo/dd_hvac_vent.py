@@ -153,11 +153,11 @@ def _(ach, dd, mo, people, volume):
 def _(mo):
     n50 = mo.ui.slider(1.0, 10.0, step=1.0, value=5.0, label="50 Pa での換気回数 回/h（漏れ試験）", show_value=True, full_width=True)
     n_exp = mo.ui.dropdown(options={"0.5": 0.5, "0.65": 0.65, "1": 1.0}, value="0.65", label="漏れの指数")
-    dt = mo.ui.slider(0.0, 30.0, step=5.0, value=20.0, label="室内外の温度差 K", show_value=True, full_width=True)
+    dt = mo.ui.slider(5.0, 30.0, step=5.0, value=20.0, label="室内外の温度差 K", show_value=True, full_width=True)
     height = mo.ui.slider(1.0, 6.0, step=1.0, value=3.0, label="上下の漏れの高さの差 m", show_value=True, full_width=True)
     low = mo.ui.dropdown(options={"同じ": 1.0, "下が 2 倍": 2.0, "上が 2 倍": 0.5}, value="同じ", label="下の漏れ ÷ 上の漏れ")
     mo.vstack([
-        mo.md("## 対話 2: 煙突効果（L2-15）\n\n風なしの 1 室。上と下に漏れの隙間があり、温度差で内外の圧力差が高さで変わる。温度差が 0 のときは、換気は 0。"),
+        mo.md("## 対話 2: 煙突効果（L2-15）\n\n風なしの 1 室。上と下に漏れの隙間があり、温度差で内外の圧力差が高さで変わる。温度差が 0 だと風なしでは換気が起きないので、5 K から。"),
         n50,
         n_exp,
         dt,
@@ -170,14 +170,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(dd, dt, height, low, mo, n50, n_exp):
     _r = dd.stack_row(n50.value, n_exp.value, dt.value, height.value, low.value)
-    _ach = f"{_r['ach']:.3f} 回/h" if dt.value > 0 else "0 回/h（温度差が無い）"
-    _ratio = f"{_r['ratio']:.1f}" if dt.value > 0 else "—"
     mo.md("\n".join([
         "| 量 | 値 |",
         "| --- | --- |",
         f"| 漏れの係数 | {_r['c']:.5f} m³/(s·Pa^n) |",
-        f"| 自然換気の回数 | {_ach} |",
-        f"| 50 Pa の回数 ÷ 自然換気の回数 | {_ratio} |",
+        f"| 自然換気の回数 | {_r['ach']:.3f} 回/h |",
+        f"| 50 Pa の回数 ÷ 自然換気の回数 | {_r['ratio']:.1f} |",
         f"| 中性帯の高さ | {_r['zn']:.2f} m |",
         f"| 圧力差の最大（上端） | {_r['dp0']:.2f} Pa |",
         f"| 煙突効果の圧力差（高さの差あたり） | {_r['dp_stack']:.2f} Pa |",
