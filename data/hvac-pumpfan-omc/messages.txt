@@ -1,0 +1,21 @@
+PumpPipe N=1080 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=1080 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipe N=1200 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=1200 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipe N=600 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=600 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipe N=720 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=720 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipe N=840 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=840 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipe N=960 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipe N=960 height=5: initialization finished successfully with 3 homotopy steps
+PumpPipePar N=1200 height=0: initialization finished successfully with 3 homotopy steps
+PumpPipePar N=1200 height=5: initialization finished successfully with 3 homotopy steps
+PumpingSystem: Variable violating min/max constraint: 0.0 <= pipe.flowModel.m_flows[1] <= 1e5, has value: -141.424
+PumpingSystem: Variable violating min/max constraint: 0.0 <= valveOpening.y <= 1.0, has value: 1
+PumpingSystem: initialization finished successfully with 3 homotopy steps
+PumpsParallel: Variable violating min constraint: 0.0 <= floMac1.eff.yMot, has value: -0.00353772
+PumpsParallel: Variable violating min constraint: 0.0 <= floMac1.etaHyd, has value: -0.0357837
+PumpsParallel: Variable violating min constraint: 0.0 <= floMac1.heaDis.etaHyd, has value: -2.86269
+PumpsParallel: initialization finished successfully with 3 homotopy steps
