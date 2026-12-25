@@ -6,7 +6,7 @@
 - `package.mo` が引く MSL のクラスを数え、どのコネクタでつながるかを読める。
 - `uses` で要求した版と、処理系が読み込んだ版を区別して書ける。
 
-前提は [03](03-language.md)（宣言）と [04](04-acausal.md)（接続）です。時間は 45 分です。
+前提は [03](03-language.md)（宣言）と [04](04-acausal.md)（接続）です。時間は 45 分。
 
 ## 原理: 最上位のパッケージ
 
@@ -89,7 +89,7 @@ Blocks と Units が 0 なのは、教材の model が単位を属性で、切�
 Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 ```
 
-4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、`uses` は 4.0.0、`buildings` ジョブは `Buildings requested package Modelica of version 4.0.0 …` と通知しました（同じ run、[11](11-buildings.md)）。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。
+4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、`uses` は 4.0.0、`buildings` ジョブは `Buildings requested package Modelica of version 4.0.0 …` と通知しました（同じ run、[11](11-buildings.md)）。「互換」は通知の文です。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。
 
 ## 数値例 3: `Examples` を 3 つ実行する
 

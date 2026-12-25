@@ -3,7 +3,7 @@
 <li><code>package.mo</code> が引く MSL のクラスを数え、どのコネクタでつながるかを読める。</li>
 <li><code>uses</code> で要求した版と、処理系が読み込んだ版を区別して書ける。</li>
 </ul>
-<p>前提は <a href="03-language.html">03</a>（宣言）と <a href="04-acausal.html">04</a>（接続）です。時間は 45 分です。</p>
+<p>前提は <a href="03-language.html">03</a>（宣言）と <a href="04-acausal.html">04</a>（接続）です。時間は 45 分。</p>
 </section><section class="slide" id="slide-2" aria-label="原理: 最上位のパッケージ"><h2>原理: 最上位のパッケージ</h2><p>MSL は Modelica Association が言語と並行して開発する無償のライブラリで、機械・電気・磁気・熱・流体・制御の部品を含みます [10]。<code>Modelica</code> の下に 17 のパッケージが並び、v4.0.0 と v4.1.0 で同じです [210]。主軸の建築設備・熱流体・制御は Thermal・Fluid・Media・Blocks に当たります。</p>
 <p>右の列はこの教材の <code>package.mo</code> が引く異なるクラスの数です。</p>
 <table>
@@ -211,7 +211,7 @@
 </section><section class="slide" id="slide-5" aria-label="数値例 2: 要求した版と、読み込まれた版"><h2>数値例 2: 要求した版と、読み込まれた版</h2><p><code>package.mo</code> の末尾は <code>uses(Modelica(version=&quot;4.1.0&quot;))</code> で、<code>check.mos</code> と <code>verify.mos</code> も <code>loadModel(Modelica, {&quot;4.1.0&quot;})</code> で 4.1.0 を要求します。S104（2026-12-03）までは 4.0.0 を要求しており、CI の <code>openmodelica</code> ジョブのログに次の通知がありました（run 46892562086）。</p>
 <pre><code class="language-text">Notification: ModelicaLearningJP requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
 </code></pre>
-<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と通知しました（同じ run、<a href="11-buildings.html">11</a>）。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。</p>
+<p>4.1.0 にそろえたので、この通知は出ません（手元で実行、2026-12-03）。要求と違う例は Buildings v12.1.0 で、<code>uses</code> は 4.0.0、<code>buildings</code> ジョブは <code>Buildings requested package Modelica of version 4.0.0 …</code> と通知しました（同じ run、<a href="11-buildings.html">11</a>）。「互換」は通知の文です。4.0.0 を直接読んでも 4 つの model の式の数と流量は同じでした（手元で実行、2026-12-10）。</p>
 </section><section class="slide" id="slide-6" aria-label="数値例 3: `Examples` を 3 つ実行する"><h2>数値例 3: `Examples` を 3 つ実行する</h2><p>MSL 4.1.0 の <code>Examples</code> から 3 つを <code>msl-examples.mos</code> で <code>checkModel</code> と <code>simulate</code> し、<code>verify_msl_examples.py</code> が物理で照合します（どちらも <code>src/Modelica/</code>）。手元で実行しました（OpenModelica 1.27.2、2026-12-03）。CI の <code>openmodelica</code> ジョブが同じ検査を回します。</p>
 <table>
 <thead>
