@@ -37,7 +37,7 @@
 - `check_docs.py`: 文書 996 件・相対リンク 2152 件・切れ 0 件、S245 のデッキ OK。`validate_repository.py`: 0 件のエラー。
 - core の `validate_all.py`（1 回。main の S243 を取り込んだ後、S244 を取り込む前）: PASS=2555・FAIL=0・SKIP=0。他の worktree の `validate_all.py` が先に回っていたので 27 回（約 27 分）待ってから回した。S244 を取り込んだ後は core の全体を再実行せず、関連の試験 115 件（`tests.test_marimo_dd_hvac_claims`・`tests.test_marimo_dd_hvac`・`tests.test_marimo_prose_numbers`）OK、`marimo check`（7 本）0 件・スクリプト実行 7 本 exit 0・`tests.marimo_strict` 7 件 OK、`check_docs.py`（文書 1001 件・相対リンク 2175 件・切れ 0 件）、`validate_repository.py` 0 件のエラー。
 - manifest: `scripts/handoff.py build`（base は main をマージした後の HEAD）と `verify` が通った（3333 ファイル）。manifest の再生成は最後のコミット
-- CI の run ID: 【親が記入】
+- CI の run ID: S245 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-26、統合の前）: 変わったファイルを確かめた（7 本のうち 6 本の文、新しい試験、一覧、`test_marimo_prose_numbers.py` の許可表に 7 行。`_dd_hvac.py`・`test_marimo_dd_hvac.py`・ページは変わっていない）。許可表の 7 行は、根拠が監査の一覧（`claims.csv`）で、ページにも CSV にも無い数字を文に足したためのもの（既定で認めた。判断待ちに残す）。湿り空気のノートの 97 行の「Buck のままで、順位が入れ替わる」を「2 位以下の順位が入れ替わる」にした（一覧の psychro-05 の確かめ方のとおり。直したあと、関連の試験 115 件が通った）。親が S241 で直した 3 つの文は、監査のあとも成り立つ形で残っている。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 - ステージした差分の漏洩検査: コミットごとの、ステージした差分への絶対パス（ホームの下）の検索は 0 件（main を取り込んだコミットで main 側の文書の 1 行が当たったが、私の差分ではない）。`git diff main...HEAD` の追加行に、ログイン名・メール・トークン・ホスト名・課金や支払の語は 0 件。`git log main..HEAD --format=%ae` は noreply の 1 種類だけ。
 
