@@ -11,7 +11,7 @@
 
 ## 3 つの例を実行した
 
-手元の omc で、次の 3 つを動かしました。版は、omc 1.28.0-dev.beta.2、MSL 4.1.0、Buildings 12.1.2 です。教材と CI が固定する omc は 1.27.2 で、**この結果は 1.27.2 では未実行**です（1.28.0-dev の結果を 1.27.2 のふるまいとして読まないでください。Buildings も、CI の `buildings` ジョブは別の版 v12.1.0 です）。
+手元の omc で、次の 3 つを動かしました。版は omc 1.28.0-dev.beta.2、MSL 4.1.0、Buildings 12.1.2 です。教材と CI が固定する omc は 1.27.2 で、**この結果は 1.27.2 では未実行**です（1.28.0-dev の結果を 1.27.2 のふるまいとして読まないでください。Buildings も、CI の `buildings` ジョブは別の版 v12.1.0 です）。
 
 | 例 | 中身 | 比べた相手 |
 | --- | --- | --- |
@@ -42,9 +42,9 @@
 
 ## Buildings の `SpeedControlled_y`: 圧力（Pa）の曲線と相対回転数
 
-Buildings のポンプは、曲線を `per.pressure`（流量 m³/s と昇圧 Pa の対）で渡し、入力は相対回転数 `y`（0〜1）です。`PumpsParallel` は、`V_flow={0, 0.001}`・`dp={8000, 0}` の 2 点の曲線を使っています [969]。回転数が変わると、昇圧は `r_N²·f(V/r_N)` で、`r_N → 0` では 2 次で 0 になります [970]。
+Buildings のポンプは曲線を `per.pressure`（流量 m³/s と昇圧 Pa の対）で渡し、入力は相対回転数 `y`（0〜1）です。`PumpsParallel` は、`V_flow={0, 0.001}`・`dp={8000, 0}` の 2 点の曲線を使っています [969]。回転数が変わると、昇圧は `r_N²·f(V/r_N)` で、`r_N → 0` では 2 次で 0 になります [970]。
 
-150 s までは、2 台が全速で、各枝の質量流量は 0.4993 kg/s、合計は 0.9985 kg/s でした。この値は、ポンプの曲線 `dp = 8000(1 - V/0.001)`（`V = m/ρ`、`ρ = 995.586 kg/m³` は omc の結果の `m/V` から読んだ値）と、各枝の 2 つの抵抗、共通の 2 つの抵抗の式から解くと 0.9985 kg/s で、omc と同じです。
+150 s までは、2 台が全速で、各枝の質量流量は 0.4993 kg/s、合計は 0.9985 kg/s でした。この値はポンプの曲線 `dp = 8000(1 - V/0.001)`（`V = m/ρ`、`ρ = 995.586 kg/m³` は omc の結果の `m/V` から読んだ値）と、各枝の 2 つの抵抗、共通の 2 つの抵抗の式から解くと 0.9985 kg/s で、omc と同じです。
 
 150 s で 1 台（`floMac1`）の `y` が 0 になると、300 s の状態は次のようになりました。
 
@@ -63,7 +63,7 @@ Buildings のポンプは、曲線を `per.pressure`（流量 m³/s と昇圧 Pa
 
 ## 数値例（この教材で実行したもの）
 
-omc の結果は、`src/Modelica/hvac-experiments/pumpfan/refresh_hvac_pumpfan.py` が書いた [`data/hvac-pumpfan-omc/`](../../../data/hvac-pumpfan-omc/pump_pipe.csv) の CSV（`pump_pipe.csv`・`pumps_parallel.csv`・`pumping_system.csv`）と `provenance.json`（版、日付）、`messages.txt`（警告の要点）です。Python との突き合わせは、この CSV を読む `fig_hvac_pumpfan.py` が `data/hvac-pumpfan/comparison.csv` に書きます（omc は呼びません）。手元で omc を回し直すコマンドは次のとおりです（一時フォルダで回し、終わると消えます）。
+omc の結果は `src/Modelica/hvac-experiments/pumpfan/refresh_hvac_pumpfan.py` が書いた [`data/hvac-pumpfan-omc/`](../../../data/hvac-pumpfan-omc/pump_pipe.csv) の CSV（`pump_pipe.csv`・`pumps_parallel.csv`・`pumping_system.csv`）と `provenance.json`（版、日付）、`messages.txt`（警告の要点）です。Python との突き合わせは、この CSV を読む `fig_hvac_pumpfan.py` が `data/hvac-pumpfan/comparison.csv` に書きます（omc は呼びません）。手元で omc を回し直すコマンドは次のとおりです（一時フォルダで回し、終わると消えます）。
 
 ```bash
 python3 src/Modelica/hvac-experiments/pumpfan/refresh_hvac_pumpfan.py
