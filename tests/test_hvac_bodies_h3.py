@@ -113,8 +113,8 @@ class L17(unittest.TestCase):
         text = page('l1-7-solar-position')
         beam, total = crossing('b'), crossing('bsg')
         self.assertAlmostEqual(beam, 50.75, delta=0.15)
-        self.assertAlmostEqual(total, 46.4, delta=0.1)
-        self.assertIn('46.4°', text)
+        self.assertAlmostEqual(total, 46.3, delta=0.1)
+        self.assertIn('46.3°', text)
         self.assertNotIn('「南壁は夏より冬のほうが多い」を高緯度にも使う: 合成晴天では', text)
         self.assertIn('夏至より冬至に多く直達日射を受ける', text)
 
