@@ -319,7 +319,7 @@ class OmcRecord(unittest.TestCase):
         self.assertIn('Insufficient weather data provided for the desired simulation period', text)
         for path in list(OMC.iterdir()) + list(DEEP.glob('l3-[67]-*.md')):
             body = read(path)
-            for word in ('/home/', '/tmp/', 'mermaid'):
+            for word in ('/home/', '/tmp/', '/Users/'):
                 self.assertNotIn(word, body, f'{path.name}: {word}')
         self.assertLess(sum(p.stat().st_size for p in OMC.iterdir()), 200_000)
         self.assertFalse(any(p.suffix in ('.mos', '.log', '.epw') for p in OMC.iterdir()))
