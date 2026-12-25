@@ -12,6 +12,11 @@ data/curriculum-gaps-2026-12/{coverage,candidates,feasibility}.csv と book/ の
 - 実行の記録（feasibility.csv の 13 行）と報告の表が合う
 
 この試験は、主題が本当に「無い」かを新しく調べない。調べた結果（語と件数）を固定して、後からのずれを見張る。
+
+S215 で、熱流体・設備の物理の系列（book/deep-dive/hvac/）の計画を入れた。coverage.csv は、監査のときの状態を「監査時の状態」に残し、
+「状態」を今の状態にする。「計画」の列は、その主題を扱う予定のページ（hvac/index.md の L1-1 など。;区切り）。
+- 「本文に無い」の検査は、book/deep-dive/hvac/ を除いた本文で見る（入口の一覧に語を書くため）。用語集は、hvac のページを引く行（「hvac L」を含む）を除く。
+- 計画のページが全部「あり」になった行は、状態を「有」に変えて場所と錨の語を書く（変えないと落ちる）。1 つでも「あり」なら、その行の「本文に無い」の検査は外す。
 """
 import csv
 import json
@@ -34,11 +39,32 @@ def read_csv(name):
 
 
 def book_text():
+    """book/ の Markdown（references.md と book/deep-dive/hvac/ を除く）。用語集は、hvac のページを引く行を除く。"""
     parts = []
     for p in sorted((ROOT / 'book').rglob('*.md')):
-        if p.name != 'references.md':
-            parts.append(p.read_text(encoding='utf-8'))
+        if p.name == 'references.md' or (ROOT / 'book/deep-dive/hvac') in p.parents:
+            continue
+        text = p.read_text(encoding='utf-8')
+        if p.name == 'glossary.md':
+            text = '\n'.join(l for l in text.splitlines() if 'hvac L' not in l)
+        parts.append(text)
     return '\n'.join(parts)
+
+
+def hvac_states():
+    """book/deep-dive/hvac/index.md の一覧: {'L1-1': 'あり' or '準備中'}。"""
+    text = (ROOT / 'book/deep-dive/hvac/index.md').read_text(encoding='utf-8')
+    return {m[0]: m[1] for m in re.findall(r'^\| (L[123]-\d+) \|.*\|\s*(あり|準備中)\s*\|$', text, re.M)}
+
+
+def planned(row):
+    return [x for x in row['計画'].split(';') if x]
+
+
+def written(row, states):
+    """計画のページが、1 つでも書かれているか（全部書かれているか）。"""
+    marks = [states[x] == 'あり' for x in planned(row)]
+    return any(marks), bool(marks) and all(marks)
 
 
 def doc_candidate_rows():
@@ -104,32 +130,47 @@ class Coverage(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for r in self.rows:
             self.assertIn(r['状態'], STATES, r['id'])
+            self.assertIn(r['監査時の状態'], STATES, r['id'])
             self.assertIn(r['分野'], FIELDS['分野'], r['id'])
             self.assertTrue(r['主題'], r['id'])
             self.assertTrue(r['候補'], r['id'])
 
     def test_counts_in_the_doc(self):
-        c = Counter(r['状態'] for r in self.rows)
+        c = Counter(r['監査時の状態'] for r in self.rows)
         self.assertEqual((c['有'], c['浅'], c['無']), (28, 42, 41))
         doc = DOC.read_text(encoding='utf-8')
         self.assertIn(f'地図の 111 行（主題）のうち、説明と例がある（有）は {c["有"]}、名前・1 行・文脈違いだけ（浅）は {c["浅"]}、本文のどこにも無い（無）は {c["無"]}', doc)
 
     def test_none_rows_were_searched_with_three_or_more_terms(self):
         for r in self.rows:
-            if r['状態'] != '無':
+            if r['監査時の状態'] != '無':
                 continue
             terms = [t for t in r['探した語'].split(';') if t]
             self.assertGreaterEqual(len(terms), 3, f'{r["id"]}: 「無」は 3 語以上で探す')
-            self.assertEqual(r['場所'], '', r['id'])
             absent = [t for t in r['本文に無い語'].split(';') if t]
-            self.assertTrue(absent, r['id'])
-            self.assertTrue(set(absent) <= set(terms), r['id'])
+            if r['状態'] == '無':
+                self.assertEqual(r['場所'], '', r['id'])
+                self.assertTrue(absent, r['id'])
+                self.assertTrue(set(absent) <= set(terms), r['id'])
+
+    def test_an_upgraded_row_comes_from_a_written_plan_page(self):
+        # 状態が監査のときと違う行は、計画のページが全部書かれて「有」になった行だけ。場所は hvac のページ
+        states = hvac_states()
+        for r in self.rows:
+            if r['状態'] != r['監査時の状態']:
+                self.assertEqual(r['状態'], '有', r['id'])
+                self.assertTrue(planned(r), f'{r["id"]}: 計画が無い行は、状態を変えない')
+                self.assertTrue(written(r, states)[1], f'{r["id"]}: 計画のページが全部「あり」になるまで「有」にしない')
+                self.assertTrue(r['場所'].startswith('book/deep-dive/hvac/'), r['id'])
+            elif written(r, states)[1] and planned(r):
+                self.assertEqual(r['状態'], '有', f'{r["id"]}: 計画のページが全部書かれた。状態を「有」に、場所・錨の語を書く（coverage.csv）')
 
     def test_absent_terms_are_still_absent_from_the_book(self):
         """本文に足された語があれば落ちる。足したページが主題を埋めたなら、報告・coverage.csv・candidates.csv を更新する。"""
         found = []
+        states = hvac_states()
         for r in self.rows:
-            if r['状態'] not in ('無', '浅'):
+            if r['状態'] not in ('無', '浅') or written(r, states)[0]:
                 continue
             for t in r['本文に無い語'].split(';'):
                 if t and t in self.text:
@@ -138,8 +179,9 @@ class Coverage(unittest.TestCase):
 
     def test_none_rows_have_all_terms_absent(self):
         # 「無」は、探した語の全部が 0 件でなければならない（1 語でも当たれば「浅」の候補）
+        states = hvac_states()
         for r in self.rows:
-            if r['状態'] != '無':
+            if r['状態'] != '無' or written(r, states)[0]:
                 continue
             for t in r['探した語'].split(';'):
                 if t:
@@ -174,6 +216,34 @@ class Coverage(unittest.TestCase):
             self.assertLessEqual(int(line), n + 5, f'{name}:{line} は {n} 行のファイルの外')
             checked += 1
         self.assertGreaterEqual(checked, 20)
+
+
+class HvacPlan(unittest.TestCase):
+    """coverage.csv の「計画」の列と、hvac/index.md の一覧（S215）。"""
+
+    def test_every_hvac_candidate_row_has_a_plan_that_exists(self):
+        rows = read_csv('coverage.csv')
+        states = hvac_states()
+        self.assertEqual(len(states), 39)
+        used = set()
+        for r in rows:
+            cands = r['候補'].split(';')
+            hvac = any(c.startswith('A') for c in cands) or r['id'] == 'L18'      # L18 は B04（湿り空気に要る部分だけ A01 の L3 へ）
+            if hvac:
+                self.assertTrue(planned(r), f'{r["id"]}: 熱流体・設備の候補の行に計画が無い')
+            for label in planned(r):
+                self.assertIn(label, states, f'{r["id"]}: 計画の {label} が hvac/index.md に無い')
+                used.add(label)
+            if not hvac:
+                self.assertEqual(r['計画'], '', r['id'])
+        self.assertEqual(used, set(states), '一覧のどのページも、どの行にも引かれていない')
+
+    def test_written_helper_tells_partly_and_fully_written_rows(self):
+        states = {'L1-1': 'あり', 'L2-1': '準備中'}
+        self.assertEqual(written({'計画': 'L1-1;L2-1'}, states), (True, False))
+        self.assertEqual(written({'計画': 'L1-1'}, states), (True, True))
+        self.assertEqual(written({'計画': 'L2-1'}, states), (False, False))
+        self.assertEqual(written({'計画': ''}, states), (False, False))
 
 
 class Ledger(unittest.TestCase):

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S215 熱流体・設備の物理の掘り下げ資料の骨格 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S215 熱流体・設備の物理の掘り下げ資料の骨格">
+
+<section class="slide" id="S01">
+  <span class="tag">S215 · 2026-12-25 · 骨格</span>
+  <h1>第 3 の系列「熱流体・設備の物理」の骨格</h1>
+  <p class="lead">監査で一番薄かった教材の軸を、章に足さず、掘り下げ資料に置く</p>
+  <div class="big">計画 <b>39 ページ</b>、書いたページは <b>0</b>。3 体で並列に書ける形にした</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>ADR-0011: 置き場 <code>book/deep-dive/hvac/</code>、章は増やさない、新しい依存なし、omc は版を書く</li>
+    <li>入口 <code>index.md</code>: 知りたいことから降りる表、L0 の地図、章の棚卸し、39 ページの一覧、記号と単位</li>
+    <li>試験: 入口の一覧と計画 CSV の照合、書いたページと持ち分の照合、サイトの 1 件</li>
+    <li>主題の台帳の試験を「計画にある」と「ページがある」に分けた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>ページ数</td><td>39（L1 9・L2 18・L3 12）</td><td>A01〜A17 の 38 に、湿り空気の媒体の 1 ページを足した</td></tr>
+    <tr><td>最初のバッチ</td><td>湿り空気 4・熱交換器 2・ポンプ・ファン 3</td><td>持ち分が重ならない。名前を固定した</td></tr>
+    <tr><td>「本文に無い」の検査</td><td>hvac/ を除いて見る。ページが全部書かれたら「有」に</td><td>入口の一覧に語を書くため</td></tr>
+    <tr><td>サイト</td><td>実装は変えず、試験を 1 件</td><td>collection の glob が読む。公開しない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>書く順の流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="湿り空気、熱交換器、ポンプ・ファン、そのあとの機器と建物とシステムの流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">湿り空気</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box-accent" x="210" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="285" y="102" text-anchor="middle">熱交換器</text>
+    <line class="svg-line" x1="360" y1="95" x2="400" y2="95"/>
+    <rect class="svg-box-accent" x="400" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="485" y="102" text-anchor="middle">ポンプ・ファン</text>
+    <line class="svg-line" x1="570" y1="95" x2="610" y2="95"/>
+    <rect class="svg-box" x="610" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="695" y="102" text-anchor="middle">機器・建物・組立</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_deep_dive_shape tests.test_curriculum_gaps tests.test_entry_docs_counts</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">39</span><span class="l">計画のページ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">33</span><span class="l">計画を引く地図の行</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>3 体が最初のバッチ（9 ページ）を書く。出典の番号は 937 から割り当て済み</li>
+    <li>書いたページから、既存 2 系列の入口へ導線を足す</li>
+    <li>所有者の判断待ち: 系列を作ること、CLAUDE.md の構成の表への追記</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
