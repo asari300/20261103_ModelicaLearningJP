@@ -1,0 +1,244 @@
+import marimo
+
+__generated_with = "0.26.0"
+app = marimo.App(width="medium")
+
+
+@app.cell(hide_code=True)
+def _():
+    import marimo as mo
+    import _dd_language as dd
+
+    return dd, mo
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    # 配列と for 方程式: 壁を N 個のセルに分け、式の数を数える
+
+    ページ: [L1-1 配列と for 方程式](../../book/deep-dive/language/l1-1-arrays-for.md)。確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)。
+
+    - 動かすもの: セルの数 N と時刻（断面の図）、壊したモデルの選択（診断の文）、omc のボタン（モデルを実際に動かす）。
+    - 見るもの: checkModel が数える式と変数の数、連続の解析解との最大誤差と、N を 2 倍にしたときの次数、壊したモデルの診断。
+    - 確かめること: 同じ壁を 2 通りに書くと式の数は N と 2N+1 になるが、結果は同じ。N を 2 倍にすると誤差は約 1/4（2 次）。式が 1 本足りない・多いモデルは、結果が出ず、式と変数の数がずれる。
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _rows = dd.read_rows("arrays", "counts.csv")
+    _by = {(r["model"], r["N"]): r for r in _rows}
+    _lines = ["| N | WallDirect の式・変数 | WallFaceFlux の式・変数 |", "| --- | --- | --- |"]
+    for _n in ("2", "4", "8", "16", "32"):
+        _d, _f = _by[("WallDirect", _n)], _by[("WallFaceFlux", _n)]
+        _lines.append(f"| {_n} | {_d['equations']}・{_d['variables']} | {_f['equations']}・{_f['variables']} |")
+    mo.md("\n".join([
+        "## スライド 1: 問い",
+        "",
+        "壁を N 個のセルに分けて `for` 方程式で書く。**式は何本になるか。2 通りの書き方で数は変わるか。**",
+        "",
+        "手元の omc（1.28.0-dev.beta.2）の checkModel の数。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## スライド 2: 端のセルと内側のセル
+
+    - `WallDirect`: 左端のセル 1 つ、`for i in 2:N - 1` の内側、右端のセル 1 つ。式は 1 + (N - 2) + 1 = N 本。
+    - `WallFaceFlux`: 面を通る熱流 `q[1..N+1]` も未知数にする。面の式が N + 1 本、セルの式が N 本で 2N + 1 本。変数も 2N + 1 個。
+
+    `for` 方程式は、添字ごとに 1 本のスカラー方程式に展開される。式の数は、範囲の長さの和。
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _lines = ["| N | 連続の解析解との最大誤差（K） | N を 2 倍にしたときの次数 |", "| --- | --- | --- |"]
+    for _n, _e, _o in dd.arrays_error_rows():
+        _lines.append(f"| {_n} | {_e:.3e} | {'-' if _o is None else format(_o, '.2f')} |")
+    mo.md("\n".join([
+        "## スライド 3: N を増やすと誤差は 1/4 ずつ",
+        "",
+        "セル中心の差分は 2 次なので、N を 2 倍にすると誤差は約 1/4。1 時間から 2 時間までの全部の行で測った（N 個の ODE の厳密解から計算。omc なし）。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _diag = dd.read_json("arrays", "diag.json")
+    _lines = ["| モデル | 式の数 | 変数の数 | 診断の最初の文（omc 1.28.0-dev.beta.2） |", "| --- | --- | --- | --- |"]
+    for _m, _d in _diag.items():
+        _first = _d["diag"].splitlines()[0].replace("|", "/")[:90] if _d["diag"] else ""
+        _lines.append(f"| {_m} | {_d['equations'] if _d['equations'] is not None else '-'} | {_d['variables'] if _d['variables'] is not None else '-'} | {_first} |")
+    mo.md("\n".join([
+        "## スライド 4: 壊したモデルを読む",
+        "",
+        "どれも結果が出ない。式が足りない・多いときは、checkModel が式と変数の数を出す。添字の範囲外は、数を数える前に止まる。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## 解説
+
+    - `size(a, 1)` は 1 次元目の要素数、`fill(0.5, N)` は N 個の 0.5、`sum(z)` は要素の和。添字は 1 から N まで。
+    - `1:N - 1` は `1:(N - 1)`（範囲演算子は加減算より後）。`(1:N) - 1` は配列からスカラーを引く演算で、Modelica では書けない。要素ごとの `(1:N) .- 1` が 0 から N - 1 まで。
+    - `for` 方程式は式を増やす。`algorithm` の `for` は代入を順に実行し、その節が代入する変数の数だけの式になる。
+    - 壊したモデルの診断は、式と変数の数の差から読む。診断が名指しする変数は、足りない式の持ち主とは限らない。
+
+    手を動かす所は、下の「対話」と「`.mo` の実行」。
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    n_cells = mo.ui.dropdown(options={str(n): n for n in dd.A.SIZES}, value="8", label="セルの数 N")
+    t_slice = mo.ui.slider(600, 7200, step=600, value=7200, label="時刻（s）", show_value=True, full_width=True)
+    mo.vstack([
+        mo.md("## 対話 1: 断面と誤差\n\n左の面を 1 K、右の面を 0 K に保った厚さ 0.2 m のコンクリートの壁。折れ線は連続の解析解、点は N 個のセルの温度（N 個の ODE の厳密解）。"),
+        n_cells,
+        t_slice,
+    ])
+    return n_cells, t_slice
+
+
+@app.cell(hide_code=True)
+def _(dd, mo, n_cells, t_slice):
+    _n, _t = n_cells.value, float(t_slice.value)
+    _exact = dd.A.semi_discrete(_n, _t)
+    _gap = max(abs(_exact[i - 1] - dd.A.continuum(dd.A.x_cell(_n, i), _t)) for i in range(1, _n + 1))
+    _eq = dd.A.predicted_counts("direct", _n)[0]
+    _ff = dd.A.predicted_counts("faceflux", _n)[0]
+    mo.vstack([
+        mo.md("\n".join([
+            "| 量 | 値 |",
+            "| --- | --- |",
+            f"| 式の数（WallDirect・WallFaceFlux） | {_eq}・{_ff} |",
+            f"| セルの幅 | {dd.A.L / _n * 1000:.4g} mm |",
+            f"| この時刻の、セルの温度と連続の解析解の最大の差 | {_gap:.3e} K |",
+        ])),
+        mo.Html(dd.arrays_profile_chart(_n, _t)),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    broken = mo.ui.dropdown(options={m: m for m in dd.BROKEN}, value="BrokenMissingEq", label="壊したモデル")
+    mo.vstack([
+        mo.md("## 対話 2: 診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 の文面は、main に入ったあとの run のログ（`LANG-DIAG|` の行）から取る。"),
+        broken,
+    ])
+    return (broken,)
+
+
+@app.cell(hide_code=True)
+def _(broken, dd, mo):
+    _d = dd.read_json("arrays", "diag.json")[broken.value]
+    mo.md("\n".join([
+        f"式 {_d['equations'] if _d['equations'] is not None else '-'} 本、変数 {_d['variables'] if _d['variables'] is not None else '-'} 個。",
+        "",
+        "```text",
+        _d["check_text"],
+        "",
+        _d["diag"],
+        "```",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.arrays_record_checks()
+    _n, _bad = dd.require(_checks)
+    _rows = [c for c in dd.failures(_checks)]
+    mo.md("\n".join([
+        "## ページの数字との照合",
+        "",
+        "記録（`data/language-arrays/`）が、厳密に決まる量と合っているかを見る。式と変数の数は N からの予想と、最大誤差は N 個の ODE の厳密解から計算した値と、"
+        "ソルバーの誤差・定常の直線との差・2 通りの書き方の最大差は許容と比べる。許容は experiment の Tolerance の 1000 倍。",
+        "",
+        "| 項目 | 値 |",
+        "| --- | --- |",
+        f"| 比べた量の数 | {_n} |",
+        f"| 合わなかった数 | {_bad} |",
+        f"| 許容 | {dd.tolerance_of('arrays', 'WallDirect'):.1e} |",
+        "",
+        *([dd.describe(c) for c in _rows] or ["0 なら、記録は厳密に決まる量と合っている。"]),
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _p = dd.provenance("arrays")
+    mo.md("\n".join([
+        "## `.mo` の実行: 壁・配列の演算・壊したモデルを omc で動かす",
+        "",
+        "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、壊したモデル 4 つと、WallDirect の N = 1）。",
+        "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
+        "",
+        "| 項目 | 値 |",
+        "| --- | --- |",
+        f"| 記録した omc | {_p['omc']} |",
+        f"| 記録した版の既定の積分法 | {'、'.join(_p['default_of_this_omc']['log_lines'][:1])} |",
+        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    run_omc = mo.ui.run_button(label="omc で arrays のモデルを実行する")
+    mo.hstack([run_omc, mo.md("omc あり" if dd.common.omc_path() else "omc が PATH に無い（押しても未実行）")])
+    return (run_omc,)
+
+
+@app.cell(hide_code=True)
+def _(dd, mo, run_omc):
+    mo.stop(not (run_omc.value or dd.STRICT))
+    assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
+    mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
+    _checks = dd.arrays_live_all()
+    _n, _bad = dd.require(_checks)
+    _version = dd.O.omc_version()
+    mo.md("\n".join([
+        f"**実行した（この機械の omc {_version}）**: {_n} 件の量を、N から予想した式と変数の数・N 個の ODE の厳密解・連続の解析解・記録と比べた。合わなかったのは {_bad} 件。",
+        "",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+        "",
+        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、main に入ったあとの CI の run。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## 次に読む
+
+    - 配列の規則と条件付き宣言: L2-1（準備中）
+    - 式の過不足の直し方: L2-8（準備中）
+    - 確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)
+    """)
+    return
+
+
+if __name__ == "__main__":
+    app.run()

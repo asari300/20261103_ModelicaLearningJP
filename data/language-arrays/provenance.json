@@ -1,0 +1,26 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-26",
+  "command": "python3 src/Modelica/language-experiments/arrays/refresh_language_arrays.py",
+  "models": "src/Modelica/language-experiments/arrays/*.mo; N is changed with a derived class (loadString \"model W = WallDirect(N=8);\") in src/Python/language/omc_run.py",
+  "explicit_run": {
+    "method": "dassl",
+    "tolerance": 1e-10,
+    "stop_time": 7200.0,
+    "intervals": 120,
+    "note": "the same values as the experiment annotation of the wall models; the method is passed to simulate and not left to the default of the version"
+  },
+  "default_of_this_omc": {
+    "simulation_options": "startTime = 0.0, stopTime = 7200.0, numberOfIntervals = 120, tolerance = 1e-10, method = 'auto', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = '-lv=LOG_SOLVER'",
+    "log_lines": [
+      "-s=auto chooses solver method cvode, the default ODE solver.",
+      "recognized solver: cvode"
+    ]
+  },
+  "default_of_omc_1.27.2": "dassl, from the record of an earlier session (solvers L3-1: a run without method on the then local 1.27.2 chose dassl). Not run again for this series",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). To be confirmed by the openmodelica job of CI after the merge into main (the run number is written in the work log by the parent)",
+  "check_model_text": "this version prints \"The model is globally balanced with N equation(s) and variable(s).\"; 1.27.2 prints \"Class X has N equation(s) and N variable(s).\" (S196). omc_run.parse_check reads both",
+  "dassl_warning": "this version warns that dassl is deprecated (use ida); the run still works",
+  "timing": "wall times are not stored"
+}
