@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S243 hvac 39 ページの整合の点検 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S243 hvac 39 ページの整合の点検">
+
+<section class="slide" id="S01">
+  <span class="tag">S243 · 2026-12-26 · hvac</span>
+  <h1>hvac 39 ページの整合の点検</h1>
+  <p class="lead">ページの中ではなく、ページの間の食い違いだけを、7 項目で数えて直した。</p>
+  <div class="big">別のページの数字の食い違いは <b>0 件</b>。表記・入口・リンク・記録に直しが出た</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>7 項目</h1>
+  <ul>
+    <li>別のページの数字を引く文（427 行を拾い、25 文を再計算）</li>
+    <li>表記のゆれ（温度の単位、omc と CI の版の書き方）</li>
+    <li>入口 index.md、リンクの往復、用語集</li>
+    <li>coverage の行の場所、実行の記録の書き方</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な直し</h1>
+  <table>
+    <tr><th>項目</th><th>前</th><th>後</th></tr>
+    <tr><td>温度の単位</td><td><code>°C</code> 51 か所</td><td>すべて <code>℃</code></td></tr>
+    <tr><td>index.md の前提の列</td><td>29 行が各ページと不一致</td><td>各ページの冒頭に合わせた</td></tr>
+    <tr><td>リンクの往復</td><td>一方通行 33 組</td><td>6 本を足して 26 組</td></tr>
+    <tr><td>coverage の場所</td><td>5 行が見出しの行</td><td>錨の語がある行</td></tr>
+    <tr><td>L3-3 の版の主張</td><td>Buildings 12.1.2 で実行</td><td>MSL 4.1.0 だけ（記録に合わせた）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="数える、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">数える</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box-accent" x="220" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="305" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="390" y1="110" x2="440" y2="110"/>
+    <rect class="svg-box" x="440" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="515" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_series_consistency
+SERIES_BEFORE_DIR=&lt;直す前の複製&gt; .venv/bin/python -m unittest tests.test_hvac_series_consistency</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">72</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">24</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">39</span><span class="l">ページ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>計画の CSV を index.md に合わせて直すか</li>
+    <li>一方通行の前提 26 組に字数を空けて足すか</li>
+    <li>実行の記録の書き方を揃えて omc で回し直すか</li>
+    <li>S242 が main に入ったあと、残り 3 ファイルを点検する</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
