@@ -51,7 +51,7 @@
 - 許可の拒否: 1 件（中身のない標準入力の Python 呼び出しを自動の確認が拒否した。私の誤りで、同じ呼び出しは別の方法で通さず、`.py` を書いて実行した）。
 - CPU の確認: 実行の前に別のコマンドで `top` の idle が 40 % 以上、利用可能メモリ 2000 MB 以上を確かめた。ほかの worktree の core が走っている間は自分の core を待った。omc は `pgrep -x omc` が空のとき 1 回だけ回した。
 - ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件（「token」は試験の関数名 `tokens`・`significant`・`matches` の引数名だけ。`/home/` は試験が「書いていないこと」を確かめる 1 行だけ）。`git log main..HEAD --format=%ae` は noreply だけ。`git ls-files data/hvac-storage data/hvac-storage-omc` は 23 件で、ディレクトリの 23 ファイルと一致。
-- CI の run ID: 【親が記入】
+- CI の run ID: S230 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: このセッションでは行わない（`log/sessions/` の更新は親の担当）
 
 ## 残したこと
