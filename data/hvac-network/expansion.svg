@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Volume of a fixed mass of water against temperature</title>
+<desc>Volume of a fixed mass of water relative to its volume at 20 C, in percent, from IF97 water at 300 kPa computed in omc. It reaches 2.7 percent at 80 C. The constant density water of chapter 09 stays at zero.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="330.78" x2="698" y2="330.78" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="334.78" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="261.41" x2="698" y2="261.41" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="265.41" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1</text>
+<line x1="78" y1="192.05" x2="698" y2="192.05" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="196.05" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="122.68" x2="698" y2="122.68" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="126.68" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="321.76" y1="354" x2="321.76" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="321.76" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="454.24" y1="354" x2="454.24" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="454.24" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">60</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">80</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.04 123.04,341.18 156.16,337.00 189.28,330.78 222.40,322.71 255.52,312.97 288.64,301.67 321.76,288.94 354.88,274.83 388.00,259.43 421.12,242.80 454.24,224.97 487.36,205.98 520.48,185.86 553.60,164.63 586.72,142.32 619.84,118.94 652.96,94.48 686.08,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,330.78 123.04,330.78 156.16,330.78 189.28,330.78 222.40,330.78 255.52,330.78 288.64,330.78 321.76,330.78 354.88,330.78 388.00,330.78 421.12,330.78 454.24,330.78 487.36,330.78 520.48,330.78 553.60,330.78 586.72,330.78 619.84,330.78 652.96,330.78 686.08,330.78" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">IF97 water at 300 kPa</text>
+<line x1="259" y1="24" x2="277" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="283" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">constant density water</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">temperature (C)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">volume change from 20 C (percent)</text>
+</svg>

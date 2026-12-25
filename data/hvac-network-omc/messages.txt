@@ -1,0 +1,35 @@
+BranchesPressure x=0.1: initialization finished successfully with 3 homotopy steps
+BranchesPressure x=0.25: initialization finished successfully with 3 homotopy steps
+BranchesPressure x=0.5: initialization finished successfully with 3 homotopy steps
+BranchesPressure x=1.0: initialization finished successfully with 3 homotopy steps
+BranchesPump x=0.1: initialization finished successfully with 3 homotopy steps
+BranchesPump x=0.25: initialization finished successfully with 3 homotopy steps
+BranchesPump x=0.5: initialization finished successfully with 3 homotopy steps
+BranchesPump x=1.0: initialization finished successfully with 3 homotopy steps
+HeatingSystem: initialization finished successfully with 3 homotopy steps
+IncompressibleFluidNetwork: initialization finished successfully with 3 homotopy steps
+LoopNoReference: Error: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.
+LoopNoReference: Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+LoopOneReference pRef=100000: initialization finished successfully with 3 homotopy steps
+LoopOneReference pRef=300000: initialization finished successfully with 3 homotopy steps
+LoopOneReferenceOutlet pRef=100000: initialization finished successfully with 3 homotopy steps
+LoopTwoReferences p1=100000,p2=100000: initialization finished successfully with 3 homotopy steps
+LoopTwoReferences p1=100000,p2=191300: initialization finished successfully with 3 homotopy steps
+LoopTwoReferencesSameNode: Error: Internal error IndexReduction.pantelidesIndexReduction failed! System is structurally singular and cannot be handled because the number of unassigned equations is larger than the number of stat
+LoopTwoReferencesSameNode: Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+ValveSeries len=10 x=0.05: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.1: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.2: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.3: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.5: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.7: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=0.9: initialization finished successfully with 3 homotopy steps
+ValveSeries len=10 x=1.0: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.05: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.1: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.2: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.3: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.5: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.7: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=0.9: initialization finished successfully with 3 homotopy steps
+ValveSeries len=40 x=1.0: initialization finished successfully with 3 homotopy steps
