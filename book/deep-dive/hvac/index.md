@@ -26,7 +26,7 @@
 | 年間の計算に使う気象データは、どんな形か | [L1-8](l1-8-weather-data.md)・[L3-6](l3-6-weather-reader.md) |
 | 設備の容量は、何で決まるか。国内の計算方法とどう対応するか | [L1-9](l1-9-heat-load.md)・[L2-17](l2-17-peak-load-sizing.md)・[L3-12](l3-12-domestic-codes.md) |
 | 快適を、温度でなく指標で決めるには | [L2-18](l2-18-thermal-comfort.md) |
-| 空調機・VAV・熱源・端末は、部品からどう組むか | [L3-7](l3-7-ahu-vav-assembly.md)・L3-8〜L3-11（準備中） |
+| 空調機・VAV・熱源・端末は、部品からどう組むか | [L3-7](l3-7-ahu-vav-assembly.md)・L3-8・L3-9（準備中）・[L3-10](l3-10-ground-solar-thermal.md)・[L3-11](l3-11-terminals-pv-battery.md) |
 
 ## 話題の地図
 
@@ -142,8 +142,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L3-7 | [空調機と VAV の組立](l3-7-ahu-vav-assembly.md) | 顕熱だけの理想のコイルと 2 枝の VAV を組み、`VAVReheat` は checkModel だけ | L1-2・L2-2・L1-4 | 実験（Python）・omc で実行 | あり |
 | L3-8 | 熱源プラントの組立 | 冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる | L2-4・L3-7 | 読むだけ | 準備中 |
 | L3-9 | チラーと冷却塔 | チラーと冷却塔の部品の読み方 | L2-2・L2-8 | omc で実行 | 準備中 |
-| L3-10 | 地中熱と太陽熱 | 地中熱交換器と太陽熱集熱器の部品の読み方 | L2-2 | omc で実行 | 準備中 |
-| L3-11 | 放熱器・ファンコイル・太陽光発電・蓄電池 | 端末と電気の部品の読み方 | L2-2 | omc で実行 | 準備中 |
+| L3-10 | [地中熱と太陽熱](l3-10-ground-solar-thermal.md) | 地中熱交換器と太陽熱集熱器の部品の読み方 | L2-2 | omc で実行 | あり |
+| L3-11 | [放熱器・ファンコイル・太陽光発電・蓄電池](l3-11-terminals-pv-battery.md) | 端末と電気の部品の読み方 | L2-2 | omc で実行 | あり |
 | L3-12 | [国内の省エネ計算の規準の読み方](l3-12-domestic-codes.md) | 公的機関の公開資料の読み方の案内だけ。算定プログラムは再現しない | L1-9 | 読むだけ | あり |
 
 ## 実行の区分と版の書き方
@@ -203,6 +203,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 熱負荷と設備容量（L1-9・L2-17） | [exercises/loads.md](exercises/loads.md) | 手計算・実行・解釈・誤り | 6 |
 | 熱的快適と国内の規準（L2-18・L3-12） | [exercises/comfort.md](exercises/comfort.md) | 手計算・実行・解釈・誤り | 6 |
 | 蓄熱槽（L2-11・L3-5） | [exercises/storage.md](exercises/storage.md) | 手計算・実行・解釈・誤り | 6 |
+| 地中熱・太陽熱・端末・電気（L3-10・L3-11） | [exercises/renewables.md](exercises/renewables.md) | 手計算・実行・解釈・誤り | 6 |
 
 ## この資料の数値
 

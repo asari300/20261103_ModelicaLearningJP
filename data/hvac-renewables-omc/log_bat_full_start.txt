@@ -1,0 +1,14 @@
+LOG_ASSERT        | warning | [<home>/.openmodelica/libraries/Buildings 12.1.2/Electrical/DC/Storage/Battery.mo:7:2-7:80:writable]
+|                 | |       | The following assertion has been violated at time 0.000000
+|                 | |       | ((bat.SOC_start >= 0.0 and bat.SOC_start <= 1.0), bat.SOC_start=1.2) --> "Variable violating min/max constraint: 0.0 <= bat.SOC_start <= 1.0, has value: 1.2"
+LOG_ASSERT        | warning | [<home>/.openmodelica/libraries/Buildings 12.1.2/Electrical/DC/Storage/BaseClasses/Charge.mo:8:3-9:30:writable]
+|                 | |       | The following assertion has been violated at time 0.000000
+|                 | |       | ((bat.cha.SOC_start >= 0.0 and bat.cha.SOC_start <= 1.0), bat.cha.SOC_start=1.2) --> "Variable violating min/max constraint: 0.0 <= bat.cha.SOC_start <= 1.0, has value: 1.2"
+LOG_ASSERT        | warning | [<home>/.openmodelica/libraries/Buildings 12.1.2/Electrical/DC/Storage/BaseClasses/Charge.mo:17:3-19:20:writable]
+|                 | |       | The following assertion has been violated at time 0.000000
+|                 | |       | ((bat.cha.SOC >= 0.0 and bat.cha.SOC <= 1.0), bat.cha.SOC=1.2) --> "Variable violating min/max constraint: 0.0 <= bat.cha.SOC <= 1.0, has value: 1.2"
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_ASSERT        | info    | [<home>/.openmodelica/libraries/Buildings 12.1.2/Electrical/DC/Storage/BaseClasses/Charge.mo:42:5-43:34:writable]
+|                 | |       | The following assertion has been violated at time 29556.000000
+|                 | |       | ((bat.cha.SOC >= 0.0), bat.cha.SOC=-1.021488449381991e-12) --> "Warning: Battery is below minimum charge."
+LOG_SUCCESS       | info    | The simulation finished successfully.
