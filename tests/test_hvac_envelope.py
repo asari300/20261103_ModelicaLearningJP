@@ -253,7 +253,9 @@ def _():
     alpha = 1.4 / (2240 * 840)
     bi = 7.69 * 0.02 / 1.4
     fo = 1 / (2 * (1 + bi))
-    return [alpha, 0.02, 0.5 * 0.02 ** 2 / alpha, bi, fo, fo * 0.02 ** 2 / alpha]
+    # S224: the real limit of the 20-cell grid at this Bi (the safe-side value above is lower)
+    fo_real = ev.critical_fo(20, bi)
+    return [alpha, 0.02, 0.5 * 0.02 ** 2 / alpha, bi, fo, fo * 0.02 ** 2 / alpha, fo_real, fo_real * 0.02 ** 2 / alpha]
 
 
 @check('L2-12-2')

@@ -869,8 +869,8 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [991] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo — Modelica Standard Library v4.1.0 `Media/R134a.mo`（`R134a_ph` の範囲 169.85〜455 K、`setState_pTX` の飽和近傍の assert、`dtofpsOnePhase` の収束判定、`ReferenceStates`。手元の MSL 4.1.0 と同一。掘り下げ hvac L1-5・L2-8・L3-4） 〔本文、2026-12-25〕
 [992] https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C811972&Type=SatT&Digits=5&THigh=313.15&TLow=273.15&TInc=40&RefState=IIR&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm — NIST Chemistry WebBook R134a の飽和表（温度の指定は効かず圧力刻みの既定の表が返った。8 行を読んだ。掘り下げ hvac L3-4） 〔一部、2026-12-25〕
 [993] http://www.coolprop.org/coolprop/HighLevelAPI.html — CoolProp High-Level API（Reference States の節。IIR・ASHRAE・NBP の基準状態。掘り下げ hvac L3-4） 〔一部、2026-12-25〕
-[994] https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps — OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps（冷凍機とヒートポンプの COP の定義。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
-[995] https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle — OpenStax University Physics Volume 2, 4.5 The Carnot Cycle（Carnot の COP が作動流体によらないという記述。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
+[994] https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps — OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps（冷凍機とヒートポンプの COP の定義。式 4.3・4.4 の定義を読んだ。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
+[995] https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle — OpenStax University Physics Volume 2, 4.5 The Carnot Cycle（Carnot の COP が作動流体によらないという記述。式 4.6・4.7 を読んだ（理想気体の Carnot サイクルから導かれる式）。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
 [996] https://doi.org/10.1063/1.555958 — Tillner-Roth and Baehr (1994), HFC-134a の基礎式、J. Phys. Chem. Ref. Data 23, 657-729（Crossref の書誌と要旨のみ。170〜455 K、70 MPa まで。掘り下げ hvac L3-4） 〔要旨、2026-12-25〕
 
 ### 掘り下げ資料で足した出典（熱流体・設備の物理 L2-15・L2-16、S223）

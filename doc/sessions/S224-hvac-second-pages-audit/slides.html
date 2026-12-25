@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S224 hvac 第 2 バッチ 6 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S224 hvac 第 2 バッチ 6 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S224 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 2 バッチ 6 ページの独立の監査</h1>
+  <p class="lead">壁体と熱伝達の 3 ページ、冷凍サイクルの 3 ページ、演習 18 問を読み直し、再現できた誤り 16 件を、先に失敗する試験で守ってから直した。</p>
+  <div class="big">数字が違った誤りは <b>3 件</b>。位相の枝の取り違えが最大</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S220・S221 の 6 ページと演習 18 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>読んで論証しただけの指摘は、再計算で再現してから直す</li>
+    <li>手元の omc で isentropicEnthalpy のずれを直接呼び出して確かめ、出典 18 件を取り直す</li>
+    <li>持ち越しの L2-3「全速 2 台 3468 W」を独立に再計算する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L2-12 周期 1 h の遅れ</td><td>位相を 1 周期に畳んだ。誤差 +17.9・+33.5 分</td><td>位相をつなげた。誤差 -42.1・-26.5 分、厳密解 1.314 h</td></tr>
+    <tr><td>演習 L2-12-1 (c)</td><td>限界は 268.8 s から 242.2 s に下がる</td><td>242.2 s は安全側。実際は約 268 s</td></tr>
+    <tr><td>L2-13 低放射</td><td>5.682 から 3.282 へ 42 %（扱いが混ざる）</td><td>5.821 から 3.282 へ 44 %</td></tr>
+    <tr><td>L2-12 位置の図</td><td>3 s〜53 min の範囲で 1e+105 まで溢れた</td><td>0.7〜220 h に直した</td></tr>
+    <tr><td>L3-4 isentropicEnthalpy</td><td>表の掃引と 476 条件が混ざり、帯の端は未調査</td><td>12.4 % は別の条件。帯は -11〜6 ℃（0.5 K 刻み）</td></tr>
+    <tr><td>L1-5 残りの 0.7〜1.4 %</td><td>内訳は切り分けていない</td><td>過熱蒸気を冷やすエントロピー生成で説明できる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h2
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">15</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">21</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>omc 1.27.2 での isentropicEnthalpy の帯の再実行（手元は 1.28.0-dev）</li>
+    <li>L2-13 の「2 つの極限」を 3 つに数え直すか</li>
+    <li>[996] の本文は未取得（403）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
