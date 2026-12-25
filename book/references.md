@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 367 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 69 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 374 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 74 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 646 | 27 |
+| 合計 | | 658 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 644 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 656 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -900,3 +900,20 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1014] https://en.wikipedia.org/wiki/Typical_meteorological_year — Typical meteorological year（Wikipedia、英語）（TMY は少なくとも 12 年のデータバンクから選んだ 1 年分の時別値。TMY・TMY2・TMY3（1020 地点）の版。典型を表すので、最悪の条件の設計には向かない。掘り下げ hvac L1-8） 〔本文、2026-12-25〕
 [1027] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex — EnergyPlus Engineering Reference `coils.tex`（ブランチ develop の先頭。暖房の季節性能 HSPF の節の部分負荷係数 `1 − Cd(1 − X)` と `Cd` の既定 0.25、ビンの計算の構造、暖房コイルの霜の節の表面温度の式・Δω・オンデマンドの霜取りの時間の割合。掘り下げ hvac L2-9・L2-10） 〔一部、2026-12-25〕
 [1028] https://en.wikipedia.org/wiki/Heating_seasonal_performance_factor — Heating seasonal performance factor（HSPF は暖房期の熱出力と使った電力量の比。二次資料。掘り下げ hvac L2-10） 〔本文、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L2-4・L2-5・L3-3、S226）
+
+`book/deep-dive/hvac/` の配管網と弁のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。MSL・Buildings のソースは `curl -sL` で取得してファイル全体を読み、手元の MSL 4.1.0+maint.om・Buildings 12.1.2 と差が無いことを確かめた（`本文`）。Wikipedia と Engineering ToolBox は二次情報で、該当の節だけ読んだ（`一部`）。取得できなかった 1 件（制御弁の教科書のページ、HTTP 403）は迂回せず、引いていない。
+
+[1039] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Valves.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Valves.mo`（`ValveIncompressible` の流量が `valveCharacteristic(opening)·Av·√ρ·regRoot(dp)`。`Kv2Av = 27.7e-6`・`Cv2Av = 24.0e-6`（543〜544 行）。`equalPercentage` の既定 `rangeability = 20`・`delta = 0.01`（821〜835 行）。掘り下げ hvac L2-4・L2-5）〔本文、2026-12-25〕
+[1040] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo`（グリコール 47 の媒体で、非圧縮のため圧力の動特性が消えるという説明（255 行）。弁 1 が 50 s に閉じるステップ。掘り下げ hvac L3-3）〔本文、2026-12-25〕
+[1041] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/HeatingSystem.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Examples/HeatingSystem.mo`（閉じた流れの循環が質量流量の式を循環させ、圧力が未定義になる。`tank.massDynamics` を `FixedInitial` にして液位が圧力の基準になる（180〜197 行）。掘り下げ hvac L3-3）〔本文、2026-12-25〕
+[1042] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/ValveParameters.mo — Buildings v12.1.2 `Fluid/Actuators/BaseClasses/ValveParameters.mo`（Kv が m³/h/√bar、Cv が USG/min/√psi で、`Kv_SI = Kv·rhoStd/3600/√1e5`。Cv の換算に `0.0631/1000` と `√6895`。掘り下げ hvac L2-5）〔本文、2026-12-25〕
+[1043] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/Valves/TwoWayEqualPercentage.mo — Buildings v12.1.2 `Fluid/Actuators/Valves/TwoWayEqualPercentage.mo`（`R = 50`（コメント「50...100 typically」）、`delta0 = 0.01`、`phi = max(0.1*l, ...)`、`l < 1/R` の assertion。掘り下げ hvac L2-5）〔本文、2026-12-25〕
+[1044] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/equalPercentage.mo — Buildings v12.1.2 `Fluid/Actuators/BaseClasses/equalPercentage.mo`（`y < delta/2` で直線、`y > 3 delta/2` で `R^(y-1)`、間は 3 次式。掘り下げ hvac L2-5）〔本文、2026-12-25〕
+[1045] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/ExpansionVessel.mo — Buildings v12.1.2 `Fluid/Storage/ExpansionVessel.mo`（`port_a.p = p_start`（47 行）と、体積が足りないときの「Expansion vessel is undersized」の assertion（39 行）。掘り下げ hvac L3-3）〔本文、2026-12-25〕
+[1046] https://en.wikipedia.org/wiki/Hardy_Cross_method — Hardy Cross method（補正の式 `ΔQ = -ΣrQ0^n / Σ n r Q0^(n-1)` をテイラー展開の一次で導くこと、連続の式を満たす初期値から始めること。掘り下げ hvac L2-4）〔一部、2026-12-25〕
+[1047] https://en.wikipedia.org/wiki/Flow_coefficient — Flow coefficient（`Kv = Q √(ρ/ρ0/ΔP)` の形の定義、`Cv = 1.156 Kv`、Kv を 1 kgf/cm² の圧力差の流量とする説明。掘り下げ hvac L2-5）〔一部、2026-12-25〕
+[1048] https://www.engineeringtoolbox.com/control-valves-flow-characteristics-d_485.html — Control Valves - Flow Characteristics（取り付けた状態の特性、弁権限が弁の圧力損失と系全体の圧力損失の比であること、直線は急開に、等比率は直線に近づくという一般的な説明。掘り下げ hvac L2-5）〔一部、2026-12-25〕
+[1049] https://en.wikipedia.org/wiki/Net_positive_suction_head — Net positive suction head（NPSHA の式（入口の圧力のヘッドと速度ヘッドから蒸気圧のヘッドを引く）。掘り下げ hvac L3-3）〔一部、2026-12-25〕
+[1050] https://en.wikipedia.org/wiki/Expansion_tank — Expansion tank（膨張タンクが暖房・給湯の系の水の膨張を吸収し、圧力の上昇を防ぐという説明。掘り下げ hvac L3-3）〔一部、2026-12-25〕

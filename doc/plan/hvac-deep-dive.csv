@@ -11,8 +11,8 @@ L1-9,熱負荷計算の入口,設計負荷・内部発熱・人体発熱・在�
 L2-1,湿り空気の物性式,飽和水蒸気圧の式と理想混合の仮定。式の精度と、どこまで使えるか,A01,L1-1,Python,psychro,l2-1-moist-air-formulas.md
 L2-2,ε-NTU 法と部分負荷,有効度と NTU でコイルの出口温度を出す。流量が変わると何が変わるか,A02,L1-3,Python・omc,hx,l2-2-effectiveness-ntu.md
 L2-3,相似則・回転数制御・動力,回転数を変えたときの流量・圧力・動力。台数制御と動力の見積もり,A03,L1-4,Python,pumpfan,l2-3-affinity-power.md
-L2-4,配管網の流量配分,並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧,A04,L1-4,Python・omc,,
-L2-5,制御弁の特性,Kv・等比率と直線・弁権限。弁の開度と流量の関係,A04,L2-4,Python,,
+L2-4,配管網の流量配分,並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧,A04,L1-4,Python・omc,network,l2-4-pipe-network.md
+L2-5,制御弁の特性,Kv・等比率と直線・弁権限。弁の開度と流量の関係,A04,L2-4,Python,network,l2-5-control-valve.md
 L2-6,流体モデルの公称値,m_flow_nominal の役割と、変えたときの結果と警告の違い,A05,11 章,omc,,
 L2-7,逆流・ゼロ流量の正則化,流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方,A05,L2-6,omc,,
 L2-8,冷凍サイクルの損失,圧縮機効率・過熱度・過冷却が COP をどう下げるか,A06,L1-5,omc,refcycle,l2-8-cycle-losses.md
@@ -28,7 +28,7 @@ L2-17,最大負荷と設備容量,最大負荷から機器の容量を決める�
 L2-18,熱的快適,作用温度と、公開の資料で確かめられる範囲の快適指標。規格の式は再現しない,A14,L2-13,Python・読むだけ,,
 L3-1,MSL の湿り空気 Media,Modelica.Media.Air.MoistAir の状態量の関数の使い方と、手計算との照合,A01,L1-1・09 章,omc,psychro,l3-1-moistair-media.md
 L3-2,ポンプ・ファンのモデル,MSL の Fluid.Machines と Buildings の Movers の使い方,A03,L1-4・09 章,omc,pumpfan,l3-2-fluid-movers.md
-L3-3,配管網と圧力の基準,MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方,A04,L2-4,omc,,
+L3-3,配管網と圧力の基準,MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方,A04,L2-4,omc,network,l3-3-network-pressure.md
 L3-4,冷媒の物性と R134a,MSL の R134a の使い方と、サイクルの計算,A06,L1-5,omc,refcycle,l3-4-r134a-media.md
 L3-5,蓄熱槽のライブラリ部品,Buildings と AixLib の蓄熱槽の部品の読み方,A08,L2-11,omc,,
 L3-6,気象ファイルの読み込み,ReaderTMY3 で気象ファイルを入力にする,A12,L1-8,omc,,
