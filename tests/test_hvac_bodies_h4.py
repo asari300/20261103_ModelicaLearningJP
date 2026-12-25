@@ -120,6 +120,7 @@ class SeasonalPerformance(unittest.TestCase):
         self.assertIn('Jensen の不等式', text)
         self.assertIn('3.86', text)
         self.assertIn('4.32', text)
+        self.assertIn('平均外気温の COP が季節の COP より大きいことは、凸性からは言えません', text)
         self.assertNotIn('なので、時間平均より小さく、季節の COP より大きくなりました', text)
 
     def test_part_load_factor_divides_the_electric_power(self):
