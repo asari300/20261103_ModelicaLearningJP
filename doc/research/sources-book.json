@@ -15340,6 +15340,326 @@
       "evidence": "5 つの差は注釈・型の宣言・when の書き換え・配列の初期化。式の数値を変える差は読み取っていない。v12.1.0 では動かしていない。",
       "read_level": "body",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1135,
+      "title": "Buildings v12.1.2 `Fluid/Chillers/ElectricEIR.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/ElectricEIR.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ElectricEIR（DOE-2 と EnergyPlus の電気チラーの係数法。能力と電力の曲線に蒸発器出口温度と凝縮器入口温度を使う）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1136,
+      "title": "Buildings v12.1.2 `Fluid/Chillers/BaseClasses/PartialElectric.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/BaseClasses/PartialElectric.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`QEva_flow_ava`・`PLR1`・`PLR2`・`CR`・`P`・`QCon_flow`・`COP` の式、`PLRMin`・`PLRMinUnl`・`PLRMax` の意味、双二次の関数 `biquadratic`。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1137,
+      "title": "Buildings v12.1.2 `Fluid/Chillers/Data/ElectricEIR.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/Data/ElectricEIR.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。該当の記録だけ読み、ファイル全体は読んでいない。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "記録 `ElectricEIRChiller_McQuay_WSC_471kW_5_89COP_Vanes` の定格（471.2 kW、COP 5.89、流量、温度の範囲）と 3 組の係数だけ。ファイルは 487708 バイトで約 160 の記録を持ち、全体は読んでいない。EnergyPlus と DOE-2 の資料から来たという注記。掘り下げ hvac L3-9",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1138,
+      "title": "Buildings v12.1.2 `Fluid/Chillers/Carnot_TEva.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/Carnot_TEva.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Carnot_TEva`（蒸発器側の温度でカルノー COP に効率を掛けるチラー。`COP_nominal` などの引数と容量の上限が無いこと）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1139,
+      "title": "Buildings v12.1.2 `Fluid/Chillers/BaseClasses/Carnot.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/BaseClasses/Carnot.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`TConAct = T + QCon/QConNom·TAppCon`、`TEvaAct = T - QEva/QEvaNom·TAppEva` の式、`COP = etaCarnot·COPCar·etaPL`、部分負荷の多項式 `a`。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1140,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/YorkCalc.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/YorkCalc.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`YorkCalc`（アプローチの相関、設計点で `FRWat0` を解く、ファンの出力と `fraFreCon`・`yMin`、`TAppCor` の分岐）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1141,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/Correlations/yorkCalc.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/Correlations/yorkCalc.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "27 個の係数の相関 `yorkCalc`（入力の範囲、湿球 −34.4〜26.7 °C、レンジ 1.1〜22.2 K、水と空気の流量比）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1142,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/Merkel.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/Merkel.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Merkel`（等価な湿り空気の ε-NTU、`ratWatAir`、`UACor` の補正）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1143,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/BaseClasses/Merkel.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/BaseClasses/Merkel.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Merkel` の計算（ε-NTU、定格の UA、改訂の注記）。v12.1.0 とは図の注釈だけが違う。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1144,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/FixedApproach.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/FixedApproach.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`FixedApproach`（出口水温 = 入口空気の湿球温度 + `TApp`）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1145,
+      "title": "Buildings v12.1.2 `Fluid/Storage/Ice/Tank.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/Tank.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "氷蓄熱槽 `Tank`（`SOC_start`、`Hf`、`TFre`、熱流量の制限、`m_flow_nominal`）。v12.1.0 とは `defaultComponentName` の注釈の綴りだけが違う。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1146,
+      "title": "Buildings v12.1.2 `Fluid/Storage/Ice/BaseClasses/Tank.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/BaseClasses/Tank.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "氷蓄熱槽の `q*Δt` の曲線と LMTD* の式、充放電の `x`、`SOC` の積分。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1147,
+      "title": "Buildings v12.1.2 `Fluid/Storage/Ice/BaseClasses/StateOfCharge.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/BaseClasses/StateOfCharge.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`SOC` の積分と `discharged`・`charged` の判定（`SOC_start = 0` で充電が始まらないことの元）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1148,
+      "title": "Buildings v12.1.2 `Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "氷蓄熱槽の記録 `EnergyPlus`（充電と放電の係数 6 個ずつ、刻み 3600 s）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1149,
+      "title": "Buildings v12.1.2 `HeatTransfer/Data/SolidsPCM.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Data/SolidsPCM.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。ファイル全体を読んだ。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "相変化材料の記録 `PCM020`（k、d、c、固相と液相の温度 23 °C と 27 °C、潜熱 38900 J/kg、出典 Feustel 1995）。掘り下げ hvac L3-9",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1150,
+      "title": "Buildings v12.1.2 `HeatTransfer/Conduction/SingleLayer.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Conduction/SingleLayer.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200）し、手元の 12.1.2 と `cmp` で一致を確かめた。相変化の部分だけ読み、ファイル全体は読んでいない。v12.1.0 とも比べた。（S238）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`SingleLayer`（相変化があるとき内部エネルギー `u` を従属変数にして `ρ ∂u/∂t = k ∂²T/∂s²` を解く）。相変化に関わる部分だけ読んだ。掘り下げ hvac L3-9",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
