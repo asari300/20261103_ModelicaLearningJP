@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 380 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 86 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 382 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 94 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
-| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
+| `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 676 | 27 |
+| 合計 | | 687 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 674 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 685 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -928,6 +928,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1054] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex — EnergyPlus Input Output Reference `group-design-objects.tex`（`Sizing:Parameters` の節。暖房・冷房の全体の倍率、平均の窓、夜の設定温度の緩和で予熱の流量が設計値を支配しうるという注意（出力例の倍率 1.3 は例で、勧める値ではない）。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
 [1055] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex — EnergyPlus Input Output Reference `group-location-climate-weather-file-access.tex`（`SizingPeriod:DesignDay` の節。設計日（夏・冬）の最高気温と日較差、日の最低が朝 5 時ごろ・最高が 15 時ごろ、ASHRAE の設計条件の表の 99.6 %（暖房）・1 %（冷房）の欄の記述。割合の定義の本文は読んでいない。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
 [1056] https://en.wikipedia.org/wiki/Diversity_factor — Diversity factor（Wikipedia、英語）（diversity factor は個別の最大の合計 ÷ 全体の最大で 1 以上。coincidence factor はその逆数。simultaneity factor の定義は出典で分かれる。熱供給の分野では coincidence を diversity factor と呼び 1 未満になる。二次資料。掘り下げ hvac L2-17） 〔本文、2026-12-25〕
+[1075] https://en.wikipedia.org/wiki/Thermal_comfort — Thermal comfort（Wikipedia、英語）（快適の 6 つの要素、PMV・PPD の説明、ASHRAE 55 の範囲の記述、現場調査での PMV の当たりの低さ。二次資料。掘り下げ hvac L2-18） 〔一部、2026-12-25〕
+[1076] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Utilities/Comfort/Fanger.mo — Buildings v12.1.2 `Utilities/Comfort/Fanger.mo`（宣言と Documentation の説明だけ。式は読んでいない。動かしていない。掘り下げ hvac L2-18） 〔一部、2026-12-25〕
+[1077] https://www.iso.org/standard/39155.html — ISO 7730（ISO のページ。HTTP 403 で取得できなかった。有料の規格。掘り下げ hvac L2-18） 〔未取得、2026-12-25〕
+[1078] https://www.mlit.go.jp/jutakukentiku/house/shoenehou.html — 建築物省エネ法のページ（国土交通省。最終更新 令和 8 年 12 月 18 日。住宅・非住宅のプログラムと技術情報への案内。掘り下げ hvac L3-12） 〔本文、2026-12-25〕
+[1079] https://www.kenken.go.jp/becc/ — 建築物のエネルギー消費性能に関する技術情報（建築研究所。告示の名前、更新の頻度、住宅・非住宅の項目。掘り下げ hvac L3-12） 〔本文、2026-12-25〕
+[1080] https://www.kenken.go.jp/becc/building.html — 建築物のエネルギー消費性能に関する技術情報、非住宅（建築研究所。算定方法・設定ファイルの欄の名前、気象データの記述。PDF・ZIP は取得していない。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1081] https://www.kenken.go.jp/becc/house.html — 建築物のエネルギー消費性能に関する技術情報、住宅（建築研究所。算定方法の章立て。PDF は取得していない。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1082] https://webpro-nr.github.io/BESJP_EngineeringReference/index.html — 一次エネルギー消費量算定方法の解説（非住宅建築物）の最初のページ（国総研・建築研究所。設計一次エネルギー消費量の構成、共通の定数の表があること。各章は読んでいない。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1083] https://laws.e-gov.go.jp/api/2/law_data/427AC0000000053?response_format=json — 建築物のエネルギー消費性能の向上等に関する法律（e-Gov 法令検索 API、2026-07-31 施行の版。第一条・第二条・第十条。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1084] https://laws.e-gov.go.jp/api/2/law_data/428M60000C00001?response_format=json — 建築物エネルギー消費性能基準等を定める省令（e-Gov 法令検索 API、2026-04-01 施行の版。第一条・第二条。表の数値は写していない。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1085] https://www.ibec.or.jp/best/ — The BEST Program のページ（建築物総合エネルギーシミュレーションツール。省エネ基準対応ツールの記述。ページの前半を読んだ。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
 [1091] https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/stream.tex — Modelica Language Specification v3.6 `chapters/stream.tex`（ゼロ流量で `inStream` の方程式が特異になり、近似が要ること。近似の小さい流量を `nominal` から作る参考の実装。該当の節を読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
 [1092] https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/classes.tex — Modelica Language Specification v3.6 `chapters/classes.tex`（`Real` の属性 `nominal`（スケーリングと相対の許容誤差のための値、既定値が無く式で伝わる）。該当の節だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-6） 〔一部、2026-12-25〕
 [1093] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/FixedResistances/PressureDrop.mo — Buildings v12.1.2 `Fluid/FixedResistances/PressureDrop.mo`（`k = m_flow_nominal/√dp_nominal`、`deltaM`（既定 0.3）と `m_flow_turbulent = deltaM·|m_flow_nominal|`。掘り下げ hvac L2-6） 〔本文、2026-12-25〕

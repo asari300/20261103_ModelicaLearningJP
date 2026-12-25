@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Heating power for the same operative temperature (20 degC, outdoor 0 degC): surface heating relative to air heating</title>
+<desc>Change of the steady heating power of the two-node synthetic room when all the heat goes to the inner surfaces instead of the air, for the same operative temperature of 20 degC, against the air change rate. It is positive for small rates and negative above about 1.6 per hour; the crossing is where the ventilation conductance equals the envelope conductance times hc over hr.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="319.56" x2="698" y2="319.56" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="323.56" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-5</text>
+<line x1="78" y1="223.74" x2="698" y2="223.74" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="227.74" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="127.92" x2="698" y2="127.92" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="131.92" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="163.52" y1="354" x2="163.52" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="163.52" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.5</text>
+<line x1="270.41" y1="354" x2="270.41" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="270.41" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="377.31" y1="354" x2="377.31" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="377.31" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.5</text>
+<line x1="484.21" y1="354" x2="484.21" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="484.21" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="591.10" y1="354" x2="591.10" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="591.10" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.5</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,68.96 88.69,74.49 99.38,79.99 110.07,85.46 120.76,90.89 131.45,96.31 142.14,101.69 152.83,107.04 163.52,112.37 174.21,117.66 184.90,122.94 195.59,128.18 206.28,133.39 216.97,138.58 227.66,143.74 238.34,148.88 249.03,153.99 259.72,159.07 270.41,164.13 281.10,169.16 291.79,174.17 302.48,179.15 313.17,184.10 323.86,189.03 334.55,193.94 345.24,198.82 355.93,203.67 366.62,208.51 377.31,213.31 388.00,218.10 398.69,222.86 409.38,227.60 420.07,232.31 430.76,237.00 441.45,241.67 452.14,246.31 462.83,250.93 473.52,255.53 484.21,260.11 494.90,264.67 505.59,269.20 516.28,273.71 526.97,278.20 537.66,282.67 548.34,287.11 559.03,291.54 569.72,295.94 580.41,300.33 591.10,304.69 601.79,309.03 612.48,313.35 623.17,317.65 633.86,321.93 644.55,326.19 655.24,330.43 665.93,334.65 676.62,338.86 687.31,343.04" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,223.74 687.31,223.74" fill="none" stroke="#555555" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">surface heating (share 1) vs air heating</text>
+<line x1="392" y1="24" x2="410" y2="24" stroke="#555555" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="416" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">zero</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">air change rate (1/h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">change of heating power (percent)</text>
+</svg>
