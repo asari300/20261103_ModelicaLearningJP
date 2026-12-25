@@ -1,6 +1,6 @@
 {
-  "git_base": "5e8a5152bd55658c76da22b14319cfdf2ad05c7a",
-  "created_utc": "2026-12-25T02:06:25.016283+00:00",
+  "git_base": "f1896ac915b6ce6ea76052aeb9b7963eca2eada3",
+  "created_utc": "2026-12-25T02:25:46.556087+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -529,8 +529,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l3-1-moistair-media.md",
-      "size": 11004,
-      "sha256": "427e3277cddfb27824d4d47bdc1f4cb4f101a0a407052d1676025fb494f7ea6b"
+      "size": 10722,
+      "sha256": "f92a678321c9bea8907ede796d83bcc3fccad9f773425ea661cda098479b9764"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -8584,8 +8584,8 @@
     },
     {
       "path": "doc/sessions/S216-hvac-psychro/\u89e3\u8aac\u66f8.md",
-      "size": 7029,
-      "sha256": "d20af5258afb04442fc6448f328515c8fd8e1b0f7c8ddd88664798b114e5913b"
+      "size": 7335,
+      "sha256": "b22b9d0269f8318ccdd6b4969ec068d6c582545919ace2d03873a4722cf94d53"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -9079,8 +9079,8 @@
     },
     {
       "path": "doc/yomiyasu/2026-12-25-S216-hvac-psychro.md",
-      "size": 3534,
-      "sha256": "b874085b8c6d6a00323ce49dc863b75d2f7aaf4aa5fff37b0db6d6924e8a90a9"
+      "size": 3118,
+      "sha256": "60f9df9b8f879ab9146bbedb9cc77fb067c3e9b276bf7387adf3f83319ed53ad"
     },
     {
       "path": "doc/yomiyasu/README.md",
@@ -10189,8 +10189,8 @@
     },
     {
       "path": "log/work/2026-12-25-s216-hvac-psychro.md",
-      "size": 7986,
-      "sha256": "009cbac33996ebc8cb4bdd760a5eec1d9e969eed2f658521148702b76ba8efc7"
+      "size": 8367,
+      "sha256": "e1223bbcaac0ad2c98600c0ef05158bceb98bad2367da91a62615b004fd5e3f1"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10903,9 +10903,14 @@
       "sha256": "3be0e01bcc5c0c64dbab55ab692dc434c0469f49744bac0f8a959deb4ac38844"
     },
     {
+      "path": "src/Modelica/hvac-experiments/psychro/PsychroProbe.mo",
+      "size": 5235,
+      "sha256": "a09fdfab7af72b683a2ac8156f94cae117954b860030f4e834c22ec65ce482ec"
+    },
+    {
       "path": "src/Modelica/hvac-experiments/psychro/refresh_psychro_omc.py",
-      "size": 9253,
-      "sha256": "c1881b3acc9e968eb0c53e0ff646be3e46242c3bfd220fd7ca8546604d8a8b70"
+      "size": 3686,
+      "sha256": "18dc6a44032b069a9892cc31db5e30560793142f970decafb42c9e1565b2226b"
     },
     {
       "path": "src/Modelica/model_counts.py",
