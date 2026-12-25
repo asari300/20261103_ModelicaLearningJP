@@ -48,7 +48,7 @@ def build(source, output):
     # 章の外の資料はスライドを持たない。入口の Markdown だけへ案内する（S171）
     outside_links = ''.join(f'<li><a href="../book/{href}">{label}</a></li>' for href, label in (
         ('index.md', '学習目次（道筋ごとに、どこで章の外へ降りるか）'), ('deep-dive/solvers/index.md', 'ソルバーの掘り下げ資料'),
-        ('deep-dive/optimization/index.md', '最適化・スイープ・同定の掘り下げ資料'), ('deep-dive/hvac/index.md', '熱流体・設備の物理の掘り下げ資料'), ('start/browser.md', 'インストール無しで最初のモデルを動かす'),
+        ('deep-dive/optimization/index.md', '最適化・スイープ・同定の掘り下げ資料'), ('deep-dive/hvac/index.md', '熱流体・設備の物理の掘り下げ資料'), ('deep-dive/language/index.md', 'Modelica 言語と道具の掘り下げ資料'), ('start/browser.md', 'インストール無しで最初のモデルを動かす'),
         ('appendix/notebooks/index.md', '付録 A Notebook で学ぶ')))
     (output / 'index.html').write_text(f'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelica 学習</title><link rel="stylesheet" href="assets/slides.css"><main><h1>Modelica 学習</h1><ol>{index_links}</ol><h2>章の外（Markdown）</h2><ul>{outside_links}</ul></main></html>', encoding='utf-8')
     for index, (path, title, sections) in enumerate(chapters):

@@ -1,0 +1,29 @@
+ページ,題,内容,候補,前提,確かめ方,持ち分,ファイル
+L1-1,配列と for 方程式,多層壁や分割した配管を 1 つの for 方程式で書く。配列の宣言・size・fill・sum と、要素ごとの式の数え方（MSL だけのモデルを omc で実行する）,B01,03-language.md:55・10 章,omc,arrays,l1-1-arrays-for.md
+L1-2,record・enumeration・型の別名,パラメータの束を record にする。列挙型と type の定義を 1 つのモデルで使う。operator record は名前まで,B01,03-language.md:22,omc,arrays,l1-2-record-enum.md
+L1-3,離散事象の書き方,when・pre・edge・sample・reinit を 1 つのサーモスタットで書き分ける。事象の挙動そのものは solvers L1-7・L1-10 へ降りる,B05,03-language.md:74・solvers L1-7,omc,events,l1-3-discrete-events.md
+L1-4,annotation の読み方,experiment・Icon・Dialog・choices・uses が何を決めるか。式ではなくツールへの指示であることを omc の結果で確かめる,B03,03-language.md:53,omc・読むだけ,annot,l1-4-annotations.md
+L1-5,エラーと警告の読み方と最小例への縮小,壊したモデルを omc に掛けて診断を読む。最小例への縮小と段階的に足す手順（診断の文面は版で違う）,B06,03-language.md:151,診断,diag,l1-5-read-diagnostics.md
+L1-6,linearize と状態空間の入口,MSL の PID の例を omc の linearize で A・B・C・D にし、手計算の行列と照合する,B08,28-controls.md:1・03-language.md:55,omc・Python,analysis,l1-6-linearize.md
+L1-7,結果ファイルの読み方と作図,omc の結果（CSV と MATv4 の .mat）の形。標準ライブラリだけで .mat を読み、時系列を作図する,B10,03-language.md:125,omc・Python,data,l1-7-result-files.md
+L2-1,配列の規則と条件付き宣言,配列の大きさが決まる規則・スライス・パラメータ依存の大きさ。条件付き宣言と if 方程式の釣り合いと、壊れたときの診断,B01,L1-1,omc・診断,arrays,l2-1-array-rules.md
+L2-2,関数の規則,入力・出力・配列を返す関数・純粋な関数・derivative 注釈・record の生成関数。algorithm の代入の規則,B01,03-language.md:60・L1-2,omc・診断,arrays,l2-2-functions.md
+L2-3,名前の解決と import,名前がどこから来たかを静的な探索の順に追う。import の 4 つの形と、同じ名前が衝突したときの診断,B02,06-design.md:11,診断・omc,names,l2-3-name-lookup.md
+L2-4,inner・outer と置換の落とし穴,inner と outer の探索の規則と、inner が無いときの診断。redeclare と constrainedby が失敗する形,B02,09-fluid-media.md:47・06-design.md:29,診断・omc,names,l2-4-inner-outer.md
+L2-5,単位と displayUnit,SI 型・unit・displayUnit・quantity の関係と、単位が合わないときの検査。表示の単位を替えても式は変わらないこと,B03,03-language.md:34,診断・omc,annot,l2-5-units-displayunit.md
+L2-6,媒体の構造と選び方,Medium の中身（状態・基本関数・変数）と、水・不圧縮・理想気体・IF97 の違い。湿り空気は hvac L3-1・冷媒は hvac L3-4 へ降りる,B04,09-fluid-media.md:47・hvac L3-1,omc,names,l2-6-media-structure.md
+L2-7,不連続の滑らかな置き換え,noEvent・smooth・事象を避ける書き方。切り替えの式を滑らかにしたとき、事象の数と結果がどう変わるか,B05,L1-3・solvers L1-7,omc,events,l2-7-smooth-noevent.md
+L2-8,式の過不足と構造的特異,方程式が足りない・多い・構造的に特異な形を作り、診断から原因の式を絞って直す。Rumoca の構造的特異は solvers L3-4 へ降りる,B06,03-language.md:76・L1-5,診断,diag,l2-8-singular-systems.md
+L2-9,初期化の失敗を読む,初期化が失敗したログの読み方と、start・fixed を足して直す手順。初期化の理論は solvers L1-9 へ降りる,B06,solvers L1-9・L1-5,診断・omc,diag,l2-9-init-failures.md
+L2-10,極・固有値・伝達関数,線形化した A から極と安定を見る。伝達関数への変換と、ステップ応答の標準ライブラリだけの計算,B08,L1-6,Python・omc,analysis,l2-10-poles-tf.md
+L2-11,時系列を入力にする,CombiTimeTable の補間と外挿・スケジュールの与え方・CSV からの読み込み。気象ファイルは hvac L3-6 へ降りる,B09,hvac L3-6,omc,data,l2-11-time-tables.md
+L2-12,結果の比較の作法,参照結果と許容差。時間軸の違う 2 つの結果を補間して全部の行で最大差を測る。版が替わったときの差の読み方,B07,L1-7,Python,analysis,l2-12-compare-results.md
+L2-13,性能の測り方,翻訳・コンパイル・実行の時間を分けて測る。モデルの大きさと時間の関係と、プロファイラの読み方,B10,L1-7,omc・Python,tools,l2-13-performance.md
+L3-1,状態機械,StateGraph と Modelica の状態機械の文法。同じ切り替えを when・StateGraph・state machine で書き比べる,B05,07-msl.md:23・L1-3,omc,events,l3-1-state-machines.md
+L3-2,診断のフラグと版ごとの文面,-d=・-lv=・getErrorString の使い方と、版で変わる診断の文面。鍵になる語で照合する。FMI の旗は optimization L3-2 へ降りる,B06,L1-5・optimization L3-2,診断,diag,l3-2-diag-flags.md
+L3-3,外部関数,external の C の関数を Modelica から呼ぶ書き方。引数の渡し方・配列・ExternalObject。ソルバーの借用は solvers L3-9 へ降りる,B09,solvers L3-9・L2-2,omc・読むだけ,data,l3-3-external-functions.md
+L3-4,Documentation 注釈,info・revisions・UsersGuide の書き方と、他人が読める形にする作法。ドキュメントの取り出し方,B03,L1-4,omc・読むだけ,annot,l3-4-documentation.md
+L3-5,ライブラリの規約,命名規則・Style Guide・conversion・package.order。ライブラリの版を上げるときの約束,B10,06-design.md:11・07-msl.md:84,読むだけ,tools,l3-5-library-conventions.md
+L3-6,回帰試験の仕組み,ModelicaTest・参照結果・BuildingsPy の考え方と、この教材の CI が結果を照合する方法の読み方,B07,L2-12・35 章,読むだけ・Python,analysis,l3-6-regression-tests.md
+L3-7,OMEdit の使い方,図の作成・接続・結果の表示の手順。GUI は手元で確かめないので、公式の手引きを読むだけにする,B10,02-environment.md:102,読むだけ,tools,l3-7-omedit.md
+L3-8,Blocks と Complex の部品選び,Modelica.Blocks の Logical・Nonlinear・Math・Sources の選び方と、operator record の Complex の入口,B10,07-msl.md:21・06-design.md:84,omc,events,l3-8-blocks-complex.md
