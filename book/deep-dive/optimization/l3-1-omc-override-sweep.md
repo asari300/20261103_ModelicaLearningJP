@@ -5,7 +5,7 @@
 - 読む時間: 約 25 分
 - ここで分かること:
   - 一度ビルドした実行体に `-override` を渡し、再コンパイルせずにパラメータを振る手順と、1 回あたりの実行時間の桁
-  - `-override` で変えられないパラメータと、変えられなかったときに何が起きるか（実行は成功する）
+  - `-override` で変えられないパラメータと、変えられなかったときに何が起きるか
   - L1-1 の 42 点の格子を omc で再現し、Python の結果と合わせた確認
   - `-overrideFile` の書き方と、手引きの記述と 1.27.2 の挙動の違い
 
@@ -69,7 +69,7 @@ L1-1 の格子（R が 7 点、上限が 6 点）を動かした結果は、成�
 
 ## 数値例（この教材で実行したもの）
 
-実行した（手元、omc 1.27.2、MSL 4.1.0、2026-12-16）。omc を呼ぶのは [`refresh_optimization_om.py`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py) だけで、結果は [`sweep_grid.csv`](../../../data/optimization-om/sweep_grid.csv) と [`override_probe.csv`](../../../data/optimization-om/override_probe.csv) に残しました。42 点の電力量（kWh、omc の実行体の値）です。L1-1 の表と同じ値になります。
+実行した（手元、omc 1.27.2、MSL 4.1.0、2026-12-16）。omc を呼ぶのは [`refresh_optimization_om.py`](../../../src/Modelica/optimization-experiments/refresh_optimization_om.py) だけで、結果は [`sweep_grid.csv`](../../../data/optimization-om/sweep_grid.csv) と [`override_probe.csv`](../../../data/optimization-om/override_probe.csv) に残しました。42 点の電力量（kWh、omc の実行体の値）です。
 
 | R K/kW | 上限 2 kW | 3 kW | 4 kW | 5 kW | 6 kW | 8 kW |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -91,8 +91,8 @@ python3 -m unittest tests/test_optimization_om_results.py                  # CSV
 
 ## よくある誤り
 
-- 警告を見ずに、掃引が効いていると思う: 警告は出ても実行は成功する。確認: ログに「not possible to override」「not found in model」が無いこと、結果が点ごとに変わること
-- 従属するパラメータを直接指定する: 束縛に変えられるパラメータ（`b = 3a` の `a`）を含むと変えられない。確認: `a` を指定する
+- 警告を見ずに、掃引が効いていると思う。確認: ログに「not possible to override」「not found in model」が無いこと、結果が点ごとに変わること
+- 従属するパラメータを直接指定する: 束縛に変えられるパラメータ（`b = 3a` の `a`）を含むと変えられない（1.27.2 の `b` と、1.28.0-dev.beta.2 の 17 通り）。確認: `a` を指定する
 - `-override` と `-overrideFile` を併用して、値の優先を取り違える: 同じ名前はファイルが勝つ。確認: 併用しない、または警告を見る
 
 ## もっと深く
