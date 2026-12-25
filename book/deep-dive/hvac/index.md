@@ -16,7 +16,7 @@
 | 湿り空気の式はどこまで正しいか。Modelica の湿り空気の媒体は、どう使うか | [L2-1](l2-1-moist-air-formulas.md)・[L3-1](l3-1-moistair-media.md) |
 | コイルや熱交換器の出口温度と熱量は、何で決まるか。流量が変わると | [L1-3](l1-3-heat-exchanger.md)・[L2-2](l2-2-effectiveness-ntu.md) |
 | ポンプやファンの流量は、何で決まるか。回転数を落とすと、動力はどれだけ減るか | [L1-4](l1-4-pump-fan-curve.md)・[L2-3](l2-3-affinity-power.md)・[L3-2](l3-2-fluid-movers.md) |
-| 並列の枝に流量はどう配分されるか。弁は何を見て選ぶか。閉鎖系の圧力は何で決まるか | L2-4・L2-5・L3-3（準備中） |
+| 並列の枝に流量はどう配分されるか。弁は何を見て選ぶか。閉鎖系の圧力は何で決まるか | [L2-4](l2-4-pipe-network.md)・[L2-5](l2-5-control-valve.md)・[L3-3](l3-3-network-pressure.md) |
 | Buildings・AixLib の流体モデルで警告が出る。結果を信用してよいか | L2-6・L2-7（準備中） |
 | ヒートポンプ・冷凍機の COP は、なぜ外気温や負荷で変わるか。冷媒の物性はどこから | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)・[L3-4](l3-4-r134a-media.md) |
 | 蓄熱槽は、集中の熱容量とどこが違うか | L2-11・L3-5（準備中） |
@@ -113,8 +113,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-1 | [湿り空気の物性式](l2-1-moist-air-formulas.md) | 飽和水蒸気圧の式と理想混合の仮定。式の精度と、どこまで使えるか | L1-1 | 実験（Python） | あり |
 | L2-2 | [ε-NTU 法と部分負荷](l2-2-effectiveness-ntu.md) | 有効度と NTU でコイルの出口温度を出す。流量が変わると何が変わるか | L1-3 | 実験（Python）・omc で実行 | あり |
 | L2-3 | [相似則・回転数制御・動力](l2-3-affinity-power.md) | 回転数を変えたときの流量・圧力・動力。台数制御と動力の見積もり | L1-4 | 実験（Python） | あり |
-| L2-4 | 配管網の流量配分 | 並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧 | L1-4 | 実験（Python）・omc で実行 | 準備中 |
-| L2-5 | 制御弁の特性 | Kv・等比率と直線・弁権限。弁の開度と流量の関係 | L2-4 | 実験（Python） | 準備中 |
+| L2-4 | [配管網の流量配分](l2-4-pipe-network.md) | 並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧 | L1-4 | 実験（Python）・omc で実行 | あり |
+| L2-5 | [制御弁の特性](l2-5-control-valve.md) | Kv・等比率と直線・弁権限。弁の開度と流量の関係 | L2-4 | 実験（Python）・omc で実行 | あり |
 | L2-6 | 流体モデルの公称値 | m_flow_nominal の役割と、変えたときの結果と警告の違い | 11 章 | omc で実行 | 準備中 |
 | L2-7 | 逆流・ゼロ流量の正則化 | 流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方 | L2-6 | omc で実行 | 準備中 |
 | L2-8 | [冷凍サイクルの損失](l2-8-cycle-losses.md) | 圧縮機効率・過熱度・過冷却が COP をどう動かすか | L1-5 | omc で実行 | あり |
@@ -135,7 +135,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | --- | --- | --- | --- | --- | --- |
 | L3-1 | [MSL の湿り空気 Media](l3-1-moistair-media.md) | Modelica.Media.Air.MoistAir の状態量の関数の使い方と、手計算との照合 | L1-1・09 章 | omc で実行 | あり |
 | L3-2 | [ポンプ・ファンのモデル](l3-2-fluid-movers.md) | MSL の Fluid.Machines と Buildings の Movers の使い方 | L1-4・09 章 | omc で実行 | あり |
-| L3-3 | 配管網と圧力の基準 | MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方 | L2-4 | omc で実行 | 準備中 |
+| L3-3 | [配管網と圧力の基準](l3-3-network-pressure.md) | MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方 | L2-4 | omc で実行 | あり |
 | L3-4 | [冷媒の物性と R134a](l3-4-r134a-media.md) | MSL の R134a の使い方と、サイクルの計算 | L1-5 | omc で実行 | あり |
 | L3-5 | 蓄熱槽のライブラリ部品 | Buildings と AixLib の蓄熱槽の部品の読み方 | L2-11 | omc で実行 | 準備中 |
 | L3-6 | 気象ファイルの読み込み | ReaderTMY3 で気象ファイルを入力にする | L1-8 | omc で実行 | 準備中 |
@@ -192,6 +192,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 湿り空気（L1-1・L1-2・L2-1・L3-1） | [exercises/psychro.md](exercises/psychro.md) | 手計算・実行・解釈・誤り・段 | 12 |
 | 熱交換器（L1-3・L2-2） | [exercises/hx.md](exercises/hx.md) | 手計算・実行・解釈・誤り | 6 |
 | ポンプ・ファン（L1-4・L2-3・L3-2） | [exercises/pumpfan.md](exercises/pumpfan.md) | 手計算・実行・解釈・誤り | 9 |
+| 配管網と弁（L2-4・L2-5・L3-3） | [exercises/network.md](exercises/network.md) | 手計算・実行・解釈・誤り | 9 |
 | 壁体と熱伝達（L1-6・L2-12・L2-13） | [exercises/envelope.md](exercises/envelope.md) | 手計算・実行・解釈・誤り | 9 |
 | 冷凍サイクル（L1-5・L2-8・L3-4） | [exercises/refcycle.md](exercises/refcycle.md) | 手計算・実行・解釈・誤り | 9 |
 | 換気と多室（L2-15・L2-16） | [exercises/vent.md](exercises/vent.md) | 手計算・実行・解釈・誤り | 6 |
