@@ -38,7 +38,7 @@ S220・S221 が書いた hvac の第 2 バッチ 6 ページ（L1-6・L2-12・L2
 - `check_docs.py`: 文書 902 件・相対リンク 2024 件・切れ 0 件、全デッキ OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 51 モジュール・568 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 スライド、差なし。
 - core の全群（`validate_all.py`、main d16deee0 取り込み後の本文・試験で 1 回）: 1957 件、PASS 1957・FAIL 0・SKIP 0（755 秒）。
 - サイト（`npm ci` と `npm run build` 188 ページ、`tests/test_site_build.py` 16 件）: OK。
-- CI の run ID: 【親が記入】
+- CI の run ID: S224 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が記入
 - ステージした差分の漏洩検査: 追加行 923 行で、ログイン名・メール・トークン・`/home/`・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 
