@@ -34,10 +34,12 @@ S216〜S218 が書いた `book/deep-dive/hvac/` の最初の 9 ページと演�
 - 実行した（手元 omc 1.28.0-dev.beta.2、1 つずつ）: `refresh_psychro_omc.py`・`refresh_hvac_hx.py`・`refresh_hvac_pumpfan.py` の 3 つが記録と一致（`messages.txt` の一時ディレクトリ名は元に戻した）。omc 1.27.2 は未実行。
 - 出典 17 件は HTTP 200。[959] の記述（#8）と [971] の反対向きの助言（#15）を本文に反映した。
 - `check_docs.py`: デッキ 全件 OK / リンク 文書 885 件・相対リンク 2008 件中の切れ 0 件。
-- core の全群（`validate_all.py`）・site:check・`validate_repository.py`・`build_figures.py --check`・handoff の結果は締めで追記する。
+- core の全群（`validate_all.py`、main 36f8e7d 上の本文・試験で 1 回）: 1852 件、PASS 1851・FAIL 1・SKIP 0（2492 秒）。FAIL は `test_hvac_psychro_exercises` の L2-1-2 の答に私が書いた出典番号 941 と範囲の数字（解答の数字は計算で確かめる規則）。答から数字を外し、L3-1-3 の答の 32.2 と MSL の比熱は同じ試験が再計算する値に足して直した（試験は強めただけ）。
+- main a7a4a2d（S220）を取り込んだあとは core の全体を回し直していない（未実行（CPU）。機械の idle が長く 40% 未満。親が CI で確かめる）。代わりに、関連の 190 件（`test_hvac_*`・`test_deep_dive_shape`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_omc_version_drift`）が OK。
+- `validate_repository.py`: 0 件のエラー。`check_docs.py`: 文書 890 件・相対リンク 2012 件・切れ 0 件。`build_figures.py --check`（main 取り込み後）: 50 モジュール・554 ファイル・差 0・エラー 0。サイト（`npm run build` 181 ページ、`tests/test_site_build.py` 16 件）OK。handoff の manifest は最後のコミットで作り直し、verify を通した。
 - CI の run ID: 【親が記入】
 - セッション記録の `--check`: 親が記入
-- ステージした差分の漏洩検査: 締めで追記する。
+- ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・`/home/`・課金に関する語は 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 
 ## 残したこと
 
