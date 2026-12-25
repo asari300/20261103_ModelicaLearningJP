@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Natural convection coefficient on a wall</title>
+<desc>Convection coefficient h = 1.3 |dT|^(1/3) of Buildings 12.1.2 against the wall to air temperature difference; the dashed line is the fixed value 3 W/(m2 K).</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="270.12" x2="698" y2="270.12" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="274.12" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1</text>
+<line x1="78" y1="186.23" x2="698" y2="186.23" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="190.23" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="102.35" x2="698" y2="102.35" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="106.35" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">3</text>
+<line x1="82.38" y1="354" x2="82.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="82.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="233.30" y1="354" x2="233.30" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="233.30" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="384.23" y1="354" x2="384.23" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="384.23" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="535.15" y1="354" x2="535.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="535.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,285.30 97.47,267.45 105.02,254.92 112.56,244.95 120.11,236.53 127.65,229.17 135.20,222.59 142.75,216.61 150.29,211.11 157.84,206.00 165.39,201.22 172.93,196.73 180.48,192.47 188.02,188.43 195.57,184.58 203.12,180.90 210.66,177.36 218.21,173.97 225.76,170.69 233.30,167.53 240.85,164.47 248.39,161.51 255.94,158.64 263.49,155.85 271.03,153.13 278.58,150.49 286.13,147.91 293.67,145.40 301.22,142.95 308.76,140.55 316.31,138.20 323.86,135.91 331.40,133.66 338.95,131.45 346.50,129.29 354.04,127.17 361.59,125.09 369.13,123.05 376.68,121.04 384.23,119.06 391.77,117.12 399.32,115.21 406.87,113.33 414.41,111.48 421.96,109.66 429.50,107.86 437.05,106.09 444.60,104.34 452.14,102.62 459.69,100.92 467.24,99.25 474.78,97.59 482.33,95.96 489.87,94.35 497.42,92.75 504.97,91.18 512.51,89.63 520.06,88.09 527.61,86.57 535.15,85.07 542.70,83.58 550.24,82.11 557.79,80.66 565.34,79.22 572.88,77.79 580.43,76.38 587.98,74.99 595.52,73.61 603.07,72.24 610.61,70.89 618.16,69.54 625.71,68.22 633.25,66.90 640.80,65.59 648.35,64.30 655.89,63.02 663.44,61.75 670.98,60.49 678.53,59.24 686.08,58.00" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="102.35" x2="698" y2="102.35" stroke="#6b7785" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="694" y="98.35" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">fixed value 3</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">natural convection 1.3 dT^(1/3)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">wall minus air temperature (K)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">h (W/(m2 K))</text>
+</svg>

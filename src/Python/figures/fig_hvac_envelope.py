@@ -287,8 +287,42 @@ def rows_l213(d):
     return rows
 
 
+def sci(x, digits):
+    return format(x, f'.{digits}e').replace('e+0', 'e').replace('e-0', 'e-')
+
+
+def prose_tokens(d):
+    """Numbers that the prose of the pages quotes (the tables are the rows above)."""
+    s, cons = d['l16'], constructions()
+    u_w, u_win = ev.u_value(cons['wall']), ev.u_value(cons['window'])
+    r_ins = ev.r_layer(ev.layer('insulation', 0.05))
+    lam_d = [1.0 / ev.r_layer(lay) for lay in cons['wall']]
+    thick = {round(r['d'], 3): r['u'] for r in s['thickness']}
+    td = max(r['rel'] for r in d['td'])
+    th = d['thick']
+    om1 = 2 * math.pi / 3600.0
+    k, rho, cp = ev.MATERIALS['concrete']
+    delta1 = math.sqrt(2 * (k / (rho * cp)) / om1)
+    surf = {r['label']: r for r in d['surface']}
+    ops = {r['key']: r for r in d['operative'][0]}
+    outer = d['outer'][0]
+    area = 90 + 40 + 8
+    return {
+        'l16': [g(c(s['dew']), 3), g(c(s['window_surface']), 3), g(s['wiki'][0], 4), g(s['wiki'][1], 4), sci(s['capacity'], 2), sci(s['capacity'] * 90, 1),
+                f"{round(s['capacity'] * 90 / 1e6)} 倍", f'{round(u_win / u_w)} 倍', f'{g(100 * 8 / area, 2)} %', f"{round(100 * 8 * u_win / s['g'])} %",
+                g(s['r_total'] - r_ins, 3), g(thick[0.1] / thick[0.05], 3), g(sum(lam_d), 4), f'{round(sum(lam_d) / u_w)} 倍', g(1 / 0.006, 3),
+                f'{round((1 / 0.006) / u_win)} 倍', f'{round(100 * 0.17 / (0.006 + 0.17))} %'],
+        'l212': [sci(td, 1), sci(th['q'], 3), sci(th['approx'], 3), g(th['delta'], 3), f'{g(100 * delta1, 2)} cm',
+                 f"{g(d['conv1']['rows'][0]['dec'] / d['conv1']['exact_dec'], 2)} 倍", f"{g(100 * d['conv1']['exact_dec'], 1)} %"],
+        'l213': [sci(ev.SIGMA, 6), g((3 / 1.3) ** 3, 3) + ' K', g(T_IN - (surf['wall']['natural'][0] + 273.15), 3) + ' K', sci(4 * 0.9 * ev.SIGMA * 20 ** 3, 2),
+                 g(1 / (0.006 + 0.04 + 1 / 3.0), 3), g(T_IN - ops['bare']['to'], 2) + ' K', g(ev.h_rad_lin(0.9, T_REF), 4), g(d['outer'][2], 4),
+                 f"{round(100 * (1 - surf['window_lowe']['natural'][2] / surf['window_lowe']['standard'][2]))} %",
+                 f"{g(100 * (1 - d['emis'][3]['eff'] / 0.9), 2)} %"],
+    }
+
+
 def all_rows(d):
-    return {**rows_l16(d), **rows_l212(d), **rows_l213(d)}
+    return {**rows_l16(d), **rows_l212(d), **rows_l213(d), **{f'prose_{k}': v for k, v in prose_tokens(d).items()}}
 
 
 # --- figures --------------------------------------------------------------------------------------------------
