@@ -1,0 +1,4 @@
+solver,tolerance,max_diff_to_python_K
+cvode,1e-8,1.040e-05
+cvode,1e-11,1.315e-08
+dassl,1e-11,8.344e-09

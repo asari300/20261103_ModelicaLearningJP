@@ -26,11 +26,11 @@
 | 1000 | 0.316 | 0.316 | 0.0469 | 0.316 |
 | 100000 | 3.16 | 3.16 | 3.16 | 3.16 |
 
-(1 kg/s, 10 kPa) で `deltaM` を 0.1・0.01 にすると `dp_t` は 100・1 Pa で、差圧 10 Pa の流量は `k√Δp` の 0.443 倍と 1.0 倍です（0.3 では 0.148 倍）。`m_flow_nominal` だけを 0.1 倍・1 倍・10 倍にして `dp_nominal = 10 kPa` を保つと、差圧 5000 Pa の流量は 0.0707・0.707・7.07 kg/s で、100 Pa の `k√Δp` に対する比は 0.466 のまま変わりません。幅を動かすのは `dp_nominal` と `deltaM` です。
+(1 kg/s, 10 kPa) で `deltaM` を 0.1・0.01 にすると `dp_t` は 100・1 Pa で、差圧 10 Pa の流量は `k√Δp` の 0.443 倍と 1.0 倍です（0.3 では 0.148 倍）。`m_flow_nominal` だけを 0.1 倍・1 倍・10 倍にして `dp_nominal = 10 kPa` を保つと、差圧 5000 Pa の流量は 0.0707・0.707・7.07 kg/s と比例して変わり、100 Pa の流量の `k√Δp` に対する比は 0.466 のままです。幅を動かすのは `dp_nominal` と `deltaM` です。
 
 ![同じ k を 3 通りの公称値で書いたときの、流量と k√Δp の比。横軸は差圧の対数。omc の結果](../../../data/hvac-nominal/scale_ratio.svg)
 
-正則化は低い差圧の流量を `k√Δp` からずらします。`deltaM = 0.3` で最大 5.37 %、差圧 `dp_nominal` の 1.19 % の点で起きます。`deltaM` が 0.1・0.01・0.001 なら 1.79・0.18・0.018 % です。
+正則化は低い差圧の流量を `k√Δp` からずらします。ずれは `deltaM = 0.3` で最大 `m_flow_nominal` の 5.37 %、差圧 `dp_nominal` の 1.19 % の点で起きます。`deltaM` が 0.1・0.01・0.001 なら 1.79・0.18・0.018 % です。
 
 ## (b) 属性 `nominal` はソルバーの許す誤差を決める
 
@@ -50,11 +50,11 @@ OpenModelica v1.27.2 の `dassl.c` は `atol = tolerance·max(|nominal|, 1e-32)`
 
 ## (c) MSL は絶対値で、Buildings は公称値に比例する
 
-MSL の `system.m_flow_small` と `system.dp_small` の既定は部品の公称値に依らない絶対値です。`System.mo` の注釈はローカルの公称値を持つモデルでは絶対値が誤りやすいと書きます [1100]。`SimpleGenericOrifice` で (0.5 kg/s, 5 Pa) の絞りを書くと、`dp_small = 1 Pa` は公称差圧の 20 % で、0.5 Pa の流量は `k√Δp` の 0.84 倍です [1101]。`use_eps_Re = true` なら幅はレイノルズ数 1e4 から決まります。(1 kg/s, 10 kPa、直径 0.05 m) で 1542 Pa で、差圧 100 Pa の流量は `k√Δp` の 0.318 倍でした（既定の 1 Pa なら 1.0 倍）。この幅は直径と粘度から決まります。
+`System.mo` の注釈は、既定の絶対値がローカルの公称値を持つモデルでは誤りやすいと書きます [1100]。`SimpleGenericOrifice` で (0.5 kg/s, 5 Pa) の絞りを書くと、`dp_small = 1 Pa` は公称差圧の 20 % で、0.5 Pa の流量は `k√Δp` の 0.84 倍です [1101]。`use_eps_Re = true` なら幅はレイノルズ数 1e4 から決まります。(1 kg/s, 10 kPa、直径 0.05 m) で 1542 Pa で、差圧 100 Pa の流量は `k√Δp` の 0.318 倍でした（既定の 1 Pa なら 1.0 倍）。
 
 ## 公称値と実際の流量が離れたとき
 
-`HeaterCooler_u`（1000 W、`m_flow_nominal` 1 kg/s、定常のエネルギー式、入口 20 °C）に実際の流量 0.1・0.01・0.001 kg/s を流しました。0.1 と 0.01 は走り、出口は 22.4 と 43.9 °C です。0.001 kg/s は初期化で止まり、「The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K」と出ました。この検査は `|Q_flow|` と `max(m_flow_small/1e3, |m_flow|)` の比で、流量が 1e-7 kg/s を上回る今回は公称値が関わりません [1097]。体積を持つ Buildings のモデルのビルドでは、「alias variables with redundant start and/or conflicting nominal values」という警告が出ました。別名の変数の間で `nominal` が食い違うときの警告で、どの変数が食い違ったかは調べていません。
+`HeaterCooler_u`（1000 W、`m_flow_nominal` 1 kg/s、定常のエネルギー式、入口 20 °C）に実際の流量 0.1・0.01・0.001 kg/s を流しました。0.1 と 0.01 は走り、出口は 22.4 と 43.9 °C です。0.001 kg/s は初期化で止まり、「The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K」と出ました。この検査は `|Q_flow|` と `max(m_flow_small/1e3, |m_flow|)` の比で、下限は `m_flow_nominal` の 1e-7 倍です。流量がそれを上回るあいだ公称値は関わりません [1097]。`m_flow_nominal` が 1e5 kg/s だと下限は 0.01 kg/s で、検査が働かず出口は 21.2 °C（本来は約 259 °C）でした（0.01・100 kg/s は同じ検査で止まりました）。体積を持つ Buildings のモデルのビルドでは、「alias variables with redundant start and/or conflicting nominal values」という警告が出ました。別名の変数の間で `nominal` が食い違うときの警告で、どの変数が食い違ったかは調べていません。
 
 ## 数値例（この教材で実行したもの）
 
@@ -67,9 +67,9 @@ python3 src/Modelica/hvac-experiments/nominal/refresh_hvac_nominal.py
 
 ## よくある誤り
 
-- 「`m_flow_nominal` を変えても結果は変わらない」: 式は `k = m_flow_nominal/√dp_nominal` で、流量は比例して変わります。`k` を保って組を替えると正則化の幅が動き、100 Pa の流量が 0.0466・0.00469・0.1 kg/s と、最大で 21 倍違いました。
+- 「`m_flow_nominal` を変えても結果は変わらない」: 流量は比例して変わり、`k` を保って組を替えると幅が動いて、100 Pa の流量が 0.0466・0.00469・0.1 kg/s と最大で 21 倍違いました。
 - 「`nominal` を大きくすれば安全」: 許容誤差も同じだけ大きくなります。`nominal = 1e3` で誤差は流量の 89 % でした。
-- 「`m_flow_small` が `PressureDrop` の正則化の幅を決める」: 幅は `deltaM·|m_flow_nominal|` で、`m_flow_small` は式に現れません。
+- 「`m_flow_small` が正則化の幅を決める」: 幅は `deltaM·|m_flow_nominal|` です。
 
 ## もっと深く
 
@@ -87,4 +87,5 @@ python3 src/Modelica/hvac-experiments/nominal/refresh_hvac_nominal.py
 - [1097] [Buildings v12.1.2: `Fluid/Interfaces/StaticTwoPortConservationEquation.mo`](https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Interfaces/StaticTwoPortConservationEquation.mo)（確認日 2026-12-25。`dTMax` の検査と `regStep` の `x_small = m_flow_small/1E3`。該当の行を読んだ。一部）。
 - [1100] [Modelica Standard Library v4.1.0: `Modelica/Fluid/System.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/System.mo)（確認日 2026-12-25。`m_flow_small`・`dp_small`・`use_eps_Re` の既定と注釈。本文を取得し、手元の MSL 4.1.0+maint.om と差が無いことを確かめた）。
 - [1101] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Fittings.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Fittings.mo)（確認日 2026-12-25。`SimpleGenericOrifice` の既定の公称値と `dp_small`。該当のモデルを読んだ。一部）。
+- S236 の監査の記録（確認日 2026-12-25。手元の omc 1.28.0-dev.beta.2。1.27.2 では未実行）: [`data/hvac-bodies-audit-2026-12-h6/`](../../../data/hvac-bodies-audit-2026-12-h6/provenance.json)（公称流量 0.01・100・1e5 kg/s の `dTMax` の検査と別名の警告の出るモデル（`omc_controls.csv`））。
 - 【未確認】cvode の許容誤差の式（`nominal` の使い方）。1.27.2 での `nominal` の実験の再現。実機の機器の公称値と、設計の手順（容量の決め方）。
