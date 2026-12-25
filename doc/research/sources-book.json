@@ -14700,6 +14700,326 @@
       "evidence": "逆流を許さないと m_flow の min は 0。m_flow が -m_flow_small を下回ると assert。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1119,
+      "title": "Buildings v12.1.2 `Fluid/Geothermal/Borefields/BaseClasses/PartialBorefield.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Geothermal/Borefields/BaseClasses/PartialBorefield.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、パラメータの部分（54〜73 行）を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "地温の勾配 dT_dz の既定は 0.01 K/m、z0 は 10 m。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1120,
+      "title": "Buildings v12.1.2 `Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/GroundTemperatureResponse.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/GroundTemperatureResponse.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "負荷の集約: tLoaAgg ごとに更新し、壁温の変化を der(delTBor) で与える。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1121,
+      "title": "Buildings v12.1.2 `Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/ThermalResponseFactors/gFunction.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/ThermalResponseFactors/gFunction.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "g 関数は有限線熱源に、円筒熱源と無限線熱源の差を足して求める。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1122,
+      "title": "Buildings v12.1.2 `Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/LoadAggregation/temperatureResponseMatrix.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Geothermal/Borefields/BaseClasses/HeatTransfer/LoadAggregation/temperatureResponseMatrix.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "g 関数の表は実行フォルダの tmp に SHA-1 の名前で保存される。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1123,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/EN12975.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/EN12975.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "solGai.HSkyDifTil に HDifTilIso.H（空と地面の拡散）をつなぐ。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1124,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/BaseClasses/EN12975SolarGain.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/BaseClasses/EN12975SolarGain.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "取得 = A/nSeg·η0·(IAM·HDirTil·(1−shaCoe) + IAMDiff·HSkyDifTil) に、T_max 付近の smoothHeaviside。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1125,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/BaseClasses/EN12975HeatLoss.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/BaseClasses/EN12975HeatLoss.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "損失は各区間の温度差 dT について a1 − a2·dT を掛ける。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1126,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/BaseClasses/IAM.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/BaseClasses/IAM.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "IAM は記録の表を 3 次エルミートで補間し、範囲の外は直線で延ばす。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1127,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/Data/GlazedFlatPlate/FP_VerificationModel.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/Data/GlazedFlatPlate/FP_VerificationModel.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "検証用に作った記録で、実機の値ではない。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1128,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/Radiators/RadiatorEN442_2.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/Radiators/RadiatorEN442_2.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、式の部分（1〜160 行）を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "nEle 個の混合体積、n = 1.24、fraRad = 0.35、UAEle は公称の条件から決まる。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1129,
+      "title": "Buildings v12.1.2 `Electrical/DC/Sources/PVSimple.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Electrical/DC/Sources/PVSimple.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "P = A·fAct·η·G。温度の項はない。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1130,
+      "title": "Buildings v12.1.2 `Fluid/SolarCollectors/BaseClasses/PartialSolarCollector.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/SolarCollectors/BaseClasses/PartialSolarCollector.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、該当の部分（60〜75 行、199 行）を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "HDifTilIso は空と地面反射の拡散を合わせて出す。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1131,
+      "title": "Buildings v12.1.2 `Electrical/DC/Storage/Battery.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Electrical/DC/Storage/Battery.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "etaCha・etaDis の既定は 0.9、SOC_start は 0.1、SOC に min = 0・max = 1 の属性。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1132,
+      "title": "Buildings v12.1.2 `Electrical/DC/Storage/BaseClasses/Charge.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Electrical/DC/Storage/BaseClasses/Charge.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "PAct = etaCha·P（P > 0）または P/etaDis。SOC は打ち切られず、assert の警告だけ。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1133,
+      "title": "Buildings v12.1.2 `DHC/Loads/BaseClasses/PartialFanCoil4Pipe.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/DHC/Loads/BaseClasses/PartialFanCoil4Pipe.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、全体を読んだ。FanCoil4Pipe.mo も全体を読んだ。手元の Buildings 12.1.2 と `cmp` で同一だと確かめた（S237）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "顕熱だけの 4 管式。PI 制御の出力を水量へ線形に写し、大きいほうを空気量へ写す。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1134,
+      "title": "Buildings v12.1.0 の 17 ファイル（Geothermal・SolarCollectors・Radiators・Electrical・DHC。掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/SolarCollectors/EN12975.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.0 と v12.1.2 の同じパスの 17 ファイルを取得し、`cmp` で比べた。12 が同一。5 つの差は `diff` で読んだ（S237）。URL は 17 ファイルの代表の 1 つ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "5 つの差は注釈・型の宣言・when の書き換え・配列の初期化。式の数値を変える差は読み取っていない。v12.1.0 では動かしていない。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [

@@ -344,6 +344,15 @@ def energy_balance(g_list, load, pv, pb):
             'charge': sum(max(0.0, p) for p in pb) * STEP / 3.6e6, 'discharge': -sum(min(0.0, p) for p in pb) * STEP / 3.6e6}
 
 
+def energy_sampled(load, pv, pb):
+    """Grid import and export (kWh) counted the way the omc record is: at each of the 97 sample times the load and PV are read there, the battery power is the value
+    from before the step at that time (the first row of a time), the net power is rectified, and the 15-minute samples are summed with the trapezoid rule."""
+    net = [load[k] + (pb[k - 1] if k > 0 else pb[0]) - pv[k] for k in range(len(load))]
+    imp = sum(0.5 * (max(0.0, net[k]) + max(0.0, net[k + 1])) for k in range(len(net) - 1)) * STEP / 3.6e6
+    exp = sum(0.5 * (max(0.0, -net[k]) + max(0.0, -net[k + 1])) for k in range(len(net) - 1)) * STEP / 3.6e6
+    return imp, exp
+
+
 def round_trip(p_cha, t_cha, soc0=0.1, bat=BAT):
     """Charge p_cha for t_cha, then discharge at p_cha until the SOC is back at soc0: returns (energy in, energy out, time to discharge, SOC at the turn)."""
     soc = battery_soc_step(soc0, p_cha, t_cha, bat)

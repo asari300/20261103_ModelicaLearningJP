@@ -14,6 +14,7 @@ import csv
 import datetime
 import json
 import math
+import os
 import re
 import resource
 import shutil
@@ -25,7 +26,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / 'data/hvac-renewables-omc'
+OUT = Path(os.environ['HVAC_OUT']) if os.environ.get('HVAC_OUT') else ROOT / 'data/hvac-renewables-omc'      # HVAC_OUT, HVAC_TOL: a different folder and tolerance for the sensitivity check
+TOL = os.environ.get('HVAC_TOL', '1e-8')
+SOLVERS = set()        # the solver named in the experiment settings of every executable that was run
 MO = ROOT / 'src/Modelica/hvac-experiments/renewables/RenewablesExperiments.mo'
 RE = 'RenewablesExperiments.'
 sys.path.insert(0, str(ROOT / 'src/Python/hvac'))
@@ -79,7 +82,7 @@ def build(tmp, cls, stop, step):
         'loadModel(Buildings, {"12.1.2"}); getErrorString();',
         f'loadFile("{MO}"); getErrorString();',
         f'cd("{tmp}");',
-        f'buildModel({RE}{cls}, stopTime={stop}, numberOfIntervals={int(round(stop / step))}, tolerance=1e-8, outputFormat="csv"); getErrorString();',
+        f'buildModel({RE}{cls}, stopTime={stop}, numberOfIntervals={int(round(stop / step))}, tolerance={TOL}, outputFormat="csv"); getErrorString();',
     ]) + '\n', encoding='utf-8')
     rc, log = run(['omc', str(mos)], tmp, f'build {cls}')
     if not (Path(tmp) / (RE + cls)).is_file():
@@ -102,12 +105,16 @@ def simulate(work, cls, override, stop, step, names, tag, keep_log=False):
     result = work / f'{tag}.res.csv'
     xml = work / f'{RE}{cls}_init.xml'            # the experiment settings are read from here (-override does not know stopTime and stepSize)
     text = xml.read_text(encoding='utf-8')
+    found = re.search(r'solver\s*=\s*"([^"]*)"', text)
+    SOLVERS.add(found.group(1) if found else 'not named in the settings')
     text = re.sub(r'stopTime(\s*)=(\s*)"[^"]*"', lambda m: f'stopTime{m.group(1)}={m.group(2)}"{stop}"', text, count=1)
     text = re.sub(r'stepSize(\s*)=(\s*)"[^"]*"', lambda m: f'stepSize{m.group(1)}={m.group(2)}"{step}"', text, count=1)
     xml.write_text(text, encoding='utf-8')
     cmd = [str(work / (RE + cls)), f'-r={result}', '-outputFormat=csv', f'-variableFilter=time|{names}']
     if override:
         cmd.append(f'-override={override}')
+    if os.environ.get('HVAC_LV'):
+        cmd.append('-lv=' + os.environ['HVAC_LV'])          # e.g. LOG_SOLVER: which integrator "auto" picks
     rc, log = run(cmd, work, f'run {tag}')
     if rc != 0 or not result.is_file():
         raise SystemExit(f'run failed: {tag} (return code {rc})\n{scrub(log[-2500:], work)}')
@@ -355,7 +362,7 @@ def main():
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin) and Buildings v12.1.0 (the version CI pins)',
         'command': 'python3 src/Modelica/hvac-experiments/renewables/refresh_hvac_renewables.py',
         'model': 'src/Modelica/hvac-experiments/renewables/RenewablesExperiments.mo',
-        'solver': 'omc default (dassl), tolerance 1e-8 (ground: the default 1e-6 of the model annotation is not used; buildModel tolerance 1e-8)',
+        'solver': f'the solver named in the experiment settings of each executable (<model>_init.xml): {sorted(SOLVERS)}; buildModel tolerance {TOL} for every case. With HVAC_LV=LOG_SOLVER the run says "-s=auto chooses solver method cvode, the default ODE solver." (checked on the battery runs)',
         'resources': f'child processes limited to {LIMIT_AS // 1024 ** 3} GB of address space (RLIMIT_AS) and {TIMEOUT} s per build or run; peak resident memory of the largest child in the last invocation: {peak} MB',
         'cases': cases,
         'messages': msgs,

@@ -345,6 +345,7 @@ def pv(out, v):
     v['imp_omc'], v['exp_omc'] = f(imp, 2), f(exp, 2)
     v['imp_py'], v['exp_py'] = f(bal['import'], 2), f(bal['export'], 2)
     v['imp_nb'], v['exp_nb'] = f(bal0['import'], 2), f(bal0['export'], 2)
+    v['imp_samp'], v['exp_samp'] = (f(x, 2) for x in RN.energy_sampled(load, pvp, pb))
     v['use_nb'], v['use_b'] = pct(bal0['self_use_share'], 0), pct(bal['self_use_share'], 0)
     v['suf_nb'], v['suf_b'] = pct(bal0['self_sufficiency'], 0), pct(bal['self_sufficiency'], 0)
     v['bat_charge'], v['bat_discharge'] = f(bal['charge'], 2), f(bal['discharge'], 2)
@@ -425,8 +426,28 @@ def build(out_dir):
 
 
 # value keys that the pages quote; build_figures.py --check finds every one of them in CHAPTERS as a whole word
-CLAIM_KEYS = ()
-ABS_KEYS = ()
+CLAIM_KEYS = (
+    'tb_years', 'gr_5min_omc', 'gr_1h_omc', 'gr_1h_ils', 'gr_1h_rel', 'gr_6h_omc', 'gr_6h_ils', 'gr_6h_rel', 'gr_1d_omc', 'gr_1d_ils', 'gr_2d_omc',
+    'gr_2d_ils', 'gr_5d_omc', 'gr_5d_ils', 'gr_30d_omc', 'gr_30d_ils', 'gr_1y_omc', 'gr_1y_ils', 'gr_3y_omc', 'gr_3y_ils', 'gr_10y_omc', 'gr_10y_ils',
+    'k25_10y', 'k50_10y', 'k_ratio_omc', 'k_ratio_ils', 'two_b6_10y', 'two_b6_extra', 'two_b6_ils_extra', 'two_b3_10y', 'two_b3_extra',
+    'two_b3_ils_extra', 'year_mean_1', 'year_mean_5', 'year_mean_10', 'year_const_10y', 'year_ils_maxdiff', 'bh_q_1h', 'bh_qpct_1h', 'bh_rb_1h',
+    'bh_q_20h', 'bh_q_5d', 'bh_rb_5d', 'bh_rb_30d', 'bh_wall_30d', 'gr_wall_30d', 'gr_wall_5d', 'bh_tin_30d', 'bh_tout_30d', 'col_gain_maxrel',
+    'col_tout_maxdiff', 'hsky', 'hdif_til', 'hdir_til', 'inc_noon', 'g_plane', 'gain_noon', 'gain_eta', 'eta_20', 'eta_20_py', 'tout_20', 'eta_40',
+    'eta_40_py', 'tout_40', 'eta_60', 'eta_60_py', 'tout_60', 'eta_80', 'eta_80_py', 'tout_80', 'eta_90', 'eta_90_py', 'tout_90', 'flow_100_tout',
+    'flow_100_eta', 'flow_50_tout', 'flow_50_eta', 'flow_20_tout', 'flow_20_eta', 'flow_10_tout', 'flow_10_eta', 'inc_12', 'iam_12', 'quse_12',
+    'inc_10', 'iam_10', 'quse_10', 'inc_08', 'iam_08', 'inc_07', 'iam_07', 'seg3_tout', 'seg10_tout', 'seg3_quse', 'seg10_quse', 'stag_300_omc',
+    'stag_300_sensor', 'stag_900_omc', 'stag_900_gain', 'stag_300_py', 'stag_900_py', 'stag_900_gain0', 'stag_900_gain_end', 'iam_rec_50',
+    'iam_pane_50', 'iam_rec_80', 'iam_pane_80', 'rad_maxdiff', 'rad_ua5', 'rad_ua20', 'rad5_q_50', 'rad5_p_50', 'rad5_q_10', 'rad5_p_10',
+    'rad5_tout_50', 'rad20_q_50', 'rad20_q_10', 'rad_c_q_50', 'rad_c_q_10', 'rad_lmtd_50', 'rad_size_55', 'rad_size_45', 'rad_size_35', 'rad_cop_35',
+    'rad_cop_55', 'pv_power_k', 'pv_peak', 'pv_kwh', 'load_kwh', 'pv_kwh_omc', 'imp_omc', 'exp_omc', 'imp_py', 'exp_py', 'imp_nb', 'exp_nb',
+    'imp_samp', 'exp_samp', 'bat_charge', 'soc_end', 'soc_maxdiff', 'tilt_h_w', 'tilt_h_s', 'tilt_h_sk', 'tilt_s30_w', 'tilt_s30_s', 'tilt_s30_wk',
+    'tilt_s30_sk', 'tilt_s60_w', 'tilt_s60_s', 'tilt_s60_wk', 'tilt_s60_sk', 'tilt_s90_w', 'tilt_s90_s', 'tilt_s90_wk', 'tilt_e30_w', 'tilt_e30_s',
+    'tilt_e30_sk', 'tilt_w30_w', 'tilt_w30_s', 'tilt_w30_sk', 'tilt_n30_w', 'tilt_n30_s', 'tilt_n30_sk', 'best_e_w', 'best_e_s', 'rt_in_kwh',
+    'rt_ratio_py', 'rt_tdis_py', 'rt_tstar_omc', 'rt_ratio_omc', 'over_soc_max', 'over_t1', 'under_soc_min', 'under_psen_end',
+)
+ABS_KEYS = (
+    'rad5_c_diff_50', 'rad5_c_diff_10', 'over_psen_at_max',
+)
 
 
 def CLAIMS(values):
