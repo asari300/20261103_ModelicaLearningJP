@@ -22,9 +22,9 @@ marimo は、「読む・触る」担当です。本文（`book/chapters/`）が
 | 章のノート | 36 本（章ごとに 1 本） | `src/marimo/ch01_*.py` から `ch36_*.py` |
 | ソルバーの掘り下げ資料のノート | 12 本 | `src/marimo/dd_solver_*.py` |
 | 最適化の掘り下げ資料のノート | 14 本 | `src/marimo/dd_optimization_*.py` |
-| 空調・熱の掘り下げ資料のノート | 7 本 | `src/marimo/dd_hvac_*.py` |
+| 空調・熱の掘り下げ資料のノート | 13 本 | `src/marimo/dd_hvac_*.py` |
 
-合わせて 69 本です。1 本の型（スライド、解説、図、対話、`.mo` の実行）、開き方、検査の一覧は [src/marimo/README.md](../../../src/marimo/README.md) にあります。掘り下げ資料のノートは、[ソルバーの資料](../../deep-dive/solvers/index.md)と[最適化の資料](../../deep-dive/optimization/index.md)・[空調・熱の資料](../../deep-dive/hvac/index.md)の「動かして学ぶ」の節から行けます。
+合わせて 75 本です。1 本の型（スライド、解説、図、対話、`.mo` の実行）、開き方、検査の一覧は [src/marimo/README.md](../../../src/marimo/README.md) にあります。掘り下げ資料のノートは、[ソルバーの資料](../../deep-dive/solvers/index.md)と[最適化の資料](../../deep-dive/optimization/index.md)・[空調・熱の資料](../../deep-dive/hvac/index.md)の「動かして学ぶ」の節から行けます。
 
 ## 動かして見る例
 
@@ -69,7 +69,7 @@ OMNotebook と Jupyter（Julia）の検査が手元中心なのに対し、marim
 | 内容 | 数字 | 記録 |
 | --- | --- | --- |
 | 章のノート | 36 本 | `ls src/marimo/ch*.py` |
-| 掘り下げ資料のノート | 33 本 | `ls src/marimo/dd_*.py` |
+| 掘り下げ資料のノート | 39 本 | `ls src/marimo/dd_*.py` |
 | ブラウザでの部品の操作 | 80 部品を動かして不具合 0 | S154 の記録（手元、Chromium） |
 
 ## よくある誤り

@@ -200,8 +200,14 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 冷凍サイクルの COP、損失の内訳、過熱・過冷却 | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L3-4](l3-4-r134a-media.md) | `src/marimo/dd_hvac_refcycle.py` |
 | 換気の CO2、煙突効果、2 室の時定数 | [L2-15](l2-15-ventilation-co2.md)・[L2-16](l2-16-multizone.md) | `src/marimo/dd_hvac_vent.py` |
 | 太陽の位置、面の日射、窓ガラスと庇 | [L1-7](l1-7-solar-position.md)・[L1-8](l1-8-weather-data.md)・[L2-14](l2-14-window-solar-gain.md) | `src/marimo/dd_hvac_solar.py` |
+| ヒートポンプの外気温依存、部分負荷、季節の COP、霜取り | [L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md) | `src/marimo/dd_hvac_heatpump.py` |
+| 並列の枝を絞る、弁権限とコイル、閉じた輪の反復 | [L2-4](l2-4-pipe-network.md)・[L2-5](l2-5-control-valve.md)・[L3-3](l3-3-network-pressure.md) | `src/marimo/dd_hvac_network.py` |
+| 公称値の書き方、正則化の幅、ニュートン法の初期値、属性 `nominal` | [L2-6](l2-6-nominal-values.md)・[L2-7](l2-7-flow-regularization.md) | `src/marimo/dd_hvac_nominal.py` |
+| 蓄熱槽の層の数、数値拡散、陽 Euler の刻み、逆転 | [L2-11](l2-11-stratified-storage.md)・[L3-5](l3-5-storage-components.md) | `src/marimo/dd_hvac_storage.py` |
+| 夏の設計日の負荷、熱取得と冷房負荷、設計負荷、同時使用、予熱 | [L1-9](l1-9-heat-load.md)・[L2-17](l2-17-peak-load-sizing.md) | `src/marimo/dd_hvac_loads.py` |
+| 窓際の作用温度、重みづけ、暖房の出し方（PMV・PPD は扱わない） | [L2-18](l2-18-thermal-comfort.md)・[L3-12](l3-12-domestic-codes.md) | `src/marimo/dd_hvac_comfort.py` |
 
-配管網と弁、公称値、気象ファイルと空調機、熱源プラント、ヒートポンプ、熱負荷、快適、蓄熱槽、地中熱・太陽熱・端末・電気の持ち分のノートは準備中です。
+気象ファイルと空調機、熱源プラント、地中熱・太陽熱・端末・電気の持ち分のノートは準備中です。
 
 ### 確かめる問い
 
