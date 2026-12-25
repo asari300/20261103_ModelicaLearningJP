@@ -343,6 +343,7 @@ def tower(out, v):
     q = 551.2e3
     v['evap_bound'] = f(PL.merkel_evaporation_bound(q), 3)
     v['evap_bound_pct'] = f(100.0 * PL.merkel_evaporation_bound(q) / PL.EIR['m_con_nom'], 2)
+    v['evap_bound_33'] = f(PL.merkel_evaporation_bound(q, 33.52), 4)
     svgplot.line_chart(out / 'l39_tower.svg', [
         {'name': 'omc Merkel (UA wet-bulb correction off)', 'x': [x - T0 for x in m['wb.y']], 'y': [x - T0 for x in m['tow.TLvg']]},
         {'name': 'Python Merkel integral', 'x': [float(r[0]) for r in rows], 'y': [float(r[2]) for r in rows], 'dash': '7 4'},
@@ -360,12 +361,10 @@ def ice(out, v):
     v['ice_soc_max'] = f(d['tan.SOC'][imax], 3)
     v['ice_t_max_h'] = f(d['time'][imax] / 3600.0, 1)
     v['ice_q_0'] = f(d['tan.Q_flow'][0] / 1000.0, 1)
-    v['ice_q_dis'] = f(min(d['tan.Q_flow']) / 1000.0, 1)
     v['ice_q_12h'] = f(d['tan.Q_flow'][12] / 1000.0, 2)
     v['ice_m_max'] = f(d['tan.mIce'][imax], 0)
     v['ice_soc_end'] = f(d['tan.SOC'][-1], 3)
-    zero = [t for t, s in zip(d['time'], d['tan.SOC']) if t > 43200 and s < 1e-6]
-    v['ice_empty_h'] = f(zero[0] / 3600.0, 1) if zero else 'none'
+    # the peak discharge, the empty time and the agreement of the curve are read from the 60 s record of S242 (data/hvac-bodies-audit-2026-12-h9/), not from these hourly rows
     e_nom = PL.ICE['Hf'] * 1000.0
     v['ice_e_nom_kwh'] = f(e_nom / 3.6e6, 1)
     # implementation check: curve and limit at the recorded SOC and temperatures
@@ -378,7 +377,6 @@ def ice(out, v):
             if d['time'][i] > 3600.0:
                 mx_rest = max(mx_rest, r)
     v['ice_chk_rel'] = sci1(mx)
-    v['ice_chk_rest'] = sci1(mx_rest)
     v['ice_lim_w'] = f(d['tan.Q_flow'][0] / 5.0, 0)
     z = rd('ice_cycle_soc0')
     v['ice0_soc_max'] = f(max(z['tan.SOC']), 3)
@@ -392,7 +390,7 @@ def ice(out, v):
     v['kg_ratio_40'] = f(r40, 1)
     pcm_lat, pcm_c, pcm_dt = 38900.0, 1341.0, 4.0
     v['pcm_ratio'] = f(pcm_lat / (pcm_c * pcm_dt), 1)
-    v['pcm_sens'] = f(pcm_c * pcm_dt / 1000.0, 1)
+    v['pcm_sens'] = f(pcm_c * pcm_dt / 1000.0, 2)
 
 
 # ---- the plant -------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -419,8 +417,11 @@ def plant(out, v):
     v['pl_tow'] = f(b['ETow_kWh'], 1)
     v['pl_total'] = f(tot, 1)
     v['pl_cop_chi'] = f(b['EEva_kWh'] / b['EChi_kWh'], 2)
-    v['pl_cop_plant'] = f(b['EEva_kWh'] / tot, 2)
-    v['pl_cop_drop'] = f(100.0 * (1.0 - (b['EEva_kWh'] / tot) / (b['EEva_kWh'] / b['EChi_kWh'])), 1)
+    # S242: the plant COP has the load (the useful cooling) as its numerator; with the evaporator cooling a larger chilled-water pump would raise the numerator
+    v['pl_cop_plant'] = f(b['ELoad_kWh'] / tot, 2)
+    v['pl_cop_drop'] = f(100.0 * (1.0 - (b['ELoad_kWh'] / tot) / (b['EEva_kWh'] / b['EChi_kWh'])), 1)
+    v['pl_drop_elec'] = f(100.0 * (1.0 - b['EChi_kWh'] / tot), 1)
+    v['pl_drop_heat'] = f(100.0 * (1.0 - (b['ELoad_kWh'] / tot) / (b['EEva_kWh'] / b['EChi_kWh'])) - 100.0 * (1.0 - b['EChi_kWh'] / tot), 1)
     v['pl_share_chi'] = f(100.0 * b['EChi_kWh'] / tot, 0)
     v['pl_share_fan'] = f(100.0 * b['EFan_kWh'] / tot, 0)
     v['pl_share_pump'] = f(100.0 * (b['EChw_kWh'] + b['ECw_kWh']) / tot, 0)
@@ -444,11 +445,11 @@ def plant(out, v):
     rows = []
     for tag, tc in (('tcon18', 18), ('tcon20', 20), ('base', 22), ('tcon23', 23), ('tcon24', 24), ('tcon25', 25), ('tcon26', 26), ('tcon27', 27), ('tcon28', 28), ('tcon30', 30), ('tcon32', 32)):
         c = cs[tag]
-        rows.append((tc, f(c['EChi_kWh'], 1), f(c['EFan_kWh'], 1), f(total(c), 1), f(c['EEva_kWh'] / total(c), 2), f(c['TConMax_degC'], 1), f(c['yFanMean'], 2)))
+        rows.append((tc, f(c['EChi_kWh'], 1), f(c['EFan_kWh'], 1), f(total(c), 1), f(c['ELoad_kWh'] / total(c), 2), f(c['TConMax_degC'], 1), f(c['yFanMean'], 2)))
         v[f'sw_tot_{tc}'] = f(total(c), 1)
         v[f'sw_chi_{tc}'] = f(c['EChi_kWh'], 1)
         v[f'sw_fan_{tc}'] = f(c['EFan_kWh'], 1)
-        v[f'sw_cop_{tc}'] = f(c['EEva_kWh'] / total(c), 2)
+        v[f'sw_cop_{tc}'] = f(c['ELoad_kWh'] / total(c), 2)
     write_csv(out / 'tcon_sweep.csv', ('TConSet_C', 'chiller_kWh', 'fan_kWh', 'total_kWh', 'plant_COP', 'max_condenser_entering_C', 'mean_fan_signal'), rows)
     inr = [(tc, total(cs[t])) for t, tc in (('tcon18', 18), ('tcon20', 20), ('base', 22), ('tcon23', 23), ('tcon24', 24), ('tcon25', 25), ('tcon26', 26))]
     v['sw_in_best'] = str(min(inr, key=lambda x: x[1])[0])
@@ -468,17 +469,18 @@ def plant(out, v):
     v['var_chw_ratio'] = f(100.0 * vc['EChw_kWh'] / b['EChw_kWh'], 1)
     v['var_chi'] = f(vc['EChi_kWh'], 1)
     v['var_total'] = f(total(vc), 1)
-    v['var_cop'] = f(vc['EEva_kWh'] / total(vc), 2)
+    v['var_cop'] = f(vc['ELoad_kWh'] / total(vc), 2)
     pyv = PL.plant_day(22.0, 8.89, True, steps_per_hour=2)
     v['var_py_chw'] = f(pyv['P_chw'], 2)
     # cube law with the floor of 0.3 of the nominal flow, same day
     shape, _ = PL.day_profile()
+    # S242: the omc nominal pump power times the cube of the flow ratio, integrated every minute (a 30 min sampling gave 3.04 and an exponent 2.99); the model sets the flow with cp = 4180
     cube = 0.0
-    n = 48
-    for i in range(24 * 2):
-        s, _ = PL.profile_at((i + 0.5) * 1800.0, shape, [0.0] * 24)
-        m = max(0.3, s * PL.Q_PEAK / PL.CP_W / PL.D_T_EVA / PL.EIR['m_eva_nom'])
-        cube += PL.pump_power(PL.EIR['m_eva_nom'], PL.EIR['m_eva_nom'], PL.DP_CHW) * m ** 3 * 1800.0 / 3.6e6
+    p_nom = rd('plant_day')['pumChw.P'][0]
+    for i in range(24 * 60):
+        s, _ = PL.profile_at((i + 0.5) * 60.0, shape, [0.0] * 24)
+        m = max(0.3, s * PL.Q_PEAK / 4180.0 / PL.D_T_EVA / PL.EIR['m_eva_nom'])
+        cube += p_nom * m ** 3 * 60.0 / 3.6e6
     v['var_cube'] = f(cube, 2)
     v['var_exp'] = f(__import__('math').log(vc['EChw_kWh'] / b['EChw_kWh']) / __import__('math').log(cube / b['EChw_kWh']) * 3.0, 2)
     # pump nominal values
@@ -557,23 +559,24 @@ def build(out_dir):
     return values
 
 
+# S242: plr_20_cr (the page no longer says the fall at 0.05 comes from CR) and var_py_chw (the 30 min sampled 3.04, 1 % under the omc 3.07) are not claimed any more
 CLAIM_KEYS = (
     'eirchk_chi_eir_tcon_f04_ext', 'eirchk_max', 'carchk_max', 'cop_nom_omc', 'cop_nom_py', 'sens_eva_f10', 'sens_car_eva_f10', 'sens_car_con_f10',
     'sens_eva_f05', 'sens_con_f05', 'sens_eva_f03', 'sens_car_eva_f03', 'plr_peak', 'cop_peak', 'plr_0_eir', 'plr_0_car', 'plr_4_eir', 'plr_4_car',
     'plr_4_x', 'plr_8_eir', 'plr_8_car', 'plr_8_x', 'plr_12_eir', 'plr_12_car', 'plr_12_x', 'plr_16_eir', 'plr_16_car', 'plr_16_x', 'plr_20_eir',
-    'plr_20_car', 'plr_20_x', 'plr_20_cr', 'tc10_eir_lo', 'tc10_eir_hi', 'tc10_car_lo', 'tc10_car_hi', 'tc10_plr_hi', 'tc05_eir_lo', 'tc05_eir_hi',
+    'plr_20_car', 'plr_20_x', 'tc10_eir_lo', 'tc10_eir_hi', 'tc10_car_lo', 'tc10_car_hi', 'tc10_plr_hi', 'tc05_eir_lo', 'tc05_eir_hi',
     'tc05_car_lo', 'tc05_car_hi', 'ext_min_tcon', 'ext_min_cop', 'ext_end_cop', 'ext_end_cap', 'ext_car_end_cop', 'ext_car_min_cop', 'teva_eir_lo',
     'teva_plr_lo', 'ice_car_cop_9', 'ice_car_cop_m5', 'ice_car_ratio', 'york_fan_y05', 'fan_cube_y05', 'yk_app_0', 'yk_q_0', 'yk_q_20', 'fix_q_0',
     'fix_q_20', 'yk_neg_tot', 'yk_app_start', 'yk_y_fan_05', 'fan_chk_W', 'merkel_me', 'merkel_wb_max', 'merkel_wb_d0', 'merkel_tin_max',
     'merkel_tin_d20', 'merkel_dflt_diff_5', 'merkel_dflt_diff_20', 'pair_wb_40', 'pair_out_40', 'pair_wb_60', 'pair_out_60', 'pair_diff',
-    'evap_bound', 'evap_bound_pct', 'ice_soc_max', 'ice_q_0', 'ice_q_dis', 'ice_q_12h', 'ice_empty_h', 'ice_e_nom_kwh', 'ice_chk_rest', 'ice_lim_w',
+    'evap_bound', 'evap_bound_pct', 'evap_bound_33', 'ice_soc_max', 'ice_q_0', 'ice_q_12h', 'ice_e_nom_kwh', 'ice_lim_w',
     'ice0_soc_max', 'kg_sens_6', 'kg_lat', 'kg_ratio_6', 'kg_sens_40', 'kg_ratio_40', 'pcm_ratio', 'pcm_sens', 'pl_load', 'pl_eva', 'pl_chi',
-    'pl_chw', 'pl_cw', 'pl_fan', 'pl_tow', 'pl_total', 'pl_cop_chi', 'pl_cop_plant', 'pl_cop_drop', 'pl_share_chi', 'pl_share_fan', 'pl_share_pump',
+    'pl_chw', 'pl_cw', 'pl_fan', 'pl_tow', 'pl_total', 'pl_cop_chi', 'pl_cop_plant', 'pl_cop_drop', 'pl_drop_elec', 'pl_drop_heat', 'pl_share_chi', 'pl_share_fan', 'pl_share_pump',
     'pl_resid', 'pl_pumpheat', 'pl_plr_min', 'pl_tcon_max', 'py_chi', 'py_fan', 'py_chw', 'py_cw', 'py_chi_diff_pct', 'py_fan_diff_pct', 'sw_tot_18',
     'sw_chi_18', 'sw_fan_18', 'sw_cop_18', 'sw_tot_22', 'sw_chi_22', 'sw_fan_22', 'sw_cop_22', 'sw_chi_23', 'sw_tot_24', 'sw_chi_24', 'sw_fan_24',
     'sw_cop_24', 'sw_tot_26', 'sw_chi_26', 'sw_fan_26', 'sw_cop_26', 'sw_tot_28', 'sw_chi_28', 'sw_fan_28', 'sw_cop_28', 'sw_tot_30', 'sw_chi_30',
     'sw_fan_30', 'sw_cop_30', 'sw_tot_32', 'sw_chi_32', 'sw_fan_32', 'sw_cop_32', 'sw_chi_max', 'chw_chi_722', 'chw_chi_80', 'chw_chi_889',
-    'chw_chi_100', 'chw_chi_115', 'chw_chi_1278', 'var_chw', 'var_chw_ratio', 'var_total', 'var_cop', 'var_py_chw', 'var_cube', 'var_exp',
+    'chw_chi_100', 'chw_chi_115', 'chw_chi_1278', 'var_chw', 'var_chw_ratio', 'var_total', 'var_cop', 'var_cube', 'var_exp',
     'm_chw_nom', 'm_cw_nom', 'dp_chw_nom', 'dp_cw_nom', 'p_chw_nom', 'p_cw_nom', 'om_p_chw', 'om_p_cw', 'stg_cases_n', 'stg_cap_13', 'stg_cap_24',
     'stg_cap_2667', 'stg_pump_each',
 )

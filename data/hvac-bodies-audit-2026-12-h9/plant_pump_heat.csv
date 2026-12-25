@@ -1,0 +1,9 @@
+flow,steps_per_hour,pump_heat_in_the_load,chiller_kWh,fan_kWh,pump_heat_kWh
+fixed_flow,2,False,737.046,86.807,0
+fixed_flow,2,True,743.881,87.1753,28.514
+fixed_flow,4,False,736.374,86.8588,0
+fixed_flow,4,True,743.34,87.2277,28.514
+fixed_flow,12,False,736.352,86.8743,0
+fixed_flow,12,True,743.277,87.2428,28.514
+variable_flow,4,False,736.374,86.8588,0
+variable_flow,4,True,736.884,86.8739,3.0685

@@ -198,7 +198,10 @@ class OmcRecords(unittest.TestCase):
         self.assertLess(float(values['york_chk_K']), 1e-6)
         self.assertLess(float(values['merkel_wb_max']), 0.2)
         self.assertLess(float(values['merkel_tin_max']), 0.1)
-        self.assertLess(float(values['ice_chk_rest']), 1e-6)
+        # S242: the ice curve is compared on every 60 s row of the audit record (the hourly rows here were a stride); only the switching instant differs
+        with (ROOT / 'data/hvac-bodies-audit-2026-12-h9/ice_checks.csv').open(newline='') as fh:
+            ice = {r['quantity']: r['value'] for r in csv.DictReader(fh)}
+        self.assertLess(float(ice['ice_curve_max_relative_difference_without_the_switching_instant']), 1e-12)
 
     def test_the_energy_closes_and_the_pump_heat_enters_the_water(self):
         for tag, c in cases().items():
@@ -219,6 +222,8 @@ class OmcRecords(unittest.TestCase):
         self.assertGreater(tot('tcon32'), tot('tcon30'))
         chi = {k: c[k]['EChi_kWh'] for k in ('tcon18', 'tcon20', 'base', 'tcon23', 'tcon24', 'tcon25', 'tcon26')}
         self.assertEqual(max(chi, key=chi.get), 'tcon23')
+        # S242: the plant COP has the load as its numerator (the evaporator cooling would count the chilled-water pump heat as useful); 3.76 was the evaporator-cooling value
+        self.assertAlmostEqual(c['base']['ELoad_kWh'] / tot('base'), 3.73, delta=0.005)
         self.assertAlmostEqual(c['base']['EEva_kWh'] / tot('base'), 3.76, delta=0.005)
         self.assertAlmostEqual(c['base']['EEva_kWh'] / c['base']['EChi_kWh'], 4.66, delta=0.005)
 
@@ -332,6 +337,9 @@ def _():
     for f in (1.0, 0.5, 0.3):
         m = f * PL.EIR['m_eva_nom']
         out.append(100.0 * (PL.eir_point(24.0, 9.89, m)['COP'] / PL.eir_point(24.0, 8.89, m)['COP'] - 1.0))
+    for f in (1.0, 0.5, 0.3):
+        m = f * PL.EIR['m_eva_nom']
+        out.append(100.0 * (PL.carnot_point(24.0, 9.89, m)['COP'] / PL.carnot_point(24.0, 8.89, m)['COP'] - 1.0))
     return out
 
 
@@ -348,7 +356,8 @@ def _():
     m = 471.2e3 / (PL.CP_W * 10.89)
     p1 = PL.pump_power(PL.EIR['m_eva_nom'], PL.EIR['m_eva_nom'], PL.DP_CHW)
     p2 = PL.pump_power(PL.EIR['m_con_nom'], PL.EIR['m_con_nom'], PL.DP_CW)
-    return [m, PL.DP_CHW / 1000.0, PL.DP_CW / 1000.0, p1, p2, p1 * 24.0 / 1000.0, p2 * 24.0 / 1000.0]
+    # 995.586 is the constant density of Buildings.Media.Water, 0.7 is the default hydraulic and motor efficiency (their product is the 0.49 of the Python copy)
+    return [m, PL.DP_CHW / 1000.0, PL.DP_CW / 1000.0, p1, p2, p1 * 24.0 / 1000.0, p2 * 24.0 / 1000.0, 995.586, 100.0 * (1.0 - 995.586 / PL.RHO_W), math.sqrt(PL.PUMP_ETA)]
 
 
 @check('L3-8-2')
@@ -356,7 +365,9 @@ def _():
     d = PL.plant_day(22.0, 8.89, False, steps_per_hour=2)
     cop_chi = d['Q_load'] / d['P_chi']
     cop_plant = d['Q_load'] / (d['P_chi'] + d['P_fan'] + d['P_chw'] + d['P_cw'])
-    return [d['Q_load'], d['P_chi'], d['P_fan'], d['P_chw'], d['P_cw'], cop_chi, cop_plant, 100.0 * (1.0 - cop_plant / cop_chi)]
+    b = cases()['base']
+    omc_plant = b['ELoad_kWh'] / (b['EChi_kWh'] + b['EChw_kWh'] + b['ECw_kWh'] + b['EFan_kWh'])
+    return [d['Q_load'], d['P_chi'], d['P_fan'], d['P_chw'], d['P_cw'], cop_chi, cop_plant, 100.0 * (1.0 - cop_plant / cop_chi), 100.0 * (cop_plant / omc_plant - 1.0), b['EEva_kWh'] - b['ELoad_kWh']]
 
 
 @check('L3-8-3')
