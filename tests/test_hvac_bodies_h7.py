@@ -237,6 +237,12 @@ class AhuVavPageClaims(unittest.TestCase):
         self.assertIn('警告 40 はすべて単位の不整合で、`SkyRadiationExchange.mo` が 16 式、`GasConvection.mo` が 4 式', text)
         self.assertNotIn('が中心です', text)
 
+    def test_the_vavreheat_record_names_both_files_of_the_warnings(self):
+        rows = {r['quantity']: r['value'] for r in csv.DictReader((ROOT / 'data/hvac-tmyvav-omc/vavreheat.csv').open(encoding='utf-8', newline=''))}
+        self.assertEqual(rows['files named by the warnings'].split(), ['HeatTransfer/Windows/BaseClasses/GasConvection.mo', 'ThermalZones/Detailed/BaseClasses/SkyRadiationExchange.mo'])
+        script = (ROOT / 'src/Modelica/hvac-experiments/tmyvav/refresh_hvac_tmyvav.py').read_text(encoding='utf-8')
+        self.assertIn('(?:ThermalZones|HeatTransfer|Fluid|Examples)', script)
+
     def test_the_page_stays_within_the_length_limit(self):
         self.assertLessEqual(prose_chars(page(L37)), 4000)
 
