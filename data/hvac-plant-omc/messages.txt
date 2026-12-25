@@ -1,0 +1,7 @@
+build: Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+build: Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+ice: ((tan.tanHeaTra.SOCCalc.SOC >= 0.0 and tan.tanHeaTra.SOCCalc.SOC <= 1.0), tan.tanHeaTra.SOCCalc.SOC=-1.000907473222568e-12) --> "Variable violating min/max constraint: 0.0 <= tan.tanHeaTra.SOCCalc.SOC <= 1.0, has value: -1.00091e-12"
+plant: ((tow.TAppCor >= 0.0), tow.TAppCor=-0.5939415674059372) --> "Variable violating min constraint: 0.0 <= tow.TAppCor, has value: -0.593942"
+tow_york_fw: ((tow.FRWat >= 0.0 and tow.FRWat <= 1.0), tow.FRWat=1.000265959318571) --> "Variable violating min/max constraint: 0.0 <= tow.FRWat <= 1.0, has value: 1.00027"
+tow_york_fw: LOG_ASSERT        | info    | [<omc library folder>/Buildings 12.1.2/Fluid/HeatExchangers/CoolingTowers/YorkCalc.mo:28:3-29:53:writable]
+tow_york_fw: The following assertion has been violated at time 0.760000
