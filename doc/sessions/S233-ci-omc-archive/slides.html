@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S233 CI の OpenModelica 1.27.2 を版ごとの保管庫から入れる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S233 CI の OpenModelica 1.27.2 を版ごとの保管庫から入れる">
+
+<section class="slide" id="S01">
+  <span class="tag">S233 · 2026-12-25 · CI</span>
+  <h1>CI の OpenModelica を版ごとの保管庫から入れる</h1>
+  <p class="lead">流動の apt の release が 1.28.0 だけになり、3 ジョブが落ちた。版は 1.27.2 のまま、取得元の 3 行を替えた。</p>
+  <div class="big">変えたのは <b>取得元の 3 行</b>。固定の版と鍵の照合は同じ</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">起きたこと</span>
+  <h1>原因は外にある</h1>
+  <ul>
+    <li>run 51772843343 で buildings・openmodelica・ibpsa-aixlib が「Version '1.27.2-1' was not found」で失敗</li>
+    <li>release の索引が 2026-12-25 10:14 GMT に 1.28.0 だけになった</li>
+    <li>precice は needs: openmodelica のため skipped</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>取得元</td><td>releases/1.27.2/ の保管庫</td><td>署名つきで版が動かない</td></tr>
+    <tr><td>固定・鍵</td><td>変えない</td><td>版を上げるのは所有者の判断</td></tr>
+    <tr><td>試験</td><td>3 行を静的に確かめる</td><td>流動の索引への戻りを防ぐ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現手順</span>
+  <h1>手元の検証（何も入れない）</h1>
+  <pre><code>gpg --verify Release.gpg Release
+sha256sum Packages.gz
+apt-get update   # 一時の設定、install はしない</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">Good</span><span class="l">署名（5DE8…B30A）</span></div>
+    <div class="kpi"><span class="n">5/5</span><span class="l">候補が 1.27.2-1</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>所有者の判断待ち</h1>
+  <ul>
+    <li>1.28.0 へ上げるか（既定: 上げない）</li>
+    <li>deb を actions/cache に置く備え（既定: 実装しない）</li>
+    <li>CI の確認は push のあとの run で</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

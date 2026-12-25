@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 386 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 90 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 391 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 97 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 687 | 27 |
+| 合計 | | 699 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 685 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 697 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -951,3 +951,15 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1083] https://laws.e-gov.go.jp/api/2/law_data/427AC0000000053?response_format=json — 建築物のエネルギー消費性能の向上等に関する法律（e-Gov 法令検索 API、2026-07-31 施行の版。第一条・第二条・第十条。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
 [1084] https://laws.e-gov.go.jp/api/2/law_data/428M60000C00001?response_format=json — 建築物エネルギー消費性能基準等を定める省令（e-Gov 法令検索 API、2026-04-01 施行の版。第一条・第二条。表の数値は写していない。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
 [1085] https://www.ibec.or.jp/best/ — The BEST Program のページ（建築物総合エネルギーシミュレーションツール。省エネ基準対応ツールの記述。ページの前半を読んだ。掘り下げ hvac L3-12） 〔一部、2026-12-25〕
+[1091] https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/stream.tex — Modelica Language Specification v3.6 `chapters/stream.tex`（ゼロ流量で `inStream` の方程式が特異になり、近似が要ること。近似の小さい流量を `nominal` から作る参考の実装。該当の節を読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
+[1092] https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/classes.tex — Modelica Language Specification v3.6 `chapters/classes.tex`（`Real` の属性 `nominal`（スケーリングと相対の許容誤差のための値、既定値が無く式で伝わる）。該当の節だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-6） 〔一部、2026-12-25〕
+[1093] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/FixedResistances/PressureDrop.mo — Buildings v12.1.2 `Fluid/FixedResistances/PressureDrop.mo`（`k = m_flow_nominal/√dp_nominal`、`deltaM`（既定 0.3）と `m_flow_turbulent = deltaM·|m_flow_nominal|`。掘り下げ hvac L2-6） 〔本文、2026-12-25〕
+[1094] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/PartialResistance.mo — Buildings v12.1.2 `Fluid/BaseClasses/PartialResistance.mo`（`dp`・`m_flow` の `nominal` に `dp_nominal`・`m_flow_nominal` を渡すこと、`final m_flow_small = 1E-4*abs(m_flow_nominal)`。掘り下げ hvac L2-6） 〔本文、2026-12-25〕
+[1095] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/FlowModels/basicFlowFunction_dp.mo — Buildings v12.1.2 `Fluid/BaseClasses/FlowModels/basicFlowFunction_dp.mo`（`smooth(2, …)` と領域の中の C2 の多項式 `(1.40625 + (0.15625x² - 0.5625)x²)·m_t·x`。掘り下げ hvac L2-7） 〔本文、2026-12-25〕
+[1096] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/FlowModels/basicFlowFunction_m_flow.mo — Buildings v12.1.2 `Fluid/BaseClasses/FlowModels/basicFlowFunction_m_flow.mo`（差圧を流量から出す逆関数の多項式 `(0.375 + (0.75 - 0.125x²)x²)·dp_t·x`。掘り下げ hvac L2-7） 〔本文、2026-12-25〕
+[1097] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Interfaces/StaticTwoPortConservationEquation.mo — Buildings v12.1.2 `Fluid/Interfaces/StaticTwoPortConservationEquation.mo`（`dTMax` の検査（`max(m_flow_small/1E3, |m_flow|)` との比）と、出口のエンタルピーの `regStep`（`x_small = m_flow_small/1E3`）。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-6） 〔一部、2026-12-25〕
+[1098] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/MixingVolumes/BaseClasses/PartialMixingVolume.mo — Buildings v12.1.2 `Fluid/MixingVolumes/BaseClasses/PartialMixingVolume.mo`（`allowFlowReversal = false` で流量が `-m_flow_small` を下回ったときの `assert` と、`regStep` の `x_small = m_flow_small/1E3`。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
+[1099] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Utilities.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Utilities.mo`（`regRoot`（`x/(x²+δ²)^¼`、x = 0.01・δ = 0.01 で √x から 16 % ずれる）、`regSquare`、`regRoot2`・`regSquare2`、`regStep`。該当の関数だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
+[1100] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/System.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/System.mo`（`use_eps_Re`・`m_flow_small`（1e-2）・`dp_small`（1）・`m_flow_nominal` の既定と、絶対値の小さい量への注意。掘り下げ hvac L2-6） 〔本文、2026-12-25〕
+[1101] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Fittings.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Fittings.mo`（`SimpleGenericOrifice` の `m_flow_nominal`・`dp_nominal`・`dp_small` の既定と、`regRoot2`・`regSquare2` の使い方。該当のモデルだけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-6・L2-7） 〔一部、2026-12-25〕
+[1102] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Interfaces.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Interfaces.mo`（`PartialTwoPortTransport` の `m_flow` の下限（`allowFlowReversal` が false なら 0）と、`Reversing flow occurs even though allowFlowReversal is false` の `assert`。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
