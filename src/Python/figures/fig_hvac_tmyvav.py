@@ -95,7 +95,7 @@ def l3_6(out, v):
         v[f'syn_{tag}_max'] = f(stat(st, f'{key}_vs_truth_max'), 1)
     v['syn_neg_n'] = str(int(stat(st, 'akiSh_negative_points')))
     v['syn_neg_min'] = f(stat(st, 'akiSh_minimum'), 2)
-    v['syn_neg_of'] = str(int(next(r['n'] for r in st if r['key'] == 'akiSh_negative_points')))
+    v['syn_neg_of'] = f"{int(next(r['n'] for r in st if r['key'] == 'akiSh_negative_points')):,}"
     v['py_alt'] = sci(stat(st, 'py_alt_py'))
     v['py_soltim'] = sci(stat(st, 'py_solTim_py'))
     v['py_linG'] = sci(stat(st, 'py_lin_G'))
@@ -104,7 +104,7 @@ def l3_6(out, v):
     v['ref_alt_eot'] = f(stat(st, 'ref_alt_ref_eot_max_deg'), 2)
     v['reader_vs_max0'] = '0' if stat(st, 'py_reader_vs_max0') == 0 else sci(stat(st, 'py_reader_vs_max0'))
     syn_file = {r['quantity']: r['value'] for r in read_csv('syn_file.csv')}
-    v['syn_bytes'] = syn_file['bytes']
+    v['syn_bytes'] = f"{int(syn_file['bytes']):,}"
     v['syn_sha'] = syn_file['sha256'][:12]
     tail = read_csv('syn_tail.csv')
     v['tail_T_30'] = f(float(tail[2]['TDryBul_degC']), 2)
@@ -278,7 +278,7 @@ def l3_7(out, v):
     v['coil_diff'] = sci(abs(float(coil['QCoil']) - q_py))
     v['coil_fan_pct'] = f(100.0 * (-float(coil['QCoil']) / (m_tot * cp * (303.15 - 286.15)) - 1.0), 1)
     v['fan_heat_K'] = f(t_in - 303.15, 2)
-    v['dry_cp_pct'] = f(100.0 * (1006.0 / cp - 1.0), 2)
+    v['dry_cp_pct'] = f(100.0 * (1.0 - 1006.0 / cp), 2)
     v['rho_ideal'] = f(101325.0 / (287.05 * 303.15), 3)
     v['rho_med'] = f(tv.RHO_AIR, 1)
     v['rho_omc'] = f(float(first['mFan']) / float(first['VFan']), 2)
@@ -297,9 +297,9 @@ def l3_7(out, v):
     v['loop_m'] = f(float(lp[0]['m_flow']), 4)
     vr = {r['quantity']: r['value'] for r in read_csv('vavreheat.csv')}
     v['vr_warn'] = vr['warnings']
-    v['vr_eq'] = vr['equations (variables)']
-    v['vr_trivial'] = vr['trivial equations']
-    v['vr_mb'] = vr['peak resident memory (MB)']
+    v['vr_eq'] = f"{int(vr['equations (variables)']):,}"
+    v['vr_trivial'] = f"{int(vr['trivial equations']):,}"
+    v['vr_mb'] = f"{int(vr['peak resident memory (MB)']):,}"
     # fan curve points of the nominal pair
     xs_fan, ys_fan = tv.fan_curve_points(0.6, 230.0)
     v['fan_v1'] = f(xs_fan[1], 2)
@@ -344,7 +344,21 @@ def build(out_dir):
     return values
 
 
-CLAIM_KEYS = ()
+CLAIM_KEYS = (
+    'den_tmean', 'den_tmean_file', 'den_tmax', 'den_tmin', 'den_ghi', 'den_ghi_file', 'den_ghi_pct', 'den_dni', 'den_dni_file',
+    'den_dif', 'den_dif_file', 'den_steps', 'den_fail', 'sky1_mean', 'sky2_mean', 'sky_copy_diff', 'sky_ir_shift', 'wrap_T',
+    'syn_rd_rms', 'syn_rd_max', 'syn_an_rms', 'syn_an_max', 'syn_ls_rms', 'syn_ls_max', 'syn_ln_rms', 'syn_ln_max', 'syn_neg_n',
+    'syn_neg_min', 'syn_neg_of', 'py_alt', 'py_soltim', 'ref_alt', 'ref_alt_dec', 'ref_alt_eot', 'reader_vs_max0', 'syn_bytes',
+    'syn_sha', 'short_end', 'short_fail_t', 'peak_truth', 'peak_reader', 'peak_noshift', 'cex_lin_better', 'cex_lin_of',
+    'dam_maxdiff', 'dam_m_open', 'dam_k_open', 'dam_k_open_py', 'dam_m_half', 'dam_ratio_half', 'dam_m_half_m_form', 'sw_diff_m',
+    'sw_diff_p', 'sw_m1_open', 'sw_m1_end', 'sw_m1_pct', 'sw_m2_end', 'sw_mfan_open', 'sw_mfan_end', 'sw_p_open', 'sw_p_end',
+    'sw_dpfan_end', 'sw_P_end', 'sw_P_open', 'pi_end_m1', 'pi_end_speed', 'pi_end_speed_py', 'pi_end_diff', 'pi_end_P', 'pi_dev',
+    'pi_P_ratio', 'pi_m1_max', 'heat_diff', 'heat_b_T1', 'heat_b_T2', 'heat_b_m1', 'heat_b_m2', 'heat_c_T2', 'heat_c_m2',
+    'heat_cp', 'coil_q', 'coil_q_py', 'coil_q_nofan', 'coil_diff', 'coil_fan_pct', 'fan_heat_K', 'dry_cp_pct', 'rho_ideal',
+    'rho_med', 'rho_omc', 'fdam_m_half', 'fdam_p_half', 'fdam_m_one', 'fdam_p_one', 'fdam_m_two', 'fdam_p_two', 'loop_m',
+    'vr_warn', 'vr_eq', 'vr_trivial', 'vr_mb', 'fan_dp0', 'cex_rise_main20', 'cex_rise_main400', 'cex_rise_speed06',
+    'cex_pset300_speed',
+)
 SIGNED_KEYS = ()
 
 

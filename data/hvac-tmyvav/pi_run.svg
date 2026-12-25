@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>A PI controller holds the duct pressure while damper 2 closes (omc)</title>
+<desc>Mass flows of the two branches and the fan speed signal, scaled by 0.3, against time. Damper 2 closes between 20 s and 120 s. Branch 1 stays near 0.30 kg/s, branch 2 falls to almost zero, and the fan speed signal settles at 0.73.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.57" x2="698" y2="343.57" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.57" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.00</text>
+<line x1="78" y1="298.33" x2="698" y2="298.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="302.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.05</text>
+<line x1="78" y1="253.10" x2="698" y2="253.10" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="257.10" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.10</text>
+<line x1="78" y1="207.86" x2="698" y2="207.86" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="211.86" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.15</text>
+<line x1="78" y1="162.63" x2="698" y2="162.63" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="166.63" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.20</text>
+<line x1="78" y1="117.39" x2="698" y2="117.39" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.39" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.25</text>
+<line x1="78" y1="72.16" x2="698" y2="72.16" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="76.16" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.30</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="238.96" y1="354" x2="238.96" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="238.96" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">50</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">100</text>
+<line x1="537.04" y1="354" x2="537.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="537.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">150</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">200</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,72.16 101.85,72.16 113.77,72.16 125.69,72.16 137.62,72.16 149.54,72.16 161.46,71.17 173.38,70.46 185.31,69.94 197.23,69.54 209.15,69.25 221.08,69.06 233.00,68.96 244.92,68.96 256.85,69.05 268.77,69.21 280.69,69.43 292.62,69.70 304.54,69.99 316.46,70.26 328.38,70.49 340.31,70.70 352.23,70.88 364.15,71.04 376.08,71.20 388.00,71.36 399.92,71.51 411.85,71.65 423.77,71.77 435.69,71.80 447.62,71.85 459.54,71.99 471.46,72.06 483.38,72.11 495.31,72.13 507.23,72.14 519.15,72.15 531.08,72.15 543.00,72.16 554.92,72.16 566.85,72.16 578.77,72.16 590.69,72.16 602.62,72.16 614.54,72.16 626.46,72.16 638.38,72.16 650.31,72.16 662.23,72.16 674.15,72.16 686.08,72.16" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,72.16 101.85,72.16 113.77,72.16 125.69,72.16 137.62,72.16 149.54,72.16 161.46,83.34 173.38,96.51 185.31,111.46 197.23,127.96 209.15,145.65 221.08,164.12 233.00,182.88 244.92,201.42 256.85,219.29 268.77,236.11 280.69,251.60 292.62,265.29 304.54,277.26 316.46,287.88 328.38,297.41 340.31,305.99 352.23,313.64 364.15,320.34 376.08,325.99 388.00,330.56 399.92,334.10 411.85,336.74 423.77,338.68 435.69,341.05 447.62,343.04 459.54,343.04 471.46,343.04 483.38,343.04 495.31,343.04 507.23,343.04 519.15,343.04 531.08,343.04 543.00,343.04 554.92,343.04 566.85,343.04 578.77,343.04 590.69,343.04 602.62,343.04 614.54,343.04 626.46,343.04 638.38,343.04 650.31,343.04 662.23,343.04 674.15,343.04 686.08,343.04" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,72.16 101.85,72.16 113.77,72.16 125.69,72.16 137.62,72.16 149.54,72.16 161.46,74.99 173.38,78.59 185.31,82.81 197.23,87.51 209.15,92.56 221.08,97.80 233.00,103.07 244.92,108.23 256.85,113.13 268.77,117.68 280.69,121.81 292.62,125.43 304.54,128.56 316.46,131.28 328.38,133.67 340.31,135.77 352.23,137.61 364.15,139.21 376.08,140.54 388.00,141.63 399.92,142.49 411.85,143.14 423.77,143.62 435.69,144.14 447.62,144.58 459.54,144.68 471.46,144.74 483.38,144.77 495.31,144.78 507.23,144.79 519.15,144.80 531.08,144.80 543.00,144.80 554.92,144.80 566.85,144.80 578.77,144.81 590.69,144.81 602.62,144.81 614.54,144.81 626.46,144.81 638.38,144.81 650.31,144.81 662.23,144.81 674.15,144.81 686.08,144.81" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 1</text>
+<line x1="168" y1="24" x2="186" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="192" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 2</text>
+<line x1="258" y1="24" x2="276" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="282" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">fan speed signal x 0.3</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">mass flow (kg/s)</text>
+</svg>

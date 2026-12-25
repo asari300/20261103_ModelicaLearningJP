@@ -35,7 +35,7 @@ LIB_FILE = Path.home() / '.openmodelica/libraries/Buildings 12.1.2/Resources/wea
 VMEM_LIMIT = 6 * 1024 ** 3      # virtual memory limit of every omc and simulation process
 BUILD_TIMEOUT = 1200            # seconds for one omc script (translation and compilation)
 RUN_TIMEOUT = 1200              # seconds for one simulation run
-SAMPLE_DAYS = (79, 171, 354)    # zero-based days of the year stored at 10 minute steps (20 March, 20 June, 20 December)
+SAMPLE_DAYS = (79, 171, 354)    # zero-based days of the year stored at 10 minute steps (21 March, 21 June, 21 December)
 INIT = {}                       # class name -> set of initialization messages
 
 

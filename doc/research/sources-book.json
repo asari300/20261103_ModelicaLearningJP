@@ -14461,6 +14461,326 @@
       }
     },
     {
+      "id": 1103,
+      "title": "Buildings v12.1.2 `BoundaryConditions/WeatherData/ReaderTMY3.mo`（`.mos` の表 `tab1(8760,30)` を 2 つの `CombiTable1Ds` で読み、日射の 3 列は 1800 秒先で読むこと、`ContinuousDerivative` の補間、`#LOCATION` から場所を取ること、TMY3 のデータにだけ使う注意、母線の信号。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/ReaderTMY3.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ファイル全体を読んだ。表の読み方、日射の 30 分のずれ、母線の信号の一覧。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1104,
+      "title": "Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/ConvertTime.mo`（時刻の変換と、年の繰り返し `canRepeatWeatherFile`。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/ConvertTime.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時刻の変換、年の繰り返しの条件。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1105,
+      "title": "Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/PartialConvertTime.mo`（ファイルの終わりの時刻 = 最後の刻印 + 平均の刻み、繰り返せないときの assert「Insufficient weather data provided for the desired simulation period」。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/PartialConvertTime.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ファイルの終わりの時刻と assert の条件。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1106,
+      "title": "Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/EquationOfTime.mo`（均時差の式。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/EquationOfTime.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "均時差の式。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1107,
+      "title": "Buildings v12.1.2 `BoundaryConditions/SolarGeometry/BaseClasses/Declination.mo`（赤緯の式 `asin(-sin 23.45° cos((t/86400+10)·2π/365.25))`。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/SolarGeometry/BaseClasses/Declination.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "赤緯の式。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1108,
+      "title": "Buildings v12.1.2 `BoundaryConditions/SkyTemperature/BlackBody.mo`（空の温度の 2 つの計算（雲量と露点、地平面の赤外放射）。掘り下げ hvac L3-6）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/SkyTemperature/BlackBody.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "空の温度の 2 つの式。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1109,
+      "title": "Buildings v12.1.2 `Fluid/Movers/Preconfigured/SpeedControlled_y.mo`（公称の流量と圧力の 1 組から曲線を作ること。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/Preconfigured/SpeedControlled_y.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "公称の組から作る曲線。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1110,
+      "title": "Buildings v12.1.2 `Fluid/Movers/BaseClasses/Characteristics/pressure.mo`（圧力の曲線の関数、相似則の変換、端の外の直線。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/BaseClasses/Characteristics/pressure.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "圧力の曲線の関数。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1111,
+      "title": "Buildings v12.1.2 `Utilities/Math/Functions/splineDerivatives.mo`（単調な 3 次エルミート補間の導関数。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Utilities/Math/Functions/splineDerivatives.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "単調な補間の導関数。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1112,
+      "title": "Buildings v12.1.2 `Fluid/Actuators/BaseClasses/PartialDamperExponential.mo`（ダンパーの `k`、`deltaM` の既定 0.3 と正則化、`k1` の既定 0.45。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/PartialDamperExponential.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ダンパーの k と正則化。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1113,
+      "title": "Buildings v12.1.2 `Fluid/Actuators/BaseClasses/exponentialDamper.mo`（開度と損失係数の関数。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/exponentialDamper.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、全体を読んだ（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "開度と損失係数の関数。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1114,
+      "title": "Buildings v12.1.2 `Media/Air.mo`（密度 `1.2·p/101325`（温度に依らない）と比熱。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Media/Air.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、手元の 12.1.2 と `cmp` で差が無いことを確かめ、密度と比熱の行を読んだ。全体は読んでいない（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "密度の式と比熱の取り方。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1115,
+      "title": "Buildings v12.1.2 `Examples/VAVReheat/BaseClasses/VAVReheatBox.mo`（VAV の箱の部品: `Exponential` のダンパー（20 Pa）、再熱コイル、弁。部品の宣言だけ読み、全体は読んでいない。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/BaseClasses/VAVReheatBox.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、部品の宣言を読んだ。全体は読んでいない（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "VAV の箱の部品の一覧。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1116,
+      "title": "Buildings v12.1.2 `Examples/VAVReheat/BaseClasses/PartialHVAC.mo`（空調機の部品: 加熱・冷却コイル、送風機、ダンパー、区画数 5 の VAV の箱。部品の宣言だけ読み、全体は読んでいない。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/BaseClasses/PartialHVAC.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、部品の宣言を読んだ。全体は読んでいない（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "空調機の部品の一覧。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1117,
+      "title": "Buildings v12.1.2 `Fluid/HeatExchangers/PrescribedOutlet.mo`（出口温度を指定するコイル。パラメーターだけ読み、全体は読んでいない。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/PrescribedOutlet.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、パラメーターを読んだ。全体は読んでいない（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "出口温度を指定するコイルのパラメーター。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1118,
+      "title": "Buildings v12.1.2 `Examples/VAVReheat/ASHRAE2006.mo`（VAVReheat の例の構成。冒頭と実験の注釈だけ読み、全体は読んでいない。掘り下げ hvac L3-7）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/ASHRAE2006.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得し、冒頭と注釈を読んだ。全体は読んでいない（S235）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "例の構成。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
       "id": 18,
       "title": "Buildings の package.mo（開発ブランチ）",
       "same_as": "doc/research/sources-research.json",

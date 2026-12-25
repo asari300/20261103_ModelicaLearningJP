@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 382 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 94 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 393 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 99 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 687 | 27 |
+| 合計 | | 703 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 685 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 701 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -951,3 +951,24 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1100] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/System.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/System.mo`（`use_eps_Re`・`m_flow_small`（1e-2）・`dp_small`（1）・`m_flow_nominal` の既定と、絶対値の小さい量への注意。掘り下げ hvac L2-6） 〔本文、2026-12-25〕
 [1101] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Fittings.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Fittings.mo`（`SimpleGenericOrifice` の `m_flow_nominal`・`dp_nominal`・`dp_small` の既定と、`regRoot2`・`regSquare2` の使い方。該当のモデルだけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-6・L2-7） 〔一部、2026-12-25〕
 [1102] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Interfaces.mo — Modelica Standard Library v4.1.0 `Modelica/Fluid/Interfaces.mo`（`PartialTwoPortTransport` の `m_flow` の下限（`allowFlowReversal` が false なら 0）と、`Reversing flow occurs even though allowFlowReversal is false` の `assert`。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L2-7） 〔一部、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L3-6・L3-7、S235）
+
+`book/deep-dive/hvac/` の気象ファイルと空調機のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。
+
+[1103] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/ReaderTMY3.mo — Buildings v12.1.2 `BoundaryConditions/WeatherData/ReaderTMY3.mo`（`.mos` の表 `tab1(8760,30)` を 2 つの `CombiTable1Ds` で読み、日射の 3 列は 1800 秒先で読むこと、`ContinuousDerivative` の補間、`#LOCATION` から場所を取ること、TMY3 のデータにだけ使う注意、母線の信号。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1104] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/ConvertTime.mo — Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/ConvertTime.mo`（時刻の変換と、年の繰り返し `canRepeatWeatherFile`。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1105] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/PartialConvertTime.mo — Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/PartialConvertTime.mo`（ファイルの終わりの時刻 = 最後の刻印 + 平均の刻み、繰り返せないときの assert「Insufficient weather data provided for the desired simulation period」。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1106] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/WeatherData/BaseClasses/EquationOfTime.mo — Buildings v12.1.2 `BoundaryConditions/WeatherData/BaseClasses/EquationOfTime.mo`（均時差の式。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1107] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/SolarGeometry/BaseClasses/Declination.mo — Buildings v12.1.2 `BoundaryConditions/SolarGeometry/BaseClasses/Declination.mo`（赤緯の式 `asin(-sin 23.45° cos((t/86400+10)·2π/365.25))`。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1108] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/BoundaryConditions/SkyTemperature/BlackBody.mo — Buildings v12.1.2 `BoundaryConditions/SkyTemperature/BlackBody.mo`（空の温度の 2 つの計算（雲量と露点、地平面の赤外放射）。掘り下げ hvac L3-6） 〔本文、2026-12-25〕
+[1109] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/Preconfigured/SpeedControlled_y.mo — Buildings v12.1.2 `Fluid/Movers/Preconfigured/SpeedControlled_y.mo`（公称の流量と圧力の 1 組から曲線を作ること。掘り下げ hvac L3-7） 〔本文、2026-12-25〕
+[1110] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/BaseClasses/Characteristics/pressure.mo — Buildings v12.1.2 `Fluid/Movers/BaseClasses/Characteristics/pressure.mo`（圧力の曲線の関数、相似則の変換、端の外の直線。掘り下げ hvac L3-7） 〔本文、2026-12-25〕
+[1111] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Utilities/Math/Functions/splineDerivatives.mo — Buildings v12.1.2 `Utilities/Math/Functions/splineDerivatives.mo`（単調な 3 次エルミート補間の導関数。掘り下げ hvac L3-7） 〔本文、2026-12-25〕
+[1112] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/PartialDamperExponential.mo — Buildings v12.1.2 `Fluid/Actuators/BaseClasses/PartialDamperExponential.mo`（ダンパーの `k`、`deltaM` の既定 0.3 と正則化、`k1` の既定 0.45。掘り下げ hvac L3-7） 〔本文、2026-12-25〕
+[1113] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/exponentialDamper.mo — Buildings v12.1.2 `Fluid/Actuators/BaseClasses/exponentialDamper.mo`（開度と損失係数の関数。掘り下げ hvac L3-7） 〔本文、2026-12-25〕
+[1114] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Media/Air.mo — Buildings v12.1.2 `Media/Air.mo`（密度 `1.2·p/101325`（温度に依らない）と比熱。該当の行だけ読み、ファイル全体は読んでいない。掘り下げ hvac L3-7） 〔一部、2026-12-25〕
+[1115] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/BaseClasses/VAVReheatBox.mo — Buildings v12.1.2 `Examples/VAVReheat/BaseClasses/VAVReheatBox.mo`（VAV の箱の部品: `Exponential` のダンパー（20 Pa）、再熱コイル、弁。部品の宣言だけ読み、全体は読んでいない。掘り下げ hvac L3-7） 〔一部、2026-12-25〕
+[1116] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/BaseClasses/PartialHVAC.mo — Buildings v12.1.2 `Examples/VAVReheat/BaseClasses/PartialHVAC.mo`（空調機の部品: 加熱・冷却コイル、送風機、ダンパー、区画数 5 の VAV の箱。部品の宣言だけ読み、全体は読んでいない。掘り下げ hvac L3-7） 〔一部、2026-12-25〕
+[1117] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/PrescribedOutlet.mo — Buildings v12.1.2 `Fluid/HeatExchangers/PrescribedOutlet.mo`（出口温度を指定するコイル。パラメーターだけ読み、全体は読んでいない。掘り下げ hvac L3-7） 〔一部、2026-12-25〕
+[1118] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Examples/VAVReheat/ASHRAE2006.mo — Buildings v12.1.2 `Examples/VAVReheat/ASHRAE2006.mo`（VAVReheat の例の構成。冒頭と実験の注釈だけ読み、全体は読んでいない。掘り下げ hvac L3-7） 〔一部、2026-12-25〕
