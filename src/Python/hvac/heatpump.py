@@ -305,7 +305,7 @@ def defrost_ep(Toa, rh, t_max=c2k(5.0)):
 def season(clim, g_kw_per_k=0.3, tb=c2k(15.0), q_cap_design=None, eta=ETA, cd=0.0, defrost='none', d_const=0.1, backup_cop=1.0, dte=DT_E):
     """Heat and electric energy over the 8760 hours of a climate.  Load (kW) = g (tb - Toa) when positive (hours with no load are left out).  Supply water
     temperature (degC) = 45 - Toa(degC), limited to 30..60.  The compressor is sized (sized_vsw) so that the capacity at 7 degC outdoor and 35 degC water is q_cap_design kW (default 6 kW).
-    Capacity beyond the load: part-load factor 1 - cd (1 - PLR) on the electric power.  Below the balance point the heat pump runs at its full capacity and a
+    Capacity beyond the load: the electric power is divided by the part-load factor 1 - cd (1 - PLR).  Below the balance point the heat pump runs at its full capacity and a
     backup heater (COP backup_cop) supplies the rest.  defrost = 'none', 'const' (the share d_const of the heat in the hours with frost is lost: the COP is
     multiplied by 1 - d and the capacity too) or 'ep' (the share of the on-demand defrost of EnergyPlus from the humidity ratio difference, with its linear
     coil temperature)."""

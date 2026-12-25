@@ -898,7 +898,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1012] https://www.data.jma.go.jp/env/radiation/format_rad.html — 気象庁: 日射・赤外放射（データの形式）（観測時刻は日本標準時の 24 時制。時別値は正時までの 1 時間で積算した量、単位は MJ/m²。掘り下げ hvac L1-8） 〔本文、2026-12-25〕
 [1013] https://kaken.nii.ac.jp/ja/report/KAKENHI-PROJECT-10450215/104502151999jisseki — 科研費の研究成果報告（課題番号 10450215、1999 年度）: 建築環境評価のための拡張 AMeDAS 気象データの開発（拡張アメダスの作り方の概要、8 要素、標準年気象データ（842 地点）、日本建築学会を通じた CD-ROM の公開。時刻の約束・単位・欠測の符号は要旨から分からない。掘り下げ hvac L1-8） 〔要旨、2026-12-25〕
 [1014] https://en.wikipedia.org/wiki/Typical_meteorological_year — Typical meteorological year（Wikipedia、英語）（TMY は少なくとも 12 年のデータバンクから選んだ 1 年分の時別値。TMY・TMY2・TMY3（1020 地点）の版。典型を表すので、最悪の条件の設計には向かない。掘り下げ hvac L1-8） 〔本文、2026-12-25〕
-[1027] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex — EnergyPlus Engineering Reference `coils.tex`（ブランチ develop の先頭。暖房の季節性能 HSPF の節の部分負荷係数 `1 − Cd(1 − X)` と `Cd` の既定 0.25、ビンの計算の構造、暖房コイルの霜の節の表面温度の式・Δω・オンデマンドの霜取りの時間の割合。掘り下げ hvac L2-9・L2-10） 〔一部、2026-12-25〕
+[1027] https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex — EnergyPlus Engineering Reference `coils.tex`（タグ v26.2.0。最初に取得したブランチ develop の先頭と同じ記述を確かめて固定した。暖房の季節性能 HSPF の節（単速）の部分負荷係数 `1 − Cd(1 − X)`（電力を割る）と `Cd` の既定 0.25、ビンの計算の構造、暖房コイルの霜の節の表面温度の式・Δω・オンデマンドの霜取りの時間の割合。掘り下げ hvac L2-9・L2-10） 〔一部、2026-12-25〕
 [1028] https://en.wikipedia.org/wiki/Heating_seasonal_performance_factor — Heating seasonal performance factor（HSPF は暖房期の熱出力と使った電力量の比。二次資料。掘り下げ hvac L2-10） 〔本文、2026-12-25〕
 
 ### 掘り下げ資料で足した出典（熱流体・設備の物理 L2-4・L2-5・L3-3、S226）

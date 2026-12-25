@@ -84,7 +84,7 @@ python3 -m unittest tests/test_hvac_pumpfan.py
 
 - [L1-4 ポンプ・ファンの特性曲線と運転点](l1-4-pump-fan-curve.md)、[L2-3 相似則・回転数制御・動力](l2-3-affinity-power.md)
 - Buildings のポンプの効率・動力の曲線（`per.etaHydMet` など）と、ファンの `FlowControlled_dp`: 読んでいません
-- 配管網の流量配分（L2-4）、圧力の基準（L3-3）: 準備中
+- [L2-4 配管網の流量配分](l2-4-pipe-network.md)、[L3-3 配管網と圧力の基準](l3-3-network-pressure.md)
 
 ## 出典
 
