@@ -1,6 +1,6 @@
 {
-  "git_base": "8e64ed34ad74258a1c64849f6209534b40aa488a",
-  "created_utc": "2026-12-25T21:01:08.948749+00:00",
+  "git_base": "8a52b2a8f69808fe157d67aa4190ea959d7cbe8d",
+  "created_utc": "2026-12-25T21:28:44.397219+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -494,8 +494,8 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 21238,
-      "sha256": "1d15f81023ba57d9b2b85eac9c5e76837041018d6ce8eb0aa191ec50fffc9e51"
+      "size": 21848,
+      "sha256": "8b89841a49251adf685670dfdf3b06a78da9349d7f81766212db5b13f81d0efd"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
@@ -8779,8 +8779,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 203538,
-      "sha256": "5bffd7310abdea4377be7a205a0df1c1ce5e79fd96bce43974620623d033bc93"
+      "size": 203937,
+      "sha256": "f9814474b24cef84f3408d8c939888e1addb61900f759abffe57ad7f63c751cd"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -9034,8 +9034,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 192859,
-      "sha256": "5b3e381ac271eef1054ee3cc05798d4483d7465fc82a28078d69f3c306b65048"
+      "size": 193700,
+      "sha256": "576308331dcc8d0c8b256d622ba2860c9bb64ad02757ad83d8111402d443b5d7"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -11459,8 +11459,18 @@
     },
     {
       "path": "doc/sessions/S249-language-arrays-first/\u89e3\u8aac\u66f8.md",
-      "size": 9460,
-      "sha256": "e0e6d5d93ac704eebe33ca84d7b455f750dba556d9bc6a37edc34f1aabfe7e9c"
+      "size": 9898,
+      "sha256": "3a20c7a32f8466c8d1c05555b886fcb7dae256026830d2d942be6f33587895b1"
+    },
+    {
+      "path": "doc/sessions/S252-language-ci-1272/slides.html",
+      "size": 2834,
+      "sha256": "7013b99a7f5bf1fa25c8e84a9842c113e46086ef1ed7e5317ba607b4ddd8ff28"
+    },
+    {
+      "path": "doc/sessions/S252-language-ci-1272/\u89e3\u8aac\u66f8.md",
+      "size": 3904,
+      "sha256": "4a0f4d6e65361702550b4988852782487f558b1e3d5967eda0259ef4b5c7a674"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -12123,9 +12133,14 @@
       "sha256": "8613d4f6e8d5a4a79723ae5002b757482c6c966fd8e5df6edc2a119b902f9b69"
     },
     {
+      "path": "doc/yomiyasu/2026-12-26-S252-language-ci-1272.md",
+      "size": 1122,
+      "sha256": "38a1c538b18729e237a04aafcff61714eaffeb1459abbbad8e32b9f177ade72b"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 40435,
-      "sha256": "c04cbea9d4f7fe391f5cfa3cd2f1a15bcebf28f2a13afe8170c98ffe8d2fb738"
+      "size": 40789,
+      "sha256": "de4d4d7ae50181e14da538bac3ae7ebe38a801b38bf7f793b5a1489462180601"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -13396,6 +13411,11 @@
       "path": "log/work/2026-12-26-s249-language-arrays-first.md",
       "size": 10340,
       "sha256": "ba04752bcf49b6bf18f413e8a7b3ecd3d9872d24c4a1576c6db208a379b679f8"
+    },
+    {
+      "path": "log/work/2026-12-26-s252-language-ci-1272.md",
+      "size": 5801,
+      "sha256": "d1cf4dd50943de9f8cc142f1d59369b83d14786c30025ea4464abaa9e99a49b3"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -15169,8 +15189,8 @@
     },
     {
       "path": "src/Python/language/omc_run.py",
-      "size": 7991,
-      "sha256": "b40a178590a91848d95c3ce569d63414f8d9e34744350ba30d3bbb94406fa258"
+      "size": 9097,
+      "sha256": "c5cf9908b4866445bbdd514327f252c4e9244fb95b8f9b4f2bdfaa91fed98b3a"
     },
     {
       "path": "src/Python/openfoam/coupling.py",
@@ -15674,8 +15694,8 @@
     },
     {
       "path": "src/marimo/_dd_language.py",
-      "size": 14308,
-      "sha256": "7f5f32c9bdfea09de93d311aa0e3db0e632a904c7f60c28d72150025d4c3789f"
+      "size": 15862,
+      "sha256": "76b14d7cbd9ae91ebd1469c3362f8b699b62eaff8134a5bc2358688dc8c3ca09"
     },
     {
       "path": "src/marimo/_dd_optimization.py",
@@ -16539,8 +16559,8 @@
     },
     {
       "path": "tests/test_marimo_dd_language.py",
-      "size": 22263,
-      "sha256": "b87e453f1c61b34f85378680bc1ac8fee6b932d08994edf11aba9c523b3d3367"
+      "size": 27345,
+      "sha256": "faedaf711a779472d07f2a27e7b0654749fe41b16ed92c7afb5aeabc2b5b9c52"
     },
     {
       "path": "tests/test_marimo_dd_optimization.py",
