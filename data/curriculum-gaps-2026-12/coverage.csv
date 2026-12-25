@@ -1,6 +1,6 @@
 id,分野,主題,状態,深さ,場所,錨の語,探した語,本文に無い語,候補,監査時の状態,計画
 L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;各要素,配列式;多次元配列;size(,B01,無,lang:L1-1;lang:L2-1
-L02,言語,for 方程式・for ループ（繰り返しの式）,無,,,,for 方程式;for ループ;繰り返し方程式,for 方程式;for ループ;繰り返し方程式,B01,無,lang:L1-1
+L02,言語,for 方程式・for ループ（繰り返しの式）,有,説明・実行（language L1-1。for 方程式の数え方と範囲。algorithm の for は式の数の突き合わせまで）,book/deep-dive/language/l1-1-arrays-for.md:17,for 方程式,for 方程式;for ループ;繰り返し方程式,,B01,無,lang:L1-1
 L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01,浅,lang:L2-2
 L04,言語,record（値の束・パラメータの束ね・データ用の record）,浅,名前だけ,book/chapters/03-language.md:22,この章では使わない,,,B01,浅,lang:L1-2
 L05,言語,enumeration（列挙型）と型 type の定義,無,,,,enumeration;列挙型;型の別名の定義,enumeration;列挙型;型の別名の定義,B01,無,lang:L1-2

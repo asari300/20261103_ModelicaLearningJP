@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Cell temperatures at 7200 s</title>
+<desc>Temperature of the cell centers of the omc runs with 4 and 8 cells at 7200 s, against the continuum solution of the heat equation, along the 0.2 m slab.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="294.80" x2="698" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="235.60" x2="698" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="176.40" x2="698" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="117.20" x2="698" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="80.31" y1="354" x2="80.31" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="80.31" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="234.15" y1="354" x2="234.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="234.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">50</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">100</text>
+<line x1="541.85" y1="354" x2="541.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="541.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">150</text>
+<line x1="695.69" y1="354" x2="695.69" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="695.69" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">200</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,65.14 109.15,79.39 128.38,93.56 147.62,107.61 166.85,121.48 186.08,135.13 205.31,148.51 224.54,161.59 243.77,174.33 263.00,186.69 282.23,198.64 301.46,210.17 320.69,221.24 339.92,231.84 359.15,241.97 378.38,251.61 397.62,260.76 416.85,269.44 436.08,277.64 455.31,285.38 474.54,292.68 493.77,299.55 513.00,306.03 532.23,312.13 551.46,317.90 570.69,323.35 589.92,328.54 609.15,333.49 628.38,338.25 647.62,342.86 666.85,347.36 686.08,351.79" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="157.23" cy="117.16" r="4" fill="#c1121f"/>
+<circle cx="311.08" cy="220.91" r="4" fill="#c1121f"/>
+<circle cx="464.92" cy="292.88" r="4" fill="#c1121f"/>
+<circle cx="618.77" cy="337.11" r="4" fill="#c1121f"/>
+<circle cx="118.77" cy="86.78" r="4" fill="#2a9d8f"/>
+<circle cx="195.69" cy="142.67" r="4" fill="#2a9d8f"/>
+<circle cx="272.62" cy="193.86" r="4" fill="#2a9d8f"/>
+<circle cx="349.54" cy="238.19" r="4" fill="#2a9d8f"/>
+<circle cx="426.46" cy="274.70" r="4" fill="#2a9d8f"/>
+<circle cx="503.38" cy="303.68" r="4" fill="#2a9d8f"/>
+<circle cx="580.31" cy="326.49" r="4" fill="#2a9d8f"/>
+<circle cx="657.23" cy="345.29" r="4" fill="#2a9d8f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">continuum</text>
+<line x1="175" y1="24" x2="193" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="199" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 4</text>
+<line x1="244" y1="24" x2="262" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="268" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 8</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">position (mm)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">temperature from the right surface (K)</text>
+</svg>

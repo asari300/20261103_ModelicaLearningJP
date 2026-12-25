@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S249 L1-1 配列と for 方程式 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S249 L1-1 配列と for 方程式">
+
+<section class="slide" id="S01">
+  <span class="tag">S249 · 2026-12-26 · 言語の資料</span>
+  <h1>L1-1「配列と for 方程式」と、共有の部品</h1>
+  <p class="lead">N 個のセルの壁を for 方程式で書き、式の数と誤差を、版に依らない厳密な答えと比べる</p>
+  <div class="big">書いたページ <b>1</b>（計画 28）、ノート <b>1</b> 本、CI で回る形</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>ページ L1-1: 式と変数の数（N と 2N + 1）、定常の直線、N 個の式の厳密解、連続の解析解との最大誤差（2 次）、壊した 5 例の診断</li>
+    <li>共有の部品 <code>_dd_language.py</code>: 正しいモデルも壊したモデルも同じ関数、診断は返り値</li>
+    <li>ノート <code>dd_language_arrays.py</code>: CI の 1.27.2（STRICT）でも回る omc のセル</li>
+    <li>演習 3 問、用語 4 件、台帳 L02 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>CI の照合</td><td>厳密に決まる量だけ。許容は Tolerance の 1000 倍</td><td>手元は 1.28.0-dev、CI は 1.27.2。記録の末尾の桁に頼らない</td></tr>
+    <tr><td>method</td><td><code>dassl</code> を明示、注釈を渡す</td><td>既定が版で違う（cvode と dassl）</td></tr>
+    <tr><td>壊したモデル</td><td>CI は「結果が出ない」だけ</td><td>診断の文面は版で違う。ログに出して後で集める</td></tr>
+    <tr><td>数え方</td><td>「準備中」が残る系列は途中</td><td>書いたページ 1 を完成に数えない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>道の形</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="モデルを omc で動かし、診断を返り値にして、厳密に決まる量と照合し、ノートの STRICT のセルで CI が実行する">
+    <rect class="svg-box-accent" x="20" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="95" y="102" text-anchor="middle">.mo と注釈</text>
+    <line class="svg-line" x1="170" y1="95" x2="210" y2="95"/>
+    <rect class="svg-box-accent" x="210" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="295" y="102" text-anchor="middle">run_language_model</text>
+    <line class="svg-line" x1="380" y1="95" x2="420" y2="95"/>
+    <rect class="svg-box-accent" x="420" y="60" width="150" height="70" rx="10"/>
+    <text class="svg-text-b" x="495" y="102" text-anchor="middle">厳密解と照合</text>
+    <line class="svg-line" x1="570" y1="95" x2="610" y2="95"/>
+    <rect class="svg-box" x="610" y="60" width="170" height="70" rx="10"/>
+    <text class="svg-text-b" x="695" y="102" text-anchor="middle">STRICT のセル（CI）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_arrays tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">67</span><span class="l">試験（うち主張の試験 33）</span></div>
+    <div class="kpi"><span class="n">1</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">79</span><span class="l">ノートの本数</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で STRICT の結果と <code>LANG-DIAG</code> の行を確かめる（親）</li>
+    <li>残りの arrays の 3 ページと diag・names が、同じ部品に乗る</li>
+    <li>落とし穴は解説書の 5 節（文面の版差、名指しされた変数、<code>(1:N) - 1</code>、N = 1、/tmp 満杯）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

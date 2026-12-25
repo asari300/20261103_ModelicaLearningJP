@@ -1,0 +1,14 @@
+model,N,equations,variables,predicted_equations,predicted_variables
+WallDirect,2,2,2,2,2
+WallDirect,4,4,4,4,4
+WallDirect,8,8,8,8,8
+WallDirect,16,16,16,16,16
+WallDirect,32,32,32,32,32
+WallFaceFlux,2,5,5,5,5
+WallFaceFlux,4,9,9,9,9
+WallFaceFlux,8,17,17,17,17
+WallFaceFlux,16,33,33,33,33
+WallFaceFlux,32,65,65,65,65
+WallSteady,8,8,8,8,8
+ArrayOps,5,12,12,12,12
+RangeProbe,5,5,5,5,5
