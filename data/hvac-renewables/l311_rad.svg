@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Radiator heat output against water flow rate</title>
+<desc>Heat output of the Buildings radiator in percent of 1000 W against the water flow rate over the nominal flow rate at 75 C supply and 20 C room: omc runs with 5 and 20 elements, the closed form for many elements and the straight line of proportionality. Halving the flow gives 88 percent.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="297.62" x2="698" y2="297.62" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="301.62" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="241.24" x2="698" y2="241.24" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="245.24" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="184.86" x2="698" y2="184.86" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="188.86" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="128.48" x2="698" y2="128.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="132.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">80</text>
+<line x1="78" y1="72.10" x2="698" y2="72.10" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="76.10" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="196.10" y1="354" x2="196.10" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="196.10" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="314.19" y1="354" x2="314.19" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="314.19" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="432.29" y1="354" x2="432.29" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="432.29" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="550.38" y1="354" x2="550.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="550.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="668.48" y1="354" x2="668.48" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="668.48" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,354.00 668.48,72.10" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="107.52,280.91 135.57,230.27 163.62,195.53 191.67,170.88 219.71,152.63 247.76,138.65 275.81,127.60 303.86,118.67 331.90,111.30 359.95,105.12 388.00,99.87 416.05,95.34 444.10,91.41 472.14,87.96 500.19,84.91 528.24,82.19 556.29,79.75 584.33,77.55 612.38,75.56 640.43,73.75 668.48,72.10" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="668.48" cy="72.10" r="4" fill="#2a9d8f"/>
+<circle cx="373.24" cy="106.98" r="4" fill="#2a9d8f"/>
+<circle cx="225.62" cy="157.34" r="4" fill="#2a9d8f"/>
+<circle cx="137.05" cy="234.86" r="4" fill="#2a9d8f"/>
+<circle cx="668.48" cy="72.10" r="4" fill="#8a5a44"/>
+<circle cx="373.24" cy="103.68" r="4" fill="#8a5a44"/>
+<circle cx="137.05" cy="229.90" r="4" fill="#8a5a44"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">proportional to flow</text>
+<line x1="252" y1="24" x2="270" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="276" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">many elements (closed form)</text>
+<line x1="475" y1="24" x2="493" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="499" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">omc, 5 elements</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">omc, 20 elements</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">flow rate / nominal</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heat output (% of nominal)</text>
+</svg>

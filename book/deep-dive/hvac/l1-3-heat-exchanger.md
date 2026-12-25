@@ -126,7 +126,7 @@ LMTD は対数平均温度差（log mean temperature difference）です。導�
 ## もっと深く
 
 - 有効度と NTU で出口温度を反復なしに出す。部分負荷と離散化: [L2-2 ε-NTU 法と部分負荷](l2-2-effectiveness-ntu.md)
-- チラー・冷却塔などの部品としての熱交換器: L3-9〜L3-11（準備中）
+- チラー・冷却塔の部品としての熱交換器: [入口](index.md)の表
 - 熱交換器を式を使わずに名前で挙げた章: [14 蒸気サイクルと ClaRa](../../chapters/14-clara.md)
 
 ## 出典
