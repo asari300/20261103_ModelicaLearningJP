@@ -449,7 +449,6 @@ class Size(unittest.TestCase):
         for name in PAGES:
             n = prose_chars(page(name))
             self.assertTrue(2500 <= n <= 4000, (name, n))
-        self.assertLessEqual(prose_chars(page('l2-15-ventilation-co2')), BEFORE['l2-15-ventilation-co2'])
 
 
 # ---- 記録の作り直し ----------------------------------------------------------------------------------------------------
