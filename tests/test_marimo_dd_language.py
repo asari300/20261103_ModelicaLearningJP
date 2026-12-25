@@ -163,6 +163,8 @@ class ExperimentAnnotationAndMethod(unittest.TestCase):
         self.assertEqual(lines[1], 'LANG-DIAG|BrokenMissingEq|Check of X failed with 1 error(s).')
         self.assertTrue(all(l.startswith('LANG-DIAG|BrokenMissingEq|') for l in lines))
         self.assertEqual(len(lines), 4)
+        self.assertFalse(any('Error:' in l for l in lines))           # ブラウザの検査が例外と数える形にしない
+        self.assertIn('LANG-DIAG|BrokenMissingEq|Error - too few', lines)
 
 
 def synthetic(n, perturb=0.0):

@@ -88,7 +88,8 @@ def say(run):
     print(f'LANG-DIAG|{label}|omc {run["omc"]}')
     for line in (run['check_text'] + '\n' + run['diag']).splitlines():
         if line.strip():
-            print(f'LANG-DIAG|{label}|{line.rstrip()}')
+            # 'Error:' は、手元のブラウザの検査（marimo_browser_check.py）がサーバーのログの例外として数える。診断の語は残し、コロンだけ外す
+            print(f'LANG-DIAG|{label}|{line.rstrip().replace("Error:", "Error -")}')
 
 
 # --- 3. 照合（何の量が、記録いくつ、今いくつ、許容いくつ） -----------------------------------------------------------------

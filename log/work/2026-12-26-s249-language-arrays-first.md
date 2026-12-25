@@ -33,6 +33,8 @@
 
 - 実行した（手元の omc 1.28.0-dev.beta.2。CI の 1.27.2 では未実行）: `refresh_language_arrays.py`（約 108 秒、rc 0）で記録を作り、ノートを `MODELICALEARNING_STRICT_OMC=1` で実行（約 70 秒、rc 0、`LANG-DIAG` 117 行）。`marimo check` は出力なし。
 - 記録の数字: 式の数は WallDirect が N、WallFaceFlux が 2N + 1（N = 2・4・8・16・32）。連続の解析解との最大誤差は N = 2・4・8・16・32 で 1.23e-1・2.86e-2・7.79e-3・1.91e-3・4.74e-4 K（次数 2.10・1.88・2.03・2.01）。解く誤差は 8.2e-11〜8.1e-10 K。定常の直線との最大誤差は 2.2e-16・1.7e-15・2.5e-14 K。2 通りの書き方の最大差は 2.4e-15 K。
+- 実ブラウザ（`marimo_browser_check.py`、借りた `.venv-browser`）: ノート 1 本、部品 4（セル数・時刻・壊したモデルの選択・omc のボタン）、すべて変化を確認、omc のボタンは約 78 秒で 70 件の量を照合して合わなかったのは 0 件、不具合 0。1 回目は `LANG-DIAG` の行の `Error:` をサーバーのログの例外と数えて 5 件が不具合になったため、行では `Error -` に替えて出すように直した（解説書 5 節）。
+- 手元で全ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh`、main の取り込み後、`marimo check` 含む）: rc 0。
 - 試験（手元、core）: `test_language_arrays` 33 件、`test_marimo_dd_language` 34 件（計 67 件。主張を 1 つずつ守る試験は 33 件）。代役の結果で STRICT の照合を動かし、正しい結果で通ること、許容を超えるずれ・式の数の誤り・定常のずれ・壊したモデルが結果を出す場合で落ちることを確かめた。
 - `test_deep_dive_shape`・`test_curriculum_gaps`・`test_references_status`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`: OK（main の取り込み後）。ページの字数（`prose_chars`）は 3992。
 - `check_docs.py`: 文書 1017 件・相対リンク 2220 件・切れ 0 件、スライド OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 63 モジュール・704 ファイル・差 0・エラー 0（最初は `TOPIC` などの規約の違反 3 件が出て、図を `data/language-arrays-fig/` に移して直した）。サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --ignore-scripts`、`npm run build`）: 223 ページ。
