@@ -38,10 +38,14 @@ VARIANTS = [
     ('ZfD003', 'ZeroFlowBld', 'deltaM = 0.03', 60, 500),
     ('ZfD001', 'ZeroFlowBld', 'deltaM = 0.01', 60, 500),
     ('ZfD0001', 'ZeroFlowBld', 'deltaM = 0.001', 60, 500),
+    ('MixTh3', 'MixingNearZero', '', 1, 500),
+    ('MixTh10', 'MixingNearZero', '', 1, 500),
+    ('MixTh7', 'MixingNearZero', '', 1, 500),
 ]
+FLAGS = {'MixTh3': '--flowThreshold=1e-3', 'MixTh10': '--flowThreshold=1e-10', 'MixTh7': '--flowThreshold=1e-7'}   # set just before the build of the class; built last
 PLAIN = [('BldSweep', 1, 500), ('BldSweepFromDp', 1, 500), ('OrificeClassic', 1, 500), ('OrificeEpsRe', 1, 500), ('FunctionProbe', 1, 500),
          ('ZeroFlowBld', 60, 500), ('ZeroFlowBldNoRev', 60, 500), ('ZeroFlowMsl', 60, 500), ('ZeroFlowMslNoRev', 60, 500),
-         ('BareBld', 60, 500), ('BareBldNoRev', 60, 500), ('FarFromNominal', 1, 500),
+         ('BareBld', 60, 500), ('BareBldNoRev', 60, 500), ('FarFromNominal', 1, 500), ('MixingNearZero', 1, 500),
          ('NominalAttribute1', 60, 200), ('NominalAttributeRight', 60, 200), ('NominalAttributeBig', 60, 200)]
 
 
@@ -130,6 +134,8 @@ def build_all(tmp):
         lines.append(f'loadString("model {new} = {NE}{base}({mods});"); getErrorString();')
     builds = [(NE + c, c, stop, n) for c, stop, n in PLAIN] + [(new, new, stop, n) for new, _, _, stop, n in VARIANTS]
     for cls, name, stop, n in builds:
+        if name in FLAGS:
+            lines.append(f'setCommandLineOptions("{FLAGS[name]}"); getErrorString();')
         lines.append(f'buildModel({cls}, stopTime={stop}, numberOfIntervals={n}, outputFormat="csv"); getErrorString();')
     mos = Path(tmp) / 'build.mos'
     mos.write_text('\n'.join(lines) + '\n', encoding='utf-8')
@@ -245,7 +251,14 @@ def main():
             rows.append({'m_flow': g(m), 'rc': rc, 'T_out': g(data[-1]['sen.T']) if data else '', 'first_message': msgs[0] if msgs else ''})
             messages += [f'FarFromNominal m_flow={m}: ' + a for a in msgs]
         write_csv('far_from_nominal.csv', ['m_flow', 'rc', 'T_out', 'first_message'], rows)
-        # 7. the attribute nominal
+        # 7. stream mixing near zero flow, omc flag --flowThreshold
+        rows = []
+        for label, cls in (('default', 'MixingNearZero'), ('th1e-7', 'MixTh7'), ('th1e-3', 'MixTh3'), ('th1e-10', 'MixTh10')):
+            _, data, log = run_exe(tmp, cls, [], f'mix_{label}')
+            for r in data[::THIN]:
+                rows.append({'label': label, 'time': g(r['time']), 'm_hot': g(r['mHot.y']), 'T': g(r['sen.T'])})
+        write_csv('mixing.csv', ['label', 'time', 'm_hot', 'T'], rows)
+        # 8. the attribute nominal
         cases = [('nominal=1', 'NominalAttribute1'), ('nominal=1e-3', 'NominalAttributeRight'), ('nominal=1e3', 'NominalAttributeBig')]
         settings = [('default', ['-tolerance=1e-6']), ('dassl', ['-s=dassl', '-tolerance=1e-6']), ('default_tol1e-9', ['-tolerance=1e-9'])]
         stat_rows = []

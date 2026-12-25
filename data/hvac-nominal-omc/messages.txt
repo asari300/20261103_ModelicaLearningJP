@@ -5,6 +5,10 @@ BldSweepFromDp: initialization finished successfully without homotopy method
 FarFromNominal m_flow=0.001: t=0.000000: ((noEvent(abs(hea.Q_flow) < 836800.0 * max(0.001 * hea.vol.steBal.m_flow_small, abs(src.m_flow)))), hea.Q_flow=1000, hea.vol.steBal.m_flow_small=0.0001, src.m_flow=0.001) --> "In FarFromNominal.hea.vol.steBal: The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K. This may indicate that energy is not conserved for small
 FarFromNominal: initialization finished successfully without homotopy method
 FunctionProbe: initialization finished successfully without homotopy method
+MixTh10: initialization finished successfully without homotopy method
+MixTh3: initialization finished successfully without homotopy method
+MixTh7: initialization finished successfully without homotopy method
+MixingNearZero: initialization finished successfully without homotopy method
 NominalAttribute1: initialization finished successfully without homotopy method
 NominalAttributeBig: initialization finished successfully without homotopy method
 NominalAttributeRight: initialization finished successfully without homotopy method

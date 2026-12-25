@@ -162,6 +162,29 @@ package NominalExperiments "Nominal values and the regularization of zero flow (
     extends BareBld(rev = false);
   end BareBldNoRev;
 
+  model MixingNearZero "Two inflows (80 degC and 20 degC, flow ratio 2:1) shrink together, 1 kg/s * 10^(-8*time); the exact mixture is 60 degC; a sensor reads inStream of the connection set"
+    package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+    parameter Real tHot = 353.15;
+    parameter Real tCold = 293.15;
+    parameter Real ratio = 0.5 "Cold flow / hot flow";
+    inner Modelica.Fluid.System system(p_ambient = 300000);
+    Modelica.Blocks.Sources.RealExpression mHot(y = 10^(-8*time));
+    Modelica.Blocks.Sources.RealExpression mCold(y = ratio*10^(-8*time));
+    Modelica.Fluid.Sources.MassFlowSource_T srcHot(redeclare package Medium = Medium, use_m_flow_in = true, nPorts = 1, T = tHot);
+    Modelica.Fluid.Sources.MassFlowSource_T srcCold(redeclare package Medium = Medium, use_m_flow_in = true, nPorts = 1, T = tCold);
+    Modelica.Fluid.Sources.Boundary_pT sink(redeclare package Medium = Medium, p = system.p_ambient, nPorts = 1, T = 293.15);
+    Modelica.Fluid.Fittings.TeeJunctionIdeal junction(redeclare package Medium = Medium);
+    Modelica.Fluid.Sensors.Temperature sen(redeclare package Medium = Medium);
+  equation
+    connect(mHot.y, srcHot.m_flow_in);
+    connect(mCold.y, srcCold.m_flow_in);
+    connect(srcHot.ports[1], junction.port_1);
+    connect(srcCold.ports[1], junction.port_2);
+    connect(junction.port_3, sink.ports[1]);
+    connect(sen.port, junction.port_3);
+    annotation(experiment(StartTime = 0, StopTime = 1));
+  end MixingNearZero;
+
   model FarFromNominal "Buildings HeaterCooler_u (1000 W at m_flow_nominal = 1 kg/s) with an actual flow far below the nominal one"
     package Medium = Buildings.Media.Water;
     parameter Real mFlow = 0.001 "Actual mass flow rate (kg/s)";
