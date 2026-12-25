@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S241 hvac の掘り下げ資料の marimo ノート 7 本 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S241 hvac の掘り下げ資料の marimo ノート 7 本">
+
+<section class="slide" id="S01">
+  <span class="tag">S241 · 2026-12-26 · hvac</span>
+  <h1>hvac の掘り下げ資料に marimo ノート 7 本</h1>
+  <p class="lead">湿り空気・熱交換器・ポンプとファン・壁体・冷凍サイクル・換気・日射の 7 つの持ち分を、値を動かして確かめるノートにした。</p>
+  <div class="big">ページの CSV の <b>1091 個の値</b>を、ノートの計算で全部再現した。実ブラウザで 63 個の部品が動き、不具合は最後に <b>0 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>ソルバー・最適化のノートと同じ型で、hvac の 7 つの持ち分のノートと共有の部品 <code>_dd_hvac.py</code> を書く</li>
+    <li>ノートに算法を書かない。<code>src/Python/hvac/</code> の関数を呼び、ページの CSV と照合する</li>
+    <li>試験 <code>tests/test_marimo_dd_hvac.py</code>、README の節、索引の表、ノートの本数（62 本から 69 本）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>omc</td><td>7 本とも <code>no-mo</code>。動かさない</td><td>ページの対象は標準ライブラリだけの Python の式。冷凍サイクルの R134a の表は記録を読むだけ</td></tr>
+    <tr><td>本数の字</td><td>ノートの文に数字を直に書かず、計算した値を埋める</td><td>数字の照合の試験が、ページ・CSV にある数字だけを許すため</td></tr>
+    <tr><td>換気の風</td><td>ノートに風を入れない</td><td><code>vent.py</code> に関数が無い</td></tr>
+    <tr><td>壁の時定数</td><td>熱容量と、周期ごとの減衰率・遅れで見せる</td><td><code>envelope.py</code> に時定数を返す関数が無い</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>ノートと部品の関係</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="ノートから部品、hvac の関数、ページの CSV への流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">ノート 7 本</text>
+    <line class="svg-line" x1="190" y1="130" x2="270" y2="130"/>
+    <rect class="svg-box" x="270" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="355" y="136" text-anchor="middle">_dd_hvac.py</text>
+    <line class="svg-line" x1="440" y1="130" x2="520" y2="130"/>
+    <rect class="svg-box" x="520" y="90" width="130" height="80" rx="10"/>
+    <text class="svg-text-b" x="585" y="136" text-anchor="middle">hvac の関数</text>
+    <line class="svg-line" x1="650" y1="130" x2="680" y2="130"/>
+    <rect class="svg-box" x="680" y="90" width="100" height="80" rx="10"/>
+    <text class="svg-text-b" x="730" y="136" text-anchor="middle">CSV</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests.test_marimo_dd_hvac
+.venv-marimo/bin/marimo check src/marimo/dd_hvac_*.py
+.venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_hvac_solar.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">7</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">1091</span><span class="l">照合した値</span></div>
+    <div class="kpi"><span class="n">63</span><span class="l">ブラウザで動かした部品</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">不具合（最後）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>ノートにしていない持ち分（ヒートポンプ・配管網・熱負荷・快適・蓄熱槽・公称値・気象と空調機・熱源プラント・地中熱ほか）</li>
+    <li>ブラウザの確認で見つかった型の注意: 既定の値で出力が動かない部品は、既定を変える</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

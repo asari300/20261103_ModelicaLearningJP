@@ -1,0 +1,51 @@
+# S241 `marimo-hvac-deep-dive`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-26 |
+| ブランチ | `feature/s241-marimo-hvac-deep-dive` |
+| worktree | `.git-worktree/s241-marimo-hvac-deep-dive` |
+| Phase | hvac 掘り下げ資料 |
+| セッション文書 | `doc/sessions/S241-marimo-hvac-deep-dive/` |
+| セッション記録 | 親が `log/sessions/` にコピーする |
+
+## 依頼
+
+hvac の掘り下げ資料に、ソルバー・最適化のノートと同じ型の marimo ノートを足す。共有の部品 1 本、ノート 7 本（湿り空気・熱交換器・ポンプとファン・壁体・冷凍サイクル・換気・日射）、試験、README の節、`book/deep-dive/hvac/index.md` の表、ノートの本数を数える試験と文書の更新。ページ・関数・データは読むだけで、誤りを見つけても直さず報告する。
+
+## 決めたこと
+
+- ノートは `def _` のセルだけにして、計算は `src/marimo/_dd_hvac.py` の部品が `src/Python/hvac/` の関数を呼んで行う。ページの CSV との照合は部品の `compare_*`（27 関数）に置き、ノートの最後のセルと試験の両方から呼ぶ。
+- 7 本とも `# no-mo:`（omc は動かさない）。冷凍サイクルは、ページが記録した R134a の表（`data/hvac-refcycle-omc/cases.csv`）を読むだけで、その表にある温度・過熱度・効率から選ぶ形にした（既定のまま進めた判断）。
+- 文の数字は計算した値を f 文字列で埋め、CSV の行数のような数字は書かない（数字の照合の試験が許すのはページ・CSV・コードの定数にある数字）。
+- 換気の風、壁の時定数は、対応する関数が無いのでノートに置かない（既定のまま進めた判断）。
+
+## やったこと
+
+- `src/marimo/_dd_hvac.py`（部品）、`src/marimo/dd_hvac_{psychro,hx,pumpfan,envelope,refcycle,vent,solar}.py`（ノート 7 本）。
+- `tests/test_marimo_dd_hvac.py`（14 件）を足し、`tests/validation_groups.json` の core の群に `test_marimo_dd_solver.py` と並べて登録した。
+- `tests/test_marimo_prose_numbers.py`（62→69 本、26→33、部品 4→5）、`tests/test_entry_docs_counts.py`（`dd_hvac` の数と README の正規表現）、`tests/test_fix_propagation_notebooks.py`（69 本）を直した。
+- `src/marimo/README.md`（節の追加、数の更新、検査の表）、`book/deep-dive/hvac/index.md`（ノートの表）、`README.md`・`HANDOFF.md`・`FILES.md`・`doc/reports/STATUS.md`・`doc/plan/rebuild.md`・`book/index.md`・`book/appendix/notebooks/{index,marimo}.md` の本数（62→69、26→33）。
+- yomiyasu で地の文と README の節を推敲した（`doc/yomiyasu/2026-12-26-S241-marimo-hvac-deep-dive.md`、9 か所）。
+
+## 検証
+
+数字で書く。すべて手元で実行した（omc・FMPy・ネットワークは使っていない）。
+
+- `tests/test_marimo_dd_hvac.py` 14 件、`tests/test_marimo_prose_numbers.py` 6 件、`tests/test_entry_docs_counts.py`・`tests/test_deep_dive_shape.py`・`tests/test_fix_propagation_notebooks.py`・`tests/test_marimo_notebooks.py` を合わせて 66 件が通った（`main` を取り込んだあとに再実行した試験は 52 件）。
+- 照合した値: 27 関数で 1091 個、不一致 0（psychro 168、hx 189、pumpfan 118、envelope 122、refcycle 175、vent 61、solar 258）。
+- `marimo check`（`dd_hvac_*.py` 7 本）終了コード 0、7 本のスクリプトとしての実行は例外なし、`.venv-marimo/bin/python -m unittest tests.marimo_strict` 7 件が通った。
+- ブラウザ（Chromium、`scripts/marimo_browser_check.py`、1 本ずつ・1 つのブラウザ）: 部品 9・12・10・8・5・9・10（合計 63）が動き、不具合 0（最後の実行）。最初の実行で日射のノートの 2 件（庇の高さと窓の高さのスライダーが出力を動かさない）が見つかり、既定の日を夏至から春分に変えて直した。終わりに、自分の PID の marimo・ブラウザは残っていない。
+- `check_docs.py`: 【締めで記入】
+- `validate_repository.py`: 【締めで記入】
+- サイトの検査（`book/deep-dive/hvac/index.md` を変えたため）: 【締めで記入】
+- セッション記録の `--check`: 親が行う
+- ステージした差分の漏洩検査: コミットごとに `git diff --cached | grep -n '/home/'` が 0 件（試験の文字列 `/home/` を除く）。`main` との差分の全体でも、絶対パス・ログイン名は 0 件。作者のメールは noreply だけ。
+- CI の run ID: 【親が記入】
+
+## 残したこと
+
+- ノートにしていない持ち分: 配管網と弁、公称値、気象ファイルと空調機、熱源プラント、ヒートポンプ、熱負荷、快適、蓄熱槽、地中熱・太陽熱・端末・電気。
+- ページ・関数・データの誤りは見つけなかった（直していない）。
+- 冷凍サイクルのノートは、omc の表の条件しか選べない。物性の式が `src/Python/hvac/` に無いため。
+- 手元の omc は動かしていない（`.mo` の節は 7 本とも `# no-mo:`）。
