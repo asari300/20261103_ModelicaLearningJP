@@ -16,8 +16,8 @@ L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=
 L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,
 L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02,無,
 L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,説明と実行（06 章）,book/chapters/06-design.md:31,constrainedby,,,-,有,
-L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,浅,一定物性の水 1 種だけ,book/chapters/09-fluid-media.md:47,ConstantPropertyLiquidWater,,,B04,浅,L3-1
-L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,有,説明・実行（hvac L3-2。MSL のポンプと Buildings の SpeedControlled_y。弁・容器は範囲外）,book/deep-dive/hvac/l3-2-fluid-movers.md:22,Machines,,,A03,浅,L3-2
+L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,有,説明・実行（hvac L3-1）,book/deep-dive/hvac/l3-1-moistair-media.md:13,MoistAir,,,B04,浅,L3-1
+L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,浅,StaticPipe と境界だけ,book/chapters/09-fluid-media.md:51,StaticPipe,,,A03,浅,L3-2;L3-3
 L20,言語,CombiTimeTable・CSV と外部データの読み込み,無,,,,CombiTimeTable;CombiTable;readRealMatrix;ExternData,CombiTimeTable;CombiTable;readRealMatrix,B09,無,
 L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-,浅,
 L22,言語,未知数と方程式の数え方（checkModel・釣り合った model）,有,説明・実行・演習（03 章）,book/chapters/03-language.md:93,checkModel,,,-,有,
@@ -32,11 +32,11 @@ L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側
 L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-,有,
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,
-P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,無,,,,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,湿り空気;絶対湿度;相対湿度,A01,無,L1-1;L2-1
-P02,物理,顕熱と潜熱・除湿・加湿・結露,浅,「顕熱」を 1 語,book/chapters/36-integrated-hvac.md:13,顕熱,潜熱;除湿;加湿;結露,潜熱;除湿;加湿,A01,浅,L1-2
-P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,浅,「熱交換器」を名前で,book/chapters/14-clara.md:7,熱交換器,LMTD;対数平均温度差;有効度;heat exchanger,LMTD;対数平均温度差;有効度,A02,浅,L1-3;L2-2
+P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
+P02,物理,顕熱と潜熱・除湿・加湿・結露,有,説明・実行（hvac L1-2）,book/deep-dive/hvac/l1-2-air-processes.md:15,潜熱,潜熱;除湿;加湿;結露,,A01,浅,L1-2
+P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,有,説明・実行（hvac L1-3 ほか）,book/deep-dive/hvac/l1-3-heat-exchanger.md:1,対数平均温度差,LMTD;対数平均温度差;有効度;heat exchanger,,A02,浅,L1-3;L2-2
 P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,浅,「空調機」を名前で,book/chapters/11-buildings.md:13,空調機,AHU;全熱交換;外気導入;VAV,全熱交換;外気導入;VAV,A15,浅,L3-7
-P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,有,説明・実行（hvac L1-4・L2-3。合成の曲線）,book/deep-dive/hvac/l1-4-pump-fan-curve.md:30,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,,A03,浅,L1-4;L2-3;L3-2
+P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,有,説明・実行（hvac L1-4・L2-3・L3-2。合成の曲線）,book/deep-dive/hvac/l1-4-pump-fan-curve.md:30,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,,A03,浅,L1-4;L2-3;L3-2
 P06,物理,配管網の流量配分・分岐・バランス・差圧制御,無,,,,管網;Hardy Cross;流量配分;バランシング;差圧,管網;Hardy Cross;流量配分,A04,無,L2-4
 P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,無,,,,等比率;弁権限;制御弁;電動弁;イコールパーセント,等比率;弁権限;制御弁,A04,無,L2-5
 P08,物理,管の摩擦と圧力損失（Reynolds・Darcy・Colebrook・Haaland）,有,説明・実行・演習（09 章）,book/chapters/09-fluid-media.md:15,Colebrook,,,-,有,
@@ -59,8 +59,8 @@ P24,物理,端末（放熱器・ファンコイル・床暖房・放射パネル
 P25,物理,太陽光発電・蓄電池・電力系統（Buildings.Electrical）,浅,カタログの欄の名前だけ,book/chapters/16-library-comparison.md:72,蓄電池,太陽光発電;電力系統;系統連系,太陽光発電;電力系統;系統連系,A16,浅,L3-11
 P26,物理,水・空気の物性の温度依存・自然対流・熱膨張,浅,「温度依存の物性は表さない」と書くだけ,book/chapters/09-fluid-media.md:47,温度依存,熱膨張;自然循環;密度の温度;粘度,熱膨張;自然循環;密度の温度,A04,浅,L3-3
 P27,物理,圧力の基準・膨張タンク・閉鎖系の圧力の決まり方,無,,,,膨張タンク;ExpansionVessel;開放系;閉鎖系;基準圧,膨張タンク;ExpansionVessel;開放系,A04,無,L3-3
-P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,有,説明・実行（hvac L2-3。軸動力と定常の動力比。年間の積算は範囲外）,book/deep-dive/hvac/l2-3-affinity-power.md:16,P = ρgHV/η,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,,A03,浅,L2-3
-P29,物理,ダクト・風量・静圧（空気側の配管網）,有,説明・実行（hvac L1-4・L2-3。ファンの全圧・静圧と密度。ダクト網の設計は範囲外）,book/deep-dive/hvac/l1-4-pump-fan-curve.md:52,全圧,ダクト;風量;静圧;全圧;送風機,,A03,無,L1-4;L2-3
+P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,浅,暖房の電力量を 1 日分だけ,book/chapters/10-building-thermal.md:47,電力量,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,ポンプ動力;消費電力;一次エネルギー,A03,浅,L2-3;L2-10
+P29,物理,ダクト・風量・静圧（空気側の配管網）,無,,,,ダクト;風量;静圧;全圧;送風機,ダクト;風量;静圧,A03,無,L1-4;L2-3;L2-4
 P30,物理,RC 回路・ばね質点・集中熱容量（一室の熱）,有,説明・実行・演習（08・10 章）,book/chapters/10-building-thermal.md:6,時定数,,,-,有,
 P31,物理,蒸気サイクル（ランキン）の収支,有,説明・実行・演習（14 章）,book/chapters/14-clara.md:28,w_t,,,-,有,
 P32,物理,ヒートポンプの COP（カルノー・固定・システム COP）,有,説明・実行・演習（15 章）,book/chapters/15-vclib.md:6,カルノー,,,-,有,

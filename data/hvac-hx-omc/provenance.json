@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-25",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "buildings": "12.1.2",
+  "modelica": "4.1.0",
+  "model": "src/Modelica/hvac-experiments/hx/HxPartLoad.mo (HxPartLoad.Hx)",
+  "command": ".venv/bin/python src/Modelica/hvac-experiments/hx/refresh_hvac_hx.py",
+  "settings": "stopTime=900, numberOfIntervals=18, tolerance=1e-6, default solver, one omc process",
+  "rows": 19,
+  "not_run_in": "omc 1.27.2 (the CI version)",
+  "where": "local machine, not CI"
+}

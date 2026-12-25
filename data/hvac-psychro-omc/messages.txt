@@ -1,0 +1,104 @@
+true
+""
+true
+""
+"/tmp/psychro-omc-exa6ihd2"
+OMC_VERSION v1.28.0-dev.beta.2+cmake
+
+MSL_VERSION 4.1.0
+
+--- SweepT
+
+record SimulationResult
+    resultFile = "/tmp/psychro-omc-exa6ihd2/SweepT_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 60.0, numberOfIntervals = 60, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'SweepT', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.801734194,
+    timeBackend = 0.019148496,
+    timeSimCode = 0.013283381,
+    timeTemplates = 0.042693018,
+    timeCompile = 1.62499306,
+    timeSimulation = 0.013638638000000002,
+    timeTotal = 2.515682411
+end SimulationResult;
+/tmp/psychro-omc-exa6ihd2/SweepT_res.csv
+
+
+--- SweepPhi
+
+record SimulationResult
+    resultFile = "/tmp/psychro-omc-exa6ihd2/SweepPhi_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 19.0, numberOfIntervals = 19, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'SweepPhi', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.633192698,
+    timeBackend = 0.0060483180000000004,
+    timeSimCode = 0.006081208,
+    timeTemplates = 0.021375459000000003,
+    timeCompile = 1.400951574,
+    timeSimulation = 0.014461382,
+    timeTotal = 2.082276093
+end SimulationResult;
+/tmp/psychro-omc-exa6ihd2/SweepPhi_res.csv
+
+
+--- SweepP
+
+record SimulationResult
+    resultFile = "/tmp/psychro-omc-exa6ihd2/SweepP_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 25.0, numberOfIntervals = 25, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'SweepP', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.35602367700000004,
+    timeBackend = 0.00428395,
+    timeSimCode = 0.003389359,
+    timeTemplates = 0.016245897000000002,
+    timeCompile = 1.413037246,
+    timeSimulation = 0.017489675,
+    timeTotal = 1.810583069
+end SimulationResult;
+/tmp/psychro-omc-exa6ihd2/SweepP_res.csv
+
+
+--- BasePoint
+
+record SimulationResult
+    resultFile = "/tmp/psychro-omc-exa6ihd2/BasePoint_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'BasePoint', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.5734110490000001,
+    timeBackend = 0.013379439000000002,
+    timeSimCode = 0.010860703000000001,
+    timeTemplates = 0.023322813,
+    timeCompile = 1.650888316,
+    timeSimulation = 0.017495865000000003,
+    timeTotal = 2.289533457
+end SimulationResult;
+/tmp/psychro-omc-exa6ihd2/BasePoint_res.csv
+
+
+--- WrongX
+
+record SimulationResult
+    resultFile = "/tmp/psychro-omc-exa6ihd2/WrongX_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-6, method = 'auto', fileNamePrefix = 'WrongX', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.414823653,
+    timeBackend = 0.004677599,
+    timeSimCode = 0.001753867,
+    timeTemplates = 0.011676031,
+    timeCompile = 1.572375362,
+    timeSimulation = 0.017309465,
+    timeTotal = 2.022761142
+end SimulationResult;
+/tmp/psychro-omc-exa6ihd2/WrongX_res.csv
+
+

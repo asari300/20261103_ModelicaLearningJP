@@ -1,0 +1,15 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-25",
+  "command": ".venv/bin/python src/Modelica/hvac-experiments/psychro/refresh_psychro_omc.py",
+  "models": {
+    "SweepT": "PsychroProbe.SweepT",
+    "SweepPhi": "PsychroProbe.SweepPhi",
+    "SweepP": "PsychroProbe.SweepP",
+    "BasePoint": "PsychroProbe.BasePoint",
+    "WrongX": "PsychroProbe.WrongX"
+  },
+  "ci_version_not_run": "1.27.2 (not run)",
+  "note": "local run, not CI"
+}

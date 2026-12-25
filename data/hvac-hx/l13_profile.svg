@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Temperature along the exchanger, counter and parallel flow</title>
+<desc>Hot and cold water temperature against the position along the heat transfer area for counter flow (solid) and parallel flow (dashed), same UA and inlets.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.04" x2="698" y2="343.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="297.36" x2="698" y2="297.36" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="301.36" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="251.68" x2="698" y2="251.68" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="255.68" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="160.32" x2="698" y2="160.32" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="164.32" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="114.64" x2="698" y2="114.64" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="118.64" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">70</text>
+<line x1="78" y1="68.96" x2="698" y2="68.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="72.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">80</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 104.83,71.96 119.73,74.98 134.63,78.03 149.54,81.10 164.44,84.19 179.35,87.30 194.25,90.44 209.15,93.60 224.06,96.78 238.96,99.99 253.87,103.22 268.77,106.48 283.67,109.76 298.58,113.06 313.48,116.39 328.38,119.75 343.29,123.13 358.19,126.54 373.10,129.97 388.00,133.43 402.90,136.91 417.81,140.42 432.71,143.95 447.62,147.51 462.52,151.10 477.42,154.72 492.33,158.36 507.23,162.03 522.13,165.73 537.04,169.46 551.94,173.21 566.85,176.99 581.75,180.80 596.65,184.64 611.56,188.51 626.46,192.40 641.37,196.33 656.27,200.28 671.17,204.27 686.08,208.28" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,168.89 104.83,172.64 119.73,176.41 134.63,180.22 149.54,184.05 164.44,187.92 179.35,191.81 194.25,195.73 209.15,199.68 224.06,203.66 238.96,207.67 253.87,211.71 268.77,215.78 283.67,219.88 298.58,224.01 313.48,228.18 328.38,232.37 343.29,236.60 358.19,240.85 373.10,245.14 388.00,249.46 402.90,253.82 417.81,258.20 432.71,262.62 447.62,267.08 462.52,271.56 477.42,276.08 492.33,280.64 507.23,285.22 522.13,289.85 537.04,294.50 551.94,299.19 566.85,303.92 581.75,308.68 596.65,313.48 611.56,318.32 626.46,323.19 641.37,328.09 656.27,333.04 671.17,338.02 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,68.96 104.83,76.89 119.73,84.30 134.63,91.23 149.54,97.71 164.44,103.76 179.35,109.42 194.25,114.72 209.15,119.67 224.06,124.29 238.96,128.62 253.87,132.66 268.77,136.45 283.67,139.98 298.58,143.29 313.48,146.38 328.38,149.26 343.29,151.97 358.19,154.49 373.10,156.85 388.00,159.06 402.90,161.12 417.81,163.05 432.71,164.86 447.62,166.54 462.52,168.12 477.42,169.59 492.33,170.97 507.23,172.26 522.13,173.46 537.04,174.59 551.94,175.64 566.85,176.63 581.75,177.55 596.65,178.41 611.56,179.21 626.46,179.97 641.37,180.67 656.27,181.33 671.17,181.94 686.08,182.52" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,343.04 104.83,333.13 119.73,323.87 134.63,315.21 149.54,307.11 164.44,299.54 179.35,292.46 194.25,285.84 209.15,279.66 224.06,273.87 238.96,268.47 253.87,263.41 268.77,258.68 283.67,254.27 298.58,250.13 313.48,246.27 328.38,242.66 343.29,239.28 358.19,236.13 373.10,233.18 388.00,230.42 402.90,227.84 417.81,225.43 432.71,223.17 447.62,221.06 462.52,219.09 477.42,217.25 492.33,215.53 507.23,213.92 522.13,212.41 537.04,211.00 551.94,209.69 566.85,208.45 581.75,207.30 596.65,206.23 611.56,205.22 626.46,204.28 641.37,203.40 656.27,202.58 671.17,201.81 686.08,201.10" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">counter: hot</text>
+<line x1="196" y1="24" x2="214" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="220" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">counter: cold</text>
+<line x1="321" y1="24" x2="339" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="345" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">parallel: hot</text>
+<line x1="446" y1="24" x2="464" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="470" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">parallel: cold</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">position along the area (0 = hot inlet)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">temperature (C)</text>
+</svg>

@@ -6,7 +6,7 @@
 - `package.mo` が引く MSL のクラスを数え、どのコネクタでつながるかを読める。
 - `uses` で要求した版と、処理系が読み込んだ版を区別して書ける。
 
-前提は [03](03-language.md)（宣言）と [04](04-acausal.md)（接続）です。時間は 45 分。次は [08](08-basic-models.md) です。
+前提は [03](03-language.md)（宣言）と [04](04-acausal.md)（接続）です。時間は 45 分。
 
 ## 原理: 最上位のパッケージ
 
@@ -114,7 +114,7 @@ flowchart LR
   Me[Media 1] -->|Medium| FC
 ```
 
-左が領域、数字が引くクラス数、右が部品をつなぐ model、矢印の上の語がコネクタの型です。
+左が領域、数字が引くクラス数、右が model、矢印の上がコネクタの型です。
 
 ## 実行
 
@@ -153,7 +153,7 @@ python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl
 
 ## まとめと次の章
 
-- MSL は 17 のパッケージで、この教材は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。
+- この教材の `package.mo` は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。
 - 部品は領域のコネクタでつながり、端子は `extends` の先に書いてあります。
 - この教材は MSL 4.1.0 を要求し、4.1.0 が読み込まれます。版は処理系の出力で確かめます。
 
@@ -162,7 +162,7 @@ python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl
 ## 制約と出典
 
 - 確認日: 2026-12-02 UTC（[55][56] の本文の取得と数値例 3 の実行は 2026-12-03）。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。
-- 範囲: 数えるのは `package.mo` の名前の字面で、`extends` の先と `import` は数えません。`ThermalPlant.mo` と `Decay.mo` は MSL を引きません。
+- 範囲: 数えるのは `package.mo` の名前の字面で、`extends` の先と `import` は数えません。`ThermalPlant.mo` と `Decay.mo` は MSL を引かず、掘り下げ資料の実験のモデル（`hvac-experiments/`）は数えません。
 - 【未確認】: 実行しなかった `Examples` の中身。
 - 配布元のファイルは全文を取得し、必要な宣言を読みました。[10] は他章では要旨で、この章は全文です。端子の表で番号の無い行と数値例 3 の 3 つは、手元の MSL 4.1.0 の `.mo` の宣言を読みました（URL の出典は未登録）。
 
