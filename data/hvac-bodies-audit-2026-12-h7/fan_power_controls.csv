@@ -1,0 +1,5 @@
+motor_efficiency_method,run,speed,P_electric_W,V_m3_s,dp_Pa,m_flow_kg_s
+GenericCurve,PI holds 100 Pa,0.73234,93.5905,0.25049,132.6266,0.30058
+GenericCurve,speed 1 (set point out of reach),1.00000,198.9607,0.34222,247.2881,0.41066
+NotProvided,PI holds 100 Pa,0.73234,78.1261,0.25049,132.6266,0.30058
+NotProvided,speed 1 (set point out of reach),1.00000,198.9607,0.34222,247.2881,0.41066

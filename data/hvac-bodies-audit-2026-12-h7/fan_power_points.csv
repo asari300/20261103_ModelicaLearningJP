@@ -1,0 +1,4 @@
+point,speed,V_m3_s,dp_Pa,hydraulic_W,electric_W,hydraulic_over_electric
+"both dampers open, speed 1",1.0,0.5,230.0,115.0,235.002,0.4894
+"damper 2 at 0.1, speed 1",1.0,0.34222,247.288,84.626,198.961,0.4253
+"damper 2 at 0.1, PI holds 100 Pa",0.73234,0.25049,132.627,33.221,93.59,0.355

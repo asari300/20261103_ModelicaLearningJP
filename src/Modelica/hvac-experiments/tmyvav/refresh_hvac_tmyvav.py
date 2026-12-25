@@ -362,7 +362,7 @@ def main():
         clog = done.stdout + done.stderr
         rss = re.search(r'MAXRSS_KB=(\d+)', clog)
         m_ok = re.search(r'Check of ([\w.]+) completed successfully with (\d+) warning\(s\)\.\s+The model is globally balanced with (\d+) equation\(s\) and variable\(s\)\.\s+(\d+) of these are trivial', clog)
-        warn_files = sorted(set(re.findall(r'\[[^\]\n]*?/((?:ThermalZones|Fluid|Examples)[A-Za-z/]*?\w+\.mo):\d+', clog)))
+        warn_files = sorted(set(re.findall(r'\[[^\]\n]*?/((?:ThermalZones|HeatTransfer|Fluid|Examples)[A-Za-z/]*?\w+\.mo):\d+', clog)))
         write_csv('vavreheat.csv', ['quantity', 'value'], [
             {'quantity': 'class', 'value': m_ok.group(1) if m_ok else 'ASHRAE2006'},
             {'quantity': 'result', 'value': 'completed successfully' if m_ok else 'not completed: ' + clean(clog[-300:]).replace('\n', ' ')},

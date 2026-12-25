@@ -25,7 +25,7 @@ CHAPTERS = (
     'book/deep-dive/hvac/l3-7-ahu-vav-assembly.md',
 )
 OMC = ROOT / 'data/hvac-tmyvav-omc'
-DAY = 171           # 20 June, the sample day drawn
+DAY = 171           # 21 June (zero-based day 171, cloud factor 0.48), the sample day drawn
 SAMPLE_DAYS = (79, 171, 354)
 
 
@@ -141,8 +141,8 @@ def l3_6(out, v):
     series = [{'name': 'underlying model (truth)', 'x': hrs, 'y': tr}, {'name': 'ReaderTMY3 (30 min shift)', 'x': hrs, 'y': rd},
               {'name': 'same table without the shift', 'x': hrs, 'y': un}]
     svgplot.line_chart(out / 'reader_shift.svg', series,
-                       title='Global horizontal irradiance on a clear synthetic day, three readings of one hourly table',
-                       desc='Irradiance in W per square metre against the clock hour of 20 June for the synthetic year. The underlying model peaks near hour 12; ReaderTMY3 follows it closely because it reads the hourly mean 30 minutes ahead; the same table read without the shift is late by about half an hour.',
+                       title='Global horizontal irradiance on 21 June of the synthetic year (cloud factor 0.48), three readings of one hourly table',
+                       desc='Irradiance in W per square metre against the clock hour of 21 June (a day with a constant cloud factor of 0.48, not a clear day) for the synthetic year. The underlying model peaks near hour 12; ReaderTMY3 follows it closely because it reads the hourly mean 30 minutes ahead; the same table read without the shift is late by about half an hour.',
                        x_label='clock hour of the day', y_label='global horizontal irradiance (W/m2)')
     rows_alt = []
     series = []
