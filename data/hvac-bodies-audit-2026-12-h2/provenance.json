@@ -1,0 +1,10 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-25",
+  "source": "Probe2.mo (models Probe2.SweepTe and Probe2.SweepTc, simulate with outputFormat csv)",
+  "what": "Modelica.Media.R134a.R134a_ph.isentropicEnthalpy against dtofpsOnePhase called directly with different tolerances; condensing 40 degC and evaporating 0 degC; saturated vapour at the evaporator outlet",
+  "columns": "ds_* are specificEntropy(state) - s1 (J/(kg K)) of the state returned by setState_psX or by setState_dTX(d, T) of dtofpsOnePhase(p, s1, delp, dels); default = (1e-2, 1e-1); abs_equiv = (1e-2/p, 1e-1/s)",
+  "ci_version_not_run": "1.27.2 (not run)",
+  "note": "local run, not CI; the S224 audit of the S221 pages"
+}
