@@ -33,8 +33,8 @@ L3-4,冷媒の物性と R134a,MSL の R134a の使い方と、サイクルの計
 L3-5,蓄熱槽のライブラリ部品,Buildings と AixLib の蓄熱槽の部品の読み方,A08,L2-11,omc,storage,l3-5-storage-components.md
 L3-6,気象ファイルの読み込み,ReaderTMY3 で気象ファイルを入力にする,A12,L1-8,omc,tmyvav,l3-6-weather-reader.md
 L3-7,空調機と VAV の組立,空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる,A15,L1-2・L2-2・L1-4,Python・omc,tmyvav,l3-7-ahu-vav-assembly.md
-L3-8,熱源プラントの組立,冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる,A15,L2-4・L3-7,読むだけ,,
-L3-9,チラーと冷却塔,チラーと冷却塔の部品の読み方,A16,L2-2・L2-8,omc,,
+L3-8,熱源プラントの組立,冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる,A15,L2-4・L3-7,Python・omc,plant,l3-8-plant-assembly.md
+L3-9,チラーと冷却塔,チラーと冷却塔の部品の読み方,A16,L2-2・L2-8,Python・omc,plant,l3-9-chiller-cooling-tower.md
 L3-10,地中熱と太陽熱,地中熱交換器と太陽熱集熱器の部品の読み方,A16,L2-2,omc,renewables,l3-10-ground-solar-thermal.md
 L3-11,放熱器・ファンコイル・太陽光発電・蓄電池,端末と電気の部品の読み方,A16,L2-2,omc,renewables,l3-11-terminals-pv-battery.md
 L3-12,国内の省エネ計算の規準の読み方,公的機関の公開資料の読み方の案内だけ。算定プログラムは再現しない,A17,L1-9,読むだけ,comfort,l3-12-domestic-codes.md
