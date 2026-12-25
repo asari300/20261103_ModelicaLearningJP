@@ -42,7 +42,7 @@ p-h 線図は、横軸を比エンタルピー `h`、縦軸を圧力 `p`（対�
 
 冷媒 1 kg あたりで、冷却の熱量は `q_e` = 142.19 kJ/kg、圧縮の仕事は `w` = 25.88 kJ/kg、放熱は `q_c` = 168.07 kJ/kg です。`q_c = q_e + w` になっています。点 2 の温度は 44.5 ℃で、凝縮温度より少し高い過熱蒸気です。
 
-COP は、使った仕事に対する得た熱です。**冷房の COP** は `q_e/w` = 5.494、**暖房の COP** は `q_c/w` = 6.494 です。放熱は取った熱に仕事を足したものなので、理想サイクルでは暖房の COP が冷房の COP より 1 大きくなります。どちらの COP かを書かないと、数字の意味が決まりません。
+COP は、使った仕事に対する得た熱です [994]。**冷房の COP** は `q_e/w` = 5.494、**暖房の COP** は `q_c/w` = 6.494 です。放熱は取った熱に仕事を足したものなので、理想サイクルでは暖房の COP が冷房の COP より 1 大きくなります。どちらの COP かを書かないと、数字の意味が決まりません。
 
 ## Carnot との差
 
@@ -104,5 +104,6 @@ COP は、使った仕事に対する得た熱です。**冷房の COP** は `q_
 
 - 確認日: 2026-12-25。omc v1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。`R134a_ph` の関数・範囲・実装。本文を取得し、手元の MSL 4.1.0 と同じファイルであることを確かめた）。
+- [994] [OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps](https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps)（確認日 2026-12-25。冷凍機とヒートポンプの COP を、使った仕事に対する得た熱で定義する記述を読んだ。数式は文字として読めなかった）。
 - [995] [OpenStax University Physics Volume 2, 4.5 The Carnot Cycle](https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle)（確認日 2026-12-25。Carnot の冷凍機とヒートポンプの COP の式が作動流体によらないという記述を読んだ。式そのものは、ページの数式を文字として読めなかったので、本文の式は `Q_e/T_e = Q_c/T_c` からの自分の導出）。
 - 【未確認】実機の COP との比較。Carnot の式の、出典での導出。R134a の外の冷媒での同じ実験。omc 1.27.2 での同じ実行。
