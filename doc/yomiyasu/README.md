@@ -151,3 +151,4 @@
 | [S242-hvac-ninth-pages-audit](2026-12-26-S242-hvac-ninth-pages-audit.md) | S242 のチラー・冷却塔と熱源プラントの 2 ページ（L3-9・L3-8）の監査で足した文 | 短い主語・主題の直後の読点を 5 か所外し、そのほかは直さなかった。run 3 回と verify 2 回は合った（抜粋への検査で、2 ページの全文ではない）。「版」を「バージョン」に替える提案は採っていない |
 | [S243-hvac-series-consistency](2026-12-26-S243-hvac-series-consistency.md) | S243 の点検で書き換えた文（index.md の 3 文。L3-3 の 1 文は変更なし） | 短い主題・副詞句の直後の読点を 3 か所外した。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S244-marimo-hvac-batch2](2026-12-26-S244-marimo-hvac-batch2.md) | S244 の hvac の marimo ノート 6 本の地の文 | 短い主題の直後の読点を 1 か所外し、そのほかは直さなかった。run 1 回と verify は合った。「熱量」は残した。「版」を「バージョン」に替える提案は採らなかった。 |
+| [S245-marimo-hvac-claims-audit](2026-12-26-S245-marimo-hvac-claims-audit.md) | S245 の主張の監査で直した hvac の marimo ノートの地の文 | 短い主題の直後の読点を 3 か所外し、そのほかは直さなかった。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
