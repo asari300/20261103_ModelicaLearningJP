@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Shaft power vs flow: speed control and throttling</title>
+<desc>Shaft power relative to the design point against flow relative to the design flow. The cube of the flow is the lowest curve; speed control with 30 and 60 percent static head lies above it, and throttling lies far above.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="344.76" x2="698" y2="344.76" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="348.76" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="289.68" x2="698" y2="289.68" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="293.68" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="234.60" x2="698" y2="234.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="238.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="179.52" x2="698" y2="179.52" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="183.52" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="124.44" x2="698" y2="124.44" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="128.44" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="69.36" x2="698" y2="69.36" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="73.36" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="238.96" y1="354" x2="238.96" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="238.96" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="537.04" y1="354" x2="537.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="537.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,342.55 164.44,337.32 238.96,327.13 313.48,310.33 388.00,285.27 462.52,250.29 537.04,203.75 611.56,143.99 686.08,69.36" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,326.69 164.44,314.77 238.96,299.37 313.48,279.35 388.00,253.54 462.52,220.80 537.04,179.96 611.56,129.86 686.08,69.36" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,310.83 164.44,292.21 238.96,271.61 313.48,248.37 388.00,221.82 462.52,191.30 537.04,156.16 611.56,115.73 686.08,69.36" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,255.02 164.44,213.84 238.96,176.18 313.48,142.86 388.00,114.67 462.52,92.42 537.04,76.92 611.56,68.96 686.08,343.04" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">flow^3</text>
+<line x1="154" y1="24" x2="172" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="178" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">speed control, static 30 pct</text>
+<line x1="384" y1="24" x2="402" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="408" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">speed control, static 60 pct</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">throttling</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">flow / design flow</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">power / design power</text>
+</svg>

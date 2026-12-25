@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Pump curve and system curves: head vs flow</title>
+<desc>A pump curve falling from 20 m at zero flow to 0 m at 20 L/s, and two system curves; the points where they cross are the operating points, 14.01 L/s without and 11.96 L/s with a 5 m static head.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="311.31" x2="698" y2="311.31" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="315.31" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="267.24" x2="698" y2="267.24" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="271.24" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="223.17" x2="698" y2="223.17" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="227.17" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="179.09" x2="698" y2="179.09" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="183.09" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="135.02" x2="698" y2="135.02" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="139.02" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="90.95" x2="698" y2="90.95" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="94.95" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">25</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="225.41" y1="354" x2="225.41" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="225.41" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="360.90" y1="354" x2="360.90" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="360.90" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="496.39" y1="354" x2="496.39" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="496.39" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15</text>
+<line x1="631.88" y1="354" x2="631.88" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="631.88" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,135.02 103.47,135.99 117.02,137.14 130.57,138.46 144.12,139.96 157.67,141.64 171.22,143.49 184.77,145.51 198.31,147.72 211.86,150.10 225.41,152.65 238.96,155.39 252.51,158.29 266.06,161.38 279.61,164.64 293.16,168.08 306.71,171.69 320.26,175.48 333.80,179.45 347.35,183.59 360.90,187.91 374.45,192.40 388.00,197.08 401.55,201.92 415.10,206.95 428.65,212.15 442.20,217.52 455.74,223.08 469.29,228.81 482.84,234.71 496.39,240.79 509.94,247.05 523.49,253.49 537.04,260.10 550.59,266.88 564.14,273.85 577.69,280.99 591.23,288.30 604.78,295.79 618.33,303.46 631.88,311.31 645.43,319.24 658.98,327.17 672.53,335.10 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,311.31 103.47,311.13 117.02,310.71 130.57,310.06 144.12,309.21 157.67,308.14 171.22,306.87 184.77,305.41 198.31,303.74 211.86,301.87 225.41,299.80 238.96,297.54 252.51,295.08 266.06,292.42 279.61,289.56 293.16,286.51 306.71,283.26 320.26,279.82 333.80,276.18 347.35,272.35 360.90,268.31 374.45,264.09 388.00,259.66 401.55,255.05 415.10,250.23 428.65,245.23 442.20,240.03 455.74,234.62 469.29,229.04 482.84,223.24 496.39,217.26 509.94,211.08 523.49,204.71 537.04,198.14 550.59,191.38 564.14,184.42 577.69,177.27 591.23,169.92 604.78,162.38 618.33,154.64 631.88,146.71 645.43,138.59 658.98,130.26 672.53,121.74 686.08,113.03" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,267.24 103.47,267.06 117.02,266.64 130.57,265.99 144.12,265.14 157.67,264.07 171.22,262.80 184.77,261.34 198.31,259.66 211.86,257.80 225.41,255.73 238.96,253.47 252.51,251.01 266.06,248.35 279.61,245.49 293.16,242.44 306.71,239.19 320.26,235.75 333.80,232.11 347.35,228.28 360.90,224.24 374.45,220.02 388.00,215.59 401.55,210.98 415.10,206.16 428.65,201.16 442.20,195.96 455.74,190.55 469.29,184.97 482.84,179.17 496.39,173.19 509.94,167.01 523.49,160.64 537.04,154.07 550.59,147.31 564.14,140.35 577.69,133.20 591.23,125.85 604.78,118.31 618.33,110.57 631.88,102.64 645.43,94.52 658.98,86.19 672.53,77.67 686.08,68.96" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<circle cx="469.56" cy="228.92" r="4" fill="#2a9d8f"/>
+<circle cx="414.04" cy="206.55" r="4" fill="#2a9d8f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">pump curve</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">pipe of chapter 09</text>
+<line x1="342" y1="24" x2="360" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="366" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">pipe + 5 m static head</text>
+<line x1="530" y1="24" x2="548" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="554" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">operating points</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">flow (L/s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">head (m)</text>
+</svg>

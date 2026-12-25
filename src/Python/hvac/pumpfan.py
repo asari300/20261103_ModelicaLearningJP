@@ -115,13 +115,14 @@ def shaft_power(v, dp, r, n_par=1, kind='const'):
 
 
 def op_point(system, r=1.0, n_par=1, n_ser=1, kind='const', pump=H0, rho=RHO):
-    """Intersection of the pump curve and the system curve by bisection on V in [0, 0.1] m3/s."""
+    """Intersection of the pump curve and the system curve by 60 bisections on V in [0, 0.1] m3/s (resolution 1e-19)."""
     def gap(v):
         return pump_dp(v, r, n_par, n_ser, pump, rho) - system(v)
     if gap(0.0) <= 0.0:
-        return {'V': 0.0, 'dp': system(0.0), 'head': 0.0, 'P': 0.0, 'r': r}
+        # no flow: the pump is assumed to have a non-return valve (a pump without one running backwards was not run in omc)
+        return {'V': 0.0, 'dp': system(0.0), 'head': system(0.0) / (rho * G) / n_ser, 'P': 0.0, 'r': r}
     lo, hi = 0.0, 0.1
-    for _ in range(100):
+    for _ in range(60):
         mid = (lo + hi) / 2.0
         if gap(mid) > 0.0:
             lo = mid
@@ -132,7 +133,7 @@ def op_point(system, r=1.0, n_par=1, n_ser=1, kind='const', pump=H0, rho=RHO):
     return {'V': v, 'dp': dp, 'head': dp / (rho * G) / n_ser, 'P': shaft_power(v, dp, r, n_par, kind), 'r': r}
 
 
-def bisect(fn, lo, hi, increasing=True, steps=100):
+def bisect(fn, lo, hi, steps=60):
     """Root of fn on [lo, hi] (fn(lo) and fn(hi) of opposite signs)."""
     flo = fn(lo)
     for _ in range(steps):
