@@ -46,7 +46,7 @@ equation
 end SweepT;
 ```
 
-実行した環境は、omc v1.28.0-dev.beta.2（手元。教材と CI の固定は 1.27.2 で、**1.27.2 では未実行**）、MSL 4.1.0、2026-12-25 です。どのモデルも、初期化・シミュレーションとも成功しました（警告 0 件。記録は `data/hvac-psychro-omc/messages.txt`）。この結果を 1.27.2 のふるまいとして読まないでください。CI の openmodelica ジョブには、まだ足していません。
+実行した環境は、omc v1.28.0-dev.beta.2（手元。教材と CI の固定は 1.27.2 で、**1.27.2 では未実行**）、MSL 4.1.0、2026-12-25 です。どのモデルも初期化・シミュレーションとも成功しました（警告 0 件。記録は `data/hvac-psychro-omc/messages.txt`）。この結果を 1.27.2 のふるまいとして読まないでください。CI の openmodelica ジョブには、まだ足していません。
 
 ## Python との照合
 
@@ -65,7 +65,7 @@ end SweepT;
 
 飽和水蒸気圧・湿度比・密度・露点は、相対で 1e-11 以下で一致しました（Python が同じ式を書き写したため当然の一致で、MSL の式が正しいことの確認ではありません）。**一致しないのはエンタルピーだけ**で、最大差は 56.7 J/kg(DA)（0.052 %）です。
 
-エンタルピーの差は、2 つの部分の和に分かれます。乾き空気の項（omc の `enthalpyOfNonCondensingGas` − 1006 t）と、水蒸気の項（`x ×` omc の `enthalpyOfCondensingGas` − (2501000 + 1860 t)）です。61 点すべてで、和は差と 1e-3 J/kg 以内に一致しました。
+エンタルピーの差は 2 つの部分の和に分かれます。乾き空気の項（omc の `enthalpyOfNonCondensingGas` − 1006 t）と、水蒸気の項（`x ×` omc の `enthalpyOfCondensingGas` − (2501000 + 1860 t)）です。61 点すべてで、和は差と 1e-3 J/kg 以内に一致しました。
 
 | t [℃] | omc [J/kg(DA)] | Python | 差 | 乾き空気の項 | 水蒸気の項 |
 | --- | --- | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ python3 src/Python/figures/fig_hvac_psychro.py                                  
 python3 -m unittest tests/test_hvac_psychro.py
 ```
 
-omc を呼ぶのは 1 本目だけです。記録は [`data/hvac-psychro-omc/`](../../../data/hvac-psychro-omc/provenance.json)、照合の結果は [`data/hvac-psychro/omc_vs_python.csv`](../../../data/hvac-psychro/omc_vs_python.csv) と `h_attribution.csv` です。区分は、omc の関数は「実行した（手元、omc 1.28.0-dev.beta.2、MSL 4.1.0）」、`relativeHumidity` の頭打ちは「ソースを読んだだけ」、CI の 1.27.2 は「未実行」です。ここまでの `Medium` は関数と `BaseProperties` の使い方で、`Medium` を流体モデルへ差した配管や空調機は組んでいません（未実行）。
+omc を呼ぶのは 1 本目だけです。記録は [`data/hvac-psychro-omc/`](../../../data/hvac-psychro-omc/provenance.json)、照合の結果は [`data/hvac-psychro/omc_vs_python.csv`](../../../data/hvac-psychro/omc_vs_python.csv) と `h_attribution.csv` です。区分は次のとおりです。omc の関数は「実行した（手元、omc 1.28.0-dev.beta.2、MSL 4.1.0）」、`relativeHumidity` の頭打ちは「ソースを読んだだけ」、CI の 1.27.2 は「未実行」です。ここまでの `Medium` は関数と `BaseProperties` の使い方で、`Medium` を流体モデルへ差した配管や空調機は組んでいません（未実行）。
 
 ## よくある誤り
 
