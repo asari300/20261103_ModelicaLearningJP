@@ -46,7 +46,8 @@
 - yomiyasu（3.4.1）: 2 ページに各 1 回（L3-5 は足した文のあとにもう 1 回）、run `20261225T102940Z-e9c87994`・`20261225T102941Z-f65003c2`・`20261225T104900Z-32d27256`、verify 合致。`meaning_risk` は 0 と 0 と 2（最後の 2 は足した文そのもの）。「版」を「バージョン」に替えていない。
 - 取り込み: main（b877a01、さらに e05b519）を `git merge main` で取り込んだ。衝突は `doc/sessions/README.md`・`doc/yomiyasu/README.md`・`doc/plan/rebuild.md` の末尾の行で、両方残した。取り込み後の `build_figures.py --check` は 57 モジュール・654 ファイル・差 0・エラー 0。`data/hvac-storage/` に差は出なかった。
 - 取り込み後の検査: `validate_repository.py` 0 件のエラー。`check_docs.py` は文書 932 件・相対リンク 2056 件・切れ 0 件。
-- サイト（`npm ci --ignore-scripts`、`ASTRO_TELEMETRY_DISABLED=1`）: `npm run build` 205 ページ OK、`tests/test_site_build.py` 16 件 OK（取り込み前）。取り込み後の結果は下の行。
+- サイト（`npm ci --ignore-scripts`、`ASTRO_TELEMETRY_DISABLED=1`）: `npm run build` 205 ページ OK、`tests/test_site_build.py` 16 件 OK（取り込み前）。取り込み後（main e05b519）も同じで、205 ページ OK・16 件 OK。
+- core の全群（`validate_all.py`、main e05b519 を取り込んだあと、ほかの worktree の core が終わるのを待って 1 回）: PASS 2154・FAIL 0・SKIP 0。
 - 許可の拒否: 1 件（中身のない標準入力の Python 呼び出しを自動の確認が拒否した。私の誤りで、同じ呼び出しは別の方法で通さず、`.py` を書いて実行した）。
 - CPU の確認: 実行の前に別のコマンドで `top` の idle が 40 % 以上、利用可能メモリ 2000 MB 以上を確かめた。ほかの worktree の core が走っている間は自分の core を待った。omc は `pgrep -x omc` が空のとき 1 回だけ回した。
 - ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件（「token」は試験の関数名 `tokens`・`significant`・`matches` の引数名だけ。`/home/` は試験が「書いていないこと」を確かめる 1 行だけ）。`git log main..HEAD --format=%ae` は noreply だけ。`git ls-files data/hvac-storage data/hvac-storage-omc` は 23 件で、ディレクトリの 23 ファイルと一致。
