@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 374 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 74 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 375 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 79 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 658 | 27 |
+| 合計 | | 664 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 656 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 662 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -917,3 +917,14 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1048] https://www.engineeringtoolbox.com/control-valves-flow-characteristics-d_485.html — Control Valves - Flow Characteristics（取り付けた状態の特性、弁権限が弁の圧力損失と系全体の圧力損失の比であること、直線は急開に、等比率は直線に近づくという一般的な説明。掘り下げ hvac L2-5）〔一部、2026-12-25〕
 [1049] https://en.wikipedia.org/wiki/Net_positive_suction_head — Net positive suction head（NPSHA の式（入口の圧力のヘッドと速度ヘッドから蒸気圧のヘッドを引く）。掘り下げ hvac L3-3）〔一部、2026-12-25〕
 [1050] https://en.wikipedia.org/wiki/Expansion_tank — Expansion tank（膨張タンクが暖房・給湯の系の水の膨張を吸収し、圧力の上昇を防ぐという説明。掘り下げ hvac L3-3）〔一部、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L1-9・L2-17、S228）
+
+`book/deep-dive/hvac/` の熱負荷と設備容量のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。EnergyPlus の資料 5 件はブランチ develop の先頭を `curl -sL` で取得し、該当の節だけ読んだ（`一部`）。Wikipedia の 1 件は本文を全体読んだ二次資料（`本文`）。
+
+[1051] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex — EnergyPlus Engineering Reference `zone-design-loads-and-air-flow-rates.tex`（顕熱・潜熱の負荷の定義（室温・湿度を一定に保つために除く熱と水分の割合）、熱収支法、設計日ごとの最大負荷に倍率（sizing factor）を掛けること。掘り下げ hvac L1-9・L2-17） 〔一部、2026-12-25〕
+[1052] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex — EnergyPlus Engineering Reference `system-design-loads-and-air-flow-rates.tex`（同時（coincident）と非同時（noncoincident）の系統の大きさの決め方。各室の最大の合計は同時の合計の最大より大きい。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
+[1053] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-internal-gains-people-lights-other.tex — EnergyPlus Input Output Reference `group-internal-gains-people-lights-other.tex`（人体の項の放射の割合の既定 0.30、活動ごとの発熱量の表（座って静か 108 W、タイプ 117 W、事務作業の多くは 100〜150 W）、CO2 の発生率の既定。掘り下げ hvac L1-9） 〔一部、2026-12-25〕
+[1054] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex — EnergyPlus Input Output Reference `group-design-objects.tex`（`Sizing:Parameters` の節。暖房・冷房の全体の倍率、平均の窓、夜の設定温度の緩和で予熱の流量が設計値を支配しうるという注意（出力例の倍率 1.3 は例で、勧める値ではない）。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
+[1055] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex — EnergyPlus Input Output Reference `group-location-climate-weather-file-access.tex`（`SizingPeriod:DesignDay` の節。設計日（夏・冬）の最高気温と日較差、日の最低が朝 5 時ごろ・最高が 15 時ごろ、ASHRAE の設計条件の表の 99.6 %（暖房）・1 %（冷房）の欄の記述。割合の定義の本文は読んでいない。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
+[1056] https://en.wikipedia.org/wiki/Diversity_factor — Diversity factor（Wikipedia、英語）（diversity factor は個別の最大の合計 ÷ 全体の最大で 1 以上。coincidence factor はその逆数。simultaneity factor の定義は出典で分かれる。熱供給の分野では coincidence を diversity factor と呼び 1 未満になる。二次資料。掘り下げ hvac L2-17） 〔本文、2026-12-25〕
