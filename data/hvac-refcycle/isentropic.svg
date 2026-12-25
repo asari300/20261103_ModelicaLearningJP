@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Isentropic enthalpy at 1.02 MPa: MSL function against two other ways</title>
+<desc>Difference in kJ per kg between the isentropic enthalpy after compression to the 40 degC saturation pressure from saturated vapour, from isentropicEnthalpy of Modelica.Media.R134a (omc 1.28.0-dev.beta.2) and from a bisection on specificEntropy, for evaporating temperatures from -30 to 15 degC. The MSL function is up to 1.94 kJ per kg low in a band of evaporating temperatures and exact elsewhere; the same iteration with a tight tolerance has no difference.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="352.14" x2="698" y2="352.14" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="356.14" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2.0</text>
+<line x1="78" y1="281.35" x2="698" y2="281.35" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="285.35" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.5</text>
+<line x1="78" y1="210.55" x2="698" y2="210.55" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="214.55" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1.0</text>
+<line x1="78" y1="139.76" x2="698" y2="139.76" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="143.76" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-0.5</text>
+<line x1="78" y1="68.96" x2="698" y2="68.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="72.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-30</text>
+<line x1="215.78" y1="354" x2="215.78" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="215.78" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-20</text>
+<line x1="353.56" y1="354" x2="353.56" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="353.56" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-10</text>
+<line x1="491.33" y1="354" x2="491.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="491.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="629.11" y1="354" x2="629.11" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="629.11" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,68.96 112.44,68.96 146.89,68.96 181.33,68.96 215.78,68.96 250.22,68.96 284.67,68.96 319.11,68.96 353.56,343.04 388.00,342.92 422.44,342.80 456.89,342.68 491.33,342.56 525.78,342.45 560.22,342.33 594.67,68.96 629.11,68.96 663.56,68.96 698.00,68.96" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,68.96 112.44,68.96 146.89,68.96 181.33,68.96 215.78,68.96 250.22,68.96 284.67,68.96 319.11,68.96 353.56,68.96 388.00,68.96 422.44,68.96 456.89,68.96 491.33,68.96 525.78,68.96 560.22,68.96 594.67,68.96 629.11,68.96 663.56,68.96 698.00,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">MSL isentropicEnthalpy minus bisection</text>
+<line x1="378" y1="24" x2="396" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="402" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">tight dtofpsOnePhase minus bisection</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">evaporating temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">difference of h2s (kJ/kg)</text>
+</svg>

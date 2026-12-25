@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 358 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 51 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 359 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 55 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 203 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 617 | 27 |
+| 合計 | | 623 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 615 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 621 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -860,3 +860,15 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [988] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Convection/Exterior.mo — Buildings v12.1.2 `HeatTransfer/Convection/Exterior.mo`（強制対流 `h_f = 2.537 W R √(4v/√A)` と粗さの係数、Sparrow らと EnergyPlus 6.0 に基づくという記述。原典は読んでいない。掘り下げ hvac L2-13） 〔本文、2026-12-25〕
 [989] https://en.wikipedia.org/wiki/Operative_temperature — Operative temperature（Wikipedia。二次資料。作用温度の定義と、対流・放射の熱伝達率で重み付けした式。掘り下げ hvac L2-13） 〔一部（定義と式の節）、2026-12-25〕
 [990] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Thermal/HeatTransfer/Components/Convection.mo — Modelica Standard Library v4.1.0 `Thermal/HeatTransfer/Components/Convection.mo`（`Q_flow = Gc*dT`、`Gc = A*h`。掘り下げ hvac L2-13） 〔一部（説明の前半）、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L1-5・L2-8・L3-4、S221）
+
+`book/deep-dive/hvac/` の冷凍サイクルのページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [991]〜[1002] のうち、[997]〜[1002]。
+
+[991] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo — Modelica Standard Library v4.1.0 `Media/R134a.mo`（`R134a_ph` の範囲 169.85〜455 K、`setState_pTX` の飽和近傍の assert、`dtofpsOnePhase` の収束判定、`ReferenceStates`。手元の MSL 4.1.0 と同一。掘り下げ hvac L1-5・L2-8・L3-4） 〔本文、2026-12-25〕
+[992] https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C811972&Type=SatT&Digits=5&THigh=313.15&TLow=273.15&TInc=40&RefState=IIR&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm — NIST Chemistry WebBook R134a の飽和表（温度の指定は効かず圧力刻みの既定の表が返った。8 行を読んだ。掘り下げ hvac L3-4） 〔一部、2026-12-25〕
+[993] http://www.coolprop.org/coolprop/HighLevelAPI.html — CoolProp High-Level API（Reference States の節。IIR・ASHRAE・NBP の基準状態。掘り下げ hvac L3-4） 〔一部、2026-12-25〕
+[994] https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps — OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps（冷凍機とヒートポンプの COP の定義。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
+[995] https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle — OpenStax University Physics Volume 2, 4.5 The Carnot Cycle（Carnot の COP が作動流体によらないという記述。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
+[996] https://doi.org/10.1063/1.555958 — Tillner-Roth and Baehr (1994), HFC-134a の基礎式、J. Phys. Chem. Ref. Data 23, 657-729（Crossref の書誌と要旨のみ。170〜455 K、70 MPa まで。掘り下げ hvac L3-4） 〔要旨、2026-12-25〕
