@@ -1,6 +1,6 @@
 {
-  "git_base": "9c60cfc39942aa5bd16e961e4e5e11086185df74",
-  "created_utc": "2026-12-25T11:27:02.950279+00:00",
+  "git_base": "5b8747db4c32e5c9388c1d0db162b1a3c38bbff4",
+  "created_utc": "2026-12-25T11:54:47.806289+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -249,8 +249,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 44865,
-      "sha256": "42cba50ebc02defa23370199c570a929deb627cb6b2483a7a314a42eb8c050bd"
+      "size": 45372,
+      "sha256": "7ed11af53282cd1efe611687066c7b5a0da953caca5a1a8b2273b82f7d61a027"
     },
     {
       "path": ".gitignore",
@@ -7048,6 +7048,11 @@
       "sha256": "766406cb1f74acbd9260f15dbacd8ec7b5b9fd0f2a3dfd80b8d41f2e203422d7"
     },
     {
+      "path": "doc/adr/0012-omc-1-27-2-from-release-archive.md",
+      "size": 4059,
+      "sha256": "d023071504b3dd2f1f5ed59056d097e49e8a810720c515eee5d2e19c8ab2cc6b"
+    },
+    {
       "path": "doc/assets/slides.css",
       "size": 8282,
       "sha256": "72554632d108eabda46f1bc03008cc0df52fe6e033073e16dc6b85b4d93958fe"
@@ -7414,8 +7419,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 190988,
-      "sha256": "6bea987581e68baa83d6f85c0994e1a323e11c252d05a1b697ced338909b87e7"
+      "size": 191416,
+      "sha256": "9133bd84d7a4576908c1e480e01aceb432359dcc34a2c4b226ea4703f43f201f"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -7669,8 +7674,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 175456,
-      "sha256": "f517d4a70eb641fa292d21cb01ed5932a103a51e6a1d61491b71b41033ff555f"
+      "size": 175962,
+      "sha256": "6c960693163917ce712eb64d8f1ca6d8cd0f9aff488655cd8b8771c6dda06767"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -9908,6 +9913,16 @@
       "sha256": "edcbc0dc3ffd416b17728368c14e4ffddf7390d0ca94bd0a7429e58928f349e3"
     },
     {
+      "path": "doc/sessions/S233-ci-omc-archive/slides.html",
+      "size": 2675,
+      "sha256": "7174df5af1c8e3b033023f75b4733d67c2a6b041dc9771bcc0076abb152fc5e4"
+    },
+    {
+      "path": "doc/sessions/S233-ci-omc-archive/\u89e3\u8aac\u66f8.md",
+      "size": 4317,
+      "sha256": "9b7243e67c5d643ff86af307272f889f1d7dec0202c181df9a5ebf5b7ccac08f"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -10473,9 +10488,14 @@
       "sha256": "eb61040f9fe33d5c0a51913615ebcd1b33b22845f651fc72d02360b50156546c"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S233-ci-omc-archive.md",
+      "size": 1559,
+      "sha256": "9be5d31fa858e39a481c378cd726de49394437a22fbfa2de4bb4bcef4c9641f9"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 33068,
-      "sha256": "5dbe51bd9c6a9115d5437ef4070f0f474b257be762d0fd7f0655e9e6ad96014d"
+      "size": 33412,
+      "sha256": "51040781096eb0b7c1ef716b826f2006ce42ff4bf0bb3a116bfa082765d6b0c3"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -11651,6 +11671,11 @@
       "path": "log/work/2026-12-25-s231-hvac-comfort.md",
       "size": 10071,
       "sha256": "a782f37a9192350ee478e140860d845ef691282aba1c1045e8e1593ca5d37fed"
+    },
+    {
+      "path": "log/work/2026-12-25-s233-ci-omc-archive.md",
+      "size": 3990,
+      "sha256": "a0e814503e6a4c71ba403fb68340e4bb291f0171fd1bc729997e529729a91d8e"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -14254,8 +14279,8 @@
     },
     {
       "path": "tests/test_ci_workflow.py",
-      "size": 35303,
-      "sha256": "9af42599f18c1dcab10f53585f43076cec78d836adf8a3e8ecd8533da45f55a1"
+      "size": 37390,
+      "sha256": "e42ea861bdb633872f8b2202c111ddacc8116face1f2cebd8220969f887dcf8a"
     },
     {
       "path": "tests/test_controls_extended.py",
