@@ -26,7 +26,7 @@ import psychro as P       # noqa: E402
 
 T0 = 273.15
 CP_W = 4184.0             # Buildings.Media.Water cp_const
-RHO_W = 1000.0            # used only for the pump power: the water density is about 996-1000 kg/m3 in the omc run
+RHO_W = 1000.0            # used only for the pump power; the omc run uses the constant 995.586 kg/m3 of Buildings.Media.Water (S242: this is the 0.4 % gap to the omc pump power)
 
 # ---- chiller: the McQuay WSC 471 kW / 5.89 COP record (Buildings.Fluid.Chillers.Data.ElectricEIR) --------------------------------------------------------------
 EIR = {
@@ -280,7 +280,7 @@ def profile_at(t_s, shape, wb):
     return shape[i] * (1 - f) + shape[j] * f, wb[i] * (1 - f) + wb[j] * f
 
 
-PUMP_ETA = 0.49           # the default efficiency of Buildings.Fluid.Movers.FlowControlled_m_flow without a record (checked against the omc pump power
+PUMP_ETA = 0.49           # the default efficiency of Buildings.Fluid.Movers.FlowControlled_m_flow without a record: hydraulic 0.7 x motor 0.7 in FlowMachineInterface.mo (S242; checked against the omc pump power)
 DP_CHW = 6000.0 + 30000.0 + 20000.0     # chiller + resistance + load at nominal flow (Pa)
 DP_CW = 6000.0 + 30000.0 + 30000.0      # chiller + tower + resistance
 

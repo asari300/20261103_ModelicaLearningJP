@@ -10,6 +10,7 @@ import csv
 import importlib.util
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -18,6 +19,8 @@ ROOT = HERE.parents[1]
 spec = importlib.util.spec_from_file_location('refresh', ROOT / 'src/Modelica/hvac-experiments/plant/refresh_hvac_plant.py')
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
+sys.path.insert(0, str(ROOT / 'src/Python/hvac'))
+import plant as PL    # noqa: E402
 
 VARIANT = '''within ;
 package H9Ice "S242 audit: two start-up controls of the ice tank (SOC_start = 0)"
@@ -56,6 +59,19 @@ def main():
         out += [('omc', omc_version), ('output_interval_s', '60'), ('ice_soc_max', f'{max(soc):.4f}'), ('ice_soc_at_43200s', f'{soc[t.index(43200.0)]:.4f}'),
                 ('ice_q_min_W', f'{q[j]:.1f}'), ('ice_q_min_at_s', f'{t[j]:.0f}'), ('ice_first_row_below_1e-6_s', f'{t[k]:.0f}'),
                 ('ice_first_row_below_1e-6_h', f'{t[k] / 3600.0:.2f}'), ('ice_q_first_W', f'{q[0]:.1f}')]
+        # the Python curve against every 60 s row after the first hour where the heat flow is above 500 W (not a stride)
+        tin, ttk = column(base, 'TIn.y'), column(base, 'tan.T')
+        cand = [i for i in range(len(t)) if t[i] > 3600 and abs(q[i]) > 500.0]
+        py_q = {i: PL.ice_q(soc[i], tin[i] - 273.15, ttk[i] - 273.15, 1.0, 1000.0) for i in cand}
+        rel = [abs(py_q[i] - q[i]) / abs(q[i]) for i in cand]
+        with open(HERE / 'ice_curve_differences.csv', 'w', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(('time_s', 'Q_flow_omc_W', 'Q_flow_python_W', 'relative_difference', 'SOC', 'TIn_C', 'T_tank_C'))
+            w.writerows((f'{t[i]:.0f}', f'{q[i]:.1f}', f'{py_q[i]:.1f}', f'{abs(py_q[i] - q[i]) / abs(q[i]):.2e}', f'{soc[i]:.5f}', f'{tin[i] - 273.15:.2f}', f'{ttk[i] - 273.15:.3f}')
+                        for i in cand if abs(py_q[i] - q[i]) / abs(q[i]) > 1e-6)
+        rest = [abs(py_q[i] - q[i]) / abs(q[i]) for i in cand if t[i] != 43200.0]
+        out += [('ice_curve_rows_compared', str(len(rel))), ('ice_curve_max_relative_difference_all_rows', f'{max(rel):.1e}'),
+                ('ice_curve_max_relative_difference_without_the_switching_instant', f'{max(rest):.1e}'), ('ice_curve_rows_over_1e-6', str(sum(1 for r in rel if r > 1e-6)))]
         trace = [(f'{t[i]:.0f}', f'{q[i]:.1f}', f'{float(base[i]["tan.T"]) - 273.15:.3f}', f'{soc[i]:.5f}') for i in range(len(t)) if 43200 <= t[i] <= 46800 and (t[i] - 43200) % 300 == 0 or 43200 <= t[i] <= 43500]
         with open(HERE / 'ice_discharge_start.csv', 'w', newline='') as f:
             w = csv.writer(f, lineterminator='\n')

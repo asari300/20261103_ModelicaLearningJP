@@ -90,7 +90,7 @@ def carnot_variant(f, scale_app=True, scale_con=True):
 
 def carnot_low_load():
     rows = []
-    for f in (1.0, 0.5, 0.05):
+    for f in (1.0, 0.81, 0.62, 0.43, 0.24, 0.05):
         full, lift = carnot_variant(f)
         rows.append((f, g(full), g(lift), g(carnot_variant(f, scale_app=False)[0]), g(carnot_variant(f, scale_con=False)[0])))
     return rows
@@ -320,7 +320,7 @@ def staging_margin():
         cops = []
         for p in (1.0, 0.76, 0.5):
             cops.append((p, PL.eir_point(tc, 8.89, p * M0)['COP'], PL.eir_point(tc, 8.89, p / 2 * M0)['COP']))
-        rows.append((tc, carried, wins, g(best[0], 5), best[1], g(cops[0][1], 4), g(cops[0][2], 4), g(cops[1][1], 4), g(cops[1][2], 4)))
+        rows.append((tc, carried, wins, g(best[0], 5), best[1], g(cops[0][1], 6), g(cops[0][2], 6), g(cops[1][1], 6), g(cops[1][2], 6)))
     return rows
 
 
@@ -350,7 +350,7 @@ def plant_cop():
 
 
 def evap_bound():
-    q = 19.24 * CP * 6.85
+    q = 551.2e3      # the design heat of the tower at wet bulb 22 (the figure module uses the same value)
     return [(t, g(PL.P.H_FG0 + (PL.P.CP_V - PL.P.CP_W) * t, 8), g(q / (PL.P.H_FG0 + (PL.P.CP_V - PL.P.CP_W) * t), 5)) for t in (30.0, 33.52)]
 
 

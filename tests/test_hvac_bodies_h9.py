@@ -95,7 +95,8 @@ class PageL39(unittest.TestCase):
         cls.t = page(L39)
 
     def test_the_hot_gas_clamp_and_the_cycling_ratio_are_two_parameters(self):
-        self.assertNotRegex(self.t, r'`PLRMinUnl` 未満[^。]*`CR')
+        self.assertNotRegex(self.t, r'`PLRMinUnl` 未満[^。]*`CR = PLR/PLRMin`')
+        self.assertIn('別の量', self.t)
         self.assertIn('PLR2 = max(PLRMinUnl, PLR1)', self.t)
         self.assertIn('CR = min(PLR1/PLRMin, 1)', self.t)
 
@@ -133,7 +134,7 @@ class PageL39(unittest.TestCase):
         self.assertRegex(self.t, r'0\.15〜0\.65')
 
     def test_the_evaporator_set_point_sign_has_its_reason(self):
-        s = sentence(self.t, '1 K 上げた')
+        s = sentence(self.t, '1 K 上げ')
         self.assertIn('`capFunT`', s)
         r = {x['flow_fraction']: x for x in csv_rows('sens_evap.csv')}
         self.assertIn(f"{100 * (float(r['1.0']['capFunT_ratio']) - 1):.1f}", s)
@@ -151,12 +152,15 @@ class PageL39(unittest.TestCase):
         with_ua = max(abs(float(r['diff_straight_line_with_UA_factor_K'])) for r in rows)
         without = max(abs(float(r['diff_straight_line_without_UA_factor_K'])) for r in rows)
         s = sentence(self.t, '直線')
-        self.assertIn(f'{with_ua:.4f}', s)
-        self.assertIn(f'{without:.3f}', s)
+        self.assertIn('1.0039', s)
+        # the two maxima sit in the verification table (a condition-by-value table), the sentence names the factor
+        row = next(ln for ln in self.t.splitlines() if ln.startswith('| Merkel の ε-NTU の弦'))
+        self.assertIn(f'{with_ua:.4f}', row)
+        self.assertIn(f'{without:.3f}', row)
 
     def test_the_york_bounds_are_not_attributed_to_the_coefficient_file(self):
         self.assertNotIn('27 係数と入力の範囲', self.t)
-        self.assertNotIn('[1141]', sentence(self.t, '−34.4'))
+        self.assertNotIn('[1141]', sentence(self.t, '−34.4').split('範囲')[1])
         self.assertIn('BoundsYorkCalc', self.t)
         refs = read(ROOT / 'book/references.md')
         self.assertNotRegex(next(ln for ln in refs.splitlines() if ln.startswith('[1141]')), '入力の範囲、湿球')
@@ -177,6 +181,14 @@ class PageL39(unittest.TestCase):
         self.assertIn(f"−{-float(c['ice_q_min_W']) / 1000:.1f} kW", self.t)
         self.assertIn(f"{float(c['ice_first_row_below_1e-6_s']) / 3600:.1f} 時間", self.t)
 
+    def test_the_ice_curve_agreement_is_measured_on_every_60_s_row(self):
+        c = quantities('ice_checks.csv')
+        self.assertEqual(c['ice_curve_rows_over_1e-6'], '1')
+        self.assertLess(float(c['ice_curve_max_relative_difference_without_the_switching_instant']), 1e-12)
+        self.assertNotIn('2.7e-8', self.t)
+        self.assertIn(f"{float(c['ice_curve_max_relative_difference_without_the_switching_instant']):.0e}".replace('e-0', 'e-'), self.t)
+        self.assertIn(str(int(c['ice_curve_rows_compared']) - 1), self.t)
+
     def test_the_soc_start_zero_block_names_the_edge_and_the_control_run(self):
         c = quantities('ice_checks.csv')
         s = sentence(self.t, 'SOC_start = 0')
@@ -186,7 +198,9 @@ class PageL39(unittest.TestCase):
 
     def test_the_pcm_numbers_are_shown_with_the_digits_that_reproduce_the_ratio(self):
         self.assertNotIn('5.4 kJ/kg', self.t)
-        self.assertIn(f'{1341 * 4 / 1000:.2f} kJ/kg', self.t)
+        row = next(ln for ln in self.t.splitlines() if ln.startswith('| `PCM020`'))
+        self.assertIn(f'{1341 * 4 / 1000:.2f}', row)
+        self.assertIn(f'{38900 / (1341 * 4):.1f}', row)
         self.assertEqual(f'{38900 / (1341 * 4):.1f}', '7.3')
         self.assertIn('ボード', sentence(self.t, '`PCM020`'))
 
@@ -210,7 +224,7 @@ class PageL38(unittest.TestCase):
         q = quantities('plant_cop.csv')
         self.assertEqual(f"{float(q['plant_COP_load_over_total']):.2f}", '3.73')
         self.assertNotIn('3.76', self.t)
-        s = sentence(self.t, 'プラントの COP')
+        s = sentence(self.t, '分子にして')
         self.assertIn('3.73', s)
         self.assertIn('負荷', s)
         self.assertIn(f"{float(q['drop_load_basis_vs_chiller_percent']):.1f} %", self.t)
@@ -300,7 +314,7 @@ class ExercisesAndGlossary(unittest.TestCase):
         self.assertIn('3.73', self.ans['L3-8-2'])
         self.assertIn('4.66', self.ans['L3-8-2'])
         self.assertIn('ポンプの熱', self.ans['L3-8-2'])
-        self.assertIn('4.6〜6.3', self.ans['L3-9-2'])
+        self.assertIn('4.6 %、5.7 %、6.3 %', self.ans['L3-9-2'])
         self.assertIn('一定', self.ans['L3-9-1'])
 
     def test_the_glossary_entries_follow_the_pages(self):
