@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S239 hvac 第 7 バッチ 2 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S239 hvac 第 7 バッチ 2 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S239 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 7 バッチ 2 ページの独立の監査</h1>
+  <p class="lead">気象ファイルの読み込み（L3-6）と空調機と VAV の組立（L3-7）、演習 6 問を読み直し、再現できた誤りを、先に失敗する試験で守ってから直した。</p>
+  <div class="big">数字そのものの誤りは <b>0 件</b>。誤りは「晴れ」「複製」「3 乗則との差」など、理由と名前の付け方に集まった</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S235 の 2 ページと演習 6 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>読んで論証しただけの指摘は、再計算か手元の omc の対照で再現してから直す</li>
+    <li>手元の omc で、assert の時刻、モーター効率の曲線、<code>checkModel</code> の警告を確かめ直す</li>
+    <li>17 個の出典を、本文の取得と手元のライブラリとの照合で確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L3-6 合成の年</td><td>晴れの日（6 月 21 日）</td><td>日ごとに一定の雲の係数（21 日は 0.48）</td></tr>
+    <tr><td>L3-6 20 倍</td><td>ずらす効果は 20 倍</td><td>滑らかな真の値の場合。行ごとに雲が変わると 1.2〜1.4 倍</td></tr>
+    <tr><td>L3-6 0 時の行</td><td>リーダーの性質のように読める</td><td>同梱ファイルの変換プログラムの性質</td></tr>
+    <tr><td>L3-7 0.47 倍</td><td>3 乗則との差の説明なし</td><td>モーター効率の曲線が部分負荷で下がる。一定効率なら 0.393</td></tr>
+    <tr><td>L3-7 コイル</td><td>顕熱だけとは書いていない</td><td>露点 14.2 °C。実際は潜熱 1152 W（11 %）が加わる</td></tr>
+    <tr><td>L3-7 警告 40</td><td>SkyRadiationExchange が中心</td><td>すべて単位の不整合。16 式と 4 式の 2 ファイル</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算と対照、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算・対照</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h7
+H7_BEFORE_DIR=&lt;直す前の複製&gt; .venv/bin/python -m unittest tests.test_hvac_bodies_h7
+python3 data/hvac-bodies-audit-2026-12-h7/run_h7_omc.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">17</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">25</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">19</span><span class="l">確認済みの指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>L3-7 のよくある誤りから削った 2 項を戻すか</li>
+    <li>PI の調節器の係数（k = 0.01、Ti = 5 s）を本文に足すか</li>
+    <li>omc 1.27.2 での対照の再実行（手元は 1.28.0-dev）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
