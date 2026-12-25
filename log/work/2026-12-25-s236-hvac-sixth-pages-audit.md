@@ -44,6 +44,7 @@
 - 取り込み: main の S234（ff26c40）を `git merge main` で取り込み。衝突は `doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md` の 1 行ずつで、両方残した。`tests/validation_groups.json` は自動で合い、h6 と h5 の両方が残る。
 - ステージした差分の漏洩検査: 下の「漏洩検査」の節。
 - CI の run ID: 【親が記入】
+- 親の確認（2026-12-25、統合の前）: 直した文の数字を抜き取りで検算した（`basicFlowFunction_dp` の 300 Pa は 0.1346 kg/s、100 Pa は 0.0466 kg/s。流量 0.01·m_nom の差圧の倍率は流量の式で 11.3、差圧の式の逆で 21.3。最大のずれは 119 Pa で m_nom の 5.37 %。`dTMax` の下限 1e-4 × 1e5 ÷ 1e3 = 0.01 kg/s、本来の出口 20 + 1000 ÷ (0.001 × 4184) = 259 °C。手元の Buildings 12.1.2 の `uses` は 4.1.0、AixLib の `HeatTransferLambdaEff` は `lambdaWater` を足す。食い違いは無し）。親の直し 1 件: L2-11 の「層を増やすほど正しい」の項の「数値拡散は水の拡散率へ近づきます」を「N に反比例して減ります」に替えた（`u Δx/2` は 1/N で減り、N = 1968 付近で水の拡散率を下回る。水の値で止まるとは言えない）。試験の期待も合わせた（`test_hvac_bodies_h6` 26 件と `test_deep_dive_shape` 16 件 OK、L2-11 の字数は 3989）。
 
 ## 残したこと
 

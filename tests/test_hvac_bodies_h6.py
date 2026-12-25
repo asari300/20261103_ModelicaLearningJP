@@ -118,12 +118,14 @@ class TestL211(unittest.TestCase):
         self.assertNotIn('置き換え', s)
 
     def test_more_layers_is_not_wrong_because_of_the_numerical_diffusion(self):
-        # numerical diffusion falls toward the water's diffusivity as N grows (196.8, 49.2, 19.7, 2.0 times), so it cannot be the reason against more layers
+        # numerical diffusion falls as 1/N (196.8, 49.2, 19.7, 2.0 times the water's diffusivity; it does not stop there), so it cannot be the reason against more layers
         ratios = [S.numerical_diffusivity(0.25, n) / S.ALPHA_W for n in (10, 40, 100, 1000)]
         self.assertEqual([round(r, 1) for r in ratios], [196.8, 49.2, 19.7, 2.0])
         self.assertEqual(ratios, sorted(ratios, reverse=True))
         bullet = next(ln for ln in page(L211).splitlines() if ln.startswith('- 「層を増やすほど正しい」'))
-        self.assertIn('近づきます', bullet)
+        self.assertAlmostEqual(ratios[0] / ratios[3], 100.0, places=9)
+        self.assertIn('反比例', bullet)
+        self.assertNotIn('近づき', bullet)
         self.assertIn('実機の混合は N を増やしても再現されません', bullet)
         self.assertNotIn('代用', bullet)
 
