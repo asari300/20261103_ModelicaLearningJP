@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S235 熱流体・設備の物理 気象ファイルと空調機 2 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S235 熱流体・設備の物理 気象ファイルと空調機 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S235 · 2026-12-25 · hvac</span>
+  <h1>気象ファイルと空調機の 2 ページ（L3-6・L3-7）</h1>
+  <p class="lead">ReaderTMY3 の読み方と、ファン・ダンパー・コイルで組む小さな VAV の系統</p>
+  <div class="big">日射を <b>30 分ずらさず</b>に読むと、合成の年で誤差が <b>約 20 倍</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L3-6: 表の読み方、日射の 30 分のずれ、年の繰り返しと assert、太陽位置と空の温度</li>
+    <li>L3-7: ファンの曲線、ダンパー、固定速度と圧力の保持、コイルの熱、閉じた系統、VAVReheat の読み方</li>
+    <li>確かめる問い 6 問、試験 1 本、出典 [1103]〜[1118]、用語 3 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>日射をずらさずに読むと</td><td>二乗平均平方根の誤差 1.8 → 36.8 W/m²</td><td>合成の東京の 1 年</td></tr>
+    <tr><td>ダンパー 2 を閉じると</td><td>枝 1 が 0.300 → 0.410 kg/s（37 % 増）</td><td>ファン速度が一定</td></tr>
+    <tr><td>圧力を 100 Pa に保つと</td><td>枝 1 は 0.3000 kg/s、動力は 0.47 倍</td><td>PI、この系統</td></tr>
+    <tr><td>コイルの熱量は</td><td>10583 W（ファンの熱 235 W を含む）</td><td>ファンがコイルの上流</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L3-6 の気象の入力から L3-7 の空調機の系統への流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">L3-6 気象の入力</text>
+    <line class="svg-line" x1="240" y1="95" x2="310" y2="95"/>
+    <rect class="svg-box-accent" x="310" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="102" text-anchor="middle">L3-7 空調機の系統</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">VAVReheat を読む</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_tmyvav.py
+.venv/bin/python tests/test_hvac_tmyvav.py
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">31</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">16</span><span class="l">出典（1103〜1118）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>1.27.2 での再現（手元は 1.28.0-dev.beta.2 だけ）</li>
+    <li>VAVReheat のシミュレーションは未実行（checkModel だけ）</li>
+    <li>実データの誤差、EPW の変換、同梱データの利用条件は確かめていない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

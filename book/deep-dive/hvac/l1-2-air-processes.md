@@ -93,7 +93,7 @@ ADP が入口の露点 23.26 ℃ より高い 24 ℃ では、除湿が起きず
 - 前のページ: [L1-1 湿り空気の状態量](l1-1-psychrometrics.md)
 - 式の精度と圧力の影響: [L2-1 湿り空気の物性式](l2-1-moist-air-formulas.md)
 - コイル（熱交換器）の出口温度の式: [L1-3 熱交換器の設計式](l1-3-heat-exchanger.md)・[L2-2 ε-NTU 法と部分負荷](l2-2-effectiveness-ntu.md)
-- 空調機・VAV の組立: 準備中（L3-7）
+- 空調機・VAV の組立: [L3-7 空調機と VAV の組立](l3-7-ahu-vav-assembly.md)
 
 ## 出典
 

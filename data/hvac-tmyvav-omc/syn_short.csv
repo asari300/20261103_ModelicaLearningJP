@@ -1,0 +1,2 @@
+rc,rows,last_time,first_message
+255,76,262800,"t=266400.000000: ((weaDat.conTimMin.canRepeatWeatherFile or noEvent(time - weaDat.conTimMin.weaDatEndTim < 1800.0)), weaDat.conTimMin.canRepeatWeatherFile=false, weaDat.conTimMin.weaDatEndTim=262800) --> ""In WeaShort.weaDat.conTimMin: Insufficient weather data provided for the desired simulation period. The simulation time 266400 exceeds the end time 262800 of the weather data file."""

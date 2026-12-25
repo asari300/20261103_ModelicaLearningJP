@@ -23,10 +23,10 @@
 | 壁の層から、10 章の `G` を作るには。対流と放射は | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) |
 | 日射は、窓からどれだけ入るか | [L1-7](l1-7-solar-position.md)・[L2-14](l2-14-window-solar-gain.md) |
 | 換気と多室は、一室モデルに何を足すか | [L2-15](l2-15-ventilation-co2.md)・[L2-16](l2-16-multizone.md) |
-| 年間の計算に使う気象データは、どんな形か | [L1-8](l1-8-weather-data.md)・L3-6（準備中） |
+| 年間の計算に使う気象データは、どんな形か | [L1-8](l1-8-weather-data.md)・[L3-6](l3-6-weather-reader.md) |
 | 設備の容量は、何で決まるか。国内の計算方法とどう対応するか | [L1-9](l1-9-heat-load.md)・[L2-17](l2-17-peak-load-sizing.md)・[L3-12](l3-12-domestic-codes.md) |
 | 快適を、温度でなく指標で決めるには | [L2-18](l2-18-thermal-comfort.md) |
-| 空調機・VAV・熱源・端末は、部品からどう組むか | L3-7〜L3-11（準備中） |
+| 空調機・VAV・熱源・端末は、部品からどう組むか | [L3-7](l3-7-ahu-vav-assembly.md)・L3-8〜L3-11（準備中） |
 
 ## 話題の地図
 
@@ -138,8 +138,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L3-3 | [配管網と圧力の基準](l3-3-network-pressure.md) | MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方 | L2-4 | omc で実行 | あり |
 | L3-4 | [冷媒の物性と R134a](l3-4-r134a-media.md) | MSL の R134a の使い方と、サイクルの計算 | L1-5 | omc で実行 | あり |
 | L3-5 | [蓄熱槽のライブラリ部品](l3-5-storage-components.md) | Buildings と AixLib の蓄熱槽の部品の読み方 | L2-11 | omc で実行 | あり |
-| L3-6 | 気象ファイルの読み込み | ReaderTMY3 で気象ファイルを入力にする | L1-8 | omc で実行 | 準備中 |
-| L3-7 | 空調機と VAV の組立 | 空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる | L1-2・L2-2・L1-4 | 読むだけ | 準備中 |
+| L3-6 | [気象ファイルの読み込み](l3-6-weather-reader.md) | ReaderTMY3 で気象ファイルを入力にする | L1-8 | omc で実行 | あり |
+| L3-7 | [空調機と VAV の組立](l3-7-ahu-vav-assembly.md) | 空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる | L1-2・L2-2・L1-4 | 実験（Python）・omc で実行 | あり |
 | L3-8 | 熱源プラントの組立 | 冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる | L2-4・L3-7 | 読むだけ | 準備中 |
 | L3-9 | チラーと冷却塔 | チラーと冷却塔の部品の読み方 | L2-2・L2-8 | omc で実行 | 準備中 |
 | L3-10 | 地中熱と太陽熱 | 地中熱交換器と太陽熱集熱器の部品の読み方 | L2-2 | omc で実行 | 準備中 |
@@ -198,6 +198,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 冷凍サイクル（L1-5・L2-8・L3-4） | [exercises/refcycle.md](exercises/refcycle.md) | 手計算・実行・解釈・誤り | 9 |
 | 換気と多室（L2-15・L2-16） | [exercises/vent.md](exercises/vent.md) | 手計算・実行・解釈・誤り | 6 |
 | 日射と気象（L1-7・L1-8・L2-14） | [exercises/solar.md](exercises/solar.md) | 手計算・実行・解釈・誤り | 9 |
+| 気象ファイルと空調機（L3-6・L3-7） | [exercises/tmyvav.md](exercises/tmyvav.md) | 手計算・実行・解釈 | 6 |
 | ヒートポンプ（L2-9・L2-10） | [exercises/heatpump.md](exercises/heatpump.md) | 手計算・実行・解釈・誤り | 6 |
 | 熱負荷と設備容量（L1-9・L2-17） | [exercises/loads.md](exercises/loads.md) | 手計算・実行・解釈・誤り | 6 |
 | 熱的快適と国内の規準（L2-18・L3-12） | [exercises/comfort.md](exercises/comfort.md) | 手計算・実行・解釈・誤り | 6 |

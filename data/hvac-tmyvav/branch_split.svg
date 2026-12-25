@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Branch flows while damper 2 closes: fixed fan speed against a held duct pressure</title>
+<desc>Mass flow of the two branches in kg per second against the opening of damper 2 from 1 to 0.1, with damper 1 open. With the fan at a fixed speed the flow of branch 1 rises from 0.30 to about 0.41 kg/s. With the duct pressure held at 100 Pa it stays at 0.30.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.43" x2="698" y2="343.43" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.43" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.0</text>
+<line x1="78" y1="276.42" x2="698" y2="276.42" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="280.42" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.1</text>
+<line x1="78" y1="209.40" x2="698" y2="209.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="213.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="142.39" x2="698" y2="142.39" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="146.39" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.3</text>
+<line x1="78" y1="75.38" x2="698" y2="75.38" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="79.38" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="156.16" y1="354" x2="156.16" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="156.16" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="421.12" y1="354" x2="421.12" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="421.12" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="553.60" y1="354" x2="553.60" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="553.60" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,142.39 656.27,138.75 626.46,134.41 596.65,129.37 566.85,123.72 537.04,117.64 507.23,111.36 477.42,105.14 447.62,99.25 417.81,93.88 388.00,89.28 358.19,85.45 328.38,82.23 298.58,79.47 268.77,77.08 238.96,75.02 209.15,73.30 179.35,71.94 149.54,70.92 119.73,69.99 89.92,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,142.39 656.27,150.37 626.46,160.09 596.65,171.62 566.85,184.91 537.04,199.70 507.23,215.52 477.42,231.76 447.62,247.79 417.81,262.97 388.00,276.46 358.19,288.07 328.38,298.11 298.58,306.94 268.77,314.75 238.96,321.62 209.15,327.47 179.35,332.20 149.54,335.76 119.73,339.05 89.92,342.70" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,142.39 656.27,142.39 626.46,142.39 596.65,142.39 566.85,142.39 537.04,142.39 507.23,142.39 477.42,142.39 447.62,142.39 417.81,142.39 388.00,142.39 358.19,142.39 328.38,142.39 298.58,142.39 268.77,142.39 238.96,142.39 209.15,142.39 179.35,142.39 149.54,142.39 119.73,142.39 89.92,142.39" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="686.08,142.39 656.27,153.81 626.46,167.09 596.65,182.08 566.85,198.39 537.04,215.46 507.23,232.62 477.42,249.22 447.62,264.69 417.81,278.61 388.00,290.48 358.19,300.63 328.38,309.49 298.58,317.26 268.77,323.97 238.96,329.53 209.15,333.85 179.35,336.99 149.54,339.16 119.73,341.04 89.92,343.04" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 1, fixed fan speed (omc)</text>
+<line x1="329" y1="24" x2="347" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="353" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 2, fixed fan speed (omc)</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 1, duct pressure held (Python)</text>
+<line x1="371" y1="44" x2="389" y2="44" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="395" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">branch 2, duct pressure held (Python)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">opening of damper 2</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">mass flow (kg/s)</text>
+</svg>
