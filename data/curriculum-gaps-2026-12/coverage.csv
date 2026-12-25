@@ -44,7 +44,7 @@ P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発�
 P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,有,説明・実行（hvac L3-4。R134a のみ）,book/deep-dive/hvac/l3-4-r134a-media.md:1,R134a,R134a;R410A;R32;Refrigerants,,A06,浅,L3-4
 P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,有,説明・実行（hvac L2-8・L2-9。効率・隙間容積の体積効率・インバータと発停）,book/deep-dive/hvac/l2-9-heat-pump-part-load.md:17,体積効率,体積効率;圧縮機効率;容量制御;スクロール,,A07,浅,L2-8;L2-9
 P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,有,説明・実行（hvac L2-9・L2-10。R134a のサイクルの外気温依存・部分負荷・合成の気候での季節の COP・霜取りの損失の感度。APF・SCOP は定義の考え方だけ）,book/deep-dive/hvac/l2-10-seasonal-performance.md:50,霜取り,APF;SCOP;霜取り;デフロスト;定格能力,,A07,浅,L2-9;L2-10
-P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,成層の層モデルと Buildings・AixLib の部品は説明・実行（hvac L2-11・L3-5）。氷蓄熱・PCM・潜熱蓄熱は扱わない,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,氷蓄熱;貯湯,A08,浅,L2-11;L3-5;L3-9
+P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,有,成層の層モデルと Buildings・AixLib の部品は説明・実行（hvac L2-11・L3-5）。氷蓄熱は Buildings の氷蓄熱槽を説明・実行（hvac L3-9。SOC と熱流量の曲線、Python との照合）。PCM は材料の記録とモデルを読んだだけで実行は未。潜熱蓄熱・貯湯は扱わない,book/deep-dive/hvac/l3-9-chiller-cooling-tower.md:61,氷蓄熱,成層;氷蓄熱;貯湯;蓄冷;PCM,氷蓄熱;貯湯,A08,浅,L2-11;L3-5;L3-9
 P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,有,説明（hvac L1-8）・実行（hvac L3-6）。実行は TMY3 の `.mos` を読む ReaderTMY3 だけで、EPW の変換・拡張アメダス・標準年の作り方は説明（L1-8）に限る,book/deep-dive/hvac/l3-6-weather-reader.md:12,ReaderTMY3,気象データ;TMY;EPW;アメダス;標準年;WeatherData,,A12,浅,L1-8;L3-6
 P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,有,説明・実行（hvac L1-7・L2-14。合成の晴天）,book/deep-dive/hvac/l2-14-window-solar-gain.md:13,SHGC,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,,A10,浅,L1-7;L2-14
 P16,物理,壁体の熱貫流・多層壁・非定常熱伝導・熱橋,有,説明・実行（hvac L1-6・L2-12）。熱橋は説明だけで計算しない（L1-6）,book/deep-dive/hvac/l1-6-wall-heat-transmission.md:82,熱橋,熱貫流;多層壁;熱橋;U値;応答係数,,A09,浅,L1-6;L2-12;L3-12
@@ -52,7 +52,7 @@ P17,物理,対流・放射の熱伝達（熱伝達率・Nusselt・長波放射�
 P18,物理,多室・多ゾーン・室間の熱と空気の移動,有,説明・実行（hvac L2-16）,book/deep-dive/hvac/l2-16-multizone.md:1,多室,多室;室間;ゾーン分割,,A11,浅,L2-16
 P19,物理,換気・隙間風・換気回数・CO2,有,説明・実行（hvac L2-15）,book/deep-dive/hvac/l2-15-ventilation-co2.md:7,換気回数,隙間風;換気回数;漏気;外気量,,A11,浅,L2-15
 P20,物理,熱負荷計算（設計負荷・最大負荷・内部発熱・人体発熱・在室スケジュール）,有,説明・実行（hvac L1-9・L2-17。合成の室と日の負荷の足し上げ・暖房の設計負荷と時刻ごとの負荷・同時使用率・容量の余裕。国内の算定方法は再現しない）,book/deep-dive/hvac/l1-9-heat-load.md:13,熱負荷,熱負荷;負荷計算;人体発熱;在室;設計負荷,,A13,無,L1-9;L2-17
-P21,物理,熱源機器（ボイラ・チラー・冷却塔・地中熱・太陽熱・CHP）,浅,蒸気サイクルのボイラだけ。地中熱と太陽熱は hvac L3-10（地中熱は無限線熱源と 2 日〜70 日で一致し、集熱器は入口 20〜90 ℃・流量 0.01〜0.1 kg/s で実行。omc 1.28.0-dev.beta.2）。チラー・冷却塔・熱源プラントは L3-8・L3-9 が未執筆,book/chapters/14-clara.md:5,ボイラ,チラー;冷却塔;地中熱;太陽熱;コージェネ,チラー;冷却塔;地中熱,A16,浅,L3-8;L3-9;L3-10
+P21,物理,熱源機器（ボイラ・チラー・冷却塔・地中熱・太陽熱・CHP）,有,蒸気サイクルのボイラ（章）。地中熱と太陽熱は hvac L3-10（地中熱は無限線熱源と 2 日〜70 日で一致し、集熱器は入口 20〜90 ℃・流量 0.01〜0.1 kg/s で実行。omc 1.28.0-dev.beta.2）。チラーと冷却塔の部品の式と掃引は hvac L3-9、チラー・冷却塔・ポンプ・負荷で組んだ小さな熱源プラントの 1 日の電力は hvac L3-8（omc 1.28.0-dev.beta.2）。ボイラの機器モデルとコージェネ（CHP）は扱っていない,book/deep-dive/hvac/l3-9-chiller-cooling-tower.md:1,チラー,チラー;冷却塔;地中熱;太陽熱;コージェネ,チラー;冷却塔;地中熱,A16,浅,L3-8;L3-9;L3-10
 P22,物理,熱輸送の遅れ・地区配管（PlugFlowPipe）,有,説明・実行・演習（11・12 章）,book/chapters/11-buildings.md:6,輸送遅れ,,,-,有,
 P23,物理,熱的快適（PMV・PPD・作用温度）,有,作用温度は実行、PMV・PPD は要素の説明だけ（式は再現しない。hvac L2-18）,book/deep-dive/hvac/l2-18-thermal-comfort.md:86,PMV,PMV;PPD;作用温度;温冷感,,A14,無,L2-18
 P24,物理,端末（放熱器・ファンコイル・床暖房・放射パネル）,有,説明・実行（hvac L3-11。放熱器は流量 0.1〜1.0 倍・供給 35〜75 ℃・5 と 20 要素で実行、ファンコイルは読むだけ、床暖房・放射パネルは扱わない）,book/deep-dive/hvac/l3-11-terminals-pv-battery.md:15,RadiatorEN442_2,床暖房;ファンコイル;放射暖房;放射パネル,,A16,浅,L3-11

@@ -6,12 +6,12 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 415 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 105 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 107 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 731 | 27 |
+| 合計 | | 747 | 27 |
 
 主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 729 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
@@ -1005,3 +1005,24 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1132] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Electrical/DC/Storage/BaseClasses/Charge.mo — Buildings v12.1.2 `Electrical/DC/Storage/BaseClasses/Charge.mo`（PAct（35 行）、der(SOC)（36 行）、when と assert（41〜46 行）。掘り下げ hvac L3-11） 〔本文、2026-12-25〕
 [1133] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/DHC/Loads/BaseClasses/PartialFanCoil4Pipe.mo — Buildings v12.1.2 `DHC/Loads/BaseClasses/PartialFanCoil4Pipe.mo`（暖房コイル DryCoilEffectivenessNTU（45 行）、冷房コイル WetCoilEffectivenessNTU（65 行）、説明（PI 制御、空気量、室温の入力）。FanCoil4Pipe.mo も取得し、PartialFanCoil4Pipe を拡張する 37 行だと確かめた。掘り下げ hvac L3-11） 〔本文、2026-12-25〕
 [1134] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/SolarCollectors/EN12975.mo — Buildings v12.1.0 の 17 ファイル（`Fluid/Geothermal/…`、`Fluid/SolarCollectors/…`、`Fluid/HeatExchangers/Radiators/RadiatorEN442_2.mo`、`Electrical/…`、`DHC/Loads/BaseClasses/…`）。同じパスを v12.1.2 と `cmp` し、12 が同一、5 つの差（`Battery.mo` の注釈、`GroundTemperatureResponse.mo` の `when` の書き換え、`temperatureResponseMatrix.mo` の型の宣言、`gFunction.mo` の配列の初期化、`EN12975.mo` の注釈）を `diff` で読んだ。掘り下げ hvac L3-10・L3-11 〔本文、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L3-8・L3-9、S238）
+
+`book/deep-dive/hvac/` のチラー・冷却塔・氷蓄熱と熱源プラントのページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。すべて Buildings のタグ v12.1.2 のファイルを `curl -sL` で取得し（HTTP 200）、手元の Buildings 12.1.2 と一致することを `cmp` で確かめた。v12.1.0（CI が使う版）の同じ 16 ファイルも取得して比べ、物理の式は同じで、違いは図の注釈の 3 か所と `defaultComponentName` の綴りだけだった。
+
+[1135] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/ElectricEIR.mo — Buildings v12.1.2 `Fluid/Chillers/ElectricEIR.mo`（ElectricEIR（DOE-2 と EnergyPlus の電気チラーの係数法。能力と電力の曲線に蒸発器出口温度と凝縮器入口温度を使う）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1136] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/BaseClasses/PartialElectric.mo — Buildings v12.1.2 `Fluid/Chillers/BaseClasses/PartialElectric.mo`（`QEva_flow_ava`・`PLR1`・`PLR2`・`CR`・`P`・`QCon_flow`・`COP` の式、`PLRMin`・`PLRMinUnl`・`PLRMax` の意味、双二次の関数 `biquadratic`。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1137] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/Data/ElectricEIR.mo — Buildings v12.1.2 `Fluid/Chillers/Data/ElectricEIR.mo`（記録 `ElectricEIRChiller_McQuay_WSC_471kW_5_89COP_Vanes` の定格（471.2 kW、COP 5.89、流量、温度の範囲）と 3 組の係数だけ。ファイルは 487708 バイトで約 160 の記録を持ち、全体は読んでいない。EnergyPlus と DOE-2 の資料から来たという注記。掘り下げ hvac L3-9。該当の記録だけ読み、ファイル全体は読んでいない） 〔一部、2026-12-25〕
+[1138] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/Carnot_TEva.mo — Buildings v12.1.2 `Fluid/Chillers/Carnot_TEva.mo`（`Carnot_TEva`（蒸発器側の温度でカルノー COP に効率を掛けるチラー。`COP_nominal` などの引数と容量の上限が無いこと）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1139] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Chillers/BaseClasses/Carnot.mo — Buildings v12.1.2 `Fluid/Chillers/BaseClasses/Carnot.mo`（`TConAct = T + QCon/QConNom·TAppCon`、`TEvaAct = T - QEva/QEvaNom·TAppEva` の式、`COP = etaCarnot·COPCar·etaPL`、部分負荷の多項式 `a`。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1140] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/YorkCalc.mo — Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/YorkCalc.mo`（`YorkCalc`（アプローチの相関、設計点で `FRWat0` を解く、ファンの出力と `fraFreCon`・`yMin`、`TAppCor` の分岐）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1141] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/Correlations/yorkCalc.mo — Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/Correlations/yorkCalc.mo`（27 個の係数の相関 `yorkCalc`（入力の範囲、湿球 −34.4〜26.7 °C、レンジ 1.1〜22.2 K、水と空気の流量比）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1142] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/Merkel.mo — Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/Merkel.mo`（`Merkel`（等価な湿り空気の ε-NTU、`ratWatAir`、`UACor` の補正）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1143] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/BaseClasses/Merkel.mo — Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/BaseClasses/Merkel.mo`（`Merkel` の計算（ε-NTU、定格の UA、改訂の注記）。v12.1.0 とは図の注釈だけが違う。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1144] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/CoolingTowers/FixedApproach.mo — Buildings v12.1.2 `Fluid/HeatExchangers/CoolingTowers/FixedApproach.mo`（`FixedApproach`（出口水温 = 入口空気の湿球温度 + `TApp`）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1145] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/Tank.mo — Buildings v12.1.2 `Fluid/Storage/Ice/Tank.mo`（氷蓄熱槽 `Tank`（`SOC_start`、`Hf`、`TFre`、熱流量の制限、`m_flow_nominal`）。v12.1.0 とは `defaultComponentName` の注釈の綴りだけが違う。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1146] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/BaseClasses/Tank.mo — Buildings v12.1.2 `Fluid/Storage/Ice/BaseClasses/Tank.mo`（氷蓄熱槽の `q*Δt` の曲線と LMTD* の式、充放電の `x`、`SOC` の積分。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1147] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/BaseClasses/StateOfCharge.mo — Buildings v12.1.2 `Fluid/Storage/Ice/BaseClasses/StateOfCharge.mo`（`SOC` の積分と `discharged`・`charged` の判定（`SOC_start = 0` で充電が始まらないことの元）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1148] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo — Buildings v12.1.2 `Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo`（氷蓄熱槽の記録 `EnergyPlus`（充電と放電の係数 6 個ずつ、刻み 3600 s）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1149] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Data/SolidsPCM.mo — Buildings v12.1.2 `HeatTransfer/Data/SolidsPCM.mo`（相変化材料の記録 `PCM020`（k、d、c、固相と液相の温度 23 °C と 27 °C、潜熱 38900 J/kg、出典 Feustel 1995）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
+[1150] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Conduction/SingleLayer.mo — Buildings v12.1.2 `HeatTransfer/Conduction/SingleLayer.mo`（`SingleLayer`（相変化があるとき内部エネルギー `u` を従属変数にして `ρ ∂u/∂t = k ∂²T/∂s²` を解く）。相変化に関わる部分だけ読んだ。掘り下げ hvac L3-9。相変化の部分だけ読み、ファイル全体は読んでいない） 〔一部、2026-12-25〕
