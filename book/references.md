@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 343 | 21 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 349 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 42 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 593 | 27 |
+| 合計 | | 599 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 591 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 597 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -825,3 +825,9 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [939] https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4 — NIST Chemistry WebBook: water, phase change data（Antoine 式の係数。掘り下げ hvac L2-1） 〔一部（Antoine の表のみ）、2026-12-25〕
 [940] https://en.wikipedia.org/wiki/International_Standard_Atmosphere — International Standard Atmosphere（Wikipedia。二次資料。海面の圧力と温度減率。掘り下げ hvac L2-1） 〔一部（海面の値と減率の行のみ）、2026-12-25〕
 [941] https://en.wikipedia.org/wiki/Dew_point — Dew point（Wikipedia。二次資料。Magnus 式の定数の組。掘り下げ hvac L2-1） 〔一部（Magnus 式の節のみ）、2026-12-25〕
+[955] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/DryCoilEffectivenessNTU.mo — Buildings 12.1.2 `DryCoilEffectivenessNTU.mo`（掘り下げ hvac L2-2） 〔本文、2026-12-25〕
+[956] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/HADryCoil.mo — Buildings 12.1.2 `HADryCoil.mo`（掘り下げ hvac L2-2） 〔本文、2026-12-25〕
+[957] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/epsilon_ntuZ.mo — Buildings 12.1.2 `epsilon_ntuZ.mo`（掘り下げ hvac L2-2） 〔本文、2026-12-25〕
+[958] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/lmtd.mo — Buildings 12.1.2 `lmtd.mo`（掘り下げ hvac L1-3） 〔本文、2026-12-25〕
+[959] https://en.wikipedia.org/wiki/Logarithmic_mean_temperature_difference — Logarithmic mean temperature difference（Wikipedia、掘り下げ hvac L1-3） 〔本文、2026-12-25〕
+[960] https://en.wikipedia.org/wiki/NTU_method — NTU method（Wikipedia、掘り下げ hvac L1-3・L2-2） 〔本文、2026-12-25〕

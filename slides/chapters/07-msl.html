@@ -3,7 +3,7 @@
 <li><code>package.mo</code> が引く MSL のクラスを数え、どのコネクタでつながるかを読める。</li>
 <li><code>uses</code> で要求した版と、処理系が読み込んだ版を区別して書ける。</li>
 </ul>
-<p>前提は <a href="03-language.html">03</a>（宣言）と <a href="04-acausal.html">04</a>（接続）です。時間は 45 分。次は <a href="08-basic-models.html">08</a> です。</p>
+<p>前提は <a href="03-language.html">03</a>（宣言）と <a href="04-acausal.html">04</a>（接続）です。時間は 45 分。</p>
 </section><section class="slide" id="slide-2" aria-label="原理: 最上位のパッケージ"><h2>原理: 最上位のパッケージ</h2><p>MSL は Modelica Association が言語と並行して開発する無償のライブラリで、機械・電気・磁気・熱・流体・制御の部品を含みます [10]。<code>Modelica</code> の下に 17 のパッケージが並び、v4.0.0 と v4.1.0 で同じです [210]。主軸の建築設備・熱流体・制御は Thermal・Fluid・Media・Blocks に当たります。</p>
 <p>右の列はこの教材の <code>package.mo</code> が引く異なるクラスの数です。</p>
 <table>
@@ -251,7 +251,7 @@
   F[Fluid 3] --&gt;|FluidPort| FC[FluidCircuit]
   Me[Media 1] --&gt;|Medium| FC
 </code></pre>
-<p>左が領域、数字が引くクラス数、右が部品をつなぐ model、矢印の上の語がコネクタの型です。</p>
+<p>左が領域、数字が引くクラス数、右が model、矢印の上がコネクタの型です。</p>
 </section><section class="slide" id="slide-8" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Modelica/msl_usage.py
 python3 -m unittest tests.test_ch07_msl_usage -v
 omc src/Modelica/msl_version.mos
@@ -303,14 +303,14 @@ python3 src/Modelica/verify_msl_examples.py /tmp/msl-examples.log data/cache/msl
 </section><section class="slide" id="slide-11" aria-label="演習"><h2>演習</h2><p><a href="../../book/exercises/07.md">演習 07</a> の「数える」「領域」「端子」「版」「誤りの指摘」「動かして比べる」と発展問題の 7 問。</p>
 <p>図解は <a href="../../book/figures/explainers/ch07-msl-usage-map.html">ch07-msl-usage-map.html</a>、ノートは <code>src/marimo/ch07_msl_usage_map.py</code>（<a href="../../src/marimo/README.md">開き方</a>）。</p>
 </section><section class="slide" id="slide-12" aria-label="まとめと次の章"><h2>まとめと次の章</h2><ul>
-<li>MSL は 17 のパッケージで、この教材は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。</li>
+<li>この教材の <code>package.mo</code> は Electrical・Mechanics・Fluid・Thermal・Media の 15 クラスだけを引きます。</li>
 <li>部品は領域のコネクタでつながり、端子は <code>extends</code> の先に書いてあります。</li>
 <li>この教材は MSL 4.1.0 を要求し、4.1.0 が読み込まれます。版は処理系の出力で確かめます。</li>
 </ul>
 <p>次は <a href="08-basic-models.html">08</a> です。</p>
 </section><section class="slide" id="slide-13" aria-label="制約と出典"><h2>制約と出典</h2><ul>
 <li>確認日: 2026-12-02 UTC（[55][56] の本文の取得と数値例 3 の実行は 2026-12-03）。数えたのは Python 3.12（手元）。CI は OpenModelica 1.27.2。</li>
-<li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引きません。</li>
+<li>範囲: 数えるのは <code>package.mo</code> の名前の字面で、<code>extends</code> の先と <code>import</code> は数えません。<code>ThermalPlant.mo</code> と <code>Decay.mo</code> は MSL を引かず、掘り下げ資料の実験のモデル（<code>hvac-experiments/</code>）は数えません。</li>
 <li>【未確認】: 実行しなかった <code>Examples</code> の中身。</li>
 <li>配布元のファイルは全文を取得し、必要な宣言を読みました。[10] は他章では要旨で、この章は全文です。端子の表で番号の無い行と数値例 3 の 3 つは、手元の MSL 4.1.0 の <code>.mo</code> の宣言を読みました（URL の出典は未登録）。</li>
 </ul>

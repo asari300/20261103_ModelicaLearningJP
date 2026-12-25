@@ -34,7 +34,7 @@ L32,言語,初期化（start・fixed・initial equation・整合初期値）,有
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,
 P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
 P02,物理,顕熱と潜熱・除湿・加湿・結露,有,説明・実行（hvac L1-2）,book/deep-dive/hvac/l1-2-air-processes.md:15,潜熱,潜熱;除湿;加湿;結露,,A01,浅,L1-2
-P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,浅,「熱交換器」を名前で,book/chapters/14-clara.md:7,熱交換器,LMTD;対数平均温度差;有効度;heat exchanger,LMTD;対数平均温度差;有効度,A02,浅,L1-3;L2-2
+P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,有,説明・実行（hvac L1-3 ほか）,book/deep-dive/hvac/l1-3-heat-exchanger.md:1,対数平均温度差,LMTD;対数平均温度差;有効度;heat exchanger,,A02,浅,L1-3;L2-2
 P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,浅,「空調機」を名前で,book/chapters/11-buildings.md:13,空調機,AHU;全熱交換;外気導入;VAV,全熱交換;外気導入;VAV,A15,浅,L3-7
 P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,浅,配管の抵抗曲線と圧力境界の運転点だけ,book/chapters/09-fluid-media.md:7,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,ポンプ曲線;ファン曲線;揚程,A03,浅,L1-4;L2-3;L3-2
 P06,物理,配管網の流量配分・分岐・バランス・差圧制御,無,,,,管網;Hardy Cross;流量配分;バランシング;差圧,管網;Hardy Cross;流量配分,A04,無,L2-4

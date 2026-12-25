@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S217 熱交換器の 2 ページ（L1-3・L2-2） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S217 熱交換器の 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S217 · 2026-12-25 · 本編の掘り下げ資料</span>
+  <h1>熱交換器の 2 ページ（L1-3・L2-2）</h1>
+  <p class="lead">熱流体・設備の物理の第 3 の系列で、熱交換器の設計式と ε-NTU 法・部分負荷を書いた</p>
+  <div class="big">同じ <b>UA</b>・同じ入口で、向流は並流より <b>22.7 %</b> 大きい。ただし片側が一定温度なら同じ</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>持ち分 hx の 2 ページ（L1-3、L2-2）を書く</li>
+    <li>実験は標準ライブラリだけの Python。omc は L2-2 の 1 回だけ</li>
+    <li>各ページに実験・図・よくある誤りを置き、演習 6 問を試験で照合する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>範囲の外で結果が逆になるところ</h1>
+  <table>
+    <tr><th>主張</th><th>この条件</th><th>外</th></tr>
+    <tr><td>向流は並流より大きい</td><td>C_min/C_max = 0.8 で 22.7 %</td><td>片側が一定温度なら同じ</td></tr>
+    <tr><td>LMTD の不動点反復</td><td>UA 1000 W/K 以下で収束</td><td>UA 2500 W/K 以上で失敗</td></tr>
+    <tr><td>流量 50 % で熱量は 71.9 %</td><td>水側抵抗 40 %</td><td>水側抵抗 9 % なら UA 一定に近づく</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">突き合わせ</span>
+  <h1>Python と omc（Buildings 12.1.2）</h1>
+  <ul>
+    <li>Q は Z が 0.97 未満の 74 行で相対差 1e-8 未満</li>
+    <li>差が出たのは Z = 0.975 の 2 行だけ（0.0221 %、0.0231 %）</li>
+    <li>原因は、頭打ちが始まる Z = 0.97 と符合する、までにとどめた</li>
+    <li>omc は 1.28.0-dev.beta.2。1.27.2 では未実行</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_hx.py
+.venv/bin/python -m unittest tests.test_hvac_hx</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">6</span><span class="l">演習の問い（全部を試験で照合）</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">ページ（約 3950 字）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>omc 1.27.2 と Buildings 12.1.0 での同じ結果（CI で回す）</li>
+    <li>直交流のコイルと、ε-NTU の離散化版の読み</li>
+    <li>ノート（marimo）は書いていない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
