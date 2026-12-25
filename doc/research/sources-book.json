@@ -13554,7 +13554,7 @@
     {
       "id": 1027,
       "title": "EnergyPlus Engineering Reference `coils.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13562,6 +13562,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、暖房コイルの霜の節（表面温度の式、Δω、オンデマンドの霜取り）と、HSPF の節（ビンの式、部分負荷係数、Cd の既定）を読んだ。ファイル全体（約 540 KB）は読んでいない。版は固定でない（S225）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイル（約 520 KB）を取得し、霜の節の式（0.82 T − 8.589、1/(1 + 0.01446/Δω)、0.875 と 0.954）と、単速の HSPF の節（電力 = X E δ / PLF、PLF = 1 − Cd(1 − X)、Cd の既定 0.25）が develop と同じであることを確かめて、URL をタグに固定した。多速の節は Cd の最小 0.25。ファイル全体は読んでいない（S229）。",
           "chapters": [
             "deep-dive"
           ]

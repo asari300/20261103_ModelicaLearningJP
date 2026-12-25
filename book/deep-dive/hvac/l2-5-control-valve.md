@@ -66,7 +66,7 @@ q(x) = 1 / √( β/f(x)² + 1 - β )
 
 Python の標準ライブラリで実行（手元、Python 3.14.7）。コードは [`src/Python/hvac/network.py`](../../../src/Python/hvac/network.py)、表は [`data/hvac-network/`](../../../data/hvac-network/installed.csv)（`installed.csv`・`coil_linearity.csv`・`valve_series_comparison.csv`）です。
 
-omc（手元の 1.28.0-dev.beta.2、MSL 4.1.0、1.27.2 では未実行）では、`ValveIncompressible`（等比率、`R = 50`、全開で 6 kg/s・20 kPa）と `StaticPipe`（50 mm、10 m と 40 m）を 100 kPa の境界の間に直列に置き、開度を変えました。全開の流量は 9.82 と 6.25 kg/s で、弁権限は 0.54 と 0.22（弁の圧力損失 ÷ 100 kPa）です。流量の比は開度 0.1 で 0.040（式 0.040）と 0.063（式 0.063）、開度 0.5 で 0.191（式 0.192）と 0.291（式 0.293）で、全開度で式との差は 0.005 以内でした。式は残りの抵抗を流量の 2 乗と置いたので、配管の摩擦係数の変化がこの差になります。Python の弁と配管の式との相対差は 2.6e-9 以内です。
+omc（手元の 1.28.0-dev.beta.2、MSL 4.1.0、1.27.2 では未実行）では、`ValveIncompressible`（等比率、`R = 50`、全開で 6 kg/s・20 kPa）と `StaticPipe`（50 mm、10 m と 40 m）を 100 kPa の境界の間に直列に置き、開度を変えました。全開の流量は 9.82 と 6.25 kg/s で、弁権限は 0.54 と 0.22（弁の圧力損失 ÷ 100 kPa）です。流量の比は開度 0.1 で 0.040（式 0.040）と 0.063（式 0.063）、開度 0.5 で 0.191（式 0.192）と 0.291（式 0.293）で、全開度で式との差は最大 0.0051（40 m の開度 0.7）でした。式は残りの抵抗を流量の 2 乗と置いたので、配管の摩擦係数の変化がこの差になります（Python で配管の損失を全開の抵抗の 2 乗に固定すると、差は 4e-15 以下）。Python の弁と配管の式との相対差は 2.6e-9 以内ですが、Python は MSL の式を写したので、式の独立の検証ではありません。
 
 ```bash
 python3 src/Python/figures/fig_hvac_network.py
