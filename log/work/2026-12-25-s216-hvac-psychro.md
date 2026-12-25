@@ -33,12 +33,12 @@ S215 の骨格の持ち分 (a) psychro（湿り空気）の 4 ページ（L1-1�
 ## 検証
 
 - 地の文の字数（`prose_chars`）: L1-1 2758、L1-2 3051、L2-1 2734、L3-1 3661（範囲 2500〜4000、試験が落とす外側は 2000〜4500）。図は 4 枚、いずれも 40 KB 以下（5984〜8522 バイト）。
-- 試験（手元、実行した）: `test_hvac_psychro` 23 件、`test_hvac_psychro_exercises` 5 件、`test_deep_dive_shape`、`test_curriculum_gaps`、`test_entry_docs_counts`、`test_references_status` を合わせて 75 件 OK。
+- 試験（手元、実行した。main の S217 を取り込んだあと）: `test_hvac_psychro` 23 件、`test_hvac_psychro_exercises` 5 件、`test_hvac_hx`、`test_deep_dive_shape`、`test_curriculum_gaps`、`test_entry_docs_counts`、`test_references_status`、`test_ch07_msl_usage` を合わせて 107 件 OK。
 - 演習: 12 問、解答の数字は試験が計算し直す。解答に書かれた有効な数字（小数点・指数を含むか 10 以上の整数。問題文で与えた数を除く）はすべて一致（照合した数字の個数は試験が 40 超を要求）。
-- `build_figures.py --check`: 47 モジュール・510 ファイル・差 0・エラー 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S216 を含む）、リンク 文書 872 件・相対リンク 1994 件・切れ 0 件。
-- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --prefix site --ignore-scripts` → `npm run build --prefix site` → `tests/test_site_build.py`）: 170 ページをビルド、16 件 OK。
+- `build_figures.py --check`: 48 モジュール・527 ファイル・差 0・エラー 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S216 を含む）、リンク 文書 877 件・相対リンク 2000 件・切れ 0 件。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --prefix site --ignore-scripts` → `npm run build --prefix site` → `tests/test_site_build.py`）: 173 ページをビルド、16 件 OK。
 - omc（手元、実行した）: v1.28.0-dev.beta.2+cmake、MSL 4.1.0、モデル 5 つ（`SweepT`・`SweepPhi`・`SweepP`・`BasePoint`・`WrongX`）、約 18 秒、警告 0 件。**1.27.2 では未実行**。Python と omc は、飽和水蒸気圧・`X`・`x`・相対湿度・密度・飽和 `x`・露点が相対 1e-11 以下（露点は 5e-10 K 以内）で一致。エンタルピー（乾き空気 1 kg あたり）だけ最大 56.7 J/kg（0.052 %、42 ℃）。差は「乾き空気の項 + 水蒸気の項」に 1e-3 J/kg 以内で分解でき、乾き空気の比熱（MSL の約 1004.3 と Python の 1006）が主。MSL の多項式の係数は読んでいない（【未確認】）。
-- core 全体: 下の「core」の欄（PASS=1779 FAIL=1。落ちた 1 件は想定どおり）。
+- core 全体: 下の「core」の欄（PASS=1801 FAIL=0）。
 - 取得: 出典 5 件（[937] は本文、[938]〜[941] は一部）を `curl -sL` で 1 URL 1 回。AMS の Stull（[942]）は 403 で未取得、MSL の Examples の URL は 404 で使っていない。
 - yomiyasu（3.4.1）: L1-1・L2-1・L3-1 に各 1 回 run と verify。run は `20261225T010322Z-beba16d9`・`20261225T010324Z-0243db2d`・`20261225T010327Z-57f96e33`、すべて `meaning_risk=0`、verify 合致。読点 8 件と文末 1 か所だけ直した。「版」を「バージョン」に替えていない。
 - 漏洩検査（`git diff main` の追加行）: ログイン名・メール・トークン・`/home/`・課金・支払・支出上限・payment・spending limit・billing に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ。
@@ -46,10 +46,11 @@ S215 の骨格の持ち分 (a) psychro（湿り空気）の 4 ページ（L1-1�
 
 ## core
 
-- core 全体（`scripts/validate_all.py`、最後の直しのあと、手元、実行した。`git merge main` は Already up to date で main は ff0806a のまま）: **PASS=1779 FAIL=1 SKIP=0**（1780 件、1004 秒）。
-- 落ちた 1 件は `test_ch07_msl_usage.Counts.test_only_package_mo_names_msl_classes`（`src/Modelica/` の `.mo` に `Modelica.` と書けるのは `package.mo` だけ）で、自分の `src/Modelica/hvac-experiments/psychro/PsychroProbe.mo` が当たった。**想定どおり**: 親の決まりは「モデルは `.mo` のまま置く。見張りは自分では触らない」で、S217 が `src/Modelica/hvac-experiments/` の下を見張りから除く直しを入れ、親が main に入れる。それを取り込んだあとに core をもう一度回す（未実行）。
-- 途中で一度、モデルを Python の文字列へ移して PASS=1780 FAIL=0 にした（`git revert` で戻した。親の決まりに反するため）。この結果は今の枝には当てはまらない。
+- core 全体（`scripts/validate_all.py`、main の 55b576c（S217 を含む）を `git merge main` で取り込んだあと、手元、実行した）: **PASS=1801 FAIL=0 SKIP=0**（1801 件、717 秒）。ほかの実行は見えなかった。
+- `test_ch07_msl_usage`（`src/Modelica/` の `.mo` に `Modelica.` と書けるのは `package.mo` だけ）は、S217 の直し（`hvac-experiments/` の下を除く）で通る。取り込む前は、自分の `PsychroProbe.mo` が当たる 1 件だけが落ちていた（PASS=1779 FAIL=1。想定どおり）。
+- 親の決まり（モデルは `.mo` のまま置く）に反して、一度モデルを Python の文字列へ移した。`git revert` で戻した。
 - 引用の検出（`test_deep_dive_shape`）は `[937][938]` の 2 つ目を数えない。4 ページに続けて書いた引用は無い（`[937]、[938]` の形）。
+- 取り込みで衝突した 9 ファイル（`book/references.md`・`book/glossary.md`・`book/deep-dive/hvac/index.md`・`doc/research/sources-book.json`・`coverage.csv`・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`・`handoff/manifest.json`）は、両方残して解いた。参照の件数の表は 本文 349・一部 42・合計 599（番号のある出典 597 件）に直した。`sources-book.json` は main を土台に [937]〜[941] を足して、JSON として読めることを確かめた。マーカーは 0 件。
 
 ## 残したこと
 
