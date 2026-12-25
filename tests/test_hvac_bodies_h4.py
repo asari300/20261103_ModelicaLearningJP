@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'data/hvac-bodies-audit-2026-12-h4'))
 import heatpump as H            # noqa: E402
 import network as N             # noqa: E402
 import build_h4_records as B    # noqa: E402
+import refcycle as RC           # noqa: E402
 
 DEEP = ROOT / 'book/deep-dive/hvac'
 REC = ROOT / 'data/hvac-bodies-audit-2026-12-h4'
@@ -86,6 +87,11 @@ class HeatPumpPartLoad(unittest.TestCase):
         self.assertIn('暖房運転では外気が上がると COP が上がり、冷房運転では下がります', text)
         self.assertIn('isentropicEnthalpy', text)
         self.assertIn('8.7 %', text)
+
+    def test_msl_isentropic_enthalpy_misses_the_work_by_up_to_8_7_percent_on_the_grid(self):
+        # 本文の等エントロピー仕事の格子（5 x 5、η = 1、過熱・過冷却 0）で、MSL の isentropicEnthalpy による仕事の相対ずれの最大
+        worst = max(abs(r['h2s_msl'] - r['h2s']) / (r['h2s'] - r['h1']) for r in RC.cases() if r['g'] == 4 and r['eta'] == 1.0 and r['dTsh'] == 0.0 and r['dTsc'] == 0.0)
+        self.assertEqual(round(worst * 100, 1), 8.7)
 
     def test_cooling_cop_also_rises_with_outdoor_air_in_the_first_table(self):
         # 旧い文「暖房の COP は上がるが冷房の COP は下がる」は外気で並べた最初の表の冷房 COP 列と食い違う
