@@ -26,6 +26,10 @@
 | L3-5「omc の結果」 | omc の損失の熱流は、初めに … / `StratifiedEnhanced` の 10 層（0.816）は、`Stratified` の … | omc の損失の熱流は初めに … / `StratifiedEnhanced` の 10 層（0.816）は `Stratified` の … |
 | L3-5「AixLib」 | 逆転の扱いは、L2-11 の … / 層の番号は、AixLib の … / Buildings v12.1.2 とは 注釈の末尾 … | 逆転の扱いは L2-11 の … / 層の番号は AixLib の … / Buildings v12.1.2 とは注釈の末尾 …（余分な空白を 1 つ詰めた） |
 
+## 推敲のあとに足した文（推敲ではない）
+
+S229 の監査で分かった書き方に合わせて、L3-5 に 2 か所の文を足した（「実装の照合で、式の独立の検証ではない」）。足したあとの L3-5 を同じ元（読点を外した後の版）と比べて run をやり直した（run `20261225T104900Z-32d27256`）。diff の「意味が変わる恐れ」2 件は、この足した文そのもので、yomiyasu が直した箇所ではない。meaning_risk は 2、verify は合った。
+
 ## 直さずに残したもの
 
 - 長い主語や条件の枠のあとの読点（「残った最大 9.3e-6 K は、」「AixLib の `PartialStratified` は、ライブラリ名を揃えて比べると、」「Buildings の `Stratified`・`StratifiedEnhanced` が、」など）は、掛かり先が見えにくくなるので残した。
