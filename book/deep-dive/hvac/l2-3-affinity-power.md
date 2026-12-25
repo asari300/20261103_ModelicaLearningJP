@@ -87,7 +87,7 @@ python3 -m unittest tests/test_hvac_pumpfan.py
 
 - [L1-4 ポンプ・ファンの特性曲線と運転点](l1-4-pump-fan-curve.md): 運転点の求め方と、静圧
 - [L3-2 ポンプ・ファンのモデル](l3-2-fluid-movers.md): MSL のポンプが回転数でどう揚程を変えるか（omc で実行）
-- 制御弁の特性（L2-5）: 準備中
+- 制御弁の特性: [L2-5 制御弁の特性](l2-5-control-valve.md)
 
 ## 出典
 

@@ -104,7 +104,8 @@ def rows_l19():
         az_csv.append((name, pt, ht, pt / L.FLOOR, p0, h0, pt / p0 - 1))
     # does the mass always lower the peak of the sensible load?  azimuth x radiant share x C x UA
     n_up, n_all, worst = 0, 0, None
-    for az in range(-180, 181, 15):
+    # -180 and 180 degrees are the same window (north): the grid starts at -165 so that every direction is counted once (S234)
+    for az in range(-165, 181, 15):
         for f in (0.0, 0.3, 0.7, 1.0):
             for cm in (1e6, 3e6, 6e6, 12e6, 24e6):
                 for um in (240.0, 480.0, 960.0):
