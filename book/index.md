@@ -28,7 +28,7 @@
 | 建築設備実務 | 症状から選ぶなら [L1-8](deep-dive/solvers/l1-8-choosing.md)。OpenModelica の `-s` は [L3-1](deep-dive/solvers/l3-1-openmodelica-solvers.md)、FMU の中の積分法は [L3-5](deep-dive/solvers/l3-5-fmu-embedded-solvers.md)（21 章の続き） | 16 章の `N_runs × t_run` は [L1-1](deep-dive/optimization/l1-1-sweep-and-doe.md)・[L1-11](deep-dive/optimization/l1-11-cost-reproducibility.md)、22 章の掃引は L1-1、28 章の 1 ステップ MPC の続きは [L1-9](deep-dive/optimization/l1-9-multistep-mpc.md)、33 章は [L1-2](deep-dive/optimization/l1-2-sensitivity.md)・[L1-3](deep-dive/optimization/l1-3-identification.md)・[L1-8](deep-dive/optimization/l1-8-monte-carlo.md) | 付録: 手を動かしたくなったら Jupyter（Julia）か OMNotebook。ノート: `dd_optimization_sweep.py`・`dd_optimization_sensitivity.py`・`dd_optimization_identify.py`・`dd_optimization_mpc.py` |
 | 連成・研究 | 25 章の連成の master は [L3-7](deep-dive/solvers/l3-7-master-algorithm.md)（刻みを大きくすると発散する境目）。ほかのツールの積分器を借りるなら [L3-9](deep-dive/solvers/l3-9-borrowing-solvers.md) | 36 章の部屋は [L1-7](deep-dive/optimization/l1-7-pareto-front.md)（パレート前線）・[L2-6](deep-dive/optimization/l2-6-gp-bo.md)・[L2-8](deep-dive/optimization/l2-8-nsga2.md)、33 章の同定は [L2-1](deep-dive/optimization/l2-1-least-squares-qr-svd.md)・[L2-5](deep-dive/optimization/l2-5-bayes.md) | ノート: `dd_solver_cosim.py`・`dd_optimization_pareto.py`・`dd_optimization_identify.py` |
 
-章ごとのノート 36 本（`ch01_*.py`〜`ch36_*.py`）は、どの道筋でも、その章を読むときに開けます。掘り下げ資料のノートは 26 本です。
+章ごとのノート 36 本（`ch01_*.py`〜`ch36_*.py`）は、どの道筋でも、その章を読むときに開けます。掘り下げ資料のノートは 33 本です。
 
 ## 基礎とMSL
 

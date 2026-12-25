@@ -1,6 +1,6 @@
 """入口・全体像の文書に書いた数字を、実物から数えて照合する（S171）。
 
-章の外が 2 日で増えたとき（掘り下げ資料 25→35・27→40 ページ、ノート 36→62 本、CI 13→15 ジョブ）、各セッションは自分の持ち分だけを直し、
+章の外が 2 日で増えたとき（掘り下げ資料 25→35・27→40 ページ、ノート 36→62 本（S241 で 69 本）、CI 13→15 ジョブ）、各セッションは自分の持ち分だけを直し、
 README・FILES・HANDOFF・計画の数字が古いまま残った。この試験は、文書の文に書いた数字を、ファイルを数えた値と突き合わせる。
 日付つきの記録（当時の数字）は対象にしない。数字を含む文を言い換えたら、ここの正規表現も直す（見つからなければ落ちる）。
 外部のツール・ネットワークは使わない。
@@ -22,7 +22,7 @@ def count(pattern):
 
 def actual():
     jobs = re.findall(r'^  ([a-z][a-z0-9-]*):\n', read('.github/workflows/ci.yml').split('\njobs:\n', 1)[1], re.M)
-    dd_sol, dd_opt = count('src/marimo/dd_solver_*.py'), count('src/marimo/dd_optimization_*.py')
+    dd_sol, dd_opt, dd_hvac = count('src/marimo/dd_solver_*.py'), count('src/marimo/dd_optimization_*.py'), count('src/marimo/dd_hvac_*.py')
     sol, opt = 'book/deep-dive/solvers', 'book/deep-dive/optimization'
     plan = [l.split(',')[0] for l in read('doc/plan/hvac-deep-dive.csv').splitlines()[1:] if l]    # 熱流体・設備の物理の資料の計画（S215）。書いたページの数ではなく、計画の行数
     slides = sum(len(re.findall(r'<section class="slide"', p.read_text(encoding='utf-8'))) for p in (ROOT / 'slides/chapters').glob('*.html'))
@@ -31,8 +31,8 @@ def actual():
         'sol': count(f'{sol}/l[123]-*.md'), 'opt': count(f'{opt}/l[123]-*.md'), 'appx': count('book/appendix/notebooks/*.md'),
         'sol1': count(f'{sol}/l1-*.md'), 'sol2': count(f'{sol}/l2-*.md'), 'sol3': count(f'{sol}/l3-*.md'),
         'opt1': count(f'{opt}/l1-*.md'), 'opt2': count(f'{opt}/l2-*.md'), 'opt3': count(f'{opt}/l3-*.md'),
-        'ch_nb': count('src/marimo/ch[0-9][0-9]_*.py'), 'dd': dd_sol + dd_opt, 'dd_sol': dd_sol, 'dd_opt': dd_opt,
-        'nb': count('src/marimo/ch[0-9][0-9]_*.py') + dd_sol + dd_opt, 'helpers': count('src/marimo/_*.py'),
+        'ch_nb': count('src/marimo/ch[0-9][0-9]_*.py'), 'dd': dd_sol + dd_opt + dd_hvac, 'dd_sol': dd_sol, 'dd_opt': dd_opt, 'dd_hvac': dd_hvac,
+        'nb': count('src/marimo/ch[0-9][0-9]_*.py') + dd_sol + dd_opt + dd_hvac, 'helpers': count('src/marimo/_*.py'),
         'chapters': count('book/chapters/*.md'),
         'hvac_plan': len(plan), 'hvac1': sum(x.startswith('L1-') for x in plan), 'hvac2': sum(x.startswith('L2-') for x in plan), 'hvac3': sum(x.startswith('L3-') for x in plan),
         'ipynb': count('src/Jupyter/*.ipynb'), 'onb': count('src/OMNotebook/*.onb'),
@@ -82,6 +82,7 @@ CHECKS = [
     ('src/marimo/README.md', r'ノートブックは (\d+) 本ある', ['nb']),
     ('src/marimo/README.md', r'章のノート (\d+) 本（`chNN', ['ch_nb']),
     ('src/marimo/README.md', r'ソルバー (\d+) 本の `dd_solver_\*\.py`、最適化 (\d+) 本', ['dd_sol', 'dd_opt']),
+    ('src/marimo/README.md', r'空調・熱 (\d+) 本の `dd_hvac_\*\.py`', ['dd_hvac']),
     ('src/marimo/README.md', r'`_` で始まる (\d+) 本', ['helpers']),
     ('src/marimo/README.md', r'既定は `dd_\*\.py` の (\d+) 本', ['dd']),
     ('src/marimo/README.md', r'`src/marimo/ch\*\.py --skip-label omc`（(\d+) 本', ['ch_nb']),
@@ -133,7 +134,7 @@ class EntryDocsCountsTest(unittest.TestCase):
     def test_counted_values_are_what_the_docs_were_written_for(self):
         # 数え方そのものの壊れ（glob の取りこぼしで 0 になる）で、文書との照合が通ってしまうのを防ぐ。下限だけ
         real = actual()
-        for name, floor in (('jobs', 15), ('slides', 489), ('sol', 35), ('opt', 40), ('appx', 4), ('ch_nb', 36), ('dd', 26), ('chapters', 36), ('browser_tests', 8)):
+        for name, floor in (('jobs', 15), ('slides', 489), ('sol', 35), ('opt', 40), ('appx', 4), ('ch_nb', 36), ('dd', 33), ('chapters', 36), ('browser_tests', 8)):
             self.assertGreaterEqual(real[name], floor, name)
         self.assertEqual(real['nb'], real['ch_nb'] + real['dd'])
         self.assertEqual(real['sol'], real['sol1'] + real['sol2'] + real['sol3'])
