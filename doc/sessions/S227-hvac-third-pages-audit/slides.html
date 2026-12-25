@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S227 hvac 第 3 バッチ 5 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S227 hvac 第 3 バッチ 5 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S227 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 3 バッチ 5 ページの独立の監査</h1>
+  <p class="lead">日射と気象の 3 ページ、換気と多室の 2 ページ、演習 15 問を読み直し、再現できた誤り 15 件を、先に失敗する試験で守ってから直した。</p>
+  <div class="big">表の数字は合っていた。違ったのは<b>条件と理由</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S222・S223 の 5 ページと演習 15 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>書き手のコードを使わずに、別の書き方・別の種で再計算する</li>
+    <li>出典 21 件を取り直し、e-Gov の条の位置を確かめる</li>
+    <li>失敗する試験 21 件を先に足してから、最小の変更で直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L1-7 南壁</td><td>夏より冬のほうが多い（高緯度にも）</td><td>直達の話。全日射の境は 46.3°（直達は 50.7°）</td></tr>
+    <tr><td>L2-16 向きの逆転</td><td>A_12 と A_21 が入れ替わる</td><td>C_1 ≠ C_2 では偽。空気の項が移り、積と対角は不変</td></tr>
+    <tr><td>L2-15 中性面</td><td>1.42 m（条件なし）</td><td>指数 0.65・質量の収支のとき。体積の収支なら 1.5 m</td></tr>
+    <tr><td>L2-15 減衰法</td><td>理由は推測、(c) は未検証</td><td>1.83 h で切ると +1.7 %。真値で足切りすると +1.9 %</td></tr>
+    <tr><td>L1-8 暖房</td><td>-9.18 %（容量は無制限）</td><td>6 kW の上限で -9.64 %、入射角つきで -8.60 %</td></tr>
+    <tr><td>L2-14 ASHRAE 型</td><td>0〜85° の最大差 0.32・残り 0.21</td><td>0.34・0.25（0.1° 刻み）。0〜85° の最適は 0.089</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、独立の再計算、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">独立の再計算</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h3
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">21</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">26</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">21</span><span class="l">出典を取り直した</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>P18「有」: L2-16 は 2 室だけ。3 室以上を足すか</li>
+    <li>「準備中」の言い回しは、ページが書かれたらリンクに直す</li>
+    <li>6 kW の上限と入射角つきの取得率を本編の表にするか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

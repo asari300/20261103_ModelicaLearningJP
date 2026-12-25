@@ -142,6 +142,23 @@ def lat_scan():
             s, w = pair(mid, tilt, az, beam)
             lo, hi = (mid, hi) if w > s else (lo, mid)
         return 0.5 * (lo + hi)
+    def all_sky(lat, dec):
+        """Daily beam + sky + ground on the vertical south wall under the synthetic clear sky (Wh/m2, 2-minute steps)."""
+        ws = S.sunset_hour_angle(lat, dec)
+        tot, w = 0.0, -ws + 0.25
+        while w < ws:
+            sun = S.sun_vector(lat, dec, w)
+            alt = math.asin(max(-1.0, min(1.0, sun[2]))) / S.D2R
+            dni, dhi = S.sky(alt, 1.0)
+            tot += sum(S.plane_components(dni, dhi, alt, S.cos_incidence(sun, 90, 0), 90, ALBEDO))
+            w += 0.5
+        return tot * 2.0 / 60.0
+
+    lo, hi = 30.0, 66.0
+    for _ in range(30):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if all_sky(mid, dec_w) > all_sky(mid, dec_s) else (lo, mid)
+    cross_all = 0.5 * (lo + hi)
     table = []
     for lat in (0, 10, 20, 26.2, 30, 35.68, 40, 45, 50, 55, 60, 64):
         sg, wg = pair(lat, 90, 0, const)
@@ -151,7 +168,7 @@ def lat_scan():
     for name, tilt, az in (('east wall', 90, -90), ('west wall', 90, 90), ('horizontal', 0, 0)):
         sw = [(lat, pair(lat, tilt, az, const)) for lat in range(5, 66, 5)]
         others[name] = all(s > w for _, (s, w) in sw)
-    return {'table': table, 'cross_geo': crossing(90, 0, const), 'cross_syn': crossing(90, 0, S.dni_clear), 'others_summer_larger': others,
+    return {'table': table, 'cross_geo': crossing(90, 0, const), 'cross_syn': crossing(90, 0, S.dni_clear), 'cross_all': cross_all, 'others_summer_larger': others,
             'curve': [(lat, *pair(lat, 90, 0, S.dni_clear), *pair(lat, 90, 0, const)) for lat in range(0, 71, 2)]}
 
 
@@ -317,16 +334,21 @@ def pane_rows():
 
 
 def iam_fit():
-    best = None
-    for i in range(1, 2001):
-        b = i * 1e-4
-        err = max(abs(S.pane(float(th))[0] / S.pane(0.0)[0] - S.iam_ashrae(float(th), b)) for th in range(0, 61, 5))
-        if best is None or err < best[1]:
-            best = (b, err)
-    err_005 = max(abs(S.pane(float(th))[0] / S.pane(0.0)[0] - S.iam_ashrae(float(th), 0.05)) for th in range(0, 61, 5))
-    err_005_80 = max(abs(S.pane(float(th))[0] / S.pane(0.0)[0] - S.iam_ashrae(float(th), 0.05)) for th in range(0, 86, 5))
-    err_fit_80 = max(abs(S.pane(float(th))[0] / S.pane(0.0)[0] - S.iam_ashrae(float(th), best[0])) for th in range(0, 86, 5))
-    return {'b_fit': best[0], 'err_fit': best[1], 'err_005_60': err_005, 'err_005_85': err_005_80, 'err_fit_85': err_fit_80}
+    """ASHRAE form 1 - b (1/cos - 1) against the pane's tau/tau(0) on a 0.1 deg grid: the b that minimises the largest difference over 0-60 deg
+    and over 0-85 deg (coarse search at 1e-3, refined at 1e-4), and the differences of b = 0.05 and of those fits over both ranges."""
+    ratio = [S.pane(0.1 * i)[0] / S.pane(0.0)[0] for i in range(851)]
+
+    def err(b, hi):
+        return max(abs(ratio[i] - S.iam_ashrae(0.1 * i, b)) for i in range(int(round(hi * 10)) + 1))
+
+    def minimax(hi):
+        coarse = min(range(1, 201), key=lambda i: err(i * 1e-3, hi))
+        fine = min(range(max(1, coarse * 10 - 10), coarse * 10 + 11), key=lambda i: err(i * 1e-4, hi))
+        return fine * 1e-4, err(fine * 1e-4, hi)
+    b60, e60 = minimax(60)
+    b85, e85 = minimax(85)
+    return {'b_fit': b60, 'err_fit': e60, 'err_005_60': err(0.05, 60), 'err_005_85': err(0.05, 85), 'err_fit_85': err(b60, 85),
+            'b_fit_85': b85, 'err_b85': e85}
 
 
 def glass_sensitivity():
@@ -519,11 +541,11 @@ def prose_tokens(d):
     win = {(c['glazing'], c['orient'], c['sky']): c for c in d['winter']['cases']}
     surf = {r['name']: r for r in d['surf']}
     return {
-        'l17': [g(sc['cross_geo'], 3), g(sc['cross_syn'], 3), g(s['shift'][1], 2), g(s['shift'][0], 2),
+        'l17': [g(sc['cross_geo'], 3), g(sc['cross_syn'], 3), g(sc['cross_all'], 3), g(s['shift'][1], 2), g(s['shift'][0], 2),
                 g(surf['south wall']['winter'][2] / surf['south wall']['summer'][2], 2),
                 g(surf['horizontal']['summer'][2] / surf['horizontal']['winter'][2], 2)],
         'l18': [g(100 * (w['heat']['sun_mid'] / w['heat']['no_sun'] - 1), 3), g(fr['mean_diff'], 2), g(fr['max_diff'], 2), str(d['epw']['bytes']), g(d['epw']['max_ghi'], 2)],
-        'l214': [g(pane[60]['iam'], 3), g(d['fit']['b_fit'], 3), g(d['fit']['err_fit'], 2), g(d['fit']['err_005_60'], 2), g(d['fit']['err_005_85'], 2),
+        'l214': [g(pane[60]['iam'], 3), g(d['fit']['b_fit'], 3), g(d['fit']['err_fit'], 2), g(d['fit']['err_005_60'], 2), g(d['fit']['err_005_85'], 2), g(d['fit']['err_fit_85'], 2), g(d['fit']['b_fit_85'], 2), g(d['fit']['err_b85'], 2),
                  g(win[('single', 'south', 'clear')]['net'] / 1000, 3), g(-win[('single', 'south', 'overcast')]['net'] / 1000, 3), g(d['winter']['u1'], 4)],
     }
 
@@ -665,7 +687,7 @@ if __name__ == '__main__':
         print('free', dd['free'])
         print('weather', {k: v for k, v in dd['weather'].items() if k != 'sums'})
         print('fit', dd['fit'])
-        print('scan', dd['scan']['cross_geo'], dd['scan']['cross_syn'])
+        print('scan', dd['scan']['cross_geo'], dd['scan']['cross_syn'], dd['scan']['cross_all'])
     else:
         (ROOT / 'data' / TOPIC).mkdir(parents=True, exist_ok=True)
         build(ROOT / 'data' / TOPIC)
