@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>South single-pane window on a clear 21 December</title>
+<desc>Hourly solar heat gain and conduction loss per m2 of the 6 mm single pane of L1-6 on a clear synthetic 21 December, room 20 C, outdoor 5 + 4 sin(2 pi (t - 8)/24) C.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="301.40" x2="698" y2="301.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="305.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="78" y1="248.79" x2="698" y2="248.79" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="252.79" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">200</text>
+<line x1="78" y1="196.19" x2="698" y2="196.19" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="200.19" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">300</text>
+<line x1="78" y1="143.59" x2="698" y2="143.59" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="147.59" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">400</text>
+<line x1="78" y1="90.99" x2="698" y2="90.99" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="94.99" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">500</text>
+<line x1="206.56" y1="354" x2="206.56" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="206.56" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="336.16" y1="354" x2="336.16" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="336.16" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="465.76" y1="354" x2="465.76" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="465.76" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">15</text>
+<line x1="595.36" y1="354" x2="595.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="595.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,354.00 115.84,354.00 141.76,354.00 167.68,354.00 193.60,354.00 219.52,354.00 245.44,354.00 271.36,306.08 297.28,192.53 323.20,118.87 349.12,75.01 375.04,58.00 400.96,67.29 426.88,103.15 452.80,167.45 478.72,268.08 504.64,354.00 530.56,354.00 556.48,354.00 582.40,354.00 608.32,354.00 634.24,354.00 660.16,354.00 686.08,354.00" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,298.12 115.84,297.32 141.76,297.32 167.68,298.12 193.60,299.68 219.52,301.89 245.44,304.59 271.36,307.61 297.28,310.73 323.20,313.74 349.12,316.45 375.04,318.65 400.96,320.21 426.88,321.02 452.80,321.02 478.72,320.21 504.64,318.65 530.56,316.45 556.48,313.74 582.40,310.73 608.32,307.61 634.24,304.59 660.16,301.89 686.08,299.68" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">solar gain through the south window</text>
+<line x1="357" y1="24" x2="375" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="381" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">conduction loss U (20 C - outdoor)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">clock time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">W per m2 of glazing</text>
+</svg>

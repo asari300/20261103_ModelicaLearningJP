@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S222 熱流体・設備の物理 日射と気象 3 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S222 熱流体・設備の物理 日射と気象 3 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S222 · 2026-12-25 · hvac</span>
+  <h1>日射と気象の 3 ページ（L1-7・L1-8・L2-14）</h1>
+  <p class="lead">太陽位置は公開の基準と 0.02° 以内で合い、気象データの時刻の約束と窓の入射角が、日射の数字を動かす</p>
+  <div class="big">垂直な南壁は、<b>冬が夏より多い</b>のは合成晴天で北緯 50.7° まで</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-7: 赤緯・時角・均時差から太陽高度と入射角を出し、公開の値と比べる</li>
+    <li>L1-8: EPW の 35 項目と時刻の約束、合成の 1 年を書き出して読み戻す</li>
+    <li>L2-14: フレネルの式とガラス内の吸収で、透過・反射・吸収と日射熱取得率の入射角の依存を出す</li>
+    <li>確かめる問い 9 問、試験 1 本、出典 12 件（[1003]〜[1014]）、用語 6 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>主な数字</h1>
+  <table>
+    <tr><th>項目</th><th>値</th></tr>
+    <tr><td>Almanac 式と USNO の差（20 点）</td><td>赤緯 0.0032°、高度 0.0063°、方位 0.015°</td></tr>
+    <tr><td>簡易式の最大差（赤緯）</td><td>余弦形 1.12°、離心率つき 0.33°（0.8 日ずらすと 0.026°）</td></tr>
+    <tr><td>時計を太陽時と読んだ西壁の cos</td><td>東京 -6.8 %、根室 -14 %、長崎 +11 %（夏至、15 時）</td></tr>
+    <tr><td>時別日射を正時で読んだ東壁の年積算</td><td>-9.2 %（中央で取れば -0.17 %）</td></tr>
+    <tr><td>ガラス 6 mm（K=30 /m と仮定）の日射熱取得率</td><td>0 度 0.804、60 度 0.719、80 度 0.381</td></tr>
+    <tr><td>ひさし 0.6 m の夏の直達</td><td>北緯 35.7° で 0 %、55° で 32.3 % を通す</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>この 3 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="L1-7 から L2-14 への流れ">
+    <rect class="svg-box-accent" x="30" y="70" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="130" y="116" text-anchor="middle">L1-7 太陽位置</text>
+    <line class="svg-line" x1="230" y1="110" x2="300" y2="110"/>
+    <rect class="svg-box" x="300" y="70" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="400" y="116" text-anchor="middle">L1-8 気象データ</text>
+    <line class="svg-line" x1="500" y1="110" x2="570" y2="110"/>
+    <rect class="svg-box" x="570" y="70" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="116" text-anchor="middle">L2-14 窓の日射</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_solar.py
+.venv/bin/python -m unittest tests.test_hvac_solar</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">34</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">USNO の点</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">確かめる問い</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>L3-6（ReaderTMY3）は準備中。coverage の P14 は L3-6 が残るので「浅」のまま</li>
+    <li>TMY3 の列と拡張アメダスの時刻の約束は【未確認】</li>
+    <li>ガラスの K=30 /m とひさしの寸法は仮定。実在のガラスと比べていない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

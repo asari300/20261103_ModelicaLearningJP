@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 362 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 63 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 203 | 1 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 367 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 69 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 634 | 27 |
+| 合計 | | 646 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 632 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 644 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -886,5 +886,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1021] https://en.wikipedia.org/wiki/Blower_door — Blower door（`Q = C ΔP^n`、指数は 0.5〜1。掘り下げ hvac L2-15・L2-16） 〔一部、2026-12-25〕
 [1022] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Coefficient_V_flow.mo — Buildings v12.1.2 `Airflow/Multizone/Coefficient_V_flow.mo`（`V̇ = C Δp^m`。Dols と Walton は、試験結果が無いとき m = 0.6〜0.7 を勧める。掘り下げ hvac L2-15） 〔本文、2026-12-25〕
 [1023] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Examples/CO2TransportStep.mo — Buildings v12.1.2 `Airflow/Multizone/Examples/CO2TransportStep.mo`（3 室のモデルに CO2 の発生源を足し、室間の輸送を見る例。掘り下げ hvac L2-16） 〔本文、2026-12-25〕
+[1003] https://en.wikipedia.org/wiki/Position_of_the_Sun — Position of the Sun（Wikipedia、英語）（Almanac の低精度の式（黄経・赤経・赤緯。1950〜2050 年で約 0.01°）。赤緯の近似 `-23.44° cos(360/365 (N+10))` と、離心率の項を足した式（誤差の記述つき）。掘り下げ hvac L1-7） 〔一部（近似の節）、2026-12-25〕
+[1004] https://en.wikipedia.org/wiki/Equation_of_time — Equation of time（Wikipedia、英語）（均時差は見かけの太陽時から平均太陽時を引いた差で、日時計が進んでいるとき正。2 つの正弦の和の近似式と、arctan を使う代替の計算。掘り下げ hvac L1-7） 〔一部（近似式の節）、2026-12-25〕
+[1005] https://aa.usno.navy.mil/data/api — U.S. Naval Observatory: Data Services API（返り値の項目と、屈折・視差・半径は別に与えるという記述。方位の基準の記述は読み取れず、値の一致で北から時計回りと決めた。掘り下げ hvac L1-7） 〔一部（天文航法データの説明）、2026-12-25〕
+[1006] https://en.wikipedia.org/wiki/Solar_gain — Solar gain（Wikipedia、英語）（`SHGC = T + N A`。垂直入射の SHGC は 30° までは多くの場合に良い推定。g 値と実質同じ。掘り下げ hvac L2-14） 〔一部（窓の日射取得の節）、2026-12-25〕
+[1007] https://en.wikipedia.org/wiki/Fresnel_equations — Fresnel equations（Wikipedia、英語）（非偏光の反射率は s 偏光と p 偏光の平均。垂直入射の反射率 `((n1-n2)/(n1+n2))²`。掘り下げ hvac L2-14） 〔一部（反射率の節）、2026-12-25〕
+[1008] https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.iam.physical.html — pvlib python: pvlib.iam.physical（反射・吸収・透過の物理モデル。屈折率 n=1.526 と消散係数 K=4 /m（water white）の既定値、厚さ L=0.002 m。掘り下げ hvac L2-14） 〔本文、2026-12-25〕
+[1009] https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.iam.ashrae.html — pvlib python: pvlib.iam.ashrae（`IAM = 1 - b (sec(aoi) - 1)`、b の典型値 0.05。掘り下げ hvac L2-14） 〔本文、2026-12-25〕
+[1010] https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.isotropic.html — pvlib python: pvlib.irradiance.isotropic（等方モデル。空を一様な光源とみなした傾斜面の天空日射 `DHI (1 + cos β)/2`。掘り下げ hvac L1-7） 〔本文、2026-12-25〕
+[1011] https://bigladdersoftware.com/epx/docs/24-2/auxiliary-programs/energyplus-weather-file-epw-data-dictionary.html — EnergyPlus Weather File (EPW) Data Dictionary（EnergyPlus 24.2）（1 行 35 項目、時は 1〜24（1 時は 00:01〜01:00）、気温はその時刻の値、日射は直前の分数の積算（Wh/m²）、欠測の値（99.9、999、999999、9999 など）。掘り下げ hvac L1-8） 〔一部（ヘッダと主な項目）、2026-12-25〕
+[1012] https://www.data.jma.go.jp/env/radiation/format_rad.html — 気象庁: 日射・赤外放射（データの形式）（観測時刻は日本標準時の 24 時制。時別値は正時までの 1 時間で積算した量、単位は MJ/m²。掘り下げ hvac L1-8） 〔本文、2026-12-25〕
+[1013] https://kaken.nii.ac.jp/ja/report/KAKENHI-PROJECT-10450215/104502151999jisseki — 科研費の研究成果報告（課題番号 10450215、1999 年度）: 建築環境評価のための拡張 AMeDAS 気象データの開発（拡張アメダスの作り方の概要、8 要素、標準年気象データ（842 地点）、日本建築学会を通じた CD-ROM の公開。時刻の約束・単位・欠測の符号は要旨から分からない。掘り下げ hvac L1-8） 〔要旨、2026-12-25〕
+[1014] https://en.wikipedia.org/wiki/Typical_meteorological_year — Typical meteorological year（Wikipedia、英語）（TMY は少なくとも 12 年のデータバンクから選んだ 1 年分の時別値。TMY・TMY2・TMY3（1020 地点）の版。典型を表すので、最悪の条件の設計には向かない。掘り下げ hvac L1-8） 〔本文、2026-12-25〕
 [1027] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex — EnergyPlus Engineering Reference `coils.tex`（ブランチ develop の先頭。暖房の季節性能 HSPF の節の部分負荷係数 `1 − Cd(1 − X)` と `Cd` の既定 0.25、ビンの計算の構造、暖房コイルの霜の節の表面温度の式・Δω・オンデマンドの霜取りの時間の割合。掘り下げ hvac L2-9・L2-10） 〔一部、2026-12-25〕
 [1028] https://en.wikipedia.org/wiki/Heating_seasonal_performance_factor — Heating seasonal performance factor（HSPF は暖房期の熱出力と使った電力量の比。二次資料。掘り下げ hvac L2-10） 〔本文、2026-12-25〕
