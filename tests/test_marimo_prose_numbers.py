@@ -8,7 +8,7 @@ f 文字列の `{...}` の中はその場の計算値なので見ない。文に
 - 照合先: (i) ノートが本文リンクで挙げたページ、(ii) ノートが挙げた `data/` の CSV、(iii) ALLOW の 1 行（数字 → 根拠の計算、または根拠のファイル）。
   単位つきは、ページに「同じ数 + 同じ種類の単位」があるか（時間は s・ms・min・h・秒・時間・日を、電力は W・kW を換算する）。
   CSV は単位を持たないので、有効数字 3 桁以上の数字だけに使う（小さな整数は、どの CSV にもあるので根拠にならない）。
-- 範囲: 掘り下げ資料のノート 39 本と共有の部品 6 本は必須（`REQUIRED`）。章のノート 36 本は同じ照合を、章の本文・演習・CSV に対して回す。
+- 範囲: 掘り下げ資料のノート 42 本と共有の部品 6 本は必須（`REQUIRED`）。章のノート 36 本は同じ照合を、章の本文・演習・CSV に対して回す。
 - 理由・因果の文は機械では守れない。ページが消した古い言い方がノートに残っていないことは、STALE の表で見る（今日 S172・S178 が直したページの文）。
 """
 import ast
@@ -350,8 +350,8 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 76)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 40)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 79)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 43)
         self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 6)
 
     def test_every_notebook_names_a_page(self):

@@ -45,6 +45,12 @@ import refcycle as rc  # noqa: E402
 import solar as S  # noqa: E402
 import storage as st  # noqa: E402
 import vent  # noqa: E402
+import fig_hvac_plant as fpl  # noqa: E402
+import fig_hvac_renewables as frn  # noqa: E402
+import fig_hvac_tmyvav as ftv  # noqa: E402
+import plant as pln  # noqa: E402
+import renewables as rnw  # noqa: E402
+import tmyvav as tmv  # noqa: E402
 
 GREY = '#6b7785'
 T0 = P.T0
@@ -1548,4 +1554,665 @@ def compare_cf_weight_and_heat():
         want = {'g_vent_w_k': r['g_vent'], 'air_heating_t_air_c': a['t_air'], 'air_heating_t_surface_c': a['t_surface'], 'air_heating_q_w': a['q'], 'air_heating_q_vent_w': a['q_vent'], 'air_heating_q_env_w': a['q_env'],
                 'surface_heating_t_air_c': b['t_air'], 'surface_heating_t_surface_c': b['t_surface'], 'surface_heating_q_w': b['q'], 'surface_heating_q_vent_w': b['q_vent'], 'surface_heating_q_env_w': b['q_env'], 'q_change': r['q_change']}
         items += [(f'n {n:g} {k}', near(float(c[k]), v)) for k, v in want.items()]
+    return _tally(items)
+
+
+# --- 14. 気象ファイルの読み込みと空調機・VAV（L3-6・L3-7。S247） ---------------------------------------------------------------
+# 年は合成（L1-8 の `solar.synthetic_year`、東京の緯度経度。雲の係数は日ごと）。第三者の気象ファイルは読まない。omc の結果は data/hvac-tmyvav-omc/ の記録（読むだけ）。
+
+TV_LATS = {'26.0°N': 26.0, '35.68°N（ページ）': tmv.LAT, '43.0°N': 43.0}
+TV_LONS = {'130.0°E': 130.0, '135.0°E（標準時 +9 h の子午線）': 135.0, '139.77°E（ページ）': tmv.LON, '141.35°E': 141.35}
+TV_DAYS = {'3/21（80 日目）': 79, '6/21（172 日目）': 171, '12/21（355 日目）': 354}
+TV_SHIFTS = (0.0, 600.0, 1200.0, 1800.0, 2400.0, 3000.0, 3600.0)
+TV_Y2 = tuple(1.0 + (0.1 - 1.0) * (i / 20) for i in range(21))
+TV_VAV = tmv.Vav()
+TV_M_NOM, TV_DP_NOM = 0.6, 230.0
+SIGMA = 5.670374419e-8
+
+
+def tv_sun_day(d, lat=tmv.LAT, lon=tmv.LON):
+    """通算 d 日目（0 起点）の 10 分刻みの高度（°）。Buildings の式（太陽時 = 標準時 + 経度の補正 + 均時差）と、L1-7 の基準の位置（Almanac の低精度の式）。"""
+    ts = [d * 86400.0 + k * 600.0 for k in range(144)]
+    alt = [math.degrees(tmv.bld_altitude(t, lat, lon, tmv.TZ)) for t in ts]
+    ref = [math.degrees(tmv.ref_altitude(t, lat, lon, tmv.TZ)) for t in ts]
+    diff = [a - r for a, r in zip(alt, ref)]
+    noon = d * 86400.0 + 43200.0
+    sol_h = (tmv.bld_solar_time(noon, lon, tmv.TZ) % 86400.0) / 3600.0       # 時計の正午の太陽時
+    return {'hours': [k / 6.0 for k in range(144)], 'alt': alt, 'ref': ref, 'diff': diff, 'max_diff': max(diff), 'min_diff': min(diff),
+            'eot_min': tmv.bld_equation_of_time(noon) / 60.0, 'dec': math.degrees(tmv.bld_declination(noon)), 'solar_h': sol_h,
+            'solar_noon_clock_h': 12.0 - (sol_h - 12.0), 'peak': max(alt), 'peak_hour': alt.index(max(alt)) / 6.0}
+
+
+def tv_sun_chart(s):
+    return chart([{'name': 'Buildings formulas', 'x': s['hours'], 'y': s['alt'], 'color': RED},
+                  {'name': 'L1-7 reference position', 'x': s['hours'], 'y': s['ref'], 'color': BLUE, 'dash': '7 4'}],
+                 title='Solar altitude over the day', desc='Solar altitude in degrees against the clock hour for the Buildings time and sun formulas and the L1-7 reference position, for the chosen day, latitude and longitude.',
+                 x_label='clock hour (h)', y_label='solar altitude (deg)', x_min=0, x_max=24)
+
+
+def tv_sun_diff_chart(s):
+    return chart([{'name': 'Buildings minus reference', 'x': s['hours'], 'y': s['diff'], 'color': RED}],
+                 title='Altitude difference over the day', desc='Solar altitude of the Buildings formulas minus the L1-7 reference position, in degrees, against the clock hour, for the chosen day, latitude and longitude.',
+                 x_label='clock hour (h)', y_label='altitude difference (deg)', x_min=0, x_max=24)
+
+
+@functools.lru_cache(maxsize=1)
+def tv_table():
+    """合成の 1 年の .mos の表（8760 行 30 列）。作るのに約 1 秒。"""
+    return tmv.table_rows(tmv.synthetic_rows())
+
+
+@functools.lru_cache(maxsize=1)
+def tv_truth():
+    return tmv.Truth()
+
+
+@functools.lru_cache(maxsize=400)
+def tv_truth_day(d):
+    """通算 d 日目（0 起点）の元の式の瞬間値（W/m²）を 10 分刻みで。1 日で 0.05 秒ほどかかるので、日ごとに覚える。"""
+    truth = tv_truth()
+    return [truth.ghi(d * 86400.0 + k * 600.0) for k in range(144)]
+
+
+@functools.lru_cache(maxsize=2048)
+def tv_read_day(d, shift):
+    """通算 d 日目（0 起点）の全天日射を、表から線形補間で shift 秒先を読んだ値と、元の式の瞬間値で 10 分刻みに比べる。"""
+    table, truth = tv_table(), tv_truth()
+    ts = [d * 86400.0 + k * 600.0 for k in range(144)]
+    ref = tv_truth_day(d)
+    got = [tmv.read_at(table, 9, t, shift) for t in ts]
+    err = [g - r for g, r in zip(got, ref)]
+    hours = [k / 6.0 for k in range(144)]
+    return {'hours': hours, 'truth': ref, 'read': got, 'rms': math.sqrt(sum(e * e for e in err) / len(err)), 'max': max(abs(e) for e in err),
+            'peak_truth': hours[ref.index(max(ref))], 'peak_read': hours[got.index(max(got))], 'cloud': truth.clouds[d], 'peak_value': max(ref)}
+
+
+def tv_read_chart(d, shift):
+    r, r0 = tv_read_day(d, shift), tv_read_day(d, 0.0)
+    return chart([{'name': 'underlying model', 'x': r['hours'], 'y': r['truth'], 'color': GREY, 'dash': '2 3'},
+                  {'name': 'read with the chosen shift', 'x': r['hours'], 'y': r['read'], 'color': RED},
+                  {'name': 'read without shift', 'x': r0['hours'], 'y': r0['read'], 'color': BLUE, 'dash': '7 4'}],
+                 title='Global horizontal irradiance of one day', desc='Global horizontal irradiance in watts per square metre against the clock hour of the chosen day: the underlying model, the hourly table read with the chosen shift, and read without a shift.',
+                 x_label='clock hour (h)', y_label='irradiance (W/m2)', x_min=0, x_max=24, y_min=0)
+
+
+@functools.lru_cache(maxsize=4)
+def tv_year_errors(shifts=(0.0, 1800.0)):
+    """10 分刻みの 1 年（52,555 点）の線形補間の読みの二乗平均平方根・最大・点数を、shift ごとに。約 30 秒かかるので、ノートは呼ばない（試験だけ）。"""
+    table, truth = tv_table(), tv_truth()
+    acc = {s: [0.0, 0.0, 0] for s in shifts}
+    for t in range(0, 8759 * 3600 + 1, 600):
+        ref = truth.ghi(float(t))
+        for s, a in acc.items():
+            e = tmv.read_at(table, 9, float(t), s) - ref
+            a[0] += e * e
+            a[1] = max(a[1], abs(e))
+            a[2] += 1
+    return {s: (math.sqrt(a[0] / a[2]), a[1], a[2]) for s, a in acc.items()}
+
+
+def tv_sky_row(t_dry_c, t_dew_c, cover):
+    """BlackBody（TemperaturesAndSkyCover）の空の温度 ℃。露点は乾球以下に取る（式は min をとる）。cover は 0〜1。"""
+    t = tmv.bld_sky_temperature(t_dry_c + T0, t_dew_c + T0, cover)
+    h_ir = SIGMA * t ** 4
+    return {'t_sky': t - T0, 'delta': t - (t_dry_c + T0), 'h_ir': h_ir, 'back': tmv.sky_from_ir(h_ir) - T0}
+
+
+def tv_sky_chart(t_dry_c, t_dew_c):
+    covers = [0.1 * k for k in range(11)]
+    series = [{'name': f'dew point {dw:g} degC', 'x': covers, 'y': [tv_sky_row(t_dry_c, dw, c)['delta'] for c in covers], 'color': col, 'dash': dash}
+              for dw, col, dash in ((t_dew_c, RED, ''), (t_dry_c - 10.0, BLUE, '7 4'), (t_dry_c - 20.0, GREEN, '2 3'))]
+    return chart(series, title='Sky temperature minus dry bulb', desc='Sky temperature minus the dry-bulb temperature in kelvin against the opaque sky cover from 0 to 1, for the chosen dew point and for dew points 10 and 20 kelvin lower.',
+                 x_label='opaque sky cover (-)', y_label='sky minus dry bulb (K)', x_min=0, x_max=1.0)
+
+
+def tv_fan_chart(speed):
+    v_nom = TV_M_NOM / tmv.RHO_AIR
+    vs = [v_nom * 2.4 * i / 48 for i in range(49)]
+    return chart([{'name': 'speed 1', 'x': vs, 'y': [tmv.fan_dp(v, TV_M_NOM, TV_DP_NOM, 1.0) for v in vs], 'color': GREY, 'dash': '2 3'},
+                  {'name': f'speed {speed:g}', 'x': vs, 'y': [tmv.fan_dp(v, TV_M_NOM, TV_DP_NOM, speed) for v in vs], 'color': RED},
+                  {'name': 'nominal point at the chosen speed', 'x': [v_nom * speed], 'y': [tmv.fan_dp(v_nom * speed, TV_M_NOM, TV_DP_NOM, speed)], 'kind': 'scatter', 'color': BLUE}],
+                 title='Fan curve made from the nominal pair', desc='Pressure rise in pascals against volume flow for the three-point fan curve of the nominal pair at full speed and at the chosen relative speed, with the nominal point marked.',
+                 x_label='volume flow (m3/s)', y_label='pressure rise (Pa)', x_min=0, y_min=0)
+
+
+def tv_fan_row(speed):
+    v_nom = TV_M_NOM / tmv.RHO_AIR
+    return {'v_nom': v_nom, 'shutoff': tmv.fan_dp(0.0, TV_M_NOM, TV_DP_NOM, speed), 'at_nom': tmv.fan_dp(v_nom * speed, TV_M_NOM, TV_DP_NOM, speed),
+            'at_2nom': tmv.fan_dp(2.0 * v_nom * speed, TV_M_NOM, TV_DP_NOM, speed)}
+
+
+def tv_damper_row(y, dp=100.0):
+    """ダンパーの開度 y（0〜1）。k = m/√Δp と、差圧 dp Pa のときの質量流量（流量を差圧から出す式。deltaM の正則化を含む）。"""
+    k = tmv.damper_k(y, 0.3, 40.0)
+    m = nm.bld_flow_dp(dp, k, 0.3 * tmv.DELTA_M)
+    m_open = nm.bld_flow_dp(dp, tmv.damper_k(1.0, 0.3, 40.0), 0.3 * tmv.DELTA_M)
+    return {'k': k, 'm': m, 'ratio': m / m_open, 'ksqrt': tmv.damper_ksqrt(y, 40.0)}
+
+
+def tv_damper_chart(y, dp):
+    ys = [0.02 * i for i in range(51)]
+    return chart([{'name': 'flow at the chosen pressure drop', 'x': ys, 'y': [tv_damper_row(v, dp)['m'] for v in ys], 'color': RED},
+                  {'name': 'chosen opening', 'x': [y], 'y': [tv_damper_row(y, dp)['m']], 'kind': 'scatter', 'color': BLUE}],
+                 title='Damper flow against opening', desc='Mass flow of the exponential damper of the page at the chosen pressure drop against the opening, with the chosen opening marked.',
+                 x_label='opening (-)', y_label='mass flow (kg/s)', x_min=0, x_max=1.0, y_min=0)
+
+
+@functools.lru_cache(maxsize=None)
+def tv_fixed(y2, speed=1.0):
+    """ファンの速度一定。枝 1 は全開、枝 2 のダンパーが開度 y2。約 0.2 秒。"""
+    return TV_VAV.solve_fixed_speed(1.0, y2, speed)
+
+
+TV_SPEED_MAX = 1.5      # solve_held_pressure が速度を探す上限。そこに張り付いた解は、圧力を保てていない
+
+
+def tv_held(y2, p_set):
+    """節点の圧力を p_set Pa に保つ理想の制御（速度は必要なだけ）。"""
+    return TV_VAV.solve_held_pressure(1.0, y2, p_set)
+
+
+def tv_vav_row(y2, p_set=100.0):
+    f, h = tv_fixed(y2), tv_held(y2, p_set)
+    hyd_f, hyd_h = f['m_fan'] / tmv.RHO_AIR * f['dp_fan'], h['m_fan'] / tmv.RHO_AIR * h['dp_fan']
+    return {'fixed': f, 'held': h, 'hyd_fixed': hyd_f, 'hyd_held': hyd_h, 'power_ratio': hyd_h / hyd_f, 'speed_cubed': h['speed'] ** 3,
+            'clipped': h['speed'] >= TV_SPEED_MAX - 1e-6, 'm1_rise_pct': (f['m1'] / 0.3 - 1.0) * 100.0}
+
+
+def tv_vav_chart(p_set):
+    rows = [(y, tv_fixed(y), tv_held(y, p_set)) for y in TV_Y2]
+    xs = [r[0] for r in rows]
+    return chart([{'name': 'branch 1, fixed speed', 'x': xs, 'y': [r[1]['m1'] for r in rows], 'color': RED},
+                  {'name': 'branch 2, fixed speed', 'x': xs, 'y': [r[1]['m2'] for r in rows], 'color': RED, 'dash': '7 4'},
+                  {'name': 'branch 1, held pressure', 'x': xs, 'y': [r[2]['m1'] for r in rows], 'color': BLUE},
+                  {'name': 'branch 2, held pressure', 'x': xs, 'y': [r[2]['m2'] for r in rows], 'color': BLUE, 'dash': '7 4'}],
+                 title='Branch flows while damper 2 closes', desc='Mass flow of branch 1 (damper fully open) and branch 2 against the opening of damper 2, with the fan at fixed speed and with the duct pressure held at the chosen value.',
+                 x_label='opening of damper 2 (-)', y_label='mass flow (kg/s)', x_min=0.1, x_max=1.0, y_min=0)
+
+
+def compare_tv_altitude():
+    items = []
+    for c in csv_rows('hvac-tmyvav/altitude_diff.csv'):
+        s = tv_sun_day(int(c['day_of_year']) - 1)
+        items += [(f"day {c['day_of_year']} max", c['max_deg'] == ftv.f(s['max_diff'], 3)), (f"day {c['day_of_year']} min", c['min_deg'] == ftv.f(s['min_diff'], 3))]
+    return _tally(items)
+
+
+def compare_tv_sweep():
+    """omc の記録（sweep.csv・damper.csv）と Python の最大差が、ページの sweep_check.csv の 3 つの値（2 桁）と一致する。"""
+    sw, dm = ftv.read_csv('sweep.csv'), ftv.read_csv('damper.csv')
+    flow = pres = 0.0
+    for r in sw:
+        s = tv_fixed(1.0 + (0.1 - 1.0) * float(r['time']))
+        flow = max(flow, *(abs(float(r[a]) - s[b]) for a, b in (('m1', 'm1'), ('m2', 'm2'), ('mFan', 'm_fan'))))
+        pres = max(pres, abs(float(r['pNode']) - s['p_node']), abs(-float(r['dpFan']) - s['dp_fan']))
+    dam = max(abs(nm.bld_flow_dp(100.0, tmv.damper_k(float(r['y']), 0.3, 40.0), 0.3 * tmv.DELTA_M) - float(r['m_flow'])) for r in dm)
+    want = {c['quantity']: c['max_difference_python_vs_omc'] for c in csv_rows('hvac-tmyvav/sweep_check.csv')}
+    return _tally([(k, ftv.sci(v) == want[k]) for k, v in (('mass flows (kg/s)', flow), ('pressures (Pa)', pres), ('damper alone, mass flow (kg/s)', dam))])
+
+
+# --- 15. 地中熱・太陽熱・放熱器・太陽光・蓄電池（L3-10・L3-11。S247） --------------------------------------------------------------
+# 土・集熱器・放熱器・配列・電池の値は仮定か、Buildings に同梱の記録（実機の値ではない）。omc の結果は data/hvac-renewables-omc/ の記録（読むだけ）。
+
+RN_Q = frn.Q_PER_M
+RN_DAY = frn.DAY
+RN_TIMES = (('5min', 300.0), ('1h', 3600.0), ('6h', 21600.0), ('1d', RN_DAY), ('2d', 2 * RN_DAY), ('5d', 5 * RN_DAY), ('30d', 30 * RN_DAY), ('1y', 360 * RN_DAY), ('3y', 1080 * RN_DAY), ('10y', 3600 * RN_DAY))
+RN_KS = (2.5, 5.0)
+RN_BORES = {'1 本': (1, None), '2 本（間隔 6 m）': (2, 6.0), '2 本（間隔 3 m）': (2, 3.0)}
+RN_COL_SUN = {'12 時（入射角 17.8°）': 'hsol_12', '11 時': 'hsol_11', '10 時': 'hsol_10', '9 時': 'hsol_09', '8 時': 'hsol_08', '7 時': 'hsol_07'}
+RN_AZ = {'南': 0.0, '東': -90.0, '西': 90.0, '北': 180.0}
+RN_DAYS = {'冬至（12/21）': (12, 21), '夏至（6/21）': (6, 21)}
+RN_M0 = 1000.0 / (rnw.CP_W * 10.0)
+RN_ARRAY = rnw.PV['A'] * rnw.PV['fAct'] * rnw.PV['eta']
+RN_LATS = {'26.0°N': 26.0, '35.68°N（ページ）': rnw.LAT, '43.0°N': 43.0}
+RN_SEG = (3, 10)
+RN_TAPER = (128.0, 129.0, 130.0)         # ライブラリの取得の絞り（128 ℃から絞り、129 ℃で半分、130 ℃で 0）。ページの本文のとおり
+
+
+def rn_ground_row(t, k=rnw.K_SOIL, n_bor=1, spacing=None):
+    """壁温の上昇 K（無限線熱源、30 W/m を t 秒）。n_bor = 2 は同じ負荷の 2 本。単独の 1 本と g 関数（E1 の半分）、t / ts を添える。"""
+    return {'rise': rnw.rise_constant(t, RN_Q, spacing, n_bor, k), 'single': rnw.rise_constant(t, RN_Q, None, 1, k), 'g': rnw.g_ils(t, k=k),
+            't_over_ts': t / rnw.t_b(k), 'ts_years': rnw.t_b(k) / rnw.YEAR, 'alpha': rnw.alpha(k)}
+
+
+@functools.lru_cache(maxsize=1)
+def rn_ground_omc():
+    """omc の記録（g1_short.csv: 30 日まで、g1_k25.csv: 10 年まで）の壁温の上昇。ページの表の 10 点。"""
+    short, long_ = frn.series('g1_short.csv', 'dT_wall_K'), frn.series('g1_k25.csv', 'dT_wall_K')
+    return [(lab, t, frn.at(long_ if t >= 360 * RN_DAY else short, t)) for lab, t in RN_TIMES]
+
+
+def rn_ground_chart(k, n_bor, spacing):
+    ts = [10 ** (-2.5 + 6.1 * i / 60.0) for i in range(61)]
+    om = rn_ground_omc()
+    return chart([{'name': 'infinite line source (chosen)', 'x': [math.log10(t) for t in ts], 'y': [rn_ground_row(t * RN_DAY, k, n_bor, spacing)['rise'] for t in ts], 'color': RED},
+                  {'name': 'infinite line source, 1 borehole', 'x': [math.log10(t) for t in ts], 'y': [rn_ground_row(t * RN_DAY, k)['rise'] for t in ts], 'color': GREY, 'dash': '2 3'},
+                  {'name': 'omc record (k 2.5, 1 borehole)', 'x': [math.log10(t / RN_DAY) for _, t, _ in om], 'y': [v for _, _, v in om], 'kind': 'scatter', 'color': BLUE}],
+                 title='Wall temperature rise at 30 W per metre', desc='Wall temperature rise of a 100 m borehole at 30 watts per metre against the logarithm of the time in days: the infinite line source for the chosen conductivity and number of boreholes, a single borehole, and the omc record points for conductivity 2.5.',
+                 x_label='log10(time in days)', y_label='rise (K)', y_min=0)
+
+
+@functools.lru_cache(maxsize=1)
+def rn_col_cases():
+    return {r['case']: r for r in frn.read_rows('collector.csv')}
+
+
+def rn_col_row(sun, t_in_c, m_flow, n_seg=3):
+    """太陽の位置（記録の条件）・入口温度（℃）・流量・区間の数。外気 20 ℃。効率は有効な熱 ÷（面積 × 傾斜面の日射）。"""
+    r = rn_col_cases()[sun]
+    hd, hdif, inc = float(r['HDirTil_W_m2']), float(r['HDifTil_W_m2']), float(r['inc_deg'])
+    gain = rnw.col_absorbed(hd, hdif, inc)
+    area = rnw.COL['A']
+    t_out = rnw.col_outlet(gain, t_in_c + T0, 293.15, m_flow, n_seg)
+    use = rnw.col_use(gain, t_in_c + T0, 293.15, m_flow, n_seg)
+    g_tot = hd + hdif
+    return {'inc': inc, 'iam': rnw.iam_library(inc), 'g_tot': g_tot, 'gain': gain * area, 't_out': t_out - T0, 'use': use, 'loss': gain * area - use, 'eta': use / (area * g_tot),
+            'stag': rnw.col_stagnation(gain, 293.15) - T0, 'zero_dt': rnw.col_zero_efficiency_dt(g_tot)}
+
+
+def rn_col_chart(sun, t_in_c, m_flow, n_seg):
+    tins = [20.0 + 2.0 * i for i in range(36)]
+    return chart([{'name': 'chosen flow', 'x': tins, 'y': [rn_col_row(sun, t, m_flow, n_seg)['eta'] for t in tins], 'color': RED},
+                  {'name': 'flow 0.01 kg/s', 'x': tins, 'y': [rn_col_row(sun, t, 0.01, n_seg)['eta'] for t in tins], 'color': BLUE, 'dash': '7 4'},
+                  {'name': 'chosen inlet temperature', 'x': [t_in_c], 'y': [rn_col_row(sun, t_in_c, m_flow, n_seg)['eta']], 'kind': 'scatter', 'color': '#000000'}],
+                 title='Collector efficiency against inlet temperature', desc='Efficiency of the EN 12975 collector record of the page against the inlet temperature, ambient 20 degC, for the chosen sun position and flow and for a flow of 0.01 kilogram per second, with the chosen point marked.',
+                 x_label='inlet temperature (degC)', y_label='efficiency (-)', y_min=0)
+
+
+def rn_stag_row(gain_w_m2):
+    """水が止まったときの釣り合いの温度 ℃（外気 20 ℃。ライブラリの取得の絞りは含まない）。"""
+    t = rnw.col_stagnation(gain_w_m2, 293.15) - T0
+    return {'t': t, 'over_taper': t > RN_TAPER[0]}
+
+
+@functools.lru_cache(maxsize=1)
+def rn_stag_records():
+    """記録（stagnation.csv）の 2 条件: 初めの取得を面積で割った値、Python の釣り合い、omc の最後の区間の温度とセンサー。"""
+    rows = frn.read_rows('stagnation.csv')
+    out = {}
+    for tag in ('stag_300', 'stag_900'):
+        rs = [r for r in rows if r['case'] == tag]
+        gain = float(rs[0]['QGain_W']) / rnw.COL['A']
+        out[tag] = {'gain': gain, 'py': rn_stag_row(gain)['t'], 'omc': float(rs[-1]['TLastVolume_C']), 'sensor': float(rs[-1]['TOutSensor_C'])}
+    return out
+
+
+@functools.lru_cache(maxsize=4)
+def rn_ua(n_ele):
+    return rnw.rad_ua_ele(n_ele=n_ele)
+
+
+def rn_rad_row(t_in_c, flow, n_ele=5):
+    """放熱器。供給温度 t_in_c ℃、公称流量に対する流量の比 flow、要素の数。要素が無限に多い式は、公称の条件（75/65 ℃、1000 W）の積分から UA を決めたもの。"""
+    t_out, q = rnw.rad_chain(t_in_c + T0, flow * RN_M0, rn_ua(n_ele), n_ele=n_ele)
+    xin, xout, n = 348.15 - 293.15, 338.15 - 293.15, 1.24
+    ua_c = RN_M0 * rnw.CP_W * (xout ** (1 - n) - xin ** (1 - n)) / (n - 1.0)
+    q_c = rnw.rad_continuous(t_in_c + T0, flow * RN_M0, ua_c)[1]
+    size = rnw.rad_size_for(1000.0, t_in_c + T0, RN_M0, rn_ua(n_ele), n_ele=n_ele)
+    return {'t_out': t_out - T0, 'q': q, 'q_cont': q_c, 'size': size, 'share': q / 1000.0}
+
+
+def rn_rad_chart(t_in_c):
+    fl = [0.05 + 0.05 * i for i in range(21)]
+    return chart([{'name': '5 elements', 'x': fl, 'y': [rn_rad_row(t_in_c, x, 5)['q'] for x in fl], 'color': RED},
+                  {'name': '20 elements', 'x': fl, 'y': [rn_rad_row(t_in_c, x, 20)['q'] for x in fl], 'color': BLUE, 'dash': '7 4'},
+                  {'name': 'many elements (closed form)', 'x': fl, 'y': [rn_rad_row(t_in_c, x, 5)['q_cont'] for x in fl], 'color': GREEN, 'dash': '2 3'},
+                  {'name': 'proportional to flow (nominal flow, 5 elements)', 'x': [0.0, 1.0], 'y': [0.0, rn_rad_row(t_in_c, 1.0, 5)['q']], 'color': GREY, 'dash': '9 3 2 3'}],
+                 title='Radiator heat output against flow', desc='Heat output of the radiator of the page against the water flow over the nominal flow at the chosen supply temperature and room 20 degC, for 5 and 20 elements, the closed form for many elements, and a line proportional to the flow.',
+                 x_label='flow / nominal (-)', y_label='heat output (W)', x_min=0, x_max=1.05, y_min=0)
+
+
+def rn_pv_row(tilt, az, month, day, lat=rnw.LAT):
+    """面の傾き（°）・方位（南 0・西 +90）・日付。晴天（L1-7 の合成）の 1 日の日射量 kWh/m2 と、配列（A fAct η = 3.24 m2）の発電量 kWh。"""
+    e = rnw.day_energy(month, day, tilt, az, lat)
+    return {'e': e, 'array': e * RN_ARRAY}
+
+
+def rn_best_tilt(month, day, az=0.0, lat=rnw.LAT):
+    """5° 刻み（0〜90°）で日射量が最大の傾きと、その値。"""
+    return max(((rnw.day_energy(month, day, float(t), az, lat), t) for t in range(0, 91, 5)))[::-1]
+
+
+def rn_pv_chart(az, month, day, lat, tilt):
+    ts = [5.0 * i for i in range(19)]
+    ow, os_ = RN_DAYS['冬至（12/21）'], RN_DAYS['夏至（6/21）']
+    return chart([{'name': 'winter solstice', 'x': ts, 'y': [rnw.day_energy(ow[0], ow[1], t, az, lat) for t in ts], 'color': BLUE},
+                  {'name': 'summer solstice', 'x': ts, 'y': [rnw.day_energy(os_[0], os_[1], t, az, lat) for t in ts], 'color': RED, 'dash': '7 4'},
+                  {'name': 'chosen tilt and day', 'x': [tilt], 'y': [rnw.day_energy(month, day, tilt, az, lat)], 'kind': 'scatter', 'color': '#000000'}],
+                 title='Daily irradiation on the plane against tilt', desc='Clear-sky daily irradiation in kilowatt-hours per square metre on a plane against its tilt for the winter and summer solstice at the chosen azimuth and latitude, with the chosen tilt and day marked.',
+                 x_label='tilt from the horizontal (deg)', y_label='irradiation (kWh/m2)', x_min=0, x_max=90, y_min=0)
+
+
+def rn_bat_row(p_w, charge_h, soc0=0.1):
+    """p_w W で charge_h 時間充電してから、同じ電力で SOC が soc0 に戻るまで放電する。出した電力量 ÷ 入れた電力量と、放電の時間（s）、折り返しの SOC。"""
+    e_in, e_out, t_dis, soc = rnw.round_trip(p_w, charge_h * 3600.0, soc0)
+    return {'e_in_kwh': e_in / 3.6e6, 'e_out_kwh': e_out / 3.6e6, 'ratio': e_out / e_in, 't_dis_s': t_dis, 'soc_turn': soc}
+
+
+def rn_soc_run(p_w, charge_h, discharge_h, soc0=0.1):
+    """充電 charge_h 時間（p_w W）→ 放電 discharge_h 時間（p_w W）の SOC（0.25 時間刻み）。範囲を打ち切らない（Buildings の Charge と同じ）。"""
+    soc, hs, ss = soc0, [0.0], [soc0]
+    n_c, n_d = int(round(charge_h / 0.25)), int(round(discharge_h / 0.25))
+    for k in range(n_c + n_d):
+        soc = rnw.battery_soc_step(soc, p_w if k < n_c else -p_w, 900.0)
+        hs.append(0.25 * (k + 1))
+        ss.append(soc)
+    return {'hours': hs, 'soc': ss, 'max': max(ss), 'min': min(ss), 'end': ss[-1], 'out_of_range': max(ss) > 1.0 or min(ss) < 0.0}
+
+
+def rn_soc_chart(run):
+    return chart([{'name': 'state of charge', 'x': run['hours'], 'y': run['soc'], 'color': RED}],
+                 title='State of charge, charged and then discharged', desc='State of charge of the battery model against time for the chosen charge and discharge power and durations; the model does not clamp the state of charge to the range 0 to 1.',
+                 x_label='time (h)', y_label='state of charge (-)', hlines=((1.0, 'upper 1', '4 3', 0), (0.0, 'lower 0', '4 3', 0)))
+
+
+def rn_day(tilt, az, e_max_kwh, use_battery=True):
+    """12 月 21 日（L3-11）。傾斜面の日射・負荷・PV・電池（自家消費の規則、制御側で SOC を 0〜1 に収める）の 1 日の収支。電池の容量 e_max_kwh（kWh）。"""
+    bat = dict(rnw.BAT, EMax=e_max_kwh * 3.6e6)
+    g, load, pv = rnw.day_profile(tilt, az)
+    pb, socs = rnw.control(pv, load, bat, use_battery)
+    bal = rnw.energy_balance(g, load, pv, pb)
+    return {'g': g, 'load': load, 'pv': pv, 'pb': pb, 'soc': socs, 'bal': bal, 'hours': [k * 0.25 for k in range(97)]}
+
+
+def rn_day_chart(d):
+    hs = d['hours']
+    return chart([{'name': 'PV power (W)', 'x': hs, 'y': d['pv'], 'color': GREEN},
+                  {'name': 'load (W)', 'x': hs, 'y': d['load'], 'color': RED, 'dash': '7 4'},
+                  {'name': 'battery, + charging (W)', 'x': hs, 'y': d['pb'] + [d['pb'][-1]], 'color': BLUE}],
+                 title='A winter day: PV, load and battery', desc='Powers of the synthetic winter day of the page: PV power, load, and battery power with the self-consumption rule, against the hour of the day.',
+                 x_label='hour of the day', y_label='power (W)')
+
+
+def compare_rn_ground():
+    items = []
+    for c, (lab, t, om) in zip(csv_rows('hvac-renewables/ground_vs_ils.csv'), rn_ground_omc()):
+        ils = rnw.rise_constant(t, RN_Q)
+        items += [(f'{lab} days', c['days'] == frn.f(t / RN_DAY, 4)), (f'{lab} omc', c['omc_K'] == frn.f(om, 3)), (f'{lab} ils', c['ils_K'] == frn.f(ils, 3)),
+                  (f'{lab} percent', c['omc_minus_ils_percent'] == frn.f(100.0 * (om - ils) / ils, 2))]
+    return _tally(items)
+
+
+def compare_rn_collector():
+    area = rnw.COL['A']
+    items = []
+    for c in csv_rows('hvac-renewables/collector_check.csv'):
+        r = rn_col_cases()[c['case']]
+        row = rn_col_row(c['case'], float(r['TIn_K']) - T0, float(r['m_flow_kg_s']), int(r['nSeg']))
+        eta_omc = float(r['QUse_W']) / (area * row['g_tot'])
+        items += [(f"{c['case']} inc", c['inc_deg'] == frn.f(row['inc'], 2)), (f"{c['case']} G", c['G_plane_W_m2'] == frn.f(row['g_tot'], 1)), (f"{c['case']} tout", c['TOut_python_C'] == frn.f(row['t_out'], 3)),
+                  (f"{c['case']} eta python", c['eta_python'] == frn.f(row['eta'], 4)), (f"{c['case']} eta omc", c['eta_omc'] == frn.f(eta_omc, 4))]
+    for c in csv_rows('hvac-renewables/iam_compare.csv'):
+        th = float(c['incidence_deg'])
+        items += [(f'iam {th:g} record', c['record_iam'] == frn.f(rnw.iam_library(th), 4)), (f'iam {th:g} pane', c['single_pane_tau_over_tau0'] == frn.f(S.pane(th)[0] / S.pane(0.0)[0], 4)),
+                  (f'iam {th:g} ashrae', c['ashrae_b005'] == frn.f(S.iam_ashrae(th), 4))]
+    return _tally(items)
+
+
+def compare_rn_radiator():
+    items = []
+    rec = {r['case']: r for r in frn.read_rows('radiator.csv')}
+    for c in csv_rows('hvac-renewables/radiator_check.csv'):
+        r = rec[c['case']]
+        n = int(r['nEle'])
+        t_out, q = rnw.rad_chain(float(r['TIn_K']), float(r['flow_over_nominal']) * RN_M0, rn_ua(n), n_ele=n)
+        items += [(f"{c['case']} q", c['Q_python_W'] == frn.f(q, 2)), (f"{c['case']} tout", c['TOut_python_C'] == frn.f(t_out - T0, 2)), (f"{c['case']} q omc", c['Q_omc_W'] == frn.f(float(r['QRoom_W']), 2))]
+    return _tally(items)
+
+
+RN_PLANES = (('horizontal', 0.0, 0.0), ('30 deg south', 30.0, 0.0), ('60 deg south', 60.0, 0.0), ('90 deg south (wall)', 90.0, 0.0), ('30 deg east', 30.0, -90.0), ('30 deg west', 30.0, 90.0), ('30 deg north', 30.0, 180.0))
+
+
+def compare_rn_pv():
+    items = []
+    for c, (name, tilt, az) in zip(csv_rows('hvac-renewables/pv_tilt.csv'), RN_PLANES):
+        ew, es = rnw.day_energy(12, 21, tilt, az), rnw.day_energy(6, 21, tilt, az)
+        items += [(f'{name} plane', c['plane'] == name), (f'{name} winter', c['winter_kWh_m2'] == frn.f(ew, 2)), (f'{name} summer', c['summer_kWh_m2'] == frn.f(es, 2)),
+                  (f'{name} winter array', c['winter_array_kWh'] == frn.f(ew * RN_ARRAY, 1)), (f'{name} summer array', c['summer_array_kWh'] == frn.f(es * RN_ARRAY, 1))]
+    return _tally(items)
+
+
+# --- 16. チラー・冷却塔・氷蓄熱・熱源プラント（L3-8・L3-9。S247） ---------------------------------------------------------------
+# チラーの記録（McQuay の 471.2 kW）・塔の設計点・負荷・外気はライブラリの記録か仮定で、実機の値ではない。omc の結果は data/hvac-plant-omc/ の記録（読むだけ）。
+# プラントの 1 日は準定常の Python（plant_day）。omc の 1 日と 1 % 以内で合うが、冷水ポンプの熱を負荷に足していない（ページ）。
+
+PL_M_EVA = pln.EIR['m_eva_nom']
+PL_T_CON_MAX = pln.EIR['TConEnt_max_c']
+PL_T_CON_MIN = pln.EIR['TConEnt_min_c']
+PL_FAN_NOM_W = 8000.0
+PL_SETPOINTS = (18, 20, 22, 23, 24, 25, 26, 27, 28, 30, 32)
+PL_TAGS = {18: 'tcon18', 20: 'tcon20', 22: 'base', 23: 'tcon23', 24: 'tcon24', 25: 'tcon25', 26: 'tcon26', 27: 'tcon27', 28: 'tcon28', 30: 'tcon30', 32: 'tcon32'}
+PL_APP_FIXED = 4.67        # FixedApproach の設計のアプローチ（K）。York・Merkel と同じ設計点（湿球 22 ℃・水 33.52 → 26.67 ℃）で合わせたもの
+
+
+def pl_chiller_row(load_frac, t_con_c, t_set_c=8.89):
+    """冷水の流量を公称の load_frac 倍（温度差 10.89 K 一定）にしたチラー。ElectricEIR（記録の曲線）と Carnot_TEva（部分負荷の多項式なし）の定常。"""
+    m = load_frac * PL_M_EVA
+    return {'eir': pln.eir_point(t_con_c, t_set_c, m), 'carnot': pln.carnot_point(t_con_c, t_set_c, m)}
+
+
+def pl_eva_sens(load_frac, t_con_c=24.0):
+    """蒸発器出口を 1 K 上げたときの COP の変化（%）。EIR とカルノー形。ページの 3 行目の表。"""
+    base, up = pl_chiller_row(load_frac, t_con_c, 8.89), pl_chiller_row(load_frac, t_con_c, 9.89)
+    return {'plr': base['eir']['plr1'], 'eir': 100.0 * (up['eir']['COP'] / base['eir']['COP'] - 1.0), 'carnot': 100.0 * (up['carnot']['COP'] / base['carnot']['COP'] - 1.0),
+            'cap_up_pct': 100.0 * (up['eir']['cap'] / base['eir']['cap'] - 1.0), 'plr_change_pct': 100.0 * (up['eir']['plr1'] / base['eir']['plr1'] - 1.0)}
+
+
+def pl_plr_chart(t_con_c, t_set_c, load_frac):
+    fs = [0.05 * i for i in range(1, 21)]
+    rows = [pl_chiller_row(f, t_con_c, t_set_c) for f in fs]
+    pt = pl_chiller_row(load_frac, t_con_c, t_set_c)
+    return chart([{'name': 'ElectricEIR', 'x': fs, 'y': [r['eir']['COP'] for r in rows], 'color': RED},
+                  {'name': 'Carnot_TEva', 'x': fs, 'y': [r['carnot']['COP'] for r in rows], 'color': BLUE, 'dash': '7 4'},
+                  {'name': 'chosen load (ElectricEIR)', 'x': [load_frac], 'y': [pt['eir']['COP']], 'kind': 'scatter', 'color': '#000000'}],
+                 title='Chiller COP against load', desc='COP of the ElectricEIR record and of the Carnot form against the evaporator flow as a fraction of nominal at the chosen condenser entering and chilled water leaving temperatures, with the chosen load marked.',
+                 x_label='load (chilled water flow / nominal)', y_label='COP (-)', x_min=0, x_max=1.0, y_min=0)
+
+
+def pl_tcon_chart(load_frac, t_set_c, t_con_c):
+    ts = [PL_T_CON_MIN + (32.0 - PL_T_CON_MIN) * i / 24 for i in range(25)]
+    rows = [pl_chiller_row(load_frac, t, t_set_c) for t in ts]
+    pt = pl_chiller_row(load_frac, t_con_c, t_set_c)
+    return chart([{'name': 'ElectricEIR', 'x': ts, 'y': [r['eir']['COP'] for r in rows], 'color': RED},
+                  {'name': 'Carnot_TEva', 'x': ts, 'y': [r['carnot']['COP'] for r in rows], 'color': BLUE, 'dash': '7 4'},
+                  {'name': 'chosen condenser temperature (ElectricEIR)', 'x': [t_con_c], 'y': [pt['eir']['COP']], 'kind': 'scatter', 'color': '#000000'}],
+                 title='Chiller COP against condenser entering water', desc='COP of the ElectricEIR record and of the Carnot form against the condenser entering temperature from the lower end of the record range to 32 degC, at the chosen load; the record covers up to 26.67 degC.',
+                 x_label='condenser entering water (degC)', y_label='COP (-)', x_min=PL_T_CON_MIN, x_max=32.0, y_min=0)
+
+
+@functools.lru_cache(maxsize=1)
+def pl_merkel_me():
+    """設計点（入口 33.52 ℃・出口 26.67 ℃・湿球 22 ℃・水対空気の質量流量比 1.2）で合わせた Merkel 数。"""
+    return pln.merkel_number(33.52, 26.67, 22.0, 1.2)
+
+
+@functools.lru_cache(maxsize=4096)
+def pl_merkel_out(t_in_c, wb_c):
+    return pln.merkel_two(t_in_c, wb_c, pl_merkel_me(), 1.2)
+
+
+def pl_tower_row(wb_c, t_in_c=33.52, y=1.0, fw=1.0):
+    """3 つの塔の式。York は信号 y・水流量の比 fw、固定アプローチは湿球 + 4.67 K、Merkel の積分は全速・設計流量だけ。放熱は冷却水 19.24 kg/s で出入口の差から。"""
+    york = pln.york_leaving(t_in_c, wb_c, y, fw)
+    fixed = wb_c + PL_APP_FIXED
+    mer = pl_merkel_out(t_in_c, wb_c)
+    q = lambda out: pln.EIR['m_con_nom'] * pln.CP_W * (t_in_c - out) / 1000.0      # noqa: E731
+    return {'york': york['T_out'], 'fixed': fixed, 'merkel': mer, 'q_york': q(york['T_out']), 'q_fixed': q(fixed), 'q_merkel': q(mer), 'p_fan': york['P_fan'], 'p_fan_cube': PL_FAN_NOM_W * y ** 3,
+            'range_york': york['range'], 'app_york': york['app']}
+
+
+def pl_tower_chart(t_in_c):
+    wbs = [5.0 + 1.0 * i for i in range(22)]
+    rows = [pl_tower_row(w, t_in_c) for w in wbs]
+    return chart([{'name': 'YorkCalc', 'x': wbs, 'y': [r['york'] for r in rows], 'color': RED},
+                  {'name': 'FixedApproach 4.67 K', 'x': wbs, 'y': [r['fixed'] for r in rows], 'color': GREEN, 'dash': '2 3'},
+                  {'name': 'Merkel integral', 'x': wbs, 'y': [r['merkel'] for r in rows], 'color': BLUE, 'dash': '7 4'}],
+                 title='Cooling tower leaving water against wet bulb', desc='Leaving water temperature of the York correlation, the fixed approach and the Python Merkel integral against the entering wet-bulb temperature at the chosen inlet water temperature, full fan and design flow.',
+                 x_label='entering wet bulb (degC)', y_label='leaving water (degC)')
+
+
+PL_ICE_CP = 3900.0         # ice_q の上限に使う比熱（J/(kg K)。氷点 0 ℃ のグリコール水）。上限は m_flow × cp × |0 − 入口温度|
+
+
+def pl_ice_row(mode, soc, t_in_c, delta_k, m_flow=1.0):
+    """氷槽（氷 1000 kg）の熱流量 W（正は充電）。mode は 'charge'（入口 t_in_c < 0、出口は delta_k 高い）か 'melt'（入口 t_in_c > 0、出口は delta_k 低い）。"""
+    t_out = t_in_c + delta_k if mode == 'charge' else t_in_c - delta_k
+    return {'q': pln.ice_q(soc, t_in_c, t_out, m_flow, 1000.0), 'lmtd': pln.lmtd_star(t_in_c, t_out), 't_out': t_out, 'cap': m_flow * PL_ICE_CP * abs(t_in_c)}
+
+
+def pl_ice_chart(mode, t_in_c, delta_k, soc):
+    xs = [0.05 * i for i in range(1, 20)]
+    return chart([{'name': 'heat flow', 'x': xs, 'y': [pl_ice_row(mode, s, t_in_c, delta_k)['q'] / 1000.0 for s in xs], 'color': RED},
+                  {'name': 'chosen SOC', 'x': [soc], 'y': [pl_ice_row(mode, soc, t_in_c, delta_k)['q'] / 1000.0], 'kind': 'scatter', 'color': '#000000'}],
+                 title='Ice tank heat flow against state of charge', desc='Heat flow of the ice tank curve in kilowatts (positive for charging) against the state of charge for the chosen mode and temperatures, with the chosen state of charge marked.',
+                 x_label='state of charge (-)', y_label='heat flow (kW)', x_min=0, x_max=1.0)
+
+
+@functools.lru_cache(maxsize=1)
+def pl_cases():
+    return fpl.cases()
+
+
+@functools.lru_cache(maxsize=64)
+def pl_day(t_con_set, var_chw):
+    """Python の 1 日（準定常。1 時間を 2 刻み）。kWh/日。総電力・プラントの COP（負荷が分子）・チラーの COP（蒸発器の冷却量が分子）を足す。"""
+    py = pln.plant_day(float(t_con_set), 8.89, bool(var_chw), steps_per_hour=2)
+    total = py['P_chi'] + py['P_fan'] + py['P_chw'] + py['P_cw']
+    return {**py, 'total': total, 'cop_plant': py['Q_load'] / total, 'cop_chiller': py['Q_eva'] / py['P_chi']}
+
+
+def pl_omc_day(tag):
+    c = pl_cases()[tag]
+    tot = fpl.total(c)
+    return {**c, 'total': tot, 'cop_plant': c['ELoad_kWh'] / tot, 'cop_chiller': c['EEva_kWh'] / c['EChi_kWh']}
+
+
+def pl_day_chart(var_chw):
+    xs = [float(s) for s in PL_SETPOINTS]
+    py = [pl_day(s, var_chw) for s in PL_SETPOINTS]
+    om = [pl_omc_day(PL_TAGS[s]) for s in PL_SETPOINTS]
+    return chart([{'name': 'Python total', 'x': xs, 'y': [r['total'] for r in py], 'color': RED},
+                  {'name': 'omc record total (fixed chilled flow)', 'x': xs, 'y': [r['total'] for r in om], 'color': BLUE, 'dash': '7 4'},
+                  {'name': 'Python fan', 'x': xs, 'y': [r['P_fan'] for r in py], 'color': GREEN, 'dash': '2 3'}],
+                 title='Daily electricity against the tower set point', desc='Daily electricity in kilowatt-hours against the tower leaving water set point: the total of the Python quasi-steady day, the total of the omc record, and the Python tower fan alone. The record covers condenser entering water up to 26.67 degC.',
+                 x_label='tower leaving set point (degC)', y_label='kWh per day', x_min=18, x_max=32, y_min=0)
+
+
+def pl_staging_row(load_kw, t_con_c=24.0, pumps=True):
+    o = pln.staging(load_kw * 1000.0, t_con_c, pumps=pumps)
+    return {'one': o[1], 'two': o[2], 'ratio': None if o[1] is None or o[2] is None else o[2] / o[1]}
+
+
+def pl_staging_cap(t_con_c):
+    """1 台で運べる最大の負荷 kW（20 kW 刻み）。ページと同じ数え方。"""
+    return max((kw for kw in range(20, 700, 20) if pln.staging(kw * 1000.0, t_con_c)[1] is not None), default=0)
+
+
+def pl_staging_chart(t_con_c, pumps):
+    kws = list(range(20, 700, 20))
+    one = [(k, pl_staging_row(k, t_con_c, pumps)['one']) for k in kws]
+    two = [(k, pl_staging_row(k, t_con_c, pumps)['two']) for k in kws]
+    one, two = [(k, v) for k, v in one if v is not None], [(k, v) for k, v in two if v is not None]
+    return chart([{'name': 'one chiller', 'x': [k for k, _ in one], 'y': [v / 1000.0 for _, v in one], 'color': RED},
+                  {'name': 'two chillers, equal share', 'x': [k for k, _ in two], 'y': [v / 1000.0 for _, v in two], 'color': BLUE, 'dash': '7 4'}],
+                 title='Power of one chiller and of two sharing a load', desc='Electric power in kilowatts of one chiller and of two identical chillers sharing the load equally against the cooling load at the chosen condenser entering temperature; one chiller stops at its capacity.',
+                 x_label='cooling load (kW)', y_label='electric power (kW)', x_min=0, y_min=0)
+
+
+def compare_pl_check():
+    """omc の掃引（記録）と Python の曲線の最大差が、ページの eir_check.csv・carnot_check.csv と一致する（2 桁）。"""
+    items = []
+    for c in csv_rows('hvac-plant/eir_check.csv'):
+        d, spec = fpl.rd(c['sweep']), fpl.EIR_SWEEPS[c['sweep']]
+        dp = dc = 0.0
+        for i, t in enumerate(d['time']):
+            tc, ts, m = fpl.sweep_args(spec, t)
+            py = pln.eir_point(tc, ts, m)
+            dp, dc = max(dp, abs(py['P'] - d['chi.P'][i]) / d['chi.P'][i]), max(dc, abs(py['COP'] - d['chi.COP'][i]))
+        items += [(f"{c['sweep']} P", c['largest_relative_difference_P'] == fpl.sci1(dp)), (f"{c['sweep']} COP", c['largest_COP_difference'] == fpl.f(dc, 3))]
+    for c in csv_rows('hvac-plant/carnot_check.csv'):
+        d, spec = fpl.rd(c['sweep']), fpl.CAR_SWEEPS[c['sweep']]
+        dp = 0.0
+        for i, t in enumerate(d['time']):
+            tc, ts, m = fpl.sweep_args(spec, t)
+            dp = max(dp, abs(pln.carnot_point(tc, ts, m)['P'] - d['chi.P'][i]) / d['chi.P'][i])
+        items.append((f"{c['sweep']} P", c['largest_relative_difference_P'] == fpl.sci1(dp)))
+    return _tally(items)
+
+
+def compare_pl_chiller():
+    items = []
+    e, ca = fpl.rd('chi_eir_plr'), fpl.rd('chi_car_plr')
+    for i, c in enumerate(csv_rows('hvac-plant/plr_cop.csv')):
+        tc, ts, m = fpl.sweep_args(fpl.EIR_SWEEPS['chi_eir_plr'], e['time'][i])
+        pe, pc = pln.eir_point(tc, ts, m), pln.carnot_point(tc, ts, m)
+        items += [(f'plr {i} PLR1', c['PLR1_eir'] == fpl.f(pe['plr1'], 3)), (f'plr {i} eir', c['COP_eir'] == fpl.f(pe['COP'], 3)), (f'plr {i} carnot', c['COP_carnot'] == fpl.f(pc['COP'], 3)),
+                  (f'plr {i} yPL', c['yPL_carnot'] == fpl.f(pc['yPL'], 3))]
+    rows = csv_rows('hvac-plant/tcon_cop.csv')
+    k = 0
+    for tag in ('chi_eir_tcon_f10', 'chi_eir_tcon_f05'):
+        d = fpl.rd(tag)
+        for i in range(0, len(d['time']), 4):
+            tc, ts, m = fpl.sweep_args(fpl.EIR_SWEEPS[tag], d['time'][i])
+            c = rows[k]
+            k += 1
+            items += [(f'{tag} {i} fraction', c['load_flow_fraction'] == tag[-3:]), (f'{tag} {i} tcon', c['TConEnt_C'] == fpl.f(tc, 2)), (f'{tag} {i} eir', c['COP_eir'] == fpl.f(pln.eir_point(tc, ts, m)['COP'], 3)),
+                      (f'{tag} {i} carnot', c['COP_carnot'] == fpl.f(pln.carnot_point(tc, ts, m)['COP'], 3))]
+    items.append(('tcon rows', k == len(rows)))
+    return _tally(items)
+
+
+def compare_pl_tower():
+    items = []
+    d = fpl.rd('tow_york_wb')
+    for i, c in zip(range(0, len(d['time']), 2), csv_rows('hvac-plant/york_wb.csv')):
+        wb, t_in = d['wb.y'][i] - pln.T0, d['TIn.y'][i] - pln.T0
+        y = pln.york_leaving(t_in, wb, 1.0)
+        items += [(f'york {i} wb', c['wetbulb_C'] == fpl.f(wb, 2)), (f'york {i} out', c['leaving_C'] == fpl.f(y['T_out'], 2)), (f'york {i} app', c['approach_K'] == fpl.f(y['T_out'] - wb, 2))]
+    m = fpl.rd('tow_merkel_wb')
+    me = pl_merkel_me()
+    k = 0
+    rows = csv_rows('hvac-plant/merkel_wb.csv')
+    for i in range(len(m['time'])):
+        wb = m['wb.y'][i] - pln.T0
+        if wb >= 30:
+            continue
+        py, om = pl_merkel_out(33.52, wb), m['tow.TLvg'][i] - pln.T0
+        c = rows[k]
+        k += 1
+        items += [(f'merkel wb {i} omc', c['omc_Merkel_leaving_C'] == fpl.f(om, 3)), (f'merkel wb {i} py', c['python_integral_leaving_C'] == fpl.f(py, 3)), (f'merkel wb {i} diff', c['difference_K'] == fpl.f(py - om, 3)),
+                  (f'merkel wb {i} app', c['omc_approach_K'] == fpl.f(m['tow.TLvg'][i] - m['wb.y'][i], 2))]
+    items.append(('merkel wb rows', k == len(rows) and abs(me - 1.510) < 5e-4))
+    t = fpl.rd('tow_merkel_tin')
+    rows = csv_rows('hvac-plant/merkel_tin.csv')
+    for i, c in enumerate(rows):
+        ti = t['TIn.y'][i] - pln.T0
+        py, om = pl_merkel_out(ti, 18.0), t['tow.TLvg'][i] - pln.T0
+        items += [(f'merkel tin {i} omc', c['omc_Merkel_leaving_C'] == fpl.f(om, 3)), (f'merkel tin {i} py', c['python_integral_leaving_C'] == fpl.f(py, 3)), (f'merkel tin {i} diff', c['difference_K'] == fpl.f(py - om, 3))]
+    return _tally(items)
+
+
+def compare_pl_day():
+    """ページの 1 日の掃引の表は omc の記録（plant_cases.csv）の足し算と割り算。その計算をここでやり直して、表と合わせる。"""
+    items = []
+    for c in csv_rows('hvac-plant/tcon_sweep.csv'):
+        r = pl_omc_day(PL_TAGS[int(c['TConSet_C'])])
+        items += [(f"set {c['TConSet_C']} chi", c['chiller_kWh'] == fpl.f(r['EChi_kWh'], 1)), (f"set {c['TConSet_C']} fan", c['fan_kWh'] == fpl.f(r['EFan_kWh'], 1)), (f"set {c['TConSet_C']} total", c['total_kWh'] == fpl.f(r['total'], 1)),
+                  (f"set {c['TConSet_C']} cop", c['plant_COP'] == fpl.f(r['cop_plant'], 2)), (f"set {c['TConSet_C']} tcon", c['max_condenser_entering_C'] == fpl.f(r['TConMax_degC'], 1)),
+                  (f"set {c['TConSet_C']} fan signal", c['mean_fan_signal'] == fpl.f(r['yFanMean'], 2))]
+    tags = {'7.22': 'tchw722', '8.0': 'tchw8', '8.89': 'base', '10.0': 'tchw10', '11.5': 'tchw115', '12.78': 'tchw1278'}
+    for c in csv_rows('hvac-plant/tchw_sweep.csv'):
+        r = pl_omc_day(tags[c['TSetChw_C']])
+        items += [(f"chw {c['TSetChw_C']} chi", c['chiller_kWh'] == fpl.f(r['EChi_kWh'], 1)), (f"chw {c['TSetChw_C']} total", c['total_kWh'] == fpl.f(r['total'], 1)),
+                  (f"chw {c['TSetChw_C']} cop", c['chiller_COP'] == fpl.f(r['cop_chiller'], 3))]
+    return _tally(items)
+
+
+def compare_pl_staging():
+    items = []
+    for c in csv_rows('hvac-plant/staging.csv'):
+        kw = float(c['load_kW'])
+        for pumps, one_col, two_col in ((True, 'one_chiller_with_pumps_kW', 'two_chillers_with_pumps_kW'), (False, 'one_chiller_kW', 'two_chillers_kW')):
+            r = pl_staging_row(kw, 24.0, pumps)
+            items += [(f'{kw:g} {one_col}', c[one_col] == (fpl.f(r['one'] / 1000.0, 1) if r['one'] else 'over capacity')), (f'{kw:g} {two_col}', c[two_col] == (fpl.f(r['two'] / 1000.0, 1) if r['two'] else 'over capacity'))]
     return _tally(items)

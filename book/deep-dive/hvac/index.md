@@ -185,7 +185,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 
 ## 動かして学ぶ・確かめる問い
 
-どちらもページを書いたあとに足します（既存のソルバー・最適化の資料と同じ型。`tests/test_deep_dive_shape.py` が型を、各ページの試験が数値を見ます）。確かめる問いは 39 ページすべての分を下の表に並べました。ノート（marimo）は、書いた 13 の持ち分の分だけ下の表にあります。
+どちらもページを書いたあとに足します（既存のソルバー・最適化の資料と同じ型。`tests/test_deep_dive_shape.py` が型を、各ページの試験が数値を見ます）。確かめる問いは 39 ページすべての分を下の表に並べました。ノート（marimo）は、16 の持ち分のすべての分が下の表にあります。
 
 ### 動かして学ぶノート
 
@@ -206,8 +206,9 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 蓄熱槽の層の数、数値拡散、陽 Euler の刻み、逆転 | [L2-11](l2-11-stratified-storage.md)・[L3-5](l3-5-storage-components.md) | `src/marimo/dd_hvac_storage.py` |
 | 夏の設計日の負荷、熱取得と冷房負荷、設計負荷、同時使用、予熱 | [L1-9](l1-9-heat-load.md)・[L2-17](l2-17-peak-load-sizing.md) | `src/marimo/dd_hvac_loads.py` |
 | 窓際の作用温度、重みづけ、暖房の出し方（PMV・PPD は扱わない） | [L2-18](l2-18-thermal-comfort.md)・[L3-12](l3-12-domestic-codes.md) | `src/marimo/dd_hvac_comfort.py` |
-
-気象ファイルと空調機、熱源プラント、地中熱・太陽熱・端末・電気の持ち分のノートは準備中です。
+| 太陽時と高度の差、日射を読む時刻のずらし、空の温度、ファンの曲線、枝 2 を閉じる VAV | [L3-6](l3-6-weather-reader.md)・[L3-7](l3-7-ahu-vav-assembly.md) | `src/marimo/dd_hvac_tmyvav.py` |
+| 地中の壁温と本数、集熱器と止まった水、放熱器の要素の数、PV の傾き、電池の SOC と 1 日の収支 | [L3-10](l3-10-ground-solar-thermal.md)・[L3-11](l3-11-terminals-pv-battery.md) | `src/marimo/dd_hvac_renewables.py` |
+| チラーの COP と冷却水温、冷却塔の 3 つの式、氷槽、プラントの 1 日の電力、1 台か 2 台か | [L3-8](l3-8-plant-assembly.md)・[L3-9](l3-9-chiller-cooling-tower.md) | `src/marimo/dd_hvac_plant.py` |
 
 ### 確かめる問い
 

@@ -138,8 +138,8 @@ class MarimoReadmeList(unittest.TestCase):
         readme = (NB / 'README.md').read_text(encoding='utf-8')
         names = [p.name for p in NB.glob('*.py')]
         notebooks = [n for n in names if not n.startswith('_')]
-        self.assertEqual(len(notebooks), 75)
-        self.assertIn('ノートブックは 75 本ある', readme)
+        self.assertEqual(len(notebooks), 79)
+        self.assertIn('ノートブックは 79 本ある', readme)
 
 
 class RecordedReproductions(unittest.TestCase):
