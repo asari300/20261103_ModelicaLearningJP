@@ -36,7 +36,7 @@
 - 実ブラウザ（`scripts/marimo_browser_check.py`、ノート 1 本ずつ。直した後の 1 回）: 部品 63 個（湿り空気 9・熱交換器 12・ポンプとファン 10・壁体 8・冷凍サイクル 5・換気 9・日射 10）、変化を確かめた 63、押さなかった 0、不具合 0（「動かしても出力が変わらない」は 0 件）。終了後に自分の marimo と Chromium のプロセスが残っていないことを `pgrep` で確かめた。
 - `check_docs.py`: 文書 996 件・相対リンク 2152 件・切れ 0 件、S245 のデッキ OK。`validate_repository.py`: 0 件のエラー。
 - core の `validate_all.py`（1 回。main の S243 を取り込んだ後、S244 を取り込む前）: PASS=2555・FAIL=0・SKIP=0。他の worktree の `validate_all.py` が先に回っていたので 27 回（約 27 分）待ってから回した。S244 を取り込んだ後は core の全体を再実行せず、関連の試験 115 件（`tests.test_marimo_dd_hvac_claims`・`tests.test_marimo_dd_hvac`・`tests.test_marimo_prose_numbers`）OK、`marimo check`（7 本）0 件・スクリプト実行 7 本 exit 0・`tests.marimo_strict` 7 件 OK、`check_docs.py`（文書 1001 件・相対リンク 2175 件・切れ 0 件）、`validate_repository.py` 0 件のエラー。
-- manifest: 【manifest 結果を後で記入】
+- manifest: `scripts/handoff.py build`（base は main をマージした後の HEAD）と `verify` が通った（3333 ファイル）。manifest の再生成は最後のコミット
 - CI の run ID: 【親が記入】
 - ステージした差分の漏洩検査: コミットごとの `git diff --cached | grep -n "/home/"` は 0 件（main を取り込んだコミットで main 側の文書の 1 行が当たったが、私の差分ではない）。`git diff main...HEAD` の追加行に、ログイン名・メール・トークン・ホスト名・課金や支払の語は 0 件。`git log main..HEAD --format=%ae` は noreply の 1 種類だけ。
 
