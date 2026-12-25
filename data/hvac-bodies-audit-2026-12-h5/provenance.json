@@ -1,0 +1,23 @@
+{
+  "session": "S234",
+  "symbol": "h5",
+  "date": "2026-12-25",
+  "python": "standard library and src/Python/hvac/ only; no omc, no network in the tests",
+  "omc": "not run in this audit",
+  "fetched_with": "plain `curl -sL`, one request per URL, no user agent, no header",
+  "sources_refetched": "1051-1055 (EnergyPlus tag v26.2.0), 1056, 1075, 1076, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085",
+  "sources_not_fetched": "1077 (ISO page, HTTP 403, not bypassed); 989 and 1017 (outside the list of this audit)",
+  "law": {
+    "1083": {"url": "https://laws.e-gov.go.jp/api/2/law_data/427AC0000000053?response_format=json", "revision": "427AC0000000053_20260731_508AC0000000075", "status": "CurrentEnforced"},
+    "1084": {"url": "https://laws.e-gov.go.jp/api/2/law_data/428M60000C00001?response_format=json", "revision": "428M60000C00001_20260401_506M60000C00002", "status": "CurrentEnforced"},
+    "checked_by": "data/hvac-bodies-audit-2026-12-h5/check_law_excerpt.py (law_check.csv)",
+    "not_checked": "law_excerpt.txt part [3] (the order of the Building Sanitation Law, [1017]): not fetched again"
+  },
+  "files": {
+    "build_h5_records.py": "writes scan_summary.csv, scan_mass.csv, shortage_hours.csv, design_day_mean.csv, capacity_split.csv, viewfactor_mc.csv, first_day_mass.csv (about 7 s)",
+    "check_law_excerpt.py": "writes law_check.csv from the two e-Gov responses (the responses are not kept)",
+    "sources_check.csv": "what was checked in each source, result and fix (written by hand)",
+    "before_run.txt": "the failures of tests/test_hvac_bodies_h5.py on the text before the fix (H5_BEFORE_DIR), 25 of 34"
+  },
+  "paid_standards": "not read, not copied, not implemented (ISO 7730, ASHRAE 55, the formulas and coefficients of the domestic calculation programs)"
+}

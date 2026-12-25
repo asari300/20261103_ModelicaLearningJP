@@ -48,7 +48,7 @@ P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,成層の�
 P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,浅,名前 1 回（合成の外気温だけ使う）,book/chapters/36-integrated-hvac.md:153,気象データ,TMY;EPW;アメダス;標準年;WeatherData,EPW;アメダス;標準年,A12,浅,L1-8;L3-6
 P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,有,説明・実行（hvac L1-7・L2-14。合成の晴天）,book/deep-dive/hvac/l2-14-window-solar-gain.md:13,SHGC,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,,A10,浅,L1-7;L2-14
 P16,物理,壁体の熱貫流・多層壁・非定常熱伝導・熱橋,有,説明・実行（hvac L1-6・L2-12）。熱橋は説明だけで計算しない（L1-6）,book/deep-dive/hvac/l1-6-wall-heat-transmission.md:82,熱橋,熱貫流;多層壁;熱橋;U値;応答係数,,A09,浅,L1-6;L2-12;L3-12
-P17,物理,対流・放射の熱伝達（熱伝達率・Nusselt・長波放射・形態係数）,有,説明・実行（hvac L2-13・L2-18）。Nusselt 数の相関式は載せていない（L2-13）,book/deep-dive/hvac/l2-13-convection-radiation.md:41,形態係数,対流熱伝達;放射熱伝達;ヌセルト;Nusselt;長波放射;形態係数,,A09,無,L2-13;L2-18
+P17,物理,対流・放射の熱伝達（熱伝達率・Nusselt・長波放射・形態係数）,有,説明・実行（hvac L2-13・L2-18）。形態係数は小さな球と長方形の窓だけ（L2-18）。Nusselt 数の相関式は載せていない（L2-13）,book/deep-dive/hvac/l2-13-convection-radiation.md:41,形態係数,対流熱伝達;放射熱伝達;ヌセルト;Nusselt;長波放射;形態係数,,A09,無,L2-13;L2-18
 P18,物理,多室・多ゾーン・室間の熱と空気の移動,有,説明・実行（hvac L2-16）,book/deep-dive/hvac/l2-16-multizone.md:1,多室,多室;室間;ゾーン分割,,A11,浅,L2-16
 P19,物理,換気・隙間風・換気回数・CO2,有,説明・実行（hvac L2-15）,book/deep-dive/hvac/l2-15-ventilation-co2.md:7,換気回数,隙間風;換気回数;漏気;外気量,,A11,浅,L2-15
 P20,物理,熱負荷計算（設計負荷・最大負荷・内部発熱・人体発熱・在室スケジュール）,有,説明・実行（hvac L1-9・L2-17。合成の室と日の負荷の足し上げ・暖房の設計負荷と時刻ごとの負荷・同時使用率・容量の余裕。国内の算定方法は再現しない）,book/deep-dive/hvac/l1-9-heat-load.md:13,熱負荷,熱負荷;負荷計算;人体発熱;在室;設計負荷,,A13,無,L1-9;L2-17
@@ -87,7 +87,7 @@ V07,検証,測定データの前処理（欠損・外れ値・時刻合わせ・
 V08,検証,故障検知・診断（FDD）・劣化・異常検知,無,,,,故障検知;FDD;異常検知;劣化,故障検知;FDD;異常検知,D04,無,
 V09,検証,試運転（コミッショニング）・M&V（IPMVP）,無,,,,IPMVP;M&V;効果検証;コミッショニング,IPMVP;M&V;効果検証,D05,無,
 V10,検証,モデルの粒度の選び方（低次と高次・多忠実度）,有,説明（13 章・最適化 L1-14）,book/chapters/13-aixlib.md:1,低次,,,-,有,
-V11,検証,国内の省エネ計算の規準（建築物省エネ法・BEST・HASP・SHASE・ZEB）,有,読み方の案内だけ（hvac L3-12）。BEST・ZEB・HASP・SHASE・モデル建物の中身は未読,book/deep-dive/hvac/l3-12-domestic-codes.md:17,建築物省エネ法,省エネ法;建築物省エネ;HASP;SHASE;ZEB;モデル建物,,A17,無,L3-12
+V11,検証,国内の省エネ計算の規準（建築物省エネ法・BEST・HASP・SHASE・ZEB）,有,読み方の案内だけ（hvac L3-12）。HASP・SHASE は読んだ資料に出てこない。BEST・ZEB・モデル建物の中身は未読,book/deep-dive/hvac/l3-12-domestic-codes.md:17,建築物省エネ法,省エネ法;建築物省エネ;HASP;SHASE;ZEB;モデル建物,,A17,無,L3-12
 V12,検証,費用・CO2 排出・ライフサイクル評価,無,,,,CO2排出;排出係数;ライフサイクルコスト;経済性,CO2排出;排出係数;ライフサイクルコスト,D05,無,
 V13,検証,再現性（種・版・環境の固定）,有,説明・実行（2・33 章・最適化 L1-11）,book/chapters/02-environment.md:13,固定,,,-,有,
 I01,連携,FMU の検査と互換性（FMU Compliance Checker・cross-check）,無,,,,fmuCheck;FMUChecker;FMU Compliance;cross-check;crosscheck,fmuCheck;FMUChecker;FMU Compliance,E01,無,
