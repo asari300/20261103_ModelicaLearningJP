@@ -105,6 +105,6 @@ L0 は章そのもので、新しいページは作りません。章は外観�
 | `tests/test_optimization_experiments.py` | 最適化の資料の実験の性質（格子・ラテン超方格・有限差分・ガウス・ニュートン法・黄金分割・Nelder–Mead 法）と、ページの数値の一致（S127） |
 | `tests/test_deep_dive_shape.py`（`hvac/`） | 入口の一覧（39 行）と `doc/plan/hvac-deep-dive.csv` の照合、書いたページのファイル名が計画と同じこと、書いた持ち分に実験の試験があること（S215） |
 | `tests/test_deep_dive_shape.py`（`language/`） | 入口の一覧（28 行）と `doc/plan/language-deep-dive.csv` の照合、計画のページ数と監査の見積もり（23）の差、持ち分の分け方、coverage.csv の「計画」、書いたページに持ち分の試験があること（S248） |
-| `tests/test_entry_docs_counts.py` | 入口の文書に書いたページ数（この README を含む）が、実際のページ数と一致すること（S171）。熱流体・設備の物理の 39 ページ・演習 16 本（117 問）・監査 9 回（確認済みの指摘 191 件）・掘り下げ資料 3 つの数も数える（S246） |
+| `tests/test_entry_docs_counts.py` | 入口の文書に書いたページ数（この README を含む）が、実際のページ数と一致すること（S171）。熱流体・設備の物理の 39 ページ・演習 16 本（117 問）・監査 9 回（確認済みの指摘 191 件）・掘り下げ資料 3 つの数も数える（S246）。計画中の 4 つ目（`language/`）の計画 28 ページ・書いたページ数も数える（S248） |
 | `python3 scripts/validate_repository.py` | Markdown のリンク切れ（この資料も含む） |
 | `mise run site:check` | サイトの `/deep-dive/` の内部リンク切れ 0 |
