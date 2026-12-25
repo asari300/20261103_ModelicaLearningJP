@@ -45,7 +45,11 @@
 - 取り込み: main（6d0adc5）を `git merge main` で取り込んだ。衝突は入口 `index.md` の L2-8 と L2-9・L2-10 の行だけで、両方残した（L2-8 は main の文言）。
 - 実行した範囲: 標準ライブラリの Python。R134a の値は omc 1.28.0-dev.beta.2 の表（1.27.2 は未実行）。実 FMU・実 CFD・実機は使っていない。気候は合成で、実測ではない。
 - 許可の拒否: 1 件（中身のない標準入力の Python 呼び出しを自動の確認が拒否した。私の誤り。同じ内容を別の方法で通さなかった）。
-- 締めの検査（`build_figures.py --check`、`validate_repository.py`、`check_docs.py`、サイト、core 全体、漏洩検査、manifest）の数字は、このあとの追記を参照する。
+- 取り込み（2 回目）: main（c5e91e1、S222 の日射と気象が入った）を `git merge main` で取り込んだ。衝突は入口・用語集・references（件数の表と末尾）・sources-book.json・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`・`test_deep_dive_shape.py` の `shares` で、両方残した（件数の表は main の値に本文 +1・一部 +1 を足して 646 件に、`shares` は main の行の末尾に `'heatpump'` を足した）。S222 の `solar.py` の気象は使っていない（L2-10 の気候は自前の合成）。
+- 取り込み後の検査: `test_hvac_heatpump` 30 件・`test_hvac_solar` 34 件・`test_deep_dive_shape` 16 件・`test_curriculum_gaps` 21 件・`test_entry_docs_counts` 3 件・`test_references_status` 7 件 OK。`build_figures.py --check`: 54 モジュール・610 ファイル・差 0・エラー 0。`validate_repository.py`: 0 件のエラー。`check_docs.py`: 文書 911 件・相対リンク 2034 件・切れ 0 件、全デッキ OK。
+- サイト（`npm ci --ignore-scripts`、`npm run build` 195 ページ、`tests/test_site_build.py` 16 件）: OK。
+- core の全群（`validate_all.py`、main c5e91e1 取り込み後の本文・試験で 1 回）: PASS 2021・FAIL 0・SKIP 0。取り込み前の本文では PASS 1987・FAIL 0・SKIP 0。
+- ステージした差分の漏洩検査: 追加行 2121 行（取り込み前）で、ログイン名・メール・トークン・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`/home/` は試験が「書いていないこと」を確かめる 1 行だけ。`git log main..HEAD --format=%ae` は noreply だけ。自分のファイルに `.gitignore` 済みのものは無い。
 - CI の run ID: 【親が記入】（S225 自身の CI は、マージ後に親が確かめる）
 - セッション記録の `--check`: 親が記入
 
