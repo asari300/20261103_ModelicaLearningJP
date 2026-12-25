@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Relative error of saturation pressure formulas against the reference</title>
+<desc>Relative error in percent of five approximations (Tetens, Sonntag, Bolton, Buck, Antoine) against the saturation pressure of Modelica.Media.Air.MoistAir, from 0 to 100 degC. Buck stays within 0.11 percent; Antoine is 5 percent low at 0 degC; Sonntag and Bolton rise to 2.4 and 3.3 percent at 100 degC.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-6</text>
+<line x1="78" y1="294.80" x2="698" y2="294.80" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="298.80" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="235.60" x2="698" y2="235.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="176.40" x2="698" y2="176.40" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="180.40" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="117.20" x2="698" y2="117.20" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.20" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="202.00" y1="354" x2="202.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="202.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="326.00" y1="354" x2="326.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="326.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="450.00" y1="354" x2="450.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="450.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">60</text>
+<line x1="574.00" y1="354" x2="574.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="574.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">80</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">100</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,179.71 90.40,179.94 102.80,180.17 115.20,180.53 127.60,180.99 140.00,181.55 152.40,182.18 164.80,182.87 177.20,183.60 189.60,184.37 202.00,185.16 214.40,185.96 226.80,186.77 239.20,187.56 251.60,188.34 264.00,189.09 276.40,189.81 288.80,190.49 301.20,191.12 313.60,191.71 326.00,192.24 338.40,192.71 350.80,193.12 363.20,193.47 375.60,193.74 388.00,193.94 400.40,194.07 412.80,194.11 425.20,194.08 437.60,193.97 450.00,193.78 462.40,193.51 474.80,193.15 487.20,192.71 499.60,192.18 512.00,191.57 524.40,190.88 536.80,190.10 549.20,189.24 561.60,188.29 574.00,187.26 586.40,186.15 598.80,184.96 611.20,183.68 623.60,182.33 636.00,180.90 648.40,179.39 660.80,177.81 673.20,176.15 685.60,174.42 698.00,172.61" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,176.32 90.40,177.53 102.80,178.57 115.20,179.57 127.60,180.52 140.00,181.42 152.40,182.25 164.80,183.00 177.20,183.68 189.60,184.26 202.00,184.75 214.40,185.14 226.80,185.42 239.20,185.59 251.60,185.65 264.00,185.60 276.40,185.42 288.80,185.12 301.20,184.70 313.60,184.15 326.00,183.48 338.40,182.67 350.80,181.74 363.20,180.67 375.60,179.48 388.00,178.15 400.40,176.70 412.80,175.12 425.20,173.40 437.60,171.56 450.00,169.59 462.40,167.49 474.80,165.27 487.20,162.92 499.60,160.45 512.00,157.86 524.40,155.14 536.80,152.31 549.20,149.36 561.60,146.30 574.00,143.12 586.40,139.83 598.80,136.44 611.20,132.93 623.60,129.32 636.00,125.61 648.40,121.79 660.80,117.88 673.20,113.87 685.60,109.76 698.00,105.57" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,176.32 90.40,176.98 102.80,177.47 115.20,177.92 127.60,178.33 140.00,178.67 152.40,178.95 164.80,179.15 177.20,179.27 189.60,179.31 202.00,179.24 214.40,179.08 226.80,178.81 239.20,178.43 251.60,177.94 264.00,177.34 276.40,176.61 288.80,175.76 301.20,174.79 313.60,173.70 326.00,172.48 338.40,171.13 350.80,169.65 363.20,168.04 375.60,166.30 388.00,164.44 400.40,162.44 412.80,160.32 425.20,158.06 437.60,155.68 450.00,153.17 462.40,150.54 474.80,147.78 487.20,144.90 499.60,141.89 512.00,138.76 524.40,135.52 536.80,132.15 549.20,128.67 561.60,125.08 574.00,121.37 586.40,117.55 598.80,113.63 611.20,109.59 623.60,105.46 636.00,101.21 648.40,96.87 660.80,92.43 673.20,87.90 685.60,83.27 698.00,78.55" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="78.00,176.27 90.40,176.53 102.80,176.65 115.20,176.77 127.60,176.89 140.00,177.01 152.40,177.12 164.80,177.23 177.20,177.32 189.60,177.41 202.00,177.48 214.40,177.54 226.80,177.59 239.20,177.62 251.60,177.64 264.00,177.65 276.40,177.64 288.80,177.63 301.20,177.60 313.60,177.55 326.00,177.50 338.40,177.44 350.80,177.37 363.20,177.30 375.60,177.22 388.00,177.14 400.40,177.05 412.80,176.97 425.20,176.88 437.60,176.81 450.00,176.73 462.40,176.67 474.80,176.61 487.20,176.56 499.60,176.53 512.00,176.52 524.40,176.52 536.80,176.54 549.20,176.58 561.60,176.65 574.00,176.74 586.40,176.87 598.80,177.02 611.20,177.21 623.60,177.43 636.00,177.69 648.40,177.99 660.80,178.33 673.20,178.71 685.60,179.14 698.00,179.62" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,323.74 90.40,304.81 102.80,287.06 115.20,270.57 127.60,255.29 140.00,241.18 152.40,228.17 164.80,216.23 177.20,205.31 189.60,195.35 202.00,186.31 214.40,178.15 226.80,170.84 239.20,164.31 251.60,158.55 264.00,153.50 276.40,149.13 288.80,145.41 301.20,142.30 313.60,139.78 326.00,137.80 338.40,136.34 350.80,135.37 363.20,134.87 375.60,134.80 388.00,135.14 400.40,135.88 412.80,136.98 425.20,138.42 437.60,140.19 450.00,142.27 462.40,144.63 474.80,147.25 487.20,150.13 499.60,153.25 512.00,156.59 524.40,160.13 536.80,163.87 549.20,167.79 561.60,171.87 574.00,176.11 586.40,180.50 598.80,185.03 611.20,189.68 623.60,194.45 636.00,199.32 648.40,204.30 660.80,209.37 673.20,214.52 685.60,219.75 698.00,225.06" fill="none" stroke="#6b7785" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Tetens</text>
+<line x1="154" y1="24" x2="172" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="178" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Sonntag</text>
+<line x1="237" y1="24" x2="255" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="261" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Bolton</text>
+<line x1="313" y1="24" x2="331" y2="24" stroke="#8a5a44" stroke-width="3"/>
+<text x="337" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Buck</text>
+<line x1="375" y1="24" x2="393" y2="24" stroke="#6b7785" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="399" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Antoine</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">relative error (%)</text>
+</svg>

@@ -5560,6 +5560,216 @@
       "read_level_note": "S128 で取得、S136 で再取得"
     },
     {
+      "id": 368,
+      "title": "FMI 2.0.5 Co-Simulation API（4_2_co-simulation_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "fmi2DoStep が通信点 tc+h までちょうど積分すること、fmi2Discard 後に fmi2GetFMUstate・fmi2SetFMUstate で戻して刻みを縮める手順。節番号は adoc の見出しの並びから数えた（公式 HTML の目次では確かめていない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 369,
+      "title": "FMI 3.0.2 Co-Simulation API（4_2_co-simulation_api.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_2_co-simulation_api.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "固定刻みの内部ソルバーは通信点にちょうど着けないことがあり、lastSuccessfulTime が期待とずれてよいという例示（4.2.1 Step Mode）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 370,
+      "title": "FMI 3.0.2 Co-Simulation スキーマ（4_4_co-simulation_schema.adoc）",
+      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_4_co-simulation_schema.adoc",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CS の属性 fixedInternalStepSize（取り込む側はその整数倍を使う）、providesIntermediateUpdate、mightReturnEarlyFromDoStep、hasEventMode など。canGetAndSetFMUState は共通の属性で CS の表にない。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 371,
+      "title": "OpenModelica v1.27.2 cvode_solver.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "363・367 行の strcmp の条件（-cvodeLinearMultistepMethod の値と選ばれる方法が逆）、573〜577 行の rtol = tolerance、atol = tolerance × max(|nominal|, 1e-32)、cvode_solver_fmi_step（CVodeSetStopTime、CV_NORMAL）。書き出した FMU が同梱するソースの同じ行と一致した。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 372,
+      "title": "OpenModelica v1.27.2 fmu2_model_interface.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "fmi2DoStep の Euler（2337〜2341 行）、CVODE を持たない FMU が CVODE を選ぶと fmi2Fatal（2353 行）、fmi2SetupExperiment の tolerance が comp->tolerance に保存されゼロ交差にだけ使われること（854・855・874 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 373,
+      "title": "OpenModelica v1.27.2 fmu_read_flags.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu_read_flags.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "_flags.json の読み取りが s の鍵（FMU_FLAG_SOLVER、133 行）にだけ働くこと。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 374,
+      "title": "SUNDIALS v7.9.0 LICENSE",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/LICENSE",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BSD 3-Clause のライセンス文。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 375,
+      "title": "SUNDIALS v5.4.0 LICENSE",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v5.4.0/LICENSE",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BSD 3-Clause のライセンス文。書き出した CVODE の FMU が同梱する版（sundials_config.h の SUNDIALS_VERSION 5.4.0）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 376,
+      "title": "OpenModelica 利用者の手引き 1.22 Simulation Flags",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "-s の値に heun・impeuler・trapezoid などがあること（1.27.2 の実行体の一覧にはない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
+      "id": 377,
+      "title": "FMPy v0.3.26 src/fmpy/simulation.py",
+      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/simulation.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "CS の通信刻みが output_interval であること、relative_tolerance が fmi2SetupExperiment へ渡されること。",
+      "read_level": "body",
+      "checked_on": "2026-12-16",
+      "read_level_note": "S131 で取得"
+    },
+    {
       "id": 380,
       "title": "Broyden（1970）The Convergence of a Class of Double-rank Minimization Algorithms 1. General Considerations（IMA Journal of Applied Mathematics 6）",
       "url": "https://doi.org/10.1093/imamat/6.1.76",
@@ -6066,216 +6276,6 @@
       "read_level_note": "S132 で取得、S136 で再取得"
     },
     {
-      "id": 368,
-      "title": "FMI 2.0.5 Co-Simulation API（4_2_co-simulation_api.adoc）",
-      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v2.0.5/docs/4_2_co-simulation_api.adoc",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "fmi2DoStep が通信点 tc+h までちょうど積分すること、fmi2Discard 後に fmi2GetFMUstate・fmi2SetFMUstate で戻して刻みを縮める手順。節番号は adoc の見出しの並びから数えた（公式 HTML の目次では確かめていない）。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 369,
-      "title": "FMI 3.0.2 Co-Simulation API（4_2_co-simulation_api.adoc）",
-      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_2_co-simulation_api.adoc",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "固定刻みの内部ソルバーは通信点にちょうど着けないことがあり、lastSuccessfulTime が期待とずれてよいという例示（4.2.1 Step Mode）。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 370,
-      "title": "FMI 3.0.2 Co-Simulation スキーマ（4_4_co-simulation_schema.adoc）",
-      "url": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/docs/4_4_co-simulation_schema.adoc",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "CS の属性 fixedInternalStepSize（取り込む側はその整数倍を使う）、providesIntermediateUpdate、mightReturnEarlyFromDoStep、hasEventMode など。canGetAndSetFMUState は共通の属性で CS の表にない。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 371,
-      "title": "OpenModelica v1.27.2 cvode_solver.c",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/cvode_solver.c",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "363・367 行の strcmp の条件（-cvodeLinearMultistepMethod の値と選ばれる方法が逆）、573〜577 行の rtol = tolerance、atol = tolerance × max(|nominal|, 1e-32)、cvode_solver_fmi_step（CVodeSetStopTime、CV_NORMAL）。書き出した FMU が同梱するソースの同じ行と一致した。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 372,
-      "title": "OpenModelica v1.27.2 fmu2_model_interface.c",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu2_model_interface.c",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "fmi2DoStep の Euler（2337〜2341 行）、CVODE を持たない FMU が CVODE を選ぶと fmi2Fatal（2353 行）、fmi2SetupExperiment の tolerance が comp->tolerance に保存されゼロ交差にだけ使われること（854・855・874 行）。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 373,
-      "title": "OpenModelica v1.27.2 fmu_read_flags.c",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/fmi/export/openmodelica/fmu_read_flags.c",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "_flags.json の読み取りが s の鍵（FMU_FLAG_SOLVER、133 行）にだけ働くこと。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 374,
-      "title": "SUNDIALS v7.9.0 LICENSE",
-      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/LICENSE",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "BSD 3-Clause のライセンス文。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 375,
-      "title": "SUNDIALS v5.4.0 LICENSE",
-      "url": "https://raw.githubusercontent.com/LLNL/sundials/v5.4.0/LICENSE",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "BSD 3-Clause のライセンス文。書き出した CVODE の FMU が同梱する版（sundials_config.h の SUNDIALS_VERSION 5.4.0）。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 376,
-      "title": "OpenModelica 利用者の手引き 1.22 Simulation Flags",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.22/simulationflags.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "-s の値に heun・impeuler・trapezoid などがあること（1.27.2 の実行体の一覧にはない）。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
-      "id": 377,
-      "title": "FMPy v0.3.26 src/fmpy/simulation.py",
-      "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/v0.3.26/src/fmpy/simulation.py",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "本文を取得（`curl -sL` で配布元のファイルを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "CS の通信刻みが output_interval であること、relative_tolerance が fmi2SetupExperiment へ渡されること。",
-      "read_level": "body",
-      "checked_on": "2026-12-16",
-      "read_level_note": "S131 で取得"
-    },
-    {
       "id": 420,
       "title": "Miettinen（1998）Nonlinear Multiobjective Optimization（Springer）",
       "url": "https://doi.org/10.1007/978-1-4615-5563-6",
@@ -6433,126 +6433,6 @@
       ],
       "evidence": "ガウス過程の名前の出どころ（L1-10）。内容は引いていない。",
       "read_level": "summary",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 500,
-      "title": "OpenModelica User's Guide 1.27: Parameter Sensitivities",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "`--calculateSensitivities` でコンパイル、`simulate(..., method=\"ida\", simflags=\"-idaSensitivity\")`、結果の `$Sensitivities`、最上位の Real 型パラメータ。「very short preliminary」の注記は感度の節に無い。",
-      "read_level": "body",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 501,
-      "title": "OpenModelica User's Guide 1.27: Optimization",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "注釈の形（isMayer・isLagrange）、Optimica の形（currently partially supported、very short preliminary description）、Radau IIA、optimizerNP、Ipopt のログ。",
-      "read_level": "body",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 502,
-      "title": "OpenModelica v1.27.2 simulation_input_xml.c",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/simulation_input_xml.c",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "`curl -sL` で原文を取得し、`-override` を適用する関数を読んだ（要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "`isValueChangeable` が真のものだけを上書きし、それ以外は警告（structural・final・protected・evaluated・非定数の束縛）。名前が無いときは not found の警告。",
-      "read_level": "body",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 503,
-      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Optimization",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "`curl -sL` で HTML を取得し、1.27 と比べた。開発版（v2.0.0-dev）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "1.27 の節から、CasADi・OMOptim の箇条書きが無くなり、`-g=Optimica` の表記にそろう。",
-      "read_level": "body",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 504,
-      "title": "Wächter・Biegler (2006) On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming (Math. Programming 106)",
-      "url": "https://doi.org/10.1007/s10107-004-0559-y",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "Ipopt の原論文の書誌（L3-4）。内容は引いていない。",
-      "read_level": "summary",
-      "checked_on": "2026-12-16"
-    },
-    {
-      "id": 505,
-      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Parameter Sensitivities",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-16",
-          "how": "`curl -sL` で HTML を取得し、1.27 と diff を取った。開発版（v2.0.0-dev）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "手順は 1.27 と同じ。例の最後に図を描く命令が足してあるだけ。",
-      "read_level": "body",
       "checked_on": "2026-12-16"
     },
     {
@@ -6974,6 +6854,542 @@
       "read_level": "body",
       "checked_on": "2026-12-16",
       "read_level_note": "S135 で取得"
+    },
+    {
+      "id": 460,
+      "title": "Dymosim Integrators（公式のドメインではない写し。出どころ・版は不明）",
+      "url": "https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻み 12 個・固定刻み 4 個の表（次数、剛い系、A 安定、根探索、方法）と、イベントの数と剛さによる助言。ページは Dymola の名も版も書かず、メタ情報は Copyright 2005。公式のドメインではない写しで、出どころ・版は不明。Dymola の公式の文書とは確かめられていない。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 461,
+      "title": "Wolfram System Modeler: Experiment Settings",
+      "url": "https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Simulation Center の 5 つのソルバー（DASSL・CVODES・Explicit Euler・Heun・RK4）、許容誤差の目安、区間数の既定 2000、固定刻みの Accurate event detection。版の表示なし。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 462,
+      "title": "Wolfram: SystemModelSimulate",
+      "url": "https://reference.wolfram.com/language/ref/SystemModelSimulate.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Method の名前（DASSL・CVODES・Euler・Heun・RungeKutta）、Tolerance の既定 10^-6、StepSize の既定 10^-3、Method の既定は Automatic。2018 年（11.3）導入、2022 年（13.2）更新。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 463,
+      "title": "Modelon Impact: Dynamic settings",
+      "url": "https://help.modelon.com/latest/articles/how_to_dynamic_settings/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "solver の値 7 つと推奨 CVODE、CVODE の rtol・atol・maxord・discr・iter の既定、ExplicitEuler の h、with_jacobian。Help Center v10.27.0。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 464,
+      "title": "MapleSim: Simulation Settings",
+      "url": "https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻み 3（CK45・RKF45・Rosenbrock）・固定刻み 5 のソルバー、許容誤差の既定 1e-5、刻み幅の既定 0.0010。版の表示なし（ページの著作権表示は 2026）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 465,
+      "title": "Simulink: Compare Solvers",
+      "url": "https://www.mathworks.com/help/simulink/ug/compare-solvers.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ode113（陽・多段、1〜13 次）と ode15s（陰・多段、1〜5 次）。固定刻みと可変刻み、陽と陰の説明。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 466,
+      "title": "Simulink: Solver Pane",
+      "url": "https://www.mathworks.com/help/simulink/gui/solver.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "可変刻みの solver の一覧（auto が既定、ode45・ode23・ode113・ode15s・ode23s・ode23t・ode23tb・daessc）と各方法の説明。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 467,
+      "title": "Simscape: Making Optimal Solver Choices for Physical Simulation",
+      "url": "https://www.mathworks.com/help/physmod/simscape/ug/making-optimal-solver-choices-for-physical-simulation.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "デスクトップでは可変刻み、auto が daessc を選ぶ条件（R2021a 以降）、ode15s と ode23t の特徴、固定刻みはローカルソルバー。ページに R2026b の表示。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 468,
+      "title": "SUNDIALS v7.9.0: IDA Introduction（Introduction.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "IDA は DASPK に基づき、Fortran でなく ANSI C で書いた。Newton と直接法、Inexact Newton と Krylov を選べる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 469,
+      "title": "SUNDIALS v7.9.0: ARKODE Introduction（Introduction.rst）",
+      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "時間積分モジュールは ARKStep・ERKStep・SPRKStep・MRIStep の 4 つ。内蔵の表は陽が 2〜9 次、陰が 2〜5 次、ImEx が 2〜5 次。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 470,
+      "title": "PyPI: scipy の JSON",
+      "url": "https://pypi.org/pypi/scipy/json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最新の版が 1.18.1。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 471,
+      "title": "DifferentialEquations.jl: ODE Solvers",
+      "url": "https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "推奨の方法（AutoTsit5(Rosenbrock23())、Tsit5、Vern9、Rosenbrock23・TRBDF2、Rodas5P、radau、QNDF・FBDF、IDA・DFBDF）、ODEInterfaceDiffEq の Hairer・Wanner の Fortran。DifferentialEquations.jl v8 / OrdinaryDiffEq v7、ページの生成日 2026-06-24。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 472,
+      "title": "DifferentialEquations.jl: Common Solver Options",
+      "url": "https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "abstol の既定 1e-6、reltol の既定 1e-3（決定論的な方程式）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 473,
+      "title": "LLNL: ODEPACK",
+      "url": "https://computing.llnl.gov/projects/odepack",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "9 つのソルバー（LSODE と 8 つの変種）、LSODE は Adams（非剛性）と BDF（剛性）、public domain。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 474,
+      "title": "netlib: ode/ の目録",
+      "url": "https://www.netlib.org/ode/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "daskr（根探索つき DAE ソルバー、BDF と Krylov）、daspk・ddassl は superseded by daskr.tgz の注記。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 475,
+      "title": "Assimulo の README",
+      "url": "https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SUNDIALS の CVode・IDA を包み、Hairer の Radau5・Rodas・Dopri5 も使えると書く。",
+      "read_level": "body",
+      "checked_on": "2026-12-17",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 476,
+      "title": "Hairer のソフトのページ（unige.ch）",
+      "url": "https://www.unige.ch/~hairer/software.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl` で取得を試みたが HTTP 403 で本文は取れなかった。回避していない（S119 も 403）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "RADAU5・DOPRI5・DOP853・RODAS・SEULEX の原本のページ。本文は読めていない。",
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-17",
+      "read_level_detail": "HTTP 403",
+      "read_level_note": "S136 で取得を試みた"
+    },
+    {
+      "id": 477,
+      "title": "Dymola: Analyzing numeric integration（3ds.com、Dymola 2018 向け）",
+      "url": "https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-analyzing-numeric-integration.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "how": "`mutool draw -F txt` で文字を抽出し、掃引・最適化・較正の語を grep した（S146）。該当なし。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "解析の例で DASSL が既定の積分法と書き、ESDIRK45A のほうが適切と示す。2 ページの文書。 S146 が掃引・最適化・較正の語を探したが、無かった（2 ページ、図は見ていない）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17",
+      "read_level_detail": "PDF の文字抽出。図は見ていない",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 478,
+      "title": "Dymola User Manual Volume 2（3ds.com、2020x、2019 年 9 月）",
+      "url": "https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-user-manual-volume-2.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ（S146）。目次、Model Experimentation（掃引・Monte Carlo）、Model Calibration（`Design.Calibration.calibrate` の脚注）、Design Optimization（Optimization 1.0・2.x）の節。図は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "474 ページ。traditional solvers（Lsodar・Dassl・Euler・Rkfix2・Rkfix3・Rkfix4）の名前の箇所だけ読んだ。ソルバーの一覧の表は無い。 S146（掘り下げ最適化 L3-7）は、Design.Experimentation の関数（perturbParameters・sweepParameter・sweepTwoParameters・sweepManyParameters・MonteCarloAnalysis）、Design.Calibration.calibrate（脚注に「正則化つきの最小二乗」）、staticCalibrate・calibrateSteadyState・checkCalibrationSensitivity、Design Optimization（旧 Design.Optimization と新しい Optimization 2.x のライブラリ。手引きはライブラリの中）の節を読んだ。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17",
+      "read_level_detail": "PDF の文字抽出。図は見ていない",
+      "read_level_note": "S136 で取得"
+    },
+    {
+      "id": 500,
+      "title": "OpenModelica User's Guide 1.27: Parameter Sensitivities",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/parametersensitivity.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--calculateSensitivities` でコンパイル、`simulate(..., method=\"ida\", simflags=\"-idaSensitivity\")`、結果の `$Sensitivities`、最上位の Real 型パラメータ。「very short preliminary」の注記は感度の節に無い。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 501,
+      "title": "OpenModelica User's Guide 1.27: Optimization",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/optimization.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（要約を経由していない。v1.27.2 documentation と題す）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "注釈の形（isMayer・isLagrange）、Optimica の形（currently partially supported、very short preliminary description）、Radau IIA、optimizerNP、Ipopt のログ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 502,
+      "title": "OpenModelica v1.27.2 simulation_input_xml.c",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/simulation_input_xml.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で原文を取得し、`-override` を適用する関数を読んだ（要約を経由していない）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`isValueChangeable` が真のものだけを上書きし、それ以外は警告（structural・final・protected・evaluated・非定数の束縛）。名前が無いときは not found の警告。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 503,
+      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Optimization",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/optimization.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、1.27 と比べた。開発版（v2.0.0-dev）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1.27 の節から、CasADi・OMOptim の箇条書きが無くなり、`-g=Optimica` の表記にそろう。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 504,
+      "title": "Wächter・Biegler (2006) On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming (Math. Programming 106)",
+      "url": "https://doi.org/10.1007/s10107-004-0559-y",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "書誌だけ確認（Crossref の API で題名・著者・誌名・年を確かめた）。本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Ipopt の原論文の書誌（L3-4）。内容は引いていない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-16"
+    },
+    {
+      "id": 505,
+      "title": "OpenModelica User's Guide latest (v2.0.0-dev): Parameter Sensitivities",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-16",
+          "how": "`curl -sL` で HTML を取得し、1.27 と diff を取った。開発版（v2.0.0-dev）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "手順は 1.27 と同じ。例の最後に図を描く命令が足してあるだけ。",
+      "read_level": "body",
+      "checked_on": "2026-12-16"
     },
     {
       "id": 520,
@@ -8074,422 +8490,6 @@
       "evidence": "FMPy は 2-Clause BSD。",
       "read_level": "body",
       "checked_on": "2026-12-17"
-    },
-    {
-      "id": 460,
-      "title": "Dymosim Integrators（公式のドメインではない写し。出どころ・版は不明）",
-      "url": "https://catiahelp.azurewebsites.net/English/DbmUserMap/svecommon-c-DymosimIntegrators.htm",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "可変刻み 12 個・固定刻み 4 個の表（次数、剛い系、A 安定、根探索、方法）と、イベントの数と剛さによる助言。ページは Dymola の名も版も書かず、メタ情報は Copyright 2005。公式のドメインではない写しで、出どころ・版は不明。Dymola の公式の文書とは確かめられていない。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 461,
-      "title": "Wolfram System Modeler: Experiment Settings",
-      "url": "https://reference.wolfram.com/system-modeler/UserGuide/ExperimentSettings.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "Simulation Center の 5 つのソルバー（DASSL・CVODES・Explicit Euler・Heun・RK4）、許容誤差の目安、区間数の既定 2000、固定刻みの Accurate event detection。版の表示なし。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 462,
-      "title": "Wolfram: SystemModelSimulate",
-      "url": "https://reference.wolfram.com/language/ref/SystemModelSimulate.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "Method の名前（DASSL・CVODES・Euler・Heun・RungeKutta）、Tolerance の既定 10^-6、StepSize の既定 10^-3、Method の既定は Automatic。2018 年（11.3）導入、2022 年（13.2）更新。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 463,
-      "title": "Modelon Impact: Dynamic settings",
-      "url": "https://help.modelon.com/latest/articles/how_to_dynamic_settings/",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "solver の値 7 つと推奨 CVODE、CVODE の rtol・atol・maxord・discr・iter の既定、ExplicitEuler の h、with_jacobian。Help Center v10.27.0。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 464,
-      "title": "MapleSim: Simulation Settings",
-      "url": "https://www.maplesoft.com/support/help/maple/view.aspx?path=tasks%2Fsimulating%2FsimulationSettings",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "可変刻み 3（CK45・RKF45・Rosenbrock）・固定刻み 5 のソルバー、許容誤差の既定 1e-5、刻み幅の既定 0.0010。版の表示なし（ページの著作権表示は 2026）。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 465,
-      "title": "Simulink: Compare Solvers",
-      "url": "https://www.mathworks.com/help/simulink/ug/compare-solvers.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "ode113（陽・多段、1〜13 次）と ode15s（陰・多段、1〜5 次）。固定刻みと可変刻み、陽と陰の説明。ページに R2026b の表示。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 466,
-      "title": "Simulink: Solver Pane",
-      "url": "https://www.mathworks.com/help/simulink/gui/solver.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "可変刻みの solver の一覧（auto が既定、ode45・ode23・ode113・ode15s・ode23s・ode23t・ode23tb・daessc）と各方法の説明。ページに R2026b の表示。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 467,
-      "title": "Simscape: Making Optimal Solver Choices for Physical Simulation",
-      "url": "https://www.mathworks.com/help/physmod/simscape/ug/making-optimal-solver-choices-for-physical-simulation.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "デスクトップでは可変刻み、auto が daessc を選ぶ条件（R2021a 以降）、ode15s と ode23t の特徴、固定刻みはローカルソルバー。ページに R2026b の表示。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 468,
-      "title": "SUNDIALS v7.9.0: IDA Introduction（Introduction.rst）",
-      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/ida/guide/source/Introduction.rst",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "IDA は DASPK に基づき、Fortran でなく ANSI C で書いた。Newton と直接法、Inexact Newton と Krylov を選べる。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 469,
-      "title": "SUNDIALS v7.9.0: ARKODE Introduction（Introduction.rst）",
-      "url": "https://raw.githubusercontent.com/LLNL/sundials/v7.9.0/doc/arkode/guide/source/Introduction.rst",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "時間積分モジュールは ARKStep・ERKStep・SPRKStep・MRIStep の 4 つ。内蔵の表は陽が 2〜9 次、陰が 2〜5 次、ImEx が 2〜5 次。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 470,
-      "title": "PyPI: scipy の JSON",
-      "url": "https://pypi.org/pypi/scipy/json",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "最新の版が 1.18.1。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 471,
-      "title": "DifferentialEquations.jl: ODE Solvers",
-      "url": "https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "推奨の方法（AutoTsit5(Rosenbrock23())、Tsit5、Vern9、Rosenbrock23・TRBDF2、Rodas5P、radau、QNDF・FBDF、IDA・DFBDF）、ODEInterfaceDiffEq の Hairer・Wanner の Fortran。DifferentialEquations.jl v8 / OrdinaryDiffEq v7、ページの生成日 2026-06-24。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 472,
-      "title": "DifferentialEquations.jl: Common Solver Options",
-      "url": "https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "abstol の既定 1e-6、reltol の既定 1e-3（決定論的な方程式）。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 473,
-      "title": "LLNL: ODEPACK",
-      "url": "https://computing.llnl.gov/projects/odepack",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "9 つのソルバー（LSODE と 8 つの変種）、LSODE は Adams（非剛性）と BDF（剛性）、public domain。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 474,
-      "title": "netlib: ode/ の目録",
-      "url": "https://www.netlib.org/ode/",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "daskr（根探索つき DAE ソルバー、BDF と Krylov）、daspk・ddassl は superseded by daskr.tgz の注記。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 475,
-      "title": "Assimulo の README",
-      "url": "https://raw.githubusercontent.com/modelon-community/Assimulo/master/README.md",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で配布元のページを保存して読んだ。要約を経由していない）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "SUNDIALS の CVode・IDA を包み、Hairer の Radau5・Rodas・Dopri5 も使えると書く。",
-      "read_level": "body",
-      "checked_on": "2026-12-17",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 477,
-      "title": "Dymola: Analyzing numeric integration（3ds.com、Dymola 2018 向け）",
-      "url": "https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-analyzing-numeric-integration.pdf",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない。",
-          "chapters": [
-            "deep-dive"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "how": "`mutool draw -F txt` で文字を抽出し、掃引・最適化・較正の語を grep した（S146）。該当なし。図は見ていない。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "解析の例で DASSL が既定の積分法と書き、ESDIRK45A のほうが適切と示す。2 ページの文書。 S146 が掃引・最適化・較正の語を探したが、無かった（2 ページ、図は見ていない）。",
-      "read_level": "partial",
-      "checked_on": "2026-12-17",
-      "read_level_detail": "PDF の文字抽出。図は見ていない",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 478,
-      "title": "Dymola User Manual Volume 2（3ds.com、2020x、2019 年 9 月）",
-      "url": "https://www.3ds.com/fileadmin/PRODUCTS/CATIA/DYMOLA/PDF/Dymola-user-manual-volume-2.pdf",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ。図は見ていない。",
-          "chapters": [
-            "deep-dive"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "how": "`curl -sL` で配布元の PDF を保存し、`mutool draw -F txt` で文字を抽出して読んだ（S146）。目次、Model Experimentation（掃引・Monte Carlo）、Model Calibration（`Design.Calibration.calibrate` の脚注）、Design Optimization（Optimization 1.0・2.x）の節。図は見ていない。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "474 ページ。traditional solvers（Lsodar・Dassl・Euler・Rkfix2・Rkfix3・Rkfix4）の名前の箇所だけ読んだ。ソルバーの一覧の表は無い。 S146（掘り下げ最適化 L3-7）は、Design.Experimentation の関数（perturbParameters・sweepParameter・sweepTwoParameters・sweepManyParameters・MonteCarloAnalysis）、Design.Calibration.calibrate（脚注に「正則化つきの最小二乗」）、staticCalibrate・calibrateSteadyState・checkCalibrationSensitivity、Design Optimization（旧 Design.Optimization と新しい Optimization 2.x のライブラリ。手引きはライブラリの中）の節を読んだ。",
-      "read_level": "partial",
-      "checked_on": "2026-12-17",
-      "read_level_detail": "PDF の文字抽出。図は見ていない",
-      "read_level_note": "S136 で取得"
-    },
-    {
-      "id": 476,
-      "title": "Hairer のソフトのページ（unige.ch）",
-      "url": "https://www.unige.ch/~hairer/software.html",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "`curl` で取得を試みたが HTTP 403 で本文は取れなかった。回避していない（S119 も 403）。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "RADAU5・DOPRI5・DOP853・RODAS・SEULEX の原本のページ。本文は読めていない。",
-      "read_level": "not_fetched",
-      "checked_on": "2026-12-17",
-      "read_level_detail": "HTTP 403",
-      "read_level_note": "S136 で取得を試みた"
     },
     {
       "id": 625,
@@ -11012,286 +11012,6 @@
       "checked_on": "2026-12-17"
     },
     {
-      "id": 870,
-      "title": "OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存し、タグを除いて読んだ。要約を経由していない）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "セルは text・input・latex・group、入力セルは Shift+Enter で omc に評価させる、保存は XML のみで Mathematica と互換でない、DrControl は share/omnotebook/drcontrol。ガイドは v2.0.0-dev の表記。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 871,
-      "title": "GitHub API: OpenModelica/OMNotebook",
-      "url": "https://api.github.com/repos/OpenModelica/OMNotebook",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "archived: true、pushed_at: 2019-03-20、license: null。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 872,
-      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（過去 1 年）",
-      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&since=2025-12-17T00:00:00Z&per_page=100",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ。S168 で過去 1 年に広げて再取得）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "2025-12-17 以降に 99 件（取得の上限は 100）。最新は 2026-12-10。題に [OMNotebook] を持つ機能・修正（拡大縮小、セルのコピーと貼り付け、http リンク）が 2026-10 にある。多くはビルドや依存の整理。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 873,
-      "title": "IJulia.jl の README（master）",
-      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で raw を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "Pkg.add(\"IJulia\") は Jupyter が既にあれば kernelspec を入れる。無ければ notebook() が Conda.jl で Jupyter を入れる。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 874,
-      "title": "GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）",
-      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "tag_name v1.34.5、published_at 2026-12-03。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 875,
-      "title": "IJulia のマニュアル: Installation",
-      "url": "https://ijulia.org/stable/manual/installation/",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "JUPYTER_DATA_DIR を尊重、ENV[\"JUPYTER\"] で既存の Jupyter を指す（Pkg.add の前に設定）、既定の kernel は --project=@. を渡す。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 876,
-      "title": "nbformat: The Notebook file format",
-      "url": "https://nbformat.readthedocs.io/en/latest/format_description.html",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "コードセルの execution_count は整数か null、4.5 以降すべてのセルに id がある。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 877,
-      "title": "nbclient: Executing notebooks",
-      "url": "https://nbclient.readthedocs.io/en/latest/client.html",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "一部を取得（目次と見出しだけ確認した。使い方は手元の実行で確かめた）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "ページの題は Executing notebooks。API の細部は読んでいない。",
-      "read_level": "partial",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 878,
-      "title": "jupyter_client: Kernel specs",
-      "url": "https://jupyter-client.readthedocs.io/en/latest/kernels.html",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "kernelspec のディレクトリに kernel.json（argv など）、JUPYTER_PATH の場所も探される。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 879,
-      "title": "Pkg.jl: Project.toml and Manifest.toml",
-      "url": "https://pkgdocs.julialang.org/v1/toml-files/",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "Project.toml + Manifest.toml の組から、同じパッケージ環境を作り直せる。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 880,
-      "title": "Pkg.jl: Working with Environments",
-      "url": "https://pkgdocs.julialang.org/v1/environments/",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "instantiate は解決済みの Manifest.toml の版のとおりに入れる。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 881,
-      "title": "GitHub API: JuliaLang/IJulia.jl",
-      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "license.spdx_id MIT、archived false、pushed_at 2026-12-03。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 882,
-      "title": "marimo のドキュメント（入口）",
-      "url": "https://docs.marimo.io/",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "marimo は reactive な Python のノートで、ノートは純粋な Python として保存され、スクリプトとして実行できる。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 883,
-      "title": "OpenModelica User's Guide: OMPython",
-      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "OMPython の OMCSession* はすべて ZeroMQ を使い、omc は --interactive=zmq で起動する。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
       "id": 820,
       "title": "SciPy v1.18.1 `optimize/_slsqp_py.py`",
       "url": "https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/optimize/_slsqp_py.py",
@@ -12032,6 +11752,346 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": 857,
+      "title": "OpenModelica v1.27.2 `ida_solver.c`（GitHub。イベントの後の再初期化が前進感度を 0 にして IDASensReInit を呼ぶ。掘り下げ最適化 L1-15）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/ida_solver.c",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "`curl -sL` で配布元のファイルを保存し、`didEventStep`・`setInitialSolution`・`IDASensReInit` の周り（781〜834 行）を読んだ。master の同じ処理（844〜848 行付近）も読んだ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "掘り下げ最適化 L1-15 が引く。イベントの後の再初期化（781 行 `didEventStep`、825〜833 行）で、感度の `yS`・`ySp` を 0 にして `IDASensReInit` を呼ぶ。（S165）",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 870,
+      "title": "OpenModelica User's Guide: OMNotebook with DrModelica and DrControl（latest）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omnotebook.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、タグを除いて読んだ。要約を経由していない）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "セルは text・input・latex・group、入力セルは Shift+Enter で omc に評価させる、保存は XML のみで Mathematica と互換でない、DrControl は share/omnotebook/drcontrol。ガイドは v2.0.0-dev の表記。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 871,
+      "title": "GitHub API: OpenModelica/OMNotebook",
+      "url": "https://api.github.com/repos/OpenModelica/OMNotebook",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "archived: true、pushed_at: 2019-03-20、license: null。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 872,
+      "title": "GitHub API: OpenModelica/OpenModelica の `OMNotebook/` を触るコミット（過去 1 年）",
+      "url": "https://api.github.com/repos/OpenModelica/OpenModelica/commits?path=OMNotebook&since=2025-12-17T00:00:00Z&per_page=100",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ。S168 で過去 1 年に広げて再取得）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "2025-12-17 以降に 99 件（取得の上限は 100）。最新は 2026-12-10。題に [OMNotebook] を持つ機能・修正（拡大縮小、セルのコピーと貼り付け、http リンク）が 2026-10 にある。多くはビルドや依存の整理。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 873,
+      "title": "IJulia.jl の README（master）",
+      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/master/README.md",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で raw を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Pkg.add(\"IJulia\") は Jupyter が既にあれば kernelspec を入れる。無ければ notebook() が Conda.jl で Jupyter を入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 874,
+      "title": "GitHub API: JuliaLang/IJulia.jl の最新の release（v1.34.5、2026-12-03）",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl/releases/latest",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "tag_name v1.34.5、published_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 875,
+      "title": "IJulia のマニュアル: Installation",
+      "url": "https://ijulia.org/stable/manual/installation/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "JUPYTER_DATA_DIR を尊重、ENV[\"JUPYTER\"] で既存の Jupyter を指す（Pkg.add の前に設定）、既定の kernel は --project=@. を渡す。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 876,
+      "title": "nbformat: The Notebook file format",
+      "url": "https://nbformat.readthedocs.io/en/latest/format_description.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "コードセルの execution_count は整数か null、4.5 以降すべてのセルに id がある。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 877,
+      "title": "nbclient: Executing notebooks",
+      "url": "https://nbclient.readthedocs.io/en/latest/client.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "一部を取得（目次と見出しだけ確認した。使い方は手元の実行で確かめた）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "ページの題は Executing notebooks。API の細部は読んでいない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 878,
+      "title": "jupyter_client: Kernel specs",
+      "url": "https://jupyter-client.readthedocs.io/en/latest/kernels.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存し、該当の節を読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "kernelspec のディレクトリに kernel.json（argv など）、JUPYTER_PATH の場所も探される。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 879,
+      "title": "Pkg.jl: Project.toml and Manifest.toml",
+      "url": "https://pkgdocs.julialang.org/v1/toml-files/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "Project.toml + Manifest.toml の組から、同じパッケージ環境を作り直せる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 880,
+      "title": "Pkg.jl: Working with Environments",
+      "url": "https://pkgdocs.julialang.org/v1/environments/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "instantiate は解決済みの Manifest.toml の版のとおりに入れる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 881,
+      "title": "GitHub API: JuliaLang/IJulia.jl",
+      "url": "https://api.github.com/repos/JuliaLang/IJulia.jl",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で API の応答を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "license.spdx_id MIT、archived false、pushed_at 2026-12-03。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 882,
+      "title": "marimo のドキュメント（入口）",
+      "url": "https://docs.marimo.io/",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "marimo は reactive な Python のノートで、ノートは純粋な Python として保存され、スクリプトとして実行できる。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 883,
+      "title": "OpenModelica User's Guide: OMPython",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ompython.html",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` で HTML を保存して読んだ）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "OMPython の OMCSession* はすべて ZeroMQ を使い、omc は --interactive=zmq で起動する。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 884,
+      "title": "OpenModelica v1.27.2 `xmlparser.cpp`（OMNotebook の `.onb` パーサ）",
+      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/xmlparser.cpp",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "parseNormal が Notebook の最初の子 GroupCell を外してその中身だけを辿る。`<InputCell` を含むファイルは `<GraphCell` に読み替える。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": 885,
+      "title": "IJulia.jl v1.34.5 `deps/build.jl`",
+      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/v1.34.5/deps/build.jl",
+      "chapters": [
+        "appendix"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-17",
+          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
+          "chapters": [
+            "appendix"
+          ]
+        }
+      ],
+      "evidence": "build は kernelspec を入れ、JUPYTER が無ければ Linux では \"jupyter\"（PATH）を使い、見つからなければ警告だけ。Conda からの Jupyter の導入は build では行わない（「必要なら入れる」）。",
+      "read_level": "body",
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": 900,
       "title": "pip documentation: Secure installs",
       "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
@@ -12088,66 +12148,6 @@
         }
       ],
       "evidence": "掘り下げ最適化 L3-6 が引く。scipy 1.18.1 の cp314 manylinux wheel の SHA-256 は ac0333bdf383…。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 857,
-      "title": "OpenModelica v1.27.2 `ida_solver.c`（GitHub。イベントの後の再初期化が前進感度を 0 にして IDASensReInit を呼ぶ。掘り下げ最適化 L1-15）",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMCompiler/SimulationRuntime/c/simulation/solver/ida_solver.c",
-      "chapters": [
-        "deep-dive"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "`curl -sL` で配布元のファイルを保存し、`didEventStep`・`setInitialSolution`・`IDASensReInit` の周り（781〜834 行）を読んだ。master の同じ処理（844〜848 行付近）も読んだ。",
-          "chapters": [
-            "deep-dive"
-          ]
-        }
-      ],
-      "evidence": "掘り下げ最適化 L1-15 が引く。イベントの後の再初期化（781 行 `didEventStep`、825〜833 行）で、感度の `yS`・`ySp` を 0 にして `IDASensReInit` を呼ぶ。（S165）",
-      "read_level": "partial",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 884,
-      "title": "OpenModelica v1.27.2 `xmlparser.cpp`（OMNotebook の `.onb` パーサ）",
-      "url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/v1.27.2/OMNotebook/OMNotebook/OMNotebookGUI/xmlparser.cpp",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "parseNormal が Notebook の最初の子 GroupCell を外してその中身だけを辿る。`<InputCell` を含むファイルは `<GraphCell` に読み替える。",
-      "read_level": "body",
-      "checked_on": "2026-12-17"
-    },
-    {
-      "id": 885,
-      "title": "IJulia.jl v1.34.5 `deps/build.jl`",
-      "url": "https://raw.githubusercontent.com/JuliaLang/IJulia.jl/v1.34.5/deps/build.jl",
-      "chapters": [
-        "appendix"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-17",
-          "how": "本文を取得（`curl -sL` でソースを保存して読んだ。S168）。",
-          "chapters": [
-            "appendix"
-          ]
-        }
-      ],
-      "evidence": "build は kernelspec を入れ、JUPYTER が無ければ Linux では \"jupyter\"（PATH）を使い、見つからなければ警告だけ。Conda からの Jupyter の導入は build では行わない（「必要なら入れる」）。",
       "read_level": "body",
       "checked_on": "2026-12-17"
     },
@@ -12430,6 +12430,106 @@
       "evidence": "velimplicit は固定刻みの線形陰的 Euler。既定は `step: 1.0e-3`、`jacobian_reuse: 200`（52・53 行）。",
       "read_level": "body",
       "checked_on": "2026-12-23"
+    },
+    {
+      "id": 937,
+      "title": "MSL v4.1.0 `Media/Air/MoistAir.mo`（掘り下げ hvac L1-1〜L3-1）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Air/MoistAir.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、手元の MSL 4.1.0+maint.om の同じファイルと差が無いことを確かめて読んだ（S216）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "飽和水蒸気圧は `saturationPressureLiquid`（Saul と Wagner の式 2.1、273.16 K 以上）と `sublimationPressureIce`（273.16 K 未満）を `spliceFunction` で結ぶ（約 328〜457 行）。`X` は湿り空気 1 kg あたりの質量分率、小文字の `x` は乾き空気 1 kg あたり（`BaseProperties` の注釈）。`k_mair` は分子量の比。`massFraction_pTphi`・`relativeHumidity`・`xsaturation`・`saturationTemperature` の定義。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 938,
+      "title": "Arden Buck equation（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/Arden_Buck_equation",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Buck（1996）の式と定数の節だけを読んだ（S216）。二次資料で、Buck の原文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "水の上（0 ℃ 超）の式 `6.1121 exp((18.678 - T/234.5)(T/(257.14 + T)))`（hPa、T は ℃）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 939,
+      "title": "NIST Chemistry WebBook: water, phase change data（掘り下げ hvac L2-1）",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Antoine 式の係数の表だけを読んだ（S216）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Antoine 式の係数 255.9〜373 K: A = 4.6543、B = 1435.264、C = -64.848（Stull、1947。NIST が原データから計算した係数）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 940,
+      "title": "International Standard Atmosphere（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/International_Standard_Atmosphere",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、海面の値と対流圏の温度の減率の行だけを読んだ（S216）。二次資料で、規格の原文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "海面の圧力 101325 Pa、温度減率 6.5 K/km（対流圏、11 km まで）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 941,
+      "title": "Dew point（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/Dew_point",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Magnus 式の定数の節だけを読んだ（S216）。二次資料で、原論文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Magnus 式の定数の組: Sonntag（6.112 hPa、17.62、243.12 ℃、-45〜60 ℃）、Bolton（6.112、17.67、243.5）、1974 年の組（6.105、17.27、237.7、0〜60 ℃）。露点の式の b = 17.625、c = 243.04 ℃（-40〜50 ℃ の最大のずれを最小にして選ばれた）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     },
     {
       "id": 955,

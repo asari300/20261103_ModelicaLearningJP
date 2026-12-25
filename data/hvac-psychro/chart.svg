@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Humidity ratio against dry-bulb temperature at 101325 Pa</title>
+<desc>Lines of constant relative humidity 100, 80, 60, 40 and 20 percent, from 0 to 40 degC. The state 26 degC and 50 percent has a humidity ratio of 10.50 g/kg; cooling it at constant humidity ratio reaches the 100 percent line at 14.78 degC, the dew point.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">25</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="233.00" y1="354" x2="233.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="233.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="543.00" y1="354" x2="543.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="543.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,316.76 93.50,313.94 109.00,310.94 124.50,307.74 140.00,304.33 155.50,300.70 171.00,296.83 186.50,292.71 202.00,288.32 217.50,283.66 233.00,278.71 248.50,273.44 264.00,267.85 279.50,261.91 295.00,255.61 310.50,248.93 326.00,241.84 341.50,234.32 357.00,226.36 372.50,217.92 388.00,208.98 403.50,199.52 419.00,189.50 434.50,178.90 450.00,167.68 465.50,155.82 481.00,143.28 496.50,130.02 512.00,116.00 527.50,101.19 543.00,85.53 558.50,69.00 574.00,51.53 589.50,33.08 605.00,13.60 620.50,-6.98 636.00,-28.70 651.50,-51.64 667.00,-75.86 682.50,-101.44 698.00,-128.44" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,324.24 93.50,322.00 109.00,319.60 124.50,317.05 140.00,314.33 155.50,311.43 171.00,308.35 186.50,305.06 202.00,301.57 217.50,297.86 233.00,293.91 248.50,289.72 264.00,285.27 279.50,280.55 295.00,275.54 310.50,270.23 326.00,264.60 341.50,258.63 357.00,252.31 372.50,245.61 388.00,238.53 403.50,231.03 419.00,223.10 434.50,214.71 450.00,205.85 465.50,196.47 481.00,186.57 496.50,176.11 512.00,165.07 527.50,153.40 543.00,141.09 558.50,128.10 574.00,114.39 589.50,99.92 605.00,84.67 620.50,68.58 636.00,51.61 651.50,33.72 667.00,14.86 682.50,-5.02 698.00,-25.98" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,331.71 93.50,330.03 109.00,328.24 124.50,326.33 140.00,324.29 155.50,322.13 171.00,319.82 186.50,317.37 202.00,314.76 217.50,311.99 233.00,309.04 248.50,305.92 264.00,302.60 279.50,299.08 295.00,295.34 310.50,291.39 326.00,287.19 341.50,282.75 357.00,278.05 372.50,273.07 388.00,267.80 403.50,262.23 419.00,256.35 434.50,250.12 450.00,243.55 465.50,236.61 481.00,229.28 496.50,221.54 512.00,213.38 527.50,204.77 543.00,195.69 558.50,186.12 574.00,176.03 589.50,165.39 605.00,154.19 620.50,142.39 636.00,129.97 651.50,116.88 667.00,103.11 682.50,88.62 698.00,73.36" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="78.00,339.16 93.50,338.04 109.00,336.85 124.50,335.58 140.00,334.23 155.50,332.79 171.00,331.26 186.50,329.63 202.00,327.90 217.50,326.06 233.00,324.10 248.50,322.03 264.00,319.83 279.50,317.49 295.00,315.02 310.50,312.40 326.00,309.62 341.50,306.68 357.00,303.57 372.50,300.28 388.00,296.80 403.50,293.13 419.00,289.24 434.50,285.14 450.00,280.81 465.50,276.24 481.00,271.41 496.50,266.33 512.00,260.96 527.50,255.31 543.00,249.36 558.50,243.09 574.00,236.49 589.50,229.54 605.00,222.23 620.50,214.53 636.00,206.44 651.50,197.93 667.00,188.99 682.50,179.59 698.00,169.72" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<polyline points="78.00,346.59 93.50,346.03 109.00,345.44 124.50,344.80 140.00,344.13 155.50,343.41 171.00,342.65 186.50,341.84 202.00,340.98 217.50,340.06 233.00,339.09 248.50,338.06 264.00,336.96 279.50,335.80 295.00,334.57 310.50,333.27 326.00,331.89 341.50,330.43 357.00,328.89 372.50,327.26 388.00,325.53 403.50,323.71 419.00,321.79 434.50,319.76 450.00,317.62 465.50,315.36 481.00,312.98 496.50,310.47 512.00,307.83 527.50,305.05 543.00,302.12 558.50,299.04 574.00,295.80 589.50,292.39 605.00,288.81 620.50,285.05 636.00,281.10 651.50,276.95 667.00,272.59 682.50,268.02 698.00,263.22" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="481.00,250.42 307.12,250.42" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="481.00" cy="250.42" r="4" fill="#c1121f"/>
+<circle cx="307.12" cy="250.42" r="4" fill="#c1121f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">phi 100 %</text>
+<line x1="175" y1="24" x2="193" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="199" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">phi 80 %</text>
+<line x1="265" y1="24" x2="283" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="289" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">phi 60 %</text>
+<line x1="355" y1="24" x2="373" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="379" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">phi 40 %</text>
+<line x1="445" y1="24" x2="463" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="469" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">phi 20 %</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">cooling at constant x</text>
+<line x1="259" y1="44" x2="277" y2="44" stroke="#c1121f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="283" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">state and dew point</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">dry-bulb temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">humidity ratio x (g per kg of dry air)</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Enthalpy difference between omc and Python at 50 percent humidity</title>
+<desc>Difference in J per kg of dry air between the specific enthalpy of Modelica.Media.Air.MoistAir (omc 1.28.0-dev.beta.2 on the local machine) and the Python formula with constant specific heats, from -10 to 50 degC. The total is the sum of a dry air part (specific heat 1006 against the MSL polynomial) and a steam part.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="341.27" x2="698" y2="341.27" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="345.27" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-60</text>
+<line x1="78" y1="276.60" x2="698" y2="276.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="280.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-40</text>
+<line x1="78" y1="211.93" x2="698" y2="211.93" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="215.93" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-20</text>
+<line x1="78" y1="147.26" x2="698" y2="147.26" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="151.26" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="82.59" x2="698" y2="82.59" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="86.59" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-10</text>
+<line x1="181.33" y1="354" x2="181.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="181.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="284.67" y1="354" x2="284.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="284.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="491.33" y1="354" x2="491.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="491.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="594.67" y1="354" x2="594.67" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="594.67" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,69.04 88.33,77.36 98.67,85.59 109.00,93.73 119.33,101.77 129.67,109.72 140.00,117.57 150.33,125.33 160.67,132.98 171.00,140.53 181.33,147.98 191.67,155.32 202.00,162.55 212.33,169.67 222.67,176.68 233.00,183.58 243.33,190.36 253.67,197.03 264.00,203.57 274.33,210.00 284.67,216.29 295.00,222.47 305.33,228.51 315.67,234.42 326.00,240.20 336.33,245.83 346.67,251.33 357.00,256.69 367.33,261.89 377.67,266.95 388.00,271.86 398.33,276.60 408.67,281.19 419.00,285.61 429.33,289.86 439.67,293.94 450.00,297.83 460.33,301.55 470.67,305.07 481.00,308.40 491.33,311.52 501.67,314.44 512.00,317.14 522.33,319.63 532.67,321.88 543.00,323.89 553.33,325.66 563.67,327.17 574.00,328.42 584.33,329.39 594.67,330.07 605.00,330.45 615.33,330.52 625.67,330.27 636.00,329.68 646.33,328.73 656.67,327.41 667.00,325.70 677.33,323.58 687.67,321.03 698.00,318.04" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="78.00,68.96 88.33,77.27 98.67,85.48 109.00,93.60 119.33,101.63 129.67,109.56 140.00,117.39 150.33,125.12 160.67,132.75 171.00,140.27 181.33,147.69 191.67,155.01 202.00,162.21 212.33,169.31 222.67,176.29 233.00,183.16 243.33,189.91 253.67,196.55 264.00,203.06 274.33,209.46 284.67,215.73 295.00,221.88 305.33,227.90 315.67,233.79 326.00,239.56 336.33,245.19 346.67,250.68 357.00,256.04 367.33,261.26 377.67,266.34 388.00,271.28 398.33,276.07 408.67,280.72 419.00,285.21 429.33,289.56 439.67,293.75 450.00,297.79 460.33,301.68 470.67,305.40 481.00,308.96 491.33,312.36 501.67,315.59 512.00,318.66 522.33,321.55 532.67,324.27 543.00,326.82 553.33,329.19 563.67,331.39 574.00,333.40 584.33,335.22 594.67,336.87 605.00,338.32 615.33,339.58 625.67,340.65 636.00,341.53 646.33,342.21 656.67,342.69 667.00,342.96 677.33,343.04 687.67,342.90 698.00,342.56" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,147.34 88.33,147.35 98.67,147.37 109.00,147.38 119.33,147.40 129.67,147.42 140.00,147.44 150.33,147.47 160.67,147.49 171.00,147.52 181.33,147.54 191.67,147.57 202.00,147.60 212.33,147.62 222.67,147.65 233.00,147.68 243.33,147.71 253.67,147.74 264.00,147.77 274.33,147.79 284.67,147.82 295.00,147.84 305.33,147.87 315.67,147.88 326.00,147.90 336.33,147.91 346.67,147.91 357.00,147.91 367.33,147.89 377.67,147.87 388.00,147.84 398.33,147.79 408.67,147.73 419.00,147.65 429.33,147.56 439.67,147.44 450.00,147.30 460.33,147.13 470.67,146.93 481.00,146.69 491.33,146.42 501.67,146.11 512.00,145.75 522.33,145.33 532.67,144.86 543.00,144.33 553.33,143.72 563.67,143.04 574.00,142.28 584.33,141.42 594.67,140.46 605.00,139.39 615.33,138.20 625.67,136.87 636.00,135.40 646.33,133.78 656.67,131.98 667.00,129.99 677.33,127.80 687.67,125.39 698.00,122.73" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">total (omc - Python)</text>
+<line x1="252" y1="24" x2="270" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="276" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">dry air part</text>
+<line x1="370" y1="24" x2="388" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="394" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">steam part</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">difference (J per kg of dry air)</text>
+</svg>

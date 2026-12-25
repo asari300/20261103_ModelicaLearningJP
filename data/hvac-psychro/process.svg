@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Air processes on the humidity ratio chart</title>
+<desc>Coil line from 32 degC and 60 percent to the apparatus dew point 10 degC (outlet at contact factor 0.9: 12.20 degC, 8.67 g/kg); adiabatic humidifier from 22 degC and 20 percent drops the temperature to 12.84 degC; steam humidifier of the same added water keeps it near 22.53 degC; heating from 5 degC at constant humidity ratio.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="304.67" x2="698" y2="304.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="308.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="255.33" x2="698" y2="255.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="259.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="156.67" x2="698" y2="156.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="160.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="107.33" x2="698" y2="107.33" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="111.33" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">25</text>
+<line x1="78" y1="58.00" x2="698" y2="58.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="62.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="233.00" y1="354" x2="233.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="233.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">20</text>
+<line x1="543.00" y1="354" x2="543.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="543.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">30</text>
+<line x1="698.00" y1="354" x2="698.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="698.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,316.76 93.50,313.94 109.00,310.94 124.50,307.74 140.00,304.33 155.50,300.70 171.00,296.83 186.50,292.71 202.00,288.32 217.50,283.66 233.00,278.71 248.50,273.44 264.00,267.85 279.50,261.91 295.00,255.61 310.50,248.93 326.00,241.84 341.50,234.32 357.00,226.36 372.50,217.92 388.00,208.98 403.50,199.52 419.00,189.50 434.50,178.90 450.00,167.68 465.50,155.82 481.00,143.28 496.50,130.02 512.00,116.00 527.50,101.19 543.00,85.53 558.50,69.00 574.00,51.53 589.50,33.08 605.00,13.60 620.50,-6.98 636.00,-28.70 651.50,-51.64 667.00,-75.86 682.50,-101.44 698.00,-128.44" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="574.00,176.03 233.00,278.71" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="419.00,321.79 277.09,284.93" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="419.00,321.79 427.24,284.93" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<polyline points="155.50,322.13 419.00,322.13" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="267.10" cy="268.44" r="4" fill="#c1121f"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">saturation</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">cooling coil to ADP</text>
+<line x1="349" y1="24" x2="367" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="373" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">adiabatic humidifier</text>
+<line x1="523" y1="24" x2="541" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="547" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">steam humidifier</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#8a5a44" stroke-width="3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">heating</text>
+<line x1="161" y1="44" x2="179" y2="44" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="185" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">coil outlet (contact 0.9)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">dry-bulb temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">humidity ratio x (g per kg of dry air)</text>
+</svg>
