@@ -93,7 +93,7 @@ flowchart LR
 | 物性 | README に記載なし | CoolProp と REFPROP を使える。REFPROP は別に購入が要る [5] |
 | ライセンス | リポジトリのページは BSD-3-Clause を表示する [61]。README に VCLib 個別の記載はない | README のバッジは BSD 3-Clause [5] |
 
-VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、冷媒の物性値は載せない。VCLibPy は実行しておらず、VCLib（版 1.0.4）は OpenModelica 1.27.2 で `Components` に `package.mo` が無く、読み込みに失敗した（S111）。
+VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、本章は物性値を載せない。VCLibPy は実行しておらず、VCLib（版 1.0.4）は OpenModelica 1.27.2 で `Components` に `package.mo` が無く、読み込みに失敗した（S111）。
 
 ## 実行
 

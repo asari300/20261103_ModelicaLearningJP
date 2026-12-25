@@ -148,7 +148,7 @@
 </tr>
 </tbody>
 </table>
-<p>VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、冷媒の物性値は載せない。VCLibPy は実行しておらず、VCLib（版 1.0.4）は OpenModelica 1.27.2 で <code>Components</code> に <code>package.mo</code> が無く、読み込みに失敗した（S111）。</p>
+<p>VCLib の論文は 2022 年に出ている [14]。論文の公開条件（CC BY-NC 4.0）とコードのライセンスは別のもの。動的（VCLib）と定常（VCLibPy）の結果を比べるときは、同じ冷媒、過熱度、周囲条件と補機の範囲に揃える。本教材は物性ライブラリを依存に入れない（導入しない方針）ので、本章は物性値を載せない。VCLibPy は実行しておらず、VCLib（版 1.0.4）は OpenModelica 1.27.2 で <code>Components</code> に <code>package.mo</code> が無く、読み込みに失敗した（S111）。</p>
 </section><section class="slide" id="slide-9" aria-label="実行"><h2>実行</h2><pre><code class="language-bash">python3 src/Python/figures/fig_heat_pump_cop.py
 python3 scripts/build_figures.py --check
 python3 -m unittest tests.test_book_figures -v
