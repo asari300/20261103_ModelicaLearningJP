@@ -131,7 +131,7 @@ def extra_l19(l19):
     return {'parts': parts, 'g': L.g_envelope(), 'gv1': L.g_vent(1.0, l19['t_design']), 'gv02': L.g_vent(0.2, l19['t_design']), 'peak_s': (peak_s, h_s), 'peak_t': (peak_t, h_t),
             'peak_g': (peak_g, h_g), 'peak0': (peak0, h0), 'day': (day_load, day_gain), 'w_min': (w_min, h_wmin), 'w_max': max(wint['load_s']),
             'night': (L.g_envelope() + L.g_vent(L.N_INF, l19['t_design'])) * (L.T_HEAT - l19['t_design']), 'tau': L.C_MASS / L.UA_MASS / 3600.0, 'wint_over': l19['design'] / -w_min,
-            'lat_share': room['load_l'][h_t] / room['load'][h_t], 'shr': room['load_s'][h_t] / room['load'][h_t], 'sol_part': L.window_gain(7, 23, 90.0)[h_t]}
+            'lat_share': room['load_l'][h_t] / room['load'][h_t], 'shr': room['load_s'][h_t] / room['load'][h_t], 'sol_part': L.window_gain(7, 23, 90.0)[h_t], 'mass3': wint['mass'][3]}
 
 
 # ---- L2-17 ------------------------------------------------------------------------------------------------------------------------
@@ -228,7 +228,8 @@ def extra_l217(l217):
     return {'sens_ratio': sens[2], 'peak_hours': peak_hours, 'rated_ratio': {k: raw[('cold-dry', k)]['rated'] / raw[('cold-dry', k)]['qd'] for k in KS},
             'plr_mean': {k: raw[('cold-dry', k)]['s0']['plr_sum'] / raw[('cold-dry', k)]['s0']['plr_n'] for k in KS}, 'td': {n: raw[(n, 1.0)]['td'] for n in hp.CLIMATES},
             'qd': {n: raw[(n, 1.0)]['qd'] for n in hp.CLIMATES}, 'bal': {k: mh[k]['s1']['bal_hours'] for k in KS},
-            'steady': l217['steady'], 'occupied': 3650}
+            'steady': l217['steady'], 'occupied': 3650,
+            'save': {c / 1e6: 1 - L.intermittent_energy(0.0, L.T_HEAT, 1, l217['gn'], l217['gd'], c)['e_int'] / L.intermittent_energy(0.0, L.T_HEAT, 1, l217['gn'], l217['gd'], c)['e_cont'] for c in WARM_C}}
 
 
 # ---- figures ------------------------------------------------------------------------------------------------------------------------
@@ -324,8 +325,30 @@ def all_rows(values=None):
             'l2-17 sim': [cells(r) for r in l217['sim']], 'l2-17 over': [cells(r) for r in l217['over']], 'l2-17 warm': [cells(r) for r in l217['warm']]}
 
 
+def facts(l19, l217, e19, e217):
+    """Numbers that the pages write in a sentence (name -> the string the page contains)."""
+    parts = e19['parts']
+    n_up, n_all, worst = l19['scan']
+    raw = l217['over_raw']
+    cd1, cd2 = raw[('cold-dry', 1.0)], raw[('cold-dry', 2.0)]
+    mh1, mh2 = raw[('mild-humid', 1.0)], raw[('mild-humid', 2.0)]
+    return {
+        'l1-9': {'g_wall': f1(parts['wall']), 'g_roof': f1(parts['roof']), 'g_window': f1(parts['window']), 'g': f1(e19['g']), 'gv1': f1(e19['gv1']),
+                 'design': f0(l19['design']), 'w_min': f0(-e19['w_min'][0]), 'ratio': f2(e19['wint_over']), 'w_max': f0(e19['w_max']), 'night': f0(e19['night']),
+                 'mass3': f0(e19['mass3']), 'vent_diff': f0(l19['design'] - e19['night']), 'diff_all': f0(l19['design'] + e19['w_min'][0]), 'peak_s': f0(e19['peak_s'][0]), 'peak0': f0(e19['peak0'][0]), 'change': pct(e19['peak_s'][0] / e19['peak0'][0] - 1),
+                 'day': f0(e19['day'][0]), 'lat_share': f1(e19['lat_share'] * 100), 'shr': f2(e19['shr']), 'n_up': f'{n_up}', 'n_all': f'{n_all}',
+                 'worst': pct(worst[0] - 1), 'peak_t': f0(e19['peak_t'][0]), 'peak_t_m2': f1(e19['peak_t'][0] / L.FLOOR)},
+        'l2-17': {'td1': f1(l217['td1']), 'cap1': f0(l217['cap1']), 'rated_ratio': f2(e217['rated_ratio'][1.0]), 'qd_cold': f2(e217['qd']['cold-dry']), 'td_cold': f1(e217['td']['cold-dry']),
+                  'rated_cold': f1(cd1['rated']), 'plr_mean': f2(e217['plr_mean'][1.0]), 'steady': f0(e217['steady']), 'save6': f1(e217['save'][6.0] * 100), 'save12': f1(e217['save'][12.0] * 100), 'save24': f1(e217['save'][24.0] * 100),
+                  'bal_cold': f0(cd1['s1']['bal_hours']), 'bal_mild': f0(mh1['s1']['bal_hours']), 'cold_up': pct(cd2['s1']['q'] / cd2['s1']['scop'] / (cd1['s1']['q'] / cd1['s1']['scop']) - 1),
+                  'mild_up': pct(mh2['s1']['q'] / mh2['s1']['scop'] / (mh1['s1']['q'] / mh1['s1']['scop']) - 1),
+                  'cold_cd0': pct(cd2['s0']['q'] / cd2['s0']['scop'] / (cd1['s0']['q'] / cd1['s0']['scop']) - 1), 'mild_cd0': pct(mh2['s0']['q'] / mh2['s0']['scop'] / (mh1['s0']['q'] / mh1['s0']['scop']) - 1)},
+    }
+
+
 def inline_values(l19, l217, e19, e217):
-    return {'l1-9': [], 'l2-17': []}
+    f = facts(l19, l217, e19, e217)
+    return {k: list(dict.fromkeys(v.values())) for k, v in f.items()}
 
 
 def inline(values):
@@ -355,6 +378,7 @@ if __name__ == '__main__':
             print('\n'.join(lines))
             print()
         import pprint
+        pprint.pprint(facts(l19, l217, v['e19'], v['e217']))
         pprint.pprint({'e19': v['e19'], 'e217': v['e217'], 'scan': l19['scan'], 'design': l19['design'], 't_design': l19['t_design'], 'td1': l217['td1'], 'cap1': l217['cap1']})
     else:
         target = ROOT / 'data' / TOPIC
