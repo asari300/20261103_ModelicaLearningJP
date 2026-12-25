@@ -407,3 +407,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-25 | S225 | 完了（`feature/s225-hvac-heatpump`。マージは親） | 熱流体・設備の物理の第 4 バッチ (h) heatpump。L2-9・L2-10 の 2 ページ、確かめる問い 6 問、試験 `tests/test_hvac_heatpump.py`（omc は新しく回していない）、出典 [1027]・[1028]、coverage の P11・P12・P28 を「有」にした。 |
 | 2026-12-25 | S226 | 完了（`feature/s226-hvac-network`。マージは親） | 熱流体・設備の物理の第 3 バッチ (i) network。L2-4・L2-5・L3-3 の 3 ページ、確かめる問い 9 問、試験 `tests/test_hvac_network.py`、omc 1.28.0-dev.beta.2 の記録（1.27.2 では未実行）、出典 [1039]〜[1050]、coverage の P06・P07・P26・P27・P29・L19 を「有」にした。 |
 | 2026-12-25 | S228 | 完了（`feature/s228-hvac-loads`。マージは親） | 熱流体・設備の物理の第 6 バッチ (j) loads。L1-9・L2-17 の 2 ページ、確かめる問い 6 問、試験 `tests/test_hvac_loads.py`（omc は使っていない）、出典 [1051]〜[1056]、coverage の P20 を「有」に。 |
+| 2026-12-25 | S231 | 完了（`feature/s231-hvac-comfort`。マージは親） | 熱流体・設備の物理の第 7 バッチ (l) comfort。L2-18・L3-12 の 2 ページ、確かめる問い 6 問、試験 `tests/test_hvac_comfort.py`（omc は使っていない）、出典 [1075]〜[1085]、coverage の P16・P17・P23・V11 を「有」に（深さの欄に範囲を書いた）。 |
