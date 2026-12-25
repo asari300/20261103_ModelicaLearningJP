@@ -14700,47 +14700,6 @@
       "evidence": "逆流を許さないと m_flow の min は 0。m_flow が -m_flow_small を下回ると assert。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
-    }
-  ],
-  "existing_numbers_rechecked": [
-    {
-      "id": 1,
-      "title": "Buildings",
-      "same_as": "doc/research/sources-research.json",
-      "chapters": [
-        "36",
-        "11"
-      ],
-      "checks": [
-        {
-          "date": "2026-12-02",
-          "how": "要旨のみ（要約モデル経由）"
-        },
-        {
-          "date": "2026-12-02",
-          "how": "要旨のみ（要約モデル経由）",
-          "chapters": [
-            "11"
-          ]
-        },
-        {
-          "date": "2026-12-03",
-          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
-          "chapters": [
-            "36",
-            "11"
-          ]
-        }
-      ],
-      "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。",
-      "read_level": "body",
-      "checked_on": "2026-12-03",
-      "read_level_note": "S109 で取得",
-      "s109_fetch": {
-        "date": "2026-12-03",
-        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
-        "checked": "README 全文。ライブラリの説明に EnergyPlus との実行時の結合（Spawn of EnergyPlus）がある。README の現行の版は 14.0.0（2026-10-05）"
-      }
     },
     {
       "id": 1103,
@@ -15061,6 +15020,47 @@
       "evidence": "例の構成。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    }
+  ],
+  "existing_numbers_rechecked": [
+    {
+      "id": 1,
+      "title": "Buildings",
+      "same_as": "doc/research/sources-research.json",
+      "chapters": [
+        "36",
+        "11"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）"
+        },
+        {
+          "date": "2026-12-02",
+          "how": "要旨のみ（要約モデル経由）",
+          "chapters": [
+            "11"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+          "chapters": [
+            "36",
+            "11"
+          ]
+        }
+      ],
+      "evidence": "Spawn による EnergyPlus との実行時の結合を述べる。",
+      "read_level": "body",
+      "checked_on": "2026-12-03",
+      "read_level_note": "S109 で取得",
+      "s109_fetch": {
+        "date": "2026-12-03",
+        "how": "本文を取得（`curl` で配布元のページを保存して読んだ。要約を経由していない）",
+        "checked": "README 全文。ライブラリの説明に EnergyPlus との実行時の結合（Spawn of EnergyPlus）がある。README の現行の版は 14.0.0（2026-10-05）"
+      }
     },
     {
       "id": 18,
