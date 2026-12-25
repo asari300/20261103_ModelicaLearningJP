@@ -40,7 +40,7 @@ S225・S226 が書いた hvac の第 4 バッチ 5 ページ（L2-9・L2-10・L2
 - core の全群（`validate_all.py`、main b877a01d 取り込み後の最終版で 1 回）: 2126 件、PASS 2126・FAIL 0・SKIP 0（929.5 秒）。1 つ前の取り込み後の実行は 2099 件で 1 件失敗（L2-17 の [1027] が `references.md` と違う URL。直した）。
 - `check_docs.py`: 文書 929 件・相対リンク 2050 件・切れ 0 件、全デッキ OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 56 モジュール・640 ファイル・差 0・エラー 0（`hvac-loads` の差もなし。`heatpump.py` は docstring のコメント 1 行だけで、値は変えていない）。
 - サイト（`mise run site:check`、`tests/test_site_build.py` 16 件）: OK。
-- CI の run ID: 【親が記入】
+- CI の run ID: S229 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が記入
 - ステージした差分の漏洩検査: 追加行約 1060 行で、ログイン名・メール・トークン・`/home/`・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ（マニフェストを作り直した後の最終の差分でも再確認した）。
 
