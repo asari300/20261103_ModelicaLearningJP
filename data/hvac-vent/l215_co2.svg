@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>CO2 of one room with two people</title>
+<desc>CO2 concentration in ppm against time in hours after two people enter a 120 cubic metre room that starts at 420 ppm, for four air change rates; the horizontal line is 1000 ppm.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="348.67" x2="698" y2="348.67" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="352.67" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">400</text>
+<line x1="78" y1="292.32" x2="698" y2="292.32" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="296.32" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">600</text>
+<line x1="78" y1="235.96" x2="698" y2="235.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="239.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">800</text>
+<line x1="78" y1="179.61" x2="698" y2="179.61" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="183.61" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1000</text>
+<line x1="78" y1="123.25" x2="698" y2="123.25" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="127.25" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1200</text>
+<line x1="78" y1="66.90" x2="698" y2="66.90" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="70.90" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1400</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">12</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.04 102.34,322.68 114.76,303.79 127.18,286.26 139.60,270.01 152.02,254.92 164.44,240.93 176.86,227.95 189.28,215.90 201.70,204.73 214.12,194.36 226.54,184.75 238.96,175.82 251.38,167.55 263.80,159.87 276.22,152.74 288.64,146.13 301.06,140.00 313.48,134.31 325.90,129.03 338.32,124.14 350.74,119.59 363.16,115.38 375.58,111.47 388.00,107.84 400.42,104.48 412.84,101.35 425.26,98.46 437.68,95.77 450.10,93.28 462.52,90.96 474.94,88.82 487.36,86.83 499.78,84.98 512.20,83.27 524.62,81.68 537.04,80.20 549.46,78.83 561.88,77.56 574.30,76.39 586.72,75.29 599.14,74.28 611.56,73.34 623.98,72.47 636.40,71.66 648.82,70.91 661.24,70.21 673.66,69.56 686.08,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,343.04 102.34,323.17 114.76,305.64 127.18,290.17 139.60,276.52 152.02,264.47 164.44,253.83 176.86,244.45 189.28,236.17 201.70,228.86 214.12,222.41 226.54,216.72 238.96,211.70 251.38,207.26 263.80,203.35 276.22,199.90 288.64,196.85 301.06,194.16 313.48,191.79 325.90,189.70 338.32,187.85 350.74,186.22 363.16,184.78 375.58,183.51 388.00,182.39 400.42,181.40 412.84,180.53 425.26,179.76 437.68,179.08 450.10,178.48 462.52,177.95 474.94,177.48 487.36,177.07 499.78,176.71 512.20,176.38 524.62,176.10 537.04,175.85 549.46,175.63 561.88,175.44 574.30,175.26 586.72,175.11 599.14,174.98 611.56,174.86 623.98,174.76 636.40,174.66 648.82,174.58 661.24,174.51 673.66,174.45 686.08,174.39" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,343.04 102.34,324.34 114.76,309.78 127.18,298.44 139.60,289.60 152.02,282.72 164.44,277.37 176.86,273.19 189.28,269.95 201.70,267.41 214.12,265.44 226.54,263.91 238.96,262.71 251.38,261.78 263.80,261.06 276.22,260.49 288.64,260.05 301.06,259.71 313.48,259.44 325.90,259.24 338.32,259.07 350.74,258.95 363.16,258.85 375.58,258.77 388.00,258.71 400.42,258.67 412.84,258.63 425.26,258.60 437.68,258.58 450.10,258.57 462.52,258.55 474.94,258.54 487.36,258.53 499.78,258.53 512.20,258.52 524.62,258.52 537.04,258.52 549.46,258.51 561.88,258.51 574.30,258.51 586.72,258.51 599.14,258.51 611.56,258.51 623.98,258.51 636.40,258.51 648.82,258.51 661.24,258.51 673.66,258.51 686.08,258.51" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,343.04 102.34,326.41 114.76,316.32 127.18,310.20 139.60,306.49 152.02,304.24 164.44,302.88 176.86,302.05 189.28,301.55 201.70,301.24 214.12,301.06 226.54,300.94 238.96,300.88 251.38,300.83 263.80,300.81 276.22,300.79 288.64,300.79 301.06,300.78 313.48,300.78 325.90,300.77 338.32,300.77 350.74,300.77 363.16,300.77 375.58,300.77 388.00,300.77 400.42,300.77 412.84,300.77 425.26,300.77 437.68,300.77 450.10,300.77 462.52,300.77 474.94,300.77 487.36,300.77 499.78,300.77 512.20,300.77 524.62,300.77 537.04,300.77 549.46,300.77 561.88,300.77 574.30,300.77 586.72,300.77 599.14,300.77 611.56,300.77 623.98,300.77 636.40,300.77 648.82,300.77 661.24,300.77 673.66,300.77 686.08,300.77" fill="none" stroke="#8d6e00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="78" y1="179.61" x2="698" y2="179.61" stroke="#6b7785" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="694" y="175.61" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">1000 ppm</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 0.3 /h</text>
+<line x1="182" y1="24" x2="200" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="206" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 0.5 /h</text>
+<line x1="286" y1="24" x2="304" y2="24" stroke="#2a9d8f" stroke-width="3"/>
+<text x="310" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 1.0 /h</text>
+<line x1="390" y1="24" x2="408" y2="24" stroke="#8d6e00" stroke-width="3"/>
+<text x="414" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">N = 2.0 /h</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">CO2 (ppm)</text>
+</svg>
