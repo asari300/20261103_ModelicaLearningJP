@@ -181,13 +181,13 @@ def _(dd, mo, theta):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    month = mo.ui.dropdown(options={"夏至": (6, 21), "冬至": (12, 21), "春分": (3, 20)}, value="夏至", label="日")
+    month = mo.ui.dropdown(options={"春分": (3, 20), "夏至": (6, 21), "冬至": (12, 21)}, value="春分", label="日")
     hour = mo.ui.slider(7, 17, step=1, value=12, label="標準時 時", show_value=True, full_width=True)
     depth = mo.ui.slider(0.0, 1.5, step=0.25, value=0.5, label="庇の出 m", show_value=True, full_width=True)
     gap = mo.ui.slider(0.0, 0.5, step=0.1, value=0.2, label="窓の上端から庇までの高さ m", show_value=True, full_width=True)
     height = mo.ui.slider(0.5, 2.0, step=0.25, value=1.5, label="窓の高さ m", show_value=True, full_width=True)
     mo.vstack([
-        mo.md(f"## 対話 3: 庇（L2-14）\n\n緯度 {dd.LAT:g} 度、南向きの鉛直の窓。庇は窓と同じ幅で、壁から水平に出る。窓に日が当たる割合は、プロファイル角（太陽の高さを壁に垂直な面に映した角）から決まる。"),
+        mo.md(f"## 対話 3: 庇（L2-14）\n\n緯度 {dd.LAT:g} 度、南向きの鉛直の窓。庇は窓と同じ幅で、壁から水平に出る。窓に日が当たる割合は、プロファイル角（太陽の高さを壁に垂直な面に映した角）から決まる。夏至の昼は庇が窓全体に影を落とす（割合 0）ので、出や高さを動かしても変わらない。既定は春分。"),
         month,
         hour,
         depth,
