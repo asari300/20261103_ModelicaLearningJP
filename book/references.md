@@ -8,10 +8,10 @@
 |---|---|---:|---:|
 | `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 107 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 207 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 747 | 27 |
+| 合計 | | 750 | 27 |
 
 主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 729 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
@@ -1026,3 +1026,6 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1148] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo — Buildings v12.1.2 `Fluid/Storage/Ice/Data/Tank/EnergyPlus.mo`（氷蓄熱槽の記録 `EnergyPlus`（充電と放電の係数 6 個ずつ、刻み 3600 s）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
 [1149] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Data/SolidsPCM.mo — Buildings v12.1.2 `HeatTransfer/Data/SolidsPCM.mo`（相変化材料の記録 `PCM020`（k、d、c、固相と液相の温度 23 °C と 27 °C、潜熱 38900 J/kg、出典 Feustel 1995）。掘り下げ hvac L3-9。ファイル全体を読んだ） 〔本文、2026-12-25〕
 [1150] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/HeatTransfer/Conduction/SingleLayer.mo — Buildings v12.1.2 `HeatTransfer/Conduction/SingleLayer.mo`（`SingleLayer`（相変化があるとき内部エネルギー `u` を従属変数にして `ρ ∂u/∂t = k ∂²T/∂s²` を解く）。相変化に関わる部分だけ読んだ。掘り下げ hvac L3-9。相変化の部分だけ読み、ファイル全体は読んでいない） 〔一部、2026-12-25〕
+[1151] https://specification.modelica.org/maint/3.6/ — Modelica Language Specification 3.6 の目次（[51] と同じ文書。掘り下げ language。章立てだけ読み、各章の本文は読んでいない） 〔要旨、2026-12-26〕
+[1152] https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ — OpenModelica User's Guide 開発版（v2.0.0-dev.404）の目次（掘り下げ language。見出しだけ読み、節の本文は読んでいない。1.27.2 の手引きではない） 〔要旨、2026-12-26〕
+[1153] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ — OpenModelica User's Guide 1.27（v1.27.2）の目次（掘り下げ language。見出しだけ読み、節の本文は読んでいない） 〔要旨、2026-12-26〕

@@ -15660,6 +15660,69 @@
       "evidence": "`SingleLayer`（相変化があるとき内部エネルギー `u` を従属変数にして `ρ ∂u/∂t = k ∂²T/∂s²` を解く）。相変化に関わる部分だけ読んだ。掘り下げ hvac L3-9",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1151,
+      "title": "Modelica Language Specification 3.6 の目次（掘り下げ language。[51] と同じ文書）",
+      "url": "https://specification.modelica.org/maint/3.6/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、78477 バイト）し、目次（章・節の見出し）だけを読んだ。各章の本文は読んでいない【未確認】。2026-12-26 のページの版は 3.6（2023-03-09）。（S248）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "目次の章立て: 5 Scoping, Name Lookup, and Flattening、7 Inheritance, Modification, and Redeclaration、8 Equations、10 Arrays、11 Statements and Algorithm Sections、12 Functions、13 Packages、16 Synchronous Language Elements、17 State Machines、18 Annotations（18.2 Documentation を含む）、19 Unit Expressions。掘り下げ language の計画（ADR-0013）の章立て",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1152,
+      "title": "OpenModelica User's Guide の開発版（latest）の目次（掘り下げ language）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、38315 バイト）し、目次の見出しだけを読んだ。版は v2.0.0-dev.404（ページの生成は 2026-12-24）で、教材と CI の 1.27.2 の手引きではない。各節の本文は読んでいない【未確認】。（S248）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "開発版の目次にある節: Debugging（The Equation-based Debugger・The Algorithmic Debugger）、Modelica Performance Analyzer、Linearization、Scripting API、Technical Details（The MATv4 Result File Format・The Arrow Result File Format）、OMEdit の Convert Libraries using Conversion Scripts・Debugger、Modelica Language Server。Arrow の結果ファイルと Language Server は 1.27 版の目次に無い",
+      "read_level": "summary",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1153,
+      "title": "OpenModelica User's Guide 1.27 の目次（掘り下げ language。v1.27.2）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、32677 バイト）し、目次の見出しだけを読んだ。版は v1.27.2（ページの生成は 2026-10-30）。各節の本文は読んでいない【未確認】。（S248）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1.27 版の目次にある節: Debugging（The Equation-based Debugger・The Algorithmic Debugger）、Modelica Performance Analyzer、Linearization（Usage of Linearization methods）、Scripting API、The MATv4 Result File Format、Convert Libraries using Conversion Scripts、OMEdit。Arrow は 0 件",
+      "read_level": "summary",
+      "checked_on": "2026-12-26"
     }
   ],
   "existing_numbers_rechecked": [
