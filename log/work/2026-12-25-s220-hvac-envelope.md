@@ -38,6 +38,8 @@
 - `validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK、リンク 884 文書・切れ 0。
 - サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --prefix site --ignore-scripts` → `npm run build --prefix site` → `tests/test_site_build.py`）: 181 ページ、16 件 OK。
 - yomiyasu（3.4.1）: 3 ページに各 1 回、run `20261225T043237Z-c863af72`・`20261225T043241Z-c9cb2bd1`・`20261225T043244Z-3dd12bab`、verify 合致。短い主題の直後の読点を外しただけ。「版」を「バージョン」に替えていない。
+- core 全体（`scripts/validate_all.py`）: **未実行（CPU・負荷）**。idle が 40 % 未満か load average が 10 を超える状態が約 40 分続いた（他のセッションが同時に動いていた。load average 12〜20）。自分の試験とそれに関わる試験（74 件）、`build_figures.py --check`、`validate_repository.py`、`check_docs.py`、サイトの試験は、負荷が下がった間に実行した。core は親が回すか、CI の `core` ジョブに回す。
+- 取り込み: main は 36f8e7d のまま動かず、衝突なし。
 - 実行した範囲: 標準ライブラリの Python（3.14.7）。omc・実 FMU・実 CFD・実機は使っていない。
 - CI: 【親が記入】
 
