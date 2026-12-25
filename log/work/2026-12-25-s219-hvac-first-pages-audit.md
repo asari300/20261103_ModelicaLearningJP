@@ -8,6 +8,7 @@
 | Phase | hvac 掘り下げ資料 |
 | セッション文書 | `doc/sessions/S219-hvac-first-pages-audit/` |
 | セッション記録 | `log/sessions/<日付>-<セッションID>.md`（親が記入） |
+- 親が直した（2026-12-25、統合の前）: L2-2 の監査の直しに 2 点。(1) 「（この範囲では ε はむしろ下がり、75 % で 0.547）」は、75 % が「76.9 % を超える範囲」の外で、0.547 は UA が流量に従う場合の値（UA 一定は 0.573。`data/hvac-hx/l22_part_load.csv`）なので、「（ε はむしろ下がり、従う場合は 75 % で 0.547）」にした。(2) 式の段落と ε の表の間の空行が消えていたので戻した。関連の試験 174 件（`test_hvac_*` 127、`test_deep_dive_shape` 16、`test_curriculum_gaps` 21、`test_entry_docs_counts` 3、`test_references_status` 7）と `build_figures.py --check`（差 0）は OK。core の全体は main の取り込みのあと手元では未実行（CPU）で、CI の core ジョブで確かめる。
 
 ## 依頼
 
