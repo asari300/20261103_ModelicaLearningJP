@@ -1,6 +1,6 @@
 {
-  "git_base": "1d5266c1c9a0825d122889dad3f75b8fae2d3a56",
-  "created_utc": "2026-12-25T14:10:44.260132+00:00",
+  "git_base": "0149278a5783917602f546fceeec93346c6077e4",
+  "created_utc": "2026-12-25T14:54:58.577470+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -553,6 +553,11 @@
       "sha256": "25ce27e68f83bf2348065a2e79ce5f0d702af1b3c11f55f2bc4bd4740ae8c482"
     },
     {
+      "path": "book/deep-dive/hvac/exercises/renewables.md",
+      "size": 7408,
+      "sha256": "8c67145e18b30e3483ac1205643452768285e5be46accfe635ac2eb321118ccb"
+    },
+    {
       "path": "book/deep-dive/hvac/exercises/solar.md",
       "size": 9728,
       "sha256": "aab81f630c09aee0fdb8b6bc7bb271ee1beaaacea61926376a75f5dde7413600"
@@ -574,8 +579,8 @@
     },
     {
       "path": "book/deep-dive/hvac/index.md",
-      "size": 24257,
-      "sha256": "ce2c69a0a03ed21e469c5aa95650fb8dbb9b80117490a9261e0d023ba3e95a66"
+      "size": 24557,
+      "sha256": "4d062ec0d02c7398227c316d50be2f9153e4da3ed853ddf6f475cde1927c6634"
     },
     {
       "path": "book/deep-dive/hvac/l1-1-psychrometrics.md",
@@ -589,8 +594,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l1-3-heat-exchanger.md",
-      "size": 12963,
-      "sha256": "f39a1b27454d1aeb46430197bcb3c855b361ae856a1d1d8730bcb2401c9e536d"
+      "size": 12954,
+      "sha256": "004055ecbc25a698df6100db3b5529db1fe8c90ff416c923624e6b00d4a048dc"
     },
     {
       "path": "book/deep-dive/hvac/l1-4-pump-fan-curve.md",
@@ -674,8 +679,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-2-effectiveness-ntu.md",
-      "size": 14442,
-      "sha256": "c4b65870ac95eed3d1f2afa114639e60bb238d71dfbe252c687e20ab8f0a94f9"
+      "size": 14439,
+      "sha256": "2a31d5751831f9a387f4e270159d5e4bd2ad05738016bfe2bb35f415bf3770f1"
     },
     {
       "path": "book/deep-dive/hvac/l2-3-affinity-power.md",
@@ -716,6 +721,16 @@
       "path": "book/deep-dive/hvac/l3-1-moistair-media.md",
       "size": 10983,
       "sha256": "00283d2f0787c1a5417f2c7e5fdba37266f9f84c464ea6d55b48fed173db7bf6"
+    },
+    {
+      "path": "book/deep-dive/hvac/l3-10-ground-solar-thermal.md",
+      "size": 14895,
+      "sha256": "0c7e3bf70cd208fd169934883befe2358cdb3281a8915d5ccf0dd68391d96a9e"
+    },
+    {
+      "path": "book/deep-dive/hvac/l3-11-terminals-pv-battery.md",
+      "size": 13149,
+      "sha256": "200e163047eb21d103bc7904303097770f0923df3eb0cc7d083ed486a5dbc0ff"
     },
     {
       "path": "book/deep-dive/hvac/l3-12-domestic-codes.md",
@@ -2069,8 +2084,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 92362,
-      "sha256": "8e7bb05e2348c0503e0e51c5ea71676145a5881785be727dba936c09d3e4f2af"
+      "size": 94347,
+      "sha256": "eacd1cdb9046636356d6d9858dd0722e1509884f819fb06ac58976e3ba285468"
     },
     {
       "path": "book/index.md",
@@ -2079,8 +2094,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 200428,
-      "sha256": "a59f3151f3c018d2bd1ec8336fcffa500373e1c66c23aa982503623c7019f9fb"
+      "size": 207852,
+      "sha256": "53b24f270453329d70d597865e2fcaa3005a81109139c2dde88c95e6738d1a44"
     },
     {
       "path": "book/start/browser.md",
@@ -2464,8 +2479,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 23610,
-      "sha256": "58af3800f11db02c3089f9c4e1d3434316b0984db1ca08113fd963f683e060ef"
+      "size": 24164,
+      "sha256": "2c8d280a916288a09c142b4ba39886d6192981f3447738de2e6f1c75b3b6ed7f"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -4296,6 +4311,191 @@
       "path": "data/hvac-refcycle/superheat.csv",
       "size": 703,
       "sha256": "93ff80a5944a2e6b44a7f3355c7e671dff85f75b6722b503e9a5cbc7cec49a6d"
+    },
+    {
+      "path": "data/hvac-renewables-omc/bat_full_start.csv",
+      "size": 4051,
+      "sha256": "d0a78421fc4bc602092159a27a62d46203245ebfda51b5afb725e2ee9470ade6"
+    },
+    {
+      "path": "data/hvac-renewables-omc/bat_in.csv",
+      "size": 3908,
+      "sha256": "d1343d8293470dcd826c004b3c6c006331c9da2c60036d96e66d4938e7ce08c2"
+    },
+    {
+      "path": "data/hvac-renewables-omc/bat_over.csv",
+      "size": 3382,
+      "sha256": "d2f55face54a622a81aa8c2aca7527c342dfcd06092e9668ef5fafcb8a83aa54"
+    },
+    {
+      "path": "data/hvac-renewables-omc/bat_under.csv",
+      "size": 4081,
+      "sha256": "cef6e5181b4a29b64512fb3c9a7d3b7bf16f3a70d6abf725ceb72400c06af15e"
+    },
+    {
+      "path": "data/hvac-renewables-omc/borehole.csv",
+      "size": 9192,
+      "sha256": "9627c32b875891fb017ce44c356ce4e45ace04f037b7f4a39e1cae66954a50da"
+    },
+    {
+      "path": "data/hvac-renewables-omc/collector.csv",
+      "size": 2562,
+      "sha256": "1f17a39dddd6558748858f33c98256a3989849eb239ac9c0a6bd6af9564932c8"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g1_k25.csv",
+      "size": 8517,
+      "sha256": "803836aa2b07563edafd90cbf644e12fd0a37bf7c242603249c26f1908b7b434"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g1_k50.csv",
+      "size": 8520,
+      "sha256": "a19fb1e99e6c5f567d509645b9b4b35d104696069402adbd53b1f770da9555b9"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g1_override.csv",
+      "size": 8517,
+      "sha256": "803836aa2b07563edafd90cbf644e12fd0a37bf7c242603249c26f1908b7b434"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g1_short.csv",
+      "size": 585,
+      "sha256": "d05351ea532c056347f6a7cd902e2ace3fc5e7f39ba34493a789da815b6f2c58"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g1_year.csv",
+      "size": 8716,
+      "sha256": "e57fd58d89fdccbab815bcf69e178b26196a6d6624b76b2d435c5ce808e40e26"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g2_b3.csv",
+      "size": 8526,
+      "sha256": "86a1cf3d89fb2929c65629ba40ef0b5f15e573ca944d8048793b03f3cfb0a883"
+    },
+    {
+      "path": "data/hvac-renewables-omc/g2_b6.csv",
+      "size": 8515,
+      "sha256": "34b0b0cdff3bb0ff875ce8fb08bc10d923344934084b7673ffe6c4e493baa21d"
+    },
+    {
+      "path": "data/hvac-renewables-omc/gfun_g1_k25.csv",
+      "size": 1849,
+      "sha256": "73ef10c854cbd3611e495f9f19a043ab7f863ee94f251ebeaa066490d1f4fc0e"
+    },
+    {
+      "path": "data/hvac-renewables-omc/gfun_g1_k50.csv",
+      "size": 1838,
+      "sha256": "e8b7fb9ebd29bc321720c527beb04aa15f54eb31cadea8b6326cc4754cd029b6"
+    },
+    {
+      "path": "data/hvac-renewables-omc/gfun_g2_b3.csv",
+      "size": 1852,
+      "sha256": "f8dc19f054c8bcb6eb569cb33239d18a048d7d448f79cdae4176b1c3e28f6850"
+    },
+    {
+      "path": "data/hvac-renewables-omc/gfun_g2_b6.csv",
+      "size": 1852,
+      "sha256": "684f3b860513c29743df708718ed43abacdef4e713f52a6596727ca23062cc82"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_bat_full_start.txt",
+      "size": 1794,
+      "sha256": "d0202536b51f9e238d9ba1f26d6564bb96cd0ffb77287ce028efc849aed7c92c"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_bat_in.txt",
+      "size": 983,
+      "sha256": "e9cbc834235b768ad31e89e65f23c21ccc408b7e0cbbff27144a16e49bbf90f2"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_bat_over.txt",
+      "size": 962,
+      "sha256": "0c8b62014f692292ad4573531abb90677dbc27a657896659a698ca6da86d1b12"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_bat_under.txt",
+      "size": 983,
+      "sha256": "981469beb27234fcb9662631e3510b0c05e39c1c995d8212de5a9115815b45cc"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_stag_300.txt",
+      "size": 383,
+      "sha256": "ad0d996cace4e9fcd27330f3722d557d8c265ff0c9502eeedc5fce25a9ba9517"
+    },
+    {
+      "path": "data/hvac-renewables-omc/log_stag_900.txt",
+      "size": 383,
+      "sha256": "ad0d996cace4e9fcd27330f3722d557d8c265ff0c9502eeedc5fce25a9ba9517"
+    },
+    {
+      "path": "data/hvac-renewables-omc/provenance.json",
+      "size": 11580,
+      "sha256": "249d143c42f73139e22501b83471f541efbe6a8d5c973334065821bd80784004"
+    },
+    {
+      "path": "data/hvac-renewables-omc/pv_day.csv",
+      "size": 6129,
+      "sha256": "5dffbbb8d795354355b3f8bc2f061a4e9223001c30ded0410fccda6cae1cf8b9"
+    },
+    {
+      "path": "data/hvac-renewables-omc/pv_input.txt",
+      "size": 3877,
+      "sha256": "24d5078d638467c6d41873a734fc0294ece41a72cc41a8fc6ae15e600374bac0"
+    },
+    {
+      "path": "data/hvac-renewables-omc/radiator.csv",
+      "size": 1207,
+      "sha256": "6d84f7941e9ffc8c81475e40c97a62fa14725aa9cf51dae516bc8761bc94c810"
+    },
+    {
+      "path": "data/hvac-renewables-omc/stagnation.csv",
+      "size": 1405,
+      "sha256": "67acf9e397aade3d581e49725cdda98257f48927ddebebb689e3d86c2f050842"
+    },
+    {
+      "path": "data/hvac-renewables/collector_check.csv",
+      "size": 1501,
+      "sha256": "b90586d51a3d24e63af05f6ec2a46befbaf94c68a66ff8dac8d06c44034f9724"
+    },
+    {
+      "path": "data/hvac-renewables/ground_vs_ils.csv",
+      "size": 340,
+      "sha256": "18694d0708e3efd122785b2dcb5810485e4b1912dec74f55bce6af7fc6d28a8e"
+    },
+    {
+      "path": "data/hvac-renewables/iam_compare.csv",
+      "size": 206,
+      "sha256": "fc88c46b935450e70259f545e7c1c25c9bbb70a8fdebcf03d2656786d2804c3c"
+    },
+    {
+      "path": "data/hvac-renewables/l310_eff.svg",
+      "size": 5113,
+      "sha256": "551848dd48eb8399002a226c0ee9828e1c144098f2e73be32425cdcb6d7f0e1b"
+    },
+    {
+      "path": "data/hvac-renewables/l310_rise.svg",
+      "size": 10705,
+      "sha256": "33833c0a7cf671cbd413f51f0a600ea3a2fa0d4073510d9b7ebb0fee84d48ae4"
+    },
+    {
+      "path": "data/hvac-renewables/l311_day.svg",
+      "size": 9441,
+      "sha256": "c1f2a921c0632a7efe4d0f11a36c9f915d671f8cdbfb67ed601b07bb3b1d74e4"
+    },
+    {
+      "path": "data/hvac-renewables/l311_rad.svg",
+      "size": 5238,
+      "sha256": "88d8fd26a6220a3ace80147554631105aa298fab81d8c0d1d7634be09ca6698a"
+    },
+    {
+      "path": "data/hvac-renewables/pv_tilt.csv",
+      "size": 297,
+      "sha256": "e7e6349fe644c763c8699266e7ae9be6505ff17f9ac4d3f26434ad63bc8d9ed0"
+    },
+    {
+      "path": "data/hvac-renewables/radiator_check.csv",
+      "size": 818,
+      "sha256": "80aa249c7fad44a3a08282daed1cc00d9d428a65d1858f8427849f6f5ea418a5"
     },
     {
       "path": "data/hvac-solar-ref/README.md",
@@ -7944,13 +8144,13 @@
     },
     {
       "path": "doc/plan/hvac-deep-dive.csv",
-      "size": 6515,
-      "sha256": "5f2a84a664d2258b9ce7807f59440b859349bf3fe049f00f809bcdc316b4f308"
+      "size": 6593,
+      "sha256": "1c99b05d6179f9d5e3c67eaa1c2a53018b995d6230ccab1ad18f4124614dcdc6"
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 193702,
-      "sha256": "2b31ea879776b88cd7799bf5d49c827a68643adfec59d99727860bec3ada4ec1"
+      "size": 194192,
+      "sha256": "2c44daf02ed99152689a3bb1244281463859d87c6ff5a8c2c2026f906da7b600"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -8154,8 +8354,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 612640,
-      "sha256": "5a028d571caf533cadad3e8be5e80ef6f69e284ec91dd8e84cafe2559e0e0c3e"
+      "size": 626253,
+      "sha256": "f7457374d22991b0ce181af93c0db207a3b17c6c8532b6d75390976802a11e72"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -8204,8 +8404,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 180639,
-      "sha256": "2a01d4f31481ec500410edb337a1d500474372c8834639fc75e478b9af8f129c"
+      "size": 181516,
+      "sha256": "5055ddb8c180078e22295a6fee93b2bb7790bf8282f41b50c5cf1a7f4f64e996"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -10503,6 +10703,16 @@
       "sha256": "e770fbf3677c99b8a24e070d0bc71898b85fdae1eed62072cb30761b0615c57a"
     },
     {
+      "path": "doc/sessions/S237-hvac-renewables/slides.html",
+      "size": 4053,
+      "sha256": "8ea6b2e3194a602fced38064ac1fc3d17d2bfe0a21f6feafe4d9273ab1980cf4"
+    },
+    {
+      "path": "doc/sessions/S237-hvac-renewables/\u89e3\u8aac\u66f8.md",
+      "size": 5993,
+      "sha256": "730a10c3c02a72d75543b420f52c479413fec8b2a1638f66fc40567de22aff19"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -11098,9 +11308,14 @@
       "sha256": "72bd66d3a3331d0ea5bafa808a11912a6dc0595cf94a05a306b0191be9ae620a"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S237-hvac-renewables.md",
+      "size": 3813,
+      "sha256": "a99339ae873d612f542417ae51d75f369fa07feeca9c0a1e69810b6120c14e5a"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 35371,
-      "sha256": "f55234ff2d8c205c57bf53da2309947f22fb1c1a31ca92fb1d684403f8a1634e"
+      "size": 35831,
+      "sha256": "01179d15a3b418a6f9d2106b183126c07792e4875c2e72e2f20a387460d563ee"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -12308,6 +12523,11 @@
       "sha256": "409de2fc9b311cea47b43a13d0f8592d7d948db7ee7f8383ba100f1984509251"
     },
     {
+      "path": "log/work/2026-12-25-s237-hvac-renewables.md",
+      "size": 10838,
+      "sha256": "4fab22f44d0bf5c2acb14dedd63ca9ca2f1d574dd216e2ed3a244707e744abf4"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -13078,6 +13298,16 @@
       "sha256": "57352f5dee4072187fecb24bc82cb8587787095f42ec67311d6bd31b729343af"
     },
     {
+      "path": "src/Modelica/hvac-experiments/renewables/RenewablesExperiments.mo",
+      "size": 15782,
+      "sha256": "5d1157570b7e15eb8ef3e800bf035fd264d212779da002df2287cf64f55fd488"
+    },
+    {
+      "path": "src/Modelica/hvac-experiments/renewables/refresh_hvac_renewables.py",
+      "size": 19998,
+      "sha256": "1b897834aa02c62532ea6f0212074a4286f2a406cfa9230f8b2d93fe9ff1fe01"
+    },
+    {
       "path": "src/Modelica/hvac-experiments/storage/StorageExperiments.mo",
       "size": 2518,
       "sha256": "208803cea79ab112059513905d686d9fdf0e8ca5fd99abdd78dfbc5c25db99e4"
@@ -13688,6 +13918,11 @@
       "sha256": "61cb776c530cee7e7ebacd0e91b5bb64844e9f9def6cff43fbaa651c49412c66"
     },
     {
+      "path": "src/Python/figures/fig_hvac_renewables.py",
+      "size": 27560,
+      "sha256": "d91457024b240b22d5f7854cb4a80530ba9a34d40b748808bc634ee748a7af7f"
+    },
+    {
       "path": "src/Python/figures/fig_hvac_solar.py",
       "size": 40219,
       "sha256": "60e5e3e55131013d5a1103d6a953fb46ff67e1701301845cceae6472b1b4d820"
@@ -13956,6 +14191,11 @@
       "path": "src/Python/hvac/refcycle.py",
       "size": 5616,
       "sha256": "320ba6b7b909ddb6e579c918c86eb277985a6581b2411f2c27dd2784549f2524"
+    },
+    {
+      "path": "src/Python/hvac/renewables.py",
+      "size": 16681,
+      "sha256": "21faf2ceb69425f92753fdc799d6a58a256cf9482f988ce9b90e40b6e43aa395"
     },
     {
       "path": "src/Python/hvac/solar.py",
@@ -15039,8 +15279,8 @@
     },
     {
       "path": "tests/test_deep_dive_shape.py",
-      "size": 18964,
-      "sha256": "28478e6b042017d0427f16899dacc3c25c6e8ee2f15ae573d41deb66cde2de9b"
+      "size": 18998,
+      "sha256": "de0c25571291ea099b51963fc98dd0bd2c0363c59155b365b53e1c3f7ea00f37"
     },
     {
       "path": "tests/test_entry_docs_counts.py",
@@ -15161,6 +15401,11 @@
       "path": "tests/test_hvac_refcycle.py",
       "size": 17804,
       "sha256": "3766acbad318cc5d8109646fed1ea33916684c977fbf8a2fc8b11ce7bbbe8b5c"
+    },
+    {
+      "path": "tests/test_hvac_renewables.py",
+      "size": 25569,
+      "sha256": "949bfaca18a4b148868b580dedf204ce57d7fc853eef2683e06d13707f376fe0"
     },
     {
       "path": "tests/test_hvac_solar.py",
@@ -15579,8 +15824,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5068,
-      "sha256": "bfc830b864e5be648e10ed2d73535c645820ccdcb5d70c720f885b8725d1d604"
+      "size": 5099,
+      "sha256": "5a3bae68bf00f3f99de194e929a1ab8e6d531d09720a3533ef035bf68c2e8538"
     }
   ]
 }
