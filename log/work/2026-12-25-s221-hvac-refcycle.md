@@ -60,3 +60,4 @@
 - 親が認めた例外 1: `book/chapters/15-vclib.md` 96 行の「ので、冷媒の物性値は載せない。」を「ので、本章は物性値を載せない。」（どちらも 15 字）に替えた。章の `prose_chars` は同じ（置換前後で空白を含まない 15 字どうし）。`slides/chapters/15-vclib.html` を `build_slides.py` で作り直した。
 - 親が認めた例外 2: この 1 箇所以外の 15 章は変えていない。`book/deep-dive/hvac/l1-5-refrigeration-cycle.md` の冒頭と `index.md` の 87 行の引用を新しい字面にそろえた。
 - L3-4 の地の文が 4071 字で上限を超えていたため、表の内容を言い直すだけの 1 文（範囲の端の節の「臨界温度の上の `saturationPressure` は負の圧力を返し…100 万 K を返します。」）を削った。同じ数字は表の 60・62・63 行に残る。
+- 上の直しのあと: `build_figures.py --check` 51 モジュール・568 ファイル・差 0・エラー 0、`validate_repository.py` 0 エラー、`check_docs` 894 文書・切れ 0、サイト 185 ページ・`test_site_build` 16 件 OK。試験は `test_hvac_refcycle`・`test_deep_dive_shape`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_book_shape`・`test_omc_version_drift`・`test_chapter_bodies_{a,b,c,fix_audit}`・`test_hvac_{bodies_h1,psychro_exercises,hx,envelope}` が OK。core の全体はこの直しのあとは回し直していない（未実行。直前の全体は PASS=1877 FAIL=0 SKIP=0）。
