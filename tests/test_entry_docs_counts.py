@@ -1,4 +1,4 @@
-"""入口・全体像の文書に書いた数字を、実物から数えて照合する（S171）。
+"""入口・全体像の文書に書いた数字を、実物から数えて照合する（S171。hvac の 39 ページ・演習・監査は S246）。
 
 章の外が 2 日で増えたとき（掘り下げ資料 25→35・27→40 ページ、ノート 36→62 本（S241 で 69 本）、CI 13→15 ジョブ）、各セッションは自分の持ち分だけを直し、
 README・FILES・HANDOFF・計画の数字が古いまま残った。この試験は、文書の文に書いた数字を、ファイルを数えた値と突き合わせる。
@@ -25,6 +25,13 @@ def actual():
     dd_sol, dd_opt, dd_hvac = count('src/marimo/dd_solver_*.py'), count('src/marimo/dd_optimization_*.py'), count('src/marimo/dd_hvac_*.py')
     sol, opt = 'book/deep-dive/solvers', 'book/deep-dive/optimization'
     plan = [l.split(',')[0] for l in read('doc/plan/hvac-deep-dive.csv').splitlines()[1:] if l]    # 熱流体・設備の物理の資料の計画（S215）。書いたページの数ではなく、計画の行数
+    hvac = 'book/deep-dive/hvac'
+    # 書き手と別のワーカーによる監査の報告（S219〜S242）。S243 の整合の点検（`*-series-consistency.md`）は監査の報告ではない
+    audits = sorted(ROOT.glob('doc/audit/*-hvac-*-pages.md'))
+    findings = 0
+    for a in audits:
+        sec = re.search(r'^## 確認済みの指摘\n(.*?)(?=^## )', a.read_text(encoding='utf-8'), re.M | re.S)
+        findings += len(re.findall(r'^\| \d+ \|', sec.group(1), re.M)) if sec else 0
     slides = sum(len(re.findall(r'<section class="slide"', p.read_text(encoding='utf-8'))) for p in (ROOT / 'slides/chapters').glob('*.html'))
     return {
         'jobs': len(jobs), 'slides': slides,
@@ -35,6 +42,9 @@ def actual():
         'nb': count('src/marimo/ch[0-9][0-9]_*.py') + dd_sol + dd_opt + dd_hvac, 'helpers': count('src/marimo/_*.py'),
         'chapters': count('book/chapters/*.md'),
         'hvac_plan': len(plan), 'hvac1': sum(x.startswith('L1-') for x in plan), 'hvac2': sum(x.startswith('L2-') for x in plan), 'hvac3': sum(x.startswith('L3-') for x in plan),
+        'hvac': count(f'{hvac}/l[123]-*.md'), 'hvac_exfiles': count(f'{hvac}/exercises/*.md'),
+        'hvac_q': sum(len(re.findall(r'^### 問 ', p.read_text(encoding='utf-8'), re.M)) for p in (ROOT / hvac / 'exercises').glob('*.md')),
+        'hvac_audits': len(audits), 'hvac_findings': findings, 'dd_sets': count('book/deep-dive/*/index.md'),
         'ipynb': count('src/Jupyter/*.ipynb'), 'onb': count('src/OMNotebook/*.onb'),
         'browser_tests': len(re.findall(r'^    def test_', read('tests/browser_ui.py'), re.M)),
     }
@@ -91,11 +101,24 @@ CHECKS = [
     ('book/index.md', r'appendix/notebooks/index\.md\)（(\d+) ページ', ['appx']),
     ('book/index.md', r'章ごとのノート (\d+) 本', ['ch_nb']),
     ('book/index.md', r'掘り下げ資料のノートは (\d+) 本', ['dd']),
-    ('book/deep-dive/README.md', r'ソルバー (\d+)、最適化 (\d+) です', ['sol', 'opt']),
     ('site/README.md', r'ソルバー (\d+) ページ、最適化 (\d+) ページ', ['sol', 'opt']),
-    ('README.md', r'hvac/index\.md\)（計画 (\d+) ページ', ['hvac_plan']),
-    ('book/index.md', r'hvac/index\.md\)（計画 (\d+) ページ', ['hvac_plan']),
-    ('book/deep-dive/README.md', r'(\d+) ページを計画し', ['hvac_plan']),
+    ('README.md', r'hvac/index\.md\)（(\d+) ページ。', ['hvac']),
+    ('site/README.md', r'`/deep-dive/hvac/<ページ>/` に出す（(\d+) ページと演習 (\d+) 本', ['hvac', 'hvac_exfiles']),
+    ('book/index.md', r'hvac/index\.md\)（(\d+) ページ。', ['hvac']),
+    ('book/deep-dive/README.md', r'(\d+) ページを計画し、すべて書きました', ['hvac_plan']),
+    ('book/deep-dive/README.md', r'ページ数はソルバー (\d+)、最適化 (\d+)、熱流体・設備の物理 (\d+) です', ['sol', 'opt', 'hvac']),
+    ('book/deep-dive/README.md', r'掘り下げ資料は (\d+) つあり', ['dd_sets']),
+    ('README.md', r'掘り下げ資料は全部で (\d+) つ', ['dd_sets']),
+    ('README.md', r'(three) deep-dive reference sets \(35 pages on ODE/DAE solvers, 40 on optimization, sweeps and identification, (\d+) on the physics', ['dd_sets', 'hvac']),
+    ('README.md', r'確かめる問い (\d+) 本（(\d+) 問）。監査は (\d+) 回で確認済みの指摘 (\d+) 件', ['hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
+    ('HANDOFF.md', r'掘り下げ資料(\d+)つ（ソルバー(\d+)ページ、最適化(\d+)ページ、熱流体・設備の物理(\d+)ページ', ['dd_sets', 'sol', 'opt', 'hvac']),
+    ('HANDOFF.md', r'熱流体・設備の物理の演習(\d+)本（(\d+)問）、監査(\d+)回（確認済みの指摘(\d+)件）', ['hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
+    ('FILES.md', r'hvac/index\.md\)（(\d+)ページ。', ['hvac']),
+    ('FILES.md', r'掘り下げ資料(\d+)つ', ['dd_sets']),
+    ('doc/reports/STATUS.md', r'熱流体・設備の物理の掘り下げ資料 (\d+) ページ（演習 (\d+) 本・(\d+) 問、監査 (\d+) 回・確認済みの指摘 (\d+) 件', ['hvac', 'hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
+    ('doc/plan/rebuild.md', r'hvac/`、(\d+) ページ）', ['hvac']),
+    ('doc/plan/book.md', r'hvac/`（(\d+) ページ）', ['hvac']),
+    ('doc/adr/0011-hvac-deep-dive-series.md', r'(\d+) ページがそろい、(\d+) 回の監査', ['hvac', 'hvac_audits']),
     ('book/deep-dive/hvac/index.md', r'全部で (\d+) ページを計画', ['hvac_plan']),
     ('book/deep-dive/hvac/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['hvac1']),
     ('book/deep-dive/hvac/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['hvac2']),
@@ -118,6 +141,7 @@ def problems(rel, text, pattern, names, real):
     for hit in found:
         hit = (hit,) if isinstance(hit, str) else hit
         for number, name in zip(hit, names):
+            number = {'three': 3}.get(number, number)
             if int(number) != real[name]:
                 out.append(f'{rel}: {name} は文書に {number}、実物は {real[name]}（{pattern}）')
     return out
@@ -141,6 +165,11 @@ class EntryDocsCountsTest(unittest.TestCase):
         self.assertEqual(real['opt'], real['opt1'] + real['opt2'] + real['opt3'])
         self.assertEqual(real['hvac_plan'], real['hvac1'] + real['hvac2'] + real['hvac3'])
         self.assertGreaterEqual(real['hvac_plan'], 39)
+        # 計画の行数と書いたページの数が同じ（39 ページすべて書いた）。掘り下げ資料は 3 つ。演習は 16 本・117 問、監査は 9 回
+        self.assertEqual(real['hvac'], real['hvac_plan'])
+        self.assertEqual((real['dd_sets'], real['hvac_exfiles'], real['hvac_audits']), (3, 16, 9))
+        self.assertGreaterEqual(real['hvac_q'], 117)
+        self.assertGreaterEqual(real['hvac_findings'], 191)
 
     def test_the_check_fails_on_the_stale_numbers_it_was_written_for(self):
         real = {'jobs': 15, 'sol': 35, 'opt': 40, 'nb': 62}
