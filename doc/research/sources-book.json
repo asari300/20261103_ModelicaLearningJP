@@ -12430,6 +12430,126 @@
       "evidence": "velimplicit は固定刻みの線形陰的 Euler。既定は `step: 1.0e-3`、`jacobian_reuse: 200`（52・53 行）。",
       "read_level": "body",
       "checked_on": "2026-12-23"
+    },
+    {
+      "id": 955,
+      "title": "Buildings 12.1.2 `DryCoilEffectivenessNTU.mo`（hA の流量依存の式と r_nominal の既定 2/3 が `HADryCoil` の 0.85・0.8 乗。掘り下げ hvac L2-2）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/DryCoilEffectivenessNTU.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読み、手元の Buildings 12.1.2 の同じファイルと `cmp` で一致を確かめた（S217）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "UA = 1/(1/hA.hA_1 + 1/hA.hA_2)、`r_nominal` の既定 2/3、hA は (m_flow/m_flow_nominal)^n に比例し n は水側 0.85・空気側 0.8（文書の記述）。手元の 12.1.2 の同じファイルと一致。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 956,
+      "title": "Buildings 12.1.2 `HADryCoil.mo`（水側 n_w = 0.85、空気側 n_a = 0.8、hA_nominal_w = UA_nominal(r+1)/r。掘り下げ hvac L2-2）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/HADryCoil.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読み、手元の Buildings 12.1.2 の同じファイルと `cmp` で一致を確かめた（S217）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`n_w = 0.85`、`n_a = 0.8`、`hA_nominal_w = UA_nominal*(r_nominal+1)/r_nominal`、`hA_nominal_a = r_nominal*hA_nominal_w`、流量が 0.1 以下では `regNonZeroPower` で正則化。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 957,
+      "title": "Buildings 12.1.2 `epsilon_ntuZ.mo`（向流・並流・直交流・一定温度の相変化の ε-NTU の式。向流は Z を頭打ちにする。掘り下げ hvac L2-2）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/epsilon_ntuZ.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読み、手元の Buildings 12.1.2 の同じファイルと `cmp` で一致を確かめた（S217）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "並流 `(1-exp(-NTU(1+Z)))/(1+Z)`、向流は `a` を Z < 0.97 では Z、それ以上では `smoothMin(Z, 0.98, 0.01)` として `(1-exp(-NTU(1-a)))/(1-a exp(-NTU(1-a)))`、一定温度の相変化は `1-exp(-NTU)`。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 958,
+      "title": "Buildings 12.1.2 `lmtd.mo`（対数平均温度差の関数。2 つの差が等しいことを許さない注。掘り下げ hvac L1-3）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/HeatExchangers/BaseClasses/lmtd.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S217）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`dT1 = T_a1 - T_b2`、`dT2 = T_b1 - T_a2`、`lmtd = (dT2 - dT1)/log(dT2/dT1)`。説明に「2 つの温度差が互いに等しくないことを実装が要求する」とある。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 959,
+      "title": "Logarithmic mean temperature difference（Wikipedia 英語。二次資料。掘り下げ hvac L1-3）",
+      "url": "https://en.wikipedia.org/wiki/Logarithmic_mean_temperature_difference",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（S217）。式は代替テキストで読めた。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "定義、導出、2 つの端の差が等しいときは極限（その差）を取る、前提（比熱と伝熱係数が一定、相変化なし）。二次資料。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 960,
+      "title": "NTU method（Wikipedia 英語。二次資料。掘り下げ hvac L1-3・L2-2）",
+      "url": "https://en.wikipedia.org/wiki/NTU_method",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、本文を読んだ（S217）。式は代替テキストで読めた。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ε の定義、NTU = UA/Cmin、Cr = Cmin/Cmax、並流・向流・Cr = 1 の向流・Cr = 0（配置によらず 1-exp(-NTU)）の式。二次資料。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
