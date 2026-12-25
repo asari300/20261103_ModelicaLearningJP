@@ -50,7 +50,7 @@
 - サイト（`npm ci --ignore-scripts`、`npm run build` 195 ページ、`tests/test_site_build.py` 16 件）: OK。
 - core の全群（`validate_all.py`、main c5e91e1 取り込み後の本文・試験で 1 回）: PASS 2021・FAIL 0・SKIP 0。取り込み前の本文では PASS 1987・FAIL 0・SKIP 0。
 - ステージした差分の漏洩検査: 追加行 2121 行（取り込み前）で、ログイン名・メール・トークン・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`/home/` は試験が「書いていないこと」を確かめる 1 行だけ。`git log main..HEAD --format=%ae` は noreply だけ。自分のファイルに `.gitignore` 済みのものは無い。
-- CI の run ID: 【親が記入】（S225 自身の CI は、マージ後に親が確かめる）
+- CI の run ID: S225 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）（S225 自身の CI は、マージ後に親が確かめる）
 - セッション記録の `--check`: このセッションでは行わない（`log/sessions/` の更新は所有者の判断待ちで保留中。親の記録）
 
 ## 残したこと
