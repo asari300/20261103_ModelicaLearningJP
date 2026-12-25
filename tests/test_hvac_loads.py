@@ -43,7 +43,7 @@ class Record(unittest.TestCase):
             text = read(page)
             self.assertIn('合成', text)
             self.assertIn('仮定', text)
-        self.assertIn('omc v1.28.0-dev.beta.2', read(PAGES[1]))
+        self.assertIn('omc 1.28.0-dev.beta.2', read(PAGES[1]))
         self.assertIn('1.27.2 では未実行', read(PAGES[1]))
 
     def test_the_data_folder_holds_no_absolute_path_of_a_machine(self):

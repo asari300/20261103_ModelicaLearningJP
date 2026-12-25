@@ -296,10 +296,10 @@ class TestL27(unittest.TestCase):
         self.assertAlmostEqual((50.0 + 60.0) / 2, 55.0)
         self.assertAlmostEqual((50.0 + 20.0) / 2, 35.0)
         text = page(L27)
-        self.assertNotIn('35 °C の内訳', text)
-        s = sentence(text, 'シンクの 20 °C')
+        self.assertNotIn('35 ℃ の内訳', text)
+        s = sentence(text, 'シンクの 20 ℃')
         self.assertIn('平均', s)
-        self.assertIn('55 °C', text)
+        self.assertIn('55 ℃', text)
 
     def test_the_msl_stop_is_the_orifice_not_the_volume(self):
         # Interfaces.mo line 344: the assert 'Reversing flow occurs even though allowFlowReversal is false' is in PartialTwoPortTransport (the orifice)

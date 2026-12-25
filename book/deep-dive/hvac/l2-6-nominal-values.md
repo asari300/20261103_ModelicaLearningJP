@@ -54,11 +54,11 @@ OpenModelica v1.27.2 の `dassl.c` は `atol = tolerance·max(|nominal|, 1e-32)`
 
 ## 公称値と実際の流量が離れたとき
 
-`HeaterCooler_u`（1000 W、`m_flow_nominal` 1 kg/s、定常のエネルギー式、入口 20 °C）に実際の流量 0.1・0.01・0.001 kg/s を流しました。0.1 と 0.01 は走り、出口は 22.4 と 43.9 °C です。0.001 kg/s は初期化で止まり、「The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K」と出ました。この検査は `|Q_flow|` と `max(m_flow_small/1e3, |m_flow|)` の比で、下限は `m_flow_nominal` の 1e-7 倍です。流量がそれを上回るあいだ公称値は関わりません [1097]。`m_flow_nominal` が 1e5 kg/s だと下限は 0.01 kg/s で、検査が働かず出口は 21.2 °C（本来は約 259 °C）でした（0.01・100 kg/s は同じ検査で止まりました）。体積を持つ Buildings のモデルのビルドでは、「alias variables with redundant start and/or conflicting nominal values」という警告が出ました。別名の変数の間で `nominal` が食い違うときの警告で、どの変数が食い違ったかは調べていません。
+`HeaterCooler_u`（1000 W、`m_flow_nominal` 1 kg/s、定常のエネルギー式、入口 20 ℃）に実際の流量 0.1・0.01・0.001 kg/s を流しました。0.1 と 0.01 は走り、出口は 22.4 と 43.9 ℃ です。0.001 kg/s は初期化で止まり、「The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K」と出ました。この検査は `|Q_flow|` と `max(m_flow_small/1e3, |m_flow|)` の比で、下限は `m_flow_nominal` の 1e-7 倍です。流量がそれを上回るあいだ公称値は関わりません [1097]。`m_flow_nominal` が 1e5 kg/s だと下限は 0.01 kg/s で、検査が働かず出口は 21.2 ℃（本来は約 259 ℃）でした（0.01・100 kg/s は同じ検査で止まりました）。体積を持つ Buildings のモデルのビルドでは、「alias variables with redundant start and/or conflicting nominal values」という警告が出ました。別名の変数の間で `nominal` が食い違うときの警告で、どの変数が食い違ったかは調べていません。
 
 ## 数値例（この教材で実行したもの）
 
-Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は 12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/sweep.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/nominal_attr_errors.csv) です。差圧の掃引 510 点で Python の式は omc と相対 5.3e-9 以内、絞りは 9.7e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。`nominal` の実験は 1 つのモデルだけです。
+Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は v12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/sweep.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/nominal_attr_errors.csv) です。差圧の掃引 510 点で Python の式は omc と相対 5.3e-9 以内、絞りは 9.7e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。`nominal` の実験は 1 つのモデルだけです。
 
 ```bash
 python3 src/Python/figures/fig_hvac_nominal.py
