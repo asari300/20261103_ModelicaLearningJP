@@ -201,11 +201,26 @@ def leak_coefficient(n50, volume, n_exp, n_leaks=2):
 
 
 def one_zone_stack(c_low, c_up, h, t_in, t_out, n_exp, p=psychro.P_ATM):
-    """Single zone with a low leak (height 0) and a high leak (height h), warm inside, no wind.  Mass balance rho_o C_low (-dp0)^n =
+    """Single zone with a low leak (height 0) and a high leak (height h), no wind.  Warm inside: mass balance rho_o C_low (-dp0)^n =
     rho_i C_up (dp0 + (rho_o - rho_i) g h)^n for the inside-minus-outside pressure dp0 at floor level, by bisection.
+    Cold inside the flow reverses (in at the high leak, out at the low leak): rho_i C_low dp0^n = rho_o C_up (-(dp0 + top))^n.
+    No temperature difference: no flow, the neutral plane is the limit of a vanishing difference.
     Returns (q_in m3/s at outdoor density, neutral-plane height m, dp0)."""
     rho_o, rho_i = p / (psychro.R_A * t_out), p / (psychro.R_A * t_in)
     top = (rho_o - rho_i) * G0 * h
+    if top == 0.0:
+        r = (c_up / c_low) ** (1.0 / n_exp)
+        return 0.0, h * r / (1.0 + r), 0.0
+    if top < 0.0:
+        lo, hi = 0.0, -top       # residual(lo) < 0 (the low leak passes nothing), residual(hi) > 0 (the high leak passes nothing), increasing in dp0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if rho_i * c_low * mid ** n_exp - rho_o * c_up * (-top - mid) ** n_exp < 0:
+                lo = mid
+            else:
+                hi = mid
+        dp0 = 0.5 * (lo + hi)
+        return c_up * (-(dp0 + top)) ** n_exp, -dp0 / ((rho_o - rho_i) * G0), dp0
 
     def residual(dp0):
         return rho_o * c_low * (-dp0) ** n_exp - rho_i * c_up * (dp0 + top) ** n_exp
