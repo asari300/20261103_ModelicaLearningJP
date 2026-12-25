@@ -34,19 +34,17 @@
 ## 検証
 
 - 自分の試験 `tests/test_hvac_series_consistency.py`: 24 件 OK（約 0.2 秒）。直す前の本文では 72 件が失敗した。`SERIES_BEFORE_DIR` に直す前の複製を置いても同じ。
-- `test_hvac_*` の全部（688 件）: OK（約 227 秒）。取り込み前。
-- `check_docs.py`: 文書 982 件・相対リンク 2111 件・切れ 0 件、全デッキ OK（取り込み前）。`validate_repository.py`: 0 件のエラー。
-- `build_figures.py --check`: 62 モジュール・702 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚、差なし。
-- 地の文の字数（`prose_chars`）は全ページ 4000 以下（最大 3998）。
-- 取り込み: main の S241（3b8023d）を `git merge main`。衝突は `book/deep-dive/hvac/index.md` の 188 行付近だけ。
-- core の全体（取り込み後）、サイト、manifest: 下の「最終の確認」に書く。
+- 関連の試験（`test_deep_dive_shape`・`test_marimo_dd_hvac`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_hvac_plant`・`test_hvac_bodies_h9`）: OK。`test_entry_docs_counts` と `test_deep_dive_shape` は、index の「全部で 39 ページを計画」の文と L3-9 の題を直したあとで通った（最初の直しで 2 件失敗し、直した）。
+- core の全体（S241・S242 の取り込み後、`validate_all.py`、自分だけが動かして 978 秒）: PASS 2493・FAIL 0・SKIP 0。
+- `check_docs.py`: 文書 992 件・相対リンク 2148 件・切れ 0 件、全デッキ OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`（S241 取り込み後）: 62 モジュール・702 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚、差なし。
+- サイト（`npm ci --ignore-scripts` と `npm run build`、220 ページ）OK、`tests/test_site_build.py` 16 件 OK。
+- 地の文の字数（`prose_chars`）は全ページ 4000 以下（最大 3998）。変えたページ: L1-2 3371→3415、L1-6 3543→3603、L1-7 3829→3873、L2-8 2657→2711、L2-10 3945→3995、L2-14 3405→3451、L3-10 3989→3992、L3-11 3998→3988、L3-7 3999→3988、L3-9 3980、L3-8 3616、L1-1 2758→2812。
+- 取り込み: main の S241（3b8023d）と S242（587c050）を `git merge main`。衝突は `index.md`（S241 の表は main、S243 の直しは当て直し。S242 の L3-9 の内容は main）、`coverage.csv`（P13 は main の `:90`、P14 は自分の `:14`）、`validation_groups.json`（h9 の次に自分の試験）、索引 3 つ（両方残した）。
+- ステージした差分の漏洩検査: 各コミットの前に `git diff --cached | grep -n '/home/'` を実行し 0 件（お金に関わる語の検査も 0 件）。
 - CI の run ID: 【親が記入】
 
 ## 残したこと
 
 - `PlantExperiments.mo` の cp（4180）と本文の式の cp（4184）の食い違いは S242 の範囲外で、直していない。
 - 判断の待ち（7 件）は解説書の「次回」に 1 件 1 行で書いた。
-
-## 最終の確認
-
-（締めで書く）
+- 手順の逸脱の追記: `validate_all.py` は 3 回起動し、2 回は途中で main が進んだので自分のプロセスだけ止めた。3 回目が上の結果。
