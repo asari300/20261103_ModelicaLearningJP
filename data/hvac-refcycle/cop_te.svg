@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>COP of the ideal R134a cycle and of the Carnot cycle against the evaporating temperature</title>
+<desc>Cooling and heating COP of the ideal cycle (isentropic compression, saturated vapour and liquid, isenthalpic expansion) with condensation at 40 degC, and of a Carnot cycle between the same two temperatures, for evaporating temperatures from -30 to 15 degC. The cooling COP of the ideal cycle is 0.69 of the Carnot value at -30 degC and 0.86 at 15 degC.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="306.74" x2="698" y2="306.74" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="310.74" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="259.48" x2="698" y2="259.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="263.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="212.21" x2="698" y2="212.21" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="216.21" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="164.95" x2="698" y2="164.95" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="168.95" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="117.69" x2="698" y2="117.69" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="121.69" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="70.43" x2="698" y2="70.43" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="74.43" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">12</text>
+<line x1="78.00" y1="354" x2="78.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="78.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-30</text>
+<line x1="215.78" y1="354" x2="215.78" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="215.78" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-20</text>
+<line x1="353.56" y1="354" x2="353.56" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="353.56" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-10</text>
+<line x1="491.33" y1="354" x2="491.33" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="491.33" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="629.11" y1="354" x2="629.11" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="629.11" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="78.00,271.92 215.78,254.30 353.56,229.63 491.33,192.63 629.11,130.96 698.00,81.63" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,297.69 215.78,281.60 353.56,258.78 491.33,224.17 629.11,165.98 698.00,119.20" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,248.29 215.78,230.67 353.56,206.00 491.33,169.00 629.11,107.33 698.00,58.00" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="78.00,274.06 215.78,257.97 353.56,235.15 491.33,200.54 629.11,142.35 698.00,95.57" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Carnot cooling</text>
+<line x1="210" y1="24" x2="228" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="234" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ideal cycle cooling</text>
+<line x1="377" y1="24" x2="395" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="401" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Carnot heating</text>
+<line x1="509" y1="24" x2="527" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="533" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">ideal cycle heating</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">evaporating temperature (degC)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">COP</text>
+</svg>
