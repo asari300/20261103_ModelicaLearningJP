@@ -351,8 +351,8 @@ class StagingCarriedOver(unittest.TestCase):
 
     def test_table_header_says_the_flow_of_the_first_power_column(self):
         text = page('l2-3-affinity-power.md')
-        head = [l for l in text.splitlines() if l.startswith('| 静圧の割合 | 全速 2 台')][0]
-        self.assertIn('設計流量 24 L/s', head)
+        head = [l for l in text.splitlines() if l.startswith('| 静圧の割合 |')][0]
+        self.assertIn('設計流量 24 L/s での全速 2 台の動力', head)
 
 
 if __name__ == '__main__':
