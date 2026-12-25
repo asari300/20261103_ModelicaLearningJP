@@ -40,8 +40,8 @@ P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転
 P06,物理,配管網の流量配分・分岐・バランス・差圧制御,無,,,,管網;Hardy Cross;流量配分;バランシング;差圧,管網;Hardy Cross;流量配分,A04,無,L2-4
 P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,無,,,,等比率;弁権限;制御弁;電動弁;イコールパーセント,等比率;弁権限;制御弁,A04,無,L2-5
 P08,物理,管の摩擦と圧力損失（Reynolds・Darcy・Colebrook・Haaland）,有,説明・実行・演習（09 章）,book/chapters/09-fluid-media.md:15,Colebrook,,,-,有,
-P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発・過熱度・過冷却）,浅,構成図の部品名と過熱度の 1 語,book/chapters/15-vclib.md:79,膨張弁,過冷却;モリエ線図,過冷却;モリエ線図,A06,浅,L1-5;L2-8
-P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,浅,名前だけ、物性値は載せない方針,book/chapters/15-vclib.md:96,冷媒の物性値は載せない,R134a;R410A;R32;Refrigerants,R134a;R410A;R32,A06,浅,L3-4
+P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発・過熱度・過冷却）,有,説明・実行（hvac L1-5・L2-8。R134a の理想サイクルと損失）,book/deep-dive/hvac/l1-5-refrigeration-cycle.md:19,膨張弁,過冷却;モリエ線図,,A06,浅,L1-5;L2-8
+P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,有,説明・実行（hvac L3-4。R134a のみ）,book/deep-dive/hvac/l3-4-r134a-media.md:1,R134a,R134a;R410A;R32;Refrigerants,,A06,浅,L3-4
 P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,浅,名前だけ（体積効率は無い）,book/chapters/15-vclib.md:13,圧縮機,体積効率;圧縮機効率;容量制御;スクロール,体積効率;圧縮機効率;容量制御,A07,浅,L2-8;L2-9
 P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,浅,カルノー COP と固定 COP の比較だけ,book/chapters/15-vclib.md:6,固定 COP=3,APF;SCOP;霜取り;デフロスト;定格能力,APF;SCOP;霜取り,A07,浅,L2-9;L2-10
 P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,ライブラリのパッケージ名だけ,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,成層;氷蓄熱;貯湯,A08,浅,L2-11;L3-5

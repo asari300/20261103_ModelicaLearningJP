@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S223 熱流体・設備の物理 換気と多室 2 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S223 熱流体・設備の物理 換気と多室 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S223 · 2026-12-25 · hvac</span>
+  <h1>換気と多室の 2 ページ（L2-15・L2-16）</h1>
+  <p class="lead">換気は熱負荷と CO2 の両方を決め、多室は空気の向きで片方の室だけが変わる</p>
+  <div class="big">22 ℃・90 % の外気は、顕熱 <b>-161 W</b> でも全熱は <b>+282 W</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L2-15: 換気回数から G と顕熱・潜熱の負荷を作る、CO2 の収支、減衰法の誤差、べき乗則と煙突効果</li>
+    <li>L2-16: 2 室の RC の固有値、空気の流れの向き、CO2 の直列と交換、圧力と流量のネットワーク</li>
+    <li>確かめる問い 6 問、試験 1 本、出典 9 件（1015〜1023）、用語 9 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>減衰法で記録を長くする</td><td>N = 2・4 h で中央値 -40.7 %（外気は正しい）</td><td>雑音 20 ppm の合成記録 200 本</td></tr>
+    <tr><td>50 Pa から自然の換気量</td><td>指数 0.5 と 1 で 6.2 倍違う</td><td>ACH50 = 5、外気 0 ℃、室温 20 ℃</td></tr>
+    <tr><td>空気の向きを逆にする</td><td>時定数と暖房した室は同じ、もう一方は 6.614 K から 3.253 K</td><td>直列に通る配置</td></tr>
+    <tr><td>排気の位置</td><td>C1 / C2 が 1146 / 780 ppm から 780 / 420 ppm</td><td>1 室とみなすと 780 ppm のまま</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L2-15 の換気と CO2 から L2-16 の 2 室と圧力と流量のネットワークへの流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">L2-15 換気と CO2</text>
+    <line class="svg-line" x1="240" y1="95" x2="310" y2="95"/>
+    <rect class="svg-box-accent" x="310" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="102" text-anchor="middle">L2-16 2 室の RC</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">圧力と流量</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_vent tests.test_deep_dive_shape
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">36</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">出典（1015〜1023）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>建築基準法施行令の換気の規定の条文と、CO2 発生量の標準の値の出典</li>
+    <li>窓開けの自然換気、風と煙突効果の合成</li>
+    <li>Buildings の Airflow.Multizone を手元の omc で動かす突き合わせ（今回は未実行）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

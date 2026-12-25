@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S221 熱流体・設備の物理 冷凍サイクル 3 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S221 熱流体・設備の物理 冷凍サイクル 3 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S221 · 2026-12-25 · hvac</span>
+  <h1>冷凍サイクルの 3 ページ（L1-5・L2-8・L3-4）</h1>
+  <p class="lead">R134a の理想サイクル（蒸発 0 ℃・凝縮 40 ℃）は Carnot の 0.8 倍ほど。差の 99 % は膨張弁（4 条件）</p>
+  <div class="big">MSL の <b>isentropicEnthalpy</b> は、ある条件で COP を最大 <b>12.4 %</b> 高く出した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-5: 4 つの過程と p-h 線図、冷房と暖房の COP、Carnot との比較</li>
+    <li>L2-8: 圧縮機の効率・過熱度・過冷却が COP をどう変えるか</li>
+    <li>L3-4: MSL の R134a_ph の使い方、範囲の端、基準状態、isentropicEnthalpy のずれ</li>
+    <li>R134a の値は omc 1.28.0-dev.beta.2 で MSL 4.1.0 を呼んだ記録（1.27.2 では未実行）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>0 ℃・40 ℃の理想サイクル</td><td>冷房 COP 5.494、Carnot 6.829（比 0.805）</td><td>R134a、圧縮は等エントロピー</td></tr>
+    <tr><td>膨張弁を膨張機に替える</td><td>Carnot との差の 98.6〜99.3 % が埋まる</td><td>4 条件</td></tr>
+    <tr><td>蒸発器の中の過熱</td><td>COP は上がる（逆になる例は無し）</td><td>168 条件</td></tr>
+    <tr><td>MSL の isentropicEnthalpy</td><td>74 / 476 条件でエントロピーが最大 6.11 J/(kg K) ずれる</td><td>omc 1.28.0-dev.beta.2</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>3 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L1-5 のサイクルから L2-8 の損失、L3-4 の物性の関数への流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">L1-5 サイクル</text>
+    <line class="svg-line" x1="220" y1="95" x2="290" y2="95"/>
+    <rect class="svg-box-accent" x="290" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">L2-8 損失</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">L3-4 R134a_ph</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_refcycle tests.test_deep_dive_shape
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">9</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">出典（991〜996）</span></div>
+    <div class="kpi"><span class="n">476</span><span class="l">omc で動かした条件</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>omc 1.27.2 での再実行（今回は 1.28.0-dev.beta.2 だけ）</li>
+    <li>体積効率・容量制御（L2-9）、R134a 以外の冷媒</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
