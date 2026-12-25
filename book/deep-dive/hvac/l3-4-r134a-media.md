@@ -66,11 +66,11 @@ NIST の飽和表 [992] の 8 行（234〜374 K）の圧力を入れて、MSL �
 | temperature(setState_phX(p, h)) | p = 100 Pa, h = 400000 J/kg | 265.36 K |
 | specificEnthalpy(setState_pTX(p, T)) | p = 100000 Pa, T = 100 K | -27.0 kJ/kg |
 
-`h = 0` の液は、反復が温度を三重点の温度に 0.1 K を足した値に止める処理（[991] の 1978 行）に当たり、169.95 K になります。範囲の外であることを、MSL は教えてくれません。呼ぶ側で、`T` と `p` が上の範囲に入るか見張ってください。
+`h = 0` の液は、反復が温度を三重点の温度に 0.1 K を足した値に止める処理（[991] の 1978 行）に当たり、169.95 K になります。呼ぶ側で、`T` と `p` が上の範囲に入るか見張ってください。
 
 ## isentropicEnthalpy のずれ
 
-L1-5 の圧縮の出口を、MSL の `isentropicEnthalpy` で出すと、等エントロピーのはずの状態のエントロピーが元より 6.1 J/(kg K) 低く出ました。出口の状態の `specificEntropy` から、入口のエントロピーを引いた差で確かめています。
+L1-5 の圧縮の出口を、MSL の `isentropicEnthalpy` で出すと、等エントロピーのはずの状態のエントロピーが元より 6.1 J/(kg K) 低く出ました。差は返った `h2s` から作り直した状態（`pc`, `h2s`）で測りました。`setState_psX` が返す状態そのものは、差 -3.4〜-3.6 J/(kg K)、圧力は約 4 % 低めでした。
 
 | 蒸発 [℃] | 出口のエントロピーの差 [J/(kg K)] | h2s の差 [kJ/kg] | COP（MSL） | COP（二分法） | COP の誤差 [%] |
 | --- | --- | --- | --- | --- | --- |
@@ -82,13 +82,13 @@ L1-5 の圧縮の出口を、MSL の `isentropicEnthalpy` で出すと、等エ�
 | 7.5 | 0.00 | 0.00 | 7.197 | 7.197 | -0.0 |
 | 10 | 0.00 | 0.00 | 7.957 | 7.957 | -0.0 |
 
-凝縮 40 ℃の蒸発温度の掃引です。実行した 476 条件のうち 74 条件で、差が 0.5 J/(kg K) を超えました（最大 6.11）。そのとき `h2s` は最大 1.94 kJ/kg 低く、COP は最大 12.4 % 高く出ました。2.5 K 刻みの掃引では、-10〜5 ℃の点でずれ、-12.5 ℃と 7.5 ℃以上の点ではずれませんでした。帯の端は、この刻みより細かくは調べていません。
+表は凝縮 40 ℃の蒸発温度の掃引です。全体の 476 条件のうち 74 条件で、差が 0.5 J/(kg K) を超えました（最大 6.11）。そのとき `h2s` は最大 1.94 kJ/kg 低く、COP は最大 12.4 % 高く出ました（蒸発 10 ℃・凝縮 35 ℃・過熱度 5 K・`η` = 0.7。表では最大 9.5 %）。0.5 K 刻みで再実行すると、-11〜6 ℃の全点でずれ、-11.5 ℃と 6.5 ℃では出ません。蒸発 0 ℃では凝縮 38〜44 ℃（1 K 刻み）でずれました。
 
 ![MSL の isentropicEnthalpy と二分法の h2s の差。2.5 K 刻みの蒸発温度で -10〜5 ℃の点でだけ約 -1.9 kJ/kg](../../../data/hvac-refcycle/isentropic.svg)
 
-原因のうち、確かめられたことを書きます。`isentropicEnthalpy` は `specificEnthalpy_psX` を呼び、それは `setState_psX` を通ります（手元の MSL 4.1.0 の `Media/package.mo` 4561 行と 5646 行）。その中の反復 `dtofpsOnePhase` は収束の判定に `abs(ds/s) <= dels` と `abs(dp/p) <= delp` を使います（[991] の 2075 行）。呼ぶ側が渡す `dels = 0.1`、`delp = 0.01`（366〜368 行）は、判定の式では**相対**の許容です。ところが同じ関数の入力の説明は「絶対」の許容と書いています（2001〜2002 行）。エントロピーの 10 %、圧力の 1 % で止まれます。同じ反復を `dels = delp = 1e-9` で直接呼ぶと、エントロピーの差は 1e-12 J/(kg K) 以下になり、`h2s` は二分法の値と記録の桁（12 桁）で一致しました。許容を厳しくすると消えるので、許容の緩さがずれの原因です。どの条件でずれるかは切り分けていません。`setState_phX` の反復は絶対の許容（1964 行）で、`setState_pTX` も絶対（2543 行）なので、ここで使った範囲ではそちらは正確です。
+原因のうち、確かめられたことを書きます。`isentropicEnthalpy` は `specificEnthalpy_psX` を呼び、それは `setState_psX` を通ります（手元の MSL 4.1.0 の `Media/package.mo` 4561 行と 5646 行）。その中の反復 `dtofpsOnePhase` は収束の判定に `abs(ds/s) <= dels` と `abs(dp/p) <= delp` を使います（[991] の 2075 行）。呼ぶ側が渡す `dels = 0.1`、`delp = 0.01`（366〜368 行）は、判定の式では**相対**の許容です。ところが同じ関数の入力の説明は「絶対」の許容と書いています（2001〜2002 行）。エントロピーの 10 %、圧力の 1 % で止まれます（止まった後に更新が 1 回入ります）。同じ反復を `dels = delp = 1e-9` で直接呼ぶと、エントロピーの差は 1e-12 J/(kg K) 以下になり、`h2s` は二分法の値と記録の桁（12 桁）で一致しました。許容を厳しくすると消えるので、許容の緩さがずれの原因です。`setState_phX` の反復は絶対の許容（1964 行）で、`setState_pTX` も絶対（2543 行）なので、ここで使った範囲ではそちらは正確です。
 
-このページの数値は `isentropicEnthalpy` を使わず、`specificEntropy(setState_phX(pc, h))` が入口のエントロピーに等しくなる `h` を二分法で探した値です。MSL の別のバージョンや、1.27.2 の omc で同じずれが出るかは未実行です。
+このページの数値は `isentropicEnthalpy` を使わず、`specificEntropy(setState_phX(pc, h))` が入口のエントロピーに等しくなる `h` を二分法で探した値です。
 
 ## 基準状態
 
@@ -119,4 +119,4 @@ MSL の飽和液は 0 ℃で `h` = 200.00 kJ/kg、`s` = 1000.0 J/(kg K) でし�
 - [992] [NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: R134a の飽和表](https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C811972&Type=SatT&Digits=5&THigh=313.15&TLow=273.15&TInc=40&RefState=IIR&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm)（確認日 2026-12-25。温度・圧力・飽和液と蒸気のエンタルピーとエントロピーの 8 行を読んだ。温度の指定は効かず、圧力刻みの既定の表が返った。基準は表の値から 0 ℃の飽和液が約 200 kJ/kg と読めたが、表の本文に基準の記述は見つからなかった）。
 - [993] [CoolProp: High-Level API（Reference States の節）](http://www.coolprop.org/coolprop/HighLevelAPI.html)（確認日 2026-12-25。IIR・ASHRAE・NBP の基準状態の定義を読んだ）。
 - [996] [Tillner-Roth and Baehr (1994), J. Phys. Chem. Ref. Data 23, 657–729](https://doi.org/10.1063/1.555958)（確認日 2026-12-25。書誌と要旨を Crossref の記録で確かめた。170〜455 K、70 MPa までの基礎式。本文は未取得）。
-- 【未確認】MSL の基礎式と NIST の表が同じ式から作られたか。ASHRAE 基準の表との照合。MSL の別バージョン・omc 1.27.2 での `isentropicEnthalpy` のずれ。ずれる条件。
+- 【未確認】MSL の基礎式と NIST の表が同じ式から作られたか。ASHRAE 基準の表との照合。MSL の別バージョン・omc 1.27.2 での `isentropicEnthalpy` のずれ。ずれる帯が現れる理由。

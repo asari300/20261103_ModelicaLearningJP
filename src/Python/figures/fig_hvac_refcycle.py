@@ -142,9 +142,9 @@ def rows_l28(rows):
         sc_csv.append((d, c['x4'], b['q_e'] / 1000, b['cop_c'], b['cop_c'] / s0['cop_c'] - 1, b['cop_h'], b['cop_h'] / s0['cop_h'] - 1))
     # the search: every row with a superheat or subcooling against the row of the same Te, Tc, eta without it
     search = []
-    for label, g, key, extra in (('蒸発器の中の過熱（4 群の格子、η = 1.0 と 0.7）', 4, 'dTsh', {}),
-                                 ('蒸発器の中の過熱（6 群の広い範囲、η = 1.0）', 6, 'dTsh', {}), ('吸込配管で受けた過熱（4 群・6 群）', None, 'dTsh', {}),
-                                 ('過冷却（5 群の格子、η = 1.0 と 0.7）', 5, 'dTsc', {})):
+    for label, g, key, extra in (('蒸発器の中の過熱（5 × 5 の格子、η = 1.0 と 0.7）', 4, 'dTsh', {}),
+                                 ('蒸発器の中の過熱（広い範囲、η = 1.0）', 6, 'dTsh', {}), ('吸込配管で受けた過熱（格子と広い範囲）', None, 'dTsh', {}),
+                                 ('過冷却（5 × 5 の格子、η = 1.0 と 0.7）', 5, 'dTsc', {})):
         dc, dh, dv, n = [], [], [], 0
         pool = [r for r in rows if (r['g'] in (4, 6) if g is None else r['g'] == g) and all(abs(r[k] - v) < 1e-9 for k, v in extra.items())]
         for r in pool:
