@@ -14220,6 +14220,246 @@
       "evidence": "BEST は建築物全体のエネルギー消費量のシミュレーションツール。省エネ基準対応ツールは、建築物省エネ法で規定する計算条件等に準拠し、国土交通大臣が認める方法として 2020 年度に公開されたと書く。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1091,
+      "title": "Modelica Language Specification v3.6 `chapters/stream.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/stream.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v3.6 のファイルを取得（HTTP 200、20519 バイト）し、ゼロ流量の特異性と近似の要求、`positiveMax` の `eps := relativeTolerance*min(nominal(m_flow))` の該当の行を読んだ。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ゼロ流量で inStream は特異。ゼロ付近の近似が必須。参考の近似の eps を nominal から作る例（非規範）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1092,
+      "title": "Modelica Language Specification v3.6 `chapters/classes.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaSpecification/v3.6/chapters/classes.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v3.6 のファイルを取得（HTTP 200）し、`nominal` 属性の記述（Real の属性の表の注と「Attributes start, fixed, nominal, and unbounded」の節）を読んだ。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "nominal は scaling と相対の許容誤差の基準。既定値は無く、a = b の式でもう片方へ伝わる。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1093,
+      "title": "Buildings v12.1.2 `Fluid/FixedResistances/PressureDrop.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/FixedResistances/PressureDrop.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、9798 バイト）し、全体を読み、手元の Buildings 12.1.2 と差が無いことを確かめた（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "k は m_flow_nominal/sqrt(dp_nominal)。deltaM の既定は 0.3。m_flow_turbulent = deltaM * m_flow_nominal_pos。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1094,
+      "title": "Buildings v12.1.2 `Fluid/BaseClasses/PartialResistance.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/PartialResistance.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、9051 バイト）し、全体を読み、手元の Buildings 12.1.2 と差が無いことを確かめた（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "dp と m_flow の nominal は公称値から。m_flow_small は final で 1e-4 * abs(m_flow_nominal)。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1095,
+      "title": "Buildings v12.1.2 `Fluid/BaseClasses/FlowModels/basicFlowFunction_dp.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/FlowModels/basicFlowFunction_dp.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、5107 バイト）し、全体を読み、手元の Buildings 12.1.2 と差が無いことを確かめた（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "領域の外は平方根、中は C2 の多項式。smooth(2)。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1096,
+      "title": "Buildings v12.1.2 `Fluid/BaseClasses/FlowModels/basicFlowFunction_m_flow.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/BaseClasses/FlowModels/basicFlowFunction_m_flow.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、4682 バイト）し、全体を読み、手元の Buildings 12.1.2 と差が無いことを確かめた（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "流量から差圧の逆関数。basicFlowFunction_dp の逆と注釈される。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1097,
+      "title": "Buildings v12.1.2 `Fluid/Interfaces/StaticTwoPortConservationEquation.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Interfaces/StaticTwoPortConservationEquation.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、25862 バイト）し、`assert` の行と `regStep` の行を読み、手元の 12.1.2 と差が無いことを確かめた。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "dTMax の検査の分母に m_flow_small/1e3 の下限。出口の量の regStep の x_small = m_flow_small/1e3。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1098,
+      "title": "Buildings v12.1.2 `Fluid/MixingVolumes/BaseClasses/PartialMixingVolume.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/MixingVolumes/BaseClasses/PartialMixingVolume.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v12.1.2 のファイルを取得（HTTP 200、25331 バイト）し、`assert` の行（140 行目付近）と `regStep` の行を読み、手元の 12.1.2 と差が無いことを確かめた。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "逆流を許さない体積は、m_flow が -m_flow_small を下回ると assert する。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1099,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Utilities.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Utilities.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v4.1.0 のファイルを取得（HTTP 200、34677 バイト）し、`regRoot`・`regSquare`・`regRoot2`・`regSquare2`・`regStep` の関数と注釈を読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "regRoot の注釈は x=0.01 で 16 % のずれ。regRoot2/regSquare2 は 2 つの 3 次式で、2 つの向きの密度を区別。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1100,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/System.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/System.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v4.1.0 のファイルを取得（HTTP 200、6449 バイト）し、全体を読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "system の m_flow_small と dp_small は絶対値。use_eps_Re の既定は false。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1101,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Fittings.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Fittings.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v4.1.0 のファイルを取得（HTTP 200、127806 バイト）し、`SimpleGenericOrifice` のパラメーターと流量の式を読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "SimpleGenericOrifice は regRoot2（差圧から）・regSquare2（流量から）を homotopy で使う。dp_small は use_eps_Re で切り替わる。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1102,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Interfaces.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Interfaces.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v4.1.0 のファイルを取得（HTTP 200、47062 バイト）し、`m_flow` の `min` と `assert` の行を読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた。全体は読んでいない（S232）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "逆流を許さないと m_flow の min は 0。m_flow が -m_flow_small を下回ると assert。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [

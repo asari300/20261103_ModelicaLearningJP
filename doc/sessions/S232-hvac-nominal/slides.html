@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S232 熱流体・設備の物理 公称値とゼロ流量 2 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S232 熱流体・設備の物理 公称値とゼロ流量 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S232 · 2026-12-25 · hvac</span>
+  <h1>公称値とゼロ流量の 2 ページ（L2-6・L2-7）</h1>
+  <p class="lead">m_flow_nominal・属性 nominal・MSL の小さい流量の違いと、流量ゼロ付近の正則化</p>
+  <div class="big">属性 <b>nominal</b> を 1e3 にすると、最大誤差は最終流量の <b>89 %</b> に達した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L2-6: 3 種類の公称値、同じ k を別の組で書いたときの正則化の幅、nominal と許容誤差、実際の流量が離れたとき</li>
+    <li>L2-7: ゼロ流量でのニュートン法、正則化の形、inStream の混合、流量が 0 を通る実行、allowFlowReversal = false</li>
+    <li>確かめる問い 6 問、試験 1 本（28 件）、出典 [1091]〜[1102]、用語 2 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>同じ k を別の組で書くと</td><td>100 Pa の流量が 0.0466・0.00469・0.1 kg/s</td><td>deltaM 0.3、k = 0.01</td></tr>
+    <tr><td>逆流を許さない抵抗は止まるか</td><td>抵抗だけは警告 1 回で走り、80 °C を読んだ（許すと 20 °C）</td><td>omc 1.28.0-dev.beta.2</td></tr>
+    <tr><td>幅を狭くすれば収束するか</td><td>deltaM 0.01 は 4 つの初期値のどれも収束しない</td><td>節点 1 つ、k = 0.01</td></tr>
+    <tr><td>Buildings の 2 つの多項式は逆関数か</td><td>領域の中では厳密でなく、100 Pa の流量が 0.0466 と 0.0783 kg/s</td><td>deltaM 0.3</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L2-6 の公称値から L2-7 のゼロ流量の正則化への流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">L2-6 公称値</text>
+    <line class="svg-line" x1="240" y1="95" x2="310" y2="95"/>
+    <rect class="svg-box-accent" x="310" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="102" text-anchor="middle">L2-7 正則化の幅</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">逆流と警告</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_nominal.py
+.venv/bin/python tests/test_hvac_nominal.py
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">28</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">出典（1091〜1102）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>1.27.2 での再現（手元は 1.28.0-dev.beta.2 だけ）</li>
+    <li>cvode の許容誤差の式と、inverse 注釈の使われ方は読んでいない</li>
+    <li>AixLib の流体部品は扱っていない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

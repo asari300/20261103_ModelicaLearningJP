@@ -1,0 +1,5 @@
+label,rc,rows,last_time,m_min,T_at_m_min,T_end,terminated_by_assertion,first_message
+bare_rev,0,502,60,-0.447213595,293.15,353.15,0,
+bare_norev,0,502,60,-0.447213595,353.15,353.15,0,"t=15.120000: ((res.m_flow >= 0.0 and res.m_flow <= 1e5), res.m_flow=-0.01177698865873502) --> ""Variable violating min/max constraint: 0.0 <= res.m_flow <= 1e5, has value: -0.011777"""
+vol_bld_norev,255,126,15,-4.98718602e-14,331.567287,331.567287,1,"t=15.000000: ((res2.m_flow >= 0.0 and res2.m_flow <= 1e5), res2.m_flow=-4.987186022916559e-14) --> ""Variable violating min/max constraint: 0.0 <= res2.m_flow <= 1e5, has value: -4.98719e-14"""
+vol_msl_norev,255,126,15,0,331.67744,331.67744,1,"t=15.120000: ((orifice1.m_flow > (-orifice2.m_flow_small)), orifice1.m_flow=-0.05013190577537824, orifice2.m_flow_small=0.01) --> ""Reversing flow occurs even though allowFlowReversal is false"""
