@@ -292,7 +292,7 @@ class Provenance(unittest.TestCase):
 
     def test_the_page_says_1_27_2_was_not_run(self):
         text = page()
-        self.assertIn('CI の 1.27.2 では、main に入ったあとの run で確かめます', text)
+        self.assertIn('CI の 1.27.2 では main に入ったあとの run で確かめます', text)
         self.assertIn('1.27.2 の文面は【未確認】', text)
         self.assertIn('1.28.0-dev.beta.2', text)
         self.assertNotIn('1.27.2 で実行した', text)

@@ -16,7 +16,7 @@
 
 ## for 方程式は添字ごとに式を 1 本増やす
 
-`for` 方程式は、範囲の値ごとに 1 本のスカラー方程式に展開されます。範囲は parameter の式でなければならず、ループの変数に代入はできません [1155]。`algorithm` の `for` 文は範囲に parameter の制限がなく、代入を順に実行します [1157]。
+`for` 方程式は範囲の値ごとに 1 本のスカラー方程式に展開されます。範囲は parameter の式でなければならず、ループの変数に代入はできません [1155]。`algorithm` の `for` 文は範囲に parameter の制限がなく、代入を順に実行します [1157]。
 
 `ArrayOps` は、同じ積 `w[i]*v[i]` を 2 通りに書きます。`equation` の `for` で `z[i]` を、`algorithm` の `for` で `y[i]` と累計 `dotLoop` を求め、`dotSum = sum(z)` と比べます。N = 5 では `dotLoop` と `dotSum` はどちらも 7.5 でした。checkModel が数えた式は 12 本です。`equation` 側の 6 本（`z` の 5 本と `dotSum`）を引くと、`algorithm` の節は、代入する `y` の 5 個と `dotLoop` で 6 本分と読めます。この読みは数の突き合わせで、仕様の節は読んでいません。
 
@@ -32,7 +32,7 @@ end for;
 C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 ```
 
-端のセルは面までの距離が半分なので、コンダクタンスは `2*G` です。これが `WallDirect` で、端のセルを `for` の外に 2 本、内側を `for` で N - 2 本書きます。式は N 本、変数 `T[i]` は N 個です。もう 1 つの `WallFaceFlux` は、面を通る熱流 `q[1..N+1]` も未知数にします（`q[1]`・`q[N+1]` は面の式、`for i in 2:N` が内側の面、`for i in 1:N` がセルの収支）。式は 2N + 1 本、変数も 2N + 1 個です。手元の omc（1.28.0-dev.beta.2）の checkModel が数えた式の数は、どの N でも予想と一致しました。
+端のセルは面までの距離が半分なので、コンダクタンスは `2*G` です。これが `WallDirect` で、端のセルを `for` の外に 2 本、内側を `for` で N - 2 本書きます。式は N 本、変数 `T[i]` は N 個です。もう 1 つの `WallFaceFlux` は面を通る熱流 `q[1..N+1]` も未知数にします（`q[1]`・`q[N+1]` は面の式、`for i in 2:N` が内側の面、`for i in 1:N` がセルの収支）。式は 2N + 1 本、変数も 2N + 1 個です。手元の omc（1.28.0-dev.beta.2）の checkModel が数えた式の数は、どの N でも予想と一致しました。
 
 | N | WallDirect の式・変数 | WallFaceFlux の式・変数 |
 | --- | --- | --- |
@@ -46,9 +46,9 @@ C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 
 ## 厳密に決まる量と比べる
 
-実験の注釈は `StopTime = 7200`、`Tolerance = 1e-10`、`Interval = 60` で、実行の method は `dassl` を明示しました。手元の版は、method を渡さないと `cvode` を選びます（実行のログ）。1.27.2 の既定は `dassl` で、これは別の記録（ソルバーの L3-1）によります。
+実験の注釈は `StopTime = 7200`、`Tolerance = 1e-10`、`Interval = 60` で、実行の method は `dassl` を明示しました。手元の版は method を渡さないと `cvode` を選びます（実行のログ）。1.27.2 の既定は `dassl` で、これは別の記録（ソルバーの L3-1）によります。
 
-比べる相手は 3 つあります。(1) 定常の直線。`initial equation` の `for` で `der(T[i]) = 0` と置くと、初期値が定常解になります。N = 32 でも直線との最大誤差は 2.5e-14 K でした。(2) N 個の式（常微分方程式）の厳密解。セル中心の式の固有ベクトルは `sin(nπx/L)` で、固有値は `-(4α/Δx²) sin²(nπ/(2N))` と書けるので、omc との最大差が測れます。最大差は 8.2e-11〜8.1e-10 K で、ソルバーの誤差です。(3) 熱伝導方程式の連続の解析解（フーリエ級数）。これとの最大誤差が、セルに分けたことによる空間の誤差です。3600 s から 7200 s までの全部の行・全部のセルで測りました。
+比べる相手は 3 つあります。(1) 定常の直線。`initial equation` の `for` で `der(T[i]) = 0` と置くと、初期値が定常解になります。N = 32 でも直線との最大誤差は 2.5e-14 K でした。(2) N 個の式（常微分方程式）の厳密解。セル中心の式の固有ベクトルは `sin(nπx/L)` で、固有値は `-(4α/Δx²) sin²(nπ/(2N))` と書けるので、omc との最大差が測れます。最大差は 8.2e-11〜8.1e-10 K で、ソルバーの誤差です。(3) 熱伝導方程式の連続の解析解（フーリエ級数）。これとの最大誤差がセルに分けたことによる空間の誤差です。3600 s から 7200 s までの全部の行・全部のセルで測りました。
 
 | N | 連続の解析解との最大誤差（K） | N を 2 倍にした次数 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 | 16 | 1.91e-3 | 2.03 |
 | 32 | 4.74e-4 | 2.01 |
 
-N を 2 倍にすると誤差は約 1/4 になり、次数は 2 に近い値でした。ソルバーの差は、どの N でも空間の誤差より 5 桁以上小さい値です。2 通りの書き方（N = 8）の結果の最大差は 2.4e-15 K で、式の数が違っても同じ壁を表しています。
+N を 2 倍にすると誤差は約 1/4 になり、次数は 2 に近い値でした。ソルバーの差はどの N でも空間の誤差より 5 桁以上小さい値です。2 通りの書き方（N = 8）の結果の最大差は 2.4e-15 K で、式の数が違っても同じ壁を表しています。
 
 ![セル数 N に対する最大誤差。傾き -2 の点線に沿って下がる](../../../data/language-arrays-fig/l11_error.svg)
 
@@ -82,7 +82,7 @@ N を 2 倍にすると誤差は約 1/4 になり、次数は 2 に近い値で�
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallDirect.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/errors.csv)（`provenance.json` に版と実行の条件）です。omc は 1.28.0-dev.beta.2（手元）で実行しました。**CI の 1.27.2 では、main に入ったあとの run で確かめます。** CI は、ノート `src/marimo/dd_language_arrays.py` の omc のセルを、記録でなく、厳密に決まる量（式と変数の数、定常の直線、N 個の式の厳密解との差）と照合します。許容は `Tolerance` の 1000 倍（1e-7 K）です。
+モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallDirect.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/errors.csv)（`provenance.json` に版と実行の条件）です。omc は 1.28.0-dev.beta.2（手元）で実行しました。**CI の 1.27.2 では main に入ったあとの run で確かめます。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルを、記録でなく、厳密に決まる量（式と変数の数、定常の直線、N 個の式の厳密解との差）と照合します。許容は `Tolerance` の 1000 倍（1e-7 K）です。
 
 ```bash
 python3 src/Modelica/language-experiments/arrays/refresh_language_arrays.py
