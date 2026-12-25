@@ -13310,6 +13310,246 @@
       "evidence": "3 室のモデルに CO2 の発生源を足し、室間の輸送を見る例。",
       "read_level": "body",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1003,
+      "title": "Position of the Sun（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Position_of_the_Sun",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、Approximate position の節（Almanac の近似式、赤緯の 2 つの近似式、精度の記述）を読んだ（S222）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Almanac の低精度の式（黄経・赤経・赤緯。1950〜2050 年で約 0.01°）。赤緯の近似 `-23.44° cos(360/365 (N+10))` と、離心率の項を足した式（誤差の記述つき）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1004,
+      "title": "Equation of time（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Equation_of_time",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、均時差の符号の約束と 2 つの近似式（2 つの正弦の和、代替の計算）の節を読んだ。代替の計算の式は、生の HTML で分数の向きを確かめた（S222）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "均時差は見かけの太陽時から平均太陽時を引いた差で、日時計が進んでいるとき正。2 つの正弦の和の近似式と、arctan を使う代替の計算。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1005,
+      "title": "U.S. Naval Observatory: Data Services API（掘り下げ hvac）",
+      "url": "https://aa.usno.navy.mil/data/api",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で説明のページを取得し、天文航法データ（celnav）の項目の説明（赤緯、GHA、計算した地心の高度、方位、時刻は UT1）を読んだ。同じサービスの celnav から 20 点の値を、各 1 回ずつ取得した（S222、2026-12-25）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "返り値の項目と、屈折・視差・半径は別に与えるという記述。方位の基準の記述は読み取れず、値の一致で北から時計回りと決めた。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1006,
+      "title": "Solar gain（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Solar_gain",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、窓の日射取得の節を読んだ（S222）。二次資料。Solar heat gain coefficient の転送先。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`SHGC = T + N A`。垂直入射の SHGC は 30° までは多くの場合に良い推定。g 値と実質同じ。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1007,
+      "title": "Fresnel equations（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Fresnel_equations",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、s 偏光・p 偏光の反射率、非偏光の平均、垂直入射の反射率の節を読んだ（S222）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "非偏光の反射率は s 偏光と p 偏光の平均。垂直入射の反射率 `((n1-n2)/(n1+n2))²`。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1008,
+      "title": "pvlib python: pvlib.iam.physical（掘り下げ hvac）",
+      "url": "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.iam.physical.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でドキュメントのページを取得し、本文を読んだ（S222）。引用元の論文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "反射・吸収・透過の物理モデル。屈折率 n=1.526 と消散係数 K=4 /m（water white）の既定値、厚さ L=0.002 m。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1009,
+      "title": "pvlib python: pvlib.iam.ashrae（掘り下げ hvac）",
+      "url": "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.iam.ashrae.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でドキュメントのページを取得し、本文を読んだ（S222）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`IAM = 1 - b (sec(aoi) - 1)`、b の典型値 0.05。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1010,
+      "title": "pvlib python: pvlib.irradiance.isotropic（掘り下げ hvac）",
+      "url": "https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.isotropic.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でドキュメントのページを取得し、本文を読んだ（S222）。地面反射の式は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "等方モデル。空を一様な光源とみなした傾斜面の天空日射 `DHI (1 + cos β)/2`。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1011,
+      "title": "EnergyPlus Weather File (EPW) Data Dictionary（EnergyPlus 24.2）（掘り下げ hvac）",
+      "url": "https://bigladdersoftware.com/epx/docs/24-2/auxiliary-programs/energyplus-weather-file-epw-data-dictionary.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、ヘッダの 8 行、データの 35 項目の並び・単位・欠測の値、時刻の約束を読んだ。後半の項目の説明は拾い読み（S222）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1 行 35 項目、時は 1〜24（1 時は 00:01〜01:00）、気温はその時刻の値、日射は直前の分数の積算（Wh/m²）、欠測の値（99.9、999、999999、9999 など）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1012,
+      "title": "気象庁: 日射・赤外放射（データの形式）（掘り下げ hvac）",
+      "url": "https://www.data.jma.go.jp/env/radiation/format_rad.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でページを取得し、本文を読んだ（S222）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "観測時刻は日本標準時の 24 時制。時別値は正時までの 1 時間で積算した量、単位は MJ/m²。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1013,
+      "title": "科研費の研究成果報告（課題番号 10450215、1999 年度）: 建築環境評価のための拡張 AMeDAS 気象データの開発（掘り下げ hvac）",
+      "url": "https://kaken.nii.ac.jp/ja/report/KAKENHI-PROJECT-10450215/104502151999jisseki",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で研究成果報告の要旨のページを取得し、要旨だけを読んだ（S222）。データそのものと形式の細部は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "拡張アメダスの作り方の概要、8 要素、標準年気象データ（842 地点）、日本建築学会を通じた CD-ROM の公開。時刻の約束・単位・欠測の符号は要旨から分からない。",
+      "read_level": "summary",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1014,
+      "title": "Typical meteorological year（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Typical_meteorological_year",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、本文を読んだ（S222）。二次資料。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "TMY は少なくとも 12 年のデータバンクから選んだ 1 年分の時別値。TMY・TMY2・TMY3（1020 地点）の版。典型を表すので、最悪の条件の設計には向かない。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
