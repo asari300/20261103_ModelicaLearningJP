@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Heat duty of a coil against the water flow</title>
+<desc>Heat duty as a percentage of the design value against the water flow fraction, for UA constant and UA following the flow (Buildings 12.1.2 exponents); air 0.8 kg/s.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="297.62" x2="698" y2="297.62" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="301.62" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="78" y1="241.24" x2="698" y2="241.24" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="245.24" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="184.86" x2="698" y2="184.86" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="188.86" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="78" y1="128.48" x2="698" y2="128.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="132.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">80</text>
+<line x1="78" y1="72.10" x2="698" y2="72.10" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="76.10" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">100</text>
+<line x1="156.16" y1="354" x2="156.16" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="156.16" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="421.12" y1="354" x2="421.12" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="421.12" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="553.60" y1="354" x2="553.60" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="553.60" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,325.81 123.04,311.71 156.16,297.62 189.28,283.52 222.40,269.43 255.52,255.33 288.64,241.24 321.76,227.14 354.88,213.05 388.00,198.95 421.12,184.86 454.24,170.76 487.36,156.67 520.48,142.57 553.60,128.48 586.72,114.38 619.84,100.29 652.96,86.19 686.08,72.10" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,292.91 123.04,262.72 156.16,234.14 189.28,208.53 222.40,186.45 255.52,167.78 288.64,152.09 321.76,138.88 354.88,127.71 388.00,118.19 421.12,110.02 454.24,102.96 487.36,96.80 520.48,91.40 553.60,86.62 586.72,82.38 619.84,78.59 652.96,75.18 686.08,72.10" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,297.26 123.04,272.20 156.16,249.37 189.28,228.67 222.40,209.94 255.52,193.02 288.64,177.72 321.76,163.87 354.88,151.32 388.00,139.91 421.12,129.53 454.24,120.06 487.36,111.39 520.48,103.45 553.60,96.14 586.72,89.41 619.84,83.19 652.96,77.44 686.08,72.10" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#8a5a44" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">proportional to flow</text>
+<line x1="252" y1="24" x2="270" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="276" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">UA constant</text>
+<line x1="363" y1="24" x2="381" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="387" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">UA follows flow</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">water flow / design flow</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">heat duty / design duty (%)</text>
+</svg>
