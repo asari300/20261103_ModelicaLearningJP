@@ -98,7 +98,7 @@ MSL の飽和液は 0 ℃で `h` = 200.00 kJ/kg、`s` = 1000.0 J/(kg K) でし�
 
 ## 実行の区分
 
-関数の実行は omc v1.28.0-dev.beta.2（手元）で、模型 `RefCycleProbe`（`src/Modelica/hvac-experiments/refcycle/`）をコンパイルして行いました（1.27.2 では未実行）。omc のスクリプトから関数を直接呼ぶと、気相の `setState_pTX(1e5, 300 K)` が `exponent must be an Integer when the base is negative` で止まりました。同じ呼び出しはコンパイルした模型の中では通ります。関数の確かめは小さな模型に包んで行ってください。
+関数の実行は omc 1.28.0-dev.beta.2（手元）で、模型 `RefCycleProbe`（`src/Modelica/hvac-experiments/refcycle/`）をコンパイルして行いました（1.27.2 では未実行）。omc のスクリプトから関数を直接呼ぶと、気相の `setState_pTX(1e5, 300 K)` が `exponent must be an Integer when the base is negative` で止まりました。同じ呼び出しはコンパイルした模型の中では通ります。関数の確かめは小さな模型に包んで行ってください。
 
 ## よくある誤り
 
@@ -114,7 +114,7 @@ MSL の飽和液は 0 ℃で `h` = 200.00 kJ/kg、`s` = 1000.0 J/(kg K) でし�
 
 ## 出典
 
-- 確認日: 2026-12-25。omc v1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
+- 確認日: 2026-12-25。omc 1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。範囲・関数・反復の収束判定・`phaseBoundaryAssert`・`ReferenceStates`。本文を取得し、手元の MSL 4.1.0 と同じファイルであることを確かめた）。
 - [992] [NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: R134a の飽和表](https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C811972&Type=SatT&Digits=5&THigh=313.15&TLow=273.15&TInc=40&RefState=IIR&TUnit=K&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm)（確認日 2026-12-25。温度・圧力・飽和液と蒸気のエンタルピーとエントロピーの 8 行を読んだ。温度の指定は効かず、圧力刻みの既定の表が返った。基準は表の値から 0 ℃の飽和液が約 200 kJ/kg と読めたが、表の本文に基準の記述は見つからなかった）。
 - [993] [CoolProp: High-Level API（Reference States の節）](http://www.coolprop.org/coolprop/HighLevelAPI.html)（確認日 2026-12-25。IIR・ASHRAE・NBP の基準状態の定義を読んだ）。

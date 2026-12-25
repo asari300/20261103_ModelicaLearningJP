@@ -34,18 +34,18 @@ L32,言語,初期化（start・fixed・initial equation・整合初期値）,有
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,
 P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
 P02,物理,顕熱と潜熱・除湿・加湿・結露,有,説明・実行（hvac L1-2）,book/deep-dive/hvac/l1-2-air-processes.md:15,潜熱,潜熱;除湿;加湿;結露,,A01,浅,L1-2
-P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,有,説明・実行（hvac L1-3 ほか）,book/deep-dive/hvac/l1-3-heat-exchanger.md:1,対数平均温度差,LMTD;対数平均温度差;有効度;heat exchanger,,A02,浅,L1-3;L2-2
-P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,有,説明・実行（hvac L3-7）。実行したのは出口温度を指定する顕熱だけの理想のコイルと 2 枝の VAV で、水コイルの伝熱・再熱・外気導入・全熱交換・制御は載せていない。`VAVReheat` は checkModel だけ,book/deep-dive/hvac/l3-7-ahu-vav-assembly.md:12,VAV,AHU;全熱交換;外気導入;VAV,,A15,浅,L3-7
+P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,有,説明・実行（hvac L1-3 ほか）,book/deep-dive/hvac/l1-3-heat-exchanger.md:21,対数平均温度差,LMTD;対数平均温度差;有効度;heat exchanger,,A02,浅,L1-3;L2-2
+P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,有,説明・実行（hvac L3-7）。実行したのは出口温度を指定する顕熱だけの理想のコイルと 2 枝の VAV で、水コイルの伝熱・再熱・外気導入・全熱交換・制御は載せていない。`VAVReheat` は checkModel だけ,book/deep-dive/hvac/l3-7-ahu-vav-assembly.md:14,VAV,AHU;全熱交換;外気導入;VAV,,A15,浅,L3-7
 P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,有,説明・実行（hvac L1-4・L2-3・L3-2。合成の曲線）,book/deep-dive/hvac/l1-4-pump-fan-curve.md:30,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,,A03,浅,L1-4;L2-3;L3-2
 P06,物理,配管網の流量配分・分岐・バランス・差圧制御,有,説明と実行（hvac L2-4。バランシング弁は扱わず、差圧一定の制御は入口だけ）,book/deep-dive/hvac/l2-4-pipe-network.md:38,Hardy Cross,管網;Hardy Cross;流量配分;バランシング;差圧,管網;Hardy Cross;流量配分,A04,無,L2-4
-P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,有,説明と実行（hvac L2-5。ダンパは 1 文だけ）,book/deep-dive/hvac/l2-5-control-valve.md:16,弁権限,等比率;弁権限;制御弁;電動弁;イコールパーセント,等比率;弁権限;制御弁,A04,無,L2-5
+P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,有,説明と実行（hvac L2-5。ダンパは 1 文だけ）,book/deep-dive/hvac/l2-5-control-valve.md:20,弁権限,等比率;弁権限;制御弁;電動弁;イコールパーセント,等比率;弁権限;制御弁,A04,無,L2-5
 P08,物理,管の摩擦と圧力損失（Reynolds・Darcy・Colebrook・Haaland）,有,説明・実行・演習（09 章）,book/chapters/09-fluid-media.md:15,Colebrook,,,-,有,
 P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発・過熱度・過冷却）,有,説明・実行（hvac L1-5・L2-8。R134a の理想サイクルと損失）,book/deep-dive/hvac/l1-5-refrigeration-cycle.md:19,膨張弁,過冷却;モリエ線図,,A06,浅,L1-5;L2-8
 P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,有,説明・実行（hvac L3-4。R134a のみ）,book/deep-dive/hvac/l3-4-r134a-media.md:1,R134a,R134a;R410A;R32;Refrigerants,,A06,浅,L3-4
 P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,有,説明・実行（hvac L2-8・L2-9。効率・隙間容積の体積効率・インバータと発停）,book/deep-dive/hvac/l2-9-heat-pump-part-load.md:17,体積効率,体積効率;圧縮機効率;容量制御;スクロール,,A07,浅,L2-8;L2-9
 P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,有,説明・実行（hvac L2-9・L2-10。R134a のサイクルの外気温依存・部分負荷・合成の気候での季節の COP・霜取りの損失の感度。APF・SCOP は定義の考え方だけ）,book/deep-dive/hvac/l2-10-seasonal-performance.md:50,霜取り,APF;SCOP;霜取り;デフロスト;定格能力,,A07,浅,L2-9;L2-10
 P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,有,成層の層モデルと Buildings・AixLib の部品は説明・実行（hvac L2-11・L3-5）。氷蓄熱は Buildings の氷蓄熱槽を説明・実行（hvac L3-9。SOC と熱流量の曲線、Python との照合）。PCM は材料の記録とモデルを読んだだけで実行は未。潜熱蓄熱・貯湯は扱わない,book/deep-dive/hvac/l3-9-chiller-cooling-tower.md:90,氷蓄熱,成層;氷蓄熱;貯湯;蓄冷;PCM,氷蓄熱;貯湯,A08,浅,L2-11;L3-5;L3-9
-P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,有,説明（hvac L1-8）・実行（hvac L3-6）。実行は TMY3 の `.mos` を読む ReaderTMY3 だけで、EPW の変換・拡張アメダス・標準年の作り方は説明（L1-8）に限る,book/deep-dive/hvac/l3-6-weather-reader.md:12,ReaderTMY3,気象データ;TMY;EPW;アメダス;標準年;WeatherData,,A12,浅,L1-8;L3-6
+P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,有,説明（hvac L1-8）・実行（hvac L3-6）。実行は TMY3 の `.mos` を読む ReaderTMY3 だけで、EPW の変換・拡張アメダス・標準年の作り方は説明（L1-8）に限る,book/deep-dive/hvac/l3-6-weather-reader.md:14,ReaderTMY3,気象データ;TMY;EPW;アメダス;標準年;WeatherData,,A12,浅,L1-8;L3-6
 P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,有,説明・実行（hvac L1-7・L2-14。合成の晴天）,book/deep-dive/hvac/l2-14-window-solar-gain.md:13,SHGC,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,,A10,浅,L1-7;L2-14
 P16,物理,壁体の熱貫流・多層壁・非定常熱伝導・熱橋,有,説明・実行（hvac L1-6・L2-12）。熱橋は説明だけで計算しない（L1-6）,book/deep-dive/hvac/l1-6-wall-heat-transmission.md:82,熱橋,熱貫流;多層壁;熱橋;U値;応答係数,,A09,浅,L1-6;L2-12;L3-12
 P17,物理,対流・放射の熱伝達（熱伝達率・Nusselt・長波放射・形態係数）,有,説明・実行（hvac L2-13・L2-18）。形態係数は小さな球と長方形の窓だけ（L2-18）。Nusselt 数の相関式は載せていない（L2-13）,book/deep-dive/hvac/l2-13-convection-radiation.md:41,形態係数,対流熱伝達;放射熱伝達;ヌセルト;Nusselt;長波放射;形態係数,,A09,無,L2-13;L2-18
@@ -60,7 +60,7 @@ P25,物理,太陽光発電・蓄電池・電力系統（Buildings.Electrical）,
 P26,物理,水・空気の物性の温度依存・自然対流・熱膨張,有,説明と実行（hvac L3-3。水の密度と熱膨張、自然循環の駆動圧。空気は扱わない）,book/deep-dive/hvac/l3-3-network-pressure.md:32,熱膨張,熱膨張;自然循環;密度の温度;粘度,熱膨張;自然循環;密度の温度,A04,浅,L3-3
 P27,物理,圧力の基準・膨張タンク・閉鎖系の圧力の決まり方,有,説明と実行（hvac L3-3）,book/deep-dive/hvac/l3-3-network-pressure.md:32,膨張タンク,膨張タンク;ExpansionVessel;開放系;閉鎖系;基準圧,膨張タンク;ExpansionVessel;開放系,A04,無,L3-3
 P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,有,説明・実行（hvac L2-3・L2-10。ポンプ動力と、ヒートポンプの暖房期の電力量の積算）,book/deep-dive/hvac/l2-10-seasonal-performance.md:26,電力量,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,,A03,浅,L2-3;L2-10
-P29,物理,ダクト・風量・静圧（空気側の配管網）,有,説明・実行（hvac L3-7）。1 つの系統の数値で、ダクトの設計手順・寸法決め・全圧は載せていない,book/deep-dive/hvac/l3-7-ahu-vav-assembly.md:12,ダクト,ダクト;風量;静圧;全圧;送風機,,A03,無,L1-4;L2-3;L2-4;L3-7
+P29,物理,ダクト・風量・静圧（空気側の配管網）,有,説明・実行（hvac L3-7）。1 つの系統の数値で、ダクトの設計手順・寸法決め・全圧は載せていない,book/deep-dive/hvac/l3-7-ahu-vav-assembly.md:14,ダクト,ダクト;風量;静圧;全圧;送風機,,A03,無,L1-4;L2-3;L2-4;L3-7
 P30,物理,RC 回路・ばね質点・集中熱容量（一室の熱）,有,説明・実行・演習（08・10 章）,book/chapters/10-building-thermal.md:6,時定数,,,-,有,
 P31,物理,蒸気サイクル（ランキン）の収支,有,説明・実行・演習（14 章）,book/chapters/14-clara.md:28,w_t,,,-,有,
 P32,物理,ヒートポンプの COP（カルノー・固定・システム COP）,有,説明・実行・演習（15 章）,book/chapters/15-vclib.md:6,カルノー,,,-,有,

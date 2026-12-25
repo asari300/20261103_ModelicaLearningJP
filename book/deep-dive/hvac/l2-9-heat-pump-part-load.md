@@ -125,7 +125,7 @@
 
 ## 出典
 
-- 確認日: 2026-12-25。R134a の値は手元の omc v1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。
+- 確認日: 2026-12-25。R134a の値は手元の omc 1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。冷媒の物性の出どころ。L2-8 で本文を取得済み）。
 - [1027] [EnergyPlus Engineering Reference（`coils.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex)（確認日 2026-12-25。暖房の季節性能 HSPF の節（単速の圧縮機の部分負荷係数 `1 − Cd(1 − X)`、`Cd` の既定 0.25）を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
 - 【未確認】実機の圧縮機の体積効率と効率曲線、インバータの最低回転数、UA の回転数依存、発停の立ち上がりの時定数（`τ`）の実測値。R134a 以外の冷媒での向き。omc 1.27.2 での同じ実行。

@@ -104,6 +104,7 @@ R_total = R_se + Σ (d_i / λ_i) + R_si,    U = 1 / R_total,    q = U (T_in - T_
 - 周期的な外気温への応答と、壁を RC に分ける: [L2-12 多層壁の 1 次元差分と RC への分割](l2-12-wall-finite-difference.md)
 - 表面の抵抗の中身（対流と放射）: [L2-13 対流・放射の熱伝達](l2-13-convection-radiation.md)
 - 窓の日射: [L2-14 窓の日射取得](l2-14-window-solar-gain.md)、熱負荷の足し上げ: [L1-9 熱負荷計算の入口](l1-9-heat-load.md)
+- 換気の熱損失を `G` から分ける: [L2-15 換気・隙間風と CO2](l2-15-ventilation-co2.md)
 
 ## 出典
 

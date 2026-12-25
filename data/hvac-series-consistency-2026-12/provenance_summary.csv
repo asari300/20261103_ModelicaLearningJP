@@ -1,0 +1,11 @@
+folder,omc,msl,modelica,buildings,getVersion,solver_text,not_run_key,ci_buildings_v12_1_0,mentions_buildings
+hvac-hx-omc,v1.28.0-dev.beta.2+cmake,,4.1.0,12.1.2,no,yes,not_run_in,no,no
+hvac-network-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,,no,no,not_run_with,no,no
+hvac-nominal-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,12.1.2,no,yes,not_run_with,yes,yes
+hvac-plant-omc,v1.28.0-dev.beta.2+cmake,,4.1.0 (getVe,12.1.2,yes,yes,not_run_with,yes,yes
+hvac-psychro-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,,no,no,ci_version_not_run,no,no
+hvac-pumpfan-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,12.1.2,no,no,not_run_with,no,yes
+hvac-refcycle-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,,no,no,ci_version_not_run,no,no
+hvac-renewables-omc,v1.28.0-dev.beta.2+cmake,,4.1.0 (the v,12.1.2,no,yes,not_run_with,yes,yes
+hvac-storage-omc,v1.28.0-dev.beta.2+cmake,,4.1.0 (getVe,12.1.2,yes,yes,not_run_with,yes,yes
+hvac-tmyvav-omc,v1.28.0-dev.beta.2+cmake,4.1.0,,12.1.2,no,yes,not_run_with,yes,yes

@@ -86,7 +86,7 @@ COP は使った仕事に対する得た熱です [994]。**冷房の COP** は 
 
 ## 実行の区分
 
-冷媒の値は omc v1.28.0-dev.beta.2（手元）で `Modelica.Media.R134a.R134a_ph` の関数を実行した結果です。教材と CI が固定する 1.27.2 では未実行で、1.27.2 のふるまいとして読まないでください。MSL は 4.1.0 です。圧縮後の状態は MSL の `isentropicEnthalpy` ではなく、`specificEntropy` を使った二分法で出しました。MSL の関数は、実行した 476 条件のうち 74 条件で、エントロピーが最大 6.11 J/(kg K) ずれた状態を返し、COP を最大 12.4 % 高く出したためです（[L3-4](l3-4-r134a-media.md)）。本文の COP は二分法の値です。Python の計算と omc の COP 列の相対差は 1e-10 以下ですが、これは同じ表からの算術の確認で、物性の検証ではありません。物性の外の表との照合は L3-4 にあります。
+冷媒の値は omc 1.28.0-dev.beta.2（手元）で `Modelica.Media.R134a.R134a_ph` の関数を実行した結果です。教材と CI が固定する 1.27.2 では未実行で、1.27.2 のふるまいとして読まないでください。MSL は 4.1.0 です。圧縮後の状態は MSL の `isentropicEnthalpy` ではなく、`specificEntropy` を使った二分法で出しました。MSL の関数は、実行した 476 条件のうち 74 条件で、エントロピーが最大 6.11 J/(kg K) ずれた状態を返し、COP を最大 12.4 % 高く出したためです（[L3-4](l3-4-r134a-media.md)）。本文の COP は二分法の値です。Python の計算と omc の COP 列の相対差は 1e-10 以下ですが、これは同じ表からの算術の確認で、物性の検証ではありません。物性の外の表との照合は L3-4 にあります。
 
 ## よくある誤り
 
@@ -102,7 +102,7 @@ COP は使った仕事に対する得た熱です [994]。**冷房の COP** は 
 
 ## 出典
 
-- 確認日: 2026-12-25。omc v1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
+- 確認日: 2026-12-25。omc 1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。`R134a_ph` の関数・範囲・実装。本文を取得し、手元の MSL 4.1.0 と同じファイルであることを確かめた）。
 - [994] [OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps](https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps)（確認日 2026-12-25。冷凍機とヒートポンプの COP を、使った仕事に対する得た熱で定義する記述を読んだ。式 4.3・4.4 の COP の定義を読んだ）。
 - [995] [OpenStax University Physics Volume 2, 4.5 The Carnot Cycle](https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle)（確認日 2026-12-25。Carnot の冷凍機とヒートポンプの COP の式が作動流体によらないという記述を読んだ。式 4.6・4.7 は理想気体の Carnot サイクルから導かれ、本文は作動流体によらないとも書く。本文の式は `Q_e/T_e = Q_c/T_c` からの自分の導出で、式 4.6・4.7 と同じ形）。

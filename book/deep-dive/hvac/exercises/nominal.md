@@ -36,7 +36,7 @@ Buildings の `PressureDrop` に `m_flow_nominal = 2 kg/s`、`dp_nominal = 20 kP
 
 ### 問 L2-7-3（誤り）
 
-「`allowFlowReversal = false` の抵抗に逆流が来れば、`PressureDrop` はエラーで止まる」と言う人がいる。記録 `data/hvac-nominal-omc/reverse.csv` の `bare_norev`（`PressureDrop` と温度センサーだけ、80 °C と 20 °C の流入）で、最小流量の点のセンサーの温度は何 °C か。逆流を許した `bare_rev` では何 °C か。変数の下限の警告が出たのは何秒か。
+「`allowFlowReversal = false` の抵抗に逆流が来れば、`PressureDrop` はエラーで止まる」と言う人がいる。記録 `data/hvac-nominal-omc/reverse.csv` の `bare_norev`（`PressureDrop` と温度センサーだけ、80 ℃ と 20 ℃ の流入）で、最小流量の点のセンサーの温度は何 ℃ か。逆流を許した `bare_rev` では何 ℃ か。変数の下限の警告が出たのは何秒か。
 
 ## 解答
 
@@ -62,4 +62,4 @@ Buildings の `PressureDrop` に `m_flow_nominal = 2 kg/s`、`dp_nominal = 20 kP
 
 ### 答 L2-7-3
 
-逆流を許さない `bare_norev` でも、最小流量の点で 80 °C を読みます。誤りです。変数の下限（`min = 0`）の警告は 15.12 秒に 1 回出ただけで、実行は最後まで続きました。逆流を許した `bare_rev` では同じ点で 20 °C です。止まるのは、`assert` を持つ体積などが入ったときです。
+逆流を許さない `bare_norev` でも、最小流量の点で 80 ℃ を読みます。誤りです。変数の下限（`min = 0`）の警告は 15.12 秒に 1 回出ただけで、実行は最後まで続きました。逆流を許した `bare_rev` では同じ点で 20 ℃ です。止まるのは、`assert` を持つ体積などが入ったときです。

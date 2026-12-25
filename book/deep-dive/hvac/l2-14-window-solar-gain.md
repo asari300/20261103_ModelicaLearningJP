@@ -125,6 +125,7 @@
 - 太陽位置と入射角: [L1-7 日射と太陽位置](l1-7-solar-position.md)
 - 窓の `U` と表面の熱抵抗: [L1-6 壁体の熱貫流](l1-6-wall-heat-transmission.md)、[L2-13 対流・放射の熱伝達](l2-13-convection-radiation.md)
 - 年間の気象データに窓の日射を入れる: [L1-8 気象データの読み方](l1-8-weather-data.md)
+- 窓の日射を熱負荷に足す: [L1-9 熱負荷計算の入口](l1-9-heat-load.md)
 
 ## 出典
 

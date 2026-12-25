@@ -12,7 +12,7 @@
 
 気候はこのページのために**合成**した 1 年 8760 時間です。気象庁などの気象ファイルは使っていません。乱数もなく、気温と相対湿度は、年周期と日周期の正弦波に、周期 5.3 日と 2.9 日の正弦波（天気の変わり目の代わり）を足したものです。寒く乾いた気候は年平均 3 ℃、温和で湿った気候は年平均 10 ℃と置き、暖房の時間の相対湿度の平均は 0.55 と 0.82 です。実在の地域とは対応しません。
 
-建物は暖房の負荷を `G (15 − 外気)` kW（外気が 15 ℃より低い時間だけ）、`G = 0.3` kW/K と置きます（10 章の `G`）。送水温度は `45 − 外気`（℃、30〜60 ℃に制限）の暖房曲線です。ヒートポンプは L2-9 と同じ圧縮機（7 ℃・送水 35 ℃で 6 kW）で、冷媒は R134a、物性は手元の omc v1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。外気温の範囲は、物性の表の格子から -15〜15 ℃に限られます（範囲を出たら計算が止まります）。
+建物は暖房の負荷を `G (15 − 外気)` kW（外気が 15 ℃より低い時間だけ）、`G = 0.3` kW/K と置きます（10 章の `G`）。送水温度は `45 − 外気`（℃、30〜60 ℃に制限）の暖房曲線です。ヒートポンプは L2-9 と同じ圧縮機（7 ℃・送水 35 ℃で 6 kW）で、冷媒は R134a、物性は手元の omc 1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。外気温の範囲は、物性の表の格子から -15〜15 ℃に限られます（範囲を出たら計算が止まります）。
 
 | 気候 | 年平均 [℃] | 最低 [℃] | 暖房の時間の平均 [℃] | 暖房の時間数 | 暖房の熱量 [kWh] | 着霜の時間（自分の式） | 着霜の時間（EnergyPlus の式） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -91,12 +91,13 @@
 ## もっと深く
 
 - 前のページ: [L2-9 ヒートポンプの外気温依存と部分負荷](l2-9-heat-pump-part-load.md)。冷媒の物性: [L2-8 冷凍サイクルの損失](l2-8-cycle-losses.md)
+- 容量の決め方: [L2-17 最大負荷と設備容量](l2-17-peak-load-sizing.md)
 - 実験: `src/Python/hvac/heatpump.py`（標準ライブラリだけ）、図と記録は `src/Python/figures/fig_hvac_heatpump.py` が `data/hvac-heatpump/` に書きます。
 - 確かめる問い: [熱流体・設備の物理の演習 heatpump](exercises/heatpump.md)
 
 ## 出典
 
-- 確認日: 2026-12-25。R134a の値は手元の omc v1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。気候は合成。
+- 確認日: 2026-12-25。R134a の値は手元の omc 1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。気候は合成。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。冷媒の物性の出どころ。L2-8 で本文を取得済み）。
 - [1027] [EnergyPlus Engineering Reference（`coils.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex)（確認日 2026-12-25。暖房コイルの霜の節（表面温度の式、`Δω`、オンデマンドの霜取りの時間の割合）と、HSPF の節（単速の圧縮機のビンの計算、`Cd` の既定 0.25。電力は部分負荷係数で割る）を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
 - [1028] [Heating seasonal performance factor（Wikipedia）](https://en.wikipedia.org/wiki/Heating_seasonal_performance_factor)（確認日 2026-12-25。HSPF が暖房期の熱出力と使った電力量の比であること。二次資料。本文）。
