@@ -1,0 +1,4 @@
+m_flow,rc,T_out,first_message
+0.001,255,,"t=0.000000: ((noEvent(abs(hea.Q_flow) < 836800.0 * max(0.001 * hea.vol.steBal.m_flow_small, abs(src.m_flow)))), hea.Q_flow=1000, hea.vol.steBal.m_flow_small=0.0001, src.m_flow=0.001) --> ""In FarFromNominal.hea.vol.steBal: The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K. This may indicate that energy is not conserved for small"
+0.01,0,317.050574,
+0.1,0,295.540057,

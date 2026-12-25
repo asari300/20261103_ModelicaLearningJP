@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Mixed temperature as two inflows shrink to zero (omc)</title>
+<desc>Temperature read from inStream of a connection set that mixes 80 C and 20 C water in the ratio 2 to 1, against log10 of the hot flow in kg/s. The exact mixture is 60 C. With the default omc setting the reading starts to fall below 60 C near 1e-4 kg/s and ends at 35 C; a larger flowThreshold moves the fall to larger flows and a smaller one to smaller flows.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">30</text>
+<line x1="78" y1="307.75" x2="698" y2="307.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="311.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">35</text>
+<line x1="78" y1="261.50" x2="698" y2="261.50" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="265.50" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">40</text>
+<line x1="78" y1="215.25" x2="698" y2="215.25" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="219.25" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">45</text>
+<line x1="78" y1="169.00" x2="698" y2="169.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="173.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">50</text>
+<line x1="78" y1="122.75" x2="698" y2="122.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="126.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">55</text>
+<line x1="78" y1="76.50" x2="698" y2="76.50" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="80.50" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">60</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-8</text>
+<line x1="238.96" y1="354" x2="238.96" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="238.96" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-6</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-4</text>
+<line x1="537.04" y1="354" x2="537.04" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="537.04" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-2</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="686.08,76.50 674.15,76.50 662.23,76.50 650.31,76.50 638.38,76.50 626.46,76.50 614.54,76.50 602.62,76.50 590.69,76.50 578.77,76.50 566.85,76.50 554.92,76.50 543.00,76.50 531.08,76.50 519.15,76.50 507.23,76.51 495.31,76.51 483.38,76.51 471.46,76.52 459.54,76.53 447.62,76.54 435.69,76.56 423.77,76.58 411.85,76.62 399.92,76.67 388.00,76.75 376.08,76.86 364.15,77.01 352.23,77.24 340.31,77.57 328.38,78.05 316.46,78.74 304.54,79.72 292.62,81.14 280.69,83.17 268.77,86.07 256.85,90.17 244.92,95.94 233.00,103.96 221.08,114.92 209.15,129.57 197.23,148.61 185.31,176.86 173.38,236.90 161.46,286.19 149.54,307.75 137.62,307.75 125.69,307.75 113.77,307.75 101.85,307.75 89.92,307.75" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="686.08,76.75 674.15,76.86 662.23,77.01 650.31,77.24 638.38,77.57 626.46,78.05 614.54,78.74 602.62,79.72 590.69,81.14 578.77,83.17 566.85,86.07 554.92,90.17 543.00,95.94 531.08,103.96 519.15,114.92 507.23,129.57 495.31,148.61 483.38,176.86 471.46,236.90 459.54,286.19 447.62,307.75 435.69,307.75 423.77,307.75 411.85,307.75 399.92,307.75 388.00,307.75 376.08,307.75 364.15,307.75 352.23,307.75 340.31,307.75 328.38,307.75 316.46,307.75 304.54,307.75 292.62,307.75 280.69,307.75 268.77,307.75 256.85,307.75 244.92,307.75 233.00,307.75 221.08,307.75 209.15,307.75 197.23,307.75 185.31,307.75 173.38,307.75 161.46,307.75 149.54,307.75 137.62,307.75 125.69,307.75 113.77,307.75 101.85,307.75 89.92,307.75" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="686.08,76.50 674.15,76.50 662.23,76.50 650.31,76.50 638.38,76.50 626.46,76.50 614.54,76.50 602.62,76.50 590.69,76.50 578.77,76.50 566.85,76.50 554.92,76.50 543.00,76.50 531.08,76.50 519.15,76.50 507.23,76.50 495.31,76.50 483.38,76.50 471.46,76.50 459.54,76.50 447.62,76.50 435.69,76.50 423.77,76.50 411.85,76.50 399.92,76.50 388.00,76.50 376.08,76.50 364.15,76.50 352.23,76.50 340.31,76.50 328.38,76.50 316.46,76.50 304.54,76.50 292.62,76.50 280.69,76.51 268.77,76.51 256.85,76.51 244.92,76.52 233.00,76.53 221.08,76.54 209.15,76.56 197.23,76.59 185.31,76.63 173.38,76.69 161.46,76.77 149.54,76.89 137.62,77.06 125.69,77.31 113.77,77.68 101.85,78.20 89.92,78.95" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">omc default flowThreshold</text>
+<line x1="287" y1="24" x2="305" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="311" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">flowThreshold 1e-3</text>
+<line x1="447" y1="24" x2="465" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="471" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">flowThreshold 1e-10</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of hot flow (kg/s)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">temperature (C)</text>
+</svg>

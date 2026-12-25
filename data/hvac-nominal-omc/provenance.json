@@ -1,0 +1,11 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "buildings": "12.1.2",
+  "msl": "4.1.0",
+  "date": "2026-12-25",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin); Buildings v12.1.0 (the version CI uses)",
+  "command": "python3 src/Modelica/hvac-experiments/nominal/refresh_hvac_nominal.py",
+  "models": "src/Modelica/hvac-experiments/nominal/NominalExperiments.mo; derived classes (deltaM, dp_nominal) are made with loadString in the script",
+  "default_solver_of_this_omc": "cvode for models with states (euler for the models without states); the solver is written in stats columns",
+  "timing": "wall times are not stored (they change from run to run)"
+}

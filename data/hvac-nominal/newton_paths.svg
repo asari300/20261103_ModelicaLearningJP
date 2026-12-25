@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Newton iterates of the node pressure when the flow is zero</title>
+<desc>Node pressure in Pa at each Newton iteration for a node between two identical resistances with both boundary pressures equal. Without regularization the iterate flips between plus and minus 1000 Pa forever. With deltaM 0.3 the width is 900 Pa; started at 500 Pa the iteration reaches zero in five steps, started at 1000 Pa it still flips.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.04" x2="698" y2="343.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1000</text>
+<line x1="78" y1="274.52" x2="698" y2="274.52" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="278.52" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-500</text>
+<line x1="78" y1="206.00" x2="698" y2="206.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="137.48" x2="698" y2="137.48" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="141.48" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">500</text>
+<line x1="78" y1="68.96" x2="698" y2="68.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="72.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1000</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">8</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">10</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">12</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,68.96 139.60,343.04 189.28,68.96 238.96,343.04 288.64,68.96 338.32,343.04 388.00,68.96 437.68,343.04 487.36,68.96 537.04,343.04 586.72,68.96 636.40,343.04 686.08,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,68.96 139.60,343.04 189.28,68.96 238.96,343.04 288.64,68.96 338.32,343.04 388.00,68.96 437.68,343.04 487.36,68.96 537.04,343.04 586.72,68.96 636.40,343.04 686.08,68.96" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,137.48 139.60,226.54 189.28,205.54 238.96,206.00 288.64,206.00 338.32,206.00" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">no regularization, p0 1000 Pa</text>
+<line x1="315" y1="24" x2="333" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="339" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">deltaM 0.3, p0 1000 Pa</text>
+<line x1="503" y1="24" x2="521" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="527" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">deltaM 0.3, p0 500 Pa</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">iteration</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">node pressure (Pa)</text>
+</svg>
