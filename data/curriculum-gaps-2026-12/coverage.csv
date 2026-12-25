@@ -16,7 +16,7 @@ L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=
 L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,
 L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02,無,
 L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,説明と実行（06 章）,book/chapters/06-design.md:31,constrainedby,,,-,有,
-L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,浅,一定物性の水 1 種だけ,book/chapters/09-fluid-media.md:47,ConstantPropertyLiquidWater,,,B04,浅,L3-1
+L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,有,説明・実行（hvac L3-1）,book/deep-dive/hvac/l3-1-moistair-media.md:13,MoistAir,,,B04,浅,L3-1
 L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,浅,StaticPipe と境界だけ,book/chapters/09-fluid-media.md:51,StaticPipe,,,A03,浅,L3-2
 L20,言語,CombiTimeTable・CSV と外部データの読み込み,無,,,,CombiTimeTable;CombiTable;readRealMatrix;ExternData,CombiTimeTable;CombiTable;readRealMatrix,B09,無,
 L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-,浅,
@@ -32,8 +32,8 @@ L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側
 L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-,有,
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,
-P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,無,,,,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,湿り空気;絶対湿度;相対湿度,A01,無,L1-1;L2-1
-P02,物理,顕熱と潜熱・除湿・加湿・結露,浅,「顕熱」を 1 語,book/chapters/36-integrated-hvac.md:13,顕熱,潜熱;除湿;加湿;結露,潜熱;除湿;加湿,A01,浅,L1-2
+P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
+P02,物理,顕熱と潜熱・除湿・加湿・結露,有,説明・実行（hvac L1-2）,book/deep-dive/hvac/l1-2-air-processes.md:15,潜熱,潜熱;除湿;加湿;結露,,A01,浅,L1-2
 P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,浅,「熱交換器」を名前で,book/chapters/14-clara.md:7,熱交換器,LMTD;対数平均温度差;有効度;heat exchanger,LMTD;対数平均温度差;有効度,A02,浅,L1-3;L2-2
 P04,物理,冷温水コイル・空調機（AHU）・VAV・全熱交換,浅,「空調機」を名前で,book/chapters/11-buildings.md:13,空調機,AHU;全熱交換;外気導入;VAV,全熱交換;外気導入;VAV,A15,浅,L3-7
 P05,物理,ポンプ・ファンの特性曲線と運転点（相似則・回転数制御）,浅,配管の抵抗曲線と圧力境界の運転点だけ,book/chapters/09-fluid-media.md:7,運転点,ポンプ曲線;ファン曲線;揚程;相似則;affinity;特性曲線,ポンプ曲線;ファン曲線;揚程,A03,浅,L1-4;L2-3;L3-2

@@ -12430,6 +12430,106 @@
       "evidence": "velimplicit は固定刻みの線形陰的 Euler。既定は `step: 1.0e-3`、`jacobian_reuse: 200`（52・53 行）。",
       "read_level": "body",
       "checked_on": "2026-12-23"
+    },
+    {
+      "id": 937,
+      "title": "MSL v4.1.0 `Media/Air/MoistAir.mo`（掘り下げ hvac L1-1〜L3-1）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Air/MoistAir.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、手元の MSL 4.1.0+maint.om の同じファイルと差が無いことを確かめて読んだ（S216）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "飽和水蒸気圧は `saturationPressureLiquid`（Saul と Wagner の式 2.1、273.16 K 以上）と `sublimationPressureIce`（273.16 K 未満）を `spliceFunction` で結ぶ（約 328〜457 行）。`X` は湿り空気 1 kg あたりの質量分率、小文字の `x` は乾き空気 1 kg あたり（`BaseProperties` の注釈）。`k_mair` は分子量の比。`massFraction_pTphi`・`relativeHumidity`・`xsaturation`・`saturationTemperature` の定義。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 938,
+      "title": "Arden Buck equation（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/Arden_Buck_equation",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Buck（1996）の式と定数の節だけを読んだ（S216）。二次資料で、Buck の原文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "水の上（0 ℃ 超）の式 `6.1121 exp((18.678 - T/234.5)(T/(257.14 + T)))`（hPa、T は ℃）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 939,
+      "title": "NIST Chemistry WebBook: water, phase change data（掘り下げ hvac L2-1）",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Antoine 式の係数の表だけを読んだ（S216）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Antoine 式の係数 255.9〜373 K: A = 4.6543、B = 1435.264、C = -64.848（Stull、1947。NIST が原データから計算した係数）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 940,
+      "title": "International Standard Atmosphere（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/International_Standard_Atmosphere",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、海面の値と対流圏の温度の減率の行だけを読んだ（S216）。二次資料で、規格の原文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "海面の圧力 101325 Pa、温度減率 6.5 K/km（対流圏、11 km まで）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 941,
+      "title": "Dew point（Wikipedia、掘り下げ hvac L2-1）",
+      "url": "https://en.wikipedia.org/wiki/Dew_point",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、Magnus 式の定数の節だけを読んだ（S216）。二次資料で、原論文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Magnus 式の定数の組: Sonntag（6.112 hPa、17.62、243.12 ℃、-45〜60 ℃）、Bolton（6.112、17.67、243.5）、1974 年の組（6.105、17.27、237.7、0〜60 ℃）。露点の式の b = 17.625、c = 243.04 ℃（-40〜50 ℃ の最大のずれを最小にして選ばれた）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [

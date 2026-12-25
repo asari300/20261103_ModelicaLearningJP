@@ -40,6 +40,11 @@ def cells(row):
     return '| ' + ' | '.join(str(c) for c in row) + ' |'
 
 
+def CP_V_T(T):
+    """c_pv (T - 273.15) in J/kg: the vapour term of the latent heat evaluated at T."""
+    return P.CP_V * (T - T0)
+
+
 def state(t_c, phi, p=P.P_ATM):
     T = t_c + T0
     x = P.x_from_phi(T, phi, p)
@@ -109,10 +114,12 @@ def rows_l12():
     heat = {'x': f'{xh_heat * 1000:.2f}', 'phi22': f'{P.phi_from_x(22 + T0, xh_heat) * 100:.1f}', 'q': f'{P.sensible_heat(5 + T0, xh_heat, 22 + T0) / 1000:.2f}'}
     inlet = {'x': f'{x1 * 1000:.2f}', 'h': f'{P.enthalpy(T1, x1) / 1000:.2f}', 'dew': f'{P.t_dew(x1) - T0:.2f}',
              'cond': f"{r10['q_cond'] / 1000:.2f}", 'cond_share': f"{r10['q_cond'] / (r10['q_s'] + r10['q_l']) * 100:.1f}", 'w': f"{r10['w'] * 1000:.2f}",
-             'tot': f"{(r10['q_s'] + r10['q_l'] - r10['q_cond']) / 1000:.2f}"}
+             'tot': f"{(r10['q_s'] + r10['q_l'] - r10['q_cond']) / 1000:.2f}",
+             'path': f"{((x1 - r10['x2']) * (P.H_FG0 + CP_V_T(T1)) - r10['q_l']) / 1000:.2f}",
+             'over': f"{P.cool_dehumidify(*state(32, .8), 10 + T0, 0.9)['phi2'] * 100:.1f}", 'air': f"{(r10['q_s'] + r10['q_l']) / 1000:.2f}"}
     return {'coil': coil, 'coil_rows': coil_rows, 'hum': hum, 'hum_rows': [cells(r) for r in hum], 'mix': mix, 'mix_rows': mix_rows, 'room': room,
             'room_rows': room_rows, 'heat': heat, 'inlet': inlet, 'r10': r10, 'wet_in': f'{P.t_wet_bulb(Th, xh)[0] - T0:.2f}', 'xh': f'{xh * 1000:.2f}',
-            'room_all': P.room_loads()}
+            'room_all': P.room_loads(), 'dx': f'{(xa - xh) * 1000:.2f}'}
 
 
 def rows_l21():
@@ -354,6 +361,15 @@ def build(out):
     return {'rows': all_rows(), 'l12': l12, 'l21': l21, 'l31': l31, 'omc': prov['omc'], 'msl': prov['msl'], 'date': prov['date']}
 
 
+def effect_spread():
+    """The sentences of L2-1 about the effect of the formulas: largest x difference (percent), largest wet-bulb difference and the dew-point difference of Antoine (K)."""
+    T, xr = state(26, .5)
+    dx = max(abs(P.x_from_phi(T, .5, f=P.APPROX[n]) / xr - 1) for n in NAMES)
+    dw = max(abs(P.t_wet_bulb(T, P.x_from_phi(T, .5, f=P.APPROX[n]), f=P.APPROX[n])[0] - P.t_wet_bulb(T, xr)[0]) for n in NAMES)
+    dd = P.t_dew(P.x_from_phi(T, .5, f=P.APPROX["Antoine"]), f=P.APPROX["Antoine"]) - P.t_dew(xr)
+    return [f"{dx * 100:.1f}", f"{dw:.2f}", f"{dd:.2f}"]
+
+
 # numbers written in the sentences of each page (the table rows are claimed as they are)
 def inline(values):
     l12, l21, l31 = values['l12'], values['l21'], values['l31']
@@ -361,12 +377,13 @@ def inline(values):
     room = l12['room_all']
     return {
         'l1-1': [f'{x * 1000:.2f}', f'{P.t_dew(x) - T0:.2f}', f'{P.t_wet_bulb(t, x)[0] - T0:.2f}', f'{P.enthalpy(t, x) / 1000:.2f}', f'{P.K_MW:.5f}',
-                 f'{P.p_ws(t):.0f}', f'{P.t_wet_bulb(t, x)[1]}'],
-        'l1-2': [l12['inlet']['x'], l12['inlet']['h'], l12['inlet']['dew'], l12['inlet']['cond'], l12['inlet']['cond_share'], l12['inlet']['w'], l12['inlet']['tot'],
+                 f'{P.p_ws(t):.0f}', f'{P.t_wet_bulb(t, x)[1]}', f'{P.X_from_x(x) * 1000:.2f}', f"{l31['worst']['h_dry'][1] * 100:.3f}"],
+        'l1-2': [l12['inlet']['x'], l12['inlet']['h'], l12['inlet']['dew'], l12['inlet']['cond'], l12['inlet']['cond_share'], l12['inlet']['w'], l12['inlet']['tot'], l12['inlet']['path'], l12['inlet']['over'], l12['inlet']['air'], l12['dx'],
                  l12['heat']['x'], l12['heat']['phi22'], l12['heat']['q'], f"{room['sensible']:.0f}", f"{room['latent']:.0f}", f"{room['total']:.0f}", f"{room['shr']:.3f}",
                  f"{room['phi_unremoved'] * 100:.0f}", l12['wet_in'], l12['xh']],
-        'l2-1': [l21['xref']],
-        'l3-1': [l31['base']['x_water'], l31['base']['X'], l31['base']['d'], l31['wrong']['wrong'], l31['wrong']['right'], f"{l31['worst']['h_dry'][0]:.1f}", str(l31['n_sweep'])],
+        'l2-1': [l21['xref']] + effect_spread(),
+        'l3-1': [l31['base']['x_water'], l31['base']['X'], l31['base']['d'], l31['base']['h'], l31['base']['MM'], l31['wrong']['wrong'], l31['wrong']['right'],
+                 f"{l31['worst']['h_dry'][0]:.1f}", str(l31['n_sweep']), f"{P.CP_A + next(a[4] for a in l31['attrib'] if a[0] == '30') / 30:.1f}"],
     }
 
 
