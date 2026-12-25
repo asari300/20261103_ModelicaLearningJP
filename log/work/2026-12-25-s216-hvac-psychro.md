@@ -42,7 +42,7 @@ S215 の骨格の持ち分 (a) psychro（湿り空気）の 4 ページ（L1-1�
 - 取得: 出典 5 件（[937] は本文、[938]〜[941] は一部）を `curl -sL` で 1 URL 1 回。AMS の Stull（[942]）は 403 で未取得、MSL の Examples の URL は 404 で使っていない。
 - yomiyasu（3.4.1）: L1-1・L2-1・L3-1 に各 1 回 run と verify。run は `20261225T010322Z-beba16d9`・`20261225T010324Z-0243db2d`・`20261225T010327Z-57f96e33`、すべて `meaning_risk=0`、verify 合致。読点 8 件と文末 1 か所だけ直した。「版」を「バージョン」に替えていない。
 - 漏洩検査（`git diff main` の追加行）: ログイン名・メール・トークン・`/home/`・課金・支払・支出上限・payment・spending limit・billing に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ。
-- CI: 【親が記入】
+- CI: S216 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## core
 
