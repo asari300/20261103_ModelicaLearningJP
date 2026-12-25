@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S225 熱流体・設備の物理 ヒートポンプの性能 2 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S225 熱流体・設備の物理 ヒートポンプの性能 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S225 · 2026-12-25 · hvac</span>
+  <h1>ヒートポンプの性能の 2 ページ（L2-9・L2-10）</h1>
+  <p class="lead">外気温・部分負荷・季節・霜取りで、固定 COP との差がどう出るか</p>
+  <div class="big">暖房 COP は 7 ℃で <b>5.12</b>、-15 ℃で <b>3.14</b>（-39 %）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L2-9: 外気温と COP・能力、体積効率、固定 COP との電力量の差、発停とインバータの部分負荷</li>
+    <li>L2-10: 合成の気候 2 つで季節の COP を積算し、バランス点・補助熱源・霜取りの損失の感度を見る</li>
+    <li>確かめる問い 6 問、試験 1 本（30 件）、出典 [1027]・[1028]、用語 6 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>部分負荷で COP は上がるか</td><td>補機 5 % があると 0.12 で 4.35 に下がる（全負荷 5.12）</td><td>7 ℃・35 ℃、補機なしなら 6.71</td></tr>
+    <tr><td>季節の COP</td><td>3.34 / 4.22。平均外気温の COP や COP の平均とは違う</td><td>合成の 2 気候、理想の場合</td></tr>
+    <tr><td>霜取りの損失</td><td>寒く乾いた気候より温和で湿った気候で大きい（約 2 倍）</td><td>定数 5 %、相対湿度 40 % は着霜なし</td></tr>
+    <tr><td>3 つの数の順序</td><td>季節 &lt; 平均外気温の COP &lt; COP の平均が 22 気候で成り立つ</td><td>反例は探して 0 件</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L2-9 の外気温と部分負荷から L2-10 の季節の積算と霜取りへの流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">L2-9 外気温と部分負荷</text>
+    <line class="svg-line" x1="240" y1="95" x2="310" y2="95"/>
+    <rect class="svg-box-accent" x="310" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="102" text-anchor="middle">L2-10 季節の積算</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">霜取りの損失</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_heatpump.py
+.venv/bin/python tests/test_hvac_heatpump.py
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">30</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">出典（1027・1028）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>日本の APF と欧州の SCOP の算定方法（有料の規格の本文は読んでいない）</li>
+    <li>熱交換器の温度差 5 K、η = 0.7、補機の割合は仮定。メーカーの実測で置き直す</li>
+    <li>omc 1.27.2 での R134a の表の取り直しと、実機の霜取りの制御の調査</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

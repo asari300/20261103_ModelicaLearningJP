@@ -16,8 +16,8 @@ L2-5,制御弁の特性,Kv・等比率と直線・弁権限。弁の開度と流
 L2-6,流体モデルの公称値,m_flow_nominal の役割と、変えたときの結果と警告の違い,A05,11 章,omc,,
 L2-7,逆流・ゼロ流量の正則化,流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方,A05,L2-6,omc,,
 L2-8,冷凍サイクルの損失,圧縮機効率・過熱度・過冷却が COP をどう下げるか,A06,L1-5,omc,refcycle,l2-8-cycle-losses.md
-L2-9,ヒートポンプの外気温依存と部分負荷,外気温と部分負荷で COP が変わる様子。固定 COP の限界,A07,15 章・L2-8,Python,,
-L2-10,季節性能と霜取り,年間の電力量を外気温の分布から積算する。霜取りの損失,A07,L2-9,Python,,
+L2-9,ヒートポンプの外気温依存と部分負荷,外気温と部分負荷で COP が変わる様子。固定 COP の限界,A07,15 章・L2-8,Python,heatpump,l2-9-heat-pump-part-load.md
+L2-10,季節性能と霜取り,年間の電力量を外気温の分布から積算する。霜取りの損失,A07,L2-9,Python,heatpump,l2-10-seasonal-performance.md
 L2-11,蓄熱槽の成層,層に分けた熱収支。成層が崩れると何が起きるか,A08,10 章,Python,,
 L2-12,多層壁の 1 次元差分と RC への分割,壁を層に分けた差分と、RC の段数を増やしたときの収束,A09,L1-6,Python,envelope,l2-12-wall-finite-difference.md
 L2-13,対流・放射の熱伝達,室内表面の対流と放射の係数。作用温度への入口,A09,L1-6,Python,envelope,l2-13-convection-radiation.md
