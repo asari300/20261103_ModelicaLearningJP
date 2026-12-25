@@ -41,7 +41,7 @@ S213 の監査が挙げた欠けた主題のうち、教材の軸である建築
 - 差分（main...HEAD、1305 行）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払い・支出上限・payment・spending limit・billing の語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ。`git status --porcelain --ignored` の無視は `.venv/`・`.yomiyasu/`・各 `__pycache__/`・`site/` の生成物（`dist/`・`node_modules/`・`.astro/`）だけで、`doc/plan/hvac-deep-dive.csv` と `data/curriculum-gaps-2026-12/coverage.csv` は追跡されている。
 - yomiyasu（3.4.1）: 入口と ADR に各 1 回。入口は run `20261224T225931Z-380e8c14`、ADR は run `20261224T225950Z-676c71d9`、どちらも verify 合致。読点・値の太字・文末だけ直した。「版」を「バージョン」に替えていない。
 - omc・FMPy・外部のライブラリ・ネットワークは使っていない。ページがないので、実験は実行していない（未実行）。
-- CI: 【親が記入】
+- CI: S215 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
