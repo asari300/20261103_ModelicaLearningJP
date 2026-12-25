@@ -41,7 +41,7 @@
 - core 全体（`scripts/validate_all.py`）: **未実行（CPU・負荷）**。idle が 40 % 未満か load average が 10 を超える状態が約 40 分続いた（他のセッションが同時に動いていた。load average 12〜20）。自分の試験とそれに関わる試験（74 件）、`build_figures.py --check`、`validate_repository.py`、`check_docs.py`、サイトの試験は、負荷が下がった間に実行した。core は親が回すか、CI の `core` ジョブに回す。
 - 取り込み: main は 36f8e7d のまま動かず、衝突なし。
 - 実行した範囲: 標準ライブラリの Python（3.14.7）。omc・実 FMU・実 CFD・実機は使っていない。
-- CI: 【親が記入】
+- CI: S220 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の記録（2026-12-25、統合の前）: core の全体は手元では未実行（CPU）。ワーカーも親も、ほかの作業で load average が 12〜22・idle が 40% 未満の状態が続き、条件を満たさなかった（親は 20 回・20 分待った）。core は CI の core ジョブで確かめる（試験は可能な限り GitHub Actions、の決まりのとおり）。手元で通したのは、ワーカーの関連の 74 件・`build_figures.py --check`・`validate_repository.py`・`check_docs.py`・サイトのビルド。
 
 ## 残したこと
