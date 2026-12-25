@@ -43,7 +43,7 @@ class Record(unittest.TestCase):
     def test_the_pages_say_the_versions_and_that_the_climate_is_synthetic(self):
         for page in PAGES:
             text = read(page)
-            self.assertIn('omc v1.28.0-dev.beta.2', text)
+            self.assertIn('omc 1.28.0-dev.beta.2', text)
             self.assertIn('1.27.2 では未実行', text)
         self.assertIn('合成', read(PAGES[1]))
         self.assertIn('実在の地域とは対応しません', read(PAGES[1]))

@@ -77,9 +77,10 @@ L1-5 の理想サイクル（蒸発 0 ℃、凝縮 40 ℃、冷房の COP 5.49�
 
 - 前のページ: [L1-5 冷凍サイクルと p-h 線図](l1-5-refrigeration-cycle.md)。関数の使い方と範囲の端: [L3-4 冷媒の物性と R134a](l3-4-r134a-media.md)
 - 外気温や部分負荷で COP がどう変わるか、体積効率: [L2-9 ヒートポンプの外気温依存と部分負荷](l2-9-heat-pump-part-load.md)
+- チラーの部品の式: [L3-9 チラーと冷却塔](l3-9-chiller-cooling-tower.md)
 
 ## 出典
 
-- 確認日: 2026-12-25。omc v1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
+- 確認日: 2026-12-25。omc 1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。`R134a_ph` の関数。本文を取得し、手元の MSL 4.1.0 と同じファイルであることを確かめた）。
 - 【未確認】実機の圧縮機の効率曲線。過熱度・過冷却を取ったときの凝縮温度・蒸発温度の動き。ほかの冷媒での向き。体積効率（L2-9）。omc 1.27.2 での同じ実行。

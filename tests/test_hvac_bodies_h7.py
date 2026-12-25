@@ -206,7 +206,7 @@ class AhuVavPageClaims(unittest.TestCase):
         self.assertAlmostEqual(float(q['latent_over_sensible']), 0.111, places=3)
         text = page(L37)
         self.assertIn('顕熱だけの理想のコイル', text)
-        self.assertIn('露点は 14.2 °C', text)
+        self.assertIn('露点は 14.2 ℃', text)
         self.assertIn('潜熱 1152 W（顕熱の 11 %）', text)
 
     def test_the_unverified_list_names_the_wet_coil_and_the_downstream_fan_of_vavreheat(self):

@@ -49,7 +49,7 @@ class Record(unittest.TestCase):
         self.assertIn('1.27.2', prov['ci_version_not_run'])
         for name in ('l1-5-refrigeration-cycle', 'l2-8-cycle-losses', 'l3-4-r134a-media'):
             page = read(DEEP / f'{name}.md')
-            self.assertIn('omc v1.28.0-dev.beta.2', page)
+            self.assertIn('omc 1.28.0-dev.beta.2', page)
             self.assertIn('1.27.2 では未実行', page)
         self.assertIn('MSL は 4.1.0', read(DEEP / 'l1-5-refrigeration-cycle.md'))
 

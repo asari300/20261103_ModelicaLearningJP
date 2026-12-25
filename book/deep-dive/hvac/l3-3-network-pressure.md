@@ -47,7 +47,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-omc は手元の 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。1.27.2 では未実行）、Python は 3.14.7（標準ライブラリ）です。記録は [`data/hvac-network-omc/`](../../../data/hvac-network-omc/loops.csv)（`loops.csv`・`water.csv`・`heating_system.csv`・`fluid_network.csv`・`messages.txt`・`provenance.json`）、モデルは [`src/Modelica/hvac-experiments/network/NetworkExperiments.mo`](../../../src/Modelica/hvac-experiments/network/NetworkExperiments.mo) です。
+omc は手元の 1.28.0-dev.beta.2（MSL 4.1.0。1.27.2 では未実行）、Python は 3.14.7（標準ライブラリ）です。記録は [`data/hvac-network-omc/`](../../../data/hvac-network-omc/loops.csv)（`loops.csv`・`water.csv`・`heating_system.csv`・`fluid_network.csv`・`messages.txt`・`provenance.json`）、モデルは [`src/Modelica/hvac-experiments/network/NetworkExperiments.mo`](../../../src/Modelica/hvac-experiments/network/NetworkExperiments.mo) です。
 
 MSL の `IncompressibleFluidNetwork`（グリコール 47 の非圧縮の媒体で、圧力の動特性が消える [1040]。弁 1 が 50 s に閉じる）も動かしました。`pipe8` の流量は 40 s で +0.31、90 s で -0.83 kg/s と向きが逆転し、質量の釣り合いは記録の精度で成り立ちます。
 
@@ -71,7 +71,7 @@ python3 src/Modelica/hvac-experiments/network/refresh_hvac_network.py
 
 ## 出典
 
-- 確認日: 2026-12-25。omc は 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2）で実行（手元）。Python 3.14.7。
+- 確認日: 2026-12-25。omc は 1.28.0-dev.beta.2（MSL 4.1.0）で実行（手元）。Python 3.14.7。
 - [1041] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Examples/HeatingSystem.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/HeatingSystem.mo)（確認日 2026-12-25。閉じた流れの循環が圧力を未定義にすること、`tank.massDynamics` を `FixedInitial` にすること（180〜197 行）。本文を取得）。
 - [1045] [Buildings v12.1.2: `Fluid/Storage/ExpansionVessel.mo`](https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/ExpansionVessel.mo)（確認日 2026-12-25。`port_a.p = p_start`（47 行）と「Expansion vessel is undersized」の assertion（39 行）。本文を取得）。
 - [1040] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo)（確認日 2026-12-25。グリコール 47 の媒体、非圧縮のため圧力の動特性が消えるという説明（255 行）。本文を取得）。

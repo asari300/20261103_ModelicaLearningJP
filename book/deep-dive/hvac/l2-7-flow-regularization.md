@@ -33,7 +33,7 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 
 ## 流れの向きと `inStream`
 
-2 つの流入を混ぜる `inStream` は、流量が全部ゼロのとき特異になります。仕様はゼロ付近で適切に近似することを求め、近似の小さい流量を `nominal` から作る例を挙げます [1091]。omc で 80 °C と 20 °C の流入（流量比 2:1、厳密な混合は 60 °C）を同時に 1 kg/s から 1e-8 kg/s へ減らし、MSL の `TeeJunctionIdeal` につないだ温度センサーを読みました。
+2 つの流入を混ぜる `inStream` は、流量が全部ゼロのとき特異になります。仕様はゼロ付近で適切に近似することを求め、近似の小さい流量を `nominal` から作る例を挙げます [1091]。omc で 80 ℃ と 20 ℃ の流入（流量比 2:1、厳密な混合は 60 ℃）を同時に 1 kg/s から 1e-8 kg/s へ減らし、MSL の `TeeJunctionIdeal` につないだ温度センサーを読みました。
 
 | 熱側の流量 kg/s | 既定 | flowThreshold 1e-3 | flowThreshold 1e-10 |
 | --- | --- | --- | --- |
@@ -44,15 +44,15 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 | 1.9e-7 | 49.15 | 35.00 | 59.99 |
 | 4.4e-8 | 35.00 | 35.00 | 59.94 |
 
-温度は °C です。既定の omc は `1e-7` を明示した実行と同じ結果で、既定は 1e-7 kg/s と読めます。しきい値の `--flowThreshold` を大きくすると、読みの崩れが大きい流量で起き、60 °C にも 50 °C にもならない 35 °C に落ちます。35 °C は接合部の混合 50 °C とシンクの 20 °C の平均です（シンクが 60 °C なら 55 °C）。崩れた温度に掛かる流量は小さく熱量の誤差も小さいものの、温度を制御や物性に使えば影響します。
+温度は ℃ です。既定の omc は `1e-7` を明示した実行と同じ結果で、既定は 1e-7 kg/s と読めます。しきい値の `--flowThreshold` を大きくすると、読みの崩れが大きい流量で起き、60 ℃ にも 50 ℃ にもならない 35 ℃ に落ちます。35 ℃ は接合部の混合 50 ℃ とシンクの 20 ℃ の平均です（シンクが 60 ℃ なら 55 ℃）。崩れた温度に掛かる流量は小さく熱量の誤差も小さいものの、温度を制御や物性に使えば影響します。
 
-![2 つの流入が 0 へ向かうときの、混合温度の読み。厳密な値は 60 °C](../../../data/hvac-nominal/mixing_floor.svg)
+![2 つの流入が 0 へ向かうときの、混合温度の読み。厳密な値は 60 ℃](../../../data/hvac-nominal/mixing_floor.svg)
 
 ## 流量が 0 を通る
 
-5 kg の水の体積を 2 つの抵抗で挟み、差圧を `±2000 Pa` の余弦で振ります（周期 60 秒、各抵抗は 1 kg/s・5000 Pa、流量 ±0.447 kg/s）。60 秒の実行の歩数と、終わりの温度（80 °C と 20 °C の流入）です。omc の既定は cvode で、状態イベントと時間イベントは全部の実行で 0 でした。
+5 kg の水の体積を 2 つの抵抗で挟み、差圧を `±2000 Pa` の余弦で振ります（周期 60 秒、各抵抗は 1 kg/s・5000 Pa、流量 ±0.447 kg/s）。60 秒の実行の歩数と、終わりの温度（80 ℃ と 20 ℃ の流入）です。omc の既定は cvode で、状態イベントと時間イベントは全部の実行で 0 でした。
 
-| 実行 | 歩数 | 誤差テスト失敗 | 終わりの温度 °C |
+| 実行 | 歩数 | 誤差テスト失敗 | 終わりの温度 ℃ |
 | --- | --- | --- | --- |
 | `deltaM` 0.3 | 175 | 17 | 60.206 |
 | `deltaM` 0.1 | 190 | 25 | 60.296 |
@@ -63,7 +63,7 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 
 ## `allowFlowReversal = false` で逆流させる
 
-同じ振動を `allowFlowReversal = false` に変えて流すと、結果は 3 通りでした。抵抗とセンサーだけ（状態なし）の `PressureDrop` は、15.12 秒に変数の下限（`min = 0`）の警告を 1 回出して、止まらずに最後まで走りました。最小流量の点でセンサーは 80.00 °C を読みました。逆流を許すと同じ点で 20.00 °C を読みます。誤った温度がエラーなしで出ました。体積のある Buildings のモデルは同じ 15.12 秒に `PartialMixingVolume` の assert（「Model has flow reversal, but the parameter allowFlowReversal is set to false」）で止まりました [1098]。MSL の絞り（`SimpleGenericOrifice`）も「Reversing flow occurs even though allowFlowReversal is false」で止まりました [1102]。止まった 2 つは 15 秒までの結果だけ残ります。
+同じ振動を `allowFlowReversal = false` に変えて流すと、結果は 3 通りでした。抵抗とセンサーだけ（状態なし）の `PressureDrop` は、15.12 秒に変数の下限（`min = 0`）の警告を 1 回出して、止まらずに最後まで走りました。最小流量の点でセンサーは 80.00 ℃ を読みました。逆流を許すと同じ点で 20.00 ℃ を読みます。誤った温度がエラーなしで出ました。体積のある Buildings のモデルは同じ 15.12 秒に `PartialMixingVolume` の assert（「Model has flow reversal, but the parameter allowFlowReversal is set to false」）で止まりました [1098]。MSL の絞り（`SimpleGenericOrifice`）も「Reversing flow occurs even though allowFlowReversal is false」で止まりました [1102]。止まった 2 つは 15 秒までの結果だけ残ります。
 
 ## 幅は狭いほどよいか
 
@@ -71,7 +71,7 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 
 ## 数値例（この教材で実行したもの）
 
-Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は 12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/functions.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/newton_iterations.csv) です。10 個の関数を 19 点で、Python と omc が最大 2.4e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。体積の実験は単発の実行です。`inStream` の読みはモデルと omc の版の組です。
+Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は v12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/functions.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/newton_iterations.csv) です。10 個の関数を 19 点で、Python と omc が最大 2.4e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。体積の実験は単発の実行です。`inStream` の読みはモデルと omc の版の組です。
 
 ```bash
 python3 src/Python/figures/fig_hvac_nominal.py
@@ -82,7 +82,7 @@ python3 src/Modelica/hvac-experiments/nominal/refresh_hvac_nominal.py
 
 - 「正則化すればニュートン法は収束する」: 反復が領域に入らなければ往復が続きます。
 - 「`allowFlowReversal = false` なら逆流でエラーになる」: 抵抗だけなら警告 1 回で止まらず、止まるのは `assert` を持つ部品が入ったときです。
-- 「流量が小さくても混合の温度は同じ」: 既定の omc で 1.9e-7 kg/s の読みは 49.15 °C（正しくは 60 °C）でした。
+- 「流量が小さくても混合の温度は同じ」: 既定の omc で 1.9e-7 kg/s の読みは 49.15 ℃（正しくは 60 ℃）でした。
 
 ## もっと深く
 
@@ -100,5 +100,5 @@ python3 src/Modelica/hvac-experiments/nominal/refresh_hvac_nominal.py
 - [1099] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Utilities.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Utilities.mo)（確認日 2026-12-25。`regRoot`・`regSquare`・`regRoot2`・`regSquare2`・`regStep`。該当の関数を読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた。一部）。
 - [1101] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Fittings.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Fittings.mo)（確認日 2026-12-25。`SimpleGenericOrifice` の `regRoot2`・`regSquare2` の使い方。該当のモデルを読んだ。一部）。
 - [1102] [Modelica Standard Library v4.1.0: `Modelica/Fluid/Interfaces.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Interfaces.mo)（確認日 2026-12-25。`PartialTwoPortTransport` の `m_flow` の下限と「Reversing flow occurs …」の assert。該当の行を読んだ。一部）。
-- S236 の監査の記録（確認日 2026-12-25。手元の omc 1.28.0-dev.beta.2。1.27.2 では未実行）: [`data/hvac-bodies-audit-2026-12-h6/`](../../../data/hvac-bodies-audit-2026-12-h6/provenance.json)（`inverse` 注釈の対照、シンクを 60 °C にした混合の下限（`omc_controls.csv`）、流量から差圧への倍率（`dp_form_excess.csv`）、ニュートン法の初期値（`newton_starts.csv`））。
+- S236 の監査の記録（確認日 2026-12-25。手元の omc 1.28.0-dev.beta.2。1.27.2 では未実行）: [`data/hvac-bodies-audit-2026-12-h6/`](../../../data/hvac-bodies-audit-2026-12-h6/provenance.json)（`inverse` 注釈の対照、シンクを 60 ℃ にした混合の下限（`omc_controls.csv`）、流量から差圧への倍率（`dp_form_excess.csv`）、ニュートン法の初期値（`newton_starts.csv`））。
 - 【未確認】omc の `inStream` の実装（`--flowThreshold` の既定の根拠は実行の結果だけ）。1.27.2 での再現。実機の逆流の挙動。
