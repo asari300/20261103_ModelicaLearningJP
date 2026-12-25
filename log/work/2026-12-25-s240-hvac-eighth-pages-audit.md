@@ -29,7 +29,7 @@
 - 本文の直し: L3-10（年の数え方、年周期の最大差、`-override` の版、長い側・短い側の理由、2 本の差の基準、見かけの抵抗の定義、設定、損失の `dT` の向き、センサーが両側の平均を返すこと、取得の絞りの 129・130 ℃、空だきの条件、IAM の入れ替わり、拡散の入力、年平均のゆれ）、L3-11（`A·fAct·η`、ピークの時刻、5° 刻み、ファンコイルの説明と冷房コイル、自家消費・自給の定義、`UAEle` の倍率、電池の警告、出典の行）、演習 L3-10-2・L3-10-3 の答、用語集（空だき）、coverage（P21 の L3-10 の分、P24、P25）。
 - `src/Python/figures/fig_hvac_renewables.py`（全行の最大差、増分の確認項目を合計に）と `tests/test_hvac_renewables.py`（全行）。
 - 監査報告 `doc/audit/2026-12-25-hvac-eighth-pages.md`、セッション文書、yomiyasu の記録、`doc/sessions/README.md`・`doc/plan/rebuild.md`・`doc/yomiyasu/README.md` に各 1 行。
-- 手順の逸脱: 記録の CSV は、試験より先に作った（試験が読むため）。ページの本文は、試験を書いて回し、24 件の失敗を確かめてから直した。omc の実行は 1 プロセスずつ、事前に CPU・メモリ・他の omc を確かめて回した。許された出典の取得は 0 回（手元のファイルで照合）。自動の判定に拒否された呼び出しは無い。
+- 手順の逸脱: 記録の CSV は、試験より先に作った（試験が読むため）。ページの本文は、試験を書いて回し、24 件の失敗を確かめてから直した。omc の実行は 1 プロセスずつ、事前に CPU・メモリ・他の omc を確かめて回した。許された出典の取得は 0 回（手元のファイルで照合）。自動の判定に拒否された呼び出しは無い。Bash の 1 行に標準入力の `python3 -` を紛れ込ませた誤りが 1 回あった（入力は空で何も実行されず、自分のプロセスを止めた。以後使っていない）。
 
 ## 検証
 
@@ -38,7 +38,11 @@
 - omc の実行（手元の 1.28.0-dev.beta.2、1.27.2 では未実行）: `refresh_hvac_renewables.py` の全ステージの再実行（約 12 分、ピーク 1317 MB）で 27 個の CSV・txt は 1 バイトも変わらず。許容誤差 1e-6・1e-10 の再実行は結果が同じ。空だきのセンサーのシンク 10・30 ℃の対照（8 時間）で、センサー = (シンク + 区間) / 2。
 - `build_figures.py --check`: 61 モジュール・688 ファイル・差 0・エラー 0。
 - 地の文の字数（`prose_chars`）: L3-10 3989（前 3995）、L3-11 3998（前 3985）。
-- 取り込み: main の S239（a904cf0）を `git merge main` で取り込み。衝突は `tests/validation_groups.json` の 1 か所で、h7 と h8 の両方を残した（h6、h7、h8 の順）。
+- core の全群（main の S238（4316d0d）を取り込んだ後、`validate_all.py`）: PASS 2419・FAIL 0・SKIP 0（1029 秒）。1 回目の実行は、途中で main が進んだので自分のプロセスだけ止め、取り込み後にやり直した。
+- サイト（`mise run site:check`、`npm ci --ignore-scripts`、220 ページ）OK、`tests/test_site_build.py` 16 件 OK。
+- `build_figures.py --check`（最後の取り込みのあと）: 62 モジュール・702 ファイル・差 0・エラー 0。
+- `check_docs.py`: 文書 978 件・相対リンク 2105 件・切れ 0 件、全デッキ OK。`validate_repository.py`: 0 件のエラー。`build_slides.py`: 36 章・489 枚、差なし。
+- 取り込み: main の S239（a904cf0）と S238（4316d0d）を `git merge main` で取り込み。衝突は `tests/validation_groups.json`（h7、h8、plant の順に両方残した）と `data/curriculum-gaps-2026-12/coverage.csv` の P21（main の版を土台に、L3-10 の分に「外のずれは円筒熱源と有限線熱源の自前の計算で説明」を足した）。
 - ステージした差分の漏洩検査: 下の「漏洩検査」の節。
 - CI の run ID: 【親が記入】
 
