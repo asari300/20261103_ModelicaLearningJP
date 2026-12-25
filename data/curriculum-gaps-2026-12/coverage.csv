@@ -42,8 +42,8 @@ P07,物理,制御弁の特性（Kv・等比率・弁権限）とダンパ,有,�
 P08,物理,管の摩擦と圧力損失（Reynolds・Darcy・Colebrook・Haaland）,有,説明・実行・演習（09 章）,book/chapters/09-fluid-media.md:15,Colebrook,,,-,有,
 P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発・過熱度・過冷却）,有,説明・実行（hvac L1-5・L2-8。R134a の理想サイクルと損失）,book/deep-dive/hvac/l1-5-refrigeration-cycle.md:19,膨張弁,過冷却;モリエ線図,,A06,浅,L1-5;L2-8
 P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,有,説明・実行（hvac L3-4。R134a のみ）,book/deep-dive/hvac/l3-4-r134a-media.md:1,R134a,R134a;R410A;R32;Refrigerants,,A06,浅,L3-4
-P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,浅,名前だけ（体積効率は無い）,book/chapters/15-vclib.md:13,圧縮機,体積効率;圧縮機効率;容量制御;スクロール,体積効率;圧縮機効率;容量制御,A07,浅,L2-8;L2-9
-P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,浅,カルノー COP と固定 COP の比較だけ,book/chapters/15-vclib.md:6,固定 COP=3,APF;SCOP;霜取り;デフロスト;定格能力,APF;SCOP;霜取り,A07,浅,L2-9;L2-10
+P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,有,説明・実行（hvac L2-8・L2-9。効率・隙間容積の体積効率・インバータと発停）,book/deep-dive/hvac/l2-9-heat-pump-part-load.md:17,体積効率,体積効率;圧縮機効率;容量制御;スクロール,,A07,浅,L2-8;L2-9
+P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,有,説明・実行（hvac L2-9・L2-10。R134a のサイクルの外気温依存・部分負荷・合成の気候での季節の COP・霜取りの損失の感度。APF・SCOP は定義の考え方だけ）,book/deep-dive/hvac/l2-10-seasonal-performance.md:50,霜取り,APF;SCOP;霜取り;デフロスト;定格能力,,A07,浅,L2-9;L2-10
 P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,ライブラリのパッケージ名だけ,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,成層;氷蓄熱;貯湯,A08,浅,L2-11;L3-5
 P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,浅,名前 1 回（合成の外気温だけ使う）,book/chapters/36-integrated-hvac.md:153,気象データ,TMY;EPW;アメダス;標準年;WeatherData,EPW;アメダス;標準年,A12,浅,L1-8;L3-6
 P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,有,説明・実行（hvac L1-7・L2-14。合成の晴天）,book/deep-dive/hvac/l2-14-window-solar-gain.md:13,SHGC,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,,A10,浅,L1-7;L2-14
@@ -59,7 +59,7 @@ P24,物理,端末（放熱器・ファンコイル・床暖房・放射パネル
 P25,物理,太陽光発電・蓄電池・電力系統（Buildings.Electrical）,浅,カタログの欄の名前だけ,book/chapters/16-library-comparison.md:72,蓄電池,太陽光発電;電力系統;系統連系,太陽光発電;電力系統;系統連系,A16,浅,L3-11
 P26,物理,水・空気の物性の温度依存・自然対流・熱膨張,有,説明と実行（hvac L3-3。水の密度と熱膨張、自然循環の駆動圧。空気は扱わない）,book/deep-dive/hvac/l3-3-network-pressure.md:32,熱膨張,熱膨張;自然循環;密度の温度;粘度,熱膨張;自然循環;密度の温度,A04,浅,L3-3
 P27,物理,圧力の基準・膨張タンク・閉鎖系の圧力の決まり方,有,説明と実行（hvac L3-3）,book/deep-dive/hvac/l3-3-network-pressure.md:32,膨張タンク,膨張タンク;ExpansionVessel;開放系;閉鎖系;基準圧,膨張タンク;ExpansionVessel;開放系,A04,無,L3-3
-P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,浅,暖房の電力量を 1 日分だけ,book/chapters/10-building-thermal.md:47,電力量,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,ポンプ動力;消費電力;一次エネルギー,A03,浅,L2-3;L2-10
+P28,物理,ポンプ動力・消費電力・年間エネルギーの積算,有,説明・実行（hvac L2-3・L2-10。ポンプ動力と、ヒートポンプの暖房期の電力量の積算）,book/deep-dive/hvac/l2-10-seasonal-performance.md:26,電力量,ポンプ動力;消費電力;一次エネルギー;年間エネルギー,,A03,浅,L2-3;L2-10
 P29,物理,ダクト・風量・静圧（空気側の配管網）,有,説明（hvac L1-4・L2-4。ダクト網の計算は 1 文だけ）,book/deep-dive/hvac/l2-4-pipe-network.md:69,ダクト網,ダクト;風量;静圧;全圧;送風機,ダクト;風量;静圧,A03,無,L1-4;L2-3;L2-4
 P30,物理,RC 回路・ばね質点・集中熱容量（一室の熱）,有,説明・実行・演習（08・10 章）,book/chapters/10-building-thermal.md:6,時定数,,,-,有,
 P31,物理,蒸気サイクル（ランキン）の収支,有,説明・実行・演習（14 章）,book/chapters/14-clara.md:28,w_t,,,-,有,

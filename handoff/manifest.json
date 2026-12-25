@@ -1,6 +1,6 @@
 {
-  "git_base": "82d0d599dc8ac5345fe4d25baaa461fa90f7b10c",
-  "created_utc": "2026-12-25T07:53:57.698243+00:00",
+  "git_base": "54b46d22b4d7506e0374608eaff5b79b2ffb4cdc",
+  "created_utc": "2026-12-25T08:30:13.646211+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -508,6 +508,11 @@
       "sha256": "da8f5af887971d7d40846ad55227e2c4895beeccde9749fa8c22c2c2db29e7ea"
     },
     {
+      "path": "book/deep-dive/hvac/exercises/heatpump.md",
+      "size": 7551,
+      "sha256": "a9c00de5c9581e09566e4d8de6f5b008ed44491d66635669e65b8bb5d0ed80c3"
+    },
+    {
       "path": "book/deep-dive/hvac/exercises/hx.md",
       "size": 7207,
       "sha256": "e19a3c0bda2e2cf46cfdc8783006f7e19b3c04226841992e01c3b20bba7925ee"
@@ -539,8 +544,8 @@
     },
     {
       "path": "book/deep-dive/hvac/index.md",
-      "size": 22645,
-      "sha256": "c8fe49b4137447698dbdf4923b5bdbb0017d76e967717a700d297eef6c00486b"
+      "size": 22885,
+      "sha256": "8ac24968e416718e50c5f5600de9a2119cbeaafca2c1b449035238432db985ea"
     },
     {
       "path": "book/deep-dive/hvac/l1-1-psychrometrics.md",
@@ -588,6 +593,11 @@
       "sha256": "13d31989db902d1ed8ec95c88e75b248ce22ff5dc2b6bc810704977ee4372763"
     },
     {
+      "path": "book/deep-dive/hvac/l2-10-seasonal-performance.md",
+      "size": 12810,
+      "sha256": "452d2cf5c259c5caac2e02be3353f01f8b8ec9eb5be8e5a641842554143d005c"
+    },
+    {
       "path": "book/deep-dive/hvac/l2-12-wall-finite-difference.md",
       "size": 13963,
       "sha256": "54fe73468dad317c1592c66053e44537a01977bbecac1edea1daa0cde9065390"
@@ -626,6 +636,11 @@
       "path": "book/deep-dive/hvac/l2-8-cycle-losses.md",
       "size": 9281,
       "sha256": "5722e684503c42c2de857d46a4e74658c92c732bf56a836fb893a035953621ae"
+    },
+    {
+      "path": "book/deep-dive/hvac/l2-9-heat-pump-part-load.md",
+      "size": 13690,
+      "sha256": "0139856e96a6024f93320d63d459fb5820e194589245e9f81e913dbd836bab13"
     },
     {
       "path": "book/deep-dive/hvac/l3-1-moistair-media.md",
@@ -1959,8 +1974,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 82660,
-      "sha256": "261a5ce4073dc8d1f941c18ed296137bd7d3ed1008e82fe3c0906116769194f2"
+      "size": 84203,
+      "sha256": "7bc501c975b9f02054f2ef30ee5df339fce10469f12d932cc503da4fd3d621e5"
     },
     {
       "path": "book/index.md",
@@ -1969,8 +1984,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 172021,
-      "sha256": "2268ac8cb35c2f183cd4ce6a03a8464b4e12340ae29d0bf3af7a2d9a1df58a5b"
+      "size": 172794,
+      "sha256": "f98a4c652c7482d1293afe93f789bac8fec799fa6d2f654f2c2df68f14df90ca"
     },
     {
       "path": "book/start/browser.md",
@@ -2354,8 +2369,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 21919,
-      "sha256": "b3a79febb81b0caa7d952b75bdce678f3d3fc9b8161167fa7154ac2dd9c822ff"
+      "size": 22168,
+      "sha256": "47b5e27703236e51559512dde0d6afab9aaa83f605998c0159c35fb78f98f5e7"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -3136,6 +3151,91 @@
       "path": "data/hvac-envelope/l213_surface.csv",
       "size": 578,
       "sha256": "c6ad691da6e8867382f6c2632da9582ef98ec45796864b379a9834b3e06e6aff"
+    },
+    {
+      "path": "data/hvac-heatpump/README.md",
+      "size": 710,
+      "sha256": "b8fef9003eb5232899f4ad03f111a7835fd915ba8237fbc47d7b71b93e2c4959"
+    },
+    {
+      "path": "data/hvac-heatpump/cap.csv",
+      "size": 514,
+      "sha256": "855da46889b9eca4011d9036f66518842a1ecd74b1abfb7f74b94cca97a23b88"
+    },
+    {
+      "path": "data/hvac-heatpump/climate.csv",
+      "size": 306,
+      "sha256": "824a1ce06c31f343baabd96a7b43680979f008d6d0fe5056d815d3dd4c06e54a"
+    },
+    {
+      "path": "data/hvac-heatpump/cold.csv",
+      "size": 441,
+      "sha256": "844566a936b2b24317d04b1417372c4e80465f6aef46fa4dc9f4bdf0291d6097"
+    },
+    {
+      "path": "data/hvac-heatpump/cool.csv",
+      "size": 388,
+      "sha256": "007a787cd5d163733845d7096898125724a557e377bf2bccecb26c3244c2078b"
+    },
+    {
+      "path": "data/hvac-heatpump/defrost.csv",
+      "size": 585,
+      "sha256": "3581e3c767251e236f9fc115de518a6388af99d87e8c1c983137e4b076cf97f3"
+    },
+    {
+      "path": "data/hvac-heatpump/defrost.svg",
+      "size": 3792,
+      "sha256": "8b510b7abd3f7055f395a04b2eab5e9e9b4b653f72353847851cf701020abe05"
+    },
+    {
+      "path": "data/hvac-heatpump/dte.csv",
+      "size": 220,
+      "sha256": "939c3d0831efaae42b0078daeb73094d1241ecc6e02268329542780659413140"
+    },
+    {
+      "path": "data/hvac-heatpump/fall.csv",
+      "size": 339,
+      "sha256": "9b12a4825a1c860d83a872cb5f43d9e330b5ed362a393e87ebed668e2a393eb9"
+    },
+    {
+      "path": "data/hvac-heatpump/fixed.csv",
+      "size": 334,
+      "sha256": "472e7e738fa6416ebd96009fd0970d6c06b3c1fa865db6f2227654b0579a0ba9"
+    },
+    {
+      "path": "data/hvac-heatpump/frost.csv",
+      "size": 224,
+      "sha256": "32e40c06eebda7869b52e4d9fbedae75af9cad67a0e2f7cbbf4a2c231946d5ee"
+    },
+    {
+      "path": "data/hvac-heatpump/part.csv",
+      "size": 866,
+      "sha256": "7d1175fe2182bc60e6c5150d499b1283169df2f16be343d80c5c9e8a651dc132"
+    },
+    {
+      "path": "data/hvac-heatpump/part.svg",
+      "size": 5381,
+      "sha256": "2188a6644b8199f7858c5befdf9a681ca0aefcfe5d3ff3e626212966dd38d406"
+    },
+    {
+      "path": "data/hvac-heatpump/season.svg",
+      "size": 5933,
+      "sha256": "d9ae9c7f2be5bbede22e71fc8e438bf5785e7276ca0bf8711f2e3db3c27ebcde"
+    },
+    {
+      "path": "data/hvac-heatpump/three.csv",
+      "size": 230,
+      "sha256": "219c6c1f383bbdcf3c506e1d6d35aecdaf4053e2e46406f2837b43823459198c"
+    },
+    {
+      "path": "data/hvac-heatpump/toa.csv",
+      "size": 1044,
+      "sha256": "449a6896904731627ddb66f414c43035fc7d663b967af0e98f1ef944e3e05207"
+    },
+    {
+      "path": "data/hvac-heatpump/toa.svg",
+      "size": 5137,
+      "sha256": "7ce6ca42a9afcd07f197c5eccf0bd6c7ac5271f1ec9e9490eba416ebe1296a8b"
     },
     {
       "path": "data/hvac-hx-omc/omc_messages.txt",
@@ -6929,13 +7029,13 @@
     },
     {
       "path": "doc/plan/hvac-deep-dive.csv",
-      "size": 6038,
-      "sha256": "ca5c50f8b3f46c8429d2ae9f28f6bec774a30d2601785119fee3de11d09fede1"
+      "size": 6110,
+      "sha256": "a07e40df5a612286208b430135e149c4a368d1f6c904c8cc2ca7fa5f2fb93eb6"
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 188731,
-      "sha256": "c722022753f81e68cfe57090e5e0f50bcee184953316e9e7d2ec20099ae0f532"
+      "size": 189093,
+      "sha256": "84209973c771853d3e9ccebbf0ba7833e110bfaba754a087f1db568cc876a162"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -7139,8 +7239,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 547750,
-      "sha256": "2f2a28921e333757a1918e37c54d2ebed9d0d6e33b961bd96f1a803b504f31f5"
+      "size": 549601,
+      "sha256": "2ce028b369d7b70c58ab85459d3824d618db0d04d892236c0e05278cec2ad781"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -7189,8 +7289,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 170652,
-      "sha256": "52f10ccd5d86890333307f36fbeb0df74e92fb70aac96c2b64c0cd22f29b3825"
+      "size": 171557,
+      "sha256": "6c6982c62abe1743d29b8e25f0ca95b99d5c57dea454163ec8a2499504b65726"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -9368,6 +9468,16 @@
       "sha256": "30c1fc1544b803bf8cb3724deed606b1a5b360109feddcf46822faf4773e1fec"
     },
     {
+      "path": "doc/sessions/S225-hvac-heatpump/slides.html",
+      "size": 4260,
+      "sha256": "100df2d89012bef5661b9990c5f1b3da2a407275e261729f349d107a46866151"
+    },
+    {
+      "path": "doc/sessions/S225-hvac-heatpump/\u89e3\u8aac\u66f8.md",
+      "size": 5468,
+      "sha256": "b84c511bf7c1400c39e08d5e31853a85246cef001be4a88c0085cee13d324bba"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -9903,9 +10013,14 @@
       "sha256": "a99727dea0d4b161d2a2e6cba676a2abe2f87e1427b9afc75f5e76834d9f346e"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S225-hvac-heatpump.md",
+      "size": 3363,
+      "sha256": "f7f3982cd76960339f5db12d10c2f58f0dbce7e4e037f77170e956e75153fc15"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 30858,
-      "sha256": "1d71b9c7b4fec5568c2c6b2ed99dabc2c261cda345f46da4e3e6ba29848ce8c9"
+      "size": 31200,
+      "sha256": "49754ac6b4c56825380b4b177798a5fc6b36521ed342d55c8bc53939375da090"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -11051,6 +11166,11 @@
       "path": "log/work/2026-12-25-s224-hvac-second-pages-audit.md",
       "size": 5076,
       "sha256": "095cd7049dc7f31b1033286bc4d8b3307458411322d87e47d0dc2f169c007466"
+    },
+    {
+      "path": "log/work/2026-12-25-s225-hvac-heatpump.md",
+      "size": 8349,
+      "sha256": "8b79d28dbf52f9ffd20f9ad8134f7ee3a67b2921b4855abaae74dc39ec75eb0b"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -12348,6 +12468,11 @@
       "sha256": "0363e5a8b09ffb10b969280e577745aa2856c5dd3887f19d52bad0a069a60625"
     },
     {
+      "path": "src/Python/figures/fig_hvac_heatpump.py",
+      "size": 22221,
+      "sha256": "19bb7952bffdb9b1f5e2ced2226918c49344685fd68df262832fc34b9cff0f65"
+    },
+    {
       "path": "src/Python/figures/fig_hvac_hx.py",
       "size": 22940,
       "sha256": "83b46f2652cc99cb164416356ee2fafa370e980e6e6a3f4a4154186f72aa13ae"
@@ -12581,6 +12706,11 @@
       "path": "src/Python/hvac/envelope.py",
       "size": 12728,
       "sha256": "acc4f0956e83df8471cb164e9366889128851569989fd2edbcb98a97b0e6952c"
+    },
+    {
+      "path": "src/Python/hvac/heatpump.py",
+      "size": 21507,
+      "sha256": "c69e322e293a4212fd6f667d6a8227361d04474c0f9377fc84da61db10656e07"
     },
     {
       "path": "src/Python/hvac/hx.py",
@@ -13674,8 +13804,8 @@
     },
     {
       "path": "tests/test_deep_dive_shape.py",
-      "size": 18750,
-      "sha256": "e40cf4a1572452bd31b3cb8d15929a5815aeccfc8098b8750a1bb6b58a4df95e"
+      "size": 18781,
+      "sha256": "f8e78ba964339cbc772512841d6ee3e0e3807607381dac2aae9245c6a598405f"
     },
     {
       "path": "tests/test_entry_docs_counts.py",
@@ -13726,6 +13856,11 @@
       "path": "tests/test_hvac_envelope.py",
       "size": 17915,
       "sha256": "256c35594940b2bb820de0a6b3526772a183d31ed607fbdeb73aa069fa18d92b"
+    },
+    {
+      "path": "tests/test_hvac_heatpump.py",
+      "size": 23459,
+      "sha256": "ccf48d3ac7e9a76dd78ff5431357f4fcf99c50ca6db6631788a4df9e81d4206a"
     },
     {
       "path": "tests/test_hvac_hx.py",
@@ -14159,8 +14294,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4754,
-      "sha256": "9e4ef231c45f8668b51ed847c75220153fd1b2711004ef551b2e3e731cd427c2"
+      "size": 4783,
+      "sha256": "adb16413e29ed83d233b47454bc1d081e1d0d432e6fcc27e6699388ca25d2865"
     }
   ]
 }

@@ -13552,6 +13552,46 @@
       "checked_on": "2026-12-25"
     },
     {
+      "id": 1027,
+      "title": "EnergyPlus Engineering Reference `coils.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、暖房コイルの霜の節（表面温度の式、Δω、オンデマンドの霜取り）と、HSPF の節（ビンの式、部分負荷係数、Cd の既定）を読んだ。ファイル全体（約 540 KB）は読んでいない。版は固定でない（S225）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "部分負荷係数 1 − Cd(1 − X)、Cd の既定 0.25。表面温度 0.82 T − 8.589（℃）、霜取りの時間の割合 1/(1 + 0.01446/Δω)。HSPF は暖房期の熱と電力量の比で、ビンごとに負荷と能力を比べ、能力を超える分を抵抗加熱とする。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1028,
+      "title": "Heating seasonal performance factor（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Heating_seasonal_performance_factor",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で本文（wikitext、約 4.5 KB）を取得し、全体を読んだ。二次資料（S225）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "HSPF は暖房期の熱出力と使った電力量の比。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
       "id": 1039,
       "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Valves.mo`（掘り下げ hvac）",
       "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Valves.mo",

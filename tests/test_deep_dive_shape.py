@@ -227,7 +227,7 @@ class HvacSeries(unittest.TestCase):
         for r in plan_rows():
             if r['持ち分']:
                 shares.setdefault(r['持ち分'], []).append(r['ページ'])
-        self.assertEqual(shares, {'psychro': ['L1-1', 'L1-2', 'L2-1', 'L3-1'], 'hx': ['L1-3', 'L2-2'], 'pumpfan': ['L1-4', 'L2-3', 'L3-2'], 'envelope': ['L1-6', 'L2-12', 'L2-13'], 'refcycle': ['L1-5', 'L2-8', 'L3-4'], 'vent': ['L2-15', 'L2-16'], 'solar': ['L1-7', 'L1-8', 'L2-14'], 'network': ['L2-4', 'L2-5', 'L3-3']})
+        self.assertEqual(shares, {'psychro': ['L1-1', 'L1-2', 'L2-1', 'L3-1'], 'hx': ['L1-3', 'L2-2'], 'pumpfan': ['L1-4', 'L2-3', 'L3-2'], 'envelope': ['L1-6', 'L2-12', 'L2-13'], 'refcycle': ['L1-5', 'L2-8', 'L3-4'], 'vent': ['L2-15', 'L2-16'], 'solar': ['L1-7', 'L1-8', 'L2-14'], 'heatpump': ['L2-9', 'L2-10'], 'network': ['L2-4', 'L2-5', 'L3-3']})
 
     def test_index_matches_the_plan_and_the_files(self):
         self.assertEqual(index_errors(topic='hvac', expected=39), [])
