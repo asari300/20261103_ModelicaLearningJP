@@ -22,7 +22,6 @@
 | 蓄熱槽は、集中の熱容量とどこが違うか | L2-11・L3-5（準備中） |
 | 壁の層から、10 章の `G` を作るには。対流と放射は | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) |
 | 日射は、窓からどれだけ入るか | [L1-7](l1-7-solar-position.md)・[L2-14](l2-14-window-solar-gain.md) |
-| 年間の計算に使う気象データは、どんな形か | L1-8・L3-6（準備中） |
 | 換気と多室は、一室モデルに何を足すか | [L2-15](l2-15-ventilation-co2.md)・[L2-16](l2-16-multizone.md) |
 | 年間の計算に使う気象データは、どんな形か | [L1-8](l1-8-weather-data.md)・L3-6（準備中） |
 | 設備の容量は、何で決まるか。国内の計算方法とどう対応するか | L1-9・L2-17・L3-12（準備中） |

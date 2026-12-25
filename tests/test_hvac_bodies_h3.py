@@ -392,7 +392,7 @@ class L216(unittest.TestCase):
                     x = [-(a[1][1] * b[0] - a[0][1] * b[1]) / det, -(-a[1][0] * b[0] + a[0][0] * b[1]) / det]
                     out.append(x[room])
                 self.assertAlmostEqual(out[0], out[1], delta=1e-9 * abs(out[0]))
-        self.assertIn('C や G を変えても成り立ちます', page('l2-16-multizone'))
+        self.assertIn('`C` や `G` を変えても成り立ちます', page('l2-16-multizone'))
 
     def test_glossary_time_constant_ranges(self):
         c1, c2, g1, g2 = 1.0e6, 1.5e6, 60.0, 30.0
