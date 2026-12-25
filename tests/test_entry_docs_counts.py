@@ -26,6 +26,7 @@ def actual():
     sol, opt = 'book/deep-dive/solvers', 'book/deep-dive/optimization'
     plan = [l.split(',')[0] for l in read('doc/plan/hvac-deep-dive.csv').splitlines()[1:] if l]    # 熱流体・設備の物理の資料の計画（S215）。書いたページの数ではなく、計画の行数
     hvac = 'book/deep-dive/hvac'
+    lang_plan = [l.split(',')[0] for l in read('doc/plan/language-deep-dive.csv').splitlines()[1:] if l]    # Modelica 言語と道具の資料の計画（S248）。計画の行数
     # 書き手と別のワーカーによる監査の報告（S219〜S242）。S243 の整合の点検（`*-series-consistency.md`）は監査の報告ではない
     audits = sorted(ROOT.glob('doc/audit/*-hvac-*-pages.md'))
     findings = 0
@@ -44,7 +45,12 @@ def actual():
         'hvac_plan': len(plan), 'hvac1': sum(x.startswith('L1-') for x in plan), 'hvac2': sum(x.startswith('L2-') for x in plan), 'hvac3': sum(x.startswith('L3-') for x in plan),
         'hvac': count(f'{hvac}/l[123]-*.md'), 'hvac_exfiles': count(f'{hvac}/exercises/*.md'),
         'hvac_q': sum(len(re.findall(r'^### 問 ', p.read_text(encoding='utf-8'), re.M)) for p in (ROOT / hvac / 'exercises').glob('*.md')),
-        'hvac_audits': len(audits), 'hvac_findings': findings, 'dd_sets': count('book/deep-dive/*/index.md'),
+        'hvac_audits': len(audits), 'hvac_findings': findings,
+        # 掘り下げ資料の数は、書いたページのある系列（3 つ）と、計画だけの系列（S248 の language/。書いたページ 0）を分けて数える
+        'dd_sets': sum(1 for d in ROOT.glob('book/deep-dive/*/index.md') if list(d.parent.glob('l[123]-*.md'))),
+        'dd_planned': sum(1 for d in ROOT.glob('book/deep-dive/*/index.md') if not list(d.parent.glob('l[123]-*.md'))),
+        'lang_plan': len(lang_plan), 'lang1': sum(x.startswith('L1-') for x in lang_plan), 'lang2': sum(x.startswith('L2-') for x in lang_plan), 'lang3': sum(x.startswith('L3-') for x in lang_plan),
+        'lang': count('book/deep-dive/language/l[123]-*.md'),
         'ipynb': count('src/Jupyter/*.ipynb'), 'onb': count('src/OMNotebook/*.onb'),
         'browser_tests': len(re.findall(r'^    def test_', read('tests/browser_ui.py'), re.M)),
     }
@@ -109,6 +115,16 @@ CHECKS = [
     ('book/deep-dive/README.md', r'ページ数はソルバー (\d+)、最適化 (\d+)、熱流体・設備の物理 (\d+) です', ['sol', 'opt', 'hvac']),
     ('book/deep-dive/README.md', r'掘り下げ資料は (\d+) つあり', ['dd_sets']),
     ('README.md', r'掘り下げ資料は全部で (\d+) つ', ['dd_sets']),
+    ('README.md', r'language/index\.md\)（計画 (\d+) ページ、書いたページ (\d+)。L1 (\d+)・L2 (\d+)・L3 (\d+)', ['lang_plan', 'lang', 'lang1', 'lang2', 'lang3']),
+    ('book/index.md', r'language/index\.md\)（計画 (\d+) ページ、書いたページ (\d+)。', ['lang_plan', 'lang']),
+    ('HANDOFF.md', r'の計画(\d+)ページ、書いたページ(\d+)。S248の骨格', ['lang_plan', 'lang']),
+    ('FILES.md', r'language/index\.md\)（計画(\d+)ページ、書いたページ(\d+)）', ['lang_plan', 'lang']),
+    ('book/deep-dive/README.md', r'(\d+) ページを計画し、書いたページは (\d+) です', ['lang_plan', 'lang']),
+    ('doc/adr/0013-language-deep-dive-series.md', r'ページの計画は (\d+) ページ\*\*（L1 (\d+)・L2 (\d+)・L3 (\d+)）', ['lang_plan', 'lang1', 'lang2', 'lang3']),
+    ('book/deep-dive/language/index.md', r'全部で (\d+) ページを計画', ['lang_plan']),
+    ('book/deep-dive/language/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['lang1']),
+    ('book/deep-dive/language/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['lang2']),
+    ('book/deep-dive/language/index.md', r'### L3 [^（\n]*（(\d+) ページ', ['lang3']),
     ('README.md', r'(three) deep-dive reference sets \(35 pages on ODE/DAE solvers, 40 on optimization, sweeps and identification, (\d+) on the physics', ['dd_sets', 'hvac']),
     ('README.md', r'確かめる問い (\d+) 本（(\d+) 問）。監査は (\d+) 回で確認済みの指摘 (\d+) 件', ['hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
     ('HANDOFF.md', r'掘り下げ資料(\d+)つ（ソルバー(\d+)ページ、最適化(\d+)ページ、熱流体・設備の物理(\d+)ページ', ['dd_sets', 'sol', 'opt', 'hvac']),
@@ -170,6 +186,11 @@ class EntryDocsCountsTest(unittest.TestCase):
         self.assertEqual((real['dd_sets'], real['hvac_exfiles'], real['hvac_audits']), (3, 16, 9))
         self.assertGreaterEqual(real['hvac_q'], 117)
         self.assertGreaterEqual(real['hvac_findings'], 191)
+        # 計画だけの系列 language/（S248）は、書いたページが 0 のうちは掘り下げ資料の数に入れない（3 つのまま、計画中が 1 つ）。ページを書いたら、文書の数と一緒に直す
+        self.assertEqual(real['dd_planned'], 1)
+        self.assertEqual(real['lang_plan'], real['lang1'] + real['lang2'] + real['lang3'])
+        self.assertEqual((real['lang_plan'], real['lang1'], real['lang2'], real['lang3']), (28, 7, 13, 8))
+        self.assertLessEqual(real['lang'], real['lang_plan'])
 
     def test_the_check_fails_on_the_stale_numbers_it_was_written_for(self):
         real = {'jobs': 15, 'sol': 35, 'opt': 40, 'nb': 62}

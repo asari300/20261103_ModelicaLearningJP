@@ -17,6 +17,9 @@ S215 で、熱流体・設備の物理の系列（book/deep-dive/hvac/）の計�
 「状態」を今の状態にする。「計画」の列は、その主題を扱う予定のページ（hvac/index.md の L1-1 など。;区切り）。
 - 「本文に無い」の検査は、book/deep-dive/hvac/ を除いた本文で見る（入口の一覧に語を書くため）。用語集は、hvac のページを引く行（「hvac L」を含む）を除く。
 - 計画のページが全部「あり」になった行は、状態を「有」に変えて場所と錨の語を書く（変えないと落ちる）。1 つでも「あり」なら、その行の「本文に無い」の検査は外す。
+
+S248 で、第 4 の系列（book/deep-dive/language/、Modelica 言語と道具）の計画を足した。「計画」の列の `lang:L1-1` は、language/index.md の L1-1（hvac の L1-1 と区別する接頭辞）。
+「本文に無い」の検査は language/ も除く。用語集は、language のページを引く行（「language L」を含む）も除く。
 """
 import csv
 import json
@@ -39,22 +42,25 @@ def read_csv(name):
 
 
 def book_text():
-    """book/ の Markdown（references.md と book/deep-dive/hvac/ を除く）。用語集は、hvac のページを引く行を除く。"""
+    """book/ の Markdown（references.md と book/deep-dive/{hvac,language}/ を除く）。用語集は、hvac・language のページを引く行を除く。"""
     parts = []
     for p in sorted((ROOT / 'book').rglob('*.md')):
-        if p.name == 'references.md' or (ROOT / 'book/deep-dive/hvac') in p.parents:
+        if p.name == 'references.md' or any((ROOT / f'book/deep-dive/{s}') in p.parents for s in ('hvac', 'language')):
             continue
         text = p.read_text(encoding='utf-8')
         if p.name == 'glossary.md':
-            text = '\n'.join(l for l in text.splitlines() if 'hvac L' not in l)
+            text = '\n'.join(l for l in text.splitlines() if 'hvac L' not in l and 'language L' not in l)
         parts.append(text)
     return '\n'.join(parts)
 
 
 def hvac_states():
-    """book/deep-dive/hvac/index.md の一覧: {'L1-1': 'あり' or '準備中'}。"""
-    text = (ROOT / 'book/deep-dive/hvac/index.md').read_text(encoding='utf-8')
-    return {m[0]: m[1] for m in re.findall(r'^\| (L[123]-\d+) \|.*\|\s*(あり|準備中)\s*\|$', text, re.M)}
+    """hvac と language の入口の一覧: {'L1-1': 'あり' or '準備中'（hvac）, 'lang:L1-1': ...（language）}。"""
+    out = {}
+    for series, prefix in (('hvac', ''), ('language', 'lang:')):
+        text = (ROOT / f'book/deep-dive/{series}/index.md').read_text(encoding='utf-8')
+        out.update({prefix + m[0]: m[1] for m in re.findall(r'^\| (L[123]-\d+) \|.*\|\s*(あり|準備中)\s*\|$', text, re.M)})
+    return out
 
 
 def planned(row):
@@ -161,7 +167,7 @@ class Coverage(unittest.TestCase):
                 self.assertEqual(r['状態'], '有', r['id'])
                 self.assertTrue(planned(r), f'{r["id"]}: 計画が無い行は、状態を変えない')
                 self.assertTrue(written(r, states)[1], f'{r["id"]}: 計画のページが全部「あり」になるまで「有」にしない')
-                self.assertTrue(r['場所'].startswith('book/deep-dive/hvac/'), r['id'])
+                self.assertTrue(r['場所'].startswith(('book/deep-dive/hvac/', 'book/deep-dive/language/')), r['id'])
             elif written(r, states)[1] and planned(r):
                 self.assertEqual(r['状態'], '有', f'{r["id"]}: 計画のページが全部書かれた。状態を「有」に、場所・錨の語を書く（coverage.csv）')
 
@@ -223,19 +229,20 @@ class HvacPlan(unittest.TestCase):
 
     def test_every_hvac_candidate_row_has_a_plan_that_exists(self):
         rows = read_csv('coverage.csv')
-        states = hvac_states()
+        states = {k: v for k, v in hvac_states().items() if not k.startswith('lang:')}      # language の計画（lang:）は tests/test_deep_dive_shape.py が見る（S248）
         self.assertEqual(len(states), 39)
         used = set()
         for r in rows:
             cands = r['候補'].split(';')
             hvac = any(c.startswith('A') for c in cands) or r['id'] == 'L18'      # L18 は B04（湿り空気に要る部分だけ A01 の L3 へ）
+            plan = [x for x in planned(r) if not x.startswith('lang:')]
             if hvac:
-                self.assertTrue(planned(r), f'{r["id"]}: 熱流体・設備の候補の行に計画が無い')
-            for label in planned(r):
+                self.assertTrue(plan, f'{r["id"]}: 熱流体・設備の候補の行に計画が無い')
+            for label in plan:
                 self.assertIn(label, states, f'{r["id"]}: 計画の {label} が hvac/index.md に無い')
                 used.add(label)
             if not hvac:
-                self.assertEqual(r['計画'], '', r['id'])
+                self.assertEqual(plan, [], r['id'])
         self.assertEqual(used, set(states), '一覧のどのページも、どの行にも引かれていない')
 
     def test_written_helper_tells_partly_and_fully_written_rows(self):

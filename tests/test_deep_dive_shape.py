@@ -176,6 +176,7 @@ class DeepDiveShape(unittest.TestCase):
         self.assertTrue('deep-dive/solvers/index.md' in toc, '目次に入口が無い')
         self.assertTrue('deep-dive/optimization/index.md' in toc, '目次に最適化の入口が無い')
         self.assertTrue('deep-dive/hvac/index.md' in toc, '目次に熱流体・設備の物理の入口が無い')
+        self.assertTrue('deep-dive/language/index.md' in toc, '目次に Modelica 言語と道具の入口が無い')
 
 
 PLAN = ROOT / 'doc/plan/hvac-deep-dive.csv'
@@ -248,6 +249,132 @@ class HvacSeries(unittest.TestCase):
             self.assertTrue((ROOT / f'src/Python/hvac/{share}.py').is_file(), f'{path.name}: src/Python/hvac/{share}.py が無い')
             self.assertTrue((ROOT / f'tests/test_hvac_{share}.py').is_file(), f'{path.name}: tests/test_hvac_{share}.py が無い')
             self.assertIn(f'test_hvac_{share}.py', groups, f'{path.name}: tests/validation_groups.json に登録する')
+
+
+LANG_PLAN = ROOT / 'doc/plan/language-deep-dive.csv'
+LANG_HOW = {'omc', '診断', 'Python', '読むだけ'}      # omc = MSL だけのモデルを omc で実行、診断 = 壊したモデルを omc に掛けて診断を読む
+OTHER_PAGE = re.compile(r'(solvers|optimization|hvac) (L[123]-\d+(?:・L[123]-\d+)*)')
+CHAPTER_LINE = re.compile(r'\b(\d\d-[a-z0-9-]+\.md):(\d+)')
+
+
+def language_rows():
+    with LANG_PLAN.open(encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+class LanguageSeries(unittest.TestCase):
+    """第 4 の系列 language/（S248、Modelica 言語と道具）。ページの計画（doc/plan/language-deep-dive.csv）が正本で、入口の一覧・書いたページのファイルと照合する。
+    hvac/ と同じ形で、書いたページが 0 のうちも、増えていく途中も通る（「あり」の数と実ファイルが合えばよい）。"""
+
+    def test_the_plan_is_well_formed(self):
+        rows = language_rows()
+        labels = [r['ページ'] for r in rows]
+        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(labels), len(set(labels)))
+        for level, count in ((1, 7), (2, 13), (3, 8)):
+            self.assertEqual([l for l in labels if l.startswith(f'L{level}-')], [f'L{level}-{n}' for n in range(1, count + 1)])
+        self.assertEqual(len({r['題'] for r in rows}), 28, '題が重なっている')
+        self.assertEqual(len({r['ファイル'] for r in rows}), 28, 'ファイル名が重なっている')
+        for r in rows:
+            for key in ('題', '内容', '候補', '前提', '確かめ方', '持ち分', 'ファイル'):
+                self.assertTrue(r[key], f'{r["ページ"]}: {key} が空')
+            self.assertTrue(set(r['確かめ方'].split('・')) <= LANG_HOW, r['ページ'])
+            m = PAGE.match(r['ファイル'])
+            self.assertTrue(m, r['ページ'])
+            self.assertEqual(f'L{m.group(1)}-{m.group(2)}', r['ページ'])
+
+    def test_candidates_are_the_audit_b01_to_b10_with_the_reasons_for_each_difference(self):
+        # 監査の見積もり（candidates.csv の B 系列、23 ページ）と、計画のページ数。増減は ADR-0013 と入口に理由を書いた
+        audit = {}
+        with (ROOT / 'data/curriculum-gaps-2026-12/candidates.csv').open(encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if r['系列'] == 'B':
+                    audit[r['id']] = int(r['ページ数'])
+        self.assertEqual(sum(audit.values()), 23)
+        got = {}
+        for r in language_rows():
+            got[r['候補']] = got.get(r['候補'], 0) + 1
+        delta = {k: got[k] - audit[k] for k in audit}
+        # B01 +1（関数の規則を、配列の規則とは別の L2 のページに）、B03 +1（Documentation を L3 に）、B04 -1（湿り空気は hvac L3-1・冷媒は hvac L3-4 が書いた）、
+        # B05 +1（状態機械）、B06 +1（初期化の失敗を読む）、B10 +2（Blocks と Complex、OMEdit）
+        self.assertEqual(delta, {'B01': 1, 'B02': 0, 'B03': 1, 'B04': -1, 'B05': 1, 'B06': 1, 'B07': 0, 'B08': 0, 'B09': 0, 'B10': 2})
+        self.assertEqual(sum(got.values()), 28)
+
+    def test_the_first_batch_has_disjoint_shares_of_three_to_five_pages(self):
+        shares = {}
+        for r in language_rows():
+            shares.setdefault(r['持ち分'], []).append(r['ページ'])
+        self.assertEqual(shares, {'arrays': ['L1-1', 'L1-2', 'L2-1', 'L2-2'], 'annot': ['L1-4', 'L2-5', 'L3-4'], 'names': ['L2-3', 'L2-4', 'L2-6'], 'events': ['L1-3', 'L2-7', 'L3-1', 'L3-8'], 'diag': ['L1-5', 'L2-8', 'L2-9', 'L3-2'], 'analysis': ['L1-6', 'L2-10', 'L2-12', 'L3-6'], 'data': ['L1-7', 'L2-11', 'L3-3'], 'tools': ['L2-13', 'L3-5', 'L3-7']})
+        for share, pages_ in shares.items():
+            self.assertTrue(3 <= len(pages_) <= 5, share)
+
+    def test_prerequisites_name_pages_and_chapter_lines_that_exist(self):
+        rows = language_rows()
+        own = {r['ページ'] for r in rows}
+        other = {}
+        for series in ('solvers', 'optimization', 'hvac'):
+            for p in pages(topic=series):
+                m = PAGE.match(p.name)
+                other[(series, f'L{m.group(1)}-{m.group(2)}')] = p.name
+        for r in rows:
+            for cell in (r['前提'], r['内容']):
+                for series, chain in OTHER_PAGE.findall(cell):
+                    for label in chain.split('・'):
+                        self.assertIn((series, label), other, f'{r["ページ"]}: {series} {label} というページが無い')
+            rest = OTHER_PAGE.sub('', r['前提'])
+            for label in re.findall(r'(?<![\w-])L[123]-\d+', rest):
+                self.assertIn(label, own, f'{r["ページ"]}: 前提の {label} が計画に無い')
+            for name, line in CHAPTER_LINE.findall(r['前提']):
+                chapter = ROOT / 'book/chapters' / name
+                self.assertTrue(chapter.is_file(), f'{r["ページ"]}: {name}')
+                self.assertTrue(1 <= int(line) <= len(chapter.read_text(encoding='utf-8').splitlines()), f'{r["ページ"]}: {name}:{line}')
+
+    def test_every_uncovered_language_row_is_planned_on_a_page_that_exists(self):
+        # coverage.csv の「言語」の行のうち、監査のときに「無」「浅」で、hvac が計画していない行（25 行）と D02・D06 は、language の計画のページを指す
+        labels = {r['ページ'] for r in language_rows()}
+        with (ROOT / 'data/curriculum-gaps-2026-12/coverage.csv').open(encoding='utf-8', newline='') as f:
+            rows = list(csv.DictReader(f))
+        planned_rows = set()
+        for r in rows:
+            plan = [x for x in r['計画'].split(';') if x]
+            lang = [x[len('lang:'):] for x in plan if x.startswith('lang:')]
+            for label in lang:
+                self.assertIn(label, labels, f'{r["id"]}: {label}')
+            if lang:
+                planned_rows.add(r['id'])
+                self.assertEqual(len(lang), len(plan), f'{r["id"]}: hvac と language の計画が混ざっている')
+        todo = {r['id'] for r in rows if (r['分野'] == '言語' or r['id'] in ('D02', 'D06')) and r['監査時の状態'] in ('無', '浅')
+                and not [x for x in r['計画'].split(';') if x and not x.startswith('lang:')]}
+        self.assertEqual(planned_rows, todo)
+        self.assertEqual(len({i for i in planned_rows if i.startswith('L')}), 25)
+        self.assertTrue({'D02', 'D06', 'L33'} <= planned_rows)
+
+    def test_index_matches_the_plan_and_the_files(self):
+        self.assertEqual(index_errors(topic='language', expected=28), [])
+        text = (DEEP / 'language/index.md').read_text(encoding='utf-8')
+        rows = re.findall(r'^\| (L[123]-\d+) \| (.*?) \|.*\|\s*(あり|準備中)\s*\|$', text, re.M)
+        self.assertEqual([r[0] for r in rows], [r['ページ'] for r in language_rows()], '入口の一覧の順序が計画と違う')
+        for (label, cell, _), plan in zip(rows, language_rows()):
+            self.assertEqual(re.sub(r'^\[(.*)\]\(.*\)$', r'\1', cell), plan['題'], label)
+        written = {p.name for p in pages(topic='language')}
+        self.assertEqual(sum(r[2] == 'あり' for r in rows), len(written))
+
+    def test_written_pages_are_named_in_the_plan_and_have_their_test(self):
+        by_name = {r['ファイル']: r for r in language_rows()}
+        groups = json.loads((ROOT / 'tests/validation_groups.json').read_text(encoding='utf-8'))['core']
+        for path in pages(topic='language'):
+            self.assertIn(path.name, by_name, f'{path.name}: doc/plan/language-deep-dive.csv の「ファイル」の列に名前を書く')
+            share = by_name[path.name]['持ち分']
+            self.assertTrue((ROOT / f'tests/test_language_{share}.py').is_file(), f'{path.name}: tests/test_language_{share}.py が無い')
+            self.assertIn(f'test_language_{share}.py', groups, f'{path.name}: tests/validation_groups.json に登録する')
+
+    def test_the_toc_and_the_readme_point_to_the_entry_and_the_adr(self):
+        self.assertIn('deep-dive/language/index.md', (ROOT / 'book/index.md').read_text(encoding='utf-8'))
+        readme = (DEEP / 'README.md').read_text(encoding='utf-8')
+        for word in ('language/index.md', 'ADR-0013', 'Modelica 言語と道具の資料に特有の決まり'):
+            self.assertIn(word, readme)
+        adr = (ROOT / 'doc/adr/0013-language-deep-dive-series.md').read_text(encoding='utf-8')
+        self.assertIn('状態: 採用（既定で進めた。所有者の確認待ち', adr)
 
 
 class Detection(unittest.TestCase):

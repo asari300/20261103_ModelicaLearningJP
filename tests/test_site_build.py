@@ -190,7 +190,7 @@ class BuiltSite(unittest.TestCase):
         for md in found:
             self.assertEqual(plain(self.page(f'deep-dive/solvers/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
         built = sorted(p.relative_to(DIST).as_posix() for p in (DIST / 'deep-dive').rglob('index.html'))
-        solvers_built = [b for b in built if '/optimization/' not in b and '/hvac/' not in b]      # 最適化・熱流体の系列（S127・S215）は別に数える
+        solvers_built = [b for b in built if '/optimization/' not in b and '/hvac/' not in b and '/language/' not in b]      # 最適化・熱流体・言語の系列（S127・S215・S248）は別に数える
         exercises = sorted((deep / 'solvers/exercises').glob('*.md'))         # 確かめる問い（S173）。入口の「確かめる問い」の表から行く
         self.assertEqual(len(solvers_built), 2 + len(found) + len(exercises), built)          # README、入口、各ページ、確かめる問い。雛形（_TEMPLATE.md）は出さない
         index_hrefs = {v for _, _, v in self.page('deep-dive/solvers/index.html').refs}
@@ -235,6 +235,24 @@ class BuiltSite(unittest.TestCase):
         self.assertEqual(len(list((DIST / 'deep-dive/hvac').rglob('index.html'))), 1 + len(found) + len(exercises))
         self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('index.html').refs}, '目次から熱流体・設備の入口へ行けない')
         self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('deep-dive/index.html').refs}, '掘り下げの README から入口へ行けない')
+
+    def test_language_deep_dive_entry_is_built_and_lists_only_existing_pages(self):
+        # 第 4 の系列（S248、Modelica 言語と道具）。書いたページが 0 のうちは、入口と一覧だけ。ページが増えても同じ形で通る
+        deep = ROOT / 'book/deep-dive/language'
+        self.assertEqual(plain(self.page('deep-dive/language/index.html').h1), plain(md_h1(deep / 'index.md')))
+        found = sorted(deep.glob('l[123]-*.md'))
+        hrefs = {v for _, _, v in self.page('deep-dive/language/index.html').refs}
+        for md in found:
+            self.assertIn(f'{BASE}deep-dive/language/{md.stem}/', hrefs, f'入口に {md.name} へのリンクが無い')
+            self.assertEqual(plain(self.page(f'deep-dive/language/{md.stem}/index.html').h1), plain(md_h1(md)), md.name)
+        self.assertEqual(len([h for h in hrefs if h.startswith(f'{BASE}deep-dive/language/l')]), len(found), '入口が書いていないページへ張っている')
+        exercises = list((deep / 'exercises').glob('*.md'))
+        self.assertEqual(len(list((DIST / 'deep-dive/language').rglob('index.html'))), 1 + len(found) + len(exercises))
+        self.assertIn(f'{BASE}deep-dive/language/', {v for _, _, v in self.page('index.html').refs}, '目次から Modelica 言語と道具の入口へ行けない')
+        self.assertIn(f'{BASE}deep-dive/language/', {v for _, _, v in self.page('deep-dive/index.html').refs}, '掘り下げの README から入口へ行けない')
+        for series in ('solvers', 'optimization'):
+            self.assertIn(f'{BASE}deep-dive/language/', {v for _, _, v in self.page(f'deep-dive/{series}/index.html').refs}, f'{series} の入口から言語の入口へ行けない')
+            self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page(f'deep-dive/{series}/index.html').refs}, f'{series} の入口から hvac の入口へ行けない')
 
     def test_hvac_deep_dive_all_39_pages_and_16_exercises_are_built_with_tables_figures_and_code(self):
         # S246。計画の 39 ページがすべて書かれたので、数を決め打ちで守る（ページの追加・削除は入口と一緒に直す）。

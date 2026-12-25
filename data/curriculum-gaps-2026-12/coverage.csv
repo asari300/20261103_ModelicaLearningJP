@@ -1,37 +1,37 @@
 id,分野,主題,状態,深さ,場所,錨の語,探した語,本文に無い語,候補,監査時の状態,計画
-L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;各要素,配列式;多次元配列;size(,B01,無,
-L02,言語,for 方程式・for ループ（繰り返しの式）,無,,,,for 方程式;for ループ;繰り返し方程式,for 方程式;for ループ;繰り返し方程式,B01,無,
-L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01,浅,
-L04,言語,record（値の束・パラメータの束ね・データ用の record）,浅,名前だけ,book/chapters/03-language.md:22,この章では使わない,,,B01,浅,
-L05,言語,enumeration（列挙型）と型 type の定義,無,,,,enumeration;列挙型;型の別名の定義,enumeration;列挙型;型の別名の定義,B01,無,
-L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,浅,when だけ実行した例,book/chapters/03-language.md:74,`when`,,,B05,浅,
-L07,言語,noEvent・smooth・不連続の滑らかな置き換え,浅,名前と 1 段落,book/deep-dive/solvers/l1-7-dae-events.md:116,noEvent,,,B05,浅,
-L08,言語,条件付き宣言・if 方程式,浅,名前だけ,book/deep-dive/optimization/l3-1-omc-override-sweep.md:32,if 方程式,,,B01,浅,
-L09,言語,inner / outer（環境の共有）,浅,使い方の 1 行,book/chapters/09-fluid-media.md:47,inner Modelica.Fluid.System,,,B02,浅,
-L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05,浅,
-L11,言語,annotation（experiment・Icon・Dialog・choices）,浅,experiment と uses の説明だけ,book/chapters/03-language.md:53,annotation(...),,,B03,浅,
-L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03,無,
+L01,言語,配列と配列式（size・fill・sum・多次元）,無,,,,配列式;多次元配列;size(;Real x[;各要素,配列式;多次元配列;size(,B01,無,lang:L1-1;lang:L2-1
+L02,言語,for 方程式・for ループ（繰り返しの式）,無,,,,for 方程式;for ループ;繰り返し方程式,for 方程式;for ループ;繰り返し方程式,B01,無,lang:L1-1
+L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01,浅,lang:L2-2
+L04,言語,record（値の束・パラメータの束ね・データ用の record）,浅,名前だけ,book/chapters/03-language.md:22,この章では使わない,,,B01,浅,lang:L1-2
+L05,言語,enumeration（列挙型）と型 type の定義,無,,,,enumeration;列挙型;型の別名の定義,enumeration;列挙型;型の別名の定義,B01,無,lang:L1-2
+L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,浅,when だけ実行した例,book/chapters/03-language.md:74,`when`,,,B05,浅,lang:L1-3
+L07,言語,noEvent・smooth・不連続の滑らかな置き換え,浅,名前と 1 段落,book/deep-dive/solvers/l1-7-dae-events.md:116,noEvent,,,B05,浅,lang:L2-7
+L08,言語,条件付き宣言・if 方程式,浅,名前だけ,book/deep-dive/optimization/l3-1-omc-override-sweep.md:32,if 方程式,,,B01,浅,lang:L2-1
+L09,言語,inner / outer（環境の共有）,浅,使い方の 1 行,book/chapters/09-fluid-media.md:47,inner Modelica.Fluid.System,,,B02,浅,lang:L2-4
+L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05,浅,lang:L3-1
+L11,言語,annotation（experiment・Icon・Dialog・choices）,浅,experiment と uses の説明だけ,book/chapters/03-language.md:53,annotation(...),,,B03,浅,lang:L1-4
+L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03,無,lang:L3-4
 L13,言語,単位 unit と SI 型（式の単位の確認）,有,説明と実行（各章の単位の確認）,book/chapters/03-language.md:52,SI.HeatCapacity,,,-,有,
-L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=;単位の検査,displayUnit;quantity=;単位の検査,B03,無,
-L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,
-L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02,無,
+L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=;単位の検査,displayUnit;quantity=;単位の検査,B03,無,lang:L2-5
+L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,lang:L3-3
+L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02,無,lang:L2-3
 L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,説明と実行（06 章）,book/chapters/06-design.md:31,constrainedby,,,-,有,
 L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,有,説明・実行（hvac L3-1）,book/deep-dive/hvac/l3-1-moistair-media.md:13,MoistAir,,,B04,浅,L3-1
 L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,有,説明と実行（hvac L3-2・L3-3）,book/deep-dive/hvac/l3-3-network-pressure.md:34,ExpansionVessel,,,A03,浅,L3-2;L3-3
-L20,言語,CombiTimeTable・CSV と外部データの読み込み,無,,,,CombiTimeTable;CombiTable;readRealMatrix;ExternData,CombiTimeTable;CombiTable;readRealMatrix,B09,無,
-L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-,浅,
+L20,言語,CombiTimeTable・CSV と外部データの読み込み,無,,,,CombiTimeTable;CombiTable;readRealMatrix;ExternData,CombiTimeTable;CombiTable;readRealMatrix,B09,無,lang:L2-11
+L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-,浅,lang:L3-8
 L22,言語,未知数と方程式の数え方（checkModel・釣り合った model）,有,説明・実行・演習（03 章）,book/chapters/03-language.md:93,checkModel,,,-,有,
-L23,言語,構造的特異・過剰決定・不足決定の診断と直し方,浅,Rumoca の文脈で 1 回,book/deep-dive/solvers/l3-4-rumoca-solvers.md:90,構造的に特異,,,B06,浅,
-L24,言語,診断のフラグ（-d=・-lv=・警告の読み方）,浅,FMI・初期化の文脈の限定,book/deep-dive/optimization/l3-2-fmi-flags.md:29,-d=,,,B06,浅,
-L25,言語,Modelica モデルの回帰試験（ModelicaTest・参照結果との比較）,無,,,,ModelicaTest;compareVars;回帰試験;BuildingsPy,ModelicaTest;compareVars;回帰試験,B07,無,
-L26,言語,linearize・状態空間・伝達関数（omc の線形化）,無,,,,linearize;状態空間;TransferFunction;ModelicaLinearSystems,linearize;状態空間;TransferFunction,B08,無,
-L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,浅,入手先の 1 文だけ,book/chapters/02-environment.md:102,OMEdit,,,B10,浅,
+L23,言語,構造的特異・過剰決定・不足決定の診断と直し方,浅,Rumoca の文脈で 1 回,book/deep-dive/solvers/l3-4-rumoca-solvers.md:90,構造的に特異,,,B06,浅,lang:L2-8
+L24,言語,診断のフラグ（-d=・-lv=・警告の読み方）,浅,FMI・初期化の文脈の限定,book/deep-dive/optimization/l3-2-fmi-flags.md:29,-d=,,,B06,浅,lang:L3-2
+L25,言語,Modelica モデルの回帰試験（ModelicaTest・参照結果との比較）,無,,,,ModelicaTest;compareVars;回帰試験;BuildingsPy,ModelicaTest;compareVars;回帰試験,B07,無,lang:L2-12;lang:L3-6
+L26,言語,linearize・状態空間・伝達関数（omc の線形化）,無,,,,linearize;状態空間;TransferFunction;ModelicaLinearSystems,linearize;状態空間;TransferFunction,B08,無,lang:L1-6;lang:L2-10
+L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,浅,入手先の 1 文だけ,book/chapters/02-environment.md:102,OMEdit,,,B10,浅,lang:L3-7
 L28,言語,OMPython・.mos による自動化,有,実行した例（最適化の資料・付録）,book/deep-dive/optimization/l3-1-omc-override-sweep.md:68,OMPython,,,-,有,
 L29,言語,uses・ライブラリの版の読み方,有,説明と実行（11・12 章）,book/chapters/11-buildings.md:52,package.mo の uses,,,-,有,
-L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10,無,
-L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,
+L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10,無,lang:L3-5
+L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,lang:L3-8
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-,有,
-L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,
+L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,lang:L1-7
 P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
 P02,物理,顕熱と潜熱・除湿・加湿・結露,有,説明・実行（hvac L1-2）,book/deep-dive/hvac/l1-2-air-processes.md:15,潜熱,潜熱;除湿;加湿;結露,,A01,浅,L1-2
 P03,物理,熱交換器の計算（UA・LMTD・ε-NTU・向流と並流）,有,説明・実行（hvac L1-3 ほか）,book/deep-dive/hvac/l1-3-heat-exchanger.md:21,対数平均温度差,LMTD;対数平均温度差;有効度;heat exchanger,,A02,浅,L1-3;L2-2
@@ -101,11 +101,11 @@ I08,連携,実時間・HIL・SIL,有,説明（32 章・ソルバー L3-10）,boo
 I09,連携,CFD と 0D の連成（OpenFOAM・preCICE）,有,説明・実行・演習（26 章）,book/chapters/26-openfoam.md:105,preCICE,,,-,有,
 I10,連携,協調シミュレーションの master（通信刻み・代数ループ）,有,説明・実行・演習（25 章）,book/chapters/25-cosimulation.md:1,代数ループ,,,-,有,
 D01,実務,モデル化の手順（要求・仮定・粒度・検証の順の一般論）,浅,各章の「理想化」の記述だけ,book/chapters/10-building-thermal.md:15,簡略化,モデル化の手順;モデリングの手順;概念モデル;仮定の一覧,モデル化の手順;モデリングの手順;概念モデル,B10,浅,
-D02,実務,デバッグの手順（最小例への縮小・段階的に足す・エラーの読み方）,無,,,,最小例;エラーメッセージの読み方;警告の読み方;デバッグの手順,最小例;エラーメッセージの読み方;警告の読み方,B06,無,
+D02,実務,デバッグの手順（最小例への縮小・段階的に足す・エラーの読み方）,無,,,,最小例;エラーメッセージの読み方;警告の読み方;デバッグの手順,最小例;エラーメッセージの読み方;警告の読み方,B06,無,lang:L1-5
 D03,実務,流向の反転・ゼロ流量・逆流の扱い,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:64,allowFlowReversal,,,A05,浅,L2-7
 D04,実務,正則化（regularization）・滑らかな置換（流量のゼロ付近）,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:28,正則化,regularization;regularize;正則化の関数;m_flow_small,regularization;regularize;正則化の関数,A05,無,L2-7
 D05,実務,公称値（nominal）・スケーリング・流量の基準（m_flow_nominal）,有,説明・実行（hvac L2-6）,book/deep-dive/hvac/l2-6-nominal-values.md:14,m_flow_nominal,,,A05,浅,L2-6
-D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,無,,,,コンパイル時間;翻訳時間;プロファイラ;profiling,コンパイル時間;翻訳時間;プロファイラ,B10,無,
+D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,無,,,,コンパイル時間;翻訳時間;プロファイラ;profiling,コンパイル時間;翻訳時間;プロファイラ,B10,無,lang:L2-13
 D07,実務,ライセンス・再配布・知財,有,説明（34・35 章）,book/chapters/34-ip-cases.md:5,ライセンス,,,-,有,
 M01,数値,数値積分（Euler から BDF まで・剛性・刻み制御・DAE・イベント）,有,掘り下げ 35 ページと演習（ソルバー）,book/deep-dive/solvers/index.md:11,L1,,,-,有,
 M02,数値,掃引・感度・同定・最適化・多目的・MPC・不確かさ,有,掘り下げ 40 ページと演習（最適化）,book/deep-dive/optimization/index.md:11,L1,,,-,有,

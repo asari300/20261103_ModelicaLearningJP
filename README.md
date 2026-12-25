@@ -12,7 +12,8 @@
 
 - [日本語36章の目次](book/index.md)（章の外の入口も、ここから読める）
 - 章の外: [ソルバーの掘り下げ資料](book/deep-dive/solvers/index.md)（35ページ）・[最適化・スイープ・同定の掘り下げ資料](book/deep-dive/optimization/index.md)（40ページ）・[インストール無しで動かす入口](book/start/browser.md)・[付録 A Notebook で学ぶ](book/appendix/notebooks/index.md)（4ページ）。型は [掘り下げ資料とは](book/deep-dive/README.md)
-- 掘り下げ資料は全部で 3 つ。3 つ目の [熱流体・設備の物理の掘り下げ資料](book/deep-dive/hvac/index.md)（39 ページ。L1 9・L2 18・L3 12。S215 の骨格から S243 までで、計画の 39 ページをすべて書いた。[ADR-0011](doc/adr/0011-hvac-deep-dive-series.md)）。確かめる問い 16 本（117 問）。監査は 9 回で確認済みの指摘 191 件（書き手と別のワーカーが、失敗する試験か再計算で再現してから直した。未対応は 1 件）。omc の結果は手元の 1.28.0-dev.beta.2 で、教材と CI が固定する 1.27.2 では未実行
+- 掘り下げ資料は全部で 3 つ（書いたページがあるもの。計画中の 4 つ目は次の項目）。3 つ目の [熱流体・設備の物理の掘り下げ資料](book/deep-dive/hvac/index.md)（39 ページ。L1 9・L2 18・L3 12。S215 の骨格から S243 までで、計画の 39 ページをすべて書いた。[ADR-0011](doc/adr/0011-hvac-deep-dive-series.md)）。確かめる問い 16 本（117 問）。監査は 9 回で確認済みの指摘 191 件（書き手と別のワーカーが、失敗する試験か再計算で再現してから直した。未対応は 1 件）。omc の結果は手元の 1.28.0-dev.beta.2 で、教材と CI が固定する 1.27.2 では未実行
+- 掘り下げ資料の 4 つ目（計画中）: [Modelica 言語と道具の掘り下げ資料](book/deep-dive/language/index.md)（計画 28 ページ、書いたページ 0。L1 7・L2 13・L3 8。S248 の骨格で、ページは 1 枚も書いていない。[ADR-0013](doc/adr/0013-language-deep-dive-series.md)、状態は「採用（既定で進めた。所有者の確認待ち）」）
 - 確かめる問い（解答つき）: ソルバーの掘り下げ資料の [L1](book/deep-dive/solvers/exercises/l1.md)・[L2](book/deep-dive/solvers/exercises/l2.md)・[L3](book/deep-dive/solvers/exercises/l3.md)。最適化・スイープ・同定の資料にも同じ形の問い: [L1](book/deep-dive/optimization/exercises/l1.md)・[L2](book/deep-dive/optimization/exercises/l2.md)・[L3](book/deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは [入口](book/deep-dive/hvac/index.md)の表から 16 本に降りる
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
@@ -27,7 +28,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 
 | 場所 | 中身 |
 | --- | --- |
-| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）と、3 つ目の `deep-dive/hvac/`（熱流体・設備の物理。39 ページ、S215〜S243）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
+| `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）と、3 つ目の `deep-dive/hvac/`（熱流体・設備の物理。39 ページ、S215〜S243）、計画中の 4 つ目の `deep-dive/language/`（Modelica 言語と道具。計画 28 ページ、S248）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb` 1 本）、`marimo/`（章のノート 36 本と掘り下げ資料のノート 39 本、合わせて 75 本） |
