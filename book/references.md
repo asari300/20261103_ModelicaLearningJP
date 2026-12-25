@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 342 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 38 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 346 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 40 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 202 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 588 | 27 |
+| 合計 | | 594 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 586 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 592 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -820,3 +820,15 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [934] https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README — OMCompiler-3rdParty `Cdaskr/README`（DASKR は DASPK の変種で根探索を足す。DASSL との違い。掘り下げ L3-3） 〔本文、2026-12-23〕
 [935] https://raw.githubusercontent.com/OpenModelica/OMCompiler-3rdParty/dfc66f9ee9ab081c79a33bcb208e3b307f48f16f/Cdaskr/README.md — OMCompiler-3rdParty `Cdaskr/README.md`（DASKR を ANSI C に翻訳、最初は f2c。掘り下げ L3-3） 〔本文、2026-12-23〕
 [936] https://raw.githubusercontent.com/CogniPilot/rumoca/v0.10.4/crates/rumoca-solver-velimplicit/src/me_integrator.rs — Rumoca v0.10.4 `me_integrator.rs`（velimplicit は固定刻みの線形陰的 Euler、既定の刻み 1.0e-3。掘り下げ L3-4） 〔本文、2026-12-23〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L1-4・L2-3・L3-2、S218）
+
+`book/deep-dive/hvac/` のポンプ・ファンのページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。
+- 空き番号（欠番。本文では使われていない）: この節に振った範囲 [967]〜[978] のうち、[973]〜[978]。
+
+[967] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Machines.mo — Modelica Standard Library v4.1.0 `Fluid/Machines.mo`（`quadraticFlow` は 3 点の 2 次式で範囲外を直線で延ばす（626 行〜）。ポンプの相似則の揚程は 440 行、既定の効率 0.8 は 354 行。掘り下げ hvac L1-4・L2-3・L3-2） 〔本文、2026-12-25〕
+[968] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/PumpingSystem.mo — Modelica Standard Library v4.1.0 `Fluid/Examples/PumpingSystem.mo`（ポンプの曲線 `{0,0.25,0.5}`・`{100,60,0}`、`N_nominal=1200`。掘り下げ hvac L3-2） 〔本文、2026-12-25〕
+[969] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/Examples/PumpsParallel.mo — Buildings v12.1.2 `Fluid/Movers/Examples/PumpsParallel.mo`（2 台並列、150 s で片方を止めて逆流が出る例。掘り下げ hvac L3-2） 〔本文、2026-12-25〕
+[970] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/BaseClasses/Characteristics/pressure.mo — Buildings v12.1.2 `Fluid/Movers/BaseClasses/Characteristics/pressure.mo`（昇圧は `r_N^2*` 曲線、`r_N -> 0` で 2 次で 0 になる記述。掘り下げ hvac L3-2） 〔本文、2026-12-25〕
+[971] https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf — Improving Pumping System Performance: A Sourcebook for Industry, Second Edition（米国エネルギー省、Hydraulic Institute と共同、2006 年 5 月）（複数台の運転の効率の利点は曲線と需要に依存する。静圧の大きい系で回転数を下げすぎると不具合が出ることがある。掘り下げ hvac L2-3） 〔一部、2026-12-25〕
+[972] https://www.energy.gov/sites/prod/files/2014/05/f16/fan_sourcebook.pdf — Improving Fan System Performance: A Sourcebook for Industry（米国エネルギー省、AMCA と共同）（ファンの法則、空気密度 0.075 lb/ft³ を仮定した性能曲線の密度補正。掘り下げ hvac L1-4・L2-3） 〔一部、2026-12-25〕
