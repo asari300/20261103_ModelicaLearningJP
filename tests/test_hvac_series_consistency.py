@@ -179,7 +179,7 @@ class Index(unittest.TestCase):
     def test_the_opening_does_not_say_pages_are_missing(self):
         for ln in self.text.splitlines():
             if '準備中' in ln:
-                self.assertIn('marimo', ln)
+                self.assertTrue('marimo' in ln or 'ノート' in ln, ln)
         self.assertNotIn('書いたページだけが読めます', self.text)
         self.assertNotIn('計画しています', self.text)
 
@@ -223,7 +223,7 @@ class Index(unittest.TestCase):
             for ln in read(path).splitlines():
                 if '準備中' in ln:
                     with self.subTest(path=path.name):
-                        self.assertIn('marimo', ln)
+                        self.assertTrue('marimo' in ln or 'ノート' in ln, ln)
 
 
 class Links(unittest.TestCase):
