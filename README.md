@@ -13,7 +13,7 @@
 - [日本語36章の目次](book/index.md)（章の外の入口も、ここから読める）
 - 章の外: [ソルバーの掘り下げ資料](book/deep-dive/solvers/index.md)（35ページ）・[最適化・スイープ・同定の掘り下げ資料](book/deep-dive/optimization/index.md)（40ページ）・[インストール無しで動かす入口](book/start/browser.md)・[付録 A Notebook で学ぶ](book/appendix/notebooks/index.md)（4ページ）。型は [掘り下げ資料とは](book/deep-dive/README.md)
 - 掘り下げ資料は全部で 3 つ。3 つ目の [熱流体・設備の物理の掘り下げ資料](book/deep-dive/hvac/index.md)（39 ページ。L1 9・L2 18・L3 12。S215 の骨格から S243 までで、計画の 39 ページをすべて書いた。[ADR-0011](doc/adr/0011-hvac-deep-dive-series.md)）。確かめる問い 16 本（117 問）。監査は 9 回で確認済みの指摘 191 件（書き手と別のワーカーが、失敗する試験か再計算で再現してから直した。未対応は 1 件）。omc の結果は手元の 1.28.0-dev.beta.2 で、教材と CI が固定する 1.27.2 では未実行
-- 確かめる問い（解答つき）: ソルバーの掘り下げ資料の [L1](book/deep-dive/solvers/exercises/l1.md)・[L2](book/deep-dive/solvers/exercises/l2.md)・[L3](book/deep-dive/solvers/exercises/l3.md)。最適化・スイープ・同定の資料にも同じ形の問い: [L1](book/deep-dive/optimization/exercises/l1.md)・[L2](book/deep-dive/optimization/exercises/l2.md)・[L3](book/deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは、[入口](book/deep-dive/hvac/index.md)の表から 16 本に降りる
+- 確かめる問い（解答つき）: ソルバーの掘り下げ資料の [L1](book/deep-dive/solvers/exercises/l1.md)・[L2](book/deep-dive/solvers/exercises/l2.md)・[L3](book/deep-dive/solvers/exercises/l3.md)。最適化・スイープ・同定の資料にも同じ形の問い: [L1](book/deep-dive/optimization/exercises/l1.md)・[L2](book/deep-dive/optimization/exercises/l2.md)・[L3](book/deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは [入口](book/deep-dive/hvac/index.md)の表から 16 本に降りる
 - [HTMLスライド入口](slides/index.html)
 - [ライブラリ比較表](catalog/libraries.md) / [機械可読カタログ](catalog/libraries.json) / [互換性の注意](catalog/compatibility.md)
 - [用語集](book/glossary.md) / [一次情報](book/references.md)

@@ -16,7 +16,7 @@
 - ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす入口）
 - [付録 A Notebook で学ぶ](appendix/notebooks/index.md)（4 ページ。OMNotebook・Jupyter（Julia）・marimo を比べ、同じ RC を動かして記録と照合する）
 
-ソルバーの掘り下げ資料には、読んだあとに手を動かして確かめる問い（解答つき）があります: [L1](deep-dive/solvers/exercises/l1.md)・[L2](deep-dive/solvers/exercises/l2.md)・[L3](deep-dive/solvers/exercises/l3.md)。 最適化・スイープ・同定の資料にも同じ形の問いがあります: [L1](deep-dive/optimization/exercises/l1.md)・[L2](deep-dive/optimization/exercises/l2.md)・[L3](deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは、[入口](deep-dive/hvac/index.md)の「確かめる問い」の表から 16 本（117 問）に降ります。
+ソルバーの掘り下げ資料には、読んだあとに手を動かして確かめる問い（解答つき）があります: [L1](deep-dive/solvers/exercises/l1.md)・[L2](deep-dive/solvers/exercises/l2.md)・[L3](deep-dive/solvers/exercises/l3.md)。 最適化・スイープ・同定の資料にも同じ形の問いがあります: [L1](deep-dive/optimization/exercises/l1.md)・[L2](deep-dive/optimization/exercises/l2.md)・[L3](deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは [入口](deep-dive/hvac/index.md)の「確かめる問い」の表から 16 本（117 問）に降ります。
 
 ## 道筋のどこで章の外へ降りるか
 

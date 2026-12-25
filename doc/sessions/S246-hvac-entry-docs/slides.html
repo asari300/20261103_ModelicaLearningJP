@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S246 hvac がそろったことを入口の文書に反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S246 hvac がそろったことを入口の文書に反映">
+
+<section class="slide" id="S01">
+  <span class="tag">S246 · 2026-12-26 · hvac</span>
+  <h1>入口の文書を、書き上がった hvac に合わせる</h1>
+  <p class="lead">骨格（S215）の「計画 39 ページ」を、実物を数えた数に直し、数を守る試験を足した。</p>
+  <div class="big">39 ページ・演習 16 本（117 問）・監査 9 回（指摘 191 件）。omc は手元の 1.28.0-dev.beta.2 で、1.27.2 は未実行</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">直した文書</span>
+  <h1>実物を数えて書いた</h1>
+  <ul>
+    <li>README（日本語と English summary）・HANDOFF・FILES・STATUS（追記）</li>
+    <li>book/index.md・book/deep-dive/README.md・site/README.md</li>
+    <li>計画 rebuild.md・book.md、ADR-0011 の「結果」</li>
+    <li>日付つきの S171・S215 の記録は書き換えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">数</span>
+  <h1>数えた値</h1>
+  <table>
+    <tr><th>何を</th><th>値</th></tr>
+    <tr><td>ページ（L1・L2・L3）</td><td>39（9・18・12）</td></tr>
+    <tr><td>演習のファイル・問い</td><td>16・117</td></tr>
+    <tr><td>監査・確認済みの指摘</td><td>9 回・191 件（未対応 1）</td></tr>
+    <tr><td>掘り下げ資料</td><td>3 つ</td></tr>
+    <tr><td>サイトのページ</td><td>全体 220、hvac は 56</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="数える、古い文書で落ちる試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">数える</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box-accent" x="220" y="80" width="190" height="60" rx="10"/>
+    <text class="svg-text-b" x="315" y="116" text-anchor="middle">落ちる試験</text>
+    <line class="svg-line" x1="410" y1="110" x2="460" y2="110"/>
+    <rect class="svg-box" x="460" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="535" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">サイト</span>
+  <h1>hvac は最初から入っていた</h1>
+  <ul>
+    <li>collection の glob が <code>**/*.md</code> を読むので、コードは変えていない</li>
+    <li>目次から <code>/deep-dive/hvac/</code> へ、README からも辿れる</li>
+    <li>3 ページ（L1-1・L2-7・L3-9）の表・図・コードの数は Markdown と同じ</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><span class="n">220</span><span class="l">サイトのページ</span></div>
+    <div class="kpi"><span class="n">56</span><span class="l">hvac のページ</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">リンク切れ</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>CLAUDE.md の §2 の表に hvac を足すか（所有者が決める）</li>
+    <li>ソルバー・最適化の入口から hvac への導線を足すか</li>
+    <li>計画の CSV を index.md に合わせるか</li>
+    <li>omc の記録を 1.27.2 で取り直すか、CI の版を上げるか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
