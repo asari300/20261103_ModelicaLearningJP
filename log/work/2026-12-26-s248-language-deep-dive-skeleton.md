@@ -36,7 +36,10 @@
 - 先に失敗することを確かめた: `LanguageSeries` を書いた時点で、入口・目次・ADR・README が無く 2 件が落ち（入口の読み込みで ERROR 1、目次の導線で FAIL 1）、計画の形の 6 件は通った。入口を書いたあと全部通った。
 - `test_deep_dive_shape`・`test_entry_docs_counts`・`test_curriculum_gaps`・`test_references_status`: 55 件 OK（最初に落ちた 3 件は、`book/index.md` の文に「名前の解決」を書いたことと、`HvacPlan` が language の `lang:` を数えたこと。文を直し、試験を hvac だけに限った）。
 - `check_docs.py`: 文書 1009 件・相対リンク 2198 件・切れ 0 件、スライド OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 62 モジュール・702 ファイル・差 0・エラー 0。`build_slides.py`: 36 章・489 枚、`slides/index.html` だけが変わる。
-- サイト・core の全体・manifest・漏洩検査: 下の追記。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --ignore-scripts`、`npm run build`）: 221 ページ（220 + 入口 1。language は入口の 1 ページ）、`tests/test_site_build.py` 18 件 OK（足した 1 件を含む）。
+- core の全体（`validate_all.py`、手元、1108 秒）: 1 回目は PASS 2595・FAIL 1・SKIP 0。落ちたのは `test_omc_version_drift.Impact.test_every_listed_line_still_has_its_match` で、ソルバー・最適化の入口に足した段落（2 行）が、`optimization/index.md:176` を指す一覧の行をずらしたため。行を足さず、位置づけの段落の末尾に 1 文を続ける形に直した。直したあと、`test_omc_version_drift`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_curriculum_gaps`・`test_references_status`（71 件）は OK、サイトの試験 18 件 OK、`validate_repository.py` 0 件、`check_docs.py` 切れ 0 件。core の全体は 2 回目を回していない（直した行以外の変更は無い）。
+- 漏洩検査: コミットごとに、ステージした差分の絶対パス・ログイン名・ホスト名・お金に関わる語を grep して 0 件（`mermaid` の語は図の囲みだけ）。`git log main..HEAD --format=%ae` は noreply のみ。
+- 権限の拒否: 1 回。解説書の記録の作成と同じコマンドの末尾に、標準入力で渡す Python の呼び出し（中身の無いもの）を誤って入れ、自動の判定に拒否された。実行されず、別の手段で通していない（記録は Write で書き直した）。
 - 外部の取得: 3 回（仕様 3.6 の目次、OpenModelica User's Guide の開発版と 1.27 の目次）。すべて HTTP 200。403 なし。User-Agent は既定。
 - yomiyasu: run 1 回と verify（入口の全文、候補 13 → 6）。
 - CI の run ID: 【親が記入】
