@@ -42,6 +42,7 @@
 - 取り込み: main は 36f8e7d のまま動かず、衝突なし。
 - 実行した範囲: 標準ライブラリの Python（3.14.7）。omc・実 FMU・実 CFD・実機は使っていない。
 - CI: 【親が記入】
+- 親の記録（2026-12-25、統合の前）: core の全体は手元では未実行（CPU）。ワーカーも親も、ほかの作業で load average が 12〜22・idle が 40% 未満の状態が続き、条件を満たさなかった（親は 20 回・20 分待った）。core は CI の core ジョブで確かめる（試験は可能な限り GitHub Actions、の決まりのとおり）。手元で通したのは、ワーカーの関連の 74 件・`build_figures.py --check`・`validate_repository.py`・`check_docs.py`・サイトのビルド。
 
 ## 残したこと
 
