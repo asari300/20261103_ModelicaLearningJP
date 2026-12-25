@@ -367,7 +367,8 @@ jobs:
           got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
           test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
           sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          # S233: 取得元は版ごとの保管庫（流動の apt の release は 2026-12-25 に 1.28.0 だけになった。ADR-0012）
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/omc/builds/linux/releases/1.27.2/ noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
           sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
       - uses: actions/cache@v6
@@ -425,7 +426,8 @@ jobs:
           got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
           test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
           sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          # S233: 取得元は版ごとの保管庫（流動の apt の release は 2026-12-25 に 1.28.0 だけになった。ADR-0012）
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/omc/builds/linux/releases/1.27.2/ noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
           sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
       - uses: actions/cache@v6
@@ -638,7 +640,8 @@ jobs:
           got=$(gpg --show-keys --with-colons "$RUNNER_TEMP/openmodelica.asc" | awk -F: '/^(pub|sub):/{t=$1} /^fpr:/&&t=="pub"{print $10}' | sort | paste -sd' ')
           test "$got" = "$OPENMODELICA_KEY_FPRS" || { echo "OpenModelica の鍵の指紋が公式の告知と違う: $got"; exit 1; }
           sudo gpg --dearmor -o /usr/share/keyrings/openmodelica-keyring.gpg < "$RUNNER_TEMP/openmodelica.asc"
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
+          # S233: 取得元は版ごとの保管庫（流動の apt の release は 2026-12-25 に 1.28.0 だけになった。ADR-0012）
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/omc/builds/linux/releases/1.27.2/ noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update -q
           sh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1
       - uses: actions/setup-python@v6

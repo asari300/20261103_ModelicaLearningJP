@@ -9,6 +9,7 @@
 - ESI の deb のキャッシュが当たったら、SHA-256 の一覧と照合して配布元に接続せず入れる（S134）。一覧が無い・合わないときの落ち先、一覧と ESI_DEB_MIN・ファイル名の整合、stale が接続できなくても落ちないこと。
 - どの試験の群もどこかのジョブで回る。core を回すのは core ジョブだけで、ほかのジョブは `validate_all.py --no-core` で自分の群だけを回す（S148）。
 - ESI の deb のキャッシュと失敗時の診断（S060）: precice-openfoam の step の順（戻す → 入れる → 保存）、キーに版が入ること、actions の固定の流儀、scripts/esi-deb-cache.sh の動き（偽の archives・partial で。実際の apt・キャッシュでは回していない）。
+- OpenModelica を入れる 3 か所は、版ごとの保管庫（1.27.2）を取得元にし、流動の apt の release を使わない（S233、ADR-0012）。
 shortcut: 字下げと `- ` 始まりで step を切るだけ。ジョブの書き方を変えたら（anchors、reusable workflow など）ここも直す。
 """
 import gzip
@@ -551,6 +552,38 @@ class CiWorkflowFingerprints(unittest.TestCase):
         m = re.search(r'^  OPENMODELICA_KEY_FPRS: "([0-9A-F ]+)"$', text, re.M)
         self.assertIsNotNone(m)
         self.assertEqual([len(x) for x in m.group(1).split()], [40, 40])
+
+
+OMC_ARCHIVE = 'https://build.openmodelica.org/omc/builds/linux/releases/1.27.2/ noble release'
+OMC_PIN = 'omc=1.27.2-1 omlibrary=1.27.2-1'
+ADR_0012 = CI.parents[2] / 'doc/adr/0012-omc-1-27-2-from-release-archive.md'
+
+
+def omc_source_problems(text):
+    """OpenModelica を入れる行が、版ごとの保管庫と 1.27.2-1 の固定で揃っているか（S233）。流動の apt の release は 1.28.0 だけになった。"""
+    lines = [l for l in text.splitlines() if 'sources.list.d/openmodelica.list' in l]
+    out = [f'取得元が保管庫の行でない: {l.strip()}' for l in lines if f'{OMC_ARCHIVE}"' not in l]
+    out += [f'流動の apt を取得元にしている: {l.strip()}' for l in text.splitlines() if re.search(r'build\.openmodelica\.org/apt\s+noble\b', l)]
+    pins = text.count(f'--no-install-recommends {OMC_PIN}')
+    if not lines or len(lines) != pins:
+        out.append(f'取得元の行 {len(lines)} 本と固定 {pins} 本が揃わない')
+    return out
+
+
+class OpenModelicaArchiveSource(unittest.TestCase):
+    def test_every_openmodelica_install_uses_the_1_27_2_archive(self):
+        text = CI.read_text(encoding='utf-8')
+        self.assertEqual(omc_source_problems(text), [])
+        self.assertEqual(text.count('sources.list.d/openmodelica.list'), 3)       # buildings・openmodelica・ibpsa-aixlib
+
+    def test_detects_the_floating_release_index(self):
+        bad = 'echo "deb [signed-by=k] https://build.openmodelica.org/apt noble release" | sudo tee /etc/apt/sources.list.d/openmodelica.list\nsh scripts/apt-install.sh 300 --no-install-recommends omc=1.27.2-1 omlibrary=1.27.2-1\n'
+        self.assertEqual(len(omc_source_problems(bad)), 2)
+
+    def test_adr_0012_records_the_same_pin_and_url(self):
+        adr = ADR_0012.read_text(encoding='utf-8')
+        for needle in ('1.27.2-1', OMC_ARCHIVE.split(' ')[0], 'OPENMODELICA_KEY_FPRS'):
+            self.assertIn(needle, adr)
 
 
 if __name__ == '__main__':
