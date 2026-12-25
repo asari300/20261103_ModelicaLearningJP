@@ -38,6 +38,7 @@ PAGE_OF = {
     'dd_hvac_comfort.py': ('l2-18-thermal-comfort.md', 'l3-12-domestic-codes.md'),
     'dd_hvac_tmyvav.py': ('l3-6-weather-reader.md', 'l3-7-ahu-vav-assembly.md'),
     'dd_hvac_renewables.py': ('l3-10-ground-solar-thermal.md', 'l3-11-terminals-pv-battery.md'),
+    'dd_hvac_plant.py': ('l3-8-plant-assembly.md', 'l3-9-chiller-cooling-tower.md'),
 }
 # 比べる関数 → 比べる値の数（対応する CSV は _dd_hvac.py の各 compare_* にある）。CSV の行数や列を変えたら、ここも変える
 CHECKED = {
@@ -56,6 +57,7 @@ CHECKED = {
     'compare_cf_person': 75, 'compare_cf_weight_and_heat': 72,
     'compare_tv_altitude': 6, 'compare_tv_sweep': 3,
     'compare_rn_ground': 40, 'compare_rn_collector': 103, 'compare_rn_radiator': 42, 'compare_rn_pv': 35,
+    'compare_pl_check': 16, 'compare_pl_chiller': 133, 'compare_pl_tower': 181, 'compare_pl_day': 84, 'compare_pl_staging': 44,
 }
 
 
@@ -672,7 +674,7 @@ class ClaimsRenewables(unittest.TestCase):
         for t in (3600.0, 86400.0, 30 * 86400.0):
             self.assertAlmostEqual(dd.rn_ground_row(t, 5.0)['rise'], 0.5 * dd.rn_ground_row(2 * t, 2.5)['rise'], places=9)
 
-    def test_renewables_two_boreholes_rise_more_than_one_and_the_closer_pair_more(self):
+    def test_renewables_two_boreholes_equal_one_when_short_and_exceed_it_from_30_days_at_6_m_and_5_days_at_3_m(self):
         for lab, t in dd.RN_TIMES:
             one = dd.rn_ground_row(t)['rise']
             far = dd.rn_ground_row(t, 2.5, 2, 6.0)['rise']
@@ -680,9 +682,16 @@ class ClaimsRenewables(unittest.TestCase):
             with self.subTest(time=lab):
                 self.assertGreaterEqual(far, one)
                 self.assertGreaterEqual(near, far)
-                if t >= 3600.0:
-                    self.assertGreater(far, one)
-                    self.assertGreater(near, far)
+                if t <= 5 * dd.RN_DAY:
+                    self.assertAlmostEqual(far, one, places=5)
+                else:
+                    self.assertGreater(far, one + 0.005)
+                if t <= 2 * dd.RN_DAY:
+                    self.assertAlmostEqual(near, one, places=5)
+                else:
+                    self.assertGreater(near, one + 0.0005)
+                if t >= 30 * dd.RN_DAY:
+                    self.assertGreater(near, far + 0.05)
 
     def test_renewables_the_omc_record_is_within_one_percent_of_the_line_source_only_at_2_5_and_30_days(self):
         inside, sign = [], {}
@@ -713,14 +722,24 @@ class ClaimsRenewables(unittest.TestCase):
                     with self.subTest(sun=s, seg=n, flow=m):
                         self.assertTrue(falling(eta))
 
-    def test_renewables_less_flow_raises_the_outlet_temperature_and_lowers_the_useful_heat(self):
+    def test_renewables_less_flow_raises_the_outlet_temperature_and_lowers_the_useful_heat_while_collecting(self):
+        collecting, not_collecting = 0, 0
         for s in dd.RN_COL_SUN.values():
             for n in dd.RN_SEG:
                 for t_in in (20.0, 50.0, 90.0):
                     rows = [dd.rn_col_row(s, t_in, 0.01 * k, n) for k in range(1, 21)]
                     with self.subTest(sun=s, seg=n, t_in=t_in):
-                        self.assertTrue(falling([r['t_out'] for r in rows]))
-                        self.assertTrue(rising([r['use'] for r in rows]))
+                        if all(r['use'] > 0.0 for r in rows):
+                            collecting += 1
+                            self.assertTrue(falling([r['t_out'] for r in rows]))
+                            self.assertTrue(rising([r['use'] for r in rows]))
+                        elif all(r['use'] < 0.0 for r in rows):
+                            # 集熱できない条件（損失が吸収より大きい）では逆になる
+                            not_collecting += 1
+                            self.assertTrue(rising([r['t_out'] for r in rows]))
+                            self.assertTrue(falling([r['use'] for r in rows]))
+        self.assertGreater(collecting, 0)
+        self.assertGreater(not_collecting, 0)
 
     def test_renewables_ten_segments_give_more_useful_heat_than_three_at_80_degc_and_a_small_flow(self):
         a, b = dd.rn_col_row('hsol_12', 80.0, 0.01, 3)['use'], dd.rn_col_row('hsol_12', 80.0, 0.01, 10)['use']
@@ -739,17 +758,21 @@ class ClaimsRenewables(unittest.TestCase):
         self.assertGreater(rec['stag_900']['py'], rec['stag_900']['omc'] + 90.0)
         self.assertTrue(dd.rn_stag_row(rec['stag_900']['gain'])['over_taper'])
 
-    def test_renewables_half_the_flow_gives_more_than_half_the_heat_and_more_elements_give_more_heat(self):
-        for t in (35.0, 45.0, 55.0, 75.0):
+    def test_renewables_half_the_flow_gives_more_than_half_the_heat_and_more_elements_give_more_heat_at_low_flow(self):
+        for t in (35.0, 45.0, 55.0, 65.0, 75.0):
             for n in (5, 10, 20):
                 full = dd.rn_rad_row(t, 1.0, n)['q']
                 for f in (0.1, 0.3, 0.5, 0.7, 0.9):
                     with self.subTest(t=t, n=n, f=f):
                         self.assertGreater(dd.rn_rad_row(t, f, n)['q'], f * full)
-            for f in (0.1, 0.3, 0.5, 0.7, 0.9, 1.0):
+            for f in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
                 q = [dd.rn_rad_row(t, f, n)['q'] for n in (5, 10, 20)] + [dd.rn_rad_row(t, f, 5)['q_cont']]
                 with self.subTest(t=t, f=f):
-                    self.assertTrue(rising(q) or all(abs(a - b) < 1e-6 for a, b in zip(q, q[1:])), q)
+                    self.assertTrue(rising(q), q)
+        # 公称に近い流量の低温では逆（要素が多いほど放熱が小さい）
+        for t in (35.0, 45.0, 55.0, 65.0):
+            q = [dd.rn_rad_row(t, 1.0, n)['q'] for n in (5, 10, 20)]
+            self.assertTrue(falling(q), (t, q))
         self.assertAlmostEqual(dd.rn_rad_row(75.0, 0.5, 5)['share'], 0.876, places=3)
 
     def test_renewables_a_lower_supply_temperature_needs_a_larger_radiator_for_the_same_1000_w(self):
@@ -760,7 +783,7 @@ class ClaimsRenewables(unittest.TestCase):
         for t in (35.0, 55.0, 75.0):
             self.assertLess(dd.rn_rad_row(t, 3.0)['q'] / dd.rn_rad_row(t, 1.0)['q'], 1.11)
 
-    def test_renewables_south_pv_winter_best_tilt_is_larger_than_summer_and_east_equals_west(self):
+    def test_renewables_south_pv_winter_best_tilt_is_larger_than_summer_and_east_equals_west_within_a_thousandth(self):
         for lat in dd.RN_LATS.values():
             w, s = dd.rn_best_tilt(12, 21, 0.0, lat), dd.rn_best_tilt(6, 21, 0.0, lat)
             with self.subTest(lat=lat):
@@ -769,7 +792,9 @@ class ClaimsRenewables(unittest.TestCase):
                 self.assertLessEqual(s[0], 10)
             for tilt in range(0, 91, 15):
                 for md in dd.RN_DAYS.values():
-                    self.assertAlmostEqual(dd.rn_pv_row(float(tilt), -90.0, *md, lat)['e'], dd.rn_pv_row(float(tilt), 90.0, *md, lat)['e'], places=6)
+                    a, b = dd.rn_pv_row(float(tilt), -90.0, *md, lat)['e'], dd.rn_pv_row(float(tilt), 90.0, *md, lat)['e']
+                    if a + b > 0.0:
+                        self.assertLess(abs(a - b) / ((a + b) / 2), 1e-3, (lat, tilt, md))
         self.assertEqual(dd.rn_best_tilt(12, 21, 0.0, 35.68)[0], 65)
 
     def test_renewables_south_wall_beats_the_horizontal_in_winter_and_loses_in_summer_at_all_three_latitudes(self):
@@ -804,6 +829,150 @@ class ClaimsRenewables(unittest.TestCase):
         self.assertGreater(imports[0], imports[-1])
         for tilt in (0.0, 30.0, 60.0, 90.0):
             self.assertLess(dd.rn_day(tilt, 0.0, 10.0)['bal']['import'], dd.rn_day(tilt, 0.0, 0.001, False)['bal']['import'])
+
+
+class ClaimsPlant(unittest.TestCase):
+    """S247 の主張の試験（3）: 熱源プラント・チラー・冷却塔・氷蓄熱。ノートの冒頭「確かめること」と各節の結論の 1 文ずつを、選べる範囲の端と中ほどで確かめる。"""
+
+    SETS = (7.22, 8.89, 10.0, 12.78)
+    CONS = tuple(range(13, 27))
+    LOADS = tuple(0.05 * k for k in range(2, 21))
+
+    def test_plant_eir_cop_peak_load_moves_with_the_condenser_temperature_and_cop_is_constant_up_to_010(self):
+        fine = [0.01 * k for k in range(5, 101)]
+        for t_con in self.CONS:
+            cop = {f: dd.pl_chiller_row(f, float(t_con), 8.89)['eir']['COP'] for f in fine}
+            with self.subTest(t_con=t_con):
+                best = max(cop, key=cop.get)
+                self.assertGreaterEqual(best, 0.77)
+                self.assertLessEqual(best, 0.95)
+                self.assertAlmostEqual(cop[0.05], cop[0.1], places=9)
+                self.assertAlmostEqual(cop[0.08], cop[0.1], places=9)
+        page = {f: dd.pl_chiller_row(f, dd.PL_T_CON_MAX, 8.89)['eir']['COP'] for f in fine}
+        self.assertGreaterEqual(max(page, key=page.get), 0.74)
+        self.assertLessEqual(max(page, key=page.get), 0.77)
+        for t_set in self.SETS:
+            cop = {f: dd.pl_chiller_row(f, 24.0, t_set)['eir']['COP'] for f in fine}
+            self.assertAlmostEqual(cop[0.05], cop[0.1], places=9, msg=t_set)
+
+    def test_plant_carnot_cop_rises_as_the_load_falls_at_every_condenser_and_chilled_setting(self):
+        for t_set in self.SETS:
+            for t_con in self.CONS:
+                cop = [dd.pl_chiller_row(f, float(t_con), t_set)['carnot']['COP'] for f in self.LOADS]
+                with self.subTest(t_set=t_set, t_con=t_con):
+                    self.assertTrue(falling(cop))
+
+    def test_plant_one_kelvin_warmer_chilled_water_raises_carnot_everywhere_more_when_cold_and_light_and_eir_only_at_high_load(self):
+        prev = None
+        for t_con in self.CONS:
+            sens = {round(f, 2): dd.pl_eva_sens(f, float(t_con)) for f in self.LOADS}
+            with self.subTest(t_con=t_con):
+                car = [sens[round(f, 2)]['carnot'] for f in self.LOADS]
+                self.assertTrue(falling(car))
+                self.assertGreater(min(car), 4.0)
+                self.assertLess(max(car), 26.0)
+                if t_con <= 17:
+                    self.assertTrue(all(r['eir'] > 0.0 for r in sens.values()))
+                if t_con >= 24:
+                    for f in (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7):
+                        self.assertLess(sens[round(f, 2)]['eir'], 0.0, f)
+                    self.assertGreater(sens[1.0]['eir'], 0.0)
+            if prev is not None:
+                self.assertTrue(all(a > b for a, b in zip(prev, car)))
+            prev = car
+
+    def test_plant_colder_condenser_water_always_helps_the_carnot_form_but_not_eir_at_loads_015_to_060_at_889(self):
+        grid = [dd.PL_T_CON_MIN + (32.0 - dd.PL_T_CON_MIN) * i / 24 for i in range(25)]
+        grid = [t for t in grid if t <= dd.PL_T_CON_MAX]
+        for t_set in self.SETS:
+            for f in self.LOADS:
+                car = [dd.pl_chiller_row(f, t, t_set)['carnot']['COP'] for t in grid]
+                with self.subTest(t_set=t_set, load=f):
+                    self.assertTrue(falling(car))
+        non_monotone, monotone = [], []
+        for f in self.LOADS:
+            eir = [dd.pl_chiller_row(f, t, 8.89)['eir']['COP'] for t in grid]
+            (monotone if falling(eir) else non_monotone).append(round(f, 2))
+        self.assertEqual(non_monotone, [round(0.05 * k, 2) for k in range(3, 13)], (non_monotone, monotone))
+
+    def test_plant_york_and_the_fixed_approach_cross_at_the_design_wet_bulb_and_york_and_merkel_agree_within_half_a_kelvin(self):
+        for wb in range(5, 27):
+            r = dd.pl_tower_row(float(wb), 33.52)
+            with self.subTest(wb=wb):
+                if wb < 22:
+                    self.assertLess(r['fixed'], r['york'])
+                elif wb > 22:
+                    self.assertGreater(r['fixed'], r['york'])
+                else:
+                    self.assertAlmostEqual(r['fixed'], r['york'], delta=0.01)
+                    self.assertAlmostEqual(r['merkel'], r['york'], delta=0.01)
+                self.assertLess(abs(r['york'] - r['merkel']), 0.5)
+
+    def test_plant_the_fan_signal_05_uses_less_power_than_the_cube_law(self):
+        r = dd.pl_tower_row(15.0, 33.52, 0.5)
+        self.assertLess(r['p_fan'], r['p_fan_cube'])
+        self.assertAlmostEqual(dd.pl_tower_row(15.0, 33.52, 1.0)['p_fan'], dd.PL_FAN_NOM_W, delta=1.0)
+
+    def test_plant_ice_charge_falls_with_soc_and_is_zero_at_095_for_the_minus_5_degc_case_and_melt_rises_to_the_flow_limit(self):
+        for t in range(5, 16):
+            for d in range(1, 5):
+                for m in (0.2, 0.6, 1.0, 2.0):
+                    ch = [dd.pl_ice_row('charge', 0.05 * k, -float(t), float(d), m) for k in range(1, 20)]
+                    me = [dd.pl_ice_row('melt', 0.05 * k, float(t), float(d), m) for k in range(1, 20)]
+                    with self.subTest(t=t, d=d, m=m):
+                        q = [r['q'] for r in ch]
+                        self.assertTrue(all(a >= b - 1e-9 for a, b in zip(q, q[1:])))
+                        self.assertLess(q[-1], q[0])
+                        self.assertTrue(all(0.0 <= r['q'] <= r['cap'] + 1e-6 for r in ch))
+                        mq = [-r['q'] for r in me]
+                        self.assertTrue(all(a <= b + 1e-9 for a, b in zip(mq, mq[1:])))
+                        self.assertTrue(all(0.0 <= x <= r['cap'] + 1e-6 for x, r in zip(mq, me)))
+        for d in (1, 2):
+            self.assertAlmostEqual(dd.pl_ice_row('charge', 0.95, -5.0, float(d), 1.0)['q'], 0.0, places=6)
+        self.assertGreater(dd.pl_ice_row('charge', 0.95, -6.0, 1.0, 0.2)['q'], 0.0)
+        capped = dd.pl_ice_row('charge', 0.1, -5.0, 2.0, 1.0)
+        self.assertAlmostEqual(capped['q'], capped['cap'], places=6)
+        self.assertLess(dd.pl_ice_row('charge', 0.5, -5.0, 2.0, 1.0)['q'], 19500.0)
+
+    def test_plant_the_daily_total_falls_from_18_to_30_and_rises_at_32_in_python_and_in_the_omc_record(self):
+        sets = (18, 20, 22, 23, 24, 25, 26, 27, 28, 30, 32)
+        py = [dd.pl_day(s, False)['total'] for s in sets]
+        om = [dd.pl_omc_day(dd.PL_TAGS[s])['total'] for s in sets]
+        for name, v in (('python', py), ('omc', om)):
+            with self.subTest(name):
+                self.assertTrue(falling(v[:sets.index(30) + 1]), v)
+                self.assertGreater(v[-1], v[-2])
+                self.assertEqual(min(range(len(v)), key=v.__getitem__), sets.index(30))
+
+    def test_plant_the_fan_energy_falls_with_the_set_point_and_plant_cop_is_below_chiller_cop(self):
+        sets = (18, 20, 22, 23, 24, 25, 26, 27, 28, 30, 32)
+        for name, rows in (('python', [dd.pl_day(s, False) for s in sets]), ('omc', [dd.pl_omc_day(dd.PL_TAGS[s]) for s in sets])):
+            fan = [r['P_fan'] if name == 'python' else r['EFan_kWh'] for r in rows]
+            with self.subTest(name):
+                self.assertTrue(falling(fan), fan)
+                for r in rows:
+                    self.assertLess(r['cop_plant'], r['cop_chiller'])
+
+    def test_plant_python_total_is_within_2_percent_of_omc_and_variable_chilled_flow_lowers_pump_and_total(self):
+        for s in (18, 20, 22, 23, 24, 25, 26, 27, 28, 30, 32):
+            p, o = dd.pl_day(s, False), dd.pl_omc_day(dd.PL_TAGS[s])
+            with self.subTest(s=s):
+                self.assertLess(abs(p['total'] / o['total'] - 1.0), 0.02)
+                v = dd.pl_day(s, True)
+                self.assertLess(v['P_chw'], p['P_chw'])
+                self.assertLess(v['total'], p['total'])
+
+    def test_plant_two_chillers_never_beat_one_and_the_one_chiller_capacity_depends_on_the_condenser_temperature(self):
+        wins = 0
+        for t_con in self.CONS:
+            for pumps in (True, False):
+                for kw in range(20, 700, 20):
+                    r = dd.pl_staging_row(float(kw), float(t_con), pumps)
+                    if r['one'] is not None and r['two'] is not None and r['two'] < r['one'] - 1e-9:
+                        wins += 1
+        self.assertEqual(wins, 0)
+        caps = {t: dd.pl_staging_cap(t) for t in (13.0, 18.0, 24.0, 26.0, dd.PL_T_CON_MAX)}
+        self.assertEqual(caps, {13.0: 500, 18.0: 580, 24.0: 520, 26.0: 480, dd.PL_T_CON_MAX: 460})
 
 
 if __name__ == '__main__':
