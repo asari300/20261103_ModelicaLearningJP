@@ -1,7 +1,7 @@
 # L3-10 地中熱と太陽熱
 
 - 段: L3（実装・仕様・ツール別）
-- 前提: [L2-2 有効度-NTU 法](l2-2-effectiveness-ntu.md)、[L1-7 太陽位置と面の日射](l1-7-solar-position.md)、[L2-14 窓の日射](l2-14-window-solar-gain.md)
+- 前提: [L2-2 ε-NTU 法と部分負荷](l2-2-effectiveness-ntu.md)、[L1-7 日射と太陽位置](l1-7-solar-position.md)、[L2-14 窓の日射取得](l2-14-window-solar-gain.md)
 - 読む時間: 約 50 分
 - ここで分かること:
   - 地中熱交換器の応答と無限線熱源の解の突き合わせ。2 日から 70 日は 1 % 以内で一致し、外のずれは円筒熱源と有限線熱源で説明

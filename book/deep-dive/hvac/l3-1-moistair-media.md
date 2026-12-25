@@ -46,7 +46,7 @@ equation
 end SweepT;
 ```
 
-実行した環境は、omc v1.28.0-dev.beta.2（手元。教材と CI の固定は 1.27.2 で、**1.27.2 では未実行**）、MSL 4.1.0、2026-12-25 です。どのモデルも初期化・シミュレーションとも成功しました（警告 0 件。記録は `data/hvac-psychro-omc/messages.txt`）。この結果を 1.27.2 のふるまいとして読まないでください。CI の openmodelica ジョブには、まだ足していません。
+実行した環境は、omc 1.28.0-dev.beta.2（手元。教材と CI の固定は 1.27.2 で、**1.27.2 では未実行**）、MSL 4.1.0、2026-12-25 です。どのモデルも初期化・シミュレーションとも成功しました（警告 0 件。記録は `data/hvac-psychro-omc/messages.txt`）。この結果を 1.27.2 のふるまいとして読まないでください。CI の openmodelica ジョブには、まだ足していません。
 
 ## Python との照合
 
@@ -118,6 +118,6 @@ omc を呼ぶのは 1 本目だけです。記録は [`data/hvac-psychro-omc/`](
 
 ## 出典
 
-- 確認日: 2026-12-25。omc v1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
+- 確認日: 2026-12-25。omc 1.28.0-dev.beta.2（手元）で実行。1.27.2 では未実行。
 - [937] [Modelica Standard Library v4.1.0: `Media/Air/MoistAir.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Air/MoistAir.mo)（確認日 2026-12-25。`Water = 1`・`Air = 2`、`reducedX = true`、190〜647 K、`BaseProperties` の注釈（大文字 `X` は湿り空気基準、小文字 `x` は乾き空気基準）、`setState_pTX`・`relativeHumidity_pTX`（`max(0, min(1, ...))`）・`saturationTemperature` の定義。本文を取得し、手元の MSL 4.1.0 と同じファイルであることを確かめた）。
 - 【未確認】omc 1.27.2 での同じ実行（CI にまだ足していない）。MSL の比熱の多項式の係数の元の文献。`Medium` を流体モデルへ差した場合の挙動。

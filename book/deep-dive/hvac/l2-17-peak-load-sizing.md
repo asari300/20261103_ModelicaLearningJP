@@ -59,7 +59,7 @@
 
 ## 余裕を取りすぎたヒートポンプ
 
-容量の係数 `k` は設計外気温（時間の 1 % より低い温度）での暖房能力が設計負荷の `k` 倍になる大きさです。`k` = 1 のとき、能力が負荷に届かない時間は 88 時間（8760 時間の 1 %）です。部分負荷の係数は EnergyPlus の暖房の式の形 `1 − Cd (1 − 負荷率)` で、電力をこの係数で割ります。`Cd` = 0.25 の発停の側と、`Cd` = 0（負荷率で COP が変わらない側）を並べます [1027]。冷媒は R134a で、物性は手元の omc v1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。気候と建物は L2-10 と同じ合成と `G` = 0.3 kW/K です。
+容量の係数 `k` は設計外気温（時間の 1 % より低い温度）での暖房能力が設計負荷の `k` 倍になる大きさです。`k` = 1 のとき、能力が負荷に届かない時間は 88 時間（8760 時間の 1 %）です。部分負荷の係数は EnergyPlus の暖房の式の形 `1 − Cd (1 − 負荷率)` で、電力をこの係数で割ります。`Cd` = 0.25 の発停の側と、`Cd` = 0（負荷率で COP が変わらない側）を並べます [1027]。冷媒は R134a で、物性は手元の omc 1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。気候と建物は L2-10 と同じ合成と `G` = 0.3 kW/K です。
 
 | 気候 | `k` | 定格 [kW] | 補助の熱量 [%] | 季節の COP（`Cd` 0） | 季節の COP（`Cd` 0.25） | 電力量 [kWh]（`Cd` 0.25） | 変化 [%] | 負荷率 0.2 未満の時間 [%] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -93,7 +93,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-標準ライブラリの Python で実行しました（手元。区分は「実行した」で、気候・負荷・機器は合成または仮定）。ヒートポンプの冷媒の値は手元の omc v1.28.0-dev.beta.2 の記録（1.27.2 では未実行）を読みます。
+標準ライブラリの Python で実行しました（手元。区分は「実行した」で、気候・負荷・機器は合成または仮定）。ヒートポンプの冷媒の値は手元の omc 1.28.0-dev.beta.2 の記録（1.27.2 では未実行）を読みます。
 
 ```text
 python3 src/Python/figures/fig_hvac_loads.py
@@ -113,7 +113,7 @@ python3 src/Python/figures/fig_hvac_loads.py
 
 ## 出典
 
-- 確認日: 2026-12-25。ヒートポンプの冷媒の値は手元の omc v1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。気候・負荷は合成。
+- 確認日: 2026-12-25。ヒートポンプの冷媒の値は手元の omc 1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。気候・負荷は合成。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。冷媒の物性の出どころ。L2-8 で本文を取得済み）。
 - [1027] [EnergyPlus Engineering Reference（`coils.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex)（確認日 2026-12-25。暖房の部分負荷係数 `1 − Cd (1 − X)` と `Cd` の既定 0.25 の節を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
 - [1051] [EnergyPlus Engineering Reference（`zone-design-loads-and-air-flow-rates.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex)（確認日 2026-12-25。設計日ごとの最大負荷と倍率（sizing factor）の記述を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
