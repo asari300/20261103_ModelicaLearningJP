@@ -15723,6 +15723,98 @@
       "evidence": "1.27 版の目次にある節: Debugging（The Equation-based Debugger・The Algorithmic Debugger）、Modelica Performance Analyzer、Linearization（Usage of Linearization methods）、Scripting API、The MATv4 Result File Format、Convert Libraries using Conversion Scripts、OMEdit。Arrow は 0 件",
       "read_level": "summary",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1154,
+      "title": "Modelica Language Specification 3.6 の第 10 章 Arrays（掘り下げ language L1-1）",
+      "url": "https://specification.modelica.org/maint/3.6/arrays.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、681720 バイト）。10.1 の配列の宣言の形、10.1.1 の添字の下限（整数の添字は 1）、10.3.1 の size、10.6.2 の加減算（a - b は大きさが同じ配列どうし、要素ごとの .- はスカラーも可）の節を読んだ。10 章の他の節（10.4 の構成・10.5 の添字）は読んでいない【未確認】。（S249）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "10.1 と 10.1.1: 整数の添字の下限は 1、上限は次元の大きさ。10.3.1: size(A, i)。10.6.2: a - b は size(a) = size(b) を要し、a .- b は一方がスカラーでもよい。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1155,
+      "title": "Modelica Language Specification 3.6 の第 8 章 Equations（掘り下げ language L1-1）",
+      "url": "https://specification.modelica.org/maint/3.6/equations.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、406514 バイト）。8.3.2 と 8.3.2.1 の for 方程式の節を読んだ。8 章の他の節は読んでいない【未確認】。（S249）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "8.3.2.1: for 方程式の式は parameter の式、ループの変数には代入できない、値は通常の順に取る。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1156,
+      "title": "Modelica Language Specification 3.6 の第 3 章 Operators and Expressions（掘り下げ language L1-1）",
+      "url": "https://specification.modelica.org/maint/3.6/operators-and-expressions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、608440 バイト）。3.2 の演算子の優先順位と結合性の表（表 3.1）を読んだ。3 章の他の節は読んでいない【未確認】。（S249）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "表 3.1: 加法（+ -）と要素ごとの加法（.+ .-）は、配列の範囲（expr : expr）より高い優先順位。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1157,
+      "title": "Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections（掘り下げ language L1-1）",
+      "url": "https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-26",
+          "how": "`curl -sL` で取得（HTTP 200、208763 バイト）。11.2.2 の for 文の節を読んだ。11 章の他の節（algorithm の節の式の数え方を含む）は読んでいない【未確認】。（S249）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "11.2.2: for 文の規則は for 方程式（8.3.2.1）と同じだが、範囲は parameter の式に限られない。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-26"
     }
   ],
   "existing_numbers_rechecked": [

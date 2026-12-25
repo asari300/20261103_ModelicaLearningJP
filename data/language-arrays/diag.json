@@ -1,0 +1,57 @@
+{
+  "BrokenIndexOverrun": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenIndexOverrun failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenIndexOverrun.mo:14:5-14:66:writable] Error: Subscript '9' for dimension 1 (size = 8) of T is out of bounds.",
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "produced_result": false
+  },
+  "BrokenMissingEq": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenMissingEq completed successfully.\nThe model has 7 equation(s) and 8 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 7 equation(s) and 8 variable(s).\n[<REPO>/src/Modelica/language-experiments/arrays/BrokenMissingEq.mo:10:3-10:67:writable] Warning: Variable T[1] does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: C * der(T[2]) = G * (T[1] + (-2.0) * T[2] + T[3]), which needs to solve for T[3]\n  Equation 1: C * der(T[1]) = G * (2.0 * (Tleft - T[1]) + T[2] - T[1]), which needs to solve for T[2]",
+    "equations": 7,
+    "variables": 8,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "produced_result": false
+  },
+  "BrokenExtraEq": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenExtraEq completed successfully.\nThe model has 9 equation(s) and 8 variables(s).\n1 of these are trivial equation(s).\nError: The model has 1 equation(s) too many.",
+    "diag": "Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s).\n[<REPO>/src/Modelica/language-experiments/arrays/BrokenExtraEq.mo:14:5-14:66:writable] Warning: Equation 2 (size: 1) C * der(T[2]) = G * (T[1] + (-2.0) * T[2] + T[3]) is not big enough to solve for enough variables.\n  Remaining unsolved variables are:\n  Already solved: T[1], T[2], T[3]\n  Equations used to solve those variables:\n    Equation 1 (size: 1): C * der(T[1]) = G * (2.0 * (Tleft - T[1]) + T[2] - T[1])\n    Equation 3 (size: 1): C * der(T[3]) = G * (T[2] + (-2.0) * T[3] + T[4])\n    Equation 4 (size: 1): C * der(T[4]) = G * (T[3] + (-2.0) * T[4] + T[5])",
+    "equations": 9,
+    "variables": 8,
+    "too_few": false,
+    "too_many": true,
+    "completed": true,
+    "produced_result": false
+  },
+  "BrokenRangeMinus": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenRangeMinus failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenRangeMinus.mo:5:3-5:77:writable] Error: Cannot resolve type of expression (1:N) - 1. The operands have types Integer[N], Integer.",
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "produced_result": false
+  },
+  "WallDirect(N=1)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of WallDirect_N_1 failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/WallDirect.mo:17:3-17:61:writable] Error: Subscript '2' for dimension 1 (size = 1) of T is out of bounds.",
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "produced_result": false
+  }
+}

@@ -1,6 +1,6 @@
 # `src/marimo/`: 章と掘り下げ資料のノートブック
 
-ノートブックは 75 本ある（2026-12-26 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 39 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、空調・熱 13 本の `dd_hvac_*.py`、下の 3 つの節）。`_` で始まる 6 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
+ノートブックは 76 本ある（2026-12-26 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 40 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、空調・熱 13 本の `dd_hvac_*.py`、言語と道具 1 本の `dd_language_*.py`、下の 4 つの節）。`_` で始まる 7 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
 
 小さな章ごとに、スライド・解説へのリンク・図・対話・`.mo` の実行を 1 本の marimo ノートブック（`chNN_<slug>.py`）にまとめる（S053）。本文（`book/chapters/`）が正本で、ノートブックは本文を写さない。
 
@@ -128,6 +128,17 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 
 ノートにしていない持ち分は気象ファイルと空調機（L3-6・L3-7）、熱源プラント（L3-8・L3-9）、地中熱・太陽熱・端末・電気（L3-10・L3-11）。ページはあるが、ノートはまだ無い。熱的快適のノートに PMV・PPD は無い（`comfort.py` に式が無い。有料の規格を読んでいない）。換気のノートに風による圧力は無い（`vent.py` に関数が無い）。壁のノートに時定数を返す関数は無いので、単位面積の熱容量と、周期ごとの減衰率・遅れで見せる。
 
+## Modelica 言語と道具の掘り下げ資料のノート（`dd_language_*.py`、S249）
+
+[Modelica 言語と道具の掘り下げ資料](../../book/deep-dive/language/index.md)の実験を、値を動かして確かめるノート。名前は `dd_language_<持ち分>.py`。型は上のノートと同じ（冒頭の 3 行、スライド 4 枚、解説、対話、ページの記録との照合）だが、**omc のセルを持つ**点が hvac のノートと違う。モデルは `src/Modelica/language-experiments/<持ち分>/`、計算の部品は `src/Python/language/`（標準ライブラリだけ）、記録は `data/language-<持ち分>/`。
+
+共有の部品 `_dd_language.py`（marimo を import しない）が、omc を動かす `run_language_model`、記録を読む `read_rows`・`read_json`、照合の `compare`・`at_most`・`require` を持つ。壊したモデルは、診断を返り値に入れて返す（例外にしない）。CI の `openmodelica` ジョブは `MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh` で、`dd_*.py` のうち omc のセルを持つこのノートも動かす。そこでは記録でなく、厳密に決まる量（式と変数の数、定常の直線、N 個の式の厳密解、連続の解析解との誤差の記録）と、Tolerance の 1000 倍の許容で照合する。診断の文面は版で違うので CI では見ず、`LANG-DIAG|...` の行でログに出す。使い方の手順は [掘り下げ資料の README](../../book/deep-dive/README.md) の「Modelica 言語と道具の資料に特有の決まり」にある。
+
+| ファイル | 対応ページ | 動かすもの |
+| --- | --- | --- |
+| [dd_language_arrays.py](dd_language_arrays.py) | [L1-1](../../book/deep-dive/language/l1-1-arrays-for.md) | セルの数 N（断面の図と式の数）、時刻、壊したモデルの選択（診断の文）、omc のボタン（検査と実行） |
+| [_dd_language.py](_dd_language.py) | （部品） | 上の 1 本と、これから足す持ち分のノートが共有する、omc の実行（method と実験の注釈を必ず渡す）、記録の読み出しと照合、STRICT の照合の関数 |
+
 ## 開き方
 
 ```bash
@@ -140,7 +151,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 - 手元だけで開くには `--headless --host 127.0.0.1 -p <空いているポート> --no-token` を付ける（`marimo run` の `--host` の既定は 127.0.0.1。S101 に 05・08・09・10・12・16・21・25・29・35 章で `marimo run`、09 章で `marimo edit` が動くことを確かめた）。`marimo edit` / `marimo run` は notebook の隣に `__marimo__/session/*.json` を作る（`.gitignore` 済み）。
 - 静的な HTML への書き出しは `marimo export html src/marimo/chNN_*.py -o out.html`（コードを消すなら `--no-include-code`）。この教材はコミットしない。書き出した HTML は `cdn.jsdelivr.net` からスクリプトを読むので、オフラインでは開けない（S101、下の節）。
 - `python src/marimo/ch09_pipe_flow.py` はスクリプトとして全セルを 1 回実行する（CI がこれを使う）。UI の値は既定値で、ボタンは押されない。
-- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 39 本（約 50 分。S241・S244 の 13 本は 1 本あたり 1〜2 分）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
+- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 40 本（約 50 分。S241・S244 の 13 本は 1 本あたり 1〜2 分。S249 の言語のノートは omc のボタンを押さない限り数秒）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
 
 ## 1 本の型
 
@@ -174,7 +185,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
 | `tests/test_marimo_dd_optimization_extra.py`（core、marimo を import しない） | S167 の 7 本の部品 `_dd_optimization_extra.py` を既定の値で計算し、`data/optimization-extra-a/`・`-extra-b/` の CSV と照合する |
 | `tests/test_marimo_dd_hvac.py`（core、marimo を import しない） | `dd_hvac_*.py` の静的な検査と、`_dd_hvac.py` の `compare_*` がページの CSV の全部の値（41 の関数、件数も固定。S244 は主張の試験も足した）と一致すること（S241） |
-| `tests/test_marimo_prose_numbers.py`（core、標準ライブラリだけ） | 75 本のノートと部品の文に直に書いた数字（有効数字 3 桁以上・指数・単位つき）が、ノートが挙げたページ・`data/` の CSV・コードの定数・試験の ALLOW の表（数字 → 根拠の計算）のどれかにあること。ページが消した古い言い方がノートに戻らないこと（STALE の表）。理由の文は機械では守れない（S183） |
+| `tests/test_marimo_dd_language.py`（core、marimo も omc も使わない） | `dd_language_*.py` の静的な検査と、`_dd_language.py` の記録の照合（40 件）。CI の omc の照合（`arrays_live_all`）を、代役の結果（N 個の式の厳密解から作った表）で動かし、ずれると量・記録・今・許容を並べて落ちること、method とモデルの実験の注釈を実行に渡すこと、壊したモデルが例外でなく結果として返ることを見る（S249） |
+| `tests/test_marimo_prose_numbers.py`（core、標準ライブラリだけ） | 76 本のノートと部品の文に直に書いた数字（有効数字 3 桁以上・指数・単位つき）が、ノートが挙げたページ・`data/` の CSV・コードの定数・試験の ALLOW の表（数字 → 根拠の計算）のどれかにあること。ページが消した古い言い方がノートに戻らないこと（STALE の表）。理由の文は機械では守れない（S183） |
 | `tests/test_entry_docs_counts.py`（core） | 入口の文書（この README を含む）に書いたノートの本数が、`ls` で数えた本数と合う（S171） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |

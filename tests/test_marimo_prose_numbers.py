@@ -254,6 +254,8 @@ def referenced(path):
         files += sorted(MARIMO.glob('dd_optimization_*.py'))
     elif path.name.startswith('_dd_hvac'):
         files += sorted(MARIMO.glob('dd_hvac_*.py'))
+    elif path.name.startswith('_dd_language'):
+        files += sorted(MARIMO.glob('dd_language_*.py'))
     pages, csvs = set(), set()
     for f in files:
         s = rd(f)
@@ -275,7 +277,7 @@ def code_numbers(path):
     """ノートと共有の部品のコード、ノートが名を挙げた src/ の .py の、数の定数。既定の値を写した文（G = 100 W/K など）の根拠。"""
     files = {path}
     if not path.name.startswith('_'):
-        shared = '_dd_solver' if path.name.startswith('dd_solver') else '_dd_hvac' if path.name.startswith('dd_hvac') else '_dd_optimization'
+        shared = '_dd_solver' if path.name.startswith('dd_solver') else '_dd_hvac' if path.name.startswith('dd_hvac') else '_dd_language' if path.name.startswith('dd_language') else '_dd_optimization'
         files |= {p for p in MARIMO.glob('_dd_*.py') if p.name.startswith(shared)}
     for f in list(files):
         files |= {ROOT / m for m in CODE_REF.findall(rd(f)) if (ROOT / m).is_file()}
@@ -348,9 +350,9 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 75)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 39)
-        self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 5)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 76)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 40)
+        self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 6)
 
     def test_every_notebook_names_a_page(self):
         for path in NOTEBOOKS:
