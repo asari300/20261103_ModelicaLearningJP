@@ -1,0 +1,9 @@
+case,layers,largest_difference_K,at_time_s,at_layer
+discharge_10,10,4.9e-6,400,8
+discharge_20,20,9.3e-6,3000,2
+discharge_40,40,5.8e-6,100,39
+enhanced_10,10,5.4e-6,5300,4
+enhanced_20,20,7.7e-6,2800,15
+standby_10,10,5.4e-6,28800,9
+inversion_tau1,20,2.8e-6,7200,20
+inversion_tau60,20,1.3e-6,1800,12

@@ -1,0 +1,8 @@
+model,seconds_below_1K,seconds_below_0.1K,inversion_after_7200s_K,top_C,bottom_C,layers_above_50C
+conduction only,-,-,28.547,20.00,59.53,10
+Buildings tau 1 s,40,440,0.007,39.86,39.92,0
+Buildings tau 60 s,1880,-,0.335,37.35,42.46,0
+Buildings tau 600 s,-,-,1.747,26.58,53.22,4
+AixLib lambda_eff,700,3890,0.034,39.67,40.15,0
+conductivity x1000,2210,5870,0.043,39.64,40.19,0
+neighbour average,10,10,0.000,39.92,39.77,0

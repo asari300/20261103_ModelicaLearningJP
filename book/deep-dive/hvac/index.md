@@ -19,7 +19,7 @@
 | 並列の枝に流量はどう配分されるか。弁は何を見て選ぶか。閉鎖系の圧力は何で決まるか | [L2-4](l2-4-pipe-network.md)・[L2-5](l2-5-control-valve.md)・[L3-3](l3-3-network-pressure.md) |
 | Buildings・AixLib の流体モデルで警告が出る。結果を信用してよいか | [L2-6](l2-6-nominal-values.md)・[L2-7](l2-7-flow-regularization.md) |
 | ヒートポンプ・冷凍機の COP は、なぜ外気温や負荷で変わるか。冷媒の物性はどこから | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)・[L3-4](l3-4-r134a-media.md) |
-| 蓄熱槽は、集中の熱容量とどこが違うか | L2-11・L3-5（準備中） |
+| 蓄熱槽は、集中の熱容量とどこが違うか | [L2-11](l2-11-stratified-storage.md)・[L3-5](l3-5-storage-components.md) |
 | 壁の層から、10 章の `G` を作るには。対流と放射は | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) |
 | 日射は、窓からどれだけ入るか | [L1-7](l1-7-solar-position.md)・[L2-14](l2-14-window-solar-gain.md) |
 | 換気と多室は、一室モデルに何を足すか | [L2-15](l2-15-ventilation-co2.md)・[L2-16](l2-16-multizone.md) |
@@ -120,7 +120,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-8 | [冷凍サイクルの損失](l2-8-cycle-losses.md) | 圧縮機効率・過熱度・過冷却が COP をどう動かすか | L1-5 | omc で実行 | あり |
 | L2-9 | [ヒートポンプの外気温依存と部分負荷](l2-9-heat-pump-part-load.md) | 外気温と部分負荷で COP が変わる様子。固定 COP の限界 | 15 章・L2-8 | 実験（Python） | あり |
 | L2-10 | [季節性能と霜取り](l2-10-seasonal-performance.md) | 年間の電力量を外気温の分布から積算する。霜取りの損失 | L2-9 | 実験（Python） | あり |
-| L2-11 | 蓄熱槽の成層 | 層に分けた熱収支。成層が崩れると何が起きるか | 10 章 | 実験（Python） | 準備中 |
+| L2-11 | [蓄熱槽の成層](l2-11-stratified-storage.md) | 層に分けた熱収支。成層が崩れると何が起きるか | 10 章 | 実験（Python） | あり |
 | L2-12 | [多層壁の 1 次元差分と RC への分割](l2-12-wall-finite-difference.md) | 壁を層に分けた差分と、RC の段数を増やしたときの収束 | L1-6 | 実験（Python） | あり |
 | L2-13 | [対流・放射の熱伝達](l2-13-convection-radiation.md) | 室内表面の対流と放射の係数。作用温度への入口 | L1-6 | 実験（Python） | あり |
 | L2-14 | [窓の日射取得](l2-14-window-solar-gain.md) | 透過・吸収・遮蔽と日射熱取得率。窓から入る熱量 | L1-7 | 実験（Python） | あり |
@@ -137,7 +137,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L3-2 | [ポンプ・ファンのモデル](l3-2-fluid-movers.md) | MSL の Fluid.Machines と Buildings の Movers の使い方 | L1-4・09 章 | omc で実行 | あり |
 | L3-3 | [配管網と圧力の基準](l3-3-network-pressure.md) | MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方 | L2-4 | omc で実行 | あり |
 | L3-4 | [冷媒の物性と R134a](l3-4-r134a-media.md) | MSL の R134a の使い方と、サイクルの計算 | L1-5 | omc で実行 | あり |
-| L3-5 | 蓄熱槽のライブラリ部品 | Buildings と AixLib の蓄熱槽の部品の読み方 | L2-11 | omc で実行 | 準備中 |
+| L3-5 | [蓄熱槽のライブラリ部品](l3-5-storage-components.md) | Buildings と AixLib の蓄熱槽の部品の読み方 | L2-11 | omc で実行 | あり |
 | L3-6 | 気象ファイルの読み込み | ReaderTMY3 で気象ファイルを入力にする | L1-8 | omc で実行 | 準備中 |
 | L3-7 | 空調機と VAV の組立 | 空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる | L1-2・L2-2・L1-4 | 読むだけ | 準備中 |
 | L3-8 | 熱源プラントの組立 | 冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる | L2-4・L3-7 | 読むだけ | 準備中 |
@@ -201,6 +201,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | ヒートポンプ（L2-9・L2-10） | [exercises/heatpump.md](exercises/heatpump.md) | 手計算・実行・解釈・誤り | 6 |
 | 熱負荷と設備容量（L1-9・L2-17） | [exercises/loads.md](exercises/loads.md) | 手計算・実行・解釈・誤り | 6 |
 | 熱的快適と国内の規準（L2-18・L3-12） | [exercises/comfort.md](exercises/comfort.md) | 手計算・実行・解釈・誤り | 6 |
+| 蓄熱槽（L2-11・L3-5） | [exercises/storage.md](exercises/storage.md) | 手計算・実行・解釈・誤り | 6 |
 
 ## この資料の数値
 
