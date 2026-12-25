@@ -1,0 +1,86 @@
+true
+""
+true
+""
+"<tmp>"
+OMC_VERSION v1.28.0-dev.beta.2+cmake
+
+MSL_VERSION 4.1.0
+
+--- Sat
+
+record SimulationResult
+    resultFile = "<tmp>/Sat_res.csv",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+end SimulationResult;
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+
+
+--- Cases
+
+record SimulationResult
+    resultFile = "<tmp>/Cases_res.csv",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+end SimulationResult;
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+
+
+--- Edges
+
+record SimulationResult
+    resultFile = "<tmp>/Edges_res.csv",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+end SimulationResult;
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+
+
+--- NearSat
+
+record SimulationResult
+    resultFile = "",
+    messages = "Simulation execution failed for model: RefCycleProbe.NearSat
+LOG_ASSERT        | error   | [R134a.mo:2599:7-2600:253]
+|                 | |       | The following assertion has been violated in function Modelica.Media.R134a.R134a_ph.phaseBoundaryAssert(p=100000, T=247.5)
+|                 | |       | ((p > 4.05729e6 or not (T < T_lim_gas and T > T_lim_liq)), p=100000, T=247.5, T_lim_gas=247.7888113233283, T_lim_liq=245.7888113233283) --> \"Fluid state is too close to the two-phase region (p=100000[Pa], T=247.5[K]. Pressure and temperature can not be used to determine properties in two-phase region.\"
+LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+",
+end SimulationResult;
+Simulation execution failed for model: RefCycleProbe.NearSat
+LOG_ASSERT        | error   | [R134a.mo:2599:7-2600:253]
+|                 | |       | The following assertion has been violated in function Modelica.Media.R134a.R134a_ph.phaseBoundaryAssert(p=100000, T=247.5)
+|                 | |       | ((p > 4.05729e6 or not (T < T_lim_gas and T > T_lim_liq)), p=100000, T=247.5, T_lim_gas=247.7888113233283, T_lim_liq=245.7888113233283) --> "Fluid state is too close to the two-phase region (p=100000[Pa], T=247.5[K]. Pressure and temperature can not be used to determine properties in two-phase region."
+LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+
+
+--- TwoPhase
+
+record SimulationResult
+    resultFile = "",
+    messages = "Simulation execution failed for model: RefCycleProbe.TwoPhase
+LOG_ASSERT        | error   | [R134a.mo:2599:7-2600:253]
+|                 | |       | The following assertion has been violated in function Modelica.Media.R134a.R134a_ph.phaseBoundaryAssert(p=500000, T=288)
+|                 | |       | ((p > 4.05729e6 or not (T < T_lim_gas and T > T_lim_liq)), p=500000, T=288, T_lim_gas=289.8846394139139, T_lim_liq=287.8846394139139) --> \"Fluid state is too close to the two-phase region (p=500000[Pa], T=288[K]. Pressure and temperature can not be used to determine properties in two-phase region.\"
+LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+",
+end SimulationResult;
+Simulation execution failed for model: RefCycleProbe.TwoPhase
+LOG_ASSERT        | error   | [R134a.mo:2599:7-2600:253]
+|                 | |       | The following assertion has been violated in function Modelica.Media.R134a.R134a_ph.phaseBoundaryAssert(p=500000, T=288)
+|                 | |       | ((p > 4.05729e6 or not (T < T_lim_gas and T > T_lim_liq)), p=500000, T=288, T_lim_gas=289.8846394139139, T_lim_liq=287.8846394139139) --> "Fluid state is too close to the two-phase region (p=500000[Pa], T=288[K]. Pressure and temperature can not be used to determine properties in two-phase region."
+LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+
+
+--- ScriptCall: specificEnthalpy(setState_pTX(1e5 Pa, 300 K)) called from the omc script
+
+
+"[R134a.mo:2192:9-2192:75] Error: Invalid operation -0.002149782011862947 ^ 5.0, exponent must be an Integer when the base is negative.
+"
