@@ -1,6 +1,6 @@
 {
-  "git_base": "8a52b2a8f69808fe157d67aa4190ea959d7cbe8d",
-  "created_utc": "2026-12-25T21:28:44.397219+00:00",
+  "git_base": "4b2e94bc596abc7d6f992ddb24d03835bbce009c",
+  "created_utc": "2026-12-25T21:41:27.273570+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -5568,6 +5568,11 @@
       "sha256": "91720fb779c9ed814e505e07f4e27be212c12dd0f908dec0f758a2165b1bd08c"
     },
     {
+      "path": "data/marimo-hvac-claims-2026-12/claims_b2.csv",
+      "size": 32687,
+      "sha256": "558ebf65cc9a81c329677cd52180eb7fae6ae64a34d82d425888486ef1b6f85c"
+    },
+    {
       "path": "data/modelica-results/FluidCircuit.csv",
       "size": 12002,
       "sha256": "012c1ff5d9a41c52447357e9ca96ab2f79d249b10148ccea3c533776cc031fc8"
@@ -8623,6 +8628,11 @@
       "sha256": "baaa9303b6008a07592ba0f93dd4906049077e5e220c1089f53cc607333936bb"
     },
     {
+      "path": "doc/audit/2026-12-26-marimo-hvac-claims-b2.md",
+      "size": 12709,
+      "sha256": "b67f8ae25cad90627781a15af93d9878f7503e1124713e9f815a539c1f68e217"
+    },
+    {
       "path": "doc/audit/2026-12-26-marimo-hvac-claims.md",
       "size": 8114,
       "sha256": "12b44a4f732c98d9583ff87c673acb61964ca729b514cbe13aba317ddfed66a2"
@@ -8779,8 +8789,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 203937,
-      "sha256": "f9814474b24cef84f3408d8c939888e1addb61900f759abffe57ad7f63c751cd"
+      "size": 204486,
+      "sha256": "eec20461dfb6db9aeec3c1b2198dfef28172c7f40679a79c43e3c1d5ec481747"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -9034,8 +9044,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 193700,
-      "sha256": "576308331dcc8d0c8b256d622ba2860c9bb64ad02757ad83d8111402d443b5d7"
+      "size": 194587,
+      "sha256": "054077e54ccab1972fd9907369b1197adafb8e24ea8991915580b274f87061dd"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -11463,6 +11473,16 @@
       "sha256": "3a20c7a32f8466c8d1c05555b886fcb7dae256026830d2d942be6f33587895b1"
     },
     {
+      "path": "doc/sessions/S250-marimo-hvac-claims-b2/slides.html",
+      "size": 5350,
+      "sha256": "87cef654fe8eb475dd85e515b895e961827e77de2f765caca9be413b8cfd7478"
+    },
+    {
+      "path": "doc/sessions/S250-marimo-hvac-claims-b2/\u89e3\u8aac\u66f8.md",
+      "size": 4519,
+      "sha256": "3804ebf7733db8ec2347e05c9377932df58c295ceee00f64beedfc5ecf3afdb2"
+    },
+    {
       "path": "doc/sessions/S252-language-ci-1272/slides.html",
       "size": 2834,
       "sha256": "7013b99a7f5bf1fa25c8e84a9842c113e46086ef1ed7e5317ba607b4ddd8ff28"
@@ -12133,14 +12153,19 @@
       "sha256": "8613d4f6e8d5a4a79723ae5002b757482c6c966fd8e5df6edc2a119b902f9b69"
     },
     {
+      "path": "doc/yomiyasu/2026-12-26-S250-marimo-hvac-claims-b2.md",
+      "size": 1536,
+      "sha256": "482e0e40c1e993777425f2511adbc9c170410bfc713a251aaa14b781af4fc0a4"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-26-S252-language-ci-1272.md",
       "size": 1122,
       "sha256": "38a1c538b18729e237a04aafcff61714eaffeb1459abbbad8e32b9f177ade72b"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 40789,
-      "sha256": "de4d4d7ae50181e14da538bac3ae7ebe38a801b38bf7f793b5a1489462180601"
+      "size": 41081,
+      "sha256": "90bcde463caf8750f4658c0fddaa8c156f81fe542e8eec7845d7b2e983ab8439"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -13411,6 +13436,11 @@
       "path": "log/work/2026-12-26-s249-language-arrays-first.md",
       "size": 10340,
       "sha256": "ba04752bcf49b6bf18f413e8a7b3ecd3d9872d24c4a1576c6db208a379b679f8"
+    },
+    {
+      "path": "log/work/2026-12-26-s250-marimo-hvac-claims-b2.md",
+      "size": 8074,
+      "sha256": "ece5252eadeb3e7d52665eed58160eaaf7abc7b6b41905dc5a67fe93189a6a97"
     },
     {
       "path": "log/work/2026-12-26-s252-language-ci-1272.md",
@@ -15899,8 +15929,8 @@
     },
     {
       "path": "src/marimo/dd_hvac_comfort.py",
-      "size": 13142,
-      "sha256": "c0d4dae7ca3b750a2170e153b1a893730170b9b53d4f23919d9aff6b180d0fb5"
+      "size": 13334,
+      "sha256": "45207dbff700699488bc9c6fc2bda9279b43400d63da06484c0afa75fabce1fc"
     },
     {
       "path": "src/marimo/dd_hvac_envelope.py",
@@ -15909,8 +15939,8 @@
     },
     {
       "path": "src/marimo/dd_hvac_heatpump.py",
-      "size": 14808,
-      "sha256": "46978f471a157695020912cb1b05469d54d8d099cb7dce861ce0c180e5cb7ddf"
+      "size": 14993,
+      "sha256": "aed7e5f3c4e329efa193bc0700e8c47510a74ac120c334ac0f5480da39d0628d"
     },
     {
       "path": "src/marimo/dd_hvac_hx.py",
@@ -15919,13 +15949,13 @@
     },
     {
       "path": "src/marimo/dd_hvac_loads.py",
-      "size": 14750,
-      "sha256": "e14648ee9c7b6bac888d307a4107bff03030272a9dcdb2588c483477f6e7d446"
+      "size": 15055,
+      "sha256": "ca5fab27b4554413ee4d2ca5c28e4ce2cfb73382d21c3603b5edbac686f6b65d"
     },
     {
       "path": "src/marimo/dd_hvac_network.py",
-      "size": 12843,
-      "sha256": "46bb7fb028241e3bef859ef36e210ce04c73568c515b6fb3d33627940c9ec1d6"
+      "size": 13193,
+      "sha256": "8efafad368852ed3fdea7f536e6b3ae10473ba75e2b2da3284baeef27bec4489"
     },
     {
       "path": "src/marimo/dd_hvac_nominal.py",
@@ -15964,8 +15994,8 @@
     },
     {
       "path": "src/marimo/dd_hvac_storage.py",
-      "size": 13249,
-      "sha256": "2e262646514fbb9c3e3960984c439e984a2e5732983c27a62c33b49dde72ff35"
+      "size": 13504,
+      "sha256": "69befd08d65a87a5e078c223384bcb55dda22d0b3e54337631fd6ad4da357c34"
     },
     {
       "path": "src/marimo/dd_hvac_tmyvav.py",
@@ -16558,6 +16588,11 @@
       "sha256": "88d989868b38dc4e4e276d1d04852006b3d4f4706affc5a6f5eacc87a6c6acd6"
     },
     {
+      "path": "tests/test_marimo_dd_hvac_claims_b2.py",
+      "size": 31826,
+      "sha256": "f9afb10f8b673fa3a1507dd7483b80c992ed1ff616d2e2eec9f4509f8d039b72"
+    },
+    {
       "path": "tests/test_marimo_dd_language.py",
       "size": 27345,
       "sha256": "faedaf711a779472d07f2a27e7b0654749fe41b16ed92c7afb5aeabc2b5b9c52"
@@ -16939,8 +16974,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5386,
-      "sha256": "2657e2f11be16ee48630e2dea7664221f436724e600e03f500a9633c194b8fd5"
+      "size": 5426,
+      "sha256": "30fbe58056c02e9a400000bca26f6242bcda3799dced6032ea2a01330f39e960"
     }
   ]
 }
