@@ -206,7 +206,18 @@ def exchanger_row(flow, ua, c_hot, c_cold, t_hi=fhx.T_HI, t_ci=fhx.T_CI):
     r = hx.exchanger(flow, ua, c_hot, c_cold, t_hi, t_ci)
     d1, d2 = hx.end_differences(flow, t_hi, t_ci, r['t_hot_out'], r['t_cold_out'])
     ok = d1 > 0.0 and d2 > 0.0      # UA が大きすぎると、丸めで端の差が 0 以下になり、対数平均が作れない（None）
-    return {**r, 'd1': d1, 'd2': d2, 'lmtd': hx.lmtd(d1, d2) if ok else None, 'amtd': hx.amtd(d1, d2)}
+    lm = hx.lmtd(d1, d2) if ok else None
+    return {**r, 'd1': d1, 'd2': d2, 'lmtd': lm, 'amtd': hx.amtd(d1, d2), 'q_lmtd': None if lm is None else ua * lm}
+
+
+def exchanger_flows(flow, ua, m_hot, m_cold, fixed_hot=False):
+    """質量流量（kg/s、水、cp はページの 4180 J/(kg K)）から作った熱容量流量で exchanger_row。fixed_hot なら高温側は一定の温度（Cr = 0）。"""
+    return exchanger_row(flow, ua, math.inf if fixed_hot else m_hot * fhx.CP, m_cold * fhx.CP)
+
+
+def eps_limit(flow, cr):
+    """NTU を十分大きくしたときの有効度（NTU = 1000）。"""
+    return hx.eps(flow, 1000.0, cr)
 
 
 def eps_chart(flow, cr_list, ntu_marker=None, marker_cr=None):
