@@ -18,7 +18,7 @@
 | ポンプやファンの流量は、何で決まるか。回転数を落とすと、動力はどれだけ減るか | [L1-4](l1-4-pump-fan-curve.md)・[L2-3](l2-3-affinity-power.md)・[L3-2](l3-2-fluid-movers.md) |
 | 並列の枝に流量はどう配分されるか。弁は何を見て選ぶか。閉鎖系の圧力は何で決まるか | L2-4・L2-5・L3-3（準備中） |
 | Buildings・AixLib の流体モデルで警告が出る。結果を信用してよいか | L2-6・L2-7（準備中） |
-| ヒートポンプ・冷凍機の COP は、なぜ外気温や負荷で変わるか。冷媒の物性はどこから | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・L2-9・L2-10（準備中）・[L3-4](l3-4-r134a-media.md) |
+| ヒートポンプ・冷凍機の COP は、なぜ外気温や負荷で変わるか。冷媒の物性はどこから | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)・[L3-4](l3-4-r134a-media.md) |
 | 蓄熱槽は、集中の熱容量とどこが違うか | L2-11・L3-5（準備中） |
 | 壁の層から、10 章の `G` を作るには。対流と放射は | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) |
 | 日射は、窓からどれだけ入るか | L1-7・L2-14（準備中） |
@@ -118,8 +118,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-6 | 流体モデルの公称値 | m_flow_nominal の役割と、変えたときの結果と警告の違い | 11 章 | omc で実行 | 準備中 |
 | L2-7 | 逆流・ゼロ流量の正則化 | 流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方 | L2-6 | omc で実行 | 準備中 |
 | L2-8 | [冷凍サイクルの損失](l2-8-cycle-losses.md) | 圧縮機効率・過熱度・過冷却が COP をどう下げるか | L1-5 | omc で実行 | あり |
-| L2-9 | ヒートポンプの外気温依存と部分負荷 | 外気温と部分負荷で COP が変わる様子。固定 COP の限界 | 15 章・L2-8 | 実験（Python） | 準備中 |
-| L2-10 | 季節性能と霜取り | 年間の電力量を外気温の分布から積算する。霜取りの損失 | L2-9 | 実験（Python） | 準備中 |
+| L2-9 | [ヒートポンプの外気温依存と部分負荷](l2-9-heat-pump-part-load.md) | 外気温と部分負荷で COP が変わる様子。固定 COP の限界 | 15 章・L2-8 | 実験（Python） | あり |
+| L2-10 | [季節性能と霜取り](l2-10-seasonal-performance.md) | 年間の電力量を外気温の分布から積算する。霜取りの損失 | L2-9 | 実験（Python） | あり |
 | L2-11 | 蓄熱槽の成層 | 層に分けた熱収支。成層が崩れると何が起きるか | 10 章 | 実験（Python） | 準備中 |
 | L2-12 | [多層壁の 1 次元差分と RC への分割](l2-12-wall-finite-difference.md) | 壁を層に分けた差分と、RC の段数を増やしたときの収束 | L1-6 | 実験（Python） | あり |
 | L2-13 | [対流・放射の熱伝達](l2-13-convection-radiation.md) | 室内表面の対流と放射の係数。作用温度への入口 | L1-6 | 実験（Python） | あり |
@@ -195,6 +195,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 壁体と熱伝達（L1-6・L2-12・L2-13） | [exercises/envelope.md](exercises/envelope.md) | 手計算・実行・解釈・誤り | 9 |
 | 冷凍サイクル（L1-5・L2-8・L3-4） | [exercises/refcycle.md](exercises/refcycle.md) | 手計算・実行・解釈・誤り | 9 |
 | 換気と多室（L2-15・L2-16） | [exercises/vent.md](exercises/vent.md) | 手計算・実行・解釈・誤り | 6 |
+| ヒートポンプ（L2-9・L2-10） | [exercises/heatpump.md](exercises/heatpump.md) | 手計算・実行・解釈・誤り | 6 |
 
 ## この資料の数値
 

@@ -310,7 +310,7 @@ def season(clim, g_kw_per_k=0.3, tb=c2k(15.0), q_cap_design=None, eta=ETA, cd=0.
     multiplied by 1 - d and the capacity too) or 'ep' (the share of the on-demand defrost of EnergyPlus from the humidity ratio difference, with its linear
     coil temperature)."""
     vsw = sized_vsw(eta, 6.0 if q_cap_design is None else q_cap_design)
-    tot = {'hours': 0, 'q': 0.0, 'e_hp': 0.0, 'e_bk': 0.0, 'q_bk': 0.0, 'frost_hours': 0, 'q_frost': 0.0, 'sum_cop': 0.0, 'sum_toa': 0.0, 'sum_qcop': 0.0, 'bal_hours': 0}
+    tot = {'hours': 0, 'q': 0.0, 'e_hp': 0.0, 'e_bk': 0.0, 'q_bk': 0.0, 'frost_hours': 0, 'q_frost': 0.0, 'sum_cop': 0.0, 'sum_toa': 0.0, 'sum_qcop': 0.0, 'bal_hours': 0, 'plr_sum': 0.0, 'plr_n': 0}
     for Toa, rh in clim:
         load = g_kw_per_k * (tb - Toa)
         if load <= 0:
@@ -331,6 +331,8 @@ def season(clim, g_kw_per_k=0.3, tb=c2k(15.0), q_cap_design=None, eta=ETA, cd=0.
             tot['bal_hours'] += 1
         else:
             plr = load / cap
+            tot['plr_sum'] += plr
+            tot['plr_n'] += 1
             q_hp = load
             e_hp = (load / (cop * (1.0 - loss))) / plf_linear(plr, cd)
             q_bk = 0.0

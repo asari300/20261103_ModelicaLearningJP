@@ -184,7 +184,11 @@ def extra_l210(l210):
         tw = min(60.0, max(30.0, 45.0 - toa))
         vals.append(H.heating_point(c2k(toa), c2k(tw))['cop_h'])
     second = [vals[i - 1] - 2 * vals[i] + vals[i + 1] for i in range(1, len(vals) - 1)]
-    return {'scan': (tested, ordered, skipped), 'bal': raw['cold-dry']['bal'], 'min_second': min(second), 'vsw': H.sized_vsw()}
+    return {'scan': (tested, ordered, skipped), 'bal': raw['cold-dry']['bal'], 'min_second': min(second), 'vsw': H.sized_vsw(),
+            'plr': {n: r['plf']['plr_sum'] / r['plf']['plr_n'] for n, r in raw.items()},
+            'frost_heat': {n: r['dc']['q_frost'] / r['dc']['q'] for n, r in raw.items()},
+            'rh_heat': {n: sum(r for t, r in H.climate(n) if t < H.c2k(15.0)) / sum(1 for t, r in H.climate(n) if t < H.c2k(15.0)) for n in H.CLIMATES},
+            'coil_ep0': H.coil_temp_energyplus(T0) - T0, 'coil_own0': T0 - H.DT_E - T0}
 
 
 # ---- figures --------------------------------------------------------------------------------------------------------------------
@@ -306,9 +310,10 @@ def inline_values(l29, l210, e29, e210):
     cd, wm = raw['cold-dry'], raw['mild-humid']
     return {
         'l2-9': [f'{err["te_slice"]:.1e}', f'{err["tc_slice"]:.1e}', f'{err["leave_line_out"]:.1e}', f'{sat["d_v"] * 100:.2f}', f'{sat["p"] * 100:.2f}', f'{sat["h_v"] / 1000:.3f}',
-                 f2(eta_lo), f2(eta_hi), f2(e29['cd']), f2(e29['cd2']), f2(e29['plf5']), f2(e29['plf1']), f2(e29['lin5']), f2(e29['loss5']),
+                 f2(eta_lo), f2(eta_hi), f2(e29['cd']), f2(e29['cd2']), f2(e29['plf5']), f2(e29['plf1']), f3(e29['lin5']), f2(e29['loss5']),
                  f0(e29['aux'][0] * 100), f1(e29['aux'][1] * 100), f1(e29['aux'][2] * 100), f2(l29['ref']['cop_h']), f2(l29['dref']['Q_h'] / 1000), f2(l29['full']['cop_full'])],
-        'l2-10': [f1(e210['bal'] - T0), f0(e210['scan'][0]), f0(e210['scan'][1]), f3(e210['min_second']), f1(cd['cap']['q_bk'] / cd['cap']['q'] * 100), f0(cd['ideal']['q']),
+        'l2-10': [f1(e210['bal'] - T0), f0(e210['scan'][0]), f0(e210['scan'][1]), f3(e210['min_second']), f1(cd['cap']['q_bk'] / cd['cap']['q'] * 100), f0(cd['ideal']['q']), f2(e210['plr']['mild-humid']), f2(e210['plr']['cold-dry']),
+                  f2(e210['rh_heat']['cold-dry']), f2(e210['rh_heat']['mild-humid']), f0(e210['frost_heat']['cold-dry'] * 100), f0(e210['frost_heat']['mild-humid'] * 100), f1(e210['coil_ep0']), f1(e210['coil_own0']),
                   f0(cd['cap']['bal_hours']), f0(wm['cap']['bal_hours']), f2(cd['cap']['scop_hp']), f2(wm['cap']['scop_hp'])]}
 
 
