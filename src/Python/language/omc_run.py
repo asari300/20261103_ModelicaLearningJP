@@ -78,6 +78,8 @@ def read_csv_result(path):
     import csv
     with Path(path).open(newline='', encoding='utf-8') as f:
         rows = list(csv.reader(f))
+    if len(rows) < 2:
+        return None
     names = rows[0]
     out = {n: [] for n in names}
     for row in rows[1:]:
@@ -97,12 +99,28 @@ def _mos(model, wrapper, mods, tmp, sim):
               'writeFile("err_check.txt", getErrorString());']
     if sim['simulate']:
         args = ', '.join(f'{k}={v}' for k, v in sim['args'].items())
-        lines += [f'r := simulate({target}, {args}, outputFormat="csv", fileNamePrefix="run", simflags="{sim["flags"]}");',
-                  'writeFile("err_sim.txt", getErrorString());',
-                  'writeFile("sim_msg.txt", r.messages);',
-                  'writeFile("sim_file.txt", r.resultFile);',
-                  'writeFile("sim_opts.txt", r.simulationOptions);']
+        # simulate は代入せず式として書く（omc が結果のレコードを標準出力に印字する）。CI の 1.27.2 で、代入とフィールド参照のあとに result が None になった（原因は【未確認】。S252）。
+        # 結果の有無は run_res.csv の中身で決め、レコードの resultFile・messages・simulationOptions は標準出力から読む
+        flags = f', simflags="{sim["flags"]}"' if sim['flags'] else ''
+        lines += [f'simulate({target}, {args}, outputFormat="csv", fileNamePrefix="run"{flags});',
+                  'writeFile("err_sim.txt", getErrorString());']
     return '\n'.join(lines) + '\n'
+
+
+def _record(stdout):
+    """The SimulationResult record that omc prints for `simulate(...)`: {'resultFile', 'simulationOptions', 'messages'} (empty strings when not printed)."""
+    out = {}
+    for key in ('resultFile', 'simulationOptions', 'messages'):
+        m = re.search(rf'^\s*{key} = "(.*?)"(?:,\n|\n)', stdout, re.S | re.M)
+        out[key] = m.group(1) if m else ''
+    return out
+
+
+def _try_csv(path):
+    try:
+        return read_csv_result(path)
+    except (ValueError, OSError, IndexError):
+        return None
 
 
 def _read(tmp, name):
@@ -114,7 +132,8 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
-    result ({'time': ..., col: ...} or None), sim_options, sim_messages, method.
+    result ({'time': ..., col: ...} or None; decided by the run_res.csv that omc wrote, not by the fields of the record), simulate (was it asked for),
+    sim_options, sim_messages (read from the record that omc printed), omc_stdout, omc_stderr (scrubbed, whole), method.
     `mods` makes a derived class (`model W = Model(N=8);`), which is how the page changes N.  `method` is passed unless it is None (None only for the one probe of the default of the version);
     `stop_time`, `tolerance`, `intervals` are given by the caller, who takes them from the experiment annotation of the model.
     """
@@ -134,15 +153,17 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         check_text = _read(tmp, 'check.txt')
         # checkModel と simulate は同じ誤りを 2 回言うので、同じ段落は 1 回だけ残す
         diag = '\n'.join(dict.fromkeys(s.strip() for s in (_read(tmp, 'err_load.txt'), _read(tmp, 'err_wrap.txt'), _read(tmp, 'err_check.txt'), _read(tmp, 'err_sim.txt')) if s.strip()))
-        sim_file = _read(tmp, 'sim_file.txt').strip().strip('"')
-        result = read_csv_result(Path(tmp) / 'run_res.csv') if simulate and (Path(tmp) / 'run_res.csv').is_file() and sim_file else None
+        record = _record(done.stdout)
+        csv_path = Path(tmp) / 'run_res.csv'
+        result = _try_csv(csv_path) if simulate and csv_path.is_file() else None
         check = parse_check(check_text)
         ok = check['completed'] and check['balanced'] is not False and (result is not None or not simulate)
         extra = ((tmp, '<TMP>'),)
         out = {'model': model, 'mods': mods, 'omc': omc_version(omc), 'method': method,
                'check_text': scrub(check_text, extra).strip(), 'check': check, 'diag': scrub(diag, extra),
-               'ok': ok, 'result': result, 'sim_options': scrub(_read(tmp, 'sim_opts.txt'), extra),
-               'sim_messages': scrub(_read(tmp, 'sim_msg.txt'), extra), 'returncode': done.returncode}
+               'ok': ok, 'result': result, 'simulate': simulate, 'sim_options': scrub(record['simulationOptions'], extra),
+               'sim_messages': scrub(record['messages'], extra), 'omc_stdout': scrub(done.stdout, extra).strip(), 'omc_stderr': scrub(done.stderr, extra).strip(),
+               'returncode': done.returncode}
         return out
     finally:
         if not keep:

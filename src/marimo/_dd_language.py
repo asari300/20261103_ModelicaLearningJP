@@ -83,13 +83,36 @@ def run_language_model(share, model, mods='', simulate=True, flags=''):
     return run
 
 
+TAIL = 40            # 結果が出なかったときに出す、omc の標準出力の末尾の行数
+
+
+def label_of(run):
+    return run['model'] + (f'({run["mods"]})' if run['mods'] else '')
+
+
 def say(run):
-    label = run['model'] + (f'({run["mods"]})' if run['mods'] else '')
+    label = label_of(run)
+    lines = (run['check_text'] + '\n' + run['diag']).splitlines()
+    if run.get('simulate') and run.get('result') is None:
+        # 頼んだ実行の結果が無いとき（CI の 1.27.2 で、診断が空のまま結果が出なかった。S252）: simulate の messages と、標準出力の末尾と標準エラーも出す
+        lines += ['--- simulate messages ---', *run.get('sim_messages', '').splitlines(),
+                  f'--- omc stdout (last {TAIL} lines) ---', *run.get('omc_stdout', '').splitlines()[-TAIL:],
+                  '--- omc stderr ---', *run.get('omc_stderr', '').splitlines()[-TAIL:]]
     print(f'LANG-DIAG|{label}|omc {run["omc"]}')
-    for line in (run['check_text'] + '\n' + run['diag']).splitlines():
+    for line in lines:
         if line.strip():
             # 'Error:' は、手元のブラウザの検査（marimo_browser_check.py）がサーバーのログの例外として数える。診断の語は残し、コロンだけ外す
             print(f'LANG-DIAG|{label}|{line.rstrip().replace("Error:", "Error -")}')
+
+
+def result_of(run, out):
+    """正しいモデルの結果。無ければ、落ちる Check を out に足して None を返す（例外にせず、残りのモデルも動かして診断をログに残す）。"""
+    if run['result'] is not None:
+        return run['result']
+    text = (run.get('diag') or run.get('sim_messages') or run.get('check_text') or '').strip()
+    first = (text.splitlines() or ['診断は空'])[0]
+    out.append(Check(f'{label_of(run)} は結果が出なかった（診断の先頭: {first}）', 1.0, 0.0, 0.0, False))
+    return None
 
 
 # --- 3. 照合（何の量が、記録いくつ、今いくつ、許容いくつ） -----------------------------------------------------------------
@@ -181,7 +204,10 @@ def arrays_live_transient(sizes=A.SIZES):
     rec = {int(r['N']): r for r in read_rows(ARRAYS, 'errors.csv')}
     out, space = [], {}
     for n in sizes:
-        e = A.errors(run_language_model(ARRAYS, 'WallDirect', mods=f'N={n}')['result'])
+        result = result_of(run_language_model(ARRAYS, 'WallDirect', mods=f'N={n}'), out)
+        if result is None:
+            continue
+        e = A.errors(result)
         space[n] = e['space']
         out.append(at_most(f'N={n} の ODE の厳密解との最大差（ソルバーの誤差）', e['solver'], tol))
         out.append(compare(f'N={n} の連続の解析解との最大誤差（記録）', float(rec[n]['max_error_vs_continuum']), e['space'], tol))
@@ -196,21 +222,25 @@ def arrays_live_steady_and_styles():
     tol = tolerance_of(ARRAYS, 'WallSteady')
     out = []
     for n in (4, 8, 32):
-        out.append(at_most(f'定常 N={n} の直線との最大誤差', A.steady_error(run_language_model(ARRAYS, 'WallSteady', mods=f'N={n}')['result']), tol))
-    d = run_language_model(ARRAYS, 'WallDirect', mods='N=8')['result']
-    f = run_language_model(ARRAYS, 'WallFaceFlux', mods='N=8')['result']
-    worst = max(abs(a - b) for i in range(1, 9) for a, b in zip(d[f'T[{i}]'], f[f'T[{i}]']))
-    out.append(at_most('N=8 の 2 通りの書き方の最大差', worst, tolerance_of(ARRAYS, 'WallDirect')))
+        result = result_of(run_language_model(ARRAYS, 'WallSteady', mods=f'N={n}'), out)
+        if result is not None:
+            out.append(at_most(f'定常 N={n} の直線との最大誤差', A.steady_error(result), tol))
+    d = result_of(run_language_model(ARRAYS, 'WallDirect', mods='N=8'), out)
+    f = result_of(run_language_model(ARRAYS, 'WallFaceFlux', mods='N=8'), out)
+    if d is not None and f is not None:
+        worst = max(abs(a - b) for i in range(1, 9) for a, b in zip(d[f'T[{i}]'], f[f'T[{i}]']))
+        out.append(at_most('N=8 の 2 通りの書き方の最大差', worst, tolerance_of(ARRAYS, 'WallDirect')))
     return out
 
 
 def arrays_live_arrayops():
     """fill・sum・for 方程式・algorithm の for・範囲。値は厳密（整数と 0.5 の倍数）。"""
-    ops = run_language_model(ARRAYS, 'ArrayOps')['result']
-    probe = run_language_model(ARRAYS, 'RangeProbe')['result']
-    last = {k: v[-1] for k, v in {**ops, **probe}.items()}
+    out = []
+    ops = result_of(run_language_model(ARRAYS, 'ArrayOps'), out)
+    probe = result_of(run_language_model(ARRAYS, 'RangeProbe'), out)
+    last = {k: v[-1] for k, v in {**(ops or {}), **(probe or {})}.items()}
     expect = {'dotLoop': 7.5, 'dotSum': 7.5, 'z[3]': 1.5, 'y[5]': 2.5, 'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0}
-    return [compare(f'{k}（N = 5）', want, last[k], 0) for k, want in expect.items()]
+    return out + [compare(f'{k}（N = 5）', want, last[k], 0) for k, want in expect.items() if k in last]
 
 
 def arrays_live_broken():
