@@ -1,6 +1,6 @@
 {
-  "git_base": "e9ff8b4a8597b9ac184bf5d964a24db8934a7ab9",
-  "created_utc": "2026-12-25T06:24:25.776595+00:00",
+  "git_base": "55be80502f3d15b0c8ad0da4d329275cae580e8e",
+  "created_utc": "2026-12-25T06:35:40.013373+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -385,7 +385,7 @@
     {
       "path": "book/chapters/15-vclib.md",
       "size": 12736,
-      "sha256": "4d1cbba23a0bbcc11fbed3847449de99aff6e84ca73739927af71f3a4b470a29"
+      "sha256": "f9c7d34954bb6979704fc71a63f5383518dd897ccacb56e4256abba211eaed03"
     },
     {
       "path": "book/chapters/16-library-comparison.md",
@@ -530,7 +530,7 @@
     {
       "path": "book/deep-dive/hvac/index.md",
       "size": 22082,
-      "sha256": "9f8f8d99390f98996f4295337377953942b32d3fb8fe6008fe713248ba5c0cd4"
+      "sha256": "437d9f757c7e45e2cb3ee4a5177afd9faa52e4b2b5f7d54438e457ccc2deefae"
     },
     {
       "path": "book/deep-dive/hvac/l1-1-psychrometrics.md",
@@ -554,8 +554,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l1-5-refrigeration-cycle.md",
-      "size": 11083,
-      "sha256": "0cfe4666d43e66e38f639fe56c50207eff2555648400fa297262e4d6eb53dcf8"
+      "size": 11005,
+      "sha256": "27263450549ad79896fd46207527019118f05a327de5b2f2df4232c8b08375fc"
     },
     {
       "path": "book/deep-dive/hvac/l1-6-wall-heat-transmission.md",
@@ -604,8 +604,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l3-4-r134a-media.md",
-      "size": 13238,
-      "sha256": "94e30c82aeddb31693753bb6c8ebf2f1d23edfa18a2f2d4e0832cf033883c029"
+      "size": 13076,
+      "sha256": "b660b339ed4f5d7674724fe54275abac9634d980ac2eb4c42f4cd0c41c65fea5"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -9134,13 +9134,13 @@
     },
     {
       "path": "doc/sessions/S221-hvac-refcycle/slides.html",
-      "size": 4074,
-      "sha256": "4b74663f26b24084bde1e3569740824af8970179f480ede156b20bd63cbffee0"
+      "size": 3982,
+      "sha256": "a48037af40fa7c9d115ea9510cc1a29d81e2c30b4703ea3474159731e25188eb"
     },
     {
       "path": "doc/sessions/S221-hvac-refcycle/\u89e3\u8aac\u66f8.md",
-      "size": 4938,
-      "sha256": "4dd2c7b0f0f5c1ecfb32e38ad7b39f7e780580fd1f213cea3028a20dbcd2306c"
+      "size": 4850,
+      "sha256": "ceaee9da7b5aff4de09c544f3800d8451871fece55dd9e0207a5722fe85d04af"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -10794,8 +10794,8 @@
     },
     {
       "path": "log/work/2026-12-25-s221-hvac-refcycle.md",
-      "size": 7366,
-      "sha256": "799301e070be64fd41c624b5c80b97e384d17adee060eb199f57f0e13c6f5f63"
+      "size": 8928,
+      "sha256": "c4e2d68d905787d73297d8321aceb78bc5e17e9cfef309de70573de2b306fa84"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -11135,7 +11135,7 @@
     {
       "path": "slides/chapters/15-vclib.html",
       "size": 21262,
-      "sha256": "cc2bd265d07c98bbdf63a448df5c93fd5da804b6677e7e5b0e6f8d5c5bdd5da2"
+      "sha256": "9614a41355cae7d55d03430be573b14d9d14953e7f7b54c9de23c3d6b7f68c9a"
     },
     {
       "path": "slides/chapters/16-library-comparison.html",
