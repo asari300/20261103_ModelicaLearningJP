@@ -37,3 +37,20 @@ hvac の掘り下げ資料に、S241・S244 と同じ型の marimo ノートを 
 - 照合した値: 11 関数で 687 個、不一致 0（気象・VAV 6+3、地中熱ほか 40+103+42+35、プラント 16+133+181+84+44）。
 - ブラウザ（Chromium、`scripts/marimo_browser_check.py`、1 本ずつ・1 つのブラウザ）: 部品 13・20・17（合計 50）が動き、不具合 0。ブラウザで初めて見つかった不具合は 0 件。終わりに、自分の PID の marimo・ブラウザは残っていない。
 - 主張の試験で外れた文は 18 か所（解説書の 3 節）。
+- `tests/test_marimo_prose_numbers.py`・`tests/test_entry_docs_counts.py`・`tests/test_deep_dive_shape.py`・`tests/test_fix_propagation_notebooks.py`・`tests/test_omc_version_drift.py`・`tests/test_hvac_series_consistency.py` ほか 86 件が通った（`main`（S248）を取り込んだあと）。
+- `marimo check`（`ch*.py`・`dd_*.py` 78 本）終了コード 0。78 本すべてがスクリプトとして実行できた（例外なし）。`tests.marimo_strict` 7 件が通った。
+- core の全体（`scripts/validate_all.py`）: 取り込み前の木で PASS 2621、FAIL 0、SKIP 0（1340 秒）。`main`（S248）を取り込んだあとの木で PASS 2629、FAIL 0、SKIP 0（1283 秒）。
+- `check_docs.py`: 文書 1014 件・相対リンク 2211 件・切れ 0 件、スライド（S247 を含む）OK。`validate_repository.py`: 0 validation error(s)。`build_slides.py` と `build_catalog.py build` は、実行しても差が出なかった。
+- サイトの検査（`book/deep-dive/hvac/index.md` と付録を変えたため）: `npm ci`・`npm run build`（221 ページ。取り込み前は 220）・`tests/test_site_build.py` 18 件が通った（ASTRO_TELEMETRY_DISABLED=1）。
+- ステージした差分の漏洩検査: コミットごとに `git diff --cached | grep -n '/home/'` が 0 件。作者のメールは noreply だけ。
+- 作業中に標準入力から Python を渡す形のコマンドは出していない。権限で拒否された呼び出しは 0 回。
+- セッション記録の `--check`: 親が行う
+- CI の run ID: 【親が記入】
+
+## 残したこと
+
+- ページ・関数に見つけた点（直していない）: `src/Python/hvac/tmyvav.py:358` の `solve_held_pressure` は速度の探索を 0.2〜1.5 に固定し、必要な速度が 1.5 を超えると上限の値を黙って返す（保つ圧力が 240 Pa 以上で起きる）。`book/deep-dive/hvac/l3-9-chiller-cooling-tower.md:45`・`:112` の「冷却水が冷たいほど COP が良いは流量 0.15〜0.65 で逆」は冷水の出口 8.89 ℃ の範囲で、7.22 ℃では流量 0.10〜0.60、12.78 ℃では 0.15〜0.30 と 0.85〜1.0 でも逆になる。条件を足す候補。
+- ノートにしていないもの: `ReaderTMY3` の Akima 補間の 2 行、VAV の電力、`pi_run` と部屋の温度（L3-7 の PI 制御と再熱）、地中熱の有限線熱源・円筒熱源、ファンコイル、氷槽の運転の組み合わせ。
+- ノートの VAV の動力は水力で、ページの電力と別の量。
+- 判断待ち: 1 日の電池の既定容量 5 kWh（ページ 10 kWh）、氷槽の入口温度の範囲（氷点との差 5〜15 K）、プラントの 1 日の omc の列は冷水一定のみ。
+- 手元の omc は動かしていない（`.mo` の節は 3 本とも `# no-mo:`）。
