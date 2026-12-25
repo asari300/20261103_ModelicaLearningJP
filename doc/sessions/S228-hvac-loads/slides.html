@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S228 熱流体・設備の物理 熱負荷と設備容量 2 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S228 熱流体・設備の物理 熱負荷と設備容量 2 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S228 · 2026-12-25 · hvac</span>
+  <h1>熱負荷と設備容量の 2 ページ（L1-9・L2-17）</h1>
+  <p class="lead">負荷の足し上げ、熱取得と負荷の違い、容量の決め方と余裕の見方</p>
+  <div class="big">窓の熱取得の最大 <b>4443 W</b> は、冷房負荷では <b>3258 W</b>（0.73 倍）で 1 時間遅れる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-9: 合成の室と日で、貫流・換気・日射・人体・照明と機器を足し上げる。暖房は定常、冷房は時刻ごと</li>
+    <li>L2-17: 設計外気温・最大負荷・余裕・同時使用率・容量の余裕とヒートポンプ・予熱の能力</li>
+    <li>確かめる問い 6 問、試験 1 本（28 件）、出典 [1051]〜[1056]、用語 5 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>暖房の設計負荷は時刻ごとの最大と同じか</td><td>3321 W は 2446 W の 1.36 倍。差の大半は換気の置き方</td><td>この室・この日</td></tr>
+    <tr><td>質量があれば最大は必ず下がるか</td><td>1500 通りのうち 63 通りで上がる（最大 +2.9 %）</td><td>方位・放射の割合・C・UA の走査</td></tr>
+    <tr><td>1 % の設計外気温で足りるか</td><td>有人 3650 時間のうち 5〜9 時間不足。1 % の温度は 20 年で 30.8〜33.7 ℃に動く</td><td>合成の 3 年・20 年</td></tr>
+    <tr><td>余裕は電力を増やすか</td><td>Cd 0.25 で +6.8〜7.8 %、Cd 0 で -0.3〜-0.5 %</td><td>k = 2、合成の 2 気候</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>2 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L1-9 の負荷の足し上げから L2-17 の最大負荷と容量の決定への流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">L1-9 負荷の足し上げ</text>
+    <line class="svg-line" x1="240" y1="95" x2="310" y2="95"/>
+    <rect class="svg-box-accent" x="310" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="410" y="102" text-anchor="middle">L2-17 最大負荷と余裕</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">機器の容量</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Python/figures/fig_hvac_loads.py
+.venv/bin/python tests/test_hvac_loads.py
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">28</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">出典（1051〜1056）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>国内の算定方法（L3-12 は読み方の案内だけ。式は再現しない）</li>
+    <li>壁の蓄熱による遅れ（L2-12）と潜熱の緩衝は入っていない</li>
+    <li>インバータ・補機を入れた容量の余裕の電力量は計算していない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

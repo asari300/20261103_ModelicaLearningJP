@@ -13837,6 +13837,126 @@
       "evidence": "膨張タンクが暖房・給湯の系の水の膨張を吸収し、圧力の上昇を防ぐという説明。",
       "read_level": "partial",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1051,
+      "title": "EnergyPlus Engineering Reference `zone-design-loads-and-air-flow-rates.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、顕熱・潜熱の負荷の定義と熱収支法の冒頭、最大負荷と倍率の記述を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "顕熱の負荷は室温を一定に保つために熱を除く（足す）割合、潜熱の負荷は湿度を一定に保つために水分を除く（足す）割合。設計日ごとの最大の負荷に倍率を掛けた値を機器の大きさに使う。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1052,
+      "title": "EnergyPlus Engineering Reference `system-design-loads-and-air-flow-rates.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、同時・非同時の系統の大きさの節を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "同時の大きさは各時刻の室の負荷の合計の最大、非同時は各室の最大の合計。端末の単純な合計は同時の合計より大きい。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1053,
+      "title": "EnergyPlus Input Output Reference `group-internal-gains-people-lights-other.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-internal-gains-people-lights-other.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、人体の項（放射の割合・発熱量の表・CO2 の発生率）を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "放射の割合の既定 0.30、発熱量の表（108 W〜117 W 付近）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1054,
+      "title": "EnergyPlus Input Output Reference `group-design-objects.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、`Sizing:Parameters` の節を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "倍率は機器の大きさにかかる。夜間の設定温度の緩和があると予熱の流量が設計値を支配しうる。倍率に推奨の値の記述は読んでいない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1055,
+      "title": "EnergyPlus Input Output Reference `group-location-climate-weather-file-access.tex`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、設計日の節を読んだ。ファイル全体は読んでいない。割合の定義は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "設計日は最高気温と日較差から日の変化を作る。表の列の割合の定義は読んでいない。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1056,
+      "title": "Diversity factor（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Diversity_factor",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で本文（wikitext）を取得し、全体を読んだ。二次資料（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "diversity factor は 1 以上、coincidence factor は逆数、simultaneity factor の向きは出典で分かれる。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
