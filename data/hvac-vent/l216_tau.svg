@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Time constants of two rooms against the partition conductance</title>
+<desc>The two time constants in hours of two rooms joined by a conductance, against log10 of that conductance in W per K; the horizontal line is the time constant of the two rooms taken as one.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="311.23" x2="698" y2="311.23" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="315.23" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">2</text>
+<line x1="78" y1="268.47" x2="698" y2="268.47" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="272.47" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="225.70" x2="698" y2="225.70" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="229.70" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="182.94" x2="698" y2="182.94" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="186.94" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="140.17" x2="698" y2="140.17" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="144.17" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="97.41" x2="698" y2="97.41" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="101.41" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">12</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">-1</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,58.00 119.73,58.76 149.54,60.09 179.35,62.41 209.15,66.37 238.96,72.95 268.77,83.36 298.58,98.55 328.38,118.10 358.19,139.18 388.00,157.48 417.81,170.43 447.62,178.42 477.42,183.04 507.23,185.66 537.04,187.13 566.85,187.95 596.65,188.41 626.46,188.67 656.27,188.82 686.08,188.90" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,255.17 119.73,255.30 149.54,255.53 179.35,255.93 209.15,256.65 238.96,257.94 268.77,260.20 298.58,264.17 328.38,270.91 358.19,281.55 388.00,296.04 417.81,311.98 447.62,326.09 477.42,336.61 507.23,343.61 537.04,347.95 566.85,350.53 596.65,352.03 626.46,352.88 656.27,353.37 686.08,353.64" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="189.01" x2="698" y2="189.01" stroke="#6b7785" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="694" y="185.01" font-size="11" fill="#4a5563" text-anchor="end" font-family="system-ui,sans-serif">one room</text>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">longer time constant</text>
+<line x1="252" y1="24" x2="270" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="276" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">shorter time constant</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log10 of the partition conductance G12 (W/K)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">time constant (h)</text>
+</svg>

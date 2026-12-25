@@ -22,8 +22,8 @@ L2-11,蓄熱槽の成層,層に分けた熱収支。成層が崩れると何が�
 L2-12,多層壁の 1 次元差分と RC への分割,壁を層に分けた差分と、RC の段数を増やしたときの収束,A09,L1-6,Python,envelope,l2-12-wall-finite-difference.md
 L2-13,対流・放射の熱伝達,室内表面の対流と放射の係数。作用温度への入口,A09,L1-6,Python,envelope,l2-13-convection-radiation.md
 L2-14,窓の日射取得,透過・吸収・遮蔽と日射熱取得率。窓から入る熱量,A10,L1-7,Python,solar,l2-14-window-solar-gain.md
-L2-15,換気・隙間風と CO2,換気回数と室内の CO2 濃度・熱の出入りの関係,A11,10 章,Python,,
-L2-16,多室の熱と空気の移動,2 室以上の熱と空気のやり取り。壁と開口でつなぐ,A11,L2-15,Python,,
+L2-15,換気・隙間風と CO2,換気回数と室内の CO2 濃度・熱の出入りの関係,A11,10 章,Python,vent,l2-15-ventilation-co2.md
+L2-16,多室の熱と空気の移動,2 室以上の熱と空気のやり取り。壁と開口でつなぐ,A11,L2-15,Python,vent,l2-16-multizone.md
 L2-17,最大負荷と設備容量,最大負荷から機器の容量を決める手順と、余裕の見方,A13,L1-9,Python,,
 L2-18,熱的快適,作用温度と、公開の資料で確かめられる範囲の快適指標。規格の式は再現しない,A14,L2-13,Python・読むだけ,,
 L3-1,MSL の湿り空気 Media,Modelica.Media.Air.MoistAir の状態量の関数の使い方と、手計算との照合,A01,L1-1・09 章,omc,psychro,l3-1-moistair-media.md
