@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S219 hvac 最初の 9 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S219 hvac 最初の 9 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S219 · 2026-12-25 · hvac</span>
+  <h1>hvac 最初の 9 ページの独立の監査</h1>
+  <p class="lead">書き手ではない目で読み、再計算で再現できた誤り 18 件を、先に失敗する試験で守ってから直した。</p>
+  <div class="big">数字が違った誤りは <b>3 件</b>。残りは基準・条件・範囲・理由の書き方の誤り</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S216〜S218 の 9 ページと演習 27 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>読んで論証しただけの指摘は、再計算で再現してから直す</li>
+    <li>3 つの omc の記録と、17 件の出典を取り直して確かめる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L2-1 標高</td><td>x が 13.0 % 小さい</td><td>11.5 % 小さい（13.0 % は逆向きの基準）</td></tr>
+    <tr><td>L1-3 不動点反復</td><td>UA 1000 W/K 以下でだけ収束</td><td>写像の傾きが 1 になるのは 1835 W/K</td></tr>
+    <tr><td>L1-3 向流と並流</td><td>一般則は成り立たない</td><td>並流以上（必ず大きいとは言えない）</td></tr>
+    <tr><td>L2-2 部分負荷</td><td>水量を絞ると ε が上がる</td><td>76.9 % までは下がり、下回ると上がる</td></tr>
+    <tr><td>L3-2 差の原因</td><td>切り分けていない</td><td>Colebrook の 0.27 Δ と Δ/3.7</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h1
+python3 tests/test_hvac_bodies_h1.py --write</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">9</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">23</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">3 / 3</span><span class="l">omc の記録が再現</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>omc 1.27.2 での再実行（手元は 1.28.0-dev）</li>
+    <li>09 章 87 行の指数「約 1.95」の書き方（局所では 1.939）</li>
+    <li>[959] の括弧の入れ子の読みにくさ</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
