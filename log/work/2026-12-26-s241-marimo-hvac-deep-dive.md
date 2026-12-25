@@ -35,10 +35,11 @@ hvac の掘り下げ資料に、ソルバー・最適化のノートと同じ型
 - `tests/test_marimo_dd_hvac.py` 14 件、`tests/test_marimo_prose_numbers.py` 6 件、`tests/test_entry_docs_counts.py`・`tests/test_deep_dive_shape.py`・`tests/test_fix_propagation_notebooks.py`・`tests/test_marimo_notebooks.py` を合わせて 66 件が通った（`main` を取り込んだあとに再実行した試験は 52 件）。
 - 照合した値: 27 関数で 1091 個、不一致 0（psychro 168、hx 189、pumpfan 118、envelope 122、refcycle 175、vent 61、solar 258）。
 - `marimo check`（`dd_hvac_*.py` 7 本）終了コード 0、7 本のスクリプトとしての実行は例外なし、`.venv-marimo/bin/python -m unittest tests.marimo_strict` 7 件が通った。
+- core の全体（`scripts/validate_all.py`、`main` 取り込みの前の木）: 2404 件中 2402 件が通り、2 件が落ちた。落ちたのは `tests/test_notebook_appendix.py`（付録のノートの本数に空調・熱を数えていなかった）と `tests/test_omc_version_drift.py`（付録 `marimo.md` に表の 1 行を足して、記録 `data/omc-version-drift-2026-12/impact.csv` の行番号が 1 ずれた）。両方を直し、2 つの試験を含む 104 件が通った。
 - ブラウザ（Chromium、`scripts/marimo_browser_check.py`、1 本ずつ・1 つのブラウザ）: 部品 9・12・10・8・5・9・10（合計 63）が動き、不具合 0（最後の実行）。最初の実行で日射のノートの 2 件（庇の高さと窓の高さのスライダーが出力を動かさない）が見つかり、既定の日を夏至から春分に変えて直した。終わりに、自分の PID の marimo・ブラウザは残っていない。
-- `check_docs.py`: 【締めで記入】
-- `validate_repository.py`: 【締めで記入】
-- サイトの検査（`book/deep-dive/hvac/index.md` を変えたため）: 【締めで記入】
+- `check_docs.py`: デッキ 235 件 OK / 文書 982 件・相対リンク 2138 件中の切れ 0 件
+- `validate_repository.py`: 0 validation error(s)。`build_figures.py --check`: 62 モジュール・702 ファイル・差 0・エラー 0
+- サイトの検査（`book/deep-dive/hvac/index.md` を変えたため）: `npm ci`・`npm run build`・`tests/test_site_build.py` 16 件が通った（ASTRO_TELEMETRY_DISABLED=1）
 - セッション記録の `--check`: 親が行う
 - ステージした差分の漏洩検査: コミットごとに `git diff --cached | grep -n '/home/'` が 0 件（試験の文字列 `/home/` を除く）。`main` との差分の全体でも、絶対パス・ログイン名は 0 件。作者のメールは noreply だけ。
 - CI の run ID: 【親が記入】
