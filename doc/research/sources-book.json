@@ -12650,6 +12650,126 @@
       "evidence": "ε の定義、NTU = UA/Cmin、Cr = Cmin/Cmax、並流・向流・Cr = 1 の向流・Cr = 0（配置によらず 1-exp(-NTU)）の式。二次資料。",
       "read_level": "body",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 967,
+      "title": "Modelica Standard Library v4.1.0 `Fluid/Machines.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Machines.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読み、手元の MSL 4.1.0+maint.om と差が無いことを確かめた（S218）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`quadraticFlow`（626 行〜）、`PartialPump` の既定の効率 0.8（354 行）、`head = dp_pump/(rho*g)`（401 行）、相似則の揚程（440 行）、効率と動力（468・470 行）、`N = max(N_in_internal,1e-3)`（273 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 968,
+      "title": "Modelica Standard Library v4.1.0 `Fluid/Examples/PumpingSystem.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/PumpingSystem.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S218）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`N_nominal=1200`（32 行）、ポンプの曲線（35 行）、待機の小さな回転数の説明（134 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 969,
+      "title": "Buildings v12.1.2 `Fluid/Movers/Examples/PumpsParallel.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/Examples/PumpsParallel.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S218）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "2 点の曲線 `V_flow={0, m_flow_nominal/rho_nominal}`・`dp={2*4*1000, 0}`（20 行）、150 s での回転数の変更と逆流の説明（120〜123 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 970,
+      "title": "Buildings v12.1.2 `Fluid/Movers/BaseClasses/Characteristics/pressure.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Movers/BaseClasses/Characteristics/pressure.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得して読んだ（S218）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "昇圧が `r_N^2*` 曲線で、`r_N -> 0` で 2 次で 0 になる記述（56・59 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 971,
+      "title": "Improving Pumping System Performance: A Sourcebook for Industry, Second Edition（米国エネルギー省、Hydraulic Institute と共同、2006 年 5 月）（掘り下げ hvac）",
+      "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で PDF を取得し、`mutool` で文字に起こして、台数制御と回転数制御の節を読んだ（S218）。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "複数台の運転の効率の利点が「ポンプ曲線・系の曲線・需要の変化」に依存すること、静圧の大きい系で回転数を下げすぎると振動などの不具合が出ることがあること。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 972,
+      "title": "Improving Fan System Performance: A Sourcebook for Industry（米国エネルギー省、AMCA と共同）（掘り下げ hvac）",
+      "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/fan_sourcebook.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で PDF を取得し、`mutool` で文字に起こして、ファンの法則と密度補正の節を読んだ（S218）。図表は見ていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ファンの法則（流量・圧力・動力が回転数の 1・2・3 乗）。多くの性能曲線が空気密度 0.075 lb/ft³ を仮定し、静圧の読みを密度で補正すること。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [

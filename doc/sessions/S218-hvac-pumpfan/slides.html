@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S218 熱流体・設備の物理 ポンプ・ファン 3 ページ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S218 熱流体・設備の物理 ポンプ・ファン 3 ページ">
+
+<section class="slide" id="S01">
+  <span class="tag">S218 · 2026-12-25 · hvac</span>
+  <h1>ポンプとファンの 3 ページ（L1-4・L2-3・L3-2）</h1>
+  <p class="lead">曲線の交点で流量が決まる。回転数を下げたときの動力は、系の曲線が原点を通るときだけ 3 乗</p>
+  <div class="big">Python と omc 1.28.0-dev.beta.2 の流量の最大差は <b>0.007 %</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-4: ポンプ・ファンの特性曲線と運転点（09 章の固定圧の続き）</li>
+    <li>L2-3: 相似則・回転数制御・動力（静圧があるときの崩れ、絞りとの比較、台数制御）</li>
+    <li>L3-2: MSL の Fluid.Machines と Buildings のムーバを omc で動かす</li>
+    <li>確かめる問い 9 問、試験 1 本、出典 6 件、用語 3 項</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>見つかったこと</h1>
+  <table>
+    <tr><th>問い</th><th>結果</th><th>範囲</th></tr>
+    <tr><td>静圧 0 の系で回転数 0.75 倍</td><td>流量 0.75 倍、動力 0.4219 倍</td><td>曲線が原点を通るとき</td></tr>
+    <tr><td>静圧があるとき</td><td>流量は回転数より速く下がり、遮断の回転数で 0</td><td>静圧割合 0.3 と 0.6</td></tr>
+    <tr><td>直列と並列</td><td>静圧 0 は並列が上、静圧 10 m は直列が上</td><td>この曲線とこの配管</td></tr>
+    <tr><td>回転数制御と絞り</td><td>360 通りで回転数制御が上回る例なし</td><td>この曲線と 2 つの効率の仮定</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>3 ページの流れ</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="L1-4 の運転点から L2-3 の回転数制御、L3-2 のモデルへの流れ">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">L1-4 運転点</text>
+    <line class="svg-line" x1="220" y1="95" x2="290" y2="95"/>
+    <rect class="svg-box-accent" x="290" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">L2-3 相似則・動力</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">L3-2 omc のモデル</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_pumpfan tests.test_deep_dive_shape
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">28</span><span class="l">自分の試験</span></div>
+    <div class="kpi"><span class="n">9</span><span class="l">確かめる問い</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">出典（967〜972）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>omc 1.27.2 での再実行（今回は 1.28.0-dev.beta.2 だけ）</li>
+    <li>実機の特性曲線との比較（今回の曲線は合成）</li>
+    <li>配管網・弁（A04）、年間の電力量の積算</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
