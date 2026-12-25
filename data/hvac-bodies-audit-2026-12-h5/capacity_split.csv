@@ -1,0 +1,5 @@
+case,outdoor_degc,water_degc,capacity_over_rated
+"rating point (7 degC, 35 degC water)",7.0,35.0,1.0
+design outdoor temperature only,-9.592296055463748,35.0,0.5006222199209205
+design outdoor temperature and the water of the heating curve,-9.592296055463748,54.59229605546375,0.3741245813086856
+water of the heating curve only,7.0,54.59229605546375,0.8282508137510283
