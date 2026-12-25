@@ -1,0 +1,18 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "buildings": "12.1.2",
+  "modelica": "4.1.0 (the version Buildings 12.1.2 declares in uses, loaded explicitly)",
+  "date": "2026-12-26",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin) and Buildings v12.1.0 (the version CI pins): not run",
+  "commands": [
+    "HVAC_OUT=<folder> python3 src/Modelica/hvac-experiments/renewables/refresh_hvac_renewables.py   (all stages into a temporary folder; compared byte by byte with data/hvac-renewables-omc/)",
+    "HVAC_OUT=<folder> HVAC_TOL=1e-6 (and 1e-10) python3 src/Modelica/hvac-experiments/renewables/refresh_hvac_renewables.py collector radiator",
+    "python3 data/hvac-bodies-audit-2026-12-h8/summarise_tolerance.py <folder 1e-6> <folder 1e-10>",
+    "python3 data/hvac-bodies-audit-2026-12-h8/run_h8_omc.py",
+    "python3 data/hvac-bodies-audit-2026-12-h8/build_h8_records.py"
+  ],
+  "models": "H8Ctl.mo (the stagnating collector CollectorDyn of RenewablesExperiments.mo with the sink boundary at 10 degC and 30 degC) on top of RenewablesExperiments.mo",
+  "what": "ground_*.csv, year_*.csv, borehole_resistance.csv, gain_cap.csv, stagnation_sensor.csv, iam_vs_pane.csv, are Python only (build_h8_records.py: the exponential integral by quadrature, a finite line source, a cylindrical source by radial finite volumes; no omc). sensor_sink_control.csv comes from run_h8_omc.py. omc_tolerance.csv comes from summarise_tolerance.py after two collector and radiator re-runs at buildModel tolerance 1e-6 and 1e-10 (the committed records are 1e-8)",
+  "rerun": "the 50 cases of data/hvac-renewables-omc/ were run again into a temporary folder: 27 CSV and TXT files were identical byte by byte; provenance.json differed only in the date, the peak memory (1317 MB) and the order of the case lines",
+  "note": "the omc results are those of the local omc 1.28.0-dev.beta.2 and are not the behaviour of 1.27.2"
+}
