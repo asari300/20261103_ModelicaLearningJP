@@ -12,7 +12,7 @@
 
 Co-Simulation（CS）の FMU は、モデルと時間を進めるソルバーを一緒に持ち、Model Exchange（ME）は導関数だけを出して積分を取り込む側に任せます [130]。FMI 2.0.5 の 4.2.2 は、`fmi2DoStep` が通信点 `tc + h` までちょうど積分することを求め、「どう着くかは自由」と書きます [368]。4.1.1 は、通信点の間を各スレーブが「適切なソルバー」で積分するとだけ述べます [175]。ソルバーの種類・刻み制御・許容誤差は、仕様の要求ではありません。
 
-FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly です [176]。固定刻みの内部ソルバーは通信点に着けないことがあり、`lastSuccessfulTime` がずれてよい、と 4.2.1 は例示します [369]。4.4 は `fixedInternalStepSize` を足し、その整数倍を通信刻みにするよう勧めます [370]。通信刻みと内部刻みは別のものです。
+FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly です [176]。固定刻みの内部ソルバーは通信点に着けないことがあり、`lastSuccessfulTime` がずれてよい、と 4.2.1 は例示します [369]。4.4 は `fixedInternalStepSize` を足し、その整数倍を通信刻みにするよう勧めます [370]。
 
 ## OpenModelica 1.27.2 が書き出す FMU
 
@@ -71,7 +71,7 @@ FMI 3.0.2 の 1.2.4 の機能表で、「Solver Included」は CS が Possibly �
 | `providesDirectionalDerivative` | false | false | （なし。既定 false） |
 
 - Euler と CVODE の FMU は、宣言が同じです。
-- `canGetAndSetFMUstate="false"` なので、`fmi2Discard` の後に状態を戻して刻みを縮めるやり直し（4.2.2 [368]）は、この FMU ではできません。巻き戻す陰的な連成や可変刻みは使えません（[L3-7](l3-7-master-algorithm.md)）。C 製の FMU も `fmi2GetFMUstate`・`fmi2SetFMUstate` が `fmi2Error` を返します（`thermal.c` の 37・38 行）。
+- `canGetAndSetFMUstate="false"` なので、`fmi2Discard` の後に状態を戻して刻みを縮めるやり直し（4.2.2 [368]）は、この FMU ではできません。巻き戻す陰的な連成や可変刻みは使えません（どちらも巻き戻しを要する場合。[L3-7](l3-7-master-algorithm.md)）。C 製の FMU も `fmi2GetFMUstate`・`fmi2SetFMUstate` が `fmi2Error` を返します（`thermal.c` の 37・38 行）。
 
 FMI 3.0.2 の 4.4 は、`fixedInternalStepSize`・`providesIntermediateUpdate`・`hasEventMode` などを足し、`canInterpolateInputs` と `canRunAsynchronuously` を持ちません [370]。状態の保存は、共通の能力フラグ（2.4.2）の `canGetAndSetFMUState` です（綴りが変わりました）[176]。
 

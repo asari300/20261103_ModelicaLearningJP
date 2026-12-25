@@ -198,7 +198,7 @@ def _(cap, dx, mo):
     _lines = "\n        ".join(f"| {i} | {r['upper']} | {r['lower']} | {r['violation']:.2f} | {r['min_multiplier']:.4f} | {r['cost']:.4f} |" for i, r in enumerate(_res["rounds"]))
     mo.vstack([
         mo.md(f"""
-        上限 {cap.value:g} kW。{len(_res["rounds"])} 回で{"終了" if _res["ok"] else "30 回では終わらなかった"}。上限に張り付く区間 {_res["upper"]}、下限（0）に張り付く区間 {_res["lower"]}、J = {_res["cost"]:.4f}、乗数の和 {_res["nu_sum"]:.3f}。
+        上限 {cap.value:g} kW。{len(_res["rounds"])} 回で{"終了" if _res["ok"] else "30 回では終わらなかった"}。この回数は超過した区間をまとめて足し、負の乗数の区間をまとめて外した場合で、1 区間ずつにすると増える。上限に張り付く区間 {_res["upper"]}、下限（0）に張り付く区間 {_res["lower"]}、J = {_res["cost"]:.4f}、乗数の和 {_res["nu_sum"]:.3f}。
 
         | 回 | 上限に張り付く区間 | 下限に張り付く区間 | 最大の違反（kW） | 最も負の乗数 | J |
         | --- | --- | --- | --- | --- | --- |
