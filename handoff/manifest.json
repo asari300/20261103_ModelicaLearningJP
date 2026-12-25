@@ -1,6 +1,6 @@
 {
-  "git_base": "6fba374f7172b682d336844a1285655c34993873",
-  "created_utc": "2026-12-25T00:38:51.602088+00:00",
+  "git_base": "5e8a5152bd55658c76da22b14319cfdf2ad05c7a",
+  "created_utc": "2026-12-25T02:06:25.016283+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -503,9 +503,34 @@
       "sha256": "f2192110db4b4dfc5138ef4819248a98b4a4a333ed292e4e4f3879d5dea433c0"
     },
     {
+      "path": "book/deep-dive/hvac/exercises/psychro.md",
+      "size": 9764,
+      "sha256": "d40ee381663f6d8263a022d1036c0c7ef4e2ccfde1df9d3f750116353263f0b3"
+    },
+    {
       "path": "book/deep-dive/hvac/index.md",
-      "size": 20508,
-      "sha256": "cb7ce6d6024c4d482423769780e7560e0e947c57070825889c64ce12ea09f33c"
+      "size": 20905,
+      "sha256": "8792a9e80126b6848f674a8d62d1e1f2d858a5753675d1f34f32a015741e0bae"
+    },
+    {
+      "path": "book/deep-dive/hvac/l1-1-psychrometrics.md",
+      "size": 8559,
+      "sha256": "7f2b6e033914667a3ca65c1d05dd80edbbf836d0540d3ae5dbba3b64d2402270"
+    },
+    {
+      "path": "book/deep-dive/hvac/l1-2-air-processes.md",
+      "size": 10044,
+      "sha256": "8425149ac4b28b10a3364db8a10f215db0649540e8094613b8d1f463ebc3897e"
+    },
+    {
+      "path": "book/deep-dive/hvac/l2-1-moist-air-formulas.md",
+      "size": 10754,
+      "sha256": "2dfc4ff356a3227e4d6935d88edc4db8921f3702f18387c852b5aacdedcef6e6"
+    },
+    {
+      "path": "book/deep-dive/hvac/l3-1-moistair-media.md",
+      "size": 11004,
+      "sha256": "427e3277cddfb27824d4d47bdc1f4cb4f101a0a407052d1676025fb494f7ea6b"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -1824,8 +1849,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 70840,
-      "sha256": "1104071172805f343ee2e3783df1a88f3eacac027022fa32449d881894021bf0"
+      "size": 72377,
+      "sha256": "a21fa1008d3d7d469181832828b101b71fb973ff9e92b3c70a3d20a755382e0a"
     },
     {
       "path": "book/index.md",
@@ -1834,8 +1859,8 @@
     },
     {
       "path": "book/references.md",
-      "size": 153780,
-      "sha256": "54f52902e2d0663014e5a2bfc8876f9f0205de9c7f85e6ae40c1f8454d276381"
+      "size": 154953,
+      "sha256": "ec9bf694fc23d5318bc3a6718b3578afd73dab8d1738c63d5abeeea2bddd8463"
     },
     {
       "path": "book/start/browser.md",
@@ -2219,8 +2244,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 21932,
-      "sha256": "964bd1c6ab2e9a9e33a5f4f3593124056f4b5654790e90eafcde1f89b43d7a97"
+      "size": 21969,
+      "sha256": "55164aeef5a51adfef5a12f6f44027524a9c1496c50c1bdf550eb4348873fcdb"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -2836,6 +2861,136 @@
       "path": "data/heat-pump-cop/heat_balance.svg",
       "size": 3408,
       "sha256": "b8e34395b96753925f89672d98a9d4c0de1604820df3a570369de2dda3973477"
+    },
+    {
+      "path": "data/hvac-psychro-omc/BasePoint.csv",
+      "size": 770,
+      "sha256": "e84b3a425c1ecb9314df66408a7b022a9bce9dde817dce3f5e61a7f9b2c74607"
+    },
+    {
+      "path": "data/hvac-psychro-omc/SweepP.csv",
+      "size": 2827,
+      "sha256": "8130b77d4085646b9e03d34a987d1044164a5c0a383c8956e2cc14cfb8881535"
+    },
+    {
+      "path": "data/hvac-psychro-omc/SweepPhi.csv",
+      "size": 2507,
+      "sha256": "a9642be1089f91fb041151549337e300b3bb606a4f9004333d2118385c6bfc57"
+    },
+    {
+      "path": "data/hvac-psychro-omc/SweepT.csv",
+      "size": 14775,
+      "sha256": "e7036c4058473673b1d444008579fb1242ae612aa9193ecef1eddacf7e2d137f"
+    },
+    {
+      "path": "data/hvac-psychro-omc/WrongX.csv",
+      "size": 165,
+      "sha256": "4307c0e514e01db6e09a94231df34f1828070318f49bd938cb1392917c29d549"
+    },
+    {
+      "path": "data/hvac-psychro-omc/messages.txt",
+      "size": 4184,
+      "sha256": "e1f04285cfa087ea711d0ee5f080b93acc73e55bfe92b406b39277d946911caa"
+    },
+    {
+      "path": "data/hvac-psychro-omc/provenance.json",
+      "size": 464,
+      "sha256": "af00120ef7931961cebd88c01e89495da51a50358733ef655da54a846c2ffa25"
+    },
+    {
+      "path": "data/hvac-psychro/README.md",
+      "size": 514,
+      "sha256": "3c5f57d5138675251665b6448e685b7f882cffb1644777e5a08cc77b4363481f"
+    },
+    {
+      "path": "data/hvac-psychro/altitude.csv",
+      "size": 248,
+      "sha256": "276cbe0aba38cf9c28b2f1f9589cea231a8d8149913ffc43f71363948d6dcb0f"
+    },
+    {
+      "path": "data/hvac-psychro/approx_errors.csv",
+      "size": 378,
+      "sha256": "c6a85960b1d6fe898405d7706b21a4f3516a70cdc1af27f112959993d36729ed"
+    },
+    {
+      "path": "data/hvac-psychro/approx_range.csv",
+      "size": 225,
+      "sha256": "f2fa5d2d159dccccc6a22f3ea06547516e303df0fdf446efd016ef0bfe0b6c82"
+    },
+    {
+      "path": "data/hvac-psychro/chart.svg",
+      "size": 8464,
+      "sha256": "0114624aa77f46a6d5b3b286a758da746202f5c2e4ab9c72967c0e53ee09ecf8"
+    },
+    {
+      "path": "data/hvac-psychro/coil.csv",
+      "size": 291,
+      "sha256": "99355737ff27bd2ea0fa607671e1d57a2a6b13bac2ddab1ded9f17386f082fc2"
+    },
+    {
+      "path": "data/hvac-psychro/dew_sequence.csv",
+      "size": 113,
+      "sha256": "f5fae79bfad736a4ef0152d1013effbf5b768d61185b3808aafb983d85360e87"
+    },
+    {
+      "path": "data/hvac-psychro/errors.svg",
+      "size": 8522,
+      "sha256": "eda070d1e49b48318f9fc61e4befc3c9e02fbdd934c3eecb178a21d6b9b27c5e"
+    },
+    {
+      "path": "data/hvac-psychro/formula_effect.csv",
+      "size": 194,
+      "sha256": "759fa8ede8a135e6addfca5cb9e4cbbe3b149a6f9917b5fae392693767d2a286"
+    },
+    {
+      "path": "data/hvac-psychro/h_attribution.csv",
+      "size": 5797,
+      "sha256": "e0dca12f2ea0b5db51b2937f84aa18ad4147a2890686f1f13ce678e3a4e4554f"
+    },
+    {
+      "path": "data/hvac-psychro/humidify.csv",
+      "size": 102,
+      "sha256": "3604d7ab1ec1a2616e58d0271931fe8b676946606878b0c21da3e26e917f253b"
+    },
+    {
+      "path": "data/hvac-psychro/ice_liquid.csv",
+      "size": 179,
+      "sha256": "8f122485c750dd15423d57caf2de6a8ca044b1991d76420ae6d7ddce3cbfb309"
+    },
+    {
+      "path": "data/hvac-psychro/mix.csv",
+      "size": 243,
+      "sha256": "b851cb5df25abe0300ec44335fa45002bf69a8486e248c598fe49665978387b8"
+    },
+    {
+      "path": "data/hvac-psychro/omc_enthalpy.svg",
+      "size": 6986,
+      "sha256": "d2cb38f90cdaa2633c3f3d2b725e7626a23b90d7a883f46683f5b6b0998cd69c"
+    },
+    {
+      "path": "data/hvac-psychro/omc_vs_python.csv",
+      "size": 466,
+      "sha256": "75a16ea6063e42ef9bc6f77e4475015e4238f7e01b96f6ba304a1d5c034e1691"
+    },
+    {
+      "path": "data/hvac-psychro/process.svg",
+      "size": 5984,
+      "sha256": "a9dd3a47c71f5391a2d50910ca169f3b77ea6978b6e6efe39a3f8a14520e6546"
+    },
+    {
+      "path": "data/hvac-psychro/room_latent.csv",
+      "size": 257,
+      "sha256": "00feed8668737bd1d290788c54f936eb45a41abe24097a79d56df7c4260a2690"
+    },
+    {
+      "path": "data/hvac-psychro/states.csv",
+      "size": 384,
+      "sha256": "880f68a41446628e816481b5e77e120a12f82a6f392e6fdfca3616388f8fa3fd"
+    },
+    {
+      "path": "data/hvac-psychro/wetbulb_iterations.csv",
+      "size": 86,
+      "sha256": "749fedd94a5b233268ea9a509b0a003d8c283f47e81df7f1641f5e9ec852a6db"
     },
     {
       "path": "data/hvac/hvac_summary.csv",
@@ -6079,8 +6234,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 185105,
-      "sha256": "a636dc75edf651b96a47145a61df2ebaadd96e38aac94cc416eef48d5c690ae8"
+      "size": 185471,
+      "sha256": "346611ae921017c36e5140445d6df6a5e3c7fbe89c10fc9cfa19f75de3a5dbb6"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -6284,8 +6439,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 502570,
-      "sha256": "12ef1f7c20b93e190f11a7a8cf6584fba13fa28b4ecc949891a16a461f9559da"
+      "size": 506803,
+      "sha256": "2faf78e7e5dad7673e49afc81dab51f69eea55fdb39cb14b6a87cd5ff52697e9"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -6334,8 +6489,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 165199,
-      "sha256": "7088546907f23ad14191347e9ab540c8d374e543a21646faaf06151815c4eb90"
+      "size": 165781,
+      "sha256": "b2cabc9a00984a46c1f199ee3b2924d604f04fde83f2e346bfef5163b10b7c65"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -8423,6 +8578,16 @@
       "sha256": "396f8a7da5c05cc114c4c570f0ec8f658a75558f832a34afc40697625d626840"
     },
     {
+      "path": "doc/sessions/S216-hvac-psychro/slides.html",
+      "size": 4019,
+      "sha256": "921ddba303371810055d2de511b8f3b8186624c3edff9fe09b67e30c6a845a19"
+    },
+    {
+      "path": "doc/sessions/S216-hvac-psychro/\u89e3\u8aac\u66f8.md",
+      "size": 7029,
+      "sha256": "d20af5258afb04442fc6448f328515c8fd8e1b0f7c8ddd88664798b114e5913b"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -8913,9 +9078,14 @@
       "sha256": "d592e9cf22043b73576601439d9568739c6ed9fac9c64866da946f476a0d770e"
     },
     {
+      "path": "doc/yomiyasu/2026-12-25-S216-hvac-psychro.md",
+      "size": 3534,
+      "sha256": "b874085b8c6d6a00323ce49dc863b75d2f7aaf4aa5fff37b0db6d6924e8a90a9"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 27314,
-      "sha256": "ce8e15f2f0a229b3671830d3bfcc4406bd4dd7043daa4223226d9cc1cf76bb82"
+      "size": 27764,
+      "sha256": "a5d0c88541f65f634ed6bb84698690f2c6fbb88132b5440a7b6fe37de2fb38f1"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -10018,6 +10188,11 @@
       "sha256": "5e2c295e5bd80bac087b875a12e8d1d5cb303e359bf792e200b02e1415a44d01"
     },
     {
+      "path": "log/work/2026-12-25-s216-hvac-psychro.md",
+      "size": 7986,
+      "sha256": "009cbac33996ebc8cb4bdd760a5eec1d9e969eed2f658521148702b76ba8efc7"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -10728,6 +10903,11 @@
       "sha256": "3be0e01bcc5c0c64dbab55ab692dc434c0469f49744bac0f8a959deb4ac38844"
     },
     {
+      "path": "src/Modelica/hvac-experiments/psychro/refresh_psychro_omc.py",
+      "size": 9253,
+      "sha256": "c1881b3acc9e968eb0c53e0ff646be3e46242c3bfd220fd7ca8546604d8a8b70"
+    },
+    {
       "path": "src/Modelica/model_counts.py",
       "size": 4430,
       "sha256": "8f6275deef8d89f1c5db85066afe36fd948c4d3f55ebf38311519d8076103188"
@@ -11268,6 +11448,11 @@
       "sha256": "08621266d73d4697147eb665a6bae5baf70b8c031773d7e6a9a6ce6256ca5f1a"
     },
     {
+      "path": "src/Python/figures/fig_hvac_psychro.py",
+      "size": 24422,
+      "sha256": "3b88da39122911454ab5ee1bfc696c2bdc7ceb1e3ba1cca2e1279cb95c6e9ebe"
+    },
+    {
       "path": "src/Python/figures/fig_identification.py",
       "size": 20230,
       "sha256": "00c00f4c83d7d409f00e70ecca7ff9ab853fe5a8bfe53e16febd3d6413b34726"
@@ -11466,6 +11651,11 @@
       "path": "src/Python/figures/svgplot.py",
       "size": 16383,
       "sha256": "b13d6104745e8b3c62300349ef10d4c593e054e113a1425105686e3e37ab397a"
+    },
+    {
+      "path": "src/Python/hvac/psychro.py",
+      "size": 11659,
+      "sha256": "8ed5a33be5fef528ecc7a270518cc3ded06db8bdedadc0d63a88040815c430ad"
     },
     {
       "path": "src/Python/openfoam/coupling.py",
@@ -12568,6 +12758,16 @@
       "sha256": "57c6da29eb20ba46b4db8b42a4cc2ec1ef20c9ac077a1813a017c054a03828a5"
     },
     {
+      "path": "tests/test_hvac_psychro.py",
+      "size": 10708,
+      "sha256": "112f92c4710c9dfce0884a9dc52ba70b399e266782d2d4094b79d574f7390649"
+    },
+    {
+      "path": "tests/test_hvac_psychro_exercises.py",
+      "size": 8369,
+      "sha256": "202f6fc8d7f28d1b31671487ba0b9601194f8abfbf376c3852b84a431223b97e"
+    },
+    {
       "path": "tests/test_integration_fmu_runner.py",
       "size": 1293,
       "sha256": "5320006a1fd9802716e3beb58c1ade113034f421b9f8758fba478c5363be77dc"
@@ -12964,8 +13164,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 4468,
-      "sha256": "1d168627c9c88ccc0c57536e06f851a13a9b6a055ff06cde20cab455b2670e78"
+      "size": 4534,
+      "sha256": "e1b9ea3749a2ee0b2329eb7df748d798c2107b952317d2a9ca6d03c8c2b16002"
     }
   ]
 }
