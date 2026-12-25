@@ -40,7 +40,7 @@ S228・S231 が書いた hvac の第 5 バッチ 4 ページ（L1-9・L2-17・L2
 - core の全群（`validate_all.py`、main 3348644 を取り込んだ最終版で 1 回）: 2246 件、PASS 2246・FAIL 0・SKIP 0（1077 秒）。1 回目の実行は 2246 件で 1 件失敗（S227 の `tests/test_hvac_bodies_h3.py` が L1-8 の旧い文言「有償かどうかは【未確認】」を固定していた。新しい文言に直した。有料のデータという主張が無いことの検査はそのまま）
 - `check_docs.py`: 文書 950 件・相対リンク 2075 件・切れ 0 件、全デッキ OK（最後の再実行は 最終版で OK）。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 58 モジュール・658 ファイル・差 0・エラー 0。`build_slides.py`・`build_catalog.py build`: 差 0。
 - サイト（`site:check`）: `npm ci` と `npm run build`（211 ページ）のあと `tests/test_site_build.py` 16 件 OK
-- CI の run ID: 【親が記入】
+- CI の run ID: S234 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - セッション記録の `--check`: 親が記入
 - ステージした差分の漏洩検査: 追加行について、ログイン名・メール・トークン・`/home/`・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ（マニフェストを作り直した後の最終の差分でも再確認する）
 
