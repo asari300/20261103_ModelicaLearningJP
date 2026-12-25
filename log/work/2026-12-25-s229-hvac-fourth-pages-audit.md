@@ -32,7 +32,16 @@ S225・S226 が書いた hvac の第 4 バッチ 5 ページ（L2-9・L2-10・L2
 
 ## 検証
 
-__VERIFY__
+- 実行した（手元 Python）: `tests.test_hvac_bodies_h4` 24 件 OK。直す前の複製（`H4_BEFORE_DIR`）では 24 件中 23 件が失敗（通るのは字数の上限の 1 件）。最初の試験の骨格では 22 件中 21 件が失敗していた。
+- 実行した（手元 Python）: `test_hvac_heatpump`（30 件、約 115 秒）、`test_hvac_network`（27 件）、`test_hvac_loads`、`test_hvac_bodies_h3`、`test_deep_dive_shape`、`test_curriculum_gaps`、`test_entry_docs_counts`、`test_references_status`、`test_omc_version_drift` は OK。
+- 実行した（手元 omc v1.28.0-dev.beta.2、1 つずつ）: `refresh_hvac_network.py`（`data/hvac-network-omc/` の差分 0）、`run_h4_omc.py`（基準 2 か所の輪、断熱の輪の既定の初期化、`SteadyStateInitial`）。omc 1.27.2 は未実行。
+- 出典: [1027]・[1028]・[1039]〜[1050] を `curl -sL` で 1 URL 1 回取得して確かめた（[1027] はタグ v26.2.0 も）。回避した 403 は無い。
+- core の全群（`validate_all.py`、main b877a01d 取り込み後の最終版で 1 回）: 2126 件、PASS 2126・FAIL 0・SKIP 0（929.5 秒）。1 つ前の取り込み後の実行は 2099 件で 1 件失敗（L2-17 の [1027] が `references.md` と違う URL。直した）。
+- `check_docs.py`: 文書 929 件・相対リンク 2050 件・切れ 0 件、全デッキ OK。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 56 モジュール・640 ファイル・差 0・エラー 0（`hvac-loads` の差もなし。`heatpump.py` は docstring のコメント 1 行だけで、値は変えていない）。
+- サイト（`mise run site:check`、`tests/test_site_build.py` 16 件）: OK。
+- CI の run ID: 【親が記入】
+- セッション記録の `--check`: 親が記入
+- ステージした差分の漏洩検査: 追加行約 1060 行で、ログイン名・メール・トークン・`/home/`・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ（マニフェストを作り直した後の最終の差分でも再確認した）。
 
 ## 残したこと
 
