@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S247 hvac の掘り下げ資料の marimo ノート 3 本（第 3 バッチ） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S247 hvac の掘り下げ資料の marimo ノート 3 本（第 3 バッチ）">
+
+<section class="slide" id="S01">
+  <span class="tag">S247 · 2026-12-26 · hvac</span>
+  <h1>hvac の marimo ノートが 16 の持ち分で揃った</h1>
+  <p class="lead">気象ファイルと空調機、地中熱・集熱器・放熱器・PV と電池、熱源プラントの 3 本を足し、39 ページすべてにノートがある。</p>
+  <div class="big">ページの CSV の <b>687 個の値</b>を全部再現し、冒頭の「確かめること」を <b>33 件の試験</b>で 1 文ずつ確かめた</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S241・S244 の型（冒頭の 3 行、スライド 4 枚、解説、対話、CSV との照合、<code>.mo</code> の節）で 3 本と、共有の部品 <code>_dd_hvac.py</code> の節 14〜16</li>
+    <li>主張の試験: 文を先に書き、関数の値で、選べる範囲の端と中ほどと全選択肢に当てる</li>
+    <li>実ブラウザで 1 本ずつ部品を動かす（13・20・17 の合計 50）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>omc</td><td>3 本とも <code>no-mo</code>。動かさない</td><td>対象は標準ライブラリだけの式。omc の列は記録を読むだけ</td></tr>
+    <tr><td>気象の読み</td><td>線形補間だけ動かす</td><td><code>ReaderTMY3</code> の Akima 補間は Python に無い。1 年の再計算は 30 秒なのでノートでは試験だけが行う</td></tr>
+    <tr><td>VAV の動力</td><td>水力（流量 × 圧力）</td><td>電動機の効率の曲線を入れていない。ページの電力とは別の量</td></tr>
+    <tr><td>速度の上限</td><td>探索の上限 1.5 に張り付いた解は「圧力を保てていない」と出す</td><td><code>solve_held_pressure</code> が黙って丸める</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>主張の試験で直した文</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="文を書く、関数の値で確かめる、外れたら文を直す、の流れ">
+    <rect class="svg-box-accent" x="20" y="90" width="170" height="80" rx="10"/>
+    <text class="svg-text-b" x="105" y="136" text-anchor="middle">文を書く</text>
+    <line class="svg-line" x1="190" y1="130" x2="270" y2="130"/>
+    <rect class="svg-box" x="270" y="90" width="210" height="80" rx="10"/>
+    <text class="svg-text-b" x="375" y="136" text-anchor="middle">関数の値で確かめる</text>
+    <line class="svg-line" x1="480" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box" x="560" y="90" width="220" height="80" rx="10"/>
+    <text class="svg-text-b" x="670" y="136" text-anchor="middle">外れたら条件を足す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests.test_marimo_dd_hvac
+.venv-marimo/bin/marimo check src/marimo/dd_hvac_*.py
+.venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_hvac_plant.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">3</span><span class="l">ノート</span></div>
+    <div class="kpi"><span class="n">687</span><span class="l">照合した値</span></div>
+    <div class="kpi"><span class="n">33</span><span class="l">主張の試験</span></div>
+    <div class="kpi"><span class="n">50</span><span class="l">ブラウザで動かした部品</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>主張を、成り立つ条件ごとに書く。「いつでも」「どこでも」の文は、部品が許す全選択肢で確かめる</li>
+    <li>ページの文のうち、条件を書いていない 2 文（L3-9 の冷却水と COP、L3-7 の保つ圧力）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
