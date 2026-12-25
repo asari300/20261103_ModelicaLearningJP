@@ -13310,6 +13310,246 @@
       "evidence": "3 室のモデルに CO2 の発生源を足し、室間の輸送を見る例。",
       "read_level": "body",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1039,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Valves.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Valves.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の MSL 4.1.0+maint.om と差が無い（diff 0）。omc で回した（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`ValveIncompressible` の流量が `valveCharacteristic(opening)·Av·√ρ·regRoot(dp)`。`Kv2Av = 27.7e-6`・`Cv2Av = 24.0e-6`（543〜544 行）。`equalPercentage` の既定 `rangeability = 20`・`delta = 0.01`（821〜835 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1040,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/IncompressibleFluidNetwork.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の MSL 4.1.0+maint.om と差が無い。omc で回した（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "グリコール 47 の媒体で、非圧縮のため圧力の動特性が消えるという説明（255 行）。弁 1 が 50 s に閉じるステップ。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1041,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Fluid/Examples/HeatingSystem.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Fluid/Examples/HeatingSystem.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の MSL 4.1.0+maint.om と差が無い。omc で回した（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "閉じた流れの循環が質量流量の式を循環させ、圧力が未定義になる。`tank.massDynamics` を `FixedInitial` にして液位が圧力の基準になる（180〜197 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1042,
+      "title": "Buildings v12.1.2 `Fluid/Actuators/BaseClasses/ValveParameters.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/ValveParameters.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。手元の Buildings 12.1.2 と差が無い。読んだだけで、omc では回していない（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Kv が m³/h/√bar、Cv が USG/min/√psi で、`Kv_SI = Kv·rhoStd/3600/√1e5`。Cv の換算に `0.0631/1000` と `√6895`。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1043,
+      "title": "Buildings v12.1.2 `Fluid/Actuators/Valves/TwoWayEqualPercentage.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/Valves/TwoWayEqualPercentage.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。読んだだけで、omc では回していない（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`R = 50`（コメント「50...100 typically」）、`delta0 = 0.01`、`phi = max(0.1*l, ...)`、`l < 1/R` の assertion。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1044,
+      "title": "Buildings v12.1.2 `Fluid/Actuators/BaseClasses/equalPercentage.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Actuators/BaseClasses/equalPercentage.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。読んだだけで、omc では回していない（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`y < delta/2` で直線、`y > 3 delta/2` で `R^(y-1)`、間は 3 次式。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1045,
+      "title": "Buildings v12.1.2 `Fluid/Storage/ExpansionVessel.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/ExpansionVessel.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でソースを取得し、ファイル全体を読んだ。読んだだけで、omc では回していない（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`port_a.p = p_start`（47 行）と、体積が足りないときの「Expansion vessel is undersized」の assertion（39 行）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1046,
+      "title": "Hardy Cross method（Wikipedia、掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Hardy_Cross_method",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、該当の節を読んだ。二次情報（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "補正の式 `ΔQ = -ΣrQ0^n / Σ n r Q0^(n-1)` をテイラー展開の一次で導くこと、連続の式を満たす初期値から始めること。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1047,
+      "title": "Flow coefficient（Wikipedia、掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Flow_coefficient",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、該当の箇所を読んだ。二次情報（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Kv = Q √(ρ/ρ0/ΔP)` の形の定義、`Cv = 1.156 Kv`、Kv を 1 kgf/cm² の圧力差の流量とする説明。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1048,
+      "title": "Control Valves - Flow Characteristics（Engineering ToolBox、掘り下げ hvac）",
+      "url": "https://www.engineeringtoolbox.com/control-valves-flow-characteristics-d_485.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、該当の節を読んだ。二次情報（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "取り付けた状態の特性、弁権限が弁の圧力損失と系全体の圧力損失の比であること、直線は急開に、等比率は直線に近づくという一般的な説明。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1049,
+      "title": "Net positive suction head（Wikipedia、掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Net_positive_suction_head",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、該当の節を読んだ。二次情報（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "NPSHA の式（入口の圧力のヘッドと速度ヘッドから蒸気圧のヘッドを引く）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1050,
+      "title": "Expansion tank（Wikipedia、掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Expansion_tank",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、冒頭を読んだ。二次情報（S226）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "膨張タンクが暖房・給湯の系の水の膨張を吸収し、圧力の上昇を防ぐという説明。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
