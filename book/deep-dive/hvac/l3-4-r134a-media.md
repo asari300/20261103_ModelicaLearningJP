@@ -11,7 +11,7 @@
 
 ## R134a_ph の約束事
 
-`Modelica.Media.R134a` に入っているのは `R134a_ph` の 1 つで、状態の変数は圧力 `p` と比エンタルピー `h` です（`ph_explicit = true`）。状態の記録には `p`・`h`・`d`・`T` が入ります [991]。使える範囲は、温度 169.85〜455 K、圧力 389.56 Pa〜70 MPa と書かれています [991]。基礎式は Tillner-Roth と Baehr の Helmholtz エネルギーの式で、同じ範囲（170〜455 K、70 MPa まで）の式として報告されています [996]。
+`Modelica.Media.R134a` に入っているのは `R134a_ph` の 1 つで、状態の変数は圧力 `p` と比エンタルピー `h` です（`ph_explicit = true`）。状態の記録には `p`・`h`・`d`・`T` が入ります [991]。使える範囲は温度 169.85〜455 K、圧力 389.56 Pa〜70 MPa と書かれています [991]。基礎式は Tillner-Roth と Baehr の Helmholtz エネルギーの式で、同じ範囲（170〜455 K、70 MPa まで）の式として報告されています [996]。
 
 実装は 2 つの部分に分かれます [991]。単相は `p` と `h` から密度と温度をニュートン法で求め、状態方程式に入れます。飽和線は状態方程式から作った 3 次スプラインで、`p` または `T` を引数にします。スプラインは三重点から臨界点までの二相域でだけ有効と書かれています。
 
@@ -26,7 +26,7 @@ Real T = Medium.temperature(st);                                       // 二相
 Real h2s = Medium.isentropicEnthalpy(pc, st);                          // 等エントロピー圧縮。下の節で注意
 ```
 
-`X` は 1 成分なので `fill(0, 0)` です。`setState_pTX` は単相だけで、飽和線から 1 K 以内、または二相域の `p` と `T` を入れると `assert` で止まります（`phaseBoundaryAssert`、[991] の 2583 行付近）。蒸発器の出口を飽和蒸気にするなら、`T` ではなく `dewEnthalpy` を `p` と一緒に `setState_phX` へ渡します。実行した記録では、1.0 bar・247.5 K（飽和温度 246.8 K の 0.7 K 上）と 5 bar・288 K で止まり、`Fluid state is too close to the two-phase region` と出ました。
+`X` は 1 成分なので `fill(0, 0)` です。`setState_pTX` は単相だけで、飽和線から 1 K 以内、または二相域の `p` と `T` を入れると `assert` で止まります（`phaseBoundaryAssert`、[991] の 2583 行付近）。蒸発器の出口を飽和蒸気にするなら、`T` ではなく `dewEnthalpy` を `p` と一緒に `setState_phX` へ渡します。実行した記録では 1.0 bar・247.5 K（飽和温度 246.8 K の 0.7 K 上）と 5 bar・288 K で止まり、`Fluid state is too close to the two-phase region` と出ました。
 
 ## 数値例（外の表との照合）
 
@@ -86,7 +86,7 @@ L1-5 の圧縮の出口を、MSL の `isentropicEnthalpy` で出すと、等エ�
 
 ![MSL の isentropicEnthalpy と二分法の h2s の差。蒸発温度 -10〜5 ℃の帯でだけ約 -1.9 kJ/kg](../../../data/hvac-refcycle/isentropic.svg)
 
-原因のうち、確かめられたことを書きます。`isentropicEnthalpy` は `specificEnthalpy_psX` を呼び、それは `setState_psX` を通ります（手元の MSL 4.1.0 の `Media/package.mo` 4561 行と 5646 行）。その中の反復 `dtofpsOnePhase` は、収束の判定に `abs(ds/s) <= dels` と `abs(dp/p) <= delp` を使います（[991] の 2075 行）。呼ぶ側が渡す `dels = 0.1`、`delp = 0.01`（366〜368 行）は、判定の式では**相対**の許容です。ところが同じ関数の入力の説明は「絶対」の許容と書いています（2001〜2002 行）。エントロピーの 10 %、圧力の 1 % で止まれます。同じ反復を `dels = delp = 1e-9` で直接呼ぶと、エントロピーの差は 1e-12 J/(kg K) 以下になり、`h2s` は二分法の値と記録の桁（12 桁）で一致しました。許容を厳しくすると消えるので、許容の緩さがずれの原因です。どの条件でずれるかは切り分けていません。`setState_phX` の反復は絶対の許容（1964 行）で、`setState_pTX` も絶対（2543 行）なので、ここで使った範囲ではそちらは正確です。
+原因のうち、確かめられたことを書きます。`isentropicEnthalpy` は `specificEnthalpy_psX` を呼び、それは `setState_psX` を通ります（手元の MSL 4.1.0 の `Media/package.mo` 4561 行と 5646 行）。その中の反復 `dtofpsOnePhase` は収束の判定に `abs(ds/s) <= dels` と `abs(dp/p) <= delp` を使います（[991] の 2075 行）。呼ぶ側が渡す `dels = 0.1`、`delp = 0.01`（366〜368 行）は、判定の式では**相対**の許容です。ところが同じ関数の入力の説明は「絶対」の許容と書いています（2001〜2002 行）。エントロピーの 10 %、圧力の 1 % で止まれます。同じ反復を `dels = delp = 1e-9` で直接呼ぶと、エントロピーの差は 1e-12 J/(kg K) 以下になり、`h2s` は二分法の値と記録の桁（12 桁）で一致しました。許容を厳しくすると消えるので、許容の緩さがずれの原因です。どの条件でずれるかは切り分けていません。`setState_phX` の反復は絶対の許容（1964 行）で、`setState_pTX` も絶対（2543 行）なので、ここで使った範囲ではそちらは正確です。
 
 このページの数値は `isentropicEnthalpy` を使わず、`specificEntropy(setState_phX(pc, h))` が入口のエントロピーに等しくなる `h` を二分法で探した値です。MSL の別のバージョンや、1.27.2 の omc で同じずれが出るかは未実行です。
 
