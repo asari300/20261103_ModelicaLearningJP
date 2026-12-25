@@ -158,7 +158,11 @@ def rows_l28(rows):
             dv.append((b['vol'] / b_ref['vol'] - 1) if g is not None else (b_ref['q_e'] * r['d1'] / (b_ref['q_e'] * ref['d1']) - 1))
             n += 1
         search.append((label, n, pct(min(dc)), pct(max(dc)), pct(min(dv)), pct(max(dv))))
-    return {'eta': eta_rows, 'sh': sh_rows, 'sc': sc_rows, 'search': search, 'eta_csv': eta_csv, 'sh_csv': sh_csv, 'sc_csv': sc_csv, 'base': bb}
+    sh5, sh20 = R.one(rows, 4, Te=TE, Tc=TC, dTsh=5.0, eta=1.0), R.one(rows, 4, Te=TE, Tc=TC, dTsh=20.0, eta=1.0)
+    b5 = R.balance(sh5)
+    dq, dw = (b5['q_e'] - b0['q_e']) / 1000, (b5['w'] - b0['w']) / 1000
+    extra = [f2(dq), f2(dw), f2(dq / dw), f1(sh20['T2'] - sh0['T2']), f3(eta_csv[0][5]), f2(sh0['d1']), f2(sh5['d1'])]
+    return {'eta': eta_rows, 'sh': sh_rows, 'sc': sc_rows, 'search': search, 'eta_csv': eta_csv, 'sh_csv': sh_csv, 'sc_csv': sc_csv, 'base': bb, 'extra': extra}
 
 
 # ---- L3-4 -----------------------------------------------------------------------------------------------------------------------
@@ -306,10 +310,12 @@ def inline(values):
     return {
         'l1-5': [h['q_e'], h['w'], h['q_c'], h['cop_c'], h['cop_h'], h['carnot_c'], h['carnot_h'], h['ratio_c'], h['ratio_h'],
                  f1(ref_c['pe'] / 1000), f1(ref_c['pc'] / 1000), deg(ref_c['T2'])],
-        'l2-8': [f2(l28['base']['cop_c'])],
+        'l2-8': [f2(l28['base']['cop_c'])] + l28['extra'],
         'l3-4': [str(st['n']), str(st['n_bad']), f2(st['max_ds_msl']), f2(st['max_dh'] / 1000), pct(st['max_cop_over']).lstrip('+'),
                  f'{ref["h_l_0"] / 1000:.2f}', f'{ref["s_l_0"]:.1f}', f'{ref["h_l_m40"] / 1000:.2f}', f'{ref["s_l_m40"]:.1f}',
-                 f'{sp["dh_l"]:.2f}', f'{sp["dh_v"]:.2f}', str(sp['n'])]}
+                 f'{sp["dh_l"]:.2f}', f'{sp["dh_v"]:.2f}', str(sp['n']), f'{sp["dT"]:.1e}',
+                 f'{max(abs(r[1]) for r in l34["nist_raw"]):.4f}', f'{max(max(abs(r[2]), abs(r[3])) for r in l34["nist_raw"]):.4f}',
+                 f'{max(max(abs(r[4]), abs(r[5])) for r in l34["nist_raw"]):.1e}']}
 
 
 def CLAIMS(values):
