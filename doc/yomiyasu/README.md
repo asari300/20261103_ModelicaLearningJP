@@ -155,4 +155,5 @@
 | [S245-marimo-hvac-claims-audit](2026-12-26-S245-marimo-hvac-claims-audit.md) | S245 の主張の監査で直した hvac の marimo ノートの地の文 | 短い主題の直後の読点を 3 か所外し、そのほかは直さなかった。run 2 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S247-marimo-hvac-batch3](2026-12-26-S247-marimo-hvac-batch3.md) | S247 の hvac の marimo ノート 3 本の地の文 | 短い主題の直後の読点を 11 か所外し、書き間違いの句点 1 か所を直した。そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S248-language-deep-dive-skeleton](2026-12-26-S248-language-deep-dive-skeleton.md) | S248 の新しい入口 `language/index.md` の地の文 | 短い主題のあとの読点を 9 か所外し、そのほかは直さなかった。run 1 回と verify は合った（候補 13 → 6）。「版」を「バージョン」に替える提案は採っていない |
+| [S249-language-arrays-first](2026-12-26-S249-language-arrays-first.md) | S249 の L1-1 `language/l1-1-arrays-for.md` の地の文 | 短い主題のあとの読点を 6 か所外し、そのほかは直さなかった。run 1 回と verify は合った（候補 9 → 3）。「版」を「バージョン」に替える提案は採っていない |
 | [S250-marimo-hvac-claims-b2](2026-12-26-S250-marimo-hvac-claims-b2.md) | S250 の hvac の marimo ノート 6 本の地の文 | 短い主題の直後の読点を 1 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
