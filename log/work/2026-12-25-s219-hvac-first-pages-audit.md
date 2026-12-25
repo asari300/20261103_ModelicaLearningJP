@@ -39,7 +39,7 @@ S216〜S218 が書いた `book/deep-dive/hvac/` の最初の 9 ページと演�
 - `validate_repository.py`: 0 件のエラー。`check_docs.py`: 文書 890 件・相対リンク 2012 件・切れ 0 件。`build_figures.py --check`（main 取り込み後）: 50 モジュール・554 ファイル・差 0・エラー 0。サイト（`npm run build` 181 ページ、`tests/test_site_build.py` 16 件）OK。handoff の manifest は最後のコミットで作り直し、verify を通した。
 - CI の run ID: 【親が記入】
 - セッション記録の `--check`: 親が記入
-- ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・`/home/`・課金に関する語は 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
+- ステージした差分の漏洩検査: 追加行に個人の識別子・認証情報・絶対パス・支払いに関する語は 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
 
 ## 残したこと
 
