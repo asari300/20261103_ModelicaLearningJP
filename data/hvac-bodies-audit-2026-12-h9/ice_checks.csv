@@ -1,0 +1,19 @@
+quantity,value
+omc,v1.28.0-dev.beta.2+cmake
+output_interval_s,60
+ice_soc_max,0.9490
+ice_soc_at_43200s,0.9490
+ice_q_min_W,-38570.0
+ice_q_min_at_s,43200
+ice_first_row_below_1e-6_s,66243
+ice_first_row_below_1e-6_h,18.40
+ice_q_first_W,19285.0
+ice_curve_rows_compared,1028
+ice_curve_max_relative_difference_all_rows,1.1e-02
+ice_curve_max_relative_difference_without_the_switching_instant,9.0e-14
+ice_curve_rows_over_1e-6,1
+ice_solver_line,solver: cvode
+delayed_soc_max,0.9474
+delayed_first_soc_above_1e-6_s,3660
+delayed_q_max_W,19285.0
+delayed_finished,True
