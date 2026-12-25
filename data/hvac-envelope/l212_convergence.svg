@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Error of the RC amplitude against cells per layer</title>
+<desc>log10 of the relative error of the heat flux amplitude into the room against log2 of the number of cells per layer, periods 24 h and 1 h.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="323.66" x2="698" y2="323.66" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="327.66" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-4</text>
+<line x1="78" y1="266.36" x2="698" y2="266.36" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="270.36" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-3</text>
+<line x1="78" y1="209.07" x2="698" y2="209.07" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="213.07" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-2</text>
+<line x1="78" y1="151.77" x2="698" y2="151.77" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="155.77" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">-1</text>
+<line x1="78" y1="94.47" x2="698" y2="94.47" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="98.47" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0</text>
+<line x1="189.28" y1="354" x2="189.28" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="189.28" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1</text>
+<line x1="288.64" y1="354" x2="288.64" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="288.64" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2</text>
+<line x1="388.00" y1="354" x2="388.00" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="388.00" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">3</text>
+<line x1="487.36" y1="354" x2="487.36" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="487.36" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">4</text>
+<line x1="586.72" y1="354" x2="586.72" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="586.72" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">5</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,148.73 189.28,173.42 288.64,205.74 388.00,239.72 487.36,274.08 586.72,308.55 686.08,343.04" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,68.96 189.28,145.45 288.64,122.66 388.00,139.93 487.36,170.13 586.72,203.56 686.08,237.80" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">period 24 h</text>
+<line x1="189" y1="24" x2="207" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="213" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">period 1 h</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">log2 of cells per layer m</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">log10 of relative error</text>
+</svg>
