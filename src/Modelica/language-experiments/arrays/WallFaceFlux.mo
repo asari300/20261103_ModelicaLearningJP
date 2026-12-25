@@ -1,18 +1,17 @@
 within ;
 model WallFaceFlux
   "The same slab with the heat flow through each face as an array of N + 1 unknowns (language arrays, L1-1)"
-  import SI = Modelica.Units.SI;
   parameter Integer N(min = 2) = 8 "Number of cells";
-  parameter SI.Length L = 0.2;
-  parameter SI.ThermalConductivity k = 1.4;
-  parameter SI.Density rho = 2240;
-  parameter SI.SpecificHeatCapacity c = 840;
-  parameter SI.TemperatureDifference Tleft = 1;
-  parameter SI.TemperatureDifference Tright = 0;
-  final parameter SI.Length dx = L / N;
+  parameter Real L = 0.2;
+  parameter Real k = 1.4;
+  parameter Real rho = 2240;
+  parameter Real c = 840;
+  parameter Real Tleft = 1;
+  parameter Real Tright = 0;
+  final parameter Real dx = L / N;
   final parameter Real C(unit = "J/(m2.K)") = rho * c * dx;
   final parameter Real G(unit = "W/(m2.K)") = k / dx;
-  SI.TemperatureDifference T[N](each start = 0, each fixed = true);
+  Real T[N](each start = 0, each fixed = true);
   Real q[N + 1](each unit = "W/m2") "Heat flow through face i; face 1 is the left surface, face N + 1 the right surface";
 equation
   q[1] = 2 * G * (Tleft - T[1]);

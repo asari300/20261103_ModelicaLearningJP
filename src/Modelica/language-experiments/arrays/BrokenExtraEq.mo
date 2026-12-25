@@ -1,13 +1,12 @@
 within ;
 model BrokenExtraEq
   "Broken on purpose: a boundary condition T[N] = Tright is added to a model that already has the end-cell equation (language arrays, L1-1)"
-  import SI = Modelica.Units.SI;
   parameter Integer N(min = 2) = 8;
   parameter Real C = 1;
   parameter Real G = 1;
   parameter Real Tleft = 1;
   parameter Real Tright = 0;
-  SI.TemperatureDifference T[N](each start = 0, each fixed = true);
+  Real T[N](each start = 0, each fixed = true);
 equation
   C * der(T[1]) = 2 * G * (Tleft - T[1]) + G * (T[2] - T[1]);
   for i in 2:N - 1 loop

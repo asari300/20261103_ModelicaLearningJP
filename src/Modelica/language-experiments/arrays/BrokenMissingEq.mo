@@ -1,13 +1,12 @@
 within ;
 model BrokenMissingEq
   "Broken on purpose: the loop stops at N - 2 and the last cell has no equation (language arrays, L1-1)"
-  import SI = Modelica.Units.SI;
   parameter Integer N(min = 2) = 8;
   parameter Real C = 1;
   parameter Real G = 1;
   parameter Real Tleft = 1;
   parameter Real Tright = 0;
-  SI.TemperatureDifference T[N](each start = 0, each fixed = true);
+  Real T[N](each start = 0, each fixed = true);
 equation
   C * der(T[1]) = 2 * G * (Tleft - T[1]) + G * (T[2] - T[1]);
   for i in 2:N - 2 loop
