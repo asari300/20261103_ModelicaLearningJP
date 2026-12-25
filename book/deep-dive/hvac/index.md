@@ -185,7 +185,25 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 
 ## 動かして学ぶ・確かめる問い
 
-どちらもページを書いたあとに足します（既存のソルバー・最適化の資料と同じ型。`tests/test_deep_dive_shape.py` が型を、各ページの試験が数値を見ます）。確かめる問いは、書いたページの分から下の表に並べます。ノート（marimo）は準備中です。
+どちらもページを書いたあとに足します（既存のソルバー・最適化の資料と同じ型。`tests/test_deep_dive_shape.py` が型を、各ページの試験が数値を見ます）。確かめる問いは、書いたページの分から下の表に並べます。ノート（marimo）は、書いた 7 つの持ち分の分だけ下の表にあります。
+
+### 動かして学ぶノート
+
+値を動かして確かめるノート（marimo）です。起動の仕方は [`src/marimo/README.md`](../../../src/marimo/README.md) にあります。サイトには載せません。
+
+| 主題 | 対応ページ | ノート |
+| --- | --- | --- |
+| 湿り空気の状態、コイルの出口、近似式の誤差、標高 | [L1-1](l1-1-psychrometrics.md)・[L1-2](l1-2-air-processes.md)・[L2-1](l2-1-moist-air-formulas.md)・[L3-1](l3-1-moistair-media.md) | `src/marimo/dd_hvac_psychro.py` |
+| 熱交換器の UA・有効度・NTU、部分負荷、セルの数 | [L1-3](l1-3-heat-exchanger.md)・[L2-2](l2-2-effectiveness-ntu.md) | `src/marimo/dd_hvac_hx.py` |
+| ポンプの運転点、並列・直列、相似則、回転数制御と絞り | [L1-4](l1-4-pump-fan-curve.md)・[L2-3](l2-3-affinity-power.md)・[L3-2](l3-2-fluid-movers.md) | `src/marimo/dd_hvac_pumpfan.py` |
+| 壁の熱貫流、断熱の位置、RC の分割、放射の線形化 | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) | `src/marimo/dd_hvac_envelope.py` |
+| 冷凍サイクルの COP、損失の内訳、過熱・過冷却 | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L3-4](l3-4-r134a-media.md) | `src/marimo/dd_hvac_refcycle.py` |
+| 換気の CO2、煙突効果、2 室の時定数 | [L2-15](l2-15-ventilation-co2.md)・[L2-16](l2-16-multizone.md) | `src/marimo/dd_hvac_vent.py` |
+| 太陽の位置、面の日射、窓ガラスと庇 | [L1-7](l1-7-solar-position.md)・[L1-8](l1-8-weather-data.md)・[L2-14](l2-14-window-solar-gain.md) | `src/marimo/dd_hvac_solar.py` |
+
+配管網と弁、公称値、気象ファイルと空調機、ヒートポンプ、熱負荷、快適、蓄熱槽、地中熱・太陽熱・端末・電気の持ち分のノートは準備中です。
+
+### 確かめる問い
 
 | 持ち分 | ファイル | 種類 | 問いの数 |
 | --- | --- | --- | --- |

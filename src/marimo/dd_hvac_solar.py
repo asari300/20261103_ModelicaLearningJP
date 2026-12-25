@@ -215,7 +215,7 @@ def _(dd, depth, gap, height, hour, mo, month):
 def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値を相対 1e-9 で比べる
     _checks = {
-        "l17_surfaces.csv（L1-7。6 面 × 4 日 × 3 列）": dd.compare_surfaces(),
+        "l17_surfaces.csv（L1-7。面と日）": dd.compare_surfaces(),
         "l17_latitude.csv（L1-7。緯度ごとの南壁、合成と幾何）": dd.compare_latitude(),
         "l214_pane.csv（L2-14。入射角ごとのガラス）": dd.compare_pane(),
     }

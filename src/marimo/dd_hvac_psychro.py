@@ -219,11 +219,11 @@ def _(dd, formula, mo, t_formula):
 def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値を比べる
     _checks = {
-        "states.csv（L1-1。6 状態 × 7 量）": dd.compare_states(),
-        "coil.csv（L1-2。ADP 5 点 × 6 量）": dd.compare_coil(),
-        "approx_errors.csv・approx_range.csv（L2-1。5 式）": dd.compare_approx(),
-        "altitude.csv（L2-1。標高 5 点）": dd.compare_altitude(),
-        "wetbulb_iterations.csv（L2-1。許容 3 点）": dd.compare_wetbulb(),
+        "states.csv（L1-1。状態ごと）": dd.compare_states(),
+        "coil.csv（L1-2。ADP ごと）": dd.compare_coil(),
+        "approx_errors.csv・approx_range.csv（L2-1。近似式ごと）": dd.compare_approx(),
+        "altitude.csv（L2-1。標高ごと）": dd.compare_altitude(),
+        "wetbulb_iterations.csv（L2-1。許容ごと）": dd.compare_wetbulb(),
     }
     _rows = "\n".join(f"| {k} | {n} | {len(bad)} |" for k, (n, bad) in _checks.items())
     mo.md(f"""

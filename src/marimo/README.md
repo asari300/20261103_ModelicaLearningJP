@@ -1,6 +1,6 @@
 # `src/marimo/`: 章と掘り下げ資料のノートブック
 
-ノートブックは 62 本ある（2026-12-23 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 26 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、下の 2 つの節）。`_` で始まる 5 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
+ノートブックは 69 本ある（2026-12-26 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 33 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、空調・熱 7 本の `dd_hvac_*.py`、下の 3 つの節）。`_` で始まる 6 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
 
 小さな章ごとに、スライド・解説へのリンク・図・対話・`.mo` の実行を 1 本の marimo ノートブック（`chNN_<slug>.py`）にまとめる（S053）。本文（`book/chapters/`）が正本で、ノートブックは本文を写さない。
 
@@ -103,6 +103,25 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 
 ノートにしていないページは、上の表の「対応ページ」に無い L1-8・L1-10・L1-11・L2-4・L2-6・L3-1〜L3-8（専用のノートが無い。ほかのノートが文中で触れるページはある）と、L3-9（並列の実測。壁時計が機械で変わる）、L3-10（商用ツールの表）、L3-15（SciPy・Optuna などの実行。依存が要り、使い捨ての venv で動かした記録）、L1-14（強化学習の 1 万日の学習）です。L3-12〜L3-14 は欠番。
 
+## 空調・熱の掘り下げ資料のノート（`dd_hvac_*.py`、S241）
+
+[空調・熱の掘り下げ資料](../../book/deep-dive/hvac/index.md)の実験を、値を動かして確かめるノート。名前は `dd_hvac_<主題>.py`。型は上のソルバー・最適化のノートと同じで、冒頭の 3 行、スライド 4 枚、解説、対話、ページの CSV との照合、`.mo` の節（`# no-mo:`）の順。計算は `src/Python/hvac/` の関数を呼ぶだけで、ノートに算法を書かない。呼び出しの束ね・表の行・SVG の組み立ては共有の部品 `_dd_hvac.py` にあり、ページの既定の値で計算し直した結果が `data/hvac-*/` の CSV の全部の値と一致することを `tests/test_marimo_dd_hvac.py`（core）が見る。依存は `requirements-marimo.txt` のまま（図は `svgplot` の SVG）。サイトには載せない。どの計算も 0.3 秒以内なので、ボタンの後ろに置いたものは無い。
+
+7 本とも `# no-mo:` で、ノートから omc は動かさない。冷凍サイクルのノートだけは、ページが手元の omc で作った R134a の表（`data/hvac-refcycle-omc/cases.csv`、読むだけ）を読む。表にある温度・過熱度・効率しか選べない（物性の式は無い）。
+
+| ファイル | 対応ページ | 動かすもの |
+| --- | --- | --- |
+| [dd_hvac_psychro.py](dd_hvac_psychro.py) | [L1-1](../../book/deep-dive/hvac/l1-1-psychrometrics.md)・[L1-2](../../book/deep-dive/hvac/l1-2-air-processes.md)・[L2-1](../../book/deep-dive/hvac/l2-1-moist-air-formulas.md)・[L3-1](../../book/deep-dive/hvac/l3-1-moistair-media.md) | 乾球温度・相対湿度・標高、コイルの入口と ADP・バイパス、近似式（Tetens・Sonntag・Bolton・Buck・Antoine）の範囲と誤差。露点・湿球・エンタルピーの表と湿り空気線図 |
+| [dd_hvac_hx.py](dd_hvac_hx.py) | [L1-3](../../book/deep-dive/hvac/l1-3-heat-exchanger.md)・[L2-2](../../book/deep-dive/hvac/l2-2-effectiveness-ntu.md) | 流れの形・UA・両側の流量、NTU と熱容量比 Cr、水側の流量の割合・空気側の流量・抵抗の比 R、セルの数。有効度と熱量、両端の温度差と対数平均が出ない場合、部分負荷、セルの誤差 |
+| [dd_hvac_pumpfan.py](dd_hvac_pumpfan.py) | [L1-4](../../book/deep-dive/hvac/l1-4-pump-fan-curve.md)・[L2-3](../../book/deep-dive/hvac/l2-3-affinity-power.md)・[L3-2](../../book/deep-dive/hvac/l3-2-fluid-movers.md) | 静揚程・回転数比・台数と並べ方、静揚程の割合と回転数（相似則のずれ）、流量の割合と効率の置き方（回転数制御と絞り）、空気の密度と固定の圧力損失 |
+| [dd_hvac_envelope.py](dd_hvac_envelope.py) | [L1-6](../../book/deep-dive/hvac/l1-6-wall-heat-transmission.md)・[L2-12](../../book/deep-dive/hvac/l2-12-wall-finite-difference.md)・[L2-13](../../book/deep-dive/hvac/l2-13-convection-radiation.md) | 断熱の厚さと位置、周期とセルの数（解析解と RC 近似の減衰率・遅れ）、表面と室温の差・放射率（線形化の誤差）、構造と内表面の熱伝達の置き方 |
+| [dd_hvac_refcycle.py](dd_hvac_refcycle.py) | [L1-5](../../book/deep-dive/hvac/l1-5-refrigeration-cycle.md)・[L2-8](../../book/deep-dive/hvac/l2-8-cycle-losses.md)・[L3-4](../../book/deep-dive/hvac/l3-4-r134a-media.md) | 蒸発温度・凝縮温度・圧縮機効率・過熱度・過冷却度（omc の表から選ぶ）。冷房と暖房の COP とカルノー COP、損失の内訳、MSL の `isentropicEnthalpy` の誤差 |
+| [dd_hvac_vent.py](dd_hvac_vent.py) | [L2-15](../../book/deep-dive/hvac/l2-15-ventilation-co2.md)・[L2-16](../../book/deep-dive/hvac/l2-16-multizone.md) | 換気回数・人数・容積（CO2 と換気の熱損失）、50 Pa の換気回数・漏れの指数・温度差・高さ（煙突効果）、2 室をつなぐ壁の熱コンダクタンス |
+| [dd_hvac_solar.py](dd_hvac_solar.py) | [L1-7](../../book/deep-dive/hvac/l1-7-solar-position.md)・[L1-8](../../book/deep-dive/hvac/l1-8-weather-data.md)・[L2-14](../../book/deep-dive/hvac/l2-14-window-solar-gain.md) | 緯度・日付・面の傾きと方位（南 0・西 +90）、ガラスへの入射角、庇の出・高さと時刻 |
+| [_dd_hvac.py](_dd_hvac.py) | （部品） | 上の 7 本が共有する、呼び出しの束ね・表の行・SVG・CSV の照合（`compare_*`）。`_dd_solver.py` の表示の道具を使う |
+
+ノートにしていない持ち分は、配管網と弁（L2-4・L2-5・L3-3）、公称値とゼロ流量（L2-6・L2-7）、気象ファイルと空調機（L3-6・L3-7）、ヒートポンプ（L2-9・L2-10）、熱負荷と設備容量（L1-9・L2-17）、熱的快適（L2-18・L3-12）、蓄熱槽（L2-11・L3-5）、地中熱・太陽熱・端末・電気（L3-10・L3-11）。まだ書いていないか、別のセッションが書いている。換気のノートに風による圧力は無い（`vent.py` に関数が無い）。壁のノートに時定数を返す関数は無いので、単位面積の熱容量と、周期ごとの減衰率・遅れで見せる。
+
 ## 開き方
 
 ```bash
@@ -115,7 +134,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 - 手元だけで開くには `--headless --host 127.0.0.1 -p <空いているポート> --no-token` を付ける（`marimo run` の `--host` の既定は 127.0.0.1。S101 に 05・08・09・10・12・16・21・25・29・35 章で `marimo run`、09 章で `marimo edit` が動くことを確かめた）。`marimo edit` / `marimo run` は notebook の隣に `__marimo__/session/*.json` を作る（`.gitignore` 済み）。
 - 静的な HTML への書き出しは `marimo export html src/marimo/chNN_*.py -o out.html`（コードを消すなら `--no-include-code`）。この教材はコミットしない。書き出した HTML は `cdn.jsdelivr.net` からスクリプトを読むので、オフラインでは開けない（S101、下の節）。
 - `python src/marimo/ch09_pipe_flow.py` はスクリプトとして全セルを 1 回実行する（CI がこれを使う）。UI の値は既定値で、ボタンは押されない。
-- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 26 本（約 30 分）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
+- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 33 本（約 30 分）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
 
 ## 1 本の型
 
@@ -148,7 +167,8 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 | `tests/test_marimo_dd_solver_extra.py`（core、marimo を import しない） | S166 の `dd_solver_{init,clock,beyond_ode,dense_output,stiff_methods,scale}.py` の部品 `_dd_solver_extra.py` を、既定の値・ページの格子の値・スライダーと選択肢の全域で計算し、CSV と照合する。静的な検査は上の試験が同じ型で見る |
 | `tests/test_marimo_dd_optimization.py`（core、marimo を import しない） | `dd_optimization_*.py` の静的な検査と、`_dd_optimization.py` の計算の CSV との照合。乱数の版依存は性質だけ（S151） |
 | `tests/test_marimo_dd_optimization_extra.py`（core、marimo を import しない） | S167 の 7 本の部品 `_dd_optimization_extra.py` を既定の値で計算し、`data/optimization-extra-a/`・`-extra-b/` の CSV と照合する |
-| `tests/test_marimo_prose_numbers.py`（core、標準ライブラリだけ） | 62 本のノートと部品の文に直に書いた数字（有効数字 3 桁以上・指数・単位つき）が、ノートが挙げたページ・`data/` の CSV・コードの定数・試験の ALLOW の表（数字 → 根拠の計算）のどれかにあること。ページが消した古い言い方がノートに戻らないこと（STALE の表）。理由の文は機械では守れない（S183） |
+| `tests/test_marimo_dd_hvac.py`（core、marimo を import しない） | `dd_hvac_*.py` の静的な検査と、`_dd_hvac.py` の `compare_*` がページの CSV の全部の値（27 の関数、件数も固定）と一致すること（S241） |
+| `tests/test_marimo_prose_numbers.py`（core、標準ライブラリだけ） | 69 本のノートと部品の文に直に書いた数字（有効数字 3 桁以上・指数・単位つき）が、ノートが挙げたページ・`data/` の CSV・コードの定数・試験の ALLOW の表（数字 → 根拠の計算）のどれかにあること。ページが消した古い言い方がノートに戻らないこと（STALE の表）。理由の文は機械では守れない（S183） |
 | `tests/test_entry_docs_counts.py`（core） | 入口の文書（この README を含む）に書いたノートの本数が、`ls` で数えた本数と合う（S171） |
 | CI の `marimo` ジョブ | `marimo check src/marimo/ch*.py src/marimo/dd_*.py`、各ノートブックをスクリプトとして実行（omc なし） |
 | CI の `openmodelica` ジョブの最後の step | 上と同じ `scripts/marimo_check.sh` を `MODELICALEARNING_STRICT_OMC=1` で動かし、omc のセルを実行する |

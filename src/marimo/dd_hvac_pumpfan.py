@@ -90,7 +90,7 @@ def _(dd, mo):
     mo.md(f"""
     ## スライド 4: 同じ流量を送る動力
 
-    設計流量の 0.6 倍を送るときの軸動力（設計点に対する比。効率は一定）。回転数制御と、バルブで絞る方法。
+    設計流量の 60 % を送るときの軸動力（設計点に対する比。効率は一定）。回転数制御と、バルブで絞る方法。
 
     | 静揚程の割合 s | 回転数制御 | 絞り | 流量の 3 乗 |
     | --- | --- | --- | --- |
@@ -230,10 +230,10 @@ def _(dd, fixed, mo, rho):
 def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値をページと同じ書式の文字列で比べる
     _checks = {
-        "operating_point.csv・parallel_series.csv（L1-4。45 点と 9 通り）": dd.compare_operating_point(),
-        "affinity.csv（L2-3。20 行）": dd.compare_affinity(),
-        "part_load.csv（L2-3。40 行）": dd.compare_part_load_pump(),
-        "fan_density.csv（L1-4。4 行）": dd.compare_fan(),
+        "operating_point.csv・parallel_series.csv（L1-4。静揚程と並べ方）": dd.compare_operating_point(),
+        "affinity.csv（L2-3。静揚程の割合と回転数）": dd.compare_affinity(),
+        "part_load.csv（L2-3。流量の割合）": dd.compare_part_load_pump(),
+        "fan_density.csv（L1-4。空気の密度）": dd.compare_fan(),
     }
     _rows = "\n".join(f"| {k} | {n} | {len(bad)} |" for k, (n, bad) in _checks.items())
     mo.md(f"""

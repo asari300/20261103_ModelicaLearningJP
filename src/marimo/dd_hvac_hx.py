@@ -237,11 +237,11 @@ def _(cells, dd, mo):
 def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値を相対 1e-9 で比べる
     _checks = {
-        "l13_main.csv（L1-3。向流・並流 × 8 量）": dd.compare_main(),
-        "l13_ua_sweep.csv（L1-3。UA 7 点）": dd.compare_ua_sweep(),
-        "l22_eps_ntu.csv（L2-2。NTU 5 点 × 7 列）": dd.compare_eps_ntu(),
+        "l13_main.csv（L1-3。向流・並流）": dd.compare_main(),
+        "l13_ua_sweep.csv（L1-3。UA）": dd.compare_ua_sweep(),
+        "l22_eps_ntu.csv（L2-2。NTU と熱容量比）": dd.compare_eps_ntu(),
         "l22_part_load.csv・l22_water_share.csv（L2-2。部分負荷）": dd.compare_part_load(),
-        "l22_cells.csv（L2-2。セル 9 点）": dd.compare_cells(),
+        "l22_cells.csv（L2-2。セルの数）": dd.compare_cells(),
     }
     _rows = "\n".join(f"| {k} | {n} | {len(bad)} |" for k, (n, bad) in _checks.items())
     mo.md(f"""

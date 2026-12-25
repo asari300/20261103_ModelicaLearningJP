@@ -12,7 +12,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[book/deep-dive/](book/deep-dive/README.md)|章の外の掘り下げ資料。[ソルバー](book/deep-dive/solvers/index.md)（35ページ）と[最適化・スイープ・同定](book/deep-dive/optimization/index.md)（40ページ）|
 |[book/start/browser.md](book/start/browser.md)|インストール無しでブラウザで RC を動かす入口（章の外、ADR-0009）|
 |[book/appendix/notebooks/](book/appendix/notebooks/index.md)|付録 A: Notebook で学ぶ（OMNotebook・Jupyter（Julia）・marimo、4ページ、ADR-0010）|
-|[src/marimo/](src/marimo/README.md)|章ごとのノート36本と掘り下げ資料のノート26本（合わせて62本）|
+|[src/marimo/](src/marimo/README.md)|章ごとのノート36本と掘り下げ資料のノート33本（合わせて69本）|
 |[book/chapters/](book/chapters/)|日本語Markdownの章別本文|
 |[slides/index.html](slides/index.html)|生成済みスライドの入口|
 |[slides/chapters/](slides/chapters/)|章ごとのHTML、ページURL直リンク|

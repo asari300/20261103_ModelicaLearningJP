@@ -232,9 +232,9 @@ def _(dd, mo, te_i):
 def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値を比べる（isentropic.csv はページの表と同じ書式の文字列、ほかは相対 1e-9）
     _checks = {
-        "cop_te.csv・cop_tc.csv（L1-5。蒸発 6 点・凝縮 5 点 × 6 列）": dd.compare_cop_sweeps(),
+        "cop_te.csv・cop_tc.csv（L1-5。蒸発温度・凝縮温度）": dd.compare_cop_sweeps(),
         "eta.csv・superheat.csv・subcool.csv・expander.csv（L1-5・L2-8）": dd.compare_eta_and_losses(),
-        "isentropic.csv（L3-4。蒸発 7 点）": dd.compare_isentropic(),
+        "isentropic.csv（L3-4。蒸発温度）": dd.compare_isentropic(),
     }
     _rows = "\n".join(f"| {k} | {n} | {len(bad)} |" for k, (n, bad) in _checks.items())
     mo.md(f"""

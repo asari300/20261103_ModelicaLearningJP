@@ -226,10 +226,10 @@ def _(dd, mo):
     # ページの CSV との照合。各関数はページの既定の値で計算し直し、CSV の全部の値を相対 1e-9 で比べる
     _checks = {
         "l16_layers・l16_thickness・l16_profile・l16_envelope_g（L1-6）": dd.compare_wall_static(),
-        "l212_position.csv（L2-12。周期 3 点 × 2 つの位置）": dd.compare_position(),
-        "l212_convergence_24h.csv（L2-12。セル 7 点）": dd.compare_convergence(),
-        "l213_radiation.csv（L2-13。ΔT 7 点）": dd.compare_radiation(),
-        "l213_surface.csv（L2-13。構造 4 つ）": dd.compare_surface(),
+        "l212_position.csv（L2-12。断熱の位置と周期）": dd.compare_position(),
+        "l212_convergence_24h.csv（L2-12。セルの数）": dd.compare_convergence(),
+        "l213_radiation.csv（L2-13。温度差）": dd.compare_radiation(),
+        "l213_surface.csv（L2-13。構造ごと）": dd.compare_surface(),
     }
     _rows = "\n".join(f"| {k} | {n} | {len(bad)} |" for k, (n, bad) in _checks.items())
     mo.md(f"""
