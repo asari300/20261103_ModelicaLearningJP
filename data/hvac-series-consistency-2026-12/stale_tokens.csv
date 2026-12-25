@@ -1,4 +1,5 @@
 source_page,removed_token,other_file,line,mentions_source,text
+exercises/plant.md,3.76,l2-15-ventilation-co2.md,115,no,| 30 | 3.76 | 0.281 |
 l1-9-heat-load.md,1500,exercises/loads.md,33,no,2 つの室 A・B の全熱の負荷が、9 時・14 時・16 時に次のとおりである [W]。A は 3000・2200・1200、B は 1500・3600・4000。この 3 時刻の範囲で、各室の最大の合計、合計の最大、使用率（合計の最大 ÷ 最大の合計）、使用率の逆数（Wikipedia の diversity factor の向き）、2 室で熱源を共有したときの容量の削減 [W と %] を求
 l1-9-heat-load.md,1500,exercises/psychro.md,65,no,「標高 1500 m の建物の空調でも、26 ℃・50 % の `x` は 101325 Pa で計算した 10.50 g/kg でよい」。この記述の誤りを直せ。標準大気の圧力（84.56 kPa）で計算した `x` と、101325 Pa での値のずれ（正しい値に対する割合）を答えよ。
 l1-9-heat-load.md,1500,exercises/psychro.md,125,no,誤り。標高 1500 m の標準大気の圧力 84.56 kPa で計算すると、26 ℃・50 % の `x` は 12.62 g/kg で、101325 Pa での 10.50 g/kg は、正しい値より 16.8 % 小さい。標高を無視すると、除湿・加湿の水分量を過小に見積もる。標準大気は平均的な値で、実際の気圧は天候で変わる。
@@ -31,6 +32,15 @@ l3-10-ground-solar-thermal.md,0.33,l2-5-control-valve.md,53,no,| 0.05 | 0.33 / 0
 l3-10-ground-solar-thermal.md,0.33,l2-5-control-valve.md,59,no,等比率の弁でずれが 0.10 以下になるのは、`z` = 0.2 では弁権限 1 と 0.5、`z` = 0.5 では 0.5 と 0.3、`z` = 0.8 では 0.3 だけです。ずれが最小の弁権限（0.05 刻み）は、`z` = 0.2 で 0.90（ずれ 0.07）、0.5 で 0.45（0.06）、0.8 で 0.25（0.07）でした。コイルの膨らみが強い（`z` が小さい）ほど、等比
 l3-10-ground-solar-thermal.md,0.33,l2-5-control-valve.md,80,no,- 「等比率の弁なら開度と熱量は直線」: 弁権限 0.05 では 0.25〜0.33 ずれ、`z` = 0.8・弁権限 1 では直線の弁と同程度（0.23 と 0.22）でした。
 l3-10-ground-solar-thermal.md,0.66,l1-9-heat-load.md,79,no,| 東 | 6.0 | 480 | 3.47 | 4482 | 7 | 2943 | 9 | 0.66 |
+l3-10-ground-solar-thermal.md,3.00,l3-8-plant-assembly.md,60,no,冷水の流量を負荷に比例させ（温度差 10.89 K 一定、下限は 30 %）、冷水ポンプは 3.07 kWh と、一定流量の 28.5 kWh の 10.8 % でした。静水頭が無く、効率が一定なら動力は流量の 3 乗で、omc の公称動力に 3 乗を掛けて 1 分刻みで積分した 3 乗則は 3.07 kWh、omc の指数は 3.00 です（1 日の 53 % は下限の 30 % の流量）。総電
 l3-10-ground-solar-thermal.md,3.68,exercises/vent.md,57,no,(a) 0.9632 回/h で、誤差は -3.68 %。(b) 1.275 回/h で、(a) より +32.4 %（真の値に対しては +27.5 %）。外気を高く誤ると、`ln(C - C_out)` が小さく出て傾きが急になり、換気回数が大きく出る。(c) 1.184 回/h で、当てはめた外気は 473.0 ppm（真の値は 420 ppm）。(d) この記録では (a) が最も近く（-3
 l3-10-ground-solar-thermal.md,4.30,l2-8-cycle-losses.md,22,no,| 0.6 | 3.30 | 4.30 | 60.5 | 43.13 |
 l3-7-ahu-vav-assembly.md,286.15,exercises/tmyvav.md,37,no,記録 `data/hvac-tmyvav-omc/heat.csv` の 1 行目（`no heat gain`）を読め。流量 `m1 + m2` と `cpSup` と、入口 30 ℃（303.15 K）・出口 13 ℃（286.15 K）の差から、ファンの熱を入れない場合のコイルの熱量は何 W か。記録の `QCoil` の大きさは何 W か。差は何 W で、記録の `PFan` と比べてどう
+l3-8-plant-assembly.md,3.76,l2-15-ventilation-co2.md,115,no,| 30 | 3.76 | 0.281 |
+l3-8-plant-assembly.md,3.87,l2-13-convection-radiation.md,90,no,| 単板ガラス（ε = 0.1、仮定） | 5.682 | 3.032 | 3.282 | 5.227 | 3.019 | 3.87 |
+l3-8-plant-assembly.md,3.87,l2-9-heat-pump-part-load.md,66,no,| 35 | 45 | 3.87 | 0.556 | 0.901 | 1.000 |
+l3-8-plant-assembly.md,4.29,l1-2-air-processes.md,62,no,| -25 | -1.33 | 0.17 | 4.29 | 3.38 | 0.91 |
+l3-9-chiller-cooling-tower.md,0.50,exercises/loads.md,73,no,定格は `19.7/7.38 = 2.67` 倍。設計点（外気 -9.6 ℃、送水 54.6 ℃）の能力は定格点（外気 7 ℃・送水 35 ℃）の 0.37 倍しかなく（`7.38/19.7`）、設計負荷をそこで満たすには定格をその分大きくしなければならない。0.37 倍のうち、外気の低下だけなら 0.50 倍、送水の上昇だけなら 0.83 倍である。`Cd` = 0.25 では、`k` を上げて
+l3-9-chiller-cooling-tower.md,0.50,l1-3-heat-exchanger.md,40,no,"高温水 80 ℃（0.50 kg/s）と低温水 20 ℃（0.40 kg/s）、比熱 4180 J/(kg·K)、`UA = 2500 W/K` とします。`C_h = 2090 W/K`、`C_c = 1672 W/K` で、`C_min/C_max = 0.8`、`NTU = UA/C_min = 1.50` です。`ε` は有効度 `Q / (C_min (T_h,in - T_c,in))"
+l3-9-chiller-cooling-tower.md,0.50,l2-17-peak-load-sizing.md,15,no,最大負荷と機器の定格容量は同じ量ではありません。ヒートポンプの暖房能力は外気が低いほど落ちます（L2-9）。寒く乾いた合成の気候（暖房の負荷 `0.3 (15 − T_外気)` kW）で、時間の 1 % より低い外気温は -9.6 ℃、そこでの設計負荷は 7.38 kW です。-9.6 ℃の能力が 7.38 kW になるには、定格点（外気 7 ℃・送水 35 ℃）の容量が 19.7 kW、つまり設
+l3-9-chiller-cooling-tower.md,0.50,l2-5-control-valve.md,30,no,| 1 | 0.20 / 0.04 | 0.50 / 0.14 | 0.80 / 0.46 |

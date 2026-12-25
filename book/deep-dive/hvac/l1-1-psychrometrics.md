@@ -85,7 +85,7 @@ python3 -m unittest tests/test_hvac_psychro.py
 - 空調の状態変化: [L1-2 空調の状態変化](l1-2-air-processes.md)
 - 飽和水蒸気圧の式の精度と圧力の影響: [L2-1 湿り空気の物性式](l2-1-moist-air-formulas.md)
 - Modelica の `Modelica.Media.Air.MoistAir` との照合: [L3-1 MSL の湿り空気 Media](l3-1-moistair-media.md)
-- 動かして学ぶ（marimo のノート）: 準備中
+- 動かして学ぶ: `src/marimo/dd_hvac_psychro.py`（[開き方](../../../src/marimo/README.md)）
 
 ## 出典
 

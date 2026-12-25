@@ -29,7 +29,7 @@ DEEP = ROOT / 'book/deep-dive/hvac'
 BEFORE = os.environ.get('SERIES_BEFORE_DIR')
 ID = re.compile(r'(?<![A-Za-z0-9])L([123])-(\d+)(?![0-9])')
 # S242 の監査（l3-8・l3-9・exercises/plant.md）が main に入るまでの間、ラベルの点検から外す
-PENDING = {'l3-8-plant-assembly.md', 'l3-9-chiller-cooling-tower.md', 'exercises/plant.md'}
+PENDING = set()
 
 
 def read(path):
@@ -192,7 +192,8 @@ class Index(unittest.TestCase):
         for pid, text in pages().items():
             with self.subTest(page=pid):
                 title, target = self.rows()[pid][0], self.rows()[pid][1]
-                self.assertEqual(f'{pid} {title}', h1(text))
+                # 計画の CSV の題（test_deep_dive_shape が照合）は、題の末尾の括弧を持たない
+                self.assertIn(f'{pid} {title}', {h1(text), re.sub('（[^）]*）$', '', h1(text))})
                 self.assertTrue((DEEP / target).is_file())
                 self.assertEqual(pid_of(target), pid)
 

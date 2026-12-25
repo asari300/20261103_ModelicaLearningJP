@@ -115,7 +115,7 @@ python3 src/Modelica/hvac-experiments/plant/refresh_hvac_plant.py
 ## もっと深く
 
 - ε-NTU の式と、熱交換器の部分負荷: [L2-2 ε-NTU 法と部分負荷](l2-2-effectiveness-ntu.md)
-- 部分負荷の効率の見方: [L2-9 ヒートポンプの部分負荷](l2-9-heat-pump-part-load.md)
+- 部分負荷の効率の見方: [L2-9](l2-9-heat-pump-part-load.md)
 - チラー、ポンプ、塔をつないだ 1 日の電力: [L3-8 熱源プラントの組立](l3-8-plant-assembly.md)
 
 ## 出典

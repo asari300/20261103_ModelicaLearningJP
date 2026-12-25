@@ -44,8 +44,8 @@
 
 ## 残したこと
 
-- `l3-8-plant-assembly.md`・`l3-9-chiller-cooling-tower.md`・`exercises/plant.md` の点検（S242 が main に入ったあと）。
-- 判断の待ち（6 件）は解説書の「次回」に 1 件 1 行で書いた。
+- `PlantExperiments.mo` の cp（4180）と本文の式の cp（4184）の食い違いは S242 の範囲外で、直していない。
+- 判断の待ち（7 件）は解説書の「次回」に 1 件 1 行で書いた。
 
 ## 最終の確認
 
