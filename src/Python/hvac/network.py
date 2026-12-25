@@ -228,7 +228,7 @@ def loop_slope(q, loop):
     return sum(2.0 * PIPES[i][2] * abs(q[i]) for i in loop)
 
 
-def hardy_cross(q0, loops, mode='sequential', tol=1e-9, limit=500, record=None):
+def hardy_cross(q0, loops, mode="sequential", tol=1e-9, limit=500, record=None, gain=1.0):
     """Hardy Cross iterations.  Each loop: dQ = - sum(R Q|Q|) / (2 sum(R|Q|)), added to every pipe of the loop with its sign.
     'sequential' updates the flows after each loop (Gauss-Seidel); 'simultaneous' uses the flows of the last sweep for all loops.
     Returns (flows, sweeps).  `record` (a list) receives max |dQ| of each sweep."""
@@ -238,7 +238,7 @@ def hardy_cross(q0, loops, mode='sequential', tol=1e-9, limit=500, record=None):
         worst = 0.0
         for loop in loops:
             src = q if mode == 'sequential' else base
-            dq = -loop_head(src, loop) / loop_slope(src, loop)
+            dq = -gain * loop_head(src, loop) / loop_slope(src, loop)
             worst = max(worst, abs(dq))
             for i, s in loop.items():
                 q[i] += s * dq
@@ -247,6 +247,25 @@ def hardy_cross(q0, loops, mode='sequential', tol=1e-9, limit=500, record=None):
         if worst < tol:
             return q, sweep
     return q, None
+
+
+def jacobian(q, loops):
+    """J[k][l] = d(loop head k)/d(loop flow l) = sum over the pipes shared by loops k and l of s_k s_l 2 R |Q|."""
+    return [[sum(lp[i] * lq[i] * 2.0 * PIPES[i][2] * abs(q[i]) for i in lp if i in lq) for lq in loops] for lp in loops]
+
+
+def gauss_seidel_factor(q, loops):
+    """For two loops: the factor by which the error of the Gauss-Seidel iteration shrinks per sweep, J12 J21 / (J11 J22);
+    the Jacobi iteration shrinks by its square root.  Hardy Cross is this iteration on the Jacobian at the solution."""
+    j = jacobian(q, loops)
+    return j[0][1] * j[1][0] / (j[0][0] * j[1][1])
+
+
+def branch_friction(m, i):
+    """Darcy friction factor of branch i's pipe at mass flow m (kg/s)."""
+    d = 0.05
+    re = pf.RHO * (m / (pf.RHO * math.pi * d * d / 4.0)) * d / pf.MU
+    return colebrook(re, 2.5e-5 / d)
 
 
 def newton_loops(q0, loops, tol=1e-9, limit=100, record=None):

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Coil duty against valve opening (capacity ratio 0.5)</title>
+<desc>Heat duty divided by the full-open duty against valve opening for the coil of L2-2 with air capacity rate half of the water capacity rate. The equal percentage valve at authority 0.3 stays closest to the straight line; the linear valve at authority 1 is concave.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="299.76" x2="698" y2="299.76" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="303.76" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.2</text>
+<line x1="78" y1="242.06" x2="698" y2="242.06" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="246.06" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.4</text>
+<line x1="78" y1="184.36" x2="698" y2="184.36" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="188.36" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.6</text>
+<line x1="78" y1="126.66" x2="698" y2="126.66" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="130.66" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0.8</text>
+<line x1="78" y1="68.96" x2="698" y2="68.96" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="72.96" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">1.0</text>
+<line x1="184.05" y1="354" x2="184.05" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="184.05" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="309.56" y1="354" x2="309.56" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="309.56" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="435.06" y1="354" x2="435.06" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="435.06" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="560.57" y1="354" x2="560.57" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="560.57" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,343.04 121.30,328.61 152.68,314.19 184.05,299.76 215.43,285.34 246.81,270.91 278.18,256.49 309.56,242.06 340.94,227.64 372.31,213.21 403.69,198.79 435.06,184.36 466.44,169.94 497.82,155.51 529.19,141.09 560.57,126.66 591.95,112.24 623.32,97.81 654.70,83.39 686.08,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,336.59 121.30,332.40 152.68,327.43 184.05,321.54 215.43,314.60 246.81,306.47 278.18,297.00 309.56,286.07 340.94,273.58 372.31,259.45 403.69,243.68 435.06,226.36 466.44,207.65 497.82,187.83 529.19,167.28 560.57,146.42 591.95,125.73 623.32,105.67 654.70,86.64 686.08,68.96" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,321.06 121.30,314.05 152.68,305.85 184.05,296.32 215.43,285.36 246.81,272.87 278.18,258.83 309.56,243.29 340.94,226.39 372.31,208.40 403.69,189.71 435.06,170.82 466.44,152.29 497.82,134.72 529.19,118.64 560.57,104.46 591.95,92.43 623.32,82.60 654.70,74.86 686.08,68.96" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,316.91 121.30,283.36 152.68,254.87 184.05,230.44 215.43,209.33 246.81,190.97 278.18,174.88 309.56,160.70 340.94,148.13 372.31,136.92 403.69,126.88 435.06,117.84 466.44,109.65 497.82,102.22 529.19,95.45 560.57,89.24 591.95,83.55 623.32,78.30 654.70,73.45 686.08,68.96" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 3 2 3"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">straight line</text>
+<line x1="203" y1="24" x2="221" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="227" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">equal percentage, authority 1</text>
+<line x1="440" y1="24" x2="458" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="464" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">equal percentage, authority 0.3</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#8a5a44" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">linear, authority 1</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">valve opening (1)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">duty / full-open duty (1)</text>
+</svg>

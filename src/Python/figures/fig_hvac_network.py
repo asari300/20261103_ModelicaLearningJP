@@ -50,6 +50,11 @@ def f(x, n=2):
     return f'{x:.{n}f}'
 
 
+def sci(x):
+    """2 significant digits in scientific form, 'e-07' written as 'e-7' (relative differences)."""
+    return f'{x:.1e}'.replace('e-0', 'e-')
+
+
 def pct(x, n=1):
     return f'{x * 100:.{n}f}'
 
@@ -70,6 +75,12 @@ def l2_4(out, v):
         v[f'split_real_{i + 1}'] = pct(real[i])
     v['pump_total_open'] = f(sum(flows), 2)
     v['pump_dp_open'] = f(dp / 1000, 1)
+    fr = [nw.branch_friction(m, i) for i, m in enumerate(flows)]
+    for i in range(3):
+        v[f'f_{i + 1}'] = f(fr[i], 4)
+    w = [1.0 / math.sqrt(nw.LENGTHS[i] * fr[i]) for i in range(3)]
+    for i in range(3):
+        v[f'split_f_{i + 1}'] = pct(w[i] / sum(w))
     # 2. throttling branch 1 with three kinds of source
     rows = []
     res = {}
@@ -133,8 +144,22 @@ def l2_4(out, v):
         v[key + '_py_1'] = f(py[0], 3)
         v[key + '_py_2'] = f(py[1], 3)
     write_csv(out / 'branches_comparison.csv', ('model', 'valve_opening', 'omc_1', 'omc_2', 'omc_3', 'python_1', 'python_2', 'python_3', 'max_rel_diff'), rows)
-    v['omc_worst_pressure'] = f'{worst["BranchesPressure"] * 100:.4f}'
-    v['omc_worst_pump'] = f'{worst["BranchesPump"] * 100:.4f}'
+    v['omc_worst_pressure'] = sci(worst['BranchesPressure'])
+    v['omc_worst_pump'] = sci(worst['BranchesPump'])
+    # the roughness term of Colebrook: MSL writes 0.27 Delta, the textbook 1/3.7 Delta
+    worst37 = 0.0
+    for r in read_csv('branches.csv'):
+        src = 'pressure' if r['model'] == 'BranchesPressure' else 'pump'
+        py = nw.solve_source(src, float(r['x']), nw.VALVE, DP_SET, rough_coeff=nw.ROUGH_37)[0]
+        om = [float(r['m_flow_1']), float(r['m_flow_2']), float(r['m_flow_3'])]
+        worst37 = max(worst37, max(abs(p / o - 1) for p, o in zip(py, om)))
+    v['omc_worst_37'] = f'{worst37 * 100:.4f}'
+    a25 = res[('pump', 0.25)]
+    a100 = res[('pump', 1.0)]
+    v['pump_dp_25'] = f(a25[1] / 1000, 1)
+    v['pump_dp_100'] = f(a100[1] / 1000, 1)
+    v['sqrt_dp_ratio_gain'] = f((math.sqrt(a25[1] / a100[1]) - 1) * 100, 1)
+    v['n_eff'] = f(math.log(a25[1] / a100[1]) / math.log(a25[0][1] / a100[0][1]), 2)
     # figure: flows against opening
     xs = [0.1 + 0.05 * k for k in range(0, 19)]
     pump = [nw.solve_source('pump', x) for x in xs]
@@ -180,9 +205,10 @@ def l2_4(out, v):
     v['hc_first_dq'] = f(rec[0], 2)
     v['hc_ratio'] = f(rec[-1] / rec[-2], 3)
     nrec = traces[('two small loops', 'newton')]
-    v['newton_err_2'] = f'{nrec[1]:.1e}'
-    v['newton_err_3'] = f'{nrec[2]:.1e}'
-    v['newton_err_4'] = f'{nrec[3]:.1e}'
+    v['newton_err_2'] = f(nrec[1], 1)
+    v['newton_err_3'] = sci(nrec[2])
+    v['newton_err_4'] = sci(nrec[3])
+    v['newton_err_5'] = sci(nrec[4])
     rows = []
     for name in nw.BASES:
         for method in ('sequential', 'simultaneous', 'newton'):
@@ -199,6 +225,20 @@ def l2_4(out, v):
     v['seeds_n'] = str(len(SEEDS))
     v['hc_order_a'] = str(nw.hardy_cross(q0, nw.BASES['small loop and outer loop'])[1])
     v['hc_order_b'] = str(nw.hardy_cross(q0, nw.BASES['small loop and outer loop'][::-1])[1])
+    for name, loops in nw.BASES.items():
+        g = nw.gauss_seidel_factor(ref, loops)
+        tag = name[:3]
+        v[f'gs_{tag}'] = f(g, 3)
+        v[f'jacobi_{tag}'] = f(math.sqrt(g), 3)
+        r_seq = traces[(name, 'sequential')]
+        r_sim = traces[(name, 'simultaneous')]
+        v[f'tail_seq_{tag}'] = f(r_seq[-1] / r_seq[-2], 3)
+        v[f'tail_sim_{tag}'] = f(math.sqrt((r_sim[-1] / r_sim[-3])), 3)
+    for gain in (0.5, 1.5, 2.0):
+        rec = []
+        _, n = nw.hardy_cross(q0, nw.BASES['two small loops'], 'sequential', limit=200, record=rec, gain=gain)
+        v[f'gain_{int(gain * 10)}'] = str(n) if n else 'none'
+        v[f'gain_{int(gain * 10)}_last'] = f(rec[-1], 2)
     keys = sorted(traces)
     rows = [(str(k + 1), *[(f'{traces[key][k]:.3e}' if k < len(traces[key]) else '') for key in keys])
             for k in range(max(len(r) for r in traces.values()))]
@@ -231,6 +271,7 @@ def l2_5(out, v):
     v['cv_per_kv'] = f(nw.kv_to_cv_ratio(), 3)
     av = nw.av_from_kv()
     v['av_kv'] = f(av * 1e6, 2)
+    v['kgf_pct'] = f((1.0 / math.sqrt(0.980665) - 1) * 100, 2)
     v['av_kv_msl_diff'] = f((27.7e-6 / av - 1) * 100, 2)
     v['av_cv'] = f(nw.av_from_cv() * 1e6, 2)
     v['av_cv_msl_diff'] = f((24.0e-6 / nw.av_from_cv() - 1) * 100, 2)
@@ -308,7 +349,7 @@ def l2_5(out, v):
                 v[f'vs_{ln}_{int(x * 10)}_q'] = f(om / om1, 3)
                 v[f'vs_{ln}_{int(x * 10)}_ideal'] = f(ideal, 3)
     write_csv(out / 'valve_series_comparison.csv', ('pipe_length_m', 'opening', 'omc_kg_s', 'python_kg_s', 'rel_diff', 'omc_fraction', 'formula_fraction'), rows)
-    v['vs_worst'] = f'{worst * 100:.4f}'
+    v['vs_worst'] = sci(worst)
     v['vs_worst_ideal'] = f(worst_ideal, 3)
 
 
@@ -331,7 +372,7 @@ def l3_3(out, v):
     a, b, c, d, e = loops
     v['loop_omc_v'] = f(float(a['V_flow']) * 1000, 3)
     v['loop_omc_dp'] = f(float(a['dp_pump']) / 1000, 2)
-    v['loop_rel'] = f(abs(vv / float(a['V_flow']) - 1) * 100, 4)
+    v['loop_rel'] = sci(abs(vv / float(a['V_flow']) - 1))
     v['loop_in_1'] = f(float(a['p_pump_in']) / 1000, 1)
     v['loop_out_1'] = f(float(a['p_pump_out']) / 1000, 1)
     v['loop_in_3'] = f(float(b['p_pump_in']) / 1000, 1)
@@ -368,6 +409,7 @@ def l3_3(out, v):
     v['natural_vs_pump_pct'] = f(drive / dp * 100, 1)
     v['psat_80'] = f(water[80][1] / 1000, 1)
     v['psat_20'] = f(water[20][1] / 1000, 2)
+    v['psat_60'] = f(water[60][1] / 1000, 1)
     v['npsh_80'] = f(nw.npsh_available(100000.0, water[80][1], water[80][0]), 1)
     v['npsh_20'] = f(nw.npsh_available(100000.0, water[20][1], water[20][0]), 1)
     v['npsh_80_low'] = f(nw.npsh_available(float(c['p_pump_in']), water[80][1], water[80][0]), 1)
@@ -409,11 +451,46 @@ def build(out_dir):
 
 
 # value keys that the pages quote; build_figures.py --check finds every one of them in CHAPTERS as a whole word
-CLAIM_KEYS = ()
+CLAIM_KEYS = (
+    'split_ideal_1', 'split_real_1', 'split_ideal_2', 'split_real_2', 'split_ideal_3', 'split_real_3', 'f_1', 'f_2', 'f_3',
+    'split_f_1', 'split_f_2', 'split_f_3', 'pressure_50_m1', 'pressure_50_gain2', 'pressure_50_gain3', 'pressure_25_m1',
+    'pressure_25_gain2', 'pressure_25_gain3', 'pressure_25_total_change', 'pressure_10_gain2', 'pressure_10_gain3',
+    'pressure_100_m1', 'pressure_100_m2', 'pressure_100_m3', 'pump_50_m1', 'pump_25_m1', 'pump_25_total_change', 'pump_100_m1',
+    'pump_100_m2', 'pump_100_m3', 'main_50_m1', 'main_25_m1', 'main_25_total_change', 'main_10_m1', 'main_100_m1', 'main_100_m2',
+    'main_100_m3', 'dp_set', 'hold_50', 'hold_25', 'hold_10', 'rconst_diff_2', 'rconst_diff_3', 'omc_pump_25_1', 'omc_pump_25_2',
+    'omc_pump_25_3', 'omc_pump_25_py_1', 'omc_pump_25_py_2', 'omc_worst_pressure', 'omc_worst_pump', 'omc_worst_37', 'pump_dp_25',
+    'pump_dp_100', 'n_eff', 'hc_q1', 'hc_q2', 'hc_q3', 'hc_q4', 'hc_q5', 'hc_q6', 'hc_q7', 'hc_p_c', 'hc_p_f', 'hc_p_e',
+    'hc_p_f_other', 'hc_q0_3', 'hc_q0_6', 'hc_q0_7', 'hc_two_seq_sweeps', 'hc_two_sim_sweeps', 'hc_two_newton_sweeps',
+    'hc_sma_seq_sweeps', 'hc_sma_sim_sweeps', 'hc_sma_newton_sweeps', 'hc_first_dq', 'hc_ratio', 'newton_err_2', 'newton_err_3',
+    'newton_err_4', 'newton_err_5', 'seeds_two_seq_min', 'seeds_two_seq_max', 'seeds_two_sim_min', 'seeds_two_sim_max',
+    'seeds_two_new_min', 'seeds_two_new_max', 'seeds_sma_seq_min', 'seeds_sma_seq_max', 'seeds_sma_sim_min', 'seeds_sma_sim_max',
+    'seeds_sma_new_min', 'seeds_sma_new_max', 'seeds_n', 'hc_order_a', 'hc_order_b', 'gs_two', 'jacobi_two', 'tail_seq_two',
+    'tail_sim_two', 'gs_sma', 'jacobi_sma', 'tail_seq_sma', 'tail_sim_sma', 'gain_5', 'gain_15', 'cv_per_kv', 'kgf_pct',
+    'inst_lin_10_2', 'inst_eq_10_2', 'inst_lin_10_5', 'inst_eq_10_5', 'inst_lin_10_8', 'inst_eq_10_8', 'inst_lin_5_2',
+    'inst_eq_5_2', 'inst_lin_5_5', 'inst_eq_5_5', 'inst_lin_5_8', 'inst_eq_5_8', 'inst_lin_3_2', 'inst_eq_3_2', 'inst_lin_3_5',
+    'inst_eq_3_5', 'inst_lin_3_8', 'inst_eq_3_8', 'inst_lin_1_2', 'inst_eq_1_2', 'inst_lin_1_5', 'inst_eq_1_5', 'inst_lin_1_8',
+    'inst_eq_1_8', 'rng_5', 'rng_3', 'rng_1', 'eq_min', 'gap_eq_2_100', 'gap_lin_2_100', 'gap_eq_2_50', 'gap_lin_2_50',
+    'gap_eq_2_30', 'gap_lin_2_30', 'gap_eq_2_10', 'gap_lin_2_10', 'gap_eq_2_5', 'gap_lin_2_5', 'gap_eq_5_100', 'gap_lin_5_100',
+    'gap_eq_5_50', 'gap_lin_5_50', 'gap_eq_5_30', 'gap_lin_5_30', 'gap_eq_5_10', 'gap_lin_5_10', 'gap_eq_5_5', 'gap_lin_5_5',
+    'gap_eq_8_100', 'gap_lin_8_100', 'gap_eq_8_50', 'gap_lin_8_50', 'gap_eq_8_30', 'gap_lin_8_30', 'gap_eq_8_10', 'gap_lin_8_10',
+    'gap_eq_8_5', 'gap_lin_8_5', 'best_beta_2', 'best_gap_2', 'best_beta_5', 'best_gap_5', 'best_beta_8', 'best_gap_8',
+    'gap_const_ua', 'gap_var_ua', 'duty_at_half_flow_2', 'duty_at_half_flow_8', 'vs_10_beta', 'vs_10_full', 'vs_10_1_q',
+    'vs_10_1_ideal', 'vs_10_5_q', 'vs_10_5_ideal', 'vs_40_beta', 'vs_40_full', 'vs_40_1_q', 'vs_40_1_ideal', 'vs_40_5_q',
+    'vs_40_5_ideal', 'vs_worst', 'vs_worst_ideal', 'loop_py_v', 'loop_py_dp', 'loop_omc_v', 'loop_omc_dp', 'loop_rel',
+    'loop_out_1', 'loop_out_3', 'loop_in_outlet', 'loop_v_3', 'loop_v_outlet', 'two_same_ref1', 'two_same_ref2', 'two_same_dp',
+    'two_near_v', 'two_near_ref1', 'two_near_ref2', 'two_near_dp', 'two_same_py_pump', 'rho_5', 'rho_20', 'rho_60', 'rho_80',
+    'expand_20_80', 'expand_20_60', 'expand_litres', 'natural_pa', 'natural_head_cm', 'natural_vs_pump_pct', 'psat_80', 'npsh_80',
+    'npsh_20', 'npsh_80_low', 'hs_level_0', 'hs_level_end', 'hs_t0', 'hs_t_end', 'hs_rise_pct', 'hs_p_tank', 'hs_p_port',
+    'hs_d_change', 'fn_90_pipe8', 'fn_190_pipe1',
+)
+# quoted with a plus sign, as a magnitude of a negative number, or with the unit exponent
+SIGNED_KEYS = ('pump_25_gain2', 'pump_25_gain3', 'main_25_gain2', 'main_25_gain3', 'rconst_diff_1', 'sqrt_dp_ratio_gain', 'fn_40_pipe8')
 
 
 def CLAIMS(values):
-    return [values[k] for k in CLAIM_KEYS]
+    extra = [values['av_kv'] + 'e-6', values['av_cv'] + 'e-6', values['av_kv_msl_diff'].lstrip('-'), values['av_cv_msl_diff'].lstrip('-'),
+             values['kgf_pct'], values['fn_90_pipe8'], values['npsh_80_low']]
+    return [values[k] for k in CLAIM_KEYS] + ['+' + values[k] for k in SIGNED_KEYS] + extra
 
 
 if __name__ == '__main__':
