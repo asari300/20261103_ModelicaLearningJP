@@ -148,3 +148,4 @@
 | [S239-hvac-seventh-pages-audit](2026-12-25-S239-hvac-seventh-pages-audit.md) | S239 の気象ファイルと空調機の 2 ページ（L3-6・L3-7）の監査で足した文 | 短い主語・主題の直後の読点を 2 か所外し、そのほかは直さなかった。run 1 回と verify は合った。「版」を「バージョン」に替える提案は採っていない |
 | [S241-marimo-hvac-deep-dive](2026-12-26-S241-marimo-hvac-deep-dive.md) | S241 の hvac の marimo ノート 7 本の地の文と、`src/marimo/README.md` の新しい節 | 短い主題の直後の読点を 9 か所外し、そのほかは直さなかった。run 1 回と verify は合った。「熱量」「装置露点」「出口」は専門の語なので残した。「版」を「バージョン」に替える提案は採っていない |
 | [S240-hvac-eighth-pages-audit](2026-12-25-S240-hvac-eighth-pages-audit.md) | S240 の監査で足した文（L3-10・L3-11） | 短い主題の直後の読点を 5 か所外し、「です」が 3 回続いた 1 か所を「でした」にした。run 1 回（L3-10）と verify は合った。「版」を「バージョン」に替える提案は採っていない |
+| [S244-marimo-hvac-batch2](2026-12-26-S244-marimo-hvac-batch2.md) | S244 の hvac の marimo ノート 6 本の地の文 | 短い主題の直後の読点を 1 か所外し、そのほかは直さなかった。run 1 回と verify は合った。「熱量」は残した。「版」を「バージョン」に替える提案は採らなかった。 |
