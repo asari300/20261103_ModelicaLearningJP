@@ -237,15 +237,17 @@ class PagesMatchRecords(unittest.TestCase):
         n_ch = len([f for f in files if re.match(r'ch\d\d_', f.name)])
         n_sol = len([f for f in files if f.name.startswith('dd_solver_')])
         n_opt = len([f for f in files if f.name.startswith('dd_optimization_')])
+        n_hvac = len([f for f in files if f.name.startswith('dd_hvac_')])
         marimo, index = page('marimo.md'), page('index.md')
         self.assertIn(f'| 章のノート | {n_ch} 本', marimo)
         self.assertIn(f'| ソルバーの掘り下げ資料のノート | {n_sol} 本', marimo)
         self.assertIn(f'| 最適化の掘り下げ資料のノート | {n_opt} 本', marimo)
-        self.assertIn(f'合わせて {n_ch + n_sol + n_opt} 本です', marimo)
-        self.assertIn(f'| 掘り下げ資料のノート | {n_sol + n_opt} 本', marimo)
-        self.assertIn(f'合わせて {n_ch + n_sol + n_opt} 本）', index)
-        self.assertIn(f'掘り下げ資料のノート {n_sol + n_opt} 本', index)
-        self.assertIn(f'掘り下げ資料にも {n_sol + n_opt} 本あります', index)
+        self.assertIn(f'| 空調・熱の掘り下げ資料のノート | {n_hvac} 本', marimo)
+        self.assertIn(f'合わせて {n_ch + n_sol + n_opt + n_hvac} 本です', marimo)
+        self.assertIn(f'| 掘り下げ資料のノート | {n_sol + n_opt + n_hvac} 本', marimo)
+        self.assertIn(f'合わせて {n_ch + n_sol + n_opt + n_hvac} 本）', index)
+        self.assertIn(f'掘り下げ資料のノート {n_sol + n_opt + n_hvac} 本', index)
+        self.assertIn(f'掘り下げ資料にも {n_sol + n_opt + n_hvac} 本あります', index)
 
     def test_versions_on_the_pages_are_the_pinned_ones(self):
         mise = tomllib.loads((ROOT / 'mise.toml').read_text(encoding='utf-8'))['tools']['julia']

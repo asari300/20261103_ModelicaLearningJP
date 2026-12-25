@@ -8,7 +8,7 @@ f 文字列の `{...}` の中はその場の計算値なので見ない。文に
 - 照合先: (i) ノートが本文リンクで挙げたページ、(ii) ノートが挙げた `data/` の CSV、(iii) ALLOW の 1 行（数字 → 根拠の計算、または根拠のファイル）。
   単位つきは、ページに「同じ数 + 同じ種類の単位」があるか（時間は s・ms・min・h・秒・時間・日を、電力は W・kW を換算する）。
   CSV は単位を持たないので、有効数字 3 桁以上の数字だけに使う（小さな整数は、どの CSV にもあるので根拠にならない）。
-- 範囲: 掘り下げ資料のノート 26 本と共有の部品 5 本は必須（`REQUIRED`）。章のノート 36 本は同じ照合を、章の本文・演習・CSV に対して回す。
+- 範囲: 掘り下げ資料のノート 33 本と共有の部品 6 本は必須（`REQUIRED`）。章のノート 36 本は同じ照合を、章の本文・演習・CSV に対して回す。
 - 理由・因果の文は機械では守れない。ページが消した古い言い方がノートに残っていないことは、STALE の表で見る（今日 S172・S178 が直したページの文）。
 """
 import ast
@@ -238,6 +238,8 @@ def referenced(path):
         files += sorted(MARIMO.glob('dd_solver_*.py'))
     elif path.name.startswith('_dd_optimization'):
         files += sorted(MARIMO.glob('dd_optimization_*.py'))
+    elif path.name.startswith('_dd_hvac'):
+        files += sorted(MARIMO.glob('dd_hvac_*.py'))
     pages, csvs = set(), set()
     for f in files:
         s = rd(f)
@@ -259,7 +261,8 @@ def code_numbers(path):
     """ノートと共有の部品のコード、ノートが名を挙げた src/ の .py の、数の定数。既定の値を写した文（G = 100 W/K など）の根拠。"""
     files = {path}
     if not path.name.startswith('_'):
-        files |= {p for p in MARIMO.glob('_dd_*.py') if p.name.startswith(('_dd_solver' if path.name.startswith('dd_solver') else '_dd_optimization'))}
+        shared = '_dd_solver' if path.name.startswith('dd_solver') else '_dd_hvac' if path.name.startswith('dd_hvac') else '_dd_optimization'
+        files |= {p for p in MARIMO.glob('_dd_*.py') if p.name.startswith(shared)}
     for f in list(files):
         files |= {ROOT / m for m in CODE_REF.findall(rd(f)) if (ROOT / m).is_file()}
     out = set()
@@ -331,9 +334,9 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 62)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 26)
-        self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 4)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 69)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 33)
+        self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 5)
 
     def test_every_notebook_names_a_page(self):
         for path in NOTEBOOKS:
