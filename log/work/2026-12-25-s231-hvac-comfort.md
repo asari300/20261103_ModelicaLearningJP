@@ -47,8 +47,9 @@
 - 実行した範囲: 標準ライブラリの Python。実 FMU・実 CFD・実機・omc は使っていない。室・窓・人・温度・気候はすべて合成か仮定で、規準の適合の判断には使えない。
 - 許可の拒否: 2 件（どちらも私の誤りで、中身のない標準入力の Python 呼び出しが 1 件目は単独で、2 件目は `sed` と同じ Bash 呼び出しの中に入っていて、自動の確認が拒否した。同じ呼び出しは別の方法で通さず、`sed` は含みなしで分けて実行し、本来の作業は `.py` を書いて実行した）。
 - CPU の確認: 重い実行の前に `top` の idle ≥ 40 %・空きメモリ ≥ 2000 MB を別のコマンドで確かめた。ほかの worktree が `validate_all.py` を回している間は、自分の core の全群を並べなかった。
-- core の全群（`validate_all.py`）: 【親が確認】または下の「core の全群」の記述を見る。
-- サイト（`site:check`）: 下の記述を見る。
+- 取り込み: main（e05b519、S229 の監査が入った）を `git merge main` で取り込んだ。衝突は `doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md` の末尾の 1 行ずつで、両方残した。L3-12 は L2-10 の APF・SCOP に触れていない。
+- core の全群（`validate_all.py`、取り込み後の本文・試験で 1 回。ほかの worktree の実行が終わるのを待って回した）: PASS 2153・FAIL 0・SKIP 0。
+- サイト（`npm ci --ignore-scripts`、取り込み後に `npm run build` 205 ページ、telemetry 無効）: ビルド OK。`tests/test_site_build.py` 16 件 OK。
 - CI の run ID: 【親が記入】
 
 ## 残したこと
