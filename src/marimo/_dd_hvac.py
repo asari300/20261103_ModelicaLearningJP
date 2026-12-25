@@ -9,6 +9,7 @@
 """
 import functools
 import math
+import statistics
 import sys
 
 import _common as common
@@ -18,19 +19,31 @@ ROOT = common.ROOT
 if str(ROOT / 'src/Python/hvac') not in sys.path:
     sys.path.insert(0, str(ROOT / 'src/Python/hvac'))
 
+import comfort as cf  # noqa: E402
 import envelope as ev  # noqa: E402
+import fig_hvac_comfort as fcf  # noqa: E402
 import fig_hvac_envelope as fev  # noqa: E402  (ページの CSV を作るモジュール。定数と構造の一覧)
+import fig_hvac_heatpump as fhp  # noqa: E402
 import fig_hvac_hx as fhx  # noqa: E402
+import fig_hvac_loads as fld  # noqa: E402
+import fig_hvac_network as fnw  # noqa: E402
+import fig_hvac_nominal as fnm  # noqa: E402
 import fig_hvac_psychro as fpsy  # noqa: E402
 import fig_hvac_pumpfan as fpf  # noqa: E402
 import fig_hvac_refcycle as frc  # noqa: E402
 import fig_hvac_solar as fsl  # noqa: E402
+import fig_hvac_storage as fst  # noqa: E402
 import fig_hvac_vent as fvt  # noqa: E402
+import heatpump as hp  # noqa: E402
 import hx  # noqa: E402
+import loads as ld  # noqa: E402
+import network as nw  # noqa: E402
+import nominal as nm  # noqa: E402
 import psychro as P  # noqa: E402
 import pumpfan as pf  # noqa: E402
 import refcycle as rc  # noqa: E402
 import solar as S  # noqa: E402
+import storage as st  # noqa: E402
 import vent  # noqa: E402
 
 GREY = '#6b7785'
@@ -802,4 +815,737 @@ def compare_pane():
     for c in csv_rows('hvac-solar/l214_pane.csv'):
         r = pane_row(float(c['angle_deg']))
         items += [(f"{c['angle_deg']} {col}", near(float(c[col]), r[key])) for col, key in (('tau', 'tau'), ('rho', 'rho'), ('alpha', 'alpha'), ('shgc', 'shgc'), ('tau_ratio', 'iam'), ('ashrae_b005', 'ashrae'))]
+    return _tally(items)
+
+
+# --- 8. ヒートポンプ（L2-9・L2-10。S244） ------------------------------------------------------------------------------
+# 冷媒の状態は data/hvac-refcycle-omc/ の表（omc の記録、読むだけ）。圧縮機・熱交換器の温度差・気候・部分負荷の振る舞いは、ページの仮定。
+
+HP_TW_RATED = fhp.TW
+HP_CLIMATES = tuple(hp.CLIMATES)
+HP_DEFROST = fhp.DEFROST_D
+
+
+def _hp_vsw():
+    return hp.sized_vsw()
+
+
+def hp_row(toa_c, tw_c=35.0, eta=hp.ETA, dte=hp.DT_E):
+    """暖房の 1 点。外気 toa_c ℃・送水 tw_c ℃。圧縮機はページのもの（定格 7 ℃・送水 35 ℃で 6 kW、η = 0.7 で寸法を決めた押しのけ量）で固定。
+    能力・COP の比は、同じ送水温度・同じ η・同じ温度差で、外気だけが 7 ℃のときに対する比（送水 35 ℃ならページの定格点）。"""
+    pt = hp.heating_point(hp.c2k(toa_c), hp.c2k(tw_c), eta, dte)
+    ref = hp.heating_point(hp.c2k(7.0), hp.c2k(tw_c), eta, dte)
+    vsw = _hp_vsw()
+    d, dr = hp.duty(pt, vsw), hp.duty(ref, vsw)
+    return {**pt, 'te': pt['Te'] - T0, 'tc': pt['Tc'] - T0, 'q_kw': d['Q_h'] / 1000.0, 'p_kw': d['P'] / 1000.0, 'cap_ratio': d['Q_h'] / dr['Q_h'], 'cop_ratio': pt['cop_h'] / ref['cop_h'],
+            'no_lam': pt['d1'] * pt['q_c'] / (ref['d1'] * ref['q_c']), 'ratio_carnot': pt['cop_h'] / pt['carnot_h'], 'rated_cop': ref['cop_h']}
+
+
+def cool_row(toa_c):
+    """冷房（固定の蒸発 5 ℃、凝縮は外気 + 10 K）の 1 点。能力の比は外気 35 ℃に対する。"""
+    pt = hp.cooling_point(hp.c2k(toa_c))
+    ref = hp.cooling_point(hp.c2k(35.0))
+    return {**pt, 'tc': pt['Tc'] - T0, 'ratio_carnot': pt['cop_c'] / pt['carnot_c'], 'cap_ratio': pt['lam'] * pt['q_e'] / (ref['lam'] * ref['q_e'])}
+
+
+def hp_chart(tw_c, eta, dte, toa_marker):
+    """外気温 -10〜15 ℃の COP と能力（7 ℃に対する比）。選んだ外気温を点で示す。"""
+    xs = [float(t) for t in range(-10, 16)]
+    rows = [hp_row(t, tw_c, eta, dte) for t in xs]
+    m = hp_row(toa_marker, tw_c, eta, dte)
+    series = [{'name': 'COP (heating)', 'x': xs, 'y': [r['cop_ratio'] for r in rows], 'color': RED},
+              {'name': 'capacity', 'x': xs, 'y': [r['cap_ratio'] for r in rows], 'color': BLUE, 'dash': '7 4'},
+              {'name': 'chosen outdoor temperature (COP)', 'x': [toa_marker], 'y': [m['cop_ratio']], 'kind': 'scatter', 'color': '#000000'},
+              {'name': 'chosen outdoor temperature (capacity)', 'x': [toa_marker], 'y': [m['cap_ratio']], 'kind': 'scatter', 'color': GREY}]
+    return chart(series, title='Heating COP and capacity against the outdoor temperature, relative to 7 degC', desc='Heating COP and heating capacity of the R134a cycle with an assumed compressor, as ratios to the values at 7 degC outdoor, and the chosen point.',
+                 x_label='outdoor temperature (degC)', y_label='ratio to 7 degC', x_min=-10, x_max=15, y_min=0)
+
+
+def fixed_row(eta, q_kw=6.0, cop_fixed=3.0):
+    """ページの 1 日（36 章の外気温）で、同じ熱量を作るときの電力量。固定 COP と、各時刻のサイクルの COP と、定格点の固定 COP。"""
+    r = hp.fixed_vs_variable(hp.capstone_day(), q_kw, HP_TW_RATED, cop_fixed, eta)
+    e_rated = r['heat'] / r['rated_cop']
+    return {**r, 'e_rated': e_rated, 'variable_vs_rated': r['variable'] / e_rated - 1.0}
+
+
+def cold_row(toa_c, eta=0.35):
+    """定格点の COP で固定した見積りに対する、外気 toa_c ℃での不足（η = 0.35、暖房 6 kW を出す電力）。"""
+    rated = hp.heating_point(hp.c2k(7.0), HP_TW_RATED, eta)['cop_h']
+    pt = hp.heating_point(hp.c2k(toa_c), HP_TW_RATED, eta)
+    return {'cop': pt['cop_h'], 'kw_variable': 6.0 / pt['cop_h'], 'kw_fixed': 6.0 / rated, 'extra': rated / pt['cop_h'] - 1.0}
+
+
+def dte_row(toa_c):
+    """蒸発器の温度差 5 K と 10 K の暖房 COP と、その変化。"""
+    a, b = hp.heating_point(hp.c2k(toa_c), HP_TW_RATED, hp.ETA, 5.0)['cop_h'], hp.heating_point(hp.c2k(toa_c), HP_TW_RATED, hp.ETA, 10.0)['cop_h']
+    return {'a': a, 'b': b, 'change': b / a - 1.0}
+
+
+def part_row(r, aux=0.0, t_cyc=20.0, tau=1.0):
+    """外気 7 ℃・送水 35 ℃で、インバータの回転数比 r・補機の割合 aux のときの負荷率・COP と、同じ負荷率の発停（周期 t_cyc 分、立ち上がりの時定数 tau 分）の COP。"""
+    vsw = _hp_vsw()
+    full = hp.inverter(1.0, hp.c2k(7.0), HP_TW_RATED, vsw)
+    i = hp.inverter(r, hp.c2k(7.0), HP_TW_RATED, vsw, aux=aux)
+    return {**i, 'cop_onoff': full['cop_full'] * hp.plf_onoff(i['plr'], t_cyc, tau), 'cop_full': full['cop_full'], 'te_c': i['Te'] - T0, 'tc_c': i['Tc'] - T0,
+            'inv_ratio': i['cop'] / full['cop_full'], 'onoff_ratio': hp.plf_onoff(i['plr'], t_cyc, tau)}
+
+
+def part_chart(aux, t_cyc, tau, r_marker):
+    rs = [0.1 + 0.05 * k for k in range(19)]
+    rows = [part_row(r, aux, t_cyc, tau) for r in rs]
+    m = part_row(r_marker, aux, t_cyc, tau)
+    series = [{'name': 'inverter', 'x': [x['plr'] for x in rows], 'y': [x['inv_ratio'] for x in rows], 'color': BLUE},
+              {'name': 'on/off with start-up loss', 'x': [x['plr'] for x in rows], 'y': [x['onoff_ratio'] for x in rows], 'color': RED, 'dash': '7 4'},
+              {'name': 'chosen speed (inverter)', 'x': [m['plr']], 'y': [m['inv_ratio']], 'kind': 'scatter', 'color': '#000000'}]
+    return chart(series, title='COP at part load relative to full load (outdoor 7 degC, water 35 degC)', desc='Heating COP divided by the full-load COP against the load ratio, for the inverter and for on/off control, and the chosen speed.',
+                 x_label='load ratio (heat / heat at full speed)', y_label='COP / COP at full load', x_min=0, x_max=1, y_min=0)
+
+
+@functools.lru_cache(maxsize=4)
+def hp_climate(name):
+    return hp.climate(name)
+
+
+@functools.lru_cache(maxsize=64)
+def hp_season(name, cd=0.0, defrost='none', d_const=0.1, cap=None):
+    """1 暖房期（8760 時間）。cap は 7 ℃・35 ℃の定格容量 kW（None はページの 6 kW）。補助熱源つき。結果の辞書は読むだけ（キャッシュ）。"""
+    return hp.season(hp_climate(name), q_cap_design=cap, cd=cd, defrost=defrost, d_const=d_const)
+
+
+def season_row(name, cd=0.25, defrost='none', d_const=0.1, cap=None):
+    s = hp_season(name, cd, defrost, d_const, cap)
+    return {**s, 'backup_share': s['q_bk'] / s['q'], 'order_ok': s['scop'] < s['cop_at_mean'] < s['mean_cop'], 'frost_share': s['frost_hours'] / s['hours']}
+
+
+def frost_grid():
+    """着霜の有無。(相対湿度, 外気温) → (自分の式, EnergyPlus の式)。"""
+    return {(rh, t): (hp.frost(hp.c2k(t), rh), hp.defrost_ep(hp.c2k(t), rh)[0] > 0.0) for rh in fhp.FROST_RH for t in fhp.FROST_TOA}
+
+
+def compare_hp_cycle():
+    items = []
+    for c in csv_rows('hvac-heatpump/toa.csv'):
+        r = hp_row(float(c['toa_degc']))
+        want = {'te_degc': r['te'], 'cop_heat': r['cop_h'], 'cop_cool': r['cop_c'], 'ratio_carnot': r['ratio_carnot'], 'lambda_v': r['lam'], 'q_heat_kw': r['q_kw'], 'p_kw': r['p_kw']}
+        items += [(f"toa {c['toa_degc']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/cap.csv'):
+        r = hp_row(float(c['toa_degc']))
+        want = {'rho_kg_m3': r['d1'], 'lambda_v': r['lam'], 'q_c_kj_per_kg': r['q_c'] / 1000.0, 'capacity_ratio': r['cap_ratio'], 'capacity_ratio_lambda_1': r['no_lam'], 'cop_ratio': r['cop_ratio']}
+        items += [(f"cap {c['toa_degc']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/cool.csv'):
+        r = cool_row(float(c['toa_degc']))
+        want = {'tc_degc': r['tc'], 'cop_cool': r['cop_c'], 'ratio_carnot': r['ratio_carnot'], 'lambda_v': r['lam'], 'capacity_ratio': r['cap_ratio']}
+        items += [(f"cool {c['toa_degc']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/dte.csv'):
+        r = dte_row(float(c['toa_degc']))
+        items += [(f"dte {c['toa_degc']} {k}", near(float(c[col]), r[k])) for col, k in (('cop_dte5', 'a'), ('cop_dte10', 'b'), ('change', 'change'))]
+    return _tally(items)
+
+
+def compare_hp_day_and_part():
+    items = []
+    for c in csv_rows('hvac-heatpump/fixed.csv'):
+        r = fixed_row(float(c['eta']))
+        want = {'cop_rated': r['rated_cop'], 'kwh_fixed_3': r['fixed'], 'kwh_fixed_rated': r['e_rated'], 'kwh_variable': r['variable'], 'variable_vs_rated': r['variable_vs_rated'],
+                'cop_min': r['cop_min'], 'cop_max': r['cop_max']}
+        items += [(f"eta {c['eta']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/cold.csv'):
+        r = cold_row(float(c['toa_degc']))
+        items += [(f"cold {c['toa_degc']} {col}", near(float(c[col]), r[k])) for col, k in (('cop_heat', 'cop'), ('kw_variable', 'kw_variable'), ('kw_fixed_rated', 'kw_fixed'), ('extra', 'extra'))]
+    for c in csv_rows('hvac-heatpump/part.csv'):
+        r0, r5 = part_row(float(c['speed']), 0.0), part_row(float(c['speed']), 0.05)
+        want = {'plr': r0['plr'], 'cop_onoff': r0['cop_onoff'], 'cop_inverter': r0['cop'], 'cop_inverter_aux5': r5['cop'], 'te_degc': r0['te_c'], 'tc_degc': r0['tc_c']}
+        items += [(f"speed {c['speed']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    return _tally(items)
+
+
+def compare_hp_season():
+    items = []
+    names = {'cold-dry': 'cold-dry', 'mild-humid': 'mild-humid'}
+    for c in csv_rows('hvac-heatpump/climate.csv'):
+        n = names[c['climate']]
+        cl = hp_climate(n)
+        ts = [t - T0 for t, _ in cl]
+        ideal, dc, ep = season_row(n, 0.0, 'none', cap=100.0), season_row(n, 0.25, 'const', 0.1), season_row(n, 0.25, 'ep')
+        want = {'mean_degc': sum(ts) / len(ts), 'min_degc': min(ts), 'mean_heating_hours_degc': ideal['mean_toa'] - T0, 'heating_hours': ideal['hours'], 'heat_kwh': ideal['q'],
+                'frost_hours_const': dc['frost_hours'], 'frost_hours_ep': ep['frost_hours']}
+        items += [(f"{n} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/three.csv'):
+        ideal = season_row(c['climate'], 0.0, 'none', cap=100.0)
+        want = {'scop_ideal': ideal['scop'], 'cop_at_mean_toa': ideal['cop_at_mean'], 'q_weighted_mean_cop': ideal['q_weighted_cop'], 'mean_cop': ideal['mean_cop']}
+        items += [(f"three {c['climate']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/fall.csv'):
+        n = c['climate']
+        ideal, cap = season_row(n, 0.0, 'none', cap=100.0), season_row(n, 0.0, 'none')
+        want = {'scop_ideal': ideal['scop'], 'scop_capacity_limit': cap['scop'], 'backup_share': cap['backup_share'], 'scop_onoff': season_row(n, 0.25)['scop'],
+                'scop_defrost_10': season_row(n, 0.25, 'const', 0.1)['scop'], 'scop_defrost_ep': season_row(n, 0.25, 'ep')['scop']}
+        items += [(f"fall {n} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-heatpump/defrost.csv'):
+        n = c['climate']
+        base = season_row(n, 0.25)
+        s = season_row(n, 0.25, 'ep') if c['d'] == 'ep' else (season_row(n, 0.25, 'const', float(c['d'])) if float(c['d']) > 0 else base)
+        items += [(f"defrost {n} {c['d']} {k}", near(float(c[k]), v)) for k, v in (('scop', s['scop']), ('change', s['scop'] / base['scop'] - 1.0), ('frost_hours', s['frost_hours']))]
+    grid = frost_grid()
+    for c in csv_rows('hvac-heatpump/frost.csv'):
+        rh = float(c['rh'])
+        for t in fhp.FROST_TOA:
+            own, ep = grid[(rh, t)]
+            want = ('yes' if own else 'no') + '/' + ('yes' if ep else 'no')
+            items.append((f"frost {rh:g} {t:g}", c[f'toa_{t:g}_own_ep'] == want))
+    return _tally(items)
+
+
+# --- 9. 配管網と弁（L2-4・L2-5・L3-3。S244） ---------------------------------------------------------------------------
+
+NW_SOURCES = ('pressure', 'pump', 'main')
+NW_OPENINGS = fnw.OPENINGS
+NW_DP_SET = fnw.DP_SET
+NW_RANGEABILITY = fnw.RANGEABILITY
+NW_CHARS = {'linear': nw.rc_linear, 'equal percentage': fnw.eq}
+NW_BASES = tuple(nw.BASES)
+NW_METHODS = ('sequential', 'simultaneous', 'newton')
+
+
+def _nw_flows(source, x):
+    if source == 'main':
+        return nw.main_pipe_source(x)
+    return nw.solve_source(source, x, nw.VALVE, NW_DP_SET)
+
+
+def branch_row(source, x):
+    """3 つの並列の枝（長さ 10・20・40 m の 50 mm の管。枝 1 に弁）の流量 kg/s。source は 'pressure'（圧力差 42.4 kPa を保つ境界）・'pump'（ポンプ曲線）・'main'（共通の配管の先の圧力源）。
+    gain は全開に対する各枝の流量の変化、valve_share は枝 1 の圧力降下のうち弁が受け持つ割合（ここでの弁権限）。"""
+    fl, dh = _nw_flows(source, x)
+    base = _nw_flows(source, 1.0)[0]
+    vdp = nw.valve_dp(fl[0], x, nw.VALVE['m_nom'], nw.VALVE['dp_nom'])
+    return {'flows': fl, 'total': sum(fl), 'dp': dh, 'base': base, 'gain': [m / b - 1.0 for m, b in zip(fl, base)], 'valve_dp': vdp, 'valve_share': vdp / (vdp + nw.pipe_dp(fl[0], nw.LENGTHS[0]))}
+
+
+def branch_chart(source, x_marker):
+    xs = [0.1 + 0.05 * k for k in range(19)]
+    rows = [_nw_flows(source, x)[0] for x in xs]
+    m = _nw_flows(source, x_marker)[0]
+    cols = (RED, BLUE, GREEN)
+    series = [{'name': f'branch {i + 1}', 'x': xs, 'y': [r[i] for r in rows], 'color': cols[i], 'dash': ('', '7 4', '2 3')[i]} for i in range(3)]
+    series.append({'name': 'chosen opening (branch 1)', 'x': [x_marker], 'y': [m[0]], 'kind': 'scatter', 'color': '#000000'})
+    return chart(series, title=f'Branch flows against the opening of the valve in branch 1 ({source} source)', desc='Mass flow of the three parallel branches against the opening of the valve in branch 1, and the chosen opening.',
+                 x_label='valve opening (-)', y_label='mass flow (kg/s)', x_min=0.1, x_max=1.0, y_min=0)
+
+
+def installed_pair(beta, x, char='equal percentage'):
+    """相対流量係数 rc(x) の弁を、弁権限 beta（全開で弁が受け持つ圧力降下の割合）で取り付けたときの、全開に対する流量の割合。"""
+    return nw.installed_fraction(NW_CHARS[char](x), beta)
+
+
+def coil_duty(beta, x, z, char='equal percentage'):
+    """そのコイル（L2-2、空気側の熱容量流量 ÷ 水側 = z）の熱量の割合（全開に対する）と、水の流量の割合。"""
+    return nw.coil_curve(x, beta, NW_CHARS[char], z)
+
+
+def valve_chart(beta, z, char, x_marker):
+    xs = [0.05 * k for k in range(1, 21)]
+    series = [{'name': 'straight line', 'x': xs, 'y': xs, 'color': GREY, 'dash': '2 3'},
+              {'name': 'installed flow', 'x': xs, 'y': [installed_pair(beta, x, char) for x in xs], 'color': BLUE, 'dash': '7 4'},
+              {'name': 'coil duty', 'x': xs, 'y': [coil_duty(beta, x, z, char)[0] for x in xs], 'color': RED},
+              {'name': 'chosen opening (coil duty)', 'x': [x_marker], 'y': [coil_duty(beta, x_marker, z, char)[0]], 'kind': 'scatter', 'color': '#000000'}]
+    return chart(series, title='Installed flow and coil duty against the valve opening', desc='Flow and coil duty, relative to the fully open values, against the opening of the valve for the chosen characteristic, authority and capacity ratio, and the chosen opening.',
+                 x_label='valve opening (-)', y_label='fraction of the full-open value (-)', x_min=0, x_max=1.0, y_min=0)
+
+
+def hardy_row(basis, method, gain=1.0, chords=(0.0, 0.0)):
+    """閉じた輪のある網（節点 6、管 7、需要 30 L/s）の反復。basis は輪の取り方、method は 'sequential'・'simultaneous'（Hardy Cross の更新の順）・'newton'。
+    chords は弦の管の初期流量 L/s。record は反復ごとの最大の補正 L/s。sweeps は収束までの回数（収束しなければ None）。"""
+    loops = nw.BASES[basis]
+    q0 = nw.initial_flows(chords)
+    rec = []
+    if method == 'newton':
+        q, n = nw.newton_loops(q0, loops, record=rec)
+    else:
+        q, n = nw.hardy_cross(q0, loops, method, record=rec, gain=gain)
+    return {'q': q, 'sweeps': n, 'record': rec, 'q0': q0, 'gs': nw.gauss_seidel_factor(nw.reference_solution(), loops), 'continuity': nw.continuity_error(q)}
+
+
+def hardy_chart(rows):
+    """rows は {名前: record}。最大の補正の常用対数。"""
+    cols = (RED, BLUE, GREEN, AMBER)
+    series = [{'name': name, 'x': list(range(1, len(rec) + 1)), 'y': [math.log10(max(x, 1e-300)) for x in rec], 'color': cols[i % 4], 'dash': ('', '7 4', '2 3', '9 3 2 3')[i % 4]} for i, (name, rec) in enumerate(rows.items())]
+    return chart(series, title='Size of the largest flow correction per sweep', desc='Common logarithm of the largest flow correction in L/s against the sweep number for the chosen method.',
+                 x_label='sweep', y_label='log10 of the largest correction (L/s)')
+
+
+def compare_nw_throttle():
+    items = []
+    for c in csv_rows('hvac-network/throttle.csv'):
+        x = float(c['valve_opening'])
+        r = branch_row(c['source'], x)
+        want = {'m_flow_1': f"{r['flows'][0]:.4f}", 'm_flow_2': f"{r['flows'][1]:.4f}", 'm_flow_3': f"{r['flows'][2]:.4f}", 'total': f"{r['total']:.4f}", 'header_dp_kpa': f"{r['dp'] / 1000:.2f}"}
+        items += [(f"{c['source']} {c['valve_opening']} {k}", c[k] == v) for k, v in want.items()]
+    for c in csv_rows('hvac-network/branches_comparison.csv'):
+        r = branch_row('pressure' if c['model'] == 'BranchesPressure' else 'pump', float(c['valve_opening']))
+        items += [(f"{c['model']} {c['valve_opening']} python_{i + 1}", c[f'python_{i + 1}'] == f"{r['flows'][i]:.4f}") for i in range(3)]
+    r_const = nw.design_resistances('pump')
+    for c in csv_rows('hvac-network/r_constant.csv'):
+        x = float(c['valve_opening'])
+        a = nw.solve_source('pump', x)[0]
+        b = nw.solve_source('pump', x, r_const=r_const)[0]
+        d = [(bb / aa - 1.0) * 100.0 for aa, bb in zip(a, b)]
+        for i in range(3):
+            items += [(f"rconst {x:g} colebrook_{i + 1}", c[f'colebrook_{i + 1}'] == f'{a[i]:.4f}'), (f"rconst {x:g} r_const_{i + 1}", c[f'r_const_{i + 1}'] == f'{b[i]:.4f}'),
+                      (f"rconst {x:g} diff_{i + 1}", c[f'diff_pct_{i + 1}'] == f'{d[i]:.3f}')]
+    return _tally(items)
+
+
+def compare_nw_valve():
+    items = []
+    for c in csv_rows('hvac-network/installed.csv'):
+        beta, x = float(c['authority']), float(c['opening'])
+        items += [(f"installed {beta:g} {x:g} linear", c['linear_valve_flow_fraction'] == f"{installed_pair(beta, x, 'linear'):.4f}"),
+                  (f"installed {beta:g} {x:g} equal", c['equal_percentage_flow_fraction'] == f"{installed_pair(beta, x):.4f}")]
+    for c in csv_rows('hvac-network/coil_linearity.csv'):
+        z, beta = float(c['capacity_ratio_z']), float(c['authority'])
+        ge, gl = nw.linearity_gap(beta, fnw.eq, z), nw.linearity_gap(beta, nw.rc_linear, z)
+        want = {'equal_pct_max_gap': f'{ge[0]:.3f}', 'at_opening': f'{ge[1]:.2f}', 'linear_max_gap': f'{gl[0]:.3f}', 'at_opening_linear': f'{gl[1]:.2f}'}
+        items += [(f"coil {z:g} {beta:g} {k}", c[k] == v) for k, v in want.items()]
+    return _tally(items)
+
+
+def _hardy_traces():
+    q0 = nw.initial_flows((0.0, 0.0))
+    out = {}
+    for name, loops in nw.BASES.items():
+        for mode in ('sequential', 'simultaneous'):
+            rec = []
+            nw.hardy_cross(q0, loops, mode, record=rec)
+            out[f'{name}|{mode}'] = rec
+        rec = []
+        nw.newton_loops(q0, loops, record=rec)
+        out[f'{name}|newton'] = rec
+    return out
+
+
+def compare_nw_hardy():
+    items = []
+    traces = _hardy_traces()
+    rows = csv_rows('hvac-network/hardy_cross_trace.csv')
+    items.append(('sweeps', len(rows) == max(len(r) for r in traces.values())))
+    for c in rows:
+        k = int(c['sweep']) - 1
+        for key, rec in traces.items():
+            items.append((f"trace {c['sweep']} {key}", c[key] == (f'{rec[k]:.3e}' if k < len(rec) else '')))
+    for c in csv_rows('hvac-network/hardy_cross_seeds.csv'):
+        counts = []
+        for seed in range(1, 31):
+            q = nw.sample_initial(seed, 15.0)
+            loops = nw.BASES[c['loops']]
+            counts.append(nw.newton_loops(q, loops)[1] if c['method'] == 'newton' else nw.hardy_cross(q, loops, c['method'])[1])
+        items += [(f"seeds {c['loops']} {c['method']} min", c['min'] == str(min(counts))), (f"seeds {c['loops']} {c['method']} median", c['median'] == f'{statistics.median(counts):.1f}'),
+                  (f"seeds {c['loops']} {c['method']} max", c['max'] == str(max(counts)))]
+    return _tally(items)
+
+
+# --- 10. 公称値と正則化（L2-6・L2-7。S244） ----------------------------------------------------------------------------
+
+NM_DESCRIPTIONS = fnm.DESCRIPTIONS
+NM_WIDTHS = fnm.NEWTON_WIDTHS
+NM_P0 = fnm.NEWTON_P0
+NM_FUNCS = {
+    'regRoot': lambda x: nm.reg_root(x, 0.01), 'regSquare': lambda x: nm.reg_square(x, 0.01), 'regRoot2Sym': lambda x: nm.reg_root2(x, 0.01, 1, 1),
+    'regRoot2Asym': lambda x: nm.reg_root2(x, 0.01, 1, 3), 'regSquare2Sym': lambda x: nm.reg_square2(x, 0.01, 1, 1), 'regSquare2Asym': lambda x: nm.reg_square2(x, 0.01, 1, 3),
+    'regRoot2Yd0': lambda x: nm.reg_root2(x, 0.01, 1, 1, True, 5), 'regStep': lambda x: nm.reg_step(x, 1, 3, 0.005), 'bldDp': lambda x: nm.bld_flow_dp(x, 1, 0.1),
+    'bldM': lambda x: nm.bld_dp_flow(x, 1, 0.1),
+}
+
+
+def _sci1(x):
+    return f'{x:.1e}'.replace('e-0', 'e-').replace('e+0', 'e+')
+
+
+def nm_row(dp, m_nom, dp_nom, delta_m):
+    """PressureDrop の 1 点。k = m_nom / sqrt(dp_nom)。正則化した流量と、平方根則 k sqrt(dp) と、その比。dp_t と m_t は正則化の領域の端。"""
+    true = nm.sqrt_law(dp, m_nom, dp_nom)
+    flow = nm.flow_at(dp, m_nom, dp_nom, delta_m)
+    gap, at = nm.reg_gap_max(delta_m, m_nom, dp_nom)
+    return {'k': nm.bld_k(m_nom, dp_nom), 'flow': flow, 'true': true, 'ratio': flow / true, 'dp_t': nm.bld_dp_turbulent(m_nom, dp_nom, delta_m), 'm_t': nm.bld_m_turbulent(m_nom, delta_m),
+            'slope0': nm.bld_slope_at_zero(m_nom, dp_nom, delta_m), 'gap': gap, 'gap_at': at}
+
+
+def nm_chart(m_nom, dp_nom, delta_m, dp_marker):
+    """流量 ÷ 平方根則を、差圧の常用対数に対して。同じ k の 3 通りの書き方（ページの表）も重ねる。"""
+    lds = [-1.0 + 0.2 * i for i in range(36)]
+    pts = [10.0 ** v for v in lds]
+    series = [{'name': 'chosen nominal values', 'x': lds, 'y': [nm_row(dp, m_nom, dp_nom, delta_m)['ratio'] for dp in pts], 'color': RED},
+              {'name': 'chosen point', 'x': [math.log10(dp_marker)], 'y': [nm_row(dp_marker, m_nom, dp_nom, delta_m)['ratio']], 'kind': 'scatter', 'color': '#000000'}]
+    return chart(series, title='Flow of a PressureDrop divided by the square-root law', desc='Flow of the regularized resistance divided by k times the square root of the pressure difference against the common logarithm of the pressure difference in Pa, and the chosen point.',
+                 x_label='log10 of pressure difference (Pa)', y_label='flow / (k sqrt(dp))', x_min=-1, x_max=6, y_min=0, y_max=1.1)
+
+
+def newton_case(p0, width):
+    """2 つの同じ抵抗（k = 0.01）の間の節点の圧力を、初期値 p0 Pa から Newton 法で。width は deltaM（None は正則化なし）。60 回で収束しなければ iterations は None。path は最初の 13 点。"""
+    flow = nm.raw_flow(0.01) if width is None else nm.bld_flow(1.0, 1e4, width)
+    path, ok = nm.newton_node(p0, 0.0, 0.0, flow)
+    return {'iterations': (len(path) - 1) if ok else None, 'path': path[:13], 'dp_t': None if width is None else nm.bld_dp_turbulent(1.0, 1e4, width)}
+
+
+def newton_chart(p0, width):
+    c = newton_case(p0, width)
+    xs = list(range(len(c['path'])))
+    return chart([{'name': 'node pressure', 'x': xs, 'y': c['path'], 'color': RED}, {'name': 'zero', 'x': [0, xs[-1]], 'y': [0.0, 0.0], 'color': GREY, 'dash': '2 3'}],
+                 title='Newton iterates of the node pressure', desc='Node pressure in Pa at each Newton iteration for a node between two identical resistances whose boundary pressures are equal.', x_label='iteration', y_label='node pressure (Pa)')
+
+
+def newton_count(width, p0_list=NM_P0):
+    """この幅で収束した初期値の数（p0_list のうち）。"""
+    return sum(newton_case(p0, width)['iterations'] is not None for p0 in p0_list)
+
+
+def _nm_record(name):
+    return csv_rows('hvac-nominal-omc/' + name)
+
+
+@functools.lru_cache(maxsize=1)
+def nm_attr_rows():
+    """属性 nominal の実験（omc の記録 data/hvac-nominal-omc/ を読む）。厳密解は慣性のある流れの解析解（nominal.inertia_flow）。(nominal, setting) → 刻み数・誤差テストの失敗・最大誤差・許容の何倍か。"""
+    stats = {(r['nominal'], r['setting']): r for r in _nm_record('nominal_stats.csv')}
+    ser = _nm_record('nominal_series.csv')
+    exact = [nm.inertia_flow(float(r['time_s'])) for r in ser]
+    out = {}
+    for key in ser[0]:
+        if key == 'time_s':
+            continue
+        nom, setting = key.split('|')
+        err = max(abs(float(r[key]) - e) for r, e in zip(ser, exact))
+        tol = 1e-9 if '1e-9' in setting else 1e-6
+        nomval = {'nominal=1': 1.0, 'nominal=1e-3': 1e-3, 'nominal=1e3': 1e3}[nom]
+        out[(nom, setting)] = {'steps': stats[(nom, setting)]['steps'], 'fails': stats[(nom, setting)]['error_test_failures'], 'err': err, 'ratio': err / (tol * nomval), 'tol': tol, 'nominal': nomval}
+    return out
+
+
+def compare_nm_scale():
+    items = []
+    for c in csv_rows('hvac-nominal/scale_descriptions.csv'):
+        dp = float(c['dp_pa'])
+        items.append((f'dp {dp:g} true', c['true_k_sqrt_dp'] == f"{nm.sqrt_law(dp, 1.0, 1e4):.3g}"))
+        items += [(f'dp {dp:g} {label}', c[label] == f'{nm.flow_at(dp, m, d, dm):.3g}') for label, m, d, dm, _ in NM_DESCRIPTIONS]
+    for c in csv_rows('hvac-nominal/regularization_gap.csv'):
+        gap, at = nm.reg_gap_max(float(c['deltaM']))
+        items += [(f"deltaM {c['deltaM']} gap", c['max_flow_gap_percent_of_m_nominal'] == f'{gap * 100:.3f}'), (f"deltaM {c['deltaM']} at", c['at_dp_percent_of_dp_nominal'] == f'{at * 100:.4f}')]
+    return _tally(items)
+
+
+def compare_nm_newton_and_record():
+    items = []
+    for c in csv_rows('hvac-nominal/newton_iterations.csv'):
+        p0 = float(c['p0_pa'])
+        for col, width in [('raw', None)] + [(f'deltaM_{w:g}', w) for w in NM_WIDTHS]:
+            it = newton_case(p0, width)['iterations']
+            items.append((f'p0 {p0:g} {col}', c[col] == ('none' if it is None else str(it))))
+    for c in csv_rows('hvac-nominal/functions_check.csv'):
+        rows = _nm_record('functions.csv')
+        worst = max(abs(NM_FUNCS[c['function']](float(r['x'])) - float(r[c['function']])) for r in rows)
+        items.append((f"function {c['function']}", c['max_abs_difference_python_vs_omc'] == _sci1(worst)))
+    tab = {}
+    for r in _nm_record('mixing.csv'):
+        tab.setdefault(r['label'], {})[float(r['time'])] = (float(r['m_hot']), float(r['T']))
+    for t, c in zip(fnm.MIX_TIMES, csv_rows('hvac-nominal/mixing_bias.csv')):
+        k = min(tab['default'], key=lambda x: abs(x - t))
+        items.append((f'mixing {t:g} m_hot', c['m_hot_kg_s'] == f'{tab["default"][k][0]:.2g}'))
+        items += [(f'mixing {t:g} {col}', c[col] == f'{tab[lab][k][1] - 273.15:.2f}') for col, lab in (('T_default_C', 'default'), ('T_flowThreshold_1e-3_C', 'th1e-3'), ('T_flowThreshold_1e-10_C', 'th1e-10'))]
+    for c in csv_rows('hvac-nominal/nominal_attr_errors.csv'):
+        r = nm_attr_rows()[(c['nominal'], c['setting'])]
+        items += [(f"attr {c['nominal']} {c['setting']} steps", c['steps'] == r['steps']), (f"attr {c['nominal']} {c['setting']} fails", c['error_test_failures'] == r['fails']),
+                  (f"attr {c['nominal']} {c['setting']} err", c['max_abs_error_kg_per_s'] == _sci1(r['err'])), (f"attr {c['nominal']} {c['setting']} ratio", c['error_over_tolerance_times_nominal'] == f"{r['ratio']:.2f}")]
+    return _tally(items)
+
+
+# --- 11. 成層蓄熱槽（L2-11・L3-5。S244） -------------------------------------------------------------------------------
+# 数値拡散・層の数・時間刻みは、層を直列につないだ式（閉じた形）と、層ごとの熱収支の積分（storage.simulate）で見る。
+
+ST_NS = fst.NS
+ST_T_HOT, ST_T_COLD = fst.T_HOT, fst.T_COLD
+ST_PHYSICS = ('advection only', 'with conduction, loss and buoyancy')
+ST_FLOW = fst.MDOT
+
+
+@functools.lru_cache(maxsize=64)
+def chain_row(n, thr_c=50.0):
+    """n 個の完全混合の層を直列につないだ槽（60 ℃で満たし、20 ℃の水で押し出す）の、出口が thr_c ℃に下がるまでに取り出せる量（槽の体積に対する割合）と、
+    piston flow（層が無限に多い）に対する、threshold より上の熱量の割合。"""
+    frac = (thr_c - 20.0) / (60.0 - 20.0)
+    th = st.usable_theta(n, frac)
+    return {'theta': th, 'shortfall': 1.0 - th, 'heat_ratio': st.usable_heat_ratio(n, frac, steps=2000), 'frac': frac}
+
+
+def outlet_chart(n, thr_c):
+    th = [0.01 * k for k in range(0, 121)]
+    series = [{'name': f'{n} layers', 'x': th, 'y': [20.0 + 40.0 * st.chain_outlet(n, x) for x in th], 'color': RED},
+              {'name': '1 layer (fully mixed)', 'x': th, 'y': [20.0 + 40.0 * st.chain_outlet(1, x) for x in th], 'color': BLUE, 'dash': '7 4'},
+              {'name': 'piston flow', 'x': th, 'y': [60.0 if x < 1.0 else 20.0 for x in th], 'color': GREY, 'dash': '2 3'},
+              {'name': 'threshold', 'x': [0.0, 1.2], 'y': [thr_c, thr_c], 'color': AMBER, 'dash': '9 3 2 3'}]
+    return chart(series, title='Outlet temperature of a tank flushed with cold water', desc='Outlet temperature of a hot tank against the drawn volume as a fraction of the tank volume for the chosen number of layers, one layer, piston flow, and the chosen threshold.',
+                 x_label='drawn volume / tank volume (-)', y_label='outlet temperature (degC)', x_min=0, x_max=1.2)
+
+
+def diffusion_row(n, mdot=ST_FLOW):
+    """一次風上差分が足す拡散率 D = u dx / 2（modified equation）。水の温度拡散率との比。"""
+    d = st.numerical_diffusivity(mdot, n)
+    return {'dx_cm': st.HEIGHT / n * 100.0, 'd': d, 'ratio': d / st.ALPHA_W, 'u': mdot / (st.RHO * st.AREA)}
+
+
+@functools.lru_cache(maxsize=64)
+def tank_run(n, mdot, t_s, physics=ST_PHYSICS[0]):
+    """60 ℃の槽（n 層）に、下から 20 ℃の水を mdot kg/s で t_s 秒入れたときの、層の温度（℃、上から）。物理は 'advection only'（移流だけ）か、伝導・損失・浮力つき。"""
+    kw = {'loss': False, 'cond': 0.0} if physics == ST_PHYSICS[0] else {'tau': 1.0}
+    times, rows = st.simulate(n, [ST_T_HOT] * n, -mdot, ST_T_COLD, t_s, out_dt=t_s / 20.0, **kw)
+    last = [x - st.T0 for x in rows[-1]]
+    return {'layers': last, 'outlet': [r[0] - st.T0 for r in rows], 'times': times, 'drawn': mdot * t_s / (st.RHO * st.VOL), 'mean': sum(last) / n, 'inversion': st.max_inversion(rows[-1])}
+
+
+def tank_chart(run, n):
+    ys = [st.HEIGHT * (1.0 - (i + 0.5) / n) for i in range(n)]
+    series = [{'name': 'initial', 'x': [60.0] * n, 'y': ys, 'color': GREY, 'dash': '2 3'}, {'name': 'after the draw', 'x': run['layers'], 'y': ys, 'color': RED}]
+    return chart(series, title='Layer temperatures', desc='Temperature of each layer of the tank, plotted against the height of the layer centre, at the start and after the chosen time.',
+                 x_label='temperature (degC)', y_label='height of the layer centre (m)', x_min=15, x_max=65, y_min=0)
+
+
+def euler_row(n, factor, mdot=ST_FLOW):
+    """移流だけの槽（60 ℃、20 ℃の水が入る）を、刻み = factor × (層の水が入れ替わる時間) の陽 Euler で解いたときの、範囲（入口の温度〜初期温度）からはみ出した量 K。"""
+    lo, hi = st.euler_overshoot(n, mdot, factor)
+    return {'dt': st.advection_limit(n, mdot) * factor, 'lo': lo, 'hi': hi, 'courant_limit': st.advection_limit(n, mdot), 'conduction_limit': st.conduction_limit(n), 'crossover': st.crossover_n(mdot)}
+
+
+def inversion_row(dt_k, n=20):
+    """上下の層の温度が逆転した差 dt_k K のとき、3 つのモデルが 2 層の間に置く熱コンダクタンス W/K。"""
+    return {m: st.equivalent_conductance(n, dt_k, m) for m in ('buildings', 'aixlib', 'keff')}
+
+
+def compare_st_chain():
+    items = []
+    prev = None
+    for c in csv_rows('hvac-storage/chain_convergence.csv'):
+        n = int(c['N'])
+        r = chain_row(n)
+        order = math.log2(prev[1] / r['shortfall']) if prev and n == 2 * prev[0] else None
+        prev = (n, r['shortfall'])
+        items += [(f'N {n} usable_volume', c['usable_volume'] == fst.f(r['theta'], 4)), (f'N {n} shortfall', c['shortfall'] == fst.f(r['shortfall'], 4)),
+                  (f'N {n} order', c['order'] == (fst.f(order, 3) if order else '')), (f'N {n} heat_ratio', c['heat_ratio'] == fst.f(r['heat_ratio'], 4))]
+    for c in csv_rows('hvac-storage/diffusion.csv'):
+        r = diffusion_row(int(c['N']))
+        items += [(f"N {c['N']} dx", c['dx_cm'] == fst.f(r['dx_cm'], 2)), (f"N {c['N']} D", c['D_num_m2_s'] == fst.sci(r['d'])), (f"N {c['N']} D/alpha", c['D_num_over_alpha'] == fst.f(r['ratio'], 1))]
+    return _tally(items)
+
+
+def compare_st_euler():
+    items = []
+    for c in csv_rows('hvac-storage/euler_courant.csv'):
+        r = euler_row(int(c['N']), float(c['courant']))
+        items += [(f"N {c['N']} {c['courant']} dt", c['dt_s'] == fst.f(r['dt'], 1)), (f"N {c['N']} {c['courant']} lowest", c['lowest_minus_inlet_K'] == (fst.sci1(r['lo']) if r['lo'] else '0')),
+                  (f"N {c['N']} {c['courant']} highest", c['highest_minus_start_K'] == (fst.sci1(r['hi']) if r['hi'] else '0'))]
+    for c in csv_rows('hvac-storage/euler_conduction.csv'):
+        r = euler_row(int(c['N']), 1.0)
+        items += [(f"N {c['N']} courant limit", c['courant_limit_s'] == fst.f(r['courant_limit'], 1)), (f"N {c['N']} Fo limit", c['Fo_half_limit_s'] == fst.f(r['conduction_limit'], 0))]
+    for c in csv_rows('hvac-storage/inversion_conductance.csv'):
+        g = inversion_row(float(c['dT_K']))
+        items += [(f"dT {c['dT_K']} {col}", c[col] == fst.f(g[m], 0)) for col, m in (('Buildings_tau1_W_K', 'buildings'), ('AixLib_W_K', 'aixlib'), ('keff1000_W_K', 'keff'))]
+    return _tally(items)
+
+
+# --- 12. 熱負荷（L1-9・L2-17。S244） ----------------------------------------------------------------------------------
+# 室（床 40 m²・高さ 3 m・外皮の G は L1-6）・外気・内部発熱・熱容量は、ページの仮定か合成の値。実在の建物・規格の値ではない。
+
+LD_AZ = dict(fld.AZ)
+LD_AZ_ORDER = tuple(LD_AZ)
+LD_SIM = {'東と西（熱容量あり）': (('東', '西'), 'mass'), '東と西（熱容量 0）': (('東', '西'), 'zero'), '東と西（照明・機器 3 倍）': (('東', '西'), 'big'), '南と北': (('南', '北'), 'mass'), '西と西': (('西', '西'), 'mass')}
+
+
+@functools.lru_cache(maxsize=64)
+def room_day(az, c_mass=ld.C_MASS, ua_mass=ld.UA_MASS, f_sol=ld.F_RAD['solar'], tmax=33.0, people=ld.PEOPLE, light_equip=1.0, cloud=1.0, set_c=ld.T_COOL, vent_n=ld.N_OCC):
+    """夏の設計日（7 月 23 日、合成の外気: 最高 tmax・平均 tmax - 4 K、15 時に最高）の室の 24 時間。窓は西・東・南・北（方位 az は南から西へ度）。vent_n は在室中の換気回数 回/h
+    （不在は 0.2）。戻りは W の並びと、最大の顕熱負荷・全負荷・熱取得と、その時刻。"""
+    t = ld.summer_outdoor(tmax, tmax - 4.0)
+    vn = [vent_n if ld.OCC[h] else ld.N_INF for h in range(24)]
+    r = ld.room_day(t, set_c, 7, 23, az, cloud, c_mass, ua_mass, True, f_sol, people=people, light_equip=light_equip, vent_n=vn)
+    return {**r, 't': t, 'peak_s': ld.peak(r['load_s']), 'peak': ld.peak(r['load']), 'peak_gain': ld.peak(r['gain_s']), 'peak_solar': ld.peak(r['solar'])}
+
+
+def room_chart(r):
+    xs = [h + 0.5 for h in range(24)]
+    series = [{'name': 'sensible heat gain', 'x': xs, 'y': [v / 1000.0 for v in r['gain_s']], 'color': RED},
+              {'name': 'sensible load', 'x': xs, 'y': [v / 1000.0 for v in r['load_s']], 'color': BLUE, 'dash': '7 4'},
+              {'name': 'total load (with latent)', 'x': xs, 'y': [v / 1000.0 for v in r['load']], 'color': GREEN, 'dash': '2 3'},
+              {'name': 'window solar gain', 'x': xs, 'y': [v / 1000.0 for v in r['solar']], 'color': AMBER, 'dash': '9 3 2 3'}]
+    return chart(series, title='Heat gain and cooling load of the synthetic room over a summer design day', desc='Hourly mean sensible heat gain, sensible load, total load and window solar gain in kW against the clock time of the synthetic room.',
+                 x_label='clock time (h)', y_label='kW', x_min=0, x_max=24)
+
+
+def window_pair(az, c_mass, ua_mass, f_sol=ld.F_RAD['solar']):
+    """窓だけの熱取得（W、24 時間）と、熱容量を通した冷房負荷。最大と時刻。"""
+    g, l = ld.window_lag(LD_AZ[az] if isinstance(az, str) else az, c_mass, ua_mass, f_sol=f_sol)
+    return {'gain': g, 'load': l, 'peak_gain': ld.peak(g), 'peak_load': ld.peak(l), 'ratio': ld.peak(l)[0] / ld.peak(g)[0]}
+
+
+def window_chart(w):
+    xs = [h + 0.5 for h in range(24)]
+    series = [{'name': 'window solar gain', 'x': xs, 'y': [v / 1000.0 for v in w['gain']], 'color': AMBER}, {'name': 'cooling load through the mass', 'x': xs, 'y': [v / 1000.0 for v in w['load']], 'color': BLUE, 'dash': '7 4'}]
+    return chart(series, title='Window heat gain and cooling load', desc='Hourly solar heat gain of the window alone and the cooling load it causes after the mass node, in kW against the clock time.',
+                 x_label='clock time (h)', y_label='kW', x_min=0, x_max=24)
+
+
+@functools.lru_cache(maxsize=1)
+def winter_day():
+    """冬の日（1 月 15 日、合成の外気）の、時刻ごとの暖房負荷（W、正が暖房）。最大とその時刻（0〜23）、その日の最低外気温。"""
+    tw = ld.winter_outdoor()
+    r = ld.room_day(tw, ld.T_HEAT, month=1, day=15, x_out=None)
+    heat = [-v for v in r['load_s']]
+    top = max(heat)
+    return {'heat': heat, 't_out': tw, 'peak_w': top, 'peak_hour': heat.index(top), 't_min': min(tw)}
+
+
+def heating_row(t_design, n=ld.N_OCC):
+    """暖房の設計負荷（定常、日射・内部発熱なし）と、外皮・換気の G。"""
+    return {'load': ld.heating_design(t_design, n), 'g_env': ld.g_envelope(), 'g_vent': ld.g_vent(n, t_design)}
+
+
+def warm_row(hours_warm, c=12.0e6, t_out=0.0):
+    """夜に暖房を止めた建物（1 節点、熱容量 c J/K）を、hours_warm 時間で 20 ℃へ戻す一定の出力 W と、定常の出力に対する倍率。間欠の 1 日の熱量の節約（連続に対して）。"""
+    gn, gd = ld.g_envelope() + ld.g_vent(ld.N_INF), ld.g_envelope() + ld.g_vent(ld.N_OCC)
+    q, ts = ld.warmup_power(t_out, ld.T_HEAT, 14 - hours_warm, hours_warm, gn, c)
+    e = ld.intermittent_energy(t_out, ld.T_HEAT, hours_warm, gn, gd, c)
+    steady = gd * (ld.T_HEAT - t_out)
+    return {'q': q, 'steady': steady, 'ratio': q / steady, 't_start': ts, 'saving': 1.0 - e['e_int'] / e['e_cont'], 'e_int': e['e_int'], 'e_cont': e['e_cont']}
+
+
+def sim_row(pair, mode='mass'):
+    """2 室の合計の最大・各室の最大の合計・その比（使用率）。mode は 'mass'（熱容量あり）・'zero'（熱容量 0）・'big'（照明・機器 3 倍）。"""
+    kw = {'zero': {'c_mass': 0.0}, 'big': {'light_equip': 3.0}}.get(mode, {})
+    t = ld.summer_outdoor()
+    rooms = [ld.room_day(t, ld.T_COOL, azimuth=LD_AZ[n], **kw)['load'] for n in pair]
+    pk, sp, ratio = ld.simultaneity(rooms)
+    return {'peak_of_sum': pk, 'sum_of_peaks': sp, 'ratio': ratio}
+
+
+def compare_ld_day():
+    items = []
+    t = ld.summer_outdoor()
+    room = ld.room_day(t, ld.T_COOL)
+    for c in csv_rows('hvac-loads/l19_summer.csv'):
+        h = int(c['hour'])
+        want = {'t_out_degc': t[h], 'conduction_w': room['cond'][h], 'vent_sensible_w': room['vent_s'][h], 'solar_w': room['solar'][h], 'internal_w': room['internal'][h],
+                'sensible_gain_w': room['gain_s'][h], 'sensible_load_w': room['load_s'][h], 'latent_load_w': room['load_l'][h], 'total_load_w': room['load'][h]}
+        items += [(f'summer {h} {k}', near(float(c[k]), v)) for k, v in want.items()]
+    tw = ld.winter_outdoor()
+    wint = ld.room_day(tw, ld.T_HEAT, month=1, day=15, x_out=None)
+    for c in csv_rows('hvac-loads/l19_winter.csv'):
+        h = int(c['hour'])
+        want = {'t_out_degc': tw[h], 'conduction_w': wint['cond'][h], 'vent_sensible_w': wint['vent_s'][h], 'solar_w': wint['solar'][h], 'internal_w': wint['internal'][h], 'sensible_load_w': wint['load_s'][h]}
+        items += [(f'winter {h} {k}', near(float(c[k]), v)) for k, v in want.items()]
+    for i, c in enumerate(csv_rows('hvac-loads/l19_lag.csv')):
+        cm, um = float(c['c_mass_j_per_k']), float(c['ua_mass_w_per_k'])
+        w = window_pair(c['window'], cm, um)
+        want = {'tau_h': cm / um / 3600.0 if cm else 0.0, 'gain_peak_w': w['peak_gain'][0], 'gain_peak_hour': w['peak_gain'][1], 'load_peak_w': w['peak_load'][0], 'load_peak_hour': w['peak_load'][1], 'ratio': w['ratio']}
+        items += [(f'lag {i} {k}', near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-loads/l19_orient.csv'):
+        az = LD_AZ[c['window']]
+        r, r0 = ld.room_day(t, ld.T_COOL, azimuth=az), ld.room_day(t, ld.T_COOL, azimuth=az, c_mass=0.0)
+        pt, ht = ld.peak(r['load'])
+        p0, h0 = ld.peak(r0['load'])
+        want = {'total_peak_w': pt, 'peak_hour': ht, 'w_per_m2': pt / ld.FLOOR, 'total_peak_zero_capacity_w': p0, 'peak_hour_zero_capacity': h0, 'change': pt / p0 - 1.0}
+        items += [(f"orient {c['window']} {k}", near(float(c[k]), v)) for k, v in want.items()]
+    return _tally(items)
+
+
+def compare_ld_sizing():
+    items = []
+    for c in csv_rows('hvac-loads/l217_simultaneity.csv'):
+        pair, mode = LD_SIM[c['rooms']]
+        r = sim_row(pair, mode)
+        items += [(f"sim {c['rooms']} {k}", near(float(c[col]), r[key])) for col, key, k in (('sum_of_peaks_w', 'sum_of_peaks', 'sum'), ('peak_of_sum_w', 'peak_of_sum', 'peak'), ('ratio', 'ratio', 'ratio'))]
+    for c in csv_rows('hvac-loads/l217_warmup.csv'):
+        hw = int(c['warm_hours'])
+        for tag, cap in (('c6', 6.0e6), ('c12', 12.0e6), ('c24', 24.0e6)):
+            r = warm_row(hw, cap)
+            items += [(f'warm {hw} q_{tag}', near(float(c[f'q_{tag}_w']), r['q'])), (f'warm {hw} ratio_{tag}', near(float(c[f'ratio_{tag}']), r['ratio']))]
+        items.append((f'warm {hw} saving', near(float(c['saving_c12']), warm_row(hw, 12.0e6)['saving'])))
+    return _tally(items)
+
+
+# --- 13. 温熱快適（L2-18。S244） ---------------------------------------------------------------------------------------
+# PMV・PPD は、有料の規格（ISO 7730・ASHRAE 55）を読んでいないのでページも再現しない（comfort.py の冒頭）。ここにも置かない。
+
+CF_WINDOWS = {'single glazing (6 mm)': 'single', 'assumed window (U 2.0)': 'u2'}
+CF_DISTANCES = fcf.DISTANCES
+
+
+def person_row(distance, window='single', width=4.0, t_air_c=22.0, t_out_c=0.0, hc=cf.T_PERSON_HC):
+    """窓のある壁から distance m の人（小さな球）の、平均放射温度・作用温度（℃）。形態係数の重みと面積の重みの 2 通り。hc は体の対流熱伝達率 W/(m² K)。
+    作用温度は、ページの hc（既定 3）以外では、重みを hc / (hc + h_r) に取って自分で出す。"""
+    r = cf.person_case(distance, window, width, t_air_c, t_out_c)
+    w = cf.air_weight(hc)
+    ta = t_air_c
+    return {**r, 'top_view_hc': w * ta + (1.0 - w) * r['mrt_view'] if hc != cf.T_PERSON_HC else r['top_view'], 'top_area_hc': w * ta + (1.0 - w) * r['mrt_area'] if hc != cf.T_PERSON_HC else r['top_area'],
+            'air_for_20': cf.air_for_operative(distance, 20.0, window, width, t_out_c), 'air_weight': w, 'cross': cf.crossing_distance(width), 'drop_view': t_air_c - r['top_view']}
+
+
+def person_chart(window, width, t_air_c, t_out_c, d_marker):
+    ds = [0.5 * k for k in range(1, 10)]
+    rows = [cf.person_case(d, window, width, t_air_c, t_out_c) for d in ds]
+    m = cf.person_case(d_marker, window, width, t_air_c, t_out_c)
+    series = [{'name': 'operative (view factors)', 'x': ds, 'y': [r['top_view'] for r in rows], 'color': RED}, {'name': 'operative (area weights)', 'x': ds, 'y': [r['top_area'] for r in rows], 'color': BLUE, 'dash': '7 4'},
+              {'name': 'air temperature', 'x': [0.5, 4.5], 'y': [t_air_c, t_air_c], 'color': GREY, 'dash': '2 3'}, {'name': 'chosen distance', 'x': [d_marker], 'y': [m['top_view']], 'kind': 'scatter', 'color': '#000000'}]
+    return chart(series, title='Operative temperature of a person against the distance from the window wall', desc='Operative temperature of a person by view factors and by area weights, and the air temperature, against the distance from the window wall, and the chosen distance.',
+                 x_label='distance from the window wall (m)', y_label='temperature (degC)', x_min=0.5, x_max=4.5)
+
+
+def weight_row(hc, t_air_c=22.0, t_mr_c=18.0):
+    """作用温度の空気の重み hc / (hc + h_r)（h_r は 20 ℃・放射率 0.9 の線形化）と、作用温度。単純平均は重みが 0.5 のとき。"""
+    w = cf.air_weight(hc)
+    return {'h_r': cf.h_r(), 'w': w, 'top': cf.operative(t_air_c + cf.T0, t_mr_c + cf.T0, hc) - cf.T0, 'simple': 0.5 * (t_air_c + t_mr_c)}
+
+
+def speed_row(v):
+    """風速 v m/s の二次資料の式 sqrt(10 v) / (1 + sqrt(10 v)) の重みと、それが含意する対流熱伝達率（気温 22 ℃・放射温度 18 ℃の作用温度）。"""
+    w = cf.air_weight_velocity(v)
+    return {'w': w, 'hc': cf.h_c_from_velocity(v), 'top': 18.0 + 4.0 * w}
+
+
+def heat_row(n_ach, f_rad=1.0, t_op_c=20.0, t_out_c=0.0):
+    """作用温度 t_op_c を作る暖房の出力 W。空気を暖める（f_rad = 0）場合と、面を暖める（放射の割合 f_rad）場合。q_change は面の暖房の増減。"""
+    a, b = cf.two_node(t_op_c, t_out_c, 0.0, n_ach), cf.two_node(t_op_c, t_out_c, f_rad, n_ach)
+    return {'g_vent': cf.g_vent(n_ach), 'air': a, 'surface': b, 'q_change': b['q'] / a['q'] - 1.0}
+
+
+def compare_cf_person():
+    items = []
+    for c in csv_rows('hvac-comfort/distance.csv'):
+        d = float(c['distance_m'])
+        s, u = cf.person_case(d, 'single'), cf.person_case(d, 'u2')
+        want = {'f_window': s['f_window'], 'area_share': s['a_window'], 't_window_single_c': s['t_window'], 'mrt_view_single_c': s['mrt_view'], 'mrt_view_t4_single_c': s['mrt_view4'],
+                'mrt_area_single_c': s['mrt_area'], 'top_view_single_c': s['top_view'], 'top_area_single_c': s['top_area'], 't_window_u2_c': u['t_window'], 'mrt_view_u2_c': u['mrt_view'],
+                'top_view_u2_c': u['top_view'], 'top_area_u2_c': u['top_area']}
+        items += [(f'd {d:g} {k}', near(float(c[k]), v)) for k, v in want.items()]
+    for c in csv_rows('hvac-comfort/width.csv'):
+        wd = float(c['window_width_m'])
+        items.append((f'width {wd:g} area', near(float(c['window_area_m2']), cf.areas(wd)['window'])))
+        for d, vcol, acol in ((1.0, 'top_view_d1_c', 'top_area_d1_c'), (4.0, 'top_view_d4_c', 'top_area_d4_c')):
+            s = cf.person_case(d, 'single', wd)
+            items += [(f'width {wd:g} {vcol}', near(float(c[vcol]), s['top_view'])), (f'width {wd:g} {acol}', near(float(c[acol]), s['top_area']))]
+    return _tally(items)
+
+
+def compare_cf_weight_and_heat():
+    items = []
+    for c in csv_rows('hvac-comfort/weight.csv'):
+        hc = float(c['hc_w_m2k'])
+        r = weight_row(hc)
+        items += [(f'hc {hc:g} w', near(float(c['air_weight']), r['w'])), (f'hc {hc:g} top', near(float(c['top_c']), r['top'])), (f'hc {hc:g} minus_simple', near(float(c['minus_simple_mean_k']), r['top'] - 20.0))]
+    for c in csv_rows('hvac-comfort/speed.csv'):
+        v = float(c['speed_m_s'])
+        r = speed_row(v)
+        items += [(f'v {v:g} w', near(float(c['air_weight']), r['w'])), (f'v {v:g} hc', near(float(c['implied_hc_w_m2k']), r['hc'])), (f'v {v:g} top', near(float(c['top_c']), r['top']))]
+    for c in csv_rows('hvac-comfort/heating.csv'):
+        n = float(c['air_changes_per_h'])
+        r = heat_row(n)
+        a, b = r['air'], r['surface']
+        want = {'g_vent_w_k': r['g_vent'], 'air_heating_t_air_c': a['t_air'], 'air_heating_t_surface_c': a['t_surface'], 'air_heating_q_w': a['q'], 'air_heating_q_vent_w': a['q_vent'], 'air_heating_q_env_w': a['q_env'],
+                'surface_heating_t_air_c': b['t_air'], 'surface_heating_t_surface_c': b['t_surface'], 'surface_heating_q_w': b['q'], 'surface_heating_q_vent_w': b['q_vent'], 'surface_heating_q_env_w': b['q_env'], 'q_change': r['q_change']}
+        items += [(f'n {n:g} {k}', near(float(c[k]), v)) for k, v in want.items()]
     return _tally(items)
