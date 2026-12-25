@@ -2,10 +2,10 @@
 
 ## 1. 目的と現在地
 
-建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、489枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。章の外に、掘り下げ資料2つ（ソルバー35ページ、最適化40ページ。`book/deep-dive/`）、入口 `book/start/browser.md`、付録 A（`book/appendix/notebooks/` 4ページ）、marimo のノート75本（`src/marimo/`）、Astro のサイト（`site/`、公開しない）がある。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
+建築設備・熱流体・冷凍空調を軸にModelica/FMI/制御を日本語で学ぶ新規教材。36章、489枚HTML、演習、実装例（`src/<言語>/`）、15件カタログ、検証・移行スクリプトを保存。章の外に、掘り下げ資料3つ（ソルバー35ページ、最適化40ページ、熱流体・設備の物理39ページ。`book/deep-dive/`。3つ目の熱流体・設備の物理の演習16本（117問）、監査9回（確認済みの指摘191件）。その omc の結果は手元の1.28.0-dev.beta.2で、1.27.2では未実行）、入口 `book/start/browser.md`、付録 A（`book/appendix/notebooks/` 4ページ）、marimo のノート75本（`src/marimo/`）、Astro のサイト（`site/`、公開しない）がある。過去成果物復元ではなく、旧識別子 `6d6492d` は未確認・未使用。**要求全体は未完了**で、実設備対応を保証しない。
 
 - 現状: [README](README.md)（構成、始め方、CI、検証済みの範囲）、[STATUS](doc/reports/STATUS.md)（2026-11-08 再構築後の節が先頭）、[ファイル案内](FILES.md)。
-- 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字から、2026-12-17 の S169 までの進捗表）、設計判断は [doc/adr/](doc/adr/)（0001 構成、0002 外部ツール、0003 道具とCI、0004 preCICE と OpenFOAM、0005 ライセンス、0006 サブエージェントの既定、0007 MSL 4.1.0、0008 Astro のサイト、0009 ブラウザの入口、0010 Notebook の付録）。
+- 計画と進捗: [doc/plan/rebuild.md](doc/plan/rebuild.md)（S001〜S011 の成果と数字から、2026-12-26 の S246 までの進捗表）、設計判断は [doc/adr/](doc/adr/)（0001 構成、0002 外部ツール、0003 道具とCI、0004 preCICE と OpenFOAM、0005 ライセンス、0006 サブエージェントの既定、0007 MSL 4.1.0、0008 Astro のサイト、0009 ブラウザの入口、0010 Notebook の付録、0011 熱流体・設備の物理の掘り下げ資料、0012 CI の omc 1.27.2 の取得元）。
 - 実行結果: [validation](doc/reports/validation.md)（日付つきの報告は当時の記録）。作業ごとの記録は `log/work/`、セッションごとの文書は [doc/sessions/](doc/sessions/README.md)。
 
 ## 2. 採用構成・版
@@ -64,6 +64,7 @@ manifestは相対path/bytes/SHA256/UTC生成時刻/Git基準。handoff全体（s
 4. SSP実行器と次元換算/SSV単位、Buildings 以外の外部ライブラリ、BOPTEST/Spawn/HILを版固定で追試（Buildings v12.1.0 の SimpleHouse と Rumoca v0.10.4 の Decay は S025 で CI 実行済み）。
 5. 特許官庁原公報/IDE詳細年表/個別互換性の調査。FOSSEE具体教材は再取得成功したが、個別コードは未実行。共有チャット本文は取得不能。
 6. 監査 9 の PID の統合は S028 で済み（`extended.PID` に `out_max` を足し、`hvac_capstone` の内蔵の PID を消した。PID の電力量 46.63 → 46.57 kWh）。熱FMUの変数番号は S016 で解決。監査の残りは SVG 凡例の固定座標（小さな指摘）。
+7. 熱流体・設備の物理の資料（`book/deep-dive/hvac/`、39 ページ）の omc の記録 10 本（`data/hvac-*-omc/`）は、手元の 1.28.0-dev.beta.2 で作ったもので、教材と CI が固定する 1.27.2 では未実行。CI の omc のジョブには入れていない。CI の omc の版を上げるかは所有者の判断待ち（[ADR-0012](doc/adr/0012-omc-1-27-2-from-release-archive.md)）。
 
 配布ライセンスは Apache-2.0（所有者の決定、2026-11-08、[LICENSE](LICENSE)・[ADR-0005](doc/adr/0005-license-apache-2.md)）。OpenFOAM由来GPLとMermaid MIT等の第三者のものは元のライセンスのままTHIRD_PARTY_NOTICESに分離。認証情報、APIキー、SSH秘密鍵を保存しない。force push/公開設定変更/既存削除は禁止。
 

@@ -236,6 +236,23 @@ class BuiltSite(unittest.TestCase):
         self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('index.html').refs}, '目次から熱流体・設備の入口へ行けない')
         self.assertIn(f'{BASE}deep-dive/hvac/', {v for _, _, v in self.page('deep-dive/index.html').refs}, '掘り下げの README から入口へ行けない')
 
+    def test_hvac_deep_dive_all_39_pages_and_16_exercises_are_built_with_tables_figures_and_code(self):
+        # S246。計画の 39 ページがすべて書かれたので、数を決め打ちで守る（ページの追加・削除は入口と一緒に直す）。
+        # 表・図（img）・コードブロックの数は、Markdown と HTML で同じ（数式は本文の中のコードで、数式の組版は使わない）。
+        # 図の src が dist の中に実在することは、test_no_broken_internal_links_... の img の検査が見る
+        deep = ROOT / 'book/deep-dive/hvac'
+        found = sorted(deep.glob('l[123]-*.md'))
+        self.assertEqual(len(found), 39)
+        self.assertEqual(len(list((deep / 'exercises').glob('*.md'))), 16)
+        self.assertEqual(len(list((DIST / 'deep-dive/hvac').rglob('index.html'))), 1 + 39 + 16)
+        for stem in ('l1-1-psychrometrics', 'l2-7-flow-regularization', 'l3-9-chiller-cooling-tower'):
+            md = (deep / f'{stem}.md').read_text(encoding='utf-8')
+            tags = self.page(f'deep-dive/hvac/{stem}/index.html').tags
+            self.assertEqual(tags['table'], len(re.findall(r'(?m)^\| ?-{3,}', md)), f'{stem}: 表の数')
+            self.assertEqual(tags['img'], len(re.findall(r'!\[[^\]]*\]\([^)]+\)', md)), f'{stem}: 図の数')
+            self.assertEqual(tags['pre'], len(re.findall(r'(?m)^```', md)) // 2, f'{stem}: コードブロックの数')
+            self.assertGreaterEqual(tags['img'], 1, stem)
+
     def test_notebook_appendix_is_built_from_markdown_and_linked_from_the_toc(self):
         appx = ROOT / 'book/appendix/notebooks'
         names = sorted(p.stem for p in appx.glob('*.md'))

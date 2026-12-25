@@ -3,6 +3,7 @@
 - 起点: 2026-11-19、S047、基準 `main` e3d7e9e
 - 対象: `book/chapters/` の 36 章と `book/exercises/` の 36 本。用語集 `book/glossary.md`、`book/references.md` は統合役が最後に触る
 - この文書は**本編の計画の正本**。全体の進捗は [rebuild.md](rebuild.md)。波が終わるごとに、この文書の「7. 順序」の表を更新する
+- 本編（36 章）の外: 掘り下げ資料の 3 つ目 `book/deep-dive/hvac/`（39 ページ）は S215〜S243 で書き上がり、監査を通った（章は増えず、この計画の 36 章と字数の上限は変えていない。進捗は [rebuild.md](rebuild.md)、決定は [ADR-0011](../adr/0011-hvac-deep-dive-series.md)）
 - 数字は実物を数えたもの。数え方は 2 節の末尾のコマンド（[inventory.py](../sessions/S047-book-plan/inventory.py)）。推測は【推測】、確かめていないものは【未確認】と書く
 
 ## 1. 目的と読み手
