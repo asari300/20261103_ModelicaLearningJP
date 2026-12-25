@@ -110,7 +110,7 @@ def tcon_rise():
                 rises = True
             prev = c
         rows.append((g(f, 3), rises, g(t_min, 5), g(best), g(PL.eir_point(26.67, 8.89, f * M0)['COP'])))
-    for f in (0.64, 0.65, 0.66, 0.10, 0.09):
+    for f in (0.64, 0.66, 0.09):
         rises = any(PL.eir_point(12.78 + (i + 1) * 13.89 / 1400, 8.89, f * M0)['COP'] > PL.eir_point(12.78 + i * 13.89 / 1400, 8.89, f * M0)['COP'] + 1e-12 for i in range(1400))
         rows.append((g(f, 3), rises, '', '', ''))
     return rows
