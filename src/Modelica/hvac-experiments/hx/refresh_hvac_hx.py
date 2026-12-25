@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / 'data/hvac-hx-omc'
-MODEL = Path(__file__).resolve().parent / 'HxPartLoad.mo.txt'
+MODEL = Path(__file__).resolve().parent / 'HxPartLoad.mo'
 CASES = ('a_dep', 'a_const', 'b_dep', 'b_const')
 FIELDS = ('Q_w', 'eps', 'UA', 'm_w')
 STEP, STOP = 50, 900
@@ -88,7 +88,7 @@ def main():
     (OUT / 'omc_messages.txt').write_text('\n'.join(messages) + '\n', encoding='utf-8')
     prov = {
         'date': datetime.date.today().isoformat(), 'omc': version, 'buildings': versions[0] if versions else 'see log',
-        'modelica': versions[1] if len(versions) > 1 else 'see log', 'model': 'src/Modelica/hvac-experiments/hx/HxPartLoad.mo.txt (HxPartLoad.Hx)',
+        'modelica': versions[1] if len(versions) > 1 else 'see log', 'model': 'src/Modelica/hvac-experiments/hx/HxPartLoad.mo (HxPartLoad.Hx)',
         'command': '.venv/bin/python src/Modelica/hvac-experiments/hx/refresh_hvac_hx.py',
         'settings': f'stopTime={STOP}, numberOfIntervals={STOP // STEP}, tolerance=1e-6, default solver, one omc process',
         'rows': len(rows), 'not_run_in': 'omc 1.27.2 (the CI version)', 'where': 'local machine, not CI'}

@@ -34,8 +34,9 @@ class Counts(unittest.TestCase):
             self.assertEqual(SUMMARY['by_top'][name], 0)
 
     def test_only_package_mo_names_msl_classes(self):
+        # 掘り下げ資料 hvac の実験のモデル（S216〜S218）は MSL・Buildings を引く。07 章が数えるのは教材のパッケージ package.mo で、実験は範囲の外（07 章の「範囲」の行）
         for path in sorted((ROOT / 'src/Modelica').rglob('*.mo')):
-            if path.name != 'package.mo':
+            if path.name != 'package.mo' and 'hvac-experiments' not in path.parts:
                 self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
 
     def test_the_requested_version_is_4_1_0_everywhere(self):

@@ -127,7 +127,7 @@ Z は `C_min/C_max`（Buildings の記号）です。`UA` の一致は Python �
 
 ## 数値例（この教材で実行したもの）
 
-Python の数値は標準ライブラリだけの Python 3.14.7（手元）の出力です。コードは [`hx.py`](../../../src/Python/hvac/hx.py)、記録は [`data/hvac-hx/`](../../../data/hvac-hx/l22_part_load.csv) です。omc の記録は [`data/hvac-hx-omc/`](../../../data/hvac-hx-omc/part_load.csv)、モデルは [`HxPartLoad.mo.txt`](../../../src/Modelica/hvac-experiments/hx/HxPartLoad.mo.txt) で、手元の 1.28.0-dev.beta.2（1.27.2 では未実行）です。
+Python の数値は標準ライブラリだけの Python 3.14.7（手元）の出力です。コードは [`hx.py`](../../../src/Python/hvac/hx.py)、記録は [`data/hvac-hx/`](../../../data/hvac-hx/l22_part_load.csv) です。omc の記録は [`data/hvac-hx-omc/`](../../../data/hvac-hx-omc/part_load.csv)、モデルは [`HxPartLoad.mo`](../../../src/Modelica/hvac-experiments/hx/HxPartLoad.mo) で、手元の 1.28.0-dev.beta.2（1.27.2 では未実行）です。
 
 ```bash
 .venv/bin/python src/Modelica/hvac-experiments/hx/refresh_hvac_hx.py

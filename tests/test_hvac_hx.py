@@ -348,5 +348,17 @@ class Exercises(unittest.TestCase):
             self.assertTrue((EXERCISES.parent / target).resolve().is_file(), target)
 
 
+class Chapter07Watch(unittest.TestCase):
+    def test_the_msl_watch_of_chapter_7_is_still_alive_outside_hvac_experiments(self):
+        watch = (ROOT / 'tests/test_ch07_msl_usage.py').read_text(encoding='utf-8')
+        self.assertIn('def test_only_package_mo_names_msl_classes', watch)
+        self.assertIn("'hvac-experiments' not in path.parts", watch)
+        outside = [p for p in (ROOT / 'src/Modelica').rglob('*.mo') if p.name != 'package.mo' and 'hvac-experiments' not in p.parts]
+        self.assertTrue(outside)
+        for path in outside:
+            self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
+        self.assertIn('Modelica.', (ROOT / 'src/Modelica/hvac-experiments/hx/HxPartLoad.mo').read_text(encoding='utf-8'))
+
+
 if __name__ == '__main__':
     unittest.main()
