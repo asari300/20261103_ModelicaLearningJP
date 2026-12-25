@@ -1,6 +1,6 @@
 {
-  "git_base": "ab7a36c943837a36faf9fdeb6abbe6942456c2d8",
-  "created_utc": "2026-12-25T13:39:37.136360+00:00",
+  "git_base": "989bf7c05e9fe80592fffe382aabc3d1201bb167",
+  "created_utc": "2026-12-25T13:41:45.027079+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -629,8 +629,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-11-stratified-storage.md",
-      "size": 14116,
-      "sha256": "768de7b303373eea48b227b37c6cbe4bdb1c61e46b09b1ed59a642accaccfd57"
+      "size": 14122,
+      "sha256": "7fc104f063d8b761404350f772fb4181e7caf0c73addda9757d1bcc0bfe4bdaf"
     },
     {
       "path": "book/deep-dive/hvac/l2-12-wall-finite-difference.md",
@@ -12144,8 +12144,8 @@
     },
     {
       "path": "log/work/2026-12-25-s236-hvac-sixth-pages-audit.md",
-      "size": 6809,
-      "sha256": "bab031c34c002cd702522a9598456e26e61a48337979f6bd3e4cfb5c7f99ea45"
+      "size": 7908,
+      "sha256": "409de2fc9b311cea47b43a13d0f8592d7d948db7ee7f8383ba100f1984509251"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -14924,8 +14924,8 @@
     },
     {
       "path": "tests/test_hvac_bodies_h6.py",
-      "size": 17280,
-      "sha256": "8361b788d948c5829e85337aac62f7bd10be0ad23919c9bf8ff08d5248c21e9d"
+      "size": 17404,
+      "sha256": "8544427a60659294ad0e26a2ca5a683c1e4117837da7e5578320c262e8057a47"
     },
     {
       "path": "tests/test_hvac_comfort.py",
