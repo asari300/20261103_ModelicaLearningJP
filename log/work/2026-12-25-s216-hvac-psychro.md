@@ -24,7 +24,7 @@ S215 の骨格の持ち分 (a) psychro（湿り空気）の 4 ページ（L1-1�
 
 ## やったこと
 
-- 実験 `src/Python/hvac/psychro.py`（標準ライブラリだけ）、図と記録の生成 `src/Python/figures/fig_hvac_psychro.py`（4 図、14 の CSV と README、`CLAIMS`）、omc の入力（モデルの文字列 `PROBE`）と実行の手順 `src/Modelica/hvac-experiments/psychro/refresh_psychro_omc.py`、記録 `data/hvac-psychro/`・`data/hvac-psychro-omc/`。
+- 実験 `src/Python/hvac/psychro.py`（標準ライブラリだけ）、図と記録の生成 `src/Python/figures/fig_hvac_psychro.py`（4 図、14 の CSV と README、`CLAIMS`）、omc の入力 `src/Modelica/hvac-experiments/psychro/PsychroProbe.mo` と実行の手順 `refresh_psychro_omc.py`、記録 `data/hvac-psychro/`・`data/hvac-psychro-omc/`。
 - ページ 4 枚（`book/deep-dive/hvac/l1-1-psychrometrics.md`・`l1-2-air-processes.md`・`l2-1-moist-air-formulas.md`・`l3-1-moistair-media.md`）と演習 `exercises/psychro.md`。入口の 4 行を「あり」に、「知りたいことから降りる」の 2 行をリンクに、「動かして学ぶ・確かめる問い」に表を足した。
 - 出典 [937]〜[941]（`book/references.md`、`doc/research/sources-book.json`）、用語集の 5 項、`coverage.csv` の L18・P01・P02。
 - 試験 `tests/test_hvac_psychro.py`（23 件）、`tests/test_hvac_psychro_exercises.py`（5 件）、`tests/validation_groups.json` に 2 行。
@@ -32,7 +32,7 @@ S215 の骨格の持ち分 (a) psychro（湿り空気）の 4 ページ（L1-1�
 
 ## 検証
 
-- 地の文の字数（`prose_chars`）: L1-1 2758、L1-2 3051、L2-1 2734、L3-1 3800（範囲 2500〜4000、試験が落とす外側は 2000〜4500）。図は 4 枚、いずれも 40 KB 以下（5984〜8522 バイト）。
+- 地の文の字数（`prose_chars`）: L1-1 2758、L1-2 3051、L2-1 2734、L3-1 3661（範囲 2500〜4000、試験が落とす外側は 2000〜4500）。図は 4 枚、いずれも 40 KB 以下（5984〜8522 バイト）。
 - 試験（手元、実行した）: `test_hvac_psychro` 23 件、`test_hvac_psychro_exercises` 5 件、`test_deep_dive_shape`、`test_curriculum_gaps`、`test_entry_docs_counts`、`test_references_status` を合わせて 75 件 OK。
 - 演習: 12 問、解答の数字は試験が計算し直す。解答に書かれた有効な数字（小数点・指数を含むか 10 以上の整数。問題文で与えた数を除く）はすべて一致（照合した数字の個数は試験が 40 超を要求）。
 - `build_figures.py --check`: 47 モジュール・510 ファイル・差 0・エラー 0。`validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK（S216 を含む）、リンク 文書 872 件・相対リンク 1994 件・切れ 0 件。

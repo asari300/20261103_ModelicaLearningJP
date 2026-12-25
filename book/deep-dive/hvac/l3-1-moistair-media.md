@@ -27,7 +27,7 @@
 
 ## 小さな自作モデルで実行する
 
-温度を `time` で掃引する小さなモデルで、関数を呼びました。モデルは 5 つあります（温度の掃引、相対湿度の掃引、圧力の掃引、`BaseProperties` の 1 点、`X` の取り違えの実験）。文字列として [`refresh_psychro_omc.py`](../../../src/Modelica/hvac-experiments/psychro/refresh_psychro_omc.py) の `PROBE` に入れてあり、実行のときに一時フォルダへ `PsychroProbe.mo` として書き出します（`src/Modelica/` の `.mo` に MSL のクラス名を書けるのは `package.mo` だけ、という試験があるためです）。抜粋です。
+温度を `time` で掃引する小さなモデルで、関数を呼びました。モデルは [`PsychroProbe.mo`](../../../src/Modelica/hvac-experiments/psychro/PsychroProbe.mo) に 5 つあります（温度の掃引、相対湿度の掃引、圧力の掃引、`BaseProperties` の 1 点、`X` の取り違えの実験）。抜粋です。
 
 ```modelica
 model SweepT
