@@ -43,7 +43,7 @@ S215 が固定した持ち分 (c) pumpfan の 3 ページ L1-4（ポンプ・フ
 - 差分（main...HEAD）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払い・支出上限・payment・spending limit・billing の語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ（10 件）。`git status --porcelain --ignored` の無視に、自分の記録・データは無い（`__pycache__` と `.venv` など）。
 - yomiyasu（3.4.1）: 4 文書に各 1 回、run `20261225T011202Z-5215e007` ほか、verify 合致。読点 19 か所だけ直した。「版」を「バージョン」に替えていない。
 - 実行した範囲: Python（標準ライブラリ）と、手元の omc 1.28.0-dev.beta.2。**1.27.2 では未実行**。実機・実 CFD は無し。
-- CI: 【親が記入】
+- CI: S218 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
