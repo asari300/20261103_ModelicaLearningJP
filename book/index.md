@@ -12,11 +12,11 @@
 
 - [ソルバーの掘り下げ資料](deep-dive/solvers/index.md)（35 ページ。05 章の続きを、必要なページだけ降りて読む）
 - [最適化・スイープ・同定の掘り下げ資料](deep-dive/optimization/index.md)（40 ページ。28・33・36 章の続きを、調べる・合わせる・決めるの順に、必要なページだけ降りて読む）
-- [熱流体・設備の物理の掘り下げ資料](deep-dive/hvac/index.md)（計画 39 ページ。09・10・15・36 章が簡略化している所の中身を、書いたページから降りて読む。準備中のページはリンクなし）
+- [熱流体・設備の物理の掘り下げ資料](deep-dive/hvac/index.md)（39 ページ。09・10・15・36 章が簡略化している所の中身を、必要なページから降りて読む。39 ページはすべて書き、書き手と別のワーカーが、失敗する試験か再計算で再現してから直す監査を 9 回行いました。omc の結果は手元の 1.28.0-dev.beta.2 で、教材と CI の 1.27.2 では未実行です）
 - ソフトを入れる前に: [インストール無しで最初のモデルを動かす](start/browser.md)（ブラウザで RC を動かす入口）
 - [付録 A Notebook で学ぶ](appendix/notebooks/index.md)（4 ページ。OMNotebook・Jupyter（Julia）・marimo を比べ、同じ RC を動かして記録と照合する）
 
-ソルバーの掘り下げ資料には、読んだあとに手を動かして確かめる問い（解答つき）があります: [L1](deep-dive/solvers/exercises/l1.md)・[L2](deep-dive/solvers/exercises/l2.md)・[L3](deep-dive/solvers/exercises/l3.md)。 最適化・スイープ・同定の資料にも同じ形の問いがあります: [L1](deep-dive/optimization/exercises/l1.md)・[L2](deep-dive/optimization/exercises/l2.md)・[L3](deep-dive/optimization/exercises/l3.md)。
+ソルバーの掘り下げ資料には、読んだあとに手を動かして確かめる問い（解答つき）があります: [L1](deep-dive/solvers/exercises/l1.md)・[L2](deep-dive/solvers/exercises/l2.md)・[L3](deep-dive/solvers/exercises/l3.md)。 最適化・スイープ・同定の資料にも同じ形の問いがあります: [L1](deep-dive/optimization/exercises/l1.md)・[L2](deep-dive/optimization/exercises/l2.md)・[L3](deep-dive/optimization/exercises/l3.md)。熱流体・設備の物理の資料の問いは [入口](deep-dive/hvac/index.md)の「確かめる問い」の表から 16 本（117 問）に降ります。
 
 ## 道筋のどこで章の外へ降りるか
 

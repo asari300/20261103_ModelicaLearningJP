@@ -96,7 +96,7 @@ def _(dd, mo):
     | --- | --- | --- |
     {_rows}
 
-    誤差はすべて負（熱量を小さく見積もる）で、N を 2 倍にすると約半分になる（1 次に近づく）。
+    誤差はすべて負（熱量を小さく見積もる）で、N を 2 倍にすると誤差は 0.5〜0.6 倍で、N が大きいほど 0.5 倍に近づく（1 次に近づく）。
     """)
     return
 
@@ -125,7 +125,7 @@ def _(dd, mo):
     m_cold = mo.ui.slider(0.1, 1.0, step=0.1, value=0.4, label="低温側の流量 kg/s", show_value=True, full_width=True)
     fixed = mo.ui.checkbox(value=False, label="高温側を一定の温度にする（Cr = 0）")
     mo.vstack([
-        mo.md("## 対話 1: 設計式（L1-3）\n\n入口は高温側 80 ℃・低温側 20 ℃。UA を大きくすると、対数平均を作る両端の温度差が 0 以下になる（丸めで）。そのとき対数平均は出ない。"),
+        mo.md("## 対話 1: 設計式（L1-3）\n\n入口は高温側 80 ℃・低温側 20 ℃。UA を大きくすると、対数平均を作る両端の温度差が 0 以下になる（丸めで）。そのとき対数平均は出ない。出る場合も、UA が 10000 W/K 以上だと端の差が小さく、UA × 対数平均が丸めで Q から最大で 0.04 %（10000 W/K）〜1.6 %（40000 W/K）ずれる。"),
         flow,
         ua,
         m_hot,
@@ -151,7 +151,7 @@ def _(dd, fixed, flow, m_cold, m_hot, mo, ua):
         f"| 両端の温度差 | {_r['d1']:.2f} K・{_r['d2']:.2f} K |",
         f"| 対数平均温度差 | {_lm} |",
         f"| 算術平均温度差 | {_r['amtd']:.2f} K |",
-        f"| UA × 対数平均（Q と一致するはず） | {_via} |",
+        f"| UA × 対数平均（Q と一致するはず。UA が大きいと丸めでずれる） | {_via} |",
     ]))
     return
 
@@ -173,7 +173,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(cr, dd, flow_e, mo, ntu):
     mo.vstack([
-        mo.md(f"ε = {dd.hx.eps(flow_e.value, ntu.value, cr.value):.4f}。NTU を限りなく大きくしたときの有効度は {dd.eps_limit(flow_e.value, cr.value):.4f}。Cr が 0 のとき（相変化など）は 1 - exp(-NTU) = {dd.hx.eps_single_stream(ntu.value):.4f}。"),
+        mo.md(f"ε = {dd.hx.eps(flow_e.value, ntu.value, cr.value):.4f}。NTU = 1000 のときの有効度は {dd.eps_limit(flow_e.value, cr.value):.4f}（Cr = 1 の向流だけは、NTU を大きくしても 1 に近づくのが遅く、1000 でも 1 に届かない）。Cr が 0 のとき（相変化など）は 1 - exp(-NTU) = {dd.hx.eps_single_stream(ntu.value):.4f}。"),
         mo.Html(dd.eps_chart(flow_e.value, (0.0, 0.5, 1.0), ntu.value, cr.value)),
     ])
     return
@@ -183,7 +183,7 @@ def _(cr, dd, flow_e, mo, ntu):
 def _(dd, mo):
     air = mo.ui.dropdown(options={f"{dd.fhx.AIR[k]:g} kg/s": k for k in dd.fhx.AIR}, value="0.8 kg/s", label="空気の流量（定格）")
     frac = mo.ui.slider(0.1, 1.0, step=0.05, value=0.5, label="水側の流量 ÷ 定格", show_value=True, full_width=True)
-    r_nom = mo.ui.dropdown(options={f"{r:.3g}": r for r in dd.R_OPTIONS}, value="0.667", label="空気側 ÷ 水側の抵抗の比 R（定格）")
+    r_nom = mo.ui.dropdown(options={f"{r:.3g}": r for r in dd.R_OPTIONS}, value="0.667", label="空気側 ÷ 水側の熱伝達（hA）の比 R（定格）")
     mo.vstack([
         mo.md("## 対話 3: 部分負荷（L2-2）\n\n定格は水 353.15 K、空気 283.15 K、水 0.25 kg/s、有効度 0.6。R が大きいほど、水側の抵抗が全体の中で占める割合が大きい。"),
         air,
