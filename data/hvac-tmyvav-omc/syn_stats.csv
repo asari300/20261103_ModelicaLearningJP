@@ -1,0 +1,22 @@
+key,value,unit,n
+reader_vs_truth_rms,1.79692424,W/m2,52555
+reader_vs_truth_max,10.6810181,W/m2,52555
+akiNo_vs_truth_rms,36.7777909,W/m2,52555
+akiNo_vs_truth_max,109.191561,W/m2,52555
+linSh_vs_truth_rms,5.08925526,W/m2,52555
+linSh_vs_truth_max,32.1215639,W/m2,52555
+linNo_vs_truth_rms,36.6548288,W/m2,52555
+linNo_vs_truth_max,109.443824,W/m2,52555
+py_lin_T,1.42108547e-14,W/m2 or K,52561
+py_lin_G,1.13686838e-13,W/m2 or K,52561
+py_reader_vs_max0,0,W/m2 or K,52561
+py_T_vs_akiNo,9.05941988e-14,W/m2 or K,52561
+py_alt_py,3.69482223e-13,rad,52561
+py_dec_py,1.66533454e-16,rad,52561
+py_solTim_py,5.58793545e-09,s,52561
+ref_alt_bld_max_deg,0.927219266,deg,52561
+ref_alt_ref_dec_max_deg,0.307692559,deg,52561
+ref_alt_ref_eot_max_deg,0.924094647,deg,52561
+ref_alt_both_max_deg,3.11694359e-11,deg,52561
+akiSh_negative_points,221,count,52555
+akiSh_minimum,-2.33924051,W/m2,52555

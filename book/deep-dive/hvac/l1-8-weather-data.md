@@ -104,7 +104,7 @@ EPW の日射は直前の 1 時間の平均です。これを正時の瞬時値�
 
 - 太陽位置と面の日射: [L1-7 日射と太陽位置](l1-7-solar-position.md)
 - 窓から入る熱量: [L2-14 窓の日射取得](l2-14-window-solar-gain.md)
-- ReaderTMY3 で気象ファイルを Modelica に読み込む: L3-6（準備中）
+- ReaderTMY3 で気象ファイルを Modelica に読み込む: [L3-6 気象ファイルの読み込み](l3-6-weather-reader.md)
 
 ## 出典
 

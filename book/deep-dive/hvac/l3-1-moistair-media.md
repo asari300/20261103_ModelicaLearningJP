@@ -113,7 +113,7 @@ omc を呼ぶのは 1 本目だけです。記録は [`data/hvac-psychro-omc/`](
 ## もっと深く
 
 - 前のページ: [L2-1 湿り空気の物性式](l2-1-moist-air-formulas.md)（式の差と、圧力の影響）
-- 空調機・VAV の組立（`Medium` を流体モデルへ差す）: 準備中（L3-7）
+- 空調機・VAV の組立（`Medium` を流体モデルへ差す）: [L3-7 空調機と VAV の組立](l3-7-ahu-vav-assembly.md)
 - 冷媒の物性（R134a）: [L3-4 冷媒の物性と R134a](l3-4-r134a-media.md)
 
 ## 出典

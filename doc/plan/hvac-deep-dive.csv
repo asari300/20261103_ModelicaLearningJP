@@ -31,8 +31,8 @@ L3-2,ポンプ・ファンのモデル,MSL の Fluid.Machines と Buildings の 
 L3-3,配管網と圧力の基準,MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方,A04,L2-4,omc,network,l3-3-network-pressure.md
 L3-4,冷媒の物性と R134a,MSL の R134a の使い方と、サイクルの計算,A06,L1-5,omc,refcycle,l3-4-r134a-media.md
 L3-5,蓄熱槽のライブラリ部品,Buildings と AixLib の蓄熱槽の部品の読み方,A08,L2-11,omc,storage,l3-5-storage-components.md
-L3-6,気象ファイルの読み込み,ReaderTMY3 で気象ファイルを入力にする,A12,L1-8,omc,,
-L3-7,空調機と VAV の組立,空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる,A15,L1-2・L2-2・L1-4,読むだけ,,
+L3-6,気象ファイルの読み込み,ReaderTMY3 で気象ファイルを入力にする,A12,L1-8,omc,tmyvav,l3-6-weather-reader.md
+L3-7,空調機と VAV の組立,空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる,A15,L1-2・L2-2・L1-4,Python・omc,tmyvav,l3-7-ahu-vav-assembly.md
 L3-8,熱源プラントの組立,冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる,A15,L2-4・L3-7,読むだけ,,
 L3-9,チラーと冷却塔,チラーと冷却塔の部品の読み方,A16,L2-2・L2-8,omc,,
 L3-10,地中熱と太陽熱,地中熱交換器と太陽熱集熱器の部品の読み方,A16,L2-2,omc,renewables,l3-10-ground-solar-thermal.md
