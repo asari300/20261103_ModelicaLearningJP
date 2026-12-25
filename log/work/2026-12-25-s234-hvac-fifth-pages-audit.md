@@ -36,12 +36,12 @@ S228・S231 が書いた hvac の第 5 バッチ 4 ページ（L1-9・L2-17・L2
 - 実行した（手元 Python）: `test_hvac_loads`・`test_hvac_comfort`・`test_deep_dive_shape`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_omc_version_drift` は OK（main の S230・S232 を取り込んだあとでも `test_hvac_bodies_h5`・`test_deep_dive_shape`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_omc_version_drift` の 97 件 OK）。
 - 実行した（手元、e-Gov の応答）: 法令の言い換え 8 文を一字一句で照合（`law_check.csv`）。法は `427AC0000000053_20260731_508AC0000000075`、省令は `428M60000C00001_20260401_506M60000C00002`。
 - 出典: [1051]〜[1056]・[1075]〜[1085] を `curl -sL` で 1 URL 1 回取得して確かめた。[1077] は HTTP 403 で未取得（回避していない）。[989]・[1017] は対象外で再取得していない。
-- core の全群（`validate_all.py`、main 3348644 を取り込んだ最終版で 1 回）: CORE_RESULT
-- `check_docs.py`: 文書 950 件・相対リンク 2075 件・切れ 0 件、全デッキ OK（最後の再実行は DOCS_RESULT）。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 58 モジュール・658 ファイル・差 0・エラー 0。`build_slides.py`・`build_catalog.py build`: 差 0。
-- サイト（`site:check`）: SITE_RESULT
+- core の全群（`validate_all.py`、main 3348644 を取り込んだ最終版で 1 回）: 2246 件、PASS 2246・FAIL 0・SKIP 0（1077 秒）。1 回目の実行は 2246 件で 1 件失敗（S227 の `tests/test_hvac_bodies_h3.py` が L1-8 の旧い文言「有償かどうかは【未確認】」を固定していた。新しい文言に直した。有料のデータという主張が無いことの検査はそのまま）
+- `check_docs.py`: 文書 950 件・相対リンク 2075 件・切れ 0 件、全デッキ OK（最後の再実行は 最終版で OK）。`validate_repository.py`: 0 件のエラー。`build_figures.py --check`: 58 モジュール・658 ファイル・差 0・エラー 0。`build_slides.py`・`build_catalog.py build`: 差 0。
+- サイト（`site:check`）: `npm ci` と `npm run build`（211 ページ）のあと `tests/test_site_build.py` 16 件 OK
 - CI の run ID: 【親が記入】
 - セッション記録の `--check`: 親が記入
-- ステージした差分の漏洩検査: LEAK_RESULT
+- ステージした差分の漏洩検査: 追加行について、ログイン名・メール・トークン・`/home/`・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ（マニフェストを作り直した後の最終の差分でも再確認する）
 
 ## 残したこと
 

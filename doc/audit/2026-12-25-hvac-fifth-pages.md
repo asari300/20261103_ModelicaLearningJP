@@ -116,6 +116,7 @@
 ## 波及して直したもの
 
 - `src/Python/figures/fig_hvac_loads.py`（走査の範囲 -180 → -165。出力の CSV・図は変わらず、`build_figures.py --check` は差 0）、`tests/test_hvac_loads.py`（49 / 1440、演習 L2-17-3 の答の数字 54.6・0.50・0.83 の計算）。
+- `tests/test_hvac_bodies_h3.py`（S227 の試験の 161 行。L1-8 の旧い文言「有償かどうかは【未確認】」を固定していたので、新しい文言「拡張アメダス全体の価格は【未確認】」に直した。「有料のデータなので」が無いことの検査は同じ。core の最初の全件実行で見つかった）。
 - `book/glossary.md`（#19）、`data/curriculum-gaps-2026-12/coverage.csv`（#20。状態は変えない）、`book/references.md` と `doc/research/sources-book.json`（#21・#22。1051〜1055 の URL と確認の 1 件、1080 の確認の 1 件）。
 - S228 の記録（`doc/sessions/S228-hvac-loads/`、`doc/sessions/README.md` の S228 の行）は、当時の記録として「1500 通り・63」のまま残した。
 
