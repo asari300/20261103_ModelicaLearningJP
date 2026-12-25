@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / 'data/hvac-pumpfan-omc'
-MO = ROOT / 'src/Modelica/hvac-experiments/pumpfan/PumpFanExperiments.mo'
+MO = ROOT / 'src/Modelica/hvac-experiments/pumpfan/PumpFanExperiments/package.mo'
 MSL, BUILDINGS = '4.1.0', '12.1.2'
 SPEEDS = (1200, 1080, 960, 840, 720, 600)
 HEIGHTS = (0, 5)
@@ -144,7 +144,7 @@ def main():
         'omc': omc_version, 'msl': MSL, 'buildings': BUILDINGS, 'date': datetime.date.today().isoformat(),
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin)',
         'command': 'python3 src/Modelica/hvac-experiments/pumpfan/refresh_hvac_pumpfan.py',
-        'models': {'pump_pipe': 'PumpFanExperiments.PumpPipe, PumpPipePar (src/Modelica/hvac-experiments/pumpfan/PumpFanExperiments.mo)',
+        'models': {'pump_pipe': 'PumpFanExperiments.PumpPipe, PumpPipePar (src/Modelica/hvac-experiments/pumpfan/PumpFanExperiments/package.mo)',
                    'pumping_system': 'Modelica.Fluid.Examples.PumpingSystem, stopTime 2000, every 7th sample with V_flow > 1e-3 m3/s',
                    'pumps_parallel': 'Buildings.Fluid.Movers.Examples.PumpsParallel, stopTime 300, rows at t = 100 s and t = 300 s'},
         'pumping_system_samples': total,
