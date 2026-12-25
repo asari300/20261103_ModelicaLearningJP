@@ -1,0 +1,25 @@
+{
+  "session": "S219",
+  "date": "2026-12-25",
+  "what": "Recomputed values that pin the audit findings of the first nine hvac deep-dive pages (book/deep-dive/hvac/).",
+  "how": "python3 tests/test_hvac_bodies_h1.py --write (standard library and src/Python/hvac/ only; no omc, no network)",
+  "inputs": {
+    "msl_coefficients": "Modelica 4.1.0+maint.om (local copy), Media/IdealGases/Common/SingleGasesData.mo (Air, H2O low-temperature sets) and Media/Air/MoistAir.mo (h_off values)",
+    "buildings": "Buildings 12.1.2 (local copy), Fluid/HeatExchangers/BaseClasses/epsilon_ntuZ.mo and Buildings/Utilities/Math/Functions/regStep.mo",
+    "omc_records_read": "data/hvac-pumpfan-omc/pump_pipe.csv (written by omc 1.28.0-dev.beta.2; not run with 1.27.2)"
+  },
+  "files": {
+    "altitude.csv": "x at 26 C, 50 % for standard-atmosphere pressures: increase over the sea-level value, and how much too small the sea-level-pressure value is",
+    "sonntag_ice.csv": "Sonntag formula against the ice formula and against the (extended) liquid formula, -5 to -45 C",
+    "coil_phi.csv": "outlet relative humidity of the straight-line coil model (beta 0.9) for inlet 32 C at 60 % and 80 %, ADP 10, 14, 18 C",
+    "condensate.csv": "enthalpy carried away by the condensate for ADP 10 C, at the outlet air temperature and at the ADP",
+    "spray_water.csv": "adiabatic spray outlet temperature for spray water at the wet-bulb temperature and at 20 C",
+    "fixed_point.csv": "fixed-point iteration Q <- UA LMTD(Q) of L1-3 for UA 500 to 2500 W/K (limit 5000 steps)",
+    "part_load_eps.csv": "effectiveness of the L2-2 coil case a against the water-flow fraction",
+    "buildings_smoothmin.csv": "Buildings epsilon_ntuZ cap on Z at 75 % water flow: a and the relative effectiveness difference",
+    "msl_enthalpy_terms.csv": "MSL dry-air cp, dry-air term, vapour term and total enthalpy difference rebuilt from the coefficients",
+    "msl_cp1004_3.csv": "MSL minus Python enthalpy when the Python dry-air cp is 1004.3 instead of 1006",
+    "friction_027.csv": "omc pipe loss against Python Colebrook (Delta/3.7) and against Colebrook with 0.27 Delta"
+  },
+  "classification": "recomputation in Python (executed locally); omc was not called by the test"
+}
