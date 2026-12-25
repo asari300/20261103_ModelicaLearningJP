@@ -1,6 +1,6 @@
 {
-  "git_base": "3a682f744ca8dcacfb49a888e38088ffc1d96756",
-  "created_utc": "2026-12-25T16:59:44.410518+00:00",
+  "git_base": "c2202af652e5df493927580bd02a253071481fbc",
+  "created_utc": "2026-12-25T17:02:45.428884+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -12979,8 +12979,8 @@
     },
     {
       "path": "log/work/2026-12-26-s241-marimo-hvac-deep-dive.md",
-      "size": 6126,
-      "sha256": "f442d3ba515acab592b5bdb28cc0a1d7bf6bfdcf24b9776a104e0d33b64785f9"
+      "size": 7415,
+      "sha256": "df76ca8dc7e981cd18f7657142968f37d2d58997679b6f702738e86e3c45e7a6"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -15419,13 +15419,13 @@
     },
     {
       "path": "src/marimo/dd_hvac_solar.py",
-      "size": 11108,
-      "sha256": "6064617ee0c1c0334d782a1746cec803bad31c12e88d820e5f48fceaff15dcc3"
+      "size": 11187,
+      "sha256": "aee39f4a056aceab6247bb4410e0724c56182262fb4e2cae7ed994b1a7d990b3"
     },
     {
       "path": "src/marimo/dd_hvac_vent.py",
-      "size": 10408,
-      "sha256": "74e490cc55a62c2fe405c2bc02f04d4445729da0993b1f74ed7ac8afe4f8238b"
+      "size": 10535,
+      "sha256": "849396b86699ed2518aa9958965a1863dda5ca8b4aa61990e6cda7a75153e492"
     },
     {
       "path": "src/marimo/dd_optimization_constrained.py",
