@@ -121,7 +121,11 @@ def _():
     r30 = next(r for r in csv_rows('hvac-psychro/h_attribution.csv') if r['t_degc'] == '30')
     x = P.x_from_phi(303.15, 0.5)
     h2 = 1004.3 * 30 + x * (2501000 + 1860 * 30)
-    return [float(r30['difference']), float(r30['h_omc_j_per_kg_da']) - h2, float(r30['steam_part']), 7.6]
+    # S219: 解答の 32.2（50 ℃で定数 1004.3 に替えても残る差）と MSL の比熱 1003.7・1006.1 は、係数から再計算した値（test_hvac_bodies_h1）。
+    import test_hvac_bodies_h1 as B
+    cps = {t: cp for t, cp, *_ in B.msl_terms()}
+    return [float(r30['difference']), float(r30['h_omc_j_per_kg_da']) - h2, float(r30['steam_part']), 7.6,
+            dict(B.msl_with_cp(1004.3))[50], cps[0], cps[50]]
 
 
 NUM = re.compile(r'(?<![\w.^/])[-−]?\d+(?:\.\d+)?(?:e[+-]?\d+)?(?![\w])')
