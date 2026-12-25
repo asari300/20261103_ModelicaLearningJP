@@ -1,0 +1,14 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0 (getVersion(Modelica) in every run; see omc_libs.txt)",
+  "buildings": "12.1.2",
+  "date": "2026-12-25",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin) and Buildings v12.1.0 (the version CI pins)",
+  "commands": [
+    "python3 data/hvac-bodies-audit-2026-12-h6/run_h6_omc.py",
+    "python3 data/hvac-bodies-audit-2026-12-h6/build_h6_records.py"
+  ],
+  "models": "H6Ctl.mo (the inverse annotation controls, the mixing floor with the sink at 60 degC, the heater far from its nominal flow with m_flow_nominal 0.01 / 100 / 1e5) on top of NominalExperiments.mo and StorageExperiments.mo",
+  "what": "controls for the S236 audit of L2-11, L3-5, L2-6, L2-7: which Modelica the storage runs loaded, whether omc uses an inverse annotation, the alias warning by model, the dTMax check at three nominal flows, the floor of the stream mixing, the 20-layer discharge at tighter tolerances; build_h6_records.py is Python only (ablation by leave-one-out, inversion, slow flow, Newton start positions, flow-to-pressure excess for both forms)",
+  "note": "omc_controls.csv / omc_libs.txt / storage_tolerance.csv come from the omc run; the other CSV files are recomputed by tests/test_hvac_bodies_h6.py"
+}

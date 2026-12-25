@@ -4,7 +4,7 @@
 - 前提: [L2-11 蓄熱槽の成層](l2-11-stratified-storage.md)（層の熱収支、数値拡散、逆転の入れ方）、[11 Buildings](../../chapters/11-buildings.md)・[13 AixLib](../../chapters/13-aixlib.md)（ライブラリの名前）
 - 読む時間: 約 40 分
 - ここで分かること:
-  - Buildings の `Stratified`・`StratifiedEnhanced` の式を写した L2-11 の Python が、手元の omc の結果と最大 9.3e-6 K で合うこと（実装の照合で、式の独立の検証ではない）
+  - Buildings の `Stratified`・`StratifiedEnhanced` の式を写した L2-11 の Python が、手元の omc の結果と最大 9.3e-6 K で合うこと
   - `nSeg`・`tau`・断熱のパラメータの意味と、`StratifiedEnhanced` が数値拡散を減らす仕組みと、その代償
   - AixLib の蓄熱槽が Buildings と同じ部品と、別の逆転の扱いを持つこと（読むだけ）
   - 差が出たとき、条件を 1 つずつそろえて原因を切り分ける手順
@@ -35,7 +35,7 @@
 
 ## 手元の omc で動かした結果
 
-自作の `StorageExperiments`（体積 1 m³、高さ 1.5 m、断熱 0.1 m、周囲 20 ℃、水は `Buildings.Media.Water`。[1073]）で、60 ℃の槽に 20 ℃の水を 0.25 kg/s で下から入れ、5400 s 放熱しました。omc は手元の 1.28.0-dev.beta.2、Buildings 12.1.2（Buildings が使う Modelica 4.0.0 と一緒に読み込む）で、**1.27.2 と CI の Buildings v12.1.0 では未実行**です。v12.1.0 と v12.1.2 の `PartialStratified`・`Buoyancy`・`ThirdOrderStratifier`・`StratifiedEnhanced` の 4 つは、バイト単位で同一でした [1069]。
+自作の `StorageExperiments`（体積 1 m³、高さ 1.5 m、断熱 0.1 m、周囲 20 ℃、水は `Buildings.Media.Water`。[1073]）で、60 ℃の槽に 20 ℃の水を 0.25 kg/s で下から入れ、5400 s 放熱しました。omc は手元の 1.28.0-dev.beta.2、Buildings 12.1.2（Modelica は 4.1.0。`getVersion(Modelica)` の答えで、Buildings の `uses` も 4.1.0）で、**1.27.2 と CI の Buildings v12.1.0 では未実行**です。v12.1.0 と v12.1.2 の `PartialStratified`・`Buoyancy`・`ThirdOrderStratifier`・`StratifiedEnhanced` の 4 つは、バイト単位で同一でした [1069]。
 
 L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全層の温度の最大差です。
 
@@ -50,7 +50,7 @@ L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全�
 | 逆転（τ = 1 s） | 20 | 2.8e-6 |
 | 逆転（τ = 60 s） | 20 | 1.3e-6 |
 
-この突き合わせは、ソースを読んで Python に写した実装の照合です。読み方の誤りは両方に入るので、式の独立の検証とは言えません。条件を 1 つずつそろえた、放熱 10 層の切り分けです。Python から要素を外すと、最大差は次のように変わります。
+この突き合わせは、ソースを読んで Python に写した実装の照合です。読み方の誤りは両方に入るので、式の独立の検証とは言えません。条件を 1 つずつそろえた、放熱 10 層の切り分けです。Python に要素を足していくと、最大差は次のように変わります。
 
 | Python の式 | 最大差 (K) |
 | --- | --- |
@@ -59,7 +59,7 @@ L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全�
 | ＋断熱を通した損失 | 0.0026 |
 | ＋浮力（τ = 1 s） | 4.9e-6 |
 
-浮力を足すと 0.0026 K が 4.9e-6 K になります。放熱の最中でも、損失で冷えた最上層が 2 層目より低くなる逆転が起き、浮力が働くためと考えられます（L2-11 の待機の結果と合います）。omc の損失の熱流は初めに 98.09 W で、`G` × 40 K = 98.09 W と一致しました。残った最大 9.3e-6 K は、Python の刻みを 1/4 にしても変わらず（Python 自身の変化は 4e-9 K）、omc の積分誤差か、モデルの細部の差のどちらかです。分けていません。
+浮力を足すと 0.0026 K が 4.9e-6 K になります。全部入りの Python から 1 つだけ外すと、浮力で 0.0026 K、伝導で 0.0275 K、損失で 0.0526 K で、足す順で段の大きさは変わっても、損失、伝導、浮力の順は同じです。放熱の最中でも、損失で冷えた最上層が 2 層目より低くなる逆転が起きます。Python で浮力を切ると逆転は最大 0.0071 K、τ = 1 s では 0.0033 K で、上下の蓋の損失も切ると 0 でした。原因は蓋の損失で、浮力がそれを直します。omc の損失の熱流は初めに 98.09 W で、`G` × 40 K = 98.09 W と一致しました。残った最大 9.3e-6 K（20 層）は、Python の刻みを 1/4 にしても変わらず（Python 自身の変化は 4e-9 K）、omc の許容誤差によります。`tolerance` を 1e-8 から 1e-11 にすると最大差は 1.3e-8 K（DASSL では 8.3e-9 K）になりました。
 
 ## 使える量と、層の数の関係
 
@@ -71,7 +71,7 @@ L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全�
 | 20 | 0.840 | 0.879 | 0.842 |
 | 40 | 0.887 | （未実行） | 0.889 |
 
-Python の 200 層は 0.949 です。`StratifiedEnhanced` の 10 層（0.816）は `Stratified` の 10 層と 20 層の間にあります。層が 40 の `StratifiedEnhanced` を Python で動かすと 0.918 でした（omc では未実行）。代償として、`StratifiedEnhanced` の温度は初期と入口の範囲 [20, 60] ℃を外れます。omc の記録で、10 層は 20 ℃を 0.011 K 下回り、60 ℃を 0.004 K 上回りました。
+式の鎖は伝導・損失・浮力を切った値で、全部入りの Python は N = 10 で 0.7710、N = 40 で 0.8875 です（L2-11）。Python の 200 層は 0.949 です。`StratifiedEnhanced` の 10 層（0.816）は `Stratified` の 10 層と 20 層の間にあります。層が 40 の `StratifiedEnhanced` を Python で動かすと 0.918 でした（omc では未実行）。代償として、`StratifiedEnhanced` の温度は初期と入口の範囲 [20, 60] ℃を外れます。omc の記録で、10 層は 20 ℃を 0.011 K 下回り、60 ℃を 0.004 K 上回りました。
 
 ![omc の Buildings の 10 層の槽（`Stratified` と `StratifiedEnhanced`）と、Python の 200 層、ピストン流れの出口温度](../../../data/hvac-storage/l35_outlet.svg)
 
@@ -116,5 +116,6 @@ python3 src/Modelica/hvac-experiments/storage/refresh_hvac_storage.py
 - [1071] [AixLib v3.0.1: `Fluid/Storage/StorageDetailed.mo`](https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/StorageDetailed.mo)（確認日 2026-12-25。`n`（33 行）、`HeatTransfer` の既定（42〜43 行）、最下層の判定（134〜138 行）。パラメータの部分を読んだ。一部）。
 - [1072] [AixLib v3.0.1: `Fluid/Storage/BaseClasses/PartialStratified.mo`](https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/BaseClasses/PartialStratified.mo)（確認日 2026-12-25。library 名を置換して Buildings v12.1.2 の同じファイルと `diff` した。差は注釈の末尾の 1 箇所。本文を取得）。
 - [1073] [Modelica Standard Library v4.1.0: `Modelica/Media/Water/package.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Water/package.mo)（確認日 2026-12-25。`Buildings.Media.Water` が拡張する `ConstantPropertyLiquidWater` の定数。該当の部分を読んだ。一部）。
+- S236 の監査の記録（確認日 2026-12-25。手元の omc 1.28.0-dev.beta.2。1.27.2 では未実行）: [`data/hvac-bodies-audit-2026-12-h6/`](../../../data/hvac-bodies-audit-2026-12-h6/provenance.json)（読み込まれた Modelica の版（`omc_libs.txt`）、許容誤差を変えた 20 層の放熱（`storage_tolerance.csv`）、要素を 1 つずつ外した差（`storage_ablation.csv`）、逆転の最大（`storage_inversion.csv`））。
 - `ExpansionVessel` は L3-3 で読んだ（[1045]）。AixLib の `Stratified` 系を omc で動かした結果と、層の数を実機の測定に合わせる手順は、この教材にありません。
 - 【未確認】Buildings v12.1.0 と omc 1.27.2 での実行結果。AixLib のモデルの実行結果。`StorageDetailedBaseDataDefinition` の既定値。氷蓄熱（`Ice`）の中身。
