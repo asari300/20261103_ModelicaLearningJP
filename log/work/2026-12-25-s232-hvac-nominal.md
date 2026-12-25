@@ -43,7 +43,7 @@
 - 許可の拒否: 0 件。標準入力の Python を中身なしで 1 度呼んでしまった（取り込みの途中、本文のない空の呼び出し。結果は何も実行されず、以後は `.py` を書いて実行した）。
 - CPU の確認: 実行の前に別のコマンドで `top`・`free`・`pgrep -x omc` を確認（idle 79〜94 %、利用可能メモリ 2.9 GB 以上、omc 0 プロセス）。重い検査は 1 つずつ回した。途中の `build_figures.py --check` は、main が進んだので自分で止めて取り込み後にやり直した。
 - ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・ホスト名・`/home/`・課金・支払・支出上限・payment・spending limit・billing は 0 件（「token」は試験の関数名 `tokens` と `lstrip` の行だけ、`@` は試験のデコレーターだけ）。`git log main..HEAD --format=%ae` は noreply だけ。`git ls-files data/hvac-nominal data/hvac-nominal-omc` は 22 件、無視されたファイルは無い。
-- CI の run ID: 【親が記入】
+- CI の run ID: S232 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
