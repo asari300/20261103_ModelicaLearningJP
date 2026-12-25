@@ -160,7 +160,7 @@ def _(mo):
     adp = mo.ui.slider(4, 24, step=1, value=10, label="装置露点 ADP ℃", show_value=True, full_width=True)
     beta = mo.ui.slider(0.5, 1.0, step=0.05, value=0.9, label="接触率（バイパス係数は 1 から引いた値）", show_value=True, full_width=True)
     mo.vstack([
-        mo.md("## 対話 2: 冷却コイル\n\n出口は、入口から ADP への直線の上にあるとする。ADP が入口の絶対湿度より高い（飽和が入口より湿っている）と、除湿は起きない。"),
+        mo.md("## 対話 2: 冷却コイル\n\n出口は入口から ADP への直線の上にあるとする。ADP が入口の絶対湿度より高い（飽和が入口より湿っている）と、除湿は起きない。"),
         t_coil,
         phi_coil,
         adp,
