@@ -32,7 +32,17 @@
 
 ## 検証
 
-VALIDATION_PLACEHOLDER
+- 自分の試験 `tests/test_hvac_bodies_h9.py`: 36 件 OK（約 0.02 秒）。本文を直す前の複製（`H9_BEFORE_DIR`）では、記録・字数・実行の区分の 6 件以外の 29 件が失敗した（試験を足す前の 35 件のうち）。
+- 関連の試験（`test_hvac_bodies_h9`・`test_hvac_plant`・`test_deep_dive_shape`・`test_marimo_dd_hvac`。main の S241 を取り込んだ後）: 96 件 OK（約 11 秒）。
+- core の全群（main の S240 を取り込んだ後、S241 を取り込む前の `validate_all.py`）: PASS 2455・FAIL 0・SKIP 0。S241（marimo のノート 7 本）を取り込んだ後は、core の全体を再実行せず、関連の試験・`check_docs.py`・`validate_repository.py` などにとどめた。
+- 地の文の字数（`prose_chars`）: L3-9 3991（前 3771）、L3-8 3611（前 3043）。
+- omc の実行（手元の 1.28.0-dev.beta.2、1.27.2 では未実行）: `refresh_hvac_plant.py` を 1 回（28 ファイルがバイト単位で同一、`provenance.json` の日付 1 行だけ変わり元に戻した）、`run_h9_omc.py` を 3 回（氷の 60 秒刻み、`SOC_start = 0` の対照、曲線との全行の照合）。実行前に top の idle・free の available・`pgrep -x omc` を 1 つずつ別のコマンドで確かめた。
+- `build_figures.py --check`（S241 を取り込んだ後）: 62 モジュール・702 ファイル・差 0・エラー 0。
+- `check_docs.py`（S241 を取り込んだ後）: 文書 987 件・相対リンク 2142 件・切れ 0 件、S242 のデッキ OK。`validate_repository.py`: 0 件のエラー。`build_slides.py`: 36 章・489 枚。
+- サイト（S241 を取り込んだ後）: `npm ci --ignore-scripts`・`npm run build`（220 ページ）OK、`tests/test_site_build.py` 16 件 OK。
+- 取り込み: main（S240、続いて S241）を `git merge main` で 2 回取り込んだ。S240 の取り込みでは `doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`・`tests/validation_groups.json` が衝突し、両方残した（順は h7、h8、h9。索引は S240 の次に S242）。S241 の取り込みは衝突なし。`coverage.csv` の P21 は、S240 が直した L3-10 の文のままにし、L3-8・L3-9 の部分は変えていない（直した本文と合っている）。
+- 16 件の出典の照合: [1135]〜[1150] を 1 回ずつ素の `curl -sL` で取得し、すべて HTTP 200、手元の Buildings 12.1.2 の同じファイルとバイト単位で同一（`BoundsYorkCalc.mo`・`CoolingTowerVariableSpeed.mo`・`FlowMachineInterface.mo`・`Media/Water.mo` は取得していない）。
+- CI の run ID: 【親が記入】
 
 ## 残したこと
 
@@ -43,4 +53,4 @@ VALIDATION_PLACEHOLDER
 
 ## 漏洩検査
 
-LEAK_PLACEHOLDER
+`main` との差分（`git diff main...HEAD`、追加行 1497 行）で、ログイン名・ホスト名・メール・トークン・課金や支払の語は 0 件。`/home/`・`/tmp/` は試験の検査の文字列 1 件（`('/home/', '/tmp/', 'Users/')`）だけ。`git log main..HEAD --format=%ae` は noreply の 1 種類だけ。記録のフォルダ（追跡 18 ファイル）に `.log` と `/home/`・`/tmp/` の文字列は無い（試験が見る）。`__pycache__` は `.gitignore` 済み。
