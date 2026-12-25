@@ -11,7 +11,7 @@
 
 ## 公称値は 3 種類ある
 
-(a) Buildings の `PressureDrop` は、パラメーター `m_flow_nominal` と `dp_nominal` から抵抗係数 `k = m_flow_nominal/√dp_nominal` を作り、流量 `m` を `k√Δp` で出します。式が滑らかに切り替わる幅も、`m_flow_turbulent = deltaM·|m_flow_nominal|`（`deltaM` の既定は 0.3）です [1093]。(b) Modelica の変数の属性 `nominal` は、スケーリングと、相対の許容誤差の基準に使うための値です [1092]。(c) MSL の `Modelica.Fluid` は、`system.m_flow_small`（既定 1e-2 kg/s）と `system.dp_small`（既定 1 Pa）という絶対値の小さい量を持ちます [1100]。
+(a) Buildings の `PressureDrop` はパラメーター `m_flow_nominal` と `dp_nominal` から抵抗係数 `k = m_flow_nominal/√dp_nominal` を作り、流量 `m` を `k√Δp` で出します。式が滑らかに切り替わる幅も `m_flow_turbulent = deltaM·|m_flow_nominal|`（`deltaM` の既定は 0.3）です [1093]。(b) Modelica の変数の属性 `nominal` はスケーリングと、相対の許容誤差の基準に使うための値です [1092]。(c) MSL の `Modelica.Fluid` は `system.m_flow_small`（既定 1e-2 kg/s）と `system.dp_small`（既定 1 Pa）という絶対値の小さい量を持ちます [1100]。
 
 (a) は (b) へつながります。`PartialResistance` は `dp` と `m_flow` の `nominal` に、`dp_nominal` と `m_flow_nominal` を渡します [1094]。一方で、Buildings の `m_flow_small = 1e-4·|m_flow_nominal|` は `PressureDrop` の流量の式には現れず、`dTMax` の検査と出口のエンタルピーの切替（幅は `m_flow_small/1e3`）が使います [1094]、[1097]。
 
@@ -44,13 +44,13 @@ OpenModelica v1.27.2 の `dassl.c` は `atol = tolerance·max(|nominal|, 1e-32)`
 | 1e3 | dassl、1e-6 | 37 | 0 | 9.1e-5 | 0.09 |
 | 1e3 | cvode、1e-9 | 86 | 4 | 1.0e-6 | 1.03 |
 
-`nominal = 1e3` の cvode の最大誤差は 1.8e-3 kg/s で、最終の流量 2e-3 kg/s の 89 % です。`nominal` を 1e-3 に直すと誤差は 7.0e-9 kg/s に下がり、歩数は 31 から 212 に増えます。9 通りの実行で、誤差は `tolerance·nominal` の 0.09〜16 倍でした。上限ではなく、大きさの目安です。
+`nominal = 1e3` の cvode の最大誤差は 1.8e-3 kg/s で、最終の流量 2e-3 kg/s の 89 % です。`nominal` を 1e-3 に直すと誤差は 7.0e-9 kg/s に下がり、歩数は 31 から 212 に増えます。9 通りの実行で、誤差は `tolerance·nominal` の 0.09〜16 倍でした。上限ではなく大きさの目安です。
 
 ![`nominal` を 1e-3・1・1e3 にした流量の時間変化。1e3 は厳密解から外れる](../../../data/hvac-nominal/nominal_attr.svg)
 
 ## (c) MSL は絶対値で、Buildings は公称値に比例する
 
-MSL の `system.m_flow_small` と `system.dp_small` の既定は、部品の公称値に依らない絶対値です。`System.mo` の注釈は、ローカルの公称値を持つモデルでは絶対値が誤りやすいと書きます [1100]。`SimpleGenericOrifice` で (0.5 kg/s, 5 Pa) の絞りを書くと、`dp_small = 1 Pa` は公称差圧の 20 % で、0.5 Pa の流量は `k√Δp` の 0.84 倍です [1101]。`use_eps_Re = true` なら幅はレイノルズ数 1e4 から決まります。(1 kg/s, 10 kPa、直径 0.05 m) で 1542 Pa で、差圧 100 Pa の流量は `k√Δp` の 0.318 倍でした（既定の 1 Pa なら 1.0 倍）。この幅は直径と粘度から決まります。
+MSL の `system.m_flow_small` と `system.dp_small` の既定は部品の公称値に依らない絶対値です。`System.mo` の注釈はローカルの公称値を持つモデルでは絶対値が誤りやすいと書きます [1100]。`SimpleGenericOrifice` で (0.5 kg/s, 5 Pa) の絞りを書くと、`dp_small = 1 Pa` は公称差圧の 20 % で、0.5 Pa の流量は `k√Δp` の 0.84 倍です [1101]。`use_eps_Re = true` なら幅はレイノルズ数 1e4 から決まります。(1 kg/s, 10 kPa、直径 0.05 m) で 1542 Pa で、差圧 100 Pa の流量は `k√Δp` の 0.318 倍でした（既定の 1 Pa なら 1.0 倍）。この幅は直径と粘度から決まります。
 
 ## 公称値と実際の流量が離れたとき
 

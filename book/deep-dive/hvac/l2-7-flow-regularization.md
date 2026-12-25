@@ -22,19 +22,19 @@
 | 50 | - | 3 | 4 | 5 | - | - |
 | 5 | - | 3 | 3 | 3 | 5 | - |
 
-`deltaM = 0.3` の初期値 500 Pa は、500・-149.9・3.4・-3.8e-5 … と 5 回で 0 に着きます。1000 Pa は領域（900 Pa）の外から始まり、反復がまた外へ出ます。実際のソルバーは、ここに減衰やホモトピーを足します。
+`deltaM = 0.3` の初期値 500 Pa は 500・-149.9・3.4・-3.8e-5 … と 5 回で 0 に着きます。1000 Pa は領域（900 Pa）の外から始まり、反復がまた外へ出ます。実際のソルバーはここに減衰やホモトピーを足します。
 
 ![節点の圧力のニュートン反復。正則化なしは ±1000 Pa を往復し、deltaM 0.3 の 500 Pa からは 0 に着く](../../../data/hvac-nominal/newton_paths.svg)
 
 ## 正則化の形
 
-MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ = 0.01` の `x = 0.01` で `√x` から 16 % ずれます [1099]。`regRoot2` と `regSquare2` は 2 つの 3 次式を継ぎ、2 つの向きの密度を区別します [1099]。`SimpleGenericOrifice` も `regRoot2` を使います [1101]。Buildings の `basicFlowFunction_dp` は、領域の中の C2 の多項式 `(1.40625 + (0.15625x² - 0.5625)x²)·m_t·x`（`x = Δp/dp_t`）を使い、外で平方根です。`basicFlowFunction_m_flow` は逆関数と注釈されますが、領域の中の多項式は厳密な逆ではありません。差圧 300 Pa の流量 0.135 kg/s を後者に入れると 210 Pa が戻り、100 Pa の流量は後者の式から解くと 0.0466 でなく 0.0783 kg/s（1.68 倍）です [1095]、[1096]。omc の既定（`from_dp = false`）の掃引は前者の値と一致しました。`inverse` 注釈で式が置き換わったように見えますが、確かめていません【未確認】。前者の原点の傾きは `1.40625·m_t/dp_t` で、`deltaM = 0.3` の例では 4.7e-4 kg/s/Pa、`dp_t` の点の `k√Δp` の傾き 1.7e-4 の 2.8 倍です。
+MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ = 0.01` の `x = 0.01` で `√x` から 16 % ずれます [1099]。`regRoot2` と `regSquare2` は 2 つの 3 次式を継ぎ、2 つの向きの密度を区別します [1099]。`SimpleGenericOrifice` も `regRoot2` を使います [1101]。Buildings の `basicFlowFunction_dp` は領域の中の C2 の多項式 `(1.40625 + (0.15625x² - 0.5625)x²)·m_t·x`（`x = Δp/dp_t`）を使い、外で平方根です。`basicFlowFunction_m_flow` は逆関数と注釈されますが、領域の中の多項式は厳密な逆ではありません。差圧 300 Pa の流量 0.135 kg/s を後者に入れると 210 Pa が戻り、100 Pa の流量は後者の式から解くと 0.0466 でなく 0.0783 kg/s（1.68 倍）です [1095]、[1096]。omc の既定（`from_dp = false`）の掃引は前者の値と一致しました。`inverse` 注釈で式が置き換わったように見えますが、確かめていません【未確認】。前者の原点の傾きは `1.40625·m_t/dp_t` で、`deltaM = 0.3` の例では 4.7e-4 kg/s/Pa、`dp_t` の点の `k√Δp` の傾き 1.7e-4 の 2.8 倍です。
 
 流量から差圧へ見ると、同じ流量を流すための差圧が 2 次式より大きくなります。`deltaM = 0.3` で、流量 `0.01·m_nom` の差圧は 2 次式の 11.3 倍、0.03・0.1・0.2 では 3.82・1.37・1.03 倍です。
 
 ## 流れの向きと `inStream`
 
-2 つの流入を混ぜる `inStream` は、流量が全部ゼロのとき特異になります。仕様は、ゼロ付近で適切に近似することを求め、近似の小さい流量を `nominal` から作る例を挙げます [1091]。omc で 80 °C と 20 °C の流入（流量比 2:1、厳密な混合は 60 °C）を同時に 1 kg/s から 1e-8 kg/s へ減らし、MSL の `TeeJunctionIdeal` につないだ温度センサーを読みました。
+2 つの流入を混ぜる `inStream` は、流量が全部ゼロのとき特異になります。仕様はゼロ付近で適切に近似することを求め、近似の小さい流量を `nominal` から作る例を挙げます [1091]。omc で 80 °C と 20 °C の流入（流量比 2:1、厳密な混合は 60 °C）を同時に 1 kg/s から 1e-8 kg/s へ減らし、MSL の `TeeJunctionIdeal` につないだ温度センサーを読みました。
 
 | 熱側の流量 kg/s | 既定 | flowThreshold 1e-3 | flowThreshold 1e-10 |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 | 1.9e-7 | 49.15 | 35.00 | 59.99 |
 | 4.4e-8 | 35.00 | 35.00 | 59.94 |
 
-温度は °C です。既定の omc は `1e-7` を明示した実行と同じ結果で、既定は 1e-7 kg/s と読めます。しきい値の `--flowThreshold` を大きくすると、読みの崩れが大きい流量で起き、60 °C にも 50 °C にもならない 35 °C に落ちます。崩れた温度に掛かる流量は小さく熱量の誤差も小さいものの、温度を制御や物性に使えば影響します。Buildings の体積は、出口のエンタルピーの切替に `m_flow_small/1e3` を使います [1098]。
+温度は °C です。既定の omc は `1e-7` を明示した実行と同じ結果で、既定は 1e-7 kg/s と読めます。しきい値の `--flowThreshold` を大きくすると、読みの崩れが大きい流量で起き、60 °C にも 50 °C にもならない 35 °C に落ちます。崩れた温度に掛かる流量は小さく熱量の誤差も小さいものの、温度を制御や物性に使えば影響します。Buildings の体積は出口のエンタルピーの切替に `m_flow_small/1e3` を使います [1098]。
 
 ![2 つの流入が 0 へ向かうときの、混合温度の読み。厳密な値は 60 °C](../../../data/hvac-nominal/mixing_floor.svg)
 
@@ -64,15 +64,15 @@ MSL の `Modelica.Fluid.Utilities` の `regRoot` は `x/(x²+δ²)^¼` で、`δ
 
 ## `allowFlowReversal = false` で逆流させる
 
-同じ振動を `allowFlowReversal = false` に変えて流すと、結果は 3 通りでした。抵抗とセンサーだけ（状態なし）の `PressureDrop` は、15.12 秒に変数の下限（`min = 0`）の警告を 1 回出して、止まらずに最後まで走りました。流量は -0.447 kg/s まで下がり、最小流量の点でセンサーは 80.00 °C を読みました。逆流を許すと同じ点で 20.00 °C を読みます。誤った温度が、エラーなしで出ました。体積のある Buildings のモデルは、同じ 15.12 秒に `PartialMixingVolume` の assert（「Model has flow reversal, but the parameter allowFlowReversal is set to false」）で止まりました [1098]。MSL の絞りと体積も、「Reversing flow occurs even though allowFlowReversal is false」で止まりました [1102]。止まった 2 つは 15 秒までの結果だけ残ります。
+同じ振動を `allowFlowReversal = false` に変えて流すと、結果は 3 通りでした。抵抗とセンサーだけ（状態なし）の `PressureDrop` は、15.12 秒に変数の下限（`min = 0`）の警告を 1 回出して、止まらずに最後まで走りました。流量は -0.447 kg/s まで下がり、最小流量の点でセンサーは 80.00 °C を読みました。逆流を許すと同じ点で 20.00 °C を読みます。誤った温度がエラーなしで出ました。体積のある Buildings のモデルは同じ 15.12 秒に `PartialMixingVolume` の assert（「Model has flow reversal, but the parameter allowFlowReversal is set to false」）で止まりました [1098]。MSL の絞りと体積も「Reversing flow occurs even though allowFlowReversal is false」で止まりました [1102]。止まった 2 つは 15 秒までの結果だけ残ります。
 
 ## 幅は狭いほどよいか
 
-「幅は狭いほどよい」は、`k√Δp` からのずれの側では正しく、`deltaM` が 0.3・0.1・0.01・0.001 で最大のずれは `m_nom` の 5.37・1.79・0.18・0.018 % です。ただし反復の側では逆でした。`dp_t` が 1 Pa（`deltaM = 0.01`）の領域は、表の 4 つの初期値のどれも収束しませんでした。体積の実験の歩数は 175 から 190〜207 に増え、`deltaM = 0.001` で 203 と単調ではありません（1 回の実行）。「誤差を入れるから悪い」の側は、0.3 の終わりの温度は 0.1 以下より 0.090〜0.093 K 低く、0.1 以下の 4 つは 0.003 K の中に入りました。幅は、数値の誤差と収束の間で選ぶ量です。
+「幅は狭いほどよい」は `k√Δp` からのずれの側では正しく、`deltaM` が 0.3・0.1・0.01・0.001 で最大のずれは `m_nom` の 5.37・1.79・0.18・0.018 % です。ただし反復の側では逆でした。`dp_t` が 1 Pa（`deltaM = 0.01`）の領域は、表の 4 つの初期値のどれも収束しませんでした。体積の実験の歩数は 175 から 190〜207 に増え、`deltaM = 0.001` で 203 と単調ではありません（1 回の実行）。「誤差を入れるから悪い」の側では、0.3 の終わりの温度が 0.1 以下より 0.090〜0.093 K 低く、0.1 以下の 4 つは 0.003 K の中に入りました。幅は数値の誤差と収束の間で選ぶ量です。
 
 ## 数値例（この教材で実行したもの）
 
-Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は 12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/functions.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/newton_iterations.csv) です。10 個の関数を 19 点で、Python と omc が最大 2.4e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。体積の実験は単発の実行です。`inStream` の読みは、モデルと omc の版の組です。
+Python の標準ライブラリ（手元、3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2。CI は 12.1.0。1.27.2 では未実行）で実行しました。コードは [`nominal.py`](../../../src/Python/hvac/nominal.py)、モデルは [`NominalExperiments.mo`](../../../src/Modelica/hvac-experiments/nominal/NominalExperiments.mo)、記録は [`data/hvac-nominal-omc/`](../../../data/hvac-nominal-omc/functions.csv) と [`data/hvac-nominal/`](../../../data/hvac-nominal/newton_iterations.csv) です。10 個の関数を 19 点で、Python と omc が最大 2.4e-9 以内で合いました。式を写したので、これは実装の照合で、独立の検証ではありません。体積の実験は単発の実行です。`inStream` の読みはモデルと omc の版の組です。
 
 ```bash
 python3 src/Python/figures/fig_hvac_nominal.py
