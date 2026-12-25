@@ -75,7 +75,7 @@ python3 -m unittest tests/test_hvac_pumpfan.py
 
 - [L2-3 相似則・回転数制御・動力](l2-3-affinity-power.md): 回転数を変えると運転点と動力がどう動くか
 - [L3-2 ポンプ・ファンのモデル](l3-2-fluid-movers.md): MSL と Buildings のポンプで、この運転点を確かめる
-- 並列の分岐の流量配分（L2-4）、制御弁の特性（L2-5）: 準備中
+- [L2-4 配管網の流量配分](l2-4-pipe-network.md)、[L2-5 制御弁の特性](l2-5-control-valve.md): 並列の分岐の流量配分と、弁の特性
 
 ## 出典
 

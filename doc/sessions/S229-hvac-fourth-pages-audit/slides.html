@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S229 hvac 第 4 バッチ 5 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S229 hvac 第 4 バッチ 5 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S229 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 4 バッチ 5 ページの独立の監査</h1>
+  <p class="lead">ヒートポンプの 2 ページ、配管網と弁の 3 ページ、演習 15 問を読み直し、再現できた誤り 25 件を、先に失敗する試験で守ってから直した。</p>
+  <div class="big">数字そのものが違った誤りは <b>3 件</b>。基準と条件の書き落としが多い</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S225・S226 の 5 ページと演習 15 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>読んで論証しただけの指摘は、再計算で再現してから直す</li>
+    <li>手元の omc で閉じた回路の 3 つの対照を動かし、出典 [1027] をタグに固定する</li>
+    <li>古い「準備中」の 2 行をリンクに直し、担当外の 8 件を報告する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L2-10 季節の COP と平均外気温の COP</td><td>「26 % 違う」。凸性で大小が決まる</td><td>16 %。大小は重みで決まり、一様な重みでは逆転する</td></tr>
+    <tr><td>L2-10 発停</td><td>部分負荷係数を電力に掛ける</td><td>割る（コードも EnergyPlus も）</td></tr>
+    <tr><td>L2-10 着霜</td><td>外気が低いほど霜がつくわけではない</td><td>本文の式では低いほど着きやすい。EnergyPlus の式は 0.5 ℃以下で同じ向き</td></tr>
+    <tr><td>L2-9 補機の限界</td><td>全負荷と同じ COP（15・9.3・3.3 %）</td><td>全負荷にも同じ補機を足した比較。補機なしなら 6.6・6.1・2.9 %</td></tr>
+    <tr><td>L2-5 式との差</td><td>0.005 以内</td><td>最大 0.0051。配管の摩擦係数が原因</td></tr>
+    <tr><td>L3-3 NPSHA</td><td>-4.1 m（速度ヘッドなし）</td><td>速度ヘッドを入れると -1.5 m。結論は同じ</td></tr>
+    <tr><td>L3-3 基準 2 か所</td><td>流量 20 L/s</td><td>ポンプの流量。配管には流れない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h4
+H4_BEFORE_DIR=&lt;直す前の複製&gt; .venv/bin/python -m unittest tests.test_hvac_bodies_h4
+python3 data/hvac-bodies-audit-2026-12-h4/run_h4_omc.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">21</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">23</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">25</span><span class="l">確認済みの指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>omc 1.27.2 での閉じた回路の 3 つの対照の再実行（手元は 1.28.0-dev）</li>
+    <li>coverage の P28 を「浅」にするか</li>
+    <li>担当外の「準備中」8 件を、別の持ち分で直すか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

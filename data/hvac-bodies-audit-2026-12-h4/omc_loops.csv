@@ -1,0 +1,13 @@
+case,quantity,value,unit
+two_references_1bar_1bar,pump_V_flow,0.02,m3/s
+two_references_1bar_1bar,pump_dp,0,Pa
+two_references_1bar_1bar,pipe_m_flow,-5.20417043e-18,kg/s
+two_references_1bar_1bar,ref1_m_flow,-19.91172,kg/s
+two_references_1bar_1bar,ref2_m_flow,19.91172,kg/s
+adiabatic_default_initial,initialization,finished successfully,
+adiabatic_default_initial,pipe_T_t0,273.15,K
+adiabatic_default_initial,time_t0,0,s
+adiabatic_default_initial,pipe_T_tend,273.547622,K
+adiabatic_default_initial,time_tend,20,s
+adiabatic_steady_initial,return_code,255,
+adiabatic_steady_initial,T_at_initialization,3819781.706679641,K
