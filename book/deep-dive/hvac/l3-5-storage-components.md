@@ -11,7 +11,7 @@
 
 ## Buildings の蓄熱槽の部品
 
-`Buildings.Fluid.Storage` には、`Stratified`、`StratifiedEnhanced`、`StratifiedEnhancedInternalHex`（内部に熱交換器）、`ExpansionVessel`（L3-3 で読みました）、氷蓄熱の `Ice` があります。ユーザーズガイドは槽のモデルを 3 つと数え、`nSeg` 個の体積で成層を表し、最上段の番号が 1 だと書きます [1068]。`PartialStratified` は、`nSeg` 個の `MixingVolume` を直列につなぎ（`port_a` が 1 番の上の層、`port_b` が最下層）、層の間に熱コンダクタンス `A λ/h_seg`（`λ` は媒体の熱伝導率）、断熱を通した損失、浮力のモデルを足します [1063]、[1067]。L2-11 の式と同じ構造です。
+`Buildings.Fluid.Storage` には、`Stratified`、`StratifiedEnhanced`、`StratifiedEnhancedInternalHex`（内部に熱交換器）、`ExpansionVessel`（L3-3 で読みました）、氷蓄熱の `Ice` があります。ユーザーズガイドは槽のモデルを 3 つと数え、`nSeg` 個の体積で成層を表し、最上段の番号が 1 だと書きます [1068]。`PartialStratified` は `nSeg` 個の `MixingVolume` を直列につなぎ（`port_a` が 1 番の上の層、`port_b` が最下層）、層の間に熱コンダクタンス `A λ/h_seg`（`λ` は媒体の熱伝導率）、断熱を通した損失、浮力のモデルを足します [1063]、[1067]。L2-11 の式と同じ構造です。
 
 主なパラメータは次のとおりです。
 
@@ -23,11 +23,11 @@
 | `VTan`・`hTan` | 指定なし | 体積と高さ（断面積は `VTan/hTan`） |
 | `TFlu_start[nSeg]` | `T_start` | 層の初期温度（添字 1 が上） |
 
-`heaPorSid`・`heaPorTop`・`heaPorBot` は断熱の外側で、つながないと熱流 0 になります。ただし側面の熱コンダクタンスは層の間の経路でもあり、つながなくても残ります [1068]。このページの実験では、3 つとも 20 ℃に固定しました。
+`heaPorSid`・`heaPorTop`・`heaPorBot` は断熱の外側で、つながないと熱流 0 になります。ただし側面の熱コンダクタンスは層の間の経路でもあり、つながなくても残ります [1068]。このページの実験では 3 つとも 20 ℃に固定しました。
 
 ## 浮力の式と、読んで気づく点
 
-`Buoyancy` は、逆転した隣の層の間に `Q = k dT²` を流します（`k = V ρ c/τ/nSeg`）[1064]。ソースは `k` の単位を W/K と宣言して `dT²` を掛けるので、式の単位は W·K になり、値は W として使われています。L2-11 の Python は、この式（`k = C/τ`）をそのまま使いました。
+`Buoyancy` は逆転した隣の層の間に `Q = k dT²` を流します（`k = V ρ c/τ/nSeg`）[1064]。ソースは `k` の単位を W/K と宣言して `dT²` を掛けるので、式の単位は W·K になり、値は W として使われています。L2-11 の Python はこの式（`k = C/τ`）をそのまま使いました。
 
 ## `StratifiedEnhanced` と数値拡散
 
@@ -59,7 +59,7 @@ L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全�
 | ＋断熱を通した損失 | 0.0026 |
 | ＋浮力（τ = 1 s） | 4.9e-6 |
 
-浮力を足すと 0.0026 K が 4.9e-6 K になります。放熱の最中でも、損失で冷えた最上層が 2 層目より低くなる逆転が起き、浮力が働くためと考えられます（L2-11 の待機の結果と合います）。omc の損失の熱流は、初めに 98.09 W で、`G` × 40 K = 98.09 W と一致しました。残った最大 9.3e-6 K は、Python の刻みを 1/4 にしても変わらず（Python 自身の変化は 4e-9 K）、omc の積分誤差か、モデルの細部の差のどちらかです。分けていません。
+浮力を足すと 0.0026 K が 4.9e-6 K になります。放熱の最中でも、損失で冷えた最上層が 2 層目より低くなる逆転が起き、浮力が働くためと考えられます（L2-11 の待機の結果と合います）。omc の損失の熱流は初めに 98.09 W で、`G` × 40 K = 98.09 W と一致しました。残った最大 9.3e-6 K は、Python の刻みを 1/4 にしても変わらず（Python 自身の変化は 4e-9 K）、omc の積分誤差か、モデルの細部の差のどちらかです。分けていません。
 
 ## 使える量と、層の数の関係
 
@@ -71,13 +71,13 @@ L2-11 の Python（同じ式、4 次のルンゲ・クッタ法）との、全�
 | 20 | 0.840 | 0.879 | 0.842 |
 | 40 | 0.887 | （未実行） | 0.889 |
 
-Python の 200 層は 0.949 です。`StratifiedEnhanced` の 10 層（0.816）は、`Stratified` の 10 層と 20 層の間にあります。層が 40 の `StratifiedEnhanced` を Python で動かすと 0.918 でした（omc では未実行）。代償として、`StratifiedEnhanced` の温度は初期と入口の範囲 [20, 60] ℃を外れます。omc の記録で、10 層は 20 ℃を 0.011 K 下回り、60 ℃を 0.004 K 上回りました。
+Python の 200 層は 0.949 です。`StratifiedEnhanced` の 10 層（0.816）は `Stratified` の 10 層と 20 層の間にあります。層が 40 の `StratifiedEnhanced` を Python で動かすと 0.918 でした（omc では未実行）。代償として、`StratifiedEnhanced` の温度は初期と入口の範囲 [20, 60] ℃を外れます。omc の記録で、10 層は 20 ℃を 0.011 K 下回り、60 ℃を 0.004 K 上回りました。
 
 ![omc の Buildings の 10 層の槽（`Stratified` と `StratifiedEnhanced`）と、Python の 200 層、ピストン流れの出口温度](../../../data/hvac-storage/l35_outlet.svg)
 
 ## AixLib の蓄熱槽
 
-手元の AixLib 3.0.1 には `Fluid.Storage` の `Stratified`・`StratifiedEnhanced`・`StratifiedEnhancedInternalHex` と、独自の `StorageDetailed`・`StorageSimple` があります。AixLib の `PartialStratified` は、ライブラリ名を揃えて比べると、Buildings v12.1.2 とは 注釈の末尾の 1 箇所（`__Dymola_LockedEditing`）しか違いませんでした [1072]。`StorageDetailed` は層の数 `n`（既定 5、最小 3）を持ち、層間の熱移動を差し替えられます（既定は伝導のみ）[1071]。逆転の扱いは、L2-11 の `HeatTransferLambdaEff` です [1070]。**AixLib のモデルは omc で動かしていません**（読むだけ）。層の番号は、AixLib の `StorageDetailed` では下が 1（最下層の接続の判定に `== 1` を使う）、Buildings では上が 1 です [1071]、[1068]。
+手元の AixLib 3.0.1 には `Fluid.Storage` の `Stratified`・`StratifiedEnhanced`・`StratifiedEnhancedInternalHex` と、独自の `StorageDetailed`・`StorageSimple` があります。AixLib の `PartialStratified` は、ライブラリ名を揃えて比べると、Buildings v12.1.2 とは注釈の末尾の 1 箇所（`__Dymola_LockedEditing`）しか違いませんでした [1072]。`StorageDetailed` は層の数 `n`（既定 5、最小 3）を持ち、層間の熱移動を差し替えられます（既定は伝導のみ）[1071]。逆転の扱いは L2-11 の `HeatTransferLambdaEff` です [1070]。**AixLib のモデルは omc で動かしていません**（読むだけ）。層の番号は AixLib の `StorageDetailed` では下が 1（最下層の接続の判定に `== 1` を使う）、Buildings では上が 1 です [1071]、[1068]。
 
 ## 数値例（この教材で実行したもの）
 
