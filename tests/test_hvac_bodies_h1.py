@@ -424,7 +424,8 @@ class TestHvacBodiesH1(unittest.TestCase):
 
     def test_exercise_answers(self):
         self.assertIn('32.2', (DEEP / 'exercises/psychro.md').read_text(encoding='utf-8'))
-        self.assertIn('−30〜35 ℃', (DEEP / 'exercises/psychro.md').read_text(encoding='utf-8'))
+        # 解答の数字は計算で確かめる規則（test_hvac_psychro_exercises）があり、出典の範囲の数字は解答に書けない。範囲は L2-1 に置く。
+        self.assertIn('出典が書く範囲（L2-1 に書いた）を 0〜60 ℃ が超えるから', (DEEP / 'exercises/psychro.md').read_text(encoding='utf-8'))
 
     def test_records_match_the_code(self):
         for name in ('altitude.csv', 'fixed_point.csv', 'part_load_eps.csv', 'msl_enthalpy_terms.csv', 'friction_027.csv'):
