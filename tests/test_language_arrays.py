@@ -25,6 +25,7 @@ import fig_language_arrays as fig  # noqa: E402
 import omc_run as O  # noqa: E402
 
 DATA = ROOT / 'data/language-arrays'
+FIG = ROOT / 'data/language-arrays-fig'
 MO = ROOT / 'src/Modelica/language-experiments/arrays'
 PAGE = ROOT / 'book/deep-dive/language/l1-1-arrays-for.md'
 EXERCISES = ROOT / 'book/deep-dive/language/exercises/arrays.md'
@@ -318,10 +319,10 @@ class PageAndFigures(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             fig.build(tmp)
             for name in ('l11_error.svg', 'l11_profile.svg'):
-                self.assertEqual((Path(tmp) / name).read_text(encoding='utf-8'), (DATA / name).read_text(encoding='utf-8'), name)
+                self.assertEqual((Path(tmp) / name).read_text(encoding='utf-8'), (FIG / name).read_text(encoding='utf-8'), name)
         text = page()
         for name in ('l11_error.svg', 'l11_profile.svg'):
-            self.assertIn(f'../../../data/language-arrays/{name}', text)
+            self.assertIn(f'../../../data/language-arrays-fig/{name}', text)
 
     def test_the_profile_record_is_the_exact_solution_at_the_last_time(self):
         for r in rows('profile.csv'):

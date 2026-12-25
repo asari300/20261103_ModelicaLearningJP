@@ -3,10 +3,13 @@
 
 Standard library only; omc is not run here (src/Modelica/language-experiments/arrays/refresh_language_arrays.py makes the record).
 
-    python3 src/Python/figures/fig_language_arrays.py        # rewrite the SVGs
+    python3 src/Python/figures/fig_language_arrays.py        # rewrite the SVGs (data/language-arrays-fig/)
+
+The omc record stays in data/language-arrays/ (written by refresh_language_arrays.py); scripts/build_figures.py owns data/language-arrays-fig/ only.
 """
 import csv
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -14,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import svgplot  # noqa: E402
 
-DATA = ROOT / 'data/language-arrays'
+DATA = ROOT / 'data/language-arrays'          # the omc record (input)
+TOPIC = 'language-arrays-fig'                # the SVGs (output), checked by scripts/build_figures.py
+CHAPTERS = ('book/deep-dive/language/l1-1-arrays-for.md',)
 RED, BLUE, GREEN = '#c1121f', '#1f6fb2', '#2a9d8f'
 
 
@@ -43,8 +48,20 @@ def build(out):
         title='Cell temperatures at 7200 s',
         desc='Temperature of the cell centers of the omc runs with 4 and 8 cells at 7200 s, against the continuum solution of the heat equation, along the 0.2 m slab.',
         x_label='position (mm)', y_label='temperature from the right surface (K)', y_min=0, y_max=1)
+    return {'errors': [(int(r['N']), float(r['max_error_vs_continuum'])) for r in errs]}
+
+
+def sci(x):
+    """The page's way of writing: 1.23e-1."""
+    return re.sub(r'e([+-])0*(\d)', r'e\1\2', f'{x:.2e}')
+
+
+def CLAIMS(values):
+    return [sci(e) for _, e in values['errors']]
 
 
 if __name__ == '__main__':
-    build(DATA)
-    print('written', DATA)
+    out = ROOT / 'data' / TOPIC
+    out.mkdir(parents=True, exist_ok=True)
+    build(out)
+    print('written', out)
