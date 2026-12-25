@@ -39,7 +39,7 @@ main の CI（run 51772843343）で `buildings`・`openmodelica`・`ibpsa-aixlib
 - `tests.test_ci_workflow`・`tests.test_ch02_environment`・`tests.test_modelica_ibpsa_aixlib_check`: 80 件 OK（unittest、`.venv`）。
 - `build_slides.py`: 36 章 / 489 スライド、差 0。`build_catalog.py build`: 差 0。`validate_repository.py`: 0 件。`check_docs.py`: 切れ 0 件、スライド OK。
 - core（`validate_all.py`）: PASS 2129・FAIL 0・SKIP 0（1112 秒。main の 2126 に新しい 3 件）。main（S231 取り込み後）を合わせた状態で PASS 2156・FAIL 0・SKIP 0（1185 秒）。
-- CI: 【親が記入】
+- CI: S233 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 
 ## 残したこと
 
