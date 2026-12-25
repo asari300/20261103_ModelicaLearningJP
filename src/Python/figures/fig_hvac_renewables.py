@@ -100,6 +100,7 @@ def ground(out, v):
         v[f'two_{tag}_extra'] = f(om - at(long_, t10), 2)
         v[f'two_{tag}_extra_pct'] = f(100.0 * (om - at(long_, t10)) / at(long_, t10), 0)
         v[f'two_{tag}_ils_extra'] = f(il - RN.rise_constant(t10, Q_PER_M), 2)
+        v[f'two_{tag}_ils_total'] = f(il, 2)
         v[f'two_{tag}_ils_rel'] = f(100.0 * (om - il) / il, 1).lstrip('-')
     # yearly imbalance (500 W mean injection per borehole, 3000 W sine)
     yr = series('g1_year.csv', 'dT_wall_K')
@@ -110,7 +111,7 @@ def ground(out, v):
     const500 = at(long_, t10) * 500.0 / 3000.0
     v['year_const_10y'] = f(const500, 2)
     worst = 0.0
-    for t, d in yr[::36]:
+    for t, d in yr:
         if t > 0:
             ils = RN.rise_series(t, lambda tau: (500.0 + 3000.0 * math.sin(2 * math.pi * tau / RN.YEAR)) / 100.0, step=5 * DAY)
             worst = max(worst, abs(d - ils))
@@ -429,8 +430,8 @@ def build(out_dir):
 CLAIM_KEYS = (
     'tb_years', 'gr_5min_omc', 'gr_1h_omc', 'gr_1h_ils', 'gr_1h_rel', 'gr_6h_omc', 'gr_6h_ils', 'gr_6h_rel', 'gr_1d_omc', 'gr_1d_ils', 'gr_2d_omc',
     'gr_2d_ils', 'gr_5d_omc', 'gr_5d_ils', 'gr_30d_omc', 'gr_30d_ils', 'gr_1y_omc', 'gr_1y_ils', 'gr_3y_omc', 'gr_3y_ils', 'gr_10y_omc', 'gr_10y_ils',
-    'k25_10y', 'k50_10y', 'k_ratio_omc', 'k_ratio_ils', 'two_b6_10y', 'two_b6_extra', 'two_b6_ils_extra', 'two_b3_10y', 'two_b3_extra',
-    'two_b3_ils_extra', 'year_mean_1', 'year_mean_5', 'year_mean_10', 'year_const_10y', 'year_ils_maxdiff', 'bh_q_1h', 'bh_qpct_1h', 'bh_rb_1h',
+    'k25_10y', 'k50_10y', 'k_ratio_omc', 'k_ratio_ils', 'two_b6_10y', 'two_b6_ils_total', 'two_b3_10y', 'two_b3_ils_total',
+    'year_mean_1', 'year_mean_5', 'year_mean_10', 'year_const_10y', 'year_ils_maxdiff', 'bh_q_1h', 'bh_qpct_1h', 'bh_rb_1h',
     'bh_q_20h', 'bh_q_5d', 'bh_rb_5d', 'bh_rb_30d', 'bh_wall_30d', 'gr_wall_30d', 'gr_wall_5d', 'bh_tin_30d', 'bh_tout_30d', 'col_gain_maxrel',
     'col_tout_maxdiff', 'hsky', 'hdif_til', 'hdir_til', 'inc_noon', 'g_plane', 'gain_noon', 'gain_eta', 'eta_20', 'eta_20_py', 'tout_20', 'eta_40',
     'eta_40_py', 'tout_40', 'eta_60', 'eta_60_py', 'tout_60', 'eta_80', 'eta_80_py', 'tout_80', 'eta_90', 'eta_90_py', 'tout_90', 'flow_100_tout',

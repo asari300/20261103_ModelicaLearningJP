@@ -91,7 +91,7 @@ class Records(unittest.TestCase):
 
     def test_the_exponential_integral_agrees_with_a_quadrature(self):
         for x in (3.9e-6, 3.9e-5, 0.1, 1.0, 2.0):
-            self.assertAlmostEqual(RN.e1(x), B.e1_quadrature(x), delta=1e-11)
+            self.assertAlmostEqual(RN.e1(x), B.e1_quadrature(x), delta=1e-12)
 
     def test_the_provenance_of_the_audit_records(self):
         text = (REC / 'provenance.json').read_text(encoding='utf-8')
@@ -143,12 +143,12 @@ class Ground(unittest.TestCase):
         self.assertAlmostEqual(num(b['fls_vs_ils_percent']) / num(b['omc_vs_ils_percent']), 0.89, delta=0.02)
         for r in csv_rows('ground_scale.csv'):
             self.assertLess(abs(num(r['relative_difference_percent'])), 0.1)
-        s = sentence(l310(), '有限線熱源を自前で計算すると')
+        s = sentence(l310(), '自前で計算すると')
         for key in ('−4.9 %', '−5.6 %', '約 9 割'):
             self.assertIn(key, s)
         page = l310()
         self.assertIn('有限線熱源は −6.7 %', page)
-        self.assertIn('`g(5.0, t) = g(2.5, 2t)` に 0.1 % 以内で重なります', page)
+        self.assertIn('`g(5.0, t) = g(2.5, 2t)` に 0.1 % 以内で重なり', page)
         self.assertNotIn('無限線熱源が無限に長いためです', page)
 
     def test_the_short_side_is_the_cylindrical_source(self):
@@ -176,10 +176,10 @@ class Ground(unittest.TestCase):
         self.assertEqual([f"{num(rows[s]['omc_vs_fls_total_percent']):.1f}" for s in (6.0, 3.0)], ['-1.4', '-1.4'])
         self.assertLess(num(rows[6.0]['omc_vs_ils_increment_percent']), -17.0)       # the increments differ by 18 %, not 8 %
         page = l310()
-        self.assertIn('14.34 K と 15.64 K', page)
-        self.assertIn('13.35 K と 14.59 K', page)
+        self.assertIn('| 2 本、間隔 6 m | 13.17 | 14.34 | 13.35 |', page)
+        self.assertIn('| 2 本、間隔 3 m | 14.39 | 15.64 | 14.59 |', page)
         self.assertIn('−1.4 %', page)
-        self.assertIn('壁温は 2 本で同じ', page)
+        self.assertIn('壁温の合計', page)
         self.assertNotIn('増分は 3.00 K と 4.30 K で、omc の値は', page)
 
     def test_the_apparent_resistance_is_defined(self):
@@ -190,7 +190,7 @@ class Ground(unittest.TestCase):
         self.assertEqual(f"{num(rows[432000.0]['r_over_wall_heat']):.3f}", '0.090')
         s = sentence(l310(), '見かけの抵抗')
         self.assertIn('流体に入れた 30 W/m', s)
-        self.assertIn('壁を通る熱で割ると 0.100', l310())
+        self.assertIn('| 1 時間 | 2056（68.5 %） | 0.068 | 0.100 |', l310())
 
     def test_the_geometry_the_page_leaves_out_is_stated(self):
         mo = (ROOT / 'src/Modelica/hvac-experiments/renewables/RenewablesExperiments.mo').read_text(encoding='utf-8')
@@ -198,7 +198,7 @@ class Ground(unittest.TestCase):
         page = l310()
         self.assertIn('埋設深さ 1 m', page)
         self.assertIn('`BoreholeLoop` で 0', page)
-        self.assertIn('数値積分とも 1e-12 で一致', page)
+        self.assertIn('数値積分と 1e-12 以内で一致', page)
 
     def test_the_override_statement_names_the_omc_version(self):
         page = l310()
@@ -323,7 +323,7 @@ class Terminals(unittest.TestCase):
         self.assertIn('対流と放射の熱（136〜159 行）', sources)
 
     def test_the_coverage_row_names_the_flow_range_that_was_run(self):
-        text = (ROOT / 'data/curriculum-gaps-2026-12/coverage.csv').read_text(encoding='utf-8')
+        text = read(ROOT / 'data/curriculum-gaps-2026-12/coverage.csv')
         row = next(ln for ln in text.splitlines() if ln.startswith('P24,'))
         self.assertIn('流量は公称の 0.1〜3.0 倍', row)
 
