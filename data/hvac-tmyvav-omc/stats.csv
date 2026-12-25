@@ -1,5 +1,5 @@
 run,solver,steps,error_test_failures,jacobian_evals,state_events,time_events
-"Denver year (cvode, integrators)",cvode,28424,2468,515,0,1
-synthetic year (cvode),euler,52561,0,0,0,1
-fixed speed sweep,euler,100,0,0,0,0
+Denver year (integrators),cvode,28424,2468,515,0,1
+synthetic year (no states),euler,52561,0,0,0,1
+fixed speed sweep (no states),euler,100,0,0,0,0
 held pressure (PI),cvode,116,20,4,0,0

@@ -57,7 +57,7 @@
 
 `Buildings.Examples.VAVReheat.ASHRAE2006` は、5 区画の VAV の例です [1118]。`PartialHVAC` は、加熱コイル、冷却コイル、送風機 `fanSup`（上の `SpeedControlled_y`）、外気と還気の `Exponential` ダンパー、区画ごとの `VAVReheatBox` を並べます [1116]。`VAVReheatBox` の中は、`Exponential` のダンパーと再熱コイルと弁です [1115]。
 
-`checkModel` は成功し（警告 40、方程式と変数が 11,290 個ずつで釣り合い、うち 8,060 は自明）、最大の使用メモリは 1,791 MB でした。警告は、`ThermalZones/Detailed/BaseClasses/SkyRadiationExchange.mo` の単位の不整合（`INCONSISTENT due to specified unit information`）が中心です。`checkModel` は検査だけで、シミュレーションは未実行です。この例の動作は言えません。
+`checkModel` は成功し（警告 40、方程式と変数が 11,290 個ずつで釣り合い、うち 8,060 は自明）、最大の使用メモリは 1,811 MB でした。警告は、`ThermalZones/Detailed/BaseClasses/SkyRadiationExchange.mo` の単位の不整合（`INCONSISTENT due to specified unit information`）が中心です。`checkModel` は検査だけで、シミュレーションは未実行です。この例の動作は言えません。
 
 ## 数値例（この教材で実行したもの）
 

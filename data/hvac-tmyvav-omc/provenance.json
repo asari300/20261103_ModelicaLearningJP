@@ -8,5 +8,5 @@
   "models": "src/Modelica/hvac-experiments/tmyvav/TmyVavExperiments.mo; derived classes (file names, sweep) are made with loadString in the script",
   "weather": "Denver: the file of Buildings 12.1.2 read through its modelica:// URI, only summaries are stored; synthetic: made by src/Python/hvac/tmyvav.py in the temporary folder, only the sha256 and the samples are stored",
   "resources": "every omc and simulation process ran with a virtual memory limit of 6 GB and a timeout; wall times are not stored",
-  "default_solver_of_this_omc": "cvode for models with states; the solver is written in stats.csv"
+  "default_solver_of_this_omc": "cvode for models with states, euler for models without; the solver of each run is written in stats.csv"
 }
