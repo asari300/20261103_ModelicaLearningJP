@@ -170,7 +170,7 @@ def main():
         ]
         for new, base in derived:
             lines.append(f'loadString("model {new} = {NE}{base};"); getErrorString();')
-        builds = [('WeaDen', 31536000, 8760), ('WeaDenSky', 31536000, 8760), ('WeaDenLong', 31536000 + 172800, 8760 + 48), ('WeaSyn', 31536000, 35040),
+        builds = [('WeaDen', 31536000, 8760), ('WeaDenSky', 31536000, 8760), ('WeaDenLong', 31536000 + 172800, 8760 + 48), ('WeaSyn', 31536000, 52560),
                   ('WeaShort', 345600, 96), ('VavSweep', 1, 100), (NE + 'DamperOnly', 1, 100), (NE + 'VavFixed', 600, 100), (NE + 'VavPi', 200, 100),
                   (NE + 'LoopRef', 10, 10), (NE + 'LoopNoRef', 10, 10)]
         for cls, stop, n in builds:
@@ -250,7 +250,7 @@ def main():
         gs = {}
         for r in syn:
             t = float(r['time'])
-            if abs(t / 900.0 - round(t / 900.0)) < 1e-9:
+            if abs(t / 600.0 - round(t / 600.0)) < 1e-9:
                 gs[round(t)] = r
         last_row_t = 8759 * 3600
         truth = tv.Truth()
@@ -308,7 +308,7 @@ def main():
                                 'solTim_s': g(r['solTim']), 'solDec_deg': g(math.degrees(float(r['solDec'])))})
         write_csv('syn_samples.csv', ['time', 'TDryBul_degC', 'HGloHor', 'linSh_G', 'akiNo_G', 'akiSh_G', 'linNo_G', 'solAlt_deg', 'solTim_s', 'solDec_deg'], samples)
         # the end of the table: the hour after the last row
-        tail = [{'time': t, 'TDryBul_degC': g(float(gs[t]['TDryBul']) - 273.15), 'linNo_T': g(gs[t]['linNo.y[1]'])} for t in (31532400, 31533300, 31534200, 31535100)]
+        tail = [{'time': t, 'TDryBul_degC': g(float(gs[t]['TDryBul']) - 273.15), 'linNo_T': g(gs[t]['linNo.y[1]'])} for t in (31532400, 31533000, 31534200, 31535400)]
         write_csv('syn_tail.csv', ['time', 'TDryBul_degC', 'linNo_T'], tail)
         # a file shorter than the simulation
         rc_s, short, log4 = run_exe(tmp, 'WeaShort', [], 'short', check=False)
@@ -373,8 +373,8 @@ def main():
             {'quantity': 'files named by the warnings', 'value': ' '.join(warn_files)},
             {'quantity': 'virtual memory limit (GB)', 'value': VMEM_LIMIT // 1024 ** 3}])
         # 6. statistics and messages
-        stat_rows = [{'run': 'Denver year (cvode, integrators)', **den_stats}, {'run': 'synthetic year (cvode)', **syn_stats},
-                     {'run': 'fixed speed sweep', **sweep_stats}, {'run': 'held pressure (PI)', **pi_stats}]
+        stat_rows = [{'run': 'Denver year (integrators)', **den_stats}, {'run': 'synthetic year (no states)', **syn_stat},
+                     {'run': 'fixed speed sweep (no states)', **sweep_stats}, {'run': 'held pressure (PI)', **pi_stats}]
         write_csv('stats.csv', ['run', 'solver', 'steps', 'error_test_failures', 'jacobian_evals', 'state_events', 'time_events'], stat_rows)
         messages += [f'{name}: {msg}' for name, s in sorted(INIT.items()) for msg in sorted(s)]
         (OUT / 'messages.txt').write_text('\n'.join(sorted(set(messages))) + '\n', encoding='utf-8')
@@ -388,7 +388,7 @@ def main():
         'models': 'src/Modelica/hvac-experiments/tmyvav/TmyVavExperiments.mo; derived classes (file names, sweep) are made with loadString in the script',
         'weather': 'Denver: the file of Buildings 12.1.2 read through its modelica:// URI, only summaries are stored; synthetic: made by src/Python/hvac/tmyvav.py in the temporary folder, only the sha256 and the samples are stored',
         'resources': 'every omc and simulation process ran with a virtual memory limit of 6 GB and a timeout; wall times are not stored',
-        'default_solver_of_this_omc': 'cvode for models with states; the solver is written in stats.csv',
+        'default_solver_of_this_omc': 'cvode for models with states, euler for models without; the solver of each run is written in stats.csv',
     }
     (OUT / 'provenance.json').write_text(json.dumps(prov, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('written', OUT)

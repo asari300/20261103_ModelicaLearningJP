@@ -1,0 +1,12 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "buildings": "12.1.2",
+  "msl": "4.1.0",
+  "date": "2026-12-25",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin); Buildings v12.1.0 (the version CI uses)",
+  "command": "python3 src/Modelica/hvac-experiments/tmyvav/refresh_hvac_tmyvav.py",
+  "models": "src/Modelica/hvac-experiments/tmyvav/TmyVavExperiments.mo; derived classes (file names, sweep) are made with loadString in the script",
+  "weather": "Denver: the file of Buildings 12.1.2 read through its modelica:// URI, only summaries are stored; synthetic: made by src/Python/hvac/tmyvav.py in the temporary folder, only the sha256 and the samples are stored",
+  "resources": "every omc and simulation process ran with a virtual memory limit of 6 GB and a timeout; wall times are not stored",
+  "default_solver_of_this_omc": "cvode for models with states; the solver is written in stats.csv"
+}

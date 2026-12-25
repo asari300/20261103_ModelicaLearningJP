@@ -73,7 +73,7 @@ def parse_mos(text):
     rows = []
     for line in text.splitlines():
         if line and not line.startswith('#') and not line.startswith('double'):
-            rows.append([float(x) for x in line.split('\t')])
+            rows.append([float(x) for x in line.split('\t') if x.strip()])
     return rows
 
 
@@ -312,7 +312,8 @@ class Vav:
     """The model VavBase of TmyVavExperiments.mo: fan -> coil -> main duct -> node -> two branches (damper + duct) ending at ambient pressure.
     All pressures are gauge pressures above the ambient 101325 Pa, flows in kg/s."""
 
-    def __init__(self, m_br=0.3, f_dam=1.0, dp_dam=40.0, dp_br=60.0, dp_main=80.0, dp_coil=50.0, rho=RHO_AIR):
+    def __init__(self, m_br=0.3, f_dam=1.0, dp_dam=40.0, dp_br=60.0, dp_main=80.0, dp_coil=50.0, rho=RHO_AIR, delta_m=DELTA_M):
+        self.delta_m = delta_m
         self.m_br, self.f_dam, self.dp_dam, self.dp_br, self.dp_main, self.dp_coil, self.rho = m_br, f_dam, dp_dam, dp_br, dp_main, dp_coil, rho
         self.m_nom = 2.0 * m_br
         self.dp_fan_nom = dp_coil + dp_main + dp_dam + dp_br
@@ -321,7 +322,7 @@ class Vav:
         """Damper plus duct behind it at mass flow m."""
         k_d = damper_k(y, self.f_dam * self.m_br, self.dp_dam)
         k_b = self.m_br / math.sqrt(self.dp_br)
-        return resistance_dp(m, k_d, self.f_dam * self.m_br) + resistance_dp(m, k_b, self.m_br)
+        return resistance_dp(m, k_d, self.f_dam * self.m_br, self.delta_m) + resistance_dp(m, k_b, self.m_br, self.delta_m)
 
     def branch_flow(self, p_node, y):
         """Mass flow of a branch at node pressure p_node (Pa above ambient)."""
@@ -332,7 +333,7 @@ class Vav:
         """Coil plus main duct at total mass flow m."""
         k_c = self.m_nom / math.sqrt(self.dp_coil)
         k_m = self.m_nom / math.sqrt(self.dp_main)
-        return resistance_dp(m, k_c, self.m_nom) + resistance_dp(m, k_m, self.m_nom)
+        return resistance_dp(m, k_c, self.m_nom, self.delta_m) + resistance_dp(m, k_m, self.m_nom, self.delta_m)
 
     def fan_dp_at(self, m, speed=1.0):
         return fan_dp(m / self.rho, self.m_nom, self.dp_fan_nom, speed, self.rho)
