@@ -31,7 +31,14 @@ S222・S223 が書いた hvac の第 3 バッチ 5 ページ（L1-7・L1-8・L2-
 
 ## 検証
 
-- 検査の結果は締めの検査のあとに書く（下の「締めの検査」）。
+- 実行した（手元 Python）: `tests.test_hvac_bodies_h3` 26 件 OK（直す前は 26 件中 21 件が失敗）。同時に `test_hvac_solar`・`test_hvac_vent`・`test_hvac_heatpump`・`test_hvac_loads`・`test_deep_dive_shape`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_omc_version_drift`・`test_hvac_bodies_h2` を回して全部 OK（最後の取り込み後は 187 件 OK）。
+- 実行した（手元 Python）: 出典 21 件を `curl -sL` で 1 件 1 回取り直した（全部 HTTP 200）。omc は使っていない。
+- core の全群（`validate_all.py`）: 2 回目の取り込み（main 0d425e3）後の本文・試験で 1 回、2074 件、PASS 2074・FAIL 0・SKIP 0（1532 秒。ほかの作業でマシンが混んでいた）。最後の取り込み（main c02c5ae、S228 の `loads.py` と `data/hvac-loads/`）のあとは全群を回しておらず、関連の試験 187 件と `build_figures.py --check` だけ。`fig_hvac_loads.py` で記録を作り直しても git の差分は 0。
+- `build_figures.py --check`: 55 モジュール・626 ファイル・差 0・エラー 0（c02c5ae を取り込む前の版）。`fig_hvac_loads.py` の作り直しは差 0。
+- `check_docs.py`: 文書 924 件・相対リンク 2046 件・切れ 0 件。`validate_repository.py`: 0 件のエラー。`build_slides.py`: 36 章・489 スライド、差なし。`build_catalog.py build`: 差なし。
+- サイト（`npm ci` と `npm run build` 202 ページ、`tests/test_site_build.py` 16 件）: OK。
+- ステージした差分の漏洩検査: 追加行 949 行で、ログイン名・ホスト名・メール・トークン・`/home/`・課金・支払・支出上限・payment・spending limit・billing は 0 件。`git log main..HEAD --format=%ae` は noreply だけ。
+- セッション記録の `--check`: `log/sessions/` は触っていない（親が行う）。
 
 ## 残したこと
 
