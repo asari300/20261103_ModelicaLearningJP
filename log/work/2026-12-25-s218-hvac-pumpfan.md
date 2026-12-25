@@ -1,0 +1,50 @@
+# S218 `hvac-pumpfan`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-25 |
+| ブランチ | `feature/s218-hvac-pumpfan` |
+| worktree | `.git-worktree/s218-hvac-pumpfan` |
+| Phase | 本編の掘り下げ資料（熱流体・設備の物理の最初のバッチ (c) pumpfan） |
+| セッション文書 | `doc/sessions/S218-hvac-pumpfan/` |
+| セッション記録 | 親が `log/sessions/` にコピーする |
+
+## 依頼
+
+S215 が固定した持ち分 (c) pumpfan の 3 ページ L1-4（ポンプ・ファンの特性曲線と運転点）・L2-3（相似則・回転数制御・動力）・L3-2（ポンプ・ファンのモデル）を、実験・図と記録・試験・出典・用語集つきで書く。出典の番号は [967]〜[978]。マージと push は親。
+
+## 決めたこと
+
+- 曲線は MSL の `quadraticFlow` と同じ 3 点の 2 次式（合成。製品の曲線ではない）。配管は 09 章の直管に静圧を足す。
+- 相似則は「系の曲線が原点を通るとき」だけ厳密、と本文に範囲つきで書く。静圧があると流量は回転数より速く下がり、遮断の回転数で 0 になる（逆止弁ありとして扱う。逆止弁の無いポンプは実行していない）。
+- 回転数に対する動力は静圧割合 0.3 でほぼ 3 乗、0.6 では 3 乗より速く下がる。流量に対しては 3 乗より遅く下がる。親の指示にあった「静圧があると 3 乗で下がらない」は、軸（回転数か流量か）を分けて書いた。
+- omc は手元の 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2）の結果を CSV に残し、試験は CSV を読むだけ。1.27.2 では未実行と各所に書いた。
+- 既定で進めた判断（所有者の確認待ち）: coverage の P28（年間エネルギーの積算）・P29（ダクト網）を、計画のページが全部できたので「有」にした。ページは軸動力と、ファンの全圧・静圧・密度までで、年間の積算とダクト網の設計は範囲外（深さの欄に書いた）。
+
+## やったこと
+
+- 実験 `src/Python/hvac/pumpfan.py`（標準ライブラリのみ）、図と記録 `src/Python/figures/fig_hvac_pumpfan.py` → `data/hvac-pumpfan/`（CSV 7、SVG 3）。
+- omc: `src/Modelica/hvac-experiments/pumpfan/`（`PumpFanExperiments/package.mo`、`refresh_hvac_pumpfan.py`）→ `data/hvac-pumpfan-omc/`（CSV 3、`messages.txt`、`provenance.json`）。
+- ページ 3 本、確かめる問い 9 問（`exercises/pumpfan.md`）、入口の自分の行と問いの表、出典 [967]〜[972]（`book/references.md`・`doc/research/sources-book.json`）、用語集 3 項、coverage の 4 行（L19・P05・P28・P29）、試験 `tests/test_hvac_pumpfan.py`（`validation_groups.json` の core に登録）。
+- セッション文書、`doc/sessions/README.md`・`doc/plan/rebuild.md`・`doc/yomiyasu/README.md` に各 1 行、yomiyasu の記録。
+
+## 検証
+
+- 自分の試験 `tests/test_hvac_pumpfan.py`: 28 件 OK（約 25 秒）。`test_deep_dive_shape` 16 件・`test_curriculum_gaps` 21 件・`test_entry_docs_counts` 3 件・`test_references_status` OK。
+- 地の文の字数（`prose_chars`）: L1-4 3380、L2-3 3653、L3-2 3773（目安 2500〜4000）。
+- 数字の主張: `CLAIMS` 130 件、`claims_chk` で誤り 0 件。`build_figures.py --check`: 47 モジュール・501 ファイル・差 0・エラー 0。
+- Python と omc の最大差（13 条件で流量のある場合）: 流量 0.007 %、揚程 0.008 %、動力 0.004 %。PumpsParallel の合計流量は 2 台で 0.00 %、1 台停止で 0.02 %。PumpingSystem は揚程と相似則の式の差が最大 7.2e-7 m（式の自己照合に近い）。
+- `validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK、リンク 872 文書・切れ 0。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --prefix site --ignore-scripts` → `npm run build --prefix site` → `tests/test_site_build.py`）: 169 ページ、16 件 OK。
+- core 全体（`scripts/validate_all.py`）1 回目: PASS=1779 FAIL=1 SKIP=0。落ちたのは `test_ch07_msl_usage.test_only_package_mo_names_msl_classes`（`package.mo` 以外の `.mo` が `Modelica.` を書くと落ちる）。モデルを `PumpFanExperiments/package.mo`（構造化パッケージの形）に移して直し、omc で `checkModel`（PumpPipe・PumpPipePar とも成功、警告 2 件ずつは記録済みの MSL の単位の警告）を確かめた。2 回目: の前に、手元の 2 回目の結果は下の行。
+- core 全体 2 回目（直したあと）: 後で記入。
+- 差分（main...HEAD）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払い・支出上限・payment・spending limit・billing の語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ（10 件）。`git status --porcelain --ignored` の無視に、自分の記録・データは無い（`__pycache__` と `.venv` など）。
+- yomiyasu（3.4.1）: 4 文書に各 1 回、run `20261225T011202Z-5215e007` ほか、verify 合致。読点 19 か所だけ直した。「版」を「バージョン」に替えていない。
+- 実行した範囲: Python（標準ライブラリ）と、手元の omc 1.28.0-dev.beta.2。**1.27.2 では未実行**。実機・実 CFD は無し。
+- CI: 【親が記入】
+
+## 残したこと
+
+- 所有者の判断待ち（既定で進めた）: coverage の P28・P29 を「有」にしたこと（年間積算とダクト網は範囲外）。
+- omc 1.27.2 での再実行、実機の特性曲線との比較、逆止弁の無いポンプの逆回転の実行、配管網・弁（A04）。
+- 入口の「動かして学ぶ・確かめる問い」の前置きの「今は準備中です」は、ほかの持ち分が入るまで直していない（共有の文）。
