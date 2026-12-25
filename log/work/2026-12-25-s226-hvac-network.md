@@ -35,13 +35,13 @@
 
 - 実行した範囲: 標準ライブラリの Python（3.14.7）と、手元の omc 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2）。omc 1.27.2 では未実行。実 FMU・実 CFD・実機は使っていない。
 - 自分の試験 `tests/test_hvac_network.py`: 27 件 OK（約 10 秒）。確かめる問いは 9 問で、解答の数字を計算し直して照合した。
-- 地の文の字数（`prose_chars`）: L2-4 CHARS_L24、L2-5 CHARS_L25、L3-3 CHARS_L33（目安 2500〜4000）。
+- 地の文の字数（`prose_chars`）: L2-4 3815、L2-5 3589、L3-3 3229（目安 2500〜4000）。
 - 関連の試験: `test_deep_dive_shape` 16 件・`test_curriculum_gaps` 21 件・`test_entry_docs_counts` 3 件・`test_references_status` 7 件、すべて OK（main の取り込み後）。
-- 数字の主張: `build_figures.py --check` FIGCHECK。
+- 数字の主張: `build_figures.py --check`: 55 モジュール・626 ファイル・差 0・エラー 0（main 取り込み後）。`CLAIMS` は試験 `test_every_claim_is_in_the_pages` で確かめる。
 - 一次情報: MSL・Buildings の 7 件（[1039]〜[1045]）は手元の MSL 4.1.0+maint.om・Buildings 12.1.2 と差が無い。Wikipedia 3 件・Engineering ToolBox 1 件は二次情報で、該当の節だけ読んだ（`一部`）。
 - yomiyasu（3.4.1）: 3 ページに各 1 回、run `20261225T082434Z-e7bae649`・`20261225T082436Z-07a1d3c5`・`20261225T082438Z-1890d656`、verify 合致。「版」を「バージョン」に替えていない。
 - 取り込み: main（41da261）を `git merge main` で取り込んだ（途中で c5e91e1 も）。衝突は用語集・references・sources-book.json・`test_deep_dive_shape.py`・rebuild.md・sessions と yomiyasu の README・coverage で、両方残した（sources-book.json は main の版に自分の 12 件を末尾に足し直した、coverage は P26・P27・P29 が自分、P28 が main）。
-- core 全体（`scripts/validate_all.py`、main 取り込み後）: COREINFO。
+- core 全体（`scripts/validate_all.py`、main（41da261）取り込み後）: PASS=2048 FAIL=0 SKIP=0。
 - `validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK、リンク 914 文書・切れ 0。サイト（`npm ci` → `npm run build` → `tests/test_site_build.py`）: 196 ページ、16 件 OK。
 - 許可の拒否: 2 件（標準入力から Python を渡す呼び出しを自動の確認が拒否した。どちらも空の入力の誤りで、同じ内容を別の方法で通さず、`.py` に書いて実行する形に改めた）。
 - CI: 【親が記入】
