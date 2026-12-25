@@ -288,7 +288,7 @@ class Figures(unittest.TestCase):
 
     def test_the_scan_of_the_mass_finds_the_cases_that_go_up(self):
         n_up, n_all, worst = built()[1]['l19']['scan']
-        self.assertEqual((n_up, n_all), (63, 1500))
+        self.assertEqual((n_up, n_all), (49, 1440))
         self.assertAlmostEqual(worst[0], 1.029, delta=0.001)
 
     def test_every_claim_is_in_the_pages(self):
@@ -354,7 +354,17 @@ def _():
 
 @check('L2-17-3')
 def _():
-    return [19.7 / 7.38, 7.38 / 19.7]
+    # S234: the design point is -9.6 degC outdoors and the supply water of the heating curve (54.6 degC); the capacity falls to 0.37 of the rating point,
+    # 0.50 of it by the outdoor temperature alone and 0.83 by the water temperature alone
+    td = L.below_temp([T - L.T0 for T, _ in hp.climate('cold-dry')], 0.01)
+    tw = min(60.0, max(30.0, 45.0 - td))
+    vsw = hp.sized_vsw(hp.ETA, 1.0)
+
+    def cap(toa, w):
+        return hp.duty(hp.heating_point(hp.c2k(toa), hp.c2k(w)), vsw)['Q_h']
+    rated = cap(7.0, 35.0)
+    # 35.0 is the supply water of the rating point (heatpump.sized_vsw)
+    return [19.7 / 7.38, 7.38 / 19.7, tw, cap(td, 35.0) / rated, cap(7.0, tw) / rated, 35.0]
 
 
 NUM = re.compile(r'(?<![\w.^/])[-−]?\d+(?:\.\d+)?(?:e[+-]?\d+)?(?![\w])')

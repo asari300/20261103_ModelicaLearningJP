@@ -88,7 +88,7 @@ class HeatLoadL19(unittest.TestCase):
         self.assertEqual((new['cases_where_mass_raises_the_peak'], new['cases']), ('49', '1440'))
         self.assertAlmostEqual(float(new['largest_ratio']), 1.029, delta=0.001)
         text = page(L19)
-        self.assertIn('-165〜180°（15° 刻みの 24 通り）', text)
+        self.assertIn('-165〜180°（15° 刻みの 24 通り。-180° と 180° は同じ北向き）', text)
         self.assertIn('1440 通りのうち、顕熱の最大が質量なしより大きくなったのは 49 通り', text)
         self.assertNotIn('1500 通り', text)
         self.assertNotIn('63 通り', text)
@@ -357,8 +357,9 @@ class StaleMentionsAndSources(unittest.TestCase):
         for name, links in want.items():
             text = page(name)
             for link in links:
-                self.assertIn(link, text, f'{name}: {link}')
-                self.assertTrue((DEEP / re.search(r'\(([^)]+)\)$', link).group(1)).is_file())
+                label, target = re.match(r'\[([^\]]+)\]\(([^)]+)\)$', link).groups()
+                self.assertRegex(text, rf'\[{re.escape(label)}[^\]]*\]\({re.escape(target)}\)', f'{name}: {link}')
+                self.assertTrue((DEEP / target).is_file())
 
     def test_the_hot_line_numbers_did_not_move(self):
         # coverage.csv names l1-6:82 (熱橋), l2-13:41 (形態係数), l1-9:13, l2-18:86 (PMV), l3-12:17; the files must keep those words on the same lines

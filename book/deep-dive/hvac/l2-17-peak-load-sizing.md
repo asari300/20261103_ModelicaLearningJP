@@ -12,7 +12,7 @@
 
 機器の容量は設計条件（外気温など）→ 最大負荷 → 余裕 → 機器の選定の順で決めます。EnergyPlus は、設計日ごとに室の最大の顕熱・潜熱の負荷を出し、利用者が与える倍率（sizing factor）を掛けた値を機器の大きさに使います [1051]、[1054]。倍率の値は資料の出力例に 1.3 が載っているだけで、勧める値の記述は読んでいません。このページの結果は L1-9 の室と仮定、合成の気候、L2-9 のヒートポンプの仮定に限ります。標準品の容量の刻みは置きません。
 
-最大負荷と機器の定格容量は同じ量ではありません。ヒートポンプの暖房能力は外気が低いほど落ちます（L2-9）。寒く乾いた合成の気候（暖房の負荷 `0.3 (15 − T_外気)` kW）で、時間の 1 % より低い外気温は -9.6 ℃、そこでの設計負荷は 7.38 kW です。-9.6 ℃の能力が 7.38 kW になるには、定格点（外気 7 ℃・送水 35 ℃）の容量が 19.7 kW、つまり設計負荷の 2.67 倍が要ります。
+最大負荷と機器の定格容量は同じ量ではありません。ヒートポンプの暖房能力は外気が低いほど落ちます（L2-9）。寒く乾いた合成の気候（暖房の負荷 `0.3 (15 − T_外気)` kW）で、時間の 1 % より低い外気温は -9.6 ℃、そこでの設計負荷は 7.38 kW です。-9.6 ℃の能力が 7.38 kW になるには、定格点（外気 7 ℃・送水 35 ℃）の容量が 19.7 kW、つまり設計負荷の 2.67 倍が要ります。暖房曲線（L2-10）の送水温度は、-9.6 ℃で 54.6 ℃です。設計点の能力が定格点の 0.37 倍に落ちる分は、外気の低下だけなら 0.50 倍、送水の上昇だけなら 0.83 倍で、両方で 0.37 倍です。
 
 ## 設計外気温の決め方
 
@@ -25,7 +25,7 @@
 | 2.5 | 31.0 | 29.3 | 31.8 |
 | 5 | 29.6 | 28.1 | 30.0 |
 
-1 年から出した 1 % の温度は乱数の種を替えた 20 年で 30.8〜33.7 ℃に動きました。1 年の値を設計値と決められません。この 1 年で、設計日（快晴、西窓、外気の最高がその温度）の顕熱の最大を容量にして、有人の 3650 時間のうち負荷が容量を超える時間を数えました（種 2・3 の年は、その年自身の温度で設計）。
+1 年から出した 1 % の温度は乱数の種を替えた 20 年で 30.8〜33.7 ℃に動きました。1 年の値を設計値と決められません。この 1 年で、設計日（快晴、西窓。外気の最高がその温度で、日平均はそれより 4 K 低い）の顕熱の最大を容量にして、有人の 3650 時間のうち負荷が容量を超える時間を数えました（種 2・3 の年は、その年自身の温度で設計）。
 
 | 超過の割合 [%] | 設計外気温 [℃]（種 1） | 容量 [W]（種 1） | 不足の時間（種 1） | 不足の時間（種 2） | 不足の時間（種 3） |
 | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 | 2.5 | 31.0 | 4908 | 16 | 19 | 16 |
 | 5 | 29.6 | 4722 | 30 | 34 | 42 |
 
-1 % の設計で不足は 5〜9 時間で、有人の時間の 0.14〜0.25 % です。温度が 1 % を超えるのは 88 時間ですが、そのうち不足になるのは、負荷の山が重なる有人の時間だけです。重なりの内訳は切り分けていません。種 1 の年で容量に余裕を掛けると、不足は減り、負荷率（冷房の時間の平均の顕熱負荷を容量で割った値）が下がります。
+1 % の設計で不足は 5〜9 時間で、有人の時間の 0.14〜0.25 % です。温度が設計値以上の時間は 88 時間で、有人は 78・70・80 時間（種 1・2・3）です。不足の 6・9・5 時間のうち、これに入るのは 5・9・3 時間で、残りの 1・0・2 時間は設計値より 0.1〜0.25 K 低い時間です。日平均を最高より 2 K 低くすると種 1 の不足は 5 時間、6 K 低いと 7 時間です。種 1 の年で容量に余裕を掛けると、不足は減り、負荷率（冷房の時間の平均の顕熱負荷を容量で割った値）が下がります。
 
 | 余裕（倍） | 容量 [W] | 不足の時間 | 冷房の時間の平均の負荷率 | 負荷率 0.3 未満の割合 [%] |
 | --- | --- | --- | --- | --- |
@@ -55,11 +55,11 @@
 | 南と北 | 7760 | 7727 | 0.996 |
 | 西と西 | 12224 | 12224 | 1.000 |
 
-熱源を 2 室で共有するなら容量は合計の最大 9841 W でよく、室ごとの機器は最大の 11213 W が要ります。EnergyPlus も、各室の最大が同時に来る前提の合計（非同時）と、同時の最大を使う方法（同時）を分けます [1052]。Wikipedia の diversity factor は、この比の逆数（1 以上）で定義し、同時使用係数の向きは出典で逆になると書きます [1056]。割る向きで 0.878 と 1.14 になるので、式で確かめます。熱容量を 0 にすると使用率は 0.778 に下がり、照明・機器を 3 倍にすると 0.933 に上がりました（2 通りを比べただけです）。向きが同じ室は 1 です。
+熱源を 2 室で共有するなら容量は合計の最大 9841 W でよく、室ごとの機器は最大の 11213 W が要ります。EnergyPlus も、各室の最大が同時に来る前提の合計（非同時）と、同時の最大を使う方法（同時）を分けます [1052]。Wikipedia の diversity factor は、この比の逆数（1 以上）で定義し、同時使用係数の向きは出典で逆になると書き、熱供給網の設計では同じ語が 1 以下の向きでも使われる（CIBSE の指針）とも書きます [1056]。割る向きで 0.878 と 1.14 になるので、式で確かめます。熱容量を 0 にすると使用率は 0.778 に下がり、照明・機器を 3 倍にすると 0.933 に上がりました（2 通りを比べただけです）。同じ室を 2 つ並べると 1 です（片方の熱容量を 0 にすると 0.989 です）。
 
 ## 余裕を取りすぎたヒートポンプ
 
-容量の係数 `k` は設計外気温（時間の 1 % より低い温度）での暖房能力が設計負荷の `k` 倍になる大きさです。`k` = 1 のとき、能力が負荷に届かない時間は 88 時間（8760 時間の 1 %）です。部分負荷の係数は EnergyPlus の暖房の式の形 `1 − Cd (1 − 負荷率)` で、`Cd` = 0.25 の発停の側と、`Cd` = 0（負荷率で COP が変わらない側）を並べます [1027]。冷媒は R134a で、物性は手元の omc v1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。気候と建物は L2-10 と同じ合成と `G` = 0.3 kW/K です。
+容量の係数 `k` は設計外気温（時間の 1 % より低い温度）での暖房能力が設計負荷の `k` 倍になる大きさです。`k` = 1 のとき、能力が負荷に届かない時間は 88 時間（8760 時間の 1 %）です。部分負荷の係数は EnergyPlus の暖房の式の形 `1 − Cd (1 − 負荷率)` で、電力をこの係数で割ります。`Cd` = 0.25 の発停の側と、`Cd` = 0（負荷率で COP が変わらない側）を並べます [1027]。冷媒は R134a で、物性は手元の omc v1.28.0-dev.beta.2 の表（1.27.2 では未実行）です [991]。気候と建物は L2-10 と同じ合成と `G` = 0.3 kW/K です。
 
 | 気候 | `k` | 定格 [kW] | 補助の熱量 [%] | 季節の COP（`Cd` 0） | 季節の COP（`Cd` 0.25） | 電力量 [kWh]（`Cd` 0.25） | 変化 [%] | 負荷率 0.2 未満の時間 [%] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ python3 src/Python/figures/fig_hvac_loads.py
 
 ## もっと深く
 
-- 前のページ: [L1-9 熱負荷計算の入口](l1-9-heat-load.md)。国内の算定方法は L3-12（準備中）。ヒートポンプは [L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)
+- 前のページ: [L1-9 熱負荷計算の入口](l1-9-heat-load.md)。国内の算定方法は [L3-12](l3-12-domestic-codes.md)。ヒートポンプは [L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)
 - 確かめる問い: [熱流体・設備の物理の演習 loads](exercises/loads.md)
 
 ## 出典
@@ -116,9 +116,9 @@ python3 src/Python/figures/fig_hvac_loads.py
 - 確認日: 2026-12-25。ヒートポンプの冷媒の値は手元の omc v1.28.0-dev.beta.2 の実行（1.27.2 では未実行）。Python は標準ライブラリだけで実行した。気候・負荷は合成。
 - [991] [Modelica Standard Library v4.1.0: `Media/R134a.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/R134a.mo)（確認日 2026-12-25。冷媒の物性の出どころ。L2-8 で本文を取得済み）。
 - [1027] [EnergyPlus Engineering Reference（`coils.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex)（確認日 2026-12-25。暖房の部分負荷係数 `1 − Cd (1 − X)` と `Cd` の既定 0.25 の節を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
-- [1051] [EnergyPlus Engineering Reference（`zone-design-loads-and-air-flow-rates.tex`、ブランチ develop）](https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex)（確認日 2026-12-25。設計日ごとの最大負荷と倍率（sizing factor）の記述を読んだ。ファイル全体は読んでいない。版は固定でない。一部）。
-- [1052] [EnergyPlus Engineering Reference（`system-design-loads-and-air-flow-rates.tex`、ブランチ develop）](https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex)（確認日 2026-12-25。同時（coincident）と非同時（noncoincident）の系統の大きさの決め方の節を読んだ。ファイル全体は読んでいない。版は固定でない。一部）。
-- [1054] [EnergyPlus Input Output Reference（`group-design-objects.tex`、ブランチ develop）](https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex)（確認日 2026-12-25。`Sizing:Parameters` の節（暖房・冷房の倍率、平均の窓）を読んだ。ファイル全体は読んでいない。版は固定でない。一部）。
-- [1055] [EnergyPlus Input Output Reference（`group-location-climate-weather-file-access.tex`、ブランチ develop）](https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex)（確認日 2026-12-25。設計日（`SizingPeriod:DesignDay`）の最高気温・日較差・風速の欄を読んだ。ファイル全体は読んでいない。版は固定でない。一部）。
+- [1051] [EnergyPlus Engineering Reference（`zone-design-loads-and-air-flow-rates.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex)（確認日 2026-12-25。設計日ごとの最大負荷と倍率（sizing factor）の記述を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
+- [1052] [EnergyPlus Engineering Reference（`system-design-loads-and-air-flow-rates.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex)（確認日 2026-12-25。同時（coincident）と非同時（noncoincident）の系統の大きさの決め方の節を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
+- [1054] [EnergyPlus Input Output Reference（`group-design-objects.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/input-output-reference/src/overview/group-design-objects.tex)（確認日 2026-12-25。`Sizing:Parameters` の節（暖房・冷房の倍率、平均の窓）を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
+- [1055] [EnergyPlus Input Output Reference（`group-location-climate-weather-file-access.tex`、タグ v26.2.0）](https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex)（確認日 2026-12-25。設計日（`SizingPeriod:DesignDay`）の最高気温・日較差・風速の欄を読んだ。ファイル全体は読んでいない。最初はブランチ develop の先頭を取得し、タグ v26.2.0 で同じ記述を確かめて版を固定した。一部）。
 - [1056] [Diversity factor（Wikipedia、英語）](https://en.wikipedia.org/wiki/Diversity_factor)（確認日 2026-12-25。diversity factor が合計の個別の最大 ÷ 全体の最大で 1 以上、coincidence factor が逆数であること、同時使用係数の定義が出典で分かれること。二次資料。本文）。
 - 【未確認】ASHRAE の設計条件の表の割合の定義、国内の設計用の気象データの値と算定方法、実機のヒートポンプの部分負荷の特性、倍率に推奨の値があるか、実在の建物の `C`。

@@ -13841,7 +13841,7 @@
     {
       "id": 1051,
       "title": "EnergyPlus Engineering Reference `zone-design-loads-and-air-flow-rates.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/zone-design-loads-and-air-flow-rates.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13849,6 +13849,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、顕熱・潜熱の負荷の定義と熱収支法の冒頭、最大負荷と倍率の記述を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイルを取得し、zone-design-loads-and-air-flow-rates.tex の顕熱・潜熱の負荷の定義、熱収支法の冒頭、最大負荷と倍率の記述が、最初に読んだブランチ develop の先頭と同じ記述であることを確かめて、URL をタグに固定した。ファイル全体は読んでいない（S234）。",
           "chapters": [
             "deep-dive"
           ]
@@ -13861,7 +13868,7 @@
     {
       "id": 1052,
       "title": "EnergyPlus Engineering Reference `system-design-loads-and-air-flow-rates.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/engineering-reference/src/loop-equipment-sizing-and-other-design-data/system-design-loads-and-air-flow-rates.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13869,6 +13876,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、同時・非同時の系統の大きさの節を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイルを取得し、system-design-loads-and-air-flow-rates.tex の同時（coincident）と非同時（noncoincident）の節が、最初に読んだブランチ develop の先頭と同じ記述であることを確かめて、URL をタグに固定した。ファイル全体は読んでいない（S234）。",
           "chapters": [
             "deep-dive"
           ]
@@ -13881,7 +13895,7 @@
     {
       "id": 1053,
       "title": "EnergyPlus Input Output Reference `group-internal-gains-people-lights-other.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-internal-gains-people-lights-other.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/input-output-reference/src/overview/group-internal-gains-people-lights-other.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13889,6 +13903,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、人体の項（放射の割合・発熱量の表・CO2 の発生率）を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイルを取得し、group-internal-gains-people-lights-other.tex の人体の項の放射の割合の既定 0.30 と活動ごとの発熱量の表（座って静か 108 W、タイプ 117 W）が、最初に読んだブランチ develop の先頭と同じ記述であることを確かめて、URL をタグに固定した。ファイル全体は読んでいない（S234）。",
           "chapters": [
             "deep-dive"
           ]
@@ -13901,7 +13922,7 @@
     {
       "id": 1054,
       "title": "EnergyPlus Input Output Reference `group-design-objects.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/input-output-reference/src/overview/group-design-objects.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13909,6 +13930,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、`Sizing:Parameters` の節を読んだ。ファイル全体は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイルを取得し、group-design-objects.tex の Sizing:Parameters の節（倍率の出力例 1.3000、平均の窓、夜の設定温度の緩和の注意）が、最初に読んだブランチ develop の先頭と同じ記述であることを確かめて、URL をタグに固定した。ファイル全体は読んでいない（S234）。",
           "chapters": [
             "deep-dive"
           ]
@@ -13921,7 +13949,7 @@
     {
       "id": 1055,
       "title": "EnergyPlus Input Output Reference `group-location-climate-weather-file-access.tex`（掘り下げ hvac）",
-      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex",
+      "url": "https://raw.githubusercontent.com/NREL/EnergyPlus/v26.2.0/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex",
       "chapters": [
         "deep-dive"
       ],
@@ -13929,6 +13957,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` でブランチ develop の先頭のファイルを取得し、設計日の節を読んだ。ファイル全体は読んでいない。割合の定義は読んでいない。版は固定でない（S228）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` でタグ v26.2.0 の同じファイルを取得し、group-location-climate-weather-file-access.tex の SizingPeriod:DesignDay の節（最高乾球温度と日較差、風速の欄の 99.6 %・1 %）が、最初に読んだブランチ develop の先頭と同じ記述であることを確かめて、URL をタグに固定した。ファイル全体は読んでいない（S234）。",
           "chapters": [
             "deep-dive"
           ]
@@ -14061,7 +14096,7 @@
     },
     {
       "id": 1080,
-      "title": "同、非住宅建築物のページ（建築研究所）（掘り下げ hvac L3-12）",
+      "title": "同、非住宅建築物のページ（建築研究所）（掘り下げ hvac L1-8・L3-12）",
       "url": "https://www.kenken.go.jp/becc/building.html",
       "chapters": [
         "deep-dive"
@@ -14070,6 +14105,13 @@
         {
           "date": "2026-12-25",
           "how": "`curl -sL` で HTML を取得し、算定方法と設定ファイルの欄のテキストを読んだ（S231）。リンク先の PDF・ZIP は取得していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を再取得し、気象データの欄の「標準年 1995 年版（1980〜1995 年に基づく）が気象データシステム社のページから購入可能」という記述を確かめた。拡張アメダス全体の価格は書かれていない。リンク先は取得していない（S234）。",
           "chapters": [
             "deep-dive"
           ]
