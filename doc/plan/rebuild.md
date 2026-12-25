@@ -404,3 +404,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-25 | S224 | 完了（`feature/s224-hvac-second-pages-audit`。マージは親） | hvac 第 2 バッチ 6 ページと演習の独立の監査。誤り 16 件を試験 `tests/test_hvac_bodies_h2.py` で再現して直した。omc の記録 `data/hvac-bodies-audit-2026-12-h2/`（1.28.0-dev.beta.2。1.27.2 は未実行）。報告は `doc/audit/2026-12-25-hvac-second-pages.md`。 |
 | 2026-12-25 | S222 | 完了（`feature/s222-hvac-solar`。マージは親） | 熱流体・設備の物理の第 3 バッチ (f) solar。L1-7・L1-8・L2-14 の 3 ページ、確かめる問い 9 問、試験 `tests/test_hvac_solar.py`（omc は使っていない）、出典 [1003]〜[1014]、coverage の P15 を「有」に（P14 は L3-6 が残るので「浅」のまま）。 |
 | 2026-12-25 | S225 | 完了（`feature/s225-hvac-heatpump`。マージは親） | 熱流体・設備の物理の第 4 バッチ (h) heatpump。L2-9・L2-10 の 2 ページ、確かめる問い 6 問、試験 `tests/test_hvac_heatpump.py`（omc は新しく回していない）、出典 [1027]・[1028]、coverage の P11・P12・P28 を「有」にした。 |
+| 2026-12-25 | S228 | 完了（`feature/s228-hvac-loads`。マージは親） | 熱流体・設備の物理の第 6 バッチ (j) loads。L1-9・L2-17 の 2 ページ、確かめる問い 6 問、試験 `tests/test_hvac_loads.py`（omc は使っていない）、出典 [1051]〜[1056]、coverage の P20 を「有」に。 |
