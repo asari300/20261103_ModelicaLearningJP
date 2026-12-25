@@ -116,13 +116,13 @@
 ## 波及して直したもの
 
 - `src/Python/figures/fig_hvac_network.py` の 353 行（`vs_worst_ideal` の桁数 3 → 4。#15）、`book/references.md`（[1027] の URL と説明）、`doc/research/sources-book.json`（id 1027 の `url` と確認の 1 件）、`src/Python/hvac/heatpump.py` の docstring（コメントだけ。関数の動作・引数・返り値・CSV は変えていない）、演習 2 か所（#23・#24）。
-- `book/deep-dive/hvac/l2-17-peak-load-sizing.md` の [1027] の行（118 行。S228 が入れたページで、出典の行だけをタグの URL に直した。`test_deep_dive_shape` が「url differs from book/references.md」で落ちたため。core の最初の全件実行で見つかった）。
+- `book/deep-dive/hvac/l2-17-peak-load-sizing.md` の [1027] の行（118 行。L1-9・L2-17 の書き手が入れたページで、出典の行だけをタグの URL に直した。`test_deep_dive_shape` が「url differs from book/references.md」で落ちたため。core の最初の全件実行で見つかった）。
 - 図・`data/hvac-*`・coverage の行・索引・用語集は、本文の数字を変えていないので直していない（用語集と索引は上の grep で、`あり` とリンクが付いていることを確かめた）。
 
 ## 担当外で見つけたもの（直していない）
 
-- 古い「準備中」の言及（書いたページがあるのに）: `l1-5-refrigeration-cycle.md:101`（L2-9）、`l2-8-cycle-losses.md:79`（L2-9）、`l2-2-effectiveness-ntu.md:149`（L2-5）、`l2-3-affinity-power.md:90`（L2-5）、`l1-2-air-processes.md:95`（L1-3・L2-2）、`l3-1-moistair-media.md:117`（L3-4）、`l1-6-wall-heat-transmission.md:82・106`（L1-7・L2-14・L1-9。main に入って書かれている）、`l2-13-convection-radiation.md:138`（L2-14。書かれている。L2-18 は未執筆）。`l2-16-multizone.md` の「L2-4（準備中）」は、取り込んだ main で S227 が直した。
-- [1051]〜[1055]（S228 の出典）は `book/references.md` と L1-9・L2-17 の両方でブランチ develop の URL（版が固定でない）。[1027] と同じ扱いにするかは S228 の持ち分で、直していない。
+- 古い「準備中」の言及（書いたページがあるのに）: `l1-5-refrigeration-cycle.md:101`（L2-9）、`l2-8-cycle-losses.md:79`（L2-9）、`l2-2-effectiveness-ntu.md:149`（L2-5）、`l2-3-affinity-power.md:90`（L2-5）、`l1-2-air-processes.md:95`（L1-3・L2-2）、`l3-1-moistair-media.md:117`（L3-4）、`l1-6-wall-heat-transmission.md:82・106`（L1-7・L2-14・L1-9。main に入って書かれている）、`l2-13-convection-radiation.md:138`（L2-14。書かれている。L2-18 は未執筆）。`l2-16-multizone.md` の「L2-4（準備中）」は、取り込んだ main で別の監査が直した。
+- [1051]〜[1055]（L1-9・L2-17 の出典）は `book/references.md` と L1-9・L2-17 の両方でブランチ develop の URL（版が固定でない）。[1027] と同じ扱いにするかは L1-9・L2-17 の書き手の持ち分で、直していない。
 - `index.md:7` の「39 ページすべてが準備中」は S215 の時点の説明（S224 が指摘済み）。
 - coverage の P28「年間エネルギーの積算」（有）: 本文は 1 つの合成の気候の暖房期と、ポンプの動力だけで、冷房・一次エネルギー・年間の合計は含まない。「浅」が妥当かもしれないが、`tests/test_curriculum_gaps.py` と入口の件数に波及するので、直さず判断を待つ。P06・P07・P11・P12・P26・P27 と L19 は「有」でよい。P29 はすでに「無」。
 
