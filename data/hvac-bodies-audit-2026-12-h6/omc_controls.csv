@@ -1,0 +1,16 @@
+control,setting,value,note
+alias_warning,ZeroFlowBld,1,buildModel prints the warning (1) or not (0)
+alias_warning,FarFromNominal,1,buildModel prints the warning (1) or not (0)
+alias_warning,BldSweep,0,buildModel prints the warning (1) or not (0)
+alias_warning,BareBld,0,buildModel prints the warning (1) or not (0)
+alias_warning,NominalAttribute1,0,buildModel prints the warning (1) or not (0)
+alias_warning,MixingNearZero,0,buildModel prints the warning (1) or not (0)
+alias_warning,ZeroFlowMsl,0,buildModel prints the warning (1) or not (0)
+inverse_annotation,InvTest,1.666666667,"x with y = 5; annotated inverse g(5) = 1.6667, numerical solution of y = 2 x = 2.5"
+inverse_annotation,NoInvTest,2.5,"x with y = 5; annotated inverse g(5) = 1.6667, numerical solution of y = 2 x = 2.5"
+far_from_nominal,"m_flow_nominal=1, m_flow=0.001",rc=255; stopped at 239.006 K,"HeaterCooler_u 1000 W, steady energy balance; the dTMax check uses max(m_flow_small/1e3, |m_flow|), m_flow_small = 1e-4 m_flow_nominal"
+far_from_nominal,"m_flow_nominal=0.01, m_flow=0.001",rc=255; stopped at 239.006 K,"HeaterCooler_u 1000 W, steady energy balance; the dTMax check uses max(m_flow_small/1e3, |m_flow|), m_flow_small = 1e-4 m_flow_nominal"
+far_from_nominal,"m_flow_nominal=100, m_flow=0.001",rc=255; stopped at 239.006 K,"HeaterCooler_u 1000 W, steady energy balance; the dTMax check uses max(m_flow_small/1e3, |m_flow|), m_flow_small = 1e-4 m_flow_nominal"
+far_from_nominal,"m_flow_nominal=100000, m_flow=0.001",rc=0; T_out=21.20 C,"HeaterCooler_u 1000 W, steady energy balance; the dTMax check uses max(m_flow_small/1e3, |m_flow|), m_flow_small = 1e-4 m_flow_nominal"
+mixing_floor_sink60,--flowThreshold default,55.00,reading at m_hot = 1e-8 kg/s; sink 60 C; equal weights give (50 + 60)/2 = 55; with the sink at 20 C the page has 35 = (50 + 20)/2
+mixing_floor_sink60,--flowThreshold 1e-3,55.00,reading at m_hot = 1e-8 kg/s; sink 60 C; equal weights give (50 + 60)/2 = 55; with the sink at 20 C the page has 35 = (50 + 20)/2

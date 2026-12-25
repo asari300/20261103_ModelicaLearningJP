@@ -218,7 +218,7 @@ def l2_7(out, v):
     # 2. the regularization: slope at zero, error of regRoot, the transcription check
     v['slope0'] = sci(nm.bld_slope_at_zero(1.0, 1e4, 0.3))
     k3, mt3 = nm.bld_k(1.0, 1e4), nm.bld_m_turbulent(1.0, 0.3)
-    v['m_300'] = g(nm.bld_flow_dp(300.0, k3, mt3), 3)
+    v['m_300'] = g(nm.bld_flow_dp(300.0, k3, mt3), 4)
     v['inv_back_300'] = f(nm.bld_dp_flow(nm.bld_flow_dp(300.0, k3, mt3), k3, mt3), 0)
     v['mform_100'] = g(nm.flow_from_m_form(100.0, 1.0, 1e4), 3)
     v['mform_100_ratio'] = f(nm.flow_from_m_form(100.0, 1.0, 1e4) / nm.flow_at(100.0, 1.0, 1e4), 2)
