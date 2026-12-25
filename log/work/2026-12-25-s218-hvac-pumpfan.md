@@ -36,8 +36,7 @@ S215 が固定した持ち分 (c) pumpfan の 3 ページ L1-4（ポンプ・フ
 - Python と omc の最大差（13 条件で流量のある場合）: 流量 0.007 %、揚程 0.008 %、動力 0.004 %。PumpsParallel の合計流量は 2 台で 0.00 %、1 台停止で 0.02 %。PumpingSystem は揚程と相似則の式の差が最大 7.2e-7 m（式の自己照合に近い）。
 - `validate_repository.py`: 0 エラー。`check_docs.py`: スライド OK、リンク 872 文書・切れ 0。
 - サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci --prefix site --ignore-scripts` → `npm run build --prefix site` → `tests/test_site_build.py`）: 169 ページ、16 件 OK。
-- core 全体（`scripts/validate_all.py`）1 回目: PASS=1779 FAIL=1 SKIP=0。落ちたのは `test_ch07_msl_usage.test_only_package_mo_names_msl_classes`（`package.mo` 以外の `.mo` が `Modelica.` を書くと落ちる）。モデルを `PumpFanExperiments/package.mo`（構造化パッケージの形）に移して直し、omc で `checkModel`（PumpPipe・PumpPipePar とも成功、警告 2 件ずつは記録済みの MSL の単位の警告）を確かめた。2 回目: の前に、手元の 2 回目の結果は下の行。
-- core 全体 2 回目（直したあと）: 後で記入。
+- core 全体（`scripts/validate_all.py`、手元、main ff0806a のまま。S217 の見張りの直しはまだ取り込んでいない）: PASS=1779 FAIL=1 SKIP=0（1780 件、約 1647 秒）。落ちた 1 件は `test_ch07_msl_usage.test_only_package_mo_names_msl_classes`（`package.mo` 以外の `.mo` が `Modelica.` と書くと落ちる。`PumpFanExperiments.mo` が `Modelica.Fluid` などを引くため）で、親の連絡どおり想定の 1 件。`package.mo` への改名や `.mo.txt` への改名で見張りを避けることはしていない（途中で一度 `package.mo` に移したが、親の決まりに合わせて戻した）。S217 の直しが main に入ってから取り込み直して回す。
 - 差分（main...HEAD）の漏洩検査: ログイン名・ホスト名・`/home/`・メール・トークン・課金や支払い・支出上限・payment・spending limit・billing の語に当たり 0 件。`git log main..HEAD --format=%ae` は noreply のみ（10 件）。`git status --porcelain --ignored` の無視に、自分の記録・データは無い（`__pycache__` と `.venv` など）。
 - yomiyasu（3.4.1）: 4 文書に各 1 回、run `20261225T011202Z-5215e007` ほか、verify 合致。読点 19 か所だけ直した。「版」を「バージョン」に替えていない。
 - 実行した範囲: Python（標準ライブラリ）と、手元の omc 1.28.0-dev.beta.2。**1.27.2 では未実行**。実機・実 CFD は無し。
