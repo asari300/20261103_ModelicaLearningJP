@@ -350,7 +350,7 @@ def l2_5(out, v):
                 v[f'vs_{ln}_{int(x * 10)}_ideal'] = f(ideal, 3)
     write_csv(out / 'valve_series_comparison.csv', ('pipe_length_m', 'opening', 'omc_kg_s', 'python_kg_s', 'rel_diff', 'omc_fraction', 'formula_fraction'), rows)
     v['vs_worst'] = sci(worst)
-    v['vs_worst_ideal'] = f(worst_ideal, 3)
+    v['vs_worst_ideal'] = f(worst_ideal, 4)
 
 
 # ---- L3-3 ---------------------------------------------------------------------------------------------------------

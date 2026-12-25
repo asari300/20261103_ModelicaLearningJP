@@ -1,0 +1,5 @@
+loops,mode,ratios,jacobian_factor
+two small loops,sequential,0.1256 0.1256 0.1256 0.1256 0.1256,0.125557
+two small loops,simultaneous,0.3110 0.4037 0.3110 0.4037 0.3110,0.125557
+small loop and outer loop,sequential,0.4134 0.4134 0.4134 0.4134 0.4134,0.413433
+small loop and outer loop,simultaneous,0.6890 0.6000 0.6890 0.6000 0.6890,0.413433
