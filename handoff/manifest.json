@@ -1,6 +1,6 @@
 {
-  "git_base": "c33d94f2ac14de05509a799cc6a93e3ac84a368d",
-  "created_utc": "2026-12-25T17:16:43.609286+00:00",
+  "git_base": "88c9e09de7c236af825e694197c337cde7564276",
+  "created_utc": "2026-12-25T17:39:45.282842+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -535,7 +535,7 @@
     {
       "path": "book/deep-dive/hvac/exercises/nominal.md",
       "size": 5461,
-      "sha256": "904f9bf8e10cebbddfbbe367fd3b02b856ff067401c5df6d25730233d88ffbaf"
+      "sha256": "4566b3e16ca47da5165d5cf5de55f736ebdd14f5b294cf9231d61a4f6929fa0c"
     },
     {
       "path": "book/deep-dive/hvac/exercises/plant.md",
@@ -575,7 +575,7 @@
     {
       "path": "book/deep-dive/hvac/exercises/tmyvav.md",
       "size": 6478,
-      "sha256": "c2ec73e8fca73b153386675d2f5022ec3aaeee4a70035d70db40042dae385567"
+      "sha256": "3e29c15d21b88a282d083bdc2759992fa13fe8b70953729553003c98ae5f064b"
     },
     {
       "path": "book/deep-dive/hvac/exercises/vent.md",
@@ -584,18 +584,18 @@
     },
     {
       "path": "book/deep-dive/hvac/index.md",
-      "size": 26937,
-      "sha256": "757b39a1c45757f94c1557a47054e6e6c3a0f0aab5c7f96f7abf1d8c2cb57fd9"
+      "size": 27161,
+      "sha256": "b76d646a2e70027018e267e307a5c907f38d7c57c4d94ed0cbd5d58948c6274c"
     },
     {
       "path": "book/deep-dive/hvac/l1-1-psychrometrics.md",
-      "size": 8559,
-      "sha256": "7f2b6e033914667a3ca65c1d05dd80edbbf836d0540d3ae5dbba3b64d2402270"
+      "size": 8604,
+      "sha256": "63af043303e385e0975ae5103bc8992bd990510a6236b55820cbc65b1635d874"
     },
     {
       "path": "book/deep-dive/hvac/l1-2-air-processes.md",
-      "size": 10733,
-      "sha256": "452ca1b32a8c3c42eba991e011ef9d9aaa4d252fa37009365e17b8ee0083d2d9"
+      "size": 10815,
+      "sha256": "f3b1ae373e07fc78507cc36e9cf1db0f49bb1e9d67efa3dd706268eed508d11a"
     },
     {
       "path": "book/deep-dive/hvac/l1-3-heat-exchanger.md",
@@ -609,18 +609,18 @@
     },
     {
       "path": "book/deep-dive/hvac/l1-5-refrigeration-cycle.md",
-      "size": 11788,
-      "sha256": "c8aca4dc7f748be22ef7d68fd834804f199f7303ac1cd0b3aa1804425815b7d7"
+      "size": 11786,
+      "sha256": "97259218e079f9550ab1b736798688f7dfa9d20da8fe57f020aa32745c492b70"
     },
     {
       "path": "book/deep-dive/hvac/l1-6-wall-heat-transmission.md",
-      "size": 11404,
-      "sha256": "d0523d9b44241a5e9727aeff252994bd9b2874ceb415a5472378b44cbd3ac1f1"
+      "size": 11509,
+      "sha256": "90668375cdff3c36176a4537b8e413876e503b2952a7a0ba35aaa0d7f910f8c1"
     },
     {
       "path": "book/deep-dive/hvac/l1-7-solar-position.md",
-      "size": 14822,
-      "sha256": "87533c57115db9119ed17d0292ed8e1048113bc12db90235b1f9d52e7674f57e"
+      "size": 14904,
+      "sha256": "48c5b172f92472362a8545095d3a32d2b323e2a15881a6fe7d8474c82a4ec11b"
     },
     {
       "path": "book/deep-dive/hvac/l1-8-weather-data.md",
@@ -639,8 +639,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-10-seasonal-performance.md",
-      "size": 13688,
-      "sha256": "64b44b4241f0531d68fb3d7e35eae08d8d75c6025d18262c432d6061e0ce46a0"
+      "size": 13771,
+      "sha256": "f34b71af40ecb29a54d258193c8dd05ceb963d6ad7240d8512eceb8008d38fc3"
     },
     {
       "path": "book/deep-dive/hvac/l2-11-stratified-storage.md",
@@ -659,8 +659,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-14-window-solar-gain.md",
-      "size": 12765,
-      "sha256": "bbf88672fa6ac5195f386bbbfff657888f89f6cfe26f081a093a752b3d219d5b"
+      "size": 12853,
+      "sha256": "10fbdad1ff59801d6e21e1e19c9deab6dffbe04e642ee9d7a0bfa5c404f23ccf"
     },
     {
       "path": "book/deep-dive/hvac/l2-15-ventilation-co2.md",
@@ -674,8 +674,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-17-peak-load-sizing.md",
-      "size": 15900,
-      "sha256": "caf5ae5fe5a32da2f3de3e27825d253bb10a2b7ee4372f6722e78e7f5d488650"
+      "size": 15897,
+      "sha256": "cbc9036e88abd663304ebd249cf6254d8c10a68bdd47e75fed80d590289c7497"
     },
     {
       "path": "book/deep-dive/hvac/l2-18-thermal-comfort.md",
@@ -704,38 +704,38 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-6-nominal-values.md",
-      "size": 11627,
-      "sha256": "0bb155a27c985760a9cb0e69c1a497c4ce73b579d1e5800d7939cc4d9a5e67fa"
+      "size": 11628,
+      "sha256": "d395117f993b3f7e8cfa09462510bf3bec753f90e08d29450873e9b15deab07a"
     },
     {
       "path": "book/deep-dive/hvac/l2-7-flow-regularization.md",
-      "size": 12675,
-      "sha256": "2c1e9b525520d25d78ad3599c5e610d201fd5bd2059e1175a4b42608781651a6"
+      "size": 12676,
+      "sha256": "19da80ee6e901916c79d9e99b2ad852b5a9f06ae04b7f060e362b9caf242b4f8"
     },
     {
       "path": "book/deep-dive/hvac/l2-8-cycle-losses.md",
-      "size": 9349,
-      "sha256": "e1f90606b911675fac7a982a621e13adeadea82049ba3ea4b61a2d63721a0c10"
+      "size": 9436,
+      "sha256": "59440e9bdce91eedc3766c3d5750574460880bec8eb64e27e35d47a61e58654b"
     },
     {
       "path": "book/deep-dive/hvac/l2-9-heat-pump-part-load.md",
-      "size": 14043,
-      "sha256": "9a9da76e89ea7fcce67f4dc8b3cdc18ba62c3711784ad1af0867480ba089ddca"
+      "size": 14042,
+      "sha256": "456f7b49217a390536dc7c5672272bffaec376683ab5dfbfaffc6135440fc6c4"
     },
     {
       "path": "book/deep-dive/hvac/l3-1-moistair-media.md",
-      "size": 10983,
-      "sha256": "00283d2f0787c1a5417f2c7e5fdba37266f9f84c464ea6d55b48fed173db7bf6"
+      "size": 10981,
+      "sha256": "7e1ceacb80fd62dff9640267ea7052c9086503cfbafe38a7c41dd1edad0686d4"
     },
     {
       "path": "book/deep-dive/hvac/l3-10-ground-solar-thermal.md",
-      "size": 16647,
-      "sha256": "bd9906add5079c21b4b8982343957cd630e05107a5b5ea578cffa88c96c445e2"
+      "size": 16655,
+      "sha256": "2ec338208037357b5387043f51b08e15338a32d677e525775e3b27a5d5563380"
     },
     {
       "path": "book/deep-dive/hvac/l3-11-terminals-pv-battery.md",
-      "size": 13251,
-      "sha256": "bb8b11118c01743aa47d42cdafd4aba9256cb048a39bbd31c2faa306abd401be"
+      "size": 13219,
+      "sha256": "175f5003aae91eb2f0cc4b5cb6674f2bc38fdd331d624084dc7335257c3c1473"
     },
     {
       "path": "book/deep-dive/hvac/l3-12-domestic-codes.md",
@@ -749,13 +749,13 @@
     },
     {
       "path": "book/deep-dive/hvac/l3-3-network-pressure.md",
-      "size": 11482,
-      "sha256": "b6194bc61baea6f047587fdfe2c85855f2a8c81681ff2907058983dbc965c623"
+      "size": 11444,
+      "sha256": "162218979d7ac3e50b45704381f8d344e5d5b214d4b8a16e4b31a794e0f0ebcc"
     },
     {
       "path": "book/deep-dive/hvac/l3-4-r134a-media.md",
-      "size": 13080,
-      "sha256": "a4cc941e9586cee6a0c28967ec1d33569d20fc8eed6e1c9c8251d3489dbfb3fa"
+      "size": 13078,
+      "sha256": "5ec690029849f18d6f8209c9a3ffb1838bca7ad79dbe07ebf251ff07167a3050"
     },
     {
       "path": "book/deep-dive/hvac/l3-5-storage-components.md",
@@ -764,23 +764,23 @@
     },
     {
       "path": "book/deep-dive/hvac/l3-6-weather-reader.md",
-      "size": 12687,
-      "sha256": "9e7b591138c5e6a3a682818f12fcdd95fab316fd1bc90f3482d4ecc38ac0abd5"
+      "size": 12688,
+      "sha256": "310a39e5e9b0884b2eeedf8e2525e29d703a576b5eb5332daf9900a6b4da5cf7"
     },
     {
       "path": "book/deep-dive/hvac/l3-7-ahu-vav-assembly.md",
-      "size": 12611,
-      "sha256": "0fbe3306b6072c26378a308e4fde296b97797a938eb6c8254faf20bd7c48b9bc"
+      "size": 12612,
+      "sha256": "4ea92761c7765811afa183a3a1a1231fc42632f9285e3233862d70cbf6153ff8"
     },
     {
       "path": "book/deep-dive/hvac/l3-8-plant-assembly.md",
-      "size": 10297,
-      "sha256": "d6aeae3bd863b28304b5d38831f02fee92b98192e14b69e9974d53fe785a7640"
+      "size": 10306,
+      "sha256": "715c9db176061d15b276b835268efcb475e5b2ec811e96cfd4979a29f0649151"
     },
     {
       "path": "book/deep-dive/hvac/l3-9-chiller-cooling-tower.md",
-      "size": 16152,
-      "sha256": "535b8281c0600fe37f2ae0ee2e261b7c9ced46875fa4f99b2a8470b1cff66b82"
+      "size": 16118,
+      "sha256": "652844b7874e8339a80c89d1ff19b818ec561895489c563a757ce2ea52d74fa4"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -2099,8 +2099,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 96667,
-      "sha256": "2272e5548a3fa5e32ef6e45ea41c8c066bbb68e540e16176235725a26d3787bb"
+      "size": 96546,
+      "sha256": "43c2f3640780b4b4055b82383e0cfa23c28a3625fdac22650c142710cc1560e0"
     },
     {
       "path": "book/index.md",
@@ -2494,8 +2494,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 25061,
-      "sha256": "1d6c5c7a2e52a0c37de1c1d0315d6d980d4a48096ac5c271378191b20d3ab57c"
+      "size": 25062,
+      "sha256": "4940f2aa53b9b05b43ccb8baf89a8d38921fb392cc08a910b35eba870f0a4ba2"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -4951,6 +4951,76 @@
       "path": "data/hvac-renewables/radiator_check.csv",
       "size": 818,
       "sha256": "80aa249c7fad44a3a08282daed1cc00d9d428a65d1858f8427849f6f5ea418a5"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/before/citations.csv",
+      "size": 92518,
+      "sha256": "8868ec328edbdfd750d494ee80ae077e5ac5a33d9ed4f5a0ac03cf91d0cf8b54"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/before/links.csv",
+      "size": 2363,
+      "sha256": "259a99cf1ef42ae1402dc4d416e06488074c4a1a7c84ea347dfe1dc4b00f861f"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/before/provenance_summary.csv",
+      "size": 958,
+      "sha256": "6a4f52007d398ce61ac615d5aba8f587f3f1f8d265a1a221ee7d0828d6839b13"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/before/unit_counts.csv",
+      "size": 1649,
+      "sha256": "08a45030f8c1ae6293dfa16f0eac98bf697c42e72925f98a26aa4c881fe0c1ff"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/before/versions.csv",
+      "size": 4185,
+      "sha256": "15175e52631156f2cd0b12035520a3eb35859993c614b1f5b33738ec288c05fe"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/citations.csv",
+      "size": 93133,
+      "sha256": "d96c96f8f6306b80e687191fb70c63b8f25e2e94332de2c32ab2f1e94f800497"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/collect.py",
+      "size": 6109,
+      "sha256": "81eb88da77aafe36f5962155b5318608d10fa1ad6c004bcab44931d6df5fbcc2"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/csv_vs_index.py",
+      "size": 1228,
+      "sha256": "6686317d8d0c9241db14d1995a991a2dca7572d47ecedc5881c8b282aff681e7"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/links.csv",
+      "size": 2463,
+      "sha256": "ef16c7f7b03bbe134973150912a8c087ed12f2dd4a23f4694c23563ee3b1c70c"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/provenance_summary.csv",
+      "size": 958,
+      "sha256": "6a4f52007d398ce61ac615d5aba8f587f3f1f8d265a1a221ee7d0828d6839b13"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/stale_tokens.csv",
+      "size": 12866,
+      "sha256": "979b0889370d6a9fbddab2b23b4afeb101373e806cf65a8961289d05b2b53f3d"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/stale_tokens.py",
+      "size": 2467,
+      "sha256": "298db43f92f4e83fca8f718e1428f1d78087313bf32c1ea04aa9f334aa22f037"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/unit_counts.csv",
+      "size": 1649,
+      "sha256": "0280c11c2591f03207a5496fb34e5046dec9f8b6711eb6f414f4c4a33ed9080a"
+    },
+    {
+      "path": "data/hvac-series-consistency-2026-12/versions.csv",
+      "size": 4133,
+      "sha256": "4c139d7a14d3682bae13ac54363450e2efab997b1f6d7932a327126429121b0c"
     },
     {
       "path": "data/hvac-solar-ref/README.md",
@@ -8473,6 +8543,11 @@
       "sha256": "0a84f150af0b74e47e9084550843a792c66fe6bdbecadffc7e48bc6cd2e392bb"
     },
     {
+      "path": "doc/audit/2026-12-26-hvac-series-consistency.md",
+      "size": 16956,
+      "sha256": "baaa9303b6008a07592ba0f93dd4906049077e5e220c1089f53cc607333936bb"
+    },
+    {
       "path": "doc/plan/book-chapter-template.md",
       "size": 8012,
       "sha256": "7364a0f8891add4f201815575659d995dadbc01fa66604e42bd8c726e7e7ac01"
@@ -8619,8 +8694,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 197478,
-      "sha256": "306e61f430655c9ceeee35008811f2c1b2c79338c64043ba0a1617ce1f1845f7"
+      "size": 198128,
+      "sha256": "5e8cb5777e991c3d66c5f8694177688bc4a4f85b15c122d6f380acd9fc27caaa"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -8874,8 +8949,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 186516,
-      "sha256": "1826206a2d85866c21c70eb0c4e1d4711c7b94875827b9492d3c1a3bf734fd92"
+      "size": 187582,
+      "sha256": "8f8018e33ff95d75b0afe32d70c5c681c266208d065e033871459f1b37c0cb52"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -11233,6 +11308,16 @@
       "sha256": "355f5a74b1ba931796d6b3b0e16924a1cd5d7f1da77cc64760f2a6fa4596f445"
     },
     {
+      "path": "doc/sessions/S243-hvac-series-consistency/slides.html",
+      "size": 3889,
+      "sha256": "ef79d678f9744667636260c56b502eb8c59425d8ca1f1808be7c365b454adda6"
+    },
+    {
+      "path": "doc/sessions/S243-hvac-series-consistency/\u89e3\u8aac\u66f8.md",
+      "size": 4200,
+      "sha256": "5767242a093706ca4a4488b3673699e7a8391e22917bcc17840e889e3962bc76"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -11858,9 +11943,14 @@
       "sha256": "b60c9c62d8d19a41388dfc691f60d3241feaf7400dfd9cc481dc1f3f02e455d0"
     },
     {
+      "path": "doc/yomiyasu/2026-12-26-S243-hvac-series-consistency.md",
+      "size": 2380,
+      "sha256": "6d8a1e7682602888215ec56fbc6221710b0922f8a98485738965e6561d32c4c6"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 37902,
-      "sha256": "449e11cb6d41f080d9c590fef0e29e3371ca7a1875d0d627f515419e11898f38"
+      "size": 38251,
+      "sha256": "a3b6a079ff01db26b99a4c4d582de02c7b53f343b8c8f6c4d1bc1648ab6e606f"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -13096,6 +13186,11 @@
       "path": "log/work/2026-12-26-s242-hvac-ninth-pages-audit.md",
       "size": 9095,
       "sha256": "210b310ee0e3ea5b9c3f1b126497cdd90998c2f4d4fd22daa7155f7a355d8779"
+    },
+    {
+      "path": "log/work/2026-12-26-s243-hvac-series-consistency.md",
+      "size": 5997,
+      "sha256": "f53831b044cee90878715c692aa1c39e0dde5c24409726432412636b36492912"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -15975,12 +16070,12 @@
     {
       "path": "tests/test_hvac_bodies_h6.py",
       "size": 17404,
-      "sha256": "8544427a60659294ad0e26a2ca5a683c1e4117837da7e5578320c262e8057a47"
+      "sha256": "c55ea84ab8e09763549c46a7e41c58c20da0c79bdd439b9390dac2b7f344e2d2"
     },
     {
       "path": "tests/test_hvac_bodies_h7.py",
       "size": 14703,
-      "sha256": "bd95b813625c11ec9d3743681e36973f9f17aa8952351714fe1b23ee63d52737"
+      "sha256": "3d03a5191c850bf6612147b568a76927565c63f5ad3c62d2fbad0ca8f08964b7"
     },
     {
       "path": "tests/test_hvac_bodies_h8.py",
@@ -16004,8 +16099,8 @@
     },
     {
       "path": "tests/test_hvac_heatpump.py",
-      "size": 23459,
-      "sha256": "ccf48d3ac7e9a76dd78ff5431357f4fcf99c50ca6db6631788a4df9e81d4206a"
+      "size": 23458,
+      "sha256": "1740aac3a6b5b5c7f71c7bf369730f09daa804af614b308831ca19c21b42097c"
     },
     {
       "path": "tests/test_hvac_hx.py",
@@ -16014,8 +16109,8 @@
     },
     {
       "path": "tests/test_hvac_loads.py",
-      "size": 21522,
-      "sha256": "87613df324abc6e3a118cd75cb54454318f7db57f1930fd5c4feee93206f50e2"
+      "size": 21521,
+      "sha256": "711e95652f51038aa945862f039ee9568f5a83b082190587f6ff88b30cb130f9"
     },
     {
       "path": "tests/test_hvac_network.py",
@@ -16049,13 +16144,18 @@
     },
     {
       "path": "tests/test_hvac_refcycle.py",
-      "size": 17804,
-      "sha256": "3766acbad318cc5d8109646fed1ea33916684c977fbf8a2fc8b11ce7bbbe8b5c"
+      "size": 17803,
+      "sha256": "1e1ef5082abb760151fbf4b573a7e986312531c8d015d1cfbf18ebfb64169fe9"
     },
     {
       "path": "tests/test_hvac_renewables.py",
       "size": 25563,
       "sha256": "632cdcc0b4dcdfe6cf72e0a57bb0768d88291aa68f68be4d4bb3e42085335a4e"
+    },
+    {
+      "path": "tests/test_hvac_series_consistency.py",
+      "size": 17756,
+      "sha256": "6fd6c18dbde87f6a6325d7ad4f1bf2d45c0d4fa64405a87481ec40602d5de788"
     },
     {
       "path": "tests/test_hvac_solar.py",
@@ -16479,8 +16579,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5245,
-      "sha256": "5cdea8c8d3ba95c94b130d1aab82035c4f6cfcacc35029625a94f8cfca4d801b"
+      "size": 5284,
+      "sha256": "e9ffc50f142315a02cc9c95196bcc25234d7a55f839744855e011df6305ffbe7"
     }
   ]
 }
