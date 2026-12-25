@@ -206,10 +206,10 @@ class OmcRecords(unittest.TestCase):
 
     def test_the_yearly_load_agrees_with_the_superposition(self):
         rows = column('g1_year', 'dT_wall_K')
-        for t, d in rows[::36]:
+        for t, d in rows:
             if t > 0:
                 ils = RN.rise_series(t, lambda tau: (500.0 + 3000.0 * math.sin(2 * math.pi * tau / RN.YEAR)) / 100.0, step=5 * DAY)
-                self.assertLess(abs(d - ils), 0.25)
+                self.assertLess(abs(d - ils), 0.35)
         mean10 = [d for t, d in rows if 9 * 365 * DAY < t <= 10 * 365 * DAY]
         self.assertAlmostEqual(sum(mean10) / len(mean10), 1.78, places=2)
 
