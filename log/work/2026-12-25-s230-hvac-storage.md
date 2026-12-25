@@ -39,15 +39,15 @@
 ## 検証
 
 - 自分の試験 `tests/test_hvac_storage.py`: 28 件 OK（約 60 秒）。確かめる問いは 6 問で、解答の数字を計算し直して照合した（`--dump`）。試験は omc・通信・外部ライブラリを使わず、omc の記録（CSV）を読む。
-- 関連の試験（取り込み後）: `test_deep_dive_shape` 16 件、`test_curriculum_gaps` 21 件、`test_entry_docs_counts` 3 件、`test_references_status` 7 件が OK。
+- 関連の試験（取り込み後）: `test_hvac_storage` 28 件、`test_hvac_comfort` 27 件、`test_deep_dive_shape` 16 件、`test_curriculum_gaps` 21 件、`test_entry_docs_counts` 3 件、`test_references_status` 7 件が OK。
 - 地の文の字数（`prose_chars`）: L2-11 3975、L3-5 3736（試験の上限 4000、目安 2000〜4000）。
 - 一次情報: [1063]〜[1070]・[1072] は `curl -sL` で固定タグのファイルを取得して読んだ（本文）。[1071]・[1073]・[1074] は該当部分だけ（一部）。Wikipedia [1074] は二次資料。
 - 実行した範囲: 標準ライブラリの Python 3.14.7。omc は 1.28.0-dev.beta.2・Buildings 12.1.2 で 8 ケースを実行した（約 2.5 分、全部終了）。1.27.2・Buildings v12.1.0 では未実行。AixLib は未実行。実 FMU・実 CFD・実機は使っていない。
 - yomiyasu（3.4.1）: 2 ページに各 1 回（L3-5 は足した文のあとにもう 1 回）、run `20261225T102940Z-e9c87994`・`20261225T102941Z-f65003c2`・`20261225T104900Z-32d27256`、verify 合致。`meaning_risk` は 0 と 0 と 2（最後の 2 は足した文そのもの）。「版」を「バージョン」に替えていない。
-- 取り込み: main（b877a01、さらに e05b519）を `git merge main` で取り込んだ。衝突は `doc/sessions/README.md`・`doc/yomiyasu/README.md`・`doc/plan/rebuild.md` の末尾の行で、両方残した。取り込み後の `build_figures.py --check` は 57 モジュール・654 ファイル・差 0・エラー 0。`data/hvac-storage/` に差は出なかった。
-- 取り込み後の検査: `validate_repository.py` 0 件のエラー。`check_docs.py` は文書 932 件・相対リンク 2056 件・切れ 0 件。
-- サイト（`npm ci --ignore-scripts`、`ASTRO_TELEMETRY_DISABLED=1`）: `npm run build` 205 ページ OK、`tests/test_site_build.py` 16 件 OK（取り込み前）。取り込み後（main e05b519）も同じで、205 ページ OK・16 件 OK。
-- core の全群（`validate_all.py`、main e05b519 を取り込んだあと、ほかの worktree の core が終わるのを待って 1 回）: PASS 2154・FAIL 0・SKIP 0。
+- 取り込み: main（b877a01、e05b519、最後に 8810c79 = S231 の熱的快適 L2-18・L3-12）を `git merge main` で取り込んだ。衝突は 10 ファイル。`tests/test_deep_dive_shape.py` の `shares`（main の行の末尾に `'storage'` を足して 1 行）、`tests/validation_groups.json`（`test_hvac_comfort.py` の次に `test_hvac_storage.py`）、`book/references.md`（[1063]〜[1085] を番号順、件数の表は 本文 386・一部 90・要旨 204・未取得 3・不明 4・合計 687、番号のある出典 685）、`doc/research/sources-book.json`（main の版に自分の 12 件を id 1075 の前へ。main の項は変えていない）、`book/glossary.md`・`book/deep-dive/hvac/index.md`・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`（両方残した）、`handoff/manifest.json`（main の版を取り、作り直した）。取り込み後の `build_figures.py --check` は 58 モジュール・662 ファイル・差 0・エラー 0。`data/hvac-storage/` に差は出なかった。
+- 取り込み後の検査: `validate_repository.py` 0 件のエラー。`check_docs.py` は文書 937 件・相対リンク 2060 件・切れ 0 件。
+- サイト（`npm ci --ignore-scripts`、`ASTRO_TELEMETRY_DISABLED=1`）: 取り込み後（main 8810c79）に `npm run build` 208 ページ OK、`tests/test_site_build.py` 16 件 OK。
+- core の全群（`validate_all.py`、main 8810c79 を取り込んだあと、ほかの worktree の core が終わるのを待って 1 回）: PASS 2181・FAIL 0・SKIP 0（213d159 の取り込み前の版。213d159 の後は関連の試験だけ）。
 - 許可の拒否: 1 件（中身のない標準入力の Python 呼び出しを自動の確認が拒否した。私の誤りで、同じ呼び出しは別の方法で通さず、`.py` を書いて実行した）。
 - CPU の確認: 実行の前に別のコマンドで `top` の idle が 40 % 以上、利用可能メモリ 2000 MB 以上を確かめた。ほかの worktree の core が走っている間は自分の core を待った。omc は `pgrep -x omc` が空のとき 1 回だけ回した。
 - ステージした差分の漏洩検査: 追加行にログイン名・メール・トークン・ホスト名・課金・支払・支出上限・payment・spending limit・billing は 0 件（「token」は試験の関数名 `tokens`・`significant`・`matches` の引数名だけ。`/home/` は試験が「書いていないこと」を確かめる 1 行だけ）。`git log main..HEAD --format=%ae` は noreply だけ。`git ls-files data/hvac-storage data/hvac-storage-omc` は 23 件で、ディレクトリの 23 ファイルと一致。
