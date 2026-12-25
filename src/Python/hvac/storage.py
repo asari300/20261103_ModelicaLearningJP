@@ -144,8 +144,8 @@ def rate_bound(T, n, mdot, loss, cond, tau, enhanced, keff, c, visk=False):
     return b / c['C']
 
 
-def simulate(n, T_start, mdot, t_in, t_end, out_dt=10.0, dt_max=10.0, mix_average=False, **opt):
-    """Fourth-order Runge-Kutta with a step of 0.8 / rate_bound (at most dt_max), ending exactly on the multiples of out_dt.
+def simulate(n, T_start, mdot, t_in, t_end, out_dt=10.0, dt_max=2.0, mix_average=False, **opt):
+    """Fourth-order Runge-Kutta with a step of 0.1 / rate_bound (at most dt_max, 2 s), ending exactly on the multiples of out_dt.
     Returns the times and the temperatures (K) of all layers at those times.  mix_average=True also averages every inverted pair after each step."""
     c = opt.get('geom') or conductances(n)
     opt['geom'] = c
@@ -160,7 +160,7 @@ def simulate(n, T_start, mdot, t_in, t_end, out_dt=10.0, dt_max=10.0, mix_averag
         target = k * out_dt
         while t < target - 1e-9:
             lam = rate_bound(T, n, mdot, kw.get('loss', True), kw.get('cond', 1.0), kw.get('tau'), kw.get('enhanced', False), kw.get('keff'), c, kw.get('visk', False))
-            dt = min(dt_max, 0.8 / lam if lam > 0 else dt_max, target - t)
+            dt = min(dt_max, 0.1 / lam if lam > 0 else dt_max, target - t)
             k1 = derivs(T, n, mdot, t_in, **full)
             k2 = derivs([x + 0.5 * dt * y for x, y in zip(T, k1)], n, mdot, t_in, **full)
             k3 = derivs([x + 0.5 * dt * y for x, y in zip(T, k2)], n, mdot, t_in, **full)

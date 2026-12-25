@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 375 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 79 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 384 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 82 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 204 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 664 | 27 |
+| 合計 | | 676 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 662 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 674 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -928,3 +928,15 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1054] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-design-objects.tex — EnergyPlus Input Output Reference `group-design-objects.tex`（`Sizing:Parameters` の節。暖房・冷房の全体の倍率、平均の窓、夜の設定温度の緩和で予熱の流量が設計値を支配しうるという注意（出力例の倍率 1.3 は例で、勧める値ではない）。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
 [1055] https://raw.githubusercontent.com/NREL/EnergyPlus/develop/doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex — EnergyPlus Input Output Reference `group-location-climate-weather-file-access.tex`（`SizingPeriod:DesignDay` の節。設計日（夏・冬）の最高気温と日較差、日の最低が朝 5 時ごろ・最高が 15 時ごろ、ASHRAE の設計条件の表の 99.6 %（暖房）・1 %（冷房）の欄の記述。割合の定義の本文は読んでいない。掘り下げ hvac L2-17） 〔一部、2026-12-25〕
 [1056] https://en.wikipedia.org/wiki/Diversity_factor — Diversity factor（Wikipedia、英語）（diversity factor は個別の最大の合計 ÷ 全体の最大で 1 以上。coincidence factor はその逆数。simultaneity factor の定義は出典で分かれる。熱供給の分野では coincidence を diversity factor と呼び 1 未満になる。二次資料。掘り下げ hvac L2-17） 〔本文、2026-12-25〕
+[1063] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/PartialStratified.mo — Buildings v12.1.2 `Fluid/Storage/BaseClasses/PartialStratified.mo`（`nSeg`（既定 2、最小 2）、`tau` = 1 s、層の間と壁の熱コンダクタンスの式、層の体積 `VTan/nSeg`。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1064] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/Buoyancy.mo — Buildings v12.1.2 `Fluid/Storage/BaseClasses/Buoyancy.mo`（逆転した隣の層の間に k dT² の熱を流す浮力のモデル。k = V ρ c / τ / nSeg を W/K と宣言し dT² を掛ける。掘り下げ hvac L2-11・L3-5） 〔本文、2026-12-25〕
+[1065] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/ThirdOrderStratifier.mo — Buildings v12.1.2 `Fluid/Storage/BaseClasses/ThirdOrderStratifier.mo`（QUICK（3 次の風上）の面の温度の式、緩和係数 alpha = 0.5、両端の隣の面は 1 次の風上、nSeg ≥ 4。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1066] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/StratifiedEnhanced.mo — Buildings v12.1.2 `Fluid/Storage/StratifiedEnhanced.mo`（`nSeg` の既定 4 と、`ThirdOrderStratifier` の接続（`PartialStratified` を拡張）。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1067] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Stratified.mo — Buildings v12.1.2 `Fluid/Storage/Stratified.mo`（`port_a` を `vol[1]`、`port_b` を `vol[nSeg]` につなぎ、層を直列に接続する式。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1068] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/UsersGuide.mo — Buildings v12.1.2 `Fluid/Storage/UsersGuide.mo`（槽のモデル 3 つの説明、最上段が添字 1、断熱の外側の熱ポートと、つながない場合の扱い。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1069] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/Storage/BaseClasses/PartialStratified.mo — Buildings v12.1.0 `Fluid/Storage/BaseClasses/PartialStratified.mo`（CI が固定する v12.1.0 と手元の v12.1.2 で、同じパスの 4 ファイル（PartialStratified・Buoyancy・ThirdOrderStratifier・StratifiedEnhanced）がバイト単位で同一。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1070] https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/BaseClasses/HeatTransferLambdaEff.mo — AixLib v3.0.1 `Fluid/Storage/BaseClasses/HeatTransferLambdaEff.mo`（逆転した組の有効熱伝導率 λ_eff = √(g β ΔT/h) (2/3) ρ c κ h² と、定数（β 350e-6、κ 0.41、λ_water 0.64）。掘り下げ hvac L2-11・L3-5） 〔本文、2026-12-25〕
+[1071] https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/StorageDetailed.mo — AixLib v3.0.1 `Fluid/Storage/StorageDetailed.mo`（層の数 n（既定 5、最小 3）、層間の熱移動の差し替え（既定は伝導のみ）、最下層を 1 とする接続の判定。掘り下げ hvac L3-5） 〔一部、2026-12-25〕
+[1072] https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/BaseClasses/PartialStratified.mo — AixLib v3.0.1 `Fluid/Storage/BaseClasses/PartialStratified.mo`（ライブラリ名を置換して Buildings v12.1.2 の同じファイルと diff すると、差は注釈の末尾の 1 箇所。掘り下げ hvac L3-5） 〔本文、2026-12-25〕
+[1073] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Water/package.mo — Modelica Standard Library v4.1.0 `Modelica/Media/Water/package.mo`（`ConstantPropertyLiquidWater` の定数（cp 4184、密度 995.586、λ 0.598）。Buildings.Media.Water が拡張する。掘り下げ hvac L2-11・L3-5） 〔一部、2026-12-25〕
+[1074] https://en.wikipedia.org/wiki/Numerical_diffusion — Numerical diffusion（Wikipedia、英語）（数値拡散は、シミュレーションの媒体が実際より大きな拡散率を示す現象という定義。二次資料。掘り下げ hvac L2-11） 〔一部、2026-12-25〕

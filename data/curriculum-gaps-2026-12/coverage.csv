@@ -44,7 +44,7 @@ P09,物理,冷凍サイクル（p-h 線図・圧縮・凝縮・膨張・蒸発�
 P10,物理,冷媒の物性（Modelica.Media.R134a・CoolProp・REFPROP）,有,説明・実行（hvac L3-4。R134a のみ）,book/deep-dive/hvac/l3-4-r134a-media.md:1,R134a,R134a;R410A;R32;Refrigerants,,A06,浅,L3-4
 P11,物理,圧縮機のモデル（等エントロピー効率・体積効率・容量制御）,有,説明・実行（hvac L2-8・L2-9。効率・隙間容積の体積効率・インバータと発停）,book/deep-dive/hvac/l2-9-heat-pump-part-load.md:17,体積効率,体積効率;圧縮機効率;容量制御;スクロール,,A07,浅,L2-8;L2-9
 P12,物理,ヒートポンプの外気温依存・部分負荷・季節性能・霜取り,有,説明・実行（hvac L2-9・L2-10。R134a のサイクルの外気温依存・部分負荷・合成の気候での季節の COP・霜取りの損失の感度。APF・SCOP は定義の考え方だけ）,book/deep-dive/hvac/l2-10-seasonal-performance.md:50,霜取り,APF;SCOP;霜取り;デフロスト;定格能力,,A07,浅,L2-9;L2-10
-P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,ライブラリのパッケージ名だけ,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,成層;氷蓄熱;貯湯,A08,浅,L2-11;L3-5
+P13,物理,蓄熱槽（成層・氷蓄熱・PCM・潜熱蓄熱）,浅,成層の層モデルと Buildings・AixLib の部品は説明・実行（hvac L2-11・L3-5）。氷蓄熱・PCM・潜熱蓄熱は扱わない,book/chapters/13-aixlib.md:24,Storage,成層;氷蓄熱;貯湯;蓄冷;PCM,氷蓄熱;貯湯,A08,浅,L2-11;L3-5;L3-9
 P14,物理,気象データ（TMY・EPW・拡張アメダス・標準年）,浅,名前 1 回（合成の外気温だけ使う）,book/chapters/36-integrated-hvac.md:153,気象データ,TMY;EPW;アメダス;標準年;WeatherData,EPW;アメダス;標準年,A12,浅,L1-8;L3-6
 P15,物理,日射・太陽位置・窓の日射取得（SHGC・透過）,有,説明・実行（hvac L1-7・L2-14。合成の晴天）,book/deep-dive/hvac/l2-14-window-solar-gain.md:13,SHGC,太陽位置;SHGC;全天日射;太陽高度;日射熱取得,,A10,浅,L1-7;L2-14
 P16,物理,壁体の熱貫流・多層壁・非定常熱伝導・熱橋,浅,VDI 6007 の RC の壁要素を 1 段落,book/chapters/13-aixlib.md:32,VDI 6007,熱貫流;多層壁;熱橋;U値;応答係数,熱貫流;多層壁;熱橋,A09,浅,L1-6;L2-12;L3-12
