@@ -1,0 +1,13 @@
+{
+  "session": "S227",
+  "date": "2026-12-25",
+  "purpose": "hvac 掘り下げ資料の第 3 バッチ 5 ページ（L1-7・L1-8・L2-14・L2-15・L2-16）の本文の独立の監査の記録",
+  "files": {
+    "heating_variants.csv": "tests/test_hvac_bodies_h3.py --record の出力。L1-8 の年間の暖房（合成の気象 種 7）の変種（角度つきの SHGC、6 kW の上限、午前と午後の有効な日射）。標準ライブラリだけ、約 1 秒",
+    "epw_checks.csv": "出典 [1011] の欠測値の表（取り直した本文から書き写した）",
+    "egov_excerpt.txt": "出典 [1017] の e-Gov の応答（2026-12-25 に 1 回取得）から、監査で読んだ文だけの写し",
+    "source_checks.csv": "出典 21 件を取り直して照合した結果（各 URL を 1 回、既定の curl で取得。上流へは何も送っていない）"
+  },
+  "run_class": "実行した（手元の Python、標準ライブラリ）。omc は使っていない。気象は合成、USNO の値は data/hvac-solar-ref/usno_celnav.csv の読み取りだけ",
+  "reproduce": "python3 tests/test_hvac_bodies_h3.py --record"
+}
