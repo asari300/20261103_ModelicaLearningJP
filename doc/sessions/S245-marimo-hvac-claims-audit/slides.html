@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S245 hvac の marimo ノートの地の文の主張の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S245 hvac の marimo ノートの地の文の主張の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S245 · 2026-12-26 · hvac</span>
+  <h1>hvac の marimo ノートの地の文の主張の監査</h1>
+  <p class="lead">f 文字列の外に手で書いた主張 116 件を、部品が許す範囲の両端・中央・既定で確かめた。</p>
+  <div class="big">成り立つ <b>95</b>・条件つき <b>16</b>・誤り <b>5</b>。文だけを、先に失敗する試験で守って直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>7 本のノートの地の文から、比例・大小・単調・極限・原因・定義・手書きの数字を取り出す</li>
+    <li>関数を範囲の両端・中央・既定で呼び、「いつでも」が成り立つかを確かめる</li>
+    <li>成り立たない主張は、失敗する試験を先に書き、文だけを最小に直す</li>
+    <li>数字・部品・関数・既定値は変えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>ノートごとの内訳</h1>
+  <table>
+    <tr><th>ノート</th><th>主張</th><th>成り立つ</th><th>条件つき</th><th>誤り</th></tr>
+    <tr><td>湿り空気</td><td>17</td><td>13</td><td>3</td><td>1</td></tr>
+    <tr><td>熱交換器</td><td>20</td><td>16</td><td>2</td><td>2</td></tr>
+    <tr><td>ポンプとファン</td><td>17</td><td>15</td><td>2</td><td>0</td></tr>
+    <tr><td>壁体</td><td>16</td><td>13</td><td>3</td><td>0</td></tr>
+    <tr><td>冷凍サイクル</td><td>12</td><td>12</td><td>0</td><td>0</td></tr>
+    <tr><td>換気</td><td>16</td><td>12</td><td>3</td><td>1</td></tr>
+    <tr><td>日射</td><td>18</td><td>14</td><td>3</td><td>1</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">誤り</span>
+  <h1>誤りだった 5 件</h1>
+  <table>
+    <tr><th>ノート</th><th>前</th><th>後</th></tr>
+    <tr><td>湿り空気</td><td>最良の式は範囲で変わる</td><td>5 式の最良は Buck のまま。入れ替わるのは Magnus 型の中</td></tr>
+    <tr><td>熱交換器</td><td>NTU を限りなく大きくした有効度</td><td>NTU = 1000 の値。Cr = 1 の向流は 0.9990</td></tr>
+    <tr><td>熱交換器</td><td>R は抵抗の比</td><td>R = hA_空気 / hA_水（熱伝達の比）</td></tr>
+    <tr><td>換気</td><td>圧力差の最大（上端）</td><td>床の高さの圧力差 −1.23 Pa（上端は +1.37 Pa）</td></tr>
+    <tr><td>日射</td><td>緯度が高いほど冬至との差が縮む</td><td>25 度付近まで広がり、そこから縮み 62.7 度で逆転</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">条件つき</span>
+  <h1>既定では真で、別の値で偽になる主張</h1>
+  <ul>
+    <li>顕熱比は ADP を上げると 1 に近づく: 既定の入口では ADP 9 ℃ 前後で最小</li>
+    <li>2 台でも流量は 2 倍にならない: 全速で成り立つ。回転数 0.5 の静揚程 5〜9 m は 1 台が止まる</li>
+    <li>セルを増やすと 2 次で近づく: 8 個以上。周期 1 h の少ないセルは符号も変わる</li>
+    <li>夏至の昼は庇が全部遮る: 既定の出 0.5 m と庇までの高さ 0.3 m 以下だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_marimo_dd_hvac_claims
+.venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_hvac_psychro.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">20</span><span class="l">直す前に失敗した試験</span></div>
+    <div class="kpi"><span class="n">62</span><span class="l">通る試験</span></div>
+    <div class="kpi"><span class="n">63</span><span class="l">動かした部品（不具合 0）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>温度差 0 の <code>one_zone_stack</code> の <code>ZeroDivisionError</code>（既定は直さない）</li>
+    <li><code>eps_limit</code> の返す値（既定は今のまま）</li>
+    <li>第 2 バッチのノートにも同じ型の一覧と試験を足すか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

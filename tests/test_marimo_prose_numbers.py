@@ -57,6 +57,20 @@ ALLOW = {
     'ch25_cosim_step.py': {
         '6回': 'file:src/marimo/ch25_cosim_step.py:loop_iterate(_rs, 1.0, 6)',  # 表の行数
     },
+    # S245: 地の文の主張の監査（tests/test_marimo_dd_hvac_claims.py）で足した数字。根拠は監査の一覧 data/marimo-hvac-claims-2026-12/claims.csv の確かめ方の欄
+    'dd_hvac_envelope.py': {
+        '2.5%': 'file:data/marimo-hvac-claims-2026-12/claims.csv:室温は 5 K で 2.5 %',
+    },
+    'dd_hvac_hx.py': {
+        '0.5倍': 'file:data/marimo-hvac-claims-2026-12/claims.csv:0.5〜0.61 倍',
+        '0.6倍': 'file:data/marimo-hvac-claims-2026-12/claims.csv:0.5〜0.61 倍',
+        '10000W': 'file:data/marimo-hvac-claims-2026-12/claims.csv:10000 W/K で最大 0.04 %',
+        '0.04%': 'file:data/marimo-hvac-claims-2026-12/claims.csv:10000 W/K で最大 0.04 %',
+        '1.6%': 'file:data/marimo-hvac-claims-2026-12/claims.csv:40000 W/K で最大 1.6 %',
+    },
+    'dd_hvac_vent.py': {
+        '86%': 'file:data/marimo-hvac-claims-2026-12/claims.csv:0.13・0.21・0.43・0.86',
+    },
     'dd_optimization_constrained.py': {
         '10倍': 'file:src/Python/optimization/kkt.py:mu=10.0',  # 拡大ラグランジュ法の既定の μ と、罰則法の μ の等比
     },
