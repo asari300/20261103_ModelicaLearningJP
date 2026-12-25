@@ -138,8 +138,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L3-3 | [配管網と圧力の基準](l3-3-network-pressure.md) | MSL の配管網の例。膨張タンクと閉鎖系の圧力の決まり方 | L2-4 | omc で実行 | あり |
 | L3-4 | [冷媒の物性と R134a](l3-4-r134a-media.md) | MSL の R134a の使い方と、サイクルの計算 | L1-5 | omc で実行 | あり |
 | L3-5 | [蓄熱槽のライブラリ部品](l3-5-storage-components.md) | Buildings と AixLib の蓄熱槽の部品の読み方 | L2-11 | omc で実行 | あり |
-| L3-6 | [気象ファイルの読み込み](l3-6-weather-reader.md) | ReaderTMY3 で気象ファイルを入力にする | L1-8 | omc で実行 | あり |
-| L3-7 | [空調機と VAV の組立](l3-7-ahu-vav-assembly.md) | 空調機と VAV を部品から組み立てる。手元で動くかは書くときに確かめる | L1-2・L2-2・L1-4 | 実験（Python）・omc で実行 | あり |
+| L3-6 | [気象ファイルの読み込み](l3-6-weather-reader.md) | ReaderTMY3 で TMY3 の `.mos` を入力にする。EPW の変換は載せていない | L1-8 | omc で実行 | あり |
+| L3-7 | [空調機と VAV の組立](l3-7-ahu-vav-assembly.md) | 顕熱だけの理想のコイルと 2 枝の VAV を組み、`VAVReheat` は checkModel だけ | L1-2・L2-2・L1-4 | 実験（Python）・omc で実行 | あり |
 | L3-8 | 熱源プラントの組立 | 冷水系統とチラープラントの組立。手元で動くかは書くときに確かめる | L2-4・L3-7 | 読むだけ | 準備中 |
 | L3-9 | チラーと冷却塔 | チラーと冷却塔の部品の読み方 | L2-2・L2-8 | omc で実行 | 準備中 |
 | L3-10 | [地中熱と太陽熱](l3-10-ground-solar-thermal.md) | 地中熱交換器と太陽熱集熱器の部品の読み方 | L2-2 | omc で実行 | あり |

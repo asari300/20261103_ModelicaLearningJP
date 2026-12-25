@@ -1,0 +1,14 @@
+quantity,value
+row_0_equals_row_1_in_columns_2_to_30,True
+rows,8760
+global_table_sum_kWh_m2,1670.22
+global_akima_integral_kWh_m2,1670.22
+global_akima_clipped_integral_kWh_m2,1670.355
+direct_table_sum_kWh_m2,1977.576
+direct_akima_integral_kWh_m2,1977.576
+direct_akima_clipped_integral_kWh_m2,1978.003
+diffuse_table_sum_kWh_m2,556.451
+diffuse_akima_integral_kWh_m2,556.451
+diffuse_akima_clipped_integral_kWh_m2,556.492
+temperature_table_mean_degC,10.8755
+temperature_akima_mean_no_shift_degC,10.87534
