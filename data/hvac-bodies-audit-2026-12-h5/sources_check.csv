@@ -30,6 +30,6 @@ source,page,claim_checked,result,fix
 1085,l3-12-domestic-codes.md,BEST が省エネ基準対応ツールを 2020 年度にリリース,confirmed,
 1017,l2-18-thermal-comfort.md,空気調和設備のある居室の基準（衛生法施行令）,not checked,この監査の再取得の対象外
 989,l2-18-thermal-comfort.md,Wikipedia の Operative temperature,not checked,この監査の再取得の対象外
-law_excerpt,l3-12-domestic-codes.md,data/hvac-comfort-ref/law_excerpt.txt の [1][2] の 9 文が e-Gov の応答の本文そのまま,confirmed,law_check.csv に応答の SHA-256 と版を記録
+law_excerpt,l3-12-domestic-codes.md,data/hvac-comfort-ref/law_excerpt.txt の [1][2] の 8 文が e-Gov の応答の本文そのまま,confirmed,law_check.csv に応答の SHA-256 と版を記録
 law_excerpt,l3-12-domestic-codes.md,law_excerpt.txt の [3]（[1017] の施行令）,not checked,この監査の再取得の対象外
 1051-1055,l1-9-heat-load.md;l2-17-peak-load-sizing.md,develop の URL の固定,corrected,5 件をタグ v26.2.0 の URL にして、同じ記述が読めることを確かめた

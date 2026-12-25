@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S234 hvac 第 5 バッチ 4 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S234 hvac 第 5 バッチ 4 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S234 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 5 バッチ 4 ページの独立の監査</h1>
+  <p class="lead">熱負荷の 2 ページ、熱的快適と国内の規準の 2 ページ、演習 12 問を読み直し、確認できた指摘 23 件を、先に失敗する試験で守ってから直した。</p>
+  <div class="big">数字そのものが違った誤りは <b>3 件</b>。理由と条件の書き落としが多い</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S228・S231 の 4 ページと演習 12 問を、理由・条件・単位と基準・出典の順に読み直す</li>
+    <li>再計算で再現できた指摘だけ直し、法令の言い換えは e-Gov の応答と照合する</li>
+    <li>出典 [1051]〜[1055] をタグに固定し、古い「準備中」11 行をリンクに直す</li>
+    <li>有料の規格と国内の算定プログラムの式・係数は、読まず・写さず・実装しない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L1-9 質量があるのに最大が上がる</td><td>外気温や内部発熱の山と重なるためと考えられる。1500 通りのうち 63 通り</td><td>外気温の山と重なるため（日射 0 で 0 通り、外気温一定で 7 通り）。-180° と 180° が同じ向きなので 1440 通りのうち 49 通り</td></tr>
+    <tr><td>L1-9 1 日の合計は変わらない</td><td>無条件</td><td>周期の定常でだけ。最初の日は 1671 W·h が質量に残る</td></tr>
+    <tr><td>L2-17 不足の時間</td><td>温度が 1 % を超える 88 時間のうちの不足</td><td>88 時間に入るのは 5・9・3 時間。残りは設計値より 0.1〜0.25 K 低い</td></tr>
+    <tr><td>L2-17 定格 2.67 倍</td><td>外気の低下だけの話に読める</td><td>能力 0.37 倍は、外気 0.50 倍と送水 0.83 倍の積</td></tr>
+    <tr><td>L2-18 0.25 K</td><td>窓の面積の表の範囲</td><td>距離の表の範囲。面積の表では 0.20 K</td></tr>
+    <tr><td>L3-12 更新</td><td>年 2 回更新される</td><td>原則 4 月と 10 月。履歴はほかの月も並ぶ</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h5
+H5_BEFORE_DIR=&lt;直す前の複製&gt; .venv/bin/python -m unittest tests.test_hvac_bodies_h5
+.venv/bin/python data/hvac-bodies-audit-2026-12-h5/build_h5_records.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">25</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">34</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">23</span><span class="l">確認済みの指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>coverage の V11 を「浅」にするか（HASP・SHASE は読んだ資料に出てこない）</li>
+    <li>L1-6 の内側の膜抵抗 0.13 と、算定の解説書の 1/0.11 の違いを注にするか</li>
+    <li>S228 の記録の「1500 通り・63」を残すか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

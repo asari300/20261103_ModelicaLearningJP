@@ -116,7 +116,7 @@ class HeatLoadL19(unittest.TestCase):
         self.assertFalse(raises(t, area=0.0))
         self.assertEqual(raises(flat), bool(int(worst['still_raises_with_constant_outdoor_temperature'])))
         text = page(L19)
-        self.assertIn('49 通りは、日射を 0 にすると 0 通り、外気温を一定にすると 7 通りに減ります', text)
+        self.assertIn('49 通りは日射を 0 にすると 0 通り、外気温を一定にすると 7 通りに減ります', text)
         self.assertIn('遅れた日射が外気温の山と重なるためで、内部発熱を 0 にしても 42 通り残ります', text)
         self.assertNotIn('遅れた日射が外気温や内部発熱の山と重なるためと考えられますが、重なりの有無は切り分けていません', text)
         self.assertIn('窓の日射の放射の割合 0・0.3・0.7・1', text)
@@ -197,7 +197,7 @@ class PeakLoadL217(unittest.TestCase):
         rows = {r['case']: float(r['capacity_over_rated']) for r in csv_rows('capacity_split.csv')}
         self.assertAlmostEqual(rows['design outdoor temperature and the water of the heating curve'], 0.3741, delta=0.0005)
         text = page(L217)
-        for s in ('暖房曲線（L2-10）の送水温度は、-9.6 ℃で 54.6 ℃です', '外気の低下だけなら 0.50 倍、送水の上昇だけなら 0.83 倍で、両方で 0.37 倍です'):
+        for s in ('暖房曲線（L2-10）の送水温度は -9.6 ℃で 54.6 ℃です', '外気の低下だけなら 0.50 倍、送水の上昇だけなら 0.83 倍で、両方で 0.37 倍です'):
             self.assertIn(s, text)
         ex = read(LOADS_EX)
         self.assertIn('設計点（外気 -9.6 ℃、送水 54.6 ℃）の能力は定格点（外気 7 ℃・送水 35 ℃）の 0.37 倍', ex)
@@ -272,7 +272,7 @@ class ComfortL218(unittest.TestCase):
 
     def test_the_wikipedia_statement_about_pmv_is_attributed_as_the_article_writes_it(self):
         text = page(L218)
-        self.assertIn('Wikipedia は、快適域を PMV の推奨の限度 -0.5〜+0.5 の内側とし、ASHRAE 55 は居住者の 80 % 以上の満足を求めると書きます', text)
+        self.assertIn('Wikipedia は快適域を PMV の推奨の限度 -0.5〜+0.5 の内側とし、ASHRAE 55 は居住者の 80 % 以上の満足を求めると書きます', text)
         self.assertNotIn('ASHRAE 55 は PMV の範囲を -0.5〜+0.5', text)
 
     def test_the_answers_of_the_exercises_hold(self):
