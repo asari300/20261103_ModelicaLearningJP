@@ -6,14 +6,14 @@
 
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
-| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 359 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 55 | 4 |
+| `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 361 | 21 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 62 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 203 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 2 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 623 | 27 |
+| 合計 | | 632 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 621 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 630 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -872,3 +872,17 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [994] https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps — OpenStax University Physics Volume 2, 4.3 Refrigerators and Heat Pumps（冷凍機とヒートポンプの COP の定義。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
 [995] https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle — OpenStax University Physics Volume 2, 4.5 The Carnot Cycle（Carnot の COP が作動流体によらないという記述。数式は文字として読めていない。掘り下げ hvac L1-5） 〔一部、2026-12-25〕
 [996] https://doi.org/10.1063/1.555958 — Tillner-Roth and Baehr (1994), HFC-134a の基礎式、J. Phys. Chem. Ref. Data 23, 657-729（Crossref の書誌と要旨のみ。170〜455 K、70 MPa まで。掘り下げ hvac L3-4） 〔要旨、2026-12-25〕
+
+### 掘り下げ資料で足した出典（熱流体・設備の物理 L2-15・L2-16、S223）
+
+`book/deep-dive/hvac/` の換気と多室のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。2026-12-25 の確認。
+
+[1015] https://en.wikipedia.org/wiki/Stack_effect — Stack effect（圧力差 `ΔP = C a h (1/T_o - 1/T_i)` と `C = 0.0342 K/m`。掘り下げ hvac L2-15） 〔一部、2026-12-25〕
+[1016] https://en.wikipedia.org/wiki/Air_changes_per_hour — Air changes per hour（換気回数の定義、減衰の式、人数を見ないこと。掘り下げ hvac L2-15） 〔一部、2026-12-25〕
+[1017] https://laws.e-gov.go.jp/api/2/law_data/345CO0000000304?response_format=json — 建築物における衛生的環境の確保に関する法律施行令（二酸化炭素の含有率が百万分の千以下。掘り下げ hvac L2-15） 〔一部、2026-12-25〕
+[1018] https://en.wikipedia.org/wiki/Carbon_dioxide — Carbon dioxide（人体の CO2 は 1 日に約 1.0 kg、大気は 428 ppm（2025 年 7 月）。掘り下げ hvac L2-15） 〔一部、2026-12-25〕
+[1019] https://en.wikipedia.org/wiki/Infiltration_%28HVAC%29 — Infiltration (HVAC)（隙間風が風・負圧・煙突効果で生じること。掘り下げ hvac L2-15） 〔一部、2026-12-25〕
+[1020] https://www.nist.gov/services-resources/software/contam — NIST CONTAM（機械・風・浮力による室間の流れと汚染物質の濃度を扱う。掘り下げ hvac L2-16） 〔一部、2026-12-25〕
+[1021] https://en.wikipedia.org/wiki/Blower_door — Blower door（`Q = C ΔP^n`、指数は 0.5〜1。掘り下げ hvac L2-15・L2-16） 〔一部、2026-12-25〕
+[1022] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Coefficient_V_flow.mo — Buildings v12.1.2 `Airflow/Multizone/Coefficient_V_flow.mo`（`V̇ = C Δp^m`。Dols と Walton は、試験結果が無いとき m = 0.6〜0.7 を勧める。掘り下げ hvac L2-15） 〔本文、2026-12-25〕
+[1023] https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Airflow/Multizone/Examples/CO2TransportStep.mo — Buildings v12.1.2 `Airflow/Multizone/Examples/CO2TransportStep.mo`（3 室のモデルに CO2 の発生源を足し、室間の輸送を見る例。掘り下げ hvac L2-16） 〔本文、2026-12-25〕
