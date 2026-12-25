@@ -5,13 +5,14 @@
 - omc を呼ぶのはこのスクリプトだけ。図と照合（src/Python/figures/fig_hvac_storage.py）は書いた CSV から作り、omc を要らない
 - 実行の前に idle CPU 40 % 以上・利用可能メモリ 2000 MB 以上・ほかの omc が居ないことを待つ（60 秒おき、最大 15 回。満たさなければ実行しない）
 - 一時フォルダで buildModel し、終わったら消す
-- 実行する例: 自作の StorageExperiments（Buildings 12.1.2。Modelica は Buildings が使う 4.0.0）
+- 実行する例: 自作の StorageExperiments（Buildings 12.1.2。Modelica は 4.1.0。Buildings 12.1.2 の uses が 4.1.0 で、getVersion の答えを provenance.json に書く。S236）
   放熱（Case10・Case20・Case40・Enh10・Enh20。60 度の槽の下に 20 度の水を 0.25 kg/s、5400 s）、待機（Case10、流量 0、86400 s）、
   逆転（Case20、下半分が 60 度・上半分が 20 度、流量 0、7200 s、tau = 1 s と 60 s）
 """
 import csv
 import datetime
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -66,8 +67,9 @@ def run(cmd, cwd):
 def build(tmp, cls, stop, intervals):
     mos = Path(tmp) / 'build.mos'
     mos.write_text('\n'.join([
-        'loadModel(Modelica, {"4.0.0"}); getErrorString();',
+        'loadModel(Modelica, {"4.1.0"}); getErrorString();',
         'loadModel(Buildings, {"12.1.2"}); getErrorString();',
+        'getVersion(Modelica);',
         f'loadFile("{MO}"); getErrorString();',
         f'cd("{tmp}");',
         f'buildModel({SE}{cls}, stopTime={stop}, numberOfIntervals={intervals}, tolerance=1e-8, outputFormat="csv"); getErrorString();',
@@ -92,9 +94,11 @@ def main():
         for tag, cls, n, stop, intervals, every, override in CASES:
             work = tmp / tag
             work.mkdir()
-            build(work, cls, stop, intervals)
+            blog = build(work, cls, stop, intervals)
+            versions = re.findall(r'^"([0-9][^"]*)"$', blog, re.M)
+            msl = versions[0] if versions else 'see the build log'
             result = work / 'result.csv'
-            cmd = [str(work / (SE + cls)), f'-r={result}', '-outputFormat=csv', f'-variableFilter={FILTER}']
+            cmd = [str(work / (SE + cls)), f'-r={result}', '-outputFormat=csv', f'-variableFilter={FILTER}', '-lv=LOG_STATS']
             if override:
                 cmd.append(f'-override={override}')
             rc, log = run(cmd, work)
@@ -115,15 +119,17 @@ def main():
                     r = grid[t]
                     w.writerow([f'{t:g}', g(r['tan.Ql_flow'])] + [g(r[f'tan.vol[{i + 1}].T']) for i in range(n)])
             ok = 'The simulation finished successfully' in log
+            found = re.search(r'solver: (\w+)', log)
+            solver = found.group(1) if found else 'unknown'
             notes.append(f'{tag}: {SE}{cls} nSeg {n}, stopTime {stop}, {len(rows)} raw rows, {len(keep)} kept, overrides "{override}", finished {ok}')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     prov = {
-        'omc': omc_version, 'buildings': '12.1.2', 'modelica': '4.0.0 (the version Buildings 12.1.2 uses; MSL 4.1.0 is not loaded)', 'date': datetime.date.today().isoformat(),
+        'omc': omc_version, 'buildings': '12.1.2', 'modelica': f'{msl} (getVersion(Modelica) after loadModel(Modelica, 4.1.0) and loadModel(Buildings, 12.1.2); the Buildings 12.1.2 package declares uses(Modelica(version="4.1.0")))', 'date': datetime.date.today().isoformat(),
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin) and Buildings v12.1.0 (the version CI pins)',
         'command': 'python3 src/Modelica/hvac-experiments/storage/refresh_hvac_storage.py',
         'model': 'src/Modelica/hvac-experiments/storage/StorageExperiments.mo (tank 1 m3, 1.5 m, insulation 0.1 m of 0.04 W/(m K), ambient 20 degC, Buildings.Media.Water)',
-        'solver': 'omc default (dassl), tolerance 1e-8, output interval of the stopTime / number of intervals in the notes',
+        'solver': f'omc default ({solver}; the LOG_STATS line of the last run), tolerance 1e-8, output interval of the stopTime / number of intervals in the notes',
         'cases': notes,
         'timing': 'wall times are not stored (they change from run to run)',
     }

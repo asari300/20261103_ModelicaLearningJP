@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S236 hvac 第 6 バッチ 4 ページの独立の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S236 hvac 第 6 バッチ 4 ページの独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S236 · 2026-12-25 · hvac</span>
+  <h1>hvac 第 6 バッチ 4 ページの独立の監査</h1>
+  <p class="lead">蓄熱槽の 2 ページ、公称値とゼロ流量の 2 ページ、演習 12 問を読み直し、再現できた誤りを、先に失敗する試験で守ってから直した。</p>
+  <div class="big">基準・条件・理由の書き落としが多い。数字そのものが違ったのは <b>1 件</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>S230・S232 の 4 ページと演習 12 問を、理由・条件・一般化・単位と基準・出典の順に読み直す</li>
+    <li>読んで論証しただけの指摘は、再計算か omc の対照で再現してから直す</li>
+    <li>手元の omc で、読み込まれた Modelica の版、<code>inverse</code> 注釈、<code>dTMax</code> の検査、許容誤差を確かめ直す</li>
+    <li>25 個の出典を、行番号と文面まで照合する</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>主な誤りと直し方</h1>
+  <table>
+    <tr><th>場所</th><th>前</th><th>後</th></tr>
+    <tr><td>L3-5 Modelica の版</td><td>4.0.0（4.1.0 は読み込まない）</td><td>4.1.0。<code>getVersion</code> の答えで確かめた</td></tr>
+    <tr><td>L3-5 残った 9.3e-6 K</td><td>積分誤差かモデルの差か、分けていない</td><td>omc の許容誤差。1e-11 で 1.3e-8 K</td></tr>
+    <tr><td>L2-11 AixLib の伝導率</td><td><code>λ_eff</code> に置き換える</td><td>水の 0.64 W/(m K) に足す</td></tr>
+    <tr><td>L2-6 5.37 %</td><td>基準なし</td><td><code>m_flow_nominal</code> に対して</td></tr>
+    <tr><td>L2-6 <code>dTMax</code> の検査</td><td>公称値は関わらない</td><td>流量が下限を上回るあいだだけ。1e5 kg/s では検査が働かない</td></tr>
+    <tr><td>L2-7 流量から差圧</td><td>11.3 倍（流量の式）</td><td>omc の既定は 21.3 倍（差圧の式の逆）。両方を書いた</td></tr>
+    <tr><td>L2-7 幅を狭くした反復</td><td>どの初期値も収束しない</td><td>表の初期値が領域の外だったため。中からは 3〜7 回</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>進め方</h1>
+  <svg class="fig" viewBox="0 0 800 220" role="img" aria-label="読む、再計算と対照、失敗する試験、直す、の順">
+    <rect class="svg-box" x="20" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="95" y="116" text-anchor="middle">読む</text>
+    <line class="svg-line" x1="170" y1="110" x2="220" y2="110"/>
+    <rect class="svg-box" x="220" y="80" width="150" height="60" rx="10"/>
+    <text class="svg-text-b" x="295" y="116" text-anchor="middle">再計算・対照</text>
+    <line class="svg-line" x1="370" y1="110" x2="420" y2="110"/>
+    <rect class="svg-box-accent" x="420" y="80" width="170" height="60" rx="10"/>
+    <text class="svg-text-b" x="505" y="116" text-anchor="middle">失敗する試験</text>
+    <line class="svg-line" x1="590" y1="110" x2="640" y2="110"/>
+    <rect class="svg-box" x="640" y="80" width="140" height="60" rx="10"/>
+    <text class="svg-text-b" x="710" y="116" text-anchor="middle">直す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_hvac_bodies_h6
+H6_BEFORE_DIR=&lt;直す前の複製&gt; .venv/bin/python -m unittest tests.test_hvac_bodies_h6
+python3 data/hvac-bodies-audit-2026-12-h6/run_h6_omc.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">21</span><span class="l">直す前の失敗</span></div>
+    <div class="kpi"><span class="n">26</span><span class="l">試験</span></div>
+    <div class="kpi"><span class="n">20</span><span class="l">確認済みの指摘</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断の待ち</h1>
+  <ul>
+    <li>Courant 数の記号を <code>Co</code> に替えたまま進めてよいか</li>
+    <li>v12.1.0 の 3 ファイルの同一性を、取得して確かめるか</li>
+    <li>omc 1.27.2 での対照の再実行（手元は 1.28.0-dev）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
