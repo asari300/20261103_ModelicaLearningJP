@@ -296,6 +296,11 @@ class StaleLinesAndSources(unittest.TestCase):
             self.assertIn(f'[1027] [EnergyPlus Engineering Reference（`coils.tex`、タグ v26.2.0）]({tag})', text)
             self.assertNotIn('raw.githubusercontent.com/NREL/EnergyPlus/develop/', text)
 
+    def test_no_hvac_page_cites_the_moving_branch_for_coils_tex(self):
+        # [1027] を引く別のページ（L2-17 ほか）も、references.md と同じタグの URL でなければ test_deep_dive_shape が落ちる
+        for path in sorted(DEEP.glob('l*.md')):
+            self.assertNotIn('NREL/EnergyPlus/develop/doc/engineering-reference/src/simulation-models-encyclopedic-reference-001/coils.tex', read(path), path.name)
+
     def test_exercise_wording(self):
         text = read(DEEP / 'exercises/heatpump.md')
         self.assertIn('全負荷にも同じ補機を足した COP と同じになる補機', text)
