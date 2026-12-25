@@ -1,0 +1,34 @@
+BareBld: initialization finished successfully with 3 homotopy steps
+BareBldNoRev: initialization finished successfully with 3 homotopy steps
+BldSweep: initialization finished successfully with 3 homotopy steps
+BldSweepFromDp: initialization finished successfully without homotopy method
+FarFromNominal m_flow=0.001: t=0.000000: ((noEvent(abs(hea.Q_flow) < 836800.0 * max(0.001 * hea.vol.steBal.m_flow_small, abs(src.m_flow)))), hea.Q_flow=1000, hea.vol.steBal.m_flow_small=0.0001, src.m_flow=0.001) --> "In FarFromNominal.hea.vol.steBal: The heat flow rate equals 1000 W and the mass flow rate equals 0.001 kg/s, which results in a temperature difference 239.006 K > dTMax=200 K. This may indicate that energy is not conserved for small
+FarFromNominal: initialization finished successfully without homotopy method
+FunctionProbe: initialization finished successfully without homotopy method
+NominalAttribute1: initialization finished successfully without homotopy method
+NominalAttributeBig: initialization finished successfully without homotopy method
+NominalAttributeRight: initialization finished successfully without homotopy method
+OrificeClassic: initialization finished successfully without homotopy method
+OrificeEpsRe: initialization finished successfully without homotopy method
+SwD001: initialization finished successfully with 3 homotopy steps
+SwD01: initialization finished successfully with 3 homotopy steps
+SwP2: initialization finished successfully with 3 homotopy steps
+SwP6: initialization finished successfully with 3 homotopy steps
+ZeroFlowBld: initialization finished successfully with 3 homotopy steps
+ZeroFlowBldNoRev: initialization finished successfully with 3 homotopy steps
+ZeroFlowMsl: initialization finished successfully with 3 homotopy steps
+ZeroFlowMslNoRev: initialization finished successfully with 3 homotopy steps
+ZfD0001: initialization finished successfully with 3 homotopy steps
+ZfD001: initialization finished successfully with 3 homotopy steps
+ZfD003: initialization finished successfully with 3 homotopy steps
+ZfD01: initialization finished successfully with 3 homotopy steps
+bare_norev: t=15.120000: ((res.m_flow >= 0.0 and res.m_flow <= 1e5), res.m_flow=-0.01177698865873502) --> "Variable violating min/max constraint: 0.0 <= res.m_flow <= 1e5, has value: -0.011777"
+build: Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates p
+vol_bld_norev: error: No event found, but assert was triggered. Throwing now!
+vol_bld_norev: t=15.000000: ((res1.m_flow >= 0.0 and res1.m_flow <= 1e5), res1.m_flow=-4.987186022916559e-14) --> "Variable violating min/max constraint: 0.0 <= res1.m_flow <= 1e5, has value: -4.98719e-14"
+vol_bld_norev: t=15.000000: ((res2.m_flow >= 0.0 and res2.m_flow <= 1e5), res2.m_flow=-4.987186022916559e-14) --> "Variable violating min/max constraint: 0.0 <= res2.m_flow <= 1e5, has value: -4.98719e-14"
+vol_bld_norev: t=15.120000: ((res1.m_flow > (-vol.m_flow_small)), res1.m_flow=-0.02209998046438378, vol.m_flow_small=0.0001) --> "In ZeroFlowBldNoRev.vol: Model has flow reversal, but the parameter allowFlowReversal is set to false. m_flow_small = 0.0001 ports[1].m_flow = -0.0221 "
+vol_msl_norev: error: No event found, but assert was triggered. Throwing now!
+vol_msl_norev: t=15.120000: ((orifice1.m_flow > (-orifice1.m_flow_small)), orifice1.m_flow=-0.05013190577537824, orifice1.m_flow_small=0.01) --> "Reversing flow occurs even though allowFlowReversal is false"
+vol_msl_norev: t=15.120000: ((orifice1.m_flow > (-orifice2.m_flow_small)), orifice1.m_flow=-0.05013190577537824, orifice2.m_flow_small=0.01) --> "Reversing flow occurs even though allowFlowReversal is false"
+vol_msl_norev: t=15.120000: ((orifice1.m_flow >= 0.0 and orifice1.m_flow <= 1e5), orifice1.m_flow=-0.05013190577537824) --> "Variable violating min/max constraint: 0.0 <= orifice1.m_flow <= 1e5, has value: -0.0501319"

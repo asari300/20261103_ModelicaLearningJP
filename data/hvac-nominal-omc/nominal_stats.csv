@@ -1,0 +1,10 @@
+nominal,setting,solver,steps,error_test_failures,convergence_failures,jacobian_evals,state_events,time_events
+nominal=1,default,cvode,84,5,2,4,0,1
+nominal=1,dassl,dassl,80,3,0,36,0,1
+nominal=1,default_tol1e-9,cvode,213,15,0,5,0,1
+nominal=1e-3,default,cvode,212,12,0,4,0,1
+nominal=1e-3,dassl,dassl,191,7,0,56,0,1
+nominal=1e-3,default_tol1e-9,cvode,455,12,0,9,0,1
+nominal=1e3,default,cvode,31,0,2,4,0,1
+nominal=1e3,dassl,dassl,37,0,0,31,0,1
+nominal=1e3,default_tol1e-9,cvode,86,4,2,4,0,1
