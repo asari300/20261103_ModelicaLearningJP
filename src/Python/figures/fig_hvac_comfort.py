@@ -134,7 +134,7 @@ def extra():
             'n_star': K.breakeven_ach(1.0), 'n_star_hc': {hc: K.breakeven_ach(1.0, hc_body=hc) for hc in (1.5, 3.0, 5.0, 10.0)},
             'air_single': K.air_for_operative(0.5, 20.0, 'single'), 'air_u2': K.air_for_operative(0.5, 20.0, 'u2'), 'air_single4': K.air_for_operative(4.0, 20.0, 'single'),
             't_win_single': s05['t_window'], 't_win_u2': u05['t_window'], 'cross': K.crossing_distance(4.0), 'a_box': K.A_BOX, 'g_env': K.G_ENV, 'g_v1': K.g_vent(1.0),
-            'drop05': 22.0 - s05['top_view'], 'drop05_area': 22.0 - s05['top_area'], 'n_f1_a': K.two_node(20.0, 0.0, 1.0, 1.0)['t_air']}
+            't_wall': K.surface_temps(22.0 + K.T0, K.T0)['wall_rest'] - K.T0, 'drop05': 22.0 - s05['top_view'], 'drop05_area': 22.0 - s05['top_area'], 'n_f1_a': K.two_node(20.0, 0.0, 1.0, 1.0)['t_air']}
 
 
 def figure_distance(out):
@@ -193,7 +193,7 @@ def facts(e):
     """Numbers that the page writes in a sentence (name -> the string the page contains)."""
     return {'hr': f2(e['hr']), 'w3': f1(e['w3'] * 100), 'g_so': f1(e['g_so']), 'gv_star': f1(e['gv_star']), 'n_star': f2(e['n_star']),
             'n_star_15': f2(e['n_star_hc'][1.5]), 'n_star_5': f2(e['n_star_hc'][5.0]), 'n_star_10': f2(e['n_star_hc'][10.0]),
-            'air_single': f1(e['air_single']), 'air_u2': f1(e['air_u2']), 'air_single4': f1(e['air_single4']), 't_win_single': f1(e['t_win_single']), 't_win_u2': f1(e['t_win_u2']),
+            'air_single': f1(e['air_single']), 'air_u2': f1(e['air_u2']), 'air_single4': f1(e['air_single4']), 't_win_single': f1(e['t_win_single']), 't_win_u2': f1(e['t_win_u2']), 't_wall': f1(e['t_wall']),
             'cross': f1(e['cross']), 'drop05': f1(e['drop05']), 'drop05_area': f1(e['drop05_area']), 'lin4': f2(e['lin4']), 'a_box': f'{e["a_box"]:.0f}', 'g_v1': f1(e['g_v1']),
             'numeric_diff': f'{e["numeric_diff"] * 1e6:.1f}e-6'}
 

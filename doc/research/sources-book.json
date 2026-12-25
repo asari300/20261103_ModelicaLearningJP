@@ -13950,6 +13950,227 @@
       "evidence": "diversity factor は 1 以上、coincidence factor は逆数、simultaneity factor の向きは出典で分かれる。",
       "read_level": "body",
       "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1075,
+      "title": "Thermal comfort（Wikipedia、英語）（掘り下げ hvac L2-18）",
+      "url": "https://en.wikipedia.org/wiki/Thermal_comfort",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いて、要因・平均放射温度・PMV/PPD・局所の不快の節を読んだ（S231）。二次資料。規格の本文は読んでいない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "6 つの要素（空気温度・平均放射温度・気流・相対湿度・着衣量・代謝量）。PMV は 7 段階の温冷感（-3 から +3）の集団の平均の予測、PPD は不満足な人の割合の予測。ASHRAE 55 の範囲（-0.5 < PMV < +0.5、80 % 以上の満足）は Wikipedia の記述。現場調査のデータベースで PMV が温冷感を当てたのは 34 %（Cheung ら 2019 を引く）。局所の不快（放射の非対称・ドラフト・床の温度）は別に扱う。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1076,
+      "title": "Buildings v12.1.2 `Utilities/Comfort/Fanger.mo`（掘り下げ hvac L2-18）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Utilities/Comfort/Fanger.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "手元の Buildings 12.1.2 のファイルの宣言（入力・出力・パラメータ）と Documentation の説明を読み、式の部分は読んでいない。公式の v12.1.2 の raw を `curl -sL` で 1 回取得し、手元と `cmp` で一致を確かめた（S231）。動かしていない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "入力は空気温度・放射温度・相対湿度・着衣（clo）、条件つきで気流・代謝・気圧。出力は PMV と PPD（宣言の注記は 0.05〜1）。説明は PMV を 7 段階の温冷感の集団の平均の予測とし、作用温度を熱伝達率で重み付けした空気温度と平均放射温度の平均と書く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1077,
+      "title": "ISO 7730（ISO のページ）（掘り下げ hvac L2-18）",
+      "url": "https://www.iso.org/standard/39155.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得を試みたが HTTP 403 で本文は取れなかった。回避していない（S231）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ISO 7730 のページ。内容は読めていない。有料の規格で、本文は読んでいない。",
+      "read_level": "not_fetched",
+      "checked_on": "2026-12-25",
+      "read_level_detail": "HTTP 403"
+    },
+    {
+      "id": 1078,
+      "title": "建築物省エネ法のページ（国土交通省）（掘り下げ hvac L3-12）",
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/shoenehou.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いたテキスト全体を読んだ（S231）。公的機関のページ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "最終更新日は令和 8 年 12 月 18 日。住宅・非住宅の省エネ基準に準拠したプログラムと、建築研究所の技術情報への案内。法令・制度・省エネ基準等の項目。ZEH・ZEB の語（定義は読んでいない）。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1079,
+      "title": "建築物のエネルギー消費性能に関する技術情報（建築研究所）（掘り下げ hvac L3-12）",
+      "url": "https://www.kenken.go.jp/becc/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、タグを除いたテキスト全体を読んだ（S231）。公的機関のページ。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "告示に準拠した技術情報の公開（告示の名前を挙げる）、更新は原則年 2 回（4 月と 10 月）、住宅と非住宅の項目。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1080,
+      "title": "同、非住宅建築物のページ（建築研究所）（掘り下げ hvac L3-12）",
+      "url": "https://www.kenken.go.jp/becc/building.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、算定方法と設定ファイルの欄のテキストを読んだ（S231）。リンク先の PDF・ZIP は取得していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "算定方法の章の名前、モデル建物法と標準入力法の計算仕様書の名前、設定ファイルの欄（地域区分、気象データ、カレンダーパターン、建材・窓性能の一覧、負荷計算用係数、熱源機器特性係数、建物用途・室用途、発熱量等の参照値、時刻別のスケジュール）。気象データは拡張アメダスの標準年 1995 年版（1980〜1995 年に基づく）で、気象データシステムのホームページから購入可能と書く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1081,
+      "title": "同、住宅のページ（建築研究所）（掘り下げ hvac L3-12）",
+      "url": "https://www.kenken.go.jp/becc/house.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、算定方法の目次のテキストを読んだ（S231）。リンク先の PDF は取得していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "算定方法の章立て（概要と用語の定義、住戸部分の一次エネルギー消費量（BEI の節を含む）、暖冷房負荷と外皮性能、暖冷房設備、換気、照明、給湯、自然エネルギー、家電・調理、その他）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1082,
+      "title": "平成 28 年省エネルギー基準 一次エネルギー消費量算定方法の解説（非住宅建築物）（国総研・建築研究所）（掘り下げ hvac L3-12）",
+      "url": "https://webpro-nr.github.io/BESJP_EngineeringReference/index.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、最初のページのテキストを読んだ（S231）。各章は取得していない。式・定数は写していない。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "建築物省エネ法に基づく省エネ基準への適合性を判定するプログラムの解説書であること、設計一次エネルギー消費量が設備ごとの項の和であること、データ集の名前、共通の定数の表があること（室内側の総合熱伝達率は L1-6 の表面の抵抗と異なる）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1083,
+      "title": "建築物のエネルギー消費性能の向上等に関する法律（e-Gov 法令検索 API）（掘り下げ hvac L3-12）",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/427AC0000000053?response_format=json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で API の応答（JSON、2026-07-31 施行の版）を 1 回取得し、第一条・第二条・第十条と条の見出しの一覧を読んだ（S231）。抜粋は data/hvac-comfort-ref/law_excerpt.txt。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "第二条第一項第二号（エネルギー消費性能の定義）・第三号（建築物エネルギー消費性能基準は省令で定める）、第十条第一項（建築主の基準適合義務）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1084,
+      "title": "建築物エネルギー消費性能基準等を定める省令（e-Gov 法令検索 API）（掘り下げ hvac L3-12）",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/428M60000C00001?response_format=json",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で API の応答（JSON、2026-04-01 施行の版）を 1 回取得し、第一条から第四条を読んだ（S231）。表の数値・別表は写していない。抜粋は data/hvac-comfort-ref/law_excerpt.txt。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "第一条（非住宅は設計一次エネルギー消費量が基準以下、住宅は外皮平均熱貫流率・冷房期の平均日射熱取得率の表と一次エネルギー消費量）、各項の算出は国土交通大臣が定める方法、第二条（設計一次エネルギー消費量が設備ごとの項の和）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1085,
+      "title": "The BEST Program のページ（建築物総合エネルギーシミュレーションツール）（掘り下げ hvac L3-12）",
+      "url": "https://www.ibec.or.jp/best/",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で HTML を取得し、ページの前半（概要、ファミリー、新着情報）のテキストを読んだ（S231）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "BEST は建築物全体のエネルギー消費量のシミュレーションツール。省エネ基準対応ツールは、建築物省エネ法で規定する計算条件等に準拠し、国土交通大臣が認める方法として 2020 年度に公開されたと書く。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
     }
   ],
   "existing_numbers_rechecked": [
