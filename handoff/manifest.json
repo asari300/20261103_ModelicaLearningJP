@@ -1,6 +1,6 @@
 {
-  "git_base": "7fee36f58c712dbc9b8f9c936240b81edd4c1478",
-  "created_utc": "2026-12-25T02:06:14.815651+00:00",
+  "git_base": "e44fb671a7a65635d2b6af5a32eae30e16a51a35",
+  "created_utc": "2026-12-25T02:32:42.633631+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -344,8 +344,8 @@
     },
     {
       "path": "book/chapters/07-msl.md",
-      "size": 14911,
-      "sha256": "ad1b2fbd6789d7d7a54a3d90b15cace38a28cbafa302f8ad3bebd710c294f9aa"
+      "size": 14877,
+      "sha256": "4023922a830b7e34913ffcf49dc9f38c6c8087c631cd1c5c7832a21a055b4f9e"
     },
     {
       "path": "book/chapters/08-basic-models.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": "book/deep-dive/hvac/l2-2-effectiveness-ntu.md",
-      "size": 14560,
-      "sha256": "4add22982bd203ec86ce1241fec1c857fff84e2eb7913a037d632849c83b356e"
+      "size": 14552,
+      "sha256": "38a5119ac271480dcb31879d4fc5c15580c0a9d2de67cad7f939ccf99cb12f17"
     },
     {
       "path": "book/deep-dive/optimization/exercises/l1.md",
@@ -2864,8 +2864,8 @@
     },
     {
       "path": "data/hvac-hx-omc/provenance.json",
-      "size": 476,
-      "sha256": "ec87b4e8fb0b082394672a6a3fcf55ae6779afbf72a6d4becb9ef8c75b556e31"
+      "size": 472,
+      "sha256": "019e8fc763e71a53cf521ca97921359e7ab8af51e4b549b901f752cf191afdd4"
     },
     {
       "path": "data/hvac-hx/README.md",
@@ -8544,8 +8544,8 @@
     },
     {
       "path": "doc/sessions/S217-hvac-hx/\u89e3\u8aac\u66f8.md",
-      "size": 4461,
-      "sha256": "19611cce17f4b8592bb78137e7f09e7d15a28939d8183ab1a1a868d976218231"
+      "size": 4936,
+      "sha256": "7ca62ad0fb1ee515353089e7f4c0dc4f25d26c3fcfcada1a91aa7b298c0f6178"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -9039,13 +9039,13 @@
     },
     {
       "path": "doc/yomiyasu/2026-12-25-S217-hvac-hx.md",
-      "size": 4517,
-      "sha256": "0a2fe1c7ad5d59921fb881374b8a357c0ebb501bba07090e0b5e4bd59b393c9a"
+      "size": 4481,
+      "sha256": "d291e1d15e679cec54426a24624de1abfc763133b0982871d8ea9e23c89154be"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 27831,
-      "sha256": "3e4bf4d152ae9b83115da74ff4231e5554cfe4591e666e76e59c3a5e2b68f5c2"
+      "size": 27840,
+      "sha256": "10b5d47281764c696ce54216e61d3285152a5e1007b03f235b569a263e2311b1"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -10149,8 +10149,8 @@
     },
     {
       "path": "log/work/2026-12-25-s217-hvac-hx.md",
-      "size": 5215,
-      "sha256": "9c4473659ad11a97c5de8a0e336ba582d0952cf28dcb8afaa5729179dd096a67"
+      "size": 5996,
+      "sha256": "ab147833d913e308d6627fbc31e964431063bafb0221220e22fc772f8d2c1553"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -10449,8 +10449,8 @@
     },
     {
       "path": "slides/chapters/07-msl.html",
-      "size": 25793,
-      "sha256": "ace5a7bde7dab77e66d7d9e81d44bb58190b8f9666b0075d5b1bd62d096ef529"
+      "size": 25768,
+      "sha256": "c04edfe92e269a5bde639711b31b7253b19732d1b3d5720c1a188cfc517674d9"
     },
     {
       "path": "slides/chapters/08-basic-models.html",
@@ -10863,14 +10863,14 @@
       "sha256": "3be0e01bcc5c0c64dbab55ab692dc434c0469f49744bac0f8a959deb4ac38844"
     },
     {
-      "path": "src/Modelica/hvac-experiments/hx/HxPartLoad.mo.txt",
+      "path": "src/Modelica/hvac-experiments/hx/HxPartLoad.mo",
       "size": 3228,
       "sha256": "4009083c1c886fffbb944767dfce29ecbcddc9dede56dec7fcf25db521fc2e78"
     },
     {
       "path": "src/Modelica/hvac-experiments/hx/refresh_hvac_hx.py",
-      "size": 4976,
-      "sha256": "2304e63bc566ace03a519504d850855f932331b86b9d07e14078187b090045fc"
+      "size": 4968,
+      "sha256": "a619b771eb50396dede7c39e3d5421c186c1439d842cbfa8a9ba58348e31ae3c"
     },
     {
       "path": "src/Modelica/model_counts.py",
@@ -12549,8 +12549,8 @@
     },
     {
       "path": "tests/test_ch07_msl_usage.py",
-      "size": 5319,
-      "sha256": "850c339efbbcf99e5c17daa44d39403f87b26e373777073203a0f16cd27dcc24"
+      "size": 5585,
+      "sha256": "01c5e0267fb44b81a475005366499a6ef7ae07f58ed536ff351c58d6362819f8"
     },
     {
       "path": "tests/test_ch18_fossee.py",
@@ -12724,8 +12724,8 @@
     },
     {
       "path": "tests/test_hvac_hx.py",
-      "size": 17316,
-      "sha256": "336d74bf070724a958267ffb694e3f9ca6159dfcf4d61638674f6bee1905588f"
+      "size": 18096,
+      "sha256": "b92d937647d8bb6893b728ed19442d944b7405a6a09d10552580bb7a7a989088"
     },
     {
       "path": "tests/test_integration_fmu_runner.py",
