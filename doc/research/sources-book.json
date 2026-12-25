@@ -13994,6 +13994,246 @@
       "checked_on": "2026-12-25"
     },
     {
+      "id": 1063,
+      "title": "Buildings v12.1.2 `Fluid/Storage/BaseClasses/PartialStratified.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/PartialStratified.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体（ドキュメントの注釈を除く）を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "nSeg の既定と最小、tau の既定、層の熱コンダクタンスの式（A λ/h_seg、側面の対数の式、上下の A k/d）を読んだ。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1064,
+      "title": "Buildings v12.1.2 `Fluid/Storage/BaseClasses/Buoyancy.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/Buoyancy.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "浮力のモデル `Q_flow = k dT²`（dT > 0 のとき）と `k` の式と単位の宣言。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1065,
+      "title": "Buildings v12.1.2 `Fluid/Storage/BaseClasses/ThirdOrderStratifier.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/BaseClasses/ThirdOrderStratifier.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "QUICK の式、alpha の既定、端の面の扱い、nSeg の下限と、振動の注意書き。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1066,
+      "title": "Buildings v12.1.2 `Fluid/Storage/StratifiedEnhanced.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/StratifiedEnhanced.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "nSeg の既定と、層ごとの enthalpy flow sensor を ThirdOrderStratifier へ接続する構成。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1067,
+      "title": "Buildings v12.1.2 `Fluid/Storage/Stratified.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/Stratified.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "層の直列の接続（port_a が最上層、port_b が最下層）と fluPorVol の接続。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1068,
+      "title": "Buildings v12.1.2 `Fluid/Storage/UsersGuide.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.2/Buildings/Fluid/Storage/UsersGuide.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ（図の参照を除く）。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "3 つの槽のモデルの違い、最上段の添字、熱ポートを未接続にしたときの熱流 0 と側面の経路。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1069,
+      "title": "Buildings v12.1.0 `Fluid/Storage/BaseClasses/PartialStratified.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/v12.1.0/Buildings/Fluid/Storage/BaseClasses/PartialStratified.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。4 ファイルを取得して比べた。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "4 ファイルを v12.1.0 と v12.1.2 の両方で取得し、`cmp` で一致を確かめた。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1070,
+      "title": "AixLib v3.0.1 `Fluid/Storage/BaseClasses/HeatTransferLambdaEff.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/BaseClasses/HeatTransferLambdaEff.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。ファイル全体を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "有効熱伝導率の式と定数。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1071,
+      "title": "AixLib v3.0.1 `Fluid/Storage/StorageDetailed.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/StorageDetailed.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。パラメータの部分を読んだ。内部の接続の式は読んでいない。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "パラメータの部分（n、HeatTransfer の既定、層の番号の判定）。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1072,
+      "title": "AixLib v3.0.1 `Fluid/Storage/BaseClasses/PartialStratified.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/v3.0.1/AixLib/Fluid/Storage/BaseClasses/PartialStratified.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。本文を取得して diff した。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Buildings の同名ファイルとの diff。",
+      "read_level": "body",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1073,
+      "title": "Modelica Standard Library v4.1.0 `Modelica/Media/Water/package.mo`（掘り下げ hvac）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Water/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。該当の部分を読んだ。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`ConstantPropertyLiquidWater` の定数の部分。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
+      "id": 1074,
+      "title": "Numerical diffusion（Wikipedia、英語）（掘り下げ hvac）",
+      "url": "https://en.wikipedia.org/wiki/Numerical_diffusion",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-25",
+          "how": "`curl -sL` で取得。HTML を取得し、冒頭を読んだ。二次資料。（S230）。",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "数値拡散の定義。",
+      "read_level": "partial",
+      "checked_on": "2026-12-25"
+    },
+    {
       "id": 1075,
       "title": "Thermal comfort（Wikipedia、英語）（掘り下げ hvac L2-18）",
       "url": "https://en.wikipedia.org/wiki/Thermal_comfort",
