@@ -28,7 +28,7 @@ Real h2s = Medium.isentropicEnthalpy(pc, st);                          // 等エ
 
 `X` は 1 成分なので `fill(0, 0)` です。`setState_pTX` は単相だけで、飽和線から 1 K 以内、または二相域の `p` と `T` を入れると `assert` で止まります（`phaseBoundaryAssert`、[991] の 2583 行付近）。蒸発器の出口を飽和蒸気にするなら、`T` ではなく `dewEnthalpy` を `p` と一緒に `setState_phX` へ渡します。実行した記録では、1.0 bar・247.5 K（飽和温度 246.8 K の 0.7 K 上）と 5 bar・288 K で止まり、`Fluid state is too close to the two-phase region` と出ました。
 
-## 外の表との照合
+## 数値例（外の表との照合）
 
 NIST の飽和表 [992] の 8 行（234〜374 K）の圧力を入れて、MSL の飽和温度とエンタルピーを比べました。差は MSL − NIST で、温度は K、エンタルピーは kJ/kg です。
 

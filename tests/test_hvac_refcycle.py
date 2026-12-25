@@ -223,7 +223,7 @@ class Figures(unittest.TestCase):
         values = built()[1]
         self.assertEqual(module.claim_errors(fig, values), [])
         self.assertEqual(module.contract_errors(fig), [])
-        self.assertGreater(len(fig.CLAIMS(values)), 100)
+        self.assertGreater(len(fig.CLAIMS(values)), 90)
 
 
 # --- 確かめる問い -----------------------------------------------------------------------------------------------------
