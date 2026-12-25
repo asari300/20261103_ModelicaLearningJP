@@ -131,7 +131,8 @@ class PositionFigure(unittest.TestCase):
         bad = [p for p in pts if not (0 <= p[0] <= 720 and 0 <= p[1] <= 420)]
         self.assertEqual(bad, [], 'polyline points outside the canvas (overflow of the exact solution at short periods)')
         ticks = [float(t) for t in re.findall(r'text-anchor="middle"[^>]*>([0-9.]+)</text>', svg)]
-        self.assertTrue(min(ticks) <= 3.6 and max(ticks) >= 5.7, ticks)     # log10(3600 s) = 3.56, log10(604800 s) = 5.78
+        # the axis runs over 3.4 to 5.9 (0.7 h to 220 h) with ticks every 0.5, so the 1 h (3.56) and 168 h (5.78) of the table are inside
+        self.assertTrue(min(ticks) <= 3.5 and max(ticks) >= 5.5, ticks)
 
     def test_outside_insulation_is_smaller_only_in_the_plotted_range(self):
         w_in, w_out = E.wall('inside'), E.wall('outside')

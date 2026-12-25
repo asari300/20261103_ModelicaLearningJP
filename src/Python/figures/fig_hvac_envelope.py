@@ -107,15 +107,17 @@ def convergence(period, order='inside'):
     w = ev.wall(order)
     u = ev.u_value(w)
     qx, _ = ev.exact_response(w, om)
+    lag_x = ev.lag_hours_continued(lambda o: ev.exact_response(w, o)[0], period)    # S224: the phase is continued from long periods, not folded into one period
     rows, prev = [], None
     for m in CELLS:
         q, _ = ev.rc_response(w, m, om)
-        e_dec, e_lag = abs(q) / abs(qx) - 1.0, (ev.lag_hours(q, om) - ev.lag_hours(qx, om)) * 60.0
-        row = {'m': m, 'dec': ev.decrement(q, u), 'lag': ev.lag_hours(q, om), 'e_dec': e_dec, 'e_lag': e_lag,
+        lag = ev.lag_hours_continued(lambda o, m=m: ev.rc_response(w, m, o)[0], period)
+        e_dec, e_lag = abs(q) / abs(qx) - 1.0, (lag - lag_x) * 60.0
+        row = {'m': m, 'dec': ev.decrement(q, u), 'lag': lag, 'e_dec': e_dec, 'e_lag': e_lag,
                'o_dec': math.log2(abs(prev[0]) / abs(e_dec)) if prev else None, 'o_lag': math.log2(abs(prev[1]) / abs(e_lag)) if prev else None}
         prev = (e_dec, e_lag)
         rows.append(row)
-    return {'exact_dec': ev.decrement(qx, u), 'exact_lag': ev.lag_hours(qx, om), 'rows': rows}
+    return {'exact_dec': ev.decrement(qx, u), 'exact_lag': lag_x, 'rows': rows}
 
 
 def position_rows():
@@ -126,7 +128,7 @@ def position_rows():
         for order in ('inside', 'outside'):
             w = ev.wall(order)
             q, _ = ev.exact_response(w, om)
-            row[order] = (ev.decrement(q, ev.u_value(w)), ev.lag_hours(q, om))
+            row[order] = (ev.decrement(q, ev.u_value(w)), ev.lag_hours_continued(lambda o, w=w: ev.exact_response(w, o)[0], period))
         rows.append(row)
     return rows
 
@@ -316,7 +318,7 @@ def prose_tokens(d):
                  f"{g(d['conv1']['rows'][0]['dec'] / d['conv1']['exact_dec'], 2)} 倍", f"{g(100 * d['conv1']['exact_dec'], 1)} %"],
         'l213': [sci(ev.SIGMA, 6), g((3 / 1.3) ** 3, 3) + ' K', g(T_IN - (surf['wall']['natural'][0] + 273.15), 3) + ' K', sci(4 * 0.9 * ev.SIGMA * 20 ** 3, 2),
                  g(1 / (0.006 + 0.04 + 1 / 3.0), 3), g(T_IN - ops['bare']['to'], 2) + ' K', g(ev.h_rad_lin(0.9, T_REF), 4), g(d['outer'][2], 4),
-                 f"{round(100 * (1 - surf['window_lowe']['natural'][2] / surf['window_lowe']['standard'][2]))} %",
+                 f"{round(100 * (1 - surf['window_lowe']['natural'][2] / surf['window']['natural'][2]))} %",      # S224: same (natural) treatment on both sides
                  f"{g(100 * (1 - d['emis'][3]['eff'] / 0.9), 2)} %"],
     }
 
@@ -349,7 +351,7 @@ def figures(out, d):
         {'name': 'period 1 h', 'x': ms, 'y': [math.log10(abs(r['e_dec'])) for r in d['conv1']['rows']], 'color': '#c1121f', 'dash': '7 4'}],
         title='Error of the RC amplitude against cells per layer', desc='log10 of the relative error of the heat flux amplitude into the room against log2 of the number of cells per layer, periods 24 h and 1 h.',
         x_label='log2 of cells per layer m', y_label='log10 of relative error')
-    ps = [0.5 + 0.1 * i for i in range(0, 31)]
+    ps = [3.4 + 0.1 * i for i in range(0, 26)]      # log10 of the period in s: 0.7 h to 220 h (S224: the range was 3 s to 53 min, where the exact solution overflows)
     inside, outside = [], []
     for lp in ps:
         om = 2 * math.pi / (10 ** lp)
