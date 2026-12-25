@@ -365,6 +365,8 @@ class EnvelopeClaims(Base):
 
     def test_small_temperature_differences_are_small_only_for_the_mean_temperature(self):
         self.assertLess(abs(dd.radiation_row(5.0)['err_m']), 1e-4)
+        self.assertLess(abs(dd.radiation_row(10.0)['err_m']), 3e-4)
+        self.has('10 K でも 0.03 % 以下')
         self.assertAlmostEqual(dd.radiation_row(5.0)['err_r'] * 100.0, -2.5, delta=0.1)
         self.assertAlmostEqual(dd.radiation_row(10.0)['err_r'] * 100.0, -5.0, delta=0.1)
         self.lacks('どちらも小さい。')
