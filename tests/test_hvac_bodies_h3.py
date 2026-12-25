@@ -158,7 +158,8 @@ class L18(unittest.TestCase):
     def test_the_paid_data_claim_is_gone(self):
         text = page('l1-8-weather-data')
         self.assertNotIn('有料のデータなので', text)
-        self.assertIn('有償かどうかは【未確認】', text)
+        # S234: the unknown narrowed to the price of the whole 拡張アメダス; [1080] says the 1995 standard year can be bought
+        self.assertIn('拡張アメダス全体の価格は【未確認】', text)
 
     def test_epw_missing_values_and_columns_of_the_table(self):
         """[1011] の欠測の値（取り直した本文から）と、ページの表の列。"""

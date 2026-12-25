@@ -1,0 +1,35 @@
+source,page,claim_checked,result,fix
+1051,l1-9-heat-load.md,顕熱・潜熱の負荷の定義と熱収支法の冒頭の記述,confirmed,URL をタグ v26.2.0 に固定
+1051,l2-17-peak-load-sizing.md,設計日ごとの最大の負荷に倍率を掛けて機器の大きさにする,confirmed,URL をタグ v26.2.0 に固定
+1052,l2-17-peak-load-sizing.md,同時（coincident）と非同時（noncoincident）の区別,confirmed,URL をタグ v26.2.0 に固定
+1053,l1-9-heat-load.md,人体の項の放射の割合の既定 0.30,confirmed,URL をタグ v26.2.0 に固定
+1053,l1-9-heat-load.md,活動ごとの発熱量（座って静か 108 W、タイプ 117 W）,confirmed,
+1054,l2-17-peak-load-sizing.md,Sizing:Parameters の倍率の出力例 1.3000 は例であること,confirmed,URL をタグ v26.2.0 に固定
+1054,l2-17-peak-load-sizing.md,平均の窓と夜の設定温度の緩和で予熱の流量が支配しうるという注意,confirmed,
+1055,l2-17-peak-load-sizing.md,設計日の最高乾球温度と日較差の入力,confirmed,URL をタグ v26.2.0 に固定
+1055,l2-17-peak-load-sizing.md,風速の注意（暖房 99.6 %・冷房 1 %）,confirmed,
+1056,l2-17-peak-load-sizing.md,同時使用率（Wikipedia の diversity factor は 1 以上、coincidence factor はその逆数）,corrected,熱供給網の設計では同じ語が 1 以下の向きでも使われる（CIBSE・DS 439）と同じ記事が書くことを足した
+1056,l2-17-peak-load-sizing.md,simultaneity factor の向きは出典によって違う,confirmed,
+1075,l2-18-thermal-comfort.md,PMV は 7 段階・6 つの要素・予測の精度 34 %,confirmed,
+1075,l2-18-thermal-comfort.md,ASHRAE 55 は PMV の範囲を -0.5〜+0.5 とし 80 % 以上の満足を求める,corrected,-0.5〜+0.5 は記事が一般に書く「推奨の限度」、80 % は ASHRAE 55-2017 の項と分けて書いた
+1076,l2-18-thermal-comfort.md,Fanger.mo の PPD の下限 0.05 と作用温度が放射・対流の重み付き平均,confirmed,
+1076,l2-18-thermal-comfort.md,取得した Fanger.mo は手元の Buildings 12.1.2 と同じ,confirmed,
+1077,l2-18-thermal-comfort.md,ISO 7730 のページ,not fetched,403 を返し、回避しない。本文は未取得のままの扱い
+1078,l3-12-domestic-codes.md,国土交通省のページが省エネ計算のプログラムの案内を載せ ZEH・ZEB の語を使う,confirmed,
+1079,l3-12-domestic-codes.md,建築研究所のページが告示の名を挙げる,confirmed,
+1079,l3-12-domestic-codes.md,建築研究所のページは年 2 回更新される,corrected,原則として年 2 回（4 月と 10 月）だが更新履歴はほかの月の日付も並ぶ
+1080,l3-12-domestic-codes.md,建材の一覧へのリンク,confirmed,
+1080,l1-8-weather-data.md,1995 年版の標準年が気象データシステム社のページから購入できる,confirmed,【未確認】の語を、購入できる範囲を 1995 年版に絞って書き直した
+1081,l3-12-domestic-codes.md,章立てと BEI の節の題,confirmed,
+1082,l3-12-domestic-codes.md,定数の表（α_i = 1/0.11、α_o = 1/0.04）と E_T の式のあることだけを述べる,confirmed,式と係数は写さない
+1082,l1-6-wall-heat-transmission.md,R_si = 0.13 は L1-6 が [981] の例の値とした値で、プログラムの内部の 0.11 とは別,confirmed,L1-6 は誤りでないので変えない。定義と条件の違いを報告に書く
+1083,l3-12-domestic-codes.md,第二条第一項第二号・第三号と第十条第一項の言い換え,corrected,第十条第一項の規模の限定と第二条の対象設備の限定を本文に足した
+1083,l3-12-domestic-codes.md,版（427AC0000000053_20260731_508AC0000000075、現行の施行）,confirmed,
+1084,l3-12-domestic-codes.md,第一条の非住宅・住宅の定義と冷房期の定義、第二条第二項,confirmed,
+1084,l3-12-domestic-codes.md,版（428M60000C00001_20260401_506M60000C00002、現行の施行）,confirmed,
+1085,l3-12-domestic-codes.md,BEST が省エネ基準対応ツールを 2020 年度にリリース,confirmed,
+1017,l2-18-thermal-comfort.md,空気調和設備のある居室の基準（衛生法施行令）,not checked,この監査の再取得の対象外
+989,l2-18-thermal-comfort.md,Wikipedia の Operative temperature,not checked,この監査の再取得の対象外
+law_excerpt,l3-12-domestic-codes.md,data/hvac-comfort-ref/law_excerpt.txt の [1][2] の 8 文が e-Gov の応答の本文そのまま,confirmed,law_check.csv に応答の SHA-256 と版を記録
+law_excerpt,l3-12-domestic-codes.md,law_excerpt.txt の [3]（[1017] の施行令）,not checked,この監査の再取得の対象外
+1051-1055,l1-9-heat-load.md;l2-17-peak-load-sizing.md,develop の URL の固定,corrected,5 件をタグ v26.2.0 の URL にして、同じ記述が読めることを確かめた
