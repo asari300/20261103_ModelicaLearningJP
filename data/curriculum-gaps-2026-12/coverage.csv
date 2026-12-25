@@ -102,9 +102,9 @@ I09,連携,CFD と 0D の連成（OpenFOAM・preCICE）,有,説明・実行・�
 I10,連携,協調シミュレーションの master（通信刻み・代数ループ）,有,説明・実行・演習（25 章）,book/chapters/25-cosimulation.md:1,代数ループ,,,-,有,
 D01,実務,モデル化の手順（要求・仮定・粒度・検証の順の一般論）,浅,各章の「理想化」の記述だけ,book/chapters/10-building-thermal.md:15,簡略化,モデル化の手順;モデリングの手順;概念モデル;仮定の一覧,モデル化の手順;モデリングの手順;概念モデル,B10,浅,
 D02,実務,デバッグの手順（最小例への縮小・段階的に足す・エラーの読み方）,無,,,,最小例;エラーメッセージの読み方;警告の読み方;デバッグの手順,最小例;エラーメッセージの読み方;警告の読み方,B06,無,
-D03,実務,流向の反転・ゼロ流量・逆流の扱い,浅,流向反転の注意を 1 文,book/chapters/09-fluid-media.md:49,流向が反転,逆流;ゼロ流量;flow reversal;m_flow_small,逆流;ゼロ流量;flow reversal,A05,浅,L2-7
-D04,実務,正則化（regularization）・滑らかな置換（流量のゼロ付近）,無,,,,regularization;regularize;正則化の関数;m_flow_small,regularization;regularize;正則化の関数,A05,無,L2-7
-D05,実務,公称値（nominal）・スケーリング・流量の基準（m_flow_nominal）,浅,SimpleHouse の公称 1 例,book/chapters/11-buildings.md:48,mWat_flow_nominal,m_flow_nominal;Q_flow_nominal,m_flow_nominal;Q_flow_nominal,A05,浅,L2-6
+D03,実務,流向の反転・ゼロ流量・逆流の扱い,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:65,allowFlowReversal,,,A05,浅,L2-7
+D04,実務,正則化（regularization）・滑らかな置換（流量のゼロ付近）,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:29,正則化,regularization;regularize;正則化の関数;m_flow_small,regularization;regularize;正則化の関数,A05,無,L2-7
+D05,実務,公称値（nominal）・スケーリング・流量の基準（m_flow_nominal）,有,説明・実行（hvac L2-6）,book/deep-dive/hvac/l2-6-nominal-values.md:14,m_flow_nominal,,,A05,浅,L2-6
 D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,無,,,,コンパイル時間;翻訳時間;プロファイラ;profiling,コンパイル時間;翻訳時間;プロファイラ,B10,無,
 D07,実務,ライセンス・再配布・知財,有,説明（34・35 章）,book/chapters/34-ip-cases.md:5,ライセンス,,,-,有,
 M01,数値,数値積分（Euler から BDF まで・剛性・刻み制御・DAE・イベント）,有,掘り下げ 35 ページと演習（ソルバー）,book/deep-dive/solvers/index.md:11,L1,,,-,有,

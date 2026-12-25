@@ -1,0 +1,10 @@
+nominal,setting,steps,error_test_failures,max_abs_error_kg_per_s,error_over_tolerance_times_nominal
+nominal=1,default,84,5,1.0e-6,1.03
+nominal=1,dassl,80,3,1.1e-6,1.07
+nominal=1,default_tol1e-9,213,15,9.2e-9,9.22
+nominal=1e-3,default,212,12,7.0e-9,6.96
+nominal=1e-3,dassl,191,7,3.4e-9,3.39
+nominal=1e-3,default_tol1e-9,455,12,1.6e-11,15.60
+nominal=1e3,default,31,0,1.8e-3,1.79
+nominal=1e3,dassl,37,0,9.1e-5,0.09
+nominal=1e3,default_tol1e-9,86,4,1.0e-6,1.03

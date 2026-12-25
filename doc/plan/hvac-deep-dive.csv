@@ -13,8 +13,8 @@ L2-2,ε-NTU 法と部分負荷,有効度と NTU でコイルの出口温度を�
 L2-3,相似則・回転数制御・動力,回転数を変えたときの流量・圧力・動力。台数制御と動力の見積もり,A03,L1-4,Python,pumpfan,l2-3-affinity-power.md
 L2-4,配管網の流量配分,並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧,A04,L1-4,Python・omc,network,l2-4-pipe-network.md
 L2-5,制御弁の特性,Kv・等比率と直線・弁権限。弁の開度と流量の関係,A04,L2-4,Python,network,l2-5-control-valve.md
-L2-6,流体モデルの公称値,m_flow_nominal の役割と、変えたときの結果と警告の違い,A05,11 章,omc,,
-L2-7,逆流・ゼロ流量の正則化,流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方,A05,L2-6,omc,,
+L2-6,流体モデルの公称値,m_flow_nominal の役割と、変えたときの結果と警告の違い,A05,11 章,Python・omc,nominal,l2-6-nominal-values.md
+L2-7,逆流・ゼロ流量の正則化,流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方,A05,L2-6,Python・omc,nominal,l2-7-flow-regularization.md
 L2-8,冷凍サイクルの損失,圧縮機効率・過熱度・過冷却が COP をどう下げるか,A06,L1-5,omc,refcycle,l2-8-cycle-losses.md
 L2-9,ヒートポンプの外気温依存と部分負荷,外気温と部分負荷で COP が変わる様子。固定 COP の限界,A07,15 章・L2-8,Python,heatpump,l2-9-heat-pump-part-load.md
 L2-10,季節性能と霜取り,年間の電力量を外気温の分布から積算する。霜取りの損失,A07,L2-9,Python,heatpump,l2-10-seasonal-performance.md

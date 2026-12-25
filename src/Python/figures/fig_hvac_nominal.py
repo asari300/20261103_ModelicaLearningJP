@@ -217,6 +217,11 @@ def l2_7(out, v):
     v['newton_a1_raw_5'] = str(nm.newton_iterations(5.0, 1.0, 0.0, raw))
     # 2. the regularization: slope at zero, error of regRoot, the transcription check
     v['slope0'] = sci(nm.bld_slope_at_zero(1.0, 1e4, 0.3))
+    k3, mt3 = nm.bld_k(1.0, 1e4), nm.bld_m_turbulent(1.0, 0.3)
+    v['m_300'] = g(nm.bld_flow_dp(300.0, k3, mt3), 3)
+    v['inv_back_300'] = f(nm.bld_dp_flow(nm.bld_flow_dp(300.0, k3, mt3), k3, mt3), 0)
+    v['mform_100'] = g(nm.flow_from_m_form(100.0, 1.0, 1e4), 3)
+    v['mform_100_ratio'] = f(nm.flow_from_m_form(100.0, 1.0, 1e4) / nm.flow_at(100.0, 1.0, 1e4), 2)
     v['slope_true_at_dp_t'] = sci(nm.bld_flow_slope(900.0 * 1.0000001, 0.01, 0.3))
     v['regroot_gap'] = f((1 - nm.reg_root(0.01, 0.01) / math.sqrt(0.01)) * 100, 1)
     fn = read_csv('functions.csv')
@@ -272,7 +277,7 @@ def l2_7(out, v):
     v['rev_bare_T_rev'] = f(float(rev['bare_rev']['T_at_m_min']) - 273.15, 2)
     v['rev_bare_T_norev'] = f(float(rev['bare_norev']['T_at_m_min']) - 273.15, 2)
     v['rev_bare_m'] = f(float(rev['bare_norev']['m_min']), 3)
-    v['rev_bare_time'] = rev['bare_norev']['first_message'].split(':')[0].replace('t=', '')
+    v['rev_bare_time'] = f(float(rev['bare_norev']['first_message'].split(':')[0].replace('t=', '')), 2)
     v['rev_vol_time'] = f(float(rev['vol_bld_norev']['last_time']), 0)
     v['rev_msl_time'] = f(float(rev['vol_msl_norev']['last_time']), 0)
     v['rev_rc'] = rev['vol_bld_norev']['rc']
@@ -305,7 +310,17 @@ def build(out_dir):
     return values
 
 
-CLAIM_KEYS = ()
+CLAIM_KEYS = (
+    'dp_t_03', 'ratio_100', 'scale_0.1', 'scale_1', 'scale_10', 'desc0_100', 'desc1_100', 'desc0_10', 'desc1_10', 'desc1_1000',
+    'gap_0.3', 'gap_at_0.3', 'gap_0.1', 'gap_0.01', 'gap_0.001', 'na_steps_n1_c', 'na_steps_nr_c', 'na_steps_nb_c', 'na_steps_nb_d',
+    'na_steps_nb_t', 'na_fail_n1_c', 'na_fail_nr_c', 'na_err_n1_c', 'na_err_nr_c', 'na_err_nb_c', 'na_err_nb_d', 'na_big_rel',
+    'na_ratio_min', 'na_ratio_max', 'far_T_001', 'far_T_01', 'dp_small_eps_large', 'orifice_large_eps_100', 'orifice_small_classic_0.5',
+    'sweep_maxdiff', 'sweep_rows', 'orifice_maxdiff', 'fn_maxdiff', 'newton_ok_first', 'slope0', 'm_300', 'inv_back_300', 'mform_100', 'mform_100_ratio', 'slope_true_at_dp_t', 'excess_0.01',
+    'excess_0.03', 'excess_0.1', 'excess_0.2', 'mix_T_0.2_a', 'mix_T_0.6_d', 'mix_T_0.76_d', 'mix_T_0.84_d', 'mix_T_0.84_b',
+    'mix_T_0.92_b', 'zf_steps_b03', 'zf_steps_b01', 'zf_steps_b001', 'zf_steps_b0001', 'zf_steps_msl', 'zf_fail_b03', 'zf_fail_b01',
+    'zf_fail_b001', 'zf_fail_b0001', 'zf_fail_msl', 'zf_Tend3_b03', 'zf_Tend3_b01', 'zf_Tend3_b001', 'zf_Tend3_msl', 'zf_wide_diff',
+    'zf_narrow_spread', 'zf_mmax', 'rev_bare_T_rev', 'rev_bare_T_norev', 'rev_bare_time',
+)
 SIGNED_KEYS = ()
 
 

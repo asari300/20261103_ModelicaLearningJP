@@ -62,6 +62,19 @@ def bld_flow_slope(dp, k, m_t):
     return (m_t / dp_t) * (1.40625 + (0.78125 * x2 - 1.6875) * x2)
 
 
+def flow_from_m_form(dp, m_nom, dp_nom, delta_m=DELTA_M):
+    """The flow that dp = basicFlowFunction_m_flow(m) gives (bisection).  Where the two polynomials are not exact inverses it differs from flow_at."""
+    k, m_t = bld_k(m_nom, dp_nom), bld_m_turbulent(m_nom, delta_m)
+    lo, hi = 0.0, 4.0 * m_nom
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if bld_dp_flow(mid, k, m_t) < abs(dp):
+            lo = mid
+        else:
+            hi = mid
+    return math.copysign(0.5 * (lo + hi), dp)
+
+
 def flow_at(dp, m_nom, dp_nom, delta_m=DELTA_M):
     """Mass flow rate (kg/s) of a PressureDrop with the given nominal values at pressure difference dp (Pa)."""
     return bld_flow_dp(dp, bld_k(m_nom, dp_nom), bld_m_turbulent(m_nom, delta_m))

@@ -17,7 +17,7 @@
 | コイルや熱交換器の出口温度と熱量は、何で決まるか。流量が変わると | [L1-3](l1-3-heat-exchanger.md)・[L2-2](l2-2-effectiveness-ntu.md) |
 | ポンプやファンの流量は、何で決まるか。回転数を落とすと、動力はどれだけ減るか | [L1-4](l1-4-pump-fan-curve.md)・[L2-3](l2-3-affinity-power.md)・[L3-2](l3-2-fluid-movers.md) |
 | 並列の枝に流量はどう配分されるか。弁は何を見て選ぶか。閉鎖系の圧力は何で決まるか | [L2-4](l2-4-pipe-network.md)・[L2-5](l2-5-control-valve.md)・[L3-3](l3-3-network-pressure.md) |
-| Buildings・AixLib の流体モデルで警告が出る。結果を信用してよいか | L2-6・L2-7（準備中） |
+| Buildings・AixLib の流体モデルで警告が出る。結果を信用してよいか | [L2-6](l2-6-nominal-values.md)・[L2-7](l2-7-flow-regularization.md) |
 | ヒートポンプ・冷凍機の COP は、なぜ外気温や負荷で変わるか。冷媒の物性はどこから | [L1-5](l1-5-refrigeration-cycle.md)・[L2-8](l2-8-cycle-losses.md)・[L2-9](l2-9-heat-pump-part-load.md)・[L2-10](l2-10-seasonal-performance.md)・[L3-4](l3-4-r134a-media.md) |
 | 蓄熱槽は、集中の熱容量とどこが違うか | L2-11・L3-5（準備中） |
 | 壁の層から、10 章の `G` を作るには。対流と放射は | [L1-6](l1-6-wall-heat-transmission.md)・[L2-12](l2-12-wall-finite-difference.md)・[L2-13](l2-13-convection-radiation.md) |
@@ -115,8 +115,8 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-3 | [相似則・回転数制御・動力](l2-3-affinity-power.md) | 回転数を変えたときの流量・圧力・動力。台数制御と動力の見積もり | L1-4 | 実験（Python） | あり |
 | L2-4 | [配管網の流量配分](l2-4-pipe-network.md) | 並列の分岐で流量がどう配分されるか。Hardy Cross 法と差圧 | L1-4 | 実験（Python）・omc で実行 | あり |
 | L2-5 | [制御弁の特性](l2-5-control-valve.md) | Kv・等比率と直線・弁権限。弁の開度と流量の関係 | L2-4 | 実験（Python）・omc で実行 | あり |
-| L2-6 | 流体モデルの公称値 | m_flow_nominal の役割と、変えたときの結果と警告の違い | 11 章 | omc で実行 | 準備中 |
-| L2-7 | 逆流・ゼロ流量の正則化 | 流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方 | L2-6 | omc で実行 | 準備中 |
+| L2-6 | [流体モデルの公称値](l2-6-nominal-values.md) | m_flow_nominal の役割と、変えたときの結果と警告の違い | 11 章 | 実験（Python）・omc で実行 | あり |
+| L2-7 | [逆流・ゼロ流量の正則化](l2-7-flow-regularization.md) | 流量がゼロ付近で式が壊れる理由と、正則化・警告の読み方 | L2-6 | 実験（Python）・omc で実行 | あり |
 | L2-8 | [冷凍サイクルの損失](l2-8-cycle-losses.md) | 圧縮機効率・過熱度・過冷却が COP をどう動かすか | L1-5 | omc で実行 | あり |
 | L2-9 | [ヒートポンプの外気温依存と部分負荷](l2-9-heat-pump-part-load.md) | 外気温と部分負荷で COP が変わる様子。固定 COP の限界 | 15 章・L2-8 | 実験（Python） | あり |
 | L2-10 | [季節性能と霜取り](l2-10-seasonal-performance.md) | 年間の電力量を外気温の分布から積算する。霜取りの損失 | L2-9 | 実験（Python） | あり |
@@ -193,6 +193,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 熱交換器（L1-3・L2-2） | [exercises/hx.md](exercises/hx.md) | 手計算・実行・解釈・誤り | 6 |
 | ポンプ・ファン（L1-4・L2-3・L3-2） | [exercises/pumpfan.md](exercises/pumpfan.md) | 手計算・実行・解釈・誤り | 9 |
 | 配管網と弁（L2-4・L2-5・L3-3） | [exercises/network.md](exercises/network.md) | 手計算・実行・解釈・誤り | 9 |
+| 公称値とゼロ流量（L2-6・L2-7） | [exercises/nominal.md](exercises/nominal.md) | 手計算・実行・解釈・誤り | 6 |
 | 壁体と熱伝達（L1-6・L2-12・L2-13） | [exercises/envelope.md](exercises/envelope.md) | 手計算・実行・解釈・誤り | 9 |
 | 冷凍サイクル（L1-5・L2-8・L3-4） | [exercises/refcycle.md](exercises/refcycle.md) | 手計算・実行・解釈・誤り | 9 |
 | 換気と多室（L2-15・L2-16） | [exercises/vent.md](exercises/vent.md) | 手計算・実行・解釈・誤り | 6 |
