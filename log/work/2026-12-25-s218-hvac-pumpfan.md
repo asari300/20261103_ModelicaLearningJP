@@ -19,13 +19,13 @@ S215 が固定した持ち分 (c) pumpfan の 3 ページ L1-4（ポンプ・フ
 - 相似則は「系の曲線が原点を通るとき」だけ厳密、と本文に範囲つきで書く。静圧があると流量は回転数より速く下がり、遮断の回転数で 0 になる（逆止弁ありとして扱う。逆止弁の無いポンプは実行していない）。
 - 回転数に対する動力は静圧割合 0.3 でほぼ 3 乗、0.6 では 3 乗より速く下がる。流量に対しては 3 乗より遅く下がる。親の指示にあった「静圧があると 3 乗で下がらない」は、軸（回転数か流量か）を分けて書いた。
 - omc は手元の 1.28.0-dev.beta.2（MSL 4.1.0、Buildings 12.1.2）の結果を CSV に残し、試験は CSV を読むだけ。1.27.2 では未実行と各所に書いた。
-- 既定で進めた判断（所有者の確認待ち）: coverage の P28（年間エネルギーの積算）・P29（ダクト網）を、計画のページが全部できたので「有」にした。ページは軸動力と、ファンの全圧・静圧・密度までで、年間の積算とダクト網の設計は範囲外（深さの欄に書いた）。
+- coverage（親の指示で直した）: P28（年間エネルギーの積算）・P29（ダクト網）・L19（Valves・Vessels を含む）は、このページが扱わない主題を含むので「有」にしない。「計画」の列に未執筆のページ（P28 に L2-10、P29 に L2-4、L19 に L3-3）を足し、状態・深さ・場所・錨の語を元に戻した。P05（特性曲線・運転点・相似則・回転数制御）は 3 ページで扱うので「有」のまま。
 
 ## やったこと
 
 - 実験 `src/Python/hvac/pumpfan.py`（標準ライブラリのみ）、図と記録 `src/Python/figures/fig_hvac_pumpfan.py` → `data/hvac-pumpfan/`（CSV 7、SVG 3）。
 - omc: `src/Modelica/hvac-experiments/pumpfan/`（`PumpFanExperiments/package.mo`、`refresh_hvac_pumpfan.py`）→ `data/hvac-pumpfan-omc/`（CSV 3、`messages.txt`、`provenance.json`）。
-- ページ 3 本、確かめる問い 9 問（`exercises/pumpfan.md`）、入口の自分の行と問いの表、出典 [967]〜[972]（`book/references.md`・`doc/research/sources-book.json`）、用語集 3 項、coverage の 4 行（L19・P05・P28・P29）、試験 `tests/test_hvac_pumpfan.py`（`validation_groups.json` の core に登録）。
+- ページ 3 本、確かめる問い 9 問（`exercises/pumpfan.md`）、入口の自分の行と問いの表、出典 [967]〜[972]（`book/references.md`・`doc/research/sources-book.json`）、用語集 3 項、coverage の P05（L19・P28・P29 は計画に未執筆のページを足して元の状態）、試験 `tests/test_hvac_pumpfan.py`（`validation_groups.json` の core に登録）。
 - セッション文書、`doc/sessions/README.md`・`doc/plan/rebuild.md`・`doc/yomiyasu/README.md` に各 1 行、yomiyasu の記録。
 
 ## 検証
@@ -44,6 +44,5 @@ S215 が固定した持ち分 (c) pumpfan の 3 ページ L1-4（ポンプ・フ
 
 ## 残したこと
 
-- 所有者の判断待ち（既定で進めた）: coverage の P28・P29 を「有」にしたこと（年間積算とダクト網は範囲外）。
 - omc 1.27.2 での再実行、実機の特性曲線との比較、逆止弁の無いポンプの逆回転の実行、配管網・弁（A04）。
 - 入口の「動かして学ぶ・確かめる問い」の前置きの「今は準備中です」は、ほかの持ち分が入るまで直していない（共有の文）。
