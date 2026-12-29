@@ -1,0 +1,154 @@
+model,line,text
+InitFew(TW(fixed=true)),1,omc OpenModelica 1.27.2
+InitFew(TW(fixed=true)),2,"columns: time, TA, TW, der(TA), der(TW)"
+InitFew(TW(fixed=true)),3,Check of InitFew_TW_fixed_true_ completed successfully.
+InitFew(TW(fixed=true)),4,Class InitFew_TW_fixed_true_ has 2 equation(s) and 2 variable(s).
+InitFew(TW(fixed=true)),5,0 of these are trivial equation(s).
+InitOver(T(fixed=false)),1,omc OpenModelica 1.27.2
+InitOver(T(fixed=false)),2,"columns: time, T, der(T)"
+InitOver(T(fixed=false)),3,Check of InitOver_T_fixed_false_ completed successfully.
+InitOver(T(fixed=false)),4,Class InitOver_T_fixed_false_ has 1 equation(s) and 1 variable(s).
+InitOver(T(fixed=false)),5,1 of these are trivial equation(s).
+InitAlg(Qh(fixed=false)),1,omc OpenModelica 1.27.2
+InitAlg(Qh(fixed=false)),2,"columns: time, T, der(T), Qh"
+InitAlg(Qh(fixed=false)),3,Check of InitAlg_Qh_fixed_false_ completed successfully.
+InitAlg(Qh(fixed=false)),4,Class InitAlg_Qh_fixed_false_ has 2 equation(s) and 2 variable(s).
+InitAlg(Qh(fixed=false)),5,0 of these are trivial equation(s).
+InitStart,1,omc OpenModelica 1.27.2
+InitStart,2,"columns: time, T, der(T)"
+InitStart,3,Check of InitStart completed successfully.
+InitStart,4,Class InitStart has 1 equation(s) and 1 variable(s).
+InitStart,5,1 of these are trivial equation(s).
+InitNonlin,1,omc OpenModelica 1.27.2
+InitNonlin,2,"columns: time, T, der(T)"
+InitNonlin,3,Check of InitNonlin completed successfully.
+InitNonlin,4,Class InitNonlin has 1 equation(s) and 1 variable(s).
+InitNonlin,5,1 of these are trivial equation(s).
+InitFew,1,omc OpenModelica 1.27.2
+InitFew,2,"columns: time, TA, TW, der(TA), der(TW)"
+InitFew,3,Check of InitFew completed successfully.
+InitFew,4,Class InitFew has 2 equation(s) and 2 variable(s).
+InitFew,5,0 of these are trivial equation(s).
+InitFew,6,"Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+few,1,"rows: 102, first: TA=3, TW=8, last: TA=15.0576853, TW=10.385337"
+InitOver,1,omc OpenModelica 1.27.2
+InitOver,2,Check of InitOver completed successfully.
+InitOver,3,Class InitOver has 1 equation(s) and 1 variable(s).
+InitOver,4,1 of these are trivial equation(s).
+InitOver,5,"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)"
+InitOver,6,"Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+InitOver,7,--- simulate messages ---
+InitOver,8,Simulation execution failed for model: InitOver
+InitOver,9,LOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T
+InitOver,10,LOG_STDOUT        | warning | Error in initialization. Storing results and exiting.
+InitOver,11,|                 | |       | Use -lv=LOG_INIT -w for more information.
+InitOver(T(start=10)),1,omc OpenModelica 1.27.2
+InitOver(T(start=10)),2,"columns: time, T, der(T)"
+InitOver(T(start=10)),3,Check of InitOver_T_start_10_ completed successfully.
+InitOver(T(start=10)),4,Class InitOver_T_start_10_ has 1 equation(s) and 1 variable(s).
+InitOver(T(start=10)),5,1 of these are trivial equation(s).
+InitOver(T(start=10)),6,"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)"
+InitOver(T(start=10)),7,"Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+over_start10,1,"rows: 102, first: T=10, last: T=10"
+InitAlg,1,omc OpenModelica 1.27.2
+InitAlg,2,Check of InitAlg completed successfully.
+InitAlg,3,Class InitAlg has 2 equation(s) and 2 variable(s).
+InitAlg,4,0 of these are trivial equation(s).
+InitAlg,5,"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Tset - $START.Qh / Kp = $START.T)"
+InitAlg,6,"Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+InitAlg,7,--- simulate messages ---
+InitAlg,8,Simulation execution failed for model: InitAlg
+InitAlg,9,LOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -20 = $START.T - T
+InitAlg,10,LOG_STDOUT        | warning | Error in initialization. Storing results and exiting.
+InitAlg,11,|                 | |       | Use -lv=LOG_INIT -w for more information.
+InitStart(T(fixed=true)),1,omc OpenModelica 1.27.2
+InitStart(T(fixed=true)),2,Check of InitStart_T_fixed_true_ completed successfully.
+InitStart(T(fixed=true)),3,Class InitStart_T_fixed_true_ has 1 equation(s) and 1 variable(s).
+InitStart(T(fixed=true)),4,1 of these are trivial equation(s).
+InitStart(T(fixed=true)),5,"Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = 0.0 ($START.T = 0.0)"
+InitStart(T(fixed=true)),6,"Warning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+InitStart(T(fixed=true)),7,--- simulate messages ---
+InitStart(T(fixed=true)),8,Simulation execution failed for model: InitStart_T_fixed_true_
+InitStart(T(fixed=true)),9,LOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != 3 = T
+InitStart(T(fixed=true)),10,LOG_STDOUT        | warning | Error in initialization. Storing results and exiting.
+InitStart(T(fixed=true)),11,|                 | |       | Use -lv=LOG_INIT -w for more information.
+InitNonlin(T(start=-300)),1,omc OpenModelica 1.27.2
+InitNonlin(T(start=-300)),2,"columns: time, T, der(T)"
+InitNonlin(T(start=-300)),3,Check of InitNonlin_T_start__300_ completed successfully.
+InitNonlin(T(start=-300)),4,Class InitNonlin_T_start__300_ has 1 equation(s) and 1 variable(s).
+InitNonlin(T(start=-300)),5,1 of these are trivial equation(s).
+nl_neg,1,"rows: 102, first: T=-324.933238, last: T=-324.933238"
+InitNonlin(Q=-1000),1,omc OpenModelica 1.27.2
+InitNonlin(Q=-1000),2,Check of InitNonlin_Q__1000 completed successfully.
+InitNonlin(Q=-1000),3,Class InitNonlin_Q__1000 has 1 equation(s) and 1 variable(s).
+InitNonlin(Q=-1000),4,1 of these are trivial equation(s).
+InitNonlin(Q=-1000),5,--- simulate messages ---
+InitNonlin(Q=-1000),6,Simulation execution failed for model: InitNonlin_Q__1000
+InitNonlin(Q=-1000),7,LOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.
+InitNonlin(Q=-1000),8,|                 | |       | For more information please use -lv LOG_NLS.
+InitNonlin(Q=-1000),9,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+InitFew#2,1,omc OpenModelica 1.27.2
+InitFew#2,2,"columns: time, TA, TW, der(TA), der(TW)"
+InitFew#2,3,Check of InitFew completed successfully.
+InitFew#2,4,Class InitFew has 2 equation(s) and 2 variable(s).
+InitFew#2,5,0 of these are trivial equation(s).
+InitFew#2,6,Warning: Assuming fixed start value for the following 1 variables:
+InitFew#2,7,"         TW:VARIABLE(start = 8.0 fixed = true )  ""Wall temperature (degC); start without fixed = true"" type: Real"
+few -d=initialization,1,LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+few -d=initialization,2,LOG_SUCCESS       | info    | The simulation finished successfully.
+InitFew#3,1,omc OpenModelica 1.27.2
+InitFew#3,2,"columns: time, TA, TW, der(TA), der(TW)"
+InitFew#3,3,Check of InitFew completed successfully.
+InitFew#3,4,Class InitFew has 2 equation(s) and 2 variable(s).
+InitFew#3,5,0 of these are trivial equation(s).
+InitFew#3,6,"Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+few -lv=LOG_INIT,1,LOG_INIT          | info    | ### START INITIALIZATION ###
+few -lv=LOG_INIT,2,LOG_INIT          | info    | updating min-values
+few -lv=LOG_INIT,3,LOG_INIT          | info    | updating max-values
+few -lv=LOG_INIT,4,LOG_INIT          | info    | updating nominal-values
+few -lv=LOG_INIT,5,LOG_INIT          | info    | updating primary start-values
+few -lv=LOG_INIT,6,LOG_INIT          | info    | initialization method: symbolic        [solves the initialization problem symbolically - default]
+few -lv=LOG_INIT,7,LOG_INIT          | info    | ### END INITIALIZATION ###
+few -lv=LOG_INIT,8,LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+few -lv=LOG_INIT,9,LOG_SUCCESS       | info    | The simulation finished successfully.
+InitNonlin(Q=-1000)#2,1,omc OpenModelica 1.27.2
+InitNonlin(Q=-1000)#2,2,Check of InitNonlin_Q__1000 completed successfully.
+InitNonlin(Q=-1000)#2,3,Class InitNonlin_Q__1000 has 1 equation(s) and 1 variable(s).
+InitNonlin(Q=-1000)#2,4,1 of these are trivial equation(s).
+InitNonlin(Q=-1000)#2,5,--- simulate messages ---
+InitNonlin(Q=-1000)#2,6,Simulation execution failed for model: InitNonlin_Q__1000
+InitNonlin(Q=-1000)#2,7,LOG_NLS           | info    | initialize non-linear system solvers
+InitNonlin(Q=-1000)#2,8,|                 | |       | | 1 non-linear systems
+InitNonlin(Q=-1000)#2,9,LOG_NLS           | info    | update static data of non-linear system solvers
+InitNonlin(Q=-1000)#2,10,LOG_NLS           | info    | ############ Solve nonlinear system 3 at time 0 ############
+InitNonlin(Q=-1000)#2,11,|                 | |       | | initial variable values:
+InitNonlin(Q=-1000)#2,12,|                 | |       | | | [ 1]                              T  =              300		 nom =                1
+InitNonlin(Q=-1000)#2,13,|                 | |       | | Solution status: FAILED
+InitNonlin(Q=-1000)#2,14,|                 | |       | | |  number of iterations           : 4418
+InitNonlin(Q=-1000)#2,15,|                 | |       | | |  number of function evaluations : 6421
+InitNonlin(Q=-1000)#2,16,|                 | |       | | |  number of jacobian evaluations : 2749
+InitNonlin(Q=-1000)#2,17,|                 | |       | | | solution values:
+InitNonlin(Q=-1000)#2,18,|                 | |       | | | [ 1]                              T  =        -107.7376
+InitNonlin(Q=-1000)#2,19,LOG_NLS           | warning | nonlinear system 3 fails: at t=0
+InitNonlin(Q=-1000)#2,20,LOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.
+InitNonlin(Q=-1000)#2,21,|                 | |       | For more information please use -lv LOG_NLS.
+InitNonlin(Q=-1000)#2,22,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+InitNonlin(Q=-1000)#2,23,LOG_NLS           | info    | free non-linear system solvers
+nl_none -lv=LOG_NLS,1,Simulation execution failed for model: InitNonlin_Q__1000
+nl_none -lv=LOG_NLS,2,LOG_NLS           | info    | initialize non-linear system solvers
+nl_none -lv=LOG_NLS,3,|                 | |       | | 1 non-linear systems
+nl_none -lv=LOG_NLS,4,LOG_NLS           | info    | update static data of non-linear system solvers
+nl_none -lv=LOG_NLS,5,LOG_NLS           | info    | ############ Solve nonlinear system 3 at time 0 ############
+nl_none -lv=LOG_NLS,6,|                 | |       | | initial variable values:
+nl_none -lv=LOG_NLS,7,|                 | |       | | | [ 1]                              T  =              300		 nom =                1
+nl_none -lv=LOG_NLS,8,|                 | |       | | Solution status: FAILED
+nl_none -lv=LOG_NLS,9,|                 | |       | | |  number of iterations           : 4418
+nl_none -lv=LOG_NLS,10,|                 | |       | | |  number of function evaluations : 6421
+nl_none -lv=LOG_NLS,11,|                 | |       | | |  number of jacobian evaluations : 2749
+nl_none -lv=LOG_NLS,12,|                 | |       | | | solution values:
+nl_none -lv=LOG_NLS,13,|                 | |       | | | [ 1]                              T  =        -107.7376
+nl_none -lv=LOG_NLS,14,LOG_NLS           | warning | nonlinear system 3 fails: at t=0
+nl_none -lv=LOG_NLS,15,LOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.
+nl_none -lv=LOG_NLS,16,|                 | |       | For more information please use -lv LOG_NLS.
+nl_none -lv=LOG_NLS,17,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+nl_none -lv=LOG_NLS,18,LOG_NLS           | info    | free non-linear system solvers
