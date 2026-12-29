@@ -36,7 +36,10 @@
 - ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1`、手元）: 終了コード 0。必須の照合 68 件（annot 60・doc 8）・失敗 0、版で変わる形の記録 22 件（annot 14・doc の API 8、常に ok）。記録の照合は annot 71 件・doc 35 件。`marimo check`: 0 件。
 - 関連の試験（マージ後）: 555 件 OK（`test_language_annot`・`test_language_documentation`・`test_language_diag*`・`test_marimo_*`・`test_tooling` ほか）。
 - ページの字数: L3-4 3277、L1-4 3699、L2-5 3440（上限 4000）。
-- ブラウザ・サイト・全 core: 下の追記を見る。
+- ブラウザ（`marimo_browser_check.py`、S266 の worktree の `.venv-browser`・`.venv-marimo` を読むだけで使った）: ノート 1 本、部品 4、変化を確かめた 4、不具合 0。omc のボタンは 140 秒で、90 件の量（必須 68 + 記録 22）を照合し、合わなかったのは 0 件。
+- サイト（`npm ci` と build）: 242 ページ、`tests/test_site_build.py` 18 件 OK（最後の merge のあと）。`build_slides`・`build_catalog` の差なし、`validate_repository` 0 件、`build_figures --check` 差 0・誤り 0（707 ファイル）、`check_docs` 切れ 0 件。
+- 全 core（`scripts/validate_all.py`）: main の aa73020d まで取り込んだ状態で 3435 件中、PASS 3434・FAIL 1・SKIP 0（1575 秒）。落ちた 1 件は `test_language_functions_audit` の `一部` の件数の範囲（`12\d`）で、main が S272 で `1[2-9]\d` に直していた。その後 main の 6b4dac16（S272・S274・S276・S277）を取り込み、関連の 545 件を回し直して OK。**取り込みのあとの core の全体は回し直していない**（CI に回す）。
+- 取り込みのあとのノートの STRICT: 手元で終了コード 0、`marimo check` 0 件。
 - 【親が記入】CI の run ID:
 
 ## 残したこと
