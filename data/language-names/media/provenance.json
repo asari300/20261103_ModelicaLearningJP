@@ -1,0 +1,38 @@
+{
+  "omc": [
+    "v1.28.0-dev.beta.2+cmake"
+  ],
+  "msl": "4.1.0",
+  "date": "2026-12-30",
+  "command": [
+    "python3 src/Modelica/language-experiments/names/refresh_media.py --only <name>   (one omc run each)",
+    "python3 src/Modelica/language-experiments/names/refresh_media.py --assemble"
+  ],
+  "models": "src/Modelica/language-experiments/names/MediaLab.mo; one package in one file, run by a dotted class name (MediaLab.Examples.WaterConstant) with omc_run.run_language_model",
+  "explicit_run": {
+    "method": "dassl",
+    "stop_time_s": 100.0,
+    "tolerance": 1e-10,
+    "intervals": 100,
+    "note": "the broken forms WrongXSize and OutOfRange use stop time 1 s and 10 intervals (their experiment annotation)"
+  },
+  "seconds": "wall-clock seconds of one run_language_model call (check, translation, compilation and run) on this machine at that moment; it changes with the load of the machine",
+  "reference_values": "WaterConstant: constants of the library (cp_const 4184, d_const 995.586, T0 273.15); WaterIF97: IAPWS R7-97(2012) Revised Release, Table 5 (region 1); AirIdeal: d = p/(R_s T) with R_s = 8.314510/0.0289651159 and the NASA coefficients of Air; GlycolTable: the degree-2 least-squares polynomial of the tables (normal equations)",
+  "glycol_table_gap": {
+    "max_density_gap_kg_m3": 1.432784,
+    "max_cp_gap_J_kgK": 4.397269,
+    "note": "distance of the fitted polynomial from the 9 table nodes"
+  },
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). To be confirmed by the openmodelica job of CI after the merge into main (the run number is written in the work log by the parent)",
+  "models_in_this_record": [
+    "AirIdeal",
+    "GlycolTable",
+    "NoRedeclare",
+    "OutOfRange",
+    "WaterConstant",
+    "WaterConstantFn",
+    "WaterIF97",
+    "WrongXSize"
+  ],
+  "models_not_run": []
+}
