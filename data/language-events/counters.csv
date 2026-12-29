@@ -1,0 +1,12 @@
+name,omc,exact
+ThermoCount nOn_last,3.0,3
+ThermoCount nSwitch_last,7.0,7
+ThermoReinit nReset_last,2.0,2
+ThermoReinit E_last,1190276.19,1190276.19
+ThermoReinit E_max_all_rows,2000000,2000000
+ThermoNoInit T_max,0,0
+ThermoNoInit state_events,0,0
+ThermoNoInit onTime_last,0,0
+ThermoStartOn T_max,6,6
+ThermoStartOn state_events,15,
+ThermoStartOn onTime_last,10380.5524,10380.5524
