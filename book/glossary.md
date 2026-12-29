@@ -515,3 +515,8 @@
 - **`HideResult = true`**：結果から外してよいという提案。手元の omc は、その変数の列を結果の csv から消した。`-ignoreHideResult` で戻る。式は残る（language L1-4）。
 - **`Evaluate = true` と `-override`**：翻訳のあとにパラメータの値を変えられないという宣言。手元の omc は、`-override` を警告つきで無視し、元の値のまま動かした（language L1-4）。
 - **`displayUnit`**：既定の表示単位。式で使われる単位は `unit` だけで、`displayUnit` を替えても式も結果の csv の値も変わらない。`displayUnit = "degC"` でも、値の 22 は 22 K と読まれる（language L2-5）。
+
+## Modelica 言語と道具の掘り下げ資料で足した用語（S273）
+
+- **`Documentation(info, revisions)`**：クラスに付ける人が読む欄。`info` はクラスの説明、`revisions` は改訂履歴で、どちらも文字列。`<html>` で始まれば HTML。文字列の中の `"` は `\"` と書く。式も結果も変えない。手元の omc では、`getDocumentationAnnotation` が書いた文字列のまま返した（language L3-4）。
+- **`UsersGuide`・`DocumentationClass = true`**：ライブラリの文書を置くパッケージの作法。`DocumentationClass = true` は、そのクラスと中のクラス全部を、説明を最初に見せるクラスとして扱ってよいという注記。MSL の `Modelica.UsersGuide` は `Overview`・`Connectors`・`Conventions`・`ReleaseNotes`・`Contact` を持つ（language L3-4）。

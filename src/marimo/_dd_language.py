@@ -1320,3 +1320,77 @@ def annot_unit_rows():
     wrong = AN.unit_room_exact(AN.USTOP, AN.TSET_WRONG)
     rows.append((22.0, AN.TSET_WRONG, wrong, AN.to_celsius(wrong)))
     return rows
+
+
+# --- Documentation 注釈（S273。language L3-4） ---
+# DocRoom・DocPkg.Room は AnnotPlain と同じ式の部屋で、Documentation の文字列だけが違う。BrokenDoc は info の文字列に \ の無い " を書いた構文の誤り。
+# STRICT が必須にするのは、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないことだけ（1.27.2 では未実行。AnnotPlain・BrokenAnnot と同じ形）。
+# getDocumentationAnnotation などの戻り値は、版で変わりうるので、起きたことを LANG-DIAG に出すだけ（落とさない。1.27.2 の run を読んでから必須に上げるか決める）
+
+DOC_ROOMS = ('DocRoom', 'DocPkg.Room')
+
+
+def doc_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。式と変数の数、T の厳密解との差、.mo に書いた文字列と API が返した文字列の同じさ、タグの数。omc を使わない。"""
+    out = []
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for r in read_rows(ANNOT, 'doc_runs.csv'):
+        if r['equations'] == '':
+            continue
+        out += [compare(f"{r['model']} の式の数", 2.0, float(r['equations']), 0), compare(f"{r['model']} の変数の数", 2.0, float(r['variables']), 0),
+                at_most(f"{r['model']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), tol)]
+        if r['max_T_difference_vs_AnnotPlain'] != '':
+            out.append(at_most(f"{r['model']} と AnnotPlain の T の最大差（全部の行）", float(r['max_T_difference_vs_AnnotPlain']), tol))
+    src = {**AN.documentation_sources('DocRoom'), **AN.documentation_sources('DocPkg')}
+    for r in read_rows(ANNOT, 'doc.csv'):
+        want = src.get(r['class'], {'info': '', 'revisions': ''})
+        tags = AN.html_counts(want['info'])
+        out += [compare(f"{r['class']} の info の文字数（.mo に書いた数と API が返した数）", float(len(want['info'])), float(r['api_info_chars']), 0),
+                compare(f"{r['class']} の revisions の文字数", float(len(want['revisions'])), float(r['api_revisions_chars']), 0),
+                compare(f"{r['class']} の info の li の数", float(tags['li']), float(r['li']), 0)]
+    return out
+
+
+def doc_live_room():
+    """Documentation を付けた 2 つの部屋: 式と変数の数、T の厳密解との最大誤差（全部の行）、2 つの部屋の T の差。列は time と T（状態）だけを必須で読む。"""
+    out, got = [], {}
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for m in DOC_ROOMS:
+        run = _an_run(m)
+        out += [compare(f'{m} の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+                compare(f'{m} の変数の数', 2.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None or not need_columns(run, ['time', 'T'], out):
+            continue
+        out.append(at_most(f'{m} の T の厳密解との最大誤差（全部の行）', AN.room_error(res), tol))
+        got[m] = res
+    if len(got) == 2:
+        out.append(at_most(f'{DOC_ROOMS[0]} と {DOC_ROOMS[1]} の T の最大差（全部の行。同じ式なら同じ結果）', AN.max_difference(got[DOC_ROOMS[0]], got[DOC_ROOMS[1]]), 2 * tol))
+    return out
+
+
+def doc_live_broken():
+    """info の文字列に、\\ の無い " を書いた構文の誤りは、どの版でも結果を出さない。診断の文面は見ない。"""
+    run = _an_run('BrokenDoc')
+    return [Check('BrokenDoc は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+
+
+def doc_live_all():
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないこと。API の戻り値は要求しない。"""
+    return guarded('doc の部屋', doc_live_room) + guarded('doc の壊した例', doc_live_broken)
+
+
+def doc_live_api():
+    """API の戻り値（版で変わりうる形）。クラスごとに、取り出した info・revisions が .mo に書いた文字列と同じか、タグの数、クラスのコメント、Documentation の中の名前を LANG-DIAG に出す。落とさない。"""
+    out = []
+    src = {**AN.documentation_sources('DocRoom'), **AN.documentation_sources('DocPkg')}
+    for first, cls in AN.DOC_CLASSES:
+        q = O.query_language_model(ANNOT, first, AN.doc_statements(cls, [f'list({cls})']), files=AN.DOC_FILES)
+        info, rev = q['files'].get('info.html') or '', q['files'].get('rev.html') or ''
+        want = src.get(cls, {'info': '', 'revisions': ''})
+        _an_line(cls, f'Documentation: info equal {info == want["info"]} ({len(info)} of {len(want["info"])} chars); revisions equal {rev == want["revisions"]} ({len(rev)} of {len(want["revisions"])} chars)')
+        _an_line(cls, f'tags: {AN.html_counts(info)}')
+        _an_line(cls, f'class comment: {q["outputs"][4]}')
+        _an_line(cls, f'Documentation modifier names: {q["outputs"][5]}; list shows Documentation: {bool(re.search(r"Documentation\s*[(]", q["outputs"][-1]))}, DocumentationClass: {"DocumentationClass = true" in q["outputs"][-1]}')
+        out.append(_an_note(f'{cls}: 取り出した info は .mo に書いた文字列と{"同じ" if info == want["info"] else "違う"}（起きたことだけ）'))
+    return out

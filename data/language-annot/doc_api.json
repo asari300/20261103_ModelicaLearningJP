@@ -1,0 +1,97 @@
+{
+  "DocRoom": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"<html>\n<h4>Room with a heater</h4>\n<p>The room is warmed by a heater of <code>Q</code> watts and loses heat to the outside through the conductance <code>G</code>.</p>\n<ul>\n<li>The temperature <code>T</code> starts at 0 degC.</li>\n<li>The heat loss is <code>Qloss = G (T - Tout)</code>.</li>\n<li>The final temperature is <code>Q / G</code>.</li>\n</ul>\n<p>Read the <a href=\\\"modelica://DocPkg.UsersGuide.Overview\\\">overview</a> of the package. The quotation marks of a link are written with a backslash.</p>\n</html>\", \"<html><ul><li><b>2026-12-29</b> written for the Documentation page</li></ul></html>\", \"\"}",
+    "class_comment": "\"The room of AnnotPlain with a Documentation annotation written for people: info and revisions as HTML (language annot, L3-4)\"",
+    "modifier_names": "{\"info\", \"revisions\"}",
+    "list_has_documentation": true,
+    "list_has_documentation_class": false,
+    "flat_has_documentation": false,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocRoom.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"<html><p>Package information. The classes are <b>UsersGuide</b> and <b>Room</b>.</p></html>\", \"\", \"\"}",
+    "class_comment": "\"A small package with a User's Guide: the layout of a documented library (language annot, L3-4)\"",
+    "modifier_names": "{\"info\"}",
+    "list_has_documentation": true,
+    "list_has_documentation_class": true,
+    "flat_has_documentation": null,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg.UsersGuide": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"\", \"\", \"\"}",
+    "class_comment": "\"User's Guide of DocPkg\"",
+    "modifier_names": "",
+    "list_has_documentation": true,
+    "list_has_documentation_class": true,
+    "flat_has_documentation": null,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg.UsersGuide.Overview": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"<html><h4>Overview</h4><p>One room with a heater.</p><ul><li>Room: the model</li><li>ReleaseNotes: what changed</li></ul></html>\", \"\", \"\"}",
+    "class_comment": "\"What the package is for\"",
+    "modifier_names": "{\"info\"}",
+    "list_has_documentation": true,
+    "list_has_documentation_class": true,
+    "flat_has_documentation": null,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg.UsersGuide.ReleaseNotes": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"<html><p>Version 1.0 is the first version.</p></html>\", \"<html><ul><li><b>2026-12-29</b> first version</li></ul></html>\", \"\"}",
+    "class_comment": "\"Release notes\"",
+    "modifier_names": "{\"info\", \"revisions\"}",
+    "list_has_documentation": true,
+    "list_has_documentation_class": true,
+    "flat_has_documentation": null,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg.Room": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"<html><p>The room of the <a href=\\\"modelica://DocPkg.UsersGuide.Overview\\\">overview</a>. It has the quotation marks \\\"inside\\\" a sentence.</p><p>Second paragraph.</p></html>\", \"<html><ul><li>first</li></ul></html>\", \"\"}",
+    "class_comment": "\"The room of AnnotPlain, documented in the way of a library\"",
+    "modifier_names": "{\"info\", \"revisions\"}",
+    "list_has_documentation": true,
+    "list_has_documentation_class": false,
+    "flat_has_documentation": false,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "AnnotPlain": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"\", \"\", \"\"}",
+    "class_comment": "\"The room of language diag L1-5 with a heat-loss variable and no annotation but experiment and uses (language annot, L1-4)\"",
+    "modifier_names": "",
+    "list_has_documentation": false,
+    "list_has_documentation_class": false,
+    "flat_has_documentation": false,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from AnnotPlain.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "DocPkg.Nope": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "printed_documentation": "{\"\", \"\", \"\"}",
+    "class_comment": "\"\"",
+    "modifier_names": "",
+    "list_has_documentation": false,
+    "list_has_documentation_class": false,
+    "flat_has_documentation": null,
+    "load_error": "Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from DocPkg.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica."
+  },
+  "MSL UsersGuide": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "class_names": "{Overview, Connectors, Conventions, ReleaseNotes, Contact}",
+    "info_chars": 4193,
+    "info_has_html_tag": true,
+    "counts": {
+      "h4": 0,
+      "p": 2,
+      "ul": 0,
+      "li": 0,
+      "a": 21,
+      "b": 0,
+      "code": 0
+    }
+  }
+}

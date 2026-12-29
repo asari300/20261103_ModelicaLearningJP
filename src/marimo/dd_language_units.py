@@ -15,13 +15,13 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    # 注釈は何を決めるか、単位の型は何を決めるか
+    # 注釈は何を決めるか、単位の型は何を決めるか、Documentation はどう書くか
 
-    ページ: [L1-4 annotation の読み方](../../book/deep-dive/language/l1-4-annotations.md)・[L2-5 単位と displayUnit](../../book/deep-dive/language/l2-5-units-displayunit.md)。確かめる問い: [exercises/annot.md](../../book/deep-dive/language/exercises/annot.md)。
+    ページ: [L1-4 annotation の読み方](../../book/deep-dive/language/l1-4-annotations.md)・[L2-5 単位と displayUnit](../../book/deep-dive/language/l2-5-units-displayunit.md)・[L3-4 Documentation 注釈](../../book/deep-dive/language/l3-4-documentation.md)。確かめる問い: [exercises/annot.md](../../book/deep-dive/language/exercises/annot.md)。
 
-    - 動かすもの: 設定温度の選択（K で書いた値と、22 を K と読んだ罠の室温。閉じた式）、heater 出力 Q の選択（`-override` の厳密解）、omc のボタン（モデルを実際に動かす）。
+    - 動かすもの: 設定温度の選択（K で書いた値と、22 を K と読んだ罠の室温。閉じた式）、heater 出力 Q の選択（`-override` の厳密解）、Documentation を書いたクラスの選択（.mo の文字列とタグの数）、omc のボタン（モデルを実際に動かす）。
     - 見るもの: 注釈だけが違う同じ式の部屋の結果（式と変数の数、T の最大差）、`displayUnit` を替えた部屋の結果、度 C と K を取り違えた室温。
-    - 確かめること: 式を変えない注釈は結果を変えない。`displayUnit` は結果の csv の値を変えない。単位の検査は 22 を度 C と取り違えた誤りを見つけない。
+    - 確かめること: 式を変えない注釈は結果を変えない。`displayUnit` は結果の csv の値を変えない。単位の検査は 22 を度 C と取り違えた誤りを見つけない。`Documentation` の info・revisions は、書いた文字列のまま取り出せ、式も結果も変えない。
     """)
     return
 
@@ -85,6 +85,55 @@ def _(dd, mo):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _runs = {r["model"]: r for r in dd.read_rows("annot", "doc_runs.csv")}
+    _lines = ["| モデル | 付けたもの | 式 | 変数 | T の最大誤差 | AnnotPlain との最大差 |", "| --- | --- | --- | --- | --- | --- |"]
+    for _m, _w in {"AnnotPlain": "Documentation なし", "DocRoom": "info（HTML 5 種）・revisions", "DocPkg.Room": "パッケージの中の部屋（info・revisions）"}.items():
+        _r = _runs[_m]
+        _lines.append(f"| {_m} | {_w} | {_r['equations']} | {_r['variables']} | {float(_r['max_T_error_all_rows']):.1e} | {_r['max_T_difference_vs_AnnotPlain'] or '-'} |")
+    _doc = {r["class"]: r for r in dd.read_rows("annot", "doc.csv")}
+    _api = ["| クラス | .mo の info の文字数 | 取り出した文字数 | 同じか | revisions の同じか | クラスの `Documentation` の名前 |", "| --- | --- | --- | --- | --- | --- |"]
+    for _c, _r in _doc.items():
+        _api.append(f"| {_c} | {_r['source_info_chars']} | {_r['api_info_chars']} | {'同じ' if _r['info_equal'] == 'True' else '違う'} | {'同じ' if _r['revisions_equal'] == 'True' else '違う'} | {_r['modifier_names'] or '-'} |")
+    mo.md("\n".join([
+        "## スライド 4: Documentation は式を変えず、書いた文字列のまま取り出せる",
+        "",
+        "同じ式の部屋に、HTML の `info` と `revisions` を書いた。式・変数・結果は `Documentation` の無い `AnnotPlain` と変わらない（手元の記録）。構文の誤り（`\\` の無い `\"`）の `BrokenDoc` は、結果を出さなかった。",
+        "",
+        *_lines,
+        "",
+        "`getDocumentationAnnotation` が返す 3 つの文字列を `writeFile` でファイルに書き、`.mo` に書いた文字列（`\\\"` を `\"` に戻したもの）と比べた。3 つ目（`infoHeader`）は、どのクラスでも空だった。存在しないクラスは、エラーではなく空の 3 つ組を返した。",
+        "",
+        *_api,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _src = {**dd.AN.documentation_sources("DocRoom"), **dd.AN.documentation_sources("DocPkg")}
+    doc_class = mo.ui.dropdown(options=list(_src), value="DocRoom", label="クラス")
+    mo.vstack([mo.md("## 対話 3: Documentation を書いたクラスの info\n\n`.mo` に書いた info を読み直した文字列と、HTML のタグの数。omc は使わない。"), doc_class])
+    return (doc_class,)
+
+
+@app.cell(hide_code=True)
+def _(dd, doc_class, mo):
+    _s = {**dd.AN.documentation_sources("DocRoom"), **dd.AN.documentation_sources("DocPkg")}[doc_class.value]
+    _c = dd.AN.html_counts(_s["info"])
+    mo.md("\n".join([
+        f"`{doc_class.value}` の info は {len(_s['info'])} 文字、revisions は {len(_s['revisions'])} 文字。",
+        "",
+        "```html",
+        _s["info"],
+        "```",
+        "",
+        "タグの数: " + "、".join(f"`<{k}>` {v}" for k, v in _c.items() if v) + "。`href` の `\"` は、`.mo` では `\\\"` と書いてある。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 解説
@@ -92,6 +141,7 @@ def _(mo):
     - 注釈は、式の外の欄。Documentation・Icon・Placement・Dialog・choices は、式と変数の数も結果も変えない。
     - `experiment`・`HideResult`・`Evaluate`・`__OpenModelica_simulationFlags` は、道具のふるまいを変える。仕様が決めるのは意味の提案で、効き方は道具と版で違う。
     - `unit` は式で使う単位、`displayUnit` は表示の既定。`displayUnit` を替えても式と結果は変わらない。
+    - `Documentation(info = "<html>…", revisions = "<html>…")` は人が読む欄。文字列の中の `"` は `\\"` と書く。式も結果も変わらず、`getDocumentationAnnotation` で書いた文字列のまま取り出せる。
     - 単位の検査は、式の単位の整合を見る。数値に 273.15 を足し忘れた誤りは、単位が合っているので見つからない。
     - 版で変わる所（列が消えるか、`-override` が効くか、単位の警告が出るか）は、CI の 1.27.2 の結果をログで読む。
 
@@ -141,12 +191,12 @@ def _(dd, heat, mo):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    _checks = dd.annot_record_checks()
+    _checks = dd.annot_record_checks() + dd.doc_record_checks()
     _n, _bad = dd.require(_checks)
     mo.md("\n".join([
         "## ページの数字との照合",
         "",
-        "記録（`data/language-annot/`）が、厳密に決まる量と合っているかを見る。式と変数の数、T の閉じた式との最大誤差、注釈だけが違うモデルどうしの最大差、単位の型の部屋の厳密解。",
+        "記録（`data/language-annot/`）が、厳密に決まる量と合っているかを見る。式と変数の数、T の閉じた式との最大誤差、注釈だけが違うモデルどうしの最大差、単位の型の部屋の厳密解、`Documentation` の文字列（`.mo` に書いた数と、取り出した数）。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
@@ -165,8 +215,8 @@ def _(dd, mo):
     mo.md("\n".join([
         "## `.mo` の実行: annot のモデルを omc で動かす",
         "",
-        "`src/Modelica/language-experiments/annot/` のモデルを 1 つずつ omc で検査し、実行する。必ず読むのは、式と変数の数、状態 T と計算された Qloss・Q の厳密解との差、同じ式のモデルどうしの T の差、旗・ベンダー・uses を付けた室の T、構文の誤りが結果を出さないこと。",
-        "列の消え方、`-override` の効き方、`experiment` の既定、単位の警告、`uses` の警告、旗の名前は、版で変わる。起きたことを `LANG-DIAG` の行に出し、落とさない。",
+        "`src/Modelica/language-experiments/annot/` のモデルを 1 つずつ omc で検査し、実行する。必ず読むのは、式と変数の数、状態 T と計算された Qloss・Q の厳密解との差、同じ式のモデルどうしの T の差、旗・ベンダー・uses を付けた室の T、構文の誤りが結果を出さないこと。Documentation を付けた部屋（`DocRoom`・`DocPkg.Room`）も同じ形で、`BrokenDoc` は結果を出さないこと。",
+        "列の消え方、`-override` の効き方、`experiment` の既定、単位の警告、`uses` の警告、旗の名前は、版で変わる。`getDocumentationAnnotation` などの戻り値（info が書いた文字列と同じか、タグの数、クラスのコメント、名前の一覧）も、1.27.2 では未実行なので、起きたことを `LANG-DIAG` の行に出し、落とさない。",
         "method は `dassl`（既定値の確認の実行だけ、method も omc に任せる）、許容誤差と刻みは各モデルの experiment 注釈の値。",
         "",
         "| 項目 | 値 |",
@@ -189,7 +239,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.annot_live_all() + dd.guarded('annot（版で変わる形）', dd.annot_live_version_dependent)
+    _checks = dd.annot_live_all() + dd.doc_live_all() + dd.guarded('annot（版で変わる形）', dd.annot_live_version_dependent) + dd.guarded('doc の API（版で変わる形）', dd.doc_live_api)
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -207,7 +257,7 @@ def _(mo):
     mo.md("""
     ## 次に読む
 
-    - `Documentation` の中身の書き方: L3-4（準備中）
+    - `Documentation` の中身の書き方: [L3-4 Documentation 注釈](../../book/deep-dive/language/l3-4-documentation.md)
     - 公称値 `nominal` と単位の型の置き方: [hvac L2-6](../../book/deep-dive/hvac/l2-6-nominal-values.md)
     - 確かめる問い: [exercises/annot.md](../../book/deep-dive/language/exercises/annot.md)
     """)

@@ -63,6 +63,7 @@ ROOM = ['AnnotEval', 'AnnotFlags', 'AnnotHide', 'AnnotNoExp', 'AnnotPlain', 'Ann
 UNIT_MODELS = ['UnitRoomPlain', 'UnitRoomDegC', 'UnitRoomDegF', 'UnitTrapWrong', 'UnitTrapRight']
 CHECK_MODELS = ['UnitBadOff', 'UnitCheckBad', 'UnitCheckDot', 'UnitCheckGood', 'UnitCheckString', 'UnitCheckTrap']
 MODELS = sorted(ROOM + UNIT_MODELS + CHECK_MODELS + ['BrokenAnnot'])
+DOC_MODELS = ['BrokenDoc', 'DocPkg', 'DocRoom']          # L3-4（S273）。CI の 1.27.2 の run には無い（run 52495073518 のあとに足した）
 
 
 def rk4(f, y, t0, t1, n):
@@ -81,7 +82,7 @@ def rk4(f, y, t0, t1, n):
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_file_is_listed_and_uses_msl_410_only(self):
         files = sorted(p.stem for p in MO.glob('*.mo'))
-        self.assertEqual(files, MODELS)
+        self.assertEqual(files, sorted(MODELS + DOC_MODELS))
         for name in files:
             text = mo(name)
             version = {'AnnotUsesOld': '3.2.3', 'AnnotUsesNone': '9.9.9'}.get(name, '4.1.0')
@@ -579,6 +580,29 @@ def _():
     return [float(UNITS['UnitTrapWrong']['T_last']), A.to_celsius(float(UNITS['UnitTrapWrong']['T_last'])), A.ZERO_C, A.TSET_K]
 
 
+_HTML = '<html><h4>Room</h4><p>See the <a href="modelica://DocPkg.UsersGuide.Overview">overview</a>.</p><ul><li>one</li><li>two</li></ul></html>'
+
+
+@check('L3-4-1')
+def _():
+    c = A.html_counts(_HTML)
+    return [float(_HTML.count('"')), float(c['h4']), float(c['p']), float(c['ul']), float(c['li']), float(c['a'])]
+
+
+@check('L3-4-2')
+def _():
+    src = A.documentation_sources('DocRoom')['DocRoom']
+    c = A.html_counts(src['info'])
+    return [float(len(src['info'])), float(c['li']), float(c['code']), float(len(src['revisions']))]
+
+
+@check('L3-4-3')
+def _():
+    broken = json.loads((DATA / 'doc_diag.json').read_text(encoding='utf-8'))['BrokenDoc']
+    line, col = re.search(r'BrokenDoc\.mo:(\d+):(\d+)', broken['diag']).groups()
+    return [float(line), float(col)]
+
+
 class Exercises(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -587,12 +611,13 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）annot'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-4-1', 'L1-4-2', 'L1-4-3', 'L2-5-1', 'L2-5-2', 'L2-5-3'])
+        self.assertEqual(list(self.problems), ['L1-4-1', 'L1-4-2', 'L1-4-3', 'L2-5-1', 'L2-5-2', 'L2-5-3', 'L3-4-1', 'L3-4-2', 'L3-4-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-4 ', self.text)
         self.assertIn('## L2-5 ', self.text)
+        self.assertIn('## L3-4 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 
@@ -620,6 +645,8 @@ class Exercises(unittest.TestCase):
         self.assertIn('冷やす向きの出力', self.ans['L2-5-2'])
         self.assertIn('`displayUnit` は表示だけで、値は `unit`（K）で読まれる', self.ans['L2-5-3'])
         self.assertIn('単位の検査は、数の取り違えを見つけない', self.ans['L2-5-3'])
+        self.assertIn('`\\"` と書く', self.ans['L3-4-3'])
+        self.assertIn('`produced_result` は false', self.ans['L3-4-3'])
         self.assertEqual(UNITS['UnitCheckTrap']['inconsistent_warning'], 'False')
         self.assertEqual(OVERRIDE['AnnotEval']['warned_not_possible'], 'True')
 

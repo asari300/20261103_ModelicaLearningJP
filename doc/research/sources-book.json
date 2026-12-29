@@ -16074,7 +16074,7 @@
     },
     {
       "id": 1212,
-      "title": "Modelica Language Specification 3.6 の第 18 章 Annotations（掘り下げ language L1-4）",
+      "title": "Modelica Language Specification 3.6 の第 18 章 Annotations（掘り下げ language L1-4・L3-4）",
       "url": "https://specification.modelica.org/maint/3.6/annotations.html",
       "chapters": [
         "deep-dive"
@@ -16083,6 +16083,13 @@
         {
           "date": "2026-12-29",
           "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得し直し（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）、18.2.1 の info・revisions・リンクと 18.7 の DocumentationClass を読んだ。（S273、L3-4）",
           "chapters": [
             "deep-dive"
           ]
@@ -16184,6 +16191,66 @@
       "same_document_as": [
         310
       ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1217,
+      "title": "OpenModelica 利用者の手引き 1.27: Scripting API（掘り下げ language L3-4）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ項は evidence に書いた。ほかの項は読んでいない【未確認】。（S273）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`getDocumentationAnnotation`「Returns the Documentation annotation defined in the class.」入力は TypeName、出力は String out[3]「{info,revision,infoHeader}」。`getClassComment`「Returns a class's comment.」`getAnnotationNamedModifiers`「Returns the names of the modifiers in the given annotation.」入力は TypeName と String（注記の名前）、出力は String[:]。",
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1218,
+      "title": "Modelica Standard Library v4.1.0 `UsersGuide/Conventions.mo`（掘り下げ language L3-4）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/Conventions.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "ファイルを `curl -sL` で取得し、該当の節を読んだ（要約を経由していない）。手元の OpenModelica 同梱の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。ほかの節（Terms・Naming・Implementation・Contact など）は読んでいない【未確認】。（S273）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Structure: 見出しは `<h4>` から、`<h1>`〜`<h3>` は自動生成の文書が使うので書かない、末尾の改訂履歴は `annotation(Documentation(revisions=\"...\"))`。Code: 変数は `<code>`、複数行のコードは `<blockquote><pre>`。Figures: 段落の外に置き、`src` と `alt` を付ける。Hyperlinks: `modelica://` の scheme を使い、リンクの文字にパッケージ名を含める。RevisionHistory: 版番号・日付・作者・変更の内容を含める。",
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1219,
+      "title": "Modelica Standard Library v4.1.0 `UsersGuide/package.mo`（掘り下げ language L3-4）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "ファイルを `curl -sL` で取得し、冒頭と表の一部を読んだ（要約を経由していない）。手元の OpenModelica 同梱の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。ほかの部分は読んでいない【未確認】。（S273）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`package UsersGuide \"User's Guide\"` の注記は `annotation (DocumentationClass=true, Documentation(info=\"<html> …`（5 行目）。",
       "read_level": "partial",
       "checked_on": "2026-12-29"
     },
