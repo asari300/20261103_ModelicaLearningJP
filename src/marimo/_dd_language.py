@@ -1103,7 +1103,7 @@ def events_band_rows():
 # --- diag（S270: L2-9 初期化の失敗・L3-2 診断のフラグ） ---
 
 # 初期化の例（Init*）。STRICT が値を求めるのは、診断が出ない形（初期条件の数が状態の数と同じ）。初期値は与えた条件で厳密に決まる。
-# 手元の版が警告する・止める形（DI_OBSERVED）は、ほかの版で結果が出たとき、値を LANG-DIAG に出すだけにする（S269 の FnHoldExt と同じ。1.27.2 は未実行）
+# 手元の版が警告する・止める形（DI_OBSERVED）は、ほかの版で結果が出たとき、値を LANG-DIAG に出すだけにする（S269 の FnHoldExt と同じ。1.27.2 は run 52511427736 で動いた）
 DI_COUNTS = {'InitFew': 2, 'InitOver': 1, 'InitAlg': 2, 'InitStart': 1, 'InitNonlin': 1}        # 式の数 = 変数の数（初期条件は数えない）
 DI_GOOD = {'few_fixed': ('InitFew', 'TW(fixed=true)'), 'over_free': ('InitOver', 'T(fixed=false)'), 'alg_free': ('InitAlg', 'Qh(fixed=false)'), 'start': ('InitStart', ''), 'nl': ('InitNonlin', '')}
 DI_OBSERVED = {'few': ('InitFew', ''), 'over': ('InitOver', ''), 'over_start10': ('InitOver', 'T(start=10)'), 'alg': ('InitAlg', ''), 'start_fixed': ('InitStart', 'T(fixed=true)'),
@@ -1164,7 +1164,7 @@ def diag_init_live_all():
             out += [compare('over_free の T の最初の行（der(T) = 0 の定常）', 10.0, res['T'][0], tol), at_most('over_free の T と 10 の最大差（全部の行）', max(abs(v - 10.0) for v in res['T']), tol)]
         elif label == 'alg_free' and need_columns(run, ['time', 'T'], out):
             out += [compare('alg_free の T の最初の行', 0.0, res['T'][0], tol), at_most('alg_free の T の厳密解との最大誤差（全部の行）', max(abs(v - DG.alg_exact(t)[0]) for t, v in zip(res['time'], res['T'])), tol)]
-            out += [compare('alg_free の Qh の最初の行（式が決める。列が在れば）', DG.AL_KP * DG.AL_TSET, v, tol) for v in last_values({**run, 'result': {k: x[:1] for k, x in res.items()}}, ['Qh'], out, optional=True).values()]
+            out += [compare('alg_free の Qh の最初の行（式が決める）', DG.AL_KP * DG.AL_TSET, v, tol) for v in last_values({**run, 'result': {k: x[:1] for k, x in res.items()}}, ['Qh'], out).values()]      # 1.27.2 の csv にも Qh の列が在った（run 52511427736）ので必須（S278）
         elif label == 'start' and need_columns(run, ['time', 'T'], out):
             out += [compare('start の T の最初の行（initial equation が start に勝つ）', 0.0, res['T'][0], tol),
                     at_most('start の厳密解との最大誤差（初期値 0、全部の行）', max(abs(v - DG.room_exact(t, 0.0)) for t, v in zip(res['time'], res['T'])), tol)]
