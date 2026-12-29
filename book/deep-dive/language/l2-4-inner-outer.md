@@ -53,7 +53,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました。仕様は禁じる [1172] ので見逃しです。**
+モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査に診断が無く、置換が効いた結果が出ました。仕様は禁じる [1172] ので見逃しです。**
 
 ```bash
 python3 src/Modelica/language-experiments/names/refresh_names.py
@@ -79,7 +79,7 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 
 - 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52470382787（main a26de6c。15 ジョブ成功）の結果で、写しは [`data/language-ci-1272/diag_run52470382787.csv`](../../../data/language-ci-1272/diag_run52470382787.csv)。
 - 1.27.2 で確かめたこと（監査 S267）: 壊した例 10 本（`BrokenFinalRedeclare` 以外）の鍵の語と、診断の行・列の位置は、手元の版と同じ。`BrokenFinalRedeclare` の検査は診断なしで `completed successfully`、列は `time, room.T, …` が出た。正しいモデルの列（部屋の温度・`IkShown`）は全部 csv に在る。ノート `src/marimo/dd_language_names.py` が 5 つの正しいモデルの温度を厳密解と照合し、`inner outer`・自動で足される `inner`・修飾の残り方・`UseInsulated` は結果が出たとき値を照合した。値そのものはログに無く、照合が通ったこと（不一致なら run が落ちる）が根拠。
-- 1.27.2 の `BrokenFinalRedeclare` は、結果が出たが値を照合していない。`final` を無視して置換したのか（9.17915001 K）、置換を無視したのか（9.93262053 K）は、次の run のログの `LANG-DIAG|BrokenFinalRedeclare.Use|room.T last:` の行で読める。
+- 1.27.2 の `BrokenFinalRedeclare` は、`final` を無視して置換が効いた。CI の run 52487171643・52490696887（`openmodelica` ジョブ。どちらも 15 ジョブとも success）のログの `LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: 9.17915001, redeclare took effect: 9.17915001, redeclare ignored: 9.93262053` は、最後の室温が置換した壁（Insulated）の値で、置換を無視した値（Plain）ではない。
 - 手元の版だけで確かめたこと（監査 S267。1.27.2 は未実行）: `constrainedby` を書かないとき、宣言の `G = 80` は置換のあとも残る（`DeclNoConstr`、9.8168436 K）。配列の `redeclare` は `each` が無くても 2 室とも替わる。`redeclare each final` と、スカラーの `redeclare final Insulated wall` は通り、`redeclare final each` は構文エラー（A.2.5 は `redeclare [each] [final]` の順）。制約の型に無い `k` を読む宣言も、既定の型が `k` を持つなら通り、`Plain` に替えると `Room` の行で止まった（`ConstrAccessInside`）。記録は `data/language-names-audit-2026-12/`。
 - [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。原文の HTML で 5.4 の inner と outer の探索・修飾・型・inner が無いときの自動の追加、5.5 の inner outer を読んだ）。
 - [1172] [Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（確認日 2026-12-29。原文の HTML で 7.2.5 の each、7.2.6 と 7.3.3 の final、7.3.2 の制約の型と修飾を読んだ）。

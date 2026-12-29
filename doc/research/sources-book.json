@@ -16179,6 +16179,48 @@
       ],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1242,
+      "title": "Modelica Language Specification 3.6 の第 17 章 State Machines（掘り下げ language L3-1）",
+      "url": "https://specification.modelica.org/maint/3.6/state-machines.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。17.3.2（リセットの扱い）の本文は読んでいない【未確認】。（S272）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "冒頭: 状態機械は「clocked state machines」。17.1: 状態は連続時間の式を持たないブロックのインスタンス。同じ状態から出る遷移の優先度は違わなければならない。状態機械ごとに initialState が 1 つ。transition(from, to, condition, immediate=true, reset=true, synchronize=false, priority=1)。遅延遷移（immediate=false）は条件に暗黙の previous。activeState・ticksInState・timeInState。17.3.1 と 17.3.4: nextState と fired のセマンティクス。17.3.5: 外側の出力変数の定義の併合。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1243,
+      "title": "Modelica Standard Library 4.1.0 の StateGraph.mo（掘り下げ language L3-1）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/StateGraph.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の raw ファイルを保存し、読んだ。要約を経由していない）。読んだ範囲は evidence に書いた。ほかの部分は読んでいない【未確認】。手元の omc が読み込む MSL 4.1.0 の同じファイルと、行末の空白を除いて差が無いことを diff で確かめた。（S272）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "FirstExample（InitialStep・Transition・Step の接続）、PartialStep（localActive = pre(newActive)、cardinality の assert）、PartialTransition（enableFire = localCondition and inPort.available and not outPort.occupied、enableTimer・waitTime）、Transition（condition）。UsersGuide の CompositeStep の説明の見出し。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [

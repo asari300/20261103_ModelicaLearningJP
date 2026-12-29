@@ -8,7 +8,7 @@ L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,有,�
 L07,言語,noEvent・smooth・不連続の滑らかな置き換え,有,説明・実行（language L2-7。noEvent・smooth・滑らかな段の事象・刻み・棄却の数と結果の差、noEvent を付けてよい所・いけない所）,book/deep-dive/language/l2-7-smooth-noevent.md:11,事象を作る式と、作らない式,noEvent;smooth;滑らかな段,,B05,浅,lang:L2-7
 L08,言語,条件付き宣言・if 方程式,有,説明・実行（language L2-1。条件付き部品の宣言と connect だけに使える制限、parameter 条件の if 方程式の枝の式の数と、壊れたときの診断）,book/deep-dive/language/l2-1-array-rules.md:43,条件付き宣言,,,B01,浅,lang:L2-1
 L09,言語,inner / outer（環境の共有）,有,説明・実行（language L2-4。outer が最も近い inner を指す規則・inner が無いとき・型・inner outer）,book/deep-dive/language/l2-4-inner-outer.md:11,いちばん近い inner,,,B02,浅,lang:L2-4
-L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05,浅,lang:L3-1
+L10,言語,状態機械・Modelica.StateGraph,有,説明・実行（language L3-1。when と Integer・StateGraph・仕様 17 章の状態機械で同じサーモスタットを書き、式の数・入切の時刻・時計に載る遅れ・初期ステップや時計を書き落とした形を比べた。階層・並列・遅延遷移は動かしていない）,book/deep-dive/language/l3-1-state-machines.md:44,仕様 17 章の状態機械は,StateGraph;initialState;transition,,B05,浅,lang:L3-1
 L11,言語,annotation（experiment・Icon・Dialog・choices）,有,説明・実行（language L1-4。式を変えない注記と道具に頼む注記の分け方、experiment の既定と引数、HideResult・Evaluate・旗・uses の手元の結果。Documentation の書き方は L3-4）,book/deep-dive/language/l1-4-annotations.md:15,注記は 3 通りに分かれる,,,B03,浅,lang:L1-4
 L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03,無,lang:L3-4
 L13,言語,単位 unit と SI 型（式の単位の確認）,有,説明と実行（各章の単位の確認）,book/chapters/03-language.md:52,SI.HeatCapacity,,,-,有,

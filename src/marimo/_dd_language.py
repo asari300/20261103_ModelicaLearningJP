@@ -1278,3 +1278,124 @@ def annot_unit_rows():
     wrong = AN.unit_room_exact(AN.USTOP, AN.TSET_WRONG)
     rows.append((22.0, AN.TSET_WRONG, wrong, AN.to_celsius(wrong)))
     return rows
+
+
+# --- events（S272。language L3-1 状態機械） ---
+# 同じサーモスタットを when と Integer（SmWhen）・MSL の StateGraph（SmStateGraph）・仕様 17 章の状態機械（SmSpec）で書いた 3 本。
+# STRICT で必須にするのは SmWhen の状態（T・onTime）と式・変数の数だけ（1.27.2 で動いた run が無いものは、値を LANG-DIAG に出すだけ。最初の run のあとで必須に上げる）。
+SM_SHARE = 'events/sm'
+SM_TOL_SWITCH = 1e-3          # 入切の時刻の許容（s）。測った最大は 1.3e-5 s（事象の時刻は二分法で決まる）。時計の 1 周期（1 s）の取り違えよりずっと小さい
+SM_GOOD = (('SmWhen', '', 'mode', 2.0, None), ('SmStateGraph', '', 'heating.active', 1.0, None), ('SmSpec', '', 'h', 1.0, 1.0), ('SmSpec', 'dt=10', 'h', 1.0, 10.0))
+SM_BROKEN = ('BrokenSmNoRoot', 'BrokenSmNoInitial', 'BrokenSmSamePriority', 'BrokenSmNoInitialState', 'BrokenSmNoClock')
+
+
+def sm_switches(res, col, on_value):
+    """入切の変数 col が変わった行の (時刻, 'on'|'off')。時刻 0 の行の変化（初期化）は数えない。"""
+    t, v = res['time'], res[col]
+    return [(t[i], 'on' if v[i] == on_value else 'off') for i in range(1, len(t)) if v[i] != v[i - 1] and t[i] > 0]
+
+
+def sm_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。SmSpec の参照は、時計の tick に載った入切（language_events.clocked_*）。"""
+    out = []
+    for r in read_rows(EV_SHARE, 'sm_runs.csv'):
+        if r['model'].startswith('Broken'):
+            continue
+        tag = r['model'] + (f"({r['mods']})" if r['mods'] else '')
+        dt = float(r['mods'].split('=')[1]) if r['mods'] else (1.0 if r['model'] == 'SmSpec' else None)
+        exact_on = EV.on_time(EV.STOP) if dt is None or r['model'] != 'SmSpec' else EV.clocked_on_time(EV.STOP, dt)
+        out.append(compare(f'{tag} の入切の数', 7.0, float(r['switchings']), 0))
+        out.append(compare(f'{tag} の積算時間（最後）', exact_on, float(r['onTime_end']), EV_TOL_TIME))
+        out.append(at_most(f'{tag} の室温の最大誤差（全部の行）', float(r['max_T_error_all_rows']), EV_TOL_T))
+        out.append(at_most(f'{tag} の入切の時刻の最大誤差', float(r['max_switch_time_error']), SM_TOL_SWITCH))
+    return out
+
+
+def _sm_say(label, text):
+    print(f'LANG-DIAG|{label}|{text}')
+
+
+def _sm_run(model, mods=''):
+    run = run_language_model(SM_SHARE, model, mods=mods, flags=EV_STATS)
+    _events_say(run)
+    return run
+
+
+def sm_live_required():
+    """STRICT で必須: SmWhen（when と Integer）。式・変数の数 3、室温と積算時間は連続のサーモスタットの厳密解と合う。mode（Integer）の列は在れば最後の値を見る。"""
+    out = []
+    run = _sm_run('SmWhen')
+    out += [compare('SmWhen の式の数', 3.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+            compare('SmWhen の変数の数', 3.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+    _thermo_checks(run, out)
+    if run['result'] is not None and 'mode' in run['result']:
+        out.append(compare('SmWhen の最後の mode（1 = 休止）', 1.0, run['result']['mode'][-1], 0))
+        _sm_say('SmWhen', f"switchings: {len(sm_switches(run['result'], 'mode', 2.0))}")
+    return out
+
+
+def _sm_observe(model, mods, col, on_value, dt):
+    """起きたことを LANG-DIAG に出し、落とさない（値は見ない）。dt があれば時計に載ったサーモスタット、なければ連続のサーモスタットとの差を出す。"""
+    label = model + (f'({mods})' if mods else '')
+    run = _sm_run(model, mods)
+    res = run['result']
+    c = run['check']
+    if res is None:
+        _sm_say(label, f"no result (ok: {run['ok']})")
+        return Check(f'{label} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)
+    if not need_columns(run, ['time', 'T', 'onTime'], []):
+        return Check(f'{label} の結果に T・onTime の列が無い（在る列は LANG-DIAG）', 0.0, 0.0, 0.0, True)
+    exact_t = EV.temperature if dt is None else (lambda t: EV.clocked_temperature(t, dt))
+    ref = EV.switch_times() if dt is None else EV.clocked_switch_times(dt)
+    got = sm_switches(res, col, on_value) if col in res else None
+    err = max(abs(v - exact_t(t)) for t, v in zip(res['time'], res['T']))
+    sw = '列なし' if got is None else f"{len(got)} switchings, max switch time error {max((abs(a[0] - b[0]) for a, b in zip(got, ref)), default=0.0):.3g}"
+    _sm_say(label, f"equations: {c['equations']}, variables: {c['variables']}, rows: {len(res['time'])}, max |T - exact|: {err:.3g}, onTime last: {res['onTime'][-1]:.6g}, {sw}")
+    return Check(f'{label} の室温の最大誤差 {err:.3g}（値は見ない。必須にするのは最初の run のあと）', 0.0, err, 0.0, True)
+
+
+def _sm_observe_broken(model):
+    run = _sm_run(model)
+    res = run['result']
+    if res is None:
+        _sm_say(model, f"no result (ok: {run['ok']}, equations: {run['check']['equations']})")
+        return Check(f'{model} は結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)
+    t_max = max(res['T']) if 'T' in res else None
+    on = res['onTime'][-1] if 'onTime' in res else None
+    _sm_say(model, f"equations: {run['check']['equations']}, rows: {len(res['time'])}, T max: {t_max}, onTime last: {on}, warnings: {run['diag'].count('Warning:')}")
+    return Check(f'{model} は結果が出た（T の最高 {t_max}。値は見ない）', 0.0, 0.0, 0.0, True)
+
+
+def _sm_soft(name, fn):
+    """fn() の照合。予想外の例外で止まっても落とさず（後ろのノートを止めない。S272）、起きたことを LANG-DIAG に出す。omc が無いときだけ上へ通す。"""
+    try:
+        return [fn()]
+    except FileNotFoundError:
+        raise
+    except Exception as e:      # noqa: BLE001
+        _sm_say(name, f'exception: {type(e).__name__}: {e}')
+        return [Check(f'{name} は例外で止まった（{type(e).__name__}: {e}。値は見ない）', 0.0, 0.0, 0.0, True)]
+
+
+def sm_live_version_dependent():
+    """1.27.2 で動いた run が無い形（StateGraph・仕様 17 章の状態機械・壊した例）。起きたことを LANG-DIAG に出し、落とさない。"""
+    out = []
+    for model, mods, col, on_value, dt in SM_GOOD[1:]:
+        out += _sm_soft(model + (f'({mods})' if mods else ''), lambda a=(model, mods, col, on_value, dt): _sm_observe(*a))
+    for model in SM_BROKEN:
+        out += _sm_soft(model, lambda m=model: _sm_observe_broken(m))
+    return out
+
+
+def sm_live_all():
+    return guarded('events の状態機械（SmWhen）', sm_live_required) + sm_live_version_dependent()
+
+
+def sm_delay_rows():
+    """入切の遅れの表（SmSpec dt=1 と dt=10 の、連続のサーモスタットとの差の最大、記録から）。omc なし。"""
+    out = []
+    for dt in (1, 10):
+        mods = '' if dt == 1 else f'dt={dt}'
+        rows = [r for r in read_rows(EV_SHARE, 'sm_switches.csv') if r['model'] == 'SmSpec' and r['mods'] == mods]
+        out.append((dt, [float(r['omc_time']) - float(r['exact_continuous']) for r in rows]))
+    return out
