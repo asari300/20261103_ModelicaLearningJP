@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S285 L3-3 外部関数 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S285 L3-3 外部関数">
+
+<section class="slide" id="S01">
+  <span class="tag">S285 · 2026-12-30 · 言語の資料</span>
+  <h1>L3-3 外部関数と、CI で確かめた原因</h1>
+  <p class="lead">C の関数を Modelica から呼ぶ。7 モデルを手元の omc で動かした</p>
+  <div class="big">C は<b>関数ごとの Include</b> に書く。誤りは検査を通り、<b>C のコンパイルかリンク</b>で止まる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">モデル</span>
+  <h1>動く 4 つと壊した 3 つ</h1>
+  <table>
+    <tr><th>モデル</th><th>内容</th><th>結果</th></tr>
+    <tr><td>ExtLoss・ExtLossH</td><td>スカラー。Include に直書き・ヘッダ</td><td>T の誤差 4.8e-9</td></tr>
+    <tr><td>ExtInterp</td><td>配列と size を渡す表の補間</td><td>誤差 1.3e-8</td></tr>
+    <tr><td>ExtObject</td><td>ExternalObject（確保と解放）</td><td>6 点の表を 2 つ、誤差 1.3e-8</td></tr>
+    <tr><td>Broken 3 つ</td><td>型・名前・C の文法</td><td>C のコンパイル 2・リンク 1 で停止</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">CI の原因</span>
+  <h1>L2-11・L1-7 に原因を入れた</h1>
+  <ul>
+    <li>run 52555870175 の 10 行から、1.27.2 は節点の事象の行を節点の約 1e-10 s あとに 2 行、左・右の順で書く</li>
+    <li>手元は節点の時刻に 2 行。節点の行の数え方が違う</li>
+    <li>なぜ状態事象として探すかは【未確認】。NODE_TOL は 1e-3 s のまま</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">次回</span>
+  <h1>判断を待つこと</h1>
+  <ul>
+    <li>NODE_TOL を締めるか（既定は締めない）</li>
+    <li>ExtLossH を必須にするか（既定は観察のみ）</li>
+    <li>1.27.2 の 7 モデルの結果は、次の CI の LANG-DIAG を読んで書く</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

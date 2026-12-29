@@ -1,0 +1,10 @@
+# From the log of CI run 52555870175 (omc 1.27.2): the job `openmodelica` installs clang as a dependency of omc, and the omc of that run called it (S285).
+# Time stamps and the job name are not copied; the compiler call is cut at 200 characters (it carries the paths of the CI machine after that).
+
+[apt, step "OpenModelica 1.27.2 を入れる"]
+build-essential clang cmake cmake-data libblas-dev libblas3 libjsoncpp25
+Unpacking clang (1:18.0-59~exp2) ...
+Setting up clang (1:18.0-59~exp2) ...
+
+[LANG-DIAG|RangeSizeB|, the compiler call that omc wrote into a diagnostic]
+clang  -Os -DOM_HAVE_PTHREADS -fPIC -falign-functions -mfpmath=sse -fno-dollars-in-identifiers -Wno-parentheses-equality     -I"/usr/bin/../include/omc/c" -I"/usr/bin/../include/omc" -I. -DOPENMODELIC

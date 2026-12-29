@@ -1427,7 +1427,7 @@ class CompareRecordAndPage(unittest.TestCase):
         ledger = {r['run'] for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
         for n in re.findall(r'\b5\d{10}\b', self.sources):
             self.assertIn(n, ledger)
-        for n in ('52487171643', '52495073518', '52511427736', '52516679096', '52532929014'):
+        for n in ('52487171643', '52495073518', '52511427736', '52516679096', '52532929014', '52555870175'):
             self.assertIn(n, self.sources)
         self.assertIn('1.27.2 では未実行', self.sources)
         self.assertIn('1.28.0-dev.beta.2', self.sources)

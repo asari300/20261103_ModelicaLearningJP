@@ -99,9 +99,10 @@ class Records(unittest.TestCase):
                 self.assertEqual((int(rec['record_failures']), f[5]), (0, 0))      # 記録の層は 1 件も落ちない
 
     def test_the_stand_in_agrees_with_the_two_notebooks_that_have_their_own_count(self):
-        self.assertEqual((int(NB['dd_language_analysis.py']['omc_calls']), int(NB['dd_language_data.py']['omc_calls'])), (10, 12))
+        self.assertEqual((int(NB['dd_language_analysis.py']['omc_calls']), int(NB['dd_language_data.py']['omc_calls'])), (10, 12 + 7))
         self.assertIn("self.assertEqual(len(calls), 10)", (ROOT / 'tests/test_language_analysis.py').read_text(encoding='utf-8'))
         self.assertIn("self.assertEqual(len(calls), 12)", (ROOT / 'tests/test_language_data.py').read_text(encoding='utf-8'))
+        self.assertIn("len(calls) + len(E.REQUIRED), 7", (ROOT / 'tests/test_language_ext.py').read_text(encoding='utf-8'))      # S285: the ext section of the same notebook
         self.assertEqual(RG.count_omc_calls(['analysis_live_all']), (10, 0))
         self.assertEqual(RG.count_omc_calls(['no_such_live_function']), (0, 1))       # 例外は数えて返す（黙って 0 にしない）
 
@@ -246,8 +247,8 @@ class PageNumbers(unittest.TestCase):
 
     def test_the_ci_copy_numbers_are_the_record(self):
         diag = [n for n in COPIES if n.startswith('diag_run')]
-        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (13, 1860))
-        self.assertIn('13 の run の写しが 1860 行あります', PAGE)
+        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (14, 1870))
+        self.assertIn('14 の run の写しが 1870 行あります', PAGE)
 
     def test_the_run_numbers_are_in_the_ledger_and_say_what_the_ledger_says(self):
         led = ledger()

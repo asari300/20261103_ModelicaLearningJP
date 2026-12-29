@@ -408,3 +408,26 @@ S270 の写し `values_run52487171643.csv` の分:
 - `ResultRoom` の csv の列は `time, T, der(T), Qloss, Tcopy, Tneg`（6 列。手元は別名の微分の列 `der(Tcopy)`・`der(Tneg)` が加わって 8 列）。mat は 1903 バイト、変数 12（手元は 2063 バイト・14）、`data_1` 7 × 2・`data_2` 4 × 22、`dataInfo` は `Tcopy:2,2`・`Tneg:2,-2`（負の番号は符号を反転した別名。手元と同じ）。行数 22・同じ時刻が 2 回ある時刻 1（手元と同じ）。csv と mat の最大の相対差は 2.15e-16（`Qloss`）。
 - `ThermoWhen` の csv は 232 行・同じ時刻が 2 回ある時刻 16（手元と同じ）、列 6。mat は 12575 バイト（手元 12539）・変数 12・`data_2` 6 × 232、csv と mat の最大の相対差は 3.6e-16（`onTime`）。
 - 手元の記録との違いのうち、**節点の時刻の行の並び（行の数と `Tout`・`Q` の値）はこのログから読めない**。原因は確かめていない。S284 が、次の run で読めるように一定の補間の節点ごとに `LANG-DIAG|TableRoom(constant)|node …` の行を足した。
+
+## run 52555870175 の表の節点の行（S285、2026-12-30）
+
+写し: `diag_run52555870175.csv`（10 行。`TableRoom(constant)` の節点ごとの行 6 つと、`rows judged by the node rule` の 4 つ）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52555870175（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・04fa9fb（S284 のマージ） |
+| 日付 | 2026-12-29（run の作成 15:45 UTC） |
+| 結論 | success（15 ジョブとも success。`openmodelica` ジョブ ID 162610017059） |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `gh run view 52555870175 --log` の `openmodelica` ジョブの `LANG-DIAG|TableRoom(…)|node …` と `rows judged by the node rule` |
+
+取り方: `src/Modelica/language-experiments/data/extract_ci_1272_nodes.py`（時刻とジョブ名は写さない）。ログは写さない。同じ作業で、台帳 `ci_runs.csv`・`ci_jobs.csv` に 52548849513（failure、main 4b58cc9、S280 の次の run。`openmodelica` が failure、`precice` が skipped）と 52555870175 の行を足した。
+
+読み取れること（この run のログに在る行だけ）:
+
+- 一定の補間の節点 3600・7200・10800・14400 s は、どれも行が 3 つ。節点の時刻そのもの（ずれ +0）に 1 行（左の値）、**約 1e-10 s 後に 2 行（左の値、右の値の順。同じ時刻）**。ずれは +1.091e-10・+8.185e-11・+1.801e-10・+1.892e-10 s。
+- 節点 0 s は 1 行。終わりの 18000 s は節点の時刻そのものに 2 行（左の値 `Tout=0 Q=0`、右の値 `Tout=6 Q=300`）。
+- 節点の規則が見た行は、`Tout` 11 行（跳びのある節点 4 つ）・`Q` 8 行（3 つ）。手元の記録は 8・6。線形・ファイル・最後の 2 点で外挿は、跳びのある節点が 0。
+- この並びの代役（`tests/test_language_data_nodes.py` の `plus_pair`）を、節点の許容なしで表と比べると、`Tout` の最大差が 8、`Q` が 600 になる。S280 の最初の run（52545461330）で落ちた 2 件と同じ値。ただし、これは代役での再現で、52545461330 の csv の行を見たものではない。
+- 【未確認】なぜ 1.27.2 が節点を状態事象として探し、事象の行を節点より後に書くのか。ほかの表（別の節点・別の `Tolerance`）で同じずれになるか。
