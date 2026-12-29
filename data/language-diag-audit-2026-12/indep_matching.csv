@@ -1,0 +1,25 @@
+model,reading,equations,unknowns,matching,unmatched_unknown_candidates,unmatched_equation_candidates,maximum_matchings
+Grow3,A,2,3,2,TA TB TW,,4
+Grow3,B,2,3,2,TB der(TW),,2
+ReduceFull,A,3,4,3,QA TA TB TW,,7
+ReduceFull,B,3,4,3,TB der(TW),,2
+ReduceHalf,A,2,3,2,TA TB TW,,4
+ReduceHalf,B,2,3,2,TB der(TW),,2
+ReduceMin,A,1,2,1,TB TW,,2
+ReduceMin,B,1,2,1,TB der(TW),,2
+ReduceCut,A,3,3,3,,,3
+ReduceCut,B,3,3,3,,,1
+SingFixed,A,4,4,4,,,1
+SingFixed,B,4,4,4,,,1
+SingFew,A,3,4,3,QA QB TB,,3
+SingFew,B,3,4,3,QA QB TB,,3
+SingMany,A,5,4,4,,E3 E4 E5,3
+SingMany,B,5,4,4,,E3 E4 E5,3
+SingSquare,A,4,4,3,QB,E2 E3 E4,3
+SingSquare,B,4,4,3,QB,E2 E3 E4,3
+ConnOk,A,8,8,8,,,1
+ConnOk,B,8,8,8,,,1
+ConnForgot,A,8,8,8,,,1
+ConnForgot,B,8,8,8,,,1
+ConnDoubleFix,A,10,10,9,right.p.Q right2.p.Q,E2 E3 E7 E10,8
+ConnDoubleFix,B,10,10,9,right.p.Q right2.p.Q,E2 E3 E7 E10,8

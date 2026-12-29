@@ -611,6 +611,8 @@ def diag_live_version_dependent():
     if res is None:
         out.append(Check('BrokenAssert は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
     elif need_columns(run, ['time', 'T'], out):
+        # 結果が何行目で止まったかを CI のログに残す（S262。`say` は結果が出たとき simulate の messages を出さないので、1.27.2 の行数はここでしか読めない）
+        print(f"LANG-DIAG|BrokenAssert|rows: {len(res['time'])}, last time: {res['time'][-1]}, last T: {res['T'][-1]}")
         out.append(Check('BrokenAssert は途中で止まる（最後の時刻が StopTime より前）', DG.STOP, res['time'][-1], 0.0, res['time'][-1] < DG.STOP))
         out.append(Check('BrokenAssert の最後の T は 5 を超えない（止まる前の行だけ）', 5.0, res['T'][-1], 0.0, res['T'][-1] < 5.0))
         out.append(at_most('BrokenAssert の厳密解との最大誤差（出た行）', max(abs(v - DG.room_exact(t)) for t, v in zip(res['time'], res['T'])), tol))

@@ -1,0 +1,71 @@
+{
+ "FlowlessOk": "true\ntrue\n\"\"\n\"Check of FlowlessOk completed successfully with 2 warning(s).\nThe model is globally balanced with 3 equation(s) and variable(s).\n2 of these are trivial equation(s).\"\n\"[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessOk.mo:9:5-9:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessOk.mo:14:5-14:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n\"\nrecord SimulationResult\n    resultFile = \"<REPO>/data/cache/s262-tmp/probe_kj3w0nll/FlowlessOk_res.csv\",\n    simulationOptions = \"startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'FlowlessOk', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''\",\n    messages = \"LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n\",\n    timeFrontend = 0.002093433,\n    timeBackend = 0.008563322,\n    timeSimCode = 0.001868375,\n    timeTemplates = 0.0031707980000000003,\n    timeCompile = 0.648689636,\n    timeSimulation = 0.0077352060000000005,\n    timeTotal = 0.6722394469999999\nend SimulationResult;\n\"[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessOk.mo:9:5-9:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessOk.mo:14:5-14:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n\"\n\"class FlowlessOk \\\"Audit probe (S262): a connector with a potential variable and no flow variable, connected: 3 equations for 3 unknowns\\\"\n  parameter Real hold.h0 = 2.0;\n  Real hold.p.h \\\"Potential only, no flow variable\\\";\n  Real use.p.h \\\"Potential only, no flow variable\\\";\n  Real use.y;\nequation\n  hold.p.h = use.p.h;\n  hold.p.h = hold.h0;\n  use.y = 3.0 * use.p.h;\nend FlowlessOk;\n\"\n",
+ "FlowlessForgot": "true\ntrue\n\"\"\n\"Check of FlowlessForgot completed successfully with 2 warning(s).\nThe model has 2 equation(s) and 3 variables(s).\n1 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.\"\n\"[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessForgot.mo:9:5-9:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessForgot.mo:14:5-14:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n\"\nrecord SimulationResult\n    resultFile = \"\",\n    simulationOptions = \"startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'FlowlessForgot', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''\",\n    messages = \"Failed to build model: FlowlessForgot\",\n    timeFrontend = 0.0,\n    timeBackend = 0.0,\n    timeSimCode = 0.0,\n    timeTemplates = 0.0,\n    timeCompile = 0.0,\n    timeSimulation = 0.0,\n    timeTotal = 0.0\nend SimulationResult;\n\"[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessForgot.mo:9:5-9:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\n[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessForgot.mo:14:5-14:12:writable] Warning: Connector p is not balanced: The number of potential variables (1) is not equal to the number of flow variables (0).\nError: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s).\n[<REPO>/data/language-diag-audit-2026-12/probes/FlowlessForgot.mo:5:5-5:46:writable] Warning: Variable use.p.h does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: use.y = 3.0 * use.p.h, which needs to solve for use.y\n\"\n\"class FlowlessForgot \\\"Audit probe (S262): a connector with a potential variable and no flow variable, the connect is forgotten\\\"\n  parameter Real hold.h0 = 2.0;\n  Real hold.p.h \\\"Potential only, no flow variable\\\";\n  Real use.p.h \\\"Potential only, no flow variable\\\";\n  Real use.y;\nequation\n  hold.p.h = hold.h0;\n  use.y = 3.0 * use.p.h;\nend FlowlessForgot;\n\"\n",
+ "ConnDoubleFixSame": "true\ntrue\n\"\"\n\"Check of ConnDoubleFixSame completed successfully.\nThe model is globally balanced with 10 equation(s) and variable(s).\n8 of these are trivial equation(s).\"\n\"\"\nrecord SimulationResult\n    resultFile = \"\",\n    simulationOptions = \"startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'ConnDoubleFixSame', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''\",\n    messages = \"Failed to build model: ConnDoubleFixSame\",\n    timeFrontend = 0.0,\n    timeBackend = 0.0,\n    timeSimCode = 0.0,\n    timeTemplates = 0.0,\n    timeCompile = 0.0,\n    timeSimulation = 0.0,\n    timeTotal = 0.0\nend SimulationResult;\n\"[<REPO>/data/language-diag-audit-2026-12/probes/ConnDoubleFixSame.mo:12:5-12:13:writable] Error: Found equation without time-dependent variables: right2.T0 = right.T0\nError: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!\n\"\n\"class ConnDoubleFixSame \\\"Audit probe (S262): ConnDoubleFix with the same temperature (0) on both outside sources\\\"\n  parameter Real left.T0 = 20.0 \\\"Temperature (degC)\\\";\n  Real left.p.T \\\"Temperature (degC)\\\";\n  Real left.p.Q \\\"Heat flow into the component (W)\\\";\n  parameter Real right.T0 = 0.0 \\\"Temperature (degC)\\\";\n  Real right.p.T \\\"Temperature (degC)\\\";\n  Real right.p.Q \\\"Heat flow into the component (W)\\\";\n  parameter Real wall.G = 40.0 \\\"Conductance (W/K)\\\";\n  Real wall.a.T \\\"Temperature (degC)\\\";\n  Real wall.a.Q \\\"Heat flow into the component (W)\\\";\n  Real wall.b.T \\\"Temperature (degC)\\\";\n  Real wall.b.Q \\\"Heat flow into the component (W)\\\";\n  parameter Real right2.T0 = 0.0 \\\"Temperature (degC)\\\";\n  Real right2.p.T \\\"Temperature (degC)\\\";\n  Real right2.p.Q \\\"Heat flow into the component (W)\\\";\nequation\n  left.p.T = wall.a.T;\n  wall.b.T = right2.p.T;\n  wall.b.T = right.p.T;\n  wall.a.Q + left.p.Q = 0.0;\n  right2.p.Q + wall.b.Q + right.p.Q = 0.0;\n  left.p.T = left.T0;\n  right.p.T = right.T0;\n  wall.a.Q + wall.b.Q = 0.0;\n  wall.a.Q = wall.G * (wall.a.T - wall.b.T);\n  right2.p.T = right2.T0;\nend ConnDoubleFixSame;\n\"\n",
+ "ExerciseL281": "true\ntrue\n\"\"\n\"Check of ExerciseL281 completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n3 of these are trivial equation(s).\"\n\"\"\nrecord SimulationResult\n    resultFile = \"\",\n    simulationOptions = \"startTime = 0.0, stopTime = 1.0, numberOfIntervals = 1, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'ExerciseL281', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''\",\n    messages = \"Failed to build model: ExerciseL281\",\n    timeFrontend = 0.0,\n    timeBackend = 0.0,\n    timeSimCode = 0.0,\n    timeTemplates = 0.0,\n    timeCompile = 0.0,\n    timeSimulation = 0.0,\n    timeTotal = 0.0\nend SimulationResult;\n\"[<REPO>/data/language-diag-audit-2026-12/probes/ExerciseL281.mo:8:3-8:10:writable] Error: Found equation without time-dependent variables: T2 = 20.0\nError: Internal error IndexReduction.pantelidesIndexReduction failed! System is structurally singular and cannot be handled because the number of unassigned equations is larger than the number of states. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!\n\"\n\"class ExerciseL281 \\\"Audit probe (S262): the system of problem L2-8-1: T1 = 20, T2 = T1, T2 = 20 with the unknown Q1 in no equation\\\"\n  Real T1;\n  Real T2;\n  Real Q1;\nequation\n  T1 = 20.0;\n  T2 = T1;\n  T2 = 20.0;\nend ExerciseL281;\n\"\n",
+ "assert_interval": {
+  "50": {
+   "rows": 56,
+   "last_time": 2750.0,
+   "message_time": 2800.0
+  },
+  "100": {
+   "rows": 28,
+   "last_time": 2700.0,
+   "message_time": 2800.0
+  },
+  "200": {
+   "rows": 14,
+   "last_time": 2600.0,
+   "message_time": 2800.0
+  },
+  "500": {
+   "rows": 6,
+   "last_time": 2500.0,
+   "message_time": 3000.0
+  },
+  "1000": {
+   "rows": 3,
+   "last_time": 2000.0,
+   "message_time": 3000.0
+  },
+  "2500": {
+   "rows": 2,
+   "last_time": 2500.0,
+   "message_time": 5000.0
+  }
+ },
+ "grow3_plus": {
+  "TA": {
+   "equation_added": "TA = 5",
+   "builds_and_runs": false,
+   "failed_to_build": false,
+   "errors": [
+    "LOG_STDOUT        | warning | Error in initialization. Storing results and exiting."
+   ],
+   "warnings": [
+    "\"Warning: ",
+    "Warning: "
+   ]
+  },
+  "TB": {
+   "equation_added": "CB * der(TB) = GWB * (TW - TB)",
+   "builds_and_runs": true,
+   "failed_to_build": false,
+   "errors": [],
+   "warnings": []
+  },
+  "TW": {
+   "equation_added": "TW = 5",
+   "builds_and_runs": false,
+   "failed_to_build": false,
+   "errors": [
+    "LOG_STDOUT        | warning | Error in initialization. Storing results and exiting."
+   ],
+   "warnings": [
+    "\"Warning: ",
+    "Warning: "
+   ]
+  }
+ }
+}
