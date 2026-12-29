@@ -15920,13 +15920,20 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、206375 バイト）。5.2 の外側のクラス、5.3.1 の単純名の探索（宣言と継承、修飾つき import、`.*` の import の順。encapsulated で止まる。import は継承されない）、5.3.3 の先頭の点、5.4 の inner と outer、5.5 の inner outer を読んだ。5.3.2・5.3.4・5.6 は読んでいない【未確認】。（S267）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "5.3.1: 単純名は内側のクラスから外側へ、各クラスで宣言（継承を含む）、修飾つき import、.* の import の順に探し、encapsulated で止まる。import は継承されない。5.3.3: 先頭の点は最上位から探す。5.4: outer は入れ子で最も近い inner を指す。outer に修飾は付けられない。inner は outer の部分型。inner が無いときは自動で足して診断を出す。5.5: inner outer は inner と outer の 2 つの宣言で、局所の参照は outer を指し、修飾は inner にだけ掛かる。",
       "same_document_as": [
         51
       ],
-      "read_level": "summary",
+      "read_level": "partial",
       "checked_on": "2026-12-29"
     },
     {
@@ -15943,13 +15950,20 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、145482 バイト）。13.2 の import の形、13.2.1 の import の名前の探索（最初の名前は最上位から）、13.2.2 の規則（import は継承されない、修飾つき import は同じ名前を持たない）を読んだ。13.1・13.3 以降は読んでいない【未確認】。（S267）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "13.2: import の 4 つの形（import A.B.C;・import D = A.B.C;・import A.B.*;・import A.B.{C, D};）。13.2.1: import の道の最初の名前は最上位から探す。13.2.2: 修飾つきの import が同じ名前を持ってはならない。import は継承されない。",
       "same_document_as": [
         51
       ],
-      "read_level": "summary",
+      "read_level": "partial",
       "checked_on": "2026-12-29"
     },
     {
@@ -15966,13 +15980,20 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、520847 バイト）。7.2.5 の配列の修飾と each、7.2.6 の final、7.3 の置換と接頭辞の引き継ぎ、7.3.2 の制約の型（制約の型の修飾の引き継ぎ、宣言の修飾が制約の修飾に優先、constrainedby が無いとき宣言の修飾が引き継がれる）、7.3.3 の置換の制限を読んだ。7.1・7.2.1〜7.2.4・7.3.1・7.3.4 は読んでいない【未確認】。（S267）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "7.3.2: 置換の型は制約の型の部分型。constrainedby が無ければ宣言の型が制約の型。constrainedby の修飾は宣言と以降の置換に掛かる。宣言の修飾は制約の修飾に優先する。7.3.3: final は修飾も置換もできない。replaceable でないものは置換できない。7.2.5: each は配列の修飾で使う。",
       "same_document_as": [
         51
       ],
-      "read_level": "summary",
+      "read_level": "partial",
       "checked_on": "2026-12-29"
     },
     {
@@ -15992,6 +16013,52 @@
         }
       ],
       "evidence": "12.2: 関数は equation 節を持てず、der・when などを呼べない。非入力の配列の大きさは入力か定数から決まる。12.3: 関数は既定で純粋。impure は impure 関数・when・初期の式などからだけ呼べる。12.4.1: 位置の引数のあとに名前つきの引数、残りは既定値。12.4.3: 複数の出力は左辺の組で受ける。12.4.6: スカラーの関数に配列を渡すと要素ごとに呼ばれる。12.6: record の生成関数。12.7: smoothOrder で導関数を作らせる、derivative で名指しする。12.8: Inline は本体の展開の提案。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1222,
+      "title": "Modelica Language Specification 3.6 の第 6 章 Interface or Type Relationships（掘り下げ language L2-4。部分型の定義）",
+      "url": "https://specification.modelica.org/maint/3.6/interface-or-type-relationships.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、196697 バイト）。6.2 の型と部分型、6.3.2 の継承の型、6.4 の互換性（部分型の条件）を読んだ。6.5 以降は読んでいない【未確認】。（S267）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "6.4: A が B の部分型であるのは、B の要素のすべてに、同じ名前の互換な要素が A にあるとき（継承でなく、要素で決まる）。B が transitively non-replaceable なら、A に B に無い要素があってはならないとも書く（5.4 の inner の型は、outer に無い要素を持てる、という注と食い違う）。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1223,
+      "title": "Modelica Language Specification 3.6 の付録 A Modelica Concrete Syntax（掘り下げ language L2-4。A.2.5 の修飾の文法）",
+      "url": "https://specification.modelica.org/maint/3.6/modelica-concrete-syntax.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、235237 バイト）。A.2.5 の class-modification・element-modification-or-replaceable・element-redeclaration の文法を読んだ。ほかの節は読んでいない【未確認】。（S267）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "A.2.5: element-redeclaration は `redeclare [ each ] [ final ] ( short-class-definition | component-clause1 | element-replaceable )`。each と final の語順は redeclare のあとに each、final の順。",
       "same_document_as": [
         51
       ],

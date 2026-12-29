@@ -32,7 +32,7 @@
 | QualifiedBeatsUnqualified | `import NameLab.Lib1.*;` と `import NameLab.Lib2.v;` | 20 | 修飾つきの `Lib2.v`。`w` は 11 |
 | LocalBeatsUnqualified | `import NameLab.Lib1.*;` と `constant Real v = 2;` | 2 | モデルの中 |
 
-`FromEnclosing` の `Examples` には `v` がなく、探索は 2 段外の `NameLab` まで進みました。継承した 3 と import した 10 は、どちらも外側の 1 より先に選ばれます。同じクラスの中では、宣言、修飾つきの import、`.*` の import の順で、これは最後の 2 行が示します。
+`FromEnclosing` の `Examples` には `v` がなく、探索は 2 段外の `NameLab` まで進みました。継承した 3 と import した 10 は、どちらも外側の 1 より先に選ばれます。同じクラスの中では、宣言、修飾つきの import、`.*` の import の順で、これは最後の 2 行と `ImportClash` が示します。
 
 ## import の 4 つの形
 
@@ -60,7 +60,7 @@ import は継承されません [1170]。`ImportNotInherited` は、`import Name
 
 「見つからない」だけでは綴りの誤りか、探索が止まったか、同名の部品に隠されたかは分かりません。診断の位置の行を開き、次の順に確かめます。その名前を、どこかで宣言しているか。その宣言は、探索の道（そのクラス、import、外側、`encapsulated` の手前まで）の上にあるか。もっと近くに、同じ名前の部品はないか。`BrokenAmbiguous` と `BrokenQualifiedClash` は、2 つ目のエラー（`Variable v not found`）が 1 つ目の結果です。原因は最初のエラーにあります。
 
-import とローカルの宣言が同じ名前のとき（`ImportClash`: `import ….Lib1.v;` と `constant Real v = 2;`）、omc は通し、ローカルの 2 を読みました。仕様で読めた規則が禁じるのは、修飾つきの import どうしの同名です [1171]。import とローカルの同名の規則は、読んだ範囲に見つかっていません【未確認】。通る形に頼らず、名前を替えます。
+import とローカルの宣言が同じ名前のとき（`ImportClash`: `import ….Lib1.v;` と `constant Real v = 2;`）、omc は通し、ローカルの 2 を読みました。仕様は探索の順で宣言を先に見つけ、禁じるのは修飾つきの import どうしの同名だけで、import とローカルの同名を禁じる文は 5.3.1 と 13.2.2 にありません [1170] [1171]。同名の import は、手元の omc ではその名前を読んだときだけ止まります（`.*` どうしも、修飾つきどうしも、読まなければ通りました）。仕様 13.2.2 は修飾つきどうしの同名を読まなくても禁じるので、通る形に頼らず、名前を替えます。
 
 ## 数値例（この教材で実行したもの）
 
@@ -86,7 +86,9 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の実行（同日）の結果。
-- [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点、5.4 と 5.5 を読んだ。取得は要約を通した読みで、全文の逐語ではない）。
-- [1171] [Modelica Language Specification 3.6 の第 13 章 Packages](https://specification.modelica.org/maint/3.6/packages.html)（確認日 2026-12-29。13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則を読んだ。取得は要約を通した読み）。
-- 【未確認】1.27.2 の診断の全文（鍵の語だけ手元の版と突き合わせた）。import とローカルの宣言の同名を仕様がどう扱うか。13.2 以外の章の節。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52470382787（main a26de6c。15 ジョブ成功）の結果で、写しは [`data/language-ci-1272/diag_run52470382787.csv`](../../../data/language-ci-1272/diag_run52470382787.csv)。
+- 1.27.2 で確かめたこと（監査 S267）: 壊した 5 本の鍵の語と、診断の行・列の位置は手元の版と同じ。正しいモデルの列は `Iy`（と `y`）が全部 csv に在る。ノートが選ばれた値（宣言ごとの整数）と式・変数の数を照合し、`ImportMulti`・`ImportClash` は結果が出たとき値を照合した。値そのものはログに無く、照合が通ったこと（不一致なら run が落ちる）が根拠。
+- 手元の版だけで確かめたこと（監査 S267。1.27.2 は未実行）: `.*` の import を 2 つ書いて同名を読まなければ通り、読めば `v found in several unqualified import statements.`。修飾つき import の同名も、読まなければ通った（`ImportsStar`）。記録は `data/language-names-audit-2026-12/`。
+- [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。原文の HTML で 5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点を読んだ）。
+- [1171] [Modelica Language Specification 3.6 の第 13 章 Packages](https://specification.modelica.org/maint/3.6/packages.html)（確認日 2026-12-29。原文の HTML で 13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則を読んだ）。13.2 は、encapsulated の中で他のパッケージの定義を参照する方法は import だけと書くが、5.3.3 は先頭の点の名前も、import なしで encapsulated の中から読めると書く。本文は 5.3.3 に従い、手元の omc で確かめた（`Sealed.WithDot`）。
+- 【未確認】1.27.2 の診断の全文（鍵の語と位置だけ手元の版と突き合わせた）。13.2 以外の章の節と、5.3.2・5.3.4。

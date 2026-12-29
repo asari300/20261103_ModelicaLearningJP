@@ -91,3 +91,27 @@
 - `ConnDoubleFix` は `structurally singular` の語が無く、`Found equation without time-dependent variables: right2.T0 = right.T0` と `Found empty set of continuous equations` で止まる。手元の 1.28.0-dev の文も同じで（`structurally singular` の語は無い）、2 つの版で違いは無い。`SingSquare` は 2 つの版とも `System is structurally singular`。
 - `BrokenAssert` は結果が出た（列は `time, T, der(T)`）。ログに `The following assertion has been violated` は無いが、ノートは結果が出たモデルの simulate の messages を出さない（手元の 1.28.0-dev で同じ記録を取ってもこの文は出ない）ので、1.27.2 が出したかは分からない。結果が何行目で止まったかもログに無い（ノートの照合「最後の時刻が StopTime より前」と「`T < 5`」は通った）。次の run で読めるよう、ノートが `LANG-DIAG|BrokenAssert|rows: …, last time: …` の行を出すようにした。
 - 結果の csv に列が出なかった変数（値がパラメータ 1 つにそのまま等しい）: `SingFixed` の `TA`・`TB`、`ConnOk` の `wall.a.T`・`wall.b.T`、`ConnForgot` の `wall.b.T`。出た列は `SingFixed` が `time, QA, QB`。原因は【未確認】。
+
+## run 52470382787（S267、2026-12-29）
+
+ファイル: `diag_run52470382787.csv`（列は上と同じ。36 モデル、178 行）。`names` の持ち分の全モデル（L2-3・L2-4。正しいモデル 25 本と、壊したモデル 11 本。`columns:` の行も）を写した。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52470382787（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・a26de6c（S264 のマージ） |
+| 日付 | 2026-12-29（run の作成 07:09 UTC） |
+| 結論 | 15 ジョブすべて success（`precice` は 07:25 UTC に開始） |
+| ジョブ | `openmodelica`（ジョブ ID 162320368658）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`。同じモデルのブロックが数回出る（ノートの節ごとに動かすため）。写すのは最初のブロック |
+
+取り方（`data/language-names-audit-2026-12/extract_ci_1272.py`。S262 の同名の道具を読んで、`names` の 36 モデルだけを通す形に直した）: 上の run と同じ規則（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る。`columns:` の行を足す。開発版のビルドのパスは `[<OMC-SRC>:writable]`）。ログイン名・ホスト名・ランナーの内部のパス・jenkins のパス・clang のコマンド行が無いことを、試験（`tests/test_language_names_audit.py`）が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない）:
+
+- 壊したモデル 10 本（`BrokenFinalRedeclare` 以外）は、診断の鍵の語も、診断の行・列の位置も、手元の 1.28.0-dev.beta.2 と同じ。`BrokenAmbiguous`・`BrokenQualifiedClash` は、誤りの前に `Notification: From here:`（先の import の位置）が付く（手元の版も同じ）。`BrokenEachOrder` は文法の誤りで、続けて package の読み込みの失敗と `Class … not found in scope <top>.`。
+- `BrokenFinalRedeclare` は止まらなかった。検査は診断なしで `completed successfully`、式 4・変数 4、列は `time, room.T, der(room.T), room.wall.Q, room.wall.Ta`。`simulate` の messages はログに出ない（結果が出たモデルでは出さない）ので、警告が出たかは分からず、`room.T` の値もログに無い。ノートが次の run から `LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: …` の行を出す。
+- 正しいモデルの式と変数の数は、手元の記録と同じ。列は、状態 `Iy` などに加えて `y`・`z`・`yp`・`yc` も出た（このモデルでは、定数に束縛した変数も列に出た）。部屋のモデルの列は `room.T`・`der(room.T)`・`room.wall.Q`・`room.wall.Ta`（`wall.Tb` は出ない）。
+- 値はログに出ない。ノートの STRICT が、結果が出たモデルの値を厳密解と比べ、合わなければ run が落ちる。run は成功したので、版で変わる形（`ImportMulti`・`ImportClash`・`InnerOuterBare`・`InnerOuterOffset`・`NoInner`・`DeclModifier`・`ConstrModifier`・`UseInsulated`）は、列が在り、値が許容内で合った。`BrokenFinalRedeclare` だけは、値を照合していない（結果が出れば落とさない形）。
+- `NoInner` は `Warning: An inner declaration for outer component site could not be found and was automatically generated.` を出し、結果が出た。

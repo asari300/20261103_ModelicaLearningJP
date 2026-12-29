@@ -484,7 +484,7 @@
 - **import**：別のパッケージの名前を持ち込む句。`import A.B.C;`・`import D = A.B.C;`・`import A.B.*;`・`import A.B.{C, D};` の 4 つの形があり、継承されない（language L2-3）。
 - **`encapsulated`**：名前の探索をそのクラスの内側で止めるクラスの印。外側の宣言は、import か先頭の点（`.A.B`、最上位から探す）で読む（language L2-3）。
 - **`inner`・`outer`**：`outer` の宣言は、インスタンスの入れ子で最も近い同名の `inner` を指す。`inner` が無いと omc は自動で足して警告する。`inner outer` は、局所の参照は `outer`、修飾は `inner` にだけ掛かる（language L2-4）。
-- **制約の型（`constrainedby`）**：`replaceable` の宣言が、替え先に求める型。替え先はこの型の部分型でなければならず、`constrainedby` の修飾は替えたあとも残る（language L2-4）。
+- **制約の型（`constrainedby`）**：`replaceable` の宣言が、替え先に求める型。替え先はこの型の部分型でなければならない。06 章は拘束型と呼ぶ。`constrainedby` の修飾は替えたあとも残り、`constrainedby` を書かないときは宣言の修飾が残る（language L2-4）。
 
 ## Modelica 言語と道具の掘り下げ資料で足した用語（S256）
 

@@ -848,7 +848,7 @@ def names_live_version_dependent():
         last = last_values(run, [col], out, optional=True)
         if col in last:
             effect, plain = NM.room_exact(NM.T_END, tout, g, k), NM.room_exact(NM.T_END, tout, g, 1.0)
-            print(f'LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: {last[col]:.8g}, redeclare took effect: {effect:.8g}, redeclare ignored: {plain:.8g}')      # 次の run のログで読む（S267）
+            print(f'LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: {last[col]:.9g}, redeclare took effect: {effect:.9g}, redeclare ignored: {plain:.9g}')      # 次の run のログで読む（S267）
             out.append(Check(f'{model} は結果が出た（この版は final の redeclare を止めない）。{col} の最後の値。redeclare が効けば {effect:.8g}、効かなければ {plain:.8g}（記録だけで落とさない）',
                              effect, last[col], tolerance_of(NAMES, model), True))
         return out
