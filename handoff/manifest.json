@@ -1,6 +1,6 @@
 {
-  "git_base": "08a00bfec52aaf0e0790cfa5eec83c651f165970",
-  "created_utc": "2026-12-29T16:43:26.252995+00:00",
+  "git_base": "d7d26b7249642ec98db96d2824fddb3ccb484837",
+  "created_utc": "2026-12-29T16:50:11.256844+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -879,8 +879,8 @@
     },
     {
       "path": "book/deep-dive/language/l2-12-compare-results.md",
-      "size": 11189,
-      "sha256": "35bd50d500c7f9c2d68c5f11e9e7820fb143f4c36cd16bd7b976fcef65335ac2"
+      "size": 11123,
+      "sha256": "361a547822c13752e0cdc645f2a7a089de5aa414f5f8d384beedbf30224bea19"
     },
     {
       "path": "book/deep-dive/language/l2-2-functions.md",
@@ -2259,8 +2259,8 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 113420,
-      "sha256": "afb312bf59f43a7eb2788c2c0f2c729dcdb86d3d96028be0e4aa3830ae3ad7f0"
+      "size": 113547,
+      "sha256": "8eb9bbc4d7b289579a4d01a0e8ece52670a54570f6d92411c6b5a7a1ab0f5f48"
     },
     {
       "path": "book/index.md",
@@ -10429,8 +10429,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 225579,
-      "sha256": "3e8d1a3085a0dd9ead4169a70840e5e14f2b06cd95e88beb3a8d3a601c155920"
+      "size": 225635,
+      "sha256": "4e7c10009c24142e4980169bd8f3ebaa9f39d980ed166274788c788b67b4b12f"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -13189,13 +13189,13 @@
     },
     {
       "path": "doc/sessions/S283-language-compare-results/slides.html",
-      "size": 3369,
-      "sha256": "6a731551e8d035a1433a12b181840a34cae393bf8e404528a894d59ae3253e10"
+      "size": 3447,
+      "sha256": "23de3170f5bebdaba220f5dfb6330e7dbe41613628edd02a0e43d70000ecc076"
     },
     {
       "path": "doc/sessions/S283-language-compare-results/\u89e3\u8aac\u66f8.md",
-      "size": 6900,
-      "sha256": "027029688b61be0639a367df79c216cd5bbde6f9772a90394a23d932eae5169e"
+      "size": 7187,
+      "sha256": "4990d9df975244b98a55f4065f7398c0be80f99f1958d04e5a86945a11051c2e"
     },
     {
       "path": "doc/sessions/S284-language-data-1272-fix/slides.html",
@@ -14014,13 +14014,13 @@
     },
     {
       "path": "doc/yomiyasu/2026-12-30-S283-language-compare-results.md",
-      "size": 2898,
-      "sha256": "74d88efc03a16785f47dbdc53986cf284b335f3c6c05bcc6e6b677b5e0d70be7"
+      "size": 3062,
+      "sha256": "614dd3090eaa2db986b66e1e59522613e8de854a42367181113034dfd665248c"
     },
     {
       "path": "doc/yomiyasu/README.md",
       "size": 49317,
-      "sha256": "b9b30043f10f99aaa2afe21a2b77a7b84681874e13021b839b68ee5518251d7f"
+      "sha256": "1df1fed0b1a390964ccf4852bfb3a992d1431a1d4373d84f3936911e1c339e12"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -15459,8 +15459,8 @@
     },
     {
       "path": "log/work/2026-12-30-s283-language-compare-results.md",
-      "size": 5860,
-      "sha256": "41bbd3b2c0bb52f781ae0ce26d5065abcefec938401c48cdeceb5d6204cd3b4d"
+      "size": 7270,
+      "sha256": "55b8b84b32e2d606fc914159ddab827456731c8e5496850d8d49ef59cbbb7a22"
     },
     {
       "path": "log/work/2026-12-30-s284-language-data-1272-fix.md",
@@ -19524,8 +19524,8 @@
     },
     {
       "path": "tests/test_language_analysis.py",
-      "size": 92873,
-      "sha256": "5a26410e2a9a6df7d6cecea6dc94b372104378eebd9d3dbc4e5a0d14f9563ee4"
+      "size": 94516,
+      "sha256": "efcfd86d7365e8bc3225eee9c6d7afff63600c5697038f92fd710ff081a11a10"
     },
     {
       "path": "tests/test_language_annot.py",
