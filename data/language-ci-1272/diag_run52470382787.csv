@@ -1,0 +1,179 @@
+model,line,text
+NameLab.Examples.FromEnclosing,1,omc OpenModelica 1.27.2
+NameLab.Examples.FromEnclosing,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.FromEnclosing,3,Check of NameLab.Examples.FromEnclosing completed successfully.
+NameLab.Examples.FromEnclosing,4,Class NameLab.Examples.FromEnclosing has 2 equation(s) and 2 variable(s).
+NameLab.Examples.FromEnclosing,5,2 of these are trivial equation(s).
+NameLab.Examples.FromLocal,1,omc OpenModelica 1.27.2
+NameLab.Examples.FromLocal,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.FromLocal,3,Check of NameLab.Examples.FromLocal completed successfully.
+NameLab.Examples.FromLocal,4,Class NameLab.Examples.FromLocal has 2 equation(s) and 2 variable(s).
+NameLab.Examples.FromLocal,5,2 of these are trivial equation(s).
+NameLab.Examples.FromInherited,1,omc OpenModelica 1.27.2
+NameLab.Examples.FromInherited,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.FromInherited,3,Check of NameLab.Examples.FromInherited completed successfully.
+NameLab.Examples.FromInherited,4,Class NameLab.Examples.FromInherited has 2 equation(s) and 2 variable(s).
+NameLab.Examples.FromInherited,5,2 of these are trivial equation(s).
+NameLab.Examples.ImportQualified,1,omc OpenModelica 1.27.2
+NameLab.Examples.ImportQualified,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.ImportQualified,3,Check of NameLab.Examples.ImportQualified completed successfully.
+NameLab.Examples.ImportQualified,4,Class NameLab.Examples.ImportQualified has 2 equation(s) and 2 variable(s).
+NameLab.Examples.ImportQualified,5,2 of these are trivial equation(s).
+NameLab.Examples.ImportRenamed,1,omc OpenModelica 1.27.2
+NameLab.Examples.ImportRenamed,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.ImportRenamed,3,Check of NameLab.Examples.ImportRenamed completed successfully.
+NameLab.Examples.ImportRenamed,4,Class NameLab.Examples.ImportRenamed has 2 equation(s) and 2 variable(s).
+NameLab.Examples.ImportRenamed,5,2 of these are trivial equation(s).
+NameLab.Examples.ImportUnqualified,1,omc OpenModelica 1.27.2
+NameLab.Examples.ImportUnqualified,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.ImportUnqualified,3,Check of NameLab.Examples.ImportUnqualified completed successfully.
+NameLab.Examples.ImportUnqualified,4,Class NameLab.Examples.ImportUnqualified has 2 equation(s) and 2 variable(s).
+NameLab.Examples.ImportUnqualified,5,2 of these are trivial equation(s).
+NameLab.Examples.QualifiedBeatsUnqualified,1,omc OpenModelica 1.27.2
+NameLab.Examples.QualifiedBeatsUnqualified,2,"columns: time, Iy, Iz, der(Iy), der(Iz), y, z"
+NameLab.Examples.QualifiedBeatsUnqualified,3,Check of NameLab.Examples.QualifiedBeatsUnqualified completed successfully.
+NameLab.Examples.QualifiedBeatsUnqualified,4,Class NameLab.Examples.QualifiedBeatsUnqualified has 4 equation(s) and 4 variable(s).
+NameLab.Examples.QualifiedBeatsUnqualified,5,4 of these are trivial equation(s).
+NameLab.Examples.LocalBeatsUnqualified,1,omc OpenModelica 1.27.2
+NameLab.Examples.LocalBeatsUnqualified,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.LocalBeatsUnqualified,3,Check of NameLab.Examples.LocalBeatsUnqualified completed successfully.
+NameLab.Examples.LocalBeatsUnqualified,4,Class NameLab.Examples.LocalBeatsUnqualified has 2 equation(s) and 2 variable(s).
+NameLab.Examples.LocalBeatsUnqualified,5,2 of these are trivial equation(s).
+NameLab.Examples.ImportNotInherited,1,omc OpenModelica 1.27.2
+NameLab.Examples.ImportNotInherited,2,"columns: time, Iyc, Iyp, der(Iyc), der(Iyp), yc, yp"
+NameLab.Examples.ImportNotInherited,3,Check of NameLab.Examples.ImportNotInherited completed successfully.
+NameLab.Examples.ImportNotInherited,4,Class NameLab.Examples.ImportNotInherited has 4 equation(s) and 4 variable(s).
+NameLab.Examples.ImportNotInherited,5,4 of these are trivial equation(s).
+NameLab.Examples.LeadingDot,1,omc OpenModelica 1.27.2
+NameLab.Examples.LeadingDot,2,"columns: time, Iy, Iz, der(Iy), der(Iz), y, z"
+NameLab.Examples.LeadingDot,3,Check of NameLab.Examples.LeadingDot completed successfully.
+NameLab.Examples.LeadingDot,4,Class NameLab.Examples.LeadingDot has 4 equation(s) and 4 variable(s).
+NameLab.Examples.LeadingDot,5,4 of these are trivial equation(s).
+NameLab.Sealed.WithImport,1,omc OpenModelica 1.27.2
+NameLab.Sealed.WithImport,2,"columns: time, Iy, der(Iy), y"
+NameLab.Sealed.WithImport,3,Check of NameLab.Sealed.WithImport completed successfully.
+NameLab.Sealed.WithImport,4,Class NameLab.Sealed.WithImport has 2 equation(s) and 2 variable(s).
+NameLab.Sealed.WithImport,5,2 of these are trivial equation(s).
+NameLab.Sealed.WithDot,1,omc OpenModelica 1.27.2
+NameLab.Sealed.WithDot,2,"columns: time, Iy, der(Iy), y"
+NameLab.Sealed.WithDot,3,Check of NameLab.Sealed.WithDot completed successfully.
+NameLab.Sealed.WithDot,4,Class NameLab.Sealed.WithDot has 2 equation(s) and 2 variable(s).
+NameLab.Sealed.WithDot,5,2 of these are trivial equation(s).
+InnerLab.Nested,1,omc OpenModelica 1.27.2
+InnerLab.Nested,2,"columns: time, annex.room.T, roomA.T, der(annex.room.T), der(roomA.T), annex.room.wall.Q, roomA.wall.Q, annex.room.wall.Ta, roomA.wall.Ta"
+InnerLab.Nested,3,Check of InnerLab.Nested completed successfully.
+InnerLab.Nested,4,Class InnerLab.Nested has 8 equation(s) and 8 variable(s).
+InnerLab.Nested,5,4 of these are trivial equation(s).
+InnerLab.SubtypeInner,1,omc OpenModelica 1.27.2
+InnerLab.SubtypeInner,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+InnerLab.SubtypeInner,3,Check of InnerLab.SubtypeInner completed successfully.
+InnerLab.SubtypeInner,4,Class InnerLab.SubtypeInner has 4 equation(s) and 4 variable(s).
+InnerLab.SubtypeInner,5,2 of these are trivial equation(s).
+InnerLab.InnerStructural,1,omc OpenModelica 1.27.2
+InnerLab.InnerStructural,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+InnerLab.InnerStructural,3,Check of InnerLab.InnerStructural completed successfully.
+InnerLab.InnerStructural,4,Class InnerLab.InnerStructural has 4 equation(s) and 4 variable(s).
+InnerLab.InnerStructural,5,2 of these are trivial equation(s).
+InnerLab.Redeclared,1,omc OpenModelica 1.27.2
+InnerLab.Redeclared,2,"columns: time, roomA.T, roomB.T, der(roomA.T), der(roomB.T), roomA.wall.Q, roomB.wall.Q, roomA.wall.Ta, roomB.wall.Ta"
+InnerLab.Redeclared,3,Check of InnerLab.Redeclared completed successfully.
+InnerLab.Redeclared,4,Class InnerLab.Redeclared has 8 equation(s) and 8 variable(s).
+InnerLab.Redeclared,5,4 of these are trivial equation(s).
+InnerLab.EachWall,1,omc OpenModelica 1.27.2
+InnerLab.EachWall,2,"columns: time, rooms[1].T, rooms[2].T, der(rooms[1].T), der(rooms[2].T), rooms[1].wall.Q, rooms[2].wall.Q, rooms[1].wall.Ta, rooms[2].wall.Ta"
+InnerLab.EachWall,3,Check of InnerLab.EachWall completed successfully.
+InnerLab.EachWall,4,Class InnerLab.EachWall has 8 equation(s) and 8 variable(s).
+InnerLab.EachWall,5,4 of these are trivial equation(s).
+BrokenNotFound.Use,1,omc OpenModelica 1.27.2
+BrokenNotFound.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenNotFound.mo:7:5-7:28:writable] Error: Variable vv not found in scope Use.
+BrokenAmbiguous.Use,1,omc OpenModelica 1.27.2
+BrokenAmbiguous.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:13:5-13:34:writable] Notification: From here:
+BrokenAmbiguous.Use,3,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:14:5-14:34:writable] Error: v found in several unqualified import statements.
+BrokenAmbiguous.Use,4,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenAmbiguous.Use,5,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:13:5-13:34:writable] Notification: From here:
+BrokenAmbiguous.Use,6,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:14:5-14:34:writable] Error: v found in several unqualified import statements.
+BrokenAmbiguous.Use,7,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenAmbiguous.Use,8,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:13:5-13:34:writable] Notification: From here:
+BrokenAmbiguous.Use,9,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:14:5-14:34:writable] Error: v found in several unqualified import statements.
+BrokenAmbiguous.Use,10,[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenQualifiedClash.Use,1,omc OpenModelica 1.27.2
+BrokenQualifiedClash.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:13:5-13:39:writable] Notification: From here:
+BrokenQualifiedClash.Use,3,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:14:5-14:39:writable] Error: Qualified import name v already exists in this scope.
+BrokenQualifiedClash.Use,4,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenQualifiedClash.Use,5,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:13:5-13:39:writable] Notification: From here:
+BrokenQualifiedClash.Use,6,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:14:5-14:39:writable] Error: Qualified import name v already exists in this scope.
+BrokenQualifiedClash.Use,7,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenQualifiedClash.Use,8,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:13:5-13:39:writable] Notification: From here:
+BrokenQualifiedClash.Use,9,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:14:5-14:39:writable] Error: Qualified import name v already exists in this scope.
+BrokenQualifiedClash.Use,10,[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.
+BrokenEncapsulated.Sealed.Use,1,omc OpenModelica 1.27.2
+BrokenEncapsulated.Sealed.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenEncapsulated.mo:8:7-8:88:writable] Error: Variable v not found in scope Use.
+BrokenShadowed.Use,1,omc OpenModelica 1.27.2
+BrokenShadowed.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenShadowed.mo:10:5-10:66:writable] Error: Variable Lib1.v not found in scope Use.
+BrokenOuterMod.Use,1,omc OpenModelica 1.27.2
+BrokenOuterMod.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenOuterMod.mo:29:5-29:82:writable] Error: Modifier '(Tout = 5)' found on outer element site.
+BrokenInnerType.Use,1,omc OpenModelica 1.27.2
+BrokenInnerType.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenInnerType.mo:34:5-34:24:writable] Error: Variable site.Tout not found in scope Room.
+BrokenRedeclareType.Use,1,omc OpenModelica 1.27.2
+BrokenRedeclareType.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenRedeclareType.mo:35:5-35:25:writable] Error: Variable wall.Q not found in scope Room.
+BrokenConstrainedAccess.Use,1,omc OpenModelica 1.27.2
+BrokenConstrainedAccess.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenConstrainedAccess.mo:41:5-41:55:writable] Error: Variable room.wall.k not found in scope Use.
+BrokenEachOrder.Use,1,omc OpenModelica 1.27.2
+BrokenEachOrder.Use,2,[<REPO>/src/Modelica/language-experiments/names/BrokenEachOrder.mo:40:24-40:33:writable] Error: No viable alternative near token: redeclare
+BrokenEachOrder.Use,3,Error: Failed to load package BrokenEachOrder (default) using MODELICAPATH <OMLIB>/.
+BrokenEachOrder.Use,4,Error: Class BrokenEachOrder.Use not found in scope <top>.
+BrokenEachOrder.Use,5,Error: Class BrokenEachOrder.Use not found in scope <TOP>.
+BrokenEachOrder.Use,6,Error: Failed to load package BrokenEachOrder (default) using MODELICAPATH <OMLIB>/.
+BrokenEachOrder.Use,7,Error: Class BrokenEachOrder.Use not found in scope <top>.
+BrokenEachOrder.Use,8,Error: Class BrokenEachOrder.Use not found in scope <TOP>.
+BrokenEachOrder.Use,9,Error: Failed to load package BrokenEachOrder (default) using MODELICAPATH <OMLIB>/.
+BrokenEachOrder.Use,10,Error: Class BrokenEachOrder.Use not found in scope <top>.
+BrokenEachOrder.Use,11,Error: Class BrokenEachOrder.Use not found in scope <TOP>.
+BrokenEachOrder.Use,12,Error: Failed to load package BrokenEachOrder (default) using MODELICAPATH <OMLIB>/.
+BrokenEachOrder.Use,13,Error: Class BrokenEachOrder.Use not found in scope <top>.
+NameLab.Examples.ImportMulti,1,omc OpenModelica 1.27.2
+NameLab.Examples.ImportMulti,2,"columns: time, Iy, der(Iy), y"
+NameLab.Examples.ImportMulti,3,Check of NameLab.Examples.ImportMulti completed successfully.
+NameLab.Examples.ImportMulti,4,Class NameLab.Examples.ImportMulti has 2 equation(s) and 2 variable(s).
+NameLab.Examples.ImportMulti,5,2 of these are trivial equation(s).
+ImportClash.Use,1,omc OpenModelica 1.27.2
+ImportClash.Use,2,"columns: time, Iy, der(Iy), y"
+ImportClash.Use,3,Check of ImportClash.Use completed successfully.
+ImportClash.Use,4,Class ImportClash.Use has 2 equation(s) and 2 variable(s).
+ImportClash.Use,5,2 of these are trivial equation(s).
+InnerLab.InnerOuterBare,1,omc OpenModelica 1.27.2
+InnerLab.InnerOuterBare,2,"columns: time, zone.room.T, der(zone.room.T), zone.room.wall.Q, zone.room.wall.Ta"
+InnerLab.InnerOuterBare,3,Check of InnerLab.InnerOuterBare completed successfully.
+InnerLab.InnerOuterBare,4,Class InnerLab.InnerOuterBare has 4 equation(s) and 4 variable(s).
+InnerLab.InnerOuterBare,5,2 of these are trivial equation(s).
+InnerLab.InnerOuterOffset,1,omc OpenModelica 1.27.2
+InnerLab.InnerOuterOffset,2,"columns: time, zone.room.T, der(zone.room.T), zone.room.wall.Q, zone.room.wall.Ta"
+InnerLab.InnerOuterOffset,3,Check of InnerLab.InnerOuterOffset completed successfully.
+InnerLab.InnerOuterOffset,4,Class InnerLab.InnerOuterOffset has 4 equation(s) and 4 variable(s).
+InnerLab.InnerOuterOffset,5,2 of these are trivial equation(s).
+NoInner.Use,1,omc OpenModelica 1.27.2
+NoInner.Use,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+NoInner.Use,3,Check of NoInner.Use completed successfully.
+NoInner.Use,4,Class NoInner.Use has 4 equation(s) and 4 variable(s).
+NoInner.Use,5,2 of these are trivial equation(s).
+NoInner.Use,6,[<REPO>/src/Modelica/language-experiments/names/NoInner.mo:28:5-28:20:writable] Warning: An inner declaration for outer component site could not be found and was automatically generated.
+InnerLab.DeclModifier,1,omc OpenModelica 1.27.2
+InnerLab.DeclModifier,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+InnerLab.DeclModifier,3,Check of InnerLab.DeclModifier completed successfully.
+InnerLab.DeclModifier,4,Class InnerLab.DeclModifier has 4 equation(s) and 4 variable(s).
+InnerLab.DeclModifier,5,2 of these are trivial equation(s).
+InnerLab.ConstrModifier,1,omc OpenModelica 1.27.2
+InnerLab.ConstrModifier,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+InnerLab.ConstrModifier,3,Check of InnerLab.ConstrModifier completed successfully.
+InnerLab.ConstrModifier,4,Class InnerLab.ConstrModifier has 4 equation(s) and 4 variable(s).
+InnerLab.ConstrModifier,5,2 of these are trivial equation(s).
+BrokenConstrainedAccess.UseInsulated,1,omc OpenModelica 1.27.2
+BrokenConstrainedAccess.UseInsulated,2,"columns: time, IkShown, room.T, der(IkShown), der(room.T), room.wall.Q, room.wall.Ta"
+BrokenConstrainedAccess.UseInsulated,3,Check of BrokenConstrainedAccess.UseInsulated completed successfully.
+BrokenConstrainedAccess.UseInsulated,4,Class BrokenConstrainedAccess.UseInsulated has 6 equation(s) and 6 variable(s).
+BrokenConstrainedAccess.UseInsulated,5,4 of these are trivial equation(s).
+BrokenFinalRedeclare.Use,1,omc OpenModelica 1.27.2
+BrokenFinalRedeclare.Use,2,"columns: time, room.T, der(room.T), room.wall.Q, room.wall.Ta"
+BrokenFinalRedeclare.Use,3,Check of BrokenFinalRedeclare.Use completed successfully.
+BrokenFinalRedeclare.Use,4,Class BrokenFinalRedeclare.Use has 4 equation(s) and 4 variable(s).
+BrokenFinalRedeclare.Use,5,2 of these are trivial equation(s).

@@ -1,0 +1,45 @@
+kind,model,what,independent,omc,difference,note,note2
+lookup,NameLab.Examples.FromEnclosing,y,1,1.0,0.0,,
+lookup,NameLab.Examples.FromLocal,y,2,2.0,0.0,,
+lookup,NameLab.Examples.FromInherited,y,3,3.0,0.0,,
+lookup,NameLab.Examples.ImportQualified,y,10,10.0,0.0,,
+lookup,NameLab.Examples.ImportRenamed,y,20,20.00000000000001,1.0658141036401503e-14,,
+lookup,NameLab.Examples.ImportUnqualified,y,10,10.0,0.0,,
+lookup,NameLab.Examples.ImportMulti,y,41,41.00000000000001,7.105427357601002e-15,,
+lookup,NameLab.Examples.QualifiedBeatsUnqualified,y,20,20.00000000000001,1.0658141036401503e-14,,
+lookup,NameLab.Examples.QualifiedBeatsUnqualified,z,11,11.0,0.0,,
+lookup,NameLab.Examples.LocalBeatsUnqualified,y,2,2.0,0.0,,
+lookup,NameLab.Examples.ImportNotInherited,yp,10,10.0,0.0,,
+lookup,NameLab.Examples.ImportNotInherited,yc,1,1.0,0.0,,
+lookup,NameLab.Examples.LeadingDot,y,10,9.999999999999996,3.552713678800501e-15,,
+lookup,NameLab.Examples.LeadingDot,z,5,4.999999999999998,1.7763568394002505e-15,,
+lookup,NameLab.Sealed.WithImport,y,1,1.0,0.0,,
+lookup,NameLab.Sealed.WithDot,y,1,1.0,0.0,,
+lookup,ImportClash.Use,y,2,2.0,0.0,,
+lookup-error,BrokenNotFound,,vv not found,,0,,
+lookup-error,BrokenAmbiguous (v read),,v found in several unqualified imports,,0,,
+lookup-error,BrokenEncapsulated,,v not found (encapsulated),,0,,
+room,InnerLab.Nested,roomA.T,9.93262053,9.93262053,1.983e-09,writer 1.983e-09,rows 102
+room,InnerLab.Nested,annex.room.T,19.8652411,19.8652411,3.965e-09,writer 3.965e-09,rows 102
+room,InnerLab.InnerOuterBare,zone.room.T,-0,0,0,writer 0,rows 102
+room,InnerLab.InnerOuterOffset,zone.room.T,14.8989308,14.8989308,7.556e-09,writer 7.556e-09,rows 102
+room,InnerLab.InnerStructural,room.T,9.93262053,9.93262053,4.792e-09,writer 4.792e-09,rows 102
+room,InnerLab.SubtypeInner,room.T,9.93262053,9.93262053,4.792e-09,writer 4.792e-09,rows 102
+room,InnerLab.Redeclared,roomA.T,9.93262053,9.93262053,6.654e-09,writer 6.654e-09,rows 102
+room,InnerLab.Redeclared,roomB.T,9.17915001,9.17915001,8.098e-10,writer 8.098e-10,rows 102
+room,InnerLab.DeclModifier,room.T,9.17915001,9.17915001,2.295e-09,writer 2.295e-09,rows 102
+room,InnerLab.ConstrModifier,room.T,9.81684361,9.8168436,7.704e-09,writer 7.704e-09,rows 102
+room,InnerLab.EachWall,rooms[1].T,9.17915001,9.17915001,2.295e-09,writer 2.295e-09,rows 102
+room,InnerLab.EachWall,rooms[2].T,9.17915001,9.17915001,2.295e-09,writer 2.295e-09,rows 102
+room,NoInner.Use,room.T,-0,0,0,writer 0,rows 102
+profile,roomA,102 rows,,,6.377e-09,,
+profile,annex_room,102 rows,,,5.105e-08,,
+profile,roomB_insulated,102 rows,,,5.647e-09,,
+page-final,roomA,,9.93262053,9.93262053,9.1e-12,,
+page-final,annex.room,,19.8652411,19.8652411,4e-08,,
+page-final,roomB,,9.17915001,9.17915001,3.8e-09,,
+page-final,ZoneOffset,,14.8989308,14.8989308,5e-09,,
+page-final,ConstrModifier,,9.81684361,9.81684361,1.1e-09,,
+tau,default wall,,C/(G),2000.0,,,
+tau,Insulated,,C/(0.5 G),4000.0,,,
+tau,ConstrModifier,,C/(0.5*80),2500.0,,,
