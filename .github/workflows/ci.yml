@@ -630,7 +630,7 @@ jobs:
     # S012: OpenModelica 1.27.2（公式の apt、版を固定）で教材の 8 モデルを checkModel・simulate し、
     # Modelica の ThermalPlant から FMU を作る。verify_results.py が解析解・方程式版と比べ、FMU を FMPy で動かす
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: OpenModelica 1.27.2 を入れる

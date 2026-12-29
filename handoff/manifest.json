@@ -1,6 +1,6 @@
 {
-  "git_base": "21ab344d3305e7d63dfd644111a6bd24432cd9e9",
-  "created_utc": "2026-12-29T11:22:34.730560+00:00",
+  "git_base": "48a9a3f4f1769ae6f450591ee172ee23232c970a",
+  "created_utc": "2026-12-29T11:51:10.195146+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -250,7 +250,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "size": 45372,
-      "sha256": "7ed11af53282cd1efe611687066c7b5a0da953caca5a1a8b2273b82f7d61a027"
+      "sha256": "473e64a8c013a0b55e439de137d790a61f26efb77abece29d0157df6c9669937"
     },
     {
       "path": ".gitignore",
@@ -9769,8 +9769,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 213450,
-      "sha256": "d548044acbf6359af3a51bbc6303f30690eecb0ccaaeed2c2e80ddba8af8d0fa"
+      "size": 214010,
+      "sha256": "bed2c36341a910435fe81c818f579b2e81f7a2d30883dcd1bf2f9271920878d9"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -10024,8 +10024,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 213477,
-      "sha256": "eb72ec5049efee013f307040639648f4180f5e7416e77d4d6d8efb3fbaeedcbc"
+      "size": 214535,
+      "sha256": "d768db925a280119774c0e2ed9f09b98d08d34a892470f41b8324fc4e6b97807"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -12673,6 +12673,26 @@
       "sha256": "449691ac30c67e1d58069fac6782d0fb315a4d3fc48df04f7cfa7361b67b55d2"
     },
     {
+      "path": "doc/sessions/S274-marimo-check-run-all/slides.html",
+      "size": 2508,
+      "sha256": "1d9c35f95346e9943c9e263b77da88b7c2e0c36d43e335d49b73df78172680ac"
+    },
+    {
+      "path": "doc/sessions/S274-marimo-check-run-all/\u89e3\u8aac\u66f8.md",
+      "size": 2807,
+      "sha256": "d4775a823c2d0ec53c03c33c4bd49b2a68478dc5d2e5c8d63b7ddfeb46590308"
+    },
+    {
+      "path": "doc/sessions/S276-ci-openmodelica-timeout/slides.html",
+      "size": 2512,
+      "sha256": "30964b8a77f3f5f263ade90899eb52a4bccdcc16da459e7a6b3e3b7fd8eb5793"
+    },
+    {
+      "path": "doc/sessions/S276-ci-openmodelica-timeout/\u89e3\u8aac\u66f8.md",
+      "size": 8213,
+      "sha256": "6da99f9c525a7c5be81cc33d7341a7ea570d157ba744f41d39691dc123c9a1ff"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -14823,6 +14843,16 @@
       "sha256": "9e92b04917ff9416c9bfe60f517b9146dec444030014dbe672f45e869882f2e6"
     },
     {
+      "path": "log/work/2026-12-29-s274-marimo-check-run-all.md",
+      "size": 3306,
+      "sha256": "a8231025aa34e6c5ad84f8d42a187527c61410175103bf70b3df53a1eeaf125c"
+    },
+    {
+      "path": "log/work/2026-12-29-s276-ci-openmodelica-timeout.md",
+      "size": 3702,
+      "sha256": "56b7ecd956a213081f374ddc8819c841618af286a4eeb846e12011425561f2d2"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -14919,8 +14949,8 @@
     },
     {
       "path": "scripts/marimo_check.sh",
-      "size": 863,
-      "sha256": "0f1ebf4c2ec422847bb3fbddc8e3cf8b87ba632829c7446526867cec7b4a0261"
+      "size": 1377,
+      "sha256": "5238fe3c415759829313d32ddde43aa74d185aae4f9018afb9de796e28ab3ed0"
     },
     {
       "path": "scripts/notebook_check.py",
@@ -18743,6 +18773,11 @@
       "sha256": "d363080b82db6d4e1b51219885300b7f87a28b674fced494e5bbff0cb19e9ce2"
     },
     {
+      "path": "tests/test_marimo_check_runs_all.py",
+      "size": 4936,
+      "sha256": "6923653aad784232c53ab9947c938a51c4dd8c6613d40290d855b51904e5a231"
+    },
+    {
       "path": "tests/test_marimo_common.py",
       "size": 3685,
       "sha256": "16e51784287bee700690657549ad9fa755be2f3df0ad527f3b0728b5d4cacfe9"
@@ -19149,8 +19184,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5935,
-      "sha256": "478645cd64eeff1c1d769839f0b295112f446cfd9cd742aba035a29ca717d31d"
+      "size": 5972,
+      "sha256": "b530533ca2b877aa617b487634642c7187a1216ee0e5136a0bb14ab863c40f10"
     }
   ]
 }
