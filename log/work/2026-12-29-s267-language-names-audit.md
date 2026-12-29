@@ -41,7 +41,11 @@
 - `build_figures.py --check`: 差分 0・誤り 0（707 ファイル）。`check_docs.py`: リンク切れ 0（相対リンク 2328 件、文書 1086 件）。`validate_repository.py`: 0 件。
 - 隠れたファイル: 自分が作ったもので無視されたものは `data/cache/` と `__pycache__` だけ（コミットしない）。
 - ステージした差分の漏洩検査: `/home/`・メール・課金の語（検査の語を書いた試験の 1 行を除く）0 件。コミットの作者は noreply。
-- 全 core（`scripts/validate_all.py`）・サイトの検査・manifest: 下の「最後の検査」に書く。
+- 全 core（`scripts/validate_all.py`。S263 を取り込んだ main の fa31e77 まで。S265 を取り込む前）: 3161 件、失敗 0、スキップ 0（1839 秒）。S265 を取り込んだあと（main の 6a74f819）の再実行はしていない。CI に回す（親の指示）。
+- S265 を取り込んだあと（衝突は `ci_runs.csv`・`ci_jobs.csv`・`provenance.md`・`doc/yomiyasu/README.md` の 4 つ。両方残し、run の番号の昇順）: `test_ci_run_numbers` 17 件、`test_language_names` 58 件、`test_language_names_audit` 31 件、`test_marimo_dd_language` 46 件、`test_references_status` 7 件、`test_entry_docs_counts` 3 件、`test_deep_dive_shape` 24 件、`test_language_events_audit` 31 件、`test_language_events` 61 件、`test_marimo_prose_numbers` 6 件: 失敗 0。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build、取り込みのあと）: 235 ページ、`tests/test_site_build.py` 18 件が通った。`check_docs.py`: リンク切れ 0（相対リンク 2335 件、文書 1092 件）。`validate_repository.py`: 0 件。
+- manifest（`handoff.py build` → `verify`、最後のコミット）: 3698 ファイル、検証済み。
+- main の `openmodelica` ジョブは `arrays` の 1 件（`FnHoldExt`）で赤い（S269 が直している。S267 の持ち分ではない）。
 - CI: S267 自身の CI は、マージ後に親が確かめる。run の ID: 【親が記入】
 
 ## 取りこぼし・逸脱
