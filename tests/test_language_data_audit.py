@@ -445,6 +445,56 @@ class L3Spec(unittest.TestCase):
         self.assertEqual(ext.TYPE_MAP['Real[n]'][0], 'const double *, size_t')
 
 
+class Ci1272Ext(unittest.TestCase):
+    """L3-3 が run 52575472434（S288）の写しについて書いた文を、写しの行と 1 つずつ（S290 が読んだ。誤りは見つからなかった）。"""
+    C = ci_lines('52575472434')
+
+    def num(self, model, key):
+        return next(float(re.search(re.escape(key) + r': ([0-9.e+-]+)', t).group(1)) for t in self.C[model] if key + ':' in t)
+
+    def test_the_four_that_ran_have_the_counts_of_the_page(self):
+        want = {'ExtLoss': ('4 equation(s) and 4 variable(s)', 'rows: 22, columns: 7'), 'ExtLossH': ('4 equation(s) and 4 variable(s)', 'rows: 22, columns: 7'),
+                'ExtInterp': ('6 equation(s) and 6 variable(s)', 'rows: 182, columns: 9'), 'ExtObject': ('6 equation(s) and 6 variable(s)', 'rows: 182, columns: 9')}
+        for m, (eq, rows) in want.items():
+            text = ' | '.join(self.C[m])
+            self.assertIn(eq, text, m)
+            self.assertIn(rows, text, m)
+            self.assertIn('max |T - Tmo|: 0', text, m)
+        self.assertEqual(round(self.num('ExtLoss', 'max |T - exact|') * 1e9, 3), 4.745)      # 手元は 4.758e-9: 3 桁目から違う
+        self.assertEqual(self.num('ExtLoss', 'max |T - exact|'), self.num('ExtLossH', 'max |T - exact|'))
+        self.assertEqual(self.num('ExtInterp', 'max |T - exact|'), self.num('ExtObject', 'max |T - exact|'))
+        for needle in ('CI の 1.27.2 も同じ（182 行・9 列、1.3e-8、差 0）', '最大誤差は 4.7e-9 で、手元と 3 桁目から違いました', '（誤差 4.7e-9、差 0）'):
+            self.assertIn(needle, T33)
+
+    def test_the_external_object_counts_are_the_same_in_ci(self):
+        obj = self.C['ExtObject']
+        self.assertEqual([t.split('|')[-1].strip() for t in obj if 'ext_tab_' in t], ['ext_tab_new: 6 points'] * 2 + ['ext_tab_free: 966 evaluations'] * 2)
+        self.assertIn('（CI の 1.27.2 も同じ）', T33)
+
+    def test_the_three_broken_ones_stop_in_the_same_stage_at_other_places(self):
+        t = ' '.join(self.C['BrokenExtType'])
+        self.assertIn('run_functions.c:21:29: error: passing \'double\' to parameter of incompatible type \'const double *\'', t)
+        self.assertIn('clang  -Os', t)
+        n = ' '.join(self.C['BrokenExtName'])
+        self.assertIn('(.text+0x1): undefined reference to `ext_missing\'', n)
+        self.assertIn('(.text+0x16): undefined reference to `ext_missing\'', n)
+        self.assertIn("omc_BrokenExtName_lossC", n)
+        self.assertIn("boxptr_BrokenExtName_lossC", n)
+        self.assertIn("./run_includes.h:9:22: error: expected ')'", ' '.join(self.C['BrokenExtC']))
+        for m in ('BrokenExtType', 'BrokenExtName', 'BrokenExtC'):
+            self.assertIn('4 equation(s) and 4 variable(s)', ' '.join(self.C[m]), m)
+        local = {r['model']: r for r in csv_rows(DATA / 'ext/broken.csv')}
+        self.assertTrue(local['BrokenExtType']['first_error_line'].startswith('run_functions.c:27:31'))
+        self.assertTrue(local['BrokenExtC']['first_error_line'].startswith("./run_includes.h:9:22"))
+        for needle in ('位置は手元が `run_functions.c:27:31`、CI が `21:29`', '手元の記録が `.text+0x71`、CI が `0x1` と `0x16`', '`BrokenExtC` は同じ文・同じ位置です'):
+            self.assertIn(needle, T33)
+
+    def test_the_run_is_green_on_main(self):
+        jobs = [r for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_jobs.csv') if '52575472434' in ','.join(r.values())]
+        self.assertEqual(len(jobs), 15)
+        self.assertTrue(all('success' in ','.join(r.values()) for r in jobs))
+
+
 class PagesAfterTheAudit(unittest.TestCase):
     def test_the_lengths_are_within_the_limit_of_4000(self):
         import test_deep_dive_shape as S
@@ -473,7 +523,7 @@ class PagesAfterTheAudit(unittest.TestCase):
 
     def test_l33_says_which_output_is_the_value_the_arrays_after_the_array_and_the_silent_conversion(self):
         p = prose(T33)
-        for needle in ('左辺の出力が C の戻り値になり、ほかの出力は', '配列のあとに大きさが `size_t` で続きます', '列挙型は 1 から数えた整数', '止まらずに切り捨てた値', '`ModelicaAllocateString` で確保した文字列'):
+        for needle in ('左辺の出力が C の戻り値になり、ほかの出力は', '配列のあとに大きさが `size_t` で続きます', '列挙型は 1 から数えた整数です', '止まらず切り捨てた値', '`ModelicaAllocateString` で確保した文字列のポインタ', '配列は行優先で渡り、入力は `const` のポインタです [1300]（手元の omc で 2 × 3 を確認）'):
             self.assertIn(needle, p)
         self.assertNotIn('戻り値が 1 つで、外部呼び出しを式', p)
         self.assertIn('12.9.5 の例 3 つ', sources(T33))

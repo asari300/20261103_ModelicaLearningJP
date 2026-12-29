@@ -19,19 +19,19 @@
 - 読み手と厳密解を `data/language-data-audit-2026-12/indep_data.py`（標準ライブラリだけ）に別に書き、`.mat` の向きは保存の寸法と中身で決める。
 - 手元の omc は 3 プロセス（31 + 3 回の simulate）。試し 1 回は記述の誤りで直した。omc の実験の合計は 8 回の枠の内。
 - `NODE_TOL` は変えない（遅れ・早まりは行の照合だけでは通るが、`T` の照合が約 3e-5 s から止める）。判断は持ち主に回す。
-- L3-3 の 1.27.2 の文・run 52575472434 の行は触らない。
+- L3-3 の 1.27.2 の文（S288 が入れた run 52575472434）は、main を取り込んだあとに写しの行と照合した。誤りは無く、直していない。
 
 ## やったこと
 
 - 指摘 6 件（`doc/audit/2026-12-30-language-data-pages.md`）。ページ 3 枚、`data_io.table_y`（後の枝）、書き手の試験 `test_language_data.py`（2 か所）、台帳 [1300] の注（`book/references.md`・`doc/research/sources-book.json`）を直した。
-- 新しい `tests/test_language_data_audit.py`（45 件）と `tests/validation_groups.json` の登録、`data/language-data-audit-2026-12/`（独立の読み手・omc の探り 2 本と要約 2 本・記録 json 2 つ・`ext/` の探りのモデル 3 本・仕様の引用 39 行と照合の道具）。
+- 新しい `tests/test_language_data_audit.py`（49 件）と `tests/validation_groups.json` の登録、`data/language-data-audit-2026-12/`（独立の読み手・omc の探り 2 本と要約 2 本・記録 json 2 つ・`ext/` の探りのモデル 3 本・仕様の引用 39 行と照合の道具）。
 - 独立の計算で合った量: L1-7 約 30（`ResultRoom` と `ThermoWhen` の全部の行・入切 7 回・行数・csv と mat の差・1.27.2 の写し）、L2-11 約 65（10 の組の誤差・事象・刻み・失敗、外挿 12 通り、壊した表 4、書式）、L3-3 と演習 約 25（3 つの探り、仕様の引用 39 行、演習 9 問）。合わなかったのは 3（「1000 s」、転置の言い方、`table_y`）。
-- 字数: L1-7 3978、L2-11 4000、L3-3 3646（`prose_chars`。上限 4000）。
+- 字数: L1-7 3978、L2-11 4000、L3-3 3999（`prose_chars`。上限 4000）。
 - yomiyasu: `doc/yomiyasu/2026-12-30-S290-language-data-audit.md`。足した文が増やした候補 2 件を直した。
 
 ## 検証
 
-- 新しい試験 `tests.test_language_data_audit` 45 件 OK。書き手の試験 `test_language_data`・`test_language_data_nodes`・`test_language_ext` 合計 137 件 OK、`test_language_regress` 41 件 OK、`test_site_build` 18 件 OK。
+- 新しい試験 `tests.test_language_data_audit` 49 件 OK。書き手の試験 `test_language_data`・`test_language_data_nodes`・`test_language_ext` 合計 137 件 OK、`test_language_regress` 41 件 OK、`test_site_build` 18 件 OK。
 - 直す前に落ちることを確かめた試験: 100 s、転置の言い方、一定の補間の外挿の文、`table_y`、L3-3 の文の 5 件。
 - `check_docs.py`: 文書 1178 件 / 相対リンク 2471 件 / 切れ 0 件。`validate_repository.py`: 0 件。`build_figures.py --check`: 67 モジュール・710 ファイル・差 0・エラー 0。`build_slides.py`: 36 章 489 枚（差なし）。
 - サイト: `npm ci` と `npm run build`（255 ページ）。`ASTRO_TELEMETRY_DISABLED=1`（mise なしの手順）。

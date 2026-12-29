@@ -235,7 +235,7 @@ class PageNumbers(unittest.TestCase):
         for r in fixed:
             kinds[r['kind']] = kinds.get(r['kind'], 0) + 1
         absolute = sum(v for k, v in kinds.items() if k.startswith('絶対'))
-        self.assertEqual((len(fixed), absolute, kinds['時刻（s）'], kinds['相対']), (17, 11, 4, 2))
+        self.assertEqual((len(fixed), absolute, kinds['時刻（s）'], kinds['相対']), (18, 11, 4, 3))
         self.assertIn(f"固定の定数が {len(fixed)} 個です。固定は絶対（値・K・J）{absolute}、時刻（s）{kinds['時刻（s）']}、相対 {kinds['相対']} に分かれます", PAGE)
         self.assertIn(f"固定の定数が {len(fixed)} 個あります", PAGE)
         self.assertEqual(float(TOL['SAFETY']['value']), 1000.0)
@@ -247,8 +247,8 @@ class PageNumbers(unittest.TestCase):
 
     def test_the_ci_copy_numbers_are_the_record(self):
         diag = [n for n in COPIES if n.startswith('diag_run')]
-        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (14, 1870))
-        self.assertIn('14 の run の写しが 1870 行あります', PAGE)
+        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (15, 1948))
+        self.assertIn('15 の run の写しが 1948 行あります', PAGE)
 
     def test_the_run_numbers_are_in_the_ledger_and_say_what_the_ledger_says(self):
         led = ledger()

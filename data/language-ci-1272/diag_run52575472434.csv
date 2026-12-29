@@ -1,0 +1,79 @@
+model,line,text
+ExtLoss,1,omc OpenModelica 1.27.2
+ExtLoss,2,"columns: time, T, Tmo, der(T), der(Tmo), Qloss, QlossMo"
+ExtLoss,3,Check of ExtLoss completed successfully.
+ExtLoss,4,Class ExtLoss has 4 equation(s) and 4 variable(s).
+ExtLoss,5,0 of these are trivial equation(s).
+ExtLoss,6,"equations: 4, variables: 4, has result: True"
+ExtLoss,7,"rows: 22, columns: 7"
+ExtLoss,8,"max |T - exact|: 4.7446e-09, max |T - Tmo|: 0"
+ExtInterp,1,omc OpenModelica 1.27.2
+ExtInterp,2,"columns: time, T, Tmo, der(T), der(Tmo), Q, QMo, Tout, ToutMo"
+ExtInterp,3,Check of ExtInterp completed successfully.
+ExtInterp,4,Class ExtInterp has 6 equation(s) and 6 variable(s).
+ExtInterp,5,4 of these are trivial equation(s).
+ExtInterp,6,"equations: 6, variables: 6, has result: True"
+ExtInterp,7,"rows: 182, columns: 9"
+ExtInterp,8,"max |T - exact|: 1.27682e-08, max |T - Tmo|: 0, max |Tout - ToutMo|: 0, max |Q - QMo|: 0"
+ExtObject,1,omc OpenModelica 1.27.2
+ExtObject,2,"columns: time, T, Tmo, der(T), der(Tmo), Q, QMo, Tout, ToutMo"
+ExtObject,3,Check of ExtObject completed successfully.
+ExtObject,4,Class ExtObject has 6 equation(s) and 6 variable(s).
+ExtObject,5,4 of these are trivial equation(s).
+ExtObject,6,"equations: 6, variables: 6, has result: True"
+ExtObject,7,"rows: 182, columns: 9"
+ExtObject,8,"max |T - exact|: 1.27682e-08, max |T - Tmo|: 0, max |Tout - ToutMo|: 0, max |Q - QMo|: 0"
+ExtObject,9,"ExternalObject: constructed with [6, 6] points, destroyed after [966, 966] evaluations"
+ExtObject,10,LOG_STDOUT        | info    | ext_tab_new: 6 points
+ExtObject,11,LOG_STDOUT        | info    | ext_tab_new: 6 points
+ExtObject,12,LOG_STDOUT        | info    | ext_tab_free: 966 evaluations
+ExtObject,13,LOG_STDOUT        | info    | ext_tab_free: 966 evaluations
+ExtLossH,1,omc OpenModelica 1.27.2
+ExtLossH,2,"columns: time, T, Tmo, der(T), der(Tmo), Qloss, QlossMo"
+ExtLossH,3,Check of ExtLossH completed successfully.
+ExtLossH,4,Class ExtLossH has 4 equation(s) and 4 variable(s).
+ExtLossH,5,0 of these are trivial equation(s).
+ExtLossH,6,"equations: 4, variables: 4, has result: True"
+ExtLossH,7,"rows: 22, columns: 7"
+ExtLossH,8,"max |T - exact|: 4.7446e-09, max |T - Tmo|: 0"
+BrokenExtType,1,omc OpenModelica 1.27.2
+BrokenExtType,2,Check of BrokenExtType completed successfully.
+BrokenExtType,3,Class BrokenExtType has 4 equation(s) and 4 variable(s).
+BrokenExtType,4,0 of these are trivial equation(s).
+BrokenExtType,5,"Error: Error building simulator. Build log: clang  -Os -DOM_HAVE_PTHREADS -fPIC -falign-functions -mfpmath=sse -fno-dollars-in-identifiers -Wno-parentheses-equality     ""-I<REPO>/src/Modelica/language-experiments/data/ext/Resources/Include"" -I""/usr/bin/../include/omc/c"" -I""/usr/bin/../include/omc"" -I. -DOPENMODELICA_XM ..."
+BrokenExtType,10,run_functions.c:21:29: error: passing 'double' to parameter of incompatible type 'const double *'; take the address with &
+BrokenExtType,11,"   21 |   _q_ext = ext_loss(_G_ext, _Ti_ext, _To_ext);"
+BrokenExtType,12,      |                             ^~~~~~~
+BrokenExtType,13,      |                             &
+BrokenExtType,14,./run_includes.h:7:48: note: passing argument to parameter 'Ti' here
+BrokenExtType,15,"    7 | static double ext_loss(double G, const double *Ti, double To)"
+BrokenExtType,16,      |                                                ^
+BrokenExtType,18,1 error generated.
+BrokenExtType,19,make: *** [<builtin>: run_functions.o] Error 1
+BrokenExtType,20,make: *** Waiting for unfinished jobs....
+BrokenExtName,1,omc OpenModelica 1.27.2
+BrokenExtName,2,Check of BrokenExtName completed successfully.
+BrokenExtName,3,Class BrokenExtName has 4 equation(s) and 4 variable(s).
+BrokenExtName,4,0 of these are trivial equation(s).
+BrokenExtName,5,"Error: Error building simulator. Build log: clang  -Os -DOM_HAVE_PTHREADS -fPIC -falign-functions -mfpmath=sse -fno-dollars-in-identifiers -Wno-parentheses-equality     ""-I<REPO>/src/Modelica/language-experiments/data/ext/Resources/Include"" -I""/usr/bin/../include/omc/c"" -I""/usr/bin/../include/omc"" -I. -DOPENMODELICA_XM ..."
+BrokenExtName,27,/usr/bin/ld: run_functions.o: in function `omc_BrokenExtName_lossC':
+BrokenExtName,28,run_functions.c:(.text+0x1): undefined reference to `ext_missing'
+BrokenExtName,29,/usr/bin/ld: run_functions.o: in function `boxptr_BrokenExtName_lossC':
+BrokenExtName,30,run_functions.c:(.text+0x16): undefined reference to `ext_missing'
+BrokenExtName,31,clang: error: linker command failed with exit code 1 (use -v to see invocation)
+BrokenExtName,32,make: *** [run.makefile:37: omc_main_target] Error 1
+BrokenExtC,1,omc OpenModelica 1.27.2
+BrokenExtC,2,Check of BrokenExtC completed successfully.
+BrokenExtC,3,Class BrokenExtC has 4 equation(s) and 4 variable(s).
+BrokenExtC,4,0 of these are trivial equation(s).
+BrokenExtC,5,"Error: Error building simulator. Build log: clang  -Os -DOM_HAVE_PTHREADS -fPIC -falign-functions -mfpmath=sse -fno-dollars-in-identifiers -Wno-parentheses-equality     ""-I<REPO>/src/Modelica/language-experiments/data/ext/Resources/Include"" -I""/usr/bin/../include/omc/c"" -I""/usr/bin/../include/omc"" -I. -DOPENMODELICA_XM ..."
+BrokenExtC,9,In file included from run_functions.c:7:
+BrokenExtC,10,./run_includes.h:9:22: error: expected ')'
+BrokenExtC,11,    9 |   return G * (Ti - To;
+BrokenExtC,12,      |                      ^
+BrokenExtC,13,./run_includes.h:9:14: note: to match this '('
+BrokenExtC,14,    9 |   return G * (Ti - To;
+BrokenExtC,15,      |              ^
+BrokenExtC,16,1 error generated.
+BrokenExtC,17,make: *** [<builtin>: run_functions.o] Error 1
+BrokenExtC,18,make: *** Waiting for unfinished jobs....

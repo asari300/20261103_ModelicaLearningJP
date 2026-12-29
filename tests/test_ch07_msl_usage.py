@@ -19,6 +19,7 @@ SUMMARY = mu.summary()
 # MSL の部品を引くこと自体が主題の実験のモデル（S272、language L3-1 の StateGraph）。07 章が数えるのは教材の package.mo で、ここは範囲の外。
 # 許すのは名前を決めたこの 4 ファイルだけ（フォルダごとは許さない）。test_hvac_hx.py の見張りも同じ表を読む
 # 4 つ目は language L2-11 の TableRoom（MSL の CombiTimeTable を引くことが主題。S280）
+# 13 個目は language L2-6 の names/MediaLab.mo（MSL の Media の 4 つの媒体と混合気体を引くことが主題。S288）。名前は ^ で先頭から見る
 # 5〜12 は language L3-8 の events/blocks/ の 8 ファイル（MSL の Blocks と ComplexMath の部品を引くことが主題。S286）。ファイルごとに、使ってよい MSL のパッケージを MSL_BLOCKS_ALLOWED で決める
 MSL_BLOCKS_ALLOWED = {'language-experiments/events/blocks/BlkHyst.mo': r'Modelica\.Blocks\.(Logical|Math)\.',
                       'language-experiments/events/blocks/BlkOnOff.mo': r'Modelica\.Blocks\.(Logical|Math)\.',
@@ -27,7 +28,8 @@ MSL_BLOCKS_ALLOWED = {'language-experiments/events/blocks/BlkHyst.mo': r'Modelic
                       'language-experiments/events/blocks/BlkComplex.mo': r'Modelica\.ComplexMath\.',
                       'language-experiments/events/blocks/BrokenBlkBand.mo': r'Modelica\.Blocks\.(Logical|Math)\.',
                       'language-experiments/events/blocks/BrokenBlkType.mo': r'Modelica\.Blocks\.(Logical|Math)\.',
-                      'language-experiments/events/blocks/BrokenBlkComplex.mo': r'Modelica\.ComplexMath\.'}
+                      'language-experiments/events/blocks/BrokenBlkComplex.mo': r'Modelica\.ComplexMath\.',
+                      'language-experiments/names/MediaLab.mo': r'^Modelica\.Media\.(Interfaces|Water|Incompressible|Air|IdealGases)\.'}
 MSL_BY_DESIGN = frozenset({'language-experiments/events/sm/SmStateGraph.mo', 'language-experiments/events/sm/BrokenSmNoRoot.mo', 'language-experiments/events/sm/BrokenSmNoInitial.mo',
                            'language-experiments/data/TableRoom.mo', *MSL_BLOCKS_ALLOWED})
 
@@ -54,7 +56,7 @@ class Counts(unittest.TestCase):
                 self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
 
     def test_the_by_design_table_is_small_and_every_file_in_it_really_names_msl(self):
-        self.assertEqual(len(MSL_BY_DESIGN), 12)
+        self.assertEqual(len(MSL_BY_DESIGN), 13)
         for rel in MSL_BY_DESIGN:
             text = (ROOT / 'src/Modelica' / rel).read_text(encoding='utf-8')
             if rel in MSL_BLOCKS_ALLOWED:

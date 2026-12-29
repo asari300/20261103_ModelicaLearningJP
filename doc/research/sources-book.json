@@ -16805,6 +16805,111 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1330,
+      "title": "IAPWS R7-97(2012) Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam（2007 年 8 月版。掘り下げ language L2-6。5.1 の Table 5 と 5.2 の式 (12)）",
+      "url": "https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、406950 バイトの PDF。入口の HTML を 1 回、PDF を 1 回）し、`mutool draw -F txt` で文字を取り出して Table 5（領域 1 の 3 点の v・h・u・s・cp・w）と、5.2.1 の式 (12)（T(p,h) の許容 25 mK、最大 23.6 mK）を読んだ。図表は見ていない。ほかの領域・節は読んでいない【未確認】。（S288）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Table 5（式 (7)、領域 1）: 300 K・3 MPa で v = 0.100215168e-2 m3/kg、h = 0.115331273e3 kJ/kg、cp = 0.417301218e1 kJ/(kg K)。300 K・80 MPa で v = 0.971180894e-3、h = 0.184142828e3、cp = 0.401008987e1。500 K・3 MPa で v = 0.120241800e-2、h = 0.975542239e3、cp = 0.465580682e1。式 (12): 領域 1 の逆算の式 T(p,h) と基本式の許容は 25 mK。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1331,
+      "title": "Modelica Standard Library v4.1.0 `Media/package.mo`（掘り下げ language L2-6。`PartialMedium`・`PartialSimpleMedium`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、354499 バイト）し、手元の 4.1.0+maint.om の同じファイルと全行が同じことを `diff` で確かめた。`PartialMedium` の定数・`ThermodynamicState`・`BaseProperties`・基本の関数と、`PartialSimpleMedium` の `setState_pTX`・`specificEnthalpy` を読んだ。ほかの部分は読んでいない【未確認】。（S288）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`PartialMedium` は定数 mediumName・singleState・nX・ThermoStates、record ThermodynamicState、model BaseProperties（p・h・Xi は input）、29 の replaceable partial function を持つ。BaseProperties の説明は 7+nXi 変数、媒体が足す 5 式、使う側が足す 2 + nXi 式。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1332,
+      "title": "Modelica Standard Library v4.1.0 `Media/Water/package.mo`（掘り下げ language L2-6。`ConstantPropertyLiquidWater`・`WaterIF97_ph`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Water/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、42654 バイト）し、手元の写しと全行が同じことを `diff` で確かめた。`ConstantPropertyLiquidWater` の定数、`StandardWater`・`WaterIF97_ph`・`WaterIF97_base` の宣言、`BaseProperties`、`setState_pTX`・`density`・`specificHeatCapacityCp` を読んだ。（S288）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`ConstantPropertyLiquidWater` は cp_const = 4184、d_const = 995.586、T0 = 273.15。`StandardWater` は `WaterIF97_ph`（ThermoStates は ph、singleState は偽）。`ThermodynamicState` は h・d・T・p と phase。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1333,
+      "title": "Modelica Standard Library v4.1.0 `Media/Incompressible.mo`（掘り下げ language L2-6。`Glycol47`・`TableBased`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/Incompressible.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、27286 バイト）し、手元の写しと全行が同じことを `diff` で確かめた。`Glycol47` の表と、`TableBased` の npol・poly_rho・h_T・h_pT を読んだ。（S288）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Glycol47` の密度と cp の表は 9 点（-30〜100 degC）。`TableBased` は npol = 2 の多項式を最小二乗で当てはめ（Polynomials.fitting）、h は cp の多項式の積分（enthalpyOfT が真のとき圧力に依らない）。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1334,
+      "title": "Modelica Standard Library v4.1.0 `Media/IdealGases/Common/package.mo`（掘り下げ language L2-6。`SingleGasNasa`・`MixtureGasNasa`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Media/IdealGases/Common/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、56029 バイト）し、手元の写しと全行が同じことを `diff` で確かめた。`SingleGasNasa` の宣言・`BaseProperties`・`setState_pTX`・`density` と、`MixtureGasNasa` の `setState_pTX` を読んだ。（S288）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`SingleGasNasa` は ThermoStates が pT、singleState が偽、`density` は p/(R_s T)。`MixtureGasNasa` の `setState_pTX` は X の大きさが 0・nX・それ以外で場合分けする。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
     }
   ],
   "existing_numbers_rechecked": [
