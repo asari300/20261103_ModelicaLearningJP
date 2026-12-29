@@ -1,0 +1,129 @@
+model,line,text
+FnHoldExt,1,omc OpenModelica 1.27.2
+FnHoldExt,2,"columns: time, der(T), Q, T"
+FnHoldExt,3,Check of FnHoldExt completed successfully.
+FnHoldExt,4,Class FnHoldExt has 2 equation(s) and 2 variable(s).
+FnHoldExt,5,1 of these are trivial equation(s).
+FnHoldExt,6,"rows: 242, max |T - exact|: 7.10543e-15, max |Q - exact|: 112.259 (rows measured 242), Q min: -111.111, Q max: 111.111, exact Q min: 1.14817, exact Q max: 62.6877"
+FnHoldExt,7,"Q rows: positive 121, negative 120, zero 1; distinct |Q| (121), most frequent: 111.1 x3, 110.2 x2, 109.3 x2, 108.3 x2, 107.4 x2, 106.5 x2; sign or zero changes: 2, first at t = 7200.0"
+FnHoldExt,8,"Q samples (time:Q, every 12th row): 0:-111.1, 720:-100, 1440:-88.89, 2160:-77.78, 2880:-66.67, 3600:-55.56, 4320:-44.44, 5040:-33.33, 5760:-22.22, 6480:-11.11, 7200:0, 7920:11.11, 8640:22.22, 9360:33.33, 10080:44.44, 10800:55.56, 11520:66.67, 12240:77.78, 12960:88.89, 13680:100, 14400:111.1"
+FnHoldExt,9,"max |C der(T) - Q| over the rows: 8.52651e-14; der(T) min -0.00111111, max 0.00111111"
+FnHoldExt,10,"C dT/dt by the finite difference of the T column: min 1.18719, max 62.6819"
+FnRecordCopy,1,omc OpenModelica 1.27.2
+FnRecordCopy,2,"columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt"
+FnRecordCopy,3,Check of FnRecordCopy completed successfully.
+FnRecordCopy,4,Class FnRecordCopy has 6 equation(s) and 6 variable(s).
+FnRecordCopy,5,0 of these are trivial equation(s).
+FnRecordCopy,6,"rows: 62, G: 14, Gt: 14 (28 if the change takes effect, 14 if not), Ct: 188160 (94080 or 188160), T - Tt at the last row: 0"
+SmWhen,1,omc OpenModelica 1.27.2
+SmWhen,2,"columns: time, T, onTime, der(T), der(onTime), mode"
+SmWhen,3,Check of SmWhen completed successfully.
+SmWhen,4,Class SmWhen has 3 equation(s) and 3 variable(s).
+SmWhen,5,0 of these are trivial equation(s).
+SmWhen,6,"stats: 7 state events, 0 time events, 609 steps, 9 error test failures"
+SmWhen,7,switchings: 7
+SmStateGraph,1,omc OpenModelica 1.27.2
+SmStateGraph,2,"columns: time, T, onTime, der(T), der(onTime), stateGraphRoot.subgraphStatePort.activeSteps, toHeating.t, toIdle.t, stateGraphRoot.activeSteps, heating.active, idle.active, stateGraphRoot.resume, stateGraphRoot.suspend, toHeating.enableFire, toHeating.localCondition, toIdle.enableFire, toIdle.localCondition, stateGraph ..."
+SmStateGraph,3,Check of SmStateGraph completed successfully.
+SmStateGraph,4,Class SmStateGraph has 57 equation(s) and 57 variable(s).
+SmStateGraph,5,39 of these are trivial equation(s).
+SmStateGraph,6,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+SmStateGraph,7,"equations: 57, variables: 57, rows: 232, max |T - exact|: 2.14e-08, onTime last: 10380.6, 7 switchings, max switch time error 1.28e-05"
+SmSpec,1,omc OpenModelica 1.27.2
+SmSpec,2,"columns: time, T, onTime, der(T), der(onTime), previous(heating.$timeEnteredState), previous(idle.$timeEnteredState), Ts, h, hc, heating.$timeEnteredState, heating.$timeInState, idle.$timeEnteredState, idle.$timeInState, previous(heating.$ticksInState), previous(idle.$ticksInState), previous(smOf.heating.nextState), he ..."
+SmSpec,3,Check of SmSpec completed successfully.
+SmSpec,4,Class SmSpec has 35 equation(s) and 35 variable(s).
+SmSpec,5,6 of these are trivial equation(s).
+SmSpec,6,"stats: 0 state events, 0 time events, 450504 steps, 0 error test failures"
+SmSpec,7,"equations: 35, variables: 35, rows: 60005, max |T - exact|: 9.81e-09, onTime last: 10383, 7 switchings, max switch time error 0"
+SmSpec(dt=10),1,omc OpenModelica 1.27.2
+SmSpec(dt=10),2,"columns: time, T, onTime, der(T), der(onTime), previous(heating.$timeEnteredState), previous(idle.$timeEnteredState), Ts, h, hc, heating.$timeEnteredState, heating.$timeInState, idle.$timeEnteredState, idle.$timeInState, previous(heating.$ticksInState), previous(idle.$ticksInState), previous(smOf.heating.nextState), he ..."
+SmSpec(dt=10),3,Check of SmSpec_dt_10 completed successfully.
+SmSpec(dt=10),4,Class SmSpec_dt_10 has 35 equation(s) and 35 variable(s).
+SmSpec(dt=10),5,6 of these are trivial equation(s).
+SmSpec(dt=10),6,"stats: 0 state events, 0 time events, 55700 steps, 0 error test failures"
+SmSpec(dt=10),7,"equations: 35, variables: 35, rows: 6005, max |T - exact|: 1.33e-07, onTime last: 10410, 7 switchings, max switch time error 0"
+BrokenSmNoRoot,1,omc OpenModelica 1.27.2
+BrokenSmNoRoot,2,"columns: time, T, onTime, der(T), der(onTime), toHeating.t, toIdle.t, heating.active, idle.active, toHeating.enableFire, toHeating.localCondition, toIdle.enableFire, toIdle.localCondition, toHeating.condition, toIdle.condition"
+BrokenSmNoRoot,3,Check of BrokenSmNoRoot completed successfully.
+BrokenSmNoRoot,4,Class BrokenSmNoRoot has 56 equation(s) and 56 variable(s).
+BrokenSmNoRoot,5,39 of these are trivial equation(s).
+BrokenSmNoRoot,6,[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.
+BrokenSmNoRoot,7,"[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A ""stateGraphRoot"" component was automatically introduced."
+BrokenSmNoRoot,8,[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.
+BrokenSmNoRoot,9,"[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A ""stateGraphRoot"" component was automatically introduced."
+BrokenSmNoRoot,10,[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.
+BrokenSmNoRoot,11,"[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A ""stateGraphRoot"" component was automatically introduced."
+BrokenSmNoRoot,12,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+BrokenSmNoRoot,13,"equations: 56, rows: 232, T max: 6.000000000000294, onTime last: 10380.55238870835, warnings: 3"
+BrokenSmNoInitial,1,omc OpenModelica 1.27.2
+BrokenSmNoInitial,2,"columns: time, T, onTime, der(T), der(onTime), stateGraphRoot.subgraphStatePort.activeSteps, toHeating.t, toIdle.t, stateGraphRoot.activeSteps, heating.active, idle.active, stateGraphRoot.resume, stateGraphRoot.suspend, toHeating.enableFire, toHeating.localCondition, toIdle.enableFire, toIdle.localCondition, stateGraph ..."
+BrokenSmNoInitial,3,Check of BrokenSmNoInitial completed successfully.
+BrokenSmNoInitial,4,Class BrokenSmNoInitial has 57 equation(s) and 57 variable(s).
+BrokenSmNoInitial,5,39 of these are trivial equation(s).
+BrokenSmNoInitial,6,"stats: 0 state events, 0 time events, 18 steps, 0 error test failures"
+BrokenSmNoInitial,7,"equations: 57, rows: 202, T max: 0.0, onTime last: 0.0, warnings: 0"
+BrokenSmSamePriority,1,omc OpenModelica 1.27.2
+BrokenSmSamePriority,2,"columns: time, T, onTime, der(T), der(onTime), previous(heating.$timeEnteredState), previous(idle.$timeEnteredState), Ts, h, hc, heating.$timeEnteredState, heating.$timeInState, idle.$timeEnteredState, idle.$timeInState, previous(heating.$ticksInState), previous(idle.$ticksInState), previous(smOf.heating.nextState), he ..."
+BrokenSmSamePriority,3,Check of BrokenSmSamePriority completed successfully.
+BrokenSmSamePriority,4,Class BrokenSmSamePriority has 37 equation(s) and 37 variable(s).
+BrokenSmSamePriority,5,7 of these are trivial equation(s).
+BrokenSmSamePriority,6,"stats: 0 state events, 0 time events, 450504 steps, 0 error test failures"
+BrokenSmSamePriority,7,"equations: 37, rows: 60005, T max: 6.000836994716669, onTime last: 10383.00000000005, warnings: 0"
+BrokenSmNoInitialState,1,omc OpenModelica 1.27.2
+BrokenSmNoInitialState,2,Check of BrokenSmNoInitialState completed successfully.
+BrokenSmNoInitialState,3,Class BrokenSmNoInitialState has 6 equation(s) and 6 variable(s).
+BrokenSmNoInitialState,4,2 of these are trivial equation(s).
+BrokenSmNoInitialState,5,"Error: Error building simulator. Build log: clang  -Os -DOM_HAVE_PTHREADS -fPIC -falign-functions -mfpmath=sse -fno-dollars-in-identifiers -Wno-parentheses-equality     -I""/usr/bin/../include/omc/c"" -I""/usr/bin/../include/omc"" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0  ..."
+BrokenSmNoInitialState,26,run_15syn.c:77:3: error: use of undeclared identifier 'BrokenSmNoInitialState_Heating'
+BrokenSmNoInitialState,27,   77 |   BrokenSmNoInitialState_Heating tmp0;
+BrokenSmNoInitialState,28,      |   ^
+BrokenSmNoInitialState,29,run_15syn.c:78:3: error: call to undeclared function 'BrokenSmNoInitialState_Heating_wrap_vars'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+BrokenSmNoInitialState,30,"   78 |   BrokenSmNoInitialState_Heating_wrap_vars(threadData,tmp0);"
+BrokenSmNoInitialState,31,      |   ^
+BrokenSmNoInitialState,32,run_15syn.c:78:55: error: use of undeclared identifier 'tmp0'
+BrokenSmNoInitialState,33,"   78 |   BrokenSmNoInitialState_Heating_wrap_vars(threadData,tmp0);"
+BrokenSmNoInitialState,34,      |                                                       ^
+BrokenSmNoInitialState,35,run_15syn.c:79:103: error: call to undeclared function 'activeState'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+BrokenSmNoInitialState,36,   79 |   (data->localData[0]->booleanVars[data->simulationInfo->booleanVarsIndex[0]] /* $cse1 DISCRETE */) = activeState(tmp0);
+BrokenSmNoInitialState,37,      |                                                                                                       ^
+BrokenSmNoInitialState,38,run_15syn.c:79:115: error: use of undeclared identifier 'tmp0'
+BrokenSmNoInitialState,39,   79 |   (data->localData[0]->booleanVars[data->simulationInfo->booleanVarsIndex[0]] /* $cse1 DISCRETE */) = activeState(tmp0);
+BrokenSmNoInitialState,40,      |                                                                                                                   ^
+BrokenSmNoInitialState,41,run_15syn.c:139:3: error: use of undeclared identifier 'BrokenSmNoInitialState_Heating'
+BrokenSmNoInitialState,42,  139 |   BrokenSmNoInitialState_Heating tmp1;
+BrokenSmNoInitialState,43,      |   ^
+BrokenSmNoInitialState,44,run_15syn.c:140:3: error: use of undeclared identifier 'BrokenSmNoInitialState_Idle'
+BrokenSmNoInitialState,45,  140 |   BrokenSmNoInitialState_Idle tmp2;
+BrokenSmNoInitialState,46,      |   ^
+BrokenSmNoInitialState,47,run_15syn.c:141:3: error: call to undeclared function 'BrokenSmNoInitialState_Heating_wrap_vars'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+BrokenSmNoInitialState,48,"  141 |   BrokenSmNoInitialState_Heating_wrap_vars(threadData,tmp1);"
+BrokenSmNoInitialState,49,      |   ^
+BrokenSmNoInitialState,50,run_15syn.c:141:55: error: use of undeclared identifier 'tmp1'
+BrokenSmNoInitialState,51,"  141 |   BrokenSmNoInitialState_Heating_wrap_vars(threadData,tmp1);"
+BrokenSmNoInitialState,52,      |                                                       ^
+BrokenSmNoInitialState,53,run_15syn.c:142:3: error: call to undeclared function 'BrokenSmNoInitialState_Idle_wrap_vars'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+BrokenSmNoInitialState,54,"  142 |   BrokenSmNoInitialState_Idle_wrap_vars(threadData,tmp2);"
+BrokenSmNoInitialState,55,      |   ^
+BrokenSmNoInitialState,56,run_15syn.c:142:52: error: use of undeclared identifier 'tmp2'
+BrokenSmNoInitialState,57,"  142 |   BrokenSmNoInitialState_Idle_wrap_vars(threadData,tmp2);"
+BrokenSmNoInitialState,58,      |                                                    ^
+BrokenSmNoInitialState,59,run_15syn.c:143:3: error: call to undeclared function 'transition'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+BrokenSmNoInitialState,60,"  143 |   transition(tmp1, tmp2, ((data->localData[0]->realVars[data->simulationInfo->realVarsIndex[4]] /* Ts variable */) > (data->simulationInfo->realParameter[data->simulationInfo->realParamsIndex[3]] /* Thigh PARAM */)), 1 /* true */, 1 /* true */, 0 /* false */, ((modelica_integer) 1));"
+BrokenSmNoInitialState,61,      |   ^
+BrokenSmNoInitialState,62,run_15syn.c:143:14: error: use of undeclared identifier 'tmp1'
+BrokenSmNoInitialState,63,"  143 |   transition(tmp1, tmp2, ((data->localData[0]->realVars[data->simulationInfo->realVarsIndex[4]] /* Ts variable */) > (data->simulationInfo->realParameter[data->simulationInfo->realParamsIndex[3]] /* Thigh PARAM */)), 1 /* true */, 1 /* true */, 0 /* false */, ((modelica_integer) 1));"
+BrokenSmNoInitialState,64,      |              ^
+BrokenSmNoInitialState,65,run_15syn.c:143:20: error: use of undeclared identifier 'tmp2'
+BrokenSmNoInitialState,66,"  143 |   transition(tmp1, tmp2, ((data->localData[0]->realVars[data->simulationInfo->realVarsIndex[4]] /* Ts variable */) > (data->simulationInfo->realParameter[data->simulationInfo->realParamsIndex[3]] /* Thigh PARAM */)), 1 /* true */, 1 /* true */, 0 /* false */, ((modelica_integer) 1));"
+BrokenSmNoInitialState,67,      |                    ^
+BrokenSmNoInitialState,68,14 errors generated.
+BrokenSmNoInitialState,69,make: *** [<builtin>: run_15syn.o] Error 1
+BrokenSmNoInitialState,70,make: *** Waiting for unfinished jobs....
+BrokenSmNoClock,1,omc OpenModelica 1.27.2
+BrokenSmNoClock,2,"columns: time, previous(T), previous(heating.$timeEnteredState), previous(idle.$timeEnteredState), previous(onTime), der(T), der(onTime), T, heating.$timeEnteredState, heating.$timeInState, idle.$timeEnteredState, idle.$timeInState, onTime, previous(heating.$ticksInState), previous(idle.$ticksInState), previous(smOf.he ..."
+BrokenSmNoClock,3,Check of BrokenSmNoClock completed successfully.
+BrokenSmNoClock,4,Class BrokenSmNoClock has 31 equation(s) and 31 variable(s).
+BrokenSmNoClock,5,3 of these are trivial equation(s).
+BrokenSmNoClock,6,"stats: 0 state events, 0 time events, 2 steps, 0 error test failures"
+BrokenSmNoClock,7,"equations: 31, rows: 3, T max: 0.0, onTime last: 0.0, warnings: 0"
