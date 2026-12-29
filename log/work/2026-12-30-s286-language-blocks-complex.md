@@ -38,12 +38,12 @@
 - 新しい試験 `test_language_blocks`: 43 件 OK（実行した）。
 - 関連の試験（実行した）: `test_language_events` 61 件、`test_ch07_msl_usage` 12 件、`test_hvac_hx` 21 件、`test_language_events_sm` 41 件、`test_deep_dive_shape` 24 件、`test_entry_docs_counts` 3 件、`test_marimo_dd_language` 47 件、`test_marimo_prose_numbers` 6 件、`test_fix_propagation_notebooks` 13 件、`test_curriculum_gaps` 21 件、`test_references_status` 7 件、すべて OK。
 - 手元の omc 1.28.0-dev.beta.2 の起動は合計約 100 回（探索を含む。記録の書き直しは 21 回を 4 回）。1.27.2 では未実行。
-- `check_docs.py`: 切れ 0 件（文書 1161 件・相対リンク 2446 件）、S286 のスライド OK（main の取り込み前）。
+- `check_docs.py`: 切れ 0 件（文書 1170 件・相対リンク 2459 件）、S286 のスライド OK（main の dea3cea2 の取り込み後）。
 - `validate_repository.py`: 0 error。
-- `build_figures.py --check`: 66 modules、709 files、差 0、誤り 0（main の取り込み前）。
-- サイト: `npm ci` と `npm run build`（253 ページ）、`tests/test_site_build.py` 18 件 OK（main の取り込み前）。
-- ノート: `marimo check` 問題 0、スクリプトとして実行 OK、`tests.marimo_strict` 8 件 OK、ブラウザの検査（`scripts/marimo_browser_check.py`、ほかの worktree の `.venv-marimo` と `.venv-browser` を読むだけで使った。omc のボタンは押さない）は部品 8、変化を確かめた 7、押さなかった 1、不具合 0。omc のボタン（STRICT の 10 回）はローカルで押していない（1.27.2 の CI に任せる）。
-- `validate_all.py`（core。実行した）: CORE_RESULT
+- `build_figures.py --check`: 67 modules、710 files、差 0、誤り 0（main の dea3cea2 の取り込み後）。
+- サイト: `npm ci` と `npm run build`（254 ページ。main の dea3cea2 の取り込み後）、`tests/test_site_build.py` 18 件 OK。
+- ノート（main の取り込み後）: `marimo check` 問題 0、スクリプトとして実行 OK、`tests.marimo_strict` 8 件 OK。ブラウザの検査は取り込みの前に 1 回だけ実行した（取り込み後は、他のセッションの core が回っていて「ブラウザは機械で 1 つ」の枠が使えず、回していない。ノート本体は取り込みで変わっていない）。その結果（`scripts/marimo_browser_check.py`、ほかの worktree の `.venv-marimo` と `.venv-browser` を読むだけで使った。omc のボタンは押さない）は部品 8、変化を確かめた 7、押さなかった 1、不具合 0。omc のボタン（STRICT の 10 回）はローカルで押していない（1.27.2 の CI に任せる）。
+- `validate_all.py`（core。main の dea3cea2 を取り込んだあと。実行した）: PASS=3865 FAIL=0 SKIP=0 EXPECTED_FAIL=0。FMI・SSP・protocols・lang・site・browser の群は回していない（site は別に、ビルドと `test_site_build` 18 件を実行した）。
 - ステージした差分の漏洩検査: コミットごとに `/home/` を確認（試験の文字列だけ）。
 - 字数: L3-8 が 3822（上限 4000）。
 - 取得: 6 回（仕様 14 章 2 回（404 を含む）・`Logical.mo`・`Nonlinear.mo`・`Complex.mo`・`ComplexMath.mo`）。
