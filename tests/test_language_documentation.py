@@ -354,11 +354,11 @@ class PageAndClaims(unittest.TestCase):
         self.assertLessEqual(n, 3800)
 
     def test_the_version_is_stated_and_no_run_number_is_in_the_body(self):
-        self.assertIn('omc 1.27.2 では、この L3-4 のモデルは未実行です', body())
+        self.assertIn('omc 1.27.2 ではこの L3-4 のモデルは未実行です', body())
         self.assertIn('必須の照合にしません', body())
         self.assertNotRegex(body(), r'\d{9,}')
         sources = page().split('\n## 出典\n')[1]
-        self.assertIn('omc 1.27.2 では、この L3-4 のモデルは未実行', sources)
+        self.assertIn('omc 1.27.2 ではこの L3-4 のモデルは未実行', sources)
         self.assertIn('【未確認】omc 1.27.2 での API の戻り値と診断の文面', sources)
 
     def test_the_table_of_the_page_is_the_record(self):

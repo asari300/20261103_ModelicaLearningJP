@@ -452,3 +452,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S265 | 完了（`feature/s265-language-events-audit`。マージは親） | 言語の資料の `events` の L1-3・L2-7 の独立監査（指摘 11 件）と、CI の omc 1.27.2（run 52464546783）の事実の写し・ページへの反映・離散の変数の列を必須に戻す。 |
 | 2026-12-29 | S269 | 完了（`feature/s269-language-functions-1272-ext`。マージは親） | S263 の CI（1.27.2、run 52475830341）の 1 件の不一致の修正。`FnHoldExt`（`derivative` の無い `external`）は手元の版では止まるが、1.27.2 は止めずに `Q` が最大 112 W ずれた結果を出したので、値は照合せず `LANG-DIAG` に記録するだけにした。ページ L2-2・演習・用語集・ノートの「止まる」に版を添え、run を台帳に足し、診断の写し `data/language-ci-1272/diag_run52475830341.csv` を置いた。照合の総数は手元で変わらず、1.27.2 では 190 から 189。 |
 | 2026-12-29 | S271 | 完了（`feature/s271-language-functions-audit`。マージは親） | 言語の資料の `arrays` の L2-2 の独立監査（指摘 5 件）と、CI の omc 1.27.2（run 52487171643）で読めた `FnHoldExt` の値の反映・次の run で値の形を読む行の追加。 |
+| 2026-12-29 | S273 | 完了（`feature/s273-language-documentation`。マージは親） | 言語の資料の L3-4「Documentation 注釈」（書いたページ 13、計画 28）と、L1-4・L2-5 への omc 1.27.2 の事実の反映（run 52495073518 の写し・STRICT に上げた量）。 |

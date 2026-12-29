@@ -174,3 +174,4 @@
 | [S265-language-events-audit](2026-12-29-S265-language-events-audit.md) | S265 の events の独立監査の報告・解説書・2 ページに足した文 | 短い主題のあとの読点を 1 か所外し、そのほかは直さなかった（「版」を「バージョン」に替える提案は採っていない） |
 | [S269-language-functions-1272-ext](2026-12-29-S269-language-functions-1272-ext.md) | S269 で L2-2 に足した 1.27.2 の文 | 短い主題のあとの読点を 1 か所外し、そのほかは直さなかった（候補 11 → 10）。「版」を「バージョン」に替える提案は採っていない |
 | [S271-language-functions-audit](2026-12-29-S271-language-functions-audit.md) | S271 の functions の独立監査の報告・解説書・L2-2 に足した文 | 短い主題のあとの読点を 3 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
+| [S273-language-documentation](2026-12-29-S273-language-documentation.md) | S273 で書いた L3-4 と、L1-4・L2-5 に足した文 | 短い主題のあとの読点を 13 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |

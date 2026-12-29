@@ -32,7 +32,7 @@
 
 設定温度を `Tset = 22` と書くと、型は K なので、22 K と読まれます（`UnitTrapWrong`）。`displayUnit = "degC"` は表示を替えるだけで、値の 22 に 273.15 は足されません。室温は `Tinf = 33.96 K`（約 -239 度 C）へ向かい、2000 s 後に 33.966 K でした。ヒーターの出力は `Kp (22 - 33.97)` = -11966 W と大きな負になります。`Tset = 22 + 273.15` と書いた `UnitTrapRight` は 294.10 K です（最後の室温の差は 260 K）。
 
-単位の検査を付けた `UnitCheckTrap` は、手元の版も 1.27.2 も、警告なしでした。22 も 295.15 も、単位は K で整合しているからです。検査が見つけるのは、単位の組み合わせの誤りです。数の取り違えは `22 + 273.15` と書く、または K で書く型を使うことで防ぎます。
+単位の検査を付けた `UnitCheckTrap` は手元の版も 1.27.2 も警告なしでした。22 も 295.15 も、単位は K で整合しているからです。検査が見つけるのは、単位の組み合わせの誤りです。数の取り違えは `22 + 273.15` と書く、または K で書く型を使うことで防ぎます。
 
 ## unit = "1" と nominal
 
@@ -41,7 +41,7 @@
 ## よくある誤り
 
 - 「`displayUnit = "degC"` と書けば、値を度 C で書ける」: 値は `unit` で読まれます。22 と書けば 22 K です。
-- 「単位の検査が静かなら、単位は正しい」: 手元の版も 1.27.2 も、綴りの誤りも数の取り違えも見つけませんでした。
+- 「単位の検査が静かなら、単位は正しい」: 手元の版も 1.27.2 も綴りの誤りも数の取り違えも見つけませんでした。
 - 「単位が合わないと、実行が止まる」: `UnitCheckBad` は警告を出して、結果を出しました。
 - 「`Nm` と書いてよい」: 仕様は `N.m` と書かせます。
 
@@ -63,7 +63,7 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は、CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（警告の文面と回数はこの写し）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（警告の文面と回数はこの写し）。
 - [1213] [Modelica Language Specification 3.6 の第 19 章 Unit Expressions](https://specification.modelica.org/maint/3.6/unit-expressions.html)（確認日 2026-12-29。冒頭と 19.1 の単位式の文法、`degC`、`"1"` を読んだ）。
 - [1214] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.8.1 の Real 型の属性（quantity・unit・displayUnit・min・max・nominal）を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--unitChecking` の説明を読んだ）。

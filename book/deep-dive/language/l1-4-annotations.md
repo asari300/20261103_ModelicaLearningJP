@@ -26,7 +26,7 @@
 
 ## 式を変えない注記は、結果も変えない
 
-`AnnotPlain`（`experiment` と `uses` だけ）、`AnnotRich`、`AnnotHide`、`AnnotEval` は、どれも式 2 本・変数 2 個で、室温の最大誤差（全部の行）は 4.8e-9 でした。`AnnotPlain` との最大差は、手元では全部の行で 0 でした。式と変数の数と結果は、これらの注記の有無で変わりません。変わったのは、`HideResult = true` を付けた `Qloss` の列が結果の csv から消えたことだけです。`-ignoreHideResult` を付けて動かすと列は戻りました（この旗は手引きの 1.27 にあります [1216]）。注記が決めたのは、結果に何を出すかでした。CI の omc 1.27.2 でも、式 2 本・変数 2 個、列の消え方と旗で戻ることは同じで、`Qloss` の列は `AnnotHide` だけ無く、`T` は厳密解との照合が通りました。
+`AnnotPlain`（`experiment` と `uses` だけ）、`AnnotRich`、`AnnotHide`、`AnnotEval` は、どれも式 2 本・変数 2 個で、室温の最大誤差（全部の行）は 4.8e-9 でした。`AnnotPlain` との最大差は手元では全部の行で 0 でした。式と変数の数と結果は、これらの注記の有無で変わりません。変わったのは、`HideResult = true` を付けた `Qloss` の列が結果の csv から消えたことだけです。`-ignoreHideResult` を付けて動かすと列は戻りました（この旗は手引きの 1.27 にあります [1216]）。注記が決めたのは、結果に何を出すかでした。CI の omc 1.27.2 でも、式 2 本・変数 2 個、列の消え方と旗で戻ることは同じで、`Qloss` の列は `AnnotHide` だけ無く、`T` は厳密解との照合が通りました。
 
 ## experiment は simulate の既定になり、引数が勝つ
 
@@ -73,7 +73,7 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は、CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（列・警告・既定の値はこの写し）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（列・警告・既定の値はこの写し）。
 - [1212] [Modelica Language Specification 3.6 の第 18 章 Annotations](https://specification.modelica.org/maint/3.6/annotations.html)（確認日 2026-12-29。冒頭、18.1 のベンダー固有の注記、18.2 の Documentation、18.3 の Evaluate、18.4 の experiment と HideResult、18.8.2 の uses を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--ignoreSimulationFlagsAnnotation`・`--ignoreCommandLineOptionsAnnotation`・`--unitChecking` の説明を読んだ）。
 - [1216] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-override`・`-ignoreHideResult`・`-s`・`-lv` の説明を読んだ）。
