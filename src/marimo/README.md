@@ -139,7 +139,7 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 
 | ファイル | 対応ページ | 動かすもの |
 | --- | --- | --- |
-| [dd_language_arrays.py](dd_language_arrays.py) | [L1-1](../../book/deep-dive/language/l1-1-arrays-for.md) | セルの数 N（断面の図と式の数）、時刻、壊したモデルの選択（診断の文）、omc のボタン（検査と実行） |
+| [dd_language_arrays.py](dd_language_arrays.py) | [L1-1](../../book/deep-dive/language/l1-1-arrays-for.md)・[L2-2](../../book/deep-dive/language/l2-2-functions.md) | セルの数 N（断面の図と式の数）、時刻、壊したモデルの選択（診断の文）、omc のボタン（検査と実行）。L2-2 の分は、層の数と時間（壁のコンダクタンスと時定数）、関数を微分させる 6 つの形の表、関数の診断の選択 |
 | [dd_language_diag.py](dd_language_diag.py) | [L1-5](../../book/deep-dive/language/l1-5-read-diagnostics.md)・[L2-8](../../book/deep-dive/language/l2-8-singular-systems.md) | モデルの選択（診断を段ごとに読む）、2 室のモデルの式と未知数の対応表（最大マッチング）、omc のボタン（19 のモデルの検査と実行） |
 | [dd_language_names.py](dd_language_names.py) | [L2-3](../../book/deep-dive/language/l2-3-name-lookup.md)・[L2-4](../../book/deep-dive/language/l2-4-inner-outer.md) | 壊したモデルの選択（診断の文）、時刻（部屋の温度。厳密解）、omc のボタン（名前の探索・inner と outer・置換のモデルを点つきの名前で実行）。S257 |
 | [dd_language_events.py](dd_language_events.py) | [L1-3](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7](../../book/deep-dive/language/l2-7-smooth-noevent.md) | 帯の選択（入切の時刻・周期・デューティ）、滑らかな段の幅の選択（尖った切り替えとの差）、omc のボタン（events のモデルの検査と実行。状態だけを必ず読む） |

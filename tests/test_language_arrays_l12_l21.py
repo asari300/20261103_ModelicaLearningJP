@@ -560,7 +560,7 @@ class StrictWithoutOmc(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):                       # omc が無いのは、STRICT のノートが落とす（照合の失敗にしない）
             dd.guarded('x', lambda: (_ for _ in ()).throw(FileNotFoundError('omc')))
         text = (ROOT / 'src/marimo/dd_language_arrays.py').read_text(encoding='utf-8')
-        self.assertEqual(text.count('dd.guarded('), 5)
+        self.assertEqual(text.count('dd.guarded('), 7)       # S263: L2-2 の 2 つを足した
 
     def test_the_record_checks_pass_and_cover_the_new_files(self):
         for fn in (dd.arrays_l12_record_checks, dd.arrays_l21_record_checks):

@@ -1,0 +1,7 @@
+model,produced_result,max_T_error,max_Q_error,rows_Q
+FnHoldSmooth,yes,7.105427e-15,7.105427e-15,146
+FnHoldRamp,yes,3.552714e-15,1.421085e-14,182
+FnHoldNoDer,yes,3.552714e-15,1.421085e-14,182
+FnHoldInterp,yes,3.552714e-15,1.421085e-14,236
+FnHoldExtDer,yes,7.105427e-15,3.552714e-14,242
+FnHoldExt,no,,,
