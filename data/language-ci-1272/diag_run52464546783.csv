@@ -1,0 +1,106 @@
+model,line,text
+ThermoWhen,1,omc OpenModelica 1.27.2
+ThermoWhen,2,"columns: time, T, onTime, der(T), der(onTime), heater"
+ThermoWhen,3,Check of ThermoWhen completed successfully.
+ThermoWhen,4,Class ThermoWhen has 3 equation(s) and 3 variable(s).
+ThermoWhen,5,0 of these are trivial equation(s).
+ThermoWhen,6,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+ThermoIfPre,1,omc OpenModelica 1.27.2
+ThermoIfPre,2,"columns: time, T, onTime, der(T), der(onTime), heater"
+ThermoIfPre,3,Check of ThermoIfPre completed successfully.
+ThermoIfPre,4,Class ThermoIfPre has 3 equation(s) and 3 variable(s).
+ThermoIfPre,5,0 of these are trivial equation(s).
+ThermoIfPre,6,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+ThermoStartOn,1,omc OpenModelica 1.27.2
+ThermoStartOn,2,"columns: time, T, onTime, der(T), der(onTime), heater"
+ThermoStartOn,3,Check of ThermoStartOn completed successfully.
+ThermoStartOn,4,Class ThermoStartOn has 3 equation(s) and 3 variable(s).
+ThermoStartOn,5,0 of these are trivial equation(s).
+ThermoStartOn,6,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+"ThermoWhen(Tlow=4,Thigh=5)",1,omc OpenModelica 1.27.2
+"ThermoWhen(Tlow=4,Thigh=5)",2,"columns: time, T, onTime, der(T), der(onTime), heater"
+"ThermoWhen(Tlow=4,Thigh=5)",3,Check of ThermoWhen_Tlow_4_Thigh_5 completed successfully.
+"ThermoWhen(Tlow=4,Thigh=5)",4,Class ThermoWhen_Tlow_4_Thigh_5 has 3 equation(s) and 3 variable(s).
+"ThermoWhen(Tlow=4,Thigh=5)",5,0 of these are trivial equation(s).
+"ThermoWhen(Tlow=4,Thigh=5)",6,"stats: 45 state events, 0 time events, 1370 steps, 14 error test failures"
+ThermoCount,1,omc OpenModelica 1.27.2
+ThermoCount,2,"columns: time, T, onTime, der(T), der(onTime), nOn, nSwitch, heater"
+ThermoCount,3,Check of ThermoCount completed successfully.
+ThermoCount,4,Class ThermoCount has 5 equation(s) and 5 variable(s).
+ThermoCount,5,0 of these are trivial equation(s).
+ThermoCount,6,"Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
+ThermoCount,7,"stats: 15 state events, 0 time events, 661 steps, 9 error test failures"
+ThermoReinit,1,omc OpenModelica 1.27.2
+ThermoReinit,2,"columns: time, E, T, onTime, der(E), der(T), der(onTime), nReset, heater"
+ThermoReinit,3,Check of ThermoReinit completed successfully.
+ThermoReinit,4,Class ThermoReinit has 5 equation(s) and 5 variable(s).
+ThermoReinit,5,0 of these are trivial equation(s).
+ThermoReinit,6,"stats: 17 state events, 0 time events, 838 steps, 0 error test failures"
+RampIf,1,omc OpenModelica 1.27.2
+RampIf,2,"columns: time, T, der(T), P"
+RampIf,3,Check of RampIf completed successfully.
+RampIf,4,Class RampIf has 2 equation(s) and 2 variable(s).
+RampIf,5,0 of these are trivial equation(s).
+RampIf,6,"stats: 1 state events, 0 time events, 497 steps, 3 error test failures"
+RampMinMax,1,omc OpenModelica 1.27.2
+RampMinMax,2,"columns: time, T, der(T), P"
+RampMinMax,3,Check of RampMinMax completed successfully.
+RampMinMax,4,Class RampMinMax has 2 equation(s) and 2 variable(s).
+RampMinMax,5,0 of these are trivial equation(s).
+RampMinMax,6,"stats: 0 state events, 0 time events, 374 steps, 16 error test failures"
+RampNoEvent,1,omc OpenModelica 1.27.2
+RampNoEvent,2,"columns: time, T, der(T), P"
+RampNoEvent,3,Check of RampNoEvent completed successfully.
+RampNoEvent,4,Class RampNoEvent has 2 equation(s) and 2 variable(s).
+RampNoEvent,5,0 of these are trivial equation(s).
+RampNoEvent,6,"stats: 0 state events, 0 time events, 374 steps, 16 error test failures"
+RampSmooth0,1,omc OpenModelica 1.27.2
+RampSmooth0,2,"columns: time, T, der(T), P"
+RampSmooth0,3,Check of RampSmooth0 completed successfully.
+RampSmooth0,4,Class RampSmooth0 has 2 equation(s) and 2 variable(s).
+RampSmooth0,5,0 of these are trivial equation(s).
+RampSmooth0,6,"stats: 0 state events, 0 time events, 374 steps, 16 error test failures"
+RampSmoothStep,1,omc OpenModelica 1.27.2
+RampSmoothStep,2,"columns: time, T, der(T), P, x"
+RampSmoothStep,3,Check of RampSmoothStep completed successfully.
+RampSmoothStep,4,Class RampSmoothStep has 3 equation(s) and 3 variable(s).
+RampSmoothStep,5,0 of these are trivial equation(s).
+RampSmoothStep,6,"stats: 0 state events, 0 time events, 378 steps, 11 error test failures"
+StepTimeIf,1,omc OpenModelica 1.27.2
+StepTimeIf,2,"columns: time, T, der(T), P"
+StepTimeIf,3,Check of StepTimeIf completed successfully.
+StepTimeIf,4,Class StepTimeIf has 2 equation(s) and 2 variable(s).
+StepTimeIf,5,1 of these are trivial equation(s).
+StepTimeIf,6,"stats: 1 state events, 0 time events, 316 steps, 4 error test failures"
+StepTimeNoEvent,1,omc OpenModelica 1.27.2
+StepTimeNoEvent,2,"columns: time, T, der(T), P"
+StepTimeNoEvent,3,Check of StepTimeNoEvent completed successfully.
+StepTimeNoEvent,4,Class StepTimeNoEvent has 2 equation(s) and 2 variable(s).
+StepTimeNoEvent,5,1 of these are trivial equation(s).
+StepTimeNoEvent,6,"stats: 0 state events, 0 time events, 324 steps, 22 error test failures"
+StepTimeSmooth,1,omc OpenModelica 1.27.2
+StepTimeSmooth,2,"columns: time, T, der(T), P, x"
+StepTimeSmooth,3,Check of StepTimeSmooth completed successfully.
+StepTimeSmooth,4,Class StepTimeSmooth has 3 equation(s) and 3 variable(s).
+StepTimeSmooth,5,1 of these are trivial equation(s).
+StepTimeSmooth,6,"stats: 0 state events, 0 time events, 344 steps, 18 error test failures"
+BrokenTwoWhens,1,omc OpenModelica 1.27.2
+BrokenTwoWhens,2,Check of BrokenTwoWhens completed successfully.
+BrokenTwoWhens,3,Class BrokenTwoWhens has 3 equation(s) and 2 variable(s).
+BrokenTwoWhens,4,0 of these are trivial equation(s).
+BrokenTwoWhens,5,"Error: Too many equations, over-determined system. The model has 3 equation(s) and 2 variable(s)."
+BrokenDerInWhen,1,omc OpenModelica 1.27.2
+BrokenDerInWhen,2,[<REPO>/src/Modelica/language-experiments/events/BrokenDerInWhen.mo:19:5-19:36:writable] Error: Invalid left-hand side of when-equation: C * der(T).
+BrokenNoEventWhen,1,omc OpenModelica 1.27.2
+BrokenNoEventWhen,2,[<REPO>/src/Modelica/language-experiments/events/BrokenNoEventWhen.mo:13:3-17:11:writable] Error: When-condition 'noEvent(T > Thigh)' is not a discrete-time expression.
+ThermoNoInit,1,omc OpenModelica 1.27.2
+ThermoNoInit,2,"columns: time, T, onTime, der(T), der(onTime), heater"
+ThermoNoInit,3,Check of ThermoNoInit completed successfully.
+ThermoNoInit,4,Class ThermoNoInit has 3 equation(s) and 3 variable(s).
+ThermoNoInit,5,0 of these are trivial equation(s).
+ThermoNoInit,6,"stats: 0 state events, 0 time events, 18 steps, 0 error test failures"
+BrokenLoop,1,omc OpenModelica 1.27.2
+BrokenLoop,2,"columns: time, T, der(T), Tsensor, heater"
+BrokenLoop,3,Check of BrokenLoop completed successfully.
+BrokenLoop,4,Class BrokenLoop has 3 equation(s) and 3 variable(s).
+BrokenLoop,5,0 of these are trivial equation(s).

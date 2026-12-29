@@ -329,18 +329,20 @@ class PagesAndClaims(unittest.TestCase):
         sys.path.insert(0, str(ROOT / 'tests'))
         import test_deep_dive_shape as S
         for text in (self.p3, self.p7):
-            self.assertTrue(2500 <= S.prose_chars(text) <= 3900, S.prose_chars(text))
+            self.assertTrue(2500 <= S.prose_chars(text) <= 4000, S.prose_chars(text))
         for n in (1155, 1156):
             self.assertIn(f'[{n}]', self.p3)
             self.assertIn(f'[{n}]', self.p7)
         self.assertIn('[310]', self.p3)
 
-    def test_the_version_caveat_is_stated_and_no_run_number_is_written(self):
+    def test_the_version_caveat_is_stated_and_the_one_run_number_is_the_ledger_row(self):
+        # S265: 1.27.2 は CI の run 52464546783 で動いた。ページの「未実行」は事実（動かした run と、ジョブ全体は別のノートで失敗したこと）に直った
         for text in (self.p3, self.p7):
-            self.assertIn('1.27.2 では未実行', text)
+            self.assertNotIn('1.27.2 では未実行', text)
             self.assertIn('1.28.0-dev.beta.2', text)
-            self.assertNotRegex(text, r'run\s*\d{6,}|\b5\d{10}\b')
-            self.assertNotIn('1.27.2 で実行した', text)
+            self.assertEqual(set(re.findall(r'\b5\d{10}\b', text)), {'52464546783'})
+            self.assertIn('1.27.2 は CI', text)
+            self.assertIn('別のノートの 1 件で失敗', text)
 
     def test_exact_numbers_of_the_thermostat_in_the_text(self):
         for s in ('3665.16 s', '2772.59 s', '2238.46 s', '5011.05 s', '0.4467', '4000 ln 2.5'):
@@ -649,13 +651,13 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertGreaterEqual(len(checks), 35)
         self.assertEqual(dd.require(checks, strict=True), (len(checks), 0))
 
-    def test_a_csv_with_only_the_states_passes_and_the_optional_columns_are_recorded(self):
-        checks = self.run_all(only_states=True)
-        self.assertEqual(dd.failures(checks), [])
-        names = [c.name for c in checks]
-        self.assertTrue(any('heater の列が無い' in n for n in names))
-        self.assertTrue(any('nOn の列が無い' in n for n in names))
-        self.assertTrue(any('nReset の列が無い' in n for n in names))
+    def test_a_csv_with_only_the_states_fails_on_the_discrete_columns_that_are_required_since_s265(self):
+        # S260 は「在れば見る」だった。1.27.2 の csv に heater・nOn・nSwitch・nReset が在り値も合った（run 52464546783）ので、必須に戻した
+        bad = dd.failures(self.run_all(only_states=True))
+        names = ' / '.join(c.name for c in bad)
+        for col in ('heater', 'nOn', 'nSwitch', 'nReset'):
+            self.assertIn(f'{col} の列が無い', names)
+        self.assertEqual(len(bad), 4)
 
     def test_a_missing_state_column_fails_and_says_which_columns_exist(self):
         def fake(share, model, mods='', simulate=True, flags=''):
