@@ -53,7 +53,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、診断の鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査も実行も通りました（診断なし）。仕様は禁じる [1172] ので見逃しです。** CI はノート `src/marimo/dd_language_names.py` で、5 つの正しいモデルの温度を厳密解と照合します。`inner outer`・自動で足される `inner`・修飾の残り方は、結果が出たときだけ値を見ます。
+モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました。仕様は禁じる [1172] ので見逃しです。** CI はノート `src/marimo/dd_language_names.py` で、5 つの正しいモデルの温度を厳密解と照合します。`inner outer`・自動で足される `inner`・修飾の残り方は、結果が出たときだけ値を見ます。
 
 ```bash
 python3 src/Modelica/language-experiments/names/refresh_names.py
@@ -80,4 +80,4 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 - 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の実行（同日）の結果。
 - [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。5.4 の inner と outer の探索・修飾・型・inner が無いときの自動の追加、5.5 の inner outer を読んだ。取得は要約を通した読みで、全文の逐語ではない）。
 - [1172] [Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（確認日 2026-12-29。7.3 の置換の制約の型・修飾・`final`・`each` を読んだ。取得は要約を通した読み）。
-- 【未確認】1.27.2 の診断の全文（鍵の語だけ手元の版と突き合わせた）。`final` の `redeclare` を 1.27.2 が無視したのか効かせたのか。制約の型に無い要素へのアクセスの規則。`final` を `redeclare` 側に付けた場合（`redeclare final`）の扱い。
+- 【未確認】1.27.2 の診断の全文（鍵の語だけ突き合わせた）と実行時の警告。`final` の `redeclare` を 1.27.2 が無視したのか効かせたのか。制約の型に無い要素へのアクセスの規則。`final` を `redeclare` 側に付けた場合（`redeclare final`）の扱い。

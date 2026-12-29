@@ -368,12 +368,12 @@ class L24InnerOuter(unittest.TestCase):
         # CI の omc 1.27.2 の実行（2026-12-29）で分かったこと。教材に run の番号は書かない（S253）
         for text in (T23, T24):
             self.assertIn('CI の 1.27.2 でも', text)
-            self.assertIn('診断の鍵の語も同じでした', text)
+            self.assertIn('鍵の語も同じでした', text)
             self.assertIn('【未確認】', text)                                       # 診断の全文は鍵の語だけ突き合わせた
             self.assertNotIn('main に入ったあとの run', text)                        # 未実行のときの言い方は、もう使わない
             self.assertNotRegex(text, r'run \d{6,}')
         self.assertIn('`ImportClash` もローカルの 2 を読みました', T23)
-        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査も実行も通りました（診断なし）', T24)
+        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました', T24)
         self.assertIn('仕様は禁じる [1172] ので見逃しです', T24)
         self.assertIn('| BrokenFinalRedeclare | `final replaceable` の壁を `redeclare` する | `Redeclaration of final component wall is not allowed.` |', T24)      # 表の見出しは 1.28.0-dev.beta.2 と版を明記している
         self.assertIn('診断・結果（1.28.0-dev.beta.2）', T24)
@@ -589,7 +589,7 @@ class StrictChecks(unittest.TestCase):
         self.assertTrue(dd.failures(shifted))
 
     def test_a_final_redeclare_that_one_version_lets_through_is_not_required_to_fail(self):
-        # CI の 1.27.2 は final replaceable の redeclare を止めず、検査も実行も通った（診断なし）。仕様は禁じるが、止めるかは版で違う。必須にしない
+        # CI の 1.27.2 は final replaceable の redeclare を止めず、検査の出力に診断が無く結果が出た（実行の警告はログに出ず不明）。仕様は禁じるが、止めるかは版で違う。必須にしない
         model = 'BrokenFinalRedeclare.Use'
         self.assertNotIn(model, NM.BROKEN)
         self.assertEqual(NM.BROKEN_VERSION_DEPENDENT[model][0], 'Redeclaration of final component')
