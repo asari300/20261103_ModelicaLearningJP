@@ -202,6 +202,39 @@ class ExperimentAnnotationAndMethod(unittest.TestCase):
             dd.say({**run, 'simulate': False})
         self.assertNotIn('boom', out.getvalue())
 
+    def test_the_build_log_is_read_before_the_folder_is_removed_and_printed_when_no_result(self):
+        # S253: CI の 1.27.2 で "Failed to build model: RangeProbe" だけが残り、原因が読めなかった。作業フォルダの *.log の末尾を、消す前に読む
+        import contextlib
+        import io
+        body = ("seq 1 100 | sed 's/^/make line /' > RangeProbe.log\necho 'cc: error: bad thing in /home/someone/x.c' >> RangeProbe.log\n"
+                "printf 'record SimulationResult\\n    resultFile = \"\",\\n    messages = \"Failed to build model: RangeProbe\\n\",\\n    timeFrontend = 0.1\\nend SimulationResult;\\n'\n")
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'RangeProbe', stop_time=1.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, body))
+        self.assertIsNone(run['result'])
+        lines = run['build_log'].splitlines()
+        self.assertLessEqual(len(lines), 41)                       # 末尾 40 行（ファイル名の見出しを足してよい）
+        self.assertIn('RangeProbe.log', run['build_log'])
+        self.assertIn('cc: error: bad thing', run['build_log'])
+        self.assertNotIn('make line 1\n', run['build_log'] + '\n')
+        self.assertNotIn('/home/', run['build_log'])                # 伏せる
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say({**run, 'simulate': True})
+        text = out.getvalue()
+        self.assertIn('LANG-DIAG|RangeProbe|--- build log ---', text)
+        self.assertIn('cc: error: bad thing', text)
+        self.assertTrue(all(l.startswith('LANG-DIAG|RangeProbe|') for l in text.splitlines()))
+
+    def test_no_build_log_when_the_result_exists_or_no_log_was_written(self):
+        body = "printf 'time,x\\n0,0\\n1,1\\n' > run_res.csv\necho hello > RangeProbe.log\n"
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'RangeProbe', stop_time=1.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, body))
+        self.assertIsNotNone(run['result'])
+        self.assertEqual(run['build_log'], '')                       # 結果が出たときは読まない
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'RangeProbe', stop_time=1.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, 'true\n'))
+        self.assertEqual(run['build_log'], '')
+
     def test_diagnostic_lines_are_printed_with_the_prefix(self):
         run = {'model': 'BrokenMissingEq', 'mods': '', 'omc': 'v1', 'check_text': 'Check of X failed with 1 error(s).', 'diag': 'Error: too few\n  second line'}
         import contextlib
@@ -245,8 +278,9 @@ def canned(counts=None, perturb=0.0, steady_error=0.0):
                 result = {'time': [0.0, 60.0], **{f'T[{i}]': [s[i - 1] + steady_error] * 2 for i in range(1, n + 1)}}
             ok = n >= 2
             return {'model': model, 'mods': mods, 'omc': 'vFake', 'check_text': '', 'diag': '', 'check': {'equations': eq, 'variables': var, 'completed': ok}, 'ok': ok, 'result': result}
-        if model in ('ArrayOps', 'RangeProbe'):
-            vals = {'ArrayOps': {'dotLoop': 7.5, 'dotSum': 7.5, 'z[3]': 1.5, 'y[5]': 2.5}, 'RangeProbe': {'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0}}[model]
+        if model in ('ArrayOps', 'RangeProbe', *dd.VERSION_DEPENDENT):
+            vals = {'ArrayOps': {'dotLoop': 7.5, 'dotSum': 7.5, 'z[3]': 1.5, 'y[5]': 2.5}, 'RangeProbe': {'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0},
+                    **dd.VERSION_DEPENDENT}[model]
             return {'model': model, 'mods': '', 'omc': 'vFake', 'check_text': '', 'diag': '', 'check': {'equations': 1, 'variables': 1, 'completed': True}, 'ok': True,
                     'result': {'time': [0.0, 1.0], **{k: [v, v] for k, v in vals.items()}}}
         eq_var = dd.BROKEN[model]
@@ -305,6 +339,46 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         message = str(caught.exception)
         for word in ('WallDirect(N=2)', 'WallDirect(N=32)', 'WallSteady(N=4)', 'WallFaceFlux(N=8)', 'ArrayOps', 'RangeProbe', '結果が出なかった'):
             self.assertIn(word, message)
+
+    def test_a_version_dependent_model_without_a_result_does_not_fail_but_says_so(self):
+        # S253: 範囲の式に直接添字を付ける形は、CI の 1.27.2 でビルドに失敗した。STRICT が要求しない別のモデルにして、結果が無くても落とさない
+        def fake(share, model, mods='', simulate=True, flags=''):
+            run = canned()(share, model, mods, simulate, flags)
+            if model in dd.VERSION_DEPENDENT:
+                run = {**run, 'result': None, 'ok': False, 'diag': '', 'build_log': 'make: *** error'}
+            return run
+
+        with mock.patch.object(dd, 'run_language_model', fake):
+            checks = dd.arrays_live_all()
+        self.assertEqual(dd.failures(checks), [])
+        names = [c.name for c in checks if 'この版では結果が出なかった' in c.name]
+        self.assertEqual(len(names), len(dd.VERSION_DEPENDENT))
+        self.assertTrue(all(any(m in n for n in names) for m in dd.VERSION_DEPENDENT))
+
+    def test_a_version_dependent_model_with_a_result_must_have_the_right_value(self):
+        def fake(share, model, mods='', simulate=True, flags=''):
+            run = canned()(share, model, mods, simulate, flags)
+            if model == 'RangeSubscriptFirst':
+                run = {**run, 'result': {'time': [0.0, 1.0], 'firstB': [1.0, 1.0]}}
+            return run
+
+        with mock.patch.object(dd, 'run_language_model', fake):
+            bad = dd.failures(dd.arrays_live_all())
+        self.assertEqual(len(bad), 1)
+        self.assertIn('firstB', bad[0].name)
+        self.assertEqual(dd.failures(self.run_all()), [])           # 結果が正しければ通る
+
+    def test_the_rewritten_range_probe_still_fails_without_a_result(self):
+        def fake(share, model, mods='', simulate=True, flags=''):
+            run = canned()(share, model, mods, simulate, flags)
+            if model == 'RangeProbe':
+                run = {**run, 'result': None, 'ok': False, 'diag': 'x'}
+            return run
+
+        with mock.patch.object(dd, 'run_language_model', fake):
+            bad = [c.name for c in dd.failures(dd.arrays_live_all())]
+        self.assertEqual(len(bad), 1)
+        self.assertIn('RangeProbe は結果が出なかった', bad[0])
 
     def test_a_wrong_equation_count_fails(self):
         checks = self.run_all(counts={('WallFaceFlux', 'N=4'): (8, 9)})

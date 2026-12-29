@@ -114,4 +114,4 @@ python3 src/Modelica/language-experiments/arrays/refresh_language_arrays.py
 - [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-26。3.2 の演算子の優先順位の表（範囲演算子が加減算より低い）を読んだ）。
 - [1157] [Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections](https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html)（確認日 2026-12-26。11.2.2 の for 文（範囲に parameter の制限が無いこと）の節を読んだ）。
 - 厳密解（フーリエ級数と、セル中心の式の固有値）は、このページの導出と実験で、出典に結び付けていない。
-- 【未確認】`algorithm` の式の数え方を定める仕様の節（11 章の先頭の節）。OpenModelica の手引きの診断の節。1.27.2 での実行結果と診断の文面。
+- 【未確認】`algorithm` の式の数え方を定める仕様の節（11 章の先頭の節）。OpenModelica の手引きの診断の節。1.27.2 での実行結果と診断の文面。1.27.2 の CI（run 51850642662）では、範囲の式に直接添字を付ける RangeProbe の元の形はビルドに失敗した（原因の式は未確認）。今の RangeProbe は配列の変数に入れてから読む形。
