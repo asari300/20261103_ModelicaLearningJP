@@ -53,7 +53,7 @@ PROV = json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_uses_msl_410_only_and_has_an_experiment(self):
         files = sorted(MO.glob('*.mo'))
-        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenExtraEq', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'RangeProbe', 'WallDirect', 'WallFaceFlux', 'WallSteady'])
+        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenExtraEq', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'RangeProbe', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'WallDirect', 'WallFaceFlux', 'WallSteady'])
         for p in files:
             text = p.read_text(encoding='utf-8')
             self.assertIn('uses(Modelica(version = "4.1.0"))', text, p.name)
@@ -92,7 +92,7 @@ class CountsOfEquations(unittest.TestCase):
             self.assertEqual(got[('WallFaceFlux', n)], (2 * n + 1, 2 * n + 1))
         self.assertEqual(got[('WallSteady', 8)], (8, 8))
         self.assertEqual(got[('ArrayOps', 5)], (12, 12))          # z 5 + dotSum 1 + y 5 + dotLoop 1。N = 5 のとき 2N + 2
-        self.assertEqual(got[('RangeProbe', 5)], (5, 5))
+        self.assertEqual(got[('RangeProbe', 5)], (14, 14))         # nFill 1 + a 4 + b 5 + nA・lastA・nB・firstB 4（S253。元の形は 5 だった）
         for r in rows('counts.csv'):
             self.assertEqual((int(r['equations']), int(r['variables'])), (int(r['predicted_equations']), int(r['predicted_variables'])), r)
 

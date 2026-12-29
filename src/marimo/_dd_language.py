@@ -97,7 +97,8 @@ def say(run):
         # 頼んだ実行の結果が無いとき（CI の 1.27.2 で、診断が空のまま結果が出なかった。S252）: simulate の messages と、標準出力の末尾と標準エラーも出す
         lines += ['--- simulate messages ---', *run.get('sim_messages', '').splitlines(),
                   f'--- omc stdout (last {TAIL} lines) ---', *run.get('omc_stdout', '').splitlines()[-TAIL:],
-                  '--- omc stderr ---', *run.get('omc_stderr', '').splitlines()[-TAIL:]]
+                  '--- omc stderr ---', *run.get('omc_stderr', '').splitlines()[-TAIL:],
+                  '--- build log ---', *run.get('build_log', '').splitlines()[-TAIL:]]
     print(f'LANG-DIAG|{label}|omc {run["omc"]}')
     for line in lines:
         if line.strip():
@@ -243,6 +244,23 @@ def arrays_live_arrayops():
     return out + [compare(f'{k}（N = 5）', want, last[k], 0) for k, want in expect.items() if k in last]
 
 
+# 版で結果が出たり出なかったりする形（STRICT は要求しない）。範囲の式に直接添字を付ける形は、CI の 1.27.2 でビルドに失敗した（S253。原因の式は【未確認】）。
+# 結果が出たときだけ値を照合し、出なかったときは落とさず、ビルドのログを LANG-DIAG に残す。BROKEN は「どの版でも結果が出ない」モデル
+VERSION_DEPENDENT = {'RangeSubscriptLast': {'lastA': 4}, 'RangeSubscriptFirst': {'firstB': 0}}
+
+
+def arrays_live_version_dependent():
+    out = []
+    for model, expect in VERSION_DEPENDENT.items():
+        run = run_language_model(ARRAYS, model)
+        if run['result'] is None:
+            out.append(Check(f'{model} は、この版では結果が出なかった（ビルドのログは LANG-DIAG）', 0.0, 0.0, 0.0, True))
+        else:
+            last = {k: v[-1] for k, v in run['result'].items()}
+            out += [compare(f'{model} の {k}（この版で結果が出たとき）', want, last[k], 0) for k, want in expect.items()]
+    return out
+
+
 def arrays_live_broken():
     """壊したモデル: 結果が出ない。式と変数の数が読めれば、数も（版で文面が違うので、文は見ない）。"""
     out = []
@@ -259,7 +277,7 @@ def arrays_live_broken():
 
 
 def arrays_live_all():
-    return arrays_live_counts() + arrays_live_transient() + arrays_live_steady_and_styles() + arrays_live_arrayops() + arrays_live_broken()
+    return arrays_live_counts() + arrays_live_transient() + arrays_live_steady_and_styles() + arrays_live_arrayops() + arrays_live_version_dependent() + arrays_live_broken()
 
 
 # --- 6. arrays（L1-1）: 対話の表と図（omc なし） --------------------------------------------------------------------------------

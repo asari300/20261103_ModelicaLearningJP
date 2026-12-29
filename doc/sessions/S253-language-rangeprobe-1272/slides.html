@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S253 RangeProbe が CI の omc 1.27.2 でビルドに失敗した件 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S253 RangeProbe の CI の修正">
+
+<section class="slide" id="S01">
+  <span class="tag">S253 · 2026-12-29 · 修正</span>
+  <h1>RangeProbe だけが 1.27.2 でビルドに失敗した</h1>
+  <p class="lead">66 件のうち 65 件が通った。残る 1 件の原因を、次の run のログで読めるようにする</p>
+  <div class="big">要求するモデルは<b>普通の形</b>、版で分かれる形は<b>別のモデル</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>CI のログから分かったこと</h1>
+  <ul>
+    <li><code>checkModel</code> は通った（5 本の式と 5 個の変数）</li>
+    <li><code>simulate</code> の messages は <code>Failed to build model: RangeProbe</code>、<code>timeCompile</code> は 0.28</li>
+    <li>標準出力・標準エラー・<code>getErrorString</code> に理由は無く、ビルドのログも残っていなかった</li>
+    <li>疑いは範囲の式に直接添字を付ける形。原因の式は【未確認】</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>直したこと</h1>
+  <table>
+    <tr><th>項目</th><th>前</th><th>後</th></tr>
+    <tr><td>RangeProbe</td><td>範囲の式に直接添字（式 5・変数 5）</td><td>配列の変数に入れてから読む（式 14・変数 14）。値は同じ</td></tr>
+    <tr><td>元の形</td><td>RangeProbe の中</td><td>RangeSubscriptLast・First の 2 モデル。結果が出たときだけ値を照合</td></tr>
+    <tr><td>ビルドのログ</td><td>残らない</td><td>結果が無いとき *.log の末尾 40 行を LANG-DIAG に出す</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現手順</span>
+  <h1>手元の結果（1.28.0-dev.beta.2）</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_marimo_dd_language tests.test_language_arrays</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">72</span><span class="l">STRICT の照合の件数（70 + 2）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">不一致</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">足した試験（先に落ちた）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次の run で見ること</h1>
+  <ul>
+    <li>RangeProbe が通れば、書き直した形は 1.27.2 でも通った（それまで【未確認】）</li>
+    <li>RangeSubscriptLast・First のどちらが「この版では結果が出なかった」かで、原因の式が分かる</li>
+    <li>落ちたら <code>LANG-DIAG|RangeProbe|--- build log ---</code> を読む</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

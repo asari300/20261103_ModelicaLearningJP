@@ -128,12 +128,25 @@ def _read(tmp, name):
     return p.read_text(encoding='utf-8', errors='replace') if p.is_file() else ''
 
 
+BUILD_LOG_TAIL = 40      # 結果が出なかったときに残す、作業フォルダの *.log それぞれの末尾の行数
+
+
+def _build_logs(tmp):
+    """作業フォルダの *.log（omc の make・コンパイラの出力）の末尾。フォルダを消す前に読む。無ければ空文字（S253）。"""
+    parts = []
+    for p in sorted(Path(tmp).glob('*.log')):
+        lines = p.read_text(encoding='utf-8', errors='replace').splitlines()[-BUILD_LOG_TAIL:]
+        parts.append('\n'.join([f'[{p.name}]', *lines]))
+    return '\n'.join(parts)
+
+
 def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', omc=None, keep=False):
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
     result ({'time': ..., col: ...} or None; decided by the run_res.csv that omc wrote, not by the fields of the record), simulate (was it asked for),
-    sim_options, sim_messages (read from the record that omc printed), omc_stdout, omc_stderr (scrubbed, whole), method.
+    sim_options, sim_messages (read from the record that omc printed), omc_stdout, omc_stderr (scrubbed, whole), method,
+    build_log (the tail of every *.log that omc left in the work folder, scrubbed; only when a requested result is missing, else '').
     `mods` makes a derived class (`model W = Model(N=8);`), which is how the page changes N.  `method` is passed unless it is None (None only for the one probe of the default of the version);
     `stop_time`, `tolerance`, `intervals` are given by the caller, who takes them from the experiment annotation of the model.
     """
@@ -159,11 +172,12 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         check = parse_check(check_text)
         ok = check['completed'] and check['balanced'] is not False and (result is not None or not simulate)
         extra = ((tmp, '<TMP>'),)
+        build_log = _build_logs(tmp) if simulate and result is None else ''
         out = {'model': model, 'mods': mods, 'omc': omc_version(omc), 'method': method,
                'check_text': scrub(check_text, extra).strip(), 'check': check, 'diag': scrub(diag, extra),
                'ok': ok, 'result': result, 'simulate': simulate, 'sim_options': scrub(record['simulationOptions'], extra),
                'sim_messages': scrub(record['messages'], extra), 'omc_stdout': scrub(done.stdout, extra).strip(), 'omc_stderr': scrub(done.stderr, extra).strip(),
-               'returncode': done.returncode}
+               'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode}
         return out
     finally:
         if not keep:
