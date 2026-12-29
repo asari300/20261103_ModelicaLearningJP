@@ -765,3 +765,172 @@ def names_room_chart():
               {'name': 'roomB (Insulated, 10 K)', 'x': ts, 'y': [NM.room_exact(t, 10.0, NM.G, NM.K_INSULATED) for t in ts], 'color': GREEN}]
     return chart(series, title='Room temperature', desc='Room temperature of three rooms: two read different inner sites, one has an insulated wall.',
                  x_label='time (s)', y_label='temperature (K)', y_min=0, y_max=22)
+
+# --- events（S260。language L1-3・L2-7） ---
+
+import language_events as EV  # noqa: E402
+
+EV_SHARE = 'events'
+EV_STATS = '-lv=LOG_STATS'       # 事象の数・刻み数。値は照合せず、LANG-DIAG の行に出す（版・ソルバーで変わる）
+# 許容。Tolerance（1e-10）の 1000 倍（1e-7）では足りない量がある。事象の時刻は根の探索（二分法）で決まり、手元の測定では 1 回の入切あたり 1e-6 s 程度ずれた。
+# 室温の傾きは最大 2.5e-3 K/s なので、温度のずれは 3e-8 K 程度（測定: 最大 3.2e-8）。許容は余裕をとり、温度 1e-6 K、積算時間（onTime）は 1 回あたり 1.4 ms、E（500 W の積算）は 5 J。
+# 入切を 1 回取り違えると、積算時間は出力の刻み（100 s）の単位で、温度は 1e-2 K 以上ずれるので、この許容で見落とさない。
+EV_TOL_T = 1e-6
+EV_TOL_TIME = 1e-2
+EV_TOL_ENERGY = EV.Q * EV_TOL_TIME
+
+
+def events_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    for r in read_rows(EV_SHARE, 'switching.csv'):
+        lo, hi = float(r['Tlow']), float(r['Thigh'])
+        tag = f"{r['model']} {lo:g}〜{hi:g}"
+        out.append(compare(f'{tag} の入切の数', float(EV.count_switches(lo, hi)[0]), float(r['switchings_exact']), 0))
+        out.append(compare(f'{tag} の入の数', float(EV.count_switches(lo, hi)[1]), float(r['switch_ons_exact']), 0))
+        out.append(compare(f'{tag} の積算時間（最後）', EV.on_time(EV.STOP, lo, hi), float(r['onTime_end']), EV_TOL_TIME))
+        out.append(at_most(f'{tag} の室温の最大誤差（全部の行）', float(r['max_T_error_all_rows']), EV_TOL_T))
+        out.append(at_most(f'{tag} の積算時間の最大誤差（全部の行）', float(r['max_onTime_error_all_rows']), EV_TOL_TIME))
+    for r in read_rows(EV_SHARE, 'smooth.csv'):
+        tag = r['model'] + (f"({r['mods']})" if r['mods'] else '')
+        out.append(at_most(f'{tag} の室温の最大誤差（全部の行）', float(r['max_T_error_all_rows']), EV_TOL_T))
+        if r['equilibrium']:
+            out.append(compare(f'{tag} の最後の室温と平衡', float(r['equilibrium']), float(r['T_end']), EV_TOL_T))
+    c = {r['name']: r for r in read_rows(EV_SHARE, 'counters.csv')}
+    out += [compare('ThermoCount の nOn', 3.0, float(c['ThermoCount nOn_last']['omc']), 0), compare('ThermoCount の nSwitch', 7.0, float(c['ThermoCount nSwitch_last']['omc']), 0),
+            compare('ThermoReinit の nReset', 2.0, float(c['ThermoReinit nReset_last']['omc']), 0),
+            compare('ThermoReinit の E（最後）', EV.energy_meter()[1], float(c['ThermoReinit E_last']['omc']), EV_TOL_ENERGY),
+            at_most('ThermoReinit の E は上限を超えない（全部の行）', float(c['ThermoReinit E_max_all_rows']['omc']) - EV.E_LIMIT, EV_TOL_ENERGY),
+            compare('ThermoNoInit の最高温度（入らないまま）', 0.0, float(c['ThermoNoInit T_max']['omc']), 0)]
+    return out
+
+
+def _events_say(run):
+    """統計を LANG-DIAG の行に出す（照合しない。読めなければ何も出さない）。"""
+    st = EV.parse_stats(run.get('sim_messages', ''))
+    if st['state_events'] is not None:
+        print(f'LANG-DIAG|{label_of(run)}|stats: {st["state_events"]} state events, {st["time_events"]} time events, {st["steps"]} steps, {st["error_test_failures"]} error test failures')
+
+
+def _ev_run(model, mods='', simulate=True):
+    run = run_language_model(EV_SHARE, model, mods=mods, simulate=simulate, flags=EV_STATS if simulate else '')
+    if simulate:
+        _events_say(run)
+    return run
+
+
+def _thermo_checks(run, out, lo=EV.TLOW, hi=EV.THIGH):
+    """室温 T と積算時間 onTime（どちらも状態）を、厳密な折れ線の解と比べる。"""
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T', 'onTime'], out):
+        return None
+    tag = label_of(run)
+    out.append(at_most(f'{tag} の室温の最大誤差（全部の行。事象の時刻の許容）', max(abs(v - EV.temperature(t, lo, hi)) for t, v in zip(res['time'], res['T'])), EV_TOL_T))
+    out.append(compare(f'{tag} の積算時間（最後）', EV.on_time(EV.STOP, lo, hi), res['onTime'][-1], EV_TOL_TIME))
+    return res
+
+
+def events_live_thermo():
+    out = []
+    when = _ev_run('ThermoWhen')
+    out += [compare('ThermoWhen の式の数', 3.0, float(when['check']['equations'] if when['check']['equations'] is not None else -1), 0),
+            compare('ThermoWhen の変数の数', 3.0, float(when['check']['variables'] if when['check']['variables'] is not None else -1), 0)]
+    rw = _thermo_checks(when, out)
+    heater = last_values(when, ['heater'], out, optional=True)       # Boolean。1.27.2 の csv に出るか分からない
+    if 'heater' in heater:
+        out.append(compare('ThermoWhen の最後の heater（切）', 0.0, heater['heater'], 0))
+    rif = _thermo_checks(_ev_run('ThermoIfPre'), out)
+    if rw is not None and rif is not None:
+        out.append(at_most('when と if・pre の書き方の最後の室温の差', abs(rw['T'][-1] - rif['T'][-1]), EV_TOL_T))
+    _thermo_checks(_ev_run('ThermoStartOn'), out)
+    _thermo_checks(_ev_run('ThermoWhen', 'Tlow=4,Thigh=5'), out, 4.0, 5.0)
+    return out
+
+
+def events_live_counters():
+    out = []
+    run = _ev_run('ThermoCount')
+    _thermo_checks(run, out)
+    got = last_values(run, ['nOn', 'nSwitch'], out, optional=True)
+    out += [compare(f'ThermoCount の {k}', want, got[k], 0) for k, want in (('nOn', 3.0), ('nSwitch', 7.0)) if k in got]
+    run = _ev_run('ThermoReinit')
+    res = result_of(run, out)
+    if res is not None and need_columns(run, ['E', 'T'], out):
+        n, e_end = EV.energy_meter()
+        out.append(compare('ThermoReinit の E（最後）', e_end, res['E'][-1], EV_TOL_ENERGY))
+        out.append(at_most('ThermoReinit の E は上限を超えない（全部の行）', max(res['E']) - EV.E_LIMIT, EV_TOL_ENERGY))
+        got = last_values(run, ['nReset'], out, optional=True)
+        if 'nReset' in got:
+            out.append(compare('ThermoReinit の nReset', float(n), got['nReset'], 0))
+    return out
+
+
+RAMP_MODELS = ('RampIf', 'RampMinMax', 'RampNoEvent', 'RampSmooth0')
+STEP_MODELS = ('StepTimeIf', 'StepTimeNoEvent', 'StepTimeSmooth')
+
+
+def events_live_smooth():
+    out = []
+    for m in RAMP_MODELS:
+        run = _ev_run(m)
+        if m == 'RampIf':
+            out += [compare('RampIf の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is not None and need_columns(run, ['time', 'T'], out):
+            out.append(at_most(f'{m} の室温の最大誤差（全部の行）', max(abs(v - EV.ramp_exact(t)) for t, v in zip(res['time'], res['T'])), EV_TOL_T))
+            out.append(compare(f'{m} の最後の室温と平衡', EV.ramp_equilibrium(), res['T'][-1], EV_TOL_T))
+    run = _ev_run('RampSmoothStep')
+    res = result_of(run, out)
+    if res is not None and need_columns(run, ['time', 'T'], out):
+        out.append(at_most('RampSmoothStep の室温の最大誤差（全部の行。RK4 の参照）', max(abs(v - x) for v, x in zip(res['T'], EV.smoothstep_series(res['time']))), EV_TOL_T))
+        out.append(compare('RampSmoothStep の最後の室温と平衡', EV.smoothstep_equilibrium(), res['T'][-1], EV_TOL_T))
+    for m in STEP_MODELS:
+        run = _ev_run(m)
+        res = result_of(run, out)
+        if res is not None and need_columns(run, ['time', 'T'], out):
+            fn = EV.smooth_time_exact if m == 'StepTimeSmooth' else EV.step_time_exact
+            out.append(at_most(f'{m} の室温の最大誤差（全部の行）', max(abs(v - fn(t)) for t, v in zip(res['time'], res['T'])), EV_TOL_T))
+    return out
+
+
+EV_BROKEN = ('BrokenTwoWhens', 'BrokenDerInWhen', 'BrokenNoEventWhen')
+
+
+def events_live_broken():
+    """壊したモデル: 結果が出ない（文面は版で違うので見ない）。式と変数の数が読めれば、BrokenTwoWhens の数だけ。"""
+    out = []
+    for m in EV_BROKEN:
+        run = _ev_run(m, simulate=True)
+        out.append(Check(f'{m} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok']))
+        if m == 'BrokenTwoWhens' and run['check']['equations'] is not None:
+            out += [compare('BrokenTwoWhens の式の数', 3.0, float(run['check']['equations']), 0), compare('BrokenTwoWhens の変数の数', 2.0, float(run['check']['variables']), 0)]
+    return out
+
+
+def events_live_all():
+    """STRICT の照合: 必須で読む列は状態（T・onTime・E）だけ。入切の変数・カウンター・事象の数は、列が在れば値を見る・統計は LANG-DIAG に出すだけ。"""
+    return (guarded('events の入切', events_live_thermo) + guarded('events のカウンターと reinit', events_live_counters)
+            + guarded('events の滑らかな置き換え', events_live_smooth) + guarded('events の壊した例', events_live_broken))
+
+
+def events_live_version_dependent():
+    """版で変わりうる形: when の条件が最初から真（ThermoNoInit）、事象の反復が尽きる（BrokenLoop）。結果が出たときだけ値を見る（STRICT は要求しない）。"""
+    out = []
+    run = _ev_run('ThermoNoInit')
+    res = run['result']
+    if res is None:
+        out.append(Check('ThermoNoInit は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+    elif need_columns(run, ['T'], out):
+        out.append(Check(f'ThermoNoInit の最高温度は {max(res["T"]):.3g}（0 なら、入らないまま。値は見ない）', 0.0, max(res['T']), 0.0, True))
+    run = _ev_run('BrokenLoop')
+    res = run['result']
+    if res is None:
+        out.append(Check('BrokenLoop は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+    elif need_columns(run, ['time'], out):
+        out.append(Check(f'BrokenLoop は途中で止まる（最後の時刻 {res["time"][-1]:.4g}。StopTime より前なら ok。結果が出たときだけ）', EV.STOP, res['time'][-1], 0.0, res['time'][-1] < EV.STOP))
+    return out
+
+
+def events_band_rows():
+    """対話の表: 帯 (Tlow, Thigh) ごとの (入切の数, 周期, デューティ, 20000 s までの積算時間)。omc なし。"""
+    return [(lo, hi, EV.count_switches(lo, hi)[0], EV.period(lo, hi), EV.duty(lo, hi), EV.on_time(EV.STOP, lo, hi)) for lo, hi in ((3.0, 6.0), (4.0, 5.0), (4.4, 4.6), (4.45, 4.55))]
