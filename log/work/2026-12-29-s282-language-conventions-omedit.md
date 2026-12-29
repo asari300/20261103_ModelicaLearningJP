@@ -47,6 +47,7 @@
 - セッション記録の `--check`: 親が行う。
 - ステージした差分の漏洩検査: コミット前に実施（結果は下）。
 - CI の run ID: 【親が記入】
+- 親の確認（2026-12-30、統合の前）: L3-5 の冒頭から「版と互換」の節の頭まで、共有の試験 `tests/test_marimo_dd_language.py` の差分の全部、`references.md` の差分を読んだ。**MSL の手元の写し（4.1.0+maint.om）を親が別の数え方（`find`）で数え直した**: `package.order` 388・`package.mo` 388、`package.mo` を持つフォルダの名前の数は Interfaces 22・Utilities 21・Examples 20・UsersGuide 18・Components 16・Sensors 14・Sources 13・Icons 10・BaseClasses 6・Types 6（ページの 10 個の数と全部同じ。`package.mo` の無い同名のフォルダ（絵の置き場など）を入れると 23・27・28・28 になるので、「パッケージのフォルダ」という数え方の断りが要る。記録 `msl_counts.csv` はそう書いている）、`UsersGuide` を載せる `package.order` は 21 個で 21 個とも先頭。`Conventions.mo` の 884・885・887・893・898・899 行はページの言うとおりの文。共有の試験の変更は、omc を呼ばないノート 1 本を名前で外し、代わりに「omc を呼ばない」ことを見る検査を足したもの（ほかの 8 本の検査はそのまま）。台帳は main の 743 件がそのまま（欠け 0・変更 0・順はそのまま）で、新しい 5 件（[1282]〜[1286]）。字数は 3889・2660。親が回した試験: `test_language_tools`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_references_status`・`test_deep_dive_shape`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`・`test_curriculum_gaps` は 141 件 OK。core の全体はワーカーが main 4b58cc9d の取り込みのあとに回して PASS 3723・FAIL 0・SKIP 0。L3-5 の後半（変換スクリプト、この教材のライブラリの 14 の約束）、L3-7 の全部、演習、関数 131・クラス 2033 の数、試験 20 件の中身は読んでいない。**統合は、main の赤（S280 のノートの 1.27.2 での 2 件）を S284 が直したあとにした**（赤の上に重ねない）。ワーカーの逸脱（標準入力の Python 2 回。1 回は中身が空、1 回は入力待ちで止まり自分で止めた）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 残したこと
 
