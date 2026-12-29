@@ -65,7 +65,7 @@ record を返す関数は `half := Layer(k = lay.k, ..., d = lay.d / 2)` と生�
 | FnHoldExt | `external "C"` の erf、`derivative` なし | 手元は出ない。1.27.2 は出たが誤り | -（1.27.2 は 112 W） |
 | FnHoldExtDer | 同じ erf + `derivative` | 出た | 3.6e-14 W |
 
-Modelica で書いた 3 つの関数は `derivative` がなくても omc が微分しました。`external` の関数は、手元の omc ではないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `... is non-existent.` と出て、`Pantelides failed` で終わります。CI の 1.27.2 は止めず、`Q` が厳密解から最大 112 W ずれた結果を黙って出しました（厳密解の最大は約 63 W）。止まらない版は誤った値を出すので、微分される外部の関数には `derivative` を付けます。仕様は、Modelica で書いた関数には `derivative` より `smoothOrder` を勧めます [1200]。この実験は `smoothOrder` を書いていません。
+Modelica で書いた 3 つの関数は `derivative` がなくても omc が微分しました。`external` の関数は、手元の omc ではないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `... is non-existent.` と出て、`Pantelides failed` で終わります。CI の 1.27.2 は止めず、`Q` が厳密解から最大 112 W ずれた結果を黙って出しました（厳密解の最大は約 63 W）。止まらない版は誤った値を出すので、微分される外部の関数には `derivative` を付けます。仕様は Modelica で書いた関数には `derivative` より `smoothOrder` を勧めます [1200]。この実験は `smoothOrder` を書いていません。
 
 `annotation` は `algorithm` 節のあとに置きます。`Inline = true` は、本体を呼び出し側に展開する提案です [1200]。`FnInline` は `FnDefaults` と同じ値で、最大差は 0 でした。
 
