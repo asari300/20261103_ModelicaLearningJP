@@ -91,7 +91,7 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の CI では、このページのモデルはまだ動かしていない（L1-2 の EnumProbe で止まった）。
 - [1154] [Modelica Language Specification 3.6 の第 10 章 Arrays](https://specification.modelica.org/maint/3.6/arrays.html)（確認日 2026-12-29。10.1 の配列の宣言（`:` の大きさの決まり方）、10.5 の添字と `:`、10.5.2 の `end` を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.4 の if 方程式（parameter でない条件では各枝の式の数が同じ）を読んだ）。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.4.5 の条件付き部品の宣言を読んだ。章の他の節は読んでいない）。
