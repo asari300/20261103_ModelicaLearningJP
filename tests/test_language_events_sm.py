@@ -4,7 +4,7 @@
   MSL の名前を引くのは、07 章の見張りが名前で許す 3 ファイルだけ（tests/test_ch07_msl_usage.py の MSL_BY_DESIGN）
 - 17 章の状態機械の入切は時計の刻みに載る。その厳密な解（language_events.clocked_*）の性質と、記録（data/language-events/sm_*、手元の omc 1.28.0-dev.beta.2）との一致
 - ページ l3-1-state-machines.md の数字と主張を 1 つずつ。診断は鍵の語だけ
-- ノートの STRICT の照合（_dd_language.sm_live_all）を、omc なしで（代役の結果で）動かす。必須なのは SmWhen の状態だけ（1.27.2 で動いた run が無い形は落とさない）
+- ノートの STRICT の照合（_dd_language.sm_live_all）を、omc なしで（代役の結果で）動かす。必須なのは SmWhen・SmStateGraph・SmSpec（dt = 1 と 10）の式と変数の数・室温・暖房の時間・切り替えの回数（S279。1.27.2 の run 52516679096 で動いた）。壊した 5 本は落とさない
 omc を動かすのは src/Modelica/language-experiments/events/sm/refresh_language_sm.py と、ノート src/marimo/dd_language_events.py だけ。
 """
 import csv
@@ -237,16 +237,21 @@ class PageClaims(unittest.TestCase):
             self.assertEqual(f'{t:.2f}', text)
 
     def test_the_claims_about_the_broken_models(self):
-        self.assertIn('警告を 1 件出すだけ', TEXT)
+        self.assertIn('手元は 1 件、1.27.2 は同じ文が 3 件', TEXT)
         self.assertIn('診断は空で、どのステップも活性にならず', TEXT)
-        self.assertIn('暖房の時間は 20000 s まで進むのに、室温は 0 度のままでした', TEXT)
+        self.assertIn('手元は暖房の時間が 20000 s まで進むのに室温は 0 度のまま', TEXT)
+        self.assertIn('1.27.2 は結果が 3 行で終わり', TEXT)
         self.assertIn('C のコンパイルで止まって結果が出ません', TEXT)
         self.assertIn('原因は調べていません', TEXT)
 
     def test_what_the_page_does_not_claim_about_1_272(self):
-        self.assertIn('1.27.2 では未実行', TEXT)
-        self.assertNotRegex(TEXT, r'1\.27\.2 で実行した')
+        self.assertNotIn('1.27.2 では未実行', TEXT)
+        self.assertNotIn('次の run', TEXT)
         self.assertIn('遅延遷移（`immediate = false`）', TEXT.split('## 出典')[1])
+        # 1.27.2 の値は run のログにあるものだけ。NoClock が手元と違うこと・原因は未確認であることを、出典の節に書く
+        src = TEXT.split('## 出典')[1]
+        self.assertIn('run 52516679096', src)
+        self.assertRegex(src, r'【未確認】.*`BrokenSmNoClock` が 3 行で終わった理由')
 
     def test_the_spec_facts_are_in_the_text_of_chapter_17_as_the_page_says(self):
         for needle in ('クロックつき', '優先度は違わなければならず', '暗黙の `previous`', '`initialState` で初期の状態を 1 つ'):
@@ -270,23 +275,101 @@ def check_dict(eq, var, ok=True):
 GRID = [100.0 * i for i in range(201)]
 
 
-def fake_factory(perturb=0.0, with_mode=True, only=None, boom=None):
+def fake_factory(perturb=0.0, with_mode=True, only=None, boom=None, wrong=None, eq=None, no_col=None, extra_switch=False):
+    """wrong: perturb を足す SmWhen 以外のモデルのラベル（'SmStateGraph' など）。eq: 式の数を替えるラベル。no_col: 状態の列を落とすラベル。extra_switch: SmStateGraph の列に 1 回多く切り替える"""
     def fake(share, model, mods='', simulate=True, flags=''):
         base = {'model': model, 'mods': mods, 'omc': 'vFake', 'check_text': '', 'diag': '', 'simulate': simulate, 'sim_messages': 'x', 'build_log': ''}
         if boom == model:
             raise RuntimeError('boom')
         if model == 'SmWhen':
-            res = {'time': GRID, 'T': [E.temperature(t) + perturb for t in GRID], 'onTime': [E.on_time(t) for t in GRID]}
+            res = {'time': GRID, 'T': [E.temperature(t) + (perturb if wrong in (None, 'SmWhen') else 0.0) for t in GRID], 'onTime': [E.on_time(t) for t in GRID]}
             if with_mode:
                 res['mode'] = [1.0] * len(GRID)
             return {**base, 'check': check_dict(3, 3), 'ok': True, 'result': res}
         if model.startswith('BrokenSm') and model != 'BrokenSmNoInitial':
             return {**base, 'check': check_dict(None, None, ok=False), 'ok': False, 'result': None}
         dt = None if model != 'SmSpec' else (10.0 if mods == 'dt=10' else 1.0)
+        label = model + (f'({mods})' if mods else '')
         fn = E.temperature if dt is None else (lambda t: E.clocked_temperature(t, dt))
-        res = {'time': GRID, 'T': [fn(t) for t in GRID], 'onTime': [0.0] * len(GRID)}
-        return {**base, 'check': check_dict(57, 57), 'ok': True, 'result': res}
+        if model == 'BrokenSmNoInitial':
+            res = {'time': GRID, 'T': [fn(t) for t in GRID], 'onTime': [0.0] * len(GRID)}
+            return {**base, 'check': check_dict(57, 57), 'ok': True, 'result': res}
+        segs = E.segments() if dt is None else E.clocked_segments(dt)
+        on = E.on_time if dt is None else (lambda t: E.clocked_on_time(t, dt))
+        col = 'heating.active' if model == 'SmStateGraph' else 'h'
+        state = switching_column(segs, GRID)
+        if extra_switch and model == 'SmStateGraph':
+            state[3] = 1.0 - state[3]
+        add = perturb if wrong == label else 0.0
+        res = {'time': GRID, 'T': [fn(t) + add for t in GRID], 'onTime': [on(t) + add for t in GRID]}
+        if no_col != label:
+            res[col] = state
+        n = 57 if model == 'SmStateGraph' else 35
+        n = n + 1 if eq == label else n
+        return {**base, 'check': check_dict(n, n), 'ok': True, 'result': res}
     return fake
+
+
+CI_COPY = ROOT / 'data/language-ci-1272/diag_run52516679096.csv'
+
+
+def ci_lines(model):
+    with CI_COPY.open(newline='', encoding='utf-8') as f:
+        return [r['text'] for r in csv.DictReader(f) if r['model'] == model]
+
+
+class Ci1272(unittest.TestCase):
+    """S279: run 52516679096（main 6b4dac1、omc 1.27.2）のログの写し。ページの 1.27.2 の値と、STRICT の許容が、この値に余裕を持つこと。"""
+
+    def test_the_copy_has_the_11_models_and_no_paths(self):
+        with CI_COPY.open(newline='', encoding='utf-8') as f:
+            rows_ = list(csv.DictReader(f))
+        self.assertEqual({r['model'] for r in rows_}, {'FnHoldExt', 'FnRecordCopy', 'SmWhen', 'SmStateGraph', 'SmSpec', 'SmSpec(dt=10)', *BROKEN})
+        for r in rows_:
+            self.assertNotRegex(r['text'], r'/home/|/runner|runner@|@|/var/lib/jenkins')
+            self.assertLessEqual(len(r['text']), 324)
+        for m in ({r['model'] for r in rows_} - {'FnHoldExt', 'FnRecordCopy'}):
+            self.assertEqual(ci_lines(m)[0], 'omc OpenModelica 1.27.2')
+
+    def test_the_required_values_are_inside_the_strict_tolerances_with_room(self):
+        want = {'SmStateGraph': (57, 2.14e-08, 10380.6, 'continuous'), 'SmSpec': (35, 9.81e-09, 10383.0, 'clock 1'), 'SmSpec(dt=10)': (35, 1.33e-07, 10410.0, 'clock 10')}
+        for model, (n, err, on, ref) in want.items():
+            line = next(x for x in ci_lines(model) if x.startswith('equations:'))
+            m = re.fullmatch(r'equations: (\d+), variables: (\d+), rows: (\d+), max \|T - exact\|: ([\d.e+-]+), onTime last: ([\d.e+-]+), (\d+) switchings, max switch time error ([\d.e+-]+)', line)
+            self.assertTrue(m, line)
+            self.assertEqual((int(m.group(1)), int(m.group(2)), int(m.group(6))), (n, n, 7))
+            self.assertEqual(float(m.group(4)), err)
+            self.assertLess(float(m.group(4)) * 5, dd.EV_TOL_T, model)           # 許容は測った最大の 5 倍より大きい
+            exact_on = E.on_time(E.STOP) if ref == 'continuous' else E.clocked_on_time(E.STOP, float(ref.split()[1]))
+            self.assertEqual(f'{exact_on:.6g}', f'{float(m.group(5)):.6g}', model)      # ログは 6 桁に丸めて出す。厳密な値を同じ桁に丸めると合う
+        sw = ci_lines('SmWhen')
+        self.assertIn('stats: 7 state events, 0 time events, 609 steps, 9 error test failures', sw)
+        self.assertIn('switchings: 7', sw)
+        self.assertIn('Class SmWhen has 3 equation(s) and 3 variable(s).', sw)
+
+    def test_the_values_of_the_page_are_those_of_the_log(self):
+        src = TEXT.split('## 出典')[1]
+        for needle in ('2.14e-8', '10380.6 s', '1.28e-5 s', '9.81e-9', '10383 s', '1.33e-7', '10410 s', '60005 行', '6005 行', '232 行'):
+            self.assertIn(needle, src, needle)
+        self.assertIn('equations: 56, rows: 232, T max: 6.000000000000294, onTime last: 10380.55238870835, warnings: 3', ci_lines('BrokenSmNoRoot'))
+        self.assertEqual(sum(x.endswith('automatically generated.') and 'Warning:' in x for x in ci_lines('BrokenSmNoRoot')), 3)
+        self.assertIn('equations: 57, rows: 202, T max: 0.0, onTime last: 0.0, warnings: 0', ci_lines('BrokenSmNoInitial'))
+        self.assertIn('equations: 37, rows: 60005, T max: 6.000836994716669, onTime last: 10383.00000000005, warnings: 0', ci_lines('BrokenSmSamePriority'))
+        self.assertIn('Class BrokenSmNoInitialState has 6 equation(s) and 6 variable(s).', ci_lines('BrokenSmNoInitialState'))
+        self.assertTrue(any("use of undeclared identifier 'BrokenSmNoInitialState_Heating'" in x for x in ci_lines('BrokenSmNoInitialState')))
+        self.assertFalse(any(x.startswith('equations:') for x in ci_lines('BrokenSmNoInitialState')))
+        self.assertIn('equations: 31, rows: 3, T max: 0.0, onTime last: 0.0, warnings: 0', ci_lines('BrokenSmNoClock'))
+
+
+def switching_column(segs, grid):
+    """代役の結果の状態の列（heating.active・h）: 暖房中は 1、休止は 0。"""
+    out = []
+    for t in grid:
+        for s in segs:
+            if t <= s[1]:
+                out.append(1.0 if s[3] else 0.0)
+                break
+    return out
 
 
 class StrictChecksWithoutOmc(unittest.TestCase):
@@ -295,7 +378,11 @@ class StrictChecksWithoutOmc(unittest.TestCase):
             checks = dd.sm_live_all()
         self.assertEqual(dd.failures(checks), [])
         self.assertEqual(dd.require(checks, strict=True), (len(checks), 0))
-        self.assertGreaterEqual(len(checks), 12)
+        self.assertGreaterEqual(len(checks), 20)
+        for label in ('SmStateGraph', 'SmSpec', 'SmSpec(dt=10)'):
+            mine = [c.name for c in checks if c.name.startswith(label + ' の') or c.name.startswith(label + ' ')]
+            for what in ('式の数', '変数の数', '室温の最大誤差', '積算時間', '入切の数'):
+                self.assertTrue(any(what in n for n in mine), (label, what))
 
     def test_a_wrong_room_temperature_in_smwhen_fails(self):
         with mock.patch.object(dd, 'run_language_model', fake_factory(perturb=1e-4)):
@@ -306,15 +393,47 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         with mock.patch.object(dd, 'run_language_model', fake_factory(with_mode=False)):
             self.assertEqual(dd.failures(dd.sm_live_required()), [])
 
-    def test_everything_but_smwhen_never_fails_even_when_it_raises(self):
+    def test_the_broken_five_never_fail_even_when_they_raise(self):
         def fake(share, model, mods='', simulate=True, flags=''):
-            if model != 'SmWhen':
+            if model.startswith('BrokenSm'):
                 raise RuntimeError('boom')
             return fake_factory()(share, model, mods, simulate, flags)
         with mock.patch.object(dd, 'run_language_model', fake):
             checks = dd.sm_live_all()
-        self.assertEqual(dd.failures(checks), [])      # 1.27.2 で動いた run が無い形は、例外で止まっても落とさない（後ろのノートを止めない）
-        self.assertEqual(sum('RuntimeError' in c.name for c in checks), 3 + 5)
+        self.assertEqual(dd.failures(checks), [])      # 壊した 5 本は観察だけ。例外で止まっても落とさない（後ろのノートを止めない）
+        self.assertEqual(sum('RuntimeError' in c.name for c in checks), 5)
+
+    def test_the_three_that_became_required_fail_when_they_are_wrong(self):
+        for label, what in (('SmStateGraph', '室温の最大誤差'), ('SmSpec', '室温の最大誤差'), ('SmSpec(dt=10)', '室温の最大誤差'),
+                            ('SmStateGraph', '積算時間'), ('SmSpec', '積算時間'), ('SmSpec(dt=10)', '積算時間')):
+            with mock.patch.object(dd, 'run_language_model', fake_factory(perturb=0.1, wrong=label)):
+                bad = dd.failures(dd.sm_live_all())
+            self.assertTrue(any(c.name.startswith(label) and what in c.name for c in bad), (label, what, [c.name for c in bad]))
+            self.assertTrue(all(c.name.startswith(label) for c in bad), (label, [c.name for c in bad]))
+
+    def test_a_wrong_count_a_missing_column_and_a_wrong_switching_number_fail(self):
+        for label in ('SmStateGraph', 'SmSpec', 'SmSpec(dt=10)'):
+            with mock.patch.object(dd, 'run_language_model', fake_factory(eq=label)):
+                bad = dd.failures(dd.sm_live_all())
+            self.assertEqual({c.name.split(' の')[1] for c in bad if c.name.startswith(label)}, {'式の数', '変数の数'}, label)
+            with mock.patch.object(dd, 'run_language_model', fake_factory(no_col=label)):
+                bad = dd.failures(dd.sm_live_all())
+            self.assertTrue(any(c.name.startswith(label) and '列が無い' in c.name for c in bad), label)
+        with mock.patch.object(dd, 'run_language_model', fake_factory(extra_switch=True)):
+            bad = dd.failures(dd.sm_live_all())
+        self.assertTrue(any(c.name.startswith('SmStateGraph') and '入切の数' in c.name for c in bad))
+
+    def test_an_exception_in_a_required_model_fails_and_the_rest_still_run(self):
+        def fake(share, model, mods='', simulate=True, flags=''):
+            if model == 'SmStateGraph':
+                raise RuntimeError('boom')
+            return fake_factory()(share, model, mods, simulate, flags)
+        with mock.patch.object(dd, 'run_language_model', fake):
+            checks = dd.sm_live_all()
+        bad = dd.failures(checks)
+        self.assertEqual(len(bad), 1)
+        self.assertIn('RuntimeError', bad[0].name)
+        self.assertTrue(any(c.name.startswith('SmSpec(dt=10) の入切の数') for c in checks))
 
     def test_the_observed_values_are_printed_for_the_ci_log(self):
         buf = io.StringIO()
@@ -331,13 +450,13 @@ class StrictChecksWithoutOmc(unittest.TestCase):
 
 
 class CiLedger(unittest.TestCase):
-    """L1-3 と L2-4 が引く 1.27.2 の値の run（S272）。台帳 data/ci-run-numbers-2026-12/ に、結論と 15 ジョブの全成功の行が在ること。"""
+    """L1-3・L2-4・L3-1 が引く 1.27.2 の値の run（S272。S279 で 52516679096 を足した）。台帳 data/ci-run-numbers-2026-12/ に、結論と 15 ジョブの全成功の行が在ること。"""
 
-    def test_the_two_runs_are_in_the_ledger_as_all_success(self):
+    def test_the_runs_are_in_the_ledger_as_all_success(self):
         d = ROOT / 'data/ci-run-numbers-2026-12'
         runs = {r['run']: r for r in csv.DictReader((d / 'ci_runs.csv').open(newline='', encoding='utf-8'))}
         jobs = [r for r in csv.DictReader((d / 'ci_jobs.csv').open(newline='', encoding='utf-8'))]
-        for run in ('52487171643', '52490696887'):
+        for run in ('52487171643', '52490696887', '52516679096'):
             self.assertEqual((runs[run]['conclusion'], runs[run]['jobs'], runs[run]['jobs_not_success'], runs[run]['branch']), ('success', '15', '', 'main'))
             mine = [j for j in jobs if j['run'] == run]
             self.assertEqual(len(mine), 15)
