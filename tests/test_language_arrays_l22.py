@@ -201,7 +201,7 @@ class Ci1272(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.rows = list(csv.DictReader((ROOT / f'data/language-ci-1272/diag_run{cls.RUN}.csv').open(encoding='utf-8', newline='')))
+        cls.rows = list(csv.DictReader(io.StringIO(read(ROOT / f'data/language-ci-1272/diag_run{cls.RUN}.csv'))))
         cls.by = {}
         for r in cls.rows:
             cls.by.setdefault(r['model'], []).append(r['text'])
@@ -216,7 +216,7 @@ class Ci1272(unittest.TestCase):
             self.assertTrue(lines[0].startswith('omc OpenModelica 1.27.2'), m)
 
     def test_the_run_is_in_the_run_ledger_as_a_failure_of_the_openmodelica_job_only(self):
-        runs = {r['run']: r for r in csv.DictReader((ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv').open(encoding='utf-8', newline=''))}
+        runs = {r['run']: r for r in csv.DictReader(io.StringIO(read(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')))}
         r = runs[self.RUN]
         self.assertEqual((r['sha'], r['branch'], r['conclusion'], r['jobs'], r['jobs_not_success']), ('fa31e77', 'main', 'failure', '15', 'openmodelica:failure;precice:skipped'))
 

@@ -121,6 +121,7 @@
 - 壊したモデル: `BrokenTwoWhens` は checkModel が `completed successfully` と `Class BrokenTwoWhens has 3 equation(s) and 2 variable(s).` を返し、実行の段で `Error: Too many equations, over-determined system. The model has 3 equation(s) and 2 variable(s).`。`BrokenDerInWhen` は `Invalid left-hand side of when-equation: C * der(T).`（手元は `C*der(T)`）、`BrokenNoEventWhen` は `When-condition 'noEvent(T > Thigh)' is not a discrete-time expression.`（手元と同じ）。3 本とも結果が出ない。
 - `BrokenLoop`: 検査は `Class BrokenLoop has 3 equation(s) and 3 variable(s).`、結果の列は `time, T, der(T), Tsensor, heater`。統計の行も診断の行も無い。結果が何行目で止まったかはログに無い（次の run で読めるよう、ノートが `LANG-DIAG|BrokenLoop|rows: …` の行を出すようにした）。
 - `ThermoCount` は実行の段で警告 `The initial conditions are not fully specified.` を出した（手元の 1.28.0-dev も同じ）。
+
 ## run 52475830341（S269、2026-12-29）
 
 ファイル: `diag_run52475830341.csv`（列は上と同じ。25 モデル、106 行）。`arrays` の持ち分の L2-2 のモデル全部（`Fn*`・`BrokenFn*`・`WarnFnImpure`。`columns:` の行も）を写した。
