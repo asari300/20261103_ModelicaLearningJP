@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2 を書き、書いたページは 10 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5 を書き、書いたページは 12 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -17,7 +17,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | サーモスタットや運転の切り替えを `when` で書くには。滑らかに書き換えるには。状態機械は | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md)・L3-1（準備中） |
 | `checkModel` が通らない。式が足りない・多い・構造的に特異と言われた。初期化に失敗した | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md)・L2-9・L3-2（準備中） |
 | 名前がどこから来たのか分からない。`inner` が見つからないと言われた。`redeclare` が通らない | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) |
-| `annotation` は何を決めるのか。単位の警告の意味は。`displayUnit` を替えると式は変わるか | L1-4・L2-5（準備中） |
+| `annotation` は何を決めるのか。単位の警告の意味は。`displayUnit` を替えると式は変わるか | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) |
 | 媒体（`Medium`）を替えると何が変わるか | L2-6（準備中）。湿り空気・冷媒・流れの正則化・公称値は、下の「既に書いたページ」から降りる |
 | モデルを線形化して極を見るには。伝達関数にするには | L1-6・L2-10（準備中） |
 | 時系列（スケジュール・CSV）を入力にするには。C の関数を呼ぶには | L2-11・L3-3（準備中） |
@@ -42,7 +42,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | 気象ファイルの読み込み（`ReaderTMY3`） | [hvac L3-6](../hvac/l3-6-weather-reader.md) | 汎用の時系列入力（L2-11）だけ |
 | 流れの正則化・ゼロ流量 | [hvac L2-7](../hvac/l2-7-flow-regularization.md) | 置かない |
 | 公称値（`m_flow_nominal`） | [hvac L2-6](../hvac/l2-6-nominal-values.md) | 置かない |
-| 単位（SI 型・単位の確認） | [03 章](../../chapters/03-language.md) の式の導出と単位の確認の節 | `displayUnit`・`quantity`・単位の検査（L2-5） |
+| 単位（SI 型・単位の確認） | [03 章](../../chapters/03-language.md) の式の導出と単位の確認の節 | `displayUnit`・`quantity`・単位の検査（[L2-5](l2-5-units-displayunit.md)） |
 | 継承・置換（`extends`・`replaceable`） | [06 章](../../chapters/06-design.md) の継承と置換の節 | 失敗する形と診断（L2-4） |
 
 ## 話題の地図
@@ -109,7 +109,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L1-1 | [配列と for 方程式](l1-1-arrays-for.md) | 多層壁や分割した配管を 1 つの for 方程式で書く。配列の宣言・size・fill・sum と、要素ごとの式の数え方（MSL だけのモデルを omc で実行する） | `03-language.md:55`・10 章 | omc で実行（MSL だけ） | あり |
 | L1-2 | [record・enumeration・型の別名](l1-2-record-enum.md) | パラメータの束を record にする。列挙型と type の定義を 1 つのモデルで使う。operator record は名前まで | `03-language.md:22` | omc で実行（MSL だけ） | あり |
 | L1-3 | [離散事象の書き方](l1-3-discrete-events.md) | when・pre・edge・sample・reinit を 1 つのサーモスタットで書き分ける。事象の挙動そのものは solvers L1-7・L1-10 へ降りる | `03-language.md:74`・solvers L1-7 | omc で実行（MSL だけ） | あり |
-| L1-4 | annotation の読み方 | experiment・Icon・Dialog・choices・uses が何を決めるか。式ではなくツールへの指示であることを omc の結果で確かめる | `03-language.md:53` | omc で実行（MSL だけ）・読むだけ | 準備中 |
+| L1-4 | [annotation の読み方](l1-4-annotations.md) | experiment・Icon・Dialog・choices・uses が何を決めるか。式ではなくツールへの指示であることを omc の結果で確かめる | `03-language.md:53` | omc で実行（MSL だけ）・読むだけ | あり |
 | L1-5 | [エラーと警告の読み方と最小例への縮小](l1-5-read-diagnostics.md) | 壊したモデルを omc に掛けて診断を読む。最小例への縮小と段階的に足す手順（診断の文面は版で違う） | `03-language.md:151` | 壊したモデルを omc に掛ける | あり |
 | L1-6 | linearize と状態空間の入口 | MSL の PID の例を omc の linearize で A・B・C・D にし、手計算の行列と照合する | `28-controls.md:1`・`03-language.md:55` | omc で実行（MSL だけ）・Python | 準備中 |
 | L1-7 | 結果ファイルの読み方と作図 | omc の結果（CSV と MATv4 の .mat）の形。標準ライブラリだけで .mat を読み、時系列を作図する | `03-language.md:125` | omc で実行（MSL だけ）・Python | 準備中 |
@@ -122,7 +122,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-2 | [関数の規則](l2-2-functions.md) | 入力・出力・配列を返す関数・純粋な関数・derivative 注釈・record の生成関数。algorithm の代入の規則 | `03-language.md:60`・L1-2 | omc で実行（MSL だけ）・壊したモデルを omc に掛ける | あり |
 | L2-3 | [名前の解決と import](l2-3-name-lookup.md) | 名前がどこから来たかを静的な探索の順に追う。import の 4 つの形と、同じ名前が衝突したときの診断 | `06-design.md:11` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
 | L2-4 | [inner・outer と置換の落とし穴](l2-4-inner-outer.md) | inner と outer の探索の規則と、inner が無いときの診断。redeclare と constrainedby が失敗する形 | `09-fluid-media.md:47`・`06-design.md:29` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
-| L2-5 | 単位と displayUnit | SI 型・unit・displayUnit・quantity の関係と、単位が合わないときの検査。表示の単位を替えても式は変わらないこと | `03-language.md:34` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
+| L2-5 | [単位と displayUnit](l2-5-units-displayunit.md) | SI 型・unit・displayUnit・quantity の関係と、単位が合わないときの検査。表示の単位を替えても式は変わらないこと | `03-language.md:34` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
 | L2-6 | 媒体の構造と選び方 | Medium の中身（状態・基本関数・変数）と、水・不圧縮・理想気体・IF97 の違い。湿り空気は hvac L3-1・冷媒は hvac L3-4 へ降りる | `09-fluid-media.md:47`・hvac L3-1 | omc で実行（MSL だけ） | 準備中 |
 | L2-7 | [不連続の滑らかな置き換え](l2-7-smooth-noevent.md) | noEvent・smooth・事象を避ける書き方。切り替えの式を滑らかにしたとき、事象の数と結果がどう変わるか | L1-3・solvers L1-7 | omc で実行（MSL だけ） | あり |
 | L2-8 | [式の過不足と構造的特異](l2-8-singular-systems.md) | 方程式が足りない・多い・構造的に特異な形を作り、診断から原因の式を絞って直す。Rumoca の構造的特異は solvers L3-4 へ降りる | `03-language.md:76`・L1-5 | 壊したモデルを omc に掛ける | あり |
@@ -188,6 +188,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 誤りの種類ごとの診断の段、縮小の各段の式と変数の数、式と未知数の対応（最大マッチング）、接続の誤りの結果 | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md) | `src/marimo/dd_language_diag.py` |
 | 名前を 5 か所に宣言したときの探索の順・import の 4 つの形・壊れた名前の診断、近い inner を読む部屋の温度・置換の落とし穴 | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) | `src/marimo/dd_language_names.py` |
 | サーモスタットの帯と入切・事象の数、`pre`・`edge`・`reinit` の結果、事象を作らない書き方の事象・刻み・棄却の数 | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md) | `src/marimo/dd_language_events.py` |
+| 注釈だけを替えた同じ式の部屋の結果・`experiment` の既定・`Evaluate` と `-override`、単位の型の部屋と度 C の罠、単位の検査の警告 | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) | `src/marimo/dd_language_units.py` |
 
 ### 確かめる問い
 
@@ -197,6 +198,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 診断の読み方・式の過不足と構造的特異（L1-5・L2-8） | [exercises/diag.md](exercises/diag.md) | 手計算・実行・誤り | 6 |
 | 名前の解決と import・inner・outer と置換（L2-3・L2-4） | [exercises/names.md](exercises/names.md) | 手計算・実行・誤り | 6 |
 | 離散事象の書き方・不連続の滑らかな置き換え（L1-3・L2-7） | [exercises/events.md](exercises/events.md) | 手計算・実行・誤り | 6 |
+| annotation の読み方・単位と displayUnit（L1-4・L2-5） | [exercises/annot.md](exercises/annot.md) | 手計算・実行・誤り | 6 |
 
 ## この資料の数値
 

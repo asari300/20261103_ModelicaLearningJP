@@ -1,0 +1,5 @@
+model,case,startTime,stopTime,numberOfIntervals,tolerance,method,last_time,rows
+AnnotPlain,引数なし,0.0,2e4,100,1e-10,auto,20000,102
+AnnotPlain,stopTime だけ 10000,0.0,1e4,100,1e-10,auto,10000,102
+AnnotPlain,tolerance だけ 1e-6,0.0,2e4,100,1e-6,auto,20000,102
+AnnotNoExp,引数なし,0.0,1.0,500,1e-6,auto,1,502

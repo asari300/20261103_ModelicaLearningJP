@@ -110,11 +110,12 @@ def _mos(model, wrapper, mods, tmp, sim):
               f'writeFile("check.txt", checkModel({target}));',
               _stage('check', 'writeFile("err_check.txt", getErrorString());')]
     if sim['simulate']:
-        args = ', '.join(f'{k}={v}' for k, v in sim['args'].items())
+        # None の引数は書かない（defaults=True のとき、モデルの experiment 注釈に任せる。S266）。defaults=False では None が来ないので、今までと同じ文になる
+        args = ''.join(f'{k}={v}, ' for k, v in sim['args'].items() if v is not None)
         # simulate は代入せず式として書く（omc が結果のレコードを標準出力に印字する）。CI の 1.27.2 で、代入とフィールド参照のあとに result が None になった（原因は【未確認】。S252）。
         # 結果の有無は run_res.csv の中身で決め、レコードの resultFile・messages・simulationOptions は標準出力から読む
         flags = f', simflags="{sim["flags"]}"' if sim['flags'] else ''
-        lines += [f'simulate({target}, {args}, outputFormat="csv", fileNamePrefix="run"{flags});',
+        lines += [f'simulate({target}, {args}outputFormat="csv", fileNamePrefix="run"{flags});',
                   _stage('sim', 'writeFile("err_sim.txt", getErrorString());')]
     return '\n'.join(lines) + '\n'
 
@@ -160,7 +161,7 @@ def _build_logs(tmp):
     return '\n'.join(parts)
 
 
-def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False):
+def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False, defaults=False):
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
@@ -169,6 +170,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     build_log (the tail of every *.log that omc left in the work folder, scrubbed; only when a requested result is missing, else '').
     `mods` makes a derived class (`model W = Model(N=8);`), which is how the page changes N.  `method` is passed unless it is None (None only for the one probe of the default of the version);
     `stop_time`, `tolerance`, `intervals` are given by the caller, who takes them from the experiment annotation of the model.
+    `defaults=True` (S266, the annotation page) lets any of them be None: that argument is left out of `simulate(...)`, so omc uses the experiment annotation of the model, or its own default.
     """
     omc = omc or omc_path()
     if omc is None:
@@ -176,7 +178,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     wrapper = f'{model.replace(".", "_")}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
     sim = {'share': share, 'simulate': simulate,
            'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags, 'options': options}
-    if simulate and None in (stop_time, tolerance, intervals):
+    if simulate and None in (stop_time, tolerance, intervals) and not defaults:
         raise ValueError('stop_time, tolerance and intervals are required (take them from the experiment annotation)')
     tmp = tempfile.mkdtemp(prefix='lang_')
     try:
