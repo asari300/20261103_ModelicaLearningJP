@@ -42,7 +42,7 @@
 - `check_docs.py`: リンク切れ 0（相対リンク 2323 件）。`validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（65 モジュール・707 ファイル）。`build_slides.py`: 36 章・489 スライド、差分なし。`build_catalog.py build`: 差分なし。
 - サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 235 ページ、`tests/test_site_build.py` 18 件が通った。
 - 1.27.2 の STRICT は手元で動かせない（CI の run 52464546783 で `events` のノートは通った。次の main の CI で、直した必須の列が通るかを確かめる）。
-- CI: S265 自身の CI は、マージ後に親が確かめる。run: 【親が記入】
+- CI: S265 自身の CI は、マージ後に親が確かめる。run: S265 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-29、統合の前）: L1-3 の差分の全部と、`_dd_language.py`・書き手の試験の差分を読んだ。帯の無い切替が止まる時刻 4000 ln(10/6) = 2043.3 s を手で計算し直して合った。必須に戻した 4 つの離散の変数（`heater`・`nOn`・`nSwitch`・`nReset`）は、親が取っておいた 1.27.2 のログ（run 52464546783）の `columns:` の行に在り、その run で `events` の照合は通っている（S260 の形は「列が在れば値を比べる」なので、値も比べられていた）。`StepTimeIf` が 1.27.2 で状態事象 1・時間事象 0 であることは、同じログの `stats:` の行で確かめた。足された `print` の 2 行は、必須の列を確かめた枝の中に在る。書き手の試験の字数の上限 3900 → 4000 は、資料の決まり（4000）に合わせた直しで、緩めではない。親が回した試験: `test_ci_run_numbers`・`test_language_events`・`test_language_events_audit`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_deep_dive_shape` は OK。台帳は変わっていない。字数は 3997・3422。写しの csv にランナーのパスは無い。L2-7 の差分、独立の計算、仕様の読み直し、`LOG_EVENTS` の実験、許容と刻みの表は、ワーカーの報告のままで親は確かめていない。core の全体はワーカーが最後の取り込みのあとに回した（PASS 3161）。**統合の時点で main の `openmodelica` ジョブは S263 の 1 件（`FnHoldExt`）で赤い**（S269 が直す）。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 残したこと
