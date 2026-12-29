@@ -41,3 +41,4 @@
 - ノートの STRICT と `marimo check`、ブラウザの確認は、main の取り込みの前に実行した（`arrays` の節は取り込みで変わっていない）。
 - 1.27.2 の STRICT は手元で動かせない（omc が無い）。main の CI の `openmodelica` ジョブで確かめる。
 - CI: 【親が記入】
+- 親の確認（2026-12-29、統合の前）: 3 ページと `book/deep-dive/README.md` の差分の全部、`_dd_language.py` の差分の全部を読んだ。必須に戻した列（`kSum`、`SliceProbe` の 4 つ、`SizeInferred` の 4 つ、`ArrayOps`・`RangeProbe` の列）は、親が取っておいた 1.27.2 のログ（run 52452157985 の `columns:` の行）に全部在る。指摘 1（`BrokenIfVarying` の警告が名指しするのは `x`）は、同じログの警告の行で確かめた。`tests.test_ci_run_numbers` と `tests.test_language_arrays_audit` は 42 件 OK（親が回した）。台帳は変わっていない（720 件）。字数は 3998・3840・3885。写しの csv にランナーのパス・clang のコマンド行は無い。仕様の 23 項目の読み直し、独立の計算、14 個の N の確かめは、ワーカーの報告のままで親は確かめていない。中間のコミットに GitHub の公開のアカウント名と noreply の文字列が試験の中身として 1 回入った（OS のログイン名・ホスト名ではない。履歴は書き換えない）。
