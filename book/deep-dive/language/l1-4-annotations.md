@@ -26,23 +26,23 @@
 
 ## 式を変えない注記は、結果も変えない
 
-`AnnotPlain`（`experiment` と `uses` だけ）、`AnnotRich`、`AnnotHide`、`AnnotEval` は、どれも式 2 本・変数 2 個で、室温の最大誤差（全部の行）は 4.8e-9 でした。`AnnotPlain` との最大差は全部の行で 0 でした。式と変数の数と結果は、これらの注記の有無で変わりません。変わったのは、`HideResult = true` を付けた `Qloss` の列が結果の csv から消えたことだけです。`-ignoreHideResult` を付けて動かすと列は戻りました（この旗は手引きの 1.27 にあります [1216]）。注記が決めたのは、結果に何を出すかでした。
+`AnnotPlain`（`experiment` と `uses` だけ）、`AnnotRich`、`AnnotHide`、`AnnotEval` は、どれも式 2 本・変数 2 個で、室温の最大誤差（全部の行）は 4.8e-9 でした。`AnnotPlain` との最大差は、手元では全部の行で 0 でした。式と変数の数と結果は、これらの注記の有無で変わりません。変わったのは、`HideResult = true` を付けた `Qloss` の列が結果の csv から消えたことだけです。`-ignoreHideResult` を付けて動かすと列は戻りました（この旗は手引きの 1.27 にあります [1216]）。注記が決めたのは、結果に何を出すかでした。CI の omc 1.27.2 でも、式 2 本・変数 2 個、列の消え方と旗で戻ることは同じで、`Qloss` の列は `AnnotHide` だけ無く、`T` は厳密解との照合が通りました。
 
 ## experiment は simulate の既定になり、引数が勝つ
 
-`simulate` に引数を渡さずに動かすと、omc は `experiment` の値を使いました（終了時刻 20000 s、区間数 100、許容誤差 1e-10）。`stopTime = 10000` だけを渡すと、終了時刻だけが 10000 s になり、区間数 100 と許容誤差はそのままでした。`tolerance = 1e-6` だけを渡したときも、そこだけが変わりました。`experiment` の無いモデルは、omc 自身の既定（1 s、500 区間、許容誤差 1e-6）で動きました。仕様は `experiment` を、そのモデルで行う実験の既定値と位置づけます [1212]。このページの実行は、版の既定に任せないため、値を毎回明示しています。
+`simulate` に引数を渡さずに動かすと、omc は `experiment` の値を使いました（終了時刻 20000 s、区間数 100、許容誤差 1e-10）。`stopTime = 10000` だけを渡すと、終了時刻だけが 10000 s になり、区間数 100 と許容誤差はそのままでした。`tolerance = 1e-6` だけを渡したときも、そこだけが変わりました。`experiment` の無いモデルは、omc 自身の既定（1 s、500 区間、許容誤差 1e-6）で動きました。仕様は `experiment` を、そのモデルで行う実験の既定値と位置づけます [1212]。1.27.2 も同じ値でした。このページの実行は、版の既定に任せないため、値を毎回明示しています。
 
 ## Evaluate = true の値は、実行時に替えられない
 
-`Q` に `Evaluate = true` を付けた `AnnotEval` に `-override=Q=1000` を渡すと、omc は「`Q` は上書きできない」という警告を出し、最後の室温は `Q = 500` の 9.933 度のままでした。注記のない `AnnotPlain` では 19.865 度で、厳密解と合いました。仕様も、`Evaluate = true` では翻訳したあとにパラメータの値を変えられないと書きます [1212]。起きたことは、この 1 組の実行だけです。
+`Q` に `Evaluate = true` を付けた `AnnotEval` に `-override=Q=1000` を渡すと、omc は「`Q` は上書きできない」という警告を出し、最後の室温は `Q = 500` の 9.933 度のままでした。注記のない `AnnotPlain` では 19.865 度で、厳密解と合いました。仕様も、`Evaluate = true` では翻訳したあとにパラメータの値を変えられないと書きます [1212]。1.27.2 も同じ警告を出して無視しました。起きたことは、この 1 組の実行だけです。
 
 ## 旗と uses
 
-`__OpenModelica_simulationFlags(lv = "LOG_STATS", s = "euler")` を付けた `AnnotFlags` は、実行に旗が渡って統計の出力が付き、最大誤差が 0.094 度になりました（ほかの注記付きは 4.8e-9）。注記は、実行の旗に化けて数値を動かします。`ignoreSimulationFlagsAnnotation` という旗が、この注記を無視させます [1215]。`uses(Modelica(version = "3.2.3"))` に替えると、omc は、4.1.0 が読み込み済みで変換スクリプトが要ると警告しました。存在しない 9.9.9 では、すでに 4.1.0 が読み込まれていると警告しました。どちらも、MSL の部品を使わないので結果は同じでした。この実行は、MSL 4.1.0 を先に読み込む手順での結果です。
+`__OpenModelica_simulationFlags(lv = "LOG_STATS", s = "euler")` を付けた `AnnotFlags` は、実行に旗が渡って統計の出力が付き、最大誤差が 0.094 度になりました（ほかの注記付きは 4.8e-9。1.27.2 も同じ 0.094 度）。注記は、実行の旗に化けて数値を動かします。`ignoreSimulationFlagsAnnotation` という旗が、この注記を無視させます [1215]。`uses(Modelica(version = "3.2.3"))` に替えると、omc は、4.1.0 が読み込み済みで変換スクリプトが要ると警告しました。存在しない 9.9.9 では、すでに 4.1.0 が読み込まれていると警告しました。警告の文は 1.27.2 も同じで、どちらも、MSL の部品を使わないので結果は同じでした。この実行は、MSL 4.1.0 を先に読み込む手順での結果です。
 
 ## ベンダー固有の注記
 
-名前が二重の下線で始まる注記はベンダー固有です。仕様は、他の道具に解釈させない前提を置き、道具がファイルを保存するときは、全部の注記をそのまま残すことだけを求めます [1212]。`AnnotVendor` の `__Acme_tool` と `__Acme_plot` を、手元の omc は診断も出さずに無視し、結果は `AnnotPlain` と同じでした。逆に、`__OpenModelica_` で始まる注記は、OpenModelica 以外の道具では何も起こさなくてよい注記です。
+名前が二重の下線で始まる注記はベンダー固有です。仕様は、他の道具に解釈させない前提を置き、道具がファイルを保存するときは、全部の注記をそのまま残すことだけを求めます [1212]。`AnnotVendor` の `__Acme_tool` と `__Acme_plot` を、手元の omc は診断も出さずに無視し、結果は `AnnotPlain` と同じでした（1.27.2 の写しにも警告は無く、`T` は厳密解と合いました）。逆に、`__OpenModelica_` で始まる注記は、OpenModelica 以外の道具では何も起こさなくてよい注記です。
 
 ## よくある誤り
 
@@ -54,7 +54,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことを照合します。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_units.py` です。
+モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。CI の omc 1.27.2 でも、式と変数の数、`T` の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことの照合が通りました（出典の節）。旗・ベンダー固有の注記・`uses` を付けた室の `T` の誤差と `Qloss` の列も、手元と合いました。これらの `T` と `Qloss` の厳密解との照合は、この run のあとで必須に上げました（CI ではこれから動きます）。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_units.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
@@ -73,8 +73,8 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は、CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（列・警告・既定の値はこの写し）。
 - [1212] [Modelica Language Specification 3.6 の第 18 章 Annotations](https://specification.modelica.org/maint/3.6/annotations.html)（確認日 2026-12-29。冒頭、18.1 のベンダー固有の注記、18.2 の Documentation、18.3 の Evaluate、18.4 の experiment と HideResult、18.8.2 の uses を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--ignoreSimulationFlagsAnnotation`・`--ignoreCommandLineOptionsAnnotation`・`--unitChecking` の説明を読んだ）。
 - [1216] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-override`・`-ignoreHideResult`・`-s`・`-lv` の説明を読んだ）。
-- 【未確認】1.27.2 での新しいモデルの結果。`HideResult`・`Evaluate`・`uses` が 1.27.2 でどう動くか。`__OpenModelica_commandLineOptions` が効く段階（L2-5 で 1 例だけ見た）。手引きの 1.27 にある旗が 1.28.0-dev で変わっていないこと。
+- 【未確認】`AnnotPlain` との最大差が 1.27.2 でちょうど 0 か（CI は許容内の照合で、値は写していない）。`__OpenModelica_commandLineOptions` が効く段階（L2-5 で 1 例だけ見た）。手引きの 1.27 にある旗が 1.28.0-dev で変わっていないこと。

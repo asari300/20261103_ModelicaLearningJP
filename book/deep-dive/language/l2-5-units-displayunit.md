@@ -24,15 +24,15 @@
 
 ## 単位の検査: 見つけたもの、見つけないもの
 
-手引きの 1.27 は旗 `--unitChecking` を「単位の検査を有効にする」、既定は偽と書きます [1215]。モデルに `__OpenModelica_commandLineOptions = "--unitChecking"` を付けると、この旗が効きます（L1-4）。`UnitCheckBad` は `Q = Kp (Tset - T) + Tset`（W に K を足す形）で、手元の omc は、式の位置と「`Kp*(Tset - T)` の単位は W、`Tset` は K」を並べた警告を 2 件出しました。結果は出ました（式 2 本・変数 2 個）。**単位の警告は、実行を止めません。**
+手引きの 1.27 は旗 `--unitChecking` を「単位の検査を有効にする」、既定は偽と書きます [1215]。モデルに `__OpenModelica_commandLineOptions = "--unitChecking"` を付けると、この旗が効きます（L1-4）。`UnitCheckBad` は `Q = Kp (Tset - T) + Tset`（W に K を足す形）で、手元の omc は、式の位置と「`Kp*(Tset - T)` の単位は W、`Tset` は K」を並べた警告を 1 組出しました。CI の omc 1.27.2 も同じ警告を出しましたが、同じ組が 3 回並び、式は `Kp * (Tset - T)` と空白が入りました。どちらも結果は出ました（式 2 本・変数 2 個）。**単位の警告は、実行を止めません。**
 
-旗を付けない `UnitBadOff` でも、手元の版は、検査（checkModel）で同じ警告を出しました。違いは、注記を付けた `UnitCheckBad` が、実行（simulate）の段でも警告を出したことです。手引きの 1.27 は既定を偽と書くので、手元の版は既定が違うか、検査の段だけ別に働くと見えます。原因は確かめていません。1.27.2 では未実行です。
+旗を付けない `UnitBadOff` でも、手元の版も 1.27.2 も、検査（checkModel）で同じ警告を出しました。違いは、注記を付けた `UnitCheckBad` が、実行（simulate）の段でも警告を出したことです。手引きの 1.27 は既定を偽と書くので、既定が違うか、検査の段だけ別に働くと見えます。原因は確かめていません。
 
 ## 度 C の罠: 単位の検査は、数の取り違えを見つけない
 
 設定温度を `Tset = 22` と書くと、型は K なので、22 K と読まれます（`UnitTrapWrong`）。`displayUnit = "degC"` は表示を替えるだけで、値の 22 に 273.15 は足されません。室温は `Tinf = 33.96 K`（約 -239 度 C）へ向かい、2000 s 後に 33.966 K でした。ヒーターの出力は `Kp (22 - 33.97)` = -11966 W と大きな負になります。`Tset = 22 + 273.15` と書いた `UnitTrapRight` は 294.10 K です（最後の室温の差は 260 K）。
 
-単位の検査を付けた `UnitCheckTrap` は、警告なしでした。22 も 295.15 も、単位は K で整合しているからです。検査が見つけるのは、単位の組み合わせの誤りです。数の取り違えは `22 + 273.15` と書く、または K で書く型を使うことで防ぎます。
+単位の検査を付けた `UnitCheckTrap` は、手元の版も 1.27.2 も、警告なしでした。22 も 295.15 も、単位は K で整合しているからです。検査が見つけるのは、単位の組み合わせの誤りです。数の取り違えは `22 + 273.15` と書く、または K で書く型を使うことで防ぎます。
 
 ## unit = "1" と nominal
 
@@ -41,13 +41,13 @@
 ## よくある誤り
 
 - 「`displayUnit = "degC"` と書けば、値を度 C で書ける」: 値は `unit` で読まれます。22 と書けば 22 K です。
-- 「単位の検査が静かなら、単位は正しい」: 手元の版は綴りの誤りも数の取り違えも見つけませんでした。
+- 「単位の検査が静かなら、単位は正しい」: 手元の版も 1.27.2 も、綴りの誤りも数の取り違えも見つけませんでした。
 - 「単位が合わないと、実行が止まる」: `UnitCheckBad` は警告を出して、結果を出しました。
 - 「`Nm` と書いてよい」: 仕様は `N.m` と書かせます。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/UnitRoomPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/units.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温（K）の厳密解との最大誤差（許容 1e-5 K）、`displayUnit` を替えたモデルとの最大差、罠の値を照合します。単位の警告・文字列の通り方・`--unitChecking` の効く段は、起きたことを記録するだけで、落としません。ノートは `src/marimo/dd_language_units.py` です。
+モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/UnitRoomPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/units.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。CI の omc 1.27.2 でも、式と変数の数、室温（K）の厳密解との最大誤差（許容 1e-5 K）、`displayUnit` を替えたモデルとの最大差、罠の値の照合が通りました（出典の節）。ヒーターの出力 `Q` の列も在りました。`Q` の厳密解との照合は、この run のあとで必須に上げました（CI ではこれから動きます）。単位の警告・文字列の通り方・`--unitChecking` の効く段は、起きたことを記録するだけで、落としません。ノートは `src/marimo/dd_language_units.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
@@ -63,8 +63,8 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は、CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（警告の文面と回数はこの写し）。
 - [1213] [Modelica Language Specification 3.6 の第 19 章 Unit Expressions](https://specification.modelica.org/maint/3.6/unit-expressions.html)（確認日 2026-12-29。冒頭と 19.1 の単位式の文法、`degC`、`"1"` を読んだ）。
 - [1214] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.8.1 の Real 型の属性（quantity・unit・displayUnit・min・max・nominal）を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--unitChecking` の説明を読んだ）。
-- 【未確認】1.27.2 での新しいモデルの結果と、単位の検査の既定・警告の文面。手元の版で、旗を付けない検査が警告を出した原因。`quantity` を使う道具。
+- 【未確認】旗を付けない検査が警告を出す原因（手元の版も 1.27.2 も出した）。1.27.2 が同じ警告の組を 3 回出す理由と、段ごとの回数（写しは段を分けていない）。`quantity` を使う道具。

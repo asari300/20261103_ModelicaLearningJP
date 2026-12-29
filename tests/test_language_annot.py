@@ -305,6 +305,91 @@ class Record(unittest.TestCase):
         self.assertEqual(json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))['omc'], 'v1.28.0-dev.beta.2+cmake')
 
 
+CI = ROOT / 'data/language-ci-1272/diag_run52495073518.csv'
+
+
+def ci_lines():
+    out = {}
+    with CI.open(newline='', encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r['model'], []).append(r['text'])
+    return out
+
+
+class CiTranscript(unittest.TestCase):
+    """CI の omc 1.27.2 の run 52495073518 の写しを、ページが 1.27.2 について言うことと突き合わせる（全部の行から数える）。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ci = ci_lines()
+
+    def test_the_transcript_has_the_labels_and_no_private_text(self):
+        self.assertEqual(sorted(k for k in self.ci if '+' not in k), MODELS)
+        self.assertEqual(sorted(k for k in self.ci if '+' in k), ['AnnotEval+override', 'AnnotPlain+override'])
+        text = CI.read_text(encoding='utf-8')
+        self.assertNotRegex(text, r'/home/|/runner|runner@|/tmp/|jenkins')
+        self.assertTrue(all(lines[0].startswith('omc OpenModelica 1.27.2') for k, lines in self.ci.items() if '+' not in k))
+
+    def test_the_columns_are_the_columns_of_the_local_record(self):
+        for m in MODELS:
+            if m == 'BrokenAnnot':
+                continue
+            cols = [t for t in self.ci[m] if t.startswith('columns:')][0].removeprefix('columns: ').split(', ')
+            want = COUNTS[(m, '')]['columns'].split()
+            self.assertEqual(cols, want, m)
+        self.assertNotIn('Qloss', [t for t in self.ci['AnnotHide'] if t.startswith('columns:')][0])
+        self.assertIn('HideResult: Qloss column in AnnotPlain True, in AnnotHide False', self.ci['AnnotHide'])
+        self.assertIn('-ignoreHideResult: Qloss column True', self.ci['AnnotHide'])
+
+    def test_the_defaults_and_the_override_are_those_of_the_page(self):
+        plain = self.ci['AnnotPlain']
+        for want in ('defaults: AnnotPlain no arguments: stopTime 2e4, numberOfIntervals 100, tolerance 1e-10, last time 20000.0',
+                     "defaults: AnnotPlain {'stop_time': 10000.0}: stopTime 1e4, numberOfIntervals 100, tolerance 1e-10, last time 10000.0",
+                     "defaults: AnnotPlain {'tolerance': 1e-06}: stopTime 2e4, numberOfIntervals 100, tolerance 1e-6, last time 20000.0"):
+            self.assertIn(want, plain)
+        self.assertIn('defaults: AnnotNoExp no arguments: stopTime 1.0, numberOfIntervals 500, tolerance 1e-6, last time 1.0', self.ci['AnnotNoExp'])
+        warn = self.ci['AnnotEval+override'][0]
+        self.assertIn('It is not possible to override the following quantity: Q', warn)
+        self.assertNotIn('not possible', self.ci['AnnotPlain+override'][0])
+
+    def test_the_flag_the_vendor_and_the_uses_lines(self):
+        flags = ' '.join(self.ci['AnnotFlags'])
+        self.assertIn('T max error 9.394e-02', flags)
+        self.assertRegex(flags, r"simflags = '-lv=.{1,3}LOG_STATS.{1,3} -s=.{1,3}euler")
+        self.assertIn('statistics in messages: True', self.ci['AnnotFlags'])
+        self.assertAlmostEqual(0.09394, dd.ANNOT_EULER_ERROR, delta=dd.ANNOT_EULER_TOL)
+        for m in ('AnnotVendor', 'AnnotUsesOld', 'AnnotUsesNone'):
+            self.assertTrue(any(t.startswith('T max error 4.759e-09') for t in self.ci[m]), m)
+        self.assertEqual([t for t in self.ci['AnnotVendor'] if 'Warning' in t], [])
+        self.assertTrue(any('requested package Modelica of version 3.2.3' in t for t in self.ci['AnnotUsesOld']))
+        self.assertTrue(any('version 9.9.9, but this package was already loaded with version 4.1.0' in t for t in self.ci['AnnotUsesNone']))
+
+    def test_the_unit_warning_is_three_pairs_on_the_bad_equation_and_none_elsewhere(self):
+        for m in ('UnitCheckBad', 'UnitBadOff'):
+            lines = self.ci[m]
+            self.assertEqual(sum(t.count('INCONSISTENT') for t in lines), 3, m)
+            self.assertEqual(sum(t.count('Warning:') for t in lines), 6, m)
+            self.assertTrue(all('Kp * (Tset - T)' in t for t in lines if 'INCONSISTENT' in t))      # 手元は `Kp*(Tset - T)`
+            self.assertIn('- sub-expression "Kp * (Tset - T)" has unit "W"', lines)
+            self.assertIn('- sub-expression "Tset" has unit "K"', lines)
+        self.assertIn("unit warning: True, stages: ['check', 'sim'], warnings: 6", self.ci['UnitCheckBad'])
+        self.assertIn("unit warning: True, stages: ['check'], warnings: 6", self.ci['UnitBadOff'])
+        for m in ('UnitCheckGood', 'UnitCheckTrap', 'UnitCheckDot', 'UnitCheckString'):
+            self.assertIn('unit warning: False, stages: [], warnings: 0', self.ci[m], m)
+        self.assertEqual(DIAG['UnitCheckBad']['diag'].count('Warning:'), 2)             # 手元の版は 1 組
+
+    def test_the_equation_counts_and_the_broken_model(self):
+        for m in MODELS:
+            if m == 'BrokenAnnot':
+                continue
+            want = COUNTS[(m, '')]['equations']
+            self.assertTrue(any(t.startswith(f'Class {m} has {want} equation(s) and {want} variable(s).') for t in self.ci[m]), m)
+        broken = ' '.join(self.ci['BrokenAnnot'])
+        self.assertIn('BrokenAnnot.mo:13:42-13:43:writable] Error: No viable alternative near token: ,', broken)
+        self.assertIn('Class BrokenAnnot not found in scope <top>.', broken)
+        self.assertNotIn('columns:', broken)
+
+
 class OmcRunDefaults(unittest.TestCase):
     """src/Python/language/omc_run.py の defaults=True（S266）は、今までの呼び出しの simulate の文を変えない。"""
 
@@ -347,15 +432,19 @@ class PagesAndClaims(unittest.TestCase):
         for n in (1213, 1214, 1215):
             self.assertIn(f'[{n}]', self.p5)
 
-    def test_the_version_caveat_is_stated_and_no_run_number_is_written(self):
+    def test_the_version_is_stated_and_the_run_number_is_only_in_the_sources(self):
         for text in (self.p4, self.p5):
-            self.assertIn('1.27.2 では未実行', text)
+            body, _, sources = text.partition('## 出典')
+            self.assertNotIn('1.27.2 では未実行', text)                 # S273: CI の run で動いた
             self.assertIn('1.28.0-dev.beta.2', text)
-            self.assertNotRegex(text, r'run\s*\d{6,}|\b5\d{10}\b')
+            self.assertNotRegex(body, r'run\s*\d{6,}|\b5\d{10}\b')
+            self.assertIn('run 52495073518', sources)
+            self.assertIn('diag_run52495073518.csv', sources)
+            self.assertIn('CI の omc 1.27.2', body)
             self.assertNotIn('1.27.2 で実行した', text)
 
     def test_the_l14_numbers_of_the_page_are_the_record(self):
-        for s in ('式 2 本・変数 2 個', '室温の最大誤差（全部の行）は 4.8e-9', '`AnnotPlain` との最大差は全部の行で 0', '終了時刻 20000 s、区間数 100、許容誤差 1e-10',
+        for s in ('式 2 本・変数 2 個', '室温の最大誤差（全部の行）は 4.8e-9', '`AnnotPlain` との最大差は、手元では全部の行で 0', '終了時刻 20000 s、区間数 100、許容誤差 1e-10',
                   '`stopTime = 10000` だけを渡すと、終了時刻だけが 10000 s になり、区間数 100 と許容誤差はそのまま', '1 s、500 区間、許容誤差 1e-6',
                   '9.933 度', '19.865 度', '最大誤差が 0.094 度', '3.2.3', '9.9.9', '`No viable alternative near token`'):
             self.assertIn(s, self.p4, s)
@@ -381,7 +470,7 @@ class PagesAndClaims(unittest.TestCase):
 
     def test_the_l25_numbers_of_the_page_are_the_record(self):
         for s in ('式 2 本・変数 2 個', '2000 s 後の室温は 294.1018 K', '厳密解との最大誤差 1.4e-7 K、全部の行', '3 つの結果の最大差は全部の行で 0', '約 190 s', '`Tinf` は 294.10 K',
-                  '33.966 K', '-11966 W', '294.10 K です（最後の室温の差は 260 K）', '警告を 2 件出しました', '警告なしでした', '許容 1e-5 K'):
+                  '33.966 K', '-11966 W', '294.10 K です（最後の室温の差は 260 K）', '警告を 1 組出しました', '警告なしでした', '許容 1e-5 K'):
             self.assertIn(s, self.p5, s)
         self.assertAlmostEqual(A.unit_q_exact(2000.0, A.TSET_WRONG), -11966.11, places=2)
         self.assertAlmostEqual(A.unit_inf(A.TSET_WRONG), 33.96, places=2)
@@ -396,7 +485,8 @@ class PagesAndClaims(unittest.TestCase):
     def test_the_l25_page_does_not_claim_more_than_the_record_about_the_version(self):
         self.assertIn('原因は確かめていません', self.p5)
         self.assertIn('既定は偽', self.p5)
-        self.assertIn('【未確認】1.27.2 での新しいモデルの結果と、単位の検査の既定・警告の文面', self.p5)
+        self.assertIn('【未確認】旗を付けない検査が警告を出す原因（手元の版も 1.27.2 も出した）', self.p5)
+        self.assertIn('1.27.2 が同じ警告の組を 3 回出す理由', self.p5)
         self.assertIn('単位の警告は、実行を止めません', self.p5)
 
     def test_the_links_of_the_pages_point_to_files_that_exist(self):
@@ -547,7 +637,7 @@ def check_dict(eq, var, ok=True):
 OPTIONS = "startTime = 0.0, stopTime = {stop}, numberOfIntervals = {n}, tolerance = {tol}, method = 'auto', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"
 
 
-def fake_factory(perturb=0.0, unit_perturb=0.0, drop=(), wrong_count=None, tset_wrong_for=(), broken_result=False, hide_column=True):
+def fake_factory(perturb=0.0, qloss_perturb=0.0, q_perturb=0.0, unit_perturb=0.0, drop=(), wrong_count=None, tset_wrong_for=(), broken_result=False, hide_column=True):
     def fake(share, model, stop_time=None, tolerance=None, intervals=None, method=None, flags='', defaults=False, simulate=True, mods='', omc=None, keep=False):
         unit = model.startswith('Unit')
         stop = stop_time if stop_time is not None else (1.0 if model == 'AnnotNoExp' else 20000.0)
@@ -560,13 +650,14 @@ def fake_factory(perturb=0.0, unit_perturb=0.0, drop=(), wrong_count=None, tset_
         if unit:
             tset = A.TSET_WRONG if (model in ('UnitTrapWrong', 'UnitCheckTrap') or model in tset_wrong_for) else A.TSET_K
             res = {'time': t, 'T': [A.unit_room_exact(x, tset) + (unit_perturb if model != 'UnitRoomPlain' else 0.0) for x in t],
-                   'Q': [A.unit_q_exact(x, tset) for x in t]}
+                   'Q': [A.unit_q_exact(x, tset) + (q_perturb if model == 'UnitRoomDegC' else 0.0) for x in t]}
             count = 3 if model in ('UnitCheckDot', 'UnitCheckString') else 2
             diag = 'Warning: The following equation is INCONSISTENT due to specified unit information: Q' if model in ('UnitCheckBad', 'UnitBadOff') else ''
             stages = {'check': diag, 'sim': diag if model == 'UnitCheckBad' else ''}
         else:
             q = 1000.0 if ('-override=Q=1000' in flags and model != 'AnnotEval') else 500.0
-            res = {'time': t, 'T': [A.room_exact(x, q) + (perturb if model == 'AnnotRich' else 0.0) for x in t], 'Qloss': [A.qloss_exact(x, q) for x in t]}
+            res = {'time': t, 'T': [A.room_exact(x, q) + (perturb if model == 'AnnotRich' else 0.0) + (0.0939 if model == 'AnnotFlags' else 0.0) for x in t],
+                   'Qloss': [A.qloss_exact(x, q) + (qloss_perturb if model == 'AnnotRich' else 0.0) for x in t]}
             if model == 'AnnotHide' and hide_column and '-ignoreHideResult' not in flags:
                 del res['Qloss']
             count = 2
@@ -594,14 +685,20 @@ class StrictChecksWithoutOmc(unittest.TestCase):
 
     def test_only_what_the_page_says_is_required(self):
         names = ' '.join(c.name for c in self.run_all())
-        for key in ('式の数', '変数の数', 'T の厳密解との最大誤差', 'T の最大差', 'BrokenAnnot は結果を出さない', 'T（K）の厳密解', 'displayUnit・quantity・min は式を変えない', '罠'):
+        for key in ('式の数', '変数の数', 'T の厳密解との最大誤差', 'T の最大差', 'BrokenAnnot は結果を出さない', 'T（K）の厳密解', 'displayUnit・quantity・min は式を変えない', '罠',
+                    'Qloss = G (T - Tout)', 'Q = Kp (Tset - T)', 'AnnotFlags の T の最大誤差', 'AnnotVendor の T', 'AnnotUsesOld の T', 'AnnotUsesNone の T'):
             self.assertIn(key, names)
-        for key in ('HideResult', 'Evaluate', 'override', 'experiment', 'simulationFlags', 'Qloss', 'INCONSISTENT', '警告'):
+        for key in ('HideResult', 'Evaluate', 'override', 'experiment', 'simulationFlags', 'INCONSISTENT', '警告', 'ignoreHideResult'):
             self.assertNotIn(key, names)               # 版で変わる形は、必須の照合に入っていない
-        self.assertFalse(any(m in names for m in ('AnnotFlags', 'AnnotVendor', 'AnnotUsesOld', 'AnnotUsesNone', 'UnitCheck', 'UnitBadOff')))
+        self.assertFalse(any(m in names for m in ('UnitCheck', 'UnitBadOff')))
+        self.assertNotIn('AnnotHide の Qloss', names)          # HideResult の列は、どの版でも無い
 
-    def test_a_csv_without_the_loss_column_still_passes(self):
-        self.assertEqual(dd.failures(self.run_all(drop=[('AnnotPlain', 'Qloss'), ('AnnotRich', 'Qloss'), ('UnitRoomPlain', 'Q')])), [])
+    def test_a_csv_without_a_computed_column_fails_since_the_ci_run_showed_it_in_1272(self):
+        bad = dd.failures(self.run_all(drop=[('AnnotPlain', 'Qloss'), ('UnitRoomPlain', 'Q')]))
+        self.assertEqual(len(bad), 2)
+        self.assertIn('Qloss の列が無い', bad[0].name)
+        self.assertIn('Q の列が無い', bad[1].name)
+        self.assertEqual(dd.failures(self.run_all(hide_column=True)), [])          # AnnotHide の Qloss は、どの版でも無いので読まない
 
     def test_a_missing_state_column_fails_and_says_which_columns_exist(self):
         bad = dd.failures(self.run_all(drop=[('AnnotRich', 'T')]))
@@ -614,6 +711,19 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertEqual(dd.failures(self.run_all(perturb=0.2 * dd.tolerance_of('annot', 'AnnotPlain'))), [])
         self.assertTrue(any('UnitRoomDegC' in c.name for c in dd.failures(self.run_all(unit_perturb=1e-3))))
         self.assertEqual(dd.failures(self.run_all(unit_perturb=0.2 * dd.ANNOT_UNIT_TOL)), [])
+
+    def test_the_computed_variables_are_required_since_the_ci_run_showed_them(self):
+        self.assertEqual(dd.failures(self.run_all(qloss_perturb=0.2 * dd.AN.G * dd.tolerance_of('annot', 'AnnotPlain'))), [])
+        self.assertTrue(any('AnnotRich の Qloss' in c.name for c in dd.failures(self.run_all(qloss_perturb=1e-3))))
+        self.assertTrue(any('UnitRoomDegC の Q' in c.name for c in dd.failures(self.run_all(q_perturb=1.0))))
+        self.assertEqual(dd.failures(self.run_all(q_perturb=0.2 * dd.AN.KP * dd.ANNOT_UNIT_TOL)), [])
+
+    def test_a_flag_room_must_show_the_euler_error_and_the_others_the_exact_solution(self):
+        with mock.patch.object(dd.O, 'run_language_model', fake_factory()):
+            checks = dd.annot_live_variants()
+        self.assertEqual(dd.failures(checks), [])
+        self.assertEqual(len(checks), 4 * 3)
+        self.assertAlmostEqual(dd.ANNOT_EULER_ERROR, float(ACC['AnnotFlags']['max_T_error_all_rows']), delta=dd.ANNOT_EULER_TOL)
 
     def test_a_wrong_equation_count_fails(self):
         bad = dd.failures(self.run_all(wrong_count=3))
@@ -656,7 +766,7 @@ class StrictChecksWithoutOmc(unittest.TestCase):
     def test_what_happened_is_printed_to_the_log(self):
         buf = io.StringIO()
         with redirect_stdout(buf), mock.patch.object(dd.O, 'run_language_model', fake_factory()):
-            checks = dd.annot_live_version_dependent()
+            checks = dd.annot_live_version_dependent() + dd.annot_live_variants()
         out = buf.getvalue()
         for key in ('LANG-DIAG|AnnotHide|HideResult: Qloss column in AnnotPlain True, in AnnotHide False', 'LANG-DIAG|AnnotHide|-ignoreHideResult: Qloss column True',
                     'LANG-DIAG|AnnotEval+override|sim_messages: It is not possible to override', 'LANG-DIAG|AnnotPlain|defaults: AnnotPlain no arguments: stopTime 20000.0',

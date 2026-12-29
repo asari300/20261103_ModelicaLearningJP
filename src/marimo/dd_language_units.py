@@ -165,14 +165,14 @@ def _(dd, mo):
     mo.md("\n".join([
         "## `.mo` の実行: annot のモデルを omc で動かす",
         "",
-        "`src/Modelica/language-experiments/annot/` のモデルを 1 つずつ omc で検査し、実行する。必ず読むのは、式と変数の数、状態 T の厳密解との差、同じ式のモデルどうしの T の差、構文の誤りが結果を出さないこと。",
+        "`src/Modelica/language-experiments/annot/` のモデルを 1 つずつ omc で検査し、実行する。必ず読むのは、式と変数の数、状態 T と計算された Qloss・Q の厳密解との差、同じ式のモデルどうしの T の差、旗・ベンダー・uses を付けた室の T、構文の誤りが結果を出さないこと。",
         "列の消え方、`-override` の効き方、`experiment` の既定、単位の警告、`uses` の警告、旗の名前は、版で変わる。起きたことを `LANG-DIAG` の行に出し、落とさない。",
         "method は `dassl`（既定値の確認の実行だけ、method も omc に任せる）、許容誤差と刻みは各モデルの experiment 注釈の値。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+        "| CI の 1.27.2 | 動いた。列・既定・警告の写しは `data/language-ci-1272/diag_run52495073518.csv`。Qloss・Q・旗の室の T の厳密解との照合は、そのあとで必須に上げた（CI ではこれから） |",
     ]))
     return
 

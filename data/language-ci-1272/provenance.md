@@ -192,3 +192,31 @@
 
 - `FnHoldExt|rows: 242, max |T - exact|: 7.10543e-15, max |Q - exact|: 112.259 (rows measured 242), Q min: -111.111, Q max: 111.111, exact Q min: 1.14817, exact Q max: 62.6877`。`T` は厳密解と一致し、`Q` の値は ±111.111 W（= C × 4 K / 3600 s、C = 1e5 J/K）の範囲にあって、厳密解の範囲（1.148〜62.69 W）の外にも出る。
 - この `rows:` の行は、ノートが `Q` の最大・最小だけを出した版のもの。`Q` の符号・値の種類・標本は、S271 が足した行（`Q rows:`・`Q samples`・`max |C der(T) - Q|`）が次の run から出す。`FnRecordCopy` の値も、S271 が足した行が次の run から出す。
+
+## run 52495073518（S273、2026-12-29）
+
+ファイル: `diag_run52495073518.csv`（列は上と同じ。23 のラベル、190 行）。S266 の annot の 21 モデルと、`-override` を付けた 2 つのラベル（`AnnotPlain+override`・`AnnotEval+override`）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52495073518（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・8fe8538（S266 のマージ） |
+| 日付 | 2026-12-29（run の作成 09:51 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162402586872）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`（6272 行） |
+
+取り方は `src/Modelica/language-experiments/annot/extract_ci_1272_annot.py`（S262 の `extract_ci_1272.py` の規則を引く）。違いは 2 つ。ノートが各 run のあとに書く行（`defaults:`・`HideResult:`・`T max error`・`unit warning:`）は、その run のブロックの行なので、1 つのラベルの全部のブロックを順に写す（各ブロックは最初の `--- ` の見出しまで。前に写したブロックと同じものは省く）。行の番号はラベルの中で通す。
+
+読み取れること（この run のログに在ること）:
+
+- 21 モデルとも、手元の 1.28.0-dev.beta.2 と同じ列が出た（`AnnotHide` だけ `Qloss` が無い。`-ignoreHideResult` を付けると出る）。単位の部屋の列は `time, T, der(T), Q`、`UnitCheckDot`・`UnitCheckString` は `Qw` も出る（式 3・変数 3）。
+- 引数なしの `simulate` は注釈の値（終了 2e4・100 区間・許容 1e-10）、`stopTime = 1e4` だけ渡すと終了だけが 1e4、`tolerance = 1e-6` だけ渡すとそこだけが変わった。`AnnotNoExp` は終了 1.0・500 区間・許容 1e-6。手元と同じ。
+- `AnnotEval` への `-override=Q=1000` は警告 `It is not possible to override the following quantity: Q`（`It seems to be structural, final, protected or evaluated or has a non-constant binding.`）つきで無視された。`AnnotPlain` の `-override` には警告が無い。手元の記録（`data/language-annot/diag.json`）の通常の run の `sim_messages` には `Integration method dassl is deprecated ...` の行があるが、この run の `-override` の run の `sim_messages` には無い（手元の `-override` の run の `sim_messages` は記録していないので、比べられない）。
+- `AnnotFlags` は `simflags = '-lv=\'LOG_STATS\' -s=\'euler\''` が渡り、統計が出て（`statistics in messages: True`）、T の最大誤差は 9.394e-02（手元は 9.39e-02）。`AnnotVendor`・`AnnotUsesOld`・`AnnotUsesNone` の T の最大誤差は 4.759e-09（手元は 4.774e-09）。
+- `uses` の警告 2 つは、手元と同じ文。
+- `BrokenAnnot` は `[...BrokenAnnot.mo:13:42-13:43:writable] Error: No viable alternative near token: ,` と `Class BrokenAnnot not found in scope <top>.`。結果は出なかった。手元との違いは、`Failed to load package BrokenAnnot (default) using MODELICAPATH <OMLIB>/.`（手元は `using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.`）。
+- 単位の警告: `UnitCheckBad` は `Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset`（手元は `Kp*(Tset - T)`）と、`W` と `K` の 2 つの部分式の組が、**3 回**出た（`Warning:` の行は 6 行。手元は 1 組・2 行）。出た段は `check` と `sim`（手元と同じ）。**旗を付けない `UnitBadOff` も、同じ警告の組が 3 回、`check` の段だけに出た**（手元と同じ形で、1.27.2 でも）。`UnitCheckGood`・`UnitCheckTrap`・`UnitCheckDot`・`UnitCheckString` は警告なし（`W/(m2K)` も警告なし）。
+- `Check of <モデル> completed successfully.`・`Class <モデル> has 2 equation(s) and 2 variable(s).` の文は 1.27.2 の言い方で、手元の `The model is globally balanced with 2 equation(s) and variable(s).` とは違う。`UnitCheckBad` の検査の文に `with N warning(s)` は付かない。
+- 写しに無いこと: 警告 3 回のうち、どれがどの段か（段ごとの文は写していない）、`Qloss`・`Q` の値（ログは列名だけ）。
