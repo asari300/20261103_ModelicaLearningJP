@@ -1,0 +1,46 @@
+# S260 `language-events-first`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-29 |
+| ブランチ | `feature/s260-language-events-first` |
+| worktree | `.git-worktree/s260-language-events-first` |
+| Phase | 本編の掘り下げ資料 |
+| セッション文書 | `doc/sessions/S260-language-events-first/` |
+| セッション記録 | 親が `log/sessions/` にコピーする |
+
+## 依頼
+
+親のブリーフ。言語の資料の events の持ち分のうち、L1-3「離散事象の書き方」と L2-7「不連続の滑らかな置き換え」を、S249 の部品に乗せて書く。出典の番号は [1185]〜[1194] が割り当てられたが、新しい出典は要らず [310] と [1155]・[1156] を引いた。S257（names）と S259（arrays の監査）が並行。
+
+## 決めたこと
+
+- 必須は状態と厳密な折れ線の解だけ。離散変数・カウンターは在れば見る（親の連絡、S256 の 1.27.2 の csv の事実）。
+- 事象の数・刻み・棄却は比べず、`LANG-DIAG` の行に出す。
+- 許容: 室温 1e-6 度、積算時間 0.01 s、エネルギー 5 J。
+- 帯の無いサーモスタットは止まらないのでモデルを消し、ページに記録なしと書いた。
+- ファイル名 `events.py` を `language_events.py` にした（`tests/test_language_events.py` と同名の import 衝突を避ける）。
+- 親の連絡（S259 の監査の抜け）を取り込んだ: 全称の言い方（「反比例して増え続ける」「幅の 2 乗」）を、記録した点の範囲（4 つの幅、h = 25〜400 s の 5 点）に限る文に直し、入切 × 幅が 15 % 以内で一定であることを試験に足した。必須の列は無ければ落ち、任意の列は `optional=True` と書き分けてある。診断が名指す変数に依る主張は書いていない。
+- CI の run: 【親が記入】
+
+## やったこと
+
+- 新しく作った: ページ 2（`l1-3-discrete-events.md` 本文 3431 字、`l2-7-smooth-noevent.md` 2855 字）、演習 `exercises/events.md`（6 問）、モデル 18 本と `refresh_language_events.py`（`src/Modelica/language-experiments/events/`）、`src/Python/language/language_events.py`、記録 `data/language-events/`、`tests/test_language_events.py`、ノート `src/marimo/dd_language_events.py`。
+- 変えた: `src/marimo/_dd_language.py`（末尾に events の節）、`tests/test_marimo_dd_language.py`（`PAGE_OF`・`LIVE_CALL`）、`tests/validation_groups.json`、ノートと書いたページの数の文書と 3 つの試験（80 → 81、44 → 45、書いたページ 5 → 7）、入口・用語集・台帳（L06・L07 を「有」）。
+
+## 検証
+
+手元の omc は 1.28.0-dev.beta.2（1.27.2 はこの機械にない。CI は main に入ったあとの run）。
+
+- 記録の生成: `refresh_language_events.py` を実行（22 実行）。
+- 厳密な量: 室温の最大誤差 2.1e-8（`ThermoWhen`）、積算時間の誤差 6.8e-6 s、入切 7 回・事象 15 回、`ThermoReinit` の `E` の最後 1190276.19 J・戻し 2 回。
+- 試験: `test_language_events` 60 件 OK、`test_marimo_dd_language` 46 件 OK、`test_deep_dive_shape` 24 件 OK、`test_marimo_prose_numbers` 6 件・`test_entry_docs_counts` 3 件・`test_fix_propagation_notebooks` 13 件・`test_curriculum_gaps`・`test_references_status`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_ci_run_numbers` OK。
+- ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1`）: 手元で約 2 分、終了コード 0、`marimo check` 0 件。
+- ブラウザ（`marimo_browser_check.py`）: ノート 1 本、部品 3、変化を確かめた 3、不具合 0（ボタンは 64.7 秒、40 件の量・不一致 0）。
+- yomiyasu: 読点を L1-3 で 5 か所、L2-7 で 3 か所外した。
+- 通っていない・未実行: 1.27.2 での実行（18 モデル）。fmi・ssp・protocols・lang の任意群は未実行。
+
+## 残したこと
+
+- 1.27.2 の STRICT と `LANG-DIAG` の行の確認（親）。離散変数の列が csv に出るかは【未確認】。
+- events の残りは L3-1（状態機械）。

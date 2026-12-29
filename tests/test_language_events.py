@@ -349,6 +349,13 @@ class PagesAndClaims(unittest.TestCase):
         self.assertAlmostEqual(E.fall_time(6, 3), 2772.59, places=2)
         self.assertAlmostEqual(E.rise_time(3, 6), 2238.46, places=2)
 
+    def test_switchings_are_nearly_inversely_proportional_to_the_width(self):
+        # ページの「ほぼ反比例」は、記録した 4 つの幅の（入切 × 幅）が 15 % 以内で一定、ということ
+        bands = [r for r in SWITCH if r['model'] == 'ThermoWhen']
+        self.assertEqual(len(bands), 4)
+        products = [int(r['switchings_exact']) * (float(r['Thigh']) - float(r['Tlow'])) for r in bands]
+        self.assertLess(max(products) / min(products), 1.15, products)
+
     def test_the_band_table_is_the_record(self):
         for r in SWITCH:
             if r['model'] != 'ThermoWhen':

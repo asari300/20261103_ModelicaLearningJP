@@ -280,7 +280,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 `book/deep-dive/solvers/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。調査（`doc/research/solvers-2026-12-16*.md`）で原文と照合したものは `本文`、要約や書誌だけのものは `要旨`。
 
 [309] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py — SciPy `solve_ivp` の実装（`method` の説明。掘り下げ L1-3・L1-5） 〔本文、2026-12-17；S136 で再取得〕
-[310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3） 〔本文、2026-12-16〕
+[310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3。language L1-3 は `-lv=LOG_STATS`・`-mei`・`-noEventEmit` の説明） 〔本文、2026-12-29〕
 [311] https://www.netlib.org/ode/ddassl.f — netlib `ddassl.f`（DDASSL の冒頭の説明。掘り下げ L1-3） 〔本文、2026-12-17；S136 で再取得〕
 [312] https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods — Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L1-4） 〔要旨、2026-12-16〕
 [313] https://doi.org/10.1007/978-3-540-78862-1 — Hairer・Nørsett・Wanner『Solving Ordinary Differential Equations I: Nonstiff Problems』（書誌のみ。掘り下げ L1-4） 〔要旨、2026-12-16〕

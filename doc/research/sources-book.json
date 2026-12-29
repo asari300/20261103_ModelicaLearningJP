@@ -4502,11 +4502,18 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得して `-lv=LOG_STATS`・`-mei`・`-noEventEmit` の説明を読んだ（掘り下げ language L1-3。S260）。ほかの旗は読んでいない【未確認】。",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "-s の説明: 「dassl (default) - BDF method - implicit (dense solver), variable step size control, adaptive order 1-5, event location」。S119 の照合（V01・V02）と同じページを 2026-12-16 に再取得して読んだ。",
       "read_level": "body",
-      "checked_on": "2026-12-16"
+      "checked_on": "2026-12-29"
     },
     {
       "id": 311,
