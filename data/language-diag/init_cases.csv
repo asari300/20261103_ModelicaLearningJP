@@ -13,6 +13,7 @@ nl_nls,InitNonlin,,,-lv=LOG_NLS,1,1,0,1,1,True,False,False,False,False,False,Fal
 nl_neg,InitNonlin,T(start=-300),,,1,1,0,1,1,True,False,False,False,False,False,False
 nl_none,InitNonlin,Q=-1000,,,1,1,0,1,1,False,False,False,False,False,False,True
 nl_none_nls,InitNonlin,Q=-1000,,-lv=LOG_NLS,1,1,0,1,1,False,False,False,False,False,False,True
+nl_none_init,InitNonlin,Q=-1000,,-lv=LOG_INIT,1,1,0,1,1,False,False,False,False,False,False,True
 alg,InitAlg,,,,1,2,1,2,2,False,False,True,True,False,False,False
 alg_free,InitAlg,Qh(fixed=false),,,1,1,0,2,2,True,False,False,False,False,False,False
 start,InitStart,,,,1,1,0,1,1,True,False,False,False,False,False,False

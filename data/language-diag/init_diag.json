@@ -223,6 +223,22 @@
     "sim_messages": "Simulation execution failed for model: InitNonlin_Q__1000\nLOG_NLS           | info    | initialize non-linear system solvers\n|                 | |       | | 1 non-linear systems\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_NLS           | info    | update static data of non-linear system solvers\nLOG_NLS           | info    | ############ Solve nonlinear system 3 at time 0 ############\n|                 | |       | | initial variable values:\n|                 | |       | | | [ 1]                              T  =              300\t\t nom =                1\n|                 | |       | | Solution status: FAILED\n|                 | |       | | |  number of iterations           : 4418\n|                 | |       | | |  number of function evaluations : 6415\n|                 | |       | | |  number of jacobian evaluations : 2749\n|                 | |       | | | solution values:\n|                 | |       | | | [ 1]                              T  =        -107.7376\nLOG_NLS           | warning | nonlinear system 3 fails: at t=0\nLOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.\n|                 | |       | For more information please use -lv LOG_NLS.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\nLOG_NLS           | info    | free non-linear system solvers\n",
     "produced_result": false
   },
+  "nl_none_init": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "Q=-1000",
+    "options": "",
+    "flags": "-lv=LOG_INIT",
+    "check_text": "Check of InitNonlin_Q__1000 completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "Simulation execution failed for model: InitNonlin_Q__1000\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | info    | ### START INITIALIZATION ###\nLOG_INIT          | info    | updating min-values\nLOG_INIT          | info    | updating max-values\nLOG_INIT          | info    | updating nominal-values\nLOG_INIT          | info    | updating primary start-values\nLOG_INIT          | info    | initialization method: symbolic        [solves the initialization problem symbolically - default]\nLOG_INIT          | warning | The system might not be able to initialize because the iteration variables listed below have no suitable start values. The model was probably developed with another tool that selects different iteration (tearing) variables, so its start values may apply to other variables than the ones OpenModelica iterates on here. Try providing start values for the iteration variables below, or a different tearing method (e.g. --tearingMethod=omcTearing).\n|                 | |       | | [1] Real T(start=300, nominal=1)\nLOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.\n|                 | |       | For more information please use -lv LOG_NLS.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "produced_result": false
+  },
   "alg": {
     "omc": "v1.28.0-dev.beta.2+cmake",
     "model": "InitAlg",

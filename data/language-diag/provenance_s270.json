@@ -3,7 +3,7 @@
   "msl": "4.1.0",
   "date": "2026-12-29",
   "command": "python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py",
-  "models": "src/Modelica/language-experiments/diag/Init*.mo (5 models, 18 runs with modifications and flags)",
+  "models": "src/Modelica/language-experiments/diag/Init*.mo (5 models, 19 runs with modifications and flags)",
   "explicit_run": {
     "method": "dassl",
     "note": "tolerance, stop time and interval are read from the experiment annotation of each model; options (-d=) go to setCommandLineOptions, flags (-lv=) to simulate as simflags"

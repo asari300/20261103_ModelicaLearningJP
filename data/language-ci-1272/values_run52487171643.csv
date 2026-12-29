@@ -1,0 +1,5 @@
+model,line,text
+FnHoldExt,1079,"rows: 242, max |T - exact|: 7.10543e-15, max |Q - exact|: 112.259 (rows measured 242), Q min: -111.111, Q max: 111.111, exact Q min: 1.14817, exact Q max: 62.6877"
+BrokenAssert,2044,"rows: 14, last time: 2600.0, last T: 4.779542230744856"
+ThermoNoInit,2280,"rows: 202, last time: 20000.0, T max: 0.0"
+BrokenLoop,2286,"rows: 8, last time: 500.0, last T: 1.175030973484919"

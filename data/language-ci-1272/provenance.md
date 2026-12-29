@@ -171,3 +171,25 @@
 - `FnHoldExt`（`external "C"` の erf、`derivative` なし）は、checkModel が `completed successfully`・式 2・変数 2 で、結果が出た（列 `time, der(T), Q, T`）。手元の 1.28.0-dev.beta.2 は simulate で `... w.r.t. "time" is non-existent` と `Pantelides failed` で止める。1.27.2 が `Q` をどう作ったかは【未確認】。
 - 壊した 8 モデルは、1.27.2 でも全部、結果が出なかった（`columns:` の行が無い）。`BrokenFnEq` は先に `Function double has more than one algorithm section or external declaration.` が出る。`BrokenFnSlot` の文は `Slot Tc already filled in a function call in component .`。
 - `WarnFnImpure` は手元と同じ警告が出て、結果も出た。`FnRecord`・`FnRecordOut`・`FnRecordCopy` の列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`（関数の戻り値を束縛した `G`・`C` も出た）。`FnArrayOut` は `time, T, der(T), R[1], R[2], R[3]`。
+
+## run 52487171643（S270、2026-12-29）
+
+ファイル: `values_run52487171643.csv`（列は上と同じ。4 行）。ノートが `LANG-DIAG|<モデル>|rows: …` の形で出した、結果の行数・最後の時刻・誤差の行だけを写した。診断の文面の写しではない。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52487171643（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・d731e01（S269 のマージ） |
+| 日付 | 2026-12-29（run の作成 09:03 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162375980435）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+
+取り方（`src/Modelica/language-experiments/diag/extract_ci_1272_values.py`）: ジョブのログから `LANG-DIAG|` で始まる行（5788 行）を集め（`Error -` は `Error:` に戻す）、`BrokenAssert`・`BrokenLoop`・`ThermoNoInit`・`FnHoldExt` の `rows:` の行を 1 回ずつ写した。同じ行がノートの 2 つの節から 2 回ずつ出る。
+
+読み取れること（この run のログに在ること）:
+
+- `BrokenAssert`: 結果は 14 行で、最後の時刻は 2600.0 s、最後の T は 4.779542230744856。手元の 1.28.0-dev.beta.2 の記録（14 行・2600 s・4.77954223）と、行数と時刻が同じで、T の差は 2e-9 未満。`assert` の文は、結果が出たモデルの `simulate` の messages なので、このログには無い。
+- `BrokenLoop`: 結果は 8 行で、最後の時刻は 500.0 s、最後の T は 1.175030973484919。手元の版は 600 s の行まで出た（`data/language-events/counts.csv`）。
+- `ThermoNoInit`: 202 行・最後の時刻 20000.0 s・T の最大 0.0。
+- `FnHoldExt`: 242 行。`T` の最大誤差 7.10543e-15、`Q` の最大誤差 112.259（厳密解の `Q` は 1.14817〜62.6877、結果は -111.111〜111.111）。

@@ -41,6 +41,7 @@ CASES = {
     'nl_neg': ('InitNonlin', 'T(start=-300)', [('T(start = 300)', 'T(start = -300)')], '', ''),
     'nl_none': ('InitNonlin', 'Q=-1000', [], '', ''),
     'nl_none_nls': ('InitNonlin', 'Q=-1000', [], '', '-lv=LOG_NLS'),
+    'nl_none_init': ('InitNonlin', 'Q=-1000', [], '', '-lv=LOG_INIT'),
     'alg': ('InitAlg', '', [], '', ''),
     'alg_free': ('InitAlg', 'Qh(fixed=false)', [('Qh(start = 0, fixed = true)', 'Qh(start = 0)')], '', ''),
     'start': ('InitStart', '', [], '', ''),
@@ -120,7 +121,7 @@ def main():
     prov = {
         'omc': O.omc_version(), 'msl': O.MSL, 'date': datetime.date.today().isoformat(),
         'command': 'python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py',
-        'models': 'src/Modelica/language-experiments/diag/Init*.mo (5 models, 18 runs with modifications and flags)',
+        'models': f'src/Modelica/language-experiments/diag/Init*.mo (5 models, {len(CASES)} runs with modifications and flags)',
         'explicit_run': {'method': 'dassl', 'note': 'tolerance, stop time and interval are read from the experiment annotation of each model; options (-d=) go to setCommandLineOptions, flags (-lv=) to simulate as simflags'},
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin). These models are run on 1.27.2 by the openmodelica job of CI after the merge into main (the run number is written in the work log by the parent)',
         'dassl_warning': 'this version warns that dassl is deprecated (use ida); the run still works',
