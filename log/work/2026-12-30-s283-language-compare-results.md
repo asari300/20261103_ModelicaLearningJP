@@ -1,0 +1,41 @@
+# S283 `language-compare-results`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-30 |
+| ブランチ | `feature/s283-language-compare-results` |
+| worktree | `.git-worktree/s283-language-compare-results` |
+| Phase | 本編の掘り下げ資料 |
+| セッション文書 | `doc/sessions/S283-language-compare-results/` |
+| セッション記録 | 親が `log/sessions/` に入れる |
+| CI | 【親が記入】 |
+
+## 依頼
+
+言語の資料の持ち分 `analysis` で、(A) L2-12「結果の比較の作法」を書く、(B) L1-6・L2-10 に CI の omc 1.27.2（run 52532929014）で読めた事実を入れ、`linearize` の照合を STRICT の必須に上げる（omc の実行は 10 回のまま）、(C) `tests/marimo_strict.py` の `MarkdownIndentTest.scan` のコメントの数を直す。
+
+## 決めたこと
+
+- `compare_results`（補間して全部の行で最大差）・`jump_times`・`jump_time_errors` を `analysis.py` に足した（標準ライブラリだけ）。同じ時刻の行は左どうし・右どうし、近い時刻は `time_tol` で 1 つの組にする。
+- 記録は手元の omc で `ThermoWhen` を 5 回（200 区間 × 許容 1e-10・1e-8・1e-6・1e-4、30 区間 × 1e-10）動かして `data/language-analysis/compare_*.csv` に置いた。STRICT の omc のセルは増やさず、10 回のまま。
+- 必須に上げた `linearize` の量は、1.27.2 と手元で同じだった量だけ。行列の最後の桁（2 要素）と `LinNoIO` の列は記録だけ。
+- 許容の話は、記録の比を計算して書いた（応答 7.9〜28 倍、放射 250〜768 倍、このページの 4 通り 37〜214 倍。`SAFETY` 1000 倍は最大に対して 1.3 倍）。ヘッダの「10 倍ほど」は直していない。
+- 既定のまま進めて判断を待つ事項は、解説書の「次回」に 1 件 1 行。
+
+## やったこと
+
+- B（コミット a9719f83）: `diag_run52532929014.csv`（107 行）・台帳（`ci_runs.csv` 1 行、`ci_jobs.csv` 15 行）・provenance・`_dd_language.py` の必須の照合・L1-6・L2-10・試験（`Ci1272` など）。
+- C（コミット 634e2ed4）: コメントを「11 の omc のセル（ch05・ch08・ch09・ch10 と dd_language の analysis・arrays・data・diag・events・names・units に 1 つずつ）の mo.md 22 個」に直した（試験の論理は変えていない）。数え方: `src/marimo/*.py` を `ast` で読み、「STRICT なのに omc が無い」を含む関数（セル）を探して、その中の `mo.md(` の呼び出しを数えた。11 本のノートに 1 つずつ、`mo.stop` の引数と最後の `mo.md` の 2 個ずつで 22。`ch21_fmu_export_solver.py` は STRICT がコメントに出るだけで omc のセルではない。analysis と data の STRICT の枝の `mo.md` は、1 行の文と数字だけ（表・見出し・箇条書きなし）。
+- A（コミット 6d1f3c9b と、このあとの文書）: `l2-12-compare-results.md`、`refresh_language_compare.py`、記録 4 ファイル、`fig_language_compare.py` と図、演習 3 問、ノートの節、`_dd_language.py` の compare の節、用語 4 件、台帳 [1217] の取得の check、索引・件数の文書（20 → 21）。
+- main（4b58cc9d）を取り込んだ。衝突は `ci_runs.csv`・`ci_jobs.csv`・`provenance.md` の追記どうしで、両方残した。
+
+## 検証
+
+- 手元の omc の実行: `refresh_language_compare.py` で 5 回（omc 1.28.0-dev.beta.2）。ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1`、手元の omc 1.28.0-dev.beta.2）を 1 回実行し、終了コード 0。`LANG-DIAG|Lin…` は 115 行（以前の 107 行に結果の行数の行 8 行が増えた）。omc 1.27.2 では L2-12 の 5 回は未実行。
+- `tests.test_language_analysis`: 101 件 OK（以前から 21 件増。`CompareFunction` 9 件・`CompareRecordAndPage` 12 件。演習 3 問の再計算は既存の試験の表に足した）。`tests.test_ci_run_numbers`・`test_marimo_dd_language`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_fix_propagation_*`・`test_references_status`・`test_curriculum_gaps`・`test_ch07_msl_usage`・`test_marimo_prose_numbers`: OK。
+- `build_figures.py --check`: 67 モジュール、710 ファイル、差 0、誤り 0。`build_slides.py`: 36 章 489 枚（変化なし）。`validate_repository.py`: 0 件。`check_docs.py`（session-docs）: スライド OK、リンク 1153 件 / 切れ 0 件。
+- サイト: `npm ci` と `npm run build`（249 ページ。248 から 1 増）、`tests/test_site_build.py` 18 件 OK。
+- `marimo check`（`dd_language_analysis.py`）: 指摘なし。ブラウザ（`marimo_browser_check.py`、omc のボタンは押さない）: 部品 6、変化を確かめた 5、不具合 0。
+- ページの字数: L2-12 は 3745（上限 3900）、L1-6 3806、L2-10 3306。
+- yomiyasu: L2-12 と解説書に `run`・`verify` を実行、読点 10 か所。
+- 漏洩検査: 差分の `/home/`・`/tmp/`・メール・トークンは試験の正規表現のみ。`git log main..HEAD --format=%ae` は noreply だけ。
