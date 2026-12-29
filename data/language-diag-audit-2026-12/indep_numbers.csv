@@ -1,0 +1,24 @@
+quantity,value
+Grow1 rows,102
+Grow1 distinct times,101
+Grow1 max |omc - exact| over all rows,4.774015849307034e-09
+WarnStart first T,3.0
+WarnStart max |omc - exact(T0=3)| over all rows,3.802336223657221e-09
+WarnStart max |omc - exact(T0=0)| over all rows,3.0
+BrokenAssert rows,14
+BrokenAssert last time,2600.0
+BrokenAssert last T,4.779542230744878
+BrokenAssert max |omc - exact| over its rows,1.644962388525073e-09
+time to reach 5 (s),2772.588722239781
+tau (s),4000.0
+exact T at 2600,4.77954223238984
+exact T at 2800,5.034146962085905
+SingFixed TA,20.0
+SingFixed TB,20.0
+SingFixed QA,400.0
+SingFixed QB,500.0
+SingFixed max |omc - exact|,0.0
+ConnOk wall.a.Q,800.0
+ConnOk max |omc - exact| of the four heat flows,0.0
+ConnForgot wall.a.Q,0.0
+ConnForgot wall.b.T,20.0

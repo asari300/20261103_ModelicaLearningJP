@@ -51,15 +51,15 @@
 
 E3・E4・E5 は `TA` と `TB` の 2 つしか含まないので、3 本の式に割り当てられる未知数は 2 つです。E1 は `QA` を決めますが、`QB` はどの式にも現れません。対応が付く式の最大数（最大マッチング）は 3 で、4 本のうち 1 本は割り当てられません。同じ数え方で、`SingFew` は 3 本の式に 4 つの未知数（割り当てられない未知数は 1 つ）、`SingMany` は 5 本の式に 4 つの未知数（割り当てられない式は 1 本）になり、omc が言う「1 本足りない」「1 本多い」と一致します。割り当てられない式の候補は、`SingMany` では E3・E4・E5 のどれでもありえます。omc が名指しするのは 1 本です。
 
-`SingSquare` では、式の数と変数の数が同じでも、式から未知数への対応が付かない式が 1 本あります。式の数だけを見ても気づけません。
+`SingSquare` では、式の数と変数の数が同じでも、式から未知数への対応が付かない式が 1 本あります。式の数だけを見ても気づけません。仕様の 4.7 も、式の数が合っていても特異になる例（`u = 0` と `C * der(u) = 0` で、同じ情報が 2 回与えられる）を挙げています [1158]。
 
 ## 直す
 
-足りないなら、割り当てられない未知数（`SingFew` の `TB`）の式を足します。多いなら、割り当てられない式の候補（`SingMany` の `TA = TB`）を消します。数が合っているのに解けないなら、割り当てられない未知数（`SingSquare` の `QB`）の式を足し、重なった式（`TA = TB`）を消します。つまり E2 を戻します。直したモデルは `SingFixed` で、結果は上の厳密解と一致しました。
+足りないなら、割り当てられない未知数の式を足します。`SingFew` の候補は `QA`・`QB`・`TB` の 3 つで、現れる式の数（`QA`・`QB` は 1 本、`TB` は 2 本）では選べません。omc は `TB` を名指しし、消した式も `TB = Tset` でした。多いなら、割り当てられない式の候補（`SingMany` の `TA = TB`）を消します。数が合っているのに解けないなら、割り当てられない未知数（`SingSquare` の `QB`）の式を足し、重なった式（`TA = TB`）を消します。つまり E2 を戻します。直したモデルは `SingFixed` で、結果は上の厳密解と一致しました。
 
 ## connect が作る式
 
-`connect` は、接続集合ごとに式を作ります。ポテンシャルの変数（温度）は等しいという式を k - 1 本、`flow` の変数（熱流）は和が 0 という式を 1 本です。どこにも接続されない `flow` の変数は、1 つだけの接続集合になり、0 に等しいという式が付きます [1160]。
+`connect` は、接続集合ごとに式を作ります。ポテンシャルの変数（温度）は等しいという式を k - 1 本、`flow` の変数（熱流）は和が 0 という式を 1 本です（仕様 9.2 の例では、3 つの端の集合から等式が 2 本できます）。どこにも接続されない `flow` の変数は、1 つだけの接続集合になり、0 に等しいという式が付きます [1160]。
 
 接続の誤りを、`Fix`（温度を保つ）と `Cond`（熱コンダクタンス）で作りました。
 
@@ -69,7 +69,7 @@ E3・E4・E5 は `TA` と `TB` の 2 つしか含まないので、3 本の式�
 | ConnForgot | 壁の外側をつなぎ忘れた | 8・8 | 診断なし。熱流がすべて 0、壁の外側の温度は 20 |
 | ConnDoubleFix | 外側に 2 つ目の温度源をつないだ | 10・10 | 出ない。`Found equation without time-dependent variables: right2.T0 = right.T0` |
 
-つなぎ忘れは、`flow` の 0 の式が足されるので式の数は変わらず、診断も出ません。結果は出ますが、モデルは別物です。`ConnDoubleFix` は、2 つの温度源が同じ接続集合に入り、`flow` の変数が 2 つあるのに和の式は 1 本なので、対応が付かず（最大マッチングは 10 本中 9 本）、構造的に特異です。この例では式の数が変わらず、「足りない」「多い」と言われませんでした。つなぎ忘れで「足りない」と言われる形は、作れませんでした。
+つなぎ忘れは、`flow` の 0 の式が足されるので式の数は変わらず、診断も出ません。結果は出ますが、モデルは別物です。`ConnDoubleFix` は、2 つの温度源が同じ接続集合（3 つの端）に入ります。温度の側では、等式 2 本と温度源の式 2 本が 3 つの温度を決めるので 1 本余り、`flow` の側では、和の式 1 本が `right.p.Q` と `right2.p.Q` の 2 つを決められません。対応が付かず（最大マッチングは 10 本中 9 本）、構造的に特異です。診断が言う `right2.T0 = right.T0` は温度の側で、温度源を同じ 0 度にしても同じ診断で止まりました（監査の実験）。診断に `structurally singular` の語は出ません。この例では式の数が変わらず、「足りない」「多い」と言われませんでした。コネクタが仕様の釣り合い（`flow` の数が、それ以外の変数の数と等しい。9.3.1）を守るかぎり、つなぎ忘れで「足りない」と言われる形は、作れませんでした。`flow` の無いコネクタ（仕様の違反で、omc は `Connector p is not balanced` と警告します）なら作れ、つなぎ忘れで `Too few equations` と言われました（監査の実験）。
 
 ## 数値的な特異
 
@@ -77,7 +77,7 @@ E3・E4・E5 は `TA` と `TB` の 2 つしか含まないので、3 本の式�
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/SingFixed.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv) です。手元の omc は 1.28.0-dev.beta.2 で、**新しいモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** 対応表と最大マッチングは `src/Python/language/diag.py` に実装し、`.mo` の式から作った表を omc の式・変数の数と突き合わせます。
+モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/SingFixed.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv) です。手元の omc は 1.28.0-dev.beta.2 で、**新しいモデルを CI の 1.27.2（run 52452157985）で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** 診断の鍵の語は手元の版と同じで、`ConnDoubleFix` の診断も同じ文でした（[L1-5](l1-5-read-diagnostics.md) の版の表）。 対応表と最大マッチングは `src/Python/language/diag.py` に実装し、`.mo` の式から作った表を omc の式・変数の数と突き合わせます。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
@@ -99,8 +99,8 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は、新しいモデルを CI で動かした結果を数値例の節に書いた。
-- [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.7 の Balanced Models の節を読んだ）。
-- [1160] [Modelica Language Specification 3.6 の第 9 章 Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（確認日 2026-12-29。9.2 の接続集合から式を作る節（ポテンシャルは等号、`flow` は和が 0。接続されない `flow` は 1 要素の集合）を読んだ）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は、新しいモデルを CI の run 52452157985 で動かした結果を数値例の節に書いた（文面の写しは `data/language-ci-1272/`）。
+- [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.7 の Balanced Models の節（局所と大域の釣り合いの定義と、釣り合っても特異になる例）を読んだ）。
+- [1160] [Modelica Language Specification 3.6 の第 9 章 Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（確認日 2026-12-29。9.2 の接続集合から式を作る節（ポテンシャルは等号、`flow` は和が 0。接続されない `flow` は 1 要素の集合）と、9.3.1 のコネクタの釣り合い（`flow` の数 = それ以外の変数の数）を読んだ）。
 - 最大マッチングによる構造的な解ける・解けないの判定は、このページの Python の実装と実験で、出典に結び付けていない。
-- 【未確認】OpenModelica の手引きの診断の節。数値的な特異の例。1.27.2 での新しいモデルの診断の文面。
+- 【未確認】OpenModelica の手引きの診断の節。数値的な特異の例。

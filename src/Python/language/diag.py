@@ -92,7 +92,8 @@ def incidence_of(model):
     return eqs, [[u for u in unknowns if u in set(IDENT.findall(e))] for e in eqs], unknowns
 
 
-# ConnDoubleFix and the other connect models: the equations that omc counts (the flattened model), written by hand.
+# ConnDoubleFix and the other connect models: the equations that omc counts (the flattened model), written by hand.  The potential equations of a set of three are the star
+# that omc writes (wall.b.T = right.p.T and wall.b.T = right2.p.T; S262: a chain right.T = right2.T gave 3 candidates for the surplus equation, the flattened model 4).
 # Unknowns: <instance>.p.T / .Q (left, right, right2), wall.a.T / .Q, wall.b.T / .Q.  Parameters (T0, G) are not unknowns.
 CONN_UNKNOWNS = ['left.T', 'left.Q', 'right.T', 'right.Q', 'wa.T', 'wa.Q', 'wb.T', 'wb.Q']
 COMMON = [('left.T = T0', ['left.T']), ('wa.Q + wb.Q = 0', ['wa.Q', 'wb.Q']), ('wa.Q = G (wa.T - wb.T)', ['wa.Q', 'wa.T', 'wb.T']),
@@ -101,7 +102,7 @@ CONN_EQS = {
     'ConnOk': COMMON + [('right.T = T0', ['right.T']), ('connect wb, right: potential', ['wb.T', 'right.T']), ('connect wb, right: flow sum', ['wb.Q', 'right.Q'])],
     'ConnForgot': COMMON + [('right.T = T0', ['right.T']), ('right.Q = 0 (not connected)', ['right.Q']), ('wb.Q = 0 (not connected)', ['wb.Q'])],
     'ConnDoubleFix': COMMON + [('right.T = T0', ['right.T']), ('right2.T = T0', ['right2.T']), ('connect wb, right, right2: potential 1', ['wb.T', 'right.T']),
-                               ('connect wb, right, right2: potential 2', ['right.T', 'right2.T']), ('connect wb, right, right2: flow sum', ['wb.Q', 'right.Q', 'right2.Q'])],
+                               ('connect wb, right, right2: potential 2', ['wb.T', 'right2.T']), ('connect wb, right, right2: flow sum', ['wb.Q', 'right.Q', 'right2.Q'])],
 }
 
 

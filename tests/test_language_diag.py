@@ -427,7 +427,7 @@ class PageL15(unittest.TestCase):
         self.assertIn('main の 5294536、2026-12-29', self.text)
 
     def test_it_says_what_the_new_models_did_on_1272(self):
-        self.assertIn('新しい 19 のモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと', self.text)
+        self.assertIn('新しい 19 のモデルを CI の 1.27.2（run 52452157985）で実行したところ、式と変数の数、壊した例が結果を出さないこと', self.text)
         self.assertIn('`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）', self.text)
         self.assertNotIn('run 52446793682', self.text)
         self.assertNotIn('全部が 1.27.2 で通', self.text)               # 合わなかった量があることを隠さない
@@ -520,7 +520,7 @@ class PageL28(unittest.TestCase):
         self.assertIn('数値的な特異', self.text)
         self.assertIn('【未実行】', self.text)
         self.assertIn('作れませんでした', self.text)
-        self.assertIn('新しいモデルを CI の 1.27.2 で実行したところ', self.text)
+        self.assertIn('新しいモデルを CI の 1.27.2（run 52452157985）で実行したところ', self.text)
         self.assertIn('原因は【未確認】', self.text)
 
     def test_the_references(self):
