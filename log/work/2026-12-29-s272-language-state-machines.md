@@ -41,7 +41,7 @@
 - サイト（`npm ci` と build）: 239 ページ、`tests/test_site_build.py` 18 件が通った。
 - 全 core（`scripts/validate_all.py`）: PASS 3419、失敗 1、スキップ 0（main の 2b5f1992 の 1 つ前までを取り込んだ木で 1705 秒。失敗した 1 件は S271 の `test_language_functions_audit` の「一部」の件数の正規表現 `12\d` が、出典の追加で 130 になって合わなくなったもの。`1[2-9]\d` に直し、その試験と、その後に取り込んだ main の差分の試験の束 291 件が通った。core の全体は、直したあとに回し直していない）
 - 1.27.2: L3-1 の新しいモデルは未実行（CI の初回で分かる）。1.27.2 の `BrokenLoop`・`ThermoNoInit`・`BrokenFinalRedeclare` は CI の run のログから写した値。
-- ステージした差分の漏洩検査: 追加行の検査で、ログイン名・ホスト名・メール・トークン・課金に関する語は該当なし。メール様の文字列 3 件は marimo の `@app.cell`、絶対パス様 1 件は試験の `assertNotIn`（記録の中に絶対パスが無いことの検査）。`git log main..HEAD --format=%ae` は noreply だけ
+- ステージした差分の漏洩検査: 追加行の検査で、決めた語の一覧（ログイン名・ホスト名・メール・トークン・金銭の語）は該当 0 件。メール様の文字列 3 件は marimo の `@app.cell`、絶対パス様 1 件は試験の `assertNotIn`（記録の中に絶対パスが無いことの検査）。`git log main..HEAD --format=%ae` は noreply だけ
 - CI: S272 自身の CI は、マージ後に親が確かめる。run: 【親が記入】
 
 ## 残したこと
