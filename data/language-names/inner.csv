@@ -1,0 +1,14 @@
+model,column,final,exact_final,max_error_all_rows,equations,variables,predicted_equations,predicted_variables
+InnerLab.Nested,roomA.T,9.93262053,9.93262053,1.982675e-09,8,8,8,8
+InnerLab.Nested,annex.room.T,19.8652411,19.8652411,3.965354e-09,8,8,8,8
+InnerLab.SubtypeInner,room.T,9.93262053,9.93262053,4.792069e-09,4,4,4,4
+InnerLab.InnerStructural,room.T,9.93262053,9.93262053,4.792069e-09,4,4,4,4
+InnerLab.Redeclared,roomA.T,9.93262053,9.93262053,6.653737e-09,8,8,8,8
+InnerLab.Redeclared,roomB.T,9.17915001,9.17915001,8.097967e-10,8,8,8,8
+InnerLab.EachWall,rooms[1].T,9.17915001,9.17915001,2.295431e-09,8,8,8,8
+InnerLab.EachWall,rooms[2].T,9.17915001,9.17915001,2.295431e-09,8,8,8,8
+InnerLab.InnerOuterBare,zone.room.T,0,0,0.000000e+00,4,4,4,4
+InnerLab.InnerOuterOffset,zone.room.T,14.8989308,14.8989308,7.555503e-09,4,4,4,4
+NoInner.Use,room.T,0,0,0.000000e+00,4,4,4,4
+InnerLab.DeclModifier,room.T,9.17915001,9.17915001,2.295431e-09,4,4,4,4
+InnerLab.ConstrModifier,room.T,9.8168436,9.81684361,7.704298e-09,4,4,4,4

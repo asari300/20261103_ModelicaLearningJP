@@ -1,0 +1,125 @@
+{
+  "NoInner.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of NoInner.Use completed successfully with 1 warning(s).\nThe model is globally balanced with 4 equation(s) and variable(s).\n2 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/NoInner.mo:28:5-28:20:writable] Warning: An inner declaration for outer component site could not be found and was automatically generated.",
+    "equations": 4,
+    "variables": 4,
+    "completed": true,
+    "ok": true,
+    "produced_result": true
+  },
+  "BrokenNotFound.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenNotFound.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenNotFound.mo:7:5-7:28:writable] Error: Variable vv not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenAmbiguous.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenAmbiguous.Use failed with 2 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:13:5-13:34:writable] Notification: From here:\n[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:14:5-14:34:writable] Error: v found in several unqualified import statements.\n[<REPO>/src/Modelica/language-experiments/names/BrokenAmbiguous.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenQualifiedClash.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenQualifiedClash.Use failed with 2 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:13:5-13:39:writable] Notification: From here:\n[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:14:5-14:39:writable] Error: Qualified import name v already exists in this scope.\n[<REPO>/src/Modelica/language-experiments/names/BrokenQualifiedClash.mo:15:5-15:15:writable] Error: Variable v not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenEncapsulated.Sealed.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenEncapsulated.Sealed.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenEncapsulated.mo:8:7-8:88:writable] Error: Variable v not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenShadowed.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenShadowed.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenShadowed.mo:10:5-10:66:writable] Error: Variable Lib1.v not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenOuterMod.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenOuterMod.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenOuterMod.mo:29:5-29:82:writable] Error: Modifier '(Tout = 5)' found on outer element site.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenInnerType.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenInnerType.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenInnerType.mo:34:5-34:24:writable] Error: Variable site.Tout not found in scope Room.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenRedeclareType.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenRedeclareType.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenRedeclareType.mo:35:5-35:25:writable] Error: Variable wall.Q not found in scope Room.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenConstrainedAccess.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenConstrainedAccess.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenConstrainedAccess.mo:41:5-41:55:writable] Error: Variable room.wall.k not found in scope Use.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFinalRedeclare.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFinalRedeclare.Use failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenFinalRedeclare.mo:31:5-31:53:writable] Notification: From here:\n[<REPO>/src/Modelica/language-experiments/names/BrokenFinalRedeclare.mo:41:15-41:39:writable] Error: Redeclaration of final component wall is not allowed.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenConstrainedAccess.UseInsulated": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenConstrainedAccess.UseInsulated completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "equations": 5,
+    "variables": 5,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "value": {
+      "kShown": 0.5
+    }
+  }
+}

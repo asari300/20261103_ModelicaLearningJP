@@ -52,7 +52,11 @@ def provenance(share):
 
 def experiment_of(share, model):
     """モデルの experiment 注釈 → {'start': , 'stop': , 'tolerance': , 'interval': }（.mo から読む）。"""
-    text = (O.EXPERIMENTS / share / f'{model}.mo').read_text(encoding='utf-8')
+    text = (O.EXPERIMENTS / share / f'{model.split(".")[0]}.mo').read_text(encoding='utf-8')
+    if '.' in model:        # パッケージ 1 つを 1 ファイルに書く形（names、S257）: ファイルの最初の名前がファイル、最後の名前が動かすクラス。そのクラスの本体の注釈を読む
+        last = model.rsplit('.', 1)[1]
+        body = re.search(rf'\b(?:model|block|record)\s+{last}\b.*?\bend\s+{last}\s*;', text, re.S)
+        text = body.group(0) if body else text
     m = re.search(r'experiment\(([^)]*)\)', text)
     if not m:
         raise ValueError(f'{model}.mo に experiment 注釈が無い')
