@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S251 marimo-hvac-claims-b3 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S251 marimo-hvac-claims-b3">
+
+<section class="slide" id="S01">
+  <span class="tag">S251 · 2026-12-29 · hvac</span>
+  <h1>第 3 束のノート 3 本の地の文を、関数の値に当てた</h1>
+  <p class="lead">89 件の主張のうち、7 件が誤りで 19 件が条件つきだった。関数とページの 3 件も直した。</p>
+  <div class="big">冬至は<b>夏至</b>、28 ℃ は<b>27 ℃</b>、0.60 は<b>0.65</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>A: 気象と空調機、地中熱と電気、熱源プラントのノートの地の文を、部品の関数を細かい格子で呼んで確かめる</li>
+    <li>B: 範囲の端を黙って返す関数、温度差 0 で落ちる関数、ページの条件の抜けの 3 件を、失敗する試験を先に書いて直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>主張 89 件の内訳</h1>
+  <table>
+    <tr><th>ノート</th><th>主張</th><th>成り立つ</th><th>条件つき</th><th>誤り</th></tr>
+    <tr><td>気象と空調機・VAV</td><td>23</td><td>21</td><td>1</td><td>1</td></tr>
+    <tr><td>地中熱・集熱器・放熱器・PV と電池</td><td>35</td><td>21</td><td>11</td><td>2</td></tr>
+    <tr><td>熱源プラント</td><td>31</td><td>20</td><td>7</td><td>4</td></tr>
+  </table>
+  <p>地中熱の原因の説明 1 件は、6 時間と 1 日で独立に確かめられなかった。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">誤りの例</span>
+  <h1>直した文</h1>
+  <table>
+    <tr><th>前</th><th>後</th><th>根拠</th></tr>
+    <tr><td>冬至の 6 つの時刻の太陽</td><td>夏至</td><td>モデルの dayNo は 172</td></tr>
+    <tr><td>28 ℃ 以上の設定は外挿</td><td>27 ℃ 以上</td><td>設定 27 ℃ で入口水が 27.0 ℃</td></tr>
+    <tr><td>負荷 0.15〜0.60 で成り立たない</td><td>0.15〜0.65</td><td>細かい格子でページと一致</td></tr>
+    <tr><td>数 % から 2 割ほど</td><td>2 割を超えるまで</td><td>最大 25.0 %</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">B</span>
+  <h1>関数とページの 3 件</h1>
+  <ul>
+    <li>圧力を保つ制御: 届かないとき、黙って端の速度を返さず、保てたかと実際の圧力を返す</li>
+    <li>煙突効果の 1 室: 温度差 0 は流量 0、室内が冷たいときは流れが逆向きになる（鏡像の対称を試験）</li>
+    <li>L3-9 の「流量 0.15〜0.65」に、蒸発器出口 8.89 ℃ の条件を足した（本文 3999 字）</li>
+  </ul>
+  <p>ページ・図・data の数字は変わらない（図の検査は 702 ファイルで差 0）。</p>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_marimo_dd_hvac_claims_b3 tests.test_hvac_followups_s251
+.venv/bin/python scripts/build_figures.py --check</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">89</span><span class="l">拾った主張</span></div>
+    <div class="kpi"><span class="n">26</span><span class="l">直した文</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">図の差</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>solve_fixed_speed の探索の上限（276 Pa）の扱い</li>
+    <li>地中熱の 6 時間と 1 日の原因の説明を、円筒熱源の実装で確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

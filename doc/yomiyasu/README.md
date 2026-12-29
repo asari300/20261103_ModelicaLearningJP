@@ -158,4 +158,5 @@
 | [S249-language-arrays-first](2026-12-26-S249-language-arrays-first.md) | S249 の L1-1 `language/l1-1-arrays-for.md` の地の文 | 短い主題のあとの読点を 6 か所外し、そのほかは直さなかった。run 1 回と verify は合った（候補 9 → 3）。「版」を「バージョン」に替える提案は採っていない |
 | [S250-marimo-hvac-claims-b2](2026-12-26-S250-marimo-hvac-claims-b2.md) | S250 の hvac の marimo ノート 6 本の地の文 | 短い主題の直後の読点を 1 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S252-language-ci-1272](2026-12-26-S252-language-ci-1272.md) | S252 の解説書（言語のノートの CI の修正）の地の文 | 短い主題のあとの読点を 1 か所外し、そのほかは直さなかった。run 1 回と verify は合った（候補 1 → 0）。「版」を「バージョン」に替える提案は採っていない |
+| [S251-marimo-hvac-claims-b3](2026-12-26-S251-marimo-hvac-claims-b3.md) | S251 の hvac の marimo ノート 3 本の、直した地の文 | lint の見直し候補は 0 件。推敲で直した箇所はなし。「版」を「バージョン」に替える提案は採っていない |
 | [S253-language-rangeprobe-1272](2026-12-26-S253-language-rangeprobe-1272.md) | S253 の解説書（RangeProbe の CI の修正）の地の文 | 短い主題のあとの読点を 1 か所外し、そのほかは直さなかった。run 2 回と verify は合った（候補 3 → 2）。「版」を「バージョン」に替える提案は採っていない |

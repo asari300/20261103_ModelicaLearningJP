@@ -350,10 +350,22 @@ class Vav:
         m1, m2 = self.branch_flow(p, y1), self.branch_flow(p, y2)
         return {'m1': m1, 'm2': m2, 'm_fan': m1 + m2, 'p_node': p, 'dp_fan': self.fan_dp_at(m1 + m2, speed)}
 
+    def _p_node_at(self, y1, y2, speed):
+        """Node pressure of the fixed-speed fan like solve_fixed_speed, but with a bracket wide enough for speeds up to the held-pressure limit."""
+        def residual(p):
+            m = self.branch_flow(p, y1) + self.branch_flow(p, y2)
+            return self.fan_dp_at(m, speed) - self.main_dp(m) - p
+        return _bisect(residual, 0.0, 4.0 * self.dp_fan_nom)
+
     def solve_held_pressure(self, y1, y2, p_set):
         """An ideal controller keeps the node at p_set: each branch flow follows from p_set alone; the speed that gives the needed fan pressure follows."""
         m1, m2 = self.branch_flow(p_set, y1), self.branch_flow(p_set, y2)
         m = m1 + m2
         need = p_set + self.main_dp(m)
-        speed = _bisect(lambda r: self.fan_dp_at(m, r) - need, 0.2, 1.5)
-        return {'m1': m1, 'm2': m2, 'm_fan': m, 'p_node': p_set, 'dp_fan': need, 'speed': speed}
+        lo, hi = 0.2, 1.5
+        f = lambda r: self.fan_dp_at(m, r) - need
+        held = f(lo) <= 0.0 <= f(hi)
+        # held is False when p_set is out of reach in [lo, hi]: the speed is then the end value and p_node_actual is the pressure the fan really gives there
+        speed = _bisect(f, lo, hi) if held else (lo if f(lo) > 0.0 else hi)
+        p_actual = p_set if held else self._p_node_at(y1, y2, speed)
+        return {'m1': m1, 'm2': m2, 'm_fan': m, 'p_node': p_set, 'dp_fan': need, 'speed': speed, 'held': held, 'p_node_actual': p_actual}
