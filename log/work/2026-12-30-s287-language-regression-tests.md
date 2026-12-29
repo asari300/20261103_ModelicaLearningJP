@@ -8,7 +8,7 @@
 | Phase | 本編の掘り下げ資料 |
 | セッション文書 | `doc/sessions/S287-language-regression-tests/` |
 | セッション記録 | 親が `log/sessions/` に入れる |
-| CI | 【親が記入】（マージ後の run の ID） |
+| CI | S287 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）（マージ後の run の ID） |
 - 親の確認（2026-12-30、統合の前）: L1-5 の差分、`_dd_language.py` の差分（冒頭のコメントだけ）、`tests/test_language_diag_init.py` の差分、L3-6 の「層」「許容」「照合の数」の段落、記録 `notebooks.csv`・`ledger.csv` を読んだ。**run の台帳の数を親が別に数え直した**: `ci_runs.csv` は 58 本（success 41・failure 14・cancelled 3）、言語の写しが始まった run 以後は 17 本（success 12・failure 4・cancelled 1。success でない 5 本はどれも `openmodelica` ジョブで、`precice` は依存で skipped）で、記録 `ledger.csv` と同じ。ノートの omc の呼び出しの合計 10 + 83 + 19 + 38 + 34 + 36 + 0 + 41 = 261 はページと同じ。L1-5 の反例は監査の記録 `omc_probes.json` の `count/few_twice_on_TA`（`has_result: true` で、診断に `Error: Initialization problem is structural singular.`）に在る。L1-5 の字数の上限の変更（3995 → 4000）は系列の上限まで。台帳は 753 件がそのままで 5 件（[1320]〜[1324]）と [1284] に取得 1 つ。字数は L3-6 3437。親が回した試験: `test_language_regress`・`test_language_analysis`・`test_language_diag_init`・`test_language_diag_init_audit`・`test_marimo_dd_language`・`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_references_status`・`test_curriculum_gaps`・`test_tooling` は 377 件 OK。core の全体はワーカーが main 81ecd043 を取り込んだあとに PASS 3906・FAIL 0・SKIP 0。**このページの数字の試験は、今の木を数え直して記録と比べる**（減ると落ち、増えるのは通す。固定の許容の定数は名前と値が同じことを見るので、ほかのセッションが `*_TOL` の定数を足すと落ちる）。後から入るセッションは、取り込みのあとに `refresh_regress.py` を回してページの数字を揃える必要が在る。L3-6 のほかの段落（外のライブラリの回帰試験、Buildings の参照ファイルの数 1874）、数える部品 `regress.py` の中身、試験 41 件の中身、演習は読んでいない。ワーカーの逸脱（標準入力の Python を 3 回拒否され、空の 1 回は通った）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 依頼
