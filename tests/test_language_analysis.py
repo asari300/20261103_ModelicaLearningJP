@@ -1341,8 +1341,7 @@ class CompareRecordAndPage(unittest.TestCase):
         self.assertEqual((f'{min(resp):.1f}', round(max(resp))), ('7.9', 28))
         self.assertEqual((round(min(rad)), round(max(rad))), (250, 768))
         self.assertEqual((round(min(mine)), round(max(mine))), (37, 214))
-        self.assertEqual(f'{dd.SAFETY / max(rad):.1f}', '1.3')
-        for n in ('7.9〜28 倍', '250〜768 倍', '37〜214 倍', '1.3 倍の余裕'):
+        for n in ('7.9〜28 倍', '250〜768 倍', '37〜214 倍'):
             self.assertIn(n, self.body)
         self.assertEqual(dd.SAFETY, 1000)
         tol = {float(r['tolerance']): r for r in rows('compare_tolerance.csv') if r['intervals'] == '200'}
@@ -1351,6 +1350,22 @@ class CompareRecordAndPage(unittest.TestCase):
         sw = [float(r['max_switch_time_error']) for r in sorted(self.runs.values(), key=lambda r: float(r['tolerance'])) if r['key'] != 'coarse']
         self.assertEqual((sci(sw[0], 1), f'{sw[-1]:.1f}'), ('1.3e-5', '2.5'))
         self.assertIn('1.3e-5 s から 2.5 s', self.body)
+
+    def test_the_margin_of_each_tolerance_is_the_one_the_ci_checks_use(self):
+        # 余裕 = CI が実際に使う許容 ÷ 測った最大誤差。L2-10 の応答とこのページの記録は SAFETY × Tolerance、放射の室の T は固定の AL_RAD_TOL
+        resp = min(dd.tolerance_of('analysis', r['model']) / float(r['max_error_vs_tf_of_hand_matrices']) for r in rows('response.csv'))
+        mine = min(dd.SAFETY * float(r['tolerance']) / float(r['max_T_error_all_rows']) for r in rows('compare_runs.csv'))
+        rad = dd.AL_RAD_TOL / max(float(r['max_T_error_all_rows']) for r in rows('rad.csv'))
+        self.assertEqual((round(resp), f'{mine:.1f}', round(rad, -1)), (35, '4.7', 130))
+        self.assertEqual(dd.tolerance_of('analysis', 'LinRoom1'), dd.SAFETY * 1e-10)
+        self.assertEqual(dd.AL_RAD_TOL, 1e-5)
+        for n in ('状態の厳密解との照合の既定は', '固定の許容 1e-5 K の放射の室は約 130 倍', '応答が 35 倍', '記録の照合が 4.7 倍', 'analysis の記録だけ'):
+            self.assertIn(n, self.body)
+        self.assertNotIn('1.3 倍の余裕', self.body)
+        self.assertNotIn('CI のノートは experiment の Tolerance', self.body)
+        for path in (ROOT / 'book/glossary.md', ROOT / 'doc/sessions/S283-language-compare-results/slides.html', ROOT / 'log/work/2026-12-30-s283-language-compare-results.md',
+                     ROOT / 'doc/sessions/S283-language-compare-results/解説書.md', ROOT / 'doc/sessions/README.md'):
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'(余裕は|最大に対して|倍は) ?1\.3 倍')
 
     # --- 版の表 ---
     def test_the_version_table_is_what_the_records_of_the_two_sides_say(self):
@@ -1399,7 +1414,7 @@ class CompareRecordAndPage(unittest.TestCase):
 
     def test_the_example_of_the_run_that_failed_is_the_one_of_the_data_page(self):
         # S283: main の run 52545461330（failure）。8 と 600 は一定の補間の表の節点の跳び。原因は【未確認】。番号は出典の節にだけ、ledger の行と写しは S284 のもの
-        for n in ('8 と 600', '1e-3 s 以内', '左右どちらの値でも通します', '原因は【未確認】です'):
+        for n in ('8 と 600', '1e-3 s 以内', '左右どちらの値でも通します', '節点の約 1e-10 s 後に 2 行書くと分かりました', 'なぜ状態事象として探すのかは【未確認】です'):
             self.assertIn(n, self.body)
         self.assertNotIn('52545461330', self.body)
         self.assertIn('52545461330', self.sources)
