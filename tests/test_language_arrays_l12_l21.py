@@ -359,8 +359,8 @@ class PagesFiguresAndSources(unittest.TestCase):
             self.assertRegex(refs, rf'(?m)^\[{n}\] https://specification\.modelica\.org/maint/3\.6/{chapter}\.html .*〔一部、2026-12-29〕$')
         ledger = {s['id']: s for s in json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))['sources']}
         self.assertEqual({n: ledger[n]['read_level'] for n in (1158, 1159)}, {1158: 'partial', 1159: 'partial'})
-        # S255 の 2 ページが引いた台帳の番号は、この 2 件だけ（番号の枠は後続の持ち分と重なるので、上限では守れない。題で見る）
-        self.assertEqual(sorted(n for n, s in ledger.items() if n >= 1150 and ('language L1-2' in s['title'] or 'language L2-1' in s['title'])), [1158, 1159])
+        # S255 の 2 ページが引いた台帳の番号は、この 2 件だけ（番号の枠は後続の持ち分と重なるので、上限では守れない。題で見る。L2-11 など桁が増えた題は数えない。S280）
+        self.assertEqual(sorted(n for n, s in ledger.items() if n >= 1150 and re.search(r'language L(?:1-2|2-1)(?!\d)', s['title'])), [1158, 1159])
         for n in (1154, 1155, 1156, 1157):                                             # 既存の項目は変えない
             self.assertEqual(ledger[n]['checked_on'], '2026-12-26')
 
