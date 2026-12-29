@@ -15,7 +15,7 @@
 
 ## 決めたこと
 
-- 必須は 4 モデルの状態の応答 7 本（`FnWallG` の `T3`・`T2`、`FnRecord` の `T`・`Tt`、`FnDefaults` の `pDefault`・`pNamed`・`pFull`、`FnInterp` の `T`）、式・変数の数（3 モデル）、`BrokenFnType` の「結果が出ない」だけ。ほかの 17 の良いモデルと壊したモデルは、結果が出たときだけ値を見る。
+- 必須は 4 モデルの状態の応答 7 本（`FnWallG` の `T3`・`T2`、`FnRecord` の `T`・`Tt`、`FnDefaults` の `pDefault`・`pNamed`・`pFull`、`FnInterp` の `T`）、式・変数の数（3 モデル）、`BrokenFnType` の「結果が出ない」だけ。ほかの 20 モデル（良い 13、壊した 7）は、結果が出たときだけ値を見る。
 - 圧力の誤差は相対（絶対誤差が 1e-6 Pa ほど出るため）。許容は状態 1e-7（1000 × Tolerance）。
 - `half := lay; half.d := …` が効かなかった（`FnRecordCopy`）ので、STRICT の `FnRecord` は生成関数で書き、書き換えの形は別モデルにして原因は【未確認】とした。
 - 既存の試験が全モデルに `Tolerance = 1e-10` を求めるので、壊した 8 モデルと `FnUnset`・`WarnFnImpure` の許容を 1e-8 から 1e-10 にそろえた（診断の文は変わらない）。
@@ -39,7 +39,7 @@
 - ブラウザ（`marimo_browser_check.py`）: ノート 1 本、部品 12、変化を確かめた 12、不具合 0（ボタンは 259.1 秒、193 件の量・不一致 0）。
 - サイト: `npm run build` 235 ページ、`test_site_build` 18 件 OK。`validate_repository` 0 件、`check_docs`（切れ 0 件）、`build_figures --check`（差 0）、`build_slides`（差 0）。
 - yomiyasu: 短い主題のあとの読点を 7 か所外した（lint 14 → 9 件）。
-- main（b81c816。S260・S262 の統合）を取り込んだ。衝突は入口の文書の数・用語集・`coverage.csv`・索引・`rebuild.md`・`yomiyasu/README.md`。
+- main を 2 回取り込んだ（b81c816 = S260・S262 の統合、a26de6c = S264）。1 回目の衝突は入口の文書の数・用語集・索引・`rebuild.md`・`yomiyasu/README.md`、2 回目は `handoff/manifest.json`（main 側に取り、作り直した）。台帳の項目の題に `language L1-2`・`language L2-1` を入れない（S264 の試験）ので、題は `language L2-2`。
 - 通っていない・未実行: 1.27.2 での実行。`smoothOrder`・`impure` の実験。fmi・ssp・protocols・lang の任意群。
 
 ## 残したこと
