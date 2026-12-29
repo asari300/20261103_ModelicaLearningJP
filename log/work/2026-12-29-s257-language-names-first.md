@@ -37,7 +37,7 @@
 - `marimo check`: 0 件。ブラウザ（`marimo_browser_check.py`）: ノート 1 本、部品 3、変化を確かめた 3、不具合 0（ボタンで 76 件を照合、0 件が不一致、約 103 秒）。
 - `validate_repository.py`: 0 件。`build_figures.py --check`: 65 モジュール、707 ファイル、差 0。`check_docs.py`: 切れ 0 件（文書 1048 件・相対リンク 2262 件）。サイト: `npm ci` とビルド 228 ページ、`tests/test_site_build.py` 18 件 OK。
 - yomiyasu: 読点 11 か所を外した（lint の候補 L2-3 14 → 10、L2-4 13 → 12）。
-- CI の run: 【親が記入】
+- CI の run: S257 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-29、統合の前）: L2-4 の本文を読み、最終の温度 5 つ（9.93262053・19.8652411・14.8989308・9.17915001・9.81684361 K）を `Tout (1 - exp(-k G t / C))` から手で計算し直して合った（指数は 5・5・5・2.5・4）。`inner outer` の説明（局所の参照は `outer` を指し、修飾は `inner` にだけ掛かる）と `redeclare each` の語順は、親が知っている仕様 5.4 と文法に合う（親はこのセッションで仕様を取得していない）。共有の部品の差分を読んだ: `omc_run.py` の 2 行（点つきのクラス名。点の無い名前では動きが変わらない）、`test_book_commands.py`（omc の診断の英語の文 2 つを Python の import の走査から除く）、`test_language_arrays_l12_l21.py` の 1 行。**この 1 行（台帳の番号の上限の検査）は、直したあと常に真になる形で、何も守っていない**（消すか別の形にするかは後の監査に回す）。親が回した試験: `test_ci_run_numbers`・`test_language_arrays_audit`・`test_language_arrays_l12_l21`・`test_language_diag`・`test_book_commands`・`test_entry_docs_counts`・`test_references_status`・`test_marimo_dd_language` は OK。台帳は [1170]〜[1172] の 3 件が新規（読みの水準は要旨）。L2-3 の本文、試験 57 件、ノートの中身は読んでいない。core の全体は S259 を取り込んだあと回されていない（CI に回す）。新しいモデルは 1.27.2 で未実行で、点つきのクラス名・1 ファイルのパッケージが 1.27.2 で動くかは統合の後の run で初めて分かる。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 - 通っていない・未実行: 1.27.2 での実行（診断の文面を含む）。core 全体（`validate_all.py`）は下の締めの欄に書く。
 
