@@ -30,7 +30,7 @@ end when;
 heater = if T < Tlow then true elseif T > Thigh then false else pre(heater);
 ```
 
-どちらも式 3 本・変数 3 個で、20000 s までに 7 回入切し、厳密な折れ線の解との室温の最大誤差は 2.1e-8（全部の行）、積算時間（ヒーターが入だった時間）は 10380.55 s で一致しました。`pre(heater)` の最初の値は `start` で決まるので、`start = false, fixed = true` と書いて決めます。違いは読み方です。`when` は「事象のときだけ代入する」、`if` は「常に成り立つ式」で、帯の中の値は `pre` で保ちます。`when` の中に書けるのは、`v = 式`、関数呼び出し、`assert`・`terminate`・`reinit`、これらを含む `for`・`if` で、`when` の入れ子は書けません [1155]。omc の事象は 15 回でした。`-lv=LOG_EVENTS` で見ると、最初の上昇（1426.70 s）で `T < Tlow` の事象が 1 回、7 回の入切の時刻ごとに、入切を決めた関係式（`T > Thigh` か `T < Tlow`）の事象が同じ時刻に 2 回出て、2 × 7 + 1 です（2 回出る理由は読んでいません）。
+どちらも式 3 本・変数 3 個で、20000 s までに 7 回入切し、厳密な折れ線の解との室温の最大誤差は 2.1e-8（全部の行）、積算時間（ヒーターが入だった時間）は 10380.55 s で一致しました。`pre(heater)` の最初の値は `start` で決まるので、`start = false, fixed = true` と書いて決めます。違いは読み方です。`when` は「事象のときだけ代入する」、`if` は「常に成り立つ式」で、帯の中の値は `pre` で保ちます。`when` の中に書けるのは、`v = 式`、関数呼び出し、`assert`・`terminate`・`reinit`、これらを含む `for`・`if` で、`when` の入れ子は書けません [1155]。omc の事象は 15 回でした。`-lv=LOG_EVENTS` で見ると、最初の上昇（1426.70 s）で `T < Tlow` の事象が 1 回、7 回の入切の時刻ごとに、入切を決めた関係式（`T > Thigh` か `T < Tlow`）の事象が同じ時刻に 2 回出て、2 × 7 + 1 です。
 
 ## pre・edge・change・initial()
 
@@ -58,7 +58,7 @@ heater = if T < Tlow then true elseif T > Thigh then false else pre(heater);
 - 「条件が最初から真でも `when` は働く」: 仕様は `when` の条件から作る内部の Boolean の最初の値を、条件を `start` 属性で評価した値にそろえるので、開始時に条件が真でも `edge` にならず、`when` は働きません [1155]。`ThermoNoInit` は `T(start = 0, fixed = true)` で、`start` 属性と初期値が同じです。条件 `T < Tlow` が最初から真なので、`heater` は偽のままで、室温は 0 のまま、事象は 0 回でした。`start` 属性と初期値が違う形（`T(start = 10)` に初期方程式 `T = 0`）では、仕様の式の読みと omc が食い違いました。`when initial()` を足すか、`heater` の `start` を真にします（`ThermoStartOn` は `ThermoWhen` と同じ結果）。
 - 「同じ変数を 2 つの `when` で定めてよい」: `BrokenTwoWhens` は式 3 本・変数 2 個で、`Too many equations, over-determined system.` と言います。仕様は 2 つの `when` が同じ変数を定めることを禁じ、`elsewhen` で優先順位を付けるよう勧めます [1155]。
 - 「`when` の中に微分方程式を書ける」: `BrokenDerInWhen` は `Invalid left-hand side of when-equation: C*der(T).` と言います。連続の式の切り替えは式の右辺の `if` に書きます。
-- 「切替の条件が自分の結果を読んでも、事象で収まる」: `BrokenLoop` はセンサーの値が `heater` に依り、`heater` がセンサーの値に依る形で、矛盾のない値がありません。omc は 20 回の事象の反復で止め（`-mei` の既定値、[310]）、結果は 600 s の行までしか出ませんでした。矛盾が始まる 421.44 s より先は、600 s の行も式を満たしません。
+- 「切替の条件が自分の結果を読んでも、事象で収まる」: `BrokenLoop` はセンサーの値が `heater` に依り、`heater` がセンサーの値に依る形で、矛盾のない値がありません。omc は 20 回の事象の反復で止め（`-mei` の既定値、[310]）、結果は 600 s の行まで（手元の 1.28.0-dev。1.27.2 は 500 s の行まで）しか出ませんでした。矛盾が始まる 421.44 s より先は、最後の行も式を満たしません。
 
 ## 数値例（この教材で実行したもの）
 
@@ -88,13 +88,15 @@ python3 src/Modelica/language-experiments/events/refresh_language_events.py
 | 壊した 3 本（`BrokenTwoWhens`・`BrokenDerInWhen`・`BrokenNoEventWhen`） | 結果なし | 結果なし。鍵の語は同じ |
 | `BrokenDerInWhen` の文 | `C*der(T)` | `C * der(T)` |
 | `BrokenTwoWhens` の検査 | 数のあとに `Error: The model has 1 equation(s) too many.` | `completed successfully` と数（式 3・変数 2）だけ |
-| `BrokenLoop` | 検査が通り、結果の列がある | 同じ。最後の行は次の run のログで読む |
+| `BrokenLoop` | 検査が通り、結果の列がある | 同じ |
+| `BrokenLoop` の結果の最後の行 | 600 s（最後の室温 1.39 度のとき） | 500 s（8 行目、最後の室温 1.175 度） |
+| `ThermoNoInit` | 室温は 0 のまま、事象 0 回 | 同じ（最高温度 0、20000 s の行まで、202 行） |
 | `ThermoCount` | 警告『初期条件が足りない』（`heater` に `start` が無い。`start = false, fixed = true` を足しても入の数は 3） | 同じ警告 |
 
 ## もっと深く
 
 - 滑らかに書き換える・`noEvent`・`smooth`: [L2-7](l2-7-smooth-noevent.md)
-- 状態機械（`StateGraph`・Modelica の `state machine`）: L3-1（準備中）
+- 状態機械: [L3-1](l3-1-state-machines.md)
 - 事象でソルバーが止まる仕組み、サンプル周期: [ソルバー L1-7](../solvers/l1-7-dae-events.md)・[ソルバー L1-10](../solvers/l1-10-clocks.md)
 - 初期化の失敗: L2-9（準備中）。診断の読み方: [L1-5](l1-5-read-diagnostics.md)
 - 確かめる問い: [exercises/events.md](exercises/events.md)
@@ -102,8 +104,9 @@ python3 src/Modelica/language-experiments/events/refresh_language_events.py
 ## 出典
 
 - 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52464546783（`openmodelica` ジョブ。ジョブ全体は、別のノートの 1 件で失敗。この 2 ページのモデルを動かすノートは通った）のログで確かめた。写しは `data/language-ci-1272/diag_run52464546783.csv`。
+- 1.27.2 の `BrokenLoop`・`ThermoNoInit` の最後の行（`LANG-DIAG|BrokenLoop|rows: 8, last time: 500.0, last T: 1.175030973484919`、`LANG-DIAG|ThermoNoInit|rows: 202, last time: 20000.0, T max: 0.0`）は、CI の run 52487171643・52490696887（`openmodelica` ジョブ。どちらも 15 ジョブとも success）のログで読んだ。
 - 監査の実験（手元の 1.28.0-dev）: 帯の無い切替 `NoBand`、`start` 属性が初期値と違う形、2 つの `when` の `reinit`、`edge` で受ける `IfEdge` は `data/language-events-audit-2026-12/`（`probes/`・`omc_probes.json`・`omc_noband.json`）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.5 の when、8.3.5.1（when と if・edge・pre の対応、条件の start 値）、8.3.5.3（when の中の式の形）、8.3.5.4（二重の when と elsewhen）、8.3.6 の reinit を読んだ）。
 - [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-29。3.7.5 の initial・pre・edge・change・reinit を読んだ）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv=LOG_STATS`、`-mei`、`-noEventEmit` の説明を読んだ）。
-- 【未確認】`-lv=LOG_STATS` の事象の数え方の定義。1 回の入切で同じ関係式の事象が 2 回出る理由。`BrokenLoop` の 1.27.2 の最後の行（次の run のログに出す）。帯の無い切替の 1.27.2 での挙動（動かしていない）。
+- 【未確認】`-lv=LOG_STATS` の事象の数え方の定義。1 回の入切で同じ関係式の事象が 2 回出る理由。帯の無い切替の 1.27.2 での挙動（動かしていない）。

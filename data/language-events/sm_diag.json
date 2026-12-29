@@ -1,0 +1,106 @@
+{
+  "SmWhen": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SmWhen completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000648634s          reading init.xml\n|                 | |       | | |  0.000120009s          reading info.xml\n|                 | |       | | |  0.000277869s [  8.2%] pre-initialization\n|                 | |       | | |  0.000615311s [ 18.2%] initialization\n|                 | |       | | |    2.225e-06s [  0.1%] steps\n|                 | |       | | |  0.000861607s [ 25.6%] solver (excl. callbacks)\n|                 | |       | | |   0.00068691s [ 20.4%] creating output-file\n|                 | |       | | |  0.000227998s [  6.8%] event-handli",
+    "columns": 6
+  },
+  "SmStateGraph": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SmStateGraph completed successfully.\nThe model is globally balanced with 57 equation(s) and variable(s).\n39 of these are trivial equation(s).",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00107386s          reading init.xml\n|                 | |       | | |  0.000148613s          reading info.xml\n|                 | |       | | |  0.000189641s [  8.5%] pre-initialization\n|                 | |       | | |  0.000434407s [ 19.6%] initialization\n|                 | |       | | |    1.824e-06s [  0.1%] steps\n|                 | |       | | |  0.000468403s [ 21.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000484649s [ 21.8%] creating output-file\n|                 | |       | | |  0.000161923s [  7.3%] event-handli",
+    "columns": 21
+  },
+  "SmSpec": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SmSpec completed successfully.\nThe model is globally balanced with 35 equation(s) and variable(s).\n7 of these are trivial equation(s).",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |    0.0014085s          reading init.xml\n|                 | |       | | |   0.00030462s          reading info.xml\n|                 | |       | | |  0.000398688s [  0.1%] pre-initialization\n|                 | |       | | |  0.000778457s [  0.1%] initialization\n|                 | |       | | |   2.7342e-05s [  0.0%] steps\n|                 | |       | | |     0.249989s [ 35.6%] solver (excl. callbacks)\n|                 | |       | | |    0.0360495s [  5.1%] creating output-file\n|                 | |       | | |    0.0313483s [  4.5%] event-handli",
+    "columns": 48
+  },
+  "SmSpec(dt=10)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SmSpec_dt_10 completed successfully.\nThe model is globally balanced with 35 equation(s) and variable(s).\n7 of these are trivial equation(s).",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00124016s          reading init.xml\n|                 | |       | | |  0.000191344s          reading info.xml\n|                 | |       | | |  0.000216322s [  0.3%] pre-initialization\n|                 | |       | | |  0.000476817s [  0.6%] initialization\n|                 | |       | | |   4.4846e-05s [  0.1%] steps\n|                 | |       | | |    0.0275059s [ 36.5%] solver (excl. callbacks)\n|                 | |       | | |    0.0038876s [  5.2%] creating output-file\n|                 | |       | | |   0.00297463s [  4.0%] event-handli",
+    "columns": 48
+  },
+  "BrokenSmNoRoot": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenSmNoRoot completed successfully with 1 warning(s).\nThe model is globally balanced with 56 equation(s) and variable(s).\n39 of these are trivial equation(s).",
+    "diag": "[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.\n[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A \"stateGraphRoot\" component was automatically introduced.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.\n[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A \"stateGraphRoot\" component was automatically introduced.",
+      "sim": "[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Warning: An inner declaration for outer component stateGraphRoot could not be found and was automatically generated.\n[<MSL>/StateGraph.mo:1896:5-1896:55:writable] Notification: The diagnostics message for the missing inner is: A \"stateGraphRoot\" component was automatically introduced."
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00179058s          reading init.xml\n|                 | |       | | |  0.000172217s          reading info.xml\n|                 | |       | | |  0.000258372s [  9.4%] pre-initialization\n|                 | |       | | |  0.000605372s [ 22.1%] initialization\n|                 | |       | | |    2.144e-06s [  0.1%] steps\n|                 | |       | | |  0.000504051s [ 18.4%] solver (excl. callbacks)\n|                 | |       | | |  0.000615587s [ 22.5%] creating output-file\n|                 | |       | | |  0.000228744s [  8.3%] event-handli",
+    "ok": true,
+    "produced_result": true,
+    "T_max": 6.000000000000445,
+    "onTime_last": 10380.55238870872
+  },
+  "BrokenSmNoInitial": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenSmNoInitial completed successfully.\nThe model is globally balanced with 57 equation(s) and variable(s).\n39 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00128189s          reading init.xml\n|                 | |       | | |  0.000165255s          reading info.xml\n|                 | |       | | |   0.00017854s [ 14.8%] pre-initialization\n|                 | |       | | |  0.000456298s [ 37.9%] initialization\n|                 | |       | | |    1.002e-06s [  0.1%] steps\n|                 | |       | | |   8.7037e-05s [  7.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000454854s [ 37.8%] creating output-file\n|                 | |       | | |   2.8259e-05s [  2.3%] event-handli",
+    "ok": true,
+    "produced_result": true,
+    "T_max": 0.0,
+    "onTime_last": 0.0
+  },
+  "BrokenSmSamePriority": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenSmSamePriority completed successfully.\nThe model is globally balanced with 37 equation(s) and variable(s).\n8 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00131656s          reading init.xml\n|                 | |       | | |  0.000140377s          reading info.xml\n|                 | |       | | |  0.000232703s [  0.0%] pre-initialization\n|                 | |       | | |   0.00052559s [  0.1%] initialization\n|                 | |       | | |   2.6421e-05s [  0.0%] steps\n|                 | |       | | |     0.238796s [ 37.1%] solver (excl. callbacks)\n|                 | |       | | |    0.0337874s [  5.3%] creating output-file\n|                 | |       | | |    0.0312195s [  4.9%] event-handli",
+    "ok": true,
+    "produced_result": true,
+    "T_max": 6.000836994716669,
+    "onTime_last": 10383.00000000005
+  },
+  "BrokenSmNoInitialState": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenSmNoInitialState completed successfully.\nThe model is globally balanced with 6 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "Error: Error building simulator. Build log: clang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run.o run.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_functions.o run_functions.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_records.o run_records.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_01exo.o run_01exo.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../in",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Error building simulator. Build log: clang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run.o run.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_functions.o run_functions.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_records.o run_records.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../include/omc/c\" -I\"/usr/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=run -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o run_01exo.o run_01exo.c\nclang  -O2 -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/usr/bin/../in"
+    },
+    "sim_messages": "Failed to build model: BrokenSmNoInitialState",
+    "ok": false,
+    "produced_result": false,
+    "T_max": null,
+    "onTime_last": null
+  },
+  "BrokenSmNoClock": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenSmNoClock completed successfully.\nThe model is globally balanced with 31 equation(s) and variable(s).\n5 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_STDOUT        | warning | Inferred clock, using default clock 'Clock(intervalCounter=1, resolution=1)'\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | warning | The default linear solver fails, the fallback solver with total pivoting is started at time 0.000000. That might raise performance issues, for more information use -lv LOG_LS.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00121732s          reading init.xml\n|                 | |       | | |  0.000132332s          reading info.xml\n|                 | |       | | |  0.000168991s [  0.1%] pre-initialization\n|                 | |       | | |  0.000507726s [  ",
+    "ok": true,
+    "produced_result": true,
+    "T_max": 0.0,
+    "onTime_last": 20000.0
+  }
+}

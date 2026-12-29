@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'src/Python/hvac'))
 sys.path.insert(0, str(ROOT / 'src/Python/figures'))
 import hx  # noqa: E402
 import fig_hvac_hx as fig  # noqa: E402
+from test_ch07_msl_usage import MSL_BY_DESIGN  # noqa: E402  07 章の見張りが名前で許すファイル（MSL を引くことが主題の実験のモデル。S272）
 
 PAGE13 = (ROOT / 'book/deep-dive/hvac/l1-3-heat-exchanger.md').read_text(encoding='utf-8')
 PAGE22_PATH = ROOT / 'book/deep-dive/hvac/l2-2-effectiveness-ntu.md'
@@ -353,7 +354,7 @@ class Chapter07Watch(unittest.TestCase):
         watch = (ROOT / 'tests/test_ch07_msl_usage.py').read_text(encoding='utf-8')
         self.assertIn('def test_only_package_mo_names_msl_classes', watch)
         self.assertIn("'hvac-experiments' not in path.parts", watch)
-        outside = [p for p in (ROOT / 'src/Modelica').rglob('*.mo') if p.name != 'package.mo' and 'hvac-experiments' not in p.parts]
+        outside = [p for p in (ROOT / 'src/Modelica').rglob('*.mo') if p.name != 'package.mo' and 'hvac-experiments' not in p.parts and p.relative_to(ROOT / 'src/Modelica').as_posix() not in MSL_BY_DESIGN]
         self.assertTrue(outside)
         for path in outside:
             self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
