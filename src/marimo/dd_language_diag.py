@@ -95,7 +95,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(dd, mo):
     model = mo.ui.dropdown(options={m: m for m in dd.read_json("diag", "diag.json")}, value="Grow3", label="モデル")
-    mo.vstack([mo.md("## 対話 1: 診断を段ごとに読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 の文面は、main に入ったあとの run のログ（`LANG-DIAG|` の行）から取る。"), model])
+    mo.vstack([mo.md("## 対話 1: 診断を段ごとに読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 の文面は、run のログ（`LANG-DIAG|` の行）から取る。"), model])
     return (model,)
 
 
@@ -170,7 +170,7 @@ def _(dd, mo):
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+        "| CI の 1.27.2 | 式と変数の数・壊した例の「結果が出ない」・厳密解との差・QA・QB・熱流は合った。TA・TB・壁の両面の温度は csv に列が無く、値は読めていない（原因は【未確認】） |",
     ]))
     return
 
@@ -195,7 +195,7 @@ def _(dd, mo, run_omc):
         "",
         *[dd.describe(c) for c in dd.failures(_checks)],
         "",
-        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、main に入ったあとの CI の run。",
+        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、CI の run のログ。",
     ]))
     return
 
