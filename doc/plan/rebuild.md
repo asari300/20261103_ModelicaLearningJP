@@ -455,3 +455,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S270 | 完了（`feature/s270-language-diag-second`。マージは親） | 言語の資料の L2-9「初期化の失敗を読む」と L3-2「診断のフラグと版ごとの文面」（書いたページ 14、計画 28）。`Init*` 5 本・記録 20 回・演習 6 問・試験 `test_language_diag_init`（73 件）・ノート `dd_language_diag.py` に節（ノートの本数は 83 のまま）。必須は診断が出ない形だけ。新しい 5 モデルは 1.27.2 で未実行。L1-5 の `BrokenAssert` の 1.27.2 の行数（14 行・2600 s）を事実にし、run 52490696887 の `BrokenFinalRedeclare` の値（置換が効いて 9.17915001 K）を台帳に足した。 |
 | 2026-12-29 | S274 | 完了（`feature/s274-marimo-check-run-all`。マージは親） | `scripts/marimo_check.sh` が、1 本のノートが落ちても残りを全部回してから `FAILED:` を並べて失敗する形に。試験 5 件（`test_marimo_check_runs_all`）、手元の 83 本は終了コード 0。 |
 | 2026-12-29 | S276 | 完了（`feature/s276-ci-openmodelica-timeout`。マージは親） | `openmodelica` ジョブの `timeout-minutes` を 20 から 45 へ（ランナーのばらつきで 20 分に当たった。式は解説書）。 |
+| 2026-12-29 | S277 | 完了（`feature/s277-marimo-strict-single-omc-pass`。マージは親） | STRICT の通しで omc のセルを 2 度動かさない（`MarkdownIndentTest` の走査のあいだだけ STRICT を外す）。試験 1 件を足した。 |
