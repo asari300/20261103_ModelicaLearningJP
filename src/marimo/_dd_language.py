@@ -2357,3 +2357,110 @@ def blocks_frequency_rows(ratios=(0.1, 0.5, 1.0, 2.0, 10.0), tau=10000.0):
     """w tau = ratio のときの 1 / (1 + j w tau) の (ratio, 実部, 虚部, ゲイン, 位相（度）)。"""
     import math
     return [(x, *EV.rc_response(x / tau, tau)[0], EV.rc_response(x / tau, tau)[1], math.degrees(EV.rc_response(x / tau, tau)[2])) for x in ratios]
+
+
+# --- names（S288。language L2-6 媒体の構造と選び方） ---
+# 4 つの媒体（MediaLab.Examples の WaterConstant・GlycolTable・AirIdeal・WaterIF97）を、同じ加熱のモデルに入れ、3 つの点の h・d・cp を読む（names/MediaLab.mo）。記録は data/language-names/media/。
+# STRICT で必須（S288。1.27.2 で動いたことのないモデルなので、連続な量だけ）: 3 つの点の h・d・cp の積分の状態（Ih・Id・Icp。時間の一次式なので積分器が厳密）と、版に依らない参照値
+#   （定数・IAPWS の検証値・NASA の式・同じ最小二乗の多項式）との相対の差、加熱の状態 h(t) と h0 + Q t / m の最大差（全部の行）、物性一定の水の T(t) の厳密解との最大差。
+# LANG-DIAG に出すだけ: 式と変数の数・行の数・列（BaseProperties を使う書き方は版で数が変わりうる）。壊した 3 本と関数の形は STRICT で動かさない（記録は手元の 1.28.0-dev.beta.2）。
+# omc の実行は 4 回（媒体 1 つに 1 回）。
+
+import media as MD  # noqa: E402
+
+MD_SHARE = MD.SHARE
+MD_OMC_RUNS = len(MD.MODELS)
+MD_FILE_TOL = 1e-7        # 記録に書いた参照値（9 桁）を、手の計算でやり直した値と比べる相対の許容
+
+
+def media_model(key):
+    return MD.MODELS[key]
+
+
+def media_record_checks():
+    """記録（手元の omc）が、版に依らない参照値と合っているか。omc を使わない。"""
+    out = []
+    for r in read_rows(MD_SHARE, 'media/points.csv'):
+        label = f"{r['model']} の点 {r['probe']} の {r['quantity']}"
+        out.append(at_most(f'{label} の参照値との相対の差（記録）', float(r['relative_difference']), float(r['tolerance_relative'])))
+        if r['probe'] in 'abc' and r['quantity'] in MD.QUANTITIES:
+            p, T = MD.point_of(r['model'], r['probe'])
+            want = MD.expected_point(r['model'], p, T)[r['quantity']]
+            out.append(at_most(f'{label} の参照値を手の計算でやり直した値との相対の差', abs(float(r['reference']) - want) / abs(want), MD_FILE_TOL))
+    for r in read_rows(MD_SHARE, 'media/heat.csv'):
+        if r['model'] not in MD.MODELS:
+            continue
+        out.append(at_most(f"{r['model']} の h(t) と h0 + Q t / m の最大差（全部の行）", float(r['max_h_error_all_rows']), MD.STATE_RTOL * MD.h_scale(r['model'])))
+        if r['max_T_error_all_rows']:
+            out.append(at_most(f"{r['model']} の T(t) の厳密解との最大差（全部の行）", float(r['max_T_error_all_rows']), tolerance_of(MD_SHARE, MD.MODELS[r['model']])))
+    diag = read_json(MD_SHARE, 'media/diag.json')
+    nr, wx, oor = diag['NoRedeclare'], diag['WrongXSize'], diag['OutOfRange']
+    out.append(Check('NoRedeclare は結果を出さず、診断に「Medium is partial」を含む', 1.0, 1.0 if (not nr['has_result'] and 'Medium is partial' in nr['diag']) else 0.0, 0.0,
+                     not nr['has_result'] and 'Medium is partial' in nr['diag']))
+    out.append(Check('WrongXSize は結果が出て、診断が空（質量分率の大きさは検査されない）', 1.0, 1.0 if (wx['has_result'] and not wx['diag']) else 0.0, 0.0, wx['has_result'] and not wx['diag']))
+    out.append(compare('WrongXSize の state.X の先頭 2 つ（記録）', 0.8, wx['last_row']['state.X[1]'] + wx['last_row']['state.X[2]'], 1e-12))
+    out.append(Check('OutOfRange は結果を出さず、初期化の assert（g5）で止まる', 1.0, 1.0 if (not oor['has_result'] and 'g5' in oor['build_log']) else 0.0, 0.0,
+                     not oor['has_result'] and 'g5' in oor['build_log']))
+    return out
+
+
+def _md_strict(key):
+    """必須: 3 つの点の積分の状態と、加熱の状態。"""
+    out = []
+    model = media_model(key)
+    run = run_language_model(MD_SHARE, model)
+    c = run['check']
+    _data_say(model, f"equations: {c['equations']}, variables: {c['variables']}, has result: {run['result'] is not None}")
+    res = result_of(run, out)
+    state_t = ['medium.T'] if key == 'WaterConstant' else []
+    need = ['time', 'medium.h', *state_t, *[f'{pt}.I{q}' for pt in 'abc' for q in MD.QUANTITIES]]
+    if res is None or not need_columns(run, need, out):
+        return out
+    _data_say(model, f'rows: {len(res["time"])}, columns: {len(res)}')
+    pts = MD.read_points(res)
+    for pt in 'abc':
+        p, T = MD.point_of(key, pt)
+        want = MD.expected_point(key, p, T)
+        for q in MD.QUANTITIES:
+            if q in want:
+                out.append(at_most(f'{key} の点 {pt} の {q} の参照値との相対の差', abs(pts[pt][q] - want[q]) / abs(want[q]), MD.rtol_of(key, q)))
+    if key == 'AirIdeal':
+        out.append(at_most(f'{key} の h(c) - h(a) と cp の積分との相対の差', abs((pts['c']['h'] - pts['a']['h']) / MD.air_dh(300.0, MD.T2[key]) - 1.0), MD.RTOL_CONSTANT))
+    err = MD.heat_errors(model, res)
+    out.append(at_most(f'{key} の h(t) と h0 + Q t / m の最大差（全部の行）', err['h_error'], MD.STATE_RTOL * MD.h_scale(key)))
+    if 'T_error' in err:
+        out.append(at_most(f'{key} の T(t) の厳密解との最大差（全部の行）', err['T_error'], tolerance_of(MD_SHARE, model)))
+    return out
+
+
+def media_live_all():
+    """STRICT の照合。omc の実行は 4 回（媒体 1 つに 1 回）。"""
+    out = []
+    for key in MD.MODELS:
+        out += guarded(f'media {key}', lambda k=key: _md_strict(k))
+    return out
+
+
+def media_point_rows(key):
+    """記録の表（points.csv）の 1 つの媒体: [(点, h, d, cp, 参照値との相対の差の最大)]（h・d・cp は omc の値）。"""
+    rows = [r for r in read_rows(MD_SHARE, 'media/points.csv') if r['model'] == key and r['probe'] in 'abc' and r['quantity'] in MD.QUANTITIES]
+    out = []
+    for pt in 'abc':
+        got = {r['quantity']: r for r in rows if r['probe'] == pt}
+        out.append((pt, *[float(got[q]['omc']) if q in got else None for q in MD.QUANTITIES], max(float(r['relative_difference']) for r in got.values())))
+    return out
+
+
+def media_pressure_rows(p_mpa, T=300.0):
+    """温度 T のときの圧力 p（MPa）の d: [(媒体, d または None)]。物性一定の水・Glycol47・空気は閉じた式、IF97 は記録の 2 点（3 MPa・80 MPa）だけ。"""
+    p = p_mpa * 1e6
+    rows = [('WaterConstant', MD.const_water(p, T)['d']), ('GlycolTable', MD.glycol(p, T)['d']), ('AirIdeal', MD.air(p, T)['d'])]
+    ref = {3.0: MD.if97(3e6, 300.0)['d'], 80.0: MD.if97(80e6, 300.0)['d']}
+    return rows + [('WaterIF97（IAPWS の表の 2 点だけ）', ref.get(float(p_mpa)))]
+
+
+def media_temperature_rows(T, p=3e6):
+    """温度 T（K）、圧力 p のときの d と cp: [(媒体, d, cp)]。物性一定の水・Glycol47・空気は閉じた式。IF97 は表の点（3 MPa の 300 K・500 K）だけ。"""
+    rows = [(k, f(p, T)['d'], f(p, T)['cp']) for k, f in (('WaterConstant', MD.const_water), ('GlycolTable', MD.glycol), ('AirIdeal', MD.air))]
+    ref = MD.IAPWS_TABLE5.get((p, float(T)))
+    return rows + [('WaterIF97（IAPWS の表の点だけ）', MD.if97(p, float(T))['d'] if ref else None, MD.if97(p, float(T))['cp'] if ref else None)]

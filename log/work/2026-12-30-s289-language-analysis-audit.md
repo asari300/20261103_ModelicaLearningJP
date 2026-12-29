@@ -31,7 +31,16 @@
 
 ## 検証
 
-数字は最後に埋める（下の「最後の検査」）。
+main は bf2279aa（S288 が入ったあと）を取り込み、衝突（`ci_runs.csv`・`ci_jobs.csv`・`ci_copies.csv`・`provenance.md`・台帳・参照・索引・計画・L3-6・`test_language_regress.py`）を、両方残す形で解いた。`sources-book.json` は main の版に [1340] と 2 件の check を足し直した。
+
+- core 全体（`scripts/validate_all.py`）: 3946 件 PASS、FAIL 0、SKIP 0（約 24 分）。取り込み前の木で 1 回だけ回した。取り込み後は、同じ群の関係する試験を選んで回した（下）。
+- 取り込み後: `test_language_analysis_audit`・`test_language_analysis`・`test_language_regress`・`test_references_status`・`test_deep_dive_shape`・`test_ci_run_numbers`・`test_entry_docs_counts`・`test_curriculum_gaps`・`test_language_diag`・`test_language_names`・`test_language_names_audit` で 432 件 OK。`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_language_media` で 97 件 OK。
+- `check_docs.py`: 文書 1183 件 / 相対リンク 2478 件 / 切れ 0 件。`validate_repository.py`: 0 件。`build_figures.py --check`: 67 モジュール、710 ファイル、差 0、誤り 0。サイト: `npm run build` と `tests.test_site_build` 18 件 OK（取り込み前にも `npm ci` から実行）。
+- L3-6 の数の作り直し（`refresh_regress.py`）: ci_runs 60 本、言語の run 19 本、写し 16 ファイル 2063 行。ページと `test_language_regress.py` の等号を直した（S288 の値は 18 の run・15 の写し・1948 行）。S290 が先に main に入ったときは、その数に足す。
+- ページの字数（`prose_chars`）: L1-6 3986、L2-10 3320、L2-12 3886。
+- ノート: `_dd_language.py` はコメント 1 行だけ。omc のセルの呼び出し数と必須の照合は変えていない。marimo の `check` とブラウザの検査は走らせていない（ノートの中身は同じ）。
+- 手元の omc: 起動 3 回（`omc_probes.py` の `lin`・`cmp`・`cmp2`）。omc 1.27.2 は未実行。
+- 漏洩検査: 追加の差分に、絶対パス・メール・トークンの語は、試験の文字列（`/home/` の検出）と `omc_probes.py` の伏せ字の正規表現のほかに無い。`git log main..HEAD --format=%ae` は noreply だけ。無視されたファイルは、キャッシュと `.venv`・`node_modules` だけ。
 
 ## 残したこと
 

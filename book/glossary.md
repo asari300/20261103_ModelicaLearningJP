@@ -548,3 +548,6 @@
 - **同じ時刻の組と左右の値**：事象で同じ時刻の行が並ぶとき、最初の行が左の値、最後の行が右の値。比べるときは左どうし・右どうしにする。2 つの実行の事象の時刻は 1e-10 s ほどずれるので、近い時刻を 1 つの組と読む許容 `time_tol` を渡す（language L2-12）。
 - **切替の時刻のずれ**：暖房の入り切りのように 0 と 1 で跳ぶ量は、値の最大差でなく、跳ぶ時刻のずれで比べる。値で比べると、ずれが小さくても差は 1 のまま（language L2-12）。
 - **許容の余裕**：許容（Tolerance の `SAFETY` = 1000 倍）を、測った最大誤差 ÷ Tolerance で割った値。照合ごとに使う許容が違う（`SAFETY` 倍か固定の値）。`SAFETY` 倍の照合で最も狭い余裕は、記録の照合の 4.7 倍（記録の比 214 倍）。固定の許容 1e-5 K の放射の室は約 130 倍（language L2-12）。
+- **`Medium` の中身（`PartialMedium`）**：媒体のパッケージが持つ定数（`nX`・`singleState`・`ThermoStates`）、`ThermodynamicState`、`BaseProperties`、29 の基本の関数。使う側は `replaceable package Medium` を決め、`redeclare` で媒体を入れる。入れ忘れても `checkModel` は通り、実行のビルドで止まる（language L2-6）。
+- **`singleState`**：真の媒体（物性一定の水・`Glycol47`）は、圧力を上げても `d`・`h`・`cp` が動かない。偽の媒体（理想気体・IF97）は圧力で `d` が動き、IF97 は `h` と `cp` も動く（language L2-6）。
+- **`BaseProperties` を使う書き方**：`Medium.BaseProperties` の `p`・`h`・`Xi` に使う側が式を 2 + `nXi` 本足す書き方。状態と関数だけで書く形より、式と変数が 7 つ多い（物性一定の水の加熱で 36 と 29。language L2-6）。

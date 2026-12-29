@@ -1,8 +1,8 @@
 # 確かめる問い（Modelica 言語と道具の掘り下げ資料）names
 
-[Modelica 言語と道具の掘り下げ資料](../index.md) の名前の持ち分のうち、書いたページ [L2-3 名前の解決と import](../l2-3-name-lookup.md)・[L2-4 inner・outer と置換の落とし穴](../l2-4-inner-outer.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 6 問あります。本文だけで解けるように作りました。
+[Modelica 言語と道具の掘り下げ資料](../index.md) の名前の持ち分のうち、書いたページ [L2-3 名前の解決と import](../l2-3-name-lookup.md)・[L2-4 inner・outer と置換の落とし穴](../l2-4-inner-outer.md)・[L2-6 媒体の構造と選び方](../l2-6-media-structure.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 9 問あります。本文だけで解けるように作りました。
 
-数値の出どころ: 手計算の答えは式の値です。「実行」の問いは `src/Python/language/names.py` の関数と表を `cd src/Python/language && python3 -c 'import names; print(...)'` の形で呼びます。新しい依存は要らず、数秒で終わります。omc は使いません。「誤り」の問いは、手元の omc の記録（`data/language-names/` の `diag.json`・`lookup.csv`・`inner.csv`、1.28.0-dev.beta.2）と、モデルのソースを読みます。解答の数字は、試験 `tests/test_language_names.py` が同じ計算をやり直して、書いた桁まで照合します。問題の文に書いて与えた数字は、本文の例とは別の条件です。
+数値の出どころ: 手計算の答えは式の値です。「実行」の問いは `src/Python/language/names.py` の関数と表を `cd src/Python/language && python3 -c 'import names; print(...)'` の形で呼びます。新しい依存は要らず、数秒で終わります。omc は使いません。L2-6 の「実行」は `src/Python/language/media.py` を同じ形で呼びます。「誤り」の問いは、手元の omc の記録（`data/language-names/` の `diag.json`・`lookup.csv`・`inner.csv` と、`media/` の `diag.json`・`points.csv`・`counts.csv`、1.28.0-dev.beta.2）と、モデルのソースを読みます。解答の数字は、試験 `tests/test_language_names.py` が同じ計算をやり直して、書いた桁まで照合します。問題の文に書いて与えた数字は、本文の例とは別の条件です。
 
 問いの種類は手計算・実行・誤りです。解答は末尾にまとめました。先に自分で答えてから見てください。
 
@@ -46,6 +46,26 @@
 
 ヒント: 診断の語は `automatically generated` です。
 
+## L2-6 媒体の構造と選び方
+
+### 問 L2-6-1（手計算）
+
+物性一定の水（`ConstantPropertyLiquidWater`、`cp_const = 4184`、`d_const = 995.586`）の 1 kg を、3 MPa・300 K から 1000 W で 100 s 加熱する。(a) 比エンタルピーの増分と、100 s 後の温度を求めよ。(b) 理想気体の `DryAirNasa` は `d = p/(R_s T)` で、`R_s = 8.314510 / 0.0289651159` J/(kg K)。300 K で 3 MPa のときの密度と、80 MPa のときの密度を求めよ。
+
+ヒント: `m der(h) = Q` を 100 s で積分します。(b) の 80 MPa の値は 3 MPa の値の 80/3 倍です。
+
+### 問 L2-6-2（実行）
+
+`media.read_rows('points.csv')` は、4 つの媒体の 3 つの点（a: 3 MPa・300 K、b: 80 MPa・300 K、c: 3 MPa と別の温度）で omc が返した `h`・`d`・`cp` と、参照値の表を返す。(a) 点 a と点 b で `d` が違う媒体を挙げ、その比 `d(b)/d(a)` を求めよ。(b) 点 a・b・c の `cp` の参照値との相対の差が最も大きい媒体と点、その値を挙げよ。(c) `media.glycol_node_gap()` が返す 2 つの値は何の何か。
+
+ヒント: `[r for r in rows if r['quantity'] == 'd']` のように読みます。相対の差の列は文字列です。
+
+### 問 L2-6-3（誤り）
+
+「`checkModel` が通れば `Medium` は決まっている。2 物質の `CombustionAir` に質量分率を 3 つ渡せば omc が大きさの違いをエラーで知らせる」という記述を直せ。記録 `data/language-names/media/diag.json` の `NoRedeclare` と `WrongXSize` を読み、それぞれ何が起きたかを述べよ。
+
+ヒント: `NoRedeclare` は検査の文面の最後の 1 行と、`diag` の文を見ます。
+
 ## 解答
 
 ### 答 L2-3-1
@@ -71,3 +91,15 @@
 ### 答 L2-4-3
 
 `inner` が無いとき、omc は止まらず、`An inner declaration for outer component site could not be found and was automatically generated.` の警告を出して、既定の `Tout = 0` の `Site` を足します。記録の `NoInner.Use` は結果が出て、室温は 0 K のままです（`inner.csv` の `final` が 0）。10 K の `inner` があれば、最終温度は 9.93262 K です（`SubtypeInner` の `room.T`）。仕様も自動の追加と診断を定めるので、エラーにならないのは仕様どおりで、警告を読み落とすと既定値の結果を設定した値の結果と読み違えます。
+
+### 答 L2-6-1
+
+(a) 増分は 1000 × 100 / 1 = 1e5 J/kg で、温度は 300 + 1e5 / 4184 = 323.9006 K です。物性一定なので `d` は 995.586 kg/m3 のままです。(b) `R_s` = 8.314510 / 0.0289651159 = 287.0525 J/(kg K) で、3 MPa は 3e6 / (287.0525 × 300) = 34.8368 kg/m3、80 MPa は 34.8368 × 80/3 = 928.982 kg/m3 です。
+
+### 答 L2-6-2
+
+(a) `AirIdeal` と `WaterIF97` です。比は `AirIdeal` が 928.982094 / 34.8368285 = 26.6667（80/3）、`WaterIF97` が 1029.67429 / 997.85294 = 1.03189 です。物性一定の水と `Glycol47` は `singleState` が真で、`d` は 2 つの点で同じです。(b) `WaterIF97` の点 c（500 K）で、相対の差は 2.25e-5 です（点 a は 1.25e-6、点 b は 6.21e-6）。ほかの 3 つの媒体は 1e-15 の桁です。(c) 2 次の最小二乗の多項式が 9 つの表の節点から離れた最大の距離で、密度が 1.4328 kg/m3、`cp` が 4.3973 J/(kg K) です。
+
+### 答 L2-6-3
+
+`NoRedeclare` は `checkModel` が通ります（式 23、変数 28 と、置換の要る部品があるという注記）が、実行のビルドで `Medium is partial, name lookup is not allowed in partial classes.` と止まり、結果は出ません。`checkModel` が通るのは `Medium` が決まっている証拠になりません。`WrongXSize` は検査も実行も通り（式 5、変数 5）、診断はありません。混合気体の `setState_pTX` は大きさ 3 の `X` を検査せず、`state.X` は先頭の 2 つの `{0.5, 0.3}` になります（記録の手元の版で）。直し方は、`Medium` を `redeclare` する、`X` の大きさを `nX` か `nX - 1` にそろえる、の 2 つです。
