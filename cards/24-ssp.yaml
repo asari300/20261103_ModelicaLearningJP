@@ -1,0 +1,40 @@
+chapter: 24-ssp
+cards:
+  - id: MO24-Z-001
+    text: "SSP で、部品のつなぎ方を書くファイルの拡張子は `.[[ssd]]`、パラメータの値を書くファイルの拡張子は `.[[ssv]]` である。"
+  - id: MO24-S-001
+    question: "FMU が 1 つのモデルの入れ物なら、SSP は[[]]の記述である。"
+    choices:
+      - "1 つの FMU の変数の単位"
+      - "FMU の数値積分の方法"
+      - "FMU のバイナリのビルド手順"
+      - "複数の FMU のつなぎ方とパラメータ"
+    answer: 4
+    explanation: "つなぎ方は `.ssd`、パラメータは `.ssv`、名前の対応は `.ssm` に XML で書き、FMU と合わせて 1 つの ZIP（`.ssp`）にする。"
+  - id: MO24-S-002
+    question: "SSP の `Connection` の `start` と `end` は[[]]。"
+    choices:
+      - "常に start から end へデータが流れる"
+      - "データの向きを表さず、向きはコネクタの `kind` が決める"
+      - "常に end から start へデータが流れる"
+      - "時間の始めと終わりを表す"
+    answer: 2
+    explanation: "接続の端の名前であり、input と output は部品のコネクタの `kind` で決まる。"
+  - id: MO24-S-003
+    question: "`.ssm` の `source` と `target` が指すのは、それぞれ[[]]である。"
+    choices:
+      - "部品の名前と、接続の名前"
+      - "FMU のファイル名と、ZIP のパス"
+      - "`.ssv` の中の名前と、部品の変数の名前"
+      - "単位の名前と、型の名前"
+    answer: 3
+    explanation: "`.ssm` は `.ssv` の名前を部品の変数の名前へ対応づける。書かない値は適用されない。"
+  - id: MO24-S-004
+    question: "ZIP と XML を読むだけの SSP の構造の検査（`validate()` の 16 の確認）が通ったとき、言えるのは[[]]である。"
+    choices:
+      - "検査した範囲で、ZIP のエントリと XML の参照が整っていること"
+      - "検査した範囲で、連成の結果が解析解に合っていること"
+      - "検査した範囲で、FMU の変数の単位が全部正しいこと"
+      - "検査した範囲で、SSP を読む実行器でも動くこと"
+    answer: 1
+    explanation: "検査は FMU を呼ばず、SSP をつないで実行もしない。XSD は CI では見ていない。"

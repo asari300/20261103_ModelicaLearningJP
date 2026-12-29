@@ -1,0 +1,44 @@
+chapter: 22-python-fmu
+cards:
+  - id: MO22-Z-001
+    text: "FMI 2 の FMU は、`instantiate` のあと `[[setupExperiment]]`、`enterInitializationMode`、`exitInitializationMode` の順に呼んでから、刻みごとに `doStep` を呼ぶ。"
+  - id: MO22-Z-002
+    text: "FMI 2 の Co-Simulation で、入力を `set` した直後に、`doStep` を挟まずに出力を `get` することは [[認められない|許されない]]。"
+  - id: MO22-Z-003
+    text: "Python から FMU を実行する FMPy で、入力が出力に依存する閉ループを書くときは、入力の表を先に作れないので、低水準の `[[FMU2Slave]]` で呼び出しの手順を自分で書く。"
+  - id: MO22-S-001
+    question: "刻みの始めに入力を設定し、刻みの間それを保持して `doStep` で進める master で、入力をそのまま出力に返す FMU の出力は、入力より[[]]。"
+    choices:
+      - "1 通信刻み進む"
+      - "遅れも進みもしない"
+      - "半刻みだけ進む"
+      - "1 通信刻み遅れる"
+    answer: 4
+    explanation: "出力は刻みの終わりの値だが、そのとき FMU が使った入力は刻みの始めの値。刻みの終わりの値を先に設定する master なら、遅れは変わる。"
+  - id: MO22-S-002
+    question: "入力を書かずに実行した FMU の定常値が、期待と大きくずれた。まず確かめるのは[[]]である。"
+    choices:
+      - "`binaries/` の OS の名前"
+      - "xml の `start` の値と、入力が未設定という警告"
+      - "変数の `causality` の綴り"
+      - "FMU の ZIP のサイズ"
+    answer: 2
+    explanation: "書かない入力は `start` が使われ、FMPy は信号表に無い入力に `missing input` の警告を出す。Modelica 由来の FMU に TEnv を書かなかった例では、室温は TEnv = 0 K の値と一致し、48.9 K ずれた。"
+  - id: MO22-S-003
+    question: "単位が未指定の FMU の変数は、K と ℃ の取り違えを機械が[[]]。"
+    choices:
+      - "常に検出する"
+      - "警告として必ず出す"
+      - "自動で換算する"
+      - "検出できない"
+    answer: 4
+    explanation: "Feedthrough は単位が未指定で、機械は検出できない。熱 FMU でも、K のまま ℃ の PID に渡すと 0 W になる。境界で単位を変換する。"
+  - id: MO22-S-004
+    question: "C 製の熱 FMU に、すでに進んだ通信点と同じ通信点で `doStep` をやり直させると、[[]]。"
+    choices:
+      - "自動で状態が戻る"
+      - "拒否される"
+      - "前回の結果をそのまま返す"
+      - "刻みを半分にして進む"
+    answer: 2
+    explanation: "同じ通信点でのやり直しは拒否される。確認は `test_thermal_native_fmi.py`。"

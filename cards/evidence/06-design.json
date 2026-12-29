@@ -1,0 +1,52 @@
+{
+ "MO06-Z-001": {
+  "heading": "継承: extends と partial",
+  "quotes": [
+   "`partial` は、そのクラスだけでは使えない基底の印です [201]。"
+  ]
+ },
+ "MO06-Z-002": {
+  "heading": "置換: replaceable と redeclare",
+  "quotes": [
+   "`replaceable` を付けた型や部品は、後から `redeclare` で替えられます [200]。"
+  ]
+ },
+ "MO06-Z-003": {
+  "heading": "置換: replaceable と redeclare",
+  "quotes": [
+   "替え先は拘束型の部分型でなければならず、`constrainedby` で書かなければ宣言した型自身が拘束型です [200]。"
+  ]
+ },
+ "MO06-Z-004": {
+  "heading": "因果のあるブロック: block・input・output",
+  "quotes": [
+   "`block` は model と同じですが、公開のコネクタの変数すべてに `input` か `output` を付けます [201]。"
+  ]
+ },
+ "MO06-S-001": {
+  "heading": "パラメータの公開: parameter・既定値・final",
+  "quotes": [
+   "`RC(R=2, C=1)` と修飾すれば基底を直さずに替えられます。",
+   "値の修飾（`SmallSource h(power=150)`）と型の置換（`redeclare model Heat = LargeSource`）は別の操作です。"
+  ]
+ },
+ "MO06-S-002": {
+  "heading": "パラメータの公開: parameter・既定値・final",
+  "quotes": [
+   "値の修飾（`SmallSource h(power=150)`）と型の置換（`redeclare model Heat = LargeSource`）は別の操作です。"
+  ]
+ },
+ "MO06-S-003": {
+  "heading": "因果のあるブロック: block・input・output",
+  "quotes": [
+   "向きが決まるので制御器に向きます。熱や流体の部品は非因果です"
+  ]
+ },
+ "MO06-S-004": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "症状: `redeclare` が拒否される。原因: 替え先が拘束型の部分型でない。",
+   "症状: `redeclare` がエラーになる。原因: 宣言に `replaceable` が無い。"
+  ]
+ }
+}

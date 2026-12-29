@@ -36,6 +36,7 @@ mise run setup                      # .venv は worktree ごとに作る。共�
 | `book/figures/explainers/` | 章の図解。ソース `chNN-<slug>.src.html` → `mise run explainers:build` で `chNN-<slug>.html`（レンダラ生成。HTML を手で直さない）、Excalidraw の `chNN-<slug>.excalidraw` と書き出した `chNN-<slug>-diagram.svg`。外部 URL を読まない（`check_docs.py` が検査、S052・S054）。`data/<topic>/` の生成図とは別 | ○ |
 | `.claude/skills/` | `start-session`・`finish-session`・`session-docs` のほか、図解の外部スキル `frontend-slides`・`visual-explainer`（部分・パッチつき、コミット。Node のレンダラ `kit/render.mjs` を使い、`playwright-core` は固定版の `package.json`）と `excalidraw-diagram`（ライセンスが無く、`.gitignore` 済みでコミットしない）。出どころ・範囲・制限は [.claude/skills/README.md](.claude/skills/README.md)（S052・S054） | ○ |
 | `slides/` | `scripts/build_slides.py` が生成する HTML と共通 CSS/JS/Mermaid。章の HTML は手で直さない | 生成物 |
+| `cards/` | 章ごとの復習カード（`<章>.yaml`。穴埋めと 4 択）と、その根拠（`evidence/<章>.json`。章の見出しと原文の抜き書き）。章の見出しや抜き書きした文を直すと `tests/test_cards.py` が落ちる。落ちたらカードを見直す（S268） | ○ |
 | `catalog/` `data/` `handoff/` `tests/` | カタログ、合成データ（`data/fmi/` は FMU 入出力の CSV/SVG）、転送 manifest、pytest（`tests/validation_groups.json` に登録必須） | ○ |
 | `doc/plan/` `doc/adr/` | 計画と進捗（`rebuild.md`。本編の計画は `book.md`、S047）、設計判断。覆すときは消さず Superseded にする | ○ |
 | `doc/sessions/SNNN-<topic>/` | セッションごとの `slides.html` と `解説書.md`。索引は `doc/sessions/README.md` | ○ |

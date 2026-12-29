@@ -14,6 +14,7 @@ ZIPを使わず、以下の相対リンクから本文・スライド・コー�
 |[book/appendix/notebooks/](book/appendix/notebooks/index.md)|付録 A: Notebook で学ぶ（OMNotebook・Jupyter（Julia）・marimo、4ページ、ADR-0010）|
 |[src/marimo/](src/marimo/README.md)|章ごとのノート36本と掘り下げ資料のノート47本（合わせて83本）|
 |[book/chapters/](book/chapters/)|日本語Markdownの章別本文|
+|[cards/](cards/)|章ごとの復習カード（`<章>.yaml`）と、その根拠（`evidence/<章>.json`、見出しと原文の抜き書き）。照合は [tests/test_cards.py](tests/test_cards.py)|
 |[slides/index.html](slides/index.html)|生成済みスライドの入口|
 |[slides/chapters/](slides/chapters/)|章ごとのHTML、ページURL直リンク|
 |[slides/assets/](slides/assets/)|共通CSS/JS、固定版Mermaidとライセンス|
