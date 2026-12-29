@@ -21,6 +21,7 @@
 - 1.27.2 でも壊した 8 本は全部止まり、`WarnFnImpure` は手元と同じ警告だった。ページで「警告が出なかった」と書きかけたのを、写しを読み直して直した（試験が落ちた）。
 - ページの本文は 3999 字（上限 4000）。詳しい事実は出典の節に置いた。
 - CI の run: S269 自身の CI は、マージ後に親が確かめる。【親が記入】
+- 親の確認（2026-12-29、統合の前）: ページ・用語集・演習の差分の全部と、`_dd_language.py` の差分を読んだ。厳密解の `Q` の最大は C × 2 × (2/√π) / 3600 = 1e5 × 4 / (1.77245 × 3600) = 62.7 W で、ページの「約 63 W」と合う。112.259 W は、親が取っておいた run 52475830341 の `openmodelica` ジョブの `AssertionError` の行の値と同じ。ページが引く 1.27.2 の文面（`more than one algorithm section`、`Slot Tc already filled in a function call in component .`、`Pure function ... contains a call to impure function`）と列は、親のログ（1404 行）に在る。`FnHoldExt` の照合は「結果が出なければメモ、出たら `LANG-DIAG` に値を出してメモ」で、落とす枝が無いことを差分で確かめた。親が回した試験: `test_ci_run_numbers`・`test_language_arrays_l22`・`test_language_arrays`・`test_language_arrays_l12_l21`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_deep_dive_shape` は 213 件 OK。台帳は変わっていない。字数は 3998。写しの csv にランナーのパスは無い。試験 45 件の中身、解説書の表、抽出のスクリプトは読んでいない。core の全体はワーカーが回していない（CI に回す）。**この直しは 1.27.2 で未実行**で、統合の run で初めて動く。同じ run で、S265 が必須に戻した `events` の離散の列も初めて 1.27.2 で動く（前の run は `arrays` で止まり、`events` まで進まなかった）。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## やったこと
 
