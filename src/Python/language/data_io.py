@@ -183,12 +183,45 @@ def table_y(rows, t, mode='linear', extrapolation='last2', side='right', time_sc
     return vs[i] if mode == 'constant' else vs[i] + (vs[i + 1] - vs[i]) * (t - ts[i]) / (ts[i + 1] - ts[i])
 
 
-def y_error(rows, result, column, **kw):
-    """Largest |y - table_y| over every row of `result`.  A time that is a time of a row (a jump may be there) accepts the value on either side."""
+# S284: the rows written near a node of the table.  A version that finds the time of a jump by root finding (a state event) may write a row a little before or after
+# the node with the value of the other side (1.27.2: 4 state events, 0 time events; the first CI run failed with the size of the jump).  The check takes, for a row within
+# NODE_TOL seconds of a node where the column jumps, the value of either side of the node; every other row is compared with the table as before.
+NODE_TOL = 1e-3
+
+
+def y_error_strict(rows, result, column, **kw):
+    """Largest |y - table_y| over every row, a row accepts either side only at its own time (the check before S284: it failed on 1.27.2 for a jump)."""
     worst = 0.0
     for t, y in zip(result['time'], result[column]):
         worst = max(worst, min(abs(y - table_y(rows, t, side=side, **kw)) for side in ('left', 'right')))
     return worst
+
+
+def y_check(rows, result, column, node_tol=NODE_TOL, **kw):
+    """(largest |y - table|, number of rows judged by the node rule, number of nodes where the column jumps) over every row of `result`.
+
+    A row within `node_tol` of a node where the column jumps may carry either side of the node (the other rows: the table at their own time, either side as for a jump).
+    """
+    times = result['time']
+    t_end = max(times)
+    nodes = u_breakpoints(rows, t_end, **{k: kw[k] for k in ('mode', 'extrapolation', 'time_scale', 'shift') if k in kw})
+    jumps = [(b, table_y(rows, b, side='left', **kw), table_y(rows, b, side='right', **kw)) for b in nodes]
+    jumps = [j for j in jumps if j[1] != j[2]]
+    worst, near = 0.0, 0
+    for t, y in zip(times, result[column]):
+        allowed = [table_y(rows, t, side=side, **kw) for side in ('left', 'right')]
+        for b, lv, rv in jumps:
+            if abs(t - b) <= node_tol:
+                allowed += [lv, rv]
+                near += 1
+                break
+        worst = max(worst, min(abs(y - a) for a in allowed))
+    return worst, near, len(jumps)
+
+
+def y_error(rows, result, column, **kw):
+    """Largest |y - table| over every row of `result` (see y_check for the rows near a jump)."""
+    return y_check(rows, result, column, **kw)[0]
 
 
 def sum_rows(rows):
@@ -291,6 +324,45 @@ def y_errors(key, result):
     extra = {k: kw[k] for k in ('shift',) if k in kw}
     return (y_error([(r[0], r[1]) for r in rows], result, 'Tout', mode=mode, extrapolation=ex, **extra),
             y_error([(r[0], r[2]) for r in rows], result, 'Q', mode=mode, extrapolation=ex, **extra))
+
+
+def y_checks(key, result):
+    """{column: (largest difference, rows judged by the node rule, nodes that jump)} for Tout and Q of TABLE_RUNS[key] (None for a key without an exact solution)."""
+    _mods, _stop, kw, _inputs = TABLE_RUNS[key]
+    if kw is None:
+        return None
+    kw = dict(kw)
+    rows = kw.pop('rows', TABLE)
+    mode, ex = kw.get('mode', 'linear'), kw.get('extrapolation', 'last2')
+    extra = {k: kw[k] for k in ('shift',) if k in kw}
+    return {c: y_check([(r[0], r[i]) for r in rows], result, c, mode=mode, extrapolation=ex, **extra) for c, i in (('Tout', 1), ('Q', 2)) if c in result}
+
+
+def node_lines(key, result, node_tol=NODE_TOL):
+    """One line per node of the table of TABLE_RUNS[key]: the rows at the node (the time of the node itself) and within node_tol of it, with the offset of their time
+    and the values of Tout and Q in the order written, and the last row before and the first row after (outside node_tol).  Written to LANG-DIAG so that the next run on
+    another version shows the order of the rows at a jump."""
+    _mods, stop, kw, _inputs = TABLE_RUNS[key]
+    kw = dict(kw or {})
+    rows = kw.pop('rows', TABLE)
+    t_end = max(result['time'])
+    nodes = u_breakpoints(rows, t_end, mode=kw.get('mode', 'linear'), extrapolation=kw.get('extrapolation', 'last2'), shift=kw.get('shift', 0.0))
+    cols = [c for c in ('Tout', 'Q') if c in result]
+    times = result['time']
+
+    def vals(i):
+        return ' '.join(f'{c}={result[c][i]:.9g}' for c in cols)
+    out = []
+    for k, b in enumerate(nodes):
+        near = [i for i, t in enumerate(times) if abs(t - b) <= node_tol]
+        exact = sum(1 for i in near if times[i] == b)
+        before = [i for i, t in enumerate(times) if t < b - node_tol]
+        after = [i for i, t in enumerate(times) if t > b + node_tol]
+        rows_txt = '; '.join(f'{times[i] - b:+.3e} s: {vals(i)}' for i in near) or 'none'
+        bef = f't={times[before[-1]]:.10g} {vals(before[-1])}' if before else 'none'
+        aft = f't={times[after[0]]:.10g} {vals(after[0])}' if after else 'none'
+        out.append(f'node {b:.10g} ({k + 1}/{len(nodes)}): exact {exact}, rows within {node_tol:g} s {len(near)}: {rows_txt}; before {bef}; after {aft}')
+    return out
 
 
 def result_room_exact(t):

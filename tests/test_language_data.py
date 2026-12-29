@@ -3,7 +3,7 @@
 - MATv4 の読み手（src/Python/language/data_io.py）: 合成のバイト列（符号つきの別名・転置の形・壊れたファイル）と、コミットした 2 つの .mat（手元の omc 1.28.0-dev.beta.2 が書いた）。
   .mat の中身（行列の名前・並び・別名の符号）は版で変わりうるので、1.27.2 の値としては照合しない。記録とページが同じであることだけを見る
 - 表を読む室の厳密解（data_io.room_exact）: 独立の数値積分（4 次のルンゲ・クッタ）と合うこと。表の出力 table_y の性質。記録（data/language-data/、手元の omc）の誤差が厳密解と合うこと
-- ページの数字と主張を 1 つずつ（記録から写す）。診断は鍵の語だけ。ページが 1.27.2 について書いたこと（未実行・【未確認】）
+- ページの数字と主張を 1 つずつ（記録から写す）。診断は鍵の語だけ。ページが 1.27.2 について書いたこと（run 52545461330 のログの行だけ・【未確認】。S284 の試験は test_language_data_nodes.py）
 - 確かめる問い（exercises/data.md）の解答の数字の再計算
 - omc_run の拡張（output_format・variable_filter・inputs・result_bytes・mods の引用符）が、今までの呼び出しの mos を変えないこと
 - ノートの STRICT の照合（_dd_language.data_live_*）を、omc なしで（代役の結果で）動かす。必須は T の厳密解との最大誤差（と csv の式・変数の数）だけ。mat の中身・滑らか・周期・壊した形は落とさない
@@ -466,9 +466,9 @@ class Models(unittest.TestCase):
 class Pages(unittest.TestCase):
     def test_size_and_shape(self):
         for name, text in (('l1-7', T7), ('l2-11', T11)):
-            self.assertLessEqual(prose_chars(text), 3800, name)
+            self.assertLessEqual(prose_chars(text), 4000, name)      # S284: 1.27.2 の事実を足して、上限を 3800 から 4000 に
             self.assertGreaterEqual(prose_chars(text), 2500, name)
-            for needle in ('## 数値例（この教材で実行したもの）', '## よくある誤り', '## もっと深く', '## 出典', '【未確認】', '**1.27.2 では未実行**', 'exercises/data.md', '- 確認日: 2026-12-29'):
+            for needle in ('## 数値例（この教材で実行したもの）', '## よくある誤り', '## もっと深く', '## 出典', '【未確認】', 'run 52545461330', 'exercises/data.md', '- 確認日: 2026-12-30'):
                 self.assertIn(needle, text, (name, needle))
         for needle in ('[1267]', '[1217]', '03-language.md:125'):
             self.assertIn(needle, T7)
@@ -559,10 +559,10 @@ class Pages(unittest.TestCase):
 
     def test_l17_what_the_page_says_about_the_version_and_the_reader(self):
         src = T7.split('## 出典')[1]
-        for needle in ('1.27.2 では未実行', '【未確認】手引きの `data_2` の説明', '`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の形'):
+        for needle in ('1.27.2 は CI の run 52545461330 のログの行', '【未確認】手引きの `data_2` の説明', '`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の `description` の中身'):
             self.assertIn(needle, src, needle)
         self.assertIn('読めるのは、手元で観察した形（little endian、`binTrans`）だけで、ほかは `ValueError` にして、推測で読みません', T7)
-        self.assertIn('main に入ったあとの CI の run まで【未確認】', T7)
+        self.assertIn('ほかは【未確認】です', T7)
         self.assertNotIn('1.27.2 で確かめ', T7)
 
     def test_l211_numbers_are_the_record(self):
@@ -620,7 +620,7 @@ class Pages(unittest.TestCase):
                        '相対の `fileName` は、手元の実行では omc の作業フォルダの下でした', '第三者の気象データではありません', '第三者の気象データも置きません'):
             self.assertIn(needle, T11, needle)
         src = T11.split('## 出典')[1]
-        for needle in ('1.27.2 では未実行', '【未確認】相対の `fileName` の解決の規則', '`timeEvents = AtDiscontinuities`', '1.27.2 の値と文面'):
+        for needle in ('1.27.2 は CI の run 52545461330 のログの行だけ', '【未確認】相対の `fileName` の解決の規則', '`timeEvents = AtDiscontinuities`', '1.27.2 の csv の節点の行の並び'):
             self.assertIn(needle, src, needle)
         self.assertEqual(sorted(p.name for p in MO.glob('tout_q.*')), ['tout_q.csv', 'tout_q.txt'])
 
@@ -704,10 +704,24 @@ def _():
     return [float(max(abs(i) for t, i in lay if t in (0, 2))), float(max(abs(i) for t, i in lay if t in (0, 1))), -3.0]
 
 
+CI = ROOT / 'data/language-ci-1272/diag_run52545461330.csv'      # S284: CI の 1.27.2 のログの行の写し
+
+
+def ci_lines(label):
+    with CI.open(newline='', encoding='utf-8') as f:
+        return [r['text'] for r in csv.DictReader(f) if r['model'] == label]
+
+
+def ci_number(label, pattern):
+    hits = [m.group(1) for t in ci_lines(label) for m in [re.search(pattern, t)] if m]
+    assert len(hits) == 1, (label, pattern, hits)
+    return float(hits[0])
+
+
 @check('L1-7-2')
 def _():
     r = D.read_mat_result(ROOM_MAT)
-    return [float(len(r)), r['tau'][0], r['T'][-1] + r['Tneg'][-1], D.C, D.G]
+    return [float(len(r)), r['tau'][0], r['T'][-1] + r['Tneg'][-1], D.C, D.G, ci_number('ResultRoom(mat)', r'variables: (\d+)')]
 
 
 @check('L1-7-3')
