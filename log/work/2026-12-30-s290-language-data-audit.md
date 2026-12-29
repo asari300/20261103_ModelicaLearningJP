@@ -31,12 +31,12 @@
 
 ## 検証
 
-- 新しい試験 `tests.test_language_data_audit` 49 件 OK。書き手の試験 `test_language_data`・`test_language_data_nodes`・`test_language_ext` 合計 137 件 OK、`test_language_regress` 41 件 OK、`test_site_build` 18 件 OK。
+- 新しい試験 `tests.test_language_data_audit` 49 件 OK。書き手の試験 `test_language_data`・`test_language_data_nodes`・`test_language_ext` 合計 137 件 OK（取り込み後も）、`test_language_regress` 41 件 OK、`test_site_build` 18 件 OK。
 - 直す前に落ちることを確かめた試験: 100 s、転置の言い方、一定の補間の外挿の文、`table_y`、L3-3 の文の 5 件。
 - `check_docs.py`: 文書 1178 件 / 相対リンク 2471 件 / 切れ 0 件。`validate_repository.py`: 0 件。`build_figures.py --check`: 67 モジュール・710 ファイル・差 0・エラー 0。`build_slides.py`: 36 章 489 枚（差なし）。
 - サイト: `npm ci` と `npm run build`（255 ページ）。`ASTRO_TELEMETRY_DISABLED=1`（mise なしの手順）。
 - 漏洩検査: 差分と新しいファイルでログイン名・ホスト名・トークン・メールの形・金額の語は 0 件。途中で `omc_probes_a.json` の omc のメッセージに手元の絶対パスが入っていたのを `summarize_a.py` で `~/` に直し、サイトの試験（`test_site_build`）が検知することも確かめた。`git log main..HEAD --format=%ae` は noreply だけ。
-- core 全体（`scripts/validate_all.py`）: COREPLACE
+- core 全体（`scripts/validate_all.py`）: 4005 件 PASS、FAIL 0、SKIP 0（main の bf2279aa = S288 まで取り込んだ木、約 25 分）。そのあと main が 65d598d9（S289）に進んだので取り込み、core の全体は回し直していない。代わりに取り込み後の木で `test_language_*` 全部（1260 件）と `test_ci_run_numbers`・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_references_status`・`test_deep_dive_shape`・`test_cards`・`test_marimo_dd_language`（141 件）・`test_site_build`（18 件）が OK。`refresh_regress.py` は差分なし（言語の run 19、写し 16 ファイル 2063 行、omc の呼び出し 265、記録の照合 942 のまま。L3-6・S287 の文書・`test_language_regress` の等号は直す必要なし）。
 - 未実行: 手元に omc 1.27.2 は無いので、外挿 4×3 や外部関数の探りの 1.27.2 での値は未実行（CI の run も未実行）。
 
 ## 残したこと
