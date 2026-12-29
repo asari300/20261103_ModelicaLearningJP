@@ -256,9 +256,34 @@ class Ci1272(unittest.TestCase):
             self.assertIn(w, PAGE_TEXT)
         self.assertIn('`WarnFnImpure` は手元と同じ警告（`Pure function ... contains a call to impure function ...`）が出て、結果も出た', PAGE_TEXT)
 
-    def test_the_page_says_the_g_of_the_record_copy_was_not_compared_in_1_27_2(self):
-        self.assertIn('`FnRecordCopy` の `G`・`Gt` の値は照合しておらず、ログにも無い', PAGE_TEXT)
+    def test_the_page_says_the_record_copy_did_not_take_effect_in_1_27_2_and_the_value_is_not_required(self):
+        # S279: run 52516679096 のログで読んだ。値は照合しない（手元と同じ「効かない」は、版で変わりうる形なので観察のまま）
+        self.assertNotIn('ログにも無い', PAGE_TEXT)
+        self.assertIn('1.27.2 でも書き換えは効きませんでした（手元と同じ）', PAGE_TEXT)
         self.assertTrue(any(c.name.startswith('FnRecordCopy の値は見ない') for c in StrictChecks().run_checks(dd.arrays_l22_version_dependent)))
+        lines = [r['text'] for r in csv.DictReader(io.StringIO(read(ROOT / 'data/language-ci-1272/diag_run52516679096.csv'))) if r['model'] == 'FnRecordCopy']
+        self.assertIn('rows: 62, G: 14, Gt: 14 (28 if the change takes effect, 14 if not), Ct: 188160 (94080 or 188160), T - Tt at the last row: 0', lines)
+        for w in ('`G` = 14', '`Gt` = 14', '`Ct` = 188160', '28 と 94080', '`T - Tt` は 0'):
+            self.assertIn(w, PAGE_TEXT)
+
+    def test_the_q_of_the_external_function_in_1_27_2_is_a_straight_line_of_time(self):
+        """S279: run 52516679096 の `FnHoldExt|Q …` の行。Q の標本 21 点は C 2 u / 3600（u = (time − 7200) / 3600）の直線の上。ページはそれを観察として書き、原因は【未確認】。"""
+        lines = [r['text'] for r in csv.DictReader(io.StringIO(read(ROOT / 'data/language-ci-1272/diag_run52516679096.csv'))) if r['model'] == 'FnHoldExt']
+        q_rows = next(x for x in lines if x.startswith('Q rows:'))
+        self.assertTrue(q_rows.startswith('Q rows: positive 121, negative 120, zero 1; distinct |Q| (121)'))
+        self.assertTrue(q_rows.endswith('sign or zero changes: 2, first at t = 7200.0'))
+        samples = next(x for x in lines if x.startswith('Q samples'))
+        pts = [(float(a), float(b)) for a, b in (s.split(':') for s in samples.split(': ', 1)[1].split(', '))]
+        self.assertEqual(len(pts), 21)
+        for time_, q in pts:
+            u = (time_ - 7200.0) / 3600.0
+            self.assertAlmostEqual(A.HOLD_C * 2.0 * u / 3600.0, q, delta=0.06, msg=time_)          # ログは 4 桁に丸めた値
+        self.assertIn('max |C der(T) - Q| over the rows: 8.52651e-14; der(T) min -0.00111111, max 0.00111111', lines)
+        self.assertIn('C dT/dt by the finite difference of the T column: min 1.18719, max 62.6819', lines)
+        for w in ('正 121 行・負 120 行・0 が 1 行（7200 s）', '8.5e-14', '±0.00111111', '1.19〜62.68 W', '2u/3600', '(2/√π) exp(−u²)/3600'):
+            self.assertIn(w, PAGE_TEXT)
+        self.assertIn('外部の関数の微分を何に置き換えたかは【未確認】', PAGE_TEXT)
+        self.assertNotIn('このログからは読めない', PAGE_TEXT)
 
 
 class Page(unittest.TestCase):
@@ -344,9 +369,10 @@ class Page(unittest.TestCase):
 
     def test_the_page_cites_only_the_run_of_the_1_27_2_facts_and_no_absolute_path(self):
         runs = set(re.findall(r'(?<![0-9.])(\d{11})(?![0-9])', PAGE_TEXT))
-        self.assertEqual(runs, {'52475830341', '52487171643'})         # S269: 1.27.2 の事実の run。S271: FnHoldExt の Q の値が読めた次の run を足した
+        self.assertEqual(runs, {'52475830341', '52487171643', '52516679096'})         # S269: 1.27.2 の事実の run。S271: FnHoldExt の Q の値が読めた次の run。S279: Q の形と FnRecordCopy の値が読めた run
         self.assertIn('main の fa31e77', PAGE_TEXT)
         self.assertIn('main の d731e01', PAGE_TEXT)
+        self.assertIn('main の 6b4dac1', PAGE_TEXT)
         self.assertNotIn('1.27.2 では未実行', PAGE_TEXT)
         self.assertNotIn('/home/', PAGE_TEXT)
         self.assertIn('【未確認】', PAGE_TEXT.split('\n## 出典\n')[1])

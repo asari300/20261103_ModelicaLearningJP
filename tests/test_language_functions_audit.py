@@ -312,8 +312,8 @@ class Ci1272(unittest.TestCase):
         for want in ('52487171643', '112.259', '-111.111', '111.111', '1.148〜62.69', '242 行', 'C × 4 / 3600 = 111.111 W'):
             self.assertIn(want, PAGE_TEXT)
 
-    def test_the_page_cites_the_two_runs_and_no_other(self):
-        self.assertEqual(set(re.findall(r'(?<![0-9.])(\d{11})(?![0-9])', PAGE_TEXT)), {'52475830341', '52487171643'})
+    def test_the_page_cites_the_three_runs_and_no_other(self):
+        self.assertEqual(set(re.findall(r'(?<![0-9.])(\d{11})(?![0-9])', PAGE_TEXT)), {'52475830341', '52487171643', '52516679096'})      # S279 が 52516679096 を足した
         self.assertIn('main の d731e01', PAGE_TEXT)
 
     def test_the_run_is_in_the_ledger(self):
