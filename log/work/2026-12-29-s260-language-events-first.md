@@ -25,7 +25,7 @@
 
 ## やったこと
 
-- 新しく作った: ページ 2（`l1-3-discrete-events.md` 本文 3431 字、`l2-7-smooth-noevent.md` 2855 字）、演習 `exercises/events.md`（6 問）、モデル 18 本と `refresh_language_events.py`（`src/Modelica/language-experiments/events/`）、`src/Python/language/language_events.py`、記録 `data/language-events/`、`tests/test_language_events.py`、ノート `src/marimo/dd_language_events.py`。
+- 新しく作った: ページ 2（`l1-3-discrete-events.md` 本文 3467 字、`l2-7-smooth-noevent.md` 2855 字）、演習 `exercises/events.md`（6 問）、モデル 18 本と `refresh_language_events.py`（`src/Modelica/language-experiments/events/`）、`src/Python/language/language_events.py`、記録 `data/language-events/`、`tests/test_language_events.py`、ノート `src/marimo/dd_language_events.py`。
 - 変えた: `src/marimo/_dd_language.py`（末尾に events の節）、`tests/test_marimo_dd_language.py`（`PAGE_OF`・`LIVE_CALL`）、`tests/validation_groups.json`、ノートと書いたページの数の文書と 3 つの試験（80 → 81、44 → 45、書いたページ 5 → 7）、入口・用語集・台帳（L06・L07 を「有」）。
 
 ## 検証
