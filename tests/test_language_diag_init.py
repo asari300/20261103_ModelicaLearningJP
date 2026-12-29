@@ -516,7 +516,8 @@ class L15Fixes(unittest.TestCase):
         self.assertNotIn('は5 に', T15)
 
     def test_the_prose_of_l1_5_did_not_grow(self):
-        self.assertLessEqual(shape.prose_chars(T15), 3995)
+        # S287: 3995 -> 4000（章の上限）。`Error:` の言い切りに、監査の反例（初期条件の Error: で結果が出る）の除外を足し、重なっていた 1 文と言い回しを縮めて 3998
+        self.assertLessEqual(shape.prose_chars(T15), 4000)
 
     def test_the_1272_rows_of_broken_assert_are_a_fact_now(self):
         ba = next(r['text'] for r in ci_rows(f'values_run{RUN}.csv') if r['model'] == 'BrokenAssert')
