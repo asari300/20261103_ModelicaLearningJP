@@ -1,0 +1,363 @@
+{
+  "Grow1": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of Grow1 completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 1,
+    "variables": 1,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "Grow2": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of Grow2 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 2,
+    "variables": 2,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "Grow3": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of Grow3 completed successfully.\nThe model has 2 equation(s) and 3 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/Grow3.mo:14:3-14:68:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW) + GWo * (Tout - TW), which needs to solve for TB\n  Equation 1: CA * der(TA) = Q + GAW * (TW - TA), which needs to solve for TA",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/Grow3.mo:14:3-14:68:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW) + GWo * (Tout - TW), which needs to solve for TB\n  Equation 1: CA * der(TA) = Q + GAW * (TW - TA), which needs to solve for TA"
+    },
+    "equations": 2,
+    "variables": 3,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "ReduceFull": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ReduceFull completed successfully.\nThe model has 3 equation(s) and 4 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceFull.mo:18:3-18:39:writable] Warning: Variable QA does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CA * der(TA) = QA + GAW * (TW - TA) + GAo * (Tout - TA), which needs to solve for TW\n  Equation 1: QA = Kp * (Tset - TA), which needs to solve for TA",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceFull.mo:18:3-18:39:writable] Warning: Variable QA does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CA * der(TA) = QA + GAW * (TW - TA) + GAo * (Tout - TA), which needs to solve for TW\n  Equation 1: QA = Kp * (Tset - TA), which needs to solve for TA"
+    },
+    "equations": 3,
+    "variables": 4,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "ReduceHalf": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ReduceHalf completed successfully.\nThe model has 2 equation(s) and 3 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceHalf.mo:11:3-11:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW), which needs to solve for TB\n  Equation 1: CA * der(TA) = GAW * (TW - TA) - GAo * TA, which needs to solve for TA",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceHalf.mo:11:3-11:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW), which needs to solve for TB\n  Equation 1: CA * der(TA) = GAW * (TW - TA) - GAo * TA, which needs to solve for TA"
+    },
+    "equations": 2,
+    "variables": 3,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "ReduceMin": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ReduceMin completed successfully.\nThe model has 1 equation(s) and 2 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceMin.mo:6:3-6:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 1: CW * der(TW) = GWB * (TB - TW), which needs to solve for TB",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/ReduceMin.mo:6:3-6:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 1: CW * der(TW) = GWB * (TB - TW), which needs to solve for TB"
+    },
+    "equations": 1,
+    "variables": 2,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "ReduceCut": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ReduceCut completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 3,
+    "variables": 3,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "BrokenSyntax": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/BrokenSyntax.mo:10:14-10:15:writable] Error: Parse error: Equations can not contain assignments (':='), use equality ('=') instead\nError: Failed to load package BrokenSyntax (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenSyntax not found in scope <top>.",
+    "stages": {
+      "load": "[<REPO>/src/Modelica/language-experiments/diag/BrokenSyntax.mo:10:14-10:15:writable] Error: Parse error: Equations can not contain assignments (':='), use equality ('=') instead",
+      "wrap": "",
+      "check": "Error: Failed to load package BrokenSyntax (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenSyntax not found in scope <top>.",
+      "sim": "Error: Failed to load package BrokenSyntax (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenSyntax not found in scope <top>."
+    },
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "BrokenName": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenName failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/BrokenName.mo:10:3-10:33:writable] Error: Variable Tou not found in scope BrokenName.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/diag/BrokenName.mo:10:3-10:33:writable] Error: Variable Tou not found in scope BrokenName.",
+      "sim": "[<REPO>/src/Modelica/language-experiments/diag/BrokenName.mo:10:3-10:33:writable] Error: Variable Tou not found in scope BrokenName."
+    },
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "BrokenType": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenType failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/BrokenType.mo:7:3-7:50:writable] Error: Type mismatch in binding rooms = 2.5, expected subtype of Integer, got type Real.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/diag/BrokenType.mo:7:3-7:50:writable] Error: Type mismatch in binding rooms = 2.5, expected subtype of Integer, got type Real.",
+      "sim": "[<REPO>/src/Modelica/language-experiments/diag/BrokenType.mo:7:3-7:50:writable] Error: Type mismatch in binding rooms = 2.5, expected subtype of Integer, got type Real."
+    },
+    "equations": null,
+    "variables": null,
+    "too_few": false,
+    "too_many": false,
+    "completed": false,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "BrokenAssert": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenAssert completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 1,
+    "variables": 1,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": "Simulation execution failed for model: BrokenAssert\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_ASSERT        | info    | [<REPO>/src/Modelica/language-experiments/diag/BrokenAssert.mo:11:3-11:50:writable]\n|                 | |       | The following assertion has been violated at time 2800.000000\n|                 | |       | ((T < 5.0), T=5.034146960448913) --> \\\"The room is warmer than 5 degC\\"
+  },
+  "WarnStart": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of WarnStart completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/WarnStart.mo:5:3-5:108:writable] Warning: Parameter G has no value, and is fixed during initialization (fixed=true), using available start value (start=50) as default value.\nWarning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "[<REPO>/src/Modelica/language-experiments/diag/WarnStart.mo:5:3-5:108:writable] Warning: Parameter G has no value, and is fixed during initialization (fixed=true), using available start value (start=50) as default value.\nWarning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "equations": 1,
+    "variables": 1,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "SingFixed": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SingFixed completed successfully.\nThe model is globally balanced with 4 equation(s) and variable(s).\n2 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 4,
+    "variables": 4,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "SingFew": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SingFew completed successfully.\nThe model has 3 equation(s) and 4 variables(s).\n1 of these are trivial equation(s).\nError: The model has 1 equation(s) too few.",
+    "diag": "Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/SingFew.mo:10:3-10:41:writable] Warning: Variable TB does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: 0.0 = QB + GAB * (TA - TB) + GBo * (Tout - TB), which needs to solve for QB\n  Equation 1: 0.0 = QA + GAB * (TB - TA) + GAo * (Tout - TA), which needs to solve for QA",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/SingFew.mo:10:3-10:41:writable] Warning: Variable TB does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 2: 0.0 = QB + GAB * (TA - TB) + GBo * (Tout - TB), which needs to solve for QB\n  Equation 1: 0.0 = QA + GAB * (TB - TA) + GAo * (Tout - TA), which needs to solve for QA"
+    },
+    "equations": 3,
+    "variables": 4,
+    "too_few": true,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "SingMany": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SingMany completed successfully.\nThe model has 5 equation(s) and 4 variables(s).\n3 of these are trivial equation(s).\nError: The model has 1 equation(s) too many.",
+    "diag": "Error: Too many equations, over-determined system. The model has 5 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/SingMany.mo:18:3-18:10:writable] Warning: Equation 5 (size: 1) TA = TB is not big enough to solve for enough variables.\n  Remaining unsolved variables are:\n  Already solved: TA, TB\n  Equations used to solve those variables:\n    Equation 3 (size: 1): TA = Tset\n    Equation 4 (size: 1): TB = Tset",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too many equations, over-determined system. The model has 5 equation(s) and 4 variable(s).\n[<REPO>/src/Modelica/language-experiments/diag/SingMany.mo:18:3-18:10:writable] Warning: Equation 5 (size: 1) TA = TB is not big enough to solve for enough variables.\n  Remaining unsolved variables are:\n  Already solved: TA, TB\n  Equations used to solve those variables:\n    Equation 3 (size: 1): TA = Tset\n    Equation 4 (size: 1): TB = Tset"
+    },
+    "equations": 5,
+    "variables": 4,
+    "too_few": false,
+    "too_many": true,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "SingSquare": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of SingSquare completed successfully.\nThe model is globally balanced with 4 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/SingSquare.mo:16:3-16:12:writable] Error: Found equation without time-dependent variables: Tset = Tset\n[<OMC-SRC>:writable] Error: Internal error function resolveLoops_cutNodes failed\nError: Internal error IndexReduction.pantelidesIndexReduction failed! System is structurally singular and cannot be handled because the number of unassigned equations is larger than the number of states. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "[<REPO>/src/Modelica/language-experiments/diag/SingSquare.mo:16:3-16:12:writable] Error: Found equation without time-dependent variables: Tset = Tset\n[<OMC-SRC>:writable] Error: Internal error function resolveLoops_cutNodes failed\nError: Internal error IndexReduction.pantelidesIndexReduction failed! System is structurally singular and cannot be handled because the number of unassigned equations is larger than the number of states. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!"
+    },
+    "equations": 4,
+    "variables": 4,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  },
+  "ConnOk": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ConnOk completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n7 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 8,
+    "variables": 8,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "ConnForgot": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ConnForgot completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n7 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "equations": 8,
+    "variables": 8,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": true,
+    "produced_result": true,
+    "sim_messages": ""
+  },
+  "ConnDoubleFix": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of ConnDoubleFix completed successfully.\nThe model is globally balanced with 10 equation(s) and variable(s).\n8 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/diag/ConnDoubleFix.mo:12:5-12:13:writable] Error: Found equation without time-dependent variables: right2.T0 = right.T0\nError: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "[<REPO>/src/Modelica/language-experiments/diag/ConnDoubleFix.mo:12:5-12:13:writable] Error: Found equation without time-dependent variables: right2.T0 = right.T0\nError: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!"
+    },
+    "equations": 10,
+    "variables": 10,
+    "too_few": false,
+    "too_many": false,
+    "completed": true,
+    "ok": false,
+    "produced_result": false,
+    "sim_messages": ""
+  }
+}

@@ -24,7 +24,7 @@
 ## やったこと
 
 - 新しく作った: ページ 2（`l2-3-name-lookup.md` 本文 3072 字、`l2-4-inner-outer.md` 3927 字）、モデル 15 本（`NameLab.mo`・`InnerLab.mo`・`ImportClash.mo`・`NoInner.mo`・`Broken*.mo`）と `refresh_names.py`、記録 `data/language-names/`、図 `fig_language_names.py` と SVG、`src/Python/language/names.py`、試験 `tests/test_language_names.py`（57 件）、ノート `src/marimo/dd_language_names.py`、演習 6 問、yomiyasu の記録、セッション文書。
-- 変えた: 上の共有の部品、入口・用語集（5 件）・出典（[1170]〜[1172]）・台帳（L09・L16 を「有」）、README 類の「書いたページ」を 5 に、marimo のノートの本数 79 → 80（掘り下げ 43 → 44）。
+- 変えた: 上の共有の部品、入口・用語集（5 件）・出典（[1170]〜[1172]）・台帳（L09・L16 を「有」）、README 類の「書いたページ」を 7 に（merge のあと。S256 の 2 ページを含む）、marimo のノートの本数 80 → 81（掘り下げ 44 → 45）。
 
 ## 検証
 
