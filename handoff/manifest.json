@@ -1,6 +1,6 @@
 {
-  "git_base": "8a30880781a4732f1cf73245fbbf80c7e4d0eb2d",
-  "created_utc": "2026-12-29T11:57:41.243514+00:00",
+  "git_base": "d29fa84f41416a2bbaec2302f541b1fd61955bd4",
+  "created_utc": "2026-12-29T12:00:25.603926+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -854,8 +854,8 @@
     },
     {
       "path": "book/deep-dive/language/l2-4-inner-outer.md",
-      "size": 13202,
-      "sha256": "6f76d31cbaac887069b6134005810101a72e2a5f178abea63d4ef75b44b8dbf8"
+      "size": 13175,
+      "sha256": "87a5c8b55057d81783daec04bed21a2cab6d9adca1437d6f8b510dc249d8239b"
     },
     {
       "path": "book/deep-dive/language/l2-5-units-displayunit.md",
@@ -14884,8 +14884,8 @@
     },
     {
       "path": "log/work/2026-12-29-s272-language-state-machines.md",
-      "size": 7011,
-      "sha256": "478c7ec6d94dfaba8c3213f3e77956e52aac99edeea17803387559e5af0649fc"
+      "size": 9759,
+      "sha256": "fb193883a4cb9a0981ef1afa1a02a98247f257b1dc345f6e424375149198b036"
     },
     {
       "path": "log/work/2026-12-29-s274-marimo-check-run-all.md",
@@ -18864,8 +18864,8 @@
     },
     {
       "path": "tests/test_language_names_audit.py",
-      "size": 27646,
-      "sha256": "c65c5cd99a6f2fb0e6bbbbf89dbcfafc926ae23e65756521229f2a73a4ae1ee3"
+      "size": 27739,
+      "sha256": "88bb8422c49a3eb970a264a35c0914e40ad4f1f35f4f155bf1e963bb4f1d62a6"
     },
     {
       "path": "tests/test_marimo_check_runs_all.py",
