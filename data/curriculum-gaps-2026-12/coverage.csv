@@ -4,8 +4,8 @@ L02,言語,for 方程式・for ループ（繰り返しの式）,有,説明・�
 L03,言語,関数 function（入出力・配列を返す・derivative 注釈）,浅,名前と 1 例,book/chapters/03-language.md:60,function twice,,,B01,浅,lang:L2-2
 L04,言語,record（値の束・パラメータの束ね・データ用の record）,有,説明・実行（language L1-2。record の宣言・修飾・record 変数と record 方程式の式の数。生成関数は L2-2）,book/deep-dive/language/l1-2-record-enum.md:11,パラメータの束を record にする,,,B01,浅,lang:L1-2
 L05,言語,enumeration（列挙型）と型 type の定義,有,説明・実行（language L1-2。列挙型の宣言・Integer()・添字・type の別名と min）,book/deep-dive/language/l1-2-record-enum.md:26,列挙型で表の添字をつくる,enumeration;列挙型;型の別名の定義,,B01,無,lang:L1-2
-L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,浅,when だけ実行した例,book/chapters/03-language.md:74,`when`,,,B05,浅,lang:L1-3
-L07,言語,noEvent・smooth・不連続の滑らかな置き換え,浅,名前と 1 段落,book/deep-dive/solvers/l1-7-dae-events.md:116,noEvent,,,B05,浅,lang:L2-7
+L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,有,説明・実行（language L1-3。when と if・pre の同じ動き、pre・edge・change・initial()、reinit、帯の幅と事象の数、壊れた形の診断。sample は solvers L1-10）,book/deep-dive/language/l1-3-discrete-events.md:15,when と if・pre は同じ動きを書く,reinit;edge;ヒステリシス,,B05,浅,lang:L1-3
+L07,言語,noEvent・smooth・不連続の滑らかな置き換え,有,説明・実行（language L2-7。noEvent・smooth・滑らかな段の事象・刻み・棄却の数と結果の差、noEvent を付けてよい所・いけない所）,book/deep-dive/language/l2-7-smooth-noevent.md:11,事象を作る式と、作らない式,noEvent;smooth;滑らかな段,,B05,浅,lang:L2-7
 L08,言語,条件付き宣言・if 方程式,有,説明・実行（language L2-1。条件付き部品の宣言と connect だけに使える制限、parameter 条件の if 方程式の枝の式の数と、壊れたときの診断）,book/deep-dive/language/l2-1-array-rules.md:43,条件付き宣言,,,B01,浅,lang:L2-1
 L09,言語,inner / outer（環境の共有）,有,説明・実行（language L2-4。outer が最も近い inner を指す規則・inner が無いとき・型・inner outer）,book/deep-dive/language/l2-4-inner-outer.md:11,いちばん近い inner,,,B02,浅,lang:L2-4
 L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05,浅,lang:L3-1

@@ -355,8 +355,8 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 81)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 45)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 82)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 46)
         self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 6)
 
     def test_every_notebook_names_a_page(self):
