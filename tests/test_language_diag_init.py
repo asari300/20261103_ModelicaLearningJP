@@ -559,7 +559,7 @@ class CiLedgerAndCopy(unittest.TestCase):
 
     def test_the_extraction_script_keeps_the_five_models_once_and_only_the_value_lines(self):
         mod = load_script(MO / 'extract_ci_1272_values.py')
-        with tempfile.TemporaryDirectory(dir=ROOT / 'data/cache') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             src, dst = Path(tmp) / 'in.txt', Path(tmp) / 'out.csv'
             src.write_text('LANG-DIAG|BrokenAssert|rows: 14, last time: 2600.0, last T: 4.7\nLANG-DIAG|BrokenAssert|rows: 14, last time: 2600.0, last T: 4.7\n'
                            'LANG-DIAG|Grow1|rows: 3\nLANG-DIAG|BrokenAssert|columns: time\nLANG-DIAG|ThermoNoInit|rows: 2, last time: 1.0, T max: 0.0\n'
