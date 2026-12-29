@@ -85,9 +85,18 @@ BROKEN = {
     'BrokenInnerType.Use': 'not found in scope',
     'BrokenRedeclareType.Use': 'not found in scope',
     'BrokenConstrainedAccess.Use': 'not found in scope',
-    'BrokenFinalRedeclare.Use': 'Redeclaration of final component',
     'BrokenEachOrder.Use': 'No viable alternative',
 }
+
+# A broken model that one version lets through: omc 1.28.0-dev.beta.2 stops a redeclare of a final replaceable ("Redeclaration of final component wall is not allowed."),
+# omc 1.27.2 does not (the check and the simulation pass, no diagnostic).  model -> (key phrase of 1.28.0-dev.beta.2, (column, Tout, g, k) of the room if the redeclare took effect).
+# CI does not require "no result"; when a result comes out its last value is recorded, not required (unknown whether 1.27.2 replaced the wall or ignored the redeclare)
+BROKEN_VERSION_DEPENDENT = {
+    'BrokenFinalRedeclare.Use': ('Redeclaration of final component', ('room.T', 10.0, G, K_INSULATED)),
+}
+
+# every broken model with its key phrase of the record
+BROKEN_ANY = {**BROKEN, **{m: key for m, (key, _) in BROKEN_VERSION_DEPENDENT.items()}}
 
 # Accepted although a reader may expect an error: not required by CI.  model -> (column, value)
 ACCEPTED = {

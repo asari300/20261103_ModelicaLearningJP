@@ -59,7 +59,7 @@ def _(mo):
 def _(dd, mo):
     _d = dd.read_json("names", "diag.json")
     _lines = ["| モデル | 診断の最初の Error（omc 1.28.0-dev.beta.2） |", "| --- | --- |"]
-    for _m in dd.NM.BROKEN:
+    for _m in dd.NM.BROKEN_ANY:
         _err = next((l for l in _d[_m]["diag"].splitlines() if "Error:" in l), "")
         _lines.append(f"| {_m} | {_err.split('Error: ', 1)[-1].replace('|', '/')[:100]} |")
     mo.md("\n".join([
@@ -74,9 +74,9 @@ def _(dd, mo):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    chosen = mo.ui.dropdown(options={m: m for m in dd.NM.BROKEN}, value="BrokenAmbiguous.Use", label="壊したモデル")
+    chosen = mo.ui.dropdown(options={m: m for m in dd.NM.BROKEN_ANY}, value="BrokenAmbiguous.Use", label="壊したモデル")
     mo.vstack([
-        mo.md("## 対話 1: 診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 の文面は、main に入ったあとの run のログ（`LANG-DIAG|` の行）から取る。"),
+        mo.md("## 対話 1: 診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 でも、`final` の `redeclare` を除く壊したモデルは同じ鍵の語で止まった。文面の全文は run のログ（`LANG-DIAG|` の行）から取る。"),
         chosen,
     ])
     return (chosen,)
@@ -136,7 +136,7 @@ def _(dd, mo):
     mo.md("\n".join([
         "## ページの数字との照合",
         "",
-        "記録（`data/language-names/`）が、厳密に決まる量と合っているかを見る。選ばれた宣言の値は整数、式と変数の数は予想と、部屋の温度は厳密解との最大誤差を許容（experiment の Tolerance の 1000 倍）と比べる。壊したモデルは、結果が出ず、診断に鍵の語が入っているかを見る。",
+        "記録（`data/language-names/`）が、厳密に決まる量と合っているかを見る。選ばれた宣言の値は整数、式と変数の数は予想と、部屋の温度は厳密解との最大誤差を許容（experiment の Tolerance の 1000 倍）と比べる。壊したモデルは、結果が出ず、診断に鍵の語が入っているかを見る（手元の版の記録。`final` の `redeclare` だけ、1.27.2 は止めなかった）。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
@@ -155,14 +155,14 @@ def _(dd, mo):
     mo.md("\n".join([
         "## `.mo` の実行: 名前の探索・inner と outer・置換を omc で動かす",
         "",
-        "`src/Modelica/language-experiments/names/` のパッケージ 1 つ 1 ファイルのモデルを、点つきの名前（`NameLab.Examples.FromLocal` など）で 1 つずつ omc で検査し、実行する（名前の探索の 12 個、部屋の 5 個、壊したモデル 11 個）。",
+        "`src/Modelica/language-experiments/names/` のパッケージ 1 つ 1 ファイルのモデルを、点つきの名前（`NameLab.Examples.FromLocal` など）で 1 つずつ omc で検査し、実行する（名前の探索の 12 個、部屋の 5 個、壊したモデル 11 個。結果が出ないことを要求するのは 10 個で、`final` の `redeclare` は版で変わるので結果が出ても落とさない）。",
         "`import` の `{}`・import とローカルの同名・`inner outer`・自動で足される `inner`・置換の修飾の残り方・制約に無い要素の読み方は、版で結果が変わるかもしれない形として、結果が出たときだけ値を見る。",
         "method は `dassl`、許容誤差と刻みは各クラスの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+        "| CI の 1.27.2 | 壊したモデル 10 個は結果が出ず、`final` の `redeclare` だけ止まらなかった（検査に診断が無く、結果が出た）。ほかは記録と合った |",
     ]))
     return
 
