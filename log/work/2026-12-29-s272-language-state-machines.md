@@ -34,14 +34,14 @@
 
 - 手元の omc の実行: 8 モデル 9 回の実行（`refresh_language_sm.py`）。`SmWhen`・`SmStateGraph` は入切の時刻が厳密な時刻と 1.3e-5 s 以内、`SmSpec` は `clocked_*` と 0 s の差。壊した形は 5 本のうち 4 本が診断なしか警告だけで通った。
 - 新しい試験 35 件（`tests/test_language_events_sm.py`）。
-- 関連の試験の束（main の 336121cf を取り込んだ後）: 401 件、失敗 0（`test_language_events_sm`・`test_language_events`・`test_language_events_audit`・`test_language_names`・`test_language_names_audit`・`test_marimo_dd_language`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_curriculum_gaps`・`test_deep_dive_shape`・`test_ci_run_numbers`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`・`test_cards`）。
+- 関連の試験の束（main の 336121cf を取り込んだ後）: 401 件、失敗 0。その後の取り込み（S271・S270・S274・S276）のあとにも、関連の束 481 件・291 件が通った（`test_language_events_sm`・`test_language_events`・`test_language_events_audit`・`test_language_names`・`test_language_names_audit`・`test_marimo_dd_language`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_curriculum_gaps`・`test_deep_dive_shape`・`test_ci_run_numbers`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`・`test_cards`）。
 - ページの字数: L3-1 2909、L1-3 3993、L2-4 3992、L2-7 3443（上限 4000）。
 - `marimo check`（`ch*.py`・`dd_*.py`）: 終了コード 0。`dd_language_*.py` 5 本のスクリプト実行: 終了コード 0。`tests.marimo_strict`: 7 件、通った。ブラウザの確認（`marimo_browser_check.py`、`--skip-label omc`）: 部品 4、変化を確かめた 3、押さなかった 1、不具合 0。
 - `check_docs.py`: リンク切れ 0（相対リンク 2362 件）、スライド OK。`validate_repository.py`: 0 件。`build_figures.py --check`: 65 モジュール・707 ファイル、差分 0・誤り 0。
 - サイト（`npm ci` と build）: 239 ページ、`tests/test_site_build.py` 18 件が通った。
-- 全 core（`scripts/validate_all.py`）: CORE_PLACEHOLDER
+- 全 core（`scripts/validate_all.py`）: PASS 3419、失敗 1、スキップ 0（main の 2b5f1992 の 1 つ前までを取り込んだ木で 1705 秒。失敗した 1 件は S271 の `test_language_functions_audit` の「一部」の件数の正規表現 `12\d` が、出典の追加で 130 になって合わなくなったもの。`1[2-9]\d` に直し、その試験と、その後に取り込んだ main の差分の試験の束 291 件が通った。core の全体は、直したあとに回し直していない）
 - 1.27.2: L3-1 の新しいモデルは未実行（CI の初回で分かる）。1.27.2 の `BrokenLoop`・`ThermoNoInit`・`BrokenFinalRedeclare` は CI の run のログから写した値。
-- ステージした差分の漏洩検査: LEAK_PLACEHOLDER
+- ステージした差分の漏洩検査: 追加行の検査で、ログイン名・ホスト名・メール・トークン・課金に関する語は該当なし。メール様の文字列 3 件は marimo の `@app.cell`、絶対パス様 1 件は試験の `assertNotIn`（記録の中に絶対パスが無いことの検査）。`git log main..HEAD --format=%ae` は noreply だけ
 - CI: S272 自身の CI は、マージ後に親が確かめる。run: 【親が記入】
 
 ## 残したこと
