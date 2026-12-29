@@ -1,0 +1,74 @@
+{
+  "BrokenTwoWhens": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenTwoWhens completed successfully.\nThe model has 3 equation(s) and 2 variables(s).\n0 of these are trivial equation(s).\nError: The model has 1 equation(s) too many.",
+    "diag": "Error: Too many equations, over-determined system. The model has 3 equation(s) and 2 variable(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Error: Too many equations, over-determined system. The model has 3 equation(s) and 2 variable(s)."
+    },
+    "sim_messages": "Failed to build model: BrokenTwoWhens",
+    "equations": 3,
+    "variables": 2,
+    "too_many": true,
+    "ok": false,
+    "produced_result": false,
+    "last_time": null
+  },
+  "BrokenDerInWhen": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenDerInWhen failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/events/BrokenDerInWhen.mo:19:5-19:36:writable] Error: Invalid left-hand side of when-equation: C*der(T).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/events/BrokenDerInWhen.mo:19:5-19:36:writable] Error: Invalid left-hand side of when-equation: C*der(T).",
+      "sim": "[<REPO>/src/Modelica/language-experiments/events/BrokenDerInWhen.mo:19:5-19:36:writable] Error: Invalid left-hand side of when-equation: C*der(T)."
+    },
+    "sim_messages": "Failed to build model: BrokenDerInWhen",
+    "equations": null,
+    "variables": null,
+    "too_many": false,
+    "ok": false,
+    "produced_result": false,
+    "last_time": null
+  },
+  "BrokenNoEventWhen": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenNoEventWhen failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/events/BrokenNoEventWhen.mo:13:3-17:11:writable] Error: When-condition 'noEvent(T > Thigh)' is not a discrete-time expression.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/events/BrokenNoEventWhen.mo:13:3-17:11:writable] Error: When-condition 'noEvent(T > Thigh)' is not a discrete-time expression.",
+      "sim": "[<REPO>/src/Modelica/language-experiments/events/BrokenNoEventWhen.mo:13:3-17:11:writable] Error: When-condition 'noEvent(T > Thigh)' is not a discrete-time expression."
+    },
+    "sim_messages": "Failed to build model: BrokenNoEventWhen",
+    "equations": null,
+    "variables": null,
+    "too_many": false,
+    "ok": false,
+    "produced_result": false,
+    "last_time": null
+  },
+  "BrokenLoop": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenLoop completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "Simulation execution failed for model: BrokenLoop\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_ASSERT        | debug   | Simulation terminated due to too many, i.e. 20, event iterations.\n|                 | |       | This could either indicate an inconsistent system or an undersized limit of event iterations.\n|                 | |       | The limit of event iterations can be specified using the runtime flag '–mei=<value>'.\n",
+    "equations": 3,
+    "variables": 3,
+    "too_many": false,
+    "ok": true,
+    "produced_result": true,
+    "last_time": 600.0
+  }
+}
