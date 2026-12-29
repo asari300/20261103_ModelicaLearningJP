@@ -1397,6 +1397,21 @@ class CompareRecordAndPage(unittest.TestCase):
         self.assertIn('1.28.0-dev.beta.2', self.sources)
         self.assertNotRegex(self.text, r'/home/|/runner|@users')
 
+    def test_the_example_of_the_run_that_failed_is_the_one_of_the_data_page(self):
+        # S283: main の run 52545461330（failure）。8 と 600 は一定の補間の表の節点の跳び。原因は【未確認】。番号は出典の節にだけ、ledger の行と写しは S284 のもの
+        for n in ('8 と 600', '1e-3 s 以内', '左右どちらの値でも通します', '原因は【未確認】です'):
+            self.assertIn(n, self.body)
+        self.assertNotIn('52545461330', self.body)
+        self.assertIn('52545461330', self.sources)
+        run = next(r for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv') if r['run'] == '52545461330')
+        self.assertEqual(run['conclusion'], 'failure')
+        self.assertTrue((CI_DIR / 'diag_run52545461330.csv').is_file())
+        p11 = page(PAGES / 'l2-11-time-tables.md')
+        self.assertIn('52545461330', p11)
+        self.assertIn('8 と 600', p11)
+        self.assertEqual(DIO.NODE_TOL, 1e-3)
+        self.assertIn('[L2-11](l2-11-time-tables.md)', self.body)
+
     def test_the_scripting_api_arguments_are_the_ones_read(self):
         for n in ('relTol = 1e-3', 'relTolDiffMinMax = 1e-4', 'rangeDelta = 0.002', '1norm', '2norm', 'maxerr'):
             self.assertIn(n, self.body)

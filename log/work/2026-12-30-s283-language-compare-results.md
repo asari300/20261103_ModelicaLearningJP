@@ -27,7 +27,7 @@
 - B（コミット a9719f83）: `diag_run52532929014.csv`（107 行）・台帳（`ci_runs.csv` 1 行、`ci_jobs.csv` 15 行）・provenance・`_dd_language.py` の必須の照合・L1-6・L2-10・試験（`Ci1272` など）。
 - C（コミット 634e2ed4）: コメントを「11 の omc のセル（ch05・ch08・ch09・ch10 と dd_language の analysis・arrays・data・diag・events・names・units に 1 つずつ）の mo.md 22 個」に直した（試験の論理は変えていない）。数え方: `src/marimo/*.py` を `ast` で読み、「STRICT なのに omc が無い」を含む関数（セル）を探して、その中の `mo.md(` の呼び出しを数えた。11 本のノートに 1 つずつ、`mo.stop` の引数と最後の `mo.md` の 2 個ずつで 22。`ch21_fmu_export_solver.py` は STRICT がコメントに出るだけで omc のセルではない。analysis と data の STRICT の枝の `mo.md` は、1 行の文と数字だけ（表・見出し・箇条書きなし）。
 - A（コミット 6d1f3c9b と、このあとの文書）: `l2-12-compare-results.md`、`refresh_language_compare.py`、記録 4 ファイル、`fig_language_compare.py` と図、演習 3 問、ノートの節、`_dd_language.py` の compare の節、用語 4 件、台帳 [1217] の取得の check、索引・件数の文書（20 → 21）。
-- main（4b58cc9d）を取り込んだ。衝突は `ci_runs.csv`・`ci_jobs.csv`・`provenance.md` の追記どうしで、両方残した。
+- main を 2 回取り込んだ（4b58cc9d、04fa9fbf）。衝突は `ci_runs.csv`・`ci_jobs.csv`・`provenance.md`・`rebuild.md`・`doc/sessions/README.md` の追記どうしと `handoff/manifest.json` で、追記は両方残し、manifest は main のものを取って作り直した。2 回目で、S284 の run 52545461330（failure）の例を L2-12 に足した（番号は出典の節だけ。原因は【未確認】）。
 
 ## 検証
 
@@ -37,5 +37,5 @@
 - サイト: `npm ci` と `npm run build`（249 ページ。248 から 1 増）、`tests/test_site_build.py` 18 件 OK。
 - `marimo check`（`dd_language_analysis.py`）: 指摘なし。ブラウザ（`marimo_browser_check.py`、omc のボタンは押さない）: 部品 6、変化を確かめた 5、不具合 0。
 - ページの字数: L2-12 は 3745（上限 3900）、L1-6 3806、L2-10 3306。
-- yomiyasu: L2-12 と解説書に `run`・`verify` を実行、読点 10 か所。
+- yomiyasu: L2-12 と解説書に `run`・`verify` を実行、読点 11 か所。
 - 漏洩検査: 差分の `/home/`・`/tmp/`・メール・トークンは試験の正規表現のみ。`git log main..HEAD --format=%ae` は noreply だけ。
