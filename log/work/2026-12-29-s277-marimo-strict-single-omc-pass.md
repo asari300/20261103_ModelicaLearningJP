@@ -31,5 +31,5 @@ S276 で見つけた無駄（CI の `openmodelica` ジョブで `tests.marimo_st
 - `tests.marimo_strict`（8 件）: 通った（79 s）。STRICT の環境変数と PATH 上の omc を付けた `MarkdownIndentTest`（2 件）は 78 s で通った（omc が動けば、言語の 5 本だけで数分かかる）。
 - `MARIMO_VENV=… sh scripts/marimo_check.sh`（omc なし）: 終了コード 0、225 s、`ran` 83 行、`failed` 0 行。
 - `MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh`: 未実行（omc。他の過程が omc を動かしており、空きメモリも 3000 MB に届かなかった）。CI の次の run で確かめる。
-- ほかの検査の件数は下の通り。
+- `tests.marimo_strict`（8 件、main 取り込み後に再実行、98 s）、`tests.test_tooling`・`tests.test_marimo_check_runs_all`・`tests.test_entry_docs_counts` の 14 件が通った。`check_docs.py` は、リンク切れ 0（文書 1125 件、相対リンク 2383 件）。`validate_repository.py` は 0 件。
 - CI: run の ID: 【親が記入】
