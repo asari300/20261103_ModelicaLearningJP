@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| 日付 | 2026-12-26 |
+| 日付 | 2026-12-29 |
 | ブランチ | `feature/s251-marimo-hvac-claims-b3` |
 | worktree | `.git-worktree/s251-marimo-hvac-claims-b3` |
 | Phase | hvac 掘り下げ資料 |
@@ -38,9 +38,15 @@ S247 の hvac の marimo ノート 3 本（気象と空調機・地中熱と電�
 - `test_hvac_tmyvav`・`test_hvac_vent`・`test_hvac_plant`・`test_hvac_bodies_h7`・`test_hvac_bodies_h9`・`test_hvac_series_consistency`・`test_deep_dive_shape` の 206 件が通る。
 - `scripts/build_figures.py --check`: 62 モジュール・702 ファイル・差 0・エラー 0（ページ・図・data の数字は変わっていない）。
 - `marimo check` が 3 本とも通り、3 本をスクリプトとして実行して終了コード 0。`tests.marimo_strict` 7 件が通る。
-- 通っていない・未実行の項目は、下の「親が記入」と「締め」の欄を参照。
+- core の全体（`scripts/validate_all.py`。1 つ目の main の取り込みの後、S250 の取り込みの前）: 2744 件・失敗 0・SKIP 0（1718 秒）。
+- サイト: `npm ci` → `npm run build`（223 ページ）→ `tests/test_site_build.py` 18 件が通る。
+- `check_docs.py`: リンク 2236 件中の切れ 0 件。`validate_repository.py`: エラー 0。`build_slides.py`・`build_catalog.py build` は差なし。
+- 実ブラウザ（`scripts/marimo_browser_check.py`、1 本ずつ）: 気象と空調機 部品 13・地中熱と電気 部品 20・熱源プラント 部品 17、すべて変化を確かめ、不具合 0。
+- S250 の取り込み後に、`test_marimo_dd_hvac_claims_b3`・`test_hvac_followups_s251`・`test_marimo_prose_numbers`・`test_marimo_dd_hvac_claims_b2` を回し直した（87 件が通る）。
+- omc は動かしていない。
 
 ## 残したこと
 
 - 親が記入: CI の run ID【親が記入】
 - 次回: `Vav.solve_fixed_speed` の探索の上限（276 Pa）、地中熱の 6 時間・1 日の原因の確認（円筒熱源の実装）。
+- 次回の候補（S250 が見つけた。直していない）: `src/Python/hvac/heatpump.py` の `is_frost = loss > 0.0` は、損失 0 のとき着霜の時間を 0 と数える。
