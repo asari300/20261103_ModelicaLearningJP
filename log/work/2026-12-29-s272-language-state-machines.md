@@ -11,7 +11,7 @@
 
 ## 依頼
 
-(A) 言語の資料の L3-1「状態機械」を書く。同じサーモスタットを `when` と Integer、MSL の `Modelica.StateGraph`、仕様 17 章の状態機械で書き、厳密に決まる量（入切の時刻・暖房の時間・室温）と比べる。(B) CI の omc 1.27.2 の値（run 52487171643・52490696887）を L1-3 の `BrokenLoop`・`ThermoNoInit` と L2-4 の `BrokenFinalRedeclare` に反映し、2 つの run を台帳に足す。
+(A) 言語の資料の L3-1「状態機械」を書く。同じサーモスタットを `when` と Integer、MSL の `Modelica.StateGraph`、仕様 17 章の状態機械で書き、厳密に決まる量（入切の時刻・暖房の時間・室温）と比べる。(B) CI の omc 1.27.2 の値（run 52487171643・52490696887）を L1-3 の `BrokenLoop`・`ThermoNoInit` と L2-4 の `BrokenFinalRedeclare` に反映し、2 つの run の台帳の行は S271・S270 が足した行を使う。
 
 ## 決めたこと
 
@@ -25,7 +25,7 @@
 ## やったこと
 
 - 新規: `book/deep-dive/language/l3-1-state-machines.md`（地の文 2909 字）、モデル 8 本と更新用の `refresh_language_sm.py`（`src/Modelica/language-experiments/events/sm/`）、記録 `data/language-events/sm_{runs,switches}.csv`・`sm_diag.json`・`sm_provenance.json`、試験 `tests/test_language_events_sm.py`（35 件）、演習 2 問（`exercises/events.md`）。
-- 変更: L1-3・L2-4・L2-7、`index.md`、`book/deep-dive/README.md`・`README.md`・`FILES.md`・`HANDOFF.md`・`book/index.md`・`src/marimo/README.md`、用語集 3 行、出典 `[1242]`・`[1243]`（`references.md`・`sources-book.json`）、`coverage.csv` の L10 を有に、`language_events.py`、`_dd_language.py`、`dd_language_events.py`、固定していた試験 5 本、`validation_groups.json`、台帳 `ci_runs.csv`（2 行）・`ci_jobs.csv`（30 行）。
+- 変更: L1-3・L2-4・L2-7、`index.md`、`book/deep-dive/README.md`・`README.md`・`FILES.md`・`HANDOFF.md`・`book/index.md`・`src/marimo/README.md`、用語集 3 行、出典 `[1242]`・`[1243]`（`references.md`・`sources-book.json`）、`coverage.csv` の L10 を有に、`language_events.py`、`_dd_language.py`、`dd_language_events.py`、固定していた試験 5 本、`validation_groups.json`、台帳は、S271・S270 が足した行を使った（`CiLedger` の試験で 2 run の 15 ジョブ全成功を確認）。
 - 取得した出典は 2 件（仕様 17 章と MSL の `StateGraph.mo`。上限 6）。
 
 ## 検証
