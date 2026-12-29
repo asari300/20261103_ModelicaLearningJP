@@ -1,9 +1,9 @@
-package MediaLab "S288 (language L2-6): the structure of a Medium of Modelica.Media (MSL 4.1.0) and four media in one small model"
+package MediaLab "S288 (language L2-6): the structure of a Medium of the Media package of the Modelica Standard Library 4.1.0 and four media in one small model"
   // One fluid of 1 kg is heated at the constant pressure p0 by Q: m der(h) = Q.  The same model is run with four media (package Examples).
   // Three Probe instances read h, d and cp at fixed points through ThermodynamicState and the basic functions.  Their integrals over the run
   // (Ih, Id, Icp: the property times the stop time of 100 s) are states, so the value is in the result of every omc version
   // (a variable that only repeats a function of parameters may be left out of the csv of some versions, S258).
-  // This is the only file of the names folder that names Modelica.Media, so tests/test_ch07_msl_usage.py lists it by name (MSL_BY_DESIGN).
+  // This is the only file of the names folder that uses the Media package, so tests/test_ch07_msl_usage.py lists it by name (MSL_BY_DESIGN).
 
   model Probe "Properties of a Medium at one (p, T) point, read with setState_pTX and the basic functions"
     replaceable package Medium = Modelica.Media.Interfaces.PartialMedium;

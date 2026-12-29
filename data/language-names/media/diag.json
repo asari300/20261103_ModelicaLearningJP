@@ -4,6 +4,7 @@
     "diag": "",
     "ok": true,
     "has_result": true,
+    "last_row": null,
     "stages": {},
     "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
     "build_log": ""
@@ -13,6 +14,7 @@
     "diag": "[<REPO>/src/Modelica/language-experiments/names/MediaLab.mo:33:5-33:33:writable] Error: Medium is partial, name lookup is not allowed in partial classes.",
     "ok": false,
     "has_result": false,
+    "last_row": null,
     "stages": {
       "sim": "[<REPO>/src/Modelica/language-experiments/names/MediaLab.mo:33:5-33:33:writable] Error: Medium is partial, name lookup is not allowed in partial classes."
     },
@@ -24,6 +26,14 @@
     "diag": "",
     "ok": true,
     "has_result": true,
+    "last_row": {
+      "time": 1.0,
+      "d": 1.472620715101219,
+      "state.T": 300.0,
+      "state.X[1]": 0.5,
+      "state.X[2]": 0.3,
+      "state.p": 100000.0
+    },
     "stages": {},
     "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
     "build_log": ""
@@ -33,6 +43,7 @@
     "diag": "",
     "ok": false,
     "has_result": false,
+    "last_row": null,
     "stages": {},
     "sim_messages": "Simulation execution failed for model: MediaLab.Broken.OutOfRange\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | error   | [<MSL>/Media/Water/IF97_Utilities.mo:2353:9-2354:77:writable]\n|                 | |       | The following assertion has been violated in function Modelica.Media.Water.IF97_Utilities.BaseIF97.Basic.g5(p=3000000, T=2500)\n|                 | |       | ((T <= 2273.15), T=2500) --> \\\"IF97 medium function g5: input temperature (= 2500 K) is higher than limit of 2273.15K in region 5\\",
     "build_log": "[run.log]\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | error   | [<MSL>/Media/Water/IF97_Utilities.mo:2353:9-2354:77:writable]\n|                 | |       | The following assertion has been violated in function Modelica.Media.Water.IF97_Utilities.BaseIF97.Basic.g5(p=3000000, T=2500)\n|                 | |       | ((T <= 2273.15), T=2500) --> \"IF97 medium function g5: input temperature (= 2500 K) is higher than limit of 2273.15K in region 5\"\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization"

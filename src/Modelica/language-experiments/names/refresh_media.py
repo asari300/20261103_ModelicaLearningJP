@@ -37,6 +37,9 @@ def idle_and_memory():
     return 100.0 * (i1 - i0) / max(1, t1 - t0), avail
 
 
+OMC_PROCESSES = 9      # the omc runs that made the record: the 8 models once, and WrongXSize a second time to keep the last row of its result (S288)
+
+
 def guard(name):
     for attempt in range(15):
         idle, avail = idle_and_memory()
@@ -106,9 +109,12 @@ def assemble():
             h = e['heat']
             heat.append([key, g(h['h0']), g(h['h_error']), g(h.get('T_error', float('nan'))) if 'T_error' in h else '', *[g(v) for v in e['final'].values()]])
     write_csv('points.csv', ['model', 'probe', 'p_Pa', 'T_K', 'quantity', 'omc', 'reference', 'relative_difference', 'tolerance_relative'], points)
+    pressure = [[k, q, g(e['points']['a'][q]), g(e['points']['b'][q]), f"{(e['points']['b'][q] - e['points']['a'][q]) / e['points']['a'][q]:.6e}"]
+                for k, e in entries.items() if k in MD.MODELS for q in MD.QUANTITIES]
+    write_csv('pressure.csv', ['model', 'quantity', 'at_3MPa', 'at_80MPa', 'relative_change'], pressure)      # what a rise from 3 MPa to 80 MPa at 300 K changes
     write_csv('heat.csv', ['model', 'h0', 'max_h_error_all_rows', 'max_T_error_all_rows', 'final_h', 'final_T', 'final_d'], heat)
     write_csv('counts.csv', ['model', 'omc', 'equations', 'variables', 'seconds', 'rows', 'columns', 'has_result'], counts)
-    diag = {k: {'check_text': e['check_text'], 'diag': e['diag'], 'ok': e['ok'], 'has_result': e['has_result'], 'stages': {s: t for s, t in e['stages'].items() if t},
+    diag = {k: {'check_text': e['check_text'], 'diag': e['diag'], 'ok': e['ok'], 'has_result': e['has_result'], 'last_row': e.get('last_row'), 'stages': {s: t for s, t in e['stages'].items() if t},
                 'sim_messages': e['sim_messages'], 'build_log': e['build_log']} for k, e in entries.items() if k in MD.BROKEN or k == 'WaterConstantFn'}
     (OUT / 'diag.json').write_text(json.dumps(diag, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     gap_rho, gap_cp = MD.glycol_node_gap()
@@ -123,7 +129,7 @@ def assemble():
                                 'AirIdeal: d = p/(R_s T) with R_s = 8.314510/0.0289651159 and the NASA coefficients of Air; GlycolTable: the degree-2 least-squares polynomial of the tables (normal equations)',
             'glycol_table_gap': {'max_density_gap_kg_m3': round(gap_rho, 6), 'max_cp_gap_J_kgK': round(gap_cp, 6), 'note': 'distance of the fitted polynomial from the 9 table nodes'},
             'not_run_with': 'omc 1.27.2 (the version the book and CI pin). To be confirmed by the openmodelica job of CI after the merge into main (the run number is written in the work log by the parent)',
-            'models_in_this_record': sorted(entries), 'models_not_run': missing}
+            'models_in_this_record': sorted(entries), 'models_not_run': missing, 'omc_processes': OMC_PROCESSES}
     (OUT / 'provenance.json').write_text(json.dumps(prov, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('assembled', sorted(entries), 'missing', missing)
 

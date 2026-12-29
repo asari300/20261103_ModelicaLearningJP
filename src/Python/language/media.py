@@ -86,6 +86,7 @@ ANCHORS = [
     ('if97_cp_ph', 'Media/Water/package.mo', 532, 'IF97_Utilities.cp_ph'),
     ('if97_set_state_ptx', 'Media/Water/package.mo', 827, 'redeclare function extends setState_pTX'),
     ('if97_g5_range', 'Media/Water/IF97_Utilities.mo', 2353, 'T <= 2273.15'),
+    ('if97_tph1', 'Media/Water/IF97_Utilities.mo', 6596, 'aux.T := BaseIF97.Basic.tph1(aux.p, aux.h);'),
     ('glycol', 'Media/Incompressible.mo', 11, 'package Glycol47'),
     ('glycol_density', 'Media/Incompressible.mo', 16, 'tableDensity='),
     ('glycol_density_rows', 'Media/Incompressible.mo', 17, '-30, 1066; -20, 1062; -10, 1058; 0, 1054;'),

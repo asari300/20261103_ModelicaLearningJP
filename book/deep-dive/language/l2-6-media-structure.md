@@ -32,7 +32,7 @@
 | `Water.ConstantPropertyLiquidWater` | 1 | 真 | `pT` | 36 | 112340 | 995.586 | 4184 | なし |
 | `Incompressible.Examples.Glycol47` | 1 | 真 | `T` | 37 | 96691 | 1038.50 | 3646.5 | なし |
 | `Air.DryAirNasa` | 1 | 偽 | `pT` | 36 | 300469 | 34.837 | 1004.82 | `d` だけ（80/3 倍） |
-| `Water.StandardWater`（IF97） | 1 | 偽 | `ph` | 51 | 115331 | 997.853 | 4173.01 | `d` と `h` |
+| `Water.StandardWater`（IF97） | 1 | 偽 | `ph` | 51 | 115331 | 997.853 | 4173.01 | `h`・`d`・`cp` |
 
 `singleState` が真の 2 つは、圧力を上げても `d` も `h` も動きません。理想気体は `d = p/(R_s T)` で圧力に比例し、`h` は温度だけで決まります。IF97 は両方が動き、80 MPa で `d` は 1029.67 kg/m3、`h` は 184143 J/kg でした。`StandardWater` の `ThermoStates` は `ph` なので、`BaseProperties` は `p` と `h` から `T` と `d` を計算します（`Water/package.mo:97`）[1332]。
 
@@ -40,7 +40,7 @@
 
 ## 何と照合したか
 
-媒体に厳密解はないので、版に依らない値と照合しました。物性一定の水は、ライブラリの定数 `cp_const = 4184`・`d_const = 995.586`・`T0 = 273.15` から `h = cp_const (T - T0)` を手で計算した値で、相対の差は 1e-15 以下です。IF97 は、IAPWS が計算機プログラムの検証のために載せた値 [1330] の、領域 1 の 3 点（3 MPa・300 K、80 MPa・300 K、3 MPa・500 K）と合わせました。`h` と `d` は 9 桁の表の値と 3e-9 以内で、許容は最後の桁 1 つ分の 1e-8 です。`cp` は 2.3e-5 以内でした。`StandardWater` は `p` と `h` から `T` を逆算して `cp` を出し、その逆算の式は基本式と 25 mK まで違うことを IAPWS は許しているので [1330]、`cp` の許容だけ 1e-4 にしました。理想気体は `d = p/(R_s T)` と NASA 係数の `cp`、`Glycol47` は同じ 2 次の多項式を手で当てはめた値で、どちらも 1e-15 の桁で合いました。加熱の `h` は `h0 + Q t / m` と全部の行で 1.2e-10 J/kg 以内、物性一定の水の `T` は 5.7e-14 K 以内でした。
+媒体に厳密解はないので、版に依らない値と照合しました。物性一定の水は、ライブラリの定数 `cp_const = 4184`・`d_const = 995.586`・`T0 = 273.15` から `h = cp_const (T - T0)` を手で計算した値で、相対の差は 1e-15 以下です。IF97 は、IAPWS が計算機プログラムの検証のために載せた値 [1330] の、領域 1 の 3 点（3 MPa・300 K、80 MPa・300 K、3 MPa・500 K）と合わせました。`h` と `d` は 9 桁の表の値と 3e-9 以内で、許容は最後の桁 1 つ分の 1e-8 です。`cp` は 2.3e-5 以内でした。`StandardWater` の `cp` は `p` と `h` から `tph1` で `T` を逆算して出し（`Water/IF97_Utilities.mo:6596`）、その式は基本式と 25 mK まで違うことを IAPWS は許すので [1330]、`cp` の許容だけ 1e-4 にしました。理想気体は `d = p/(R_s T)` と NASA 係数の `cp`、`Glycol47` は同じ 2 次の多項式を手で当てはめた値で、どちらも 1e-15 の桁で合いました。加熱の `h` は `h0 + Q t / m` と全部の行で 1.2e-10 J/kg 以内、物性一定の水の `T` は 5.7e-14 K 以内でした。
 
 ## 止まる 3 つの形
 
@@ -50,7 +50,7 @@
 | `WrongXSize` | 2 物質の `CombustionAir` に質量分率を 3 つ渡す | 止まらない | 診断なし。`state.X` は先頭の 2 つ（0.5 と 0.3）で、和も検査されない |
 | `OutOfRange` | `StandardWater` を 2500 K で読む | 実行の初期化 | 検査は通る（式 11・変数 11）。`g5: input temperature (= 2500 K) is higher than limit of 2273.15K in region 5` |
 
-`WrongXSize` が通るのは、混合気体の `setState_pTX` が大きさ 0・`nX`・`nX - 1` を受け付け、それ以外を検査しないためと読めます（`IdealGases/Common/package.mo:637`）[1334]。単一物質の媒体は `X` を読みません（`Media/package.mo:5954`）。
+`WrongXSize` が通るのは、混合気体の `setState_pTX` が大きさ 0・`nX`・`nX - 1` を受け付け、それ以外を検査しないためと読めます（`IdealGases/Common/package.mo:637`）[1334]。物性一定の水と単一気体の `setState_pTX` は `X` を読みません（`Media/package.mo:5954`、`IdealGases/Common/package.mo:101`）。
 
 ## 数値例（この教材で実行したもの）
 
