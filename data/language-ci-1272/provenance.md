@@ -52,7 +52,7 @@
 
 取り方（`data/language-arrays-audit-2026-12/extract_ci_1272.py`）:
 
-- 上の run と同じ規則（`Error -` を `Error:` に戻す。最初のブロックだけ。220 字で切る）。
+- 上の run と同じ規則（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る）。
 - 結果が出たモデルは、結果の csv の列を 1 行で出す `columns: …` の行がある（S258 が足した。30 個で切る）。最初のブロックが検査だけの実行（結果なし）のとき、同じモデルの後のブロックの `columns:` の行を 2 行目に足した（続く行の番号は 1 つずつずれる）。
 - ビルドの失敗（`RangeSizeB`・`RangeProbeOriginal`）は、`Error: Error building simulator. Build log:` の見出しの行（その後ろの clang のコマンドの行は写さない）と、コンパイラの出力のうち `error:`・`note:`・`errors generated`・引用された 1 行とその下の `^` の行・`make:` の行だけを写した。
 - ログイン名・ホスト名・ランナーの内部のパスが無いことを、試験（`tests/test_language_arrays_audit.py`）が見る。

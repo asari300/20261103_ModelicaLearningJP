@@ -11,14 +11,14 @@ Rules (the same as for the earlier run's copy, data/language-ci-1272/provenance.
   when the first block has none (a block of a check-only run has no result and so no columns line);
 - a clang command line (it starts with `clang`) is not copied; the `Error: Error building simulator. Build log:` line is cut after `Build log:`; of the compiler output only the
   lines with `error:`, `errors generated`, the quoted source line and the caret line, and `make:` are kept;
-- a line of more than 220 characters is cut at 220 and ends with ` ...`;
+- a line of more than 320 characters is cut at 320 and ends with ` ...`;
 - a line with a login name, a host name or a runner path is a stop (the script exits non-zero).
 """
 import csv
 import re
 import sys
 
-CUT = 220
+CUT = 320
 FORBIDDEN = re.compile(r'/home/|/runner|runner@|@users\.noreply|/Users/')
 
 

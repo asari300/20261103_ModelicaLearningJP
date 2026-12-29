@@ -15,7 +15,7 @@ WallDirect(N=8),3,Check of WallDirect_N_8 completed successfully.
 WallDirect(N=8),4,Class WallDirect_N_8 has 8 equation(s) and 8 variable(s).
 WallDirect(N=8),5,0 of these are trivial equation(s).
 WallDirect(N=16),1,omc OpenModelica 1.27.2
-WallDirect(N=16),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], T[9], T[10], T[11], T[12], T[13], T[14], T[15], T[16], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8]), der(T[9]), der ..."
+WallDirect(N=16),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], T[9], T[10], T[11], T[12], T[13], T[14], T[15], T[16], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8]), der(T[9]), der(T[10]), der(T[11]), der(T[12]), der(T[13]), …（全部で 33 個）"
 WallDirect(N=16),3,Check of WallDirect_N_16 completed successfully.
 WallDirect(N=16),4,Class WallDirect_N_16 has 16 equation(s) and 16 variable(s).
 WallDirect(N=16),5,0 of these are trivial equation(s).
@@ -176,7 +176,7 @@ BrokenRecordHalf,7,  The original equations were:
 BrokenEnumIndex,1,omc OpenModelica 1.27.2
 BrokenEnumIndex,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenEnumIndex.mo:6:3-6:16:writable] Error: Subscript '2' has type Integer, expected type enumeration Material(Concrete, Brick, Wood)."
 BrokenEnumCompare,1,omc OpenModelica 1.27.2
-BrokenEnumCompare,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenEnumCompare.mo:6:3-6:37:writable] Error: Cannot resolve type of expression mat == 2. The operands have types enumeration Material(Concrete, Brick, Wood), Integer in  ..."
+BrokenEnumCompare,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenEnumCompare.mo:6:3-6:37:writable] Error: Cannot resolve type of expression mat == 2. The operands have types enumeration Material(Concrete, Brick, Wood), Integer in component <NO_COMPONENT>."
 TypeMinViolated,1,omc OpenModelica 1.27.2
 TypeMinViolated,2,"columns: time, x, der(x)"
 TypeMinViolated,3,Check of TypeMinViolated completed successfully.
@@ -228,7 +228,7 @@ SizeInferred,3,Check of SizeInferred completed successfully.
 SizeInferred,4,Class SizeInferred has 4 equation(s) and 4 variable(s).
 SizeInferred,5,0 of these are trivial equation(s).
 BrokenSliceSize,1,omc OpenModelica 1.27.2
-BrokenSliceSize,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenSliceSize.mo:12:3-12:82:writable] Error: Cannot resolve type of expression T[{1, 2, 3, 4, 5, 6, 7}] - T[{2, 3, 4, 5, 6, 7}]. The operands have types Real[7], Real[6] ..."
+BrokenSliceSize,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenSliceSize.mo:12:3-12:82:writable] Error: Cannot resolve type of expression T[{1, 2, 3, 4, 5, 6, 7}] - T[{2, 3, 4, 5, 6, 7}]. The operands have types Real[7], Real[6] in component <NO_COMPONENT>."
 BrokenVarSize,1,omc OpenModelica 1.27.2
 BrokenVarSize,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenVarSize.mo:5:3-5:27:writable] Error: Dimensions must be parameter or constant expression (in n).
 BrokenIfVarying,1,omc OpenModelica 1.27.2
