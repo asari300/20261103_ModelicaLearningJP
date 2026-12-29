@@ -1,0 +1,45 @@
+{
+ "MO21-Z-001": {
+  "heading": "ソルバの置き場所",
+  "quotes": [
+   "OpenModelica は `buildModelFMU(ThermalPlant, version=\"2.0\", fmuType=\"cs\")` で書き出す。"
+  ]
+ },
+ "MO21-Z-002": {
+  "heading": "ソルバの置き場所",
+  "quotes": [
+   "手元の omc 1.27.2 の xml は、`Q`・`TEnv` が `input`、`T` が `output`、`C`・`G`・`T0` が `parameter` だった。"
+  ]
+ },
+ "MO21-Z-003": {
+  "heading": "期待結果と図の読み方",
+  "quotes": [
+   "差は常に正で、t = 100 s の山の高さが刻みに比例する。"
+  ]
+ },
+ "MO21-S-001": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "0.96 K の差を FMU の故障と見る: 刻み 10 s の Euler の誤差。確認: 刻み 1 s で 0.0924 K に下がるか。"
+  ]
+ },
+ "MO21-S-002": {
+  "heading": "数値例 2: 刻みを細かくしたときの誤差",
+  "quotes": [
+   "dt = 1 s の最大差は 0.092355 K（t = 100 s）で、dt = 10 s の 10.4 分の 1。",
+   "dt = 10 s から 5 s への次数は 1.03 で、1 次の方法。"
+  ]
+ },
+ "MO21-S-003": {
+  "heading": "積分法を替える（CVODE）と、版による既定",
+  "quotes": [
+   "`--fmiFlags=s:cvode` で書き出した FMU は刻み 10 s で解析解との最大差が 5.79e-4 K だった（S014、run 42459651986、CI で実行）。許容誤差は書き出し時の 1e-6 で決まり、`relative_tolerance` で変わらなかった"
+  ]
+ },
+ "MO21-S-004": {
+  "heading": "積分法を替える（CVODE）と、版による既定",
+  "quotes": [
+   "既定は版で変わる。手引きは v1.26.0 と 1.27 系で Forward Euler、開発版で CVODE を既定と書く [133][350][134]。"
+  ]
+ }
+}

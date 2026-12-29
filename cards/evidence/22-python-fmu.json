@@ -1,0 +1,50 @@
+{
+ "MO22-Z-001": {
+  "heading": "呼び出しの順序",
+  "quotes": [
+   "`setupExperiment` は `instantiate` の後、`enterInitializationMode` の前に呼ぶ [161]。",
+   "S[\"setupExperiment, enterInitializationMode, exitInitializationMode\"]"
+  ]
+ },
+ "MO22-Z-002": {
+  "heading": "呼び出しの順序",
+  "quotes": [
+   "`set` の直後に `doStep` を挟まず `get` を呼ぶことは認められない [62]。"
+  ]
+ },
+ "MO22-Z-003": {
+  "heading": "simulate_fmu と FMU2Slave",
+  "quotes": [
+   "入力が出力に依存する閉ループは、表を先に作れない。そのときは低水準の `FMU2Slave` で上の手順を自分で書く"
+  ]
+ },
+ "MO22-S-001": {
+  "heading": "数値例 1: 出力は 1 刻み遅れる",
+  "quotes": [
+   "FMPy は時刻 t の入力を設定し、`doStep` で次の通信点に進んで出力を記録する [162]。入力は刻みの間保持されるので、y(t + h) = u(t) = t になる。",
+   "刻みの終わりの値を先に設定する master なら遅れは変わる。",
+   "入力との最大の差は 1 刻み分の 0.004。"
+  ]
+ },
+ "MO22-S-002": {
+  "heading": "数値例 2: 入力を書かないと start が使われる",
+  "quotes": [
+   "FMPy は信号表に無い入力ごとに `Warning: missing input for variable` を出すが止めない [162]。",
+   "Modelica 由来の FMU に `TEnv` を設定しなかった最初の run（42461476413）は 248.458 K で終わり、TEnv = 0 K の値と一致した。",
+   "TEnv = 293.15 K なら 297.316667 K、0 K なら 248.458333 K。差は 48.9 K。"
+  ]
+ },
+ "MO22-S-003": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "K と ℃を取り違える: Feedthrough は単位が未指定で、機械は検出できない。",
+   "K のまま ℃ の PID に渡すと 0 W になる（32 章）。確認: 境界の変換。"
+  ]
+ },
+ "MO22-S-004": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "同じ通信点でやり直す: 拒否される。確認: `test_thermal_native_fmi.py`。"
+  ]
+ }
+}

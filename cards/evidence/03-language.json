@@ -1,0 +1,51 @@
+{
+ "MO03-Z-001": {
+  "heading": "equation と algorithm",
+  "quotes": [
+   "`equation` 節の式は順序のない同時に成り立つ関係です [181]。",
+   "`algorithm` 節は `:=` の代入を書いた順に実行します [183]。"
+  ]
+ },
+ "MO03-Z-002": {
+  "heading": "初期値: start・fixed・initial equation",
+  "quotes": [
+   "`fixed` の既定は parameter が true、ほかは false です [181]。"
+  ]
+ },
+ "MO03-Z-003": {
+  "heading": "未知数と方程式の数え方",
+  "quotes": [
+   "シミュレーションする model はフラット化した後で未知数と方程式が同数です [180]。"
+  ]
+ },
+ "MO03-Z-004": {
+  "heading": "初期値: start・fixed・initial equation",
+  "quotes": [
+   "`der` を付けた変数（状態）の数だけ初期条件が要り"
+  ]
+ },
+ "MO03-S-001": {
+  "heading": "未知数と方程式の数え方",
+  "quotes": [
+   "未知数は `parameter`・`constant`・`input` の付かない変数です。"
+  ]
+ },
+ "MO03-S-002": {
+  "heading": "式の導出と単位の確認",
+  "quotes": [
+   "`C*der(v)=(V-v)/R;` は左右が等しいという関係で、代入ではありません。"
+  ]
+ },
+ "MO03-S-003": {
+  "heading": "初期値: start・fixed・initial equation",
+  "quotes": [
+   "足りないと OpenModelica は警告を出して `start` の値を使い、多すぎて食い違うと初期化が失敗します。"
+  ]
+ },
+ "MO03-S-004": {
+  "heading": "式の導出と単位の確認",
+  "quotes": [
+   "左辺は F×V/s = C/s = A、右辺は V/Ω = A で、両辺とも A です。"
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+chapter: 12-ibpsa
+cards:
+  - id: MO12-Z-001
+    text: "IBPSA ライブラリは、Buildings・AixLib・BuildingSystems・[[IDEAS]] の 4 つの派生ライブラリの共通の核である。"
+  - id: MO12-S-001
+    question: "派生ライブラリの中の IBPSA 由来の部品は、IBPSA のクラスを[[]]。"
+    choices:
+      - "取り込み、自分のパッケージ名に付け替えている"
+      - "`uses` で外から呼んでいる"
+      - "実行時に自動で読み込む"
+      - "名前を変えずにそのまま共有している"
+    answer: 1
+    explanation: "`within` と `extends` の行が派生のパッケージ名に替わっている。取り込みの経路と実行時の依存は別の話。"
+  - id: MO12-S-002
+    question: "`Buildings.Fluid.FixedResistances.PlugFlowPipe` と `AixLib.Fluid.FixedResistances.PlugFlowPipe` は、内容が同じでも[[]]。"
+    choices:
+      - "同じクラスである"
+      - "常に互換に置き換えられる"
+      - "別のクラスである"
+      - "片方が片方を継承している"
+    answer: 3
+    explanation: "パッケージ名が違えば別のクラス。混ぜて使わず、1 つの派生に決めて使う。"
+  - id: MO12-S-003
+    question: "章の表の派生のように、派生ライブラリの `uses` に IBPSA が無いとき、そのライブラリを使うモデルは[[]]。"
+    choices:
+      - "IBPSA の版を別に指定する必要がある"
+      - "IBPSA を別に読み込まなくてよい"
+      - "翻訳できない"
+      - "常に最新の IBPSA を使う"
+    answer: 2
+    explanation: "派生は IBPSA のクラスを自分の名前の下に持つので、`uses` には現れない。版の番号もライブラリごとの体系で、番号から対応は決まらない。"
+  - id: MO12-S-004
+    question: "「同じ部品は同じ結果を出すはずだ」という検査の許容差は、区別したい違いに対して[[]]。"
+    choices:
+      - "それより大きく取る"
+      - "常に 1 % にする"
+      - "丸め誤差と同じ大きさにする"
+      - "それより小さく取る"
+    answer: 4
+    explanation: "大きいと部品の違いを見逃す。小さすぎると、数値積分の丸めや許容誤差の差で落ちる。"

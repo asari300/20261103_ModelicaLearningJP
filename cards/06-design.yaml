@@ -1,0 +1,47 @@
+chapter: 06-design
+cards:
+  - id: MO06-Z-001
+    text: "`partial` を付けたクラスは、そのままでは[[インスタンス化できない|使えない|実体にできない]]基底である。"
+  - id: MO06-Z-002
+    text: "`replaceable` を付けた型や部品は、後から `[[redeclare]]` で差し替えられる。"
+  - id: MO06-Z-003
+    text: "`redeclare` の替え先は、拘束型の [[部分型|サブタイプ]] でなければならない。"
+    note: "拘束型は `constrainedby` で書く。書かなければ、宣言した型自身が拘束型になる。"
+  - id: MO06-Z-004
+    text: "`block` は、公開のコネクタの変数すべてに [[input]] か [[output]] を付けた model である。"
+  - id: MO06-S-001
+    question: "`RC(R=2, C=1)` のように、既定値のあるパラメータを書き換えて使うのは[[]]である。"
+    choices:
+      - "型の置換（`redeclare`）"
+      - "継承（`extends`）"
+      - "拘束型の宣言"
+      - "値の修飾"
+    answer: 4
+    explanation: "値の修飾は基底を直さずにパラメータを替える。型の置換（`redeclare`）は別の操作。"
+  - id: MO06-S-002
+    question: "`redeclare model Heat = LargeSource` のように、部品の型を替えるのは[[]]である。"
+    choices:
+      - "値の修飾"
+      - "型の置換"
+      - "継承（`extends`）"
+      - "初期条件の指定"
+    answer: 2
+    explanation: "値の修飾（`power=150` のようなパラメータの値）と型の置換（`redeclare model ...`）は別の操作。"
+  - id: MO06-S-003
+    question: "制御器に `block` が向くのは、`block` が[[]]ためである。"
+    choices:
+      - "式を持たない"
+      - "継承できない"
+      - "接続集合を作れない"
+      - "入力と出力の向きが決まっている"
+    answer: 4
+    explanation: "向きが決まるので制御器に向く。熱や流体の部品は非因果。"
+  - id: MO06-S-004
+    question: "`redeclare` が拒否される原因として最も疑うのは、替え先が[[]]ことである。"
+    choices:
+      - "`parameter` を含む"
+      - "拘束型の部分型でない"
+      - "単位を持つ"
+      - "式を 1 本しか持たない"
+    answer: 2
+    explanation: "確認するには、拘束型と替え先の `extends` の連なりを比べる。宣言に `replaceable` が無いときも `redeclare` はエラーになるが、原因は別。"

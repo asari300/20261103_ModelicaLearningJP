@@ -1,0 +1,52 @@
+{
+ "MO20-Z-001": {
+  "heading": "原理",
+  "quotes": [
+   "モデルは **FMU** という 1 つの ZIP になる。ルートに必須の `modelDescription.xml`、`binaries/<プラットフォーム>/` の共有ライブラリ"
+  ]
+ },
+ "MO20-Z-002": {
+  "heading": "原理",
+  "quotes": [
+   "**Model Exchange（ME）** は、FMU が微分方程式を差し出し、積分は使う側のソルバが行う。**Co-Simulation（CS）** は、FMU が自分のソルバを持ち"
+  ]
+ },
+ "MO20-Z-003": {
+  "heading": "原理",
+  "quotes": [
+   "`causality` は役割（`parameter`・`input`・`output` など）、`variability` は値が変わる時点"
+  ]
+ },
+ "MO20-Z-004": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "入力に値を設定しないと、FMU は `start` を使う [172]。"
+  ]
+ },
+ "MO20-Z-005": {
+  "heading": "FMI 2 と FMI 3 の違い",
+  "quotes": [
+   "| インスタンス化に渡す識別子 | `guid` | `instantiationToken` |"
+  ]
+ },
+ "MO20-S-001": {
+  "heading": "原理",
+  "quotes": [
+   "CS では内部のイベントが FMU の外から見えない [175]。",
+   "ME はイベントの処理も使う側が `fmi2EnterEventMode` などで進める [174]。"
+  ]
+ },
+ "MO20-S-002": {
+  "heading": "数値例 1: 熱 FMU の modelDescription.xml を数える",
+  "quotes": [
+   "その中に `canGetAndSetFMUstate` がある。この FMU は状態を保存・復元できず、25 章の「刻みのやり直し」が使えない。"
+  ]
+ },
+ "MO20-S-003": {
+  "heading": "数値例 1: 熱 FMU の modelDescription.xml を数える",
+  "quotes": [
+   "仕様は空のリストを「どの既知の変数にも依存しない」と定める [172]。",
+   "`T` は状態なので、同じ通信点の入力には直接依存しない。"
+  ]
+ }
+}
