@@ -502,3 +502,114 @@ def arrays_l21_version_dependent():
         else:
             out.append(at_most(f'WallSlice {flag} の T と 2 倍の元の T の最大差', max(abs(run['result'][f'T[{i}]'][j] - 2 * base[f'T[{i}]'][j]) for i in range(1, 9) for j in range(len(base['time']))), tol))
     return out
+
+
+# --- diag（S256） ---
+
+import diag as DG  # noqa: E402
+
+DIAG_SHARE = 'diag'
+# STRICT が要求するモデル。結果が出るもの（GOOD）と、出ないもの（NO_RESULT）。出ないものは、どの版でも出ないはず（検査・翻訳が失敗する）
+DIAG_GOOD = ('Grow1', 'Grow2', 'ReduceCut', 'SingFixed', 'ConnOk', 'ConnForgot')
+DIAG_NO_RESULT = ('Grow3', 'ReduceFull', 'ReduceHalf', 'ReduceMin', 'BrokenSyntax', 'BrokenName', 'BrokenType', 'SingFew', 'SingMany', 'SingSquare', 'ConnDoubleFix')
+# 版で結果が出たり、途中で止まったりしうる形。結果が出たときだけ値を見る（STRICT は要求しない。出なかったときは診断を LANG-DIAG に残す）
+DIAG_VERSION_DEPENDENT = ('BrokenAssert', 'WarnStart')
+DIAG_NO_COUNT = ('BrokenSyntax', 'BrokenName', 'BrokenType', 'BrokenAssert', 'WarnStart')     # 検査が数える前に止まる、または式の数を見るまでもない
+
+
+def diag_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    tol = tolerance_of(DIAG_SHARE, 'Grow1')
+    out = []
+    for r in read_rows(DIAG_SHARE, 'counts.csv'):
+        if r['predicted_equations'] == '':
+            continue
+        out.append(compare(f"{r['model']} の式の数", float(r['predicted_equations']), float(r['equations']), 0))
+        out.append(compare(f"{r['model']} の変数の数", float(r['predicted_unknowns']), float(r['variables']), 0))
+    v = {r['name']: float(r['value']) for r in read_rows(DIAG_SHARE, 'exact.csv')}
+    out += [at_most('Grow1 の厳密解との最大誤差（全部の行）', v['Grow1 max_error_vs_exact_all_rows'], tol),
+            at_most('WarnStart の厳密解との最大誤差（初期値 3、全部の行）', v['WarnStart max_error_vs_exact_T0_3_all_rows'], tol),
+            compare('WarnStart の最初の行の T', 3.0, v['WarnStart T_first_row'], 0),
+            Check('BrokenAssert の最後の時刻は StopTime より前', DG.STOP, v['BrokenAssert last_time'], 0.0, v['BrokenAssert last_time'] < DG.STOP),
+            compare('BrokenAssert の最後の時刻（5 に達する前の最後の出力）', DG.assert_row_before(5.0), v['BrokenAssert last_time'], 0)]
+    out += [compare(f'SingFixed の {k}', want, v[f'SingFixed {k}'], tol) for k, want in DG.sing_exact().items()]
+    out += [compare(f'ConnOk の {k}', want, v[f'ConnOk {k}'], tol) for k, want in DG.conn_exact().items()]
+    out += [compare(f'ConnForgot の {k}', 0.0, v[f'ConnForgot {k}'], 0) for k in ('wall.a.Q', 'wall.b.Q', 'left.p.Q', 'right.p.Q')]
+    out.append(compare('ConnForgot の wall.b.T', 20.0, v['ConnForgot wall.b.T'], tol))
+    return out
+
+
+def diag_live_counts():
+    """正しいモデルと壊したモデルの、式と変数の数と「結果が出ない」。結果の列は読まない。"""
+    out = []
+    for m in DIAG_GOOD + DIAG_NO_RESULT:
+        run = run_language_model(DIAG_SHARE, m)
+        if m not in DIAG_NO_COUNT:
+            s = DG.structure(m)
+            c = run['check']
+            out += [compare(f'{m} の式の数', float(s['equations']), float(c['equations'] if c['equations'] is not None else -1), 0),
+                    compare(f'{m} の変数の数', float(s['unknowns']), float(c['variables'] if c['variables'] is not None else -1), 0)]
+        if m in DIAG_GOOD:
+            result_of(run, out)         # 正しいモデルは結果が出る（出なければ落ちる。値の照合は下の節）
+        if m in DIAG_NO_RESULT:
+            out.append(Check(f'{m} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok']))
+    return out
+
+
+def diag_live_grow1():
+    """Grow1 の T（状態）の全部の行と、厳密解との差。"""
+    out = []
+    run = run_language_model(DIAG_SHARE, 'Grow1')
+    res = run['result']
+    if res is not None and need_columns(run, ['time', 'T'], out):
+        out.append(at_most('Grow1 の厳密解との最大誤差（全部の行）', max(abs(v - DG.room_exact(t)) for t, v in zip(res['time'], res['T'])), tolerance_of(DIAG_SHARE, 'Grow1')))
+    return out
+
+
+def diag_live_steady():
+    """SingFixed・ConnOk・ConnForgot の最後の行の値（状態でなく、式から決まる変数。パラメータだけに束縛した変数は要求しない）。"""
+    tol = tolerance_of(DIAG_SHARE, 'Grow1')
+    out = []
+    for m, want, tolerance in (('SingFixed', DG.sing_exact(), tol), ('ConnOk', DG.conn_exact(), tol),
+                               ('ConnForgot', {k: 0.0 for k in ('wall.a.Q', 'wall.b.Q', 'left.p.Q', 'right.p.Q')} | {'wall.b.T': 20.0}, tol)):
+        run = run_language_model(DIAG_SHARE, m)
+        if run['result'] is None:
+            continue
+        last = last_values(run, list(want), out)
+        out += [compare(f'{m} の {k}', v, last[k], tolerance) for k, v in want.items() if k in last]
+    return out
+
+
+def diag_live_all():
+    """STRICT の照合: 式と変数の数（.mo の式から作った対応表の数）、結果が出る・出ない、正しいモデルの厳密解との差。"""
+    return guarded('diag の数', diag_live_counts) + guarded('Grow1', diag_live_grow1) + guarded('diag の定常', diag_live_steady)
+
+
+def diag_live_version_dependent():
+    tol = tolerance_of(DIAG_SHARE, 'Grow1')
+    out = []
+    run = run_language_model(DIAG_SHARE, 'BrokenAssert')
+    res = run['result']
+    if res is None:
+        out.append(Check('BrokenAssert は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+    elif need_columns(run, ['time', 'T'], out):
+        out.append(Check('BrokenAssert は途中で止まる（最後の時刻が StopTime より前）', DG.STOP, res['time'][-1], 0.0, res['time'][-1] < DG.STOP))
+        out.append(Check('BrokenAssert の最後の T は 5 を超えない（止まる前の行だけ）', 5.0, res['T'][-1], 0.0, res['T'][-1] < 5.0))
+        out.append(at_most('BrokenAssert の厳密解との最大誤差（出た行）', max(abs(v - DG.room_exact(t)) for t, v in zip(res['time'], res['T'])), tol))
+    run = run_language_model(DIAG_SHARE, 'WarnStart')
+    res = run['result']
+    if res is None:
+        out.append(Check('WarnStart は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+    elif need_columns(run, ['time', 'T'], out):
+        out.append(compare('WarnStart の最初の行の T（start を初期値に使う）', 3.0, res['T'][0], tol))
+        out.append(at_most('WarnStart の厳密解との最大誤差（初期値 3）', max(abs(v - DG.room_exact(t, 3.0)) for t, v in zip(res['time'], res['T'])), tol))
+    return out
+
+
+def diag_structure_rows(models):
+    """対話の表: モデルごとの (式の数, 未知数の数, 最大マッチング, 未知数の候補, 余る式の候補)。omc なし。"""
+    rows = []
+    for m in models:
+        s = DG.structure(m)
+        rows.append((m, s['equations'], s['unknowns'], s['matching'], '、'.join(s['free_unknowns']) or '-', '、'.join(s['surplus_equations']) or '-'))
+    return rows
