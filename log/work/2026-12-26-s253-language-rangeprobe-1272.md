@@ -40,7 +40,7 @@
 - 漏洩検査: ステージした差分の絶対パス・ログイン名・ホスト名を grep（試験が絶対パスの伏せ字を確かめる文字列は除く）。
 - yomiyasu: run と verify（解説書）。
 - 権限の拒否: 0 回。逸脱 1 件: 空の `python3 -`（標準入力）を誤って 1 回実行し、固まったので自分で止めた（結果には影響しない）。/tmp は使わず `TMPDIR` を worktree の下にした。
-- CI の run ID: 【親が記入】
+- CI の run ID: S253 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-29、統合の前）: 書き直した `RangeProbe.mo` と新しい `RangeSubscriptLast.mo`、`arrays_live_version_dependent`、ページ L1-1 の差分（出典の節の 1 文だけ。本文の字数は 3992 のまま）を読んだ。記録で変わったのは `counts.csv` の RangeProbe の行（5 → 14）と `provenance.json` の日付だけ。1 つ目のコミットの件名「RangeProbe builds on omc 1.27.2 as plain arrays」は、1.27.2 で確かめた事実ではない（1.27.2 では未実行。履歴は書き換えないので件名は残る）。1.27.2 で通るかは、main に入れたあとの run で初めて分かる。`omc_run.py` の差分、試験 5 件の中身、`RangeSubscriptFirst.mo` は読んでいない。core の全体は手元で回していない（CI に回す）。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 残したこと
