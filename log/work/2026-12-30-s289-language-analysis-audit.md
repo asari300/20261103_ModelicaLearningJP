@@ -9,6 +9,7 @@
 | セッション文書 | `doc/sessions/S289-language-analysis-audit/` |
 | セッション記録 | 親が `log/sessions/` に入れる |
 | CI | S289 自身の CI は、マージ後に親が確かめる（【親が記入】マージ後の run の ID） |
+- 親の確認（2026-12-30、統合の前）: `analysis.py`・`_dd_language.py`（注の 1 行だけ）・`tests/test_language_analysis.py` の差分の全部、L2-10・L2-12 の直した行を読んだ。**指摘 7 を親が計算し直した**: `LinLoopPID` の A から特性方程式は s³ + 0.0137 s² + 7.6e-6 s + 6e-9 で、根は −0.013157 と −2.7149e-4 ± 6.1832e-4 j（ページと同じ）。速い根 −0.0132 は −1/Tf = −0.01 より 32 % 左で、「−0.01 に近い」は言い過ぎだった。直した「より左（−0.0132）」は合う。`compare_results` の直し（NaN と数の差を無限大にする、列の長さが時刻と違えば ValueError）は、失敗を黙って通していた 2 つの形を止めるもので、既存の呼び出しの値は変わらない（関わる試験が通る）。書き手の試験の変更は、字数の上限（L1-6・L2-10 の 3900 → 4000。系列の上限）、古い文面の針の差し替え、ページから消した A の値を記録で確かめる形への変更で、見張りを弱めたものは無い。ノートの STRICT の omc の回数（10）と必須の照合は変わっていない。台帳は 763 件がそのままで [1340] が 1 件、[1227]・[1252] に取得を 1 つずつ。字数は L1-6 3983（余り 17 字）・L2-10 3320・L2-12 3886（余り 14 字）・L3-6 3437。親が回した試験: `test_language_analysis_audit`・`test_language_analysis`・`test_language_regress`・`test_marimo_dd_language`・`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_references_status`・`test_tooling` は 288 件 OK。core の全体は、ワーカーが main bf2279aa の取り込みの**前**に PASS 3946・FAIL 0・SKIP 0（取り込みのあとは回していない。CI に回す）。L1-6 の差分、監査の文書、独立の計算 `indep_analysis.py`、手元の実験の記録（`-deltaXLinearize` で誤差が動くこと、`diffSimulationResults` の戻り値）、試験 40 件の中身は読んでいない。ワーカーの逸脱（標準入力の Python を 4 回打ち、4 回とも自動モードに拒否された）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 依頼
 
