@@ -8,7 +8,7 @@
 | Phase | 本編の掘り下げ資料 |
 | セッション文書 | `doc/sessions/S291-language-performance/` |
 | セッション記録 | 親が `log/sessions/` に入れる |
-| CI | S291 自身の CI は、マージ後に親が確かめる（マージ後の run の ID: 【親が記入】） |
+| CI | S291 自身の CI は、マージ後に親が確かめる（マージ後の run の ID: S291 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）） |
 - 親の確認（2026-12-30、統合の前）: 記録 `runs.csv`（34 行）から、大きさ 4 通りの中央値を親が計算し直した: 全体 0.667 s → 3.91 s（5.86 倍）、C のコンパイルの割合 0.633/0.667 = 94.9 % → 2.914/3.91 = 74.5 %、翻訳の 4 段の和 19.25 ms → 521.2 ms（27.1 倍）、実行 13.74 ms → 458.5 ms（33.4 倍）、刻み 384 → 1038（2.70 倍）、式の数 10 と 800。ワーカーの報告とページの要点（5.9 倍・95 % → 75 %・27 倍・33 倍・2.7 倍）と合う。`tests/test_entry_docs_counts.py`・`tests/test_marimo_dd_language.py`・ADR-0013 の差分を読んだ: 掘り下げ資料 3 → 4、途中の系列 1 → 0 は、ADR-0013 の S249 の追記（「全ページが『あり』になったら、文書の数と一緒に直す」）のとおりで、書いた数と計画の数の比べは「以下」から「等しい」に締まった。ADR の変更は、その追記に結果を 1 文足しただけ。ノート `dd_language_tools.py` は omc を呼ばないまま（`_dd_language.py`・`omc_run.py`・`data_io.py`・`.github/` は変わっていない。CI の必須の照合と omc の回数は変わらない）。記録のフォルダに機械の名前・ユーザー名・家のパスが無いことを確かめた。言語のページのファイルは 28、計画の csv の「準備中」は 0（`language/index.md` に残る「準備中」の 2 か所は、一覧の読み方を説明する前書きの文で、行ではない。今は準備中の行が無いので、文としては古い。直していない）。台帳は 764 件がそのままで [1350] が 1 件。字数は L2-13 3649。親が回した試験: `test_language_performance`・`test_language_tools`・`test_language_regress`・`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_references_status`・`test_curriculum_gaps`・`test_tooling` は 231 件 OK。core の全体はワーカーが main 1e3d9a0c を取り込んだ木で PASS 4084・FAIL 0・SKIP 0。L2-13 の本文の全体、モデル 2 本、method・出力・C の旗・プロファイラの数字、試験 39 件の中身、図は読んでいない。時間の数字は手元の 1 台・omc 1.28.0-dev.beta.2 の値で、1.27.2 では未実行（CI では測らない）。ワーカーの逸脱（omc の起動が 43 回で上限 40 回を 3 回超えた。標準入力の Python を 2 回打ち、1 回は入力待ちで止まって自分の ID で止めた）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 依頼
