@@ -91,3 +91,33 @@
 - `ConnDoubleFix` は `structurally singular` の語が無く、`Found equation without time-dependent variables: right2.T0 = right.T0` と `Found empty set of continuous equations` で止まる。手元の 1.28.0-dev の文も同じで（`structurally singular` の語は無い）、2 つの版で違いは無い。`SingSquare` は 2 つの版とも `System is structurally singular`。
 - `BrokenAssert` は結果が出た（列は `time, T, der(T)`）。ログに `The following assertion has been violated` は無いが、ノートは結果が出たモデルの simulate の messages を出さない（手元の 1.28.0-dev で同じ記録を取ってもこの文は出ない）ので、1.27.2 が出したかは分からない。結果が何行目で止まったかもログに無い（ノートの照合「最後の時刻が StopTime より前」と「`T < 5`」は通った）。次の run で読めるよう、ノートが `LANG-DIAG|BrokenAssert|rows: …, last time: …` の行を出すようにした。
 - 結果の csv に列が出なかった変数（値がパラメータ 1 つにそのまま等しい）: `SingFixed` の `TA`・`TB`、`ConnOk` の `wall.a.T`・`wall.b.T`、`ConnForgot` の `wall.b.T`。出た列は `SingFixed` が `time, QA, QB`。原因は【未確認】。
+
+## run 52464546783（S265、2026-12-29）
+
+ファイル: `diag_run52464546783.csv`（列は上と同じ。`events` の持ち分の 18 モデルの 19 ラベル、105 行。壊したモデルも、`columns:` と `stats:` の行も）。`arrays` の分は run 52441958705、`diag` の分は run 52452157985 の節。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52464546783（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・5520a69 |
+| 日付 | 2026-12-29（run の作成 06:27 UTC） |
+| 結論 | **failure**。15 ジョブのうち `openmodelica` が failure、`precice` が skipped、ほかは success |
+| 落ちた所 | `openmodelica` ジョブの、marimo のノートの omc のセルを STRICT で動かす step。落ちたのは `dd_language_names.py` の 1 件（`BrokenFinalRedeclare.Use は結果を出さない`）。ノートは `arrays`・`diag`・`events`・`names` の順に動き、`ran src/marimo/dd_language_events.py` の行が出て（rc 0）から `names` で落ちた |
+| ジョブ | `openmodelica`（ジョブ ID 162301256364） |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`。同じモデルのブロックが数回出る（ノートの節ごとに動かすため）。写すのは最初のブロック |
+
+取り方（`data/language-events-audit-2026-12/extract_ci_1272.py`。S262 の同名の道具を読んで、`events` の 18 モデル（帯を変えたラベル `ThermoWhen(Tlow=4,Thigh=5)` を含む）だけを通す形に直した）:
+
+- 規則は上の run と同じ（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る。`columns:` の行を足す。clang の行は写さない）。
+- ログイン名・ホスト名・ランナーの内部のパス・jenkins のパス・clang のコマンド行が無いことを、試験（`tests/test_language_events_audit.py`）が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない。`say` は結果が出たモデルの `simulate` の messages を出さないので、ログに無いことは出さなかった証拠にならない）:
+
+- `events` のノートは STRICT で最後まで動いた（`ran src/marimo/dd_language_events.py`）。ノートの照合は、列が在る離散の変数（`heater`・`nOn`・`nSwitch`・`nReset`）も含めて、1 件も落ちなかった。値の許容は 0（個数）なので、値が合った。
+- 式と変数の数: 手元の記録（`data/language-events/counts.csv`）と同じ（壊した `BrokenTwoWhens` は 3・2）。
+- 離散の変数の列: `ThermoWhen`・`ThermoIfPre`・`ThermoStartOn`・`ThermoNoInit` に `heater`、`ThermoCount` に `nOn`・`nSwitch`・`heater`、`ThermoReinit` に `E`・`nReset`・`heater`、`BrokenLoop` に `Tsensor`・`heater`。**`events` は、値がパラメータにそのまま等しい変数を持たないので、列が欠けたものは無かった**。
+- 統計の行（`stats:`）: `ThermoWhen`・`ThermoIfPre`・`ThermoStartOn`・`ThermoCount` は 15 状態事象・661 刻み・9 棄却、`ThermoWhen`（帯 4〜5 度）は 45・1370・14、`ThermoReinit` は 17・838・0、`ThermoNoInit` は 0・18・0、`Ramp*` と手元の記録は同じ。`StepTimeIf` は 1 状態事象・0 時間事象（手元の 1.28.0-dev は 0・1）、`StepTimeNoEvent` は 324 刻み・22 棄却（手元は 318・21）、`StepTimeSmooth` は 344 刻み・18 棄却（手元は 342・18）。
+- 壊したモデル: `BrokenTwoWhens` は checkModel が `completed successfully` と `Class BrokenTwoWhens has 3 equation(s) and 2 variable(s).` を返し、実行の段で `Error: Too many equations, over-determined system. The model has 3 equation(s) and 2 variable(s).`。`BrokenDerInWhen` は `Invalid left-hand side of when-equation: C * der(T).`（手元は `C*der(T)`）、`BrokenNoEventWhen` は `When-condition 'noEvent(T > Thigh)' is not a discrete-time expression.`（手元と同じ）。3 本とも結果が出ない。
+- `BrokenLoop`: 検査は `Class BrokenLoop has 3 equation(s) and 3 variable(s).`、結果の列は `time, T, der(T), Tsensor, heater`。統計の行も診断の行も無い。結果が何行目で止まったかはログに無い（次の run で読めるよう、ノートが `LANG-DIAG|BrokenLoop|rows: …` の行を出すようにした）。
+- `ThermoCount` は実行の段で警告 `The initial conditions are not fully specified.` を出した（手元の 1.28.0-dev も同じ）。
