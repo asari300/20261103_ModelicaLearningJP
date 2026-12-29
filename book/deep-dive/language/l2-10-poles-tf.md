@@ -22,7 +22,7 @@ omc の A（既定の線形化の誤差を含む）の固有値は、手計算�
 
 ## 伝達関数 `C (sI - A)^-1 B + D`
 
-入力と出力が 1 つずつなら、`H(s) = N(s)/D(s)` で、分母 `D(s)` は A の特徴多項式で、分子は `C adj(sI - A) B + D D(s)` です。分母の根が極です。Python では、Faddeev-LeVerrier の漸化式で `det(sI - A)` と `adj` を作り、根は Durand-Kerner 法で求めました（標準ライブラリだけ）。
+入力と出力が 1 つずつなら、`H(s) = N(s)/D(s)` で、分母 `D(s)` は A の特徴多項式で、分子は `C adj(sI - A) B + D D(s)` です。分母の根が極です。ここで使う A・B・C・D は、omc の `linearize` が書く行列です [1227]。状態の並びは、OMMatlab の状態名の関数でも読めます [1252]。Python では、Faddeev-LeVerrier の漸化式で `det(sI - A)` と `adj` を作り、根は Durand-Kerner 法で求めました（標準ライブラリだけ）。
 
 | モデル | 伝達関数 | H(0) |
 | --- | --- | --- |
