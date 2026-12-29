@@ -38,3 +38,5 @@ run,created_at,run_attempt,event,branch,sha,conclusion,jobs,jobs_not_success
 48414584544,2026-12-09T21:55:44Z,1,push,main,99fec15,success,14,
 48416949005,2026-12-09T22:08:43Z,7,push,main,69c378a,failure,14,precice:failure
 51244138043,2026-12-23T04:08:37Z,1,push,main,0e1cb67,success,15,
+51850642662,2026-12-25T21:28:51Z,1,push,main,f04c8b0,failure,15,openmodelica:failure;precice:skipped
+52427415134,2026-12-29T01:43:55Z,1,push,main,d39562e,failure,15,core:failure

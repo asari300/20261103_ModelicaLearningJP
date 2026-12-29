@@ -191,7 +191,7 @@ def _(dd, mo):
     mo.md("\n".join([
         "## `.mo` の実行: 壁・配列の演算・壊したモデルを omc で動かす",
         "",
-        "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、版で結果が変わるかもしれない範囲の添字の 2 つ、壊したモデル 4 つと、WallDirect の N = 1）。",
+        "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、元の `RangeProbe` から分けた範囲の式の 5 つ（版で結果が変わるかもしれない形。要求しない）、壊したモデル 4 つと、WallDirect の N = 1）。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
