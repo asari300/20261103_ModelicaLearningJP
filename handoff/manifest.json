@@ -1,6 +1,6 @@
 {
-  "git_base": "d29fa84f41416a2bbaec2302f541b1fd61955bd4",
-  "created_utc": "2026-12-29T12:00:25.603926+00:00",
+  "git_base": "44801948704bf183b821bbaa01ce82283e12556a",
+  "created_utc": "2026-12-29T12:03:35.376829+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -9794,8 +9794,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 214679,
-      "sha256": "c18523329f7a211f4dbefd0b5361c13bfea8976552c05186d8f26f9a67bddacb"
+      "size": 214939,
+      "sha256": "47929074a748b74b968477a7ba397325b9d47b405d4b62490e733364738c00ff"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -10049,8 +10049,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 215673,
-      "sha256": "9ca62168149347a769d30bf8937a8b517b579e80c568329c5c9ce620435019ab"
+      "size": 216260,
+      "sha256": "de214315b8a9c49229265ea6a9a01c82ef125fc07a9be53dc616932f3e913269"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -12728,6 +12728,16 @@
       "sha256": "6da99f9c525a7c5be81cc33d7341a7ea570d157ba744f41d39691dc123c9a1ff"
     },
     {
+      "path": "doc/sessions/S277-marimo-strict-single-omc-pass/slides.html",
+      "size": 1982,
+      "sha256": "26eed9c7d694c05946983c4f739007abc1e1f3011a3ea2b6203979fda2a194c9"
+    },
+    {
+      "path": "doc/sessions/S277-marimo-strict-single-omc-pass/\u89e3\u8aac\u66f8.md",
+      "size": 5217,
+      "sha256": "953677c29fae3ab98ae4332724825fcb4e50d0ed133adf45ef6b39a6976a7610"
+    },
+    {
       "path": "doc/sessions/_template/slides.html",
       "size": 2075,
       "sha256": "42a6b9e2cffda2dcc414f4795626140b62f24856eee03ff36281ac2ea74521ea"
@@ -14896,6 +14906,11 @@
       "path": "log/work/2026-12-29-s276-ci-openmodelica-timeout.md",
       "size": 3702,
       "sha256": "56b7ecd956a213081f374ddc8819c841618af286a4eeb846e12011425561f2d2"
+    },
+    {
+      "path": "log/work/2026-12-29-s277-marimo-strict-single-omc-pass.md",
+      "size": 2695,
+      "sha256": "2db253f6115b7897f1f8dd35a0cd0a6518c3afa609427e3e00a6841b68726aad"
     },
     {
       "path": "log/work/_TEMPLATE.md",
@@ -18374,8 +18389,8 @@
     },
     {
       "path": "tests/marimo_strict.py",
-      "size": 8461,
-      "sha256": "468225d7b68b3191c109fe20ed686df1d634510e97707650ebdcab9fd26ba8e3"
+      "size": 11367,
+      "sha256": "46b416691e798a3e7bdadd86127230b16b65a46d7cb407509ff42b3c7367ed2d"
     },
     {
       "path": "tests/opt_ex_common.py",
