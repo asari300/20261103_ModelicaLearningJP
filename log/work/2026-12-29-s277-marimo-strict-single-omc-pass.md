@@ -32,5 +32,5 @@ S276 で見つけた無駄（CI の `openmodelica` ジョブで `tests.marimo_st
 - `MARIMO_VENV=… sh scripts/marimo_check.sh`（omc なし）: 終了コード 0、225 s、`ran` 83 行、`failed` 0 行。
 - `MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh`: 未実行（omc。他の過程が omc を動かしており、空きメモリも 3000 MB に届かなかった）。CI の次の run で確かめる。
 - `tests.marimo_strict`（8 件、main 取り込み後に再実行、98 s）、`tests.test_tooling`・`tests.test_marimo_check_runs_all`・`tests.test_entry_docs_counts` の 14 件が通った。`check_docs.py` は、リンク切れ 0（文書 1125 件、相対リンク 2383 件）。`validate_repository.py` は 0 件。
-- CI: run の ID: 【親が記入】
+- CI: run の ID: S277 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-29、統合の前）: `tests/marimo_strict.py` の差分の全部を読んだ。変わったのは字下げの走査だけで、1 度目の通し（`scripts/marimo_check.sh` が各ノートを STRICT で実行し、omc の照合が落ちれば落ちる）は変わらない。STRICT を持つのは `_common.py:24` と、それを写す `_dd_language.py:23` の 2 つだけであること（`grep` で確かめた。ノートは `common.STRICT`・`dd.STRICT` を読む）、`mock.patch` が走査のあと元に戻すことを確かめた。親が回した試験: 新しい試験 1 件（環境変数 STRICT=1 を立てた状態で）OK、`test_tooling`・`test_marimo_check_runs_all`・`test_entry_docs_counts` は 14 件 OK。`tests.marimo_strict` の全体（8 件）と 83 本の通しは、親は回していない。**見なくなる範囲**（STRICT の枝の `mo.md` 18 個の字下げ）は、ワーカーの数えたままで、親は 9 つのセルを 1 つずつは読んでいない（ch05 と `dd_language_units` の入口の 2 行だけ見た）。STRICT と omc での通しは手元では未実行で、CI の次の run の step の所要で確かめる。ワーカーの逸脱（中身の無い標準入力の Python 1 回）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
