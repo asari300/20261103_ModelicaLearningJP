@@ -247,8 +247,8 @@ class PageNumbers(unittest.TestCase):
 
     def test_the_ci_copy_numbers_are_the_record(self):
         diag = [n for n in COPIES if n.startswith('diag_run')]
-        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (14, 1870))
-        self.assertIn('14 の run の写しが 1870 行あります', PAGE)
+        self.assertEqual((len(diag), sum(COPIES[n] for n in diag)), (15, 1985))   # S289: run 52568212029 の写し（115 行）を足した
+        self.assertIn('15 の run の写しが 1985 行あります', PAGE)
 
     def test_the_run_numbers_are_in_the_ledger_and_say_what_the_ledger_says(self):
         led = ledger()
