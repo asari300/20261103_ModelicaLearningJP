@@ -20,7 +20,7 @@
 - ノートの STRICT が必須にするのは、診断が出ない形（5 通り）の式と変数の数・初期値・厳密解との差だけ。手元の版が警告する・止める形（7 通り）と旗つきの 3 通りは `LANG-DIAG` に出すだけ。新しい列は `optional=True`（`Qh`）。
 - 旗の実験のため、共有の `src/Python/language/omc_run.py` の `run_language_model` に `options=''` を足した（`setCommandLineOptions` で `-d=` を渡す）。空のときは何も足さず、既存の試験は変わらない。main の `defaults=False` と同じ関数に入る（merge で両方残した）。
 - 新しい出典 [1227]（OpenModelica の Scripting API）を台帳に足した（`curl -sL` の取得 4 回）。[310]・[316]・[322] は再読で `checks` を足した。
-- run 52487171643（S269 のマージ）と run 52490696887（S267 のマージ）を `ci_runs.csv`・`ci_jobs.csv` に昇順で足した。`values_run*.csv` と `extract_ci_1272_values.py` で写しを置いた。
+- run 52487171643（S269 のマージ）・run 52490696887（S267 のマージ）・run 52495073518（S266 のマージ。`UnitBadOff` の警告の行を L3-2 の表に引いた）を `ci_runs.csv`・`ci_jobs.csv` に昇順で足した。`values_run*.csv` と `extract_ci_1272_values.py` で写しを置いた。
 - L2-4 のページは `names` の持ち分なので直していない。「直す所」は解説書の「次回」に書いた。
 - 1.27.2 で未実行のものは「未実行」と書いた（新しい `Init*` 5 本、旗の文面）。
 
@@ -35,6 +35,8 @@
 手元の omc は 1.28.0-dev.beta.2。**新しい 5 モデルと旗の文面は 1.27.2 で未実行**。
 
 - 新しい試験 `tests.test_language_diag_init`: 73 件 OK。関連 14 モジュール（`test_language_diag`・`test_language_diag_audit`・`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`・`test_fix_propagation_exercises`・`test_curriculum_gaps`・`test_references_status`・`test_deep_dive_shape`・`test_ci_run_numbers`・`test_entry_docs_counts`・`test_cards` ほか）の合計 351 件 OK（main を取り込んだあと）。`test_repository_validation`・`test_ch07_msl_usage`・`test_hvac_hx` は 38 件 OK。
+- core の全体（`validate_all.py`、main を取り込む前、26 分）: PASS 3351・FAIL 1・SKIP 0。FAIL 1 は自分の試験が作業木の中に一時フォルダを作る形（`test_tooling.test_no_test_makes_scratch_folders_inside_the_work_tree`）で、直して再実行は 2 件 OK。**直したあと、S271 を取り込んだあとの core の全体は再実行していない**（CPU の都合ではなく、同じ日に 2 回回さない約束。CI の `core` に回す）。
+- main（627d3579）を取り込んだあと、関連 45 モジュール 1312 件 OK（650 秒）。`marimo check` 0 件、`dd_language_diag.py`・`dd_language_arrays.py` はスクリプトとして実行できた。
 - 記録の作り直し（`refresh_language_diag_init.py`）: 20 回の実行、rc 0。
 - ノートの omc のセル（`marimo_browser_check.py`、ボタンを押した）: 92 件の量、合わなかった 0 件、所要 120.1 秒。部品 4・不具合 0。
 - `scripts/marimo_check.sh`: 83 ノートがスクリプトとして実行でき、`marimo check` 0 件、`tests.marimo_strict` 7 件 OK（98 秒）。

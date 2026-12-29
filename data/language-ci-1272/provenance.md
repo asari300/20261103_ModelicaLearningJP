@@ -172,9 +172,11 @@
 - 壊した 8 モデルは、1.27.2 でも全部、結果が出なかった（`columns:` の行が無い）。`BrokenFnEq` は先に `Function double has more than one algorithm section or external declaration.` が出る。`BrokenFnSlot` の文は `Slot Tc already filled in a function call in component .`。
 - `WarnFnImpure` は手元と同じ警告が出て、結果も出た。`FnRecord`・`FnRecordOut`・`FnRecordCopy` の列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`（関数の戻り値を束縛した `G`・`C` も出た）。`FnArrayOut` は `time, T, der(T), R[1], R[2], R[3]`。
 
-## run 52487171643（S270、2026-12-29）
+## run 52487171643（S270・S271、2026-12-29）
 
-ファイル: `values_run52487171643.csv`（列は上と同じ。4 行）。ノートが `LANG-DIAG|<モデル>|rows: …` の形で出した、結果の行数・最後の時刻・誤差の行だけを写した。診断の文面の写しではない。
+ファイル: `diag_run52487171643.csv`（列は上と同じ。25 モデル、107 行）。run 52475830341 と同じ L2-2 のモデル全部。写しとして足したのは、前の写しとの差が 1 行（`FnHoldExt` の `rows: …`）あるため。ほかの 106 行は前の写しと同じ文面。
+
+S270 も同じ run から、別の写しを足した。`values_run52487171643.csv`（列は上と同じ。4 行）。ノートが `LANG-DIAG|<モデル>|rows: …` の形で出した、結果の行数・最後の時刻・誤差の行だけを写した。診断の文面の写しではない。
 
 | 項目 | 値 |
 | --- | --- |
@@ -184,6 +186,16 @@
 | 結論 | 15 ジョブすべて success |
 | ジョブ | `openmodelica`（ジョブ ID 162375980435）。marimo のノートの omc のセルを STRICT で動かす step |
 | omc | OpenModelica 1.27.2 |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`（5788 行）。写すのは最初のブロック |
+
+取り方は run 52475830341 と同じ（`src/Modelica/language-experiments/arrays/extract_ci_1272_l22.py`）。
+
+読み取れること:
+
+- `FnHoldExt|rows: 242, max |T - exact|: 7.10543e-15, max |Q - exact|: 112.259 (rows measured 242), Q min: -111.111, Q max: 111.111, exact Q min: 1.14817, exact Q max: 62.6877`。`T` は厳密解と一致し、`Q` の値は ±111.111 W（= C × 4 K / 3600 s、C = 1e5 J/K）の範囲にあって、厳密解の範囲（1.148〜62.69 W）の外にも出る。
+- この `rows:` の行は、ノートが `Q` の最大・最小だけを出した版のもの。`Q` の符号・値の種類・標本は、S271 が足した行（`Q rows:`・`Q samples`・`max |C der(T) - Q|`）が次の run から出す。`FnRecordCopy` の値も、S271 が足した行が次の run から出す。
+
+S270 の写し `values_run52487171643.csv` の分:
 
 取り方（`src/Modelica/language-experiments/diag/extract_ci_1272_values.py`）: ジョブのログから `LANG-DIAG|` で始まる行（5788 行）を集め（`Error -` は `Error:` に戻す）、`BrokenAssert`・`BrokenLoop`・`ThermoNoInit`・`FnHoldExt` の `rows:` の行を 1 回ずつ写した。同じ行がノートの 2 つの節から 2 回ずつ出る。
 
@@ -211,3 +223,21 @@
 
 - `BrokenFinalRedeclare.Use`: `room.T last: 9.17915001, redeclare took effect: 9.17915001, redeclare ignored: 9.93262053`。1.27.2 は `final` を無視して置換を効かせた（最後の室温は、置換が効いた値）。手元の 1.28.0-dev.beta.2 は検査で止める。
 - 前の 4 行（`BrokenAssert`・`BrokenLoop`・`ThermoNoInit`・`FnHoldExt`）は run 52487171643 と同じ。
+
+## run 52495073518（S270、2026-12-29）
+
+ファイル: `values_run52495073518.csv`（列は上と同じ。6 行）。取り方は run 52487171643 と同じ（`extract_ci_1272_values.py`）。この run は、`UnitBadOff` の検査の段の単位の警告の行を足した（`annot` の持ち分のモデル。S266 のマージ）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52495073518（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・8fe8538（S266 のマージ） |
+| 日付 | 2026-12-29（run の作成 09:51 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162402586872） |
+| omc | OpenModelica 1.27.2 |
+
+読み取れること:
+
+- `UnitBadOff`: 旗を付けないモデルでも、1.27.2 は検査の段で `Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset` を出した。手元の 1.28.0-dev.beta.2 も同じ警告を出す（式は `Kp*(Tset - T)` と空白の書き方が違う）。旗なしで出る理由は【未確認】。
+- 前の 5 行は run 52490696887 と同じ。

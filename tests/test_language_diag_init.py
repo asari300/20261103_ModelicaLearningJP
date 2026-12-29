@@ -38,6 +38,7 @@ PAGES = ROOT / 'book/deep-dive/language'
 TOL = 1000 * D.TOLERANCE
 RUN = '52487171643'
 RUN2 = '52490696887'
+RUN3 = '52495073518'
 
 
 def read_rows(path):
@@ -459,6 +460,13 @@ class PageL32(unittest.TestCase):
         ci_names = ci_text('diag_run52470382787.csv', 'BrokenFinalRedeclare.Use')
         self.assertIn('Check of BrokenFinalRedeclare.Use completed successfully.', ci_names)
         self.assertNotIn('Redeclaration of final', ci_names)
+        # UnitBadOff: the same warning, a different way of writing the expression (the rule: do not compare the position and the way an expression is written)
+        self.assertIn('| `UnitBadOff`（単位の検査の旗なし） | 検査で `INCONSISTENT due to specified unit information` の警告。式は `Kp*(Tset - T)` | 同じ警告で、式は `Kp * (Tset - T)`。旗なしでも出る理由は【未確認】 |', T32)
+        unit = ci_text(f'values_run{RUN3}.csv', 'UnitBadOff')
+        self.assertIn('Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset', unit)
+        local_unit = json.loads((ROOT / 'data/language-annot/diag.json').read_text(encoding='utf-8'))['UnitBadOff']
+        self.assertIn('INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset', local_unit['diag'])
+        self.assertIn('completed successfully with 2 warning(s)', local_unit['check_text'])
         # SingFixed columns, ConnDoubleFix
         self.assertIn('| `SingFixed` の `TA`・`TB` | 結果の csv に列がある | 列が無い |', T32)
         self.assertIn('columns: time, QA, QB', ci_text('diag_run52452157985.csv', 'SingFixed'))
@@ -488,10 +496,11 @@ class PageL32(unittest.TestCase):
     def test_the_runs_it_cites_are_in_the_ledger_and_the_copies(self):
         runs = {r['run']: r for r in read_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
         cited = re.findall(r'(\d{11})', T32.split('- 確認日')[1].splitlines()[0])
-        self.assertEqual(len(cited), 8)
+        self.assertEqual(len(cited), 9)
         self.assertEqual(cited, sorted(cited))
         self.assertIn(RUN, cited)
         self.assertIn(RUN2, cited)
+        self.assertIn(RUN3, cited)
         provenance = (CI / 'provenance.md').read_text(encoding='utf-8')
         for n in cited:
             self.assertIn(n, runs, n)
@@ -531,7 +540,11 @@ class CiLedgerAndCopy(unittest.TestCase):
         runs = {r['run']: r for r in read_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
         self.assertEqual((runs[RUN]['sha'], runs[RUN]['conclusion'], runs[RUN]['jobs'], runs[RUN]['jobs_not_success']), ('d731e01', 'success', '15', ''))
         self.assertEqual((runs[RUN2]['sha'], runs[RUN2]['conclusion'], runs[RUN2]['jobs'], runs[RUN2]['jobs_not_success']), ('06be1e6', 'success', '15', ''))
-        for n in (RUN, RUN2):
+        rows3 = ci_rows(f'values_run{RUN3}.csv')
+        self.assertEqual([r['model'] for r in rows3], [r['model'] for r in rows2] + ['UnitBadOff'])
+        self.assertEqual([r['text'] for r in rows3[:5]], [r['text'] for r in rows2])
+        self.assertEqual((runs[RUN3]['sha'], runs[RUN3]['conclusion'], runs[RUN3]['jobs'], runs[RUN3]['jobs_not_success']), ('8fe8538', 'success', '15', ''))
+        for n in (RUN, RUN2, RUN3):
             jobs = [r for r in read_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_jobs.csv') if r['run'] == n]
             self.assertEqual(len(jobs), 15, n)
             self.assertTrue(all(j['conclusion'] == 'success' for j in jobs), n)
@@ -547,15 +560,18 @@ class CiLedgerAndCopy(unittest.TestCase):
         first = text.split('## run 52487171643')[1].split('## run 52490696887')[0]
         for s in ('d731e01', 'values_run52487171643.csv', '15 ジョブすべて success', '4.779542230744856', '112.259', '診断の文面の写しではない'):
             self.assertIn(s, first)
-        second = text.split('## run 52490696887')[1]
+        second = text.split('## run 52490696887')[1].split('## run 52495073518')[0]
         for s in ('06be1e6', 'values_run52490696887.csv', '15 ジョブすべて success', '9.17915001', '9.93262053'):
             self.assertIn(s, second)
 
     def test_the_copies_are_clean(self):
-        for n in (RUN, RUN2):
+        for n in (RUN, RUN2, RUN3):
             text = (CI / f'values_run{n}.csv').read_text(encoding='utf-8')
             for bad in ('/home/', '/tmp/', 'jenkins', 'Error -'):
                 self.assertNotIn(bad, text)
+        third = (CI / 'provenance.md').read_text(encoding='utf-8').split('## run 52495073518')[1]
+        for s in ('8fe8538', 'values_run52495073518.csv', '15 ジョブすべて success', 'UnitBadOff', '【未確認】'):
+            self.assertIn(s, third)
 
     def test_the_extraction_script_keeps_the_five_models_once_and_only_the_value_lines(self):
         mod = load_script(MO / 'extract_ci_1272_values.py')

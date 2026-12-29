@@ -585,6 +585,36 @@ def _l22_hold_checks(model, f, tol):
     return [at_most(f'{model} の T の厳密解との最大誤差（この版で結果が出たとき）', e['T'], tol), at_most(f'{model} の Q（= C der(T)）の厳密解との最大誤差（この版で結果が出たとき）', e['Q'], tol)]
 
 
+def _l22_print_q_shape(model, res):
+    """S271: how the values of Q are made. 1.27.2 gave Q min -111.111 and Q max 111.111 (= C 4 / 3600) for FnHoldExt; the set of values, the signs and a sample say more than the extremes."""
+    q, t = res['Q'], res['time']
+    pos, neg = sum(1 for v in q if v > 1e-9), sum(1 for v in q if v < -1e-9)
+    kinds = {}
+    for v in q:
+        kinds[f'{abs(v):.4g}'] = kinds.get(f'{abs(v):.4g}', 0) + 1
+    top = ', '.join(f'{k} x{n}' for k, n in sorted(kinds.items(), key=lambda kv: -kv[1])[:6])
+    changes = [i for i in range(1, len(q)) if (q[i] > 1e-9) != (q[i - 1] > 1e-9) or (q[i] < -1e-9) != (q[i - 1] < -1e-9)]
+    print(f"LANG-DIAG|{model}|Q rows: positive {pos}, negative {neg}, zero {len(q) - pos - neg}; distinct |Q| ({len(kinds)}), most frequent: {top}; sign or zero changes: {len(changes)}, first at t = {t[changes[0]] if changes else None}")
+    print(f"LANG-DIAG|{model}|Q samples (time:Q, every 12th row): " + ', '.join(f'{t[i]:g}:{q[i]:.4g}' for i in range(0, len(q), 12)))
+    if 'der(T)' in res:
+        c = 1e5
+        print(f"LANG-DIAG|{model}|max |C der(T) - Q| over the rows: {max(abs(c * d - v) for d, v in zip(res['der(T)'], q)):.6g}; der(T) min {min(res['der(T)']):.6g}, max {max(res['der(T)']):.6g}")
+    dt = [(t[i + 1] - t[i]) for i in range(len(t) - 1) if t[i + 1] > t[i]]
+    if dt:
+        fd = [1e5 * (res['T'][i + 1] - res['T'][i]) / (t[i + 1] - t[i]) for i in range(len(t) - 1) if t[i + 1] > t[i]]
+        print(f"LANG-DIAG|{model}|C dT/dt by the finite difference of the T column: min {min(fd):.6g}, max {max(fd):.6g}")
+
+
+def _l22_print_record_copy(res):
+    """S271: does `half := lay; half.d := lay.d / 2` take effect? Gt is the conductance of the thin layer: 28 if it does, 14 (the unchanged layer) if it does not (1.28.0-dev: 14). Not compared; the 1.27.2 value is read from the log."""
+    if res is None or not all(c in res for c in ('G', 'Gt', 'Ct', 'T', 'Tt')):
+        print(f"LANG-DIAG|FnRecordCopy|no value: {'no result' if res is None else 'columns ' + ', '.join(res)}")
+        return
+    d_last = res['T'][-1] - res['Tt'][-1]
+    print(f"LANG-DIAG|FnRecordCopy|rows: {len(res['time'])}, G: {res['G'][-1]:.6g}, Gt: {res['Gt'][-1]:.6g} (28 if the change takes effect, 14 if not), Ct: {res['Ct'][-1]:.6g} (94080 or 188160), "
+          f"T - Tt at the last row: {d_last:.6g}")
+
+
 def _l22_observe_hold(model, f):
     """手元の版が止めるモデルの結果（ほかの版が出したとき）を、照合せずに LANG-DIAG へ出す。常に通る Check の値は CI のログに出ない。"""
     run = run_language_model(ARRAYS, model)
@@ -597,6 +627,7 @@ def _l22_observe_hold(model, f):
     exact_q = [q for _, q in (f(t) for t in res['time']) if q is not None]
     print(f"LANG-DIAG|{model}|rows: {len(res['time'])}, max |T - exact|: {e['T']:.6g}, max |Q - exact|: {e['Q']:.6g} (rows measured {e['rows_Q']}), "
           f"Q min: {min(res['Q']):.6g}, Q max: {max(res['Q']):.6g}, exact Q min: {min(exact_q):.6g}, exact Q max: {max(exact_q):.6g}")
+    _l22_print_q_shape(model, res)
     return [_l22_note(f'{model}: 結果が出た。T・Q の値は照合しない（手元の版は止めるモデル。ほかの版は止めずに誤った値を出すことがある。値は LANG-DIAG）')]
 
 
@@ -621,6 +652,7 @@ def arrays_l22_version_dependent():
     for model in L22_LOCAL_STOP:
         out += _l22_observe_hold(model, A.hold_erf)
     run = run_language_model(ARRAYS, 'FnRecordCopy')
+    _l22_print_record_copy(run['result'])
     out.append(_l22_note('FnRecordCopy は、この版では結果が出なかった（診断は LANG-DIAG）' if run['result'] is None else 'FnRecordCopy の値は見ない（書き換えが効くかは版で違いうる。列は LANG-DIAG）'))
     for model in L22_OBSERVED + L22_BROKEN_VERSION:
         run = run_language_model(ARRAYS, model)
