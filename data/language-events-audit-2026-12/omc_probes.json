@@ -1,0 +1,2791 @@
+{
+ "start:ThermoStartMismatch()": {
+  "ok": true,
+  "check_text": "Check of ThermoStartMismatch completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 18,
+   "calls": 18,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000416252s          reading init.xml\n|                 | |       | | |   6.6647e-05s          reading info.xml\n|                 | |       | | |  0.000133775s [ 13.4%] pre-initialization\n|                 | |       | | |  0.000380664s [ 38.0%] initialization\n|                 | |       | | |     8.32e-07s [  0.1%] steps\n|                 | |       | | |   8.3172e-05s [  8.3%] solver (excl. callbacks)\n|                 | |       | | |  0.000411203s [ 41.1%] creating output-file\n|                 | |       | | |   2.3872e-05s [  2.4%] event-handling\n|                 | |       | | |   2.1821e-05s [  2.2%] overhead\n|                 | |       | | |  -5.3974e-05s [ -5.4%] simulation\n|                 | |       | | |   0.00100136s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    18 steps taken\n|                 | |       | | |    18 calls of functionODE\n|                 | |       | | |    17 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 5.755e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  }
+ },
+ "start:ThermoStartMismatchOn()": {
+  "ok": true,
+  "check_text": "Check of ThermoStartMismatchOn completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 655,
+   "calls": 787,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000435729s          reading init.xml\n|                 | |       | | |   6.2089e-05s          reading info.xml\n|                 | |       | | |  0.000134807s [  6.5%] pre-initialization\n|                 | |       | | |  0.000486436s [ 23.5%] initialization\n|                 | |       | | |    7.976e-06s [  0.4%] steps\n|                 | |       | | |  0.000425844s [ 20.6%] solver (excl. callbacks)\n|                 | |       | | |  0.000544244s [ 26.3%] creating output-file\n|                 | |       | | |  0.000145722s [  7.0%] event-handling\n|                 | |       | | |   2.5745e-05s [  1.2%] overhead\n|                 | |       | | |  0.000300046s [ 14.5%] simulation\n|                 | |       | | |   0.00207082s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |    15 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   655 steps taken\n|                 | |       | | |   787 calls of functionODE\n|                 | |       | | |   273 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.7749e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 3.259245497462233,
+   "onTime": 6866.342606334851,
+   "der(T)": 0.001685188625634442,
+   "der(onTime)": 1.0,
+   "heater": 1.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 10.0,
+   "onTime": 6866.342606334851,
+   "der(T)": 0.001750000000000066,
+   "der(onTime)": 1.0,
+   "heater": 1.0
+  }
+ },
+ "start:IfEdge(lowStart=true)": {
+  "ok": true,
+  "check_text": "Check of IfEdge_lowStart_true completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 18,
+   "calls": 18,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000528776s          reading init.xml\n|                 | |       | | |   7.0614e-05s          reading info.xml\n|                 | |       | | |  0.000134546s [ 11.5%] pre-initialization\n|                 | |       | | |   0.00043647s [ 37.5%] initialization\n|                 | |       | | |     9.12e-07s [  0.1%] steps\n|                 | |       | | |  0.000118516s [ 10.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000507312s [ 43.5%] creating output-file\n|                 | |       | | |   3.0494e-05s [  2.6%] event-handling\n|                 | |       | | |   2.5337e-05s [  2.2%] overhead\n|                 | |       | | |   -8.823e-05s [ -7.6%] simulation\n|                 | |       | | |   0.00116536s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    18 steps taken\n|                 | |       | | |    18 calls of functionODE\n|                 | |       | | |    17 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 6.443e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "bHigh": 0.0,
+   "bLow": 1.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "bHigh": 0.0,
+   "bLow": 1.0,
+   "heater": 0.0
+  }
+ },
+ "start:IfEdge(lowStart=false)": {
+  "ok": true,
+  "check_text": "Check of IfEdge_lowStart_false completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 661,
+   "calls": 788,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000584385s          reading init.xml\n|                 | |       | | |   8.1575e-05s          reading info.xml\n|                 | |       | | |  0.000156578s [  7.5%] pre-initialization\n|                 | |       | | |  0.000468752s [ 22.5%] initialization\n|                 | |       | | |    1.804e-06s [  0.1%] steps\n|                 | |       | | |  0.000441572s [ 21.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000529426s [ 25.4%] creating output-file\n|                 | |       | | |  0.000144791s [  7.0%] event-handling\n|                 | |       | | |   2.7369e-05s [  1.3%] overhead\n|                 | |       | | |  0.000311359s [ 15.0%] simulation\n|                 | |       | | |   0.00208165s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |    15 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   661 steps taken\n|                 | |       | | |   788 calls of functionODE\n|                 | |       | | |   278 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.9195e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.333342178017999,
+   "onTime": 10380.55238870872,
+   "der(T)": -0.0010833355445045,
+   "der(onTime)": 0.0,
+   "bHigh": 0.0,
+   "bLow": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 6.000000000000445,
+   "onTime": 10380.55238870872,
+   "der(T)": 0.0025,
+   "der(onTime)": 1.0,
+   "bHigh": 1.0,
+   "bLow": 1.0,
+   "heater": 1.0
+  }
+ },
+ "start:ThermoCountFixed": {
+  "ok": true,
+  "check_text": "Check of ThermoCountFixed completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 661,
+   "calls": 788,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000563917s          reading init.xml\n|                 | |       | | |   7.3741e-05s          reading info.xml\n|                 | |       | | |  0.000140648s [  6.5%] pre-initialization\n|                 | |       | | |  0.000510291s [ 23.4%] initialization\n|                 | |       | | |    1.803e-06s [  0.1%] steps\n|                 | |       | | |  0.000446156s [ 20.5%] solver (excl. callbacks)\n|                 | |       | | |  0.000572968s [ 26.3%] creating output-file\n|                 | |       | | |  0.000145838s [  6.7%] event-handling\n|                 | |       | | |   2.1859e-05s [  1.0%] overhead\n|                 | |       | | |  0.000340845s [ 15.6%] simulation\n|                 | |       | | |   0.00218041s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |    15 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   661 steps taken\n|                 | |       | | |   788 calls of functionODE\n|                 | |       | | |   278 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.8622e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.333342178017999,
+   "onTime": 10380.55238870872,
+   "der(T)": -0.0010833355445045,
+   "der(onTime)": 0.0,
+   "nOn": 3.0,
+   "nSwitch": 7.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 6.000000000000445,
+   "onTime": 10380.55238870872,
+   "der(T)": 0.0025,
+   "der(onTime)": 1.0,
+   "nOn": 3.0,
+   "nSwitch": 7.0,
+   "heater": 1.0
+  },
+  "series_nOn_last": 3.0
+ },
+ "start:ThermoNoInit": {
+  "ok": true,
+  "check_text": "Check of ThermoNoInit completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 18,
+   "calls": 18,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000395843s          reading init.xml\n|                 | |       | | |   5.4975e-05s          reading info.xml\n|                 | |       | | |  0.000116692s [ 12.2%] pre-initialization\n|                 | |       | | |  0.000343333s [ 36.0%] initialization\n|                 | |       | | |     8.42e-07s [  0.1%] steps\n|                 | |       | | |   7.7232e-05s [  8.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000384484s [ 40.3%] creating output-file\n|                 | |       | | |   2.4926e-05s [  2.6%] event-handling\n|                 | |       | | |     2.07e-05s [  2.2%] overhead\n|                 | |       | | |  -1.5196e-05s [ -1.6%] simulation\n|                 | |       | | |  0.000953013s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    18 steps taken\n|                 | |       | | |    18 calls of functionODE\n|                 | |       | | |    17 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 5.364e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 0.0,
+   "onTime": 0.0,
+   "der(T)": 0.0,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  }
+ },
+ "start:ThermoIfPre": {
+  "ok": true,
+  "check_text": "Check of ThermoIfPre completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 661,
+   "calls": 788,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000469173s          reading init.xml\n|                 | |       | | |     5.76e-05s          reading info.xml\n|                 | |       | | |  0.000130519s [  6.8%] pre-initialization\n|                 | |       | | |  0.000422423s [ 21.9%] initialization\n|                 | |       | | |    1.804e-06s [  0.1%] steps\n|                 | |       | | |   0.00040756s [ 21.1%] solver (excl. callbacks)\n|                 | |       | | |   0.00048215s [ 25.0%] creating output-file\n|                 | |       | | |  0.000133782s [  6.9%] event-handling\n|                 | |       | | |   2.6341e-05s [  1.4%] overhead\n|                 | |       | | |  0.000326325s [ 16.9%] simulation\n|                 | |       | | |    0.0019309s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |    15 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   661 steps taken\n|                 | |       | | |   788 calls of functionODE\n|                 | |       | | |   278 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.8444e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.333342178017999,
+   "onTime": 10380.55238870872,
+   "der(T)": -0.0010833355445045,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 6.000000000000445,
+   "onTime": 10380.55238870872,
+   "der(T)": 0.0025,
+   "der(onTime)": 1.0,
+   "heater": 1.0
+  }
+ },
+ "start:ThermoStartOn": {
+  "ok": true,
+  "check_text": "Check of ThermoStartOn completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 661,
+   "calls": 788,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000511744s          reading init.xml\n|                 | |       | | |    7.314e-05s          reading info.xml\n|                 | |       | | |  0.000174391s [  7.7%] pre-initialization\n|                 | |       | | |  0.000492918s [ 21.8%] initialization\n|                 | |       | | |    2.034e-06s [  0.1%] steps\n|                 | |       | | |  0.000509893s [ 22.5%] solver (excl. callbacks)\n|                 | |       | | |  0.000551292s [ 24.3%] creating output-file\n|                 | |       | | |  0.000161344s [  7.1%] event-handling\n|                 | |       | | |   2.8505e-05s [  1.3%] overhead\n|                 | |       | | |  0.000345684s [ 15.3%] simulation\n|                 | |       | | |   0.00226606s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |    15 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   661 steps taken\n|                 | |       | | |   788 calls of functionODE\n|                 | |       | | |   278 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 8.6152e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.333342178017999,
+   "onTime": 10380.55238870872,
+   "der(T)": -0.0010833355445045,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 6.000000000000445,
+   "onTime": 10380.55238870872,
+   "der(T)": 0.0025,
+   "der(onTime)": 1.0,
+   "heater": 1.0
+  }
+ },
+ "omc": "v1.28.0-dev.beta.2+cmake",
+ "reinit:ReinitTwoWhens": {
+  "ok": true,
+  "check_text": "Check of ReinitTwoWhens completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 4,
+   "time_events": 0,
+   "steps": 140,
+   "calls": 140,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000427764s          reading init.xml\n|                 | |       | | |   5.4334e-05s          reading info.xml\n|                 | |       | | |  0.000126972s [ 13.0%] pre-initialization\n|                 | |       | | |  0.000427734s [ 43.8%] initialization\n|                 | |       | | |     8.72e-07s [  0.1%] steps\n|                 | |       | | |  0.000115868s [ 11.9%] solver (excl. callbacks)\n|                 | |       | | |   0.00040989s [ 42.0%] creating output-file\n|                 | |       | | |   3.3981e-05s [  3.5%] event-handling\n|                 | |       | | |   1.2342e-05s [  1.3%] overhead\n|                 | |       | | | -0.000151662s [-15.5%] simulation\n|                 | |       | | |  0.000975997s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     4 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   140 steps taken\n|                 | |       | | |   140 calls of functionODE\n|                 | |       | | |   135 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 3.4266e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 60,
+  "last_time": 5.0,
+  "last_row": {
+   "time": 5.0,
+   "x": 0.9999999999918883,
+   "der(x)": 1.0,
+   "n": 4.0
+  },
+  "max_row": {
+   "time": 5.0,
+   "x": 1.000000000002044,
+   "der(x)": 1.0,
+   "n": 4.0
+  },
+  "series": {
+   "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.000000000002027,
+    1.000000000002027,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.000000000004043,
+    2.000000000004043,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.000000000006087,
+    3.000000000006087,
+    3.1,
+    3.2,
+    3.3,
+    3.4,
+    3.5,
+    3.6,
+    3.7,
+    3.8,
+    3.9,
+    4.0,
+    4.000000000008112,
+    4.000000000008112,
+    4.1,
+    4.2,
+    4.3,
+    4.4,
+    4.5,
+    4.6,
+    4.7,
+    4.8,
+    4.9,
+    5.0,
+    5.0
+   ],
+   "x": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.000000000002027,
+    0.0,
+    0.0999999999979733,
+    0.1999999999979732,
+    0.2999999999979733,
+    0.3999999999979733,
+    0.4999999999979734,
+    0.5999999999979735,
+    0.6999999999979731,
+    0.7999999999979732,
+    0.8999999999979731,
+    0.9999999999979732,
+    1.000000000002016,
+    0.0,
+    0.09999999999595735,
+    0.1999999999959573,
+    0.2999999999959569,
+    0.3999999999959571,
+    0.4999999999959572,
+    0.5999999999959573,
+    0.6999999999959572,
+    0.7999999999959568,
+    0.8999999999959569,
+    0.999999999995957,
+    1.000000000002044,
+    0.0,
+    0.09999999999391321,
+    0.1999999999939132,
+    0.2999999999939128,
+    0.399999999993913,
+    0.4999999999939131,
+    0.5999999999939132,
+    0.6999999999939135,
+    0.7999999999939131,
+    0.8999999999939132,
+    0.9999999999939133,
+    1.000000000002025,
+    0.0,
+    0.09999999999188816,
+    0.1999999999918886,
+    0.2999999999918882,
+    0.3999999999918884,
+    0.499999999991888,
+    0.5999999999918877,
+    0.6999999999918884,
+    0.7999999999918881,
+    0.8999999999918886,
+    0.9999999999918883,
+    0.9999999999918883
+   ],
+   "n": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ]
+  }
+ },
+ "reinit:ReinitElsewhen": {
+  "ok": true,
+  "check_text": "Check of ReinitElsewhen completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 4,
+   "time_events": 0,
+   "steps": 140,
+   "calls": 140,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000372739s          reading init.xml\n|                 | |       | | |   5.6107e-05s          reading info.xml\n|                 | |       | | |  0.000141139s [ 13.7%] pre-initialization\n|                 | |       | | |  0.000439667s [ 42.6%] initialization\n|                 | |       | | |     9.62e-07s [  0.1%] steps\n|                 | |       | | |  0.000133419s [ 12.9%] solver (excl. callbacks)\n|                 | |       | | |  0.000416093s [ 40.4%] creating output-file\n|                 | |       | | |   3.6099e-05s [  3.5%] event-handling\n|                 | |       | | |   1.2547e-05s [  1.2%] overhead\n|                 | |       | | | -0.000148814s [-14.4%] simulation\n|                 | |       | | |   0.00103111s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     4 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   140 steps taken\n|                 | |       | | |   140 calls of functionODE\n|                 | |       | | |   135 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 3.5971e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 60,
+  "last_time": 5.0,
+  "last_row": {
+   "time": 5.0,
+   "x": 0.9999999999918883,
+   "der(x)": 1.0,
+   "n": 4.0
+  },
+  "max_row": {
+   "time": 5.0,
+   "x": 1.000000000002044,
+   "der(x)": 1.0,
+   "n": 4.0
+  },
+  "series": {
+   "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.000000000002027,
+    1.000000000002027,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.000000000004043,
+    2.000000000004043,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.000000000006087,
+    3.000000000006087,
+    3.1,
+    3.2,
+    3.3,
+    3.4,
+    3.5,
+    3.6,
+    3.7,
+    3.8,
+    3.9,
+    4.0,
+    4.000000000008112,
+    4.000000000008112,
+    4.1,
+    4.2,
+    4.3,
+    4.4,
+    4.5,
+    4.6,
+    4.7,
+    4.8,
+    4.9,
+    5.0,
+    5.0
+   ],
+   "x": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.000000000002027,
+    0.0,
+    0.0999999999979733,
+    0.1999999999979732,
+    0.2999999999979733,
+    0.3999999999979733,
+    0.4999999999979734,
+    0.5999999999979735,
+    0.6999999999979731,
+    0.7999999999979732,
+    0.8999999999979731,
+    0.9999999999979732,
+    1.000000000002016,
+    0.0,
+    0.09999999999595735,
+    0.1999999999959573,
+    0.2999999999959569,
+    0.3999999999959571,
+    0.4999999999959572,
+    0.5999999999959573,
+    0.6999999999959572,
+    0.7999999999959568,
+    0.8999999999959569,
+    0.999999999995957,
+    1.000000000002044,
+    0.0,
+    0.09999999999391321,
+    0.1999999999939132,
+    0.2999999999939128,
+    0.399999999993913,
+    0.4999999999939131,
+    0.5999999999939132,
+    0.6999999999939135,
+    0.7999999999939131,
+    0.8999999999939132,
+    0.9999999999939133,
+    1.000000000002025,
+    0.0,
+    0.09999999999188816,
+    0.1999999999918886,
+    0.2999999999918882,
+    0.3999999999918884,
+    0.499999999991888,
+    0.5999999999918877,
+    0.6999999999918884,
+    0.7999999999918881,
+    0.8999999999918886,
+    0.9999999999918883,
+    0.9999999999918883
+   ],
+   "n": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ]
+  }
+ },
+ "events:ThermoWhen": {
+  "ok": true,
+  "check_text": "Check of ThermoWhen completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 15,
+   "time_events": 0,
+   "steps": 661,
+   "calls": 788,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_EVENTS        | info    | status of relations at time=0\n|                 | |       | | [1] (pre: false) false = T > Thigh\n|                 | |       | | [2] (pre:  true)  true = T < Tlow\nLOG_EVENTS        | info    | status of zero crossings at time=0\n|                 | |       | | [1] (pre: false) false = T > Thigh\n|                 | |       | | [2] (pre: false)  true = T < Tlow\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_EVENTS        | info    | state event at time=1426.69977628\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=3665.16292851\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=3665.16292851\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=6437.75165301\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=6437.75165301\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=8676.21480789\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=8676.21480789\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=11448.8035324\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=11448.8035324\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=13687.2666854\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=13687.2666854\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=16459.8554099\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=16459.8554099\n|                 | |       | | [2] T < Tlow\nLOG_EVENTS        | info    | state event at time=18698.3185622\n|                 | |       | | [1] T > Thigh\nLOG_EVENTS        | info    | state event at time=18698.3185622\n|                 | |       | | [1] T > Thigh\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000476647s          reading init.xml\n|                 | |       | | |    5.776e-05s          reading info.xml\n|                 | |       | | |  0.000117654s [  5.0%] pre-initialization\n|                 | |       | | |  0.000488803s [ 20.9%] initialization\n|                 | |       | | |    1.724e-06s [  0.1%] steps\n|                 | |       | | |  0.000458383s [ 19.6%] solver (excl. callbacks)\n|                 | |       | | |  0.000539846s [ 23.1%] creating output-file\n|                 | |       | | |  0.000360987s [ 15.4%] event-handling\n|                 | |       | | |   2.7936e-05s [  1.2%] overhe",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 232,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.333342178017999,
+   "onTime": 10380.55238870872,
+   "der(T)": -0.0010833355445045,
+   "der(onTime)": 0.0,
+   "heater": 0.0
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 6.000000000000445,
+   "onTime": 10380.55238870872,
+   "der(T)": 0.0025,
+   "der(onTime)": 1.0,
+   "heater": 1.0
+  }
+ },
+ "events:StepTimeIf": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 316,
+   "calls": 401,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_EVENTS        | info    | status of relations at time=0\n|                 | |       | | [1] (pre:  true)  true = time < t1\nLOG_EVENTS        | info    | status of zero crossings at time=0\n|                 | |       | | [1] (pre: false)  true = time < t1\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_EVENTS        | info    | time event at time=6000\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00070422s          reading init.xml\n|                 | |       | | |     7.87e-05s          reading info.xml\n|                 | |       | | |  0.000185372s [  9.9%] pre-initialization\n|                 | |       | | |  0.000618526s [ 33.2%] initialization\n|                 | |       | | |    2.214e-06s [  0.1%] steps\n|                 | |       | | |  0.000275092s [ 14.8%] solver (excl. callbacks)\n|                 | |       | | |  0.000595157s [ 31.9%] creating output-file\n|                 | |       | | |  0.000157481s [  8.4%] event-handling\n|                 | |       | | |   1.9704e-05s [  1.1%] overhead\n|                 | |       | | |   1.1062e-05s [  0.6%] simulation\n|                 | |       | | |   0.00186461s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   316 steps taken\n|                 | |       | | |   401 calls of functionODE\n|                 | |       | | |    59 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 2.1691e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733430919439102,
+   "der(T)": -0.0004333577298597756,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.768698397914489,
+   "der(T)": 0.0025,
+   "P": 500.0
+  }
+ },
+ "events:RampIf": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 497,
+   "calls": 568,
+   "error_test_failures": 3
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_EVENTS        | info    | status of relations at time=0\n|                 | |       | | [1] (pre:  true)  true = T < Ts - w\n|                 | |       | | [2] (pre: false) false = T > Ts + w\nLOG_EVENTS        | info    | status of zero crossings at time=0\n|                 | |       | | [1] (pre: false)  true = T < Ts - w\n|                 | |       | | [2] (pre: false) false = T > Ts + w\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_EVENTS        | info    | state event at time=1723.13166482\n|                 | |       | | [1] T < Ts - w\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000381305s          reading init.xml\n|                 | |       | | |   5.3441e-05s          reading info.xml\n|                 | |       | | |  0.000135718s [  8.5%] pre-initialization\n|                 | |       | | |  0.000483039s [ 30.2%] initialization\n|                 | |       | | |     8.71e-07s [  0.1%] steps\n|                 | |       | | |  0.000280725s [ 17.6%] solver (excl. callbacks)\n|                 | |       | | |  0.000495226s [ 31.0%] creating output-file\n|                 | |       | | |   0.00011858s [  7.4%] event-handling\n|                 | |       | | |   1.6772e-05s [  1.0%] overhead\n|                 | |       | | |   6.7611e-05s [  4.2%] simulation\n|                 | |       | | |   0.00159854s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   497 steps taken\n|                 | |       | | |   568 calls of functionODE\n|                 | |       | | |    68 evaluations of jacobian\n|                 | |       | | |     3 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.8204e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090931,
+   "der(T)": -6.029665655660211e-16,
+   "P": 204.5454545453449
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090933784,
+   "der(T)": 0.0025,
+   "P": 500.0
+  }
+ },
+ "events:RampSmooth0": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 374,
+   "calls": 485,
+   "error_test_failures": 16
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000507356s          reading init.xml\n|                 | |       | | |   5.9222e-05s          reading info.xml\n|                 | |       | | |  0.000180393s [ 12.5%] pre-initialization\n|                 | |       | | |  0.000511423s [ 35.4%] initialization\n|                 | |       | | |     7.01e-07s [  0.0%] steps\n|                 | |       | | |  0.000208161s [ 14.4%] solver (excl. callbacks)\n|                 | |       | | |   0.00051955s [ 36.0%] creating output-file\n|                 | |       | | |      3.3e-06s [  0.2%] event-handling\n|                 | |       | | |   1.8545e-05s [  1.3%] overhead\n|                 | |       | | |    1.614e-06s [  0.1%] simulation\n|                 | |       | | |   0.00144369s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   374 steps taken\n|                 | |       | | |   485 calls of functionODE\n|                 | |       | | |    68 evaluations of jacobian\n|                 | |       | | |    16 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 2.095e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090909416,
+   "der(T)": -8.93720653039054e-16,
+   "P": 204.545454545292
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090929086,
+   "der(T)": 0.0025,
+   "P": 500.0
+  }
+ },
+ "solver:StepTimeIf:dassl:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 316,
+   "calls": 401,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000406223s          reading init.xml\n|                 | |       | | |   5.6268e-05s          reading info.xml\n|                 | |       | | |    0.0001472s [ 10.1%] pre-initialization\n|                 | |       | | |  0.000510882s [ 35.0%] initialization\n|                 | |       | | |    1.703e-06s [  0.1%] steps\n|                 | |       | | |  0.000266255s [ 18.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000528782s [ 36.2%] creating output-file\n|                 | |       | | |   4.8554e-05s [  3.3%] event-handling\n|                 | |       | | |   2.2655e-05s [  1.6%] overhead\n|                 | |       | | |  -6.6692e-05s [ -4.6%] simulation\n|                 | |       | | |   0.00145934s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   316 steps taken\n|                 | |       | | |   401 calls of functionODE\n|                 | |       | | |    59 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.7753e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733430919439102,
+   "der(T)": -0.0004333577298597756,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.768698397914489,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.240266721604712e-09,
+  "T_last_err": 1.6334429364661673e-09
+ },
+ "solver:StepTimeIf:dassl:tol=1e-06:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 102,
+   "calls": 123,
+   "error_test_failures": 1
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000382458s          reading init.xml\n|                 | |       | | |   5.1939e-05s          reading info.xml\n|                 | |       | | |  0.000124857s [ 12.8%] pre-initialization\n|                 | |       | | |  0.000417615s [ 42.9%] initialization\n|                 | |       | | |     7.92e-07s [  0.1%] steps\n|                 | |       | | |  0.000108272s [ 11.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000430266s [ 44.2%] creating output-file\n|                 | |       | | |    2.117e-05s [  2.2%] event-handling\n|                 | |       | | |   1.2214e-05s [  1.3%] overhead\n|                 | |       | | | -0.000141874s [-14.6%] simulation\n|                 | |       | | |  0.000973312s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   102 steps taken\n|                 | |       | | |   123 calls of functionODE\n|                 | |       | | |    37 evaluations of jacobian\n|                 | |       | | |     1 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 9.742e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733432004101219,
+   "der(T)": -0.0004333580010253048,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.768696134866743,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 1.0737094758184185e-05,
+  "T_last_err": 1.08629555994888e-06
+ },
+ "solver:StepTimeIf:dassl:tol=0.001:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 46,
+   "calls": 58,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000416953s          reading init.xml\n|                 | |       | | |   5.5496e-05s          reading info.xml\n|                 | |       | | |  0.000134336s [ 14.0%] pre-initialization\n|                 | |       | | |  0.000400462s [ 41.8%] initialization\n|                 | |       | | |     9.02e-07s [  0.1%] steps\n|                 | |       | | |   9.0459e-05s [  9.4%] solver (excl. callbacks)\n|                 | |       | | |  0.000415406s [ 43.4%] creating output-file\n|                 | |       | | |   1.9897e-05s [  2.1%] event-handling\n|                 | |       | | |   2.9139e-05s [  3.0%] overhead\n|                 | |       | | | -0.000132939s [-13.9%] simulation\n|                 | |       | | |  0.000957662s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    46 steps taken\n|                 | |       | | |    58 calls of functionODE\n|                 | |       | | |    25 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.662e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.728680000820351,
+   "der(T)": -0.0004321700002050877,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.764423535810581,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.00911900635713181,
+  "T_last_err": -0.004750916985308162
+ },
+ "solver:StepTimeIf:dassl:tol=0.1:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 35,
+   "calls": 43,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000642031s          reading init.xml\n|                 | |       | | |   8.0052e-05s          reading info.xml\n|                 | |       | | |  0.000330419s [ 19.8%] pre-initialization\n|                 | |       | | |  0.000614319s [ 36.9%] initialization\n|                 | |       | | |    1.042e-06s [  0.1%] steps\n|                 | |       | | |  0.000191184s [ 11.5%] solver (excl. callbacks)\n|                 | |       | | |  0.000617024s [ 37.0%] creating output-file\n|                 | |       | | |   3.6157e-05s [  2.2%] event-handling\n|                 | |       | | |   1.8574e-05s [  1.1%] overhead\n|                 | |       | | | -0.000142499s [ -8.6%] simulation\n|                 | |       | | |   0.00166622s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    35 steps taken\n|                 | |       | | |    43 calls of functionODE\n|                 | |       | | |    29 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.1322e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.633790126157416,
+   "der(T)": -0.000408447531539354,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.885874956697321,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.12970392820926424,
+  "T_last_err": -0.09964079164824313
+ },
+ "solver:StepTimeIf:euler:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 120,
+   "calls": 120,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000395763s          reading init.xml\n|                 | |       | | |   5.4855e-05s          reading info.xml\n|                 | |       | | |   7.5053e-05s [  8.8%] pre-initialization\n|                 | |       | | |  0.000444035s [ 52.3%] initialization\n|                 | |       | | |     5.51e-07s [  0.1%] steps\n|                 | |       | | |    1.265e-06s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000429051s [ 50.5%] creating output-file\n|                 | |       | | |    7.785e-06s [  0.9%] event-handling\n|                 | |       | | |   5.7132e-05s [  6.7%] overhead\n|                 | |       | | | -0.000165627s [-19.5%] simulation\n|                 | |       | | |  0.000849245s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   120 steps taken\n|                 | |       | | |   120 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.709916256122136,
+   "der(T)": -0.000427479064030534,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.810842834236495,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.04647001283561725,
+  "T_last_err": -0.02351466168352312
+ },
+ "solver:StepTimeIf:euler:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 84,
+   "calls": 84,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000339927s          reading init.xml\n|                 | |       | | |   4.5377e-05s          reading info.xml\n|                 | |       | | |   6.5144e-05s [  9.0%] pre-initialization\n|                 | |       | | |  0.000366227s [ 50.4%] initialization\n|                 | |       | | |      4.2e-07s [  0.1%] steps\n|                 | |       | | |     5.77e-07s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000356179s [ 49.0%] creating output-file\n|                 | |       | | |     5.33e-06s [  0.7%] event-handling\n|                 | |       | | |   1.9337e-05s [  2.7%] overhead\n|                 | |       | | |  -8.6822e-05s [-12.0%] simulation\n|                 | |       | | |  0.000726392s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: euler\n|                 | |       | | |    84 steps taken\n|                 | |       | | |    84 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 87,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.699413919350321,
+   "der(T)": -0.0004248534798375804,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.82946298906644,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.06749907411995704,
+  "T_last_err": -0.03401699845533801
+ },
+ "solver:StepTimeIf:rungekutta:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 378,
+   "calls": 1890,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000498869s          reading init.xml\n|                 | |       | | |   8.7006e-05s          reading info.xml\n|                 | |       | | |   0.00548095s [ 79.6%] pre-initialization\n|                 | |       | | |  0.000623577s [  9.1%] initialization\n|                 | |       | | |   7.7217e-05s [  1.1%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000556088s [  8.1%] creating output-file\n|                 | |       | | |    6.991e-06s [  0.1%] event-handling\n|                 | |       | | |   2.2016e-05s [  0.3%] overhead\n|                 | |       | | |  0.000118383s [  1.7%] simulation\n|                 | |       | | |   0.00688523s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   378 steps taken\n|                 | |       | | |  1890 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 123,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733430918120646,
+   "der(T)": -0.0004333577295301615,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.76869839843602,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.476428034332457e-10,
+  "T_last_err": 3.149869254315263e-10
+ },
+ "solver:StepTimeIf:rungekutta:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 1,
+   "steps": 378,
+   "calls": 1890,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000424537s          reading init.xml\n|                 | |       | | |  0.000105661s          reading info.xml\n|                 | |       | | |  0.000134897s [ 10.4%] pre-initialization\n|                 | |       | | |  0.000533495s [ 41.3%] initialization\n|                 | |       | | |   4.4044e-05s [  3.4%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000482891s [ 37.4%] creating output-file\n|                 | |       | | |    5.667e-06s [  0.4%] event-handling\n|                 | |       | | |   1.8096e-05s [  1.4%] overhead\n|                 | |       | | |   7.2457e-05s [  5.6%] simulation\n|                 | |       | | |   0.00129155s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     1 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   378 steps taken\n|                 | |       | | |  1890 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 87,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733430918120646,
+   "der(T)": -0.0004333577295301615,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.76869839843602,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.217759392271091e-10,
+  "T_last_err": 3.149869254315263e-10
+ },
+ "solver:StepTimeNoEvent:dassl:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 318,
+   "calls": 448,
+   "error_test_failures": 21
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000380204s          reading init.xml\n|                 | |       | | |   5.2811e-05s          reading info.xml\n|                 | |       | | |  0.000135869s [ 11.2%] pre-initialization\n|                 | |       | | |  0.000433936s [ 35.6%] initialization\n|                 | |       | | |    1.313e-06s [  0.1%] steps\n|                 | |       | | |  0.000180852s [ 14.8%] solver (excl. callbacks)\n|                 | |       | | |  0.000442162s [ 36.3%] creating output-file\n|                 | |       | | |    3.757e-06s [  0.3%] event-handling\n|                 | |       | | |   1.6812e-05s [  1.4%] overhead\n|                 | |       | | |    3.267e-06s [  0.3%] simulation\n|                 | |       | | |   0.00121797s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   318 steps taken\n|                 | |       | | |   448 calls of functionODE\n|                 | |       | | |    89 evaluations of jacobian\n|                 | |       | | |    21 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 2.6693e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733430919272984,
+   "der(T)": -0.000433357729818246,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.768698394270594,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 4.245109153089288e-09,
+  "T_last_err": 1.4673249282282086e-09
+ },
+ "solver:StepTimeNoEvent:dassl:tol=1e-06:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 118,
+   "calls": 178,
+   "error_test_failures": 15
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000339015s          reading init.xml\n|                 | |       | | |   5.2209e-05s          reading info.xml\n|                 | |       | | |  0.000119097s [ 13.1%] pre-initialization\n|                 | |       | | |  0.000356619s [ 39.2%] initialization\n|                 | |       | | |     5.51e-07s [  0.1%] steps\n|                 | |       | | |  0.000129968s [ 14.3%] solver (excl. callbacks)\n|                 | |       | | |  0.000371461s [ 40.9%] creating output-file\n|                 | |       | | |    1.453e-06s [  0.2%] event-handling\n|                 | |       | | |   1.3372e-05s [  1.5%] overhead\n|                 | |       | | |  -8.3211e-05s [ -9.2%] simulation\n|                 | |       | | |   0.00090931s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   118 steps taken\n|                 | |       | | |   178 calls of functionODE\n|                 | |       | | |    56 evaluations of jacobian\n|                 | |       | | |    15 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.5188e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733431965198036,
+   "der(T)": -0.0004333579912995089,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.768693256654208,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 9.9620747286977e-06,
+  "T_last_err": 1.047392377051537e-06
+ },
+ "solver:StepTimeNoEvent:dassl:tol=0.001:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 46,
+   "calls": 76,
+   "error_test_failures": 6
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000412405s          reading init.xml\n|                 | |       | | |   5.3021e-05s          reading info.xml\n|                 | |       | | |  0.000194219s [ 19.2%] pre-initialization\n|                 | |       | | |  0.000407175s [ 40.2%] initialization\n|                 | |       | | |     6.21e-07s [  0.1%] steps\n|                 | |       | | |  0.000112819s [ 11.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000420144s [ 41.5%] creating output-file\n|                 | |       | | |    1.859e-06s [  0.2%] event-handling\n|                 | |       | | |   1.5164e-05s [  1.5%] overhead\n|                 | |       | | | -0.000139484s [-13.8%] simulation\n|                 | |       | | |   0.00101252s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    46 steps taken\n|                 | |       | | |    76 calls of functionODE\n|                 | |       | | |    22 evaluations of jacobian\n|                 | |       | | |     6 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 7.257e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.740627486290828,
+   "der(T)": -0.0004351568715727071,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.761953244733395,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.033976193466231486,
+  "T_last_err": 0.007196568485168919
+ },
+ "solver:StepTimeNoEvent:dassl:tol=0.1:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 22,
+   "calls": 28,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000389561s          reading init.xml\n|                 | |       | | |    5.791e-05s          reading info.xml\n|                 | |       | | |  0.000171536s [ 18.3%] pre-initialization\n|                 | |       | | |  0.000406924s [ 43.5%] initialization\n|                 | |       | | |     6.71e-07s [  0.1%] steps\n|                 | |       | | |   7.5945e-05s [  8.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000419388s [ 44.9%] creating output-file\n|                 | |       | | |    3.365e-06s [  0.4%] event-handling\n|                 | |       | | |   1.3847e-05s [  1.5%] overhead\n|                 | |       | | | -0.000156677s [-16.8%] simulation\n|                 | |       | | |  0.000934999s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    22 steps taken\n|                 | |       | | |    28 calls of functionODE\n|                 | |       | | |    14 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 4.759e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 2.422425829685039,
+   "der(T)": -0.0006056064574212597,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.735518041864912,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 1.0542658420902882,
+  "T_last_err": 0.6889949118793799
+ },
+ "solver:StepTimeNoEvent:euler:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 120,
+   "calls": 120,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000429988s          reading init.xml\n|                 | |       | | |   6.2889e-05s          reading info.xml\n|                 | |       | | |   9.3959e-05s [  8.5%] pre-initialization\n|                 | |       | | |  0.000725431s [ 66.0%] initialization\n|                 | |       | | |     5.31e-07s [  0.0%] steps\n|                 | |       | | |    1.205e-06s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000695151s [ 63.2%] creating output-file\n|                 | |       | | |    2.571e-06s [  0.2%] event-handling\n|                 | |       | | |   2.0866e-05s [  1.9%] overhead\n|                 | |       | | | -0.000439761s [-40.0%] simulation\n|                 | |       | | |   0.00109995s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   120 steps taken\n|                 | |       | | |   120 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.709916256122136,
+   "der(T)": -0.000427479064030534,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.810842834236495,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.04647001283561725,
+  "T_last_err": -0.02351466168352312
+ },
+ "solver:StepTimeNoEvent:euler:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 83,
+   "calls": 83,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000460596s          reading init.xml\n|                 | |       | | |   0.00011835s          reading info.xml\n|                 | |       | | |    8.914e-05s [ 10.5%] pre-initialization\n|                 | |       | | |  0.000475074s [ 55.8%] initialization\n|                 | |       | | |     6.11e-07s [  0.1%] steps\n|                 | |       | | |     1.94e-07s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |   0.00044976s [ 52.8%] creating output-file\n|                 | |       | | |    2.652e-06s [  0.3%] event-handling\n|                 | |       | | |   1.9419e-05s [  2.3%] overhead\n|                 | |       | | | -0.000185771s [-21.8%] simulation\n|                 | |       | | |  0.000851079s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |    83 steps taken\n|                 | |       | | |    83 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 85,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.739522041830308,
+   "der(T)": -0.000434880510457577,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.869411523010003,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.23985023832970587,
+  "T_last_err": 0.006091124024648842
+ },
+ "solver:StepTimeNoEvent:rungekutta:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 404,
+   "calls": 2052,
+   "error_test_failures": 8
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00040446s          reading init.xml\n|                 | |       | | |    5.801e-05s          reading info.xml\n|                 | |       | | |   9.2746e-05s [  7.8%] pre-initialization\n|                 | |       | | |  0.000476176s [ 40.1%] initialization\n|                 | |       | | |   3.4325e-05s [  2.9%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000462966s [ 39.0%] creating output-file\n|                 | |       | | |     4.08e-07s [  0.0%] event-handling\n|                 | |       | | |   1.8399e-05s [  1.5%] overhead\n|                 | |       | | |  0.000102208s [  8.6%] simulation\n|                 | |       | | |   0.00118723s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   404 steps taken\n|                 | |       | | |  2052 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     8 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733423063609075,
+   "der(T)": -0.0004333557659022687,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.76859278758111,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.00010561093459315885,
+  "T_last_err": -7.854196584000661e-06
+ },
+ "solver:StepTimeNoEvent:rungekutta:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 404,
+   "calls": 2052,
+   "error_test_failures": 8
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000382077s          reading init.xml\n|                 | |       | | |   5.1578e-05s          reading info.xml\n|                 | |       | | |   8.6475e-05s [  7.5%] pre-initialization\n|                 | |       | | |  0.000464003s [ 40.2%] initialization\n|                 | |       | | |   3.4015e-05s [  2.9%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000448516s [ 38.8%] creating output-file\n|                 | |       | | |     4.88e-07s [  0.0%] event-handling\n|                 | |       | | |   1.5982e-05s [  1.4%] overhead\n|                 | |       | | |  0.000105609s [  9.1%] simulation\n|                 | |       | | |   0.00115509s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   404 steps taken\n|                 | |       | | |  2052 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     8 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 85,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733423063609075,
+   "der(T)": -0.0004333557659022687,
+   "P": 0.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.728007085625883,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.457054192335107e-05,
+  "T_last_err": -7.854196584000661e-06
+ },
+ "solver:StepTimeSmooth:dassl:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 342,
+   "calls": 471,
+   "error_test_failures": 18
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000454325s          reading init.xml\n|                 | |       | | |   6.2359e-05s          reading info.xml\n|                 | |       | | |  0.000179342s [ 14.0%] pre-initialization\n|                 | |       | | |   0.00043648s [ 34.0%] initialization\n|                 | |       | | |    1.313e-06s [  0.1%] steps\n|                 | |       | | |  0.000193462s [ 15.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000458587s [ 35.8%] creating output-file\n|                 | |       | | |            0s [  0.0%] event-handling\n|                 | |       | | |  1.62065e-05s [  1.3%] overhead\n|                 | |       | | | -5.40002e-06s [ -0.4%] simulation\n|                 | |       | | |    0.0012826s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   342 steps taken\n|                 | |       | | |   471 calls of functionODE\n|                 | |       | | |    71 evaluations of jacobian\n|                 | |       | | |    18 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 2.30225e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733570377843058,
+   "der(T)": -0.0004333925944607646,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.722134274216495,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 3.6451366369760763e-09,
+  "T_last_err": 5.744049680345142e-10
+ },
+ "solver:StepTimeSmooth:dassl:tol=1e-06:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 117,
+   "calls": 163,
+   "error_test_failures": 9
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000514449s          reading init.xml\n|                 | |       | | |   6.4383e-05s          reading info.xml\n|                 | |       | | |  0.000138994s [ 12.9%] pre-initialization\n|                 | |       | | |   0.00041516s [ 38.5%] initialization\n|                 | |       | | |    1.794e-06s [  0.2%] steps\n|                 | |       | | |  0.000118761s [ 11.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000437133s [ 40.5%] creating output-file\n|                 | |       | | |    3.304e-06s [  0.3%] event-handling\n|                 | |       | | |   1.7357e-05s [  1.6%] overhead\n|                 | |       | | |  -5.3069e-05s [ -4.9%] simulation\n|                 | |       | | |   0.00107943s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   117 steps taken\n|                 | |       | | |   163 calls of functionODE\n|                 | |       | | |    35 evaluations of jacobian\n|                 | |       | | |     9 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.1456e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733554029587927,
+   "der(T)": -0.0004333885073969817,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.722127519109141,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 5.368659652571495e-05,
+  "T_last_err": -1.6347680726003233e-05
+ },
+ "solver:StepTimeSmooth:dassl:tol=0.001:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 44,
+   "calls": 69,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000513397s          reading init.xml\n|                 | |       | | |    6.813e-05s          reading info.xml\n|                 | |       | | |  0.000145187s [ 13.2%] pre-initialization\n|                 | |       | | |  0.000527984s [ 47.9%] initialization\n|                 | |       | | |     6.62e-07s [  0.1%] steps\n|                 | |       | | |   9.2819e-05s [  8.4%] solver (excl. callbacks)\n|                 | |       | | |  0.000548426s [ 49.8%] creating output-file\n|                 | |       | | |    1.949e-06s [  0.2%] event-handling\n|                 | |       | | |   1.8726e-05s [  1.7%] overhead\n|                 | |       | | | -0.000234307s [-21.3%] simulation\n|                 | |       | | |   0.00110145s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    44 steps taken\n|                 | |       | | |    69 calls of functionODE\n|                 | |       | | |    17 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 6.212e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.731236062943129,
+   "der(T)": -0.0004328090157357823,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.698757027125835,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 0.03356005120700356,
+  "T_last_err": -0.0023343143255241117
+ },
+ "solver:StepTimeSmooth:dassl:tol=0.1:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 22,
+   "calls": 28,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000527764s          reading init.xml\n|                 | |       | | |    7.347e-05s          reading info.xml\n|                 | |       | | |  0.000187066s [ 13.9%] pre-initialization\n|                 | |       | | |  0.000595743s [ 44.4%] initialization\n|                 | |       | | |     7.42e-07s [  0.1%] steps\n|                 | |       | | |   9.8478e-05s [  7.3%] solver (excl. callbacks)\n|                 | |       | | |  0.000614456s [ 45.8%] creating output-file\n|                 | |       | | |     2.01e-06s [  0.1%] event-handling\n|                 | |       | | |   4.4239e-05s [  3.3%] overhead\n|                 | |       | | | -0.000201191s [-15.0%] simulation\n|                 | |       | | |   0.00134154s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    22 steps taken\n|                 | |       | | |    28 calls of functionODE\n|                 | |       | | |    14 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 6.09e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 2.422425829685039,
+   "der(T)": -0.0006056064574212597,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.735518041864912,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 1.053905240409744,
+  "T_last_err": 0.6888554524163859
+ },
+ "solver:StepTimeSmooth:euler:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 120,
+   "calls": 120,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000713027s          reading init.xml\n|                 | |       | | |   8.4491e-05s          reading info.xml\n|                 | |       | | |  0.000104169s [  9.7%] pre-initialization\n|                 | |       | | |   0.00058329s [ 54.1%] initialization\n|                 | |       | | |     6.12e-07s [  0.1%] steps\n|                 | |       | | |        7e-07s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |   0.00056837s [ 52.7%] creating output-file\n|                 | |       | | |    1.887e-06s [  0.2%] event-handling\n|                 | |       | | |   2.7456e-05s [  2.5%] overhead\n|                 | |       | | | -0.000208483s [-19.3%] simulation\n|                 | |       | | |     0.001078s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   120 steps taken\n|                 | |       | | |   120 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.737982373631924,
+   "der(T)": -0.000434495593407981,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.810842834236495,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 0.16307362944796555,
+  "T_last_err": 0.0044119963632709425
+ },
+ "solver:StepTimeSmooth:euler:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 83,
+   "calls": 83,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000439737s          reading init.xml\n|                 | |       | | |   5.9955e-05s          reading info.xml\n|                 | |       | | |   7.2969e-05s [  9.7%] pre-initialization\n|                 | |       | | |  0.000442882s [ 59.1%] initialization\n|                 | |       | | |     4.91e-07s [  0.1%] steps\n|                 | |       | | |     6.52e-07s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000437204s [ 58.3%] creating output-file\n|                 | |       | | |    1.456e-06s [  0.2%] event-handling\n|                 | |       | | |   1.4277e-05s [  1.9%] overhead\n|                 | |       | | | -0.000220025s [-29.3%] simulation\n|                 | |       | | |  0.000749906s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |    83 steps taken\n|                 | |       | | |    83 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 85,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.739678656324442,
+   "der(T)": -0.0004349196640811106,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.850517997467875,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 0.22634758175620906,
+  "T_last_err": 0.006108279055788923
+ },
+ "solver:StepTimeSmooth:rungekutta:tol=1e-10:n=120": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 416,
+   "calls": 2088,
+   "error_test_failures": 2
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000387146s          reading init.xml\n|                 | |       | | |   5.6888e-05s          reading info.xml\n|                 | |       | | |   8.7456e-05s [  8.0%] pre-initialization\n|                 | |       | | |  0.000417404s [ 38.1%] initialization\n|                 | |       | | |   3.1409e-05s [  2.9%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000412112s [ 37.7%] creating output-file\n|                 | |       | | |    1.259e-06s [  0.1%] event-handling\n|                 | |       | | |   1.5122e-05s [  1.4%] overhead\n|                 | |       | | |   0.00012957s [ 11.8%] simulation\n|                 | |       | | |   0.00109433s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   416 steps taken\n|                 | |       | | |  2088 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     2 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 122,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733570215114291,
+   "der(T)": -0.0004333925537785727,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.722134183572696,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 6.921366342282909e-07,
+  "T_last_err": -1.62154361937894e-07
+ },
+ "solver:StepTimeSmooth:rungekutta:tol=1e-10:n=83": {
+  "ok": true,
+  "check_text": "Check of StepTimeSmooth completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 416,
+   "calls": 2088,
+   "error_test_failures": 2
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000412855s          reading init.xml\n|                 | |       | | |   5.4985e-05s          reading info.xml\n|                 | |       | | |   8.4711e-05s [  7.7%] pre-initialization\n|                 | |       | | |  0.000429087s [ 39.2%] initialization\n|                 | |       | | |   3.1871e-05s [  2.9%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000425851s [ 38.9%] creating output-file\n|                 | |       | | |     2.65e-07s [  0.0%] event-handling\n|                 | |       | | |   1.6807e-05s [  1.5%] overhead\n|                 | |       | | |  0.000106942s [  9.8%] simulation\n|                 | |       | | |   0.00109553s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   416 steps taken\n|                 | |       | | |  2088 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     2 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 85,
+  "last_time": 12000.0,
+  "last_row": {
+   "time": 12000.0,
+   "T": 1.733570215114291,
+   "der(T)": -0.0004333925537785727,
+   "P": 0.0,
+   "x": 1.0
+  },
+  "max_row": {
+   "time": 12000.0,
+   "T": 7.726771359349864,
+   "der(T)": 0.0025,
+   "P": 500.0,
+   "x": 1.0
+  },
+  "max_err_all_rows": 6.892890480614255e-07,
+  "T_last_err": -1.62154361937894e-07
+ },
+ "solver:RampIf:dassl:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 497,
+   "calls": 568,
+   "error_test_failures": 3
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000461057s          reading init.xml\n|                 | |       | | |   5.4604e-05s          reading info.xml\n|                 | |       | | |  0.000134897s [  9.3%] pre-initialization\n|                 | |       | | |  0.000385213s [ 26.5%] initialization\n|                 | |       | | |     8.42e-07s [  0.1%] steps\n|                 | |       | | |   0.00025628s [ 17.6%] solver (excl. callbacks)\n|                 | |       | | |  0.000398775s [ 27.5%] creating output-file\n|                 | |       | | |   7.8339e-05s [  5.4%] event-handling\n|                 | |       | | |   1.6233e-05s [  1.1%] overhead\n|                 | |       | | |  0.000181534s [ 12.5%] simulation\n|                 | |       | | |   0.00145211s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   497 steps taken\n|                 | |       | | |   568 calls of functionODE\n|                 | |       | | |    68 evaluations of jacobian\n|                 | |       | | |     3 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.8362e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090931,
+   "der(T)": -6.029665655660211e-16,
+   "P": 204.5454545453449
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090933784,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 1.0431611130456986e-09,
+  "T_last_err": 2.1938006966593093e-13
+ },
+ "solver:RampIf:dassl:tol=1e-06:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 118,
+   "calls": 150,
+   "error_test_failures": 2
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000413076s          reading init.xml\n|                 | |       | | |   5.2329e-05s          reading info.xml\n|                 | |       | | |  0.000164774s [ 13.5%] pre-initialization\n|                 | |       | | |  0.000406503s [ 33.3%] initialization\n|                 | |       | | |     9.52e-07s [  0.1%] steps\n|                 | |       | | |  0.000144921s [ 11.9%] solver (excl. callbacks)\n|                 | |       | | |  0.000423503s [ 34.7%] creating output-file\n|                 | |       | | |   4.8382e-05s [  4.0%] event-handling\n|                 | |       | | |    1.904e-05s [  1.6%] overhead\n|                 | |       | | |   1.3118e-05s [  1.1%] simulation\n|                 | |       | | |   0.00122119s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   118 steps taken\n|                 | |       | | |   150 calls of functionODE\n|                 | |       | | |    42 evaluations of jacobian\n|                 | |       | | |     2 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.288e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909091493286,
+   "der(T)": -1.606535846576662e-12,
+   "P": 204.5454542533571
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909226786457,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 5.241407306399992e-06,
+  "T_last_err": 5.841949146656589e-10
+ },
+ "solver:RampIf:dassl:tol=0.001:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 47,
+   "calls": 62,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000401895s          reading init.xml\n|                 | |       | | |   5.3161e-05s          reading info.xml\n|                 | |       | | |  0.000135639s [ 12.1%] pre-initialization\n|                 | |       | | |  0.000451108s [ 40.2%] initialization\n|                 | |       | | |     9.02e-07s [  0.1%] steps\n|                 | |       | | |  0.000108157s [  9.6%] solver (excl. callbacks)\n|                 | |       | | |  0.000460965s [ 41.1%] creating output-file\n|                 | |       | | |    3.867e-05s [  3.4%] event-handling\n|                 | |       | | |   1.6039e-05s [  1.4%] overhead\n|                 | |       | | |  -8.9705e-05s [ -8.0%] simulation\n|                 | |       | | |   0.00112177s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    47 steps taken\n|                 | |       | | |    62 calls of functionODE\n|                 | |       | | |    27 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 8.376e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090908944707239,
+   "der(T)": 4.020550919392463e-10,
+   "P": 204.5455276463804
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090908944707239,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.003353741399469534,
+  "T_last_err": -1.4620185151414944e-07
+ },
+ "solver:RampIf:dassl:tol=0.1:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 34,
+   "calls": 44,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00039431s          reading init.xml\n|                 | |       | | |   5.3201e-05s          reading info.xml\n|                 | |       | | |   0.00012076s [ 11.6%] pre-initialization\n|                 | |       | | |  0.000353603s [ 33.9%] initialization\n|                 | |       | | |     9.02e-07s [  0.1%] steps\n|                 | |       | | |  0.000137902s [ 13.2%] solver (excl. callbacks)\n|                 | |       | | |   0.00037005s [ 35.5%] creating output-file\n|                 | |       | | |   4.2043e-05s [  4.0%] event-handling\n|                 | |       | | |    1.955e-05s [  1.9%] overhead\n|                 | |       | | |   -1.926e-06s [ -0.2%] simulation\n|                 | |       | | |   0.00104288s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    34 steps taken\n|                 | |       | | |    44 calls of functionODE\n|                 | |       | | |    30 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 8.608e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090927727226421,
+   "der(T)": -5.124987265787695e-08,
+   "P": 204.5361363867895
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.122922989977322,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.03966650971955321,
+  "T_last_err": 1.8636317330233965e-05
+ },
+ "solver:RampIf:euler:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 201,
+   "calls": 201,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000396594s          reading init.xml\n|                 | |       | | |   5.3702e-05s          reading info.xml\n|                 | |       | | |   7.1717e-05s [  8.5%] pre-initialization\n|                 | |       | | |  0.000411122s [ 48.9%] initialization\n|                 | |       | | |     4.61e-07s [  0.1%] steps\n|                 | |       | | |    1.292e-06s [  0.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000413045s [ 49.1%] creating output-file\n|                 | |       | | |   3.5731e-05s [  4.3%] event-handling\n|                 | |       | | |   2.0576e-05s [  2.4%] overhead\n|                 | |       | | | -0.000113525s [-13.5%] simulation\n|                 | |       | | |  0.000840419s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   201 steps taken\n|                 | |       | | |   201 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.050928615116090814,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampIf:euler:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 132,
+   "calls": 132,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00040471s          reading init.xml\n|                 | |       | | |   5.4083e-05s          reading info.xml\n|                 | |       | | |   6.9853e-05s [  8.8%] pre-initialization\n|                 | |       | | |  0.000411002s [ 52.0%] initialization\n|                 | |       | | |     4.71e-07s [  0.1%] steps\n|                 | |       | | |     8.99e-07s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000397244s [ 50.2%] creating output-file\n|                 | |       | | |   5.2454e-05s [  6.6%] event-handling\n|                 | |       | | |    1.923e-05s [  2.4%] overhead\n|                 | |       | | | -0.000160369s [-20.3%] simulation\n|                 | |       | | |  0.000790784s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   132 steps taken\n|                 | |       | | |   132 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 135,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.0786934554565053,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampIf:rungekutta:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 405,
+   "calls": 2029,
+   "error_test_failures": 1
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000405462s          reading init.xml\n|                 | |       | | |   5.8241e-05s          reading info.xml\n|                 | |       | | |  0.000113316s [  7.9%] pre-initialization\n|                 | |       | | |  0.000511473s [ 35.5%] initialization\n|                 | |       | | |    3.647e-05s [  2.5%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000486532s [ 33.8%] creating output-file\n|                 | |       | | |   1.0805e-05s [  0.7%] event-handling\n|                 | |       | | |   2.3232e-05s [  1.6%] overhead\n|                 | |       | | |  0.000259204s [ 18.0%] simulation\n|                 | |       | | |   0.00144103s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   405 steps taken\n|                 | |       | | |  2029 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     1 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 204,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090623459,
+   "der(T)": 7.854882255742268e-13,
+   "P": 204.5454546882706
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090896819,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.092113232128213e-09,
+  "T_last_err": -2.8563196252662237e-10
+ },
+ "solver:RampIf:rungekutta:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampIf completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 1,
+   "time_events": 0,
+   "steps": 405,
+   "calls": 2029,
+   "error_test_failures": 1
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000522504s          reading init.xml\n|                 | |       | | |   6.3981e-05s          reading info.xml\n|                 | |       | | |  0.000160806s [  9.9%] pre-initialization\n|                 | |       | | |  0.000603609s [ 37.1%] initialization\n|                 | |       | | |   4.2471e-05s [  2.6%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000567024s [ 34.8%] creating output-file\n|                 | |       | | |    5.291e-06s [  0.3%] event-handling\n|                 | |       | | |    2.424e-05s [  1.5%] overhead\n|                 | |       | | |  0.000225408s [ 13.8%] simulation\n|                 | |       | | |   0.00162885s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     1 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   405 steps taken\n|                 | |       | | |  2029 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     1 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 135,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090623459,
+   "der(T)": 7.854882255742268e-13,
+   "P": 204.5454546882706
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090896909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 3.084939415032295e-09,
+  "T_last_err": -2.8563196252662237e-10
+ },
+ "solver:RampNoEvent:dassl:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 374,
+   "calls": 485,
+   "error_test_failures": 16
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000377989s          reading init.xml\n|                 | |       | | |   5.0486e-05s          reading info.xml\n|                 | |       | | |  0.000125619s [ 10.3%] pre-initialization\n|                 | |       | | |  0.000372879s [ 30.6%] initialization\n|                 | |       | | |     6.41e-07s [  0.1%] steps\n|                 | |       | | |  0.000197439s [ 16.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000389025s [ 31.9%] creating output-file\n|                 | |       | | |    2.817e-06s [  0.2%] event-handling\n|                 | |       | | |   1.6677e-05s [  1.4%] overhead\n|                 | |       | | |  0.000114564s [  9.4%] simulation\n|                 | |       | | |   0.00121966s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   374 steps taken\n|                 | |       | | |   485 calls of functionODE\n|                 | |       | | |    68 evaluations of jacobian\n|                 | |       | | |    16 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.8618e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090909416,
+   "der(T)": -8.93720653039054e-16,
+   "P": 204.545454545292
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090929086,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 2.3405553051247807e-09,
+  "T_last_err": 3.2507330161024584e-13
+ },
+ "solver:RampNoEvent:dassl:tol=1e-06:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 115,
+   "calls": 155,
+   "error_test_failures": 7
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000353323s          reading init.xml\n|                 | |       | | |   4.8983e-05s          reading info.xml\n|                 | |       | | |  0.000122162s [ 13.3%] pre-initialization\n|                 | |       | | |  0.000350597s [ 38.1%] initialization\n|                 | |       | | |     5.51e-07s [  0.1%] steps\n|                 | |       | | |  0.000100749s [ 10.9%] solver (excl. callbacks)\n|                 | |       | | |  0.000367737s [ 40.0%] creating output-file\n|                 | |       | | |            0s [  0.0%] event-handling\n|                 | |       | | |   1.4702e-05s [  1.6%] overhead\n|                 | |       | | | -3.62964e-05s [ -3.9%] simulation\n|                 | |       | | |  0.000920421s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   115 steps taken\n|                 | |       | | |   155 calls of functionODE\n|                 | |       | | |    40 evaluations of jacobian\n|                 | |       | | |     7 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.06232e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909095561,
+   "der(T)": -1.279276773402671e-13,
+   "P": 204.545454522195
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090917911984,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 5.491273965763099e-06,
+  "T_last_err": 4.651923291021376e-11
+ },
+ "solver:RampNoEvent:dassl:tol=0.001:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 40,
+   "calls": 66,
+   "error_test_failures": 3
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000516513s          reading init.xml\n|                 | |       | | |    8.946e-05s          reading info.xml\n|                 | |       | | |  0.000161227s [ 14.9%] pre-initialization\n|                 | |       | | |  0.000453322s [ 41.8%] initialization\n|                 | |       | | |     6.61e-07s [  0.1%] steps\n|                 | |       | | |   9.0466e-05s [  8.3%] solver (excl. callbacks)\n|                 | |       | | |  0.000465036s [ 42.9%] creating output-file\n|                 | |       | | |    4.525e-06s [  0.4%] event-handling\n|                 | |       | | |   1.8107e-05s [  1.7%] overhead\n|                 | |       | | |  -0.00010832s [-10.0%] simulation\n|                 | |       | | |   0.00108502s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    40 steps taken\n|                 | |       | | |    66 calls of functionODE\n|                 | |       | | |    20 evaluations of jacobian\n|                 | |       | | |     3 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 6.853e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909193770893,
+   "der(T)": -2.828699545887048e-10,
+   "P": 204.5454031145537
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.091281789013252,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.0030452766885118443,
+  "T_last_err": 1.0286180174290394e-07
+ },
+ "solver:RampNoEvent:dassl:tol=0.1:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 22,
+   "calls": 38,
+   "error_test_failures": 1
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000366297s          reading init.xml\n|                 | |       | | |   5.3893e-05s          reading info.xml\n|                 | |       | | |  0.000144254s [ 14.7%] pre-initialization\n|                 | |       | | |  0.000432604s [ 44.1%] initialization\n|                 | |       | | |     5.81e-07s [  0.1%] steps\n|                 | |       | | |   7.3787e-05s [  7.5%] solver (excl. callbacks)\n|                 | |       | | |  0.000450801s [ 45.9%] creating output-file\n|                 | |       | | |     6.35e-07s [  0.1%] event-handling\n|                 | |       | | |   1.5825e-05s [  1.6%] overhead\n|                 | |       | | |  -0.00013695s [-14.0%] simulation\n|                 | |       | | |  0.000981537s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    22 steps taken\n|                 | |       | | |    38 calls of functionODE\n|                 | |       | | |    21 evaluations of jacobian\n|                 | |       | | |     1 error test failures\n|                 | |       | | |     1 convergence test failures\n|                 | |       | | | 6.371e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090914132642676,
+   "der(T)": -1.386476735930842e-08,
+   "P": 204.5429336786619
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.107352625867197,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.053726391095489046,
+  "T_last_err": 5.041733585287034e-06
+ },
+ "solver:RampNoEvent:euler:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 200,
+   "calls": 200,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000459745s          reading init.xml\n|                 | |       | | |    6.303e-05s          reading info.xml\n|                 | |       | | |   7.9071e-05s [  9.8%] pre-initialization\n|                 | |       | | |  0.000427263s [ 53.1%] initialization\n|                 | |       | | |     4.91e-07s [  0.1%] steps\n|                 | |       | | |    1.261e-06s [  0.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000415217s [ 51.6%] creating output-file\n|                 | |       | | |    1.963e-06s [  0.2%] event-handling\n|                 | |       | | |   1.8953e-05s [  2.4%] overhead\n|                 | |       | | | -0.000139327s [-17.3%] simulation\n|                 | |       | | |  0.000804892s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   200 steps taken\n|                 | |       | | |   200 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.05097273249881917,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampNoEvent:euler:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 131,
+   "calls": 131,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000413697s          reading init.xml\n|                 | |       | | |   5.3542e-05s          reading info.xml\n|                 | |       | | |   6.9763e-05s [  8.8%] pre-initialization\n|                 | |       | | |  0.000457831s [ 57.8%] initialization\n|                 | |       | | |     5.21e-07s [  0.1%] steps\n|                 | |       | | |    1.041e-06s [  0.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000443192s [ 56.0%] creating output-file\n|                 | |       | | |    2.718e-06s [  0.3%] event-handling\n|                 | |       | | |   1.9142e-05s [  2.4%] overhead\n|                 | |       | | | -0.000202572s [-25.6%] simulation\n|                 | |       | | |  0.000791636s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   131 steps taken\n|                 | |       | | |   131 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 133,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.07905675631990539,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampNoEvent:rungekutta:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 430,
+   "calls": 2166,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000377107s          reading init.xml\n|                 | |       | | |   5.0737e-05s          reading info.xml\n|                 | |       | | |   8.8298e-05s [  7.4%] pre-initialization\n|                 | |       | | |   0.00044198s [ 36.8%] initialization\n|                 | |       | | |   3.0518e-05s [  2.5%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000430894s [ 35.9%] creating output-file\n|                 | |       | | |     1.03e-07s [  0.0%] event-handling\n|                 | |       | | |   1.9865e-05s [  1.7%] overhead\n|                 | |       | | |  0.000189117s [ 15.7%] simulation\n|                 | |       | | |   0.00120078s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   430 steps taken\n|                 | |       | | |  2166 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090799418,
+   "der(T)": 3.01601517094241e-13,
+   "P": 204.5454546002912
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909089755,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 1.0676867265857481e-06,
+  "T_last_err": -1.0967315944299116e-10
+ },
+ "solver:RampNoEvent:rungekutta:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampNoEvent completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 430,
+   "calls": 2166,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000371767s          reading init.xml\n|                 | |       | | |   4.8392e-05s          reading info.xml\n|                 | |       | | |     8.95e-05s [  8.0%] pre-initialization\n|                 | |       | | |  0.000403548s [ 36.2%] initialization\n|                 | |       | | |   3.2913e-05s [  3.0%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000390073s [ 35.0%] creating output-file\n|                 | |       | | |      6.8e-08s [  0.0%] event-handling\n|                 | |       | | |   1.7054e-05s [  1.5%] overhead\n|                 | |       | | |  0.000181975s [ 16.3%] simulation\n|                 | |       | | |   0.00111513s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   430 steps taken\n|                 | |       | | |  2166 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 133,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090799418,
+   "der(T)": 3.01601517094241e-13,
+   "P": 204.5454546002912
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090897529,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 9.776225913249448e-07,
+  "T_last_err": -1.0967315944299116e-10
+ },
+ "solver:RampSmooth0:dassl:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 374,
+   "calls": 485,
+   "error_test_failures": 16
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000375253s          reading init.xml\n|                 | |       | | |   5.0426e-05s          reading info.xml\n|                 | |       | | |  0.000126711s [ 11.4%] pre-initialization\n|                 | |       | | |  0.000367199s [ 32.9%] initialization\n|                 | |       | | |     5.31e-07s [  0.0%] steps\n|                 | |       | | |  0.000167556s [ 15.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000385019s [ 34.5%] creating output-file\n|                 | |       | | |            0s [  0.0%] event-handling\n|                 | |       | | |  1.50475e-05s [  1.3%] overhead\n|                 | |       | | |  5.25975e-05s [  4.7%] simulation\n|                 | |       | | |   0.00111468s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   374 steps taken\n|                 | |       | | |   485 calls of functionODE\n|                 | |       | | |    68 evaluations of jacobian\n|                 | |       | | |    16 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.75439e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090909416,
+   "der(T)": -8.93720653039054e-16,
+   "P": 204.545454545292
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090929086,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 2.3405553051247807e-09,
+  "T_last_err": 3.2507330161024584e-13
+ },
+ "solver:RampSmooth0:dassl:tol=1e-06:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 115,
+   "calls": 155,
+   "error_test_failures": 7
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000406604s          reading init.xml\n|                 | |       | | |   5.3622e-05s          reading info.xml\n|                 | |       | | |  0.000133954s [ 13.8%] pre-initialization\n|                 | |       | | |  0.000384631s [ 39.6%] initialization\n|                 | |       | | |     5.71e-07s [  0.1%] steps\n|                 | |       | | |   9.7845e-05s [ 10.1%] solver (excl. callbacks)\n|                 | |       | | |  0.000402615s [ 41.5%] creating output-file\n|                 | |       | | |     3.65e-07s [  0.0%] event-handling\n|                 | |       | | |   1.5261e-05s [  1.6%] overhead\n|                 | |       | | |  -6.4525e-05s [ -6.6%] simulation\n|                 | |       | | |  0.000970717s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |   115 steps taken\n|                 | |       | | |   155 calls of functionODE\n|                 | |       | | |    40 evaluations of jacobian\n|                 | |       | | |     7 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 1.1052e-05s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909095561,
+   "der(T)": -1.279276773402671e-13,
+   "P": 204.545454522195
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090917911984,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 5.491273965763099e-06,
+  "T_last_err": 4.651923291021376e-11
+ },
+ "solver:RampSmooth0:dassl:tol=0.001:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 40,
+   "calls": 66,
+   "error_test_failures": 3
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00039386s          reading init.xml\n|                 | |       | | |   5.3311e-05s          reading info.xml\n|                 | |       | | |  0.000140528s [ 13.8%] pre-initialization\n|                 | |       | | |  0.000445578s [ 43.8%] initialization\n|                 | |       | | |     6.11e-07s [  0.1%] steps\n|                 | |       | | |   8.6397e-05s [  8.5%] solver (excl. callbacks)\n|                 | |       | | |  0.000459951s [ 45.2%] creating output-file\n|                 | |       | | |     2.27e-07s [  0.0%] event-handling\n|                 | |       | | |   1.5722e-05s [  1.5%] overhead\n|                 | |       | | | -0.000131207s [-12.9%] simulation\n|                 | |       | | |   0.00101781s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    40 steps taken\n|                 | |       | | |    66 calls of functionODE\n|                 | |       | | |    20 evaluations of jacobian\n|                 | |       | | |     3 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 6.49e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909193770893,
+   "der(T)": -2.828699545887048e-10,
+   "P": 204.5454031145537
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.091281789013252,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.0030452766885118443,
+  "T_last_err": 1.0286180174290394e-07
+ },
+ "solver:RampSmooth0:dassl:tol=0.1:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 22,
+   "calls": 38,
+   "error_test_failures": 1
+  },
+  "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000396444s          reading init.xml\n|                 | |       | | |   5.6377e-05s          reading info.xml\n|                 | |       | | |  0.000138554s [ 14.7%] pre-initialization\n|                 | |       | | |   0.00038342s [ 40.5%] initialization\n|                 | |       | | |     5.71e-07s [  0.1%] steps\n|                 | |       | | |   7.1861e-05s [  7.6%] solver (excl. callbacks)\n|                 | |       | | |   0.00040645s [ 43.0%] creating output-file\n|                 | |       | | |     3.01e-07s [  0.0%] event-handling\n|                 | |       | | |   1.6094e-05s [  1.7%] overhead\n|                 | |       | | |  -7.1511e-05s [ -7.6%] simulation\n|                 | |       | | |   0.00094574s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: dassl\n|                 | |       | | |    22 steps taken\n|                 | |       | | |    38 calls of functionODE\n|                 | |       | | |    21 evaluations of jacobian\n|                 | |       | | |     1 error test failures\n|                 | |       | | |     1 convergence test failures\n|                 | |       | | | 6.444e-06s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090914132642676,
+   "der(T)": -1.386476735930842e-08,
+   "P": 204.5429336786619
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.107352625867197,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.053726391095489046,
+  "T_last_err": 5.041733585287034e-06
+ },
+ "solver:RampSmooth0:euler:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 200,
+   "calls": 200,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00056219s          reading init.xml\n|                 | |       | | |   6.3371e-05s          reading info.xml\n|                 | |       | | |   8.5072e-05s [  7.8%] pre-initialization\n|                 | |       | | |  0.000604891s [ 55.3%] initialization\n|                 | |       | | |     5.81e-07s [  0.1%] steps\n|                 | |       | | |    2.502e-06s [  0.2%] solver (excl. callbacks)\n|                 | |       | | |  0.000504149s [ 46.1%] creating output-file\n|                 | |       | | |     1.91e-06s [  0.2%] event-handling\n|                 | |       | | |   5.9104e-05s [  5.4%] overhead\n|                 | |       | | | -0.000164598s [-15.1%] simulation\n|                 | |       | | |   0.00109361s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   200 steps taken\n|                 | |       | | |   200 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.05097273249881917,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampSmooth0:euler:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 131,
+   "calls": 131,
+   "error_test_failures": 0
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000550066s          reading init.xml\n|                 | |       | | |   7.5493e-05s          reading info.xml\n|                 | |       | | |  0.000118366s [ 12.2%] pre-initialization\n|                 | |       | | |  0.000524057s [ 53.9%] initialization\n|                 | |       | | |     5.91e-07s [  0.1%] steps\n|                 | |       | | |      1.4e-07s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000478449s [ 49.2%] creating output-file\n|                 | |       | | |    2.217e-06s [  0.2%] event-handling\n|                 | |       | | |    2.651e-05s [  2.7%] overhead\n|                 | |       | | | -0.000178191s [-18.3%] simulation\n|                 | |       | | |  0.000972139s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   131 steps taken\n|                 | |       | | |   131 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 133,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 2.557953848736361e-18,
+   "P": 204.545454545455
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909090909,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 0.07905675631990539,
+  "T_last_err": -8.881784197001252e-16
+ },
+ "solver:RampSmooth0:rungekutta:tol=1e-10:n=200": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 430,
+   "calls": 2166,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000396585s          reading init.xml\n|                 | |       | | |   6.7679e-05s          reading info.xml\n|                 | |       | | |  0.000149114s [ 12.0%] pre-initialization\n|                 | |       | | |   0.00046757s [ 37.5%] initialization\n|                 | |       | | |   3.3794e-05s [  2.7%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000452508s [ 36.3%] creating output-file\n|                 | |       | | |  8.47033e-22s [  0.0%] event-handling\n|                 | |       | | |   1.8598e-05s [  1.5%] overhead\n|                 | |       | | |  0.000125746s [ 10.1%] simulation\n|                 | |       | | |   0.00124776s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   430 steps taken\n|                 | |       | | |  2166 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 202,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090799418,
+   "der(T)": 3.01601517094241e-13,
+   "P": 204.5454546002912
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.09090909089755,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 1.0676867265857481e-06,
+  "T_last_err": -1.0967315944299116e-10
+ },
+ "solver:RampSmooth0:rungekutta:tol=1e-10:n=131": {
+  "ok": true,
+  "check_text": "Check of RampSmooth0 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+  "diag": "",
+  "stages": {
+   "load": "",
+   "wrap": "",
+   "check": "",
+   "sim": ""
+  },
+  "has_result": true,
+  "stats": {
+   "state_events": 0,
+   "time_events": 0,
+   "steps": 430,
+   "calls": 2166,
+   "error_test_failures": 4
+  },
+  "sim_messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | gbode (single-rate integration): rungekutta\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000401424s          reading init.xml\n|                 | |       | | |   4.9584e-05s          reading info.xml\n|                 | |       | | |  0.000107564s [  8.8%] pre-initialization\n|                 | |       | | |  0.000481756s [ 39.2%] initialization\n|                 | |       | | |   2.9636e-05s [  2.4%] steps\n|                 | |       | | |            0s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |   0.00043585s [ 35.5%] creating output-file\n|                 | |       | | |     9.69e-07s [  0.1%] event-handling\n|                 | |       | | |   1.6798e-05s [  1.4%] overhead\n|                 | |       | | |  0.000155383s [ 12.7%] simulation\n|                 | |       | | |   0.00122796s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: gbode\n|                 | |       | | |   430 steps taken\n|                 | |       | | |  2166 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     4 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "rows": 133,
+  "last_time": 20000.0,
+  "last_row": {
+   "time": 20000.0,
+   "T": 4.090909090799418,
+   "der(T)": 3.01601517094241e-13,
+   "P": 204.5454546002912
+  },
+  "max_row": {
+   "time": 20000.0,
+   "T": 4.090909090897529,
+   "der(T)": 0.0025,
+   "P": 500.0
+  },
+  "max_err_all_rows": 9.776225913249448e-07,
+  "T_last_err": -1.0967315944299116e-10
+ },
+ "noband:build": {
+  "stdout_tail": "true\n\"\"\n{\"<REPO>/data/cache/s265-tmp/noband_y0atkd8g/nb\", \"nb_init.xml\"}\n\"\"\n",
+  "exe": true
+ },
+ "noband:stop=1": {
+  "returncode": -25,
+  "killed_at_limit": false,
+  "seconds": 1.0,
+  "log_bytes": 785,
+  "stats": {
+   "state_events": 100,
+   "time_events": null,
+   "steps": null,
+   "calls": null,
+   "error_test_failures": null
+  },
+  "log_tail": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n"
+ },
+ "noband:stop=10": {
+  "returncode": -25,
+  "killed_at_limit": false,
+  "seconds": 1.0,
+  "log_bytes": 785,
+  "stats": {
+   "state_events": 100,
+   "time_events": null,
+   "steps": null,
+   "calls": null,
+   "error_test_failures": null
+  },
+  "log_tail": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n"
+ },
+ "noband:stop=100": {
+  "returncode": -25,
+  "killed_at_limit": false,
+  "seconds": 1.0,
+  "log_bytes": 785,
+  "stats": {
+   "state_events": 100,
+   "time_events": null,
+   "steps": null,
+   "calls": null,
+   "error_test_failures": null
+  },
+  "log_tail": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n"
+ },
+ "noband:stop=1000": {
+  "returncode": -25,
+  "killed_at_limit": false,
+  "seconds": 1.1,
+  "log_bytes": 785,
+  "stats": {
+   "state_events": 100,
+   "time_events": null,
+   "steps": null,
+   "calls": null,
+   "error_test_failures": null
+  },
+  "log_tail": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n"
+ },
+ "noband:stop=3000": {
+  "returncode": -25,
+  "killed_at_limit": false,
+  "seconds": 1.0,
+  "log_bytes": 785,
+  "stats": {
+   "state_events": 100,
+   "time_events": null,
+   "steps": null,
+   "calls": null,
+   "error_test_failures": null
+  },
+  "log_tail": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n"
+ },
+ "noband:events_1s": {
+  "returncode": -25,
+  "seconds": 0.4,
+  "log_bytes": 4246453,
+  "event_lines": 39720,
+  "log_head": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: numberOfIntervals\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_EVENTS        | info    | status of relations at time=0\n|                 | |       | | [1] (pre:  true)  true = T < Ts\nLOG_EVENTS        | info    | status of zero crossings at time=0\n|                 | |       | | [1] (pre: false)  true = T < Ts\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |    "
+ }
+}

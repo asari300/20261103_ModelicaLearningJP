@@ -1,0 +1,132 @@
+quantity,value
+ThermoWhen switchings,7
+ThermoWhen switch-ons,3
+ThermoWhen period,5011.051874
+ThermoWhen duty,0.4467052443
+ThermoWhen on-time at 20000 (exact),10380.55238
+ThermoWhen onTime last (omc),10380.55239
+ThermoWhen rows,232
+ThermoWhen max |T omc - exact| over all rows,2.140411626e-08
+ThermoWhen max |onTime omc - exact| over all rows,6.777485396e-06
+ThermoWhen state events (omc),15
+ThermoWhen expected events 2n+1,15
+ThermoWhen steps (omc),661
+ThermoWhen switchings x width,21
+"ThermoWhen(Tlow=4,Thigh=5) switchings",22
+"ThermoWhen(Tlow=4,Thigh=5) switch-ons",11
+"ThermoWhen(Tlow=4,Thigh=5) period",1621.860432
+"ThermoWhen(Tlow=4,Thigh=5) duty",0.4496602868
+"ThermoWhen(Tlow=4,Thigh=5) on-time at 20000 (exact)",10181.68374
+"ThermoWhen(Tlow=4,Thigh=5) onTime last (omc)",10181.68375
+"ThermoWhen(Tlow=4,Thigh=5) rows",292
+"ThermoWhen(Tlow=4,Thigh=5) max |T omc - exact| over all rows",3.213768451e-08
+"ThermoWhen(Tlow=4,Thigh=5) max |onTime omc - exact| over all rows",1.277488263e-05
+"ThermoWhen(Tlow=4,Thigh=5) state events (omc)",45
+"ThermoWhen(Tlow=4,Thigh=5) expected events 2n+1",45
+"ThermoWhen(Tlow=4,Thigh=5) steps (omc)",1370
+"ThermoWhen(Tlow=4,Thigh=5) switchings x width",22
+"ThermoWhen(Tlow=4.4,Thigh=4.6) switchings",109
+"ThermoWhen(Tlow=4.4,Thigh=4.6) switch-ons",54
+"ThermoWhen(Tlow=4.4,Thigh=4.6) period",323.277627
+"ThermoWhen(Tlow=4.4,Thigh=4.6) duty",0.4499865272
+"ThermoWhen(Tlow=4.4,Thigh=4.6) on-time at 20000 (exact)",10320.1557
+"ThermoWhen(Tlow=4.4,Thigh=4.6) onTime last (omc)",10320.15569
+"ThermoWhen(Tlow=4.4,Thigh=4.6) rows",640
+"ThermoWhen(Tlow=4.4,Thigh=4.6) max |T omc - exact| over all rows",2.301927982e-08
+"ThermoWhen(Tlow=4.4,Thigh=4.6) max |onTime omc - exact| over all rows",1.307935599e-05
+"ThermoWhen(Tlow=4.4,Thigh=4.6) state events (omc)",219
+"ThermoWhen(Tlow=4.4,Thigh=4.6) expected events 2n+1",219
+"ThermoWhen(Tlow=4.4,Thigh=4.6) steps (omc)",4806
+"ThermoWhen(Tlow=4.4,Thigh=4.6) switchings x width",21.8
+"ThermoWhen(Tlow=4.45,Thigh=4.55) switchings",218
+"ThermoWhen(Tlow=4.45,Thigh=4.55) switch-ons",109
+"ThermoWhen(Tlow=4.45,Thigh=4.55) period",161.6218235
+"ThermoWhen(Tlow=4.45,Thigh=4.55) duty",0.4499966327
+"ThermoWhen(Tlow=4.45,Thigh=4.55) on-time at 20000 (exact)",10310.71236
+"ThermoWhen(Tlow=4.45,Thigh=4.55) onTime last (omc)",10310.71234
+"ThermoWhen(Tlow=4.45,Thigh=4.55) rows",1076
+"ThermoWhen(Tlow=4.45,Thigh=4.55) max |T omc - exact| over all rows",2.203588867e-08
+"ThermoWhen(Tlow=4.45,Thigh=4.55) max |onTime omc - exact| over all rows",3.302729783e-05
+"ThermoWhen(Tlow=4.45,Thigh=4.55) state events (omc)",437
+"ThermoWhen(Tlow=4.45,Thigh=4.55) expected events 2n+1",437
+"ThermoWhen(Tlow=4.45,Thigh=4.55) steps (omc)",8548
+"ThermoWhen(Tlow=4.45,Thigh=4.55) switchings x width",21.8
+band 3-6 switch 1 time,3665.162927
+band 3-6 switch 2 time,6437.75165
+band 3-6 switch 3 time,8676.214801
+band 3-6 switch 4 time,11448.80352
+band 3-6 switch 5 time,13687.26668
+band 3-6 switch 6 time,16459.8554
+band 3-6 switch 7 time,18698.31855
+first rise 4000 ln 2.5,3665.162927
+fall 6 -> 3,2772.588722
+rise 3 -> 6,2238.463152
+duty of band width 3 around 4.5,0.4467052443
+duty of band width 1 around 4.5,0.4496602868
+duty of band width 0.2 around 4.5,0.4499865272
+duty of band width 0.1 around 4.5,0.4499966327
+duty of band width 0.01 around 4.5,0.4499999663
+duty of band width 0.0001 around 4.5,0.45
+duty limit 4.5/10,0.45
+ratios: switchings 0.1 vs 3 band,31.14285714
+ratios: steps 0.1 vs 3 band,12.93192133
+ThermoWhen vs ThermoIfPre: max |T difference| over all rows,0
+ThermoWhen vs ThermoIfPre: max |onTime difference| over all rows,0
+ThermoWhen vs ThermoIfPre: same stats,True
+ThermoStartOn vs ThermoWhen: max |T difference| over all rows,0
+ThermoReinit total heat Q x onTime,5190276.191
+ThermoReinit resets,2
+ThermoReinit E last (exact),1190276.191
+ThermoReinit E last (omc),1190276.193
+"ThermoReinit E max (omc, all rows)",2000000
+ThermoReinit nReset last (omc),2
+ThermoReinit stats,"{""state_events"": 17, ""time_events"": 0, ""steps"": 838, ""calls"": 968, ""error_test_failures"": 0}"
+ThermoCount nOn last / nSwitch last (omc),3 / 7
+RampIf max |T omc - exact| over all rows,1.043161113e-09
+RampIf T last (omc),4.090909091
+RampIf stats,"{""state_events"": 1, ""time_events"": 0, ""steps"": 497, ""calls"": 568, ""error_test_failures"": 3}"
+RampMinMax max |T omc - exact| over all rows,2.340555305e-09
+RampMinMax T last (omc),4.090909091
+RampMinMax stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 374, ""calls"": 485, ""error_test_failures"": 16}"
+RampNoEvent max |T omc - exact| over all rows,2.340555305e-09
+RampNoEvent T last (omc),4.090909091
+RampNoEvent stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 374, ""calls"": 485, ""error_test_failures"": 16}"
+RampSmooth0 max |T omc - exact| over all rows,2.340555305e-09
+RampSmooth0 T last (omc),4.090909091
+RampSmooth0 stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 374, ""calls"": 485, ""error_test_failures"": 16}"
+RampSmoothStep max |T omc - RK4(0.25 s)| over all rows,2.640640151e-09
+RampSmoothStep T last (omc),4.062809735
+RampSmoothStep equilibrium (Newton),4.062809735
+ramp equilibrium,4.090909091
+RampSmoothStep stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 378, ""calls"": 473, ""error_test_failures"": 11}"
+StepTimeIf max |T omc - exact| over all rows,3.240266722e-09
+StepTimeIf T last (omc),1.733430919
+StepTimeIf stats,"{""state_events"": 0, ""time_events"": 1, ""steps"": 316, ""calls"": 401, ""error_test_failures"": 4}"
+StepTimeNoEvent max |T omc - exact| over all rows,4.245109153e-09
+StepTimeNoEvent T last (omc),1.733430919
+StepTimeNoEvent stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 318, ""calls"": 448, ""error_test_failures"": 21}"
+StepTimeSmooth max |T omc - Duhamel| over all rows,3.645136637e-09
+StepTimeSmooth T last (omc),1.733570378
+StepTimeSmooth stats,"{""state_events"": 0, ""time_events"": 0, ""steps"": 342, ""calls"": 471, ""error_test_failures"": 18}"
+"smooth minus sharp at 12000 s, h = 25",8.716034041e-06
+"   omc T last, StepTimeSmooth(h=25)",1.733439631
+"   omc T last - sharp (exact), StepTimeSmooth(h=25)",8.712823828e-06
+"smooth minus sharp at 12000 s, h = 50",3.486428208e-05
+ratio h = 50 / h = 25,4.000016741
+"   omc T last, StepTimeSmooth(h=50)",1.733465782
+"   omc T last - sharp (exact), StepTimeSmooth(h=50)",3.486458878e-05
+"smooth minus sharp at 12000 s, h = 100",0.000139459463
+ratio h = 100 / h = 50,4.000066965
+"   omc T last, StepTimeSmooth",1.733570378
+"   omc T last - sharp (exact), StepTimeSmooth",0.0001394600374
+"smooth minus sharp at 12000 s, h = 200",0.0005578752085
+ratio h = 200 / h = 100,4.000267867
+"   omc T last, StepTimeSmooth(h=200)",1.733988793
+"   omc T last - sharp (exact), StepTimeSmooth(h=200)",0.0005578748114
+"smooth minus sharp at 12000 s, h = 400",0.002232098643
+ratio h = 400 / h = 200,4.001071581
+"   omc T last, StepTimeSmooth(h=400)",1.735663019
+"   omc T last - sharp (exact), StepTimeSmooth(h=400)",0.002232100816
+exercise L2-7-1: lower end of the band (3) reached at,1426.699776
+exercise L2-7-1: equilibrium,4.166666667
+exercise L2-7-1: offset from 4,0.1666666667
