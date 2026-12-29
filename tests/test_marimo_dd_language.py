@@ -25,7 +25,7 @@ import _dd_language as dd  # noqa: E402
 A, O = dd.A, dd.O
 NOTEBOOKS = sorted((ROOT / 'src/marimo').glob('dd_language_*.py'))
 PAGES = ROOT / 'book/deep-dive/language'
-PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md',)}
+PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md')}
 PATH_REF = re.compile(r'(?:\.\./\.\./)?((?:book|data|src|doc)/[A-Za-z0-9_./-]+\.(?:md|svg|csv|py|json))')
 EXTERNAL = re.compile(r'(?:<(?:script|link|iframe|img)\b[^>]*\b(?:src|href)\s*=\s*["\']?(?:https?:)?//|@import|fonts\.(?:googleapis|gstatic)\.com|https?://)', re.I)
 

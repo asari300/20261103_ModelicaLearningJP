@@ -17,7 +17,7 @@ def _(mo):
     mo.md("""
     # 配列と for 方程式: 壁を N 個のセルに分け、式の数を数える
 
-    ページ: [L1-1 配列と for 方程式](../../book/deep-dive/language/l1-1-arrays-for.md)。確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)。
+    ページ: [L1-1 配列と for 方程式](../../book/deep-dive/language/l1-1-arrays-for.md)・[L1-2 record・enumeration・型の別名](../../book/deep-dive/language/l1-2-record-enum.md)・[L2-1 配列の規則と条件付き宣言](../../book/deep-dive/language/l2-1-array-rules.md)。確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)。
 
     - 動かすもの: セルの数 N と時刻（断面の図）、壊したモデルの選択（診断の文）、omc のボタン（モデルを実際に動かす）。
     - 見るもの: checkModel が数える式と変数の数、連続の解析解との最大誤差と、N を 2 倍にしたときの次数、壊したモデルの診断。
@@ -192,6 +192,7 @@ def _(dd, mo):
         "## `.mo` の実行: 壁・配列の演算・壊したモデルを omc で動かす",
         "",
         "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、版で結果が変わるかもしれない範囲の添字の 2 つ、壊したモデル 4 つと、WallDirect の N = 1）。",
+        "L1-2 の LayerTable・LayerFlat・NodeRecord・EnumProbe と壊したモデル 3 つ、版で結果が変わるかもしれない TypeMinViolated、L2-1 の WallSlice・WallIfN・CondLoad・SliceProbe・SizeInferred と壊したモデル 4 つ、版で変わるかもしれない SliceEnd と `-override` の 2 つも動かす。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
@@ -215,7 +216,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.arrays_live_all()
+    _checks = dd.arrays_live_all() + dd.arrays_l12_live_all() + dd.arrays_l12_version_dependent() + dd.arrays_l21_live_all() + dd.arrays_l21_version_dependent()
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -229,11 +230,166 @@ def _(dd, mo, run_omc):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _rows = dd.read_rows("arrays", "l12_layers.csv")
+    _lines = ["| 層 | 時定数 τ（s） | 厳密解との最大誤差（K） |", "| --- | --- | --- |"]
+    for _r in _rows:
+        _lines.append(f"| {_r['material']} | {float(_r['tau_s']):.1f} | {float(_r['max_error_vs_exact']):.1e} |")
+    _c = {(r["model"]): r for r in dd.read_rows("arrays", "l12_counts.csv")}
+    mo.md("\n".join([
+        "## L1-2: record と列挙型で 3 つの層を書く",
+        "",
+        "`Layer` の record を `lib[Material]` の表に並べ、`for m in Material loop` で層ごとの式を 1 本書く。record も列挙型も、式と変数の数を増やさない。",
+        "",
+        f"checkModel の数（手元の omc）: LayerTable は式 {_c['LayerTable']['equations']}・変数 {_c['LayerTable']['variables']}、record を使わない LayerFlat も式 {_c['LayerFlat']['equations']}・変数 {_c['LayerFlat']['variables']}。"
+        f"record の変数 `Node a`（2 要素）と record 方程式を持つ NodeRecord は式 {_c['NodeRecord']['equations']}・変数 {_c['NodeRecord']['variables']}。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    material = mo.ui.dropdown(options={m: m for m in dd.A.LAYERS}, value="Wood", label="層の材料")
+    hours = mo.ui.slider(1, 10, step=1, value=10, label="時間（h）", show_value=True, full_width=True)
+    mo.vstack([mo.md("## 対話 3: 層の温度（厳密解）\n\n外の温度が 0 から 1 K へ変わったあとの、集中定数の層の温度 `1 - exp(-t/τ)`。"), material, hours])
+    return hours, material
+
+
+@app.cell(hide_code=True)
+def _(dd, hours, material, mo):
+    _m, _t = material.value, hours.value * 3600.0
+    _k, _rho, _c, _d = dd.A.LAYERS[_m]
+    mo.md("\n".join([
+        "| 量 | 値 |",
+        "| --- | --- |",
+        f"| k・ρ・c・d | {_k}・{_rho:.0f}・{_c:.0f}・{_d} |",
+        f"| 時定数 τ = ρ c d² / k | {dd.A.layer_tau(_m):.1f} s |",
+        f"| {hours.value} 時間後の温度 | {dd.A.layer_exact(_m, _t):.4f} K |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _d = dd.read_json("arrays", "l12_diag.json")
+    _lines = ["| モデル | 式 | 変数 | 結果 | 診断の最初の文（omc 1.28.0-dev.beta.2） |", "| --- | --- | --- | --- | --- |"]
+    for _m, _x in _d.items():
+        _first = _x["diag"].splitlines()[0].replace("|", "/")[:100] if _x["diag"] else "（診断なし）"
+        _lines.append(f"| {_m} | {_x['equations'] if _x['equations'] is not None else '-'} | {_x['variables'] if _x['variables'] is not None else '-'} | {'出た' if _x['produced_result'] else '出ない'} | {_first} |")
+    mo.md("\n".join([
+        "## L1-2: 壊した例と、壊れない例",
+        "",
+        "record 変数の式の不足、列挙型を整数で読む・比べる誤りは、結果が出ない。`TypeMinViolated` は `min` に反する値でも、この版は検査も実行も通す。1.27.2 の文面は main に入ったあとの CI のログ（`LANG-DIAG|` の行）から取る。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.arrays_l12_record_checks()
+    _n, _bad = dd.require(_checks)
+    mo.md("\n".join([
+        "## L1-2: ページの数字との照合",
+        "",
+        "記録（`data/language-arrays/` の `l12_*`）が、厳密に決まる量（層の数と同じ式の数、指数の厳密解、record の関数の値、列挙型の `Integer()`）と合っているかを見る。",
+        "",
+        f"比べた量 {_n} 件のうち、合わなかったのは {_bad} 件。",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _c = {(r["model"], r["mods"]): r for r in dd.read_rows("arrays", "l21_counts.csv")}
+    _lines = ["| N | WallSlice（配列方程式）の式・変数 | WallIfN（if 方程式）の式・変数 |", "| --- | --- | --- |"]
+    for _n in (2, 4, 8, 16):
+        _s = _c[("WallSlice", f"N={_n}")]
+        _i = _c.get(("WallIfN", f"N={_n}"))
+        _lines.append(f"| {_n} | {_s['equations']}・{_s['variables']} | {(_i['equations'] + '・' + _i['variables']) if _i else '-'} |")
+    _i1 = _c[("WallIfN", "N=1")]
+    mo.md("\n".join([
+        "## L2-1: スライスと if 方程式で壁を書く",
+        "",
+        "内側の `for` を、スライスの配列方程式 `C * der(T[2:N - 1]) = ...` 1 本に替える。配列方程式は要素ごとのスカラー方程式に展開されるので、式の数は N のまま。",
+        f"`if N == 1 then ... else ... end if` は、条件が parameter の式なので枝の式の数が違ってよく、N = 1 でも式 {_i1['equations']}・変数 {_i1['variables']} で書ける。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    with_gain = mo.ui.checkbox(value=True, label="熱源あり（withGain）")
+    hours_c = mo.ui.slider(1, 6, step=1, value=3, label="時間（h）", show_value=True, full_width=True)
+    mo.vstack([mo.md("## 対話 4: 条件付き部品の有無\n\n`FixedQ gain if withGain;` の有無で、室温の定常値と、式・変数の数が変わる（厳密解）。"), with_gain, hours_c])
+    return hours_c, with_gain
+
+
+@app.cell(hide_code=True)
+def _(dd, hours_c, mo, with_gain):
+    _g, _t = with_gain.value, hours_c.value * 3600.0
+    _rows = {r["withGain"]: r for r in dd.read_rows("arrays", "l21_cond.csv")}
+    _r = _rows["true" if _g else "false"]
+    mo.md("\n".join([
+        "| 量 | 値 |",
+        "| --- | --- |",
+        f"| 式・変数の数（手元の omc） | {_r['equations']}・{_r['variables']} |",
+        f"| 定常の室温 | {dd.A.cond_steady(_g):.1f} K |",
+        f"| {hours_c.value} 時間後の室温（厳密解） | {dd.A.cond_exact(_t, _g):.3f} K |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _d = dd.read_json("arrays", "l21_diag.json")
+    broken21 = mo.ui.dropdown(options={m: m for m in _d}, value="BrokenIfVarying", label="壊したモデル（L2-1）")
+    mo.vstack([mo.md("## 対話 5: L2-1 の診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。`BrokenCondRef(withGain=true)` は通る。"), broken21])
+    return (broken21,)
+
+
+@app.cell(hide_code=True)
+def _(broken21, dd, mo):
+    _x = dd.read_json("arrays", "l21_diag.json")[broken21.value]
+    mo.md("\n".join([
+        f"式 {_x['equations'] if _x['equations'] is not None else '-'} 本、変数 {_x['variables'] if _x['variables'] is not None else '-'} 個。結果は{'出た' if _x['produced_result'] else '出ない'}。",
+        "",
+        "```text",
+        _x["check_text"],
+        "",
+        _x["diag"],
+        "```",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.arrays_l21_record_checks()
+    _n, _bad = dd.require(_checks)
+    mo.md("\n".join([
+        "## L2-1: ページの数字との照合",
+        "",
+        "記録（`l21_*`）が、厳密に決まる量（式と変数の数、`WallDirect` との最大差、単一セルと熱源つきの室の指数、表のスライスの値、`-override` の結果）と合っているかを見る。",
+        "",
+        f"比べた量 {_n} 件のうち、合わなかったのは {_bad} 件。",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 次に読む
 
-    - 配列の規則と条件付き宣言: L2-1（準備中）
+    - 関数の規則（配列を返す・record の生成関数）: L2-2（準備中）
     - 式の過不足の直し方: L2-8（準備中）
     - 確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)
     """)

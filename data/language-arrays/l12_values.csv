@@ -1,0 +1,13 @@
+name,value
+NodeRecord a.T,10
+NodeRecord a.q,280
+EnumProbe idx,2
+EnumProbe back,3
+EnumProbe earlier,1
+EnumProbe isWood,0
+EnumProbe kSel,0.8
+EnumProbe kSum,2.32
+TypeMinViolated y,-1.4
+TypeMinViolated ok,True
+EnumProbe derived m=Wood idx,3
+EnumProbe derived m=Wood kSel,1.4

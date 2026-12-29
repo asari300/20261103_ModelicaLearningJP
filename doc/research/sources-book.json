@@ -15815,6 +15815,52 @@
       ],
       "read_level": "partial",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": 1158,
+      "title": "Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations（掘り下げ language L1-2・L2-1）",
+      "url": "https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、703116 バイト）。4.4.5・4.6・4.7・4.8.1・4.8.5（4.8.5.1〜4.8.5.3）を読んだ。章の他の節は読んでいない【未確認】。（S255）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "4.4.5: 条件付き部品の条件は parameter の式で、偽なら部品と接続が消え、修飾と接続にしか使えない。4.6: record は public の要素だけ。4.7: record と配列はスカラーに展開して数える。4.8.1: Real 型は assert(min <= value <= max) を含む。4.8.5: 列挙型、Integer() と Enum(Integer) の変換。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1159,
+      "title": "Modelica Language Specification 3.6 の第 14 章 Overloaded Operators（掘り下げ language L1-2）",
+      "url": "https://specification.modelica.org/maint/3.6/overloaded-operators.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、232228 バイト）。目次と 14.1 の概要を読んだ。14.2 以降の規則は読んでいない【未確認】。（S255）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "14.1: operator record の中の operator クラスで、構築子・String・二項演算・単項演算などの演算を定義する。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [

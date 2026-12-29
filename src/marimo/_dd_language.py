@@ -297,3 +297,151 @@ def arrays_error_rows(sizes=A.SIZES):
     errs = {n: A.space_error(n) for n in sizes}
     orders = arrays_orders(errs)
     return [(n, errs[n], orders.get(n)) for n in sizes]
+
+
+# --- arrays（S255: L1-2・L2-1） ---
+
+def _counts_record_checks(file):
+    return [c for r in read_rows(ARRAYS, file) for c in (compare(f"{r['model']} {r['mods']} の式の数".replace('  ', ' '), float(r['predicted_equations']), float(r['equations']), 0),
+                                                         compare(f"{r['model']} {r['mods']} の変数の数".replace('  ', ' '), float(r['predicted_variables']), float(r['variables']), 0))]
+
+
+def _values(file):
+    return {r['name']: r['value'] for r in read_rows(ARRAYS, file)}
+
+
+# 厳密に決まる値（整数と、表の和）。名前は記録の l12_values.csv・l21_values.csv の行と同じ
+L12_VALUES = {'NodeRecord a.T': 10.0, 'NodeRecord a.q': 280.0, 'EnumProbe idx': 2, 'EnumProbe back': 3, 'EnumProbe earlier': 1, 'EnumProbe isWood': 0, 'EnumProbe kSel': 0.8, 'EnumProbe kSum': 2.32}
+L21_VALUES = {'SliceProbe col[1]': 1.4, 'SliceProbe col[2]': 0.8, 'SliceProbe col[3]': 0.12, 'SliceProbe row[1]': 0.8, 'SliceProbe row[2]': 1800, 'SliceProbe sCol': 2.32,
+              'SliceProbe sTail': 0.92, 'SliceProbe nRows': 3, 'SliceProbe nCols': 2, 'SizeInferred total': 4.64, 'SizeInferred b[1]': 2.8, 'SizeInferred b[3]': 0.24}
+TOL_L12 = 1e-9      # 整数・表の値の許容（0.8・2.32 などの浮動小数点の丸め）
+
+
+def arrays_l12_record_checks():
+    """L1-2 の記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    tol = tolerance_of(ARRAYS, 'LayerTable')
+    out = _counts_record_checks('l12_counts.csv')
+    out += [at_most(f"{r['material']} の厳密解との最大誤差", float(r['max_error_vs_exact']), tol) for r in read_rows(ARRAYS, 'l12_layers.csv')]
+    out += [compare(f"{r['material']} の時定数", A.layer_tau(r['material']), float(r['tau_s']), 0.1) for r in read_rows(ARRAYS, 'l12_layers.csv')]
+    out += [at_most('LayerTable と LayerFlat の最大差', float(r['max_diff_all_rows']), tol) for r in read_rows(ARRAYS, 'l12_styles.csv')]
+    v = _values('l12_values.csv')
+    out += [compare(k, want, float(v[k]), TOL_L12) for k, want in L12_VALUES.items()]
+    return out
+
+
+def arrays_l21_record_checks():
+    """L2-1 の記録が、厳密に決まる量と合っているか。omc を使わない。"""
+    tol = tolerance_of(ARRAYS, 'WallSlice')
+    out = _counts_record_checks('l21_counts.csv')
+    out += [at_most(f"{r['pair']}（N={r['N']}）の最大差", float(r['max_diff_all_rows']), tol) for r in read_rows(ARRAYS, 'l21_walls.csv')]
+    out += [at_most(f"{r['withGain']} の室温の厳密解との最大誤差", float(r['max_error_vs_exact']), tol) for r in read_rows(ARRAYS, 'l21_cond.csv')]
+    v = _values('l21_values.csv')
+    out += [compare(k, want, float(v[k]), TOL_L12) for k, want in L21_VALUES.items()]
+    ov = {r['flag']: r for r in read_rows(ARRAYS, 'l21_override.csv')}
+    out += [compare('-override=N=16 のあとの T の列の数（大きさは変わらない）', 8, float(ov['-override=N=16']['T_columns_in_result']), 0),
+            at_most('-override=Tleft=2 の T と 2 倍の元の T の最大差', float(ov['-override=Tleft=2']['max_abs_T_minus_2_T_base_all_rows']), tol)]
+    return out
+
+
+BROKEN_L12 = {'BrokenRecordHalf': (1, 2), 'BrokenEnumIndex': None, 'BrokenEnumCompare': None}
+BROKEN_L21 = {'BrokenSliceSize': ('', None), 'BrokenVarSize': ('', None), 'BrokenIfVarying': ('', None), 'BrokenCondRef': ('withGain=false', None)}
+
+
+def _broken_checks(model, mods, counts):
+    run = run_language_model(ARRAYS, model, mods=mods)
+    out = [Check(f'{model} {mods} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+    c = run['check']
+    if counts is not None and c['equations'] is not None:
+        out += [compare(f'{model} の式の数', float(counts[0]), float(c['equations']), 0), compare(f'{model} の変数の数', float(counts[1]), float(c['variables']), 0)]
+    return out
+
+
+def arrays_l12_live_all():
+    tol = tolerance_of(ARRAYS, 'LayerTable')
+    out = []
+    runs = {m: run_language_model(ARRAYS, m) for m in ('LayerTable', 'LayerFlat', 'NodeRecord', 'EnumProbe')}
+    for model, n in (('LayerTable', 3), ('LayerFlat', 3), ('NodeRecord', 2), ('EnumProbe', 6)):
+        c = runs[model]['check']
+        out += [compare(f'{model} の式の数', n, float(c['equations'] or -1), 0), compare(f'{model} の変数の数', n, float(c['variables'] or -1), 0)]
+    table, flat = (result_of(runs[m], out) for m in ('LayerTable', 'LayerFlat'))
+    if table is not None:
+        out += [at_most(f'{m} の厳密解との最大誤差（全部の行）', e, tol) for m, e in A.layer_errors(table).items()]
+        if flat is not None:
+            out.append(at_most('LayerTable と LayerFlat の最大差（全部の行・全部の層）', A.layer_flat_diff(table, flat), tol))
+    node = result_of(runs['NodeRecord'], out)
+    if node is not None:
+        want = A.midpoint(1.4, 0.1, 20, 0)
+        out += [compare('NodeRecord a.T', want['T'], node['a.T'][-1], TOL_L12), compare('NodeRecord a.q', want['q'], node['a.q'][-1], 1e-6)]
+    enum = result_of(runs['EnumProbe'], out)
+    if enum is not None:
+        out += [compare(f'EnumProbe {k}', L12_VALUES[f'EnumProbe {k}'], enum[k][-1], TOL_L12) for k in ('idx', 'back', 'earlier', 'isWood', 'kSel', 'kSum')]
+    for model, counts in BROKEN_L12.items():
+        out += _broken_checks(model, '', counts)
+    return out
+
+
+# 版で結果が出たり出なかったり、値が変わるかもしれない形（STRICT は要求しない。結果が出たときだけ値を照合する）
+def arrays_l12_version_dependent():
+    run = run_language_model(ARRAYS, 'TypeMinViolated')
+    if run['result'] is None:
+        return [Check('TypeMinViolated は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)]
+    return [compare('TypeMinViolated y（この版で結果が出たとき）', -1.4, run['result']['y'][-1], TOL_L12)]
+
+
+def arrays_l21_live_all():
+    tol = tolerance_of(ARRAYS, 'WallSlice')
+    out = []
+    direct = result_of(run_language_model(ARRAYS, 'WallDirect', mods='N=8'), out)
+    for n in (2, 8):
+        run = run_language_model(ARRAYS, 'WallSlice', mods=f'N={n}')
+        out += [compare(f'WallSlice N={n} の式の数', n, float(run['check']['equations'] or -1), 0), compare(f'WallSlice N={n} の変数の数', n, float(run['check']['variables'] or -1), 0)]
+        res = result_of(run, out)
+        if res is not None and n == 8:
+            out.append(at_most('WallSlice N=8 の ODE の厳密解との最大差', A.errors(res)['solver'], tol))
+            if direct is not None:
+                out.append(at_most('WallSlice と WallDirect（N=8）の最大差', A.max_diff_cells(res, direct, 8), tol))
+    for n in (1, 4, 8):
+        run = run_language_model(ARRAYS, 'WallIfN', mods=f'N={n}')
+        out += [compare(f'WallIfN N={n} の式の数', n, float(run['check']['equations'] or -1), 0), compare(f'WallIfN N={n} の変数の数', n, float(run['check']['variables'] or -1), 0)]
+        res = result_of(run, out)
+        if res is None:
+            continue
+        if n == 1:
+            out.append(at_most('WallIfN N=1 の厳密解との最大誤差', max(abs(v - A.single_cell_exact(t)) for t, v in zip(res['time'], res['T[1]'])), tol))
+        if n == 8 and direct is not None:
+            out.append(at_most('WallIfN と WallDirect（N=8）の最大差', A.max_diff_cells(res, direct, 8), tol))
+    for gain, count in ((True, 11), (False, 9)):
+        run = run_language_model(ARRAYS, 'CondLoad', mods=f'withGain={str(gain).lower()}')
+        out += [compare(f'CondLoad withGain={gain} の式の数', count, float(run['check']['equations'] or -1), 0), compare(f'CondLoad withGain={gain} の変数の数', count, float(run['check']['variables'] or -1), 0)]
+        res = result_of(run, out)
+        if res is not None:
+            out.append(at_most(f'CondLoad withGain={gain} の厳密解との最大誤差（全部の行）', A.cond_max_error(res, gain), tol))
+    for model in ('SliceProbe', 'SizeInferred'):
+        res = result_of(run_language_model(ARRAYS, model), out)
+        if res is not None:
+            last = {k: v[-1] for k, v in res.items()}
+            out += [compare(f'{k}', want, last[k.split(' ', 1)[1]], TOL_L12) for k, want in L21_VALUES.items() if k.startswith(model)]
+    for model, (mods, counts) in BROKEN_L21.items():
+        out += _broken_checks(model, mods, counts)
+    return out
+
+
+def arrays_l21_version_dependent():
+    out = []
+    run = run_language_model(ARRAYS, 'SliceEnd')
+    if run['result'] is None:
+        out.append(Check('SliceEnd は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+    else:
+        last = {k: v[-1] for k, v in run['result'].items()}
+        out += [compare(f'SliceEnd {k}', want, last[k], TOL_L12) for k, want in (('lastRho', 500.0), ('tail[1]', 0.8), ('tail[2]', 0.12), ('shifted[2]', 0.8))]
+    tol = tolerance_of(ARRAYS, 'WallSlice')
+    base = run_language_model(ARRAYS, 'WallSlice')['result']
+    for flag in ('-override=N=16', '-override=Tleft=2'):
+        run = run_language_model(ARRAYS, 'WallSlice', flags=flag)
+        if run['result'] is None or base is None:
+            out.append(Check(f'WallSlice {flag} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+        elif flag.endswith('N=16'):
+            out.append(compare(f'WallSlice {flag} のあとの T の列の数', 8, float(sum(1 for k in run['result'] if re.fullmatch(r'T\[\d+\]', k))), 0))
+        else:
+            out.append(at_most(f'WallSlice {flag} の T と 2 倍の元の T の最大差', max(abs(run['result'][f'T[{i}]'][j] - 2 * base[f'T[{i}]'][j]) for i in range(1, 9) for j in range(len(base['time']))), tol))
+    return out

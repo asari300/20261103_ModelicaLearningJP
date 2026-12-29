@@ -1,0 +1,14 @@
+model,mods,equations,variables,predicted_equations,predicted_variables
+WallSlice,N=2,2,2,2,2
+WallSlice,N=4,4,4,4,4
+WallSlice,N=8,8,8,8,8
+WallSlice,N=16,16,16,16,16
+WallIfN,N=1,1,1,1,1
+WallIfN,N=2,2,2,2,2
+WallIfN,N=4,4,4,4,4
+WallIfN,N=8,8,8,8,8
+CondLoad,withGain=true,11,11,11,11
+CondLoad,withGain=false,9,9,9,9
+SliceProbe,,11,11,11,11
+SliceEnd,,5,5,5,5
+SizeInferred,,4,4,4,4

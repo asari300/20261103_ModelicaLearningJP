@@ -114,3 +114,70 @@ def steady_error(result):
 def order(coarse, fine):
     """Observed order when N is doubled: log2 of the error ratio."""
     return math.log2(coarse / fine)
+
+
+# --- L1-2 record・enumeration・型の別名（S255）: 3 つの層の集中定数モデルの厳密解 ---------------------------------------------------------------
+# 各層は 1 つの節点: rho c d dT/dt = k/d (Tout - T)、T(0) = 0。厳密解は T = Tout (1 - exp(-t / tau))、tau = rho c d^2 / k。
+
+LAYERS = {'Concrete': (1.4, 2240.0, 840.0, 0.1), 'Brick': (0.8, 1800.0, 840.0, 0.1), 'Wood': (0.12, 500.0, 1600.0, 0.1)}   # k, rho, c, d（LayerTable.mo の表）
+LAYER_TOUT = 1.0
+LAYER_STOP = 36000.0
+LAYER_INTERVAL = 600.0
+
+
+def layer_tau(name):
+    k, rho, c, d = LAYERS[name]
+    return rho * c * d * d / k
+
+
+def layer_exact(name, t, tout=LAYER_TOUT):
+    return tout * (1.0 - math.exp(-t / layer_tau(name)))
+
+
+def layer_errors(result):
+    """LayerTable の結果と厳密解の最大誤差（全部の行・全部の層）。{材料: 最大誤差}。"""
+    return {m: max(abs(v - layer_exact(m, t)) for t, v in zip(result['time'], result[f'T[Material.{m}]'])) for m in LAYERS}
+
+
+def layer_flat_diff(table, flat):
+    """record と列挙型で書いた LayerTable と、スカラーだけの LayerFlat の最大差（全部の行・全部の層）。"""
+    pairs = {'Concrete': 'TC', 'Brick': 'TB', 'Wood': 'TW'}
+    return max(abs(a - b) for m, f in pairs.items() for a, b in zip(table[f'T[Material.{m}]'], flat[f]))
+
+
+def midpoint(k, d, t_in, t_out):
+    """NodeRecord の関数 midpoint（定常の層の平均温度と熱流束）。"""
+    return {'T': (t_in + t_out) / 2.0, 'q': k / d * (t_in - t_out)}
+
+
+# --- L2-1 配列の規則と条件付き宣言（S255） ---------------------------------------------------------------------------------------------------
+
+def single_cell_exact(t, n=1):
+    """WallIfN の N = 1: 1 つのセルが両面に 2G で結ばれる。C dT/dt = 2G (Tleft - T) + 2G (Tright - T)、T(0) = 0。T = (Tleft + Tright)/2 (1 - exp(-4 G t / C))。"""
+    dx = L / n
+    return (T_LEFT + T_RIGHT) / 2.0 * (1.0 - math.exp(-4.0 * (K / dx) / (RHO * CP * dx) * t))
+
+
+COND_C = 1e5
+COND_G = 50.0
+COND_TS = 10.0
+COND_QS = 500.0
+
+
+def cond_steady(with_gain):
+    """CondLoad の定常の室温（熱源があれば Ts + Qs/G）。"""
+    return COND_TS + (COND_QS / COND_G if with_gain else 0.0)
+
+
+def cond_exact(t, with_gain):
+    """CondLoad の室温。T(0) = 0 から定常へ、時定数 C/G。"""
+    return cond_steady(with_gain) * (1.0 - math.exp(-t * COND_G / COND_C))
+
+
+def cond_max_error(result, with_gain):
+    return max(abs(v - cond_exact(t, with_gain)) for t, v in zip(result['time'], result['room.T']))
+
+
+def max_diff_cells(a, b, n, pa='T', pb='T'):
+    """2 つの壁モデルの結果の最大差（全部の行・全部のセル）。"""
+    return max(abs(x - y) for i in range(1, n + 1) for x, y in zip(a[f'{pa}[{i}]'], b[f'{pb}[{i}]']))
