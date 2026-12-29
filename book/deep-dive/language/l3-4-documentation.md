@@ -14,17 +14,17 @@ L1-4 の `AnnotPlain`（式 2 本・変数 2 個）に、人が読む文書だ�
 
 ## Documentation の形
 
-仕様では `Documentation` は `info`（クラスの説明）・`revisions`（改訂履歴）・`figures`（図）を持つ record で、道具がこれをどう扱うかは決めません [1212]。`info` と `revisions` は文字列で、`<html>` で始まれば全体が HTML、そうでなければそのままの文字列です [1212]。HTML の中の `"` は Modelica の文字列として `\"` と書きます。クラスへのリンクは `<a href="modelica://クラスの名前">` の形です [1212]。`DocRoom` の `info` には、このリンクが 1 つあります。
+仕様では `Documentation` は `info`（クラスの説明）・`revisions`（改訂履歴）・`figures`（図）を持つ record で、道具がこれをどう扱うかは決めません [1212]。`info` と `revisions` は文字列で、`<html>` で始まれば全体が HTML、そうでなければそのままの文字列です [1212]。手元の omc は `<html>` で始まらない `info` を書いたとおり返し、`figures` を診断なしで受け取りましたが、取り出しの 3 つ組には入りませんでした（名前の一覧には出ます）。HTML の中の `"` は Modelica の文字列として `\"` と書きます。クラスへのリンクは `<a href="modelica://クラスの名前">` の形です [1212]。`DocRoom` の `info` には、このリンクが 1 つあります。
 
 ## 書き方の作法（MSL の約束）
 
 MSL 4.1.0 の `UsersGuide.Conventions` が文書の書き方を決めています [1218]。
 
-- 見出しは `<h4>` から使います。`<h1>`〜`<h3>` は自動生成の文書が使うので書きません。
-- 変数・パラメータは `<code>`、複数行のコードは `<blockquote><pre>` に入れます。
-- 図は段落の外に置き、`src` と `alt` を付けます。
-- クラスへのリンクは `modelica://` で、リンクの文字にはパッケージ名を含めます。
-- 改訂履歴は `revisions` に書き、版番号・日付・作者・変更の内容を含めます。
+- 見出しは `<h4>` から使います（`Conventions.mo:557`）。`<h1>`〜`<h3>` は自動生成の文書が使うので書きません（`Conventions.mo:554`）。
+- 変数・パラメータは `<code>`、複数行のコードは `<blockquote><pre>` に入れます（`Conventions.mo:103・106`）。
+- 図は段落の外に置き、`src` と `alt` を付けます（`Conventions.mo:232・233`）。
+- クラスへのリンクは `modelica://` で、リンクの文字にはパッケージ名を含めます（`Conventions.mo:300・302`）。
+- 改訂履歴は `revisions` に書き、版番号・日付・作者・変更の内容を含めます（`Conventions.mo:579・1416`）。
 
 `DocRoom` は見出しと `<code>` を約束どおりに使いましたが、リンクの文字は `overview` だけで、`revisions` は日付と 1 行だけです。約束に届かない例として読んでください。
 
@@ -34,11 +34,11 @@ MSL 4.1.0 の `UsersGuide.Conventions` が文書の書き方を決めていま�
 
 ## 取り出し方（omc）
 
-`getDocumentationAnnotation(クラス)` は、`info`・`revisions`・`infoHeader` の 3 つの文字列を返します [1217]。手元の omc は `DocRoom` の `info` を 511 文字、`revisions` を 83 文字で返し、`.mo` に書いた文字列と 1 文字も違いませんでした（`\"` は `"` に戻っています）。印字は `\"` と escape されるので、比べるには `writeFile` で書いたファイルを読みます。`infoHeader` は 8 クラスとも空でした。`Documentation` を持たない `AnnotPlain` も、存在しない `DocPkg.Nope` も、エラーでなく空の 3 つ組でした。`getClassComment` はクラスの説明文字列、`getAnnotationNamedModifiers(クラス, "Documentation")` は書いた名前（`info`・`revisions`）を返します [1217]。`instantiateModel` の平らなモデルには `Documentation` がありません。文書は式の外にあります。
+`getDocumentationAnnotation(クラス)` は、手引きでは `{info,revision,infoHeader}`（欄名は単数の `revision`）の 3 つの文字列を返します [1217]。手元の omc は `DocRoom` の `info` を 511 文字、`revisions` を 83 文字で返し、`.mo` に書いた文字列と 1 文字も違いませんでした（`\"` は `"` に戻っています）。印字は `\"` と escape されるので、比べるには `writeFile` で書いたファイルを読みます。`infoHeader` は 8 クラスとも空でしたが、`Documentation` の中に `__OpenModelica_infoHeader = "<style>p {color: red}</style>"` を書くと 3 つ目に入りました（手元だけ）。`Documentation` を持たない `AnnotPlain` も、存在しない `DocPkg.Nope` も、エラーでなく空の 3 つ組（`{"", "", ""}`）でした。`getClassComment` はクラスの説明文字列、`getAnnotationNamedModifiers(クラス, "Documentation")` は書いた名前（`info`・`revisions`）を返します [1217]。`instantiateModel` の平らなモデルには `Documentation` がありません。文書は式の外にあります。
 
 ## 壊すとどうなるか
 
-`BrokenDoc` は、`href=` の後ろの `"` を `\` なしで書きました。手元の omc は `BrokenDoc.mo:14:54-14:54` で `Missing token: ')'` と言い、続けて `Failed to load package BrokenDoc` と言って、結果を出しませんでした。位置は 2 つ目の `"` の次の文字で、文字列がそこで閉じたと読んだように見えます。L1-4 の `BrokenAnnot` は文面が違いますが、どちらも読み込みで止まります。
+`BrokenDoc` は、`href=` の後ろの `"` を `\` なしで書きました。手元の omc は `BrokenDoc.mo:14:54-14:54` で `Missing token: ')'` と言い、続けて `Failed to load package BrokenDoc` と言って、結果を出しませんでした。1.27.2 も同じ位置と文面で、さらに `Class BrokenDoc not found in scope <TOP>` の行が付きました（手元は `<top>`）。読み出しは 1 回目の `getErrorString` が 3 行、2 回目が 6 行、実行の段が 2 行でした。位置は 2 つ目の `"` の次の文字で、文字列がそこで閉じたと読んだように見えます。L1-4 の `BrokenAnnot` は文面が違いますが、どちらも読み込みで止まります。
 
 ## よくある誤り
 
@@ -69,7 +69,7 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot_doc.py
 
 1 本目は手元の omc で記録を書き直し、2 本目は記録と本文の数字を照合します（omc は動かしません）。
 
-omc 1.27.2 ではこの L3-4 のモデルは未実行です。API の戻り値と診断の文面は版で変わりうるので、上の数字は手元の記録として読み、CI の 1.27.2 で確かめるまでは必須の照合にしません（式と変数の数、T の厳密解との差、`BrokenDoc` が結果を出さないことだけを必須にします）。
+omc 1.27.2 でも、CI の run でこのページのモデルが動きました（写しは出典の節）。`DocRoom` と `DocPkg.Room` は式 2 本・変数 2 個で、上の表の文字数、`revisions` の 83 文字と 36 文字、タグの数、クラスのコメント、`Documentation` の名前の一覧、`list` の `DocumentationClass` は手元と同じでした。そこで、これらをノートの必須の照合に上げました。`infoHeader` は写しに無く、必須にしていません。
 
 ## もっと深く
 
@@ -79,9 +79,9 @@ omc 1.27.2 ではこの L3-4 のモデルは未実行です。API の戻り値�
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 ではこの L3-4 のモデルは未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は CI の run 52521479302（main 7fc973f）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52521479302.csv` に写した。
 - [1212] [Modelica Language Specification 3.6 の第 18 章 Annotations](https://specification.modelica.org/maint/3.6/annotations.html)（確認日 2026-12-29。18.2 の Documentation と 18.2.1 の info・revisions・リンク、18.7 の DocumentationClass を読んだ）
 - [1217] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`getDocumentationAnnotation`・`getClassComment`・`getAnnotationNamedModifiers` の項を読んだ）
-- [1218] [Modelica Standard Library v4.1.0 の UsersGuide/Conventions.mo](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/Conventions.mo)（確認日 2026-12-29。Documentation の Format（Code・Figures・Hyperlinks）、Structure、RevisionHistory を読んだ。手元の 4.1.0+maint.om のこのファイルと同じ）
+- [1218] [Modelica Standard Library v4.1.0 の UsersGuide/Conventions.mo](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/Conventions.mo)（確認日 2026-12-29。Documentation の Format（Code・Figures・Hyperlinks）、Structure、RevisionHistory を読んだ。引用の行番号は手元の 4.1.0+maint.om のもの。上流 v4.1.0 と同じ行かは、この監査で再確認していない）
 - [1219] [Modelica Standard Library v4.1.0 の UsersGuide/package.mo](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/package.mo)（確認日 2026-12-29。冒頭の `DocumentationClass=true` を読んだ。手元の 4.1.0+maint.om のこのファイルと同じ）
-- 【未確認】omc 1.27.2 での API の戻り値と診断の文面。`figures`（図の記述）と、`info` が `<html>` で始まらない文字列の返り値。OMEdit など、道具ごとの表示。`infoHeader` の用途（手引きは名前だけ）。
+- 【未確認】omc 1.27.2 での `infoHeader`・`figures`・`<html>` で始まらない `info` の返り値（手元だけ）。1 回目の読み出しが 2 回目に残る原因。OMEdit など、道具ごとの表示。

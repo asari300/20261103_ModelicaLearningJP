@@ -216,13 +216,13 @@ def _(dd, mo):
         "## `.mo` の実行: annot のモデルを omc で動かす",
         "",
         "`src/Modelica/language-experiments/annot/` のモデルを 1 つずつ omc で検査し、実行する。必ず読むのは、式と変数の数、状態 T と計算された Qloss・Q の厳密解との差、同じ式のモデルどうしの T の差、旗・ベンダー・uses を付けた室の T、構文の誤りが結果を出さないこと。Documentation を付けた部屋（`DocRoom`・`DocPkg.Room`）も同じ形で、`BrokenDoc` は結果を出さないこと。",
-        "列の消え方、`-override` の効き方、`experiment` の既定、単位の警告、`uses` の警告、旗の名前は、版で変わる。`getDocumentationAnnotation` などの戻り値（info が書いた文字列と同じか、タグの数、クラスのコメント、名前の一覧）も、1.27.2 では未実行なので、起きたことを `LANG-DIAG` の行に出し、落とさない。",
+        "列の消え方、`-override` の効き方、`experiment` の既定、単位の警告、`uses` の警告、旗の名前は、版で変わるので、起きたことを `LANG-DIAG` の行に出し、落とさない。`getDocumentationAnnotation` の戻り値のうち、info・revisions が書いた文字列と同じこと、クラスのコメント、`Documentation` の名前の一覧、`list` の `DocumentationClass` は、手元の 1.28.0-dev と CI の 1.27.2 で同じだったので必須（S281）。3 つ目の `infoHeader` は 1.27.2 で読んでいないので見ない。",
         "method は `dassl`（既定値の確認の実行だけ、method も omc に任せる）、許容誤差と刻みは各モデルの experiment 注釈の値。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | 動いた。列・既定・警告の写しは `data/language-ci-1272/diag_run52495073518.csv`。Qloss・Q・旗の室の T の厳密解との照合は、そのあとで必須に上げた（CI ではこれから） |",
+        "| CI の 1.27.2 | 動いた。列・既定・警告の写しは `data/language-ci-1272/diag_run52495073518.csv`、Documentation の部屋と API の写しは `diag_run52521479302.csv`。Qloss・Q・旗の室の T の厳密解との照合も、必須に上げたあとの run で通った |",
     ]))
     return
 
@@ -239,7 +239,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.annot_live_all() + dd.doc_live_all() + dd.guarded('annot（版で変わる形）', dd.annot_live_version_dependent) + dd.guarded('doc の API（版で変わる形）', dd.doc_live_api)
+    _checks = dd.annot_live_all() + dd.doc_live_all() + dd.guarded('annot（版で変わる形）', dd.annot_live_version_dependent) + dd.guarded('doc の API', dd.doc_live_api)
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([

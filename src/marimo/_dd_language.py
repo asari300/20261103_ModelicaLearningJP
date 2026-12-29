@@ -1422,8 +1422,8 @@ def annot_unit_rows():
 
 # --- Documentation 注釈（S273。language L3-4） ---
 # DocRoom・DocPkg.Room は AnnotPlain と同じ式の部屋で、Documentation の文字列だけが違う。BrokenDoc は info の文字列に \ の無い " を書いた構文の誤り。
-# STRICT が必須にするのは、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないことだけ（1.27.2 では未実行。AnnotPlain・BrokenAnnot と同じ形）。
-# getDocumentationAnnotation などの戻り値は、版で変わりうるので、起きたことを LANG-DIAG に出すだけ（落とさない。1.27.2 の run を読んでから必須に上げるか決める）
+# STRICT が必須にするのは、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないこと（1.27.2 の run 52521479302 で動いた）と、API の戻り値の一部（下）。
+# getDocumentationAnnotation などの戻り値は、S281 から必須（手元の 1.28.0-dev と CI の 1.27.2 で同じだった量だけ。doc_live_api の説明）。3 つ目の infoHeader は 1.27.2 で読んでいないので見ない
 
 DOC_ROOMS = ('DocRoom', 'DocPkg.Room')
 
@@ -1478,19 +1478,34 @@ def doc_live_all():
     return guarded('doc の部屋', doc_live_room) + guarded('doc の壊した例', doc_live_broken)
 
 
+DOC_CLASS_SHOWN = ('DocPkg', 'DocPkg.UsersGuide', 'DocPkg.UsersGuide.Overview', 'DocPkg.UsersGuide.ReleaseNotes')      # list() が DocumentationClass = true を出すクラス（中のクラスを持つ DocPkg も含む）
+
+
 def doc_live_api():
-    """API の戻り値（版で変わりうる形）。クラスごとに、取り出した info・revisions が .mo に書いた文字列と同じか、タグの数、クラスのコメント、Documentation の中の名前を LANG-DIAG に出す。落とさない。"""
+    """API の戻り値。クラスごとに LANG-DIAG に出し（info・revisions が .mo に書いた文字列と同じか、タグの数、クラスのコメント、Documentation の中の名前、list の文）、
+    S281 から、手元の 1.28.0-dev と CI の 1.27.2（run 52521479302）で同じだった量を必須の照合にする: info と revisions が .mo に書いた文字列と同じこと（存在しないクラスと
+    Documentation の無いクラスは空）、クラスのコメントと Documentation の名前の一覧が記録（doc.csv）と同じこと、list が DocumentationClass = true を出すクラスが決まった 4 つだけであること。
+    戻り値の 3 つ目（infoHeader）は 1.27.2 で読んでいないので見ない。"""
     out = []
     src = {**AN.documentation_sources('DocRoom'), **AN.documentation_sources('DocPkg')}
+    rec = {r['class']: r for r in read_rows(ANNOT, 'doc.csv')}
     for first, cls in AN.DOC_CLASSES:
         q = O.query_language_model(ANNOT, first, AN.doc_statements(cls, [f'list({cls})']), files=AN.DOC_FILES)
         info, rev = q['files'].get('info.html') or '', q['files'].get('rev.html') or ''
         want = src.get(cls, {'info': '', 'revisions': ''})
+        shown = 'DocumentationClass = true' in q['outputs'][-1]
         _an_line(cls, f'Documentation: info equal {info == want["info"]} ({len(info)} of {len(want["info"])} chars); revisions equal {rev == want["revisions"]} ({len(rev)} of {len(want["revisions"])} chars)')
         _an_line(cls, f'tags: {AN.html_counts(info)}')
         _an_line(cls, f'class comment: {q["outputs"][4]}')
-        _an_line(cls, f'Documentation modifier names: {q["outputs"][5]}; list shows Documentation: {bool(re.search(r"Documentation\s*[(]", q["outputs"][-1]))}, DocumentationClass: {"DocumentationClass = true" in q["outputs"][-1]}')
-        out.append(_an_note(f'{cls}: 取り出した info は .mo に書いた文字列と{"同じ" if info == want["info"] else "違う"}（起きたことだけ）'))
+        _an_line(cls, f'Documentation modifier names: {q["outputs"][5]}; list shows Documentation: {bool(re.search(r"Documentation\s*[(]", q["outputs"][-1]))}, DocumentationClass: {shown}')
+        comment = q['outputs'][4].strip()
+        comment = comment[1:-1] if comment.startswith('"') and comment.endswith('"') else comment
+        names = re.findall(r'"([^"]*)"', q['outputs'][5])
+        out += [Check(f'{cls}: API が返した info は .mo に書いた文字列と同じ（{len(want["info"])} 文字）', float(len(want['info'])), float(len(info)), 0.0, info == want['info']),
+                Check(f'{cls}: API が返した revisions は .mo に書いた文字列と同じ（{len(want["revisions"])} 文字）', float(len(want['revisions'])), float(len(rev)), 0.0, rev == want['revisions']),
+                Check(f'{cls}: list は DocumentationClass = true を{"出す" if cls in DOC_CLASS_SHOWN else "出さない"}', 1.0 if cls in DOC_CLASS_SHOWN else 0.0, 1.0 if shown else 0.0, 0.0, shown == (cls in DOC_CLASS_SHOWN)),
+                Check(f'{cls}: クラスのコメントは記録と同じ', 0.0, 0.0, 0.0, comment == rec[cls]['class_comment']),
+                Check(f'{cls}: Documentation の名前の一覧は記録と同じ（{rec[cls]["modifier_names"] or "なし"}）', 0.0, 0.0, 0.0, ' '.join(names) == rec[cls]['modifier_names'])]
     return out
 
 

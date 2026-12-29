@@ -3,7 +3,7 @@
 - .mo に書いた Documentation の文字列（info・revisions）を、Python が .mo から読み直して、書いた形（`\\"` を戻した文字列、タグの数）と比べる。式は AnnotPlain と同じ
 - 記録（data/language-annot/doc*.csv・json、手元の omc 1.28.0-dev.beta.2）が、.mo に書いた文字列と合うこと。API の戻り値・列・診断の文面は版で変わるので、記録とページが同じであることだけを見る
 - ノートの STRICT の照合（_dd_language.doc_live_*）を、omc なしで（代役の結果で）動かす。必須は、式と変数の数、状態 T の厳密解との差、構文の誤りが結果を出さないことだけ。
-  API の戻り値（info が書いた文字列と同じか、タグの数、クラスのコメント、名前の一覧、list の文）は、どう返っても落ちない（1.27.2 で未実行）
+  API の戻り値は、S281 から必須（手元の 1.28.0-dev と CI の 1.27.2 で同じだった info・revisions・クラスのコメント・名前の一覧・list の DocumentationClass）。S273 の「どう返っても落ちない」を、run 52521479302 を読んだ根拠で締めた
 - ページの数字・主張・出典の番号。ページの文字数
 omc を動かすのは src/Modelica/language-experiments/annot/refresh_language_annot_doc.py と、ノート src/marimo/dd_language_units.py だけ。
 """
@@ -204,7 +204,9 @@ def fake_query_factory(**kw):
         if kw.get('quiet'):
             return {'omc': 'vFake', 'outputs': [''] * len(statements), 'files': {n: None for n in files}, 'load_error': '', 'returncode': 1}
         info = kw.get('info_prefix', '') + want['info']
-        return {'omc': 'vFake', 'outputs': ['{}', 'true', 'true', 'true', '"comment"', '{"info"}'] + ['true'] * (len(statements) - 6), 'files': {'info.html': info, 'rev.html': want['revisions'], 'hdr.html': ''},
+        names = ', '.join(f'"{n}"' for n in DOC[cls]['modifier_names'].split())          # S281: the notebook now compares the comment and the names with the record
+        listing = 'DocumentationClass = true' if cls in dd.DOC_CLASS_SHOWN and not kw.get('no_doc_class') else 'model'
+        return {'omc': 'vFake', 'outputs': ['{}', 'true', 'true', 'true', f'"{kw.get("comment", DOC[cls]["class_comment"])}"', '{' + names + '}', listing], 'files': {'info.html': info, 'rev.html': want['revisions'], 'hdr.html': ''},
                 'load_error': '', 'returncode': 0}
     return fake
 
@@ -280,7 +282,7 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertIn('RuntimeError', bad[0].name)
 
 
-class ApiIsRecordedOnly(unittest.TestCase):
+class ApiIsRequiredSinceS281(unittest.TestCase):
     def live(self, **kw):
         buf = io.StringIO()
         with redirect_stdout(buf), mock.patch.object(dd.O, 'query_language_model', fake_query_factory(**kw)):
@@ -290,15 +292,19 @@ class ApiIsRecordedOnly(unittest.TestCase):
         checks, out = self.live()
         self.assertEqual(dd.failures(checks), [])
         for key in ('LANG-DIAG|DocRoom|Documentation: info equal True (511 of 511 chars)', 'LANG-DIAG|DocPkg.UsersGuide.ReleaseNotes|Documentation: info equal True (53 of 53 chars)',
-                    'LANG-DIAG|DocPkg.Nope|Documentation: info equal True (0 of 0 chars)', 'LANG-DIAG|DocRoom|tags: {', 'LANG-DIAG|DocPkg.Room|class comment: "comment"'):
+                    'LANG-DIAG|DocPkg.Nope|Documentation: info equal True (0 of 0 chars)', 'LANG-DIAG|DocRoom|tags: {', 'LANG-DIAG|DocPkg.Room|class comment: "The room of AnnotPlain, documented in the way of a library"'):
             self.assertIn(key, out, key)
-        self.assertEqual(len(checks), len(A.DOC_CLASSES))
+        self.assertEqual(len(checks), 5 * len(A.DOC_CLASSES))        # info, revisions, DocumentationClass, comment, names for each of the 8 classes
 
-    def test_a_different_string_or_nothing_at_all_never_fails(self):
-        for kw in ({'info_prefix': 'X'}, {'quiet': True}):
+    def test_a_different_string_or_nothing_at_all_fails_since_s281(self):
+        # S273 asserted "never fails" because 1.27.2 had not run the API.  Run 52521479302 showed the same strings, comments, names and DocumentationClass lines as the local omc, so the notebook requires them
+        # (a wrong string, a missing answer, a wrong comment, a missing DocumentationClass line each fail; the third string `infoHeader` is still not looked at)
+        for kw in ({'info_prefix': 'X'}, {'quiet': True}, {'comment': 'other'}, {'no_doc_class': True}):
             checks, out = self.live(**kw)
-            self.assertEqual(dd.failures(checks), [], kw)
+            self.assertTrue(dd.failures(checks), kw)
         self.assertIn('info equal False', self.live(info_prefix='X')[1])
+        bad = dd.failures(self.live(info_prefix='X')[0])
+        self.assertEqual(len(bad), len(A.DOC_CLASSES))        # the prefix is put on the info of every class, also on the empty ones: one failing check each
 
     def test_an_exception_of_the_query_is_one_failing_check_in_the_guard(self):
         def boom(*a, **k):
@@ -351,15 +357,15 @@ class PageAndClaims(unittest.TestCase):
         self.assertEqual(S.check_page(PAGE, S.reference_urls()), [])
         n = S.prose_chars(page())
         self.assertGreaterEqual(n, 2500)
-        self.assertLessEqual(n, 3800)
+        self.assertLessEqual(n, 4000)          # S281: 3800 から、repo の上限 4000 へ
 
     def test_the_version_is_stated_and_no_run_number_is_in_the_body(self):
-        self.assertIn('omc 1.27.2 ではこの L3-4 のモデルは未実行です', body())
-        self.assertIn('必須の照合にしません', body())
+        self.assertIn('omc 1.27.2 でも、CI の run でこのページのモデルが動きました', body())          # S281: run 52521479302 で動いた
+        self.assertIn('必須の照合に上げました', body())
         self.assertNotRegex(body(), r'\d{9,}')
         sources = page().split('\n## 出典\n')[1]
-        self.assertIn('omc 1.27.2 ではこの L3-4 のモデルは未実行', sources)
-        self.assertIn('【未確認】omc 1.27.2 での API の戻り値と診断の文面', sources)
+        self.assertIn('CI の run 52521479302（main 7fc973f）', sources)
+        self.assertIn('【未確認】omc 1.27.2 での `infoHeader`', sources)
 
     def test_the_table_of_the_page_is_the_record(self):
         rows_ = re.findall(r'^\| `([\w.]+)` \| (\d+) \| (\d+) \| 同じ \| (\d+) \| (\d+) \|$', body(), re.M)
