@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S287 L3-6 回帰試験の仕組み — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S287 L3-6">
+
+<section class="slide" id="S01">
+  <span class="tag">S287 · 2026-12-30 · 言語の資料</span>
+  <h1>L3-6「回帰試験の仕組み」</h1>
+  <p class="lead">ライブラリの回帰試験の考え方と、この教材の CI が結果を照合する 3 つの層を、数えて書く</p>
+  <div class="big">書いたページ <b>26</b>（計画 28）。ノートは <b>86</b> 本のまま、omc のセルは足さない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>外の回帰試験（ModelicaTest・参照結果・BuildingsPy）が、何を参照にして何を守るかを、読んだ範囲だけ書いた</li>
+    <li>この教材の CI を 3 つの層（記録・STRICT・観察）に分け、照合の箇所と許容の種類を数えた</li>
+    <li>run の実例 4 つ（版の違いで落ちた、1 本が落ちた、時間切れ、手元が止める所で古い版は止まらない）</li>
+    <li>L1-5 の「<code>Error:</code> が出ると結果は出ません」に、初期条件の例外を足した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>数字（リポジトリを数えた）</h1>
+  <table>
+    <tr><th>量</th><th>値</th></tr>
+    <tr><td>omc のセルが omc を動かす回数（下限）</td><td>265（8 ノート。<code>tools</code> は 0）</td></tr>
+    <tr><td>記録の層の照合</td><td>942 件。失敗 0</td></tr>
+    <tr><td>固定の許容</td><td>18 個（絶対 11・時刻 4・相対 3）。<code>SAFETY</code> は 1000</td></tr>
+    <tr><td>観察の行の写し</td><td>15 の run で 1948 行</td></tr>
+    <tr><td>言語の資料の run</td><td>17 本のうち failure 4 本は、すべて <code>openmodelica</code></td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>数え方</td><td>結果を出さない代役の omc で、呼び出しを数える</td><td>omc を動かさずに数える。<code>analysis</code> 10 と <code>data</code> 19（12 と <code>ext</code> の 7）は既存の試験と合った</td></tr>
+    <tr><td>許容</td><td>一律の <code>SAFETY</code> 倍と書かない</td><td>固定の定数があり、余裕は照合ごとに違う</td></tr>
+    <tr><td>試験の比べ方</td><td>数え直した値は、記録以上なら通す</td><td>他のセッションがノートを足すと増える。減るのは落とす</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>omc の呼び出しの数は、1.27.2 のログから数えた数ではない【未確認】</li>
+    <li><code>ModelicaTest</code> の試験モデルの数、<code>comparisonSignals.txt</code>、<code>diffSimulationResults</code> の中身は【未確認】</li>
+    <li>判断を待つ事項は解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

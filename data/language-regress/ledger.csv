@@ -1,0 +1,11 @@
+key,value,note
+runs,59,ci_runs.csv の run の数
+runs_failure,14,そのうち結論が failure
+runs_cancelled,3,そのうち cancelled
+lang_runs,18,言語の系列の LANG-DIAG の写しが始まった run（52433045849）以後の run の数
+lang_runs_failure,4,そのうち結論が failure
+lang_runs_cancelled,1,そのうち cancelled
+lang_runs_success,13,そのうち結論が success
+lang_openmodelica_failure,4,そのうち openmodelica ジョブが failure
+lang_openmodelica_cancelled,1,そのうち openmodelica ジョブが cancelled（時間切れ）
+lang_core_failure,0,そのうち core ジョブが failure
