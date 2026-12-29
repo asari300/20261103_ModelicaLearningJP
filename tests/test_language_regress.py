@@ -266,6 +266,11 @@ class PageNumbers(unittest.TestCase):
             self.assertIn(text, PAGE)
         self.assertIn(f"言語の資料の {LED['lang_runs']} の run のうち failure の {LED['lang_runs_failure']} 回は、すべて `openmodelica` ジョブで、`core` は 0 回", PAGE)
 
+    def test_run_numbers_stay_in_the_sources_and_all_six_are_listed(self):
+        self.assertEqual(re.findall(r'(?<![0-9.])5\d{10}(?![0-9])', BODY), [])        # 本文に run の番号を書かない（出典だけ）
+        for run in ('52545461330', '52555870175', '52475830341', '52509959547', '52511427736', '52487171643'):
+            self.assertIn(run, SOURCES)
+
     def test_the_timeout_was_raised_to_45_minutes_in_the_workflow(self):
         ci = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
         job = ci.split('\n  openmodelica:')[1].split('\n  ')[0]
