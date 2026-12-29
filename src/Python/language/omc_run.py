@@ -88,23 +88,40 @@ def read_csv_result(path):
     return out
 
 
+def _stage(name, tail=''):
+    """段のあとに、目印・getErrorString()・終わりの目印を標準出力へ出す文（S254）。CI の 1.27.2 では、writeFile("...", getErrorString()) が空を書き、診断が 1 行も取れなかった。
+    getErrorString() は読むと消えるので、標準出力の形を先に置き、あとの writeFile の形（`tail`）は、標準出力に出なかった分だけを拾う。"""
+    return f'"@@LANGERR:{name}@@"; getErrorString(); "@@LANGEND@@";' + (f' {tail}' if tail else '')
+
+
 def _mos(model, wrapper, mods, tmp, sim):
     target = wrapper if mods else model
     lines = [f'loadModel(Modelica, {{"{MSL}"}}); getErrorString();',
-             f'loadFile("{EXPERIMENTS / sim["share"] / (model + ".mo")}"); writeFile("err_load.txt", getErrorString());']
+             f'loadFile("{EXPERIMENTS / sim["share"] / (model + ".mo")}");',
+             _stage('load', 'writeFile("err_load.txt", getErrorString());')]
     if mods:
-        lines.append(f'loadString("model {wrapper} = {model}({mods});"); writeFile("err_wrap.txt", getErrorString());')
+        lines += [f'loadString("model {wrapper} = {model}({mods});");', _stage('wrap', 'writeFile("err_wrap.txt", getErrorString());')]
     lines += [f'cd("{tmp}");',
+              # checkModel の文を標準出力にも（失敗のとき戻り値が空になる版がある）。続く getErrorString() で、この呼び出しの分を消す
+              f'"@@LANGERR:checkmodel@@"; checkModel({target}); "@@LANGEND@@";', _stage('check1'),
               f'writeFile("check.txt", checkModel({target}));',
-              'writeFile("err_check.txt", getErrorString());']
+              _stage('check', 'writeFile("err_check.txt", getErrorString());')]
     if sim['simulate']:
         args = ', '.join(f'{k}={v}' for k, v in sim['args'].items())
         # simulate は代入せず式として書く（omc が結果のレコードを標準出力に印字する）。CI の 1.27.2 で、代入とフィールド参照のあとに result が None になった（原因は【未確認】。S252）。
         # 結果の有無は run_res.csv の中身で決め、レコードの resultFile・messages・simulationOptions は標準出力から読む
         flags = f', simflags="{sim["flags"]}"' if sim['flags'] else ''
         lines += [f'simulate({target}, {args}, outputFormat="csv", fileNamePrefix="run"{flags});',
-                  'writeFile("err_sim.txt", getErrorString());']
+                  _stage('sim', 'writeFile("err_sim.txt", getErrorString());')]
     return '\n'.join(lines) + '\n'
+
+
+def _stages(stdout):
+    """標準出力の目印の間の文字列 -> {段の名前: 文字列}。omc の文字列の印字は、版によって改行が生か `\\n` で、引用符が `\\"` なので戻す。"""
+    out = {}
+    for m in re.finditer(r'^"@@LANGERR:(\w+)@@"\n"(.*?)"\n"@@LANGEND@@"$', stdout, re.S | re.M):
+        out[m.group(1)] = re.sub(r'\\(["n\\])', lambda k: '\n' if k.group(1) == 'n' else k.group(1), m.group(2))
+    return out
 
 
 def _record(stdout):
@@ -163,9 +180,11 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         mos = Path(tmp) / 'run.mos'
         mos.write_text(_mos(model, wrapper, mods, tmp, sim), encoding='utf-8')
         done = subprocess.run([omc, str(mos)], cwd=tmp, capture_output=True, text=True, timeout=900)
-        check_text = _read(tmp, 'check.txt')
-        # checkModel と simulate は同じ誤りを 2 回言うので、同じ段落は 1 回だけ残す
-        diag = '\n'.join(dict.fromkeys(s.strip() for s in (_read(tmp, 'err_load.txt'), _read(tmp, 'err_wrap.txt'), _read(tmp, 'err_check.txt'), _read(tmp, 'err_sim.txt')) if s.strip()))
+        stages = _stages(done.stdout)
+        check_text = _read(tmp, 'check.txt') or stages.get('checkmodel', '')
+        # 段ごとに、標準出力の形（_stage）→ 書いたファイルの順。checkModel と simulate は同じ誤りを 2 回言うので、同じ段落は 1 回だけ残す
+        diag = '\n'.join(dict.fromkeys(s.strip() for s in (stages.get('load', ''), _read(tmp, 'err_load.txt'), stages.get('wrap', ''), _read(tmp, 'err_wrap.txt'),
+                                                         stages.get('check1', ''), stages.get('check', ''), _read(tmp, 'err_check.txt'), stages.get('sim', ''), _read(tmp, 'err_sim.txt')) if s.strip()))
         record = _record(done.stdout)
         csv_path = Path(tmp) / 'run_res.csv'
         result = _try_csv(csv_path) if simulate and csv_path.is_file() else None

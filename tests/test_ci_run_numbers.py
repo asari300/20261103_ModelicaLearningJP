@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/ci-run-numbers-2026-12'
-RUN = re.compile(r'(?<![0-9.])((?:4[2-8]|5[01])\d{9})(?![0-9])')
+RUN = re.compile(r'(?<![0-9.])((?:4[2-8]|5[0-2])\d{9})(?![0-9])')
 
 
 def read_csv(name):

@@ -235,6 +235,46 @@ class ExperimentAnnotationAndMethod(unittest.TestCase):
             run = O.run_language_model('arrays', 'RangeProbe', stop_time=1.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, 'true\n'))
         self.assertEqual(run['build_log'], '')
 
+    def test_the_script_prints_the_error_string_between_marks_after_each_stage(self):
+        # S254: CI の 1.27.2 では writeFile(..., getErrorString()) が空を書き、診断が 1 行も取れなかった。標準出力に目印つきで getErrorString() を出す
+        sim = {'share': 'arrays', 'simulate': True, 'args': {'stopTime': 1.0, 'tolerance': 1e-10, 'numberOfIntervals': 1, 'method': '"dassl"'}, 'flags': ''}
+        mos = O._mos('WallDirect', 'WallDirect_N_4', 'N=4', '/x', sim)
+        for stage in ('load', 'wrap', 'check1', 'check', 'sim'):
+            self.assertIn(f'"@@LANGERR:{stage}@@"; getErrorString(); "@@LANGEND@@";', mos)
+        self.assertIn('"@@LANGERR:checkmodel@@"; checkModel(WallDirect_N_4); "@@LANGEND@@";', mos)          # checkModel の文も標準出力に（失敗時に戻り値が空でも）
+        self.assertIn('writeFile("err_check.txt", getErrorString())', mos)         # 従来の形も残す
+        self.assertLess(mos.index('@@LANGERR:sim@@'), mos.index('writeFile("err_sim.txt"'))     # 標準出力の形が先（読むと消えるので、先に読んだほうが取る）
+
+    def test_a_diagnostic_that_is_only_on_stdout_comes_back_in_diag_and_in_the_log(self):
+        # 代役の omc: err_*.txt は書かず、標準出力にだけ診断（改行は生のものと \n に変えたものの両方）を出す
+        import contextlib
+        import io
+        body = ("printf '\"@@LANGERR:load@@\"\\n\"\"\\n\"@@LANGEND@@\"\\n'\n"
+                "printf '\"@@LANGERR:checkmodel@@\"\\n\"Check of X completed successfully.\\nThe model has 7 equation(s) and 8 variables(s).\"\\n\"@@LANGEND@@\"\\n'\n"
+                "printf '\"@@LANGERR:check@@\"\\n\"Error: Too few equations, 1 missing\\n  second \\\\\"quoted\\\\\" line\"\\n\"@@LANGEND@@\"\\n'\n"
+                "printf '\"@@LANGERR:sim@@\"\\n\"Warning: Subscript out of bounds\\\\nin the simulation\"\\n\"@@LANGEND@@\"\\n'\n")
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'BrokenMissingEq', stop_time=10.0, tolerance=1e-10, intervals=10, omc=self.fake_omc(tmp, body))
+        self.assertIn('Too few equations, 1 missing', run['diag'])
+        self.assertIn('second "quoted" line', run['diag'])                     # \" を戻す
+        self.assertIn('Subscript out of bounds', run['diag'])
+        self.assertIn('in the simulation', run['diag'])                       # \n を戻す
+        self.assertEqual(run['diag'].count('Too few equations'), 1)
+        self.assertEqual(run['check']['equations'], 7)                        # check.txt が空でも、標準出力の checkModel の文から読む
+        self.assertIn('The model has 7 equation(s)', run['check_text'])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say({**run, 'simulate': True})
+        self.assertIn('LANG-DIAG|BrokenMissingEq|Error - Too few equations, 1 missing', out.getvalue())
+
+    def test_the_same_diagnostic_on_stdout_and_in_the_file_is_kept_once(self):
+        # 1.28.0-dev: getErrorString は読むと消えるので、片方にだけ出るはずだが、両方に出ても重ねない
+        body = ("printf 'Error: dup message' > err_check.txt\n"
+                "printf '\"@@LANGERR:check@@\"\\n\"Error: dup message\"\\n\"@@LANGEND@@\"\\n'\n")
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'BrokenMissingEq', stop_time=10.0, tolerance=1e-10, intervals=10, omc=self.fake_omc(tmp, body))
+        self.assertEqual(run['diag'].count('dup message'), 1)
+
     def test_diagnostic_lines_are_printed_with_the_prefix(self):
         run = {'model': 'BrokenMissingEq', 'mods': '', 'omc': 'v1', 'check_text': 'Check of X failed with 1 error(s).', 'diag': 'Error: too few\n  second line'}
         import contextlib
