@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8 を書き、書いたページは 5 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S260 で L1-3 と L2-7 を書き、書いたページは 7 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -14,7 +14,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | --- | --- |
 | 多層壁や分割した配管を、同じ式の繰り返しでなく `for` と配列で書くには | [L1-1](l1-1-arrays-for.md)・[L2-1](l2-1-array-rules.md) |
 | パラメータの束・列挙型・型の別名を、どう定義して使うか。関数はどこまで書けるか | [L1-2](l1-2-record-enum.md)・L2-2（準備中） |
-| サーモスタットや運転の切り替えを `when` で書くには。滑らかに書き換えるには。状態機械は | L1-3・L2-7・L3-1（準備中） |
+| サーモスタットや運転の切り替えを `when` で書くには。滑らかに書き換えるには。状態機械は | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md)・L3-1（準備中） |
 | `checkModel` が通らない。式が足りない・多い・構造的に特異と言われた。初期化に失敗した | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md)・L2-9・L3-2（準備中） |
 | 名前がどこから来たのか分からない。`inner` が見つからないと言われた。`redeclare` が通らない | L2-3・L2-4（準備中） |
 | `annotation` は何を決めるのか。単位の警告の意味は。`displayUnit` を替えると式は変わるか | L1-4・L2-5（準備中） |
@@ -108,7 +108,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | --- | --- | --- | --- | --- | --- |
 | L1-1 | [配列と for 方程式](l1-1-arrays-for.md) | 多層壁や分割した配管を 1 つの for 方程式で書く。配列の宣言・size・fill・sum と、要素ごとの式の数え方（MSL だけのモデルを omc で実行する） | `03-language.md:55`・10 章 | omc で実行（MSL だけ） | あり |
 | L1-2 | [record・enumeration・型の別名](l1-2-record-enum.md) | パラメータの束を record にする。列挙型と type の定義を 1 つのモデルで使う。operator record は名前まで | `03-language.md:22` | omc で実行（MSL だけ） | あり |
-| L1-3 | 離散事象の書き方 | when・pre・edge・sample・reinit を 1 つのサーモスタットで書き分ける。事象の挙動そのものは solvers L1-7・L1-10 へ降りる | `03-language.md:74`・solvers L1-7 | omc で実行（MSL だけ） | 準備中 |
+| L1-3 | [離散事象の書き方](l1-3-discrete-events.md) | when・pre・edge・sample・reinit を 1 つのサーモスタットで書き分ける。事象の挙動そのものは solvers L1-7・L1-10 へ降りる | `03-language.md:74`・solvers L1-7 | omc で実行（MSL だけ） | あり |
 | L1-4 | annotation の読み方 | experiment・Icon・Dialog・choices・uses が何を決めるか。式ではなくツールへの指示であることを omc の結果で確かめる | `03-language.md:53` | omc で実行（MSL だけ）・読むだけ | 準備中 |
 | L1-5 | [エラーと警告の読み方と最小例への縮小](l1-5-read-diagnostics.md) | 壊したモデルを omc に掛けて診断を読む。最小例への縮小と段階的に足す手順（診断の文面は版で違う） | `03-language.md:151` | 壊したモデルを omc に掛ける | あり |
 | L1-6 | linearize と状態空間の入口 | MSL の PID の例を omc の linearize で A・B・C・D にし、手計算の行列と照合する | `28-controls.md:1`・`03-language.md:55` | omc で実行（MSL だけ）・Python | 準備中 |
@@ -124,7 +124,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-4 | inner・outer と置換の落とし穴 | inner と outer の探索の規則と、inner が無いときの診断。redeclare と constrainedby が失敗する形 | `09-fluid-media.md:47`・`06-design.md:29` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
 | L2-5 | 単位と displayUnit | SI 型・unit・displayUnit・quantity の関係と、単位が合わないときの検査。表示の単位を替えても式は変わらないこと | `03-language.md:34` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
 | L2-6 | 媒体の構造と選び方 | Medium の中身（状態・基本関数・変数）と、水・不圧縮・理想気体・IF97 の違い。湿り空気は hvac L3-1・冷媒は hvac L3-4 へ降りる | `09-fluid-media.md:47`・hvac L3-1 | omc で実行（MSL だけ） | 準備中 |
-| L2-7 | 不連続の滑らかな置き換え | noEvent・smooth・事象を避ける書き方。切り替えの式を滑らかにしたとき、事象の数と結果がどう変わるか | L1-3・solvers L1-7 | omc で実行（MSL だけ） | 準備中 |
+| L2-7 | [不連続の滑らかな置き換え](l2-7-smooth-noevent.md) | noEvent・smooth・事象を避ける書き方。切り替えの式を滑らかにしたとき、事象の数と結果がどう変わるか | L1-3・solvers L1-7 | omc で実行（MSL だけ） | あり |
 | L2-8 | [式の過不足と構造的特異](l2-8-singular-systems.md) | 方程式が足りない・多い・構造的に特異な形を作り、診断から原因の式を絞って直す。Rumoca の構造的特異は solvers L3-4 へ降りる | `03-language.md:76`・L1-5 | 壊したモデルを omc に掛ける | あり |
 | L2-9 | 初期化の失敗を読む | 初期化が失敗したログの読み方と、start・fixed を足して直す手順。初期化の理論は solvers L1-9 へ降りる | solvers L1-9・L1-5 | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
 | L2-10 | 極・固有値・伝達関数 | 線形化した A から極と安定を見る。伝達関数への変換と、ステップ応答の標準ライブラリだけの計算 | L1-6 | Python・omc で実行（MSL だけ） | 準備中 |
@@ -185,6 +185,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 壁を N 個のセルに分けたときの式と変数の数、誤差の次数、壊したモデルの診断 | [L1-1](l1-1-arrays-for.md) | `src/marimo/dd_language_arrays.py` |
 | 3 つの層を record の表と列挙型で書く式と変数の数、スライスと条件付き宣言の式の数、壊したモデルの診断 | [L1-2](l1-2-record-enum.md)・[L2-1](l2-1-array-rules.md) | `src/marimo/dd_language_arrays.py`（L1-1 と同じノート） |
 | 誤りの種類ごとの診断の段、縮小の各段の式と変数の数、式と未知数の対応（最大マッチング）、接続の誤りの結果 | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md) | `src/marimo/dd_language_diag.py` |
+| サーモスタットの帯と入切・事象の数、`pre`・`edge`・`reinit` の結果、事象を作らない書き方の事象・刻み・棄却の数 | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md) | `src/marimo/dd_language_events.py` |
 
 ### 確かめる問い
 
@@ -192,6 +193,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | --- | --- | --- | --- |
 | 配列と for 方程式・record と列挙型・配列の規則（L1-1・L1-2・L2-1） | [exercises/arrays.md](exercises/arrays.md) | 手計算・実行・誤り | 9 |
 | 診断の読み方・式の過不足と構造的特異（L1-5・L2-8） | [exercises/diag.md](exercises/diag.md) | 手計算・実行・誤り | 6 |
+| 離散事象の書き方・不連続の滑らかな置き換え（L1-3・L2-7） | [exercises/events.md](exercises/events.md) | 手計算・実行・誤り | 6 |
 
 ## この資料の数値
 
