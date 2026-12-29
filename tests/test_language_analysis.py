@@ -31,6 +31,7 @@ import analysis as AL  # noqa: E402
 import data_io as DIO  # noqa: E402
 import language_events as EV  # noqa: E402
 import omc_run as O  # noqa: E402
+import regress as RG  # noqa: E402      # S287: the exercises of L3-6
 import _dd_language as dd  # noqa: E402
 import test_deep_dive_shape as S  # noqa: E402
 
@@ -699,6 +700,25 @@ def _():
     return [AL.compare_results(ref, new, ['h']).diff['h'].max, AL.jump_time_errors(ref, new, 'h')[0]]
 
 
+@check('L3-6-1')
+def _():
+    return [1e-4 / 9.25e-6, 1e-5 / 7.7e-8, RG.margin(1e-5, 7.7e-8)]
+
+
+@check('L3-6-2')
+def _():
+    allowed = RG.allowed_difference(1e-8)
+    tight = RG.allowed_difference(1e-10)
+    return [1000.0, allowed, RG.margin(allowed, 4e-6), tight, 4e-6 / tight]
+
+
+@check('L3-6-3')
+def _():
+    row = next(r['text'] for r in csv.DictReader((ROOT / 'data/language-ci-1272/values_run52487171643.csv').open(encoding='utf-8')) if r['model'] == 'FnHoldExt')
+    q, exact = (float(re.search(rf'{k}: ([\d.]+)', row).group(1)) for k in ('max \\|Q - exact\\|', 'exact Q max'))
+    return [q / exact]
+
+
 class Exercises(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -707,13 +727,14 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）analysis'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-6-1', 'L1-6-2', 'L1-6-3', 'L2-10-1', 'L2-10-2', 'L2-10-3', 'L2-12-1', 'L2-12-2', 'L2-12-3'])
+        self.assertEqual(list(self.problems), ['L1-6-1', 'L1-6-2', 'L1-6-3', 'L2-10-1', 'L2-10-2', 'L2-10-3', 'L2-12-1', 'L2-12-2', 'L2-12-3', 'L3-6-1', 'L3-6-2', 'L3-6-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-6 ', self.text)
         self.assertIn('## L2-10 ', self.text)
         self.assertIn('## L2-12 ', self.text)
+        self.assertIn('## L3-6 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 

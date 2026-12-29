@@ -1,0 +1,11 @@
+key,value,note
+compare,149,compare( の呼び出しの箇所（|今 - 記録| <= tol）
+at_most,96,at_most( の呼び出しの箇所（今 <= 上限。厳密に決まる量との差）
+Check,67,Check( を直接呼ぶ箇所
+Check_computed,36,そのうち、合否を計算した式で渡す箇所
+Check_always_pass,26,そのうち、常に通る印（ok が True の定数）。見えた値を残すだけで、落とさない
+Check_always_fail,5,そのうち、常に落ちる印（ok が False の定数）。結果が出ない・例外で止まった
+guarded,28,guarded( の箇所。予想外の例外を、落ちる Check 1 つにして残りを動かす
+tolerance_of,30,tolerance_of( の箇所（SAFETY × Tolerance の許容を読む）
+safety_mentions,5,_dd_language.py に SAFETY が出る回数（定義・コメントを含む）
+lang_diag_prints,22,print に LANG-DIAG を渡す箇所（観察の行を CI のログに出す）

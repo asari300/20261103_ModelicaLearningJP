@@ -16537,6 +16537,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "how": "手元の写し（配布元の v4.1.0 と同じ。S282）の `ReleaseNotes.mo` の 1401・1411・1412 行を読み直した（L3-6）。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "MAJOR.MINOR.BUGFIX の版（4.0.0 から）。4.0.0 は互換でなく変換スクリプトつき。4.1.0 は 4.0.0 と互換（名前の変更も移動もなし）で結果は変わりえ、非互換のおそれのある変更 18 件。BUGFIX の版は公開の部分に新しい名前を足さない。",
@@ -16585,6 +16592,111 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1320,
+      "title": "BuildingsPy `buildingspy/development/regressiontest.py`（`Tester` の説明・許容 `tol`・比べる関数・時間軸の点数 `_nPoi`・`compareVars` の書き出し。掘り下げ language L3-6。全体は読んでいない）",
+      "url": "https://raw.githubusercontent.com/lbl-srg/BuildingsPy/master/buildingspy/development/regressiontest.py",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "master のソースを `curl` で取得し、`Tester` の docstring・`tol`・比べる関数・`_nPoi`・`compareVars` を書く関数・`Resources/ReferenceResults/Dymola` の行を読んだ。全体は読んでいない【未確認】。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "許容 `tol=1E-3`（x は絶対、y は絶対と相対の説明）。既定の比べ方は funnel。結果は等間隔の 101 点以下に補間。OpenModelica・OPTIMICA は `.mo` の Tolerance を読む。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1321,
+      "title": "MAP-LIB_ReferenceResults の README（本文 3 行。参照結果が MSL のリポジトリに移ったという案内。掘り下げ language L3-6）",
+      "url": "https://api.github.com/repos/modelica/MAP-LIB_ReferenceResults/readme",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "GitHub の API の応答（README）を `curl` で取得して読んだ。本文は 3 行。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "参照結果のリポジトリは読み取り専用で、結果は MSL のリポジトリに移った。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1322,
+      "title": "ModelicaStandardLibrary の `ReferenceResults` フォルダ（フォルダの名前だけ。`Modelica` と `ModelicaTest`。掘り下げ language L3-6）",
+      "url": "https://api.github.com/repos/modelica/ModelicaStandardLibrary/contents/ReferenceResults",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "GitHub の API の応答（フォルダの一覧）を `curl` で取得し、名前だけ読んだ。中身の形（`comparisonSignals.txt` の置き場所）は読んでいない【未確認】。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "フォルダは `Modelica` と `ModelicaTest` の 2 つ。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1323,
+      "title": "ModelicaStandardLibrary の README（回帰試験のバッジの行。掘り下げ language L3-6）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "README を `curl` で取得し、回帰試験のバッジの行を読んだ。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "ModelicaTest の回帰試験の状態を Dymola の試験の報告から取って表示する。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1324,
+      "title": "Buildings ライブラリ 12.1.2（手元の写しの `Resources` を数えた。配布元とは照合していない。掘り下げ language L3-6）",
+      "url": "https://github.com/lbl-srg/modelica-buildings",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "手元の Buildings 12.1.2 の写しの `Resources/ReferenceResults/Dymola`・`Resources/Scripts` を標準ライブラリだけの数え上げで読んだ（`data/language-regress/buildings.csv`）。配布元とは照合していない【未確認】。（S287）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "参照ファイル 1874 個、うち 1848 個は時刻を 2 値だけで書く。変数の行は最大 101 点。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
     }
   ],
   "existing_numbers_rechecked": [

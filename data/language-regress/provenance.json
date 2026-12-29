@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-30",
+  "buildings": "Buildings 12.1.2",
+  "msl": "Modelica 4.1.0+maint.om",
+  "command": "python3 src/Python/language/refresh_regress.py [<OpenModelica の library のフォルダ>]",
+  "note": "notebooks.csv ... ledger.csv are counted in this repository by AST and by file (omc is not run; omc_calls come from a stand-in that records the calls and returns no result). buildings.csv and library_lines.csv were counted in a local copy of Buildings 12.1.2 and Modelica 4.1.0+maint.om; the copies were not compared with the upstream tags (not checked). The MSL copy has no ModelicaTest, so no count of test models is written. The facts about BuildingsPy (default tol, the 101-point grid, the funnel comparison) were read in regressiontest.py of the master branch fetched on 2026-12-30 (sha256 in `fetches`); the page does not copy its text.",
+  "fetches": [
+    {
+      "n": 1,
+      "url": "https://api.github.com/repos/modelica/ReferenceResults/readme",
+      "http": 404,
+      "used": false
+    },
+    {
+      "n": 2,
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/README.md",
+      "http": 200,
+      "sha256": "1f876fc79e1133ba9bb24e986f94260ea1820ce9a40f3941e4b5c69c674afb36",
+      "used": "the ModelicaTest regression-test badge"
+    },
+    {
+      "n": 3,
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/master/CONTRIBUTING.md",
+      "http": 200,
+      "sha256": "9402452fcaf4323ef5bddd8a24dd8deab39bbc5a40dfbab95df89c2b18fbe3a3",
+      "used": false
+    },
+    {
+      "n": 4,
+      "url": "https://api.github.com/repos/modelica/MAP-LIB_ReferenceResults/readme",
+      "http": 200,
+      "sha256": "1942a5381f7074e6224b352d3366074e532c36f42773b5934511e176890cde29",
+      "used": "the repository is read-only; the results moved into the ModelicaStandardLibrary"
+    },
+    {
+      "n": 5,
+      "url": "https://api.github.com/repos/modelica/ModelicaStandardLibrary/contents/ReferenceResults",
+      "http": 200,
+      "sha256": "822a30b4b51b8ed6b79bb98e99cc5e6003a1850d7f813a6f5c42360b9b2f7e62",
+      "used": "two folders: Modelica and ModelicaTest"
+    },
+    {
+      "n": 6,
+      "url": "https://raw.githubusercontent.com/lbl-srg/BuildingsPy/master/buildingspy/development/regressiontest.py",
+      "http": 200,
+      "sha256": "5932abffb3097a836acdeff788c67d2416d0e935853ac2dad4d21437923b1193",
+      "used": "Tester: tol, funnel, the 101-point grid, compareVars"
+    }
+  ]
+}
