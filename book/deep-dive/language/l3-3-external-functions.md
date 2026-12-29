@@ -27,9 +27,9 @@ end lossC;
 
 ## 引数の対応
 
-既定の対応は入力が `Real`→`double`、`Integer`・`Boolean`・列挙型→`int`、`String`→`const char *` で、出力は同じ型へのポインタです [1300]。戻り値が 1 つで、外部呼び出しを式（`q = ext_loss(...)`）で書けば、C の戻り値になります [1300]。呼び出しの引数は成分の参照・定数・`size(配列, 次元)` だけが書けます [1300]。
+既定の対応は入力が `Real`→`double`、`Integer`・`Boolean`・列挙型→`int`、`String`→`const char *` で、出力は同じ型へのポインタです [1300]。外部呼び出しを式（`q = ext_loss(...)`）で書くと、左辺の出力が C の戻り値になり、ほかの出力はポインタです。列挙型は 1 から数えた整数です [1300]。`String` を返せるのは、文字列リテラル・入力の文字列・`ModelicaAllocateString` で確保した文字列のポインタです [1300]。呼び出しの引数は成分の参照・定数・`size(配列, 次元)` だけが書けます [1300]。
 
-配列は明示の呼び出しでは大きさも自分で渡します。`ExtInterp` は表（L2-11 の 6 行）の線形補間を C で行い、`external "C" v = ext_interp(x, y, size(x, 1), u)` と書きます。C は `double ext_interp(const double *x, const double *y, size_t n, double u)` で、`size(…)` の引数は `size_t` です [1300]。配列は行優先で渡り、入力は `const` のポインタです [1300]。C の関数が入力を書き換えてはいけません [1300]。`ExtInterp` も `ExtLoss` と同じく、`T` の最大誤差は 1.3e-8 で、`Modelica` で書いた `ToutMo`・`QMo`・`Tmo` との差は全部の行（182 行）で 0 でした。CI の 1.27.2 も同じ（182 行・9 列、1.3e-8、差 0）です。
+配列は明示の呼び出しでは大きさも自分で渡します。呼び出しを書かないと、配列のあとに大きさが `size_t` で続きます [1300]。`ExtInterp` は表（L2-11 の 6 行）の線形補間を C で行い、`external "C" v = ext_interp(x, y, size(x, 1), u)` と書きます。C は `double ext_interp(const double *x, const double *y, size_t n, double u)` で、`size(…)` の引数は `size_t` です [1300]。配列は行優先で渡り、入力は `const` のポインタです [1300]（手元の omc で 2 × 3 を確認）。C の関数が入力を書き換えてはいけません [1300]。`ExtInterp` の `T` の最大誤差は 1.3e-8 で、`Modelica` で書いた `ToutMo`・`QMo`・`Tmo` との差は全部の行（182 行）で 0 でした。CI の 1.27.2 も同じ（182 行・9 列、1.3e-8、差 0）です。`Include` のプロトタイプが `int` なのに Modelica が `Real` を渡す例は、止まらず切り捨てた値が C に渡りました（手元の 1 例）。
 
 ## ExternalObject: 確保と解放
 
@@ -69,5 +69,5 @@ C が呼び出しの間に持つ記憶は、`ExternalObject` から継ぐクラ�
 ## 出典
 
 - 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。CI の omc 1.27.2 は run 52575472434（main の dea3cea、15 ジョブすべて success）の `openmodelica` ジョブのログで 7 モデルが動いた（写しは `data/language-ci-1272/diag_run52575472434.csv`）。手元との行ごとの比較は `data/language-ci-1272/provenance.md`。C のコンパイラの根拠は、前の run 52555870175 の `clang` の行の写し（`data/language-ci-1272/clang_run52555870175.txt`）にも残る。
-- [1300] [Modelica 言語仕様 3.6 第 12 章 Functions](https://specification.modelica.org/maint/3.6/functions.html)（確認日 2026-12-30。12.9 の全体を読んだ。引数と戻り値の対応、配列と `size_t`、`Include`・`IncludeDirectory`・`Library` の注釈、`ExternalObject` の規則。12.9.5 の例は冒頭だけ、12.9.6 の `ModelicaMessage` 系は一覧だけ。FORTRAN 77 は読んでいない）。
+- [1300] [Modelica 言語仕様 3.6 第 12 章 Functions](https://specification.modelica.org/maint/3.6/functions.html)（確認日 2026-12-30。12.9 の全体を読んだ。引数と戻り値の対応、配列と `size_t`、`Include`・`IncludeDirectory`・`Library` の注釈、`ExternalObject` の規則。12.9.5 の例 3 つと 12.9.6 の文字列確保は S290 で読んだ。`ModelicaMessage` 系は一覧だけ。FORTRAN 77 は読んでいない）。
 - 【未確認】`Library`・`LibraryDirectory` で作った共有ライブラリの呼び出し。C89 モードでのコンパイル（omc の既定の旗で、`-std` は指定していない）。FORTRAN 77。Windows・macOS。`IncludeDirectory` の解決は 1 つの配置だけ（1.27.2 も同じ配置）。

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S290 言語の資料 data の独立の監査 — GlobeMode</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="GlobeMode S290 言語の資料 data の独立の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S290 · 2026-12-30 · 言語の資料</span>
+  <h1>data の 3 ページの独立の監査</h1>
+  <p class="lead">L1-7・L2-11・L3-3 を、書き手の計算を使わずに確かめた。</p>
+  <div class="big">確認できた指摘は <b>6 件</b>。ほとんどの数字は合い、直したのは言いすぎと 1 つの誤りだった。</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>MATv4 の読み手と室の厳密解を、書き手の <code>data_io.py</code> と別に書いた</li>
+    <li>仕様 3.6 の 12.9 と MSL の説明を原文で読み、引用 39 行を表にした</li>
+    <li>手元の omc を 3 プロセス動かし、記録と同じ <code>.mat</code> がバイト単位で再現した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>直したこと</h1>
+  <table>
+    <tr><th>場所</th><th>直し</th></tr>
+    <tr><td>L1-7</td><td>「1000 s ごと」を 100 s に。転置は <code>name</code>・<code>description</code>・<code>dataInfo</code> だけ</td></tr>
+    <tr><td>L2-11</td><td>一定の補間の <code>LastTwoPoints</code> は直線（24 度・1200 W）</td></tr>
+    <tr><td>L3-3</td><td>戻り値・配列・列挙型・<code>int</code> への切り捨て</td></tr>
+    <tr><td>data_io</td><td><code>table_y</code> の同じ誤りと、書き手の試験の固定</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>向きの決め方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="保存の寸法と手引きの寸法の比較">
+    <rect class="svg-box-accent" x="40" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">保存の寸法</text>
+    <line class="svg-line" x1="240" y1="130" x2="560" y2="130"/>
+    <rect class="svg-box" x="560" y="90" width="200" height="80" rx="10"/>
+    <text class="svg-text-b" x="660" y="136" text-anchor="middle">手引きの寸法</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_data_audit</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">49</span><span class="l">独立の試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">確認できた指摘</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">omc のプロセス</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li><code>NODE_TOL</code> を 1e-6 s に狭めるか（既定は変えない）</li>
+    <li>滑らかな補間の 45 度・1650 W の理由</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

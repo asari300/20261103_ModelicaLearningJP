@@ -1,0 +1,40 @@
+source,section,quoted words,supports,verdict
+Modelica 3.6 12,12.9,The only permissible kinds of expressions in the argument list are component references; scalar constants; and the function size applied to an array and a constant dimension number,L3-3 呼び出しの引数は成分の参照・定数・size(配列 次元) だけ,合う
+Modelica 3.6 12,12.9,it is assumed that it contains an actual prototype and no prototype shall be automatically generated,L3-3 Include があるとき プロトタイプは自動で作られず Include に在るものと見なされる,合う
+Modelica 3.6 12,12.9,In that case the input argument pointers shall be const pointers,L3-3 の例（const double *）,合う。ページは const の要求を配列の節にだけ書いている
+Modelica 3.6 12,12.9.1.1,Real double double * Integer int int * Boolean int int * String const char * const char ** Enumeration type int int *,L3-3 引数の対応の表,合う
+Modelica 3.6 12,12.9.1.1,An exception is made when the argument is of the form size(…; …). In this case the corresponding C type is size_t,L3-3 size(…) の引数は size_t,合う
+Modelica 3.6 12,12.9.1.1,The valid return values for an external function returning a String are / A string given as String input / A pointer to a C string literal / A pointer returned by one of the string allocation functions,L3-3 に無い（String の戻り値）,欠け。手元の実験（ExtAuditA）で リテラルの返しは動いた
+Modelica 3.6 12,12.9.1.1,The ith enumeration literal is mapped to integer value i; starting at 1,L3-3 列挙型 → int,合う。手元の実験で 1 から数えることを確かめた
+Modelica 3.6 12,12.9.1.2,an array is passed by its address followed by n arguments of type size_t with the corresponding array dimension sizes,L3-3 配列の渡し方（明示の呼び出しが無いとき）,欠け。ページは明示の呼び出しの形だけ。手元の実験（ExtAuditB）で確かめた
+Modelica 3.6 12,12.9.1.2,Arrays are stored in row-major order when calling C functions,L3-3 配列は行優先,合う。手元の実験（ExtAuditB）で 2 x 3 の行列が行優先で渡ることを確かめた
+Modelica 3.6 12,12.9.1.2,Array inputs to C-functions are const-pointers; indicating that the arrays shall not be changed,L3-3 入力は const のポインタ C は入力を書き換えない,合う
+Modelica 3.6 12,12.9.2,If there is a single output parameter and no explicit call of the external function; or if there is an explicit external call in the form of an equation; in which case the LHS must be one of the output parameters; the external routine is assumed to be a value-returning function,L3-3 戻り値が 1 つで 外部呼び出しを式で書けば C の戻り値になる,言い足りない。出力が 2 つでも 式の形なら左辺の出力が戻り値になり 呼び出しを書かない 出力 1 つの形も戻り値。ページを直した
+Modelica 3.6 12,12.9.3,An external function is not allowed to internally change the inputs,L3-3 C の関数が入力を書き換えてはいけない,合う
+Modelica 3.6 12,12.9.4,The included code should be valid C89 code,L3-3 Include の中身は C89,合う
+Modelica 3.6 12,12.9.5.2,void myfoo(double; double *; int; int *);,L3-3 出力が 2 つの関数,ページに無い。手元の実験（ExtAuditA の two）で ポインタで渡ることを確かめた
+Modelica 3.6 12,12.9.5.3,double myfoo(double; int; int *);,L3-3 戻り値と出力が 1 つずつ,ページに無い。手元の実験（ExtAuditA の both）で確かめた
+Modelica 3.6 12,12.9.6.2,The allocated memory is owned by the Modelica simulation environment,L3-3 に無い（ModelicaAllocateString）,ページは一覧にも触れていない。手元では実験していない
+Modelica 3.6 12,12.9.7,The constructor function is called exactly once before the first use of the object,L3-3 constructor は最初の使用の前に 1 回,合う
+Modelica 3.6 12,12.9.7,the destructor is called exactly once; after the last use of the object; even if an error occurs,L3-3 destructor は最後の使用の後に 1 回,合う。ページは 誤りで止まるときも呼ばれる という部分を書いていない
+Modelica 3.6 12,12.9.7,shall have exactly two function definitions; called constructor and destructor; and shall not contain other elements,L3-3 constructor と destructor の 2 つだけ,合う
+Modelica 3.6 12,12.9.7,The constructor shall not assume that pointers sent to the external object will remain valid for the life-time of the external object,L3-3 ExtObject は constructor が表を確保して写す,合う。写す理由の文
+Modelica 3.6 12,12.9.7,An external object class shall be of the specialized class class,L3-3 ExtObject の class ExtTab,合う
+Modelica 3.6 12,12.9.7,An ExternalObject used as input argument or return value of an external C function is mapped to the C type void*,L3-3 C の側では void *,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1774,CombiTimeTable,= 2: Extrapolate by using the derivative at the first/last table points if outside of the table scope / If smoothness is LinearSegments or ConstantSegments this means to extrapolate linearly through the first/last two table points,L2-11 LastTwoPoints は最後の 2 行の直線,合う。ConstantSegments でも直線と書く（ページは未確認としていた）。手元の実験で確かめた
+MSL 4.1.0+maint.om Blocks/Sources.mo:1772,CombiTimeTable,extrapolation = 1: Hold the first or last value of the table,L2-11 HoldLastPoint,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1779,CombiTimeTable,= 3: Periodically repeat the table data,L2-11 Periodic,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1743,CombiTimeTable,Discontinuities are allowed for (constant or) linear interpolation; by providing the same time point twice in the table,L2-11 同じ時刻を 2 行書くとジャンプ,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1788,CombiTimeTable,If time < startTime; no interpolation is performed and the offset is used as ordinate value for all outputs,L2-11 startTime より前の出力は offset,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1800,CombiTimeTable,For interpolation by constant segments time events are always generated at interval boundaries,L2-11 一定の補間は節点が時間事象,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1829,CombiTimeTable,e.g.; time = 5.0; the output y = 23.0 (i.e.; extrapolation via last 2 points),L2-11 の表の外挿の定義（試験で同じ表を自前の評価で読んで 23 を確かめた）,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1898,CombiTimeTable,the first two characters in the file need to be,L2-11 テキストの表の先頭が #1,合う
+MSL 4.1.0+maint.om Blocks/Sources.mo:1881,CombiTimeTable,double tab1(6;2)   # comment line,L2-11 double tab(6;3) のような宣言と # の注釈,合う。型は double か float
+MSL 4.1.0+maint.om Blocks/Sources.mo:1908,CombiTimeTable,Number separators are spaces,L2-11 数を行の順に並べる,合う。ページは 空白だけを例にしている
+MSL 4.1.0+maint.om Blocks/Sources.mo:1871,CombiTimeTable,Non-numeric data is not supported (in the lines following the header lines),L2-11 数字でない行は読めない,合う
+MSL 4.1.0+maint.om Blocks/Types.mo:6,Smoothness,ContinuousDerivative / Akima spline interpolation / ConstantSegments,L2-11 補間の 3 つ,合う
+OpenModelica User's Guide 1.27.2 Technical Details,MATv4 Result File Format,If Aclass(4;:) is binTrans; all matrices need to be transposed / even matrices that do not change during simulation (such as name and description),L1-7 binTrans のとき 変数ごとの行列は転置して書かれる,言い足りない。手元の 2 つの .mat では name・description・dataInfo の寸法がその転置（11 x 14 など）で Aclass・data_1・data_2 は手引きが書く寸法のまま
+OpenModelica User's Guide 1.27.2 Technical Details,MATv4 Result File Format,Each row contains the values of a variable at the sampled times / The corresponding time stamps are stored in data_2(1;:),L1-7 data_2 は 1 行が 1 変数,合う。保存の寸法（4 x 22）がそのまま
+OpenModelica User's Guide 1.27.2 Technical Details,MATv4 Result File Format,If it is an n x 1 matrix it contains the values of parameters / If it is an n x 2 matrix; the first and second column signify start and stop-values,L1-7 data_1 の列は開始と終了の値,合う。手元の 7 x 2 の先頭の行は時刻の開始と終了（0 と 20000）で パラメータは 2〜7 行目
+OpenModelica User's Guide 1.27.2 Technical Details,MATv4 Result File Format,Is an n x m character (int8) matrix / m is the length of the longest variable,L1-7 name は 11 x 14,手引きは m を最長の名前の長さと書くが 手元は最長 + 1（NUL 1 つ分）。ページは m を書いていない
+OpenModelica User's Guide 1.27.2 Technical Details,MATv4 Result File Format,dataInfo(i;4) is -1 in OpenModelica to signify that the value is not defined outside the time range. 0 keeps the first/last value,L1-7 dataInfo の 4 つ目,合う
