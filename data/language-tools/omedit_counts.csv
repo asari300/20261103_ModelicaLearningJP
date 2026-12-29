@@ -1,0 +1,13 @@
+key,value,note
+browsers,4,動かしてドッキングできるブラウザ（Libraries・Documentation・Variables・Messages）
+perspectives,4,perspective（Welcome・Modeling・Plotting・Debugging）
+menus,9,見出しが Menu の節（File・Edit・View・SSP・Simulation・Sensitivity Optimization・Debug・Tools・Help）
+simulation_menu_items,9,Simulation メニューの項目
+message_kinds,6,Messages Browser の誤りの種類（Syntax・Grammar・Translation・Symbolic・Simulation・Scripting）
+plot_sections,5,2D Plotting の Types of Plotting の見出し（Time Plot・Plot Parametric・Array Plot・Array Parametric Plot・Diagram Window）
+options_sections,23,Options の節（見出しが Options で終わるもの）
+simulation_phases,3,Simulating a Model の 3 段（翻訳・コンパイル・実行）
+guide_Placement,0,取得した本文に Placement が出てくる回数（大文字小文字を区別しない）
+guide_HideResult,0,取得した本文に HideResult が出てくる回数
+guide_connect_call,0,取得した本文に connect( が出てくる回数
+guide_preferredView,1,取得した本文に preferredView が出てくる回数（Options の Default View の説明）

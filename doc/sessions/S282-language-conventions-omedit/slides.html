@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S282 ライブラリの規約（L3-5）と OMEdit の使い方（L3-7） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S282 language-conventions-omedit">
+
+<section class="slide" id="S01">
+  <span class="tag">S282 · 2026-12-29 · 言語と道具</span>
+  <h1>L3-5 ライブラリの規約と L3-7 OMEdit の使い方</h1>
+  <p class="lead">どちらも読むだけのページ。omc も OMEdit の画面も動かしていない。</p>
+  <div class="big">MSL 4.1.0 の <code>package.order</code> は <b>388</b> 個とも子を全部載せる。この教材のライブラリは 14 の約束のうち <b>7 を守らない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L3-5（命名・ファイルの並び・版と互換・版を上げる約束）と L3-7（OMEdit の手引き 1.27 を読む）のページ、演習 6 問、ノート <code>dd_language_tools.py</code> を足した（書いたページは 22）</li>
+    <li>MSL 4.1.0 の写しと変換スクリプト、手引きの本文を数えて記録にし、ページの数字を試験で照合した</li>
+    <li>この教材の 2 つのライブラリが約束を守るかを表にした。<b>直していない</b></li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>MSL 4.1.0 の写しを数えた</h1>
+  <table>
+    <tr><th>数えたもの</th><th>値</th></tr>
+    <tr><td><code>package.order</code> と <code>package.mo</code> を持つフォルダ</td><td>388 と 388</td></tr>
+    <tr><td>関数以外の個別ファイルのうち、大文字始まり</td><td>2033 のうち 2031</td></tr>
+    <tr><td>変換スクリプトの行頭の呼び出し</td><td>324（<code>convertClass</code> 173）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>この教材のライブラリ（14 行）</h1>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5</span><span class="l">守る</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">守らない</span></div>
+    <div class="kpi"><span class="n">2</span><span class="l">該当せず</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>規約に合わない所</td><td>直さず、所有者の判断に挙げる</td><td>このセッションは読む資料。モデルの変更は別</td></tr>
+    <tr><td>OMEdit</td><td>手引きの記述だけを書く。画面は動かさず、図は写さない</td><td>確かめていないことは【未確認】と分ける</td></tr>
+    <tr><td>ノート</td><td>omc のセルを持たない（<code># no-mo:</code>）</td><td>読むだけのページ。試験の形を、このノートだけ外した</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 src/Python/language/tools.py "$HOME/.openmodelica/libraries/Modelica 4.1.0+maint.om"
+.venv/bin/python -m unittest tests.test_language_tools</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">20</span><span class="l">新しい試験</span></div>
+    <div class="kpi"><span class="n">6</span><span class="l">出典の取得</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>所有者の判断待ち 7 件（解説書の「次回」）</li>
+    <li>GUI を動かす確認と、omc 1.28.0-dev の OMEdit が手引きと違うかは未確認</li>
+    <li>L2-13 だけが <code>tools</code> の持ち分に残る</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

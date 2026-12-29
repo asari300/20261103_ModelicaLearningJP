@@ -1,6 +1,6 @@
 # `src/marimo/`: 章と掘り下げ資料のノートブック
 
-ノートブックは 85 本ある（2026-12-29 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 49 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、空調・熱 16 本の `dd_hvac_*.py`、言語と道具 7 本の `dd_language_*.py`、下の 6 つの節）。`_` で始まる 7 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
+ノートブックは 86 本ある（2026-12-29 に数えた）。章のノート 36 本（`chNN_<slug>.py`、下の最初の表）と、掘り下げ資料のノート 50 本（ソルバー 12 本の `dd_solver_*.py`、最適化 14 本の `dd_optimization_*.py`、空調・熱 16 本の `dd_hvac_*.py`、言語と道具 8 本の `dd_language_*.py`、下の 6 つの節）。`_` で始まる 7 本（`_common.py`・`_dd_*.py`）は共有の部品で、ノートではない。付録 A（[Notebook で学ぶ](../../book/appendix/notebooks/index.md)）が、OMNotebook・Jupyter（Julia）と比べて選び方を書いている。
 
 小さな章ごとに、スライド・解説へのリンク・図・対話・`.mo` の実行を 1 本の marimo ノートブック（`chNN_<slug>.py`）にまとめる（S053）。本文（`book/chapters/`）が正本で、ノートブックは本文を写さない。
 
@@ -146,7 +146,8 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 | [dd_language_units.py](dd_language_units.py) | [L1-4](../../book/deep-dive/language/l1-4-annotations.md)・[L2-5](../../book/deep-dive/language/l2-5-units-displayunit.md) | 設定温度の選択（K で書いた値と、22 を K と読んだ罠の室温）、`-override` の Q の選択（厳密解）、omc のボタン（annot のモデルの検査と実行。状態 T だけを必ず読む。列・`-override`・`experiment` の既定・単位の警告は起きたことを LANG-DIAG に出すだけ）。S266 |
 | [dd_language_analysis.py](dd_language_analysis.py) | [L1-6](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10](../../book/deep-dive/language/l2-10-poles-tf.md)・[L2-12](../../book/deep-dive/language/l2-12-compare-results.md) | 手計算の行列と omc の線形化の表（状態の並びの取り違えを含む）、P の Kp の選択（極と時定数）、PI の Kp の選択（極とステップ応答の図）、omc のボタン（analysis のモデルを検査・実行し、同じ呼び出しで `linearize`。必ず読むのは式と変数の数・状態の時間応答・放射の部屋の T と、1.27.2 と手元で同じだった `linearize` の量（状態・入力・出力の数と名前の並び、手計算の行列との相対差、記号の線形化、放射の部屋の A・B）。行列の最後の桁・結果の行数は LANG-DIAG に出すだけ）、L2-12 の節（`ThermoWhen` の 3 つの結果の記録の照合と、許容・補間・比べる量を選ぶ表。omc は呼ばない）。S275・S283 |
 | [dd_language_data.py](dd_language_data.py) | [L1-7](../../book/deep-dive/language/l1-7-result-files.md)・[L2-11](../../book/deep-dive/language/l2-11-time-tables.md) | `.mat` の変数の選択（標準ライブラリだけの読み手が返す `dataInfo` と値）、表の読み方の選択（記録）、外挿と終わりの時刻の選択（厳密解）、omc のボタン（data のモデルの実行。必ず読むのは T の厳密解との最大誤差と、csv の式・変数の数だけ。mat の中身・滑らか・周期・壊した表の診断は起きたことを LANG-DIAG に出すだけ。STRICT の omc の実行は 12 回）。S280 |
-| [_dd_language.py](_dd_language.py) | （部品） | 上の 7 本と、これから足す持ち分のノートが共有する、omc の実行（method と実験の注釈を必ず渡す）、記録の読み出しと照合、STRICT の照合の関数 |
+| [dd_language_tools.py](dd_language_tools.py) | [L3-5](../../book/deep-dive/language/l3-5-library-conventions.md)・[L3-7](../../book/deep-dive/language/l3-7-omedit.md) | 読むだけのページのノート。omc のセルも `_dd_language.py` も使わない（`# no-mo:`）。名前の種類と名前の選択（1 文字目の約束）、`package.order` の形の選択（仕様 13.4.1 の扱い）、変換の規則の選択（実例の規則を 1 行のモデルに当てる文字列の書き換え）、MSL の写しを数えた記録・この教材のライブラリの表・OMEdit の手引きを数えた記録。OMEdit も omc も動かさない。S282 |
+| [_dd_language.py](_dd_language.py) | （部品） | 上の 7 本（`dd_language_tools.py` を除く）と、これから足す持ち分のノートが共有する、omc の実行（method と実験の注釈を必ず渡す）、記録の読み出しと照合、STRICT の照合の関数 |
 
 ## 開き方
 
@@ -160,7 +161,7 @@ mise run marimo:check                       # 依存を .venv-marimo に入れ�
 - 手元だけで開くには `--headless --host 127.0.0.1 -p <空いているポート> --no-token` を付ける（`marimo run` の `--host` の既定は 127.0.0.1。S101 に 05・08・09・10・12・16・21・25・29・35 章で `marimo run`、09 章で `marimo edit` が動くことを確かめた）。`marimo edit` / `marimo run` は notebook の隣に `__marimo__/session/*.json` を作る（`.gitignore` 済み）。
 - 静的な HTML への書き出しは `marimo export html src/marimo/chNN_*.py -o out.html`（コードを消すなら `--no-include-code`）。この教材はコミットしない。書き出した HTML は `cdn.jsdelivr.net` からスクリプトを読むので、オフラインでは開けない（S101、下の節）。
 - `python src/marimo/ch09_pipe_flow.py` はスクリプトとして全セルを 1 回実行する（CI がこれを使う）。UI の値は既定値で、ボタンは押されない。
-- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 49 本（約 50 分。S241・S244 の 13 本は 1 本あたり 1〜2 分。S249 の言語のノートは omc のボタンを押さない限り数秒）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
+- ブラウザで開いて部品を動かす確認は、手元だけ（CI では回さない。S153）。`.venv-browser`（`mise run browser:test` と同じ作り）と `.venv-marimo` が要り、`.venv-browser/bin/python scripts/marimo_browser_check.py [ノート ...] [--shots DIR]` で、既定は `dd_*.py` の 50 本（約 50 分。S241・S244 の 13 本は 1 本あたり 1〜2 分。S249 の言語のノートは omc のボタンを押さない限り数秒）。章のノートは `src/marimo/ch*.py --skip-label omc`（36 本、約 15 分。omc を動かすボタンは押さない。S154）。ページから部品を列挙して 1 つずつ動かし、出力が変わるか・既定に戻すと元に戻るか・ボタンの所要時間・図が空でないか・セルの例外を見る。
 
 ## 1 本の型
 

@@ -1,0 +1,23 @@
+key,value,note
+order_files,388,package.order の数
+package_mo_dirs,388,package.mo を持つフォルダの数
+order_dirs_equal,1,1 なら、2 つの集合が同じ
+order_lists_all_children,388,package.order が、そのフォルダの全部の子（フォルダと .mo）を載せている数
+mo_files,2552,全部の .mo
+guide_lists,21,package.order に UsersGuide が載っている数
+guide_first,21,そのうち、先頭の行が UsersGuide の数
+function_files,131,最初のクラスが function の個別ファイル
+function_lower,125,そのうち小文字始まり
+other_files,2033,function 以外の個別ファイル
+other_upper,2031,そのうち大文字始まり
+other_lower_type,2,小文字始まりの function 以外は、type がいくつか
+dir_Interfaces,22,Interfaces という名前のパッケージのフォルダ
+dir_Examples,20,Examples という名前のパッケージのフォルダ
+dir_BaseClasses,6,BaseClasses という名前のパッケージのフォルダ
+dir_UsersGuide,18,UsersGuide という名前のパッケージのフォルダ
+dir_Types,6,Types という名前のパッケージのフォルダ
+dir_Icons,10,Icons という名前のパッケージのフォルダ
+dir_Sources,13,Sources という名前のパッケージのフォルダ
+dir_Sensors,14,Sensors という名前のパッケージのフォルダ
+dir_Components,16,Components という名前のパッケージのフォルダ
+dir_Utilities,21,Utilities という名前のパッケージのフォルダ
