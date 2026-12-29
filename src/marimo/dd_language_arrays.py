@@ -142,7 +142,7 @@ def _(dd, mo, n_cells, t_slice):
 def _(dd, mo):
     broken = mo.ui.dropdown(options={m: m for m in dd.BROKEN}, value="BrokenMissingEq", label="壊したモデル")
     mo.vstack([
-        mo.md("## 対話 2: 診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。CI の 1.27.2 の文面は、main に入ったあとの run のログ（`LANG-DIAG|` の行）から取る。"),
+        mo.md("## 対話 2: 診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。1.27.2 の文面の写しは `data/language-ci-1272/`（CI の run 52441958705）。"),
         broken,
     ])
     return (broken,)
@@ -199,7 +199,7 @@ def _(dd, mo):
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
         f"| 記録した版の既定の積分法 | {'、'.join(_p['default_of_this_omc']['log_lines'][:1])} |",
-        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+        "| CI の 1.27.2 | run 52441958705 の `openmodelica` ジョブで実行した（文面の写しは `data/language-ci-1272/`）。 |",
     ]))
     return
 
@@ -225,7 +225,7 @@ def _(dd, mo, run_omc):
         "",
         *[dd.describe(c) for c in dd.failures(_checks)],
         "",
-        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、main に入ったあとの CI の run。",
+        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、CI の run（1.27.2 は run 52441958705）。",
     ]))
     return
 
@@ -282,7 +282,7 @@ def _(dd, mo):
     mo.md("\n".join([
         "## L1-2: 壊した例と、壊れない例",
         "",
-        "record 変数の式の不足、列挙型を整数で読む・比べる誤りは、結果が出ない。`TypeMinViolated` は `min` に反する値でも、この版は検査も実行も通す。1.27.2 の文面は main に入ったあとの CI のログ（`LANG-DIAG|` の行）から取る。",
+        "record 変数の式の不足、列挙型を整数で読む・比べる誤りは、結果が出ない。`TypeMinViolated` は `min` に反する値でも、この版は検査も実行も通す。1.27.2 の文面の写しは `data/language-ci-1272/`。",
         "",
         *_lines,
     ]))

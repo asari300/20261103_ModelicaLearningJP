@@ -18,7 +18,7 @@
 
 `for` 方程式は範囲の値ごとに 1 本のスカラー方程式に展開されます。範囲は parameter の式でなければならず、ループの変数に代入はできません [1155]。`algorithm` の `for` 文は範囲に parameter の制限がなく、代入を順に実行します [1157]。
 
-`ArrayOps` は、同じ積 `w[i]*v[i]` を 2 通りに書きます。`equation` の `for` で `z[i]` を、`algorithm` の `for` で `y[i]` と累計 `dotLoop` を求め、`dotSum = sum(z)` と比べます。N = 5 では `dotLoop` と `dotSum` はどちらも 7.5 でした。checkModel が数えた式は 12 本です。`equation` 側の 6 本（`z` の 5 本と `dotSum`）を引くと、`algorithm` の節は、代入する `y` の 5 個と `dotLoop` で 6 本分と読めます。この読みは数の突き合わせで、仕様の節は読んでいません。
+`ArrayOps` は、同じ積 `w[i]*v[i]` を 2 通りに書きます。`equation` の `for` で `z[i]` を、`algorithm` の `for` で `y[i]` と累計 `dotLoop` を求め、`dotSum = sum(z)` と比べます。N = 5 では `dotLoop` と `dotSum` はどちらも 7.5 でした。checkModel が数えた式は 12 本です。`equation` 側の 6 本（`z` の 5 本と `dotSum`）を引くと、`algorithm` の節は、代入する `y` の 5 個と `dotLoop` で 6 本分と読めます。この読みは数の突き合わせで、仕様の根拠は出典の節です。
 
 ## 壁を N 個のセルに分ける
 
@@ -78,11 +78,11 @@ N を 2 倍にすると誤差は約 1/4 になり、次数は 2 に近い値で�
 
 まず式と変数の数の差を見ます。7 本と 8 個なら 1 本足りません。次に、`for` の範囲と端の式を数えます。`BrokenMissingEq` では、omc は `Variable T[1] does not have any remaining equation` と書きますが、式が無いのは `T[N-1]`（範囲が `2:N - 2` で `T[7]` に届きません）です。診断が名指しする変数は、足りない式の持ち主とは限りません。`BrokenIndexOverrun` の 9 は N + 1 で、範囲の上端に着きます。
 
-診断の文面は版で違います。1.28.0-dev.beta.2 の checkModel は `The model is globally balanced with N equation(s) and variable(s).` と書き、1.27.2 は `Class X has N equation(s) and N variable(s).` と書きます。上の壊した例の 1.27.2 の文面は【未確認】で、main に入ったあとの CI のログから取ります。
+診断の文面は版で違います。1.28.0-dev.beta.2 の checkModel は `The model is globally balanced with N equation(s) and variable(s).` と書き、1.27.2 は `Class X has N equation(s) and N variable(s).` と書きます。鍵の語は 2 つの版で同じです（[L1-5](l1-5-read-diagnostics.md)）。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallDirect.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/errors.csv)（`provenance.json` に版と実行の条件）です。omc は 1.28.0-dev.beta.2（手元）で実行しました。**CI の 1.27.2 では main に入ったあとの run で確かめます。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルを、記録でなく、厳密に決まる量（式と変数の数、定常の直線、N 個の式の厳密解との差）と照合します。許容は `Tolerance` の 1000 倍（1e-7 K）です。
+モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallDirect.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/errors.csv)（`provenance.json` に版と実行の条件）です。omc は 1.28.0-dev.beta.2（手元）で実行しました。**CI の 1.27.2（run 52441958705）でも、照合は通りました。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルを、記録でなく、厳密に決まる量（式と変数の数、定常の直線、N 個の式の厳密解との差）と照合します。許容は `Tolerance` の 1000 倍（1e-7 K）です。
 
 ```bash
 python3 src/Modelica/language-experiments/arrays/refresh_language_arrays.py
@@ -108,10 +108,12 @@ python3 src/Modelica/language-experiments/arrays/refresh_language_arrays.py
 
 ## 出典
 
-- 確認日: 2026-12-26。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52441958705（main の 335b9c6）の `openmodelica` ジョブで実行した。その診断の文面の写しは `data/language-ci-1272/diag_run52441958705.csv`（出どころは同じフォルダの `provenance.md`）。
 - [1154] [Modelica Language Specification 3.6 の第 10 章 Arrays](https://specification.modelica.org/maint/3.6/arrays.html)（確認日 2026-12-26。10.1 と 10.1.1（添字の下限 1）、10.3.1 の `size`、10.6.2 の加減算と要素ごとの `.-` の節を読んだ。章全体は読んでいない）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-26。8.3.2 の for 方程式（範囲は parameter の式、ループの変数への代入の禁止）の節を読んだ）。
-- [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-26。3.2 の演算子の優先順位の表（範囲演算子が加減算より低い）を読んだ）。
-- [1157] [Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections](https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html)（確認日 2026-12-26。11.2.2 の for 文（範囲に parameter の制限が無いこと）の節を読んだ）。
+- [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-29。3.2 の演算子の優先順位の表（範囲演算子が加減算より低い）を読んだ。3.2 は、後置の添字 `[]` は成分の参照にしか付けられず、括弧で囲んだ式には付けられないとも書く。RangeProbe の元の形の `(1:N - 1)[N - 1]` は仕様の外の書き方で、omc が受け付けている）。
+- [1157] [Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections](https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html)（確認日 2026-12-29。11.2.2 の for 文（範囲に parameter の制限が無いこと）と、11.1.2 の algorithm の節を読んだ。11.1.2 は「左辺の変数が N 個の節は N 次元のベクトル方程式として並べ替えに入る」と書く。y のような配列の要素を 1 つずつ数えるのは、4.7 の「配列をスカラーに展開して数える」と checkModel の 12 本から読んだもので、11.1.2 に明記は無い）。
 - 厳密解（フーリエ級数と、セル中心の式の固有値）は、このページの導出と実験で、出典に結び付けていない。
-- 【未確認】`algorithm` の式の数え方を定める仕様の節（11 章の先頭の節）。OpenModelica の手引きの診断の節。1.27.2 での実行結果と診断の文面。1.27.2 の CI（run 51850642662）では、範囲の式に直接添字を付ける RangeProbe の元の形はビルドに失敗した（原因の式は未確認）。今の RangeProbe は配列の変数に入れてから読む形。式を 1 本ずつ分けたモデルは、1.27.2 でも結果が出た（run 52427415134）。
+- 1.27.2 のコード生成の不具合: `size((1:N) .- 1, 1)`（配列の式に直接 `size` を掛ける）は、checkModel は通るが、生成された C が宣言の無い関数 `add_alloc_integer_array_scalar` を呼び、clang が `call to undeclared function` で止まる（RangeSizeB と RangeProbeOriginal、run 52441958705）。`size(1:N - 1, 1)`・`(1:N - 1)[N - 1]`・`((1:N) .- 1)[1]` を 1 本ずつ書いたモデルは通った（RangeSizeA・RangeSubscriptLast・RangeSubscriptFirst）。元の RangeProbe（run 51850642662 でビルドに失敗）の原因は、この `size((1:N) .- 1, 1)` の 1 本。今の RangeProbe は配列の変数に入れてから読む形で、1.27.2 でも結果が出た。1.28.0-dev.beta.2 では 6 モデルすべて結果が出る。
+- 1.27.2 の checkModel は、式の数が合わない BrokenMissingEq（7・8）と BrokenExtraEq（9・8）も `completed successfully` と数だけを返し、止めるのは実行の段の `Too few equations` と `Too many equations` です。数・位置・鍵の文は 1.28.0-dev と同じです。
+- 【未確認】OpenModelica の手引きの診断の節。1.27.2 の文面を作る omc の版の内部（`size` の不具合の修正の有無）。

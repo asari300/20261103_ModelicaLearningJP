@@ -554,9 +554,10 @@ class NotebookClaims(unittest.TestCase):
         self.assertEqual({r['rows'] for r in dd.read_rows('arrays', 'errors.csv')}, {'62'})
 
     def test_the_provenance_says_the_ci_version_is_checked_after_the_merge(self):
-        self.assertIn('main に入ったあとの run で確かめる', self.text)
-        self.assertIn('それまでは未実行', self.text)
-        self.assertNotIn('1.27.2 で実行した', self.text)
+        # S259: main に入ったあと、CI の run 52441958705 で 1.27.2 を実行した。「あとで確かめる」「それまでは未実行」は事実に置き換えた
+        self.assertIn('run 52441958705 の `openmodelica` ジョブで実行した', self.text)
+        self.assertNotIn('main に入ったあとの run で確かめる', self.text)
+        self.assertNotIn('それまでは未実行', self.text)
 
 
 class Profile(unittest.TestCase):

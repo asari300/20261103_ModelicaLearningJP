@@ -10,7 +10,7 @@
 
 ## 配列の大きさが決まる規則
 
-`Real T[N]` の `N` は parameter か constant の式でなければなりません [1154]。大きさを `:` にすると、束縛の式（`= {1.4, 0.8, 0.12}` など）から決まります。ほかの式や algorithm からは決まりません [1154]。`SizeInferred` は `parameter Real a[:] = {1.4, 0.8, 0.12}`、`parameter Integer n = size(a, 1)`、`Real b[n] = 2 * a` と書き、`b` の合計は 4.64 で、`a` の和 2.32 の 2 倍でした。
+`Real T[N]` の `N` は parameter か constant の式でなければなりません [1158]。大きさを `:` にすると、束縛の式（`= {1.4, 0.8, 0.12}` など）から決まります。ほかの式や algorithm からは決まりません [1154]。`SizeInferred` は `parameter Real a[:] = {1.4, 0.8, 0.12}`、`parameter Integer n = size(a, 1)`、`Real b[n] = 2 * a` と書き、`b` の合計は 4.64 で、`a` の和 2.32 の 2 倍でした。
 
 大きさが変数のとき、`Integer n = 3; Real a[n];` は検査で止まります。診断は `Dimensions must be parameter or constant expression (in n).` です（`BrokenVarSize`）。
 
@@ -28,7 +28,7 @@ C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 
 配列方程式は要素ごとのスカラー方程式に展開されます。内側の式は N - 2 本で、全部で 1 + (N - 2) + 1 = N 本です。checkModel は、N = 2、4、8、16 のすべてで式 N・変数 N を数えました。`WallDirect` との最大差は、N = 8 と 16 で、全部の行・全部のセルで 0 K でした。
 
-次元が複数あるとき、添字を 1 つ減らすと、残りは `:` です [1154]。`SliceProbe` は 3 × 2 の表 `tab`（層の k と ρ）を持ち、`tab[:, 1]` が k の 3 つ組、`tab[2, :]` が 2 行目で、`sum(tab[:, 1])` は 2.32、`sum(tab[2:3, 1])` は 0.92 でした。`end` は、その次元の大きさです [1154]。`tab[2:end, 1]` は `tab[2:3, 1]` と同じで、`tab[end, 2]` は 500 でした（`SliceEnd`）。
+添字の数が次元の数より少ないと、後ろの添字は `:` と読まれます [1154]。`SliceProbe` は 3 × 2 の表 `tab`（層の k と ρ）を持ち、`tab[:, 1]` が k の 3 つ組、`tab[2, :]` が 2 行目で、`sum(tab[:, 1])` は 2.32、`sum(tab[2:3, 1])` は 0.92 でした。`end` は、その次元の大きさです [1154]。`tab[2:end, 1]` は `tab[2:3, 1]` と同じで、`tab[end, 2]` は 500 でした（`SliceEnd`）。
 
 大きさの合わないスライスは検査で止まります。`BrokenSliceSize` は、右辺を `T[1:N - 1]` と書いた（左辺は `T[2:N - 1]`）モデルで、診断は `Cannot resolve type of expression ...` と、`The operands have types Real[7], Real[6].` でした。N = 8 で、7 個と 6 個の差は 1 です。診断は添字を展開した式を出します。型の `Real[7]` と `Real[6]` の個数を比べます。
 
@@ -38,7 +38,7 @@ C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 
 `WallIfN` は、L1-1 で書けなかった N = 1 を、`if N == 1 then` の枝で書きます。N = 1 の枝は 1 本、それ以外の枝は端の 2 本と `for` で N 本で、枝の式の数が違います。N = 1、2、4、8 で、式・変数の数は N・N でした。選ばれない枝は `T[2]` を読みますが、N = 1 でも検査は通りました。N = 1 は、1 つのセルが両面から 2G で結ばれる式で、厳密解 `0.5 (1 - exp(-4 G t / C))` との最大誤差は 1.6e-10 K でした。N = 8 の `WallDirect` との最大差は 0 K です。
 
-条件が時間で変わると、枝の式の数は同じでなければなりません。`BrokenIfVarying` は、`x > 0.5` の枝に式 2 本、else に 1 本を書きました。手元の omc は checkModel を「式 2・変数 2」で通し、実行のときに `Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).` で止めました。「枝の数が違う」とは言わず、足りない変数 `y` を挙げます。
+条件が時間で変わると、枝の式の数は同じでなければなりません。`BrokenIfVarying` は、`x > 0.5` の枝に式 2 本、else に 1 本を書きました。手元の omc は checkModel を「式 2・変数 2」で通し、実行のときに `Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).` で止めました。「枝の数が違う」とは言わず、警告は変数 `x` を名指しし、式 1 が解く先として `y` を挙げます。
 
 ## 条件付き宣言
 
@@ -63,11 +63,11 @@ equation
 | BrokenIfVarying | 時間で変わる条件で枝の式の数が違う | `Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).` |
 | BrokenCondRef | 条件付き部品を式で読む | `'gain.p.Q' refers to a component with a false condition.`（`withGain = false` のとき） |
 
-どの診断も 1.27.2 の文面は【未確認】で、main に入ったあとの CI のログから取ります。
+1.27.2 でも鍵の語は同じで、`BrokenSliceSize` は末尾に `in component <NO_COMPONENT>` が付きます。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallSlice.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l21_counts.csv)（`l21_*.csv`、`l21_diag.json`、`provenance_s255.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示しました。**CI の 1.27.2 では main に入ったあとの run で確かめます。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルで、式と変数の数・厳密解との最大誤差・スライスの値を照合し、壊したモデルは「結果が出ない」だけを見ます。
+モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/WallSlice.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l21_counts.csv)（`l21_*.csv`、`l21_diag.json`、`provenance_s255.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示しました。**CI の 1.27.2（run 52441958705）でも、照合は通りました。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルで、式と変数の数・厳密解との最大誤差・スライスの値を照合し、壊したモデルは「結果が出ない」だけを見ます。
 
 ```bash
 python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
@@ -91,9 +91,9 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の CI では、このページのモデルはまだ動かしていない（L1-2 の EnumProbe で止まった）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52441958705（main の 335b9c6）の `openmodelica` ジョブ。診断の文面の写しは `data/language-ci-1272/diag_run52441958705.csv`（出どころは同じフォルダの `provenance.md`）。式と変数の数は、WallSlice（N = 2・8）、WallIfN（N = 1・4・8）、CondLoad（9・11）、SliceProbe（11）、SizeInferred（4）、SliceEnd（5）、BrokenCondRef（false で 10）、BrokenIfVarying（2）で 1.28.0-dev と同じ。値が合ったのは、壁と CondLoad の厳密解、`WallDirect` との最大差、SliceProbe の `sCol`・`sTail`・`nRows`・`nCols`、SizeInferred の `b[1]`・`b[3]`・`total`。結果の csv に `col`・`row`・`tail`（スライスそのもの）と SliceEnd の全部の列は無く、値は確かめられていない。表を束縛した変数のうち、式で計算した変数（`sum(...)`・`2 * a`）は出て、パラメータの要素・スライスにそのまま等しい変数は出ない、という見え方だった。原因（別名の除去か、出力の絞りか）は【未確認】。
 - [1154] [Modelica Language Specification 3.6 の第 10 章 Arrays](https://specification.modelica.org/maint/3.6/arrays.html)（確認日 2026-12-29。10.1 の配列の宣言（`:` の大きさの決まり方）、10.5 の添字と `:`、10.5.2 の `end` を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.4 の if 方程式（parameter でない条件では各枝の式の数が同じ）を読んだ）。
-- [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.4.5 の条件付き部品の宣言を読んだ。章の他の節は読んでいない）。
+- [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.4.2 の配列の大きさ（parameter の式）と、4.4.5 の条件付き部品の宣言を読んだ。章の他の節は読んでいない）。
 - 厳密解（単一セルと熱源つきの室の指数）は、このページの導出と実験で、出典に結び付けていない。
-- 【未確認】`-override` が構造的なパラメータを受け付けない規則の出典（OpenModelica の手引き）。1.27.2 での実行結果と診断の文面。if 方程式の枝の数の違反を omc が直接指摘しない理由。
+- 【未確認】`-override` が構造的なパラメータを受け付けない規則の出典（OpenModelica の手引き）。`-override` の 2 つの実行は 1.27.2 では動かしていない。if 方程式の枝の数の違反を omc が直接指摘しない理由。
