@@ -90,7 +90,7 @@ python3 src/Modelica/language-experiments/events/refresh_language_events.py
 ## もっと深く
 
 - 事象の挙動と刻みの棄却: [ソルバー L1-7](../solvers/l1-7-dae-events.md)。流れの正則化（ゼロ流量の滑らかな置き換え）: [hvac L2-7](../hvac/l2-7-flow-regularization.md)
-- `when` の書き方: [L1-3](l1-3-discrete-events.md)。状態機械: L3-1（準備中）
+- `when` の書き方: [L1-3](l1-3-discrete-events.md)。状態機械: [L3-1](l3-1-state-machines.md)
 - 確かめる問い: [exercises/events.md](exercises/events.md)
 
 ## 出典

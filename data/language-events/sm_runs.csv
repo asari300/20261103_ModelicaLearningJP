@@ -1,0 +1,10 @@
+model,mods,equations,variables,ok,has_result,rows,state_events,steps,max_T_error_all_rows,T_max,reference,onTime_end,onTime_end_exact,switchings,max_switch_time_error
+SmWhen,,3,3,True,True,216,7,609,2.18568585e-08,6,continuous,10380.5524,10380.5524,7,1.30230655e-05
+SmStateGraph,,57,57,True,True,232,15,661,2.14041163e-08,6,continuous,10380.5524,10380.5524,7,1.27645144e-05
+SmSpec,,35,35,True,True,60005,0,450482,9.80518422e-09,6.00083699,clock 1 s,10383,10383,7,0
+SmSpec,dt=10,35,35,True,True,6005,0,55673,1.32751651e-07,6.00973083,clock 10 s,10410,10410,7,0
+BrokenSmNoRoot,,56,56,True,True,232,15,661,,6,,10380.5524,,,
+BrokenSmNoInitial,,57,57,True,True,202,0,18,,0,,0,,,
+BrokenSmSamePriority,,37,37,True,True,60005,0,450482,,6.00083699,,10383,,,
+BrokenSmNoInitialState,,6,6,False,False,,,,,,,,,,
+BrokenSmNoClock,,31,31,True,True,40004,0,20001,,0,,20000,,,

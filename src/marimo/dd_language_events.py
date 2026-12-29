@@ -15,13 +15,13 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    # サーモスタットを when で書き、切り替えを滑らかに置き換える
+    # サーモスタットを when で書き、切り替えを滑らかに置き換え、状態機械で書き比べる
 
-    ページ: [L1-3 離散事象の書き方](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7 不連続の滑らかな置き換え](../../book/deep-dive/language/l2-7-smooth-noevent.md)。確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)。
+    ページ: [L1-3 離散事象の書き方](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7 不連続の滑らかな置き換え](../../book/deep-dive/language/l2-7-smooth-noevent.md)・[L3-1 状態機械](../../book/deep-dive/language/l3-1-state-machines.md)。確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)。
 
-    - 動かすもの: 帯の幅の選択（入切の時刻・周期・デューティは閉じた式）、滑らかな段の幅の選択（尖った切り替えとの差）、omc のボタン（モデルを実際に動かす）。
-    - 見るもの: 入切の数と事象の数、`when` と `if`・`pre` の同じ結果、`noEvent`・`smooth` の違いが出る事象・刻み・棄却の数。
-    - 確かめること: 帯が狭いほど入切と事象が増える。事象を作らない書き方でも、結果の精度は変わらない。滑らかにした分の差は、幅の 2 乗で増える。
+    - 動かすもの: 帯の幅の選択（入切の時刻・周期・デューティは閉じた式）、滑らかな段の幅の選択（尖った切り替えとの差）、状態機械の時計の周期の選択（入切の遅れは閉じた式）、omc のボタン（モデルを実際に動かす）。
+    - 見るもの: 入切の数と事象の数、`when` と `if`・`pre` の同じ結果、`noEvent`・`smooth` の違いが出る事象・刻み・棄却の数、`when`・`StateGraph`・17 章の状態機械の式の数と入切の時刻。
+    - 確かめること: 帯が狭いほど入切と事象が増える。事象を作らない書き方でも、結果の精度は変わらない。滑らかにした分の差は、幅の 2 乗で増える。`when` と `StateGraph` は連続の入切と同じ時刻で切り替わり、17 章の状態機械は時計の刻みに載って遅れる。
     """)
     return
 
@@ -79,6 +79,24 @@ def _(dd, mo):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _lines = ["| モデル | 書き方 | 式・変数 | 入切の数 | 室温の最大誤差 | 暖房の時間（s） |", "| --- | --- | --- | --- | --- | --- |"]
+    _how = {"SmWhen": "`when` と Integer", "SmStateGraph": "MSL の `StateGraph`", "SmSpec": "17 章の状態機械"}
+    for _r in dd.read_rows("events", "sm_runs.csv"):
+        if _r["model"] in _how:
+            _name = _r["model"] + (f"({_r['mods']})" if _r["mods"] else "")
+            _lines.append(f"| {_name} | {_how[_r['model']]} | {_r['equations']}・{_r['variables']} | {_r['switchings']} | {float(_r['max_T_error_all_rows']):.1e}（{_r['reference']}の厳密解） | {float(_r['onTime_end']):.2f} |")
+    mo.md("\n".join([
+        "## スライド 4: 同じサーモスタットの 3 通りの書き方",
+        "",
+        "`when` と `StateGraph` は連続の入切と同じ時刻で切り替わる。17 章の状態機械は時計の刻み（`dt`）に載るので、切り替えが遅れ、暖房の時間が長くなる。式の数は書き方で違う。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 解説
@@ -87,6 +105,7 @@ def _(mo):
     - 開始時に条件が真の `when` は働かない（`start` 属性と初期値が同じとき）。`when initial()` か `start` で最初の値を与える。
     - `noEvent` は連続な式に付ける。`when` の条件には付けられない。滑らかな段は事象を作らないが、結果は幅の 2 乗で変わる。
     - 事象の数・刻み・棄却の数は、版・ソルバーで変わる。CI では照合せず、ログに出すだけ。
+    - 状態機械は、`when` と Integer・MSL の `StateGraph`・仕様 17 章の 3 通りで書ける。17 章の状態機械は時計つきで、条件は `sample`、結果は `hold` で連続へ戻す。
 
     手を動かす所は、下の「対話」と「`.mo` の実行」。
     """)
@@ -136,13 +155,36 @@ def _(dd, mo, width):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    tick = mo.ui.dropdown(options={f"周期 {d} s": float(d) for d in (1, 2, 5, 10, 50)}, value="周期 1 s", label="状態機械の時計の周期")
+    mo.vstack([mo.md("## 対話 3: 時計の周期と入切の遅れ\n\n17 章の状態機械は、条件が成り立ったあとの最初の tick で切り替える。連続の入切からの遅れを、閉じた式で出す。omc は使わない。"), tick])
+    return (tick,)
+
+
+@app.cell(hide_code=True)
+def _(dd, mo, tick):
+    _dt = tick.value
+    _clk = dd.EV.clocked_switch_times(_dt)
+    _cont = dd.EV.switch_times()
+    _delays = [t - c for (t, _), (c, _) in zip(_clk, _cont)]
+    mo.md("\n".join([
+        f"周期 {_dt:g} s の切り替えは {'、'.join(f'{t:g}' for t, _ in _clk)} s。",
+        "",
+        f"連続の入切からの遅れ（s）: {'、'.join(f'{d:.2f}' for d in _delays)}。暖房の時間は {dd.EV.clocked_on_time(dd.EV.STOP, _dt):.2f} s（連続の厳密な値 {dd.EV.on_time(dd.EV.STOP):.2f} s）。",
+        "",
+        "遅れた分だけ室温が行き過ぎ、次の境界への到達も遅れる。このため遅れは切り替えのたびに積み上がる。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(dd, mo):
-    _checks = dd.events_record_checks()
+    _checks = dd.events_record_checks() + dd.sm_record_checks()
     _n, _bad = dd.require(_checks)
     mo.md("\n".join([
         "## ページの数字との照合",
         "",
-        "記録（`data/language-events/`）が、厳密に決まる量と合っているかを見る。入切の数と積算時間は閉じた式と、帯の平衡は式と、滑らかな段の室温は RK4 の参照と比べる。許容は、室温 1e-6 度、積算時間 0.01 s（事象の時刻のずれを見込んだ値。Tolerance の 1000 倍では足りない）。",
+        "記録（`data/language-events/`）が、厳密に決まる量と合っているかを見る。入切の数と積算時間は閉じた式と、帯の平衡は式と、滑らかな段の室温は RK4 の参照と、状態機械の入切の時刻と室温は（時計に載った）閉じた式と比べる。許容は、室温 1e-6 度、積算時間 0.01 s（事象の時刻のずれを見込んだ値。Tolerance の 1000 倍では足りない）。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
@@ -162,7 +204,7 @@ def _(dd, mo):
         "## `.mo` の実行: events のモデルを omc で動かす",
         "",
         "`src/Modelica/language-experiments/events/` のモデルを 1 つずつ omc で検査し、実行する。状態（室温・積算時間・メーター）と、入切の変数・カウンター（`heater`・`nOn`・`nSwitch`・`nReset`）を必ず読み、厳密解と比べる。",
-        "壊したモデルは「結果が出ない」を見る。`when` の条件が最初から真の形と、事象の反復が尽きる形は、結果が出たときだけ値を見る。事象の数・刻み・棄却は、ログに出すだけで比べない。",
+        "壊したモデルは「結果が出ない」を見る。`when` の条件が最初から真の形と、事象の反復が尽きる形は、結果が出たときだけ値を見る。状態機械は `SmWhen`（`when` と Integer）の状態だけを必ず見て、`StateGraph`・17 章の状態機械・壊した例は、1.27.2 で動いた run が無いので、起きたことを LANG-DIAG に出すだけ（最初の run のあとで必須に上げる）。事象の数・刻み・棄却は、ログに出すだけで比べない。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
@@ -185,7 +227,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.events_live_all() + dd.guarded('events（版で変わる形）', dd.events_live_version_dependent)
+    _checks = dd.events_live_all() + dd.guarded('events（版で変わる形）', dd.events_live_version_dependent) + dd.sm_live_all()
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -203,7 +245,7 @@ def _(mo):
     mo.md("""
     ## 次に読む
 
-    - 状態機械（`StateGraph`・`state machine`）: L3-1（準備中）
+    - 状態機械（`StateGraph`・仕様 17 章）: [L3-1](../../book/deep-dive/language/l3-1-state-machines.md)
     - 事象でソルバーが止まる仕組み: [ソルバー L1-7](../../book/deep-dive/solvers/l1-7-dae-events.md)
     - 確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)
     """)
