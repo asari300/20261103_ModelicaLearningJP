@@ -15761,6 +15761,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、406514 バイト）。8.3.7 の assert の節を読んだ（level が error のとき評価を中断する）。8 章の他の節は読み直していない【未確認】。（S256）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "8.3.2.1: for 方程式の式は parameter の式、ループの変数には代入できない、値は通常の順に取る。",
@@ -15830,6 +15837,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、703116 バイト）。4.7 の Balanced Models の定義 4.3・4.4（局所と大域の釣り合い）を読んだ。章の他の節は読み直していない【未確認】。（S256）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "4.4.5: 条件付き部品の条件は parameter の式で、偽なら部品と接続が消え、修飾と接続にしか使えない。4.6: record は public の要素だけ。4.7: record と配列はスカラーに展開して数える。4.8.1: Real 型は assert(min <= value <= max) を含む。4.8.5: 列挙型、Integer() と Enum(Integer) の変換。",
@@ -15856,6 +15870,29 @@
         }
       ],
       "evidence": "14.1: operator record の中の operator クラスで、構築子・String・二項演算・単項演算などの演算を定義する。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1160,
+      "title": "Modelica Language Specification 3.6 の第 9 章 Connectors and Connections（掘り下げ language L2-8）",
+      "url": "https://specification.modelica.org/maint/3.6/connectors-and-connections.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、438533 バイト）。9.2 の接続集合から式を作る節を読んだ。章の他の節は読んでいない【未確認】。（S256）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "9.2: 接続集合ごとに、ポテンシャルの変数は等号（k 本）、flow の変数は和が 0 の 1 本の式を作る。接続されない flow の変数は 1 要素の集合になり、0 に等しいとされる。",
       "same_document_as": [
         51
       ],

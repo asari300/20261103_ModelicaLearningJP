@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S256 L1-5 診断の読み方と L2-8 式の過不足 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S256 L1-5 と L2-8">
+
+<section class="slide" id="S01">
+  <span class="tag">S256 · 2026-12-29 · 言語の資料</span>
+  <h1>L1-5「エラーと警告の読み方と最小例への縮小」と L2-8「式の過不足と構造的特異」</h1>
+  <p class="lead">同じ室に誤りを 1 つずつ入れて診断の出る段を読み、2 室のモデルの式と未知数の対応表で、数が合っても解けない形を見分ける</p>
+  <div class="big">書いたページ <b>5</b>（計画 28）、モデル <b>19</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L1-5: 構文・名前・型・式の不足・<code>assert</code>・警告の 6 種類を、段（読み込み・検査・翻訳と実行）つきで読む。22 → 14 → 9 行へ縮める</li>
+    <li>L2-8: 式と未知数の対応表と最大マッチング。<code>SingSquare</code> は式 4・変数 4 なのに、最大マッチングは 3</li>
+    <li><code>connect</code>: つなぎ忘れは診断なしで流れが 0、温度源の二重は 10・10 なのに特異</li>
+    <li>ノート <code>dd_language_diag.py</code>、演習 6 問、用語 4 件、台帳 L23・D02 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>厳密な量</td><td>式・変数の数、指数の厳密解、2 室の定常、最大マッチング</td><td>診断の文面は版で変わる</td></tr>
+    <tr><td>診断の段</td><td><code>stages</code>（load・check・sim）を返り値に足した</td><td>構文の誤りが検査で連鎖するのを読むため</td></tr>
+    <tr><td>版で変わる形</td><td><code>BrokenAssert</code>・<code>WarnStart</code> は結果が出たときだけ値を見る</td><td>S252・S253 の教訓</td></tr>
+    <tr><td>1.27.2</td><td>既存 4 モデルの写しだけ。新しい 19 モデルは【未確認】</td><td>main に入ったあとの run で確かめる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="式 4 本と未知数 4 個で数は合うが、最大マッチングは 3 で、翻訳で構造的に特異と言われる">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">式 4・未知数 4</text>
+    <line class="svg-line" x1="220" y1="95" x2="260" y2="95"/>
+    <rect class="svg-box-accent" x="260" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="360" y="102" text-anchor="middle">検査は通る</text>
+    <line class="svg-line" x1="460" y1="95" x2="500" y2="95"/>
+    <rect class="svg-box" x="500" y="60" width="280" height="70" rx="10"/>
+    <text class="svg-text-b" x="640" y="102" text-anchor="middle">最大マッチング 3、翻訳で特異</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_diag tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">79</span><span class="l">試験（test_language_diag.py）</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">60</span><span class="l">omc のセルで照合した量</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、新しい 19 モデルがどこまで通るかを確かめる（親）</li>
+    <li>診断の 1.27.2 の文面は【未確認】のまま</li>
+    <li>diag の残りは L2-9（初期化の失敗のログ）と L3-2（診断のフラグ）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

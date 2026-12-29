@@ -185,6 +185,10 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         # 段ごとに、標準出力の形（_stage）→ 書いたファイルの順。checkModel と simulate は同じ誤りを 2 回言うので、同じ段落は 1 回だけ残す
         diag = '\n'.join(dict.fromkeys(s.strip() for s in (stages.get('load', ''), _read(tmp, 'err_load.txt'), stages.get('wrap', ''), _read(tmp, 'err_wrap.txt'),
                                                          stages.get('check1', ''), stages.get('check', ''), _read(tmp, 'err_check.txt'), stages.get('sim', ''), _read(tmp, 'err_sim.txt')) if s.strip()))
+        # 段ごとの診断（S256。diag は全部の段を 1 つにつなぐので、どの段で出たかが失われる）。load・wrap・check・sim の 4 段
+        by_stage = {'load': (stages.get('load', ''), _read(tmp, 'err_load.txt')), 'wrap': (stages.get('wrap', ''), _read(tmp, 'err_wrap.txt')),
+                    'check': (stages.get('check1', ''), stages.get('check', ''), _read(tmp, 'err_check.txt')),
+                    'sim': (stages.get('sim', ''), _read(tmp, 'err_sim.txt'))}
         record = _record(done.stdout)
         csv_path = Path(tmp) / 'run_res.csv'
         result = _try_csv(csv_path) if simulate and csv_path.is_file() else None
@@ -196,7 +200,8 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
                'check_text': scrub(check_text, extra).strip(), 'check': check, 'diag': scrub(diag, extra),
                'ok': ok, 'result': result, 'simulate': simulate, 'sim_options': scrub(record['simulationOptions'], extra),
                'sim_messages': scrub(record['messages'], extra), 'omc_stdout': scrub(done.stdout, extra).strip(), 'omc_stderr': scrub(done.stderr, extra).strip(),
-               'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode}
+               'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode,
+               'stages': {k: scrub('\n'.join(dict.fromkeys(s.strip() for s in v if s.strip())), extra) for k, v in by_stage.items()}}
         return out
     finally:
         if not keep:

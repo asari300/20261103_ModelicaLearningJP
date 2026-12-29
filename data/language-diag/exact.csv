@@ -1,0 +1,24 @@
+name,value
+Grow1 max_error_vs_exact_all_rows,4.77401585e-09
+WarnStart T_first_row,3
+WarnStart max_error_vs_exact_T0_3_all_rows,3.80233622e-09
+BrokenAssert last_time,2600
+BrokenAssert last_T,4.77954223
+BrokenAssert rows,14
+BrokenAssert max_error_vs_exact_all_rows,1.64496239e-09
+SingFixed TA,20
+SingFixed TB,20
+SingFixed QA,400
+SingFixed QB,500
+ConnOk wall.a.Q,800
+ConnOk wall.b.Q,-800
+ConnOk left.p.Q,-800
+ConnOk right.p.Q,800
+ConnOk wall.a.T,20
+ConnOk wall.b.T,0
+ConnForgot wall.a.Q,0
+ConnForgot wall.b.Q,0
+ConnForgot left.p.Q,0
+ConnForgot right.p.Q,0
+ConnForgot wall.a.T,20
+ConnForgot wall.b.T,20
