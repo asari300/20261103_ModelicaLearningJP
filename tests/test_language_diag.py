@@ -59,7 +59,7 @@ MODELS = ['BrokenAssert', 'BrokenName', 'BrokenSyntax', 'BrokenType', 'ConnDoubl
 
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_uses_msl_410_only_and_has_an_experiment(self):
-        files = sorted(MO.glob('*.mo'))
+        files = sorted(p for p in MO.glob('*.mo') if not p.stem.startswith('Init'))       # Init* は S270（L2-9）。tests/test_language_diag_init.py が見る
         self.assertEqual([p.stem for p in files], MODELS)
         for p in files:
             text = p.read_text(encoding='utf-8')
@@ -431,7 +431,7 @@ class PageL15(unittest.TestCase):
         self.assertIn('`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）', self.text)
         self.assertNotIn('run 52446793682', self.text)
         self.assertNotIn('全部が 1.27.2 で通', self.text)               # 合わなかった量があることを隠さない
-        self.assertEqual(len(list(MO.glob('*.mo'))), 19)
+        self.assertEqual(len([p for p in MO.glob('*.mo') if not p.stem.startswith('Init')]), 19)
 
     def test_the_references_it_cites_are_the_sections_that_were_read(self):
         self.assertIn('[1158]', self.text)

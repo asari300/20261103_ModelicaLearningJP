@@ -1,0 +1,290 @@
+{
+  "few": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitFew",
+    "mods": "",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitFew completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "few_fixed": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitFew",
+    "mods": "TW(fixed=true)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitFew_TW_fixed_true_ completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "few_d": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitFew",
+    "mods": "",
+    "options": "-d=initialization",
+    "flags": "",
+    "check_text": "Check of InitFew completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: Assuming fixed start value for the following 1 variables:\n         TW:VARIABLE(start = 8.0 fixed = true )  \"Wall temperature (degC); start without fixed = true\" type: Real"
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "few_lv": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitFew",
+    "mods": "",
+    "options": "",
+    "flags": "-lv=LOG_INIT",
+    "check_text": "Check of InitFew completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | info    | ### START INITIALIZATION ###\nLOG_INIT          | info    | updating min-values\nLOG_INIT          | info    | updating max-values\nLOG_INIT          | info    | updating nominal-values\nLOG_INIT          | info    | updating primary start-values\nLOG_INIT          | info    | initialization method: symbolic        [solves the initialization problem symbolically - default]\nLOG_INIT          | info    | ### END INITIALIZATION ###\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "over": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitOver",
+    "mods": "",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitOver completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)\nWarning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "Simulation execution failed for model: InitOver\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T\nLOG_STDOUT        | warning | Error in initialization. Storing results and exiting.\n|                 | |       | Use -lv=LOG_INIT -w for more information.\n",
+    "produced_result": false
+  },
+  "over_start10": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitOver",
+    "mods": "T(start=10)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitOver_T_start_10_ completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)\nWarning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "over_free": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitOver",
+    "mods": "T(fixed=false)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitOver_T_fixed_false_ completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "over_d": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitOver",
+    "mods": "",
+    "options": "-d=initialization",
+    "flags": "",
+    "check_text": "Check of InitOver completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)\nWarning: The initial conditions are over specified. The following 1 initial equations are redundant, so they are removed from the initialization system:\n         T = $START.T."
+    },
+    "sim_messages": "Simulation execution failed for model: InitOver\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T\nLOG_STDOUT        | warning | Error in initialization. Storing results and exiting.\n|                 | |       | Use -lv=LOG_INIT -w for more information.\n",
+    "produced_result": false
+  },
+  "over_lv": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitOver",
+    "mods": "",
+    "options": "",
+    "flags": "-lv=LOG_INIT",
+    "check_text": "Check of InitOver completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Q / G + Tout = $START.T)\nWarning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "Simulation execution failed for model: InitOver\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | info    | ### START INITIALIZATION ###\nLOG_INIT          | info    | updating min-values\nLOG_INIT          | info    | updating max-values\nLOG_INIT          | info    | updating nominal-values\nLOG_INIT          | info    | updating primary start-values\nLOG_INIT          | info    | initialization method: symbolic        [solves the initialization problem symbolically - default]\nLOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T\nLOG_INIT          | info    | ### END INITIALIZATION ###\nLOG_STDOUT        | warning | Error in initialization. Storing results and exiting.\n|                 | |       | Use -lv=LOG_INIT -w for more information.\n",
+    "produced_result": false
+  },
+  "nl": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitNonlin completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "nl_nls": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "",
+    "options": "",
+    "flags": "-lv=LOG_NLS",
+    "check_text": "Check of InitNonlin completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_NLS           | info    | initialize non-linear system solvers\n|                 | |       | | 1 non-linear systems\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_NLS           | info    | update static data of non-linear system solvers\nLOG_NLS           | info    | ############ Solve nonlinear system 3 at time 0 ############\n|                 | |       | | initial variable values:\n|                 | |       | | | [ 1]                              T  =              300\t\t nom =                1\n|                 | |       | | Solution status: SOLVED\n|                 | |       | | |  number of iterations           : 4\n|                 | |       | | |  number of function evaluations : 9\n|                 | |       | | |  number of jacobian evaluations : 4\n|                 | |       | | | solution values:\n|                 | |       | | | [ 1]                              T  =        299.31466\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\nLOG_NLS           | info    | free non-linear system solvers\n",
+    "produced_result": true
+  },
+  "nl_neg": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "T(start=-300)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitNonlin_T_start__300_ completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "nl_none": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "Q=-1000",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitNonlin_Q__1000 completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "Simulation execution failed for model: InitNonlin_Q__1000\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.\n|                 | |       | For more information please use -lv LOG_NLS.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "produced_result": false
+  },
+  "nl_none_nls": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitNonlin",
+    "mods": "Q=-1000",
+    "options": "",
+    "flags": "-lv=LOG_NLS",
+    "check_text": "Check of InitNonlin_Q__1000 completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "Simulation execution failed for model: InitNonlin_Q__1000\nLOG_NLS           | info    | initialize non-linear system solvers\n|                 | |       | | 1 non-linear systems\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_NLS           | info    | update static data of non-linear system solvers\nLOG_NLS           | info    | ############ Solve nonlinear system 3 at time 0 ############\n|                 | |       | | initial variable values:\n|                 | |       | | | [ 1]                              T  =              300\t\t nom =                1\n|                 | |       | | Solution status: FAILED\n|                 | |       | | |  number of iterations           : 4418\n|                 | |       | | |  number of function evaluations : 6415\n|                 | |       | | |  number of jacobian evaluations : 2749\n|                 | |       | | | solution values:\n|                 | |       | | | [ 1]                              T  =        -107.7376\nLOG_NLS           | warning | nonlinear system 3 fails: at t=0\nLOG_ASSERT        | debug   | Solving non-linear system 3 failed at time=0.\n|                 | |       | For more information please use -lv LOG_NLS.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\nLOG_NLS           | info    | free non-linear system solvers\n",
+    "produced_result": false
+  },
+  "alg": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitAlg",
+    "mods": "",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitAlg completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = $START.T (Tset - $START.Qh / Kp = $START.T)\nWarning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "Simulation execution failed for model: InitAlg\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != -20 = $START.T - T\nLOG_STDOUT        | warning | Error in initialization. Storing results and exiting.\n|                 | |       | Use -lv=LOG_INIT -w for more information.\n",
+    "produced_result": false
+  },
+  "alg_free": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitAlg",
+    "mods": "Qh(fixed=false)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitAlg_Qh_fixed_false_ completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "start": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitStart",
+    "mods": "",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitStart completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
+  "start_fixed": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitStart",
+    "mods": "T(fixed=true)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitStart_T_fixed_true_ completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": "Warning: It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time: T = 0.0 ($START.T = 0.0)\nWarning: The initial conditions are over specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\")."
+    },
+    "sim_messages": "Simulation execution failed for model: InitStart_T_fixed_true_\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_INIT          | error   | The initialization problem is inconsistent due to the following equation: 0 != 3 = T\nLOG_STDOUT        | warning | Error in initialization. Storing results and exiting.\n|                 | |       | Use -lv=LOG_INIT -w for more information.\n",
+    "produced_result": false
+  }
+}

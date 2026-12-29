@@ -97,7 +97,9 @@ def _stage(name, tail=''):
 
 def _mos(model, wrapper, mods, tmp, sim):
     target = wrapper if mods else model
-    lines = [f'loadModel(Modelica, {{"{MSL}"}}); getErrorString();',
+    # options: compile-time flags such as `-d=initialization` (setCommandLineOptions), set before anything is loaded (S270)
+    lines = ([f'setCommandLineOptions("{sim["options"]}"); getErrorString();'] if sim.get('options') else []) + [
+             f'loadModel(Modelica, {{"{MSL}"}}); getErrorString();',
              f'loadFile("{EXPERIMENTS / sim["share"] / (model.split(".")[0] + ".mo")}");',
              _stage('load', 'writeFile("err_load.txt", getErrorString());')]
     if mods:
@@ -158,7 +160,7 @@ def _build_logs(tmp):
     return '\n'.join(parts)
 
 
-def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', omc=None, keep=False):
+def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False):
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
@@ -173,7 +175,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         raise FileNotFoundError('omc')
     wrapper = f'{model.replace(".", "_")}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
     sim = {'share': share, 'simulate': simulate,
-           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags}
+           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags, 'options': options}
     if simulate and None in (stop_time, tolerance, intervals):
         raise ValueError('stop_time, tolerance and intervals are required (take them from the experiment annotation)')
     tmp = tempfile.mkdtemp(prefix='lang_')
