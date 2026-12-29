@@ -1,0 +1,124 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-29",
+  "command": "python3 src/Modelica/language-experiments/arrays/refresh_arrays_l22.py",
+  "about": "records of L2-2 (S263). The records of L1-1, L1-2 and L2-1 are not touched",
+  "explicit_run": {
+    "method": "dassl",
+    "note": "tolerance, stop time and interval are read from the experiment annotation of each model; the method is passed to simulate"
+  },
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). Not run before the merge into main",
+  "columns_of_result_csv_this_version": {
+    "FnWallG": [
+      "T2",
+      "T3",
+      "der(T2)",
+      "der(T3)",
+      "time"
+    ],
+    "FnRecord": [
+      "C",
+      "Ct",
+      "G",
+      "Gt",
+      "T",
+      "Tt",
+      "der(T)",
+      "der(Tt)",
+      "time"
+    ],
+    "FnDefaults": [
+      "der(pDefault)",
+      "der(pFull)",
+      "der(pNamed)",
+      "pDefault",
+      "pFull",
+      "pNamed",
+      "time"
+    ],
+    "FnInterp": [
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnRecordCopy": [
+      "C",
+      "Ct",
+      "G",
+      "Gt",
+      "T",
+      "Tt",
+      "der(T)",
+      "der(Tt)",
+      "time"
+    ],
+    "FnArrayOut": [
+      "R[1]",
+      "R[2]",
+      "R[3]",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnVector": [
+      "der(p[1])",
+      "der(p[2])",
+      "der(p[3])",
+      "p[1]",
+      "p[2]",
+      "p[3]",
+      "time"
+    ],
+    "FnInline": [
+      "der(pDefault)",
+      "der(pFull)",
+      "der(pNamed)",
+      "pDefault",
+      "pFull",
+      "pNamed",
+      "time"
+    ],
+    "FnHoldSmooth": [
+      "Q",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnHoldRamp": [
+      "Q",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnHoldNoDer": [
+      "Q",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnHoldInterp": [
+      "Q",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnHoldExtDer": [
+      "Q",
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "FnUnset": [
+      "T",
+      "der(T)",
+      "time"
+    ],
+    "WarnFnImpure": [
+      "T",
+      "der(T)",
+      "time"
+    ]
+  },
+  "observation_unconfirmed_cause": "FnRecordCopy (function body: half := lay; half.d := lay.d / 2) returned the thickness of the input unchanged in this version (Gt = G, Ct = C); the constructor form (FnRecord) and a field-by-field copy returned the halved thickness. Cause not investigated; 1.27.2 not run"
+}
