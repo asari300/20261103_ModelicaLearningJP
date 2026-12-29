@@ -16,4 +16,5 @@ DATA_TOL_T,1e-07,絶対（K）,9
 DATA_TOL_Y,1e-09,絶対（値）,3
 BL_TOL_COMPLEX,1e-12,絶対（値）,2
 BL_TOL_P,1e-07,絶対（K）,1
+MD_FILE_TOL,1e-07,相対,1
 NODE_TOL,0.001,時刻（s）,3

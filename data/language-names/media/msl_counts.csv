@@ -1,0 +1,6 @@
+key,value,note
+partial_medium_lines,649,lines from partial package PartialMedium to end PartialMedium
+constants,18,lines that start a constant declaration before BaseProperties (a declaration may continue on the next line)
+base_components,12,"declarations of BaseProperties in PartialMedium that are not parameters (p, Xi, h, d, T, X, u, R_s, MM, state, T_degC, p_bar)"
+base_parameters,2,"parameters of BaseProperties (preferredMediumStates, standardOrderComponents)"
+partial_functions,29,replaceable partial functions of PartialMedium (the functions that a medium must give)

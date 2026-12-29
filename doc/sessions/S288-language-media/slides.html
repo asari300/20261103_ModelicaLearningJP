@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S288 L2-6 媒体の構造と選び方 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S288 L2-6 媒体の構造と選び方">
+
+<section class="slide" id="S01">
+  <span class="tag">S288 · 2026-12-30 · 言語の資料（names）</span>
+  <h1>媒体の構造と選び方</h1>
+  <p class="lead">同じ加熱を 4 つの <code>Medium</code> で動かして読み比べた</p>
+  <div class="big">媒体は定数と関数の束。<b>差し替え忘れ</b>は検査を通り、ビルドで止まる</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">構造</span>
+  <h1>PartialMedium の中身</h1>
+  <ul>
+    <li>定数: <code>nX</code>・<code>singleState</code>・<code>ThermoStates</code>。<code>ThermodynamicState</code> の中身は媒体が決める</li>
+    <li><code>BaseProperties</code>: 12 の宣言と 2 つの <code>parameter</code>。使う側が <code>p</code> と <code>h</code> に式を足す</li>
+    <li>基本の関数 29 個（<code>setState_pTX</code>・<code>density</code>・<code>specificEnthalpy</code> など）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">4 つの媒体</span>
+  <h1>3 MPa・300 K で読んだ値</h1>
+  <table>
+    <tr><th>媒体</th><th>singleState</th><th>d（kg/m3）</th><th>cp（J/(kg K)）</th><th>80 MPa で変わる量</th></tr>
+    <tr><td>物性一定の水</td><td>真</td><td>995.586</td><td>4184</td><td>なし</td></tr>
+    <tr><td>Glycol47</td><td>真</td><td>1038.50</td><td>3646.5</td><td>なし</td></tr>
+    <tr><td>DryAirNasa</td><td>偽</td><td>34.837</td><td>1004.82</td><td>d だけ（80/3 倍）</td></tr>
+    <tr><td>StandardWater</td><td>偽</td><td>997.853</td><td>4173.01</td><td>h・d・cp</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">照合</span>
+  <h1>厳密解の代わりに版に依らない値</h1>
+  <ul>
+    <li>定数・IAPWS の検証値（9 桁）・NASA の式・同じ最小二乗の多項式と比べた</li>
+    <li>IF97 の <code>cp</code> だけ逆算の式を通るので許容 1e-4（実測 2.3e-5 以内）</li>
+    <li>表の媒体は節点を通らない。密度は最大 1.43 kg/m3 ずれる</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">止まる 3 つの形</span>
+  <h1>どの段で止まるか</h1>
+  <table>
+    <tr><th>モデル</th><th>段</th><th>手元の結果</th></tr>
+    <tr><td>NoRedeclare</td><td>実行のビルド</td><td>検査は通る。Medium is partial</td></tr>
+    <tr><td>WrongXSize</td><td>止まらない</td><td>診断なし。X の先頭 2 つを使う</td></tr>
+    <tr><td>OutOfRange</td><td>初期化</td><td>IF97 の範囲の assert</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">L3-3 の更新</span>
+  <h1>CI の 1.27.2 で動いた</h1>
+  <ul>
+    <li>run 52575472434 で外部関数の 7 モデルが動いた。式・変数・行・列と <code>T</code> と <code>Tmo</code> の差 0 は手元と同じ</li>
+    <li>最大誤差は 4.7e-9（手元 4.8e-9）。壊した 3 つの位置は違い、文は同じ</li>
+    <li>媒体の 4 モデルは <b>1.27.2 では未実行</b></li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

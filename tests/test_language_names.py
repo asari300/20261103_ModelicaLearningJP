@@ -62,7 +62,8 @@ def first_error(model):
 
 
 class Models(unittest.TestCase):
-    FILES = sorted(p.stem for p in MO.glob('*.mo'))
+    # S288: MediaLab.mo（L2-6）は MSL の Media を引くことが主題で、07 章の見張りの表（tests/test_ch07_msl_usage.py）に名前で載る。ここは名前の探索の 15 ファイル
+    FILES = sorted(p.stem for p in MO.glob('*.mo') if p.stem != 'MediaLab')
 
     def test_every_model_file_is_a_one_file_package_for_msl_410_and_names_no_msl_class(self):
         self.assertEqual(len(self.FILES), 15)
