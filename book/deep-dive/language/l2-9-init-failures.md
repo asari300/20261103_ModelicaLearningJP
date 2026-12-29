@@ -34,10 +34,10 @@
 | `InitFew` + `initial equation TA = 3` | 0 | `Error: Initialization problem is structural singular`・`not fully specified`・`over specified` | 出る。`TW` は `start` の 8 |
 | `InitFew`（`TW(fixed=true)`）+ `initial equation TA = 3` | +1 | `over specified` | 出る。値は `InitFew` と同じ |
 | `InitFew`（`TW(fixed=true)`）+ `initial equation der(TW) = 0` | +1 | `over specified`。実行で `0 != -7.4 = $START.TA - TA` | 出ない。名指しは `TA`、足した条件は `TW` |
-| `InitOver`（`T(start=10.00001)`） | +1 | `over specified` | 出る |
-| `InitOver`（`T(start=10.00002)`） | +1 | `over specified`。実行で `0 != 2e-05 = $START.T - T` | 出ない |
-| `InitNonlin`（`Q=-892.6`） | 0 | なし | 出る。T は -104.37（`start = 300`） |
-| `InitNonlin`（`Q=-892.7`） | 0 | 診断は空。実行で `non-linear system` の失敗 | 出ない |
+| `InitOver`（`start` を 10.00001） | +1 | `over specified` | 出る |
+| `InitOver`（`start` を 10.00002） | +1 | `over specified`。実行で `0 != 2e-05 = $START.T - T` | 出ない |
+| `InitNonlin`（`Q` を -892.6） | 0 | なし | 出る。T は -104.37（`start = 300`） |
+| `InitNonlin`（`Q` を -892.7） | 0 | 診断は空。実行で `non-linear system` の失敗 | 出ない |
 | 束縛の無い `parameter Real p(start = 2)` | - | `Parameter p has no value, and is fixed during initialization (fixed=true), using available start value (start=2) as default value.` | 出る。p は 2 |
 
 ## 足りない: start が使われる
@@ -46,7 +46,7 @@
 
 ## 多い: 冗長と矛盾
 
-`InitOver` は `T(start = 0, fixed = true)` に `initial equation der(T) = 0` を足しました（差は +1）。定常の式は T = 10 を求めるので、2 つは食い違います。翻訳は `The initial conditions are over specified.` と言い、`start` が評価できず矛盾を判定できない、という警告も出します。矛盾は実行の `LOG_INIT` が `The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T` と言い、結果は出ません。`$START.T` は `T` の `start` の値で、-10 は `start` の 0 と、定常から決まる T = 10 の差です。`start = 10` に直すと、`over specified` の警告は残りますが、結果は出て、T は 10 のまま動きません。仕様は、矛盾しない `start` や初期の式を診断つきで取り除いてよいとします [316]。`start` と 10 の差は、1e-5 なら通り、2e-5 なら矛盾でした（上の表）。冗長か矛盾かは `inconsistent` の行で見分けます。直し方は片方を外すことです。定常から始めたいなら `fixed = false` にします。警告は消え、T は 10 から始まります。
+`InitOver` は `T(start = 0, fixed = true)` に `initial equation der(T) = 0` を足しました（差は +1）。定常の式は T = 10 を求めるので、2 つは食い違います。翻訳は `The initial conditions are over specified.` と言い、`start` が評価できず矛盾を判定できない、という警告も出します。矛盾は実行の `LOG_INIT` が `The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T` と言い、結果は出ません。`$START.T` は `T` の `start` の値で、-10 は `start` の 0 と、定常から決まる T = 10 の差です。`start = 10` に直すと、`over specified` の警告は残りますが、結果は出て、T は 10 のまま動きません。仕様は矛盾しない `start` や初期の式を診断つきで取り除いてよいとします [316]。`start` と 10 の差が 1e-5 なら通り、2e-5 なら矛盾でした（上の表）。冗長か矛盾かは `inconsistent` の行で見分けます。直し方は片方を外すことです。定常から始めたいなら `fixed = false` にします。警告は消え、T は 10 から始まります。
 
 ## 非線形の初期の式: start が解を選ぶ
 

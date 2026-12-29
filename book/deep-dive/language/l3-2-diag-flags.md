@@ -26,7 +26,7 @@ omc の診断は、3 つの出し方があります。
 | `InitOver`（矛盾） | `over specified` と、実行の `LOG_INIT` の `inconsistent due to the following equation` | `-d=initialization` は取り除いた式（`T = $START.T`）を `redundant` として挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行 | 旗は未実行 |
 | `InitNonlin`（`Q=-1000`、解が無い） | 診断は空。実行の `Solving non-linear system 3 failed at time=0.` | `-lv=LOG_NLS` は反復 4418 回と `FAILED`。`-lv=LOG_INIT` は `no suitable start values` の警告。`-d=initialization` と `--tearingMethod=omcTearing` は何も変えない（同じ失敗） | `LOG_NLS` は同じ（関数評価の回数だけ違う）。ほかは未実行 |
 
-「足りない」は、実行のログに固定とみなした変数の名前がありません（`LOG_INIT_V` は全部の状態の値を並べるだけです）。コンパイルの旗が名前を挙げます。「解けない」は実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は原因とは限りません。**
+「足りない」は実行のログに固定とみなした変数の名前がありません（`LOG_INIT_V` は全部の状態の値を並べるだけです）。コンパイルの旗が名前を挙げます。「解けない」は実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は原因とは限りません。**
 
 ## 版で変わる診断
 
@@ -86,7 +86,7 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
 ## 出典
 
 - 確認日: 2026-12-29。旗の文面は omc 1.28.0-dev.beta.2（手元）。1.27.2 は CI の run 52452157985・52464546783・52470382787・52475830341・52487171643・52490696887・52495073518・52511427736 の `openmodelica` ジョブのログの写し（旗の 3 回は最後の run）。
-- [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv` の説明（`LOG_INIT`・`LOG_NLS`・`LOG_STATS` と、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と `-w` を読んだ）。
-- [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`-d` と、デバッグの旗 `initialization`（既定は無効、初期化の追加情報）を読んだ）。
+- [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv` の説明（`LOG_INIT`・`LOG_NLS`・`LOG_STATS` と、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と、`LOG_INIT_V`、`-lv=-LOG_STDOUT` で止められること、`-w` を読んだ。本文を取得）。
+- [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`-d` と、デバッグの旗 `initialization`（既定は無効、初期化の追加情報）を読んだ。`--tearingMethod` の選択肢（`omcTearing` を含む）も読んだ。本文を取得）。
 - [1227] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`getErrorString` と `setCommandLineOptions` の項を読んだ。本文を取得）。
 - 【未確認】`-d=` の旗の全体（`initialization` だけ読んだ）。`getErrorString` が読むと空になることの 1.27.2 での確認（手引きは「現在のエラーメッセージを返す」とだけ書く）。1.27.2 の `-lv=LOG_INIT_V` と、`-d=initialization` の `redundant` の文。`--tearingMethod=omcTearing` が、解の有る系で効くか。
