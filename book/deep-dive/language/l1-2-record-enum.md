@@ -27,7 +27,7 @@ end Layer;
 
 `type Material = enumeration(Concrete, Brick, Wood);` は、3 つの値を持つ型です。列挙型は配列の添字に使え、宣言は `Real T[Material]`、読み出しは `lib[m]`、繰り返しは `for m in Material loop` と書きます [1154]、[1155]。添字は宣言した列挙型の値でなければなりません。
 
-列挙型は整数ではありません。`Integer(Material.Brick)` は 2（宣言の順番）で、`Material(3)` は `Wood` です [1158]。値には宣言の順序があり、`m < Material.Wood` が書けます。`EnumProbe` は、`m = Brick` で `Integer(m)` が 2、`Integer(Material(3))` が 3、`m < Wood` が真、`m == Wood` が偽、`k[m]` が 0.8 になりました。
+列挙型は整数ではありません。`Integer(Material.Brick)` は 2（宣言の順番）で、`Material(3)` は `Wood` です [1158]。値には宣言の順序があり、`m < Material.Wood` が書けます [1156]。`EnumProbe` は、`m = Brick` で `Integer(m)` が 2、`Integer(Material(3))` が 3、`m < Wood` が真、`m == Wood` が偽、`k[m]` が 0.8 になりました。
 
 ## 3 つの層を 1 つのモデルで書く
 
@@ -56,7 +56,7 @@ record はパラメータだけでなく変数にも使えます。`Node` を `R
 
 `type Conductivity = Real(final quantity = "ThermalConductivity", final unit = "W/(m.K)", min = 0);` は、`Real` に属性を付けた別名です。単位が式の中でどう検査されるかは L2-5 で扱います。ここで見るのは `min` です。仕様は、`Real` の型が `assert(min <= value and value <= max)` を含むと書きます [1158]。
 
-`TypeMinViolated` は、`k = -1.4` を `Conductivity` に与えました。checkModel も実行も通り、診断は空で、`y = k` は -1.4 でした（omc 1.28.0-dev.beta.2）。`start = -1` に `min = 0` を付けた変数も、同じく通りました。この版では、`min` を検査の代わりにできません。値の制限は `assert` で書きます。1.27.2 で同じかどうかは【未確認】です。
+`TypeMinViolated` は、`k = -1.4` を `Conductivity` に与えました。checkModel も実行も通り、診断は空で、`y = k` は -1.4 でした（omc 1.28.0-dev.beta.2）。`start = -1` に `min = 0` を付けた変数も、同じく通りました。この版では、`min` を検査の代わりにできません。値の制限は `assert` で書きます。1.27.2（CI の run 52441958705）でも検査と実行は通りましたが、`y` の列は無く、値は確かめられていません。
 
 ## operator record は名前まで
 
@@ -72,11 +72,11 @@ record はパラメータだけでなく変数にも使えます。`Node` を `R
 | BrokenEnumIndex | 列挙型で添字づけた表を整数 `k[2]` で読む | 数える前に止まる | `Subscript '2' has type Integer, expected type enumeration Material(Concrete, Brick, Wood).` |
 | BrokenEnumCompare | 列挙値と整数の比較 `mat == 2` | 数える前に止まる | `Cannot resolve type of expression mat == 2. The operands have types enumeration Material(Concrete, Brick, Wood), Integer.` |
 
-`BrokenRecordHalf` は `Variable a.q does not have any remaining equation` も出し、足りない要素が `a.q` だと分かります。record 変数の式は要素の数だけ要ります。2 つ目と 3 つ目は、列挙型を整数の代わりに使えないという規則の裏返しです。列挙値を使うときは `Integer(m)` で整数にします。上の診断の 1.27.2 の文面は【未確認】で、main に入ったあとの CI のログから取ります。
+`BrokenRecordHalf` は `Variable a.q does not have any remaining equation` も出し、足りない要素が `a.q` だと分かります。record 変数の式は要素の数だけ要ります。2 つ目と 3 つ目は、列挙型を整数の代わりに使えないという規則の裏返しです。列挙値を使うときは `Integer(m)` で整数にします。上の診断は、1.27.2（run 52441958705）でも鍵の語が同じです。`BrokenEnumCompare` だけ、文の末尾に `in component <NO_COMPONENT>` が付きます。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/LayerTable.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l12_layers.csv)（`l12_*.csv` と `provenance_s255.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示し、`Tolerance = 1e-10` で実行しました。**CI の 1.27.2 では main に入ったあとの run で確かめます。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルで、式と変数の数・厳密解との最大誤差（許容 1e-7 K）・`LayerFlat` との最大差を照合します。
+モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/LayerTable.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l12_layers.csv)（`l12_*.csv` と `provenance_s255.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示し、`Tolerance = 1e-10` で実行しました。**CI の 1.27.2（run 52441958705）でも、照合は通りました。** CI はノート `src/marimo/dd_language_arrays.py` の omc のセルで、式と変数の数・厳密解との最大誤差（許容 1e-7 K）・`LayerFlat` との最大差を照合します。1.27.2 で値が合ったのは、`kSum` などの計算した変数と、層の温度です。`kSel`（`= k[m]`）と `y`（`= k`）は csv に列が無く、確かめられていません（原因は【未確認】）。
 
 ```bash
 python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
@@ -102,10 +102,11 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の CI では、LayerTable・LayerFlat・NodeRecord の式と変数の数と値が合った。EnumProbe は結果の csv に `kSel` の列が無く（原因は【未確認】）、ほかは未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52441958705（main の 335b9c6）の `openmodelica` ジョブ。診断の文面の写しは `data/language-ci-1272/diag_run52441958705.csv`（出どころは同じフォルダの `provenance.md`）。LayerTable・LayerFlat・NodeRecord の式と変数の数・値、EnumProbe の `idx`・`back`・`earlier`・`isWood`・`kSum` の値は合った。結果の csv に列が出た変数は、状態と `der`、`a.T`・`a.q`、式で計算した変数。列が無かったのは `kSel`（`= k[m]`）と `y`（`= k`）で、パラメータにそのまま等しい変数は 1.27.2 の csv に出ない、という見え方だった。原因（別名の除去か、出力の絞りか）は【未確認】。1.27.2 の checkModel は、BrokenRecordHalf（式 1・変数 2）も `completed successfully` と数だけを返し、止めるのは実行の段で、鍵の文は 1.28.0-dev と同じ。BrokenEnumCompare だけ、型の診断の末尾に ` in component <NO_COMPONENT>.` が付く。
 - [1154] [Modelica Language Specification 3.6 の第 10 章 Arrays](https://specification.modelica.org/maint/3.6/arrays.html)（確認日 2026-12-29。10.5.1 の Boolean・列挙型の添字の節を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.2.1 の for 方程式の範囲に列挙型を使えること）。
+- [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-29。3.5 の関係演算子の節で、列挙型の値の順序が宣言の順であることを読んだ）。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.6 の record と operator record、4.7 の式と変数の数え方、4.8.1 の Real 型、4.8.5 の列挙型と 4.8.5.2・4.8.5.3 の整数との変換を読んだ。章の他の節は読んでいない）。
 - [1159] [Modelica Language Specification 3.6 の第 14 章 Overloaded Operators](https://specification.modelica.org/maint/3.6/overloaded-operators.html)（確認日 2026-12-29。14.1 の概要と目次だけを読んだ。14.2 以降の規則は読んでいない）。
 - 層の時定数と厳密解（`T = 1 - exp(-t/τ)`）は、このページの導出と実験で、出典に結び付けていない。
-- 【未確認】record の暗黙の生成関数を定める 12.6 の節。`operator` の各規則（14.2 以降）。OpenModelica の手引きの record・列挙型の節。1.27.2 での実行結果、`min` の扱い、診断の文面。
+- 【未確認】record の暗黙の生成関数を定める 12.6 の節。`operator` の各規則（14.2 以降）。OpenModelica の手引きの record・列挙型の節。1.27.2 の `y` の値。

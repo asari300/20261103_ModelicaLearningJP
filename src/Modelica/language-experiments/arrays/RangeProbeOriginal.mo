@@ -1,6 +1,6 @@
 within ;
 model RangeProbeOriginal
-  "the original RangeProbe of S249, kept as it was: 5 equations that read ranges directly; it did not build on omc 1.27.2 (S253 run); not required by STRICT (S254; language arrays, L1-1)"
+  "the original RangeProbe of S249, kept as it was: 5 equations that read ranges directly; it does not build on omc 1.27.2 because of its size((1:N) .- 1, 1) line (see RangeSizeB; CI run 52441958705); not required by STRICT (language arrays, L1-1)"
   parameter Integer N = 5;
   Integer nFill = size(fill(0.5, N), 1) "N";
   Integer nA = size(1:N - 1, 1) "1:N-1 is the range 1:(N-1): N-1 elements";

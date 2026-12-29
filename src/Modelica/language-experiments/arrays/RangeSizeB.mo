@@ -1,6 +1,6 @@
 within ;
 model RangeSizeB
-  "size of an array expression, size((1:N) .- 1, 1); one expression split off from the original RangeProbe, which did not build on omc 1.27.2 (S254; language arrays, L1-1)"
+  "size of an array expression, size((1:N) .- 1, 1): this one does not build on omc 1.27.2 (CI run 52441958705): the generated C calls add_alloc_integer_array_scalar, which is not declared, and clang stops; the original RangeProbe failed because of it (language arrays, L1-1)"
   parameter Integer N = 5;
   Integer nB = size((1:N) .- 1, 1) "(1:N) .- 1 is the array 0, 1, ..., N-1: N elements";
   annotation(

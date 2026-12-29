@@ -1,0 +1,137 @@
+true
+""
+true
+""
+true
+""
+true
+""
+true
+""
+true
+""
+"@@FLAT CondLoadOff@@"
+"class CondLoadOff
+  final parameter Boolean withGain = false \"Is the heat source present\";
+  parameter Real room.C = 1e5 \"J/K\";
+  Real room.T(start = 0.0, fixed = true);
+  Real room.p.T \"Temperature (K)\";
+  Real room.p.Q \"Heat flow into the component (W)\";
+  parameter Real wall.G = 50.0 \"W/K\";
+  Real wall.a.T \"Temperature (K)\";
+  Real wall.a.Q \"Heat flow into the component (W)\";
+  Real wall.b.T \"Temperature (K)\";
+  Real wall.b.Q \"Heat flow into the component (W)\";
+  parameter Real outside.Ts = 10.0;
+  Real outside.p.T \"Temperature (K)\";
+  Real outside.p.Q \"Heat flow into the component (W)\";
+equation
+  room.p.T = wall.a.T;
+  wall.b.T = outside.p.T;
+  wall.a.Q + room.p.Q = 0.0;
+  outside.p.Q + wall.b.Q = 0.0;
+  room.p.T = room.T;
+  room.C * der(room.T) = room.p.Q;
+  wall.a.Q + wall.b.Q = 0.0;
+  wall.a.Q = wall.G * (wall.a.T - wall.b.T);
+  outside.p.T = outside.Ts;
+end CondLoadOff;
+"
+"@@FLAT CondLoadOn@@"
+"class CondLoadOn
+  final parameter Boolean withGain = true \"Is the heat source present\";
+  parameter Real room.C = 1e5 \"J/K\";
+  Real room.T(start = 0.0, fixed = true);
+  Real room.p.T \"Temperature (K)\";
+  Real room.p.Q \"Heat flow into the component (W)\";
+  parameter Real wall.G = 50.0 \"W/K\";
+  Real wall.a.T \"Temperature (K)\";
+  Real wall.a.Q \"Heat flow into the component (W)\";
+  Real wall.b.T \"Temperature (K)\";
+  Real wall.b.Q \"Heat flow into the component (W)\";
+  parameter Real outside.Ts = 10.0;
+  Real outside.p.T \"Temperature (K)\";
+  Real outside.p.Q \"Heat flow into the component (W)\";
+  parameter Real gain.Qs = 500.0;
+  Real gain.p.T \"Temperature (K)\";
+  Real gain.p.Q \"Heat flow into the component (W)\";
+equation
+  gain.p.T = room.p.T;
+  gain.p.T = wall.a.T;
+  wall.b.T = outside.p.T;
+  gain.p.Q + wall.a.Q + room.p.Q = 0.0;
+  outside.p.Q + wall.b.Q = 0.0;
+  room.p.T = room.T;
+  room.C * der(room.T) = room.p.Q;
+  wall.a.Q + wall.b.Q = 0.0;
+  wall.a.Q = wall.G * (wall.a.T - wall.b.T);
+  outside.p.T = outside.Ts;
+  gain.p.Q = -gain.Qs;
+end CondLoadOn;
+"
+"@@FLAT ArrayOps@@"
+"class ArrayOps \"fill, array comprehension, sum, and a for equation next to a for loop of an algorithm section (language arrays, L1-1)\"
+  final parameter Integer N = 5;
+  parameter Real w[1] = 0.5 \"fill: N copies of 0.5\";
+  parameter Real w[2] = 0.5 \"fill: N copies of 0.5\";
+  parameter Real w[3] = 0.5 \"fill: N copies of 0.5\";
+  parameter Real w[4] = 0.5 \"fill: N copies of 0.5\";
+  parameter Real w[5] = 0.5 \"fill: N copies of 0.5\";
+  parameter Real v[1] = 1.0 \"array comprehension: 1, 2, ..., N\";
+  parameter Real v[2] = 2.0 \"array comprehension: 1, 2, ..., N\";
+  parameter Real v[3] = 3.0 \"array comprehension: 1, 2, ..., N\";
+  parameter Real v[4] = 4.0 \"array comprehension: 1, 2, ..., N\";
+  parameter Real v[5] = 5.0 \"array comprehension: 1, 2, ..., N\";
+  Real z[1] \"for equation: N scalar equations, one per index\";
+  Real z[2] \"for equation: N scalar equations, one per index\";
+  Real z[3] \"for equation: N scalar equations, one per index\";
+  Real z[4] \"for equation: N scalar equations, one per index\";
+  Real z[5] \"for equation: N scalar equations, one per index\";
+  Real y[1] \"assigned in an algorithm section\";
+  Real y[2] \"assigned in an algorithm section\";
+  Real y[3] \"assigned in an algorithm section\";
+  Real y[4] \"assigned in an algorithm section\";
+  Real y[5] \"assigned in an algorithm section\";
+  Real dotLoop \"accumulated in a for loop\";
+  Real dotSum \"sum over the array z\";
+equation
+  z[1] = w[1] * v[1];
+  z[2] = w[2] * v[2];
+  z[3] = w[3] * v[3];
+  z[4] = w[4] * v[4];
+  z[5] = w[5] * v[5];
+  dotSum = z[1] + z[2] + z[3] + z[4] + z[5];
+algorithm
+  dotLoop := 0.0;
+  for i in 1:5 loop
+    y[i] := w[i] * v[i];
+    dotLoop := dotLoop + y[i];
+  end for;
+end ArrayOps;
+"
+"@@FLAT SliceProbe@@"
+"class SliceProbe \"Slices of a 3 x 2 table of layer properties, read through array variables (language arrays, L2-1)\"
+  parameter Real tab[1,1] = 1.4 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  parameter Real tab[1,2] = 2240.0 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  parameter Real tab[2,1] = 0.8 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  parameter Real tab[2,2] = 1800.0 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  parameter Real tab[3,1] = 0.12 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  parameter Real tab[3,2] = 500.0 \"k (W/(m.K)) and rho (kg/m3) of concrete, brick, wood\";
+  Real col[1] \"the first column\";
+  Real col[2] \"the first column\";
+  Real col[3] \"the first column\";
+  Real row[1] \"the second row\";
+  Real row[2] \"the second row\";
+  Real tail[1] \"rows 2 to 3 of the first column\";
+  Real tail[2] \"rows 2 to 3 of the first column\";
+  Real sCol = col[1] + col[2] + col[3];
+  Real sTail = tail[1] + tail[2];
+  Integer nRows = 3;
+  Integer nCols = 2;
+equation
+  col = tab[:,1];
+  row = tab[2,:];
+  tail = tab[2:3,1];
+end SliceProbe;
+"
+""
