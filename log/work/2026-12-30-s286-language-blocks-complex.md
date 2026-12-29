@@ -48,7 +48,7 @@
 - 字数: L3-8 が 3822（上限 4000）。
 - 取得: 6 回（仕様 14 章 2 回（404 を含む）・`Logical.mo`・`Nonlinear.mo`・`Complex.mo`・`ComplexMath.mo`）。
 - セッション記録の `--check`: 親が行う。
-- CI の run ID: 【親が記入】
+- CI の run ID: S286 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）
 - 親の確認（2026-12-30、統合の前）: `_dd_language.py` の events/blocks の節の全部、見張りの試験 `tests/test_ch07_msl_usage.py` と `tests/test_language_events.py` の差分の全部、モデル `BrokenBlkBand.mo`、記録 `blocks_runs.csv` の頭と `blocks_diag.json` の壊した 3 本を読んだ。見張りの表は 4 → 12（名前で 8 ファイル。ファイルごとの正規表現が、そのファイルの `Modelica.` で始まる名前を全部見る。フォルダごと許していない。MSL を引かない `BlkMinMax.mo` は表の外で、引いていないことを試験が見る）。**MSL の写しの数を親が別の数え方（`grep`）で数え直した**: `Blocks/Logical.mo` の block は 29、`Nonlinear.mo` は 7、`Math.mo` は 84 で、記録 `msl_blocks.csv` と同じ。必須の照合は事実の 29 のとおり、連続な状態（`T` の厳密解との差 1e-6・`onTime` の最後 1e-2。L1-3 が 1.27.2 で通している測り方と同じ）と、P 制御の `T`（1e-7。手元の最大 1.8e-9）、`Complex` の値（結果が出て列が在るときだけ。1e-12）、壊した 3 本が結果を出さないこと。台帳は 749 件がそのままで 4 件（[1310]〜[1313]）。字数は 3822。親が回した試験: `test_language_blocks`・`test_language_events`・`test_language_events_sm`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_marimo_dd_language`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_references_status`・`test_curriculum_gaps`・`test_tooling` は 286 件 OK。core の全体はワーカーが main dea3cea2 を取り込んだあとに PASS 3865・FAIL 0・SKIP 0。**CI の omc 1.27.2 でこの 9 モデルは未実行で、通るかは親も確かめていない**: 落ちうる所は、(1) 帯の中から始めて `pre_y_start=true` にした `BlkHyst` の最初の入切が 1.27.2 で違う形（`T` の差が大きく出る）、(2) `BrokenBlkBand`（MSL の `Hysteresis` の assert。手元は初期化で止まり結果なし）が 1.27.2 で結果のファイルを書く形。落ちたら `LANG-DIAG` の `on at start`・`has result` の行で読める。ページの本文、試験 43 件の中身、演習、`language_events.py` の `on0` の引数の実装、ThermoWhen との比較の数字は読んでいない。ワーカーの逸脱（中身の無い標準入力の Python を 3 回打ち、3 回とも自動モードに拒否された。手元の omc の起動は探索を含めて約 100 回で、ブリーフの目安 10 回を大きく超えた）は報告のとおり。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 残したこと
