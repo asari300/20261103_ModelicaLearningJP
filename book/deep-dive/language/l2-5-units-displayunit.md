@@ -47,7 +47,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/UnitRoomPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/units.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温（K）の厳密解との最大誤差（許容 1e-5 K）、`displayUnit` を替えたモデルとの最大差、罠の値を照合します。単位の警告・文字列の通り方・`--unitChecking` の効く段は、起きたことを記録するだけで、落としません。ノートは `src/marimo/dd_language_annot.py` です。
+モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/UnitRoomPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/units.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温（K）の厳密解との最大誤差（許容 1e-5 K）、`displayUnit` を替えたモデルとの最大差、罠の値を照合します。単位の警告・文字列の通り方・`--unitChecking` の効く段は、起きたことを記録するだけで、落としません。ノートは `src/marimo/dd_language_units.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/annot/refresh_language_annot.py

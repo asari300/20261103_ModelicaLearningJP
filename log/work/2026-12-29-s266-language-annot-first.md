@@ -19,11 +19,12 @@
 - `omc_run.py` の `run_language_model` に `defaults=False` を足した（引数なしの `simulate` を動かすため）。既存の呼び方の `simulate` 文は変えない。試験（`OmcRunDefaults`）で確かめた。
 - 単位の部屋の許容は 1e-5（約 294 K の値で dassl の誤差が 1.4e-7 になり、既定の 1e-7 を超える）。
 - 旗なしの検査でも単位の警告が出たことは、起きたことと書き、原因は【未確認】。
+- ノートのファイル名は `dd_language_units.py`（`openmodelica` ジョブは `dd_*.py` を名前の順に回して最初に落ちたノートで止まるので、`names` の後ろに回る名前にした）。
 - 出典は [1212]〜[1216] の 5 件、取得は 5 回（予算 8）。
 
 ## やったこと
 
-- モデル 21 本（`src/Modelica/language-experiments/annot/`）、記録 `data/language-annot/`、`src/Python/language/annot.py`、ノート `src/marimo/dd_language_annot.py` と `_dd_language.py` の末尾の節、演習 `exercises/annot.md`（6 問）、試験 `tests/test_language_annot.py`（57 件）。
+- モデル 21 本（`src/Modelica/language-experiments/annot/`）、記録 `data/language-annot/`、`src/Python/language/annot.py`、ノート `src/marimo/dd_language_units.py` と `_dd_language.py` の末尾の節、演習 `exercises/annot.md`（6 問）、試験 `tests/test_language_annot.py`（57 件）。
 - ページ 2 つ（字数 3413・3319）、`index.md`・台帳 L11・L14・用語集 4 件・出典 5 件、入口の数字（ページ 12、ノート 83・掘り下げ 47・言語 5）。
 - `git merge main`（fa31e773、S263）の衝突 8 件は main 側を取り、自分の行を入れ直した。取り込みのコミットの件名が、直前の試験の修正の件名になった（`git commit -a` を回したため。履歴は書き換えない）。
 

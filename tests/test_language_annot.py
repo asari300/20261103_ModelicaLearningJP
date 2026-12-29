@@ -7,7 +7,7 @@
 - ページの数字・診断の鍵の語・主張を 1 つずつ。「確かめる問い」の形と解答の数字の再計算
 - ノートの STRICT の照合（_dd_language.annot_live_*）を、omc なしで（代役の結果で）動かす。必須は、式と変数の数、状態 T の厳密解との差、同じ式のモデルどうしの差、
   構文の誤りが結果を出さないことだけ。それ以外は落ちない。omc_run の defaults=True が、今までの呼び出しの simulate の文を変えないこと
-omc を動かすのは src/Modelica/language-experiments/annot/refresh_language_annot.py と、ノート src/marimo/dd_language_annot.py だけ。
+omc を動かすのは src/Modelica/language-experiments/annot/refresh_language_annot.py と、ノート src/marimo/dd_language_units.py だけ。
 """
 import csv
 import io
@@ -35,7 +35,7 @@ PAGES = ROOT / 'book/deep-dive/language'
 P4 = PAGES / 'l1-4-annotations.md'
 P5 = PAGES / 'l2-5-units-displayunit.md'
 EXERCISES = PAGES / 'exercises/annot.md'
-NOTEBOOK = ROOT / 'src/marimo/dd_language_annot.py'
+NOTEBOOK = ROOT / 'src/marimo/dd_language_units.py'
 
 
 def rows(name):

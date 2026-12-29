@@ -188,7 +188,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 誤りの種類ごとの診断の段、縮小の各段の式と変数の数、式と未知数の対応（最大マッチング）、接続の誤りの結果 | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md) | `src/marimo/dd_language_diag.py` |
 | 名前を 5 か所に宣言したときの探索の順・import の 4 つの形・壊れた名前の診断、近い inner を読む部屋の温度・置換の落とし穴 | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) | `src/marimo/dd_language_names.py` |
 | サーモスタットの帯と入切・事象の数、`pre`・`edge`・`reinit` の結果、事象を作らない書き方の事象・刻み・棄却の数 | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md) | `src/marimo/dd_language_events.py` |
-| 注釈だけを替えた同じ式の部屋の結果・`experiment` の既定・`Evaluate` と `-override`、単位の型の部屋と度 C の罠、単位の検査の警告 | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) | `src/marimo/dd_language_annot.py` |
+| 注釈だけを替えた同じ式の部屋の結果・`experiment` の既定・`Evaluate` と `-override`、単位の型の部屋と度 C の罠、単位の検査の警告 | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) | `src/marimo/dd_language_units.py` |
 
 ### 確かめる問い
 

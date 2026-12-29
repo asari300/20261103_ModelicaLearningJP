@@ -143,7 +143,7 @@ S157・S160・S163 が足したページのうち、動かして学ぶ価値が�
 | [dd_language_diag.py](dd_language_diag.py) | [L1-5](../../book/deep-dive/language/l1-5-read-diagnostics.md)・[L2-8](../../book/deep-dive/language/l2-8-singular-systems.md) | モデルの選択（診断を段ごとに読む）、2 室のモデルの式と未知数の対応表（最大マッチング）、omc のボタン（19 のモデルの検査と実行） |
 | [dd_language_names.py](dd_language_names.py) | [L2-3](../../book/deep-dive/language/l2-3-name-lookup.md)・[L2-4](../../book/deep-dive/language/l2-4-inner-outer.md) | 壊したモデルの選択（診断の文）、時刻（部屋の温度。厳密解）、omc のボタン（名前の探索・inner と outer・置換のモデルを点つきの名前で実行）。S257 |
 | [dd_language_events.py](dd_language_events.py) | [L1-3](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7](../../book/deep-dive/language/l2-7-smooth-noevent.md) | 帯の選択（入切の時刻・周期・デューティ）、滑らかな段の幅の選択（尖った切り替えとの差）、omc のボタン（events のモデルの検査と実行。状態だけを必ず読む） |
-| [dd_language_annot.py](dd_language_annot.py) | [L1-4](../../book/deep-dive/language/l1-4-annotations.md)・[L2-5](../../book/deep-dive/language/l2-5-units-displayunit.md) | 設定温度の選択（K で書いた値と、22 を K と読んだ罠の室温）、`-override` の Q の選択（厳密解）、omc のボタン（annot のモデルの検査と実行。状態 T だけを必ず読む。列・`-override`・`experiment` の既定・単位の警告は起きたことを LANG-DIAG に出すだけ）。S266 |
+| [dd_language_units.py](dd_language_units.py) | [L1-4](../../book/deep-dive/language/l1-4-annotations.md)・[L2-5](../../book/deep-dive/language/l2-5-units-displayunit.md) | 設定温度の選択（K で書いた値と、22 を K と読んだ罠の室温）、`-override` の Q の選択（厳密解）、omc のボタン（annot のモデルの検査と実行。状態 T だけを必ず読む。列・`-override`・`experiment` の既定・単位の警告は起きたことを LANG-DIAG に出すだけ）。S266 |
 | [_dd_language.py](_dd_language.py) | （部品） | 上の 5 本と、これから足す持ち分のノートが共有する、omc の実行（method と実験の注釈を必ず渡す）、記録の読み出しと照合、STRICT の照合の関数 |
 
 ## 開き方

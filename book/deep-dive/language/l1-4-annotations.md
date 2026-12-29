@@ -54,7 +54,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことを照合します。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_annot.py` です。
+モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数、室温の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことを照合します。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_units.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
