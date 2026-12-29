@@ -38,6 +38,8 @@
 - ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1`）: 手元で約 2 分、終了コード 0、`marimo check` 0 件。
 - ブラウザ（`marimo_browser_check.py`）: ノート 1 本、部品 3、変化を確かめた 3、不具合 0（ボタンは 64.7 秒、40 件の量・不一致 0）。
 - yomiyasu: 読点を L1-3 で 5 か所、L2-7 で 3 か所外した。
+- main（S259 の aff79ca、S257 の dbb50cd）を取り込んだ。衝突は入口の文書の数・`validation_groups.json`・`test_marimo_dd_language.py` の 2 つの辞書・`_dd_language.py` の末尾（names の節の後ろに events の節）・`src/marimo/README.md`・索引。数を ノート 82（掘り下げ 46、言語 4）、書いたページ 9、サイト 234 ページに数え直した。取り込みの後に、ノートの STRICT（終了コード 0、`marimo check` 0 件）、サイトのビルドと `test_site_build` 18 件、`validate_repository` 0 件、`check_docs`（切れ 0 件）、`build_slides`（差 0）を回し直した。
+- core 全体（`validate_all.py`、最後の merge と manifest のあと）: PASS=3064、FAIL=0、SKIP=0（約 28 分）。取り込みの前にも 1 回回しかけたが、S257 の merge の前だったので止めて回し直した。
 - 通っていない・未実行: 1.27.2 での実行（18 モデル）。fmi・ssp・protocols・lang の任意群は未実行。
 
 ## 残したこと
