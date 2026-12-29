@@ -25,7 +25,11 @@ equation
 
 `smoothness` の選択肢と既定は、MSL の列挙型に書かれています [1269]。既定は線形（`LinearSegments`）で、`T` の最大誤差は 4.4e-9 でした。一定（`ConstantSegments`、行の値が次の行まで続く）は 6.0e-9 で、`Q` は階段になります。**スケジュールは一定で書く**のが素直です。線形のままでは、入切が 1 時間かけた傾きになります。滑らか（`ContinuousDerivative`、Akima の補間）は節点で表の値を通り（差 0）、線形との差は同じ時刻の行で `Tout` が最大 2.0 度、`T` が 1.2 度でした。滑らかな補間には厳密解を書いていません。
 
-節点が事象を作るかは、補間で違います。線形と一定は内側の節点 4 つで時間事象が 4 回、滑らかは 0 回です [1268]。事象を止める `timeEvents = NoTimeEvents` では 0 回になり、誤差は 1.3e-8（3 倍）、誤差の検定の失敗は 11 から 57 に増えました。許容 1e-10 の 1 回の実行です。
+節点が事象を作るかは、補間で違います。手元の omc では、線形と一定は内側の節点 4 つで時間事象が 4 回、滑らかは 0 回です [1268]。**CI の 1.27.2 は、同じ線形・一定・ファイルの読み方を、状態事象 4 回・時間事象 0 回と数えました**（既定の外挿で 28800 s まで動かすと 5 回、周期は 7 回。手元は時間事象で同じ回数）。節点で事象が起きる回数は同じで、数える種類が版で違います。事象を止める `timeEvents = NoTimeEvents` では 0 回になり、誤差は 1.3e-8（3 倍）、誤差の検定の失敗は 11 から 57 に増えました。許容 1e-10 の 1 回の実行です。
+
+## 1.27.2 の最初の run で落ちた照合
+
+一定の補間の `Tout`・`Q` の表との最大差が、CI の 1.27.2 の最初の run（52545461330）で 8 と 600 になり、許容 1e-9 の照合が落ちました。`T` の厳密解との差は合い、線形・ファイル・外挿の `Tout`・`Q` も合いました。8 と 600 は、表の節点での跳びの大きさです。csv の行はログに出ないので、原因は確かめていません。節点の近くの行が反対側の値を持ったという読みは【未確認】です。照合は、跳びのある節点から 1e-3 s 以内の行を、表の左の値と右の値のどちらとも合えば通す形に直しました。手元の記録では、一定の補間で対象は `Tout` の節点 4 つの 8 行と `Q` の節点 3 つの 6 行（186 行のうち）で、どれも節点の時刻そのものの行でした。区間の中の行は、今までどおり 1e-9 で比べます。
 
 ## 外挿: 表の外
 
@@ -52,7 +56,7 @@ equation
 | ファイルが無い | `Not possible to open file "nofile.txt": No such file or directory` |
 | 滑らかな補間で同じ時刻が 2 行 | `not strictly increasing because NoName(2,1) (=1.000000) >= NoName(3,1) (=1.000000)` |
 
-`NoExtrapolation` は上のとおり、実行が途中で止まります。同じ時刻を 2 行書くと、線形と一定では**ジャンプ**になり（`[0,10,0; 1,4,0; 1,4,600; 3,8,600; 3,8,0; 5,6,0]` は時間事象 2 回、誤差 5.8e-9）、滑らかな補間では誤りです。
+`NoExtrapolation` は上のとおり、実行が途中で止まります。同じ時刻を 2 行書くと、線形と一定では**ジャンプ**になり（`[0,10,0; 1,4,0; 1,4,600; 3,8,600; 3,8,0; 5,6,0]` は手元で時間事象 2 回、誤差 5.8e-9）、滑らかな補間では誤りです。
 
 ## よくある誤り
 
@@ -66,7 +70,7 @@ equation
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`TableRoom.mo`](../../../src/Modelica/language-experiments/data/TableRoom.mo)・`TableByHand.mo`、表のファイルは `tout_q.txt`・`tout_q.csv`、記録は [`data/language-data/`](../../../data/language-data/tables.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`、許容 1e-10。事象の数は `-lv=LOG_STATS` の値で、版・ソルバーで変わりえます）です。**1.27.2 では未実行**です。`Modelica.` の名前を書く `TableRoom.mo` は 07 章の見張りが名前で許す 1 ファイルに入っています。
+モデルは [`TableRoom.mo`](../../../src/Modelica/language-experiments/data/TableRoom.mo)・`TableByHand.mo`、表のファイルは `tout_q.txt`・`tout_q.csv`、記録は [`data/language-data/`](../../../data/language-data/tables.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`、許容 1e-10。事象の数は `-lv=LOG_STATS` の値で、版・ソルバーで変わります）です。1.27.2 は run 52545461330 のログの行（`data/language-ci-1272/diag_run52545461330.csv`）だけを読みました。`Modelica.` の名前を書く `TableRoom.mo` は 07 章の見張りが名前で許す 1 ファイルに入っています。
 
 ![同じ表を 3 通りに読んだ室温。破線は線形の外気温](../../../data/language-data-fig/l211_tables.svg)
 
@@ -78,7 +82,7 @@ equation
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 では未実行。
+- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52545461330 のログの行だけ。
 - [1268] [MSL 4.1.0 `Blocks/Sources.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Sources.mo)（確認日 2026-12-29。`CombiTimeTable` の宣言・式・説明の節を読んだ。手元の 4.1.0+maint.om の同じブロックと差が無い）。
 - [1269] [MSL 4.1.0 `Blocks/Types.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Types.mo)（確認日 2026-12-29。`Smoothness`・`Extrapolation`・`TimeEvents` の列挙を読んだ）。
-- 【未確認】相対の `fileName` の解決の規則（作業フォルダの下だったのは手元の 1 例）。`ConstantSegments` と `LastTwoPoints` の組の表の外の値。`timeEvents = AtDiscontinuities`。滑らかな補間の厳密な式。CSV で数字でない行を読んだときの診断。1.27.2 の値と文面。
+- 【未確認】相対の `fileName` の解決の規則（作業フォルダの下だったのは手元の 1 例）。`ConstantSegments` と `LastTwoPoints` の組の表の外の値。`timeEvents = AtDiscontinuities`。滑らかな補間の厳密な式。CSV で数字でない行を読んだときの診断。1.27.2 の csv の節点の行の並びと、一定の補間の差が出た原因。

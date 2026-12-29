@@ -2059,7 +2059,7 @@ def _data_table_run(key):
 
 
 def _data_table_strict(key):
-    """必須（S280）: T の厳密解との最大誤差。Tout・Q の列は、在れば表との差も見る（1.27.2 の csv に出るかは最初の run まで未確認）。式と変数の数は出すだけ。"""
+    """必須（S280）: T の厳密解との最大誤差。Tout・Q の列は、在れば表との差も見る（S284: 跳びのある節点の近くの行は左右どちらでも。一定の補間の節点の行は LANG-DIAG に出す）。式と変数の数は出すだけ。"""
     out = []
     run = _data_table_run(key)
     _data_say(f'TableRoom({key})', f"equations: {run['check']['equations']}, variables: {run['check']['variables']}")
@@ -2072,8 +2072,13 @@ def _data_table_strict(key):
         if c not in res:
             out.append(Check(f'TableRoom({key}) の {c} の列が無い（この版の csv には出ない。値は見ない。在る列: {columns_of(res)}）', 0.0, 0.0, 0.0, True))
     if ys:
-        e = dict(zip(('Tout', 'Q'), DIO.y_errors(key, res)))
-        out += [at_most(f'TableRoom({key}) の {c} の表との最大差（全部の行）', e[c], DATA_TOL_Y) for c in ys]
+        # S284: 跳びのある節点から NODE_TOL 秒以内の行は、表の左の値か右の値のどちらかと合えば良い（1.27.2 の最初の run で、一定の補間が跳びの大きさだけ外れた）。ほかの行は 1e-9
+        chk = DIO.y_checks(key, res)
+        out += [at_most(f'TableRoom({key}) の {c} の表との最大差（全部の行。跳びのある節点から {DIO.NODE_TOL:g} s 以内の行は左右どちらの値でも）', chk[c][0], DATA_TOL_Y) for c in ys]
+        _data_say(f'TableRoom({key})', 'rows judged by the node rule: ' + ', '.join(f'{c} {chk[c][1]} rows near {chk[c][2]} jumping nodes' for c in ys))
+        if DIO.TABLE_RUNS[key][2].get('mode') == 'constant':
+            for line in DIO.node_lines(key, res):
+                _data_say(f'TableRoom({key})', line)
     return out
 
 

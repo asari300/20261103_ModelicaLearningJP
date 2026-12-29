@@ -53,3 +53,4 @@ run,created_at,run_attempt,event,branch,sha,conclusion,jobs,jobs_not_success
 52516679096,2026-12-29T12:04:40Z,1,push,main,6b4dac1,success,15,
 52521479302,2026-12-29T12:33:29Z,1,push,main,7fc973f,success,15,
 52532929014,2026-12-29T13:40:47Z,1,push,main,0c38c2c,success,15,
+52545461330,2026-12-29T14:50:26Z,1,push,main,3d0281e,failure,15,openmodelica:failure;precice:skipped
