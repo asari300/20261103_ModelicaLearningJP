@@ -40,6 +40,7 @@
 - サイト: `npm run build` 235 ページ、`test_site_build` 18 件 OK。`validate_repository` 0 件、`check_docs`（切れ 0 件）、`build_figures --check`（差 0）、`build_slides`（差 0）。
 - yomiyasu: 短い主題のあとの読点を 7 か所外した（lint 14 → 9 件）。
 - main を 2 回取り込んだ（b81c816 = S260・S262 の統合、a26de6c = S264）。1 回目の衝突は入口の文書の数・用語集・索引・`rebuild.md`・`yomiyasu/README.md`、2 回目は `handoff/manifest.json`（main 側に取り、作り直した）。台帳の項目の題に `language L1-2`・`language L2-1` を入れない（S264 の試験）ので、題は `language L2-2`。
+- core 全体（`validate_all.py`、2 回目の merge と manifest のあと）: PASS=3130、FAIL=0、SKIP=0（30 分 50 秒）。a26de6c の取り込みの前に回しかけた 1 回は、止めて（自分の PID）回し直した。
 - 通っていない・未実行: 1.27.2 での実行。`smoothOrder`・`impure` の実験。fmi・ssp・protocols・lang の任意群。
 
 ## 残したこと
