@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S276 openmodelica ジョブの timeout を 45 分へ — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S276 openmodelica ジョブの timeout を 45 分へ">
+
+<section class="slide" id="S01">
+  <span class="tag">S276 · 2026-12-29 · CI</span>
+  <h1>openmodelica ジョブの timeout を 20 分から 45 分へ</h1>
+  <p class="lead">同じ仕事が 826 秒で終わる run と、1141 秒でも終わらない run が在った</p>
+  <div class="big">原因は仕事量でなく、<b>ランナーの速さのばらつき（全ノートが一様に約 1.43 倍）</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">実測</span>
+  <h1>3 つの run</h1>
+  <table>
+    <tr><th>run</th><th>結果</th><th>step</th><th>最初の通し</th><th>2 度目の通し</th></tr>
+    <tr><td>52503098724</td><td>success</td><td>866 s</td><td>464 s</td><td>401 s</td></tr>
+    <tr><td>52509959547</td><td>cancelled</td><td>1141 s</td><td>634 s</td><td>507 s 以上</td></tr>
+    <tr><td>52511427736</td><td>success</td><td>826 s</td><td>443 s</td><td>383 s</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">見積もり</span>
+  <h1>45 分の式</h1>
+  <ul>
+    <li>最悪 T = (826 + 700) × 1.43 + 74 ≒ 2256 s ≒ 37.6 分</li>
+    <li>826 s は速い run の step、700 s は言語が 28 ページになるまでの伸び（14 ページ × 50 s）、1.43 はばらつきの比の最大</li>
+    <li>1.2 倍の余裕を見て 45 分。変えたのは ci.yml の 1 行だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">見つけた無駄</span>
+  <h1>2 度動く omc のセル</h1>
+  <ul>
+    <li>打ち切られたのは最初の通しの後の tests.marimo_strict（2 度目の通し）</li>
+    <li>MarkdownIndentTest が STRICT のまま全ノートを再実行し、step の 46% を使う</li>
+    <li>直すのは次のセッション（試験の側だけ）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>2 度目の通しで omc を動かさない形にする</li>
+    <li>そのあと、timeout の値を実測で見直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
