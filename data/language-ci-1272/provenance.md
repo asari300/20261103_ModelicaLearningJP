@@ -145,3 +145,29 @@
 - 正しいモデルの式と変数の数は、手元の記録と同じ。列は、状態 `Iy` などに加えて `y`・`z`・`yp`・`yc` も出た（このモデルでは、定数に束縛した変数も列に出た）。部屋のモデルの列は `room.T`・`der(room.T)`・`room.wall.Q`・`room.wall.Ta`（`wall.Tb` は出ない）。
 - 値はログに出ない。ノートの STRICT が、結果が出たモデルの値を厳密解と比べ、合わなければ run が落ちる。run は成功したので、版で変わる形（`ImportMulti`・`ImportClash`・`InnerOuterBare`・`InnerOuterOffset`・`NoInner`・`DeclModifier`・`ConstrModifier`・`UseInsulated`）は、列が在り、値が許容内で合った。`BrokenFinalRedeclare` だけは、値を照合していない（結果が出れば落とさない形）。
 - `NoInner` は `Warning: An inner declaration for outer component site could not be found and was automatically generated.` を出し、結果が出た。
+## run 52475830341（S269、2026-12-29）
+
+ファイル: `diag_run52475830341.csv`（列は上と同じ。25 モデル、106 行）。`arrays` の持ち分の L2-2 のモデル全部（`Fn*`・`BrokenFn*`・`WarnFnImpure`。`columns:` の行も）を写した。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52475830341（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・fa31e77（S263 のマージ） |
+| 日付 | 2026-12-29（run の作成 07:47 UTC） |
+| 結論 | failure（`openmodelica` ジョブが failure、`precice` が skipped、残りの 13 ジョブは success） |
+| ジョブ | `openmodelica`（ジョブ ID 162338215169）。marimo のノートの omc のセルを STRICT で動かす step が落ちた |
+| omc | OpenModelica 1.27.2 |
+| 落ちた理由（ジョブのログの `AssertionError` の行） | `1 / 190 件が合わない`: `FnHoldExt の Q（= C der(T)）の厳密解との最大誤差（この版で結果が出たとき）: 記録 0、今 112.259、許容 1e-07` |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`（1404 行）。写すのは最初のブロック |
+
+取り方（`src/Modelica/language-experiments/arrays/extract_ci_1272_l22.py`。S262 の `extract_ci_1272.py` を読み込み、モデルの一覧だけ替えた）:
+
+- 上の run と同じ規則（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る。`columns:` の行を足す）。
+- `112.259` はログに出る行（`AssertionError`）の値で、写しの csv には無い。`LANG-DIAG` の行は次の run から `FnHoldExt|rows: …`（`Q` の最大誤差・最大・最小）が出る。
+
+読み取れること（この run のログに在ること）:
+
+- 必須の 4 モデルと `BrokenFnType`、結果が出た版で変わる形の値の照合は合った。落ちたのは `FnHoldExt` の 1 件だけ（190 件のうち）。
+- `FnHoldExt`（`external "C"` の erf、`derivative` なし）は、checkModel が `completed successfully`・式 2・変数 2 で、結果が出た（列 `time, der(T), Q, T`）。手元の 1.28.0-dev.beta.2 は simulate で `... w.r.t. "time" is non-existent` と `Pantelides failed` で止める。1.27.2 が `Q` をどう作ったかは【未確認】。
+- 壊した 8 モデルは、1.27.2 でも全部、結果が出なかった（`columns:` の行が無い）。`BrokenFnEq` は先に `Function double has more than one algorithm section or external declaration.` が出る。`BrokenFnSlot` の文は `Slot Tc already filled in a function call in component .`。
+- `WarnFnImpure` は手元と同じ警告が出て、結果も出た。`FnRecord`・`FnRecordOut`・`FnRecordCopy` の列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`（関数の戻り値を束縛した `G`・`C` も出た）。`FnArrayOut` は `time, T, der(T), R[1], R[2], R[3]`。

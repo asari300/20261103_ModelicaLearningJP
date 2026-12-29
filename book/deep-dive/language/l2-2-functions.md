@@ -62,10 +62,10 @@ record を返す関数は `half := Layer(k = lay.k, ..., d = lay.d / 2)` と生�
 | FnHoldRamp | 区間ごとの式 + `annotation(derivative = ramp_der)` | 出た | 1.4e-14 W |
 | FnHoldNoDer | 同じ式、`derivative` なし | 出た | 1.4e-14 W |
 | FnHoldInterp | `for` と `if` の補間、`derivative` なし | 出た | 1.4e-14 W |
-| FnHoldExt | `external "C"` の erf、`derivative` なし | 出ない | - |
+| FnHoldExt | `external "C"` の erf、`derivative` なし | 手元は出ない。1.27.2 は出たが誤り | -（1.27.2 は 112 W） |
 | FnHoldExtDer | 同じ erf + `derivative` | 出た | 3.6e-14 W |
 
-Modelica で書いた 3 つの関数は `derivative` がなくても omc が微分しました。`external` の関数は、ないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `Derivative of expression "T = ..." w.r.t. "time" is non-existent.` と出て、`Pantelides failed` で終わります。仕様は、Modelica で書いた関数には、導関数を名指しする `derivative` より、`smoothOrder` で導関数を作らせる書き方を勧めます [1200]。この実験は `smoothOrder` を書いていません。
+Modelica で書いた 3 つの関数は `derivative` がなくても omc が微分しました。`external` の関数は、手元の omc ではないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `... is non-existent.` と出て、`Pantelides failed` で終わります。CI の 1.27.2 は止めず、`Q` が厳密解から最大 112 W ずれた結果を黙って出しました（厳密解の最大は約 63 W）。止まらない版は誤った値を出すので、微分される外部の関数には `derivative` を付けます。仕様は Modelica で書いた関数には `derivative` より `smoothOrder` を勧めます [1200]。この実験は `smoothOrder` を書いていません。
 
 `annotation` は `algorithm` 節のあとに置きます。`Inline = true` は、本体を呼び出し側に展開する提案です [1200]。`FnInline` は `FnDefaults` と同じ値で、最大差は 0 でした。
 
@@ -75,7 +75,7 @@ Modelica で書いた 3 つの関数は `derivative` がなくても omc が微�
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/FnWallG.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l22_errors.csv)（`l22_*`・`provenance_s263.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示しました。**1.27.2 では未実行です。** CI のノート `src/marimo/dd_language_arrays.py` が要求するのは、4 つの状態の応答と、型の合わない呼び出し（`BrokenFnType`）の失敗だけです。規則の違反を検査で止める形は、版で見逃されることがあるので、結果が出たときだけ値を見ます。
+モデルは [`src/Modelica/language-experiments/arrays/`](../../../src/Modelica/language-experiments/arrays/FnWallG.mo)、記録は [`data/language-arrays/`](../../../data/language-arrays/l22_errors.csv)（`l22_*`・`provenance_s263.json`）です。omc は 1.28.0-dev.beta.2（手元）で、method は `dassl` を明示しました。1.27.2 の結果は出典の節にあります。CI のノート `src/marimo/dd_language_arrays.py` が要求するのは、4 つの状態の応答と、型の合わない呼び出し（`BrokenFnType`）の失敗だけです。規則の違反を検査で止める形は、版で見逃されることがあるので、結果が出たときだけ値を見ます。
 
 ```bash
 python3 src/Modelica/language-experiments/arrays/refresh_arrays_l22.py
@@ -96,7 +96,7 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l22.py
 
 - 「関数の中でも `time` や `der` が使える」: 手元の omc は止めます。時間は引数で渡します。
 - 「record の 1 要素だけ変える代入が効く」: 手元の版では効きませんでした。生成関数で作ります。
-- 「`external` の関数も勝手に微分される」: erf の例では状態でない変数に使うと翻訳が止まりました。`derivative` を付けます。
+- 「`external` の関数も勝手に微分される」: erf の例では、手元の版は止まり、1.27.2 は止まらずに誤った値を出しました。`derivative` を付けます。
 
 ## もっと深く
 
@@ -106,6 +106,9 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l22.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52475830341（main の fa31e77）の `openmodelica` ジョブで動き、190 件のうち 1 件（`FnHoldExt` の `Q`）だけ合いませんでした。診断の文面の写しは `data/language-ci-1272/diag_run52475830341.csv`（出どころは同じフォルダの `provenance.md`）。
+- 1.27.2 で合ったもの: 必須の 4 モデルと、結果が出ないことを求めた `BrokenFnType`。結果が出た `FnArrayOut`・`FnRecordOut`・`FnVector`・`FnInline`・`FnHoldSmooth`・`FnHoldRamp`・`FnHoldNoDer`・`FnHoldInterp`・`FnHoldExtDer` の値の照合。壊した 8 モデルは全部止まった。
+- 1.27.2 で違ったもの: `FnHoldExt` は checkModel が通って式 2・変数 2、結果の列は `time, der(T), Q, T` で、`Q` の最大誤差は 112.259 W（CI のジョブのログの `AssertionError` の行）。`BrokenFnEq` は `Function double has more than one algorithm section or external declaration.` が先に出て、`BrokenFnSlot` の文は `Slot Tc already filled in a function call in component .`。`WarnFnImpure` は手元と同じ警告（`Pure function ... contains a call to impure function ...`）が出て、結果も出た。
+- 1.27.2 の列: `FnRecord`・`FnRecordOut`・`FnRecordCopy` は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`、`FnArrayOut` は `time, T, der(T), R[1], R[2], R[3]`、`FnUnset` は `time, T, der(T)`。`FnRecordCopy` の `G`・`Gt` の値は照合しておらず、ログにも無い。
 - [1200] [Modelica Language Specification 3.6 の第 12 章 Functions](https://specification.modelica.org/maint/3.6/functions.html)（確認日 2026-12-29。12.1 の宣言、12.2 の特別なクラスとしての制限、12.3 の純粋な関数、12.4.1 の位置と名前の引数、12.4.3 の複数の出力、12.4.4 の初期化、12.4.5 の配列の大きさ、12.4.6 のベクトル化、12.6 の record の生成関数、12.7 の `smoothOrder`・`derivative`、12.8 の `Inline` を読んだ。12.4.2 の関数を引数にする規則、12.5・12.9 の外部関数は読んでいない）。
-- 【未確認】1.27.2 でのビルドと値。record の 1 要素の書き換えが効かなかった原因。`time` を禁じる規則が仕様のどこにあるか。関数の中の `if` が事象を作らない規則（12.8）は、読んだだけで、この実験では事象の数を確かめていない。
+- 【未確認】1.27.2 が `FnHoldExt` の微分をどう作ったか。1.27.2 の `FnRecordCopy` の値（書き換えが効くか）。record の 1 要素の書き換えが効かなかった原因。`time` を禁じる規則が仕様のどこにあるか。関数の中の `if` が事象を作らない規則（12.8）は、読んだだけで、この実験では事象の数を確かめていない。

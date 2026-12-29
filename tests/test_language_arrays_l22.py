@@ -7,7 +7,9 @@
   STRICT が必須で読む列は状態（der を持つ変数）だけであること（CI の 1.27.2 の csv は、パラメータに等しい変数の列を出さないことがある）
 omc を動かすのは src/Modelica/language-experiments/arrays/refresh_arrays_l22.py と、ノート src/marimo/dd_language_arrays.py だけ。
 """
+import contextlib
 import csv
+import io
 import json
 import math
 import re
@@ -193,6 +195,72 @@ class IndependentChecks(unittest.TestCase):
         self.assertAlmostEqual(A.psat(20.0, 17.62, 243.12, 600.0) / A.psat(20.0), 600.0 / 611.2, places=12)
 
 
+class Ci1272(unittest.TestCase):
+    """CI の run 52475830341（omc 1.27.2）の診断の写しと、ページが 1.27.2 について書いたこと（S269）。"""
+    RUN = '52475830341'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = list(csv.DictReader(io.StringIO(read(ROOT / f'data/language-ci-1272/diag_run{cls.RUN}.csv'))))
+        cls.by = {}
+        for r in cls.rows:
+            cls.by.setdefault(r['model'], []).append(r['text'])
+
+    def test_the_copy_holds_the_25_models_of_the_page_and_no_path_of_a_machine(self):
+        self.assertEqual(len(self.by), 25)
+        self.assertEqual(set(self.by), set(GOOD + VERSION_DEPENDENT + BROKEN) | {'FnRecordOut'})
+        text = '\n'.join(r['text'] for r in self.rows)
+        for bad in ('/home/', '/var/lib/jenkins', '/runner', '@users.noreply'):
+            self.assertNotIn(bad, text)
+        for m, lines in self.by.items():
+            self.assertTrue(lines[0].startswith('omc OpenModelica 1.27.2'), m)
+
+    def test_the_run_is_in_the_run_ledger_as_a_failure_of_the_openmodelica_job_only(self):
+        runs = {r['run']: r for r in csv.DictReader(io.StringIO(read(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')))}
+        r = runs[self.RUN]
+        self.assertEqual((r['sha'], r['branch'], r['conclusion'], r['jobs'], r['jobs_not_success']), ('fa31e77', 'main', 'failure', '15', 'openmodelica:failure;precice:skipped'))
+
+    def test_the_external_function_without_derivative_was_not_stopped_by_1_27_2(self):
+        lines = self.by['FnHoldExt']
+        self.assertIn('columns: time, der(T), Q, T', lines)
+        self.assertIn('Check of FnHoldExt completed successfully.', lines)
+        self.assertIn('Class FnHoldExt has 2 equation(s) and 2 variable(s).', lines)
+        self.assertEqual(self.by['FnHoldExtDer'][1], 'columns: time, der(T), Q, T')
+        self.assertTrue(any('is non-existent' in d for d in DIAG['FnHoldExt']['diag'].splitlines()))      # 手元の版は止める
+        # ページの数字: 112 W（ログの AssertionError の行）、厳密解の Q の最大は約 63 W = C × 2 × (2/√π) / 3600
+        self.assertIn('112 W', PAGE_TEXT)
+        q_max = A.HOLD_C * 2.0 * (2.0 / math.sqrt(math.pi)) / 3600.0
+        self.assertAlmostEqual(q_max, 62.7, delta=0.1)
+        self.assertIn('112.259 W', PAGE_TEXT)
+        self.assertGreater(112.259, q_max)               # 誤差が厳密解の最大より大きい = 値が違うだけでなく向きも違う
+
+    def test_the_eight_broken_models_all_stopped_in_1_27_2_and_the_wording_differs_for_two(self):
+        for m in BROKEN:
+            self.assertFalse(any(t.startswith('columns:') for t in self.by[m]), m)          # 結果が無い（columns の行は結果が出たときだけ）
+            self.assertTrue(any('Error' in t for t in self.by[m]), m)
+        self.assertIn('Function double has more than one algorithm section or external declaration.', ' '.join(self.by['BrokenFnEq']))
+        self.assertIn('Equations are not allowed in function.', ' '.join(self.by['BrokenFnEq']))
+        self.assertIn('Slot Tc already filled in a function call in component .', ' '.join(self.by['BrokenFnSlot']))
+        self.assertIn('Function double has more than one algorithm section or external declaration.', PAGE_TEXT)
+        self.assertIn('Slot Tc already filled in a function call in component .', PAGE_TEXT)
+
+    def test_the_columns_and_the_warning_that_the_page_writes(self):
+        self.assertIn('columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt', self.by['FnRecord'])
+        self.assertIn('columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt', self.by['FnRecordOut'])
+        self.assertIn('columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt', self.by['FnRecordCopy'])
+        self.assertIn('columns: time, T, der(T), R[1], R[2], R[3]', self.by['FnArrayOut'])
+        self.assertIn('columns: time, T, der(T)', self.by['FnUnset'])
+        self.assertTrue(any(t.endswith("Warning: Pure function 'WarnFnImpure.viaCounter' contains a call to impure function 'WarnFnImpure.counter'.") for t in self.by['WarnFnImpure']))
+        self.assertIn('columns: time, T, der(T)', self.by['WarnFnImpure'])          # 結果も出た
+        for w in ('time, der(T), Q, T', 'time, T, Tt, der(T), der(Tt), C, Ct, G, Gt', 'time, T, der(T), R[1], R[2], R[3]', 'time, T, der(T)'):
+            self.assertIn(w, PAGE_TEXT)
+        self.assertIn('`WarnFnImpure` は手元と同じ警告（`Pure function ... contains a call to impure function ...`）が出て、結果も出た', PAGE_TEXT)
+
+    def test_the_page_says_the_g_of_the_record_copy_was_not_compared_in_1_27_2(self):
+        self.assertIn('`FnRecordCopy` の `G`・`Gt` の値は照合しておらず、ログにも無い', PAGE_TEXT)
+        self.assertTrue(any(c.name.startswith('FnRecordCopy の値は見ない') for c in StrictChecks().run_checks(dd.arrays_l22_version_dependent)))
+
+
 class Page(unittest.TestCase):
     def test_the_shape(self):
         n = prose_chars(PAGE_TEXT)
@@ -274,9 +342,11 @@ class Page(unittest.TestCase):
         self.assertNotIn('Error', DIAG['WarnFnImpure']['diag'])
         self.assertEqual(DIAG['FnUnset']['diag'], '')
 
-    def test_1_27_2_is_not_claimed_and_no_ci_run_number_and_no_absolute_path(self):
-        self.assertIn('**1.27.2 では未実行です。**', PAGE_TEXT)
-        self.assertNotRegex(PAGE_TEXT, r'run \d{8,}')
+    def test_the_page_cites_only_the_run_of_the_1_27_2_facts_and_no_absolute_path(self):
+        runs = set(re.findall(r'(?<![0-9.])(\d{11})(?![0-9])', PAGE_TEXT))
+        self.assertEqual(runs, {'52475830341'})                         # S269: 1.27.2 の事実は、この run のものだけ
+        self.assertIn('main の fa31e77', PAGE_TEXT)
+        self.assertNotIn('1.27.2 では未実行', PAGE_TEXT)
         self.assertNotIn('/home/', PAGE_TEXT)
         self.assertIn('【未確認】', PAGE_TEXT.split('\n## 出典\n')[1])
 
@@ -432,6 +502,40 @@ class StrictChecks(unittest.TestCase):
         with mock.patch.object(dd, 'run_language_model', run):
             bad = dd.failures(dd.arrays_l22_version_dependent())
         self.assertTrue(any('FnHoldNoDer' in c.name for c in bad))
+
+    # S269: CI の 1.27.2（run 52475830341）は、derivative の無い external の erf（FnHoldExt）を止めず、Q が厳密解から最大 112 W ずれた結果を出した
+    def test_a_model_that_the_local_version_stops_is_never_required_when_another_version_gives_a_result(self):
+        base = fake_run()
+        wrong = {'time': [60.0 * i for i in range(241)], 'T': [20.0 + 0.1 * i for i in range(241)], 'Q': [112.0 * (i % 2) - 3.0 for i in range(241)]}
+
+        def run(share, model, mods='', simulate=True, flags=''):
+            r = base(share, model, mods, simulate, flags)
+            if model == 'FnHoldExt':
+                r = {**r, 'ok': True, 'result': wrong}
+            return r
+        out = io.StringIO()
+        with mock.patch.object(dd, 'run_language_model', run), contextlib.redirect_stdout(out):
+            checks = dd.arrays_l22_version_dependent()
+        self.assertEqual(dd.failures(checks), [], [dd.describe(c) for c in dd.failures(checks)])
+        self.assertTrue(any(c.name.startswith('FnHoldExt') and '値は照合しない' in c.name for c in checks))
+        lines = [l for l in out.getvalue().splitlines() if l.startswith('LANG-DIAG|FnHoldExt|')]
+        text = '\n'.join(lines)
+        for word in ('rows: 241', 'max |T - exact|', 'max |Q - exact|', 'Q min', 'Q max'):
+            self.assertIn(word, text)
+
+    def test_the_models_that_the_local_version_stops_or_changes_are_only_recorded(self):
+        base = fake_run()
+        wild = {'time': [0.0, 1.0], 'T': [1e9, -1e9], 'Q': [1e9, -1e9], 'Tt': [5.0, 6.0], 'Gt': [1.0, 2.0]}
+
+        def run(share, model, mods='', simulate=True, flags=''):
+            r = base(share, model, mods, simulate, flags)
+            if model in ('FnHoldExt', 'FnRecordCopy', 'FnUnset', 'WarnFnImpure') or model.startswith('BrokenFn'):
+                r = {**r, 'ok': True, 'result': wild}
+            return r
+        with mock.patch.object(dd, 'run_language_model', run), contextlib.redirect_stdout(io.StringIO()):
+            checks = dd.arrays_l22_version_dependent()
+        self.assertEqual(dd.failures(checks), [], [dd.describe(c) for c in dd.failures(checks)])
+        self.assertEqual(dd.L22_LOCAL_STOP, ('FnHoldExt',))
 
     def test_the_notebook_calls_the_checks_inside_the_one_strict_cell_and_guarded(self):
         nb = read(ROOT / 'src/marimo/dd_language_arrays.py')
