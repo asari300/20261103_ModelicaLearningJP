@@ -1,0 +1,552 @@
+{
+ "omc": "v1.28.0-dev.beta.2+cmake",
+ "events": {
+  "TimeFn": {
+   "state_events": 0,
+   "time_events": 0,
+   "has_result": true,
+   "rows": 182,
+   "warnings": []
+  },
+  "TimeGen": {
+   "state_events": 0,
+   "time_events": 0,
+   "has_result": true,
+   "rows": 182,
+   "warnings": []
+  },
+  "TimeInline": {
+   "state_events": 0,
+   "time_events": 2,
+   "has_result": true,
+   "rows": 185,
+   "warnings": []
+  },
+  "StateFn": {
+   "state_events": 0,
+   "time_events": 0,
+   "has_result": true,
+   "rows": 102,
+   "warnings": []
+  },
+  "StateGen": {
+   "state_events": 0,
+   "time_events": 0,
+   "has_result": true,
+   "rows": 102,
+   "warnings": []
+  },
+  "StateInline": {
+   "state_events": 1,
+   "time_events": 0,
+   "has_result": true,
+   "rows": 104,
+   "warnings": []
+  }
+ },
+ "record_copy": {
+  "A": {
+   "form": "half := lay; half.d := lay.d / 2;",
+   "why": "copy, then change one element (the form of FnRecordCopy)",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "B": {
+   "form": "half.k := lay.k; half.rho := lay.rho; half.c := lay.c; half.d := lay.d / 2;",
+   "why": "every element assigned one by one",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     28.0,
+     28.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "C": {
+   "form": "half.d := lay.d / 2; half := lay;",
+   "why": "change first, then copy the whole record over it (the d is overwritten by the spec)",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "D": {
+   "form": "tmp := lay; tmp.d := lay.d / 2; half := tmp;",
+   "why": "copy and change in a protected local, then assign the local",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     28.0,
+     28.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "E": {
+   "form": "half := Layer(k = lay.k, rho = lay.rho, c = lay.c, d = lay.d / 2);",
+   "why": "the record constructor (the form of FnRecordOut)",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     28.0,
+     28.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     28.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "F": {
+   "form": "half.d := lay.d / 2;",
+   "why": "a binding on the output (half = lay), then change one element",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "H": {
+   "form": "half := lay; half.d := half.d / 2;",
+   "why": "copy, then halve the element of the copy (reads half.d, not lay.d)",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  },
+  "I": {
+   "form": "half := lay; half.d := lay.d / 2; half.k := half.k;",
+   "why": "copy, change, then one more assignment to another element",
+   "Par": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "G": [
+     14.0,
+     14.0,
+     14.0
+    ],
+    "messages": []
+   },
+   "Var": {
+    "time": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "Gt": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "G": [
+     14.0,
+     6.999999999999999,
+     6.999999999999999
+    ],
+    "messages": []
+   }
+  }
+ },
+ "derivative": {
+  "FnHoldSmooth": {
+   "functions_in_generated_c": [
+    "omc_FnHoldSmooth_sched"
+   ],
+   "derivative_functions_called_by_the_model": [],
+   "derivative_of_T_in_the_initialization_code": "$DER.T = 2.1816615649929117e-4 * cos(7.27220521664304e-5 * time)",
+   "messages": []
+  },
+  "FnHoldRamp": {
+   "functions_in_generated_c": [
+    "omc_FnHoldRamp_ramp",
+    "omc_FnHoldRamp_ramp__der"
+   ],
+   "derivative_functions_called_by_the_model": [
+    "omc_FnHoldRamp_ramp__der"
+   ],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": []
+  },
+  "FnHoldNoDer": {
+   "functions_in_generated_c": [
+    "omc__omcQ_24DER_24FnHoldNoDer_24Pramp",
+    "omc_FnHoldNoDer_ramp"
+   ],
+   "derivative_functions_called_by_the_model": [
+    "omc__omcQ_24DER_24FnHoldNoDer_24Pramp"
+   ],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": []
+  },
+  "FnHoldInterp": {
+   "functions_in_generated_c": [
+    "omc__omcQ_24DER_24FnHoldInterp_24Pinterp_24zero_24xs_24ys",
+    "omc_FnHoldInterp_interp"
+   ],
+   "derivative_functions_called_by_the_model": [
+    "omc__omcQ_24DER_24FnHoldInterp_24Pinterp_24zero_24xs_24ys"
+   ],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": []
+  },
+  "FnHoldExtDer": {
+   "functions_in_generated_c": [
+    "omc_FnHoldExtDer_erfC",
+    "omc_FnHoldExtDer_erfC__der"
+   ],
+   "derivative_functions_called_by_the_model": [
+    "omc_FnHoldExtDer_erfC__der"
+   ],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": []
+  },
+  "FnHoldExt": {
+   "functions_in_generated_c": [],
+   "derivative_functions_called_by_the_model": [],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": [
+    "Error: Derivative of expression \\\"T = 20.0 + 2.0 * FnHoldExt.erfC(time / 3600.0 - 2.0)\\\" w.r.t. \\\"time\\\" is non-existent.",
+    "Error: Internal error ",
+    "Error: Internal error - IndexReduction.pantelidesIndexReduction failed!",
+    "Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!"
+   ]
+  },
+  "HoldRampSO": {
+   "functions_in_generated_c": [
+    "omc__omcQ_24DER_24SmoothOrder_24PrampSO",
+    "omc_SmoothOrder_rampSO"
+   ],
+   "derivative_functions_called_by_the_model": [
+    "omc__omcQ_24DER_24SmoothOrder_24PrampSO"
+   ],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": []
+  },
+  "HoldExtSO": {
+   "functions_in_generated_c": [],
+   "derivative_functions_called_by_the_model": [],
+   "derivative_of_T_in_the_initialization_code": "",
+   "messages": [
+    "Error: Derivative of expression \\\"T = 20.0 + 2.0 * SmoothOrder.erfSO(time / 3600.0 - 2.0)\\\" w.r.t. \\\"time\\\" is non-existent.",
+    "Error: Internal error ",
+    "Error: Internal error - IndexReduction.pantelidesIndexReduction failed!",
+    "Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!"
+   ]
+  }
+ },
+ "counts": {
+  "FnWallG": 2,
+  "FnRecord": 6,
+  "FnRecordOut": 6,
+  "FnRecordCopy": 6,
+  "FnDefaults": 3,
+  "FnInline": 3,
+  "FnInterp": 1,
+  "FnArrayOut": 4,
+  "FnVector": 3,
+  "FnHoldSmooth": 2,
+  "FnHoldRamp": 2,
+  "FnHoldNoDer": 2,
+  "FnHoldInterp": 2,
+  "FnHoldExt": 2,
+  "FnHoldExtDer": 2,
+  "FnUnset": 1,
+  "WarnFnImpure": 1
+ },
+ "first_backend_dump": {
+  "A": [
+   "thin.d = conc.d"
+  ],
+  "F": [
+   "thin.d = conc.d"
+  ],
+  "H": [
+   "thin.d = conc.d"
+  ],
+  "B": [],
+  "D": [],
+  "E": [
+   "thin.d = 0.5 * conc.d"
+  ]
+ },
+ "smoothorder": {
+  "HoldRampSO": {
+   "has_result": true,
+   "messages": [],
+   "last_row": {
+    "time": 10800.0,
+    "der(T)": 0.0,
+    "Q": 0.0,
+    "T": 22.0
+   },
+   "Q_min": 0.0,
+   "Q_max": 111.1111111111111
+  },
+  "HoldExtSO": {
+   "has_result": false,
+   "messages": [
+    "Error: Derivative of expression \\\"T = 20.0 + 2.0 * SmoothOrder.erfSO(time / 3600.0 - 2.0)\\\" w.r.t. \\\"time\\\" is non-existent.",
+    "Error: Internal error ",
+    "Error: Internal error - IndexReduction.pantelidesIndexReduction failed!",
+    "Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!"
+   ]
+  }
+ },
+ "vector": {
+  "SameSize": {
+   "has_result": true,
+   "messages": [],
+   "last_row": {
+    "time": 1.0,
+    "s[1]": 11.0,
+    "s[2]": 22.0,
+    "s[3]": 33.0
+   }
+  },
+  "ArrayAndScalar": {
+   "has_result": true,
+   "messages": [],
+   "last_row": {
+    "time": 1.0,
+    "s[1]": 11.0,
+    "s[2]": 12.0,
+    "s[3]": 13.0
+   }
+  },
+  "SizeMismatch": {
+   "has_result": true,
+   "messages": [],
+   "last_row": {
+    "time": 1.0,
+    "s[1]": 11.0,
+    "s[2]": 22.0,
+    "s[3]": 3.0
+   }
+  },
+  "TwoOutputs": {
+   "has_result": false,
+   "messages": [
+    "Error: Type mismatch in equation (s, d) = Vector.two({1.0, 2.0, 3.0}) of type (Real[3], Real[3]) = (Real, Real)[3]."
+   ]
+  }
+ }
+}

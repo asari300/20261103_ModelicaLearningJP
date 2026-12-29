@@ -1,0 +1,69 @@
+quantity,value,note
+wall_G3,1.6310679611650485,
+wall_G2,5.09090909090909,
+wall_tau3,12261.904761904761,
+wall_tau2,3928.5714285714294,
+wall_err_T3,1.1347223161095599e-10,all rows
+wall_err_T2,1.1444950542838228e-09,all rows
+arrayout_R1,0.07142857142857144,
+arrayout_R2,0.125,
+arrayout_R3,0.4166666666666667,
+arrayout_err_T,7.436818938444389e-10,all rows
+record_G,13.999999999999998,
+record_C,188160.0,
+record_Gt,27.999999999999996,
+record_Ct,94080.0,
+record_tau,13440.000000000002,
+record_tau_thin,3360.0000000000005,
+record_err_T,9.191969407851275e-11,all rows
+record_err_Tt,1.152297146589376e-09,all rows
+recordout_err_T,9.191969407851275e-11,all rows
+recordout_err_Tt,1.152297146589376e-09,all rows
+recordcopy_err_T,5.041872475075593e-10,all rows
+recordcopy_err_Tt_vs_half,0.47223221763040196,all rows; the copy-then-change should have given the half layer
+recordcopy_err_Tt_vs_unchanged,5.041872475075593e-10,all rows; 0 means the thin layer is the unchanged concrete
+psat_default,2332.5960220978072,
+psat_named,2334.9422496402835,
+psat_full,2289.852115933711,
+FnDefaults_err_pDefault_rel,4.4755883261784607e-10,"all rows, divided by ps"
+FnDefaults_err_pNamed_rel,4.47558610781901e-10,"all rows, divided by ps"
+FnDefaults_err_pFull_rel,4.4755828102990463e-10,"all rows, divided by ps"
+FnInline_err_pDefault_rel,4.4755883261784607e-10,"all rows, divided by ps"
+FnInline_err_pNamed_rel,4.47558610781901e-10,"all rows, divided by ps"
+FnInline_err_pFull_rel,4.4755828102990463e-10,"all rows, divided by ps"
+inline_vs_defaults_max_diff,0.0,all rows
+vector_ps1,871.7427467687937,
+vector_err_p1_rel,4.195279400688596e-10,"all rows, divided by ps"
+vector_ps2,1701.672024059306,
+vector_err_p2_rel,4.195276961379288e-10,"all rows, divided by ps"
+vector_ps3,3160.0569164883336,
+vector_err_p3_rel,4.1952795884137593e-10,"all rows, divided by ps"
+interp_err_T,8.051305178113921e-10,all rows
+FnHoldSmooth_err_T,7.105427357601002e-15,all rows
+FnHoldSmooth_err_Q,7.105427357601002e-15,all rows; 0 corner rows accept either one-sided value
+FnHoldSmooth_rows,146.0,duplicated times: 1
+FnHoldSmooth_Q_max,21.81661564992912,
+FnHoldSmooth_Q_min,-21.81661564992912,
+FnHoldRamp_err_T,3.552713678800501e-15,all rows
+FnHoldRamp_err_Q,1.4210854715202004e-14,all rows; 2 corner rows accept either one-sided value
+FnHoldRamp_rows,182.0,duplicated times: 1
+FnHoldRamp_Q_max,111.1111111111111,
+FnHoldRamp_Q_min,0.0,
+FnHoldNoDer_err_T,3.552713678800501e-15,all rows
+FnHoldNoDer_err_Q,1.4210854715202004e-14,all rows; 2 corner rows accept either one-sided value
+FnHoldNoDer_rows,182.0,duplicated times: 1
+FnHoldNoDer_Q_max,111.1111111111111,
+FnHoldNoDer_Q_min,0.0,
+FnHoldInterp_err_T,3.552713678800501e-15,all rows
+FnHoldInterp_err_Q,1.4210854715202004e-14,all rows; 5 corner rows accept either one-sided value
+FnHoldInterp_rows,242.0,duplicated times: 1
+FnHoldInterp_Q_max,111.1111111111111,
+FnHoldInterp_Q_min,-55.55555555555556,
+FnHoldExtDer_err_T,7.105427357601002e-15,all rows
+FnHoldExtDer_err_Q,3.552713678800501e-14,all rows; 0 corner rows accept either one-sided value
+FnHoldExtDer_rows,242.0,duplicated times: 1
+FnHoldExtDer_Q_max,62.68773150530625,
+FnHoldExtDer_Q_min,1.148165853005114,
+FnHoldExt_exact_Q_min,1.148165853005114,
+FnHoldExt_exact_Q_max,62.68773150530626,
+FnHoldExt_C_times_4K_over_3600s,111.11111111111111,the value that the 1.27.2 Q takes with the sign +-
