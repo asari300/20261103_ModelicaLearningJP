@@ -75,7 +75,7 @@ CI の 1.27.2 は、この 2 つの結果を run 52545461330 のログに出し�
 | `Tneg` の `dataInfo` | 表 2・番号 -2 | 同じ |
 | csv と mat の最大の相対差 | （上の絶対差） | 2.2e-16・3.6e-16 |
 
-別名の微分の列が結果に出るかは、版で違いました。理由は【未確認】です。列の数やファイルの大きさを「いつもこう」と書いたり、照合に使ったりしません。
+別名の微分の列が結果に出るかは、版で違いました。理由は【未確認】です。列の数やファイルの大きさを「いつもこう」と書いたり、照合に使ったりしません。事象の時刻の行の書き方も版で違いました。1.27.2 は表の節点の事象の行を、節点の約 1e-10 s 後に 2 行書きます（run 52555870175。[L2-11](l2-11-time-tables.md)）。
 
 ## 事象の行、列の絞り込み、作図
 
@@ -114,7 +114,7 @@ python3 src/Modelica/language-experiments/data/refresh_language_data.py
 
 ## 出典
 
-- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52545461330 のログの行（`data/language-ci-1272/diag_run52545461330.csv`）だけ。
+- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52545461330（`data/language-ci-1272/diag_run52545461330.csv`）と 52555870175 のログの行だけ。
 - [1267] [OpenModelica User's Guide v1.27.2: Technical Details](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/technical_details.html)（確認日 2026-12-29。「The MATv4 Result File Format」の節を全部読んだ。`Aclass`・`name`・`description`・`dataInfo`・`data_1`・`data_2`、`binTrans` で転置されること、負の番号が符号を反転した別名であることを確かめた）。
 - [1217] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`simulate` の `outputFormat`（既定 `"mat"`）と `variableFilter`（名前全体に当たる正規表現）の項を読んだ。台帳の既存の項目に、この 2 つの引数の項を足して読んだ）。
 - 【未確認】手引きの `data_2` の説明（1 行が 1 変数）と `binTrans`（「全部の行列を転置する」）の関係。手元の 1 例では `data_2` は 1 行が 1 変数だった。`binNormal` の形（読んでいない）。`dataInfo` の 3・4 つ目が 0 以外になる場合。1.27.2 の `.mat` の `description` の中身とファイルの先頭の並び（ログは変数の数・大きさ・`dataInfo` の行まで）。

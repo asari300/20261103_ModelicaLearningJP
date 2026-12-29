@@ -559,7 +559,7 @@ class Pages(unittest.TestCase):
 
     def test_l17_what_the_page_says_about_the_version_and_the_reader(self):
         src = T7.split('## 出典')[1]
-        for needle in ('1.27.2 は CI の run 52545461330 のログの行', '【未確認】手引きの `data_2` の説明', '`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の `description` の中身'):
+        for needle in ('1.27.2 は CI の run 52545461330（', '52555870175 のログの行', '【未確認】手引きの `data_2` の説明', '`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の `description` の中身'):
             self.assertIn(needle, src, needle)
         self.assertIn('読めるのは、手元で観察した形（little endian、`binTrans`）だけで、ほかは `ValueError` にして、推測で読みません', T7)
         self.assertIn('ほかは【未確認】です', T7)
@@ -620,7 +620,7 @@ class Pages(unittest.TestCase):
                        '相対の `fileName` は、手元の実行では omc の作業フォルダの下でした', '第三者の気象データではありません', '第三者の気象データも置きません'):
             self.assertIn(needle, T11, needle)
         src = T11.split('## 出典')[1]
-        for needle in ('1.27.2 は CI の run 52545461330 のログの行だけ', '【未確認】相対の `fileName` の解決の規則', '`timeEvents = AtDiscontinuities`', '1.27.2 の csv の節点の行の並び'):
+        for needle in ('1.27.2 は CI の run 52545461330・52555870175 のログの行だけ', '【未確認】相対の `fileName` の解決の規則', '`timeEvents = AtDiscontinuities`', '1.27.2 が一定の補間の節点を状態事象として探す理由'):
             self.assertIn(needle, src, needle)
         self.assertEqual(sorted(p.name for p in MO.glob('tout_q.*')), ['tout_q.csv', 'tout_q.txt'])
 
