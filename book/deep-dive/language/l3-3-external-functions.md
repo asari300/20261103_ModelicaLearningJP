@@ -1,4 +1,4 @@
-# L3-3 外部関数（external "C" の呼び方と ExternalObject）
+# L3-3 外部関数（C の関数の呼び方と ExternalObject）
 
 - 段: L3（実装・仕様・ツール別）
 - 前提: [L2-2 関数の規則](l2-2-functions.md)（関数・`derivative`・`FnHoldExt`）、[L1-5 エラーと警告の読み方](l1-5-read-diagnostics.md)（検査と `simulate` の段）、[L1-7](l1-7-result-files.md)の室。[ソルバー L3-9](../solvers/l3-9-borrowing-solvers.md)は `external` でソルバーを借りる側
