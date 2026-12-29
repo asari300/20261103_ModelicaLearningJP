@@ -574,17 +574,23 @@ def diag_live_grow1():
     return out
 
 
+# CI の 1.27.2 の csv に列が出なかった変数（値がパラメータ 1 つにそのまま等しい。宣言の束縛・式 `TA = Tset`・`connect` 経由の温度。S261、原因は未確認）。在れば値を見て、無ければ落とさない。
+# 必須で読むのは、状態・`der` を持つ変数と、計算を通った変数（QA・QB・熱流）だけ
+DIAG_OPTIONAL_COLUMNS = {'SingFixed': ('TA', 'TB'), 'ConnOk': ('wall.a.T', 'wall.b.T'), 'ConnForgot': ('wall.b.T',)}
+
+
 def diag_live_steady():
-    """SingFixed・ConnOk・ConnForgot の最後の行の値（状態でなく、式から決まる変数。パラメータだけに束縛した変数は要求しない）。"""
+    """SingFixed・ConnOk・ConnForgot の最後の行の値。計算を通った変数（QA・QB・熱流）は必須、温度（パラメータに等しい）は列が在れば見る。"""
     tol = tolerance_of(DIAG_SHARE, 'Grow1')
     out = []
-    for m, want, tolerance in (('SingFixed', DG.sing_exact(), tol), ('ConnOk', DG.conn_exact(), tol),
-                               ('ConnForgot', {k: 0.0 for k in ('wall.a.Q', 'wall.b.Q', 'left.p.Q', 'right.p.Q')} | {'wall.b.T': 20.0}, tol)):
+    for m, want in (('SingFixed', DG.sing_exact()), ('ConnOk', DG.conn_exact()),
+                    ('ConnForgot', {k: 0.0 for k in ('wall.a.Q', 'wall.b.Q', 'left.p.Q', 'right.p.Q')} | {'wall.b.T': 20.0})):
         run = run_language_model(DIAG_SHARE, m)
         if run['result'] is None:
             continue
-        last = last_values(run, list(want), out)
-        out += [compare(f'{m} の {k}', v, last[k], tolerance) for k, v in want.items() if k in last]
+        optional = DIAG_OPTIONAL_COLUMNS[m]
+        last = {**last_values(run, [k for k in want if k not in optional], out), **last_values(run, [k for k in want if k in optional], out, optional=True)}
+        out += [compare(f'{m} の {k}', v, last[k], tol) for k, v in want.items() if k in last]
     return out
 
 

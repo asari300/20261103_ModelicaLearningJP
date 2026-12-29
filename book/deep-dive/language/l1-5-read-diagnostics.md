@@ -73,11 +73,11 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 | `Too few equations, under-determined system. The model has 7 equation(s) and 8 variable(s).` | 同じ | 同じ |
 | `Subscript '9' for dimension 1 (size = 8) of T is out of bounds.`（位置 13:5-13:66 も） | 同じ | 同じ |
 
-鍵の語（`Too few`・`Too many`・`out of bounds`・`Cannot resolve type`）と、式・変数の数は 2 つの版で同じでした。文全体と、周りの行は同じとは限らないので、試験は鍵の語で照合します。診断のフラグと文面の比べ方は L3-2（準備中）に回します。この資料の新しいモデルの 1.27.2 の文面は、main に入ったあとの CI の run まで【未確認】です。
+鍵の語（`Too few`・`Too many`・`out of bounds`・`Cannot resolve type`）と、式・変数の数は 2 つの版で同じでした。文全体と、周りの行は同じとは限らないので、試験は鍵の語で照合します。診断のフラグと文面の比べ方は L3-2（準備中）に回します。この資料の新しいモデルの 1.27.2 の診断の文面を、ここに引いた手元の版の文面と 1 行ずつ比べることはしていません【未確認】。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/Grow1.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv)、1.27.2 の文面の写しは [`data/language-ci-1272/`](../../../data/language-ci-1272/provenance.md) です。手元の omc は 1.28.0-dev.beta.2 で、**新しい 19 のモデルの 1.27.2 での実行は、main に入ったあとの run で確かめます。** CI はノート `src/marimo/dd_language_diag.py` の omc のセルで、式と変数の数・厳密解との差・「結果が出ない」を照合します。許容は `Tolerance` の 1000 倍（1e-7）です。
+モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/Grow1.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv)、1.27.2 の文面の写しは [`data/language-ci-1272/`](../../../data/language-ci-1272/provenance.md) です。手元の omc は 1.28.0-dev.beta.2 で、**新しい 19 のモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** CI はノート `src/marimo/dd_language_diag.py` の omc のセルで、式と変数の数・厳密解との差・「結果が出ない」を照合します。許容は `Tolerance` の 1000 倍（1e-7）です。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
@@ -102,7 +102,7 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は、L1-1 の 4 モデルのみ CI の run 52433045849 の記録から引いた（`data/language-ci-1272/`）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の診断の文面は L1-1 の 4 モデルのみ CI の run 52433045849 の記録から引いた（`data/language-ci-1272/`）。新しい 19 モデルを CI の 1.27.2 で動かした結果は、数値例の節に書いた。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.7 の Balanced Models（局所と大域の釣り合いの定義）の節を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.7 の assert（level が error のとき評価を中断する）の節を読んだ）。
 - 最大マッチング（式と未知数の割り当て）は、このページの Python の実装と実験で、出典に結び付けていない。
