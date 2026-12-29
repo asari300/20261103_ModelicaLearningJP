@@ -26,7 +26,7 @@ A, O = dd.A, dd.O
 NOTEBOOKS = sorted((ROOT / 'src/marimo').glob('dd_language_*.py'))
 PAGES = ROOT / 'book/deep-dive/language'
 PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md', 'l2-2-functions.md'),
-           'dd_language_diag.py': ('l1-5-read-diagnostics.md', 'l2-8-singular-systems.md'),
+           'dd_language_diag.py': ('l1-5-read-diagnostics.md', 'l2-8-singular-systems.md', 'l2-9-init-failures.md', 'l3-2-diag-flags.md'),
            'dd_language_events.py': ('l1-3-discrete-events.md', 'l2-7-smooth-noevent.md'),
            'dd_language_units.py': ('l1-4-annotations.md', 'l2-5-units-displayunit.md'),
            'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md')}

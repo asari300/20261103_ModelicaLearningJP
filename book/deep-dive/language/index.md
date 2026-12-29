@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5 を書き、書いたページは 12 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5、S270 で L2-9 と L3-2 を書き、書いたページは 14 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -15,7 +15,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | 多層壁や分割した配管を、同じ式の繰り返しでなく `for` と配列で書くには | [L1-1](l1-1-arrays-for.md)・[L2-1](l2-1-array-rules.md) |
 | パラメータの束・列挙型・型の別名を、どう定義して使うか。関数はどこまで書けるか | [L1-2](l1-2-record-enum.md)・[L2-2](l2-2-functions.md) |
 | サーモスタットや運転の切り替えを `when` で書くには。滑らかに書き換えるには。状態機械は | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md)・L3-1（準備中） |
-| `checkModel` が通らない。式が足りない・多い・構造的に特異と言われた。初期化に失敗した | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md)・L2-9・L3-2（準備中） |
+| `checkModel` が通らない。式が足りない・多い・構造的に特異と言われた。初期化に失敗した | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md)・[L2-9](l2-9-init-failures.md)・[L3-2](l3-2-diag-flags.md) |
 | 名前がどこから来たのか分からない。`inner` が見つからないと言われた。`redeclare` が通らない | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) |
 | `annotation` は何を決めるのか。単位の警告の意味は。`displayUnit` を替えると式は変わるか | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) |
 | 媒体（`Medium`）を替えると何が変わるか | L2-6（準備中）。湿り空気・冷媒・流れの正則化・公称値は、下の「既に書いたページ」から降りる |
@@ -126,7 +126,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L2-6 | 媒体の構造と選び方 | Medium の中身（状態・基本関数・変数）と、水・不圧縮・理想気体・IF97 の違い。湿り空気は hvac L3-1・冷媒は hvac L3-4 へ降りる | `09-fluid-media.md:47`・hvac L3-1 | omc で実行（MSL だけ） | 準備中 |
 | L2-7 | [不連続の滑らかな置き換え](l2-7-smooth-noevent.md) | noEvent・smooth・事象を避ける書き方。切り替えの式を滑らかにしたとき、事象の数と結果がどう変わるか | L1-3・solvers L1-7 | omc で実行（MSL だけ） | あり |
 | L2-8 | [式の過不足と構造的特異](l2-8-singular-systems.md) | 方程式が足りない・多い・構造的に特異な形を作り、診断から原因の式を絞って直す。Rumoca の構造的特異は solvers L3-4 へ降りる | `03-language.md:76`・L1-5 | 壊したモデルを omc に掛ける | あり |
-| L2-9 | 初期化の失敗を読む | 初期化が失敗したログの読み方と、start・fixed を足して直す手順。初期化の理論は solvers L1-9 へ降りる | solvers L1-9・L1-5 | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
+| L2-9 | [初期化の失敗を読む](l2-9-init-failures.md) | 初期化が失敗したログの読み方と、start・fixed を足して直す手順。初期化の理論は solvers L1-9 へ降りる | solvers L1-9・L1-5 | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
 | L2-10 | 極・固有値・伝達関数 | 線形化した A から極と安定を見る。伝達関数への変換と、ステップ応答の標準ライブラリだけの計算 | L1-6 | Python・omc で実行（MSL だけ） | 準備中 |
 | L2-11 | 時系列を入力にする | CombiTimeTable の補間と外挿・スケジュールの与え方・CSV からの読み込み。気象ファイルは hvac L3-6 へ降りる | hvac L3-6 | omc で実行（MSL だけ） | 準備中 |
 | L2-12 | 結果の比較の作法 | 参照結果と許容差。時間軸の違う 2 つの結果を補間して全部の行で最大差を測る。版が替わったときの差の読み方 | L1-7 | Python | 準備中 |
@@ -137,7 +137,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | ページ | 題 | 内容 | 前提 | 確かめ方 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | L3-1 | 状態機械 | StateGraph と Modelica の状態機械の文法。同じ切り替えを when・StateGraph・state machine で書き比べる | `07-msl.md:23`・L1-3 | omc で実行（MSL だけ） | 準備中 |
-| L3-2 | 診断のフラグと版ごとの文面 | -d=・-lv=・getErrorString の使い方と、版で変わる診断の文面。鍵になる語で照合する。FMI の旗は optimization L3-2 へ降りる | L1-5・optimization L3-2 | 壊したモデルを omc に掛ける | 準備中 |
+| L3-2 | [診断のフラグと版ごとの文面](l3-2-diag-flags.md) | -d=・-lv=・getErrorString の使い方と、版で変わる診断の文面。鍵になる語で照合する。FMI の旗は optimization L3-2 へ降りる | L1-5・optimization L3-2 | 壊したモデルを omc に掛ける | あり |
 | L3-3 | 外部関数 | external の C の関数を Modelica から呼ぶ書き方。引数の渡し方・配列・ExternalObject。ソルバーの借用は solvers L3-9 へ降りる | solvers L3-9・L2-2 | omc で実行（MSL だけ）・読むだけ | 準備中 |
 | L3-4 | Documentation 注釈 | info・revisions・UsersGuide の書き方と、他人が読める形にする作法。ドキュメントの取り出し方 | L1-4 | omc で実行（MSL だけ）・読むだけ | 準備中 |
 | L3-5 | ライブラリの規約 | 命名規則・Style Guide・conversion・package.order。ライブラリの版を上げるときの約束 | `06-design.md:11`・`07-msl.md:84` | 読むだけ | 準備中 |

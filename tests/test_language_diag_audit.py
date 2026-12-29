@@ -108,7 +108,7 @@ class IndependentNumbers(unittest.TestCase):
             self.assertEqual(r['last_time'], math.floor(t5 / i) * i, interval)
             self.assertEqual(r['message_time'], (math.floor(t5 / i) + 1) * i, interval)
         self.assertEqual(sorted(PROBES['assert_interval']), sorted(['50', '100', '200', '500', '1000', '2500']))
-        self.assertIn('診断の 2800 s は5 に達した後の最初の出力の時刻です', T15)
+        self.assertIn('診断の 2800 s は 5 に達した後の最初の出力の時刻です', T15)
 
     def test_the_two_room_steady_state_and_the_wall_flows(self):
         for k, want in (('QA', 400.0), ('QB', 500.0), ('TA', 20.0), ('TB', 20.0)):
@@ -364,7 +364,7 @@ class CiCopy(unittest.TestCase):
         self.assertEqual({r['conclusion'] for r in jobs}, {'success'})
         self.assertIn('openmodelica', {r['job'] for r in jobs})
         for page in (T15, T28):
-            self.assertLessEqual(set(re.findall(r'(?<![0-9.])(5[0-2]\d{9})(?![0-9])', page)), {RUN, EARLIER_RUN})
+            self.assertLessEqual(set(re.findall(r'(?<![0-9.])(5[0-2]\d{9})(?![0-9])', page)), {RUN, EARLIER_RUN, '52487171643'})        # 52487171643: S270 が足した、BrokenAssert の 1.27.2 の行数の出典（L1-5 の出典の節）
             self.assertIn(RUN, page)
 
 
@@ -387,7 +387,7 @@ class PagesAndSpec(unittest.TestCase):
         for s in ('| 数の行 |', '| 検査の文の最後 |', '| `BrokenAssert`（`diag`、run 52452157985）の結果 |', '| `ConnDoubleFix` の診断 |'):
             self.assertIn(s, T15)
         self.assertIn('結果は 2600 s まで（14 行）', T15)
-        self.assertIn('次の run のログで読める', T15)
+        self.assertIn('最後の T は 4.7795422（手元と行数・時刻が同じ）', T15)
 
 
 if __name__ == '__main__':

@@ -1157,7 +1157,7 @@ def diag_init_observe():
     for label, options, flags in DI_FLAG_RUNS:
         run = _di_run(label, options=options, flags=flags)
         tag = (options + ' ' + flags).strip()
-        for line in (run['diag'] + '\n' + run.get('sim_messages', '')).splitlines():
+        for line in run.get('sim_messages', '').splitlines():
             if line.strip():
                 print(f'LANG-DIAG|{label} {tag}|{line.rstrip()}'.replace('Error:', 'Error -'))
         out.append(_l22_note(f'{label} {tag}: 結果は{"出なかった" if run["result"] is None else "出た"}（旗の文面は LANG-DIAG）'))

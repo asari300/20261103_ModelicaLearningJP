@@ -8,7 +8,8 @@
 import csv
 import sys
 
-MODELS = ('BrokenAssert', 'BrokenLoop', 'ThermoNoInit', 'FnHoldExt')
+MODELS = ('BrokenAssert', 'BrokenLoop', 'ThermoNoInit', 'FnHoldExt', 'BrokenFinalRedeclare.Use')
+STARTS = ('rows:', 'room.T last:')          # 結果の行数と誤差の行、BrokenFinalRedeclare.Use の最後の室温の行（S270）
 
 
 def main(src, dst):
@@ -16,7 +17,7 @@ def main(src, dst):
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         line = line.rstrip('\n')
         parts = line.split('|', 2)
-        if len(parts) == 3 and parts[0] == 'LANG-DIAG' and parts[1] in MODELS and parts[2].startswith('rows:') and (parts[1], parts[2]) not in seen:
+        if len(parts) == 3 and parts[0] == 'LANG-DIAG' and parts[1] in MODELS and parts[2].startswith(STARTS) and (parts[1], parts[2]) not in seen:
             seen.add((parts[1], parts[2]))
             rows.append([parts[1], n, parts[2]])
     with open(dst, 'w', newline='', encoding='utf-8') as f:

@@ -193,3 +193,21 @@
 - `BrokenLoop`: 結果は 8 行で、最後の時刻は 500.0 s、最後の T は 1.175030973484919。手元の版は 600 s の行まで出た（`data/language-events/counts.csv`）。
 - `ThermoNoInit`: 202 行・最後の時刻 20000.0 s・T の最大 0.0。
 - `FnHoldExt`: 242 行。`T` の最大誤差 7.10543e-15、`Q` の最大誤差 112.259（厳密解の `Q` は 1.14817〜62.6877、結果は -111.111〜111.111）。
+
+## run 52490696887（S270、2026-12-29）
+
+ファイル: `values_run52490696887.csv`（列は上と同じ。5 行）。取り方は run 52487171643 と同じ（`extract_ci_1272_values.py`）。この run は、`BrokenFinalRedeclare.Use` の最後の室温の行（`room.T last:`）を足した。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52490696887（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・06be1e6（S267 のマージ） |
+| 日付 | 2026-12-29（run の作成 09:24 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162387823314） |
+| omc | OpenModelica 1.27.2 |
+
+読み取れること:
+
+- `BrokenFinalRedeclare.Use`: `room.T last: 9.17915001, redeclare took effect: 9.17915001, redeclare ignored: 9.93262053`。1.27.2 は `final` を無視して置換を効かせた（最後の室温は、置換が効いた値）。手元の 1.28.0-dev.beta.2 は検査で止める。
+- 前の 4 行（`BrokenAssert`・`BrokenLoop`・`ThermoNoInit`・`FnHoldExt`）は run 52487171643 と同じ。

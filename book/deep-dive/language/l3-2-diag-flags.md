@@ -12,11 +12,11 @@
 
 omc の診断は、3 つの出し方があります。
 
-- `getErrorString()`: スクリプトが、そこまでの呼び出しが積んだエラーと警告を文字列で返します [1227]。この教材の実行は、読み込み・検査・翻訳と実行の 3 段で呼び、段の目印をつけて標準出力へ出します（記録 `diag.json` の `stages`）。
-- `-d=`（コンパイルの旗）: `setCommandLineOptions("-d=initialization")` で、翻訳の診断を増やします [1227][322]。出た文は、翻訳をする `simulate` の段の `getErrorString` に入ります。
+- `getErrorString()`: スクリプトが、そこまでの呼び出しが積んだエラーと警告を文字列で返します [1227]。この教材の実行は読み込み・検査・翻訳と実行の 3 段で呼び、段の目印をつけて標準出力へ出します（記録 `diag.json` の `stages`）。
+- `-d=`（コンパイルの旗）: `setCommandLineOptions("-d=initialization")` で、翻訳の診断を増やします [1227] [322]。出た文は翻訳をする `simulate` の段の `getErrorString` に入ります。
 - `-lv=`（実行の旗）: `simulate` の `simflags` に渡し、実行のログ（`LOG_` の行）を増やします [310]。出た文は `simulate` が返す `messages` に入ります。`LOG_STDOUT`・`LOG_ASSERT` は常に有効で、`-w` は、ログの流れが無効でも警告を全部出します [310]。
 
-旗は、結果の値を変えません。`InitFew` に `-d=initialization` を付けても、`-lv=LOG_INIT` を付けても、`TA`・`TW` の最後の行は旗なしと同じです。
+旗は結果の値を変えません。`InitFew` に `-d=initialization` を付けても、`-lv=LOG_INIT` を付けても、`TA`・`TW` の最後の行は旗なしと同じです。
 
 ## 同じ失敗に旗を付ける
 
@@ -26,7 +26,7 @@ omc の診断は、3 つの出し方があります。
 | `InitOver`（矛盾） | `over specified` と、実行の `LOG_INIT` の `inconsistent due to the following equation` | `-d=initialization` は `redundant` な式を挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行 |
 | `InitNonlin`（`Q=-1000`、解が無い） | 診断は空。実行の `Solving non-linear system 3 failed at time=0.` | `-lv=LOG_NLS` は反復 4418 回と `FAILED`。`-lv=LOG_INIT` は `no suitable start values` の警告 |
 
-「足りない」は、実行のログに答えがありません。コンパイルの旗が名前を挙げます。「解けない」は、実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は、原因とは限りません。**
+「足りない」は実行のログに答えがありません。コンパイルの旗が名前を挙げます。「解けない」は実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は原因とは限りません。**
 
 ## 版で変わる診断
 
@@ -40,18 +40,18 @@ omc の診断は、3 つの出し方があります。
 | `BrokenLoop` | 結果は 600 s の行まで | 結果は 8 行で、500 s まで |
 | `StepTimeIf` の `LOG_STATS` | 状態事象 0・時間事象 1 | 状態事象 1・時間事象 0 |
 | `FnHoldExt`（`derivative` の無い外部関数） | 翻訳で止まる（`is non-existent`） | 止まらず、`Q` が最大 112.259 W ずれる |
-| `BrokenFinalRedeclare` | 検査が `Redeclaration of final component wall is not allowed.` で失敗 | 検査は診断なしで通り、結果が出る |
+| `BrokenFinalRedeclare` | 検査が `Redeclaration of final component wall is not allowed.` で失敗 | 検査は診断なしで通り、`final` を無視して置換が効く（`room.T` の最後は 9.17915001 K。置換が無視されたなら 9.93262053 K） |
 | `SingFixed` の `TA`・`TB` | 結果の csv に列がある | 列が無い |
 | `ConnDoubleFix` | `Found equation without time-dependent variables` | 同じ |
 
-上の 2 行は文面、`BrokenAssert` から `BrokenFinalRedeclare` までの 5 行は止め方と結果の中身（行数・統計・値）、`SingFixed` は結果の列です。**手元の版が止める形を、ほかの版が止めるとは限りません。** `FnHoldExt` は 1.27.2 が止めずに誤った値を出し、`BrokenFinalRedeclare` は仕様が禁じる置換を止めずに結果を出しました（値は【未確認】）。結果が出たから成功、と読むのは危険です。
+上の 2 行は文面、`BrokenAssert` から `BrokenFinalRedeclare` までの 5 行は止め方と結果の中身（行数・統計・値）、`SingFixed` は結果の列です。**手元の版が止める形を、ほかの版が止めるとは限りません。** `FnHoldExt` は 1.27.2 が止めずに誤った値を出し、`BrokenFinalRedeclare` は仕様が禁じる置換を止めずに効かせました（`room.T` の最後は置換が効いた値 9.17915001 K）。結果が出たから成功、と読むのは危険です。
 
 ## 版ごとの文面を引く決まり
 
 1. 照合するのは、鍵の語（`Too few`・`out of bounds`・`inconsistent`）と数（式と変数の数、行数）です。位置、括弧の中の式の書き方（`C*der(T)` と `C * der(T)`）、周りの行は版で変わるので照合しません。
-2. 文面と数字には、版と run を付けます。引く側の数字は、引かれた側の今の値と試験で照合します（この表は `data/language-ci-1272/` の写しと、手元の記録と照合しています）。
+2. 文面と数字には、版と run を付けます。引く側の数字は引かれた側の今の値と試験で照合します（この表は `data/language-ci-1272/` の写しと、手元の記録と照合しています）。
 3. 手元の版が止める・警告するモデルは、ほかの版で結果が出たときの値を、CI のログへ出すだけにします。必須にすると、止めない版で CI が落ちます。
-4. ログに無いことは、出さなかった証拠になりません。結果が出たモデルの `simulate` の `messages` は、CI のログに出ません（`BrokenAssert` の文）。
+4. ログに無いことは出さなかった証拠になりません。結果が出たモデルの `simulate` の `messages` は、CI のログに出ません（`BrokenAssert` の文）。
 
 CI のログは `LANG-DIAG|<モデル>|<行>` の形で、`Error:` は `Error -` に替えて出ます。写しは `Error:` に戻したものです。
 
@@ -59,7 +59,7 @@ FMI の旗（`canGetAndSetFMUstate` など、FMU が宣言する能力）は別�
 
 ## 数値例（この教材で実行したもの）
 
-旗の実験は、手元の omc（1.28.0-dev.beta.2）で `refresh_language_diag_init.py` が行いました。記録は [`data/language-diag/init_diag.json`](../../../data/language-diag/init_diag.json)（旗ごとの文面）と `init_cases.csv` です。**旗の文面は CI の 1.27.2 で未実行**です。版の表の 1.27.2 は、`data/language-ci-1272/` の写しにある行と、CI のノートがログに出した `rows:` の行（[`values_run52487171643.csv`](../../../data/language-ci-1272/values_run52487171643.csv)）です。
+旗の実験は手元の omc（1.28.0-dev.beta.2）で `refresh_language_diag_init.py` が行いました。記録は [`data/language-diag/init_diag.json`](../../../data/language-diag/init_diag.json)（旗ごとの文面）と `init_cases.csv` です。**旗の文面は CI の 1.27.2 で未実行**です。版の表の 1.27.2 は `data/language-ci-1272/` の写しにある行と、CI のノートがログに出した `rows:` の行（[`values_run52487171643.csv`](../../../data/language-ci-1272/values_run52487171643.csv)）と、置換の値の行（[`values_run52490696887.csv`](../../../data/language-ci-1272/values_run52490696887.csv)）です。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
@@ -81,7 +81,7 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
 
 ## 出典
 
-- 確認日: 2026-12-29。旗の文面は omc 1.28.0-dev.beta.2（手元）。1.27.2 は CI の run 52433045849・52441958705・52452157985・52464546783・52470382787・52475830341・52487171643 の `openmodelica` ジョブのログの写し。
+- 確認日: 2026-12-29。旗の文面は omc 1.28.0-dev.beta.2（手元）。1.27.2 は CI の run 52433045849・52441958705・52452157985・52464546783・52470382787・52475830341・52487171643・52490696887 の `openmodelica` ジョブのログの写し。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv` の説明（`LOG_INIT`・`LOG_NLS`・`LOG_STATS` と、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と `-w` を読んだ）。
 - [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`-d` と、デバッグの旗 `initialization`（既定は無効、初期化の追加情報）を読んだ）。
 - [1227] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`getErrorString` と `setCommandLineOptions` の項を読んだ。本文を取得）。

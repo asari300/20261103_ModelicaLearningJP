@@ -10,7 +10,7 @@
 
 ## 初期条件は数えられる
 
-初期化は、`der` も未知数にした代数方程式を解く問題です。状態が n 個の ODE は、未知数が 2n + m 個、動的な式が n + m 個なので、初期条件が n 個要ります [316]。理論は L1-9 にあるので、ここでは数え方だけを決めます。**与えた条件の数は、`fixed = true` を付けた連続の変数の数と、`initial equation` の式の数の和**です。仕様は、`fixed = true` の `start` が `v = start` という式になり、`fixed = false` の `start` は反復の初期推定にとどまる、と書きます [316]。与えた条件から状態の数を引いた差が負なら足りず、正なら多すぎます。小さな熱のモデルで、差を作り分けました。
+初期化は `der` も未知数にした代数方程式を解く問題です。状態が n 個の ODE は、未知数が 2n + m 個、動的な式が n + m 個なので、初期条件が n 個要ります [316]。理論は L1-9 にあるので、ここでは数え方だけを決めます。**与えた条件の数は `fixed = true` を付けた連続の変数の数と、`initial equation` の式の数の和**です。仕様は `fixed = true` の `start` が `v = start` という式になり、`fixed = false` の `start` は反復の初期推定にとどまる、と書きます [316]。与えた条件から状態の数を引いた差が負なら足りず、正なら多すぎます。小さな熱のモデルで、差を作り分けました。
 
 | 例 | 差 | 診断（1.28.0-dev.beta.2） | 結果 |
 | --- | --- | --- | --- |
@@ -30,11 +30,11 @@
 
 ## 足りない: start が使われる
 
-`InitFew` は室 `TA` と壁 `TW` の 2 状態で、`TA` だけに `fixed = true` を付けました（差は -1）。警告は `The initial conditions are not fully specified.` の 1 行で、変数名がありません。結果は出て、`TW` の最初の行は `start` の 8 でした。`-d=initialization` を付けると、`Assuming fixed start value for the following 1 variables:` に `TW` が挙がります。仕様は、固定されていない `start` を、診断を出して固定として扱ってよいとします [316]。意図した値なら `fixed = true` を足します。値は変わらず、警告が消え、意図がモデルに残ります。意図が別なら `start` を直します。
+`InitFew` は室 `TA` と壁 `TW` の 2 状態で、`TA` だけに `fixed = true` を付けました（差は -1）。警告は `The initial conditions are not fully specified.` の 1 行で、変数名がありません。結果は出て、`TW` の最初の行は `start` の 8 でした。`-d=initialization` を付けると、`Assuming fixed start value for the following 1 variables:` に `TW` が挙がります。仕様は固定されていない `start` を、診断を出して固定として扱ってよいとします [316]。意図した値なら `fixed = true` を足します。値は変わらず、警告が消え、意図がモデルに残ります。意図が別なら `start` を直します。
 
 ## 多い: 冗長と矛盾
 
-`InitOver` は `T(start = 0, fixed = true)` に `initial equation der(T) = 0` を足しました（差は +1）。定常の式は T = 10 を求めるので、2 つは食い違います。翻訳は `The initial conditions are over specified.` と言い、実行の `LOG_INIT` が `The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T` と言って、結果は出ません。-10 は、`start` の 0 と、定常から決まる T = 10 の差です。`start = 10` に直すと、`over specified` の警告は残りますが、結果は出て、T は 10 のまま動きません。多すぎても矛盾しなければ走るので、冗長か矛盾かは `inconsistent` の行で見分けます。直し方は片方を外すことです。定常から始めたいなら `fixed = false` にします。警告は消え、T の最初の行は 10 でした。
+`InitOver` は `T(start = 0, fixed = true)` に `initial equation der(T) = 0` を足しました（差は +1）。定常の式は T = 10 を求めるので、2 つは食い違います。翻訳は `The initial conditions are over specified.` と言い、実行の `LOG_INIT` が `The initialization problem is inconsistent due to the following equation: 0 != -10 = $START.T - T` と言って、結果は出ません。-10 は `start` の 0 と、定常から決まる T = 10 の差です。`start = 10` に直すと、`over specified` の警告は残りますが、結果は出て、T は 10 のまま動きません。多すぎても矛盾しなければ走るので、冗長か矛盾かは `inconsistent` の行で見分けます。直し方は片方を外すことです。定常から始めたいなら `fixed = false` にします。警告は消え、T の最初の行は 10 でした。
 
 ## 非線形の初期の式: start が解を選ぶ
 
@@ -42,7 +42,7 @@
 
 ## 代数変数に fixed = true を付けた
 
-`InitAlg` は比例ヒーターで、`Qh = Kp (Tset - T)` の代数変数 `Qh` に `fixed = true`（`start = 0`）を付けました（差は +1）。仕様は、連続の Real 変数なら状態でなくても `v = start` を足すと書きます [316]。T = 0 のとき `Qh` は 2000 W のはずが、0 を求められ、矛盾します。診断は `0 != -20 = $START.T - T` と、`T` の式を名指しします。足した条件は `Qh` のものなので、名指しされた変数は原因とは限りません（L1-5）。`fixed = true` を外すと、`Qh` の最初の行は式が決めた 2000、`der(T)` は 0.01 で、結果は厳密解と合います。
+`InitAlg` は比例ヒーターで、`Qh = Kp (Tset - T)` の代数変数 `Qh` に `fixed = true`（`start = 0`）を付けました（差は +1）。仕様は連続の Real 変数なら状態でなくても `v = start` を足すと書きます [316]。T = 0 のとき `Qh` は 2000 W のはずが、0 を求められ、矛盾します。診断は `0 != -20 = $START.T - T` と、`T` の式を名指しします。足した条件は `Qh` のものなので、名指しされた変数は原因とは限りません（L1-5）。`fixed = true` を外すと、`Qh` の最初の行は式が決めた 2000、`der(T)` は 0.01 で、結果は厳密解と合います。
 
 ## initial equation は start に勝つ
 
