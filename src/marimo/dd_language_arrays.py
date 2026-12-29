@@ -216,7 +216,8 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.arrays_live_all() + dd.arrays_l12_live_all() + dd.arrays_l12_version_dependent() + dd.arrays_l21_live_all() + dd.arrays_l21_version_dependent()
+    _checks = (dd.guarded("L1-1", lambda: dd.arrays_live_all()) + dd.guarded("L1-2", lambda: dd.arrays_l12_live_all()) + dd.guarded("L1-2（版で変わる形）", lambda: dd.arrays_l12_version_dependent())
+               + dd.guarded("L2-1", lambda: dd.arrays_l21_live_all()) + dd.guarded("L2-1（版で変わる形）", lambda: dd.arrays_l21_version_dependent()))
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([

@@ -102,7 +102,7 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の CI では、LayerTable・LayerFlat・NodeRecord の式と変数の数と値が合った。EnumProbe は結果の csv に `kSel` の列が無く（原因は【未確認】）、ほかは未実行。
 - [1154] [Modelica Language Specification 3.6 の第 10 章 Arrays](https://specification.modelica.org/maint/3.6/arrays.html)（確認日 2026-12-29。10.5.1 の Boolean・列挙型の添字の節を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.2.1 の for 方程式の範囲に列挙型を使えること）。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.6 の record と operator record、4.7 の式と変数の数え方、4.8.1 の Real 型、4.8.5 の列挙型と 4.8.5.2・4.8.5.3 の整数との変換を読んだ。章の他の節は読んでいない）。

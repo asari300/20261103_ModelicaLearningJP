@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S258 1.27.2 の csv に列が無かった件 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S258 列が無いときの照合">
+
+<section class="slide" id="S01">
+  <span class="tag">S258 · 2026-12-29 · 言語の資料</span>
+  <h1>1.27.2 の結果の csv に、<code>kSel</code> の列が無かった</h1>
+  <p class="lead">CI の <code>openmodelica</code> が <code>KeyError</code> で止まり、後ろのモデルが動かなかった。列が無いときは、例外にせず、読める形にする</p>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">起きたこと</span>
+  <h1>事実</h1>
+  <ul>
+    <li><code>EnumProbe</code> は 1.27.2 でも検査と実行が通った（式 6・変数 6）</li>
+    <li>結果の csv に <code>idx</code>・<code>back</code>・<code>earlier</code>・<code>isWood</code> は在り、<code>kSel</code> が無かった</li>
+    <li>原因は【未確認】。<code>Real kSel = k[m]</code> は、1.28.0-dev では出る</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">直し</span>
+  <h1>前と後</h1>
+  <table>
+    <tr><th>項目</th><th>前</th><th>後</th></tr>
+    <tr><td>列が無い</td><td><code>KeyError</code></td><td>落ちる Check（在る列を並べる）</td></tr>
+    <tr><td>確信の無い変数</td><td>要求</td><td>在れば値を見る</td></tr>
+    <tr><td>ログ</td><td>診断だけ</td><td><code>columns:</code> の行</td></tr>
+    <tr><td>ノートのセル</td><td>1 つの例外で全部止まる</td><td>節ごとに <code>guarded</code></td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>列が無いときの分かれ道</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="結果の csv に列が在れば値を照合し、無くて必須なら落ちる照合、無くて在れば見る変数なら記録だけにする">
+    <rect class="svg-box-accent" x="20" y="70" width="180" height="60" rx="10"/>
+    <text class="svg-text-b" x="110" y="105" text-anchor="middle">結果の csv</text>
+    <line class="svg-line" x1="200" y1="100" x2="260" y2="100"/>
+    <rect class="svg-box" x="260" y="10" width="260" height="50" rx="10"/>
+    <text class="svg-text-b" x="390" y="40" text-anchor="middle">列が在る: 値を照合</text>
+    <rect class="svg-box" x="260" y="75" width="260" height="50" rx="10"/>
+    <text class="svg-text-b" x="390" y="105" text-anchor="middle">無い・必須: 落ちる Check</text>
+    <rect class="svg-box" x="260" y="140" width="260" height="50" rx="10"/>
+    <text class="svg-text-b" x="390" y="170" text-anchor="middle">無い・在れば見る: 記録だけ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_arrays_l12_l21 tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">5</span><span class="l">足した試験（直す前に 4 件が落ちた）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">書き直したモデル</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>次の run の <code>columns:</code> の行で、1.27.2 の csv に何が出るかを取る</li>
+    <li>出ると分かった変数を、在れば見るから必須へ寄せる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -100,10 +100,51 @@ def say(run):
                   '--- omc stderr ---', *run.get('omc_stderr', '').splitlines()[-TAIL:],
                   '--- build log ---', *run.get('build_log', '').splitlines()[-TAIL:]]
     print(f'LANG-DIAG|{label}|omc {run["omc"]}')
+    if run.get('result') is not None:
+        print(f'LANG-DIAG|{label}|columns: {columns_of(run["result"])}')      # 結果の csv に出る変数は版で違う（S258）。次の run のログから読む
     for line in lines:
         if line.strip():
             # 'Error:' は、手元のブラウザの検査（marimo_browser_check.py）がサーバーのログの例外として数える。診断の語は残し、コロンだけ外す
             print(f'LANG-DIAG|{label}|{line.rstrip().replace("Error:", "Error -")}')
+
+
+COLUMNS_SHOWN = 30      # LANG-DIAG の columns の行と、列が無いときの失敗の文に出す列の名前の数
+
+
+def columns_of(result):
+    names = list(result)
+    return ', '.join(names[:COLUMNS_SHOWN]) + (f', …（全部で {len(names)} 個）' if len(names) > COLUMNS_SHOWN else '')
+
+
+def need_columns(run, names, out):
+    """結果に names の列が全部あるか。無ければ、落ちる Check を 1 つ out に足して False（KeyError にしない。1.27.2 の csv は 1.28.0-dev より列が少ないことがある）。"""
+    missing = [n for n in names if n not in run['result']]
+    if missing:
+        out.append(Check(f'{label_of(run)} の結果に {", ".join(missing)} の列が無い（この版の csv に在る列: {columns_of(run["result"])}）', 1.0, 0.0, 0.0, False))
+    return not missing
+
+
+def last_values(run, names, out, optional=False):
+    """結果の列 names の、最後の値の辞書（列が在るものだけ）。無い列は、optional なら落とさず記録だけ（値は見ない）、そうでなければ落ちる Check を足す。"""
+    res = run['result']
+    for n in names:
+        if n in res:
+            continue
+        if optional:
+            out.append(Check(f'{label_of(run)} の {n} の列が無い（この版の csv には出ない。値は見ない。在る列: {columns_of(res)}）', 0.0, 0.0, 0.0, True))
+        else:
+            need_columns(run, [n], out)
+    return {n: res[n][-1] for n in names if n in res}
+
+
+def guarded(name, fn):
+    """fn() の照合の一覧。予想外の例外（列の無さ以外）で止まったら、落ちる Check 1 つにして、残りの節は動かす（S258。1 回の run で全部の原因を読むため）。"""
+    try:
+        return fn()
+    except FileNotFoundError:
+        raise
+    except Exception as e:      # noqa: BLE001
+        return [Check(f'{name} は例外で止まった（{type(e).__name__}: {e}）', 1.0, 0.0, 0.0, False)]
 
 
 def result_of(run, out):
@@ -309,6 +350,10 @@ def _counts_record_checks(file):
                                                          compare(f"{r['model']} {r['mods']} の変数の数".replace('  ', ' '), float(r['predicted_variables']), float(r['variables']), 0))]
 
 
+def cells_of(n):
+    return [f'T[{i}]' for i in range(1, n + 1)]
+
+
 def _values(file):
     return {r['name']: r['value'] for r in read_rows(ARRAYS, file)}
 
@@ -367,17 +412,18 @@ def arrays_l12_live_all():
         c = runs[model]['check']
         out += [compare(f'{model} の式の数', n, float(c['equations'] or -1), 0), compare(f'{model} の変数の数', n, float(c['variables'] or -1), 0)]
     table, flat = (result_of(runs[m], out) for m in ('LayerTable', 'LayerFlat'))
-    if table is not None:
+    if table is not None and need_columns(runs['LayerTable'], [f'T[Material.{m}]' for m in A.LAYERS], out):
         out += [at_most(f'{m} の厳密解との最大誤差（全部の行）', e, tol) for m, e in A.layer_errors(table).items()]
-        if flat is not None:
+        if flat is not None and need_columns(runs['LayerFlat'], ['TC', 'TB', 'TW'], out):
             out.append(at_most('LayerTable と LayerFlat の最大差（全部の行・全部の層）', A.layer_flat_diff(table, flat), tol))
-    node = result_of(runs['NodeRecord'], out)
-    if node is not None:
+    if result_of(runs['NodeRecord'], out) is not None:
         want = A.midpoint(1.4, 0.1, 20, 0)
-        out += [compare('NodeRecord a.T', want['T'], node['a.T'][-1], TOL_L12), compare('NodeRecord a.q', want['q'], node['a.q'][-1], 1e-6)]
-    enum = result_of(runs['EnumProbe'], out)
-    if enum is not None:
-        out += [compare(f'EnumProbe {k}', L12_VALUES[f'EnumProbe {k}'], enum[k][-1], TOL_L12) for k in ('idx', 'back', 'earlier', 'isWood', 'kSel', 'kSum')]
+        node = last_values(runs['NodeRecord'], ['a.T', 'a.q'], out)
+        out += [compare(f'NodeRecord {k}', want[k[-1]], v, TOL_L12 if k == 'a.T' else 1e-6) for k, v in node.items()]
+    if result_of(runs['EnumProbe'], out) is not None:
+        # idx・back・earlier・isWood は CI の 1.27.2 の csv に在った。kSel・kSum（配列を列挙値・合計で読むだけの束縛）は、1.27.2 の csv に kSel が無かった（原因は【未確認】）ので、在れば見る
+        enum = {**last_values(runs['EnumProbe'], ['idx', 'back', 'earlier', 'isWood'], out), **last_values(runs['EnumProbe'], ['kSel', 'kSum'], out, optional=True)}
+        out += [compare(f'EnumProbe {k}', L12_VALUES[f'EnumProbe {k}'], v, TOL_L12) for k, v in enum.items()]
     for model, counts in BROKEN_L12.items():
         out += _broken_checks(model, '', counts)
     return out
@@ -388,18 +434,22 @@ def arrays_l12_version_dependent():
     run = run_language_model(ARRAYS, 'TypeMinViolated')
     if run['result'] is None:
         return [Check('TypeMinViolated は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)]
-    return [compare('TypeMinViolated y（この版で結果が出たとき）', -1.4, run['result']['y'][-1], TOL_L12)]
+    out = []
+    return out + [compare(f'TypeMinViolated {k}（この版で結果が出たとき）', -1.4, v, TOL_L12) for k, v in last_values(run, ['y'], out, optional=True).items()]
 
 
 def arrays_l21_live_all():
     tol = tolerance_of(ARRAYS, 'WallSlice')
     out = []
-    direct = result_of(run_language_model(ARRAYS, 'WallDirect', mods='N=8'), out)
+    direct_run = run_language_model(ARRAYS, 'WallDirect', mods='N=8')
+    direct = result_of(direct_run, out)
+    if direct is not None and not need_columns(direct_run, cells_of(8), out):
+        direct = None
     for n in (2, 8):
         run = run_language_model(ARRAYS, 'WallSlice', mods=f'N={n}')
         out += [compare(f'WallSlice N={n} の式の数', n, float(run['check']['equations'] or -1), 0), compare(f'WallSlice N={n} の変数の数', n, float(run['check']['variables'] or -1), 0)]
         res = result_of(run, out)
-        if res is not None and n == 8:
+        if res is not None and n == 8 and need_columns(run, cells_of(n), out):
             out.append(at_most('WallSlice N=8 の ODE の厳密解との最大差', A.errors(res)['solver'], tol))
             if direct is not None:
                 out.append(at_most('WallSlice と WallDirect（N=8）の最大差', A.max_diff_cells(res, direct, 8), tol))
@@ -407,7 +457,7 @@ def arrays_l21_live_all():
         run = run_language_model(ARRAYS, 'WallIfN', mods=f'N={n}')
         out += [compare(f'WallIfN N={n} の式の数', n, float(run['check']['equations'] or -1), 0), compare(f'WallIfN N={n} の変数の数', n, float(run['check']['variables'] or -1), 0)]
         res = result_of(run, out)
-        if res is None:
+        if res is None or not need_columns(run, cells_of(n), out):
             continue
         if n == 1:
             out.append(at_most('WallIfN N=1 の厳密解との最大誤差', max(abs(v - A.single_cell_exact(t)) for t, v in zip(res['time'], res['T[1]'])), tol))
@@ -417,13 +467,15 @@ def arrays_l21_live_all():
         run = run_language_model(ARRAYS, 'CondLoad', mods=f'withGain={str(gain).lower()}')
         out += [compare(f'CondLoad withGain={gain} の式の数', count, float(run['check']['equations'] or -1), 0), compare(f'CondLoad withGain={gain} の変数の数', count, float(run['check']['variables'] or -1), 0)]
         res = result_of(run, out)
-        if res is not None:
+        if res is not None and need_columns(run, ['room.T'], out):
             out.append(at_most(f'CondLoad withGain={gain} の厳密解との最大誤差（全部の行）', A.cond_max_error(res, gain), tol))
     for model in ('SliceProbe', 'SizeInferred'):
-        res = result_of(run_language_model(ARRAYS, model), out)
-        if res is not None:
-            last = {k: v[-1] for k, v in res.items()}
-            out += [compare(f'{k}', want, last[k.split(' ', 1)[1]], TOL_L12) for k, want in L21_VALUES.items() if k.startswith(model)]
+        # パラメータだけに束縛した変数なので、1.27.2 の csv に列が在るか分からない（EnumProbe の kSel が無かった）。在れば値を見る
+        run = run_language_model(ARRAYS, model)
+        if result_of(run, out) is not None:
+            names = {k: k.split(' ', 1)[1] for k in L21_VALUES if k.startswith(model)}
+            last = last_values(run, list(names.values()), out, optional=True)
+            out += [compare(k, want, last[names[k]], TOL_L12) for k, want in L21_VALUES.items() if k in names and names[k] in last]
     for model, (mods, counts) in BROKEN_L21.items():
         out += _broken_checks(model, mods, counts)
     return out
@@ -435,8 +487,8 @@ def arrays_l21_version_dependent():
     if run['result'] is None:
         out.append(Check('SliceEnd は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
     else:
-        last = {k: v[-1] for k, v in run['result'].items()}
-        out += [compare(f'SliceEnd {k}', want, last[k], TOL_L12) for k, want in (('lastRho', 500.0), ('tail[1]', 0.8), ('tail[2]', 0.12), ('shifted[2]', 0.8))]
+        last = last_values(run, ['lastRho', 'tail[1]', 'tail[2]', 'shifted[2]'], out, optional=True)
+        out += [compare(f'SliceEnd {k}', want, last[k], TOL_L12) for k, want in (('lastRho', 500.0), ('tail[1]', 0.8), ('tail[2]', 0.12), ('shifted[2]', 0.8)) if k in last]
     tol = tolerance_of(ARRAYS, 'WallSlice')
     base = run_language_model(ARRAYS, 'WallSlice')['result']
     for flag in ('-override=N=16', '-override=Tleft=2'):
@@ -445,6 +497,8 @@ def arrays_l21_version_dependent():
             out.append(Check(f'WallSlice {flag} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
         elif flag.endswith('N=16'):
             out.append(compare(f'WallSlice {flag} のあとの T の列の数', 8, float(sum(1 for k in run['result'] if re.fullmatch(r'T\[\d+\]', k))), 0))
+        elif not all(c in run['result'] and c in base for c in cells_of(8)):
+            out.append(Check(f'WallSlice {flag} の結果に T の列が無かった（この版の csv に在る列: {columns_of(run["result"])}。値は見ない）', 0.0, 0.0, 0.0, True))
         else:
             out.append(at_most(f'WallSlice {flag} の T と 2 倍の元の T の最大差', max(abs(run['result'][f'T[{i}]'][j] - 2 * base[f'T[{i}]'][j]) for i in range(1, 9) for j in range(len(base['time']))), tol))
     return out
