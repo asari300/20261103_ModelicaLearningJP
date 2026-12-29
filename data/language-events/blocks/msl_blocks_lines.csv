@@ -1,0 +1,20 @@
+key,file,line,text
+hysteresis,Modelica 4.1.0+maint.om/Blocks/Logical.mo,508,block Hysteresis
+hysteresis_pre_y_start,Modelica 4.1.0+maint.om/Blocks/Logical.mo,513,parameter Boolean pre_y_start=false
+hysteresis_assert,Modelica 4.1.0+maint.om/Blocks/Logical.mo,523,assert(uHigh > uLow
+hysteresis_y,Modelica 4.1.0+maint.om/Blocks/Logical.mo,524,y = not pre(y) and u > uHigh or pre(y) and u >= uLow
+onoff,Modelica 4.1.0+maint.om/Blocks/Logical.mo,632,block OnOffController
+onoff_pre_y_start,Modelica 4.1.0+maint.om/Blocks/Logical.mo,645,parameter Boolean pre_y_start=false
+onoff_y,Modelica 4.1.0+maint.om/Blocks/Logical.mo,650,y = pre(y) and (u < reference + bandwidth/2)
+limiter,Modelica 4.1.0+maint.om/Blocks/Nonlinear.mo,7,block Limiter
+limiter_strict,Modelica 4.1.0+maint.om/Blocks/Nonlinear.mo,10,parameter Boolean strict=false
+limiter_homotopy,Modelica 4.1.0+maint.om/Blocks/Nonlinear.mo,12,LimiterHomotopy
+complex_record,Complex 4.1.0+maint.om/package.mo,2,operator record Complex
+complex_constructor,Complex 4.1.0+maint.om/package.mo,7,operator 'constructor'
+complex_multiply,Complex 4.1.0+maint.om/package.mo,86,operator '*'
+complex_plus,Complex 4.1.0+maint.om/package.mo,143,operator function '+'
+complex_divide,Complex 4.1.0+maint.om/package.mo,155,operator function '/'
+complexmath_j,Modelica 4.1.0+maint.om/ComplexMath.mo,5,constant Complex j
+complexmath_exp,Modelica 4.1.0+maint.om/ComplexMath.mo,464,function exp
+complexmath_abs,Modelica 4.1.0+maint.om/ComplexMath.mo,486,function abs
+complexmath_arg,Modelica 4.1.0+maint.om/ComplexMath.mo,497,function arg
