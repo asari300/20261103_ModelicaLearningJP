@@ -108,7 +108,7 @@ class IndependentNumbers(unittest.TestCase):
             self.assertEqual(r['last_time'], math.floor(t5 / i) * i, interval)
             self.assertEqual(r['message_time'], (math.floor(t5 / i) + 1) * i, interval)
         self.assertEqual(sorted(PROBES['assert_interval']), sorted(['50', '100', '200', '500', '1000', '2500']))
-        self.assertIn('診断の 2800 s は、5 に達した後の最初の出力の時刻です', T15)
+        self.assertIn('診断の 2800 s は5 に達した後の最初の出力の時刻です', T15)
 
     def test_the_two_room_steady_state_and_the_wall_flows(self):
         for k, want in (('QA', 400.0), ('QB', 500.0), ('TA', 20.0), ('TB', 20.0)):
