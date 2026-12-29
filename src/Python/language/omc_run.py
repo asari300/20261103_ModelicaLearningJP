@@ -9,6 +9,7 @@ What `run_language_model` does, in one omc process in a temporary folder that is
   loadModel(Modelica, {"4.1.0"}), loadFile(<model>.mo), optionally a derived class made with loadString (`mods`, e.g. `N=8`),
   checkModel (text and getErrorString kept), and simulate (explicit method, tolerance, number of intervals; csv result).
 
+`model` may be a dotted class name (`NameLab.Examples.FromLocal`): the file is the first name (`NameLab.mo`, one package in one file) and the class that is checked and run is the whole name (S257).
 A broken model is a normal case, not an exception: `ok` is False, `result` is None, and `diag` holds the messages.
 `FileNotFoundError` means omc is not installed (the notebook reports "not run"; a STRICT run fails).  Paths in messages are replaced by
 `<REPO>`, `<MSL>` and `<TMP>` before anything is kept.
@@ -97,7 +98,7 @@ def _stage(name, tail=''):
 def _mos(model, wrapper, mods, tmp, sim):
     target = wrapper if mods else model
     lines = [f'loadModel(Modelica, {{"{MSL}"}}); getErrorString();',
-             f'loadFile("{EXPERIMENTS / sim["share"] / (model + ".mo")}");',
+             f'loadFile("{EXPERIMENTS / sim["share"] / (model.split(".")[0] + ".mo")}");',
              _stage('load', 'writeFile("err_load.txt", getErrorString());')]
     if mods:
         lines += [f'loadString("model {wrapper} = {model}({mods});");', _stage('wrap', 'writeFile("err_wrap.txt", getErrorString());')]
@@ -170,7 +171,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     omc = omc or omc_path()
     if omc is None:
         raise FileNotFoundError('omc')
-    wrapper = f'{model}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
+    wrapper = f'{model.replace(".", "_")}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
     sim = {'share': share, 'simulate': simulate,
            'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags}
     if simulate and None in (stop_time, tolerance, intervals):

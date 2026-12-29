@@ -8,6 +8,10 @@ CODE = re.compile(r'```.*?```|`[^`\n]+`', re.S)  # fenced blocks and inline code
 STDLIB = sys.stdlib_module_names
 
 
+# omc の診断の文（コードとして引いたもの）。英語の文中の "import" は Python の import 文ではない（S257）
+DIAGNOSTIC_TEXT = ('several unqualified import statements', 'Qualified import name')
+
+
 def commands():
     for md in sorted((ROOT / 'book').rglob('*.md')):
         for m in CODE.finditer(md.read_text(encoding='utf-8')):
@@ -22,7 +26,10 @@ class BookCommandsTest(unittest.TestCase):
         for md, code in commands():
             # `cd dir && python3 -c 'import m'` runs in dir, otherwise at the repository root
             roots = [ROOT] + [ROOT / d for d in re.findall(r'\bcd (\S+)', code)]
-            for mod in re.findall(r'\bfrom ([\w.]+) import\b|(?:^|[;\'"\s])import ([\w.]+)', code):
+            scan = code
+            for text in DIAGNOSTIC_TEXT:
+                scan = scan.replace(text, '')
+            for mod in re.findall(r'\bfrom ([\w.]+) import\b|(?:^|[;\'"\s])import ([\w.]+)', scan):
                 top = (mod[0] or mod[1]).split('.')[0]
                 if top not in STDLIB and not any((r / top).is_dir() or (r / f'{top}.py').is_file() for r in roots):
                     bad.append(f'{md}: import {top}')

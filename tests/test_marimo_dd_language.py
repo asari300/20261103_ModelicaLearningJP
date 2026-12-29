@@ -27,9 +27,10 @@ NOTEBOOKS = sorted((ROOT / 'src/marimo').glob('dd_language_*.py'))
 PAGES = ROOT / 'book/deep-dive/language'
 PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md'),
            'dd_language_diag.py': ('l1-5-read-diagnostics.md', 'l2-8-singular-systems.md'),
-           'dd_language_events.py': ('l1-3-discrete-events.md', 'l2-7-smooth-noevent.md')}
+           'dd_language_events.py': ('l1-3-discrete-events.md', 'l2-7-smooth-noevent.md'),
+           'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md')}
 # ノートごとの、STRICT の照合を呼ぶ式（omc のセルで 1 回だけ。run_button か STRICT の後ろ）
-LIVE_CALL = {'dd_language_arrays.py': 'dd.arrays_live_all()', 'dd_language_diag.py': 'dd.diag_live_all()', 'dd_language_events.py': 'dd.events_live_all()'}
+LIVE_CALL = {'dd_language_arrays.py': 'dd.arrays_live_all()', 'dd_language_diag.py': 'dd.diag_live_all()', 'dd_language_events.py': 'dd.events_live_all()', 'dd_language_names.py': 'dd.names_live_all()'}
 PATH_REF = re.compile(r'(?:\.\./\.\./)?((?:book|data|src|doc)/[A-Za-z0-9_./-]+\.(?:md|svg|csv|py|json))')
 EXTERNAL = re.compile(r'(?:<(?:script|link|iframe|img)\b[^>]*\b(?:src|href)\s*=\s*["\']?(?:https?:)?//|@import|fonts\.(?:googleapis|gstatic)\.com|https?://)', re.I)
 
