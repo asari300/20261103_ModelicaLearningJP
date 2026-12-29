@@ -322,3 +322,36 @@ S270 の写し `values_run52487171643.csv` の分:
 - 壊した 5 本: `BrokenSmNoRoot` は式 56、`inner` を自動で足した警告（と、その説明の Notification）が同じ文で 3 回（手元は 1 回）、結果は `StateGraph` と同じ（10380.55 s）。`BrokenSmNoInitial` は警告 0、`T` の最高 0、暖房の時間 0。`BrokenSmSamePriority` は警告 0、10383 s。`BrokenSmNoInitialState` は検査が通って式 6、C のビルドで `use of undeclared identifier 'BrokenSmNoInitialState_Heating'` などの誤りが 14 件出て、結果なし。`BrokenSmNoClock` は式 31、結果が **3 行**・ステップ 2・`T` の最高 0・暖房の時間 0（手元は 40004 行・ステップ 20001・暖房の時間 20000 s）で、手元と違う。原因は【未確認】。この行の「警告 0」はノートが数えた `Warning:` の行の数で、`Inferred clock` のような simulate の messages の警告は、結果が出たモデルではログに出ない。
 - `FnHoldExt`: 242 行、`T` の最大誤差 7.10543e-15、`Q` の最大誤差 112.259（run 52487171643 と同じ）。`Q` は正 121 行・負 120 行・0 が 1 行で、12 行おきの 21 点は 0 s の -111.1 から 720 s ごとに約 11.11 ずつ増えて 14400 s の 111.1 に至る直線の上。`C der(T)` と `Q` の差は最大 8.52651e-14、`der(T)` の最小・最大は ±0.00111111。`T` の列の差分から求めた `C dT/dt` は 1.18719〜62.6819。`FnHoldExt` の `Q` の標本が 2u/3600 の C 倍（u = (time − 7200)/3600）に一致することは、試験（`tests/test_language_arrays_l22.py`）が 21 点で確かめた。
 - `FnRecordCopy`: 62 行、`G` 14・`Gt` 14・`Ct` 188160、最後の行の `T - Tt` は 0（書き換えが効けば `Gt` は 28）。列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`、式 6・変数 6。
+
+## run 52532929014 の analysis の 7 モデルの写し（S283、2026-12-29）
+
+ファイル: `diag_run52532929014.csv`（列は上と同じ。10 のラベル、107 行）。`analysis` の L1-6・L2-10 の 7 モデル（`LinRoom1`・`LinRoom2`・`LinLoopP`・`LinLoopPI`・`LinLoopPID`・`LinRad`・`LinNoIO`）を、ノートが出したラベルのまま写した。`LinRad(T0=300)`・`LinRad(T0=350)`、20000 s で線形化した `LinRad(T0=350)@20000`、記号の線形化の `LinLoopPID symbolic` を含む。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52532929014（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・0c38c2c（S275 のマージ） |
+| 日付 | 2026-12-29（run の作成 13:40 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162530776835）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `openmodelica` ジョブの `LANG-DIAG|<ラベル>|<行>`（3972 行）。omc のセルは 1 回だけ動いたので、同じ行が重ならない |
+
+取り方（`src/Modelica/language-experiments/analysis/extract_ci_1272_analysis.py`）: `gh run view 52532929014 --log --job 162530776835` を保存し（コミットしない）、`LANG-DIAG|Lin` で始まる行だけを写した。ほかの写しと違い、先頭のブロックだけでなく、ラベルの全部の行を順に写した（`linearize:` の行と行列の行は、検査の文のあとに続くため）。ログイン名・ホスト名・ランナーの内部のパスが無いことを、試験（`tests/test_language_analysis.py`）が見る。`core` ジョブのログにも試験の出力として似た行が出るので、使っていない。
+
+手元の omc（1.28.0-dev.beta.2）で同じノートを STRICT で 1 回動かし（終了コード 0）、標準出力の `LANG-DIAG|Lin` の行（107 行）と、この写しを、ラベルと行の順で 1 行ずつ比べた。同じ行が 84 行、違う行が 23 行だった。
+
+| 違う行 | 行数 | 中身 |
+| --- | --- | --- |
+| omc の版の行（`omc OpenModelica 1.27.2` と `omc v1.28.0-dev.beta.2+cmake`） | 10 | 言い方だけ |
+| 検査の文 | 10 | `Class X has N equation(s) and N variable(s).` と `The model is globally balanced with N equation(s) and variable(s).`。数は同じ |
+| `LinRoom2` の A | 1 | 2 行 2 列の要素が `-0.0002999999973449848`（1.27.2）と `-0.0003000000005988919`（手元）。相対 1.1e-8 |
+| `LinRad(T0=350)@20000` の A | 1 | `-6.403268834756969e-05`（1.27.2）と `-6.403268672579176e-05`（手元）。相対 2.5e-8 |
+| `LinNoIO` の結果の列 | 1 | 1.27.2 は `time, T, der(T), u, y`、手元は `time, T, der(T), u, der(y), y` |
+
+読み取れること（この run のログに在ること）:
+
+- 7 モデルの式と変数の数は手元と同じ（3・4・4・6・7・3、`LinRad` は 3）。状態の並びは名前の順（`LinRoom2` は `Tbedroom Tliving`）。入力と出力の名前は `u`・`y`（ループは `r`・`y`）。`LinNoIO` は `m=0`・`p=0`、B・C・D は空で、A だけ `-9.999999911499492e-05`。
+- 線形化した点は手元と全桁同じ（0 s は 0、`LinRad` は 300・350 K、20000 s で線形化した `LinRad(T0=350)` は 313.3467873206858 K）。つまり 1.27.2 も、`linearize` の時刻に `stopTime` を使った。
+- 手計算の行列との要素ごとの最大の相対差（ログの行）: `LinRoom1` 8.850e-09、`LinRoom2` 8.850e-09、`LinLoopP` 1.877e-09、`LinLoopPI` 1.596e-06、`LinLoopPID` 9.250e-06、記号の線形化 1.765e-16。手元の値と同じ（上の 2 つの要素を除き、全部の要素が全部の桁で同じ）。
+- 写しに無いこと: 結果の行数と最後の時刻（この run のノートはまだ出していない。S283 が `rows:` の行を足したので、次の run から読める）、時間応答の最大誤差の値（必須の照合は通った＝許容以内、値はログに出ない）、`linearized_model.mo` のファイルそのもの、`Linearization will be performed at point of time` のメッセージ（`linearize` の返り値の文。ノートは出していない）。

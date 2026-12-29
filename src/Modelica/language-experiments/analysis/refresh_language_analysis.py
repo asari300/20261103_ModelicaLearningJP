@@ -140,7 +140,7 @@ def main():
         'models': 'src/Modelica/language-experiments/analysis/*.mo',
         'explicit_run': {'method': 'dassl', 'note': 'tolerance 1e-10, stop time 20000 s and 100 intervals are the experiment annotation of each model; linearize is called after simulate in the same omc process (linearize_at)'},
         'linearize': 'linearize(<model>, stopTime=<time>) simulates to that time and writes linearized_model.mo in the working folder (every run passes --linearizationDumpLanguage=modelica; the default matrices carry errors of about 1e-5 relative, which looks like a numerical Jacobian but was not checked; --generateSymbolicLinearization gives entries exact to rounding)',
-        'not_run_with': 'omc 1.27.2 (the version the book and CI pin). The models of this session are run on 1.27.2 by the openmodelica job of CI after the merge into main; what linearize writes there is only printed (LANG-DIAG), not required',
+        'run_with_1272': 'omc 1.27.2 (the version the book and CI pin) ran these models in the openmodelica job of CI run 52532929014 (main 0c38c2c): the lines are copied to data/language-ci-1272/diag_run52532929014.csv. Since S283 the quantities that were the same as here (dimensions, names, matrices against the hand matrices, the radiation room slope) are required in CI; the rest is only printed (LANG-DIAG)',
         'dassl_warning': 'this version warns that dassl is deprecated (use ida); the run still works',
     }
     (OUT / 'provenance.json').write_text(json.dumps(prov, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

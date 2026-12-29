@@ -1497,8 +1497,10 @@ def doc_live_api():
 # --- analysis（S275。language L1-6・L2-10） ---
 # L1-6: 小さな部屋（1 室・2 室）と、PID を式で書いて閉じた形（P・PI・PID）と、放射の部屋を、omc の linearize で A・B・C・D にして、手計算の行列と照合する。
 # L2-10: A から極（固有値）・伝達関数・ステップ応答を、標準ライブラリだけの Python で求め、omc の時間応答と照合する。
-# STRICT が必須にするのは、式と変数の数、状態の時間応答の（手計算の行列から作った）ステップ応答との最大誤差、放射の部屋の T の RK4 との最大誤差だけ。
-# linearize の結果（行列の値・状態の並び・ファイルの形・時刻）は、1.27.2 で未実行なので必須にせず、LANG-DIAG に値を出す。
+# STRICT が必須にするのは、式と変数の数、状態の時間応答の（手計算の行列から作った）ステップ応答との最大誤差、放射の部屋の T の RK4 との最大誤差と、
+# S283 から linearize の結果のうち、CI の omc 1.27.2（run 52532929014）と手元の 1.28.0-dev.beta.2 で同じだった量: 状態・入力・出力の数と名前の並び、手計算の行列との要素ごとの相対差、
+# 放射の部屋の A・B と線形化した点、記号の線形化。linearize の起きたこと（行列の値・ファイルの形）は、これまでどおり LANG-DIAG に出す（1.27.2 と手元で 2 つの要素の最後の桁が違った）。
+# 必須にしないのは、linearize が出すメッセージの文（`Linearization will be performed ...`）。1.27.2 のログに無い。
 
 import analysis as AL  # noqa: E402
 
@@ -1509,9 +1511,11 @@ AL_HAND = {'LinRoom1': AL.room1_hand, 'LinRoom2': AL.room2_hand, 'LinLoopP': lam
 AL_GAIN = {'LinRoom1': 0.5, 'LinRoom2': 0.5, 'LinLoopP': 1.0, 'LinLoopPI': 1.0, 'LinLoopPID': 1.0}      # 入力の高さ（部屋は u(start = 0.5)、閉ループは r(start = 1)）
 AL_COLUMN = {'LinRoom1': 'T', 'LinRoom2': 'Tbedroom', 'LinLoopP': 'T', 'LinLoopPI': 'T', 'LinLoopPID': 'T'}
 AL_RAD_TOL = 1e-5        # K。Tolerance 1e-10 は 300 K の値には相対 3e-10 程度で、手元の測定の最大誤差は 7.7e-8 K
-AL_LIN_RTOL = 1e-4       # 数値の線形化（有限差分）の要素ごとの相対誤差の許容。手元の測定の最大は 9.2e-6（記号の線形化は 2e-16）
+AL_LIN_RTOL = 1e-4       # 数値の線形化（有限差分）の要素ごとの相対誤差の許容。最大は 9.25e-6（手元・1.27.2 とも。LinLoopPID）で、許容はその 10.8 倍。1e-5 の桁の誤差は通し、1e-3 の誤りは落とす
+AL_SYMBOLIC_RTOL = 1e-12  # 記号の線形化（--generateSymbolicLinearization）の相対誤差の許容。最大は 1.8e-16（手元・1.27.2 とも）で、許容は 4 桁上。絶対の許容は付けない（6e-7 の要素も相対で見る）
 AL_RESP_OMC_TOL = 1e-4   # 線形化した行列から作ったステップ応答と omc の時間応答の最大差の許容（有限差分の誤差が時間応答に出る。手元の測定の最大は 2.7e-6）
-AL_STATES = {'LinRoom1': 'T', 'LinRoom2': 'Tbedroom Tliving', 'LinLoopP': 'T', 'LinLoopPI': 'T xI', 'LinLoopPID': 'T xI xf', 'LinRad': 'T'}
+AL_STATES = {'LinRoom1': 'T', 'LinRoom2': 'Tbedroom Tliving', 'LinLoopP': 'T', 'LinLoopPI': 'T xI', 'LinLoopPID': 'T xI xf', 'LinRad': 'T', 'LinNoIO': 'T'}
+AL_IO = {'LinRoom1': ('u', 'y'), 'LinRoom2': ('u', 'y'), 'LinLoopP': ('r', 'y'), 'LinLoopPI': ('r', 'y'), 'LinLoopPID': ('r', 'y'), 'LinRad': ('u', 'y'), 'LinNoIO': ('', '')}      # 入力・出力の名前（無ければ ''）
 
 
 AL_RUNS = {}      # analysis_live_all の 1 回の呼び出しの中だけの、omc の実行の結果（同じモデルを同じ引数で 2 回掛けない。S276 の依頼）
@@ -1538,6 +1542,9 @@ def _al_run_omc(model, mods='', simulate=True, linearize_at=None, options=''):
     run = O.run_language_model(ANALYSIS, model, mods=mods, stop_time=e['stop'], tolerance=e['tolerance'], intervals=int(round((e['stop'] - e['start']) / e['interval'])), method=METHOD,
                                simulate=simulate, **extra)
     say(run)
+    if run.get('result') is not None:
+        times = run['result']['time']
+        print(f'LANG-DIAG|{label_of(run)}|rows: {len(times)}, last time: {times[-1]}')       # 行数は版・設定で変わりうる（最後の時刻が 2 行ある。L2-12）。1.27.2 の行数は、この行が出る次の run まで【未確認】
     return run
 
 
@@ -1567,6 +1574,8 @@ def analysis_record_checks():
         out += [compare(f'{case} の式の数', float(AL_COUNTS[base]), float(r['equations']), 0), compare(f'{case} の変数の数', float(AL_COUNTS[base]), float(r['variables']), 0)]
         if base in AL_STATES:
             out.append(Check(f'{case} の状態の並び（名前順）', 0.0, 0.0, 0.0, r['states'] == AL_STATES[base]))
+        if base in AL_IO:
+            out.append(Check(f'{case} の入力・出力の名前', 0.0, 0.0, 0.0, (r['inputs'], r['outputs']) == AL_IO[base]))
     for case, hand in (('LinRoom1', AL.room1_hand()), ('LinRoom2', AL.room2_hand()), ('LinLoopP', AL.loop_hand('P')), ('LinLoopPI', AL.loop_hand('PI')), ('LinLoopPID', AL.loop_hand('PID'))):
         for name in 'ABCD':
             out.append(Check(f'{case} の {name}（手計算との要素ごとの最大の相対差）', 0.0, al_worst_relative(lin[case][name], hand[name]), AL_LIN_RTOL, al_relative_ok(lin[case][name], hand[name])))
@@ -1634,24 +1643,52 @@ def analysis_live_noio():
 
 
 def analysis_live_all():
-    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態の時間応答の誤差だけ。linearize の結果は、同じ omc の呼び出しで得て LANG-DIAG に出すだけ（版で変わる形。落とさない）。
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態の時間応答の誤差、放射の部屋の T の誤差と、linearize の結果のうち 1.27.2 と手元で同じだった量（_al_required）。
+    linearize の結果は、同じ omc の呼び出しで得て、起きたことを LANG-DIAG に出す。
     omc の呼び出しは 10 回: 部屋と閉ループ 5、放射 2、入出力の無い部屋 1（どれも simulate と linearize を 1 回に）、放射の 20000 s での線形化 1、記号の線形化 1。"""
     AL_RUNS.clear()
     try:
         return (guarded('analysis の部屋と閉ループ', analysis_live_response) + guarded('analysis の放射の部屋', analysis_live_rad) + guarded('analysis の入出力の無い部屋', analysis_live_noio)
-                + analysis_live_version_dependent())
+                + analysis_live_linearize())
     finally:
         AL_RUNS.clear()
 
 
+def _al_same(name, got, want):
+    return Check(f'{name}（今 {got}、期待 {want}）', 1.0, 1.0 if got == want else 0.0, 0.0, got == want)
+
+
+def _al_required(label, model, mods, at, ss, symbolic):
+    """linearize の結果のうち必須の量（S283）。CI の omc 1.27.2 と手元の 1.28.0-dev.beta.2 で同じだったもの: 状態・入力・出力の数と名前の並び、手計算の行列との要素ごとの最大の相対差
+    （数値の線形化は AL_LIN_RTOL、記号の線形化は AL_SYMBOLIC_RTOL）、放射の部屋の線形化した点の T と A・B の式との相対差。"""
+    states = AL_STATES[model].split()
+    inp, outp = AL_IO[model]
+    out = [_al_same(f'{label} の状態・入力・出力の数（n, m, p）', (ss['n'], ss['m'], ss['p']), (len(states), int(bool(inp)), int(bool(outp)))),
+           _al_same(f'{label} の状態・入力・出力の名前の並び', (ss['states'], ss['inputs'], ss['outputs']), (states, [inp] if inp else [], [outp] if outp else []))]
+    rtol, atol = (AL_SYMBOLIC_RTOL, 0.0) if symbolic else (AL_LIN_RTOL, 1e-12)
+    hand = AL_HAND[model]() if model in AL_HAND else AL.room1_hand() if model == 'LinNoIO' else None      # 入力・出力の無い部屋は、A だけが 1 室と同じ
+    if hand is not None:
+        for k in ('A',) if model == 'LinNoIO' else 'ABCD':
+            out.append(Check(f'{label} の {k}（手計算との要素ごとの最大の相対差）', 0.0, al_worst_relative(ss[k], hand[k]), rtol, al_relative_ok(ss[k], hand[k], rtol, atol)))
+    if model == 'LinRad':
+        t0 = float(mods.split('=')[1])
+        point = ss['x0'][0]
+        want_a, a, b = AL.rad_a(point), ss['A'][0][0], ss['B'][0][0]
+        out += [compare(f'{label} の線形化した点の T', AL.rad_series([at], t0)[0], point, AL_RAD_TOL),
+                Check(f'{label} の A（-(4 Gr T^3 + Gc)/C との相対差）', 0.0, abs(a - want_a) / abs(want_a), AL_LIN_RTOL, al_relative_ok([[a]], [[want_a]])),
+                Check(f'{label} の B（1/C との相対差）', 0.0, abs(b - AL.RAD_B) / AL.RAD_B, AL_LIN_RTOL, al_relative_ok([[b]], [[AL.RAD_B]]))]
+    return out
+
+
 def _al_observe(model, mods='', at=0.0, options='', label=None):
-    """linearize の結果を LANG-DIAG に出す。ファイルが無い・形が違う・手計算と合わないのは、起きたこととして記録し、落とさない。"""
+    """linearize の結果を LANG-DIAG に出し、必須の量（_al_required）を照合する。返り値は [起きたことの記録, 必須の照合…]。
+    ファイルが無いのは、1.27.2 でも書いたので、落ちる照合 1 つ。値の言い方・最後の桁の違いは、記録だけ（落とさない）。"""
     label = label or (model + (f'({mods})' if mods else '') + (f'@{at:g}' if at else '') + (' symbolic' if options else ''))
     run = _al_run(model, mods, simulate=False, linearize_at=at, options=options)
     text = run.get('linearized') or ''
     if not text.strip():
         _an_line(label, 'linearize: no linearized_model.mo was written')
-        return _an_note(f'{label}: linearize はファイルを書かなかった（起きたことだけ）')
+        return [_an_note(f'{label}: linearize はファイルを書かなかった（起きたこと）'), Check(f'{label} の linearize はファイルを書かなかった', 1.0, 0.0, 0.0, False)]
     ss = AL.parse_linearized(text)
     _an_line(label, f'linearize: n={ss["n"]}, m={ss["m"]}, p={ss["p"]}, states={" ".join(ss["states"])}, inputs={" ".join(ss["inputs"])}, outputs={" ".join(ss["outputs"])}, x0={ss["x0"]}')
     for name in 'ABCD':
@@ -1670,17 +1707,17 @@ def _al_observe(model, mods='', at=0.0, options='', label=None):
         t = ss['x0'][0]
         _an_line(label, f'A = {ss["A"][0][0]:.6e}; -(4 Gr T^3 + Gc)/C at the linearization point {t:.6f} K = {AL.rad_a(t):.6e}')
         note += f'、A {ss["A"][0][0]:.4e}（T = {t:.4f} K の手計算 {AL.rad_a(t):.4e}）'
-    return _an_note(f'{label}: 状態 {" ".join(ss["states"])}、n={ss["n"]}・m={ss["m"]}・p={ss["p"]}{note}（起きたことだけ）')
+    return [_an_note(f'{label}: 状態 {" ".join(ss["states"])}、n={ss["n"]}・m={ss["m"]}・p={ss["p"]}{note}（起きたこと）')] + _al_required(label, model, mods, at, ss, bool(options))
 
 
-def analysis_live_version_dependent():
-    """版で変わる形（linearize が書くファイルの形・状態の並び・数値か記号か・時刻）。起きたことを LANG-DIAG に出し、落とさない。analysis_live_all の中から呼ぶ（その実行の結果を使い回す）。"""
+def analysis_live_linearize():
+    """linearize の結果（S283 から必須の量を含む）。起きたことを LANG-DIAG に出し、必須の量を照合する。analysis_live_all の中から呼ぶ（その実行の結果を使い回す）。"""
     out = []
     for m in AL_RESPONSE + ('LinNoIO',):
-        out += guarded(f'analysis の linearize（{m}）', lambda m=m: [_al_observe(m)])
+        out += guarded(f'analysis の linearize（{m}）', lambda m=m: _al_observe(m))
     for mods, at in (('T0=300', 0.0), ('T0=350', 0.0), ('T0=350', 20000.0)):
-        out += guarded(f'analysis の linearize（LinRad {mods} {at:g}）', lambda mods=mods, at=at: [_al_observe('LinRad', mods, at)])
-    out += guarded('analysis の linearize（記号の線形化）', lambda: [_al_observe('LinLoopPID', options='--generateSymbolicLinearization')])
+        out += guarded(f'analysis の linearize（LinRad {mods} {at:g}）', lambda mods=mods, at=at: _al_observe('LinRad', mods, at))
+    out += guarded('analysis の linearize（記号の線形化）', lambda: _al_observe('LinLoopPID', options='--generateSymbolicLinearization'))
     return out
 
 

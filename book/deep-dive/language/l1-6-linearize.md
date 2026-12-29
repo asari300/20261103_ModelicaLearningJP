@@ -12,7 +12,7 @@
 
 28 章の室は `C dT/dt = G (Tout - T) + Qmax u` です（C = 1e6 J/K、G = 100 W/K、Qmax = 3000 W、u は 0〜1 の暖房の出力比）。ここでは、T を外気との差（K）に置き換え、`C dT/dt = Qmax u - G T` と書きます。外気の項が消えるので、線形化の結果が行列だけで書けます。入力 `u`、出力 `y = T` を `input`・`output` で宣言したのが `LinRoom1` です。
 
-線形系は状態 `x`（ここでは T）、入力 `u`、出力 `y` の間を `der(x) = A x + B u`、`y = C x + D u` で書きます。この室は `A = -G/C = -1e-4`、`B = Qmax/C = 3e-3`、`C = 1`、`D = 0` です。omc の `linearize` は、手引きでは記号の線形化の行列を持つモデルを作る関数です [1227]。`linearize(LinRoom1, stopTime = 0)` を呼ぶと、実行のあと、その時刻で線形化して `linearized_model.mo` を作業フォルダに書きました。メッセージに `Linearization will be performed at point of time: 0.000000` と出ます。時刻は `stopTime` でした。
+線形系は状態 `x`（ここでは T）、入力 `u`、出力 `y` の間を `der(x) = A x + B u`、`y = C x + D u` で書きます。この室は `A = -G/C = -1e-4`、`B = Qmax/C = 3e-3`、`C = 1`、`D = 0` です。omc の `linearize` は、手引きでは記号の線形化の行列を持つモデルを作る関数です [1227]。`linearize(LinRoom1, stopTime = 0)` を呼ぶと、実行のあと、その時刻で線形化して `linearized_model.mo` を作業フォルダに書きました。手元の omc はメッセージに `Linearization will be performed at point of time: 0.000000` と出しました。時刻は `stopTime` でした。
 
 ## 2 室: 状態の並びは名前の順
 
@@ -56,6 +56,21 @@ L2-9 の放射の室（`C dT/dt = u - Gr (T^4 - Tout^4) - Gc (T - Tout)`）に�
 
 `LinNoIO` は、`LinRoom1` の `u` と `y` を普通の変数に替えました。検査は通り（式 3・変数 3）、`linearize` もファイルを書きましたが、`m = 0`、`p = 0` で、`B`・`C`・`D` は `zeros` の空の行列でした。A だけは `-1e-4` のままです。警告はありません。線形化したい量には、`input`・`output` を付けます。
 
+## CI の omc 1.27.2 でも同じ形でした
+
+CI は omc 1.27.2 です。同じ 7 モデルの `LANG-DIAG` の 107 行を、手元の同じノートの出力と 1 行ずつ比べました（run は出典の節）。同じ行が 84 行、違う行が 23 行でした。
+
+- 同じ: 状態・入力・出力の数と名前、線形化した点（`LinRad` を 20000 s で線形化した点は 313.3467873206858 K で、1.27.2 も `stopTime` の時刻）、`LinNoIO` の `m = 0`・`p = 0`、A の 2 つ（下の表）を除く全部の要素の全部の桁です。手計算との最大の相対差も同じで、`LinLoopPID` が 9.25e-6、記号の線形化が 1.8e-16 でした。
+- 違った 23 行のうち 20 行は言い方（版の行と検査の文）で、3 行は次の表です。
+
+| 項目 | 手元の 1.28.0-dev.beta.2 | 1.27.2 |
+| --- | --- | --- |
+| `LinRoom2` の A の 2 行 2 列 | `-0.0003000000005988919` | `-0.0002999999973449848` |
+| `LinRad`（T0 = 350、20000 s）の A | `-6.403268672579176e-05` | `-6.403268834756969e-05` |
+| `LinNoIO` の結果の列 | `time, T, der(T), u, der(y), y` | `time, T, der(T), u, y` |
+
+A の違いは相対で 1.1e-8 と 2.5e-8 で、既定の線形化の誤差（1e-5 程度）より小さい値です。理由は確かめていません。許容の中で通ることと、値が同じことは別です。
+
 ## よくある誤り
 
 - 「行列の並びは宣言の順」: 2 室では名前の順でした。状態の名前の行を読む。
@@ -66,7 +81,7 @@ L2-9 の放射の室（`C dT/dt = u - Gr (T^4 - Tout^4) - Gc (T - Tout)`）に�
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/analysis/`](../../../src/Modelica/language-experiments/analysis/LinRoom1.mo)、記録は [`data/language-analysis/`](../../../data/language-analysis/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数と、状態の時間応答の厳密な量との差だけを必須で照合します。`linearize` が書くファイルの有無・状態の並び・行列の値は、起きたことを記録するだけで、落としません（手引きの 1.27 は `--linearizationDumpLanguage` の既定を `none` と書くため、この旗を明示して呼びます [1215]）。ノートは `src/marimo/dd_language_analysis.py` です。
+モデルは [`src/Modelica/language-experiments/analysis/`](../../../src/Modelica/language-experiments/analysis/LinRoom1.mo)、記録は [`data/language-analysis/`](../../../data/language-analysis/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。1.27.2 の結果は、CI のログの写し（出典の節）にあります。CI は、式と変数の数、時間応答の厳密な量との差に加え、1.27.2 と手元で同じだった量を必須で照合します。状態・入力・出力の数と名前の並び、手計算の行列との相対差（許容 1e-4。最悪は 9.25e-6）、記号の線形化（許容 1e-12）、放射の部屋の A と B です。最後の桁と言い方は、記録するだけで落としません（手引きの 1.27 は `--linearizationDumpLanguage` の既定を `none` と書くため、この旗を明示して呼びます [1215]）。ノートは `src/marimo/dd_language_analysis.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/analysis/refresh_language_analysis.py
@@ -84,8 +99,8 @@ python3 src/Modelica/language-experiments/analysis/refresh_language_analysis.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52532929014（main 0c38c2c、15 ジョブすべて success）の `openmodelica` ジョブのログで確かめた（ログを自分で保存して読んだ）。写しは `data/language-ci-1272/diag_run52532929014.csv`。
 - [1227] [OpenModelica 利用者の手引き 1.27 の Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`linearize` の項の説明と引数を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--generateSymbolicLinearization`・`--linearizationDumpLanguage` の項を読んだ）。
 - [1252] [OpenModelica 利用者の手引き 1.27 の OMPython・OMMatlab の節](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html)（確認日 2026-12-29。Linearization の項の `linearize()`、`getLinearStates`・`getLinearInputs`・`getLinearOutputs` を読んだ）。
-- 【未確認】1.27.2 での新しいモデルの結果と、`linearize` が書くファイルの形・既定が数値か記号か。`linearize` が `stopTime` で線形化することの、手引きの記述（手引きの該当の項は時刻を書いていなかった。手元で確かめた形）。
+- 【未確認】1.27.2 の既定の線形化が数値か記号か（誤差の大きさは手元と同じだったが、方式は確かめていない）。`linearize` が `stopTime` で線形化することの、手引きの記述（手引きの該当の項は時刻を書いていなかった。手元と 1.27.2 の線形化した点で確かめた形）。1.27.2 の `Linearization will be performed at point of time` の文（ノートは出していない）、結果の行数（次の run から `rows:` の行が出る）。A の 2 つの要素の値が版で違う理由。

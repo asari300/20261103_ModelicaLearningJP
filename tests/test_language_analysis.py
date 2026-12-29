@@ -4,9 +4,12 @@
 - 記録（data/language-analysis/、手元の omc 1.28.0-dev.beta.2）が、手計算の行列と合うこと。linearize が書くファイルの形・状態の並び・数値の誤差は版で変わるので、
   厳密な量としては照合せず、記録とページが同じであることだけを見る（ページの数字は記録から写す）
 - ページの数字・主張を 1 つずつ。「確かめる問い」の形と解答の数字の再計算
-- ノートの STRICT の照合（_dd_language.analysis_live_all）を、omc なしで（代役の結果で）動かす。必須は、式と変数の数、状態の時間応答の誤差だけ。linearize の結果は落とさない
+- ノートの STRICT の照合（_dd_language.analysis_live_all）を、omc なしで（代役の結果で）動かす。必須は、式と変数の数、状態の時間応答の誤差、放射の部屋の T の誤差と、
+  S283 から linearize の結果のうち CI の omc 1.27.2 と手元で同じだった量（状態・入力・出力の数と名前の並び、手計算の行列との一致、放射の部屋の A・B と線形化した点、記号の線形化）
+- CI の omc 1.27.2（run 52532929014）の LANG-DIAG の写し data/language-ci-1272/diag_run52532929014.csv が、手元の記録と 1 行ずつ比べた結果（107 行のうち 84 行が同じ）、ページの数字、必須の許容と合うこと
 omc を動かすのは src/Modelica/language-experiments/analysis/refresh_language_analysis.py と、ノート src/marimo/dd_language_analysis.py だけ。
 """
+import ast
 import csv
 import io
 import json
@@ -35,6 +38,8 @@ P6 = PAGES / 'l1-6-linearize.md'
 P10 = PAGES / 'l2-10-poles-tf.md'
 EXERCISES = PAGES / 'exercises/analysis.md'
 NOTEBOOK = ROOT / 'src/marimo/dd_language_analysis.py'
+CI_RUN = '52532929014'
+CI_COPY = ROOT / 'data/language-ci-1272/diag_run52532929014.csv'
 
 
 def rows(name):
@@ -400,7 +405,9 @@ class Record(unittest.TestCase):
             self.assertNotIn('/home/', text, p.name)
             self.assertNotIn('/tmp/', text, p.name)
         self.assertEqual(PROV['omc'], 'v1.28.0-dev.beta.2+cmake')
-        self.assertIn('1.27.2', PROV['not_run_with'])
+        self.assertNotIn('not_run_with', PROV)                          # S283: 1.27.2 では CI の run 52532929014 で動いた
+        self.assertIn('52532929014', PROV['run_with_1272'])
+        self.assertIn('diag_run52532929014.csv', PROV['run_with_1272'])
         self.assertIn('--linearizationDumpLanguage=modelica', PROV['linearize'])
         self.assertEqual(PROV['explicit_run']['method'], 'dassl')
         self.assertEqual(AL.DUMP_FLAG, '--linearizationDumpLanguage=modelica')
@@ -459,12 +466,17 @@ class PagesAndClaims(unittest.TestCase):
         for n in (1227, 1252):
             self.assertIn(f'[{n}]', self.p10)
 
-    def test_the_version_caveat_is_stated_and_no_run_number_is_written(self):
+    def test_the_version_facts_are_stated_and_the_one_run_number_is_only_in_the_sources(self):
+        # S283: 1.27.2 は CI の run 52532929014（main 0c38c2c、15 ジョブ success）で動いた。本文に run の番号は書かず、出典の節にだけ書く
         for text in (self.p6, self.p10):
-            self.assertIn('1.27.2 では未実行', text)
+            body, _, src = text.partition('\n## 出典')
+            self.assertNotIn('1.27.2 では未実行', text)
+            self.assertNotIn('未実行', body)
             self.assertIn('1.28.0-dev.beta.2', text)
-            self.assertNotRegex(text, r'run\s*\d{6,}|\b5\d{10}\b')
-            self.assertNotIn('1.27.2 で実行した', text)
+            self.assertIn('1.27.2', body)
+            self.assertNotRegex(body, r'run\s*\d{6,}|\b5\d{10}\b')
+            self.assertEqual(set(re.findall(r'\b5\d{10}\b', src)), {CI_RUN})
+            self.assertIn('data/language-ci-1272/diag_run52532929014.csv', src)
             self.assertIn('【未確認】', text)
 
     def test_the_prerequisite_lines_point_where_the_pages_say(self):
@@ -723,22 +735,25 @@ def check_dict(eq, var, ok=True):
     return {'equations': eq, 'variables': var, 'completed': ok, 'too_few': False, 'too_many': False, 'failed': not ok, 'balanced': None if eq is None else eq == var}
 
 
-def lin_text(model, hand, swap=False):
-    """omc の linearized_model.mo と同じ形の文（数値の誤差なし）。"""
+def lin_text(model, hand, swap=False, x0=None, a_scale=1.0):
+    """omc の linearized_model.mo と同じ形の文（数値の誤差なし。a_scale で A を縮める・伸ばす）。x0 は線形化した点（既定は 0）。"""
+    hand = {**hand, 'A': [[v * a_scale for v in r] for r in hand['A']]}
     n, m, p = len(hand['A']), len(hand['B'][0]), len(hand['C'])
+    x0 = [0.0] * n if x0 is None else x0
     states = list(hand['states'])
     if swap:
         states = states[::-1]
     rows = lambda mat: ';\n\t'.join(', '.join(repr(float(x)) for x in r) for r in mat)       # noqa: E731
     lines = [f'model linearized_model "{model}"', f'  parameter Integer n = {n} "number of states";', f'  parameter Integer m = {m} "number of inputs";',
-             f'  parameter Integer p = {p} "number of outputs";', '', f'  parameter Real x0[n] = {{{", ".join("0" for _ in range(n))}}};', '  parameter Real u0[m] = {1};', '',
+             f'  parameter Integer p = {p} "number of outputs";', '', f'  parameter Real x0[n] = {{{", ".join(repr(float(v)) for v in x0)}}};', '  parameter Real u0[m] = {1};', '',
              f'  parameter Real A[n, n] =\n\t[{rows(hand["A"])}];', '', f'  parameter Real B[n, m] =\n\t[{rows(hand["B"])}];', '', f'  parameter Real C[p, n] =\n\t[{rows(hand["C"])}];', '',
              f'  parameter Real D[p, m] =\n\t[{rows(hand["D"])}];', '', '  Real x[n](start=x0);']
-    lines += [f"  Real 'x_{s}' = x[{i + 1}];" for i, s in enumerate(states)] + ["  Real 'u_u' = u[1];", "  Real 'y_y' = y[1];", 'end linearized_model;']
+    inp, outp = dd.AL_IO[model]
+    lines += [f"  Real 'x_{s}' = x[{i + 1}];" for i, s in enumerate(states)] + [f"  Real 'u_{inp}' = u[1];", f"  Real 'y_{outp}' = y[1];", 'end linearized_model;']
     return '\n'.join(lines) + '\n'
 
 
-def fake_factory(perturb=0.0, rad_perturb=0.0, drop=(), wrong_count=None, no_file=False, swap=False, calls=None, explode=None):
+def fake_factory(perturb=0.0, rad_perturb=0.0, drop=(), wrong_count=None, no_file=False, swap=False, calls=None, explode=None, a_scale=1.0, symbolic_scale=1.0, rad_x0_shift=0.0, rad_a_scale=1.0, io=None):
     def fake(share, model, stop_time=None, tolerance=None, intervals=None, method=None, flags='', defaults=False, simulate=True, mods='', omc=None, keep=False, options='', linearize_at=None):
         if calls is not None:
             calls.append((model, mods, simulate, linearize_at, options))
@@ -767,13 +782,16 @@ def fake_factory(perturb=0.0, rad_perturb=0.0, drop=(), wrong_count=None, no_fil
             if no_file:
                 out['linearized'] = ''
             elif model in HAND:
-                out['linearized'] = lin_text(model, HAND[model], swap)
+                text = lin_text(model, HAND[model], swap, a_scale=symbolic_scale if 'symbolic' in options.lower() else a_scale)
+                if io == model:                                  # 入力の名前を変える（名前の並びの照合が落ちること）
+                    text = text.replace(f"'u_{dd.AL_IO[model][0]}'", "'u_other'")
+                out['linearized'] = text
             elif model == 'LinNoIO':
                 out['linearized'] = DIAG['LinNoIO']['linearized_model_mo']
             else:
                 t0 = float(mods.split('=')[1])
                 tl = AL.rad_series([linearize_at], t0)[0]
-                out['linearized'] = lin_text(model, {'A': [[AL.rad_a(tl)]], 'B': [[AL.RAD_B]], 'C': [[1.0]], 'D': [[0.0]], 'states': ['T']})
+                out['linearized'] = lin_text(model, {'A': [[AL.rad_a(tl) * rad_a_scale]], 'B': [[AL.RAD_B]], 'C': [[1.0]], 'D': [[0.0]], 'states': ['T']}, x0=[tl + rad_x0_shift])
         return out
     return fake
 
@@ -793,36 +811,68 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertGreaterEqual(len(checks), 30)
         self.assertEqual(dd.require(checks, strict=True), (len(checks), 0))
 
-    def test_only_what_the_page_says_is_required(self):
-        names = [c.name for c in self.run_all() if c.tol != 0.0 or c.record != 0.0 or c.now != 0.0]       # 落とさない記録（0・0・0・ok）を除く
+    def test_what_is_required_is_what_the_page_says(self):
+        # S283: 1.27.2（run 52532929014）と手元で同じだった量が必須。起きたことの記録（0・0・0・ok）は別（下の試験）
+        names = [c.name for c in self.run_all() if c.tol != 0.0 or c.record != 0.0 or c.now != 0.0]
         text = ' '.join(names)
-        for key in ('式の数', '変数の数', '最大誤差（手計算の行列の伝達関数のステップ応答、全部の行）', '最大誤差（RK4、全部の行）', '最大誤差（厳密解、全部の行）'):
+        for key in ('式の数', '変数の数', '最大誤差（手計算の行列の伝達関数のステップ応答、全部の行）', '最大誤差（RK4、全部の行）', '最大誤差（厳密解、全部の行）',
+                    '状態・入力・出力の数（n, m, p）', '状態・入力・出力の名前の並び', 'の A（手計算との要素ごとの最大の相対差）', 'の D（手計算との要素ごとの最大の相対差）',
+                    '線形化した点の T', 'A（-(4 Gr T^3 + Gc)/C との相対差）', 'B（1/C との相対差）', 'LinLoopPID symbolic の A（'):
             self.assertIn(key, text)
-        for key in ('linearize', '状態の並び', '手計算との要素ごと'):
-            self.assertNotIn(key, text)
+        self.assertNotIn('時刻', text)                                  # linearize のメッセージの文（Linearization will be performed ...）は 1.27.2 のログに無いので見ない
 
-    def test_the_linearize_results_are_notes_that_never_fail(self):
+    def test_the_linearize_notes_are_kept_and_never_fail(self):
         for kw in ({}, {'no_file': True}, {'swap': True}):
             checks = self.run_all(**kw)
-            notes = [c for c in checks if (c.record, c.now, c.tol) == (0.0, 0.0, 0.0)]          # 落とさない記録（起きたことだけ）
+            notes = [c for c in checks if (c.record, c.now, c.tol) == (0.0, 0.0, 0.0)]          # 起きたことの記録
             self.assertEqual(len(notes), 10, kw)
             self.assertTrue(all(c.ok for c in notes))
-            self.assertEqual(dd.failures(checks), [], kw)
 
-    def test_a_swapped_state_order_is_reported_not_required(self):
-        self.run_all(swap=True)
+    def test_a_missing_file_fails_once_per_linearize_call(self):
+        bad = dd.failures(self.run_all(no_file=True))
+        self.assertEqual(len(bad), 10)
+        self.assertTrue(all('linearize はファイルを書かなかった' in c.name for c in bad), [c.name for c in bad])
+        self.assertIn('linearize: no linearized_model.mo was written', self.log)
+
+    def test_a_swapped_state_order_fails_where_there_are_two_states_or_more(self):
+        bad = dd.failures(self.run_all(swap=True))
+        self.assertEqual(sorted(c.name.split(' の')[0] for c in bad), ['LinLoopPI', 'LinLoopPID', 'LinLoopPID symbolic', 'LinRoom2'])
+        self.assertTrue(all('名前の並び' in c.name for c in bad))
         self.assertIn('states differ from the hand order', self.log)
+        self.assertIn('LANG-DIAG|LinRoom2|linearize: n=2, m=1, p=1, states=Tliving Tbedroom', self.log)
         self.run_all()
         self.assertIn('worst relative difference to the hand matrices', self.log)
-        self.assertIn('LANG-DIAG|LinRoom2|linearize: n=2, m=1, p=1, states=Tliving Tbedroom', self.run_and_log(swap=True))
 
-    def run_and_log(self, **kw):
-        self.run_all(**kw)
-        return self.log
+    def test_a_wrong_input_name_fails(self):
+        bad = dd.failures(self.run_all(io='LinLoopP'))
+        self.assertEqual([c.name.split(' の')[0] for c in bad], ['LinLoopP'])
+        self.assertIn('名前の並び', bad[0].name)
 
-    def test_a_missing_file_is_printed(self):
-        self.run_all(no_file=True)
-        self.assertIn('linearize: no linearized_model.mo was written', self.log)
+    def test_the_matrices_must_agree_with_the_hand_ones_to_the_numerical_error_of_the_default_linearization(self):
+        self.assertEqual(dd.failures(self.run_all(a_scale=1 + 1e-5)), [])                 # 既定の線形化の誤差（手元・1.27.2 とも最大 9.25e-6）の外ではない
+        bad = dd.failures(self.run_all(a_scale=1 + 1e-3))
+        self.assertEqual(sorted(c.name.split(' の')[0] for c in bad), ['LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinRoom1', 'LinRoom2'])
+        self.assertTrue(all('の A（' in c.name for c in bad), [c.name for c in bad])
+
+    def test_the_symbolic_linearization_must_be_exact(self):
+        bad = dd.failures(self.run_all(symbolic_scale=1 + 1e-9))
+        self.assertEqual([c.name.split(' の')[0] for c in bad], ['LinLoopPID symbolic'])
+        self.assertEqual(dd.failures(self.run_all(a_scale=1 + 1e-5)), [])                 # 数値の線形化の誤差は、記号の方には許さない（上の試験の裏）
+
+    def test_the_radiation_room_slope_and_the_point_must_agree_with_the_formula(self):
+        bad = dd.failures(self.run_all(rad_a_scale=1 + 1e-3))
+        self.assertEqual(len(bad), 3)                                                    # T0 = 300・350 と 20000 s の 3 つ
+        self.assertTrue(all('A（-(4 Gr T^3 + Gc)/C との相対差）' in c.name for c in bad))
+        bad = dd.failures(self.run_all(rad_x0_shift=1e-3))
+        self.assertEqual(len(bad), 3)
+        self.assertTrue(all('線形化した点の T' in c.name for c in bad))
+        self.assertEqual(dd.failures(self.run_all(rad_x0_shift=1e-7)), [])
+
+    def test_the_rows_of_each_result_are_printed_for_the_ci_log(self):
+        # S283: 行数と最後の時刻（1.27.2 の行数は、この行が出る次の run まで【未確認】）
+        self.run_all()
+        for label in ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinNoIO', 'LinRad(T0=300)', 'LinRad(T0=350)'):
+            self.assertRegex(self.log, rf'LANG-DIAG\|{re.escape(label)}\|rows: \d+, last time: 20000\.0')
 
     def test_omc_is_called_ten_times_and_no_model_runs_twice_with_the_same_arguments(self):
         calls = []
@@ -903,6 +953,152 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertFalse(dd.al_relative_ok([[1.0, 1e-6]], [[1.0, 0.0]]))
 
 
+# ---- CI の omc 1.27.2 の写し（S283） -------------------------------------------------------------------------------------------
+
+def ci_lines(label):
+    with CI_COPY.open(newline='', encoding='utf-8') as f:
+        return [r['text'] for r in csv.DictReader(f) if r['model'] == label]
+
+
+def ci_matrices(label):
+    out = {}
+    for t in ci_lines(label):
+        for k in 'ABCD':
+            if t.startswith(f'{k} = ['):
+                out[k] = ast.literal_eval(t[4:])
+    return out
+
+
+def ci_structure(label):
+    m = re.fullmatch(r'linearize: n=(\d+), m=(\d+), p=(\d+), states=(.*), inputs=(.*), outputs=(.*), x0=(.*)', next(t for t in ci_lines(label) if t.startswith('linearize:')))
+    return {'n': int(m.group(1)), 'm': int(m.group(2)), 'p': int(m.group(3)), 'states': m.group(4).split(), 'inputs': m.group(5).split(), 'outputs': m.group(6).split(), 'x0': ast.literal_eval(m.group(7))}
+
+
+CI_LABELS = ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinRad(T0=300)', 'LinRad(T0=350)', 'LinNoIO', 'LinRad(T0=350)@20000', 'LinLoopPID symbolic')
+CI_LOCAL = {'LinRad(T0=300)': 'LinRad(T0=300)@0', 'LinRad(T0=350)': 'LinRad(T0=350)@0', 'LinLoopPID symbolic': 'LinLoopPID+symbolic'}       # 写しの名前 -> 手元の記録（linearize.json）の名前
+
+
+class Ci1272(unittest.TestCase):
+    """S283: run 52532929014（main 0c38c2c、15 ジョブ success、omc 1.27.2）の `openmodelica` ジョブのログの写し。
+    ページの 1.27.2 の値、必須にした量の許容、手元の記録との比べ（同じ所と違う所）をこの写しに当てる。"""
+
+    def test_the_copy_has_the_ten_labels_and_no_paths(self):
+        with CI_COPY.open(newline='', encoding='utf-8') as f:
+            rows_ = list(csv.DictReader(f))
+        self.assertEqual(len(rows_), 107)
+        self.assertEqual(list(dict.fromkeys(r['model'] for r in rows_)), list(CI_LABELS))
+        for r in rows_:
+            self.assertNotRegex(r['text'], r'/home/|/runner|runner@|@|/var/lib/jenkins|/tmp/')
+            self.assertLessEqual(len(r['text']), 324)
+        for label in CI_LABELS:
+            if label in ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinRad(T0=300)', 'LinRad(T0=350)', 'LinNoIO'):
+                self.assertEqual(ci_lines(label)[0], 'omc OpenModelica 1.27.2', label)
+
+    def test_the_structure_is_the_one_of_the_hand_matrices(self):
+        want = {'LinRoom1': (1, 1, 1, ['T'], ['u'], ['y']), 'LinRoom2': (2, 1, 1, ['Tbedroom', 'Tliving'], ['u'], ['y']), 'LinLoopP': (1, 1, 1, ['T'], ['r'], ['y']),
+                'LinLoopPI': (2, 1, 1, ['T', 'xI'], ['r'], ['y']), 'LinLoopPID': (3, 1, 1, ['T', 'xI', 'xf'], ['r'], ['y']), 'LinLoopPID symbolic': (3, 1, 1, ['T', 'xI', 'xf'], ['r'], ['y']),
+                'LinNoIO': (1, 0, 0, ['T'], [], []), 'LinRad(T0=300)': (1, 1, 1, ['T'], ['u'], ['y']), 'LinRad(T0=350)': (1, 1, 1, ['T'], ['u'], ['y']),
+                'LinRad(T0=350)@20000': (1, 1, 1, ['T'], ['u'], ['y'])}
+        for label, (n, m, p, st, inp, outp) in want.items():
+            got = ci_structure(label)
+            self.assertEqual((got['n'], got['m'], got['p'], got['states'], got['inputs'], got['outputs']), (n, m, p, st, inp, outp), label)
+            base = label.split('(')[0].split(' ')[0]
+            self.assertEqual(dd.AL_IO[base], (inp[0] if inp else '', outp[0] if outp else ''), label)
+            self.assertEqual(dd.AL_STATES[base].split(), st, label)
+        self.assertEqual(ci_matrices('LinNoIO')['B'], [[]])
+        self.assertEqual((ci_matrices('LinNoIO')['C'], ci_matrices('LinNoIO')['D']), ([], []))
+
+    def test_the_worst_relative_differences_to_the_hand_matrices_are_the_logged_lines_and_the_page_numbers(self):
+        # ログの 'worst relative difference to the hand matrices' の行を、写した行列から自分で計算し直した値と比べる。必須の許容 AL_LIN_RTOL は、最悪の 10 倍以上
+        want = {'LinRoom1': '8.850e-09', 'LinRoom2': '8.850e-09', 'LinLoopP': '1.877e-09', 'LinLoopPI': '1.596e-06', 'LinLoopPID': '9.250e-06', 'LinLoopPID symbolic': '1.765e-16'}
+        hands = {'LinRoom1': HAND['LinRoom1'], 'LinRoom2': HAND['LinRoom2'], 'LinLoopP': HAND['LinLoopP'], 'LinLoopPI': HAND['LinLoopPI'], 'LinLoopPID': HAND['LinLoopPID'], 'LinLoopPID symbolic': HAND['LinLoopPID']}
+        for label, text in want.items():
+            m = ci_matrices(label)
+            worst = max(worst_relative(m[k], hands[label][k]) for k in 'ABCD')
+            self.assertEqual(f'{worst:.3e}', text, label)
+            self.assertIn(f'worst relative difference to the hand matrices: {text}', ci_lines(label))
+            if 'symbolic' not in label:
+                self.assertGreater(dd.AL_LIN_RTOL, 10 * worst, label)
+            else:
+                self.assertLess(worst, 1e-12)
+        self.assertGreater(dd.AL_LIN_RTOL, 10 * 9.250e-06)                    # 必須の許容 1e-4 は、1.27.2 の最悪（9.250e-06）の 10 倍より大きく、数値微分の誤差（1e-5 の桁）を見逃さない
+        self.assertLess(dd.AL_LIN_RTOL, 1e-3)
+        self.assertEqual(dd.AL_SYMBOLIC_RTOL, 1e-12)
+
+    def test_the_copy_equals_the_local_record_except_two_elements_and_one_column(self):
+        # 手元の記録（data/language-analysis/linearize.json、1.28.0-dev.beta.2）と、写した行列・点・名前を要素ごとに比べる。違うのは 2 つの要素だけ
+        different = []
+        for label in CI_LABELS:
+            loc = LIN[CI_LOCAL.get(label, label)]
+            got, st = ci_matrices(label), ci_structure(label)
+            for k in ('n', 'm', 'p', 'states', 'inputs', 'outputs', 'x0'):
+                self.assertEqual(st[k], loc[k], (label, k))
+            for k in 'ABCD':
+                self.assertEqual(len(got[k]), len(loc[k]), (label, k))
+                for i, (rg, rl) in enumerate(zip(got[k], loc[k])):
+                    for j, (a, b) in enumerate(zip(rg, rl)):
+                        if a != b:
+                            different.append((label, k, i + 1, j + 1, a, b))
+        self.assertEqual([d[:4] for d in different], [('LinRoom2', 'A', 2, 2), ('LinRad(T0=350)@20000', 'A', 1, 1)])
+        (_, _, _, _, a1, b1), (_, _, _, _, a2, b2) = different
+        self.assertEqual((a1, b1), (-0.0002999999973449848, -0.0003000000005988919))                  # 1.27.2、手元
+        self.assertEqual((a2, b2), (-6.403268834756969e-05, -6.403268672579176e-05))
+        self.assertEqual(f'{abs(a1 / b1 - 1):.1e}', '1.1e-08')
+        self.assertEqual(f'{abs(a2 / b2 - 1):.1e}', '2.5e-08')
+        for label in CI_LABELS:                                       # 数と名前が同じなら、式と変数の数も同じ（検査の文の言い方だけが違う）
+            if label in ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinNoIO'):
+                n = COUNTS[label]['equations']
+                self.assertTrue(any(re.fullmatch(rf'Class {label} has {n} equation\(s\) and {n} variable\(s\)\.', t) for t in ci_lines(label)), label)
+                if label in DIAG:                                         # 手元の記録に検査の文を持つモデル（言い方が違うことの確認）
+                    self.assertIn(f'The model is globally balanced with {n} equation(s) and variable(s).', DIAG[label]['check_text'])
+
+    def test_the_result_columns_agree_with_the_local_ones_except_der_y_of_the_model_without_io(self):
+        cols = {label: next(t for t in ci_lines(label) if t.startswith('columns:'))[len('columns: '):].split(', ') for label in CI_LABELS if any(t.startswith('columns:') for t in ci_lines(label))}
+        self.assertEqual(cols['LinNoIO'], ['time', 'T', 'der(T)', 'u', 'y'])                  # 手元は 'time, T, der(T), u, der(y), y'（ページの表）
+        self.assertEqual(cols['LinRoom2'], ['time', 'Tbedroom', 'Tliving', 'der(Tbedroom)', 'der(Tliving)', 'u', 'y'])
+        self.assertEqual(cols['LinLoopPID'], ['time', 'T', 'xI', 'xf', 'der(T)', 'der(xI)', 'der(xf)', 'e', 'r', 'u', 'y'])
+
+    def test_the_radiation_room_slope_follows_the_formula_at_the_logged_point(self):
+        for label, t, a in (('LinRad(T0=300)', 300.0, -5.649997638928567e-05), ('LinRad(T0=350)', 350.0, -8.824999957932311e-05), ('LinRad(T0=350)@20000', 313.3467873206858, -6.403268834756969e-05)):
+            st, m = ci_structure(label), ci_matrices(label)
+            self.assertEqual(st['x0'], [t])
+            self.assertEqual(m['A'], [[a]])
+            self.assertLess(abs(a / AL.rad_a(t) - 1), 1e-6)                                   # 式との相対差は 3e-7 以下（必須の許容 1e-4 の 1/100 以下）
+        self.assertLess(abs(313.3467873206858 - AL.rad_series([20000.0], 350.0)[0]), dd.AL_RAD_TOL)     # 20000 s で線形化した点は stopTime の時刻の T
+
+    def test_the_eigenvalues_of_the_logged_matrices_are_the_page_numbers(self):
+        # L2-10 の本文: 1.27.2 の A の固有値と、手計算の A の固有値との差
+        diffs = {}
+        for label, hand in (('LinRoom1', HAND['LinRoom1']), ('LinRoom2', HAND['LinRoom2']), ('LinLoopP', HAND['LinLoopP']), ('LinLoopPI', HAND['LinLoopPI']), ('LinLoopPID', HAND['LinLoopPID'])):
+            ev, eh = AL.eigenvalues(ci_matrices(label)['A']), AL.eigenvalues(hand['A'])
+            diffs[label] = max(abs(x - y) for x, y in zip(ev, eh))
+        self.assertEqual(f"{diffs['LinRoom2']:.1e}", '2.0e-12')
+        self.assertEqual(f"{diffs['LinLoopPID']:.1e}", '3.4e-09')
+        self.assertEqual(f"{diffs['LinLoopPID']:.4e}", f"{max(float(r['abs_diff']) for r in POLES if r['model'] == 'LinLoopPID'):.4e}")      # 手元と同じ（A が全部の桁で同じ）
+
+    def test_the_run_and_the_job_are_in_the_ledger_as_all_success(self):
+        d = ROOT / 'data/ci-run-numbers-2026-12'
+        runs = {r['run']: r for r in csv.DictReader((d / 'ci_runs.csv').open(newline='', encoding='utf-8'))}
+        jobs = [r for r in csv.DictReader((d / 'ci_jobs.csv').open(newline='', encoding='utf-8'))]
+        self.assertEqual((runs[CI_RUN]['conclusion'], runs[CI_RUN]['jobs'], runs[CI_RUN]['jobs_not_success'], runs[CI_RUN]['branch'], runs[CI_RUN]['sha']), ('success', '15', '', 'main', '0c38c2c'))
+        mine = [j for j in jobs if j['run'] == CI_RUN]
+        self.assertEqual(len(mine), 15)
+        self.assertEqual({j['conclusion'] for j in mine}, {'success'})
+        self.assertEqual([j['job'] for j in mine], sorted(j['job'] for j in mine))
+        om = next(j for j in mine if j['job'] == 'openmodelica')
+        self.assertEqual(om['job_id'], '162530776835')
+        order = [int(r) for r in runs]
+        self.assertEqual(order, sorted(order))
+
+    def test_the_provenance_has_a_section_with_the_run_and_what_it_shows(self):
+        text = (ROOT / 'data/language-ci-1272/provenance.md').read_text(encoding='utf-8')
+        self.assertIn('## run 52532929014', text)
+        sec = text.split('## run 52532929014')[1]
+        for s in ('0c38c2c', '15 ジョブすべて success', 'diag_run52532929014.csv', '162530776835', 'OpenModelica 1.27.2', '107 行', '84 行', '23 行'):
+            self.assertIn(s, sec)
+        self.assertNotRegex(sec, r'/home/|/runner|runner@|@users|/tmp/')
+
+
 class Notebook(unittest.TestCase):
     def test_the_notebook_exists_and_calls_the_strict_checks_once(self):
         text = NOTEBOOK.read_text(encoding='utf-8')
@@ -911,6 +1107,8 @@ class Notebook(unittest.TestCase):
         for p in ('l1-6-linearize.md', 'l2-10-poles-tf.md', 'exercises/analysis.md'):
             self.assertIn(f'book/deep-dive/language/{p}', text)
         self.assertIn('omc は 10 回', text)
+        self.assertNotIn('それまでは未実行', text)                       # S283: 1.27.2 は run 52532929014 で動いた
+        self.assertIn('52532929014', text)
 
 
 if __name__ == '__main__':
