@@ -1,0 +1,39 @@
+chapter: 20-fmi
+cards:
+  - id: MO20-Z-001
+    text: "FMU は 1 つの [[ZIP]] で、ルートに必須の `modelDescription.xml` を置き、`binaries/` に共有ライブラリを置く。"
+  - id: MO20-Z-002
+    text: "Model Exchange では、積分を [[使う側]] のソルバが行う。Co-Simulation では FMU が自分のソルバを持つ。"
+  - id: MO20-Z-003
+    text: "`modelDescription.xml` の変数で、`causality` は役割を、`[[variability]]` は値が変わる時点を表す。"
+  - id: MO20-Z-004
+    text: "FMU の入力に値を設定しないと、FMU は xml に書かれた `[[start]]` の値を使う。"
+  - id: MO20-Z-005
+    text: "FMI 3.0 では、FMI 2.0 の `guid` に代わって `[[instantiationToken]]` をインスタンス化に渡す。"
+  - id: MO20-S-001
+    question: "Co-Simulation の FMU の内部で起きたイベントは、使う側から[[]]。"
+    choices:
+      - "そのまま見える"
+      - "使う側のソルバが検出して処理する"
+      - "見えない"
+      - "`fmi2DoStep` の戻り値で毎回通知される"
+    answer: 3
+    explanation: "Co-Simulation では FMU が内部でイベントを処理し、使う側は通信刻みごとの入出力だけを見る。ME ではイベントの処理を使う側が進める。"
+  - id: MO20-S-002
+    question: "FMU が `canGetAndSetFMUstate` を宣言していないと、使う側は[[]]ができない。"
+    choices:
+      - "通信刻みのやり直し（状態の保存と復元）"
+      - "入力の設定（`fmi2SetReal` による値の書き込み）"
+      - "出力の取得（`fmi2GetReal` による値の読み出し）"
+      - "FMU の読み込み（ZIP の展開と共有ライブラリのロード）"
+    answer: 1
+    explanation: "状態を保存・復元できないので、25 章の「刻みのやり直し」が使えない。"
+  - id: MO20-S-003
+    question: "出力変数の `dependencies=\"\"`（空のリスト）は、その出力が[[]]ことを表す。"
+    choices:
+      - "常に 0 である"
+      - "入力の値をそのまま返す"
+      - "状態を持たない"
+      - "どの既知の変数にも依存しない"
+    answer: 4
+    explanation: "仕様は空のリストを「どの既知の変数にも依存しない」と定める。熱 FMU の出力 `T` は状態なので、同じ通信点の入力に直接依存せず、代数ループが起きない形になる。"

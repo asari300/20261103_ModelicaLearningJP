@@ -1,0 +1,57 @@
+{
+ "MO04-Z-001": {
+  "heading": "原理: 因果と非因果、potential と flow",
+  "quotes": [
+   "potential 変数（`flow`・`stream` の無い変数）: つなぐと等しくなります。",
+   "`flow` 変数: つなぐと和が 0 です。"
+  ]
+ },
+ "MO04-Z-002": {
+  "heading": "式の導出と単位の確認: connect が足す式",
+  "quotes": [
+   "大きさ k の集合は次の k 本の式を足します [190]。",
+   "potential 変数は a1 = a2 = … = ak の等号 k-1 本です。",
+   "`flow` 変数は z1 + z2 + … + zk = 0 の 1 本です。"
+  ]
+ },
+ "MO04-Z-003": {
+  "heading": "原理: 因果と非因果、potential と flow",
+  "quotes": [
+   "部品に流れ込む向きを正とします。"
+  ]
+ },
+ "MO04-Z-004": {
+  "heading": "stream と因果のブロック",
+  "quotes": [
+   "流れが逆向きになると、運ばれる比エンタルピーの上流側が入れ替わります。",
+   "この量を `stream` 変数（`FluidPort` の `h_outflow`）で表します [191]。"
+  ]
+ },
+ "MO04-S-001": {
+  "heading": "原理: 因果と非因果、potential と flow",
+  "quotes": [
+   "`FluidPort`（流体） | `p`（圧力、Pa） | `m_flow`（質量流量、kg/s）",
+   "`flow` 変数: つなぐと和が 0 です。"
+  ]
+ },
+ "MO04-S-002": {
+  "heading": "原理: 因果と非因果、potential と flow",
+  "quotes": [
+   "式を関係として書き、どの変数を解くかを道具に任せる書き方が非因果（acausal）モデリングです [51]。",
+   "向きを先に決めるブロック線図（因果）は [06](06-design.md) です。"
+  ]
+ },
+ "MO04-S-003": {
+  "heading": "構成図",
+  "quotes": [
+   "`connect` は 4 本ですが、`source.n` が 2 本に出るので、集合は 3 つにまとまります。"
+  ]
+ },
+ "MO04-S-004": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "数は合うのに解けない。原因: `ground` のような基準が無く、電位が決まらない。",
+   "`RCComponents` から外すと 21 変数と 21 本で合うが simulate は失敗（omc）。"
+  ]
+ }
+}

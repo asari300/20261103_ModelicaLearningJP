@@ -1,6 +1,6 @@
 {
-  "git_base": "cb724e99afe9af0c00562613480af7ad46301a8b",
-  "created_utc": "2026-12-29T09:51:31.940682+00:00",
+  "git_base": "98c99e85f442decce4ace816ca6c35bad3ab81ec",
+  "created_utc": "2026-12-29T10:00:30.924254+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -259,8 +259,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "size": 14641,
-      "sha256": "bd2e6308ac9a1f7841f5b5211991f35746a3593e205d76f4d29dba7ecc99a655"
+      "size": 14951,
+      "sha256": "ffb546292c61359532b7a11639889b7dec39c379ac1da2b21304cf9ed7b99ad5"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -269,8 +269,8 @@
     },
     {
       "path": "FILES.md",
-      "size": 14019,
-      "sha256": "544362acc979b3b5d1d1c758a90f046afa93754271fdc40bb7944ce23499eeb8"
+      "size": 14220,
+      "sha256": "b37e179b0181bffd5b528ad7d2d7395960aa1740f2e08f7dfd00b5a86233642c"
     },
     {
       "path": "HANDOFF.md",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 43641,
-      "sha256": "1a386e31545a83a58d42b5ef7c7ef286996e0b4132bd6b841ed8d5b87f440f5f"
+      "size": 43902,
+      "sha256": "265503a24c50e4f0e94e7a4fc9fa8d6bba58b295085ebd1380c78083c0962521"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -2206,6 +2206,226 @@
       "path": "book/start/browser.md",
       "size": 11334,
       "sha256": "89b5aeedf574a78ebfda18ea7403ec74697bf6eb8487d3954f2e0497366a9bf7"
+    },
+    {
+      "path": "cards/03-language.yaml",
+      "size": 2564,
+      "sha256": "a493ef7de7b8b7fa7f74924c0f27d97f7b00bb5cee7681eab0147982c741efe9"
+    },
+    {
+      "path": "cards/04-acausal.yaml",
+      "size": 2573,
+      "sha256": "124ba6f6b4f916eacbc496a7af348a88779bee6943097e8a1e932cc99054a951"
+    },
+    {
+      "path": "cards/05-numerics.yaml",
+      "size": 2747,
+      "sha256": "284b46ed73f7d0666bcad8a0072b502866fae7f8ccad379d60ed55097249d619"
+    },
+    {
+      "path": "cards/06-design.yaml",
+      "size": 2466,
+      "sha256": "6b830f442a8a9d564cd3e980503457f2a39e7a54331f3905c6f302b7f0674364"
+    },
+    {
+      "path": "cards/07-msl.yaml",
+      "size": 2061,
+      "sha256": "ae9775ff8481eacdf9d4b4cc80947571e347e711c9f86d086f1868b570947e36"
+    },
+    {
+      "path": "cards/08-basic-models.yaml",
+      "size": 2820,
+      "sha256": "22aabc978783fa3f01341e5e77997266551f6099e278bae482743556ddceaee9"
+    },
+    {
+      "path": "cards/09-fluid-media.yaml",
+      "size": 1930,
+      "sha256": "c909dd56ae3c0dc72df8ee499afe344b496e4928484771d6947951c670be35c7"
+    },
+    {
+      "path": "cards/10-building-thermal.yaml",
+      "size": 2454,
+      "sha256": "4143a10383ae0cf8df533a3f846720dbfce39d60a73db12c113430b58f625919"
+    },
+    {
+      "path": "cards/11-buildings.yaml",
+      "size": 2449,
+      "sha256": "4a8695a9364d56f6e6a7c8dd8468ab681fefc35bb2661ca49e3be460d603e705"
+    },
+    {
+      "path": "cards/12-ibpsa.yaml",
+      "size": 2292,
+      "sha256": "99f5fb41a692efb2c1baa467de2d292dafcfa442f555cf2efec2857fc1a7d4bd"
+    },
+    {
+      "path": "cards/20-fmi.yaml",
+      "size": 2445,
+      "sha256": "4e8f2bb3f32c18c1beff61fd10ae0449dd144565adbc7aeb7ba35cd766db8b98"
+    },
+    {
+      "path": "cards/21-fmu-export.yaml",
+      "size": 2421,
+      "sha256": "87d437ec09438d91011501efdeba257263cf29e3d751af2aa640ab9f53841a46"
+    },
+    {
+      "path": "cards/22-python-fmu.yaml",
+      "size": 2834,
+      "sha256": "6798c12d7fd2b77452872f00b1c7bf3e4fd6f1a4040d94ca3b095d7e8b51664a"
+    },
+    {
+      "path": "cards/24-ssp.yaml",
+      "size": 2355,
+      "sha256": "c6867f850d7bbeb7d79b0b13dd32184e32c9f324dd5acd78dde5bd712ca8f403"
+    },
+    {
+      "path": "cards/25-cosimulation.yaml",
+      "size": 2905,
+      "sha256": "a5e485c01f1414c5d858994c9f97dc442aee873544ef22dac31add859ac4e46c"
+    },
+    {
+      "path": "cards/26-openfoam.yaml",
+      "size": 2345,
+      "sha256": "87677f5de6b3cc07852e6fa72fb46f044c049a56c7397972c8be7b275dde40c6"
+    },
+    {
+      "path": "cards/28-controls.yaml",
+      "size": 3177,
+      "sha256": "e1ef97994baca7b04e5a0a42c031cc2ea9379faf6c1f7f3060dcac3cb6fcb0ce"
+    },
+    {
+      "path": "cards/29-modbus.yaml",
+      "size": 2293,
+      "sha256": "d121281ff1e0da819eb30acb5061fcdbdeda3cd649216a406982306cc508655c"
+    },
+    {
+      "path": "cards/30-bacnet.yaml",
+      "size": 2448,
+      "sha256": "306ae2f5ae9c3433935cc75eef753f2b961cb1fdd5b8fc8d74796805ac855bf1"
+    },
+    {
+      "path": "cards/31-knx.yaml",
+      "size": 1750,
+      "sha256": "791a38c785cdc6d06aadb2e46a18f5432dace93c1b45f88e8f78b6beab3edc76"
+    },
+    {
+      "path": "cards/32-integration.yaml",
+      "size": 2093,
+      "sha256": "63fb5bf5823b45ead29c628ddbaa4ae2ef1cc78a0426892b9cae975e203043ab"
+    },
+    {
+      "path": "cards/33-validation.yaml",
+      "size": 3020,
+      "sha256": "d2677900961953bfa198b685c3521fd2ccb7448ac13cadda94f83dbf419688dc"
+    },
+    {
+      "path": "cards/evidence/03-language.json",
+      "size": 1574,
+      "sha256": "bf7d4e3b5f04f5d5ac46cbbc26c3ffb968f92397749d2adb3857cb004d8b9c7e"
+    },
+    {
+      "path": "cards/evidence/04-acausal.json",
+      "size": 2084,
+      "sha256": "9dea2ed8bf846bee71507d7e0d734654e70dbaf373a37056d617bf05f335e387"
+    },
+    {
+      "path": "cards/evidence/05-numerics.json",
+      "size": 1892,
+      "sha256": "29ea9d178e74e04ed0adc1eedf459fad231398819523863fc0b98dde9482abb0"
+    },
+    {
+      "path": "cards/evidence/06-design.json",
+      "size": 1897,
+      "sha256": "34771fec50d9e7ac13c44ac5aaa829252ee130f9e8807e69a42015a36954331f"
+    },
+    {
+      "path": "cards/evidence/07-msl.json",
+      "size": 1090,
+      "sha256": "4f5a72c563f2b154add2241c52076d5ce68cc92c84ba00ceb0726e01c632c6da"
+    },
+    {
+      "path": "cards/evidence/08-basic-models.json",
+      "size": 1630,
+      "sha256": "dcdd15816c5ee746296f1ff433dd14957ad8cc37d855a9320da18899077dd351"
+    },
+    {
+      "path": "cards/evidence/09-fluid-media.json",
+      "size": 1489,
+      "sha256": "ab651f4498a95e9729f1346a245a9d9d035b8d946bba1167e2123d84214fd495"
+    },
+    {
+      "path": "cards/evidence/10-building-thermal.json",
+      "size": 1714,
+      "sha256": "fff702a5ace4fa49a0965bc1a1743a0fe7cd7d928f9fe64b0ebdb8f4831e2d7a"
+    },
+    {
+      "path": "cards/evidence/11-buildings.json",
+      "size": 1452,
+      "sha256": "3651dc9b2bc51b5a951629c6741cdf46b5bcdb417b9d80e898053fb47a0ab17a"
+    },
+    {
+      "path": "cards/evidence/12-ibpsa.json",
+      "size": 1306,
+      "sha256": "2ed9315fdf61e223a2682f8dbff4fc4a1ab0611497dacbfe53840b5ef4c3221d"
+    },
+    {
+      "path": "cards/evidence/20-fmi.json",
+      "size": 1799,
+      "sha256": "3378ba33289fa046779f80252a189839cc048ec80738cc727840ff5fea217b60"
+    },
+    {
+      "path": "cards/evidence/21-fmu-export.json",
+      "size": 1682,
+      "sha256": "b26d741b3a51b897657fae75f1b221074ff4e3a3ac6abade4b46f6958b49e665"
+    },
+    {
+      "path": "cards/evidence/22-python-fmu.json",
+      "size": 2058,
+      "sha256": "8d4c660df6f6d93012854556bad752e4129d1d9253541987a98b0cec64e528ee"
+    },
+    {
+      "path": "cards/evidence/24-ssp.json",
+      "size": 1345,
+      "sha256": "eede5196c708a6ca702f2d544bb8043fdb8a94560ef652948c8ae9190e936f62"
+    },
+    {
+      "path": "cards/evidence/25-cosimulation.json",
+      "size": 1876,
+      "sha256": "04f95f97c41932f7498740595217888481d97bae19139e5aac3d4c1efdf90b1b"
+    },
+    {
+      "path": "cards/evidence/26-openfoam.json",
+      "size": 1096,
+      "sha256": "681160eb919c5faf0647278735c420b76d0d6c4800d8b496c5246899f16871f3"
+    },
+    {
+      "path": "cards/evidence/28-controls.json",
+      "size": 1734,
+      "sha256": "6505de1ea9297ced2541c8f2db1196aedf5d623cae1202948abe8ff79e114957"
+    },
+    {
+      "path": "cards/evidence/29-modbus.json",
+      "size": 1494,
+      "sha256": "d323716f0947cf080a696803ab0bddeda11d0a59d86decaefa4b830aec00650d"
+    },
+    {
+      "path": "cards/evidence/30-bacnet.json",
+      "size": 1702,
+      "sha256": "1ffe8d2818270d199ffeda446a9972328bf86dcde0037d8f23fa21d55eb19532"
+    },
+    {
+      "path": "cards/evidence/31-knx.json",
+      "size": 1331,
+      "sha256": "344fc62589aa400c66b8662ea5496c49d8bd49f551b60c098f45c490c8091e23"
+    },
+    {
+      "path": "cards/evidence/32-integration.json",
+      "size": 1218,
+      "sha256": "cb0680d79001ffd3d9d220799fb105467a0fed0a229df3ca2ddbfa69cc161f82"
+    },
+    {
+      "path": "cards/evidence/33-validation.json",
+      "size": 1424,
+      "sha256": "99fcb97fbad5fff996ee504bf3b776ec9a1cbf4946a3cce9e1f0d78c0e94af49"
     },
     {
       "path": "catalog/compatibility.md",
@@ -9449,8 +9669,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 212003,
-      "sha256": "f215ca47cd5f97117f99c266e751a3c22d416ad96a5183f14e151573c2e8aa7e"
+      "size": 212451,
+      "sha256": "e47be011ff1d89d01701d07fbdbe6870bf4cfe8e9fe0ba2b829eed18a370c62c"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -9704,8 +9924,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 210951,
-      "sha256": "5bf163d9cbe2ea6e4bd47ed2bb25d2c89b1df28d52033bfb39e3c69ab0b77ee5"
+      "size": 211602,
+      "sha256": "638b885a00528741e9816d05e120fbc7080f6c6dcdf2664e5f21c9ef23257167"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -12313,6 +12533,16 @@
       "sha256": "898fb7c206543b7dd5582d5cbfb61b140a8275b0e0b11986ceb1741d1329e9bc"
     },
     {
+      "path": "doc/sessions/S268-review-cards/slides.html",
+      "size": 3736,
+      "sha256": "1db7b87596b01604f3af04c0a815e73f357bc6f8623ad412a05179916f3327c0"
+    },
+    {
+      "path": "doc/sessions/S268-review-cards/\u89e3\u8aac\u66f8.md",
+      "size": 4856,
+      "sha256": "3174c4c05b7388c4d3f67ebc197a231456a0650aa40ff1a5412921abd54f6d50"
+    },
+    {
       "path": "doc/sessions/S269-language-functions-1272-ext/slides.html",
       "size": 2889,
       "sha256": "7264637c6c9d727f2c59a115b7bab61ce95720c4725a2e44a84e705e01f670db"
@@ -14441,6 +14671,11 @@
       "path": "log/work/2026-12-29-s267-language-names-audit.md",
       "size": 9724,
       "sha256": "0002eff4f572a6cac78ff73c0ee238c87ceaf5179f4ee61bfc89c4737cb4cbe5"
+    },
+    {
+      "path": "log/work/2026-12-29-s268-review-cards.md",
+      "size": 6494,
+      "sha256": "0a416f69c04a9b5dcfc6778bbd16ec1f97af8b09c48254b1d49b6306f26fe457"
     },
     {
       "path": "log/work/2026-12-29-s269-language-functions-1272-ext.md",
@@ -17908,6 +18143,11 @@
       "sha256": "e7c4e146def047849a3be44d722564076beae27dffeb14c3688c86a2fd2745f4"
     },
     {
+      "path": "tests/test_cards.py",
+      "size": 25724,
+      "sha256": "2baeab037317f0f8e08569cfb73c46797e84e48b5670f02adca2213bab2caab8"
+    },
+    {
       "path": "tests/test_catalog.py",
       "size": 1955,
       "sha256": "f047be1209a6b76520a510a5418a09cbe3212355fac6d05fbb899d36002c0c2b"
@@ -18724,8 +18964,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5840,
-      "sha256": "12a1f85b4d88c59addf93dab6ee900a1622c30cce75d0830d3acb2406b47fb69"
+      "size": 5861,
+      "sha256": "848516624a0f7c3e666b55f521368668ca808953993c39c97bb470d3ddda7f18"
     }
   ]
 }

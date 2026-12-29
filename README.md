@@ -30,6 +30,7 @@ GitHubのファイル画面でMarkdownとコードを直接閲覧できる。HTM
 | --- | --- |
 | `book/` | 教材の本文。`chapters/`（36章）、`exercises/`（演習と解答）、`glossary.md`、`references.md`。章の外に、`deep-dive/{solvers,optimization}/`（掘り下げ資料。35 ページと 40 ページ、型は `deep-dive/README.md`、S123・S127）と、3 つ目の `deep-dive/hvac/`（熱流体・設備の物理。39 ページ、S215〜S243）、計画中の 4 つ目の `deep-dive/language/`（Modelica 言語と道具。計画 28 ページ、S248）、`start/browser.md`（インストール無しで RC を動かす入口、S126）、`appendix/notebooks/`（付録 A: OMNotebook・Jupyter（Julia）・marimo、4 ページ、S162） |
 | `site/` | `book/` の Markdown を直接読む Astro の静的サイト（S120）。正本は `book/` で、章の文章は写さない。`site/dist` は生成物 |
+| `cards/` | 章ごとの復習カード（`cards/<章>.yaml`。穴埋めと 4 択）。根拠は `cards/evidence/<章>.json` に見出しと原文の抜き書きで持ち、章が直ると `tests/test_cards.py` が落ちて見直しに気づける（S268） |
 | `slides/` | `scripts/build_slides.py` が `book/chapters/` から生成する章別HTML（489枚）と共通CSS/JS/Mermaid。手で直さない |
 | `src/<言語>/` | コード。`Python/{examples,controls,openfoam,ssp,precice}`、`Rust/{fmi-feedthrough,esp32-modbus}`、`C/{thermal-fmu,thermal-fmu-nif}`、`Modelica/`、`OpenFOAM/{solid-slab,fixtures}`、`{Julia,Zig,Go,Elixir,Gleam}/`（RCオイラーの例と、5言語から熱FMUを呼ぶ例。Elixir・Gleam は C の NIF 経由）、`Jupyter/`（Julia の `.ipynb` 2 本）、`OMNotebook/`（`.onb` 1 本）、`marimo/`（章のノート 36 本と掘り下げ資料のノート 47 本、合わせて 83 本） |
 | `catalog/` `data/` `tests/` | ライブラリカタログ、合成データ（CSV/SVG）、試験（`tests/validation_groups.json` で群に分類） |

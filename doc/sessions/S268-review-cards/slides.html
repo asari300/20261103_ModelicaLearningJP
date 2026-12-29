@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S268 章ごとの復習カードを置く — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S268 復習カード">
+
+<section class="slide" id="S01">
+  <span class="tag">S268 · 2026-12-29 · 本編</span>
+  <h1>章ごとの復習カードを置く</h1>
+  <p class="lead">22 章の復習カードを今の章と照合して <code>cards/</code> に置き、章が直ると落ちる試験で守る</p>
+  <div class="big">カードの根拠は<b>見出しと原文</b>で持つ</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやること</h1>
+  <ul>
+    <li>771 コミット古い章から作ったカードを、今の章と 1 枚ずつ照合する</li>
+    <li>照合できないカードは、章に合わせて直すか捨てる</li>
+    <li>章が直ったことに、試験で気づけるようにする</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>置き場</td><td><code>cards/&lt;章&gt;.yaml</code>（22 章）</td><td>章のファイル名と 1 対 1 にする</td></tr>
+    <tr><td>根拠</td><td><code>cards/evidence/&lt;章&gt;.json</code> に見出しと原文の抜き書き</td><td>章が直ると、見出しや抜き書きが合わなくなって試験が落ちる</td></tr>
+    <tr><td>読み手</td><td>試験の中に固定の書式だけを読む小さい読み手</td><td>core に YAML の読み手が無く、依存を足さない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>カードから章までの線</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="カードの根拠が見出しと抜き書きを通って今の章の本文につながり、試験が両方を見る">
+    <rect class="svg-box" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">カード</text>
+    <line class="svg-line" x1="220" y1="95" x2="290" y2="95"/>
+    <rect class="svg-box-accent" x="290" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">見出し + 抜き書き</text>
+    <line class="svg-line" x1="510" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">今の章の節</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_cards</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">22</span><span class="l">対象の章</span></div>
+    <div class="kpi"><span class="n">150</span><span class="l">照合した枚数（直した 67、捨てた 0。点検後にさらに 21）</span></div>
+    <div class="kpi"><span class="n">22</span><span class="l">tests.test_cards の件数（OK）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>章を直したら <code>tests/test_cards.py</code> が落ちる。見出しか抜き書きを直すか、カードを見直す</li>
+    <li>カードをサイトに出すかは、別の判断</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

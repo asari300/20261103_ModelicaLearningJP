@@ -1,0 +1,44 @@
+chapter: 21-fmu-export
+cards:
+  - id: MO21-Z-001
+    text: "OpenModelica では、関数 `[[buildModelFMU]]` で Modelica のモデルを FMU に書き出す。"
+  - id: MO21-Z-002
+    text: "OpenModelica が書き出した ThermalPlant の FMU の xml では、`Q`・`TEnv` の役割は [[input]]、`T` は output、`C`・`G`・`T0` は parameter である。"
+  - id: MO21-Z-003
+    text: "通信刻みごとに Euler を 1 回行う Co-Simulation の FMU の誤差は、通信刻みに [[比例]] する。"
+  - id: MO21-S-001
+    question: "通信刻み 10 s の Co-Simulation の FMU の結果が解析解から約 0.96 K ずれた。まず疑うのは[[]]である。"
+    choices:
+      - "FMU 内部の積分法と通信刻み"
+      - "FMU の変数に単位が無いこと"
+      - "`binaries/` の OS の名前"
+      - "xml の `modelIdentifier` の綴り"
+    answer: 1
+    explanation: "刻みを細かくして差が刻みに比例して減れば、FMU の故障でなく積分誤差。"
+  - id: MO21-S-002
+    question: "通信刻みごとに陽 Euler を 1 回行う FMU で、通信刻みを 10 s から 1 s に細かくすると、解析解との最大差は約[[]]になる。"
+    choices:
+      - "10 分の 1"
+      - "100 分の 1"
+      - "約 3 分の 1"
+      - "ほぼ変わらない"
+    answer: 1
+    explanation: "1 次の方法なので、刻みを 10 分の 1 にすると誤差も約 10 分の 1 になる。章の数値では 10.4 分の 1 だった。"
+  - id: MO21-S-003
+    question: "FMU の積分法を、陽 Euler から CVODE（`--fmiFlags=s:cvode`）に替えると、通信刻み 10 s での解析解との最大差は[[]]。"
+    choices:
+      - "ほぼ変わらない"
+      - "大きく小さくなる"
+      - "大きく増える"
+      - "0 になる"
+    answer: 2
+    explanation: "CVODE にすると刻み 10 s の最大差は 5.79e-4 K だった。この大きさは書き出し時の許容誤差 1e-6 で決まり、`relative_tolerance` では変わらなかった。"
+  - id: MO21-S-004
+    question: "OpenModelica が FMU に書き出すときの既定の積分法は、版によって[[]]。"
+    choices:
+      - "変わらない"
+      - "常に CVODE である"
+      - "常に陽 Euler である"
+      - "変わることがある"
+    answer: 4
+    explanation: "手引きは v1.26.0 と 1.27 系で Forward Euler、開発版で CVODE を既定と書く。"
