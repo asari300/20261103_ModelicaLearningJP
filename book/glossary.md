@@ -551,3 +551,6 @@
 - **`Medium` の中身（`PartialMedium`）**：媒体のパッケージが持つ定数（`nX`・`singleState`・`ThermoStates`）、`ThermodynamicState`、`BaseProperties`、29 の基本の関数。使う側は `replaceable package Medium` を決め、`redeclare` で媒体を入れる。入れ忘れても `checkModel` は通り、実行のビルドで止まる（language L2-6）。
 - **`singleState`**：真の媒体（物性一定の水・`Glycol47`）は、圧力を上げても `d`・`h`・`cp` が動かない。偽の媒体（理想気体・IF97）は圧力で `d` が動き、IF97 は `h` と `cp` も動く（language L2-6）。
 - **`BaseProperties` を使う書き方**：`Medium.BaseProperties` の `p`・`h`・`Xi` に使う側が式を 2 + `nXi` 本足す書き方。状態と関数だけで書く形より、式と変数が 7 つ多い（物性一定の水の加熱で 36 と 29。language L2-6）。
+- **`simulate` の 7 つの時間**：`timeFrontend`・`timeBackend`・`timeSimCode`・`timeTemplates`・`timeCompile`・`timeSimulation`・`timeTotal`（秒）。手元の壁（層 10〜800）では、C のコンパイルが全体の 75〜95% を占めた（language L2-13。1.27.2 では未実行）。
+- **時間の開き**：同じ実行を繰り返した値の（最大 − 最小）÷ 中央値。差がこれより小さければ違いと言わない。記録の全体の時間は 3〜19%、小さな段は 28〜59%（language L2-13）。
+- **負荷あり**：測る直前の idle・load average・空きメモリ・ほかの omc や core の有無が、決めた条件を満たさないまま測った記録の印（language L2-13）。
