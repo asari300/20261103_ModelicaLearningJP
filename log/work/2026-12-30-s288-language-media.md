@@ -43,11 +43,13 @@
 - ノート（他の worktree の `.venv-marimo` を読むだけで使った）: `marimo check` 問題 0、`dd_language_names.py`・`dd_language_data.py` をスクリプトとして実行 OK（omc のセルは動かさない）、`tests.marimo_strict` 8 件 OK。
 - ブラウザの検査（`--skip-label omc`）: 1 回目は不具合 4（媒体を `AirIdeal` にすると、記録に無い `h` の `None` を書式にかけて落ちた）。表を「—」で書くよう直し、試験を足してから 2 回目は部品 7、変化を確かめた 6、押さなかった 1（omc のボタン）、不具合 0。
 - サイトの検査（`npm run build`・`test_site_build`）は回していない（未実行）。
-- `validate_all.py`（core）: 【親が記入】の前に、手元で回した結果は下の行。
+- `validate_all.py`（core。実行した）: main の S286 を取り込んだ木で PASS=3915 FAIL=0 SKIP=0 EXPECTED_FAIL=0、main の f04c7bd2（S287）を取り込んだあとの木で PASS=3956 FAIL=0 SKIP=0 EXPECTED_FAIL=0（約 40 分）。FMI・SSP・protocols・lang・site・browser の群は回していない。
+- S287 の取り込み後: `refresh_regress.py` を回して `data/language-regress/` を作り直し、`regress.py` の `TOL_KINDS` に `MD_FILE_TOL`（相対）を足した。L3-6 の数字は、omc の呼び出し 261 から 265（names は 36 から 40）、記録の層の照合 866 から 942（names は 114 から 190）、`compare(` 155 から 156、`at_most(` 108 から 116、`Check(` 70 から 73、`tolerance_of` 31 から 33、固定の定数 17 から 18（相対 2 から 3）、写し 14 ファイル 1870 行から 15 ファイル 1948 行、言語の run 17 から 18 に直した（`tests/test_language_regress.py`・S287 の解説書・スライド・索引の行も同じ数に揃えた）。`test_language_regress`・`test_language_analysis` 144 件 OK。字数は 3900 以下。
+- 取り込み後の試験（実行した）: 319 件 OK（`test_deep_dive_shape`・`test_entry_docs_counts`・`test_curriculum_gaps`・`test_language_names`・`test_ch07_msl_usage`・`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_language_media`・`test_language_ext`・`test_ci_run_numbers`・`test_language_regress`）、`test_references_status` 7 件 OK、`check_docs.py` 切れ 0 件（文書 1178 件・相対リンク 2472 件）、`validate_repository.py` 0 error。
 - 取得: 6 回（上限どおり）。`gh` は読み取りだけ（run 52575472434 の JSON とジョブのログ）。
 - ステージした差分の漏洩検査: コミットごとに `/home/` を確認（試験の文字列だけ）。
 - セッション記録の `--check`: 親が行う。
-- CI の run ID: 【親が記入】
+- CI の run ID: 【親が記入】（マージと push のあと。CI の openmodelica ジョブで、L2-6 の 4 つの STRICT の omc が初めて 1.27.2 で動く）
 
 ## 残したこと
 
