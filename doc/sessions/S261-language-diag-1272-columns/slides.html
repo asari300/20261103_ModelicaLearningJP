@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S261 diag の STRICT を 1.27.2 の csv の列に合わせる — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S261 diag の列">
+
+<section class="slide" id="S01">
+  <span class="tag">S261 · 2026-12-29 · 言語の資料</span>
+  <h1>CI の 1.27.2 の csv に無い列を、落とさずに読む</h1>
+  <p class="lead">S256 を入れた CI で、<code>dd_language_diag.py</code> の 60 件のうち 5 件が、結果に列が無くて合わなかった</p>
+  <div class="big">合った <b>55</b> 件、列が無かった <b>5</b> 件</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>どの列が無かったか</h1>
+  <table>
+    <tr><th>モデル</th><th>無かった列</th><th>1.27.2 の csv の列</th></tr>
+    <tr><td>SingFixed</td><td>TA・TB</td><td>time, QA, QB</td></tr>
+    <tr><td>ConnOk</td><td>wall.a.T・wall.b.T</td><td>time, wall.a.Q, left.p.Q, right.p.Q, wall.b.Q</td></tr>
+    <tr><td>ConnForgot</td><td>wall.b.T</td><td>time, right.p.Q, wall.a.Q, wall.b.Q, left.p.Q</td></tr>
+  </table>
+  <p>値がパラメータ 1 つにそのまま等しい変数は、束縛でも式でも <code>connect</code> 経由でも csv に出ない（観察。原因は未確認）</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定</span>
+  <h1>直し方</h1>
+  <ul>
+    <li>必須: 状態の <code>T</code>、計算を通った <code>QA</code>・<code>QB</code>・熱流</li>
+    <li>在れば見る: <code>TA</code>・<code>TB</code>・壁の両面の温度（<code>DIAG_OPTIONAL_COLUMNS</code>）</li>
+    <li>照合の総数は 60 のまま（無ければ通る記録の Check 1 件）</li>
+    <li>モデルは書き直さない。ページには、合った量と読めなかった量だけを書く</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_diag</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">60</span><span class="l">STRICT の照合（手元で不一致 0）</span></div>
+    <div class="kpi"><span class="n">5</span><span class="l">在れば見るにした列</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">足した試験</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI で <code>openmodelica</code> が通ることを確かめる（親）</li>
+    <li><code>BrokenAssert</code>・<code>ConnDoubleFix</code> の 1.27.2 の文面の扱い（判断待ち）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
