@@ -4,7 +4,7 @@ L1-2,record・enumeration・型の別名,パラメータの束を record にす�
 L1-3,離散事象の書き方,when・pre・edge・sample・reinit を 1 つのサーモスタットで書き分ける。事象の挙動そのものは solvers L1-7・L1-10 へ降りる,B05,03-language.md:74・solvers L1-7,omc,events,l1-3-discrete-events.md
 L1-4,annotation の読み方,experiment・Icon・Dialog・choices・uses が何を決めるか。式ではなくツールへの指示であることを omc の結果で確かめる,B03,03-language.md:53,omc・読むだけ,annot,l1-4-annotations.md
 L1-5,エラーと警告の読み方と最小例への縮小,壊したモデルを omc に掛けて診断を読む。最小例への縮小と段階的に足す手順（診断の文面は版で違う）,B06,03-language.md:151,診断,diag,l1-5-read-diagnostics.md
-L1-6,linearize と状態空間の入口,MSL の PID の例を omc の linearize で A・B・C・D にし、手計算の行列と照合する,B08,28-controls.md:1・03-language.md:55,omc・Python,analysis,l1-6-linearize.md
+L1-6,linearize と状態空間の入口,1 室・2 室と、式で書いた PID の閉ループ（MSL の PID は使わない）を omc の linearize で A・B・C・D にし、手計算の行列と照合する。非線形の室は線形化する点で A が変わる,B08,28-controls.md:1・03-language.md:55,omc・Python,analysis,l1-6-linearize.md
 L1-7,結果ファイルの読み方と作図,omc の結果（CSV と MATv4 の .mat）の形。標準ライブラリだけで .mat を読み、時系列を作図する,B10,03-language.md:125,omc・Python,data,l1-7-result-files.md
 L2-1,配列の規則と条件付き宣言,配列の大きさが決まる規則・スライス・パラメータ依存の大きさ。条件付き宣言と if 方程式の釣り合いと、壊れたときの診断,B01,L1-1,omc・診断,arrays,l2-1-array-rules.md
 L2-2,関数の規則,入力・出力・配列を返す関数・純粋な関数・derivative 注釈・record の生成関数。algorithm の代入の規則,B01,03-language.md:60・L1-2,omc・診断,arrays,l2-2-functions.md

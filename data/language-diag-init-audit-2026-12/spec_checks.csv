@@ -1,0 +1,14 @@
+source,section,quoted words,supports,verdict
+Modelica 3.6 8.6,Initialization,"For parameters, fixed defaults to true. For other variables, fixed defaults to false.",L2-9 fixed の既定（パラメータは true、状態・代数変数は false）,合う。状態と代数変数で既定は違わない
+Modelica 3.6 8.6,Initialization,"start-values of variables having fixed = false can be used as initial guesses",L2-9 fixed = false の start は初期推定,合う
+Modelica 3.6 8.6,Initialization,"For a continuous-time Real variable vc, the equation vc = startExpression is added",L2-9 代数変数に fixed = true を付けると v = start が足される,合う（状態に限らない）
+Modelica 3.6 8.6,Initialization,"A start-attribute that is not fixed may be treated as fixed with a diagnostic.",L2-9 omc が足りない条件を start で補う（Assuming fixed start value）,合う
+Modelica 3.6 8.6,Initialization,"A consistent start value or initial equation may be removed with a diagnostic.",L2-9 多いが矛盾しない形が通る,合う。ページに足した
+Modelica 3.6 8.6,Initialization,"If a parameter has a value for the start-attribute, does not have fixed = false, and neither has a binding equation ... a diagnostic message is recommended",L2-9 束縛の無いパラメータの start を使う警告,合う（omc は Parameter p has no value ... using available start value と言う）
+Modelica 3.6 8.6.1,Equations Needed for Initialization,"we will need to find the values of 2n+m variables",L2-9 状態 n 個の ODE の未知数 2n + m,合う
+Modelica 3.6 8.6.1,Equations Needed for Initialization,"Regarding DAEs, only that at most n additional equations are needed",L2-9 初期条件が n 個要る,ODE の話。DAE（高指数）では n 個以下。ページは ODE と書いている
+OpenModelica 1.27 simulationflags,-lv,"LOG_STDOUT (this stream is always active, can be disabled with -lv=-LOG_STDOUT)",L3-2 LOG_STDOUT は常に有効,合う。止められることをページに足した
+OpenModelica 1.27 simulationflags,-lv,"LOG_INIT_V (verbose information during initialization)",L3-2 実行の旗,ページに足した（LOG_INIT_V は全部の状態の値を出すが固定とみなした変数を挙げない）
+OpenModelica 1.27 simulationflags,-w,"Shows all warnings even if a related log-stream is inactive.",L3-2 -w,合う
+OpenModelica 1.27 omchelptext,-d,"initialization (default: off) Shows additional information from the initialization process.",L3-2 -d=initialization,合う
+OpenModelica 1.27 omchelptext,--tearingMethod,"omcTearing (Tearing method developed by TU Dresden: Frenkel, Schubert.)",L3-2 LOG_INIT の警告が勧める --tearingMethod=omcTearing,名前は合う。効果は手元で解の無い系だけ確かめた（同じ失敗）

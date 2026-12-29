@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S275 linearize と状態空間の入口（L1-6）・極と伝達関数（L2-10） — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S275 linearize">
+
+<section class="slide" id="S01">
+  <span class="tag">S275 · 2026-12-29 · 言語と道具</span>
+  <h1>L1-6 linearize と L2-10 極・伝達関数</h1>
+  <p class="lead">omc の linearize が書く A・B・C・D を、手で書いた行列と合わせ、極と伝達関数とステップ応答を標準ライブラリだけで求めた。</p>
+  <div class="big">手計算の行列との差は <b>3.1e-10</b> 以内。状態の並びは宣言の順でなく<b>名前の順</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-6 と L2-10 のページ、演習 6 問、モデル 7 本、記録、ノート <code>dd_language_analysis.py</code> を足した（書いたページは 17）</li>
+    <li>PID は式で書き、MSL の部品は使わない（行列の要素を手で確かめるため）</li>
+    <li>omc の呼び出しは 10 回。<code>linearize</code> と時間応答は 1 回の呼び出しにまとめた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>手計算の A と omc の A（手元の omc 1.28.0-dev.beta.2）</h1>
+  <table>
+    <tr><th>モデル</th><th>状態</th><th>式と変数</th><th>A の最大の差</th></tr>
+    <tr><td><code>LinRoom1</code></td><td>T</td><td>3 と 3</td><td>8.9e-13</td></tr>
+    <tr><td><code>LinRoom2</code></td><td>Tbedroom、Tliving</td><td>4 と 4</td><td>1.8e-12</td></tr>
+    <tr><td><code>LinLoopPID</code></td><td>T、xI、xf</td><td>7 と 7</td><td>3.1e-10</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>取り違えが起きる場所</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="宣言の順と omc の状態の順の違い">
+    <rect class="svg-box" x="30" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="66" text-anchor="middle">宣言: Tliving、Tbedroom</text>
+    <line class="svg-line" x1="250" y1="60" x2="300" y2="60"/>
+    <rect class="svg-box-accent" x="300" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="410" y="66" text-anchor="middle">omc: Tbedroom、Tliving</text>
+    <line class="svg-line" x1="520" y1="60" x2="570" y2="60"/>
+    <rect class="svg-box" x="570" y="30" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="66" text-anchor="middle">x[1] は寝室</text>
+    <line class="svg-line" x1="670" y1="90" x2="670" y2="150"/>
+    <rect class="svg-box" x="570" y="150" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="186" text-anchor="middle">行列を並べ替えて読む</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">極</span>
+  <h1>P を上げると左へ、積分を足すと次数が 1 上がる</h1>
+  <ul>
+    <li>P 制御の極は -2.5e-4（Kp 0.05）から -3.1e-3（Kp 1.0）まで実数で左へ動く</li>
+    <li>PI（Kp 0.2）は -3.5e-4 ± 6.910e-4 j。Kp を 0.5 以上にすると実数の 2 つに分かれ、遅い極は右へ戻る</li>
+    <li>PID は 3 次で、-0.013157 と -2.7149e-4 ± 6.1832e-4 j</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">1.27.2</span>
+  <h1>CI の 1.27.2 について</h1>
+  <ul>
+    <li>新しいモデルは 1.27.2 では未実行</li>
+    <li>必須は、式と変数の数、時間応答の誤差、放射の部屋の T だけ</li>
+    <li><code>linearize</code> の結果（行列・並び・ファイルの形）は <code>LANG-DIAG</code> に出すだけで、落とさない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Modelica/language-experiments/analysis/refresh_language_analysis.py
+.venv/bin/python -m unittest tests.test_language_analysis</code></pre>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>最初の CI のあと、<code>linearize</code> の行列の照合を必須に上げるか（既定: 上げない）</li>
+    <li>既定の線形化の相対誤差 9.2e-6 の方式は未確認（既定: 調べない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

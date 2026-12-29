@@ -12,21 +12,21 @@
 
 omc の診断は、3 つの出し方があります。
 
-- `getErrorString()`: スクリプトが、そこまでの呼び出しが積んだエラーと警告を文字列で返します [1227]。この教材の実行は読み込み・検査・翻訳と実行の 3 段で呼び、段の目印をつけて標準出力へ出します（記録 `diag.json` の `stages`）。
+- `getErrorString()`: スクリプトが、そこまでの呼び出しが積んだエラーと警告を文字列で返します [1227]。一度読むと空になります（手元の版で、同じ段を 2 回読んで確かめた）。この教材の実行は読み込み・検査・翻訳と実行の 3 段で呼び、段の目印をつけて標準出力へ出します（記録 `diag.json` の `stages`）。
 - `-d=`（コンパイルの旗）: `setCommandLineOptions("-d=initialization")` で、翻訳の診断を増やします [1227] [322]。出た文は翻訳をする `simulate` の段の `getErrorString` に入ります。
-- `-lv=`（実行の旗）: `simulate` の `simflags` に渡し、実行のログ（`LOG_` の行）を増やします [310]。出た文は `simulate` が返す `messages` に入ります。`LOG_STDOUT`・`LOG_ASSERT` は常に有効で、`-w` は、ログの流れが無効でも警告を全部出します [310]。
+- `-lv=`（実行の旗）: `simulate` の `simflags` に渡し、実行のログ（`LOG_` の行）を増やします [310]。出た文は `simulate` が返す `messages` に入ります。`LOG_STDOUT`・`LOG_ASSERT` は常に有効で（`-lv=-LOG_STDOUT` で止められます）、`-w` は、ログの流れが無効でも警告を全部出します [310]。
 
 旗は結果の値を変えません。`InitFew` に `-d=initialization` を付けても、`-lv=LOG_INIT` を付けても、`TA`・`TW` の最後の行は旗なしと同じです。
 
 ## 同じ失敗に旗を付ける
 
-| 失敗 | 旗なし | 増えるもの |
-| --- | --- | --- |
-| `InitFew`（足りない） | `The initial conditions are not fully specified.` | `-d=initialization` は `TW` を挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行だけで、変数名は無い |
-| `InitOver`（矛盾） | `over specified` と、実行の `LOG_INIT` の `inconsistent due to the following equation` | `-d=initialization` は `redundant` な式を挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行 |
-| `InitNonlin`（`Q=-1000`、解が無い） | 診断は空。実行の `Solving non-linear system 3 failed at time=0.` | `-lv=LOG_NLS` は反復 4418 回と `FAILED`。`-lv=LOG_INIT` は `no suitable start values` の警告 |
+| 失敗 | 旗なし | 増えるもの | CI の 1.27.2 |
+| --- | --- | --- | --- |
+| `InitFew`（足りない） | `The initial conditions are not fully specified.` | `-d=initialization` は `TW` を挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行だけで、変数名は無い。`-lv=LOG_INIT_V` は全部の状態の値（`TW(start=8) = 8`）を並べるが、固定とみなした変数は挙げない | `-d=initialization`・`LOG_INIT` は同じ。`LOG_INIT_V` は未実行 |
+| `InitOver`（矛盾） | `over specified` と、実行の `LOG_INIT` の `inconsistent due to the following equation` | `-d=initialization` は取り除いた式（`T = $START.T`）を `redundant` として挙げる。`-lv=LOG_INIT` は初期化の開始と終わりの行 | 旗は未実行 |
+| `InitNonlin`（`Q=-1000`、解が無い） | 診断は空。実行の `Solving non-linear system 3 failed at time=0.` | `-lv=LOG_NLS` は反復 4418 回と `FAILED`。`-lv=LOG_INIT` は `no suitable start values` の警告。`-d=initialization` と `--tearingMethod=omcTearing` は何も変えない（同じ失敗） | `LOG_NLS` は同じ（関数評価の回数だけ違う）。ほかは未実行 |
 
-「足りない」は実行のログに答えがありません。コンパイルの旗が名前を挙げます。「解けない」は実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は原因とは限りません。**
+「足りない」は実行のログに固定とみなした変数の名前がありません（`LOG_INIT_V` は全部の状態の値を並べるだけです）。コンパイルの旗が名前を挙げます。「解けない」は実行の旗です。`LOG_INIT` の警告は `T(start=300)` に start を与えるよう勧めますが、この系は実数の解が無く（[L2-9](l2-9-init-failures.md)）、start を変えても直りません。**旗の案内は原因とは限りません。**
 
 ## 版で変わる診断
 
@@ -44,8 +44,10 @@ omc の診断は、3 つの出し方があります。
 | `SingFixed` の `TA`・`TB` | 結果の csv に列がある | 列が無い |
 | `UnitBadOff`（単位の検査の旗なし） | 検査で `INCONSISTENT due to specified unit information` の警告。式は `Kp*(Tset - T)` | 同じ警告で、式は `Kp * (Tset - T)`。旗なしでも出る理由は【未確認】 |
 | `ConnDoubleFix` | `Found equation without time-dependent variables` | 同じ |
+| `Init*` の `dassl` の警告 | `LOG_STDOUT` の `Integration method dassl is deprecated ...` が出る | 旗を付けた 3 回の実行のメッセージに無い |
+| `InitNonlin`（`Q=-1000`）の `LOG_NLS` | 反復 4418 回・関数評価 6415 回 | 反復 4418 回・関数評価 6421 回 |
 
-上の 2 行は文面、`UnitBadOff` は同じ警告の中の式の書き方、`BrokenAssert` から `BrokenFinalRedeclare` までの 5 行は止め方と結果の中身（行数・統計・値）、`SingFixed` は結果の列です。**手元の版が止める形を、ほかの版が止めるとは限りません。** `FnHoldExt` は 1.27.2 が止めずに誤った値を出し、`BrokenFinalRedeclare` は仕様が禁じる置換を止めずに効かせました（`room.T` の最後は置換が効いた値 9.17915001 K）。結果が出たから成功、と読むのは危険です。
+上の 2 行は文面、`UnitBadOff` は同じ警告の中の式の書き方、`BrokenAssert` から `BrokenFinalRedeclare` までの 5 行は止め方と結果の中身（行数・統計・値）、`SingFixed` は結果の列、最後の 2 行は実行のログの中身です。**手元の版が止める形を、ほかの版が止めるとは限りません。** `FnHoldExt` は 1.27.2 が止めずに誤った値を出し、`BrokenFinalRedeclare` は仕様が禁じる置換を止めずに効かせました（`room.T` の最後は置換が効いた値 9.17915001 K）。結果が出たから成功、と読むのは危険です。
 
 ## 版ごとの文面を引く決まり
 
@@ -60,7 +62,7 @@ FMI の旗（`canGetAndSetFMUstate` など、FMU が宣言する能力）は別�
 
 ## 数値例（この教材で実行したもの）
 
-旗の実験は手元の omc（1.28.0-dev.beta.2）で `refresh_language_diag_init.py` が行いました。記録は [`data/language-diag/init_diag.json`](../../../data/language-diag/init_diag.json)（旗ごとの文面）と `init_cases.csv` です。**旗の文面は CI の 1.27.2 で未実行**です。版の表の 1.27.2 は `data/language-ci-1272/` の写しにある行と、CI のノートがログに出した `rows:` の行（[`values_run52487171643.csv`](../../../data/language-ci-1272/values_run52487171643.csv)）と、置換の値の行（[`values_run52490696887.csv`](../../../data/language-ci-1272/values_run52490696887.csv)）と、単位の警告の行（[`values_run52495073518.csv`](../../../data/language-ci-1272/values_run52495073518.csv)）です。
+旗の実験は手元の omc（1.28.0-dev.beta.2）で `refresh_language_diag_init.py` が行いました。記録は [`data/language-diag/init_diag.json`](../../../data/language-diag/init_diag.json)（旗ごとの文面）と `init_cases.csv` です。旗のうち `-d=initialization`・`-lv=LOG_INIT`（どちらも `InitFew`）と `-lv=LOG_NLS`（`InitNonlin`、`Q=-1000`）の 3 回は CI の 1.27.2 でも動き（[`diag_run52511427736.csv`](../../../data/language-ci-1272/diag_run52511427736.csv)）、表の「同じ」はこの写しとの照合です。ほかの旗は手元だけです。版の表の 1.27.2 は `data/language-ci-1272/` の写しにある行と、CI のノートがログに出した `rows:` の行（[`values_run52487171643.csv`](../../../data/language-ci-1272/values_run52487171643.csv)）と、置換の値の行（[`values_run52490696887.csv`](../../../data/language-ci-1272/values_run52490696887.csv)）と、単位の警告の行（[`values_run52495073518.csv`](../../../data/language-ci-1272/values_run52495073518.csv)）です。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
@@ -72,6 +74,7 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
 - 「旗を付けると結果が変わる」: 診断の量が変わるだけです。`InitFew` の最後の行は旗によらず同じでした。
 - 「実行のログが勧める start を直す」: 解が無い系では直りません。
 - 「手元で止まるなら、CI でも止まる」: `FnHoldExt` は 1.27.2 で止まりませんでした。
+- 「ログが勧める `--tearingMethod=omcTearing` で直る」: 解が無い系では同じ失敗でした。
 - 「文面を丸ごと照合する」: 文面は版で変わります。鍵の語と数を照合します。
 
 ## もっと深く
@@ -82,8 +85,8 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag_init.py
 
 ## 出典
 
-- 確認日: 2026-12-29。旗の文面は omc 1.28.0-dev.beta.2（手元）。1.27.2 は CI の run 52433045849・52441958705・52452157985・52464546783・52470382787・52475830341・52487171643・52490696887・52495073518 の `openmodelica` ジョブのログの写し。
-- [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv` の説明（`LOG_INIT`・`LOG_NLS`・`LOG_STATS` と、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と `-w` を読んだ）。
-- [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`-d` と、デバッグの旗 `initialization`（既定は無効、初期化の追加情報）を読んだ）。
+- 確認日: 2026-12-29。旗の文面は omc 1.28.0-dev.beta.2（手元）。1.27.2 は CI の run 52452157985・52464546783・52470382787・52475830341・52487171643・52490696887・52495073518・52511427736 の `openmodelica` ジョブのログの写し（旗の 3 回は最後の run）。
+- [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv` の説明（`LOG_INIT`・`LOG_NLS`・`LOG_STATS` と、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と、`LOG_INIT_V`、`-lv=-LOG_STDOUT` で止められること、`-w` を読んだ。本文を取得）。
+- [322] [OpenModelica 利用者の手引き 1.27: Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`-d` と、デバッグの旗 `initialization`（既定は無効、初期化の追加情報）を読んだ。`--tearingMethod` の選択肢（`omcTearing` を含む）も読んだ。本文を取得）。
 - [1227] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`getErrorString` と `setCommandLineOptions` の項を読んだ。本文を取得）。
-- 【未確認】`-d=` の旗の全体（`initialization` だけ読んだ）。`getErrorString` が呼び出しごとに診断を消すかどうか（手引きは「現在のエラーメッセージを返す」とだけ書く）。1.27.2 の旗の文面。`LOG_INIT` の警告が勧める `--tearingMethod=omcTearing` の効果。
+- 【未確認】`-d=` の旗の全体（`initialization` だけ読んだ）。`getErrorString` が読むと空になることの 1.27.2 での確認（手引きは「現在のエラーメッセージを返す」とだけ書く）。1.27.2 の `-lv=LOG_INIT_V` と、`-d=initialization` の `redundant` の文。`--tearingMethod=omcTearing` が、解の有る系で効くか。

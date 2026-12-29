@@ -116,7 +116,11 @@ ALLOW = {
     },
     'dd_solver_stiff_methods.py': {
         '1.41倍': 'sqrt(2)',  # 倍々の半分の刻み
-    },    # S257: names のノート（時定数が 2 倍、許容が Tolerance の 1000 倍、名前の探索の 12 個）
+    },    # S275: analysis のノート（omc の呼び出しは 10 回。数は tests/test_language_analysis.py が数える）
+    'dd_language_analysis.py': {
+        '10回': 'file:tests/test_language_analysis.py:self.assertEqual(len(calls), 10)',
+    },
+    # S257: names のノート（時定数が 2 倍、許容が Tolerance の 1000 倍、名前の探索の 12 個）
     'dd_language_names.py': {
         '2倍': '1/0.5',  # 時定数 C / (k G) は k = 0.5 で 1 / 0.5 倍
         '1000倍': '1e-7/1e-10',  # 許容 1e-7 と Tolerance 1e-10（_dd_language.TOL と同じ）
@@ -355,8 +359,8 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 84)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 48)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 85)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 49)
         self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 6)
 
     def test_every_notebook_names_a_page(self):

@@ -1,0 +1,71 @@
+{
+  "LinRoom1": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of LinRoom1 completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n2 of these are trivial equation(s).",
+    "diag": "",
+    "lin_time_message": [
+      "Linearization will be performed at point of time: 0.000000"
+    ],
+    "file_created_message": true
+  },
+  "LinRoom2": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of LinRoom2 completed successfully.\nThe model is globally balanced with 4 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "",
+    "lin_time_message": [
+      "Linearization will be performed at point of time: 0.000000"
+    ],
+    "file_created_message": true,
+    "linearized_model_mo": "model linearized_model \"LinRoom2\"\n  parameter Integer n = 2 \"number of states\";\n  parameter Integer m = 1 \"number of inputs\";\n  parameter Integer p = 1 \"number of outputs\";\n\n  parameter Real x0[n] = {0, 0};\n  parameter Real u0[m] = {0.5};\n\n  parameter Real A[n, n] =\n\t[-0.00052, 0.0004;\n\t0.0001999999982299898, -0.0003000000005988919];\n\n  parameter Real B[n, m] =\n\t[0;\n\t0.002999999999481105];\n\n  parameter Real C[p, n] =\n\t[1, 0];\n\n  parameter Real D[p, m] =\n\t[0];\n\n\n  Real x[n](start=x0);\n  input Real u[m](start=u0);\n  output Real y[p];\n\n  Real 'x_Tbedroom' = x[1];\n  Real 'x_Tliving' = x[2];\n  Real 'u_u' = u[1];\n  Real 'y_y' = y[1];\nequation\n  der(x) = A * x + B * u;\n  y = C * x + D * u;\nend linearized_model;\n"
+  },
+  "LinLoopPID": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of LinLoopPID completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n2 of these are trivial equation(s).",
+    "diag": "",
+    "lin_time_message": [
+      "Linearization will be performed at point of time: 0.000000"
+    ],
+    "file_created_message": true,
+    "symbolic_A": [
+      [
+        -0.0037,
+        6e-07,
+        -0.003
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.01,
+        -0.0,
+        -0.01
+      ]
+    ],
+    "numeric_A": [
+      [
+        -0.003699999986778255,
+        5.999944500321598e-07,
+        -0.002999999992973291
+      ],
+      [
+        -0.9999999996882016,
+        0.0,
+        0.0
+      ],
+      [
+        -0.009999999989593264,
+        0.0,
+        -0.009999999989593264
+      ]
+    ]
+  },
+  "LinNoIO": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of LinNoIO completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n2 of these are trivial equation(s).",
+    "diag": "",
+    "linearized_model_mo": "model linearized_model \"LinNoIO\"\n  parameter Integer n = 1 \"number of states\";\n  parameter Integer m = 0 \"number of inputs\";\n  parameter Integer p = 0 \"number of outputs\";\n\n  parameter Real x0[n] = {0};\n  parameter Real u0[m] = zeros(0);\n\n  parameter Real A[n, n] =\n\t[-9.999999911499492e-05];\n\n  parameter Real B[n, m] = zeros(n, m);\n\n  parameter Real C[p, n] = zeros(p, n);\n\n  parameter Real D[p, m] = zeros(p, m);\n\n\n  Real x[n](start=x0);\n  input Real u[m];\n  output Real y[p];\n\n  Real 'x_T' = x[1];\nequation\n  der(x) = A * x + B * u;\n  y = C * x + D * u;\nend linearized_model;\n",
+    "has_result": true
+  }
+}
