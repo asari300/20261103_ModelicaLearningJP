@@ -437,3 +437,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S253 | 完了（`feature/s253-language-rangeprobe-1272`。マージは親） | CI の omc 1.27.2 で `RangeProbe` だけがビルドに失敗した件の修正（範囲を配列の変数に入れてから読む形に書き直す、元の形は版で分かれるモデルに分けて要求しない、結果が無いときのビルドのログを `LANG-DIAG` に出す）。原因の式は【未確認】で、次の run のログで読める形にした。 |
 | 2026-12-29 | S254 | 完了（`feature/s254-language-diag-capture`。マージは親） | CI の run の台帳に 2 run を足して `core` の 1 件を直し、1.27.2 で診断が空だった件を各段の標準出力からも読む形に直し、元の `RangeProbe` の原因の見立てを事実に直した（原因は【未確認】。絞るモデル 3 つを足した）。 |
 | 2026-12-29 | S255 | 完了（`feature/s255-language-arrays-records`。マージは親） | 言語の資料の L1-2「record・enumeration・型の別名」と L2-1「配列の規則と条件付き宣言」（書いたページ 3、計画 28）。モデル 18 本・記録 `l12_*`・`l21_*`・演習 6 問・ノートの節。CI の 1.27.2 では未実行。 |
+| 2026-12-29 | S258 | 完了（`feature/s258-language-arrays-1272-columns`。マージは親） | S255 の CI（omc 1.27.2）で結果の csv に `kSel` の列が無く `openmodelica` が落ちた件を、列が無いときの読める失敗・在れば見る変数・`columns:` の行・節ごとの `guarded` に直した。1.27.2 で通るかは次の run まで未確認。 |
