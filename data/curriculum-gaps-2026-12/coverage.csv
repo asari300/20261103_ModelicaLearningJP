@@ -7,14 +7,14 @@ L05,言語,enumeration（列挙型）と型 type の定義,有,説明・実行�
 L06,言語,離散事象の文法（when・pre・edge・reinit・sample）,浅,when だけ実行した例,book/chapters/03-language.md:74,`when`,,,B05,浅,lang:L1-3
 L07,言語,noEvent・smooth・不連続の滑らかな置き換え,浅,名前と 1 段落,book/deep-dive/solvers/l1-7-dae-events.md:116,noEvent,,,B05,浅,lang:L2-7
 L08,言語,条件付き宣言・if 方程式,有,説明・実行（language L2-1。条件付き部品の宣言と connect だけに使える制限、parameter 条件の if 方程式の枝の式の数と、壊れたときの診断）,book/deep-dive/language/l2-1-array-rules.md:43,条件付き宣言,,,B01,浅,lang:L2-1
-L09,言語,inner / outer（環境の共有）,浅,使い方の 1 行,book/chapters/09-fluid-media.md:47,inner Modelica.Fluid.System,,,B02,浅,lang:L2-4
+L09,言語,inner / outer（環境の共有）,有,説明・実行（language L2-4。outer が最も近い inner を指す規則・inner が無いとき・型・inner outer）,book/deep-dive/language/l2-4-inner-outer.md:11,いちばん近い inner,,,B02,浅,lang:L2-4
 L10,言語,状態機械・Modelica.StateGraph,浅,名前だけ（表の 1 行）,book/chapters/07-msl.md:23,StateGraph,,,B05,浅,lang:L3-1
 L11,言語,annotation（experiment・Icon・Dialog・choices）,浅,experiment と uses の説明だけ,book/chapters/03-language.md:53,annotation(...),,,B03,浅,lang:L1-4
 L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03,無,lang:L3-4
 L13,言語,単位 unit と SI 型（式の単位の確認）,有,説明と実行（各章の単位の確認）,book/chapters/03-language.md:52,SI.HeatCapacity,,,-,有,
 L14,言語,displayUnit・quantity・単位の検査,無,,,,displayUnit;quantity=;単位の検査,displayUnit;quantity=;単位の検査,B03,無,lang:L2-5
 L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,lang:L3-3
-L16,言語,名前の解決・lookup の規則（スコープ）,無,,,,名前の解決;名前解決;lookup;スコープの規則,名前の解決;名前解決;lookup,B02,無,lang:L2-3
+L16,言語,名前の解決・lookup の規則（スコープ）,有,説明・実行（language L2-3。探索の順・import の 4 つの形・encapsulated と先頭の点・壊れたときの診断）,book/deep-dive/language/l2-3-name-lookup.md:11,静的に探される,名前の解決;名前解決;lookup;スコープの規則,,B02,無,lang:L2-3
 L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,説明と実行（06 章）,book/chapters/06-design.md:31,constrainedby,,,-,有,
 L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,有,説明・実行（hvac L3-1）,book/deep-dive/hvac/l3-1-moistair-media.md:13,MoistAir,,,B04,浅,L3-1
 L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,有,説明と実行（hvac L3-2・L3-3）,book/deep-dive/hvac/l3-3-network-pressure.md:34,ExpansionVessel,,,A03,浅,L3-2;L3-3
