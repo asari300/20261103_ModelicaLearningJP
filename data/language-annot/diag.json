@@ -1,0 +1,118 @@
+{
+  "BrokenAnnot": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "",
+    "diag": "[<REPO>/src/Modelica/language-experiments/annot/BrokenAnnot.mo:13:42-13:43:writable] Error: No viable alternative near token: ,\nError: Failed to load package BrokenAnnot (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenAnnot not found in scope <top>.",
+    "stages": {
+      "load": "[<REPO>/src/Modelica/language-experiments/annot/BrokenAnnot.mo:13:42-13:43:writable] Error: No viable alternative near token: ,",
+      "wrap": "",
+      "check": "Error: Failed to load package BrokenAnnot (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenAnnot not found in scope <top>.",
+      "sim": "Error: Failed to load package BrokenAnnot (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenAnnot not found in scope <top>."
+    },
+    "sim_messages": "Failed to build model: BrokenAnnot",
+    "equations": null,
+    "variables": null,
+    "ok": false,
+    "produced_result": false
+  },
+  "AnnotUsesOld": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of AnnotUsesOld completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "Warning: AnnotUsesOld requested package Modelica of version 3.2.3. Modelica 4.1.0 is used instead which states that it is only compatible with a conversion script. Use convertPackageToLibrary(AnnotUsesOld, Modelica, \"4.1.0\") to run the conversion script or proceed with potential issues as a result.",
+    "stages": {
+      "load": "Warning: AnnotUsesOld requested package Modelica of version 3.2.3. Modelica 4.1.0 is used instead which states that it is only compatible with a conversion script. Use convertPackageToLibrary(AnnotUsesOld, Modelica, \"4.1.0\") to run the conversion script or proceed with potential issues as a result.",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 2,
+    "variables": 2,
+    "ok": true,
+    "produced_result": true
+  },
+  "AnnotUsesNone": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of AnnotUsesNone completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "Warning: Requested package Modelica of version 9.9.9, but this package was already loaded with version 4.1.0. There are no conversion annotations for this version but 9.9.9 is newer than 4.1.0. There is a possibility that 9.9.9 remains backwards compatible, but it is not loaded so OpenModelica cannot verify this.",
+    "stages": {
+      "load": "Warning: Requested package Modelica of version 9.9.9, but this package was already loaded with version 4.1.0. There are no conversion annotations for this version but 9.9.9 is newer than 4.1.0. There is a possibility that 9.9.9 remains backwards compatible, but it is not loaded so OpenModelica cannot verify this.",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 2,
+    "variables": 2,
+    "ok": true,
+    "produced_result": true
+  },
+  "UnitCheckBad": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of UnitCheckBad completed successfully with 2 warning(s).\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+      "sim": "[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 2,
+    "variables": 2,
+    "ok": true,
+    "produced_result": true
+  },
+  "UnitCheckString": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of UnitCheckString completed successfully.\nThe model is globally balanced with 3 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 3,
+    "variables": 3,
+    "ok": true,
+    "produced_result": true
+  },
+  "UnitBadOff": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of UnitBadOff completed successfully with 2 warning(s).\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/annot/UnitBadOff.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/annot/UnitBadOff.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 2,
+    "variables": 2,
+    "ok": true,
+    "produced_result": true
+  },
+  "UnitCheckTrap": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of UnitCheckTrap completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "equations": 2,
+    "variables": 2,
+    "ok": true,
+    "produced_result": true
+  },
+  "AnnotEval+override": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "sim_messages": "LOG_STDOUT        | warning | It is not possible to override the following quantity: Q\n|                 | |       | It seems to be structural, final, protected or evaluated or has a non-constant binding.\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n"
+  }
+}

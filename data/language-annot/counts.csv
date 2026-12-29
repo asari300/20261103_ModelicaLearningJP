@@ -1,0 +1,23 @@
+model,flags,equations,variables,ok,has_result,last_time,columns
+AnnotPlain,,2,2,True,True,20000,time T der(T) Qloss
+AnnotRich,,2,2,True,True,20000,time T der(T) Qloss
+AnnotHide,,2,2,True,True,20000,time T der(T)
+AnnotEval,,2,2,True,True,20000,time T der(T) Qloss
+AnnotNoExp,,2,2,True,True,20000,time T der(T) Qloss
+AnnotVendor,,2,2,True,True,20000,time T der(T) Qloss
+AnnotFlags,,2,2,True,True,20000,time T der(T) Qloss
+AnnotUsesOld,,2,2,True,True,20000,time T der(T) Qloss
+AnnotUsesNone,,2,2,True,True,20000,time T der(T) Qloss
+BrokenAnnot,,,,False,False,,
+AnnotHide,-ignoreHideResult,2,2,True,True,20000,time T der(T) Qloss
+UnitRoomPlain,,2,2,True,True,2000,time T der(T) Q
+UnitRoomDegC,,2,2,True,True,2000,time T der(T) Q
+UnitRoomDegF,,2,2,True,True,2000,time T der(T) Q
+UnitTrapWrong,,2,2,True,True,2000,time T der(T) Q
+UnitTrapRight,,2,2,True,True,2000,time T der(T) Q
+UnitCheckGood,,2,2,True,True,2000,time T der(T) Q
+UnitCheckBad,,2,2,True,True,2000,time T der(T) Q
+UnitCheckTrap,,2,2,True,True,2000,time T der(T) Q
+UnitCheckDot,,3,3,True,True,2000,time T der(T) Q Qw
+UnitCheckString,,3,3,True,True,2000,time T der(T) Q Qw
+UnitBadOff,,2,2,True,True,2000,time T der(T) Q

@@ -1,0 +1,12 @@
+model,T_last,T_last_exact,max_T_error_all_rows,max_T_difference_vs_UnitRoomPlain,inconsistent_warning,warnings
+UnitRoomPlain,294.101804,294.101804,1.37382585e-07,0,False,0
+UnitRoomDegC,294.101804,294.101804,1.37382585e-07,0,False,0
+UnitRoomDegF,294.101804,294.101804,1.37382585e-07,0,False,0
+UnitTrapWrong,33.9661103,33.9661103,1.01669144e-07,260.135694,False,0
+UnitTrapRight,294.101804,294.101804,1.37382585e-07,0,False,0
+UnitCheckGood,294.101804,294.101804,1.37382585e-07,,False,0
+UnitCheckBad,294.382891,,,,True,2
+UnitCheckTrap,33.9661103,33.9661103,1.01669144e-07,,False,0
+UnitCheckDot,294.101804,294.101804,1.37382585e-07,,False,0
+UnitCheckString,294.101804,294.101804,1.37382585e-07,,False,0
+UnitBadOff,294.382891,,,,True,2
