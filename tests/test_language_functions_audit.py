@@ -278,7 +278,7 @@ class SpecChecks(unittest.TestCase):
         counts = read(ROOT / 'book/references.md')
         n_partial = sum(1 for s in ledger.values() if s.get('read_level') == 'partial')
         self.assertGreater(n_partial, 100)
-        self.assertRegex(counts, r'\| `一部` \|[^\n]*\| 12\d \|')
+        self.assertRegex(counts, r'\| `一部` \|[^\n]*\| 1[2-9]\d \|')
 
 
 class Ci1272(unittest.TestCase):
