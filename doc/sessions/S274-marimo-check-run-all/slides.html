@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S274 marimo_check.sh を最後まで回す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S274 marimo_check.sh を最後まで回す">
+
+<section class="slide" id="S01">
+  <span class="tag">S274 · 2026-12-29 · 道具</span>
+  <h1>1 本が落ちても、残りを回す</h1>
+  <p class="lead">scripts/marimo_check.sh は、落ちたノートを覚えて続け、最後にまとめて失敗する</p>
+  <div class="big">止まるのをやめた。<b>どれかが落ちれば必ず 0 でない</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">背景</span>
+  <h1>何が起きたか</h1>
+  <ul>
+    <li>CI の openmodelica ジョブは、ノートを名前の順に回し、最初に落ちたもので止まった</li>
+    <li>arrays の 1 件の不一致で、後ろの diag・events・names が omc 1.27.2 で 2 回動かなかった</li>
+    <li>名前を順の最後にして逃げる回避まで出た</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>失敗の扱い</td><td>`failed &lt;ファイル&gt;（終了コード）` をその場で出し、最後に `FAILED:` を 1 行ずつ</td><td>CI のログの末尾で全部読める</td></tr>
+    <tr><td>終了コード</td><td>1 つでも落ちれば 1</td><td>成功を装わない</td></tr>
+    <tr><td>marimo check と strict の試験</td><td>同じ扱い</td><td>どちらが落ちても残りを回す</td></tr>
+    <tr><td>試験</td><td>代役の marimo・python と一時の木で動かす（core）</td><td>実際の marimo・omc を動かさない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>python3 -m unittest tests.test_marimo_check_runs_all
+MARIMO_VENV=&lt;.venv-marimo&gt; sh scripts/marimo_check.sh</code></pre>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の run で、落ちたノートが複数あっても残りが動くことを親が確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
