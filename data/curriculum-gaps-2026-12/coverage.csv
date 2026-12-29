@@ -25,10 +25,10 @@ L23,言語,構造的特異・過剰決定・不足決定の診断と直し方,�
 L24,言語,診断のフラグ（-d=・-lv=・警告の読み方）,有,説明・実行（language L3-2。getErrorString・-d=・-lv= が診断を出す場所と、旗が足す行。版で変わる診断の表。初期化の失敗は L2-9。FMI の旗は optimization L3-2）,book/deep-dive/language/l3-2-diag-flags.md:16,setCommandLineOptions,,,B06,浅,lang:L3-2
 L25,言語,Modelica モデルの回帰試験（ModelicaTest・参照結果との比較）,無,,,,ModelicaTest;compareVars;回帰試験;BuildingsPy,ModelicaTest;compareVars;回帰試験,B07,無,lang:L2-12;lang:L3-6
 L26,言語,linearize・状態空間・伝達関数（omc の線形化）,有,説明・実行（language L1-6・L2-10。omc の linearize の A・B・C・D を手計算の行列と照合し、極・伝達関数・ステップ応答を標準ライブラリだけで求めた。ModelicaLinearSystems は使っていない。1.27.2 では未実行）,book/deep-dive/language/l1-6-linearize.md:1,状態空間,linearize;状態空間;TransferFunction;ModelicaLinearSystems,,B08,無,lang:L1-6;lang:L2-10
-L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,浅,入手先の 1 文だけ,book/chapters/02-environment.md:102,OMEdit,,,B10,浅,lang:L3-7
+L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,有,説明（language L3-7。OMEdit の手引き 1.27 を読んだ記録。画面の構成・クラスを作る〜作図までの手順・設定の順・図とテキストの関係のうち手引きに無い部分を【未確認】で分けた。GUI は動かしていない）,book/deep-dive/language/l3-7-omedit.md:1,perspective,,,B10,浅,lang:L3-7
 L28,言語,OMPython・.mos による自動化,有,実行した例（最適化の資料・付録）,book/deep-dive/optimization/l3-1-omc-override-sweep.md:68,OMPython,,,-,有,
 L29,言語,uses・ライブラリの版の読み方,有,説明と実行（11・12 章）,book/chapters/11-buildings.md:52,package.mo の uses,,,-,有,
-L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,無,,,,conversion(;命名規則;スタイルガイド;Style Guide,conversion(;命名規則;スタイルガイド,B10,無,lang:L3-5
+L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,有,説明・数え（language L3-5。MSL 4.1.0 の命名の約束・package.order・version と uses と conversion・変換スクリプトの規則を、手元の写しを数えた記録と照合した。この教材のライブラリが守る約束と守らない約束の表つき。omc は動かしていない）,book/deep-dive/language/l3-5-library-conventions.md:1,package.order,conversion(;命名規則;スタイルガイド;Style Guide,,B10,無,lang:L3-5
 L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,lang:L3-8
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-,有,
 L33,言語,結果ファイル .mat の読み方と作図,無,,,,.mat の;scipy.io;DyMat;_res.mat,.mat の;scipy.io;DyMat,B10,無,lang:L1-7
