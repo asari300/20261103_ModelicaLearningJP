@@ -134,4 +134,4 @@
 
 ### 答 L2-2-3
 
-止まったのは `external` の関数に `derivative` がない `FnHoldExt` だけで、結果は出ませんでした。Modelica で書いて注釈のない 3 つ（`FnHoldSmooth`・`FnHoldNoDer`・`FnHoldInterp`）は、注釈がなくても omc が微分しました。注釈のある `FnHoldRamp` の Q の最大誤差は 1.4e-14 W でした。`derivative` のある `FnHoldExtDer` は結果が出て、Q の最大誤差は 3.6e-14 W でした。直した記述は、「`external` の関数は、`derivative` がないと翻訳が止まる。Modelica で書いた関数は、omc が微分できた」です。
+手元の版で止まったのは `external` の関数に `derivative` がない `FnHoldExt` だけで、結果は出ませんでした（別の版は止めずに、厳密解から大きくずれた値を出しました。ページの出典の節）。Modelica で書いて注釈のない 3 つ（`FnHoldSmooth`・`FnHoldNoDer`・`FnHoldInterp`）は、注釈がなくても omc が微分しました。注釈のある `FnHoldRamp` の Q の最大誤差は 1.4e-14 W でした。`derivative` のある `FnHoldExtDer` は結果が出て、Q の最大誤差は 3.6e-14 W でした。直した記述は、「手元の版では、`external` の関数は `derivative` がないと翻訳が止まる。止まらない版は誤った値を出す。Modelica で書いた関数は、omc が微分できた」です。
