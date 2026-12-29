@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S273 L3-4 Documentation 注釈 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S273 L3-4">
+
+<section class="slide" id="S01">
+  <span class="tag">S273 · 2026-12-29 · 言語の資料</span>
+  <h1>L3-4「Documentation 注釈」</h1>
+  <p class="lead">人が読む文書を付けても式も結果も変わらないこと、書いた文字列を omc から取り出せることを、手元の omc で確かめる</p>
+  <div class="big">書いたページ <b>13</b>（計画 28）、モデル <b>3</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>A: CI の omc 1.27.2 のログ（run 52495073518）を全部読み、L1-4・L2-5 の「1.27.2 では未実行」を事実に替えた。手元と同じ値だった量を STRICT に上げた</li>
+    <li>B: L3-4 を書いた。<code>Documentation(info, revisions)</code> の形、MSL の書き方の約束、<code>UsersGuide</code> と <code>DocumentationClass</code>、<code>getDocumentationAnnotation</code> での取り出し</li>
+    <li>壊した例: <code>info</code> の <code>"</code> を <code>\</code> なしで書くと、読み込みで止まる</li>
+    <li>ノート <code>dd_language_units.py</code> に節、演習 3 問、用語 2 件、台帳 L12 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>STRICT に上げた</td><td><code>Qloss</code>・<code>Q</code>・旗と uses を付けた室の <code>T</code></td><td>手元と 1.27.2 で同じ値だった量だけ</td></tr>
+    <tr><td>取り出しの呼び出し</td><td>新しい関数 <code>query_language_model</code></td><td>既存の関数は変えない。<code>writeFile</code> で escape に依らず比べる</td></tr>
+    <tr><td>L3-4 の必須</td><td>式と変数の数、<code>T</code> の厳密解との差、構文の誤りが結果を出さないこと</td><td>API の戻り値は 1.27.2 で未実行</td></tr>
+    <tr><td>ノート</td><td>新しい本は足さず、節を足した</td><td>CI は名前の順で最初の失敗で止まる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label=".mo に書いた info を getDocumentationAnnotation で取り出すと、書いた文字列と同じ。式と結果は Documentation の無い部屋と変わらない">
+    <rect class="svg-box" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">.mo に書いた info</text>
+    <line class="svg-line" x1="240" y1="95" x2="280" y2="95"/>
+    <rect class="svg-box-accent" x="280" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">getDocumentationAnnotation</text>
+    <line class="svg-line" x1="520" y1="95" x2="560" y2="95"/>
+    <rect class="svg-box" x="560" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="102" text-anchor="middle">書いた文字列と同じ</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_documentation tests.test_language_annot</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">68</span><span class="l">omc のセルで必須の照合（annot と doc）</span></div>
+    <div class="kpi"><span class="n">511</span><span class="l">DocRoom の info の文字数（書いたとおり）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、<code>LANG-DIAG|Doc…</code> の行を読む（親）</li>
+    <li>API の戻り値が同じなら、必須に上げるかを決める</li>
+    <li>L3-5（ライブラリの規約）が続きを書く</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

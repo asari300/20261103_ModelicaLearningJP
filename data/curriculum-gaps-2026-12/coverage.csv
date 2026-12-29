@@ -10,7 +10,7 @@ L08,言語,条件付き宣言・if 方程式,有,説明・実行（language L2-1
 L09,言語,inner / outer（環境の共有）,有,説明・実行（language L2-4。outer が最も近い inner を指す規則・inner が無いとき・型・inner outer）,book/deep-dive/language/l2-4-inner-outer.md:11,いちばん近い inner,,,B02,浅,lang:L2-4
 L10,言語,状態機械・Modelica.StateGraph,有,説明・実行（language L3-1。when と Integer・StateGraph・仕様 17 章の状態機械で同じサーモスタットを書き、式の数・入切の時刻・時計に載る遅れ・初期ステップや時計を書き落とした形を比べた。階層・並列・遅延遷移は動かしていない）,book/deep-dive/language/l3-1-state-machines.md:44,仕様 17 章の状態機械は,StateGraph;initialState;transition,,B05,浅,lang:L3-1
 L11,言語,annotation（experiment・Icon・Dialog・choices）,有,説明・実行（language L1-4。式を変えない注記と道具に頼む注記の分け方、experiment の既定と引数、HideResult・Evaluate・旗・uses の手元の結果。Documentation の書き方は L3-4）,book/deep-dive/language/l1-4-annotations.md:15,注記は 3 通りに分かれる,,,B03,浅,lang:L1-4
-L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,無,,,,"Documentation(;Documentation 注釈;info=""","Documentation(;Documentation 注釈;info=""",B03,無,lang:L3-4
+L12,言語,Documentation 注釈・UsersGuide の書き方（モデルを人に渡す文書）,有,説明・実行（language L3-4。info・revisions の形と HTML の文字列の書き方、MSL の書き方の約束、UsersGuide と DocumentationClass、omc での取り出し方）,book/deep-dive/language/l3-4-documentation.md:15,Documentation の形,"Documentation(;Documentation 注釈;info=""",,B03,無,lang:L3-4
 L13,言語,単位 unit と SI 型（式の単位の確認）,有,説明と実行（各章の単位の確認）,book/chapters/03-language.md:52,SI.HeatCapacity,,,-,有,
 L14,言語,displayUnit・quantity・単位の検査,有,説明・実行（language L2-5。unit・displayUnit・quantity の役割、displayUnit を替えても式と結果は同じ、単位の文字列の文法、単位の検査の警告、度 C と K の取り違え）,book/deep-dive/language/l2-5-units-displayunit.md:15,displayUnit を替えても、式は変わらない,displayUnit;quantity;単位の検査,,B03,無,lang:L2-5
 L15,言語,外部関数 external・ExternalObject（C との接続）,浅,名前だけ（ソルバーの借用の文脈）,book/deep-dive/solvers/l3-9-borrowing-solvers.md:63,外部関数,,,B09,浅,lang:L3-3

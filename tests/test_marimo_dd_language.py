@@ -28,7 +28,7 @@ PAGES = ROOT / 'book/deep-dive/language'
 PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md', 'l2-2-functions.md'),
            'dd_language_diag.py': ('l1-5-read-diagnostics.md', 'l2-8-singular-systems.md', 'l2-9-init-failures.md', 'l3-2-diag-flags.md'),
            'dd_language_events.py': ('l1-3-discrete-events.md', 'l2-7-smooth-noevent.md', 'l3-1-state-machines.md'),
-           'dd_language_units.py': ('l1-4-annotations.md', 'l2-5-units-displayunit.md'),
+           'dd_language_units.py': ('l1-4-annotations.md', 'l2-5-units-displayunit.md', 'l3-4-documentation.md'),
            'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md'),
            'dd_language_analysis.py': ('l1-6-linearize.md', 'l2-10-poles-tf.md')}
 # ノートごとの、STRICT の照合を呼ぶ式（omc のセルで 1 回だけ。run_button か STRICT の後ろ）
