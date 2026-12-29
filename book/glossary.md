@@ -522,6 +522,12 @@
 - **冗長な初期条件**：ほかの初期条件がすでに決めている値を、もう一度与える条件。矛盾しなければ結果は出るが、`over specified` の警告は残る。`-d=initialization` は、除かれた式を `redundant` として挙げる（language L2-9・L3-2）。
 - **デバッグの旗（`-d=`）**：コンパイルの診断を増やす omc の旗。`setCommandLineOptions("-d=initialization")` で、初期化の追加情報（固定として扱った `start` の変数名など）が出る。結果の値は変わらない。実行のログを増やす `-lv=`（`LOG_INIT`・`LOG_NLS`）とは出る場所が違う（language L3-2）。
 
+## Modelica 言語と道具の掘り下げ資料で足した用語（S272）
+
+- **`StateGraph`（MSL）**：ステップ（`InitialStep`・`Step`）と遷移（`Transition`）のブロックを `connect` でつなぎ、状態を `step.active` で読む MSL の部品。ステップの入れ替えは `pre` で 1 回の事象の反復ぶん遅れるだけで、時計は使わない。`inner StateGraphRoot` が 1 つ要り、無いと omc は自動で作って警告する。初期ステップを書かないと、どのステップも活性にならず、診断も出ないまま動く（language L3-1）。
+- **仕様 17 章の状態機械（`initialState`・`transition`・`activeState`）**：状態はブロックのインスタンスで、`initialState` で初期の状態を決め、`transition(from, to, 条件)` でつなぐ。クロックつきの言語要素で、条件は時計の tick で評価される。連続の量は `sample`、結果は `hold` でつなぐ（language L3-1）。
+- **時計に載った切り替えの遅れ**：条件が成り立ったあとの最初の tick（周期の倍数の時刻）で切り替わるため、連続の入切より遅れる。遅れた分だけ室温が行き過ぎ、次の境界への到達も遅れるので、遅れは切り替えのたびに積み上がりうる（language L3-1）。
+
 ## Modelica 言語と道具の掘り下げ資料で足した用語（S273）
 
 - **`Documentation(info, revisions)`**：クラスに付ける人が読む欄。`info` はクラスの説明、`revisions` は改訂履歴で、どちらも文字列。`<html>` で始まれば HTML。文字列の中の `"` は `\"` と書く。式も結果も変えない。手元の omc では、`getDocumentationAnnotation` が書いた文字列のまま返した（language L3-4）。

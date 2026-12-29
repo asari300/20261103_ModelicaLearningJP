@@ -16,6 +16,9 @@ import msl_usage as mu
 CHAPTER = (ROOT / 'book/chapters/07-msl.md').read_text(encoding='utf-8')
 EXERCISE = (ROOT / 'book/exercises/07.md').read_text(encoding='utf-8')
 SUMMARY = mu.summary()
+# MSL の部品を引くこと自体が主題の実験のモデル（S272、language L3-1 の StateGraph）。07 章が数えるのは教材の package.mo で、ここは範囲の外。
+# 許すのは名前を決めたこの 3 ファイルだけ（フォルダごとは許さない）。test_hvac_hx.py の見張りも同じ表を読む
+MSL_BY_DESIGN = frozenset({'language-experiments/events/sm/SmStateGraph.mo', 'language-experiments/events/sm/BrokenSmNoRoot.mo', 'language-experiments/events/sm/BrokenSmNoInitial.mo'})
 
 
 def table_rows(text, first_cell):
@@ -36,8 +39,18 @@ class Counts(unittest.TestCase):
     def test_only_package_mo_names_msl_classes(self):
         # 掘り下げ資料 hvac の実験のモデル（S216〜S218）は MSL・Buildings を引く。07 章が数えるのは教材のパッケージ package.mo で、実験は範囲の外（07 章の「範囲」の行）
         for path in sorted((ROOT / 'src/Modelica').rglob('*.mo')):
-            if path.name != 'package.mo' and 'hvac-experiments' not in path.parts:
+            if path.name != 'package.mo' and 'hvac-experiments' not in path.parts and path.relative_to(ROOT / 'src/Modelica').as_posix() not in MSL_BY_DESIGN:
                 self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
+
+    def test_the_by_design_table_is_small_and_every_file_in_it_really_names_msl(self):
+        self.assertEqual(len(MSL_BY_DESIGN), 3)
+        for rel in MSL_BY_DESIGN:
+            text = (ROOT / 'src/Modelica' / rel).read_text(encoding='utf-8')
+            self.assertIsNotNone(re.search(r'\bModelica\.StateGraph\.', text), rel)
+        # 同じフォルダの、StateGraph を使わないモデルは、見張りの中に残る
+        for rel in ('language-experiments/events/sm/SmWhen.mo', 'language-experiments/events/sm/SmSpec.mo', 'language-experiments/events/ThermoWhen.mo'):
+            self.assertNotIn(rel, MSL_BY_DESIGN)
+            self.assertIsNone(re.search(r'\bModelica\.\w', (ROOT / 'src/Modelica' / rel).read_text(encoding='utf-8')), rel)
 
     def test_the_requested_version_is_4_1_0_everywhere(self):
         self.assertIn('uses(Modelica(version="4.1.0"))', mu.mc.PACKAGE.read_text(encoding='utf-8'))

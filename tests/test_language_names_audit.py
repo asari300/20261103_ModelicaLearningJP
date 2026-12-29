@@ -300,8 +300,13 @@ class CiRun1272(unittest.TestCase):
         self.assertNotIn('Error', joined)
         self.assertNotIn('Warning', joined)
         self.assertEqual(ci_columns('BrokenFinalRedeclare.Use'), ['time', 'room.T', 'der(room.T)', 'room.wall.Q', 'room.wall.Ta'])        # 結果が出た（値は写しに無い）
-        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました', T24)
-        self.assertIn('LANG-DIAG|BrokenFinalRedeclare.Use|room.T last:', T24.split('## 出典')[1])           # 値は次の run のログで読む
+        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く、置換が効いた結果が出ました', T24)
+        src = T24.split('## 出典')[1]
+        self.assertIn('LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: 9.17915001, redeclare took effect: 9.17915001, redeclare ignored: 9.93262053', src)      # 1.27.2 の値（run 52490696887。この行を出す print は S267 が足したので、1 つ前の run 52487171643 のログには無い。S272）
+        self.assertIn('`final` を無視して置換が効いた', src)
+        self.assertNotIn('値を照合していない', src)
+        self.assertNotIn('次の run のログの', src)
+        self.assertAlmostEqual(NM.room_exact(NM.T_END, 10.0, NM.G, NM.K_INSULATED), 9.17915001, places=6)       # 置換が効いた値は Insulated の厳密解
         for text in (T23, T24):
             self.assertIn('run 52470382787', text.split('## 出典')[1])
 

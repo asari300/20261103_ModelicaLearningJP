@@ -423,7 +423,7 @@ class CiCopy(unittest.TestCase):
         self.assertIn('**failure**', prov)
         self.assertIn('BrokenFinalRedeclare.Use', prov)
         for page in (T13, T27):
-            self.assertEqual(set(re.findall(r'(?<![0-9.])(5[0-2]\d{9})(?![0-9])', page)), {RUN})
+            self.assertEqual(set(re.findall(r'(?<![0-9.])(5[0-2]\d{9})(?![0-9])', page)), {RUN, '52487171643', '52490696887'} if page is T13 else {RUN})        # S272: L1-3 は 1.27.2 の最後の行の run も引く
             self.assertIn('別のノートの 1 件で失敗', page)                              # the page does not say that the whole job passed
             self.assertNotIn('1.27.2 では未実行', page)
 

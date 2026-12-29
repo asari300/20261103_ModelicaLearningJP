@@ -16,6 +16,7 @@ import tempfile
 import unittest
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -53,14 +54,25 @@ class MarkdownIndentTest(unittest.TestCase):
     BAD = re.compile(r'^ {4,}(#{1,6} |[-*] |\d+\. )')
     TABLE_START = re.compile(r'^ {4,}\S')
 
-    def test_no_notebook_leaves_indented_heading_or_list_lines(self):
+    def scan(self, paths):
+        # S277: 字下げを見るだけなので omc のセルは動かさない（STRICT のとき、これが全ノートの omc のセルをもう一度動かし step の 46% を使っていた）。
+        # STRICT は _common が import の時点で環境変数から読んで持つので、環境変数と、それを写した 2 つのモジュールの値を、走査のあいだだけ外す（終われば元に戻る）。
+        # 見なくなる範囲: 9 つの omc のセル（ch05・ch08・ch09・ch10 と dd_language の arrays・diag・events・names・units に 1 つずつ）の mo.md 18 個。
+        # どれも「未実行」の 1 行と、数・版・固定の文を埋めた短い文で、omc の結果の複数行は入らない（失敗は require が落とす）。字下げの落とし穴の形は無い
+        import _common
+        import _dd_language
+        with mock.patch.dict(os.environ), mock.patch.object(_common, 'STRICT', False), mock.patch.object(_dd_language, 'STRICT', False):
+            os.environ.pop('MODELICALEARNING_STRICT_OMC', None)
+            return self._scan(paths)
+
+    def _scan(self, paths):
         import marimo as mo
         seen = []
         real = mo.md
         mo.md = lambda text, *a, **k: (seen.append(text), real(text, *a, **k))[1]
         found = []
         try:
-            for path in sorted((ROOT / 'src/marimo').glob('ch*.py')) + sorted((ROOT / 'src/marimo').glob('dd_*.py')):
+            for path in paths:
                 seen.clear()
                 sys.path.insert(0, str(path.parent))
                 try:
@@ -77,7 +89,33 @@ class MarkdownIndentTest(unittest.TestCase):
                         prev = line
         finally:
             mo.md = real
+        return found
+
+    def test_no_notebook_leaves_indented_heading_or_list_lines(self):
+        notes = sorted((ROOT / 'src/marimo').glob('ch*.py')) + sorted((ROOT / 'src/marimo').glob('dd_*.py'))
+        self.assertEqual(self.scan(notes), [])
+
+    def test_the_scan_does_not_run_omc_even_when_strict_is_set(self):
+        # S277: CI の openmodelica ジョブ（STRICT=1、omc あり）では、この走査が全ノートの omc のセルをもう一度動かし、step の 46% を使っていた。
+        # 呼ばれたら記録して失敗する omc を PATH の先頭に置き、STRICT を立てた状態で、omc のセルを持つ 2 本を走査する。走査のあと、STRICT の設定は元に戻っていること
+        import _common
+        import _dd_language
+        notes = [ROOT / 'src/marimo/ch05_euler_stability.py', ROOT / 'src/marimo/dd_language_units.py']
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'calls.txt'
+            omc = Path(tmp) / 'omc'
+            omc.write_text('#!/bin/sh\necho "$@" >> "$FAKE_OMC_LOG"\nexit 1\n', encoding='utf-8')
+            omc.chmod(omc.stat().st_mode | stat.S_IXUSR)
+            env = {'PATH': f'{tmp}:{os.environ["PATH"]}', 'MODELICALEARNING_STRICT_OMC': '1', 'FAKE_OMC_LOG': str(log)}
+            with mock.patch.dict(os.environ, env), mock.patch.object(_common, 'STRICT', True), mock.patch.object(_dd_language, 'STRICT', True):
+                try:
+                    found = self.scan(notes)
+                finally:
+                    calls = log.read_text(encoding='utf-8') if log.exists() else ''
+                    restored = (os.environ.get('MODELICALEARNING_STRICT_OMC'), _common.STRICT, _dd_language.STRICT)
+        self.assertEqual(calls, '', 'omc was called by the indentation scan')
         self.assertEqual(found, [])
+        self.assertEqual(restored, ('1', True, True))
 
 
 class ArrayDisplayTest(unittest.TestCase):

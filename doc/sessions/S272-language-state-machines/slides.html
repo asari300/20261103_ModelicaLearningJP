@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S272 状態機械（L3-1）と CI の omc 1.27.2 の反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S272 状態機械">
+
+<section class="slide" id="S01">
+  <span class="tag">S272 · 2026-12-29 · 言語と道具</span>
+  <h1>L3-1 状態機械</h1>
+  <p class="lead">同じサーモスタットを when と Integer、MSL の StateGraph、仕様 17 章の状態機械で書き、厳密な入切の時刻と比べた。</p>
+  <div class="big">17 章の版は、入切が <b>時計の tick</b> に載り、遅れが 7 回とも<b>増えた</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L3-1 のページ、演習 2 問、モデル 8 本、記録、ノートの節を足した（書いたページは 13）</li>
+    <li>CI の omc 1.27.2 の値（run 52487171643・52490696887）を L1-3 と L2-4 に写し、「次の run」と【未確認】を事実に置き換えた</li>
+    <li>2 つの run の台帳の行は、S271・S270 が足した行を使った</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>3 つの書き方（手元の omc 1.28.0-dev.beta.2）</h1>
+  <table>
+    <tr><th>書き方</th><th>式と変数</th><th>入切の時刻の差</th><th>時計</th></tr>
+    <tr><td><code>when</code> と Integer</td><td>3 と 3</td><td>1.3e-5 s 以内</td><td>要らない</td></tr>
+    <tr><td><code>StateGraph</code></td><td>57 と 57</td><td>1.3e-5 s 以内</td><td>要らない</td></tr>
+    <tr><td>17 章（<code>dt</code> = 1 s）</td><td>35 と 35</td><td>0.84 s から 4.68 s 遅れる</td><td>要る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>遅れが積み上がる</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="連続の入切、tick に載せた入切、遅れ">
+    <rect class="svg-box" x="30" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="66" text-anchor="middle">条件が成り立つ</text>
+    <line class="svg-line" x1="250" y1="60" x2="300" y2="60"/>
+    <rect class="svg-box-accent" x="300" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="410" y="66" text-anchor="middle">次の tick で切り替え</text>
+    <line class="svg-line" x1="520" y1="60" x2="570" y2="60"/>
+    <rect class="svg-box" x="570" y="30" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="66" text-anchor="middle">行き過ぎる</text>
+    <line class="svg-line" x1="670" y1="90" x2="670" y2="150"/>
+    <rect class="svg-box" x="570" y="150" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="670" y="186" text-anchor="middle">次の境界が遅れる</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">壊した形</span>
+  <h1>omc が黙って通した形</h1>
+  <ul>
+    <li><code>inner StateGraphRoot</code> が無い: 警告つきで自動生成し、結果は同じ</li>
+    <li>初期ステップが無い: 診断なし、室温は 0 のまま</li>
+    <li>同じ優先度の遷移 2 本: 診断なし、通常どおり動いた</li>
+    <li>時計が無い: 診断なし、室温は 0 のまま</li>
+    <li><code>initialState</code> が無い: 検査は通り、ビルドで C の誤りになった</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">1.27.2</span>
+  <h1>CI の 1.27.2 で分かったこと</h1>
+  <ul>
+    <li><code>BrokenLoop</code> の結果は 500 s の行まで（8 行、最後の室温 1.175 度）。手元の 1.28.0-dev は 600 s</li>
+    <li><code>ThermoNoInit</code> は 202 行、最後の時刻 20000 s、室温の最大 0 で手元と同じ</li>
+    <li><code>BrokenFinalRedeclare</code> は <code>final</code> を無視し、置換が効いた（9.179 度）</li>
+    <li>L3-1 の新しいモデルは 1.27.2 で未実行。必須は <code>SmWhen</code> だけ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python src/Modelica/language-experiments/events/sm/refresh_language_sm.py
+.venv/bin/python -m unittest tests.test_language_events_sm</code></pre>
+</section>
+
+<section class="slide" id="S08">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>最初の CI のあと、<code>StateGraph</code> と 17 章のモデルを必須に上げるか（既定: 上げる）</li>
+    <li>時計が無い形と <code>immediate</code> をパラメータにした形の原因は未調査（既定: しない）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
