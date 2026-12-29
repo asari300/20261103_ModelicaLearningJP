@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S267 names の 2 ページの独立監査と omc 1.27.2 の事実の反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S267 names の独立監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S267 · 2026-12-29 · 言語と道具</span>
+  <h1>L2-3・L2-4 の独立監査</h1>
+  <p class="lead">書き手の試験を根拠にせず、数字・平坦化した式・段・位置を数え直し、仕様の原文と本文の 26 の文を 1 つずつ照らした。</p>
+  <div class="big">確認できた指摘は <b>5 件</b>。数字は 44 行で<b>問題 0</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>2 ページと演習・ノート・モデル 15 ファイル・記録の監査</li>
+    <li>仕様を原文で 5 節取得し、書き手の要約読みを確かめ直した</li>
+    <li>main の CI（run 52470382787、omc 1.27.2）の写し 36 モデルを記録し、版の記述に反映</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘</span>
+  <h1>主な指摘</h1>
+  <table>
+    <tr><th>場所</th><th>書いてあったこと</th><th>事実</th></tr>
+    <tr><td>L2-4</td><td>宣言の修飾は <code>redeclare</code> で消える</td><td><code>constrainedby</code> を書かないときは残る（7.3.2、omc も）</td></tr>
+    <tr><td>L2-4</td><td>配列には <code>each</code> を付ける</td><td>付けなくても手元の版は 2 室とも替える</td></tr>
+    <tr><td>L2-3</td><td>最後の 2 行が順を示す</td><td>宣言と修飾つき import の順は <code>ImportClash</code></td></tr>
+    <tr><td>L2-3</td><td>同名の import は【未確認】</td><td>5.3.1・13.2.2 に禁じる文は無く、omc は読んだときだけ止める</td></tr>
+    <tr><td>台帳</td><td>[1170]〜[1172] は要約</td><td>原文の節を読んだ（<code>partial</code>）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>確かめ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="独立の計算と平坦化した式と実行から試験へ">
+    <rect class="svg-box" x="30" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="66" text-anchor="middle">探索の解釈器・厳密解</text>
+    <rect class="svg-box" x="30" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">平坦化した式</text>
+    <rect class="svg-box" x="30" y="170" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="206" text-anchor="middle">omc の再実行・CI の写し</text>
+    <line class="svg-line" x1="250" y1="60" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="130" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="200" x2="520" y2="130"/>
+    <rect class="svg-box-accent" x="520" y="90" width="250" height="80" rx="10"/>
+    <text class="svg-text-b" x="645" y="136" text-anchor="middle">新しい試験 31 件</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">1.27.2</span>
+  <h1>CI の 1.27.2 で分かったこと</h1>
+  <ul>
+    <li>壊したモデル 10 本の診断の鍵の語と位置は、手元の版と同じ</li>
+    <li><code>BrokenFinalRedeclare</code> は止まらず、検査は診断なしで結果が出た</li>
+    <li>値はログに無い。次の run のログで読めるよう、ノートに 1 行足した</li>
+    <li>版で変わる形の列が csv に在ったので、必須にした</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>次の run のログで、<code>BrokenFinalRedeclare</code> の 1.27.2 の値を読む</li>
+    <li>拘束型（06 章）と制約の型（掘り下げ資料）の用語は、揃えない（既定）</li>
+    <li>仕様 6.4 と 5.4 の食い違いは、ページに書かない（既定）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
