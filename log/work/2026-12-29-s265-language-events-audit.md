@@ -37,4 +37,15 @@
 - ノートの STRICT（手元の omc）: 終了コード 0、`events` の照合 38 件・失敗 0。`marimo check`: 終了コード 0。
 - ブラウザの確認（`marimo_browser_check.py`、`--skip-label omc`）: 部品 3、変化を確かめた 2、押さなかった 1、不具合 0。
 - ページの字数: L1-3 3997、L2-7 3423（上限 4000）。
+- 主な試験の束（main の fa31e77 を取り込んだ後）: `test_language_events_audit`・`test_language_events`・`test_marimo_dd_language`・`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_marimo_prose_numbers`（188 件）、`test_ch07_msl_usage`・`test_curriculum_gaps`・`test_references_status`・`test_book_commands`・`test_language_names`・`test_fix_propagation_*`（取り込み前に 287 件と 15 件）: 通った。
+- 全 core（`scripts/validate_all.py`、fa31e77 を取り込んだ後）: PASS 3161、失敗 0、スキップ 0。
+- `check_docs.py`: リンク切れ 0（相対リンク 2323 件）。`validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（65 モジュール・707 ファイル）。`build_slides.py`: 36 章・489 スライド、差分なし。`build_catalog.py build`: 差分なし。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 235 ページ、`tests/test_site_build.py` 18 件が通った。
+- 1.27.2 の STRICT は手元で動かせない（CI の run 52464546783 で `events` のノートは通った。次の main の CI で、直した必須の列が通るかを確かめる）。
 - CI: S265 自身の CI は、マージ後に親が確かめる。run: 【親が記入】
+
+## 残したこと
+
+- `BrokenLoop` の 1.27.2 の最後の行と `ThermoNoInit` の行数は、次の run のログで読める。
+- `NoBand` の帯の無い切替は 1.27.2 で動かしていない。
+- `StepTimeSmooth` の `h` を変えた分と、帯 4.4〜4.6・4.45〜4.55 は 1.27.2 で動かしていない。
