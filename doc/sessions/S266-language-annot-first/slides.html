@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S266 L1-4 annotation の読み方と L2-5 単位と displayUnit — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S266 L1-4 と L2-5">
+
+<section class="slide" id="S01">
+  <span class="tag">S266 · 2026-12-29 · 言語の資料</span>
+  <h1>L1-4「annotation の読み方」と L2-5「単位と displayUnit」</h1>
+  <p class="lead">注記だけを替えた同じ式の部屋の結果と、単位の型の部屋で K と度 C を取り違えたときの結果を、omc で動かして確かめる</p>
+  <div class="big">書いたページ <b>12</b>（計画 28）、モデル <b>21</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L1-4: 注記を 3 通りに分け、式にも結果にも触れないものは結果を変えないことを確かめた。<code>HideResult</code>・<code>Evaluate</code>・<code>experiment</code>・旗・<code>uses</code> が手元の omc で何を起こしたかを記録した</li>
+    <li>L2-5: <code>unit</code>・<code>displayUnit</code>・<code>quantity</code> の役割、単位の文字列の文法、単位の検査の警告、度 C と K の取り違え</li>
+    <li>壊した例: 構文の誤りの注記、W に K を足した式、<code>W/(m2K)</code> の綴り</li>
+    <li>ノート <code>dd_language_annot.py</code>、演習 6 問、用語 4 件、台帳 L11・L14 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>必須の量</td><td>式と変数の数、室温の厳密解との差、同じ式のモデルどうしの差、構文の誤りが結果を出さないこと</td><td>版が変わっても動かない量だけを CI に要求する</td></tr>
+    <tr><td>記録だけ</td><td>列が消えるか・<code>-override</code>・<code>experiment</code> の既定・単位の警告・旗・<code>uses</code></td><td>版で変わる形。起きたことを LANG-DIAG に出すだけで落とさない</td></tr>
+    <tr><td>単位の部屋の許容</td><td>1e-5（約 294 K の値）</td><td>dassl の誤差が 1.4e-7 で、既定の 1e-7 を超える</td></tr>
+    <tr><td><code>omc_run.py</code></td><td><code>defaults</code> 引数を 1 つ足した</td><td>引数なしの <code>simulate</code> を動かすため。既存の呼び方の文面は変えない</td></tr>
+    <tr><td>1.27.2</td><td>未実行</td><td>main に入ったあとの run で確かめる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="単位の検査は 22 と 295.15 のどちらも K として整合とみなすので、設定温度を 22 と書いた部屋は、警告なしで 33.97 K（マイナス 239 度）に落ち着く">
+    <rect class="svg-box" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">Tset = 22（K として）</text>
+    <line class="svg-line" x1="240" y1="95" x2="280" y2="95"/>
+    <rect class="svg-box-accent" x="280" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">単位の検査: 警告なし</text>
+    <line class="svg-line" x1="520" y1="95" x2="560" y2="95"/>
+    <rect class="svg-box" x="560" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="102" text-anchor="middle">室温 33.97 K（-239 度）</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_annot tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">57</span><span class="l">試験（test_language_annot.py）</span></div>
+    <div class="kpi"><span class="n">12</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">39</span><span class="l">omc のセルで必須の照合</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、21 モデルがどこまで通るかを確かめる（親）</li>
+    <li>旗なしの検査でも単位の警告が出た原因は【未確認】</li>
+    <li>annot の残りは L3-4（Documentation 注釈）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
