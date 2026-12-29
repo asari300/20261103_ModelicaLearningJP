@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S254 run の台帳・診断の取り方・RangeProbe の事実の訂正 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S254 診断の取り方">
+
+<section class="slide" id="S01">
+  <span class="tag">S254 · 2026-12-29 · 修正</span>
+  <h1>core の 1 件、診断が空、見立ての誤り</h1>
+  <p class="lead">S253 を入れた CI の run 52427415134 は 14/15 ジョブが成功。ログから 3 つを直す</p>
+  <div class="big">推測を<b>事実</b>として書かない</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>ログから分かったこと</h1>
+  <ul>
+    <li><code>core</code> の 1 件: 教材が引く run 51850642662 が <code>ci_runs.csv</code> に無い</li>
+    <li>1.27.2 では壊した 4 モデルの診断の文が 1 行も取れていない（<code>writeFile(…, getErrorString())</code> が空）</li>
+    <li>元の式を 1 本ずつ分けた 2 つのモデルは、1.27.2 でも結果が出た。S253 の見立ては誤り</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>直したこと</h1>
+  <table>
+    <tr><th>項目</th><th>前</th><th>後</th></tr>
+    <tr><td>run の台帳</td><td>51850642662 が無い</td><td>2 run と 30 ジョブを足した。正規表現は 5[0-2] まで</td></tr>
+    <tr><td>診断</td><td>writeFile の形だけ</td><td>各段に目印と getErrorString() を標準出力へ。writeFile も残す</td></tr>
+    <tr><td>原因の絞り</td><td>2 つの式を疑った</td><td>size の 2 本と元の 5 本のままを足し、次の run で絞る</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">再現手順</span>
+  <h1>手元の結果（1.28.0-dev.beta.2）</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_ci_run_numbers tests.test_marimo_dd_language tests.test_language_arrays</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">79</span><span class="l">STRICT の照合の件数（72 + 7）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">不一致・記録の差</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">足した試験（先に落ちた 2）</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>次の run で見ること</h1>
+  <ul>
+    <li>壊した 4 モデルの診断の文が <code>LANG-DIAG</code> に出るか（1.27.2 は未実行）</li>
+    <li><code>RangeSizeA</code>・<code>RangeSizeB</code>・<code>RangeProbeOriginal</code> のどれが結果を出さないか</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

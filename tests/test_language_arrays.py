@@ -53,7 +53,7 @@ PROV = json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_uses_msl_410_only_and_has_an_experiment(self):
         files = sorted(MO.glob('*.mo'))
-        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenCondRef', 'BrokenEnumCompare', 'BrokenEnumIndex', 'BrokenExtraEq', 'BrokenIfVarying', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'BrokenRecordHalf', 'BrokenSliceSize', 'BrokenVarSize', 'CondLoad', 'EnumProbe', 'LayerFlat', 'LayerTable', 'NodeRecord', 'RangeProbe', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'SizeInferred', 'SliceEnd', 'SliceProbe', 'TypeMinViolated', 'WallDirect', 'WallFaceFlux', 'WallIfN', 'WallSlice', 'WallSteady'])
+        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenCondRef', 'BrokenEnumCompare', 'BrokenEnumIndex', 'BrokenExtraEq', 'BrokenIfVarying', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'BrokenRecordHalf', 'BrokenSliceSize', 'BrokenVarSize', 'CondLoad', 'EnumProbe', 'LayerFlat', 'LayerTable', 'NodeRecord', 'RangeProbe', 'RangeProbeOriginal', 'RangeSizeA', 'RangeSizeB', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'SizeInferred', 'SliceEnd', 'SliceProbe', 'TypeMinViolated', 'WallDirect', 'WallFaceFlux', 'WallIfN', 'WallSlice', 'WallSteady'])
         for p in files:
             text = p.read_text(encoding='utf-8')
             self.assertIn('uses(Modelica(version = "4.1.0"))', text, p.name)

@@ -45,4 +45,5 @@
 
 ## 残したこと
 
+- （S254 の訂正）run 52427415134 で `RangeSubscriptLast`・`RangeSubscriptFirst` は 1.27.2 でも結果が出た。下の「どちらが出なかったか」は起きなかった。
 - 次の CI の run で、`LANG-DIAG|RangeProbe|` が通るか、`RangeSubscriptLast`・`RangeSubscriptFirst` のどちらが「この版では結果が出なかった」かを読み、S249 の解説書・`book/deep-dive/README.md`・ページ L1-1 の出典の原因欄を書き直す。落ちたときは `LANG-DIAG|RangeProbe|--- build log ---` を読む。

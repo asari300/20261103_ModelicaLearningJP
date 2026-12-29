@@ -244,9 +244,12 @@ def arrays_live_arrayops():
     return out + [compare(f'{k}（N = 5）', want, last[k], 0) for k, want in expect.items() if k in last]
 
 
-# 版で結果が出たり出なかったりする形（STRICT は要求しない）。範囲の式に直接添字を付ける形は、CI の 1.27.2 でビルドに失敗した（S253。原因の式は【未確認】）。
-# 結果が出たときだけ値を照合し、出なかったときは落とさず、ビルドのログを LANG-DIAG に残す。BROKEN は「どの版でも結果が出ない」モデル
-VERSION_DEPENDENT = {'RangeSubscriptLast': {'lastA': 4}, 'RangeSubscriptFirst': {'firstB': 0}}
+# 元の RangeProbe（式 5 本、範囲の式に直接添字や size）は、CI の 1.27.2 でビルドに失敗した（run 51850642662。S253）。原因の式は【未確認】。
+# 元の式を 1 本ずつ分けたモデル（RangeSubscriptLast・RangeSubscriptFirst）は、1.27.2 でも 1.28.0-dev でも結果が出た（run 52427415134）。
+# 次の run で原因を絞るため、size の 2 本（RangeSizeA・RangeSizeB）と、元の 5 本のまま（RangeProbeOriginal）を足した。
+# STRICT は要求しない。結果が出たときだけ値を照合し、出なかったときは落とさず、ビルドのログを LANG-DIAG に残す。BROKEN は「どの版でも結果が出ない」モデル
+VERSION_DEPENDENT = {'RangeSubscriptLast': {'lastA': 4}, 'RangeSubscriptFirst': {'firstB': 0}, 'RangeSizeA': {'nA': 4}, 'RangeSizeB': {'nB': 5},
+                     'RangeProbeOriginal': {'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0}}
 
 
 def arrays_live_version_dependent():
