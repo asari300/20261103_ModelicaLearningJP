@@ -16473,6 +16473,111 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1282,
+      "title": "Modelica Language Specification 3.6 の第 13 章 Packages（掘り下げ language L3-5。13.4 の 13.4.1・13.4.2）",
+      "url": "https://specification.modelica.org/maint/3.6/packages.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "配布元の HTML を `curl -sL` で取得し、13.4 File System Mapping の 13.4.1・13.4.2 を読んだ（要約を経由していない）。13.4.3 以降と、ほかの節は読んでいない【未確認】。（S282）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "13.4.1: フォルダは `package.mo` を持ち、中の定義はフォルダ名のクラス。`package.order` は 1 行 1 名で、合わないと順は道具しだい（警告可）、`package.mo` のクラスも載せて相対順は同じ。13.4.2: 1 ファイルは 1 クラスで、複数を定義する .mo は MODELICAPATH から読むと誤り。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1283,
+      "title": "OpenModelica 利用者の手引き 1.27: OMEdit の章（掘り下げ language L3-5・L3-7）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omedit.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "配布元の HTML を `curl -sL` で取得し（ページの題は v1.27.2）、MainWindow・Perspectives・メニュー・Modeling a Model・Simulating a Model・2D Plotting・Re-simulating・Options の Libraries と Graphical Views と Simulation と Messages・Convert Libraries を読んだ。3D 可視化・Animation・Interactive Simulation・アイコンの作り方・状態機械・Data Reconciliation の本文は読んでいない【未確認】。GUI は動かしていない。（S282）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "4 つのブラウザと 4 つの perspective。実行は翻訳・コンパイル・実行の 3 段で、再実行は実行だけ。設定の順は既定 → 注記（experiment・__OpenModelica_commandLineOptions・__OpenModelica_simulationFlags）→ Setup。Evaluate all parameters は再コンパイルが要る。右クリックの「新しい版への変換」は uses を読む。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1284,
+      "title": "Modelica Standard Library v4.1.0 `UsersGuide/ReleaseNotes.mo`（掘り下げ language L3-5。VersionManagement と 4.0.0・4.1.0 の冒頭）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/ReleaseNotes.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "ファイルを `curl -sL` で取得し、手元の OpenModelica 同梱の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。VersionManagement と、Version_4_1_0・Version_4_0_0 の冒頭を読んだ。ほかの版の節は読んでいない【未確認】。（S282）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "MAJOR.MINOR.BUGFIX の版（4.0.0 から）。4.0.0 は互換でなく変換スクリプトつき。4.1.0 は 4.0.0 と互換（名前の変更も移動もなし）で結果は変わりえ、非互換のおそれのある変更 18 件。BUGFIX の版は公開の部分に新しい名前を足さない。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1285,
+      "title": "Modelica Standard Library v4.1.0 `package.mo`（掘り下げ language L3-5。冒頭の注記）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/package.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "ファイルを `curl -sL` で取得し、手元の 4.1.0+maint.om の同じファイルと `diff` で比べた。違いは `revisionId` の 1 行だけ（取得したほうは git archive が埋める前の `$Format:%h %ci$`）。冒頭の注記（version・versionDate・uses・conversion）を読んだ。ほかの部分は読んでいない【未確認】。（S282）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`version=\"4.1.0\"`・`versionDate=\"2025-05-23\"`・`uses(Complex…, ModelicaServices…)`・`conversion(noneFromVersion=\"4.0.0\", from(version={7 つの版}, script=…3.2.3_to_4.0.0.mos))`。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1286,
+      "title": "Modelica Standard Library v4.1.0 `ConvertModelica_from_3.2.3_to_4.0.0.mos`（掘り下げ language L3-5。呼び出しの数と実例の行）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "ファイルを `curl -sL` で取得し、手元の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。行頭の呼び出しを数え、実例の行（4・30・56・263〜265・273・344・1890・1950）を読んだ。全体は読んでいない【未確認】。（S282）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "1954 行。行頭の呼び出しは convertClass 173・convertElement 101・convertModifiers 29・convertMessage 21。Clock → ContinuousClock、BaseProperties の R → R_s、LeakageWithCoefficient に c_usefulFlux=0.7 を足す、Spice3 の内部クラスは通知のみ。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [

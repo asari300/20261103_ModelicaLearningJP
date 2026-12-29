@@ -31,7 +31,10 @@ PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md'
            'dd_language_units.py': ('l1-4-annotations.md', 'l2-5-units-displayunit.md', 'l3-4-documentation.md'),
            'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md'),
            'dd_language_analysis.py': ('l1-6-linearize.md', 'l2-10-poles-tf.md'),
-           'dd_language_data.py': ('l1-7-result-files.md', 'l2-11-time-tables.md')}
+           'dd_language_data.py': ('l1-7-result-files.md', 'l2-11-time-tables.md'),
+           'dd_language_tools.py': ('l3-5-library-conventions.md', 'l3-7-omedit.md')}
+# S282: 読むだけのページのノート。omc のセル（run_button・STRICT の照合）を持たない。OMEdit も omc も動かさない。この表のノートは、下の omc の形の検査を外し、代わりに「omc を呼ばない」ことを見る
+NO_OMC = {'dd_language_tools.py'}
 # ノートごとの、STRICT の照合を呼ぶ式（omc のセルで 1 回だけ。run_button か STRICT の後ろ）
 LIVE_CALL = {'dd_language_arrays.py': 'dd.arrays_live_all()', 'dd_language_diag.py': 'dd.diag_live_all()', 'dd_language_events.py': 'dd.events_live_all()', 'dd_language_units.py': 'dd.annot_live_all()', 'dd_language_names.py': 'dd.names_live_all()', 'dd_language_analysis.py': 'dd.analysis_live_all()', 'dd_language_data.py': 'dd.data_live_all()'}
 PATH_REF = re.compile(r'(?:\.\./\.\./)?((?:book|data|src|doc)/[A-Za-z0-9_./-]+\.(?:md|svg|csv|py|json))')
@@ -56,8 +59,18 @@ class NotebookFiles(unittest.TestCase):
                 self.assertEqual({n.name for n in tree.body if isinstance(n, ast.FunctionDef)}, {'_'})
                 self.assertNotIn('subprocess', text)             # omc を呼ぶのは部品（_dd_language → omc_run）だけ
 
+    def test_a_notebook_without_omc_never_calls_it(self):
+        for name in NO_OMC:
+            text = read(ROOT / 'src/marimo' / name)
+            with self.subTest(name):
+                for word in ('subprocess', 'omc_run', 'run_button', 'dd.STRICT', '_dd_language', 'omc_path'):
+                    self.assertNotIn(word, text)
+                self.assertRegex(text, r'(?m)^# no-mo: ')
+
     def test_omc_runs_only_behind_the_button_or_strict_and_says_not_run(self):
         for path in NOTEBOOKS:
+            if path.name in NO_OMC:
+                continue
             text = read(path)
             with self.subTest(path.name):
                 self.assertIn('mo.ui.run_button(', text)

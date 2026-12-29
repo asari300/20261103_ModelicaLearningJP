@@ -1,0 +1,15 @@
+id,convention,ours,status
+order_file,package.order を置く（仕様 13.4.1）,ModelicaLearningJP に有る。ThermalPlant は 1 ファイル 1 クラスで要らない,守る
+order_matches,package.order の行は package.mo のクラスと同じ順（13.4.1）,8 行と 8 クラス、順序は同じ,守る
+single_file,1 ファイルは 1 クラスで、名前はファイル名（13.4.2）,ThermalPlant.mo は ThermalPlant 1 つ,守る
+class_upper,クラス名は大文字始まり（Conventions.mo:884）,9 個のうち 9 個,守る
+symbol_v,記号の表: V は体積、v は電圧,RC の V が電圧,守らない
+version,`version` と `versionDate`（仕様 18.8.4）,0 / 2 個のトップクラスが持つ,守らない
+uses,`uses`（仕様 18.8.2）,ModelicaLearningJP が Modelica 4.1.0 を宣言。ThermalPlant は MSL を使わない,守る
+conversion,`conversion`（仕様 18.8.2）,公開した旧い版が無い,該当せず
+guide_examples,`UsersGuide`・`Examples` のパッケージ,無い。8 つのモデルが 1 つの package.mo に並ぶ,守らない
+descriptions,クラスの説明の文字列,package.mo のモデル 4 / 8。ThermalPlant は 0 / 1,守らない
+defaults,パラメータは `start` だけにして、既定値を持たせない（ParameterDefaults）,17 個のうち 17 個が宣言式（`= 値`）で既定値を持つ,守らない
+blank_lines,クラスの定義の間は空行（Conventions.mo:843）,7 個の継ぎ目のうち 6 個,守らない
+capital_comment,説明の文字列は大文字で始める（Conventions.mo:746）,ThermalPlant の説明 1 個のうち、小文字始まり 1 個,守らない
+diagram,図の注記（`Placement`・接続の `Line`。仕様 18.6.2・18.6.4）,`connect` 12 個、`Placement` 0 個、`Line` 0 個,該当せず

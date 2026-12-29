@@ -1,0 +1,35 @@
+key,file,line,text
+naming_class_upper,UsersGuide/Conventions.mo,884,Class names
+naming_function_lower,UsersGuide/Conventions.mo,885,exception of functions
+naming_instance_lower,UsersGuide/Conventions.mo,887,Instance names
+naming_constant_upper,UsersGuide/Conventions.mo,893,Constant names
+naming_connector_pair,UsersGuide/Conventions.mo,898,two <strong>connectors
+naming_connector_suffix,UsersGuide/Conventions.mo,899,"_a</code>, <code>"
+format_comment_capital,UsersGuide/Conventions.mo,746,start with a capital letter
+format_indent,UsersGuide/Conventions.mo,833,steps of two spaces
+format_blank_line,UsersGuide/Conventions.mo,843,separated by an empty line
+defaults_start,UsersGuide/Conventions.mo,1130,start = 1e5
+defaults_warning,UsersGuide/Conventions.mo,1144,trigger a warning message
+msl_version,package.mo,7,"version=""4.1.0"""
+msl_version_date,package.mo,8,"versionDate=""2025-05-23"""
+msl_uses,package.mo,11,uses(Complex
+msl_conversion,package.mo,12,conversion(
+msl_none_from,package.mo,13,"noneFromVersion=""4.0.0"""
+msl_from_script,package.mo,14,from(version=
+connectors_interfaces,UsersGuide/Connectors.mo,30,Analog.Interfaces
+notes_semver,UsersGuide/ReleaseNotes.mo,15,semantic versioning
+notes_major_minor_bugfix,UsersGuide/ReleaseNotes.mo,18,MAJOR.MINOR.BUGFIX
+notes_no_new_name,UsersGuide/ReleaseNotes.mo,117,Introducing a new name in the public
+notes_410_compatible,UsersGuide/ReleaseNotes.mo,133,backward compatible to version 4.0.0
+notes_410_changes,UsersGuide/ReleaseNotes.mo,138,18 potentially non-backwards-compatible
+notes_400_structure,UsersGuide/ReleaseNotes.mo,612,package structuring
+notes_400_not_compatible,UsersGuide/ReleaseNotes.mo,600,not</strong> backward compatible
+script_parameter_defaults,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,4,ParameterDefaults
+script_combitable,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,30,CombiTable1D
+script_clock,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,56,Sources.Clock
+script_modifier_pin,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,263,LeakageWithCoefficient
+script_modifier_value,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,265,c_usefulFlux=0.7
+script_basecl,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,273,BaseClasses.TwoPort
+script_message,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,344,convertMessage
+script_siunits,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,1890,Modelica.SIunits
+script_element,Resources/Scripts/Conversion/ConvertModelica_from_3.2.3_to_4.0.0.mos,1950,"""R"", ""R_s"""
