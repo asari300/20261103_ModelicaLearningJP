@@ -36,7 +36,7 @@
 
 実行した（手元の omc 1.28.0-dev.beta.2）と、CI の写しだけを読んだ（1.27.2。手元に無い）を分ける。
 
-- 新しい試験 43 件と、書き手の `test_language_annot`・`test_language_documentation` を合わせて 151 件が通った。ほか 19 モジュール（`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_*`・`test_ch07_msl_usage`・`test_curriculum_gaps`・`test_references_status`・`test_cards`・`test_marimo_dd_language`・`test_language_diag`・`_diag_init`・`_events`・`_arrays`・`_names`）の 637 件が通り、`test_hvac_hx`（21 件）は `PYTHONPATH=tests` で通った。
+- 新しい試験 43 件と、書き手の `test_language_annot`・`test_language_documentation` を合わせて 151 件が通った。ほか 16 モジュール（`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_*`・`test_ch07_msl_usage`・`test_curriculum_gaps`・`test_references_status`・`test_cards`・`test_marimo_dd_language`・`test_language_diag`・`_diag_init`・`_events`・`_arrays`・`_names`）を合わせた 19 モジュール 636 件が通り（main の取り込み後も同じ）、`test_hvac_hx`（21 件）は `PYTHONPATH=tests` で通った。
 - ノートの STRICT（`dd_language_units.py`、手元の omc、`.venv-marimo`）: 終了コード 0。`marimo check`: 終了コード 0。ブラウザの確認（1 回、omc のボタンも押した）: 部品 4・不具合 0・122 件の量が合った（142 秒）。
 - `check_docs.py`: 文書 1146 件・相対リンク 2416 件・切れ 0。`validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（707 ファイル）。`build_slides.py`・`build_catalog.py`: 変更なし。
 - ページの字数: L1-4 3914、L2-5 3787、L3-4 3906（上限 4000）。
@@ -57,4 +57,8 @@
 
 ## 締めの検査
 
-（マージのあとに書く）
+- 全 core（`scripts/validate_all.py`、main 取り込みの前、約 30 分）: PASS 3621・FAIL 6・SKIP 0。6 件は新しい試験の `IndependentNumbers`（別の監査の `indep_numbers.py` と名前が重なり、core の 1 プロセスで取り違えた）。パスで読むように直し、`test_language_diag_init_audit` と同じプロセスで 146 件が通ることを確かめた。直したあとの全 core は回し直していない（未実行（時間））。
+- main（3d0281e1、S280）を取り込んだあと（`rebuild.md`・`sessions/README.md`・`yomiyasu/README.md` の索引の末尾の衝突は、両方残した）: 上の 19 モジュール 636 件と `test_hvac_hx` 21 件が通った。ノートの STRICT・ブラウザの確認は、取り込みの前の結果（`dd_language_units.py` は main 側で変わっていない。`_dd_language.py` は自動で合わさった）。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 248 ページ、`tests/test_site_build.py` 18 件が通った。
+- ステージした差分の漏洩検査: 該当 0 件（検査の語を書いた抽出スクリプト・試験の正規表現の行を除く）。`git log main..HEAD --format=%ae` は noreply だけ。無視された追跡外のファイルは `data/cache/`・`.venv/`・`site/` の生成物・`__pycache__` だけ。
+- 手元の omc の実験は 1 回通した（約 85 秒）。ノートの STRICT は 1 回（omc 1 回）、ブラウザの確認は 1 回。
