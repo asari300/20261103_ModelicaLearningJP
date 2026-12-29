@@ -1,0 +1,24 @@
+id,page_line,claim,spec_section,verdict,note
+1,13,関数は特別なクラスで、input と output が入出力、局所変数は protected,12.2 / 12.4.4,合う,12.2 は公開の変数を input と output に限る。12.4.4 は protected を局所変数とする
+2,13,本体は 1 つの algorithm 節（か external）,12.2,合う,12.2 は「高々 1 つの algorithm 節か 1 つの external（両方は不可）」。本文の「1 つの」は「高々 1 つ」と読む
+3,33,非入力の配列の大きさは入力から決めるか定数にする,12.2 / 12.4.5,合う,コロンで宣言しない大きさだけの規則。コロンの大きさは関数の中で再設定できる（12.4.5）が本文は書かない
+4,35,入力は読み取り専用で、関数に equation 節は書けない,12.2,合う,
+5,35,der・when は関数に書けない,12.2,合う,禁止の一覧に der・initial・terminal・sample・pre・edge・change・reinit・delay・cardinality・inStream・actualStream と when 文
+6,35,time も止まる（関数での使用を禁じる文は見つからなかった）,3.6.7 / 12.2,合う,3.6.7 は time を「すべてのモデルとブロックで使える」変数と書き、関数は含まれない。12.2 の禁止の一覧に time は無い。禁じる明文は読んだ範囲に無い（「見つからなかった」までが事実）
+7,35,関数の中の if や比較は、既定では事象を作らない,12.8（GenerateEvents）/ 3.8.4,合う,GenerateEvents の既定は false。「関数の中の式は離散時間の式として振る舞う」（3.8.4）。手元の omc は 0 回（実験）
+8,35,GenerateEvents = true で事象を作る,12.8,合う（仕様）・手元の omc は従わない,仕様は「通常どおり事象を作る」と書く。手元の omc は 0 回のまま（Events.StateGen・TimeGen）
+9,39,出力は複数置け、左辺に組で書く,12.4.3,合う,
+10,39,record を宣言すると同名の生成関数が暗黙に作られる,12.6,合う,
+11,41,half := lay; half.d := lay.d / 2 は G = 28 になるはず,11.2.1,合う,単純な代入は component-reference := 式で、値は指す変数に格納される。record の要素も component-reference で書ける。手元の omc は 14（食い違い）
+12,45,既定値と名前つき: 位置を先に、名前つきは順序を問わず、残りは既定値,12.4.1,合う,
+13,47,足りない引数・位置と名前で 2 回の引数はエラー,12.4.1,合う,「スロットがすでに満たされているのはエラー」「満たされないスロットが残るのはエラー」
+14,53,スカラーの関数に配列を渡すと要素ごとに呼ばれる,12.4.6,合う,「1 つのスカラーの戻り値を持つ関数」。2 つの出力の関数には使えない（手元の omc の診断も型の不一致）。大きさの違う配列は不正（手元の omc は通した）
+15,57,T が式で決まるので der(T) を得るため式を時間で微分する,12.7（smoothOrder の注）,一部合う,仕様は「index reduction で関数を微分するとき」と書く。本文の「指数の低減」はこの意味。導関数が無いときに何をするかは仕様に無い
+16,68,Modelica で書いた関数には derivative より smoothOrder を勧める,12.7（冒頭）,合う,「or preferably, for a function written in Modelica, use the smoothOrder annotation」
+17,68,derivative は Modelica の関数にも external の関数にも付けられる,12.7（Annotation 12.2）,合う,「can be applied to both functions written in Modelica and to external functions」
+18,68,external の関数に導関数が無いときの扱い,12.7,節が見つからない,導関数が無い external の関数を微分する場面で、tool が止める・誤った値を出す・数値微分する、のどれをすべきかを決める文は読んだ範囲に無い
+19,70,Inline = true は本体を呼び出し側に展開する提案,12.8（Annotation 12.4）,合う,
+20,74,関数は既定で純粋,12.3,合う,
+21,74,impure は別の impure 関数・when・初期の式などからだけ呼べる,12.3,合う,pure(…)・parameter の束縛式・external object の束縛式も列挙に入る
+22,74,純粋な関数から impure を呼ぶと手元の omc は警告だけ,12.3,合う（仕様より緩い）,仕様は「impure は列挙した場所からだけ呼べる」。手元の omc は警告
+23,以降,FnUnset（出力が全経路で代入されない関数）が診断なしで通る,12.4.4 / 12.2,合う（仕様より緩い）,12.4.4 は未初期化の変数を使う・返すのは誤りとし、静的に調べることを勧める（recommended）。手元の omc は診断なし。本文は FnUnset に触れない（記録・ノートにはある）

@@ -16010,6 +16010,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、1003671 バイト）し、書き手とは別の監査で、本文の主張を節ごとに読み直した。12.2 の制限の一覧（禁止の演算子の一覧に time が無いこと、関数の中の式は離散時間として振る舞うこと）、12.3 の impure を呼べる場所、12.4.1 の位置と名前の引数、12.4.6 の自動ベクトル化の手順（大きさの違う配列の呼び出しは不正）、12.7 の Annotation 12.1・12.2 と 12.7.1 の冒頭、12.8 の GenerateEvents（既定は false、true で通常どおり事象を作り、Inline = true を含意）を読んだ。12.4.2・12.5・12.9 は読んでいない【未確認】。（S271）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "12.2: 関数は equation 節を持てず、der・when などを呼べない。非入力の配列の大きさは入力か定数から決まる。12.3: 関数は既定で純粋。impure は impure 関数・when・初期の式などからだけ呼べる。12.4.1: 位置の引数のあとに名前つきの引数、残りは既定値。12.4.3: 複数の出力は左辺の組で受ける。12.4.6: スカラーの関数に配列を渡すと要素ごとに呼ばれる。12.6: record の生成関数。12.7: smoothOrder で導関数を作らせる、derivative で名指しする。12.8: Inline は本体の展開の提案。",
@@ -16176,6 +16183,52 @@
       "evidence": "`-override=value`「Override the variables in the XML setup file」、`-ignoreHideResult`「Emits also variables with HideResult=true annotation.」、`-s`（積分法）、`-lv`（ログの水準）。",
       "same_document_as": [
         310
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1237,
+      "title": "Modelica Language Specification 3.6 の第 3 章 Operators and Expressions（掘り下げ language L2-2。組み込み変数 time、離散時間の式、事象を起こす関数）",
+      "url": "https://specification.modelica.org/maint/3.6/operators-and-expressions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、608440 バイト）。3.6.7 の組み込み変数 time、3.7.2 の事象を起こす関数、3.8.4 の離散時間の式、演算子 3.21 の noEvent を読んだ。ほかの節は読んでいない【未確認】。（S271）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "3.6.7: time は「すべてのモデルとブロックで使える」組み込み変数で、入力変数として扱われる（関数には触れない）。3.8.4: 関数の中の式は離散時間の式として振る舞う。演算子 3.21: 関数の中の noEvent は GenerateEvents = true と組のときだけ違いを生む。",
+      "same_document_as": [
+        1156
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1238,
+      "title": "Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections（掘り下げ language L2-2。algorithm 節の単純な代入）",
+      "url": "https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で原文の HTML を取得（HTTP 200、208763 バイト）。11.1 の algorithm 節、11.2.1 の単純な代入文、11.2.1.2 の代入できる変数を読んだ。ほかの節は読んでいない【未確認】。（S271）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "11.2.1: component-reference := expression。式を評価し、値を component-reference の指す変数に格納する（record の要素も component-reference で書ける）。11.2.1.2: 左辺に書けるのは type・record・operator record・connector の成分。",
+      "same_document_as": [
+        1157
       ],
       "read_level": "partial",
       "checked_on": "2026-12-29"
