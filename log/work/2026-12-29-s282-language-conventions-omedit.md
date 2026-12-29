@@ -27,7 +27,7 @@
 - `src/Python/language/tools.py`（標準ライブラリだけ。数える・照合・判定の関数）、記録 `data/language-tools/`（CSV 5・JSON 1）。
 - 試験 `tests/test_language_tools.py`（20 件）、`tests/validation_groups.json` に登録。
 - ノート `src/marimo/dd_language_tools.py`（対話 3 つと記録の表）。
-- 共有の文書の行: README・FILES・HANDOFF・`book/index.md`・`book/deep-dive/README.md`・`book/deep-dive/language/index.md`・`doc/reports/STATUS.md`・`src/marimo/README.md`・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`・`data/curriculum-gaps-2026-12/coverage.csv`（L27・L30 を「有」に）・`book/references.md`・`doc/research/sources-book.json`。共有の試験の数（ノート 84→85、掘り下げのノート 48→49、書いたページ 18→20）。
+- 共有の文書の行: README・FILES・HANDOFF・`book/index.md`・`book/deep-dive/README.md`・`book/deep-dive/language/index.md`・`doc/reports/STATUS.md`・`src/marimo/README.md`・`doc/plan/rebuild.md`・`doc/sessions/README.md`・`doc/yomiyasu/README.md`・`data/curriculum-gaps-2026-12/coverage.csv`（L27・L30 を「有」に）・`book/references.md`・`doc/research/sources-book.json`。共有の試験の数（main の取り込み後に、ノート 85→86、掘り下げのノート 49→50、書いたページ 20→22。S280 の取り込みを含む）。
 - 推敲: yomiyasu で読点を 20 か所外した（`doc/yomiyasu/2026-12-29-S282-language-conventions-omedit.md`）。
 
 ## 検証
