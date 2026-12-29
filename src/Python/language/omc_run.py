@@ -117,6 +117,10 @@ def _mos(model, wrapper, mods, tmp, sim):
         flags = f', simflags="{sim["flags"]}"' if sim['flags'] else ''
         lines += [f'simulate({target}, {args}outputFormat="csv", fileNamePrefix="run"{flags});',
                   _stage('sim', 'writeFile("err_sim.txt", getErrorString());')]
+    if sim.get('linearize_at') is not None:
+        # linearize は、stopTime までの実行のあと、その時刻で線形化し、作業フォルダに linearized_model.mo を書く（S275）。実行の記録は <モデル>_res.mat で、simulate の run_res.csv とは別
+        args = ''.join(f'{k}={v}, ' for k, v in sim['args'].items() if v is not None and k != 'stopTime')
+        lines += [f'linearize({target}, {args}stopTime={sim["linearize_at"]});', _stage('lin', 'writeFile("err_lin.txt", getErrorString());')]
     return '\n'.join(lines) + '\n'
 
 
@@ -161,7 +165,7 @@ def _build_logs(tmp):
     return '\n'.join(parts)
 
 
-def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False, defaults=False):
+def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False, defaults=False, linearize_at=None):
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
@@ -170,6 +174,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     build_log (the tail of every *.log that omc left in the work folder, scrubbed; only when a requested result is missing, else '').
     `mods` makes a derived class (`model W = Model(N=8);`), which is how the page changes N.  `method` is passed unless it is None (None only for the one probe of the default of the version);
     `stop_time`, `tolerance`, `intervals` are given by the caller, who takes them from the experiment annotation of the model.
+    `linearize_at=<time>` (S275, the analysis pages) adds `linearize(model, ..., stopTime=<time>)` after the simulate: the dict then also has `linearized` (the text of the linearized_model.mo that omc wrote, scrubbed; '' when omc wrote none), and `ok` needs it.
     `defaults=True` (S266, the annotation page) lets any of them be None: that argument is left out of `simulate(...)`, so omc uses the experiment annotation of the model, or its own default.
     """
     omc = omc or omc_path()
@@ -177,7 +182,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         raise FileNotFoundError('omc')
     wrapper = f'{model.replace(".", "_")}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
     sim = {'share': share, 'simulate': simulate,
-           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags, 'options': options}
+           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags, 'options': options, 'linearize_at': linearize_at}
     if simulate and None in (stop_time, tolerance, intervals) and not defaults:
         raise ValueError('stop_time, tolerance and intervals are required (take them from the experiment annotation)')
     tmp = tempfile.mkdtemp(prefix='lang_')
@@ -194,11 +199,14 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
         by_stage = {'load': (stages.get('load', ''), _read(tmp, 'err_load.txt')), 'wrap': (stages.get('wrap', ''), _read(tmp, 'err_wrap.txt')),
                     'check': (stages.get('check1', ''), stages.get('check', ''), _read(tmp, 'err_check.txt')),
                     'sim': (stages.get('sim', ''), _read(tmp, 'err_sim.txt'))}
+        if linearize_at is not None:
+            by_stage['lin'] = (stages.get('lin', ''), _read(tmp, 'err_lin.txt'))
+        linearized = _read(tmp, 'linearized_model.mo')
         record = _record(done.stdout)
         csv_path = Path(tmp) / 'run_res.csv'
         result = _try_csv(csv_path) if simulate and csv_path.is_file() else None
         check = parse_check(check_text)
-        ok = check['completed'] and check['balanced'] is not False and (result is not None or not simulate)
+        ok = check['completed'] and check['balanced'] is not False and (result is not None or not simulate) and (linearize_at is None or bool(linearized))
         extra = ((tmp, '<TMP>'),)
         build_log = _build_logs(tmp) if simulate and result is None else ''
         out = {'model': model, 'mods': mods, 'omc': omc_version(omc), 'method': method,
@@ -206,6 +214,7 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
                'ok': ok, 'result': result, 'simulate': simulate, 'sim_options': scrub(record['simulationOptions'], extra),
                'sim_messages': scrub(record['messages'], extra), 'omc_stdout': scrub(done.stdout, extra).strip(), 'omc_stderr': scrub(done.stderr, extra).strip(),
                'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode,
+               **({'linearized': scrub(linearized, extra)} if linearize_at is not None else {}),
                'stages': {k: scrub('\n'.join(dict.fromkeys(s.strip() for s in v if s.strip())), extra) for k, v in by_stage.items()}}
         return out
     finally:

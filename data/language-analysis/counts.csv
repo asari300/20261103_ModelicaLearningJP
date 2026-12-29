@@ -1,0 +1,17 @@
+case,equations,variables,ok,has_result,n_states,n_inputs,n_outputs,states,inputs,outputs
+LinRoom1,3,3,True,True,1,1,1,T,u,y
+LinRoom2,4,4,True,True,2,1,1,Tbedroom Tliving,u,y
+LinLoopP,4,4,True,True,1,1,1,T,r,y
+LinLoopPI,6,6,True,True,2,1,1,T xI,r,y
+LinLoopPID,7,7,True,True,3,1,1,T xI xf,r,y
+LinLoopPID+symbolic,7,7,True,False,3,1,1,T xI xf,r,y
+LinNoIO,3,3,True,True,1,0,0,T,,
+LinLoopP(Kp=0.05),4,4,True,False,1,1,1,T,r,y
+LinLoopP(Kp=0.5),4,4,True,False,1,1,1,T,r,y
+LinLoopP(Kp=1.0),4,4,True,False,1,1,1,T,r,y
+LinLoopPI(Kp=0.05),6,6,True,False,2,1,1,T xI,r,y
+LinLoopPI(Kp=0.5),6,6,True,False,2,1,1,T xI,r,y
+LinLoopPI(Kp=1.0),6,6,True,False,2,1,1,T xI,r,y
+LinRad(T0=300)@0,3,3,True,True,1,1,1,T,u,y
+LinRad(T0=350)@0,3,3,True,True,1,1,1,T,u,y
+LinRad(T0=350)@20000,3,3,True,True,1,1,1,T,u,y
