@@ -1,0 +1,130 @@
+model,line,text
+Grow1,1,omc OpenModelica 1.27.2
+Grow1,2,"columns: time, T, der(T)"
+Grow1,3,Check of Grow1 completed successfully.
+Grow1,4,Class Grow1 has 1 equation(s) and 1 variable(s).
+Grow1,5,1 of these are trivial equation(s).
+Grow2,1,omc OpenModelica 1.27.2
+Grow2,2,"columns: time, TA, TW, der(TA), der(TW)"
+Grow2,3,Check of Grow2 completed successfully.
+Grow2,4,Class Grow2 has 2 equation(s) and 2 variable(s).
+Grow2,5,0 of these are trivial equation(s).
+ReduceCut,1,omc OpenModelica 1.27.2
+ReduceCut,2,"columns: time, TA, TW, der(TA), der(TW), QA"
+ReduceCut,3,Check of ReduceCut completed successfully.
+ReduceCut,4,Class ReduceCut has 3 equation(s) and 3 variable(s).
+ReduceCut,5,0 of these are trivial equation(s).
+SingFixed,1,omc OpenModelica 1.27.2
+SingFixed,2,"columns: time, QA, QB"
+SingFixed,3,Check of SingFixed completed successfully.
+SingFixed,4,Class SingFixed has 4 equation(s) and 4 variable(s).
+SingFixed,5,2 of these are trivial equation(s).
+ConnOk,1,omc OpenModelica 1.27.2
+ConnOk,2,"columns: time, wall.a.Q, left.p.Q, right.p.Q, wall.b.Q"
+ConnOk,3,Check of ConnOk completed successfully.
+ConnOk,4,Class ConnOk has 8 equation(s) and 8 variable(s).
+ConnOk,5,7 of these are trivial equation(s).
+ConnForgot,1,omc OpenModelica 1.27.2
+ConnForgot,2,"columns: time, right.p.Q, wall.a.Q, wall.b.Q, left.p.Q"
+ConnForgot,3,Check of ConnForgot completed successfully.
+ConnForgot,4,Class ConnForgot has 8 equation(s) and 8 variable(s).
+ConnForgot,5,7 of these are trivial equation(s).
+Grow3,1,omc OpenModelica 1.27.2
+Grow3,2,Check of Grow3 completed successfully.
+Grow3,3,Class Grow3 has 2 equation(s) and 3 variable(s).
+Grow3,4,0 of these are trivial equation(s).
+Grow3,5,"Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s)."
+Grow3,6,[<REPO>/src/Modelica/language-experiments/diag/Grow3.mo:14:3-14:68:writable] Warning: Variable TW does not have any remaining equation to be solved in.
+Grow3,7,  The original equations were:
+Grow3,8,"  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW) + GWo * (Tout - TW), which needs to solve for TB"
+Grow3,9,"  Equation 1: CA * der(TA) = Q + GAW * (TW - TA), which needs to solve for TA"
+ReduceFull,1,omc OpenModelica 1.27.2
+ReduceFull,2,Check of ReduceFull completed successfully.
+ReduceFull,3,Class ReduceFull has 3 equation(s) and 4 variable(s).
+ReduceFull,4,0 of these are trivial equation(s).
+ReduceFull,5,"Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s)."
+ReduceFull,6,[<REPO>/src/Modelica/language-experiments/diag/ReduceFull.mo:18:3-18:39:writable] Warning: Variable QA does not have any remaining equation to be solved in.
+ReduceFull,7,  The original equations were:
+ReduceFull,8,"  Equation 2: CA * der(TA) = QA + GAW * (TW - TA) + GAo * (Tout - TA), which needs to solve for TW"
+ReduceFull,9,"  Equation 1: QA = Kp * (Tset - TA), which needs to solve for TA"
+ReduceHalf,1,omc OpenModelica 1.27.2
+ReduceHalf,2,Check of ReduceHalf completed successfully.
+ReduceHalf,3,Class ReduceHalf has 2 equation(s) and 3 variable(s).
+ReduceHalf,4,0 of these are trivial equation(s).
+ReduceHalf,5,"Error: Too few equations, under-determined system. The model has 2 equation(s) and 3 variable(s)."
+ReduceHalf,6,[<REPO>/src/Modelica/language-experiments/diag/ReduceHalf.mo:11:3-11:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.
+ReduceHalf,7,  The original equations were:
+ReduceHalf,8,"  Equation 2: CW * der(TW) = GAW * (TA - TW) + GWB * (TB - TW), which needs to solve for TB"
+ReduceHalf,9,"  Equation 1: CA * der(TA) = GAW * (TW - TA) - GAo * TA, which needs to solve for TA"
+ReduceMin,1,omc OpenModelica 1.27.2
+ReduceMin,2,Check of ReduceMin completed successfully.
+ReduceMin,3,Class ReduceMin has 1 equation(s) and 2 variable(s).
+ReduceMin,4,0 of these are trivial equation(s).
+ReduceMin,5,"Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s)."
+ReduceMin,6,[<REPO>/src/Modelica/language-experiments/diag/ReduceMin.mo:6:3-6:69:writable] Warning: Variable TW does not have any remaining equation to be solved in.
+ReduceMin,7,  The original equations were:
+ReduceMin,8,"  Equation 1: CW * der(TW) = GWB * (TB - TW), which needs to solve for TB"
+BrokenSyntax,1,omc OpenModelica 1.27.2
+BrokenSyntax,2,"[<REPO>/src/Modelica/language-experiments/diag/BrokenSyntax.mo:10:14-10:15:writable] Error: Parse error: Equations can not contain assignments (':='), use equality ('=') instead"
+BrokenSyntax,3,Error: Failed to load package BrokenSyntax (default) using MODELICAPATH <OMLIB>/.
+BrokenSyntax,4,Error: Class BrokenSyntax not found in scope <top>.
+BrokenSyntax,5,Error: Class BrokenSyntax not found in scope <TOP>.
+BrokenSyntax,6,Error: Failed to load package BrokenSyntax (default) using MODELICAPATH <OMLIB>/.
+BrokenSyntax,7,Error: Class BrokenSyntax not found in scope <top>.
+BrokenSyntax,8,Error: Class BrokenSyntax not found in scope <TOP>.
+BrokenSyntax,9,Error: Failed to load package BrokenSyntax (default) using MODELICAPATH <OMLIB>/.
+BrokenSyntax,10,Error: Class BrokenSyntax not found in scope <top>.
+BrokenSyntax,11,Error: Class BrokenSyntax not found in scope <TOP>.
+BrokenSyntax,12,Error: Failed to load package BrokenSyntax (default) using MODELICAPATH <OMLIB>/.
+BrokenSyntax,13,Error: Class BrokenSyntax not found in scope <top>.
+BrokenName,1,omc OpenModelica 1.27.2
+BrokenName,2,[<REPO>/src/Modelica/language-experiments/diag/BrokenName.mo:10:3-10:33:writable] Error: Variable Tou not found in scope BrokenName.
+BrokenType,1,omc OpenModelica 1.27.2
+BrokenType,2,"[<REPO>/src/Modelica/language-experiments/diag/BrokenType.mo:7:3-7:50:writable] Error: Type mismatch in binding rooms = 2.5, expected subtype of Integer, got type Real."
+SingFew,1,omc OpenModelica 1.27.2
+SingFew,2,Check of SingFew completed successfully.
+SingFew,3,Class SingFew has 3 equation(s) and 4 variable(s).
+SingFew,4,1 of these are trivial equation(s).
+SingFew,5,"Error: Too few equations, under-determined system. The model has 3 equation(s) and 4 variable(s)."
+SingFew,6,[<REPO>/src/Modelica/language-experiments/diag/SingFew.mo:10:3-10:41:writable] Warning: Variable TB does not have any remaining equation to be solved in.
+SingFew,7,  The original equations were:
+SingFew,8,"  Equation 2: 0.0 = QB + GAB * (TA - TB) + GBo * (Tout - TB), which needs to solve for QB"
+SingFew,9,"  Equation 1: 0.0 = QA + GAB * (TB - TA) + GAo * (Tout - TA), which needs to solve for QA"
+SingMany,1,omc OpenModelica 1.27.2
+SingMany,2,Check of SingMany completed successfully.
+SingMany,3,Class SingMany has 5 equation(s) and 4 variable(s).
+SingMany,4,3 of these are trivial equation(s).
+SingMany,5,"Error: Too many equations, over-determined system. The model has 5 equation(s) and 4 variable(s)."
+SingMany,6,[<REPO>/src/Modelica/language-experiments/diag/SingMany.mo:18:3-18:10:writable] Warning: Equation 5 (size: 1) TA = TB is not big enough to solve for enough variables.
+SingMany,7,  Remaining unsolved variables are:
+SingMany,8,"  Already solved: TA, TB"
+SingMany,9,  Equations used to solve those variables:
+SingMany,10,    Equation 3 (size: 1): TA = Tset
+SingMany,11,    Equation 4 (size: 1): TB = Tset
+SingSquare,1,omc OpenModelica 1.27.2
+SingSquare,2,Check of SingSquare completed successfully.
+SingSquare,3,Class SingSquare has 4 equation(s) and 4 variable(s).
+SingSquare,4,3 of these are trivial equation(s).
+SingSquare,5,[<REPO>/src/Modelica/language-experiments/diag/SingSquare.mo:16:3-16:12:writable] Error: Found equation without time-dependent variables: Tset = Tset
+SingSquare,6,[<OMC-SRC>:writable] Error: Internal error function resolveLoops_cutNodes failed
+SingSquare,7,Error: Internal error IndexReduction.pantelidesIndexReduction failed! System is structurally singular and cannot be handled because the number of unassigned equations is larger than the number of states. Use -d=bltdump to get more information.
+SingSquare,8,Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+ConnDoubleFix,1,omc OpenModelica 1.27.2
+ConnDoubleFix,2,Check of ConnDoubleFix completed successfully.
+ConnDoubleFix,3,Class ConnDoubleFix has 10 equation(s) and 10 variable(s).
+ConnDoubleFix,4,8 of these are trivial equation(s).
+ConnDoubleFix,5,[<REPO>/src/Modelica/language-experiments/diag/ConnDoubleFix.mo:12:5-12:13:writable] Error: Found equation without time-dependent variables: right2.T0 = right.T0
+ConnDoubleFix,6,Error: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.
+ConnDoubleFix,7,Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+BrokenAssert,1,omc OpenModelica 1.27.2
+BrokenAssert,2,"columns: time, T, der(T)"
+BrokenAssert,3,Check of BrokenAssert completed successfully.
+BrokenAssert,4,Class BrokenAssert has 1 equation(s) and 1 variable(s).
+BrokenAssert,5,1 of these are trivial equation(s).
+WarnStart,1,omc OpenModelica 1.27.2
+WarnStart,2,"columns: time, T, der(T)"
+WarnStart,3,Check of WarnStart completed successfully.
+WarnStart,4,Class WarnStart has 1 equation(s) and 1 variable(s).
+WarnStart,5,1 of these are trivial equation(s).
+WarnStart,6,"[<REPO>/src/Modelica/language-experiments/diag/WarnStart.mo:5:3-5:108:writable] Warning: Parameter G has no value, and is fixed during initialization (fixed=true), using available start value (start=50) as default value."
+WarnStart,7,"Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(""-d=initialization"")."
