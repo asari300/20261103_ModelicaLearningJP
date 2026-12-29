@@ -7,7 +7,7 @@ refresh scripts (src/Modelica/language-experiments/<share>/refresh_*.py) and nob
 What `run_language_model` does, in one omc process in a temporary folder that is removed afterwards:
 
   loadModel(Modelica, {"4.1.0"}), loadFile(<model>.mo), optionally a derived class made with loadString (`mods`, e.g. `N=8`),
-  checkModel (text and getErrorString kept), and simulate (explicit method, tolerance, number of intervals; csv result).
+  checkModel (text and getErrorString kept), and simulate (explicit method, tolerance, number of intervals; csv result, or a MATv4 `.mat` result with `output_format='mat'`, S280).
 
 `model` may be a dotted class name (`NameLab.Examples.FromLocal`): the file is the first name (`NameLab.mo`, one package in one file) and the class that is checked and run is the whole name (S257).
 A broken model is a normal case, not an exception: `ok` is False, `result` is None, and `diag` holds the messages.
@@ -103,7 +103,8 @@ def _mos(model, wrapper, mods, tmp, sim):
              f'loadFile("{EXPERIMENTS / sim["share"] / (model.split(".")[0] + ".mo")}");',
              _stage('load', 'writeFile("err_load.txt", getErrorString());')]
     if mods:
-        lines += [f'loadString("model {wrapper} = {model}({mods});");', _stage('wrap', 'writeFile("err_wrap.txt", getErrorString());')]
+        quoted = mods.replace('\\', '\\\\').replace('"', '\\"')        # a string in a modification (`fileName="t.txt"`) is escaped inside the string of loadString (S280)
+        lines += [f'loadString("model {wrapper} = {model}({quoted});");', _stage('wrap', 'writeFile("err_wrap.txt", getErrorString());')]
     lines += [f'cd("{tmp}");',
               # checkModel の文を標準出力にも（失敗のとき戻り値が空になる版がある）。続く getErrorString() で、この呼び出しの分を消す
               f'"@@LANGERR:checkmodel@@"; checkModel({target}); "@@LANGEND@@";', _stage('check1'),
@@ -115,7 +116,8 @@ def _mos(model, wrapper, mods, tmp, sim):
         # simulate は代入せず式として書く（omc が結果のレコードを標準出力に印字する）。CI の 1.27.2 で、代入とフィールド参照のあとに result が None になった（原因は【未確認】。S252）。
         # 結果の有無は run_res.csv の中身で決め、レコードの resultFile・messages・simulationOptions は標準出力から読む
         flags = f', simflags="{sim["flags"]}"' if sim['flags'] else ''
-        lines += [f'simulate({target}, {args}outputFormat="csv", fileNamePrefix="run"{flags});',
+        fmt = sim.get('format', 'csv')
+        lines += [f'simulate({target}, {args}outputFormat="{fmt}", fileNamePrefix="run"{flags});',
                   _stage('sim', 'writeFile("err_sim.txt", getErrorString());')]
     return '\n'.join(lines) + '\n'
 
@@ -144,6 +146,16 @@ def _try_csv(path):
         return None
 
 
+def _try_result(path, fmt):
+    if fmt == 'csv':
+        return _try_csv(path)
+    import data_io      # the MATv4 reader of the result-file page (S280); imported here so that omc_run does not need it for csv
+    try:
+        return data_io.read_mat_result(path)
+    except (ValueError, OSError, IndexError):
+        return None
+
+
 def _read(tmp, name):
     p = Path(tmp) / name
     return p.read_text(encoding='utf-8', errors='replace') if p.is_file() else ''
@@ -161,7 +173,8 @@ def _build_logs(tmp):
     return '\n'.join(parts)
 
 
-def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False, defaults=False):
+def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None, intervals=None, method='dassl', simulate=True, flags='', options='', omc=None, keep=False, defaults=False,
+                       output_format='csv', variable_filter=None, inputs=(), result_bytes=False):
     """Check (and simulate) src/Modelica/language-experiments/<share>/<model>.mo.  Returns a dict:
 
     model, mods, omc (version), check_text, check (parse_check), diag (all messages joined, scrubbed), ok (check completed, balanced if counts exist, and the run produced a result),
@@ -171,17 +184,25 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     `mods` makes a derived class (`model W = Model(N=8);`), which is how the page changes N.  `method` is passed unless it is None (None only for the one probe of the default of the version);
     `stop_time`, `tolerance`, `intervals` are given by the caller, who takes them from the experiment annotation of the model.
     `defaults=True` (S266, the annotation page) lets any of them be None: that argument is left out of `simulate(...)`, so omc uses the experiment annotation of the model, or its own default.
+    S280 (the result-file page, the time-table page), all with defaults that keep the calls above as they were: `output_format` is the `outputFormat` of `simulate` ('csv' or 'mat'; a 'mat' result is read by
+    data_io.read_mat_result into the same {'time': ..., col: ...} shape), `variable_filter` is the `variableFilter` regular expression of `simulate`, `inputs` are names of files in the share folder that are
+    copied into the work folder first (a table that a model reads with `fileName`), and `result_bytes=True` adds the bytes of the result file as `out['result_bytes']`.
     """
     omc = omc or omc_path()
     if omc is None:
         raise FileNotFoundError('omc')
     wrapper = f'{model.replace(".", "_")}_{re.sub(r"[^A-Za-z0-9]", "_", mods)}' if mods else model
-    sim = {'share': share, 'simulate': simulate,
-           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {})}, 'flags': flags, 'options': options}
+    if output_format not in ('csv', 'mat'):
+        raise ValueError(f'output_format must be csv or mat, not {output_format!r}')
+    sim = {'share': share, 'simulate': simulate, 'format': output_format,
+           'args': {'stopTime': stop_time, 'tolerance': tolerance, 'numberOfIntervals': intervals, **({'method': f'"{method}"'} if method else {}),
+                    **({'variableFilter': f'"{variable_filter}"'} if variable_filter else {})}, 'flags': flags, 'options': options}
     if simulate and None in (stop_time, tolerance, intervals) and not defaults:
         raise ValueError('stop_time, tolerance and intervals are required (take them from the experiment annotation)')
     tmp = tempfile.mkdtemp(prefix='lang_')
     try:
+        for name in inputs:
+            shutil.copyfile(EXPERIMENTS / share / name, Path(tmp) / name)
         mos = Path(tmp) / 'run.mos'
         mos.write_text(_mos(model, wrapper, mods, tmp, sim), encoding='utf-8')
         done = subprocess.run([omc, str(mos)], cwd=tmp, capture_output=True, text=True, timeout=900)
@@ -195,8 +216,8 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
                     'check': (stages.get('check1', ''), stages.get('check', ''), _read(tmp, 'err_check.txt')),
                     'sim': (stages.get('sim', ''), _read(tmp, 'err_sim.txt'))}
         record = _record(done.stdout)
-        csv_path = Path(tmp) / 'run_res.csv'
-        result = _try_csv(csv_path) if simulate and csv_path.is_file() else None
+        csv_path = Path(tmp) / f'run_res.{output_format}'
+        result = _try_result(csv_path, output_format) if simulate and csv_path.is_file() else None
         check = parse_check(check_text)
         ok = check['completed'] and check['balanced'] is not False and (result is not None or not simulate)
         extra = ((tmp, '<TMP>'),)
@@ -205,8 +226,10 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
                'check_text': scrub(check_text, extra).strip(), 'check': check, 'diag': scrub(diag, extra),
                'ok': ok, 'result': result, 'simulate': simulate, 'sim_options': scrub(record['simulationOptions'], extra),
                'sim_messages': scrub(record['messages'], extra), 'omc_stdout': scrub(done.stdout, extra).strip(), 'omc_stderr': scrub(done.stderr, extra).strip(),
-               'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode,
+               'build_log': scrub(build_log, extra).strip(), 'returncode': done.returncode, 'output_format': output_format,
                'stages': {k: scrub('\n'.join(dict.fromkeys(s.strip() for s in v if s.strip())), extra) for k, v in by_stage.items()}}
+        if result_bytes:
+            out['result_bytes'] = csv_path.read_bytes() if csv_path.is_file() else None
         return out
     finally:
         if not keep:

@@ -17,8 +17,10 @@ CHAPTER = (ROOT / 'book/chapters/07-msl.md').read_text(encoding='utf-8')
 EXERCISE = (ROOT / 'book/exercises/07.md').read_text(encoding='utf-8')
 SUMMARY = mu.summary()
 # MSL の部品を引くこと自体が主題の実験のモデル（S272、language L3-1 の StateGraph）。07 章が数えるのは教材の package.mo で、ここは範囲の外。
-# 許すのは名前を決めたこの 3 ファイルだけ（フォルダごとは許さない）。test_hvac_hx.py の見張りも同じ表を読む
-MSL_BY_DESIGN = frozenset({'language-experiments/events/sm/SmStateGraph.mo', 'language-experiments/events/sm/BrokenSmNoRoot.mo', 'language-experiments/events/sm/BrokenSmNoInitial.mo'})
+# 許すのは名前を決めたこの 4 ファイルだけ（フォルダごとは許さない）。test_hvac_hx.py の見張りも同じ表を読む
+# 4 つ目は language L2-11 の TableRoom（MSL の CombiTimeTable を引くことが主題。S280）
+MSL_BY_DESIGN = frozenset({'language-experiments/events/sm/SmStateGraph.mo', 'language-experiments/events/sm/BrokenSmNoRoot.mo', 'language-experiments/events/sm/BrokenSmNoInitial.mo',
+                           'language-experiments/data/TableRoom.mo'})
 
 
 def table_rows(text, first_cell):
@@ -43,10 +45,11 @@ class Counts(unittest.TestCase):
                 self.assertIsNone(re.search(r'\bModelica\.\w', path.read_text(encoding='utf-8')), path.name)
 
     def test_the_by_design_table_is_small_and_every_file_in_it_really_names_msl(self):
-        self.assertEqual(len(MSL_BY_DESIGN), 3)
+        self.assertEqual(len(MSL_BY_DESIGN), 4)
         for rel in MSL_BY_DESIGN:
             text = (ROOT / 'src/Modelica' / rel).read_text(encoding='utf-8')
-            self.assertIsNotNone(re.search(r'\bModelica\.StateGraph\.', text), rel)
+            want = r'\bModelica\.Blocks\.Sources\.CombiTimeTable\b' if rel.endswith('/TableRoom.mo') else r'\bModelica\.StateGraph\.'
+            self.assertIsNotNone(re.search(want, text), rel)
         # 同じフォルダの、StateGraph を使わないモデルは、見張りの中に残る
         for rel in ('language-experiments/events/sm/SmWhen.mo', 'language-experiments/events/sm/SmSpec.mo', 'language-experiments/events/ThermoWhen.mo'):
             self.assertNotIn(rel, MSL_BY_DESIGN)

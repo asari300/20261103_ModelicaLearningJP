@@ -16229,6 +16229,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。`simulate` の項の引数 `outputFormat`（既定 `\"mat\"`）と `variableFilter`（名前全体に当たる正規表現）を読んだ。ほかの項は読んでいない【未確認】。（S280）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "`getDocumentationAnnotation`「Returns the Documentation annotation defined in the class.」入力は TypeName、出力は String out[3]「{info,revision,infoHeader}」。`getClassComment`「Returns a class's comment.」`getAnnotationNamedModifiers`「Returns the names of the modifiers in the given annotation.」入力は TypeName と String（注記の名前）、出力は String[:]。",
@@ -16379,6 +16386,69 @@
         }
       ],
       "evidence": "FirstExample（InitialStep・Transition・Step の接続）、PartialStep（localActive = pre(newActive)、cardinality の assert）、PartialTransition（enableFire = localCondition and inPort.available and not outPort.occupied、enableTimer・waitTime）、Transition（condition）。UsersGuide の CompositeStep の説明の見出し。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1267,
+      "title": "OpenModelica 利用者の手引き 1.27: Technical Details の「The MATv4 Result File Format」（掘り下げ language L1-7）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/technical_details.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S280）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "「The MATv4 Result File Format」の節を全部読んだ。6 つの行列（`Aclass`・`name`・`description`・`dataInfo`・`data_1`・`data_2`）、`Aclass` の 4 行目が `binTrans` のときの転置、`dataInfo` の 4 つの数（表・番号・補間・外挿）、負の番号が符号を反転した別名であること。`data_2` の説明（1 行が 1 変数）と `binTrans`（全部の行列を転置する）の関係は、手元の 1 例と手引きの文が合わない【未確認】。`binNormal` の形は読んでいない。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1268,
+      "title": "Modelica Standard Library 4.1.0 の Blocks/Sources.mo の CombiTimeTable（掘り下げ language L2-11）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Sources.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の raw ファイルを保存し、読んだ。要約を経由していない）。読んだ範囲は evidence に書いた。ほかのブロックは読んでいない【未確認】。手元の omc が読み込む MSL 4.1.0 の同じブロックと差が無いことを確かめた。（S280）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`CombiTimeTable` の宣言（`table`・`tableOnFile`・`tableName`・`fileName`・`delimiter`・`nHeaderLines`・`columns`・`smoothness`・`extrapolation`・`timeEvents`・`timeScale`・`startTime`・`shiftTime`・`offset`）、式（外部オブジェクト `ExternalCombiTimeTable`、`getNextTimeEvent`）、説明の節（テキストと CSV の形式、`#1` の宣言、拡張子 `.csv` では `tableName` が要らないこと、滑らかな補間は時刻が単調増加であること）。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1269,
+      "title": "Modelica Standard Library 4.1.0 の Blocks/Types.mo の Smoothness・Extrapolation・TimeEvents（掘り下げ language L2-11）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Types.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の raw ファイルを保存し、読んだ。要約を経由していない）。読んだ範囲は evidence に書いた。ほかの型は読んでいない【未確認】。（S280）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "列挙型 `Smoothness`（LinearSegments・ContinuousDerivative・ConstantSegments・MonotoneContinuousDerivative1・MonotoneContinuousDerivative2・ModifiedContinuousDerivative）、`Extrapolation`（HoldLastPoint・LastTwoPoints・Periodic・NoExtrapolation）、`TimeEvents`（Always・AtDiscontinuities・NoTimeEvents）の名前と説明の文。",
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-29"

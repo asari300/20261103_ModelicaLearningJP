@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Room that reads the same table in three ways</title>
+<desc>Room temperature for 5 hours when the outside temperature and the heater power come from one six-row table read by linear segments, constant segments and a smooth interpolation; the dashed line is the outside temperature of the linear reading.</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="343.04" x2="698" y2="343.04" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="347.04" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">4</text>
+<line x1="78" y1="274.89" x2="698" y2="274.89" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="278.89" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">6</text>
+<line x1="78" y1="206.75" x2="698" y2="206.75" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="210.75" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">8</text>
+<line x1="78" y1="138.60" x2="698" y2="138.60" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="142.60" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="70.46" x2="698" y2="70.46" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="74.46" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">12</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="209.15" y1="354" x2="209.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="209.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.2</text>
+<line x1="328.38" y1="354" x2="328.38" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="328.38" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.4</text>
+<line x1="447.62" y1="354" x2="447.62" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="447.62" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.6</text>
+<line x1="566.85" y1="354" x2="566.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="566.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.8</text>
+<line x1="686.08" y1="354" x2="686.08" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="686.08" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,138.60 106.48,138.53 123.04,138.32 139.60,137.98 156.16,137.50 172.72,136.90 189.28,136.17 205.84,135.32 222.40,134.35 238.96,133.26 255.52,132.06 272.08,130.75 288.64,129.33 305.20,127.80 321.76,126.18 338.32,124.45 354.88,122.63 371.44,120.71 388.00,118.70 404.56,116.59 421.12,114.40 437.68,112.12 454.24,109.76 470.80,107.32 487.36,104.80 503.92,102.20 520.48,99.52 537.04,96.77 553.60,93.95 570.16,91.05 586.72,88.09 603.28,85.06 619.84,81.97 636.40,78.81 652.96,75.59 669.52,72.30 686.08,68.96" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,138.60 106.48,138.60 123.04,138.60 139.60,138.60 156.16,138.60 172.72,138.60 189.28,138.60 205.84,138.60 222.40,138.60 238.96,138.60 255.52,138.60 272.08,138.60 288.64,138.60 305.20,138.60 321.76,138.60 338.32,138.60 354.88,138.60 371.44,138.60 388.00,138.60 404.56,138.60 421.12,138.60 437.68,138.60 454.24,138.60 470.80,138.60 487.36,138.60 503.92,138.60 520.48,138.60 537.04,138.60 553.60,138.60 570.16,138.60 586.72,138.60 603.28,138.60 619.84,138.60 636.40,138.60 652.96,138.60 669.52,138.60 686.08,138.60" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="89.92,138.60 106.48,138.52 123.04,138.28 139.60,137.89 156.16,137.36 172.72,136.69 189.28,135.89 205.84,134.97 222.40,133.93 238.96,132.78 255.52,131.52 272.08,130.16 288.64,128.70 305.20,127.14 321.76,125.49 338.32,123.75 354.88,121.93 371.44,120.03 388.00,118.04 404.56,115.97 421.12,113.83 437.68,111.61 454.24,109.32 470.80,106.96 487.36,104.52 503.92,102.01 520.48,99.43 537.04,96.77 553.60,94.05 570.16,91.25 586.72,88.37 603.28,85.42 619.84,82.40 636.40,79.30 652.96,76.12 669.52,72.86 686.08,69.52" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<polyline points="89.92,138.60 106.48,144.28 123.04,149.96 139.60,155.64 156.16,161.32 172.72,166.99 189.28,172.67 205.84,178.35 222.40,184.03 238.96,189.71 255.52,195.39 272.08,201.07 288.64,206.75 305.20,212.42 321.76,218.10 338.32,223.78 354.88,229.46 371.44,235.14 388.00,240.82 404.56,246.50 421.12,252.18 437.68,257.86 454.24,263.53 470.80,269.21 487.36,274.89 503.92,280.57 520.48,286.25 537.04,291.93 553.60,297.61 570.16,303.29 586.72,308.96 603.28,314.64 619.84,320.32 636.40,326.00 652.96,331.68 669.52,337.36 686.08,343.04" fill="none" stroke="#8a5a44" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#1f6fb2" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">T, linear segments</text>
+<line x1="238" y1="24" x2="256" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="262" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">T, constant segments</text>
+<line x1="412" y1="24" x2="430" y2="24" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="436" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">T, smooth (ContinuousDerivative)</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#8a5a44" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">Tout, linear segments</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">temperature (degC)</text>
+</svg>

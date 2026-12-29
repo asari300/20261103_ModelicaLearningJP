@@ -1,7 +1,7 @@
 """Modelica 言語と道具の掘り下げ資料 events の L3-1「状態機械」（S272）の試験。標準ライブラリだけ、通信しない、omc を呼ばない。
 
 - 3 つの書き方（when と Integer・MSL の StateGraph・仕様 17 章の状態機械）の .mo が、同じ室・同じサーモスタット（L1-3 の ThermoWhen）の定数を持つこと。
-  MSL の名前を引くのは、07 章の見張りが名前で許す 3 ファイルだけ（tests/test_ch07_msl_usage.py の MSL_BY_DESIGN）
+  MSL の名前を引くのは、07 章の見張りが名前で許す 3 ファイルだけ（tests/test_ch07_msl_usage.py の MSL_BY_DESIGN のうち、このフォルダの分）
 - 17 章の状態機械の入切は時計の刻みに載る。その厳密な解（language_events.clocked_*）の性質と、記録（data/language-events/sm_*、手元の omc 1.28.0-dev.beta.2）との一致
 - ページ l3-1-state-machines.md の数字と主張を 1 つずつ。診断は鍵の語だけ
 - ノートの STRICT の照合（_dd_language.sm_live_all）を、omc なしで（代役の結果で）動かす。必須なのは SmWhen・SmStateGraph・SmSpec（dt = 1 と 10）の式と変数の数・室温・暖房の時間・切り替えの回数（S279。1.27.2 の run 52516679096 で動いた）。壊した 5 本は落とさない
@@ -71,9 +71,9 @@ class Models(unittest.TestCase):
 
     def test_msl_is_named_only_by_the_three_files_the_chapter_7_watch_allows(self):
         named = {p.stem for p in SM.glob('*.mo') if re.search(r'\bModelica\.\w', p.read_text(encoding='utf-8'))}
-        self.assertEqual(named, {Path(rel).stem for rel in MSL_BY_DESIGN})
-        for rel in MSL_BY_DESIGN:
-            self.assertTrue(rel.startswith('language-experiments/events/sm/'))
+        here = {rel for rel in MSL_BY_DESIGN if rel.startswith('language-experiments/events/sm/')}
+        self.assertEqual(len(here), 3)
+        self.assertEqual(named, {Path(rel).stem for rel in here})
 
     def test_what_each_model_does_and_what_the_broken_ones_leave_out(self):
         self.assertIn('when {T > Thigh and pre(mode) == 2, T < Tlow and pre(mode) == 1} then', mo('SmWhen'))

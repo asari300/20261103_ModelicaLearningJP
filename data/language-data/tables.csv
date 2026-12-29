@@ -1,0 +1,12 @@
+key,mods,stop_s,equations,variables,rows,last_time,max_T_error_all_rows,max_Tout_error_all_rows,max_Q_error_all_rows,time_events,state_events,steps,repeated_times,T_last,Tout_last,Q_last,error_test_failures
+linear,,18000,8,8,186,18000,4.40053238e-09,2.66453526e-15,1.70530257e-13,4,0,440,5,7.25478565,6,300,11
+constant,smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments,18000,8,8,186,18000,5.96838134e-09,0,0,4,0,363,5,4.80337955,6,300,1
+smooth,smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative,18000,8,8,182,18000,,,,0,0,467,1,6.1228447,6,300,41
+hold,extrapolation=Modelica.Blocks.Types.Extrapolation.HoldLastPoint,28800,8,8,295,28800,5.49823831e-09,2.66453526e-15,1.70530257e-13,5,0,584,6,11.6810954,6,300,3
+last2,,28800,8,8,295,28800,1.097699e-08,7.10542736e-15,4.54747351e-13,5,0,586,6,35.2438356,24,1200,2
+periodic,extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic,28800,8,8,297,28800,4.40053238e-09,2.66453526e-15,2.84217094e-13,7,0,694,8,14.0016406,8,0,14
+shift,startTime=7200,28800,8,8,296,28800,5.6036793e-09,7.10542736e-15,2.84217094e-13,6,0,726,7,14.1206353,12,600,6
+jump,"table=[0,10,0;1,4,0;1,4,600;3,8,600;3,8,0;5,6,0]",18000,8,8,184,18000,5.80769921e-09,8.8817842e-16,0,2,0,327,3,8.38463437,6,0,9
+noevents,timeEvents=Modelica.Blocks.Types.TimeEvents.NoTimeEvents,18000,8,8,182,18000,1.27672877e-08,2.66453526e-15,1.70530257e-13,0,0,412,1,7.25478564,6,300,57
+file_txt,"tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt""",18000,8,8,186,18000,4.40053238e-09,2.66453526e-15,1.70530257e-13,4,0,440,5,7.25478565,6,300,11
+file_csv,"tableOnFile=true,fileName=""tout_q.csv"",nHeaderLines=1",18000,8,8,186,18000,4.40053238e-09,2.66453526e-15,1.70530257e-13,4,0,440,5,7.25478565,6,300,11
