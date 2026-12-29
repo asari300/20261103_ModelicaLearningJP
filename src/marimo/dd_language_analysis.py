@@ -1,0 +1,196 @@
+import marimo
+
+__generated_with = "0.26.0"
+app = marimo.App(width="medium")
+
+
+@app.cell(hide_code=True)
+def _():
+    import marimo as mo
+    import _dd_language as dd
+
+    return dd, mo
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    # linearize で A・B・C・D を取り、極と伝達関数を読む
+
+    ページ: [L1-6 linearize と状態空間の入口](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../../book/deep-dive/language/l2-10-poles-tf.md)。確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)。
+
+    - 動かすもの: P 制御のゲイン Kp の選択（極と時定数。閉じた式）、PI 制御の Kp の選択（極と減衰比、ステップ応答）、omc のボタン（モデルを実際に動かして線形化する）。
+    - 見るもの: omc の A・B・C・D と手計算の行列の差、状態の並び、極と伝達関数、ステップ応答。
+    - 確かめること: 手で書いた行列は omc の線形化と合う。ゲインを上げると P 制御の極は左へ動く。積分を足すと次数が 1 上がる。
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _counts = {r["case"]: r for r in dd.read_rows("analysis", "counts.csv")}
+    _diff = {}
+    for _r in dd.read_rows("analysis", "matrices.csv"):
+        _diff.setdefault(_r["case"], {})[_r["matrix"]] = float(_r["max_abs_diff_vs_hand"])
+    _lines = ["| モデル | 状態（omc の並び） | 式・変数 | A の最大の差 | B の最大の差 |", "| --- | --- | --- | --- | --- |"]
+    for _m in ("LinRoom1", "LinRoom2", "LinLoopP", "LinLoopPI", "LinLoopPID"):
+        _c = _counts[_m]
+        _lines.append(f"| {_m} | {_c['states']} | {_c['equations']} | {_diff[_m]['A']:.1e} | {_diff[_m]['B']:.1e} |")
+    mo.md("\n".join([
+        "## スライド 1: omc の A・B・C・D は、手計算の行列と合う",
+        "",
+        "部屋 1 室・2 室と、PID を式で書いて閉じた形（P・PI・PID）を、omc の `linearize` で線形化した（手元の記録）。2 室の状態は宣言の順（Tliving、Tbedroom）でなく名前の順（Tbedroom、Tliving）に並んだ。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _lines = ["| 場合 | 線形化した時刻 | 線形化した点の T（K） | A（omc） | A（手計算） |", "| --- | --- | --- | --- | --- |"]
+    for _r in dd.read_rows("analysis", "rad.csv"):
+        _lines.append(f"| {_r['mods']} | {float(_r['linearized_at']):g} s | {float(_r['T_at_linearization_omc']):.4f} | {float(_r['A_omc']):.4e} | {float(_r['A_hand_at_omc_T']):.4e} |")
+    mo.md("\n".join([
+        "## スライド 2: 非線形のモデルでは、線形化する点で A が変わる",
+        "",
+        "放射と対流で熱を失う部屋は、`A = -(4 Gr T^3 + Gc) / C` が温度で変わる。T0 を替えるか、線形化する時刻を替えると、A も替わった。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## 解説
+
+    - `linearize` は、`input`・`output` を付けた量を入力・出力として、`der(x) = A x + B u`・`y = C x + D u` の行列を書く。付けないと、`m`・`p` が 0 の行列が出る（エラーにならない）。
+    - 状態の並びは、手計算の行列の並びとは限らない。ファイルの `x_<名前>` の行で対応を読む。
+    - 極は A の固有値。実部がすべて負なら、状態は 0 に向かって減衰する。
+    - 伝達関数は `C (sI - A)^-1 B + D`。分母は A の特徴多項式で、極と同じ。
+    - 手を動かす所は、下の「対話」と「`.mo` の実行」。
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    kp_p = mo.ui.dropdown(options={f"Kp = {k}": k for k in (0.05, 0.2, 0.5, 1.0, 2.0)}, value="Kp = 0.2", label="P 制御のゲイン Kp（1/K）")
+    mo.vstack([mo.md("## 対話 1: P 制御のゲインと極\n\n1 室を P 制御で閉じた系の極は `-(G + Qmax Kp) / C`。閉じた式。omc は使わない。"), kp_p])
+    return (kp_p,)
+
+
+@app.cell(hide_code=True)
+def _(dd, kp_p, mo):
+    _kp = kp_p.value
+    _pole = dd.AL.eigenvalues(dd.AL.loop_hand("P", kp=_kp)["A"])[0].real
+    mo.md("\n".join([
+        f"Kp = {_kp:g} 1/K のとき、極は {_pole:.4e} 1/s、時定数は {-1.0 / _pole:.1f} s。",
+        "",
+        "ゲインを上げるほど極は左へ動き、時定数は短くなる。1 次の系なので、極は実軸の上にとどまる。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    kp_pi = mo.ui.dropdown(options={f"Kp = {k}": k for k in (0.05, 0.2, 0.5, 1.0)}, value="Kp = 0.2", label="PI 制御のゲイン Kp（1/K）")
+    mo.vstack([mo.md("## 対話 2: PI 制御の極とステップ応答\n\nKi = 2e-4 のまま Kp を替える。極は 2 つ（次数が 1 上がる）。伝達関数のステップ応答（高さ 1 K）。閉じた式。"), kp_pi])
+    return (kp_pi,)
+
+
+@app.cell(hide_code=True)
+def _(dd, kp_pi, mo):
+    _kp = kp_pi.value
+    _poles = dd.AL.eigenvalues(dd.AL.loop_hand("PI", kp=_kp)["A"])
+    _text = "、".join(f"{p.real:.4e}{p.imag:+.4e}j" if abs(p.imag) > 0 else f"{p.real:.4e}" for p in _poles)
+    mo.vstack([
+        mo.md("\n".join([
+            f"Kp = {_kp:g} 1/K、Ki = 2e-4 のとき、極は {_text}。",
+            "",
+            "虚部があれば、振動しながら収まる（減衰振動）。虚部が無ければ、振動しない。",
+        ])),
+        mo.Html(dd.analysis_step_chart(("P", "PI"), kp=_kp)),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.analysis_record_checks()
+    _n, _bad = dd.require(_checks)
+    mo.md("\n".join([
+        "## ページの数字との照合",
+        "",
+        "記録（`data/language-analysis/`）が、厳密に決まる量と合っているかを見る。式と変数の数、手計算の行列との要素ごとの差、手計算の行列の伝達関数のステップ応答と状態の時間応答との最大誤差、放射の部屋の T と、線形化した点の A。",
+        "",
+        "| 項目 | 値 |",
+        "| --- | --- |",
+        f"| 比べた量の数 | {_n} |",
+        f"| 合わなかった数 | {_bad} |",
+        f"| 数値の線形化の相対差の許容 | {dd.AL_LIN_RTOL:.0e} |",
+        "",
+        *([dd.describe(c) for c in dd.failures(_checks)] or ["0 なら、記録は厳密に決まる量と合っている。"]),
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _p = dd.provenance("analysis")
+    mo.md("\n".join([
+        "## `.mo` の実行: analysis のモデルを omc で動かす",
+        "",
+        "`src/Modelica/language-experiments/analysis/` のモデルを 1 つずつ omc で検査し、実行し、同じ呼び出しの中で `linearize` する（omc は 10 回）。必ず読むのは、式と変数の数、状態の時間応答と、手計算の行列の伝達関数のステップ応答との最大誤差、放射の部屋の T の最大誤差。",
+        "`linearize` が書くファイルの有無・状態の並び・行列の値・数値か記号かは、版で変わりうる。起きたことを `LANG-DIAG` の行に出し、落とさない。",
+        "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値。",
+        "",
+        "| 項目 | 値 |",
+        "| --- | --- |",
+        f"| 記録した omc | {_p['omc']} |",
+        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    run_omc = mo.ui.run_button(label="omc で analysis のモデルを実行する")
+    mo.hstack([run_omc, mo.md("omc あり" if dd.common.omc_path() else "omc が PATH に無い（押しても未実行）")])
+    return (run_omc,)
+
+
+@app.cell(hide_code=True)
+def _(dd, mo, run_omc):
+    mo.stop(not (run_omc.value or dd.STRICT))
+    assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
+    mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
+    _checks = dd.analysis_live_all()
+    _n, _bad = dd.require(_checks)
+    _version = dd.O.omc_version()
+    mo.md("\n".join([
+        f"**実行した（この機械の omc {_version}）**: {_n} 件の量を、手計算の行列のステップ応答・RK4・式と変数の数と比べた。合わなかったのは {_bad} 件。",
+        "",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+        "",
+        "教材の数値の根拠にはしない。根拠は記録（手元の 1.28.0-dev.beta.2）と、main に入ったあとの CI の run。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## 次に読む
+
+    - PID の調整を時間応答で評価する: [28 章](../../book/chapters/28-controls.md)
+    - 固有値と刻みの安定: [ソルバー L1-5](../../book/deep-dive/solvers/l1-5-stiffness.md)・[L2-3](../../book/deep-dive/solvers/l2-3-stability-regions.md)
+    - 確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)
+    """)
+    return
+
+
+if __name__ == "__main__":
+    app.run()

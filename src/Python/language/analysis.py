@@ -26,6 +26,7 @@ C1, C2, G1, G2, GW = 1e6, 5e5, 100.0, 60.0, 200.0
 RC, GR, GC, TOUT = 2e5, 1e-7, 0.5, 290.0
 U_RAD = 100.0
 STOP, INTERVAL, TOLERANCE = 20000.0, 200.0, 1e-10
+DUMP_FLAG = '--linearizationDumpLanguage=modelica'      # linearize が linearized_model.mo を書く形（1.27 の手引きは、この旗の既定を none と書く）
 
 
 # --- small matrix and polynomial helpers ------------------------------------------------------------------------------------

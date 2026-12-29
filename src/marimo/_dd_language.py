@@ -1430,10 +1430,25 @@ AL_RESP_OMC_TOL = 1e-4   # 線形化した行列から作ったステップ応�
 AL_STATES = {'LinRoom1': 'T', 'LinRoom2': 'Tbedroom Tliving', 'LinLoopP': 'T', 'LinLoopPI': 'T xI', 'LinLoopPID': 'T xI xf', 'LinRad': 'T'}
 
 
+AL_RUNS = {}      # analysis_live_all の 1 回の呼び出しの中だけの、omc の実行の結果（同じモデルを同じ引数で 2 回掛けない。S276 の依頼）
+
+
 def _al_run(model, mods='', simulate=True, linearize_at=None, options=''):
-    """experiment の値と method を明示して動かす。linearize_at を渡すと、同じ omc の実行の中で線形化もする（その結果は必須にしない）。"""
+    """experiment の値と method を明示して動かす。linearize_at を渡すと、同じ omc の実行の中で線形化もする（その結果は必須にしない）。
+    同じ (model, mods, linearize_at, options) は、analysis_live_all の中では 1 回しか動かさない（simulate の結果を持つ実行を、線形化だけの要求にも使う）。"""
+    key = (model, mods, linearize_at, options)
+    if key in AL_RUNS and (AL_RUNS[key]['simulate'] or not simulate):
+        return AL_RUNS[key]
+    run = _al_run_omc(model, mods, simulate, linearize_at, options)
+    AL_RUNS[key] = run
+    return run
+
+
+def _al_run_omc(model, mods='', simulate=True, linearize_at=None, options=''):
     e = experiment_of(ANALYSIS, model)
     extra = {'linearize_at': linearize_at} if linearize_at is not None else {}
+    if linearize_at is not None:
+        options = f'{AL.DUMP_FLAG} {options}'.strip()      # 1.27 の手引きは、この旗の既定を none と書く。ファイルを書かせる形を明示する
     if options:
         extra['options'] = options
     run = O.run_language_model(ANALYSIS, model, mods=mods, stop_time=e['stop'], tolerance=e['tolerance'], intervals=int(round((e['stop'] - e['start']) / e['interval'])), method=METHOD,
@@ -1498,7 +1513,7 @@ def analysis_live_response():
     """部屋と閉ループ: 式と変数の数、状態の時間応答と、手計算の行列の伝達関数のステップ応答との最大誤差（全部の行）。"""
     out = []
     for m in AL_RESPONSE:
-        run = _al_run(m)
+        run = _al_run(m, linearize_at=0.0)
         _al_counts(m, run, out)
         res = result_of(run, out)
         if res is None or not need_columns(run, ['time', AL_COLUMN[m]], out):
@@ -1513,7 +1528,7 @@ def analysis_live_rad():
     out = []
     for t0 in (300.0, 350.0):
         mods = f'T0={t0:g}'
-        run = _al_run('LinRad', mods)
+        run = _al_run('LinRad', mods, linearize_at=0.0)
         _al_counts('LinRad', run, out, f'LinRad({mods})')
         res = result_of(run, out)
         if res is None or not need_columns(run, ['time', 'T'], out):
@@ -1526,7 +1541,7 @@ def analysis_live_rad():
 def analysis_live_noio():
     """入力も出力も持たない部屋: 検査は通り（式と変数の数は 3）、状態 T は一定の入力 0.5 の部屋の厳密解と合う。"""
     out = []
-    run = _al_run('LinNoIO')
+    run = _al_run('LinNoIO', linearize_at=0.0)
     _al_counts('LinNoIO', run, out)
     res = result_of(run, out)
     if res is not None and need_columns(run, ['time', 'T'], out):
@@ -1535,8 +1550,14 @@ def analysis_live_noio():
 
 
 def analysis_live_all():
-    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態の時間応答の誤差だけ。linearize は呼ばない（版で変わる形は analysis_live_version_dependent）。"""
-    return guarded('analysis の部屋と閉ループ', analysis_live_response) + guarded('analysis の放射の部屋', analysis_live_rad) + guarded('analysis の入出力の無い部屋', analysis_live_noio)
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態の時間応答の誤差だけ。linearize の結果は、同じ omc の呼び出しで得て LANG-DIAG に出すだけ（版で変わる形。落とさない）。
+    omc の呼び出しは 10 回: 部屋と閉ループ 5、放射 2、入出力の無い部屋 1（どれも simulate と linearize を 1 回に）、放射の 20000 s での線形化 1、記号の線形化 1。"""
+    AL_RUNS.clear()
+    try:
+        return (guarded('analysis の部屋と閉ループ', analysis_live_response) + guarded('analysis の放射の部屋', analysis_live_rad) + guarded('analysis の入出力の無い部屋', analysis_live_noio)
+                + analysis_live_version_dependent())
+    finally:
+        AL_RUNS.clear()
 
 
 def _al_observe(model, mods='', at=0.0, options='', label=None):
@@ -1569,7 +1590,7 @@ def _al_observe(model, mods='', at=0.0, options='', label=None):
 
 
 def analysis_live_version_dependent():
-    """版で変わる形（linearize が書くファイルの形・状態の並び・数値か記号か・時刻）。起きたことを LANG-DIAG に出し、落とさない。"""
+    """版で変わる形（linearize が書くファイルの形・状態の並び・数値か記号か・時刻）。起きたことを LANG-DIAG に出し、落とさない。analysis_live_all の中から呼ぶ（その実行の結果を使い回す）。"""
     out = []
     for m in AL_RESPONSE + ('LinNoIO',):
         out += guarded(f'analysis の linearize（{m}）', lambda m=m: [_al_observe(m)])
@@ -1590,4 +1611,4 @@ def analysis_step_chart(kinds=('P', 'PI', 'PID'), kp=AL.KP, horizon=8000.0):
     colors = {'P': BLUE, 'PI': RED, 'PID': GREEN}
     series = [{'name': f'{k}', 'x': ts, 'y': AL.step_of(AL.loop_hand(k, kp=kp), ts), 'color': colors[k]} for k in kinds]
     return chart(series, title='Step response of the closed loop', desc='Room temperature for a 1 K step of the set point, for P, PI and PID control.',
-                 x_label='time (s)', y_label='temperature rise (K)', y_min=0, y_max=1.6)
+                 x_label='time (s)', y_label='temperature rise (K)', y_min=0, y_max=2.0)

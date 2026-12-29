@@ -33,7 +33,7 @@ RAD_CASES = (('T0=300', 0.0), ('T0=350', 0.0), ('T0=350', STOP))
 
 def run(model, mods='', simulate=True, at=0.0, options=''):
     R.guard(model + mods)
-    return O.run_language_model(SHARE, model, mods=mods, stop_time=STOP, tolerance=TOL, intervals=INTERVALS, method='dassl', simulate=simulate, linearize_at=at, options=options)
+    return O.run_language_model(SHARE, model, mods=mods, stop_time=STOP, tolerance=TOL, intervals=INTERVALS, method='dassl', simulate=simulate, linearize_at=at, options=f'{AN.DUMP_FLAG} {options}'.strip())
 
 
 def g(x):
