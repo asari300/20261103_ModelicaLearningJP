@@ -1,0 +1,60 @@
+# S281 `language-annot-audit`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-29 |
+| ブランチ | `feature/s281-language-annot-audit` |
+| worktree | `.git-worktree/s281-language-annot-audit` |
+| Phase | 本編の掘り下げ資料（言語と道具） |
+| セッション文書 | `doc/sessions/S281-language-annot-audit/` |
+| セッション記録 | `log/sessions/` に親がコミットする |
+
+## 依頼
+
+言語の資料の `annot` の L1-4・L2-5・L3-4 と演習・モデル 25 本・記録・ノートを、書き手とは別に監査する（A）。CI の omc 1.27.2（run 52521479302、main の 7fc973f）で初めて動いた L3-4 の値を、ページ・台帳・写し・ノートに反映する（B）。書き手の試験の合格は根拠にしない。
+
+## 決めたこと
+
+- 数字は、`annot.py` を使わない計算（`data/language-annot-audit-2026-12/indep_numbers.py`。閉じた形・Runge-Kutta・Euler の写像・`.mo` の自前の走査）で、結果の全部の行を測り直した。ページ・演習の数字は、L2-5 の `33.97`（-11966 W を出す値は 33.966）を除いて全部合った。結果は 102 行（100 区間 + 最後の時刻の重なり）。
+- 仕様 4・18・19 章と手引き 3 ページを原文で取得した（6 回、すべて HTTP 200、既定の UA）。引用の対応は `spec_checks.csv`（43 行、本文の文言が取得した文書の中にあることを確かめて書いた）。
+- 手元の omc（1.28.0-dev.beta.2）で、単位の形（13 形）、検査の原因、`uses` の読み込みの順（5 通り）、`saveModel`、旗、Documentation の API を足した（`omc_probes.py`、約 85 秒、1 回）。
+- 旗なしの検査が単位の警告を出す原因は、手元では `checkModel` が内部の旗 `--checkModel` で単位の検査を入れるため。1.27 の手引きの一覧に `--checkModel` は無いので、1.27.2 の原因は【未確認】のまま。
+- L3-4 の API の戻り値（`info`・`revisions`・クラスのコメント・名前の一覧・`list` の `DocumentationClass`）を、ノートの必須の照合（40 件）に上げた。run 52521479302 と手元で同じだった量だけで、`infoHeader`（3 つ目）は 1.27.2 のログに無いので見ない。omc の実行は増やしていない。
+- 書き手の試験の期待を、事実が変わった所だけ直した（`L3-4（準備中）`、`原因は確かめていません`、`1.27.2 ではこの L3-4 のモデルは未実行です`、API は落ちない、字数の上限 3900・3800 → 4000）。各所に S281 の注を付けた。検査は強くなった（弱めてはいない）。
+- 参考文献の番号 [1277]〜[1281] は使っていない（引いた出典は既存の [1212]〜[1219]）。
+- 本文の字数は L1-4 3699 → 3914、L2-5 3440 → 3787、L3-4 3277 → 3906（上限 4000）。
+
+## やったこと
+
+- ページ 3 本（L1-4: `uses` の順・`saveModel`・旗・リンク。L2-5: 原因・単位の形の表・丸め。L3-4: 1.27.2 の事実・`infoHeader`・`figures`・MSL の行番号）、ノート `_dd_language.py`（`doc_live_api` を必須の照合に）・`dd_language_units.py`（文面）。
+- 記録 `data/language-annot-audit-2026-12/`（独立の計算・手元の omc の実験・仕様の引用・抽出と台帳の道具）、`data/language-ci-1272/diag_run52521479302.csv`（9 ラベル、91 行）と `provenance.md`、`ci_runs.csv` に 1 行・`ci_jobs.csv` に 15 行。
+- 監査報告 `doc/audit/2026-12-29-language-annot-pages.md`（指摘 8 件）。
+- 新しい試験 `tests/test_language_annot_audit.py`（43 件、`validation_groups.json` に登録）。書き手の試験 2 本の期待の直し。
+- セッション文書、索引・計画の各 1 行、yomiyasu の記録。
+
+## 検証
+
+実行した（手元の omc 1.28.0-dev.beta.2）と、CI の写しだけを読んだ（1.27.2。手元に無い）を分ける。
+
+- 新しい試験 43 件と、書き手の `test_language_annot`・`test_language_documentation` を合わせて 151 件が通った。ほか 19 モジュール（`test_ci_run_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_*`・`test_ch07_msl_usage`・`test_curriculum_gaps`・`test_references_status`・`test_cards`・`test_marimo_dd_language`・`test_language_diag`・`_diag_init`・`_events`・`_arrays`・`_names`）の 637 件が通り、`test_hvac_hx`（21 件）は `PYTHONPATH=tests` で通った。
+- ノートの STRICT（`dd_language_units.py`、手元の omc、`.venv-marimo`）: 終了コード 0。`marimo check`: 終了コード 0。ブラウザの確認（1 回、omc のボタンも押した）: 部品 4・不具合 0・122 件の量が合った（142 秒）。
+- `check_docs.py`: 文書 1146 件・相対リンク 2416 件・切れ 0。`validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（707 ファイル）。`build_slides.py`・`build_catalog.py`: 変更なし。
+- ページの字数: L1-4 3914、L2-5 3787、L3-4 3906（上限 4000）。
+- 全 core・サイト・漏洩検査・manifest: 下の「締めの検査」に書いた。
+- CI: S281 自身の CI は、マージ後に親が確かめる。run の ID: 【親が記入】
+
+## 取りこぼし・逸脱
+
+- 実行した禁止の形: Python を標準入力から渡す空の heredoc を 1 回、誤って発行した（入力は空で、何も実行されなかった）。
+- 同じ重い検査（`build_figures.py --check`）を、前の実行が残っているのを見ずに 2 回重ねて動かした（どちらも正常に終わった）。
+- 取得した資料は 6 回（上限）。MSL の `Conventions.mo` が上流の v4.1.0 と同じ行かは、取得の枠が尽きて再確認していない。
+- `getErrorString` の 2 回目に 1 回目の行が戻る 1.27.2 の件と、旗なしの検査が警告する 1.27.2 の原因は【未確認】。
+
+## 残したこと
+
+- 単位の形の表・`uses` の読み込みの順・`saveModel`・`infoHeader`・`figures` は 1.27.2 で未実行。
+- 仕様 3.6 の 4 章の例（`unit = {"Nm", ...}`）と 19 章の食い違いは、ページの【未確認】に 1 文だけ。上流には連絡していない。
+
+## 締めの検査
+
+（マージのあとに書く）
