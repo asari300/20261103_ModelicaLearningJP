@@ -9,6 +9,7 @@ marimo を import しない（core で回る）。omc は動かさない。
 実際の marimo の実行と、実際の omc での照合は CI の openmodelica ジョブ（MODELICALEARNING_STRICT_OMC=1 sh scripts/marimo_check.sh）。
 """
 import ast
+import os
 import re
 import stat
 import sys
@@ -151,6 +152,56 @@ class ExperimentAnnotationAndMethod(unittest.TestCase):
         self.assertEqual(run['omc'], 'v0.0.0-fake')
         self.assertFalse(run['check']['completed'])
 
+    def fake_omc(self, tmp, body):
+        fake = Path(tmp) / 'omc'
+        fake.write_text('#!/bin/sh\ncase "$1" in --version) echo "v0.0.0-fake"; exit 0;; esac\n' + body, encoding='utf-8')
+        fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+        return str(fake)
+
+    def test_a_result_file_is_read_even_when_the_record_fields_are_empty(self):
+        # S252: CI の omc 1.27.2 で、simulate のあとの getErrorString・フィールド参照が空のまま result が None になった。結果の有無は run_res.csv の中身で決める
+        body = ("printf 'time,T[1]\\n0,0\\n60,0.5\\n' > run_res.csv\n"
+                "printf 'record SimulationResult\\n    resultFile = \"\",\\n    simulationOptions = \"\",\\n    messages = \"LOG_X | info | hello\\nsecond line\\n\",\\n    timeFrontend = 0.1\\nend SimulationResult;\\n'\n")
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'WallDirect', mods='N=2', stop_time=60.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, body))
+        self.assertEqual(run['result'], {'time': [0.0, 60.0], 'T[1]': [0.0, 0.5]})
+        self.assertIn('hello', run['sim_messages'])
+        self.assertIn('second line', run['sim_messages'])
+        self.assertIn('record SimulationResult', run['omc_stdout'])
+
+    def test_a_simulation_without_a_result_keeps_what_omc_printed(self):
+        body = "printf 'record SimulationResult\\n    resultFile = \"\",\\n    messages = \"LOG_STDOUT | error | boom\\n\",\\n    timeFrontend = 0.1\\nend SimulationResult;\\n'\necho 'warning on stderr' >&2\n"
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
+            run = O.run_language_model('arrays', 'WallDirect', mods='N=2', stop_time=60.0, tolerance=1e-10, intervals=1, omc=self.fake_omc(tmp, body))
+        self.assertIsNone(run['result'])
+        self.assertFalse(run['ok'])
+        self.assertIn('boom', run['sim_messages'])
+        self.assertIn('boom', run['omc_stdout'])
+        self.assertIn('warning on stderr', run['omc_stderr'])
+        self.assertNotIn('/tmp', run['omc_stdout'] + run['omc_stderr'] + run['sim_messages'])
+
+    def test_say_prints_the_simulation_messages_and_the_tail_of_stdout_when_a_requested_result_is_missing(self):
+        import contextlib
+        import io
+        stdout = '\n'.join(f'line {i}' for i in range(100)) + '\nError: late'
+        run = {'model': 'WallDirect', 'mods': 'N=2', 'omc': 'v1', 'check_text': 'Check of X completed successfully.', 'diag': '', 'simulate': True, 'result': None,
+               'sim_messages': 'LOG_STDOUT | error | boom\nsecond', 'omc_stdout': stdout, 'omc_stderr': 'on stderr'}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say(run)
+        lines = out.getvalue().splitlines()
+        self.assertTrue(all(l.startswith('LANG-DIAG|WallDirect(N=2)|') for l in lines))
+        text = '\n'.join(lines)
+        for word in ('boom', 'second', 'line 99', 'Error - late', 'on stderr'):
+            self.assertIn(word, text)
+        self.assertNotIn('line 10\n', text + '\n')                 # 末尾の 40 行まで
+        self.assertFalse(any('Error:' in l for l in lines))
+        out = io.StringIO()                                          # 結果が出ている、または頼んでいないときは、増やさない
+        with contextlib.redirect_stdout(out):
+            dd.say({**run, 'result': {'time': [0.0]}})
+            dd.say({**run, 'simulate': False})
+        self.assertNotIn('boom', out.getvalue())
+
     def test_diagnostic_lines_are_printed_with_the_prefix(self):
         run = {'model': 'BrokenMissingEq', 'mods': '', 'omc': 'v1', 'check_text': 'Check of X failed with 1 error(s).', 'diag': 'Error: too few\n  second line'}
         import contextlib
@@ -235,6 +286,25 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         # 手元の測定（Tolerance の 10 倍ほど = 1e-9）は通り、許容（1e-7）の少し内側でも通る。ずれの大きさで通る・通らないが変わる
         self.assertEqual(dd.failures(self.run_all(perturb=1e-9)), [])
         self.assertEqual(dd.failures(self.run_all(perturb=5e-8)), [])
+
+    def test_a_simulation_without_a_result_fails_with_a_readable_list_not_a_type_error(self):
+        # S252: CI の 1.27.2 で正しいモデルの result が None になり、`rows_of` が TypeError で落ちて、残りのモデルの診断がログに残らなかった
+        def fake(share, model, mods='', simulate=True, flags=''):
+            run = canned()(share, model, mods, simulate, flags)
+            if model in ('WallDirect', 'WallFaceFlux', 'WallSteady', 'ArrayOps', 'RangeProbe') and simulate:
+                run = {**run, 'result': None, 'ok': False, 'diag': 'first diagnostic line\nsecond'}
+            return run
+
+        with mock.patch.object(dd, 'run_language_model', fake):
+            checks = dd.arrays_live_all()                              # 例外にしない
+            bad = [c.name for c in dd.failures(checks)]
+            with self.assertRaises(AssertionError) as caught:
+                dd.require(checks, strict=True)
+        self.assertEqual(len([n for n in bad if '結果が出なかった' in n]), 5 + 3 + 2 + 2)       # 過渡 5 つの N、定常 3、2 通りの書き方 2、ArrayOps と RangeProbe 2
+        self.assertTrue(all('first diagnostic line' in n for n in bad if '結果が出なかった' in n))
+        message = str(caught.exception)
+        for word in ('WallDirect(N=2)', 'WallDirect(N=32)', 'WallSteady(N=4)', 'WallFaceFlux(N=8)', 'ArrayOps', 'RangeProbe', '結果が出なかった'):
+            self.assertIn(word, message)
 
     def test_a_wrong_equation_count_fails(self):
         checks = self.run_all(counts={('WallFaceFlux', 'N=4'): (8, 9)})

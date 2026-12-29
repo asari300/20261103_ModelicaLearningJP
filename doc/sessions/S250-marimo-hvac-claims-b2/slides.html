@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S250 hvac の marimo ノート（第 2 バッチ）の地の文の主張の監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S250 hvac の marimo ノート（第 2 バッチ）の地の文の主張の監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S250 · 2026-12-26 · hvac</span>
+  <h1>hvac の marimo ノート 6 本の地の文の主張の監査</h1>
+  <p class="lead">ヒートポンプ・配管網・公称値・蓄熱槽・熱負荷・温熱快適。手で書いた主張 115 件を、部品の端・中央・既定でない選択肢で確かめた。</p>
+  <div class="big">成り立つ <b>94</b>・条件つき <b>13</b>・誤り <b>5</b>・確かめられない <b>3</b>。文だけを、先に失敗する試験で守って直した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>第 1 バッチ（S245）と同じ型で、第 2 バッチ 6 本の地の文から主張を取り出す</li>
+    <li>書き手の試験には頼らず、関数を部品の範囲の両端・中央・既定でない選択肢で呼ぶ</li>
+    <li>成り立たない主張は、失敗する試験を先に書き、文だけを最小に直す</li>
+    <li>数字・部品・関数・既定値・ページは変えない</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>ノートごとの内訳</h1>
+  <table>
+    <tr><th>ノート</th><th>主張</th><th>成り立つ</th><th>条件つき</th><th>誤り</th><th>確かめられない</th></tr>
+    <tr><td>ヒートポンプ</td><td>18</td><td>16</td><td>2</td><td>0</td><td>0</td></tr>
+    <tr><td>配管網と弁</td><td>20</td><td>14</td><td>6</td><td>0</td><td>0</td></tr>
+    <tr><td>公称値と正則化</td><td>14</td><td>14</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>蓄熱槽</td><td>23</td><td>17</td><td>2</td><td>3</td><td>1</td></tr>
+    <tr><td>熱負荷</td><td>25</td><td>21</td><td>1</td><td>2</td><td>1</td></tr>
+    <tr><td>温熱快適</td><td>15</td><td>12</td><td>2</td><td>0</td><td>1</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">誤り</span>
+  <h1>誤りだった 5 件</h1>
+  <table>
+    <tr><th>ノート</th><th>前</th><th>後</th></tr>
+    <tr><td>蓄熱槽</td><td>層が無限なら槽の体積の 3/4 を取り出せる</td><td>全部（1）。3/4 は (50 − 20) ÷ 40 の値で、N = 10 万で θ = 0.998</td></tr>
+    <tr><td>蓄熱槽</td><td>表の「層が無限なら」に 3/4 を出す</td><td>（層が無限なら 1）</td></tr>
+    <tr><td>蓄熱槽</td><td>N を増やすと水の拡散率に近づく</td><td>比は下がり、流量 0.25 kg/s の 1000 でまだ 1 超。さらに増やすと 1 を下回る</td></tr>
+    <tr><td>熱負荷</td><td>設計負荷が大きいのは日射・内部発熱を見込まないから</td><td>最大の時刻は日射も内部発熱も 0。差の大半は換気の置き方</td></tr>
+    <tr><td>熱負荷</td><td>予熱は短いほど節約は減る</td><td>節約も増える（長いほど減る）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">条件つき</span>
+  <h1>既定では真で、別の値で偽になる主張</h1>
+  <ul>
+    <li>能力のほうが比で大きく落ちる: 7 ℃より低い側。送水 30 ℃では 14〜15 ℃で逆</li>
+    <li>弁権限を下げると流量の割合は上がる: 全開を除く。等比率が直線より小さい: 弁権限 0.5 以下で、z = 0.8・β = 1 は例外</li>
+    <li>輪の反復: 小さな輪のほうが少ないのは補正の倍率 1 以下。同時の更新は倍率 1.5 から収束しない</li>
+    <li>顕熱の最大は換気を増やすと増える: 最大の時刻の外気が設定温度より低いと減る</li>
+    <li>入れ替わる距離: 窓の脇の壁も冷たいので、符号が変わる距離はやや窓寄り</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_marimo_dd_hvac_claims_b2
+.venv-browser/bin/python scripts/marimo_browser_check.py src/marimo/dd_hvac_storage.py</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">13</span><span class="l">直す前に失敗した試験</span></div>
+    <div class="kpi"><span class="n">33</span><span class="l">通る試験</span></div>
+    <div class="kpi"><span class="n">115</span><span class="l">拾った主張</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S07">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li><code>heatpump.py:327</code> の着霜の数え方（損失 0 で 0 時間）を関数とページで直すか。既定は今のまま</li>
+    <li><code>chain_row</code> の <code>frac</code> の名前と、N が大きいときの遅さ。既定は今のまま</li>
+    <li>第 3 バッチは S251 が同じ型で確かめる</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
