@@ -211,3 +211,30 @@ def run_language_model(share, model, *, mods='', stop_time=None, tolerance=None,
     finally:
         if not keep:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+def query_language_model(share, model, statements, *, files=(), omc=None, timeout=300):
+    """Load src/Modelica/language-experiments/<share>/<model>.mo (the first name of a dotted class name is the file) and run omc API statements on it (S273, the Documentation page).
+
+    A new function: `run_language_model` is not touched.  `statements` are omc script statements without the final semicolon (`getClassComment(DocPkg.Room)`,
+    `doc := getDocumentationAnnotation(DocPkg.Room)`, `writeFile("info.html", doc[1])`); the printed value of each one is kept as written by omc (strings in quotes, escaped).
+    `files` are names of files the statements wrote in the work folder; their text is returned exactly (a string written by `writeFile` is not escaped).
+    Returns {'omc', 'outputs': [one printed text per statement], 'files': {name: text or None}, 'load_error', 'returncode'}; paths are scrubbed.  MSL is not loaded.
+    """
+    omc = omc or omc_path()
+    if omc is None:
+        raise FileNotFoundError('omc')
+    tmp = tempfile.mkdtemp(prefix='lang_q_')
+    try:
+        lines = [f'loadFile("{EXPERIMENTS / share / (model.split(".")[0] + ".mo")}");', _stage('load'), f'cd("{tmp}");']
+        lines += [f'"@@Q{i}@@"; {s}; "@@QEND@@";' for i, s in enumerate(statements)]
+        mos = Path(tmp) / 'query.mos'
+        mos.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        done = subprocess.run([omc, str(mos)], cwd=tmp, capture_output=True, text=True, timeout=timeout)
+        extra = ((tmp, '<TMP>'),)
+        found = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r'^"@@Q(\d+)@@"\n(.*?)"@@QEND@@"$', done.stdout, re.S | re.M)}
+        return {'omc': omc_version(omc), 'outputs': [scrub(found.get(i, ''), extra) for i in range(len(statements))],
+                'files': {n: (Path(tmp) / n).read_text(encoding='utf-8') if (Path(tmp) / n).is_file() else None for n in files},
+                'load_error': scrub(_stages(done.stdout).get('load', ''), extra).strip(), 'returncode': done.returncode}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

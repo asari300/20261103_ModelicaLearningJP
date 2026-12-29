@@ -1207,6 +1207,7 @@ ANNOT = 'annot'
 ANNOT_STRICT = ('AnnotPlain', 'AnnotRich', 'AnnotHide', 'AnnotEval', 'AnnotNoExp')       # どの版でも、同じ式の部屋として通るはず
 ANNOT_UNITS = ('UnitRoomPlain', 'UnitRoomDegC', 'UnitRoomDegF', 'UnitTrapWrong', 'UnitTrapRight')
 ANNOT_UNIT_TOL = 1e-5      # K。Tolerance 1e-10 は 294 K の値には相対 3e-8 K 程度で、手元の測定の最大誤差は 1.4e-7 K。罠の値の違い（260 K）を見落とさない
+ANNOT_EULER_ERROR, ANNOT_EULER_TOL = 0.0939, 5e-4      # 度。s = "euler" の T の最大誤差。手元 0.0939352、1.27.2 の run は 9.394e-02（S273）
 ANNOT_CHECKS = ('UnitCheckGood', 'UnitCheckBad', 'UnitCheckTrap', 'UnitCheckDot', 'UnitCheckString', 'UnitBadOff')
 
 
@@ -1278,6 +1279,8 @@ def annot_live_room():
         if res is None or not need_columns(run, ['time', 'T'], out):
             continue
         out.append(at_most(f'{m} の T の厳密解との最大誤差（全部の行）', AN.room_error(res), tol))
+        if m != 'AnnotHide' and need_columns(run, ['Qloss'], out):          # S273: 1.27.2 の csv にも在った（計算された変数）。HideResult の列は無い
+            out.append(at_most(f'{m} の Qloss = G (T - Tout) の厳密解との最大誤差（全部の行）', max(abs(v - AN.qloss_exact(x)) for x, v in zip(res['time'], res['Qloss'])), AN.G * tol))
         if m == 'AnnotPlain':
             plain = res
         elif plain is not None:
@@ -1305,6 +1308,8 @@ def annot_live_units():
             continue
         tset = AN.TSET_WRONG if m == 'UnitTrapWrong' else AN.TSET_K
         out.append(at_most(f'{m} の T（K）の厳密解との最大誤差（全部の行）', AN.unit_room_error(res, tset), ANNOT_UNIT_TOL))
+        if need_columns(run, ['Q'], out):          # S273: 1.27.2 の csv にも在った（計算された変数）
+            out.append(at_most(f'{m} の Q = Kp (Tset - T) の厳密解との最大誤差（全部の行）', max(abs(v - AN.unit_q_exact(x, tset)) for x, v in zip(res['time'], res['Q'])), AN.KP * ANNOT_UNIT_TOL))
         got[m] = res
         if m == 'UnitRoomPlain':
             plain = res
@@ -1317,8 +1322,8 @@ def annot_live_units():
 
 
 def annot_live_all():
-    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態 T の厳密解との差、同じ式のモデルどうしの差、構文の誤りが結果を出さないこと。"""
-    return guarded('annot の部屋', annot_live_room) + guarded('annot の壊した例', annot_live_broken) + guarded('annot の単位', annot_live_units)
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態 T と計算された Qloss・Q の厳密解との差、同じ式のモデルどうしの差、旗・ベンダー・uses を付けた室の T、構文の誤りが結果を出さないこと（1.27.2 の run で在ると確かめたものだけ）。"""
+    return guarded('annot の部屋', annot_live_room) + guarded('annot の旗・ベンダー・uses', annot_live_variants) + guarded('annot の壊した例', annot_live_broken) + guarded('annot の単位', annot_live_units)
 
 
 def _an_hide():
@@ -1363,20 +1368,25 @@ def _an_defaults_cases():
     return out
 
 
-def _an_flags_vendor_uses():
-    """__OpenModelica_simulationFlags・ベンダー固有の注釈・uses の版の違い。結果が出たら T の誤差、警告の文は LANG-DIAG。"""
+def annot_live_variants():
+    """旗・ベンダー固有の注記・uses を付けた同じ式の部屋（S273: 1.27.2 でも結果が出て、T の誤差が手元と同じ形だった）。
+    T は必須（旗の室は euler の誤差 0.094 度、ほかは厳密解との差が許容の中）。警告の文と実行の旗は LANG-DIAG に出すだけ。"""
     out = []
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
     for m in ('AnnotFlags', 'AnnotVendor', 'AnnotUsesOld', 'AnnotUsesNone'):
         run = _an_run(m)
-        res = run['result']
-        if res is None:
-            out.append(_an_note(f'{m} は、この版では結果が出なかった（診断は LANG-DIAG）'))
-        elif need_columns(run, ['time', 'T'], out):
-            err = AN.room_error(res)
-            _an_line(m, f'T max error {err:.3e}; simulationOptions: {run["sim_options"]}')
-            if m == 'AnnotFlags':
-                _an_line(m, f'statistics in messages: {"STATISTICS" in run["sim_messages"]}')
-            out.append(_an_note(f'{m} の T の最大誤差 {err:.2e}（起きたことだけ。AnnotFlags は注釈の euler が効くと大きい）'))
+        out += [compare(f'{m} の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+                compare(f'{m} の変数の数', 2.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None or not need_columns(run, ['time', 'T'], out):
+            continue
+        err = AN.room_error(res)
+        _an_line(m, f'T max error {err:.3e}; simulationOptions: {run["sim_options"]}')
+        if m == 'AnnotFlags':
+            _an_line(m, f'statistics in messages: {"STATISTICS" in run["sim_messages"]}')
+            out.append(compare(f'{m} の T の最大誤差（全部の行。注釈の euler の誤差）', ANNOT_EULER_ERROR, err, ANNOT_EULER_TOL))
+        else:
+            out.append(at_most(f'{m} の T の厳密解との最大誤差（全部の行）', err, tol))
     return out
 
 
@@ -1395,7 +1405,7 @@ def _an_unit_checks():
 def annot_live_version_dependent():
     """版で変わる形。起きたことを LANG-DIAG に出し、落とさない（STRICT は要求しない）。"""
     return (guarded('annot の HideResult', _an_hide) + guarded('annot の Evaluate', _an_override) + guarded('annot の experiment の既定', _an_defaults_cases)
-            + guarded('annot の旗・ベンダー・uses', _an_flags_vendor_uses) + guarded('annot の単位の検査', _an_unit_checks))
+            + guarded('annot の単位の検査', _an_unit_checks))
 
 
 def annot_unit_rows():
@@ -1408,6 +1418,80 @@ def annot_unit_rows():
     wrong = AN.unit_room_exact(AN.USTOP, AN.TSET_WRONG)
     rows.append((22.0, AN.TSET_WRONG, wrong, AN.to_celsius(wrong)))
     return rows
+
+
+# --- Documentation 注釈（S273。language L3-4） ---
+# DocRoom・DocPkg.Room は AnnotPlain と同じ式の部屋で、Documentation の文字列だけが違う。BrokenDoc は info の文字列に \ の無い " を書いた構文の誤り。
+# STRICT が必須にするのは、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないことだけ（1.27.2 では未実行。AnnotPlain・BrokenAnnot と同じ形）。
+# getDocumentationAnnotation などの戻り値は、版で変わりうるので、起きたことを LANG-DIAG に出すだけ（落とさない。1.27.2 の run を読んでから必須に上げるか決める）
+
+DOC_ROOMS = ('DocRoom', 'DocPkg.Room')
+
+
+def doc_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。式と変数の数、T の厳密解との差、.mo に書いた文字列と API が返した文字列の同じさ、タグの数。omc を使わない。"""
+    out = []
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for r in read_rows(ANNOT, 'doc_runs.csv'):
+        if r['equations'] == '':
+            continue
+        out += [compare(f"{r['model']} の式の数", 2.0, float(r['equations']), 0), compare(f"{r['model']} の変数の数", 2.0, float(r['variables']), 0),
+                at_most(f"{r['model']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), tol)]
+        if r['max_T_difference_vs_AnnotPlain'] != '':
+            out.append(at_most(f"{r['model']} と AnnotPlain の T の最大差（全部の行）", float(r['max_T_difference_vs_AnnotPlain']), tol))
+    src = {**AN.documentation_sources('DocRoom'), **AN.documentation_sources('DocPkg')}
+    for r in read_rows(ANNOT, 'doc.csv'):
+        want = src.get(r['class'], {'info': '', 'revisions': ''})
+        tags = AN.html_counts(want['info'])
+        out += [compare(f"{r['class']} の info の文字数（.mo に書いた数と API が返した数）", float(len(want['info'])), float(r['api_info_chars']), 0),
+                compare(f"{r['class']} の revisions の文字数", float(len(want['revisions'])), float(r['api_revisions_chars']), 0),
+                compare(f"{r['class']} の info の li の数", float(tags['li']), float(r['li']), 0)]
+    return out
+
+
+def doc_live_room():
+    """Documentation を付けた 2 つの部屋: 式と変数の数、T の厳密解との最大誤差（全部の行）、2 つの部屋の T の差。列は time と T（状態）だけを必須で読む。"""
+    out, got = [], {}
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for m in DOC_ROOMS:
+        run = _an_run(m)
+        out += [compare(f'{m} の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+                compare(f'{m} の変数の数', 2.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None or not need_columns(run, ['time', 'T'], out):
+            continue
+        out.append(at_most(f'{m} の T の厳密解との最大誤差（全部の行）', AN.room_error(res), tol))
+        got[m] = res
+    if len(got) == 2:
+        out.append(at_most(f'{DOC_ROOMS[0]} と {DOC_ROOMS[1]} の T の最大差（全部の行。同じ式なら同じ結果）', AN.max_difference(got[DOC_ROOMS[0]], got[DOC_ROOMS[1]]), 2 * tol))
+    return out
+
+
+def doc_live_broken():
+    """info の文字列に、\\ の無い " を書いた構文の誤りは、どの版でも結果を出さない。診断の文面は見ない。"""
+    run = _an_run('BrokenDoc')
+    return [Check('BrokenDoc は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+
+
+def doc_live_all():
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態 T の厳密解との差、2 つの部屋の T の差、構文の誤りが結果を出さないこと。API の戻り値は要求しない。"""
+    return guarded('doc の部屋', doc_live_room) + guarded('doc の壊した例', doc_live_broken)
+
+
+def doc_live_api():
+    """API の戻り値（版で変わりうる形）。クラスごとに、取り出した info・revisions が .mo に書いた文字列と同じか、タグの数、クラスのコメント、Documentation の中の名前を LANG-DIAG に出す。落とさない。"""
+    out = []
+    src = {**AN.documentation_sources('DocRoom'), **AN.documentation_sources('DocPkg')}
+    for first, cls in AN.DOC_CLASSES:
+        q = O.query_language_model(ANNOT, first, AN.doc_statements(cls, [f'list({cls})']), files=AN.DOC_FILES)
+        info, rev = q['files'].get('info.html') or '', q['files'].get('rev.html') or ''
+        want = src.get(cls, {'info': '', 'revisions': ''})
+        _an_line(cls, f'Documentation: info equal {info == want["info"]} ({len(info)} of {len(want["info"])} chars); revisions equal {rev == want["revisions"]} ({len(rev)} of {len(want["revisions"])} chars)')
+        _an_line(cls, f'tags: {AN.html_counts(info)}')
+        _an_line(cls, f'class comment: {q["outputs"][4]}')
+        _an_line(cls, f'Documentation modifier names: {q["outputs"][5]}; list shows Documentation: {bool(re.search(r"Documentation\s*[(]", q["outputs"][-1]))}, DocumentationClass: {"DocumentationClass = true" in q["outputs"][-1]}')
+        out.append(_an_note(f'{cls}: 取り出した info は .mo に書いた文字列と{"同じ" if info == want["info"] else "違う"}（起きたことだけ）'))
+    return out
 
 
 # --- events（S272。language L3-1 状態機械） ---

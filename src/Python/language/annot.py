@@ -93,3 +93,61 @@ def equation_section(model):
     text = (MODELS / f'{model}.mo').read_text(encoding='utf-8')
     m = re.search(r'^equation\n(.*?)^  annotation\(', text, re.S | re.M)
     return m.group(1).strip() if m else ''
+
+
+# L3-4 (S273): the strings of the Documentation annotations as written in the .mo files, to compare with what omc returns
+_CLASS = re.compile(r'^\s*(?:partial\s+)?(?:model|class|package|block|record)\s+(\w+)\b|^\s*end\s+(\w+)\s*;|Documentation\(', re.M)
+
+
+def _string_at(text, pos):
+    """The Modelica string literal that starts at text[pos] == '"': (value, end).  Only \\" and \\\\ are unescaped (the documents use nothing else)."""
+    assert text[pos] == '"'
+    out, i = [], pos + 1
+    while True:
+        c = text[i]
+        if c == '\\' and text[i + 1] in '"\\':
+            out.append(text[i + 1])
+            i += 2
+        elif c == '"':
+            return ''.join(out), i + 1
+        else:
+            out.append(c)
+            i += 1
+
+
+def documentation_sources(model_file):
+    """{class path: {'info': str, 'revisions': str}} for every class of the file that has a Documentation annotation (nesting is followed, the first name is the file's package)."""
+    text = (MODELS / f'{model_file}.mo').read_text(encoding='utf-8')
+    stack, found = [], {}
+    for m in _CLASS.finditer(text):
+        if m.group(1):
+            stack.append(m.group(1))
+        elif m.group(2):
+            stack.pop()
+        else:
+            nxt = re.search(r'Documentation\(', text[m.end():])
+            body = text[m.end():m.end() + nxt.start()] if nxt else text[m.end():]       # up to the next Documentation annotation (the next class's)
+            entry = {}
+            for key in ('info', 'revisions'):
+                k = re.search(rf'\b{key}\s*=\s*"', body)
+                if k:
+                    entry[key], _ = _string_at(body, k.end() - 1)
+            found['.'.join(stack)] = {'info': entry.get('info', ''), 'revisions': entry.get('revisions', '')}
+    return found
+
+
+def html_counts(html):
+    """Number of <tag ...> openings of the tags the documents use."""
+    return {t: len(re.findall(rf'<{t}\b', html)) for t in ('h4', 'p', 'ul', 'li', 'a', 'b', 'code')}
+
+
+# what the notebook and the refresh script ask omc for each class: the three Documentation strings (written to files, so omc's escaping does not matter), the class comment, the names inside the annotation
+DOC_FILES = ('info.html', 'rev.html', 'hdr.html')
+DOC_CLASSES = (('DocRoom', 'DocRoom'), ('DocPkg', 'DocPkg'), ('DocPkg', 'DocPkg.UsersGuide'), ('DocPkg', 'DocPkg.UsersGuide.Overview'), ('DocPkg', 'DocPkg.UsersGuide.ReleaseNotes'),
+               ('DocPkg', 'DocPkg.Room'), ('AnnotPlain', 'AnnotPlain'), ('DocPkg', 'DocPkg.Nope'))        # AnnotPlain has no Documentation, DocPkg.Nope is not a class
+
+
+def doc_statements(cls, extra=()):
+    """omc statements (without the final semicolon) for one class; `query_language_model` returns their printed values in this order, then those of `extra`."""
+    return [f'doc := getDocumentationAnnotation({cls})', 'writeFile("info.html", doc[1])', 'writeFile("rev.html", doc[2])', 'writeFile("hdr.html", doc[3])',
+            f'getClassComment({cls})', f'getAnnotationNamedModifiers({cls}, "Documentation")', *extra]

@@ -1,0 +1,14 @@
+{
+  "BrokenDoc": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "ok": false,
+    "produced_result": false,
+    "diag": "[<REPO>/src/Modelica/language-experiments/annot/BrokenDoc.mo:14:54-14:54:writable] Error: Missing token: ')'\nError: Failed to load package BrokenDoc (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenDoc not found in scope <top>.",
+    "stages": {
+      "load": "[<REPO>/src/Modelica/language-experiments/annot/BrokenDoc.mo:14:54-14:54:writable] Error: Missing token: ')'",
+      "wrap": "",
+      "check": "Error: Failed to load package BrokenDoc (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenDoc not found in scope <top>.",
+      "sim": "Error: Failed to load package BrokenDoc (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenDoc not found in scope <top>."
+    }
+  }
+}

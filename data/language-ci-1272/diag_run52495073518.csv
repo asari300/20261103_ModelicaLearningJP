@@ -1,0 +1,191 @@
+model,line,text
+AnnotPlain,1,omc OpenModelica 1.27.2
+AnnotPlain,2,"columns: time, T, der(T), Qloss"
+AnnotPlain,3,Check of AnnotPlain completed successfully.
+AnnotPlain,4,Class AnnotPlain has 2 equation(s) and 2 variable(s).
+AnnotPlain,5,0 of these are trivial equation(s).
+AnnotPlain,6,omc OpenModelica 1.27.2
+AnnotPlain,7,"columns: time, T, der(T), Qloss"
+AnnotPlain,8,Check of AnnotPlain completed successfully.
+AnnotPlain,9,Class AnnotPlain has 2 equation(s) and 2 variable(s).
+AnnotPlain,10,0 of these are trivial equation(s).
+AnnotPlain,11,"defaults: AnnotPlain no arguments: stopTime 2e4, numberOfIntervals 100, tolerance 1e-10, last time 20000.0"
+AnnotPlain,12,omc OpenModelica 1.27.2
+AnnotPlain,13,"columns: time, T, der(T), Qloss"
+AnnotPlain,14,Check of AnnotPlain completed successfully.
+AnnotPlain,15,Class AnnotPlain has 2 equation(s) and 2 variable(s).
+AnnotPlain,16,0 of these are trivial equation(s).
+AnnotPlain,17,"defaults: AnnotPlain {'stop_time': 10000.0}: stopTime 1e4, numberOfIntervals 100, tolerance 1e-10, last time 10000.0"
+AnnotPlain,18,omc OpenModelica 1.27.2
+AnnotPlain,19,"columns: time, T, der(T), Qloss"
+AnnotPlain,20,Check of AnnotPlain completed successfully.
+AnnotPlain,21,Class AnnotPlain has 2 equation(s) and 2 variable(s).
+AnnotPlain,22,0 of these are trivial equation(s).
+AnnotPlain,23,"defaults: AnnotPlain {'tolerance': 1e-06}: stopTime 2e4, numberOfIntervals 100, tolerance 1e-6, last time 20000.0"
+AnnotRich,1,omc OpenModelica 1.27.2
+AnnotRich,2,"columns: time, T, der(T), Qloss"
+AnnotRich,3,Check of AnnotRich completed successfully.
+AnnotRich,4,Class AnnotRich has 2 equation(s) and 2 variable(s).
+AnnotRich,5,0 of these are trivial equation(s).
+AnnotHide,1,omc OpenModelica 1.27.2
+AnnotHide,2,"columns: time, T, der(T)"
+AnnotHide,3,Check of AnnotHide completed successfully.
+AnnotHide,4,Class AnnotHide has 2 equation(s) and 2 variable(s).
+AnnotHide,5,0 of these are trivial equation(s).
+AnnotHide,6,omc OpenModelica 1.27.2
+AnnotHide,7,"columns: time, T, der(T)"
+AnnotHide,8,Check of AnnotHide completed successfully.
+AnnotHide,9,Class AnnotHide has 2 equation(s) and 2 variable(s).
+AnnotHide,10,0 of these are trivial equation(s).
+AnnotHide,11,"HideResult: Qloss column in AnnotPlain True, in AnnotHide False"
+AnnotHide,12,omc OpenModelica 1.27.2
+AnnotHide,13,"columns: time, T, der(T), Qloss"
+AnnotHide,14,Check of AnnotHide completed successfully.
+AnnotHide,15,Class AnnotHide has 2 equation(s) and 2 variable(s).
+AnnotHide,16,0 of these are trivial equation(s).
+AnnotHide,17,-ignoreHideResult: Qloss column True
+AnnotEval,1,omc OpenModelica 1.27.2
+AnnotEval,2,"columns: time, T, der(T), Qloss"
+AnnotEval,3,Check of AnnotEval completed successfully.
+AnnotEval,4,Class AnnotEval has 2 equation(s) and 2 variable(s).
+AnnotEval,5,0 of these are trivial equation(s).
+AnnotNoExp,1,omc OpenModelica 1.27.2
+AnnotNoExp,2,"columns: time, T, der(T), Qloss"
+AnnotNoExp,3,Check of AnnotNoExp completed successfully.
+AnnotNoExp,4,Class AnnotNoExp has 2 equation(s) and 2 variable(s).
+AnnotNoExp,5,0 of these are trivial equation(s).
+AnnotNoExp,6,omc OpenModelica 1.27.2
+AnnotNoExp,7,"columns: time, T, der(T), Qloss"
+AnnotNoExp,8,Check of AnnotNoExp completed successfully.
+AnnotNoExp,9,Class AnnotNoExp has 2 equation(s) and 2 variable(s).
+AnnotNoExp,10,0 of these are trivial equation(s).
+AnnotNoExp,11,"defaults: AnnotNoExp no arguments: stopTime 1.0, numberOfIntervals 500, tolerance 1e-6, last time 1.0"
+BrokenAnnot,1,omc OpenModelica 1.27.2
+BrokenAnnot,2,"[<REPO>/src/Modelica/language-experiments/annot/BrokenAnnot.mo:13:42-13:43:writable] Error: No viable alternative near token: ,"
+BrokenAnnot,3,Error: Failed to load package BrokenAnnot (default) using MODELICAPATH <OMLIB>/.
+BrokenAnnot,4,Error: Class BrokenAnnot not found in scope <top>.
+BrokenAnnot,5,Error: Class BrokenAnnot not found in scope <TOP>.
+BrokenAnnot,6,Error: Failed to load package BrokenAnnot (default) using MODELICAPATH <OMLIB>/.
+BrokenAnnot,7,Error: Class BrokenAnnot not found in scope <top>.
+BrokenAnnot,8,Error: Class BrokenAnnot not found in scope <TOP>.
+BrokenAnnot,9,Error: Failed to load package BrokenAnnot (default) using MODELICAPATH <OMLIB>/.
+BrokenAnnot,10,Error: Class BrokenAnnot not found in scope <top>.
+BrokenAnnot,11,Error: Class BrokenAnnot not found in scope <TOP>.
+BrokenAnnot,12,Error: Failed to load package BrokenAnnot (default) using MODELICAPATH <OMLIB>/.
+BrokenAnnot,13,Error: Class BrokenAnnot not found in scope <top>.
+UnitRoomPlain,1,omc OpenModelica 1.27.2
+UnitRoomPlain,2,"columns: time, T, der(T), Q"
+UnitRoomPlain,3,Check of UnitRoomPlain completed successfully.
+UnitRoomPlain,4,Class UnitRoomPlain has 2 equation(s) and 2 variable(s).
+UnitRoomPlain,5,0 of these are trivial equation(s).
+UnitRoomDegC,1,omc OpenModelica 1.27.2
+UnitRoomDegC,2,"columns: time, T, der(T), Q"
+UnitRoomDegC,3,Check of UnitRoomDegC completed successfully.
+UnitRoomDegC,4,Class UnitRoomDegC has 2 equation(s) and 2 variable(s).
+UnitRoomDegC,5,0 of these are trivial equation(s).
+UnitRoomDegF,1,omc OpenModelica 1.27.2
+UnitRoomDegF,2,"columns: time, T, der(T), Q"
+UnitRoomDegF,3,Check of UnitRoomDegF completed successfully.
+UnitRoomDegF,4,Class UnitRoomDegF has 2 equation(s) and 2 variable(s).
+UnitRoomDegF,5,0 of these are trivial equation(s).
+UnitTrapWrong,1,omc OpenModelica 1.27.2
+UnitTrapWrong,2,"columns: time, T, der(T), Q"
+UnitTrapWrong,3,Check of UnitTrapWrong completed successfully.
+UnitTrapWrong,4,Class UnitTrapWrong has 2 equation(s) and 2 variable(s).
+UnitTrapWrong,5,0 of these are trivial equation(s).
+UnitTrapRight,1,omc OpenModelica 1.27.2
+UnitTrapRight,2,"columns: time, T, der(T), Q"
+UnitTrapRight,3,Check of UnitTrapRight completed successfully.
+UnitTrapRight,4,Class UnitTrapRight has 2 equation(s) and 2 variable(s).
+UnitTrapRight,5,0 of these are trivial equation(s).
+AnnotPlain+override,1,sim_messages: LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method. / LOG_SUCCESS       | info    | The simulation finished successfully. /
+AnnotPlain+override,2,sim_messages: LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method. / LOG_SUCCESS       | info    | The simulation finished successfully. /
+AnnotEval+override,1,"sim_messages: LOG_STDOUT        | warning | It is not possible to override the following quantity: Q / |                 | |       | It seems to be structural, final, protected or evaluated or has a non-constant binding. / LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method. / ..."
+AnnotEval+override,2,"sim_messages: LOG_STDOUT        | warning | It is not possible to override the following quantity: Q / |                 | |       | It seems to be structural, final, protected or evaluated or has a non-constant binding. / LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method. / ..."
+AnnotFlags,1,omc OpenModelica 1.27.2
+AnnotFlags,2,"columns: time, T, der(T), Qloss"
+AnnotFlags,3,Check of AnnotFlags completed successfully.
+AnnotFlags,4,Class AnnotFlags has 2 equation(s) and 2 variable(s).
+AnnotFlags,5,0 of these are trivial equation(s).
+AnnotFlags,6,"T max error 9.394e-02; simulationOptions: startTime = 0.0, stopTime = 2e4, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = '-lv=\\'LOG_STATS\\' -s=\\'euler\\''"
+AnnotFlags,7,statistics in messages: True
+AnnotVendor,1,omc OpenModelica 1.27.2
+AnnotVendor,2,"columns: time, T, der(T), Qloss"
+AnnotVendor,3,Check of AnnotVendor completed successfully.
+AnnotVendor,4,Class AnnotVendor has 2 equation(s) and 2 variable(s).
+AnnotVendor,5,0 of these are trivial equation(s).
+AnnotVendor,6,"T max error 4.759e-09; simulationOptions: startTime = 0.0, stopTime = 2e4, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"
+AnnotUsesOld,1,omc OpenModelica 1.27.2
+AnnotUsesOld,2,"columns: time, T, der(T), Qloss"
+AnnotUsesOld,3,Check of AnnotUsesOld completed successfully.
+AnnotUsesOld,4,Class AnnotUsesOld has 2 equation(s) and 2 variable(s).
+AnnotUsesOld,5,0 of these are trivial equation(s).
+AnnotUsesOld,6,"Warning: AnnotUsesOld requested package Modelica of version 3.2.3. Modelica 4.1.0 is used instead which states that it is only compatible with a conversion script. Use convertPackageToLibrary(AnnotUsesOld, Modelica, ""4.1.0"") to run the conversion script or proceed with potential issues as a result."
+AnnotUsesOld,7,"T max error 4.759e-09; simulationOptions: startTime = 0.0, stopTime = 2e4, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"
+AnnotUsesNone,1,omc OpenModelica 1.27.2
+AnnotUsesNone,2,"columns: time, T, der(T), Qloss"
+AnnotUsesNone,3,Check of AnnotUsesNone completed successfully.
+AnnotUsesNone,4,Class AnnotUsesNone has 2 equation(s) and 2 variable(s).
+AnnotUsesNone,5,0 of these are trivial equation(s).
+AnnotUsesNone,6,"Warning: Requested package Modelica of version 9.9.9, but this package was already loaded with version 4.1.0. There are no conversion annotations for this version but 9.9.9 is newer than 4.1.0. There is a possibility that 9.9.9 remains backwards compatible, but it is not loaded so OpenModelica cannot verify this."
+AnnotUsesNone,7,"T max error 4.759e-09; simulationOptions: startTime = 0.0, stopTime = 2e4, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"
+UnitCheckGood,1,omc OpenModelica 1.27.2
+UnitCheckGood,2,"columns: time, T, der(T), Q"
+UnitCheckGood,3,Check of UnitCheckGood completed successfully.
+UnitCheckGood,4,Class UnitCheckGood has 2 equation(s) and 2 variable(s).
+UnitCheckGood,5,0 of these are trivial equation(s).
+UnitCheckGood,6,"unit warning: False, stages: [], warnings: 0"
+UnitCheckBad,1,omc OpenModelica 1.27.2
+UnitCheckBad,2,"columns: time, T, der(T), Q"
+UnitCheckBad,3,Check of UnitCheckBad completed successfully.
+UnitCheckBad,4,Class UnitCheckBad has 2 equation(s) and 2 variable(s).
+UnitCheckBad,5,0 of these are trivial equation(s).
+UnitCheckBad,6,[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitCheckBad,7,Warning: The units of following sub-expressions need to be equal:
+UnitCheckBad,8,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitCheckBad,9,"- sub-expression ""Tset"" has unit ""K"""
+UnitCheckBad,10,[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitCheckBad,11,Warning: The units of following sub-expressions need to be equal:
+UnitCheckBad,12,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitCheckBad,13,"- sub-expression ""Tset"" has unit ""K"""
+UnitCheckBad,14,[<REPO>/src/Modelica/language-experiments/annot/UnitCheckBad.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitCheckBad,15,Warning: The units of following sub-expressions need to be equal:
+UnitCheckBad,16,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitCheckBad,17,"- sub-expression ""Tset"" has unit ""K"""
+UnitCheckBad,18,"unit warning: True, stages: ['check', 'sim'], warnings: 6"
+UnitCheckTrap,1,omc OpenModelica 1.27.2
+UnitCheckTrap,2,"columns: time, T, der(T), Q"
+UnitCheckTrap,3,Check of UnitCheckTrap completed successfully.
+UnitCheckTrap,4,Class UnitCheckTrap has 2 equation(s) and 2 variable(s).
+UnitCheckTrap,5,0 of these are trivial equation(s).
+UnitCheckTrap,6,"unit warning: False, stages: [], warnings: 0"
+UnitCheckDot,1,omc OpenModelica 1.27.2
+UnitCheckDot,2,"columns: time, T, der(T), Q, Qw"
+UnitCheckDot,3,Check of UnitCheckDot completed successfully.
+UnitCheckDot,4,Class UnitCheckDot has 3 equation(s) and 3 variable(s).
+UnitCheckDot,5,0 of these are trivial equation(s).
+UnitCheckDot,6,"unit warning: False, stages: [], warnings: 0"
+UnitCheckString,1,omc OpenModelica 1.27.2
+UnitCheckString,2,"columns: time, T, der(T), Q, Qw"
+UnitCheckString,3,Check of UnitCheckString completed successfully.
+UnitCheckString,4,Class UnitCheckString has 3 equation(s) and 3 variable(s).
+UnitCheckString,5,0 of these are trivial equation(s).
+UnitCheckString,6,"unit warning: False, stages: [], warnings: 0"
+UnitBadOff,1,omc OpenModelica 1.27.2
+UnitBadOff,2,"columns: time, T, der(T), Q"
+UnitBadOff,3,Check of UnitBadOff completed successfully.
+UnitBadOff,4,Class UnitBadOff has 2 equation(s) and 2 variable(s).
+UnitBadOff,5,0 of these are trivial equation(s).
+UnitBadOff,6,[<REPO>/src/Modelica/language-experiments/annot/UnitBadOff.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitBadOff,7,Warning: The units of following sub-expressions need to be equal:
+UnitBadOff,8,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitBadOff,9,"- sub-expression ""Tset"" has unit ""K"""
+UnitBadOff,10,[<REPO>/src/Modelica/language-experiments/annot/UnitBadOff.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitBadOff,11,Warning: The units of following sub-expressions need to be equal:
+UnitBadOff,12,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitBadOff,13,"- sub-expression ""Tset"" has unit ""K"""
+UnitBadOff,14,[<REPO>/src/Modelica/language-experiments/annot/UnitBadOff.mo:16:3-16:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset
+UnitBadOff,15,Warning: The units of following sub-expressions need to be equal:
+UnitBadOff,16,"- sub-expression ""Kp * (Tset - T)"" has unit ""W"""
+UnitBadOff,17,"- sub-expression ""Tset"" has unit ""K"""
+UnitBadOff,18,"unit warning: True, stages: ['check'], warnings: 6"

@@ -1,6 +1,6 @@
 # 確かめる問い（Modelica 言語と道具の掘り下げ資料）annot
 
-[Modelica 言語と道具の掘り下げ資料](../index.md) の注記・単位の持ち分のうち、書いたページ [L1-4 annotation の読み方](../l1-4-annotations.md)・[L2-5 単位と displayUnit](../l2-5-units-displayunit.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 6 問あります（`annot` の残りの L3-4 を書いたら、そのぶん足します）。本文だけで解けるように作りました。
+[Modelica 言語と道具の掘り下げ資料](../index.md) の注記・単位の持ち分のうち、書いたページ [L1-4 annotation の読み方](../l1-4-annotations.md)・[L2-5 単位と displayUnit](../l2-5-units-displayunit.md)・[L3-4 Documentation 注釈](../l3-4-documentation.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 9 問あります。本文だけで解けるように作りました。
 
 数値の出どころ: 手計算の答えは式の値です。「実行」の問いは `src/Python/language/annot.py` の関数を `cd src/Python/language && python3 -c 'import annot; print(...)'` の形で呼びます。新しい依存は要らず、数秒で終わります。omc は使いません。「誤り」の問いは、手元の omc の記録（`data/language-annot/` の `override.csv`・`units.csv`・`hide.csv`、1.28.0-dev.beta.2）を読みます。解答の数字は、試験 `tests/test_language_annot.py` が同じ計算をやり直して、書いた桁まで照合します。問題の文に書いて与えた数字は、本文の例とは別の条件です。
 
@@ -46,6 +46,26 @@
 
 ヒント: `displayUnit` が働くのは表示だけで、値は `unit` で読まれます。
 
+## L3-4 Documentation 注釈
+
+### 問 L3-4-1（手計算）
+
+`info` に次の HTML を書く。`<html><h4>Room</h4><p>See the <a href="modelica://DocPkg.UsersGuide.Overview">overview</a>.</p><ul><li>one</li><li>two</li></ul></html>` (a) この文字列を `.mo` の `info = "..."` に書くとき、`\` を何個書き足す必要があるか。(b) `<h4>`・`<p>`・`<ul>`・`<li>`・`<a>` の開きタグはそれぞれ何個か。
+
+ヒント: `"` は文字列の中で `\"` と書きます。`href` の値は 1 組の `"` で囲まれています。
+
+### 問 L3-4-2（実行）
+
+`DocRoom` の `info` は `.mo` に書いた文字列を、`annot.documentation_sources('DocRoom')['DocRoom']['info']` で読める。(a) その文字数と、`annot.html_counts` が数える `<li>` と `<code>` の数を求めよ。(b) `data/language-annot/doc.csv` の `DocRoom` の行の `api_info_chars` と、(a) の文字数を比べよ。(c) `revisions` の文字数も求めよ。
+
+ヒント: `annot.html_counts(文字列)` は、タグの名前をキーにした数の辞書を返します。
+
+### 問 L3-4-3（誤り）
+
+「`info` の HTML のリンクは、`<a href="modelica://DocPkg.UsersGuide.Overview">` のまま、`.mo` に書けばよい」という記述を直せ。`data/language-annot/doc_diag.json` の `BrokenDoc` を読み、(a) 誤りの行と列、(b) omc が結果を出したか、を答えよ。
+
+ヒント: 文字列の中の `"` は、`\"` と書きます。
+
 ## 解答
 
 ### 答 L1-4-1
@@ -71,3 +91,15 @@
 ### 答 L2-5-3
 
 `displayUnit` は表示だけで、値は `unit`（K）で読まれる。`Tset = 22` は 22 K で、記録の最後の室温は 33.9661 K（約 -239 度 C）だった。単位の検査を付けた `UnitCheckTrap` は警告を出さなかった（`inconsistent_warning` は False）。22 も 295.15 も単位は K で整合しているからである。直した文は「度 C の設定温度は、値を K に直して（`22 + 273.15`）書く。単位の検査は、数の取り違えを見つけない」。
+
+### 答 L3-4-1
+
+(a) `"` は 2 個（`href` の値を囲む 1 組）なので、`\` は 2 個書き足す。`href=\"modelica://DocPkg.UsersGuide.Overview\"` になる。(b) `<h4>` は 1 個、`<p>` は 1 個、`<ul>` は 1 個、`<li>` は 2 個、`<a>` は 1 個。
+
+### 答 L3-4-2
+
+(a) 511 文字で、`<li>` は 3 個、`<code>` は 5 個（`annot.html_counts` の値）。(b) `api_info_chars` は 511 で、同じ。omc が返した文字列は、`.mo` に書いた文字列と同じ文字数だった。(c) `revisions` は 83 文字。
+
+### 答 L3-4-3
+
+誤りの位置は 14 行 54 列（`BrokenDoc.mo:14:54`）で、`Missing token: ')'` と言った。結果は出なかった（`produced_result` は false）。文字列の中の `"` は `\"` と書くので、直した文は「リンクの `"` は `\"` と書く（`href=\"modelica://DocPkg.UsersGuide.Overview\"`）。書かないと、`info` の文字列がそこで終わり、構文の誤りで読み込みが止まる」。
