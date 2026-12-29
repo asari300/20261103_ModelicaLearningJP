@@ -1,0 +1,17 @@
+// S259 audit: flattened equations of CondLoad (with and without the conditional component), ArrayOps and SliceProbe.
+// Run: omc flatten.mos   (from a scratch folder; the paths below are relative to the repository root, given by the caller as cd)
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("src/Modelica/language-experiments/arrays/CondLoad.mo"); getErrorString();
+loadFile("src/Modelica/language-experiments/arrays/ArrayOps.mo"); getErrorString();
+loadFile("src/Modelica/language-experiments/arrays/SliceProbe.mo"); getErrorString();
+loadString("model CondLoadOff = CondLoad(withGain=false);"); getErrorString();
+loadString("model CondLoadOn = CondLoad(withGain=true);"); getErrorString();
+"@@FLAT CondLoadOff@@";
+instantiateModel(CondLoadOff);
+"@@FLAT CondLoadOn@@";
+instantiateModel(CondLoadOn);
+"@@FLAT ArrayOps@@";
+instantiateModel(ArrayOps);
+"@@FLAT SliceProbe@@";
+instantiateModel(SliceProbe);
+getErrorString();

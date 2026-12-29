@@ -1,0 +1,261 @@
+model,line,text
+WallDirect(N=2),1,omc OpenModelica 1.27.2
+WallDirect(N=2),2,"columns: time, T[1], T[2], der(T[1]), der(T[2])"
+WallDirect(N=2),3,Check of WallDirect_N_2 completed successfully.
+WallDirect(N=2),4,Class WallDirect_N_2 has 2 equation(s) and 2 variable(s).
+WallDirect(N=2),5,0 of these are trivial equation(s).
+WallDirect(N=4),1,omc OpenModelica 1.27.2
+WallDirect(N=4),2,"columns: time, T[1], T[2], T[3], T[4], der(T[1]), der(T[2]), der(T[3]), der(T[4])"
+WallDirect(N=4),3,Check of WallDirect_N_4 completed successfully.
+WallDirect(N=4),4,Class WallDirect_N_4 has 4 equation(s) and 4 variable(s).
+WallDirect(N=4),5,0 of these are trivial equation(s).
+WallDirect(N=8),1,omc OpenModelica 1.27.2
+WallDirect(N=8),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8])"
+WallDirect(N=8),3,Check of WallDirect_N_8 completed successfully.
+WallDirect(N=8),4,Class WallDirect_N_8 has 8 equation(s) and 8 variable(s).
+WallDirect(N=8),5,0 of these are trivial equation(s).
+WallDirect(N=16),1,omc OpenModelica 1.27.2
+WallDirect(N=16),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], T[9], T[10], T[11], T[12], T[13], T[14], T[15], T[16], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8]), der(T[9]), der ..."
+WallDirect(N=16),3,Check of WallDirect_N_16 completed successfully.
+WallDirect(N=16),4,Class WallDirect_N_16 has 16 equation(s) and 16 variable(s).
+WallDirect(N=16),5,0 of these are trivial equation(s).
+WallDirect(N=32),1,omc OpenModelica 1.27.2
+WallDirect(N=32),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], T[9], T[10], T[11], T[12], T[13], T[14], T[15], T[16], T[17], T[18], T[19], T[20], T[21], T[22], T[23], T[24], T[25], T[26], T[27], T[28], T[29], …（全部で 65 個）"
+WallDirect(N=32),3,Check of WallDirect_N_32 completed successfully.
+WallDirect(N=32),4,Class WallDirect_N_32 has 32 equation(s) and 32 variable(s).
+WallDirect(N=32),5,0 of these are trivial equation(s).
+WallFaceFlux(N=2),1,omc OpenModelica 1.27.2
+WallFaceFlux(N=2),2,Check of WallFaceFlux_N_2 completed successfully.
+WallFaceFlux(N=2),3,Class WallFaceFlux_N_2 has 5 equation(s) and 5 variable(s).
+WallFaceFlux(N=2),4,0 of these are trivial equation(s).
+WallFaceFlux(N=4),1,omc OpenModelica 1.27.2
+WallFaceFlux(N=4),2,Check of WallFaceFlux_N_4 completed successfully.
+WallFaceFlux(N=4),3,Class WallFaceFlux_N_4 has 9 equation(s) and 9 variable(s).
+WallFaceFlux(N=4),4,0 of these are trivial equation(s).
+WallFaceFlux(N=8),1,omc OpenModelica 1.27.2
+WallFaceFlux(N=8),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8]), q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8], q[9]"
+WallFaceFlux(N=8),3,Check of WallFaceFlux_N_8 completed successfully.
+WallFaceFlux(N=8),4,Class WallFaceFlux_N_8 has 17 equation(s) and 17 variable(s).
+WallFaceFlux(N=8),5,0 of these are trivial equation(s).
+WallFaceFlux(N=16),1,omc OpenModelica 1.27.2
+WallFaceFlux(N=16),2,Check of WallFaceFlux_N_16 completed successfully.
+WallFaceFlux(N=16),3,Class WallFaceFlux_N_16 has 33 equation(s) and 33 variable(s).
+WallFaceFlux(N=16),4,0 of these are trivial equation(s).
+WallFaceFlux(N=32),1,omc OpenModelica 1.27.2
+WallFaceFlux(N=32),2,Check of WallFaceFlux_N_32 completed successfully.
+WallFaceFlux(N=32),3,Class WallFaceFlux_N_32 has 65 equation(s) and 65 variable(s).
+WallFaceFlux(N=32),4,0 of these are trivial equation(s).
+WallSteady(N=4),1,omc OpenModelica 1.27.2
+WallSteady(N=4),2,"columns: time, T[1], T[2], T[3], T[4], der(T[1]), der(T[2]), der(T[3]), der(T[4])"
+WallSteady(N=4),3,Check of WallSteady_N_4 completed successfully.
+WallSteady(N=4),4,Class WallSteady_N_4 has 4 equation(s) and 4 variable(s).
+WallSteady(N=4),5,0 of these are trivial equation(s).
+WallSteady(N=8),1,omc OpenModelica 1.27.2
+WallSteady(N=8),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8])"
+WallSteady(N=8),3,Check of WallSteady_N_8 completed successfully.
+WallSteady(N=8),4,Class WallSteady_N_8 has 8 equation(s) and 8 variable(s).
+WallSteady(N=8),5,0 of these are trivial equation(s).
+WallSteady(N=32),1,omc OpenModelica 1.27.2
+WallSteady(N=32),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], T[9], T[10], T[11], T[12], T[13], T[14], T[15], T[16], T[17], T[18], T[19], T[20], T[21], T[22], T[23], T[24], T[25], T[26], T[27], T[28], T[29], …（全部で 65 個）"
+WallSteady(N=32),3,Check of WallSteady_N_32 completed successfully.
+WallSteady(N=32),4,Class WallSteady_N_32 has 32 equation(s) and 32 variable(s).
+WallSteady(N=32),5,0 of these are trivial equation(s).
+ArrayOps,1,omc OpenModelica 1.27.2
+ArrayOps,2,"columns: time, dotLoop, dotSum, y[1], y[2], y[3], y[4], y[5], z[1], z[2], z[3], z[4], z[5]"
+ArrayOps,3,Check of ArrayOps completed successfully.
+ArrayOps,4,Class ArrayOps has 12 equation(s) and 12 variable(s).
+ArrayOps,5,5 of these are trivial equation(s).
+RangeProbe,1,omc OpenModelica 1.27.2
+RangeProbe,2,"columns: time, a[1], a[2], a[3], a[4], b[1], b[2], b[3], b[4], b[5], nA, nB, nFill, firstB, lastA"
+RangeProbe,3,Check of RangeProbe completed successfully.
+RangeProbe,4,Class RangeProbe has 14 equation(s) and 14 variable(s).
+RangeProbe,5,14 of these are trivial equation(s).
+RangeSubscriptLast,1,omc OpenModelica 1.27.2
+RangeSubscriptLast,2,"columns: time, lastA"
+RangeSubscriptLast,3,Check of RangeSubscriptLast completed successfully.
+RangeSubscriptLast,4,Class RangeSubscriptLast has 1 equation(s) and 1 variable(s).
+RangeSubscriptLast,5,1 of these are trivial equation(s).
+RangeSubscriptFirst,1,omc OpenModelica 1.27.2
+RangeSubscriptFirst,2,"columns: time, firstB"
+RangeSubscriptFirst,3,Check of RangeSubscriptFirst completed successfully.
+RangeSubscriptFirst,4,Class RangeSubscriptFirst has 1 equation(s) and 1 variable(s).
+RangeSubscriptFirst,5,1 of these are trivial equation(s).
+RangeSizeA,1,omc OpenModelica 1.27.2
+RangeSizeA,2,"columns: time, nA"
+RangeSizeA,3,Check of RangeSizeA completed successfully.
+RangeSizeA,4,Class RangeSizeA has 1 equation(s) and 1 variable(s).
+RangeSizeA,5,1 of these are trivial equation(s).
+RangeSizeB,1,omc OpenModelica 1.27.2
+RangeSizeB,2,Check of RangeSizeB completed successfully.
+RangeSizeB,3,Class RangeSizeB has 1 equation(s) and 1 variable(s).
+RangeSizeB,4,1 of these are trivial equation(s).
+RangeSizeB,5,Error: Error building simulator. Build log:
+RangeSizeB,18,run_06inz.c:22:39: error: call to undeclared function 'add_alloc_integer_array_scalar'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+RangeSizeB,19,"   22 |   tmp1 = size_of_dimension_base_array(add_alloc_integer_array_scalar(tmp0, ((modelica_integer) -1)), ((modelica_integer) 1));"
+RangeSizeB,20,      |                                       ^
+RangeSizeB,21,run_06inz.c:22:39: error: passing 'int' to parameter of incompatible type 'base_array_t' (aka 'struct base_array_s')
+RangeSizeB,22,"   22 |   tmp1 = size_of_dimension_base_array(add_alloc_integer_array_scalar(tmp0, ((modelica_integer) -1)), ((modelica_integer) 1));"
+RangeSizeB,23,      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RangeSizeB,24,/usr/bin/../include/omc/c/util/base_array.h:65:58: note: passing argument to parameter 'a' here
+RangeSizeB,25,"   65 | _index_t size_of_dimension_base_array(const base_array_t a, int i);"
+RangeSizeB,26,      |                                                          ^
+RangeSizeB,27,2 errors generated.
+RangeSizeB,28,make: *** [<builtin>: run_06inz.o] Error 1
+RangeSizeB,29,make: *** Waiting for unfinished jobs....
+RangeProbeOriginal,1,omc OpenModelica 1.27.2
+RangeProbeOriginal,2,Check of RangeProbeOriginal completed successfully.
+RangeProbeOriginal,3,Class RangeProbeOriginal has 5 equation(s) and 5 variable(s).
+RangeProbeOriginal,4,5 of these are trivial equation(s).
+RangeProbeOriginal,5,Error: Error building simulator. Build log:
+RangeProbeOriginal,15,run_06inz.c:62:39: error: call to undeclared function 'add_alloc_integer_array_scalar'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+RangeProbeOriginal,16,"   62 |   tmp3 = size_of_dimension_base_array(add_alloc_integer_array_scalar(tmp2, ((modelica_integer) -1)), ((modelica_integer) 1));"
+RangeProbeOriginal,17,      |                                       ^
+RangeProbeOriginal,18,run_06inz.c:62:39: error: passing 'int' to parameter of incompatible type 'base_array_t' (aka 'struct base_array_s')
+RangeProbeOriginal,19,"   62 |   tmp3 = size_of_dimension_base_array(add_alloc_integer_array_scalar(tmp2, ((modelica_integer) -1)), ((modelica_integer) 1));"
+RangeProbeOriginal,20,      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RangeProbeOriginal,21,/usr/bin/../include/omc/c/util/base_array.h:65:58: note: passing argument to parameter 'a' here
+RangeProbeOriginal,22,"   65 | _index_t size_of_dimension_base_array(const base_array_t a, int i);"
+RangeProbeOriginal,23,      |                                                          ^
+RangeProbeOriginal,25,2 errors generated.
+RangeProbeOriginal,26,make: *** [<builtin>: run_06inz.o] Error 1
+RangeProbeOriginal,27,make: *** Waiting for unfinished jobs....
+BrokenIndexOverrun,1,omc OpenModelica 1.27.2
+BrokenIndexOverrun,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenIndexOverrun.mo:13:5-13:66:writable] Error: Subscript '9' for dimension 1 (size = 8) of T is out of bounds.
+BrokenMissingEq,1,omc OpenModelica 1.27.2
+BrokenMissingEq,2,Check of BrokenMissingEq completed successfully.
+BrokenMissingEq,3,Class BrokenMissingEq has 7 equation(s) and 8 variable(s).
+BrokenMissingEq,4,0 of these are trivial equation(s).
+BrokenMissingEq,5,"Error: Too few equations, under-determined system. The model has 7 equation(s) and 8 variable(s)."
+BrokenMissingEq,6,[<REPO>/src/Modelica/language-experiments/arrays/BrokenMissingEq.mo:9:3-9:47:writable] Warning: Variable T[1] does not have any remaining equation to be solved in.
+BrokenMissingEq,7,  The original equations were:
+BrokenMissingEq,8,"  Equation 2: C * der(T[2]) = G * (T[1] + (-2.0) * T[2] + T[3]), which needs to solve for T[3]"
+BrokenMissingEq,9,"  Equation 1: C * der(T[1]) = G * (2.0 * (Tleft - T[1]) + T[2] - T[1]), which needs to solve for T[2]"
+BrokenExtraEq,1,omc OpenModelica 1.27.2
+BrokenExtraEq,2,Check of BrokenExtraEq completed successfully.
+BrokenExtraEq,3,Class BrokenExtraEq has 9 equation(s) and 8 variable(s).
+BrokenExtraEq,4,1 of these are trivial equation(s).
+BrokenExtraEq,5,"Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s)."
+BrokenExtraEq,6,[<REPO>/src/Modelica/language-experiments/arrays/BrokenExtraEq.mo:13:5-13:66:writable] Warning: Equation 2 (size: 1) C * der(T[2]) = G * (T[1] + (-2.0) * T[2] + T[3]) is not big enough to solve for enough variables.
+BrokenExtraEq,7,  Remaining unsolved variables are:
+BrokenExtraEq,8,"  Already solved: T[1], T[2], T[3]"
+BrokenExtraEq,9,  Equations used to solve those variables:
+BrokenExtraEq,10,    Equation 1 (size: 1): C * der(T[1]) = G * (2.0 * (Tleft - T[1]) + T[2] - T[1])
+BrokenExtraEq,11,    Equation 3 (size: 1): C * der(T[3]) = G * (T[2] + (-2.0) * T[3] + T[4])
+BrokenExtraEq,12,    Equation 4 (size: 1): C * der(T[4]) = G * (T[3] + (-2.0) * T[4] + T[5])
+BrokenRangeMinus,1,omc OpenModelica 1.27.2
+BrokenRangeMinus,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenRangeMinus.mo:5:3-5:77:writable] Error: Cannot resolve type of expression (1:N) - 1. The operands have types Integer[N], Integer in component <NO_COMPONENT>."
+WallDirect(N=1),1,omc OpenModelica 1.27.2
+WallDirect(N=1),2,[<REPO>/src/Modelica/language-experiments/arrays/WallDirect.mo:16:3-16:61:writable] Error: Subscript '2' for dimension 1 (size = 1) of T is out of bounds.
+LayerTable,1,omc OpenModelica 1.27.2
+LayerTable,2,"columns: time, T[Material.Concrete], T[Material.Brick], T[Material.Wood], der(T[Material.Concrete]), der(T[Material.Brick]), der(T[Material.Wood])"
+LayerTable,3,Check of LayerTable completed successfully.
+LayerTable,4,Class LayerTable has 3 equation(s) and 3 variable(s).
+LayerTable,5,3 of these are trivial equation(s).
+LayerFlat,1,omc OpenModelica 1.27.2
+LayerFlat,2,"columns: time, TB, TC, TW, der(TB), der(TC), der(TW)"
+LayerFlat,3,Check of LayerFlat completed successfully.
+LayerFlat,4,Class LayerFlat has 3 equation(s) and 3 variable(s).
+LayerFlat,5,3 of these are trivial equation(s).
+NodeRecord,1,omc OpenModelica 1.27.2
+NodeRecord,2,"columns: time, a.T, a.q"
+NodeRecord,3,Check of NodeRecord completed successfully.
+NodeRecord,4,Class NodeRecord has 2 equation(s) and 2 variable(s).
+NodeRecord,5,0 of these are trivial equation(s).
+EnumProbe,1,omc OpenModelica 1.27.2
+EnumProbe,2,"columns: time, kSum, back, earlier, idx, isWood"
+EnumProbe,3,Check of EnumProbe completed successfully.
+EnumProbe,4,Class EnumProbe has 6 equation(s) and 6 variable(s).
+EnumProbe,5,6 of these are trivial equation(s).
+BrokenRecordHalf,1,omc OpenModelica 1.27.2
+BrokenRecordHalf,2,Check of BrokenRecordHalf completed successfully.
+BrokenRecordHalf,3,Class BrokenRecordHalf has 1 equation(s) and 2 variable(s).
+BrokenRecordHalf,4,1 of these are trivial equation(s).
+BrokenRecordHalf,5,"Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s)."
+BrokenRecordHalf,6,[<REPO>/src/Modelica/language-experiments/arrays/BrokenRecordHalf.mo:6:5-6:38:writable] Warning: Variable a.q does not have any remaining equation to be solved in.
+BrokenRecordHalf,7,  The original equations were:
+BrokenEnumIndex,1,omc OpenModelica 1.27.2
+BrokenEnumIndex,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenEnumIndex.mo:6:3-6:16:writable] Error: Subscript '2' has type Integer, expected type enumeration Material(Concrete, Brick, Wood)."
+BrokenEnumCompare,1,omc OpenModelica 1.27.2
+BrokenEnumCompare,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenEnumCompare.mo:6:3-6:37:writable] Error: Cannot resolve type of expression mat == 2. The operands have types enumeration Material(Concrete, Brick, Wood), Integer in  ..."
+TypeMinViolated,1,omc OpenModelica 1.27.2
+TypeMinViolated,2,"columns: time, x, der(x)"
+TypeMinViolated,3,Check of TypeMinViolated completed successfully.
+TypeMinViolated,4,Class TypeMinViolated has 2 equation(s) and 2 variable(s).
+TypeMinViolated,5,2 of these are trivial equation(s).
+WallSlice(N=2),1,omc OpenModelica 1.27.2
+WallSlice(N=2),2,"columns: time, T[1], T[2], der(T[1]), der(T[2])"
+WallSlice(N=2),3,Check of WallSlice_N_2 completed successfully.
+WallSlice(N=2),4,Class WallSlice_N_2 has 2 equation(s) and 2 variable(s).
+WallSlice(N=2),5,0 of these are trivial equation(s).
+WallSlice(N=8),1,omc OpenModelica 1.27.2
+WallSlice(N=8),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8])"
+WallSlice(N=8),3,Check of WallSlice_N_8 completed successfully.
+WallSlice(N=8),4,Class WallSlice_N_8 has 8 equation(s) and 8 variable(s).
+WallSlice(N=8),5,0 of these are trivial equation(s).
+WallIfN(N=1),1,omc OpenModelica 1.27.2
+WallIfN(N=1),2,"columns: time, T[1], der(T[1])"
+WallIfN(N=1),3,Check of WallIfN_N_1 completed successfully.
+WallIfN(N=1),4,Class WallIfN_N_1 has 1 equation(s) and 1 variable(s).
+WallIfN(N=1),5,1 of these are trivial equation(s).
+WallIfN(N=4),1,omc OpenModelica 1.27.2
+WallIfN(N=4),2,"columns: time, T[1], T[2], T[3], T[4], der(T[1]), der(T[2]), der(T[3]), der(T[4])"
+WallIfN(N=4),3,Check of WallIfN_N_4 completed successfully.
+WallIfN(N=4),4,Class WallIfN_N_4 has 4 equation(s) and 4 variable(s).
+WallIfN(N=4),5,0 of these are trivial equation(s).
+WallIfN(N=8),1,omc OpenModelica 1.27.2
+WallIfN(N=8),2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8])"
+WallIfN(N=8),3,Check of WallIfN_N_8 completed successfully.
+WallIfN(N=8),4,Class WallIfN_N_8 has 8 equation(s) and 8 variable(s).
+WallIfN(N=8),5,0 of these are trivial equation(s).
+CondLoad(withGain=true),1,omc OpenModelica 1.27.2
+CondLoad(withGain=true),2,"columns: time, room.T, der(room.T), room.p.Q, wall.a.Q, gain.p.T, outside.p.Q, room.p.T, wall.a.T, wall.b.Q"
+CondLoad(withGain=true),3,Check of CondLoad_withGain_true completed successfully.
+CondLoad(withGain=true),4,Class CondLoad_withGain_true has 11 equation(s) and 11 variable(s).
+CondLoad(withGain=true),5,8 of these are trivial equation(s).
+CondLoad(withGain=false),1,omc OpenModelica 1.27.2
+CondLoad(withGain=false),2,"columns: time, room.T, der(room.T), wall.a.Q, outside.p.Q, room.p.Q, room.p.T, wall.a.T, wall.b.Q"
+CondLoad(withGain=false),3,Check of CondLoad_withGain_false completed successfully.
+CondLoad(withGain=false),4,Class CondLoad_withGain_false has 9 equation(s) and 9 variable(s).
+CondLoad(withGain=false),5,7 of these are trivial equation(s).
+SliceProbe,1,omc OpenModelica 1.27.2
+SliceProbe,2,"columns: time, sCol, sTail, nCols, nRows"
+SliceProbe,3,Check of SliceProbe completed successfully.
+SliceProbe,4,Class SliceProbe has 11 equation(s) and 11 variable(s).
+SliceProbe,5,9 of these are trivial equation(s).
+SizeInferred,1,omc OpenModelica 1.27.2
+SizeInferred,2,"columns: time, b[1], b[2], b[3], total"
+SizeInferred,3,Check of SizeInferred completed successfully.
+SizeInferred,4,Class SizeInferred has 4 equation(s) and 4 variable(s).
+SizeInferred,5,0 of these are trivial equation(s).
+BrokenSliceSize,1,omc OpenModelica 1.27.2
+BrokenSliceSize,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenSliceSize.mo:12:3-12:82:writable] Error: Cannot resolve type of expression T[{1, 2, 3, 4, 5, 6, 7}] - T[{2, 3, 4, 5, 6, 7}]. The operands have types Real[7], Real[6] ..."
+BrokenVarSize,1,omc OpenModelica 1.27.2
+BrokenVarSize,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenVarSize.mo:5:3-5:27:writable] Error: Dimensions must be parameter or constant expression (in n).
+BrokenIfVarying,1,omc OpenModelica 1.27.2
+BrokenIfVarying,2,Check of BrokenIfVarying completed successfully.
+BrokenIfVarying,3,Class BrokenIfVarying has 2 equation(s) and 2 variable(s).
+BrokenIfVarying,4,0 of these are trivial equation(s).
+BrokenIfVarying,5,"Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s)."
+BrokenIfVarying,6,[<REPO>/src/Modelica/language-experiments/arrays/BrokenIfVarying.mo:4:3-4:34:writable] Warning: Variable x does not have any remaining equation to be solved in.
+BrokenIfVarying,7,  The original equations were:
+BrokenIfVarying,8,  Equation 1: if x > 0.5 then
+BrokenIfVarying,9,  y = 1.0
+BrokenIfVarying,10,  der(x) = -1.0
+BrokenIfVarying,11,else
+BrokenIfVarying,12,  der(x) = 1.0
+BrokenIfVarying,13,"end if, which needs to solve for y"
+BrokenCondRef(withGain=false),1,omc OpenModelica 1.27.2
+BrokenCondRef(withGain=false),2,Check of BrokenCondRef_withGain_false completed successfully.
+BrokenCondRef(withGain=false),3,Class BrokenCondRef_withGain_false has 10 equation(s) and 10 variable(s).
+BrokenCondRef(withGain=false),4,8 of these are trivial equation(s).
+BrokenCondRef(withGain=false),5,[<REPO>/src/Modelica/language-experiments/arrays/BrokenCondRef.mo:41:3-41:84:writable] Error: 'gain.p.Q' refers to a component with a false condition.
+SliceEnd,1,omc OpenModelica 1.27.2
+SliceEnd,2,columns: time
+SliceEnd,3,Check of SliceEnd completed successfully.
+SliceEnd,4,Class SliceEnd has 5 equation(s) and 5 variable(s).
+SliceEnd,5,5 of these are trivial equation(s).
+WallSlice,1,omc OpenModelica 1.27.2
+WallSlice,2,"columns: time, T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8], der(T[1]), der(T[2]), der(T[3]), der(T[4]), der(T[5]), der(T[6]), der(T[7]), der(T[8])"
+WallSlice,3,Check of WallSlice completed successfully.
+WallSlice,4,Class WallSlice has 8 equation(s) and 8 variable(s).
+WallSlice,5,0 of these are trivial equation(s).
