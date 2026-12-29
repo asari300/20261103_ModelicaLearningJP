@@ -1064,3 +1064,217 @@ def events_live_version_dependent():
 def events_band_rows():
     """対話の表: 帯 (Tlow, Thigh) ごとの (入切の数, 周期, デューティ, 20000 s までの積算時間)。omc なし。"""
     return [(lo, hi, EV.count_switches(lo, hi)[0], EV.period(lo, hi), EV.duty(lo, hi), EV.on_time(EV.STOP, lo, hi)) for lo, hi in ((3.0, 6.0), (4.0, 5.0), (4.4, 4.6), (4.45, 4.55))]
+
+
+# --- annot（S266。language L1-4・L2-5） ---
+# L1-4: 同じ式の部屋に、注釈だけ変えた Annot* のモデル。L2-5: 単位の型で書いた部屋（Unit*）と、単位の検査（UnitCheck*）。
+# STRICT が必須にするのは、式と変数の数、状態 T の厳密解との差、同じ式のモデルどうしの T の差、構文の誤りが結果を出さないことだけ。
+# HideResult で列が消えるか・Evaluate と -override・experiment の既定・単位の検査の警告・uses の警告・旗の名前は、版で変わるので、起きたことを LANG-DIAG に出すだけ（落とさない）
+
+import annot as AN  # noqa: E402
+
+ANNOT = 'annot'
+ANNOT_STRICT = ('AnnotPlain', 'AnnotRich', 'AnnotHide', 'AnnotEval', 'AnnotNoExp')       # どの版でも、同じ式の部屋として通るはず
+ANNOT_UNITS = ('UnitRoomPlain', 'UnitRoomDegC', 'UnitRoomDegF', 'UnitTrapWrong', 'UnitTrapRight')
+ANNOT_UNIT_TOL = 1e-5      # K。Tolerance 1e-10 は 294 K の値には相対 3e-8 K 程度で、手元の測定の最大誤差は 1.4e-7 K。罠の値の違い（260 K）を見落とさない
+ANNOT_CHECKS = ('UnitCheckGood', 'UnitCheckBad', 'UnitCheckTrap', 'UnitCheckDot', 'UnitCheckString', 'UnitBadOff')
+
+
+def _an_experiment(model):
+    """注釈の無い AnnotNoExp と、構文の誤りの BrokenAnnot は、AnnotPlain の値で動かす。"""
+    return experiment_of(ANNOT, 'AnnotPlain' if model in ('AnnotNoExp', 'BrokenAnnot') else model)
+
+
+def _an_run(model, flags=''):
+    """experiment の値と method を明示して動かす（版の既定に任せない）。"""
+    e = _an_experiment(model)
+    run = O.run_language_model(ANNOT, model, stop_time=e['stop'], tolerance=e['tolerance'], intervals=int(round((e['stop'] - e['start']) / e['interval'])), method=METHOD, flags=flags)
+    say(run)
+    return run
+
+
+def _an_defaults(model, **given):
+    """引数を渡さずに動かす（omc が experiment の注釈か自分の既定を使う。method も任せる）。"""
+    run = O.run_language_model(ANNOT, model, method=None, defaults=True, **{'stop_time': None, 'tolerance': None, 'intervals': None, **given})
+    say(run)
+    return run
+
+
+def _an_line(model, text):
+    """起きたことを CI のログに残す（say は、結果が出たモデルの simulate の messages を出さない）。"""
+    for line in str(text).splitlines():
+        if line.strip():
+            print(f'LANG-DIAG|{model}|{line.rstrip().replace("Error:", "Error -")}')
+
+
+def _an_note(name):
+    """落とさない記録の Check（版で変わる形）。"""
+    return Check(name, 0.0, 0.0, 0.0, True)
+
+
+def annot_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for r in read_rows(ANNOT, 'counts.csv'):
+        if r['equations'] == '':
+            continue
+        want = 3.0 if r['model'] in ('UnitCheckDot', 'UnitCheckString') else 2.0
+        out += [compare(f"{r['model']}{r['flags']} の式の数", want, float(r['equations']), 0), compare(f"{r['model']}{r['flags']} の変数の数", want, float(r['variables']), 0)]
+    for r in read_rows(ANNOT, 'accuracy.csv'):
+        if r['model'] != 'AnnotFlags':
+            out.append(at_most(f"{r['model']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), tol))
+    out += [at_most(f"{r['model']}{r['flags']} の T の差（AnnotPlain との最大差、全部の行）", float(r['max_T_difference_vs_AnnotPlain']), tol) for r in read_rows(ANNOT, 'hide.csv')]
+    for r in read_rows(ANNOT, 'override.csv'):
+        out.append(compare(f"{r['model']} の -override=Q=1000 の最後の T", float(r['T_last_exact_Q1000'] if r['model'] == 'AnnotPlain' else r['T_last_exact_Q500']), float(r['T_last']), tol))
+    for r in read_rows(ANNOT, 'units.csv'):
+        if r['max_T_error_all_rows'] != '':
+            out.append(at_most(f"{r['model']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), ANNOT_UNIT_TOL))
+        if r['max_T_difference_vs_UnitRoomPlain'] != '' and r['model'] != 'UnitTrapWrong':
+            out.append(at_most(f"{r['model']} の T の差（UnitRoomPlain との最大差、全部の行）", float(r['max_T_difference_vs_UnitRoomPlain']), ANNOT_UNIT_TOL))
+    return out
+
+
+def annot_live_room():
+    """同じ式の部屋: 式と変数の数、T の厳密解との最大誤差（全部の行）、AnnotPlain との T の差。列は time と T（状態）だけを必須で読む。"""
+    out = []
+    plain = None
+    tol = tolerance_of(ANNOT, 'AnnotPlain')
+    for m in ANNOT_STRICT:
+        run = _an_run(m)
+        out += [compare(f'{m} の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+                compare(f'{m} の変数の数', 2.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None or not need_columns(run, ['time', 'T'], out):
+            continue
+        out.append(at_most(f'{m} の T の厳密解との最大誤差（全部の行）', AN.room_error(res), tol))
+        if m == 'AnnotPlain':
+            plain = res
+        elif plain is not None:
+            out.append(at_most(f'{m} と AnnotPlain の T の最大差（全部の行。同じ式なら同じ結果）', AN.max_difference(plain, res), 2 * tol))
+    return out
+
+
+def annot_live_broken():
+    """構文の誤り（experiment の StopTime に値が無い）は、どの版でも結果を出さない。診断の文面は見ない。"""
+    run = _an_run('BrokenAnnot')
+    return [Check('BrokenAnnot は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+
+
+def annot_live_units():
+    """単位の型で書いた部屋: 式と変数の数、T（K）の厳密解との最大誤差、displayUnit・quantity・min を付けても同じ結果、罠の値（22 を K と読む）。"""
+    out = []
+    plain = None
+    got = {}
+    for m in ANNOT_UNITS:
+        run = _an_run(m)
+        out += [compare(f'{m} の式の数', 2.0, float(run['check']['equations'] if run['check']['equations'] is not None else -1), 0),
+                compare(f'{m} の変数の数', 2.0, float(run['check']['variables'] if run['check']['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None or not need_columns(run, ['time', 'T'], out):
+            continue
+        tset = AN.TSET_WRONG if m == 'UnitTrapWrong' else AN.TSET_K
+        out.append(at_most(f'{m} の T（K）の厳密解との最大誤差（全部の行）', AN.unit_room_error(res, tset), ANNOT_UNIT_TOL))
+        got[m] = res
+        if m == 'UnitRoomPlain':
+            plain = res
+        elif plain is not None and m != 'UnitTrapWrong':
+            out.append(at_most(f'{m} と UnitRoomPlain の T の最大差（全部の行。displayUnit・quantity・min は式を変えない）', AN.max_difference(plain, res), ANNOT_UNIT_TOL))
+    if 'UnitTrapWrong' in got and 'UnitTrapRight' in got:
+        out.append(Check('罠: 22 を K と読んだ室温（最後）は、K で書いた室温より 100 K 以上低い', 100.0, got['UnitTrapRight']['T'][-1] - got['UnitTrapWrong']['T'][-1], 0.0,
+                         got['UnitTrapRight']['T'][-1] - got['UnitTrapWrong']['T'][-1] >= 100.0))
+    return out
+
+
+def annot_live_all():
+    """STRICT の照合（omc が動く）。必須は、式と変数の数、状態 T の厳密解との差、同じ式のモデルどうしの差、構文の誤りが結果を出さないこと。"""
+    return guarded('annot の部屋', annot_live_room) + guarded('annot の壊した例', annot_live_broken) + guarded('annot の単位', annot_live_units)
+
+
+def _an_hide():
+    """HideResult = true で Qloss の列が消えるか。-ignoreHideResult で戻るか。起きたことだけ。"""
+    out = []
+    plain = _an_run('AnnotPlain')
+    hide = _an_run('AnnotHide')
+    if plain['result'] is not None and hide['result'] is not None:
+        a, b = 'Qloss' in plain['result'], 'Qloss' in hide['result']
+        _an_line('AnnotHide', f'HideResult: Qloss column in AnnotPlain {a}, in AnnotHide {b}')
+        out.append(_an_note(f'Qloss の列: 注釈なし {"在る" if a else "無い"}、HideResult = true {"在る" if b else "無い"}（起きたことだけ）'))
+    shown = _an_run('AnnotHide', flags='-ignoreHideResult')
+    if shown['result'] is not None:
+        c = 'Qloss' in shown['result']
+        _an_line('AnnotHide', f'-ignoreHideResult: Qloss column {c}')
+        out.append(_an_note(f'-ignoreHideResult を付けると Qloss の列は {"在る" if c else "無い"}（起きたことだけ）'))
+    return out
+
+
+def _an_override():
+    """Evaluate = true の Q は -override で変わるか。起きたことだけ。"""
+    out = []
+    for m in ('AnnotPlain', 'AnnotEval'):
+        run = _an_run(m, flags='-override=Q=1000')
+        _an_line(f'{m}+override', 'sim_messages: ' + run['sim_messages'].replace('\n', ' / '))
+        if run['result'] is not None and need_columns(run, ['T'], out):
+            last = run['result']['T'][-1]
+            out.append(_an_note(f'{m} に -override=Q=1000: 最後の T = {last:.4f}（Q = 500 のとき {AN.room_exact(AN.STOP):.4f}、1000 のとき {AN.room_exact(AN.STOP, 1000.0):.4f}）'))
+    return out
+
+
+def _an_defaults_cases():
+    """experiment の既定が simulate に使われるか。引数を渡すと勝つか。注釈が無いときの omc の既定。起きたことだけ。"""
+    out = []
+    for model, given in (('AnnotPlain', {}), ('AnnotPlain', {'stop_time': 10000.0}), ('AnnotPlain', {'tolerance': 1e-6}), ('AnnotNoExp', {})):
+        run = _an_defaults(model, **given)
+        o = AN.parse_options(run['sim_options'])
+        last = run['result']['time'][-1] if run['result'] is not None else None
+        text = f'{model} {given or "no arguments"}: stopTime {o.get("stopTime")}, numberOfIntervals {o.get("numberOfIntervals")}, tolerance {o.get("tolerance")}, last time {last}'
+        _an_line(model, 'defaults: ' + text)
+        out.append(_an_note(text))
+    return out
+
+
+def _an_flags_vendor_uses():
+    """__OpenModelica_simulationFlags・ベンダー固有の注釈・uses の版の違い。結果が出たら T の誤差、警告の文は LANG-DIAG。"""
+    out = []
+    for m in ('AnnotFlags', 'AnnotVendor', 'AnnotUsesOld', 'AnnotUsesNone'):
+        run = _an_run(m)
+        res = run['result']
+        if res is None:
+            out.append(_an_note(f'{m} は、この版では結果が出なかった（診断は LANG-DIAG）'))
+        elif need_columns(run, ['time', 'T'], out):
+            err = AN.room_error(res)
+            _an_line(m, f'T max error {err:.3e}; simulationOptions: {run["sim_options"]}')
+            if m == 'AnnotFlags':
+                _an_line(m, f'statistics in messages: {"STATISTICS" in run["sim_messages"]}')
+            out.append(_an_note(f'{m} の T の最大誤差 {err:.2e}（起きたことだけ。AnnotFlags は注釈の euler が効くと大きい）'))
+    return out
+
+
+def _an_unit_checks():
+    """単位の検査: 警告が出るか（UnitCheckBad・UnitBadOff）、罠・単位の文字列で出るか。起きたことだけ。"""
+    out = []
+    for m in ANNOT_CHECKS:
+        run = _an_run(m)
+        warned = 'INCONSISTENT' in run['diag']
+        stages = [k for k, v in run['stages'].items() if 'INCONSISTENT' in v]
+        _an_line(m, f'unit warning: {warned}, stages: {stages}, warnings: {run["diag"].count("Warning:")}')
+        out.append(_an_note(f'{m}: 単位の不一致の警告 {"あり" if warned else "なし"}（出た段 {stages or "なし"}。起きたことだけ）'))
+    return out
+
+
+def annot_live_version_dependent():
+    """版で変わる形。起きたことを LANG-DIAG に出し、落とさない（STRICT は要求しない）。"""
+    return (guarded('annot の HideResult', _an_hide) + guarded('annot の Evaluate', _an_override) + guarded('annot の experiment の既定', _an_defaults_cases)
+            + guarded('annot の旗・ベンダー・uses', _an_flags_vendor_uses) + guarded('annot の単位の検査', _an_unit_checks))
+
+
+def annot_unit_rows():
+    """対話の表: 設定温度 (℃) ごとの (K で書いた設定温度, 最後の室温 K, 最後の室温 ℃)。22 を K と読む罠を含む。omc なし。"""
+    rows = []
+    for c in (18.0, 20.0, 22.0, 24.0):
+        tset = AN.ZERO_C + c
+        t = AN.unit_room_exact(AN.USTOP, tset)
+        rows.append((c, tset, t, AN.to_celsius(t)))
+    wrong = AN.unit_room_exact(AN.USTOP, AN.TSET_WRONG)
+    rows.append((22.0, AN.TSET_WRONG, wrong, AN.to_celsius(wrong)))
+    return rows
