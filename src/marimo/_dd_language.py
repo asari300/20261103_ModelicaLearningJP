@@ -1735,6 +1735,73 @@ def analysis_step_chart(kinds=('P', 'PI', 'PID'), kp=AL.KP, horizon=8000.0):
                  x_label='time (s)', y_label='temperature rise (K)', y_min=0, y_max=2.0)
 
 
+# --- compare（S283。language L2-12 結果の比較の作法） ---
+# 手元の omc の記録（data/language-analysis/compare_*.csv）だけを使う。omc のセルは増やさない（STRICT の omc の呼び出しは analysis の 10 回のまま）。
+# 3 つの結果: ref（200 区間・許容 1e-10）、coarse（30 区間）、tol6（許容 1e-6）。grid は ref から事象の行を除き、100 s ごとの行だけにした結果。
+CMP_KEYS = ('coarse', 'tol6', 'grid')
+CMP_LABEL = {'coarse': 'coarse（30 区間）', 'tol6': 'tol6（許容 1e-6）', 'grid': 'grid（ref の 100 s ごとの行だけ）'}
+CMP_QUANTITIES = ('T の最大差（K）', 'heater の最大差', '切替の時刻の最大のずれ（s）', '行数の差', '最後の時刻の差（s）')
+CMP_TIME_TOL = 1e-6        # s。2 つの実行は同じ事象の時刻を 1e-10 s ほどずらして書く
+CMP_CACHE = {}
+
+
+def compare_result(key):
+    """key の結果 {'time', 'T', 'heater'}（compare_rows.csv）。'grid' は ref の 100 s ごとの行だけ。"""
+    if key not in CMP_CACHE:
+        if key == 'grid':
+            ref = compare_result('ref')
+            keep = [i for i, t in enumerate(ref['time']) if abs(t / 100 - round(t / 100)) < 1e-9]
+            CMP_CACHE[key] = {c: [v[i] for i in keep] for c, v in ref.items()}
+        else:
+            res = {'time': [], 'T': [], 'heater': []}
+            for r in read_rows(ANALYSIS, 'compare_rows.csv'):
+                if r['key'] == key:
+                    for c in res:
+                        res[c].append(float(r[c] if c != 'time' else r['time']))
+            CMP_CACHE[key] = res
+    return CMP_CACHE[key]
+
+
+def compare_value(quantity, key, hold=(), at='both'):
+    """選んだ量の、ref との差。None は「測れない」（grid には事象の行が無く、切替の時刻が無い）。"""
+    ref, new = compare_result('ref'), compare_result(key)
+    if quantity == '行数の差':
+        return float(abs(len(ref['time']) - len(new['time'])))
+    if quantity == '最後の時刻の差（s）':
+        return abs(ref['time'][-1] - new['time'][-1])
+    if quantity == '切替の時刻の最大のずれ（s）':
+        try:
+            return max(AL.jump_time_errors(ref, new, 'heater', CMP_TIME_TOL))
+        except ValueError:
+            return None
+    col = 'T' if quantity.startswith('T') else 'heater'
+    return AL.compare_results(ref, new, [col], at=at, time_tol=CMP_TIME_TOL, hold=hold).diff[col].max
+
+
+def compare_table(quantity, tol, hold=(), at='both'):
+    """表: (結果の名前, 値, 許容, 判定)。判定は '通る' '落ちる' '測れない'。"""
+    out = []
+    for key in CMP_KEYS:
+        v = compare_value(quantity, key, hold, at)
+        out.append((CMP_LABEL[key], v, tol, '測れない' if v is None else ('通る' if v <= tol else '落ちる')))
+    return out
+
+
+def compare_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    ref, coarse = compare_result('ref'), compare_result('coarse')
+    for r in read_rows(ANALYSIS, 'compare_runs.csv'):
+        out.append(at_most(f"{r['key']} の T の最大誤差（厳密解、全部の行）", float(r['max_T_error_all_rows']), SAFETY * float(r['tolerance'])))
+    out.append(compare('ref の行数（events の記録と同じ設定）', float(len(read_rows('data', 'thermo_rows.csv'))), float(len(ref['time'])), 0))
+    exact = lambda res: {'time': res['time'], 'T': [EV.temperature(t) for t in res['time']]}      # noqa: E731
+    floor = AL.compare_results(exact(ref), exact(coarse), ['T']).diff['T'].max
+    out.append(compare('coarse と ref の T の最大差（厳密解を同じ行で取って比べた補間の差）', floor, AL.compare_results(ref, coarse, ['T']).diff['T'].max, 1e-6))
+    out.append(at_most('coarse と ref の切替の時刻のずれ（s）', max(AL.jump_time_errors(ref, coarse, 'heater', CMP_TIME_TOL)), 1e-6))
+    out.append(at_most('ref の切替の時刻の誤差（厳密解、s）', max(abs(a - b[0]) for a, b in zip(AL.jump_times(ref, 'heater', 0.5), EV.switch_times())), 1e-3))
+    return out
+
+
 # --- events（S272。language L3-1 状態機械） ---
 # 同じサーモスタットを when と Integer（SmWhen）・MSL の StateGraph（SmStateGraph）・仕様 17 章の状態機械（SmSpec）で書いた 3 本。
 # STRICT で必須にするのは、SmWhen・SmStateGraph・SmSpec・SmSpec(dt=10) の式・変数の数、室温 T の厳密解との最大誤差、暖房の時間 onTime の最後の値、切り替えの回数（S279。1.27.2 の run 52516679096 で 4 本とも動いた）。

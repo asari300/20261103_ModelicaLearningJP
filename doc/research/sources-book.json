@@ -16236,11 +16236,18 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。`diffSimulationResults`（引数 `relTol` 1e-3、`relTolDiffMinMax` 1e-4、`rangeDelta` 0.002、`vars`、`keepEqualResults`）と `deltaSimulationResults`（`method` は 1norm・2norm・maxerr）の項を読んだ。ほかの項は読んでいない【未確認】。（S283）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
-      "evidence": "`getDocumentationAnnotation`「Returns the Documentation annotation defined in the class.」入力は TypeName、出力は String out[3]「{info,revision,infoHeader}」。`getClassComment`「Returns a class's comment.」`getAnnotationNamedModifiers`「Returns the names of the modifiers in the given annotation.」入力は TypeName と String（注記の名前）、出力は String[:]。",
+      "evidence": "`diffSimulationResults`「Compares simulation results.」`relTol = 1e-3`「y tolerance」、`relTolDiffMinMax = 1e-4`「y tolerance based on the difference between the maximum and minimum of the signal」、`rangeDelta = 0.002`「x tolerance」、出力は Boolean success と String[:] failVars。`deltaSimulationResults`「Calculates the sum of absolute errors.」`method`「choose 1norm, 2norm, maxerr」。`getDocumentationAnnotation`「Returns the Documentation annotation defined in the class.」入力は TypeName、出力は String out[3]「{info,revision,infoHeader}」。`getClassComment`「Returns a class's comment.」`getAnnotationNamedModifiers`「Returns the names of the modifiers in the given annotation.」入力は TypeName と String（注記の名前）、出力は String[:]。",
       "read_level": "partial",
-      "checked_on": "2026-12-29"
+      "checked_on": "2026-12-30"
     },
     {
       "id": 1218,

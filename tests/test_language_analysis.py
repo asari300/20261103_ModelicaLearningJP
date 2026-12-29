@@ -17,6 +17,7 @@ import math
 import random
 import re
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -27,6 +28,8 @@ sys.path.insert(0, str(ROOT / 'src/Python/language'))
 sys.path.insert(0, str(ROOT / 'src/marimo'))
 sys.path.insert(0, str(ROOT / 'tests'))
 import analysis as AL  # noqa: E402
+import data_io as DIO  # noqa: E402
+import language_events as EV  # noqa: E402
 import omc_run as O  # noqa: E402
 import _dd_language as dd  # noqa: E402
 import test_deep_dive_shape as S  # noqa: E402
@@ -676,6 +679,26 @@ def _():
     return [old[0], old[1], ps[0], ps[1], 1 / abs(old[1]), 1 / abs(ps[1])]
 
 
+@check('L2-12-1')
+def _():
+    ratio = 4.2e-7 / 1e-9
+    return [ratio, 1000 * 1e-9, 1000 / ratio]
+
+
+@check('L2-12-2')
+def _():
+    ref = {'time': [0, 1, 2, 3, 4], 'y': [0, 1, 4, 9, 16]}
+    new = {'time': [0, 2, 4], 'y': [0, 4, 16]}
+    return [AL.compare_results(ref, new, ['y'], at=at).diff['y'].max for at in ('ref', 'new', 'both')]
+
+
+@check('L2-12-3')
+def _():
+    ref = {'time': [0, 1, 1, 2], 'h': [0, 0, 1, 1]}
+    new = {'time': [0, 1.2, 1.2, 2], 'h': [0, 0, 1, 1]}
+    return [AL.compare_results(ref, new, ['h']).diff['h'].max, AL.jump_time_errors(ref, new, 'h')[0]]
+
+
 class Exercises(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -684,12 +707,13 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）analysis'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-6-1', 'L1-6-2', 'L1-6-3', 'L2-10-1', 'L2-10-2', 'L2-10-3'])
+        self.assertEqual(list(self.problems), ['L1-6-1', 'L1-6-2', 'L1-6-3', 'L2-10-1', 'L2-10-2', 'L2-10-3', 'L2-12-1', 'L2-12-2', 'L2-12-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-6 ', self.text)
         self.assertIn('## L2-10 ', self.text)
+        self.assertIn('## L2-12 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 
@@ -1099,12 +1123,338 @@ class Ci1272(unittest.TestCase):
         self.assertNotRegex(sec, r'/home/|/runner|runner@|@users|/tmp/')
 
 
+# ---- S283: L2-12 結果の比較の作法 -----------------------------------------------------------------------------------------------
+
+P12 = PAGES / 'l2-12-compare-results.md'
+CI_DIR = ROOT / 'data/language-ci-1272'
+
+
+def csv_rows(path):
+    with Path(path).open(newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def cmp_result(key):
+    out = {'time': [], 'T': [], 'heater': []}
+    for r in rows('compare_rows.csv'):
+        if r['key'] == key:
+            for c in out:
+                out[c].append(float(r[c] if c != 'time' else r['time']))
+    return out
+
+
+def sci(x, digits=3):
+    """ページの書き方: 3.173e-2。"""
+    return re.sub(r'e([+-])0*(\d)', r'e\1\2', f'{x:.{digits}e}')
+
+
+class CompareFunction(unittest.TestCase):
+    """compare_results・jump_times・jump_time_errors（analysis.py）。合成の結果で、決まった形を固定する。"""
+
+    def test_a_result_read_on_another_time_axis_is_compared_by_interpolation(self):
+        ref = {'time': [0, 1, 2, 3, 4], 'y': [0, 2, 4, 6, 8]}
+        new = {'time': [0, 0.5, 3.5, 4], 'y': [0, 1, 7, 8]}                    # 同じ直線を別の行で
+        self.assertEqual(AL.compare_results(ref, new, ['y']).diff['y'].max, 0.0)
+        sq = {'time': [0, 1, 2, 3, 4], 'y': [0, 1, 4, 9, 16]}
+        sparse = {'time': [0, 2, 4], 'y': [0, 4, 16]}
+        got = {at: AL.compare_results(sq, sparse, ['y'], at=at).diff['y'] for at in ('ref', 'new', 'both')}
+        self.assertEqual((got['ref'].max, got['ref'].time, got['ref'].ref, got['ref'].new), (1.0, 1, 1, 2.0))
+        self.assertEqual(got['new'].max, 0.0)                                  # 疎な結果の行だけで比べると、差が隠れる
+        self.assertEqual(got['both'].max, 1.0)
+
+    def test_a_straight_line_across_a_jump_gives_values_that_neither_result_has(self):
+        ref = {'time': [0, 1, 1, 2], 'h': [0, 0, 1, 1]}
+        new = {'time': [0, 0.9, 1.1, 2], 'h': [0, 0, 1, 1]}                    # 切替が 0.2 s かかる（事象の行が無い）
+        self.assertAlmostEqual(AL.compare_results(ref, new, ['h'], at='ref').diff['h'].max, 0.5)
+        self.assertEqual(AL.compare_results(ref, new, ['h'], at='ref', hold=('h',)).diff['h'].max, 1.0)
+        self.assertEqual(AL.compare_results(ref, new, ['h'], at='new').diff['h'].max, 0.0)
+        with self.assertRaises(ValueError) as cm:
+            AL.jump_time_errors(ref, new, 'h')
+        self.assertIn('1 jumps in ref and 0 in new', str(cm.exception))
+        self.assertEqual(AL.jump_times(ref, 'h'), [1])
+
+    def test_overlapping_times_are_compared_left_to_left_and_right_to_right(self):
+        ref = {'time': [0, 1, 1, 2], 'y': [0, 1, 5, 6]}
+        same = {'time': [0, 1, 1, 2], 'y': [0, 1, 5, 6]}
+        other = {'time': [0, 1, 1, 2], 'y': [0, 1, 4, 6]}                      # 右の値だけ違う
+        self.assertEqual(AL.compare_results(ref, same, ['y']).diff['y'].max, 0.0)
+        for st in ('left', 'right'):                                           # 同じ結果どうしでも、片側に決めると、もう片側の行が相手の別の側と比べられる
+            self.assertEqual(AL.compare_results(ref, same, ['y'], same_time=st).diff['y'].max, 4.0, st)
+        self.assertEqual(AL.compare_results(ref, other, ['y']).diff['y'].max, 1.0)
+        self.assertEqual(AL.compare_results(ref, other, ['y'], same_time='left').diff['y'].max, 4.0)
+        self.assertEqual(AL.compare_results(ref, other, ['y'], same_time='right').diff['y'].max, 4.0)
+        self.assertEqual(AL.compare_results({'time': [0, 2, 2], 'y': [0, 4, 4]}, {'time': [0, 2, 2], 'y': [0, 4, 4]}, ['y']).diff['y'].max, 0.0)      # 終わりの時刻の 2 行
+
+    def test_times_that_differ_by_rounding_are_one_group_only_with_time_tol(self):
+        ref = {'time': [0, 1.0, 1.0, 2], 'h': [0, 0, 1, 1]}
+        new = {'time': [0, 1.0, 1.0000000001, 2], 'h': [0, 0, 1, 1]}
+        self.assertEqual(AL.compare_results(ref, new, ['h']).diff['h'].max, 1.0)
+        self.assertEqual(AL.compare_results(ref, new, ['h'], time_tol=1e-6).diff['h'].max, 0.0)
+        self.assertEqual(AL.jump_times(new, 'h'), [])
+        self.assertEqual(AL.jump_times(new, 'h', time_tol=1e-6), [1.0])
+        self.assertAlmostEqual(AL.jump_time_errors(ref, new, 'h', 1e-6)[0], 0.0, places=15)
+
+    def test_a_missing_column_names_the_columns_that_exist(self):
+        ref = {'time': [0, 1], 'a': [0, 1], 'b': [0, 1]}
+        with self.assertRaises(KeyError) as cm:
+            AL.compare_results(ref, {'time': [0, 1], 'a': [0, 1]}, ['a', 'b'])
+        self.assertIn("new has no column ['b']", str(cm.exception))
+        self.assertIn("'time', 'a'", str(cm.exception))
+        with self.assertRaises(KeyError):
+            AL.compare_results(ref, ref, ['c'])
+
+    def test_a_different_row_count_cannot_be_compared_by_index_but_can_by_interpolation(self):
+        ref, coarse = cmp_result('ref'), cmp_result('coarse')
+        self.assertEqual((len(ref['time']), len(coarse['time'])), (232, 62))
+        with self.assertRaises(ValueError) as cm:
+            DIO.compare_columns(ref, coarse, ['T'])
+        self.assertIn('different lengths', str(cm.exception))
+        self.assertTrue(AL.compare_results(ref, coarse, ['T']).diff['T'].max > 0.03)
+
+    def test_a_different_time_range_counts_the_rows_it_cannot_measure(self):
+        ref = {'time': list(range(11)), 'y': [float(t) for t in range(11)]}
+        new = {'time': list(range(6)), 'y': [float(t) for t in range(6)]}
+        c = AL.compare_results(ref, new, ['y'], at='ref')
+        self.assertEqual((c.compared, c.outside, c.diff['y'].max), (6, 5, 0.0))
+        c = AL.compare_results(ref, new, ['y'], at='both')
+        self.assertEqual((c.compared, c.outside), (12, 5))
+        self.assertEqual(AL.compare_results(ref, new, ['y'], at='new').outside, 0)
+        self.assertEqual((c.rows_ref, c.rows_new), (11, 6))
+
+    def test_the_scale_divides_by_a_nominal_value_or_by_the_reference_at_the_point(self):
+        ref = {'time': [0, 1, 2], 'y': [0.0, 10.0, 20.0]}
+        new = {'time': [0, 1, 2], 'y': [0.0, 11.0, 20.0]}
+        self.assertEqual(AL.compare_results(ref, new, ['y']).diff['y'].max, 1.0)
+        self.assertAlmostEqual(AL.compare_results(ref, new, ['y'], scale=20.0).diff['y'].max, 0.05)
+        self.assertAlmostEqual(AL.compare_results(ref, new, ['y'], scale={'y': 4.0}).diff['y'].max, 0.25)
+        self.assertAlmostEqual(AL.compare_results(ref, new, ['y'], scale='point').diff['y'].max, 0.1)
+        self.assertEqual(AL.compare_results(ref, ref, ['y'], scale='point').diff['y'].max, 0.0)           # 0 の点で差が 0 なら 0
+        zero = {'time': [0, 1, 2], 'y': [0.0, 10.0, 20.0]}
+        off = {'time': [0, 1, 2], 'y': [0.5, 10.0, 20.0]}
+        self.assertEqual(AL.compare_results(zero, off, ['y'], scale='point').diff['y'].max, math.inf)
+
+    def test_bad_arguments_and_a_time_that_goes_back_are_refused(self):
+        r = {'time': [0, 1], 'y': [0, 1]}
+        for kw in ({'at': 'x'}, {'same_time': 'x'}):
+            with self.assertRaises(ValueError):
+                AL.compare_results(r, r, ['y'], **kw)
+        with self.assertRaises(ValueError):
+            AL.compare_results({'time': [0, 2, 1], 'y': [0, 1, 2]}, r, ['y'])
+        with self.assertRaises(ValueError):
+            AL.compare_results({'time': [], 'y': []}, r, ['y'])
+
+
+class CompareRecordAndPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = page(P12)
+        cls.body, _, cls.sources = cls.text.partition('\n## 出典')
+        cls.ref, cls.coarse, cls.tol6 = cmp_result('ref'), cmp_result('coarse'), cmp_result('tol6')
+        cls.runs = {r['key']: r for r in rows('compare_runs.csv')}
+
+    # --- 記録 ---
+    def test_the_record_files_and_the_provenance(self):
+        prov = json.loads((DATA / 'compare_provenance.json').read_text(encoding='utf-8'))
+        self.assertTrue(prov['omc'].startswith('OpenModelica 1.28.0-dev.beta.2') or '1.28.0-dev.beta.2' in prov['omc'])
+        self.assertIn('1.27.2', prov['not_run_with'])
+        self.assertEqual(set(prov['explicit_run']['runs']), {'ref', 'coarse', 'tol8', 'tol6', 'tol4'})
+        self.assertEqual(prov['explicit_run']['method'], 'dassl')
+        for name in ('compare_provenance.json', 'compare_runs.csv', 'compare_tolerance.csv', 'compare_rows.csv'):
+            self.assertNotRegex((DATA / name).read_text(encoding='utf-8'), r'/home/|/tmp/|/runner|@')
+
+    def test_the_rows_of_the_record_are_the_runs_and_the_exact_solution_agrees(self):
+        self.assertEqual({k: int(v['rows']) for k, v in self.runs.items()}, {'ref': 232, 'coarse': 62, 'tol8': 232, 'tol6': 232, 'tol4': 232})
+        self.assertEqual((len(self.ref['time']), len(self.coarse['time']), len(self.tol6['time'])), (232, 62, 232))
+        old = rows('../language-data/thermo_rows.csv')                           # events の記録（同じ設定）と同じ時刻
+        self.assertEqual(len(old), 232)
+        for a, b in zip(self.ref['time'], old):
+            self.assertAlmostEqual(a, float(b['time_s']), delta=1e-3)
+        for key, res in (('ref', self.ref), ('coarse', self.coarse), ('tol6', self.tol6)):
+            err = max(abs(T - EV.temperature(t)) for t, T in zip(res['time'], res['T']))
+            self.assertAlmostEqual(err, float(self.runs[key]['max_T_error_all_rows']), delta=1e-12 + 1e-9 * err, msg=key)
+            self.assertEqual(AL.jump_times(res, 'heater').__len__(), 7, key)
+            self.assertEqual(res['time'][-1], res['time'][-2], key)              # 終わりの時刻は 2 回
+        for r in rows('compare_tolerance.csv'):
+            run = next(v for v in self.runs.values() if v['tolerance'] == r['tolerance'] and v['intervals'] == r['intervals'])
+            self.assertAlmostEqual(float(r['error_over_tolerance']), float(run['max_T_error_all_rows']) / float(run['tolerance']), delta=1e-6 * float(r['error_over_tolerance']))
+
+    def test_the_numbers_of_the_page_come_from_the_functions(self):
+        ref, coarse, tol6 = self.ref, self.coarse, self.tol6
+        d = {at: AL.compare_results(ref, coarse, ['T'], at=at).diff['T'] for at in ('ref', 'new', 'both')}
+        for at, number, time in (('ref', '3.173e-2', 300.0), ('new', '5.895e-4', 2000.0 / 3), ('both', '3.173e-2', 300.0)):
+            self.assertEqual(sci(d[at].max), number, at)
+            self.assertAlmostEqual(d[at].time, time, places=6)
+            self.assertIn(number, self.body)
+        exact = lambda res: {'time': res['time'], 'T': [EV.temperature(t) for t in res['time']]}      # noqa: E731
+        self.assertEqual(sci(AL.compare_results(exact(ref), exact(coarse), ['T']).diff['T'].max), '3.173e-2')      # 補間の差
+        self.assertEqual(AL.compare_results(ref, coarse, ['heater']).diff['heater'].max, 1.0)
+        self.assertEqual(AL.compare_results(ref, coarse, ['heater'], time_tol=1e-6).diff['heater'].max, 0.0)
+        self.assertEqual(len(DIO.repeated_times(ref)), 16)
+        self.assertIn('16 組', self.body)
+        self.assertLess(max(AL.jump_time_errors(ref, coarse, 'heater', 1e-6)), 1e-9)
+        sw = AL.jump_time_errors(ref, tol6, 'heater', 1e-6)
+        self.assertEqual(sci(max(sw), 1), '6.0e-2')
+        self.assertEqual(AL.compare_results(ref, tol6, ['heater'], time_tol=1e-6, hold=('heater',)).diff['heater'].max, 1.0)
+        self.assertEqual(sci(AL.compare_results(ref, tol6, ['T']).diff['T'].max, 3), '1.064e-4')
+        self.assertEqual(sci(AL.compare_results(ref, tol6, ['T'], scale=10.0).diff['T'].max, 3), '1.064e-5')
+        self.assertEqual(sci(AL.compare_results(ref, coarse, ['T'], scale=10.0).diff['T'].max, 3), '3.173e-3')
+        for n in ('3.173e-3', '1.064e-5', '1.064e-4'):
+            self.assertIn(n, self.body)
+        point = AL.compare_results(ref, coarse, ['T'], scale='point').diff['T']
+        self.assertEqual((f'{100 * point.max:.1f}', point.time), ('6.7', 100.0))
+        self.assertIn('100 s の点で 6.7 %', self.body)
+        self.assertEqual(AL.compare_results(ref, tol6, ['heater'], time_tol=1e-6, hold=('heater',), scale='point').diff['heater'].max, math.inf)
+        self.assertEqual(ref['T'][0], 0.0)                                      # T は 0 °C から始まる
+
+    def test_the_grid_only_result_loses_the_events(self):
+        ref = self.ref
+        keep = [i for i, t in enumerate(ref['time']) if abs(t / 100 - round(t / 100)) < 1e-9]
+        grid = {c: [v[i] for i in keep] for c, v in ref.items()}
+        self.assertEqual(len(grid['time']), 202)
+        self.assertEqual(grid['time'][-2:], [20000.0, 20000.0])
+        h = AL.compare_results(ref, grid, ['heater']).diff['heater']
+        self.assertEqual((f'{h.max:.4f}', f'{h.time:.0f}'), ('0.9832', '18698'))
+        T = AL.compare_results(ref, grid, ['T']).diff['T']
+        self.assertEqual((sci(T.max), f'{T.time:.0f}'), ('6.230e-2', '11449'))
+        for n in ('202 行', '0.9832（18698 s）', '6.23e-2 K（11449 s）'):
+            self.assertIn(n, self.body)
+        self.assertEqual(AL.jump_times(grid, 'heater'), [])
+
+    def test_the_table_of_the_runs_is_the_record(self):
+        label = {'ref': '`ref`', 'coarse': '`coarse`', 'tol8': '許容 1e-8', 'tol6': '`tol6`', 'tol4': '許容 1e-4'}
+        for key, r in self.runs.items():
+            row = next(l for l in self.body.splitlines() if l.startswith(f'| {label[key]} |'))
+            cells = [c.strip() for c in row.strip('|').split('|')]
+            self.assertEqual(cells[1], r['intervals'])
+            self.assertEqual(float(cells[2]), float(r['tolerance']))
+            self.assertEqual(cells[3], r['rows'])
+            err = float(r['max_T_error_all_rows'])
+            self.assertEqual(cells[4], re.sub(r'e([+-])0*(\d)', r'e\1\2', f'{err:.1e}'))
+            self.assertEqual(int(cells[5]), round(err / float(r['tolerance'])))
+            sw = float(r['max_switch_time_error'])
+            self.assertEqual(cells[6], f'{sw:.1f}' if sw >= 1 else re.sub(r'e([+-])0*(\d)', r'e\1\2', f'{sw:.1e}'))
+
+    def test_the_ratios_and_the_safety_margin_of_the_tolerance_section(self):
+        resp = [float(r['max_error_vs_tf_of_hand_matrices']) / 1e-10 for r in rows('response.csv')]
+        rad = [float(r['max_T_error_all_rows']) / 1e-10 for r in rows('rad.csv')]
+        mine = [float(r['max_T_error_all_rows']) / float(r['tolerance']) for r in rows('compare_runs.csv')]
+        self.assertEqual((f'{min(resp):.1f}', round(max(resp))), ('7.9', 28))
+        self.assertEqual((round(min(rad)), round(max(rad))), (250, 768))
+        self.assertEqual((round(min(mine)), round(max(mine))), (37, 214))
+        self.assertEqual(f'{dd.SAFETY / max(rad):.1f}', '1.3')
+        for n in ('7.9〜28 倍', '250〜768 倍', '37〜214 倍', '1.3 倍の余裕'):
+            self.assertIn(n, self.body)
+        self.assertEqual(dd.SAFETY, 1000)
+        tol = {float(r['tolerance']): r for r in rows('compare_tolerance.csv') if r['intervals'] == '200'}
+        self.assertEqual(sci(float(tol[1e-6]['max_T_error_all_rows'])), '1.064e-4')
+        self.assertIn('許容 1e-3（`SAFETY` 倍）', self.body)
+        sw = [float(r['max_switch_time_error']) for r in sorted(self.runs.values(), key=lambda r: float(r['tolerance'])) if r['key'] != 'coarse']
+        self.assertEqual((sci(sw[0], 1), f'{sw[-1]:.1f}'), ('1.3e-5', '2.5'))
+        self.assertIn('1.3e-5 s から 2.5 s', self.body)
+
+    # --- 版の表 ---
+    def test_the_version_table_is_what_the_records_of_the_two_sides_say(self):
+        values = {r['model']: r['text'] for r in csv_rows(CI_DIR / 'values_run52487171643.csv')}
+        self.assertIn('rows: 8, last time: 500.0', values['BrokenLoop'])
+        self.assertEqual({r['model']: r['last_time'] for r in rows('../language-events/counts.csv')}['BrokenLoop'], '600')
+        sm = {r['model']: r for r in rows('../language-events/sm_runs.csv')}
+        self.assertEqual(sm['BrokenSmNoClock']['rows'], '40004')
+        ci52516 = csv_rows(CI_DIR / 'diag_run52516679096.csv')
+        self.assertTrue(any(r['model'] == 'BrokenSmNoClock' and 'rows: 3,' in r['text'] for r in ci52516))
+        self.assertIn('rows: 242', values['FnHoldExt'])
+        self.assertIn('max |T - exact|: 7.10543e-15', values['FnHoldExt'])
+        self.assertIn('max |Q - exact|: 112.259', values['FnHoldExt'])
+        hold = {r['model']: r for r in rows('../language-arrays/l22_hold.csv')}
+        self.assertEqual(hold['FnHoldExt']['produced_result'], 'no')
+        ci = [r for r in csv_rows(CI_COPY) if r['model'] == 'LinNoIO']
+        self.assertIn('columns: time, T, der(T), u, y', [r['text'] for r in ci])
+        self.assertIn('time, T, der(T), u, der(y), y', page(P6))
+        init = [r['text'] for r in csv_rows(CI_DIR / 'diag_run52511427736.csv') if r['model'].startswith('InitNonlin(Q=-1000)')]
+        self.assertTrue(any(re.search(r'number of function evaluations\s*: 6421$', t) for t in init))
+        self.assertTrue(any(re.search(r'number of iterations\s*: 4418$', t) for t in init))
+        local = (ROOT / 'data/language-diag/init_diag.json').read_text(encoding='utf-8')
+        self.assertRegex(local, r'number of function evaluations\s*: 6415')
+        self.assertRegex(local, r'number of iterations\s*: 4418')
+        units_ci = [r['text'] for r in csv_rows(CI_DIR / 'diag_run52495073518.csv') if r['model'] == 'UnitCheckBad']
+        self.assertEqual(sum('INCONSISTENT' in t for t in units_ci), 3)
+        units_local = json.loads((ROOT / 'data/language-annot/diag.json').read_text(encoding='utf-8'))['UnitCheckBad']['diag']
+        self.assertEqual(units_local.count('INCONSISTENT'), 1)
+        table = [l for l in self.body.splitlines() if l.startswith('| `')]
+        for n in ('最後の時刻 600 s', '8 行、最後の時刻 500 s', '40004 行', '3 行', '242 行', '112.259 W', '7.1e-15 K', '6415 回', '6421 回', '4418 回', '単位の警告 1 組', '3 組'):
+            self.assertTrue(any(n in l for l in table), n)
+
+    # --- 形 ---
+    def test_the_length_the_sources_and_the_one_place_of_run_numbers(self):
+        self.assertTrue(2500 <= S.prose_chars(self.text) <= 3900, S.prose_chars(self.text))
+        self.assertIn('[1217]', self.body)
+        self.assertNotRegex(self.body, r'\b5\d{10}\b')                           # run の番号は出典の節にだけ
+        ledger = {r['run'] for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
+        for n in re.findall(r'\b5\d{10}\b', self.sources):
+            self.assertIn(n, ledger)
+        for n in ('52487171643', '52495073518', '52511427736', '52516679096', '52532929014'):
+            self.assertIn(n, self.sources)
+        self.assertIn('1.27.2 では未実行', self.sources)
+        self.assertIn('1.28.0-dev.beta.2', self.sources)
+        self.assertNotRegex(self.text, r'/home/|/runner|@users')
+
+    def test_the_scripting_api_arguments_are_the_ones_read(self):
+        for n in ('relTol = 1e-3', 'relTolDiffMinMax = 1e-4', 'rangeDelta = 0.002', '1norm', '2norm', 'maxerr'):
+            self.assertIn(n, self.body)
+        ledger = json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))
+        entry = next(e for e in (ledger if isinstance(ledger, list) else ledger['sources']) if e['id'] == 1217)
+        last = entry['checks'][-1]
+        self.assertEqual(last['date'], '2026-12-30')
+        self.assertIn('diffSimulationResults', last['how'])
+        self.assertIn('[1217]', (ROOT / 'book/references.md').read_text(encoding='utf-8'))
+
+    def test_the_figure_is_made_by_the_module_from_the_record(self):
+        sys.path.insert(0, str(ROOT / 'src/Python/figures'))
+        import fig_language_compare as F
+        with tempfile.TemporaryDirectory() as d:
+            values = F.build(d)
+            svg = (Path(d) / 'l212_interp.svg').read_bytes()
+        self.assertEqual(svg, (ROOT / 'data/language-compare-fig/l212_interp.svg').read_bytes())
+        for claim in F.CLAIMS(values):
+            self.assertIn(claim, self.body)
+        self.assertIn('l212_interp.svg', self.body)
+
+    def test_the_notebook_has_the_section_with_three_widgets_and_no_new_omc_cell(self):
+        text = NOTEBOOK.read_text(encoding='utf-8')
+        self.assertEqual(text.count('dd.compare_record_checks()'), 1)
+        for w in ('mo.ui.slider', 'mo.ui.dropdown(options={"線形', 'mo.ui.dropdown(options={q: q'):
+            self.assertIn(w, text)
+        self.assertIn('l2-12-compare-results.md', text)
+        self.assertEqual(text.count('dd.analysis_live_all()'), 1)
+        self.assertNotIn('run_language_model', text)
+        self.assertIn('omc は 10 回', text)
+        src = (ROOT / 'src/marimo/_dd_language.py').read_text(encoding='utf-8')
+        part = src[src.index('# --- compare（S283'):src.index('# --- events（S272')]
+        self.assertNotIn('run_language_model', part)
+        self.assertNotIn('O.run', part)
+        checks = dd.compare_record_checks()
+        self.assertEqual(len(checks), 9)
+        self.assertEqual(dd.failures(checks), [])
+
+    def test_the_helpers_of_the_notebook_answer_the_three_choices(self):
+        for q in dd.CMP_QUANTITIES:
+            rows_ = dd.compare_table(q, 1e-3)
+            self.assertEqual([r[0] for r in rows_], [dd.CMP_LABEL[k] for k in dd.CMP_KEYS])
+        by = {q: {r[0].split('（')[0]: r for r in dd.compare_table(q, 1e-3)} for q in dd.CMP_QUANTITIES}
+        self.assertEqual(by['切替の時刻の最大のずれ（s）']['grid'][3], '測れない')
+        self.assertEqual(by['切替の時刻の最大のずれ（s）']['tol6'][3], '落ちる')
+        self.assertEqual(by['heater の最大差']['coarse'][3], '通る')
+        self.assertEqual(by['heater の最大差']['tol6'][3], '落ちる')
+        self.assertEqual(by['行数の差']['coarse'][1], 170.0)
+        self.assertEqual(dd.compare_table('T の最大差（K）', 1e-3, hold=('T', 'heater'))[0][1] > 1.0, True)          # 段で読むと 1.39 K
+        self.assertEqual(dd.compare_table('T の最大差（K）', 1e-1)[0][3], '通る')
+
+
 class Notebook(unittest.TestCase):
     def test_the_notebook_exists_and_calls_the_strict_checks_once(self):
         text = NOTEBOOK.read_text(encoding='utf-8')
         self.assertEqual(text.count('dd.analysis_live_all()'), 1)
         self.assertNotIn('version_dependent', text)
-        for p in ('l1-6-linearize.md', 'l2-10-poles-tf.md', 'exercises/analysis.md'):
+        for p in ('l1-6-linearize.md', 'l2-10-poles-tf.md', 'l2-12-compare-results.md', 'exercises/analysis.md'):
             self.assertIn(f'book/deep-dive/language/{p}', text)
         self.assertIn('omc は 10 回', text)
         self.assertNotIn('それまでは未実行', text)                       # S283: 1.27.2 は run 52532929014 で動いた

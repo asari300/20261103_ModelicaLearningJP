@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S283 L2-12 結果の比較の作法と analysis の 1.27.2 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S283 L2-12">
+
+<section class="slide" id="S01">
+  <span class="tag">S283 · 2026-12-30 · 言語の資料</span>
+  <h1>L2-12「結果の比較の作法」と、analysis の CI の omc 1.27.2</h1>
+  <p class="lead">時間軸の違う 2 つの結果を補間して全部の行で最大差を測る。linearize の照合を CI の必須に上げる</p>
+  <div class="big">書いたページ <b>21</b>（計画 28）。ノートは <b>85</b> 本のまま、omc は <b>10</b> 回のまま</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L2-12: <code>compare_results</code>（補間・同じ時刻の左右・切替の時刻・絶対と相対）を標準ライブラリだけで書き、サーモスタットの 3 通りの結果で確かめた</li>
+    <li>許容の決め方: 記録の比 7.9〜768 倍に対して CI の <code>SAFETY</code> 1000 倍は 1.3 倍の余裕</li>
+    <li>版が替わると、行数・最後の時刻・列・件数が変わる例を表にした</li>
+    <li>L1-6・L2-10: CI の 1.27.2（run 52532929014）の事実を入れ、<code>linearize</code> の照合を必須に上げた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">結果</span>
+  <h1>数字（手元の omc 1.28.0-dev.beta.2）</h1>
+  <table>
+    <tr><th>量</th><th>値</th></tr>
+    <tr><td>参照と粗い結果の <code>T</code> の最大差</td><td>3.173e-2 K（どちらも厳密解との誤差は 2.1e-8 K。差は補間が作る）</td></tr>
+    <tr><td>粗い方の行だけで測る</td><td>5.895e-4 K（疎な行だけでは差が隠れる）</td></tr>
+    <tr><td>切替の時刻のずれ（許容 1e-6）</td><td>6.0e-2 s。値の最大差は 1 のまま</td></tr>
+    <tr><td>最大誤差 ÷ 許容</td><td>応答 7.9〜28、放射 250〜768、このページの 4 通り 37〜214</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>omc のセル</td><td>増やさない（10 回のまま）</td><td>L2-12 は記録（手元の 5 回の実行）を読むだけ</td></tr>
+    <tr><td>linearize の必須</td><td>数・名前の並び・手計算との相対差 1e-4・記号 1e-12・放射の A と B</td><td>1.27.2 と手元で同じだった量だけ。行列の最後の桁は記録</td></tr>
+    <tr><td>ノート</td><td>許容・補間・比べる量の 3 つの部品</td><td>選ぶと判定が変わる形で、補間と許容の関係が見える</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>L2-12 の 5 回の実行は 1.27.2 で未実行（ノートの omc のセルに入れていない）</li>
+    <li>判断を待つ事項は解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

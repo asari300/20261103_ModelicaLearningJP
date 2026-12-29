@@ -30,7 +30,7 @@ PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md'
            'dd_language_events.py': ('l1-3-discrete-events.md', 'l2-7-smooth-noevent.md', 'l3-1-state-machines.md'),
            'dd_language_units.py': ('l1-4-annotations.md', 'l2-5-units-displayunit.md', 'l3-4-documentation.md'),
            'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md'),
-           'dd_language_analysis.py': ('l1-6-linearize.md', 'l2-10-poles-tf.md'),
+           'dd_language_analysis.py': ('l1-6-linearize.md', 'l2-10-poles-tf.md', 'l2-12-compare-results.md'),
            'dd_language_data.py': ('l1-7-result-files.md', 'l2-11-time-tables.md')}
 # ノートごとの、STRICT の照合を呼ぶ式（omc のセルで 1 回だけ。run_button か STRICT の後ろ）
 LIVE_CALL = {'dd_language_arrays.py': 'dd.arrays_live_all()', 'dd_language_diag.py': 'dd.diag_live_all()', 'dd_language_events.py': 'dd.events_live_all()', 'dd_language_units.py': 'dd.annot_live_all()', 'dd_language_names.py': 'dd.names_live_all()', 'dd_language_analysis.py': 'dd.analysis_live_all()', 'dd_language_data.py': 'dd.data_live_all()'}
