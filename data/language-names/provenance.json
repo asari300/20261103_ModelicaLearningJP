@@ -1,0 +1,14 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-29",
+  "command": "python3 src/Modelica/language-experiments/names/refresh_names.py",
+  "models": "src/Modelica/language-experiments/names/*.mo; one package in one file, run by a dotted class name (NameLab.Examples.FromLocal) with omc_run.run_language_model",
+  "explicit_run": {
+    "method": "dassl",
+    "note": "tolerance, stop time and interval are read from the experiment annotation of the class that is run; the method is passed to simulate"
+  },
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). To be confirmed by the openmodelica job of CI after the merge into main (the run number is written in the work log by the parent)",
+  "diag_1_27_2": "the text of the diagnostics of the models of this record in 1.27.2 is not available until the LANG-DIAG lines of a CI run after the merge are collected (unconfirmed)",
+  "dassl_warning": "this version warns that dassl is deprecated (use ida); the run still works"
+}

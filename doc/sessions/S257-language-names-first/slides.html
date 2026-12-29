@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S257 L2-3 名前の解決と import、L2-4 inner・outer と置換の落とし穴 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S257 L2-3 と L2-4">
+
+<section class="slide" id="S01">
+  <span class="tag">S257 · 2026-12-29 · 言語の資料</span>
+  <h1>L2-3「名前の解決と import」と L2-4「inner・outer と置換の落とし穴」</h1>
+  <p class="lead">同じ名前をあちこちに宣言して、どれが選ばれるかを値で見る。inner と outer と redeclare は、部屋の温度の厳密解で見分ける</p>
+  <div class="big">書いたページ <b>7</b>（計画 28）、モデル <b>15</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L2-3: <code>v</code> を 5 か所に宣言した <code>NameLab</code>。宣言・継承・import・外側の順と、<code>encapsulated</code>・先頭の点</li>
+    <li>L2-4: 最も近い <code>inner</code>、<code>inner outer</code>、<code>redeclare</code> と <code>constrainedby</code> の修飾</li>
+    <li>点つきの名前（<code>NameLab.Examples.FromLocal</code>）で動かすため、<code>omc_run.py</code> と <code>experiment_of</code> を 2 か所だけ直した</li>
+    <li>ノート <code>dd_language_names.py</code>、演習 6 問、用語 5 件、台帳 L09・L16 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>選ばれた値の読み方</td><td>変数 <code>y</code> を 1 s 積分した状態 <code>Iy</code> の終わりの値</td><td>CI の 1.27.2 は、定数だけに束縛した変数の列が csv に出ないことがあった</td></tr>
+    <tr><td>厳密な量</td><td>整数の値、式と変数の数、部屋の指数の厳密解</td><td>手元は 1.28.0-dev、CI は 1.27.2</td></tr>
+    <tr><td>版で変わりうる形</td><td><code>inner outer</code>・修飾の残り方・import の <code>{}</code> は結果が出たときだけ照合</td><td>S252・S253 の教訓</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="inner outer を付けても外側の値は届かず新しい Site になって室温は 0 のまま、Tout を site.Tout に 5 足すと 14.9 K になる">
+    <rect class="svg-box" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">inner Site（10 K）</text>
+    <line class="svg-line" x1="240" y1="95" x2="280" y2="95"/>
+    <rect class="svg-box-accent" x="280" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">inner outer: 新しい Site</text>
+    <line class="svg-line" x1="520" y1="95" x2="560" y2="95"/>
+    <rect class="svg-box" x="560" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="102" text-anchor="middle">室温 0 K のまま</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_names tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">57</span><span class="l">試験（うち主張の試験 27）</span></div>
+    <div class="kpi"><span class="n">7</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">76</span><span class="l">omc のセルで照合した量</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、新しいモデル（点つきの名前・状態の積分・inner outer）がビルドできるかを確かめる（親）</li>
+    <li>診断の 1.27.2 の文面は【未確認】のまま</li>
+    <li>names の残りは L2-6（媒体と replaceable package）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

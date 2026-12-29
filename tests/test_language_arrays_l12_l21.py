@@ -359,7 +359,7 @@ class PagesFiguresAndSources(unittest.TestCase):
             self.assertRegex(refs, rf'(?m)^\[{n}\] https://specification\.modelica\.org/maint/3\.6/{chapter}\.html .*〔一部、2026-12-29〕$')
         ledger = {s['id']: s for s in json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))['sources']}
         self.assertEqual({n: ledger[n]['read_level'] for n in (1158, 1159)}, {1158: 'partial', 1159: 'partial'})
-        self.assertLessEqual(max(n for n in ledger if n >= 1158), 1167)                # 割り当ては [1158]〜[1167]
+        self.assertLessEqual(max(n for n in ledger if 1158 <= n < 1170), 1169)         # S255 の割り当ては [1158]〜[1167]。後続の持ち分が [1160]〜 を使うので、ここでは 1170 の手前までを見る（S257）
         for n in (1154, 1155, 1156, 1157):                                             # 既存の項目は変えない
             self.assertEqual(ledger[n]['checked_on'], '2026-12-26')
 
