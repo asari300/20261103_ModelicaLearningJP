@@ -36,5 +36,8 @@
 - 新しい試験 25 件、書き手の 3 つの試験（33・45・46 件）、`test_ci_run_numbers` 17 件、`test_deep_dive_shape` 24 件、`test_entry_docs_counts` 3 件、`test_marimo_prose_numbers` 6 件、`test_fix_propagation_*` 2 件と 13 件、`test_ch07_msl_usage` 11 件、`test_hvac_hx` 21 件、`test_curriculum_gaps` 21 件、`test_references_status` 7 件: すべて通った。
 - ノートの STRICT（手元の omc 1.28.0-dev.beta.2）: 終了コード 0（LANG-DIAG の行 773）。`marimo check`: 終了コード 0。
 - ブラウザの確認（1 回、omc のボタンは押さない）: 部品 9、変化を確かめた 8、押さなかった 1、不具合 0。
+- main（e4b41bc、S261 まで）を取り込んだあとの全 core（`scripts/validate_all.py`）: 2946 件、失敗 0、スキップ 0（1878 秒）。取り込みで衝突した 4 つの文書（索引・計画・yomiyasu の索引・`book/deep-dive/README.md`）は両方残し、README の「結果の csv に出る変数は版で違います」の行は S261 の文のまま、`arrays` の事実は別の行にした。
+- 取り込み後: 新しい試験 25 件・書き手の 3 つの試験・`test_ci_run_numbers` 17 件・`test_deep_dive_shape` 24 件・`test_entry_docs_counts`・`test_marimo_prose_numbers` が通った。`check_docs.py` はリンク切れ 0（相対リンク 2282 件）、`validate_repository.py` は 0 件、`build_figures.py --check` は終了コード 0。サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）は 228 ページ、`tests/test_site_build.py` 18 件が通った。
+- ノートの STRICT と `marimo check`、ブラウザの確認は、main の取り込みの前に実行した（`arrays` の節は取り込みで変わっていない）。
 - 1.27.2 の STRICT は手元で動かせない（omc が無い）。main の CI の `openmodelica` ジョブで確かめる。
 - CI: 【親が記入】
