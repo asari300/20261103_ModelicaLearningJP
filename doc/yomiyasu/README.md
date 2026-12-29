@@ -187,3 +187,4 @@
 | [S285-language-external-functions](2026-12-30-S285-language-external-functions.md) | S285 で書いた L3-3 | 短い主題のあとの読点を 6 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S286-language-blocks-complex](2026-12-30-S286-language-blocks-complex.md) | S286 で書いた L3-8 | 候補 3 件のうち文章は直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S287-language-regression-tests](2026-12-30-S287-language-regression-tests.md) | S287 で書いた L3-6 と解説書 | 短い主題のあとの読点を 9 か所外し、「台帳」を「一覧」にした。「ここで分かること:」のコロンと「版」の直訳語の候補は残した |
+| [S289-language-analysis-audit](2026-12-30-S289-language-analysis-audit.md) | S289 で直した L1-6・L2-10・L2-12 の文と解説書 | 足した文の短い主題のあとの読点を 3 か所外した。そのほかの候補は書き手の文で、触っていない。「版」は替えていない |

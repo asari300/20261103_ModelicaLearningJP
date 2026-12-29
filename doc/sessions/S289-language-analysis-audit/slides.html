@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S289 L1-6・L2-10・L2-12 の独立監査 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S289 L1-6・L2-10・L2-12 の独立監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S289 · 2026-12-30 · 言語と道具</span>
+  <h1>linearize・極と伝達関数・結果の比較の独立監査</h1>
+  <p class="lead">書き手の <code>analysis.py</code> を使わずに数字を測り直し、本文の主張を手引きと手元の omc の実験、CI の omc 1.27.2 の写しで確かめた。</p>
+  <div class="big">確認できた指摘は <b>12 件</b>。数字は <b>85 組が合い、不一致は 0</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-6・L2-10・L2-12 の数字を標準ライブラリだけで計算し直した（行列・伝達関数・極・時間応答・比較）</li>
+    <li>手元の omc を 3 回起動して、状態の並び・線形化の時刻・入力と出力の形・数値微分の刻み・<code>diffSimulationResults</code> を確かめた</li>
+    <li>CI の run 52568212029 で初めて出た結果の行数（102 行）を反映した</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘</span>
+  <h1>主な指摘</h1>
+  <table>
+    <tr><th>場所</th><th>書いてあったこと</th><th>事実</th></tr>
+    <tr><td>L1-6・L2-10</td><td>OMPython や OMMatlab から読める [1252]</td><td>その頁は OMMatlab だけ。OMPython の語が無い</td></tr>
+    <tr><td>L1-6</td><td>1e-5 程度の誤差。方式は不明</td><td>相対 1.9e-9 から 9.25e-6。最大は 6e-7 の要素（絶対 5.5e-12）。刻みの旗 <code>-deltaXLinearize</code> で変わる</td></tr>
+    <tr><td>L1-6</td><td>1.27.2 の行数は次の run まで【未確認】</td><td>run 52568212029 で 8 回とも 102 行</td></tr>
+    <tr><td>L2-10</td><td>速い根は -0.01 に近い</td><td>-0.0132（32 % 左）</td></tr>
+    <tr><td>L2-12</td><td>時刻が等しい組は 16 組</td><td>結果それぞれの中の 16 組。2 つの結果の間は格子の 11 点だけ</td></tr>
+    <tr><td><code>compare_results</code></td><td>NaN も列の長さも通る</td><td>NaN で差が 0.0。長さの違いは IndexError。直した</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>確かめ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="独立の計算と手元の omc の実験と手引きと CI の写しから試験へ">
+    <rect class="svg-box" x="30" y="20" width="220" height="50" rx="10"/>
+    <text class="svg-text-b" x="140" y="51" text-anchor="middle">独立の計算（分数・RK4）</text>
+    <rect class="svg-box" x="30" y="80" width="220" height="50" rx="10"/>
+    <text class="svg-text-b" x="140" y="111" text-anchor="middle">手元の omc の実験 3 回</text>
+    <rect class="svg-box" x="30" y="140" width="220" height="50" rx="10"/>
+    <text class="svg-text-b" x="140" y="171" text-anchor="middle">1.27 の手引きの原文</text>
+    <rect class="svg-box" x="30" y="200" width="220" height="50" rx="10"/>
+    <text class="svg-text-b" x="140" y="231" text-anchor="middle">CI の 1.27.2 の写し</text>
+    <line class="svg-line" x1="250" y1="45" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="105" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="165" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="225" x2="520" y2="130"/>
+    <rect class="svg-box-accent" x="520" y="90" width="250" height="80" rx="10"/>
+    <text class="svg-text-b" x="645" y="136" text-anchor="middle">新しい試験 40 件</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">刻みと誤差</span>
+  <h1>線形化の誤差は数値微分の刻みで決まる</h1>
+  <table>
+    <tr><th>刻み <code>-deltaXLinearize</code></th><th>6e-7 の要素の相対差</th></tr>
+    <tr><td>1e-3</td><td>1.1e-9</td></tr>
+    <tr><td>1e-5</td><td>4.0e-9</td></tr>
+    <tr><td>既定（6.66e-8）</td><td>9.2e-6</td></tr>
+    <tr><td>1e-10</td><td>4.7e-3</td></tr>
+    <tr><td>1e-12</td><td>0.28</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>1.27.2 で <code>linearize</code> を旗なしで呼ぶ動きと <code>-deltaXLinearize</code> の効きを動かすか（既定: 動かさない）</li>
+    <li>L2-12 に <code>diffSimulationResults</code> が差を見分けなかったことを本文で書くか（既定: 出典の節だけ。字数の余裕が無い）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
