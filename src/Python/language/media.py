@@ -70,6 +70,8 @@ ANCHORS = [
     ('simple_medium', 'Media/package.mo', 5895, 'partial package PartialSimpleMedium'),
     ('simple_states', 'Media/package.mo', 5898, 'IndependentVariables.pT'),
     ('simple_h', 'Media/package.mo', 6049, 'h := cp_const*(state.T - T0);'),
+    ('simple_set_state', 'Media/package.mo', 5954, 'redeclare function setState_pTX'),
+    ('gas_reference', 'Media/IdealGases/Common/Functions.mo', 8, 'ReferenceEnthalpy.ZeroAt0K'),
     ('const_water', 'Media/Water/package.mo', 34, 'package ConstantPropertyLiquidWater'),
     ('const_cp', 'Media/Water/package.mo', 50, 'cp_const=4184'),
     ('const_d', 'Media/Water/package.mo', 52, 'd_const=995.586'),
