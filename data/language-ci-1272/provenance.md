@@ -269,3 +269,26 @@ S270 の写し `values_run52487171643.csv` の分:
 - 単位の警告: `UnitCheckBad` は `Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp * (Tset - T) + Tset`（手元は `Kp*(Tset - T)`）と、`W` と `K` の 2 つの部分式の組が、**3 回**出た（`Warning:` の行は 6 行。手元は 1 組・2 行）。出た段は `check` と `sim`（手元と同じ）。**旗を付けない `UnitBadOff` も、同じ警告の組が 3 回、`check` の段だけに出た**（手元と同じ形で、1.27.2 でも）。`UnitCheckGood`・`UnitCheckTrap`・`UnitCheckDot`・`UnitCheckString` は警告なし（`W/(m2K)` も警告なし）。
 - `Check of <モデル> completed successfully.`・`Class <モデル> has 2 equation(s) and 2 variable(s).` の文は 1.27.2 の言い方で、手元の `The model is globally balanced with 2 equation(s) and variable(s).` とは違う。`UnitCheckBad` の検査の文に `with N warning(s)` は付かない。
 - 写しに無いこと: 警告 3 回のうち、どれがどの段か（段ごとの文は写していない）、`Qloss`・`Q` の値（ログは列名だけ）。
+
+## run 52516679096 の L3-1 の 8 モデルと FnHoldExt・FnRecordCopy の写し（S279、2026-12-29）
+
+ファイル: `diag_run52516679096.csv`（列は上と同じ。11 のラベル、128 行）。`events` の L3-1 の 8 モデル（`SmWhen`・`SmStateGraph`・`SmSpec`・`SmSpec(dt=10)` と、壊した 5 本）と、L2-2 の `FnHoldExt`・`FnRecordCopy`。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52516679096（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・6b4dac1（S277 のマージ） |
+| 日付 | 2026-12-29（run の作成 12:04 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162475528260）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `openmodelica` ジョブの `LANG-DIAG|<モデル>|<行>`（3762 行）。omc のセルは 1 回だけ動いた（S277 から）ので、同じ行が重ならない |
+
+取り方（`src/Modelica/language-experiments/events/sm/extract_ci_1272_sm.py`）: 規則は S262 の `data/language-diag-audit-2026-12/extract_ci_1272.py` のとおり（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る。clang のコマンド行は写さない）。違いはモデルの一覧だけ。ジョブのログから `LANG-DIAG|` の行を、`openmodelica` ジョブのものだけ集めて渡した（`core` ジョブのログにも、試験の出力として同じ形の行が出る）。ログイン名・ホスト名・ランナーの内部のパスが無いことを、試験（`tests/test_language_events_sm.py`）が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない）:
+
+- `SmStateGraph`: 式 57・変数 57、232 行、`T` の最大誤差 2.14e-08、暖房の時間 10380.6 s（ログは 6 桁）、切り替え 7 回、時刻の最大誤差 1.28e-05 s。`SmSpec`（`dt` = 1 s）: 式 35・変数 35、60005 行、9.81e-09、10383 s、7 回。`SmSpec(dt=10)`: 6005 行、1.33e-07、10410 s、7 回。どちらも tick の解との時刻の差は 0。`SmWhen`: 式 3・変数 3、状態事象 7、切り替え 7 回（`T` の誤差はログに出ない。STRICT が許容 1e-6 で見て、合った）。手元の 1.28.0-dev.beta.2 の記録（`data/language-events/sm_runs.csv`）と、この 4 本は同じ値。
+- 壊した 5 本: `BrokenSmNoRoot` は式 56、`inner` を自動で足した警告（と、その説明の Notification）が同じ文で 3 回（手元は 1 回）、結果は `StateGraph` と同じ（10380.55 s）。`BrokenSmNoInitial` は警告 0、`T` の最高 0、暖房の時間 0。`BrokenSmSamePriority` は警告 0、10383 s。`BrokenSmNoInitialState` は検査が通って式 6、C のビルドで `use of undeclared identifier 'BrokenSmNoInitialState_Heating'` などの誤りが 14 件出て、結果なし。`BrokenSmNoClock` は式 31、結果が **3 行**・ステップ 2・`T` の最高 0・暖房の時間 0（手元は 40004 行・ステップ 20001・暖房の時間 20000 s）で、手元と違う。原因は【未確認】。この行の「警告 0」はノートが数えた `Warning:` の行の数で、`Inferred clock` のような simulate の messages の警告は、結果が出たモデルではログに出ない。
+- `FnHoldExt`: 242 行、`T` の最大誤差 7.10543e-15、`Q` の最大誤差 112.259（run 52487171643 と同じ）。`Q` は正 121 行・負 120 行・0 が 1 行で、12 行おきの 21 点は 0 s の -111.1 から 720 s ごとに約 11.11 ずつ増えて 14400 s の 111.1 に至る直線の上。`C der(T)` と `Q` の差は最大 8.52651e-14、`der(T)` の最小・最大は ±0.00111111。`T` の列の差分から求めた `C dT/dt` は 1.18719〜62.6819。`FnHoldExt` の `Q` の標本が 2u/3600 の C 倍（u = (time − 7200)/3600）に一致することは、試験（`tests/test_language_arrays_l22.py`）が 21 点で確かめた。
+- `FnRecordCopy`: 62 行、`G` 14・`Gt` 14・`Ct` 188160、最後の行の `T - Tt` は 0（書き換えが効けば `Gt` は 28）。列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`、式 6・変数 6。

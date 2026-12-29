@@ -1700,10 +1700,12 @@ def analysis_step_chart(kinds=('P', 'PI', 'PID'), kp=AL.KP, horizon=8000.0):
 
 # --- events（S272。language L3-1 状態機械） ---
 # 同じサーモスタットを when と Integer（SmWhen）・MSL の StateGraph（SmStateGraph）・仕様 17 章の状態機械（SmSpec）で書いた 3 本。
-# STRICT で必須にするのは SmWhen の状態（T・onTime）と式・変数の数だけ（1.27.2 で動いた run が無いものは、値を LANG-DIAG に出すだけ。最初の run のあとで必須に上げる）。
+# STRICT で必須にするのは、SmWhen・SmStateGraph・SmSpec・SmSpec(dt=10) の式・変数の数、室温 T の厳密解との最大誤差、暖房の時間 onTime の最後の値、切り替えの回数（S279。1.27.2 の run 52516679096 で 4 本とも動いた）。
+# 壊した 5 本は起きたことを LANG-DIAG に出すだけ（診断の有無は版で変わる。値は見ない）。
 SM_SHARE = 'events/sm'
 SM_TOL_SWITCH = 1e-3          # 入切の時刻の許容（s）。測った最大は 1.3e-5 s（事象の時刻は二分法で決まる）。時計の 1 周期（1 s）の取り違えよりずっと小さい
 SM_GOOD = (('SmWhen', '', 'mode', 2.0, None), ('SmStateGraph', '', 'heating.active', 1.0, None), ('SmSpec', '', 'h', 1.0, 1.0), ('SmSpec', 'dt=10', 'h', 1.0, 10.0))
+SM_EQUATIONS = (3, 57, 35, 35)      # SM_GOOD の式・変数の数（1.27.2 と手元で同じ）
 SM_BROKEN = ('BrokenSmNoRoot', 'BrokenSmNoInitial', 'BrokenSmSamePriority', 'BrokenSmNoInitialState', 'BrokenSmNoClock')
 
 
@@ -1752,24 +1754,30 @@ def sm_live_required():
     return out
 
 
-def _sm_observe(model, mods, col, on_value, dt):
-    """起きたことを LANG-DIAG に出し、落とさない（値は見ない）。dt があれば時計に載ったサーモスタット、なければ連続のサーモスタットとの差を出す。"""
+def _sm_strict(model, mods, col, on_value, dt, n):
+    """STRICT で必須（S279）: 式・変数の数 n、室温の最大誤差（全部の行。連続の解、dt があれば時計の tick に載った解）、暖房の時間の最後の値、切り替えの数 7。
+    許容は SmWhen と同じ（EV_TOL_T = 1e-6、EV_TOL_TIME = 1e-2）。1.27.2 の最大誤差は 2.14e-8・9.81e-9・1.33e-7 なので、7.5 倍以上の余裕がある。
+    入切の時刻の誤差は LANG-DIAG に出すだけ（必須にしない）。"""
+    out = []
     label = model + (f'({mods})' if mods else '')
     run = _sm_run(model, mods)
-    res = run['result']
     c = run['check']
-    if res is None:
-        _sm_say(label, f"no result (ok: {run['ok']})")
-        return Check(f'{label} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)
-    if not need_columns(run, ['time', 'T', 'onTime'], []):
-        return Check(f'{label} の結果に T・onTime の列が無い（在る列は LANG-DIAG）', 0.0, 0.0, 0.0, True)
+    out += [compare(f'{label} の式の数', float(n), float(c['equations'] if c['equations'] is not None else -1), 0),
+            compare(f'{label} の変数の数', float(n), float(c['variables'] if c['variables'] is not None else -1), 0)]
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T', 'onTime', col], out):
+        return out
     exact_t = EV.temperature if dt is None else (lambda t: EV.clocked_temperature(t, dt))
+    exact_on = EV.on_time(EV.STOP) if dt is None else EV.clocked_on_time(EV.STOP, dt)
     ref = EV.switch_times() if dt is None else EV.clocked_switch_times(dt)
-    got = sm_switches(res, col, on_value) if col in res else None
+    got = sm_switches(res, col, on_value)
     err = max(abs(v - exact_t(t)) for t, v in zip(res['time'], res['T']))
-    sw = '列なし' if got is None else f"{len(got)} switchings, max switch time error {max((abs(a[0] - b[0]) for a, b in zip(got, ref)), default=0.0):.3g}"
-    _sm_say(label, f"equations: {c['equations']}, variables: {c['variables']}, rows: {len(res['time'])}, max |T - exact|: {err:.3g}, onTime last: {res['onTime'][-1]:.6g}, {sw}")
-    return Check(f'{label} の室温の最大誤差 {err:.3g}（値は見ない。必須にするのは最初の run のあと）', 0.0, err, 0.0, True)
+    sw_err = max((abs(a[0] - b[0]) for a, b in zip(got, ref)), default=0.0)
+    _sm_say(label, f"equations: {c['equations']}, variables: {c['variables']}, rows: {len(res['time'])}, max |T - exact|: {err:.3g}, onTime last: {res['onTime'][-1]:.6g}, {len(got)} switchings, max switch time error {sw_err:.3g}")
+    out += [at_most(f'{label} の室温の最大誤差（全部の行。事象の時刻の許容）', err, EV_TOL_T),
+            compare(f'{label} の積算時間（最後）', exact_on, res['onTime'][-1], EV_TOL_TIME),
+            compare(f'{label} の入切の数', 7.0, float(len(got)), 0)]
+    return out
 
 
 def _sm_observe_broken(model):
@@ -1795,18 +1803,24 @@ def _sm_soft(name, fn):
         return [Check(f'{name} は例外で止まった（{type(e).__name__}: {e}。値は見ない）', 0.0, 0.0, 0.0, True)]
 
 
-def sm_live_version_dependent():
-    """1.27.2 で動いた run が無い形（StateGraph・仕様 17 章の状態機械・壊した例）。起きたことを LANG-DIAG に出し、落とさない。"""
+def sm_live_graphs():
+    """STRICT で必須（S279）: StateGraph と仕様 17 章の状態機械（dt = 1 s と 10 s）。1 本の例外で、残りの 2 本を止めない。"""
     out = []
-    for model, mods, col, on_value, dt in SM_GOOD[1:]:
-        out += _sm_soft(model + (f'({mods})' if mods else ''), lambda a=(model, mods, col, on_value, dt): _sm_observe(*a))
+    for (model, mods, col, on_value, dt), n in zip(SM_GOOD[1:], SM_EQUATIONS[1:]):
+        out += guarded(f'events の状態機械（{model}{"(" + mods + ")" if mods else ""}）', lambda a=(model, mods, col, on_value, dt, n): _sm_strict(*a))
+    return out
+
+
+def sm_live_version_dependent():
+    """壊した 5 本。起きたことを LANG-DIAG に出し、落とさない（診断の有無・結果の長さは版で変わる）。"""
+    out = []
     for model in SM_BROKEN:
         out += _sm_soft(model, lambda m=model: _sm_observe_broken(m))
     return out
 
 
 def sm_live_all():
-    return guarded('events の状態機械（SmWhen）', sm_live_required) + sm_live_version_dependent()
+    return guarded('events の状態機械（SmWhen）', sm_live_required) + sm_live_graphs() + sm_live_version_dependent()
 
 
 def sm_delay_rows():
