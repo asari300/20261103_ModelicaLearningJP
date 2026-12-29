@@ -30,7 +30,7 @@
 
 ## 2. Hysteresis と OnOffController
 
-`Hysteresis` の本体は `y = not pre(y) and u > uHigh or pre(y) and u >= uLow` で、`y` は帯の上で真です [1310]。ヒーターは「上を超えたら切」なので、`Not` で反転します（`BlkHyst`）。`ThermoWhen` の `when` と同じ 7 回切り替わり、時刻は厳密な値と 1.3e-5 s 以内、室温の最大誤差は 2.2e-8 でした。出力の 202 行で `ThermoWhen` との室温の差は最大 1.1e-9 です。式と変数は 3 から 8 に増えました。状態事象は 15 から 7 になりましたが、理由は調べていません。
+`Hysteresis` の本体は `y = not pre(y) and u > uHigh or pre(y) and u >= uLow` で、`y` は帯の上で真です [1310]。ヒーターは「上を超えたら切」なので、`Not` で反転します（`BlkHyst`）。`ThermoWhen` の `when` と同じ 7 回切り替わり、時刻は厳密な値と 1.3e-5 s 以内、室温の最大誤差は 2.2e-8 でした。`ThermoWhen` との比べ方は [L2-12](l2-12-compare-results.md) の `compare_results`（`time_tol` 1e-6）で、`BlkHyst` の 648 点を `ThermoWhen` の曲線と比べた室温の差は最大 1.1e-9、`heater` の差は 0、7 回の切り替えの時刻のずれは最大 2.6e-7 s でした。`ThermoWhen` の事象の行まで含めて両側から比べると、室温の差は最大 4.3e-4 になります（行の間を直線でつないだ曲線との差を含みます）。式と変数は 3 から 8 に増えました。状態事象は 15 から 7 になりましたが、理由は調べていません。
 
 `OnOffController` は帯を `reference` と `bandwidth` で与え、`y` が最初からヒーターの入です [1310]。`reference` 4.5・`bandwidth` 3 は `uLow` 3・`uHigh` 6 と同じ帯で、7 回、式 7 本でした。`bandwidth` 1 は 4〜5 度の帯で、22 回です。
 
@@ -92,7 +92,7 @@ python3 src/Modelica/language-experiments/events/blocks/refresh_language_blocks.
 ## もっと深く
 
 - `when`・`pre` で自分で書く形: [L1-3](l1-3-discrete-events.md)。`min`・`max`・`smooth` で事象を作らない書き方: [L2-7](l2-7-smooth-noevent.md)。状態機械: [L3-1](l3-1-state-machines.md)
-- `Complex` の極と伝達関数: [L2-10](l2-10-poles-tf.md)。部品の `package.order` と版: [L3-5](l3-5-library-conventions.md)
+- 2 つの結果の比べ方: [L2-12](l2-12-compare-results.md)。`Complex` の極と伝達関数: [L2-10](l2-10-poles-tf.md)。部品の `package.order` と版: [L3-5](l3-5-library-conventions.md)
 - 確かめる問い: [exercises/events.md](exercises/events.md)
 
 ## 出典

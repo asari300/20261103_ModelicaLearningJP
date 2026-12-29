@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'src/Python/language'))
 sys.path.insert(0, str(ROOT / 'src/Modelica/language-experiments/arrays'))
+import analysis as A  # noqa: E402  compare_results・jump_time_errors（L2-12）
 import language_events as E  # noqa: E402
 import omc_run as O  # noqa: E402
 import refresh_language_arrays as R  # noqa: E402  guard() を使う（実行はしない）
@@ -61,7 +62,7 @@ def write_csv(name, columns, rows):
     with (OUT / name).open('w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(columns)
-        w.writerows(rows)
+        w.writerows([list(r) + [''] * (len(columns) - len(r)) for r in rows])      # 比べない行の列は空
 
 
 def switch_times(res, col):
@@ -110,12 +111,9 @@ def main():
     runs, switches, diag, complex_rows = [], [], {}, []
     ref_run = run('events', 'ThermoWhen')
     ref = ref_run['result']
-    ref_by_time = {}
     rst = E.parse_stats(ref_run['sim_messages'])
     runs.append(['ThermoWhen', '', ref_run['check']['equations'], ref_run['check']['variables'], ref_run['ok'], True, len(ref['time']), rst['state_events'], rst['time_events'], rst['steps'],
                  g(max(abs(v - E.temperature(t)) for t, v in zip(ref['time'], ref['T']))), 'thermostat', g(ref['onTime'][-1]), g(E.on_time(E.STOP)), '', '', '', '', '', '', ''])
-    for t, v, o in zip(ref['time'], ref['T'], ref['onTime']):
-        ref_by_time.setdefault(t, (v, o))
     for model, mods, col, t0, on0, lo, hi in THERMO:
         r = run(SHARE, model, mods)
         res = r['result']
@@ -126,8 +124,14 @@ def main():
         exact_sw = E.switch_times(lo, hi, E.STOP, t0, on0)
         sw_err = max((abs(a[0] - b[0]) for a, b in zip(got, exact_sw)), default=0.0)
         t_err = max(abs(v - E.temperature(t, lo, hi, t0, on0)) for t, v in zip(res['time'], res['T']))
-        same = [(abs(v - ref_by_time[t][0]), abs(o - ref_by_time[t][1])) for t, v, o in zip(res['time'], res['T'], res['onTime']) if t in ref_by_time]
-        vs = (len(same), g(max(d[0] for d in same)), g(max(d[1] for d in same))) if (model, mods) in (('BlkHyst', ''), ('BlkOnOff', '')) else ('', '', '')
+        vs = ('', '', '', '', '', '')
+        if (model, mods) in (('BlkHyst', ''), ('BlkOnOff', '')):         # ThermoWhen との比べ方は analysis.compare_results（L2-12）。事象の時刻の 1e-6 s 以内は同じ事象の行
+            alias = {**res, 'heater': res[col]}
+            kw = dict(time_tol=1e-6, hold=('heater',))
+            new_side = A.compare_results(ref, alias, ['T', 'onTime', 'heater'], at='new', **kw)
+            both = A.compare_results(ref, alias, ['T', 'onTime', 'heater'], at='both', **kw)
+            jumps = A.jump_time_errors(ref, alias, 'heater', 1e-6)
+            vs = (new_side.compared, g(new_side.diff['T'].max), g(new_side.diff['onTime'].max), g(both.diff['T'].max), g(both.diff['heater'].max), g(max(jumps)))
         runs.append([model, mods, c['equations'], c['variables'], r['ok'], True, len(res['time']), st['state_events'], st['time_events'], st['steps'], g(t_err),
                      'thermostat', g(res['onTime'][-1]), g(E.on_time(E.STOP, lo, hi, t0, on0)), len(got), len(exact_sw), g(sw_err), int(res[col][0]), *vs])
         for i, ((t_omc, k), (t_ref, _)) in enumerate(zip(got, exact_sw), 1):
@@ -161,7 +165,7 @@ def main():
         diag[model] = {'omc': r['omc'], 'check_text': clean(r['check_text']), 'diag': clean(r['diag'])[:1500], 'stages': {k: clean(v)[:1500] for k, v in r['stages'].items()},
                        'sim_messages': clean(r['sim_messages'])[:900], 'ok': r['ok'], 'produced_result': res is not None, 'check_completed': c['completed']}
     write_csv('blocks_runs.csv', ['model', 'mods', 'equations', 'variables', 'ok', 'has_result', 'rows', 'state_events', 'time_events', 'steps', 'max_T_error_all_rows', 'reference', 'onTime_end', 'onTime_end_exact',
-                                  'switchings', 'switchings_exact', 'max_switch_time_error', 'on_at_start', 'rows_same_time_as_ThermoWhen', 'max_T_diff_vs_ThermoWhen', 'max_onTime_diff_vs_ThermoWhen'], runs)
+                                  'switchings', 'switchings_exact', 'max_switch_time_error', 'on_at_start', 'compared_vs_ThermoWhen', 'max_T_diff_vs_ThermoWhen', 'max_onTime_diff_vs_ThermoWhen', 'max_T_diff_both_sides_vs_ThermoWhen', 'max_heater_diff_vs_ThermoWhen', 'max_jump_time_diff_vs_ThermoWhen'], runs)
     write_csv('blocks_switches.csv', ['model', 'mods', 'index', 'direction', 'omc_time', 'exact_time'], switches)
     write_csv('blocks_complex.csv', ['k', 'w', 'gain_omc', 'phase_omc', 'gain_cdiv', 'phase_cdiv', 'gain_closed', 'phase_closed', 'H_re', 'H_im'], complex_rows)
     (OUT / 'blocks_diag.json').write_text(json.dumps(diag, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

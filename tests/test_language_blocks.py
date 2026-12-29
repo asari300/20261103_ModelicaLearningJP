@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/Python/language'))
 sys.path.insert(0, str(ROOT / 'src/marimo'))
 sys.path.insert(0, str(ROOT / 'tests'))
+import analysis as A  # noqa: E402
 import language_events as E  # noqa: E402
 import _dd_language as dd  # noqa: E402
 from test_deep_dive_shape import prose_chars  # noqa: E402
@@ -132,12 +133,32 @@ class Record(unittest.TestCase):
             self.assertLess(float(r['max_switch_time_error']), 2e-5)
             self.assertLess(float(r['max_T_error_all_rows']), 3e-8)
             self.assertEqual(float(r['onTime_end']), float(base['onTime_end']))
-            self.assertEqual(int(r['rows_same_time_as_ThermoWhen']), 202)
+            self.assertEqual(int(r['compared_vs_ThermoWhen']), 648)         # analysis.compare_results(at='new', time_tol=1e-6) が測った点の数（216 行 × 3 列）
+            self.assertEqual(float(r['max_heater_diff_vs_ThermoWhen']), 0.0)
+            self.assertLess(float(r['max_jump_time_diff_vs_ThermoWhen']), 3e-7)
+            self.assertGreater(float(r['max_jump_time_diff_vs_ThermoWhen']), 2.5e-7)
+            self.assertLess(float(r['max_T_diff_both_sides_vs_ThermoWhen']), 4.4e-4)
+            self.assertGreater(float(r['max_T_diff_both_sides_vs_ThermoWhen']), 4.2e-4)
             self.assertLess(float(r['max_T_diff_vs_ThermoWhen']), 2e-9)
             self.assertLess(float(r['max_onTime_diff_vs_ThermoWhen']), 1e-6)
         ref = run('ThermoWhen')
         self.assertEqual((int(ref['state_events']), int(ref['rows']), int(ref['equations'])), (int(base['state_events']), 232, 3))
         self.assertEqual((int(run('BlkHyst')['state_events']), int(run('BlkHyst')['rows'])), (7, 216))
+
+    def test_the_two_sided_comparison_includes_the_straight_line_between_rows(self):
+        # ページの「両側から比べると 4.3e-4」は、事象の行を余分に持つ側の行を、もう片方の直線の曲線と比べた差。同じ時刻の行どうしは 1e-9 より小さい（厳密解だけで再現する）
+        grid = [100.0 * i for i in range(201)]
+        extra = sorted({t for t, _ in E.switch_times(3.0, 6.0)})
+        ref_t = sorted(set(grid) | set(extra))
+        ref = {'time': ref_t, 'T': [E.temperature(t) for t in ref_t]}
+        new = {'time': grid, 'T': [E.temperature(t) for t in grid]}
+        on_new = A.compare_results(ref, new, ['T'], at='new', time_tol=1e-6).diff['T'].max
+        both = A.compare_results(ref, new, ['T'], at='both', time_tol=1e-6).diff['T'].max
+        self.assertEqual(on_new, 0.0)
+        self.assertGreater(both, 1e-5)         # 行の間を直線でつなぐ読み方の差（事象の行が無い側ほど大きい）
+        r = run('BlkHyst')
+        self.assertLess(float(r['max_T_diff_vs_ThermoWhen']), 1e-8)
+        self.assertGreater(float(r['max_T_diff_both_sides_vs_ThermoWhen']), 1e-5)
 
     def test_the_equation_counts_grow_when_the_parts_are_boxes(self):
         counts = {m: int(run(m, mods)['equations']) for m, mods in (('ThermoWhen', ''), ('BlkHyst', ''), ('BlkOnOff', ''), ('BlkLimiter', ''), ('BlkPBlocks', ''), ('BlkMinMax', ''), ('BlkMinMax', 'Qmax=1e9,Qmin=-1e9'))}
@@ -331,7 +352,7 @@ class PageClaims(unittest.TestCase):
     def test_the_numbers_of_the_thermostat_section(self):
         h = run('BlkHyst')
         self.assertEqual((h['equations'], run('ThermoWhen')['equations'], run('BlkOnOff')['equations']), ('8', '3', '7'))
-        for text in ('7 回切り替わり', '1.3e-5 s 以内', '2.2e-8', '202 行', '1.1e-9', '式と変数は 3 から 8 に増えました', '状態事象は 15 から 7 になりました', '`reference` 4.5・`bandwidth` 3',
+        for text in ('7 回切り替わり', '1.3e-5 s 以内', '2.2e-8', '648 点', '`compare_results`（`time_tol` 1e-6）', '2.6e-7 s', '4.3e-4', 'l2-12-compare-results.md', '1.1e-9', '式と変数は 3 から 8 に増えました', '状態事象は 15 から 7 になりました', '`reference` 4.5・`bandwidth` 3',
                      '式 7 本', '`bandwidth` 1 は 4〜5 度の帯で、22 回'):
             self.assertIn(text, TEXT)
         self.assertLess(float(h['max_switch_time_error']), 1.4e-5)

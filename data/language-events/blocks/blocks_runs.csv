@@ -1,18 +1,18 @@
-model,mods,equations,variables,ok,has_result,rows,state_events,time_events,steps,max_T_error_all_rows,reference,onTime_end,onTime_end_exact,switchings,switchings_exact,max_switch_time_error,on_at_start,rows_same_time_as_ThermoWhen,max_T_diff_vs_ThermoWhen,max_onTime_diff_vs_ThermoWhen
-ThermoWhen,,3,3,True,True,232,15,0,661,2.14041163e-08,thermostat,10380.5524,10380.5524,,,,,,,
-BlkHyst,,8,8,True,True,216,7,0,609,2.18568585e-08,thermostat,10380.5524,10380.5524,7,7,1.30230655e-05,1,202,1.06732578e-09,2.58826731e-07
-BlkHyst,T0=4.5,8,8,True,True,218,8,0,658,1.76842683e-08,thermostat,8909.6451,8909.64511,8,8,1.01051919e-05,1,,,
-BlkHyst,"T0=4.5,hyst.pre_y_start=true",8,8,True,True,218,8,0,651,2.11113189e-08,thermostat,8953.85261,8953.85261,8,8,1.25590086e-05,0,,,
-BlkOnOff,,7,7,True,True,216,7,0,609,2.18571907e-08,thermostat,10380.5524,10380.5524,7,7,1.30232838e-05,1,202,1.06732578e-09,2.58875843e-07
-BlkOnOff,T0=4.5,7,7,True,True,218,8,0,651,2.11107314e-08,thermostat,8953.85261,8953.85261,8,8,1.25585866e-05,0,,,
-BlkOnOff,"T0=4.5,ctrl.pre_y_start=true",7,7,True,True,218,8,0,658,1.7685021e-08,thermostat,8909.6451,8909.64511,8,8,1.0105643e-05,1,,,
-BlkOnOff,band=1,7,7,True,True,246,22,0,1304,2.92951192e-08,thermostat,10181.6838,10181.6837,22,22,1.89959283e-05,1,,,
-BlkLimiter,,10,10,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,
-BlkLimiter,lim.strict=true,10,10,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,
-BlkPBlocks,,7,7,True,True,202,0,0,398,1.80956894e-09,p_control,,,,,,,,,
-BlkMinMax,,2,2,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,
-BlkMinMax,"Qmax=1e9,Qmin=-1e9",2,2,True,True,202,0,0,398,1.80956894e-09,p_control,,,,,,,,,
-BlkComplex,,10,10,True,True,4,,,,2.22044605e-16,rc_closed_form,,,,,,,,,
-BrokenBlkBand,,7,7,False,False,,,,,,,,,,,,,,,
-BrokenBlkType,,,,False,False,,,,,,,,,,,,,,,
-BrokenBlkComplex,,,,False,False,,,,,,,,,,,,,,,
+model,mods,equations,variables,ok,has_result,rows,state_events,time_events,steps,max_T_error_all_rows,reference,onTime_end,onTime_end_exact,switchings,switchings_exact,max_switch_time_error,on_at_start,compared_vs_ThermoWhen,max_T_diff_vs_ThermoWhen,max_onTime_diff_vs_ThermoWhen,max_T_diff_both_sides_vs_ThermoWhen,max_heater_diff_vs_ThermoWhen,max_jump_time_diff_vs_ThermoWhen
+ThermoWhen,,3,3,True,True,232,15,0,661,2.14041163e-08,thermostat,10380.5524,10380.5524,,,,,,,,,,
+BlkHyst,,8,8,True,True,216,7,0,609,2.18568585e-08,thermostat,10380.5524,10380.5524,7,7,1.30230655e-05,1,648,1.06732578e-09,2.58826731e-07,0.000426462172,0,2.58828095e-07
+BlkHyst,T0=4.5,8,8,True,True,218,8,0,658,1.76842683e-08,thermostat,8909.6451,8909.64511,8,8,1.01051919e-05,1,,,,,,
+BlkHyst,"T0=4.5,hyst.pre_y_start=true",8,8,True,True,218,8,0,651,2.11113189e-08,thermostat,8953.85261,8953.85261,8,8,1.25590086e-05,0,,,,,,
+BlkOnOff,,7,7,True,True,216,7,0,609,2.18571907e-08,thermostat,10380.5524,10380.5524,7,7,1.30232838e-05,1,648,1.06732578e-09,2.58875843e-07,0.000426462172,0,2.58940418e-07
+BlkOnOff,T0=4.5,7,7,True,True,218,8,0,651,2.11107314e-08,thermostat,8953.85261,8953.85261,8,8,1.25585866e-05,0,,,,,,
+BlkOnOff,"T0=4.5,ctrl.pre_y_start=true",7,7,True,True,218,8,0,658,1.7685021e-08,thermostat,8909.6451,8909.64511,8,8,1.0105643e-05,1,,,,,,
+BlkOnOff,band=1,7,7,True,True,246,22,0,1304,2.92951192e-08,thermostat,10181.6838,10181.6837,22,22,1.89959283e-05,1,,,,,,
+BlkLimiter,,10,10,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,,,,
+BlkLimiter,lim.strict=true,10,10,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,,,,
+BlkPBlocks,,7,7,True,True,202,0,0,398,1.80956894e-09,p_control,,,,,,,,,,,,
+BlkMinMax,,2,2,True,True,202,0,0,411,1.14056231e-09,p_control limit 500,,,,,,,,,,,,
+BlkMinMax,"Qmax=1e9,Qmin=-1e9",2,2,True,True,202,0,0,398,1.80956894e-09,p_control,,,,,,,,,,,,
+BlkComplex,,10,10,True,True,4,,,,2.22044605e-16,rc_closed_form,,,,,,,,,,,,
+BrokenBlkBand,,7,7,False,False,,,,,,,,,,,,,,,,,,
+BrokenBlkType,,,,False,False,,,,,,,,,,,,,,,,,,
+BrokenBlkComplex,,,,False,False,,,,,,,,,,,,,,,,,,
