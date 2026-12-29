@@ -171,6 +171,98 @@ class Record(unittest.TestCase):
         self.assertIsNone(re.search(r'/home/|runner@|/runner', t))
 
 
+# ---- S288: CI の 1.27.2（run 52575472434）で読めた事実と、手元の記録との行ごとの比較 ----
+
+CI_CSV = ROOT / 'data/language-ci-1272/diag_run52575472434.csv'
+CI = {}
+for _r in rows_of(CI_CSV):
+    CI.setdefault(_r['model'], []).append((int(_r['line']), _r['text']))
+
+
+def ci_text(model):
+    return '\n'.join(t for _, t in CI[model])
+
+
+def ci_number(model, label):
+    return float(re.search(re.escape(label) + r': ([0-9.e+-]+)', ci_text(model)).group(1))
+
+
+class CI1272(unittest.TestCase):
+    def test_the_copy_is_the_seven_models_and_has_no_login_host_or_runner_text(self):
+        self.assertEqual(set(CI), {'ExtLoss', 'ExtLossH', 'ExtInterp', 'ExtObject', 'BrokenExtType', 'BrokenExtName', 'BrokenExtC'})
+        raw = CI_CSV.read_text(encoding='utf-8')
+        self.assertIsNone(re.search(r'/home/|/runner|runner@|@users\.noreply|/Users/|/var/lib/jenkins', raw))
+        for m in CI:
+            self.assertEqual(CI[m][0], (1, 'omc OpenModelica 1.27.2'), m)
+
+    def test_the_four_models_that_run_have_the_counts_the_rows_and_the_columns_of_the_local_record(self):
+        for m in ('ExtLoss', 'ExtLossH', 'ExtInterp', 'ExtObject'):
+            rec = RUNS[m]
+            text = ci_text(m)
+            self.assertIn(f"equations: {rec['equations']}, variables: {rec['variables']}, has result: True", text, m)
+            self.assertIn(f"rows: {rec['rows']}, columns: {rec['columns']}", text, m)
+            self.assertIn(f"Class {m} has {rec['equations']} equation(s) and {rec['variables']} variable(s).", text, m)
+            self.assertEqual(ci_number(m, 'max |T - Tmo|'), float(rec['max_T_minus_Tmo']), m)
+        self.assertEqual(ci_number('ExtInterp', 'max |Tout - ToutMo|'), 0.0)
+        self.assertEqual(ci_number('ExtObject', 'max |Q - QMo|'), 0.0)
+
+    def test_the_largest_error_is_not_the_same_digit_for_digit_but_inside_the_required_tolerance(self):
+        for m in ('ExtLoss', 'ExtLossH'):
+            ci, local = ci_number(m, 'max |T - exact|'), float(RUNS[m]['max_T_error_all_rows'])
+            self.assertEqual(ci, 4.7446e-09)
+            self.assertGreater(abs(ci - local) / local, 2e-3, m)         # 手元の 4.7577e-9 と、3 桁目から違う
+            self.assertLess(max(ci, local), 1e-7)
+            self.assertEqual((sci(ci), sci(local)), ('4.7e-9', '4.8e-9'))
+        for m in ('ExtInterp', 'ExtObject'):
+            ci, local = ci_number(m, 'max |T - exact|'), float(RUNS[m]['max_T_error_all_rows'])
+            self.assertLess(abs(ci - local) / local, 1e-5, m)          # 印字が 6 桁なので、そこまで同じ
+            self.assertEqual(sci(ci), '1.3e-8')
+
+    def test_the_external_object_was_constructed_twice_and_destroyed_twice_as_in_the_local_record(self):
+        text = ci_text('ExtObject')
+        self.assertIn('ExternalObject: constructed with [6, 6] points, destroyed after [966, 966] evaluations', text)
+        obj = rows('object.csv')[0]
+        self.assertEqual((obj['points_of_each_constructed_table'], obj['evaluations_counted_by_each_destructor']), ('6 6', '966 966'))
+        self.assertEqual(text.count('ext_tab_new: 6 points'), 2)
+        self.assertEqual(text.count('ext_tab_free: 966 evaluations'), 2)
+
+    def test_the_three_broken_models_stop_at_the_same_stage_with_the_same_key_words_and_other_positions(self):
+        local = {m: BROKEN[m]['first_error_line'] for m in BROKEN}
+        for m in BROKEN:
+            self.assertIn(f"Class {m} has 4 equation(s) and 4 variable(s).", ci_text(m))             # checkModel は通る
+            self.assertNotIn('columns:', ci_text(m))                                                  # 結果は出ない
+        t, n, c = ci_text('BrokenExtType'), ci_text('BrokenExtName'), ci_text('BrokenExtC')
+        self.assertIn("run_functions.c:21:29: error: passing 'double' to parameter of incompatible type 'const double *'", t)
+        self.assertIn("run_functions.c:27:31: error: passing 'double' to parameter of incompatible type 'const double *'", local['BrokenExtType'])
+        self.assertIn('1 error generated.', t)
+        self.assertEqual(re.findall(r"undefined reference to `ext_missing'", n), ["undefined reference to `ext_missing'"] * 2)
+        self.assertEqual(re.findall(r'\(\.text\+(0x[0-9a-f]+)\)', n), ['0x1', '0x16'])
+        self.assertIn('(.text+0x71)', local['BrokenExtName'])
+        self.assertIn('clang: error: linker command failed with exit code 1', n)
+        self.assertIn("./run_includes.h:9:22: error: expected ')'", c)
+        self.assertEqual(local['BrokenExtC'], "./run_includes.h:9:22: error: expected ')'")
+        self.assertEqual(BROKEN['BrokenExtType']['stage'], 'c-compile')
+        self.assertEqual(BROKEN['BrokenExtName']['stage'], 'link')
+        self.assertEqual(BROKEN['BrokenExtC']['stage'], 'c-compile')
+        self.assertIn('run_functions.o] Error 1', t)
+        self.assertIn('omc_main_target] Error 1', n)
+
+    def test_the_run_is_in_the_run_tables_with_the_numbers_the_page_gives(self):
+        runs = {r['run']: r for r in rows_of(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
+        r = runs['52575472434']
+        self.assertEqual((r['created_at'], r['event'], r['branch'], r['sha'], r['conclusion'], r['jobs'], r['jobs_not_success']), ('2026-12-29T17:30:55Z', 'push', 'main', 'dea3cea', 'success', '15', ''))
+        keys = [int(k) for k in runs]
+        self.assertEqual(keys, sorted(keys))
+        jobs = [j for j in rows_of(ROOT / 'data/ci-run-numbers-2026-12/ci_jobs.csv') if j['run'] == '52575472434']
+        self.assertEqual(len(jobs), 15)
+        self.assertEqual({j['conclusion'] for j in jobs}, {'success'})
+        self.assertEqual(next(j for j in jobs if j['job'] == 'openmodelica')['duration_s'], '779')
+        prov = (ROOT / 'data/language-ci-1272/provenance.md').read_text(encoding='utf-8')
+        self.assertIn('## run 52575472434（S288、2026-12-30）', prov)
+        self.assertIn('4.7446e-09', prov)
+        self.assertIn('run_functions.c:21:29', prov)
+
+
 class ExtPy(unittest.TestCase):
     def test_exact_is_the_room_of_the_page(self):
         # ExtLoss: T = 10 (1 - exp(-t / 4000)); ExtInterp: the table room of L2-11 read linearly from 10 degrees
@@ -356,7 +448,8 @@ class Page(unittest.TestCase):
         self.assertLessEqual(n, 4000)
         for h in ('## 題材', '## 書き方 1', '## 引数の対応', '## ExternalObject', '## ヘッダから読む形（観察）', '## 壊した 3 つ', '## よくある誤り', '## 数値例（この教材で実行したもの）', '## もっと深く', '## 出典'):
             self.assertIn(h, TEXT, h)
-        self.assertIn('**1.27.2 では未実行**', TEXT)
+        self.assertNotIn('1.27.2 では未実行', TEXT)             # S288: CI の run 52575472434 で 7 モデルが動いた
+        self.assertIn('CI の 1.27.2 は run 52575472434（main の dea3cea）で 7 つとも動かし', TEXT)
         self.assertIn('- 確認日: 2026-12-30', SRC)
 
     def test_the_numbers_are_the_record(self):
@@ -387,18 +480,20 @@ class Page(unittest.TestCase):
     def test_claims_about_what_happened_and_what_is_not_claimed(self):
         self.assertIn('0 は手元の 1 回の結果で', BODY)
         self.assertIn('呼ばれた回数 966 は、ソルバーの刻みで決まる数で、教材の主張にはしません', BODY)
-        self.assertIn('この解決の規則は 1 つの配置の観察で、別の読み込み方や CI の版では【未確認】です', BODY)
+        self.assertIn('この解決の規則は 1 つの配置の観察で、別の読み込み方は【未確認】です', BODY)
+        self.assertIn('CI の 1.27.2 でも同じ結果（誤差 4.7e-9、差 0）が出ましたが、観察にとどめ、必須にしません', BODY)
         self.assertIn('`Library`（コンパイル済みのライブラリ）は読んだだけで、動かしていません', BODY)
         self.assertIn('static declaration of \'ext_tab_free\' follows non-static declaration', BODY)
         self.assertIn('関数ごとに `Include` を付けます', BODY)
         self.assertIn('`clang -Os` で呼んでいました（手元の 1.28.0-dev は `-O2`', BODY)
-        for needle in ('C89 モードでのコンパイル', '1.27.2 での 7 モデルの結果', '`IncludeDirectory` の解決'):
+        for needle in ('C89 モードでのコンパイル', '`IncludeDirectory` の解決は 1 つの配置だけ'):
             self.assertIn(needle, SRC)
+        self.assertNotIn('1.27.2 での 7 モデルの結果', SRC)
 
     def test_links_and_names_exist(self):
         for rel in re.findall(r'\]\((\.\./[^)#]+|exercises/[^)#]+|l\d-\d+-[^)#]+)\)', TEXT):
             self.assertTrue((PAGE.parent / rel).exists(), rel)
-        for needle in ('src/Modelica/language-experiments/data/ext/ExtLoss.mo', 'data/language-data/ext/runs.csv', 'data/language-ci-1272/clang_run52555870175.txt'):
+        for needle in ('src/Modelica/language-experiments/data/ext/ExtLoss.mo', 'data/language-data/ext/runs.csv', 'data/language-ci-1272/clang_run52555870175.txt', 'data/language-ci-1272/diag_run52575472434.csv'):
             self.assertIn(needle, TEXT)
             self.assertTrue((ROOT / needle).exists(), needle)
 

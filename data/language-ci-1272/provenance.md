@@ -431,3 +431,40 @@ S270 の写し `values_run52487171643.csv` の分:
 - 節点の規則が見た行は、`Tout` 11 行（跳びのある節点 4 つ）・`Q` 8 行（3 つ）。手元の記録は 8・6。線形・ファイル・最後の 2 点で外挿は、跳びのある節点が 0。
 - この並びの代役（`tests/test_language_data_nodes.py` の `plus_pair`）を、節点の許容なしで表と比べると、`Tout` の最大差が 8、`Q` が 600 になる。S280 の最初の run（52545461330）で落ちた 2 件と同じ値。ただし、これは代役での再現で、52545461330 の csv の行を見たものではない。
 - 【未確認】なぜ 1.27.2 が節点を状態事象として探し、事象の行を節点より後に書くのか。ほかの表（別の節点・別の `Tolerance`）で同じずれになるか。
+
+## run 52575472434（S288、2026-12-30）
+
+ファイル: `diag_run52575472434.csv`（列は上と同じ。`data/ext` の持ち分の 7 モデル、78 行）。L3-3（外部関数）の動く 4 つ（`ExtLoss`・`ExtLossH`・`ExtInterp`・`ExtObject`）と壊した 3 つ（`BrokenExtType`・`BrokenExtName`・`BrokenExtC`）の、最初のブロックを写した。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52575472434（`data/ci-run-numbers-2026-12/ci_runs.csv` と `ci_jobs.csv` に行がある） |
+| ブランチ・SHA | main・dea3cea（S285 のマージ） |
+| 日付 | 2026-12-29（run の作成 17:30 UTC） |
+| 結論 | 15 ジョブすべて success（`precice` は 17:43 UTC に開始） |
+| ジョブ | `openmodelica`（ジョブ ID 162678372490、所要 779 s）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `LANG-DIAG|<モデル>|<行>`（4484 行のうち、この 7 モデルは 366 行）。同じモデルのブロックが 2 回出る（ノートの節ごとに動かすため）。写すのは最初のブロック |
+
+取り方（`src/Modelica/language-experiments/data/ext/extract_ci_1272_ext.py`。S262 の `extract_ci_1272.py` を読み込み、モデルの一覧だけ替えた）:
+
+- ログは `gh run view 52575472434 --job 162678372490 --log`（読み取りだけ）で取り、`LANG-DIAG|` の行を集めた（ジョブのログの全文は保存しない）。規則は上の run と同じ（`Error -` を `Error:` に戻す。最初のブロックだけ。320 字で切る。clang のコマンドの行は写さない）。
+- ログイン名・ホスト名・ランナーの内部のパス・jenkins のパスが無いことを、試験（`tests/test_language_ext.py` の `CI1272`）が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない）と、手元の記録（`data/language-data/ext/`、omc 1.28.0-dev.beta.2）との行ごとの比較:
+
+| 項目 | 手元の記録 | CI の 1.27.2（この写し） | 同じか |
+| --- | --- | --- | --- |
+| 式・変数・行・列（動く 4 つ） | 4・4・22・7（`ExtLoss`・`ExtLossH`）、6・6・182・9（`ExtInterp`・`ExtObject`） | 同じ | 同じ |
+| `T` と `Tmo` の最大差 | 0 | 0 | 同じ |
+| `ExtLoss`・`ExtLossH` の `T` の最大誤差 | 4.75767692e-09 | 4.7446e-09 | **違う**（3 桁目から。許容 1e-7 の内） |
+| `ExtInterp`・`ExtObject` の `T` の最大誤差 | 1.27681883e-08 | 1.27682e-08 | 同じ（印字の 6 桁まで） |
+| `ExtObject` の constructor・destructor | 6 6 points・966 966 evaluations | `constructed with [6, 6] points, destroyed after [966, 966] evaluations` | 同じ |
+| `BrokenExtType` | c-compile。`run_functions.c:27:31: error: passing 'double' to parameter of incompatible type 'const double *'` | c-compile。`run_functions.c:21:29: error: passing 'double' to parameter of incompatible type 'const double *'` | 段と文は同じ、位置が違う |
+| `BrokenExtName` | link。記録した最初の行は `run_functions.c:(.text+0x71): undefined reference to` `ext_missing` | link。`(.text+0x1)` と `(.text+0x16)` の 2 か所（`omc_BrokenExtName_lossC` と `boxptr_BrokenExtName_lossC`） | 段と文は同じ、番地が違う（手元は最初の行だけを記録したので、参照の数は比べていない） |
+| `BrokenExtC` | c-compile。`./run_includes.h:9:22: error: expected ')'` | 同じ文・同じ位置 | 同じ |
+| `checkModel` | 壊した 3 つとも通り、式 4・変数 4 | 同じ | 同じ |
+
+- コンパイラは `clang -Os`（手元の 1.28.0-dev は `-O2`）。壊した 3 つは、`checkModel` が通ったあと、`simulate` の `Error: Error building simulator.` の中で止まる。
+- `ExtLossH`（`IncludeDirectory` でヘッダを読む形）は結果が出て、`ExtLoss` と同じ数字だった。解決の規則は 1 つの配置の観察で、別の配置・読み込み方は【未確認】。
+- 診断の位置（行・列・`.text` の番地）は、ビルドの出力の並びで変わる。教材と試験は文の鍵の語（`incompatible type`・`undefined reference`・`expected`）だけを見る。

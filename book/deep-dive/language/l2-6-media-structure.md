@@ -10,7 +10,7 @@
 
 ## Medium は定数と関数の束
 
-`Medium` は `package` で、既定の `Modelica.Media.Interfaces.PartialMedium` [1331] を継いで作ります。09 章は `ConstantPropertyLiquidWater` を `redeclare` する使い方を書きました。ここでは中身を読みます。行番号は、手元の MSL 4.1.0 の写し（配布元の v4.1.0 と同じ中身。出典の節）のものです。
+`Medium` は `package` で、既定の `Modelica.Media.Interfaces.PartialMedium` [1331] を継いで作ります。09 章は `ConstantPropertyLiquidWater` を `redeclare` する使い方を書きました。ここでは中身を読みます。行番号は手元の MSL 4.1.0 の写し（配布元の v4.1.0 と同じ中身。出典の節）のものです。
 
 - 定数: 名前 `mediumName`（`Media/package.mo:3952`）、物質の数 `nX`（`:3984`）、`singleState`（`:3957`。真なら内部エネルギーと密度が圧力に依らない）、状態の選び方 `ThermoStates`（`:3951`）。
 - `record ThermodynamicState`（`:3996`）: 関数が受け取る最小の変数の組。媒体が中身を決めます。物性一定の水と理想気体は `p` と `T`、IF97 の水は `T`・`d`・`h`・`p` と `phase` でした。
@@ -19,7 +19,7 @@
 
 ## 2 つの書き方
 
-`BaseProperties` を使う書き方は、`Medium.BaseProperties medium;` と置き、`medium.p`・`medium.h` に式を与えます。`p`・`h`・`Xi` は `input` の宣言で、使う側が `2 + nXi` 本の式を足す約束です（`:4115`）。定圧で加熱される 1 kg は `medium.p = p0;` と `m*der(medium.h) = Q;` の 2 本で、`nXi` は 0 です。
+`BaseProperties` を使う書き方は `Medium.BaseProperties medium;` と置き、`medium.p`・`medium.h` に式を与えます。`p`・`h`・`Xi` は `input` の宣言で、使う側が `2 + nXi` 本の式を足す約束です（`:4115`）。定圧で加熱される 1 kg は `medium.p = p0;` と `m*der(medium.h) = Q;` の 2 本で、`nXi` は 0 です。
 
 状態と関数だけで書く形は、状態 `h` を置き、`Medium.setState_phX(p0, h, …)` の結果から `Medium.temperature` と `Medium.density` を読みます。同じ加熱を物性一定の水で書くと、式と変数は `BaseProperties` の形が 36 と 36、関数の形が 29 と 29 で、7 本少なくなりました。どちらも加熱の状態は `h` が 1 つで、`T` と `d` は代数変数です。
 
@@ -34,13 +34,13 @@
 | `Air.DryAirNasa` | 1 | 偽 | `pT` | 36 | 300469 | 34.837 | 1004.82 | `d` だけ（80/3 倍） |
 | `Water.StandardWater`（IF97） | 1 | 偽 | `ph` | 51 | 115331 | 997.853 | 4173.01 | `h`・`d`・`cp` |
 
-`singleState` が真の 2 つは、圧力を上げても `d` も `h` も動きません。理想気体は `d = p/(R_s T)` で圧力に比例し、`h` は温度だけで決まります。IF97 は両方が動き、80 MPa で `d` は 1029.67 kg/m3、`h` は 184143 J/kg でした。`StandardWater` の `ThermoStates` は `ph` なので、`BaseProperties` は `p` と `h` から `T` と `d` を計算します（`Water/package.mo:97`）[1332]。
+`singleState` が真の 2 つは圧力を上げても `d` も `h` も動きません。理想気体は `d = p/(R_s T)` で圧力に比例し、`h` は温度だけで決まります。IF97 は両方が動き、80 MPa で `d` は 1029.67 kg/m3、`h` は 184143 J/kg でした。`StandardWater` の `ThermoStates` は `ph` なので、`BaseProperties` は `p` と `h` から `T` と `d` を計算します（`Water/package.mo:97`）[1332]。
 
-表の不圧縮液 `Glycol47` は、表の値をそのまま返しません。`TableBased` は表に 2 次の多項式を最小二乗で当てはめ（`npol = 2`、`Incompressible.mo:148`）[1333]、その多項式を評価します。9 つの節点から、密度は最大 1.43 kg/m3、`cp` は最大 4.40 J/(kg K) ずれます。
+表の不圧縮液 `Glycol47` は表の値をそのまま返しません。`TableBased` は表に 2 次の多項式を最小二乗で当てはめ（`npol = 2`、`Incompressible.mo:148`）[1333]、その多項式を評価します。9 つの節点から、密度は最大 1.43 kg/m3、`cp` は最大 4.40 J/(kg K) ずれます。
 
 ## 何と照合したか
 
-媒体に厳密解はないので、版に依らない値と照合しました。物性一定の水は、ライブラリの定数 `cp_const = 4184`・`d_const = 995.586`・`T0 = 273.15` から `h = cp_const (T - T0)` を手で計算した値で、相対の差は 1e-15 以下です。IF97 は、IAPWS が計算機プログラムの検証のために載せた値 [1330] の、領域 1 の 3 点（3 MPa・300 K、80 MPa・300 K、3 MPa・500 K）と合わせました。`h` と `d` は 9 桁の表の値と 3e-9 以内で、許容は最後の桁 1 つ分の 1e-8 です。`cp` は 2.3e-5 以内でした。`StandardWater` の `cp` は `p` と `h` から `tph1` で `T` を逆算して出し（`Water/IF97_Utilities.mo:6596`）、その式は基本式と 25 mK まで違うことを IAPWS は許すので [1330]、`cp` の許容だけ 1e-4 にしました。理想気体は `d = p/(R_s T)` と NASA 係数の `cp`、`Glycol47` は同じ 2 次の多項式を手で当てはめた値で、どちらも 1e-15 の桁で合いました。加熱の `h` は `h0 + Q t / m` と全部の行で 1.2e-10 J/kg 以内、物性一定の水の `T` は 5.7e-14 K 以内でした。
+媒体に厳密解はないので、版に依らない値と照合しました。物性一定の水はライブラリの定数 `cp_const = 4184`・`d_const = 995.586`・`T0 = 273.15` から `h = cp_const (T - T0)` を手で計算した値で、相対の差は 1e-15 以下です。IF97 は、IAPWS が計算機プログラムの検証のために載せた値 [1330] の、領域 1 の 3 点（3 MPa・300 K、80 MPa・300 K、3 MPa・500 K）と合わせました。`h` と `d` は 9 桁の表の値と 3e-9 以内で、許容は最後の桁 1 つ分の 1e-8 です。`cp` は 2.3e-5 以内でした。`StandardWater` の `cp` は `p` と `h` から `tph1` で `T` を逆算して出し（`Water/IF97_Utilities.mo:6596`）、その式は基本式と 25 mK まで違うことを IAPWS は許すので [1330]、`cp` の許容だけ 1e-4 にしました。理想気体は `d = p/(R_s T)` と NASA 係数の `cp`、`Glycol47` は同じ 2 次の多項式を手で当てはめた値で、どちらも 1e-15 の桁で合いました。加熱の `h` は `h0 + Q t / m` と全部の行で 1.2e-10 J/kg 以内、物性一定の水の `T` は 5.7e-14 K 以内でした。
 
 ## 止まる 3 つの形
 
