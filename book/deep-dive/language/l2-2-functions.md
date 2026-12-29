@@ -32,13 +32,13 @@ end wallG;
 
 `:` の大きさは呼ぶ引数で決まり、非入力の配列の大きさは入力から決めるか定数にします [1200]。`FnArrayOut` の `resist` は `output Real R[size(d, 1)]` で層ごとの抵抗を返し、`Real R[3] = resist(d3, k3)` と受けました。R は 0.0714・0.125・0.4167 m²K/W で、式 4・変数 4 でした。
 
-入力は読み取り専用で、関数に `equation` 節は書けません [1200]。手元の omc は、入力への代入を `Trying to assign to input component x.`（`BrokenFnInput`）、`equation` 節を `Equations are not allowed in function.`（`BrokenFnEq`）で止めました。`connect` は `equation` 節にしか書けないので、関数には書けません。`der`・`when`・`time` も止まりました。`time` は仕様の禁止の一覧（12.2）に無く、どこで禁じられているかは【未確認】です。関数の中の `if` や比較は、既定では事象を作りません [1200]。
+入力は読み取り専用で、関数に `equation` 節は書けません [1200]。手元の omc は入力への代入を `Trying to assign to input component x.`（`BrokenFnInput`）、`equation` 節を `Equations are not allowed in function.`（`BrokenFnEq`）で止めました。`connect` は `equation` 節にしか書けないので、関数には書けません。`der`・`when`・`time` も止まりました。`time` は仕様の禁止の一覧（12.2）に無く、どこで禁じられているかは【未確認】です。関数の中の `if` や比較は、既定では事象を作りません [1200]。
 
 ## 複数の出力と record
 
 出力は複数置け、呼ぶ側は左辺に組で書きます [1200]。`layerGC`（`FnRecord`）は、L1-2 の `Layer` から `G = k/d` と `C = ρ c d` を返し、`(G, C) = layerGC(concrete)` と呼びます。組の左辺は式 2 本に数えられ、式・変数は 6 でした。record を宣言すると同名の生成関数が暗黙に作られ、`Layer(k = 1.4, rho = 2240, c = 840, d = 0.05)` で値が作れます [1200]。コンクリートは G = 14・C = 188160、厚さ半分の層は 28・94080 で、時定数は 13440 s と 3360 s（4 分の 1）、最大誤差は 9.2e-11 K と 1.2e-9 K でした。
 
-record を返す関数は、`half := Layer(k = lay.k, ..., d = lay.d / 2)` と生成関数で書くと半分の層（G = 28）になりました（`FnRecordOut`）。`half := lay; half.d := lay.d / 2;` と 1 要素だけ変える書き方（`FnRecordCopy`）は、手元の版では書き換えが効かず G = 14 のままで、温度は厳密解から最大 0.47 K ずれました。原因は【未確認】です。
+record を返す関数は `half := Layer(k = lay.k, ..., d = lay.d / 2)` と生成関数で書くと半分の層（G = 28）になりました（`FnRecordOut`）。`half := lay; half.d := lay.d / 2;` と 1 要素だけ変える書き方（`FnRecordCopy`）は、手元の版では書き換えが効かず G = 14 のままで、温度は厳密解から最大 0.47 K ずれました。原因は【未確認】です。
 
 ## 既定値と名前つきの呼び出し
 
@@ -48,9 +48,9 @@ record を返す関数は、`half := Layer(k = lay.k, ..., d = lay.d / 2)` と�
 
 ## 表を読む関数と、ベクトル化
 
-`FnInterp` の `interp` は、折れ線の表を `for` と `if` で読みます。`tau * der(T) = interp(time, tt, To) - T` の厳密解は区間ごとの一次系の解をつないだもので、最大誤差は 8.1e-10 K でした。`time` は引数で渡します。
+`FnInterp` の `interp` は折れ線の表を `for` と `if` で読みます。`tau * der(T) = interp(time, tt, To) - T` の厳密解は区間ごとの一次系の解をつないだもので、最大誤差は 8.1e-10 K でした。`time` は引数で渡します。
 
-スカラーの関数に配列を渡すと、要素ごとに呼ばれます [1200]。`FnVector` は `tau * der(p) = psat(Tc) - p` に、5・15・25 ℃ の配列 `Tc` を渡します。式 3 本で、圧力は 872・1702・3160 Pa へ向かい、相対の最大誤差は 4.2e-10 でした。CI は、ベクトル化と配列・record を返す関数は結果が出たときだけ値を見ます（コード生成が版で分かれうるため）。
+スカラーの関数に配列を渡すと、要素ごとに呼ばれます [1200]。`FnVector` は `tau * der(p) = psat(Tc) - p` に、5・15・25 ℃ の配列 `Tc` を渡します。式 3 本で、圧力は 872・1702・3160 Pa へ向かい、相対の最大誤差は 4.2e-10 でした。CI はベクトル化と配列・record を返す関数は結果が出たときだけ値を見ます（コード生成が版で分かれうるため）。
 
 ## 関数を微分させる形
 
@@ -65,13 +65,13 @@ record を返す関数は、`half := Layer(k = lay.k, ..., d = lay.d / 2)` と�
 | FnHoldExt | `external "C"` の erf、`derivative` なし | 出ない | - |
 | FnHoldExtDer | 同じ erf + `derivative` | 出た | 3.6e-14 W |
 
-Modelica で書いた 3 つの関数は、`derivative` がなくても omc が微分しました。`external` の関数は、ないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `Derivative of expression "T = ..." w.r.t. "time" is non-existent.` と出て、`Pantelides failed` で終わります。仕様は、Modelica で書いた関数には、導関数を名指しする `derivative` より、`smoothOrder` で導関数を作らせる書き方を勧めます [1200]。この実験は `smoothOrder` を書いていません。
+Modelica で書いた 3 つの関数は `derivative` がなくても omc が微分しました。`external` の関数は、ないと止まりました。checkModel は通り（式 2・変数 2）、翻訳で `Derivative of expression "T = ..." w.r.t. "time" is non-existent.` と出て、`Pantelides failed` で終わります。仕様は、Modelica で書いた関数には、導関数を名指しする `derivative` より、`smoothOrder` で導関数を作らせる書き方を勧めます [1200]。この実験は `smoothOrder` を書いていません。
 
 `annotation` は `algorithm` 節のあとに置きます。`Inline = true` は、本体を呼び出し側に展開する提案です [1200]。`FnInline` は `FnDefaults` と同じ値で、最大差は 0 でした。
 
 ## 純粋さ
 
-関数は既定で純粋で、同じ入力に同じ出力を返します [1200]。`impure` の関数は、別の `impure` 関数・`when`・初期の式などからだけ呼べます。`WarnFnImpure` は純粋な関数から `impure` を呼びましたが、手元の omc は警告 1 つで、結果は出ました。
+関数は既定で純粋で、同じ入力に同じ出力を返します [1200]。`impure` の関数は別の `impure` 関数・`when`・初期の式などからだけ呼べます。`WarnFnImpure` は純粋な関数から `impure` を呼びましたが、手元の omc は警告 1 つで、結果は出ました。
 
 ## 数値例（この教材で実行したもの）
 
@@ -96,7 +96,7 @@ python3 src/Modelica/language-experiments/arrays/refresh_arrays_l22.py
 
 - 「関数の中でも `time` や `der` が使える」: 手元の omc は止めます。時間は引数で渡します。
 - 「record の 1 要素だけ変える代入が効く」: 手元の版では効きませんでした。生成関数で作ります。
-- 「`external` の関数も勝手に微分される」: erf の例では、状態でない変数に使うと翻訳が止まりました。`derivative` を付けます。
+- 「`external` の関数も勝手に微分される」: erf の例では状態でない変数に使うと翻訳が止まりました。`derivative` を付けます。
 
 ## もっと深く
 
