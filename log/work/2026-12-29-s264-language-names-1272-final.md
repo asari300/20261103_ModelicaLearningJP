@@ -36,6 +36,7 @@
 - サイト: ビルド 234 ページ、`tests/test_site_build.py` 18 件が OK。
 - 字数: L2-3 が 3122、L2-4 が 4000（余地 0）。
 - CI の run: 【親が記入】
+- 親の確認（2026-12-29、統合の前）: `names.py`・`_dd_language.py` の差分（`BrokenFinalRedeclare.Use` だけが「結果が出ない」の必須から外れ、ほかの壊した 10 本は必須のまま）、`test_language_arrays_l12_l21.py` の 1 行（常に真だった検査が、題で 2 件を数える形になった）、L2-4 の足された行を読んだ。ページは新しい run の番号を引いていない。親が回した試験: `test_ci_run_numbers`・`test_language_names`・`test_language_arrays_l12_l21`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_language_diag_audit` は OK。字数は 3122・3995。**足された照合（結果が出たときの `room.T` の最後の値）は常に通る形で、値は CI のログに出ない**ので、次の run でも「1.27.2 が置換を効かせたのか無視したのか」は読めない（`LANG-DIAG` に値を出す 1 行が要る。`names` の監査に回す）。鍵の語の在る・無いの表、試験の中身は読んでいない。core の全体は手元で回していない（CI に回す）。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 - 通っていない・未実行: 1.27.2 での再実行（次の run を待つ）。core の全体（`validate_all.py`）は回していない（CI に回す）。
 
 ## 残したこと
