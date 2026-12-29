@@ -44,6 +44,7 @@
 - 全 core（`scripts/validate_all.py`、main の 336121cf を取り込んだあと）: 3311 件、失敗 0（1836 秒）。
 - サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 238 ページ、`tests/test_site_build.py` 18 件が通った。`marimo check src/marimo/dd_language_arrays.py`: 終了コード 0。
 - CI: S271 自身の CI は、マージ後に親が確かめる。run の ID: 親が記入。
+- 親の確認（2026-12-29、統合の前）: ページの差分の全部と、`_dd_language.py`・書き手の試験の差分を読んだ。ページの 1.27.2 の値（242 行、`T` の最大誤差 7.1e-15、`Q` の最大誤差 112.259、最小 −111.111・最大 111.111、厳密解 1.148〜62.69）は、親が取っておいた run 52487171643 の `openmodelica` ジョブのログの行と同じ。C × 4 / 3600 = 1e5 × 4 / 3600 = 111.111 を計算し直して合った（T = 20 + 2 erf(…) の幅は 18〜22 の 4）。足された `print` の 2 つの関数は、列が在ることを確かめた枝の中（`_l22_observe_hold`）と、結果が無い・列が無い場合を先に分ける形（`_l22_print_record_copy`）で、照合の件数を変えない。書き手の試験の 2 件の書き換え（run の番号の集合に 1 つ足す、`time` の【未確認】を「禁じる文は見つからなかった」に）は、ページの直しに合わせたもので、検査を弱めていない。台帳は [1200] の読んだ節に 12.8 の `GenerateEvents` を足し、新規は [1237]・[1238] の 2 件。`references.md` の件数（一部 127・合計 770）は `test_references_status` が通る。字数は 3980。写しの csv にランナーのパスは無い。親が回した試験: `test_ci_run_numbers`・`test_language_arrays_l22`・`test_language_functions_audit`・`test_language_arrays`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_references_status`・`test_deep_dive_shape`・`test_cards` は OK。独立の計算（17 モデル）、仕様との突き合わせ 23 文、手元の実験（事象の数、record の 8 つの書き方、導関数の作られ方、ベクトル化）は、ワーカーの報告のままで親は確かめていない。core の全体はワーカーが main 336121cf を取り込んだあとに回した（3311 件、失敗 0）。足した `print` は 1.27.2 で未実行で、統合の run で初めて動く。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 
 ## 取りこぼし・逸脱
 
