@@ -39,4 +39,4 @@
 - `marimo check`（`dd_language_analysis.py`）: 指摘なし。ブラウザ（`marimo_browser_check.py`、omc のボタンは押さない）: 部品 6、変化を確かめた 5、不具合 0。
 - ページの字数: L2-12 は 3745（上限 3900）、L1-6 3806、L2-10 3306。
 - yomiyasu: L2-12 と解説書に `run`・`verify` を実行、読点 11 か所。
-- 漏洩検査: 差分の `/home/`・`/tmp/`・メール・トークンは試験の正規表現のみ。`git log main..HEAD --format=%ae` は noreply だけ。
+- 漏洩検査: 差分に、絶対パス・メール・トークンの語は、見張りの試験の正規表現のほかに無かった。`git log main..HEAD --format=%ae` は noreply だけ。
