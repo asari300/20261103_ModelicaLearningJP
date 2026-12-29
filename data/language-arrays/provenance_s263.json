@@ -42,6 +42,17 @@
       "der(T)",
       "time"
     ],
+    "FnRecordOut": [
+      "C",
+      "Ct",
+      "G",
+      "Gt",
+      "T",
+      "Tt",
+      "der(T)",
+      "der(Tt)",
+      "time"
+    ],
     "FnRecordCopy": [
       "C",
       "Ct",
@@ -120,5 +131,5 @@
       "time"
     ]
   },
-  "observation_unconfirmed_cause": "FnRecordCopy (function body: half := lay; half.d := lay.d / 2) returned the thickness of the input unchanged in this version (Gt = G, Ct = C); the constructor form (FnRecord) and a field-by-field copy returned the halved thickness. Cause not investigated; 1.27.2 not run"
+  "observation_unconfirmed_cause": "FnRecordCopy (function body: half := lay; half.d := lay.d / 2) returned the thickness of the input unchanged in this version (Gt = G, Ct = C); the constructor form (FnRecordOut) and a field-by-field copy returned the halved thickness. Cause not investigated; 1.27.2 not run"
 }

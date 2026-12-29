@@ -1,6 +1,6 @@
 within ;
 model FnRecord
-  "A function that takes a record, returns two numbers, and a function that returns a record (language arrays, L2-2)"
+  "A function that takes a record and returns two numbers, called with a record built by the record constructor (language arrays, L2-2)"
   record Layer "Properties of one wall layer"
     Real k "Thermal conductivity (W/(m.K))";
     Real rho "Density (kg/m3)";
@@ -15,14 +15,8 @@ model FnRecord
     G := lay.k / lay.d;
     C := lay.rho * lay.c * lay.d;
   end layerGC;
-  function halved "The same layer at half the thickness"
-    input Layer lay;
-    output Layer half;
-  algorithm
-    half := Layer(k = lay.k, rho = lay.rho, c = lay.c, d = lay.d / 2);
-  end halved;
   parameter Layer concrete = Layer(k = 1.4, rho = 2240, c = 840, d = 0.1) "Record constructor call";
-  parameter Layer thin = halved(concrete) "Record returned by a function";
+  parameter Layer thin = Layer(k = 1.4, rho = 2240, c = 840, d = 0.05) "The same material at half the thickness";
   parameter Real Tout = 1 "Outside temperature (K)";
   Real G "Conductance of the concrete layer (W/(m2.K))";
   Real C "Heat capacity of the concrete layer (J/(m2.K))";

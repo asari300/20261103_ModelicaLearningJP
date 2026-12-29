@@ -516,6 +516,96 @@ def arrays_l21_version_dependent():
     return out
 
 
+# --- arrays（S263: L2-2 関数の規則） ---
+
+# STRICT が要求するのは、状態（der を持つ変数）の応答と、結果が出ないこと（壊したモデル）。関数の戻り値をそのまま束縛した変数や、パラメータだけから決まる変数は、
+# CI の 1.27.2 の csv に列が出ないことがあるので、読まない（S258）。配列を返す関数・ベクトル化の呼び出し・関数を微分させる形・record の書き換えは、版で分かれうるので別に分ける
+L22_GOOD_COUNTS = {'FnWallG': 2, 'FnDefaults': 3, 'FnInterp': 1}            # 式の数 = 変数の数。FnRecord は、式の数え方が版で違いうるのでライブでは数えない（記録では 6）
+L22_BROKEN = ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot')   # どの版でも結果が出ないはずの形
+L22_BROKEN_VERSION = ('BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')        # 手元の版は検査で止める。1.27.2 は未実行なので、結果が出ても落とさない
+L22_HOLD = {'FnHoldSmooth': A.hold_smooth, 'FnHoldRamp': A.hold_ramp, 'FnHoldNoDer': A.hold_ramp, 'FnHoldInterp': A.hold_table, 'FnHoldExtDer': A.hold_erf}
+L22_OBSERVED = ('FnUnset', 'WarnFnImpure')
+
+
+def arrays_l22_record_checks():
+    """L2-2 の記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    tol = tolerance_of(ARRAYS, 'FnWallG')
+    out = [c for r in read_rows(ARRAYS, 'l22_counts.csv') for c in (compare(f"{r['model']} の式の数", float(r['predicted_equations']), float(r['equations']), 0), compare(f"{r['model']} の変数の数", float(r['predicted_variables']), float(r['variables']), 0))]
+    out += [at_most(f"{r['model']} の {r['quantity']} の厳密解との最大誤差", float(r['max_error_vs_exact_all_rows']), tol) for r in read_rows(ARRAYS, 'l22_errors.csv') if r['model'] != 'FnRecordCopy']
+    out += [at_most(f"{r['model']} の T の最大誤差・Q の最大誤差", max(float(r['max_T_error']), float(r['max_Q_error'])), tol) for r in read_rows(ARRAYS, 'l22_hold.csv') if r['produced_result'] == 'yes']
+    out += [at_most(f"FnInline と FnDefaults の {r['column']} の最大差", float(r['max_diff_all_rows']), tol) for r in read_rows(ARRAYS, 'l22_inline.csv')]
+    v = _values('l22_values.csv')
+    g1, c1 = A.layer_gc('Concrete', 0.5)
+    g0, c0 = A.layer_gc('Concrete', 1.0)
+    out += [compare('FnRecordOut Gt（半分の厚さのコンダクタンス）', g1, float(v['FnRecordOut Gt']), 1e-6), compare('FnRecordOut Ct', c1, float(v['FnRecordOut Ct']), 1e-3),
+            compare('FnRecordCopy Gt（手元の版で、書き換えが効かなかった値 = 元の G）', g0, float(v['FnRecordCopy Gt']), 1e-6), compare('FnRecordCopy Ct', c0, float(v['FnRecordCopy Ct']), 1e-3)]
+    out += [compare(f'FnArrayOut R[{i + 1}]', d / k, float(v[f'FnArrayOut R[{i + 1}]']), 1e-8) for i, (d, k) in enumerate(zip(A.FN_D3, A.FN_K3))]
+    return out
+
+
+def _l22_note(name):
+    return Check(name, 0.0, 0.0, 0.0, True)
+
+
+def arrays_l22_live_all():
+    """STRICT: 状態の応答（厳密解との最大誤差）と、壊したモデルの「結果が出ない」。"""
+    tol = tolerance_of(ARRAYS, 'FnWallG')
+    out = []
+    runs = {m: run_language_model(ARRAYS, m) for m in ('FnWallG', 'FnRecord', 'FnDefaults', 'FnInterp')}
+    for model, n in L22_GOOD_COUNTS.items():
+        c = runs[model]['check']
+        out += [compare(f'{model} の式の数', n, float(c['equations'] or -1), 0), compare(f'{model} の変数の数', n, float(c['variables'] or -1), 0)]
+    for model, cols, errors in (('FnWallG', ['T3', 'T2'], A.fn_wall_errors), ('FnRecord', ['T', 'Tt'], A.fn_record_errors), ('FnDefaults', ['pDefault', 'pNamed', 'pFull'], A.fn_defaults_errors)):
+        res = result_of(runs[model], out)
+        if res is not None and need_columns(runs[model], cols, out):
+            out += [at_most(f'{model} の {k} の厳密解との最大誤差（全部の行）', e, tol) for k, e in errors(res).items()]
+    res = result_of(runs['FnInterp'], out)
+    if res is not None and need_columns(runs['FnInterp'], ['T'], out):
+        out.append(at_most('FnInterp の T の厳密解との最大誤差（全部の行、折れ線の厳密解）', A.fn_interp_error(res), tol))
+    for model in L22_BROKEN:
+        run = run_language_model(ARRAYS, model)
+        out.append(Check(f'{model} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok']))
+    return out
+
+
+def _l22_hold_checks(model, f, tol):
+    run = run_language_model(ARRAYS, model)
+    if run['result'] is None:
+        return [_l22_note(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）')]
+    res = run['result']
+    if not all(c in res for c in ('T', 'Q')):
+        return [_l22_note(f'{model} の結果に T・Q の列が無かった（この版の csv に在る列: {columns_of(res)}。値は見ない）')]
+    e = A.hold_errors(res, f)
+    return [at_most(f'{model} の T の厳密解との最大誤差（この版で結果が出たとき）', e['T'], tol), at_most(f'{model} の Q（= C der(T)）の厳密解との最大誤差（この版で結果が出たとき）', e['Q'], tol)]
+
+
+def arrays_l22_version_dependent():
+    """版で結果が出たり出なかったり、値が変わりうる形。結果が出たときだけ値を照合する（出なければ落とさず、診断は LANG-DIAG）。"""
+    tol = tolerance_of(ARRAYS, 'FnWallG')
+    out = []
+    for model, cols, errors in (('FnArrayOut', ['T'], None), ('FnRecordOut', ['T', 'Tt'], A.fn_record_errors), ('FnVector', ['p[1]', 'p[2]', 'p[3]'], A.fn_vector_errors), ('FnInline', ['pDefault', 'pNamed', 'pFull'], A.fn_defaults_errors)):
+        run = run_language_model(ARRAYS, model)
+        res = run['result']
+        if res is None:
+            out.append(_l22_note(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）'))
+        elif not all(c in res for c in cols):
+            out.append(_l22_note(f'{model} の結果に {", ".join(cols)} の列が無かった（この版の csv に在る列: {columns_of(res)}。値は見ない）'))
+        elif errors is None:
+            g = A.wall_g(A.FN_D3, A.FN_K3)
+            out.append(at_most(f'{model} の T の厳密解との最大誤差（この版で結果が出たとき）', max(abs(v - A.fn_first_order(g, A.FN_C, t)) for t, v in zip(res['time'], res['T'])), tol))
+        else:
+            out += [at_most(f'{model} の {k if isinstance(k, str) else f"p[{k}]"} の厳密解との最大誤差（この版で結果が出たとき。圧力は相対）', e, tol) for k, e in errors(res).items()]
+    for model, f in L22_HOLD.items():
+        out += _l22_hold_checks(model, f, tol)
+    out += _l22_hold_checks('FnHoldExt', A.hold_erf, tol)
+    run = run_language_model(ARRAYS, 'FnRecordCopy')
+    out.append(_l22_note('FnRecordCopy は、この版では結果が出なかった（診断は LANG-DIAG）' if run['result'] is None else 'FnRecordCopy の値は見ない（書き換えが効くかは版で違いうる。列は LANG-DIAG）'))
+    for model in L22_OBSERVED + L22_BROKEN_VERSION:
+        run = run_language_model(ARRAYS, model)
+        out.append(_l22_note(f'{model}: 結果は{"出なかった" if run["result"] is None else "出た"}（値は見ない。診断は LANG-DIAG）'))
+    return out
+
+
 # --- diag（S256） ---
 
 import diag as DG  # noqa: E402

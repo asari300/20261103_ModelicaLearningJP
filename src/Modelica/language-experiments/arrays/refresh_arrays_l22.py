@@ -24,9 +24,9 @@ OUT = ROOT / 'data/language-arrays'
 SHARE = 'arrays'
 
 GOOD = ('FnWallG', 'FnRecord', 'FnDefaults', 'FnInterp')
-VERSION_DEPENDENT = ('FnRecordCopy', 'FnArrayOut', 'FnVector', 'FnInline', 'FnHoldSmooth', 'FnHoldRamp', 'FnHoldNoDer', 'FnHoldInterp', 'FnHoldExtDer', 'FnHoldExt', 'FnUnset', 'WarnFnImpure')
+VERSION_DEPENDENT = ('FnRecordOut', 'FnRecordCopy', 'FnArrayOut', 'FnVector', 'FnInline', 'FnHoldSmooth', 'FnHoldRamp', 'FnHoldNoDer', 'FnHoldInterp', 'FnHoldExtDer', 'FnHoldExt', 'FnUnset', 'WarnFnImpure')
 BROKEN = ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')
-PREDICTED = {'FnWallG': 2, 'FnRecord': 6, 'FnRecordCopy': 6, 'FnDefaults': 3, 'FnInline': 3, 'FnInterp': 1, 'FnArrayOut': 4, 'FnVector': 3,
+PREDICTED = {'FnWallG': 2, 'FnRecord': 6, 'FnRecordOut': 6, 'FnRecordCopy': 6, 'FnDefaults': 3, 'FnInline': 3, 'FnInterp': 1, 'FnArrayOut': 4, 'FnVector': 3,
              'FnHoldSmooth': 2, 'FnHoldRamp': 2, 'FnHoldNoDer': 2, 'FnHoldInterp': 2, 'FnHoldExt': 2, 'FnHoldExtDer': 2, 'FnUnset': 1, 'WarnFnImpure': 1}
 
 
@@ -70,6 +70,7 @@ def main():
     r = runs['FnWallG']['result']
     err += [['FnWallG', k, g(v)] for k, v in A.fn_wall_errors(r).items()]
     err += [['FnRecord', k, g(v)] for k, v in A.fn_record_errors(runs['FnRecord']['result']).items()]
+    err += [['FnRecordOut', k, g(v)] for k, v in A.fn_record_errors(runs['FnRecordOut']['result']).items()]
     err += [['FnRecordCopy', k, g(v)] for k, v in A.fn_record_errors(runs['FnRecordCopy']['result']).items()]
     for m in ('FnDefaults', 'FnInline'):
         err += [[m, k, g(v)] for k, v in A.fn_defaults_errors(runs[m]['result']).items()]
@@ -90,9 +91,9 @@ def main():
     R.write_csv('l22_hold.csv', ['model', 'produced_result', 'max_T_error', 'max_Q_error', 'rows_Q'], hold)
 
     cp = runs['FnRecordCopy']['result']
-    cl = runs['FnRecord']['result']
+    cl = runs['FnRecordOut']['result']
     R.write_csv('l22_values.csv', ['name', 'value'],
-                [['FnRecord Gt', f"{cl['Gt'][-1]:.9g}"], ['FnRecord Ct', f"{cl['Ct'][-1]:.9g}"], ['FnRecordCopy Gt', f"{cp['Gt'][-1]:.9g}"], ['FnRecordCopy Ct', f"{cp['Ct'][-1]:.9g}"],
+                [['FnRecordOut Gt', f"{cl['Gt'][-1]:.9g}"], ['FnRecordOut Ct', f"{cl['Ct'][-1]:.9g}"], ['FnRecordCopy Gt', f"{cp['Gt'][-1]:.9g}"], ['FnRecordCopy Ct', f"{cp['Ct'][-1]:.9g}"],
                  ['FnArrayOut R[1]', f"{runs['FnArrayOut']['result']['R[1]'][-1]:.9g}"], ['FnArrayOut R[2]', f"{runs['FnArrayOut']['result']['R[2]'][-1]:.9g}"],
                  ['FnArrayOut R[3]', f"{runs['FnArrayOut']['result']['R[3]'][-1]:.9g}"]])
 
@@ -107,7 +108,7 @@ def main():
         'explicit_run': {'method': 'dassl', 'note': 'tolerance, stop time and interval are read from the experiment annotation of each model; the method is passed to simulate'},
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin). Not run before the merge into main',
         'columns_of_result_csv_this_version': cols,
-        'observation_unconfirmed_cause': 'FnRecordCopy (function body: half := lay; half.d := lay.d / 2) returned the thickness of the input unchanged in this version (Gt = G, Ct = C); the constructor form (FnRecord) and a field-by-field copy returned the halved thickness. Cause not investigated; 1.27.2 not run',
+        'observation_unconfirmed_cause': 'FnRecordCopy (function body: half := lay; half.d := lay.d / 2) returned the thickness of the input unchanged in this version (Gt = G, Ct = C); the constructor form (FnRecordOut) and a field-by-field copy returned the halved thickness. Cause not investigated; 1.27.2 not run',
     }
     (OUT / 'provenance_s263.json').write_text(json.dumps(prov, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('written', OUT)
