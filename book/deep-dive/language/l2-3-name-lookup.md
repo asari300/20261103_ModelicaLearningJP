@@ -18,7 +18,7 @@
 
 見つかったところで止まります。外側のクラスが `encapsulated` なら、そこで止まります。組み込みの型と関数だけは、止められたあとも見つかります [1170]。
 
-`NameLab` は 1 つのパッケージで、`v` を 5 か所に宣言しました。`NameLab` 自身に 1、`Lib1` に 10、`Lib2` に 20、`Parent` に 3、モデルの中に 2 です。各モデルは `Real y = v;` を書くので、`y` の値が選ばれた宣言を表します。値は、`der(Iy) = y` の状態 `Iy` を 1 s 走らせた終わりの値で読みます（定数だけに束縛した変数は、結果の列に出ない版があるためです）。
+`NameLab` は 1 つのパッケージで、`v` を 5 か所に宣言しました。`NameLab` 自身に 1、`Lib1` に 10、`Lib2` に 20、`Parent` に 3、モデルの中に 2 です。各モデルは `Real y = v;` を書くので、`y` の値が選ばれた宣言を表します。値は `der(Iy) = y` の状態 `Iy` を 1 s 走らせた終わりの値で読みます（定数やパラメータに等しい変数は、1.27.2 の結果の列に出ないモデルがあったためです。このモデルでは `y` の列も出ました）。
 
 | モデル | 書いたもの | y | 選ばれた宣言 |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ import とローカルの宣言が同じ名前のとき（`ImportClash`: `import
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/names/NameLab.mo`](../../../src/Modelica/language-experiments/names/NameLab.mo) とその隣の `Broken*.mo`・`ImportClash.mo`、記録は [`data/language-names/`](../../../data/language-names/lookup.csv)（`lookup.csv`・`diag.json`・`provenance.json`）です。パッケージ 1 つを 1 ファイルに書き、`NameLab.Examples.FromLocal` のように点つきの名前で動かしました。omc は 1.28.0-dev.beta.2（手元）です。**CI の 1.27.2 では、main に入ったあとの run で確かめます。1.27.2 の診断の文面は【未確認】です。** CI はノート `src/marimo/dd_language_names.py` で、`y` の値（宣言ごとの整数）と式・変数の数を照合し、壊したモデルは「結果が出ない」だけを見ます。
+モデルは [`src/Modelica/language-experiments/names/NameLab.mo`](../../../src/Modelica/language-experiments/names/NameLab.mo) とその隣の `Broken*.mo`・`ImportClash.mo`、記録は [`data/language-names/`](../../../data/language-names/lookup.csv)（`lookup.csv`・`diag.json`・`provenance.json`）です。パッケージ 1 つを 1 ファイルに書き、`NameLab.Examples.FromLocal` のように点つきの名前で動かしました。omc は 1.28.0-dev.beta.2（手元）です。**CI の 1.27.2 でも、点つきの名前は動き、壊した 5 本は結果が出ず、診断の鍵の語も同じでした。`ImportClash` もローカルの 2 を読みました。** CI はノート `src/marimo/dd_language_names.py` で、`y` の値（宣言ごとの整数）と式・変数の数を照合し、壊したモデルは「結果が出ない」だけを見ます。
 
 ```bash
 python3 src/Modelica/language-experiments/names/refresh_names.py
@@ -86,7 +86,7 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の実行（同日）の結果。
 - [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点、5.4 と 5.5 を読んだ。取得は要約を通した読みで、全文の逐語ではない）。
 - [1171] [Modelica Language Specification 3.6 の第 13 章 Packages](https://specification.modelica.org/maint/3.6/packages.html)（確認日 2026-12-29。13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則を読んだ。取得は要約を通した読み）。
-- 【未確認】1.27.2 での実行結果と診断の文面。import とローカルの宣言の同名を仕様がどう扱うか。13.2 以外の章の節。
+- 【未確認】1.27.2 の診断の全文（鍵の語だけ手元の版と突き合わせた）。import とローカルの宣言の同名を仕様がどう扱うか。13.2 以外の章の節。
