@@ -35,5 +35,10 @@
 - ノートの STRICT（手元の omc）: 終了コード 0、照合 60 件・失敗 0、`LANG-DIAG|BrokenAssert|rows: 14, last time: 2600.0` が出る。`marimo check`: 終了コード 0。
 - ブラウザの確認: ノートの本体（`dd_language_diag.py`）は変えていない（`_dd_language.py` の `print` 1 行だけ）ので、行わなかった。
 - ページの字数: L1-5 3996、L2-8 3702（上限 4000）。
+- main の 5520a69（S260）を取り込む前後で、L1-5 の「`Error:` が出ると結果は出ません」「壊れ方は誤りの種類で出る段が違います」を、`final` の部品の `redeclare` が 1.27.2 で通ったという事実と突き合わせた。`diag` の 19 本は 1.27.2 でも誤りとして止まっており、2 文とも表のモデルの範囲の言い方なので直していない。
 - 1.27.2 の STRICT は手元で動かせない。次の main の CI の `openmodelica` ジョブで確かめる。
+- 全 core（`scripts/validate_all.py`。main の dbb50cd まで取り込み、5520a69 を取り込む前）: 3031 件、失敗 0、スキップ 0（1683 秒）。
+- `check_docs.py`: リンク切れ 0（相対リンク 2299 件）。`validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（707 ファイル）。`build_slides.py`: 36 章・489 スライド、差分なし。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 231 ページ、`tests/test_site_build.py` 18 件が通った（5520a69 の取り込み前）。
+- `marimo check` 終了コード 0。STRICT（手元の omc 1.28.0-dev.beta.2）終了コード 0、照合 60 件・失敗 0。
 - CI: 【親が記入】
