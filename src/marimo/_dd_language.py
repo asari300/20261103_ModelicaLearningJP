@@ -2122,3 +2122,93 @@ def data_live_version_dependent():
 
 def data_live_all():
     return data_live_formats() + data_live_tables()
+
+
+# --- ext（S285。language L3-3 外部関数） ---
+# モデルは src/Modelica/language-experiments/data/ext/（share は 'data/ext'）。動く 4 つ（ExtLoss・ExtLossH・ExtInterp・ExtObject）と壊した 3 つ（BrokenExtType・BrokenExtName・BrokenExtC）。
+# STRICT の必須（S285。事実の 29）: Include に C の本体を書いた 3 つ（ExtLoss・ExtInterp・ExtObject）の、状態 T の厳密解との最大誤差と、C の関数で書いた T と Modelica の関数で書いた Tmo の最大差だけ（全部の行）。
+#   式と変数の数・列・C のコンパイラの文面・止まった段・ExternalObject の呼ばれた回数・IncludeDirectory のヘッダから読む形（ExtLossH）は、最初の 1.27.2 の run までは LANG-DIAG に出すだけ。
+# omc の実行は全部で 7 回（必須 3、観察 4）。
+
+import ext as EX  # noqa: E402
+
+EXT_SHARE = EX.SHARE
+
+
+def _ext_run(model):
+    stop, n = {**EX.RUNS, **EX.BROKEN}[model]
+    run = O.run_language_model(EXT_SHARE, model, stop_time=stop, tolerance=EX.TOLERANCE, intervals=n, method=METHOD)
+    say(run)
+    return run
+
+
+def _ext_report(model, run):
+    """起きたことを LANG-DIAG に出す（版・C のコンパイラで変わる量。落とさない）。"""
+    c = run['check']
+    _data_say(model, f"equations: {c['equations']}, variables: {c['variables']}, has result: {run['result'] is not None}")
+    if run['result'] is not None:
+        res = run['result']
+        _data_say(model, f"rows: {len(res['time'])}, columns: {len(res)}")
+        if all(k in res for k in ('T', 'Tmo')):
+            err = EX.errors(model, res)
+            _data_say(model, 'max |T - exact|: %.6g, max |T - Tmo|: %.6g' % (err['T_exact'], err['T_twin']) + ''.join(f', max |{k.split("_")[0]} - {k.split("_")[0]}Mo|: {err[k]:.6g}' for k in ('Tout_twin', 'Q_twin') if k in err))
+        made, freed = EX.object_messages(run.get('sim_messages', ''))
+        if made or freed:
+            _data_say(model, f'ExternalObject: constructed with {made} points, destroyed after {freed} evaluations')
+            for line in run.get('sim_messages', '').splitlines():
+                if 'ext_tab_' in line:
+                    _data_say(model, line)
+    else:
+        f = EX.failure(run)
+        _data_say(model, f"stage: {f['stage']}, compiler: {EX.compiler_of(run) or 'unknown'}, line: {f['line']}")
+
+
+def _ext_strict(model):
+    """必須: T の厳密解との最大誤差と、T と Tmo の最大差（全部の行）。"""
+    out = []
+    run = _ext_run(model)
+    _ext_report(model, run)
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T', 'Tmo'], out):
+        return out
+    err = EX.errors(model, res)
+    out.append(at_most(f'{model} の T の厳密解との最大誤差（全部の行）', err['T_exact'], DATA_TOL_T))
+    out.append(at_most(f'{model} の T と、同じ計算を Modelica の関数で書いた Tmo の最大差（全部の行）', err['T_twin'], DATA_TOL_T))
+    return out
+
+
+def ext_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    for r in read_rows('data/ext', 'runs.csv'):
+        out.append(at_most(f"{r['model']} の T の厳密解との最大誤差（全部の行）", float(r['max_T_error_all_rows']), DATA_TOL_T))
+        out.append(at_most(f"{r['model']} の T と Tmo の最大差（全部の行）", float(r['max_T_minus_Tmo']), DATA_TOL_T))
+    for r in read_rows('data/ext', 'broken.csv'):
+        out.append(compare(f"{r['model']} は検査が通る（1 = 通る）", 1.0, 1.0 if r['check_completed'] == 'True' else 0.0, 0))
+        out.append(compare(f"{r['model']} は結果が出ない（0 = 出ない）", 0.0, 1.0 if r['has_result'] == 'True' else 0.0, 0))
+    return out
+
+
+def ext_live_required():
+    out = []
+    for model in EX.REQUIRED:
+        out += guarded(f'ext {model}', lambda m=model: _ext_strict(m))
+    return out
+
+
+def _ext_observe(model):
+    run = _ext_run(model)
+    _ext_report(model, run)
+    return Check(f'{model}（起きたことは LANG-DIAG。値は見ない）', 0.0, 0.0, 0.0, True)
+
+
+def ext_live_version_dependent():
+    """観察だけ（版・C のコンパイラで変わりうる形）: IncludeDirectory のヘッダから読む形と、壊した 3 つ。落とさない。"""
+    out = []
+    for model in ('ExtLossH', *EX.BROKEN):
+        out += _sm_soft(model, lambda m=model: _ext_observe(m))
+    return out
+
+
+def ext_live_all():
+    return ext_live_required()

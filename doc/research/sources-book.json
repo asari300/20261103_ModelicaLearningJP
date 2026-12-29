@@ -16585,6 +16585,30 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1300,
+      "title": "Modelica Language Specification 3.6 の第 12 章 Functions の 12.9 外部関数（掘り下げ language L3-3。12.9 の全体。12.9.5 の例と 12.9.6 のユーティリティ関数は一覧だけ）",
+      "url": "https://specification.modelica.org/maint/3.6/functions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で HTML を取得（HTTP 200、1003671 バイト）し、12.9 の導入、12.9.1.1 の単純な型、12.9.1.2 の配列、12.9.1.3 の record、12.9.2、12.9.3、12.9.4 の注釈の一覧と例、12.9.6.1 の一覧、12.9.7 の ExternalObject を読んだ（要約を経由していない）。12.9.5 の例は 12.9.5.1 の冒頭だけで、12.9.6.2 の文字列確保は読んでいない、FORTRAN 77 の対応は本文の対象にしていない【未確認】。（S285）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "12.9: C89 と FORTRAN 77。Include があるとプロトタイプは自動で作られない（const のポインタ）。既定の型の対応は Real→double・Integer と Boolean と列挙型→int・String→const char*、出力はポインタ。配列は先頭のアドレスと各次元の size_t で、行優先、入力は const。呼び出しの引数は成分の参照・定数・size だけ。外部関数は入力を書き換えない。注釈は Library・Include・IncludeDirectory・LibraryDirectory・SourceDirectory。ExternalObject は constructor と destructor の 2 つだけを持ち、constructor は最初の使用の前に 1 回、destructor は最後の使用の後に 1 回、C では void*。",
+      "same_document_as": [
+        604,
+        1200
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
     }
   ],
   "existing_numbers_rechecked": [

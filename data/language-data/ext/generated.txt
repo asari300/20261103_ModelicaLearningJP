@@ -1,0 +1,31 @@
+# What omc 1.28.0-dev.beta.2 wrote for the external functions of data/ext (S285, read by hand from the two exploratory runs that came before the 7 recorded ones).
+# Paths are replaced by <REPO>.  These are the generated C files of a work folder that was deleted; the text is kept only as a record of what the page says about them.
+
+[ExtLoss_functions.h: with an Include annotation the prototype is only a comment]
+* extern double ext_loss(double (*_G*), double (*_Ti*), double (*_To*));
+
+[ExtLoss_functions.c: the call]
+_q_ext = ext_loss(_G_ext, _Ti_ext, _To_ext);
+
+[ExtInterp_functions.h: the size argument is size_t]
+* extern double ext_interp(const double* (*_x*), const double* (*_y*), size_t, double (*_u*));
+
+[ExtObject_functions.h: an ExternalObject is void *]
+* extern double ext_tab_eval(void * (*_tab*), double (*_u*));
+* extern void * ext_tab_new(const double* (*_x*), const double* (*_y*), size_t);
+* extern void ext_tab_free(void * (*_tab*));
+
+[ExtLoss_includes.h: omc already includes ModelicaUtilities.h]
+#include "openmodelica.h"       // Defines OPENMODELICA_H_ for libraries to test if called from OpenModelica.
+#include "ModelicaUtilities.h"  // Make Modelica C util functions available for external includes.
+
+[the include path of the compiler call, from the first exploratory run: the directory next to the .mo file]
+-I<REPO>/src/Modelica/language-experiments/data/ext/Resources/Include
+
+[the first ExtObject, before each function got its own Include: the extern prototype that omc wrote for a function without Include came first and the static definition of the constructor Include followed]
+./ExtObject_includes.h:25:13: error: static declaration of 'ext_tab_free' follows non-static declaration
+./ExtObject_functions.h:54:13: note: previous declaration is here
+54 | extern void ext_tab_free(void * /*_tab*/);
+./ExtObject_includes.h:33:15: error: static declaration of 'ext_tab_eval' follows non-static declaration
+./ExtObject_functions.h:29:15: note: previous declaration is here
+29 | extern double ext_tab_eval(void * /*_tab*/, double /*_u*/);

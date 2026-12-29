@@ -90,6 +90,6 @@
 
 ## 出典
 
-- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の値は CI の `openmodelica` ジョブのログの写し（run 52487171643・52495073518・52511427736・52516679096・52532929014・52545461330。`data/language-ci-1272/`）。このページの実行（`compare_*.csv`）は手元だけで、1.27.2 では未実行（ノートの omc のセルに入れていない）。
+- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の値は CI の `openmodelica` ジョブのログの写し（run 52487171643・52495073518・52511427736・52516679096・52532929014・52545461330・52555870175。`data/language-ci-1272/`）。このページの実行（`compare_*.csv`）は手元だけで、1.27.2 では未実行（ノートの omc のセルに入れていない）。
 - [1217] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-30。`diffSimulationResults` と `deltaSimulationResults` の引数と既定値を読んだ。ほかの項はこのページでは読んでいない）。
 - 【未確認】`diffSimulationResults` が時刻の軸をどう合わせ、どの量で合否を決めるか（引数の説明までが事実）。`AnnotPlain` の最大差が 1.27.2 でちょうど 0 か。1.27.2 での `compare_*.csv` の値。

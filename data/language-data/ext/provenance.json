@@ -1,0 +1,12 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "date": "2026-12-30",
+  "method": "dassl",
+  "tolerance": 1e-10,
+  "share": "data/ext",
+  "omc_runs": 7,
+  "compilers_seen": [
+    "clang"
+  ],
+  "note": "Local record (omc 1.28.0-dev.beta.2). The CI omc 1.27.2 is checked in the first run after the merge; until then the pages say 1.27.2 was not run for these models."
+}

@@ -1,7 +1,7 @@
 """L2-11 の表との照合（S284）: 表の節点の時刻の行の扱い。omc を呼ばない、代役の結果だけ。
 
-1.27.2 の最初の run（52545461330）で、一定の補間の Tout・Q の表との最大差が 8 と 600（節点の跳びの大きさ）になって落ちた。原因の読み（未確認）は、
-節点の近くの行が、跳びの反対側の値を持ったこと（状態事象で事象の時刻を求める版では、行の時刻が節点から少しずれうる）。
+1.27.2 の最初の run（52545461330）で、一定の補間の Tout・Q の表との最大差が 8 と 600（節点の跳びの大きさ）になって落ちた。原因は次の run（52555870175）のログで読めた（S285）:
+1.27.2 は事象の行を節点の約 1e-10 s 後に 2 行（左・右の順）書く。なぜ状態事象として探すのかは未確認。
 照合は、跳びのある節点から NODE_TOL 秒以内の行で、表の左の値か右の値のどちらかと合えば良いとする。節点から離れた行は今までどおり 1e-9。
 """
 import csv
@@ -23,6 +23,7 @@ from test_language_data import fake_factory, ci_lines, ci_number, T7, T11  # noq
 
 DATA = ROOT / 'data/language-data'
 CI = ROOT / 'data/language-ci-1272/diag_run52545461330.csv'
+CI2 = ROOT / 'data/language-ci-1272/diag_run52555870175.csv'
 RUN = '52545461330'
 
 NODES = [3600.0 * r[0] for r in D.TABLE]            # 0, 1 h, ..., 5 h
@@ -60,6 +61,8 @@ def result_with(variant, mode='constant', skip=()):
                 add(t - EPS, ro, rq), add(t, ro, rq)
             elif variant == 'late_left':        # 節点の行は左、直後の行はまだ左の値
                 add(t, lo, lq), add(t + EPS, lo, lq)
+            elif variant == 'plus_pair':        # CI の 1.27.2（run 52555870175）: 節点の時刻そのものに左の値の行 1 つ、約 1e-10 s 後に左・右の順で 2 行
+                add(t, lo, lq), add(t + 1.091e-10, lo, lq), add(t + 1.091e-10, ro, rq)
             elif variant == 'both':             # 直前が右の値、直後が左の値（逆の並び）
                 add(t - EPS, ro, rq), add(t + EPS, lo, lq)
             else:
@@ -75,7 +78,7 @@ def errors(res, key='constant'):
 
 class NodeRows(unittest.TestCase):
     def test_every_order_of_the_rows_at_a_node_passes(self):
-        for variant in ('pair', 'one_left', 'one_right', 'early_right', 'late_left', 'both'):
+        for variant in ('pair', 'one_left', 'one_right', 'early_right', 'late_left', 'both', 'plus_pair'):
             e = errors(result_with(variant))
             self.assertLessEqual(max(e), 1e-9, (variant, e))
 
@@ -179,7 +182,7 @@ class NotebookChecks(unittest.TestCase):
         return fake
 
     def test_the_required_checks_pass_for_every_order_of_the_node_rows(self):
-        for variant in ('pair', 'one_left', 'early_right', 'late_left', 'both'):
+        for variant in ('pair', 'one_left', 'early_right', 'late_left', 'both', 'plus_pair'):
             with mock.patch.object(dd, '_data_run', self.wrapped(variant)):
                 bad = dd.failures(dd.data_live_tables())
             self.assertEqual(bad, [], variant)
@@ -289,13 +292,13 @@ class RunFacts(unittest.TestCase):
         self.assertIn('既定の外挿で 28800 s まで動かすと 5 回、周期は 7 回', T11)
 
     def test_l211_the_failed_check_and_the_rule_are_the_record(self):
-        for needle in ('8 と 600', 'run 52545461330', '【未確認】です', '1e-3 s 以内', '左の値と右の値のどちらとも'):
+        for needle in ('8 と 600', 'run 52545461330', '52555870175', '【未確認】です', '1e-3 s 以内', '左の値と右の値のどちらとも'):
             self.assertIn(needle, T11)
         nodes = {(r['key'], r['column']): r for r in csv_rows(DATA / 'node_rows.csv')}
         self.assertEqual([(nodes[('constant', c)]['jumping_nodes'], nodes[('constant', c)]['rows_within_node_tol'], nodes[('constant', c)]['rows_at_the_node_time']) for c in ('Tout', 'Q')],
                          [('4', '8', '8'), ('3', '6', '6')])
         self.assertEqual([nodes[('constant', c)]['max_offset_s_of_the_others'] for c in ('Tout', 'Q')], ['0', '0'])
-        self.assertIn('`Tout` の節点 4 つの 8 行と `Q` の節点 3 つの 6 行（186 行のうち）', T11)
+        self.assertIn('1.27.2 で `Tout` 11 行・`Q` 8 行、手元で 8 行・6 行（186 行のうち）', T11)
         tables = {r['key']: r for r in csv_rows(DATA / 'tables.csv')}
         self.assertEqual(tables['constant']['rows'], '186')
         # 跳びの大きさ: Tout の最大の跳び 8、Q の最大の跳び 600
@@ -304,6 +307,50 @@ class RunFacts(unittest.TestCase):
         # 線形・ファイル・外挿の読み方には、跳びのある節点が無い（弱めていない）
         for key in ('linear', 'file_txt', 'last2'):
             self.assertEqual([nodes[(key, c)]['jumping_nodes'] for c in ('Tout', 'Q')], ['0', '0'])
+
+    def test_s285_the_cause_is_the_lines_of_run_52555870175(self):
+        runs = {r['run']: r for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
+        for run, sha, concl in (('52548849513', '4b58cc9', 'failure'), ('52555870175', '04fa9fb', 'success')):
+            self.assertEqual((runs[run]['conclusion'], runs[run]['branch'], runs[run]['sha'], runs[run]['jobs']), (concl, 'main', sha, '15'), run)
+        self.assertEqual(runs['52555870175']['jobs_not_success'], '')
+        rows = csv_rows(CI2)
+        node = [r for r in rows if r['model'] == 'TableRoom(constant)' and r['text'].startswith('node ')]
+        self.assertEqual(len(node), 6)
+        self.assertEqual(len(rows), 10)
+        offsets = []
+        for r in node:
+            t = r['text']
+            exact = int(re.search(r'exact (\d+)', t).group(1))
+            pts = re.findall(r'\+([0-9.e+-]+) s: Tout=(\S+) Q=(\S+)', t)
+            self.assertEqual(sum(1 for p in pts if float(p[0]) == 0.0), exact, t)
+            late = [p for p in pts if float(p[0]) > 0.0]
+            node_time = float(t.split()[1])
+            if node_time in (3600.0, 7200.0, 10800.0, 14400.0):
+                self.assertEqual((exact, len(late)), (1, 2), t)
+                # 事象の行は 2 行で同じ時刻（左の値、右の値の順）。左の値は節点の時刻そのものの行の値と同じ
+                self.assertEqual(late[0][0], late[1][0], t)
+                self.assertEqual(late[0][1:], pts[0][1:], t)
+                self.assertNotEqual(late[1][1:], late[0][1:], t)
+                offsets.append(float(late[0][0]))
+            elif node_time == 18000.0:
+                self.assertEqual((exact, len(late)), (2, 0), t)
+        self.assertEqual((min(offsets), max(offsets)), (8.185e-11, 1.892e-10))
+        for needle in ('約 1e-10 s 後（+8.2e-11〜+1.9e-10 s）に 2 行、左の値・右の値の順で書きます', '次の run（52555870175）', 'なぜ 1.27.2 が節点を状態事象として探すのかは【未確認】です'):
+            self.assertIn(needle, T11, needle)
+        self.assertIn('run 52555870175', T7)
+        self.assertIn('1e-10 s 後に 2 行', T7)
+        judged = {r['model']: r['text'] for r in rows if r['text'].startswith('rows judged')}
+        self.assertEqual(judged['TableRoom(constant)'], 'rows judged by the node rule: Tout 11 rows near 4 jumping nodes, Q 8 rows near 3 jumping nodes')
+        for k in ('TableRoom(linear)', 'TableRoom(file_txt)', 'TableRoom(last2)'):
+            self.assertIn('Tout 0 rows near 0 jumping nodes, Q 0 rows near 0 jumping nodes', judged[k])
+
+    def test_s285_the_stand_in_of_that_order_reproduces_the_old_failure(self):
+        # この並び（節点の時刻に左の値の行、約 1e-10 s 後に左・右）を、節点の許容なしで比べると、8 と 600 になる。許容つきの照合は通る
+        res = result_with('plus_pair')
+        self.assertEqual(D.y_error_strict([(r[0], r[1]) for r in D.TABLE], res, 'Tout', mode='constant', extrapolation='last2'), 8.0)
+        self.assertEqual(D.y_error_strict([(r[0], r[2]) for r in D.TABLE], res, 'Q', mode='constant', extrapolation='last2'), 600.0)
+        self.assertLessEqual(max(errors(res)), 1e-9)
+        self.assertLess(1.892e-10, D.NODE_TOL)
 
     def test_the_node_lines_are_in_the_record_of_the_data_notebook_text(self):
         text = (ROOT / 'src/marimo/_dd_language.py').read_text(encoding='utf-8')
