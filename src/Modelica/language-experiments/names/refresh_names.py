@@ -96,7 +96,7 @@ def main():
                 f'{N.room_exact(t, 10):.9g}', f'{N.room_exact(t, 20):.9g}', f'{N.room_exact(t, 10, N.G, N.K_INSULATED):.9g}'] for i, t in enumerate(nested['time'])])
 
     # ---- 壊したモデルと、通ったモデルの診断 ----
-    for model in N.BROKEN:
+    for model in N.BROKEN_ANY:
         diag[model] = diag_entry(run(model))
     for model, (col, want) in N.ACCEPTED.items():
         r = run(model)

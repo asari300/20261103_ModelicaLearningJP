@@ -659,7 +659,7 @@ def names_record_checks():
                 compare(f"{r['model']} の式の数", float(r['predicted_equations']), float(r['equations']), 0),
                 compare(f"{r['model']} の変数の数", float(r['predicted_variables']), float(r['variables']), 0)]
     diag = read_json(NAMES, 'diag.json')
-    for model, key in NM.BROKEN.items():
+    for model, key in NM.BROKEN_ANY.items():      # 記録は手元の 1.28.0-dev.beta.2。final の redeclare も、その版では止まった
         d = diag[model]
         out.append(Check(f'{model} は結果を出さず、診断に「{key}」を含む', 1.0, 1.0 if (not d['produced_result'] and not d['ok'] and key in d['diag']) else 0.0, 0.0,
                          not d['produced_result'] and not d['ok'] and key in d['diag']))
@@ -747,7 +747,22 @@ def names_live_version_dependent():
         last = last_values(run, [col], out, optional=True)
         return out + [compare(f'{model} の {col}（この版で結果が出たとき）', want, last[col], TOL_NAMES) for _ in [0] if col in last]
 
-    return _names_each(NM.LOOKUP_VERSION_DEPENDENT, lookup) + _names_each(NM.INNER_VERSION_DEPENDENT, room) + _names_each(NM.ACCEPTED, accepted)
+    def final_redeclare(model):
+        # 1.28.0-dev は止める。1.27.2 は止めず、結果が出た。置換が効いたのか、置換が無視されたのかは分からないので、値は記録するだけで落とさない（S264）
+        col, tout, g, k = NM.BROKEN_VERSION_DEPENDENT[model][1]
+        run = run_language_model(NAMES, model)
+        if run['result'] is None:
+            return [none(model)]
+        out = []
+        last = last_values(run, [col], out, optional=True)
+        if col in last:
+            effect, plain = NM.room_exact(NM.T_END, tout, g, k), NM.room_exact(NM.T_END, tout, g, 1.0)
+            out.append(Check(f'{model} は結果が出た（この版は final の redeclare を止めない）。{col} の最後の値。redeclare が効けば {effect:.8g}、効かなければ {plain:.8g}（記録だけで落とさない）',
+                             effect, last[col], tolerance_of(NAMES, model), True))
+        return out
+
+    return (_names_each(NM.LOOKUP_VERSION_DEPENDENT, lookup) + _names_each(NM.INNER_VERSION_DEPENDENT, room) + _names_each(NM.ACCEPTED, accepted)
+            + _names_each(NM.BROKEN_VERSION_DEPENDENT, final_redeclare))
 
 
 def names_all():

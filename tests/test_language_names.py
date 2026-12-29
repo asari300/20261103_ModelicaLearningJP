@@ -74,7 +74,7 @@ class Models(unittest.TestCase):
             self.assertNotIn('/home/', text)
 
     def test_every_class_that_is_run_has_an_experiment_annotation(self):
-        runs = [*NM.LOOKUP, *NM.LOOKUP_VERSION_DEPENDENT, *NM.INNER, *NM.INNER_VERSION_DEPENDENT, *NM.BROKEN, *NM.ACCEPTED]
+        runs = [*NM.LOOKUP, *NM.LOOKUP_VERSION_DEPENDENT, *NM.INNER, *NM.INNER_VERSION_DEPENDENT, *NM.BROKEN_ANY, *NM.ACCEPTED]
         for model in runs:
             e = dd.experiment_of('names', model)
             self.assertEqual(e['tolerance'], 1e-10, model)
@@ -364,12 +364,19 @@ class L24InnerOuter(unittest.TestCase):
         for text in ('Redeclaration of final component wall is not allowed.', 'No viable alternative near token: redeclare', 'Variable wall.Q not found in scope Room.', 'Variable room.wall.k not found in scope Use.'):
             self.assertIn(f'`{text}`', T24)
 
-    def test_the_page_says_that_the_1272_diagnostics_and_results_are_not_confirmed(self):
+    def test_the_pages_say_what_the_1272_run_showed_and_what_is_still_not_confirmed(self):
+        # CI の omc 1.27.2 の実行（2026-12-29）で分かったこと。教材に run の番号は書かない（S253）
         for text in (T23, T24):
-            self.assertIn('1.27.2', text)
-            self.assertIn('【未確認】', text)
-            self.assertIn('main に入ったあとの run', text)
-            self.assertNotRegex(text, r'run \d{6,}')                                # 教材に CI の run の番号を書かない（S253）
+            self.assertIn('CI の 1.27.2 でも', text)
+            self.assertIn('鍵の語も同じでした', text)
+            self.assertIn('【未確認】', text)                                       # 診断の全文は鍵の語だけ突き合わせた
+            self.assertNotIn('main に入ったあとの run', text)                        # 未実行のときの言い方は、もう使わない
+            self.assertNotRegex(text, r'run \d{6,}')
+        self.assertIn('`ImportClash` もローカルの 2 を読みました', T23)
+        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました', T24)
+        self.assertIn('仕様は禁じる [1172] ので見逃しです', T24)
+        self.assertIn('| BrokenFinalRedeclare | `final replaceable` の壁を `redeclare` する | `Redeclaration of final component wall is not allowed.` |', T24)      # 表の見出しは 1.28.0-dev.beta.2 と版を明記している
+        self.assertIn('診断・結果（1.28.0-dev.beta.2）', T24)
 
 
 class Pages(unittest.TestCase):
@@ -493,7 +500,7 @@ class Exercises(unittest.TestCase):
 
 # ---- STRICT の照合を、omc を使わずに動かす ----
 
-def fake_runs(perturb=0.0, accept=(), versions=None, drop=()):
+def fake_runs(perturb=0.0, accept=(), versions=None, drop=(), final=None):
     """omc の代役: 厳密解から作った結果。壊したモデルは結果なし。accept に入れた壊したモデルは、結果が出たことにする。versions に入れた名前は結果なし（版で結果が出ない形）。"""
     versions = versions or ()
 
@@ -514,6 +521,13 @@ def fake_runs(perturb=0.0, accept=(), versions=None, drop=()):
             cols, counts = {**NM.INNER, **NM.INNER_VERSION_DEPENDENT}[model]
             tab = table(cols, 10000.0)
             return {**base, 'check': {'equations': counts[0], 'variables': counts[1], **self_check}, 'ok': True, 'result': {k: v for k, v in tab.items() if k not in drop}}
+        if model in NM.BROKEN_VERSION_DEPENDENT:
+            # final を止めない版: 結果が出る。final='redeclared' は置換が効いた値、'plain' は効かない値、'garbage' はどちらでもない値。None は結果なし
+            col, tout, g, k = NM.BROKEN_VERSION_DEPENDENT[model][1]
+            if final is None:
+                return {**base, 'check': {'equations': None, 'variables': None, 'completed': False}, 'ok': False, 'result': None}
+            kind = {'redeclared': (g, k), 'plain': (g, 1.0), 'garbage': (g, 3.0)}[final]
+            return {**base, 'check': {'equations': 4, 'variables': 4, **self_check}, 'ok': True, 'result': table([(col, tout, *kind)], 10000.0)}
         if model in NM.ACCEPTED:
             return {**base, 'check': {'equations': 5, 'variables': 5, **self_check}, 'ok': True, 'result': {'time': [0.0, 1.0], NM.ACCEPTED[model][0]: [NM.ACCEPTED[model][1]] * 2}}
         if model in accept:
@@ -534,7 +548,7 @@ class StrictChecks(unittest.TestCase):
         self.assertEqual(dd.require(checks, strict=True), (len(checks), 0))
         n = len(NM.LOOKUP) * 2 + sum(len(e) for e, c in NM.LOOKUP.values()) + len(NM.INNER) * 2 + sum(len(c) for c, n in NM.INNER.values()) + len(NM.BROKEN)
         self.assertEqual(len(checks), n)
-        self.assertEqual((len(NM.LOOKUP), len(NM.INNER), len(NM.BROKEN)), (12, 5, 11))
+        self.assertEqual((len(NM.LOOKUP), len(NM.INNER), len(NM.BROKEN), len(NM.BROKEN_VERSION_DEPENDENT)), (12, 5, 10, 1))
 
     def test_one_shifted_value_fails_and_says_what_the_quantity_the_record_and_the_tolerance_are(self):
         checks = self.run_all(dd.names_live_all, perturb=1e-6)
@@ -566,13 +580,32 @@ class StrictChecks(unittest.TestCase):
     def test_the_version_dependent_forms_are_not_required_but_a_wrong_value_fails(self):
         checks = self.run_all(dd.names_live_version_dependent)
         self.assertEqual(dd.failures(checks), [])
-        names = {*NM.LOOKUP_VERSION_DEPENDENT, *NM.INNER_VERSION_DEPENDENT, *NM.ACCEPTED}
+        names = {*NM.LOOKUP_VERSION_DEPENDENT, *NM.INNER_VERSION_DEPENDENT, *NM.ACCEPTED, *NM.BROKEN_VERSION_DEPENDENT}
         none = self.run_all(dd.names_live_version_dependent, versions=tuple(names))           # 版で結果が出ない: 落とさない
         self.assertEqual(dd.failures(none), [])
         self.assertEqual(len(none), len(names))
         self.assertTrue(all('結果が出なかった' in c.name for c in none))
         shifted = self.run_all(dd.names_live_version_dependent, perturb=1e-6)                    # 結果が出て、値が違えば落ちる
         self.assertTrue(dd.failures(shifted))
+
+    def test_a_final_redeclare_that_one_version_lets_through_is_not_required_to_fail(self):
+        # CI の 1.27.2 は final replaceable の redeclare を止めず、検査の出力に診断が無く結果が出た（実行の警告はログに出ず不明）。仕様は禁じるが、止めるかは版で違う。必須にしない
+        model = 'BrokenFinalRedeclare.Use'
+        self.assertNotIn(model, NM.BROKEN)
+        self.assertEqual(NM.BROKEN_VERSION_DEPENDENT[model][0], 'Redeclaration of final component')
+        self.assertEqual(NM.BROKEN_ANY[model], 'Redeclaration of final component')
+        self.assertEqual(len(NM.BROKEN_ANY), len(NM.BROKEN) + 1)
+        self.assertEqual(dd.failures(self.run_all(dd.names_live_all, accept=(model,))), [])           # 結果が出ても STRICT は落ちない
+        self.assertEqual(dd.failures(self.run_all(dd.names_live_all)), [])                             # 結果が出なくても落ちない
+        for final in (None, 'redeclared', 'plain', 'garbage'):                                         # 結果なし・置換が効いた・効かない・どちらでもない: どれも落とさない
+            checks = self.run_all(dd.names_live_version_dependent, final=final)
+            self.assertEqual(dd.failures(checks), [], final)
+            mine = [c for c in checks if c.name.startswith(model)]
+            self.assertEqual(len(mine), 1, final)
+        got = [c for c in self.run_all(dd.names_live_version_dependent, final='redeclared') if c.name.startswith(model)][0]
+        self.assertAlmostEqual(got.now, NM.room_exact(NM.T_END, 10.0, NM.G, NM.K_INSULATED), delta=1e-7)       # 見えた値は記録に残る（落とさないが、次の run で読める）
+        self.assertIn('redeclare が効けば', got.name)
+        self.assertEqual(len(self.run_all(dd.names_live_all)) + len(self.run_all(dd.names_live_version_dependent, final=None)), 76)
 
     def test_a_missing_column_is_a_failed_check_with_the_columns_that_exist_and_not_an_exception(self):
         # CI の 1.27.2 は、定数だけに束縛した変数の列が csv に出ないことがあった（S258）。値は状態 I<変数> で読む。状態の列が無いときも KeyError にしない
@@ -626,7 +659,8 @@ class NotebookSection(unittest.TestCase):
         self.assertLess(self.text.index('mo.stop(not (run_omc.value or dd.STRICT))'), self.text.index('dd.names_live_all()'))
 
     def test_the_counts_in_the_prose_of_the_notebook_are_the_counts_of_the_tables(self):
-        self.assertIn(f'名前の探索の {len(NM.LOOKUP)} 個、部屋の {len(NM.INNER)} 個、壊したモデル {len(NM.BROKEN)} 個', self.text)
+        self.assertIn(f'名前の探索の {len(NM.LOOKUP)} 個、部屋の {len(NM.INNER)} 個、壊したモデル {len(NM.BROKEN_ANY)} 個', self.text)
+        self.assertIn(f'結果が出ないことを要求するのは {len(NM.BROKEN)} 個', self.text)
 
     def test_the_lookup_rows_are_the_record_and_the_chart_is_the_exact_solution(self):
         rows_ = dd.names_lookup_rows()

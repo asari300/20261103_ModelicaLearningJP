@@ -442,5 +442,6 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S257 | 完了（`feature/s257-language-names-first`。マージは親） | 言語の資料の `names` の L2-3「名前の解決と import」と L2-4「inner・outer と置換の落とし穴」（書いたページ 7、計画 28）。モデル 15 本・記録 `data/language-names/`・演習 6 問・ノート `dd_language_names.py`（marimo のノートは 81 本）。点つきのクラス名を動かすため `omc_run.py` を 2 行、選ばれた値は状態の積分で読む。CI の 1.27.2 では未実行。 |
 | 2026-12-29 | S259 | 完了（`feature/s259-language-arrays-audit`。マージは親） | 言語の資料の最初の 3 ページの独立監査（指摘 7 件）と、CI の omc 1.27.2（run 52441958705）の事実の反映。診断の写し・台帳・ページ・STRICT の列を直した。 |
 | 2026-12-29 | S261 | 完了（`feature/s261-language-diag-1272-columns`。マージは親） | S256 を入れた CI の omc 1.27.2 で `openmodelica` が落ちた件（結果の csv に `TA`・`TB`・壁の両面の温度の列が無い）の修正。必須は状態・計算を通った変数だけにし、ほかは在れば見る。CI の確認は親。 |
+| 2026-12-29 | S264 | 完了（`feature/s264-language-names-1272-final`。マージは親） | S257 を入れた CI の omc 1.27.2 で落ちた 1 件（`BrokenFinalRedeclare`。1.27.2 は止めず、結果が出た）の修正。版で変わる形に移し、L2-3・L2-4 に 1.27.2 の結果を書いた。 |
 | 2026-12-29 | S260 | 完了（`feature/s260-language-events-first`。マージは親） | 言語の資料の L1-3「離散事象の書き方」と L2-7「不連続の滑らかな置き換え」（書いたページ 7、計画 28）。モデル 18 本・記録 `data/language-events/`・演習 6 問・ノート `dd_language_events.py`（ノート 80→81）。必須は状態と厳密な折れ線の解だけで、離散変数は在れば見る。CI の 1.27.2 では未実行。 |
 | 2026-12-29 | S262 | 完了（`feature/s262-language-diag-audit`。マージは親） | 言語の資料の `diag` の L1-5・L2-8 の独立監査（指摘 9 件）と、CI の omc 1.27.2（run 52452157985）の診断の文面の写し・版の表への反映。 |

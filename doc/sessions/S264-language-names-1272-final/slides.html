@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S264 names の 1.27.2 の結果を取り込む — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S264 names の 1.27.2">
+
+<section class="slide" id="S01">
+  <span class="tag">S264 · 2026-12-29 · 言語の資料</span>
+  <h1>names の 1.27.2 の結果を取り込む</h1>
+  <p class="lead">CI の omc 1.27.2 は、76 件のうち 75 件が合い、<code>final</code> の部品への <code>redeclare</code> だけを止めなかった</p>
+  <div class="big">合わなかったのは <b>1</b> 件（<code>BrokenFinalRedeclare</code>）</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">原因</span>
+  <h1>何が起きたか</h1>
+  <ul>
+    <li>手元の 1.28.0-dev.beta.2 は <code>Redeclaration of final component wall is not allowed.</code> で止める</li>
+    <li>1.27.2 は止めず、検査の出力に診断が無いまま結果が出た（実行の警告はログに出ないので不明）。仕様は禁じる（7.3）ので、1.27.2 は誤りを見逃す</li>
+    <li>残りの壊したモデル 10 本は、1.27.2 でも結果が出ず、診断の鍵の語も同じだった</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>直したこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>STRICT</td><td><code>BrokenFinalRedeclare</code> を「結果が出ない」の必須から外す</td><td>仕様が禁じても、版が止めるとは限らない</td></tr>
+    <tr><td>版で変わる形</td><td>結果が出たら最後の温度を記録だけして、落とさない</td><td>置換が効いたのか、無視されたのかは未確認</td></tr>
+    <tr><td>ページ</td><td>L2-3・L2-4 の「1.27.2 は未確認」を、分かったことに置き換えた</td><td>run の番号は書かない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="壊した 11 本のうち 10 本は 1.27.2 でも結果が出ず、final の redeclare だけは通って結果が出た">
+    <rect class="svg-box" x="20" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="140" y="102" text-anchor="middle">10 本: 結果が出ない</text>
+    <line class="svg-line" x1="260" y1="95" x2="300" y2="95"/>
+    <rect class="svg-box-accent" x="300" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="420" y="102" text-anchor="middle">final の redeclare: 通った</text>
+    <line class="svg-line" x1="540" y1="95" x2="580" y2="95"/>
+    <rect class="svg-box" x="580" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="680" y="102" text-anchor="middle">版で変わる形に移す</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_names tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">58</span><span class="l">names の試験（直す前に 9 件が落ちた）</span></div>
+    <div class="kpi"><span class="n">76</span><span class="l">omc のセルの照合（STRICT 67 + 版で変わる形 9）</span></div>
+    <div class="kpi"><span class="n">10</span><span class="l">結果が出ないことを要求する壊したモデル</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>次の CI の run で、1.27.2 の <code>room.T</code> の最後の値（置換が効いたか）をログから読む（親）</li>
+    <li>names の残りは L2-6（媒体と <code>replaceable package</code>）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
