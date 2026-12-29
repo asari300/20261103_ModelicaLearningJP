@@ -38,7 +38,7 @@
 - ページの字数: L1-4 3413、L2-5 3319（上限 4000）。
 - `validate_repository.py`: 0 件。`build_figures.py --check`: 差分 0・誤り 0（707 ファイル）。`check_docs.py`（`.claude/skills/session-docs/`）: 切れ 0 件（相対リンク 2327 件）。
 - サイト（`npm ci` と build）: 238 ページ、`tests/test_site_build.py` 18 件を含め OK。
-- 全 core（`scripts/validate_all.py`）: CORE_PLACEHOLDER
+- 全 core（`scripts/validate_all.py`。main の 6a74f819（S265）まで取り込んだ状態）: 3218 件、失敗 0、スキップ 0（1556 秒）。そのあと d731e013（S269）を取り込み、関連の試験だけを回し直した。
 - 1.27.2 では未実行。main に入ったあとの run で確かめる。
 - CI: S266 自身の CI の run ID は、マージ後に【親が記入】
 
