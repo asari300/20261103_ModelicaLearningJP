@@ -176,3 +176,4 @@
 | [S271-language-functions-audit](2026-12-29-S271-language-functions-audit.md) | S271 の functions の独立監査の報告・解説書・L2-2 に足した文 | 短い主題のあとの読点を 3 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S270-language-diag-second](2026-12-29-S270-language-diag-second.md) | S270 の L2-9・L3-2 の地の文 | 短い主題のあとの読点を 16 か所外し、そのほかは直さなかった（候補 L2-9 7 → 3、L3-2 14 → 7）。「版」を「バージョン」に替える提案は採っていない |
 | [S272-language-state-machines](2026-12-29-S272-language-state-machines.md) | S272 の L3-1 の地の文 | 短い主題・主語のあとの読点を 7 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
+| [S275-language-linearize](2026-12-29-S275-language-linearize.md) | S275 の L1-6・L2-10 の地の文 | 短い主題のあとの読点を 14 か所外し、そのほかは直さなかった。「ここで分かること:」のコロンと「です」の連続は残した |
