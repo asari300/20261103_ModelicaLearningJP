@@ -447,3 +447,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S262 | 完了（`feature/s262-language-diag-audit`。マージは親） | 言語の資料の `diag` の L1-5・L2-8 の独立監査（指摘 9 件）と、CI の omc 1.27.2（run 52452157985）の診断の文面の写し・版の表への反映。 |
 | 2026-12-29 | S267 | 完了（`feature/s267-language-names-audit`。マージは親） | 言語の資料の `names` の L2-3・L2-4 の独立監査（指摘 5 件）と、CI の omc 1.27.2（run 52470382787）の写し 36 モデル・版で変わる形の列の必須化。 |
 | 2026-12-29 | S263 | 完了（`feature/s263-language-functions`。マージは親） | 言語の資料の L2-2「関数の規則」（書いたページ 10、計画 28）。壁のコンダクタンス・飽和水蒸気圧・折れ線の補間を、関数の入出力・配列・record・既定値と名前つきの呼び出し・ベクトル化で確かめ、`T = f(time)` で omc が関数を微分する形（Modelica の関数は注釈なしで通り、`external` は `derivative` が要った）を表にした。モデル 25 本・記録 `data/language-arrays/l22_*`・演習 3 問（arrays の 12 問）・ノート `dd_language_arrays.py` に節を追加（ノートは 82 のまま）。必須は 4 モデルの状態の応答と型の不一致の失敗だけ。CI の 1.27.2 では未実行。 |
+| 2026-12-29 | S265 | 完了（`feature/s265-language-events-audit`。マージは親） | 言語の資料の `events` の L1-3・L2-7 の独立監査（指摘 11 件）と、CI の omc 1.27.2（run 52464546783）の事実の写し・ページへの反映・離散の変数の列を必須に戻す。 |

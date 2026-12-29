@@ -945,7 +945,7 @@ def events_live_thermo():
     out += [compare('ThermoWhen の式の数', 3.0, float(when['check']['equations'] if when['check']['equations'] is not None else -1), 0),
             compare('ThermoWhen の変数の数', 3.0, float(when['check']['variables'] if when['check']['variables'] is not None else -1), 0)]
     rw = _thermo_checks(when, out)
-    heater = last_values(when, ['heater'], out, optional=True)       # Boolean。1.27.2 の csv に出るか分からない
+    heater = last_values(when, ['heater'], out)       # Boolean。1.27.2 の csv に在り、値も合った（CI の run 52464546783。S265）ので必須
     if 'heater' in heater:
         out.append(compare('ThermoWhen の最後の heater（切）', 0.0, heater['heater'], 0))
     rif = _thermo_checks(_ev_run('ThermoIfPre'), out)
@@ -960,7 +960,7 @@ def events_live_counters():
     out = []
     run = _ev_run('ThermoCount')
     _thermo_checks(run, out)
-    got = last_values(run, ['nOn', 'nSwitch'], out, optional=True)
+    got = last_values(run, ['nOn', 'nSwitch'], out)       # Integer のカウンター。1.27.2 の csv に在り、値も合った（S265）ので必須
     out += [compare(f'ThermoCount の {k}', want, got[k], 0) for k, want in (('nOn', 3.0), ('nSwitch', 7.0)) if k in got]
     run = _ev_run('ThermoReinit')
     res = result_of(run, out)
@@ -968,7 +968,7 @@ def events_live_counters():
         n, e_end = EV.energy_meter()
         out.append(compare('ThermoReinit の E（最後）', e_end, res['E'][-1], EV_TOL_ENERGY))
         out.append(at_most('ThermoReinit の E は上限を超えない（全部の行）', max(res['E']) - EV.E_LIMIT, EV_TOL_ENERGY))
-        got = last_values(run, ['nReset'], out, optional=True)
+        got = last_values(run, ['nReset'], out)
         if 'nReset' in got:
             out.append(compare('ThermoReinit の nReset', float(n), got['nReset'], 0))
     return out
@@ -1017,7 +1017,7 @@ def events_live_broken():
 
 
 def events_live_all():
-    """STRICT の照合: 必須で読む列は状態（T・onTime・E）だけ。入切の変数・カウンター・事象の数は、列が在れば値を見る・統計は LANG-DIAG に出すだけ。"""
+    """STRICT の照合: 必須で読む列は状態（T・onTime・E）と、離散の変数（heater・nOn・nSwitch・nReset。1.27.2 の csv に在り値も合った、S265）。事象の数・刻み・棄却は LANG-DIAG に出すだけ。"""
     return (guarded('events の入切', events_live_thermo) + guarded('events のカウンターと reinit', events_live_counters)
             + guarded('events の滑らかな置き換え', events_live_smooth) + guarded('events の壊した例', events_live_broken))
 
@@ -1030,12 +1030,14 @@ def events_live_version_dependent():
     if res is None:
         out.append(Check('ThermoNoInit は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
     elif need_columns(run, ['T'], out):
+        print(f"LANG-DIAG|ThermoNoInit|rows: {len(res['time'])}, last time: {res['time'][-1]}, T max: {max(res['T'])}")       # 常に通る Check の値は CI のログに出ない（S264）。1.27.2 の値をここで読む
         out.append(Check(f'ThermoNoInit の最高温度は {max(res["T"]):.3g}（0 なら、入らないまま。値は見ない）', 0.0, max(res['T']), 0.0, True))
     run = _ev_run('BrokenLoop')
     res = run['result']
     if res is None:
         out.append(Check('BrokenLoop は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
     elif need_columns(run, ['time'], out):
+        print(f"LANG-DIAG|BrokenLoop|rows: {len(res['time'])}, last time: {res['time'][-1]}, last T: {res['T'][-1] if 'T' in res else None}")       # 1.27.2 の最後の行（S265）
         out.append(Check(f'BrokenLoop は途中で止まる（最後の時刻 {res["time"][-1]:.4g}。StopTime より前なら ok。結果が出たときだけ）', EV.STOP, res['time'][-1], 0.0, res['time'][-1] < EV.STOP))
     return out
 
