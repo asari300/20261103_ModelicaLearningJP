@@ -9,9 +9,11 @@ The room: C dT/dt = Qmax u - G T (T is the room temperature minus the outside te
 - `LinRad`: the radiation room of language diag L2-9 with a heater input; its A depends on the temperature at which omc linearizes.
 omc linearizes numerically by default (finite differences, an element is off by up to ~1e-5 of its size), and exactly with --generateSymbolicLinearization.
 """
+import bisect
 import cmath
 import math
 import re
+from collections import namedtuple
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -309,3 +311,124 @@ def parse_linearized(text):
 def column_error(result, column, expected):
     """Largest |result[column] - expected(t)| over every row of an omc result."""
     return max(abs(v - expected(t)) for t, v in zip(result['time'], result[column]))
+
+
+# --- comparing two results (L2-12, S283) ------------------------------------------------------------------------------------
+# A result is {'time': [...], column: [...]} (omc_run.read_csv_result, data_io.read_mat_result).  Its time axis can differ from another run's (another number of intervals, event rows
+# added, the end time written twice).  `compare_results` reads one result as a piecewise linear curve and measures the largest difference over EVERY row of both results.
+# A time that appears in more than one row (an event writes it before and after) is a jump: the first row of the group is the value from the left, the last row the value from the right.
+
+Diff = namedtuple('Diff', 'max time ref new')                       # the largest difference of one column, the time of the row, the two values there
+Comparison = namedtuple('Comparison', 'diff rows_ref rows_new compared outside')       # diff: {column: Diff}; compared: points measured; outside: points the other result does not cover
+
+
+def _groups(times, time_tol):
+    """The group number of every row.  Rows with one time (or, with `time_tol`, within `time_tol` of the first row of the group) are one group: an event writes its time more than once."""
+    gid, start, prev = [], None, None
+    for t in times:
+        if prev is not None and t < prev:
+            raise ValueError(f'time decreases at {t} (after {prev})')
+        if start is None or t - start > time_tol:
+            start = t
+            gid.append(gid[-1] + 1 if gid else 0)
+        else:
+            gid.append(gid[-1])
+        prev = t
+    return gid
+
+
+def curve(res, col, hold=False, time_tol=0.0):
+    """f(t, side='right') -> the value of `col` at t, or None outside the time range of `res`.  Between two groups of rows it is linear (`hold=True`: the value of the earlier group is held,
+    for a column that only steps, like a Boolean).  At a group of several rows, side 'left' is the first row and 'right' the last.  A t within `time_tol` of a group is that group."""
+    gid = _groups(res['time'], time_tol)
+    if not gid:
+        raise ValueError('an empty result')
+    ts, left, right = [], [], []
+    for g, t, v in zip(gid, res['time'], res[col]):
+        if g == len(ts):
+            ts.append(t)
+            left.append(v)
+            right.append(v)
+        else:
+            right[-1] = v
+
+    def f(t, side='right'):
+        if t < ts[0] - time_tol or t > ts[-1] + time_tol:
+            return None
+        i = bisect.bisect_left(ts, t - time_tol)
+        if i < len(ts) and abs(ts[i] - t) <= time_tol:
+            return left[i] if side == 'left' else right[i]
+        if i == 0 or i == len(ts):                                     # within time_tol of the end of the range but not of a node
+            return None
+        a, b = right[i - 1], left[i]
+        return a if hold else a + (b - a) * (t - ts[i - 1]) / (ts[i] - ts[i - 1])
+    return f
+
+
+def _row_sides(times, same_time, time_tol):
+    """The side ('left' or 'right') of each row when its value is looked up in the other result.  'sides': the first row of a group is 'left', every other row 'right'; 'left' / 'right': always that side."""
+    if same_time in ('left', 'right'):
+        return [same_time] * len(times)
+    if same_time != 'sides':
+        raise ValueError(f'same_time must be sides, left or right, not {same_time!r}')
+    gid = _groups(times, time_tol)
+    return ['left' if (i == 0 or gid[i - 1] != g) and i + 1 < len(gid) and gid[i + 1] == g else 'right' for i, g in enumerate(gid)]
+
+
+def compare_results(ref, new, columns, *, at='both', same_time='sides', time_tol=0.0, hold=(), scale=None):
+    """The largest difference between two results over every row, per column -> Comparison.
+
+    at='ref': the rows of `ref`, each against `new` read as a curve; 'new': the rows of `new` against `ref`; 'both': both (the rows that only one result has are measured too).
+    same_time: a group of rows with one time is a jump; 'sides' pairs the left value (first row) with the left value of the other result and the right with the right; 'left' or 'right' always uses that side.
+    time_tol: rows within this many seconds of the first row of a group belong to it (the same event is written 1e-10 s apart by two runs); 0 means exactly equal times.
+    hold: columns read as steps (the value of the earlier group is held) instead of linear.  scale: None for the absolute difference, a number or {column: number} to divide by a nominal value,
+    or 'point' to divide by |ref| at the same point (a point where ref is 0 gives inf unless the values agree).
+    A row outside the time range of the other result is not measured and is counted in `outside`.  A column missing from either result raises KeyError that names the columns it has."""
+    if at not in ('both', 'ref', 'new'):
+        raise ValueError(f'at must be both, ref or new, not {at!r}')
+    for name, res in (('ref', ref), ('new', new)):
+        missing = [c for c in ['time', *columns] if c not in res]
+        if missing:
+            raise KeyError(f'{name} has no column {missing} (it has {list(res)})')
+    cr = {c: curve(ref, c, c in hold, time_tol) for c in columns}
+    cn = {c: curve(new, c, c in hold, time_tol) for c in columns}
+    best = {c: Diff(0.0, None, None, None) for c in columns}
+    compared = outside = 0
+    plan = ([(ref, cn, False)] if at in ('ref', 'both') else []) + ([(new, cr, True)] if at in ('new', 'both') else [])
+    for own, other, swapped in plan:
+        for i, (t, side) in enumerate(zip(own['time'], _row_sides(own['time'], same_time, time_tol))):
+            for c in columns:
+                theirs = other[c](t, side)
+                if theirs is None:
+                    outside += 1
+                    continue
+                a, b = (theirs, own[c][i]) if swapped else (own[c][i], theirs)          # a: ref, b: new
+                d = abs(a - b)
+                s = scale.get(c) if isinstance(scale, dict) else scale
+                if s == 'point':
+                    d = 0.0 if d == 0 else (d / abs(a) if a else math.inf)
+                elif s:
+                    d /= s
+                compared += 1
+                if d > best[c].max:
+                    best[c] = Diff(d, t, a, b)
+    return Comparison(best, len(ref['time']), len(new['time']), compared, outside)
+
+
+def jump_times(res, col, tol=0.0, time_tol=0.0):
+    """The times at which `col` jumps: the first and the last row of a group of rows with one time (within `time_tol`) differ by more than `tol`.  The time is that of the first row of the group."""
+    gid = _groups(res['time'], time_tol)
+    first, last, when = {}, {}, {}
+    for g, t, v in zip(gid, res['time'], res[col]):
+        first.setdefault(g, v)
+        when.setdefault(g, t)
+        last[g] = v
+    return [when[g] for g in first if abs(first[g] - last[g]) > tol]
+
+
+def jump_time_errors(ref, new, col, time_tol=0.0):
+    """The jumps of `col` in two results paired in order -> [|t_new - t_ref|, ...].  Raises ValueError when the numbers of jumps differ (that is a finding, not a number)."""
+    a, b = jump_times(ref, col, 0.0, time_tol), jump_times(new, col, 0.0, time_tol)
+    if len(a) != len(b):
+        raise ValueError(f'{len(a)} jumps in ref and {len(b)} in new')
+    return [abs(x - y) for x, y in zip(a, b)]

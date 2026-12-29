@@ -1,0 +1,108 @@
+model,line,text
+LinRoom1,1,omc OpenModelica 1.27.2
+LinRoom1,2,"columns: time, T, der(T), u, y"
+LinRoom1,3,Check of LinRoom1 completed successfully.
+LinRoom1,4,Class LinRoom1 has 3 equation(s) and 3 variable(s).
+LinRoom1,5,2 of these are trivial equation(s).
+LinRoom1,6,"linearize: n=1, m=1, p=1, states=T, inputs=u, outputs=y, x0=[0.0]"
+LinRoom1,7,A = [[-9.999999911499492e-05]]
+LinRoom1,8,B = [[0.002999999999481105]]
+LinRoom1,9,C = [[1.0]]
+LinRoom1,10,D = [[0.0]]
+LinRoom1,11,worst relative difference to the hand matrices: 8.850e-09
+LinRoom2,1,omc OpenModelica 1.27.2
+LinRoom2,2,"columns: time, Tbedroom, Tliving, der(Tbedroom), der(Tliving), u, y"
+LinRoom2,3,Check of LinRoom2 completed successfully.
+LinRoom2,4,Class LinRoom2 has 4 equation(s) and 4 variable(s).
+LinRoom2,5,1 of these are trivial equation(s).
+LinRoom2,6,"linearize: n=2, m=1, p=1, states=Tbedroom Tliving, inputs=u, outputs=y, x0=[0.0, 0.0]"
+LinRoom2,7,"A = [[-0.00052, 0.0004], [0.0001999999982299898, -0.0002999999973449848]]"
+LinRoom2,8,"B = [[0.0], [0.002999999999481105]]"
+LinRoom2,9,"C = [[1.0, 0.0]]"
+LinRoom2,10,D = [[0.0]]
+LinRoom2,11,worst relative difference to the hand matrices: 8.850e-09
+LinLoopP,1,omc OpenModelica 1.27.2
+LinLoopP,2,"columns: time, T, der(T), r, u, y"
+LinLoopP,3,Check of LinLoopP completed successfully.
+LinLoopP,4,Class LinLoopP has 4 equation(s) and 4 variable(s).
+LinLoopP,5,1 of these are trivial equation(s).
+LinLoopP,6,"linearize: n=1, m=1, p=1, states=T, inputs=r, outputs=y, x0=[0.0]"
+LinLoopP,7,A = [[-0.0006999999986858252]]
+LinLoopP,8,B = [[0.0006000000003843071]]
+LinLoopP,9,C = [[1.0]]
+LinLoopP,10,D = [[0.0]]
+LinLoopP,11,worst relative difference to the hand matrices: 1.877e-09
+LinLoopPI,1,omc OpenModelica 1.27.2
+LinLoopPI,2,"columns: time, T, xI, der(T), der(xI), e, r, u, y"
+LinLoopPI,3,Check of LinLoopPI completed successfully.
+LinLoopPI,4,Class LinLoopPI has 6 equation(s) and 6 variable(s).
+LinLoopPI,5,2 of these are trivial equation(s).
+LinLoopPI,6,"linearize: n=2, m=1, p=1, states=T xI, inputs=r, outputs=y, x0=[0.0, 0.0]"
+LinLoopPI,7,"A = [[-0.0006999999986858252, 6.000009578464905e-07], [-0.9999999996882016, 0.0]]"
+LinLoopPI,8,"B = [[0.0006000000003843071], [0.9999999996882016]]"
+LinLoopPI,9,"C = [[1.0, 0.0]]"
+LinLoopPI,10,D = [[0.0]]
+LinLoopPI,11,worst relative difference to the hand matrices: 1.596e-06
+LinLoopPID,1,omc OpenModelica 1.27.2
+LinLoopPID,2,"columns: time, T, xI, xf, der(T), der(xI), der(xf), e, r, u, y"
+LinLoopPID,3,Check of LinLoopPID completed successfully.
+LinLoopPID,4,Class LinLoopPID has 7 equation(s) and 7 variable(s).
+LinLoopPID,5,2 of these are trivial equation(s).
+LinLoopPID,6,"linearize: n=3, m=1, p=1, states=T xI xf, inputs=r, outputs=y, x0=[0.0, 0.0, 0.0]"
+LinLoopPID,7,"A = [[-0.003699999986778255, 5.999944500321598e-07, -0.002999999992973291], [-0.9999999996882016, 0.0, 0.0], [-0.009999999989593264, 0.0, -0.009999999989593264]]"
+LinLoopPID,8,"B = [[0.003600000000678889], [0.9999999996882016], [0.009999999989593264]]"
+LinLoopPID,9,"C = [[1.0, 0.0, 0.0]]"
+LinLoopPID,10,D = [[0.0]]
+LinLoopPID,11,worst relative difference to the hand matrices: 9.250e-06
+LinLoopPID,12,omc OpenModelica 1.27.2
+LinLoopPID,13,Check of LinLoopPID completed successfully.
+LinLoopPID,14,Class LinLoopPID has 7 equation(s) and 7 variable(s).
+LinLoopPID,15,2 of these are trivial equation(s).
+LinRad(T0=300),1,omc OpenModelica 1.27.2
+LinRad(T0=300),2,"columns: time, T, der(T), u, y"
+LinRad(T0=300),3,Check of LinRad_T0_300 completed successfully.
+LinRad(T0=300),4,Class LinRad_T0_300 has 3 equation(s) and 3 variable(s).
+LinRad(T0=300),5,2 of these are trivial equation(s).
+LinRad(T0=300),6,"linearize: n=1, m=1, p=1, states=T, inputs=u, outputs=y, x0=[300.0]"
+LinRad(T0=300),7,A = [[-5.649997638928567e-05]]
+LinRad(T0=300),8,B = [[5.000000004679167e-06]]
+LinRad(T0=300),9,C = [[0.9999996430921477]]
+LinRad(T0=300),10,D = [[0.0]]
+LinRad(T0=300),11,A = -5.649998e-05; -(4 Gr T^3 + Gc)/C at the linearization point 300.000000 K = -5.650000e-05
+LinRad(T0=350),1,omc OpenModelica 1.27.2
+LinRad(T0=350),2,"columns: time, T, der(T), u, y"
+LinRad(T0=350),3,Check of LinRad_T0_350 completed successfully.
+LinRad(T0=350),4,Class LinRad_T0_350 has 3 equation(s) and 3 variable(s).
+LinRad(T0=350),5,2 of these are trivial equation(s).
+LinRad(T0=350),6,"linearize: n=1, m=1, p=1, states=T, inputs=u, outputs=y, x0=[350.0]"
+LinRad(T0=350),7,A = [[-8.824999957932311e-05]]
+LinRad(T0=350),8,B = [[4.999999949306366e-06]]
+LinRad(T0=350),9,C = [[0.9999998630998954]]
+LinRad(T0=350),10,D = [[0.0]]
+LinRad(T0=350),11,A = -8.825000e-05; -(4 Gr T^3 + Gc)/C at the linearization point 350.000000 K = -8.825000e-05
+LinRad(T0=350),12,omc OpenModelica 1.27.2
+LinRad(T0=350),13,Check of LinRad_T0_350 completed successfully.
+LinRad(T0=350),14,Class LinRad_T0_350 has 3 equation(s) and 3 variable(s).
+LinRad(T0=350),15,2 of these are trivial equation(s).
+LinNoIO,1,omc OpenModelica 1.27.2
+LinNoIO,2,"columns: time, T, der(T), u, y"
+LinNoIO,3,Check of LinNoIO completed successfully.
+LinNoIO,4,Class LinNoIO has 3 equation(s) and 3 variable(s).
+LinNoIO,5,2 of these are trivial equation(s).
+LinNoIO,6,"linearize: n=1, m=0, p=0, states=T, inputs=, outputs=, x0=[0.0]"
+LinNoIO,7,A = [[-9.999999911499492e-05]]
+LinNoIO,8,B = [[]]
+LinNoIO,9,C = []
+LinNoIO,10,D = []
+LinRad(T0=350)@20000,1,"linearize: n=1, m=1, p=1, states=T, inputs=u, outputs=y, x0=[313.3467873206858]"
+LinRad(T0=350)@20000,2,A = [[-6.403268834756969e-05]]
+LinRad(T0=350)@20000,3,B = [[4.99999999763172e-06]]
+LinRad(T0=350)@20000,4,C = [[1.000000026110036]]
+LinRad(T0=350)@20000,5,D = [[0.0]]
+LinRad(T0=350)@20000,6,A = -6.403269e-05; -(4 Gr T^3 + Gc)/C at the linearization point 313.346787 K = -6.403267e-05
+LinLoopPID symbolic,1,"linearize: n=3, m=1, p=1, states=T xI xf, inputs=r, outputs=y, x0=[0.0, 0.0, 0.0]"
+LinLoopPID symbolic,2,"A = [[-0.0037, 6e-07, -0.003], [-1.0, -0.0, -0.0], [-0.01, -0.0, -0.01]]"
+LinLoopPID symbolic,3,"B = [[0.0036], [1.0], [0.01]]"
+LinLoopPID symbolic,4,"C = [[1.0, 0.0, 0.0]]"
+LinLoopPID symbolic,5,D = [[0.0]]
+LinLoopPID symbolic,6,worst relative difference to the hand matrices: 1.765e-16

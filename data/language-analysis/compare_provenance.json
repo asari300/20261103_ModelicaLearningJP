@@ -1,0 +1,36 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-30",
+  "command": "python3 src/Modelica/language-experiments/analysis/refresh_language_compare.py",
+  "models": "src/Modelica/language-experiments/events/ThermoWhen.mo",
+  "explicit_run": {
+    "method": "dassl",
+    "runs": {
+      "ref": {
+        "intervals": 200,
+        "tolerance": 1e-10
+      },
+      "coarse": {
+        "intervals": 30,
+        "tolerance": 1e-10
+      },
+      "tol8": {
+        "intervals": 200,
+        "tolerance": 1e-08
+      },
+      "tol6": {
+        "intervals": 200,
+        "tolerance": 1e-06
+      },
+      "tol4": {
+        "intervals": 200,
+        "tolerance": 0.0001
+      }
+    },
+    "stop_time": 20000.0
+  },
+  "rows": "compare_rows.csv holds every row of ref, coarse and tol6 with 17 significant digits; the reference of the errors is the exact solution of language_events.py",
+  "not_run_with": "omc 1.27.2: not run. These runs are local records for L2-12 only; they are not in the notebook, so CI does not run them",
+  "dassl_warning": "this version warns that dassl is deprecated (use ida); the run still works"
+}

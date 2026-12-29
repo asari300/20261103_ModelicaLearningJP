@@ -14,7 +14,7 @@
 
 状態が増えると、極は特性方程式 `det(sI - A) = 0` の根です。2×2 は `s² - tr(A) s + det(A) = 0` と書けます。2 つの根の実部がともに負なのは、`tr(A) < 0` かつ `det(A) > 0` のときです（解の公式で確かめられます）。`LinRoom2` は `A = [[-5.2e-4, 4e-4], [2e-4, -3e-4]]` なので、`tr = -8.2e-4`、`det = 5.2e-4 × 3e-4 - 4e-4 × 2e-4 = 7.6e-8` です。`s² + 8.2e-4 s + 7.6e-8 = 0` の判別式は `3.684e-7`、根は `-1.0652e-4` と `-7.1348e-4` です。どちらも実数で負なので、2 室は安定で、時定数は約 9388 s と 1402 s です。遅い方が支配し、寝室の温度は 20000 s 後でも、定常値 7.89 K（u = 0.5）に届かず 6.792 K でした。
 
-omc の A（既定の線形化の誤差を含む）の固有値は、手計算の A の固有値との差が 1.6e-12 以内でした。
+omc の A（既定の線形化の誤差を含む）の固有値は、手計算の A の固有値との差が 1.6e-12 以内でした。CI の omc 1.27.2 の A でも、2 室の差は 2.0e-12 以内でした（A の 1 つの要素が最後の桁で違うため。L1-6）。
 
 ## 3×3: PID で閉じた形
 
@@ -35,7 +35,7 @@ omc の A（既定の線形化の誤差を含む）の固有値は、手計算�
 
 ## ステップ応答を、標準ライブラリで
 
-極が互いに異なり 0 でないとき、高さ 1 のステップ応答は `y(t) = H(0) + Σ N(p) / (p D'(p)) exp(p t)`（p は極）です。複素数の極は対で現れ、和は実数になります。この式を Python で計算し、omc で同じモデルを実行した状態の時間応答と、全部の行で比べました（部屋は `u = 0.5`、閉ループは設定値 1 K の一定）。最大誤差は 7.9e-10 K から 2.84e-9 K でした（omc の許容誤差 1e-10 の 1000 倍以内）。omc が線形化した行列（誤差を含む）から作った応答との最大差は、PID で 2.7e-6 K まで広がりました。
+極が互いに異なり 0 でないとき、高さ 1 のステップ応答は `y(t) = H(0) + Σ N(p) / (p D'(p)) exp(p t)`（p は極）です。複素数の極は対で現れ、和は実数になります。この式を Python で計算し、omc で同じモデルを実行した状態の時間応答と、全部の行で比べました（部屋は `u = 0.5`、閉ループは設定値 1 K の一定）。最大誤差は 7.9e-10 K から 2.84e-9 K でした（omc の許容誤差 1e-10 の 1000 倍以内）。1.27.2 の CI も同じ照合（全部の行、許容 1e-7 K）を必須にして通りましたが、最大誤差の値はログに出ません。omc が線形化した行列（誤差を含む）から作った応答との最大差は、PID で 2.7e-6 K まで広がりました。
 
 PI の応答は 20 s 刻みで探すと 3360 s で最大 1.292 K（行き過ぎ 29%）、PID は 3940 s で 1.246 K です。
 
@@ -74,7 +74,7 @@ Kp を 0.5 から 1.0 に上げると、速い極は左へ動きますが、遅�
 
 ## 数値例（この教材で実行したもの）
 
-関数は [`src/Python/language/analysis.py`](../../../src/Python/language/analysis.py)、記録は [`data/language-analysis/`](../../../data/language-analysis/poles.csv)（手元の omc 1.28.0-dev.beta.2）です。**1.27.2 では未実行**です。main に入ったあとの CI の実行で、式と変数の数と、状態の時間応答と手計算の行列のステップ応答との最大誤差を照合します。ノートは `src/marimo/dd_language_analysis.py` です。
+関数は [`src/Python/language/analysis.py`](../../../src/Python/language/analysis.py)、記録は [`data/language-analysis/`](../../../data/language-analysis/poles.csv)（手元の omc 1.28.0-dev.beta.2）です。1.27.2 の結果は、CI のログの写し（出典の節）にあります。CI は、式と変数の数、状態の時間応答と手計算の行列のステップ応答との最大誤差を必須で照合し、通りました。1.27.2 の `LinLoopPID` の A は手元と全部の桁が同じなので、極も同じで、手計算との差は最大 3.4e-9 です。ノートは `src/marimo/dd_language_analysis.py` です。
 
 ```bash
 cd src/Python/language && python3 -c 'import analysis as A; h = A.loop_hand("PID"); print(A.eigenvalues(h["A"]))'
@@ -93,7 +93,7 @@ cd src/Python/language && python3 -c 'import analysis as A; h = A.loop_hand("PID
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52532929014（main 0c38c2c、15 ジョブすべて success）の `openmodelica` ジョブのログで確かめた（ログを自分で保存して読んだ）。写しは `data/language-ci-1272/diag_run52532929014.csv`。
 - [1227] [OpenModelica 利用者の手引き 1.27 の Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`linearize` の項を読んだ）。
 - [1252] [OpenModelica 利用者の手引き 1.27 の OMPython・OMMatlab の節](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html)（確認日 2026-12-29。Linearization の項を読んだ）。
-- 【未確認】1.27.2 での新しいモデルの結果。極・伝達関数・ステップ応答の式（Faddeev-LeVerrier・Durand-Kerner・部分分数）は、一次資料を読まず、自分で書いた計算を、既知の根（-1 と -2）、手計算の特性方程式、RK4 で確かめた。
+- 【未確認】1.27.2 の時間応答の最大誤差の値（ログに出ない。許容以内で通ったことだけ分かる）。極・伝達関数・ステップ応答の式（Faddeev-LeVerrier・Durand-Kerner・部分分数）は、一次資料を読まず、自分で書いた計算を、既知の根（-1 と -2）、手計算の特性方程式、RK4 で確かめた。
