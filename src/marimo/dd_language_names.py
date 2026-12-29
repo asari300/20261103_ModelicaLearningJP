@@ -153,9 +153,10 @@ def _(dd, medium, mo):
     _lines = ["| 点 | p（Pa）・T（K） | h（J/kg） | d（kg/m3） | cp（J/(kg K)） | 参照値との相対の差 |", "| --- | --- | --- | --- | --- | --- |"]
     for _pt, _h, _d, _cp, _rel in dd.media_point_rows(medium.value):
         _p, _t = dd.MD.point_of(medium.value, _pt)
-        _lines.append(f"| {_pt} | {_p:g}・{_t:g} | {_h:.8g} | {_d:.8g} | {_cp:.8g} | {_rel:.2e} |")
+        _f = lambda _x: "—" if _x is None else format(_x, ".8g")
+        _lines.append(f"| {_pt} | {_p:g}・{_t:g} | {_f(_h)} | {_f(_d)} | {_f(_cp)} | {_rel:.2e} |")
     _c = [r for r in dd.read_rows("names", "media/counts.csv") if r["model"] == medium.value][0]
-    mo.md("\n".join([*_lines, "", f"式 {_c['equations']}、変数 {_c['variables']}（手元の版。CI の版では数が違うかもしれないので、CI では LANG-DIAG に出すだけ）。"]))
+    mo.md("\n".join([*_lines, "", f"式 {_c['equations']}、変数 {_c['variables']}。「—」は記録に無い量（理想気体の `h` は点 c-a の差だけを記録した）（手元の版。CI の版では数が違うかもしれないので、CI では LANG-DIAG に出すだけ）。"]))
     return
 
 
@@ -181,7 +182,6 @@ def _(dd, mo, p_mpa, t_k):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    _d = dd.read_json("names", "media/diag.json")
     bad_media = mo.ui.dropdown(options={m: m for m in dd.MD.BROKEN}, value="NoRedeclare", label="壊した媒体のモデル")
     mo.vstack([mo.md("## 対話 5: 止まる段を読む\n\n`NoRedeclare` は `Medium` を置き換えない、`WrongXSize` は 2 物質の媒体に質量分率を 3 つ渡す、`OutOfRange` は IF97 の範囲の外。手元の版の記録。"), bad_media])
     return (bad_media,)

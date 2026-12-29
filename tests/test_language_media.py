@@ -508,6 +508,15 @@ class Notebook(unittest.TestCase):
         for word in ('mo.ui.dropdown(options={k: k for k in dd.MD.MODELS}', 'label="圧力（MPa）"', 'label="温度（K）"', 'dd.media_point_rows(', 'dd.media_pressure_rows(', 'dd.media_temperature_rows('):
             self.assertIn(word, self.text)
 
+    def test_a_quantity_missing_from_the_record_is_shown_as_a_dash_for_every_medium(self):
+        # S288: 理想気体は h を点 c-a の差だけ記録した。値が None の行でも表が書けること（ブラウザの検査で見つかった落ち方）
+        self.assertIsNone(dd.media_point_rows('AirIdeal')[0][1])
+        self.assertIn('"—" if _x is None else format(_x, ".8g")', self.text)
+        for key in MD.MODELS:
+            for _pt, h, d, cp, rel in dd.media_point_rows(key):
+                self.assertTrue(all(x is None or isinstance(x, float) for x in (h, d, cp)), key)
+                self.assertIsInstance(rel, float)
+
     def test_the_rows_are_the_record_and_the_closed_forms(self):
         rows_ = dd.media_point_rows('WaterIF97')
         self.assertEqual([r[0] for r in rows_], ['a', 'b', 'c'])
@@ -528,7 +537,7 @@ class Shared(unittest.TestCase):
         self.assertRegex(index, r'\| L2-6 \| \[媒体の構造と選び方\]\(l2-6-media-structure\.md\) \|.*\| あり \|')
         self.assertIn('| [exercises/names.md](exercises/names.md) | 手計算・実行・誤り | 9 |', index)
         cov = (ROOT / 'data/curriculum-gaps-2026-12/coverage.csv').read_text(encoding='utf-8')
-        self.assertRegex(cov, r'(?m)^L18,.*language L2-6.*,L3-1;lang:L2-6$')
+        self.assertRegex(cov, r'(?m)^L18,.*language L2-6.*,L3-1$')
         gl = (ROOT / 'book/glossary.md').read_text(encoding='utf-8')
         for term in ('`Medium` の中身（`PartialMedium`）', '`singleState`', '`BaseProperties` を使う書き方'):
             self.assertIn(f'- **{term}**：', gl)
