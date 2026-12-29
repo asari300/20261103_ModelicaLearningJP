@@ -355,7 +355,7 @@ class PagesAndClaims(unittest.TestCase):
             self.assertNotIn('1.27.2 で実行した', text)
 
     def test_the_l14_numbers_of_the_page_are_the_record(self):
-        for s in ('式 2 本・変数 2 個', '室温の最大誤差（全部の行）は 4.8e-9', '`AnnotPlain` との最大差は、全部の行で 0', '終了時刻 20000 s、区間数 100、許容誤差 1e-10',
+        for s in ('式 2 本・変数 2 個', '室温の最大誤差（全部の行）は 4.8e-9', '`AnnotPlain` との最大差は全部の行で 0', '終了時刻 20000 s、区間数 100、許容誤差 1e-10',
                   '`stopTime = 10000` だけを渡すと、終了時刻だけが 10000 s になり、区間数 100 と許容誤差はそのまま', '1 s、500 区間、許容誤差 1e-6',
                   '9.933 度', '19.865 度', '最大誤差が 0.094 度', '3.2.3', '9.9.9', '`No viable alternative near token`'):
             self.assertIn(s, self.p4, s)

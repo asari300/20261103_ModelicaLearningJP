@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S263 L2-2 関数の規則 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S263 L2-2">
+
+<section class="slide" id="S01">
+  <span class="tag">S263 · 2026-12-29 · 言語の資料</span>
+  <h1>L2-2「関数の規則」</h1>
+  <p class="lead">関数がどこまで書けるかを、壁のコンダクタンス・飽和水蒸気圧・折れ線の補間で、omc と厳密解で確かめる</p>
+  <div class="big">書いたページ <b>10</b>（計画 28）、モデル <b>25</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>入出力・<code>protected</code>・配列と複数の出力・既定値と名前つきの呼び出し・record・ベクトル化</li>
+    <li>関数に書けない形（<code>equation</code>・<code>der</code>・<code>when</code>・<code>time</code>・入力への代入）と純粋さ</li>
+    <li><code>T = f(time)</code> のとき omc が関数を微分する形。Modelica の関数は注釈なしで通り、<code>external</code> は <code>derivative</code> が要った</li>
+    <li>演習 3 問、用語 6 件、出典 [1200]、台帳 L03 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>必須の量</td><td>4 モデルの状態の応答 7 本</td><td>1.27.2 の csv は状態に結びつく列を出す</td></tr>
+    <tr><td>壊したモデル</td><td>結果が出ないことを必須にするのは型の不一致だけ</td><td>規則を検査して止める形は版で見逃されうる（S257）</td></tr>
+    <tr><td>record の 1 要素の書き換え</td><td>効かなかったと書き、原因は【未確認】</td><td>手元の版の動き</td></tr>
+    <tr><td>1.27.2</td><td>未実行</td><td>main に入ったあとの run で確かめる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="時間の関数で温度を決めると omc は関数を微分する。Modelica で書いた関数は derivative なしで通り、external の関数は derivative がないと結果が出ない">
+    <rect class="svg-box" x="20" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="130" y="102" text-anchor="middle">T = f(time)</text>
+    <line class="svg-line" x1="240" y1="95" x2="280" y2="95"/>
+    <rect class="svg-box-accent" x="280" y="60" width="240" height="70" rx="10"/>
+    <text class="svg-text-b" x="400" y="102" text-anchor="middle">Modelica の関数: 通る</text>
+    <line class="svg-line" x1="520" y1="95" x2="560" y2="95"/>
+    <rect class="svg-box" x="560" y="60" width="220" height="70" rx="10"/>
+    <text class="svg-text-b" x="670" y="102" text-anchor="middle">external: 要 derivative</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_arrays_l22 tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">37</span><span class="l">試験（test_language_arrays_l22.py）</span></div>
+    <div class="kpi"><span class="n">10</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">45</span><span class="l">omc のセルで照合した量</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、L2-2 の必須の量がどこまで通るかを確かめる（親）</li>
+    <li>外部関数を書く側は L3-3。<code>smoothOrder</code> は実験していない</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
