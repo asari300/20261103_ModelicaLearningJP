@@ -109,6 +109,16 @@
     "ok": false,
     "produced_result": false
   },
+  "BrokenEachOrder.Use": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "",
+    "diag": "[<REPO>/src/Modelica/language-experiments/names/BrokenEachOrder.mo:40:24-40:33:writable] Error: No viable alternative near token: redeclare\nError: Failed to load package BrokenEachOrder (default) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/.\nError: Class BrokenEachOrder.Use not found in scope <top>.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
   "BrokenConstrainedAccess.UseInsulated": {
     "omc": "v1.28.0-dev.beta.2+cmake",
     "check_text": "Check of BrokenConstrainedAccess.UseInsulated completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n3 of these are trivial equation(s).",

@@ -452,3 +452,109 @@ def arrays_l21_version_dependent():
         else:
             out.append(at_most(f'WallSlice {flag} の T と 2 倍の元の T の最大差', max(abs(run['result'][f'T[{i}]'][j] - 2 * base[f'T[{i}]'][j]) for i in range(1, 9) for j in range(len(base['time']))), tol))
     return out
+
+
+# --- names（S257） ---
+# L2-3（名前の解決と import）と L2-4（inner・outer と置換の落とし穴）。モデルは 1 つのパッケージを 1 ファイルに書き、点つきの名前で動かす（NameLab.Examples.FromLocal）。
+# 厳密に決まる量は、選ばれた宣言の値（整数）と、室の温度の厳密解 Tout (1 - exp(-k G t / C))。許容は experiment の Tolerance の 1000 倍
+
+import names as NM  # noqa: E402
+
+NAMES = 'names'
+TOL_NAMES = 1e-9      # 整数の値の許容（選ばれた宣言の値は厳密）
+
+
+def names_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    for r in read_rows(NAMES, 'lookup.csv'):
+        out += [compare(f"{r['model']} の {r['variable']}", float(r['expected']), float(r['value']), TOL_NAMES),
+                compare(f"{r['model']} の式の数", float(r['predicted_equations']), float(r['equations']), 0),
+                compare(f"{r['model']} の変数の数", float(r['predicted_variables']), float(r['variables']), 0)]
+    for r in read_rows(NAMES, 'inner.csv'):
+        tol = tolerance_of(NAMES, r['model'])
+        out += [at_most(f"{r['model']} の {r['column']} の厳密解との最大誤差", float(r['max_error_all_rows']), tol),
+                compare(f"{r['model']} の {r['column']} の終わりの値と厳密解", float(r['exact_final']), float(r['final']), tol),
+                compare(f"{r['model']} の式の数", float(r['predicted_equations']), float(r['equations']), 0),
+                compare(f"{r['model']} の変数の数", float(r['predicted_variables']), float(r['variables']), 0)]
+    diag = read_json(NAMES, 'diag.json')
+    for model, key in NM.BROKEN.items():
+        d = diag[model]
+        out.append(Check(f'{model} は結果を出さず、診断に「{key}」を含む', 1.0, 1.0 if (not d['produced_result'] and not d['ok'] and key in d['diag']) else 0.0, 0.0,
+                         not d['produced_result'] and not d['ok'] and key in d['diag']))
+    return out
+
+
+def _names_value_checks(model, expect, counts, run, out):
+    """通ったモデルの、式と変数の数と、選ばれた宣言の値（lookup）。"""
+    out += [compare(f'{model} の式の数', float(counts[0]), float(run['check']['equations'] or -1), 0),
+            compare(f'{model} の変数の数', float(counts[1]), float(run['check']['variables'] or -1), 0)]
+    res = result_of(run, out)
+    if res is not None:
+        out += [compare(f'{model} の {var}', want, res[var][-1], TOL_NAMES) for var, want in expect.items()]
+
+
+def _names_room_checks(model, cols, counts, run, out):
+    out += [compare(f'{model} の式の数', float(counts[0]), float(run['check']['equations'] or -1), 0),
+            compare(f'{model} の変数の数', float(counts[1]), float(run['check']['variables'] or -1), 0)]
+    res = result_of(run, out)
+    if res is not None:
+        tol = tolerance_of(NAMES, model)
+        out += [at_most(f'{model} の {col} の厳密解との最大誤差（全部の行）', NM.room_error(res, col, tout, g, k), tol) for col, tout, g, k in cols]
+
+
+def names_live_all():
+    """STRICT（CI の openmodelica ジョブ）で要求する量。正しいモデルは値と式・変数の数、壊したモデルは「結果が出ず ok が偽」だけ。"""
+    out = []
+    for model, (expect, counts) in NM.LOOKUP.items():
+        _names_value_checks(model, expect, counts, run_language_model(NAMES, model), out)
+    for model, (cols, counts) in NM.INNER.items():
+        _names_room_checks(model, cols, counts, run_language_model(NAMES, model), out)
+    for model in NM.BROKEN:
+        run = run_language_model(NAMES, model)
+        out.append(Check(f'{model} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok']))
+    return out
+
+
+def names_live_version_dependent():
+    """STRICT は要求しない形（inner outer・自動で足される inner・修飾の残り方・import の {}・import とローカルの同名）。結果が出たときだけ値を見る。"""
+    out = []
+    for model, (expect, counts) in NM.LOOKUP_VERSION_DEPENDENT.items():
+        run = run_language_model(NAMES, model)
+        if run['result'] is None:
+            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+        else:
+            out += [compare(f'{model} の {var}（この版で結果が出たとき）', want, run['result'][var][-1], TOL_NAMES) for var, want in expect.items()]
+    for model, (cols, counts) in NM.INNER_VERSION_DEPENDENT.items():
+        run = run_language_model(NAMES, model)
+        if run['result'] is None:
+            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+        else:
+            tol = tolerance_of(NAMES, model)
+            out += [at_most(f'{model} の {col} の厳密解との最大誤差（この版で結果が出たとき）', NM.room_error(run['result'], col, tout, g, k), tol) for col, tout, g, k in cols]
+    for model, (col, want) in NM.ACCEPTED.items():
+        run = run_language_model(NAMES, model)
+        if run['result'] is None:
+            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
+        else:
+            out.append(compare(f'{model} の {col}（この版で結果が出たとき）', want, run['result'][col][-1], TOL_NAMES))
+    return out
+
+
+def names_all():
+    return names_live_all() + names_live_version_dependent()
+
+
+def names_lookup_rows():
+    """L2-3 の表: (モデル, 変数, 値)。記録から。"""
+    return [(r['model'].replace('NameLab.', ''), r['variable'], float(r['value'])) for r in read_rows(NAMES, 'lookup.csv')]
+
+
+def names_room_chart():
+    """L2-4: 近い inner を読む 2 つの部屋と、壁を替えた部屋の温度（厳密解の線）。"""
+    ts = [i * 100.0 for i in range(0, 101)]
+    series = [{'name': 'roomA (Tout 10 K)', 'x': ts, 'y': [NM.room_exact(t, 10.0) for t in ts], 'color': BLUE},
+              {'name': 'annex.room (Tout 20 K)', 'x': ts, 'y': [NM.room_exact(t, 20.0) for t in ts], 'color': RED},
+              {'name': 'roomB (Insulated, 10 K)', 'x': ts, 'y': [NM.room_exact(t, 10.0, NM.G, NM.K_INSULATED) for t in ts], 'color': GREEN}]
+    return chart(series, title='Room temperature', desc='Room temperature of three rooms: two read different inner sites, one has an insulated wall.',
+                 x_label='time (s)', y_label='temperature (K)', y_min=0, y_max=22)

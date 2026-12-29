@@ -8,10 +8,10 @@
 |---|---|---:|---:|
 | `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
 | `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 113 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 207 | 1 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 210 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 756 | 27 |
+| 合計 | | 759 | 27 |
 
 主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 729 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
@@ -1035,3 +1035,6 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1157] https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html — Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections（11.2.2 の for 文。掘り下げ language L1-1。その節だけ読んだ） 〔一部、2026-12-26〕
 [1158] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations（4.4.5 の条件付き部品、4.6 の record と operator record、4.7 の式と変数の数え方、4.8.1 の Real 型、4.8.5 の列挙型。掘り下げ language L1-2・L2-1。その節だけ読んだ） 〔一部、2026-12-29〕
 [1159] https://specification.modelica.org/maint/3.6/overloaded-operators.html — Modelica Language Specification 3.6 の第 14 章 Overloaded Operators（14.1 の概要と目次。掘り下げ language L1-2） 〔一部、2026-12-29〕
+[1170] https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html — Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening（5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点、5.4 の inner と outer、5.5 の inner outer。掘り下げ language L2-3・L2-4。取得は要約を通した読みで、全文の逐語ではない） 〔要旨、2026-12-29〕
+[1171] https://specification.modelica.org/maint/3.6/packages.html — Modelica Language Specification 3.6 の第 13 章 Packages（13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則。掘り下げ language L2-3。取得は要約を通した読み） 〔要旨、2026-12-29〕
+[1172] https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html — Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration（7.3 の置換の制約の型・修飾・final・each。掘り下げ language L2-4。取得は要約を通した読み） 〔要旨、2026-12-29〕

@@ -15861,6 +15861,75 @@
       ],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1170,
+      "title": "Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening（掘り下げ language L2-3・L2-4）",
+      "url": "https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "WebFetch（ページを取得して要約を返す道具）で取得。逐語ではなく要約を通した読み。読んだ節は evidence に書いた。章の他の節は読んでいない【未確認】。（S257）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "5.3.1: 単純名は内側のクラスから外側へ、各クラスで宣言（継承を含む）、修飾つき import、.* の import の順に探し、encapsulated で止まる。import は継承されない。5.3.3: 先頭の点は最上位から探す。5.4: outer は入れ子で最も近い inner を指す。outer に修飾は付けられない。inner は outer の部分型。inner が無いときは自動で足して診断を出す。5.5: inner outer は inner と outer の 2 つの宣言で、局所の参照は outer を指し、修飾は inner にだけ掛かる。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1171,
+      "title": "Modelica Language Specification 3.6 の第 13 章 Packages（掘り下げ language L2-3）",
+      "url": "https://specification.modelica.org/maint/3.6/packages.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "WebFetch（ページを取得して要約を返す道具）で取得。逐語ではなく要約を通した読み。読んだ節は evidence に書いた。章の他の節は読んでいない【未確認】。（S257）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "13.2: import の 4 つの形（import A.B.C;・import D = A.B.C;・import A.B.*;・import A.B.{C, D};）。13.2.1: import の道の最初の名前は最上位から探す。13.2.2: 修飾つきの import が同じ名前を持ってはならない。import は継承されない。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1172,
+      "title": "Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration（掘り下げ language L2-4）",
+      "url": "https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "WebFetch（ページを取得して要約を返す道具）で取得。逐語ではなく要約を通した読み。読んだ節は evidence に書いた。章の他の節は読んでいない【未確認】。（S257）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "7.3.2: 置換の型は制約の型の部分型。constrainedby が無ければ宣言の型が制約の型。constrainedby の修飾は宣言と以降の置換に掛かる。宣言の修飾は制約の修飾に優先する。7.3.3: final は修飾も置換もできない。replaceable でないものは置換できない。7.2.5: each は配列の修飾で使う。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "summary",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [

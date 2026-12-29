@@ -116,6 +116,11 @@ ALLOW = {
     },
     'dd_solver_stiff_methods.py': {
         '1.41倍': 'sqrt(2)',  # 倍々の半分の刻み
+    },    # S257: names のノート（時定数が 2 倍、許容が Tolerance の 1000 倍、名前の探索の 12 個）
+    'dd_language_names.py': {
+        '2倍': '1/0.5',  # 時定数 C / (k G) は k = 0.5 で 1 / 0.5 倍
+        '1000倍': '1e-7/1e-10',  # 許容 1e-7 と Tolerance 1e-10（_dd_language.TOL と同じ）
+        '12個': 'file:src/Python/language/names.py:NameLab.Examples.QualifiedBeatsUnqualified',  # LOOKUP の 12 個の表（個数は tests/test_language_names.py が数える）
     },
 }
 
@@ -350,8 +355,8 @@ def unsupported(path):
 
 class ProseNumbers(unittest.TestCase):
     def test_the_notebooks_are_found(self):
-        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 79)
-        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 43)
+        self.assertEqual(len([p for p in NOTEBOOKS if not p.name.startswith('_')]), 80)
+        self.assertEqual(len([p for p in REQUIRED if not p.name.startswith('_')]), 44)
         self.assertEqual(len([p for p in REQUIRED if p.name.startswith('_')]), 6)
 
     def test_every_notebook_names_a_page(self):

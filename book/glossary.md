@@ -480,3 +480,8 @@
 - **スライス**：配列の一部を取り出す添字（`T[2:N - 1]`・`tab[:, 1]`・`tab[2:end, 1]`）。配列方程式は、要素ごとのスカラー方程式に展開される（language L2-1）。
 - **構造的なパラメータ**：配列の大きさなど、翻訳のときに値が要るパラメータ。実行のときの `-override` で変えられず、この版の omc は警告を出して元の値で動く（language L2-1）。
 - **条件付き宣言**：`FixedQ gain if withGain;` のように、parameter の条件が偽のとき部品と接続が消える宣言。修飾と接続にしか使えない（language L2-1）。
+- **名前の探索（静的）**：式に書いた名前が、どの宣言かを、書いた位置だけで決める規則。内側のクラスから外側へ、各クラスで宣言（継承を含む）、修飾つきの import、`.*` の import の順に探し、`encapsulated` のクラスで止まる（language L2-3）。
+- **import**：別のパッケージの名前を持ち込む句。`import A.B.C;`・`import D = A.B.C;`・`import A.B.*;`・`import A.B.{C, D};` の 4 つの形があり、継承されない（language L2-3）。
+- **`encapsulated`**：名前の探索をそのクラスの内側で止めるクラスの印。外側の宣言は、import か先頭の点（`.A.B`、最上位から探す）で読む（language L2-3）。
+- **`inner`・`outer`**：`outer` の宣言は、インスタンスの入れ子で最も近い同名の `inner` を指す。`inner` が無いと omc は自動で足して警告する。`inner outer` は、局所の参照は `outer`、修飾は `inner` にだけ掛かる（language L2-4）。
+- **制約の型（`constrainedby`）**：`replaceable` の宣言が、替え先に求める型。替え先はこの型の部分型でなければならず、`constrainedby` の修飾は替えたあとも残る（language L2-4）。

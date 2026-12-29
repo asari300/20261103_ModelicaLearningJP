@@ -81,6 +81,7 @@ BROKEN = {
     'BrokenRedeclareType.Use': 'not found in scope',
     'BrokenConstrainedAccess.Use': 'not found in scope',
     'BrokenFinalRedeclare.Use': 'Redeclaration of final component',
+    'BrokenEachOrder.Use': 'No viable alternative',
 }
 
 # Accepted although a reader may expect an error: not required by CI.  model -> (column, value)

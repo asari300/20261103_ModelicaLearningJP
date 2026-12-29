@@ -25,7 +25,10 @@ import _dd_language as dd  # noqa: E402
 A, O = dd.A, dd.O
 NOTEBOOKS = sorted((ROOT / 'src/marimo').glob('dd_language_*.py'))
 PAGES = ROOT / 'book/deep-dive/language'
-PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md')}
+PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md', 'l2-1-array-rules.md'),
+           'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md')}
+# ノートごとの、STRICT の照合を呼ぶ式（持ち分ごとに 1 つ。S257）
+LIVE_CALL = {'dd_language_arrays.py': 'dd.arrays_live_all()', 'dd_language_names.py': 'dd.names_live_all()'}
 PATH_REF = re.compile(r'(?:\.\./\.\./)?((?:book|data|src|doc)/[A-Za-z0-9_./-]+\.(?:md|svg|csv|py|json))')
 EXTERNAL = re.compile(r'(?:<(?:script|link|iframe|img)\b[^>]*\b(?:src|href)\s*=\s*["\']?(?:https?:)?//|@import|fonts\.(?:googleapis|gstatic)\.com|https?://)', re.I)
 
@@ -56,8 +59,8 @@ class NotebookFiles(unittest.TestCase):
                 self.assertIn('mo.stop(not (run_omc.value or dd.STRICT))', text)
                 self.assertIn('dd.common.omc_path() is None', text)
                 self.assertIn('assert dd.common.omc_path() or not dd.STRICT', text)
-                self.assertLess(text.index('mo.stop(not (run_omc.value or dd.STRICT))'), text.index('dd.arrays_live_all()'))
-                self.assertEqual(text.count('dd.arrays_live_all()'), 1)
+                self.assertLess(text.index('mo.stop(not (run_omc.value or dd.STRICT))'), text.index(LIVE_CALL[path.name]))
+                self.assertEqual(text.count(LIVE_CALL[path.name]), 1)
                 self.assertIn('dd.require(', text)                  # STRICT のとき、合わなければ落ちる
 
     def test_no_external_url_and_no_absolute_home_path(self):
