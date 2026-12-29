@@ -439,3 +439,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S255 | 完了（`feature/s255-language-arrays-records`。マージは親） | 言語の資料の L1-2「record・enumeration・型の別名」と L2-1「配列の規則と条件付き宣言」（書いたページ 3、計画 28）。モデル 18 本・記録 `l12_*`・`l21_*`・演習 6 問・ノートの節。CI の 1.27.2 では未実行。 |
 | 2026-12-29 | S256 | 完了（`feature/s256-language-diag-first`。マージは親） | 言語の資料の L1-5「エラーと警告の読み方と最小例への縮小」と L2-8「式の過不足と構造的特異」（書いたページ 5、計画 28）。モデル 19 本・記録 `data/language-diag/`・演習 6 問・ノート `dd_language_diag.py`。診断の段を返す `stages` を `omc_run.py` に足した。CI の 1.27.2 では新しいモデルは未実行。 |
 | 2026-12-29 | S258 | 完了（`feature/s258-language-arrays-1272-columns`。マージは親） | S255 の CI（omc 1.27.2）で結果の csv に `kSel` の列が無く `openmodelica` が落ちた件を、列が無いときの読める失敗・在れば見る変数・`columns:` の行・節ごとの `guarded` に直した。1.27.2 で通るかは次の run まで未確認。 |
+| 2026-12-29 | S261 | 完了（`feature/s261-language-diag-1272-columns`。マージは親） | S256 を入れた CI の omc 1.27.2 で `openmodelica` が落ちた件（結果の csv に `TA`・`TB`・壁の両面の温度の列が無い）の修正。必須は状態・計算を通った変数だけにし、ほかは在れば見る。CI の確認は親。 |

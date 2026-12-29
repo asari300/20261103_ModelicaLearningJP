@@ -77,7 +77,7 @@ E3・E4・E5 は `TA` と `TB` の 2 つしか含まないので、3 本の式�
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/SingFixed.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv) です。手元の omc は 1.28.0-dev.beta.2 で、**新しいモデルの 1.27.2 での実行は、main に入ったあとの run で確かめます。** 対応表と最大マッチングは `src/Python/language/diag.py` に実装し、`.mo` の式から作った表を omc の式・変数の数と突き合わせます。
+モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/SingFixed.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv) です。手元の omc は 1.28.0-dev.beta.2 で、**新しいモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** 対応表と最大マッチングは `src/Python/language/diag.py` に実装し、`.mo` の式から作った表を omc の式・変数の数と突き合わせます。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
@@ -99,7 +99,7 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は、新しいモデルを CI で動かした結果を数値例の節に書いた。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.7 の Balanced Models の節を読んだ）。
 - [1160] [Modelica Language Specification 3.6 の第 9 章 Connectors and Connections](https://specification.modelica.org/maint/3.6/connectors-and-connections.html)（確認日 2026-12-29。9.2 の接続集合から式を作る節（ポテンシャルは等号、`flow` は和が 0。接続されない `flow` は 1 要素の集合）を読んだ）。
 - 最大マッチングによる構造的な解ける・解けないの判定は、このページの Python の実装と実験で、出典に結び付けていない。

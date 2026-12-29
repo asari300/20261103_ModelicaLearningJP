@@ -426,9 +426,11 @@ class PageL15(unittest.TestCase):
         self.assertIn(f'run {RUN}', self.text)
         self.assertIn('main の 5294536、2026-12-29', self.text)
 
-    def test_it_says_that_the_new_models_are_not_run_on_1272(self):
-        self.assertIn('新しい 19 のモデルの 1.27.2 での実行は、main に入ったあとの run で確かめます', self.text)
-        self.assertNotIn('1.27.2 で実行した', self.text)
+    def test_it_says_what_the_new_models_did_on_1272(self):
+        self.assertIn('新しい 19 のモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと', self.text)
+        self.assertIn('`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）', self.text)
+        self.assertNotIn('run 52446793682', self.text)
+        self.assertNotIn('全部が 1.27.2 で通', self.text)               # 合わなかった量があることを隠さない
         self.assertEqual(len(list(MO.glob('*.mo'))), 19)
 
     def test_the_references_it_cites_are_the_sections_that_were_read(self):
@@ -518,7 +520,8 @@ class PageL28(unittest.TestCase):
         self.assertIn('数値的な特異', self.text)
         self.assertIn('【未実行】', self.text)
         self.assertIn('作れませんでした', self.text)
-        self.assertIn('main に入ったあとの run で確かめます', self.text)
+        self.assertIn('新しいモデルを CI の 1.27.2 で実行したところ', self.text)
+        self.assertIn('原因は【未確認】', self.text)
 
     def test_the_references(self):
         self.assertIn('[1160]', self.text)
@@ -787,6 +790,33 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertIn('wall.a.Q の列が無い', bad[0].name)
         self.assertIn('在る列', bad[0].name)
 
+    def test_columns_that_the_1272_csv_does_not_have_are_not_required(self):
+        # CI の 1.27.2（run 52446793682）の csv に無かった列。値がパラメータ 1 つにそのまま等しい変数は出ない（S261。原因は未確認）。落とさず、読める記録だけ
+        gone = {'SingFixed': ['TA', 'TB'], 'ConnOk': ['wall.a.T', 'wall.b.T'], 'ConnForgot': ['wall.b.T']}
+        base = fake_runs()
+        overrides = {m: {'result': {k: v for k, v in base('diag', m)['result'].items() if k not in cols}} for m, cols in gone.items()}
+        checks = self.run_all(overrides=overrides)
+        self.assertEqual(dd.failures(checks), [])
+        self.assertEqual(len(checks), len(self.run_all()))                      # 総数は変わらない（在れば値を見る、無ければ通る Check 1 つ）
+        names = ' '.join(c.name for c in checks)
+        for cols in gone.values():
+            for col in cols:
+                self.assertIn(f'{col} の列が無い（この版の csv には出ない', names)
+
+    def test_columns_that_are_states_or_computed_are_required(self):
+        # 計算を通った変数（QA・QB・熱流）が欠けたら、読める失敗になる
+        for model, col in (('SingFixed', 'QA'), ('SingFixed', 'QB'), ('ConnForgot', 'right.p.Q'), ('ConnOk', 'left.p.Q')):
+            res = {k: v for k, v in fake_runs()('diag', model)['result'].items() if k != col}
+            bad = dd.failures(self.run_all(overrides={model: {'result': res}}))
+            self.assertEqual(len(bad), 1, (model, col))
+            self.assertIn(f'{col} の列が無い', bad[0].name)
+
+    def test_the_optional_and_required_variables_are_the_ones_the_page_and_the_record_say(self):
+        self.assertEqual(sorted(dd.DIAG_OPTIONAL_COLUMNS), ['ConnForgot', 'ConnOk', 'SingFixed'])
+        self.assertEqual(dd.DIAG_OPTIONAL_COLUMNS['SingFixed'], ('TA', 'TB'))
+        self.assertEqual(dd.DIAG_OPTIONAL_COLUMNS['ConnOk'], ('wall.a.T', 'wall.b.T'))
+        self.assertEqual(dd.DIAG_OPTIONAL_COLUMNS['ConnForgot'], ('wall.b.T',))
+
     def test_a_missing_time_column_in_the_version_dependent_models_fails_without_a_key_error(self):
         times = [D.INTERVAL * i for i in range(101)]
         bad = dd.failures(self.run_all(overrides={'WarnStart': {'result': {'T': [D.room_exact(x, 3.0) for x in times]}, 'ok': True}}))
@@ -880,10 +910,10 @@ class NotebookClaims(unittest.TestCase):
         self.assertIn('Too few', DIAG['ReduceMin']['diag'])
         self.assertNotIn('Too few', DIAG['ReduceCut']['diag'])
 
-    def test_the_provenance_says_the_ci_version_is_checked_after_the_merge(self):
-        self.assertIn('main に入ったあとの run で確かめる', self.text)
-        self.assertIn('それまでは未実行', self.text)
-        self.assertNotIn('1.27.2 で実行した', self.text)
+    def test_the_notebook_says_what_the_ci_version_did(self):
+        self.assertIn('QA・QB・熱流は合った', self.text)
+        self.assertIn('csv に列が無く、値は読めていない（原因は【未確認】）', self.text)
+        self.assertNotIn('全部が 1.27.2 で通', self.text)
         prov = json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))
         self.assertIn('after the merge into main', prov['not_run_with'])
         self.assertEqual(prov['omc'], DIAG['Grow1']['omc'])
