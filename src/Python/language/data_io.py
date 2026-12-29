@@ -143,7 +143,7 @@ def table_y(rows, t, mode='linear', extrapolation='last2', side='right', time_sc
     """The output of CombiTimeTable at time t for one column: rows are (time, value) pairs; the time of a row is shift + time * time_scale.
 
     mode 'linear' (LinearSegments) or 'constant' (ConstantSegments, the value of a row holds until the next row); extrapolation 'hold' (HoldLastPoint),
-    'last2' (LastTwoPoints: the line through the first or last two rows; for ConstantSegments it is a constant) or 'periodic' (Periodic).
+    'last2' (LastTwoPoints: the line through the last two rows after the table, also for ConstantSegments; before the table a constant for ConstantSegments, not checked against omc) or 'periodic' (Periodic).
     Two rows with one time are a jump: at that time side = 'left' is the value before it and 'right' the value after it.  Before `shift` the output is 0 (the offset).
     """
     ts = [shift + r[0] * time_scale for r in rows]
@@ -165,7 +165,7 @@ def table_y(rows, t, mode='linear', extrapolation='last2', side='right', time_sc
         j = next(i for i in range(1, n) if ts[i] > ts[0])
         return vs[0] + (vs[j] - vs[0]) * (t - ts[0]) / (ts[j] - ts[0])
     if t > ts[-1]:
-        if extrapolation == 'hold' or mode == 'constant':
+        if extrapolation == 'hold':      # S290: ConstantSegments with LastTwoPoints is the line through the last two rows too (MSL text; omc 1.28: 24 / 1200 at 28800 s)
             return vs[-1]
         j = max(i for i in range(n - 1) if ts[i] < ts[-1])
         return vs[-1] + (vs[-1] - vs[j]) * (t - ts[-1]) / (ts[-1] - ts[j])

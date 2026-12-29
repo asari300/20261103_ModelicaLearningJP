@@ -501,8 +501,8 @@ class Pages(unittest.TestCase):
         self.assertEqual(f"{int(th['mat_bytes']) / int(th['csv_bytes']):.2f}", '0.81')
         self.assertIn('0.66 倍と 0.81 倍', T7)
         self.assertEqual(int(room['rows']) - 1, 21)             # 21 時刻 + 終わりの時刻がもう 1 行
-        self.assertEqual(int(th['rows']) - 201, 31)             # 1000 s ごとの 201 行 + 事象の行
-        self.assertIn('1000 s ごとの 201 行', T7)
+        self.assertEqual(int(th['rows']) - 201, 31)             # 100 s ごとの 201 行 + 事象の行（S290: 1000 s は誤り）
+        self.assertIn('100 s ごとの 201 行', T7)
         self.assertIn('区間数 20 なのに 22 行', T7)               # 終わりの時刻の行が 2 回ある（csv も mat も）
         self.assertEqual(DIAG['ResultRoom']['repeated_times'], {'20000.0': [20, 21]})
         self.assertEqual(list(D.repeated_times(D.read_mat_result(ROOM_MAT))), [20000.0])
@@ -559,7 +559,7 @@ class Pages(unittest.TestCase):
 
     def test_l17_what_the_page_says_about_the_version_and_the_reader(self):
         src = T7.split('## 出典')[1]
-        for needle in ('1.27.2 は CI の run 52545461330（', '52555870175 のログの行', '【未確認】手引きの `data_2` の説明', '`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の `description` の中身'):
+        for needle in ('1.27.2 は CI の run 52545461330（', '52555870175 のログの行', '【未確認】`binNormal` の形（読んでいない）', '1.27.2 の `.mat` の `description` の中身'):
             self.assertIn(needle, src, needle)
         self.assertIn('読めるのは、手元で観察した形（little endian、`binTrans`）だけで、ほかは `ValueError` にして、推測で読みません', T7)
         self.assertIn('ほかは【未確認】です', T7)
