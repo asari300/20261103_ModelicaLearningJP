@@ -1,0 +1,34 @@
+chapter: 07-msl
+cards:
+  - id: MO07-Z-001
+    text: "`Modelica.Mechanics.Translational` の部品どうしは、コネクタ `[[Flange]]` でつなぐ。"
+  - id: MO07-Z-002
+    text: "`uses` と `loadModel` は版を[[要求]]するだけで、どの版を読み込むかは処理系が決める。"
+    note: "互換と判断されれば、要求と違う版が読み込まれ、通知が出る。"
+  - id: MO07-S-001
+    question: "`Class Modelica not found` が出たとき、まず確かめるのは[[]]である。"
+    choices:
+      - "`annotation` に停止時刻があるか"
+      - "`loadModel(Modelica)` が `true` を返すか"
+      - "`parameter` に既定値があるか"
+      - "`connect` の本数が合っているか"
+    answer: 2
+    explanation: "MSL が読み込まれていないのが原因。読み込みの有無は、処理系に問い合わせて確かめる。"
+  - id: MO07-S-002
+    question: "`uses(Modelica(version=\"4.0.0\"))` と書いたモデルが、実際にどの版の MSL で動いたかを確かめる方法は[[]]である。"
+    choices:
+      - "`uses` の行に書いた版を読む"
+      - "ファイル名や README に書いた版を読む"
+      - "警告が出ずに動いたことを確かめる"
+      - "処理系の出力（通知や `getVersion`）を読む"
+    answer: 4
+    explanation: "`uses` は要求で、互換とみなされると処理系が別の版を読み込む。要求した版で動いたと書く前に、処理系の出力で確かめる。"
+  - id: MO07-S-003
+    question: "MSL の `ThermalConductor` が、端子 `port_a`・`port_b` を自分の宣言に書かずに持てるのは、[[]]ためである。"
+    choices:
+      - "`block` として宣言されている"
+      - "`Interfaces.Element1D` を `extends` している"
+      - "`replaceable` で差し替えられている"
+      - "`parameter` として宣言されている"
+    answer: 2
+    explanation: "部品に端子が見つからないときは、`extends` をたどる。継承元に宣言がある。"

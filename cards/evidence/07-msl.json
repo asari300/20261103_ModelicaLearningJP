@@ -1,0 +1,34 @@
+{
+ "MO07-Z-001": {
+  "heading": "部品の探し方",
+  "quotes": [
+   "つなげるのは同じ領域の端子どうしで、熱は `HeatPort`、電気は `Pin`、並進は `Flange`、流体は `FluidPort` です"
+  ]
+ },
+ "MO07-Z-002": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "原因: `uses` と `loadModel` は要求で、処理系が替えます。"
+  ]
+ },
+ "MO07-S-001": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "症状: `Class Modelica not found`。原因: MSL が読み込まれていません。",
+   "確認: `loadModel(Modelica)` が `true` を返すかを見ます。"
+  ]
+ },
+ "MO07-S-002": {
+  "heading": "よくある誤りと切り分け",
+  "quotes": [
+   "症状: 要求した版で動いたと書いたら、別の版が使われていた。",
+   "確認: `omc src/Modelica/msl_version.mos`。"
+  ]
+ },
+ "MO07-S-003": {
+  "heading": "部品の探し方",
+  "quotes": [
+   "`ThermalConductor` は端子を自分で宣言せず、`Interfaces.Element1D` から `port_a` と `port_b` を受けます [217]。"
+  ]
+ }
+}

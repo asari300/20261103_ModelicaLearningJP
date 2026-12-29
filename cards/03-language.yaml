@@ -1,0 +1,48 @@
+chapter: 03-language
+cards:
+  - id: MO03-Z-001
+    text: "`equation` 節の式は書く順序に意味がなく、`algorithm` 節の `:=` は書いた[[順]]に実行される。"
+  - id: MO03-Z-002
+    text: "変数の `fixed` の既定値は、`parameter` では [[true]]、それ以外の変数では [[false]] である。"
+    note: "状態の初期値を固定したいときは `start` に値を書き、`fixed=true` を付ける。"
+  - id: MO03-Z-003
+    text: "シミュレーションできる model は、フラット化したあとで未知数と方程式の数が [[同じ|等しい|同数]] になる。"
+  - id: MO03-Z-004
+    text: "`der` を付けた変数（状態）の数だけ、[[初期条件]] が要る。"
+    note: "足りないと OpenModelica は警告を出して `start` の値を使い、多すぎて食い違うと初期化が失敗する。"
+  - id: MO03-S-001
+    question: "model の未知数として数えない宣言は[[]]である。"
+    choices:
+      - "`Real v(start=0, fixed=true);`"
+      - "`output Real y;`"
+      - "`parameter Real R;`"
+      - "`Real x;`"
+    answer: 3
+    explanation: "未知数は `parameter`・`constant`・`input` の付かない変数。`output` は付かないので未知数に数える。"
+  - id: MO03-S-002
+    question: "`equation` 節の `C*der(v)=(V-v)/R;` の `=` は[[]]を表す。"
+    choices:
+      - "右辺を左辺へ代入する操作"
+      - "左辺と右辺を比べて真偽を返す式"
+      - "同時に成り立つ関係"
+      - "前の時刻の値を使う更新式"
+    answer: 3
+    explanation: "`equation` の `=` は左右が等しいという関係で、代入ではない。代入は `algorithm` 節の `:=`。"
+  - id: MO03-S-003
+    question: "状態が 2 つある model に初期条件を 1 つしか与えないと、OpenModelica は[[]]。"
+    choices:
+      - "警告を出して `start` の値を使う"
+      - "必ず初期化に失敗して止まる"
+      - "警告を出さず黙って 0 にする"
+      - "初期条件の数を自動で増やす"
+    answer: 1
+    explanation: "状態の数だけ初期条件が要る。足りないと警告を出して `start` の値を使い、多すぎて食い違うと初期化が失敗する。"
+  - id: MO03-S-004
+    question: "容量 `C` [F] と電圧の変化率 `der(v)` [V/s] の積 `C*der(v)` の単位は[[]]である。"
+    choices:
+      - "W"
+      - "J"
+      - "V"
+      - "A"
+    answer: 4
+    explanation: "F×V/s = C/s = A。右辺の V/Ω も A で、両辺の単位が合う。"
