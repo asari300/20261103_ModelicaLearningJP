@@ -17,11 +17,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / 'data/language-annot-audit-2026-12'
-sys.path.insert(0, str(AUDIT))
 sys.path.insert(0, str(ROOT / 'src/Python/language'))
 sys.path.insert(0, str(ROOT / 'src/marimo'))
 sys.path.insert(0, str(ROOT / 'tests'))
-import indep_numbers as IN  # noqa: E402
+import importlib.util  # noqa: E402
+
+# 別の監査にも indep_numbers.py があるので、名前でなくパスで読む（core の群は 1 つのプロセスで全部の試験を回す）
+_spec = importlib.util.spec_from_file_location('annot_audit_indep_numbers', AUDIT / 'indep_numbers.py')
+IN = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(IN)
 
 DEEP = ROOT / 'book/deep-dive/language'
 P = json.loads((AUDIT / 'omc_probes.json').read_text(encoding='utf-8'))
