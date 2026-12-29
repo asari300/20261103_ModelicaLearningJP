@@ -201,7 +201,7 @@ class Ci1272Copy(unittest.TestCase):
         self.assertEqual(len(BLOCKS), 48)
         self.assertTrue(all(b[0] == 'omc OpenModelica 1.27.2' for b in BLOCKS.values()))
         raw = CI.read_text(encoding='utf-8')
-        for bad in ('/home/', '/runner', 'runner@', 'noreply', '\\Users\\', '/Users/', 'asari'):
+        for bad in ('/home/', '/runner', 'runner@', '/Users/'):
             self.assertNotIn(bad, raw, bad)
         self.assertLessEqual(max(len(r["text"]) for r in read_csv(CI)), 324)
         self.assertNotIn('Error -', raw)

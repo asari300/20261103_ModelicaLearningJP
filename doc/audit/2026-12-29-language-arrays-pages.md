@@ -45,7 +45,7 @@
 ### 4. L1-1 の「仕様の節は読んでいません」（根拠の記述が不正確）
 
 - 場所: `l1-1-arrays-for.md:21`。
-- 事実: 11.1.2 は、左辺に異なる変数が N 個ある algorithm の節を、N 次元の 1 本のベクトル方程式として扱うと書く。**配列の要素をどう数えるかは書いていない**。本文の「6 本」は、4.7（record と配列をスカラーに展開して数える）と checkModel の 12 から読んだ数。
+- 事実: 11.1.2 は、左辺に異なる変数が N 個ある algorithm の節を、N 次元の 1 本のベクトル方程式として扱うと書く。**配列の要素をどう数えるかは書いていない**。本文の「6 本」は4.7（record と配列をスカラーに展開して数える）と checkModel の 12 から読んだ数。
 - 直し方: 本文は「この読みは数の突き合わせで、仕様の根拠は出典の節です。」とし、出典の [1157] の行に 11.1.2 の範囲と、要素の数え方は仕様に無いことを書いた。
 - 試験: `PagesAndModels.test_the_array_size_sentence_cites_the_class_chapter`（出典の節に 11.1.2 があること）。
 
@@ -75,7 +75,7 @@
 
 1. 「どの N でも」を表の 5 つの N だけで確かめていた → 別の 9 つの N（`IndependentNumbers.test_the_counts_agree_with_the_prediction_for_nine_more_n`）。
 2. `arrays_live_arrayops` は `if k in last` で、列が無いとき**黙って飛ばして 0 件の失敗で通った** → 列が無ければ落ちる Check を足し、`StrictChecks` が 3 つの列で確かめる。
-3. STRICT が、1.27.2 の csv に実際に在った列（`kSum`・SliceProbe の `sCol`・`sTail`・`nRows`・`nCols`・SizeInferred の `b[1..3]`・`total`）まで「在れば見る」にしていた（S258 の対応が広すぎた）。必須に戻し、`SizeInferred b[2]` の期待値 1.6 を足した。試験 `Ci1272Copy.test_every_required_column_of_the_strict_checks_is_in_the_1_27_2_csv` は、必須の列が 1.27.2 の csv に在ることを確かめる（無い列を必須にすると main の CI が赤くなる）。
+3. STRICT が1.27.2 の csv に実際に在った列（`kSum`・SliceProbe の `sCol`・`sTail`・`nRows`・`nCols`・SizeInferred の `b[1..3]`・`total`）まで「在れば見る」にしていた（S258 の対応が広すぎた）。必須に戻し、`SizeInferred b[2]` の期待値 1.6 を足した。試験 `Ci1272Copy.test_every_required_column_of_the_strict_checks_is_in_the_1_27_2_csv` は、必須の列が 1.27.2 の csv に在ることを確かめる（無い列を必須にすると main の CI が赤くなる）。
 
 ## 直さなかったもの（報告のみ）
 
