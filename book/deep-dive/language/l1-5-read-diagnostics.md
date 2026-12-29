@@ -10,7 +10,7 @@
 
 ## 診断の 1 行を読む
 
-omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形です。位置は誤りを含む式の範囲で、`Error:` か `Warning:` が重さを表します。`Error:` が出ると結果は出ません（実行の途中の例外は下）。`Warning:` は結果が出ます。位置のない診断（`Error: Class X not found in scope <top>.`）もあります。この教材の例では `Notification:` は出ませんでした。
+omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形です。位置は誤りを含む式か、名指しした変数の宣言の範囲で、`Error:` か `Warning:` が重さを表します。`Error:` が出ると結果は出ません（実行の途中の例外は下）。`Warning:` だけなら結果は出ます（`Grow3` は `Error:` も並びます）。位置のない診断（`Error: Class X not found in scope <top>.`）もあります。この教材の例では `Notification:` は出ませんでした。
 
 壊れ方は、誤りの種類で出る段が違います。段は `loadFile`（読み込み）、`checkModel`（検査）、`simulate`（翻訳・ビルド・実行）の 3 つで、`simulate` は翻訳の失敗も、実行中の停止も同じ段で報告します。同じ室のモデル `Grow1`（式 1・変数 1）に誤りを 1 つずつ入れた結果が次の表です。
 
@@ -25,7 +25,7 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 
 読む順は最初の `Error:` です。`BrokenSyntax` は読み込みの段で構文の誤りを 1 つ言い、そのあとの検査の段で `Class BrokenSyntax not found in scope <top>.` と重ねて言います。後の行は先の誤りの結果です。名前と型の誤りは、検査が式と変数の数を数える前に止まり、数が読めません。名前は [L2-3](index.md)、初期化の失敗は [L2-9](index.md) で詳しく扱います。
 
-`ReduceFull` のように、検査が「完了した」と言い、式 3 本と変数 4 個の数だけ出して、翻訳で止まる誤りもあります。仕様はモデルの未知数の数と式の数（`connect` が作る式も含む）が等しいことを求めます [1158]。
+`ReduceFull` のように、検査が「完了した」と言い、式 3 本と変数 4 個の数を出して、翻訳で止まる誤りもあります（検査の `Error:` の行は版で違います。下の表）。仕様はモデルの未知数の数と式の数（`connect` が作る式も含む）が等しいことを求めます [1158]。
 
 ## 診断が名指しする変数は、原因とは限らない
 
@@ -34,7 +34,7 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 原因を絞る手順は次のとおりです。
 
 1. 式と変数の数の差を見る（2 と 3 なら 1 本足りない）。
-2. 変数ごとに、現れる式の数を数える。`TA` と `TW` は 2 本、`TB` は 1 本だけです。現れる式がいちばん少なく、`der` を持たない変数を疑います。
+2. 変数ごとに、現れる式の数を数える。`TA` と `TW` は 2 本、`TB` は 1 本だけです。現れる式がいちばん少なく、`der` を持たない変数を疑います（手がかりです。L2-8 の `SingFew` は当てはまりません）。
 3. 最後に足した所を疑う（下の手順）。
 
 `ReduceFull` では、omc は `QA` を名指ししますが、`QA` には式があり、足りないのは `TB` の式でした。
@@ -58,7 +58,7 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 
 `WarnStart` は結果が最後まで出ますが、診断が 2 つあります。`Parameter G has no value ... using available start value (start=50) as default value.` は、`G` に値がなく `start` の 50 を値に使ったと、変数名つきで言います。もう 1 つの `The initial conditions are not fully specified.` は、変数名を言いません。`T(start = 3)` に `fixed = true` が無いため、omc が `start` の 3 を初期値に使い、結果の最初の行は `T = 3` でした（厳密解との最大誤差は 3.8e-9）。意図が 0 だったなら、結果は出ても答えが違います。変数を特定するフラグ `-d=initialization` は L3-2（準備中）で扱います。診断が 1 つも出ない誤りは [L2-8](index.md) の `ConnForgot` にあります。
 
-実行中に止まる誤りもあります。`assert` の条件が偽になると、その評価は中断されます [1155]。`BrokenAssert` は室温が 5 を超えると止まります。厳密解では 2772.6 s で 5 に達し、結果の最後の行は 2600 s（14 行）でした。結果が出ても、完走したとは限りません。
+実行中に止まる誤りもあります。`assert` の条件が偽になると、その評価は中断されます [1155]。`BrokenAssert` は室温が 5 を超えると止まります。厳密解では 2772.6 s で 5 に達し、結果の最後の行は 2600 s（14 行）でした。診断の 2800 s は5 に達した後の最初の出力の時刻です。結果が出ても、完走したとは限りません。
 
 ## 版で変わる所・変わらない所
 
@@ -72,12 +72,15 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 | `BrokenRangeMinus` の文末 | `Integer[N], Integer in component <NO_COMPONENT>.` | `Integer[N], Integer.` |
 | `Too few equations, under-determined system. The model has 7 equation(s) and 8 variable(s).` | 同じ | 同じ |
 | `Subscript '9' for dimension 1 (size = 8) of T is out of bounds.`（位置 13:5-13:66 も） | 同じ | 同じ |
+| `BrokenAssert`（`diag`、run 52452157985）の結果 | 結果は出た（列は `time, T, der(T)`）。ログに `assert` の文は無いが、この記録は結果が出たときの `simulate` の `messages` を出さないので、出したかは分からない。最後の時刻が 20000 s より前で `T < 5` は、ノートの照合が通った | 結果は 2600 s まで（14 行）。文は `simulate` の `messages` にあり、`LANG-DIAG` には出ない |
+| `ConnDoubleFix` の診断 | `Found equation without time-dependent variables: right2.T0 = right.T0` と `Found empty set of continuous equations` | 同じ（`structurally singular` の語は 2 つの版とも無い） |
+| 式の数が合わない 6 モデル（`Grow3`・`ReduceFull`・`ReduceHalf`・`ReduceMin`・`SingFew`・`SingMany`）の検査 | `completed successfully` と数の行。`Too few`・`Too many` は `simulate` の段で出る | 検査の最後に `Error: The model has 1 equation(s) too few.`（`SingMany` は too many）。`Too few`・`Too many` は `simulate` の段で同じ |
 
-鍵の語（`Too few`・`Too many`・`out of bounds`・`Cannot resolve type`）と、式・変数の数は 2 つの版で同じでした。文全体と、周りの行は同じとは限らないので、試験は鍵の語で照合します。診断のフラグと文面の比べ方は L3-2（準備中）に回します。この資料の新しいモデルの 1.27.2 の診断の文面を、ここに引いた手元の版の文面と 1 行ずつ比べることはしていません【未確認】。
+鍵の語（`Too few`・`Too many`・`out of bounds`・`Cannot resolve type`）と、式・変数の数は 2 つの版で同じでした。文全体と、周りの行は同じとは限らないので、試験は鍵の語で照合します。診断のフラグと文面の比べ方は L3-2（準備中）に回します。表の下 3 行は、この資料の `diag` のモデルを動かした run 52452157985（main の e4b41bc）の写しです。`assert` を除く壊したモデルの鍵の語は、手元の版と同じでした。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/Grow1.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv)、1.27.2 の文面の写しは [`data/language-ci-1272/`](../../../data/language-ci-1272/provenance.md) です。手元の omc は 1.28.0-dev.beta.2 で、**新しい 19 のモデルを CI の 1.27.2 で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** CI はノート `src/marimo/dd_language_diag.py` の omc のセルで、式と変数の数・厳密解との差・「結果が出ない」を照合します。許容は `Tolerance` の 1000 倍（1e-7）です。
+モデルは [`src/Modelica/language-experiments/diag/`](../../../src/Modelica/language-experiments/diag/Grow1.mo)、記録は [`data/language-diag/`](../../../data/language-diag/counts.csv)、1.27.2 の文面の写しは [`data/language-ci-1272/`](../../../data/language-ci-1272/provenance.md) です。手元の omc は 1.28.0-dev.beta.2 で、**新しい 19 のモデルを CI の 1.27.2（run 52452157985）で実行したところ、式と変数の数、壊した例が結果を出さないこと、`Grow1` の厳密解との差、`QA`・`QB` と熱流の値は合いました。`TA`・`TB`・壁の両面の温度は、結果の csv に列が無く、値は読めていません（原因は【未確認】）。** CI はノート `src/marimo/dd_language_diag.py` の omc のセルで、式と変数の数・厳密解との差・「結果が出ない」を照合します。許容は `Tolerance` の 1000 倍（1e-7）です。
 
 ```bash
 python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
@@ -102,8 +105,8 @@ python3 src/Modelica/language-experiments/diag/refresh_language_diag.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の診断の文面は L1-1 の 4 モデルのみ CI の run 52433045849 の記録から引いた（`data/language-ci-1272/`）。新しい 19 モデルを CI の 1.27.2 で動かした結果は、数値例の節に書いた。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 の診断の文面は、L1-1 の 4 モデルは CI の run 52433045849、`diag` の 19 モデルは run 52452157985 の記録から引いた（`data/language-ci-1272/`）。
 - [1158] [Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations](https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html)（確認日 2026-12-29。4.7 の Balanced Models（局所と大域の釣り合いの定義）の節を読んだ）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.7 の assert（level が error のとき評価を中断する）の節を読んだ）。
 - 最大マッチング（式と未知数の割り当て）は、このページの Python の実装と実験で、出典に結び付けていない。
-- 【未確認】OpenModelica の手引きの診断の節。`Notification:` が出る例。位置の末尾の `writable` の意味。1.27.2 での新しい 19 モデルの診断の文面。
+- 【未確認】OpenModelica の手引きの診断の節。`Notification:` が出る例。位置の末尾の `writable` の意味。1.27.2 の `BrokenAssert` が `assert` の文を出したか、結果が何行目で止まったか（ノートが最後の行を `LANG-DIAG` に出すようにしたので、次の run のログで読める）。

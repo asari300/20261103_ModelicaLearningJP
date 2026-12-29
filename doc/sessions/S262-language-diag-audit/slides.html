@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S262 diag の 2 ページの独立監査と omc 1.27.2 の文面の反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S262 diag の独立監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S262 · 2026-12-29 · 言語と道具</span>
+  <h1>L1-5・L2-8 の独立監査</h1>
+  <p class="lead">書き手の試験を根拠にせず、数字・対応表・段・仕様を自分で数え直し、CI の omc 1.27.2 の文面を入れた。</p>
+  <div class="big">確認できた指摘は <b>9 件</b>。数字と最大マッチングは<b>全部一致</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>2 ページと演習・ノート・モデル 19 本・記録・最大マッチングの実装の監査</li>
+    <li>main の CI（run 52452157985、omc 1.27.2）の診断の文面を写し、版の記述に反映</li>
+    <li>見つけた誤りは、失敗する試験で再現してから直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘</span>
+  <h1>主な指摘</h1>
+  <table>
+    <tr><th>場所</th><th>書いてあったこと</th><th>事実</th></tr>
+    <tr><td>L1-5</td><td>位置は誤りを含む式の範囲</td><td>名指しした変数の宣言の行を指す診断がある</td></tr>
+    <tr><td>L1-5</td><td><code>Warning:</code> は結果が出る</td><td><code>Error:</code> と並ぶ <code>Warning:</code> は結果が出ない</td></tr>
+    <tr><td>L1-5</td><td>式が最も少ない変数を疑う</td><td><code>SingFew</code> は当てはまらない（候補は 3 つ）</td></tr>
+    <tr><td>L2-8</td><td>つなぎ忘れで足りない形は作れない</td><td><code>flow</code> の無いコネクタなら作れる</td></tr>
+    <tr><td>L2-8</td><td><code>flow</code> の側の説明だけ</td><td>診断が言うのは温度の側。語 <code>structurally singular</code> は出ない</td></tr>
+    <tr><td>S261 の読み</td><td>1.27.2 のログに assert の文が無い</td><td>手元の版でも同じ記録には出ない。証拠にならない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>確かめ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="独立の計算と平坦化した式と実行から試験へ">
+    <rect class="svg-box" x="30" y="30" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="66" text-anchor="middle">独立の厳密解</text>
+    <rect class="svg-box" x="30" y="100" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="136" text-anchor="middle">平坦化 → 総当たり</text>
+    <rect class="svg-box" x="30" y="170" width="220" height="60" rx="10"/>
+    <text class="svg-text-b" x="140" y="206" text-anchor="middle">omc の再実行・CI の写し</text>
+    <line class="svg-line" x1="250" y1="60" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="130" x2="520" y2="130"/>
+    <line class="svg-line" x1="250" y1="200" x2="520" y2="130"/>
+    <rect class="svg-box-accent" x="520" y="90" width="250" height="80" rx="10"/>
+    <text class="svg-text-b" x="645" y="136" text-anchor="middle">新しい試験 28 件</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">1.27.2</span>
+  <h1>CI の 1.27.2 で分かったこと</h1>
+  <ul>
+    <li>checkModel は、式の数が合わない 6 モデルでも成功と数だけを返し、<code>Too few</code>・<code>Too many</code> は実行の段で出る</li>
+    <li><code>ConnDoubleFix</code> の診断は 2 つの版で同じ文</li>
+    <li><code>BrokenAssert</code> は結果が出た。文を出したかは分からない</li>
+    <li>パラメータにそのまま等しい変数の列は csv に出ない（原因は【未確認】）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>次の run のログで、<code>BrokenAssert</code> の 1.27.2 の行数を読む</li>
+    <li>列が出なかった変数は、モデルを書き直さず「在れば見る」のまま（既定）</li>
+    <li><code>flow</code> の無いコネクタの例は、教材のモデルにしない（既定）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
