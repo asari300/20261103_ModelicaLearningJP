@@ -37,7 +37,7 @@
 
 ![段ごとの時間と層の数](../../../data/language-performance-fig/l213_stages.svg)
 
-どの N も 3 回の中央値です。N が 80 倍で全体は 5.9 倍にとどまり、C のコンパイルが全体の 95%（N = 10）から 75%（N = 800）を占めます。N が小さいと 0.6 s 台で動かず、コンパイラを起こす固定の分があると読めます。式を並べる段は N にほぼ比例して伸び、バックエンドは 48 倍でした。式の数は N と同じです（`checkModel`）。
+どの N も 3 回の中央値です。N が 80 倍で全体は 5.9 倍にとどまり、C のコンパイルが全体の 95%（N = 10）から 75%（N = 800）を占めます。N が小さくても 0.6 s 台より短くならず、コンパイラを起こす固定の分があると読めます。式を並べる段は N にほぼ比例して伸び、バックエンドは 48 倍でした。式の数は N と同じです（`checkModel`）。
 
 実行は、刻みの数 × 1 回の手間では説明しきれません。N = 10 から 800 で、刻みは 2.7 倍、右辺の呼び出しは 2.8 倍なのに、実行の時間は 33 倍でした。N = 800 の LOG_STATS では、ヤコビアンの評価は 45 回で 5.2 ms、ソルバー自身（コールバックを除く）が 384 ms で、時間の大半は右辺でもヤコビアンの評価でもなく積分法の内側にありました。理由は【未確認】です（線形代数だと決めつけません）。実行の時間は、実行体の内側の total より 10〜66 ms 長く、内訳は【未確認】です。
 
@@ -63,7 +63,7 @@
 
 ## プロファイラの読み方
 
-非線形の表面の釣り合いを 1 つ持つ壁 `WallLoop`（N = 50）を `--profiling=blocks+html` で動かすと、`run_prof.json` の時間から、結果ファイルの作成が 51.3%、時間刻みが残りの 37.2%、初期化が 9.5% という内訳が引けました。式の塊は 2 つで、番号 153 は 2382 回呼ばれて 0.451 ms（6.7%）です。`.xml` が 153 を変数 `Ts` に結びつけ、非線形の方程式を解く塊と読めます。ODE だけの壁には、この塊がありません。手引きは、実行時間の 5〜25% の費用が増えると書きます [1350]。`blocks` で動かした `WallDirect`（N = 200）は 74.5 ms で、旗なしの 58.9 ms より 26% 長く、1 回なので幅は言えません。
+非線形の表面の釣り合いを 1 つ持つ壁 `WallLoop`（N = 50）を `--profiling=blocks+html` で動かすと、`run_prof.json` の時間から、結果ファイルの作成が 51.3%、初期化が 9.5%、残り（時間刻みなど）が 34.6% という内訳が引けました。式の塊は 2 つで、番号 153 は 2382 回呼ばれて 0.451 ms（6.7%）です。`.xml` が 153 を変数 `Ts` に結びつけ、非線形の方程式を解く塊と読めます。ODE だけの壁の塊は見ていません【未確認】。手引きは、実行時間の 5〜25% の費用が増えると書きます [1350]。`blocks` で動かした `WallDirect`（N = 200）は 74.5 ms で、旗なしの 58.9 ms より 27% 長く、1 回なので幅は言えません。
 
 ## 時間は変わる: 測り方の約束
 
@@ -101,6 +101,6 @@ python3 src/Modelica/language-experiments/tools/refresh_performance.py size
 - 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。手引きの取得は 4 回（simulationflags・scripting_api・profiler の 3 回が 200、`omcflags.html` が 404）。
 - [1350] [OpenModelica 利用者の手引き 1.27: Modelica Performance Analyzer](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/profiler.html)（確認日 2026-12-30。本文を取得した。`--profiling` の値、出力の `_prof.html`・`_prof.xml`、5〜25% の費用を読んだ）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-30。`-cpu`・`-clock`・`-lv` の `LOG_STATS` の項を読んだ）。
-- [1217] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-30。`simulate` の引数 `cflags` と戻り値 `SimulationResult` の 7 つの時間、手引きの例の値を読んだ。台帳の既存の項目に、この項を足して読んだ）。
+- [1217] [OpenModelica 利用者の手引き 1.27: Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-30。`simulate` の引数 `cflags` と戻り値 `SimulationResult` の 7 つの時間、手引きの例の値を読んだ）。
 - CI: run 52509959547・52511427736（同じ中身の step が 1141 s 以上と 826 s、比 1.43。`doc/sessions/S276-ci-openmodelica-timeout/解説書.md`）。`data/ci-run-numbers-2026-12/` の一覧から読んだ。
 - 【未確認】7 つの時間の定義。N = 800 の実行が積分法の内側で長くなる理由。実行体の外側の 10〜66 ms の内訳。`blocks+html` の実行の時間に html の作成が入るか。`-cpu` の `$cpuTime` が 1 回の実行で LOG_STATS の total と一致する理由。`--profiling=all_perf` など。1.27.2 での値と、手引きに無い旗。

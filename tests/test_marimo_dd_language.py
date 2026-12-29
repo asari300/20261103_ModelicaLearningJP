@@ -32,7 +32,7 @@ PAGE_OF = {'dd_language_arrays.py': ('l1-1-arrays-for.md', 'l1-2-record-enum.md'
            'dd_language_names.py': ('l2-3-name-lookup.md', 'l2-4-inner-outer.md', 'l2-6-media-structure.md'),
            'dd_language_analysis.py': ('l1-6-linearize.md', 'l2-10-poles-tf.md', 'l2-12-compare-results.md', 'l3-6-regression-tests.md'),
            'dd_language_data.py': ('l1-7-result-files.md', 'l2-11-time-tables.md', 'l3-3-external-functions.md'),
-           'dd_language_tools.py': ('l3-5-library-conventions.md', 'l3-7-omedit.md')}
+           'dd_language_tools.py': ('l3-5-library-conventions.md', 'l3-7-omedit.md', 'l2-13-performance.md')}
 # S282: 読むだけのページのノート。omc のセル（run_button・STRICT の照合）を持たない。OMEdit も omc も動かさない。この表のノートは、下の omc の形の検査を外し、代わりに「omc を呼ばない」ことを見る
 NO_OMC = {'dd_language_tools.py'}
 # ノートごとの、STRICT の照合を呼ぶ式（omc のセルで 1 回だけ。run_button か STRICT の後ろ）

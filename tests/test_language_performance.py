@@ -116,7 +116,7 @@ end SimulationResult;'''      # the example of the Scripting API chapter of the 
     def test_the_written_wall_is_the_generated_text_and_has_no_for_loop(self):
         text = (ROOT / 'src/Modelica/language-experiments/tools/WallWritten.mo').read_text(encoding='utf-8')
         self.assertEqual(text, P.written_wall())
-        self.assertNotRegex(text, r'\bfor\b.*\bloop\b')
+        self.assertNotRegex(text.split('\nequation\n', 1)[1], r'\bfor\b')           # the description says `no for loop`; the equations have none
         eqs = re.findall(r'^  C \* der\(T\[(\d+)\]\)', text, re.M)
         self.assertEqual([int(i) for i in eqs], list(range(1, P.WALL_N + 1)))
         self.assertIn(f'Real T[{P.WALL_N}]', text)
@@ -257,7 +257,7 @@ class Record(unittest.TestCase):
         parts = [PROFILE[k] for k in ('overheadTime', 'preinitTime', 'initTime', 'eventTime', 'outputTime')]
         steps = PROFILE['totalTime'] - sum(parts)
         self.assertAlmostEqual(PROFILE['outputTime'] / PROFILE['totalTime'], 0.513, places=3)
-        self.assertAlmostEqual(steps / PROFILE['totalTime'], 0.372, places=3)
+        self.assertAlmostEqual(steps / PROFILE['totalTime'], 0.346, places=3)
         self.assertAlmostEqual(PROFILE['initTime'] / PROFILE['totalTime'], 0.095, places=3)
         blocks = {b['id']: b for b in PROFILE['profileBlocks']}
         self.assertEqual(sorted(blocks), [0, 153])
@@ -363,13 +363,13 @@ class Page(unittest.TestCase):
         self.assertIn('1.26 s から 0.578 s', TEXT)
 
     def test_the_profile_numbers_the_text_states(self):
-        self.assertIn('結果ファイルの作成が 51.3%、時間刻みが残りの 37.2%、初期化が 9.5%', TEXT)
+        self.assertIn('結果ファイルの作成が 51.3%、初期化が 9.5%、残り（時間刻みなど）が 34.6%', TEXT)
         self.assertIn('番号 153 は 2382 回呼ばれて 0.451 ms（6.7%）', TEXT)
         self.assertEqual(f"{PROFILE['profileBlocks'][1]['time'] * 1000:.3f}", '0.451')
         base = P.repeats(ROWS, group='form', model='WallDirect')['timeSimulation'][0]
         prof = f(one(group='profile'), 'timeSimulation')
-        self.assertEqual((ms(prof), ms(base), f'{(prof / base - 1) * 100:.0f}'), ('74.5', '58.9', '26'))
-        self.assertIn('74.5 ms で、旗なしの 58.9 ms より 26% 長く', TEXT)
+        self.assertEqual((ms(prof), ms(base), f'{(prof / base - 1) * 100:.0f}'), ('74.5', '58.9', '27'))
+        self.assertIn('74.5 ms で、旗なしの 58.9 ms より 27% 長く', TEXT)
 
     def test_the_spreads_the_text_states(self):
         total = [sized(n)['timeTotal'][1] for n in SIZES]
@@ -414,7 +414,7 @@ class Page(unittest.TestCase):
 
     def test_the_sources_are_in_the_ledger_and_the_references(self):
         ledger = json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))
-        item = next(i for i in ledger['items'] if i['id'] == 1350)
+        item = next(i for i in ledger['sources'] if i['id'] == 1350)
         self.assertEqual((item['read_level'], item['url']), ('body', 'https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/profiler.html'))
         self.assertEqual(S.reference_urls()[1350], item['url'])
         for n in (310, 1217, 1350):
@@ -441,7 +441,11 @@ class Notebook(unittest.TestCase):
 
     def test_every_setting_of_the_record_has_a_label_the_notebook_can_list(self):
         d = P.distinct(ROWS)
-        self.assertEqual(len(d), len({lab for lab, _ in d.values()}))        # the labels are distinct, so a dropdown can tell them apart
+        by_label = {}
+        for label, where in d.values():
+            by_label.setdefault(label, []).append({k: v for k, v in where.items() if k != 'group'})
+        for label, wheres in by_label.items():
+            self.assertTrue(all(w == wheres[0] for w in wheres), label)        # one label never stands for two different settings
         for label, where in d.values():
             self.assertTrue(P.runs_of(ROWS, **where), label)
 
