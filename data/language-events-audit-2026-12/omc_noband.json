@@ -1,0 +1,55 @@
+{
+ "omc": "v1.28.0-dev.beta.2+cmake",
+ "stop2000_noEventEmit": {
+  "args": [
+   "-noEventEmit",
+   "-lv=LOG_STATS",
+   "-override=stopTime=2000"
+  ],
+  "returncode": null,
+  "killed_at_limit": true,
+  "limit_s": 30,
+  "seconds": 30.0,
+  "log_bytes": 670,
+  "events_in_log": 0,
+  "first_event_time": null,
+  "last_event_time": null,
+  "distinct_event_times_up_to_1000": 0,
+  "log_head_chars": "LOG_STDOUT        | warning | simulation_input_xml.c: override variable name not found in model: stopTime\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n",
+  "result_file_bytes": 0
+ },
+ "stop3000_noEventEmit": {
+  "args": [
+   "-noEventEmit",
+   "-lv=LOG_STATS"
+  ],
+  "returncode": null,
+  "killed_at_limit": true,
+  "limit_s": 30,
+  "seconds": 30.0,
+  "log_bytes": 564,
+  "events_in_log": 0,
+  "first_event_time": null,
+  "last_event_time": null,
+  "distinct_event_times_up_to_1000": 0,
+  "log_head_chars": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STDOUT        | info    | Chattering detected around time 2043.30249579..2043.30249581 (100 state events in a row with a total time delta less than 3e-06, the smaller of the step size and 1e-09 times the simulation interval). This can be a performance bottleneck. Use -lv LOG_EVENTS for more information. The zero-crossing was: T < Ts\n",
+  "result_file_bytes": 0
+ },
+ "stop3000_events_noEventEmit": {
+  "args": [
+   "-noEventEmit",
+   "-lv=LOG_EVENTS"
+  ],
+  "returncode": -25,
+  "killed_at_limit": false,
+  "limit_s": 20,
+  "seconds": 16.0,
+  "log_bytes": 209715200,
+  "events_in_log": 1961985,
+  "first_event_time": "2043.30249579",
+  "last_event_time": "2043.30282546",
+  "distinct_event_times_up_to_1000": 1000,
+  "log_head_chars": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_EVENTS        | info    | status of relations at time=0\n|                 | |       | | [1] (pre:  true)  true = T < Ts\nLOG_EVENTS        | info    | status of zero crossings at time=0\n|                 | |       | | [1] (pre: false)  true = T < Ts\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.30249579\n|                 | |       | | [1] T < Ts\nLOG_EVENTS        | info    | state event at time=2043.3024",
+  "result_file_bytes": 0
+ }
+}

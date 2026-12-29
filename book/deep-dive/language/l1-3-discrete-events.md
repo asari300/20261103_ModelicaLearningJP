@@ -24,13 +24,13 @@ elsewhen T < Tlow then
 end when;
 ```
 
-`when` の中の式は、条件が偽から真に変わった瞬間だけ働き、次の事象まで `heater` は前の値を保ちます。仕様はこれを、条件を `edge` で受ける if 式に `pre` を組み合わせた式と同じ意味だと説明します [1155]。この書き方（`ThermoWhen`）を、そのまま `if` と `pre` で書いたのが次です（`ThermoIfPre`）。
+`when` の中の式は、条件が偽から真に変わった瞬間だけ働き、次の事象まで `heater` は前の値を保ちます。仕様はこれを、条件を `edge` で受ける if 式に `pre` を組み合わせた式と同じ意味だと説明します [1155]。この書き方（`ThermoWhen`）を `if` と `pre` で書いたのが次です（`ThermoIfPre`）。仕様の対応と違い、`edge` で受けず、条件が真の間は常に代入する形です（`edge` で受けると下の `ThermoNoInit` と同じ動きでした）。
 
 ```modelica
 heater = if T < Tlow then true elseif T > Thigh then false else pre(heater);
 ```
 
-どちらも式 3 本・変数 3 個で、20000 s までに 7 回入切し、厳密な折れ線の解との室温の最大誤差は 2.1e-8（全部の行）、積算時間（ヒーターが入だった時間）は 10380.55 s で一致しました。`pre(heater)` の最初の値は `start` で決まるので、`start = false, fixed = true` と書いて決めます。違いは読み方です。`when` は「事象のときだけ代入する」、`if` は「常に成り立つ式」で、帯の中の値は `pre` で保ちます。`when` の中に書けるのは、`v = 式`、関数呼び出し、`assert`・`terminate`・`reinit`、これらを含む `for`・`if` で、`when` の入れ子は書けません [1155]。omc の事象は 15 回でした。関係式 `T < Tlow` と `T > Thigh` が 1 回の入切ごとに 2 度変わり、最初の上昇で `T < Tlow` が 1 度変わるので、2 × 7 + 1 です。
+どちらも式 3 本・変数 3 個で、20000 s までに 7 回入切し、厳密な折れ線の解との室温の最大誤差は 2.1e-8（全部の行）、積算時間（ヒーターが入だった時間）は 10380.55 s で一致しました。`pre(heater)` の最初の値は `start` で決まるので、`start = false, fixed = true` と書いて決めます。違いは読み方です。`when` は「事象のときだけ代入する」、`if` は「常に成り立つ式」で、帯の中の値は `pre` で保ちます。`when` の中に書けるのは、`v = 式`、関数呼び出し、`assert`・`terminate`・`reinit`、これらを含む `for`・`if` で、`when` の入れ子は書けません [1155]。omc の事象は 15 回でした。`-lv=LOG_EVENTS` で見ると、最初の上昇（1426.70 s）で `T < Tlow` の事象が 1 回、7 回の入切の時刻ごとに、入切を決めた関係式（`T > Thigh` か `T < Tlow`）の事象が同じ時刻に 2 回出て、2 × 7 + 1 です（2 回出る理由は読んでいません）。
 
 ## pre・edge・change・initial()
 
@@ -38,7 +38,7 @@ heater = if T < Tlow then true elseif T > Thigh then false else pre(heater);
 
 ## reinit は状態を事象で書き換える
 
-`reinit(x, 式)` は `when` の中だけで、状態 `x` に値を入れ直します。1 つの変数に使える `when` は 1 つです [1155]。`ThermoReinit` は、ヒーターの積算エネルギー `E` が 2 MJ に達したら 0 に戻します。20000 s までに 2 回戻り、最後の `E` は 500 W × 10380.55 s − 2 × 2 MJ = 1190276 J で、全部の行で 2 MJ を超えませんでした。
+`reinit(x, 式)` は `when` の中だけで、状態 `x` に値を入れ直します。1 つの変数に `reinit` を書けるのは 1 つの `when` 方程式で（`elsewhen` の枝は数えません）[1155]、2 つの `when` に書いても omc は誤りにしませんでした。`ThermoReinit` は、ヒーターの積算エネルギー `E` が 2 MJ に達したら 0 に戻します。20000 s までに 2 回戻り、最後の `E` は 500 W × 10380.55 s − 2 × 2 MJ = 1190276 J で、全部の行で 2 MJ を超えませんでした。
 
 ## ヒステリシスの幅と事象の数
 
@@ -51,18 +51,18 @@ heater = if T < Tlow then true elseif T > Thigh then false else pre(heater);
 | 4.4〜4.6 | 109 | 219 | 4806 | 323.28 | 0.4500 |
 | 4.45〜4.55 | 218 | 437 | 8548 | 161.62 | 0.4500 |
 
-幅を 3 から 0.1 へ 30 分の 1 にすると、入切は 31 倍、刻みは 13 倍です。デューティは 0.45（= 4.5 ÷ 10、帯の中心の室温を、入のときの到達温度で割った値）に近づきます。記録した 4 つの幅では、入切は幅にほぼ反比例して増えました。帯をなくす（幅を 0 にする）と事象は増え続け、止まりませんでした（帯の無い `if T < Ts` 型を 3000 s まで動かしたところ、150 s 待っても終わらず止めました。記録は取っていません）。帯の幅は事象の数を決める設計の値です。
+幅を 3 から 0.1 へ 30 分の 1 にすると、入切は 31 倍、刻みは 13 倍です。デューティは 0.45（= 4.5 ÷ 10、帯の中心の室温を、入のときの到達温度で割った値）に近づきます。記録した 4 つの幅では、入切は幅にほぼ反比例して増えました。帯をなくす（幅を 0 にする）と事象は増え続け、止まりません。帯の無い `heater = T < Ts`（`NoBand`）を 3000 s まで動かすと、室温が `Ts` に着く 2043.30 s で事象が続き、30 s 待っても終わらず止めました。ログ付きの 16 s で事象は約 196 万回、時刻は 0.0003 s しか進みません。omc は `Chattering detected` と言うだけです。帯の幅は事象の数を決める設計の値です。
 
 ## よくある誤り
 
-- 「条件が最初から真でも `when` は働く」: 仕様は `when` の条件から作る内部の Boolean の最初の値を、条件の `start` の値（開始時の値）にそろえるので、開始時に条件が真でも `edge` にならず、`when` は働きません [1155]。`ThermoNoInit` は 0 度から始めて条件 `T < Tlow` が最初から真なので、`heater` は偽のままで、室温は 0 のまま、事象は 0 回でした。`when initial()` を足すか、`heater` の `start` を真にします（`ThermoStartOn` は `ThermoWhen` と同じ結果）。
+- 「条件が最初から真でも `when` は働く」: 仕様は `when` の条件から作る内部の Boolean の最初の値を、条件を `start` 属性で評価した値にそろえるので、開始時に条件が真でも `edge` にならず、`when` は働きません [1155]。`ThermoNoInit` は `T(start = 0, fixed = true)` で、`start` 属性と初期値が同じです。条件 `T < Tlow` が最初から真なので、`heater` は偽のままで、室温は 0 のまま、事象は 0 回でした。`start` 属性と初期値が違う形（`T(start = 10)` に初期方程式 `T = 0`）では、仕様の式の読みと omc が食い違いました。`when initial()` を足すか、`heater` の `start` を真にします（`ThermoStartOn` は `ThermoWhen` と同じ結果）。
 - 「同じ変数を 2 つの `when` で定めてよい」: `BrokenTwoWhens` は式 3 本・変数 2 個で、`Too many equations, over-determined system.` と言います。仕様は 2 つの `when` が同じ変数を定めることを禁じ、`elsewhen` で優先順位を付けるよう勧めます [1155]。
 - 「`when` の中に微分方程式を書ける」: `BrokenDerInWhen` は `Invalid left-hand side of when-equation: C*der(T).` と言います。連続の式の切り替えは式の右辺の `if` に書きます。
-- 「切替の条件が自分の結果を読んでも、事象で収まる」: `BrokenLoop` はセンサーの値が `heater` に依り、`heater` がセンサーの値に依る形で、矛盾のない値がありません。omc は 20 回の事象の反復で止め（`-mei` の既定値、[310]）、結果は 600 s の行までしか出ませんでした。
+- 「切替の条件が自分の結果を読んでも、事象で収まる」: `BrokenLoop` はセンサーの値が `heater` に依り、`heater` がセンサーの値に依る形で、矛盾のない値がありません。omc は 20 回の事象の反復で止め（`-mei` の既定値、[310]）、結果は 600 s の行までしか出ませんでした。矛盾が始まる 421.44 s より先は、600 s の行も式を満たしません。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/events/`](../../../src/Modelica/language-experiments/events/ThermoWhen.mo)、記録は [`data/language-events/`](../../../data/language-events/switching.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。**1.27.2 では未実行**で、main に入ったあとの CI の実行で、室温・積算時間・`E`（状態）の厳密解との差を照合します。許容は温度 1e-6 度、積算時間 0.01 s で、Tolerance の 1000 倍より緩めました（事象の時刻は二分法で決まり、測定では 1 回の入切で 1e-6 s ずれました）。入切の変数・カウンター・事象の数は、列が在れば見ます。ノートは `src/marimo/dd_language_events.py` です。
+モデルは [`src/Modelica/language-experiments/events/`](../../../src/Modelica/language-experiments/events/ThermoWhen.mo)、記録は [`data/language-events/`](../../../data/language-events/switching.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`）です。1.27.2 は CI（run 52464546783）で動かし、室温・積算時間・`E` の厳密解との差の照合が通りました。許容は温度 1e-6 度、積算時間 0.01 s で、Tolerance の 1000 倍より緩めました（事象の時刻は二分法で決まり、測定では 1 回の入切で 1e-6 s ずれました）。`heater`・`nOn`・`nSwitch`・`nReset` の列も 1.27.2 の csv にあり、値が合いました。事象・刻みは下の表です。ノートは `src/marimo/dd_language_events.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/events/refresh_language_events.py
@@ -70,6 +70,26 @@ python3 src/Modelica/language-experiments/events/refresh_language_events.py
 ```
 
 1 本目は手元の omc で記録を書き直し、2 本目は記録と本文の数字を照合します（omc は動かしません）。
+
+2 つの版の `-lv=LOG_STATS` の行です（状態事象・時間事象・刻み・棄却。1.27.2 は CI のログ）。
+
+| モデル | 手元の 1.28.0-dev.beta.2 | 1.27.2 |
+| --- | --- | --- |
+| `ThermoWhen`・`ThermoIfPre`・`ThermoStartOn`・`ThermoCount` | 15・0・661・9 | 同じ |
+| `ThermoWhen`（帯 4〜5 度） | 45・0・1370・14 | 同じ |
+| `ThermoReinit` | 17・0・838・0 | 同じ |
+| `ThermoNoInit` | 0・0・18・0 | 同じ |
+| `BrokenLoop` | 統計の行なし（実行が止まる） | 同じ |
+
+壊した例と警告で見つかった違いです。
+
+| 項目 | 手元の 1.28.0-dev.beta.2 | 1.27.2 |
+| --- | --- | --- |
+| 壊した 3 本（`BrokenTwoWhens`・`BrokenDerInWhen`・`BrokenNoEventWhen`） | 結果なし | 結果なし。鍵の語は同じ |
+| `BrokenDerInWhen` の文 | `C*der(T)` | `C * der(T)` |
+| `BrokenTwoWhens` の検査 | 数のあとに `Error: The model has 1 equation(s) too many.` | `completed successfully` と数（式 3・変数 2）だけ |
+| `BrokenLoop` | 検査が通り、結果の列がある | 同じ。最後の行は次の run のログで読む |
+| `ThermoCount` | 警告『初期条件が足りない』（`heater` に `start` が無い。`start = false, fixed = true` を足しても入の数は 3） | 同じ警告 |
 
 ## もっと深く
 
@@ -81,8 +101,9 @@ python3 src/Modelica/language-experiments/events/refresh_language_events.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は未実行。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52464546783（`openmodelica` ジョブ。ジョブ全体は、別のノートの 1 件で失敗。この 2 ページのモデルを動かすノートは通った）のログで確かめた。写しは `data/language-ci-1272/diag_run52464546783.csv`。
+- 監査の実験（手元の 1.28.0-dev）: 帯の無い切替 `NoBand`、`start` 属性が初期値と違う形、2 つの `when` の `reinit`、`edge` で受ける `IfEdge` は `data/language-events-audit-2026-12/`（`probes/`・`omc_probes.json`・`omc_noband.json`）。
 - [1155] [Modelica Language Specification 3.6 の第 8 章 Equations](https://specification.modelica.org/maint/3.6/equations.html)（確認日 2026-12-29。8.3.5 の when、8.3.5.1（when と if・edge・pre の対応、条件の start 値）、8.3.5.3（when の中の式の形）、8.3.5.4（二重の when と elsewhen）、8.3.6 の reinit を読んだ）。
 - [1156] [Modelica Language Specification 3.6 の第 3 章 Operators and Expressions](https://specification.modelica.org/maint/3.6/operators-and-expressions.html)（確認日 2026-12-29。3.7.5 の initial・pre・edge・change・reinit を読んだ）。
 - [310] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-lv=LOG_STATS`、`-mei`、`-noEventEmit` の説明を読んだ）。
-- 【未確認】1.27.2 での新しいモデルの結果と、統計の行の書式。`-lv=LOG_STATS` の事象の数え方の定義。帯の無い切替で omc が先に進まない原因（記録なし）。
+- 【未確認】`-lv=LOG_STATS` の事象の数え方の定義。1 回の入切で同じ関係式の事象が 2 回出る理由。`BrokenLoop` の 1.27.2 の最後の行（次の run のログに出す）。帯の無い切替の 1.27.2 での挙動（動かしていない）。
