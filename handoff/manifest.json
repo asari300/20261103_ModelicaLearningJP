@@ -1,6 +1,6 @@
 {
-  "git_base": "93c25a7236ddfbdd320ddf56a8b00a0a90a4f572",
-  "created_utc": "2026-12-29T07:00:28.939806+00:00",
+  "git_base": "7ab702a22c00e8b613c5d8ad21d780f66b3e21fa",
+  "created_utc": "2026-12-29T07:09:50.383618+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -494,8 +494,8 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 24445,
-      "sha256": "005385578b02f9406300871cd579f3e8335276c1080971baca451636d49543d3"
+      "size": 25044,
+      "sha256": "9effd73cac0445b64f8e886bd67922c1c1ac2aba2ca1e4992c4a97cc101c0252"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
@@ -834,13 +834,13 @@
     },
     {
       "path": "book/deep-dive/language/l2-3-name-lookup.md",
-      "size": 9426,
-      "sha256": "5bd6a9107ca0340f5725245efff20bffa692ea16356cc49f881bc0d6adc8a00f"
+      "size": 9620,
+      "sha256": "2b815d9c4c5052c34d561aa5faf9ea2ead9578ede0f8e3039a8edd71a6c0387b"
     },
     {
       "path": "book/deep-dive/language/l2-4-inner-outer.md",
-      "size": 10060,
-      "sha256": "263c0bfd879e9933f8d5010581119dd311042f8a879a18b5b4db1eb592aad2a7"
+      "size": 10334,
+      "sha256": "f2376dc554ae18b27e6219a8810a5e00ef71a2ae463038344a99d0beb7440f39"
     },
     {
       "path": "book/deep-dive/language/l2-7-smooth-noevent.md",
@@ -9174,8 +9174,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 209047,
-      "sha256": "4120c67241cbbce52a42f071287a895495eda4afe3298c2404b8c13b170b1d02"
+      "size": 209356,
+      "sha256": "09b3e26691f2edcecc53120ac24ae56886a861072101d1379d1a203e8cdd54df"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -9429,8 +9429,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 205751,
-      "sha256": "8d9a7cae43167d4277e1e5041d8fa743532c1ff5d835c7fe3d5cb9cf46f06cc3"
+      "size": 206698,
+      "sha256": "adb85b8718f30cfb8ef002655d68391614a903e45ef0c4f22b05c212ab878923"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -11934,8 +11934,8 @@
     },
     {
       "path": "doc/sessions/S257-language-names-first/\u89e3\u8aac\u66f8.md",
-      "size": 6955,
-      "sha256": "eca395dc6a85abf913986ee1a8dbcb7e984f74353d8f1fb29ea69387c415e436"
+      "size": 7236,
+      "sha256": "0470c5f53a4292d6d52530d03a51b23bceacdd3a46bd5471c7ac4eee92a4f877"
     },
     {
       "path": "doc/sessions/S258-language-arrays-1272-columns/slides.html",
@@ -11986,6 +11986,16 @@
       "path": "doc/sessions/S262-language-diag-audit/\u89e3\u8aac\u66f8.md",
       "size": 4697,
       "sha256": "3deb770c4ed4d10a301622eb5157fb6da9d4ed754c4986a308a6d7124adf35a5"
+    },
+    {
+      "path": "doc/sessions/S264-language-names-1272-final/slides.html",
+      "size": 4114,
+      "sha256": "d97b58762a74f5537c89ed22fbbea9266582e73b3ce052adfb0eb70d50359efd"
+    },
+    {
+      "path": "doc/sessions/S264-language-names-1272-final/\u89e3\u8aac\u66f8.md",
+      "size": 6950,
+      "sha256": "cc140ed614b8692ca0e551c891136dab6598c4a3434e114bbd7120efa4e6078d"
     },
     {
       "path": "doc/sessions/_template/slides.html",
@@ -12713,9 +12723,14 @@
       "sha256": "aa025cee0ea82d73c18169b8bcb91bae070c1523cbedc7d5b479d76587762687"
     },
     {
+      "path": "doc/yomiyasu/2026-12-29-S264-language-names-1272-final.md",
+      "size": 1307,
+      "sha256": "5ee76fa6f8d7a786f07ea88455bb983481ab777cef38fae09f3081a5f589dc65"
+    },
+    {
       "path": "doc/yomiyasu/README.md",
-      "size": 44126,
-      "sha256": "90dddd5299493d776a3961e84d7d39a1f199a5027110b08b55bd6ac7a91dd1e1"
+      "size": 44444,
+      "sha256": "e9d0f2e38292144a133cd24d20e585a173d7bb2eae088959114a421fb7223bdc"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -14053,6 +14068,11 @@
       "sha256": "83a3ff7aaf012dd03d739e0425fc9ca82d81ed80dc4388628ad91cf89be331a7"
     },
     {
+      "path": "log/work/2026-12-29-s264-language-names-1272-final.md",
+      "size": 5554,
+      "sha256": "5f70ad568adaab447a423ab17295cd2fc6f66a7399134bd19c65e91975c35875"
+    },
+    {
       "path": "log/work/_TEMPLATE.md",
       "size": 1114,
       "sha256": "e2d5af824103a353f255bf9823b7be5c2f249b4bde344b522156e6aaa42b2299"
@@ -15304,8 +15324,8 @@
     },
     {
       "path": "src/Modelica/language-experiments/names/refresh_names.py",
-      "size": 6387,
-      "sha256": "59631fc5b52f8409509abecdb74e75bbeeaf5b8cf7dd0a845108eaf43016ee9d"
+      "size": 6391,
+      "sha256": "dc9e8a949cc8e09b5a55769bd5a6f8fe73ffd833e6831dd689e4b62cb23604b4"
     },
     {
       "path": "src/Modelica/model_counts.py",
@@ -16239,8 +16259,8 @@
     },
     {
       "path": "src/Python/language/names.py",
-      "size": 5814,
-      "sha256": "a40d05cc91e011cda70048a2730e915306908eb19e153c290aa4fa3ce181f7ca"
+      "size": 6546,
+      "sha256": "1dc08d762c81e55c7bad06c4a80559108b376b45461235f4101f995d3dc42bb6"
     },
     {
       "path": "src/Python/language/omc_run.py",
@@ -16749,8 +16769,8 @@
     },
     {
       "path": "src/marimo/_dd_language.py",
-      "size": 59170,
-      "sha256": "c8e3283924d0e15bdacac879ef26f3eb62e6bace08ce198a964363e796decebc"
+      "size": 60322,
+      "sha256": "17f005f8778300f8cd928efa23d3ab941e0df2ab59b4500b07cdeb5bc3ca218e"
     },
     {
       "path": "src/marimo/_dd_optimization.py",
@@ -17049,8 +17069,8 @@
     },
     {
       "path": "src/marimo/dd_language_names.py",
-      "size": 9117,
-      "sha256": "1d698ced811f0f5621acfcb1a2a89653ee90dd79b68de2df4f7d288561053f0e"
+      "size": 9499,
+      "sha256": "894623c44936daf2057c4d59d2731440cd08253e6a87ac0360c5d2422065e494"
     },
     {
       "path": "src/marimo/dd_optimization_constrained.py",
@@ -17624,8 +17644,8 @@
     },
     {
       "path": "tests/test_language_arrays_l12_l21.py",
-      "size": 39043,
-      "sha256": "6fe5759eb4ca177f844ba891c0090e7e845d25d1a4981c2898ba3050e0972a1d"
+      "size": 39149,
+      "sha256": "0118a800650cf988ca425a75591623e45baadac553792826c91ec0447b6012e4"
     },
     {
       "path": "tests/test_language_diag.py",
@@ -17644,8 +17664,8 @@
     },
     {
       "path": "tests/test_language_names.py",
-      "size": 41249,
-      "sha256": "94193bcedb45bfddd17ee74e51f2bc7bfd8611a4e4b9d01276fc064c9961218f"
+      "size": 44948,
+      "sha256": "e24f7cde13fceefb89e53e01859406be340d020d0bfdbd657a8edf787d80b326"
     },
     {
       "path": "tests/test_marimo_common.py",
