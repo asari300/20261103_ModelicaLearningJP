@@ -23,23 +23,23 @@ external "C" q = ext_loss(G, Ti, To)
 end lossC;
 ```
 
-仕様は、`Include` を、外部関数の呼び出しに要るファイルを生成コードへ取り込む注釈とし、中身は C89 の記述とします [1300]。`Include` があるとき、プロトタイプは自動で作られず、`Include` に在るものと見なされます [1300]。この形は別のファイルが要らず、`ExtLoss` はそれだけで動きました（式 4・変数 4）。`T` の厳密解との最大誤差は 4.8e-9、`T` と `Tmo` の最大差は全部の行（22 行）で 0 でした。0 は手元の 1 回の結果で、C のコンパイラと最適化で末尾の桁が変わりうるので、CI では 1e-7（許容誤差の 1000 倍）以下を必須にします。
+仕様は `Include` を、外部関数の呼び出しに要るファイルを生成コードへ取り込む注釈とし、中身は C89 の記述とします [1300]。`Include` があるとき、プロトタイプは自動で作られず、`Include` に在るものと見なされます [1300]。この形は別のファイルが要らず、`ExtLoss` はそれだけで動きました（式 4・変数 4）。`T` の厳密解との最大誤差は 4.8e-9、`T` と `Tmo` の最大差は全部の行（22 行）で 0 でした。0 は手元の 1 回の結果で、C のコンパイラと最適化で末尾の桁が変わりうるので、CI では 1e-7（許容誤差の 1000 倍）以下を必須にします。
 
 ## 引数の対応
 
-既定の対応は、入力が `Real`→`double`、`Integer`・`Boolean`・列挙型→`int`、`String`→`const char *` で、出力は同じ型へのポインタです [1300]。戻り値が 1 つで、外部呼び出しを式（`q = ext_loss(...)`）で書けば、C の戻り値になります [1300]。呼び出しの引数は、成分の参照・定数・`size(配列, 次元)` だけが書けます [1300]。
+既定の対応は入力が `Real`→`double`、`Integer`・`Boolean`・列挙型→`int`、`String`→`const char *` で、出力は同じ型へのポインタです [1300]。戻り値が 1 つで、外部呼び出しを式（`q = ext_loss(...)`）で書けば、C の戻り値になります [1300]。呼び出しの引数は成分の参照・定数・`size(配列, 次元)` だけが書けます [1300]。
 
-配列は、明示の呼び出しでは大きさも自分で渡します。`ExtInterp` は表（L2-11 の 6 行）の線形補間を C で行い、`external "C" v = ext_interp(x, y, size(x, 1), u)` と書きます。C は `double ext_interp(const double *x, const double *y, size_t n, double u)` で、`size(…)` の引数は `size_t` です [1300]。配列は行優先で渡り、入力は `const` のポインタです [1300]。C の関数が入力を書き換えてはいけません [1300]。`ExtInterp` も `ExtLoss` と同じく、`T` の最大誤差は 1.3e-8 で、`Modelica` で書いた `ToutMo`・`QMo`・`Tmo` との差は全部の行（182 行）で 0 でした。
+配列は明示の呼び出しでは大きさも自分で渡します。`ExtInterp` は表（L2-11 の 6 行）の線形補間を C で行い、`external "C" v = ext_interp(x, y, size(x, 1), u)` と書きます。C は `double ext_interp(const double *x, const double *y, size_t n, double u)` で、`size(…)` の引数は `size_t` です [1300]。配列は行優先で渡り、入力は `const` のポインタです [1300]。C の関数が入力を書き換えてはいけません [1300]。`ExtInterp` も `ExtLoss` と同じく、`T` の最大誤差は 1.3e-8 で、`Modelica` で書いた `ToutMo`・`QMo`・`Tmo` との差は全部の行（182 行）で 0 でした。
 
 ## ExternalObject: 確保と解放
 
 C が呼び出しの間に持つ記憶は、`ExternalObject` から継ぐクラスにします。constructor と destructor の 2 つだけを持ち、constructor は最初の使用の前に 1 回、destructor は最後の使用の後に 1 回呼ばれます [1300]。C の側では `void *` です [1300]。
 
-`ExtObject` は、constructor が表を `malloc` で確保して写し、destructor が `free` します。評価の関数が回数を数え、`ModelicaFormatMessage` で出します。実行の記録では、constructor の `ext_tab_new: 6 points` が 2 回（外気温の表とヒーターの表）、destructor の `ext_tab_free: 966 evaluations` が実行の終わりに 2 回出ました。呼ばれた回数 966 は、ソルバーの刻みで決まる数で、教材の主張にはしません。`T` の最大誤差は 1.3e-8、`Tmo` との差は 0 でした。
+`ExtObject` は、constructor が表を `malloc` で確保して写し、destructor が `free` します。評価の関数が回数を数え、`ModelicaFormatMessage` で出します。実行の記録では constructor の `ext_tab_new: 6 points` が 2 回（外気温の表とヒーターの表）、destructor の `ext_tab_free: 966 evaluations` が実行の終わりに 2 回出ました。呼ばれた回数 966 は、ソルバーの刻みで決まる数で、教材の主張にはしません。`T` の最大誤差は 1.3e-8、`Tmo` との差は 0 でした。
 
 ## ヘッダから読む形（観察）
 
-`ExtLossH` は同じ C を `ext_loss.h` に置き、`Include = "#include \"ext_loss.h\""` と `IncludeDirectory = "modelica://ExtLossH/Resources/Include"` で読みます [1300]。手元の omc は、`.mo` の隣の `Resources/Include` を探し、同じ結果（誤差 4.8e-9、差 0）を出しました。この解決の規則は 1 つの配置の観察で、別の読み込み方や CI の版では【未確認】です。そこで CI でも観察にとどめ、必須にしません。`Library`（コンパイル済みのライブラリ）は読んだだけで、動かしていません。
+`ExtLossH` は同じ C を `ext_loss.h` に置き、`Include = "#include \"ext_loss.h\""` と `IncludeDirectory = "modelica://ExtLossH/Resources/Include"` で読みます [1300]。手元の omc は `.mo` の隣の `Resources/Include` を探し、同じ結果（誤差 4.8e-9、差 0）を出しました。この解決の規則は 1 つの配置の観察で、別の読み込み方や CI の版では【未確認】です。そこで CI でも観察にとどめ、必須にしません。`Library`（コンパイル済みのライブラリ）は読んだだけで、動かしていません。
 
 ## 壊した 3 つ
 
