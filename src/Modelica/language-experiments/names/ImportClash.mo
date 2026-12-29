@@ -9,6 +9,9 @@ package ImportClash
     import ImportClash.Lib1.v;
     constant Real v = 2;
     Real y = v;
+    Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+  equation
+    der(Iy) = y;
     annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
   end Use;
   annotation(uses(Modelica(version = "4.1.0")));

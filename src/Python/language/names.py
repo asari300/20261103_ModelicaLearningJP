@@ -29,26 +29,31 @@ def time_constant(g=G, k=1.0):
     return C / (k * g)
 
 
+def state_of(variable):
+    """The column that carries the value of `variable`: a state `I<variable>` with der(I) = variable over the 1 s run.  A variable that is bound only to a constant may be left out of the result csv by some versions (S258), a state is always there."""
+    return 'I' + variable
+
+
 # L2-3: model -> ({variable: value}, (equations, variables)).  The names of the models are the classes in NameLab.mo
 LOOKUP = {
-    'NameLab.Examples.FromEnclosing': ({'y': 1.0}, (1, 1)),
-    'NameLab.Examples.FromLocal': ({'y': 2.0}, (1, 1)),
-    'NameLab.Examples.FromInherited': ({'y': 3.0}, (1, 1)),
-    'NameLab.Examples.ImportQualified': ({'y': 10.0}, (1, 1)),
-    'NameLab.Examples.ImportRenamed': ({'y': 20.0}, (1, 1)),
-    'NameLab.Examples.ImportUnqualified': ({'y': 10.0}, (1, 1)),
-    'NameLab.Examples.QualifiedBeatsUnqualified': ({'y': 20.0, 'z': 11.0}, (2, 2)),
-    'NameLab.Examples.LocalBeatsUnqualified': ({'y': 2.0}, (1, 1)),
-    'NameLab.Examples.ImportNotInherited': ({'yp': 10.0, 'yc': 1.0}, (2, 2)),
-    'NameLab.Examples.LeadingDot': ({'y': 10.0, 'z': 5.0}, (2, 2)),
-    'NameLab.Sealed.WithImport': ({'y': 1.0}, (1, 1)),
-    'NameLab.Sealed.WithDot': ({'y': 1.0}, (1, 1)),
+    'NameLab.Examples.FromEnclosing': ({'y': 1.0}, (2, 2)),
+    'NameLab.Examples.FromLocal': ({'y': 2.0}, (2, 2)),
+    'NameLab.Examples.FromInherited': ({'y': 3.0}, (2, 2)),
+    'NameLab.Examples.ImportQualified': ({'y': 10.0}, (2, 2)),
+    'NameLab.Examples.ImportRenamed': ({'y': 20.0}, (2, 2)),
+    'NameLab.Examples.ImportUnqualified': ({'y': 10.0}, (2, 2)),
+    'NameLab.Examples.QualifiedBeatsUnqualified': ({'y': 20.0, 'z': 11.0}, (4, 4)),
+    'NameLab.Examples.LocalBeatsUnqualified': ({'y': 2.0}, (2, 2)),
+    'NameLab.Examples.ImportNotInherited': ({'yp': 10.0, 'yc': 1.0}, (4, 4)),
+    'NameLab.Examples.LeadingDot': ({'y': 10.0, 'z': 5.0}, (4, 4)),
+    'NameLab.Sealed.WithImport': ({'y': 1.0}, (2, 2)),
+    'NameLab.Sealed.WithDot': ({'y': 1.0}, (2, 2)),
 }
 
 # The two models whose result depends on a feature that an older omc may not have, so CI does not require them (the value is checked when a result comes out)
 LOOKUP_VERSION_DEPENDENT = {
-    'NameLab.Examples.ImportMulti': ({'y': 41.0}, (1, 1)),                 # import NameLab.Lib2.{v, w};  y = v + w
-    'ImportClash.Use': ({'y': 2.0}, (1, 1)),                               # omc accepts a qualified import and a local declaration with the same name; the local one is read
+    'NameLab.Examples.ImportMulti': ({'y': 41.0}, (2, 2)),                 # import NameLab.Lib2.{v, w};  y = v + w
+    'ImportClash.Use': ({'y': 2.0}, (2, 2)),                               # omc accepts a qualified import and a local declaration with the same name; the local one is read
 }
 
 # L2-4: model -> ([(column, Tout, g, k)], (equations, variables)).  The exact solution is room_exact
@@ -86,5 +91,5 @@ BROKEN = {
 
 # Accepted although a reader may expect an error: not required by CI.  model -> (column, value)
 ACCEPTED = {
-    'BrokenConstrainedAccess.UseInsulated': ('kShown', 0.5),     # room.wall.k is read when the wall is Insulated; with the default Plain wall it is an error (BrokenConstrainedAccess.Use)
+    'BrokenConstrainedAccess.UseInsulated': ('IkShown', 0.5),     # room.wall.k is read when the wall is Insulated; with the default Plain wall it is an error (BrokenConstrainedAccess.Use)
 }

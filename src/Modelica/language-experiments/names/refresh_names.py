@@ -73,7 +73,7 @@ def main():
         r = run(model)
         now = last(r['result'])
         for var, want in expect.items():
-            rows.append([model, var, f'{now[var]:.9g}', f'{want:g}', r['check']['equations'], r['check']['variables'], counts[0], counts[1]])
+            rows.append([model, var, f'{now[N.state_of(var)]:.9g}', f'{want:g}', r['check']['equations'], r['check']['variables'], counts[0], counts[1]])
         if r['diag']:
             diag[model] = diag_entry(r)
     write_csv('lookup.csv', ['model', 'variable', 'value', 'expected', 'equations', 'variables', 'predicted_equations', 'predicted_variables'], rows)

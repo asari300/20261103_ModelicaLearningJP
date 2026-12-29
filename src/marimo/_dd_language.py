@@ -545,7 +545,8 @@ def _names_value_checks(model, expect, counts, run, out):
             compare(f'{model} の変数の数', float(counts[1]), float(run['check']['variables'] or -1), 0)]
     res = result_of(run, out)
     if res is not None:
-        out += [compare(f'{model} の {var}', want, res[var][-1], TOL_NAMES) for var, want in expect.items()]
+        last = last_values(run, [NM.state_of(v) for v in expect], out)      # 定数だけに束縛した変数 y は列に出ない版がある（S258）。1 s の積分の状態 Iy の終わりの値で読む
+        out += [compare(f'{model} の {var}', want, last[NM.state_of(var)], TOL_NAMES) for var, want in expect.items() if NM.state_of(var) in last]
 
 
 def _names_room_checks(model, cols, counts, run, out):
@@ -554,45 +555,72 @@ def _names_room_checks(model, cols, counts, run, out):
     res = result_of(run, out)
     if res is not None:
         tol = tolerance_of(NAMES, model)
-        out += [at_most(f'{model} の {col} の厳密解との最大誤差（全部の行）', NM.room_error(res, col, tout, g, k), tol) for col, tout, g, k in cols]
+        if need_columns(run, [col for col, *_ in cols], out):
+            out += [at_most(f'{model} の {col} の厳密解との最大誤差（全部の行）', NM.room_error(res, col, tout, g, k), tol) for col, tout, g, k in cols]
+
+
+def _names_each(models, one):
+    """models の 1 つずつを guarded で包む（1 つの例外で残りを止めない。S258）。one(model) は照合の一覧。"""
+    out = []
+    for model in models:
+        out += guarded(model, lambda m=model: one(m))
+    return out
 
 
 def names_live_all():
     """STRICT（CI の openmodelica ジョブ）で要求する量。正しいモデルは値と式・変数の数、壊したモデルは「結果が出ず ok が偽」だけ。"""
-    out = []
-    for model, (expect, counts) in NM.LOOKUP.items():
-        _names_value_checks(model, expect, counts, run_language_model(NAMES, model), out)
-    for model, (cols, counts) in NM.INNER.items():
-        _names_room_checks(model, cols, counts, run_language_model(NAMES, model), out)
-    for model in NM.BROKEN:
+    def lookup(model):
+        out = []
+        _names_value_checks(model, NM.LOOKUP[model][0], NM.LOOKUP[model][1], run_language_model(NAMES, model), out)
+        return out
+
+    def room(model):
+        out = []
+        _names_room_checks(model, NM.INNER[model][0], NM.INNER[model][1], run_language_model(NAMES, model), out)
+        return out
+
+    def broken(model):
         run = run_language_model(NAMES, model)
-        out.append(Check(f'{model} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok']))
-    return out
+        return [Check(f'{model} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+
+    return _names_each(NM.LOOKUP, lookup) + _names_each(NM.INNER, room) + _names_each(NM.BROKEN, broken)
 
 
 def names_live_version_dependent():
     """STRICT は要求しない形（inner outer・自動で足される inner・修飾の残り方・import の {}・import とローカルの同名）。結果が出たときだけ値を見る。"""
-    out = []
-    for model, (expect, counts) in NM.LOOKUP_VERSION_DEPENDENT.items():
+    def none(model):
+        return Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True)
+
+    def lookup(model):
+        expect = NM.LOOKUP_VERSION_DEPENDENT[model][0]
         run = run_language_model(NAMES, model)
         if run['result'] is None:
-            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
-        else:
-            out += [compare(f'{model} の {var}（この版で結果が出たとき）', want, run['result'][var][-1], TOL_NAMES) for var, want in expect.items()]
-    for model, (cols, counts) in NM.INNER_VERSION_DEPENDENT.items():
+            return [none(model)]
+        out = []
+        last = last_values(run, [NM.state_of(v) for v in expect], out, optional=True)
+        return out + [compare(f'{model} の {var}（この版で結果が出たとき）', want, last[NM.state_of(var)], TOL_NAMES) for var, want in expect.items() if NM.state_of(var) in last]
+
+    def room(model):
+        cols = NM.INNER_VERSION_DEPENDENT[model][0]
         run = run_language_model(NAMES, model)
         if run['result'] is None:
-            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
-        else:
-            tol = tolerance_of(NAMES, model)
-            out += [at_most(f'{model} の {col} の厳密解との最大誤差（この版で結果が出たとき）', NM.room_error(run['result'], col, tout, g, k), tol) for col, tout, g, k in cols]
-    for model, (col, want) in NM.ACCEPTED.items():
+            return [none(model)]
+        out = []
+        tol = tolerance_of(NAMES, model)
+        last_values(run, [col for col, *_ in cols], out, optional=True)      # 列が無ければ落とさず記録だけ
+        out += [at_most(f'{model} の {col} の厳密解との最大誤差（この版で結果が出たとき）', NM.room_error(run['result'], col, tout, g, k), tol) for col, tout, g, k in cols if col in run['result']]
+        return out
+
+    def accepted(model):
+        col, want = NM.ACCEPTED[model]
         run = run_language_model(NAMES, model)
         if run['result'] is None:
-            out.append(Check(f'{model} は、この版では結果が出なかった（診断は LANG-DIAG）', 0.0, 0.0, 0.0, True))
-        else:
-            out.append(compare(f'{model} の {col}（この版で結果が出たとき）', want, run['result'][col][-1], TOL_NAMES))
-    return out
+            return [none(model)]
+        out = []
+        last = last_values(run, [col], out, optional=True)
+        return out + [compare(f'{model} の {col}（この版で結果が出たとき）', want, last[col], TOL_NAMES) for _ in [0] if col in last]
+
+    return _names_each(NM.LOOKUP_VERSION_DEPENDENT, lookup) + _names_each(NM.INNER_VERSION_DEPENDENT, room) + _names_each(NM.ACCEPTED, accepted)
 
 
 def names_all():

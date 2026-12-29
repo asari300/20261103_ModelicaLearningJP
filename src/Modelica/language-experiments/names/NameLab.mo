@@ -27,11 +27,17 @@ package NameLab
     model WithImport
       import NameLab.v;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end WithImport;
 
     model WithDot
       Real y = .NameLab.v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end WithDot;
   end Sealed;
@@ -40,42 +46,63 @@ package NameLab
     model FromEnclosing
       "v is not declared here and not in Examples: found in NameLab, two scopes up"
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end FromEnclosing;
 
     model FromLocal
       constant Real v = 2;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end FromLocal;
 
     model FromInherited
       extends NameLab.Parent;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end FromInherited;
 
     model ImportQualified
       import NameLab.Lib1.v;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end ImportQualified;
 
     model ImportRenamed
       import L = NameLab.Lib2;
       Real y = L.v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end ImportRenamed;
 
     model ImportUnqualified
       import NameLab.Lib1.*;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end ImportUnqualified;
 
     model ImportMulti
       import NameLab.Lib2.{v, w};
       Real y = v + w;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end ImportMulti;
 
@@ -84,6 +111,11 @@ package NameLab
       import NameLab.Lib2.v;
       Real y = v "qualified import of Lib2.v";
       Real z = w "w only comes from the unqualified import of Lib1";
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+      Real Iz(start = 0, fixed = true) "integral of z over the 1 s run: its end value is z";
+    equation
+      der(Iy) = y;
+      der(Iz) = z;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end QualifiedBeatsUnqualified;
 
@@ -91,12 +123,20 @@ package NameLab
       import NameLab.Lib1.*;
       constant Real v = 2;
       Real y = v;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+    equation
+      der(Iy) = y;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end LocalBeatsUnqualified;
 
     model ImportNotInherited
       extends NameLab.ParentWithImport;
       Real yc = v "the import of ParentWithImport is not inherited: v is the one of NameLab";
+      Real Iyp(start = 0, fixed = true) "integral of yp over the 1 s run: its end value is yp";
+      Real Iyc(start = 0, fixed = true) "integral of yc over the 1 s run: its end value is yc";
+    equation
+      der(Iyp) = yp;
+      der(Iyc) = yc;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end ImportNotInherited;
 
@@ -104,6 +144,11 @@ package NameLab
       constant Real Lib1 = 5 "a component that has the name of a package";
       Real y = .NameLab.Lib1.v "the dot at the front starts at the top level";
       Real z = Lib1;
+      Real Iy(start = 0, fixed = true) "integral of y over the 1 s run: its end value is y";
+      Real Iz(start = 0, fixed = true) "integral of z over the 1 s run: its end value is z";
+    equation
+      der(Iy) = y;
+      der(Iz) = z;
       annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
     end LeadingDot;
   end Examples;

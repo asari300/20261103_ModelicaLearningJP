@@ -102,6 +102,20 @@ class Models(unittest.TestCase):
         self.assertEqual(NM.time_constant(), 2000.0)
         self.assertEqual(NM.T_END / NM.time_constant(), 5.0)
 
+    def test_every_lookup_model_reads_its_value_through_a_state_over_the_one_second_run(self):
+        # 値は、変数 y を 1 s 積分した状態 Iy の終わりの値で読む（NM.state_of）。式と変数は、読む変数 1 つにつき 1 つずつ増える
+        text = mo('NameLab') + mo('ImportClash')
+        for model, (expect, counts) in {**NM.LOOKUP, **NM.LOOKUP_VERSION_DEPENDENT}.items():
+            body = re.search(rf'model {model.split(".")[-1] if model != "ImportClash.Use" else "Use"}\b.*?end \w+;', text, re.S).group(0)
+            for var in expect:
+                self.assertIn(f'Real I{var}(start = 0, fixed = true)', body, model)
+                self.assertIn(f'der(I{var}) = {var};', body, model)
+            self.assertEqual(counts, (2 * len(expect), 2 * len(expect)), model)
+            self.assertEqual(dd.experiment_of('names', model)['stop'], 1.0)
+        self.assertIn('IkShown', mo('BrokenConstrainedAccess'))
+        self.assertEqual(NM.ACCEPTED['BrokenConstrainedAccess.UseInsulated'], ('IkShown', 0.5))
+        self.assertEqual(dd.experiment_of('names', 'BrokenConstrainedAccess.UseInsulated')['stop'], 1.0)
+
     def test_the_five_values_of_v_are_where_the_page_says(self):
         text = mo('NameLab')
         self.assertIn('constant Real v = 1 "the value of v in the package NameLab itself";', text)
@@ -333,7 +347,7 @@ class L24InnerOuter(unittest.TestCase):
         self.assertFalse(DIAG['BrokenConstrainedAccess.Use']['produced_result'])
         self.assertIn('Variable room.wall.k not found in scope Use.', DIAG['BrokenConstrainedAccess.Use']['diag'])
         self.assertTrue(DIAG['BrokenConstrainedAccess.UseInsulated']['produced_result'])
-        self.assertEqual(DIAG['BrokenConstrainedAccess.UseInsulated']['value'], {'kShown': 0.5})
+        self.assertEqual(DIAG['BrokenConstrainedAccess.UseInsulated']['value'], {'IkShown': 0.5})
         self.assertIn('Room room;\n    Real kShown = room.wall.k', mo('BrokenConstrainedAccess'))
         self.assertIn('Room room(redeclare Insulated wall);\n    Real kShown = room.wall.k', mo('BrokenConstrainedAccess'))
         self.assertIn('【未確認】', T24.split('## 出典')[0])
@@ -479,7 +493,7 @@ class Exercises(unittest.TestCase):
 
 # ---- STRICT の照合を、omc を使わずに動かす ----
 
-def fake_runs(perturb=0.0, accept=(), versions=None):
+def fake_runs(perturb=0.0, accept=(), versions=None, drop=()):
     """omc の代役: 厳密解から作った結果。壊したモデルは結果なし。accept に入れた壊したモデルは、結果が出たことにする。versions に入れた名前は結果なし（版で結果が出ない形）。"""
     versions = versions or ()
 
@@ -494,11 +508,12 @@ def fake_runs(perturb=0.0, accept=(), versions=None):
             return {**base, 'check': {'equations': None, 'variables': None, **self_check}, 'ok': False, 'result': None}
         if model in NM.LOOKUP or model in NM.LOOKUP_VERSION_DEPENDENT:
             expect, counts = {**NM.LOOKUP, **NM.LOOKUP_VERSION_DEPENDENT}[model]
-            res = {'time': [0.0, 1.0], **{k: [v + perturb] * 2 for k, v in expect.items()}}
+            res = {'time': [0.0, 1.0], **{NM.state_of(k): [v + perturb] * 2 for k, v in expect.items() if NM.state_of(k) not in drop}}
             return {**base, 'check': {'equations': counts[0], 'variables': counts[1], **self_check}, 'ok': True, 'result': res}
         if model in NM.INNER or model in NM.INNER_VERSION_DEPENDENT:
             cols, counts = {**NM.INNER, **NM.INNER_VERSION_DEPENDENT}[model]
-            return {**base, 'check': {'equations': counts[0], 'variables': counts[1], **self_check}, 'ok': True, 'result': table(cols, 10000.0)}
+            tab = table(cols, 10000.0)
+            return {**base, 'check': {'equations': counts[0], 'variables': counts[1], **self_check}, 'ok': True, 'result': {k: v for k, v in tab.items() if k not in drop}}
         if model in NM.ACCEPTED:
             return {**base, 'check': {'equations': 5, 'variables': 5, **self_check}, 'ok': True, 'result': {'time': [0.0, 1.0], NM.ACCEPTED[model][0]: [NM.ACCEPTED[model][1]] * 2}}
         if model in accept:
@@ -558,6 +573,31 @@ class StrictChecks(unittest.TestCase):
         self.assertTrue(all('結果が出なかった' in c.name for c in none))
         shifted = self.run_all(dd.names_live_version_dependent, perturb=1e-6)                    # 結果が出て、値が違えば落ちる
         self.assertTrue(dd.failures(shifted))
+
+    def test_a_missing_column_is_a_failed_check_with_the_columns_that_exist_and_not_an_exception(self):
+        # CI の 1.27.2 は、定数だけに束縛した変数の列が csv に出ないことがあった（S258）。値は状態 I<変数> で読む。状態の列が無いときも KeyError にしない
+        bad = dd.failures(self.run_all(dd.names_live_all, drop=('Iy',)))
+        self.assertTrue(bad)
+        self.assertTrue(all('の列が無い' in c.name and 'csv に在る列' in c.name for c in bad))
+        bad = dd.failures(self.run_all(dd.names_live_all, drop=('roomA.T',)))
+        self.assertEqual(len(bad), 2)                                                      # roomA.T は Nested と Redeclared の 2 つにある
+        self.assertTrue(all('roomA.T の列が無い' in c.name for c in bad))
+        self.assertEqual(dd.failures(self.run_all(dd.names_live_version_dependent, drop=('Iy', 'zone.room.T', 'IkShown'))), [])      # 版で変わる形は、列が無ければ値を見ない
+
+    def test_an_unexpected_exception_in_one_model_becomes_one_failed_check_and_the_other_models_still_run(self):
+        real = fake_runs()
+
+        def boom(share, model, mods='', simulate=True, flags=''):
+            if model == 'NameLab.Examples.FromLocal':
+                raise RuntimeError('boom')
+            return real(share, model, mods, simulate, flags)
+
+        with mock.patch.object(dd, 'run_language_model', boom):
+            checks = dd.names_live_all()
+        bad = dd.failures(checks)
+        self.assertEqual(len(bad), 1)
+        self.assertIn('FromLocal は例外で止まった', bad[0].name)
+        self.assertGreater(len(checks), 60)
 
     def test_the_record_checks_pass_on_the_record_and_fail_on_a_changed_one(self):
         checks = dd.names_record_checks()

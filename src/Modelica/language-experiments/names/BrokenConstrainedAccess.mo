@@ -46,7 +46,10 @@ package BrokenConstrainedAccess
     inner Site site(Tout = 10);
     Room room(redeclare Insulated wall);
     Real kShown = room.wall.k "the same read is accepted when the wall is Insulated";
-    annotation(experiment(StartTime = 0, StopTime = 10000, Tolerance = 1e-10, Interval = 100));
+    Real IkShown(start = 0, fixed = true) "integral of kShown over the 1 s run: its end value is kShown";
+  equation
+    der(IkShown) = kShown;
+    annotation(experiment(StartTime = 0, StopTime = 1, Tolerance = 1e-10, Interval = 1));
   end UseInsulated;
   annotation(uses(Modelica(version = "4.1.0")));
 end BrokenConstrainedAccess;

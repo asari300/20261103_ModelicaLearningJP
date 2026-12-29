@@ -161,3 +161,4 @@
 | [S251-marimo-hvac-claims-b3](2026-12-26-S251-marimo-hvac-claims-b3.md) | S251 の hvac の marimo ノート 3 本の、直した地の文 | lint の見直し候補は 0 件。推敲で直した箇所はなし。「版」を「バージョン」に替える提案は採っていない |
 | [S253-language-rangeprobe-1272](2026-12-26-S253-language-rangeprobe-1272.md) | S253 の解説書（RangeProbe の CI の修正）の地の文 | 短い主題のあとの読点を 1 か所外し、そのほかは直さなかった。run 2 回と verify は合った（候補 3 → 2）。「版」を「バージョン」に替える提案は採っていない |
 | [S254-language-diag-capture](2026-12-29-S254-language-diag-capture.md) | S254 の解説書（CI の台帳・診断の取り方）の地の文 | 短い主題のあとの読点を 2 か所外し、そのほかは直さなかった。run 3 回と verify は合った（候補 5 → 3）。「版」を「バージョン」に替える提案は採っていない |
+| [S257-language-names-first](2026-12-29-S257-language-names-first.md) | S257 の L2-3・L2-4 の本文の地の文 | 短い主題・目的語のあとの読点を 11 か所外し、そのほかは直さなかった（候補 L2-3 14 → 10、L2-4 13 → 12）。「版」を「バージョン」に替える提案は採っていない |

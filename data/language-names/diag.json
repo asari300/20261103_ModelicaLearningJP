@@ -121,15 +121,15 @@
   },
   "BrokenConstrainedAccess.UseInsulated": {
     "omc": "v1.28.0-dev.beta.2+cmake",
-    "check_text": "Check of BrokenConstrainedAccess.UseInsulated completed successfully.\nThe model is globally balanced with 5 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "check_text": "Check of BrokenConstrainedAccess.UseInsulated completed successfully.\nThe model is globally balanced with 6 equation(s) and variable(s).\n4 of these are trivial equation(s).",
     "diag": "",
-    "equations": 5,
-    "variables": 5,
+    "equations": 6,
+    "variables": 6,
     "completed": true,
     "ok": true,
     "produced_result": true,
     "value": {
-      "kShown": 0.5
+      "IkShown": 0.5
     }
   }
 }
