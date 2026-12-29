@@ -1,0 +1,18 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-29",
+  "command": "python3 src/Modelica/language-experiments/annot/refresh_language_annot.py",
+  "models": "src/Modelica/language-experiments/annot/*.mo",
+  "explicit_run": {
+    "method": "dassl",
+    "note": "tolerance, stop time and interval are read from the experiment annotation of each model (AnnotNoExp, which has none, takes those of AnnotPlain)"
+  },
+  "default_run": {
+    "method": "not passed",
+    "note": "the experiment.csv runs pass no stopTime, tolerance or numberOfIntervals (omc_run defaults=True), so omc takes the experiment annotation or its own default; the method is also left to omc"
+  },
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). The models of this session are run on 1.27.2 by the openmodelica job of CI after the merge into main",
+  "dassl_warning": "this version warns that dassl is deprecated (use ida); the run still works",
+  "unit_checking": "the UnitCheck* models switch it on with the annotation __OpenModelica_commandLineOptions = \"--unitChecking\"; UnitBadOff has the same unit error without it"
+}

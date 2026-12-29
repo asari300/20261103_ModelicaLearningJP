@@ -499,3 +499,10 @@
 - **`reinit`**：`when` の中だけで、状態変数に値を入れ直す。1 つの変数に `reinit` を書ける `when` は 1 つ（language L1-3）。
 - **事象の数（入切 1 回につき 2 回）**：帯のあるサーモスタットでは、関係式が変わるたびに 1 回の事象になる。入切が n 回なら、最初の上昇を足した 2n + 1 回が、手元の omc の統計の値。版・ソルバーで変わりうる（language L1-3）。
 - **`noEvent`・`smooth`・滑らかな段**：`noEvent(式)` は式の関係式を事象にしない。`when` の条件には付けられない。`smooth(p, 式)` は p 回微分できる式だと約束する。滑らかな段は、切り替えを幅 2h の 3 次の曲線で置き換え、事象は作らない。結果は尖った切り替えと h の 2 乗に比例して違う（language L2-7）。
+
+## Modelica 言語と道具の掘り下げ資料で足した用語（S266）
+
+- **式を変えない注記と、道具に頼む注記**：`Documentation`・`Icon`・`Placement`・`Dialog`・`choices` は式にも結果にも触れない。`HideResult`・`Evaluate` は式を変えず、結果に出すもの・実行時に替えられるものに触れる。`experiment`・`uses`・`__OpenModelica_*` は道具のふるまいを決める。仕様は前の 2 種を提案として書き、効き方は道具と版で違う（language L1-4）。
+- **`HideResult = true`**：結果から外してよいという提案。手元の omc は、その変数の列を結果の csv から消した。`-ignoreHideResult` で戻る。式は残る（language L1-4）。
+- **`Evaluate = true` と `-override`**：翻訳のあとにパラメータの値を変えられないという宣言。手元の omc は、`-override` を警告つきで無視し、元の値のまま動かした（language L1-4）。
+- **`displayUnit`**：既定の表示単位。式で使われる単位は `unit` だけで、`displayUnit` を替えても式も結果の csv の値も変わらない。`displayUnit = "degC"` でも、値の 22 は 22 K と読まれる（language L2-5）。

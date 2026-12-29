@@ -15974,6 +15974,121 @@
       ],
       "read_level": "summary",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1212,
+      "title": "Modelica Language Specification 3.6 の第 18 章 Annotations（掘り下げ language L1-4）",
+      "url": "https://specification.modelica.org/maint/3.6/annotations.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "冒頭: 注記の中身の形は class modification と同じ。18.1: 名前が二重の下線で始まる注記はベンダー固有で、他の道具に解釈させる前提ではなく、道具はファイルを保存するとき全部の注記をそのまま残す。18.2: Documentation の扱いは道具が決める。18.3: Evaluate = true は、翻訳（記号処理）のあとにパラメータの値を変えられないことを意味し、パラメータにだけ効く。18.4: experiment は StartTime（既定 0）・StopTime・Interval・Tolerance の既定値、HideResult = true は「結果を見せない」ことの提案。18.8.2: uses(IDENT(version = ...)) は使うライブラリの版の宣言。",
+      "same_document_as": [
+        307
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1213,
+      "title": "Modelica Language Specification 3.6 の第 19 章 Unit Expressions（掘り下げ language L2-5）",
+      "url": "https://specification.modelica.org/maint/3.6/unit-expressions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "19.1: 単位の文字列は空白も注釈も許さない。掛け算は `.`、割り算は `/`。`/` の右は 1 つの因子か括弧で包んだ式。指数は単位の記号の直後に付ける。`Nm` は書けず `N.m`。無次元は \"1\"。摂氏は degC。例 \"J/(kg.K)\"・\"J.kg-1.K-1\"・\"kg.m/s2\"。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1214,
+      "title": "Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations（掘り下げ language L2-5）",
+      "url": "https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "4.8.1 Real 型の属性: quantity（文字列）、unit（「Unit used in equations」）、displayUnit（「Default display unit」）、min・max、start、fixed、nominal、unbounded、stateSelect。",
+      "same_document_as": [
+        1158
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1215,
+      "title": "OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags（掘り下げ language L1-4・L2-5）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`--unitChecking`「Enable unit checking.」Boolean（既定 false）。`--ignoreSimulationFlagsAnnotation`「Ignores the simulation flags specified as annotation in the class.」`--ignoreCommandLineOptionsAnnotation`「Ignores the command line options specified as annotation in the class.」evaluateParameters の説明に annotation(Evaluate=true)。",
+      "same_document_as": [
+        322
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1216,
+      "title": "OpenModelica 利用者の手引き 1.27: Simulation Flags（掘り下げ language L1-4）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。読んだ節は evidence に書いた。ほかの節は読んでいない【未確認】。（S266）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`-override=value`「Override the variables in the XML setup file」、`-ignoreHideResult`「Emits also variables with HideResult=true annotation.」、`-s`（積分法）、`-lv`（ログの水準）。",
+      "same_document_as": [
+        310
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [
