@@ -1,6 +1,6 @@
 within ;
 model RangeSubscriptLast
-  "a subscript written directly on a range expression, (1:N-1)[N-1]; one expression split off from the original RangeProbe, which did not build on omc 1.27.2 (this one did, S254; language arrays, L1-1)"
+  "a subscript written directly on a range expression, (1:N-1)[N-1]; one expression split off from the original RangeProbe; it builds on omc 1.27.2 (CI run 52441958705). The specification allows a subscript only on a component reference, so this form is an omc extension (language arrays, L1-1)"
   parameter Integer N = 5;
   Integer lastA = (1:N - 1)[N - 1] "the last element of 1:N-1 is N-1";
   annotation(

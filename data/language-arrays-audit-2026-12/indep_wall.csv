@@ -1,0 +1,31 @@
+quantity,value,note
+space_max_3600_7200_N2,1.227782e-01,"61 rows, argmax t = 3600.0"
+space_at_7200_N2,7.894476e-02,
+space_max_3600_7200_N4,2.863779e-02,"61 rows, argmax t = 3600.0"
+space_at_7200_N4,1.739317e-02,
+space_max_3600_7200_N8,7.792434e-03,"61 rows, argmax t = 3600.0"
+space_at_7200_N8,4.135888e-03,
+space_max_3600_7200_N16,1.912013e-03,"61 rows, argmax t = 3600.0"
+space_at_7200_N16,1.021090e-03,
+space_max_3600_7200_N32,4.744368e-04,"61 rows, argmax t = 3600.0"
+space_at_7200_N32,2.551969e-04,
+order_2_to_4,2.100062e+00,
+order_4_to_8,1.877775e+00,
+order_8_to_16,2.026981e+00,
+order_16_to_32,2.010805e+00,
+order_at_7200_4_to_8,2.072252e+00,
+order_at_7200_8_to_16,2.018087e+00,
+order_at_7200_16_to_32,2.000427e+00,
+tau_Concrete,1.344000e+04,
+tau_Brick,1.890000e+04,
+tau_Wood,6.666667e+04,
+wood_T_at_36000,4.172517e-01,
+wood_t_to_0.9_s,1.535057e+05,42.64 h
+wood_over_concrete_tau,4.960317e+00,
+cond_T_10000_gainFalse,9.932621e+00,
+cond_T_10000_gainTrue,1.986524e+01,
+cond_t90,4.605170e+03,
+single_cell_tau,1.344000e+04,
+ex1_dx_mm,3.333333e+01,
+ex1_G,4.200000e+01,
+ex1_C,6.272000e+04,

@@ -193,7 +193,8 @@ class L12Record(unittest.TestCase):
         self.assertIn('parameter Conductivity k = -1.4', text)
         self.assertIn('Real x(start = -1, min = 0', text)
         self.assertIn('checkModel も実行も通り、診断は空で、`y = k` は -1.4 でした（omc 1.28.0-dev.beta.2）', T12)
-        self.assertIn('1.27.2 で同じかどうかは【未確認】', T12)
+        # S259: 1.27.2（run 52441958705）は検査と実行が通り、x・der(x) の列は出たが y の列は無かった。「同じかどうか未確認」は事実に置き換えた
+        self.assertIn('1.27.2（CI の run 52441958705）でも検査と実行は通りましたが、`y` の列は無く、値は確かめられていません', T12)
 
     def test_the_enumeration_change_through_a_derived_class_is_recorded_as_unconfirmed(self):
         # 観察（原因は未確認）: 派生クラスの修飾で m を Wood にすると k[m] が Concrete の値のまま。ページはこの経路を使わず、解説書と記録に書く
@@ -336,10 +337,11 @@ class PagesFiguresAndSources(unittest.TestCase):
 
     def test_no_ci_run_number_no_absolute_path_and_the_version_is_not_claimed(self):
         for text in (T12, T21):
-            self.assertNotRegex(text, r'run \d{6,}')
+            # S259: 教材に書いてよい run の番号は 52441958705 だけ（このセッションの起動の文。ci_runs.csv に行がある）
+            self.assertEqual(set(re.findall(r'run (\d{6,})', text)), {'52441958705'})
             self.assertNotIn('/home/', text)
-            self.assertNotIn('1.27.2 で実行した', text)
-            self.assertIn('CI の 1.27.2 では main に入ったあとの run で確かめます', text)
+            self.assertIn('CI の 1.27.2（run 52441958705）でも、照合は通りました', text)
+            self.assertNotIn('main に入ったあと', text)
             self.assertIn('1.28.0-dev.beta.2', text)
             self.assertIn('【未確認】', text)
 
@@ -423,7 +425,7 @@ def fake_run(layer_shift=0.0, broken_gives_result=None, hide=()):
         if model == 'SliceProbe':
             return with_counts(res({'col[1]': [1.4] * 2, 'col[2]': [0.8] * 2, 'col[3]': [0.12] * 2, 'row[1]': [0.8] * 2, 'row[2]': [1800.0] * 2, 'sCol': [2.32] * 2, 'sTail': [0.92] * 2, 'nRows': [3.0] * 2, 'nCols': [2.0] * 2}), 11, 11)
         if model == 'SizeInferred':
-            return with_counts(res({'b[1]': [2.8] * 2, 'b[3]': [0.24] * 2, 'total': [4.64] * 2}), 4, 4)
+            return with_counts(res({'b[1]': [2.8] * 2, 'b[2]': [1.6] * 2, 'b[3]': [0.24] * 2, 'total': [4.64] * 2}), 4, 4)
         if model == 'SliceEnd':
             return with_counts(res({'lastRho': [500.0] * 2, 'tail[1]': [0.8] * 2, 'tail[2]': [0.12] * 2, 'shifted[2]': [0.8] * 2}), 5, 5)
         counts = {'BrokenRecordHalf': (1, 2), 'BrokenIfVarying': (2, 2)}.get(model, (None, None))
@@ -503,9 +505,10 @@ class StrictWithoutOmc(unittest.TestCase):
 
     def test_variables_bound_only_to_parameters_are_optional_when_the_column_is_missing(self):
         # 在れば値を見る。無ければ落とさず記録だけ（同じモデルの、ほかの出る変数は今までどおり見る）
-        enum = ('kSel', 'kSum')
-        every = {'EnumProbe': enum, 'SliceProbe': ('col[1]', 'col[2]', 'col[3]', 'row[1]', 'row[2]', 'sCol', 'sTail', 'nRows', 'nCols'), 'SizeInferred': ('b[1]', 'b[3]', 'total')}
-        for fn, models in ((dd.arrays_l12_live_all, ('EnumProbe',)), (dd.arrays_l21_live_all, ('SliceProbe', 'SizeInferred'))):
+        # S259: 1.27.2（run 52441958705）の csv に列が無かったのは kSel・col・row・tail だけ。kSum・SliceProbe の 4 つ・SizeInferred の 4 つは在った（必須）
+        enum = ('kSel',)
+        every = {'EnumProbe': enum, 'SliceProbe': ('col[1]', 'col[2]', 'col[3]', 'row[1]', 'row[2]'), 'SizeInferred': ()}
+        for fn, models in ((dd.arrays_l12_live_all, ('EnumProbe',)), (dd.arrays_l21_live_all, ('SliceProbe',))):
             full = self.run_checks(fn)
             checks = self.run_checks(fn, drop={m: every[m] for m in models})
             self.assertEqual(dd.failures(checks), [], [dd.describe(c) for c in dd.failures(checks)])
@@ -515,6 +518,7 @@ class StrictWithoutOmc(unittest.TestCase):
         self.assertTrue(any(c.name == 'EnumProbe idx' for c in checks))            # 出る変数は見る
         checks = self.run_checks(dd.arrays_l12_live_all, drop={'EnumProbe': ('kSel', 'kSum', 'back')})
         self.assertTrue(any('EnumProbe' in c.name and 'back' in c.name and not c.ok for c in checks))   # 要求する変数の欠けは落ちる
+        self.assertTrue(any('EnumProbe' in c.name and 'kSum' in c.name and not c.ok for c in checks))    # kSum は 1.27.2 の csv に在ったので必須（S259）
 
     def test_version_dependent_forms_do_not_fail_when_a_column_is_missing(self):
         for fn, drop in ((dd.arrays_l12_version_dependent, {'TypeMinViolated': ('y',)}), (dd.arrays_l21_version_dependent, {'SliceEnd': ('lastRho', 'tail[2]')})):
