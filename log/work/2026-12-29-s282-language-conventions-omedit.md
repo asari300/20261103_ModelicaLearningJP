@@ -39,6 +39,8 @@
 - `build_figures.py --check`: 65 modules、707 files、差 0、誤り 0。
 - サイト: `npm ci` と `npm run build`（248 ページ）、`tests/test_site_build.py` 18 件 OK。
 - ノート: `marimo check` 問題 0、スクリプトとして実行 OK、ブラウザの検査（`scripts/marimo_browser_check.py`、ほかの worktree の `.venv-marimo` と `.venv-browser` を読むだけで使った）は部品 4、変化を確かめた 4、不具合 0。
+- `validate_all.py`（core。main の 4b58cc9d を取り込んだあと。実行した）: PASS=3723 FAIL=0 SKIP=0 EXPECTED_FAIL=0（1732 秒）。FMI・SSP・protocols・lang・site・browser の群は回していない（site は別に、ビルドと `test_site_build` 18 件を実行した）。
+- 規約違反の既定は「直さない」。ステージした差分の `/home/` と メールの形は 0 件（コミットごとに確認）。
 - 実行していないもの: OMEdit の画面（GUI は動かしていない）、omc 1.27.2・手元の omc（このセッションのページとノートは omc を使わない）。
 - 字数: L3-5 が 3889、L3-7 が 2660。
 - 取得: 6 回（仕様の第 13 章・第 18 章・手引きの OMEdit の章・MSL の `ReleaseNotes.mo`・`package.mo`・変換スクリプト）。
