@@ -270,6 +270,36 @@ S270 の写し `values_run52487171643.csv` の分:
 - `Check of <モデル> completed successfully.`・`Class <モデル> has 2 equation(s) and 2 variable(s).` の文は 1.27.2 の言い方で、手元の `The model is globally balanced with 2 equation(s) and variable(s).` とは違う。`UnitCheckBad` の検査の文に `with N warning(s)` は付かない。
 - 写しに無いこと: 警告 3 回のうち、どれがどの段か（段ごとの文は写していない）、`Qloss`・`Q` の値（ログは列名だけ）。
 
+## run 52511427736（S278、2026-12-29）
+
+ファイル: `diag_run52511427736.csv`（列は上と同じ。21 ラベル、153 行）。`diag` の L2-9・L3-2 の `Init*` の 5 モデルと、その修飾つきの形（`InitFew(TW(fixed=true))`・`InitOver(T(start=10))`・`InitOver(T(fixed=false))`・`InitAlg(Qh(fixed=false))`・`InitStart(T(fixed=true))`・`InitNonlin(T(start=-300))`・`InitNonlin(Q=-1000)`）と、旗を付けた 3 回の実行の行。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52511427736（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・7e27bbe（S270 のマージ） |
+| 日付 | 2026-12-29（run の作成 11:31 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162457901479）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `openmodelica` ジョブの `LANG-DIAG|<ラベル>|<行>`（7084 行）。この run ではノートの omc のセルが 2 回動いたので、同じ行が 2 回出る。写すのは 1 回目 |
+
+取り方（`data/language-diag-init-audit-2026-12/extract_ci_1272_init.py`）:
+
+- `Error -` を `Error:` に戻した。ログの行頭の時刻とジョブ・step の名前は写していない。
+- モデルのブロックは、`omc OpenModelica 1.27.2` の行から、最初の `--- omc stdout` の見出しの前の行まで。`--- simulate messages ---` 以下（実行の `LOG_INIT`・`LOG_ASSERT` の行）を含む。同じラベルのブロックが複数あるときは `#2`・`#3` を付けた（`InitFew#2` は `-d=initialization` を付けた実行、`InitFew#3` は `-lv=LOG_INIT` の実行、`InitNonlin(Q=-1000)#2` は `-lv=LOG_NLS` の実行の、翻訳の診断）。
+- 小文字のラベル（`few`・`over_start10`・`nl_neg` と、旗の 3 回 `few -d=initialization`・`few -lv=LOG_INIT`・`nl_none -lv=LOG_NLS`）の行はそのまま。
+- ログイン名・ホスト名・ランナーの内部のパス・jenkins のパス・clang のコマンド行が無いことを、試験（`tests/test_language_diag_init_audit.py`）が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない）:
+
+- 5 モデルとも検査は `completed successfully` で、式と変数の数は手元と同じ（`InitFew` と `InitAlg` が 2・2、残りが 1・1）。文は 1.27.2 の言い方（`Class X has N equation(s) and N variable(s).`）。
+- 診断の鍵の語は手元と同じ: `InitFew` は `not fully specified`、`InitOver`・`InitAlg`・`InitStart(T(fixed=true))` は `over specified` に続いて実行で `inconsistent due to the following equation`（`0 != -10 = $START.T - T`・`0 != -20 = $START.T - T`・`0 != 3 = T`）、結果なし。`InitOver`・`InitAlg`・`InitStart(T(fixed=true))` は、`over specified` の前に `It was not possible to determine if the initialization problem is consistent, because of not evaluable parameters/start values during compile time` の警告も出る（手元の版も同じ）。`InitNonlin(Q=-1000)` は診断が空で、実行が `Solving non-linear system 3 failed at time=0.`・`simulation terminated by an assertion at initialization`。
+- 値（ノートが出した行）: `few` は 102 行、最初が `TA=3, TW=8`、最後が `TA=15.0576853, TW=10.385337`。`over_start10` は最初も最後も `T=10`。`nl_neg` は最初も最後も `T=-324.933238`。手元の記録と同じ。診断の出ない形（`InitFew(TW(fixed=true))`・`InitOver(T(fixed=false))`・`InitAlg(Qh(fixed=false))`・`InitStart`・`InitNonlin`）の値は、ノートの STRICT の照合が通った（run が success）こと以外、ログに出ない。`InitAlg(Qh(fixed=false))` の列は `time, T, der(T), Qh`。
+- 旗: `few -d=initialization`（`InitFew#2`）は `Assuming fixed start value for the following 1 variables:` に `TW:VARIABLE(start = 8.0 fixed = true ) ...` を挙げた。`few -lv=LOG_INIT` は初期化の開始・終わりなど 7 行の `LOG_INIT`。`nl_none -lv=LOG_NLS` は反復 4418 回・`FAILED`・最後の T が -107.7376。
+- 手元との違い: 検査の数の行の言い方、`LOG_NLS` の関数評価の回数（手元 6415 回、1.27.2 は 6421 回。反復 4418 回・ヤコビアンの評価 2749 回は同じ）、手元だけが `LOG_STDOUT` の `Integration method dassl is deprecated ...`（旗を付けた 3 回の実行のメッセージを全部出しているので、1.27.2 のこの 3 回には無いと言える）。
+- 写しに無いこと: 旗なしで結果が出た実行の `simulate` のメッセージ、`-lv=LOG_INIT_V`・`-d=initialization` の `redundant` の文（CI は実行していない）。
+
 ## run 52516679096 の L3-1 の 8 モデルと FnHoldExt・FnRecordCopy の写し（S279、2026-12-29）
 
 ファイル: `diag_run52516679096.csv`（列は上と同じ。11 のラベル、128 行）。`events` の L3-1 の 8 モデル（`SmWhen`・`SmStateGraph`・`SmSpec`・`SmSpec(dt=10)` と、壊した 5 本）と、L2-2 の `FnHoldExt`・`FnRecordCopy`。

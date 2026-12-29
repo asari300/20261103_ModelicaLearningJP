@@ -332,7 +332,7 @@ class PageL29(unittest.TestCase):
     def test_the_size_and_the_form(self):
         n = shape.prose_chars(T29)
         self.assertGreaterEqual(n, 2500)
-        self.assertLessEqual(n, 3900)
+        self.assertLessEqual(n, 4000)      # S278: the upper limit of the series is 4000 (the writer's 3900 was a margin that the audit used)
         for s in ('## 初期条件は数えられる', '## 数値例（この教材で実行したもの）', '## よくある誤り', '## もっと深く', '## 出典', '[316]'):
             self.assertIn(s, T29)
 
@@ -381,8 +381,10 @@ class PageL29(unittest.TestCase):
         self.assertEqual(len(D.nonlin_roots()), 2)
 
     def test_it_says_the_new_models_were_not_run_on_1272_and_marks_the_unconfirmed(self):
-        self.assertIn('この 5 本は CI の 1.27.2 で未実行', T29)
-        self.assertIn('1.27.2 では、この 5 本は未実行', T29)
+        # S278: run 52511427736 ran the five models on 1.27.2; what is still not run there is said (the tables of the audit are local only)
+        self.assertIn('CI の 1.27.2 でも 5 本は動き', T29)
+        self.assertIn('足し方を変えた表と境目の実験は手元だけで、1.27.2 では未実行', T29)
+        self.assertNotIn('この 5 本は CI の 1.27.2 で未実行', T29)
         self.assertIn('8.6.1', T29)
         self.assertIn('【未確認】', T29)
 
@@ -489,14 +491,15 @@ class PageL32(unittest.TestCase):
     def test_the_scripting_text_is_what_the_manual_says_and_the_remaining_is_marked_unconfirmed(self):
         self.assertIn('`setCommandLineOptions("-d=initialization")`', T32)
         self.assertIn('【未確認】`-d=` の旗の全体', T32)
-        self.assertIn('旗の文面は CI の 1.27.2 で未実行', T32)
+        self.assertIn('ほかの旗は手元だけです', T32)      # S278: three flag runs were run on 1.27.2 (run 52511427736), the others are local only
+        self.assertNotIn('旗の文面は CI の 1.27.2 で未実行', T32)
         self.assertTrue((PAGES / '../optimization/l3-2-fmi-flags.md').is_file())
         self.assertIn('](../optimization/l3-2-fmi-flags.md)', T32)
 
     def test_the_runs_it_cites_are_in_the_ledger_and_the_copies(self):
         runs = {r['run']: r for r in read_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
         cited = re.findall(r'(\d{11})', T32.split('- 確認日')[1].splitlines()[0])
-        self.assertEqual(len(cited), 9)
+        self.assertEqual(len(cited), 8)      # S278: 52433045849 and 52441958705 have no row of this page (arrays only), they are dropped
         self.assertEqual(cited, sorted(cited))
         self.assertIn(RUN, cited)
         self.assertIn(RUN2, cited)
@@ -834,11 +837,13 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         checks = self.run_live(overrides={('InitNonlin', ''): {'result': {'time': TIMES, 'T': [lo] * 101}}})
         self.assertEqual(dd.failures(checks), [])           # which root is chosen is the version's business; that it is a root is the spec's
 
-    def test_a_missing_state_column_is_a_failing_check_and_the_algebraic_column_is_optional(self):
+    def test_a_missing_state_column_and_a_missing_algebraic_column_are_failing_checks(self):
         checks = self.run_live(overrides={('InitFew', 'TW(fixed=true)'): {'result': {'time': TIMES, 'TA': [3.0] * 101}}})
         self.assertTrue(dd.failures(checks))
+        # S278: the 1.27.2 csv of InitAlg(Qh(fixed=false)) has the column Qh (columns: time, T, der(T), Qh; run 52511427736), so a missing Qh is a failure now
         checks = self.run_live(overrides={('InitAlg', 'Qh(fixed=false)'): {'result': {'time': TIMES, 'T': [D.alg_exact(t)[0] for t in TIMES]}}})
-        self.assertEqual(dd.failures(checks), [])
+        self.assertEqual(len(dd.failures(checks)), 1)
+        self.assertIn('Qh', dd.failures(checks)[0].name)
 
     def test_the_strict_forms_are_the_ones_without_a_diagnostic_and_the_observed_ones_are_the_others(self):
         for label in dd.DI_GOOD:
@@ -879,7 +884,7 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertIn('l2-9-init-failures.md', nb)
         self.assertIn('l3-2-diag-flags.md', nb)
         self.assertNotIn('L2-9（準備中）', nb)
-        self.assertIn('初期化の `Init*` は 1.27.2 で未実行', nb)
+        self.assertIn('初期化の `Init*` も 1.27.2 で動き、診断の鍵の語と値は手元と同じだった', nb)      # S278: run 52511427736 ran them
 
 
 class OmcRunOptions(unittest.TestCase):
