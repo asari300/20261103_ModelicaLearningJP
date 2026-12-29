@@ -1,0 +1,16 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-30",
+  "command": "python3 src/Modelica/language-experiments/events/blocks/refresh_language_blocks.py",
+  "models": "src/Modelica/language-experiments/events/blocks/*.mo",
+  "omc_runs": 21,
+  "explicit_run": {
+    "method": "dassl",
+    "flags": "-lv=LOG_STATS",
+    "note": "tolerance, stop time and interval are read from the experiment annotation of each model"
+  },
+  "msl_counts": "getClassNames and getClassInformation of omc on Modelica 4.1.0 (loadModel); msl_blocks_lines.csv holds the line and the text that was on it in the local copy Modelica 4.1.0+maint.om and Complex 4.1.0+maint.om",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). The models of this session are run on 1.27.2 by the openmodelica job of CI after the merge into main",
+  "statistics": "state events and steps are read from the -lv=LOG_STATS output; the wording and the numbers can differ in another version or solver"
+}
