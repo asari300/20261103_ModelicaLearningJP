@@ -457,3 +457,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S276 | 完了（`feature/s276-ci-openmodelica-timeout`。マージは親） | `openmodelica` ジョブの `timeout-minutes` を 20 から 45 へ（ランナーのばらつきで 20 分に当たった。式は解説書）。 |
 | 2026-12-29 | S277 | 完了（`feature/s277-marimo-strict-single-omc-pass`。マージは親） | STRICT の通しで omc のセルを 2 度動かさない（`MarkdownIndentTest` の走査のあいだだけ STRICT を外す）。試験 1 件を足した。 |
 | 2026-12-29 | S272 | 完了（`feature/s272-language-state-machines`。マージは親） | 言語の資料の L3-1「状態機械」（書いたページ 15、計画 28））。`when`・`StateGraph`・17 章の状態機械の 3 通りを厳密な入切の時刻と比べた（17 章は tick で遅れが積み上がる）。モデル 8 本・記録 `data/language-events/sm_*`・演習 2 問・ノート `dd_language_events.py` の節。`MSL_BY_DESIGN` の許可表を 3 ファイルだけ足した。CI の 1.27.2 の値を L1-3・L2-4 に写し、台帳の run 2 つの行は S271・S270 が足した行を使った。新しいモデルの 1.27.2 は未実行。 |
+| 2026-12-29 | S273 | 完了（`feature/s273-language-documentation`。マージは親） | 言語の資料の L3-4「Documentation 注釈」（書いたページ 13、計画 28）と、L1-4・L2-5 への omc 1.27.2 の事実の反映（run 52495073518 の写し・STRICT に上げた量）。 |

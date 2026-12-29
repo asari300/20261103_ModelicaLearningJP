@@ -1,0 +1,9 @@
+class,source_info_chars,api_info_chars,info_equal,source_revisions_chars,api_revisions_chars,revisions_equal,header_chars,h4,p,ul,li,a,quotes_in_info,class_comment,modifier_names
+DocRoom,511,511,True,83,83,True,0,1,2,1,3,1,2,"The room of AnnotPlain with a Documentation annotation written for people: info and revisions as HTML (language annot, L3-4)",info revisions
+DocPkg,91,91,True,0,0,True,0,0,1,0,0,0,0,"A small package with a User's Guide: the layout of a documented library (language annot, L3-4)",info
+DocPkg.UsersGuide,0,0,True,0,0,True,0,0,0,0,0,0,0,User's Guide of DocPkg,
+DocPkg.UsersGuide.Overview,128,128,True,0,0,True,0,1,1,1,2,0,0,What the package is for,info
+DocPkg.UsersGuide.ReleaseNotes,53,53,True,62,62,True,0,0,1,0,0,0,0,Release notes,info revisions
+DocPkg.Room,169,169,True,36,36,True,0,0,2,0,0,1,4,"The room of AnnotPlain, documented in the way of a library",info revisions
+AnnotPlain,0,0,True,0,0,True,0,0,0,0,0,0,0,"The room of language diag L1-5 with a heat-loss variable and no annotation but experiment and uses (language annot, L1-4)",
+DocPkg.Nope,0,0,True,0,0,True,0,0,0,0,0,0,0,,

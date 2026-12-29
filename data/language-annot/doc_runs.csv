@@ -1,0 +1,5 @@
+model,equations,variables,ok,has_result,columns,max_T_error_all_rows,max_T_difference_vs_AnnotPlain,max_Qloss_difference_vs_AnnotPlain
+AnnotPlain,2,2,True,True,time T der(T) Qloss,4.77401585e-09,,
+DocRoom,2,2,True,True,time T der(T) Qloss,4.77401585e-09,0,0
+DocPkg.Room,2,2,True,True,time T der(T) Qloss,4.77401585e-09,0,0
+BrokenDoc,,,False,False,,,,

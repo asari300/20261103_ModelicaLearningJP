@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5、S270 で L2-9 と L3-2、S272 で L3-1 を書き、書いたページは 15 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5、S270 で L2-9 と L3-2、S272 で L3-1、S273 で L3-4 を書き、書いたページは 16 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -23,7 +23,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | 時系列（スケジュール・CSV）を入力にするには。C の関数を呼ぶには | L2-11・L3-3（準備中） |
 | 結果ファイルを開いて作図するには。2 つの結果を比べるには。更新で結果が変わったと気づくには | L1-7・L2-12・L3-6（準備中） |
 | 計算が遅い。どこに時間がかかっているか | L2-13（準備中） |
-| 人に渡すモデルに文書を付けるには。ライブラリの命名・版の上げ方は。OMEdit の使い方は。Blocks から部品を選ぶには | L3-4・L3-5・L3-7・L3-8（準備中） |
+| 人に渡すモデルに文書を付けるには。ライブラリの命名・版の上げ方は。OMEdit の使い方は。Blocks から部品を選ぶには | [L3-4](l3-4-documentation.md)・L3-5・L3-7・L3-8（準備中） |
 
 ## 既に書いたページ（重複を作らない）
 
@@ -139,7 +139,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | L3-1 | [状態機械](l3-1-state-machines.md) | StateGraph と Modelica の状態機械の文法。同じ切り替えを when・StateGraph・state machine で書き比べる | `07-msl.md:23`・L1-3 | omc で実行（MSL だけ） | あり |
 | L3-2 | [診断のフラグと版ごとの文面](l3-2-diag-flags.md) | -d=・-lv=・getErrorString の使い方と、版で変わる診断の文面。鍵になる語で照合する。FMI の旗は optimization L3-2 へ降りる | L1-5・optimization L3-2 | 壊したモデルを omc に掛ける | あり |
 | L3-3 | 外部関数 | external の C の関数を Modelica から呼ぶ書き方。引数の渡し方・配列・ExternalObject。ソルバーの借用は solvers L3-9 へ降りる | solvers L3-9・L2-2 | omc で実行（MSL だけ）・読むだけ | 準備中 |
-| L3-4 | Documentation 注釈 | info・revisions・UsersGuide の書き方と、他人が読める形にする作法。ドキュメントの取り出し方 | L1-4 | omc で実行（MSL だけ）・読むだけ | 準備中 |
+| L3-4 | [Documentation 注釈](l3-4-documentation.md) | info・revisions・UsersGuide の書き方と、他人が読める形にする作法。ドキュメントの取り出し方 | L1-4 | omc で実行（MSL だけ）・読むだけ | あり |
 | L3-5 | ライブラリの規約 | 命名規則・Style Guide・conversion・package.order。ライブラリの版を上げるときの約束 | `06-design.md:11`・`07-msl.md:84` | 読むだけ | 準備中 |
 | L3-6 | 回帰試験の仕組み | ModelicaTest・参照結果・BuildingsPy の考え方と、この教材の CI が結果を照合する方法の読み方 | L2-12・35 章 | 読むだけ・Python | 準備中 |
 | L3-7 | OMEdit の使い方 | 図の作成・接続・結果の表示の手順。GUI は手元で確かめないので、公式の手引きを読むだけにする | `02-environment.md:102` | 読むだけ | 準備中 |
@@ -188,7 +188,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 誤りの種類ごとの診断の段、縮小の各段の式と変数の数、式と未知数の対応（最大マッチング）、接続の誤りの結果 | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md) | `src/marimo/dd_language_diag.py` |
 | 名前を 5 か所に宣言したときの探索の順・import の 4 つの形・壊れた名前の診断、近い inner を読む部屋の温度・置換の落とし穴 | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) | `src/marimo/dd_language_names.py` |
 | サーモスタットの帯と入切・事象の数、`pre`・`edge`・`reinit` の結果、事象を作らない書き方の事象・刻み・棄却の数、`when`・`StateGraph`・17 章の状態機械の入切の時刻 | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md)・[L3-1](l3-1-state-machines.md) | `src/marimo/dd_language_events.py` |
-| 注釈だけを替えた同じ式の部屋の結果・`experiment` の既定・`Evaluate` と `-override`、単位の型の部屋と度 C の罠、単位の検査の警告 | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) | `src/marimo/dd_language_units.py` |
+| 注釈だけを替えた同じ式の部屋の結果・`experiment` の既定・`Evaluate` と `-override`、単位の型の部屋と度 C の罠、単位の検査の警告、`Documentation` を付けた部屋の結果と取り出した `info` | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md)・[L3-4](l3-4-documentation.md) | `src/marimo/dd_language_units.py` |
 
 ### 確かめる問い
 
@@ -198,7 +198,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | 診断の読み方・式の過不足と構造的特異（L1-5・L2-8） | [exercises/diag.md](exercises/diag.md) | 手計算・実行・誤り | 6 |
 | 名前の解決と import・inner・outer と置換（L2-3・L2-4） | [exercises/names.md](exercises/names.md) | 手計算・実行・誤り | 6 |
 | 離散事象の書き方・不連続の滑らかな置き換え・状態機械（L1-3・L2-7・L3-1） | [exercises/events.md](exercises/events.md) | 手計算・実行・誤り | 8 |
-| annotation の読み方・単位と displayUnit（L1-4・L2-5） | [exercises/annot.md](exercises/annot.md) | 手計算・実行・誤り | 6 |
+| annotation の読み方・単位と displayUnit・Documentation 注釈（L1-4・L2-5・L3-4） | [exercises/annot.md](exercises/annot.md) | 手計算・実行・誤り | 9 |
 
 ## この資料の数値
 

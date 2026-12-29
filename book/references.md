@@ -7,13 +7,13 @@
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
 | `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 130 | 4 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 133 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 207 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 773 | 27 |
+| 合計 | | 776 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 741 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 744 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -1042,11 +1042,14 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1200] https://specification.modelica.org/maint/3.6/functions.html — Modelica Language Specification 3.6 の第 12 章 Functions（12.1〜12.4 の宣言・制限・純粋な関数・呼び出し、12.6 の record の生成関数、12.7 の smoothOrder と derivative、12.8 の Inline・GenerateEvents。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
 [1222] https://specification.modelica.org/maint/3.6/interface-or-type-relationships.html — Modelica Language Specification 3.6 の第 6 章 Interface or Type Relationships（6.2 の型と部分型、6.4 の互換性。掘り下げ language L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
 [1223] https://specification.modelica.org/maint/3.6/modelica-concrete-syntax.html — Modelica Language Specification 3.6 の付録 A Modelica Concrete Syntax（A.2.5 の修飾の文法。掘り下げ language L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
-[1212] https://specification.modelica.org/maint/3.6/annotations.html — Modelica Language Specification 3.6 の第 18 章 Annotations（冒頭、18.1 のベンダー固有の注記、18.2 の Documentation、18.3 の Evaluate、18.4 の experiment と HideResult、18.8.2 の uses。掘り下げ language L1-4。その節だけ読んだ） 〔一部、2026-12-29〕
+[1212] https://specification.modelica.org/maint/3.6/annotations.html — Modelica Language Specification 3.6 の第 18 章 Annotations（冒頭、18.1 のベンダー固有の注記、18.2 と 18.2.1 の Documentation・info・revisions・リンク、18.3 の Evaluate、18.4 の experiment と HideResult、18.7 の DocumentationClass、18.8.2 の uses。掘り下げ language L1-4・L3-4。その節だけ読んだ） 〔一部、2026-12-29〕
 [1213] https://specification.modelica.org/maint/3.6/unit-expressions.html — Modelica Language Specification 3.6 の第 19 章 Unit Expressions（冒頭と 19.1 の単位式の文法。掘り下げ language L2-5。その節だけ読んだ） 〔一部、2026-12-29〕
 [1214] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations（4.8.1 の Real 型の属性。掘り下げ language L2-5。その節だけ読んだ） 〔一部、2026-12-29〕
 [1215] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html — OpenModelica 利用者の手引き 1.27 の OpenModelica Compiler Flags（`--unitChecking`・`--ignoreSimulationFlagsAnnotation`・`--ignoreCommandLineOptionsAnnotation`。掘り下げ language L1-4・L2-5。その旗だけ読んだ） 〔一部、2026-12-29〕
 [1216] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27 の Simulation Flags（`-override`・`-ignoreHideResult`・`-s`・`-lv`。掘り下げ language L1-4。その旗だけ読んだ） 〔一部、2026-12-29〕
+[1217] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html — OpenModelica 利用者の手引き 1.27 の Scripting API（`getDocumentationAnnotation`・`getClassComment`・`getAnnotationNamedModifiers` の項。掘り下げ language L3-4。その項だけ読んだ）〔一部、2026-12-29〕
+[1218] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/Conventions.mo — Modelica Standard Library v4.1.0 `UsersGuide/Conventions.mo`（Documentation の Format の Code・Figures・Hyperlinks、Structure、RevisionHistory の書き方の約束。掘り下げ language L3-4。ファイルは 1865 行で、その節だけ読んだ。手元の 4.1.0+maint.om の同じファイルと差が無い）〔一部、2026-12-29〕
+[1219] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/UsersGuide/package.mo — Modelica Standard Library v4.1.0 `UsersGuide/package.mo`（5 行目の `DocumentationClass=true`。掘り下げ language L3-4。ファイルは 123 行で、冒頭と表の一部だけ読んだ。手元の 4.1.0+maint.om の同じファイルと差が無い）〔一部、2026-12-29〕
 [1237] https://specification.modelica.org/maint/3.6/operators-and-expressions.html — Modelica Language Specification 3.6 の第 3 章 Operators and Expressions（3.6.7 の組み込み変数 time、3.7.2・3.8.4 の事象と離散時間の式、演算子 3.21 の noEvent。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
 [1238] https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html — Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections（11.1 の algorithm 節、11.2.1 の単純な代入文。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
 [1227] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html — OpenModelica 利用者の手引き 1.27 の Scripting API（`getErrorString`・`setCommandLineOptions`。掘り下げ language L3-2。その 2 つの項だけ読んだ） 〔一部、2026-12-29〕
