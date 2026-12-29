@@ -15,13 +15,13 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    # 診断を読み、式と未知数の対応を確かめる
+    # 診断を読み、式と未知数の対応と、初期条件の数を確かめる
 
-    ページ: [L1-5 エラーと警告の読み方と最小例への縮小](../../book/deep-dive/language/l1-5-read-diagnostics.md)・[L2-8 式の過不足と構造的特異](../../book/deep-dive/language/l2-8-singular-systems.md)。確かめる問い: [exercises/diag.md](../../book/deep-dive/language/exercises/diag.md)。
+    ページ: [L1-5 エラーと警告の読み方と最小例への縮小](../../book/deep-dive/language/l1-5-read-diagnostics.md)・[L2-8 式の過不足と構造的特異](../../book/deep-dive/language/l2-8-singular-systems.md)・[L2-9 初期化の失敗を読む](../../book/deep-dive/language/l2-9-init-failures.md)・[L3-2 診断のフラグと版ごとの文面](../../book/deep-dive/language/l3-2-diag-flags.md)。確かめる問い: [exercises/diag.md](../../book/deep-dive/language/exercises/diag.md)。
 
-    - 動かすもの: モデルの選択（診断を段ごとに読む）、式と未知数の対応表（最大マッチング）、omc のボタン（モデルを実際に動かす）。
-    - 見るもの: 診断が出る段（読み込み・検査・翻訳と実行）、式と変数の数、縮小の各段、最大マッチングと割り当てられない未知数・式の候補。
-    - 確かめること: 壊れ方の種類ごとに出る段が違う。式の数と変数の数が合っていても、最大マッチングが数より小さければ解けない。omc が名指しする 1 つの変数は、候補の 1 つにすぎない。
+    - 動かすもの: モデルの選択（診断を段ごとに読む）、式と未知数の対応表（最大マッチング）、初期化の例と旗の選択、omc のボタン（モデルを実際に動かす）。
+    - 見るもの: 診断が出る段（読み込み・検査・翻訳と実行）、式と変数の数、縮小の各段、最大マッチングと割り当てられない未知数・式の候補、初期条件の数（与えた条件 − 状態）と警告の語、旗（`-d=`・`-lv=`）が足す行、版で変わる診断。
+    - 確かめること: 壊れ方の種類ごとに出る段が違う。式の数と変数の数が合っていても、最大マッチングが数より小さければ解けない。omc が名指しする 1 つの変数は、候補の 1 つにすぎない。初期条件の数が状態の数と違うと、警告か失敗になる。旗は結果の値を変えず、診断だけを増やす。
     """)
     return
 
@@ -79,6 +79,43 @@ def _(dd, mo):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _lines = ["| 例 | 与えた条件 − 状態 | 警告の語 | 結果 |", "| --- | --- | --- | --- |"]
+    for _r in dd.read_rows("diag", "init_cases.csv"):
+        if _r["options"] or _r["flags"]:
+            continue
+        _words = [w for w, k in (("not fully specified", "says_not_fully"), ("over specified", "says_over"), ("inconsistent", "says_inconsistent"), ("non-linear system の失敗", "says_nls_failed")) if _r[k] == "True"]
+        _lines.append(f"| {_r['model']}({_r['mods']}) | {int(_r['given']) - int(_r['states']):+d} | {'・'.join(_words) or 'なし'} | {'出る' if _r['has_result'] == 'True' else '出ない'} |")
+    mo.md("\n".join([
+        "## スライド 4: 初期条件の数を数える（L2-9）",
+        "",
+        "与えた条件は、`fixed = true` を付けた連続の変数と、`initial equation` の式の数の和。状態の数との差が負なら足りず（`not fully specified`）、正なら多すぎる（`over specified`）。多くても矛盾しなければ走り、矛盾すれば `inconsistent` で結果が出ない。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _d = dd.read_json("diag", "init_diag.json")
+    _rows = ["| 旗 | 付ける所 | 例 | 足される行 |", "| --- | --- | --- | --- |"]
+    _first = lambda s: next((l for l in s.splitlines() if l.strip() and "dassl" not in l and "deprecated" not in l), "").replace("|", "/")[:100]
+    for _flag, _where, _label, _key in (("-d=initialization", "setCommandLineOptions（コンパイル）", "few_d", "sim"), ("-lv=LOG_INIT", "simulate の simflags（実行）", "few_lv", "messages"),
+                                         ("-lv=LOG_NLS", "simulate の simflags（実行）", "nl_none_nls", "messages")):
+        _text = _d[_label]["stages"]["sim"] if _key == "sim" else _d[_label]["sim_messages"]
+        _rows.append(f"| `{_flag}` | {_where} | {_d[_label]['model']}({_d[_label]['mods']}) | {_first(_text)} |")
+    mo.md("\n".join([
+        "## スライド 5: 旗が足す診断（L3-2）",
+        "",
+        "`-d=` はコンパイルの診断、`-lv=` は実行のログを増やす。旗は結果の値を変えない。旗の案内（`no suitable start values`）は、原因とは限らない。",
+        "",
+        *_rows,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 解説
@@ -86,6 +123,8 @@ def _(mo):
     - 診断が名指しする変数は、割り当てられない未知数の候補の 1 つ。足りないのは、現れる式がいちばん少なく `der` を持たない変数（`TB`）の式だった。
     - `connect` は接続集合ごとに式を作る。つなぎ忘れは、`flow` の 0 の式が足されるので式の数が変わらず、診断も出ない。2 つの温度源を同じ接続集合につなぐと、数は合うのに特異になる。
     - 警告が出ても結果は出る。`start` だけの変数は、`start` が初期値に使われる。
+    - `initial equation` が決めた変数の `start` は推測値にとどまる。代数変数に `fixed = true` を付けると、式と矛盾する。非線形の初期の式は、`start` が解を選び、解が無ければ `start` を変えても直らない。
+    - 手元の版が止める形を、ほかの版が止めるとは限らない。文面は版で変わるので、鍵の語と数で照合する。
 
     手を動かす所は、下の「対話」と「`.mo` の実行」。
     """)
@@ -140,12 +179,42 @@ def _(dd, mo, sing):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    _checks = dd.diag_record_checks()
+    _labels = [r["label"] for r in dd.read_rows("diag", "init_cases.csv")]
+    init_case = mo.ui.dropdown(options={l: l for l in _labels}, value="few_d", label="初期化の例（旗つきを含む）")
+    mo.vstack([mo.md("## 対話 3: 初期化の失敗と旗\n\n手元の omc（1.28.0-dev.beta.2）の記録。`few_d` は `-d=initialization`、`few_lv` は `-lv=LOG_INIT`、`nl_none_nls` は `-lv=LOG_NLS` を付けた実行。"), init_case])
+    return (init_case,)
+
+
+@app.cell(hide_code=True)
+def _(dd, init_case, mo):
+    _x = dd.read_json("diag", "init_diag.json")[init_case.value]
+    _c = {r["label"]: r for r in dd.read_rows("diag", "init_cases.csv")}[init_case.value]
+    mo.md("\n".join([
+        f"{_x['model']}（変更: {_x['mods'] or 'なし'}、コンパイルの旗: {_x['options'] or 'なし'}、実行の旗: {_x['flags'] or 'なし'}）。与えた条件 {_c['given']}・状態 {_c['states']}。結果は{'出た' if _x['produced_result'] else '出ない'}。",
+        "",
+        "**翻訳（simulate の診断）**",
+        "",
+        "```text",
+        _x["stages"]["sim"] or "（診断なし）",
+        "```",
+        "",
+        "**実行のログ（messages）**",
+        "",
+        "```text",
+        _x["sim_messages"] or "（なし）",
+        "```",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.diag_record_checks() + dd.diag_init_record_checks()
     _n, _bad = dd.require(_checks)
     mo.md("\n".join([
         "## ページの数字との照合",
         "",
-        "記録（`data/language-diag/`）が、厳密に決まる量と合っているかを見る。式と変数の数は `.mo` の式から作った対応表と、室の温度は指数の厳密解と、2 室の定常と壁の熱流は式の値と比べる。許容は experiment の Tolerance の 1000 倍。",
+        "記録（`data/language-diag/`）が、厳密に決まる量と合っているかを見る。式と変数の数は `.mo` の式から作った対応表と、室の温度は指数の厳密解と、2 室の定常と壁の熱流は式の値と比べる。初期化の例は、与えた条件と状態の数の差と警告の語、初期値、厳密解（2 状態の固有値分解・4 次式の根）との差を比べる。許容は experiment の Tolerance の 1000 倍。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
@@ -162,15 +231,15 @@ def _(dd, mo):
 def _(dd, mo):
     _p = dd.provenance("diag")
     mo.md("\n".join([
-        "## `.mo` の実行: 19 のモデルを omc で動かす",
+        "## `.mo` の実行: 24 のモデルを omc で動かす",
         "",
-        "`src/Modelica/language-experiments/diag/` のモデルを 1 つずつ omc で検査し、実行する。正しいモデル 6 つは厳密解と比べ、壊したモデル 11 は「結果が出ない」と式・変数の数を見る。版で変わるかもしれない 2 つ（`BrokenAssert`・`WarnStart`）は、結果が出たときだけ値を見る。",
+        "`src/Modelica/language-experiments/diag/` のモデルを 1 つずつ omc で検査し、実行する。正しいモデル 6 つは厳密解と比べ、壊したモデル 11 は「結果が出ない」と式・変数の数を見る。版で変わるかもしれない 2 つ（`BrokenAssert`・`WarnStart`）は、結果が出たときだけ値を見る。初期化の 5 つ（`Init*`）は、診断が出ない形（5 通り）だけ値を照合し、警告する・止める形（7 通り）と旗つきの実行（3 通り）は、値と文面を `LANG-DIAG` に出すだけにする。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | 式と変数の数・壊した例の「結果が出ない」・厳密解との差・QA・QB・熱流は合った。TA・TB・壁の両面の温度は csv に列が無く、値は読めていない（原因は【未確認】） |",
+        "| CI の 1.27.2 | 式と変数の数・壊した例の「結果が出ない」・厳密解との差・QA・QB・熱流は合った。TA・TB・壁の両面の温度は csv に列が無く、値は読めていない（原因は【未確認】）。初期化の `Init*` は 1.27.2 で未実行 |",
     ]))
     return
 
@@ -187,7 +256,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.diag_live_all() + dd.guarded('diag（版で変わる形）', dd.diag_live_version_dependent)
+    _checks = dd.diag_live_all() + dd.guarded('diag（版で変わる形）', dd.diag_live_version_dependent) + dd.guarded('diag の初期化', dd.diag_init_live_all) + dd.guarded('diag の初期化（版で変わる形・旗）', dd.diag_init_observe)
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -205,8 +274,8 @@ def _(mo):
     mo.md("""
     ## 次に読む
 
-    - 初期化の失敗のログ: L2-9（準備中）
-    - 診断のフラグと版ごとの文面: L3-2（準備中）
+    - 初期化の失敗のログ: [L2-9](../../book/deep-dive/language/l2-9-init-failures.md)
+    - 診断のフラグと版ごとの文面: [L3-2](../../book/deep-dive/language/l3-2-diag-flags.md)
     - 確かめる問い: [exercises/diag.md](../../book/deep-dive/language/exercises/diag.md)
     """)
     return

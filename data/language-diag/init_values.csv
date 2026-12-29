@@ -44,5 +44,8 @@ alg_free T_first,0
 alg_free der_T_first,0.01
 alg_free Qh_first,2000
 alg_free max_error_T_vs_exact_all_rows,6.20728358e-09
+alg_tfree T_first,20
+alg_tfree Qh_first,0
+alg_tfree der_T_first,-0.005
 start T_first,0
 start max_error_vs_exact_T0_0_all_rows,4.77401585e-09

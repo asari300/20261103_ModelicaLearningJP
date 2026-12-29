@@ -71,7 +71,7 @@ def tolerance_of(share, model):
 
 # --- 2. omc の実行（正しいモデルも壊したモデルも） ---------------------------------------------------------------------------
 
-def run_language_model(share, model, mods='', simulate=True, flags=''):
+def run_language_model(share, model, mods='', simulate=True, flags='', options=''):
     """src/Modelica/language-experiments/<share>/<model>.mo を omc で検査し（simulate なら実行もし）、結果を返す。
 
     experiment の注釈の値と、METHOD を、必ず明示して渡す。診断の文は `LANG-DIAG|<model>|<行>` の形で標準出力にも出す（CI のログから拾う）。
@@ -82,6 +82,8 @@ def run_language_model(share, model, mods='', simulate=True, flags=''):
         kw = {'stop_time': e['stop'], 'tolerance': e['tolerance'], 'intervals': int(round((e['stop'] - e['start']) / e['interval']))}
     else:
         kw = {}
+    if options:         # -d= の旗（コンパイルの段。S270）。無いときは渡さない
+        kw['options'] = options
     run = O.run_language_model(share, model, mods=mods, simulate=simulate, method=METHOD, flags=flags, **kw)
     say(run)
     return run
@@ -1064,3 +1066,99 @@ def events_live_version_dependent():
 def events_band_rows():
     """対話の表: 帯 (Tlow, Thigh) ごとの (入切の数, 周期, デューティ, 20000 s までの積算時間)。omc なし。"""
     return [(lo, hi, EV.count_switches(lo, hi)[0], EV.period(lo, hi), EV.duty(lo, hi), EV.on_time(EV.STOP, lo, hi)) for lo, hi in ((3.0, 6.0), (4.0, 5.0), (4.4, 4.6), (4.45, 4.55))]
+
+
+# --- diag（S270: L2-9 初期化の失敗・L3-2 診断のフラグ） ---
+
+# 初期化の例（Init*）。STRICT が値を求めるのは、診断が出ない形（初期条件の数が状態の数と同じ）。初期値は与えた条件で厳密に決まる。
+# 手元の版が警告する・止める形（DI_OBSERVED）は、ほかの版で結果が出たとき、値を LANG-DIAG に出すだけにする（S269 の FnHoldExt と同じ。1.27.2 は未実行）
+DI_COUNTS = {'InitFew': 2, 'InitOver': 1, 'InitAlg': 2, 'InitStart': 1, 'InitNonlin': 1}        # 式の数 = 変数の数（初期条件は数えない）
+DI_GOOD = {'few_fixed': ('InitFew', 'TW(fixed=true)'), 'over_free': ('InitOver', 'T(fixed=false)'), 'alg_free': ('InitAlg', 'Qh(fixed=false)'), 'start': ('InitStart', ''), 'nl': ('InitNonlin', '')}
+DI_OBSERVED = {'few': ('InitFew', ''), 'over': ('InitOver', ''), 'over_start10': ('InitOver', 'T(start=10)'), 'alg': ('InitAlg', ''), 'start_fixed': ('InitStart', 'T(fixed=true)'),
+               'nl_neg': ('InitNonlin', 'T(start=-300)'), 'nl_none': ('InitNonlin', 'Q=-1000')}
+DI_FLAG_RUNS = (('few', '-d=initialization', ''), ('few', '', '-lv=LOG_INIT'), ('nl_none', '', '-lv=LOG_NLS'))      # L3-2: 旗を付けた実行（文面を LANG-DIAG に出す）
+DI_RECORD_FILES = ('init_cases.csv', 'init_values.csv', 'init_diag.json')
+
+
+def diag_init_record_checks():
+    """初期化の記録（手元の omc）が、数え方と厳密に決まる量と合っているか。omc を使わない。"""
+    tol = tolerance_of(DIAG_SHARE, 'Grow1')
+    out = []
+    for r in read_rows(DIAG_SHARE, 'init_cases.csv'):
+        diff = int(r['states']) - int(r['given'])
+        out.append(compare(f"{r['label']} の（与えた条件 - 状態）", float(r['difference']), -float(diff), 0))
+        out.append(compare(f"{r['label']} の『not fully specified』は差が負のときだけ", 1.0 if int(r['difference']) < 0 else 0.0, 1.0 if r['says_not_fully'] == 'True' or r['says_assuming_fixed'] == 'True' else 0.0, 0))
+        out.append(compare(f"{r['label']} の『over specified』は差が正のときだけ", 1.0 if int(r['difference']) > 0 else 0.0, 1.0 if r['says_over'] == 'True' or r['says_redundant'] == 'True' else 0.0, 0))
+        if r['model'] in DI_COUNTS and not r['options'] and not r['flags']:
+            out.append(compare(f"{r['label']} の式の数", float(DI_COUNTS[r['model']]), float(r['equations']), 0))
+            out.append(compare(f"{r['label']} の変数の数", float(DI_COUNTS[r['model']]), float(r['variables']), 0))
+    v = {r['name']: float(r['value']) for r in read_rows(DIAG_SHARE, 'init_values.csv')}
+    for label in ('few', 'few_fixed', 'few_d', 'few_lv'):
+        out += [compare(f'{label} の TA の最初の行', 3.0, v[f'{label} TA_first'], 0), compare(f'{label} の TW の最初の行（start が使われる）', 8.0, v[f'{label} TW_first'], 0),
+                at_most(f'{label} の厳密解との最大誤差（全部の行）', v[f'{label} max_error_vs_exact_all_rows'], tol)]
+    for label in ('over_start10', 'over_free'):
+        out += [compare(f'{label} の T の最初の行（定常）', 10.0, v[f'{label} T_first'], tol), at_most(f'{label} の T と 10 の最大差（全部の行）', v[f'{label} max_T_minus_10_all_rows'], tol)]
+    lo, hi = DG.nonlin_roots()
+    out += [compare('nl の T の最初の行（正の解）', hi, v['nl T_first'], 1e-6), compare('nl_neg の T の最初の行（負の解）', lo, v['nl_neg T_first'], 1e-6),
+            at_most('nl の最初の行の初期の式の残差', abs(v['nl residual_of_T_first']), 1e-6), at_most('nl_neg の最初の行の初期の式の残差', abs(v['nl_neg residual_of_T_first']), 1e-6),
+            Check('Q = -1000 の初期の式には実数の解が無い（f の最大値が負）', 0.0, DG.nonlin_max_residual(-1000.0), 0.0, DG.nonlin_max_residual(-1000.0) < 0 and DG.nonlin_roots(-1000.0) == [])]
+    out += [compare('alg_free の T の最初の行', 0.0, v['alg_free T_first'], tol), compare('alg_free の Qh の最初の行（Kp × Tset）', DG.AL_KP * DG.AL_TSET, v['alg_free Qh_first'], tol),
+            at_most('alg_free の T の厳密解との最大誤差（全部の行）', v['alg_free max_error_T_vs_exact_all_rows'], tol),
+            compare('start の T の最初の行（initial equation が start に勝つ）', 0.0, v['start T_first'], tol), at_most('start の厳密解との最大誤差（初期値 0、全部の行）', v['start max_error_vs_exact_T0_0_all_rows'], tol)]
+    return out
+
+
+def _di_run(label, options='', flags=''):
+    model, mods = DI_GOOD.get(label) or DI_OBSERVED[label]
+    return run_language_model(DIAG_SHARE, model, mods=mods, options=options, flags=flags)
+
+
+def diag_init_live_all():
+    """STRICT の照合: 診断が出ない形の、式と変数の数・初期値（与えた条件で決まる）・厳密解との最大誤差。結果の列は、状態は必須、代数変数 Qh は在れば見る。"""
+    tol = tolerance_of(DIAG_SHARE, 'Grow1')
+    out = []
+    for label, (model, _mods) in DI_GOOD.items():
+        run = _di_run(label)
+        c = run['check']
+        out += [compare(f'{label} の式の数', float(DI_COUNTS[model]), float(c['equations'] if c['equations'] is not None else -1), 0),
+                compare(f'{label} の変数の数', float(DI_COUNTS[model]), float(c['variables'] if c['variables'] is not None else -1), 0)]
+        res = result_of(run, out)
+        if res is None:
+            continue
+        if label == 'few_fixed' and need_columns(run, ['time', 'TA', 'TW'], out):
+            out += [compare('few_fixed の TA の最初の行', 3.0, res['TA'][0], tol), compare('few_fixed の TW の最初の行', 8.0, res['TW'][0], tol),
+                    at_most('few_fixed の厳密解との最大誤差（全部の行）', max(max(abs(a - e[0]), abs(b - e[1])) for t, a, b in zip(res['time'], res['TA'], res['TW']) for e in [DG.two_state_exact(t, 3.0, 8.0)]), tol)]
+        elif label == 'over_free' and need_columns(run, ['time', 'T'], out):
+            out += [compare('over_free の T の最初の行（der(T) = 0 の定常）', 10.0, res['T'][0], tol), at_most('over_free の T と 10 の最大差（全部の行）', max(abs(v - 10.0) for v in res['T']), tol)]
+        elif label == 'alg_free' and need_columns(run, ['time', 'T'], out):
+            out += [compare('alg_free の T の最初の行', 0.0, res['T'][0], tol), at_most('alg_free の T の厳密解との最大誤差（全部の行）', max(abs(v - DG.alg_exact(t)[0]) for t, v in zip(res['time'], res['T'])), tol)]
+            out += [compare('alg_free の Qh の最初の行（式が決める。列が在れば）', DG.AL_KP * DG.AL_TSET, v, tol) for v in last_values({**run, 'result': {k: x[:1] for k, x in res.items()}}, ['Qh'], out, optional=True).values()]
+        elif label == 'start' and need_columns(run, ['time', 'T'], out):
+            out += [compare('start の T の最初の行（initial equation が start に勝つ）', 0.0, res['T'][0], tol),
+                    at_most('start の厳密解との最大誤差（初期値 0、全部の行）', max(abs(v - DG.room_exact(t, 0.0)) for t, v in zip(res['time'], res['T'])), tol)]
+        elif label == 'nl' and need_columns(run, ['time', 'T'], out):
+            # どの解が選ばれても、初期の式の解であること（残差が 0）と、定常で動かないこと
+            out += [at_most('nl の最初の行の初期の式の残差（どの根でも 0）', abs(DG.nonlin_residual(res['T'][0])), 1e-6), at_most('nl の T の最大と最小の差（定常）', max(res['T']) - min(res['T']), tol)]
+    return out
+
+
+def diag_init_observe():
+    """手元の版が警告する・止める形と、旗を付けた実行の文面。結果が出たときの値と、旗の出力を LANG-DIAG に出すだけ（照合しない。常に通る Check の値は CI のログに出ない）。"""
+    out = []
+    for label in DI_OBSERVED:
+        run = _di_run(label)
+        res = run['result']
+        if res is None:
+            out.append(_l22_note(f'{label}: この版では結果が出なかった（診断は LANG-DIAG）'))
+            continue
+        cols = [c for c in res if c != 'time' and not c.startswith('der(')]
+        print(f"LANG-DIAG|{label}|rows: {len(res['time'])}, first: " + ', '.join(f'{c}={res[c][0]:.9g}' for c in cols) + ', last: ' + ', '.join(f'{c}={res[c][-1]:.9g}' for c in cols))
+        out.append(_l22_note(f'{label}: 結果が出た。値は照合しない（手元の版は警告か停止。値は LANG-DIAG）'))
+    for label, options, flags in DI_FLAG_RUNS:
+        run = _di_run(label, options=options, flags=flags)
+        tag = (options + ' ' + flags).strip()
+        for line in (run['diag'] + '\n' + run.get('sim_messages', '')).splitlines():
+            if line.strip():
+                print(f'LANG-DIAG|{label} {tag}|{line.rstrip()}'.replace('Error:', 'Error -'))
+        out.append(_l22_note(f'{label} {tag}: 結果は{"出なかった" if run["result"] is None else "出た"}（旗の文面は LANG-DIAG）'))
+    return out

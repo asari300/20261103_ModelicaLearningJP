@@ -271,6 +271,22 @@
     "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
     "produced_result": true
   },
+  "alg_tfree": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "model": "InitAlg",
+    "mods": "T(fixed=false)",
+    "options": "",
+    "flags": "",
+    "check_text": "Check of InitAlg_T_fixed_false_ completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "produced_result": true
+  },
   "start": {
     "omc": "v1.28.0-dev.beta.2+cmake",
     "model": "InitStart",

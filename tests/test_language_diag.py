@@ -594,8 +594,9 @@ def matches(token, value):
 def parse_exercises():
     text = EXERCISES.read_text(encoding='utf-8')
     body, _, answers = text.partition('\n## 解答\n')
-    problems = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(r'^### 問 (L\d-\d+-\d+)（([^）]+)）\n(.*?)(?=^### |^## |\Z)', body, re.M | re.S)}
-    ans = {m.group(1): m.group(2) for m in re.finditer(r'^### 答 (L\d-\d+-\d+)\n(.*?)(?=^### |^## |\Z)', answers, re.M | re.S)}
+    # L2-9・L3-2 の問いは S270 の tests/test_language_diag_init.py が見る（この試験は L1-5・L2-8 の 6 問）
+    problems = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(r'^### 問 (L\d-\d+-\d+)（([^）]+)）\n(.*?)(?=^### |^## |\Z)', body, re.M | re.S) if m.group(1).startswith(('L1-5-', 'L2-8-'))}
+    ans = {m.group(1): m.group(2) for m in re.finditer(r'^### 答 (L\d-\d+-\d+)\n(.*?)(?=^### |^## |\Z)', answers, re.M | re.S) if m.group(1).startswith(('L1-5-', 'L2-8-'))}
     return text, problems, ans
 
 

@@ -44,6 +44,7 @@ CASES = {
     'nl_none_init': ('InitNonlin', 'Q=-1000', [], '', '-lv=LOG_INIT'),
     'alg': ('InitAlg', '', [], '', ''),
     'alg_free': ('InitAlg', 'Qh(fixed=false)', [('Qh(start = 0, fixed = true)', 'Qh(start = 0)')], '', ''),
+    'alg_tfree': ('InitAlg', 'T(fixed=false)', [('T(start = 0, fixed = true)', 'T(start = 0)')], '', ''),
     'start': ('InitStart', '', [], '', ''),
     'start_fixed': ('InitStart', 'T(fixed=true)', [('T(start = 3)', 'T(start = 3, fixed = true)')], '', ''),
 }
@@ -111,6 +112,8 @@ def main():
     r = res('alg_free')
     values += [['alg_free T_first', g(r['T'][0])], ['alg_free der_T_first', g(r['der(T)'][0])], ['alg_free Qh_first', g(r['Qh'][0])],
                ['alg_free max_error_T_vs_exact_all_rows', g(max(abs(v - D.alg_exact(t)[0]) for t, v in zip(r['time'], r['T'])))]]
+    r = res('alg_tfree')
+    values += [['alg_tfree T_first', g(r['T'][0])], ['alg_tfree Qh_first', g(r['Qh'][0])], ['alg_tfree der_T_first', g(r['der(T)'][0])]]
     r = res('start')
     values += [['start T_first', g(r['T'][0])], ['start max_error_vs_exact_T0_0_all_rows', g(max(abs(v - D.room_exact(t, 0.0)) for t, v in zip(r['time'], r['T'])))]]
     with (OUT / 'init_values.csv').open('w', newline='', encoding='utf-8') as f:
