@@ -22,7 +22,7 @@
 | 式は変えず、結果や実行の扱いに触れる | `HideResult`・`Evaluate` | 仕様は「提案」と書く。結果から外す、翻訳時に値を使う [1212] |
 | 道具のふるまいを決める | `experiment`・`uses`・`__OpenModelica_simulationFlags`・`__OpenModelica_commandLineOptions` | 実行の既定、使うライブラリの版、道具の旗 |
 
-`Documentation` の中身の書き方は L3-4（準備中）に回し、ここでは「付いている」ことだけを使います。
+`Documentation` の中身の書き方は [L3-4](l3-4-documentation.md) に回し、ここでは「付いている」ことだけを使います。
 
 ## 式を変えない注記は、結果も変えない
 
@@ -38,11 +38,11 @@
 
 ## 旗と uses
 
-`__OpenModelica_simulationFlags(lv = "LOG_STATS", s = "euler")` を付けた `AnnotFlags` は、実行に旗が渡って統計の出力が付き、最大誤差が 0.094 度になりました（ほかの注記付きは 4.8e-9。1.27.2 も同じ 0.094 度）。注記は、実行の旗に化けて数値を動かします。`ignoreSimulationFlagsAnnotation` という旗が、この注記を無視させます [1215]。`uses(Modelica(version = "3.2.3"))` に替えると、omc は、4.1.0 が読み込み済みで変換スクリプトが要ると警告しました。存在しない 9.9.9 では、すでに 4.1.0 が読み込まれていると警告しました。警告の文は 1.27.2 も同じで、どちらも、MSL の部品を使わないので結果は同じでした。この実行は、MSL 4.1.0 を先に読み込む手順での結果です。
+`__OpenModelica_simulationFlags(lv = "LOG_STATS", s = "euler")` を付けた `AnnotFlags` は、実行に旗が渡って統計の出力が付き、最大誤差が 0.094 度になりました（ほかの注記付きは 4.8e-9。1.27.2 も同じ 0.094 度）。注記は、実行の旗に化けて数値を動かします。`ignoreSimulationFlagsAnnotation` という旗はこの注記を無視させ、最大誤差は 4.8e-9 に戻り、統計の出力も消えました [1215]。`uses(Modelica(version = "3.2.3"))` に替えた結果は読み込みの順で変わりました。MSL 4.1.0 を先に読み込むと、変換スクリプトが要るという警告が出ます（存在しない 9.9.9 は、4.1.0 が読み込み済みだという警告）。何も読み込まずに動かすと警告は無く、3.2.3 を自動で読み込みました（通知）。9.9.9 は読み込みを飛ばした通知だけでした。3.2.3 を先に読み込み `uses` が 4.1.0 なら、4.1.0 のほうが新しいという警告でした。どれも検査は通り、結果は同じです（MSL の部品を使わないため）。1.27.2 は、4.1.0 を先に読み込む順で警告の文が同じでした。ほかの順は手元だけです。
 
 ## ベンダー固有の注記
 
-名前が二重の下線で始まる注記はベンダー固有です。仕様は、他の道具に解釈させない前提を置き、道具がファイルを保存するときは、全部の注記をそのまま残すことだけを求めます [1212]。`AnnotVendor` の `__Acme_tool` と `__Acme_plot` を、手元の omc は診断も出さずに無視し、結果は `AnnotPlain` と同じでした（1.27.2 の写しにも警告は無く、`T` は厳密解と合いました）。逆に、`__OpenModelica_` で始まる注記は、OpenModelica 以外の道具では何も起こさなくてよい注記です。
+名前が二重の下線で始まる注記はベンダー固有です。仕様は、他の道具に解釈させない前提を置き、道具がファイルを保存するときは、全部の注記をそのまま残すことだけを求めます [1212]。`AnnotVendor` の `__Acme_tool` と `__Acme_plot` を、手元の omc は診断も出さずに無視し、結果は `AnnotPlain` と同じでした（1.27.2 の写しにも警告は無く、`T` は厳密解と合いました）。`saveModel` で保存した文字列にも 2 つとも元の形のまま残りました。`__OpenModelica_` で始まる注記は、OpenModelica 以外の道具では何も起こさなくてよい注記です。
 
 ## よくある誤り
 
@@ -54,7 +54,7 @@
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。CI の omc 1.27.2 でも、式と変数の数、`T` の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことの照合が通りました（出典の節）。旗・ベンダー固有の注記・`uses` を付けた室の `T` の誤差と `Qloss` の列も、手元と合いました。これらの `T` と `Qloss` の厳密解との照合は、この run のあとで必須に上げました（CI ではこれから動きます）。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_units.py` です。
+モデルは [`src/Modelica/language-experiments/annot/`](../../../src/Modelica/language-experiments/annot/AnnotPlain.mo)、記録は [`data/language-annot/`](../../../data/language-annot/counts.csv)（手元の omc 1.28.0-dev.beta.2）です。CI の omc 1.27.2 でも、式と変数の数、`T` の厳密解との差、注記だけが違うモデルどうしの最大差、構文の誤りが結果を出さないことの照合が通りました（出典の節）。旗・ベンダー固有の注記・`uses` を付けた室の `T` の誤差と `Qloss` の列も、手元と合いました。これらの `T` と `Qloss` の厳密解との照合は、必須に上げたあとの CI の run でも通りました。列が消えるか・`-override` が効くか・`experiment` の既定・旗と `uses` の警告は、起きたことを記録するだけで、落としません（版で変わりうるため）。ノートは `src/marimo/dd_language_units.py` です。
 
 ```bash
 python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
@@ -66,14 +66,14 @@ python3 src/Modelica/language-experiments/annot/refresh_language_annot.py
 ## もっと深く
 
 - 単位・`displayUnit`・`quantity`: [L2-5](l2-5-units-displayunit.md)
-- `Documentation` の中身の書き方: L3-4（準備中）
+- `Documentation` の中身の書き方: [L3-4](l3-4-documentation.md)
 - 刻みと許容誤差の選び方: [ソルバー L1-6](../solvers/l1-6-step-control.md)
 - 診断の読み方: [L1-5](l1-5-read-diagnostics.md)
 - 確かめる問い: [exercises/annot.md](exercises/annot.md)
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。omc 1.27.2 は CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（列・警告・既定の値はこの写し）。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元。`uses` の読み込みの順・`saveModel`・旗は `data/language-annot-audit-2026-12/omc_probes.json`）。必須の照合が 1.27.2 で通ったことは、CI の run 52521479302（main 7fc973f）の `openmodelica` ジョブで見た。omc 1.27.2 は CI の run 52495073518（main 8fe8538）の `openmodelica` ジョブのログを読み、行を `data/language-ci-1272/diag_run52495073518.csv` に写した（列・警告・既定の値はこの写し）。
 - [1212] [Modelica Language Specification 3.6 の第 18 章 Annotations](https://specification.modelica.org/maint/3.6/annotations.html)（確認日 2026-12-29。冒頭、18.1 のベンダー固有の注記、18.2 の Documentation、18.3 の Evaluate、18.4 の experiment と HideResult、18.8.2 の uses を読んだ）。
 - [1215] [OpenModelica 利用者の手引き 1.27: OpenModelica Compiler Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html)（確認日 2026-12-29。`--ignoreSimulationFlagsAnnotation`・`--ignoreCommandLineOptionsAnnotation`・`--unitChecking` の説明を読んだ）。
 - [1216] [OpenModelica 利用者の手引き 1.27: Simulation Flags](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html)（確認日 2026-12-29。`-override`・`-ignoreHideResult`・`-s`・`-lv` の説明を読んだ）。

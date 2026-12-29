@@ -1,0 +1,92 @@
+model,line,text
+DocRoom,1,omc OpenModelica 1.27.2
+DocRoom,2,"columns: time, T, der(T), Qloss"
+DocRoom,3,Check of DocRoom completed successfully.
+DocRoom,4,Class DocRoom has 2 equation(s) and 2 variable(s).
+DocRoom,5,0 of these are trivial equation(s).
+DocRoom,6,Documentation: info equal True (511 of 511 chars); revisions equal True (83 of 83 chars)
+DocRoom,7,"tags: {'h4': 1, 'p': 2, 'ul': 1, 'li': 3, 'a': 1, 'b': 0, 'code': 5}"
+DocRoom,8,"class comment: ""The room of AnnotPlain with a Documentation annotation written for people: info and revisions as HTML (language annot, L3-4)"""
+DocRoom,9,"Documentation modifier names: {""info"", ""revisions""}; list shows Documentation: True, DocumentationClass: False"
+DocPkg.Room,1,omc OpenModelica 1.27.2
+DocPkg.Room,2,"columns: time, T, der(T), Qloss"
+DocPkg.Room,3,Check of DocPkg.Room completed successfully.
+DocPkg.Room,4,Class DocPkg.Room has 2 equation(s) and 2 variable(s).
+DocPkg.Room,5,0 of these are trivial equation(s).
+DocPkg.Room,6,Documentation: info equal True (169 of 169 chars); revisions equal True (36 of 36 chars)
+DocPkg.Room,7,"tags: {'h4': 0, 'p': 2, 'ul': 0, 'li': 0, 'a': 1, 'b': 0, 'code': 0}"
+DocPkg.Room,8,"class comment: ""The room of AnnotPlain, documented in the way of a library"""
+DocPkg.Room,9,"Documentation modifier names: {""info"", ""revisions""}; list shows Documentation: True, DocumentationClass: False"
+BrokenDoc,1,omc OpenModelica 1.27.2
+BrokenDoc,2,[<REPO>/src/Modelica/language-experiments/annot/BrokenDoc.mo:14:54-14:54:writable] Error: Missing token: ')'
+BrokenDoc,3,Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/.
+BrokenDoc,4,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,5,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,6,Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/.
+BrokenDoc,7,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,8,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,9,Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/.
+BrokenDoc,10,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,11,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,12,Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/.
+BrokenDoc,13,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,14,--- simulate messages ---
+BrokenDoc,15,Failed to build model: BrokenDoc
+BrokenDoc,16,--- omc stdout (last 40 lines) ---
+BrokenDoc,17,true
+BrokenDoc,18,"""<TMP>"""
+BrokenDoc,19,"""@@LANGERR:checkmodel@@"""
+BrokenDoc,20,""""""
+BrokenDoc,21,"""@@LANGEND@@"""
+BrokenDoc,22,"""@@LANGERR:check1@@"""
+BrokenDoc,23,"""Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/."
+BrokenDoc,24,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,25,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,26,""""
+BrokenDoc,27,"""@@LANGEND@@"""
+BrokenDoc,28,true
+BrokenDoc,29,"""@@LANGERR:check@@"""
+BrokenDoc,30,"""Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/."
+BrokenDoc,31,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,32,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,33,Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/.
+BrokenDoc,34,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,35,Error: Class BrokenDoc not found in scope <TOP>.
+BrokenDoc,36,""""
+BrokenDoc,37,"""@@LANGEND@@"""
+BrokenDoc,38,true
+BrokenDoc,39,"    resultFile = """","
+BrokenDoc,40,"    simulationOptions = ""startTime = 0.0, stopTime = 2e4, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"","
+BrokenDoc,41,"    messages = ""Failed to build model: BrokenDoc"","
+BrokenDoc,42,"""@@LANGERR:sim@@"""
+BrokenDoc,43,"""Error: Failed to load package BrokenDoc (default) using MODELICAPATH <OMLIB>/."
+BrokenDoc,44,Error: Class BrokenDoc not found in scope <top>.
+BrokenDoc,45,""""
+BrokenDoc,46,"""@@LANGEND@@"""
+BrokenDoc,47,true
+BrokenDoc,48,--- omc stderr ---
+BrokenDoc,49,--- build log ---
+DocPkg,1,Documentation: info equal True (91 of 91 chars); revisions equal True (0 of 0 chars)
+DocPkg,2,"tags: {'h4': 0, 'p': 1, 'ul': 0, 'li': 0, 'a': 0, 'b': 2, 'code': 0}"
+DocPkg,3,"class comment: ""A small package with a User's Guide: the layout of a documented library (language annot, L3-4)"""
+DocPkg,4,"Documentation modifier names: {""info""}; list shows Documentation: True, DocumentationClass: True"
+DocPkg.UsersGuide,1,Documentation: info equal True (0 of 0 chars); revisions equal True (0 of 0 chars)
+DocPkg.UsersGuide,2,"tags: {'h4': 0, 'p': 0, 'ul': 0, 'li': 0, 'a': 0, 'b': 0, 'code': 0}"
+DocPkg.UsersGuide,3,"class comment: ""User's Guide of DocPkg"""
+DocPkg.UsersGuide,4,"Documentation modifier names: ; list shows Documentation: True, DocumentationClass: True"
+DocPkg.UsersGuide.Overview,1,Documentation: info equal True (128 of 128 chars); revisions equal True (0 of 0 chars)
+DocPkg.UsersGuide.Overview,2,"tags: {'h4': 1, 'p': 1, 'ul': 1, 'li': 2, 'a': 0, 'b': 0, 'code': 0}"
+DocPkg.UsersGuide.Overview,3,"class comment: ""What the package is for"""
+DocPkg.UsersGuide.Overview,4,"Documentation modifier names: {""info""}; list shows Documentation: True, DocumentationClass: True"
+DocPkg.UsersGuide.ReleaseNotes,1,Documentation: info equal True (53 of 53 chars); revisions equal True (62 of 62 chars)
+DocPkg.UsersGuide.ReleaseNotes,2,"tags: {'h4': 0, 'p': 1, 'ul': 0, 'li': 0, 'a': 0, 'b': 0, 'code': 0}"
+DocPkg.UsersGuide.ReleaseNotes,3,"class comment: ""Release notes"""
+DocPkg.UsersGuide.ReleaseNotes,4,"Documentation modifier names: {""info"", ""revisions""}; list shows Documentation: True, DocumentationClass: True"
+DocPkg.Nope,1,Documentation: info equal True (0 of 0 chars); revisions equal True (0 of 0 chars)
+DocPkg.Nope,2,"tags: {'h4': 0, 'p': 0, 'ul': 0, 'li': 0, 'a': 0, 'b': 0, 'code': 0}"
+DocPkg.Nope,3,"class comment: """""
+DocPkg.Nope,4,"Documentation modifier names: ; list shows Documentation: False, DocumentationClass: False"
+AnnotPlain(doc),1,Documentation: info equal True (0 of 0 chars); revisions equal True (0 of 0 chars)
+AnnotPlain(doc),2,"tags: {'h4': 0, 'p': 0, 'ul': 0, 'li': 0, 'a': 0, 'b': 0, 'code': 0}"
+AnnotPlain(doc),3,"class comment: ""The room of language diag L1-5 with a heat-loss variable and no annotation but experiment and uses (language annot, L1-4)"""
+AnnotPlain(doc),4,"Documentation modifier names: ; list shows Documentation: False, DocumentationClass: False"
