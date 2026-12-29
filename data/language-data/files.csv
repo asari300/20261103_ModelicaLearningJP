@@ -1,0 +1,3 @@
+model,rows,csv_columns,mat_columns,csv_bytes,mat_bytes,max_csv_mat_difference,worst_column,repeated_times,pairs_where_heater_differs,mat_only_columns,equations,variables
+ResultRoom,22,8,14,3133,2063,5.68434189e-14,Qloss,1,0,C G Gcopy Q Tout tau,4,4
+ThermoWhen,232,6,12,15495,12539,3.63797881e-12,time,16,7,C G Q Thigh Tlow Tout,3,3

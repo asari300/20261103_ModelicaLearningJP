@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S280 L1-7 結果ファイルの読み方と L2-11 時系列を入力にする — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S280 L1-7 と L2-11">
+
+<section class="slide" id="S01">
+  <span class="tag">S280 · 2026-12-29 · 言語の資料</span>
+  <h1>L1-7「結果ファイルの読み方と作図」と L2-11「時系列を入力にする」</h1>
+  <p class="lead">omc の csv と MATv4 の .mat を標準ライブラリだけで読み、CombiTimeTable の表を入力にした室を厳密解と比べる</p>
+  <div class="big">書いたページ <b>18</b>（計画 28）、ノート <b>dd_language_data.py</b> を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L1-7: 同じ計算の csv と mat を全部の行・全部の列で比べた。mat は 6 つの行列で、<code>dataInfo</code> の負の番号は符号を反転した別名</li>
+    <li>事象の行と、終わりの時刻の行が 2 回あること、<code>variableFilter</code> で mat にパラメータが残ること</li>
+    <li>L2-11: 補間（線形・一定・滑らか）、外挿 4 通り、開始時刻、テキストと CSV の表ファイル、壊した表の診断</li>
+    <li>演習 6 問、用語 6 件、台帳 L20・L33 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>読み手</td><td>little endian・<code>binTrans</code> だけを読み、ほかは <code>ValueError</code></td><td>観察した形だけを読む</td></tr>
+    <tr><td>必須の量</td><td>T の厳密解との最大誤差（全部の行）。csv の式・変数の数</td><td>版で変わる形を CI に要求しない</td></tr>
+    <tr><td>記録だけ</td><td>mat の中身、滑らか・周期・壊した表の診断、事象の数</td><td>1.27.2 で未実行。起きたことを LANG-DIAG に出す</td></tr>
+    <tr><td>07 章の見張り</td><td><code>TableRoom.mo</code> を名前で 1 ファイルだけ許した</td><td>MSL の <code>CombiTimeTable</code> を引くことが主題</td></tr>
+    <tr><td>1.27.2</td><td>未実行</td><td>main に入ったあとの run で確かめる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>数字</h1>
+  <table>
+    <tr><th>量</th><th>値（手元の omc 1.28.0-dev.beta.2）</th></tr>
+    <tr><td>csv と mat の最大差</td><td><code>ResultRoom</code> 5.7e-14、<code>ThermoWhen</code> 3.6e-12（全部の行・全部の列）</td></tr>
+    <tr><td>同じ時刻の行（サーモスタット）</td><td>232 行のうち 16 の時刻が 2 行。<code>heater</code> が違う組は 7</td></tr>
+    <tr><td>表を読んだ室の T の最大誤差</td><td>線形 4.4e-9、一定 6.0e-9、最後の 2 行の外挿 1.1e-8</td></tr>
+    <tr><td>節点の時間事象</td><td>線形・一定 4 回、滑らか 0 回</td></tr>
+    <tr><td>壊した表</td><td>検査は通り、初期化で止まる（4 通り）。<code>NoExtrapolation</code> は 18000 s で止まる</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">次回</span>
+  <h1>残したこと</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、mat の形と <code>TableRoom</code> の式・変数の数を確かめる（親）</li>
+    <li>結果の比べ方は L2-12（準備中）</li>
+    <li>判断を待つ事項は解説書の「次回」に 1 件 1 行</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

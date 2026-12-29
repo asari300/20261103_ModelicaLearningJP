@@ -1,0 +1,287 @@
+{
+  "ResultRoom": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "csv_columns": [
+      "time",
+      "T",
+      "der(T)",
+      "Qloss",
+      "der(Tcopy)",
+      "der(Tneg)",
+      "Tcopy",
+      "Tneg"
+    ],
+    "mat_columns": [
+      "time",
+      "T",
+      "der(T)",
+      "Qloss",
+      "C",
+      "G",
+      "Gcopy",
+      "Q",
+      "Tout",
+      "tau",
+      "der(Tcopy)",
+      "der(Tneg)",
+      "Tcopy",
+      "Tneg"
+    ],
+    "mat_only": [
+      "C",
+      "G",
+      "Gcopy",
+      "Q",
+      "Tout",
+      "tau"
+    ],
+    "repeated_times": {
+      "20000.0": [
+        20,
+        21
+      ]
+    }
+  },
+  "layout": {
+    "aclass": [
+      "Atrajectory",
+      "1.1",
+      "",
+      "binTrans"
+    ],
+    "order_in_file": [
+      "Aclass",
+      "name",
+      "description",
+      "dataInfo",
+      "data_1",
+      "data_2"
+    ],
+    "shapes_on_disk": {
+      "Aclass": [
+        4,
+        11
+      ],
+      "name": [
+        11,
+        14
+      ],
+      "description": [
+        47,
+        14
+      ],
+      "dataInfo": [
+        4,
+        14
+      ],
+      "data_1": [
+        7,
+        2
+      ],
+      "data_2": [
+        4,
+        22
+      ]
+    },
+    "data_1_first_row": [
+      0.0,
+      20000.0
+    ],
+    "data_2_first_values": [
+      [
+        0.0,
+        1000.0,
+        2000.0
+      ],
+      [
+        0.0,
+        2.2119921688369306,
+        3.934693401703184
+      ],
+      [
+        0.0025,
+        0.0019470019577907676,
+        0.0015163266495742038
+      ],
+      [
+        0.0,
+        110.59960844184653,
+        196.7346700851592
+      ]
+    ]
+  },
+  "ThermoWhen": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "csv_columns": [
+      "time",
+      "T",
+      "onTime",
+      "der(T)",
+      "der(onTime)",
+      "heater"
+    ],
+    "mat_columns": [
+      "time",
+      "T",
+      "onTime",
+      "der(T)",
+      "der(onTime)",
+      "heater",
+      "C",
+      "G",
+      "Q",
+      "Thigh",
+      "Tlow",
+      "Tout"
+    ],
+    "mat_only": [
+      "C",
+      "G",
+      "Q",
+      "Thigh",
+      "Tlow",
+      "Tout"
+    ],
+    "repeated_times": {
+      "1426.699776280523": [
+        15,
+        16
+      ],
+      "3665.162928508548": [
+        39,
+        40
+      ],
+      "3665.162928508764": [
+        41,
+        42
+      ],
+      "6437.751653007415": [
+        71,
+        72
+      ],
+      "6437.751653007596": [
+        73,
+        74
+      ],
+      "8676.214807887032": [
+        97,
+        98
+      ],
+      "8676.214807887429": [
+        99,
+        100
+      ],
+      "11448.80353238595": [
+        129,
+        130
+      ],
+      "11448.80353238608": [
+        131,
+        132
+      ],
+      "13687.26668543119": [
+        155,
+        156
+      ],
+      "13687.26668543161": [
+        157,
+        158
+      ],
+      "16459.85540993019": [
+        187,
+        188
+      ],
+      "16459.85540993037": [
+        189,
+        190
+      ],
+      "18698.31856220555": [
+        213,
+        214
+      ],
+      "18698.31856220601": [
+        215,
+        216
+      ],
+      "20000.0": [
+        230,
+        231
+      ]
+    }
+  },
+  "thermo_switches": [
+    [
+      "3665.16293",
+      "off"
+    ],
+    [
+      "6437.75165",
+      "on"
+    ],
+    [
+      "8676.2148",
+      "off"
+    ],
+    [
+      "11448.8035",
+      "on"
+    ],
+    [
+      "13687.2667",
+      "off"
+    ],
+    [
+      "16459.8554",
+      "on"
+    ],
+    [
+      "18698.3185",
+      "off"
+    ]
+  ],
+  "nonmonotone": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "mods": "table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300]",
+    "check_text": "Check of TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_ completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "Simulation execution failed for model: TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | debug   | The values of the first column of table \\\"NoName(6,3)\\\" are not monotonically increasing because NoName(2,1) (=2.000000) > NoName(3,1) (=1.000000).\nLOG_ASSERT        | error   | [<MSL>/Blocks/Types.mo:105:5-136:20:writable]\n|                 | |       | The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "ok": false,
+    "has_result": false
+  },
+  "column_range": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "mods": "columns={2,5}",
+    "check_text": "Check of TableRoom_columns__2_5_ completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "Simulation execution failed for model: TableRoom_columns__2_5_\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | debug   | The column index 5 is out of range for table matrix \\\"NoName(6,3)\\\".\nLOG_ASSERT        | error   | [<MSL>/Blocks/Types.mo:105:5-136:20:writable]\n|                 | |       | The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "ok": false,
+    "has_result": false
+  },
+  "missing_file": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "mods": "tableOnFile=true,tableName=\"tab\",fileName=\"nofile.txt\"",
+    "check_text": "Check of TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_ completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "Simulation execution failed for model: TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | debug   | Not possible to open file \\\"nofile.txt\\\": No such file or directory\nLOG_ASSERT        | error   | [<MSL>/Blocks/Types.mo:105:5-136:20:writable]\n|                 | |       | The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "ok": false,
+    "has_result": false
+  },
+  "no_extrapolation": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "mods": "extrapolation=Modelica.Blocks.Types.Extrapolation.NoExtrapolation",
+    "check_text": "Check of TableRoom_extrapolation_Modelica_Blocks_Types_Extrapolation_NoExtrapolation completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "Simulation execution failed for model: TableRoom_extrapolation_Modelica_Blocks_Types_Extrapolation_NoExtrapolation\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_ASSERT        | debug   | Extrapolation error: Time must be less or equal\n|                 | |       | than the shifted maximum abscissa value defined in the table.\n",
+    "ok": true,
+    "has_result": true
+  },
+  "smooth_duplicate": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "mods": "smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative,table=[0,10,0;1,4,600;1,4,600;3,8,0;4,0,0;5,6,300]",
+    "check_text": "Check of TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ContinuousDerivative_table__0_10_0_1_4_600_1_4_600_3_8_0_4_0_0_5_6_300_ completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "Simulation execution failed for model: TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ContinuousDerivative_table__0_10_0_1_4_600_1_4_600_3_8_0_4_0_0_5_6_300_\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | debug   | The values of the first column of table \\\"NoName(6,3)\\\" are not strictly increasing because NoName(2,1) (=1.000000) >= NoName(3,1) (=1.000000).\nLOG_ASSERT        | error   | [<MSL>/Blocks/Types.mo:105:5-136:20:writable]\n|                 | |       | The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.\nLOG_ASSERT        | info    | simulation terminated by an assertion at initialization\n",
+    "ok": false,
+    "has_result": false
+  }
+}
