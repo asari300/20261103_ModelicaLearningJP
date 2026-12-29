@@ -15967,6 +15967,29 @@
       ],
       "read_level": "summary",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1200,
+      "title": "Modelica Language Specification 3.6 の第 12 章 Functions（掘り下げ language L2-2）",
+      "url": "https://specification.modelica.org/maint/3.6/functions.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "`curl -sL` で取得（HTTP 200、1003671 バイト）。12.1 の宣言、12.2 の特別なクラスとしての制限、12.3 の純粋な関数、12.4.1 の位置と名前の引数、12.4.3 の複数の出力、12.4.4 の初期化、12.4.5 の配列の大きさ、12.4.6 のベクトル化、12.6 の record の生成関数、12.7 の smoothOrder と derivative、12.8 の Inline を読んだ。12.4.2 の関数を引数にする規則、12.5・12.9 の外部関数は読んでいない【未確認】。（S263）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "12.2: 関数は equation 節を持てず、der・when などを呼べない。非入力の配列の大きさは入力か定数から決まる。12.3: 関数は既定で純粋。impure は impure 関数・when・初期の式などからだけ呼べる。12.4.1: 位置の引数のあとに名前つきの引数、残りは既定値。12.4.3: 複数の出力は左辺の組で受ける。12.4.6: スカラーの関数に配列を渡すと要素ごとに呼ばれる。12.6: record の生成関数。12.7: smoothOrder で導関数を作らせる、derivative で名指しする。12.8: Inline は本体の展開の提案。",
+      "same_document_as": [
+        51
+      ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [

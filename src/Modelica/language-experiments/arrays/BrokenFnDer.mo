@@ -14,5 +14,5 @@ equation
   s = slope(T);
   annotation(
     uses(Modelica(version = "4.1.0")),
-    experiment(StartTime = 0, StopTime = 10, Tolerance = 1e-8, Interval = 0.1));
+    experiment(StartTime = 0, StopTime = 10, Tolerance = 1e-10, Interval = 0.1));
 end BrokenFnDer;

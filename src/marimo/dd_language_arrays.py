@@ -193,7 +193,7 @@ def _(dd, mo):
         "",
         "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、元の `RangeProbe` から分けた範囲の式の 5 つ（版で結果が変わるかもしれない形。要求しない）、壊したモデル 4 つと、WallDirect の N = 1）。",
         "L1-2 の LayerTable・LayerFlat・NodeRecord・EnumProbe と壊したモデル 3 つ、版で結果が変わるかもしれない TypeMinViolated、L2-1 の WallSlice・WallIfN・CondLoad・SliceProbe・SizeInferred と壊したモデル 4 つ、版で変わるかもしれない SliceEnd と `-override` の 2 つも動かす。",
-        "L2-2 の FnWallG・FnRecord・FnDefaults・FnInterp（状態の応答を厳密解と比べる）と壊したモデル 4 つは要求し、配列を返す関数・ベクトル化・関数を微分させる形・record を返す関数・壊したモデル 3 つ（版で変わるかもしれない形）は、結果が出たときだけ値を見る。",
+        "L2-2 の FnWallG・FnRecord・FnDefaults・FnInterp（状態の応答を厳密解と比べる）と、型の合わない呼び出し（BrokenFnType）の「結果が出ない」は要求し、配列を返す関数・ベクトル化・関数を微分させる形・record を返す関数・規則の違反を検査で止める壊したモデル 7 つ（版で見逃すかもしれない形）は、結果が出たときだけ値を見る。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",

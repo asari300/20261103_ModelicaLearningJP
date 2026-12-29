@@ -1,4 +1,14 @@
 {
+  "BrokenFnType": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnType failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnType.mo:15:3-15:26:writable] Error: Type mismatch for positional argument 1 in BrokenFnType.psat(Tc=\"20\"). The argument has type:\n  String\nexpected type:\n  Real",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
   "BrokenFnEq": {
     "omc": "v1.28.0-dev.beta.2+cmake",
     "check_text": "Check of BrokenFnEq failed with 1 error(s).",

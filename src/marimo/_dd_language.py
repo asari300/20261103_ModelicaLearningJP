@@ -521,8 +521,9 @@ def arrays_l21_version_dependent():
 # STRICT が要求するのは、状態（der を持つ変数）の応答と、結果が出ないこと（壊したモデル）。関数の戻り値をそのまま束縛した変数や、パラメータだけから決まる変数は、
 # CI の 1.27.2 の csv に列が出ないことがあるので、読まない（S258）。配列を返す関数・ベクトル化の呼び出し・関数を微分させる形・record の書き換えは、版で分かれうるので別に分ける
 L22_GOOD_COUNTS = {'FnWallG': 2, 'FnDefaults': 3, 'FnInterp': 1}            # 式の数 = 変数の数。FnRecord は、式の数え方が版で違いうるのでライブでは数えない（記録では 6）
-L22_BROKEN = ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot')   # どの版でも結果が出ないはずの形
-L22_BROKEN_VERSION = ('BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')        # 手元の版は検査で止める。1.27.2 は未実行なので、結果が出ても落とさない
+L22_BROKEN = ('BrokenFnType',)      # 型の不一致（Real の引数に String）。どの版でも確実に止まる形だけを要求する
+# 規則の違反を omc が検査して止める形は、版で見逃すことがある（S257 の final の置換が 1.27.2 で通った）。結果が出なければ落とさず、出たら記録する
+L22_BROKEN_VERSION = ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')
 L22_HOLD = {'FnHoldSmooth': A.hold_smooth, 'FnHoldRamp': A.hold_ramp, 'FnHoldNoDer': A.hold_ramp, 'FnHoldInterp': A.hold_table, 'FnHoldExtDer': A.hold_erf}
 L22_OBSERVED = ('FnUnset', 'WarnFnImpure')
 

@@ -25,7 +25,7 @@ SHARE = 'arrays'
 
 GOOD = ('FnWallG', 'FnRecord', 'FnDefaults', 'FnInterp')
 VERSION_DEPENDENT = ('FnRecordOut', 'FnRecordCopy', 'FnArrayOut', 'FnVector', 'FnInline', 'FnHoldSmooth', 'FnHoldRamp', 'FnHoldNoDer', 'FnHoldInterp', 'FnHoldExtDer', 'FnHoldExt', 'FnUnset', 'WarnFnImpure')
-BROKEN = ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')
+BROKEN = ('BrokenFnType', 'BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime')
 PREDICTED = {'FnWallG': 2, 'FnRecord': 6, 'FnRecordOut': 6, 'FnRecordCopy': 6, 'FnDefaults': 3, 'FnInline': 3, 'FnInterp': 1, 'FnArrayOut': 4, 'FnVector': 3,
              'FnHoldSmooth': 2, 'FnHoldRamp': 2, 'FnHoldNoDer': 2, 'FnHoldInterp': 2, 'FnHoldExt': 2, 'FnHoldExtDer': 2, 'FnUnset': 1, 'WarnFnImpure': 1}
 
@@ -97,7 +97,7 @@ def main():
                  ['FnArrayOut R[1]', f"{runs['FnArrayOut']['result']['R[1]'][-1]:.9g}"], ['FnArrayOut R[2]', f"{runs['FnArrayOut']['result']['R[2]'][-1]:.9g}"],
                  ['FnArrayOut R[3]', f"{runs['FnArrayOut']['result']['R[3]'][-1]:.9g}"]])
 
-    d = {m: diag_entry(runs[m]) for m in ('BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime', 'WarnFnImpure', 'FnUnset', 'FnHoldExt')}
+    d = {m: diag_entry(runs[m]) for m in ('BrokenFnType', 'BrokenFnEq', 'BrokenFnInput', 'BrokenFnArgs', 'BrokenFnSlot', 'BrokenFnDer', 'BrokenFnWhen', 'BrokenFnTime', 'WarnFnImpure', 'FnUnset', 'FnHoldExt')}
     (OUT / 'l22_diag.json').write_text(json.dumps(d, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
     cols = {m: sorted(runs[m]['result']) for m in GOOD + VERSION_DEPENDENT if runs[m]['result'] is not None}
