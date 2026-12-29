@@ -1,0 +1,79 @@
+{
+ "omc": "omc v1.28.0-dev.beta.2+cmake",
+ "ExtAuditA": {
+  "rows": 26,
+  "max_relative_error": 9.094947017729283e-14,
+  "columns": [
+   "time",
+   "fv",
+   "l1",
+   "l2",
+   "r",
+   "z1",
+   "i2",
+   "k",
+   "o1"
+  ],
+  "prototypes": {
+   "live": [],
+   "commented": [
+    "extern double a_both(double (*_x*), int (*_y*), int* (*_o1*));",
+    "extern double a_kinds(int (*_n*), int (*_b*), int (*_m*), const char* (*_s*));",
+    "extern double a_len(const char* (*_s*));",
+    "extern void a_two(double (*_x*), double* (*_u1*), int (*_y*), int* (*_u2*));",
+    "extern const char* a_word(int (*_n*));",
+    "extern void a_word2(int (*_n*), const char** (*_w*));"
+   ]
+  }
+ },
+ "ExtAuditB": {
+  "rows": 6,
+  "max_relative_error": 0.0,
+  "r_at_0": 230.42,
+  "r_if_column_major": 230.54,
+  "prototypes": {
+   "live": [
+    "extern double b_noinc(double /*_x*/);"
+   ],
+   "commented": [
+    "extern double b_carrier(double (*_x*));",
+    "extern void b_fill(double (*_a*), double* (*_y*), size_t);",
+    "extern double b_mat(const double* (*_a*), size_t, size_t);",
+    "extern double sumv(const double* (*_x*), size_t);"
+   ]
+  }
+ },
+ "ExtAuditSilent": {
+  "rows": 22,
+  "y_at": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 2.0,
+   "9": 2.0,
+   "10": 2.0,
+   "11": 2.0,
+   "12": 3.0,
+   "13": 3.0,
+   "14": 3.0,
+   "15": 3.0,
+   "16": 4.0,
+   "17": 4.0,
+   "18": 4.0,
+   "19": 4.0,
+   "20": 5.0
+  },
+  "truncated_not_rounded": true,
+  "prototypes": {
+   "live": [],
+   "commented": [
+    "extern double c_trunc(double (*_x*));"
+   ]
+  }
+ }
+}
