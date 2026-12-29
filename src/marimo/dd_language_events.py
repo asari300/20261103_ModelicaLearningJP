@@ -197,8 +197,11 @@ def _(dd, mo):
     _rows = {(r["model"], r["mods"]): r for r in dd.read_rows("events/blocks", "blocks_runs.csv")}
     _lines = ["| モデル | 条件 | 式・変数 | 状態事象 | 刻み | 室温の最大誤差 | 入切の数 | 最初の入切（1 は入） | 暖房の時間（s） |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for (_m, _mods), _r in _rows.items():
-        _on = _r["on_at_start"] or "-"
-        _lines.append(f"| {_m} | {_mods or '-'} | {_r['equations']}・{_r['variables']} | {_r['state_events']} | {_r['steps']} | {float(_r['max_T_error_all_rows']):.1e} | {_r['switchings'] or '-'} | {_on} | {_r['onTime_end'] or '-'} |")
+        if _r["has_result"] != "True":       # 壊した 3 本は結果が出ない（式の数は検査が通ったときだけ）
+            _lines.append(f"| {_m} | {_mods or '-'} | {_r['equations'] or '-'}・{_r['variables'] or '-'} | - | - | - | - | - | - |")
+            continue
+        _err = f"{float(_r['max_T_error_all_rows']):.1e}" if _r["max_T_error_all_rows"] else "-"
+        _lines.append(f"| {_m} | {_mods or '-'} | {_r['equations']}・{_r['variables']} | {_r['state_events']} | {_r['steps']} | {_err} | {_r['switchings'] or '-'} | {_r['on_at_start'] or '-'} | {_r['onTime_end'] or '-'} |")
     mo.md("\n".join([
         "## スライド 6: 部品で組んだ形と式で書いた形",
         "",
@@ -212,7 +215,7 @@ def _(dd, mo):
 @app.cell(hide_code=True)
 def _(dd, mo):
     bl_band = mo.ui.dropdown(options={f"{w:g} 度": w for w in (0.2, 0.5, 1.0, 2.0, 3.0, 5.0)}, value="3 度", label="OnOffController の bandwidth")
-    bl_pre = mo.ui.switch(value=False, label="帯の中（4.5 度）から始め、pre_y_start を真にする")
+    bl_pre = mo.ui.dropdown(options={"既定（偽）": False, "真": True}, value="既定（偽）", label="帯の中（4.5 度）から始めるときの pre_y_start")
     mo.vstack([mo.md("## 対話 4: bandwidth と入切の数\n\n`reference` 4.5 度のまま `bandwidth` を変えたときの、`uLow`・`uHigh` と 20000 s までの入切の数（閉じた式。omc は使わない）。"), bl_band, bl_pre])
     return bl_band, bl_pre
 
