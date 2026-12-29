@@ -749,6 +749,30 @@ def _():
     return [float(b['equations']), float(b['last_time']), float(b['stop_s'])]
 
 
+# S285: the problems of L3-3 (the page of the ext share).  The values come from src/Python/language/ext.py and the record data/language-data/ext/.
+sys.path.insert(0, str(ROOT / 'src/Python/language'))
+import ext as EXT  # noqa: E402
+
+
+@check('L3-3-1')
+def _():
+    return [3.0, 4.0, float(EXT.row_major_offset((3, 4), (2, 3))), float(EXT.row_major_offset((3, 4), (3, 1)))]
+
+
+@check('L3-3-2')
+def _():
+    runs = {r['model']: r for r in rows('ext/runs.csv')}
+    err = float(runs['ExtObject']['max_T_error_all_rows'])
+    return [EXT.exact('ExtLoss', [20000.0])[0], EXT.exact('ExtInterp', [9000.0])[0], 1e-7 / err, err]
+
+
+@check('L3-3-3')
+def _():
+    b = {r['model']: r for r in rows('ext/broken.csv')}
+    stages = [r['stage'] for r in b.values()]
+    return [float(b['BrokenExtType']['equations']), float(stages.count('link')), float(stages.count('c-compile'))]
+
+
 class Exercises(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -757,15 +781,16 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）data'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-7-1', 'L1-7-2', 'L1-7-3', 'L2-11-1', 'L2-11-2', 'L2-11-3'])
+        self.assertEqual(list(self.problems), ['L1-7-1', 'L1-7-2', 'L1-7-3', 'L2-11-1', 'L2-11-2', 'L2-11-3', 'L3-3-1', 'L3-3-2', 'L3-3-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-7 ', self.text)
         self.assertIn('## L2-11 ', self.text)
+        self.assertIn('## L3-3 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
-        self.assertEqual({k: v[0] for k, v in self.problems.items()}, {'L1-7-1': '手計算', 'L1-7-2': '実行', 'L1-7-3': '誤り', 'L2-11-1': '手計算', 'L2-11-2': '実行', 'L2-11-3': '誤り'})
+        self.assertEqual({k: v[0] for k, v in self.problems.items()}, {'L1-7-1': '手計算', 'L1-7-2': '実行', 'L1-7-3': '誤り', 'L2-11-1': '手計算', 'L2-11-2': '実行', 'L2-11-3': '誤り', 'L3-3-1': '手計算', 'L3-3-2': '実行', 'L3-3-3': '誤り'})
 
     def test_practice_problems_name_the_call(self):
         for pid, (kinds, body) in self.problems.items():

@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5、S270 で L2-9 と L3-2、S272 で L3-1、S273 で L3-4、S275 で L1-6 と L2-10、S280 で L1-7 と L2-11、S282 で L3-5 と L3-7 を書き、書いたページは 22 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2、S266 で L1-4 と L2-5、S270 で L2-9 と L3-2、S272 で L3-1、S273 で L3-4、S275 で L1-6 と L2-10、S280 で L1-7 と L2-11、S282 で L3-5 と L3-7、S285 で L3-3 を書き、書いたページは 23 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -20,7 +20,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | `annotation` は何を決めるのか。単位の警告の意味は。`displayUnit` を替えると式は変わるか | [L1-4](l1-4-annotations.md)・[L2-5](l2-5-units-displayunit.md) |
 | 媒体（`Medium`）を替えると何が変わるか | L2-6（準備中）。湿り空気・冷媒・流れの正則化・公称値は、下の「既に書いたページ」から降りる |
 | モデルを線形化して極を見るには。伝達関数にするには | [L1-6](l1-6-linearize.md)・[L2-10](l2-10-poles-tf.md) |
-| 時系列（スケジュール・CSV）を入力にするには。C の関数を呼ぶには | [L2-11](l2-11-time-tables.md)・L3-3（準備中） |
+| 時系列（スケジュール・CSV）を入力にするには。C の関数を呼ぶには | [L2-11](l2-11-time-tables.md)・[L3-3](l3-3-external-functions.md) |
 | 結果ファイルを開いて作図するには。2 つの結果を比べるには。更新で結果が変わったと気づくには | [L1-7](l1-7-result-files.md)・L2-12・L3-6（準備中） |
 | 計算が遅い。どこに時間がかかっているか | L2-13（準備中） |
 | 人に渡すモデルに文書を付けるには。ライブラリの命名・版の上げ方は。OMEdit の使い方は。Blocks から部品を選ぶには | [L3-4](l3-4-documentation.md)・[L3-5](l3-5-library-conventions.md)・[L3-7](l3-7-omedit.md)・L3-8（準備中） |
@@ -138,7 +138,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | --- | --- | --- | --- | --- | --- |
 | L3-1 | [状態機械](l3-1-state-machines.md) | StateGraph と Modelica の状態機械の文法。同じ切り替えを when・StateGraph・state machine で書き比べる | `07-msl.md:23`・L1-3 | omc で実行（MSL だけ） | あり |
 | L3-2 | [診断のフラグと版ごとの文面](l3-2-diag-flags.md) | -d=・-lv=・getErrorString の使い方と、版で変わる診断の文面。鍵になる語で照合する。FMI の旗は optimization L3-2 へ降りる | L1-5・optimization L3-2 | 壊したモデルを omc に掛ける | あり |
-| L3-3 | 外部関数 | external の C の関数を Modelica から呼ぶ書き方。引数の渡し方・配列・ExternalObject。ソルバーの借用は solvers L3-9 へ降りる | solvers L3-9・L2-2 | omc で実行（MSL だけ）・読むだけ | 準備中 |
+| L3-3 | [外部関数](l3-3-external-functions.md) | external の C の関数を Modelica から呼ぶ書き方。引数の渡し方・配列・ExternalObject。ソルバーの借用は solvers L3-9 へ降りる | solvers L3-9・L2-2 | omc で実行（MSL を使わない）・読むだけ | あり |
 | L3-4 | [Documentation 注釈](l3-4-documentation.md) | info・revisions・UsersGuide の書き方と、他人が読める形にする作法。ドキュメントの取り出し方 | L1-4 | omc で実行（MSL だけ）・読むだけ | あり |
 | L3-5 | [ライブラリの規約](l3-5-library-conventions.md) | 命名規則・Style Guide・conversion・package.order。ライブラリの版を上げるときの約束 | `06-design.md:11`・`07-msl.md:84` | 読むだけ | あり |
 | L3-6 | 回帰試験の仕組み | ModelicaTest・参照結果・BuildingsPy の考え方と、この教材の CI が結果を照合する方法の読み方 | L2-12・35 章 | 読むだけ・Python | 準備中 |
