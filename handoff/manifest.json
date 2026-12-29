@@ -1,6 +1,6 @@
 {
-  "git_base": "7ab702a22c00e8b613c5d8ad21d780f66b3e21fa",
-  "created_utc": "2026-12-29T07:09:50.383618+00:00",
+  "git_base": "c1339b7a960f9eea35f44c2be4d81ce8d8daaee9",
+  "created_utc": "2026-12-29T07:11:18.354916+00:00",
   "files": [
     {
       "path": ".claude/hooks/save_session_log.py",
@@ -269,13 +269,13 @@
     },
     {
       "path": "FILES.md",
-      "size": 14018,
-      "sha256": "b8dc30bfc125ce8d9a4e6c236f4a0eb9b27d0427e57863a9641042ce16a29c1f"
+      "size": 14019,
+      "sha256": "d13a54bce564d9c433c424ac9712cb7d5238f4a99f5949367d33d508c3d83ecc"
     },
     {
       "path": "HANDOFF.md",
-      "size": 11304,
-      "sha256": "d94f14484614e42df3f6cfd0e05d7908617bab7a0880df2743157551fad52dc3"
+      "size": 11319,
+      "sha256": "f8fb744c4824833876545f399b8ffaeb42ffcef6ba3a3c906f9f6ae033ec4d1f"
     },
     {
       "path": "LICENSE",
@@ -284,8 +284,8 @@
     },
     {
       "path": "README.md",
-      "size": 43419,
-      "sha256": "065111f510ff83a8514fde57f71a72f85a3465cb0cf2ddbd5fcb040e7bfb21a6"
+      "size": 43511,
+      "sha256": "48943ec625108a0e597e2c335f52e4584d47f3c46582e863057d01594d432c9a"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -494,8 +494,8 @@
     },
     {
       "path": "book/deep-dive/README.md",
-      "size": 25044,
-      "sha256": "9effd73cac0445b64f8e886bd67922c1c1ac2aba2ca1e4992c4a97cc101c0252"
+      "size": 25061,
+      "sha256": "bf8e42f27c823c211790b592aa9bbdadc62ffe67048c3afb6bcca6951926e565"
     },
     {
       "path": "book/deep-dive/_TEMPLATE.md",
@@ -784,8 +784,8 @@
     },
     {
       "path": "book/deep-dive/language/exercises/arrays.md",
-      "size": 10020,
-      "sha256": "7a4d4402b9ac41e4fdbe40cd5036f19f6a375b01f7b893d1a460a9b307a2021d"
+      "size": 12441,
+      "sha256": "70de01d2257fa9e0d9ff1465fd1e14d02025ce4076e317db6d0726349615377b"
     },
     {
       "path": "book/deep-dive/language/exercises/diag.md",
@@ -804,8 +804,8 @@
     },
     {
       "path": "book/deep-dive/language/index.md",
-      "size": 26628,
-      "sha256": "0ecea0c2d1c1beefe6986cdbf745a65bf21f3a78dfe82dfe5b34bdbd625209e1"
+      "size": 26953,
+      "sha256": "b5e9fcc58589e86bf440c0ca3e2de881f192169be3ef39945d6c2b4091ed7cb3"
     },
     {
       "path": "book/deep-dive/language/l1-1-arrays-for.md",
@@ -831,6 +831,11 @@
       "path": "book/deep-dive/language/l2-1-array-rules.md",
       "size": 11824,
       "sha256": "b4665a009af988739aa98e33fa677d59a1454cc8a8091911cdcd61147f13a5d4"
+    },
+    {
+      "path": "book/deep-dive/language/l2-2-functions.md",
+      "size": 10602,
+      "sha256": "0a9569ff6fab6e3fd0337407042c32af64b2e559c803e15dca46c5d62cbff376"
     },
     {
       "path": "book/deep-dive/language/l2-3-name-lookup.md",
@@ -2169,18 +2174,18 @@
     },
     {
       "path": "book/glossary.md",
-      "size": 103366,
-      "sha256": "f5b97b8ff0b8a2731939d36d085273b1c3eae9e2efa3a9cfbd66f48ca832ddfc"
+      "size": 105262,
+      "sha256": "4ec31588becd00e79e1b588f532eace8ae1a807749ff9eb06730c8433d26e5d2"
     },
     {
       "path": "book/index.md",
-      "size": 9736,
-      "sha256": "67570c532d8c8071664ab20fade5a22115f20cb2d988c45d4f30bb8d00221929"
+      "size": 9737,
+      "sha256": "34634b8093cd4f359ab2f06527f4a5b9a31d2137f54f59cd6b44e58113033653"
     },
     {
       "path": "book/references.md",
-      "size": 219465,
-      "sha256": "7e811410b7ff7d7a8dce18a8b4d4af350aa9d6dab590124c0f3fa97c087fbea3"
+      "size": 219837,
+      "sha256": "3bf57d41ca3c5805342dc6e6fa567b872ed132dc7f4091add285b6058d8f19a4"
     },
     {
       "path": "book/start/browser.md",
@@ -2564,8 +2569,8 @@
     },
     {
       "path": "data/curriculum-gaps-2026-12/coverage.csv",
-      "size": 27232,
-      "sha256": "3b2b9df70a5cba09325827b2c55cc181772110cc96b4afb02ba9ba5af6986e53"
+      "size": 27499,
+      "sha256": "433ecfcaa32972cf19c9dcaf162814233cbb7c926aaeee7b60805345fec497d3"
     },
     {
       "path": "data/curriculum-gaps-2026-12/feasibility.csv",
@@ -5713,6 +5718,36 @@
       "sha256": "6f76494dcbff5a85fac6364a8a2fa0ceae077212a1787b57d291803c86372777"
     },
     {
+      "path": "data/language-arrays/l22_counts.csv",
+      "size": 386,
+      "sha256": "8fbac3318f1a7440b6b8a69f4a6e721a26a6abd9e1d914257ed485984e4574a4"
+    },
+    {
+      "path": "data/language-arrays/l22_diag.json",
+      "size": 5288,
+      "sha256": "37c21f3dd2c305257415e805041701659ffef081b510ebb59a236edb3dabcebd"
+    },
+    {
+      "path": "data/language-arrays/l22_errors.csv",
+      "size": 565,
+      "sha256": "4dd1f2be6d7f209e30ec0a4be86e6a1b43ee1cb66df3f8b61447984b4f6dcdd5"
+    },
+    {
+      "path": "data/language-arrays/l22_hold.csv",
+      "size": 301,
+      "sha256": "7db705ae25b478182a8b90b38f78ad2316db7c4ef90c6c0a588d76026db59f65"
+    },
+    {
+      "path": "data/language-arrays/l22_inline.csv",
+      "size": 86,
+      "sha256": "44972ecfa6e3b42f3993269340e73d2bd2849305c05a5531bb7ee984c61b7842"
+    },
+    {
+      "path": "data/language-arrays/l22_values.csv",
+      "size": 171,
+      "sha256": "bad8c6c3b5c31dcc6886afd43724b54bd93c13145f7ffc34014081b2be3747b8"
+    },
+    {
       "path": "data/language-arrays/profile.csv",
       "size": 1609,
       "sha256": "20e7c1b84f40929f33a8be2ccdc21e7a5154b4a84633a6e7e4baed5117756cde"
@@ -5726,6 +5761,11 @@
       "path": "data/language-arrays/provenance_s255.json",
       "size": 1363,
       "sha256": "d922bd8bf32b5dd3d452b2653b0758da2cd2397ac05c8242f7a03027d43ada9e"
+    },
+    {
+      "path": "data/language-arrays/provenance_s263.json",
+      "size": 2569,
+      "sha256": "edb38cfb9b16b756616532fbb5b8645af0428f2769ba71d18fa8280205d5f310"
     },
     {
       "path": "data/language-arrays/steady.csv",
@@ -9174,8 +9214,8 @@
     },
     {
       "path": "doc/plan/rebuild.md",
-      "size": 209356,
-      "sha256": "09b3e26691f2edcecc53120ac24ae56886a861072101d1379d1a203e8cdd54df"
+      "size": 210162,
+      "sha256": "aab6ba1e9d9f4bf53cef06106e07a367fe47e761f6e8b051c767821eeafbeaad"
     },
     {
       "path": "doc/reports/2026-12-17-upstream-candidates.md",
@@ -9379,8 +9419,8 @@
     },
     {
       "path": "doc/research/sources-book.json",
-      "size": 656234,
-      "sha256": "2dae0c6cf062646363d84c493edc4c5f0291880f3c57c2a0f66706492a8981cc"
+      "size": 657929,
+      "sha256": "ec1090b74272f566891ff9d9440af0b9bc997d782003456cec9cc02db6f5a686"
     },
     {
       "path": "doc/research/sources-browser-notebook-2026-12-16.json",
@@ -9429,8 +9469,8 @@
     },
     {
       "path": "doc/sessions/README.md",
-      "size": 206698,
-      "sha256": "adb85b8718f30cfb8ef002655d68391614a903e45ef0c4f22b05c212ab878923"
+      "size": 207292,
+      "sha256": "cd27b7bd4111fe82b52c1ebd5e6926f91f51c3b02778991530e9e3e34dc93ff6"
     },
     {
       "path": "doc/sessions/S001-rebuild-plan/slides.html",
@@ -11988,6 +12028,16 @@
       "sha256": "3deb770c4ed4d10a301622eb5157fb6da9d4ed754c4986a308a6d7124adf35a5"
     },
     {
+      "path": "doc/sessions/S263-language-functions/slides.html",
+      "size": 4200,
+      "sha256": "4ed1c91691c72faf5c0a3522f846cda849264fae542d33782089d3639078c3f2"
+    },
+    {
+      "path": "doc/sessions/S263-language-functions/\u89e3\u8aac\u66f8.md",
+      "size": 5223,
+      "sha256": "2a3ce34c5656a67c3eea29d36f7a8f66ebe63bae2558592ea6848f331248b50e"
+    },
+    {
       "path": "doc/sessions/S264-language-names-1272-final/slides.html",
       "size": 4114,
       "sha256": "d97b58762a74f5537c89ed22fbbea9266582e73b3ce052adfb0eb70d50359efd"
@@ -12723,14 +12773,19 @@
       "sha256": "aa025cee0ea82d73c18169b8bcb91bae070c1523cbedc7d5b479d76587762687"
     },
     {
+      "path": "doc/yomiyasu/2026-12-29-S263-language-functions.md",
+      "size": 2440,
+      "sha256": "7c86226fc03af5bddf07ff25ab7b9a1cacad866a7e9d75384f6f9397e6312b13"
+    },
+    {
       "path": "doc/yomiyasu/2026-12-29-S264-language-names-1272-final.md",
       "size": 1307,
       "sha256": "5ee76fa6f8d7a786f07ea88455bb983481ab777cef38fae09f3081a5f589dc65"
     },
     {
       "path": "doc/yomiyasu/README.md",
-      "size": 44444,
-      "sha256": "e9d0f2e38292144a133cd24d20e585a173d7bb2eae088959114a421fb7223bdc"
+      "size": 44740,
+      "sha256": "c4ea5a1368f0c11a60388b70677e54c6bcf1e9884e64240d88933cf4be5ff93a"
     },
     {
       "path": "log/review/2026-11-08-s022-self-review.md",
@@ -14068,6 +14123,11 @@
       "sha256": "83a3ff7aaf012dd03d739e0425fc9ca82d81ed80dc4388628ad91cf89be331a7"
     },
     {
+      "path": "log/work/2026-12-29-s263-language-functions.md",
+      "size": 5345,
+      "sha256": "7e1291bd3035a199867692acfa952c3f21555c5d5fd3031d4e17acf40e9365fb"
+    },
+    {
       "path": "log/work/2026-12-29-s264-language-names-1272-final.md",
       "size": 5554,
       "sha256": "5f70ad568adaab447a423ab17295cd2fc6f66a7399134bd19c65e91975c35875"
@@ -14908,6 +14968,46 @@
       "sha256": "45ac003a9011a7590bfed7b1aab1724666042e4bd87c207afffceaec7d43e926"
     },
     {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnArgs.mo",
+      "size": 751,
+      "sha256": "8a7cdcfc10744b7971c1cfd0e3b7c2d56883594765847d19b6ad093068655146"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnDer.mo",
+      "size": 469,
+      "sha256": "279ff0c13b3aa17dbfa2112d182b29dc74080b8b444c3cf15de1f4cd38dbe1e6"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnEq.mo",
+      "size": 446,
+      "sha256": "e012fd65c4d166ebfffb4ce8912b3064103387b93e13c16538093cc2149cedb5"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnInput.mo",
+      "size": 498,
+      "sha256": "f00942236d281dbf185ac598acf9ea873ce51cd273fc2079fbc60823210778e6"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnSlot.mo",
+      "size": 780,
+      "sha256": "4c7f03a48e8c97a2f486c700ea18e221f1ac27396525639eeaf166deb85f9e98"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnTime.mo",
+      "size": 437,
+      "sha256": "cfef06b9ba140e410c5b6ab5be14e42e8219678f965f4cbe2580b3c95a77cbc5"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnType.mo",
+      "size": 775,
+      "sha256": "5636e5adeb4b19aca20eaaf1bdd3f3b4ffc6bfd6afcf119bb6dbbd95b160e024"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/BrokenFnWhen.mo",
+      "size": 525,
+      "sha256": "d066274c452000960748863b4563dfde918691f1c93ef550a1e4cf4f750b057a"
+    },
+    {
       "path": "src/Modelica/language-experiments/arrays/BrokenIfVarying.mo",
       "size": 465,
       "sha256": "a955d732b0baae52761bb70804f471924f62458e592b68eb3a457a8606c51032"
@@ -14951,6 +15051,86 @@
       "path": "src/Modelica/language-experiments/arrays/EnumProbe.mo",
       "size": 840,
       "sha256": "b0303674aba4fe7e0a34a665bbd0937b9c1e2006ef870547a95464f9546d748a"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnArrayOut.mo",
+      "size": 1049,
+      "sha256": "ee778082e4e5d491eee15cdec9bd000c3bccc636b1329b443bde868f78644494"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnDefaults.mo",
+      "size": 1299,
+      "sha256": "fe795756d89c82facede0bd9784f0260ad34037c2d4b3662f8735e9cd5ffc357"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldExt.mo",
+      "size": 666,
+      "sha256": "457cc3d92bf86b3e016ce062b23ad7a0b0efb7df575ab65956ec2b698d717c28"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldExtDer.mo",
+      "size": 926,
+      "sha256": "fbbff1bbb471fc96d46039bcec78f27c1e2aa3ec9cfe20a97eb1f37d353dc572"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldInterp.mo",
+      "size": 1309,
+      "sha256": "60faddee946daf0c85f3e2f8f5d609b66185ce2b9e184dc34d42ef4338910b9c"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldNoDer.mo",
+      "size": 791,
+      "sha256": "4c07a33379ef43f78baef3a173cafdd01f78aca14ad84f64eec0de0f8e712c40"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldRamp.mo",
+      "size": 1197,
+      "sha256": "1b599de992536fa3107820b2aa51362421de915c849138e8513d8112c5c85a7a"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnHoldSmooth.mo",
+      "size": 750,
+      "sha256": "03ddb986d4f3dba554681d4373ce8d9f1e5656ec38e107006b3f7dfea0ce3b0b"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnInline.mo",
+      "size": 1306,
+      "sha256": "574dafc0adb7f8ea7cdc690da43e0568b1d29ee1d935c5075f5683aa92d4781b"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnInterp.mo",
+      "size": 1277,
+      "sha256": "c3754911e85d204f921bc85890d0e2d8ab30870904dfb6623bbb6fd01811aedf"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnRecord.mo",
+      "size": 1491,
+      "sha256": "570cc774406cb5a8d5f957d04853189d77ae348421947638eef14968c86e2434"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnRecordCopy.mo",
+      "size": 1602,
+      "sha256": "3e934bf5054c8909d7875d67b12e764d82414a8031253e41817f81cd8285048e"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnRecordOut.mo",
+      "size": 1635,
+      "sha256": "de07261465ee1da000b889de8745e4892a13de64a9e0a89928475ae75338c83b"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnUnset.mo",
+      "size": 497,
+      "sha256": "3b15be6539e5cd8a6330f478950c673816bbd6183fb04e9b1f76027da447bdef"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnVector.mo",
+      "size": 956,
+      "sha256": "c964b888c1469afa309ae319d2445949e2690a4ca8c6d18ee0a7ce6bbbc191ff"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/FnWallG.mo",
+      "size": 1356,
+      "sha256": "3c49e9d1b5402a8787166c0e4aa2dab5f6e7bd55a2f122c403141c7b9aba26ea"
     },
     {
       "path": "src/Modelica/language-experiments/arrays/LayerFlat.mo",
@@ -15043,9 +15223,19 @@
       "sha256": "7f5f7f716811aa92d3af6760f1b7ce0849b02f7a1aa6d7d22a66d3dd3e7d6af1"
     },
     {
+      "path": "src/Modelica/language-experiments/arrays/WarnFnImpure.mo",
+      "size": 607,
+      "sha256": "46be7e495c28125f4959aa9b1bf314061707f1d7854483c320a1b68b6db546d0"
+    },
+    {
       "path": "src/Modelica/language-experiments/arrays/refresh_arrays_l12_l21.py",
       "size": 10016,
       "sha256": "c981fc60396a27280a7bb3d17e7491d6ca170554702d53ad19a105904e9db57b"
+    },
+    {
+      "path": "src/Modelica/language-experiments/arrays/refresh_arrays_l22.py",
+      "size": 7380,
+      "sha256": "38aa37367953ffa9929059eacb8d183261aced6c200b8ca7bd90896f5b8d0178"
     },
     {
       "path": "src/Modelica/language-experiments/arrays/refresh_language_arrays.py",
@@ -16244,8 +16434,8 @@
     },
     {
       "path": "src/Python/language/arrays.py",
-      "size": 7830,
-      "sha256": "16688a7137f5668af3eef17f25e8e1ded86d89ae8931d68e7286d6e4e8ef5908"
+      "size": 14245,
+      "sha256": "f487b0faa1cf99b1d7dee77fcd0b49889af0d45fc1074020f2ab479c894d443c"
     },
     {
       "path": "src/Python/language/diag.py",
@@ -16754,8 +16944,8 @@
     },
     {
       "path": "src/marimo/README.md",
-      "size": 49918,
-      "sha256": "9f337637384248cdeb4dabe1a9b807224a151bdd70279b8ba27282a609b9bd29"
+      "size": 50131,
+      "sha256": "b42b413acda3336aa5c999789659d8f8e610da0406d4d5e8971708317119a9eb"
     },
     {
       "path": "src/marimo/_common.py",
@@ -16769,8 +16959,8 @@
     },
     {
       "path": "src/marimo/_dd_language.py",
-      "size": 60322,
-      "sha256": "17f005f8778300f8cd928efa23d3ab941e0df2ab59b4500b07cdeb5bc3ca218e"
+      "size": 67946,
+      "sha256": "1df6d297adefa4f2821789d7f5d7b9484e80272be2ea2c8cbc3682d84e3aba1f"
     },
     {
       "path": "src/marimo/_dd_optimization.py",
@@ -17054,8 +17244,8 @@
     },
     {
       "path": "src/marimo/dd_language_arrays.py",
-      "size": 19049,
-      "sha256": "5586aec03526b0e5577d4f9b51f3f60035e6de3678e68cfec0a063153f537d51"
+      "size": 25534,
+      "sha256": "ce8809748b295ec920f64e5285db46ff97a91c269b1804f2d88742548318bfd4"
     },
     {
       "path": "src/marimo/dd_language_diag.py",
@@ -17634,8 +17824,8 @@
     },
     {
       "path": "tests/test_language_arrays.py",
-      "size": 28584,
-      "sha256": "2f4ea902992595283299f9fdd45379bda09016c05b4ef52fba532782f7afd97e"
+      "size": 29485,
+      "sha256": "9754576ce1146bc5871c7e552cd899c20d519d6c20be21296edcacd0e6531b8d"
     },
     {
       "path": "tests/test_language_arrays_audit.py",
@@ -17644,8 +17834,13 @@
     },
     {
       "path": "tests/test_language_arrays_l12_l21.py",
-      "size": 39149,
-      "sha256": "0118a800650cf988ca425a75591623e45baadac553792826c91ec0447b6012e4"
+      "size": 39190,
+      "sha256": "20645532b855a85144f22a011f3e112346193f2484497f2dffff1ae6cb33d7ea"
+    },
+    {
+      "path": "tests/test_language_arrays_l22.py",
+      "size": 26602,
+      "sha256": "c584d39b445908a95277df68b1d9de7e9d98847234167d738fcbdc4261520dca"
     },
     {
       "path": "tests/test_language_diag.py",
@@ -17694,8 +17889,8 @@
     },
     {
       "path": "tests/test_marimo_dd_language.py",
-      "size": 36706,
-      "sha256": "4af243177a2ec66f2e61b00435671486ad80c5ca6b95d17bb9982472fb549f61"
+      "size": 36727,
+      "sha256": "c9555b3be9472c3dd64729dfd9e53fa3e7172f52e38985ec5fda6ca06a5a9d9c"
     },
     {
       "path": "tests/test_marimo_dd_optimization.py",
@@ -18074,8 +18269,8 @@
     },
     {
       "path": "tests/validation_groups.json",
-      "size": 5702,
-      "sha256": "7feefdf7d5bbba6d6fdb4154d9aa3f9d600875c21a61a7bb777e754435262a07"
+      "size": 5737,
+      "sha256": "cd5beccda5f18bf4ede34092502b7f1a1400d63c38222183322a228ca4eb9da6"
     }
   ]
 }
