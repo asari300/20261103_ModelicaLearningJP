@@ -1,0 +1,52 @@
+# S272 `language-state-machines`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-29 |
+| ブランチ | `feature/s272-language-state-machines` |
+| worktree | `.git-worktree/s272-language-state-machines` |
+| Phase | 本編の掘り下げ資料（言語と道具） |
+| セッション文書 | `doc/sessions/S272-language-state-machines/` |
+| セッション記録 | `log/sessions/` に親がコミットする |
+
+## 依頼
+
+(A) 言語の資料の L3-1「状態機械」を書く。同じサーモスタットを `when` と Integer、MSL の `Modelica.StateGraph`、仕様 17 章の状態機械で書き、厳密に決まる量（入切の時刻・暖房の時間・室温）と比べる。(B) CI の omc 1.27.2 の値（run 52487171643・52490696887）を L1-3 の `BrokenLoop`・`ThermoNoInit` と L2-4 の `BrokenFinalRedeclare` に反映し、2 つの run を台帳に足す。
+
+## 決めたこと
+
+- 17 章の状態機械はクロックつきなので、`Clock(dt)`・`sample`・`hold` で連続の室温につなぐ。仕様 16 章は読んでいない（【未確認】）。
+- 17 章の厳密解は「条件が成り立ったあとの最初の tick で切り替える」折れ線で、`language_events.clocked_*` に足した。`dt` = 1 s と 10 s の omc の切り替えの時刻と 0 s の差で一致した。
+- `tests/test_ch07_msl_usage.py` の MSL の見張りは、名前を挙げた 3 ファイル（`SmStateGraph`・`BrokenSmNoRoot`・`BrokenSmNoInitial`）だけの許可表 `MSL_BY_DESIGN` を足して通した（見張りの目的は 07 章の「`package.mo` が使うクラスの数」を守ること。`StateGraph` を使うのがページの主題）。許可表が 3 ファイルを超えず、各ファイルが本当に MSL を引くことも試験にした。
+- 1.27.2 では新しいモデルは未実行。ノートの必須は `SmWhen` の状態だけで、ほかは `LANG-DIAG` に出す。1.28.0-dev の値を 1.27.2 の値として書かない。
+- L1-3 の 1.27.2 の最後の行は 500 s（手元の 1.28.0-dev は 600 s）。L2-4 は 1.27.2 が `final` を無視して置換が効いた（room.T 9.17915001）。「次の run」と【未確認】を事実に直した。L1-3 は 4000 字を超えないよう本文の 1 文を縮めた。
+- `immediate` をパラメータにすると omc が切り替えを黙って落とした件は、ページの主張に入れていない。
+
+## やったこと
+
+- 新規: `book/deep-dive/language/l3-1-state-machines.md`（地の文 2909 字）、モデル 8 本と更新用の `refresh_language_sm.py`（`src/Modelica/language-experiments/events/sm/`）、記録 `data/language-events/sm_{runs,switches}.csv`・`sm_diag.json`・`sm_provenance.json`、試験 `tests/test_language_events_sm.py`（35 件）、演習 2 問（`exercises/events.md`）。
+- 変更: L1-3・L2-4・L2-7、`index.md`、`book/deep-dive/README.md`・`README.md`・`FILES.md`・`HANDOFF.md`・`book/index.md`・`src/marimo/README.md`、用語集 3 行、出典 `[1242]`・`[1243]`（`references.md`・`sources-book.json`）、`coverage.csv` の L10 を有に、`language_events.py`、`_dd_language.py`、`dd_language_events.py`、固定していた試験 5 本、`validation_groups.json`、台帳 `ci_runs.csv`（2 行）・`ci_jobs.csv`（30 行）。
+- 取得した出典は 2 件（仕様 17 章と MSL の `StateGraph.mo`。上限 6）。
+
+## 検証
+
+実行した（手元の omc 1.28.0-dev.beta.2）と、CI の写しだけを読んだ（1.27.2。手元に無い）と、未実行を分ける。
+
+- 手元の omc の実行: 8 モデル 9 回の実行（`refresh_language_sm.py`）。`SmWhen`・`SmStateGraph` は入切の時刻が厳密な時刻と 1.3e-5 s 以内、`SmSpec` は `clocked_*` と 0 s の差。壊した形は 5 本のうち 4 本が診断なしか警告だけで通った。
+- 新しい試験 35 件（`tests/test_language_events_sm.py`）。
+- 関連の試験の束（main の 336121cf を取り込んだ後）: 401 件、失敗 0（`test_language_events_sm`・`test_language_events`・`test_language_events_audit`・`test_language_names`・`test_language_names_audit`・`test_marimo_dd_language`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_curriculum_gaps`・`test_deep_dive_shape`・`test_ci_run_numbers`・`test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_fix_propagation_notebooks`・`test_cards`）。
+- ページの字数: L3-1 2909、L1-3 3993、L2-4 3992、L2-7 3443（上限 4000）。
+- `marimo check`（`ch*.py`・`dd_*.py`）: 終了コード 0。`dd_language_*.py` 5 本のスクリプト実行: 終了コード 0。`tests.marimo_strict`: 7 件、通った。ブラウザの確認（`marimo_browser_check.py`、`--skip-label omc`）: 部品 4、変化を確かめた 3、押さなかった 1、不具合 0。
+- `check_docs.py`: リンク切れ 0（相対リンク 2362 件）、スライド OK。`validate_repository.py`: 0 件。`build_figures.py --check`: 65 モジュール・707 ファイル、差分 0・誤り 0。
+- サイト（`npm ci` と build）: 239 ページ、`tests/test_site_build.py` 18 件が通った。
+- 全 core（`scripts/validate_all.py`）: CORE_PLACEHOLDER
+- 1.27.2: L3-1 の新しいモデルは未実行（CI の初回で分かる）。1.27.2 の `BrokenLoop`・`ThermoNoInit`・`BrokenFinalRedeclare` は CI の run のログから写した値。
+- ステージした差分の漏洩検査: LEAK_PLACEHOLDER
+- CI: S272 自身の CI は、マージ後に親が確かめる。run: 【親が記入】
+
+## 残したこと
+
+- 時計が無い形（室温が 0 のまま）と、`immediate` をパラメータにしたときの切り替えの消失は、原因を調べていない。
+- 階層（`CompositeStep`）・並列・遅延遷移・`immediate = false` は動かしていない。
+- 仕様 16 章（`sample`・`hold`）を読んでいない。
+- 最初の CI のあと、`StateGraph` と 17 章のモデルを必須に上げるかを決める（既定: 上げる）。
