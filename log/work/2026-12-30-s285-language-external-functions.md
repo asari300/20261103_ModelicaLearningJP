@@ -29,18 +29,19 @@
 ## 検証
 
 - omc の実行（手元、1.28.0-dev.beta.2）: 調べに 2 回、記録に 7 回で 9 回。そのあと、ブラウザの検査が「omc で data のモデルを実行する」ボタンを押し、`ext` の 7 モデルをもう一度動かした（34 件の量、合わなかった 0 件。ページの「実行は 9 回」は記録を作るまでの回数）。ブリーフの上限 10 回を、この検査で超えた。
-- 自分の試験: `test_language_ext` 41 件、`test_language_data` と `test_language_data_nodes` と `test_marimo_dd_language` を合わせて 184 件が通った（ほかに `test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_deep_dive_shape`・`test_ch07_msl_usage` など 96 件が通った。ch07 の見張りには当たらなかった）。
+- 自分の試験: `test_language_ext` 40 件、`test_language_data` と `test_language_data_nodes` と `test_marimo_dd_language` を合わせて 184 件が通った（ほかに `test_entry_docs_counts`・`test_marimo_prose_numbers`・`test_deep_dive_shape`・`test_ch07_msl_usage` など 96 件が通った。ch07 の見張りには当たらなかった）。
 - `check_docs.py`: 文書 1161 件、相対リンク 2445 件、切れ 0 件。`validate_repository.py`: 0 件。`build_figures.py --check`: 66 モジュール、709 ファイル、差 0。`build_slides.py`・`build_catalog.py build`: 差なし。
+- main を取り込んだあとの検査: `check_docs.py` は文書 1166 件、相対リンク 2452 件、切れ 0 件。`validate_repository.py` は 0 件。`build_figures.py --check` は 67 モジュール、710 ファイル、差 0。`site:check` は 18 件が通った。
 - `mise run site:check`: 18 件が通った（最初は題の引用符で 1 件落ちたので、題から引用符を外した）。
 - `marimo check`（`dd_language_data.py`）: 指摘なし。スクリプトとして実行: 終了コード 0。`tests.marimo_strict`: 8 件。
 - marimo のブラウザ検査（`dd_language_data.py`）: 部品 11、変化を確かめた 11、不具合 0。
 - 照合の STRICT の実行: ノート全体を `MODELICALEARNING_STRICT_OMC=1` で動かしてはいない（omc の回数の上限のため）。ブラウザ検査のボタンの結果が上の 34 件。
 - 1.27.2: 未実行（【未確認】）。CI の run: 【親が記入】
-- コア（`validate_all.py`）: 下に書く。
+- コア（`validate_all.py`、main を取り込む前の 1 回）: PASS 3785、FAIL 0、SKIP 0。main（2116fd2a、S283 の取り込み）を取り込んだあとは、関係する 11 本の試験（`test_language_ext`・`test_language_analysis`・`test_language_data`・`test_language_data_nodes`・`test_marimo_dd_language`・`test_entry_docs_counts`・`test_references_status`・`test_ci_run_numbers`・`test_curriculum_gaps`・`test_deep_dive_shape`・`test_marimo_prose_numbers`）の 365 件が通った。
 - ステージした差分の漏洩検査: `/home/` は試験の文字列だけ（検出の規則）。作者メールは noreply のみ。
 
 ## 残したこと
 
 - `NODE_TOL` を締めるか、`ExtLossH` を必須にするか、図解を作るか（既定は、変えない・観察のみ・作らない）。
 - `Library`・`LibraryDirectory` は動かしていない。1.27.2 の 7 モデルの結果は、次の CI の LANG-DIAG を読んで書く。
-- 並行の S283・S286 と、書いたページ数の行が衝突する。
+- main の取り込みで、書いたページ数の行は 23 から 24（L2-12 と L3-3）に合わせた。S286 が先に入るときは、親が 25 に合算する。L2-12 の出典の節の run の並びに 52555870175 を足した（親の依頼。本文は触っていない）。
