@@ -1,0 +1,107 @@
+model,line,text
+FnWallG,1,omc OpenModelica 1.27.2
+FnWallG,2,"columns: time, T2, T3, der(T2), der(T3)"
+FnWallG,3,Check of FnWallG completed successfully.
+FnWallG,4,Class FnWallG has 2 equation(s) and 2 variable(s).
+FnWallG,5,2 of these are trivial equation(s).
+FnRecord,1,omc OpenModelica 1.27.2
+FnRecord,2,"columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt"
+FnRecord,3,Check of FnRecord completed successfully.
+FnRecord,4,Class FnRecord has 6 equation(s) and 6 variable(s).
+FnRecord,5,0 of these are trivial equation(s).
+FnDefaults,1,omc OpenModelica 1.27.2
+FnDefaults,2,"columns: time, pDefault, pFull, pNamed, der(pDefault), der(pFull), der(pNamed)"
+FnDefaults,3,Check of FnDefaults completed successfully.
+FnDefaults,4,Class FnDefaults has 3 equation(s) and 3 variable(s).
+FnDefaults,5,3 of these are trivial equation(s).
+FnInterp,1,omc OpenModelica 1.27.2
+FnInterp,2,"columns: time, T, der(T)"
+FnInterp,3,Check of FnInterp completed successfully.
+FnInterp,4,Class FnInterp has 1 equation(s) and 1 variable(s).
+FnInterp,5,1 of these are trivial equation(s).
+BrokenFnType,1,omc OpenModelica 1.27.2
+BrokenFnType,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnType.mo:15:3-15:26:writable] Error: Type mismatch for positional argument 1 in BrokenFnType.psat(Tc=""20""). The argument has type:"
+BrokenFnType,3,  String
+BrokenFnType,4,expected type:
+BrokenFnType,5,  Real
+FnArrayOut,1,omc OpenModelica 1.27.2
+FnArrayOut,2,"columns: time, T, der(T), R[1], R[2], R[3]"
+FnArrayOut,3,Check of FnArrayOut completed successfully.
+FnArrayOut,4,Class FnArrayOut has 4 equation(s) and 4 variable(s).
+FnArrayOut,5,0 of these are trivial equation(s).
+FnRecordOut,1,omc OpenModelica 1.27.2
+FnRecordOut,2,"columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt"
+FnRecordOut,3,Check of FnRecordOut completed successfully.
+FnRecordOut,4,Class FnRecordOut has 6 equation(s) and 6 variable(s).
+FnRecordOut,5,0 of these are trivial equation(s).
+FnVector,1,omc OpenModelica 1.27.2
+FnVector,2,"columns: time, p[1], p[2], p[3], der(p[1]), der(p[2]), der(p[3])"
+FnVector,3,Check of FnVector completed successfully.
+FnVector,4,Class FnVector has 3 equation(s) and 3 variable(s).
+FnVector,5,0 of these are trivial equation(s).
+FnInline,1,omc OpenModelica 1.27.2
+FnInline,2,"columns: time, pDefault, pFull, pNamed, der(pDefault), der(pFull), der(pNamed)"
+FnInline,3,Check of FnInline completed successfully.
+FnInline,4,Class FnInline has 3 equation(s) and 3 variable(s).
+FnInline,5,3 of these are trivial equation(s).
+FnHoldSmooth,1,omc OpenModelica 1.27.2
+FnHoldSmooth,2,"columns: time, der(T), Q, T"
+FnHoldSmooth,3,Check of FnHoldSmooth completed successfully.
+FnHoldSmooth,4,Class FnHoldSmooth has 2 equation(s) and 2 variable(s).
+FnHoldSmooth,5,1 of these are trivial equation(s).
+FnHoldRamp,1,omc OpenModelica 1.27.2
+FnHoldRamp,2,"columns: time, der(T), Q, T"
+FnHoldRamp,3,Check of FnHoldRamp completed successfully.
+FnHoldRamp,4,Class FnHoldRamp has 2 equation(s) and 2 variable(s).
+FnHoldRamp,5,1 of these are trivial equation(s).
+FnHoldNoDer,1,omc OpenModelica 1.27.2
+FnHoldNoDer,2,"columns: time, der(T), Q, T"
+FnHoldNoDer,3,Check of FnHoldNoDer completed successfully.
+FnHoldNoDer,4,Class FnHoldNoDer has 2 equation(s) and 2 variable(s).
+FnHoldNoDer,5,1 of these are trivial equation(s).
+FnHoldInterp,1,omc OpenModelica 1.27.2
+FnHoldInterp,2,"columns: time, der(T), Q, T"
+FnHoldInterp,3,Check of FnHoldInterp completed successfully.
+FnHoldInterp,4,Class FnHoldInterp has 2 equation(s) and 2 variable(s).
+FnHoldInterp,5,1 of these are trivial equation(s).
+FnHoldExtDer,1,omc OpenModelica 1.27.2
+FnHoldExtDer,2,"columns: time, der(T), Q, T"
+FnHoldExtDer,3,Check of FnHoldExtDer completed successfully.
+FnHoldExtDer,4,Class FnHoldExtDer has 2 equation(s) and 2 variable(s).
+FnHoldExtDer,5,1 of these are trivial equation(s).
+FnHoldExt,1,omc OpenModelica 1.27.2
+FnHoldExt,2,"columns: time, der(T), Q, T"
+FnHoldExt,3,Check of FnHoldExt completed successfully.
+FnHoldExt,4,Class FnHoldExt has 2 equation(s) and 2 variable(s).
+FnHoldExt,5,1 of these are trivial equation(s).
+FnRecordCopy,1,omc OpenModelica 1.27.2
+FnRecordCopy,2,"columns: time, T, Tt, der(T), der(Tt), C, Ct, G, Gt"
+FnRecordCopy,3,Check of FnRecordCopy completed successfully.
+FnRecordCopy,4,Class FnRecordCopy has 6 equation(s) and 6 variable(s).
+FnRecordCopy,5,0 of these are trivial equation(s).
+FnUnset,1,omc OpenModelica 1.27.2
+FnUnset,2,"columns: time, T, der(T)"
+FnUnset,3,Check of FnUnset completed successfully.
+FnUnset,4,Class FnUnset has 1 equation(s) and 1 variable(s).
+FnUnset,5,1 of these are trivial equation(s).
+WarnFnImpure,1,omc OpenModelica 1.27.2
+WarnFnImpure,2,"columns: time, T, der(T)"
+WarnFnImpure,3,Check of WarnFnImpure completed successfully.
+WarnFnImpure,4,Class WarnFnImpure has 1 equation(s) and 1 variable(s).
+WarnFnImpure,5,1 of these are trivial equation(s).
+WarnFnImpure,6,[<REPO>/src/Modelica/language-experiments/arrays/WarnFnImpure.mo:10:3-15:17:writable] Warning: Pure function 'WarnFnImpure.viaCounter' contains a call to impure function 'WarnFnImpure.counter'.
+BrokenFnEq,1,omc OpenModelica 1.27.2
+BrokenFnEq,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnEq.mo:4:3-9:13:writable] Error: Function double has more than one algorithm section or external declaration.
+BrokenFnEq,3,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnEq.mo:8:5-8:14:writable] Error: Equations are not allowed in function.
+BrokenFnInput,1,omc OpenModelica 1.27.2
+BrokenFnInput,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnInput.mo:9:7-9:13:writable] Error: Trying to assign to input component x.
+BrokenFnArgs,1,omc OpenModelica 1.27.2
+BrokenFnArgs,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnArgs.mo:15:3-15:31:writable] Error: Function parameter Tc was not given by the function call, and does not have a default value."
+BrokenFnSlot,1,omc OpenModelica 1.27.2
+BrokenFnSlot,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnSlot.mo:15:3-15:33:writable] Error: Slot Tc already filled in a function call in component .
+BrokenFnDer,1,omc OpenModelica 1.27.2
+BrokenFnDer,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnDer.mo:8:5-8:16:writable] Error: der is not allowed in a function.
+BrokenFnWhen,1,omc OpenModelica 1.27.2
+BrokenFnWhen,2,"[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnWhen.mo:9:5-11:13:writable] Error: A when-statement may not be used inside a function or a while, if, or for-clause."
+BrokenFnTime,1,omc OpenModelica 1.27.2
+BrokenFnTime,2,[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnTime.mo:8:5-8:18:writable] Error: time is not allowed in a function.
