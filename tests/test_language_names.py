@@ -615,7 +615,11 @@ class StrictChecks(unittest.TestCase):
         bad = dd.failures(self.run_all(dd.names_live_all, drop=('roomA.T',)))
         self.assertEqual(len(bad), 2)                                                      # roomA.T は Nested と Redeclared の 2 つにある
         self.assertTrue(all('roomA.T の列が無い' in c.name for c in bad))
-        self.assertEqual(dd.failures(self.run_all(dd.names_live_version_dependent, drop=('Iy', 'zone.room.T', 'IkShown'))), [])      # 版で変わる形は、列が無ければ値を見ない
+        # 版で変わる形も、結果が出たなら列は必須（S267: 1.27.2 の csv に Iy・部屋の温度・IkShown の列が在り、STRICT の値の照合も通った）。final の redeclare の room.T だけは、値が分からないので在れば見る
+        bad = dd.failures(self.run_all(dd.names_live_version_dependent, drop=('Iy', 'zone.room.T', 'IkShown')))
+        self.assertTrue(bad)
+        self.assertTrue(all('の列が無い' in c.name for c in bad))
+        self.assertEqual(dd.failures(self.run_all(dd.names_live_version_dependent, final='redeclared', drop=('nothing',))), [])
 
     def test_an_unexpected_exception_in_one_model_becomes_one_failed_check_and_the_other_models_still_run(self):
         real = fake_runs()

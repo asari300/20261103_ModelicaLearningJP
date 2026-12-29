@@ -724,7 +724,7 @@ def names_live_version_dependent():
         if run['result'] is None:
             return [none(model)]
         out = []
-        last = last_values(run, [NM.state_of(v) for v in expect], out, optional=True)
+        last = last_values(run, [NM.state_of(v) for v in expect], out)      # 状態の列は 1.27.2 の csv に在り、値も合った（run 52470382787）。結果が出たなら列が無いと落とす（S267）
         return out + [compare(f'{model} の {var}（この版で結果が出たとき）', want, last[NM.state_of(var)], TOL_NAMES) for var, want in expect.items() if NM.state_of(var) in last]
 
     def room(model):
@@ -734,7 +734,7 @@ def names_live_version_dependent():
             return [none(model)]
         out = []
         tol = tolerance_of(NAMES, model)
-        last_values(run, [col for col, *_ in cols], out, optional=True)      # 列が無ければ落とさず記録だけ
+        last_values(run, [col for col, *_ in cols], out)      # 部屋の温度の列は 1.27.2 の csv に在り、値も合った（run 52470382787）。結果が出たなら列が無いと落とす（S267）
         out += [at_most(f'{model} の {col} の厳密解との最大誤差（この版で結果が出たとき）', NM.room_error(run['result'], col, tout, g, k), tol) for col, tout, g, k in cols if col in run['result']]
         return out
 
@@ -744,7 +744,7 @@ def names_live_version_dependent():
         if run['result'] is None:
             return [none(model)]
         out = []
-        last = last_values(run, [col], out, optional=True)
+        last = last_values(run, [col], out)      # IkShown の列は 1.27.2 の csv に在り、値も合った（run 52470382787）（S267）
         return out + [compare(f'{model} の {col}（この版で結果が出たとき）', want, last[col], TOL_NAMES) for _ in [0] if col in last]
 
     def final_redeclare(model):
@@ -757,6 +757,7 @@ def names_live_version_dependent():
         last = last_values(run, [col], out, optional=True)
         if col in last:
             effect, plain = NM.room_exact(NM.T_END, tout, g, k), NM.room_exact(NM.T_END, tout, g, 1.0)
+            print(f'LANG-DIAG|BrokenFinalRedeclare.Use|room.T last: {last[col]:.8g}, redeclare took effect: {effect:.8g}, redeclare ignored: {plain:.8g}')      # 次の run のログで読む（S267）
             out.append(Check(f'{model} は結果が出た（この版は final の redeclare を止めない）。{col} の最後の値。redeclare が効けば {effect:.8g}、効かなければ {plain:.8g}（記録だけで落とさない）',
                              effect, last[col], tolerance_of(NAMES, model), True))
         return out
