@@ -229,3 +229,39 @@ def smoothstep_reference_from(temp, now, t, ts=TS, w=W, dt=0.5):
         temp += h / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
         now += h
     return temp
+
+
+# --- L3-1: the same thermostat, but the switch is decided on a clock (SmSpec, the state machine of chapter 17) -------------------------------
+
+def clocked_segments(dt, tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0):
+    """Like `segments`, but the heater switches at the first clock tick (a multiple of dt) at or after the room reaches the limit, not at the crossing itself.
+    The room keeps moving toward the old goal until that tick, so the next crossing comes later than in the continuous thermostat, and the delay adds up from one stretch to the next."""
+    out, t, temp, on = [], 0.0, t0, t0 < tlow
+    while t < t_end:
+        goal_t = T_ON if on else T_OFF
+        if on:
+            cross = t + (rise_time(temp, thigh) if temp < thigh else 0.0)
+        else:
+            cross = t + (fall_time(temp, tlow) if temp > tlow else 0.0)
+        switch = math.ceil(cross / dt - 1e-12) * dt
+        end = min(switch, t_end)
+        out.append((t, end, temp, on))
+        temp, t, on = goal_t + (temp - goal_t) * math.exp(-(end - t) / TAU), end, not on
+    return out
+
+
+def clocked_switch_times(dt, tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0):
+    segs = clocked_segments(dt, tlow, thigh, t_end, t0)
+    return [(s[0], 'on' if s[3] else 'off') for s in segs[1:]]
+
+
+def clocked_temperature(t, dt, tlow=TLOW, thigh=THIGH, t0=0.0):
+    for start, end, temp, on in clocked_segments(dt, tlow, thigh, max(t, 1e-9), t0):
+        if start <= t <= end:
+            goal = T_ON if on else T_OFF
+            return goal + (temp - goal) * math.exp(-(t - start) / TAU)
+    raise ValueError(t)
+
+
+def clocked_on_time(t, dt, tlow=TLOW, thigh=THIGH, t0=0.0):
+    return sum(min(end, t) - start for start, end, _, on in clocked_segments(dt, tlow, thigh, t, t0) if on and start < t)

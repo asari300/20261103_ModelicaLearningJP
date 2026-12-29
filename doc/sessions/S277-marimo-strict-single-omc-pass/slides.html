@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S277 STRICT の通しで omc のセルを 2 度動かさない — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S277 STRICT の通しで omc のセルを 2 度動かさない">
+
+<section class="slide" id="S01">
+  <span class="tag">S277 · 2026-12-29 · CI</span>
+  <h1>字下げの試験が omc を 2 度動かしていた</h1>
+  <p class="lead">tests.marimo_strict の MarkdownIndentTest は、STRICT のまま全ノートを再実行していた</p>
+  <div class="big">字下げを見るだけなので、<b>走査のあいだだけ STRICT を外す</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">事実</span>
+  <h1>何を確かめたか</h1>
+  <ul>
+    <li>STRICT の omc のセルは 9 つ（章 4 本、言語 5 本）。mo.md は 18 個</li>
+    <li>どれも 1 行ずつの文と固定の文で、字下げの落とし穴の形は無い</li>
+    <li>STRICT は import の時点で読まれるので、環境変数だけでなくモジュールの値も外す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">試験と効果</span>
+  <h1>先に失敗する試験</h1>
+  <ul>
+    <li>呼ばれたら記録する代役の omc を置いて走査し、記録が空であること、設定が元に戻ることを見る</li>
+    <li>直す前は omc の呼び出しで落ち、直したあとは通る</li>
+    <li>走査は STRICT と omc を付けたまま 78 秒で、omc のセルは動かなかった</li>
+  </ul>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>次の CI の step の所要を読み、timeout-minutes を見直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

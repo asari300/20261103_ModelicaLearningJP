@@ -340,7 +340,8 @@ class PagesAndClaims(unittest.TestCase):
         for text in (self.p3, self.p7):
             self.assertNotIn('1.27.2 では未実行', text)
             self.assertIn('1.28.0-dev.beta.2', text)
-            self.assertEqual(set(re.findall(r'\b5\d{10}\b', text)), {'52464546783'})
+            # S272: L1-3 は、1.27.2 の BrokenLoop・ThermoNoInit の最後の行を引くので、あとの 2 つの run（どちらも success 15/15）も出典の節に書く。L2-7 は S265 の 1 つだけ
+            self.assertEqual(set(re.findall(r'\b5\d{10}\b', text)), {'52464546783', '52487171643', '52490696887'} if text is self.p3 else {'52464546783'})
             self.assertIn('1.27.2 は CI', text)
             self.assertIn('別のノートの 1 件で失敗', text)
 
@@ -390,6 +391,12 @@ class PagesAndClaims(unittest.TestCase):
         self.assertIn('Invalid left-hand side of when-equation: C*der(T).', self.p3)
         self.assertIn('20 回の事象の反復', self.p3)
         self.assertIn('600 s の行まで', self.p3)
+        self.assertIn('1.27.2 は 500 s の行まで', self.p3)           # CI の run 52487171643・52490696887 の LANG-DIAG|BrokenLoop|rows: 8, last time: 500.0（S272）
+        src = self.p3.split('## 出典')[1]
+        self.assertIn('LANG-DIAG|BrokenLoop|rows: 8, last time: 500.0, last T: 1.175030973484919', src)
+        self.assertIn('LANG-DIAG|ThermoNoInit|rows: 202, last time: 20000.0, T max: 0.0', src)
+        self.assertNotIn('次の run のログに出す', src)
+        self.assertNotIn('最後の行は次の run のログで読む', self.p3)
         self.assertIn('1190276 J', self.p3)
         self.assertIn('3 回と 7 回', self.p3)
         self.assertIn('2 回戻り', self.p3)
@@ -521,6 +528,19 @@ def _():
     return [float(a['max_T_error_all_rows']), float(b['max_T_error_all_rows']), float(a['error_test_failures']), float(b['error_test_failures']), float(a['f_calls']), float(b['f_calls']), 1e-8]
 
 
+@check('L3-1-1')
+def _():
+    c = E.clocked_switch_times(10.0)
+    s = E.switch_times()
+    return [s[0][0], c[0][0], c[0][0] - s[0][0], s[1][0], c[1][0], c[1][0] - s[1][0]]
+
+
+@check('L3-1-2')
+def _():
+    runs = {r['model']: r for r in csv.DictReader((DATA / 'sm_runs.csv').open(newline='', encoding='utf-8'))}
+    return [float(runs['BrokenSmNoInitial']['onTime_end']), float(runs['BrokenSmNoInitial']['T_max']), float(runs['SmStateGraph']['onTime_end']), 6.0]
+
+
 class Exercises(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -529,12 +549,13 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）events'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-3-1', 'L1-3-2', 'L1-3-3', 'L2-7-1', 'L2-7-2', 'L2-7-3'])
+        self.assertEqual(list(self.problems), ['L1-3-1', 'L1-3-2', 'L1-3-3', 'L2-7-1', 'L2-7-2', 'L2-7-3', 'L3-1-1', 'L3-1-2'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-3 ', self.text)
         self.assertIn('## L2-7 ', self.text)
+        self.assertIn('## L3-1 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 

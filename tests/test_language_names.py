@@ -374,7 +374,7 @@ class L24InnerOuter(unittest.TestCase):
             self.assertNotRegex(text.split('## 出典')[0], r'run \d{6,}')           # 本文には書かない
             self.assertIn('run 52470382787', text.split('## 出典')[1])
         self.assertIn('`ImportClash` もローカルの 2 を読みました', T23)
-        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました', T24)
+        self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く、置換が効いた結果が出ました', T24)
         self.assertIn('仕様は禁じる [1172] ので見逃しです', T24)
         self.assertIn('| BrokenFinalRedeclare | `final replaceable` の壁を `redeclare` する | `Redeclaration of final component wall is not allowed.` |', T24)      # 表の見出しは 1.28.0-dev.beta.2 と版を明記している
         self.assertIn('診断・結果（1.28.0-dev.beta.2）', T24)
