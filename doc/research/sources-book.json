@@ -16382,6 +16382,27 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1252,
+      "title": "OpenModelica 利用者の手引き 1.27: OMPython・OMMatlab の節（掘り下げ language L1-6）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、Linearization の項を探して読んだ。要約を経由していない）。ほかの項は読んでいない【未確認】。（S275）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "Linearization の項: `linearize()` が A・B・C・D を返す。`getLinearStates`・`getLinearInputs`・`getLinearOutputs` が状態・入力・出力の名前の並びを返す。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
     }
   ],
   "existing_numbers_rechecked": [
