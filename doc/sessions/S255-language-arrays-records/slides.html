@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S255 L1-2 record・列挙型と L2-1 配列の規則 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S255 L1-2 と L2-1">
+
+<section class="slide" id="S01">
+  <span class="tag">S255 · 2026-12-29 · 言語の資料</span>
+  <h1>L1-2「record・enumeration・型の別名」と L2-1「配列の規則と条件付き宣言」</h1>
+  <p class="lead">3 つの層を record の表で書き、壁をスライスと if 方程式で書き、条件付き部品の式と変数の数を手で数えて omc と比べる</p>
+  <div class="big">書いたページ <b>3</b>（計画 28）、モデル <b>18</b> 本を足した</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li>L1-2: <code>record Layer</code> の表 <code>lib[Material]</code>。record 変数は要素の数だけの未知数。<code>min</code> に反する値を、この版は通す</li>
+    <li>L2-1: <code>T[2:N-1]</code> の配列方程式、<code>if N == 1</code>、<code>FixedQ gain if withGain</code>（式・変数 9 → 11）</li>
+    <li>ノート <code>dd_language_arrays.py</code> に節を足し、CI の 1.27.2（STRICT）の照合を足した</li>
+    <li>演習 6 問、用語 7 件、台帳 L01・L04・L05・L08 を「有」に</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th><th>理由</th></tr>
+    <tr><td>厳密な量</td><td>指数の厳密解・手で数えた式の数・<code>WallDirect</code> との最大差</td><td>手元は 1.28.0-dev、CI は 1.27.2</td></tr>
+    <tr><td>版で変わりうる形</td><td><code>TypeMinViolated</code>・<code>SliceEnd</code>・<code>-override</code> は結果が出たときだけ照合</td><td>S252・S253 の教訓</td></tr>
+    <tr><td>記録</td><td><code>l12_*</code>・<code>l21_*</code> を足すだけ</td><td>L1-1 の記録は 1 行も変えない</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>見つけたこと</h1>
+  <svg class="fig" viewBox="0 0 800 200" role="img" aria-label="条件付き部品の有無で式と変数が 9 から 11 に 2 つ増え、枝の数が違う if 方程式は parameter の条件なら通り、時間で変わる条件は実行で止まる">
+    <rect class="svg-box-accent" x="20" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="120" y="102" text-anchor="middle">withGain=false 9・9</text>
+    <line class="svg-line" x1="220" y1="95" x2="260" y2="95"/>
+    <rect class="svg-box-accent" x="260" y="60" width="200" height="70" rx="10"/>
+    <text class="svg-text-b" x="360" y="102" text-anchor="middle">withGain=true 11・11</text>
+    <line class="svg-line" x1="460" y1="95" x2="500" y2="95"/>
+    <rect class="svg-box" x="500" y="60" width="280" height="70" rx="10"/>
+    <text class="svg-text-b" x="640" y="102" text-anchor="middle">時間で変わる if は実行で止まる</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_arrays tests.test_language_arrays_l12_l21 tests.test_marimo_dd_language</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">119</span><span class="l">試験（うち主張の試験 33）</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">書いたページ</span></div>
+    <div class="kpi"><span class="n">147</span><span class="l">omc のセルで照合した量</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>次のセッション</h1>
+  <ul>
+    <li>CI の 1.27.2 の run で、新しい形（列挙型の添字・record の表・スライス・条件付き部品）がビルドできるかを確かめる（親）</li>
+    <li>診断の 1.27.2 の文面は【未確認】のまま</li>
+    <li>arrays の残りは L2-2（関数の規則）</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 ## パラメータの束を record にする
 
-03 章は record を「値の束」と 1 行で書くだけで、使いません。壁の層は、熱伝導率・密度・比熱・厚さを 4 つ組で持ちます。層が 3 つなら 12 個のパラメータになり、取り違えやすくなります。`record` は名前つきの値の束です。仕様は、record には public の要素だけを置けて、`equation` や `algorithm` の節は書けないと定めます [1158]。
+03 章は record を「値の束」と 1 行で書くだけで、使いません。壁の層は熱伝導率・密度・比熱・厚さを 4 つ組で持ちます。層が 3 つなら 12 個のパラメータになり、取り違えやすくなります。`record` は名前つきの値の束です。仕様は record には public の要素だけを置けて、`equation` や `algorithm` の節は書けないと定めます [1158]。
 
 ```modelica
 record Layer "Properties of one wall layer"
@@ -21,11 +21,11 @@ record Layer "Properties of one wall layer"
 end Layer;
 ```
 
-`Layer(k = 1.4, rho = 2240, c = 840)` と書くと、record の値が作れます。名前は record の宣言と同じで、既定値のある `d` は省けます。この生成の仕組み（仕様は暗黙の生成関数と呼ぶ）の詳細は、関数を扱う L2-2 に送ります。
+`Layer(k = 1.4, rho = 2240, c = 840)` と書くと、record の値が作れます。名前は record の宣言と同じで、既定値のある `d` は省けます。この生成の仕組み（仕様は暗黙の生成関数と呼ぶ）の詳細は、関数を扱う L2-2 で書きます。
 
 ## 列挙型で表の添字をつくる
 
-`type Material = enumeration(Concrete, Brick, Wood);` は、3 つの値を持つ型です。列挙型は配列の添字に使え、宣言は `Real T[Material]`、読み出しは `lib[m]`、繰り返しは `for m in Material loop` と書きます [1154]、[1155]。添字は、宣言した列挙型の値でなければなりません。
+`type Material = enumeration(Concrete, Brick, Wood);` は、3 つの値を持つ型です。列挙型は配列の添字に使え、宣言は `Real T[Material]`、読み出しは `lib[m]`、繰り返しは `for m in Material loop` と書きます [1154]、[1155]。添字は宣言した列挙型の値でなければなりません。
 
 列挙型は整数ではありません。`Integer(Material.Brick)` は 2（宣言の順番）で、`Material(3)` は `Wood` です [1158]。値には宣言の順序があり、`m < Material.Wood` が書けます。`EnumProbe` は、`m = Brick` で `Integer(m)` が 2、`Integer(Material(3))` が 3、`m < Wood` が真、`m == Wood` が偽、`k[m]` が 0.8 になりました。
 
@@ -50,7 +50,7 @@ equation
 
 ## record の変数と record 方程式
 
-record は、パラメータだけでなく変数にも使えます。`Node` を `Real T; Real q;` の 2 要素の record とし、`Node a;` と宣言すると、未知数は 2 個です。仕様は、式と変数の数を数えるとき、record と配列をスカラーに展開すると定めます [1158]。関数 `midpoint` が `Node` を返すとき、式 `a = midpoint(k, d, 20, 0)` は 1 行でも、スカラー 2 本に数えられます。checkModel は式 2・変数 2 を数え、結果は `a.T` が 10、`a.q` が 280 W/m² でした。厳密な値は、平均温度 (20 + 0)/2 = 10 と、熱流束 1.4/0.1 × 20 = 280 です。
+record はパラメータだけでなく変数にも使えます。`Node` を `Real T; Real q;` の 2 要素の record とし、`Node a;` と宣言すると、未知数は 2 個です。仕様は式と変数の数を数えるとき、record と配列をスカラーに展開すると定めます [1158]。関数 `midpoint` が `Node` を返すとき、式 `a = midpoint(k, d, 20, 0)` は 1 行でも、スカラー 2 本に数えられます。checkModel は式 2・変数 2 を数え、結果は `a.T` が 10、`a.q` が 280 W/m² でした。厳密な値は、平均温度 (20 + 0)/2 = 10 と、熱流束 1.4/0.1 × 20 = 280 です。
 
 ## 型の別名と min
 
@@ -72,7 +72,7 @@ record は、パラメータだけでなく変数にも使えます。`Node` を
 | BrokenEnumIndex | 列挙型で添字づけた表を整数 `k[2]` で読む | 数える前に止まる | `Subscript '2' has type Integer, expected type enumeration Material(Concrete, Brick, Wood).` |
 | BrokenEnumCompare | 列挙値と整数の比較 `mat == 2` | 数える前に止まる | `Cannot resolve type of expression mat == 2. The operands have types enumeration Material(Concrete, Brick, Wood), Integer.` |
 
-`BrokenRecordHalf` は `Variable a.q does not have any remaining equation` も出し、足りない要素が `a.q` だと分かります。record 変数の式は、要素の数だけ要ります。2 つ目と 3 つ目は、列挙型を整数の代わりに使えないという規則の裏返しです。列挙値を使うときは `Integer(m)` で整数にします。上の診断の 1.27.2 の文面は【未確認】で、main に入ったあとの CI のログから取ります。
+`BrokenRecordHalf` は `Variable a.q does not have any remaining equation` も出し、足りない要素が `a.q` だと分かります。record 変数の式は要素の数だけ要ります。2 つ目と 3 つ目は、列挙型を整数の代わりに使えないという規則の裏返しです。列挙値を使うときは `Integer(m)` で整数にします。上の診断の 1.27.2 の文面は【未確認】で、main に入ったあとの CI のログから取ります。
 
 ## 数値例（この教材で実行したもの）
 

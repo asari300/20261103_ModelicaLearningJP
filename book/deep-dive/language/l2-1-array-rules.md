@@ -10,7 +10,7 @@
 
 ## 配列の大きさが決まる規則
 
-`Real T[N]` の `N` は、parameter か constant の式でなければなりません [1154]。大きさを `:` にすると、束縛の式（`= {1.4, 0.8, 0.12}` など）から決まります。ほかの式や algorithm からは決まりません [1154]。`SizeInferred` は `parameter Real a[:] = {1.4, 0.8, 0.12}`、`parameter Integer n = size(a, 1)`、`Real b[n] = 2 * a` と書き、`b` の合計は 4.64 で、`a` の和 2.32 の 2 倍でした。
+`Real T[N]` の `N` は parameter か constant の式でなければなりません [1154]。大きさを `:` にすると、束縛の式（`= {1.4, 0.8, 0.12}` など）から決まります。ほかの式や algorithm からは決まりません [1154]。`SizeInferred` は `parameter Real a[:] = {1.4, 0.8, 0.12}`、`parameter Integer n = size(a, 1)`、`Real b[n] = 2 * a` と書き、`b` の合計は 4.64 で、`a` の和 2.32 の 2 倍でした。
 
 大きさが変数のとき、`Integer n = 3; Real a[n];` は検査で止まります。診断は `Dimensions must be parameter or constant expression (in n).` です（`BrokenVarSize`）。
 
@@ -26,11 +26,11 @@ C * der(T[2:N - 1]) = G * (T[1:N - 2] - T[2:N - 1]) + G * (T[3:N] - T[2:N - 1]);
 C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 ```
 
-配列方程式は、要素ごとのスカラー方程式に展開されます。内側の式は N - 2 本で、全部で 1 + (N - 2) + 1 = N 本です。checkModel は、N = 2、4、8、16 のすべてで式 N・変数 N を数えました。`WallDirect` との最大差は、N = 8 と 16 で、全部の行・全部のセルで 0 K でした。
+配列方程式は要素ごとのスカラー方程式に展開されます。内側の式は N - 2 本で、全部で 1 + (N - 2) + 1 = N 本です。checkModel は、N = 2、4、8、16 のすべてで式 N・変数 N を数えました。`WallDirect` との最大差は、N = 8 と 16 で、全部の行・全部のセルで 0 K でした。
 
 次元が複数あるとき、添字を 1 つ減らすと、残りは `:` です [1154]。`SliceProbe` は 3 × 2 の表 `tab`（層の k と ρ）を持ち、`tab[:, 1]` が k の 3 つ組、`tab[2, :]` が 2 行目で、`sum(tab[:, 1])` は 2.32、`sum(tab[2:3, 1])` は 0.92 でした。`end` は、その次元の大きさです [1154]。`tab[2:end, 1]` は `tab[2:3, 1]` と同じで、`tab[end, 2]` は 500 でした（`SliceEnd`）。
 
-大きさの合わないスライスは、検査で止まります。`BrokenSliceSize` は、右辺を `T[1:N - 1]` と書いた（左辺は `T[2:N - 1]`）モデルで、診断は `Cannot resolve type of expression ...` と、`The operands have types Real[7], Real[6].` でした。N = 8 で、7 個と 6 個の差は 1 です。診断は添字を展開した式を出します。型の `Real[7]` と `Real[6]` の個数を比べます。
+大きさの合わないスライスは検査で止まります。`BrokenSliceSize` は、右辺を `T[1:N - 1]` と書いた（左辺は `T[2:N - 1]`）モデルで、診断は `Cannot resolve type of expression ...` と、`The operands have types Real[7], Real[6].` でした。N = 8 で、7 個と 6 個の差は 1 です。診断は添字を展開した式を出します。型の `Real[7]` と `Real[6]` の個数を比べます。
 
 ## if 方程式の枝の式の数
 
@@ -38,7 +38,7 @@ C * der(T[N]) = G * (T[N - 1] - T[N]) + 2 * G * (Tright - T[N]);
 
 `WallIfN` は、L1-1 で書けなかった N = 1 を、`if N == 1 then` の枝で書きます。N = 1 の枝は 1 本、それ以外の枝は端の 2 本と `for` で N 本で、枝の式の数が違います。N = 1、2、4、8 で、式・変数の数は N・N でした。選ばれない枝は `T[2]` を読みますが、N = 1 でも検査は通りました。N = 1 は、1 つのセルが両面から 2G で結ばれる式で、厳密解 `0.5 (1 - exp(-4 G t / C))` との最大誤差は 1.6e-10 K でした。N = 8 の `WallDirect` との最大差は 0 K です。
 
-条件が時間で変わると、枝の式の数は同じでなければなりません。`BrokenIfVarying` は、`x > 0.5` の枝に式 2 本、else に 1 本を書きました。手元の omc は、checkModel を「式 2・変数 2」で通し、実行のときに `Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).` で止めました。「枝の数が違う」とは言わず、足りない変数 `y` を挙げます。
+条件が時間で変わると、枝の式の数は同じでなければなりません。`BrokenIfVarying` は、`x > 0.5` の枝に式 2 本、else に 1 本を書きました。手元の omc は checkModel を「式 2・変数 2」で通し、実行のときに `Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).` で止めました。「枝の数が違う」とは言わず、足りない変数 `y` を挙げます。
 
 ## 条件付き宣言
 
@@ -50,7 +50,7 @@ equation
   connect(gain.p, room.p);
 ```
 
-`withGain = false` で式・変数は 9・9、`true` で 11・11 で、2 つ増えました。増えた分の内訳は、`gain` の式 1 本と、接続の点に足す温度の等式 1 本です。室温は 0 K から、`Ts + Qs/G` に指数で近づきます。外気 10 K・500 W・50 W/K で、熱源なしは 10 K、ありは 20 K です。厳密解との最大誤差は、なしが 4.8e-9 K、ありが 9.6e-9 K でした（許容 1e-7 K）。
+`withGain = false` で式・変数は 9・9、`true` で 11・11 で、2 つ増えました。増えた分の内訳は `gain` の式 1 本と、接続の点に足す温度の等式 1 本です。室温は 0 K から、`Ts + Qs/G` に指数で近づきます。外気 10 K・500 W・50 W/K で、熱源なしは 10 K、ありは 20 K です。厳密解との最大誤差は、なしが 4.8e-9 K、ありが 9.6e-9 K でした（許容 1e-7 K）。
 
 ![熱源の有無による室温。点は omc、線は厳密解](../../../data/language-arrays-records-fig/l21_cond.svg)
 
