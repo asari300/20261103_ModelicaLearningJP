@@ -778,6 +778,44 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         zero = {'result': {'time': times, 'T': [D.room_exact(x) for x in times]}, 'ok': True}       # 初期値 0 で動いたなら、WarnStart の最初の行が 3 でない
         self.assertEqual([c.name for c in dd.failures(self.run_all(overrides={'WarnStart': zero}))][:1], ['WarnStart の最初の行の T（start を初期値に使う）'])
 
+    def test_a_missing_column_is_a_failing_check_not_a_key_error(self):
+        # CI の 1.27.2 の csv には、手元の版より列が少ないことがある（S258）。KeyError で止まらず、列の無さを言う Check が落ちて、残りの節は動く
+        base = fake_runs()('diag', 'ConnOk')['result']
+        res = {k: v for k, v in base.items() if k != 'wall.a.Q'}
+        bad = dd.failures(self.run_all(overrides={'ConnOk': {'result': res}}))
+        self.assertEqual(len(bad), 1)
+        self.assertIn('wall.a.Q の列が無い', bad[0].name)
+        self.assertIn('在る列', bad[0].name)
+
+    def test_a_missing_time_column_in_the_version_dependent_models_fails_without_a_key_error(self):
+        times = [D.INTERVAL * i for i in range(101)]
+        bad = dd.failures(self.run_all(overrides={'WarnStart': {'result': {'T': [D.room_exact(x, 3.0) for x in times]}, 'ok': True}}))
+        self.assertEqual(len(bad), 1)
+        self.assertIn('time の列が無い', bad[0].name)
+
+    def test_an_unexpected_exception_in_one_section_is_one_failing_check_and_the_others_still_run(self):
+        real = dd.diag_live_grow1
+        with mock.patch.object(dd, 'diag_live_grow1', side_effect=ZeroDivisionError('boom')):
+            with mock.patch.object(dd, 'run_language_model', fake_runs()):
+                checks = dd.diag_live_all()
+        bad = dd.failures(checks)
+        self.assertEqual(len(bad), 1)
+        self.assertIn('Grow1 は例外で止まった', bad[0].name)
+        self.assertIn('ZeroDivisionError', bad[0].name)
+        self.assertTrue(any(c.name == 'SingFixed の QA' for c in checks))     # 後ろの節は動いた
+        self.assertTrue(callable(real))
+
+    def test_the_notebook_cell_wraps_the_sections_with_guarded(self):
+        text = (ROOT / 'src/marimo/dd_language_diag.py').read_text(encoding='utf-8')
+        self.assertIn("dd.guarded('diag（版で変わる形）', dd.diag_live_version_dependent)", text)
+        self.assertEqual(text.count('dd.diag_live_all()'), 1)
+
+    def test_strict_asks_only_for_states_or_variables_decided_by_equations(self):
+        # パラメータだけに束縛した変数の値は要求しない（S258）。要求する列は、状態の T と、式から決まる Q・T だけ
+        asked = {'T', 'time', 'TA', 'TB', 'QA', 'QB', 'wall.a.Q', 'wall.b.Q', 'left.p.Q', 'right.p.Q', 'wall.a.T', 'wall.b.T'}
+        for model, want in (('SingFixed', D.sing_exact()), ('ConnOk', D.conn_exact())):
+            self.assertLessEqual(set(want), asked, model)
+
     def test_strict_does_not_depend_on_this_version_s_diagnostic_text(self):
         checks = self.run_all(overrides={'ReduceFull': {'diag': 'a different sentence', 'check_text': 'Class ReduceFull has 3 equation(s) and 4 variable(s).'}})
         self.assertEqual(dd.failures(checks), [])

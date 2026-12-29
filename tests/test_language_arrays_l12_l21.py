@@ -435,8 +435,9 @@ def fake_run(layer_shift=0.0, broken_gives_result=None, hide=()):
 
 
 class StrictWithoutOmc(unittest.TestCase):
-    def run_checks(self, fn, **kw):
+    def run_checks(self, fn, drop=None, **kw):
         base = fake_run(**kw)
+        drop = drop or {}
 
         def run(share, model, mods='', simulate=True, flags=''):
             if flags and model == 'WallSlice':       # -override の代役: N は変わらず、Tleft = 2 は 2 倍
@@ -444,7 +445,10 @@ class StrictWithoutOmc(unittest.TestCase):
                 if flags.endswith('Tleft=2'):
                     r['result'] = {k: ([2 * x for x in v] if k.startswith('T[') else v) for k, v in r['result'].items()}
                 return r
-            return base(share, model, mods, simulate, flags)
+            r = base(share, model, mods, simulate, flags)
+            if r['result'] is not None and model in drop:       # 1.27.2 の csv に、ある変数の列が無かったときの代役
+                r['result'] = {k: v for k, v in r['result'].items() if k not in drop[model]}
+            return r
         with mock.patch.object(dd, 'run_language_model', run):
             return fn()
 
@@ -482,6 +486,76 @@ class StrictWithoutOmc(unittest.TestCase):
             checks = self.run_checks(fn, hide=('TypeMinViolated', 'SliceEnd'))
             self.assertEqual(dd.failures(checks), [])
             self.assertTrue(any('結果が出なかった' in c.name for c in checks))
+
+    # S258: CI の 1.27.2 で EnumProbe の結果の csv に kSel の列が無く、KeyError で止まった。列が無いときは、例外でなく読める失敗か、記録だけにする
+    def test_a_missing_column_of_a_required_variable_is_a_readable_failure_not_an_exception(self):
+        cases = ((dd.arrays_l12_live_all, 'EnumProbe', ('idx',)), (dd.arrays_l12_live_all, 'NodeRecord', ('a.q',)), (dd.arrays_l12_live_all, 'LayerTable', ('T[Material.Wood]',)),
+                 (dd.arrays_l12_live_all, 'LayerFlat', ('TW',)), (dd.arrays_l21_live_all, 'CondLoad', ('room.T',)), (dd.arrays_l21_live_all, 'WallSlice', ('T[3]',)),
+                 (dd.arrays_l21_live_all, 'WallIfN', ('T[1]',)), (dd.arrays_l21_live_all, 'WallDirect', ('T[8]',)))
+        for fn, model, cols in cases:
+            checks = self.run_checks(fn, drop={model: cols})
+            bad = [c for c in dd.failures(checks) if model in c.name and '列が無い' in c.name]
+            self.assertTrue(bad, (model, cols))
+            self.assertIn(cols[0], bad[0].name)
+            self.assertIn('この版の csv に在る列', bad[0].name)
+            with self.assertRaises(AssertionError):
+                dd.require(checks, strict=True)
+
+    def test_variables_bound_only_to_parameters_are_optional_when_the_column_is_missing(self):
+        # 在れば値を見る。無ければ落とさず記録だけ（同じモデルの、ほかの出る変数は今までどおり見る）
+        enum = ('kSel', 'kSum')
+        every = {'EnumProbe': enum, 'SliceProbe': ('col[1]', 'col[2]', 'col[3]', 'row[1]', 'row[2]', 'sCol', 'sTail', 'nRows', 'nCols'), 'SizeInferred': ('b[1]', 'b[3]', 'total')}
+        for fn, models in ((dd.arrays_l12_live_all, ('EnumProbe',)), (dd.arrays_l21_live_all, ('SliceProbe', 'SizeInferred'))):
+            full = self.run_checks(fn)
+            checks = self.run_checks(fn, drop={m: every[m] for m in models})
+            self.assertEqual(dd.failures(checks), [], [dd.describe(c) for c in dd.failures(checks)])
+            self.assertTrue(any('列が無い' in c.name and '値は見ない' in c.name for c in checks))
+            self.assertLess(len([c for c in checks if '列が無い' not in c.name]), len(full))
+        checks = self.run_checks(dd.arrays_l12_live_all, drop={'EnumProbe': enum})
+        self.assertTrue(any(c.name == 'EnumProbe idx' for c in checks))            # 出る変数は見る
+        checks = self.run_checks(dd.arrays_l12_live_all, drop={'EnumProbe': ('kSel', 'kSum', 'back')})
+        self.assertTrue(any('EnumProbe' in c.name and 'back' in c.name and not c.ok for c in checks))   # 要求する変数の欠けは落ちる
+
+    def test_version_dependent_forms_do_not_fail_when_a_column_is_missing(self):
+        for fn, drop in ((dd.arrays_l12_version_dependent, {'TypeMinViolated': ('y',)}), (dd.arrays_l21_version_dependent, {'SliceEnd': ('lastRho', 'tail[2]')})):
+            checks = self.run_checks(fn, drop=drop)
+            self.assertEqual(dd.failures(checks), [], [dd.describe(c) for c in dd.failures(checks)])
+            self.assertTrue(any('列が無い' in c.name for c in checks))
+
+    def test_say_prints_the_column_names_of_a_result_on_one_line_cut_at_30(self):
+        import contextlib
+        import io
+        run = {'model': 'EnumProbe', 'mods': '', 'omc': 'v1', 'check_text': '', 'diag': '', 'simulate': True, 'result': table_of({'idx': [2.0], 'back': [3.0]}, (0.0,))}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say(run)
+        self.assertIn('LANG-DIAG|EnumProbe|columns: time, idx, back', out.getvalue().splitlines())
+        wide = {**run, 'result': table_of({f'x[{i}]': [0.0] for i in range(40)}, (0.0,))}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say(wide)
+        line = [l for l in out.getvalue().splitlines() if '|columns:' in l][0]
+        self.assertIn('x[28]', line)
+        self.assertNotIn('x[29]', line)
+        self.assertIn('41', line)                    # 全部の数
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            dd.say({**run, 'result': None})
+            dd.say({**run, 'simulate': False, 'result': None})
+        self.assertNotIn('columns:', out.getvalue())
+
+    def test_an_unexpected_exception_in_one_section_becomes_a_failing_check_and_the_rest_still_run(self):
+        def boom():
+            raise KeyError('kSel')
+        checks = dd.guarded('L1-2', boom)
+        self.assertEqual(len(checks), 1)
+        self.assertFalse(checks[0].ok)
+        self.assertIn('KeyError', checks[0].name)
+        self.assertEqual(dd.guarded('x', lambda: [dd.Check('a', 1, 1, 0, True)])[0].name, 'a')
+        with self.assertRaises(FileNotFoundError):                       # omc が無いのは、STRICT のノートが落とす（照合の失敗にしない）
+            dd.guarded('x', lambda: (_ for _ in ()).throw(FileNotFoundError('omc')))
+        text = (ROOT / 'src/marimo/dd_language_arrays.py').read_text(encoding='utf-8')
+        self.assertEqual(text.count('dd.guarded('), 5)
 
     def test_the_record_checks_pass_and_cover_the_new_files(self):
         for fn in (dd.arrays_l12_record_checks, dd.arrays_l21_record_checks):

@@ -187,7 +187,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.diag_live_all() + dd.diag_live_version_dependent()
+    _checks = dd.diag_live_all() + dd.guarded('diag（版で変わる形）', dd.diag_live_version_dependent)
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
