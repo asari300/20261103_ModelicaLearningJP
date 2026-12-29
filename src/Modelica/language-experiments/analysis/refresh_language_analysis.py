@@ -139,7 +139,7 @@ def main():
         'command': 'python3 src/Modelica/language-experiments/analysis/refresh_language_analysis.py',
         'models': 'src/Modelica/language-experiments/analysis/*.mo',
         'explicit_run': {'method': 'dassl', 'note': 'tolerance 1e-10, stop time 20000 s and 100 intervals are the experiment annotation of each model; linearize is called after simulate in the same omc process (linearize_at)'},
-        'linearize': 'linearize(<model>, stopTime=<time>) simulates to that time and writes linearized_model.mo in the working folder (the default is a numerical Jacobian; --generateSymbolicLinearization gives exact entries)',
+        'linearize': 'linearize(<model>, stopTime=<time>) simulates to that time and writes linearized_model.mo in the working folder (every run passes --linearizationDumpLanguage=modelica; the default matrices carry errors of about 1e-5 relative, which looks like a numerical Jacobian but was not checked; --generateSymbolicLinearization gives entries exact to rounding)',
         'not_run_with': 'omc 1.27.2 (the version the book and CI pin). The models of this session are run on 1.27.2 by the openmodelica job of CI after the merge into main; what linearize writes there is only printed (LANG-DIAG), not required',
         'dassl_warning': 'this version warns that dassl is deprecated (use ida); the run still works',
     }
