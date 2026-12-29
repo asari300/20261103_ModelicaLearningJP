@@ -16349,11 +16349,18 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。`linearize`・`diffSimulationResults` の項を読んだ。ほかの関数は読んでいない【未確認】。（S289）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
-      "evidence": "`getErrorString`「Returns current error messages.」、`setCommandLineOptions` の呼び出しの形（旗の文字列を渡す）。呼び出しごとに診断が消えるかどうかは書いていない。",
+      "evidence": "`getErrorString`「Returns current error messages.」、`setCommandLineOptions` の呼び出しの形（旗の文字列を渡す）。呼び出しごとに診断が消えるかどうかは書いていない。 `linearize` の項: 「Creates a model with symbolic linearization matrices.」、引数 `stopTime` の既定は 1.0（`startTime` は `<default>` = 0.0）。",
       "read_level": "partial",
-      "checked_on": "2026-12-29"
+      "checked_on": "2026-12-30"
     },
     {
       "id": 1242,
@@ -16399,7 +16406,7 @@
     },
     {
       "id": 1252,
-      "title": "OpenModelica 利用者の手引き 1.27: OMPython・OMMatlab の節（掘り下げ language L1-6）",
+      "title": "OpenModelica 利用者の手引き 1.27 の OMMatlab の節（掘り下げ language L1-6）",
       "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html",
       "chapters": [
         "deep-dive"
@@ -16411,12 +16418,19 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。この頁は OMMatlab の説明で、OMPython の語は無かった。Linearization の項（`linearize()`・`getLinearStates`・`getLinearInputs`・`getLinearOutputs`・`setLinearizationOptions`）だけ読んだ【未確認: ほかの項】。（S289）",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
-      "evidence": "Linearization の項: `linearize()` が A・B・C・D を返す。`getLinearStates`・`getLinearInputs`・`getLinearOutputs` が状態・入力・出力の名前の並びを返す。",
+      "evidence": "Linearization の項: `linearize()` が A・B・C・D を返す。`getLinearStates`・`getLinearInputs`・`getLinearOutputs` が状態・入力・出力の名前の並びを返す。 この頁に OMPython の語は無い（OMMatlab だけ）。",
       "same_document_as": [],
       "read_level": "partial",
-      "checked_on": "2026-12-29"
+      "checked_on": "2026-12-30"
     },
     {
       "id": 1267,
@@ -16907,6 +16921,27 @@
         }
       ],
       "evidence": "`SingleGasNasa` は ThermoStates が pT、singleState が偽、`density` は p/(R_s T)。`MixtureGasNasa` の `setState_pTX` は X の大きさが 0・nX・それ以外で場合分けする。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1340,
+      "title": "OpenModelica 利用者の手引き 1.27: Simulation Runtime Flags（掘り下げ language L1-6）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。`-deltaXLinearize` と `-l` の項だけ読んだ。ほかの旗は読んでいない【未確認】。（S289）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`-deltaXLinearize=value`: 線形化の数値微分に使う x の刻み。既定は sqrt(DBL_EPSILON*2e1)。`-l=value`: モデルの線形化を行う時刻。",
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-30"

@@ -18,7 +18,7 @@ omc の A（既定の線形化の誤差を含む）の固有値は、手計算�
 
 ## 3×3: PID で閉じた形
 
-`LinLoopPID` の A は 3×3 です。特性方程式は `s³ + a2 s² + a1 s + a0 = 0` で、`a2 = -tr(A) = g + 1/Tf + b (Kp + Kd/Tf)`、`a1 = (g + b (Kp + Ki Tf))/Tf`、`a0 = b Ki/Tf` です（`g = G/C`、`b = Qmax/C`。ブロック線図から導いたもので、行列とは独立です）。数を入れると `s³ + 0.0137 s² + 7.6e-6 s + 6e-9 = 0` で、根は `-0.013157`（実数）と `-2.7149e-4 ± 6.1832e-4 j` です。3 つの根の和は `-0.0137`（`tr(A)` と同じ）、積は `-6e-9`（`-a0`）です。実部はすべて負で、安定です。速い実数の根は微分のフィルタの `-1/Tf = -0.01` に近い値です。
+`LinLoopPID` の A は 3×3 です。特性方程式は `s³ + a2 s² + a1 s + a0 = 0` で、`a2 = -tr(A) = g + 1/Tf + b (Kp + Kd/Tf)`、`a1 = (g + b (Kp + Ki Tf))/Tf`、`a0 = b Ki/Tf` です（`g = G/C`、`b = Qmax/C`。ブロック線図から導いたもので、行列とは独立です）。数を入れると `s³ + 0.0137 s² + 7.6e-6 s + 6e-9 = 0` で、根は `-0.013157`（実数）と `-2.7149e-4 ± 6.1832e-4 j` です。3 つの根の和は `-0.0137`（`tr(A)` と同じ）、積は `-6e-9`（`-a0`）です。実部はすべて負で、安定です。速い実数の根は、微分のフィルタの `-1/Tf = -0.01` より左（`-0.0132`）にあります。
 
 ## 伝達関数 `C (sI - A)^-1 B + D`
 
@@ -95,5 +95,5 @@ cd src/Python/language && python3 -c 'import analysis as A; h = A.loop_hand("PID
 
 - 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52532929014（main 0c38c2c、15 ジョブすべて success）の `openmodelica` ジョブのログで確かめた（ログを自分で保存して読んだ）。写しは `data/language-ci-1272/diag_run52532929014.csv`。
 - [1227] [OpenModelica 利用者の手引き 1.27 の Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html)（確認日 2026-12-29。`linearize` の項を読んだ）。
-- [1252] [OpenModelica 利用者の手引き 1.27 の OMPython・OMMatlab の節](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html)（確認日 2026-12-29。Linearization の項を読んだ）。
+- [1252] [OpenModelica 利用者の手引き 1.27 の OMMatlab の節](https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/ommatlab.html)（確認日 2026-12-30。Linearization の項を読んだ。この頁は OMMatlab の説明）。
 - 【未確認】1.27.2 の時間応答の最大誤差の値（ログに出ない。許容以内で通ったことだけ分かる）。極・伝達関数・ステップ応答の式（Faddeev-LeVerrier・Durand-Kerner・部分分数）は、一次資料を読まず、自分で書いた計算を、既知の根（-1 と -2）、手計算の特性方程式、RK4 で確かめた。
