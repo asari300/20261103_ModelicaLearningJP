@@ -344,15 +344,17 @@ class Page(unittest.TestCase):
 
     def test_the_page_cites_only_the_run_of_the_1_27_2_facts_and_no_absolute_path(self):
         runs = set(re.findall(r'(?<![0-9.])(\d{11})(?![0-9])', PAGE_TEXT))
-        self.assertEqual(runs, {'52475830341'})                         # S269: 1.27.2 の事実は、この run のものだけ
+        self.assertEqual(runs, {'52475830341', '52487171643'})         # S269: 1.27.2 の事実の run。S271: FnHoldExt の Q の値が読めた次の run を足した
         self.assertIn('main の fa31e77', PAGE_TEXT)
+        self.assertIn('main の d731e01', PAGE_TEXT)
         self.assertNotIn('1.27.2 では未実行', PAGE_TEXT)
         self.assertNotIn('/home/', PAGE_TEXT)
         self.assertIn('【未確認】', PAGE_TEXT.split('\n## 出典\n')[1])
 
     def test_the_rules_of_the_specification_that_the_page_names(self):
-        # 仕様の禁止の一覧（12.2）に time は無いと書いた。omc の診断は time を拒むので、その点は【未確認】と書いてある
-        self.assertIn('どこで禁じられているかは【未確認】', PAGE_TEXT)
+        # 仕様の禁止の一覧（12.2）に time は無い。S271 で 3.6.7（time は「モデルとブロックで使える」）を読み、禁じる文は見つからなかった、と書き直した
+        self.assertIn('禁止の一覧（12.2）に `time` は無く', PAGE_TEXT)
+        self.assertIn('関数での使用を禁じる文は見つかりませんでした', PAGE_TEXT)
         self.assertIn('12.2', PAGE_TEXT)
         for word in ('12.3 の純粋な関数', '12.4.1 の位置と名前の引数', '12.4.6 のベクトル化', '12.6 の record の生成関数', '12.7 の `smoothOrder`・`derivative`', '12.8 の `Inline`'):
             self.assertIn(word, PAGE_TEXT)
