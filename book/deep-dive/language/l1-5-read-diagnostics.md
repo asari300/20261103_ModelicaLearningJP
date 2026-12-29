@@ -10,7 +10,7 @@
 
 ## 診断の 1 行を読む
 
-omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形です。位置は誤りを含む式か、名指しした変数の宣言の範囲で、`Error:` か `Warning:` が重さを表します。`Error:` が出ると結果は出ません（実行の途中の例外は下）。`Warning:` だけなら結果は出ます（`Grow3` は `Error:` も並びます）。位置のない診断（`Error: Class X not found in scope <top>.`）もあります。この教材の例では `Notification:` は出ませんでした。
+omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形です。位置は誤りを含む式か、名指しした変数の宣言の範囲で、`Error:` か `Warning:` が重さを表します。`Error:` が出ると、初期条件の `Error:`（手元の版）を除き結果は出ません（実行の途中の例外は下）。`Warning:` だけなら結果は出ます（`Grow3` は `Error:` も並びます）。位置のない診断（`Error: Class X not found in scope <top>.`）もあります。この教材の例では `Notification:` は出ませんでした。
 
 壊れ方は、誤りの種類で出る段が違います。段は `loadFile`（読み込み）、`checkModel`（検査）、`simulate`（翻訳・ビルド・実行）の 3 つで、`simulate` は翻訳の失敗も、実行中の停止も同じ段で報告します。同じ室のモデル `Grow1`（式 1・変数 1）に誤りを 1 つずつ入れた結果が次の表です。
 
@@ -23,7 +23,7 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 | BrokenAssert | `assert(T < 5, ...)` | 実行 | `The following assertion has been violated at time 2800.000000` | 途中まで |
 | WarnStart | `start` だけの値 | 翻訳（警告） | `Warning: The initial conditions are not fully specified.` | 最後まで |
 
-読む順は最初の `Error:` です。`BrokenSyntax` は読み込みの段で構文の誤りを 1 つ言い、そのあとの検査の段で `Class BrokenSyntax not found in scope <top>.` と重ねて言います。後の行は先の誤りの結果です。名前と型の誤りは、検査が式と変数の数を数える前に止まり、数が読めません。名前は [L2-3](index.md)、初期化の失敗は [L2-9](index.md) で詳しく扱います。
+読む順は最初の `Error:` です。`BrokenSyntax` は読み込みの段で構文の誤りを 1 つ言い、そのあとの検査の段で `Class BrokenSyntax not found in scope <top>.` と重ねて言います。名前と型の誤りは、検査が式と変数の数を数える前に止まり、数が読めません。名前は [L2-3](index.md)、初期化の失敗は [L2-9](index.md) で詳しく扱います。
 
 `ReduceFull` のように、検査が「完了した」と言い、式 3 本と変数 4 個の数を出して、翻訳で止まる誤りもあります（検査の `Error:` の行は版で違います。下の表）。仕様はモデルの未知数の数と式の数（`connect` が作る式も含む）が等しいことを求めます [1158]。
 
@@ -31,7 +31,7 @@ omc の診断は `[ファイル:行:列-行:列:writable] Error: 文` の形で�
 
 `Grow3` は、壁の式が `TB` を含むのに、室 B の式 `der(TB) = …` を書き忘れたモデルです（式 2、変数 3）。omc が名指しするのは `TW` です。`Variable TW does not have any remaining equation to be solved in.` ですが、`TW` には自分の式があります。式を未知数に割り当てる方法は 1 通りではなく、割り当てられずに残る未知数は `TA`・`TB`・`TW` のどれでもありえます（Python の最大マッチングで確かめました）。omc はそのうちの 1 つを名指しします。
 
-原因を絞る手順は次のとおりです。
+原因は次の手順で絞ります。
 
 1. 式と変数の数の差を見る（2 と 3 なら 1 本足りない）。
 2. 変数ごとに、現れる式の数を数える。`TA` と `TW` は 2 本、`TB` は 1 本だけです。現れる式がいちばん少なく、`der` を持たない変数を疑います（手がかりです。L2-8 の `SingFew` は当てはまりません）。

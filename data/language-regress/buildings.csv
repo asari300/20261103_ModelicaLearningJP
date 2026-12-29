@@ -1,0 +1,14 @@
+key,value,note
+reference_files,1874,Resources/ReferenceResults/Dymola/*.txt
+reference_with_statistics,1848,そのうち statistics-simulation= の行を持つ
+reference_time_two_values,1848,そのうち time=[…] が 2 つの値（最初と最後の時刻）だけのファイル
+reference_variables,14403,time 以外の変数の行（name=[…]）の合計
+reference_max_points,101,1 つの変数の行の点の数の最大
+dymola_scripts,1837,Resources/Scripts/Dymola の .mos
+dymola_scripts_simulate,1810,そのうち simulate の語を含む
+compare_vars_files,1810,Resources/Scripts/OpenModelica/compareVars の .mos
+conf_models,106,Resources/Scripts/BuildingsPy/conf.yml の model_name
+sample_variables,8,見本の参照ファイル（ChillerDXHeatingEconomizer）の変数の行
+sample_lines,23,見本の参照ファイルの行数
+sample_compare_vars,8,見本の compareVars に並ぶ名前の数
+modelica_test_in_copy,0,OpenModelica の library の下に ModelicaTest がある（1）・無い（0）

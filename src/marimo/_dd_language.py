@@ -5,7 +5,9 @@
 - 照合は `Check`（何の量が、記録いくつ、今いくつ、許容いくつ）。STRICT（CI の openmodelica ジョブ）のとき、合わなければ `require` が全部の失敗を並べて落とす。
 - **版が違っても落ちない形**（手元は 1.28.0-dev.beta.2、CI は 1.27.2）: モデルの experiment に StopTime・Tolerance・Interval を書き、method は run_language_model が必ず渡す
   （版の既定に任せない）。照合は、式と変数の数、定常の解析解（直線）、N 個の ODE の厳密解との差、連続の解析解との最大誤差で行い、手元の数字の末尾の桁には合わせない。
-  許容は、experiment の Tolerance の SAFETY 倍（SAFETY = 1000。手元の測定は Tolerance の 10 倍ほどだった）。診断の文面は版で違うので、STRICT では文面でなく
+  許容は、experiment の Tolerance の SAFETY 倍（SAFETY = 1000）。
+  手元の測定が Tolerance の何倍だったかは持ち分で違う（最大誤差 ÷ Tolerance。S287 が記録から計算した）: arrays の壁（L1-1）0.8〜8 倍、L2-10 の応答 7.9〜28 倍、
+  放射の室 250〜768 倍、L2-12 の 4 通り 37〜214 倍。「10 倍ほど」は arrays の壁と応答に当たり、放射の室と L2-12 には当たらない。診断の文面は版で違うので、STRICT では文面でなく
   「結果が出ない」と式・変数の数だけを見て、文は LANG-DIAG の行として CI のログに残す。
 - 後の書き手の使い方: share と model を決め、`run_language_model('<持ち分>', '<モデル>', mods='N=8')` で動かす。`mods` は派生クラス（`model W = M(N=8);`）。
   `compare_*` は持ち分ごとの関数を `arrays_*` の形でこの下に足す（正しいモデルは記録の数字、壊したモデルは式と変数の数）。

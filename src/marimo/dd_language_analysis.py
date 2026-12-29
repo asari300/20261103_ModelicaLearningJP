@@ -17,9 +17,9 @@ def _(mo):
     mo.md("""
     # linearize で A・B・C・D を取り、極と伝達関数を読む
 
-    ページ: [L1-6 linearize と状態空間の入口](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../../book/deep-dive/language/l2-10-poles-tf.md)・[L2-12 結果の比較の作法](../../book/deep-dive/language/l2-12-compare-results.md)。確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)。
+    ページ: [L1-6 linearize と状態空間の入口](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../../book/deep-dive/language/l2-10-poles-tf.md)・[L2-12 結果の比較の作法](../../book/deep-dive/language/l2-12-compare-results.md)・[L3-6 回帰試験の仕組み](../../book/deep-dive/language/l3-6-regression-tests.md)。確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)。
 
-    - 動かすもの: 許容・補間・比べる量の選択（L2-12。2 つの結果の比べ方）、P 制御のゲイン Kp の選択（極と時定数。閉じた式）、PI 制御の Kp の選択（極と減衰比、ステップ応答）、omc のボタン（モデルを実際に動かして線形化する）。
+    - 動かすもの: 回帰試験の層・許容の種類・CI の run の選択（L3-6。この教材の CI の照合の読み方。omc なし）、許容・補間・比べる量の選択（L2-12。2 つの結果の比べ方）、P 制御のゲイン Kp の選択（極と時定数。閉じた式）、PI 制御の Kp の選択（極と減衰比、ステップ応答）、omc のボタン（モデルを実際に動かして線形化する）。
     - 見るもの: omc の A・B・C・D と手計算の行列の差、状態の並び、極と伝達関数、ステップ応答。
     - 確かめること: 手で書いた行列は omc の線形化と合う。ゲインを上げると P 制御の極は左へ動く。積分を足すと次数が 1 上がる。
     """)
@@ -223,12 +223,92 @@ def _(dd, interp, mo, quantity, tol_exp):
 
 @app.cell(hide_code=True)
 def _(mo):
+    import regress as rg
+
+    layer = mo.ui.dropdown(options={_r[1]: _r[0] for _r in rg.LAYERS}, value=rg.LAYERS[0][1], label="層")
+    mo.vstack([mo.md("## 対話 3: 回帰試験の層を選ぶ（L3-6）\n\nこの教材の CI が結果を照合する層は 3 つ。選ぶと、何を比べ、どこで動き、何が落とすかが出る。数は `data/language-regress/` の記録。omc は使わない。"), layer])
+    return layer, rg
+
+
+@app.cell(hide_code=True)
+def _(layer, mo, rg):
+    _note = next(_r for _r in rg.LAYERS if _r[0] == layer.value)
+    _nb = rg.read_rows("notebooks.csv")
+    _count = {
+        "record": f"記録の照合 {sum(int(_r['record_checks']) for _r in _nb)} 件（失敗 {sum(int(_r['record_failures']) for _r in _nb)} 件）",
+        "strict": f"omc のセルが omc を動かす回数 {sum(int(_r['omc_calls']) for _r in _nb)}（結果を出さない代役で数えた下限）",
+        "observe": f"写した行 {sum(int(_r['rows']) for _r in rg.read_rows('ci_copies.csv'))}（{len(rg.read_rows('ci_copies.csv'))} ファイル）",
+    }[layer.value]
+    mo.md("\n".join([
+        f"- 比べるもの: {_note[1]}",
+        f"- 動く所: {_note[2]}",
+        f"- 落とすもの: {_note[3]}",
+        f"- この教材の数: {_count}",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo, rg):
+    _kinds = sorted({_v[1] for _v in rg.tolerance_table().values()})
+    kind = mo.ui.dropdown(options={_k: _k for _k in _kinds}, value=_kinds[0], label="許容の種類")
+    measured = mo.ui.slider(start=-12, stop=0, step=1, value=-6, label="測った最大差の指数（差 = 10^指数）")
+    tolerance = mo.ui.dropdown(options={"1e-10": 1e-10, "1e-8": 1e-8, "1e-6": 1e-6}, value="1e-10", label="experiment の Tolerance（Tolerance 倍の種類だけ使う）")
+    mo.vstack([mo.md("## 対話 4: 許容の種類を選ぶ（L3-6）\n\n許容は Tolerance の `SAFETY` 倍だけではない。種類を選ぶと、その種類の定数と、測った最大差が通るかが出る。omc は使わない。"), kind, measured, tolerance])
+    return kind, measured, tolerance
+
+
+@app.cell(hide_code=True)
+def _(kind, measured, mo, rg, tolerance):
+    _diff = 10.0 ** measured.value
+    _rows = []
+    for _name, (_value, _kind, _uses) in rg.tolerance_table().items():
+        if _kind != kind.value:
+            continue
+        _allowed = rg.allowed_difference(tolerance.value, "safety", safety=_value) if _kind == "Tolerance 倍" else _value
+        _margin = rg.margin(_allowed, _diff)
+        _rows.append(f"| {_name} | {_allowed:.3g} | {_uses} | {'通る' if rg.passes(_diff, _allowed) else '**落ちる**'} | {_margin:.3g} |")
+    mo.md("\n".join([
+        f"測った最大差 {_diff:.0e} を、{kind.value} の許容と比べる。",
+        "",
+        "| 定数 | 許容 | 使う箇所 | 判定 | 余裕（許容 ÷ 最大差） |",
+        "| --- | --- | --- | --- | --- |",
+        *_rows,
+        "",
+        "余裕が 1 に近いと、次に誤差が少し増えただけで落ちる。余裕が大きすぎる許容は、小さな誤りを通す。通ることは同じ値であることではない。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo, rg):
+    _runs = rg.lang_runs()
+    run = mo.ui.dropdown(options={f"{_r['run']}（{_r['conclusion']}）": _r["run"] for _r in _runs}, value=f"{_runs[0]['run']}（{_runs[0]['conclusion']}）", label="CI の run")
+    mo.vstack([mo.md("## 対話 5: CI の run を選ぶ（L3-6）\n\n言語の資料の 1.27.2 の写しが始まってからの main の run（`data/ci-run-numbers-2026-12/`）。どのジョブが落ちたか、`openmodelica` ジョブの所要、教材が書いた理由が出る。"), run])
+    return (run,)
+
+
+@app.cell(hide_code=True)
+def _(mo, rg, run):
+    _r = rg.ledger_run(run.value)
+    _bad = _r["jobs_not_success"] or "なし"
+    mo.md("\n".join([
+        f"- 結論: {_r['conclusion']}（{_r['jobs']} ジョブ。成功でないもの: {_bad}）",
+        f"- 日時と SHA: {_r['created_at']}、{_r['sha']}",
+        f"- `openmodelica` ジョブの所要: {rg.openmodelica_seconds(run.value)} s",
+        f"- 教材が書いた理由: {rg.RUN_NOTES.get(run.value, 'この資料は、この run の理由を書いていない')}",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md("""
     ## 次に読む
 
     - PID の調整を時間応答で評価する: [28 章](../../book/chapters/28-controls.md)
     - 固有値と刻みの安定: [ソルバー L1-5](../../book/deep-dive/solvers/l1-5-stiffness.md)・[L2-3](../../book/deep-dive/solvers/l2-3-stability-regions.md)
-    - 結果の比べ方: [L2-12](../../book/deep-dive/language/l2-12-compare-results.md)
+    - 結果の比べ方: [L2-12](../../book/deep-dive/language/l2-12-compare-results.md)。回帰試験の仕組み: [L3-6](../../book/deep-dive/language/l3-6-regression-tests.md)
     - 確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)
     """)
     return

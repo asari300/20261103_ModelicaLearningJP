@@ -1,8 +1,8 @@
 # 確かめる問い（Modelica 言語と道具の掘り下げ資料）analysis
 
-[Modelica 言語と道具の掘り下げ資料](../index.md) の線形化・極の持ち分のうち、書いたページ [L1-6 linearize と状態空間の入口](../l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../l2-10-poles-tf.md)・[L2-12 結果の比較の作法](../l2-12-compare-results.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 9 問あります。本文だけで解けるように作りました。
+[Modelica 言語と道具の掘り下げ資料](../index.md) の線形化・極の持ち分のうち、書いたページ [L1-6 linearize と状態空間の入口](../l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../l2-10-poles-tf.md)・[L2-12 結果の比較の作法](../l2-12-compare-results.md)・[L3-6 回帰試験の仕組み](../l3-6-regression-tests.md) を読んだあとに、手を動かして確かめる問いです。1 ページに 3 問、全部で 12 問あります。本文だけで解けるように作りました。
 
-数値の出どころ: 手計算の答えは式の値です。「実行」の問いは `src/Python/language/analysis.py` の関数を `cd src/Python/language && python3 -c 'import analysis; print(...)'` の形で呼びます。新しい依存は要らず、数秒で終わります。omc は使いません。「誤り」の問いは、手元の omc の記録（`data/language-analysis/` の `counts.csv`・`rad.csv`・`sweep.csv`、1.28.0-dev.beta.2）を読みます。解答の数字は、試験 `tests/test_language_analysis.py` が再計算して照合します。
+数値の出どころ: 手計算の答えは式の値です。「実行」の問いは `src/Python/language/analysis.py`（L3-6 は `regress.py`）の関数を `cd src/Python/language && python3 -c 'import analysis; print(...)'` の形で呼びます。新しい依存は要らず、数秒で終わります。omc は使いません。「誤り」の問いは、手元の omc の記録（`data/language-analysis/` の `counts.csv`・`rad.csv`・`sweep.csv`、1.28.0-dev.beta.2）を読みます。解答の数字は、試験 `tests/test_language_analysis.py` が再計算して照合します。
 
 問いの種類は手計算・実行・誤りです。解答は末尾にまとめました。先に自分で答えてから見てください。
 
@@ -66,6 +66,26 @@ P 制御の室（28 章の室、`LinLoopP`）の極は `analysis.eigenvalues(ana
 
 ヒント: `jump_time_errors` は、同じ時刻の行の組から切替の時刻を取ります。
 
+## L3-6 回帰試験の仕組み
+
+### 問 L3-6-1（手計算）
+
+`linearize` の照合は、数値の線形化の要素ごとの相対差の許容が 1e-4 で、手元と 1.27.2 の最大は 9.25e-6 だった。放射の室の `T` の許容は 1e-5 K で、測った最大は 7.7e-8 K だった。(a) それぞれの余裕（許容 ÷ 最大）はいくつか。(b) 次に誤差が増えたとき、先に落ちやすいのはどちらか。
+
+ヒント: 余裕は `許容 / 最大` です。
+
+### 問 L3-6-2（実行）
+
+experiment の Tolerance が 1e-8 の実行で、最大差が 4e-6 だった。`regress.allowed_difference(1e-8)`（`SAFETY` 倍）で許容を求め、`regress.passes(4e-6, 許容)` と `regress.margin(許容, 4e-6)` を求めよ。Tolerance が 1e-10 の実行で同じ最大差なら、どうなるか。
+
+ヒント: `cd src/Python/language && python3 -c 'import regress; print(regress.allowed_difference(1e-8))'` の形で呼びます。
+
+### 問 L3-6-3（誤り）
+
+「CI の run が success なら、1.27.2 でも手元の記録の値が合った」という記述を直せ。run 52487171643 は 15 ジョブとも success だったが、`FnHoldExt` の行は `max |Q - exact|: 112.259`、`exact Q max: 62.6877` だった（`data/language-ci-1272/values_run52487171643.csv`）。最大の差は、厳密解の最大の何倍か。
+
+ヒント: 必須の照合と、落とさない観察の行を分けます。
+
 ## 解答
 
 ### 答 L1-6-1
@@ -103,3 +123,15 @@ Kp = 0.5 の極は -1.0e-3 と -6.0e-4。Kp = 2.0 の極は -6.0e-3 と -1.0e-4 
 ### 答 L2-12-3
 
 最大差は 1、切替の時刻のずれは 0.2 s である。値の最大差は、切替が 0.2 s ずれても、どれだけ小さくずれても 1 になる（切替をまたぐ行で 0 と 1 が食い違う）。値の最大差が小さいことと切替が合うことは別なので、「切り替わる量は値の最大差でなく、`jump_time_errors` で切替の時刻のずれを測り、それに許容を決める」と直す。
+
+### 答 L3-6-1
+
+(a) 数値の線形化は 1e-4 / 9.25e-6 = 10.8 倍、放射の室は 1e-5 / 7.7e-8 = 130 倍（129.9）。(b) 余裕の狭い、`linearize` の相対差の方が先に落ちやすい。一方、余裕が大きすぎる許容は小さな誤りを通す。許容は 1 つの率で決めず、量ごとに測った最大から決める。
+
+### 答 L3-6-2
+
+許容は 1000 × 1e-8 = 1e-5。4e-6 は 1e-5 以下なので通り、余裕は 1e-5 / 4e-6 = 2.5 倍。Tolerance が 1e-10 なら許容は 1e-7 で、4e-6 は 40 倍の超過になり、落ちる。同じ最大差でも、許容が Tolerance で決まる照合では、Tolerance しだいで通るかが変わる。
+
+### 答 L3-6-3
+
+最大の差は 112.259 / 62.6877 = 1.79 倍で、厳密解の最大より大きい。それでも run は success だった。この行は観察で、落とさないからである。直した記述は「success は、必須の照合が通ったことを言う。観察の行（`LANG-DIAG`）の値は、ログを読んで確かめる。1.27.2 は、手元が止める所で止まらずに誤った値を出すことがある」。
