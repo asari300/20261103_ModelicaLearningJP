@@ -516,6 +516,12 @@
 - **`Evaluate = true` と `-override`**：翻訳のあとにパラメータの値を変えられないという宣言。手元の omc は、`-override` を警告つきで無視し、元の値のまま動かした（language L1-4）。
 - **`displayUnit`**：既定の表示単位。式で使われる単位は `unit` だけで、`displayUnit` を替えても式も結果の csv の値も変わらない。`displayUnit = "degC"` でも、値の 22 は 22 K と読まれる（language L2-5）。
 
+## Modelica 言語と道具の掘り下げ資料で足した用語（S270）
+
+- **初期条件の数**：`fixed = true` を付けた連続の変数の数と、`initial equation` の式の数の和。状態の数との差が負なら足りず（omc は `not fully specified`）、正なら多すぎる（`over specified`）。多くても矛盾しなければ走り、矛盾すると `inconsistent` で結果が出ない（language L2-9）。
+- **冗長な初期条件**：ほかの初期条件がすでに決めている値を、もう一度与える条件。矛盾しなければ結果は出るが、`over specified` の警告は残る。`-d=initialization` は、除かれた式を `redundant` として挙げる（language L2-9・L3-2）。
+- **デバッグの旗（`-d=`）**：コンパイルの診断を増やす omc の旗。`setCommandLineOptions("-d=initialization")` で、初期化の追加情報（固定として扱った `start` の変数名など）が出る。結果の値は変わらない。実行のログを増やす `-lv=`（`LOG_INIT`・`LOG_NLS`）とは出る場所が違う（language L3-2）。
+
 ## Modelica 言語と道具の掘り下げ資料で足した用語（S272）
 
 - **`StateGraph`（MSL）**：ステップ（`InitialStep`・`Step`）と遷移（`Transition`）のブロックを `connect` でつなぎ、状態を `step.active` で読む MSL の部品。ステップの入れ替えは `pre` で 1 回の事象の反復ぶん遅れるだけで、時計は使わない。`inner StateGraphRoot` が 1 つ要り、無いと omc は自動で作って警告する。初期ステップを書かないと、どのステップも活性にならず、診断も出ないまま動く（language L3-1）。

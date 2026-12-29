@@ -4509,6 +4509,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得して `-lv` の水準の一覧（`LOG_INIT`・`LOG_NLS`・`LOG_STATS`、常に有効な `LOG_STDOUT`・`LOG_ASSERT`）と `-w` の説明を読んだ（掘り下げ language L3-2・L2-9。S270）。ほかの旗は読んでいない【未確認】。",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "-s の説明: 「dassl (default) - BDF method - implicit (dense solver), variable step size control, adaptive order 1-5, event location」。S119 の照合（V01・V02）と同じページを 2026-12-16 に再取得して読んだ。",
@@ -4638,6 +4645,13 @@
           "chapters": [
             "deep-dive"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得して 8.6 の初期化（`fixed = true` の `start` が `v = start` の式になる、`fixed = false` の `start` は初期推定、固定されていない `start` を診断つきで固定にしてよい）と 8.6.1 の式の数を読んだ（掘り下げ language L2-9。S270）。",
+          "chapters": [
+            "deep-dive"
+          ]
         }
       ],
       "evidence": "8.4 の完全マッチング（perfect matching rule）、8.5 のイベント、8.6 の初期化（index 低減のための微分で式と未知数が増える、式と未知数の数が一致する）。",
@@ -4761,6 +4775,13 @@
         {
           "date": "2026-12-16",
           "how": "本文を取得（`curl -sL` で配布元の HTML・ファイルを保存して読んだ。要約を経由していない）。 143,255 バイト。",
+          "chapters": [
+            "deep-dive"
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得して `-d` の説明と、デバッグの旗 `initialization`（既定は無効、「初期化の追加情報」）を読んだ（掘り下げ language L3-2。S270）。ほかの `-d=` の旗は読んでいない【未確認】。",
           "chapters": [
             "deep-dive"
           ]
@@ -16230,6 +16251,26 @@
       "same_document_as": [
         1157
       ],
+      "read_level": "partial",
+      "checked_on": "2026-12-29"
+    },
+    {
+      "id": 1227,
+      "title": "OpenModelica 利用者の手引き 1.27: Scripting API（掘り下げ language L3-2）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-29",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。要約を経由していない）。`getErrorString` と `setCommandLineOptions` の項を読んだ。ほかの関数は読んでいない【未確認】。（S270）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`getErrorString`「Returns current error messages.」、`setCommandLineOptions` の呼び出しの形（旗の文字列を渡す）。呼び出しごとに診断が消えるかどうかは書いていない。",
       "read_level": "partial",
       "checked_on": "2026-12-29"
     },

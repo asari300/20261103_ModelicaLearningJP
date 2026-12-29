@@ -7,13 +7,13 @@
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
 | `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 129 | 4 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 130 | 4 |
 | `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 207 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 772 | 27 |
+| 合計 | | 773 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 740 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 741 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -280,7 +280,7 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 `book/deep-dive/solvers/` のページが引く。章ではないので、件数の表の「主軸の章が引く」には数えない。調査（`doc/research/solvers-2026-12-16*.md`）で原文と照合したものは `本文`、要約や書誌だけのものは `要旨`。
 
 [309] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/ivp.py — SciPy `solve_ivp` の実装（`method` の説明。掘り下げ L1-3・L1-5） 〔本文、2026-12-17；S136 で再取得〕
-[310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3。language L1-3 は `-lv=LOG_STATS`・`-mei`・`-noEventEmit` の説明） 〔本文、2026-12-29〕
+[310] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27: Simulation Flags（`-s` の説明。掘り下げ L1-3。language L1-3 は `-lv=LOG_STATS`・`-mei`・`-noEventEmit` の説明、L3-2・L2-9 は `-lv` の水準の一覧と `-w`） 〔本文、2026-12-29〕
 [311] https://www.netlib.org/ode/ddassl.f — netlib `ddassl.f`（DDASSL の冒頭の説明。掘り下げ L1-3） 〔本文、2026-12-17；S136 で再取得〕
 [312] https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods — Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L1-4） 〔要旨、2026-12-16〕
 [313] https://doi.org/10.1007/978-3-540-78862-1 — Hairer・Nørsett・Wanner『Solving Ordinary Differential Equations I: Nonstiff Problems』（書誌のみ。掘り下げ L1-4） 〔要旨、2026-12-16〕
@@ -291,13 +291,13 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 `book/deep-dive/solvers/` の L1-1・L1-2・L2-1〜L2-3 が引く。[327]・[329] は空き。[328] は [312] と同じ URL で、S125 で本文を取得し直したもの（[312] は S123 の要約経由のまま）。
 
 [315] https://specification.modelica.org/maint/3.6/modelica-dae-representation.html — Modelica 仕様 3.6: Appendix B Modelica DAE Representation（掘り下げ L1-2） 〔本文、2026-12-16；S125 で取得〕
-[316] https://specification.modelica.org/maint/3.6/equations.html — Modelica 仕様 3.6: Chapter 8 Equations（掘り下げ L1-2。8.4 のマッチング、8.5 のイベント、8.6 の初期化） 〔本文、2026-12-16；S125 で取得〕
+[316] https://specification.modelica.org/maint/3.6/equations.html — Modelica 仕様 3.6: Chapter 8 Equations（掘り下げ L1-2。8.4 のマッチング、8.5 のイベント、8.6 の初期化。language L2-9 は 8.6 と 8.6.1 の初期条件の数） 〔本文、2026-12-16；S125 で取得〕
 [317] https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method — Dormand–Prince method（Wikipedia。二次情報。掘り下げ L2-2） 〔本文、2026-12-16；S125 で取得〕
 [318] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/rk.py — SciPy `rk.py`（RK45 の係数と刻み制御の規則。掘り下げ L2-2） 〔本文、2026-12-16；S125 で取得〕
 [319] https://raw.githubusercontent.com/scipy/scipy/main/scipy/integrate/_ivp/common.py — SciPy `common.py`（RMS ノルム、最初の刻み。掘り下げ L2-2） 〔本文、2026-12-16；S125 で取得〕
 [320] https://en.wikipedia.org/wiki/Stiff_equation — Stiff equation（Wikipedia。二次情報。掘り下げ L1-1・L2-3） 〔本文、2026-12-16；S125 で取得〕
 [321] https://en.wikipedia.org/wiki/List_of_Runge%E2%80%93Kutta_methods — List of Runge–Kutta methods（Wikipedia。二次情報。掘り下げ L2-1） 〔本文、2026-12-16；S125 で取得〕
-[322] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html — OpenModelica 利用者の手引き 1.27: Compiler Flags（掘り下げ L1-2。版なしの URL） 〔本文、2026-12-16；S125 で取得〕
+[322] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/omchelptext.html — OpenModelica 利用者の手引き 1.27: Compiler Flags（掘り下げ L1-2。版なしの URL。language L3-2 は `-d` と `initialization` の旗） 〔本文、2026-12-16；S125 で取得〕
 [323] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/solving.html — OpenModelica 利用者の手引き 1.27: Solving Modelica Models（掘り下げ L1-1・L1-2。版なしの URL） 〔本文、2026-12-17；S125 で取得、S136 で再取得〕
 [324] https://doi.org/10.1016/0771-050X%2880%2990013-3 — Dormand・Prince「A family of embedded Runge-Kutta formulae」（書誌のみ。掘り下げ L2-2） 〔要旨、2026-12-16〕
 [325] https://doi.org/10.1137/0909014 — Pantelides「The Consistent Initialization of Differential-Algebraic Systems」（書誌のみ。掘り下げ L1-2） 〔要旨、2026-12-16〕
@@ -1049,5 +1049,6 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1216] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — OpenModelica 利用者の手引き 1.27 の Simulation Flags（`-override`・`-ignoreHideResult`・`-s`・`-lv`。掘り下げ language L1-4。その旗だけ読んだ） 〔一部、2026-12-29〕
 [1237] https://specification.modelica.org/maint/3.6/operators-and-expressions.html — Modelica Language Specification 3.6 の第 3 章 Operators and Expressions（3.6.7 の組み込み変数 time、3.7.2・3.8.4 の事象と離散時間の式、演算子 3.21 の noEvent。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
 [1238] https://specification.modelica.org/maint/3.6/statements-and-algorithm-sections.html — Modelica Language Specification 3.6 の第 11 章 Statements and Algorithm Sections（11.1 の algorithm 節、11.2.1 の単純な代入文。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
+[1227] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/scripting_api.html — OpenModelica 利用者の手引き 1.27 の Scripting API（`getErrorString`・`setCommandLineOptions`。掘り下げ language L3-2。その 2 つの項だけ読んだ） 〔一部、2026-12-29〕
 [1242] https://specification.modelica.org/maint/3.6/state-machines.html — Modelica Language Specification 3.6 の第 17 章 State Machines（冒頭、17.1 の transition・initialState・activeState、17.3 の意味。掘り下げ language L3-1。17.3.2 は読んでいない） 〔一部、2026-12-29〕
 [1243] https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/StateGraph.mo — Modelica Standard Library 4.1.0 の StateGraph.mo（FirstExample・PartialStep・PartialTransition・Transition。掘り下げ language L3-1。その部分だけ読んだ） 〔一部、2026-12-29〕

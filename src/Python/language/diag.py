@@ -179,3 +179,102 @@ def suspect(model):
     tied = [u for u, n in counts.items() if n == low]
     no_der = [u for u in tied if f'der({u})' not in text.split('\nequation\n', 1)[1]]
     return no_der[0] if len(no_der) == 1 else (tied[0] if len(tied) == 1 else None)
+
+
+# --- initialization (S270, language L2-9): what the initial conditions of the small models must be -----------------------------------------------------------------------------
+
+# InitFew: a room and a wall (two states).  dx/dt = A x + b with x = (TA, TW)
+CA, CW, GAW, GWO, Q_IN = 2e5, 1e6, 100.0, 30.0, 500.0
+
+
+def two_state_exact(t, ta0, tw0):
+    """(TA, TW) of InitFew at time t from (ta0, tw0): the steady state plus two real exponentials (the eigen-decomposition of the 2 x 2 matrix; no solver)."""
+    a, b = GAW / CA, GAW / CW
+    m = [[-a, a], [b, -(b + GWO / CW)]]
+    f = [Q_IN / CA, GWO * T_OUT / CW]
+    det = m[0][0] * m[1][1] - m[0][1] * m[1][0]
+    xs = [-(m[1][1] * f[0] - m[0][1] * f[1]) / det, -(-m[1][0] * f[0] + m[0][0] * f[1]) / det]
+    tr = m[0][0] + m[1][1]
+    disc = math.sqrt(tr * tr / 4 - det)
+    out = list(xs)
+    d0 = [ta0 - xs[0], tw0 - xs[1]]
+    lams = (tr / 2 + disc, tr / 2 - disc)
+    # eigenvectors (m[0][1], lam - m[0][0]); coefficients from d0
+    vs = [(m[0][1], lam - m[0][0]) for lam in lams]
+    det_v = vs[0][0] * vs[1][1] - vs[1][0] * vs[0][1]
+    c = [(d0[0] * vs[1][1] - vs[1][0] * d0[1]) / det_v, (vs[0][0] * d0[1] - d0[0] * vs[0][1]) / det_v]
+    for k in range(2):
+        e = math.exp(lams[k] * t)
+        out[0] += c[k] * vs[k][0] * e
+        out[1] += c[k] * vs[k][1] * e
+    return out[0], out[1]
+
+
+def two_state_derivatives(ta, tw):
+    """(der TA, der TW) of InitFew at the temperatures (ta, tw): the balances of the two states."""
+    return (Q_IN + GAW * (tw - ta)) / CA, (GAW * (ta - tw) + GWO * (T_OUT - tw)) / CW
+
+
+# InitNonlin: C dT/dt = Q - Gr (T^4 - Tout^4) - Gc (T - Tout); the initial equation der(T) = 0 is f(T) = 0
+NL_GR, NL_GC, NL_TOUT, NL_Q = 1e-7, 0.5, 290.0, 100.0
+
+
+def nonlin_residual(t, q=NL_Q):
+    return q - NL_GR * (t ** 4 - NL_TOUT ** 4) - NL_GC * (t - NL_TOUT)
+
+
+def nonlin_roots(q=NL_Q):
+    """Real roots of f(T) = 0 (a quartic with a falling right side and a falling left side: at most two), by bisection on both sides of the maximum of f.  [] if the maximum is below 0."""
+    t_max = -(NL_GC / (4 * NL_GR)) ** (1 / 3)         # f' = 0 (f' = -4 Gr T^3 - Gc)
+    if nonlin_residual(t_max, q) < 0:
+        return []
+    roots = []
+    for lo, hi in ((-1e4, t_max), (t_max, 1e4)):         # f > 0 inside, f < 0 at both far ends
+        a, b = lo, hi
+        for _ in range(200):
+            mid = (a + b) / 2
+            if (nonlin_residual(mid, q) > 0) == (nonlin_residual(a, q) > 0):
+                a = mid
+            else:
+                b = mid
+        roots.append((a + b) / 2)
+    return roots
+
+
+def nonlin_max_residual(q=NL_Q):
+    """max f(T) over all T: if it is below 0 the initial equation has no real solution (the value is attained at T = -(Gc / 4Gr)^(1/3))."""
+    return nonlin_residual(-(NL_GC / (4 * NL_GR)) ** (1 / 3), q)
+
+
+# InitAlg: a proportional heater Qh = Kp (Tset - T) on the room of Grow1
+AL_KP, AL_TSET = 100.0, 20.0
+
+
+def alg_exact(t):
+    """(T, Qh) of InitAlg from T(0) = 0: the time constant is C / (G + Kp)."""
+    t_inf = (AL_KP * AL_TSET + G * T_OUT) / (G + AL_KP)
+    temp = t_inf * (1 - math.exp(-(G + AL_KP) * t / C))
+    return temp, AL_KP * (AL_TSET - temp)
+
+
+def init_balance(text):
+    """What the initial conditions of a model file add up to, by the rule of the page: the states (variables whose der(...) is in the equations) need one initial condition each;
+    a given condition is a `fixed = true` on any Real, or an equation of the `initial equation` section.  Returns {'states', 'given', 'difference'} (given - states:
+    negative = not fully specified, positive = over specified)."""
+    text = text.split('annotation', 1)[0]
+    head, _, tail = text.partition('\nequation\n')
+    eq_part, _, init_part = tail.partition('initial equation\n')
+    states = {n for n in re.findall(r'der\((\w+)\)', eq_part + init_part) if re.search(rf'\bReal\s+{n}\b', head)}
+    fixed = len(re.findall(r'\bReal\s+\w+\([^)]*fixed\s*=\s*true', head))
+    initial = len([p for p in re.sub(r'//[^\n]*', '', init_part).split(';') if p.strip()])
+    given = fixed + initial
+    return {'states': len(states), 'given': given, 'difference': given - len(states)}
+
+
+def init_balance_of(model, replace=()):
+    """init_balance of a model file in this folder; `replace` is a list of (old, new) text edits that stand for the modification (mods) of the run."""
+    text = (MODELS / f'{model}.mo').read_text(encoding='utf-8')
+    for old, new in replace:
+        assert old in text, (model, old)
+        text = text.replace(old, new)
+    return init_balance(text)
