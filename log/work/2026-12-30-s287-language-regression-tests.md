@@ -25,16 +25,24 @@
 
 - B-1（コミット 20fda7d4）: L1-5 の文を「`Error:` が出ると、初期条件の `Error:`（手元の版）を除き結果は出ません」に直した。反例は `data/language-diag-init-audit-2026-12/omc_probes.json` の `count/few_twice_on_TA`（`Error:` が出て結果も出る。omc は手元の 1.28.0-dev.beta.2）。1.27.2 では未確認。字数が 3998 になるので `tests/test_language_diag_init.py` の上限を 3995 から 4000 に上げた。
 - B-2（同じコミット）: `_dd_language.py` のヘッダのコメントだけ。「10 倍ほど」が当たるのは L2-10 の応答（7.9〜28 倍）と配列の壁（0.8〜8 倍）で、放射の室（250〜768 倍）と L2-12 の 4 通り（37〜214 倍）には当たらないと書いた。
-- A: `l3-6-regression-tests.md`、`regress.py`・`refresh_regress.py`、`data/language-regress/`（9 ファイル）、`tests/test_language_regress.py`（41 件）、ノート `dd_language_analysis.py` の節 3 つ（層・許容の種類・run の選択。omc なし）、演習 3 問（`exercises/analysis.md`。12 問に）、`tests/test_language_analysis.py` の再計算 3 件。
+- A: `l3-6-regression-tests.md`、`regress.py`・`refresh_regress.py`、`data/language-regress/`（8 ファイル）、`tests/test_language_regress.py`（41 件）、ノート `dd_language_analysis.py` の節 3 つ（層・許容の種類・run の選択。omc なし）、演習 3 問（`exercises/analysis.md`。12 問に）、`tests/test_language_analysis.py` の再計算 3 件。
 - 共有の部分: `ci_runs.csv` に 1 行（run 52509959547 は cancelled）と `ci_jobs.csv` に 15 行（52555870175 は main の S285 の行を使った）、`references.md` と `sources-book.json` に [1320]〜[1324]（[1284] に check を 1 件）、件数の表（一部 147 → 152、合計 790 → 795、本文の 758 → 763（main の S285・S286 を取り込んだあとの値））、`coverage.csv` の L25 を 有 に、言語の入口の L3-6 を あり に、`README.md`・`FILES.md`・`HANDOFF.md`・`book/index.md`・`book/deep-dive/README.md` の「書いたページ」を 25 → 26、`tests/validation_groups.json` と `tests/test_marimo_dd_language.py` の `PAGE_OF`。
 - 取得は 6 回（`data/language-regress/provenance.json`）。使えたのは 4 回。404 が 1 回（`modelica/ReferenceResults` は無く、`MAP-LIB_ReferenceResults` だった）、使わなかったのが 1 回（`CONTRIBUTING.md`）。
 
 ## 検証
 
-- 実行した: `tests.test_language_regress` 41 件、`tests.test_language_analysis` 103 件、`tests.test_curriculum_gaps`・`test_entry_docs_counts`・`test_ci_run_numbers`・`test_language_diag_init`・`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_deep_dive_shape`（まとめて実行し、OK）。ノートの `marimo check`（指摘なし）と、omc なしのスクリプト実行（終了コード 0）。
-- 数えた値: ノート 8 本、omc の呼び出し 261、記録の層の照合 866 件（失敗 0）、照合の呼び出し `compare(` 155・`at_most(` 108・`Check(` 70、固定の許容 17 個、観察の行の写し 14 ファイル 1870 行、言語の run 17 本（success 12・failure 4・cancelled 1）。main の S285・S286 を取り込んだあとに作り直した値。ページの字数 3421（上限 3900）。
-- 未実行: omc（このセッションは動かしていない）。CI の 1.27.2 での実行。
-- 漏洩検査・core 全体・サイト・manifest は下に追記する。
+main は 81ecd043（S285・S286 が入ったあと）を取り込み、記録を作り直した（`refresh_regress.py`）。以下はその取り込み後の木で実行した値。
+
+- core 全体（`scripts/validate_all.py`）: 3906 件 PASS、FAIL 0、SKIP 0（約 1458 秒）。取り込み前の木で 2 回起動し、main が進んだので、自分で起動した処理を task の ID で止めた。
+- `tests.test_language_regress` 41 件、`tests.test_language_analysis`（演習 12 問を含む）・`test_curriculum_gaps`・`test_entry_docs_counts`・`test_ci_run_numbers`・`test_marimo_dd_language`・`test_marimo_prose_numbers`・`test_deep_dive_shape` を合わせて 262 件。取り込みの直後は、固定の許容の定数 2 つ（`BL_TOL_COMPLEX`・`BL_TOL_P`）が `TOL_KINDS` に無く 3 件落ち、表に足して作り直して通した。
+- `check_docs.py`: 文書 1174 件 / 相対リンク 2465 件 / 切れ 0 件。`validate_repository.py`: 0 件。
+- サイト: `npm ci` と `npm run build`（255 ページ）、`tests.test_site_build` 18 件 OK。
+- `build_figures.py --check`: 67 モジュール、710 ファイル、差 0、誤り 0（取り込み後）。
+- ノート: `marimo check`（指摘なし）、omc なしのスクリプト実行（終了コード 0）、ブラウザ（`marimo_browser_check.py --skip-label omc`）で部品 11、変化を確かめた 10、押さなかった 1（omc のボタン）、不具合 0。三つとも取り込み後に再実行した（結果は同じ）。
+- ページの字数: L3-6 は 3421（上限 3900）、L1-5 は 3998（上限 4000）。
+- 数えた値（取り込み後）: ノート 8 本、omc の呼び出し 261、記録の層の照合 866 件（失敗 0）、`compare(` 155・`at_most(` 108・`Check(` 70、固定の許容 17 個（絶対 11・時刻 4・相対 2）、観察の行の写し 14 ファイル 1870 行、言語の run 17 本（success 12・failure 4・cancelled 1）。
+- 未実行: omc（このセッションは動かしていない）、CI の 1.27.2 での実行、`mise run lang:test` などの任意群。
+- 漏洩検査: ステージした差分に、絶対パス・メール・トークンの語は、試験の文字列（`/home/` の検出）のほかに無い。`git log main..HEAD --format=%ae` は noreply だけ。
 
 ## 残したこと
 
