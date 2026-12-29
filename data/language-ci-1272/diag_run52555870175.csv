@@ -1,0 +1,11 @@
+model,line,text
+TableRoom(linear),1,"rows judged by the node rule: Tout 0 rows near 0 jumping nodes, Q 0 rows near 0 jumping nodes"
+TableRoom(constant),1,"rows judged by the node rule: Tout 11 rows near 4 jumping nodes, Q 8 rows near 3 jumping nodes"
+TableRoom(constant),2,"node 0 (1/6): exact 1, rows within 0.001 s 1: +0.000e+00 s: Tout=10 Q=0; before none; after t=100 Tout=10 Q=0"
+TableRoom(constant),3,"node 3600 (2/6): exact 1, rows within 0.001 s 3: +0.000e+00 s: Tout=10 Q=0; +1.091e-10 s: Tout=10 Q=0; +1.091e-10 s: Tout=4 Q=600; before t=3500 Tout=10 Q=0; after t=3700 Tout=4 Q=600"
+TableRoom(constant),4,"node 7200 (3/6): exact 1, rows within 0.001 s 3: +0.000e+00 s: Tout=4 Q=600; +8.185e-11 s: Tout=4 Q=600; +8.185e-11 s: Tout=8 Q=600; before t=7100 Tout=4 Q=600; after t=7300 Tout=8 Q=600"
+TableRoom(constant),5,"node 10800 (4/6): exact 1, rows within 0.001 s 3: +0.000e+00 s: Tout=8 Q=600; +1.801e-10 s: Tout=8 Q=600; +1.801e-10 s: Tout=8 Q=0; before t=10700 Tout=8 Q=600; after t=10900 Tout=8 Q=0"
+TableRoom(constant),6,"node 14400 (5/6): exact 1, rows within 0.001 s 3: +0.000e+00 s: Tout=8 Q=0; +1.892e-10 s: Tout=8 Q=0; +1.892e-10 s: Tout=0 Q=0; before t=14300 Tout=8 Q=0; after t=14500 Tout=0 Q=0"
+TableRoom(constant),7,"node 18000 (6/6): exact 2, rows within 0.001 s 2: +0.000e+00 s: Tout=0 Q=0; +0.000e+00 s: Tout=6 Q=300; before t=17900 Tout=0 Q=0; after none"
+TableRoom(file_txt),1,"rows judged by the node rule: Tout 0 rows near 0 jumping nodes, Q 0 rows near 0 jumping nodes"
+TableRoom(last2),1,"rows judged by the node rule: Tout 0 rows near 0 jumping nodes, Q 0 rows near 0 jumping nodes"

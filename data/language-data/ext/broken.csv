@@ -1,0 +1,4 @@
+model,equations,variables,check_completed,has_result,stage,first_error_line,compiler
+BrokenExtType,4,4,True,False,c-compile,run_functions.c:27:31: error: passing 'double' to parameter of incompatible type 'const double *'; take the address with &,clang
+BrokenExtName,4,4,True,False,link,run_functions.c:(.text+0x71): undefined reference to `ext_missing',clang
+BrokenExtC,4,4,True,False,c-compile,./run_includes.h:9:22: error: expected ')',clang

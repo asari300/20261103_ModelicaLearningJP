@@ -25,15 +25,15 @@ equation
 
 `smoothness` の選択肢と既定は、MSL の列挙型に書かれています [1269]。既定は線形（`LinearSegments`）で、`T` の最大誤差は 4.4e-9 でした。一定（`ConstantSegments`、行の値が次の行まで続く）は 6.0e-9 で、`Q` は階段になります。**スケジュールは一定で書く**のが素直です。線形のままでは、入切が 1 時間かけた傾きになります。滑らか（`ContinuousDerivative`、Akima の補間）は節点で表の値を通り（差 0）、線形との差は同じ時刻の行で `Tout` が最大 2.0 度、`T` が 1.2 度でした。滑らかな補間には厳密解を書いていません。
 
-節点が事象を作るかは、補間で違います。手元の omc では、線形と一定は内側の節点 4 つで時間事象が 4 回、滑らかは 0 回です [1268]。**CI の 1.27.2 は、同じ線形・一定・ファイルの読み方を、状態事象 4 回・時間事象 0 回と数えました**（既定の外挿で 28800 s まで動かすと 5 回、周期は 7 回。手元は時間事象で同じ回数）。節点で事象が起きる回数は同じで、数える種類が版で違います。事象を止める `timeEvents = NoTimeEvents` では 0 回になり、誤差は 1.3e-8（3 倍）、誤差の検定の失敗は 11 から 57 に増えました。許容 1e-10 の 1 回の実行です。
+節点が事象を作るかは、補間で違います。手元の omc では、線形と一定は内側の節点 4 つで時間事象が 4 回、滑らかは 0 回です [1268]。**CI の 1.27.2 は、同じ線形・一定・ファイルの読み方を、状態事象 4 回・時間事象 0 回と数えました**（既定の外挿で 28800 s まで動かすと 5 回、周期は 7 回。手元は時間事象で同じ回数）。節点で事象が起きる回数は同じで、数える種類が版で違います。事象を止める `timeEvents = NoTimeEvents` では 0 回になり、誤差は 1.3e-8（3 倍）、誤差の検定の失敗は 11 から 57 に増えました（許容 1e-10）。
 
 ## 1.27.2 の最初の run で落ちた照合
 
-一定の補間の `Tout`・`Q` の表との最大差が、CI の 1.27.2 の最初の run（52545461330）で 8 と 600 になり、許容 1e-9 の照合が落ちました。`T` の厳密解との差は合い、線形・ファイル・外挿の `Tout`・`Q` も合いました。8 と 600 は、表の節点での跳びの大きさです。csv の行はログに出ないので、原因は確かめていません。節点の近くの行が反対側の値を持ったという読みは【未確認】です。照合は、跳びのある節点から 1e-3 s 以内の行を、表の左の値と右の値のどちらとも合えば通す形に直しました。手元の記録では、一定の補間で対象は `Tout` の節点 4 つの 8 行と `Q` の節点 3 つの 6 行（186 行のうち）で、どれも節点の時刻そのものの行でした。区間の中の行は、今までどおり 1e-9 で比べます。
+一定の補間の `Tout`・`Q` の表との最大差が、CI の 1.27.2 の最初の run（52545461330）で 8 と 600（表の節点での跳びの大きさ）になり、許容 1e-9 の照合が落ちました。次の run（52555870175）のログで読めました。**1.27.2 は、事象の行を節点の時刻そのものでなく、約 1e-10 s 後（+8.2e-11〜+1.9e-10 s）に 2 行、左の値・右の値の順で書きます**。節点の時刻そのものの行は 1 行で、左の値です。手元は節点の時刻そのものに 2 行（ずれ 0）です。節点より後の時刻に左の値の行があるので、その行を表の右の値と比べると、跳びの大きさだけ外れます（代役で再現）。なぜ 1.27.2 が節点を状態事象として探すのかは【未確認】です。照合は、跳びのある節点から 1e-3 s 以内の行を、表の左の値と右の値のどちらとも合えば通す形に直しました。この規則が見た行は、1.27.2 で `Tout` 11 行・`Q` 8 行、手元で 8 行・6 行（186 行のうち）でした。区間の中の行は、今までどおり 1e-9 で比べます。
 
 ## 外挿: 表の外
 
-8 時間まで動かすと、5 時間（18000 s）の先が外挿です。既定の `LastTwoPoints` は最後の 2 行の直線で、8 時間で `Tout` は 24 度、`Q` は 1200 W でした。`HoldLastPoint` は最後の行を保ち（6 度・300 W）、`Periodic` は表を繰り返します（8 度・0 W）。誤差は 1.1e-8、5.5e-9、4.4e-9 です。`NoExtrapolation` は表の外を誤りにします。**検査（式 8・変数 8）も実行の開始も通り**、`Extrapolation error: Time must be less or equal than the shifted maximum abscissa value defined in the table.` で 18000 s に止まります（結果の最後の時刻が 28800 s でない）。
+8 時間まで動かすと、5 時間（18000 s）の先が外挿です。既定の `LastTwoPoints` は最後の 2 行の直線で、8 時間で `Tout` は 24 度、`Q` は 1200 W でした。`HoldLastPoint` は最後の行を保ち（6 度・300 W）、`Periodic` は表を繰り返します（8 度・0 W）。誤差は 1.1e-8、5.5e-9、4.4e-9 です。`NoExtrapolation` は表の外を誤りにします。**検査（式 8・変数 8）も実行の開始も通り**、`Extrapolation error: Time must be less or equal than the shifted maximum abscissa value defined in the table.` で 18000 s に止まります。
 
 `startTime` は表の最初の行を置く時刻でもあり（`shiftTime` の既定）、それより前の出力は `offset`（0）です。7200 s にすると、外気 0 度の 7200 s のあと表が始まります（誤差 5.6e-9）。
 
@@ -47,7 +47,7 @@ equation
 
 ## 壊した形
 
-次の 4 つは `checkModel` が通り（式 8・変数 8）、実行の初期化で `The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.` と言って止まりました。原因の行はその前の文です。
+次の 4 つは `checkModel` が通り（式 8・変数 8）、実行の初期化で `The constructor of external object Modelica.Blocks.Types.ExternalCombiTimeTable failed.` と言って止まりました。原因はその前の文です。
 
 | 壊した形 | 原因の文（抜粋） |
 | --- | --- |
@@ -70,7 +70,7 @@ equation
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`TableRoom.mo`](../../../src/Modelica/language-experiments/data/TableRoom.mo)・`TableByHand.mo`、表のファイルは `tout_q.txt`・`tout_q.csv`、記録は [`data/language-data/`](../../../data/language-data/tables.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`、許容 1e-10。事象の数は `-lv=LOG_STATS` の値で、版・ソルバーで変わります）です。1.27.2 は run 52545461330 のログの行（`data/language-ci-1272/diag_run52545461330.csv`）だけを読みました。`Modelica.` の名前を書く `TableRoom.mo` は 07 章の見張りが名前で許す 1 ファイルに入っています。
+モデルは [`TableRoom.mo`](../../../src/Modelica/language-experiments/data/TableRoom.mo)・`TableByHand.mo`、表のファイルは `tout_q.txt`・`tout_q.csv`、記録は [`data/language-data/`](../../../data/language-data/tables.csv)（手元の omc 1.28.0-dev.beta.2、method は `dassl`、許容 1e-10。事象の数は `-lv=LOG_STATS` の値で、版・ソルバーで変わります）です。1.27.2 は run 52545461330・52555870175 のログの行だけを読みました。`Modelica.` の名前を書く `TableRoom.mo` は 07 章の見張りが名前で許す 1 ファイルに入っています。
 
 ![同じ表を 3 通りに読んだ室温。破線は線形の外気温](../../../data/language-data-fig/l211_tables.svg)
 
@@ -82,7 +82,7 @@ equation
 
 ## 出典
 
-- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52545461330 のログの行だけ。
+- 確認日: 2026-12-30。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52545461330・52555870175 のログの行だけ（写しは `data/language-ci-1272/diag_run52545461330.csv`・`diag_run52555870175.csv`）。
 - [1268] [MSL 4.1.0 `Blocks/Sources.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Sources.mo)（確認日 2026-12-29。`CombiTimeTable` の宣言・式・説明の節を読んだ。手元の 4.1.0+maint.om の同じブロックと差が無い）。
 - [1269] [MSL 4.1.0 `Blocks/Types.mo`](https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Types.mo)（確認日 2026-12-29。`Smoothness`・`Extrapolation`・`TimeEvents` の列挙を読んだ）。
-- 【未確認】相対の `fileName` の解決の規則（作業フォルダの下だったのは手元の 1 例）。`ConstantSegments` と `LastTwoPoints` の組の表の外の値。`timeEvents = AtDiscontinuities`。滑らかな補間の厳密な式。CSV で数字でない行を読んだときの診断。1.27.2 の csv の節点の行の並びと、一定の補間の差が出た原因。
+- 【未確認】相対の `fileName` の解決の規則（作業フォルダの下だったのは手元の 1 例）。`ConstantSegments` と `LastTwoPoints` の組の表の外の値。`timeEvents = AtDiscontinuities`。滑らかな補間の厳密な式。CSV で数字でない行を読んだときの診断。1.27.2 が一定の補間の節点を状態事象として探す理由。節点の行の並びは 1 つの run のログの行で、版の一般のふるまいではない。
