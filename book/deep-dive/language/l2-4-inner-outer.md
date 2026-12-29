@@ -27,7 +27,7 @@
 
 `inner` がどこにも無いとき、omc は止まりません。`NoInner` は `inner Site` を書かず、`An inner declaration for outer component site could not be found and was automatically generated.` の警告のあと、結果を出しました。足された `Site` は既定の `Tout = 0` なので、室温は 0 のままです。仕様も、1 つに決まる非 partial のクラスなら自動で足して診断を出すと定めます [1170]。
 
-`inner` の型は `outer` の型の部分型でなければなりません [1170]。部分型は継承ではなく、持っている要素で決まります。`InnerStructural` の `Weather` は `Site` を `extends` せず `Tout` を持つだけで、通りました（9.93262053 K）。`BrokenInnerType` の `Weather` は `Tout` でなく `Text` を持つので、`Variable site.Tout not found in scope Room.` で止まります。`outer` の宣言に修飾は付けられません [1170]。`BrokenOuterMod` の `outer Site site(Tout = 5);` は `Modifier '(Tout = 5)' found on outer element site.` でした。
+`inner` の型は `outer` の型の部分型でなければなりません [1170]。部分型は継承ではなく、持っている要素で決まります [1222]。`InnerStructural` の `Weather` は `Site` を `extends` せず `Tout` を持つだけで、通りました（9.93262053 K）。`BrokenInnerType` の `Weather` は `Tout` でなく `Text` を持つので、`Variable site.Tout not found in scope Room.` で止まります。`outer` の宣言に修飾は付けられません [1170]。`BrokenOuterMod` の `outer Site site(Tout = 5);` は `Modifier '(Tout = 5)' found on outer element site.` でした。
 
 ## inner outer は通り抜けではない
 
@@ -43,17 +43,17 @@
 | BrokenConstrainedAccess | 既定の `Plain` の壁で `room.wall.k` を読む | `Variable room.wall.k not found in scope Use.` |
 | BrokenFinalRedeclare | `final replaceable` の壁を `redeclare` する | `Redeclaration of final component wall is not allowed.` |
 | BrokenEachOrder | 配列に `each redeclare` と書く | `No viable alternative near token: redeclare` |
-| DeclModifier | 宣言の `wall(G = 80)` を、`redeclare` のあとに期待する | エラーなし。`G` は 50 に戻り、最終 9.17915001 K |
+| DeclModifier | 宣言の `wall(G = 80)`（`constrainedby` あり）を、`redeclare` のあとに期待する | エラーなし。`G` は 50 に戻り、最終 9.17915001 K |
 
 替え先は制約の型の部分型でなければなりません [1172]。`Leaky` は `Q` を持たないので、`Room` が `wall.Q` を読む行が止まります。診断は、置換を書いた `Use` の行でなく、読む側の `Room` の行を指します。
 
 `k` は `Insulated` だけの要素で、制約の型 `Layer` に無い要素を読む形は、置換すると壊れます。`Insulated` に替えた `UseInsulated` は `kShown` が 0.5 で通りますが、既定の `Plain` では上の診断で止まります。仕様で読んだ節に、制約の型に無い要素へのアクセスの規則は見つかっていません【未確認】。
 
-修飾の行き先は書いた場所で違います。宣言の `replaceable Plain wall(G = 80)` の `G = 80` は、`redeclare` のあとで消えます（`DeclModifier`、最終 9.17915001 K は `G = 50` の値）。`constrainedby Layer(G = 80)` に書くと、替えたあとも残りました（`ConstrModifier`、9.81684361 K）。仕様は、制約の型の修飾が以降の置換に引き継がれると書きます [1172]。`final` は置換を禁じ [1172]、配列には `each` を付け、omc は `redeclare` のあとに書く形だけを受け付けました（`redeclare each Insulated wall`。`EachWall` の 2 室はどちらも 9.17915001 K）。
+修飾の行き先は書いた場所で違います。宣言の `replaceable Plain wall(G = 80) constrainedby Layer` の `G = 80` は、`redeclare` のあとで消えます（`DeclModifier`、最終 9.17915001 K は `G = 50` の値）。`constrainedby Layer(G = 80)` に書くと、替えたあとも残りました（`ConstrModifier`、9.81684361 K）。仕様は、制約の型の修飾が以降の置換に引き継がれると書き、`constrainedby` を書かないときは宣言の修飾がそうなると書きます [1172]。`final` は置換を禁じ [1172]、配列には `each` を付けます（付けなくても手元の版は 2 室とも替えました）。omc は `redeclare` のあとに書く形だけを受け付け、文法も同じ語順です [1223]（`redeclare each Insulated wall`。`EachWall` の 2 室はどちらも 9.17915001 K）。
 
 ## 数値例（この教材で実行したもの）
 
-モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました。仕様は禁じる [1172] ので見逃しです。** CI はノート `src/marimo/dd_language_names.py` で、5 つの正しいモデルの温度を厳密解と照合します。`inner outer`・自動で足される `inner`・修飾の残り方は、結果が出たときだけ値を見ます。
+モデルは [`src/Modelica/language-experiments/names/InnerLab.mo`](../../../src/Modelica/language-experiments/names/InnerLab.mo) と、隣の `Broken*.mo`・`NoInner.mo`、記録は [`data/language-names/`](../../../data/language-names/inner.csv)（`inner.csv`・`inner_profile.csv`・`diag.json`）です。部屋は熱容量 1e5 J/K、既定の壁は 50 W/K（時定数 2000 s）で、10000 s まで動かしました。omc は 1.28.0-dev.beta.2（手元）、method は `dassl` です。**CI の 1.27.2 でも、`BrokenFinalRedeclare` 以外の壊した例は結果が出ず、鍵の語も同じでした。`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました。仕様は禁じる [1172] ので見逃しです。**
 
 ```bash
 python3 src/Modelica/language-experiments/names/refresh_names.py
@@ -65,7 +65,7 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 
 - 「`inner` を書き忘れても、エラーで気づく」: omc は自動で足して警告するだけで、結果が出ます。既定値の結果を、設定した値の結果と読み違えます。
 - 「`inner outer` は、外側の値をそのまま下へ渡す」: `inner` の側は新しい宣言です。渡すには修飾に `site.Tout` と書きます。
-- 「`redeclare` しても、元の宣言の修飾は残る」: `constrainedby` の修飾だけが残ります。
+- 「`redeclare` しても、宣言の修飾は残る」: `constrainedby` を書いたときは、その修飾だけが残ります。
 - 「制約の型に無い要素も、今の型にあれば読める」: 置換した先で壊れます。読む要素は制約の型に置きます。
 
 ## もっと深く
@@ -77,7 +77,12 @@ python3 src/Modelica/language-experiments/names/refresh_names.py
 
 ## 出典
 
-- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の実行（同日）の結果。
-- [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。5.4 の inner と outer の探索・修飾・型・inner が無いときの自動の追加、5.5 の inner outer を読んだ。取得は要約を通した読みで、全文の逐語ではない）。
-- [1172] [Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（確認日 2026-12-29。7.3 の置換の制約の型・修飾・`final`・`each` を読んだ。取得は要約を通した読み）。
-- 【未確認】1.27.2 の診断の全文（鍵の語だけ突き合わせた）と実行時の警告。`final` の `redeclare` を 1.27.2 が無視したのか効かせたのか。制約の型に無い要素へのアクセスの規則。`final` を `redeclare` 側に付けた場合（`redeclare final`）の扱い。
+- 確認日: 2026-12-29。omc 1.28.0-dev.beta.2 で実行（手元）。1.27.2 は CI の run 52470382787（main a26de6c。15 ジョブ成功）の結果で、写しは [`data/language-ci-1272/diag_run52470382787.csv`](../../../data/language-ci-1272/diag_run52470382787.csv)。
+- 1.27.2 で確かめたこと（監査 S267）: 壊した例 10 本（`BrokenFinalRedeclare` 以外）の鍵の語と、診断の行・列の位置は、手元の版と同じ。`BrokenFinalRedeclare` の検査は診断なしで `completed successfully`、列は `time, room.T, …` が出た。正しいモデルの列（部屋の温度・`IkShown`）は全部 csv に在る。ノート `src/marimo/dd_language_names.py` が 5 つの正しいモデルの温度を厳密解と照合し、`inner outer`・自動で足される `inner`・修飾の残り方・`UseInsulated` は結果が出たとき値を照合した。値そのものはログに無く、照合が通ったこと（不一致なら run が落ちる）が根拠。
+- 1.27.2 の `BrokenFinalRedeclare` は、結果が出たが値を照合していない。`final` を無視して置換したのか（9.17915001 K）、置換を無視したのか（9.93262053 K）は、次の run のログの `LANG-DIAG|BrokenFinalRedeclare.Use|room.T last:` の行で読める。
+- 手元の版だけで確かめたこと（監査 S267。1.27.2 は未実行）: `constrainedby` を書かないとき、宣言の `G = 80` は置換のあとも残る（`DeclNoConstr`、9.8168436 K）。配列の `redeclare` は `each` が無くても 2 室とも替わる。`redeclare each final` と、スカラーの `redeclare final Insulated wall` は通り、`redeclare final each` は構文エラー（A.2.5 は `redeclare [each] [final]` の順）。制約の型に無い `k` を読む宣言も、既定の型が `k` を持つなら通り、`Plain` に替えると `Room` の行で止まった（`ConstrAccessInside`）。記録は `data/language-names-audit-2026-12/`。
+- [1170] [Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening](https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html)（確認日 2026-12-29。原文の HTML で 5.4 の inner と outer の探索・修飾・型・inner が無いときの自動の追加、5.5 の inner outer を読んだ）。
+- [1172] [Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration](https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html)（確認日 2026-12-29。原文の HTML で 7.2.5 の each、7.2.6 と 7.3.3 の final、7.3.2 の制約の型と修飾を読んだ）。
+- [1222] [Modelica Language Specification 3.6 の第 6 章 Interface or Type Relationships](https://specification.modelica.org/maint/3.6/interface-or-type-relationships.html)（確認日 2026-12-29。6.4 の部分型の条件を読んだ。transitively non-replaceable な型には余分な要素を許さないとも書き、5.4 の注と食い違うので、`SubtypeInner`（余分な要素を持つ inner）は本文で使わない）。
+- [1223] [Modelica Language Specification 3.6 の付録 A Modelica Concrete Syntax](https://specification.modelica.org/maint/3.6/modelica-concrete-syntax.html)（確認日 2026-12-29。A.2.5 の `element-redeclaration` の文法を読んだ）。
+- 【未確認】1.27.2 の診断の全文と実行時の警告（結果が出たモデルの `simulate` の messages はログに出ない）。制約の型に無い要素へのアクセスの規則（7.3.2 に、制約の型として平坦化するとき置換できる要素に既定の型でなく制約の型を使う、の 1 文はあるが、読んだ節にアクセスを誤りと明言する文は見つからなかった）。7.3.2 以外の置換の節と、A.2.5 以外の文法。

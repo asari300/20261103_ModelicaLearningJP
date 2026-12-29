@@ -215,7 +215,7 @@ class L23Lookup(unittest.TestCase):
         self.assertIn('import ImportClash.Lib1.v;', mo('ImportClash'))
         self.assertIn('constant Real v = 2;', mo('ImportClash'))
         self.assertIn('omc は通し、ローカルの 2 を読みました', T23)
-        self.assertIn('【未確認】', T23.split('## 出典')[0])
+        self.assertNotIn('【未確認】', T23.split('## 出典')[0])             # S267: 5.3.1 と 13.2.2 に禁じる文が無いことを原文で確かめた。本文は事実だけ
 
     def test_the_page_table_of_values_is_the_record(self):
         table = {}
@@ -365,13 +365,14 @@ class L24InnerOuter(unittest.TestCase):
             self.assertIn(f'`{text}`', T24)
 
     def test_the_pages_say_what_the_1272_run_showed_and_what_is_still_not_confirmed(self):
-        # CI の omc 1.27.2 の実行（2026-12-29）で分かったこと。教材に run の番号は書かない（S253）
+        # CI の omc 1.27.2 の実行（2026-12-29）で分かったこと。run の番号は出典の節にだけ書く（S267。台帳 ci_runs.csv に行がある）
         for text in (T23, T24):
             self.assertIn('CI の 1.27.2 でも', text)
             self.assertIn('鍵の語も同じでした', text)
             self.assertIn('【未確認】', text)                                       # 診断の全文は鍵の語だけ突き合わせた
             self.assertNotIn('main に入ったあとの run', text)                        # 未実行のときの言い方は、もう使わない
-            self.assertNotRegex(text, r'run \d{6,}')
+            self.assertNotRegex(text.split('## 出典')[0], r'run \d{6,}')           # 本文には書かない
+            self.assertIn('run 52470382787', text.split('## 出典')[1])
         self.assertIn('`ImportClash` もローカルの 2 を読みました', T23)
         self.assertIn('`BrokenFinalRedeclare` は止まらず、検査に診断が無く結果が出ました', T24)
         self.assertIn('仕様は禁じる [1172] ので見逃しです', T24)
@@ -400,12 +401,12 @@ class Pages(unittest.TestCase):
         refs = (ROOT / 'book/references.md').read_text(encoding='utf-8')
         for n, chapter in ((1170, 'scoping-name-lookup-and-flattening'), (1171, 'packages'), (1172, 'inheritance-modification-and-redeclaration')):
             self.assertIn(chapter, ledger[n]['url'])
-            self.assertEqual((ledger[n]['read_level'], ledger[n]['checked_on']), ('summary', '2026-12-29'))
+            self.assertEqual((ledger[n]['read_level'], ledger[n]['checked_on']), ('partial', '2026-12-29'))      # S267: 原文の節を読み直して summary から上げた
             line = next(l for l in refs.splitlines() if l.startswith(f'[{n}] '))
             self.assertIn(ledger[n]['url'], line)
-            self.assertIn('〔要旨、2026-12-29〕', line)
+            self.assertIn('〔一部、2026-12-29〕', line)
         self.assertEqual(sorted(int(x) for x in set(re.findall(r'(?<![\]\w])\[(\d+)\](?!\()', T23.split('## 出典')[0]))), [1170, 1171])
-        self.assertEqual(sorted(int(x) for x in set(re.findall(r'(?<![\]\w])\[(\d+)\](?!\()', T24.split('## 出典')[0]))), [1170, 1172])
+        self.assertEqual(sorted(int(x) for x in set(re.findall(r'(?<![\]\w])\[(\d+)\](?!\()', T24.split('## 出典')[0]))), [1170, 1172, 1222, 1223])
 
     def test_the_index_marks_the_two_pages_and_the_notebook_and_the_exercises(self):
         index = (ROOT / 'book/deep-dive/language/index.md').read_text(encoding='utf-8')
@@ -615,7 +616,11 @@ class StrictChecks(unittest.TestCase):
         bad = dd.failures(self.run_all(dd.names_live_all, drop=('roomA.T',)))
         self.assertEqual(len(bad), 2)                                                      # roomA.T は Nested と Redeclared の 2 つにある
         self.assertTrue(all('roomA.T の列が無い' in c.name for c in bad))
-        self.assertEqual(dd.failures(self.run_all(dd.names_live_version_dependent, drop=('Iy', 'zone.room.T', 'IkShown'))), [])      # 版で変わる形は、列が無ければ値を見ない
+        # 版で変わる形も、結果が出たなら列は必須（S267: 1.27.2 の csv に Iy・部屋の温度・IkShown の列が在り、STRICT の値の照合も通った）。final の redeclare の room.T だけは、値が分からないので在れば見る
+        bad = dd.failures(self.run_all(dd.names_live_version_dependent, drop=('Iy', 'zone.room.T', 'IkShown')))
+        self.assertTrue(bad)
+        self.assertTrue(all('の列が無い' in c.name for c in bad))
+        self.assertEqual(dd.failures(self.run_all(dd.names_live_version_dependent, final='redeclared', drop=('nothing',))), [])
 
     def test_an_unexpected_exception_in_one_model_becomes_one_failed_check_and_the_other_models_still_run(self):
         real = fake_runs()

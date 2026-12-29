@@ -1,0 +1,27 @@
+page,line,claim,source,section,verdict,note,anchor
+L2-3,13,探索は内側のクラスから外側へ。各クラスで 宣言（継承を含む）→ 修飾つき import → .* の import,1170,5.3.1,合う,原文の列挙と同じ順（iteration variables が先にあるが本文は for の外の話）,仕様 5.3.1 は内側のクラスから外側へ
+L2-3,19,encapsulated のクラスで探索が止まる。組み込みの型と関数は止められたあとも見つかる,1170,5.3.1,合う,"until a match is found or an enclosing class is encapsulated; the lookup stops except for the predefined types, functions and operators",見つかったところで止まります
+L2-3,35,同じクラスの中では 宣言 → 修飾つき import → .* の import の順（根拠の行の書き方）,1170,5.3.1,一部合う,順は合う。「最後の 2 行が示す」は 修飾 > .* と 宣言 > .* だけで、宣言 > 修飾つき import は ImportClash が示す。本文を直した,同じクラスの中では
+L2-3,39,import の 4 つの形（修飾つき・別名・.*・{ }）,1171,13.2,合う,仕様の書き方は 6 つ（最上位の定義の 2 形を足す）。種類は 4 つで同じ,"`import NameLab.Lib2.{v, w};` は単独の import"
+L2-3,39,"{v, w} の import は単独の import を 2 つ書いたのと同じ",1171,13.2,合う,The multiple definition import is equivalent to multiple single definition imports,"`import NameLab.Lib2.{v, w};` は単独の import"
+L2-3,39,import の道の最初の名前は外側のクラスでなく最上位から探される,1171,13.2.1,合う,lookup starts with the lexical lookup of the first part of the name (A) at the top level,最初の名前は、外側のクラスではなく最上位から
+L2-3,41,import は継承されない,1170 1171,5.3.1 13.2.2,合う,The import-clauses defined in inherited classes are ignored for the lookup,import は継承されません
+L2-3,45,encapsulated の中は外側を直接読めない。読むには import か先頭の点,1171 1170,13.2 5.3.3,一部合う,13.2 は import だけが方法と書き、5.3.3 は先頭の点も import なしで読めると書く（仕様の 2 節が食い違う）。本文は 5.3.3 に従い omc で確かめた。出典の節に書いた,直接読めません
+L2-3,45,先頭の点の最初の名前は最上位から探され encapsulated の中からも読める,1170,5.3.3,合う,This is possible even if the class is encapsulated and import-clauses are not used for this,最初の名前は最上位から探され
+L2-3,63,修飾つき import どうしの同名を禁じる,1171,13.2.2,合う,Multiple qualified import-clauses shall not have the same import name。読まなくても禁じる。omc は読んだときだけ止める（ImportsStar.QualifiedUnused）,修飾つきの import どうしの同名
+L2-3,63,.* の import どうしの同名は、その名前を探したときの誤り,1170,5.3.1,合う,It is an error if this step produces matches from several unqualified imports。omc も読んだときだけ（ImportsStar.StarUsed と StarUnused）,読まなければ通りました
+L2-3,63,import とローカルの同名を禁じる文が 5.3.1 と 13.2.2 に無い（本文は【未確認】だった）,1170 1171,5.3.1 13.2.2,合う,読んだ節に禁じる文は無く、探索の順で宣言が先に見つかる。本文を事実に直した,import とローカルの同名を禁じる文は 5.3.1 と 13.2.2 にありません
+L2-4,13,outer は入れ子の最も近い inner を指す。近さはインスタンスの入れ子,1170,5.4,合う,nearest in the enclosing instance hierarchy。flatten で annex.room.wall.Tb = annex.site.Tout を確かめた,最も近いものを指します
+L2-4,28,inner が無いとき、1 つに決まる非 partial のクラスなら自動で足して診断を出す,1170,5.4,合う,partial なクラス・型の違う outer が複数あるときは誤り（本文は触れていない）,`inner` がどこにも無いとき
+L2-4,30,inner の型は outer の型の部分型,1170,5.4,合う,The inner component shall be a subtype of the corresponding outer component,部分型でなければなりません
+L2-4,30,部分型は継承ではなく、持っている要素で決まる,1222,6.4,合う,B の要素が A に同名の互換な要素としてあること。B が transitively non-replaceable なら A に余分な要素を許さないとも書き、5.4 の注（inner が outer の一部を持つ）と食い違う。SubtypeInner（余分な要素）は本文で使っていない,部分型は継承ではなく
+L2-4,30,outer の宣言に修飾は付けられない,1170,5.4,合う,Outer component declarations shall not have modifications (including binding equations),修飾は付けられません
+L2-4,34,inner outer は 2 つの宣言。局所の参照は outer を指し、修飾は inner だけに掛かる,1170,5.5,合う,flatten で zone.site.Tout = 0.0 と zone.site.Tout = site.Tout + 5.0 を確かめた,階層の途中で
+L2-4,48,替え先は制約の型の部分型,1172,7.3.2,合う,The class or type of component shall be a subtype of the constraining type,替え先は制約の型の部分型
+L2-4,50,制約の型に無い要素へのアクセスの規則,1172,7.3.2,節が見つからない,アクセスを誤りと明言する文は読んだ節に無い。7.3.2 に 制約の型として平坦化するとき置換できる要素に制約の型を使う の 1 文。omc は既定の型が k を持てば通し 置換で止める（ConstrAccessInside）,制約の型 `Layer` に無い要素を読む形
+L2-4,52,宣言の修飾は redeclare のあとで消える,1172,7.3.2,一部合う,constrainedby を書いたときだけ。書かないとき、宣言の修飾が制約の修飾になり引き継がれる（仕様の例 B a(x = 1 と y = 2)）。omc も残す（DeclNoConstr）。本文を直した,宣言の `replaceable Plain wall(G = 80) constrainedby Layer`
+L2-4,52,constrainedby の修飾は替えたあとも残る,1172,7.3.2,合う,automatically applied in the declaration and in any subsequent redeclaration,制約の型の修飾が以降の置換に引き継がれる
+L2-4,52,final は置換を禁じる,1172,7.2.6 7.3.3,合う,"An element declared as final shall not be modified, and thus not redeclared",`final` は置換を禁じ
+L2-4,52,redeclare each の語順,1223,A.2.5,合う,element-redeclaration は redeclare [ each ] [ final ]。each redeclare と redeclare final each は構文エラー（omc も同じ）,omc は `redeclare` のあとに書く形だけ
+L2-4,52,配列には each を付ける,1172,7.2.5,一部合う,omc は each が無くても配列の 2 室とも替える（EachForms.NoEach）。本文に書いた,配列には `each` を付けます
+L2-4,68,redeclare しても元の宣言の修飾は残る（誤り）。constrainedby の修飾だけが残る,1172,7.3.2,一部合う,constrainedby を書いたときだけ。本文を直した,`constrainedby` を書いたときは、その修飾だけが残ります

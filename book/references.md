@@ -7,13 +7,13 @@
 | 区分 | 意味 | 件数 | うち主軸の章が引く |
 |---|---|---:|---:|
 | `本文` | 配布元の該当のページ・ファイルの本文を取得して読んだ（raw のソース、API の応答、HTML の全文、PDF から抽出した全文） | 429 | 21 |
-| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 115 | 4 |
-| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 210 | 1 |
+| `一部` | 本文の一部だけ読んだ（図表を見ていない PDF の文字抽出、表の該当行だけ、リリースのページだけ、など） | 120 | 4 |
+| `要旨` | 要約を経由して読んだ、または要旨・目次・書誌だけを読んだ。本文の該当箇所を自分の目では確かめていない | 207 | 1 |
 | `未取得` | 取得できなかった（403・404、PDF の本文を抽出できない、など）。本文の該当の主張は【未確認】 | 3 | 1 |
 | `不明` | 取得したかもしれないが、取得の方法の記録が無い。`要旨` より弱く扱う | 4 | 0 |
-| 合計 | | 761 | 27 |
+| 合計 | | 763 | 27 |
 
-主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 729 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
+主軸の章は 05・08・09・10・28・33・36 章。件数は番号のある出典 731 件と、番号なしの 2 件（28・33 章の PDF）の合計。区分の付け方と、章の「制約と出典」との食い違いは [source-status-2026-12-03.md](../doc/research/source-status-2026-12-03.md)、項ごとの欄は [sources-book.json](../doc/research/sources-book.json) の `read_level`・`checked_on`。
 
 旧い番号 [1]〜[37] は 2026-11-05 UTC にアクセスした記録がある（`sources-research.json`。取得の方法の記録が無いものがある）。参照番号 [1]〜[22] は担当固有の [sources-research.json](../doc/research/sources-research.json) に対応し、他担当の番号とは独立。章を組み直した本編の出典は [38]〜[67]・[70]〜[77]・[80]〜[86]・[90]〜[95]・[100]〜[104]・[110]〜[123]・[130]〜[134]・[140]〜[142]・[150]〜[154]・[160]〜[164]・[170]〜[177]・[180]〜[183]・[190]〜[198]・[200]〜[203]・[210]〜[219]・[220]〜[223] と、第 3 波の [230]〜[235]・[240]〜[242]・[250]〜[253]・[260]・[270]〜[275]・[280]〜[287]・[300]〜[308]（旧番号の [30]〜[37] も）と、掘り下げ資料（`book/deep-dive/`）の [309]〜[326]・[328]・[330]〜[342]・[359]〜[377]・[380]〜[395]・[400]〜[407]・[420]〜[427]・[440]〜[478]・[500]〜[505]・[540]〜[559]・[570]〜[584]・[600]〜[605]・[625]〜[643]・[660]〜[676]、21・27 章の [350]〜[353]、入口のページ（`book/start/browser.md`）の [354]〜[358] で、下の「本編の章で足した出典」「第 2 波の章で足した出典」「第 3 波の章で足した出典」「掘り下げ資料で足した出典」「21・27 章の【未確認】を解いた出典」「入口のページ（ブラウザで動かす、S126）」に載せ、取得の方法と確認日は [sources-book.json](../doc/research/sources-book.json) にある。検索スニペットのみの内容は確定事実に使わない。開発ブランチの README と package.mo は変更されるため、使用時にはタグとコミットを固定して再確認する。
 
@@ -1036,7 +1036,9 @@ S093（第 3 波の統合）で、18・19・23・24・26・27・34・35 章が�
 [1158] https://specification.modelica.org/maint/3.6/class-predefined-types-and-declarations.html — Modelica Language Specification 3.6 の第 4 章 Classes, Predefined Types, and Declarations（4.4.5 の条件付き部品、4.6 の record と operator record、4.7 の式と変数の数え方、4.8.1 の Real 型、4.8.5 の列挙型。掘り下げ language L1-2・L2-1。その節だけ読んだ） 〔一部、2026-12-29〕
 [1159] https://specification.modelica.org/maint/3.6/overloaded-operators.html — Modelica Language Specification 3.6 の第 14 章 Overloaded Operators（14.1 の概要と目次。掘り下げ language L1-2） 〔一部、2026-12-29〕
 [1160] https://specification.modelica.org/maint/3.6/connectors-and-connections.html — Modelica Language Specification 3.6 の第 9 章 Connectors and Connections（9.2 の接続集合から式を作る節。掘り下げ language L2-8。その節だけ読んだ） 〔一部、2026-12-29〕
-[1170] https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html — Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening（5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点、5.4 の inner と outer、5.5 の inner outer。掘り下げ language L2-3・L2-4。取得は要約を通した読みで、全文の逐語ではない） 〔要旨、2026-12-29〕
-[1171] https://specification.modelica.org/maint/3.6/packages.html — Modelica Language Specification 3.6 の第 13 章 Packages（13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則。掘り下げ language L2-3。取得は要約を通した読み） 〔要旨、2026-12-29〕
-[1172] https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html — Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration（7.3 の置換の制約の型・修飾・final・each。掘り下げ language L2-4。取得は要約を通した読み） 〔要旨、2026-12-29〕
+[1170] https://specification.modelica.org/maint/3.6/scoping-name-lookup-and-flattening.html — Modelica Language Specification 3.6 の第 5 章 Scoping, Name Lookup, and Flattening（5.3.1 の単純名の探索の順と import が継承されないこと、5.3.3 の先頭の点、5.4 の inner と outer、5.5 の inner outer。掘り下げ language L2-3・L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
+[1171] https://specification.modelica.org/maint/3.6/packages.html — Modelica Language Specification 3.6 の第 13 章 Packages（13.2 の import の書き方、13.2.1 の import の名前の探索、13.2.2 の規則。掘り下げ language L2-3。その節だけ読んだ） 〔一部、2026-12-29〕
+[1172] https://specification.modelica.org/maint/3.6/inheritance-modification-and-redeclaration.html — Modelica Language Specification 3.6 の第 7 章 Inheritance, Modification, and Redeclaration（7.2.5 の each、7.2.6 と 7.3.3 の final、7.3 と 7.3.2 の置換の制約の型と修飾。掘り下げ language L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
 [1200] https://specification.modelica.org/maint/3.6/functions.html — Modelica Language Specification 3.6 の第 12 章 Functions（12.1〜12.4 の宣言・制限・純粋な関数・呼び出し、12.6 の record の生成関数、12.7 の smoothOrder と derivative、12.8 の Inline。掘り下げ language L2-2。その節だけ読んだ） 〔一部、2026-12-29〕
+[1222] https://specification.modelica.org/maint/3.6/interface-or-type-relationships.html — Modelica Language Specification 3.6 の第 6 章 Interface or Type Relationships（6.2 の型と部分型、6.4 の互換性。掘り下げ language L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
+[1223] https://specification.modelica.org/maint/3.6/modelica-concrete-syntax.html — Modelica Language Specification 3.6 の付録 A Modelica Concrete Syntax（A.2.5 の修飾の文法。掘り下げ language L2-4。その節だけ読んだ） 〔一部、2026-12-29〕
