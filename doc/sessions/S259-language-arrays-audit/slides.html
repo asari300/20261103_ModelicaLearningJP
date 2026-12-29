@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S259 言語の資料の独立監査と omc 1.27.2 の事実の反映 — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S259 言語の資料の独立監査">
+
+<section class="slide" id="S01">
+  <span class="tag">S259 · 2026-12-29 · 言語と道具</span>
+  <h1>最初の 3 ページの独立監査</h1>
+  <p class="lead">書き手の試験を根拠にせず、数字・引用・モデルを自分で確かめ、CI の omc 1.27.2 の事実を入れた。</p>
+  <div class="big">確認できた指摘は <b>7 件</b>。ページの数字は独立の計算と<b>全部一致</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>このセッションでやったこと</h1>
+  <ul>
+    <li>L1-1・L1-2・L2-1 と演習・ノート・モデル・記録の独立監査</li>
+    <li>main の CI（run 52441958705、omc 1.27.2）の診断を写し、ページと検査に反映</li>
+    <li>見つけた誤りは、失敗する試験で再現してから直す</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">指摘</span>
+  <h1>確認できた指摘 7 件</h1>
+  <table>
+    <tr><th>場所</th><th>書いてあったこと</th><th>事実</th></tr>
+    <tr><td>L2-1</td><td>足りない変数は <code>y</code></td><td>警告は <code>x</code> を名指し（<code>y</code> は解く先）</td></tr>
+    <tr><td>L2-1</td><td>配列の大きさの出典が [1154]</td><td>4.4.2（クラスの章）なので [1158]</td></tr>
+    <tr><td>L2-1</td><td>添字を 1 つ減らすと残りは <code>:</code></td><td>10.5: 添字が少ないと後ろは <code>:</code></td></tr>
+    <tr><td>L1-1</td><td>仕様の節は読んでいない</td><td>11.1.2 は要素の数え方を書かない。数の突き合わせと明記</td></tr>
+    <tr><td>L1-1 出典</td><td>失敗の原因は直接添字</td><td>原因は <code>size((1:N) .- 1, 1)</code></td></tr>
+    <tr><td>3 ページ</td><td>1.27.2 はあとで確かめる</td><td>run 52441958705 で実行済み</td></tr>
+    <tr><td>L1-2</td><td><code>m &lt; Material.Wood</code> に出典なし</td><td>3.5 [1156] を付けた</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">図</span>
+  <h1>確かめ方</h1>
+  <svg class="fig" viewBox="0 0 800 260" role="img" aria-label="独立の計算と実行と仕様の突き合わせから試験へ">
+    <rect class="svg-box" x="30" y="30" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="66" text-anchor="middle">独立の RK4・級数</text>
+    <rect class="svg-box" x="30" y="100" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="136" text-anchor="middle">手元の omc で再実行</text>
+    <rect class="svg-box" x="30" y="170" width="200" height="60" rx="10"/>
+    <text class="svg-text-b" x="130" y="206" text-anchor="middle">CI の 1.27.2 の写し</text>
+    <line class="svg-line" x1="230" y1="60" x2="520" y2="130"/>
+    <line class="svg-line" x1="230" y1="130" x2="520" y2="130"/>
+    <line class="svg-line" x1="230" y1="200" x2="520" y2="130"/>
+    <rect class="svg-box-accent" x="520" y="90" width="250" height="80" rx="10"/>
+    <text class="svg-text-b" x="645" y="136" text-anchor="middle">新しい試験 25 件</text>
+  </svg>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">1.27.2</span>
+  <h1>1.28.0-dev との違い</h1>
+  <ul>
+    <li>checkModel は式の数が合わなくても成功と返し、<code>Too few</code>・<code>Too many</code> は実行の段で出る</li>
+    <li>型の診断の末尾に <code>in component &lt;NO_COMPONENT&gt;.</code> が付く（3 モデル）。鍵の語は同じ</li>
+    <li>RangeProbe の失敗は <code>size((1:N) .- 1, 1)</code> の 1 本。C のコードが宣言の無い関数を呼ぶ</li>
+    <li>パラメータにそのまま等しい変数（<code>kSel</code>・<code>y</code> など）は csv に列が出ない。原因は【未確認】</li>
+  </ul>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>判断が要ること</h1>
+  <ul>
+    <li>列が出なかった変数は、モデルを書き直さず「在れば見る」のまま（既定）</li>
+    <li>派生クラスで <code>k[m]</code> が Concrete の値のままになる件は、原因が【未確認】</li>
+    <li>通らない形の 2 モデルは、omc を上げるときに試す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

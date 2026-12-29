@@ -1,0 +1,367 @@
+{
+  "wall_counts": {
+    "3": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 3,
+        "variables": 3
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 7,
+        "variables": 7
+      },
+      "predicted": {
+        "WallDirect": [
+          3,
+          3
+        ],
+        "WallFaceFlux": [
+          7,
+          7
+        ]
+      }
+    },
+    "5": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 5,
+        "variables": 5
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 11,
+        "variables": 11
+      },
+      "predicted": {
+        "WallDirect": [
+          5,
+          5
+        ],
+        "WallFaceFlux": [
+          11,
+          11
+        ]
+      }
+    },
+    "6": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 6,
+        "variables": 6
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 13,
+        "variables": 13
+      },
+      "predicted": {
+        "WallDirect": [
+          6,
+          6
+        ],
+        "WallFaceFlux": [
+          13,
+          13
+        ]
+      }
+    },
+    "7": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 7,
+        "variables": 7
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 15,
+        "variables": 15
+      },
+      "predicted": {
+        "WallDirect": [
+          7,
+          7
+        ],
+        "WallFaceFlux": [
+          15,
+          15
+        ]
+      }
+    },
+    "10": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 10,
+        "variables": 10
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 21,
+        "variables": 21
+      },
+      "predicted": {
+        "WallDirect": [
+          10,
+          10
+        ],
+        "WallFaceFlux": [
+          21,
+          21
+        ]
+      }
+    },
+    "12": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 12,
+        "variables": 12
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 25,
+        "variables": 25
+      },
+      "predicted": {
+        "WallDirect": [
+          12,
+          12
+        ],
+        "WallFaceFlux": [
+          25,
+          25
+        ]
+      }
+    },
+    "20": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 20,
+        "variables": 20
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 41,
+        "variables": 41
+      },
+      "predicted": {
+        "WallDirect": [
+          20,
+          20
+        ],
+        "WallFaceFlux": [
+          41,
+          41
+        ]
+      }
+    },
+    "33": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 33,
+        "variables": 33
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 67,
+        "variables": 67
+      },
+      "predicted": {
+        "WallDirect": [
+          33,
+          33
+        ],
+        "WallFaceFlux": [
+          67,
+          67
+        ]
+      }
+    },
+    "64": {
+      "WallDirect": {
+        "ok": true,
+        "equations": 64,
+        "variables": 64
+      },
+      "WallFaceFlux": {
+        "ok": true,
+        "equations": 129,
+        "variables": 129
+      },
+      "predicted": {
+        "WallDirect": [
+          64,
+          64
+        ],
+        "WallFaceFlux": [
+          129,
+          129
+        ]
+      }
+    }
+  },
+  "override_N16": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "result_columns": [
+      "T[1]",
+      "T[2]",
+      "T[3]",
+      "T[4]",
+      "T[5]",
+      "T[6]",
+      "T[7]",
+      "T[8]"
+    ],
+    "sim_messages": "LOG_STDOUT        | warning | It is not possible to override the following quantity: N\n|                 | |       | It seems to be structural, final, protected or evaluated or has a non-constant binding.\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+    "diag": ""
+  },
+  "type_min": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "ok": true,
+    "diag": "",
+    "y": -1.4,
+    "x": -1.0,
+    "columns": [
+      "time",
+      "x",
+      "der(x)",
+      "y"
+    ]
+  },
+  "if_varying": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenIfVarying completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "Error: Too few equations, under-determined system. The model has 1 equation(s) and 2 variable(s).\n[<REPO>/src/Modelica/language-experiments/arrays/BrokenIfVarying.mo:4:3-4:34:writable] Warning: Variable x does not have any remaining equation to be solved in.\n  The original equations were:\n  Equation 1: if x > 0.5 then\n  y = 1.0\n  der(x) = -1.0\nelse\n  der(x) = 1.0\nend if, which needs to solve for y",
+    "result_is_none": true
+  },
+  "slice_end": {
+    "lastRho": 500.0,
+    "shifted[1]": 1.4,
+    "shifted[2]": 0.8,
+    "tail[1]": 0.8,
+    "tail[2]": 0.12
+  },
+  "slice_probe": {
+    "sCol": 2.32,
+    "sTail": 0.92,
+    "nCols": 2.0,
+    "nRows": 3.0,
+    "col[1]": 1.4,
+    "col[2]": 0.8,
+    "col[3]": 0.12,
+    "row[1]": 0.8,
+    "row[2]": 1800.0,
+    "tail[1]": 0.8,
+    "tail[2]": 0.12
+  },
+  "size_inferred": {
+    "b[1]": 2.8,
+    "b[2]": 1.6,
+    "b[3]": 0.24,
+    "total": 4.640000000000001
+  },
+  "enum_probe": {
+    "kSum": 2.32,
+    "back": 3.0,
+    "earlier": 1.0,
+    "idx": 2.0,
+    "isWood": 0.0,
+    "kSel": 0.8
+  },
+  "range_models": {
+    "RangeProbe": {
+      "result": true,
+      "columns": [
+        "time",
+        "a[1]",
+        "a[2]",
+        "a[3]",
+        "a[4]",
+        "b[1]",
+        "b[2]",
+        "b[3]",
+        "b[4]",
+        "b[5]",
+        "nA",
+        "nB",
+        "nFill",
+        "firstB",
+        "lastA"
+      ],
+      "last": {
+        "a[1]": 1.0,
+        "a[2]": 2.0,
+        "a[3]": 3.0,
+        "a[4]": 4.0,
+        "b[1]": 0.0,
+        "b[2]": 1.0,
+        "b[3]": 2.0,
+        "b[4]": 3.0,
+        "b[5]": 4.0,
+        "nA": 4.0,
+        "nB": 5.0,
+        "nFill": 5.0,
+        "firstB": 0.0,
+        "lastA": 4.0
+      }
+    },
+    "RangeProbeOriginal": {
+      "result": true,
+      "columns": [
+        "time",
+        "firstB",
+        "lastA",
+        "nA",
+        "nB",
+        "nFill"
+      ],
+      "last": {
+        "firstB": 0.0,
+        "lastA": 4.0,
+        "nA": 4.0,
+        "nB": 5.0,
+        "nFill": 5.0
+      }
+    },
+    "RangeSizeA": {
+      "result": true,
+      "columns": [
+        "time",
+        "nA"
+      ],
+      "last": {
+        "nA": 4.0
+      }
+    },
+    "RangeSizeB": {
+      "result": true,
+      "columns": [
+        "time",
+        "nB"
+      ],
+      "last": {
+        "nB": 5.0
+      }
+    },
+    "RangeSubscriptLast": {
+      "result": true,
+      "columns": [
+        "time",
+        "lastA"
+      ],
+      "last": {
+        "lastA": 4.0
+      }
+    },
+    "RangeSubscriptFirst": {
+      "result": true,
+      "columns": [
+        "time",
+        "firstB"
+      ],
+      "last": {
+        "firstB": 0.0
+      }
+    }
+  },
+  "omc": "v1.28.0-dev.beta.2+cmake"
+}

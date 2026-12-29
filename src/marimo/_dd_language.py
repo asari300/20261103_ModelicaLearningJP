@@ -286,13 +286,18 @@ def arrays_live_arrayops():
     probe = result_of(run_language_model(ARRAYS, 'RangeProbe'), out)
     last = {k: v[-1] for k, v in {**(ops or {}), **(probe or {})}.items()}
     expect = {'dotLoop': 7.5, 'dotSum': 7.5, 'z[3]': 1.5, 'y[5]': 2.5, 'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0}
+    # S259: 結果が出たのに列が無いときは、黙って飛ばさず落ちる Check にする（CI の 1.27.2 の csv には、この 9 つの列が全部あった。run 52441958705）
+    missing = [k for k in expect if k not in last] if ops is not None and probe is not None else []
+    if missing:
+        out.append(Check(f'ArrayOps・RangeProbe の結果に {", ".join(missing)} の列が無い', 1.0, 0.0, 0.0, False))
     return out + [compare(f'{k}（N = 5）', want, last[k], 0) for k, want in expect.items() if k in last]
 
 
-# 元の RangeProbe（式 5 本、範囲の式に直接添字や size）は、CI の 1.27.2 でビルドに失敗した（run 51850642662。S253）。原因の式は【未確認】。
-# 元の式を 1 本ずつ分けたモデル（RangeSubscriptLast・RangeSubscriptFirst）は、1.27.2 でも 1.28.0-dev でも結果が出た（run 52427415134）。
-# 次の run で原因を絞るため、size の 2 本（RangeSizeA・RangeSizeB）と、元の 5 本のまま（RangeProbeOriginal）を足した。
-# STRICT は要求しない。結果が出たときだけ値を照合し、出なかったときは落とさず、ビルドのログを LANG-DIAG に残す。BROKEN は「どの版でも結果が出ない」モデル
+# 元の RangeProbe（式 5 本、範囲の式に直接添字や size）は、CI の 1.27.2 でビルドに失敗した（run 51850642662。S253）。
+# 原因は確定した（S259、run 52441958705）: size((1:N) .- 1, 1)（配列の式に直接 size を掛ける）の 1 本。checkModel は通るが、生成された C が宣言の無い
+# 関数 add_alloc_integer_array_scalar を呼び、clang が止まる（RangeSizeB・RangeProbeOriginal）。RangeSizeA・RangeSubscriptLast・RangeSubscriptFirst は 1.27.2 でも結果が出た。
+# 1.28.0-dev.beta.2 では 5 つとも結果が出る。STRICT は要求しない。結果が出たときだけ値を照合し、出なかったときは落とさず、ビルドのログを LANG-DIAG に残す。
+# BROKEN は「どの版でも結果が出ない」モデル。この形が 1.27.2 で通る版に上がっても、落とさない扱いは変えない。
 VERSION_DEPENDENT = {'RangeSubscriptLast': {'lastA': 4}, 'RangeSubscriptFirst': {'firstB': 0}, 'RangeSizeA': {'nA': 4}, 'RangeSizeB': {'nB': 5},
                      'RangeProbeOriginal': {'nFill': 5, 'nA': 4, 'lastA': 4, 'nB': 5, 'firstB': 0}}
 
@@ -365,7 +370,9 @@ def _values(file):
 # 厳密に決まる値（整数と、表の和）。名前は記録の l12_values.csv・l21_values.csv の行と同じ
 L12_VALUES = {'NodeRecord a.T': 10.0, 'NodeRecord a.q': 280.0, 'EnumProbe idx': 2, 'EnumProbe back': 3, 'EnumProbe earlier': 1, 'EnumProbe isWood': 0, 'EnumProbe kSel': 0.8, 'EnumProbe kSum': 2.32}
 L21_VALUES = {'SliceProbe col[1]': 1.4, 'SliceProbe col[2]': 0.8, 'SliceProbe col[3]': 0.12, 'SliceProbe row[1]': 0.8, 'SliceProbe row[2]': 1800, 'SliceProbe sCol': 2.32,
-              'SliceProbe sTail': 0.92, 'SliceProbe nRows': 3, 'SliceProbe nCols': 2, 'SizeInferred total': 4.64, 'SizeInferred b[1]': 2.8, 'SizeInferred b[3]': 0.24}
+              'SliceProbe sTail': 0.92, 'SliceProbe nRows': 3, 'SliceProbe nCols': 2, 'SizeInferred total': 4.64, 'SizeInferred b[1]': 2.8, 'SizeInferred b[2]': 1.6, 'SizeInferred b[3]': 0.24}
+# CI の 1.27.2（run 52441958705）の結果の csv に列が在ったもの。必須（無ければ落ちる）。無かったもの（col・row・tail）は、在れば値を見る（S259）
+L21_REQUIRED = {'SliceProbe': ('sCol', 'sTail', 'nRows', 'nCols'), 'SizeInferred': ('b[1]', 'b[2]', 'b[3]', 'total')}
 TOL_L12 = 1e-9      # 整数・表の値の許容（0.8・2.32 などの浮動小数点の丸め）
 
 
@@ -425,8 +432,8 @@ def arrays_l12_live_all():
         node = last_values(runs['NodeRecord'], ['a.T', 'a.q'], out)
         out += [compare(f'NodeRecord {k}', want[k[-1]], v, TOL_L12 if k == 'a.T' else 1e-6) for k, v in node.items()]
     if result_of(runs['EnumProbe'], out) is not None:
-        # idx・back・earlier・isWood は CI の 1.27.2 の csv に在った。kSel・kSum（配列を列挙値・合計で読むだけの束縛）は、1.27.2 の csv に kSel が無かった（原因は【未確認】）ので、在れば見る
-        enum = {**last_values(runs['EnumProbe'], ['idx', 'back', 'earlier', 'isWood'], out), **last_values(runs['EnumProbe'], ['kSel', 'kSum'], out, optional=True)}
+        # idx・back・earlier・isWood・kSum は CI の 1.27.2 の csv に在った（run 52441958705）ので必須。kSel（= k[m]、パラメータの要素そのまま）は 1.27.2 の csv に列が無かった（原因は【未確認】）ので、在れば見る
+        enum = {**last_values(runs['EnumProbe'], ['idx', 'back', 'earlier', 'isWood', 'kSum'], out), **last_values(runs['EnumProbe'], ['kSel'], out, optional=True)}
         out += [compare(f'EnumProbe {k}', L12_VALUES[f'EnumProbe {k}'], v, TOL_L12) for k, v in enum.items()]
     for model, counts in BROKEN_L12.items():
         out += _broken_checks(model, '', counts)
@@ -474,11 +481,12 @@ def arrays_l21_live_all():
         if res is not None and need_columns(run, ['room.T'], out):
             out.append(at_most(f'CondLoad withGain={gain} の厳密解との最大誤差（全部の行）', A.cond_max_error(res, gain), tol))
     for model in ('SliceProbe', 'SizeInferred'):
-        # パラメータだけに束縛した変数なので、1.27.2 の csv に列が在るか分からない（EnumProbe の kSel が無かった）。在れば値を見る
+        # 1.27.2 の csv（run 52441958705）に列が在ったもの（L21_REQUIRED）は必須。パラメータの要素・スライスにそのまま等しい変数（col・row・tail）は列が無かったので、在れば値を見る
         run = run_language_model(ARRAYS, model)
         if result_of(run, out) is not None:
             names = {k: k.split(' ', 1)[1] for k in L21_VALUES if k.startswith(model)}
-            last = last_values(run, list(names.values()), out, optional=True)
+            need = [n for n in names.values() if n in L21_REQUIRED[model]]
+            last = {**last_values(run, need, out), **last_values(run, [n for n in names.values() if n not in need], out, optional=True)}
             out += [compare(k, want, last[names[k]], TOL_L12) for k, want in L21_VALUES.items() if k in names and names[k] in last]
     for model, (mods, counts) in BROKEN_L21.items():
         out += _broken_checks(model, mods, counts)

@@ -290,12 +290,14 @@ class Provenance(unittest.TestCase):
             if file.suffix in ('.csv', '.json', '.svg'):
                 self.assertNotIn('/home/', file.read_text(encoding='utf-8'), file.name)
 
-    def test_the_page_says_1_27_2_was_not_run(self):
+    def test_the_page_says_what_ci_1_27_2_ran(self):
+        # S259: main に入ったあと、CI の run 52441958705（omc 1.27.2）で実行された。「main に入ったあとで確かめます」「文面は【未確認】」は、事実に置き換えた
         text = page()
-        self.assertIn('CI の 1.27.2 では main に入ったあとの run で確かめます', text)
-        self.assertIn('1.27.2 の文面は【未確認】', text)
+        self.assertIn('CI の 1.27.2（run 52441958705）でも、照合は通りました', text)
+        self.assertIn('鍵の語は 2 つの版で同じです', text)
+        self.assertNotIn('main に入ったあと', text)
+        self.assertNotIn('1.27.2 の文面は【未確認】', text)
         self.assertIn('1.28.0-dev.beta.2', text)
-        self.assertNotIn('1.27.2 で実行した', text)
 
 
 class PageAndFigures(unittest.TestCase):
