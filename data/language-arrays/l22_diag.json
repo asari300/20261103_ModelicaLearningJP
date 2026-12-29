@@ -1,0 +1,112 @@
+{
+  "BrokenFnType": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnType failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnType.mo:15:3-15:26:writable] Error: Type mismatch for positional argument 1 in BrokenFnType.psat(Tc=\"20\"). The argument has type:\n  String\nexpected type:\n  Real",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnEq": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnEq failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnEq.mo:4:3-9:13:writable] Error: Function double has more than one algorithm section or external declaration.\n[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnEq.mo:8:5-8:14:writable] Error: Equations are not allowed in function.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnInput": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnInput failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnInput.mo:9:7-9:13:writable] Error: Trying to assign to input component x.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnArgs": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnArgs failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnArgs.mo:15:3-15:31:writable] Error: Function parameter Tc was not given by the function call, and does not have a default value.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnSlot": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnSlot failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnSlot.mo:15:3-15:33:writable] Error: Slot Tc is already filled in call of psat.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnDer": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnDer failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnDer.mo:8:5-8:16:writable] Error: der is not allowed in a function.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnWhen": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnWhen failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnWhen.mo:9:5-11:13:writable] Error: A when-statement may not be used inside a function or a while, if, or for-clause.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "BrokenFnTime": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenFnTime failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/BrokenFnTime.mo:8:5-8:18:writable] Error: time is not allowed in a function.",
+    "equations": null,
+    "variables": null,
+    "completed": false,
+    "ok": false,
+    "produced_result": false
+  },
+  "WarnFnImpure": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of WarnFnImpure completed successfully with 1 warning(s).\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/arrays/WarnFnImpure.mo:10:3-15:17:writable] Warning: Pure function 'WarnFnImpure.viaCounter' contains a call to impure function 'WarnFnImpure.counter'.",
+    "equations": 1,
+    "variables": 1,
+    "completed": true,
+    "ok": true,
+    "produced_result": true
+  },
+  "FnUnset": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of FnUnset completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "",
+    "equations": 1,
+    "variables": 1,
+    "completed": true,
+    "ok": true,
+    "produced_result": true
+  },
+  "FnHoldExt": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of FnHoldExt completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+    "diag": "[<OMC-SRC>:writable] Error: Derivative of expression \"T = 20.0 + 2.0 * FnHoldExt.erfC(time / 3600.0 - 2.0)\" w.r.t. \"time\" is non-existent.\n[<REPO>/src/Modelica/language-experiments/arrays/FnHoldExt.mo:13:3-13:42:writable] Error: Internal error \nDifferentiate.differentiateEquationTime failed for T = 20.0 + 2.0 * FnHoldExt.erfC(time / 3600.0 - 2.0)\nError: Internal error - IndexReduction.pantelidesIndexReduction failed!\nError: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!",
+    "equations": 2,
+    "variables": 2,
+    "completed": true,
+    "ok": false,
+    "produced_result": false
+  }
+}

@@ -17,7 +17,7 @@ def _(mo):
     mo.md("""
     # 配列と for 方程式: 壁を N 個のセルに分け、式の数を数える
 
-    ページ: [L1-1 配列と for 方程式](../../book/deep-dive/language/l1-1-arrays-for.md)・[L1-2 record・enumeration・型の別名](../../book/deep-dive/language/l1-2-record-enum.md)・[L2-1 配列の規則と条件付き宣言](../../book/deep-dive/language/l2-1-array-rules.md)。確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)。
+    ページ: [L1-1 配列と for 方程式](../../book/deep-dive/language/l1-1-arrays-for.md)・[L1-2 record・enumeration・型の別名](../../book/deep-dive/language/l1-2-record-enum.md)・[L2-1 配列の規則と条件付き宣言](../../book/deep-dive/language/l2-1-array-rules.md)・[L2-2 関数の規則](../../book/deep-dive/language/l2-2-functions.md)。確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)。
 
     - 動かすもの: セルの数 N と時刻（断面の図）、壊したモデルの選択（診断の文）、omc のボタン（モデルを実際に動かす）。
     - 見るもの: checkModel が数える式と変数の数、連続の解析解との最大誤差と、N を 2 倍にしたときの次数、壊したモデルの診断。
@@ -193,6 +193,7 @@ def _(dd, mo):
         "",
         "`src/Modelica/language-experiments/arrays/` のモデルを、1 つずつ omc で検査し、実行する（WallDirect と WallFaceFlux の 5 つの N、WallSteady の 3 つの N、ArrayOps、RangeProbe、元の `RangeProbe` から分けた範囲の式の 5 つ（版で結果が変わるかもしれない形。要求しない）、壊したモデル 4 つと、WallDirect の N = 1）。",
         "L1-2 の LayerTable・LayerFlat・NodeRecord・EnumProbe と壊したモデル 3 つ、版で結果が変わるかもしれない TypeMinViolated、L2-1 の WallSlice・WallIfN・CondLoad・SliceProbe・SizeInferred と壊したモデル 4 つ、版で変わるかもしれない SliceEnd と `-override` の 2 つも動かす。",
+        "L2-2 の FnWallG・FnRecord・FnDefaults・FnInterp（状態の応答を厳密解と比べる）と、型の合わない呼び出し（BrokenFnType）の「結果が出ない」は要求し、配列を返す関数・ベクトル化・関数を微分させる形・record を返す関数・規則の違反を検査で止める壊したモデル 7 つ（版で見逃すかもしれない形）は、結果が出たときだけ値を見る。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
@@ -217,7 +218,8 @@ def _(dd, mo, run_omc):
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
     _checks = (dd.guarded("L1-1", lambda: dd.arrays_live_all()) + dd.guarded("L1-2", lambda: dd.arrays_l12_live_all()) + dd.guarded("L1-2（版で変わる形）", lambda: dd.arrays_l12_version_dependent())
-               + dd.guarded("L2-1", lambda: dd.arrays_l21_live_all()) + dd.guarded("L2-1（版で変わる形）", lambda: dd.arrays_l21_version_dependent()))
+               + dd.guarded("L2-1", lambda: dd.arrays_l21_live_all()) + dd.guarded("L2-1（版で変わる形）", lambda: dd.arrays_l21_version_dependent())
+               + dd.guarded("L2-2", lambda: dd.arrays_l22_live_all()) + dd.guarded("L2-2（版で変わる形）", lambda: dd.arrays_l22_version_dependent()))
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -386,11 +388,111 @@ def _(dd, mo):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _c = {r["model"]: r for r in dd.read_rows("arrays", "l22_counts.csv")}
+    _e = {(r["model"], r["quantity"]): float(r["max_error_vs_exact_all_rows"]) for r in dd.read_rows("arrays", "l22_errors.csv")}
+    mo.md("\n".join([
+        "## L2-2: 関数で壁と空気の式を書く",
+        "",
+        "`function` は入力・出力・`protected` の局所変数と `algorithm` 節だけで書く。`wallG` は層の厚さ `d[:]` と熱伝導率 `k[:]` の配列を受け、`size(d, 1)` 回の `for` で `sum(d/k)` を作って `1/R` を返す。同じ関数を 3 層の壁と 2 層の壁に呼ぶ。",
+        "",
+        "関数の呼び出しは式の数を変えない。式 1 本が、関数の値を使う状態の式になる。",
+        "",
+        "| モデル | 式 | 変数 | 厳密解との最大誤差（手元の omc） |",
+        "| --- | --- | --- | --- |",
+        f"| FnWallG（3 層・2 層の壁） | {_c['FnWallG']['equations']} | {_c['FnWallG']['variables']} | {_e[('FnWallG', 'T3')]:.1e} K・{_e[('FnWallG', 'T2')]:.1e} K |",
+        f"| FnRecord（record を受けて 2 つ返す） | {_c['FnRecord']['equations']} | {_c['FnRecord']['variables']} | {_e[('FnRecord', 'T')]:.1e} K・{_e[('FnRecord', 'Tt')]:.1e} K |",
+        f"| FnDefaults（既定値つき・名前つきの呼び出し） | {_c['FnDefaults']['equations']} | {_c['FnDefaults']['variables']} | 相対 {_e[('FnDefaults', 'pDefault')]:.1e} |",
+        f"| FnInterp（表を読む線形補間） | {_c['FnInterp']['equations']} | {_c['FnInterp']['variables']} | {_e[('FnInterp', 'T')]:.1e} K |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    layers = mo.ui.dropdown(options={"1 層（コンクリート）": 1, "2 層（+ れんが）": 2, "3 層（+ 木）": 3}, value="3 層（+ 木）", label="壁の層")
+    hours_w = mo.ui.slider(1, 10, step=1, value=5, label="時間（h）", show_value=True, full_width=True)
+    mo.vstack([mo.md("## 対話 6: 層の数で壁のコンダクタンスと時定数が変わる\n\n`wallG` と同じ式を Python で書いた値。外が 0 から 1 K へ変わったあとの室温 `1 - exp(-G t / C)`（`C` は壁の面積あたりの熱容量）。"), layers, hours_w])
+    return hours_w, layers
+
+
+@app.cell(hide_code=True)
+def _(dd, hours_w, layers, mo):
+    _n, _t = layers.value, hours_w.value * 3600.0
+    _g = dd.A.wall_g(dd.A.FN_D3[:_n], dd.A.FN_K3[:_n])
+    mo.md("\n".join([
+        "| 量 | 値 |",
+        "| --- | --- |",
+        f"| 熱抵抗 R = sum(d/k) | {1.0 / _g:.4f} m²K/W |",
+        f"| コンダクタンス G = 1/R | {_g:.4f} W/(m²K) |",
+        f"| 時定数 C/G（C = {dd.A.FN_C:.0f} J/(m²K)） | {dd.A.FN_C / _g:.0f} s |",
+        f"| {hours_w.value} 時間後の室温 | {dd.A.fn_first_order(_g, dd.A.FN_C, _t):.4f} K |",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _h = {r["model"]: r for r in dd.read_rows("arrays", "l22_hold.csv")}
+    _lines = ["| モデル | 関数の導関数 | 結果 | T の最大誤差 | Q の最大誤差（W） |", "| --- | --- | --- | --- | --- |"]
+    for _m, _how in (("FnHoldSmooth", "omc が式から作る（なめらかな式）"), ("FnHoldRamp", "annotation(derivative = ...) で名指し"), ("FnHoldNoDer", "omc が式から作る（if だけの式）"),
+                     ("FnHoldInterp", "omc が式から作る（for と if の補間）"), ("FnHoldExt", "external の C 関数、導関数なし"), ("FnHoldExtDer", "external の C 関数 + derivative")):
+        _r = _h[_m]
+        _lines.append(f"| {_m} | {_how} | {'出た' if _r['produced_result'] == 'yes' else '出ない'} | " + (f"{float(_r['max_T_error']):.1e} | {float(_r['max_Q_error']):.1e} |" if _r["produced_result"] == "yes" else "- | - |"))
+    mo.md("\n".join([
+        "## L2-2: 状態でない変数を関数に決めさせると、関数が微分される",
+        "",
+        "`T = f(time)` と `C * der(T) = Q` の部屋。T は式で決まるので、`der(T)` を得るために omc は式を時間で微分する（指数の低減）。関数の中身が微分できないと、翻訳が止まる。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _d = dd.read_json("arrays", "l22_diag.json")
+    broken22 = mo.ui.dropdown(options={m: m for m in _d}, value="BrokenFnDer", label="関数のモデル（L2-2）")
+    mo.vstack([mo.md("## 対話 7: L2-2 の診断の文を読む\n\n手元の omc（1.28.0-dev.beta.2）の記録。`WarnFnImpure` は警告だけで結果が出る。"), broken22])
+    return (broken22,)
+
+
+@app.cell(hide_code=True)
+def _(broken22, dd, mo):
+    _x = dd.read_json("arrays", "l22_diag.json")[broken22.value]
+    mo.md("\n".join([
+        f"式 {_x['equations'] if _x['equations'] is not None else '-'} 本、変数 {_x['variables'] if _x['variables'] is not None else '-'} 個。結果は{'出た' if _x['produced_result'] else '出ない'}。",
+        "",
+        "```text",
+        _x["check_text"],
+        "",
+        _x["diag"],
+        "```",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.arrays_l22_record_checks()
+    _n, _bad = dd.require(_checks)
+    mo.md("\n".join([
+        "## L2-2: ページの数字との照合",
+        "",
+        "記録（`l22_*`）が、厳密に決まる量（式と変数の数、関数の値を通した状態の応答の厳密解、`Inline` の有無の最大差、導関数を使った熱量の厳密値、record の関数の値）と合っているかを見る。",
+        "",
+        f"比べた量 {_n} 件のうち、合わなかったのは {_bad} 件。",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 次に読む
 
-    - 関数の規則（配列を返す・record の生成関数）: L2-2（準備中）
+    - 外部の C の関数を書く側: L3-3（準備中）。関数の規則は [L2-2](../../book/deep-dive/language/l2-2-functions.md)
     - 式の過不足の直し方: L2-8（準備中）
     - 確かめる問い: [exercises/arrays.md](../../book/deep-dive/language/exercises/arrays.md)
     """)

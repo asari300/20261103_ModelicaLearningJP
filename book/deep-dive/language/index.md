@@ -4,7 +4,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 
 資料の位置づけと、段（L0〜L3）・ページの型は [掘り下げ資料とは](../README.md) にあります。ここでの段の割り当ては、その README の定義にそろえています（後の「段とページの一覧」）。
 
-**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7 を書き、書いたページは 9 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
+**書いたページだけが読めます。** 下の一覧で「状態」が「準備中」のページは、まだ書いていません。題・内容・前提・確かめ方の計画だけで、リンクはありません。書いたページから「あり」に変え、リンクを付けます（骨格を作った S248 の時点では、28 ページすべてが準備中でした。S249 で L1-1、S255 で L1-2 と L2-1、S256 で L1-5 と L2-8、S257 で L2-3 と L2-4、S260 で L1-3 と L2-7、S263 で L2-2 を書き、書いたページは 10 です）。章は増やさず（36 章のまま）、この資料の決定は [ADR-0013](../../../doc/adr/0013-language-deep-dive-series.md) にあります。ページの計画の元は [`doc/plan/language-deep-dive.csv`](../../../doc/plan/language-deep-dive.csv)、候補の根拠は [教材全体の「欠けている主題」の監査](../../../doc/audit/2026-12-25-curriculum-gaps.md)（候補 B01〜B10）です。
 
 ## 知りたいことから降りる
 
@@ -13,7 +13,7 @@ Modelica の言語の部品と、診断・検証・結果の扱いといった�
 | 知りたいこと | 読むページ |
 | --- | --- |
 | 多層壁や分割した配管を、同じ式の繰り返しでなく `for` と配列で書くには | [L1-1](l1-1-arrays-for.md)・[L2-1](l2-1-array-rules.md) |
-| パラメータの束・列挙型・型の別名を、どう定義して使うか。関数はどこまで書けるか | [L1-2](l1-2-record-enum.md)・L2-2（準備中） |
+| パラメータの束・列挙型・型の別名を、どう定義して使うか。関数はどこまで書けるか | [L1-2](l1-2-record-enum.md)・[L2-2](l2-2-functions.md) |
 | サーモスタットや運転の切り替えを `when` で書くには。滑らかに書き換えるには。状態機械は | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md)・L3-1（準備中） |
 | `checkModel` が通らない。式が足りない・多い・構造的に特異と言われた。初期化に失敗した | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md)・L2-9・L3-2（準備中） |
 | 名前がどこから来たのか分からない。`inner` が見つからないと言われた。`redeclare` が通らない | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) |
@@ -119,7 +119,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | ページ | 題 | 内容 | 前提 | 確かめ方 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | L2-1 | [配列の規則と条件付き宣言](l2-1-array-rules.md) | 配列の大きさが決まる規則・スライス・パラメータ依存の大きさ。条件付き宣言と if 方程式の釣り合いと、壊れたときの診断 | L1-1 | omc で実行（MSL だけ）・壊したモデルを omc に掛ける | あり |
-| L2-2 | 関数の規則 | 入力・出力・配列を返す関数・純粋な関数・derivative 注釈・record の生成関数。algorithm の代入の規則 | `03-language.md:60`・L1-2 | omc で実行（MSL だけ）・壊したモデルを omc に掛ける | 準備中 |
+| L2-2 | [関数の規則](l2-2-functions.md) | 入力・出力・配列を返す関数・純粋な関数・derivative 注釈・record の生成関数。algorithm の代入の規則 | `03-language.md:60`・L1-2 | omc で実行（MSL だけ）・壊したモデルを omc に掛ける | あり |
 | L2-3 | [名前の解決と import](l2-3-name-lookup.md) | 名前がどこから来たかを静的な探索の順に追う。import の 4 つの形と、同じ名前が衝突したときの診断 | `06-design.md:11` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
 | L2-4 | [inner・outer と置換の落とし穴](l2-4-inner-outer.md) | inner と outer の探索の規則と、inner が無いときの診断。redeclare と constrainedby が失敗する形 | `09-fluid-media.md:47`・`06-design.md:29` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | あり |
 | L2-5 | 単位と displayUnit | SI 型・unit・displayUnit・quantity の関係と、単位が合わないときの検査。表示の単位を替えても式は変わらないこと | `03-language.md:34` | 壊したモデルを omc に掛ける・omc で実行（MSL だけ） | 準備中 |
@@ -184,6 +184,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 | --- | --- | --- |
 | 壁を N 個のセルに分けたときの式と変数の数、誤差の次数、壊したモデルの診断 | [L1-1](l1-1-arrays-for.md) | `src/marimo/dd_language_arrays.py` |
 | 3 つの層を record の表と列挙型で書く式と変数の数、スライスと条件付き宣言の式の数、壊したモデルの診断 | [L1-2](l1-2-record-enum.md)・[L2-1](l2-1-array-rules.md) | `src/marimo/dd_language_arrays.py`（L1-1 と同じノート） |
+| 層の数を替えた壁のコンダクタンスと時定数（関数 wallG）、関数を微分させる 6 つの形、関数の中に書けない形の診断 | [L2-2](l2-2-functions.md) | `src/marimo/dd_language_arrays.py`（L1-1 と同じノート） |
 | 誤りの種類ごとの診断の段、縮小の各段の式と変数の数、式と未知数の対応（最大マッチング）、接続の誤りの結果 | [L1-5](l1-5-read-diagnostics.md)・[L2-8](l2-8-singular-systems.md) | `src/marimo/dd_language_diag.py` |
 | 名前を 5 か所に宣言したときの探索の順・import の 4 つの形・壊れた名前の診断、近い inner を読む部屋の温度・置換の落とし穴 | [L2-3](l2-3-name-lookup.md)・[L2-4](l2-4-inner-outer.md) | `src/marimo/dd_language_names.py` |
 | サーモスタットの帯と入切・事象の数、`pre`・`edge`・`reinit` の結果、事象を作らない書き方の事象・刻み・棄却の数 | [L1-3](l1-3-discrete-events.md)・[L2-7](l2-7-smooth-noevent.md) | `src/marimo/dd_language_events.py` |
@@ -192,7 +193,7 @@ L0 は章そのものです（章の本文は変えません）。章が簡略�
 
 | 持ち分 | ファイル | 種類 | 問いの数 |
 | --- | --- | --- | --- |
-| 配列と for 方程式・record と列挙型・配列の規則（L1-1・L1-2・L2-1） | [exercises/arrays.md](exercises/arrays.md) | 手計算・実行・誤り | 9 |
+| 配列と for 方程式・record と列挙型・配列の規則・関数の規則（L1-1・L1-2・L2-1・L2-2） | [exercises/arrays.md](exercises/arrays.md) | 手計算・実行・誤り | 12 |
 | 診断の読み方・式の過不足と構造的特異（L1-5・L2-8） | [exercises/diag.md](exercises/diag.md) | 手計算・実行・誤り | 6 |
 | 名前の解決と import・inner・outer と置換（L2-3・L2-4） | [exercises/names.md](exercises/names.md) | 手計算・実行・誤り | 6 |
 | 離散事象の書き方・不連続の滑らかな置き換え（L1-3・L2-7） | [exercises/events.md](exercises/events.md) | 手計算・実行・誤り | 6 |

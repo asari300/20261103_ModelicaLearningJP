@@ -181,3 +181,154 @@ def cond_max_error(result, with_gain):
 def max_diff_cells(a, b, n, pa='T', pb='T'):
     """2 つの壁モデルの結果の最大差（全部の行・全部のセル）。"""
     return max(abs(x - y) for i in range(1, n + 1) for x, y in zip(a[f'{pa}[{i}]'], b[f'{pb}[{i}]']))
+
+
+# --- L2-2 関数の規則（S263） ---------------------------------------------------------------------------------------------------------------
+# モデル FnWallG・FnRecord・FnDefaults・FnInterp・FnHold* の関数と同じ式を、Python で書き直したもの（厳密解は、関数の値を通した状態の応答）
+
+FN_D3, FN_K3 = (0.1, 0.1, 0.05), (1.4, 0.8, 0.12)
+FN_D2, FN_K2 = FN_D3[:2], FN_K3[:2]
+FN_C = 2e4
+FN_TOUT = 1.0
+FN_WALL_STOP = 36000.0
+
+
+def wall_g(d, k):
+    """FnWallG の関数 wallG: 直列の層の熱コンダクタンス 1 / sum(d/k)（W/(m2.K)）。"""
+    return 1.0 / sum(di / ki for di, ki in zip(d, k))
+
+
+def fn_first_order(g, c, t, tout=FN_TOUT):
+    """C dT/dt = G (Tout - T)、T(0) = 0 の厳密解。"""
+    return tout * (1.0 - math.exp(-g * t / c))
+
+
+def fn_wall_errors(result):
+    """FnWallG の 2 つの部屋の、厳密解との最大誤差（全部の行）。{'T3': , 'T2': }。"""
+    g3, g2 = wall_g(FN_D3, FN_K3), wall_g(FN_D2, FN_K2)
+    return {'T3': max(abs(v - fn_first_order(g3, FN_C, t)) for t, v in zip(result['time'], result['T3'])),
+            'T2': max(abs(v - fn_first_order(g2, FN_C, t)) for t, v in zip(result['time'], result['T2']))}
+
+
+def layer_gc(name='Concrete', d_scale=1.0):
+    """FnRecord の関数 layerGC（G = k/d、C = rho c d）。d_scale は層の厚さの倍率（halved は 0.5）。"""
+    k, rho, c, d = LAYERS[name]
+    d = d * d_scale
+    return k / d, rho * c * d
+
+
+def fn_record_errors(result):
+    """FnRecord の T（コンクリートの層）と Tt（半分の厚さ）の、厳密解との最大誤差（全部の行）。"""
+    out = {}
+    for col, scale in (('T', 1.0), ('Tt', 0.5)):
+        g, c = layer_gc('Concrete', scale)
+        out[col] = max(abs(v - fn_first_order(g, c, t)) for t, v in zip(result['time'], result[col]))
+    return out
+
+
+def psat(tc, a=17.62, b=243.12, p0=611.2):
+    """FnDefaults の関数 psat（Magnus 型。Pa、tc は degC）。"""
+    return p0 * math.exp(a * tc / (b + tc))
+
+
+FN_PSAT_TC = 20.0
+FN_PSAT_TAU = 600.0
+FN_PSAT = {'pDefault': psat(FN_PSAT_TC), 'pNamed': psat(FN_PSAT_TC, b=237.7, a=17.27), 'pFull': psat(FN_PSAT_TC, 17.62, 243.12, 600.0)}   # 呼び方ごとの飽和圧（Pa）
+
+
+def fn_defaults_errors(result, tau=FN_PSAT_TAU):
+    """FnDefaults・FnInline の 3 つの圧力の、厳密解 ps (1 - exp(-t/tau)) との最大誤差（全部の行）。圧力は 2000 Pa 台なので、ps で割った相対誤差で返す。"""
+    return {col: max(abs(result[col][i] - ps * (1.0 - math.exp(-t / tau))) for i, t in enumerate(result['time'])) / ps for col, ps in FN_PSAT.items()}
+
+
+def fn_vector_errors(result, tau=FN_PSAT_TAU):
+    """FnVector の p[1..3]（Tc = 5・15・25）の、厳密解との最大誤差（全部の行）を、psat(Tc) で割った相対誤差で返す。"""
+    return {i + 1: max(abs(result[f'p[{i + 1}]'][r] - psat(tc) * (1.0 - math.exp(-t / tau))) for r, t in enumerate(result['time'])) / psat(tc) for i, tc in enumerate((5.0, 15.0, 25.0))}
+
+
+FN_INTERP_T = (0.0, 3600.0, 7200.0, 10800.0, 14400.0)
+FN_INTERP_U = (0.0, 1.0, 1.0, 0.5, 0.5)
+FN_INTERP_TAU = 1800.0
+
+
+def interp(x, xs, ys):
+    """FnInterp の関数 interp（端は一定、内側は線形補間）。"""
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    for i in range(len(xs) - 1):
+        if xs[i] <= x < xs[i + 1]:
+            return ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i])
+
+
+def fn_interp_exact(t, xs=FN_INTERP_T, us=FN_INTERP_U, tau=FN_INTERP_TAU):
+    """tau dT/dt = u(t) - T、T(0) = 0、u は折れ線。区間ごとに u = u0 + s (t - t0) の厳密解をつないだ値（時刻 t の温度）。"""
+    temp = 0.0
+    for i in range(len(xs) - 1):
+        t0, t1 = xs[i], xs[i + 1]
+        s = (us[i + 1] - us[i]) / (t1 - t0)
+        u0 = us[i]
+        end = min(t, t1)
+        dt = end - t0
+        temp = u0 + s * (dt - tau) + (temp - u0 + s * tau) * math.exp(-dt / tau)
+        if t <= t1:
+            return temp
+    return temp   # 最後の区間のあとは一定の u
+
+
+def fn_interp_error(result):
+    """FnInterp の T の、折れ線の厳密解との最大誤差（全部の行）。"""
+    return max(abs(v - fn_interp_exact(t)) for t, v in zip(result['time'], result['T']))
+
+
+# 関数を微分させるモデル（T = 関数(time)、C der(T) = Q）。Q の厳密な値は C × 関数の導関数
+HOLD_C = 1e5
+HOLD_W = 2.0 * math.pi / 86400.0
+
+
+def hold_smooth(t):
+    """FnHoldSmooth: (T, Q)。T = 20 + 3 sin(w t)、Q = C 3 w cos(w t)。"""
+    return 20.0 + 3.0 * math.sin(HOLD_W * t), HOLD_C * 3.0 * HOLD_W * math.cos(HOLD_W * t)
+
+
+def hold_ramp(t):
+    """FnHoldRamp・FnHoldNoDer: 18 K（3600 s まで）、3600〜7200 s で 22 K への傾き 4/3600 K/s、そのあと 22 K。(T, Q)。"""
+    if t <= 3600.0:
+        return 18.0, 0.0
+    if t >= 7200.0:
+        return 22.0, 0.0
+    return 18.0 + 4.0 * (t - 3600.0) / 3600.0, HOLD_C * 4.0 / 3600.0
+
+
+HOLD_TABLE_T = (0.0, 3600.0, 7200.0, 10800.0, 14400.0)
+HOLD_TABLE_TS = (18.0, 18.0, 22.0, 22.0, 20.0)
+
+
+def hold_table(t):
+    """FnHoldInterp: 折れ線の設定温度 (T, Q)。区間の境界の時刻は Q が不連続なので、(T, None) を返す。"""
+    if t in HOLD_TABLE_T:
+        return interp(t, HOLD_TABLE_T, HOLD_TABLE_TS), None
+    for i in range(len(HOLD_TABLE_T) - 1):
+        if HOLD_TABLE_T[i] < t < HOLD_TABLE_T[i + 1]:
+            return interp(t, HOLD_TABLE_T, HOLD_TABLE_TS), HOLD_C * (HOLD_TABLE_TS[i + 1] - HOLD_TABLE_TS[i]) / (HOLD_TABLE_T[i + 1] - HOLD_TABLE_T[i])
+    return interp(t, HOLD_TABLE_T, HOLD_TABLE_TS), 0.0
+
+
+def hold_erf(t):
+    """FnHoldExt・FnHoldExtDer: T = 20 + 2 erf((t - 7200)/3600)、Q = C 2 (2/sqrt(pi)) exp(-u^2) / 3600。"""
+    u = (t - 7200.0) / 3600.0
+    return 20.0 + 2.0 * math.erf(u), HOLD_C * 2.0 * 2.0 / math.sqrt(math.pi) * math.exp(-u * u) / 3600.0
+
+
+def hold_errors(result, f):
+    """T と Q の厳密値との最大誤差（全部の行。f が Q を None と返す行（不連続な境界の時刻）は、Q だけ除く）。{'T': , 'Q': , 'rows_Q': Q を測った行数}。"""
+    et = eq = 0.0
+    rows = 0
+    for i, t in enumerate(result['time']):
+        tv, qv = f(t)
+        et = max(et, abs(result['T'][i] - tv))
+        if qv is not None:
+            eq = max(eq, abs(result['Q'][i] - qv))
+            rows += 1
+    return {'T': et, 'Q': eq, 'rows_Q': rows}

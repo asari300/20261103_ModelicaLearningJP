@@ -53,7 +53,7 @@ PROV = json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_uses_msl_410_only_and_has_an_experiment(self):
         files = sorted(MO.glob('*.mo'))
-        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenCondRef', 'BrokenEnumCompare', 'BrokenEnumIndex', 'BrokenExtraEq', 'BrokenIfVarying', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'BrokenRecordHalf', 'BrokenSliceSize', 'BrokenVarSize', 'CondLoad', 'EnumProbe', 'LayerFlat', 'LayerTable', 'NodeRecord', 'RangeProbe', 'RangeProbeOriginal', 'RangeSizeA', 'RangeSizeB', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'SizeInferred', 'SliceEnd', 'SliceProbe', 'TypeMinViolated', 'WallDirect', 'WallFaceFlux', 'WallIfN', 'WallSlice', 'WallSteady'])
+        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenCondRef', 'BrokenEnumCompare', 'BrokenEnumIndex', 'BrokenExtraEq', 'BrokenFnArgs', 'BrokenFnDer', 'BrokenFnEq', 'BrokenFnInput', 'BrokenFnSlot', 'BrokenFnTime', 'BrokenFnType', 'BrokenFnWhen', 'BrokenIfVarying', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'BrokenRecordHalf', 'BrokenSliceSize', 'BrokenVarSize', 'CondLoad', 'EnumProbe', 'FnArrayOut', 'FnDefaults', 'FnHoldExt', 'FnHoldExtDer', 'FnHoldInterp', 'FnHoldNoDer', 'FnHoldRamp', 'FnHoldSmooth', 'FnInline', 'FnInterp', 'FnRecord', 'FnRecordCopy', 'FnRecordOut', 'FnUnset', 'FnVector', 'FnWallG', 'LayerFlat', 'LayerTable', 'NodeRecord', 'RangeProbe', 'RangeProbeOriginal', 'RangeSizeA', 'RangeSizeB', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'SizeInferred', 'SliceEnd', 'SliceProbe', 'TypeMinViolated', 'WallDirect', 'WallFaceFlux', 'WallIfN', 'WallSlice', 'WallSteady', 'WarnFnImpure'])
         for p in files:
             text = p.read_text(encoding='utf-8')
             self.assertIn('uses(Modelica(version = "4.1.0"))', text, p.name)
@@ -418,6 +418,23 @@ def _():
     return [cnt[('WallIfN', 'N=1')][0], cnt[('WallIfN', 'N=1')][1], cnt[('WallIfN', 'N=8')][0], cnt[('WallIfN', 'N=8')][1], d['variables'], 0.5]
 
 
+@check('L2-2-1')
+def _():
+    r = 0.2 / 1.4 + 0.05 / 0.04
+    return [0.2 / 1.4, 0.05 / 0.04, r, 1.0 / r, 2e4 * r, 2e4 * r / 3600]
+
+
+@check('L2-2-2')
+def _():
+    return [A.psat(20), A.psat(25), A.psat(25) / A.psat(20), (A.psat(25) / A.psat(20) - 1.0) * 100.0, A.psat(20, b=237.7, a=17.27), A.psat(20, b=237.7, a=17.27) - A.psat(20)]
+
+
+@check('L2-2-3')
+def _():
+    h = {r['model']: r for r in rows('l22_hold.csv')}
+    return [float(h['FnHoldRamp']['max_Q_error']), float(h['FnHoldExtDer']['max_Q_error'])]
+
+
 NUM = re.compile(r'(?<![\w.^/])[-−]?\d+(?:\.\d+)?(?:e[+-]?\d+)?(?![\w])')
 
 
@@ -463,7 +480,7 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）arrays'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-1-1', 'L1-1-2', 'L1-1-3', 'L1-2-1', 'L1-2-2', 'L1-2-3', 'L2-1-1', 'L2-1-2', 'L2-1-3'])
+        self.assertEqual(list(self.problems), ['L1-1-1', 'L1-1-2', 'L1-1-3', 'L1-2-1', 'L1-2-2', 'L1-2-3', 'L2-1-1', 'L2-1-2', 'L2-1-3', 'L2-2-1', 'L2-2-2', 'L2-2-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
