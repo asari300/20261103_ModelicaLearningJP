@@ -1561,7 +1561,7 @@ def _al_run_omc(model, mods='', simulate=True, linearize_at=None, options=''):
     say(run)
     if run.get('result') is not None:
         times = run['result']['time']
-        print(f'LANG-DIAG|{label_of(run)}|rows: {len(times)}, last time: {times[-1]}')       # 行数は版・設定で変わりうる（最後の時刻が 2 行ある。L2-12）。1.27.2 の行数は、この行が出る次の run まで【未確認】
+        print(f'LANG-DIAG|{label_of(run)}|rows: {len(times)}, last time: {times[-1]}')       # 行数は版・設定で変わりうる（最後の時刻が 2 行ある。L2-12）。1.27.2 の行数は run 52568212029 のログで確かめた（8 回とも 102 行、最後の時刻 20000.0。S289）
     return run
 
 

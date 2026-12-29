@@ -1,0 +1,40 @@
+{
+ "omc": "v1.28.0-dev.beta.2+cmake",
+ "group": "cmp2",
+ "omc_returncode": 0,
+ "cases": {
+  "coarse_rel1e-4": {
+   "args": ", relTol=1e-4",
+   "stdout": "(true, {})\n\"\""
+  },
+  "coarse_rel1e-5": {
+   "args": ", relTol=1e-5",
+   "stdout": "(true, {})\n\"\""
+  },
+  "coarse_rel1e-6": {
+   "args": ", relTol=1e-6",
+   "stdout": "(true, {})\n\"\""
+  },
+  "coarse_rel1e-6_mm1e-6": {
+   "args": ", relTol=1e-6, relTolDiffMinMax=1e-6",
+   "stdout": "(true, {})\n\"\""
+  },
+  "tol6_default": {
+   "args": "",
+   "stdout": "(true, {})\n\"\""
+  },
+  "tol4_default": {
+   "args": "",
+   "stdout": "(true, {})\n\"\""
+  },
+  "tol4_range1e-6": {
+   "args": ", rangeDelta=1e-6",
+   "stdout": "(false, {\"onTime\", \"der(T)\", \"T\"})\n\"\""
+  },
+  "tol4_range1e-6_rel1e-6": {
+   "args": ", relTol=1e-6, relTolDiffMinMax=1e-6, rangeDelta=1e-6",
+   "stdout": "(false, {\"onTime\", \"der(T)\", \"T\"})\n\"\""
+  }
+ },
+ "stderr": ""
+}

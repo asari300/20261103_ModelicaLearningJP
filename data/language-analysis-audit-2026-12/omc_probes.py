@@ -13,6 +13,7 @@ Writes omc_probes_<group>.json.
 """
 import csv
 import json
+import math
 import re
 import subprocess
 import sys
@@ -122,6 +123,10 @@ def run_lin(tmp):
     return out
 
 
+def delta_value():
+    return math.sqrt(sys.float_info.epsilon * 20)
+
+
 def read_csv(path):
     with open(path, newline='', encoding='utf-8') as f:
         rd = csv.reader(f)
@@ -146,15 +151,40 @@ def run_cmp(tmp):
         mos.append(f'"@@diffvar_{tag}@@"; diffSimulationResults("ref_res.mat", "coarse_res.mat", "diffT_{tag}"{extra}, vars={{"T"}}); getErrorString(); "@@END@@";')
         mos.append(f'"@@diffheat_{tag}@@"; diffSimulationResults("ref_res.mat", "coarse_res.mat", "diffH_{tag}"{extra}, vars={{"heater"}}); getErrorString(); "@@END@@";')
     mos.append('"@@same@@"; diffSimulationResults("ref_res.mat", "ref_res.mat", "diff_same"); getErrorString(); "@@END@@";')
+    # the default of -deltaXLinearize written out (the guide: sqrt(DBL_EPSILON * 2e1)): does it give the recorded matrices?
+    delta = delta_value()
+    (tmp / 'delta_explicit').mkdir(exist_ok=True)
+    mos += ['setCommandLineOptions("--linearizationDumpLanguage=modelica"); getErrorString();', f'loadFile("{MODELS / "analysis/LinLoopPID.mo"}"); getErrorString();', f'cd("{tmp / "delta_explicit"}");',
+            f'"@@delta_explicit@@"; linearize(LinLoopPID, stopTime=0, simflags="-deltaXLinearize={delta!r}"); getErrorString(); "@@END@@";']
     script = tmp / 'cmp.mos'
     script.write_text('\n'.join(mos) + '\n', encoding='utf-8')
     done = subprocess.run(['omc', script.name], cwd=tmp, capture_output=True, text=True, timeout=1800)
-    stages = {m.group(1): m.group(2) for m in re.finditer(r'^"@@(\w+)@@"\n(.*?)^"@@END@@"$', done.stdout, re.S | re.M)}
+    stages = {m.group(1): m.group(2) for m in re.finditer(r'^"@@([\w-]+)@@"\n(.*?)^"@@END@@"$', done.stdout, re.S | re.M)}
     out = {'omc_returncode': done.returncode, 'stages': {k: scrub(v, tmp).strip() for k, v in stages.items()}, 'files': sorted(p.name for p in (tmp / 'cmp').iterdir())}
+    f = tmp / 'delta_explicit' / 'linearized_model.mo'
+    out['delta_explicit'] = {'value': delta_value(), 'file': scrub(f.read_text(encoding='utf-8'), tmp) if f.exists() else None}
     res = read_csv(tmp / 'cmp' / 'refcsv_res.csv')
     out['refcsv'] = {'rows': len(res['time']), 'time': res['time'], 'T': res['T'], 'heater': res['heater']}
     out['stderr'] = scrub(done.stderr, tmp)[-2000:]
     return out
+
+
+def run_cmp2(tmp):
+    """diffSimulationResults with tighter tolerances and with a worse result (tol4: a tolerance of 1e-4, switches up to 2.5 s late): can it tell the results apart?"""
+    ev = MODELS / 'events/ThermoWhen.mo'
+    (tmp / 'cmp2').mkdir(exist_ok=True)
+    mos = [f'loadFile("{ev}"); getErrorString();', f'cd("{tmp / "cmp2"}");']
+    for key, n, tol in (('ref', 200, '1e-10'), ('coarse', 30, '1e-10'), ('tol6', 200, '1e-6'), ('tol4', 200, '1e-4')):
+        mos.append(f'simulate(ThermoWhen, startTime=0, stopTime=20000, numberOfIntervals={n}, tolerance={tol}, method="dassl", outputFormat="mat", fileNamePrefix="{key}"); getErrorString();')
+    cases = [('coarse_rel1e-4', 'coarse', ', relTol=1e-4'), ('coarse_rel1e-5', 'coarse', ', relTol=1e-5'), ('coarse_rel1e-6', 'coarse', ', relTol=1e-6'), ('coarse_rel1e-6_mm1e-6', 'coarse', ', relTol=1e-6, relTolDiffMinMax=1e-6'),
+             ('tol6_default', 'tol6', ''), ('tol4_default', 'tol4', ''), ('tol4_range1e-6', 'tol4', ', rangeDelta=1e-6'), ('tol4_range1e-6_rel1e-6', 'tol4', ', relTol=1e-6, relTolDiffMinMax=1e-6, rangeDelta=1e-6')]
+    for tag, other, extra in cases:
+        mos.append(f'"@@{tag}@@"; diffSimulationResults("ref_res.mat", "{other}_res.mat", "d_{tag}"{extra}); getErrorString(); "@@END@@";')
+    script = tmp / 'cmp2.mos'
+    script.write_text('\n'.join(mos) + '\n', encoding='utf-8')
+    done = subprocess.run(['omc', script.name], cwd=tmp, capture_output=True, text=True, timeout=1800)
+    stages = {m.group(1): m.group(2) for m in re.finditer(r'^"@@([\w-]+)@@"\n(.*?)^"@@END@@"$', done.stdout, re.S | re.M)}
+    return {'omc_returncode': done.returncode, 'cases': {tag: {'args': extra, 'stdout': scrub(stages.get(tag, ''), tmp).strip()} for tag, _, extra in cases}, 'stderr': scrub(done.stderr, tmp)[-2000:]}
 
 
 def main():
@@ -165,7 +195,7 @@ def main():
     ver = subprocess.run(['omc', '--version'], capture_output=True, text=True).stdout.strip()
     assert '1.28.0-dev' in ver, ver
     out = {'omc': ver, 'group': group}
-    out.update({'lin': run_lin, 'cmp': run_cmp}[group](work))
+    out.update({'lin': run_lin, 'cmp': run_cmp, 'cmp2': run_cmp2}[group](work))
     (HERE / f'omc_probes_{group}.json').write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print('written', group)
 

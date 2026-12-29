@@ -7,7 +7,7 @@
   CI の 1.27.2 の写し（run 52532929014・52568212029）に合うこと
 - compare_results は、自前の走査（indep_analysis.max_difference）と 300 組の乱数の結果で同じ値を返す。端（NaN・長さの違い・空・重ならない時刻・3 行の同じ時刻）は自分の入力で突く
 
-omc を動かすのは data/language-analysis-audit-2026-12/omc_probes.py だけ（手元で 2 回）。
+omc を動かすのは data/language-analysis-audit-2026-12/omc_probes.py だけ（手元で 3 回。lin・cmp・cmp2 の群ごとに 1 回。写しは omc_probes_*.json）。
 """
 import csv
 import importlib.util
@@ -182,8 +182,8 @@ class IndependentLinearization(unittest.TestCase):
             self.assertAlmostEqual(float(num[-1] / den[-1]), {'0.05': 0.6, '0.2': 0.857, '0.5': 0.9375, '1.0': 0.968}[kp], delta=5e-4)
             self.assertAlmostEqual(15 * (1 - float(num[-1] / den[-1])), {'0.2': 2.143, '0.5': 0.938, '1.0': 0.484}.get(kp, 15 * (1 - float(num[-1] / den[-1]))), delta=1e-3)
         pi = {kp: IA.roots_real_poly(IA.char_poly(IA.loop('PI', {'Kp': kp})['A'])) for kp in ('0.05', '0.2', '0.5', '1.0')}
-        self.assertEqual([f'{pi["0.05"][0].real:.4g} {pi["0.05"][0].imag:.4g}'], ['-0.000125 -0.0007644'])
-        self.assertEqual([f'{pi["0.2"][0].real:.4g} {pi["0.2"][0].imag:.4g}'], ['-0.00035 -0.0006910'.replace('0.0006910', '0.000691')])
+        self.assertEqual(f'{pi["0.05"][0].real:.4g} {pi["0.05"][0].imag:.4g}', '-0.000125 -0.0007644')
+        self.assertEqual(f'{pi["0.2"][0].real:.4g} {pi["0.2"][0].imag:.4g}', '-0.00035 -0.000691')
         self.assertEqual([f'{z.real:.5g}' for z in pi['0.5']], ['-0.001', '-0.0006'])
         self.assertEqual([f'{z.real:.5g}' for z in pi['1.0']], ['-0.0028926', '-0.00020743'])
         wn = math.sqrt(3e-3 * 2e-4)
@@ -386,7 +386,7 @@ class CompareResultsAgainstTheOwnScan(unittest.TestCase):
             AL.compare_results(full, {'time': [], 'y': []}, ['y'], at='ref')
         with self.assertRaises(KeyError) as cm:
             AL.compare_results(full, {'time': [0.0, 1.0]}, ['y'])
-        self.assertIn("['time']", str(cm.exception).replace('"', "'")) if False else self.assertIn('time', str(cm.exception))
+        self.assertIn('time', str(cm.exception))
         with self.assertRaises(ValueError):
             AL.compare_results({'time': [0.0, 2.0, 1.0], 'y': [0.0, 1.0, 2.0]}, full, ['y'])
         # no overlap in time: nothing is measured, nothing is hidden: `compared` is 0 and `outside` counts every row (the largest difference of 0.0 alone would pass a check)
@@ -404,6 +404,202 @@ class CompareResultsAgainstTheOwnScan(unittest.TestCase):
         # the rows within time_tol are counted from the FIRST row of the group (not chained): 0, 0.6e-6 are one group, 1.2e-6 starts the next
         self.assertEqual(AL._groups([0.0, 0.6e-6, 1.2e-6, 5.0], 1e-6), [0, 0, 1, 2])
         self.assertEqual([len(g) for g in [IA.groups_of([0.0, 0.6e-6, 1.2e-6, 5.0], 1e-6)]], [3])
+
+
+# ---- 手元の omc の実験の記録（omc_probes.py が書いた JSON。omc は動かさない） --------------------------------------------------
+
+LINP = json.loads((AUDIT / 'omc_probes_lin.json').read_text(encoding='utf-8'))
+CMPP = json.loads((AUDIT / 'omc_probes_cmp.json').read_text(encoding='utf-8'))
+CMP2P = json.loads((AUDIT / 'omc_probes_cmp2.json').read_text(encoding='utf-8'))
+
+
+def a_matrix(text):
+    body = text.split('parameter Real A[n, n] =')[1].split('];')[0]
+    return [[float(x) for x in row.split(',')] for row in body.strip().lstrip('[').split(';')]
+
+
+def state_names(text):
+    return [m.group(1) for m in re.finditer(r"Real 'x_(.*?)' = x\[\d+\];", text)]
+
+
+def x0_of(text):
+    return [float(v) for v in re.search(r'parameter Real x0\[n\] = \{([^}]*)\};', text).group(1).split(',')]
+
+
+class OmcProbeRecords(unittest.TestCase):
+    """手元の omc 1.28.0-dev.beta.2 の実験。1.27.2 では動かしていない（ページもそう書く）。"""
+
+    def test_the_records_are_of_the_local_omc_and_succeeded(self):
+        for rec in (LINP, CMPP, CMP2P):
+            self.assertEqual(rec['omc_returncode'], 0)
+            self.assertEqual(rec['stderr'], '')
+        self.assertTrue(LINP['omc'].startswith('v1.28.0-dev.beta.2'))
+        for case in LINP['cases'].values():
+            self.assertTrue(case['file'] and 'parameter Real A[n, n]' in case['file'])
+            self.assertNotIn('/home/', json.dumps(case))
+
+    def test_the_states_are_in_the_order_of_the_names_not_of_the_declaration(self):
+        c = LINP['cases']
+        self.assertEqual(state_names(c['names_ab']['file']), ['xa', 'xb'])           # declared (xb, xa)
+        self.assertEqual(state_names(c['names_case']['file']), ['A', 'B', 'a', 'b'])  # declared (b, A, a, B): the capitals come first
+        self.assertEqual(state_names(c['names_idx']['file']), [f'x[{i}]' for i in range(1, 12)])
+
+    def test_without_stopTime_it_linearizes_at_the_experiment_StopTime(self):
+        c = LINP['cases']
+        self.assertIn('stopTime = 2e4', c['time_default']['stdout'])
+        self.assertIn('stopTime = 5000.0', c['time_5000']['stdout'])
+        self.assertIn('Linearization will be performed at point of time: 20000.000000', c['time_default']['stdout'])
+        self.assertIn('Linearization will be performed at point of time: 5000.000000', c['time_5000']['stdout'])
+        self.assertIn('Linearization will be performed at point of time: 0.000000', c['noflag']['stdout'])
+        for key, t_end in (('time_default', 20000.0), ('time_5000', 5000.0)):
+            self.assertAlmostEqual(x0_of(c[key]['file'])[0], IA.rad_trajectory(300.0, [t_end])[0], delta=1e-6)
+        self.assertNotAlmostEqual(x0_of(c['time_default']['file'])[0], 300.0, places=1)   # the guide's default 1.0 s would give 300.0
+
+    def test_the_default_linearization_writes_the_file_without_the_dump_flag(self):
+        # the guide (1.27) says the default of --linearizationDumpLanguage is none; the local 1.28.0-dev wrote the file anyway and listed the options
+        out = LINP['cases']['noflag']['stdout']
+        self.assertIn('Linear model is created at <TMP>/noflag/linearized_model.mo', out)
+        self.assertIn('The options are: --linearizationDumpLanguage=none, modelica, matlab, julia, python.', out)
+
+    def test_the_shapes_of_a_model_without_input_or_without_output_or_with_neither(self):
+        c = {k: v['file'] for k, v in LINP['cases'].items()}
+        self.assertIn('parameter Integer m = 1', c['io_in_only'])
+        self.assertIn('parameter Integer p = 0', c['io_in_only'])
+        self.assertIn('parameter Real C[p, n] = zeros(p, n);', c['io_in_only'])
+        self.assertIn('parameter Real D[p, m] = zeros(p, m);', c['io_in_only'])
+        self.assertIn('parameter Integer m = 0', c['io_out_only'])
+        self.assertIn('parameter Integer p = 1', c['io_out_only'])
+        self.assertIn('parameter Real B[n, m] = zeros(n, m);', c['io_out_only'])
+        self.assertIn('parameter Real u0[m] = zeros(0);', c['io_out_only'])
+        for key in ('io_in_only', 'io_out_only', 'io_noio'):
+            self.assertNotIn('Warning', LINP['cases'][key]['stdout'])
+        self.assertIn('parameter Integer m = 0', c['io_noio'])
+        self.assertIn('parameter Integer p = 0', c['io_noio'])
+
+    def test_the_error_of_the_default_linearization_depends_on_the_step_of_the_numerical_derivative(self):
+        want = IA.loop('PID')['A']
+        small = float(want[0][1])
+        self.assertEqual(small, 6e-7)
+        rel = {k: abs(a_matrix(LINP['cases'][k]['file'])[0][1] / small - 1) for k in LINP['cases'] if k.startswith('delta_')}
+        self.assertEqual({k: sci(v, 1) for k, v in rel.items()},
+                         {'delta_default': '9.2e-6', 'delta_1e-3': '1.1e-9', 'delta_1e-5': '4.0e-9', 'delta_1e-8': '4.2e-6', 'delta_1e-10': '4.7e-3', 'delta_1e-12': '2.8e-1'})
+        # the default step written out gives the same matrix to the last digit (the guide: sqrt(DBL_EPSILON * 2e1))
+        explicit = CMPP['delta_explicit']
+        self.assertAlmostEqual(explicit['value'], math.sqrt(sys.float_info.epsilon * 20), delta=0)
+        self.assertEqual(a_matrix(explicit['file']), a_matrix(LINP['cases']['delta_default']['file']))
+        # the record of the page is that default
+        self.assertEqual(a_matrix(LINP['cases']['delta_default']['file'])[0][1], LIN['LinLoopPID']['A'][0][1])
+        # the largest absolute difference of any element of the default LinLoopPID against the hand matrix: 3.1e-10 (the -1 elements), the 6e-7 one is 5.5e-12
+        got = a_matrix(LINP['cases']['delta_default']['file'])
+        self.assertEqual(sci(abs(got[0][1] - 6e-7), 1), '5.5e-12')
+        self.assertEqual(sci(max(abs(float(w) - g) for rw, rg in zip(want, got) for w, g in zip(rw, rg) if float(w) != 0), 1), '3.1e-10')
+
+    def test_the_reference_csv_of_the_probe_is_the_record_of_the_page(self):
+        r = IA.read_rows('ref')
+        self.assertEqual((CMPP['refcsv']['rows'], CMPP['refcsv']['time'], CMPP['refcsv']['T'], CMPP['refcsv']['heater']), (232, r['time'], r['T'], r['heater']))
+
+    def test_diffSimulationResults_calls_the_two_results_equal_where_compare_results_reads_3e_2_K(self):
+        for key in ('diff_default', 'diffvar_default', 'diffheat_default', 'diff_loose', 'diffvar_loose', 'diffheat_loose', 'same'):
+            self.assertTrue(CMPP['stages'][key].startswith('(true, {})'), key)
+        c = {k: v['stdout'] for k, v in CMP2P['cases'].items()}
+        for key in ('coarse_rel1e-4', 'coarse_rel1e-5', 'coarse_rel1e-6', 'coarse_rel1e-6_mm1e-6', 'tol6_default', 'tol4_default'):
+            self.assertTrue(c[key].startswith('(true, {})'), key)
+        for key in ('tol4_range1e-6', 'tol4_range1e-6_rel1e-6'):
+            self.assertTrue(c[key].startswith('(false, {'), key)
+            self.assertEqual(sorted(re.findall(r'"([^"]+)"', c[key].split('\n')[0])), ['T', 'der(T)', 'onTime'])
+        # the same two results, read by compare_results: 3.173e-2 K (the page)
+        ref, coarse = IA.read_rows('ref'), IA.read_rows('coarse')
+        self.assertEqual(sci(IA.max_difference(ref, coarse, 'T')[0]), '3.173e-2')
+
+
+# ---- CI の 1.27.2 の写し・台帳 ----------------------------------------------------------------------------------------------
+
+class NewRunCopy(unittest.TestCase):
+    def test_the_new_copy_is_the_old_one_plus_the_rows_lines(self):
+        old = csv_rows(CI / 'diag_run52532929014.csv')
+        new = csv_rows(CI / f'diag_run{NEW_RUN}.csv')
+        rows = [r for r in new if r['text'].startswith('rows:')]
+        self.assertEqual((len(old), len(new), len(rows)), (107, 115, 8))
+        self.assertEqual([(r['model'], r['text']) for r in new if not r['text'].startswith('rows:')], [(r['model'], r['text']) for r in old])
+        self.assertEqual({r['text'] for r in rows}, {'rows: 102, last time: 20000.0'})
+        self.assertEqual([r['model'] for r in rows], ['LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinRad(T0=300)', 'LinRad(T0=350)', 'LinNoIO'])
+        for model in {r['model'] for r in new}:
+            self.assertEqual([int(r['line']) for r in new if r['model'] == model], list(range(1, 1 + len([r for r in new if r['model'] == model]))))
+        self.assertTrue(all('/home/' not in r['text'] for r in new))
+
+    def test_the_rows_are_the_rows_of_the_local_record_for_the_five_models(self):
+        got = {r['model']: int(r['rows']) for r in csv_rows(DATA / 'response.csv')}
+        self.assertEqual(got, {m: 102 for m in ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID')})
+
+    def test_the_ledger_has_the_run_and_its_openmodelica_job(self):
+        runs = {r['run']: r for r in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_runs.csv')}
+        r = runs[NEW_RUN]
+        self.assertEqual((r['branch'], r['sha'], r['conclusion'], r['jobs'], r['jobs_not_success'], r['created_at']), ('main', '2116fd2', 'success', '15', '', '2026-12-29T16:51:41Z'))
+        jobs = [j for j in csv_rows(ROOT / 'data/ci-run-numbers-2026-12/ci_jobs.csv') if j['run'] == NEW_RUN]
+        self.assertEqual(len(jobs), 15)
+        self.assertEqual({j['conclusion'] for j in jobs}, {'success'})
+        self.assertEqual([j['job_id'] for j in jobs if j['job'] == 'openmodelica'], ['162653040360'])
+
+    def test_the_provenance_has_the_section_of_the_run(self):
+        prov = (CI / 'provenance.md').read_text(encoding='utf-8')
+        sec = prov.split('## run 52568212029')[1]
+        for s in ('162653040360', '2116fd2', 'rows: 102, last time: 20000.0', 'diag_run52568212029.csv', '【未確認】'):
+            self.assertIn(s, sec)
+
+
+class PagesAfterTheAudit(unittest.TestCase):
+    def test_the_lengths_are_within_the_limits_of_the_brief(self):
+        self.assertLessEqual(S.prose_chars(P6), 4000)
+        self.assertLessEqual(S.prose_chars(P10), 4000)
+        self.assertLessEqual(S.prose_chars(P12), 3900)
+
+    def test_ompython_is_no_longer_claimed(self):
+        # the guide page [1252] is the OMMatlab page: it does not contain the word OMPython
+        for page in (P6, P10):
+            self.assertNotIn('OMPython', prose(page))
+        refs = (ROOT / 'book/references.md').read_text(encoding='utf-8')
+        self.assertNotIn('OMPython・OMMatlab の節', refs)
+        self.assertNotIn('OMPython・OMMatlab の節', P10 + P6)
+        ledger = json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))
+        item = [x for x in ledger['sources'] if x['id'] == 1252][0]
+        self.assertNotIn('OMPython・OMMatlab', item['title'])
+
+    def test_l16_states_what_the_probes_and_the_new_run_show(self):
+        body = prose(P6)
+        for s in ('8 回の実行とも 102 行でした', '`-deltaXLinearize`', '大文字が小文字の前で、配列は添字の数の順でした',
+                  '渡さないと experiment の StopTime で、手引きの既定 1.0 ではありません',
+                  '表の 5 モデルで手計算と相対 1.9e-9 から 9.25e-6 ずれました', '絶対差は 5.5e-12', '刻みを 1e-3 にすると',
+                  '既定の値を明示しても同じ行列でした', '4.7e-3', '手元は旗なしでも書きました。1.27.2 は未確認'):
+            self.assertIn(s, body)
+        self.assertNotIn('1e-5 程度', body)
+        self.assertIn(f'run {NEW_RUN}', P6)
+        self.assertIn(f'data/language-ci-1272/diag_run{NEW_RUN}.csv', P6)
+        self.assertIn('[1340]', P6)
+        self.assertIn('Simulation Runtime Flags', P6)
+        self.assertNotIn('結果の行数（次の run から', P6)
+
+    def test_l210_filter_root_is_left_of_the_filter_pole(self):
+        z = IA.roots_real_poly(IA.char_poly(MODELS['LinLoopPID']['A']))[0].real
+        self.assertLess(z, -0.01)
+        self.assertEqual(f'{z:.4f}', '-0.0132')
+        self.assertIn('-1/Tf = -0.01` より左（`-0.0132`）にあります', P10)
+        self.assertNotIn('に近い値です', P10)
+
+    def test_l212_sixteen_pairs_and_the_typo(self):
+        self.assertIn('結果それぞれの中で時刻がちょうど等しい行の組は 16 組だけ', P12)
+        self.assertIn('5e-10 s 以内でずらして', P12)
+        self.assertIn('8 と 600 になりました', P12)
+        self.assertNotIn('600になりました', P12)
+        self.assertIn('omc_probes_cmp.json', P12)
+        self.assertIn('(true, {})', P12)
+
+    def test_the_new_source_is_in_the_list_and_the_ledger_and_the_count_table_agrees(self):
+        refs = (ROOT / 'book/references.md').read_text(encoding='utf-8')
+        self.assertRegex(refs, r'(?m)^\[1340\] https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/simulationflags.html — .*〔一部、2026-12-30〕$')
+        ledger = json.loads((ROOT / 'doc/research/sources-book.json').read_text(encoding='utf-8'))
+        item = [x for x in ledger['sources'] if x['id'] == 1340][0]
+        self.assertEqual((item['read_level'], item['checked_on']), ('partial', '2026-12-30'))
+        self.assertIn('-deltaXLinearize', item['evidence'])
 
 
 if __name__ == '__main__':

@@ -464,8 +464,8 @@ class PagesAndClaims(unittest.TestCase):
 
     def test_the_length_is_within_the_range_and_the_sources_are_cited(self):
         for text in (self.p6, self.p10):
-            self.assertTrue(2500 <= S.prose_chars(text) <= 3900, S.prose_chars(text))
-        for n in (1227, 1215, 1252):
+            self.assertTrue(2500 <= S.prose_chars(text) <= 4000, S.prose_chars(text))   # S289: 3900 から 4000 へ（監査の指示）
+        for n in (1227, 1215, 1252, 1340):
             self.assertIn(f'[{n}]', self.p6)
         for n in (1227, 1252):
             self.assertIn(f'[{n}]', self.p10)
@@ -479,7 +479,8 @@ class PagesAndClaims(unittest.TestCase):
             self.assertIn('1.28.0-dev.beta.2', text)
             self.assertIn('1.27.2', body)
             self.assertNotRegex(body, r'run\s*\d{6,}|\b5\d{10}\b')
-            self.assertEqual(set(re.findall(r'\b5\d{10}\b', src)), {CI_RUN})
+            # S289: L1-6 の出典は結果の行数を確かめた run 52568212029 も書く（その run の写しは tests/test_language_analysis_audit.py が見る）
+            self.assertEqual(set(re.findall(r'\b5\d{10}\b', src)), {CI_RUN} | ({'52568212029'} if text is self.p6 else set()))
             self.assertIn('data/language-ci-1272/diag_run52532929014.csv', src)
             self.assertIn('【未確認】', text)
 
@@ -503,10 +504,11 @@ class PagesAndClaims(unittest.TestCase):
 
     def test_the_l16_numerical_error_numbers_are_the_record(self):
         a = LIN['LinLoopPID']['A']
-        self.assertIn(f'`{a[0][0]!r}`'.replace("'", ''), self.p6)
-        self.assertIn('`-0.003699999986778255`', self.p6)
-        self.assertIn('相対 3.6e-9', self.p6)
-        self.assertIn('`5.9999445e-07` で相対 9.2e-6', self.p6)
+        self.assertEqual(f'{a[0][0]!r}', '-0.003699999986778255')   # S289: ページは `LinLoopPID` の A の 1 行目の値を書かなくなった（字数）。記録はここで確かめる
+        self.assertEqual(f'{abs(a[0][0] / -0.0037 - 1):.1e}', '3.6e-09')
+        self.assertIn('相対 1.9e-9 から 9.25e-6 ずれました。最大は `LinLoopPID` の 6e-7 の要素（`5.9999445e-07`）で、絶対差は 5.5e-12 です', self.p6)
+        self.assertEqual(f'{6e-7 - a[0][1]:.1e}', '5.5e-12')
+        self.assertEqual(f"{min(max(worst_relative(LIN[c][k], HAND[c][k]) for k in 'ABCD') for c in HAND):.1e}", '1.9e-09')
         self.assertAlmostEqual(a[0][1], 5.9999445e-07, delta=1e-14)
         self.assertEqual(f'{abs(a[0][1] / 6e-7 - 1):.1e}', '9.2e-06')
         self.assertIn('手計算との相対差は 1.8e-16', self.p6)
@@ -914,7 +916,7 @@ class StrictChecksWithoutOmc(unittest.TestCase):
         self.assertEqual(dd.failures(self.run_all(rad_x0_shift=1e-7)), [])
 
     def test_the_rows_of_each_result_are_printed_for_the_ci_log(self):
-        # S283: 行数と最後の時刻（1.27.2 の行数は、この行が出る次の run まで【未確認】）
+        # S283: 行数と最後の時刻（1.27.2 の行数は run 52568212029 のログで確かめた。S289）
         self.run_all()
         for label in ('LinRoom1', 'LinRoom2', 'LinLoopP', 'LinLoopPI', 'LinLoopPID', 'LinNoIO', 'LinRad(T0=300)', 'LinRad(T0=350)'):
             self.assertRegex(self.log, rf'LANG-DIAG\|{re.escape(label)}\|rows: \d+, last time: 20000\.0')
