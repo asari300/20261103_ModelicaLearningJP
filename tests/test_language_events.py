@@ -285,7 +285,9 @@ class Record(unittest.TestCase):
         self.assertEqual(E.rise_time(0, 1.0), 4000 * math.log(10 / 9))             # 矛盾が始まる 1 度（Thigh − Boost）に達する時刻
 
     def test_no_absolute_paths_or_build_paths_in_the_record(self):
-        for p in DATA.iterdir():
+        for p in DATA.rglob('*'):      # events/blocks/（S286）の記録も見る
+            if p.is_dir():
+                continue
             text = p.read_text(encoding='utf-8')
             self.assertNotIn('/home/', text, p.name)
             self.assertNotIn('/var/lib/jenkins', text, p.name)
@@ -465,8 +467,10 @@ def significant(token):
 def matches(token, value):
     body = token.lstrip('-')
     digits = re.split('e', body)[0].replace('.', '').lstrip('0')
-    want = float(token)
+    want = float(body)
     if value is None or not math.isfinite(value):
+        return False
+    if token.startswith('-') and not value < 0:       # 負の数は、値も負のときだけ合う（S286。大きさだけでなく向きも見る）
         return False
     low = len(digits.rstrip('0')) or 1
     for sig in range(low, max(low, len(digits)) + 1):
@@ -535,6 +539,23 @@ def _():
     return [s[0][0], c[0][0], c[0][0] - s[0][0], s[1][0], c[1][0], c[1][0] - s[1][0]]
 
 
+@check('L3-8-1')
+def _():
+    h, gain, phase = E.rc_response(2e-4)
+    return [h[0], h[1], gain, math.degrees(phase)]
+
+
+@check('L3-8-2')
+def _():
+    return [4.0 - 350.0 / 250.0, E.p_cut_time(250.0, 4.0, 350.0), E.p_control_exact(20000.0, 250.0, 4.0, 350.0)]
+
+
+@check('L3-8-3')
+def _():
+    runs = {(r['model'], r['mods']): r for r in csv.DictReader((DATA / 'blocks/blocks_runs.csv').open(newline='', encoding='utf-8'))}
+    return [float(runs[('BlkHyst', 'T0=4.5')]['onTime_end']), float(runs[('BlkHyst', 'T0=4.5,hyst.pre_y_start=true')]['onTime_end'])]
+
+
 @check('L3-1-2')
 def _():
     runs = {r['model']: r for r in csv.DictReader((DATA / 'sm_runs.csv').open(newline='', encoding='utf-8'))}
@@ -549,13 +570,14 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）events'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-3-1', 'L1-3-2', 'L1-3-3', 'L2-7-1', 'L2-7-2', 'L2-7-3', 'L3-1-1', 'L3-1-2'])
+        self.assertEqual(list(self.problems), ['L1-3-1', 'L1-3-2', 'L1-3-3', 'L2-7-1', 'L2-7-2', 'L2-7-3', 'L3-1-1', 'L3-1-2', 'L3-8-1', 'L3-8-2', 'L3-8-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-3 ', self.text)
         self.assertIn('## L2-7 ', self.text)
         self.assertIn('## L3-1 ', self.text)
+        self.assertIn('## L3-8 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 

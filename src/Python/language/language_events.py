@@ -35,9 +35,9 @@ def fall_time(a, b):
     return TAU * math.log((a - T_OFF) / (b - T_OFF))
 
 
-def segments(tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0):
-    """The stretches of the thermostat from T(0) = t0 with the heater on if t0 < tlow (else off): [(start, end, T at start, heater on)].  The last one ends at t_end."""
-    out, t, temp, on = [], 0.0, t0, t0 < tlow
+def segments(tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0, on0=None):
+    """The stretches of the thermostat from T(0) = t0 with the heater on if t0 < tlow (else off; `on0` sets it, for a start inside the band, L3-8): [(start, end, T at start, heater on)].  The last one ends at t_end."""
+    out, t, temp, on = [], 0.0, t0, (t0 < tlow if on0 is None else on0)
     while t < t_end:
         if on:
             dt = rise_time(temp, thigh) if temp < thigh else 0.0
@@ -51,26 +51,26 @@ def segments(tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0):
     return out
 
 
-def switch_times(tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0):
+def switch_times(tlow=TLOW, thigh=THIGH, t_end=STOP, t0=0.0, on0=None):
     """[(time, 'off' or 'on')]: the times at which the heater switches (before t_end)."""
-    segs = segments(tlow, thigh, t_end, t0)
+    segs = segments(tlow, thigh, t_end, t0, on0)
     return [(s[0], 'on' if s[3] else 'off') for s in segs[1:]]
 
 
-def temperature(t, tlow=TLOW, thigh=THIGH, t0=0.0):
+def temperature(t, tlow=TLOW, thigh=THIGH, t0=0.0, on0=None):
     """The exact room temperature at time t."""
     if t <= 0.0:
         return t0
-    for start, end, temp, on in segments(tlow, thigh, t, t0):
+    for start, end, temp, on in segments(tlow, thigh, t, t0, on0):
         if start <= t <= end:
             goal = T_ON if on else T_OFF
             return goal + (temp - goal) * math.exp(-(t - start) / TAU)
     raise ValueError(t)
 
 
-def on_time(t, tlow=TLOW, thigh=THIGH, t0=0.0):
+def on_time(t, tlow=TLOW, thigh=THIGH, t0=0.0, on0=None):
     """The time the heater has been on until t (the state `onTime` of the models)."""
-    return sum(min(end, t) - start for start, end, _, on in segments(tlow, thigh, t, t0) if on and start < t)
+    return sum(min(end, t) - start for start, end, _, on in segments(tlow, thigh, t, t0, on0) if on and start < t)
 
 
 def period(tlow=TLOW, thigh=THIGH):
@@ -265,3 +265,95 @@ def clocked_temperature(t, dt, tlow=TLOW, thigh=THIGH, t0=0.0):
 
 def clocked_on_time(t, dt, tlow=TLOW, thigh=THIGH, t0=0.0):
     return sum(min(end, t) - start for start, end, _, on in clocked_segments(dt, tlow, thigh, t, t0) if on and start < t)
+
+
+# --- L3-8: the same room with MSL blocks (Blocks.Logical, Blocks.Nonlinear, Blocks.Math) and the first-order response in Complex (S286) -------------------
+
+KP, TSET, QMAX_P = 250.0, 4.0, 500.0     # BlkLimiter, BlkPBlocks, BlkMinMax: gain (W/K), set point (degC), largest heater power (W)
+
+
+def p_control_exact(t, kp=KP, tset=TSET, qmax=None):
+    """The room under the proportional controller Q = kp (tset - T) from T(0) = 0.  Without a limit it is one exponential toward kp tset / (G + kp) with the time constant C / (G + kp).
+    With the output cut to 0 .. qmax: the heater is at qmax until the room reaches tset - qmax / kp (an exponential toward T_out + qmax / G), then the same exponential as without the limit.
+    (Valid when kp tset > qmax and the equilibrium is above the cut point; the lower cut at 0 is never reached because T stays below tset.)"""
+    teq, tau2 = kp * tset / (G + kp), C / (G + kp)
+    if qmax is None or kp * tset <= qmax:
+        return teq * (1.0 - math.exp(-t / tau2))
+    cut, top = tset - qmax / kp, T_OUT + qmax / G
+    t1 = TAU * math.log((top - 0.0) / (top - cut))
+    if t <= t1:
+        return top * (1.0 - math.exp(-t / TAU))
+    return teq + (cut - teq) * math.exp(-(t - t1) / tau2)
+
+
+def p_cut_time(kp=KP, tset=TSET, qmax=QMAX_P):
+    """The time at which the limited controller leaves the cut (the output falls below qmax)."""
+    cut, top = tset - qmax / kp, T_OUT + qmax / G
+    return TAU * math.log(top / (top - cut))
+
+
+def cmul(a, b):
+    """Complex product as Complex.'*'.multiply writes it (Complex 4.1.0): (re1 re2 - im1 im2, re1 im2 + im1 re2).  Pairs (re, im)."""
+    return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+
+def cdiv(a, b):
+    """Complex quotient as Complex.'/' writes it (Complex 4.1.0).  Pairs (re, im)."""
+    d = b[0] * b[0] + b[1] * b[1]
+    return ((a[0] * b[0] + a[1] * b[1]) / d, (-a[0] * b[1] + a[1] * b[0]) / d)
+
+
+def rc_response(w, tau=10000.0):
+    """The first-order room H(jw) = 1 / (1 + j w tau): (re, im), gain, phase (rad), by the written-out Complex arithmetic."""
+    h = cdiv((1.0, 0.0), (1.0, w * tau))
+    return h, math.hypot(*h), math.atan2(h[1], h[0])
+
+
+def rc_closed_form(w, tau=10000.0):
+    """The same gain and phase without Complex: 1 / sqrt(1 + (w tau)^2) and -atan(w tau)."""
+    return 1.0 / math.sqrt(1.0 + (w * tau) ** 2), -math.atan(w * tau)
+
+
+# --- L3-8: what the Blocks packages of the standard library hold.  Counted by omc (getClassNames, getClassInformation) on Modelica 4.1.0; the tests read the record, not the library ---
+
+MSL_FOLDER = 'Modelica 4.1.0+maint.om'
+BLOCK_PACKAGES = ('Continuous', 'Discrete', 'Interaction', 'Interfaces', 'Logical', 'Math', 'MathBoolean', 'MathInteger', 'Noise', 'Nonlinear', 'Routing', 'Sources', 'Tables', 'Types')
+_INFO = re.compile(r'^\("([^"]*)", "(?:[^"\\]|\\.)*", (true|false), (true|false), (true|false), "([^"]*)", (true|false), (\d+),')
+# (key, file under the folder that holds the library folders, line, text that must be on that line).  The page cites these as path:line of the local copy (4.1.0+maint.om).
+BLOCK_ANCHORS = [
+    ('hysteresis', f'{MSL_FOLDER}/Blocks/Logical.mo', 508, 'block Hysteresis'),
+    ('hysteresis_pre_y_start', f'{MSL_FOLDER}/Blocks/Logical.mo', 513, 'parameter Boolean pre_y_start=false'),
+    ('hysteresis_assert', f'{MSL_FOLDER}/Blocks/Logical.mo', 523, 'assert(uHigh > uLow'),
+    ('hysteresis_y', f'{MSL_FOLDER}/Blocks/Logical.mo', 524, 'y = not pre(y) and u > uHigh or pre(y) and u >= uLow'),
+    ('onoff', f'{MSL_FOLDER}/Blocks/Logical.mo', 632, 'block OnOffController'),
+    ('onoff_pre_y_start', f'{MSL_FOLDER}/Blocks/Logical.mo', 645, 'parameter Boolean pre_y_start=false'),
+    ('onoff_y', f'{MSL_FOLDER}/Blocks/Logical.mo', 650, 'y = pre(y) and (u < reference + bandwidth/2)'),
+    ('limiter', f'{MSL_FOLDER}/Blocks/Nonlinear.mo', 7, 'block Limiter'),
+    ('limiter_strict', f'{MSL_FOLDER}/Blocks/Nonlinear.mo', 10, 'parameter Boolean strict=false'),
+    ('limiter_homotopy', f'{MSL_FOLDER}/Blocks/Nonlinear.mo', 12, 'LimiterHomotopy'),
+    ('complex_record', 'Complex 4.1.0+maint.om/package.mo', 2, 'operator record Complex'),
+    ('complex_constructor', 'Complex 4.1.0+maint.om/package.mo', 7, "operator 'constructor'"),
+    ('complex_multiply', 'Complex 4.1.0+maint.om/package.mo', 86, "operator '*'"),
+    ('complex_plus', 'Complex 4.1.0+maint.om/package.mo', 143, "operator function '+'"),
+    ('complex_divide', 'Complex 4.1.0+maint.om/package.mo', 155, "operator function '/'"),
+    ('complexmath_j', f'{MSL_FOLDER}/ComplexMath.mo', 5, 'constant Complex j'),
+    ('complexmath_exp', f'{MSL_FOLDER}/ComplexMath.mo', 464, 'function exp'),
+    ('complexmath_abs', f'{MSL_FOLDER}/ComplexMath.mo', 486, 'function abs'),
+    ('complexmath_arg', f'{MSL_FOLDER}/ComplexMath.mo', 497, 'function arg'),
+]
+
+
+def parse_class_info(text):
+    """(restriction, partial, line) from the text omc prints for getClassInformation(cls); None when it does not match.  The fields are
+    (restriction, comment, partialPrefix, finalPrefix, encapsulatedPrefix, sourceFile, fileReadOnly, lineStart, ...)."""
+    m = _INFO.match(text.strip())
+    return None if m is None else (m.group(1), m.group(2) == 'true', int(m.group(7)))
+
+
+def check_block_anchors(root):
+    """[(key, file, line, text)] whose text is not on the line any more.  `root` is the folder that holds the library folders."""
+    bad = []
+    for key, rel, line, expect in BLOCK_ANCHORS:
+        if expect not in (Path(root) / rel).read_text(encoding='utf-8').splitlines()[line - 1]:
+            bad.append((key, rel, line, expect))
+    return bad

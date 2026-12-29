@@ -15,12 +15,12 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    # サーモスタットを when で書き、切り替えを滑らかに置き換え、状態機械で書き比べる
+    # サーモスタットを when で書き、切り替えを滑らかに置き換え、状態機械と MSL の部品で書き比べる
 
-    ページ: [L1-3 離散事象の書き方](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7 不連続の滑らかな置き換え](../../book/deep-dive/language/l2-7-smooth-noevent.md)・[L3-1 状態機械](../../book/deep-dive/language/l3-1-state-machines.md)。確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)。
+    ページ: [L1-3 離散事象の書き方](../../book/deep-dive/language/l1-3-discrete-events.md)・[L2-7 不連続の滑らかな置き換え](../../book/deep-dive/language/l2-7-smooth-noevent.md)・[L3-1 状態機械](../../book/deep-dive/language/l3-1-state-machines.md)・[L3-8 Blocks と Complex の部品選び](../../book/deep-dive/language/l3-8-blocks-complex.md)。確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)。
 
-    - 動かすもの: 帯の幅の選択（入切の時刻・周期・デューティは閉じた式）、滑らかな段の幅の選択（尖った切り替えとの差）、状態機械の時計の周期の選択（入切の遅れは閉じた式）、omc のボタン（モデルを実際に動かす）。
-    - 見るもの: 入切の数と事象の数、`when` と `if`・`pre` の同じ結果、`noEvent`・`smooth` の違いが出る事象・刻み・棄却の数、`when`・`StateGraph`・17 章の状態機械の式の数と入切の時刻。
+    - 動かすもの: 帯の幅の選択（入切の時刻・周期・デューティは閉じた式）、滑らかな段の幅の選択（尖った切り替えとの差）、状態機械の時計の周期の選択（入切の遅れは閉じた式）、MSL の部品の帯の幅・出力の上限・周波数の選択と `pre_y_start` のスイッチ（閉じた式と記録）、omc のボタン（モデルを実際に動かす）。
+    - 見るもの: 入切の数と事象の数、`when` と `if`・`pre` の同じ結果、`noEvent`・`smooth` の違いが出る事象・刻み・棄却の数、`when`・`StateGraph`・17 章の状態機械の式の数と入切の時刻、`Hysteresis`・`OnOffController`・`Limiter` と式で書いた形の結果と式の数、`Complex` で求めたゲインと位相。
     - 確かめること: 帯が狭いほど入切と事象が増える。事象を作らない書き方でも、結果の精度は変わらない。滑らかにした分の差は、幅の 2 乗で増える。`when` と `StateGraph` は連続の入切と同じ時刻で切り替わり、17 章の状態機械は時計の刻みに載って遅れる。
     """)
     return
@@ -179,7 +179,99 @@ def _(dd, mo, tick):
 
 @app.cell(hide_code=True)
 def _(dd, mo):
-    _checks = dd.events_record_checks() + dd.sm_record_checks()
+    _rows = dd.blocks_package_rows()
+    _lines = ["| パッケージ | ブロック | partial ブロック | そのほか | 下位パッケージのブロック |", "| --- | --- | --- | --- | --- |"]
+    _lines += [f"| `{_p}` | {_b} | {_pa} | {_o} | {_s} |" for _p, _b, _pa, _o, _s in _rows]
+    mo.md("\n".join([
+        "## スライド 5: MSL の Blocks の下の部品の数",
+        "",
+        "手元の omc（`getClassNames`・`getClassInformation`）で、MSL 4.1.0 の `Modelica.Blocks` の下を数えた（記録 `data/language-events/blocks/msl_blocks.csv`）。`Interfaces` は部品でなく、部品が `extends` する入出力の型。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _rows = {(r["model"], r["mods"]): r for r in dd.read_rows("events/blocks", "blocks_runs.csv")}
+    _lines = ["| モデル | 条件 | 式・変数 | 状態事象 | 刻み | 室温の最大誤差 | 入切の数 | 最初の入切（1 は入） | 暖房の時間（s） |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for (_m, _mods), _r in _rows.items():
+        _on = _r["on_at_start"] or "-"
+        _lines.append(f"| {_m} | {_mods or '-'} | {_r['equations']}・{_r['variables']} | {_r['state_events']} | {_r['steps']} | {float(_r['max_T_error_all_rows']):.1e} | {_r['switchings'] or '-'} | {_on} | {_r['onTime_end'] or '-'} |")
+    mo.md("\n".join([
+        "## スライド 6: 部品で組んだ形と式で書いた形",
+        "",
+        "`Hysteresis`・`OnOffController` のサーモスタットは、`ThermoWhen` と同じ入切。`Limiter` の P 制御は、式 1 本の `min`・`max` と同じ結果で、違いは式の数。`pre_y_start` は、帯の中から始めたときだけ最初の入切を決め、2 つの部品で向きが逆（`Hysteresis` の `y` は上の帯で真、`OnOffController` の `y` はヒーターそのもの）。",
+        "",
+        *_lines,
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    bl_band = mo.ui.dropdown(options={f"{w:g} 度": w for w in (0.2, 0.5, 1.0, 2.0, 3.0, 5.0)}, value="3 度", label="OnOffController の bandwidth")
+    bl_pre = mo.ui.switch(value=False, label="帯の中（4.5 度）から始め、pre_y_start を真にする")
+    mo.vstack([mo.md("## 対話 4: bandwidth と入切の数\n\n`reference` 4.5 度のまま `bandwidth` を変えたときの、`uLow`・`uHigh` と 20000 s までの入切の数（閉じた式。omc は使わない）。"), bl_band, bl_pre])
+    return bl_band, bl_pre
+
+
+@app.cell(hide_code=True)
+def _(bl_band, bl_pre, dd, mo):
+    _w = bl_band.value
+    _w, _lo, _hi, _n, _per = dd.blocks_band_rows(4.5, (_w,))[0]
+    _rec = {(r["model"], r["mods"]): r for r in dd.read_rows("events/blocks", "blocks_runs.csv")}
+    _a, _b = _rec[("BlkHyst", "T0=4.5")], _rec[("BlkHyst", "T0=4.5,hyst.pre_y_start=true")]
+    _c, _d = _rec[("BlkOnOff", "T0=4.5")], _rec[("BlkOnOff", "T0=4.5,ctrl.pre_y_start=true")]
+    _t = bl_pre.value
+    mo.md("\n".join([
+        f"`bandwidth` {_w:g} 度は `uLow` {_lo:g}・`uHigh` {_hi:g} と同じ帯で、20000 s までの入切は {_n} 回、周期は {_per:.2f} s。",
+        "",
+        f"帯の中の 4.5 度から始めるとき、`pre_y_start` を{'真' if _t else '既定の偽'}にした最初のヒーターは、`Hysteresis` が{'切' if _t else '入'}、`OnOffController` が{'入' if _t else '切'}。暖房の時間は{'それぞれ ' + _b['onTime_end'] + ' s と ' + _d['onTime_end'] + ' s' if _t else 'それぞれ ' + _a['onTime_end'] + ' s と ' + _c['onTime_end'] + ' s'}（手元の omc の記録）。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    bl_limit = mo.ui.dropdown(options={f"{q:g} W": q for q in (200.0, 350.0, 500.0, 800.0, 1000.0)}, value="500 W", label="Limiter の上限 uMax")
+    mo.vstack([mo.md("## 対話 5: 出力の上限と制限から出る時刻\n\nP 制御（Kp = 250 W/K、設定 4 度）の出力を 0〜上限に切る。上限のあいだ、室温は 上限 ÷ 50 W/K へ向かう指数（閉じた式。omc は使わない）。"), bl_limit])
+    return (bl_limit,)
+
+
+@app.cell(hide_code=True)
+def _(bl_limit, dd, mo):
+    _q, _cut, _t20000 = dd.blocks_limit_rows((bl_limit.value,))[0]
+    mo.md("\n".join([
+        (f"上限 {_q:g} W で出力が上限から離れるのは室温 {dd.EV.TSET - _q / dd.EV.KP:.2f} 度、{_cut:.2f} s。" if _cut is not None else f"上限 {_q:g} W は Kp × 設定 = {dd.EV.KP * dd.EV.TSET:g} W 以上なので、制限は働かない。"),
+        "",
+        f"20000 s の室温は {_t20000:.4f} 度（限度なしの平衡は {dd.EV.KP * dd.EV.TSET / (dd.EV.G + dd.EV.KP):.4f} 度）。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    bl_freq = mo.ui.dropdown(options={f"ω τ = {x:g}": x for x in (0.1, 0.5, 1.0, 2.0, 10.0)}, value="ω τ = 1", label="1 次の室の周波数")
+    mo.vstack([mo.md("## 対話 6: 周波数とゲイン・位相\n\n`H = 1 / (1 + jωτ)`（τ = 10000 s）の実部・虚部・ゲイン・位相を、`Complex` の割り算の式を書き写した関数で求める。omc は使わない。"), bl_freq])
+    return (bl_freq,)
+
+
+@app.cell(hide_code=True)
+def _(bl_freq, dd, mo):
+    _x, _re, _im, _g, _ph = dd.blocks_frequency_rows((bl_freq.value,))[0]
+    mo.md("\n".join([
+        f"ω τ = {_x:g}（ω = {_x / 10000.0:g} rad/s）で、H = {_re:.4f} {'-' if _im < 0 else '+'} {abs(_im):.4f}j、ゲイン {_g:.4f}、位相 {_ph:.3f} 度。",
+        "",
+        "ω τ = 1 でゲインは 1/√2、位相は −45 度。記録（`blocks_complex.csv`）の 3 つの周波数では、omc の値と閉じた式の差は最大 2.2e-16。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.events_record_checks() + dd.sm_record_checks() + dd.blocks_record_checks()
     _n, _bad = dd.require(_checks)
     mo.md("\n".join([
         "## ページの数字との照合",
@@ -205,6 +297,7 @@ def _(dd, mo):
         "",
         "`src/Modelica/language-experiments/events/` のモデルを 1 つずつ omc で検査し、実行する。状態（室温・積算時間・メーター）と、入切の変数・カウンター（`heater`・`nOn`・`nSwitch`・`nReset`）を必ず読み、厳密解と比べる。",
         "壊したモデルは「結果が出ない」を見る。`when` の条件が最初から真の形と、事象の反復が尽きる形は、結果が出たときだけ値を見る。状態機械は `SmWhen`（`when` と Integer）の状態だけを必ず見て、`StateGraph`・17 章の状態機械・壊した例は、1.27.2 で動いた run が無いので、起きたことを LANG-DIAG に出すだけ（最初の run のあとで必須に上げる）。事象の数・刻み・棄却は、ログに出すだけで比べない。",
+        "`events/blocks/`（L3-8）は 10 回動かす（サーモスタット 3・P 制御 3・Complex 1・壊した 3）。必須は室温と積算時間の厳密解との差、Complex の値（列が在るとき）、壊した 3 本が結果を出さないことだけで、式と変数の数・事象・切り替えの回数と時刻は LANG-DIAG に出すだけ。1.27.2 では未実行。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値で、版の既定に任せない。",
         "",
         "| 項目 | 値 |",
@@ -227,7 +320,7 @@ def _(dd, mo, run_omc):
     mo.stop(not (run_omc.value or dd.STRICT))
     assert dd.common.omc_path() or not dd.STRICT, "STRICT なのに omc が無い"
     mo.stop(dd.common.omc_path() is None, mo.md("**未実行**: omc が PATH に無い。上の記録を読む。"))
-    _checks = dd.events_live_all() + dd.guarded('events（版で変わる形）', dd.events_live_version_dependent) + dd.sm_live_all()
+    _checks = dd.events_live_all() + dd.guarded('events（版で変わる形）', dd.events_live_version_dependent) + dd.sm_live_all() + dd.blocks_live_all()
     _n, _bad = dd.require(_checks)
     _version = dd.O.omc_version()
     mo.md("\n".join([
@@ -246,6 +339,7 @@ def _(mo):
     ## 次に読む
 
     - 状態機械（`StateGraph`・仕様 17 章）: [L3-1](../../book/deep-dive/language/l3-1-state-machines.md)
+    - MSL の部品と `Complex`: [L3-8](../../book/deep-dive/language/l3-8-blocks-complex.md)
     - 事象でソルバーが止まる仕組み: [ソルバー L1-7](../../book/deep-dive/solvers/l1-7-dae-events.md)
     - 確かめる問い: [exercises/events.md](../../book/deep-dive/language/exercises/events.md)
     """)

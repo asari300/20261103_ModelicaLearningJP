@@ -19,7 +19,7 @@ L17,言語,継承 extends・置換 replaceable・redeclare・constrainedby,有,�
 L18,言語,Modelica.Media の使い方（Medium・ThermodynamicState・setState_・MoistAir）,有,説明・実行（hvac L3-1）,book/deep-dive/hvac/l3-1-moistair-media.md:13,MoistAir,,,B04,浅,L3-1
 L19,言語,Modelica.Fluid の部品（Machines・Valves・Vessels・Sources）,有,説明と実行（hvac L3-2・L3-3）,book/deep-dive/hvac/l3-3-network-pressure.md:34,ExpansionVessel,,,A03,浅,L3-2;L3-3
 L20,言語,CombiTimeTable・CSV と外部データの読み込み,有,説明・実行（language L2-11。CombiTimeTable の補間・外挿・開始時刻・テキストと CSV の表ファイル・壊した表の診断。気象ファイルは hvac L3-6。ExternData は読んでいない）,book/deep-dive/language/l2-11-time-tables.md:16,CombiTimeTable,CombiTimeTable;CombiTable;readRealMatrix;ExternData,,B09,無,lang:L2-11
-L21,言語,operator record・複素数 Complex,浅,名前だけ,book/chapters/07-msl.md:21,ComplexBlocks,,,-,浅,lang:L3-8
+L21,言語,operator record・複素数 Complex,有,説明・実行（language L3-8。`Complex` の演算子と `Real` から `Complex` への変換の規則を仕様 14.1・14.3・14.5 と MSL の `Complex.mo` で読み、1 次の室の 3 つの周波数のゲインと位相を omc の値と閉じた式で照合した。14.2・14.4・14.6・14.7 と `ComplexBlocks` の部品は読んでいない。1.27.2 では未実行）,book/deep-dive/language/l3-8-blocks-complex.md:52,operator record,,,-,浅,lang:L3-8
 L22,言語,未知数と方程式の数え方（checkModel・釣り合った model）,有,説明・実行・演習（03 章）,book/chapters/03-language.md:93,checkModel,,,-,有,
 L23,言語,構造的特異・過剰決定・不足決定の診断と直し方,有,説明・実行（language L2-8。足りない・多い・数は合うのに解けない形を作り、式と未知数の対応表と最大マッチングで原因の式を絞る。connect が作る式。Rumoca は solvers L3-4）,book/deep-dive/language/l2-8-singular-systems.md:72,構造的に特異,,,B06,浅,lang:L2-8
 L24,言語,診断のフラグ（-d=・-lv=・警告の読み方）,有,説明・実行（language L3-2。getErrorString・-d=・-lv= が診断を出す場所と、旗が足す行。版で変わる診断の表。初期化の失敗は L2-9。FMI の旗は optimization L3-2）,book/deep-dive/language/l3-2-diag-flags.md:16,setCommandLineOptions,,,B06,浅,lang:L3-2
@@ -29,7 +29,7 @@ L27,言語,OMEdit の使い方（図の作成・接続・結果の表示）,有,
 L28,言語,OMPython・.mos による自動化,有,実行した例（最適化の資料・付録）,book/deep-dive/optimization/l3-1-omc-override-sweep.md:68,OMPython,,,-,有,
 L29,言語,uses・ライブラリの版の読み方,有,説明と実行（11・12 章）,book/chapters/11-buildings.md:52,package.mo の uses,,,-,有,
 L30,言語,conversion・命名規則・Style Guide（ライブラリを書く側の規約。package.order は出典の行に出るだけ）,有,説明・数え（language L3-5。MSL 4.1.0 の命名の約束・package.order・version と uses と conversion・変換スクリプトの規則を、手元の写しを数えた記録と照合した。この教材のライブラリが守る約束と守らない約束の表つき。omc は動かしていない）,book/deep-dive/language/l3-5-library-conventions.md:1,package.order,conversion(;命名規則;スタイルガイド;Style Guide,,B10,無,lang:L3-5
-L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,浅,Continuous の 1 例だけ,book/chapters/06-design.md:84,Blocks.Continuous,,,-,浅,lang:L3-8
+L31,言語,Modelica.Blocks の部品の選び方（Logical・Nonlinear・Math・Sources）,有,説明・数え・実行（language L3-8。`Blocks` の下の部品の数を omc で数え、`Hysteresis`・`OnOffController`・`Limiter` を式で書いた形と比べた。`pre_y_start` の向きの違いと式の数の増え方つき。読んだ部品は `Logical.mo` の 2 つと `Nonlinear.mo` の 1 つだけ。1.27.2 では未実行）,book/deep-dive/language/l3-8-blocks-complex.md:1,Hysteresis,,,-,浅,lang:L3-8
 L32,言語,初期化（start・fixed・initial equation・整合初期値）,有,説明・実行・演習（03 章と掘り下げ L1-9）,book/deep-dive/solvers/l1-9-initialization.md:1,整合初期値,,,-,有,
 L33,言語,結果ファイル .mat の読み方と作図,有,説明・実行（language L1-7。csv と MATv4 の .mat の違い、標準ライブラリだけの読み手、dataInfo の符号、事象と終わりの時刻の 2 行、variableFilter、SVG の作図）,book/deep-dive/language/l1-7-result-files.md:19,6 つの行列,.mat の;scipy.io;DyMat;_res.mat,,B10,無,lang:L1-7
 P01,物理,湿り空気（絶対湿度・相対湿度・露点・湿球・比エンタルピー）,有,説明・実行（hvac L1-1 ほか）,book/deep-dive/hvac/l1-1-psychrometrics.md:24,露点,湿り空気;絶対湿度;相対湿度;露点;湿球;psychrometric;乾球,,A01,無,L1-1;L2-1
