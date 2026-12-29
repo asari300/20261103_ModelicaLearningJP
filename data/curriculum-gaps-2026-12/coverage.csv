@@ -105,7 +105,7 @@ D02,実務,デバッグの手順（最小例への縮小・段階的に足す・
 D03,実務,流向の反転・ゼロ流量・逆流の扱い,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:64,allowFlowReversal,,,A05,浅,L2-7
 D04,実務,正則化（regularization）・滑らかな置換（流量のゼロ付近）,有,説明・実行（hvac L2-7）,book/deep-dive/hvac/l2-7-flow-regularization.md:28,正則化,regularization;regularize;正則化の関数;m_flow_small,regularization;regularize;正則化の関数,A05,無,L2-7
 D05,実務,公称値（nominal）・スケーリング・流量の基準（m_flow_nominal）,有,説明・実行（hvac L2-6）,book/deep-dive/hvac/l2-6-nominal-values.md:14,m_flow_nominal,,,A05,浅,L2-6
-D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,無,,,,コンパイル時間;翻訳時間;プロファイラ;profiling,コンパイル時間;翻訳時間;プロファイラ,B10,無,lang:L2-13
+D06,実務,性能の測り方（翻訳時間・プロファイル・大規模モデル）,有,説明・実行（language L2-13。simulate の 7 つの時間・壁の大きさと時間・書き方と許容と出力と C の旗ごとの時間・プロファイラの読み方。手元の omc 1.28.0-dev.beta.2 で測り、1.27.2 では未実行）,book/deep-dive/language/l2-13-performance.md:64,プロファイラの読み方,コンパイル時間;翻訳時間;プロファイラ;profiling,,B10,無,lang:L2-13
 D07,実務,ライセンス・再配布・知財,有,説明（34・35 章）,book/chapters/34-ip-cases.md:5,ライセンス,,,-,有,
 M01,数値,数値積分（Euler から BDF まで・剛性・刻み制御・DAE・イベント）,有,掘り下げ 35 ページと演習（ソルバー）,book/deep-dive/solvers/index.md:11,L1,,,-,有,
 M02,数値,掃引・感度・同定・最適化・多目的・MPC・不確かさ,有,掘り下げ 40 ページと演習（最適化）,book/deep-dive/optimization/index.md:11,L1,,,-,有,

@@ -16945,6 +16945,27 @@
       "same_document_as": [],
       "read_level": "partial",
       "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1350,
+      "title": "OpenModelica 利用者の手引き 1.27: Modelica Performance Analyzer（掘り下げ language L2-13）",
+      "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/1.27/profiler.html",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "本文を取得（`curl -sL` で配布元の HTML を保存し、タグを外して読んだ。HTTP 200、33322 バイト。要約を経由していない）。`--profiling` の使い方、出力の `_prof.html`・`_prof.xml`、5〜25% の費用、`ProfilingTest` の例を読んだ。（S291）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "実行の性能の分析は、非線形方程式の系などを含むモデルで時間がかかるときに使う。`--profiling=blocks+html` などで、`<モデル名>_prof.html`（人が読む）と `_prof.xml`（XSL 変換・詳細）を作る。費用はおよそ 5〜25%。時間は実時間の時計で測り、ブロックの最大時間は文脈切り替えの影響を受ける。",
+      "same_document_as": [],
+      "read_level": "body",
+      "checked_on": "2026-12-30"
     }
   ],
   "existing_numbers_rechecked": [

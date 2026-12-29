@@ -126,7 +126,7 @@ CHECKS = [
     ('book/deep-dive/language/index.md', r'### L1 [^（\n]*（(\d+) ページ', ['lang1']),
     ('book/deep-dive/language/index.md', r'### L2 [^（\n]*（(\d+) ページ', ['lang2']),
     ('book/deep-dive/language/index.md', r'### L3 [^（\n]*（(\d+) ページ', ['lang3']),
-    ('README.md', r'(three) deep-dive reference sets \(35 pages on ODE/DAE solvers, 40 on optimization, sweeps and identification, (\d+) on the physics', ['dd_sets', 'hvac']),
+    ('README.md', r'(three|four) deep-dive reference sets \(35 pages on ODE/DAE solvers, 40 on optimization, sweeps and identification, (\d+) on the physics', ['dd_sets', 'hvac']),
     ('README.md', r'確かめる問い (\d+) 本（(\d+) 問）。監査は (\d+) 回で確認済みの指摘 (\d+) 件', ['hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
     ('HANDOFF.md', r'掘り下げ資料(\d+)つ（ソルバー(\d+)ページ、最適化(\d+)ページ、熱流体・設備の物理(\d+)ページ', ['dd_sets', 'sol', 'opt', 'hvac']),
     ('HANDOFF.md', r'熱流体・設備の物理の演習(\d+)本（(\d+)問）、監査(\d+)回（確認済みの指摘(\d+)件）', ['hvac_exfiles', 'hvac_q', 'hvac_audits', 'hvac_findings']),
@@ -158,7 +158,7 @@ def problems(rel, text, pattern, names, real):
     for hit in found:
         hit = (hit,) if isinstance(hit, str) else hit
         for number, name in zip(hit, names):
-            number = {'three': 3}.get(number, number)
+            number = {'three': 3, 'four': 4}.get(number, number)
             if int(number) != real[name]:
                 out.append(f'{rel}: {name} は文書に {number}、実物は {real[name]}（{pattern}）')
     return out
@@ -182,16 +182,16 @@ class EntryDocsCountsTest(unittest.TestCase):
         self.assertEqual(real['opt'], real['opt1'] + real['opt2'] + real['opt3'])
         self.assertEqual(real['hvac_plan'], real['hvac1'] + real['hvac2'] + real['hvac3'])
         self.assertGreaterEqual(real['hvac_plan'], 39)
-        # 計画の行数と書いたページの数が同じ（39 ページすべて書いた）。掘り下げ資料は 3 つ。演習は 16 本・117 問、監査は 9 回
+        # 計画の行数と書いたページの数が同じ（39 ページすべて書いた）。掘り下げ資料は 4 つ（language/ が 28 ページすべて書き終えて加わった、S291）。演習は 16 本・117 問、監査は 9 回
         self.assertEqual(real['hvac'], real['hvac_plan'])
-        self.assertEqual((real['dd_sets'], real['hvac_exfiles'], real['hvac_audits']), (3, 16, 9))
+        self.assertEqual((real['dd_sets'], real['hvac_exfiles'], real['hvac_audits']), (4, 16, 9))
         self.assertGreaterEqual(real['hvac_q'], 117)
         self.assertGreaterEqual(real['hvac_findings'], 191)
-        # 書いている途中の系列 language/（S248 の骨格、S249 から書き始め）は、準備中のページが残るうちは掘り下げ資料の数に入れない（3 つのまま、途中が 1 つ）。全ページを書いたら、文書の数と一緒に直す
-        self.assertEqual(real['dd_planned'], 1)
+        # 4 つ目の系列 language/（S248 の骨格、S249 から書き始め、S291 で 28 ページすべてを書いた）は、準備中のページが 0 になったので掘り下げ資料の数（4 つ）に入る。途中の系列は 0
+        self.assertEqual(real['dd_planned'], 0)
         self.assertEqual(real['lang_plan'], real['lang1'] + real['lang2'] + real['lang3'])
         self.assertEqual((real['lang_plan'], real['lang1'], real['lang2'], real['lang3']), (28, 7, 13, 8))
-        self.assertLessEqual(real['lang'], real['lang_plan'])
+        self.assertEqual(real['lang'], real['lang_plan'])
 
     def test_the_check_fails_on_the_stale_numbers_it_was_written_for(self):
         real = {'jobs': 15, 'sol': 35, 'opt': 40, 'nb': 62}

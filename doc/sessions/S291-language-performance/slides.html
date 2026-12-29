@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S291 言語の資料 L2-13 性能の測り方 — GlobeMode</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="GlobeMode S291 言語の資料 L2-13 性能の測り方">
+
+<section class="slide" id="S01">
+  <span class="tag">S291 · 2026-12-30 · 言語の資料</span>
+  <h1>L2-13「性能の測り方」</h1>
+  <p class="lead">28 ページめ。omc が段ごとに使う時間を、静かな機械で繰り返して測った。</p>
+  <div class="big">壁を 80 倍にしても、全体は <b>5.9 倍</b>。固定のコンパイルが大半だから。</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">目的</span>
+  <h1>やったこと</h1>
+  <ul>
+    <li><code>simulate</code> が返す 7 つの時間を、壁の大きさ・書き方・許容・出力・C の旗ごとに測った</li>
+    <li>3 回の中央値と開きで書き、1 回の差を違いと言わない</li>
+    <li>プロファイラの出力（<code>.json</code> と <code>.xml</code>）で、非線形の塊を変数に結びつけた</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">決定と理由</span>
+  <h1>決めたこと</h1>
+  <table>
+    <tr><th>項目</th><th>決定</th></tr>
+    <tr><td>測る条件</td><td>idle 70% 以上・load 2 以下・空き 3000 MB 以上・ほかの omc/core なし。外れたら「負荷あり」と印を付ける</td></tr>
+    <tr><td>試験</td><td>時間の値は照合しない。段の和 ≦ 全体、式の数が N、許容を締めると刻みが増える、など版に依らない関係だけ</td></tr>
+    <tr><td>1.27.2</td><td>未実行。CI は runner の速さがばらつくので時間を測らない</td></tr>
+    <tr><td>ノート</td><td>omc を呼ばず、記録を読む（3 つの入力部品）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">結果</span>
+  <h1>大きさと時間</h1>
+  <table>
+    <tr><th>N</th><th>全体 (s)</th><th>C のコンパイル</th><th>実行 (ms)</th></tr>
+    <tr><td>10</td><td>0.667</td><td>95%</td><td>13.7</td></tr>
+    <tr><td>50</td><td>0.724</td><td>92%</td><td>13.7</td></tr>
+    <tr><td>200</td><td>1.31</td><td>84%</td><td>54.3</td></tr>
+    <tr><td>800</td><td>3.91</td><td>75%</td><td>458</td></tr>
+  </table>
+  <p>手元の omc 1.28.0-dev.beta.2、3 回の中央値。</p>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">再現手順</span>
+  <h1>再現と検証</h1>
+  <pre><code>.venv/bin/python -m unittest tests.test_language_performance</code></pre>
+  <div class="kpis">
+    <div class="kpi"><span class="n">34</span><span class="l">記録した実行</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">繰り返し（大きさ・書き方）</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">1.27.2 での実行</span></div>
+  </div>
+</section>
+
+<section class="slide" id="S06">
+  <span class="tag">次回</span>
+  <h1>積み残し</h1>
+  <ul>
+    <li>1.27.2 で測るか（既定は測らない）</li>
+    <li>N = 800 の実行が刻みの比より長くなる理由は【未確認】</li>
+    <li>csv と mat の <code>T</code> が一致するかは、この回では確かめていない</li>
+  </ul>
+</section>
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+"name":"W",
+"prefix":"run",
+"date":"2026-12-30 05:31:31",
+"method":"dassl",
+"outputFormat":"csv",
+"outputFilename":"run_res.csv",
+"outputFilesize":242043,
+"overheadTime":1.9767e-05,
+"preinitTime":0.000285744,
+"initTime":0.000636141,
+"eventTime":2.766e-06,
+"outputTime":0.00344259,
+"jacobianTime":0.00018911,
+"totalTime":0.00671062,
+"totalStepsTime":1.973e-06,
+"totalTimeProfileBlocks":0.000507883,
+"numStep":119,
+"maxTime":0.0008829,
+"functions":[
+],
+"profileBlocks":[
+{"id":0,"ncall":8,"time":0.000056808,"maxTime":0.000056948},
+{"id":153,"ncall":2382,"time":0.000451075,"maxTime":0.000134568}
+]
+}
