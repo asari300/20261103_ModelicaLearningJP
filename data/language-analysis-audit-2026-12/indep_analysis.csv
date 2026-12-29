@@ -1,0 +1,62 @@
+quantity,value,how
+LinRoom1 states (omc order = by name),T,sorted names
+LinRoom1 denominator,1 0.0001,"sum of principal minors, exact fractions"
+LinRoom1 numerator,0 0.003,interpolation of H(s) D(s) at n + 1 rational points
+LinRoom1 H(0),30,N(0) / D(0)
+LinRoom1 poles,-0.0001+0j,quadratic / Cardano
+LinRoom1 y(20000),12.9699708,matrix exponential
+LinRoom2 states (omc order = by name),Tbedroom Tliving,sorted names
+LinRoom2 denominator,1 0.00082 7.6e-08,"sum of principal minors, exact fractions"
+LinRoom2 numerator,0 0 1.2e-06,interpolation of H(s) D(s) at n + 1 rational points
+LinRoom2 H(0),15.7895,N(0) / D(0)
+LinRoom2 poles,-0.00071348+0j -0.00010652+0j,quadratic / Cardano
+LinRoom2 y(20000),6.79234333,matrix exponential
+LinLoopP states (omc order = by name),T,sorted names
+LinLoopP denominator,1 0.0007,"sum of principal minors, exact fractions"
+LinLoopP numerator,0 0.0006,interpolation of H(s) D(s) at n + 1 rational points
+LinLoopP H(0),0.857143,N(0) / D(0)
+LinLoopP poles,-0.0007+0j,quadratic / Cardano
+LinLoopP y(20000),0.857142144,matrix exponential
+LinLoopPI states (omc order = by name),T xI,sorted names
+LinLoopPI denominator,1 0.0007 6e-07,"sum of principal minors, exact fractions"
+LinLoopPI numerator,0 0.0006 6e-07,interpolation of H(s) D(s) at n + 1 rational points
+LinLoopPI H(0),1,N(0) / D(0)
+LinLoopPI poles,-0.00035-0.000691014j -0.00035+0.000691014j,quadratic / Cardano
+LinLoopPI y(20000),1.00002932,matrix exponential
+LinLoopPID states (omc order = by name),T xI xf,sorted names
+LinLoopPID denominator,1 0.0137 7.6e-06 6e-09,"sum of principal minors, exact fractions"
+LinLoopPID numerator,0 0.0036 6.6e-06 6e-09,interpolation of H(s) D(s) at n + 1 rational points
+LinLoopPID H(0),1,N(0) / D(0)
+LinLoopPID poles,-0.013157+0j -0.000271489-0.000618324j -0.000271489+0.000618324j,quadratic / Cardano
+LinLoopPID y(20000),0.996574885,matrix exponential
+"LinLoopPI peak of the step on the 20 s grid (K, s)",1.29211 3360,matrix exponential
+"LinLoopPID peak of the step on the 20 s grid (K, s)",1.24576 3940,matrix exponential
+PI natural angular frequency wn (rad/s),0.000774597,sqrt(b Ki)
+P Kp=0.05 poles,-0.00025+0j,quadratic formula
+P Kp=0.05 H(0),0.6,N(0) / D(0)
+PI Kp=0.05 poles,-0.000125-0.00076444j -0.000125+0.00076444j,quadratic formula
+PI Kp=0.05 damping ratio,0.16137,(g + b Kp) / (2 wn)
+P Kp=0.2 poles,-0.0007+0j,quadratic formula
+P Kp=0.2 H(0),0.85714,N(0) / D(0)
+PI Kp=0.2 poles,-0.00035-0.00069101j -0.00035+0.00069101j,quadratic formula
+PI Kp=0.2 damping ratio,0.45185,(g + b Kp) / (2 wn)
+P Kp=0.5 poles,-0.0016+0j,quadratic formula
+P Kp=0.5 H(0),0.9375,N(0) / D(0)
+PI Kp=0.5 poles,-0.001+0j -0.0006+0j,quadratic formula
+PI Kp=0.5 damping ratio,1.0328,(g + b Kp) / (2 wn)
+P Kp=1.0 poles,-0.0031+0j,quadratic formula
+P Kp=1.0 H(0),0.96774,N(0) / D(0)
+PI Kp=1.0 poles,-0.0028926+0j -0.00020743+0j,quadratic formula
+PI Kp=1.0 damping ratio,2.001,(g + b Kp) / (2 wn)
+radiation slope A at T=300,-5.65e-05,-(4 Gr T^3 + Gc) / C
+radiation slope A at T=320,-6.8036e-05,-(4 Gr T^3 + Gc) / C
+radiation slope A at T=350,-8.825e-05,-(4 Gr T^3 + Gc) / C
+radiation T(20000 s) from 350 K (K),313.3468,"RK4, h = 1 s"
+radiation slope A at that T,-6.40327e-05,-(4 Gr T^3 + Gc) / C
+"ref vs coarse, T, at=ref (K, s)",0.03173 300,own scan
+"ref vs coarse, T, at=new (K, s)",0.0005895 666.667,own scan
+"ref vs coarse, T, at=both (K, s)",0.03173 300,own scan
+"ref vs coarse, heater, both, exact times",1,own scan
+"ref vs coarse, heater, both, tol 1e-6",0,own scan
+"ref vs tol6, T (K)",0.0001064,own scan
+exact switching times (s),3665.163 6437.752 8676.215 11448.804 13687.267 16459.855 18698.319,closed form per leg

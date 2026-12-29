@@ -432,6 +432,24 @@ S270 の写し `values_run52487171643.csv` の分:
 - この並びの代役（`tests/test_language_data_nodes.py` の `plus_pair`）を、節点の許容なしで表と比べると、`Tout` の最大差が 8、`Q` が 600 になる。S280 の最初の run（52545461330）で落ちた 2 件と同じ値。ただし、これは代役での再現で、52545461330 の csv の行を見たものではない。
 - 【未確認】なぜ 1.27.2 が節点を状態事象として探し、事象の行を節点より後に書くのか。ほかの表（別の節点・別の `Tolerance`）で同じずれになるか。
 
+## run 52568212029 の analysis の行数（S289、2026-12-30）
+
+写し: `diag_run52568212029.csv`（10 のラベル、115 行）。S283 が足した `rows:` の行が初めて出た run。取り方は上の run 52532929014 と同じ（`extract_ci_1272_analysis.py`）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52568212029（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・2116fd2 |
+| 日付 | 2026-12-29（run の作成 16:51 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162653040360） |
+| omc | OpenModelica 1.27.2 |
+
+読み取れること（この run のログに在る行だけ）:
+
+- 結果を書く 8 回の実行（`LinRoom1`・`LinRoom2`・`LinLoopP`・`LinLoopPI`・`LinLoopPID`・`LinRad(T0=300)`・`LinRad(T0=350)`・`LinNoIO`）は、どれも `rows: 102, last time: 20000.0`。手元の記録（`data/language-analysis/response.csv` の 5 モデル）の 102 行と同じ。
+- 前の写し（`diag_run52532929014.csv`）との違いは、この `rows:` の 8 行が増えただけ。ほかの行は同じ文面で、順も同じ（`tests/test_language_analysis_audit.py` が見る）。
+- 【未確認】`Linearization will be performed at point of time` の文（ノートは出していない）。1.27.2 で `--linearizationDumpLanguage` を付けないときの動き。
 ## run 52575472434（S288、2026-12-30）
 
 ファイル: `diag_run52575472434.csv`（列は上と同じ。`data/ext` の持ち分の 7 モデル、78 行）。L3-3（外部関数）の動く 4 つ（`ExtLoss`・`ExtLossH`・`ExtInterp`・`ExtObject`）と壊した 3 つ（`BrokenExtType`・`BrokenExtName`・`BrokenExtC`）の、最初のブロックを写した。

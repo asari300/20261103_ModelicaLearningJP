@@ -390,6 +390,9 @@ def compare_results(ref, new, columns, *, at='both', same_time='sides', time_tol
         missing = [c for c in ['time', *columns] if c not in res]
         if missing:
             raise KeyError(f'{name} has no column {missing} (it has {list(res)})')
+        short = [c for c in ['time', *columns] if len(res[c]) != len(res['time'])]
+        if short:          # S289: this was an IndexError for the result that is walked and a silent cut for the other one
+            raise ValueError(f'{name}: the column {short} has not as many values as time ({len(res["time"])})')
     cr = {c: curve(ref, c, c in hold, time_tol) for c in columns}
     cn = {c: curve(new, c, c in hold, time_tol) for c in columns}
     best = {c: Diff(0.0, None, None, None) for c in columns}
@@ -404,11 +407,15 @@ def compare_results(ref, new, columns, *, at='both', same_time='sides', time_tol
                     continue
                 a, b = (theirs, own[c][i]) if swapped else (own[c][i], theirs)          # a: ref, b: new
                 d = abs(a - b)
+                if d != d:          # S289: nan > best is false, so a NaN used to count as no difference.  The same NaN (or the same infinity) on both sides is none; a NaN against a number is infinite
+                    d = 0.0 if (a != a and b != b) or a == b else math.inf
                 s = scale.get(c) if isinstance(scale, dict) else scale
                 if s == 'point':
                     d = 0.0 if d == 0 else (d / abs(a) if a else math.inf)
                 elif s:
                     d /= s
+                if d != d:
+                    d = math.inf
                 compared += 1
                 if d > best[c].max:
                     best[c] = Diff(d, t, a, b)
