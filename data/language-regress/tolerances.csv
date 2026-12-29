@@ -2,8 +2,8 @@ name,value,kind,uses
 SAFETY,1000.0,Tolerance 倍,2
 TOL_L12,1e-09,絶対（値）,7
 TOL_NAMES,1e-09,絶対（値）,4
-EV_TOL_T,1e-06,絶対（K）,14
-EV_TOL_TIME,0.01,時刻（s）,6
+EV_TOL_T,1e-06,絶対（K）,16
+EV_TOL_TIME,0.01,時刻（s）,8
 EV_TOL_ENERGY,5.0,絶対（J）,4
 ANNOT_UNIT_TOL,1e-05,絶対（K）,5
 AL_RAD_TOL,1e-05,絶対（K）,4
@@ -11,7 +11,9 @@ AL_LIN_RTOL,0.0001,相対,11
 AL_SYMBOLIC_RTOL,1e-12,相対,1
 AL_RESP_OMC_TOL,0.0001,絶対（値）,1
 CMP_TIME_TOL,1e-06,時刻（s）,3
-SM_TOL_SWITCH,0.001,時刻（s）,1
+SM_TOL_SWITCH,0.001,時刻（s）,2
 DATA_TOL_T,1e-07,絶対（K）,9
 DATA_TOL_Y,1e-09,絶対（値）,3
+BL_TOL_COMPLEX,1e-12,絶対（値）,2
+BL_TOL_P,1e-07,絶対（K）,1
 NODE_TOL,0.001,時刻（s）,3

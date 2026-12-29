@@ -2214,3 +2214,146 @@ def ext_live_version_dependent():
 
 def ext_live_all():
     return ext_live_required()
+# --- events（S286。language L3-8 Blocks と Complex の部品選び） ---
+# 同じサーモスタットを MSL の Logical（Hysteresis・OnOffController）で、同じ P 制御を Math・Nonlinear の部品と式 1 本で、1 次の室の周波数応答を Complex で書く（events/blocks/）。
+# STRICT で必須: 連続な状態（T・onTime）の厳密解との最大誤差（全部の行）、Complex の値（列が在るものだけ）、壊した 3 本は結果が出ないこと。
+# LANG-DIAG に出すだけ: 式と変数の数（MSL の部品は版で数が変わりうる）・事象の数と種類・刻み・切り替えの回数と時刻・Boolean の出力の行・初期の入切（1.27.2 で動いたことのないモデルの不連続な量。S284）。
+BL_SHARE = 'events/blocks'
+# (モデル, mods, 入切の列, T の初期値, 初期の入切（None なら T < Tlow）, Tlow, Thigh)。refresh_language_blocks.py の THERMO と同じ並び（記録の 7 行）
+BL_THERMO = (('BlkHyst', '', 'heaterOn.y', 0.0, None, 3.0, 6.0), ('BlkHyst', 'T0=4.5', 'heaterOn.y', 4.5, True, 3.0, 6.0), ('BlkHyst', 'T0=4.5,hyst.pre_y_start=true', 'heaterOn.y', 4.5, False, 3.0, 6.0),
+             ('BlkOnOff', '', 'ctrl.y', 0.0, None, 3.0, 6.0), ('BlkOnOff', 'T0=4.5', 'ctrl.y', 4.5, False, 3.0, 6.0), ('BlkOnOff', 'T0=4.5,ctrl.pre_y_start=true', 'ctrl.y', 4.5, True, 3.0, 6.0),
+             ('BlkOnOff', 'band=1', 'ctrl.y', 0.0, None, 4.0, 5.0))
+BL_THERMO_LIVE = (BL_THERMO[0], BL_THERMO[2], BL_THERMO[3])          # STRICT で動かす 3 本
+BL_P = (('BlkLimiter', '', 500.0), ('BlkLimiter', 'lim.strict=true', 500.0), ('BlkPBlocks', '', None), ('BlkMinMax', '', 500.0), ('BlkMinMax', 'Qmax=1e9,Qmin=-1e9', None))
+BL_P_LIVE = (BL_P[0], BL_P[2], BL_P[3])                              # STRICT で動かす 3 本
+BL_BROKEN = ('BrokenBlkBand', 'BrokenBlkType', 'BrokenBlkComplex')
+BL_FREQ = (1e-5, 1e-4, 1e-3)          # rad/s。室の角周波数 1/tau（tau = 10000 s）の 0.1・1・10 倍
+BL_TOL_COMPLEX = 1e-12                # 倍精度の丸め（相対 1e-16）の 1e4 倍。手元の測定の最大差は 2.2e-16
+BL_TOL_P = 1e-7                       # K。Tolerance 1e-10 の 1000 倍（tolerance_of）。手元の測定の最大誤差は 1.8e-9
+BL_OMC_RUNS = len(BL_THERMO_LIVE) + len(BL_P_LIVE) + 1 + len(BL_BROKEN)      # STRICT の omc の実行の数（10）
+
+
+def _bl_run(model, mods=''):
+    run = run_language_model(BL_SHARE, model, mods=mods, flags=EV_STATS)
+    _events_say(run)
+    return run
+
+
+def _bl_thermo(model, mods, col, t0, on0, lo, hi):
+    out = []
+    run = _bl_run(model, mods)
+    label = label_of(run)
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T', 'onTime'], out):
+        return out
+    c = run['check']
+    err = max(abs(v - EV.temperature(t, lo, hi, t0, on0)) for t, v in zip(res['time'], res['T']))
+    out.append(at_most(f'{label} の室温の最大誤差（全部の行。事象の時刻の許容）', err, EV_TOL_T))
+    out.append(compare(f'{label} の積算時間（最後）', EV.on_time(EV.STOP, lo, hi, t0, on0), res['onTime'][-1], EV_TOL_TIME))
+    if col in res:       # Boolean の出力の列。値は版で違いうるので LANG-DIAG に出すだけ
+        got, ref = sm_switches(res, col, 1.0), EV.switch_times(lo, hi, EV.STOP, t0, on0)
+        sw_err = max((abs(a[0] - b[0]) for a, b in zip(got, ref)), default=0.0)
+        _sm_say(label, f"equations: {c['equations']}, variables: {c['variables']}, rows: {len(res['time'])}, on at start: {res[col][0]}, {len(got)} switchings (exact {len(ref)}), max switch time error {sw_err:.3g}")
+    else:
+        _sm_say(label, f'{col} の列が無い（この版の csv に在る列: {columns_of(res)}）')
+    return out
+
+
+def _bl_p(model, mods, qmax):
+    out = []
+    run = _bl_run(model, mods)
+    label = label_of(run)
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T'], out):
+        return out
+    c = run['check']
+    err = max(abs(v - EV.p_control_exact(t, qmax=qmax)) for t, v in zip(res['time'], res['T']))
+    _sm_say(label, f"equations: {c['equations']}, variables: {c['variables']}, rows: {len(res['time'])}, max |T - exact|: {err:.3g}")
+    out.append(at_most(f'{label} の室温の最大誤差（全部の行）', err, tolerance_of(BL_SHARE, model)))
+    return out
+
+
+def _bl_complex():
+    out = []
+    run = _bl_run('BlkComplex')
+    _sm_say('BlkComplex', f"equations: {run['check']['equations']}, variables: {run['check']['variables']}, has result: {run['result'] is not None}")
+    if run['result'] is None:        # Complex の演算子の展開は版で違いうる。結果が出ない版は、起きたことを残して落とさない（最初の 1.27.2 の run まで）
+        return [Check('BlkComplex は、この版では結果が出なかった（診断は LANG-DIAG。値は見ない）', 0.0, 0.0, 0.0, True)]
+    want = {}
+    for k, w in enumerate(BL_FREQ, 1):
+        want[f'gain{k}'], want[f'phase{k}'] = EV.rc_closed_form(w)
+    want['reBack'], want['imBack'] = EV.rc_response(BL_FREQ[1])[0]      # gain exp(j phase) で組み直した H(j / tau) = 0.5 - 0.5 j
+    got = last_values(run, list(want), out, optional=True)
+    _sm_say('BlkComplex', ', '.join(f'{n}: {v:.12g}' for n, v in got.items()))
+    return out + [at_most(f'BlkComplex の {n} と閉じた式の差', abs(got[n] - want[n]), BL_TOL_COMPLEX) for n in got]
+
+
+def _bl_broken(model):
+    run = _bl_run(model)
+    _sm_say(model, f"ok: {run['ok']}, check completed: {run['check']['completed']}, equations: {run['check']['equations']}, has result: {run['result'] is not None}")
+    return [Check(f'{model} は結果を出さない', 0.0, 1.0 if run['result'] is not None else 0.0, 0.0, run['result'] is None and not run['ok'])]
+
+
+def blocks_live_all():
+    """STRICT の照合。omc の実行は 10 回（thermostat 3・P 制御 3・Complex 1・壊した 3）。"""
+    out = []
+    for a in BL_THERMO_LIVE:
+        out += guarded(f'events/blocks の {a[0]}({a[1]})', lambda a=a: _bl_thermo(*a))
+    for model, mods, qmax in BL_P_LIVE:
+        out += guarded(f'events/blocks の {model}({mods})', lambda a=(model, mods, qmax): _bl_p(*a))
+    out += guarded('events/blocks の BlkComplex', _bl_complex)
+    for model in BL_BROKEN:
+        out += guarded(f'events/blocks の {model}', lambda m=model: _bl_broken(m))
+    return out
+
+
+def blocks_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。"""
+    out = []
+    rows = {(r['model'], r['mods']): r for r in read_rows(BL_SHARE, 'blocks_runs.csv')}
+    for model, mods, col, t0, on0, lo, hi in BL_THERMO:
+        r, tag = rows[(model, mods)], model + (f'({mods})' if mods else '')
+        out.append(at_most(f'{tag} の室温の最大誤差（全部の行）', float(r['max_T_error_all_rows']), EV_TOL_T))
+        out.append(compare(f'{tag} の積算時間（最後）', EV.on_time(EV.STOP, lo, hi, t0, on0), float(r['onTime_end']), EV_TOL_TIME))
+        out.append(compare(f'{tag} の切り替えの数', float(len(EV.switch_times(lo, hi, EV.STOP, t0, on0))), float(r['switchings']), 0))
+        out.append(at_most(f'{tag} の切り替えの時刻の最大誤差', float(r['max_switch_time_error']), SM_TOL_SWITCH))
+        out.append(compare(f'{tag} の最初の入切（1 は入）', 1.0 if (t0 < lo if on0 is None else on0) else 0.0, float(r['on_at_start']), 0))
+    for model, mods, qmax in BL_P:
+        r, tag = rows[(model, mods)], model + (f'({mods})' if mods else '')
+        out.append(at_most(f'{tag} の室温の最大誤差（全部の行）', float(r['max_T_error_all_rows']), BL_TOL_P))
+    for r in read_rows(BL_SHARE, 'blocks_complex.csv'):
+        w = float(r['w'])
+        gain, phase = EV.rc_closed_form(w)
+        for key, want in (('gain_omc', gain), ('phase_omc', phase), ('gain_cdiv', gain), ('phase_cdiv', phase)):
+            out.append(at_most(f'w = {w:g} の {key} と閉じた式の差（記録は有効数字 9 桁）', abs(float(r[key]) - want), 1e-8))
+    rebuilt = read_json(BL_SHARE, 'blocks_diag.json')['BlkComplex']['rebuilt']
+    out += [at_most(f'BlkComplex の {k} と 0.5 - 0.5 j の差（記録）', abs(rebuilt[k] - v), BL_TOL_COMPLEX) for k, v in zip(('reBack', 'imBack'), EV.rc_response(BL_FREQ[1])[0])]
+    return out
+
+
+def blocks_package_rows():
+    """MSL の Blocks の下の数（記録 msl_blocks.csv から）: [(package, blocks, partial blocks, other, blocks in sub-packages)]。"""
+    from collections import Counter
+    c = Counter()
+    for r in read_rows(BL_SHARE, 'msl_blocks.csv'):
+        sub = r['parent'] != ''
+        kind = 'block' if r['restriction'] == 'block' and r['partial'] == '0' else ('partial' if r['partial'] == '1' else 'other')
+        c[(r['package'], 'sub' if sub and kind == 'block' else kind)] += 1
+    names = sorted({p for p, _ in c})
+    return [(p, c[(p, 'block')], c[(p, 'partial')], c[(p, 'other')], c[(p, 'sub')]) for p in names]
+
+
+def blocks_band_rows(reference=4.5, widths=(0.2, 1.0, 3.0)):
+    """OnOffController の reference と bandwidth から、同じ入切の uLow・uHigh と、20000 s までの入切の数・周期（閉じた式。omc なし）。"""
+    return [(w, reference - w / 2, reference + w / 2, len(EV.switch_times(reference - w / 2, reference + w / 2)), EV.period(reference - w / 2, reference + w / 2)) for w in widths]
+
+
+def blocks_limit_rows(qmaxes=(200.0, 350.0, 500.0, 800.0, 1000.0)):
+    """P 制御（Kp = 250 W/K、設定 4 度）の出力の上限ごとの、制限から出る時刻と、20000 s の室温（閉じた式。omc なし）。上限が Kp × 設定 以上なら制限は働かない。"""
+    return [(q, None if q >= EV.KP * EV.TSET else EV.p_cut_time(EV.KP, EV.TSET, q), EV.p_control_exact(20000.0, qmax=q)) for q in qmaxes]
+
+
+def blocks_frequency_rows(ratios=(0.1, 0.5, 1.0, 2.0, 10.0), tau=10000.0):
+    """w tau = ratio のときの 1 / (1 + j w tau) の (ratio, 実部, 虚部, ゲイン, 位相（度）)。"""
+    import math
+    return [(x, *EV.rc_response(x / tau, tau)[0], EV.rc_response(x / tau, tau)[1], math.degrees(EV.rc_response(x / tau, tau)[2])) for x in ratios]

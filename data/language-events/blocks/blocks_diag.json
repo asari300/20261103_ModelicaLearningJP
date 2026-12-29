@@ -1,0 +1,141 @@
+{
+  "BlkHyst": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkHyst completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000569714s          reading init.xml\n|                 | |       | | |  0.000111342s          reading info.xml\n|                 | |       | | |  0.000200261s [  9.7%] pre-initialization\n|                 | |       | | |  0.000453463s [ 22.0%] initial",
+    "columns": 12
+  },
+  "BlkHyst(T0=4.5)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkHyst_T0_4_5 completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000643714s          reading init.xml\n|                 | |       | | |   7.8299e-05s          reading info.xml\n|                 | |       | | |  0.000188208s [  8.6%] pre-initialization\n|                 | |       | | |  0.000472218s [ 21.6%] initial",
+    "columns": 12
+  },
+  "BlkHyst(T0=4.5,hyst.pre_y_start=true)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkHyst_T0_4_5_hyst_pre_y_start_true completed successfully.\nThe model is globally balanced with 8 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000958564s          reading init.xml\n|                 | |       | | |  0.000112173s          reading info.xml\n|                 | |       | | |  0.000248553s [  8.3%] pre-initialization\n|                 | |       | | |  0.000620701s [ 20.8%] initial",
+    "columns": 12
+  },
+  "BlkOnOff": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkOnOff completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000592948s          reading init.xml\n|                 | |       | | |   7.4441e-05s          reading info.xml\n|                 | |       | | |  0.000196454s [  8.2%] pre-initialization\n|                 | |       | | |  0.000523395s [ 21.8%] initial",
+    "columns": 11
+  },
+  "BlkOnOff(T0=4.5)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkOnOff_T0_4_5 completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00061466s          reading init.xml\n|                 | |       | | |   7.4972e-05s          reading info.xml\n|                 | |       | | |  0.000182928s [  8.2%] pre-initialization\n|                 | |       | | |  0.000499931s [ 22.4%] initial",
+    "columns": 11
+  },
+  "BlkOnOff(T0=4.5,ctrl.pre_y_start=true)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkOnOff_T0_4_5_ctrl_pre_y_start_true completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000632814s          reading init.xml\n|                 | |       | | |   9.3799e-05s          reading info.xml\n|                 | |       | | |  0.000191525s [  8.5%] pre-initialization\n|                 | |       | | |  0.000513467s [ 22.8%] initial",
+    "columns": 11
+  },
+  "BlkOnOff(band=1)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkOnOff_band_1 completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000600212s          reading init.xml\n|                 | |       | | |   7.9181e-05s          reading info.xml\n|                 | |       | | |  0.000183239s [  5.5%] pre-initialization\n|                 | |       | | |  0.000478781s [ 14.3%] initial",
+    "columns": 11
+  },
+  "BlkLimiter": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkLimiter completed successfully.\nThe model is globally balanced with 10 equation(s) and variable(s).\n6 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000693048s          reading init.xml\n|                 | |       | | |  0.000111492s          reading info.xml\n|                 | |       | | |  0.000199971s [ 12.6%] pre-initialization\n|                 | |       | | |  0.000534858s [ 33.6%] initial",
+    "columns": 12
+  },
+  "BlkLimiter(lim.strict=true)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkLimiter_lim_strict_true completed successfully.\nThe model is globally balanced with 10 equation(s) and variable(s).\n6 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000673882s          reading init.xml\n|                 | |       | | |    8.441e-05s          reading info.xml\n|                 | |       | | |  0.000243183s [ 15.2%] pre-initialization\n|                 | |       | | |  0.000514339s [ 32.1%] initial",
+    "columns": 12
+  },
+  "BlkPBlocks": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkPBlocks completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n4 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00044645s          reading init.xml\n|                 | |       | | |   5.3993e-05s          reading info.xml\n|                 | |       | | |  0.000161948s [ 11.9%] pre-initialization\n|                 | |       | | |  0.000412675s [ 30.4%] initial",
+    "columns": 10
+  },
+  "BlkMinMax": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkMinMax completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |   0.00040456s          reading init.xml\n|                 | |       | | |   5.9995e-05s          reading info.xml\n|                 | |       | | |  0.000191565s [ 13.5%] pre-initialization\n|                 | |       | | |  0.000453583s [ 32.0%] initial",
+    "columns": 4
+  },
+  "BlkMinMax(Qmax=1e9,Qmin=-1e9)": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkMinMax_Qmax_1e9_Qmin__1e9 completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+    "diag": "",
+    "sim_messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000661829s          reading init.xml\n|                 | |       | | |   8.6084e-05s          reading info.xml\n|                 | |       | | |  0.000248082s [ 12.3%] pre-initialization\n|                 | |       | | |  0.000615741s [ 30.6%] initial",
+    "columns": 4
+  },
+  "BlkComplex": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BlkComplex completed successfully.\nThe model is globally balanced with 10 equation(s) and variable(s).\n8 of these are trivial equation(s).",
+    "diag": "",
+    "columns": 11,
+    "rebuilt": {
+      "reBack": 0.5000000000000001,
+      "imBack": -0.5
+    }
+  },
+  "BrokenBlkBand": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenBlkBand completed successfully.\nThe model is globally balanced with 7 equation(s) and variable(s).\n3 of these are trivial equation(s).",
+    "diag": "",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "",
+      "sim": ""
+    },
+    "sim_messages": "Simulation execution failed for model: BrokenBlkBand\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_ASSERT        | error   | [<MSL>/Blocks/Logical.mo:523:5-523:67:writable]\n|                 | |       | The following assertion has been violated during initialization at time 0.000000\n|                 | |       | ((hyst.uHigh > hyst.uLow), hyst.uHigh=3, hyst.uLow=6) --> \\\"Hysteresis limits wrong (uHigh <= uLow)\\",
+    "ok": false,
+    "produced_result": false,
+    "check_completed": true
+  },
+  "BrokenBlkType": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenBlkType failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkType.mo:13:3-13:27:writable] Error: The connectors in connect(hyst.y, power.u) are not type compatible.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkType.mo:13:3-13:27:writable] Error: The connectors in connect(hyst.y, power.u) are not type compatible.",
+      "sim": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkType.mo:13:3-13:27:writable] Error: The connectors in connect(hyst.y, power.u) are not type compatible."
+    },
+    "sim_messages": "Failed to build model: BrokenBlkType",
+    "ok": false,
+    "produced_result": false,
+    "check_completed": false
+  },
+  "BrokenBlkComplex": {
+    "omc": "v1.28.0-dev.beta.2+cmake",
+    "check_text": "Check of BrokenBlkComplex failed with 1 error(s).",
+    "diag": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkComplex.mo:7:3-7:61:writable] Error: Type mismatch in binding gain = H, expected subtype of Real, got type Complex.",
+    "stages": {
+      "load": "",
+      "wrap": "",
+      "check": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkComplex.mo:7:3-7:61:writable] Error: Type mismatch in binding gain = H, expected subtype of Real, got type Complex.",
+      "sim": "[<REPO>/src/Modelica/language-experiments/events/blocks/BrokenBlkComplex.mo:7:3-7:61:writable] Error: Type mismatch in binding gain = H, expected subtype of Real, got type Complex."
+    },
+    "sim_messages": "Failed to build model: BrokenBlkComplex",
+    "ok": false,
+    "produced_result": false,
+    "check_completed": false
+  }
+}

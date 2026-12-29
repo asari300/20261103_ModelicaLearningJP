@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S286 L3-8 Blocks と Complex の部品選び — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S286 L3-8 Blocks と Complex">
+
+<section class="slide" id="S01">
+  <span class="tag">S286 · 2026-12-30 · 言語の資料（events）</span>
+  <h1>Blocks と Complex の部品選び</h1>
+  <p class="lead">L1-3 のサーモスタットと P 制御を、MSL の部品で組み直して比べた</p>
+  <div class="big">結果は式で書いた形と同じ。変わるのは<b>式と変数の数</b>と、部品ごとの<b>約束の向き</b></div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">サーモスタット</span>
+  <h1>Hysteresis と OnOffController</h1>
+  <table>
+    <tr><th>項目</th><th>ThermoWhen</th><th>Hysteresis</th><th>OnOffController</th></tr>
+    <tr><td>式・変数</td><td>3・3</td><td>8・8</td><td>7・7</td></tr>
+    <tr><td>入切の数</td><td>7</td><td>7</td><td>7</td></tr>
+    <tr><td>出力 y の意味</td><td>-</td><td>上の帯で真（ヒーターは Not）</td><td>ヒーターそのもの</td></tr>
+    <tr><td>帯の中から始めたとき</td><td>-</td><td>既定の偽でヒーターは入</td><td>既定の偽でヒーターは切</td></tr>
+  </table>
+  <p>同じ既定値でも、最初のヒーターは反対になる。</p>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">P 制御</span>
+  <h1>Limiter と式 1 本は同じ室</h1>
+  <table>
+    <tr><th>形</th><th>式・変数</th><th>刻み</th><th>状態事象</th></tr>
+    <tr><td>Limiter（Math の 3 部品つき）</td><td>10・10</td><td>411</td><td>0</td></tr>
+    <tr><td>式 1 本（min・max）</td><td>2・2</td><td>411</td><td>0</td></tr>
+    <tr><td>限度なし（Math の 3 部品）</td><td>7・7</td><td>398</td><td>0</td></tr>
+  </table>
+  <p>室温の最大誤差は 1.1e-9。限度の効き方は閉じた式で決まる。</p>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">Complex</span>
+  <h1>1 次の室のゲインと位相</h1>
+  <ul>
+    <li><code>operator record Complex</code> と <code>ComplexMath</code> で <code>1 / (1 + jωτ)</code> を求めた（τ = 10000 s）</li>
+    <li>ω = 1e-4 でゲイン 0.70711、位相 −45 度。閉じた式との差は最大 2.2e-16</li>
+    <li>L2-10 の <code>LinRoom1</code> の極の逆数が τ</li>
+  </ul>
+</section>
+
+<section class="slide" id="S05">
+  <span class="tag">STRICT の範囲</span>
+  <h1>必須は連続な量だけ</h1>
+  <ul>
+    <li>必須: 室温・積算時間の厳密解との差、Complex の値（列が在るとき）、壊した 3 本が結果を出さないこと</li>
+    <li>LANG-DIAG だけ: 式と変数の数、事象、刻み、切り替えの回数と時刻、初期の入切</li>
+    <li>omc は 10 回。<b>1.27.2 では未実行</b>で、最初の run のあとで見直す</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

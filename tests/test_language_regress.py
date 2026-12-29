@@ -235,7 +235,7 @@ class PageNumbers(unittest.TestCase):
         for r in fixed:
             kinds[r['kind']] = kinds.get(r['kind'], 0) + 1
         absolute = sum(v for k, v in kinds.items() if k.startswith('絶対'))
-        self.assertEqual((len(fixed), absolute, kinds['時刻（s）'], kinds['相対']), (15, 9, 4, 2))
+        self.assertEqual((len(fixed), absolute, kinds['時刻（s）'], kinds['相対']), (17, 11, 4, 2))
         self.assertIn(f"固定の定数が {len(fixed)} 個です。固定は絶対（値・K・J）{absolute}、時刻（s）{kinds['時刻（s）']}、相対 {kinds['相対']} に分かれます", PAGE)
         self.assertIn(f"固定の定数が {len(fixed)} 個あります", PAGE)
         self.assertEqual(float(TOL['SAFETY']['value']), 1000.0)

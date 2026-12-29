@@ -185,4 +185,5 @@
 | [S281-language-annot-audit](2026-12-29-S281-language-annot-audit.md) | S281 で L1-4・L2-5・L3-4 に足した文 | 短い主題のあとの読点を 5 か所外し、文末の繰り返しを 2 か所言い換えた。「版」を「バージョン」に替える提案は採っていない |
 | [S283-language-compare-results](2026-12-30-S283-language-compare-results.md) | S283 で書いた L2-12 と解説書 | 短い主題のあとの読点を 12 か所外し、そのほかは直さなかった。「ここで分かること:」のコロンと「ます」が 3 回続く文は残した。「版」は替えていない |
 | [S285-language-external-functions](2026-12-30-S285-language-external-functions.md) | S285 で書いた L3-3 | 短い主題のあとの読点を 6 か所外し、そのほかは直さなかった。「版」を「バージョン」に替える提案は採っていない |
+| [S286-language-blocks-complex](2026-12-30-S286-language-blocks-complex.md) | S286 で書いた L3-8 | 候補 3 件のうち文章は直さなかった。「版」を「バージョン」に替える提案は採っていない |
 | [S287-language-regression-tests](2026-12-30-S287-language-regression-tests.md) | S287 で書いた L3-6 と解説書 | 短い主題のあとの読点を 9 か所外し、「台帳」を「一覧」にした。「ここで分かること:」のコロンと「版」の直訳語の候補は残した |

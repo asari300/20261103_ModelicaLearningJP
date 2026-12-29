@@ -16618,6 +16618,90 @@
       "checked_on": "2026-12-30"
     },
     {
+      "id": 1310,
+      "title": "Modelica Standard Library v4.1.0 `Blocks/Logical.mo`（掘り下げ language L3-8。`Hysteresis` と `OnOffController`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Logical.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、41717 バイト）し、手元の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。`Hysteresis`（508〜630 行）と `OnOffController`（632〜672 行）を読んだ。ほかの 27 部品は読んでいない【未確認】。（S286）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Hysteresis` は `y = not pre(y) and u > uHigh or pre(y) and u >= uLow`（524 行）、`assert(uHigh > uLow, ...)`（523 行）、`pre_y_start`（既定は偽）。`OnOffController` は `y = pre(y) and (u < reference + bandwidth/2) or (u < reference - bandwidth/2)`（650 行）。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1311,
+      "title": "Modelica Standard Library v4.1.0 `Blocks/Nonlinear.mo`（掘り下げ language L3-8。`Limiter`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/Blocks/Nonlinear.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、25006 バイト）し、手元の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。`Limiter`（7〜60 行ほど）を読んだ。ほかの 6 部品は読んでいない【未確認】。（S286）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`Limiter` は `uMax`・`uMin = -uMax`・`strict`（既定は偽）・`homotopyType` を持ち、`y = homotopy(actual = smooth(0, if u > uMax then uMax else if u < uMin then uMin else u), simplified = ...)`。`strict` が真なら `smooth(0, noEvent(...))`。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1312,
+      "title": "Modelica Standard Library v4.1.0 `Complex.mo`（掘り下げ language L3-8。`operator record Complex`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Complex.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、10931 バイト）し、手元の 4.1.0+maint.om の `Complex` と `diff` を取った（差は `revisionId` の 1 行だけ）。`re`・`im`、`'constructor'.fromReal`、`'*'`・`'+'`・`'/'`、`'String'` を読んだ。`'-'`・`'^'`・`'=='` などは読んでいない【未確認】。（S286）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`operator record Complex` は `re`・`im` を持ち、`'/'` は ((re1 re2 + im1 im2)/(re2² + im2²), (−re1 im2 + im1 re2)/(re2² + im2²))、`'*'` は (re1 re2 − im1 im2, re1 im2 + im1 re2)。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "id": 1313,
+      "title": "Modelica Standard Library v4.1.0 `ComplexMath.mo`（掘り下げ language L3-8。`j`・`exp`・`abs`・`arg`）",
+      "url": "https://raw.githubusercontent.com/modelica/ModelicaStandardLibrary/v4.1.0/Modelica/ComplexMath.mo",
+      "chapters": [
+        "deep-dive"
+      ],
+      "checks": [
+        {
+          "date": "2026-12-30",
+          "how": "`curl -sL` で取得（HTTP 200、22660 バイト）し、手元の 4.1.0+maint.om の同じファイルと `diff` で差が無いことを確かめた。`j`（5 行）、`exp`（464 行）、`abs`（486 行）、`arg`（497 行）を読んだ。ほかの関数は読んでいない【未確認】。（S286）",
+          "chapters": [
+            "deep-dive"
+          ]
+        }
+      ],
+      "evidence": "`j = Complex(0,1)`。`abs` は `sqrt(c.re^2 + c.im^2)`、`arg` は `atan3(c.im, c.re, phi0)`（`phi0` の既定は 0）、`exp` は `Complex(exp(re) cos(im), exp(re) sin(im))`。",
+      "same_document_as": [],
+      "read_level": "partial",
+      "checked_on": "2026-12-30"
+    },
+    {
       "id": 1320,
       "title": "BuildingsPy `buildingspy/development/regressiontest.py`（`Tester` の説明・許容 `tol`・比べる関数・時間軸の点数 `_nPoi`・`compareVars` の書き出し。掘り下げ language L3-6。全体は読んでいない）",
       "url": "https://raw.githubusercontent.com/lbl-srg/BuildingsPy/master/buildingspy/development/regressiontest.py",

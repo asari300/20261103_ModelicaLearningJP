@@ -35,6 +35,7 @@ TOL_KINDS = {
     'EV_TOL_T': '絶対（K）', 'ANNOT_UNIT_TOL': '絶対（K）', 'AL_RAD_TOL': '絶対（K）', 'DATA_TOL_T': '絶対（K）',
     'EV_TOL_TIME': '時刻（s）', 'EV_TOL_ENERGY': '絶対（J）', 'CMP_TIME_TOL': '時刻（s）', 'SM_TOL_SWITCH': '時刻（s）', 'NODE_TOL': '時刻（s）',
     'AL_LIN_RTOL': '相対', 'AL_SYMBOLIC_RTOL': '相対',
+    'BL_TOL_COMPLEX': '絶対（値）', 'BL_TOL_P': '絶対（K）',
 }
 TOL_NAME = re.compile(r'^[A-Z][A-Z_0-9]*$')      # and 'TOL' or 'SAFETY' in the name
 
