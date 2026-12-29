@@ -33,6 +33,6 @@
 - 関連の試験（`test_marimo_dd_language`・`test_language_arrays`・`test_language_arrays_l12_l21`・`test_marimo_prose_numbers`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_ch07_msl_usage`・`test_hvac_hx`・`test_ci_run_numbers`・`test_references_status`・`test_curriculum_gaps`）: 234 件 OK。
 - `tests.marimo_strict`: 7 件 OK。`marimo check`: 0 件。ブラウザ（`marimo_browser_check.py`、ボタンも押した）: 部品 9、変化を確かめた 9、不具合 0、147 件を照合して不一致 0（S255 と同じ件数）。
 - ノートの STRICT（手元）: 約 3 分、例外なし。`columns:` の行 36 行（例: `EnumProbe` は `time, kSum, back, earlier, idx, isWood, kSel`）。
-- CI の run: 【親が記入】。
+- CI の run: S258 自身の CI は、マージ後に親が確かめる（結果は次のセッションの記録に書く）。
 - 親の確認（2026-12-29、統合の前）: ページ L1-2・L2-1 の差分（出典の節の 1 行ずつ。本文の字数は 3640 と 3835 のまま、run の番号は書かれていない）と `guarded` を読んだ（予想外の例外は落ちる照合 1 つになり、黙って通らない）。記録・モデル・`omc_run.py` は変わっていない。確信の無い変数（`EnumProbe` の `kSel`・`kSum`、`SliceProbe`・`SizeInferred` の全部）は「列が在れば値を見る、無ければ落とさない」になったので、1.27.2 でその値は確かめられないことがある（次の run の `columns:` の行を見て、出る変数は必須へ戻す）。L2-1 のモデルと L1-2 の壊した例は 1.27.2 で未実行で、次の run で初めて動く。`_dd_language.py` のほかの差分と試験 5 件の中身は読んでいない。core の全体は手元で回していない（CI に回す）。ブランチの全コミットにログイン名・ホスト名が無いことを確かめた。
 - 通っていない・未実行: 1.27.2 での実行（`EnumProbe` より後ろ）、core 全体（CI に回す）。
