@@ -1,0 +1,16 @@
+{
+  "omc": "v1.28.0-dev.beta.2+cmake",
+  "msl": "4.1.0",
+  "date": "2026-12-29",
+  "command": "python3 src/Modelica/language-experiments/data/refresh_language_data.py",
+  "models": "src/Modelica/language-experiments/data/*.mo and events/ThermoWhen.mo",
+  "explicit_run": {
+    "method": "dassl",
+    "tolerance": 1e-10,
+    "note": "stop time, number of intervals and the options are in tables.csv and files.csv; -lv=LOG_STATS gives the event and step counts"
+  },
+  "mat_files": "ResultRoom.mat and ThermoWhen.mat are the result files of the two runs above (outputFormat = \"mat\"), committed as written by omc",
+  "not_run_with": "omc 1.27.2 (the version the book and CI pin). The models and the MATv4 reader are run on 1.27.2 by the openmodelica job of CI after the merge into main",
+  "dassl_warning": "this version warns that dassl is deprecated (use ida); the run still works",
+  "events": "the numbers of events and steps are read from the -lv=LOG_STATS output of this version and can differ in another version or solver"
+}

@@ -1,0 +1,15 @@
+name,table,index,sign,interpolation,extrapolation,description
+time,0,1,1,0,-1,Simulation time [s]
+T,2,2,1,0,0,Room temperature (degC)
+der(T),2,3,1,0,0,der(Room temperature (degC))
+Qloss,2,4,1,0,0,Heat loss to the outside (W)
+C,1,2,1,0,0,Heat capacity of the room (J/K)
+G,1,3,1,0,0,Conductance to the outside (W/K)
+Gcopy,1,4,1,0,0,The same number as G (an alias of a parameter)
+Q,1,5,1,0,0,Heater power (W)
+Tout,1,6,1,0,0,Outside temperature (degC)
+tau,1,7,1,0,0,Time constant (s)
+der(Tcopy),2,3,1,0,0,der(Alias of T)
+der(Tneg),2,3,-1,0,0,der(Negated alias of T)
+Tcopy,2,2,1,0,0,Alias of T
+Tneg,2,2,-1,0,0,Negated alias of T

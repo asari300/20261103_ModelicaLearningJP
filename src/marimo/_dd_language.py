@@ -1846,3 +1846,170 @@ def sm_delay_rows():
         rows = [r for r in read_rows(EV_SHARE, 'sm_switches.csv') if r['model'] == 'SmSpec' and r['mods'] == mods]
         out.append((dt, [float(r['omc_time']) - float(r['exact_continuous']) for r in rows]))
     return out
+
+
+# --- data（S280。language L1-7 結果ファイルの読み方・L2-11 時系列を入力にする） ---
+# L1-7: ResultRoom と ThermoWhen を csv と mat（MATv4）で 1 回ずつ。STRICT が必須にするのは、csv の式と変数の数、状態 T の厳密解との最大誤差だけ。
+#   mat の中身（行列の名前・並び・別名の符号）と、csv との照合は、最初の 1.27.2 の run までは LANG-DIAG に出して記録するだけ（落とさない。読み手が ValueError にした形も出す）。
+# L2-11: TableRoom（MSL の CombiTimeTable）。必須は、線形・一定・ファイル（txt）・外挿（LastTwoPoints で 8 時間）の 4 通りの T の厳密解との最大誤差だけ。
+#   式と変数の数・滑らか・周期・壊した形・事象の数は、最初の 1.27.2 の run までは LANG-DIAG に出すだけ（MSL の表を使うモデルの数は版で変わりうる）。
+# omc の実行は全部で 12 回（L1-7 が 4、L2-11 が 8）。
+
+import data_io as DIO  # noqa: E402
+
+DATA = 'data'
+DATA_TOL_T = 1e-7             # K。Tolerance 1e-10 の 1000 倍。手元の測定の最大誤差は 1.3e-8（TableRoom）・1.0e-8（ResultRoom）
+DATA_TOL_Y = 1e-9             # 表から読んだ出力 Tout・Q の許容（手元の最大は 5e-13）
+DATA_FILES = (('data', 'ResultRoom', 20000.0, 20), ('events', 'ThermoWhen', 20000.0, 200))
+DATA_TABLE_STRICT = ('linear', 'constant', 'file_txt', 'last2')
+DATA_TABLE_OBSERVED = ('smooth', 'periodic')
+DATA_TABLE_BROKEN = ('nonmonotone', 'missing_file')
+DATA_STATS = '-lv=LOG_STATS'
+
+
+def _data_say(label, text):
+    for line in str(text).splitlines():
+        if line.strip():
+            print(f'LANG-DIAG|{label}|{line.rstrip().replace("Error:", "Error -")}')
+
+
+def _data_run(share, model, stop, intervals, mods='', fmt='csv', inputs=(), flags=''):
+    """experiment と同じ値（許容 1e-10）と method を明示して動かす。mat のときは、結果のバイト列も持ち帰る（読み手の形を LANG-DIAG に出すため）。"""
+    run = O.run_language_model(share, model, mods=mods, stop_time=stop, tolerance=1e-10, intervals=intervals, method=METHOD, flags=flags, inputs=inputs,
+                               output_format=fmt, result_bytes=(fmt == 'mat'))
+    say(run)
+    st = EV.parse_stats(run.get('sim_messages', '')) if flags else None
+    if st and st['time_events'] is not None:
+        print(f'LANG-DIAG|{label_of(run)}|stats: {st["state_events"]} state events, {st["time_events"]} time events, {st["steps"]} steps, {st["error_test_failures"]} error test failures')
+    return run
+
+
+def data_record_checks():
+    """記録（手元の omc）が、厳密に決まる量と合っているか。omc を使わない。コミットした .mat を、標準ライブラリだけの読み手で読んで照合する。"""
+    out = []
+    for r in read_rows(DATA, 'files.csv'):
+        out.append(at_most(f"{r['model']} の csv と mat の最大差（全部の行・全部の csv の列、絶対）", float(r['max_csv_mat_difference']), 1e-11))
+        out.append(compare(f"{r['model']} の mat の列の数（csv の列 + パラメータ）", float(r['csv_columns']) + len(r['mat_only_columns'].split()), float(r['mat_columns']), 0))
+    room = DIO.read_mat_result(ROOT / 'data/language-data/ResultRoom.mat')
+    out.append(at_most('ResultRoom.mat の T の最大誤差（全部の行）', max(abs(v - DIO.result_room_exact(t)) for t, v in zip(room['time'], room['T'])), DATA_TOL_T))
+    out.append(at_most('ResultRoom.mat の Tneg + T（符号を反転した別名。全部の行）', max(abs(a + b) for a, b in zip(room['Tneg'], room['T'])), 0.0))
+    out.append(compare('ResultRoom.mat の tau（パラメータ）', 4000.0, room['tau'][0], 0))
+    thermo = DIO.read_mat_result(ROOT / 'data/language-data/ThermoWhen.mat')
+    out.append(at_most('ThermoWhen.mat の T の最大誤差（全部の行。L1-3 の厳密な折れ線の解）', max(abs(v - EV.temperature(t)) for t, v in zip(thermo['time'], thermo['T'])), EV_TOL_T))
+    for r in read_rows(DATA, 'tables.csv'):
+        if r['max_T_error_all_rows']:
+            out.append(at_most(f"{r['key']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), DATA_TOL_T))
+            out.append(at_most(f"{r['key']} の Tout の表との最大差（全部の行）", float(r['max_Tout_error_all_rows']), DATA_TOL_Y))
+            out.append(at_most(f"{r['key']} の Q の表との最大差（全部の行）", float(r['max_Q_error_all_rows']), DATA_TOL_Y))
+    out += [compare(f"{r['key']} の T が、表をモデルに書いた結果と同じ", 0.0, float(r['max_T_difference_vs_inline']), 0) for r in read_rows(DATA, 'files_read.csv')]
+    out += [at_most(f"{r['model']} の T の最大誤差（全部の行）", float(r['max_T_error_all_rows']), DATA_TOL_T) for r in read_rows(DATA, 'byhand.csv')]
+    return out
+
+
+def _data_mat_observe(label, csv_run, mat_run):
+    """mat の結果を、csv と比べ、読み手の形を LANG-DIAG に出す。落とさない（1.27.2 の mat の形は最初の run まで未確認）。"""
+    raw = mat_run.get('result_bytes')
+    if raw is None:
+        _data_say(label, 'no result file')
+        return Check(f'{label} は結果のファイルが無い（診断は LANG-DIAG。値は見ない）', 0.0, 0.0, 0.0, True)
+    try:
+        lay = DIO.mat_layout(raw)
+    except ValueError as e:
+        _data_say(label, f'the reader could not read the file ({len(raw)} bytes): {e}')
+        return Check(f'{label} は読み手が読めなかった（{e}。値は見ない）', 0.0, 0.0, 0.0, True)
+    names, info = lay['names'], lay['info']
+    _data_say(label, f"bytes: {len(raw)}, Aclass: {lay['aclass']}, variables: {len(names)}, data_1: {lay['data_1'][0]} x {lay['data_1'][1]}, data_2: {lay['data_2'][0]} x {lay['data_2'][1]}")
+    _data_say(label, 'dataInfo (name:table,index,interp,extrap): ' + '; '.join(f'{n}:{",".join(str(v) for v in i)}' for n, i in zip(names, info)))
+    res = mat_run['result']
+    if res is None or csv_run['result'] is None:
+        return Check(f'{label} の結果が読めなかった（値は見ない）', 0.0, 0.0, 0.0, True)
+    diffs = DIO.compare_columns(csv_run['result'], res, relative=True) if len(csv_run['result']['time']) == len(res['time']) else {}
+    worst = max(diffs, key=diffs.get) if diffs else ''
+    _data_say(label, f"rows csv/mat: {len(csv_run['result']['time'])}/{len(res['time'])}, columns csv/mat: {len(csv_run['result'])}/{len(res)}, only in mat: {[n for n in res if n not in csv_run['result']]}, "
+                     f"max relative difference vs csv: {diffs[worst] if diffs else 'rows differ'} ({worst})")
+    return Check(f'{label} を csv と比べた（最大の相対差 {diffs[worst] if diffs else "行数が違う"}。値は見ない）', 0.0, 0.0, 0.0, True)
+
+
+def data_live_formats():
+    """L1-7: 2 つのモデルを csv と mat で。必須は csv の式と変数の数・T の厳密解との最大誤差。mat は起きたことを出す。"""
+    out = []
+    want = {r['model']: r for r in read_rows(DATA, 'files.csv')}
+    for share, model, stop, n in DATA_FILES:
+        csv_run = _data_run(share, model, stop, n)
+        c = csv_run['check']
+        out += [compare(f'{model} の式の数', float(want[model]['equations']), float(c['equations'] if c['equations'] is not None else -1), 0),
+                compare(f'{model} の変数の数', float(want[model]['variables']), float(c['variables'] if c['variables'] is not None else -1), 0)]
+        res = result_of(csv_run, out)
+        if res is not None and need_columns(csv_run, ['time', 'T'], out):
+            exact = DIO.result_room_exact if model == 'ResultRoom' else EV.temperature
+            out.append(at_most(f'{model} の csv の T の厳密解との最大誤差（全部の行）', max(abs(v - exact(t)) for t, v in zip(res['time'], res['T'])), DATA_TOL_T if model == 'ResultRoom' else EV_TOL_T))
+            dup = DIO.repeated_times(res)
+            _data_say(f'{model}(csv)', f'rows: {len(res["time"])}, times that appear twice: {len(dup)}')
+        out += guarded(f'{model} の mat', lambda s=share, m=model, st=stop, k=n, cr=csv_run: [_data_mat_observe(f'{m}(mat)', cr, _data_run(s, m, st, k, fmt='mat'))])
+    return out
+
+
+def _data_table_run(key):
+    mods, stop, _kw, inputs = DIO.TABLE_RUNS[key]
+    return _data_run(DATA, 'TableRoom', stop, int(stop / 100), mods=mods, inputs=inputs, flags=DATA_STATS)
+
+
+def _data_table_strict(key):
+    """必須（S280）: T の厳密解との最大誤差。Tout・Q の列は、在れば表との差も見る（1.27.2 の csv に出るかは最初の run まで未確認）。式と変数の数は出すだけ。"""
+    out = []
+    run = _data_table_run(key)
+    _data_say(f'TableRoom({key})', f"equations: {run['check']['equations']}, variables: {run['check']['variables']}")
+    res = result_of(run, out)
+    if res is None or not need_columns(run, ['time', 'T'], out):
+        return out
+    out.append(at_most(f'TableRoom({key}) の T の厳密解との最大誤差（全部の行）', DIO.exact_error(key, res), DATA_TOL_T))
+    ys = [c for c in ('Tout', 'Q') if c in res]
+    for c in ('Tout', 'Q'):
+        if c not in res:
+            out.append(Check(f'TableRoom({key}) の {c} の列が無い（この版の csv には出ない。値は見ない。在る列: {columns_of(res)}）', 0.0, 0.0, 0.0, True))
+    if ys:
+        e = dict(zip(('Tout', 'Q'), DIO.y_errors(key, res)))
+        out += [at_most(f'TableRoom({key}) の {c} の表との最大差（全部の行）', e[c], DATA_TOL_Y) for c in ys]
+    return out
+
+
+def data_live_tables():
+    out = []
+    for key in DATA_TABLE_STRICT:
+        out += guarded(f'TableRoom({key})', lambda k=key: _data_table_strict(k))
+    return out
+
+
+def _data_table_observe(key):
+    run = _data_table_run(key)
+    res = run['result']
+    if res is None:
+        _data_say(f'TableRoom({key})', f"no result (ok: {run['ok']}, equations: {run['check']['equations']})")
+        _data_say(f'TableRoom({key})', (run.get('sim_messages') or run.get('diag') or '').strip()[:1200])
+        return Check(f'TableRoom({key}) は結果が出なかった（診断は LANG-DIAG。値は見ない）', 0.0, 0.0, 0.0, True)
+    err = DIO.exact_error(key, res)
+    _data_say(f'TableRoom({key})', f"rows: {len(res['time'])}, last time: {res['time'][-1]}, T last: {res['T'][-1]}, max |T - exact|: {err}")
+    return Check(f'TableRoom({key}) は結果が出た（値は見ない）', 0.0, 0.0, 0.0, True)
+
+
+def _data_broken_observe(key):
+    mods, stop = DIO.TABLE_BROKEN[key]
+    run = _data_run(DATA, 'TableRoom', stop, int(stop / 100), mods=mods, inputs=())
+    res = run['result']
+    _data_say(f'TableRoom({key})', f"ok: {run['ok']}, equations: {run['check']['equations']}, has result: {res is not None}" + (f", last time: {res['time'][-1]}" if res else ''))
+    _data_say(f'TableRoom({key})', (run.get('sim_messages') or '').strip()[:1200])
+    return Check(f'TableRoom({key}) の壊した形（起きたことは LANG-DIAG。値は見ない）', 0.0, 0.0, 0.0, True)
+
+
+def data_live_version_dependent():
+    """版で変わりうる形。起きたことを LANG-DIAG に出し、落とさない（滑らか・周期・壊した形）。"""
+    out = []
+    for key in DATA_TABLE_OBSERVED:
+        out += _sm_soft(f'TableRoom({key})', lambda k=key: _data_table_observe(k))
+    for key in DATA_TABLE_BROKEN:
+        out += _sm_soft(f'TableRoom({key})', lambda k=key: _data_broken_observe(k))
+    return out
+
+
+def data_live_all():
+    return data_live_formats() + data_live_tables()

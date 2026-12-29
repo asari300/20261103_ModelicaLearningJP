@@ -532,3 +532,12 @@
 
 - **`Documentation(info, revisions)`**：クラスに付ける人が読む欄。`info` はクラスの説明、`revisions` は改訂履歴で、どちらも文字列。`<html>` で始まれば HTML。文字列の中の `"` は `\"` と書く。式も結果も変えない。手元の omc では、`getDocumentationAnnotation` が書いた文字列のまま返した（language L3-4）。
 - **`UsersGuide`・`DocumentationClass = true`**：ライブラリの文書を置くパッケージの作法。`DocumentationClass = true` は、そのクラスと中のクラス全部を、説明を最初に見せるクラスとして扱ってよいという注記。MSL の `Modelica.UsersGuide` は `Overview`・`Connectors`・`Conventions`・`ReleaseNotes`・`Contact` を持つ（language L3-4）。
+
+## Modelica 言語と道具の掘り下げ資料で足した用語（S280）
+
+- **MATv4 の結果ファイル（`.mat`）**：`simulate` の `outputFormat` の既定。`Aclass`・`name`・`description`・`dataInfo`・`data_1`・`data_2` の 6 つの行列が並ぶ。`name`・`description`・`dataInfo` は 1 列が 1 変数で、`data_1`（パラメータ）・`data_2`（時系列）は手元の例では 1 行が 1 変数。csv と違い、パラメータも入る（language L1-7）。
+- **`dataInfo`**：変数ごとの（表, 番号, 補間, 外挿）。表 0 は時刻、1 は `data_1`、2 は `data_2` の行で、番号は 1 から数える行。番号が負なら、その行の符号を反転した別名（language L1-7）。
+- **終わりの時刻の行が 2 回**：手元の omc の結果は、csv も mat も、最後の時刻の行が 2 行ある（区間数 20 で 22 行）。事象の時刻にも同じ時刻が 2 行並ぶ。行を等間隔の格子と読むと誤る（language L1-7）。
+- **`variableFilter`**：`simulate` の引数で、名前全体に当たる正規表現。手元の omc で、csv は絞った変数だけ、mat は絞った変数にパラメータが残った（language L1-7）。
+- **`CombiTimeTable`**：表を時間の関数として出す MSL の部品。補間（線形・一定・滑らか）、外挿（`LastTwoPoints`・`HoldLastPoint`・`Periodic`・`NoExtrapolation`）、`timeScale`・`startTime`、モデル内の表かファイル（テキストと CSV）を引数で選ぶ。線形と一定の節点は時間事象になる（language L2-11）。
+- **`NoExtrapolation`**：表の外を誤りにする外挿。検査も実行の開始も通り、表の終わりで実行が止まる。結果が出ても、最後の時刻を頼んだ終わりと比べる（language L2-11）。
