@@ -32,7 +32,8 @@
 ## 検証
 
 - 手元の omc の実行: `refresh_language_compare.py` で 5 回（omc 1.28.0-dev.beta.2）。ノートの STRICT（`MODELICALEARNING_STRICT_OMC=1`、手元の omc 1.28.0-dev.beta.2）を 1 回実行し、終了コード 0。`LANG-DIAG|Lin…` は 115 行（以前の 107 行に結果の行数の行 8 行が増えた）。omc 1.27.2 では L2-12 の 5 回は未実行。
-- `tests.test_language_analysis`: 101 件 OK（以前から 21 件増。`CompareFunction` 9 件・`CompareRecordAndPage` 12 件。演習 3 問の再計算は既存の試験の表に足した）。`tests.test_ci_run_numbers`・`test_marimo_dd_language`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_fix_propagation_*`・`test_references_status`・`test_curriculum_gaps`・`test_ch07_msl_usage`・`test_marimo_prose_numbers`: OK。
+- core 全体（`scripts/validate_all.py`、main の bf5c4a18 を取り込んだあと）: 3779 件 PASS、FAIL 0、SKIP 0（約 1758 秒）。その前の 2 回は main が進んだので途中で止めた（自分で起動した処理を PID を指定して止めた）。
+- `tests.test_language_analysis`: 102 件 OK（失敗した run の例の試験 1 件を足した。以前から 22 件増。`CompareFunction` 9 件・`CompareRecordAndPage` 13 件）（演習 3 問の再計算は既存の試験の表に足した）。`tests.test_ci_run_numbers`・`test_marimo_dd_language`・`test_deep_dive_shape`・`test_entry_docs_counts`・`test_fix_propagation_*`・`test_references_status`・`test_curriculum_gaps`・`test_ch07_msl_usage`・`test_marimo_prose_numbers`: OK。
 - `build_figures.py --check`: 67 モジュール、710 ファイル、差 0、誤り 0。`build_slides.py`: 36 章 489 枚（変化なし）。`validate_repository.py`: 0 件。`check_docs.py`（session-docs）: スライド OK、リンク 1153 件 / 切れ 0 件。
 - サイト: `npm ci` と `npm run build`（249 ページ。248 から 1 増）、`tests/test_site_build.py` 18 件 OK。
 - `marimo check`（`dd_language_analysis.py`）: 指摘なし。ブラウザ（`marimo_browser_check.py`、omc のボタンは押さない）: 部品 6、変化を確かめた 5、不具合 0。
