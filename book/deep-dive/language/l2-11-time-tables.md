@@ -77,7 +77,7 @@ equation
 ## もっと深く
 
 - 事象の書き方: [L1-3](l1-3-discrete-events.md)。事象とソルバー: [ソルバー L1-7](../solvers/l1-7-dae-events.md)
-- 結果の比べ方: L2-12（準備中）
+- 結果の比べ方: [L2-12](l2-12-compare-results.md)
 - 確かめる問い: [exercises/data.md](exercises/data.md)
 
 ## 出典

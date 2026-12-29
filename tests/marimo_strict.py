@@ -57,7 +57,7 @@ class MarkdownIndentTest(unittest.TestCase):
     def scan(self, paths):
         # S277: 字下げを見るだけなので omc のセルは動かさない（STRICT のとき、これが全ノートの omc のセルをもう一度動かし step の 46% を使っていた）。
         # STRICT は _common が import の時点で環境変数から読んで持つので、環境変数と、それを写した 2 つのモジュールの値を、走査のあいだだけ外す（終われば元に戻る）。
-        # 見なくなる範囲: 9 つの omc のセル（ch05・ch08・ch09・ch10 と dd_language の arrays・diag・events・names・units に 1 つずつ）の mo.md 18 個。
+        # 見なくなる範囲: 11 の omc のセル（ch05・ch08・ch09・ch10 と dd_language の analysis・arrays・data・diag・events・names・units に 1 つずつ）の mo.md 22 個。
         # どれも「未実行」の 1 行と、数・版・固定の文を埋めた短い文で、omc の結果の複数行は入らない（失敗は require が落とす）。字下げの落とし穴の形は無い
         import _common
         import _dd_language

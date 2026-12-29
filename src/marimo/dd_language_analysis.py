@@ -17,9 +17,9 @@ def _(mo):
     mo.md("""
     # linearize で A・B・C・D を取り、極と伝達関数を読む
 
-    ページ: [L1-6 linearize と状態空間の入口](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../../book/deep-dive/language/l2-10-poles-tf.md)。確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)。
+    ページ: [L1-6 linearize と状態空間の入口](../../book/deep-dive/language/l1-6-linearize.md)・[L2-10 極・固有値・伝達関数](../../book/deep-dive/language/l2-10-poles-tf.md)・[L2-12 結果の比較の作法](../../book/deep-dive/language/l2-12-compare-results.md)。確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)。
 
-    - 動かすもの: P 制御のゲイン Kp の選択（極と時定数。閉じた式）、PI 制御の Kp の選択（極と減衰比、ステップ応答）、omc のボタン（モデルを実際に動かして線形化する）。
+    - 動かすもの: 許容・補間・比べる量の選択（L2-12。2 つの結果の比べ方）、P 制御のゲイン Kp の選択（極と時定数。閉じた式）、PI 制御の Kp の選択（極と減衰比、ステップ応答）、omc のボタン（モデルを実際に動かして線形化する）。
     - 見るもの: omc の A・B・C・D と手計算の行列の差、状態の並び、極と伝達関数、ステップ応答。
     - 確かめること: 手で書いた行列は omc の線形化と合う。ゲインを上げると P 制御の極は左へ動く。積分を足すと次数が 1 上がる。
     """)
@@ -144,13 +144,13 @@ def _(dd, mo):
         "## `.mo` の実行: analysis のモデルを omc で動かす",
         "",
         "`src/Modelica/language-experiments/analysis/` のモデルを 1 つずつ omc で検査し、実行し、同じ呼び出しの中で `linearize` する（omc は 10 回）。必ず読むのは、式と変数の数、状態の時間応答と、手計算の行列の伝達関数のステップ応答との最大誤差、放射の部屋の T の最大誤差。",
-        "`linearize` が書くファイルの有無・状態の並び・行列の値・数値か記号かは、版で変わりうる。起きたことを `LANG-DIAG` の行に出し、落とさない。",
+        "CI の 1.27.2 と手元で同じだった `linearize` の量（状態・入力・出力の数と名前の並び、手計算の行列との要素ごとの相対差、記号の線形化、放射の部屋の A・B と線形化した点）も必須。行列の最後の桁・結果の行数は起きたことを `LANG-DIAG` の行に出し、落とさない。",
         "method は `dassl`、許容誤差と刻みは各モデルの experiment 注釈の値。",
         "",
         "| 項目 | 値 |",
         "| --- | --- |",
         f"| 記録した omc | {_p['omc']} |",
-        "| CI の 1.27.2 | main に入ったあとの run で確かめる（run の番号は作業記録）。それまでは未実行 |",
+        "| CI の 1.27.2 | run 52532929014 で動き、必須の照合が通った（写し: `data/language-ci-1272/diag_run52532929014.csv`） |",
     ]))
     return
 
@@ -181,12 +181,54 @@ def _(dd, mo, run_omc):
 
 
 @app.cell(hide_code=True)
+def _(dd, mo):
+    _checks = dd.compare_record_checks()
+    _n, _bad = dd.require(_checks)
+    mo.md("\n".join([
+        "## L2-12 結果の比べ方: 記録との照合",
+        "",
+        "`ThermoWhen` を 3 通りに動かした記録（`data/language-analysis/compare_*.csv`、手元の omc）が、厳密解と合っているか。omc は使わない。",
+        "",
+        f"比べた量 {_n} 件、合わなかったのは {_bad} 件。" + ("" if _bad == 0 else " 合わなかった量は次のとおり。"),
+        "",
+        *[dd.describe(c) for c in dd.failures(_checks)],
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
+def _(dd, mo):
+    tol_exp = mo.ui.slider(start=-10, stop=0, step=1, value=-3, label="許容の指数（許容 = 10^指数）")
+    interp = mo.ui.dropdown(options={"線形（行の間を直線で）": (), "段（前の行の値を保つ）": ("T", "heater")}, value="線形（行の間を直線で）", label="補間")
+    quantity = mo.ui.dropdown(options={q: q for q in dd.CMP_QUANTITIES}, value=dd.CMP_QUANTITIES[0], label="比べる量")
+    mo.vstack([mo.md("## 対話 2: 許容・補間・比べる量を選ぶ\n\n`ref` と、`coarse`・`tol6`・`grid` を比べる。3 つとも選べる。omc は使わない。"), tol_exp, interp, quantity])
+    return interp, quantity, tol_exp
+
+
+@app.cell(hide_code=True)
+def _(dd, interp, mo, quantity, tol_exp):
+    _tol = 10.0 ** tol_exp.value
+    _rows = dd.compare_table(quantity.value, _tol, hold=interp.value)
+    mo.md("\n".join([
+        f"許容 {_tol:.0e} で、{quantity.value}（補間: {'段' if interp.value else '線形'}）を比べる。",
+        "",
+        "| 結果 | 最大の差 | 許容 | 判定 |",
+        "| --- | --- | --- | --- |",
+        *[f"| {_n} | {'-' if _v is None else f'{_v:.4g}'} | {_t:.0e} | {_j} |" for _n, _v, _t, _j in _rows],
+        "",
+        "`tol6` の `heater` は、切替が 6.0e-2 s ずれるので、値で比べると許容をどう決めても落ちる（切替の時刻のずれで比べる）。`grid` は事象の行が無く、切替の時刻が測れない。",
+    ]))
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md("""
     ## 次に読む
 
     - PID の調整を時間応答で評価する: [28 章](../../book/chapters/28-controls.md)
     - 固有値と刻みの安定: [ソルバー L1-5](../../book/deep-dive/solvers/l1-5-stiffness.md)・[L2-3](../../book/deep-dive/solvers/l2-3-stability-regions.md)
+    - 結果の比べ方: [L2-12](../../book/deep-dive/language/l2-12-compare-results.md)
     - 確かめる問い: [exercises/analysis.md](../../book/deep-dive/language/exercises/analysis.md)
     """)
     return

@@ -107,7 +107,7 @@ python3 src/Modelica/language-experiments/data/refresh_language_data.py
 
 ## もっと深く
 
-- 結果の比べ方（参照結果と許容差、時間軸の違う 2 つの結果）: L2-12（準備中）
+- 結果の比べ方（参照結果と許容差、時間軸の違う 2 つの結果）: [L2-12](l2-12-compare-results.md)
 - サーモスタットの事象: [L1-3](l1-3-discrete-events.md)。事象でソルバーが止まる仕組み: [ソルバー L1-7](../solvers/l1-7-dae-events.md)
 - 表を入力にする: [L2-11](l2-11-time-tables.md)
 - 確かめる問い: [exercises/data.md](exercises/data.md)
