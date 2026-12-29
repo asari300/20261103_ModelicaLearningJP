@@ -1,0 +1,40 @@
+# S265 `language-events-audit`
+
+| | |
+| --- | --- |
+| 日付 | 2026-12-29 |
+| ブランチ | `feature/s265-language-events-audit` |
+| worktree | `.git-worktree/s265-language-events-audit` |
+| Phase | 本編の掘り下げ資料（言語と道具） |
+| セッション文書 | `doc/sessions/S265-language-events-audit/` |
+| セッション記録 | `log/sessions/` に親がコミットする |
+
+## 依頼
+
+言語の資料の `events` の 2 ページ（L1-3・L2-7）と演習・ノート・モデル 18 本・記録を、書き手とは別に監査する（A）。CI の omc 1.27.2（run 52464546783、結論は failure。落ちたのは `names` の 1 件で `events` のノートは通った）の事実を、写しの記録・台帳・ページ・ノートの必須の列に反映する（B）。書き手の試験の合格は根拠にしない。
+
+## 決めたこと
+
+- 数字は、書き手の `language_events.py` を使わない計算で取り直した（全部一致）。事象の数は `-lv=LOG_EVENTS` で数えた。
+- 確認できた指摘 11 件を、試験で再現してから直した（`doc/audit/2026-12-29-language-events-pages.md`）。新しい試験 31 件のうち、直す前の本文・実装に当てると 14 件が落ちた。
+- 帯の無い切替の「止まらない」は、記録が無かったので手元の omc で取り直した（30 秒の上限、ログ 200 MB の上限、自分の組を止める形）。1.27.2 では動かしていない。
+- 1.27.2 の csv に在り値も合った離散の変数（`heater`・`nOn`・`nSwitch`・`nReset`）は、`_dd_language.py` の `events` の節で必須に戻した。他の節は触らない。
+- 通った照合の値は CI のログに出ないので、`BrokenLoop`・`ThermoNoInit` の行数と最後の時刻を `LANG-DIAG` に出すようにした（照合の件数は変えない）。
+- 字数は L1-3 3997、L2-7 3423。本文の文は削らず、版の比べは表に置いた（表は字数に数えない）。
+
+## やったこと
+
+- ページ 2 つ、演習 1 文、用語集 2 行、ノートの文言 5 か所と `_dd_language.py` の `events` の節、書き手の試験 3 か所（上限 3900 → 4000、必須の列の試験、版の文言）。
+- `data/language-ci-1272/diag_run52464546783.csv`（19 ラベル、105 行）と `provenance.md` の節、`ci_runs.csv` に 1 行・`ci_jobs.csv` に 15 行。
+- 記録 `data/language-events-audit-2026-12/`（独立の計算、omc の再実行と探り 25 通りと 7 つの探りのモデル、`NoBand`、仕様の引用 19 行、抽出の道具）。
+- 新しい試験 `tests/test_language_events_audit.py`（31 件、`validation_groups.json` に登録）。
+
+## 検証
+
+実行した（手元の omc 1.28.0-dev.beta.2）と、CI の写しだけを読んだ（1.27.2。手元に無い）を分ける。
+
+- 新しい試験 31 件と書き手の `test_language_events.py` 61 件: 通った。
+- ノートの STRICT（手元の omc）: 終了コード 0、`events` の照合 38 件・失敗 0。`marimo check`: 終了コード 0。
+- ブラウザの確認（`marimo_browser_check.py`、`--skip-label omc`）: 部品 3、変化を確かめた 2、押さなかった 1、不具合 0。
+- ページの字数: L1-3 3997、L2-7 3423（上限 4000）。
+- CI: S265 自身の CI は、マージ後に親が確かめる。run: 【親が記入】

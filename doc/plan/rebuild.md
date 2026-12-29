@@ -444,3 +444,4 @@ log/work/ log/sessions/ log/review/
 | 2026-12-29 | S261 | 完了（`feature/s261-language-diag-1272-columns`。マージは親） | S256 を入れた CI の omc 1.27.2 で `openmodelica` が落ちた件（結果の csv に `TA`・`TB`・壁の両面の温度の列が無い）の修正。必須は状態・計算を通った変数だけにし、ほかは在れば見る。CI の確認は親。 |
 | 2026-12-29 | S260 | 完了（`feature/s260-language-events-first`。マージは親） | 言語の資料の L1-3「離散事象の書き方」と L2-7「不連続の滑らかな置き換え」（書いたページ 7、計画 28）。モデル 18 本・記録 `data/language-events/`・演習 6 問・ノート `dd_language_events.py`（ノート 80→81）。必須は状態と厳密な折れ線の解だけで、離散変数は在れば見る。CI の 1.27.2 では未実行。 |
 | 2026-12-29 | S262 | 完了（`feature/s262-language-diag-audit`。マージは親） | 言語の資料の `diag` の L1-5・L2-8 の独立監査（指摘 9 件）と、CI の omc 1.27.2（run 52452157985）の診断の文面の写し・版の表への反映。 |
+| 2026-12-29 | S265 | 完了（`feature/s265-language-events-audit`。マージは親） | 言語の資料の `events` の L1-3・L2-7 の独立監査（指摘 11 件）と、CI の omc 1.27.2（run 52464546783）の事実の写し・ページへの反映・離散の変数の列を必須に戻す。 |
