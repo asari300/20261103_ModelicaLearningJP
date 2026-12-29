@@ -1,0 +1,21 @@
+name,value
+SliceProbe col[1],1.4
+SliceProbe col[2],0.8
+SliceProbe col[3],0.12
+SliceProbe nCols,2
+SliceProbe nRows,3
+SliceProbe row[1],0.8
+SliceProbe row[2],1800
+SliceProbe sCol,2.32
+SliceProbe sTail,0.92
+SliceProbe tail[1],0.8
+SliceProbe tail[2],0.12
+SliceEnd lastRho,500
+SliceEnd shifted[1],1.4
+SliceEnd shifted[2],0.8
+SliceEnd tail[1],0.8
+SliceEnd tail[2],0.12
+SizeInferred b[1],2.8
+SizeInferred b[2],1.6
+SizeInferred b[3],0.24
+SizeInferred total,4.64

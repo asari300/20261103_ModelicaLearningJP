@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+<title>Room temperature with and without the conditional heat source</title>
+<desc>Room temperature from 0 K toward the outside temperature of 10 K plus, when the conditional heat source exists, 500 W / 50 W/K: omc (points) and the exact exponential (lines).</desc>
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<line x1="78" y1="354.00" x2="698" y2="354.00" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="358.00" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">0</text>
+<line x1="78" y1="286.73" x2="698" y2="286.73" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="290.73" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">5</text>
+<line x1="78" y1="219.45" x2="698" y2="219.45" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="223.45" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">10</text>
+<line x1="78" y1="152.18" x2="698" y2="152.18" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="156.18" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">15</text>
+<line x1="78" y1="84.91" x2="698" y2="84.91" stroke="#e3e9f0" stroke-width="1"/>
+<text x="70" y="88.91" font-size="12" fill="#33475b" text-anchor="end" font-family="system-ui,sans-serif">20</text>
+<line x1="89.92" y1="354" x2="89.92" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="89.92" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.0</text>
+<line x1="197.23" y1="354" x2="197.23" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="197.23" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">0.5</text>
+<line x1="304.54" y1="354" x2="304.54" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="304.54" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.0</text>
+<line x1="411.85" y1="354" x2="411.85" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="411.85" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">1.5</text>
+<line x1="519.15" y1="354" x2="519.15" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="519.15" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.0</text>
+<line x1="626.46" y1="354" x2="626.46" y2="359" stroke="#33475b" stroke-width="1"/>
+<text x="626.46" y="374" font-size="12" fill="#33475b" text-anchor="middle" font-family="system-ui,sans-serif">2.5</text>
+<line x1="78" y1="354" x2="698" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<line x1="78" y1="58" x2="78" y2="354" stroke="#33475b" stroke-width="1.5"/>
+<polyline points="89.92,354.00 95.88,340.88 101.85,328.39 107.81,316.52 113.77,305.22 119.73,294.48 125.69,284.26 131.65,274.53 137.62,265.29 143.58,256.49 149.54,248.12 155.50,240.16 161.46,232.59 167.42,225.39 173.38,218.54 179.35,212.02 185.31,205.82 191.27,199.92 197.23,194.31 203.19,188.98 209.15,183.90 215.12,179.07 221.08,174.48 227.04,170.11 233.00,165.96 238.96,162.00 244.92,158.24 250.88,154.67 256.85,151.27 262.81,148.03 268.77,144.95 274.73,142.02 280.69,139.24 286.65,136.59 292.62,134.07 298.58,131.67 304.54,129.39 310.50,127.22 316.46,125.16 322.42,123.19 328.38,121.33 334.35,119.55 340.31,117.86 346.27,116.25 352.23,114.73 358.19,113.27 364.15,111.89 370.12,110.57 376.08,109.32 382.04,108.13 388.00,107.00 393.96,105.92 399.92,104.90 405.88,103.92 411.85,102.99 417.81,102.11 423.77,101.27 429.73,100.47 435.69,99.72 441.65,98.99 447.62,98.31 453.58,97.65 459.54,97.03 465.50,96.44 471.46,95.88 477.42,95.34 483.38,94.83 489.35,94.35 495.31,93.89 501.27,93.45 507.23,93.03 513.19,92.64 519.15,92.26 525.12,91.90 531.08,91.56 537.04,91.24 543.00,90.93 548.96,90.64 554.92,90.36 560.88,90.09 566.85,89.84 572.81,89.60 578.77,89.37 584.73,89.15 590.69,88.94 596.65,88.75 602.62,88.56 608.58,88.38 614.54,88.21 620.50,88.05 626.46,87.90 632.42,87.75 638.38,87.61 644.35,87.48 650.31,87.36 656.27,87.24 662.23,87.12 668.19,87.02 674.15,86.91 680.12,86.82 686.08,86.72 686.08,86.72" fill="none" stroke="#c1121f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="89.92,354.00 95.88,347.44 101.85,341.20 107.81,335.26 113.77,329.61 119.73,324.24 125.69,319.13 131.65,314.27 137.62,309.64 143.58,305.24 149.54,301.06 155.50,297.08 161.46,293.29 167.42,289.69 173.38,286.27 179.35,283.01 185.31,279.91 191.27,276.96 197.23,274.16 203.19,271.49 209.15,268.95 215.12,266.54 221.08,264.24 227.04,262.06 233.00,259.98 238.96,258.00 244.92,256.12 250.88,254.33 256.85,252.63 262.81,251.01 268.77,249.48 274.73,248.01 280.69,246.62 286.65,245.29 292.62,244.03 298.58,242.84 304.54,241.69 310.50,240.61 316.46,239.58 322.42,238.60 328.38,237.66 334.35,236.78 340.31,235.93 346.27,235.13 352.23,234.36 358.19,233.64 364.15,232.94 370.12,232.29 376.08,231.66 382.04,231.06 388.00,230.50 393.96,229.96 399.92,229.45 405.88,228.96 411.85,228.50 417.81,228.06 423.77,227.64 429.73,227.24 435.69,226.86 441.65,226.50 447.62,226.15 453.58,225.83 459.54,225.52 465.50,225.22 471.46,224.94 477.42,224.67 483.38,224.42 489.35,224.17 495.31,223.94 501.27,223.73 507.23,223.52 513.19,223.32 519.15,223.13 525.12,222.95 531.08,222.78 537.04,222.62 543.00,222.46 548.96,222.32 554.92,222.18 560.88,222.05 566.85,221.92 572.81,221.80 578.77,221.68 584.73,221.58 590.69,221.47 596.65,221.37 602.62,221.28 608.58,221.19 614.54,221.11 620.50,221.03 626.46,220.95 632.42,220.88 638.38,220.81 644.35,220.74 650.31,220.68 656.27,220.62 662.23,220.56 668.19,220.51 674.15,220.46 680.12,220.41 686.08,220.36 686.08,220.36" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<circle cx="89.92" cy="354.00" r="4" fill="#c1121f"/>
+<circle cx="119.73" cy="294.48" r="4" fill="#c1121f"/>
+<circle cx="149.54" cy="248.12" r="4" fill="#c1121f"/>
+<circle cx="179.35" cy="212.02" r="4" fill="#c1121f"/>
+<circle cx="209.15" cy="183.90" r="4" fill="#c1121f"/>
+<circle cx="238.96" cy="162.00" r="4" fill="#c1121f"/>
+<circle cx="268.77" cy="144.95" r="4" fill="#c1121f"/>
+<circle cx="298.58" cy="131.67" r="4" fill="#c1121f"/>
+<circle cx="328.38" cy="121.33" r="4" fill="#c1121f"/>
+<circle cx="358.19" cy="113.27" r="4" fill="#c1121f"/>
+<circle cx="388.00" cy="107.00" r="4" fill="#c1121f"/>
+<circle cx="417.81" cy="102.11" r="4" fill="#c1121f"/>
+<circle cx="447.62" cy="98.31" r="4" fill="#c1121f"/>
+<circle cx="477.42" cy="95.34" r="4" fill="#c1121f"/>
+<circle cx="507.23" cy="93.03" r="4" fill="#c1121f"/>
+<circle cx="537.04" cy="91.24" r="4" fill="#c1121f"/>
+<circle cx="566.85" cy="89.84" r="4" fill="#c1121f"/>
+<circle cx="596.65" cy="88.75" r="4" fill="#c1121f"/>
+<circle cx="626.46" cy="87.90" r="4" fill="#c1121f"/>
+<circle cx="656.27" cy="87.24" r="4" fill="#c1121f"/>
+<circle cx="686.08" cy="86.72" r="4" fill="#c1121f"/>
+<circle cx="89.92" cy="354.00" r="4" fill="#1f6fb2"/>
+<circle cx="119.73" cy="324.24" r="4" fill="#1f6fb2"/>
+<circle cx="149.54" cy="301.06" r="4" fill="#1f6fb2"/>
+<circle cx="179.35" cy="283.01" r="4" fill="#1f6fb2"/>
+<circle cx="209.15" cy="268.95" r="4" fill="#1f6fb2"/>
+<circle cx="238.96" cy="258.00" r="4" fill="#1f6fb2"/>
+<circle cx="268.77" cy="249.48" r="4" fill="#1f6fb2"/>
+<circle cx="298.58" cy="242.84" r="4" fill="#1f6fb2"/>
+<circle cx="328.38" cy="237.66" r="4" fill="#1f6fb2"/>
+<circle cx="358.19" cy="233.64" r="4" fill="#1f6fb2"/>
+<circle cx="388.00" cy="230.50" r="4" fill="#1f6fb2"/>
+<circle cx="417.81" cy="228.06" r="4" fill="#1f6fb2"/>
+<circle cx="447.62" cy="226.15" r="4" fill="#1f6fb2"/>
+<circle cx="477.42" cy="224.67" r="4" fill="#1f6fb2"/>
+<circle cx="507.23" cy="223.52" r="4" fill="#1f6fb2"/>
+<circle cx="537.04" cy="222.62" r="4" fill="#1f6fb2"/>
+<circle cx="566.85" cy="221.92" r="4" fill="#1f6fb2"/>
+<circle cx="596.65" cy="221.37" r="4" fill="#1f6fb2"/>
+<circle cx="626.46" cy="220.95" r="4" fill="#1f6fb2"/>
+<circle cx="656.27" cy="220.62" r="4" fill="#1f6fb2"/>
+<circle cx="686.08" cy="220.36" r="4" fill="#1f6fb2"/>
+<line x1="78" y1="24" x2="96" y2="24" stroke="#c1121f" stroke-width="3"/>
+<text x="102" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">with heat source (exact)</text>
+<line x1="280" y1="24" x2="298" y2="24" stroke="#c1121f" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="304" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">with heat source (omc)</text>
+<line x1="468" y1="24" x2="486" y2="24" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="2 3"/>
+<text x="492" y="28" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">without (exact)</text>
+<line x1="78" y1="44" x2="96" y2="44" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="102" y="48" font-size="12" fill="#33475b" font-family="system-ui,sans-serif">without (omc)</text>
+<text x="388.00" y="404" font-size="13" fill="#162236" text-anchor="middle" font-family="system-ui,sans-serif">time (h)</text>
+<text x="18" y="206.00" font-size="13" fill="#162236" text-anchor="middle" transform="rotate(-90 18 206.00)" font-family="system-ui,sans-serif">room temperature (K)</text>
+</svg>

@@ -53,7 +53,7 @@ PROV = json.loads((DATA / 'provenance.json').read_text(encoding='utf-8'))
 class ModelsAndExperiments(unittest.TestCase):
     def test_every_model_uses_msl_410_only_and_has_an_experiment(self):
         files = sorted(MO.glob('*.mo'))
-        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenExtraEq', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'RangeProbe', 'RangeProbeOriginal', 'RangeSizeA', 'RangeSizeB', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'WallDirect', 'WallFaceFlux', 'WallSteady'])
+        self.assertEqual([p.stem for p in files], ['ArrayOps', 'BrokenCondRef', 'BrokenEnumCompare', 'BrokenEnumIndex', 'BrokenExtraEq', 'BrokenIfVarying', 'BrokenIndexOverrun', 'BrokenMissingEq', 'BrokenRangeMinus', 'BrokenRecordHalf', 'BrokenSliceSize', 'BrokenVarSize', 'CondLoad', 'EnumProbe', 'LayerFlat', 'LayerTable', 'NodeRecord', 'RangeProbe', 'RangeProbeOriginal', 'RangeSizeA', 'RangeSizeB', 'RangeSubscriptFirst', 'RangeSubscriptLast', 'SizeInferred', 'SliceEnd', 'SliceProbe', 'TypeMinViolated', 'WallDirect', 'WallFaceFlux', 'WallIfN', 'WallSlice', 'WallSteady'])
         for p in files:
             text = p.read_text(encoding='utf-8')
             self.assertIn('uses(Modelica(version = "4.1.0"))', text, p.name)
@@ -376,6 +376,46 @@ def _():
     return [DIAG['BrokenMissingEq']['equations'], DIAG['BrokenMissingEq']['variables'], len(range(2, n - 2 + 1)), missing[0], n - 1]
 
 
+
+@check('L1-2-1')
+def _():
+    mid = A.midpoint(0.8, 0.1, 20, 0)
+    return [3 * 2, 2 * 2 + 1, mid['T'], mid['q']]
+
+
+@check('L1-2-2')
+def _():
+    tau = A.layer_tau('Wood')
+    t90 = -tau * math.log(1 - 0.9)
+    assert abs(A.layer_exact('Wood', t90) - 0.9) < 1e-12
+    return [A.layer_tau('Concrete'), A.layer_tau('Brick'), tau, t90, t90 / 3600, 0.1]
+
+
+@check('L1-2-3')
+def _():
+    v = {r['name']: r['value'] for r in rows('l12_values.csv')}
+    return [float(v['EnumProbe idx']), float(v['EnumProbe back']), 1.0, 4.0]
+
+
+@check('L2-1-1')
+def _():
+    n = 12
+    return [len(range(2, n - 1 + 1)), 2 + len(range(2, n - 1 + 1)), len(range(1, n - 1 + 1)), len(range(2, 2 - 1 + 1)), 2 + len(range(2, 2 - 1 + 1)), len(range(1, n - 1 + 1)) - len(range(2, n - 1 + 1))]
+
+
+@check('L2-1-2')
+def _():
+    t90 = -(A.COND_C / A.COND_G) * math.log(0.1)
+    return [A.cond_steady(False), A.cond_steady(True), A.COND_QS, A.COND_G, A.COND_C, A.COND_C / A.COND_G, A.cond_exact(10000.0, True), A.cond_exact(10000.0, False), 0.1, t90]
+
+
+@check('L2-1-3')
+def _():
+    cnt = {(r['model'], r['mods']): (int(r['equations']), int(r['variables'])) for r in rows('l21_counts.csv')}
+    d = json.loads((DATA / 'l21_diag.json').read_text(encoding='utf-8'))['BrokenIfVarying']
+    return [cnt[('WallIfN', 'N=1')][0], cnt[('WallIfN', 'N=1')][1], cnt[('WallIfN', 'N=8')][0], cnt[('WallIfN', 'N=8')][1], d['variables'], 0.5]
+
+
 NUM = re.compile(r'(?<![\w.^/])[-−]?\d+(?:\.\d+)?(?:e[+-]?\d+)?(?![\w])')
 
 
@@ -421,11 +461,13 @@ class Exercises(unittest.TestCase):
     def test_shape(self):
         self.assertTrue(self.text.startswith('# 確かめる問い（Modelica 言語と道具の掘り下げ資料）arrays'))
         self.assertEqual(set(self.problems), set(self.ans))
-        self.assertEqual(list(self.problems), ['L1-1-1', 'L1-1-2', 'L1-1-3'])
+        self.assertEqual(list(self.problems), ['L1-1-1', 'L1-1-2', 'L1-1-3', 'L1-2-1', 'L1-2-2', 'L1-2-3', 'L2-1-1', 'L2-1-2', 'L2-1-3'])
         for pid, (kinds, body) in self.problems.items():
             self.assertTrue(set(kinds.split('・')) <= KINDS, pid)
             self.assertGreater(len(body.strip()), 40, pid)
         self.assertIn('## L1-1 ', self.text)
+        self.assertIn('## L1-2 ', self.text)
+        self.assertIn('## L2-1 ', self.text)
         self.assertIn('数値の出どころ', self.text)
         self.assertEqual(set(CHECKS), set(self.problems))
 

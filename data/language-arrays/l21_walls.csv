@@ -1,0 +1,5 @@
+pair,N,max_diff_all_rows,solver_error_vs_ode_exact
+WallSlice vs WallDirect,8,0.000000e+00,6.073343e-10
+WallSlice vs WallDirect,16,0.000000e+00,5.717599e-10
+WallIfN vs WallDirect,8,0.000000e+00,6.073343e-10
+WallIfN N=1 vs exact single cell,1,1.607439e-10,
