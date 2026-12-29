@@ -5,6 +5,7 @@
 - omc を呼ぶのは omc_run.run_language_model だけ。実行の前に idle CPU 40 %・利用可能メモリ 2000 MB・omc が動いていないことを待つ（最大 15 回）
 - L1-7: ResultRoom（data）と ThermoWhen（events）を csv と mat で 1 回ずつ。小さい .mat 2 個（ResultRoom.mat・ThermoWhen.mat）をコミットする
 - L2-11: TableRoom（MSL の CombiTimeTable）を補間・外挿・ファイル・壊した形で実行し、厳密解（data_io.room_exact）と全部の行で比べる
+- python3 .../refresh_language_data.py --only-node-rows: S284。表を読む室の実行だけをやり直し、node_rows.csv（節点の近くの行の数）だけを書く
 - 書くのは files.csv・layout.csv・layout.json・thermo_rows.csv・filter.csv・tables.csv・smooth.csv・diag.json・provenance.json と、図の元の room_rows.csv・thermo_rows.csv・tables_rows.csv。
   試験は書いた記録を読むだけで、omc を呼ばない
 """
@@ -46,6 +47,31 @@ def run(share, model, **kw):
 
 
 RUNS, BROKEN = D.TABLE_RUNS, D.TABLE_BROKEN
+
+
+def node_row_table(results):
+    """S284: per run with an exact solution and per column, the nodes where the column jumps, the rows within NODE_TOL of them, how many of those rows have exactly the time
+    of the node, and the largest offset of the others (s).  The check of Tout and Q accepts either side of the node for exactly these rows."""
+    rows = []
+    for key, (_mods, _stop, kw, _inputs) in RUNS.items():
+        if kw is None:
+            continue
+        kw = dict(kw)
+        tab = kw.pop('rows', D.TABLE)
+        mode, ext, shift = kw.get('mode', 'linear'), kw.get('extrapolation', 'last2'), kw.get('shift', 0.0)
+        res = results[key]
+        nodes = D.u_breakpoints(tab, max(res['time']), mode=mode, extrapolation=ext, shift=shift)
+        for col, i in (('Tout', 1), ('Q', 2)):
+            t = [(r[0], r[i]) for r in tab]
+            jumps = [b for b in nodes if D.table_y(t, b, mode=mode, extrapolation=ext, side='left', shift=shift) != D.table_y(t, b, mode=mode, extrapolation=ext, side='right', shift=shift)]
+            near = [x for x in res['time'] if any(abs(x - b) <= D.NODE_TOL for b in jumps)]
+            exact = [x for x in near if x in jumps]
+            off = [min(abs(x - b) for b in jumps) for x in near if x not in jumps]
+            rows.append([key, col, len(jumps), len(near), len(exact), f'{max(off):.3e}' if off else '0'])
+    return rows
+
+
+NODE_COLUMNS = ['key', 'column', 'jumping_nodes', 'rows_within_node_tol', 'rows_at_the_node_time', 'max_offset_s_of_the_others']
 
 
 def main():
@@ -144,6 +170,8 @@ def main():
               [[g(t), g(lin['T'][i]), g(results['constant']['T'][i]), g(smooth['T'][i]), g(lin['Tout'][i]), g(results['constant']['Tout'][i]), g(smooth['Tout'][i])]
                for i, t in enumerate(smooth['time']) if i < len(lin['time']) and t == lin['time'][i] == results['constant']['time'][i]])
 
+    write_csv('node_rows.csv', NODE_COLUMNS, node_row_table(results))
+
     # 壊した形（結果が出ない・途中で止まる）
     broken = []
     for key, (mods, stop) in BROKEN.items():
@@ -167,5 +195,18 @@ def main():
     print('written', OUT)
 
 
+def only_node_rows():
+    OUT.mkdir(parents=True, exist_ok=True)
+    results = {}
+    for key, (mods, stop, kw, inputs) in RUNS.items():
+        if kw is None:
+            continue
+        r = run(SHARE, 'TableRoom', mods=mods, stop_time=stop, tolerance=TOL, intervals=int(stop / 100), flags='-lv=LOG_STATS', inputs=inputs)
+        assert r['ok'], (key, r['diag'], r['sim_messages'])
+        results[key] = r['result']
+    write_csv('node_rows.csv', NODE_COLUMNS, node_row_table(results))
+    print('written', OUT / 'node_rows.csv')
+
+
 if __name__ == '__main__':
-    main()
+    only_node_rows() if sys.argv[1:] == ['--only-node-rows'] else main()

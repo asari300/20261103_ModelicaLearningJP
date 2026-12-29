@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S284 data の 1.27.2 の最初の run で落ちた照合を直す — ModelicaLearningJP</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+</head>
+<body data-deck="ModelicaLearningJP S284 data の照合の修正">
+
+<section class="slide" id="S01">
+  <span class="tag">S284 · 2026-12-30 · 言語の資料</span>
+  <h1>1.27.2 の最初の run で落ちた照合を直す</h1>
+  <p class="lead">一定の補間の Tout・Q が、表の跳びの大きさ（8 と 600）だけ外れた</p>
+  <div class="big">節点の近くの行は、<b>左右どちらの値</b>でも通す。区間の中は 1e-9 のまま</div>
+</section>
+
+<section class="slide" id="S02">
+  <span class="tag">起きたこと</span>
+  <h1>ログに在ることだけ</h1>
+  <ul>
+    <li>run 52545461330（main 3d0281e）で <code>openmodelica</code> が 1 本のノートで失敗。24 件のうち 2 件</li>
+    <li><code>TableRoom(constant)</code> の Tout の最大差 8、Q の最大差 600（許容 1e-9）。T は合った</li>
+    <li>1.27.2 は節点を状態事象 4 回・時間事象 0 回と数えた（手元は時間事象 4 回）</li>
+    <li>csv の行はログに出ない。原因は確かめていない（【未確認】）</li>
+  </ul>
+</section>
+
+<section class="slide" id="S03">
+  <span class="tag">直し方</span>
+  <h1>弱めた範囲は数字で</h1>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>通す行</td><td>跳びのある節点から 1e-3 s 以内の行は、左の値か右の値のどちらかと合えば通す</td></tr>
+    <tr><td>手元の対象</td><td>一定の補間で Tout は節点 4 つ・8 行、Q は節点 3 つ・6 行（186 行のうち）</td></tr>
+    <tr><td>弱めていない所</td><td>線形・ファイル・最後の 2 点で外挿（跳びのある節点は 0）。区間の中の行</td></tr>
+    <tr><td>落とす形</td><td>どちらとも合わない行、0.01 s 離れた反対側の値、跳ばない節点の近くの違う値</td></tr>
+    <tr><td>次の run のために</td><td>節点ごとの行の数と値の並びを LANG-DIAG に出す（omc の実行は増やさない）</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="S04">
+  <span class="tag">ページ</span>
+  <h1>版の違いを書いた</h1>
+  <ul>
+    <li>L2-11: 事象の数え方（手元は時間事象、1.27.2 は状態事象）と、落ちた照合</li>
+    <li>L1-7: ResultRoom の csv は手元 8 列・1.27.2 は 6 列、mat は 2063 B・14 変数と 1903 B・12 変数</li>
+    <li>出典の「1.27.2 では未実行」を、run 52545461330 のログの行だけを読んだ、に</li>
+  </ul>
+</section>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>
