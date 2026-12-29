@@ -40,7 +40,8 @@
 - ブラウザ（`marimo_browser_check.py`）: ノート 1 本、部品 3、変化を確かめた 3、不具合 0（ボタンは約 60 秒）。
 - `validate_repository.py`: 0 件。`build_figures.py --check`: 64 モジュール、706 ファイル、差 0。`check_docs.py`: 切れ 0 件。`build_slides.py`: 差 0。サイト（`npm ci` と build、`tests.test_site_build`）: 228 ページ、18 件 OK。
 - yomiyasu: 読点を L1-5 で 4 か所、L2-8 で 1 か所外した。
-- 通っていない・未実行: 1.27.2 での実行（新しい 19 モデル）。core 全体（`validate_all.py`）は下の「残したこと」を見る。
+- core 全体（`validate_all.py`、merge と manifest のあと）: 2918 件 PASS、FAIL 0、SKIP 0（約 25 分）。
+- 通っていない・未実行: 1.27.2 での実行（新しい 19 モデル）。fmi・ssp・protocols・lang の任意群は未実行。
 
 ## 残したこと
 
