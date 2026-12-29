@@ -345,3 +345,33 @@ S270 の写し `values_run52487171643.csv` の分:
 - `DocPkg`（91 文字）・`Overview`（128）・`ReleaseNotes`（53 と 62）・`UsersGuide`（0）・`DocPkg.Nope`・`AnnotPlain`（0。空）も、文字数が全部 `.mo` と同じ。クラスのコメントと `Documentation` の名前の一覧は手元の記録と同じ。`list` は `DocumentationClass = true` を `DocPkg`・`UsersGuide`・`Overview`・`ReleaseNotes` に出し、`DocRoom`・`DocPkg.Room`・`AnnotPlain`・`Nope` には出さない。
 - `BrokenDoc`: `BrokenDoc.mo:14:54-14:54` で `Missing token: ')'`、続けて `Failed to load package BrokenDoc (default) using MODELICAPATH` と `Class BrokenDoc not found in scope <TOP>.`、結果なし。手元の 1.28.0-dev は `<top>` で、`<TOP>` の行が 1 行少ない。omc の標準出力では、`getErrorString` が 1 回目に 3 行、2 回目に 6 行（同じ 3 行が 2 回）、実行の段で 2 行。
 - 写しに無いこと: `getDocumentationAnnotation` の 3 つ目の文字列（`infoHeader`）、`figures`・`<html>` で始まらない `info` の返り値、`__OpenModelica_infoHeader`。これらは 1.27.2 では確かめていない。
+
+## run 52545461330 の data（L1-7・L2-11）の 21 のラベルの写し（S284、2026-12-30）
+
+ファイル: `diag_run52545461330.csv`（列は上と同じ。21 のラベル、168 行）。ノート `dd_language_data.py` が出した `ResultRoom`・`ThermoWhen`・`TableRoom` のラベルの行だけ（`ThermoWhen` は events のノートも使うので、data のノートの範囲の行だけ）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52545461330（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・3d0281e（S280 のマージ） |
+| 日付 | 2026-12-29（run の作成 14:50 UTC） |
+| 結論 | **failure**（15 ジョブのうち `openmodelica` が failure、`precice` が skipped、ほか 13 が success） |
+| 落ちた step | `openmodelica` ジョブ（ジョブ ID 162573888683）の「marimo のノートブックで omc のセルを動かし、記録した値と照合（S053）」。落ちたノートは `dd_language_data.py` の 1 本だけ（ほかのノートは通った） |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `openmodelica` ジョブの `LANG-DIAG|<ラベル>|<行>` から、上のラベルの行だけ |
+
+取り方（`src/Modelica/language-experiments/data/extract_ci_1272_data.py`）: 規則は S281 の `extract_ci_1272_doc.py` のとおり（`Error -` を `Error:` に戻す。320 字で切る。`time…` の結果の行は写さない）。ログイン名・ランナーの内部のパスが無いことは、`tests/test_language_data_nodes.py` が見る。
+
+落ちた照合（ログの文。この 2 件だけ。24 件のうち 22 件は合った）:
+
+- `TableRoom(constant) の Tout の表との最大差（全部の行）: 記録 0、今 8、許容 1e-09`
+- `TableRoom(constant) の Q の表との最大差（全部の行）: 記録 0、今 600、許容 1e-09`
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない。csv の行そのものはログに出ない）:
+
+- `TableRoom` の `stats` は、線形・一定・ファイルが **4 state events・0 time events**、`LastTwoPoints`（既定の外挿、28800 s）が 5 state events、`Periodic` が 7 state events、滑らか（`ContinuousDerivative`）が 0・0（手元の 1.28.0-dev.beta.2 の記録は、線形・一定・ファイルが time events 4・state events 0）。事象の数は同じで、数え方（種類）が違う。
+- `TableRoom` の列は `time, T, der(T), Q, Tout, tab.y[1], tab.y[2]`。式 8・変数 8（検査の文は手元と同じ）。滑らかは 182 行・`T` の最後は 6.122844698033759、周期は 304 行・`T` の最大誤差 7.894240816597176e-09。
+- 壊した表 2 つ（`nonmonotone`・`missing_file`）は、検査が通り（式 8）、結果なし。
+- `ResultRoom` の csv の列は `time, T, der(T), Qloss, Tcopy, Tneg`（6 列。手元は別名の微分の列 `der(Tcopy)`・`der(Tneg)` が加わって 8 列）。mat は 1903 バイト、変数 12（手元は 2063 バイト・14）、`data_1` 7 × 2・`data_2` 4 × 22、`dataInfo` は `Tcopy:2,2`・`Tneg:2,-2`（負の番号は符号を反転した別名。手元と同じ）。行数 22・同じ時刻が 2 回ある時刻 1（手元と同じ）。csv と mat の最大の相対差は 2.15e-16（`Qloss`）。
+- `ThermoWhen` の csv は 232 行・同じ時刻が 2 回ある時刻 16（手元と同じ）、列 6。mat は 12575 バイト（手元 12539）・変数 12・`data_2` 6 × 232、csv と mat の最大の相対差は 3.6e-16（`onTime`）。
+- 手元の記録との違いのうち、**節点の時刻の行の並び（行の数と `Tout`・`Q` の値）はこのログから読めない**。原因は確かめていない。S284 が、次の run で読めるように一定の補間の節点ごとに `LANG-DIAG|TableRoom(constant)|node …` の行を足した。

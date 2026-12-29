@@ -1,0 +1,169 @@
+model,line,text
+ResultRoom,1,omc OpenModelica 1.27.2
+ResultRoom,2,"columns: time, T, der(T), Qloss, Tcopy, Tneg"
+ResultRoom,3,Check of ResultRoom completed successfully.
+ResultRoom,4,Class ResultRoom has 4 equation(s) and 4 variable(s).
+ResultRoom,5,2 of these are trivial equation(s).
+ResultRoom(csv),1,"rows: 22, times that appear twice: 1"
+ResultRoom,6,omc OpenModelica 1.27.2
+ResultRoom,7,"columns: time, T, der(T), Qloss, C, G, Gcopy, Q, Tout, tau, Tcopy, Tneg"
+ResultRoom,8,Check of ResultRoom completed successfully.
+ResultRoom,9,Class ResultRoom has 4 equation(s) and 4 variable(s).
+ResultRoom,10,2 of these are trivial equation(s).
+ResultRoom(mat),1,"bytes: 1903, Aclass: ['Atrajectory', '1.1', '', 'binTrans'], variables: 12, data_1: 7 x 2, data_2: 4 x 22"
+ResultRoom(mat),2,"dataInfo (name:table,index,interp,extrap): time:0,1,0,-1; T:2,2,0,0; der(T):2,3,0,0; Qloss:2,4,0,0; C:1,2,0,0; G:1,3,0,0; Gcopy:1,4,0,0; Q:1,5,0,0; Tout:1,6,0,0; tau:1,7,0,0; Tcopy:2,2,0,0; Tneg:2,-2,0,0"
+ResultRoom(mat),3,"rows csv/mat: 22/22, columns csv/mat: 6/12, only in mat: ['C', 'G', 'Gcopy', 'Q', 'Tout', 'tau'], max relative difference vs csv: 2.1546556298665908e-16 (Qloss)"
+ThermoWhen,1,omc OpenModelica 1.27.2
+ThermoWhen,2,"columns: time, T, onTime, der(T), der(onTime), heater"
+ThermoWhen,3,Check of ThermoWhen completed successfully.
+ThermoWhen,4,Class ThermoWhen has 3 equation(s) and 3 variable(s).
+ThermoWhen,5,0 of these are trivial equation(s).
+ThermoWhen(csv),1,"rows: 232, times that appear twice: 16"
+ThermoWhen,6,omc OpenModelica 1.27.2
+ThermoWhen,7,"columns: time, T, onTime, der(T), der(onTime), heater, C, G, Q, Thigh, Tlow, Tout"
+ThermoWhen,8,Check of ThermoWhen completed successfully.
+ThermoWhen,9,Class ThermoWhen has 3 equation(s) and 3 variable(s).
+ThermoWhen,10,0 of these are trivial equation(s).
+ThermoWhen(mat),1,"bytes: 12575, Aclass: ['Atrajectory', '1.1', '', 'binTrans'], variables: 12, data_1: 7 x 2, data_2: 6 x 232"
+ThermoWhen(mat),2,"dataInfo (name:table,index,interp,extrap): time:0,1,0,-1; T:2,2,0,0; onTime:2,3,0,0; der(T):2,4,0,0; der(onTime):2,5,0,0; heater:2,6,0,0; C:1,2,0,0; G:1,3,0,0; Q:1,4,0,0; Thigh:1,5,0,0; Tlow:1,6,0,0; Tout:1,7,0,0"
+ThermoWhen(mat),3,"rows csv/mat: 232/232, columns csv/mat: 6/12, only in mat: ['C', 'G', 'Q', 'Thigh', 'Tlow', 'Tout'], max relative difference vs csv: 3.6083063234741436e-16 (onTime)"
+TableRoom,1,omc OpenModelica 1.27.2
+TableRoom,2,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+TableRoom,3,Check of TableRoom completed successfully.
+TableRoom,4,Class TableRoom has 8 equation(s) and 8 variable(s).
+TableRoom,5,3 of these are trivial equation(s).
+TableRoom,6,"stats: 4 state events, 0 time events, 479 steps, 46 error test failures"
+TableRoom(linear),1,"equations: 8, variables: 8"
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),1,omc OpenModelica 1.27.2
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),2,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),3,Check of TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ConstantSegments completed successfully.
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),4,Class TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ConstantSegments has 8 equation(s) and 8 variable(s).
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),5,3 of these are trivial equation(s).
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments),6,"stats: 4 state events, 0 time events, 363 steps, 1 error test failures"
+TableRoom(constant),1,"equations: 8, variables: 8"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",1,omc OpenModelica 1.27.2
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",2,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",3,Check of TableRoom_tableOnFile_true_tableName__tab__fileName__tout_q_txt_ completed successfully.
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",4,Class TableRoom_tableOnFile_true_tableName__tab__fileName__tout_q_txt_ has 8 equation(s) and 8 variable(s).
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",5,3 of these are trivial equation(s).
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""tout_q.txt"")",6,"stats: 4 state events, 0 time events, 479 steps, 46 error test failures"
+TableRoom(file_txt),1,"equations: 8, variables: 8"
+TableRoom,7,omc OpenModelica 1.27.2
+TableRoom,8,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+TableRoom,9,Check of TableRoom completed successfully.
+TableRoom,10,Class TableRoom has 8 equation(s) and 8 variable(s).
+TableRoom,11,3 of these are trivial equation(s).
+TableRoom,12,"stats: 5 state events, 0 time events, 638 steps, 46 error test failures"
+TableRoom(last2),1,"equations: 8, variables: 8"
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),1,omc OpenModelica 1.27.2
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),2,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),3,Check of TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ContinuousDerivative completed successfully.
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),4,Class TableRoom_smoothness_Modelica_Blocks_Types_Smoothness_ContinuousDerivative has 8 equation(s) and 8 variable(s).
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),5,3 of these are trivial equation(s).
+TableRoom(smoothness=Modelica.Blocks.Types.Smoothness.ContinuousDerivative),6,"stats: 0 state events, 0 time events, 467 steps, 41 error test failures"
+TableRoom(smooth),1,"rows: 182, last time: 18000.0, T last: 6.122844698033759, max |T - exact|: None"
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),1,omc OpenModelica 1.27.2
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),2,"columns: time, T, der(T), Q, Tout, tab.y[1], tab.y[2]"
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),3,Check of TableRoom_extrapolation_Modelica_Blocks_Types_Extrapolation_Periodic completed successfully.
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),4,Class TableRoom_extrapolation_Modelica_Blocks_Types_Extrapolation_Periodic has 8 equation(s) and 8 variable(s).
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),5,3 of these are trivial equation(s).
+TableRoom(extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic),6,"stats: 7 state events, 0 time events, 758 steps, 76 error test failures"
+TableRoom(periodic),1,"rows: 304, last time: 28800.0, T last: 14.00164062283614, max |T - exact|: 7.894240816597176e-09"
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",1,omc OpenModelica 1.27.2
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",2,Check of TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_ completed successfully.
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",3,Class TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_ has 8 equation(s) and 8 variable(s).
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",4,3 of these are trivial equation(s).
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",5,--- simulate messages ---
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",6,Simulation execution failed for model: TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",7,"LOG_ASSERT        | debug   | The values of the first column of table \""NoName(6,3)\"" are not monotonically increasing because NoName(2,1) (=2.000000) > NoName(3,1) (=1.000000)."
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",8,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",9,--- omc stdout (last 40 lines) ---
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",10,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",11,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",12,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",13,"""@@LANGERR:wrap@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",14,""""""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",15,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",16,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",17,"""<TMP>"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",18,"""@@LANGERR:checkmodel@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",19,"""Check of TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_ completed successfully."
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",20,Class TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_ has 8 equation(s) and 8 variable(s).
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",21,"3 of these are trivial equation(s)."""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",22,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",23,"""@@LANGERR:check1@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",24,""""""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",25,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",26,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",27,"""@@LANGERR:check@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",28,""""""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",29,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",30,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",31,"    resultFile = """","
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",32,"    simulationOptions = ""startTime = 0.0, stopTime = 18000.0, numberOfIntervals = 180, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"","
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",33,"    messages = ""Simulation execution failed for model: TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_"
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",34,"LOG_ASSERT        | debug   | The values of the first column of table \""NoName(6,3)\"" are not monotonically increasing because NoName(2,1) (=2.000000) > NoName(3,1) (=1.000000)."
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",35,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",36,""","
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",37,"""@@LANGERR:sim@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",38,""""""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",39,"""@@LANGEND@@"""
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",40,true
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",41,--- omc stderr ---
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",42,--- build log ---
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",43,[run.log]
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",44,"LOG_ASSERT        | debug   | The values of the first column of table ""NoName(6,3)"" are not monotonically increasing because NoName(2,1) (=2.000000) > NoName(3,1) (=1.000000)."
+"TableRoom(table=[0,10,0;2,4,600;1,8,600;3,8,0;4,0,0;5,6,300])",45,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+TableRoom(nonmonotone),1,"ok: False, equations: 8, has result: False"
+TableRoom(nonmonotone),2,Simulation execution failed for model: TableRoom_table__0_10_0_2_4_600_1_8_600_3_8_0_4_0_0_5_6_300_
+TableRoom(nonmonotone),3,"LOG_ASSERT        | debug   | The values of the first column of table \""NoName(6,3)\"" are not monotonically increasing because NoName(2,1) (=2.000000) > NoName(3,1) (=1.000000)."
+TableRoom(nonmonotone),4,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",1,omc OpenModelica 1.27.2
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",2,Check of TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_ completed successfully.
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",3,Class TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_ has 8 equation(s) and 8 variable(s).
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",4,3 of these are trivial equation(s).
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",5,--- simulate messages ---
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",6,Simulation execution failed for model: TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",7,"LOG_ASSERT        | debug   | Not possible to open file \""nofile.txt\"": No such file or directory"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",8,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",9,--- omc stdout (last 40 lines) ---
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",10,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",11,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",12,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",13,"""@@LANGERR:wrap@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",14,""""""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",15,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",16,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",17,"""<TMP>"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",18,"""@@LANGERR:checkmodel@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",19,"""Check of TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_ completed successfully."
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",20,Class TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_ has 8 equation(s) and 8 variable(s).
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",21,"3 of these are trivial equation(s)."""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",22,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",23,"""@@LANGERR:check1@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",24,""""""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",25,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",26,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",27,"""@@LANGERR:check@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",28,""""""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",29,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",30,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",31,"    resultFile = """","
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",32,"    simulationOptions = ""startTime = 0.0, stopTime = 18000.0, numberOfIntervals = 180, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'run', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''"","
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",33,"    messages = ""Simulation execution failed for model: TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",34,"LOG_ASSERT        | debug   | Not possible to open file \""nofile.txt\"": No such file or directory"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",35,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",36,""","
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",37,"""@@LANGERR:sim@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",38,""""""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",39,"""@@LANGEND@@"""
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",40,true
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",41,--- omc stderr ---
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",42,--- build log ---
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",43,[run.log]
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",44,"LOG_ASSERT        | debug   | Not possible to open file ""nofile.txt"": No such file or directory"
+"TableRoom(tableOnFile=true,tableName=""tab"",fileName=""nofile.txt"")",45,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
+TableRoom(missing_file),1,"ok: False, equations: 8, has result: False"
+TableRoom(missing_file),2,Simulation execution failed for model: TableRoom_tableOnFile_true_tableName__tab__fileName__nofile_txt_
+TableRoom(missing_file),3,"LOG_ASSERT        | debug   | Not possible to open file \""nofile.txt\"": No such file or directory"
+TableRoom(missing_file),4,LOG_ASSERT        | info    | simulation terminated by an assertion at initialization
