@@ -56,3 +56,8 @@
 
 ## 締めの検査
 
+- main（410d6efb、S279）を取り込んだあと（`ci_runs.csv`・`ci_jobs.csv`・`provenance.md`・索引・計画の衝突は、両方残して昇順に並べた）: `test_ci_run_numbers`・`test_language_diag_init`・`test_language_diag_init_audit`・`test_entry_docs_counts`・`test_references_status`・`test_deep_dive_shape`・`test_marimo_prose_numbers`・`test_language_diag` の 8 モジュール 252 件が通った。
+- 全 core（`scripts/validate_all.py`）: PASS 3518・FAIL 0・SKIP 0（約 25 分）。
+- サイト（`ASTRO_TELEMETRY_DISABLED=1`、`npm ci` と build）: 242 ページ、`tests/test_site_build.py` 18 件が通った。
+- ステージした差分の漏洩検査: 該当 0 件（検査の語を書いた試験・検査スクリプトの正規表現の行を除く）。`git log main..HEAD --format=%ae` は noreply だけ。無視された追跡外のファイルは `data/cache/`・`.venv/`・`__pycache__` だけ。
+- 手元の omc の実験は 2 回通した（約 90 の実行）。
