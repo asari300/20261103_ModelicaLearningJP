@@ -1,0 +1,33 @@
+quantity,value,how
+room exact T(5000 s),7.134952031,expm1 closed form
+room exact T(20000 s),9.93262053,expm1 closed form
+"room exact T(20000 s), Q = 1000",19.86524106,expm1 closed form
+room T(20000 s) by RK4 (h = 0.5 s),9.93262053,integration
+room Qloss(20000 s),496.6310265,G (T - Tout)
+Euler (h = 200 s) max |T - exact| over the 101 grid points,0.09393518763,closed form of the Euler map
+"Euler: the grid point of that maximum (t, s)",4000,argmax
+Euler: closed form minus the iterated map at n = 100,0,consistency
+Euler Qloss max |G (T - Tout) - exact| (grid points),4.696759381,G times the T error
+"unit room Tinf, right set point 295.15 K",294.102381,closed form
+"unit room T(2000 s), right set point 295.15 K",294.101804,closed form
+"unit room T(2000 s) by RK4, right set point 295.15 K",294.101804,integration (h = 0.05 s)
+"unit room Q(2000 s), right set point 295.15 K",1048.196002,Kp (Tset - T)
+"unit room Tinf, 22 read as kelvin",33.95952381,closed form
+"unit room T(2000 s), 22 read as kelvin",33.96611027,closed form
+"unit room T(2000 s) by RK4, 22 read as kelvin",33.96611027,integration (h = 0.05 s)
+"unit room Q(2000 s), 22 read as kelvin",-11966.11027,Kp (Tset - T)
+unit room tau (s),190.4761905,C / (Kp + G)
+difference of the two T(2000 s),260.1356937,right minus wrong
+bad equation Q = Kp (Tset - T) + Tset: T(2000 s),294.3828915,the K added as if it were W
+bad equation T(2000 s) by RK4,294.3828915,integration
+DocRoom info characters,511,own scanner of the .mo
+DocRoom revisions characters,83,own scanner of the .mo
+DocRoom info <h4>,1,regex
+DocRoom info <p>,2,regex
+DocRoom info <ul>,1,regex
+DocRoom info <li>,3,regex
+DocRoom info <a>,1,regex
+DocRoom info <code>,5,regex
+DocRoom info <b>,0,regex
+BrokenDoc syntax error line,14,the line with Documentation(info
+BrokenDoc syntax error column (first char after the string),54,quote that ends the string + 1

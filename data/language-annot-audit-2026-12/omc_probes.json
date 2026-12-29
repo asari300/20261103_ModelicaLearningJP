@@ -1,0 +1,517 @@
+{
+ "omc": "v1.28.0-dev.beta.2+cmake",
+ "numbers": {
+  "plain": {
+   "check": "Check of P_plain completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.",
+   "err_sim": "",
+   "rows": 102,
+   "last_time_twice": true,
+   "distinct_times": 101,
+   "columns": [
+    "time",
+    "T",
+    "der(T)",
+    "Qloss"
+   ],
+   "max_T_error_all_rows": 4.774015849307034e-09,
+   "T_last": 9.932620526828915,
+   "max_Qloss_error_all_rows": 2.387008066762064e-07,
+   "max_T_error_at_multiples_of_200": 4.774015849307034e-09
+  },
+  "flags_euler": {
+   "check": "Check of P_flags completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "messages": "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_STATS         | info    | ### STATISTICS ###\n|                 | |       | | timer\n|                 | |       | | |  0.000316122s          reading init.xml\n|                 | |       | | |   4.4214e-05s          reading info.xml\n|                 | |       | | |   5.6898e-05s [  8.1%] pre-initialization\n|                 | |       | | |  0.000387908s [ 55.4%] initialization\n|                 | |       | | |     3.51e-07s [  0.1%] steps\n|                 | |       | | |     1.71e-07s [  0.0%] solver (excl. callbacks)\n|                 | |       | | |  0.000354073s [ 50.5%] creating output-file\n|                 | |       | | |     4.83e-07s [  0.1%] event-handling\n|                 | |       | | |   1.3158e-05s [  1.9%] overhead\n|                 | |       | | | -0.000112349s [-16.0%] simulation\n|                 | |       | | |  0.000700693s [100.0%] total\n|                 | |       | | events\n|                 | |       | | |     0 state events\n|                 | |       | | |     0 time events\n|                 | |       | | solver: euler\n|                 | |       | | |   100 steps taken\n|                 | |       | | |   100 calls of functionODE\n|                 | |       | | |     0 evaluations of jacobian\n|                 | |       | | |     0 error test failures\n|                 | |       | | |     0 convergence test failures\n|                 | |       | | | 0s time of jacobian evaluation\nLOG_SUCCESS       | info    | The simulation finished successfully.",
+   "err_sim": "",
+   "rows": 102,
+   "last_time_twice": true,
+   "distinct_times": 101,
+   "columns": [
+    "time",
+    "T",
+    "der(T)",
+    "Qloss"
+   ],
+   "max_T_error_all_rows": 0.09393518762900133,
+   "T_last": 9.940794707796659,
+   "max_Qloss_error_all_rows": 4.696759381450022,
+   "max_T_error_at_multiples_of_200": 0.09393518762900133
+  },
+  "differences_vs_plain": {
+   "AnnotRich": 0.0,
+   "AnnotEval": 0.0,
+   "AnnotVendor": 0.0,
+   "AnnotNoExp": 0.0
+  },
+  "plain_override_q1000": {
+   "check": "Check of P_plain_o completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "messages": "LOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully.",
+   "err_sim": "",
+   "rows": 102,
+   "last_time_twice": true,
+   "distinct_times": 101,
+   "columns": [
+    "time",
+    "T",
+    "der(T)",
+    "Qloss"
+   ],
+   "max_T_error_all_rows": 9.584415039398664e-09,
+   "T_last": 19.8652410563155,
+   "max_Qloss_error_all_rows": 4.79220489069121e-07,
+   "max_T_error_at_multiples_of_200": 9.584415039398664e-09
+  },
+  "eval_override_q1000": {
+   "T_last": 9.932620526828915,
+   "max_error_vs_q500": 4.774015849307034e-09,
+   "max_error_vs_q1000": 9.932620533189377,
+   "sim_text": "LOG_STDOUT        | warning | It is not possible to override the following quantity: Q\n|                 | |       | It seems to be structural, final, protected or evaluated or has a non-constant binding.\nLOG_STDOUT        | warning | Integration method dassl is deprecated and will be removed in OpenModelica 2.0.0. Use ida instead.\nLOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.\nLOG_SUCCESS       | info    | The simulation finished successfully."
+  },
+  "hide": {
+   "columns_default": [
+    "time",
+    "T",
+    "der(T)"
+   ],
+   "columns_ignoreHideResult": [
+    "time",
+    "T",
+    "der(T)",
+    "Qloss"
+   ]
+  },
+  "unit_plain": {
+   "rows": 102,
+   "max_T_error_all_rows": 1.3738258530793246e-07,
+   "T_last": 294.1018039729706,
+   "Q_last": 1048.196027029405,
+   "max_Q_error_all_rows": 0.00013738252800976625,
+   "columns": [
+    "time",
+    "T",
+    "der(T)",
+    "Q"
+   ]
+  },
+  "unit_wrong": {
+   "rows": 102,
+   "max_T_error_all_rows": 1.0166914421461115e-07,
+   "T_last": 33.96611026634016,
+   "Q_last": -11966.11026634016,
+   "max_Q_error_all_rows": 0.00010166913853026927,
+   "columns": [
+    "time",
+    "T",
+    "der(T)",
+    "Q"
+   ]
+  },
+  "unit_UnitRoomDegC": {
+   "max_T_error_all_rows": 1.3738258530793246e-07,
+   "max_T_difference_vs_plain": 0.0,
+   "T_last": 294.1018039729706
+  },
+  "unit_UnitRoomDegF": {
+   "max_T_error_all_rows": 1.3738258530793246e-07,
+   "max_T_difference_vs_plain": 0.0,
+   "T_last": 294.1018039729706
+  }
+ },
+ "vendor": {
+  "save_returned": "true",
+  "saved_has_tool_annotation": true,
+  "saved_has_plot_annotation": true,
+  "list_has_tool_annotation": true,
+  "errors": ""
+ },
+ "units": {
+  "UFunBad": {
+   "form": "a W variable is passed to a function argument declared in K",
+   "off": {
+    "check_first_line": "Check of UFunBad_off completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UFunBad_off.mo:24:3-24:15:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qf = UFunBad_off.Heat(Q)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"UFunBad_off.Heat().dT\" has unit \"K\""
+   },
+   "on": {
+    "check_first_line": "Check of UFunBad_on completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UFunBad_on.mo:24:3-24:15:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qf = UFunBad_on.Heat(Q)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"UFunBad_on.Heat().dT\" has unit \"K\"",
+    "warns_in_sim": true,
+    "err_sim": "[<TMP>/UFunBad_on.mo:24:3-24:15:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qf = UFunBad_on.Heat(Q)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"UFunBad_on.Heat().dT\" has unit \"K\"",
+    "has_result": true
+   }
+  },
+  "UFunGood": {
+   "form": "control: a K difference is passed to the K argument",
+   "off": {
+    "check_first_line": "Check of UFunGood_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UFunGood_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UDerBad": {
+   "form": "der(T) (K/s) is given to a variable declared in K",
+   "off": {
+    "check_first_line": "Check of UDerBad_off completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UDerBad_off.mo:18:3-18:16:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Tdot = der(T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"der(T)\" has unit \"s-1.K\"\n- sub-expression \"Tdot\" has unit \"K\""
+   },
+   "on": {
+    "check_first_line": "Check of UDerBad_on completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UDerBad_on.mo:18:3-18:16:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Tdot = der(T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"der(T)\" has unit \"s-1.K\"\n- sub-expression \"Tdot\" has unit \"K\"",
+    "warns_in_sim": true,
+    "err_sim": "[<TMP>/UDerBad_on.mo:18:3-18:16:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Tdot = der(T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"der(T)\" has unit \"s-1.K\"\n- sub-expression \"Tdot\" has unit \"K\"",
+    "has_result": true
+   }
+  },
+  "UDerGood": {
+   "form": "control: der(T) is given to a variable declared in K/s",
+   "off": {
+    "check_first_line": "Check of UDerGood_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UDerGood_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UDerCap": {
+   "form": "the heat capacity is declared in J, so C der(T) is J K/s and not W",
+   "off": {
+    "check_first_line": "Check of UDerCap_off completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UDerCap_off.mo:16:3-16:34:writable] Warning: The following equation is INCONSISTENT due to specified unit information: C*der(T) = Q + G*(Tout - T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q + G*(Tout - T)\" has unit \"W\"\n- sub-expression \"C*der(T)\" has unit \"km2.s-3.K.g\""
+   },
+   "on": {
+    "check_first_line": "Check of UDerCap_on completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UDerCap_on.mo:16:3-16:34:writable] Warning: The following equation is INCONSISTENT due to specified unit information: C*der(T) = Q + G*(Tout - T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q + G*(Tout - T)\" has unit \"W\"\n- sub-expression \"C*der(T)\" has unit \"km2.s-3.K.g\"",
+    "warns_in_sim": true,
+    "err_sim": "[<TMP>/UDerCap_on.mo:16:3-16:34:writable] Warning: The following equation is INCONSISTENT due to specified unit information: C*der(T) = Q + G*(Tout - T)\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q + G*(Tout - T)\" has unit \"W\"\n- sub-expression \"C*der(T)\" has unit \"km2.s-3.K.g\"",
+    "has_result": true
+   }
+  },
+  "UConstLit": {
+   "form": "a literal 5 is added to a W expression",
+   "off": {
+    "check_first_line": "Check of UConstLit_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UConstLit_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UConstNoUnit": {
+   "form": "a parameter without a unit is added to a W expression",
+   "off": {
+    "check_first_line": "Check of UConstNoUnit_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UConstNoUnit_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UConstK": {
+   "form": "a parameter in K is added to a W expression",
+   "off": {
+    "check_first_line": "Check of UConstK_off completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UConstK_off.mo:19:3-19:28:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qc = Kp*(Tset - T) + kw\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"kw\" has unit \"K\""
+   },
+   "on": {
+    "check_first_line": "Check of UConstK_on completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UConstK_on.mo:19:3-19:28:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qc = Kp*(Tset - T) + kw\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"kw\" has unit \"K\"",
+    "warns_in_sim": true,
+    "err_sim": "[<TMP>/UConstK_on.mo:19:3-19:28:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Qc = Kp*(Tset - T) + kw\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"kw\" has unit \"K\"",
+    "has_result": true
+   }
+  },
+  "UOneGood": {
+   "form": "control: W / (W/K K) assigned to unit \"1\"",
+   "off": {
+    "check_first_line": "Check of UOneGood_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UOneGood_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UOneBad": {
+   "form": "a W variable assigned to a variable of unit \"1\"",
+   "off": {
+    "check_first_line": "Check of UOneBad_off completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UOneBad_off.mo:18:3-18:8:writable] Warning: The following equation is INCONSISTENT due to specified unit information: r = Q\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"r\" has unit \"1\""
+   },
+   "on": {
+    "check_first_line": "Check of UOneBad_on completed successfully with 2 warning(s).",
+    "warns_in_check": true,
+    "err_check": "[<TMP>/UOneBad_on.mo:18:3-18:8:writable] Warning: The following equation is INCONSISTENT due to specified unit information: r = Q\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"r\" has unit \"1\"",
+    "warns_in_sim": true,
+    "err_sim": "[<TMP>/UOneBad_on.mo:18:3-18:8:writable] Warning: The following equation is INCONSISTENT due to specified unit information: r = Q\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Q\" has unit \"W\"\n- sub-expression \"r\" has unit \"1\"",
+    "has_result": true
+   }
+  },
+  "UOneExp": {
+   "form": "exp of a K/K ratio (control) ",
+   "off": {
+    "check_first_line": "Check of UOneExp_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UOneExp_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UExpK": {
+   "form": "exp of a variable in K",
+   "off": {
+    "check_first_line": "Check of UExpK_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UExpK_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  },
+  "UDegC": {
+   "form": "a K difference assigned to a variable declared in degC",
+   "off": {
+    "check_first_line": "Check of UDegC_off completed successfully.",
+    "warns_in_check": false,
+    "err_check": ""
+   },
+   "on": {
+    "check_first_line": "Check of UDegC_on completed successfully.",
+    "warns_in_check": false,
+    "err_check": "",
+    "warns_in_sim": false,
+    "err_sim": "",
+    "has_result": true
+   }
+  }
+ },
+ "checkcause": {
+  "instantiateModel": {
+   "e": "",
+   "unit_warning": {
+    "e": false
+   }
+  },
+  "checkModel": {
+   "e": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e": true
+   }
+  },
+  "checkModel_unitChecking_false_set": {
+   "e": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e": true
+   }
+  },
+  "instantiateModel_after_checkModel_flag": {
+   "e": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e": true
+   }
+  },
+  "instantiateModel_unitChecking": {
+   "e": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e": true
+   }
+  },
+  "instantiateModel_frontEndUnitCheck": {
+   "e": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e": true
+   }
+  },
+  "checkModel_twice_read_twice": {
+   "e1": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "e2": "",
+   "y": "Check of P_off completed successfully with 2 warning(s).\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "e3": "[<TMP>/P_off.mo:15:3-15:29:writable] Warning: The following equation is INCONSISTENT due to specified unit information: Q = Kp*(Tset - T) + Tset\nWarning: The units of following sub-expressions need to be equal:\n- sub-expression \"Kp*(Tset - T)\" has unit \"W\"\n- sub-expression \"Tset\" has unit \"K\"",
+   "unit_warning": {
+    "e1": true,
+    "e2": false,
+    "e3": true
+   }
+  },
+  "help": {
+   "checkModel": "--checkModel\nSet when checkModel is used to turn on specific features for checking.\n\nValid arguments:\nfalse, true",
+   "unitChecking": "--unitChecking\nEnable unit checking.\n\nValid arguments:\nfalse, true"
+  }
+ },
+ "ignoreflags": {
+  "simflags_default": {
+   "max_T_error_all_rows": 0.09393518762900133,
+   "statistics_in_messages": true
+  },
+  "simflags_ignoreSimulationFlagsAnnotation": {
+   "max_T_error_all_rows": 4.774015849307034e-09,
+   "statistics_in_messages": false
+  },
+  "cmdline_default": {
+   "warns_in_check": true,
+   "warns_in_sim": true,
+   "has_result": true
+  },
+  "cmdline_ignoreCommandLineOptionsAnnotation": {
+   "warns_in_check": true,
+   "warns_in_sim": false,
+   "has_result": true
+  }
+ },
+ "uses": {
+  "msl410_loaded_first_then_uses_323": {
+   "load": "true",
+   "err_load": "Warning: AnnotUsesOld requested package Modelica of version 3.2.3. Modelica 4.1.0 is used instead which states that it is only compatible with a conversion script. Use convertPackageToLibrary(AnnotUsesOld, Modelica, \"4.1.0\") to run the conversion script or proceed with potential issues as a result.",
+   "version_of_Modelica": "\"4.1.0\"",
+   "check": "Check of AnnotUsesOld completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "err_check": ""
+  },
+  "nothing_loaded_uses_323": {
+   "load": "true",
+   "err_load": "Notification: Automatically loaded package Modelica 3.2.3 due to uses annotation from AnnotUsesOld.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica.",
+   "version_of_Modelica": "\"3.2.3\"",
+   "check": "Check of AnnotUsesOld completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "err_check": ""
+  },
+  "nothing_loaded_uses_999": {
+   "load": "true",
+   "err_load": "Notification: You can install the requested package using one of the commands:\n  installPackage(Modelica, \"trunk\", exactMatch=true)\n  installPackage(Modelica, \"9.9.9\", exactMatch=false).\nNotification: Skipped loading package Modelica (9.9.9) using OPENMODELICALIBRARY (MODELICAPATH in the language specification) <OMLIB>/ (uses-annotation may be wrong).",
+   "version_of_Modelica": "\"\"",
+   "check": "Check of AnnotUsesNone completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "err_check": ""
+  },
+  "uses_323_then_uses_410": {
+   "load": "true\n\"Notification: Automatically loaded package Modelica 3.2.3 due to uses annotation from AnnotUsesOld.\nNotification: Automatically loaded package Complex 4.1.0 due to uses annotation from Modelica.\nNotification: Automatically loaded package ModelicaServices 4.1.0 due to uses annotation from Modelica.\n\"\ntrue",
+   "err_load": "Warning: Requested package Modelica of version 4.1.0, but this package was already loaded with version 3.2.3. There are no conversion annotations for this version but 4.1.0 is newer than 3.2.3. There is a possibility that 4.1.0 remains backwards compatible, but it is not loaded so OpenModelica cannot verify this.",
+   "version_of_Modelica": "\"3.2.3\"",
+   "check": "Check of AnnotPlain completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "err_check": ""
+  },
+  "msl323_loaded_first_then_uses_410": {
+   "load": "true",
+   "err_load": "Warning: Requested package Modelica of version 4.1.0, but this package was already loaded with version 3.2.3. There are no conversion annotations for this version but 4.1.0 is newer than 3.2.3. There is a possibility that 4.1.0 remains backwards compatible, but it is not loaded so OpenModelica cannot verify this.",
+   "version_of_Modelica": "\"3.2.3\"",
+   "check": "Check of AnnotPlain completed successfully.\nThe model is globally balanced with 2 equation(s) and variable(s).\n0 of these are trivial equation(s).",
+   "err_check": ""
+  }
+ },
+ "doc": {
+  "size_of_the_returned_array": "{3}",
+  "missing_nested_class_raw": "{\"\", \"\", \"\"}",
+  "missing_nested_class_errors": "",
+  "missing_top_class_raw": "{\"\", \"\", \"\"}",
+  "missing_top_class_errors": "",
+  "infoHeader_annotation": {
+   "info": "<html><p>hello</p></html>",
+   "revisions": "<html><p>r</p></html>",
+   "infoHeader": "<style>p {color: red}</style>",
+   "modifier_names": "{\"info\", \"revisions\", \"__OpenModelica_infoHeader\"}"
+  },
+  "plain_text": {
+   "info": "just text, no html",
+   "revisions": ""
+  },
+  "figures": {
+   "info": "<html><p>f</p></html>",
+   "modifier_names": "{\"info\", \"figures\"}",
+   "check": "Check of DocFigures completed successfully.\nThe model is globally balanced with 1 equation(s) and variable(s).\n1 of these are trivial equation(s).",
+   "errors": ""
+  },
+  "docpkg_users_guide_classes": "{Overview, ReleaseNotes}",
+  "msl_users_guide_classes": "{Overview, Connectors, Conventions, ReleaseNotes, Contact}",
+  "msl_users_guide_comment": "\"User's Guide\"",
+  "msl_users_guide_info_chars": 4193,
+  "msl_users_guide_info_a_tags": 21,
+  "msl_package_order": [
+   "Overview",
+   "Connectors",
+   "Conventions",
+   "ReleaseNotes",
+   "Contact"
+  ]
+ },
+ "msl_lines": {
+  "headings_h4_not_h1_h3": [
+   554
+  ],
+  "h4_starts": [
+   557
+  ],
+  "code_tag": [
+   103
+  ],
+  "blockquote_pre": [
+   106
+  ],
+  "figures_outside_paragraph": [
+   232
+  ],
+  "figures_src_alt": [
+   233
+  ],
+  "link_text_full_package": [
+   300
+  ],
+  "link_scheme": [
+   302
+  ],
+  "revisions_annotation": [
+   579
+  ],
+  "revision_version_date_author": [
+   1416
+  ],
+  "package_mo_documentationclass": [
+   5
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+source,section,quoted words,supports,verdict
+Modelica 3.6 18,18 冒頭,The structure of the annotation content is the same as a class modification,L1-4 注記の中身の形は class modification と同じ,合う
+Modelica 3.6 18,18.1,any tool shall save files with all vendor-specific annotations (and all annotations from this chapter) intact,L1-4 道具はファイルを保存するとき全部の注記をそのまま残す,合う。手元の omc の saveModel で、__Acme_tool と __Acme_plot が残ることを確かめた
+Modelica 3.6 18,18.1,Double underscore concatenated with a vendor name as initial characters of the identifier,L1-4 名前が二重の下線で始まる注記はベンダー固有,合う
+Modelica 3.6 18,18.1,which are not intended to be interpreted by other tools,L1-4 他の道具に解釈させない前提,合う
+Modelica 3.6 18,18.2,How the tool interprets the information in Documentation is unspecified.,L1-4・L3-4 Documentation の扱いは道具が決める,合う
+Modelica 3.6 18,18.2.1,If the string starts with the tag <html> or <HTML> the entire string is HTML encoded,L3-4 <html> で始まれば全体が HTML,合う（<HTML> も同じ。ページは <html> だけを書く）
+Modelica 3.6 18,18.2.1,Links to Modelica classes may be defined with the HTML link command using scheme Modelica,L3-4 modelica:// のリンク,合う
+Modelica 3.6 18,18.3,"If Evaluate = true, the model developer proposes to utilize the value for the symbolic processing. In that case, it is not possible to change the parameter value after symbolic pre-processing.",L1-4 Evaluate = true は翻訳後にパラメータの値を変えられない,合う（「提案」）
+Modelica 3.6 18,18.3,The annotation Evaluate only has effect for a component declared with the prefix parameter.,L1-4（ページに無い）,ページに無い。字数の都合で足さない（誤りではない）
+Modelica 3.6 18,18.4,the suitable time resolution for the result grid (Interval),L1-4 experiment の Interval から区間数が決まる,合う（区間数 = (StopTime - StartTime) / Interval は omc の実行で確かめた記録）
+Modelica 3.6 18,18.4,HideResult = true defines that the model developer proposes to not show the simulation results of the corresponding component.,L1-4 HideResult は提案,合う
+Modelica 3.6 18,18.7,"implies that this class and all classes within it are treated as having the annotation preferredView = ""info""",L3-4 DocumentationClass,合う
+Modelica 3.6 18,18.7,A tool may display such classes in special ways,L3-4 道具は特別に表示してよい,合う（[ ] の中の注。規則ではない）
+Modelica 3.6 18,18.8.2,Defines that classes within this top-level class uses version VERSION-NUMBER of classes within the top-level class IDENT.,L1-4 uses,合う。読み込み済みの版と違うときの扱いは仕様に無い（警告は omc の挙動）
+Modelica 3.6 4,4.8.1,"parameter StringType unit        = """" ""Unit used in equations"";",L2-5 unit は式で使う単位,合う
+Modelica 3.6 4,4.8.1,"parameter StringType displayUnit = """" ""Default display unit"";",L2-5 displayUnit は既定の表示単位,合う
+Modelica 3.6 4,4.8.1,"parameter StringType quantity    = """";",L2-5 quantity は文字列の属性,合う。仕様は quantity の意味を説明しない（ページの「量の名前」は説明）
+Modelica 3.6 19,19,The Modelica unit string syntax allows neither comments nor white-space,L2-5 単位の文字列に空白も注釈も許さない,合う
+Modelica 3.6 19,19.1,"Modelica does not support ""Nm"" for newton-meter, but requires it to be written as ""N.m""",L2-5 N.m は書けるが Nm は書けない,"合う。ただし 4 章の例（type Force = Real[3](unit={""Nm"",""Nm"",""Nm""})）は ""Nm"" を使う（仕様内の不整合。ページは 19 章に従う）"
+Modelica 3.6 19,19.1,"either the divisor shall be enclosed in parentheses, or negative exponents used instead of division",L2-5 / の右は 1 つの因子か括弧,合う
+Modelica 3.6 19,19.1,"The unit of measure of a dimension free quantity is denoted by ""1"".","L2-5 無次元は ""1""",合う
+Modelica 3.6 19,19.1,"as part of ""degC"", ""degF"" and ""degRk"" for temperatures",L2-5 摂氏は degC,合う
+Modelica 3.6 4,4,単位の整合の検査を求める文,L2-5 単位の検査,3.6 の 4・18・19 章を読んだ範囲に、単位の整合の検査を求める文は無い（依頼の 4.9.5 に当たる節は 3.6 の 4 章に見当たらない）。検査は道具の機能
+OpenModelica 1.27 Compiler Flags,Compiler Flags,--unitChecking Enable unit checking. Boolean (default false).,L2-5 --unitChecking の既定は偽,合う
+OpenModelica 1.27 Compiler Flags,Compiler Flags,frontEndUnitCheck (default: off) Checks the consistency of units in equation.,L2-5 検査の段の警告の原因の候補,手元でも既定は off。-d=frontEndUnitCheck でも警告が出るが、旗なしの checkModel が警告する理由にはならない
+OpenModelica 1.27 Compiler Flags,Compiler Flags,--ignoreCommandLineOptionsAnnotation Ignores the command line options specified as annotation in the class.,L1-4 / L2-5 注記の旗を無視させる旗,合う。手元で、simulate の段の単位の警告だけが消えた
+OpenModelica 1.27 Compiler Flags,Compiler Flags,--ignoreSimulationFlagsAnnotation Ignores the simulation flags specified as annotation in the class.,L1-4 ignoreSimulationFlagsAnnotation,合う。手元で、euler の誤差 0.094 が 4.8e-9 に戻り、統計の出力が消えた
+OpenModelica 1.27 Compiler Flags,Compiler Flags,（無いこと）--checkModel,L2-5 旗なしでも検査の段で警告が出る原因,1.27 の手引きの一覧に --checkModel は無い。手元の 1.28.0-dev の omc --help=checkModel は「Set when checkModel is used to turn on specific features for checking.」と言う
+OpenModelica 1.27 Simulation Flags,Simulation Flags,-ignoreHideResult Emits also variables with HideResult=true annotation.,L1-4 -ignoreHideResult,合う
+OpenModelica 1.27 Simulation Flags,Simulation Flags,-override=value or -override value Override the variables in the XML setup file,L1-4 -override,合う
+OpenModelica 1.27 Scripting API,getDocumentationAnnotation,"output String out[3] ""{info,revision,infoHeader}"";",L3-4 戻り値は info・revisions・infoHeader,手引きの欄名は revision（単数）。ページは revisions と書いていた（直した）
+OpenModelica 1.27 Scripting API,getClassComment,Returns a class's comment.,L3-4 getClassComment はクラスの説明文字列,合う
+OpenModelica 1.27 Scripting API,getAnnotationNamedModifiers,Returns the names of the modifiers in the given annotation.,L3-4 書いた名前を返す,合う
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Structure,"the headings <code>&lt;h1&gt;</code>,",L3-4 <h1>〜<h3> は書かない,合う（Conventions.mo:554。should not be used）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Structure,The utilized heading format starts with <code>&lt;h4&gt;</code>,L3-4 見出しは <h4> から,合う（Conventions.mo:557）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Code,"For constants, parameters and variables in code segments <code>&lt;code&gt;</code>",L3-4 変数・パラメータは <code>,合う（Conventions.mo:103）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Code,Write multi or single line code segments as quoted preformatted text,L3-4 複数行のコードは <blockquote><pre>,合う（Conventions.mo:106）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Figures,Figures have to be placed <strong>outside</strong> of paragraphs,L3-4 図は段落の外,合う（Conventions.mo:232）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Figures,Figures need to have <strong>at least</strong>,L3-4 src と alt を付ける,合う（Conventions.mo:233）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Hyperlinks,The hyperlink text in between,L3-4 リンクの文字にパッケージ名を含める,合う（Conventions.mo:300。full main package name）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Hyperlinks,Modelica hyperlinks have to use the scheme,L3-4 modelica:// を使う,合う（Conventions.mo:302）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,Structure,annotation(Documentation(revisions=,L3-4 改訂履歴は revisions,合う（Conventions.mo:579）
+MSL 4.1.0+maint.om UsersGuide/Conventions.mo,RevisionHistory,"Version number, date, author and comments shall be included",L3-4 版番号・日付・作者・変更の内容,合う（Conventions.mo:1416）

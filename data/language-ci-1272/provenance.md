@@ -323,6 +323,29 @@ S270 の写し `values_run52487171643.csv` の分:
 - `FnHoldExt`: 242 行、`T` の最大誤差 7.10543e-15、`Q` の最大誤差 112.259（run 52487171643 と同じ）。`Q` は正 121 行・負 120 行・0 が 1 行で、12 行おきの 21 点は 0 s の -111.1 から 720 s ごとに約 11.11 ずつ増えて 14400 s の 111.1 に至る直線の上。`C der(T)` と `Q` の差は最大 8.52651e-14、`der(T)` の最小・最大は ±0.00111111。`T` の列の差分から求めた `C dT/dt` は 1.18719〜62.6819。`FnHoldExt` の `Q` の標本が 2u/3600 の C 倍（u = (time − 7200)/3600）に一致することは、試験（`tests/test_language_arrays_l22.py`）が 21 点で確かめた。
 - `FnRecordCopy`: 62 行、`G` 14・`Gt` 14・`Ct` 188160、最後の行の `T - Tt` は 0（書き換えが効けば `Gt` は 28）。列は `time, T, Tt, der(T), der(Tt), C, Ct, G, Gt`、式 6・変数 6。
 
+## run 52521479302 の L3-4（Documentation）の 9 のラベルの写し（S281、2026-12-29）
+
+ファイル: `diag_run52521479302.csv`（列は上と同じ。9 のラベル、91 行）。`annot` の L3-4 のモデル `DocRoom`・`DocPkg.Room`・`BrokenDoc` と、API の戻り値を出した `DocPkg`・`DocPkg.UsersGuide`・`DocPkg.UsersGuide.Overview`・`DocPkg.UsersGuide.ReleaseNotes`・`DocPkg.Nope`、`AnnotPlain(doc)`（`AnnotPlain` の `Documentation` の行だけ）。
+
+| 項目 | 値 |
+| --- | --- |
+| run | 52521479302（`data/ci-run-numbers-2026-12/ci_runs.csv` に行がある） |
+| ブランチ・SHA | main・7fc973f（S273 のマージ） |
+| 日付 | 2026-12-29（run の作成 12:33 UTC） |
+| 結論 | 15 ジョブすべて success |
+| ジョブ | `openmodelica`（ジョブ ID 162491739358）。marimo のノートの omc のセルを STRICT で動かす step |
+| omc | OpenModelica 1.27.2 |
+| 元の行 | `openmodelica` ジョブの `LANG-DIAG|<ラベル>|<行>`（3862 行）から、上の 9 のラベルの行だけ |
+
+取り方（`data/language-annot-audit-2026-12/extract_ci_1272_doc.py`）: 規則は S262 の `data/language-diag-audit-2026-12/extract_ci_1272.py` のとおり（`Error -` を `Error:` に戻す。320 字で切る。`time…` の結果の行は写さない）。ログイン名・ホスト名・ランナーの内部のパスが無いことは、`tests/test_language_annot_audit.py` が見る。
+
+読み取れること（この run のログに在ること。1.27.2 のふるまいの全部ではない）:
+
+- `DocRoom`・`DocPkg.Room`: 式 2 本・変数 2 個、列は `time, T, der(T), Qloss`。API が返した `info` と `revisions` は `.mo` に書いた文字列と同じ（`DocRoom` 511 と 83 文字、`DocPkg.Room` 169 と 36 文字）。タグの数は手元と同じ。
+- `DocPkg`（91 文字）・`Overview`（128）・`ReleaseNotes`（53 と 62）・`UsersGuide`（0）・`DocPkg.Nope`・`AnnotPlain`（0。空）も、文字数が全部 `.mo` と同じ。クラスのコメントと `Documentation` の名前の一覧は手元の記録と同じ。`list` は `DocumentationClass = true` を `DocPkg`・`UsersGuide`・`Overview`・`ReleaseNotes` に出し、`DocRoom`・`DocPkg.Room`・`AnnotPlain`・`Nope` には出さない。
+- `BrokenDoc`: `BrokenDoc.mo:14:54-14:54` で `Missing token: ')'`、続けて `Failed to load package BrokenDoc (default) using MODELICAPATH` と `Class BrokenDoc not found in scope <TOP>.`、結果なし。手元の 1.28.0-dev は `<top>` で、`<TOP>` の行が 1 行少ない。omc の標準出力では、`getErrorString` が 1 回目に 3 行、2 回目に 6 行（同じ 3 行が 2 回）、実行の段で 2 行。
+- 写しに無いこと: `getDocumentationAnnotation` の 3 つ目の文字列（`infoHeader`）、`figures`・`<html>` で始まらない `info` の返り値、`__OpenModelica_infoHeader`。これらは 1.27.2 では確かめていない。
+
 ## run 52532929014 の analysis の 7 モデルの写し（S283、2026-12-29）
 
 ファイル: `diag_run52532929014.csv`（列は上と同じ。10 のラベル、107 行）。`analysis` の L1-6・L2-10 の 7 モデル（`LinRoom1`・`LinRoom2`・`LinLoopP`・`LinLoopPI`・`LinLoopPID`・`LinRad`・`LinNoIO`）を、ノートが出したラベルのまま写した。`LinRad(T0=300)`・`LinRad(T0=350)`、20000 s で線形化した `LinRad(T0=350)@20000`、記号の線形化の `LinLoopPID symbolic` を含む。

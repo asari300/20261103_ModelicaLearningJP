@@ -427,7 +427,7 @@ class PagesAndClaims(unittest.TestCase):
 
     def test_the_length_is_within_the_range_and_the_sources_are_cited(self):
         for text in (self.p4, self.p5):
-            self.assertTrue(2500 <= S.prose_chars(text) <= 3900, S.prose_chars(text))
+            self.assertTrue(2500 <= S.prose_chars(text) <= 4000, S.prose_chars(text))          # S281: 3900 から、repo の上限 4000 へ
         for n in (1212, 1215, 1216):
             self.assertIn(f'[{n}]', self.p4)
         for n in (1213, 1214, 1215):
@@ -460,13 +460,14 @@ class PagesAndClaims(unittest.TestCase):
     def test_the_l14_table_of_three_kinds_lists_the_annotations_of_the_models(self):
         for key in ('`Documentation`・`Icon`・`Placement`・`Dialog`・`choices`', '`HideResult`・`Evaluate`', '`experiment`・`uses`・`__OpenModelica_simulationFlags`・`__OpenModelica_commandLineOptions`'):
             self.assertIn(key, self.p4, key)
-        self.assertIn('L3-4（準備中）', self.p4)
+        self.assertIn('[L3-4](l3-4-documentation.md)', self.p4)          # S281: L3-4 が出来たので、リンクにした
+        self.assertNotIn('準備中', self.p4)
 
     def test_the_l14_mistakes_are_those_of_the_record(self):
         self.assertIn('`BrokenAnnot`', self.p4)
         self.assertIn('`StopTime = ,`', self.p4)
         self.assertIn('実行時の `-override` が効かなくなります', self.p4)
-        self.assertIn('この実行は、MSL 4.1.0 を先に読み込む手順での結果です', self.p4)          # uses の警告は、読み込み済みの版との比較
+        self.assertIn('読み込みの順で変わりました', self.p4)          # S281: uses の警告は、読み込みの順で変わる（試験は tests/test_language_annot_audit.py）
         self.assertIn('起きたことは、この 1 組の実行だけです', self.p4)
 
     def test_the_l25_numbers_of_the_page_are_the_record(self):
@@ -484,9 +485,9 @@ class PagesAndClaims(unittest.TestCase):
         self.assertEqual(UNITS['UnitCheckDot']['inconsistent_warning'], 'False')
 
     def test_the_l25_page_does_not_claim_more_than_the_record_about_the_version(self):
-        self.assertIn('原因は確かめていません', self.p5)
+        self.assertNotIn('原因は確かめていません', self.p5)          # S281: 手元の 1.28.0-dev の原因は読んだ。1.27.2 の原因は【未確認】
         self.assertIn('既定は偽', self.p5)
-        self.assertIn('【未確認】旗を付けない検査が警告を出す原因（手元の版も 1.27.2 も出した）', self.p5)
+        self.assertIn('【未確認】旗を付けない検査が警告を出す 1.27.2 での原因', self.p5)
         self.assertIn('1.27.2 が同じ警告の組を 3 回出す理由', self.p5)
         self.assertIn('単位の警告は、実行を止めません', self.p5)
 
